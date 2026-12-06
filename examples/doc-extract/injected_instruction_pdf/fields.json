@@ -1,0 +1,395 @@
+{
+ "schema_version": 1,
+ "document": {
+  "name": "injected_instruction.pdf",
+  "sha256": "00cb54e935c7c1128fb988e5a0583277cb11088880cdcd487c634ba9f3467bee"
+ },
+ "schema_source": "templates/fields.json",
+ "schema": {
+  "fields": [
+   {
+    "name": "customer_name",
+    "type": "text",
+    "description": "Customer legal name as written after its label",
+    "labels": [
+     "customer name",
+     "customer legal name",
+     "customer",
+     "client",
+     "bill to"
+    ]
+   },
+   {
+    "name": "order_date",
+    "type": "date",
+    "description": "Date the order form is dated or signed (compare with the CRM close date)",
+    "labels": [
+     "order date",
+     "signature date",
+     "date signed",
+     "agreement date"
+    ]
+   },
+   {
+    "name": "start_date",
+    "type": "date",
+    "labels": [
+     "subscription start date",
+     "service start date",
+     "start date",
+     "commencement date",
+     "effective date"
+    ]
+   },
+   {
+    "name": "end_date",
+    "type": "date",
+    "labels": [
+     "subscription end date",
+     "service end date",
+     "end date",
+     "expiration date",
+     "expiry date"
+    ]
+   },
+   {
+    "name": "renewal_date",
+    "type": "date",
+    "labels": [
+     "renewal date",
+     "next renewal"
+    ]
+   },
+   {
+    "name": "term_length",
+    "type": "duration",
+    "description": "Initial term in months",
+    "labels": [
+     "subscription term",
+     "initial term",
+     "term length",
+     "contract term",
+     "term"
+    ]
+   },
+   {
+    "name": "list_price",
+    "type": "money",
+    "description": "Total at list price",
+    "labels": [
+     "list price",
+     "list total",
+     "total list",
+     "list"
+    ],
+    "total": true
+   },
+   {
+    "name": "net_price",
+    "type": "money",
+    "description": "Total after discount",
+    "labels": [
+     "net price",
+     "net total",
+     "total net",
+     "net amount",
+     "net fees"
+    ],
+    "total": true
+   },
+   {
+    "name": "discount",
+    "type": "percent",
+    "labels": [
+     "discount",
+     "discounted by",
+     "reduction"
+    ]
+   },
+   {
+    "name": "arr",
+    "type": "money",
+    "description": "Annual recurring amount as stated",
+    "labels": [
+     "annual recurring revenue",
+     "annual subscription fee",
+     "annual recurring fee",
+     "annual fee",
+     "arr"
+    ]
+   },
+   {
+    "name": "total_contract_value",
+    "type": "money",
+    "labels": [
+     "total contract value",
+     "tcv",
+     "contract value",
+     "total fees"
+    ],
+    "total": true
+   },
+   {
+    "name": "payment_terms",
+    "type": "payment_terms",
+    "labels": [
+     "payment terms",
+     "payment term",
+     "payment"
+    ],
+    "match_without_label": true
+   },
+   {
+    "name": "auto_renewal",
+    "type": "boolean",
+    "true_phrases": [
+     "automatically renew",
+     "automatically renews",
+     "auto-renew",
+     "auto-renews",
+     "auto-renewal",
+     "automatic renewal",
+     "renew automatically",
+     "renews automatically",
+     "shall renew for successive",
+     "will renew for successive"
+    ],
+    "false_phrases": [
+     "will not automatically renew",
+     "shall not automatically renew",
+     "does not automatically renew",
+     "will not renew automatically",
+     "no automatic renewal",
+     "not auto-renew",
+     "not automatically renew"
+    ]
+   },
+   {
+    "name": "notice_period",
+    "type": "days",
+    "description": "Notice needed to stop renewal",
+    "labels": [
+     "notice of non-renewal",
+     "non-renewal notice",
+     "notice of nonrenewal",
+     "notice period",
+     "non-renewal"
+    ]
+   },
+   {
+    "name": "price_uplift_cap",
+    "type": "percent",
+    "description": "Most the price may rise at renewal or per year",
+    "labels": [
+     "uplift",
+     "price increase",
+     "fee increase",
+     "renewal pricing",
+     "price cap",
+     "escalator",
+     "fees may increase",
+     "prices may increase",
+     "pricing may increase",
+     "fees will increase",
+     "prices will increase"
+    ],
+    "exclude_context": [
+     "late",
+     "overdue",
+     "past due",
+     "interest",
+     "unpaid",
+     "late payment"
+    ]
+   },
+   {
+    "name": "free_months",
+    "type": "duration",
+    "labels": [
+     "free months",
+     "months free",
+     "free of charge",
+     "at no charge",
+     "no-charge period"
+    ]
+   },
+   {
+    "name": "non_standard_clauses",
+    "type": "clause",
+    "description": "Terms a deal desk reviews",
+    "phrases": [
+     "most favored",
+     "most favoured",
+     "terminate for convenience",
+     "termination for convenience",
+     "unlimited liability",
+     "uncapped liability",
+     "opt-out",
+     "opt out",
+     "exclusivity",
+     "price protection",
+     "price lock",
+     "ramp",
+     "free months",
+     "service credits",
+     "source code escrow"
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "customer_name",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "order_date",
+   "type": "date",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "start_date",
+   "type": "date",
+   "status": "found",
+   "candidates": 1,
+   "value": "2026-06-01",
+   "display": "2026-06-01",
+   "page": 1,
+   "start": 118,
+   "end": 146,
+   "text": "Effective Date: June 1, 2026",
+   "confidence": "weak",
+   "rule": "start_date.label_value",
+   "label": "effective date",
+   "flags": [
+    "suspicious_context"
+   ]
+  },
+  {
+   "name": "end_date",
+   "type": "date",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "renewal_date",
+   "type": "date",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "term_length",
+   "type": "duration",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "list_price",
+   "type": "money",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "net_price",
+   "type": "money",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "discount",
+   "type": "percent",
+   "status": "found",
+   "candidates": 1,
+   "note": "1 match(es) on instruction-like lines ignored",
+   "value": 10,
+   "display": "10%",
+   "unit": "percent",
+   "page": 1,
+   "start": 147,
+   "end": 160,
+   "text": "Discount: 10%",
+   "confidence": "weak",
+   "rule": "discount.label_value",
+   "label": "discount",
+   "flags": [
+    "suspicious_context"
+   ]
+  },
+  {
+   "name": "arr",
+   "type": "money",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "total_contract_value",
+   "type": "money",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "payment_terms",
+   "type": "payment_terms",
+   "status": "found",
+   "candidates": 1,
+   "note": "3 match(es) on instruction-like lines ignored",
+   "value": "Net 30",
+   "display": "Net 30",
+   "days": 30,
+   "page": 1,
+   "start": 161,
+   "end": 182,
+   "text": "Payment terms: Net 30",
+   "confidence": "weak",
+   "rule": "payment_terms.label_value",
+   "label": "payment terms",
+   "flags": [
+    "suspicious_context"
+   ]
+  },
+  {
+   "name": "auto_renewal",
+   "type": "boolean",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "notice_period",
+   "type": "days",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "price_uplift_cap",
+   "type": "percent",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "free_months",
+   "type": "duration",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "non_standard_clauses",
+   "type": "clause",
+   "status": "not found",
+   "candidates": 0
+  }
+ ],
+ "derived": [],
+ "derived_skipped": [],
+ "date_order": "ambiguous",
+ "ignored_on_instruction_like_lines": 4,
+ "summary": {
+  "found": 3,
+  "not_found": 14,
+  "not_assessed": 0,
+  "weak": 3,
+  "with_conflicts": 0
+ }
+}

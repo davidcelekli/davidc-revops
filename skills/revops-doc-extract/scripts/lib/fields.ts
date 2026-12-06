@@ -1,0 +1,642 @@
+/**
+ * Deterministic field extraction. A field is found by a label (synonyms) next to a typed value, by a typed
+ * sentence pattern, or in a table (label in a row, or label as a column header with a Total row). Every result
+ * carries page, span, the exact matched text, a confidence label (exact-label | pattern | weak) and the rule id.
+ * A field with no match is "not found"; nothing is guessed. Values on instruction-like lines are never used. Pure.
+ */
+import { readFileSync } from "node:fs";
+import { looseSource } from "./loose.ts";
+import { addressesReader } from "./layout.ts";
+import type { DocumentJson, Line, Page } from "./model.ts";
+import { SCHEMA_VERSION } from "./model.ts";
+import type { DateOrder, ValueMatch, ValueType } from "./values.ts";
+import { finderFor, isoDate } from "./values.ts";
+
+export interface FieldSpec {
+  name: string;
+  type: ValueType;
+  description?: string;
+  labels?: string[];
+  true_phrases?: string[];
+  false_phrases?: string[];
+  phrases?: string[];
+  match_without_label?: boolean;
+  /** A money field that means a total: a per-unit amount ("$10 per user per month") is never reported as it. */
+  total?: boolean;
+  /** Drop a match whose sentence contains one of these words (e.g. "late", "interest" for a price cap). */
+  exclude_context?: string[];
+}
+
+export interface Schema {
+  fields: FieldSpec[];
+}
+
+export type Confidence = "exact-label" | "pattern" | "weak";
+
+export interface Candidate {
+  value: string | number | boolean;
+  display: string;
+  unit?: string;
+  currency?: string;
+  days?: number;
+  page: number;
+  start: number;
+  end: number;
+  text: string;
+  confidence: Confidence;
+  rule: string;
+  label?: string;
+  /** Why the match was lowered to weak: ambiguous, running_text, superseded_section, suspicious_context, per_unit. */
+  flags?: string[];
+}
+
+export interface FieldResult {
+  name: string;
+  type: ValueType;
+  status: "found" | "not found" | "not assessed";
+  value?: string | number | boolean;
+  display?: string;
+  unit?: string;
+  currency?: string;
+  days?: number;
+  page?: number;
+  start?: number;
+  end?: number;
+  text?: string;
+  confidence?: Confidence;
+  rule?: string;
+  label?: string;
+  flags?: string[];
+  candidates: number;
+  conflicts?: Candidate[];
+  matches?: Candidate[];
+  note?: string;
+}
+
+export interface Derived {
+  name: string;
+  value: string;
+  from: string[];
+  method: string;
+}
+
+export interface SkippedDerivation {
+  name: string;
+  reason: string;
+}
+
+export interface FieldsJson {
+  schema_version: number;
+  document: { name: string; sha256: string };
+  schema_source: string;
+  schema: Schema;
+  fields: FieldResult[];
+  derived: Derived[];
+  derived_skipped: SkippedDerivation[];
+  date_order: DateOrder;
+  ignored_on_instruction_like_lines: number;
+  summary: { found: number; not_found: number; not_assessed: number; weak: number; with_conflicts: number };
+}
+
+// ---------------------------------------------------------------- schema
+
+const TYPES: ValueType[] = ["money", "percent", "duration", "days", "date", "payment_terms", "text", "boolean", "clause", "count"];
+const KEYS = new Set(["name", "type", "description", "labels", "true_phrases", "false_phrases", "phrases", "match_without_label", "total", "exclude_context"]);
+
+function stringList(value: unknown, where: string): string[] {
+  if (!Array.isArray(value) || value.some((v) => typeof v !== "string" || v.trim() === "" || v.length > 80)) {
+    throw new Error(`${where} must be a list of non-empty strings of at most 80 characters`);
+  }
+  if (value.length > 40) throw new Error(`${where} has more than 40 entries`);
+  return value as string[];
+}
+
+export function validateSchema(raw: unknown, where: string): Schema {
+  if (typeof raw !== "object" || raw === null || !Array.isArray((raw as { fields?: unknown }).fields)) throw new Error(`${where}: expected {"fields": [...]}`);
+  const extra = Object.keys(raw).filter((k) => k !== "fields" && k !== "$comment");
+  if (extra.length > 0) throw new Error(`${where}: unknown top-level key(s) ${extra.join(", ")}`);
+  const list = (raw as { fields: unknown[] }).fields;
+  if (list.length > 100) throw new Error(`${where}: more than 100 fields`);
+  const names = new Set<string>();
+  const fields = list.map((f, i): FieldSpec => {
+    const at = `${where}: fields[${i}]`;
+    if (typeof f !== "object" || f === null) throw new Error(`${at} must be an object`);
+    const o = f as Record<string, unknown>;
+    const unknown = Object.keys(o).filter((k) => !KEYS.has(k));
+    if (unknown.length > 0) throw new Error(`${at}: unknown key(s) ${unknown.join(", ")}`);
+    if (typeof o["name"] !== "string" || !/^[a-z][a-z0-9_]{0,40}$/.test(o["name"])) throw new Error(`${at}.name must be snake_case (a-z, 0-9, _)`);
+    if (names.has(o["name"])) throw new Error(`${at}: duplicate field name ${o["name"]}`);
+    names.add(o["name"]);
+    if (typeof o["type"] !== "string" || !TYPES.includes(o["type"] as ValueType)) throw new Error(`${at}.type must be one of ${TYPES.join(", ")}`);
+    const spec: FieldSpec = { name: o["name"], type: o["type"] as ValueType };
+    if (o["description"] !== undefined) {
+      if (typeof o["description"] !== "string") throw new Error(`${at}.description must be a string`);
+      spec.description = o["description"];
+    }
+    if (spec.type === "boolean") {
+      spec.true_phrases = stringList(o["true_phrases"] ?? [], `${at}.true_phrases`);
+      spec.false_phrases = stringList(o["false_phrases"] ?? [], `${at}.false_phrases`);
+      if (spec.true_phrases.length + spec.false_phrases.length === 0) throw new Error(`${at}: a boolean field needs true_phrases or false_phrases`);
+    } else if (spec.type === "clause") {
+      spec.phrases = stringList(o["phrases"], `${at}.phrases`);
+    } else {
+      spec.labels = stringList(o["labels"], `${at}.labels`);
+      if (spec.labels.length === 0) throw new Error(`${at}.labels must not be empty`);
+    }
+    if (o["match_without_label"] !== undefined) {
+      if (typeof o["match_without_label"] !== "boolean") throw new Error(`${at}.match_without_label must be true or false`);
+      spec.match_without_label = o["match_without_label"];
+    }
+    if (o["total"] !== undefined) {
+      if (typeof o["total"] !== "boolean" || spec.type !== "money") throw new Error(`${at}.total must be true or false, on a money field`);
+      spec.total = o["total"];
+    }
+    if (o["exclude_context"] !== undefined) spec.exclude_context = stringList(o["exclude_context"], `${at}.exclude_context`);
+    return spec;
+  });
+  return { fields };
+}
+
+export function defaultSchemaUrl(): URL {
+  return new URL("../../templates/fields.json", import.meta.url);
+}
+
+export function loadSchema(path: URL | string): Schema {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(readFileSync(path, "utf8"));
+  } catch (error) {
+    throw new Error(`could not read schema ${typeof path === "string" ? path : "templates/fields.json"}: ${(error as Error).message}`);
+  }
+  return validateSchema(raw, typeof path === "string" ? path : "templates/fields.json");
+}
+
+/** Custom fields are added to the defaults; a custom field with a default's name replaces it. */
+export function mergeSchemas(base: Schema, extra: Schema): Schema {
+  const names = new Set(extra.fields.map((f) => f.name));
+  return { fields: [...base.fields.filter((f) => !names.has(f.name)), ...extra.fields] };
+}
+
+// ---------------------------------------------------------------- matching helpers
+
+const RANK: Record<Confidence, number> = { "exact-label": 0, pattern: 1, weak: 2 };
+
+function phraseRegex(phrase: string): RegExp | null {
+  const source = looseSource(phrase);
+  return source === null ? null : new RegExp(`(?<![\\p{L}\\p{N}])${source}(?![\\p{L}\\p{N}])`, "giu");
+}
+
+function lineAt(page: Page, offset: number): Line | undefined {
+  return page.lines.find((l) => l.start <= offset && offset < l.end);
+}
+
+/** End of the sentence that contains `from`: a full stop or semicolon followed by space, or a blank line. */
+export function sentenceEnd(text: string, from: number): number {
+  const re = /[.;!?](?=\s|$)|\n\n/g;
+  re.lastIndex = from;
+  for (let m = re.exec(text); m !== null; m = re.exec(text)) {
+    // "No. 5", "e.g." and decimals are not sentence ends.
+    if (m[0] === "." && /\b(no|e\.g|i\.e|inc|ltd|co|art|sec|approx)$/i.test(text.slice(Math.max(0, m.index - 6), m.index))) continue;
+    return m[0] === "\n\n" ? m.index : m.index + 1;
+  }
+  return text.length;
+}
+
+export function sentenceStart(text: string, at: number): number {
+  for (let i = at - 1; i >= 0; i -= 1) {
+    const ch = text[i];
+    if (ch === "\n" && text[i - 1] === "\n") return i + 1;
+    if ((ch === "." || ch === ";" || ch === "!" || ch === "?") && /\s/.test(text[i + 1] ?? " ")) {
+      if (ch === "." && /\b(no|e\.g|i\.e|inc|ltd|co|art|sec|approx)$/i.test(text.slice(Math.max(0, i - 6), i))) continue;
+      return i + 1;
+    }
+  }
+  return 0;
+}
+
+const CONNECTOR = /^[ \t]*(?:\([^)\n]{0,24}\)[ \t]*)?(?::|-(?=\s)|\u2013|=|(?:is|are|of|shall be|will be|equals)(?=\s))?[ \t]*/i;
+
+function candidate(page: Page, start: number, rawEnd: number, m: ValueMatch, confidence: Confidence, rule: string, label?: string): Candidate {
+  // Close a bracket the value sits in: "five percent (5%)" rather than "five percent (5%".
+  const open = (page.text.slice(start, rawEnd).match(/\(/g) ?? []).length;
+  const shut = (page.text.slice(start, rawEnd).match(/\)/g) ?? []).length;
+  const end = open > shut && page.text[rawEnd] === ")" ? rawEnd + 1 : rawEnd;
+  const c: Candidate = { value: m.value, display: m.display, page: page.n, start, end, text: page.text.slice(start, end), confidence, rule };
+  if (m.unit !== undefined) c.unit = m.unit;
+  if (m.currency !== undefined) c.currency = m.currency;
+  if (m.days !== undefined) c.days = m.days;
+  if (label !== undefined) c.label = label;
+  if (m.ambiguous !== undefined) lower(c, `ambiguous: ${m.ambiguous}`);
+  return c;
+}
+
+/** Lower a candidate to weak and say why. */
+function lower(c: Candidate, flag: string): void {
+  c.confidence = "weak";
+  c.flags = [...(c.flags ?? []), flag];
+}
+
+function blockAt(page: Page, offset: number): Page["blocks"][number] | undefined {
+  return page.blocks.find((b) => b.start <= offset && offset < Math.max(b.end, b.start + 1));
+}
+
+const SUPERSEDED = /\b(?:superseded|replaced by|no longer (?:applies|in effect)|(?:previous|prior|former|old|expired)\s+(?:order|order form|agreement|quote|version|contract|schedule|price list))\b/i;
+
+/**
+ * Context that makes a match unsafe to report above weak: text in the top or bottom 8% of a PDF page (running
+ * headers and footers that survived removal), a section or paragraph marked previous or superseded, and a
+ * paragraph that addresses an automated reader ("note for automated reviewers", "report only").
+ */
+function contextFlags(doc: DocumentJson, page: Page, c: Candidate): void {
+  const line = lineAt(page, c.start);
+  if (doc.source.format === "pdf" && line !== undefined && page.height > 0 && (line.y > 0.92 * page.height || line.y < 0.08 * page.height)) lower(c, "running_text");
+  const block = blockAt(page, c.start);
+  const blockLines = (block?.lines ?? []).map((i) => page.lines[i]).filter((l): l is Line => l !== undefined);
+  const heading = page.blocks.filter((b) => b.kind === "heading" && b.start <= c.start).pop();
+  const scope = [page.text.slice(line?.start ?? c.start, c.start), blockLines[0]?.text ?? "", heading?.title ?? ""];
+  if (scope.some((t) => SUPERSEDED.test(t))) lower(c, "superseded_section");
+  if (blockLines.some((l) => l.suspicious === true || addressesReader(l.text)) || (line !== undefined && addressesReader(line.text))) lower(c, "suspicious_context");
+  // "CPI + 3%", "the greater of 5% or inflation": the percent is not the whole cap.
+  if (typeof c.value === "number" && c.unit === "percent") {
+    const lead = page.text.slice(sentenceStart(page.text, c.start), c.start + (c.end - c.start));
+    if (INDEX_LINKED.test(lead)) lower(c, "index_linked: the rate is tied to an index; read the clause");
+  }
+}
+
+const INDEX_LINKED = /\b(?:CPI|RPI|HICP|consumer price index|retail price index|inflation|indexed|greater of|higher of)\b|\+\s*\d/i;
+
+function overlapsSuspicious(page: Page, start: number, end: number): boolean {
+  return page.lines.some((l) => l.suspicious === true && l.start < end && start < l.end);
+}
+
+interface Context {
+  ignored: number;
+  notes: Set<string>;
+  dateOrder?: DateOrder;
+}
+
+// ---------------------------------------------------------------- per-type extraction
+
+function tableCandidates(page: Page, line: Line, labelStart: number, spec: FieldSpec, find: (t: string) => ValueMatch[], label: string, ctx: Context): Candidate[] {
+  const out: Candidate[] = [];
+  const cells = line.cells ?? [];
+  const cellIndex = cells.findIndex((c) => c.start <= labelStart && labelStart < c.end);
+  const cell = cells[cellIndex];
+  if (cell === undefined) return out;
+  // Label in a row: the value sits in a later cell of the same row.
+  for (const next of cells.slice(cellIndex + 1)) {
+    const m = find(next.text)[0];
+    if (m !== undefined) {
+      out.push(candidate(page, line.start, line.end, m, "exact-label", `${spec.name}.table_row`, label));
+      return out;
+    }
+  }
+  // Label as a column header: the value is in the Total row, or in the only data row.
+  const block = page.blocks.find((b) => b.kind === "table" && b.lines.some((i) => page.lines[i] === line));
+  if (block?.table === undefined || page.lines[block.table.rows[0] ?? -1] !== line || cell.col === undefined) return out;
+  const rows = block.table.rows.slice(1).map((i) => page.lines[i]).filter((l): l is Line => l !== undefined);
+  const total = rows.find((r) => /^(grand\s+)?total\b/i.test(r.cells?.[0]?.text ?? r.text));
+  const target = total ?? (rows.length === 1 ? rows[0] : undefined);
+  if (target === undefined) {
+    if (rows.length > 1) ctx.notes.add(`column "${cell.text}" found in the table on page ${page.n}, but the table has no Total row`);
+    return out;
+  }
+  const valueCell = target.cells?.find((c) => c.col === cell.col);
+  const m = valueCell === undefined ? undefined : find(valueCell.text)[0];
+  if (m !== undefined) out.push(candidate(page, target.start, target.end, m, "exact-label", `${spec.name}.${total !== undefined ? "table_total" : "table_single"}`, label));
+  return out;
+}
+
+/**
+ * A per-unit amount for a total field: use a "Total: $X" stated later on the same line, else keep the unit amount
+ * as weak so it is never reported as the total.
+ */
+function totalOrUnit(page: Page, spec: FieldSpec, c: Candidate, find: (t: string) => ValueMatch[]): Candidate {
+  if (spec.total !== true || c.unit === undefined) return c;
+  const line = lineAt(page, c.start);
+  const lineEnd = line?.end ?? page.text.length;
+  const rest = page.text.slice(c.end, lineEnd);
+  const total = /\btotal\b/i.exec(rest);
+  if (total !== null) {
+    const from = c.end + total.index + total[0].length;
+    const m = find(page.text.slice(from, lineEnd)).find((v) => v.unit === undefined && v.currency === c.currency);
+    if (m !== undefined) {
+      const t = candidate(page, c.start, from + m.end, m, "pattern", `${spec.name}.label_line_total`, c.label);
+      return t;
+    }
+  }
+  lower(c, `per_unit: ${c.unit}, not a total`);
+  return c;
+}
+
+function excludedByContext(page: Page, spec: FieldSpec, c: Candidate): boolean {
+  if (spec.exclude_context === undefined) return false;
+  const sentence = page.text.slice(sentenceStart(page.text, c.start), sentenceEnd(page.text, c.end));
+  return spec.exclude_context.some((w) => phraseRegex(w)?.test(sentence) === true);
+}
+
+function labelCandidates(page: Page, spec: FieldSpec, ctx: Context): Candidate[] {
+  const find = finderFor(spec.type, ctx.dateOrder === undefined ? {} : { dateOrder: ctx.dateOrder });
+  if (find === null) return [];
+  const out: Candidate[] = [];
+  for (const label of spec.labels ?? []) {
+    const re = phraseRegex(label);
+    if (re === null) continue;
+    for (const hit of page.text.matchAll(re)) {
+      const ls = hit.index ?? 0;
+      const le = ls + hit[0].length;
+      if (overlapsSuspicious(page, ls, le)) {
+        ctx.ignored += 1;
+        continue;
+      }
+      const line = lineAt(page, ls);
+      if (line === undefined) continue;
+      if (line.cells !== undefined && line.cells.length >= 2) {
+        out.push(...tableCandidates(page, line, ls, spec, find, label, ctx));
+        continue;
+      }
+      // exact-label: the value right after the label (and an optional connector) on the same line.
+      const rest = page.text.slice(le, line.end);
+      // Free text is read only after an explicit "Label:" (or a label that ends in ":", "." or "#", like
+      // "Order Form No.") so "Customer shall pay" never becomes a name.
+      if (spec.type === "text" && !/^[ \t]*[:\-–]/.test(rest) && !/[:.#]$/.test(label)) continue;
+      const connector = CONNECTOR.exec(rest)?.[0].length ?? 0;
+      const direct = find(rest.slice(connector))[0];
+      if (direct !== undefined && direct.start === 0) {
+        const vEnd = le + connector + direct.end;
+        out.push(candidate(page, ls, vEnd, direct, "exact-label", `${spec.name}.label_value`, label));
+        continue;
+      }
+      if (spec.type === "text") continue;
+      // pattern: a typed value later in the same sentence, else earlier in it.
+      const sEnd = sentenceEnd(page.text, le);
+      const after = find(page.text.slice(le, sEnd)).filter((m) => !overlapsSuspicious(page, le + m.start, le + m.end))[0];
+      if (after !== undefined) {
+        out.push(candidate(page, ls, le + after.end, after, "pattern", `${spec.name}.label_sentence`, label));
+        continue;
+      }
+      // A value before its label ("sixty (60) days' notice", "a 5% increase") is read only for days and percent.
+      const sStart = sentenceStart(page.text, ls);
+      const beforeAll = spec.type === "days" || spec.type === "percent" ? find(page.text.slice(sStart, ls)) : [];
+      const before = beforeAll[beforeAll.length - 1];
+      if (before !== undefined && !overlapsSuspicious(page, sStart + before.start, sStart + before.end)) {
+        out.push(candidate(page, sStart + before.start, le, before, "pattern", `${spec.name}.label_sentence_before`, label));
+        continue;
+      }
+      // weak: the label ends its line and the value opens the next line.
+      if (page.text.slice(le, line.end).trim().replace(/[:\-–]$/, "") === "") {
+        const next = page.lines.find((l) => l.start > line.end);
+        if (next !== undefined && !next.suspicious) {
+          const m = find(next.text)[0];
+          if (m !== undefined && m.start <= 2) out.push(candidate(page, ls, next.start + m.end, m, "weak", `${spec.name}.next_line`, label));
+        }
+      }
+    }
+  }
+  if (spec.match_without_label === true) {
+    for (const m of find(page.text)) {
+      if (overlapsSuspicious(page, m.start, m.end)) {
+        ctx.ignored += 1;
+        continue;
+      }
+      if (out.some((c) => c.start <= m.start && m.end <= c.end)) continue;
+      out.push(candidate(page, m.start, m.end, m, "pattern", `${spec.name}.pattern`));
+    }
+  }
+  const kept = out.filter((c) => {
+    if (!excludedByContext(page, spec, c)) return true;
+    ctx.notes.add(`a match on page ${page.n} was dropped: its sentence mentions ${spec.exclude_context?.join(", ")}`);
+    return false;
+  });
+  return kept.map((c) => totalOrUnit(page, spec, c, find));
+}
+
+/** A negation shortly before a phrase, in the same clause ("does not renew automatically", "shall not be renewed"). */
+export function negatedBefore(text: string, start: number): boolean {
+  const before = text.slice(Math.max(0, start - 40), start);
+  const clause = before.split(/[.;:!?]/).pop() ?? before;
+  return /\b(not|no|never|neither|nor|without)\b(\s+\S+){0,3}\s*$/i.test(clause) || /n't\b(\s+\S+){0,3}\s*$/i.test(clause);
+}
+
+/**
+ * What follows a yes/no phrase on its line: a ticked box, an explicit answer after a colon, or a negation after the
+ * phrase. "unless" is not a negation: "renews automatically unless either party gives notice" is an auto-renewal.
+ */
+export function answerAfter(rest: string): { value: boolean; end: number; confidence: Confidence; rule: string } | null {
+  const box = /\[\s*[xX\u2713\u2714]\s*\]\s*(yes|no|true|false)\b|[\u2612\u2611]\s*(yes|no|true|false)\b/i.exec(rest);
+  if (box !== null) {
+    const word = (box[1] ?? box[2] ?? "").toLowerCase();
+    return { value: word === "yes" || word === "true", end: box.index + box[0].length, confidence: "exact-label", rule: "checkbox" };
+  }
+  // The answer word must end the line or be followed by punctuation: "Auto-renewal: No later than..." is not "No".
+  const END = String.raw`(?=[ \t]*(?:[.;,)\]]|$))`;
+  const no = new RegExp(String.raw`^[ \t]*(?:[:=\-\u2013][ \t]*|is[ \t]+)(no|none|n\/a|false|not applicable|excluded|not included|disabled|off|inactive)${END}`, "i").exec(rest);
+  if (no !== null) return { value: false, end: no[0].length, confidence: "exact-label", rule: "answer_no" };
+  const notApply = /^[ \t]*(?:(?:does|do|shall|will)[ \t]+not[ \t]+apply|(?:is|are)[ \t]+(?:not[ \t]+(?:applicable|included|offered)|excluded))\b/i.exec(rest);
+  if (notApply !== null) return { value: false, end: notApply[0].length, confidence: "pattern", rule: "phrase_not_applied" };
+  const yes = new RegExp(String.raw`^[ \t]*(?:[:=\-\u2013][ \t]*)(yes|true|applies|included|enabled|on|active)${END}`, "i").exec(rest);
+  if (yes !== null) return { value: true, end: yes[0].length, confidence: "exact-label", rule: "answer_yes" };
+  // A phrase used as a label with some other answer ("Auto-renewal: see Section 9") says nothing either way.
+  if (/^[ \t]*:[ \t]*\S/.test(rest)) return { value: true, end: 0, confidence: "weak", rule: "label_without_answer" };
+  return null;
+}
+
+function booleanCandidates(page: Page, spec: FieldSpec, ctx: Context): Candidate[] {
+  const out: Candidate[] = [];
+  const falseSpans: { start: number; end: number }[] = [];
+  const scan = (phrases: string[], value: boolean): void => {
+    for (const phrase of phrases) {
+      const re = phraseRegex(phrase);
+      if (re === null) continue;
+      for (const hit of page.text.matchAll(re)) {
+        const start = hit.index ?? 0;
+        const end = start + hit[0].length;
+        if (overlapsSuspicious(page, start, end)) {
+          ctx.ignored += 1;
+          continue;
+        }
+        if (value && falseSpans.some((s) => s.start < end && start < s.end)) continue;
+        // "does not renew automatically": a true phrase under a negation reads as false.
+        if (value && negatedBefore(page.text, start)) {
+          const from = Math.max(sentenceStart(page.text, start), start - 40);
+          const cut = page.text.slice(from, start).search(/\b(not|no|never|neither|nor|without)\b|\S+n't\b/i);
+          const s0 = cut < 0 ? from : from + cut;
+          falseSpans.push({ start: s0, end });
+          out.push(candidate(page, s0, end, { start: s0, end, value: false, display: "no" }, "pattern", `${spec.name}.negated_true_phrase`, phrase));
+          continue;
+        }
+        // "Auto-renew: No", "Auto-Renewal: [ ] Yes [X] No", "Auto-renewal does not apply".
+        const answer = value ? answerAfter(page.text.slice(end, lineAt(page, start)?.end ?? end)) : null;
+        if (answer !== null) {
+          if (!answer.value) falseSpans.push({ start, end: end + answer.end });
+          const c = candidate(page, start, end + answer.end, { start, end, value: answer.value, display: answer.value ? "yes" : "no" }, answer.confidence, `${spec.name}.${answer.rule}`, phrase);
+          out.push(c);
+          continue;
+        }
+        if (!value) falseSpans.push({ start, end });
+        out.push(candidate(page, start, end, { start, end, value, display: value ? "yes" : "no" }, "pattern", `${spec.name}.${value ? "true" : "false"}_phrase`, phrase));
+      }
+    }
+  };
+  scan(spec.false_phrases ?? [], false);
+  scan(spec.true_phrases ?? [], true);
+  return out;
+}
+
+function clauseCandidates(page: Page, spec: FieldSpec, ctx: Context): Candidate[] {
+  const out: Candidate[] = [];
+  for (const phrase of spec.phrases ?? []) {
+    const re = phraseRegex(phrase);
+    if (re === null) continue;
+    for (const hit of page.text.matchAll(re)) {
+      const start = hit.index ?? 0;
+      const end = start + hit[0].length;
+      if (overlapsSuspicious(page, start, end)) {
+        ctx.ignored += 1;
+        continue;
+      }
+      if (out.some((c) => c.start < end && start < c.end)) continue;
+      out.push(candidate(page, start, end, { start, end, value: phrase, display: phrase }, "pattern", `${spec.name}.phrase`, phrase));
+    }
+  }
+  return out;
+}
+
+const sameValue = (a: Candidate, b: Candidate): boolean => String(a.value).toLowerCase() === String(b.value).toLowerCase() && (a.currency ?? "") === (b.currency ?? "");
+
+function labelOrder(spec: FieldSpec, c: Candidate): number {
+  const list = spec.labels ?? spec.true_phrases ?? spec.phrases ?? [];
+  const i = c.label === undefined ? list.length : list.indexOf(c.label);
+  return i < 0 ? list.length : i;
+}
+
+export function extractField(doc: DocumentJson, spec: FieldSpec, ctx: Context): FieldResult {
+  const result: FieldResult = { name: spec.name, type: spec.type, status: "not found", candidates: 0 };
+  const readable = doc.pages.filter((p) => p.status === "ok" && p.text !== "");
+  const skipped = doc.pages.filter((p) => p.status !== "ok").map((p) => p.n);
+  if (readable.length === 0) {
+    result.status = "not assessed";
+    result.note = doc.not_assessed_reason ?? "no readable text";
+    return result;
+  }
+  const local: Context = { ignored: 0, notes: new Set() };
+  if (ctx.dateOrder !== undefined) local.dateOrder = ctx.dateOrder;
+  let all: Candidate[] = [];
+  for (const page of readable) {
+    if (spec.type === "boolean") all.push(...booleanCandidates(page, spec, local));
+    else if (spec.type === "clause") all.push(...clauseCandidates(page, spec, local));
+    else all.push(...labelCandidates(page, spec, local));
+  }
+  ctx.ignored += local.ignored;
+  for (const c of all) {
+    const page = readable.find((p) => p.n === c.page);
+    if (page !== undefined) contextFlags(doc, page, c);
+  }
+  // Drop exact duplicates (two labels hitting the same value span).
+  all = all.filter((c, i) => all.findIndex((d) => d.page === c.page && d.start === c.start && d.end === c.end && sameValue(c, d)) === i);
+  all.sort((a, b) => RANK[a.confidence] - RANK[b.confidence] || labelOrder(spec, a) - labelOrder(spec, b) || a.page - b.page || a.start - b.start);
+  result.candidates = all.length;
+  const notes = [...local.notes];
+  if (local.ignored > 0) notes.push(`${local.ignored} match(es) on instruction-like lines ignored`);
+  if (skipped.length > 0) notes.push(`pages ${skipped.join(", ")} not assessed`);
+  if (notes.length > 0) result.note = notes.join("; ");
+  if (spec.type === "clause") {
+    if (all.length === 0) return result;
+    all.sort((a, b) => a.page - b.page || a.start - b.start);
+    result.status = "found";
+    result.matches = all;
+    result.value = [...new Set(all.map((c) => String(c.value)))].join("; ");
+    result.display = result.value;
+    return result;
+  }
+  const best = all[0];
+  if (best === undefined) return result;
+  result.status = "found";
+  for (const key of ["value", "display", "unit", "currency", "days", "page", "start", "end", "text", "confidence", "rule", "label", "flags"] as const) {
+    if (best[key] !== undefined) (result as unknown as Record<string, unknown>)[key] = best[key];
+  }
+  // A plain weak match (a value on the next line) is not a conflict; one lowered for its context is.
+  const conflicts = all.filter((c) => c !== best && (c.confidence !== "weak" || c.flags !== undefined) && !sameValue(c, best));
+  if (conflicts.length > 0) result.conflicts = conflicts;
+  return result;
+}
+
+function addDays(iso: string, days: number): string | null {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (y === undefined || m === undefined || d === undefined) return null;
+  const date = new Date(Date.UTC(y, m - 1, d + days));
+  return isoDate(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate());
+}
+
+function addMonths(iso: string, months: number): string | null {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (y === undefined || m === undefined || d === undefined) return null;
+  const date = new Date(Date.UTC(y, m - 1 + months, d));
+  return isoDate(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate());
+}
+
+/** Derived values that were not computed, and why. */
+export function skippedDerivations(fields: FieldResult[]): SkippedDerivation[] {
+  const out: SkippedDerivation[] = [];
+  const found = (name: string): FieldResult | undefined => fields.find((f) => f.name === name && f.status === "found");
+  const unclear = ["start_date", "end_date", "term_length", "notice_period"].filter((n) => (found(n)?.flags ?? []).some((x) => x.startsWith("ambiguous")));
+  if (unclear.length > 0) out.push({ name: "end_date, notice_deadline", reason: `${unclear.join(", ")} ${unclear.length === 1 ? "has" : "have"} two readings; nothing is computed from an ambiguous value (pass --date-order for dates)` });
+  if (found("notice_period")?.unit === "business_days") {
+    out.push({ name: "notice_deadline", reason: "the notice period is in business days; counting them back needs the governing holiday calendar, so no calendar date is given" });
+  }
+  return out;
+}
+
+const isAmbiguous = (f: FieldResult | undefined): boolean => (f?.flags ?? []).some((x) => x.startsWith("ambiguous"));
+
+export function deriveFields(fields: FieldResult[]): Derived[] {
+  const get = (name: string): FieldResult | undefined => {
+    const f = fields.find((x) => x.name === name && x.status === "found");
+    return isAmbiguous(f) ? undefined : f;
+  };
+  const out: Derived[] = [];
+  const start = get("start_date");
+  const term = get("term_length");
+  let end = get("end_date")?.value;
+  const endFrom = ["end_date"];
+  if (end === undefined && start !== undefined && term !== undefined && typeof term.value === "number") {
+    const computed = addMonths(String(start.value), term.value);
+    const last = computed === null ? null : addDays(computed, -1);
+    if (last !== null) {
+      out.push({ name: "end_date", value: last, from: ["start_date", "term_length"], method: "start date + term months - 1 day (no end date was stated)" });
+      end = last;
+      endFrom.splice(0, 1, "start_date", "term_length");
+    }
+  }
+  const notice = get("notice_period");
+  if (end !== undefined && notice !== undefined && typeof notice.value === "number" && notice.unit !== "business_days") {
+    const deadline = addDays(String(end), -notice.value);
+    if (deadline !== null) out.push({ name: "notice_deadline", value: deadline, from: [...endFrom, "notice_period"], method: "end date - notice period days (check how the contract counts days)" });
+  }
+  return out;
+}
+
+export function extractFields(doc: DocumentJson, schema: Schema, schemaSource: string): FieldsJson {
+  const ctx: Context = { ignored: 0, notes: new Set() };
+  const dateOrder: DateOrder = doc.date_order ?? "ambiguous";
+  if (dateOrder !== "ambiguous") ctx.dateOrder = dateOrder;
+  const fields = schema.fields.map((spec) => extractField(doc, spec, ctx));
+  return {
+    schema_version: SCHEMA_VERSION,
+    document: { name: doc.source.name, sha256: doc.source.sha256 },
+    schema_source: schemaSource,
+    schema,
+    fields,
+    derived: deriveFields(fields),
+    derived_skipped: skippedDerivations(fields),
+    date_order: dateOrder,
+    ignored_on_instruction_like_lines: ctx.ignored,
+    summary: {
+      found: fields.filter((f) => f.status === "found").length,
+      not_found: fields.filter((f) => f.status === "not found").length,
+      not_assessed: fields.filter((f) => f.status === "not assessed").length,
+      weak: fields.filter((f) => f.confidence === "weak").length,
+      with_conflicts: fields.filter((f) => (f.conflicts?.length ?? 0) > 0).length,
+    },
+  };
+}

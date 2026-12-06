@@ -1,0 +1,94 @@
+{
+  "as_of": "2026-12-01",
+  "products": 10,
+  "rules": 13,
+  "counts": {
+    "no_list_price": 1,
+    "expired_rule": 1,
+    "inactive_in_bundle": 1,
+    "rule_names_unknown_sku": 1,
+    "tier_over_limit": 2
+  },
+  "findings": [
+    {
+      "check": "no_list_price",
+      "severity": "medium",
+      "subject": "DATA-EXPORT",
+      "detail": "active, with no list price: every quote line needs an agreed unit price"
+    },
+    {
+      "check": "expired_rule",
+      "severity": "medium",
+      "subject": "Autumn promotion",
+      "detail": "ended 2025-11-30 but is still marked active; quotes starting after that date skip it"
+    },
+    {
+      "check": "inactive_in_bundle",
+      "severity": "medium",
+      "subject": "Reporting pack",
+      "detail": "package holds the inactive product LEGACY-RPT"
+    },
+    {
+      "check": "rule_names_unknown_sku",
+      "severity": "high",
+      "subject": "Partner add-on bundle",
+      "detail": "names PARTNER-AUDIT, not in the catalogue"
+    },
+    {
+      "check": "tier_over_limit",
+      "severity": "medium",
+      "subject": "SEAT",
+      "detail": "a tier price of 270 against a list price of 360, with term 5% + package 3%, 31.00% off list, above the 20% limit (Rep discount limit): every quote that reaches it waits for approval, though no one agreed a discount; raise the limit for it or the tier price"
+    },
+    {
+      "check": "tier_over_limit",
+      "severity": "low",
+      "subject": "API-CALLS",
+      "detail": "units in the top graduated band are priced at 0.001 against a list price of 0.002, 50.00% off list, above the 20% limit (Rep discount limit): every quote that reaches it waits for approval, though no one agreed a discount; raise the limit for it or the tier price"
+    }
+  ],
+  "recommendations": [
+    {
+      "when": "this week",
+      "what": "Make the volume tier prices and the discount limits agree",
+      "why": "2 products (SEAT, API-CALLS) have tier prices further below list than their limit, so every quote at that volume waits for approval though nobody agreed a discount",
+      "measure": "quotes waiting for approval only because of a tier price",
+      "owner": "RevOps and finance",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "when": "this week",
+      "what": "Point each rule at products that exist",
+      "why": "rules name SKUs or families that are not in the catalogue (Partner add-on bundle); those parts of the rule never apply",
+      "measure": "rules naming unknown SKUs or families",
+      "owner": "RevOps",
+      "effort": "S"
+    },
+    {
+      "when": "this quarter",
+      "what": "Set a list price on every active product, or mark it inactive",
+      "why": "1 active product (DATA-EXPORT) has no list price, so every quote line for them is a hand-typed price no limit compares with list",
+      "measure": "active products with no list price",
+      "owner": "RevOps and product",
+      "effort": "S"
+    },
+    {
+      "when": "this quarter",
+      "what": "Take inactive products out of bundles and packages, or bring them back",
+      "why": "bundles or packages hold inactive products (Reporting pack), so quotes built from them carry warnings or retired items",
+      "measure": "bundles and packages holding inactive products",
+      "owner": "RevOps",
+      "effort": "S"
+    },
+    {
+      "when": "this quarter",
+      "what": "Retire expired rules, and align automatic discounts with the approval limit",
+      "why": "1 rule has ended (Autumn promotion)",
+      "measure": "expired rules still listed; quotes waiting for approval on automatic discounts only",
+      "owner": "RevOps",
+      "effort": "S",
+      "decision": false
+    }
+  ]
+}

@@ -13,6 +13,8 @@ CRM, quoting tool or billing system.
 | [`revops-pipeline-forecast`](skills/revops-pipeline-forecast/SKILL.md) | Is there enough real pipeline, which deals are at risk, and what will close? | ready |
 | [`revops-data-audit`](skills/revops-data-audit/SKILL.md) | How trustworthy is the CRM, and what fixes come first? | ready |
 | [`revops-dashboards`](skills/revops-dashboards/SKILL.md) | How do we show it: KPIs against target and the charts that explain them, as one readable page? | ready |
+| [`revops-cpq`](skills/revops-cpq/SKILL.md) | What does this quote cost, does any discount need approval, and can we produce and sign the order form? | ready |
+| [`revops-doc-extract`](skills/revops-doc-extract/SKILL.md) | What does the signed paper actually say: prices, term, renewal, notice and payment terms, with page citations? | ready |
 
 ## See the output first
 
@@ -23,6 +25,11 @@ or [`examples/deal-desk/report.md`](examples/deal-desk/report.md).
 [`examples/dashboards/`](examples/dashboards/) holds one self-contained HTML dashboard per skill
 plus a revenue overview (ARR bridge, bookings pace against commit, base and best case, retention,
 a customer journey). Download one and open it in a browser; it needs no server or network.
+
+[`examples/cpq/`](examples/cpq/) holds four priced quotes with their order forms (Markdown, HTML, PDF), a signed
+copy with its certificate page and audit chain, and the catalogue check.
+[`examples/doc-extract/`](examples/doc-extract/) holds what the extractor reads from sample order forms and an MSA
+excerpt: the fields with page citations, the section tree and the clean reading text.
 
 ## Try it in a minute
 
@@ -59,7 +66,18 @@ Then draw any of those outputs as a dashboard:
 python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/pipeline --out out/pipeline-dash
 ```
 
-Open `report.md` in each folder under `out/`, and `dashboard.html` in each dashboard folder. The scripts need Python 3.9+ and nothing
+Price a quote, make its order form, and read a contract back (TypeScript, Node 22.18+ or 24.2+, no npm install):
+
+```bash
+node skills/revops-cpq/scripts/price.ts --catalogue skills/revops-cpq/examples-input/products.csv \
+  --rules skills/revops-cpq/examples-input/price_rules.csv \
+  --quote skills/revops-cpq/examples-input/quote_annual.json --out out/cpq/quote
+node skills/revops-cpq/scripts/document.ts --quote out/cpq/quote/priced_quote.json --out out/cpq/document
+
+node skills/revops-doc-extract/scripts/parse.ts --in out/cpq/document/document.pdf --out out/extract
+```
+
+Open `report.md` in each folder under `out/`, and `dashboard.html` in each dashboard folder. The Python scripts need Python 3.9+ and nothing
 else; `openpyxl` is used only if you pass `.xlsx` files. Optional inputs not shown above (for
 example `--close-date-history` and `--snapshots` for the forecast, `--previous` for the data
 audit, `--config` for every skill) are listed in each SKILL.md.
@@ -98,8 +116,11 @@ file. Some check ideas were prompted by other open RevOps skill collections, cre
 # regenerate the sample data (deterministic), then the example dashboards
 for g in tools/make_*_data.py; do python3 "$g"; done
 python3 tools/make_dashboard_examples.py
-# run every skill's tests
-for d in skills/*/scripts; do (cd "$d" && python3 -m unittest -q); done
+# run every skill's tests: Python skills with unittest, TypeScript skills with node --test
+for d in skills/*/; do
+  if [ -f "$d/package.json" ]; then (cd "$d" && node --test "scripts/**/*.test.ts")
+  else (cd "$d/scripts" && python3 -m unittest -q); fi
+done
 ```
 
 ## How the skills fit together
@@ -111,6 +132,8 @@ revops-territories        balanced books, built on fit and potential
 revops-pipeline-forecast  coverage, deal risk, forecast
 revops-deal-desk          pricing discipline on the deals that close
 revops-dashboards         any of the above, or your own exports, as one page
+revops-cpq                price the quote, make the order form, record the signatures
+revops-doc-extract        read the signed paper back, with citations, to check the CRM
 ```
 
 ## Licence
@@ -118,3 +141,5 @@ revops-dashboards         any of the above, or your own exports, as one page
 MIT, © 2026 David M. Celekli, see [LICENSE](LICENSE). Not legal, tax or accounting advice.
 `revops-dashboards` bundles d3 (ISC) and follows Redash's grid and export format (BSD-2-Clause);
 both licences are in [`skills/revops-dashboards/third_party/`](skills/revops-dashboards/third_party/).
+`revops-doc-extract` bundles pdf.js (Apache-2.0). Every bundled project, and the projects whose ideas shaped the
+pack, are listed in [CREDITS.md](CREDITS.md).

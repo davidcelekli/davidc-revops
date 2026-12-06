@@ -1,0 +1,49 @@
+# Quote: Order form: Harbor Lane Analytics
+
+Status: **ready**. Template order\_form, USD, 12 months from 2027-01-01.
+
+## Totals
+
+| Measure | Amount |
+| --- | ---: |
+| Year 1 net | $43,200.00 |
+| List price of recurring lines (as priced) | $43,200.00 |
+| Discounts on recurring lines | $0.00 |
+| One-time items and credits | $0.00 |
+| **TCV** (every line, every year) | **$43,200.00** |
+| **ACV** (recurring net × 12 ÷ 12 term months) | **$43,200.00** |
+| Recurring lines at catalogue list price, for the months each year covers | $43,200.00 |
+| Effective discount vs catalogue list | 0.00% |
+
+TCV and ACV are the engine's sums of rounded lines. ACV is the recurring net per year of the term. The effective discount is the recurring lines' net against the same lines at catalogue list price for the months each year covers, so volume-tier prices, agreed prices and percentage discounts count and an uplift lowers it.
+
+## Year 1
+
+| SKU | Item | Quantity | Unit price | Discount | Total |
+| --- | --- | ---: | ---: | ---: | ---: |
+| PLAT-CORE | Core platform | 1 | $24,000.00 | - | $24,000.00 |
+| SEAT | User seat | 40 | $360.00 | - | $14,400.00 |
+| SSO | Single sign-on add-on | 1 | $4,800.00 | - | $4,800.00 |
+| | **Net** | | | | **$43,200.00** |
+
+Why each price is what it is:
+
+- SEAT: volume tier from 1 (Seat volume)
+
+## Approvals
+
+No discount is above a discount limit.
+
+## Warnings
+
+None.
+
+## Rules not applied
+
+- Autumn promotion (term\_discount): ended 2025-11-30, before the quote's start 2027-01-01.
+
+## Document readiness
+
+Every template variable has a value.
+
+Amounts are exact decimals, each line rounded half away from zero to the currency's minor unit; totals are sums of rounded lines. Not tax, legal or accounting advice.

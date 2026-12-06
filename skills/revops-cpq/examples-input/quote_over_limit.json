@@ -1,0 +1,22 @@
+{
+  "name": "Order form: Copperleaf Health",
+  "template": "order_form",
+  "currency": "USD",
+  "term_months": 12,
+  "start_on": "2027-01-15",
+  "lines": [
+    { "sku": "PLAT-CORE", "quantity": "1", "discount_percent": "30" },
+    { "sku": "SEAT", "quantity": "60" },
+    { "sku": "TRAIN", "quantity": "2", "discount_percent": "15" }
+  ],
+  "customer": { "name": "Copperleaf Health", "billing_address": "8 Example Row, Sampleville" },
+  "values": {
+    "seller_name": "Example Software Ltd", "seller_address": "1 Sample Street, Exampleton",
+    "order_number": "Q-2027-0115", "offer_expires": "2027-01-10", "billing_frequency": "Annually in advance",
+    "payment_terms": "Net 30", "agreement_date": "2026-09-01"
+  },
+  "signatories": [
+    { "role": "client", "name": "Lee Marsh", "email": "lee.marsh@example.com", "title": "COO" },
+    { "role": "provider", "name": "Sam Okafor", "email": "sam.okafor@example.org", "title": "VP Sales" }
+  ]
+}

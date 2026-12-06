@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Order form: Harbor Lane Analytics</title>
+<style>:root{color-scheme:light}
+*{box-sizing:border-box}
+html{background:#fff}
+body{margin:0;background:#fff;color:#17171c;font:14px/1.5 Helvetica,Arial,sans-serif}
+main{max-width:794px;margin:0 auto;padding:56px}
+.letterhead{display:flex;justify-content:space-between;gap:24px;border-bottom:2px solid #4338ca;padding-bottom:12px;margin-bottom:24px}
+.letterhead .name{font-weight:700;font-size:16px}
+.letterhead .line{color:#5d6070}
+.letterhead .reference{text-align:right;color:#5d6070}
+h1{text-align:center;font-size:24px;margin:24px 0}
+h2{font-size:16px;margin:28px 0 10px;padding-bottom:4px;border-bottom:1px solid #4338ca}
+p{margin:0 0 10px}
+table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:12px}
+th,td{border:1px solid #c0c0cc;padding:5px 7px;vertical-align:top;text-align:left}
+td.num,th.num{text-align:right;white-space:nowrap}
+.details td.label{background:#eef0fb;font-weight:700;width:22%}
+.pricing th{background:#4338ca;color:#fff;border-color:#4338ca}
+.pricing tbody tr:nth-child(even) td{background:#f7f8fc}
+.pricing tr.total td{border:none;background:#fff}
+.pricing tr.total td.amount,.pricing tr.total td.label{border:1px solid #c0c0cc;text-align:right}
+.pricing tr.net td.amount,.pricing tr.net td.label{background:#eef0fb;font-weight:700}
+.signatures td{height:30px}
+.signatures td:nth-child(odd){color:#5d6070;width:16%}
+.field{display:inline-block;min-width:180px;border-bottom:1px solid #17171c;color:#5d6070;font-size:11px}
+.signed{font-style:italic;font-size:15px}
+.page-break{border:none;border-top:1px dashed #c0c0cc;margin:28px 0}
+.banner{border:1px solid #c0c0cc;background:#f7f8fc;padding:8px 12px;margin-bottom:16px;font-size:12px;color:#5d6070}
+@page{size:A4;margin:16mm}
+@media print{main{padding:0;max-width:none}.page-break{break-after:page;border:none;margin:0}h2{break-after:avoid}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header class="letterhead"><div><div class="name">Example Software Ltd</div><div class="line">1 Sample Street, Exampleton</div></div><div class="reference">Reference: Order Q-2027-0101</div></header>
+<h1>Order Form</h1>
+<p><strong>Example terms, not legal advice.</strong> Replace them with your own reviewed wording before use.</p>
+<h2>Customer</h2>
+<table class="details"><tbody><tr><td class="label"><strong>Customer</strong></td><td>Harbor Lane Analytics</td><td class="label"><strong>Billing address</strong></td><td>12 Example Quay, Springfield</td></tr><tr><td class="label"><strong>Contact</strong></td><td>Dana Rivers</td><td class="label"><strong>Contact email</strong></td><td>dana.rivers@example.com</td></tr><tr><td class="label"><strong>Order number</strong></td><td>Q-2027-0101</td><td class="label"><strong>Offer valid until</strong></td><td>2026-12-31</td></tr></tbody></table>
+<h2>Subscription</h2>
+<table class="details"><tbody><tr><td class="label"><strong>Start date</strong></td><td>2027-01-01</td><td class="label"><strong>End date</strong></td><td>2027-12-31</td></tr><tr><td class="label"><strong>Term</strong></td><td>12 months</td><td class="label"><strong>Currency</strong></td><td>USD</td></tr><tr><td class="label"><strong>Billing</strong></td><td>Annually in advance</td><td class="label"><strong>Payment terms</strong></td><td>Net 30</td></tr></tbody></table>
+<h2>Pricing</h2>
+<p><strong>Year 1</strong></p>
+<table class="pricing"><thead><tr><th>SKU</th><th>Item</th><th class="num">Quantity</th><th class="num">Unit price</th><th class="num">Discount</th><th class="num">Total</th></tr></thead><tbody><tr><td>PLAT-CORE</td><td>Core platform</td><td class="num">1</td><td class="num">$24,000.00</td><td class="num">-</td><td class="num">$24,000.00</td></tr><tr><td>SEAT</td><td>User seat</td><td class="num">40</td><td class="num">$360.00</td><td class="num">-</td><td class="num">$14,400.00</td></tr><tr><td>SSO</td><td>Single sign-on add-on</td><td class="num">1</td><td class="num">$4,800.00</td><td class="num">-</td><td class="num">$4,800.00</td></tr><tr class="total"><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="label">List price</td><td class="amount num">$43,200.00</td></tr><tr class="total net"><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="label"><strong>Net total</strong></td><td class="amount num"><strong>$43,200.00</strong></td></tr></tbody></table>
+<h2>Commercial terms</h2>
+<p><strong>1. Fees</strong> The customer pays the net total of each year shown above, invoiced as set out under Billing and due within the payment terms. Taxes are added where they apply.</p>
+<p><strong>2. Term and renewal</strong> The subscription runs from the start date to the end date. Any renewal is agreed in a new order form.</p>
+<p><strong>3. More units</strong> Units added during the term are priced at the unit prices above, for the rest of the term, on a further order form.</p>
+<p><strong>4. Governing agreement</strong> This order form is made under the agreement between the parties dated 2026-11-02. Where the two differ, this order form decides for the items listed above.</p>
+<h2>Signatures</h2>
+<p>Each party signs to accept this order form.</p>
+<table class="signatures"><thead><tr><th><strong>Harbor Lane Analytics</strong></th><th></th><th><strong>Example Software Ltd</strong></th><th></th></tr></thead><tbody><tr><td>Name</td><td>Dana Rivers</td><td>Name</td><td>Sam Okafor</td></tr><tr><td>Title</td><td>Head of Operations</td><td>Title</td><td>VP Sales</td></tr><tr><td>Signature</td><td><span class="field">signature (client)</span></td><td>Signature</td><td><span class="field">signature (provider)</span></td></tr><tr><td>Date</td><td><span class="field">date (client)</span></td><td>Date</td><td><span class="field">date (provider)</span></td></tr></tbody></table>
+</main>
+</body>
+</html>

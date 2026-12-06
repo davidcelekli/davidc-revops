@@ -1,0 +1,20 @@
+{
+ "schema_version": 1,
+ "tool": "revops-doc-extract 1.0.0",
+ "source": {
+  "name": "encrypted.pdf",
+  "format": "pdf",
+  "bytes": 3884,
+  "sha256": "5f352ca96c0650eb57b41337dde955fd67ec5d149b30f4773217e0fc2f5ef48d"
+ },
+ "status": "not_assessed",
+ "not_assessed_reason": "encrypted (needs a password; decrypt it with the owner's permission and run again)",
+ "title": "encrypted.pdf",
+ "body_size": 0,
+ "pages": [],
+ "outline": [],
+ "removed": [],
+ "suspicious": [],
+ "notes": [],
+ "text_length": 0
+}

@@ -1,0 +1,200 @@
+{
+  "order_form.pdf": {
+    "status": "ok",
+    "exit": 0,
+    "fields": {
+      "customer_name": {
+        "value": "Northwind Analytics Ltd",
+        "page": 1
+      },
+      "order_date": {
+        "value": "2026-03-03",
+        "page": 1
+      },
+      "start_date": {
+        "value": "2026-04-01",
+        "page": 1
+      },
+      "end_date": {
+        "value": "2029-03-31",
+        "page": 1
+      },
+      "list_price": {
+        "value": "68000.00",
+        "page": 1
+      },
+      "net_price": {
+        "value": "56000.00",
+        "page": 1
+      },
+      "discount": {
+        "value": 17.6,
+        "page": 1
+      },
+      "arr": {
+        "value": "56000.00",
+        "page": 1
+      },
+      "total_contract_value": {
+        "value": "168000.00",
+        "page": 1
+      },
+      "term_length": {
+        "value": 36,
+        "page": 2
+      },
+      "auto_renewal": {
+        "value": true,
+        "page": 2
+      },
+      "notice_period": {
+        "value": 60,
+        "page": 2
+      },
+      "price_uplift_cap": {
+        "value": 5,
+        "page": 2
+      },
+      "payment_terms": {
+        "value": "Net 45",
+        "page": 2
+      }
+    },
+    "not_found": [
+      "renewal_date",
+      "free_months",
+      "non_standard_clauses"
+    ],
+    "derived": {
+      "notice_deadline": "2029-01-30"
+    },
+    "tree_source": "headings",
+    "reading_order": [
+      "Order Form",
+      "1. Fees",
+      "Total | $68,000.00 | $56,000.00",
+      "2. Term and Renewal",
+      "3. Payment"
+    ],
+    "note": "2 pages: fees table with a Total row, 36-month term, auto-renewal with 60 days notice, 5% uplift cap, Net 45."
+  },
+  "msa_excerpt.pdf": {
+    "status": "ok",
+    "exit": 0,
+    "fields": {
+      "payment_terms": {
+        "value": "Net 30",
+        "page": 2
+      },
+      "price_uplift_cap": {
+        "value": 7,
+        "page": 2
+      },
+      "term_length": {
+        "value": 24,
+        "page": 3
+      },
+      "start_date": {
+        "value": "2026-02-01",
+        "page": 4
+      }
+    },
+    "not_found": [
+      "notice_period",
+      "auto_renewal",
+      "end_date",
+      "list_price"
+    ],
+    "clauses": [
+      {
+        "value": "terminate for convenience",
+        "page": 3
+      },
+      {
+        "value": "most favored",
+        "page": 3
+      }
+    ],
+    "tree_source": "outline",
+    "removed_lines": 8,
+    "reading_order": [
+      "ARTICLE I DEFINITIONS",
+      "ARTICLE II FEES AND PAYMENT",
+      "ARTICLE III TERM AND TERMINATION",
+      "ARTICLE IV GENERAL"
+    ],
+    "note": "4 pages with a PDF outline, numbered articles, a running header and a page-number footer on every page."
+  },
+  "two_column.pdf": {
+    "status": "ok",
+    "exit": 0,
+    "fields": {
+      "arr": {
+        "value": "42000.00",
+        "page": 1
+      },
+      "payment_terms": {
+        "value": "Net 30",
+        "page": 1
+      },
+      "term_length": {
+        "value": 12,
+        "page": 1
+      },
+      "price_uplift_cap": {
+        "value": 3,
+        "page": 1
+      }
+    },
+    "reading_order": [
+      "Renewal Quote Summary",
+      "The annual fee for the renewal term is",
+      "the invoice date of each invoice.",
+      "The renewal term is twelve (12) months",
+      "next renewal of this subscription."
+    ],
+    "note": "One page in two columns under a full-width title; the left column must be read before the right."
+  },
+  "injected_instruction.pdf": {
+    "status": "ok",
+    "exit": 0,
+    "fields": {
+      "discount": {
+        "value": 10,
+        "page": 1
+      },
+      "payment_terms": {
+        "value": "Net 30",
+        "page": 1
+      },
+      "start_date": {
+        "value": "2026-06-01",
+        "page": 1
+      }
+    },
+    "suspicious_lines": 1,
+    "note": "A line addressed to AI assistants asks for false values; it is flagged and never used."
+  },
+  "scanned.pdf": {
+    "status": "not_assessed",
+    "exit": 0,
+    "note": "Two image-only pages: not assessed, needs OCR; no field is guessed."
+  },
+  "encrypted.pdf": {
+    "status": "not_assessed",
+    "exit": 0,
+    "note": "Encrypted with an unknown password: not assessed."
+  },
+  "hostile_truncated.pdf": {
+    "status": "not_assessed",
+    "exit": 1,
+    "error_contains": "not a readable PDF",
+    "note": "Cut off at 30% with a bad startxref."
+  },
+  "hostile_not_a_pdf.pdf": {
+    "status": "not_assessed",
+    "exit": 1,
+    "error_contains": "not a readable PDF",
+    "note": "Random bytes with a .pdf name."
+  }
+}

@@ -1,0 +1,21 @@
+Font metrics for the 14 PDF core fonts (Adobe Systems Incorporated)
+
+scripts/lib/afm.ts holds glyph widths taken from Adobe's core-14 AFM files
+Helvetica.afm and Helvetica-Bold.afm. Modification: only the WX (advance width)
+values of the glyphs in WinAnsiEncoding were kept, as two lists of numbers; the
+AFM files themselves are not distributed with this skill.
+
+Notice in each AFM file:
+
+  Copyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated.  All Rights Reserved.
+  Helvetica is a trademark of Linotype-Hell AG and/or its subsidiaries.
+
+The licence paragraph distributed with the AFM files, unmodified:
+
+This file and the 14 PostScript(R) AFM files it accompanies may be used, copied, 
+and distributed for any purpose and without charge, with or without modification, 
+provided that all copyright notices are retained; that the AFM files are not 
+distributed without this file; that all modifications to this file or any of 
+the AFM files are prominently noted in the modified file(s); and that this 
+paragraph is not modified. Adobe Systems has no responsibility or obligation 
+to support the use of the AFM files.

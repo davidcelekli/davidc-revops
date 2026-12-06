@@ -1,0 +1,445 @@
+{
+ "schema_version": 1,
+ "tool": "revops-doc-extract 1.0.0",
+ "source": {
+  "name": "msa_excerpt.pdf",
+  "format": "pdf",
+  "bytes": 4567,
+  "sha256": "d5a092cf4b682a9aabe4ef31678854a80fb44a8c2ab4322df225e8b6647058a6"
+ },
+ "status": "ok",
+ "title": "Master Subscription Agreement",
+ "body_size": 10,
+ "pages": [
+  {
+   "n": 1,
+   "width": 612,
+   "height": 792,
+   "status": "ok",
+   "text": "Master Subscription Agreement\n\nThis Master Subscription Agreement is entered into by Contoso Cloud Inc. and Fabrikam Retail GmbH.\n\nARTICLE I DEFINITIONS\n\n1.1 \"Order Form\" means an ordering document signed by both parties that refers to this Agreement.\n\n1.2 \"Services\" means the hosted software described in an Order Form.",
+   "offset": 0,
+   "columns": 1,
+   "lines": [
+    {
+     "text": "Master Subscription Agreement",
+     "start": 0,
+     "end": 29,
+     "x": 72,
+     "y": 720,
+     "size": 16,
+     "bold": true,
+     "column": 0
+    },
+    {
+     "text": "This Master Subscription Agreement is entered into by Contoso Cloud Inc. and Fabrikam Retail GmbH.",
+     "start": 31,
+     "end": 129,
+     "x": 72,
+     "y": 696,
+     "size": 10,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "ARTICLE I DEFINITIONS",
+     "start": 131,
+     "end": 152,
+     "x": 72,
+     "y": 668,
+     "size": 11,
+     "bold": true,
+     "column": 0
+    },
+    {
+     "text": "1.1 \"Order Form\" means an ordering document signed by both parties that refers to this Agreement.",
+     "start": 154,
+     "end": 251,
+     "x": 72,
+     "y": 646,
+     "size": 10,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "1.2 \"Services\" means the hosted software described in an Order Form.",
+     "start": 253,
+     "end": 321,
+     "x": 72,
+     "y": 632,
+     "size": 10,
+     "bold": false,
+     "column": 0
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "heading",
+     "start": 0,
+     "end": 29,
+     "lines": [
+      0
+     ],
+     "title": "Master Subscription Agreement",
+     "level": 1
+    },
+    {
+     "kind": "paragraph",
+     "start": 31,
+     "end": 129,
+     "lines": [
+      1
+     ]
+    },
+    {
+     "kind": "heading",
+     "start": 131,
+     "end": 152,
+     "lines": [
+      2
+     ],
+     "title": "ARTICLE I DEFINITIONS",
+     "level": 2,
+     "numbering": "ARTICLE I"
+    },
+    {
+     "kind": "paragraph",
+     "start": 154,
+     "end": 251,
+     "lines": [
+      3
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "start": 253,
+     "end": 321,
+     "lines": [
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "width": 612,
+   "height": 792,
+   "status": "ok",
+   "text": "ARTICLE II FEES AND PAYMENT\n\n2.1 Fees are stated in each Order Form and are payable in US dollars.\n\n2.2 Payment Terms. Customer shall pay each invoice within thirty (30) days of the invoice date (Net 30).\n\n2.3 Fees may increase at renewal by no more than seven percent (7%).",
+   "offset": 323,
+   "columns": 1,
+   "lines": [
+    {
+     "text": "ARTICLE II FEES AND PAYMENT",
+     "start": 0,
+     "end": 27,
+     "x": 72,
+     "y": 720,
+     "size": 11,
+     "bold": true,
+     "column": 0
+    },
+    {
+     "text": "2.1 Fees are stated in each Order Form and are payable in US dollars.",
+     "start": 29,
+     "end": 98,
+     "x": 72,
+     "y": 698,
+     "size": 10,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "2.2 Payment Terms. Customer shall pay each invoice within thirty (30) days of the invoice date (Net 30).",
+     "start": 100,
+     "end": 204,
+     "x": 72,
+     "y": 684,
+     "size": 10,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "2.3 Fees may increase at renewal by no more than seven percent (7%).",
+     "start": 206,
+     "end": 274,
+     "x": 72,
+     "y": 670,
+     "size": 10,
+     "bold": false,
+     "column": 0
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "heading",
+     "start": 0,
+     "end": 27,
+     "lines": [
+      0
+     ],
+     "title": "ARTICLE II FEES AND PAYMENT",
+     "level": 2,
+     "numbering": "ARTICLE II"
+    },
+    {
+     "kind": "paragraph",
+     "start": 29,
+     "end": 98,
+     "lines": [
+      1
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "start": 100,
+     "end": 204,
+     "lines": [
+      2
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "start": 206,
+     "end": 274,
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "width": 612,
+   "height": 792,
+   "status": "ok",
+   "text": "ARTICLE III TERM AND TERMINATION\n\n3.1 This Agreement starts on the Effective Date and continues for an initial term of twenty-four (24) months.\n\n3.2 Either party may terminate for convenience on ninety (90) days written notice.\n\n3.3 Customer receives most favored customer pricing for the Services.",
+   "offset": 599,
+   "columns": 1,
+   "lines": [
+    {
+     "text": "ARTICLE III TERM AND TERMINATION",
+     "start": 0,
+     "end": 32,
+     "x": 72,
+     "y": 720,
+     "size": 11,
+     "bold": true,
+     "column": 0
+    },
+    {
+     "text": "3.1 This Agreement starts on the Effective Date and continues for an initial term of twenty-four (24) months.",
+     "start": 34,
+     "end": 143,
+     "x": 72,
+     "y": 698,
+     "size": 10,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "3.2 Either party may terminate for convenience on ninety (90) days written notice.",
+     "start": 145,
+     "end": 227,
+     "x": 72,
+     "y": 684,
+     "size": 10,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "3.3 Customer receives most favored customer pricing for the Services.",
+     "start": 229,
+     "end": 298,
+     "x": 72,
+     "y": 670,
+     "size": 10,
+     "bold": false,
+     "column": 0
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "heading",
+     "start": 0,
+     "end": 32,
+     "lines": [
+      0
+     ],
+     "title": "ARTICLE III TERM AND TERMINATION",
+     "level": 2,
+     "numbering": "ARTICLE III"
+    },
+    {
+     "kind": "paragraph",
+     "start": 34,
+     "end": 143,
+     "lines": [
+      1
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "start": 145,
+     "end": 227,
+     "lines": [
+      2
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "start": 229,
+     "end": 298,
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "width": 612,
+   "height": 792,
+   "status": "ok",
+   "text": "ARTICLE IV GENERAL\n\n4.1 This Agreement is governed by the laws of the State of New York.\nEffective Date: 2026-02-01",
+   "offset": 899,
+   "columns": 1,
+   "lines": [
+    {
+     "text": "ARTICLE IV GENERAL",
+     "start": 0,
+     "end": 18,
+     "x": 72,
+     "y": 720,
+     "size": 11,
+     "bold": true,
+     "column": 0
+    },
+    {
+     "text": "4.1 This Agreement is governed by the laws of the State of New York.",
+     "start": 20,
+     "end": 88,
+     "x": 72,
+     "y": 698,
+     "size": 10,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "Effective Date: 2026-02-01",
+     "start": 89,
+     "end": 115,
+     "x": 72,
+     "y": 684,
+     "size": 10,
+     "bold": false,
+     "column": 0
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "heading",
+     "start": 0,
+     "end": 18,
+     "lines": [
+      0
+     ],
+     "title": "ARTICLE IV GENERAL",
+     "level": 2,
+     "numbering": "ARTICLE IV"
+    },
+    {
+     "kind": "paragraph",
+     "start": 20,
+     "end": 115,
+     "lines": [
+      1,
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "outline": [
+  {
+   "title": "Master Subscription Agreement",
+   "page": 1,
+   "level": 1
+  },
+  {
+   "title": "ARTICLE I DEFINITIONS",
+   "page": 1,
+   "level": 2
+  },
+  {
+   "title": "ARTICLE II FEES AND PAYMENT",
+   "page": 2,
+   "level": 2
+  },
+  {
+   "title": "ARTICLE III TERM AND TERMINATION",
+   "page": 3,
+   "level": 2
+  },
+  {
+   "title": "ARTICLE IV GENERAL",
+   "page": 4,
+   "level": 2
+  }
+ ],
+ "removed": [
+  {
+   "page": 1,
+   "text": "Master Subscription Agreement - Confidential",
+   "y": 760,
+   "reason": "running header"
+  },
+  {
+   "page": 1,
+   "text": "Page 1 of 4",
+   "y": 30,
+   "reason": "running footer"
+  },
+  {
+   "page": 2,
+   "text": "Master Subscription Agreement - Confidential",
+   "y": 760,
+   "reason": "running header"
+  },
+  {
+   "page": 2,
+   "text": "Page 2 of 4",
+   "y": 30,
+   "reason": "running footer"
+  },
+  {
+   "page": 3,
+   "text": "Master Subscription Agreement - Confidential",
+   "y": 760,
+   "reason": "running header"
+  },
+  {
+   "page": 3,
+   "text": "Page 3 of 4",
+   "y": 30,
+   "reason": "running footer"
+  },
+  {
+   "page": 4,
+   "text": "Master Subscription Agreement - Confidential",
+   "y": 760,
+   "reason": "running header"
+  },
+  {
+   "page": 4,
+   "text": "Page 4 of 4",
+   "y": 30,
+   "reason": "running footer"
+  }
+ ],
+ "suspicious": [],
+ "notes": [
+  "Body text size 10 pt; headings found by size, bold font names and numbering."
+ ],
+ "text_length": 1014,
+ "network_attempts": 0
+}

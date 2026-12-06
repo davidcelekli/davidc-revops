@@ -1,0 +1,204 @@
+{
+  "template": "order_form",
+  "currency": "USD",
+  "term_months": 12,
+  "start_on": "2027-01-01",
+  "years": [
+    {
+      "key": "year_1",
+      "label": "Year 1",
+      "lines": [
+        {
+          "sku": "PLAT-CORE",
+          "quantity": "1"
+        },
+        {
+          "sku": "SEAT",
+          "quantity": "40"
+        },
+        {
+          "sku": "SSO",
+          "quantity": "1"
+        }
+      ]
+    }
+  ],
+  "customer": {
+    "name": "Harbor Lane Analytics",
+    "billing_address": "12 Example Quay, Springfield"
+  },
+  "values": {
+    "seller_name": "Example Software Ltd",
+    "seller_address": "1 Sample Street, Exampleton",
+    "order_number": "Q-2027-0101",
+    "offer_expires": "2026-12-31",
+    "billing_frequency": "Annually in advance",
+    "payment_terms": "Net 30",
+    "agreement_date": "2026-11-02"
+  },
+  "special_terms": [],
+  "sections": [
+    {
+      "kind": "header",
+      "name": "{{seller_name}}",
+      "lines": [
+        "{{seller_address}}"
+      ],
+      "reference": "Order {{order_number}}"
+    },
+    {
+      "kind": "title",
+      "text": "Order Form"
+    },
+    {
+      "kind": "text",
+      "body": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
+    },
+    {
+      "kind": "details",
+      "title": "Customer",
+      "columns": 2,
+      "rows": [
+        {
+          "label": "Customer",
+          "value": "{{customer.name}}"
+        },
+        {
+          "label": "Billing address",
+          "value": "{{customer.billing_address}}"
+        },
+        {
+          "label": "Contact",
+          "value": "{{client.name}}"
+        },
+        {
+          "label": "Contact email",
+          "value": "{{client.email}}"
+        },
+        {
+          "label": "Order number",
+          "value": "{{order_number}}"
+        },
+        {
+          "label": "Offer valid until",
+          "value": "{{offer_expires}}"
+        }
+      ]
+    },
+    {
+      "kind": "details",
+      "title": "Subscription",
+      "columns": 2,
+      "rows": [
+        {
+          "label": "Start date",
+          "value": "{{start_on}}"
+        },
+        {
+          "label": "End date",
+          "value": "{{end_on}}"
+        },
+        {
+          "label": "Term",
+          "value": "{{term}}"
+        },
+        {
+          "label": "Currency",
+          "value": "{{currency}}"
+        },
+        {
+          "label": "Billing",
+          "value": "{{billing_frequency}}"
+        },
+        {
+          "label": "Payment terms",
+          "value": "{{payment_terms}}"
+        }
+      ]
+    },
+    {
+      "kind": "pricing",
+      "key": "year_1",
+      "title": "Pricing",
+      "period": "Year 1",
+      "currency": "USD",
+      "columns": [
+        "sku",
+        "description",
+        "quantity",
+        "unit_price",
+        "discount",
+        "total"
+      ],
+      "items": [],
+      "show_list_total": true,
+      "show_discount_total": true
+    },
+    {
+      "kind": "terms",
+      "title": "Commercial terms",
+      "numbered": true,
+      "clauses": [
+        {
+          "heading": "Fees",
+          "text": "The customer pays the net total of each year shown above, invoiced as set out under Billing and due within the payment terms. Taxes are added where they apply."
+        },
+        {
+          "heading": "Term and renewal",
+          "text": "The subscription runs from the start date to the end date. Any renewal is agreed in a new order form."
+        },
+        {
+          "heading": "More units",
+          "text": "Units added during the term are priced at the unit prices above, for the rest of the term, on a further order form."
+        },
+        {
+          "heading": "Governing agreement",
+          "text": "This order form is made under the agreement between the parties dated {{agreement_date}}. Where the two differ, this order form decides for the items listed above."
+        }
+      ]
+    },
+    {
+      "kind": "signatures",
+      "title": "Signatures",
+      "intro": "Each party signs to accept this order form.",
+      "parties": [
+        {
+          "role": "client",
+          "label": "{{customer.name}}",
+          "lines": [
+            "name",
+            "title",
+            "signature",
+            "date"
+          ]
+        },
+        {
+          "role": "provider",
+          "label": "{{seller_name}}",
+          "lines": [
+            "name",
+            "title",
+            "signature",
+            "date"
+          ]
+        }
+      ]
+    }
+  ],
+  "approved": [],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dana Rivers",
+      "email": "dana.rivers@example.com",
+      "title": "Head of Operations"
+    },
+    {
+      "role": "provider",
+      "name": "Sam Okafor",
+      "email": "sam.okafor@example.org",
+      "title": "VP Sales"
+    }
+  ],
+  "name": "Order form: Harbor Lane Analytics"
+}

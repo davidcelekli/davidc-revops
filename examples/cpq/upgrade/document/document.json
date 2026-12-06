@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Amendment: Harbor Lane Analytics, Core to Pro",
+  "template": "amendment",
+  "date": "2027-05-01",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dana Rivers",
+      "email": "dana.rivers@example.com",
+      "title": "Head of Operations"
+    },
+    {
+      "role": "provider",
+      "name": "Sam Okafor",
+      "email": "sam.okafor@example.org",
+      "title": "VP Sales"
+    }
+  ],
+  "files": {
+    "document.md": "5361726744557c258e59024f2419565d770b38297d841b34b02b8ddc336f75b4",
+    "document.html": "33c92c36780beb3c0831bb8371e4f0fe09254b0119c79f893e2c58742403854f",
+    "document.pdf": "94305496ef5c415e4cd9c05e505a22bc8fde03f91bdd7dc59af8f5aba942c697"
+  },
+  "replaced_characters": []
+}

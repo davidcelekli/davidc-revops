@@ -1,0 +1,22 @@
+{
+  "name": "Order form: Harbor Lane Analytics",
+  "template": "order_form",
+  "currency": "USD",
+  "term_months": 12,
+  "start_on": "2027-01-01",
+  "lines": [
+    { "sku": "PLAT-CORE", "quantity": "1" },
+    { "sku": "SEAT", "quantity": "40" },
+    { "sku": "SSO", "quantity": "1" }
+  ],
+  "customer": { "name": "Harbor Lane Analytics", "billing_address": "12 Example Quay, Springfield" },
+  "values": {
+    "seller_name": "Example Software Ltd", "seller_address": "1 Sample Street, Exampleton",
+    "order_number": "Q-2027-0101", "offer_expires": "2026-12-31", "billing_frequency": "Annually in advance",
+    "payment_terms": "Net 30", "agreement_date": "2026-11-02"
+  },
+  "signatories": [
+    { "role": "client", "name": "Dana Rivers", "email": "dana.rivers@example.com", "title": "Head of Operations" },
+    { "role": "provider", "name": "Sam Okafor", "email": "sam.okafor@example.org", "title": "VP Sales" }
+  ]
+}

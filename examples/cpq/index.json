@@ -1,0 +1,76 @@
+{
+  "catalogue": {
+    "folder": "catalogue",
+    "findings": 6,
+    "files": [
+      "catalogue_report.md",
+      "catalogue_check.json"
+    ]
+  },
+  "annual": {
+    "quote": {
+      "folder": "annual/quote",
+      "status": "ready",
+      "tcv": "$43,200.00",
+      "acv": "$43,200.00"
+    },
+    "document": {
+      "folder": "annual/document",
+      "pages": 2,
+      "document_sha256": "f0c50a9b397fa10945db629e80e226cf4663b654c029dc25e0cadd0285f8482c"
+    },
+    "signed": {
+      "folder": "annual/signed",
+      "status": "complete",
+      "verified": true
+    }
+  },
+  "three_year": {
+    "quote": {
+      "folder": "three_year/quote",
+      "status": "ready",
+      "tcv": "$220,284.71",
+      "acv": "$73,428.24"
+    },
+    "document": {
+      "folder": "three_year/document",
+      "pages": 3,
+      "document_sha256": "2f68be33eb66bb1cea290813eb6c2d66ac172b23006e97113849944a78744703"
+    },
+    "signed": {
+      "folder": "three_year/signed",
+      "status": "complete",
+      "verified": true
+    }
+  },
+  "over_limit": {
+    "quote": {
+      "folder": "over_limit/quote",
+      "status": "needs_approval",
+      "tcv": "$42,650.00",
+      "acv": "$38,400.00"
+    },
+    "document": {
+      "folder": "over_limit/document",
+      "refused": true
+    }
+  },
+  "upgrade": {
+    "quote": {
+      "folder": "upgrade/quote",
+      "status": "ready",
+      "tcv": "$16,000.00",
+      "acv": "$48,000.00"
+    },
+    "document": {
+      "folder": "upgrade/document",
+      "pages": 2,
+      "document_sha256": "94305496ef5c415e4cd9c05e505a22bc8fde03f91bdd7dc59af8f5aba942c697"
+    },
+    "signed": {
+      "folder": "upgrade/signed",
+      "status": "complete",
+      "verified": true
+    }
+  }
+}

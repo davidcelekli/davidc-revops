@@ -1,0 +1,264 @@
+{
+ "schema_version": 1,
+ "tool": "revops-doc-extract 1.0.0",
+ "source": {
+  "name": "order_form.html",
+  "format": "html",
+  "bytes": 618,
+  "sha256": "eaf514e98d15eb333b100cb8f94f2e61df877671e9bdc7c7264906519ed87c7c"
+ },
+ "status": "ok",
+ "title": "Order Form",
+ "body_size": 0,
+ "pages": [
+  {
+   "n": 1,
+   "width": 1000,
+   "height": 1000,
+   "status": "ok",
+   "text": "# Order Form\n\nCustomer: Northwind Analytics Ltd.\n\nOrder Date: March 3, 2026\n\n## 1. Fees\n\nProduct | List Price | Net Price\nAnalytics Platform | $60,000.00 | $48,000.00\nTotal | $60,000.00 | $48,000.00\n\n## 2. Term\n\nThe Subscription Term is thirty-six (36) months. Payment terms: Net 45.",
+   "offset": 0,
+   "columns": 1,
+   "lines": [
+    {
+     "text": "# Order Form",
+     "start": 0,
+     "end": 12,
+     "x": 0,
+     "y": 0,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "Customer: Northwind Analytics Ltd.",
+     "start": 14,
+     "end": 48,
+     "x": 0,
+     "y": -2,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "Order Date: March 3, 2026",
+     "start": 50,
+     "end": 75,
+     "x": 0,
+     "y": -4,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "## 1. Fees",
+     "start": 77,
+     "end": 87,
+     "x": 0,
+     "y": -6,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "Product | List Price | Net Price",
+     "start": 89,
+     "end": 121,
+     "x": 0,
+     "y": -8,
+     "size": 0,
+     "bold": false,
+     "column": 0,
+     "cells": [
+      {
+       "text": "Product",
+       "start": 89,
+       "end": 96,
+       "col": 0
+      },
+      {
+       "text": "List Price",
+       "start": 99,
+       "end": 109,
+       "col": 1
+      },
+      {
+       "text": "Net Price",
+       "start": 112,
+       "end": 121,
+       "col": 2
+      }
+     ]
+    },
+    {
+     "text": "Analytics Platform | $60,000.00 | $48,000.00",
+     "start": 122,
+     "end": 166,
+     "x": 0,
+     "y": -9,
+     "size": 0,
+     "bold": false,
+     "column": 0,
+     "cells": [
+      {
+       "text": "Analytics Platform",
+       "start": 122,
+       "end": 140,
+       "col": 0
+      },
+      {
+       "text": "$60,000.00",
+       "start": 143,
+       "end": 153,
+       "col": 1
+      },
+      {
+       "text": "$48,000.00",
+       "start": 156,
+       "end": 166,
+       "col": 2
+      }
+     ]
+    },
+    {
+     "text": "Total | $60,000.00 | $48,000.00",
+     "start": 167,
+     "end": 198,
+     "x": 0,
+     "y": -10,
+     "size": 0,
+     "bold": false,
+     "column": 0,
+     "cells": [
+      {
+       "text": "Total",
+       "start": 167,
+       "end": 172,
+       "col": 0
+      },
+      {
+       "text": "$60,000.00",
+       "start": 175,
+       "end": 185,
+       "col": 1
+      },
+      {
+       "text": "$48,000.00",
+       "start": 188,
+       "end": 198,
+       "col": 2
+      }
+     ]
+    },
+    {
+     "text": "## 2. Term",
+     "start": 200,
+     "end": 210,
+     "x": 0,
+     "y": -12,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "The Subscription Term is thirty-six (36) months. Payment terms: Net 45.",
+     "start": 212,
+     "end": 283,
+     "x": 0,
+     "y": -14,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "heading",
+     "start": 0,
+     "end": 12,
+     "lines": [
+      0
+     ],
+     "title": "Order Form",
+     "level": 1
+    },
+    {
+     "kind": "paragraph",
+     "start": 14,
+     "end": 48,
+     "lines": [
+      1
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "start": 50,
+     "end": 75,
+     "lines": [
+      2
+     ]
+    },
+    {
+     "kind": "heading",
+     "start": 77,
+     "end": 87,
+     "lines": [
+      3
+     ],
+     "title": "1. Fees",
+     "level": 2,
+     "numbering": "1"
+    },
+    {
+     "kind": "table",
+     "start": 89,
+     "end": 198,
+     "lines": [
+      4,
+      5,
+      6
+     ],
+     "table": {
+      "header": [
+       "Product",
+       "List Price",
+       "Net Price"
+      ],
+      "rows": [
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "kind": "heading",
+     "start": 200,
+     "end": 210,
+     "lines": [
+      7
+     ],
+     "title": "2. Term",
+     "level": 2,
+     "numbering": "2"
+    },
+    {
+     "kind": "paragraph",
+     "start": 212,
+     "end": 283,
+     "lines": [
+      8
+     ]
+    }
+   ]
+  }
+ ],
+ "outline": [],
+ "removed": [],
+ "suspicious": [],
+ "notes": [
+  "1 table(s) on page 1; cells are separated by \" | \" in the text."
+ ],
+ "text_length": 283,
+ "network_attempts": 0
+}

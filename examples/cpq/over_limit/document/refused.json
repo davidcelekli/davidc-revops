@@ -1,0 +1,23 @@
+{
+  "error": "the document is refused until every discount over its limit is approved, every template variable has a value and every problem below is fixed",
+  "approvals_pending": [
+    {
+      "year": "Year 1",
+      "sku": "PLAT-CORE",
+      "discount_percent": "30",
+      "max_percent": "20",
+      "rule": "Rep discount limit",
+      "basis": "discount"
+    },
+    {
+      "year": "Year 1",
+      "sku": "TRAIN",
+      "discount_percent": "15",
+      "max_percent": "10",
+      "rule": "Services discount limit",
+      "basis": "discount"
+    }
+  ],
+  "missing_values": [],
+  "problems": []
+}

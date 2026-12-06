@@ -1,0 +1,101 @@
+/** The shapes every script shares. Inputs are checked by hand in inputs.ts; nothing here validates. */
+
+export const RULE_KINDS = ["volume_tier", "term_discount", "bundle", "package", "upgrade", "discount_limit", "minimum", "year_uplift"] as const;
+export type RuleKind = (typeof RULE_KINDS)[number];
+
+export interface Product {
+  sku: string;
+  name: string;
+  family: string | null;
+  description: string;
+  list_price: string | null;
+  unit: string;
+  billing: string | null;
+  active: boolean;
+  currency: string | null;
+}
+
+export interface Rule {
+  name: string;
+  kind: RuleKind;
+  skus: string[];
+  families: string[];
+  priority: number;
+  active: boolean;
+  starts_on: string | null;
+  ends_on: string | null;
+  config: Record<string, unknown>;
+}
+
+export interface UpgradeFrom { sku: string; quantity?: string; remaining_months: number }
+
+export interface QuoteLine {
+  sku: string;
+  quantity: string;
+  /** A price agreed for this line, instead of the list price and tiers. */
+  unit_price?: string;
+  /** A discount agreed for this line, instead of the rules' discounts. */
+  discount_percent?: string;
+  description?: string;
+  one_time?: boolean;
+  /** The package this line came in with (a package rule's name). */
+  package?: string;
+  /** This line replaces a product the customer has: credit what is left of it. */
+  upgrade_from?: UpgradeFrom;
+}
+
+export interface QuoteYear { key: string; label: string; period?: string; lines: QuoteLine[] }
+export interface SpecialTerm { heading?: string; text: string }
+export interface Approved { year: string; sku: string; discount_percent: string; by: string }
+export interface Signatory { role: string; name: string; email: string; title?: string; label?: string }
+
+export interface Quote {
+  /** What the quote is called; the document's title when given. */
+  name?: string;
+  template: string;
+  currency: string;
+  term_months: number;
+  start_on: string | null;
+  years: QuoteYear[];
+  /** Customer values, read in templates as {{customer.<key>}}. */
+  customer: Record<string, string>;
+  /** Other values, read as {{<key>}}. */
+  values: Record<string, string>;
+  special_terms: SpecialTerm[];
+  /** The quote's own copy of its template's sections, once taken (price.ts takes it). */
+  sections: Section[] | null;
+  approved: Approved[];
+  signatories: Signatory[];
+}
+
+/** One line as a pricing table shows it: decimal strings, never floats. */
+export interface PriceLine {
+  sku?: string;
+  description: string;
+  quantity: string;
+  unit_price: string;
+  discount_percent?: string;
+  one_time?: boolean;
+}
+
+// ------------------------------------------------------------------- sections
+
+export const PRICING_COLUMNS = ["sku", "description", "quantity", "unit_price", "discount", "total"] as const;
+export type PricingColumn = (typeof PRICING_COLUMNS)[number];
+export const SIGNATURE_LINES = ["name", "title", "email", "signature", "date"] as const;
+export type SignatureLine = (typeof SIGNATURE_LINES)[number];
+export const SECTION_KINDS = ["header", "title", "details", "pricing", "table", "text", "terms", "signatures", "page_break"] as const;
+
+export type Section =
+  | { kind: "header"; name: string; lines: string[]; reference?: string }
+  | { kind: "title"; text: string }
+  | { kind: "details"; title?: string; columns: 1 | 2; rows: { label: string; value: string }[] }
+  | { kind: "pricing"; key: string; title?: string; period?: string; currency: string; columns: PricingColumn[]; items: PriceLine[]; show_list_total: boolean; show_discount_total: boolean; note?: string }
+  | { kind: "table"; title?: string; columns: string[]; rows: string[][] }
+  | { kind: "text"; title?: string; body: string }
+  | { kind: "terms"; title?: string; numbered: boolean; clauses: { heading?: string; text: string }[] }
+  | { kind: "signatures"; title?: string; intro?: string; parties: { role: string; label: string; lines: SignatureLine[] }[] }
+  | { kind: "page_break" };
+
+export interface Role { slug: string; name: string; kind: "signer" | "cc"; step: number }
+export interface Template { slug: string; name: string; roles: Role[]; sections: Section[] }

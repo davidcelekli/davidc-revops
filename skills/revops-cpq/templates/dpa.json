@@ -1,0 +1,30 @@
+{
+  "slug": "dpa",
+  "name": "Data processing addendum",
+  "note": "Example terms, not legal advice. A data processing addendum must be written for the laws that apply to you.",
+  "roles": [
+    { "slug": "client", "name": "Customer", "kind": "signer", "step": 1 },
+    { "slug": "provider", "name": "Provider", "kind": "signer", "step": 2 }
+  ],
+  "sections": [
+    { "kind": "header", "name": "{{seller_name}}", "lines": ["{{seller_address}}"] },
+    { "kind": "title", "text": "Data Processing Addendum" },
+    { "kind": "text", "body": "**Example terms, not legal advice.** The laws that apply to your data decide what this document must say; have a lawyer write or review it." },
+    { "kind": "table", "title": "What is processed", "columns": ["Item", "Description"], "rows": [
+      ["Purpose", "Providing the services in the customer's order forms."],
+      ["Personal data", "Account and contact details of the customer's users, and personal data the customer puts into the services."],
+      ["Duration", "While the services are provided, then until the data is returned or deleted."]
+    ] },
+    { "kind": "terms", "title": "Terms", "clauses": [
+      { "heading": "Roles", "text": "{{customer.name}} decides why and how its personal data is processed; {{seller_name}} processes it for the customer." },
+      { "heading": "Instructions", "text": "The provider processes the data only as the customer instructs, in writing or through the services." },
+      { "heading": "Security", "text": "The provider protects the data with measures suited to the risk." },
+      { "heading": "Breaches", "text": "The provider tells the customer promptly after it learns of a breach affecting the data." },
+      { "heading": "End of service", "text": "When the services end, the provider returns or deletes the data, as the customer chooses." }
+    ] },
+    { "kind": "signatures", "title": "Signatures", "parties": [
+      { "role": "client", "label": "{{customer.name}}", "lines": ["name", "title", "signature", "date"] },
+      { "role": "provider", "label": "{{seller_name}}", "lines": ["name", "title", "signature", "date"] }
+    ] }
+  ]
+}

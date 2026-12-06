@@ -1,0 +1,32 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {},
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-2027-0101",
+      "quote_sha256": "9097704634eb0d98ca566b204fddc99600c551774f97c72c97f14fe5b29224c9",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dana Rivers",
+          "email": "dana.rivers@example.com"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sam Okafor",
+          "email": "sam.okafor@example.org"
+        }
+      ],
+      "document_sha256": "f0c50a9b397fa10945db629e80e226cf4663b654c029dc25e0cadd0285f8482c",
+      "manifest_sha256": "513efc79ad0235eda8bbbdd63b30d1adc0985fbbf641e18e351d83be2974df39",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "94f86c5acffa9ea94124e92af3e902b5747ea6d059943c5ac81f30931c185c65"
+    }
+  ]
+}

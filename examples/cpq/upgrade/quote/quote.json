@@ -1,0 +1,155 @@
+{
+  "template": "amendment",
+  "currency": "USD",
+  "term_months": 8,
+  "start_on": "2027-05-01",
+  "years": [
+    {
+      "key": "year_1",
+      "label": "Rest of term",
+      "period": "2027-05-01 to 2027-12-31",
+      "lines": [
+        {
+          "sku": "PLAT-PRO",
+          "quantity": "1",
+          "unit_price": "32000",
+          "description": "Pro platform, 8 months prorated",
+          "upgrade_from": {
+            "sku": "PLAT-CORE",
+            "remaining_months": 8
+          }
+        }
+      ]
+    }
+  ],
+  "customer": {
+    "name": "Harbor Lane Analytics",
+    "billing_address": "12 Example Quay, Springfield"
+  },
+  "values": {
+    "seller_name": "Example Software Ltd",
+    "seller_address": "1 Sample Street, Exampleton",
+    "order_number": "A-2027-0501",
+    "agreement_date": "2026-11-02"
+  },
+  "special_terms": [],
+  "sections": [
+    {
+      "kind": "header",
+      "name": "{{seller_name}}",
+      "lines": [
+        "{{seller_address}}"
+      ],
+      "reference": "Amendment {{order_number}}"
+    },
+    {
+      "kind": "title",
+      "text": "Amendment"
+    },
+    {
+      "kind": "text",
+      "body": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
+    },
+    {
+      "kind": "details",
+      "columns": 2,
+      "rows": [
+        {
+          "label": "Customer",
+          "value": "{{customer.name}}"
+        },
+        {
+          "label": "Agreement dated",
+          "value": "{{agreement_date}}"
+        },
+        {
+          "label": "Effective from",
+          "value": "{{start_on}}"
+        },
+        {
+          "label": "Runs until",
+          "value": "{{end_on}}"
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "body": "Only the items below change. Everything else in the customer's current order forms stays as it is, including the end date."
+    },
+    {
+      "kind": "pricing",
+      "key": "year_1",
+      "title": "What changes",
+      "period": "From the effective date",
+      "currency": "USD",
+      "columns": [
+        "sku",
+        "description",
+        "quantity",
+        "unit_price",
+        "discount",
+        "total"
+      ],
+      "items": [],
+      "show_list_total": true,
+      "show_discount_total": true
+    },
+    {
+      "kind": "terms",
+      "title": "Terms",
+      "numbered": true,
+      "clauses": [
+        {
+          "heading": "Credits",
+          "text": "A credit line above stands for the unused part of what the new item replaces. The net total is what the customer pays for the change."
+        },
+        {
+          "heading": "No other change",
+          "text": "This amendment changes nothing that is not listed above."
+        }
+      ]
+    },
+    {
+      "kind": "signatures",
+      "title": "Signatures",
+      "parties": [
+        {
+          "role": "client",
+          "label": "{{customer.name}}",
+          "lines": [
+            "name",
+            "title",
+            "signature",
+            "date"
+          ]
+        },
+        {
+          "role": "provider",
+          "label": "{{seller_name}}",
+          "lines": [
+            "name",
+            "title",
+            "signature",
+            "date"
+          ]
+        }
+      ]
+    }
+  ],
+  "approved": [],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dana Rivers",
+      "email": "dana.rivers@example.com",
+      "title": "Head of Operations"
+    },
+    {
+      "role": "provider",
+      "name": "Sam Okafor",
+      "email": "sam.okafor@example.org",
+      "title": "VP Sales"
+    }
+  ],
+  "name": "Amendment: Harbor Lane Analytics, Core to Pro"
+}

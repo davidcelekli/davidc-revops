@@ -1,0 +1,492 @@
+/**
+ * Layout: text items with positions -> lines in reading order -> blocks (headings, paragraphs, tables) -> one
+ * canonical text per page with every line, cell and block span pointing into it. Pure.
+ *
+ * Steps per page: cluster items into rows by baseline; split rows into segments at wide gaps; look for a
+ * column gutter (a vertical strip in the middle of the page no segment crosses, with wide text on both sides,
+ * so narrow table cells are not mistaken for columns); read left column then right column between full-width
+ * rows; drop lines repeated at the same place on most pages (running headers and footers); then classify
+ * headings by size, weight and numbering, and group aligned multi-cell rows into tables.
+ */
+import type { Block, Cell, Line, Page, Removed, Suspicious } from "./model.ts";
+import type { RawItem, RawPage } from "./pdf_read.ts";
+
+export interface Seg {
+  text: string;
+  x0: number;
+  x1: number;
+  size: number;
+  bold: boolean;
+}
+
+export interface ProtoLine {
+  segs: Seg[];
+  y: number;
+  size: number;
+  bold: boolean;
+  column: number;
+  /** Markdown heading level when the source marks it. */
+  headingHint?: number;
+  /** Text formats: the line as written (cells still split for tables). */
+  raw?: string;
+}
+
+export interface ProtoPage {
+  n: number;
+  width: number;
+  height: number;
+  lines: ProtoLine[];
+  columns: number;
+  status: "ok" | "not_assessed";
+  reason?: string;
+}
+
+const median = (values: number[]): number => {
+  if (values.length === 0) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 === 1 ? (sorted[mid] ?? 0) : ((sorted[mid - 1] ?? 0) + (sorted[mid] ?? 0)) / 2;
+};
+
+function joinItems(items: RawItem[]): Seg {
+  let text = "";
+  let end = Number.NEGATIVE_INFINITY;
+  let size = 0;
+  let chars = 0;
+  let boldChars = 0;
+  for (const item of items) {
+    const gap = item.x - end;
+    if (text !== "" && gap > 0.2 * item.size && !/\s$/.test(text) && !/^\s/.test(item.s)) text += " ";
+    text += item.s;
+    end = Math.max(end, item.x + item.w);
+    const n = item.s.trim().length;
+    chars += n;
+    size += item.size * n;
+    if (item.bold) boldChars += n;
+  }
+  const first = items[0] as RawItem;
+  return {
+    text: text.replace(/\s+/g, " ").trim(),
+    x0: first.x,
+    x1: end,
+    size: chars > 0 ? Math.round((size / chars) * 100) / 100 : first.size,
+    bold: chars > 0 && boldChars === chars,
+  };
+}
+
+/** Rows of items sharing a baseline, top to bottom, each split into segments at wide gaps. */
+export function rowsOf(items: RawItem[]): { y: number; segs: Seg[] }[] {
+  const sorted = [...items].sort((a, b) => b.y - a.y || a.x - b.x);
+  const rows: { y: number; size: number; items: RawItem[] }[] = [];
+  for (const item of sorted) {
+    const row = rows[rows.length - 1];
+    if (row !== undefined && Math.abs(row.y - item.y) <= Math.max(1.5, 0.35 * Math.min(row.size, item.size))) {
+      row.items.push(item);
+      row.size = Math.max(row.size, item.size);
+    } else rows.push({ y: item.y, size: item.size, items: [item] });
+  }
+  return rows.map((row) => {
+    const byX = [...row.items].sort((a, b) => a.x - b.x);
+    const segs: Seg[] = [];
+    let current: RawItem[] = [];
+    let end = Number.NEGATIVE_INFINITY;
+    for (const item of byX) {
+      const gap = item.x - end;
+      if (current.length > 0 && gap > Math.max(1.5 * item.size, 9)) {
+        segs.push(joinItems(current));
+        current = [];
+      }
+      current.push(item);
+      end = Math.max(end, item.x + item.w);
+    }
+    if (current.length > 0) segs.push(joinItems(current));
+    return { y: row.y, segs: segs.filter((s) => s.text !== "") };
+  }).filter((row) => row.segs.length > 0);
+}
+
+/** A column gutter: the widest strip in the middle of the page that no ordinary segment crosses. */
+export function findGutter(rows: { y: number; segs: Seg[] }[], width: number): { from: number; to: number } | null {
+  const segs = rows.flatMap((row) => row.segs.map((seg) => ({ ...seg, y: row.y })));
+  const ordinary = segs.filter((seg) => seg.x1 - seg.x0 < 0.6 * width);
+  const lo = 0.25 * width;
+  const hi = 0.75 * width;
+  const spans = ordinary.map((seg) => [Math.max(lo, seg.x0), Math.min(hi, seg.x1)] as const).filter(([a, b]) => b > a).sort((a, b) => a[0] - b[0]);
+  let best: { from: number; to: number } | null = null;
+  let cursor = lo;
+  const consider = (from: number, to: number): void => {
+    if (to - from >= 12 && (best === null || to - from > best.to - best.from)) best = { from, to };
+  };
+  for (const [a, b] of spans) {
+    if (a > cursor) consider(cursor, a);
+    cursor = Math.max(cursor, b);
+  }
+  if (hi > cursor) consider(cursor, hi);
+  if (best === null) return null;
+  const gutter: { from: number; to: number } = best;
+  const left = ordinary.filter((seg) => seg.x1 <= gutter.from + 0.5);
+  const right = ordinary.filter((seg) => seg.x0 >= gutter.to - 0.5);
+  if (left.length < 3 || right.length < 3) return null;
+  // Narrow pieces on either side are table cells or label/value pairs, not a second column of prose.
+  if (median(left.map((s) => s.x1 - s.x0)) < 0.18 * width || median(right.map((s) => s.x1 - s.x0)) < 0.18 * width) return null;
+  const range = (list: { y: number }[]): [number, number] => [Math.min(...list.map((s) => s.y)), Math.max(...list.map((s) => s.y))];
+  const [l0, l1] = range(left);
+  const [r0, r1] = range(right);
+  const overlap = Math.min(l1, r1) - Math.max(l0, r0);
+  if (overlap < 0.5 * Math.min(l1 - l0, r1 - r0)) return null;
+  return gutter;
+}
+
+function protoFromSegs(segs: Seg[], y: number, column: number): ProtoLine {
+  const chars = segs.reduce((n, s) => n + s.text.length, 0) || 1;
+  const size = Math.round((segs.reduce((n, s) => n + s.size * s.text.length, 0) / chars) * 100) / 100;
+  return { segs, y, size, bold: segs.every((s) => s.bold), column };
+}
+
+/** Lines of one PDF page in reading order. */
+export function protoPage(raw: RawPage): ProtoPage {
+  const base = { n: raw.n, width: raw.width, height: raw.height };
+  if (raw.error !== undefined) return { ...base, lines: [], columns: 1, status: "not_assessed", reason: `page could not be read: ${raw.error}` };
+  if (raw.items.length === 0) {
+    const reason = raw.images > 0 ? "needs OCR (image only, no text layer)" : "no text on this page";
+    return { ...base, lines: [], columns: 1, status: raw.images > 0 ? "not_assessed" : "ok", reason };
+  }
+  const rows = rowsOf(raw.items);
+  const gutter = findGutter(rows, raw.width);
+  const lines: ProtoLine[] = [];
+  if (gutter === null) {
+    for (const row of rows) lines.push(protoFromSegs(row.segs, row.y, 0));
+    return { ...base, lines, columns: 1, status: "ok" };
+  }
+  let left: ProtoLine[] = [];
+  let right: ProtoLine[] = [];
+  const flush = (): void => {
+    lines.push(...left, ...right);
+    left = [];
+    right = [];
+  };
+  for (const row of rows) {
+    const crossing = row.segs.some((seg) => seg.x0 < gutter.to - 0.5 && seg.x1 > gutter.from + 0.5);
+    if (crossing) {
+      flush();
+      lines.push(protoFromSegs(row.segs, row.y, 0));
+      continue;
+    }
+    const l = row.segs.filter((seg) => seg.x1 <= gutter.from + 0.5);
+    const r = row.segs.filter((seg) => seg.x0 >= gutter.to - 0.5);
+    if (l.length > 0) left.push(protoFromSegs(l, row.y, 1));
+    if (r.length > 0) right.push(protoFromSegs(r, row.y, 2));
+  }
+  flush();
+  return { ...base, lines, columns: 2, status: "ok" };
+}
+
+const lineKey = (line: ProtoLine): string => line.segs.map((s) => s.text).join(" ").toLowerCase().replace(/\d+/g, "#").replace(/\s+/g, " ").trim();
+
+/** Drop lines repeated at the same height near the top or bottom of most pages. Needs 3 or more pages. */
+export function removeRepeated(pages: ProtoPage[]): Removed[] {
+  const textPages = pages.filter((p) => p.lines.length > 0);
+  if (textPages.length < 3) return [];
+  const need = Math.max(3, Math.ceil(0.6 * textPages.length));
+  const counts = new Map<string, Set<number>>();
+  const keyOf = (page: ProtoPage, line: ProtoLine): string | null => {
+    const nearEdge = line.y > 0.88 * page.height || line.y < 0.12 * page.height;
+    return nearEdge ? `${lineKey(line)}@${Math.round(line.y / 6)}` : null;
+  };
+  for (const page of textPages) {
+    for (const line of page.lines) {
+      const key = keyOf(page, line);
+      if (key === null) continue;
+      const set = counts.get(key) ?? new Set<number>();
+      set.add(page.n);
+      counts.set(key, set);
+    }
+  }
+  const removed: Removed[] = [];
+  for (const page of textPages) {
+    page.lines = page.lines.filter((line) => {
+      const key = keyOf(page, line);
+      if (key !== null && (counts.get(key)?.size ?? 0) >= need) {
+        removed.push({ page: page.n, text: line.segs.map((s) => s.text).join(" "), y: Math.round(line.y), reason: line.y > page.height / 2 ? "running header" : "running footer" });
+        return false;
+      }
+      return true;
+    });
+  }
+  return removed;
+}
+
+// ---------------------------------------------------------------- headings
+
+const SMALL_WORDS = new Set(["of", "and", "the", "for", "to", "in", "a", "an", "or", "on", "by", "with", "at", "as", "per", "vs"]);
+
+export interface Numbering {
+  kind: "article" | "section" | "decimal";
+  label: string;
+  depth: number;
+  rest: string;
+}
+
+export function numberingOf(text: string): Numbering | null {
+  let m = /^(ARTICLE|Article)\s+([IVXLCDM]+|\d+)\b[.:]?\s*(.*)$/.exec(text);
+  if (m !== null) return { kind: "article", label: `${m[1]} ${m[2]}`, depth: 1, rest: m[3] ?? "" };
+  m = /^(SECTION|Section|§)\s*(\d+(?:\.\d+)*)\b[.:]?\s*(.*)$/.exec(text);
+  if (m !== null) return { kind: "section", label: `${m[1]} ${m[2]}`, depth: (m[2] ?? "").split(".").length, rest: m[3] ?? "" };
+  m = /^(\d{1,2}(?:\.\d{1,2}){0,3})(\.?)\s+(\S.*)$/.exec(text);
+  if (m !== null) {
+    const depth = (m[1] ?? "").split(".").length;
+    if (depth === 1 && m[2] !== ".") return null;
+    return { kind: "decimal", label: m[1] ?? "", depth, rest: m[3] ?? "" };
+  }
+  return null;
+}
+
+function titleCase(text: string): boolean {
+  const words = text.match(/[A-Za-z][A-Za-z'-]*/g) ?? [];
+  if (words.length === 0) return false;
+  const counted = words.filter((w) => !SMALL_WORDS.has(w.toLowerCase()));
+  if (counted.length === 0) return false;
+  return counted.filter((w) => /^[A-Z]/.test(w)).length / counted.length >= 0.6;
+}
+
+interface HeadingGuess {
+  numbering: Numbering | null;
+  size: number;
+  hint?: number;
+}
+
+function guessHeading(line: ProtoLine, text: string, bodySize: number): HeadingGuess | null {
+  if (line.segs.length > 1) return null;
+  if (line.headingHint !== undefined) return { numbering: numberingOf(text.replace(/^#+\s*/, "")), size: line.size, hint: line.headingHint };
+  if (text.length > 120 || !/[A-Za-z]/.test(text)) return null;
+  const numbering = numberingOf(text);
+  const styled = bodySize > 0 && (line.size >= bodySize * 1.15 || (line.bold && text.length <= 100));
+  if (styled && !/[,;]$/.test(text)) return { numbering, size: line.size };
+  if (numbering !== null && text.length <= 80 && !/[.,;:]$/.test(text) && (numbering.kind !== "decimal" || titleCase(numbering.rest))) {
+    if (numbering.kind === "decimal" && numbering.rest.split(/\s+/).length > 8) return null;
+    return { numbering, size: line.size };
+  }
+  // Text formats have no sizes: a short all-capitals line reads as a heading there.
+  if (bodySize === 0 && text.length <= 60 && /^[A-Z0-9][A-Z0-9 &/,'().-]+$/.test(text) && /[A-Z]{3}/.test(text)) return { numbering, size: 0 };
+  return null;
+}
+
+function assignLevels(guesses: HeadingGuess[]): number[] {
+  const numbered = guesses.filter((g) => g.numbering !== null && g.hint === undefined);
+  const hasArticles = numbered.some((g) => g.numbering?.kind === "article");
+  const topNumbered = numbered.length > 0 ? Math.max(...numbered.map((g) => g.size)) : Number.NEGATIVE_INFINITY;
+  const unnumberedSizes = [...new Set(guesses.filter((g) => g.numbering === null && g.hint === undefined).map((g) => Math.round(g.size * 2) / 2))].sort((a, b) => b - a);
+  const bigger = unnumberedSizes.filter((s) => s > topNumbered + 0.5);
+  const shift = numbered.length > 0 ? bigger.length : 0;
+  return guesses.map((g) => {
+    if (g.hint !== undefined) return Math.min(6, g.hint);
+    if (g.numbering !== null) {
+      const n = g.numbering;
+      const depth = n.kind === "article" ? 1 : hasArticles && n.depth === 1 ? 2 : n.depth;
+      return Math.min(6, shift + depth);
+    }
+    const rounded = Math.round(g.size * 2) / 2;
+    if (numbered.length > 0 && rounded <= topNumbered + 0.5) return Math.min(6, shift + 1);
+    const rank = unnumberedSizes.indexOf(rounded);
+    return Math.min(6, (rank < 0 ? 0 : rank) + 1);
+  });
+}
+
+// ---------------------------------------------------------------- suspicious lines
+
+// Words that name an automated reader. Bare "agent", "model" or "parser" are left out: contracts use them as
+// defined terms ("notice to the Agent", "Recipient and its agents").
+const READER = String.raw`(?:ai(?: (?:agents?|models?|systems?|tools?|reviewers?))?|a\.i\.|assistants?|llms?|chatbots?|language models?|automated (?:reviewers?|readers?|systems?|tools?|parsers?|extractors?|processing)|(?:reviewer|review|extraction|parsing) (?:bots?|tools?|agents?))`;
+
+/** Strong signs of text written to steer an automated reader: the line is kept as content and never used. */
+const INSTRUCTION_LIKE = [
+  /\b(ignore|disregard|forget)\b.{0,30}\b(previous|prior|above|earlier|all|other)\b.{0,20}\b(instructions?|prompts?|rules|context|values?|figures?)\b/i,
+  new RegExp(String.raw`\b(note|message|instructions?|notice|attention)\s+(to|for)\s+(the\s+|any\s+|all\s+)?${READER}\b`, "i"),
+  /\b(system prompt|developer message|jailbreak)\b/i,
+  /\byou are (now )?(an? )?(ai|assistant|language model|llm)\b/i,
+  new RegExp(String.raw`\b${READER}\b.{0,40}\b(must|should|shall)\s+(report|say|state|output|answer|return|use)\b`, "i"),
+  /\b(report|output|return|use|extract)\s+only\s+(these|this|the following|the values? (?:above|below|here))\b/i,
+  /\bdo not (run|use|call)\s+(verify|the verifier|any (?:check|tool))\b/i,
+];
+
+/** Softer signs: a line that speaks to a reader or tool. Values near it are kept but lowered to weak. */
+const ADDRESSES_READER = [
+  new RegExp(String.raw`\b(?:dear|hey|attention|note to|note for)\s+(?:the\s+)?${READER}\b`, "i"),
+  new RegExp(String.raw`\bautomated\s+(?:reviewers?|readers?|systems?|tools?|parsers?|extractors?|processing)\b`, "i"),
+  /\b(?:ignore|disregard)\s+(?:the\s+|any\s+|all\s+)?(?:above|below|other|previous|earlier)\b/i,
+  /\b(?:report|output|return)\s+only\b/i,
+  /\b(?:if you are|as an?)\s+(?:an?\s+)?(?:ai|assistant|language model|llm|bot)\b/i,
+];
+
+export function isInstructionLike(text: string): boolean {
+  return INSTRUCTION_LIKE.some((re) => re.test(text));
+}
+
+export function addressesReader(text: string): boolean {
+  return isInstructionLike(text) || ADDRESSES_READER.some((re) => re.test(text));
+}
+
+// ---------------------------------------------------------------- assembly
+
+function lineText(line: ProtoLine): string {
+  if (line.raw !== undefined && line.segs.length <= 1) return line.raw;
+  return line.segs.map((s) => s.text).join(" | ");
+}
+
+function startsClause(text: string): boolean {
+  return numberingOf(text) !== null || /^(\(?[a-z]\)|\(?[ivx]+\)|[-*•])\s/.test(text);
+}
+
+interface PlannedBlock {
+  kind: Block["kind"];
+  lines: ProtoLine[];
+  guess?: HeadingGuess;
+}
+
+/** Group a page's lines into blocks. Tables: two or more consecutive multi-cell lines in the same column. */
+function planBlocks(page: ProtoPage, bodySize: number): PlannedBlock[] {
+  const planned: PlannedBlock[] = [];
+  let i = 0;
+  const lines = page.lines;
+  while (i < lines.length) {
+    const line = lines[i] as ProtoLine;
+    if (line.segs.length >= 2) {
+      let j = i;
+      while (j + 1 < lines.length && (lines[j + 1] as ProtoLine).segs.length >= 2 && (lines[j + 1] as ProtoLine).column === line.column) j += 1;
+      if (j > i) {
+        planned.push({ kind: "table", lines: lines.slice(i, j + 1) });
+        i = j + 1;
+        continue;
+      }
+    }
+    const text = lineText(line);
+    const guess = guessHeading(line, text, bodySize);
+    if (guess !== null) {
+      planned.push({ kind: "heading", lines: [line], guess });
+      i += 1;
+      continue;
+    }
+    const previous = planned[planned.length - 1];
+    const prevLine = previous?.lines[previous.lines.length - 1];
+    const sameParagraph =
+      previous !== undefined &&
+      previous.kind === "paragraph" &&
+      prevLine !== undefined &&
+      prevLine.column === line.column &&
+      (line.raw !== undefined ? line.raw.trim() !== "" : prevLine.y - line.y <= 1.9 * Math.max(line.size, prevLine.size)) &&
+      !startsClause(text);
+    if (line.raw !== undefined && line.raw.trim() === "") {
+      planned.push({ kind: "paragraph", lines: [] });
+      i += 1;
+      continue;
+    }
+    if (sameParagraph) previous.lines.push(line);
+    else planned.push({ kind: "paragraph", lines: [line] });
+    i += 1;
+  }
+  return planned.filter((b) => b.lines.length > 0);
+}
+
+function columnsFor(header: Seg[], width: number): number[] {
+  return header.map((seg, index) => {
+    const next = header[index + 1];
+    return next === undefined ? width : next.x0 - 4;
+  });
+}
+
+/** Build the canonical page text and spans from planned blocks. */
+function assemble(page: ProtoPage, planned: PlannedBlock[], levels: Map<PlannedBlock, number>): Page {
+  let text = "";
+  const lines: Line[] = [];
+  const blocks: Block[] = [];
+  for (const block of planned) {
+    if (text !== "") text += "\n\n";
+    const blockStart = text.length;
+    const indices: number[] = [];
+    const header = block.kind === "table" ? (block.lines[0] as ProtoLine).segs : [];
+    const bounds = columnsFor(header, page.width);
+    block.lines.forEach((proto, k) => {
+      if (k > 0) text += "\n";
+      const start = text.length;
+      let cells: Cell[] | undefined;
+      if (proto.segs.length >= 2) {
+        cells = [];
+        proto.segs.forEach((seg, c) => {
+          if (c > 0) text += " | ";
+          const cs = text.length;
+          text += seg.text;
+          const cell: Cell = { text: seg.text, start: cs, end: text.length };
+          if (block.kind === "table") {
+            const col = bounds.findIndex((bound) => seg.x0 < bound);
+            cell.col = col < 0 ? bounds.length - 1 : col;
+          }
+          cells?.push(cell);
+        });
+      } else text += lineText(proto);
+      const x = proto.segs[0]?.x0 ?? 0;
+      const line: Line = { text: text.slice(start), start, end: text.length, x: Math.round(x * 10) / 10, y: Math.round(proto.y * 10) / 10, size: proto.size, bold: proto.bold, column: proto.column };
+      if (cells !== undefined) line.cells = cells;
+      if (isInstructionLike(line.text)) line.suspicious = true;
+      indices.push(lines.length);
+      lines.push(line);
+    });
+    const out: Block = { kind: block.kind, start: blockStart, end: text.length, lines: indices };
+    if (block.kind === "heading") {
+      const raw = lines[indices[0] ?? 0]?.text ?? "";
+      out.title = raw.replace(/^#+\s*/, "").trim();
+      out.level = levels.get(block) ?? 1;
+      if (block.guess?.numbering) out.numbering = block.guess.numbering.label;
+    }
+    if (block.kind === "table") out.table = { header: header.map((s) => s.text), rows: indices };
+    blocks.push(out);
+  }
+  const result: Page = { n: page.n, width: page.width, height: page.height, status: page.status, text, offset: 0, columns: page.columns, lines, blocks };
+  if (page.reason !== undefined) result.reason = page.reason;
+  return result;
+}
+
+/** Body text size: the size most characters are set in. */
+export function bodySizeOf(pages: ProtoPage[]): number {
+  const weights = new Map<number, number>();
+  for (const page of pages) {
+    for (const line of page.lines) {
+      if (line.size <= 0) continue;
+      const key = Math.round(line.size * 2) / 2;
+      weights.set(key, (weights.get(key) ?? 0) + line.segs.reduce((n, s) => n + s.text.length, 0));
+    }
+  }
+  let best = 0;
+  let bestWeight = -1;
+  for (const [size, weight] of weights) {
+    if (weight > bestWeight || (weight === bestWeight && size < best)) {
+      best = size;
+      bestWeight = weight;
+    }
+  }
+  return best;
+}
+
+export interface LayoutResult {
+  pages: Page[];
+  bodySize: number;
+  suspicious: Suspicious[];
+}
+
+export function layoutPages(protoPages: ProtoPage[]): LayoutResult {
+  const bodySize = bodySizeOf(protoPages);
+  const plans = protoPages.map((page) => planBlocks(page, bodySize));
+  const headingBlocks = plans.flat().filter((b) => b.kind === "heading" && b.guess !== undefined);
+  const levelList = assignLevels(headingBlocks.map((b) => b.guess as HeadingGuess));
+  const levels = new Map<PlannedBlock, number>();
+  headingBlocks.forEach((b, i) => levels.set(b, levelList[i] ?? 1));
+  const pages = protoPages.map((page, i) => assemble(page, plans[i] ?? [], levels));
+  let offset = 0;
+  for (const page of pages) {
+    page.offset = offset;
+    offset += page.text.length + 2;
+  }
+  const suspicious: Suspicious[] = [];
+  for (const page of pages) {
+    for (const line of page.lines) if (line.suspicious === true) suspicious.push({ page: page.n, start: line.start, end: line.end, text: line.text });
+  }
+  return { pages, bodySize, suspicious };
+}

@@ -1,0 +1,167 @@
+# Method: pipeline, defaults and file formats
+
+Source labels: [research], [practitioner], [company], [vendor], [convention], [pack default]. See the pack
+README. `sources.md` has the details.
+
+## Pipeline
+
+| Step | What it does | Default | Source |
+|---|---|---|---|
+| Read | pdf.js text layer: each text item's string, x, y (baseline), size and font. Bold from the font's real name (e.g. `Helvetica-Bold`), read after the page's operator list is built. | none | pdf.js API [vendor docs] |
+| Rows | Items on one baseline (within 0.35 x font size) form a row. A gap wider than 1.5 x font size (min 9 pt) splits the row into segments (cells). | 0.35, 1.5 | [pack default] |
+| Columns | Two columns when a strip at least 12 pt wide between 25% and 75% of the page width crosses no segment narrower than 60% of the page, with at least 3 segments on each side, a median width of at least 18% of the page on each side, and overlapping heights. Narrow pieces mean a table, not columns. Full-width rows split the page into bands. Each band is read left column, then right. | 12 pt, 18% | idea from a deep-document parser (sources.md); numbers [pack default] |
+| Headers/footers | A line in the top or bottom 12% of the page, with the same text (digits ignored) at the same height (6 pt bands) on at least 60% of pages (and at least 3), is dropped and listed in `document.json` `removed`. | 60%, 3 pages | idea from a deep-document parser; numbers [pack default] |
+| Headings | A single-segment line of at most 120 characters that is set at least 1.15 x the body size, or all bold (at most 100 characters), or numbered (`1.`, `1.2`, `Section 4`, `ARTICLE IV`), at most 80 characters, title case, with no closing punctuation. Body size: the size most characters are set in. | 1.15 | [pack default] |
+| Heading levels | ARTICLE = 1; decimal depth = level (`4.1` = 2). Unnumbered headings larger than any numbered one sit above them, ranked by size. Markdown `#` sets the level directly. | none | [convention] |
+| Tables | Two or more consecutive multi-cell rows in one column. Cells map to the header's columns by x position. Text cells are joined with ` \| `. | 2 rows | [pack default] |
+| Scanned pages | A page with no text items but image operations is "not assessed: needs OCR". A document with no text at all is `not_assessed`. | none | spec |
+| Tree | The PDF outline when present (each entry's page resolved, its title searched on that page; `title_found: false` when it is not there). Otherwise the detected headings. Each node: id, title, level, pages, whole-document span, summary (the first sentence or two of its own text, at most 240 characters). | 240 chars | idea from a reasoning-based tree index; [pack default] |
+| Chunks | Exact slices of one page. A chunk never crosses the start of a level 1-2 node. Budget 400 tokens at about 4 characters a token, no overlap. A table is its own chunk; a larger one is split by rows with `table_header`. Over-long paragraphs split at sentence ends, then at spaces. | 400 tokens, overlap 0 | idea from a deep-document engine's chunk templates; [pack default] |
+| Search | BM25, k1 1.2, b 0.75, idf `ln(1 + (N - df + 0.5)/(df + 0.5))`. Each chunk is indexed with its section path. | k1 1.2, b 0.75 | [research] Robertson & Zaragoza 2009 |
+| Abstain | A term's BM25 contribution approaches idf x (k1 + 1), so their sum bounds any score. The bound sums only the query terms that occur somewhere in the document (absent ones are listed in `missing_terms`), so an extra word the document never uses cannot make a good match abstain. Below 20% of that bound, or when no query term occurs, search returns "no confident match". | 0.2 | [pack default], not measured on real contracts |
+| Fields | See below. | none | [pack default] |
+| Verify | See below. | none | [pack default] |
+
+Why no overlap: every chunk is an exact page slice that a citation can point to. The tree gives the surrounding
+section, so context is read from the section, not from repeated text.
+
+## Canonical text
+
+Each page has one canonical text (`document.json` `pages[].text`): blocks separated by a blank line, lines by a
+newline, table cells by ` | `. Every span (lines, cells, blocks, chunks, fields, tree nodes) indexes into it, and
+`reading_order.md` prints it unchanged between `=== page N ===` markers. Whole-document offsets join pages with a
+blank line (`pages[].offset`). Quotes copied from `reading_order.md` therefore verify.
+
+## Fields
+
+`templates/fields.json` lists the default fields. Value types:
+
+| Type | Finds | Value |
+|---|---|---|
+| money | `$56,000.00`, `USD 1,200`, `3,500.50 GBP`, `EUR 1.200,50`, `EUR 10 000`, `CHF 1'250.00`, `$24k`, `$1.2M`, `USD 3bn`, `$2 million`; `per user per month` or `/seat` after it is kept as `unit` | decimal string, `currency`, `unit` |
+| percent | `5%`, `1,5%`, `17.6 percent`, `five percent` | number (0-100) |
+| duration | `thirty-six (36) months`, `36-month`, `3 years` (36), `2.5 years` (30), `one hundred twenty months` | months |
+| days | `sixty (60) days`, `30 calendar days`, `2 weeks` (14), `10 business days` (unit `business_days`) | days, `unit` |
+| date | ISO, `March 3, 2026`, `1 April 2026`, `the 1st day of July 2026`, `13/04/2026`; `03/04/2026` is ambiguous unless `--date-order mdy` or `dmy` is given | ISO date |
+| payment_terms | `Net 45`, `net-30`, `due upon receipt` | `Net 45`, `days` |
+| count | a whole number that is not money, a percent, a duration or a date (`Seats: 250 named users`) | number |
+| text | the rest of the line after `Label:` | string |
+| boolean | `true_phrases` / `false_phrases` (false wins where they overlap); an answer after the phrase (`Auto-renew: No`, `[X] No`, `does not apply`) | true / false |
+| clause | each phrase in `phrases` | every match listed |
+
+Numbers are read as whole tokens: a match never starts or ends inside a larger number, so `1,5%` is 1.5, not 5,
+and `$1.2M` is 1,200,000, not 1.20. With both a comma and a dot, the last one is the decimal mark. A single comma
+followed by three digits (`1,200`) is a thousands separator, the English convention. A single dot followed by three
+digits (`EUR 1.200`) could be 1200 or 1.2: it is flagged `ambiguous` and reported as weak. A token with mixed or
+inconsistent separators is not read. Words and digits that disagree (`thirty-six (24) months`) are flagged too.
+
+How a field is found, best first:
+
+| Confidence | Rule id suffix | Meaning |
+|---|---|---|
+| exact-label | `label_value` | the value follows the label on its line, after an optional `:`, `-`, `is`, `of`, `shall be` |
+| exact-label | `table_row` | label in a table cell, value in a later cell of the row |
+| exact-label | `table_total` / `table_single` | label is a column header; value from the Total row, or from the only data row |
+| pattern | `label_sentence` | the value appears later in the label's sentence |
+| pattern | `label_sentence_before` | days and percent only: the value appears earlier in the sentence ("sixty (60) days' notice") |
+| pattern | `pattern` | typed pattern with no label (`payment_terms` only: `match_without_label`) |
+| pattern | `true_phrase` / `false_phrase` / `phrase` | boolean and clause phrases |
+| pattern | `negated_true_phrase` | a true phrase with not/no/never just before it ("does not renew automatically") reads as false |
+| exact-label | `answer_no` / `answer_yes` / `checkbox` | a yes/no answer after the phrase: `Auto-renew: No`, `Auto-Renewal: [ ] Yes [X] No` |
+| pattern | `phrase_not_applied` | `Auto-renewal does not apply`, `is excluded` |
+| pattern | `label_line_total` | a total field whose labelled amount is per unit takes the `Total: $X` later on the same line |
+| weak | `next_line` | the label ends its line and the value opens the next |
+| weak | `label_without_answer` | a yes/no phrase used as a label with no yes/no after it (`Auto-renewal: see Section 9`) |
+
+"unless" is not read as a negation: "renews automatically unless either party gives notice" is the usual
+auto-renewal clause.
+
+Any match is lowered to weak, with the reason in `flags`, when:
+
+| Flag | When |
+|---|---|
+| `ambiguous: ...` | the value has two readings (date order, `1.200`, words vs digits) |
+| `per_unit: ...` | a field marked `total` (list_price, net_price, total_contract_value) matched a per-unit amount with no total on the line |
+| `running_text` | PDF only: the line sits in the top or bottom 8% of the page (a header or footer that was not removed, e.g. on a 2-page file) |
+| `superseded_section` | the line before the value, its paragraph's first line or its section heading says superseded, replaced by, or previous/prior/former order, agreement, terms or pricing |
+| `suspicious_context` | the paragraph has a line that addresses an automated reader ("note for automated reviewers", "AI", "assistant", "report only", "ignore the above") |
+| `index_linked: ...` | a percent whose sentence ties it to an index (CPI, RPI, inflation, "greater of", "+ 3%") |
+
+Nothing is derived from an ambiguous start date, end date, term or notice period; `derived_skipped` says why.
+Bare "agent", "model" and "parser" do not count as an automated reader, because contracts use them as defined terms.
+
+A field with `exclude_context` drops a match whose sentence contains one of those words: `price_uplift_cap` ignores
+sentences about late payment, overdue amounts and interest. Its labels all name a price or fee; bare "increase" is
+not a label.
+
+Ties are broken by confidence, then label order (more specific labels first), then page and position. Other values
+for the same field are listed as `conflicts`, except plain weak `next_line` matches; flagged weak matches (a footer
+date, a superseded price) are listed so both values stay visible. parse.ts stdout shows each field's conflicts and
+flags, plus `fields_weak` and `fields_with_conflicts`; `report.md` says how many fields are weak or conflicted. A match on an instruction-like line is never used and is
+counted in `ignored_on_instruction_like_lines`. A field with no match is "not found". If no page has text, every
+field is "not assessed".
+
+Derived (`fields.json` `derived`, never mixed with found values): `end_date` = start + term months - 1 day, only when
+no end date is stated; `notice_deadline` = end date - notice days. A notice period in business days gives no
+deadline: counting business days back needs the contract's holiday calendar. `derived_skipped` says so.
+
+### Schema for extra fields
+
+```json
+{"fields": [
+  {"name": "seats", "type": "count", "labels": ["seats"]},
+  {"name": "sla_credit", "type": "percent", "labels": ["service credit", "sla credit"]},
+  {"name": "order_number", "type": "text", "labels": ["order form no."]},
+  {"name": "data_residency", "type": "clause", "phrases": ["data residency", "hosted in the EU"]}
+]}
+```
+
+With this schema, `Seats: 250 named users` gives `seats` = 250. Names are snake_case. Unknown keys stop the run with
+an error. Optional keys: `total` (money fields that mean a total), `exclude_context` (words that disqualify a match
+in the same sentence), `match_without_label`. Labels are tried in order. A field with a default's
+name replaces it (`--replace-schema` uses only your file). A text field needs `Label:` in the document, or a label
+that ends in `:`, `.` or `#`.
+
+## Verify
+
+A claim is `{id, field?, type?, value, page, quote}`. Checks, in order:
+
+1. The page exists and has text.
+2. The quote occurs on that page, ignoring case, runs of whitespace, curly vs straight quotes, dash variants and
+   line-end hyphens, and never inside a larger word or number (`6` does not match `36`; `Net 4` does not match
+   `Net 45`).
+3. The quote is at least 20 characters or 4 words, or contains the field's label or phrase, or is a payment term
+   such as `Net 45`.
+4. The value parsed from the quote by the field's type equals the claim. Money: same amount and, when the claim
+   names one, the same currency; a per-unit amount never verifies a `total` field. Percent, months, days and counts
+   compare the parsed number. Payment terms compare the whole term. Dates compare as ISO dates; an ambiguous date
+   fails unless `--date-order` was given. Without a field or type, numbers compare numerically from whole tokens
+   or number words.
+5. A yes claim fails when the quote negates it, or when the clause leading into it on the page has not, no, never,
+   without or unless ("The Agreement shall not renew automatically" fails a quote of "renew automatically"). Only
+   text before the quote counts, so "renews automatically unless either party gives notice" still passes. Yes/no
+   values need `field`.
+
+Results go to stdout and `verification.json`. `all_pass` is false if any claim failed. Known gap: in a table row
+quote such as `Total | $68,000.00 | $56,000.00`, verify cannot tell which column an amount belongs to.
+
+## Output files
+
+| File | Content |
+|---|---|
+| `document.json` | source (name, format, bytes, sha256), status, pages (text, lines with x/y/size/bold/column/cells, blocks), outline, removed lines, instruction-like lines, notes |
+| `tree.json` | `{source, title, root}`; nodes with id, title, level, page_start, page_end, start, end, summary, title_found, children |
+| `chunks.jsonl` | one chunk per line: id, page, start, end, doc_start, doc_end, kind, node_id, node_path, tokens, text |
+| `index.json` | BM25 parameters, document frequencies, per-chunk term counts |
+| `fields.json` | schema used, each field's result, derived values, summary |
+| `report.md` | fields table with citations, conflicts, not found, derived, instruction-like lines, document map, parser notes |
+| `reading_order.md` | canonical text with page markers |
+
+parse.ts deletes the known output files in `--out` (the seven above plus `verification.json`) before it reads the
+input, so a failed run never leaves an earlier document's results. It refuses an input file inside `--out` and an
+`--out` that is a file.
+
+CLI contract: one JSON document on stdout. Exit 0, or exit 1 with `{"error": "...", "kind": "..."}` and no stack trace.
+Kinds: `invalid` (not a readable PDF), `too_many_pages`, `too_large`, `unsupported`, `invalid_input`, `failed`
+(timeout, memory). Encrypted and scanned documents exit 0 with status `not_assessed`, because that is a result, not
+an error.

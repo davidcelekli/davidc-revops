@@ -1,0 +1,199 @@
+{
+ "schema_version": 1,
+ "tool": "revops-doc-extract 1.0.0",
+ "source": {
+  "name": "two_column.pdf",
+  "format": "pdf",
+  "bytes": 1496,
+  "sha256": "4fff7efafafb875c864965c3a4d529fb085233139e8cf5e97ea04082fa6c49a8"
+ },
+ "status": "ok",
+ "title": "Renewal Quote Summary for Fabrikam Retail GmbH",
+ "body_size": 10,
+ "pages": [
+  {
+   "n": 1,
+   "width": 612,
+   "height": 792,
+   "status": "ok",
+   "text": "Renewal Quote Summary for Fabrikam Retail GmbH\n\nFees\n\nThe annual fee for the renewal term is\nUSD 42,000.00 payable each year in\nadvance. Payment terms: Net 30 from\nthe invoice date of each invoice.\n\nTerm\n\nThe renewal term is twelve (12) months\nstarting on the first of July 2026.\nPrices may increase by up to 3% at the\nnext renewal of this subscription.",
+   "offset": 0,
+   "columns": 2,
+   "lines": [
+    {
+     "text": "Renewal Quote Summary for Fabrikam Retail GmbH",
+     "start": 0,
+     "end": 46,
+     "x": 72,
+     "y": 740,
+     "size": 16,
+     "bold": true,
+     "column": 0
+    },
+    {
+     "text": "Fees",
+     "start": 48,
+     "end": 52,
+     "x": 72,
+     "y": 708,
+     "size": 11,
+     "bold": true,
+     "column": 1
+    },
+    {
+     "text": "The annual fee for the renewal term is",
+     "start": 54,
+     "end": 92,
+     "x": 72,
+     "y": 690,
+     "size": 10,
+     "bold": false,
+     "column": 1
+    },
+    {
+     "text": "USD 42,000.00 payable each year in",
+     "start": 93,
+     "end": 127,
+     "x": 72,
+     "y": 676,
+     "size": 10,
+     "bold": false,
+     "column": 1
+    },
+    {
+     "text": "advance. Payment terms: Net 30 from",
+     "start": 128,
+     "end": 163,
+     "x": 72,
+     "y": 662,
+     "size": 10,
+     "bold": false,
+     "column": 1
+    },
+    {
+     "text": "the invoice date of each invoice.",
+     "start": 164,
+     "end": 197,
+     "x": 72,
+     "y": 648,
+     "size": 10,
+     "bold": false,
+     "column": 1
+    },
+    {
+     "text": "Term",
+     "start": 199,
+     "end": 203,
+     "x": 330,
+     "y": 708,
+     "size": 11,
+     "bold": true,
+     "column": 2
+    },
+    {
+     "text": "The renewal term is twelve (12) months",
+     "start": 205,
+     "end": 243,
+     "x": 330,
+     "y": 690,
+     "size": 10,
+     "bold": false,
+     "column": 2
+    },
+    {
+     "text": "starting on the first of July 2026.",
+     "start": 244,
+     "end": 279,
+     "x": 330,
+     "y": 676,
+     "size": 10,
+     "bold": false,
+     "column": 2
+    },
+    {
+     "text": "Prices may increase by up to 3% at the",
+     "start": 280,
+     "end": 318,
+     "x": 330,
+     "y": 662,
+     "size": 10,
+     "bold": false,
+     "column": 2
+    },
+    {
+     "text": "next renewal of this subscription.",
+     "start": 319,
+     "end": 353,
+     "x": 330,
+     "y": 648,
+     "size": 10,
+     "bold": false,
+     "column": 2
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "heading",
+     "start": 0,
+     "end": 46,
+     "lines": [
+      0
+     ],
+     "title": "Renewal Quote Summary for Fabrikam Retail GmbH",
+     "level": 1
+    },
+    {
+     "kind": "heading",
+     "start": 48,
+     "end": 52,
+     "lines": [
+      1
+     ],
+     "title": "Fees",
+     "level": 2
+    },
+    {
+     "kind": "paragraph",
+     "start": 54,
+     "end": 197,
+     "lines": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "kind": "heading",
+     "start": 199,
+     "end": 203,
+     "lines": [
+      6
+     ],
+     "title": "Term",
+     "level": 2
+    },
+    {
+     "kind": "paragraph",
+     "start": 205,
+     "end": 353,
+     "lines": [
+      7,
+      8,
+      9,
+      10
+     ]
+    }
+   ]
+  }
+ ],
+ "outline": [],
+ "removed": [],
+ "suspicious": [],
+ "notes": [
+  "Two columns detected on page 1: read left column, then right.",
+  "Body text size 10 pt; headings found by size, bold font names and numbering."
+ ],
+ "text_length": 353,
+ "network_attempts": 0
+}

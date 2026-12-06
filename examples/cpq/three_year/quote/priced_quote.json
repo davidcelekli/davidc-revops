@@ -1,0 +1,567 @@
+{
+  "format": "revops-cpq/priced-quote@1",
+  "status": "ready",
+  "quote": {
+    "template": "order_form",
+    "currency": "USD",
+    "term_months": 36,
+    "start_on": "2027-02-01",
+    "years": [
+      {
+        "key": "year_1",
+        "label": "Year 1",
+        "lines": [
+          {
+            "sku": "PLAT-CORE",
+            "quantity": "1"
+          },
+          {
+            "sku": "SUP-PREM",
+            "quantity": "1",
+            "discount_percent": "15"
+          },
+          {
+            "sku": "SEAT",
+            "quantity": "120"
+          },
+          {
+            "sku": "API-CALLS",
+            "quantity": "2500000"
+          }
+        ]
+      },
+      {
+        "key": "year_2",
+        "label": "Year 2",
+        "lines": [
+          {
+            "sku": "PLAT-CORE",
+            "quantity": "1"
+          },
+          {
+            "sku": "SUP-PREM",
+            "quantity": "1"
+          },
+          {
+            "sku": "SEAT",
+            "quantity": "120"
+          },
+          {
+            "sku": "API-CALLS",
+            "quantity": "2500000"
+          }
+        ]
+      },
+      {
+        "key": "year_3",
+        "label": "Year 3",
+        "lines": [
+          {
+            "sku": "PLAT-CORE",
+            "quantity": "1"
+          },
+          {
+            "sku": "SUP-PREM",
+            "quantity": "1"
+          },
+          {
+            "sku": "SEAT",
+            "quantity": "120"
+          },
+          {
+            "sku": "API-CALLS",
+            "quantity": "2500000"
+          }
+        ]
+      }
+    ],
+    "customer": {
+      "name": "Meridian Freight",
+      "billing_address": "400 Example Avenue, Port Sample"
+    },
+    "values": {
+      "seller_name": "Example Software Ltd",
+      "seller_address": "1 Sample Street, Exampleton",
+      "order_number": "Q-2027-0207-B",
+      "offer_expires": "2027-01-15",
+      "billing_frequency": "Annually in advance",
+      "payment_terms": "Net 45",
+      "agreement_date": "2026-10-20"
+    },
+    "special_terms": [
+      {
+        "heading": "Price hold for added seats",
+        "text": "Seats added during the term are priced at the seat unit price of the year they are added in."
+      }
+    ],
+    "sections": [
+      {
+        "kind": "header",
+        "name": "{{seller_name}}",
+        "lines": [
+          "{{seller_address}}"
+        ],
+        "reference": "Order {{order_number}}"
+      },
+      {
+        "kind": "title",
+        "text": "Order Form"
+      },
+      {
+        "kind": "text",
+        "body": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
+      },
+      {
+        "kind": "details",
+        "title": "Customer",
+        "columns": 2,
+        "rows": [
+          {
+            "label": "Customer",
+            "value": "{{customer.name}}"
+          },
+          {
+            "label": "Billing address",
+            "value": "{{customer.billing_address}}"
+          },
+          {
+            "label": "Contact",
+            "value": "{{client.name}}"
+          },
+          {
+            "label": "Contact email",
+            "value": "{{client.email}}"
+          },
+          {
+            "label": "Order number",
+            "value": "{{order_number}}"
+          },
+          {
+            "label": "Offer valid until",
+            "value": "{{offer_expires}}"
+          }
+        ]
+      },
+      {
+        "kind": "details",
+        "title": "Subscription",
+        "columns": 2,
+        "rows": [
+          {
+            "label": "Start date",
+            "value": "{{start_on}}"
+          },
+          {
+            "label": "End date",
+            "value": "{{end_on}}"
+          },
+          {
+            "label": "Term",
+            "value": "{{term}}"
+          },
+          {
+            "label": "Currency",
+            "value": "{{currency}}"
+          },
+          {
+            "label": "Billing",
+            "value": "{{billing_frequency}}"
+          },
+          {
+            "label": "Payment terms",
+            "value": "{{payment_terms}}"
+          }
+        ]
+      },
+      {
+        "kind": "pricing",
+        "key": "year_1",
+        "title": "Pricing",
+        "period": "Year 1",
+        "currency": "USD",
+        "columns": [
+          "sku",
+          "description",
+          "quantity",
+          "unit_price",
+          "discount",
+          "total"
+        ],
+        "items": [],
+        "show_list_total": true,
+        "show_discount_total": true
+      },
+      {
+        "kind": "terms",
+        "title": "Commercial terms",
+        "numbered": true,
+        "clauses": [
+          {
+            "heading": "Fees",
+            "text": "The customer pays the net total of each year shown above, invoiced as set out under Billing and due within the payment terms. Taxes are added where they apply."
+          },
+          {
+            "heading": "Term and renewal",
+            "text": "The subscription runs from the start date to the end date. Any renewal is agreed in a new order form."
+          },
+          {
+            "heading": "More units",
+            "text": "Units added during the term are priced at the unit prices above, for the rest of the term, on a further order form."
+          },
+          {
+            "heading": "Governing agreement",
+            "text": "This order form is made under the agreement between the parties dated {{agreement_date}}. Where the two differ, this order form decides for the items listed above."
+          }
+        ]
+      },
+      {
+        "kind": "signatures",
+        "title": "Signatures",
+        "intro": "Each party signs to accept this order form.",
+        "parties": [
+          {
+            "role": "client",
+            "label": "{{customer.name}}",
+            "lines": [
+              "name",
+              "title",
+              "signature",
+              "date"
+            ]
+          },
+          {
+            "role": "provider",
+            "label": "{{seller_name}}",
+            "lines": [
+              "name",
+              "title",
+              "signature",
+              "date"
+            ]
+          }
+        ]
+      }
+    ],
+    "approved": [],
+    "signatories": [
+      {
+        "role": "client",
+        "name": "Priya Natarajan",
+        "email": "priya.n@example.com",
+        "title": "CFO"
+      },
+      {
+        "role": "provider",
+        "name": "Sam Okafor",
+        "email": "sam.okafor@example.org",
+        "title": "VP Sales"
+      }
+    ],
+    "name": "Order form: Meridian Freight (three years)"
+  },
+  "template": {
+    "slug": "order_form",
+    "name": "Order form",
+    "roles": [
+      {
+        "slug": "client",
+        "name": "Customer",
+        "kind": "signer",
+        "step": 1
+      },
+      {
+        "slug": "provider",
+        "name": "Provider",
+        "kind": "signer",
+        "step": 2
+      }
+    ]
+  },
+  "priced": {
+    "years": [
+      {
+        "key": "year_1",
+        "label": "Year 1",
+        "months": 12,
+        "lines": [
+          {
+            "line": {
+              "sku": "PLAT-CORE",
+              "description": "Core platform",
+              "quantity": "1",
+              "unit_price": "24000",
+              "discount_percent": "15"
+            },
+            "list_minor": "2400000",
+            "discount_minor": "360000",
+            "total_minor": "2040000",
+            "total": "$20,400.00"
+          },
+          {
+            "line": {
+              "sku": "SUP-PREM",
+              "description": "Premium support",
+              "quantity": "1",
+              "unit_price": "9000",
+              "discount_percent": "15"
+            },
+            "list_minor": "900000",
+            "discount_minor": "135000",
+            "total_minor": "765000",
+            "total": "$7,650.00"
+          },
+          {
+            "line": {
+              "sku": "SEAT",
+              "description": "User seat",
+              "quantity": "120",
+              "unit_price": "315",
+              "discount_percent": "5"
+            },
+            "list_minor": "3780000",
+            "discount_minor": "189000",
+            "total_minor": "3591000",
+            "total": "$35,910.00"
+          },
+          {
+            "line": {
+              "sku": "API-CALLS",
+              "description": "API calls (1-1,000,000)",
+              "quantity": "1000000",
+              "unit_price": "0.002"
+            },
+            "list_minor": "200000",
+            "discount_minor": "0",
+            "total_minor": "200000",
+            "total": "$2,000.00"
+          },
+          {
+            "line": {
+              "sku": "API-CALLS",
+              "description": "API calls (1,000,001-5,000,000)",
+              "quantity": "1500000",
+              "unit_price": "0.0015"
+            },
+            "list_minor": "225000",
+            "discount_minor": "0",
+            "total_minor": "225000",
+            "total": "$2,250.00"
+          },
+          {
+            "line": {
+              "sku": "ONBOARD",
+              "description": "Onboarding (included with Platform with premium support)",
+              "quantity": "1",
+              "unit_price": "6000",
+              "discount_percent": "100",
+              "one_time": true
+            },
+            "list_minor": "600000",
+            "discount_minor": "600000",
+            "total_minor": "0",
+            "total": "$0.00"
+          }
+        ],
+        "notes": [
+          "Platform with premium support: all of PLAT-CORE, SUP-PREM are on Year 1",
+          "PLAT-CORE: term of 36 months (Three-year term); bundle (Platform with premium support)",
+          "SUP-PREM: bundle (Platform with premium support); discount agreed on the line",
+          "SEAT: volume tier from 100 (Seat volume); term of 36 months (Three-year term)",
+          "API-CALLS: graduated tiers (API bands)"
+        ],
+        "net": "$68,210.00",
+        "net_minor": "6821000"
+      },
+      {
+        "key": "year_2",
+        "label": "Year 2",
+        "months": 12,
+        "lines": [
+          {
+            "line": {
+              "sku": "PLAT-CORE",
+              "description": "Core platform",
+              "quantity": "1",
+              "unit_price": "25680",
+              "discount_percent": "15"
+            },
+            "list_minor": "2568000",
+            "discount_minor": "385200",
+            "total_minor": "2182800",
+            "total": "$21,828.00"
+          },
+          {
+            "line": {
+              "sku": "SUP-PREM",
+              "description": "Premium support",
+              "quantity": "1",
+              "unit_price": "9630",
+              "discount_percent": "10"
+            },
+            "list_minor": "963000",
+            "discount_minor": "96300",
+            "total_minor": "866700",
+            "total": "$8,667.00"
+          },
+          {
+            "line": {
+              "sku": "SEAT",
+              "description": "User seat",
+              "quantity": "120",
+              "unit_price": "337.05",
+              "discount_percent": "5"
+            },
+            "list_minor": "4044600",
+            "discount_minor": "202230",
+            "total_minor": "3842370",
+            "total": "$38,423.70"
+          },
+          {
+            "line": {
+              "sku": "API-CALLS",
+              "description": "API calls (1-1,000,000)",
+              "quantity": "1000000",
+              "unit_price": "0.00214"
+            },
+            "list_minor": "214000",
+            "discount_minor": "0",
+            "total_minor": "214000",
+            "total": "$2,140.00"
+          },
+          {
+            "line": {
+              "sku": "API-CALLS",
+              "description": "API calls (1,000,001-5,000,000)",
+              "quantity": "1500000",
+              "unit_price": "0.001605"
+            },
+            "list_minor": "240750",
+            "discount_minor": "0",
+            "total_minor": "240750",
+            "total": "$2,407.50"
+          }
+        ],
+        "notes": [
+          "Platform with premium support: all of PLAT-CORE, SUP-PREM are on Year 2",
+          "PLAT-CORE: 7% a year uplift (Yearly uplift); term of 36 months (Three-year term); bundle (Platform with premium support)",
+          "SUP-PREM: 7% a year uplift (Yearly uplift); bundle (Platform with premium support)",
+          "SEAT: volume tier from 100 (Seat volume); 7% a year uplift (Yearly uplift); term of 36 months (Three-year term)",
+          "API-CALLS: graduated tiers (API bands); 7% a year uplift (Yearly uplift)"
+        ],
+        "net": "$73,466.20",
+        "net_minor": "7346620"
+      },
+      {
+        "key": "year_3",
+        "label": "Year 3",
+        "months": 12,
+        "lines": [
+          {
+            "line": {
+              "sku": "PLAT-CORE",
+              "description": "Core platform",
+              "quantity": "1",
+              "unit_price": "27477.6",
+              "discount_percent": "15"
+            },
+            "list_minor": "2747760",
+            "discount_minor": "412164",
+            "total_minor": "2335596",
+            "total": "$23,355.96"
+          },
+          {
+            "line": {
+              "sku": "SUP-PREM",
+              "description": "Premium support",
+              "quantity": "1",
+              "unit_price": "10304.1",
+              "discount_percent": "10"
+            },
+            "list_minor": "1030410",
+            "discount_minor": "103041",
+            "total_minor": "927369",
+            "total": "$9,273.69"
+          },
+          {
+            "line": {
+              "sku": "SEAT",
+              "description": "User seat",
+              "quantity": "120",
+              "unit_price": "360.6435",
+              "discount_percent": "5"
+            },
+            "list_minor": "4327722",
+            "discount_minor": "216386",
+            "total_minor": "4111336",
+            "total": "$41,113.36"
+          },
+          {
+            "line": {
+              "sku": "API-CALLS",
+              "description": "API calls (1-1,000,000)",
+              "quantity": "1000000",
+              "unit_price": "0.00229"
+            },
+            "list_minor": "229000",
+            "discount_minor": "0",
+            "total_minor": "229000",
+            "total": "$2,290.00"
+          },
+          {
+            "line": {
+              "sku": "API-CALLS",
+              "description": "API calls (1,000,001-5,000,000)",
+              "quantity": "1500000",
+              "unit_price": "0.001717"
+            },
+            "list_minor": "257550",
+            "discount_minor": "0",
+            "total_minor": "257550",
+            "total": "$2,575.50"
+          }
+        ],
+        "notes": [
+          "Platform with premium support: all of PLAT-CORE, SUP-PREM are on Year 3",
+          "PLAT-CORE: 7% a year uplift (Yearly uplift); term of 36 months (Three-year term); bundle (Platform with premium support)",
+          "SUP-PREM: 7% a year uplift (Yearly uplift); bundle (Platform with premium support)",
+          "SEAT: volume tier from 100 (Seat volume); 7% a year uplift (Yearly uplift); term of 36 months (Three-year term)",
+          "API-CALLS: graduated tiers (API bands); 7% a year uplift (Yearly uplift)"
+        ],
+        "net": "$78,608.51",
+        "net_minor": "7860851"
+      }
+    ],
+    "warnings": [],
+    "blockers": [],
+    "approvals": [],
+    "skipped_rules": [
+      {
+        "name": "Autumn promotion",
+        "kind": "term_discount",
+        "reason": "ended 2025-11-30, before the quote's start 2027-02-01"
+      }
+    ],
+    "totals": {
+      "list": "$241,277.92",
+      "list_minor": "24127792",
+      "discount": "$20,993.21",
+      "discount_minor": "2099321",
+      "one_time": "$0.00",
+      "one_time_minor": "0",
+      "net": "$220,284.71",
+      "net_minor": "22028471",
+      "tcv": "$220,284.71",
+      "tcv_minor": "22028471",
+      "acv": "$73,428.24",
+      "acv_minor": "7342824",
+      "catalogue_list": "$243,600.00",
+      "catalogue_list_minor": "24360000",
+      "effective_discount_percent": "9.57"
+    }
+  },
+  "approvals_pending": [],
+  "missing_values": [],
+  "problems": [],
+  "rules_not_read": [],
+  "changes_applied": 3
+}

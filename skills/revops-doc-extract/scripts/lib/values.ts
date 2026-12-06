@@ -1,0 +1,382 @@
+/**
+ * Typed value finders: money with currency, percentages, durations ("thirty-six (36) months"), days, dates,
+ * payment terms ("Net 45") and counts. Each returns every match with its span in the text given. Pure.
+ *
+ * Numbers are read as whole tokens: a match never starts or ends inside a larger number. A token may use comma,
+ * dot, space or apostrophe thousands separators and a dot or comma decimal ("1,200.50", "1.200,50", "10 000",
+ * "1'200.00", "1,5"). A single dot followed by exactly three digits ("1.200") could be 1200 or 1.2 and is marked
+ * ambiguous; a single comma followed by three digits ("1,200") is read as thousands, the English convention.
+ * Money may carry a magnitude suffix (k, M, bn, thousand, million, billion); any other value followed by one is
+ * not read at all.
+ */
+
+export type ValueType = "money" | "percent" | "duration" | "days" | "date" | "payment_terms" | "text" | "boolean" | "clause" | "count";
+
+export type DateOrder = "mdy" | "dmy" | "ambiguous";
+
+export interface FindOptions {
+  dateOrder?: DateOrder;
+}
+
+export interface ValueMatch {
+  start: number;
+  end: number;
+  /** money: decimal string; percent, duration, days, count: number; date: ISO string; payment_terms, text: string. */
+  value: string | number | boolean;
+  display: string;
+  unit?: string;
+  currency?: string;
+  days?: number;
+  /** The text supports more than one reading (e.g. 01/07/2026, 1.200). Never reported above "weak". */
+  ambiguous?: string;
+}
+
+// ---------------------------------------------------------------- number words
+
+const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+const SEP = String.raw`(?:-[ \t]*\n[ \t]*|[- ])`;
+const UNIT_WORD = "one|two|three|four|five|six|seven|eight|nine";
+const BELOW_100 = `(?:(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:${SEP}(?:${UNIT_WORD}))?|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)`;
+const NUMBER_WORD = `(?:(?:${UNIT_WORD})\\s+hundred(?:\\s+(?:and\\s+)?${BELOW_100})?|${BELOW_100})`;
+
+function below100(w: string): number | null {
+  const direct = ONES.indexOf(w);
+  if (direct >= 0) return direct;
+  const [tens, ones, extra] = w.split(" ");
+  if (extra !== undefined) return null;
+  const t = TENS.indexOf(tens ?? "");
+  if (t < 2) return null;
+  if (ones === undefined) return t * 10;
+  const o = ONES.indexOf(ones);
+  return o >= 1 && o <= 9 ? t * 10 + o : null;
+}
+
+export function wordToNumber(word: string): number | null {
+  const w = word.toLowerCase().replace(/-[ \t]*\n[ \t]*/g, " ").replace(/-/g, " ").replace(/\s+/g, " ").trim();
+  if (w === "hundred") return 100;
+  const m = /^(\w+) hundred(?: (?:and )?(.+))?$/.exec(w);
+  if (m !== null) {
+    const h = ONES.indexOf(m[1] ?? "");
+    if (h < 1 || h > 9) return null;
+    if (m[2] === undefined) return h * 100;
+    const rest = below100(m[2]);
+    return rest === null ? null : h * 100 + rest;
+  }
+  return below100(w);
+}
+
+// ---------------------------------------------------------------- numeric tokens
+
+export interface NumToken {
+  start: number;
+  end: number;
+  raw: string;
+  /** Exact decimal digits: integer part and fraction part. */
+  int: string;
+  frac: string;
+  value: number;
+  ambiguous?: string;
+}
+
+const GROUP = String.raw`[,.'’   ]`;
+const NUM_BODY = String.raw`(?:\d{1,3}(?:${GROUP}\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)(?![\p{N}]|[.,'’]\d)`;
+const NUM_SOURCE = String.raw`(?<![\p{L}\p{N}_.,'’])${NUM_BODY}`;
+
+/** Split a numeric token into integer and fraction digits; null when its separators are inconsistent. */
+export function parseNumber(raw: string): { int: string; frac: string; ambiguous?: string } | null {
+  const seps = [...raw.matchAll(/[^\d]/g)].map((m) => ({ ch: m[0], at: m.index ?? 0 }));
+  if (seps.length === 0) return { int: raw, frac: "" };
+  const last = seps[seps.length - 1] as { ch: string; at: number };
+  const after = raw.length - last.at - 1;
+  const isDecimalChar = last.ch === "." || last.ch === ",";
+  let decimal: { ch: string; at: number } | null = null;
+  if (isDecimalChar && after !== 3) decimal = last;
+  else if (isDecimalChar && seps.some((s) => s.ch !== last.ch)) decimal = last;
+  const groups = decimal === null ? seps : seps.slice(0, -1);
+  if (groups.some((g) => g.ch !== (groups[0] as { ch: string }).ch)) return null;
+  if (decimal !== null && groups.some((g) => g.ch === decimal.ch)) return null;
+  const intRaw = decimal === null ? raw : raw.slice(0, decimal.at);
+  const frac = decimal === null ? "" : raw.slice(decimal.at + 1);
+  const int = intRaw.replace(/[^\d]/g, "");
+  let ambiguous: string | undefined;
+  // "1.200" alone: thousands in much of Europe, 1.2 in English.
+  if (decimal === null && seps.length === 1 && last.ch === "." && after === 3) ambiguous = `"${raw}" could be ${int} or ${raw}`;
+  return ambiguous === undefined ? { int: int.replace(/^0+(?=\d)/, ""), frac } : { int: int.replace(/^0+(?=\d)/, ""), frac, ambiguous };
+}
+
+/** Every whole numeric token in a text. `source` may widen what can precede a token (a currency code). */
+export function numericTokens(text: string, source = NUM_SOURCE): NumToken[] {
+  const out: NumToken[] = [];
+  for (const m of text.matchAll(new RegExp(source, "gu"))) {
+    const parsed = parseNumber(m[0]);
+    if (parsed === null) continue;
+    const token: NumToken = { start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, raw: m[0], int: parsed.int, frac: parsed.frac, value: Number(`${parsed.int}.${parsed.frac || "0"}`) };
+    if (parsed.ambiguous !== undefined) token.ambiguous = parsed.ambiguous;
+    out.push(token);
+  }
+  return out;
+}
+
+/** Every number in a text, from whole numeric tokens or number words. */
+export function numbersIn(text: string): number[] {
+  const out = numericTokens(text).filter((t) => t.ambiguous === undefined).map((t) => t.value);
+  for (const m of text.matchAll(new RegExp(`\\b${NUMBER_WORD}\\b`, "gi"))) {
+    const n = wordToNumber(m[0]);
+    if (n !== null) out.push(n);
+  }
+  return out;
+}
+
+const MAGNITUDE = /^(?:\s?(k|K|M|MM|mn|bn|B)\b|\s(thousand|million|billion)\b)/;
+const MAGNITUDE_POW: Record<string, number> = { k: 3, K: 3, thousand: 3, M: 6, MM: 6, mn: 6, million: 6, bn: 9, B: 9, billion: 9 };
+
+// ---------------------------------------------------------------- money
+
+const CODES = "USD|EUR|GBP|CAD|AUD|NZD|JPY|CHF|SEK|NOK|DKK|INR|SGD|HKD|BRL|MXN|ZAR";
+const SYMBOL: Record<string, string> = { $: "USD", "US$": "USD", "C$": "CAD", "A$": "AUD", "€": "EUR", "£": "GBP", "¥": "JPY" };
+const PER_UNIT = /^\s*(?:per|\/|each|a)\s*(users?|seats?|units?|licen[cs]es?|members?|employees?|months?|mo|years?|yr|annum|days?|hours?|hr|instances?|devices?|accounts?)\b(?:\s*(?:per|\/)\s*(months?|mo|years?|yr|annum))?/i;
+
+function scaleDecimal(int: string, frac: string, pow: number, places: number): string {
+  let digits = int + frac;
+  let point = int.length + pow;
+  while (digits.length < point) digits += "0";
+  let whole = digits.slice(0, point).replace(/^0+(?=\d)/, "") || "0";
+  let fraction = digits.slice(point);
+  fraction = fraction.replace(/0+$/, "");
+  if (fraction.length < places) fraction = fraction.padEnd(places, "0");
+  if (places === 0 && fraction === "") return whole;
+  if (whole === "") whole = "0";
+  return fraction === "" ? whole : `${whole}.${fraction}`;
+}
+
+function formatMoney(value: string, currency: string): string {
+  const [whole = "0", frac] = value.split(".");
+  return `${currency} ${whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}${frac !== undefined ? `.${frac}` : ""}`;
+}
+
+// "USD56,000.00": a currency code written against the number.
+const CODE_JOINED = String.raw`(?<=(?<![A-Za-z])(?:${CODES}))${NUM_BODY}`;
+
+export function findMoney(text: string): ValueMatch[] {
+  const out: ValueMatch[] = [];
+  const tokens = [...numericTokens(text), ...numericTokens(text, CODE_JOINED)].sort((a, b) => a.start - b.start);
+  for (const t of tokens) {
+    const before = text.slice(Math.max(0, t.start - 8), t.start);
+    const pre = new RegExp(String.raw`(?:(?<![A-Za-z])(${CODES})|(US\$|C\$|A\$|[$€£¥]))\s?$`).exec(before);
+    let end = t.end;
+    const mag = MAGNITUDE.exec(text.slice(end));
+    let pow = 0;
+    if (mag !== null) {
+      pow = MAGNITUDE_POW[(mag[1] ?? mag[2] ?? "").trim()] ?? 0;
+      end += mag[0].length;
+    }
+    let currency: string | undefined = pre === null ? undefined : (pre[1] ?? SYMBOL[pre[2] ?? ""]);
+    const post = new RegExp(String.raw`^\s?(?:(${CODES})\b|([€£¥]))`).exec(text.slice(end));
+    if (currency === undefined && post !== null) {
+      currency = post[1] ?? SYMBOL[post[2] ?? ""];
+      end += post[0].length;
+    }
+    if (currency === undefined) continue;
+    if (/^\s?%/.test(text.slice(end))) continue;
+    const start = pre === null ? t.start : t.start - pre[0].length;
+    const value = scaleDecimal(t.int, t.frac, pow, currency === "JPY" ? 0 : 2);
+    const match: ValueMatch = { start, end, value, display: formatMoney(value, currency), currency };
+    const unit = PER_UNIT.exec(text.slice(end));
+    if (unit !== null) {
+      const per = [unit[1], unit[2]].filter((u): u is string => u !== undefined).map((u) => u.toLowerCase().replace(/^(mo|months)$/, "month").replace(/^(yr|years|annum)$/, "year").replace(/s$/, ""));
+      match.unit = per.map((u) => `per ${u}`).join(" ");
+      match.end = end + unit[0].length;
+      match.display = `${match.display} ${match.unit}`;
+    }
+    if (t.ambiguous !== undefined) match.ambiguous = t.ambiguous;
+    out.push(match);
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- percent
+
+export function findPercent(text: string): ValueMatch[] {
+  const out: ValueMatch[] = [];
+  for (const t of numericTokens(text)) {
+    const tail = /^\s?(?:%|percent\b|per cent\b)/i.exec(text.slice(t.end));
+    if (tail === null) continue;
+    const n = t.value;
+    if (!Number.isFinite(n) || n > 100) continue;
+    const m: ValueMatch = { start: t.start, end: t.end + tail[0].length, value: n, display: `${n}%`, unit: "percent" };
+    if (t.ambiguous !== undefined) m.ambiguous = t.ambiguous;
+    out.push(m);
+  }
+  for (const m of text.matchAll(new RegExp(String.raw`\b(${NUMBER_WORD})\s(?:percent|per cent)\b(?!\s*\(\s*\d)`, "gi"))) {
+    const n = wordToNumber(m[1] ?? "");
+    if (n === null || n > 100) continue;
+    out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, value: n, display: `${n}%`, unit: "percent" });
+  }
+  return out.sort((a, b) => a.start - b.start);
+}
+
+// ---------------------------------------------------------------- durations and days
+
+const UNIT = String.raw`(months?|years?|yrs?|days?|weeks?)`;
+const DIGITS = String.raw`(?<![\p{N}.,])(\d{1,3}(?:[,'’   ]\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?)(?![\p{N}]|[.,]\d)`;
+
+interface Span {
+  start: number;
+  end: number;
+  n: number;
+  unit: string;
+  business: boolean;
+  ambiguous?: string;
+}
+
+function durationMatches(text: string): Span[] {
+  const re = new RegExp(
+    String.raw`(?:\b(${NUMBER_WORD})\s*\(\s*${DIGITS}\s*\)|${DIGITS}|\b(${NUMBER_WORD}))[\s-]*(?:\(\s*\d{1,4}\s*\)\s*)?(?:(calendar|business|working)\s+)?${UNIT}\b`,
+    "giu",
+  );
+  const out: Span[] = [];
+  for (const m of text.matchAll(re)) {
+    const word = m[1] ?? m[4];
+    const digits = m[2] ?? m[3];
+    const parsed = digits === undefined ? null : parseNumber(digits);
+    if (digits !== undefined && parsed === null) continue;
+    const fromDigits = parsed === null ? null : Number(`${parsed.int}.${parsed.frac || "0"}`);
+    const fromWord = word === undefined ? null : wordToNumber(word);
+    const n = fromDigits ?? fromWord;
+    if (n === null || !Number.isFinite(n)) continue;
+    const span: Span = { start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, n, unit: (m[6] ?? "").toLowerCase(), business: /^(business|working)$/i.test(m[5] ?? "") };
+    if (fromDigits !== null && fromWord !== null && fromDigits !== fromWord) span.ambiguous = `words say ${fromWord}, digits say ${fromDigits}`;
+    else if (parsed?.ambiguous !== undefined) span.ambiguous = parsed.ambiguous;
+    out.push(span);
+  }
+  return out;
+}
+
+/** Durations in months (years are converted; days and weeks are left to findDays). */
+export function findDuration(text: string): ValueMatch[] {
+  return durationMatches(text)
+    .filter((d) => /^(month|year|yr)/.test(d.unit))
+    .map((d) => {
+      const years = /^(year|yr)/.test(d.unit);
+      const months = years ? Math.round(d.n * 12 * 1000) / 1000 : d.n;
+      const m: ValueMatch = { start: d.start, end: d.end, value: months, display: years ? `${d.n} years (${months} months)` : `${months} months`, unit: "months" };
+      if (d.ambiguous !== undefined) m.ambiguous = d.ambiguous;
+      return m;
+    });
+}
+
+export function findDays(text: string): ValueMatch[] {
+  return durationMatches(text)
+    .filter((d) => /^(day|week)/.test(d.unit))
+    .map((d) => {
+      const days = d.unit.startsWith("week") ? d.n * 7 : d.n;
+      const m: ValueMatch = d.business
+        ? { start: d.start, end: d.end, value: days, display: `${days} business days`, unit: "business_days" }
+        : { start: d.start, end: d.end, value: days, display: `${days} days`, unit: "days" };
+      if (d.ambiguous !== undefined) m.ambiguous = d.ambiguous;
+      return m;
+    });
+}
+
+/** Plain counts ("250 named users", "Seats: 250"): whole integer tokens that are not money, percent or a duration. */
+export function findCount(text: string): ValueMatch[] {
+  const taken = [...findMoney(text), ...findPercent(text), ...durationMatches(text), ...findDates(text)];
+  return numericTokens(text)
+    .filter((t) => t.frac === "" && t.ambiguous === undefined && !MAGNITUDE.test(text.slice(t.end)))
+    .filter((t) => !taken.some((s) => s.start <= t.start && t.end <= s.end))
+    .map((t) => ({ start: t.start, end: t.end, value: t.value, display: String(t.value) }));
+}
+
+// ---------------------------------------------------------------- dates
+
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+const MONTH_NAME = String.raw`(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)`;
+
+export function isoDate(y: number, m: number, d: number): string | null {
+  if (m < 1 || m > 12 || d < 1 || d > 31 || y < 1900 || y > 2200) return null;
+  const date = new Date(Date.UTC(y, m - 1, d));
+  if (date.getUTCMonth() !== m - 1 || date.getUTCDate() !== d) return null;
+  return `${String(y).padStart(4, "0")}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+}
+
+export function findDates(text: string, options: FindOptions = {}): ValueMatch[] {
+  const order = options.dateOrder ?? "ambiguous";
+  const out: ValueMatch[] = [];
+  const push = (m: RegExpMatchArray, iso: string | null, ambiguous?: string): void => {
+    if (iso === null) return;
+    const start = m.index ?? 0;
+    const end = start + m[0].length;
+    if (out.some((o) => o.start < end && start < o.end)) return;
+    const v: ValueMatch = { start, end, value: iso, display: iso };
+    if (ambiguous !== undefined) v.ambiguous = ambiguous;
+    out.push(v);
+  };
+  const monthIndex = (name: string): number => MONTHS.indexOf(name.slice(0, 3).toLowerCase()) + 1;
+  for (const m of text.matchAll(/(?<![\d/.-])(\d{4})-(\d{2})-(\d{2})(?![\d])/g)) push(m, isoDate(Number(m[1]), Number(m[2]), Number(m[3])));
+  for (const m of text.matchAll(new RegExp(String.raw`\b${MONTH_NAME}\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b`, "gi"))) push(m, isoDate(Number(m[3]), monthIndex(m[1] ?? ""), Number(m[2])));
+  for (const m of text.matchAll(new RegExp(String.raw`\b(\d{1,2})(?:st|nd|rd|th)?\s+(?:day\s+of\s+)?${MONTH_NAME}\.?,?\s+(\d{4})\b`, "gi"))) push(m, isoDate(Number(m[3]), monthIndex(m[2] ?? ""), Number(m[1])));
+  for (const m of text.matchAll(/(?<![\d/.])(\d{1,2})([/.])(\d{1,2})\2(\d{4})(?![\d])/g)) {
+    const a = Number(m[1]);
+    const b = Number(m[3]);
+    const y = Number(m[4]);
+    if (a > 12 || b > 12 || a === b) {
+      // Only one reading is possible: whichever part is over 12 is the day.
+      push(m, a > 12 || b > 12 ? (a > 12 ? isoDate(y, b, a) : isoDate(y, a, b)) : isoDate(y, a, b));
+      continue;
+    }
+    if (order === "mdy") push(m, (a > 12 ? isoDate(y, b, a) : isoDate(y, a, b)));
+    else if (order === "dmy") push(m, isoDate(y, b, a));
+    else {
+      const mdy = isoDate(y, a, b);
+      push(m, mdy, `"${m[0]}" could be ${mdy} (month first) or ${isoDate(y, b, a)} (day first); pass --date-order`);
+    }
+  }
+  return out.sort((x, y) => x.start - y.start);
+}
+
+// ---------------------------------------------------------------- payment terms and text
+
+export function findPaymentTerms(text: string): ValueMatch[] {
+  const out: ValueMatch[] = [];
+  for (const m of text.matchAll(/\bnet[\s-]*(\d{1,3})(?![\d.,]?\d)\b(?!\s*(?:%|percent|price|amount|total|fee))/gi)) {
+    const days = Number(m[1]);
+    out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, value: `Net ${days}`, display: `Net ${days}`, days });
+  }
+  for (const m of text.matchAll(/\bdue\s+(?:up)?on\s+receipt\b/gi)) {
+    out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, value: "Due on receipt", display: "Due on receipt", days: 0 });
+  }
+  return out.sort((x, y) => x.start - y.start);
+}
+
+/** Text after a label: the rest of the line, trimmed, up to 120 characters. */
+export function findText(text: string): ValueMatch[] {
+  const m = /^[ \t]*([^\n|]{1,120}?)[ \t.;,]*(?:\n|\||$)/.exec(text);
+  if (m === null || (m[1] ?? "").trim() === "") return [];
+  const start = (m.index ?? 0) + (m[0].length - m[0].trimStart().length);
+  const value = (m[1] ?? "").trim();
+  return [{ start, end: start + value.length, value, display: value }];
+}
+
+export function finderFor(type: ValueType, options: FindOptions = {}): ((text: string) => ValueMatch[]) | null {
+  switch (type) {
+    case "money":
+      return findMoney;
+    case "percent":
+      return findPercent;
+    case "duration":
+      return findDuration;
+    case "days":
+      return findDays;
+    case "date":
+      return (text) => findDates(text, options);
+    case "payment_terms":
+      return findPaymentTerms;
+    case "text":
+      return findText;
+    case "count":
+      return findCount;
+    default:
+      return null;
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "ok": true,
+  "status": "intact",
+  "checks": [
+    {
+      "check": "no files besides the document, audit.json and signed.pdf",
+      "ok": true
+    },
+    {
+      "check": "document.json unchanged",
+      "ok": true
+    },
+    {
+      "check": "document.md matches its manifest hash",
+      "ok": true,
+      "detail": "fcd9aaf6e143b5d20ee0ef2047b7d97eca85fb87539be378009a447870e861f6"
+    },
+    {
+      "check": "document.html matches its manifest hash",
+      "ok": true,
+      "detail": "e551d231245cfc6df6b9c926d79713e0fd1fb5a9ab44505254fb9d5fd4b57697"
+    },
+    {
+      "check": "document.pdf matches its manifest hash",
+      "ok": true,
+      "detail": "2f68be33eb66bb1cea290813eb6c2d66ac172b23006e97113849944a78744703"
+    },
+    {
+      "check": "document.sha256 lists the same hashes",
+      "ok": true
+    },
+    {
+      "check": "audit.json unchanged since written",
+      "ok": true
+    },
+    {
+      "check": "audit chain intact",
+      "ok": true
+    },
+    {
+      "check": "the chain starts with the document's created event and roster",
+      "ok": true
+    },
+    {
+      "check": "signing order follows the roster and the roles' steps",
+      "ok": true
+    },
+    {
+      "check": "signed.pdf matches the sealed hash",
+      "ok": true
+    },
+    {
+      "check": "signed.pdf regenerates to the same bytes",
+      "ok": true,
+      "detail": "a folder signed with an older version of this script may need that version"
+    }
+  ],
+  "signing_status": "complete",
+  "declined": null,
+  "signed": [
+    "client",
+    "provider"
+  ],
+  "chain_head": "34e7a6f47c9e6887015af54669e13e0f592f5bae759b88d1f64fdf144205581c",
+  "anchored": false,
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "hash": "c65c699d1590112129b54ace1c205e52b7045de65efba521e25cad28899b61b2"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Priya Natarajan",
+      "at": "2027-01-10T11:00:00Z",
+      "hash": "85551890db029d78bf90c76fde4b77f9b7f02a7380ad658d3dd19fa9f7d82ac3"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sam Okafor",
+      "at": "2027-01-11T08:45:00Z",
+      "hash": "5ffcc9db31ffff530b117a13c497c74cccd65bf348706538fc4001052164e856"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2027-01-11T08:45:00Z",
+      "hash": "346e0e7c9bf6c4e07175081ab6f2be195381a87d8659af771d7678c94cd1df09"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "at": "2027-01-11T08:45:00Z",
+      "hash": "34e7a6f47c9e6887015af54669e13e0f592f5bae759b88d1f64fdf144205581c"
+    }
+  ]
+}

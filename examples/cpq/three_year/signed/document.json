@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Meridian Freight (three years)",
+  "template": "order_form",
+  "date": "2027-02-01",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Priya Natarajan",
+      "email": "priya.n@example.com",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sam Okafor",
+      "email": "sam.okafor@example.org",
+      "title": "VP Sales"
+    }
+  ],
+  "files": {
+    "document.md": "fcd9aaf6e143b5d20ee0ef2047b7d97eca85fb87539be378009a447870e861f6",
+    "document.html": "e551d231245cfc6df6b9c926d79713e0fd1fb5a9ab44505254fb9d5fd4b57697",
+    "document.pdf": "2f68be33eb66bb1cea290813eb6c2d66ac172b23006e97113849944a78744703"
+  },
+  "replaced_characters": []
+}

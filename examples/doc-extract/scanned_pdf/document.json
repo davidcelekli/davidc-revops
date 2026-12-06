@@ -1,0 +1,46 @@
+{
+ "schema_version": 1,
+ "tool": "revops-doc-extract 1.0.0",
+ "source": {
+  "name": "scanned.pdf",
+  "format": "pdf",
+  "bytes": 1764,
+  "sha256": "cc511e4f99dc20bb2419acfe0b8f9d05bcbdb9cad425ee77910ca3e4dd9f15bd"
+ },
+ "status": "not_assessed",
+ "title": "scanned",
+ "body_size": 0,
+ "pages": [
+  {
+   "n": 1,
+   "width": 612,
+   "height": 792,
+   "status": "not_assessed",
+   "text": "",
+   "offset": 0,
+   "columns": 1,
+   "lines": [],
+   "blocks": [],
+   "reason": "needs OCR (image only, no text layer)"
+  },
+  {
+   "n": 2,
+   "width": 612,
+   "height": 792,
+   "status": "not_assessed",
+   "text": "",
+   "offset": 2,
+   "columns": 1,
+   "lines": [],
+   "blocks": [],
+   "reason": "needs OCR (image only, no text layer)"
+  }
+ ],
+ "outline": [],
+ "removed": [],
+ "suspicious": [],
+ "notes": [],
+ "text_length": 2,
+ "network_attempts": 0,
+ "not_assessed_reason": "needs OCR: no text layer on any page"
+}
