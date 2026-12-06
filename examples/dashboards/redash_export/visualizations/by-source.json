@@ -1,0 +1,48 @@
+{
+  "query": "pipeline-by-source",
+  "name": "Inbound holds 78% of pipeline closing in 2026-Q4",
+  "description": "Inbound holds 78% of the open pipeline closing in 2026-Q4 and 83% of all open pipeline, the figure in the pipeline report.",
+  "type": "CHART",
+  "options": {
+    "globalSeriesType": "column",
+    "columnMapping": {
+      "group": "x",
+      "open_pipeline": "y",
+      "period": "series"
+    },
+    "series": {
+      "stacking": null,
+      "error_y": {
+        "type": "data",
+        "visible": true
+      }
+    },
+    "seriesOptions": {},
+    "swappedAxes": false,
+    "sortX": true,
+    "legend": {
+      "enabled": true
+    },
+    "xAxis": {
+      "type": "-",
+      "labels": {
+        "enabled": true
+      },
+      "title": {
+        "text": "Source"
+      }
+    },
+    "yAxis": [
+      {
+        "type": "linear",
+        "title": {
+          "text": "Open pipeline ($)"
+        }
+      }
+    ],
+    "numberFormat": "$0.0a",
+    "percentFormat": "0[.]00%",
+    "showDataLabels": false,
+    "missingValuesAsZero": true
+  }
+}

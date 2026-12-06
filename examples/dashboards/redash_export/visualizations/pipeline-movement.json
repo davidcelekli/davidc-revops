@@ -1,0 +1,47 @@
+{
+  "query": "pipeline-waterfall",
+  "name": "Open pipeline fell from $7.6m to $5.0m since 2026-10-05",
+  "description": "Lost deals took out $2.3m, more than the $1.0m added: what is left has to cover the quarter → Note: Redash has no waterfall chart: this shows each step as a column. Return step, amount.",
+  "type": "CHART",
+  "options": {
+    "globalSeriesType": "column",
+    "columnMapping": {
+      "step": "x",
+      "amount": "y"
+    },
+    "series": {
+      "stacking": null,
+      "error_y": {
+        "type": "data",
+        "visible": true
+      }
+    },
+    "seriesOptions": {},
+    "swappedAxes": false,
+    "sortX": true,
+    "legend": {
+      "enabled": false
+    },
+    "xAxis": {
+      "type": "-",
+      "labels": {
+        "enabled": true
+      },
+      "title": {
+        "text": ""
+      }
+    },
+    "yAxis": [
+      {
+        "type": "linear",
+        "title": {
+          "text": ""
+        }
+      }
+    ],
+    "numberFormat": "$0.0a",
+    "percentFormat": "0[.]00%",
+    "showDataLabels": true,
+    "missingValuesAsZero": true
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "query": "forecast-range",
+  "name": "The model expects $4.0m for 2026-Q4, below the reps' $4.3m commit",
+  "description": "Ask which commit deals the model doubts: the gap to commit is $323.8k. Note: Redash has no range chart: low, point and high are drawn as three column series.",
+  "type": "CHART",
+  "options": {
+    "globalSeriesType": "column",
+    "columnMapping": {
+      "period": "x",
+      "low": "y",
+      "point": "y",
+      "high": "y"
+    },
+    "series": {
+      "stacking": null,
+      "error_y": {
+        "type": "data",
+        "visible": true
+      }
+    },
+    "seriesOptions": {},
+    "swappedAxes": true,
+    "sortX": true,
+    "legend": {
+      "enabled": true
+    },
+    "xAxis": {
+      "type": "-",
+      "labels": {
+        "enabled": true
+      },
+      "title": {
+        "text": ""
+      }
+    },
+    "yAxis": [
+      {
+        "type": "linear",
+        "title": {
+          "text": ""
+        }
+      }
+    ],
+    "numberFormat": "$0.0a",
+    "percentFormat": "0[.]00%",
+    "showDataLabels": false,
+    "missingValuesAsZero": true
+  }
+}

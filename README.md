@@ -12,12 +12,17 @@ CRM, quoting tool or billing system.
 | [`revops-territories`](skills/revops-territories/SKILL.md) | Which segmentation fits, are territories balanced, what's the smallest fair set of moves? | ready |
 | [`revops-pipeline-forecast`](skills/revops-pipeline-forecast/SKILL.md) | Is there enough real pipeline, which deals are at risk, and what will close? | ready |
 | [`revops-data-audit`](skills/revops-data-audit/SKILL.md) | How trustworthy is the CRM, and what fixes come first? | ready |
+| [`revops-dashboards`](skills/revops-dashboards/SKILL.md) | How do we show it: KPIs against target and the charts that explain them, as one readable page? | ready |
 
 ## See the output first
 
 [`examples/`](examples/) holds each skill's full output on the sample data: the report, the CSVs
 and the JSON summary. Start with [`examples/icp-scoring/report.md`](examples/icp-scoring/report.md)
 or [`examples/deal-desk/report.md`](examples/deal-desk/report.md).
+
+[`examples/dashboards/`](examples/dashboards/) holds one self-contained HTML dashboard per skill
+plus a revenue overview (ARR bridge, bookings pace against commit, base and best case, retention,
+a customer journey). Download one and open it in a browser; it needs no server or network.
 
 ## Try it in a minute
 
@@ -48,7 +53,13 @@ python3 skills/revops-data-audit/scripts/data_audit.py \
   --contact-roles sample-data/crm_contact_roles.csv --as-of 2026-11-30 --out out/data-audit
 ```
 
-Open `report.md` in each folder under `out/`. The scripts need Python 3.9+ and nothing
+Then draw any of those outputs as a dashboard:
+
+```bash
+python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/pipeline --out out/pipeline-dash
+```
+
+Open `report.md` in each folder under `out/`, and `dashboard.html` in each dashboard folder. The scripts need Python 3.9+ and nothing
 else; `openpyxl` is used only if you pass `.xlsx` files. Optional inputs not shown above (for
 example `--close-date-history` and `--snapshots` for the forecast, `--previous` for the data
 audit, `--config` for every skill) are listed in each SKILL.md.
@@ -84,8 +95,9 @@ file. Some check ideas were prompted by other open RevOps skill collections, cre
 ## Tests
 
 ```bash
-# regenerate the sample data (deterministic)
-for g in tools/make_*.py; do python3 "$g"; done
+# regenerate the sample data (deterministic), then the example dashboards
+for g in tools/make_*_data.py; do python3 "$g"; done
+python3 tools/make_dashboard_examples.py
 # run every skill's tests
 for d in skills/*/scripts; do (cd "$d" && python3 -m unittest -q); done
 ```
@@ -98,8 +110,11 @@ revops-icp-scoring        fit score per account
 revops-territories        balanced books, built on fit and potential
 revops-pipeline-forecast  coverage, deal risk, forecast
 revops-deal-desk          pricing discipline on the deals that close
+revops-dashboards         any of the above, or your own exports, as one page
 ```
 
 ## Licence
 
 MIT, © 2026 David M. Celekli, see [LICENSE](LICENSE). Not legal, tax or accounting advice.
+`revops-dashboards` bundles d3 (ISC) and follows Redash's grid and export format (BSD-2-Clause);
+both licences are in [`skills/revops-dashboards/third_party/`](skills/revops-dashboards/third_party/).

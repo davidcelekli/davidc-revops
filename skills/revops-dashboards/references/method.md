@@ -1,0 +1,167 @@
+# Method: chart rules, palette rules, format strings
+
+Source tags: [research] peer-reviewed or standards work, [practitioner] published practice,
+[convention] common usage, [pack default] a choice this pack made and can defend. Sources are in
+`sources.md`.
+
+KPI tiles tag each target the same way, plus tags for numbers that come from the user: [your
+targets] (a targets or quota file), [your policy] (a discount or approval policy), [your history]
+(computed from the user's own past, such as week-3 conversion), [your plan] (a capacity or
+board plan).
+
+## Chart rules
+
+| Rule | Why | Tag |
+|---|---|---|
+| Title is the finding with its number; the subtitle names measure and unit; the so-what says what to do or look at next | Readers scan the finding first and read the chart to check it; no sentence is said twice across takeaway, claim, title and so-what | [practitioner] |
+| One idea per chart | The entity the title names is in colour and labelled, the rest grey; about 12 bars at most (top N with "N hidden", or "Other"); legends only where direct labels can't work | [practitioner] |
+| Plain words | No field names in titles, labels or headers; IV, CV, NRR and GRR are glossed where they appear | [pack default] |
+| Bars and areas start at zero | Length encodes value; a cut axis exaggerates differences | [research] |
+| Lines in a narrow band zoom to it | A line encodes change by slope, not length; when every value is above zero and the spread is under half the top value (retention at 96-106%), the axis starts just below the lowest value | [practitioner] |
+| One value axis per chart, no dual axes | Two scales on one plot invite false crossings | [practitioner] |
+| Direct labels when 4 or fewer series | A line chart with 2-4 series names each line at its end and drops the legend; the legend comes back when end labels would collide, and other multi-series charts keep one. Direct labels remove the look-up; above 4 they collide | [pack default] |
+| At most 8 categorical colours; the rest fold into grey "Other" | Beyond about 8 hues people stop telling them apart | [research] |
+| "Other" only sums amounts that add up | Folding is a sum: raw rows with sum or count fold; one row per bar (a rate, a score) is cut to the top bars with a note | [pack default] |
+| Ranked bars sort largest first, 20 bars by default | A ranked list is read top-down | [convention] |
+| Scatter caps at 3 colour groups | Point clouds with many hues are unreadable | [pack default] |
+| Grid is recessive: hairline, no ticks, no frame | Data ink first | [practitioner] |
+| Axis titles carry units: "Bookings ($)", "Discount (%)" | Formats alone don't say what the number counts | [convention] |
+| Axis tick labels never repeat | Decimals are added per axis until every tick reads back as its value (`$1.5m`, not two `$2m`) | [pack default] |
+| Whole-number formats get whole-number ticks | No "0.5 deals" | [pack default] |
+| Every chart has a Table view and empty and error states | The numbers must be checkable, and a blank card must say why | [pack default] |
+| The target is always a 2 px ink tick | One mark for "target" across counter, bullet and range | [pack default] |
+| Colour follows the entity | The same segment is the same colour in every chart on the page | [practitioner] |
+| Waterfall totals and step bars share the zero baseline | Totals are lengths; a cut baseline would shrink the gap they show | [research] |
+| Diverging means "which side", not "good or bad" | The pair is brown-gold and blue, never the red and green kept for status; the legend names both sides ("Above peer mean / Below peer mean") | [pack default] |
+| Labels are words, not field names | Presets map each column to a label; anything unmapped loses its underscores, goes to sentence case and keeps acronyms (CV, ARR, NAICS, ICP, IV) | [pack default] |
+| Long category labels wrap before they cut | The label column grows to fit up to 40% of the width, then wraps to two lines; only the second line is cut, and the full text is in the hover title | [pack default] |
+| A running period is not a miss | A counter given `elapsed` stays neutral, says how much of the period is gone and marks even pace with a dashed tick | [practitioner] |
+| Value labels never overlap | Waterfall labels that would touch a neighbour are dropped; the tooltip and table keep every value. The waterfall plot is at least 220 px tall | [pack default] |
+| Wide tables say they scroll | A table wider than its card fades at the right edge under a "Scroll sideways for more columns →" line; presets keep tables to 7 columns, numbers right-aligned | [pack default] |
+| Say the denominator | When two shares of different bases appear on one page, title and so-what name the base ("of open pipeline closing in 2026-Q4") | [practitioner] |
+
+## Revenue charts and KPI tiles
+
+| Rule | Why | Tag |
+|---|---|---|
+| Expected pace comes from history | For each finished past period, cumulative bookings by day as a share of that period's final total, averaged across periods (day N of a 92-day quarter lines up with day N of a 90-day one, clamped at the end). B2B quarters tend to close late, so a straight line makes a normal quarter look behind for most of its length | [practitioner] |
+| Linear pace only without history | No finished past period in the file gives a straight line, and the chart says "linear" in a note | [pack default] |
+| Projection = actual today / expected share today | The dotted line carries today's total along the same shape to period end; the so-what states it against every tier line ("On pace for $4.1m: above commit $3.9m, below target $4.5m") | [practitioner] |
+| Base = the point estimate (most likely) | Matches `revops-pipeline-forecast`: commit = its rep commit roll-up (the forecast's range low), base = its model point estimate, best case = its range high. The expected-pace line follows the target, or base when there is no target | [pack default] |
+| One y axis on the pacing chart | Actual, expected, projection and tier lines are all the same currency | [practitioner] |
+| A bridge must reconcile | start + new + expansion − contraction − churn = end, within `tolerance` (default $1). A miss is a visible "doesn't reconcile by $X" warning; the numbers are never adjusted to fit | [pack default] |
+| NRR = (start + expansion − contraction − churn) / start | Revenue kept and grown from customers you had at the start; new logos excluded | [convention] |
+| GRR = (start − contraction − churn) / start | Revenue kept, ignoring expansion; it can't exceed 100% | [convention] |
+| Journey phases | pre-MQL (first touch to MQL), MQL to deal (to deal created), open deal (to closed won or lost), customer (after closed won). Touches are counted per phase; the so-what gives the days between milestones | [convention] |
+| Stage durations are medians of accounts that reached both ends | A mean is pulled by a few stalled deals; accounts that never reached the later milestone are left out, and the count behind each bar is stated | [practitioner] |
+| Every KPI has a target or says it hasn't | "No target set" rather than a bare number; a target always carries its source tag (the tile shows the tag, the full source is in its hover title) | [pack default] |
+| A running period is judged on pace | With `elapsed` below 1 the gap stays neutral and the tile adds "66% of quarter gone, 41% of target" | [practitioner] |
+| Gaps between rates are in points | "-2.5 pts vs target", never a percent of a percent | [convention] |
+| Each tile points at its section | Up to 5 tiles in the top row, each linked to the section that explains it; a preset drops the link when that section had no data | [pack default] |
+
+Preset tiles (`--from-skill`): pipeline: bookings vs target with pace, coverage vs the needed
+multiple (the next quarter once the current one is past week 3), win rate, forecast (point
+estimate vs target, with commit and best case), slipped deals (target 0). Deal desk: average
+discount vs the no-approval ceiling, share approved at the right level (100%), possible leakage
+($0), discounts with a reason (the skill's missing-reason flag). Territories: reps inside the band
+(all), widest book spread vs the CV ceiling, capacity vs target, unowned companies (0). ICP:
+Tier 1-2 share vs the skill's range, prospects needing enrichment, back-test pass, best customers
+in Tier 1-2 vs the capture flag. Data audit: overall and pipeline-weighted score, duplicate groups
+(0), deals past close date (0), lost without a reason vs the skill's ceiling. Thresholds are read
+from the skill's own config in its summary; a tile whose input is missing says "Not assessed" and
+what was missing. The pipeline preset draws the bookings pacing chart when
+`pipeline_opportunities.csv` is in the output folder or in the folder given as `--source-data`;
+otherwise the bookings tile names that file.
+
+## Story rules
+
+| Rule | Why | Tag |
+|---|---|---|
+| One question per page | The header subtitle asks it; three takeaways answer it; sections give the evidence | [practitioner] |
+| 2-4 sections in the order where are we, why, what's at risk, what to do | Each section is a claim with a number and the charts that prove it; the last section is one action table | [practitioner] |
+| Budget outside More detail: 5 tiles, 6 charts, 1 table, 3 charts per section | About two screens at 1440 px; anything else is cut or goes in the collapsed More detail | [pack default] |
+| A section is one story | Same period, filters and units; the highlighted entity keeps its colour in every chart; hover or focus links the charts, click narrows the section | [pack default] |
+| Each so-what hands on | It points at the next chart (→, ↓) or names the action; the last chart answers the section's claim | [pack default] |
+
+The revenue template's action table is `revenue_at_risk.csv` (account, segment, movement, ARR
+lost, month): the contractions and churns of the current quarter, largest first.
+
+## Interaction and accessibility
+
+- Every chart is a focus stop. Arrow keys move between points, Home and End jump, Escape clears;
+  the tooltip and a polite live region read the value. Pointer hover does the same.
+- The Table button (`aria-pressed`) swaps the chart for a sortable table (`aria-sort`).
+- Filters: one row, a select per dimension and a date range (presets: all, 90 days, 12 months,
+  this quarter, year to date, anchored on the as-of date). A widget whose data lacks the filter
+  column says "Not filtered by ...". Empty results offer Clear filters.
+- Without JavaScript the page still shows the takeaways and each widget's first 100 rows.
+- Text and UI contrast meet WCAG 2.x AA: 4.5:1 for text, 3:1 for marks against the surface.
+- Motion: one 150 ms opacity change on focus, off under `prefers-reduced-motion`.
+- Print: light tokens forced, controls hidden, tables expanded, cards don't split.
+
+## Palette rules (`scripts/palette_check.py`)
+
+Colours are compared in OKLab (Ottosson 2020). ΔE is Euclidean OKLab distance × 100.
+
+| Check | Threshold | Tag |
+|---|---|---|
+| Lightness band, categorical | OKLCH L 0.43-0.78 (light), 0.48-0.70 (dark) | [pack default] |
+| Chroma floor | C ≥ 0.10, so no colour reads as grey | [pack default] |
+| Colour-vision deficiency | Machado 2009 protan and deutan at full severity: adjacent pairs ΔE ≥ 8 pass, 6-8 warn, < 6 fail; tritan reported, not gated | [research] thresholds [pack default] |
+| Normal-vision floor | Adjacent pairs ΔE ≥ 15 | [pack default] |
+| Mark contrast | ≥ 3:1 on the surface (WCAG 1.4.11); below it, values must be labelled or in the table | [research] |
+| Text contrast | ink, muted ink, accent ≥ 4.5:1 (WCAG 1.4.3) | [research] |
+| Ordinal ramp (funnel) | each step ΔL ≥ 0.06, darkest end ≥ 2:1 vs lightest, hue spread ≤ 40° | [pack default] |
+
+"Adjacent" means neighbours in series order, the pairs that touch in stacks and legends. With 8
+colours no palette passes every pair; the first three pass all-pairs, which is what a 3-series
+chart uses.
+
+Default palettes (validated by `test_palette_check.py`):
+
+| | Light (surface `#fdfdfd`) | Dark (surface `#1a1d23`) |
+|---|---|---|
+| Categorical | `#236bcf #a42c71 #a68000 #7145b5 #bd3933 #0093c2 #9a4900 #009b8b` | `#5a98f3 #cd6199 #ad8600 #9875da #ca564d #008cb9 #c3610d #00b09e` |
+| Worst adjacent ΔE, CVD / normal | 15.8 / 24.1 | 14.2 / 21.3 |
+| Diverging (below / above zero) | `#704e00` / `#236bcf` | `#977d30` / `#5a98f3` |
+| Accent text | `#1f5fbf`, 5.99:1 | `#7fa7ee`, 6.97:1 |
+
+A theme file (`templates/theme.json`) may override `font` and, per mode, `accent`,
+`categorical`, `sequential` and `diverging`. It is validated in full; a failure is refused with
+the failing pair and value named. `palette_check.py --snap ramps.json --order a,b,c` picks, from
+each named ramp of brand shades, the step that makes the palette pass.
+
+## Format strings
+
+A subset of numeral.js, so the same pattern works in Redash. `%` appends the sign and does not
+multiply (Redash's setting): store 33.0 for 33%. Rounding is half away from zero.
+
+| Pattern | 1234.5 | Notes |
+|---|---|---|
+| `0,0` | 1,235 | thousands separator |
+| `0.00` | 1234.50 | fixed decimals |
+| `0.0[0]` | 1234.5 | one fixed, one optional |
+| `0[.]00` | 1234.50 | all-or-none decimals |
+| `$0,0` | $1,235 | `$ € £` prefix |
+| `$0.0a` | $1.2k | `a` abbreviates: k, m, b, t (lower case) |
+| `0.0%` | 1234.5% | appends % |
+| `+0.0%` | +1234.5% | sign on positives |
+| `(0,0)` | (1,235) for −1234.5 | accounting negatives |
+| `0.0x` | 1234.5x | pack extension for multiples; dropped on export |
+
+Axis ticks use a compact form of the widget's format (`$0a` above 10,000, `0,0` above 10,
+`0[.]0` below), with decimals added until no two ticks print the same label.
+
+## Caps and sizes
+
+| Cap | Value | Tag |
+|---|---|---|
+| Rows embedded per widget | 5,000 after aggregation; dates bucket to months first, then filter columns drop, with a note | [pack default] |
+| Rows in the no-JS table | 100 | [pack default] |
+| Rows in the interactive table | 500 shown, all sortable | [pack default] |
+| Series | 8 (scatter 3) | [research] |
+| Page size | under 1.5 MB with a 10,000-row CSV (tested) | [pack default] |
+
+Data is embedded as JSON in `<script type="application/json">`, with `<`, `>`, `&`, U+2028 and
+U+2029 escaped so no cell can close the script tag (tested). The runtime builds the DOM with
+`textContent` only; it never parses HTML strings and makes no network calls.

@@ -1,0 +1,74 @@
+{
+  "query": "deal-risks",
+  "name": "Review these 10 deals first: $1.2m at risk",
+  "description": "Highest risk first, of 89 open deals with risk points. Ask each owner the review question in the skill's file, then update the close date or the stage.",
+  "type": "TABLE",
+  "options": {
+    "itemsPerPage": 25,
+    "columns": [
+      {
+        "name": "opportunity_id",
+        "title": "Deal",
+        "visible": true,
+        "order": 0,
+        "displayAs": "string",
+        "alignContent": "left",
+        "numberFormat": null
+      },
+      {
+        "name": "account",
+        "title": "account",
+        "visible": true,
+        "order": 1,
+        "displayAs": "string",
+        "alignContent": "left",
+        "numberFormat": null
+      },
+      {
+        "name": "owner",
+        "title": "owner",
+        "visible": true,
+        "order": 2,
+        "displayAs": "string",
+        "alignContent": "left",
+        "numberFormat": null
+      },
+      {
+        "name": "stage",
+        "title": "stage",
+        "visible": true,
+        "order": 3,
+        "displayAs": "string",
+        "alignContent": "left",
+        "numberFormat": null
+      },
+      {
+        "name": "amount",
+        "title": "amount",
+        "visible": true,
+        "order": 4,
+        "displayAs": "number",
+        "alignContent": "right",
+        "numberFormat": "$0,0"
+      },
+      {
+        "name": "close_date",
+        "title": "close_date",
+        "visible": true,
+        "order": 5,
+        "displayAs": "string",
+        "alignContent": "left",
+        "numberFormat": null
+      },
+      {
+        "name": "reasons",
+        "title": "reasons",
+        "visible": true,
+        "order": 6,
+        "displayAs": "string",
+        "alignContent": "left",
+        "numberFormat": null
+      }
+    ]
+  }
+}

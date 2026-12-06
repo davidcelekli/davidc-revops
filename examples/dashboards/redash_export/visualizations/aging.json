@@ -1,0 +1,47 @@
+{
+  "query": "aging",
+  "name": "23 open deals are stuck in their stage",
+  "description": "23 open deals have sat in their stage over 2.0x the stage's usual (median) time: they lead the review list ↓",
+  "type": "CHART",
+  "options": {
+    "globalSeriesType": "column",
+    "columnMapping": {
+      "days_in_stage": "x",
+      "open_deals": "y"
+    },
+    "series": {
+      "stacking": null,
+      "error_y": {
+        "type": "data",
+        "visible": true
+      }
+    },
+    "seriesOptions": {},
+    "swappedAxes": false,
+    "sortX": true,
+    "legend": {
+      "enabled": false
+    },
+    "xAxis": {
+      "type": "-",
+      "labels": {
+        "enabled": true
+      },
+      "title": {
+        "text": ""
+      }
+    },
+    "yAxis": [
+      {
+        "type": "linear",
+        "title": {
+          "text": ""
+        }
+      }
+    ],
+    "numberFormat": "0,0",
+    "percentFormat": "0[.]00%",
+    "showDataLabels": true,
+    "missingValuesAsZero": true
+  }
+}

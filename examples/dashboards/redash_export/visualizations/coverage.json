@@ -1,0 +1,48 @@
+{
+  "query": "coverage",
+  "name": "Open pipeline covers 1.7x of 2026-Q4's target; 2027-Q1 has 0.4x",
+  "description": "Past week 3 the week-3 multiple no longer applies, so 2026-Q4 is judged by the forecast. 2027-Q1 needs 2.5x by its week 3: build pipeline for it now. Note: Redash has no bullet chart: value and target are drawn as two column series.",
+  "type": "CHART",
+  "options": {
+    "globalSeriesType": "column",
+    "columnMapping": {
+      "period": "x",
+      "total": "y",
+      "target_coverage": "y"
+    },
+    "series": {
+      "stacking": null,
+      "error_y": {
+        "type": "data",
+        "visible": true
+      }
+    },
+    "seriesOptions": {},
+    "swappedAxes": true,
+    "sortX": true,
+    "legend": {
+      "enabled": true
+    },
+    "xAxis": {
+      "type": "-",
+      "labels": {
+        "enabled": true
+      },
+      "title": {
+        "text": ""
+      }
+    },
+    "yAxis": [
+      {
+        "type": "linear",
+        "title": {
+          "text": ""
+        }
+      }
+    ],
+    "numberFormat": "0.0",
+    "percentFormat": "0[.]00%",
+    "showDataLabels": false,
+    "missingValuesAsZero": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "query": "stage-conversion",
+  "name": "35% of deals stop between Discovery and Qualified",
+  "description": "Look at what Discovery asks of the buyer: that step loses the most deals.",
+  "type": "FUNNEL",
+  "options": {
+    "stepCol": {
+      "colName": "stage",
+      "displayAs": "Steps"
+    },
+    "valueCol": {
+      "colName": "reached",
+      "displayAs": "Value"
+    },
+    "autoSort": false,
+    "itemsLimit": 100,
+    "numberFormat": "0,0",
+    "percentFormat": "0[.]00%"
+  }
+}

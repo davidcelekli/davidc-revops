@@ -1,0 +1,47 @@
+{
+  "query": "rep-bias",
+  "name": "R05 calls +34% against actuals; 1 of 8 reps sits outside ±10%",
+  "description": "Discount R05's commit by that margin until it comes back inside the band.",
+  "type": "CHART",
+  "options": {
+    "globalSeriesType": "column",
+    "columnMapping": {
+      "owner": "x",
+      "bias_pct": "y"
+    },
+    "series": {
+      "stacking": null,
+      "error_y": {
+        "type": "data",
+        "visible": true
+      }
+    },
+    "seriesOptions": {},
+    "swappedAxes": true,
+    "sortX": false,
+    "legend": {
+      "enabled": false
+    },
+    "xAxis": {
+      "type": "-",
+      "labels": {
+        "enabled": true
+      },
+      "title": {
+        "text": ""
+      }
+    },
+    "yAxis": [
+      {
+        "type": "linear",
+        "title": {
+          "text": "Bias (% of actual)"
+        }
+      }
+    ],
+    "numberFormat": "+0.0%",
+    "percentFormat": "0[.]00%",
+    "showDataLabels": true,
+    "missingValuesAsZero": true
+  }
+}

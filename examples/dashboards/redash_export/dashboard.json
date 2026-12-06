@@ -1,0 +1,220 @@
+{
+  "name": "Pipeline and forecast",
+  "tags": [
+    "revops-dashboards"
+  ],
+  "dashboard_filters_enabled": true,
+  "is_draft": false,
+  "widgets": [
+    {
+      "visualization": null,
+      "text": "## Bookings, 2026-Q4 so far\n\nHTML only: KPI tiles (value, target, gap, pace) are drawn by the skill; in Redash use a counter with a target column.",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 0,
+          "row": 0,
+          "sizeX": 3,
+          "sizeY": 5
+        },
+        "isHidden": false
+      }
+    },
+    {
+      "visualization": null,
+      "text": "## Pipeline coverage, 2027-Q1\n\nHTML only: KPI tiles (value, target, gap, pace) are drawn by the skill; in Redash use a counter with a target column.",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 3,
+          "row": 0,
+          "sizeX": 3,
+          "sizeY": 5
+        },
+        "isHidden": false
+      }
+    },
+    {
+      "visualization": null,
+      "text": "## Win rate\n\nHTML only: KPI tiles (value, target, gap, pace) are drawn by the skill; in Redash use a counter with a target column.",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 6,
+          "row": 0,
+          "sizeX": 2,
+          "sizeY": 5
+        },
+        "isHidden": false
+      }
+    },
+    {
+      "visualization": null,
+      "text": "## Forecast, 2026-Q4\n\nHTML only: KPI tiles (value, target, gap, pace) are drawn by the skill; in Redash use a counter with a target column.",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 8,
+          "row": 0,
+          "sizeX": 2,
+          "sizeY": 5
+        },
+        "isHidden": false
+      }
+    },
+    {
+      "visualization": null,
+      "text": "## Slipped deals\n\nHTML only: KPI tiles (value, target, gap, pace) are drawn by the skill; in Redash use a counter with a target column.",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 10,
+          "row": 0,
+          "sizeX": 2,
+          "sizeY": 5
+        },
+        "isHidden": false
+      }
+    },
+    {
+      "visualization": null,
+      "text": "## 2026-Q4 bookings against the usual pace: $1.2m so far\n\nHTML only: Revenue pacing (history-based expected pace, projection and tier lines) has no Redash chart; it is computed by the skill. Redash's closest is a line chart of cumulative bookings by day.\n\nOn the HTML page: On pace for $2.2m: below target $3.0m, below base $4.0m, below commit $4.3m, below best case $5.6m.",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 0,
+          "row": 5,
+          "sizeX": 7,
+          "sizeY": 8
+        },
+        "isHidden": false
+      }
+    },
+    {
+      "visualization": "forecast-range",
+      "text": "",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 7,
+          "row": 5,
+          "sizeX": 5,
+          "sizeY": 8
+        },
+        "isHidden": false
+      }
+    },
+    {
+      "visualization": "pipeline-movement",
+      "text": "",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 0,
+          "row": 13,
+          "sizeX": 6,
+          "sizeY": 7
+        },
+        "isHidden": false
+      }
+    },
+    {
+      "visualization": "coverage",
+      "text": "",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 6,
+          "row": 13,
+          "sizeX": 6,
+          "sizeY": 7
+        },
+        "isHidden": false
+      }
+    },
+    {
+      "visualization": "aging",
+      "text": "",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 0,
+          "row": 20,
+          "sizeX": 6,
+          "sizeY": 7
+        },
+        "isHidden": false
+      }
+    },
+    {
+      "visualization": "rep-bias",
+      "text": "",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 6,
+          "row": 20,
+          "sizeX": 6,
+          "sizeY": 7
+        },
+        "isHidden": false
+      }
+    },
+    {
+      "visualization": "deal-risks",
+      "text": "",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 0,
+          "row": 27,
+          "sizeX": 12,
+          "sizeY": 9
+        },
+        "isHidden": false
+      }
+    },
+    {
+      "visualization": "stage-funnel",
+      "text": "",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 0,
+          "row": 36,
+          "sizeX": 6,
+          "sizeY": 7
+        },
+        "isHidden": false
+      }
+    },
+    {
+      "visualization": "by-source",
+      "text": "",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 6,
+          "row": 36,
+          "sizeX": 6,
+          "sizeY": 8
+        },
+        "isHidden": false
+      }
+    },
+    {
+      "visualization": null,
+      "text": "## Not assessed\n\nThese parts of the dashboard had no data in the folder, so nothing is drawn for them:\n\n- No decision-maker contact: no contact role or title column, and no decision-maker column. (reported by the pipeline skill)\n- Commit with no next meeting: no next meeting date column. (reported by the pipeline skill)",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 0,
+          "row": 44,
+          "sizeX": 12,
+          "sizeY": 5
+        },
+        "isHidden": false
+      }
+    }
+  ]
+}

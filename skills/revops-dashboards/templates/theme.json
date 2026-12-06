@@ -1,0 +1,16 @@
+{
+  "name": "Example brand theme (these are the pack defaults: change the values, then run palette_check.py --theme)",
+  "font": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+  "light": {
+    "accent": "#1f5fbf",
+    "categorical": ["#236bcf", "#a42c71", "#a68000", "#7145b5", "#bd3933", "#0093c2", "#9a4900", "#009b8b"],
+    "sequential": "#236bcf",
+    "diverging": ["#704e00", "#236bcf"]
+  },
+  "dark": {
+    "accent": "#7fa7ee",
+    "categorical": ["#5a98f3", "#cd6199", "#ad8600", "#9875da", "#ca564d", "#008cb9", "#c3610d", "#00b09e"],
+    "sequential": "#5a98f3",
+    "diverging": ["#977d30", "#5a98f3"]
+  }
+}

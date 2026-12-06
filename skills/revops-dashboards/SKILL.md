@@ -1,0 +1,165 @@
+---
+name: revops-dashboards
+description: "Builds offline revenue dashboards from CSV/XLSX or the other revops skills' output: one self-contained, accessible d3 HTML page with filters, tables and validated palettes, plus an optional BI export. Use for pipeline, deal desk or board-pack dashboards."
+---
+
+# RevOps dashboards
+
+Turn a company's own revenue data into a dashboard a CRO or CFO can read in five minutes: each
+chart leads with its finding, every number has a table behind it, and the page works offline as
+one HTML file. Optionally write a Redash export (queries, visualizations, layout and a push
+script) so the same dashboard can live in the company's BI tool.
+
+The skill reads files and writes files. It never calls the network; the push script it writes
+is run by the user, with their own key, and does a dry run unless told `--execute`.
+
+## When to use / when not
+
+Use it to:
+
+- chart the output folder of `revops-pipeline-forecast`, `revops-deal-desk`, `revops-territories`,
+  `revops-icp-scoring` or `revops-data-audit` (`--from-skill`, no spec needed);
+- build a dashboard from any CSV/XLSX exports with a short JSON spec, including a revenue page:
+  ARR bridge, NRR and GRR, bookings pacing against commit, base, best case and target, and one
+  account's customer journey (`templates/revenue_overview.json`);
+- move a dashboard into Redash without redrawing the layout.
+
+Don't use it for live dashboards on a warehouse (build them in the BI tool, using the export as a
+starting point), for one-off charts in a document (the `dataviz` skill), or for the analysis
+itself (the five sibling skills do that; this one draws it).
+
+## What to ask for
+
+1. The data: a skill output folder, or the CSV/XLSX files plus what each column means.
+2. Who reads it and what decision it serves. That sets the three takeaways and each chart's
+   so-what line.
+3. The as-of date and the source to print in the header.
+4. Filters that matter (one dimension and one date column is usually enough).
+5. Brand colours, if any: they go in a theme file and must pass `scripts/palette_check.py`.
+6. Whether a Redash export is wanted, and the data source it will run on.
+
+## Spec
+
+`templates/dashboard.json` is a complete example using the 16 standard chart types on made-up
+data (6 in the story, the rest under More detail); `templates/revenue_overview.json` adds the KPI
+row and the four revenue types. Top level: `title`, `subtitle` (the page's question), `as_of`,
+`source`, `takeaways` (three), `filters`, `widgets`, `sections`, `notes`, and optionally `targets`
+(named targets with their source) and `fiscal_year_start_month`.
+Each widget: `type`, `id`, `title` (the finding, with its number), `subtitle` (measure and unit),
+`so_what` (what to look at or do next), `data` (path relative to the spec), its field names,
+`format` and an optional `position` `{col, row, sizeX, sizeY}` on a 12-column grid. Missing
+positions take the Redash default size and the next free slot, left-most then top-most.
+
+`sections` turns the page into a story: `[{id, title, claim, widgets: [ids], highlight, more}]`.
+KPI tiles sit in their own row above; every other widget belongs to exactly one section. Each
+claim is one sentence with a number, and its charts are the evidence in reading order. Budget
+[pack default]: at most 5 tiles, 4 sections of up to 3 charts, 6 charts and 1 table in all, the
+story ending on one action table; anything else goes in a `"more": true` section, drawn collapsed
+as "More detail". Hover or focus on a bar lights the same entity in the section's other charts;
+click or Enter narrows the section to it, with a "Showing: X ×" chip to clear it.
+
+Validation is strict and collects every error at once: unknown keys, missing files or columns,
+bad formats and impossible positions all come back as one JSON error, exit 1.
+
+## Pick the chart by the question
+
+| Question | Type | Fields |
+|---|---|---|
+| How is it moving over time? | `line`, `area` | x (date), y, series |
+| How big is each part, period by period? | `column`, `stacked_column` | x, y, series |
+| Which is largest? | `hbar` (ranked; `diverging` + `band` for ± gaps) | x, y |
+| Compare a few groups across categories | `grouped_bar` | x, y, series |
+| Do two measures move together? | `scatter` | x, y, series, label |
+| How are values spread? | `histogram` | value, bins |
+| What added and what took away? | `waterfall` | x, y, totals |
+| Where do deals drop out? | `funnel` | step, value |
+| Does retention hold by start month? | `cohort` | cohort, period, value, total |
+| One number against a target | `counter`, `bullet` | value, target |
+| The headline numbers, each against its target | `kpi` (up to 5 tiles in the top row) | value, target, explains |
+| Will we hit the number this quarter? | `pacing` | x (date), y, tiers, target |
+| Where did ARR come from and go? | `arr_bridge` | start, new, expansion, contraction, churn, end |
+| How did one account become a customer? | `journey` | touchpoints file, milestones |
+| Which stage of the cycle is slowest? | `stage_durations` | touchpoints file, milestones |
+| A forecast with low and high | `range` | low, point, high, target |
+| The rows themselves | `table` | columns |
+| Context in words | `text` | text |
+
+Rules behind the table, the palette and the format strings: `references/method.md` and
+`references/chart-types.md`.
+
+## Run it
+
+```bash
+python3 scripts/build_dashboard.py --spec dashboard.json --out out/dash [--redash] [--theme theme.json]
+python3 scripts/build_dashboard.py --from-skill path/to/skill-output --out out/dash [--redash] [--source-data path/to/skill-input]
+python3 scripts/palette_check.py --theme theme.json --json     # check a brand palette first
+```
+
+Output: `out/dash/dashboard.html`, one file of about 0.4-0.5 MB with d3 inlined. With
+`--from-skill`, also `out/dash/dashboard.json` and `out/dash/data/`, an ordinary spec to edit and
+rebuild with `--spec`. Stdout is one JSON line: file, size, widget count and per-widget notes
+(rows capped, bars folded). Python 3.9+, standard library only (openpyxl only for XLSX).
+
+Each preset opens with a row of up to 5 KPI tiles (value, target with its source tag, gap,
+period, source, and a link to the section that explains it), reads in 2-4 sections (where we are,
+why, what's at risk, what to do), uses the skill's own column names, writes three
+takeaways computed from the files, and turns anything the folder lacks into a "Not assessed" tile
+or panel instead of an empty chart. `--source-data` points at the skill's input folder for charts
+its output lacks: the pipeline preset reads closed-won dates from `pipeline_opportunities.csv`
+there to draw bookings pacing (only file names reach the page).
+
+## Check it before sending
+
+Open the HTML and look, at 1440 px and at 390 px (one column below 800 px), in light and dark
+(the Theme button cycles auto, light, dark):
+
+- every chart has its finding, axis units, no clipped labels, and the Table button shows numbers;
+- tab to a chart and use the arrow keys: the tooltip and the screen-reader line follow;
+- set a filter: charts redraw, widgets without that column say so, Clear filters works;
+- print preview: light colours, tables expanded, no controls;
+- with JavaScript off the takeaways and the first 100 rows of each table are still there.
+
+Each widget embeds at most 5,000 aggregated rows; dates are bucketed to months first and the note
+says so. A 10,000-row CSV builds in about a second and stays under 1.5 MB.
+
+## Redash route
+
+`--redash` adds `redash_export/` beside the HTML: `dashboard.json` (widgets and grid positions),
+`queries/` (one per data file: placeholder SQL plus the exact column list), `visualizations/`,
+`README.md` and `push_to_redash.py`. The user replaces each query's SQL, then runs
+`python3 push_to_redash.py --data-source-id N` (dry run) and adds `--execute` with `REDASH_URL`
+and `REDASH_API_KEY` set. Waterfall, bullet, range, histogram and the ARR bridge have no exact
+Redash equivalent; the export says how each one is approximated. KPI tiles, pacing, journey and
+stage durations are HTML only and export as text widgets that say so.
+
+## Rules
+
+- A chart's title is its finding, with a number; the subtitle names the measure and unit; the
+  so-what says what to do or look at next. No sentence appears twice on the page.
+- One idea per chart: the entity the title talks about in colour, the rest grey; about 12 bars at
+  most; value labels only where they carry the story.
+- One value axis per chart. Two measures with different units get two charts.
+- At most 8 colours; the rest fold into a grey "Other" (summed, so only for amounts that add up).
+- Colour follows the entity across every chart on the page.
+- Brand colours go through `scripts/palette_check.py`; a failing theme is refused with the
+  failing pair named.
+- Label every default with its source tag, as in `references/method.md`.
+
+## Anti-patterns
+
+- KPI cards with icons, gradients and sparklines that say nothing; a number without its target,
+  or a target without its source.
+- A straight-line pace when past quarters show the real shape; an ARR bridge that doesn't add up
+  and doesn't say so.
+- Dual axes, 3D, pies with more than a few slices, rainbow palettes.
+- A takeaway that restates the chart title.
+- Summing rates or scores into "Other".
+- Shipping without opening the page at phone width.
+
+## References
+
+- `references/method.md`: chart rules, palette rules, format strings, caps.
+- `references/chart-types.md`: every widget type, its fields and its Redash mapping.
+- `references/design.md`: the visual direction and the tokens.
+- `references/sources.md`: Redash (BSD-2-Clause), d3 (ISC), Machado 2009, OKLab, WCAG and design sources.
+- `templates/dashboard.json`, `templates/theme.json`: a full spec and a theme override.

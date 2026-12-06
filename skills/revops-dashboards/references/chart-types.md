@@ -1,0 +1,134 @@
+# Chart types
+
+Every widget takes the common keys `type`, `title`, `subtitle`, `so_what`, `data`, `format`,
+`note`, `id` and `position`. `title` is the finding with its number, `subtitle` the measure and
+unit, `so_what` what to look at or do next. Required fields are in bold. Default size is Redash's for that visualization
+type, in grid units (12 columns; one row is 50 px). `agg` is one of sum (default), mean, count,
+min, max, first, last; it is applied the same way in Python and in the browser, so filtered
+numbers stay right (means are re-divided, not averaged twice).
+
+| Type | Fields | Options | Default size | Redash |
+|---|---|---|---|---|
+| `line` | **x**, **y** (or a list of y columns), series | agg, sort, x_label, y_label | 6×8 | CHART line |
+| `area` | **x**, **y**, series (stacks when present) | agg, sort, x_label, y_label | 6×8 | CHART area |
+| `column` | **x**, **y**, series | agg, sort, limit, highlight [names], x_label, y_label | 6×8 | CHART column |
+| `stacked_column` | **x**, **y**, series | agg, sort, x_label, y_label | 6×8 | CHART column, stacking "stack" |
+| `grouped_bar` | **x**, **y**, series | horizontal, band [lo, hi], agg, sort, x_label, y_label | 6×8 | CHART column (swapped axes if horizontal) |
+| `hbar` | **x** (category), **y** | sort (desc), limit (20), diverging, diverging_labels [below, above], band [lo, hi], highlight [names] | 6×8 | CHART column, swapped axes |
+| `scatter` | **x**, **y**, series, label | x_format, x_label, y_label | 6×8 | CHART scatter |
+| `histogram` | **value** | bins (2-100, default 20, snapped to round edges) | 6×8 | CHART column; bin in SQL |
+| `waterfall` | **x** (step), **y** (signed amount) | totals [step names drawn as totals] | 6×8 | CHART column (approximation) |
+| `funnel` | **step**, **value** | | 6×10 | FUNNEL |
+| `cohort` | **cohort**, **period**, **value**, total | cohort_label, period_label | 6×8 | COHORT (diagonal, monthly) |
+| `counter` | **value**, target | agg, delta_good (up/down), target_label, elapsed (0-1], period_label | 4×5 | COUNTER |
+| `bullet` | **value**, **target**, category, band_low, band_high | agg, limit, delta_good, target_label | 6×5 | CHART column, two series (approximation) |
+| `range` | **low**, **point**, **high**, category, target | limit, target_label | 6×5 | CHART column, three series (approximation) |
+| `table` | columns (names or `{field, label, format}`) | sort, limit | 6×14 | TABLE |
+| `text` | **text** (paragraphs, lists, **bold**, *italic*, `code`) | | 6×3 | text widget |
+| `kpi` | **value** (a number, or a column of `data`) | target or target_range [lo, hi], target_label, target_source, where, agg, x + spark, elapsed, period, period_label, source, explains, delta_good, value_labels, detail, missing | 2×5 | HTML only (text widget) |
+| `pacing` | **x** (date), **y** (amount) | period (column), current, tiers (CSV: period, tier, amount), target, x_label, y_label | 6×8 | HTML only (text widget) |
+| `arr_bridge` | period, start, new, expansion, contraction, churn, end (column names default to these) | tolerance (default 1) | 6×8 | CHART column per period (approximation) |
+| `journey` | milestones (CSV: account, milestone, date) or accounts (one row per account, milestone date columns) | account, time, channel, direction, subject, person, channels (lane order), default_account | 12×9 | HTML only (text widget) |
+| `stage_durations` | milestones or accounts, as for journey | account, time | 6×6 | HTML only (text widget) |
+
+## Notes by type
+
+- **Time axes.** An x column that is 90%+ dates becomes a time axis; month-start dates are
+  labelled `Jan 2026, Feb, ...`. Day-first or month-first is decided once for the whole column.
+- **hbar diverging.** Bars grow left or right from zero in the two diverging colours; `band`
+  shades an acceptable range (for example ±10% forecast bias). Labels sit on the side away
+  from the bar. `diverging_labels` names the two sides in the legend (default "Below zero",
+  "Above zero"). A grouped_bar takes the same `band`.
+- **highlight** (hbar, column). Named bars keep the accent and are the only ones with value
+  labels; the rest go grey (on a diverging hbar they fade instead). Use it to point at the one or
+  two bars the title names. A section's `highlight` reaches every hbar and column in it that has
+  none of its own.
+- **waterfall.** Rows in file order. Steps in `totals` are drawn from zero in grey; the rest
+  float from the running total in the two diverging colours. The plot is at least 220 px tall;
+  value labels that would collide are dropped (the tooltip keeps them). The table view adds the
+  running total.
+- **funnel.** Steps in file order, drawn with the ordinal ramp, labelled with value, % of first
+  and % of previous.
+- **cohort.** Values divided by `total` when given (retention), otherwise shown as is. Colour
+  spans the observed range and the legend names both ends.
+- **counter.** Big number, signed difference to target with a triangle and the words "right side"
+  or "wrong side" (so it never relies on red and green alone), and a target-tick track. With
+  `elapsed` below 1 the period is still running: the line stays neutral and reads "60% of quarter
+  target · 66% of the quarter gone" (`period_label` names the period), and a dashed tick marks
+  even pace (target × elapsed).
+- **bullet / range.** One row per category. The target is the ink tick. Values sit to the right,
+  or under the bar when the card is narrow.
+- **table.** Numbers right-aligned in tabular figures; free-text columns wrap, others don't.
+  Click a header to sort.
+
+- **kpi.** One tile: the value, its target with the target's source tag, the gap as an amount
+  and a percent (between two rates, in points: "-2.5 pts vs target"), a pace line when `elapsed`
+  is set, a sparkline (`spark` with `x`) or a bullet, the period and the source. No icons, no
+  gradients. No target gives "No target set"; `target_range` [lo, hi] reads "inside the range" or
+  the distance to the nearer edge; `value_labels` ({"1": "Passed"}) shows words for codes; a blank
+  value shows "Not assessed" and the `missing` text. `explains` is the `id` of the chart below
+  or section that explains the number, linked as "See the chart behind this". Targets come from the tile, a
+  column, `targets.<name>` in the spec's top-level `targets` block (`{"value": .., "source": ..}`),
+  or `{data, where, column, source_column}` for a targets file.
+- **pacing.** Cumulative actual for the current period (the one holding `as_of`, or `current`),
+  the expected pace, a dotted projection from today and labelled horizontal lines for each tier
+  and the target. Tier names in the file: commit (also "commit roll up", "range low commit"),
+  base (also "point estimate", "most likely"), best case (also "range high best case"), target
+  (also "quota"). Periods are quarters (`2026-Q4`, fiscal via `fiscal_year_start_month` at the
+  top level) or months (`2026-11`). The tooltip shows day N of M, actual, expected by now and
+  % of pace. Method in `method.md`.
+- **arr_bridge.** Fixed order: starting ARR, new, expansion, contraction, churn, ending ARR.
+  Contraction and churn may be given positive or negative. Movements use the diverging pair,
+  totals stay neutral grey. A period selector in the card picks the period; the so-what line
+  updates with that period's NRR and GRR. A period whose start plus movements misses its end by
+  more than `tolerance` shows a "doesn't reconcile by $X" warning above the chart.
+- **journey.** One account at a time (selector in the card; default: the account with the most
+  milestones). Channels are lanes, time runs left to right; dots take the channel colour,
+  filled for inbound and hollow for outbound. Milestones are vertical lines labelled at the top:
+  closed lost dashed, renewals lighter. Stages are shaded: pre-MQL, MQL to deal, open deal,
+  customer. Milestones dated after `as_of` are left off with a note. Column names from common
+  CRM exports are recognised: HubSpot lifecycle dates (`hs_lifecyclestage_marketingqualifiedlead_date`,
+  `hs_lifecyclestage_customer_date`), Salesforce `CreatedDate`, `CloseDate` and `IsWon`; the
+  earliest touch stands in for a missing first-touch date.
+- **stage_durations.** Median days from first touch to MQL, MQL to deal created and deal created
+  to close, across the accounts that reached both milestones (each count is in the note). Drawn
+  as a ranked hbar.
+
+## Sections: the page as a story
+
+`sections` is a list of `{id, title, claim, widgets, highlight, more}`. Each section is one
+argument: a heading, a one-sentence `claim` with a number, then its charts as the evidence, in
+reading order. KPI tiles sit in their own row above the sections (`explains` may name a section
+id); every other widget belongs to exactly one section. Order: where are we, why, what's at risk,
+what to do, ending on one action table. Caps [pack default]: 4 sections of up to 3 charts, 5
+tiles, 6 charts and 1 table outside More detail. A `"more": true` section is drawn last, inside a
+collapsed "More detail" (opened for print); it holds the views for checking the numbers and the
+"Not assessed" panel.
+
+Inside a section the charts share period, filters and units, and the same entity keeps its colour.
+Hover or focus on a bar or point lights the same entity in the section's other charts and dims the
+rest; click or Enter narrows the whole section to it, with a "Showing: X ×" chip to clear it. A
+chart whose rows don't name that entity draws whole and says "Not narrowed". The Redash export
+keeps the order: each block is laid out below the one before.
+
+Story order per preset (a section with no data drops out; its claim never invents a number):
+
+| Preset | Where we are | Why | What's at risk | What to do | More detail |
+|---|---|---|---|---|---|
+| pipeline | bookings pacing, forecast range | pipeline movement, coverage | stuck deals, rep forecast bias (offending reps highlighted) | the 10 riskiest deals | stage funnel, pipeline by source, not assessed |
+| deal desk | discount bands, discount by segment | discount by rep, leakage waterfall | approval gaps, billing exceptions | the 10 largest under-approved deals | all billing exceptions |
+| territories | each rep against peer mean (top 12, outside the band highlighted) | what the moves fix: before and after, spread by group | | the moves to approve | scorecard, segment options |
+| ICP | prospects by tier, fit scores | strongest attributes (IV), retention by tier | enrichment gaps | the top 10 Tier 1 prospects | back-test, not assessed |
+| data audit | score by dimension and top issues, one section | | fix plan, duplicate groups | the first 10 fixes | merges, every issue, not assessed |
+| `templates/dashboard.json` | bookings by segment, ARR bridge | coverage, forecast range | discount by segment, discount spread | the 10 deepest open discounts | pipeline by source and the other 7 chart types |
+| `templates/revenue_overview.json` | ARR bridge, bookings pacing | retention, logo churn | coverage, one account's journey | accounts that cut or left | stage durations |
+
+## Empty, partial and error states
+
+- No rows in the file: "No rows in this widget's data file".
+- No rows after filtering: says so, with Clear filters.
+- A filter that doesn't apply (column missing): the widget draws unfiltered and says which filter
+  it ignored.
+- A drawing error: the card shows the message and falls back to the table.
+- A missing input in a `--from-skill` preset: a "Not assessed" panel lists it; nothing is drawn
+  from guesses.
