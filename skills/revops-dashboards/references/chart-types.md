@@ -16,7 +16,7 @@ numbers stay right (means are re-divided, not averaged twice).
 | `grouped_bar` | **x**, **y**, series | horizontal, band [lo, hi], agg, sort, x_label, y_label | 6×8 | CHART column (swapped axes if horizontal) |
 | `hbar` | **x** (category), **y** | sort (desc), limit (20), diverging, diverging_labels [below, above], band [lo, hi], highlight [names] | 6×8 | CHART column, swapped axes |
 | `scatter` | **x**, **y**, series, label | x_format, x_label, y_label | 6×8 | CHART scatter |
-| `histogram` | **value** | bins (2-100, default 20, snapped to round edges) | 6×8 | CHART column; bin in SQL |
+| `histogram` | **value** | bins (2-100, default 20, snapped to round edges); markers: up to 4 `{value, label}` vertical lines, e.g. a tier cutoff | 6×8 | CHART column; bin in SQL |
 | `waterfall` | **x** (step), **y** (signed amount) | totals [step names drawn as totals] | 6×8 | CHART column (approximation) |
 | `funnel` | **step**, **value** | | 6×10 | FUNNEL |
 | `cohort` | **cohort**, **period**, **value**, total | cohort_label, period_label | 6×8 | COHORT (diagonal, monthly) |

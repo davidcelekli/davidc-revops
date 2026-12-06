@@ -1057,7 +1057,9 @@ def icp(c):
         c.add(type="histogram", id="fit-distribution",
               title=f"The suggested Tier 1 cutoff is a fit score of {fmt.format_value(t1c or 0, '0.0')}",
               data="data/scored_prospects.csv", value="fit_score",
-              bins=10, format="0", x_label="Fit score", subtitle="Prospects by fit score (0-100)",
+              bins=10, format="0[.]0", x_label="Fit score", subtitle="Prospects by fit score (0-100)",
+              markers=[m for m in ({"value": t2c, "label": "Tier 2 from"}, {"value": t1c, "label": "Tier 1 from"})
+                       if isinstance(m["value"], (int, float))],
               so_what=f"Tier 2 starts at {fmt.format_value(t2c or 0, '0.0')}: moving either cutoff moves prospects "
                       "between the first two bars of the chart beside it.",
               position={"sizeX": 6, "sizeY": 7})

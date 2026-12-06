@@ -267,6 +267,19 @@ class NewOptions(Workdir):
         w["period_label"] = "quarter"
         self.assertEqual(self.payload(w)["opts"]["period_label"], "quarter")
 
+    def test_histogram_markers_reach_the_page_and_widen_the_range(self):
+        w = {"type": "histogram", "title": "Spread", "data": "q.csv", "value": "amount",
+             "markers": [{"value": 500, "label": "Cutoff"}]}
+        o = self.payload(w)["opts"]
+        self.assertEqual(o["markers"], [{"value": 500.0, "label": "Cutoff"}])
+        self.assertGreaterEqual(o["edges"][-1], 500)  # beyond the data's 300, still drawn
+
+    def test_histogram_markers_are_checked(self):
+        for bad in ([{"value": "70", "label": "x"}], [{"value": 70}], {"value": 70, "label": "x"},
+                    [{"value": 70, "label": "x", "color": "red"}], [{"value": 1, "label": "a"}] * 5):
+            w = {"type": "histogram", "title": "Spread", "data": "q.csv", "value": "amount", "markers": bad}
+            self.assertIn("markers", self.build_err(self.spec([w]))["error"])
+
     def test_counter_elapsed_must_be_a_share(self):
         w = {"type": "counter", "title": "Won", "data": "q.csv", "value": "amount", "elapsed": 1.5}
         self.assertIn("elapsed", self.build_err(self.spec([w]))["error"])

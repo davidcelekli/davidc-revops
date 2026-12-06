@@ -1367,6 +1367,7 @@ section.story .w-table .tablewrap{flex:none}
     var o = w.opts, bins = tableRows(w, rows);
     var m = margins(w, leftFor([0, d3.max(bins, function (b) { return b.count; }) || 1], "0,0"));
     m.bottom = 44;
+    if ((o.markers || []).length) m.top += 13 * o.markers.length;  // room for the marker labels
     var f = frame(w, plot, m);
     var x = d3.scaleLinear().domain([o.edges[0], o.edges[o.edges.length - 1]]).range([0, f.w]);
     var y = d3.scaleLinear().domain([0, d3.max(bins, function (b) { return b.count; }) || 1]).nice().range([f.h, 0]);
@@ -1380,6 +1381,17 @@ section.story .w-table .tablewrap{flex:none}
       var mark = f.g.append("path").attr("class", "mark").style("fill", "var(--s1)").attr("d", barPath(x0, y(b.count), Math.max(0, x1 - x0), f.h - y(b.count), 4, "top"));
       points.push({ cx: m.left + (x0 + x1) / 2, cy: m.top + y(b.count), x0: m.left + x(b.x0), x1: m.left + x(b.x1), y0: 0, y1: f.H,
         head: fmt(b.x0, w.format) + " to " + fmt(b.x1, w.format), rows: [{ color: "var(--s1)", label: "rows", value: fmt(b.count, "0,0") }], mark: mark });
+    });
+    // vertical markers (cutoffs, targets) labelled at the top; labels step down when they would touch
+    var lastEnd = -1e9, row = 0;
+    (o.markers || []).slice().sort(function (a, b) { return a.value - b.value; }).forEach(function (mk) {
+      var xx = x(mk.value), txt = mk.label + " " + fmt(mk.value, w.format || "0,0[.]0"), wd = textWidth(txt, 11);
+      var anchor = xx > f.w - wd / 2 ? "end" : xx < wd / 2 ? "start" : "middle";
+      var x0 = anchor === "end" ? xx - wd : anchor === "start" ? xx : xx - wd / 2;
+      row = x0 < lastEnd + 6 ? row + 1 : 0;
+      lastEnd = x0 + wd;
+      f.g.append("line").attr("class", "milestone").attr("x1", xx).attr("x2", xx).attr("y1", -4 - row * 13).attr("y2", f.h);
+      f.g.append("text").attr("class", "ms-lbl").attr("x", xx).attr("y", -8 - row * 13).attr("text-anchor", anchor).text(txt);
     });
     interact(w, f.svg, points);
   }
@@ -1897,6 +1909,15 @@ section.story .w-table .tablewrap{flex:none}
     return "";
   }
 
+  function localTitle(w, v) {
+    var o = w.opts;
+    if (o.local === "account") return (o.titles || {})[v] || "";
+    var mt = o.local === "period" && o.metrics[v];
+    if (!mt) return "";
+    var pat = w.format || "$0,0";
+    return "ARR " + (mt.end >= mt.start ? "grew" : "fell") + " from " + fmt(mt.start, pat) + " to " + fmt(mt.end, pat) + " in " + v;
+  }
+
   // ---------- table view ----------
   function renderTable(w, card, rows) {
     var wrap = card.querySelector(".tablewrap");
@@ -2020,6 +2041,12 @@ section.story .w-table .tablewrap{flex:none}
       rows = rows.filter(function (r) { return String(r[w.opts.local]) === String(lv); });
       var sw = card.querySelector(".so-what");
       if (sw && localSummary(w)) sw.textContent = localSummary(w);
+      // the title is the finding for the default pick; another pick gets its own title, never a stale one
+      var th = card.querySelector("h3");
+      if (th) {
+        if (card._title0 === undefined) card._title0 = th.textContent;
+        th.textContent = String(lv) === String(w.opts.selected) ? card._title0 : localTitle(w, lv) || card._title0;
+      }
     }
     var showTable = w.type === "table" || (toggle && toggle.getAttribute("aria-pressed") === "true");
     clear(plot);

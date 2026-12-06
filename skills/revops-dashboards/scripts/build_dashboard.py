@@ -80,7 +80,7 @@ TYPE_KEYS = {
     "grouped_bar": {"x", "y", "series", "agg", "sort", "x_label", "y_label", "horizontal", "band"},
     "hbar": {"x", "y", "agg", "sort", "x_label", "y_label", "limit", "band", "diverging", "diverging_labels", "highlight"},
     "scatter": {"x", "y", "series", "label", "x_format", "x_label", "y_label"},
-    "histogram": {"value", "bins", "x_label", "y_label"},
+    "histogram": {"value", "bins", "x_label", "y_label", "markers"},
     "waterfall": {"x", "y", "totals", "x_label", "y_label"},
     "funnel": {"step", "value"},
     "cohort": {"cohort", "period", "value", "total", "cohort_label", "period_label"},
@@ -292,6 +292,12 @@ def validate_spec(spec, base):
         for k in ("highlight", "totals"):
             if w.get(k) is not None and not (isinstance(w[k], list) and all(isinstance(v, str) for v in w[k])):
                 errors.append(f"{name}: '{k}' must be a list of names")
+        mk = w.get("markers")
+        if mk is not None and not (isinstance(mk, list) and len(mk) <= 4 and all(
+                isinstance(m, dict) and set(m) <= {"value", "label"} and isinstance(m.get("label"), str)
+                and isinstance(m.get("value"), (int, float)) and not isinstance(m.get("value"), bool)
+                and math.isfinite(m["value"]) for m in mk)):
+            errors.append(f"{name}: 'markers' must be a list of at most 4 {{value: number, label: text}}")
         if t == "table" and w.get("columns") is not None and not isinstance(w["columns"], list):
             errors.append(f"{name}: table 'columns' must be a list")
             w = dict(w, columns=None)
@@ -794,7 +800,9 @@ def prepare_widget(w, i, pos, base, spec_filters, cache, series_cap=SERIES_CAP, 
                 rec["value"] = vals[j]
                 pts.append(rec)
         present = [p["value"] for p in pts]
-        edges = nice_edges(min(present), max(present), w.get("bins") or 20) if present else [0, 1]
+        marks = [{"value": float(m["value"]), "label": m["label"]} for m in (w.get("markers") or [])]
+        span = present + [m["value"] for m in marks]  # a marker outside the data still gets drawn
+        edges = nice_edges(min(span), max(span), w.get("bins") or 20) if present else [0, 1]
         if len(pts) > ROW_CAP:
             # pre-bin on a grid ten times finer than the display bins
             fine = (edges[1] - edges[0]) / 10
@@ -803,7 +811,7 @@ def prepare_widget(w, i, pos, base, spec_filters, cache, series_cap=SERIES_CAP, 
             pts = regroup(pts, ["value"] + fkeys, [], "count")
             pts = _cap(pts, ["value"] + fkeys, fkeys, model, [], "count")
             model["notes"].append(f"{len(present):,} values were pre-binned in Python to keep the file small.")
-        model["opts"].update({"edges": edges, "x_label": w.get("x_label") or unit_label(humanize(w["value"]), fmt_),
+        model["opts"].update({"edges": edges, "markers": marks, "x_label": w.get("x_label") or unit_label(humanize(w["value"]), fmt_),
                               "y_label": w.get("y_label") or "Count"})
         model["data"] = pack(pts, ["value", "__n"] + fkeys)
         model["table"] = [{"key": "bin", "label": model["opts"]["x_label"]},

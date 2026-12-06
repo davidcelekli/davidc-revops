@@ -70,7 +70,7 @@ bad formats and impossible positions all come back as one JSON error, exit 1.
 | Which is largest? | `hbar` (ranked; `diverging` + `band` for ± gaps) | x, y |
 | Compare a few groups across categories | `grouped_bar` | x, y, series |
 | Do two measures move together? | `scatter` | x, y, series, label |
-| How are values spread? | `histogram` | value, bins |
+| How are values spread? | `histogram` | value, bins, markers (cutoff lines) |
 | What added and what took away? | `waterfall` | x, y, totals |
 | Where do deals drop out? | `funnel` | step, value |
 | Does retention hold by start month? | `cohort` | cohort, period, value, total |

@@ -570,6 +570,20 @@ def journey_summary(acct_ms, acct_touches):
     return text + f"Touchpoints by phase: {phase_txt} ({outcome})."
 
 
+def journey_title(name, acct_ms):
+    """A finding-style card title for one account, used when the reader picks it in the card."""
+    when = {}
+    for k, d in acct_ms:
+        when.setdefault(k, d)
+    start = when.get("first_touch") or when.get("mql")
+    won, lost = when.get("closed_won"), when.get("closed_lost")
+    if start and (won or lost):
+        return f"{name} took {((won or lost) - start).days} days from first touch to a {'won' if won else 'lost'} deal"
+    if when.get("deal_created"):
+        return f"{name}: a deal has been open since {when['deal_created'].isoformat()}"
+    return f"{name}: not yet a deal"
+
+
 def prepare_journey(w, model, base, cache, spec):
     touches, names = _touches(w, base, cache)
     first = {}
@@ -603,7 +617,8 @@ def prepare_journey(w, model, base, cache, spec):
         "accounts": [{"id": a, "name": names.get(a, a)} for a in accounts],
         "milestones": {a: [{"kind": k, "date": d.isoformat(), "label": MILESTONE_LABEL[k]} for k, d in ms.get(a, [])]
                        for a in accounts},
-        "summaries": {a: journey_summary(ms.get(a, []), by_acct[a]) for a in accounts}})
+        "summaries": {a: journey_summary(ms.get(a, []), by_acct[a]) for a in accounts},
+        "titles": {a: journey_title(names.get(a, a), ms.get(a, [])) for a in accounts}})
     auto = model["opts"]["summaries"][sel]
     model["so_what"] = f"{names.get(sel, sel)}: {auto}" if not model["so_what"] else model["so_what"]
     model["data"] = {"cols": ["account", "t", "channel", "direction", "subject", "person", "phase"],

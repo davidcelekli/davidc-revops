@@ -185,6 +185,12 @@ class Journey(Base):
         self.assertIn("2 pre-MQL, 1 MQL to deal, 1 open deal, 1 customer", m["so_what"])
         self.assertEqual({r["direction"] for r in self.rows(m)}, {"inbound", "outbound"})
 
+    def test_each_account_gets_its_own_title(self):
+        # the card title follows the in-card account picker, so each account needs a finding of its own
+        t = self.model(self.files(), as_of="2027-12-31")["opts"]["titles"]
+        self.assertEqual(t["A1"], "A1 took 109 days from first touch to a won deal")
+        self.assertEqual(t["A2"], "A2 took 28 days from first touch to a lost deal")
+
     def test_crm_column_names_on_an_accounts_file(self):
         m = self.model(self.files(wide=True))
         kinds = [x["kind"] for x in m["opts"]["milestones"]["A1"]]
