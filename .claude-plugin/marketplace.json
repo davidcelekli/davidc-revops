@@ -1,0 +1,73 @@
+{
+  "name": "davidc-revops",
+  "description": "Agent skills for revenue operations: ICP scoring, deal desk, territories, pipeline forecast, CRM data audit, dashboards, CPQ and contract extraction.",
+  "owner": {
+    "name": "David M. Celekli"
+  },
+  "plugins": [
+    {
+      "name": "revops-icp-scoring",
+      "source": "./skills/revops-icp-scoring",
+      "description": "Find a B2B ICP in customer outcomes and rank prospects by fit with reasons, look-alikes, routing, enrichment gaps and recommendations; lost deals count by reason. Use for ICP, account scoring or...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-deal-desk",
+      "source": "./skills/revops-deal-desk",
+      "description": "Check SaaS deals against price book and approval rules, find discount leakage and booked-vs-billed gaps, and propose an approval matrix and deal desk process. Read-only. Use for discount audits,...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-territories",
+      "source": "./skills/revops-territories",
+      "description": "Tests which segmentation separates B2B sales outcomes, checks each rep's book against peers, proposes the fewest account moves, and checks capacity against target. Read-only. Use for territory...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-pipeline-forecast",
+      "source": "./skills/revops-pipeline-forecast",
+      "description": "Checks B2B pipeline health from CRM exports: win rates, own stage conversion, coverage three ways, aging, slippage, deal risks with review questions, a forecast range from four methods, rep bias....",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-data-audit",
+      "source": "./skills/revops-data-audit",
+      "description": "Scores CRM data quality from exports: duplicates, blanks, stale and past-due deals, picklist and stage sprawl, orphans. Ranks fixes, proposes merges with rollback, and drafts prevention rules....",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-dashboards",
+      "source": "./skills/revops-dashboards",
+      "description": "Builds offline revenue dashboards from CSV/XLSX or the other revops skills' output: one self-contained, accessible d3 HTML page with filters, tables and validated palettes, plus an optional BI...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-cpq",
+      "source": "./skills/revops-cpq",
+      "description": "Prices quotes from a CSV catalogue and pricing rules with exact money, edits templates, catalogues and discounts, builds order forms as Markdown, HTML and PDF, and keeps a local e-signature...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-doc-extract",
+      "source": "./skills/revops-doc-extract",
+      "description": "Reads order forms, MSAs, renewals and invoices (PDF, text, HTML), maps their sections, and extracts prices, term, renewal, notice and payment terms with page citations, then checks every quoted...",
+      "skills": [
+        "."
+      ]
+    }
+  ]
+}
