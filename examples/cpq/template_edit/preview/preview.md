@@ -21,11 +21,15 @@
 | **Registered address** | 12 Example Quay, Springfield | **Tax ID / VAT number** | EX-TAX-104412 |
 | **Primary contact** | Dana Rivers | **Contact email** | dana.rivers@example.com |
 | **Contact title** | Head of Operations | **Contact phone** | 555-0142 |
+
+:::
+
+:::details
+
 | **Billing contact** | Morgan Lee | **Billing email** | accounts.harborlane@example.com |
 | **Billing address** | 12 Example Quay, Springfield | **Purchase order number** | PO-HLA-2027-07 |
 | **Order form number** | Q-2027-0101 | **Offer valid until** | 2026-12-31 |
-| **Start date** | 2027-01-01 | **End date** | 2027-12-31 |
-| **Subscription term** | 12 months | **Currency** | USD |
+| **Currency** | USD |  |  |
 
 :::
 
@@ -48,11 +52,18 @@ Each service below is provided as described in the provider's service documentat
 | User seat | One named user for a year |
 | Single sign-on add-on | SAML single sign-on and SCIM |
 
+:::details
+
+| **Start date** | 2027-01-01 | **End date** | 2027-12-31 |
+| **Subscription term** | 12 months | **Payment terms** | Net 30 |
+
+:::
+
 ## Pricing
 
 :::pricing
 
-**Year 1**
+**Year 1: 2027-01-01 to 2027-12-31**
 
 | Item | Quantity | Unit price | Discount | Total |
 | --- | ---: | ---: | ---: | ---: |
@@ -70,9 +81,9 @@ Prices exclude taxes.
 
 :::details
 
-| **Billing frequency** | Annually in advance | **Payment terms** | Net 30 |
-| **Payment method** | Bank transfer | **Invoices sent to** | accounts.harborlane@example.com |
-| **Pay to** | Example Software Ltd | **Remittance details** | Bank details are printed on each invoice |
+| **Billing frequency** | Annually in advance | **Payment method** | Bank transfer |
+| **Invoices sent to** | accounts.harborlane@example.com | **Pay to** | Example Software Ltd |
+| **Remittance details** | Bank details are printed on each invoice |  |  |
 
 :::
 

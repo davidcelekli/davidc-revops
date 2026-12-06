@@ -220,8 +220,8 @@ test("template.ts new writes a validated template, refuses to overwrite without 
 test("template.ts show prints the outline (exit 0), and exits 0 listing the problem when the file does not read", () => {
   const shown = cli("template.ts", ["show", "--template", "order_form"]);
   assert.equal(shown.code, 0, shown.stdout);
-  assert.deepEqual([shown.json["slug"], (shown.json["sections"] as unknown[]).length, shown.json["problems"]], ["order_form", 12, []]);
-  assert.equal((shown.json["sections"] as { summary: string }[])[5]!.summary, "Services: one row per product on the quote (name, description)");
+  assert.deepEqual([shown.json["slug"], (shown.json["sections"] as unknown[]).length, shown.json["problems"]], ["order_form", 14, []]);
+  assert.equal((shown.json["sections"] as { summary: string }[])[6]!.summary, "Services: one row per product on the quote (name, description)");
   const dir = scratch();
   const bad = writeJson(dir, "bad.json", { slug: "bad", name: "Bad", roles: [{ slug: "client", name: "C" }], sections: [{ kind: "signatures", parties: [{ role: "ghost", label: "G" }] }] });
   const shownBad = cli("template.ts", ["show", "--template", bad]);

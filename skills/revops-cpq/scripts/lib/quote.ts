@@ -1,6 +1,6 @@
 import type { PriceLine, Product, Quote, QuoteLine, Rule, Section, ServiceRow, Signatory } from "./types.ts";
 import type { Priced } from "./engine.ts";
-import { expandPackage } from "./engine.ts";
+import { expandPackage, monthsOf } from "./engine.ts";
 import { parseDecimal, TOTAL_DIGITS } from "./money.ts";
 import { array, DATE, decimal, fail, InputError, integer, object, oneOf, optionalText, text, valueKeyProblem } from "./check.ts";
 import { readLine, SIGNATORY, SPECIAL_TERM } from "./inputs.ts";
@@ -268,6 +268,24 @@ export function quoteValues(quote: Quote): Record<string, string> {
   return { ...quote.values, ...customer, ...people, ...derived };
 }
 
+/** The day `months` months after `start` (the same day of the month), as YYYY-MM-DD. */
+function addMonths(start: string, months: number): string {
+  const [y, m, d] = start.split("-").map(Number) as [number, number, number];
+  return new Date(Date.UTC(y, m - 1 + months, d)).toISOString().slice(0, 10);
+}
+
+/**
+ * The line over a year's pricing table: the year's own period when the quote gives one; otherwise its label, with the
+ * dates that year of service covers when the quote has a start date ("Year 2: 2028-02-01 to 2029-01-31").
+ */
+export function yearPeriod(quote: Pick<Quote, "start_on" | "term_months">, year: { label: string; period?: string }, index: number): string {
+  if (year.period !== undefined) return year.period;
+  const months = monthsOf(quote.term_months, index);
+  if (quote.start_on === null || months === 0) return year.label;
+  const from = addMonths(quote.start_on, 12 * index);
+  return `${year.label}: ${from} to ${endOf(from, months)}`;
+}
+
 /**
  * The document's sections: one pricing table per year (where the template's pricing starts, its first pricing table
  * copied for a year it lacks), the special terms before the first terms section, and each table's lines by its key.
@@ -287,12 +305,12 @@ export function quoteSections(quote: Quote, sections: readonly Section[], priced
     quote.years.forEach((year, index) => {
       const own = sections.find((one): one is Extract<Section, { kind: "pricing" }> => one.kind === "pricing" && one.key === year.key) ?? pattern ?? section;
       const { title: _title, ...rest } = own;
-      out.push({ ...rest, ...(index === 0 && own.title !== undefined ? { title: own.title } : {}), key: year.key, currency: quote.currency, period: neutralise(year.period ?? year.label) });
+      out.push({ ...rest, ...(index === 0 && own.title !== undefined ? { title: own.title } : {}), key: year.key, currency: quote.currency, period: neutralise(yearPeriod(quote, year, index)) });
     });
   }
   if (!placed && quote.years.length > 0) {
     const at = out.findIndex((section) => section.kind === "terms" || section.kind === "signatures");
-    const tables: Section[] = quote.years.map((year, index) => ({ kind: "pricing", key: year.key, ...(index === 0 ? { title: "Services and pricing" } : {}), period: neutralise(year.period ?? year.label), currency: quote.currency, columns: ["sku", "description", "quantity", "unit_price", "discount", "total"], items: [], show_list_total: true, show_discount_total: true }));
+    const tables: Section[] = quote.years.map((year, index) => ({ kind: "pricing", key: year.key, ...(index === 0 ? { title: "Services and pricing" } : {}), period: neutralise(yearPeriod(quote, year, index)), currency: quote.currency, columns: ["sku", "description", "quantity", "unit_price", "discount", "total"], items: [], show_list_total: true, show_discount_total: true }));
     out.splice(at < 0 ? out.length : at, 0, ...tables);
   }
   if (quote.special_terms.length > 0) {

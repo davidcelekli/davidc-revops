@@ -158,7 +158,13 @@
         {
           "label": "Contact phone",
           "value": "{{customer.phone}}"
-        },
+        }
+      ]
+    },
+    {
+      "kind": "details",
+      "columns": 2,
+      "rows": [
         {
           "label": "Billing contact",
           "value": "{{customer.billing_contact}}"
@@ -182,18 +188,6 @@
         {
           "label": "Offer valid until",
           "value": "{{offer_expires}}"
-        },
-        {
-          "label": "Start date",
-          "value": "{{start_on}}"
-        },
-        {
-          "label": "End date",
-          "value": "{{end_on}}"
-        },
-        {
-          "label": "Subscription term",
-          "value": "{{term}}"
         },
         {
           "label": "Currency",
@@ -234,6 +228,28 @@
       ]
     },
     {
+      "kind": "details",
+      "columns": 2,
+      "rows": [
+        {
+          "label": "Start date",
+          "value": "{{start_on}}"
+        },
+        {
+          "label": "End date",
+          "value": "{{end_on}}"
+        },
+        {
+          "label": "Subscription term",
+          "value": "{{term}}"
+        },
+        {
+          "label": "Payment terms",
+          "value": "{{payment_terms}}"
+        }
+      ]
+    },
+    {
       "kind": "pricing",
       "key": "year_1",
       "title": "Pricing",
@@ -259,10 +275,6 @@
         {
           "label": "Billing frequency",
           "value": "{{billing_frequency}}"
-        },
-        {
-          "label": "Payment terms",
-          "value": "{{payment_terms}}"
         },
         {
           "label": "Payment method",

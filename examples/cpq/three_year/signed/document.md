@@ -19,11 +19,15 @@
 | **Registered address** | 400 Example Avenue, Port Sample | **Tax ID / VAT number** | EX-TAX-778120 |
 | **Primary contact** | Priya Natarajan | **Contact email** | priya.n@example.com |
 | **Contact title** | CFO | **Contact phone** | 555-0123 |
+
+:::
+
+:::details
+
 | **Billing contact** | Jonas Weller | **Billing email** | ap.meridian@example.com |
 | **Billing address** | 400 Example Avenue, Port Sample | **Purchase order number** | PO-MF-2027-001 |
 | **Order form number** | Q-2027-0207-B | **Offer valid until** | 2027-01-15 |
-| **Start date** | 2027-02-01 | **End date** | 2030-01-31 |
-| **Subscription term** | 36 months | **Currency** | USD |
+| **Currency** | USD |  |  |
 
 :::
 
@@ -48,11 +52,18 @@ Each service below is provided as described in the provider's service documentat
 | API calls | Calls to the public API, committed volume |
 | Onboarding | Guided setup over six weeks |
 
+:::details
+
+| **Start date** | 2027-02-01 | **End date** | 2030-01-31 |
+| **Subscription term** | 36 months | **Payment terms** | Net 45 |
+
+:::
+
 ## Pricing
 
 :::pricing
 
-**Year 1**
+**Year 1: 2027-02-01 to 2028-01-31**
 
 | SKU | Item | Quantity | Unit price | Discount | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -71,7 +82,7 @@ Each service below is provided as described in the provider's service documentat
 
 :::pricing
 
-**Year 2**
+**Year 2: 2028-02-01 to 2029-01-31**
 
 | SKU | Item | Quantity | Unit price | Discount | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -88,7 +99,7 @@ Each service below is provided as described in the provider's service documentat
 
 :::pricing
 
-**Year 3**
+**Year 3: 2029-02-01 to 2030-01-31**
 
 | SKU | Item | Quantity | Unit price | Discount | Total |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -107,9 +118,9 @@ Each service below is provided as described in the provider's service documentat
 
 :::details
 
-| **Billing frequency** | Annually in advance | **Payment terms** | Net 45 |
-| **Payment method** | Bank transfer | **Invoices sent to** | ap.meridian@example.com |
-| **Pay to** | Example Software Ltd | **Remittance details** | Bank details are printed on each invoice |
+| **Billing frequency** | Annually in advance | **Payment method** | Bank transfer |
+| **Invoices sent to** | ap.meridian@example.com | **Pay to** | Example Software Ltd |
+| **Remittance details** | Bank details are printed on each invoice |  |  |
 
 :::
 
