@@ -1,0 +1,205 @@
+# Method: checks, defaults and process design
+
+Source labels: [research], [practitioner], [company], [vendor], [pack default] (see
+`../../revops-icp-scoring/references/method.md` for definitions). Every threshold can be changed in
+`policy.json`, and the report prints the label next to each one it uses.
+
+## Policy file
+
+```json
+{
+  "tiers": [
+    {"max_discount": 10, "approver": "none"},
+    {"max_discount": 20, "approver": "Manager"},
+    {"max_discount": 30, "approver": "VP Sales"},
+    {"max_discount": 100, "approver": "CFO"}
+  ],
+  "approver_rank": {"none": 0, "manager": 1, "vp sales": 2, "cro": 2, "cfo": 3, "ceo": 3},
+  "review_terms": ["opt_out", "mfn", "uncapped_liability", "free_months", "ramp", "termination_for_convenience"],
+  "standard_payment_terms": ["annual_upfront", "net_30"],
+  "term_min": 12, "term_max": 36,
+  "multi_year_discount_flag": 20,
+  "reason_required_from": 10,
+  "fiscal_year_start_month": 1
+}
+```
+
+A discount exactly on a boundary (e.g. 20%) needs the higher tier. Every approver named in
+`tiers` must have a rank in `approver_rank`, or the run stops with a JSON error. Unknown keys also
+stop the run, so a typo can't be silently ignored. The default `approver_rank` already ranks
+common titles: manager, director, VP, vice president, head of sales, CRO, chief revenue officer,
+CFO, chief financial officer, CEO, chief executive officer. A policy that sets `approver_rank`
+replaces these defaults, so list every title your approver field uses; anything else is
+reported as "approver not recognised".
+
+## Reading the files
+
+- **Statuses** are read as won ("Closed Won", "Closed-Won", "closed_won", "won"), lost ("lost",
+  "Closed Lost" and variants) or open (anything else, blank included). Open deals are left out of
+  win rates. With no status column every deal is treated as won and the report says so.
+- **Terms** may be "36", "36 months" or "3 years". Non-standard terms are matched ignoring case and
+  spaces ("MFN", "Free months: 2"). A bare `free_months` means 1 month, and the finding says so.
+- **Discounts**: when every discount value without a % sign is 1 or less, the column is read as
+  fractions (0.15 = 15%) and the report says so.
+- **Dates**: ISO, US ("3/10/2026"), "Mar 10, 2026", "10 March 2026", "10.03.2026". Day-first or
+  month-first is decided per column and per separator from values above 12; with no evidence,
+  slash dates are month-first and dot or dash dates day-first. Unreadable values are counted per
+  column in the report's "Data check". An `--as-of` that doesn't parse stops the run.
+- **Missing inputs** make a check "not assessed", never a violation: no approver column (approval
+  check), no lost deals (win rate by band), no 12-month deals (multi-year check), no invoice deal
+  ID column or no dates (reconciliation), no non-standard terms column (effective discount and
+  repeated exceptions, unless payment terms are there), no segment column (the segment version of
+  repeated exceptions), no expiry column (discount expiry). No won deals or an empty file stops
+  the run with a JSON error.
+- **Discount expiry** is read from `discount_expiry`, `discount_end_date` or `promo_end_date`. Any
+  text counts as an expiry ("at renewal" too); only a blank is flagged.
+
+## Per-deal checks
+
+| Check | Default | Source |
+|---|---|---|
+| Discount tier vs recorded approver | under 10 none, 10-20 Manager, 20-30 VP/CRO, 30+ CFO/CEO; passes when the recorded approver's rank is at least the rank of the tier's approver | synthesis of HubSpot's tiered approvals [company], a Resonate example [vendor] and a T2D3 matrix [practitioner]; the 30% line follows McKinsey's directional 2014 analysis [practitioner] |
+| Approver text not in `approver_rank` | its own finding, "approver not recognised", not an under-approval | [pack default] |
+| Line-level discount | each line is checked against the tiers too; a line worth 10% or more of the deal's list value sets the approver for the whole deal, a smaller one is still listed | [pack default] |
+| Non-standard terms | opt-out, MFN, uncapped liability, free months, ramps, termination for convenience: always review, and one approver level up | a moderate discount plus a risky term should escalate further than the discount alone [practitioner, weak]; the one-level rule is a [pack default] |
+| Payment terms | anything but annual upfront or net 30 is flagged | [pack default] |
+| Term | outside 12-36 months is flagged | [pack default] |
+| Multi-year discount | flagged when a multi-year deal's discount is more than 20 points above the median discount of 12-month deals | the 20-point cutoff is a [pack default]; SaaStr says multi-year deals typically carry an *extra* 10-20% [practitioner] |
+| Reason code | required from 10% | the 10% cutoff is a [pack default]; Ibbaka says to log a reason on every discount [practitioner] |
+| Effective discount | with free months, the effective rate sets the tier when it reaches a higher one than the headline discount (see below) | [pack default] |
+| Discount expiry | a discounted won deal with a blank expiry, when the column exists | [pack default] |
+| List price vs price book | more than 0.5% apart | [pack default] |
+| Net vs list x (1 - discount) | more than 1% of list apart | [pack default] |
+
+Deal discount = 1 - (sum of net x quantity) / (sum of price-book list x quantity). A line with no
+net price and no discount is counted at list price, and the report counts such lines.
+
+**Effective discount.** Free months are a discount the headline rate doesn't show. With free
+months on a deal:
+
+```
+effective = 1 - net contract value / (list annual x term years)
+net contract value = net annual x (term months - free months) / 12
+```
+
+For example, 8% off a 12-month deal with 3 free months is 1 - 0.92 x 9/12 = 31% effective. When
+the effective rate falls in a higher approval tier than the headline discount, the effective rate
+sets the tier, and the finding names both rates. In that case the free months don't also push the
+deal one more level up (they are already priced in); other review terms still do, and free months
+still go to finance or legal for review. A bare `free_months` counts as 1 month and the finding
+says "assumed". A deal with free months but no readable term is "not assessed" (the report counts
+them), never measured against an assumed 12 months. Uplifts are left out of both sides, and ramps
+aren't covered (they need a price schedule per year).
+
+**Why expiry matters.** A discount with no end date carries into the renewal, because the renewal
+quote usually starts from the current price. A one-off concession then becomes a permanent price
+cut.
+
+## Discount analysis
+
+| Analysis | What it shows | Source |
+|---|---|---|
+| Bands, segment, product, rep | where discounting concentrates; reps at 1.5x the team average or more, with 5+ deals | [pack default] |
+| Week of quarter (1-13) | average discount by week of the fiscal quarter | spec §5; weeks are a [pack default] cut |
+| Last 14 days of the quarter vs the rest | quarter-end pressure. The 14-day window is a [pack default]. InsideSales Labs data (2017, general B2B) showed lower win rates at quarter end, as context only; it gives no day window | [vendor] |
+| Round numbers | share of discounts on multiples of 5%; habit rather than a calculation | Winning by Design reads high, round discounts as a sign of weak process [practitioner]; the 40% flag is a [pack default] |
+| Explained variation | R-squared of discount on log deal size and term years. A low share means discounts are ad hoc or the reasons aren't recorded. "Not testable" when size, term or discount doesn't vary; "too few deals" under 10 | Ibbaka's dispersion test [practitioner]; the 30% flag is a [pack default] |
+| Win rate by band | only with lost deals; open deals left out; confounded by deal size and competition | Umbrex analysis set [practitioner] |
+| Break-even | a discount d needs win rate x 1/(1-d) to keep revenue flat; e.g. 20% off needs 20% → 25% | Winning by Design [practitioner] |
+| Sample size | under 30 won deals the report and every recommendation say "indicative only" | [pack default] |
+| Bunching under an approval line | for each tier boundary B, won deals with a discount in [B-2, B) vs [B, B+2). Flagged when 5 or more sit under the line and at least 3x as many as over it: "discounts cluster just under the B% approval line". Deals shaped to avoid the next approver | window, minimum and ratio are [pack default] |
+| Exceptions granted again and again | each non-standard term, and each non-standard payment term, on 20% or more of won deals overall (with 10+ won deals), or within one segment with 10+ won deals. A segment is reported only for terms not already that common overall | [pack default] |
+
+## Recommendation triggers
+
+| Recommendation | Trigger | Label |
+|---|---|---|
+| Enforce approval in the quoting tool | any under-approved deal | [pack default] |
+| Map approver values | any unrecognised approver | [pack default] |
+| Finance reviews reconciliation | any possible leakage | [pack default] |
+| Require reason codes | more than 20% of won deals discounted at or above the reason cutoff with no reason | [pack default] |
+| Review a rep's discounting | rep at 1.5x the team average with 5+ deals | [pack default] |
+| End-of-quarter guardrail | late-quarter average more than 3 points above the rest | [pack default] |
+| Publish discount bands and give-gets | R-squared under 30%, or round-number share above 40% | [pack default] |
+| Lock list prices | any price-book or net-math mismatch | [pack default] |
+| Billing start required at close | any late billing start | [pack default] |
+| Review deals just under an approval line; consider approval by deal-level margin, not the discount line alone (decision) | any flagged boundary | [pack default] |
+| Make a repeated exception a standard option with set rules, or stop granting it (decision); names the term, share and segment | any repeated exception, top 3 terms | [pack default] |
+
+## Reconciliation (booked vs billed)
+
+**Expected per contract year k** = annual net x (1 + uplift)^k. Year 1 is reduced by free
+months. With monthly or quarterly billing they may also be taken as months with no invoice, so
+a first invoice that starts when the free months end is not a late start. A final partial year (e.g. months 13-18 of an 18-month term) is prorated. Amendments
+(`--amendments`: deal_id, effective_date, annual_change) add their annual change from the
+effective date, prorated by days.
+
+**Assigning invoices.** Each invoice's service period (period start to period end) is spread
+over contract years by the days it overlaps each year; never by rounding dates. When there is no
+period end, the period is one billing period long, capped at the next invoice's start. The billing
+period comes from the invoice periods, else `payment_terms` (monthly, quarterly, semi-annual,
+annual), else the spacing between invoices, else 12 months. Invoice starts within 7 days of a
+contract anniversary [pack default] are treated as on it. Amounts billed before the start or
+after the end fall into the first or last year.
+
+**Late billing start.** When the first invoice starts more than 30 days after the contract start
+[pack default], one "late billing start" exception (annual x gap days / 365) is raised: "possible
+timing difference — check the service start date" up to 90 days [pack default], "possible
+leakage" beyond. If every invoice follows a schedule that starts on the later date, the contract
+years are measured from that date, so the delay isn't counted twice. Otherwise the late-start
+amount is taken off any year-1 shortfall.
+
+**Years checked.** A finished year, or one fully covered by invoices, is compared with its full
+expected amount. The year in progress is checked two ways: the rate billed on the days invoiced
+so far (catches a missed uplift or wrong price), and how far invoicing lags the days elapsed,
+with one billing period of slack. Defaults: 2% tolerance, 45-day timing window for a missing
+invoice [pack default].
+
+| Exception | Label |
+|---|---|
+| No invoice, contract started more than 30 days ago | possible timing difference within 45 days, otherwise possible leakage |
+| First invoice starts more than 30 days after contract start | timing difference up to 90 days, otherwise possible leakage; check the service start date |
+| A contract year that started more than 30 days ago with no invoice starting in it | possible timing difference within 45 days, otherwise possible leakage |
+| Year billed at the previous year's rate despite an uplift | possible leakage |
+| Year underbilled beyond tolerance (including an amendment not billed) | possible leakage |
+| Year overbilled beyond tolerance | possible overbilling (customer risk) |
+
+These are the leakage points named across Conga, Sentra, Zuora and DealHub [vendor]. Reconcile
+exports taken on the same date and for the same customers; sync lag creates false mismatches. An
+invoice file with no deal ID column means reconciliation is "not assessed".
+
+## Process design (for the recommendations)
+
+- **When a deal desk is needed:** frequent order-form errors and approval delays, not company size
+  (Salesforce [vendor]). Start with a written process and an audit of the last year's deals
+  (RevOps.io [vendor]).
+- **Service levels:**
+  - same-day response; standard decisions within 1 business day, complex within 2;
+  - the clock starts only when the request is complete;
+  - report median and 90th percentile; escalate at 50/80/100% of the SLA;
+  - approvals in parallel, not one after another.
+
+  Source: Umbrex [practitioner]. A public example: GitLab's handbook gives a 6-business-hour
+  response target (search excerpt) and tracked approval time against a 24-hour target
+  [company].
+- **Metrics:** approval cycle time, discount rate, share of non-standard deals, contract error rate,
+  deal margin (Salesforce, Zuora [vendor]).
+- **Give-gets:** longer term, annual prepayment, case study or reference, volume commitment;
+  reason codes: multi-year, volume, competitive, reference, strategic (Ibbaka; Winning by Design
+  [practitioner]).
+- **No-negotiation option:** Atlassian publishes all prices and avoids one-off discounts, with set
+  discounts for academic, nonprofit and similar groups [company].
+- **Contract shapes:** Snowflake and Datadog bill committed amounts annually in advance and usage
+  above the commitment in arrears (10-K filings [company]). The reconciliation covers the committed
+  part; usage billing needs the usage export.
+
+## Policy keys (all optional)
+
+`tiers`, `approver_rank`, `review_terms`, `standard_payment_terms`, `term_min`, `term_max`,
+`multi_year_discount_flag`, `price_tolerance_pct`, `net_math_tolerance_pct`,
+`reason_required_from`, `line_share_floor_pct`, `fiscal_year_start_month`, `late_quarter_days`,
+`rep_outlier_ratio`, `rep_min_deals`, `round_number_flag`, `r2_flag`, `missing_reason_flag`,
+`late_quarter_gap_points`, `min_won_deals`, `billing_gap_days`, `late_start_timing_days`,
+`recon_tolerance_pct`, `timing_window_days`, `anniversary_snap_days`, `bunching_window_points` (2),
+`bunching_min_under` (5), `bunching_ratio` (3), `repeat_exception_share` (0.2),
+`repeat_exception_min_deals` (10).

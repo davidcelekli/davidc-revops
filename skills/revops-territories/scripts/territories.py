@@ -1,0 +1,1830 @@
+#!/usr/bin/env python3
+"""Explore segmentation options, check territory balance per rep, propose the smallest set of
+account moves, and check sales capacity against a target. Read-only: reads files, writes a
+report folder; never touches a CRM.
+
+Standard library only (openpyxl for .xlsx if installed). No network.
+
+    python3 territories.py --accounts accounts.csv [--reps reps.csv] [--history history.csv] \
+        [--locks locks.csv] [--config config.json] [--segment-by size_band[,industry]] \
+        [--target 20000000] [--as-of 2026-12-01] --out territories-report/
+
+Writes to --out:
+  report.md                  data checks, segment explorer, balance, moves, capacity, rules of
+                             engagement draft, recommendation candidates
+  segment_options.csv        one row per dimension and scope: coverage, staffing, outcome separation
+  balance_scorecard.csv      one row per rep: book metrics against the peer-group mean
+  moves.csv                  proposed moves (and holds), each with a reason
+  before_after.csv           per rep: book before and after the moves
+  territories_summary.json   the numbers behind the report
+
+Method: ../references/method.md. Exit codes: 0 ok, 1 bad input.
+"""
+
+import argparse
+import csv
+import datetime as dt
+import json
+import math
+import os
+import random
+import re
+import statistics
+import sys
+from collections import Counter, defaultdict
+
+ALIASES = {
+    "account_id": ["account_id", "id", "record_id", "company_id"],
+    "name": ["account_name", "name", "company", "company_name", "account"],
+    "domain": ["domain", "website", "company_domain", "url"],
+    "parent_id": ["parent_account_id", "parent_id", "parent", "ultimate_parent_id"],
+    "employees": ["employees", "headcount", "employee_count", "company_size", "num_employees"],
+    "revenue": ["annual_revenue", "revenue", "company_revenue"],
+    "country": ["country", "billing_country", "hq_country"],
+    "state": ["state", "region", "province", "billing_state"],
+    "zip": ["postal_code", "zip", "zip_code", "postcode", "billing_postal_code"],
+    "metro": ["metro", "metro_area", "msa", "cbsa"],
+    "time_zone": ["time_zone", "timezone", "tz"],
+    "industry": ["industry", "vertical"],
+    "sub_industry": ["sub_industry", "subindustry", "sub_vertical"],
+    "naics": ["naics", "naics_code"],
+    "use_case": ["use_case", "usecase", "primary_use_case"],
+    "company_type": ["company_type", "digital_maturity", "company_class"],
+    "funding_stage": ["funding_stage", "funding", "last_funding_round"],
+    "owner": ["owner", "account_owner", "rep", "current_owner", "sales_rep"],
+    "pipeline": ["open_pipeline", "pipeline", "open_pipeline_amount", "open_opportunity_amount"],
+    "arr": ["arr", "current_arr", "annual_recurring_revenue"],
+    "fit_score": ["fit_score", "fit", "icp_score"],
+    "potential": ["potential", "account_potential", "potential_acv", "whitespace"],
+    "engagement": ["engagement", "engagement_level", "engagement_score", "intent"],
+    "locked": ["locked", "lock", "do_not_move", "holdout"],
+    # reps
+    "rep": ["rep", "rep_name", "sales_rep", "owner", "user"],
+    "role": ["role", "title"],
+    "segment": ["segment", "rep_segment", "team"],
+    "start_date": ["start_date", "hire_date", "started"],
+    "quota": ["quota", "annual_quota"],
+    "ote": ["ote", "on_target_earnings"],
+    "location": ["location", "office", "base"],
+    "active": ["active", "status", "employment_status"],
+    # history
+    "outcome": ["outcome", "stage", "deal_status", "result", "status"],
+    "amount": ["amount", "deal_amount", "acv", "booking"],
+    "cycle_days": ["cycle_days", "sales_cycle_days", "days_to_close"],
+    "close_date": ["close_date", "closed_date", "date"],
+    "reason": ["reason", "lock_reason"],
+}
+DEFAULTS = {
+    "size_bands": [100, 1000], "size_labels": ["SMB", "Mid-market", "Enterprise"],
+    "enterprise_revenue": 250_000_000, "startup_employees": 50,
+    "startup_funding": ["pre-seed", "seed", "angel", "series a"],
+    "named_share": 0.05, "named_flag_share": 0.25,
+    "balance_on": "potential", "band_pct": 15, "cv_ok": 0.25, "cv_rebalance": 0.30, "max_min": 1.5,
+    "min_peer_reps": 10, "pipeline_coverage": [3, 5],
+    "disruption_accounts_pct": 10, "disruption_potential_pct": 10,
+    "large_arr": 50_000, "tier_shares": [0.2, 0.3], "tier_weights": [3, 2, 1],
+    "proxy_employee_cap": 10_000,
+    "min_coverage": 0.8, "staff_share": 0.7, "min_group_deals": 20, "min_group_won": 10,
+    "winrate_gap": 10, "retention_gap": 10, "size_ratio": 1.5, "cycle_ratio": 1.5,
+    "fdr_q": 0.05, "permutations": 200, "permutation_cap": 20_000, "stop_hits": 10, "seed": 1,
+    "named_min_companies": 20,
+    "ramp_months": 6.2, "expected_attainment": None, "target": None, "rep_attrition_pct": 0,
+    "concentration_share": 40,
+    "quota_ote_range": [4, 5],
+}
+DIMENSIONS = [  # name, family, label
+    ("size_band", "size", "employee band"), ("size_class", "size", "startup / commercial / enterprise"),
+    ("region", "geo", "region"), ("country", "geo", "country"), ("state", "geo", "state"),
+    ("zip3", "geo", "ZIP prefix"), ("metro", "geo", "metro"), ("time_zone", "geo", "time zone"),
+    ("industry", "industry", "industry"), ("sub_industry", "industry", "sub-industry"),
+    ("naics", "industry", "NAICS (6 digits, rolled up to 4, 3, 2)"),
+    ("use_case", "use_case", "use case"), ("company_type", "company_type", "company type"),
+    ("named_tier", "named", "named / strategic tier"),
+]
+DIM_NAMES = [d[0] for d in DIMENSIONS]
+REGIONS = {"NA": ["US", "CA", "USA", "UNITED STATES", "CANADA"],
+           "EMEA": ["GB", "UK", "DE", "FR", "NL", "IE", "ES", "IT", "SE", "DK", "NO", "FI", "BE", "CH", "AT",
+                    "PL", "PT", "IL", "AE", "ZA", "UNITED KINGDOM", "GERMANY", "FRANCE"],
+           "APAC": ["AU", "NZ", "JP", "SG", "IN", "KR", "HK", "CN", "AUSTRALIA", "JAPAN", "INDIA"],
+           "LATAM": ["MX", "BR", "AR", "CL", "CO", "PE", "MEXICO", "BRAZIL"]}
+MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep",
+                                           "oct", "nov", "dec"])}
+NOT_WORKLOAD = ("Without activity or call-time data this can't measure workload the way Zoltners and Lorimer do. "
+                "It balances on potential, tier-weighted account count and pipeline instead.")
+
+
+class Parse:
+    """Counts values that could not be parsed, per field, so nothing is dropped silently."""
+
+    def __init__(self):
+        self.fail = Counter()
+        self.date_dayfirst = Counter()
+        self.date_monthfirst = Counter()
+        self.unknown_status = Counter()
+        self.notes = []
+        self.order = {}            # field -> "dmy" or "mdy", decided once per file (prescan) or learned
+        self.ambiguous = set()     # fields whose slash dates read validly both ways
+
+    def num(self, v, field):
+        if v is None or str(v).strip() == "":
+            return None
+        s = str(v).strip().lower().replace(",", "").replace("$", "").replace("%", "").replace("+", "")
+        m = re.fullmatch(r"(\d+(?:\.\d+)?)\s*([kmb]?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*([kmb]?)", s)
+        mult = {"": 1, "k": 1e3, "m": 1e6, "b": 1e9}
+        if m:   # a band like "51-200": take the midpoint
+            return (float(m.group(1)) * mult[m.group(2) or m.group(4)] + float(m.group(3)) * mult[m.group(4)]) / 2
+        m = re.fullmatch(r"(-?\d+(?:\.\d+)?)\s*([kmb]?)", s)
+        if m:
+            return float(m.group(1)) * mult[m.group(2)]
+        self.fail[field] += 1
+        return None
+
+    def date(self, v, field):
+        if v is None or str(v).strip() == "":
+            return None
+        s = str(v).strip()
+        try:
+            return dt.date.fromisoformat(s[:10])
+        except ValueError:
+            pass
+        m = re.fullmatch(r"(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})", s[:10])
+        if m:
+            a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            if a > 12:
+                self.date_dayfirst[field] += 1
+                self.order.setdefault(field, "dmy")
+            elif b > 12:
+                self.date_monthfirst[field] += 1
+                self.order.setdefault(field, "mdy")
+            if self.order.get(field) == "dmy" or a > 12:
+                a, b = b, a
+            try:
+                return dt.date(y, a, b)
+            except ValueError:
+                self.fail[field] += 1
+                return None
+        m = re.fullmatch(r"([A-Za-z]{3})[a-z]*\.? (\d{1,2}),? (\d{4})", s) or None
+        if m and m.group(1).lower() in MONTHS:
+            return self._mk(int(m.group(3)), MONTHS[m.group(1).lower()], int(m.group(2)), field)
+        m = re.fullmatch(r"(\d{1,2}) ([A-Za-z]{3})[a-z]*\.? (\d{4})", s)
+        if m and m.group(2).lower() in MONTHS:
+            return self._mk(int(m.group(3)), MONTHS[m.group(2).lower()], int(m.group(1)), field)
+        self.fail[field] += 1
+        return None
+
+    def _mk(self, y, mo, d, field):
+        try:
+            return dt.date(y, mo, d)
+        except ValueError:
+            self.fail[field] += 1
+            return None
+
+    def prescan(self, rows, fields):
+        """Decide day/month order once for a file, across all its date columns."""
+        dmy = mdy = amb = 0
+        for r in rows:
+            for f in fields:
+                m = re.fullmatch(r"(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})", str(r.get(f) or "")[:10])
+                if not m:
+                    continue
+                a, b = int(m.group(1)), int(m.group(2))
+                dmy += a > 12
+                mdy += b > 12
+                amb += a <= 12 and b <= 12 and a != b
+        if dmy and not mdy:
+            order = "dmy"
+        elif mdy and not dmy:
+            order = "mdy"
+        elif not dmy and not mdy and amb:
+            order = "mdy"
+            self.ambiguous.update(fields)
+        else:
+            return   # no slash dates, or a mix: decided value by value and flagged
+        for f in fields:
+            self.order[f] = order
+
+    def mixed_dates(self):
+        return sorted(f for f in self.date_dayfirst if self.date_monthfirst[f])
+
+
+def norm_header(h):
+    return re.sub(r"[^a-z0-9]+", "_", (h or "").strip().lower()).strip("_")
+
+
+def read_raw(path):
+    """Rows as dicts with normalised headers. CSV is read as UTF-8, falling back to cp1252."""
+    if path.lower().endswith((".xlsx", ".xlsm")):
+        try:
+            import openpyxl
+        except ImportError:
+            sys.exit(f"{path}: reading .xlsx needs openpyxl (pip install openpyxl), or save as CSV")
+        ws = openpyxl.load_workbook(path, read_only=True, data_only=True).active
+        rows = list(ws.iter_rows(values_only=True))
+        if not rows:
+            return []
+        head = [norm_header(str(h)) for h in rows[0]]
+        return [{head[i]: ("" if v is None else str(v).strip()) for i, v in enumerate(r)} for r in rows[1:]]
+    for enc in ("utf-8-sig", "cp1252"):
+        try:
+            with open(path, newline="", encoding=enc) as fh:
+                return [{norm_header(k): (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(fh)]
+        except UnicodeDecodeError:
+            continue
+    raise ValueError(f"{path}: not readable as UTF-8 or cp1252 text")
+
+
+LOCK_ID_COLUMNS = ["account_id", "accountid", "account", "id", "account_id_18", "record_id", "company_id"]
+
+
+def read_locks(path):
+    """Account IDs from a locks file, or an error message if no ID column is recognisable."""
+    rows = read_raw(path)
+    cols = set(rows[0]) if rows else set()
+    col = next((c for c in LOCK_ID_COLUMNS if c in cols), None)
+    if col is None:
+        return None, ("the locks file has no account ID column (accepted headers: account, account_id, "
+                      "AccountId, id, Account ID)")
+    return sorted({r[col] for r in rows if r.get(col)}), None
+
+
+def read_table(path):
+    data = read_raw(path)
+    found = set()
+    return [canon(r, found) for r in data], found
+
+
+def canon(r, found=None):
+    """Map loose column names to the canonical fields (first non-blank alias wins)."""
+    rec = {}
+    r = {norm_header(k): ("" if v is None else str(v).strip()) for k, v in r.items()}
+    for key, names in ALIASES.items():
+        for n in names:
+            if n in r:
+                if found is not None:
+                    found.add(key)
+                if r[n] != "":
+                    rec[key] = r[n]
+                    break
+    return rec
+
+
+def frac(v):
+    """Percent config: values of 1 or more are percentages (15 = 15%, 1 = 1%); below 1 are fractions."""
+    return None if v is None else (v / 100 if v >= 1 else v)
+
+
+def outcome(v, p):
+    s = re.sub(r"[^a-z]", "", (v or "").lower())
+    if s in ("won", "closedwon", "win", "booked", "signed"):
+        return "won"
+    if s in ("lost", "closedlost", "loss", "dead", "disqualified"):
+        return "lost"
+    if s in ("churned", "churn", "cancelled", "canceled", "notrenewed"):
+        return "churned"
+    if s not in ("open", ""):
+        p.unknown_status[v] += 1
+    return "open"
+
+
+def truthy(v):
+    """Any non-blank lock value locks ('house', 'partner', 'yes'), except an explicit no, false or 0."""
+    s = str(v or "").strip().lower()
+    return bool(s) and s not in ("no", "n", "false", "0", "0.0", "none", "unlocked")
+
+
+INACTIVE = {"no", "n", "false", "0", "inactive", "notactive", "leaving", "left", "terminated", "resigned",
+            "onleave", "departed", "gone"}
+COUNTRY_NAMES = {"USA": "US", "U.S.": "US", "U.S.A.": "US", "UNITED STATES": "US", "UNITED STATES OF AMERICA": "US",
+                 "AMERICA": "US", "UK": "GB", "U.K.": "GB", "UNITED KINGDOM": "GB", "GREAT BRITAIN": "GB",
+                 "ENGLAND": "GB", "SCOTLAND": "GB", "GERMANY": "DE", "DEUTSCHLAND": "DE", "FRANCE": "FR",
+                 "CANADA": "CA", "AUSTRALIA": "AU", "NEW ZEALAND": "NZ", "JAPAN": "JP", "INDIA": "IN",
+                 "SINGAPORE": "SG", "MEXICO": "MX", "BRAZIL": "BR", "NETHERLANDS": "NL", "SPAIN": "ES",
+                 "ITALY": "IT", "IRELAND": "IE", "SWEDEN": "SE", "SWITZERLAND": "CH"}
+
+
+def norm_country(v):
+    c = (v or "").strip().upper()
+    return COUNTRY_NAMES.get(c, c)
+
+
+def is_active(v):
+    return re.sub(r"[^a-z0-9]", "", str(v or "yes").lower()) not in INACTIVE
+
+
+def engagement(v, p, scale=1.0):
+    s = str(v or "").strip().lower()
+    if s in ("high", "medium", "low"):
+        return s
+    n = p.num(s, "engagement") if s else None
+    if n is None:
+        return ""
+    n *= scale
+    return "high" if n >= 67 else "medium" if n >= 34 else "low"
+
+
+def unit_scale(values, field, p):
+    """A 0-100 score given as 0-1 (every value at most 1) is rescaled, and the report says so."""
+    nums = [x for x in (p.num(v, field + " (scan)") for v in values) if x is not None]
+    p.fail.pop(field + " (scan)", None)
+    if nums and max(nums) <= 1:
+        p.notes.append(f"{field} values are all 1 or less, so they were read as 0-1 and multiplied by 100.")
+        return 100.0
+    return 1.0
+
+
+# ---------- clean and roll up ----------
+
+def clean_accounts(rows, p, locks):
+    """Dedupe by ID, then by domain (not for subsidiaries, which often share the parent's domain).
+    The survivor is the row with an owner, then the most complete, then the lowest ID, so the result
+    doesn't depend on file order. A dropped row's ID points to the survivor; its pipeline, ARR and
+    lock carry over; owners that disagree are reported."""
+    conflicts = []
+
+    def rank(r):
+        return (0 if r.get("owner") else 1, -sum(1 for v in r.values() if v), r.get("account_id", ""),
+                sorted(r.items()))
+
+    def combine(group, kind):
+        group = sorted(group, key=rank)
+        keep = dict(group[0])
+        owners = sorted({r["owner"] for r in group if r.get("owner")})
+        if len(owners) > 1:
+            conflicts.append({"kind": kind, "ids": sorted({r["account_id"] for r in group}), "owners": owners,
+                              "kept": keep.get("owner", "")})
+        for r in group[1:]:
+            for k, v in sorted(r.items()):
+                if k in ("account_id", "owner") or not v:
+                    continue
+                if k in ("pipeline", "arr"):
+                    if (p.num(v, "merge") or 0) > (p.num(keep.get(k), "merge") or 0):
+                        keep[k] = v
+                elif k == "locked":
+                    if truthy(v):
+                        keep[k] = v
+                else:
+                    keep.setdefault(k, v)
+        p.fail.pop("merge", None)
+        return keep
+
+    by_id = defaultdict(list)
+    for r in rows:
+        if not r.get("account_id"):
+            p.fail["account_id (blank)"] += 1
+            continue
+        r = dict(r)
+        r["country"] = norm_country(r.get("country")) if r.get("country") else ""
+        z = re.sub(r"\s", "", r.get("zip") or "")
+        if r["country"] == "US" and z.isdigit() and len(z) < 5:
+            z = z.zfill(5)
+        r["zip"] = z
+        r = {k: v for k, v in r.items() if v != ""}
+        by_id[r["account_id"]].append(r)
+    dup_id = sum(len(g) - 1 for g in by_id.values())
+    singles = {aid: combine(g, "same ID") for aid, g in sorted(by_id.items())}
+
+    def dom_of(r):
+        return (r.get("domain") or "").lower().replace("https://", "").replace("http://", "").replace("www.", "").strip("/")
+
+    by_dom = defaultdict(list)
+    for aid, r in sorted(singles.items()):
+        if dom_of(r) and not r.get("parent_id"):
+            by_dom[dom_of(r)].append(r)
+    alias, dup_domain = {}, 0
+    for dom, g in sorted(by_dom.items()):
+        if len(g) < 2:
+            continue
+        keep = combine(g, "same domain")
+        for r in g:
+            if r["account_id"] != keep["account_id"]:
+                alias[r["account_id"]] = keep["account_id"]
+                del singles[r["account_id"]]
+                dup_domain += 1
+        singles[keep["account_id"]] = keep
+    by_id = dict(sorted(singles.items()))
+    fit_scale = unit_scale([r.get("fit_score") for r in by_id.values()], "fit_score", p)
+    eng_scale = unit_scale([r.get("engagement") for r in by_id.values()
+                            if str(r.get("engagement", "")).lower() not in ("high", "medium", "low")], "engagement", p)
+    locked_ids = {x for x in locks if x in by_id} | {alias[x] for x in locks if x in alias}
+    accts = {}
+    for aid, r in by_id.items():
+        fit = p.num(r.get("fit_score"), "fit_score")
+        accts[aid] = {
+            "id": aid, "name": r.get("name", ""), "parent": alias.get(r.get("parent_id", ""), r.get("parent_id", "")),
+            "raw": r, "owner": r.get("owner", ""), "emp": p.num(r.get("employees"), "employees"),
+            "revenue": p.num(r.get("revenue"), "revenue"), "pipeline": p.num(r.get("pipeline"), "open_pipeline") or 0.0,
+            "arr": p.num(r.get("arr"), "arr") or 0.0, "fit": None if fit is None else fit * fit_scale,
+            "pot_in": p.num(r.get("potential"), "potential"), "eng": engagement(r.get("engagement"), p, eng_scale),
+            "locked": truthy(r.get("locked")) or aid in locked_ids,
+        }
+    return accts, {"rows": len(rows), "accounts": len(accts), "duplicate_ids": dup_id, "duplicate_domains": dup_domain,
+                   "merged_ids": dict(sorted(alias.items())), "owner_conflicts": conflicts,
+                   "locks_unmatched": sorted(x for x in locks if x not in by_id and x not in alias),
+                   "locks_applied": sum(1 for a in accts.values() if a["locked"])}
+
+
+def roll_up(accts):
+    """Map every account to its top parent. Missing parents are counted; accounts in a parent loop
+    are reported and left unrolled (each is its own top), never guessed."""
+    in_loop = set()
+    for a in accts.values():
+        path, cur = [a["id"]], a
+        while cur["parent"] and cur["parent"] != cur["id"] and cur["parent"] in accts:
+            nxt = accts[cur["parent"]]
+            if nxt["id"] in path:
+                in_loop.update(path[path.index(nxt["id"]):])
+                break
+            path.append(nxt["id"])
+            cur = nxt
+    missing = 0
+    for a in accts.values():
+        cur = a
+        while cur["id"] not in in_loop and cur["parent"] and cur["parent"] != cur["id"]:
+            nxt = accts.get(cur["parent"])
+            if nxt is None:
+                missing += 1 if cur is a else 0
+                break
+            cur = nxt
+        a["root"] = cur["id"]
+    fams = defaultdict(list)
+    for a in accts.values():
+        fams[a["root"]].append(a)
+    return fams, {"parent_not_in_file": missing, "parent_loops": len(in_loop), "loop_ids": sorted(in_loop)}
+
+
+def potentials(accts, cfg):
+    """Supplied potential, else a headcount proxy (fit-weighted if a fit score exists), scaled to the
+    supplied values when there are any. Each account says which it used."""
+    cap = cfg["proxy_employee_cap"]
+    rpe = [a["revenue"] / a["emp"] for a in accts.values() if a["revenue"] and a["emp"]]
+    rev_per_emp = statistics.median(rpe) if rpe else None
+
+    def raw(a):
+        emp = a["emp"] if a["emp"] else (a["revenue"] / rev_per_emp if a["revenue"] and rev_per_emp else None)
+        if emp is None:
+            return None
+        return min(emp, cap) * ((a["fit"] / 100) if a["fit"] is not None else 1.0)
+
+    ratios = [a["pot_in"] / raw(a) for a in accts.values() if a["pot_in"] and raw(a)]
+    scale = statistics.median(ratios) if ratios else 1.0
+    for a in accts.values():
+        if a["pot_in"] is not None:
+            a["potential"], a["pot_src"] = a["pot_in"], "supplied"
+        elif raw(a) is not None:
+            a["potential"] = round(raw(a) * scale, 2)
+            a["pot_src"] = "proxy: headcount" + (" x fit" if a["fit"] is not None else "") + (" (scaled)" if ratios else "")
+        else:
+            a["potential"], a["pot_src"] = 0.0, "not assessed (no potential, headcount or revenue)"
+    return "currency" if ratios or all(a["pot_src"] == "supplied" for a in accts.values()) else "index"
+
+
+def build_units(fams, cfg):
+    units = {}
+    for root, members in fams.items():
+        members.sort(key=lambda a: a["id"])
+        top = next(a for a in members if a["id"] == root)
+        owner = top["owner"]
+        if not owner:
+            pot = defaultdict(float)
+            for a in members:
+                if a["owner"]:
+                    pot[a["owner"]] += a["potential"]
+            owner = max(sorted(pot), key=lambda k: pot[k]) if pot else ""
+        u = {"id": root, "name": top["name"], "top": top, "members": members, "owner": owner,
+             "potential": sum(a["potential"] for a in members), "pipeline": sum(a["pipeline"] for a in members),
+             "arr": sum(a["arr"] for a in members),
+             "eng": max((a["eng"] for a in members), key=lambda e: {"high": 3, "medium": 2, "low": 1, "": 0}[e]),
+             "explicit_lock": any(a["locked"] for a in members)}
+        u["large"] = u["arr"] >= cfg["large_arr"]
+        u["lock_reason"] = ("open pipeline" if u["pipeline"] > 0 else "locked in the file" if u["explicit_lock"]
+                            else "large customer with an active relationship" if u["large"] and u["eng"] == "high" else "")
+        units[root] = u
+    pots = sorted((u["potential"] for u in units.values()), reverse=True)
+    a_cut = pots[max(0, int(len(pots) * cfg["tier_shares"][0]) - 1)] if pots else 0
+    b_cut = pots[max(0, int(len(pots) * sum(cfg["tier_shares"])) - 1)] if pots else 0
+    named_cut = pots[max(0, int(math.ceil(len(pots) * cfg["named_share"])) - 1)] if pots else 0
+    for u in units.values():
+        u["tier"] = "A" if u["potential"] >= a_cut and a_cut > 0 else "B" if u["potential"] >= b_cut and b_cut > 0 else "C"
+        u["tier_w"] = cfg["tier_weights"]["ABC".index(u["tier"])]
+        u["named"] = u["potential"] >= named_cut and named_cut > 0 and len(pots) >= cfg["named_min_companies"]
+    return units
+
+
+# ---------- dimensions ----------
+
+def region_of(country):
+    c = (country or "").strip().upper()
+    for reg, cs in REGIONS.items():
+        if c in cs:
+            return reg
+    return "Other region" if c else None
+
+
+def dim_chain(u, dim, cfg):
+    """Keys from finest to coarsest for one unit; None means the field is missing."""
+    r, t = u["top"]["raw"], u["top"]
+    country = (r.get("country") or "").strip().upper()
+    if dim == "size_band":
+        if t["emp"] is None:
+            return None
+        lab = cfg["size_labels"]
+        for i, b in enumerate(cfg["size_bands"]):
+            if t["emp"] < b:
+                return [lab[i]]
+        return [lab[-1]]
+    if dim == "size_class":
+        fund = (r.get("funding_stage") or "").strip().lower()
+        if t["emp"] is None and t["revenue"] is None and not fund:
+            return None
+        if (t["emp"] or 0) >= cfg["size_bands"][-1] or (t["revenue"] or 0) >= cfg["enterprise_revenue"]:
+            return ["Enterprise"]
+        if fund in cfg["startup_funding"] or (t["emp"] is not None and t["emp"] < cfg["startup_employees"]):
+            return ["Startup"]
+        return ["Commercial"]
+    if dim == "region":
+        return [region_of(country)] if country else None
+    if dim == "country":
+        return [country] if country else None
+    if dim == "state":
+        st = (r.get("state") or "").strip().upper()
+        return [f"{country}-{st}"] if country and st else None
+    if dim == "zip3":
+        z = re.sub(r"\s", "", r.get("zip") or "")
+        return [f"{country} {z[:3]}"] if z and country else None
+    if dim == "naics":   # 6 digits, rolled up to 4, 3, then 2 until a group carries a book
+        n = re.sub(r"\D", "", r.get("naics") or "")
+        return [f"NAICS {n[:k]}" for k in (6, 4, 3, 2) if len(n) >= k] or None
+    if dim == "named_tier":
+        return ["Named" if u["named"] else "Territory"]
+    v = (r.get(dim) or "").strip()
+    return [v] if v else None
+
+
+def group_units(units, dim, cfg, one_book):
+    """Assign each unit to a group, rolling small groups (under one book of potential) up their
+    hierarchy; whatever is still small becomes 'Other'."""
+    chains = {uid: dim_chain(u, dim, cfg) for uid, u in units.items()}
+    level = {uid: 0 for uid in units}
+    while True:
+        tot = defaultdict(float)
+        for uid, ch in chains.items():
+            if ch:
+                tot[ch[level[uid]]] += units[uid]["potential"]
+        changed = False
+        for uid, ch in chains.items():
+            if ch and tot[ch[level[uid]]] < one_book and level[uid] < len(ch) - 1:
+                level[uid] += 1
+                changed = True
+        if not changed:
+            break
+    keys, sep = {}, {}
+    for uid, ch in chains.items():
+        if not ch:
+            keys[uid] = sep[uid] = "(missing)"
+        else:
+            k = ch[level[uid]]
+            keys[uid] = k if tot[k] >= one_book or dim in ("size_band", "size_class", "named_tier") else "Other"
+            sep[uid] = k   # outcomes are tested before small groups merge, so a small strong group still shows
+    return keys, sep
+
+
+# ---------- outcome separation ----------
+# Each (scope, dimension, measure) is one test. Group labels are shuffled across companies (a
+# company's deals move together), inside size bands for dimensions other than size. A first pass
+# of `permutations` shuffles stops early once a cut is clearly noise; cuts that could survive are
+# re-run with enough shuffles to resolve q / m; then Benjamini-Hochberg runs over every test.
+
+MEASURES = ("win_rate", "deal_size", "cycle", "retention")
+
+
+def company_records(deals, churn):
+    recs = defaultdict(lambda: {"win_rate": [], "deal_size": [], "cycle": [], "retention": []})
+    for d in deals:
+        r = recs[d["unit"]]
+        r["win_rate"].append(1 if d["won"] else 0)
+        if d["won"] and d["amount"]:
+            r["deal_size"].append(d["amount"])
+        if d["won"] and d["cycle"]:
+            r["cycle"].append(d["cycle"])
+    for uid, r in recs.items():
+        if any(r["win_rate"]):
+            r["retention"].append(1 if uid in churn else 0)
+    return recs
+
+
+def prepare_test(keys, recs, strata, measure, cfg):
+    mn = cfg["min_group_won"] if measure in ("deal_size", "cycle") else cfg["min_group_deals"]
+    floor = {"win_rate": frac(cfg["winrate_gap"]), "deal_size": cfg["size_ratio"], "cycle": cfg["cycle_ratio"],
+             "retention": frac(cfg["retention_gap"])}[measure]
+    rows = [(keys[uid], strata.get(uid, ""), recs[uid][measure]) for uid in sorted(recs)
+            if keys.get(uid) not in (None, "(missing)") and recs[uid][measure]]
+    size = Counter()
+    for k, _, v in rows:
+        size[k] += len(v)
+    rows = [r for r in rows if size[r[0]] >= mn]
+    labels = [r[0] for r in rows]
+    if len(set(labels)) < 2:
+        return {"measure": measure, "assessed": False, "why": f"fewer than 2 groups with {mn}+ records"}
+    t = {"measure": measure, "assessed": True, "ratio": measure in ("deal_size", "cycle"), "labels": labels,
+         "strata": [r[1] for r in rows], "values": [r[2] for r in rows], "floor": floor}
+    t["sums"] = [(sum(v), len(v)) for v in t["values"]]
+    by = group_summary(t, labels)
+    t["by_group"] = {k: round(v, 3) for k, v in sorted(by.items())}
+    t["n"] = dict(sorted(Counter({k: size[k] for k in set(labels)}).items()))
+    vals = list(by.values())
+    t["effect"] = (max(vals) / min(vals) if min(vals) > 0 else float("inf")) if t["ratio"] else max(vals) - min(vals)
+    return t
+
+
+def group_summary(t, labels):
+    if t["ratio"]:
+        g = defaultdict(list)
+        for k, v in zip(labels, t["values"]):
+            g[k].extend(v)
+        return {k: statistics.median(v) for k, v in g.items()}
+    g = defaultdict(lambda: [0.0, 0])
+    for k, (sm, n) in zip(labels, t["sums"]):
+        g[k][0] += sm
+        g[k][1] += n
+    return {k: sm / n for k, (sm, n) in g.items()}
+
+
+def test_stat(t, labels):
+    """Rates: sum over groups of n x (group rate - overall rate)^2. Sizes and cycles: max / min median."""
+    if t["ratio"]:
+        meds = list(group_summary(t, labels).values())
+        return max(meds) / min(meds) if min(meds) > 0 else float("inf")
+    g = defaultdict(lambda: [0.0, 0])
+    for k, (sm, n) in zip(labels, t["sums"]):
+        g[k][0] += sm
+        g[k][1] += n
+    tot_s, tot_n = sum(v[0] for v in g.values()), sum(v[1] for v in g.values())
+    m = tot_s / tot_n
+    return sum(n * (sm / n - m) ** 2 for sm, n in g.values())
+
+
+def perm_p(t, rng, n, stop_hits):
+    """Share of label shuffles (across companies, within strata) reaching the observed statistic.
+    Stops once `stop_hits` shuffles reach it: the p-value is then already too large to matter."""
+    obs = test_stat(t, t["labels"])
+    by = defaultdict(list)
+    for i, s in enumerate(t["strata"]):
+        by[s].append(i)
+    order = [by[s] for s in sorted(by)]
+    lab = list(t["labels"])
+    hits = done = 0
+    while done < n:
+        for idx in order:
+            sub = [lab[i] for i in idx]
+            rng.shuffle(sub)
+            for i, v in zip(idx, sub):
+                lab[i] = v
+        done += 1
+        if test_stat(t, lab) >= obs - 1e-12:
+            hits += 1
+            if hits >= stop_hits:
+                break
+    return (hits + 1) / (done + 1)
+
+
+def bh_reject(pvals, q):
+    """Benjamini-Hochberg: indices of p-values rejected at false-discovery rate q."""
+    m = len(pvals)
+    order = sorted(range(m), key=lambda i: pvals[i])
+    k = 0
+    for rank, i in enumerate(order, 1):
+        if pvals[i] <= rank * q / m:
+            k = rank
+    return set(order[:k])
+
+
+def explore(units, scope_ids, dims, recs, cfg, n_reps, scope_name):
+    size_strata = {uid: (dim_chain(units[uid], "size_band", cfg) or ["?"])[0] for uid in scope_ids}
+    scope = {uid: units[uid] for uid in scope_ids}
+    srecs = {uid: recs[uid] for uid in scope_ids if uid in recs}
+    total = sum(u["potential"] for u in scope.values())
+    one_book = total / max(1, n_reps)
+    out = []
+    fam = dict((d, f) for d, f, _ in DIMENSIONS)
+    for dim in dims:
+        keys, sep_keys = group_units(scope, dim, cfg, one_book)
+        cov = sum(1 for k in keys.values() if k != "(missing)") / max(1, len(keys))
+        gp = defaultdict(float)
+        gn = Counter()
+        for uid, k in keys.items():
+            gp[k] += scope[uid]["potential"]
+            gn[k] += 1
+        named = [k for k in gp if k != "(missing)"]   # "Other" is a generalist book
+        full = [k for k in named if gp[k] >= one_book and one_book > 0]
+        held = sum(gp[k] for k in full) / total if total else 0
+        staffable = len(full) >= 2 and held >= cfg["staff_share"]
+        strata = {} if fam[dim] == "size" else size_strata
+        tests = {ms: prepare_test(sep_keys, srecs, strata, ms, cfg) for ms in MEASURES} if srecs else None
+        out.append({"scope": scope_name, "dimension": dim, "coverage": round(cov, 3), "groups": len(named),
+                    "groups_with_full_book": len(full), "potential_in_full_book_groups": round(held, 3),
+                    "staffable": staffable, "one_book": round(one_book, 2),
+                    "group_potential": {k: round(v, 0) for k, v in sorted(gp.items())},
+                    "group_accounts": dict(sorted(gn.items())), "tests": tests, "outcomes": None,
+                    "metrics_separating": 0, "keys": keys})
+    return out
+
+
+def score_tests(rows, cfg):
+    """Permutation p-values for every assessed test, refined where needed, then BH over all of them."""
+    family = []
+    for r in rows:
+        for ms, t in (r["tests"] or {}).items():
+            if t["assessed"]:
+                family.append((r, ms, t))
+    m = len(family)
+    q = frac(cfg["fdr_q"])
+    need = min(cfg["permutation_cap"], max(cfg["permutations"], math.ceil(m / q) + 1)) if m else 0
+    for r, ms, t in family:
+        seed = f"{cfg['seed']}|{r['scope']}|{r['dimension']}|{ms}"
+        if t["effect"] < t["floor"]:
+            t["p"] = 1.0   # under the effect floor: counted in the family, never a finding
+            continue
+        t["p"] = perm_p(t, random.Random(seed), cfg["permutations"], cfg["stop_hits"])
+        if t["p"] <= q and need > cfg["permutations"]:
+            t["p"] = perm_p(t, random.Random(seed + "|refine"), need, cfg["stop_hits"])
+    rejected = bh_reject([t["p"] for _, _, t in family], q) if family else set()
+    for i, (r, ms, t) in enumerate(family):
+        t["separates"] = i in rejected and t["effect"] >= t["floor"]
+    for r in rows:
+        if r["tests"] is None:
+            continue
+        o = {}
+        for ms, t in r["tests"].items():
+            if not t["assessed"]:
+                o[ms] = {"verdict": "not assessed", "why": t["why"]}
+            else:
+                o[ms] = {"verdict": "separates" if t["separates"] else "no clear difference",
+                         "effect": round(t["effect"], 3), "p": round(t["p"], 5), "by_group": t["by_group"], "n": t["n"]}
+        r["outcomes"] = o
+        r["metrics_separating"] = sum(1 for v in o.values() if v["verdict"] == "separates")
+    return {"tests": m, "q": q, "permutations_refined": need}
+
+
+def best_option(rows, cfg):
+    ok = [r for r in rows if r["coverage"] >= cfg["min_coverage"] and r["staffable"] and r["metrics_separating"]
+          and r["dimension"] != "named_tier"]
+    if not ok:
+        return None
+
+    def key(r):
+        ps = [v["p"] for v in r["outcomes"].values() if v.get("verdict") == "separates"]
+        return (-r["metrics_separating"], min(ps), DIM_NAMES.index(r["dimension"]))
+    return sorted(ok, key=key)[0]
+
+
+# ---------- reps, balance, moves ----------
+
+UNASSIGNED = "(no segment)"
+
+def ramp_factor(start, when, months):
+    if start is None:
+        return 1.0   # no start date: counted as ramped, and the report lists these reps
+    m = (when - start).days / 30.44
+    return max(0.0, min(1.0, m / months)) if months > 0 else 1.0
+
+
+def load_reps(rows, p, units, as_of, cfg):
+    reps, notes = {}, []
+    for r in rows:
+        rid = r.get("rep")
+        if not rid:
+            p.fail["rep (blank)"] += 1
+            continue
+        reps[rid] = {"rep": rid, "role": r.get("role", ""), "segment": r.get("segment", ""),
+                     "start": p.date(r.get("start_date"), "start_date"), "quota": p.num(r.get("quota"), "quota"),
+                     "ote": p.num(r.get("ote"), "ote"), "location": r.get("location", ""),
+                     "active": is_active(r.get("active")),
+                     "in_roster": True}
+    for u in units.values():
+        o = u["owner"]
+        if o and o not in reps:
+            reps[o] = {"rep": o, "role": "", "segment": "", "start": None, "quota": None, "ote": None,
+                       "location": "", "active": True, "in_roster": False}
+    if rows:
+        missing = sorted(k for k, v in reps.items() if not v["in_roster"])
+        if missing:
+            notes.append(f"{len(missing)} owners are not in the roster and are treated as active with no quota: "
+                         + ", ".join(missing[:10]))
+    for r in reps.values():
+        r["ramp"] = ramp_factor(r["start"], as_of, cfg["ramp_months"])
+    return reps, notes
+
+
+def assign_peer_groups(reps, accts, keys, sec_keys=None):
+    """Peer group = the rep's roster segment if it is a group of the applied dimension, else the group
+    holding most of their potential (accounts with no value don't count). With a secondary
+    dimension, reps sharing a primary and secondary value form a combined group when there are at
+    least 2 of them; otherwise they stay in the primary group. Returns the combined groups."""
+    pot, spot = defaultdict(lambda: defaultdict(float)), defaultdict(lambda: defaultdict(float))
+    for a in accts.values():
+        k = keys.get(a["root"])
+        if a["owner"] in reps and k not in (None, "(missing)"):
+            pot[a["owner"]][k] += a["potential"]
+    values = set(keys.values()) - {"(missing)"}
+    for rid, r in reps.items():
+        if r["segment"] in values:
+            r["peer"] = r["segment"]
+        elif pot[rid]:
+            r["peer"] = max(sorted(pot[rid]), key=lambda k: pot[rid][k])
+        else:
+            r["peer"] = UNASSIGNED
+        r["peer_primary"] = r["peer"]
+    combined = []
+    if sec_keys:
+        for a in accts.values():
+            o = a["owner"]
+            if o in reps and keys.get(a["root"]) == reps[o]["peer_primary"] and sec_keys.get(a["root"]) not in (None, "(missing)"):
+                spot[o][sec_keys[a["root"]]] += a["potential"]
+        combo = {}
+        for rid, r in reps.items():
+            if r["active"] and spot[rid] and r["peer"] != UNASSIGNED:
+                combo[rid] = f"{r['peer']} / {max(sorted(spot[rid]), key=lambda k: spot[rid][k])}"
+        counts = Counter(combo.values())
+        for rid, c in combo.items():
+            if counts[c] >= 2:
+                reps[rid]["peer"] = c
+        combined = sorted(c for c, n in counts.items() if n >= 2)
+    return combined
+
+
+def book_accounts(rid, accts, units, owner_map):
+    """A rep's book from account-level owners, so roll-ups and holds count where the rows sit."""
+    mine = [a for a in accts.values() if owner_map.get(a["id"]) == rid]
+    roots = {a["root"] for a in mine}
+    return {"companies": len(roots), "accounts": len(mine), "tier_weighted": sum(units[r]["tier_w"] for r in roots),
+            "potential": sum(a["potential"] for a in mine), "pipeline": sum(a["pipeline"] for a in mine),
+            "arr": sum(a["arr"] for a in mine)}
+
+
+def group_stats(vals, cfg):
+    vals = [v for v in vals]
+    if not vals:
+        return {"reps": 0}
+    mean = sum(vals) / len(vals)
+    if len(vals) > 1 and mean == 0:
+        return {"reps": len(vals), "mean": 0.0, "cv": 0.0, "max_min": None, "outside_band": 0,
+                "indicative": len(vals) < cfg["min_peer_reps"], "verdict": "fine (every book is empty)"}
+    cv = statistics.pstdev(vals) / mean if mean > 0 and len(vals) > 1 else None
+    mn = min(vals)
+    band = frac(cfg["band_pct"])
+    out_band = sum(1 for v in vals if mean > 0 and abs(v / mean - 1) > band)
+    return {"reps": len(vals), "mean": mean, "cv": None if cv is None else round(cv, 3),
+            "max_min": round(max(vals) / mn, 2) if mn > 0 else None, "outside_band": out_band,
+            "indicative": len(vals) < cfg["min_peer_reps"],
+            "verdict": ("not assessed (one rep)" if cv is None
+                        else "rebalance" if (cv >= cfg["cv_rebalance"] or out_band
+                                             or mn <= 0 or max(vals) / mn > cfg["max_min"])
+                        else "fine" if cv <= cfg["cv_ok"] else "watch")}
+
+
+def thresholds_met(vals, cfg):
+    s = group_stats(vals, cfg)
+    if s["reps"] < 2:
+        return True
+    return s["outside_band"] == 0 and (s["cv"] or 0) <= cfg["cv_ok"] and s["max_min"] is not None and s["max_min"] <= cfg["max_min"]
+
+
+def propose_moves(accts, units, reps, owner_before, keys, cfg):
+    """Roll subsidiaries up to the parent's rep (holding any with an open deal), then balance each
+    peer group on the same account-level books the scorecard uses. Moves always go from a rep above
+    the group mean to one below it, never overshoot, skip locked and off-segment companies, and
+    never send accounts to a rep already above their ramp-adjusted share."""
+    moves, holds = [], []
+    owner = dict(owner_before)
+    active = {r for r, v in reps.items() if v["active"]}
+    for u in sorted(units.values(), key=lambda u: u["id"]):
+        if not u["owner"] or u["owner"] not in active:
+            continue
+        for a in u["members"]:
+            if a["owner"] and a["owner"] != u["owner"]:
+                row = {"account_id": a["id"], "account_name": a["name"], "company_id": u["id"],
+                       "from_rep": a["owner"], "to_rep": u["owner"], "peer_group": reps[u["owner"]]["peer"],
+                       "type": "roll-up", "potential": round(a["potential"], 2), "open_pipeline": a["pipeline"],
+                       "arr": a["arr"], "handover_note": "yes" if a["arr"] >= cfg["large_arr"] else ""}
+                if a["pipeline"] > 0 or a["locked"]:
+                    row.update(action="hold", to_rep="", reason=f"subsidiary of {u['id']} (owned by {u['owner']}), but "
+                               + ("it has an open deal: hand over after the deal closes" if a["pipeline"] > 0 else "it is locked in the file"))
+                    holds.append(row)
+                else:
+                    row.update(action="move", reason=f"subsidiary of {u['id']}; one owner per company, so it goes to the parent's rep")
+                    moves.append(row)
+                    owner[a["id"]] = u["owner"]
+    after_rollup = dict(owner)
+
+    stop = {}
+    metric = cfg["balance_on"]
+    groups = defaultdict(list)
+    for rid in sorted(active):
+        if reps[rid]["peer"] != UNASSIGNED:
+            groups[reps[rid]["peer"]].append(rid)
+    eng_rank = {"low": 0, "": 1, "medium": 1, "high": 2}
+    held_by = defaultdict(lambda: defaultdict(list))   # rep -> company -> accounts
+    for aid, a in accts.items():
+        held_by[owner[aid]][a["root"]].append(a)
+    for g, members in sorted(groups.items()):
+        if len(members) < 2:
+            stop[g] = "one rep in the group: nothing to balance"
+            continue
+        vals = {r: book_accounts(r, accts, units, owner)[metric] for r in members}
+        total = sum(vals.values())
+        mean = total / len(members)
+        ramp_sum = sum(reps[r]["ramp"] for r in members) or 1
+        share = {r: total * reps[r]["ramp"] / ramp_sum for r in members}
+        n_companies = len({c for r in members for c in held_by[r]})
+        budget_n = math.floor(n_companies * frac(cfg["disruption_accounts_pct"]))
+        budget_p = sum(book_accounts(r, accts, units, owner)["potential"] for r in members) * frac(cfg["disruption_potential_pct"])
+        used_n, used_p, reason = 0, 0.0, ""
+
+        def weight(company_accts, uid):
+            if metric == "tier_weighted":
+                return units[uid]["tier_w"]
+            return sum(a[metric] for a in company_accts)
+
+        def candidates(donor):
+            out = []
+            for uid, held in sorted(held_by[donor].items()):
+                u = units[uid]
+                if u["lock_reason"] or keys.get(uid) != reps[donor]["peer_primary"]:   # missing or off-segment: listed, not balanced
+                    continue
+                if len(held) != len(u["members"]):   # part of the company sits elsewhere (held): keep it together
+                    continue
+                out.append((eng_rank[u["eng"]], weight(held, uid), uid))
+            return sorted(out)
+
+        for _ in range(100_000):
+            if thresholds_met(list(vals.values()), cfg):
+                reason = "thresholds met"
+                break
+            pick = None
+            donors = sorted((r for r in members if vals[r] > mean), key=lambda r: (-vals[r], r))
+            recips = sorted((r for r in members if vals[r] < mean and vals[r] < share[r]), key=lambda r: (vals[r], r))
+            for donor in donors:
+                cands = candidates(donor)
+                for recip in recips:
+                    c = next((c for c in cands if c[1] > 0 and vals[donor] - c[1] >= vals[recip] + c[1]), None)
+                    if c:
+                        pick = (donor, recip, c[2], c[1])
+                        break
+                if pick:
+                    break
+            if pick is None:
+                ramp_blocked = sorted(r for r in members if vals[r] < mean and vals[r] >= share[r])
+                reason = "no unlocked company can move from a rep above the mean to one below it without overshooting"
+                if ramp_blocked:
+                    reason += "; " + ", ".join(ramp_blocked) + " sit below the mean but at or above their ramp-adjusted share, so they receive nothing"
+                if metric == "pipeline":
+                    reason += "; accounts with pipeline are locked by rule, so pipeline balance can only be fixed by where new pipeline is assigned"
+                break
+            donor, recip, uid, w = pick
+            u = units[uid]
+            pot = sum(a["potential"] for a in held_by[donor][uid])
+            if used_n + 1 > budget_n:
+                reason = f"disruption budget reached ({cfg['disruption_accounts_pct']}% of companies)"
+                break
+            if used_p + pot > budget_p:
+                reason = f"disruption budget reached ({cfg['disruption_potential_pct']}% of potential)"
+                break
+            used_n += 1
+            used_p += pot
+            large = u["arr"] >= cfg["large_arr"]
+            dv, rv = vals[donor] / mean - 1, vals[recip] / mean - 1
+            ramp_note = (f"; {recip} is {reps[recip]['ramp']:.0%} ramped and still under their ramp-adjusted share"
+                         if reps[recip]["ramp"] < 1 else "")
+            why = (f"{donor} is {dv:+.0%} vs the {g} mean on {metric}, {recip} is {rv:+.0%}; "
+                   f"{u['eng'] or 'unknown'} engagement, no open pipeline, {len(u['members'])} account(s) move together")
+            for a in sorted(held_by[donor].pop(uid), key=lambda a: a["id"]):
+                owner[a["id"]] = recip
+                held_by[recip][uid].append(a)
+                moves.append({"account_id": a["id"], "account_name": a["name"], "company_id": uid,
+                              "from_rep": donor, "to_rep": recip, "peer_group": g, "type": "balance",
+                              "action": "move", "potential": round(a["potential"], 2), "open_pipeline": a["pipeline"],
+                              "arr": a["arr"], "handover_note": "yes" if large else "",
+                              "from_vs_mean": round(dv, 4), "to_vs_mean": round(rv, 4),
+                              "reason": why + ramp_note + ("; large customer: joint handover call before the switch" if large else "")})
+            vals[donor] = book_accounts(donor, accts, units, owner)[metric]
+            vals[recip] = book_accounts(recip, accts, units, owner)[metric]
+        stop[g] = reason or "iteration limit"
+    return moves, holds, stop, after_rollup, owner
+
+
+# ---------- capacity ----------
+
+def capacity(reps, history, p, cfg, as_of, target):
+    act = [r for r in reps.values() if r["active"]]
+    quotas = [r["quota"] for r in act if r["quota"]]
+    res = {"target": target, "reps_active": len(act), "reps_with_quota": len(quotas),
+           "reference": {"reps_at_quota": "48% (Bridge Group 2026)", "median_saas_quota": 875_000,
+                         "average_ramp_months": 6.2, "quota_to_ote_note": "roughly 4-5x (Bridge Group 2026: 4.6x across B2B)"}}
+    if not quotas:
+        res["status"] = "not assessed: no quotas (no rep roster, or no quota column)"
+        return res
+    ea = cfg["expected_attainment"]
+    att, att_src = (None if ea is None else frac(ea)), "config"   # 85 is 85%, 0.85 is 85%, 105 is 105%
+    # trailing 12-month bookings per rep: only wins with a readable amount, a date and a rep count
+    start = as_of - dt.timedelta(days=365)
+    won = defaultdict(float)
+    readable = 0
+    for h in history:
+        d = h.get("date")
+        if h["won"] and h.get("rep") and d and start <= d <= as_of and h.get("amount") is not None:
+            won[h["rep"]] += h["amount"]
+            readable += 1
+    per_rep = {}
+    if readable:
+        for r in act:
+            per_rep[r["rep"]] = {"bookings": round(won.get(r["rep"], 0.0), 0),
+                                 "attainment": round(won.get(r["rep"], 0.0) / r["quota"], 3) if r["quota"] else None}
+    res["trailing_12m"] = dict(sorted(per_rep.items()))
+    trailing = {r["rep"]: won.get(r["rep"], 0.0) / r["quota"] for r in act
+                if readable and r["quota"] and r["ramp"] >= 1 and r["start"] and r["start"] <= start}
+    res["trailing_attainment"] = {k: round(v, 3) for k, v in sorted(trailing.items())}
+    if att is None and trailing:
+        att, att_src = statistics.median(trailing.values()), "trailing 12 months, median of ramped reps"
+    if att is None:
+        res["status"] = ("not assessed: no expected attainment in the config and no dated, rep-level wins with a readable "
+                         "amount in the last 12 months of history")
+        return res
+    res["attainment"], res["attainment_source"] = round(att, 3), att_src
+    months = cfg["ramp_months"]
+
+    def year_factor(start, offset_months=0):
+        tot = 0.0
+        for m in range(offset_months, 12):
+            when = as_of + dt.timedelta(days=30.44 * (m + 0.5))
+            tot += ramp_factor(start, when, months) / 12
+        return tot
+
+    cap = 0.0
+    for r in act:
+        if r["quota"]:
+            cap += r["quota"] * att * year_factor(r["start"])
+    # attrition (a user input, default 0): departures spread evenly over the year; each departed rep's
+    # remaining months are lost, less what a backfill starting that month delivers while it ramps
+    rate = frac(cfg["rep_attrition_pct"] or 0)
+    departures = rate * len(quotas)
+    med_q = statistics.median(quotas)
+    lost = 0.0
+    if departures:
+        for mo in range(12):
+            backfill_start = as_of + dt.timedelta(days=30.44 * mo)
+            for k in range(mo, 12):
+                when = as_of + dt.timedelta(days=30.44 * (k + 0.5))
+                lost += departures / 12 * med_q * att * (1 - ramp_factor(backfill_start, when, months)) / 12
+    backfills = math.ceil(departures - 1e-9) if departures else 0
+    res["attrition"] = {"rate": rate, "source": "user input" if rate else "none assumed (user input, default 0)",
+                        "expected_departures": round(departures, 2), "backfills": backfills,
+                        "capacity_lost": round(lost, 0)}
+    res["gross_capacity"] = round(cap, 0)
+    cap -= lost
+    res["capacity"] = round(cap, 0)
+    oq = [r["quota"] / r["ote"] for r in act if r["quota"] and r["ote"]]
+    if oq:
+        res["quota_to_ote"] = round(statistics.median(oq), 2)
+    res["median_quota"] = med_q
+    if target:
+        res["quota_to_target"] = round(sum(quotas) / target, 2)
+    if target is None:
+        res["status"] = "capacity shown; gap not assessed: no target given"
+        return res
+    res["gap"] = round(target - cap, 0)
+    hires = []
+    if res["gap"] > 0:
+        for q, label in enumerate(["beginning of the plan year", "beginning of Q2", "beginning of Q3", "beginning of Q4"]):
+            hire_start = as_of + dt.timedelta(days=30.44 * 3 * q)
+            contrib = res["median_quota"] * att * year_factor(hire_start, 3 * q)
+            for_gap = math.ceil(res["gap"] / contrib) if contrib > 0 else None
+            hires.append({"start": label, "contribution_each": round(contrib, 0), "hires_for_gap": for_gap,
+                          "backfills": backfills, "hires_needed": None if for_gap is None else for_gap + backfills})
+    res["hires"] = hires
+    res["status"] = "gap" if res["gap"] > 0 else "covered"
+    return res
+
+
+# ---------- main ----------
+
+def money(x, unit="currency"):
+    return f"${x:,.0f}" if unit == "currency" else f"{x:,.0f} pts"
+
+
+def pct(x):
+    return "-" if x is None else f"{x:.0%}"
+
+
+def write_csv(path, rows, cols):
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def fail(msg):
+    print(json.dumps({"error": msg}))
+    return 1
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--accounts", required=True)
+    ap.add_argument("--reps")
+    ap.add_argument("--history")
+    ap.add_argument("--locks")
+    ap.add_argument("--config")
+    ap.add_argument("--segment-by")
+    ap.add_argument("--target")
+    ap.add_argument("--as-of")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args(argv)
+
+    cfg = json.loads(json.dumps(DEFAULTS))
+    if a.config:
+        try:
+            with open(a.config, encoding="utf-8") as fh:
+                cfg.update(json.load(fh))
+        except (OSError, ValueError) as e:
+            return fail(f"config: {e}")
+    try:   # share keys are read once here; the other percent keys go through frac() where they are used
+        for k in ("min_coverage", "staff_share", "named_share", "named_flag_share"):
+            cfg[k] = frac(float(cfg[k]))
+        cfg["tier_shares"] = [frac(float(x)) for x in cfg["tier_shares"]]
+    except (TypeError, ValueError):
+        return fail("config: min_coverage, staff_share, named_share, named_flag_share and tier_shares must be numbers")
+    p = Parse()
+    as_of = dt.date.today()
+    if a.as_of:
+        as_of = p.date(a.as_of, "--as-of")
+        if as_of is None:
+            return fail(f"--as-of '{a.as_of}' is not a date (use YYYY-MM-DD)")
+    target = p.num(a.target, "--target") if a.target else (p.num(cfg["target"], "target") if cfg["target"] else None)
+    if a.target and target is None:
+        return fail(f"--target '{a.target}' is not a number")
+    seg_by = [s.strip() for s in (a.segment_by or "size_band").split(",") if s.strip()]
+    bad = [s for s in seg_by if s not in DIM_NAMES]
+    if bad or not 1 <= len(seg_by) <= 2:
+        return fail(f"--segment-by takes one or two of: {', '.join(DIM_NAMES)}")
+    if cfg["balance_on"] not in ("potential", "tier_weighted", "pipeline"):
+        return fail("balance_on must be potential, tier_weighted or pipeline")
+
+    try:
+        acc_rows, acc_cols = read_table(a.accounts)
+        rep_rows, rep_cols = read_table(a.reps) if a.reps else ([], set())
+        hist_rows, hist_cols = read_table(a.history) if a.history else ([], set())
+        locks, lock_err = read_locks(a.locks) if a.locks else ([], None)
+    except (OSError, ValueError, csv.Error) as e:
+        return fail(str(e))
+    if lock_err:
+        return fail(lock_err)
+
+    def sort_rows(rows):   # file order must never change a result
+        return sorted(rows, key=lambda r: sorted(r.items()))
+    acc_rows, rep_rows, hist_rows = sort_rows(acc_rows), sort_rows(rep_rows), sort_rows(hist_rows)
+    p.prescan(rep_rows, ["start_date"])
+    p.prescan(hist_rows, ["close_date"])
+    if not acc_rows:
+        return fail("the accounts file has no rows")
+    if "account_id" not in acc_cols or "owner" not in acc_cols:
+        return fail("the accounts file needs an account ID and an owner column; "
+                    "found: " + ", ".join(sorted(acc_cols)))
+
+    accts, dq = clean_accounts(acc_rows, p, locks)
+    if not accts:
+        return fail("no accounts with an ID")
+    fams, ru = roll_up(accts)
+    dq.update(ru)
+    unit_kind = potentials(accts, cfg)
+    units = build_units(fams, cfg)
+    reps, rep_notes = load_reps(rep_rows, p, units, as_of, cfg)
+    if not any(v["active"] for v in reps.values()):
+        return fail("no active rep: the owner column is empty and no roster lists an active rep")
+
+    # history -> deals per company
+    acct_unit = {aid: x["root"] for aid, x in accts.items()}
+    acct_unit.update({old: acct_unit[new] for old, new in dq["merged_ids"].items() if new in acct_unit})
+    deals, churn, unmatched = [], set(), 0
+    for h in hist_rows:
+        uid = acct_unit.get(h.get("account_id", ""))
+        if uid is None:
+            unmatched += 1
+            continue
+        o = outcome(h.get("outcome"), p)
+        rec = {"unit": uid, "won": o == "won", "amount": p.num(h.get("amount"), "amount"),
+               "cycle": p.num(h.get("cycle_days"), "cycle_days"), "rep": h.get("rep", ""),
+               "date": p.date(h.get("close_date"), "close_date")}
+        if o == "churned":
+            churn.add(uid)
+        elif o in ("won", "lost"):
+            deals.append(rec)
+
+    hist_dates = sorted(d["date"] for d in deals if d["date"])
+    history_range = (hist_dates[0].isoformat(), hist_dates[-1].isoformat()) if hist_dates else None
+    recs_by_co = company_records(deals, churn)
+    active_reps = [r for r in reps.values() if r["active"]]
+    all_ids = sorted(units)
+    explorer = explore(units, all_ids, DIM_NAMES, recs_by_co, cfg, len(active_reps), "all accounts")
+    applied = seg_by[0]
+    applied_row = next(r for r in explorer if r["dimension"] == applied)
+    keys = applied_row["keys"]
+    seg_note = ""
+    if applied_row["coverage"] < cfg["min_coverage"]:
+        if a.segment_by:
+            return fail(f"--segment-by {applied}: only {applied_row['coverage']:.0%} of companies have a value, under the "
+                        f"{cfg['min_coverage']:.0%} minimum. Fill the field (or infer it, labelled inferred) or choose another dimension.")
+        roster_seg = {r["rep"]: r["segment"] for r in reps.values() if r["segment"]}
+        keys = {uid: roster_seg.get(u["owner"], "All accounts") if roster_seg else "All accounts" for uid, u in units.items()}
+        applied = "roster segment" if roster_seg else "one peer group"
+        seg_note = (f"Size bands are not assessed ({applied_row['coverage']:.0%} of companies have a headcount), so peer "
+                    + ("groups follow the roster segments." if roster_seg else "groups are not split: every rep is compared with every other."))
+    second_rows = []
+    fam = {d: f for d, f, _ in DIMENSIONS}
+    tot_potential = max(1e-9, sum(u["potential"] for u in units.values()))
+    for g in sorted({k for k in keys.values() if k not in ("(missing)", "Other")} if applied in DIM_NAMES else []):
+        ids = sorted(uid for uid, k in keys.items() if k == g)
+        n_g = sum(1 for r in active_reps if r["segment"] == g) or max(
+            1, round(len(active_reps) * applied_row["group_potential"].get(g, 0) / tot_potential))
+        dims = [d for d in DIM_NAMES if fam[d] != fam.get(applied) and d != "named_tier"]
+        second_rows += explore(units, ids, dims, recs_by_co, cfg, n_g, f"{applied} = {g}")
+    stats = score_tests(explorer + second_rows, cfg)
+    dim_src = {"size_band": "employees", "size_class": "employees", "region": "country", "country": "country",
+               "state": "state", "zip3": "zip"}
+    no_col = {d: f"no {dim_src.get(d, d)} column" for d in DIM_NAMES
+              if d != "named_tier" and dim_src.get(d, d) not in acc_cols}
+    primary, primary_basis = best_option(explorer, cfg), "outcomes"
+    if primary is None:
+        conv = next((r for r in explorer if r["dimension"] == "size_band" and r["coverage"] >= cfg["min_coverage"]), None)
+        primary, primary_basis = (conv, "convention") if conv else (None, None)
+    secondary = None
+    cands = [r for r in second_rows if r["outcomes"] and r["outcomes"]["win_rate"]["verdict"] == "separates"
+             and r["coverage"] >= cfg["min_coverage"] and r["staffable"]]
+    if cands:
+        secondary = sorted(cands, key=lambda r: (r["outcomes"]["win_rate"]["p"], -r["metrics_separating"],
+                                                 r["scope"], DIM_NAMES.index(r["dimension"])))[0]
+    pots_sorted = sorted((u["potential"] for u in units.values()), reverse=True)
+    named_n = max(1, math.ceil(len(pots_sorted) * cfg["named_share"]))
+    named_share = sum(pots_sorted[:named_n]) / max(1e-9, sum(pots_sorted))
+    named_ok = len(units) >= cfg["named_min_companies"]
+    need_named = named_ok and named_share >= cfg["named_flag_share"]
+
+    # balance on the applied segmentation
+    sec_keys = next(r for r in explorer if r["dimension"] == seg_by[1])["keys"] if len(seg_by) > 1 else None
+    combined = assign_peer_groups(reps, accts, keys, sec_keys)
+    owner_before = {aid: x["owner"] for aid, x in accts.items()}
+    before = {rid: book_accounts(rid, accts, units, owner_before) for rid in reps}
+    active = sorted(r for r, v in reps.items() if v["active"])
+    peer = defaultdict(list)
+    for rid in active:
+        peer[reps[rid]["peer"]].append(rid)
+    metric = cfg["balance_on"]
+    gstats_before = {g: group_stats([before[r][metric] for r in m], cfg) for g, m in sorted(peer.items())}
+    moves, holds, stop, owner_mid, owner_after = propose_moves(accts, units, reps, owner_before, keys, cfg)
+    mid = {rid: book_accounts(rid, accts, units, owner_mid) for rid in reps}
+    gstats_mid = {g: group_stats([mid[r][metric] for r in m], cfg) for g, m in sorted(peer.items())}
+    after = {rid: book_accounts(rid, accts, units, owner_after) for rid in reps}
+    gstats_after = {g: group_stats([after[r][metric] for r in m], cfg) for g, m in sorted(peer.items())}
+
+    cap = capacity(reps, deals, p, cfg, as_of, target)
+    t12 = cap.get("trailing_12m", {})
+
+    # scorecard
+    region_pot = defaultdict(lambda: defaultdict(float))
+    sec_pot = defaultdict(lambda: defaultdict(float))
+    off_seg_sets = defaultdict(set)
+    co_pot = defaultdict(lambda: defaultdict(float))
+    co_arr = defaultdict(lambda: defaultdict(float))
+    for aid, x in accts.items():
+        o, uid = owner_before[aid], x["root"]
+        co_pot[o][uid] += x["potential"]
+        co_arr[o][uid] += x["arr"]
+        region_pot[o][region_of(units[uid]["top"]["raw"].get("country")) or "XX"] += x["potential"]
+        if sec_keys:
+            sec_pot[o][sec_keys[uid]] += x["potential"]
+        if o in reps and keys[uid] != "(missing)" and keys[uid] != reps[o]["peer_primary"]:
+            off_seg_sets[o].add(uid)
+    off_seg = Counter({o: len(v) for o, v in off_seg_sets.items()})
+    seg_code = {"SMB": "SMB", "Mid-market": "MM", "Enterprise": "ENT"}
+    fam_of = {d: f for d, f, _ in DIMENSIONS}
+    name_n = Counter()
+    lo_cov, hi_cov = cfg["pipeline_coverage"]
+    score_rows = []
+    conc_cut = frac(cfg["concentration_share"])
+    concentrated = []
+    for rid in sorted(reps, key=lambda r: (reps[r]["peer"], r)):
+        r = reps[rid]
+        b = before[rid]
+        book_pot = sum(co_pot[rid].values())
+        top_co = max(sorted(co_pot[rid]), key=lambda k: co_pot[rid][k]) if co_pot[rid] else None
+        top_share = co_pot[rid][top_co] / book_pot if top_co and book_pot > 0 else None
+        if top_share is not None and top_share > conc_cut and r["active"]:
+            concentrated.append((rid, top_co, top_share))
+        gs = gstats_before.get(r["peer"], {})
+        mean = gs.get("mean") if r["active"] else None
+        reg = max(sorted(region_pot[rid]), key=lambda k: region_pot[rid][k]) if region_pot[rid] else "XX"
+        code = seg_code.get(r["peer"], re.sub(r"[^A-Z0-9]", "", r["peer"].upper())[:4] or "GEN")
+        sec = ""
+        if sec_keys and sec_pot[rid]:
+            sv = max(sorted(sec_pot[rid]), key=lambda k: sec_pot[rid][k])
+            sec = "-" + (re.sub(r"[^A-Z0-9]", "", sv.upper())[:4] or "X")
+        base = f"{code}{sec}" if fam_of.get(applied) == "geo" else f"{reg}-{code}{sec}"
+        name_n[base] += 1
+        group_ramp = sum(reps[x]["ramp"] for x in peer.get(r["peer"], []))
+        group_tot = sum(before[x][metric] for x in peer.get(r["peer"], []))
+        fair = group_tot * r["ramp"] / group_ramp if r["active"] and group_ramp else None
+        cov = b["pipeline"] / r["quota"] if r["quota"] else None
+        dev = (b[metric] / mean - 1) if mean else None
+        score_rows.append({
+            "rep": rid, "territory": f"{base}-{name_n[base]:02d}" if r["active"] else "", "peer_group": r["peer"],
+            "roster_segment": r["segment"], "active": "yes" if r["active"] else "no", "in_roster": "yes" if r["in_roster"] else "no",
+            "ramp_pct": round(r["ramp"] * 100) if r["start"] else "", "quota": r["quota"] or "",
+            "ramp_adjusted_capacity": round(r["quota"] * r["ramp"]) if r["quota"] else "", "companies": b["companies"], "accounts": b["accounts"],
+            "tier_weighted": b["tier_weighted"], "potential": round(b["potential"], 0), "pipeline": round(b["pipeline"], 0),
+            "arr": round(b["arr"], 0), "customers": sum(1 for v in co_arr[rid].values() if v > 0),
+            "largest_company": top_co or "", "largest_company_share": "" if top_share is None else f"{top_share:.0%}",
+            "concentrated": "yes" if top_share is not None and top_share > conc_cut else "",
+            f"{metric}_vs_peer_mean": "" if dev is None else f"{dev:+.0%}",
+            "in_band": "" if dev is None else ("yes" if abs(dev) <= frac(cfg["band_pct"]) else "no"),
+            "ramp_adjusted_vs_fair_share": "" if not fair else f"{b[metric] / fair - 1:+.0%}",
+            "pipeline_x_quota": "" if cov is None else round(cov, 2),
+            "pipeline_coverage": "" if cov is None else ("low" if cov < lo_cov else "high" if cov > hi_cov else "ok"),
+            "trailing_12m_bookings": t12[rid]["bookings"] if rid in t12 else "",
+            "trailing_12m_attainment": "" if rid not in t12 or t12[rid]["attainment"] is None else f"{t12[rid]['attainment']:.0%}",
+            "off_segment_companies": off_seg[rid], "peer_group_indicative": "yes" if gs.get("indicative") else "",
+        })
+    os.makedirs(a.out, exist_ok=True)
+    write_csv(os.path.join(a.out, "balance_scorecard.csv"), score_rows, list(score_rows[0]))
+
+    # companies kept out of balancing: listed for a separate assignment step
+    review = []
+    by_group = defaultdict(list)
+    for rid in active:
+        by_group[reps[rid]["peer_primary"]].append(rid)
+    for aid, x in sorted(accts.items()):
+        o, uid = owner_after[aid], x["root"]
+        k = keys.get(uid)
+        base = {"action": "review", "account_id": aid, "account_name": x["name"], "company_id": uid, "from_rep": o,
+                "potential": round(x["potential"], 2), "open_pipeline": x["pipeline"], "arr": x["arr"], "handover_note": ""}
+        if k == "(missing)":
+            review.append({**base, "type": "missing segment value", "to_rep": "", "peer_group": "",
+                           "reason": f"no {applied} value: fill it (or infer it, labelled inferred), then assign it to a rep in the matching group"})
+        elif o in active and k != reps[o]["peer_primary"] and by_group.get(k):
+            to = min(by_group[k], key=lambda r: (after[r][metric], r))
+            review.append({**base, "type": "off-segment", "to_rep": to, "peer_group": k,
+                           "reason": f"{applied} is {k} but {o} works {reps[o]['peer_primary']}; suggested: {to}, the "
+                                     f"least-loaded {k} rep. One rep, one segment: move at the next planning cycle"})
+        elif o in active and k != reps[o]["peer_primary"]:
+            review.append({**base, "type": "off-segment, no rep in group", "to_rep": "", "peer_group": k,
+                           "reason": f"{applied} is {k} but no active rep works {k}: decide whether to staff it or keep it with {o}"})
+
+    mv_cols = ["action", "type", "account_id", "account_name", "company_id", "from_rep", "to_rep", "peer_group",
+               "potential", "open_pipeline", "arr", "handover_note", "from_vs_mean", "to_vs_mean", "reason"]
+    write_csv(os.path.join(a.out, "moves.csv"), moves + holds + review, mv_cols)
+
+    ba = []
+    for rid in sorted(active, key=lambda r: (reps[r]["peer"], r)):
+        b0, b1 = before[rid], after[rid]
+        m0 = gstats_before[reps[rid]["peer"]].get("mean")
+        m1 = gstats_after[reps[rid]["peer"]].get("mean")
+        ba.append({"rep": rid, "peer_group": reps[rid]["peer"],
+                   "companies_before": b0["companies"], "companies_after": b1["companies"],
+                   "accounts_before": b0["accounts"], "accounts_after": b1["accounts"],
+                   "potential_before": round(b0["potential"]), "potential_after": round(b1["potential"]),
+                   "potential_change": round(b1["potential"] - b0["potential"]),
+                   "pipeline_before": round(b0["pipeline"]), "pipeline_after": round(b1["pipeline"]),
+                   f"{metric}_vs_mean_before": f"{b0[metric] / m0 - 1:+.0%}" if m0 else "",
+                   f"{metric}_vs_mean_after": f"{b1[metric] / m1 - 1:+.0%}" if m1 else ""})
+    write_csv(os.path.join(a.out, "before_after.csv"), ba, list(ba[0]) if ba else ["rep"])
+
+    opt_rows = []
+    for r in explorer + second_rows:
+        o = r["outcomes"] or {}
+
+        def cell(k):
+            v = o.get(k)
+            if not v:
+                return "not assessed (no history)"
+            if v["verdict"] == "not assessed":
+                return f"not assessed ({v['why']})"
+            return f"{v['verdict']} (effect {v['effect']}, p={v['p']})"
+        opt_rows.append({"scope": r["scope"], "dimension": r["dimension"], "coverage": r["coverage"],
+                         "groups": r["groups"], "groups_with_full_book": r["groups_with_full_book"],
+                         "potential_in_full_book_groups": r["potential_in_full_book_groups"],
+                         "staffable": "yes" if r["staffable"] else "no",
+                         "win_rate": cell("win_rate"), "deal_size": cell("deal_size"), "cycle": cell("cycle"),
+                         "retention": cell("retention"), "metrics_separating": r["metrics_separating"] if o else "",
+                         "groups_detail": "; ".join(f"{k}: {r['group_accounts'][k]} cos, {v:,.0f}"
+                                                    for k, v in r["group_potential"].items())
+                         if r["coverage"] > 0 else f"not assessed ({no_col.get(r['dimension'], 'no values')})"})
+    write_csv(os.path.join(a.out, "segment_options.csv"), opt_rows, list(opt_rows[0]))
+
+    # data checks
+    fields = ["parent_id", "employees", "revenue", "country", "state", "zip", "industry", "sub_industry", "naics",
+              "use_case", "company_type", "funding_stage", "pipeline", "arr", "fit_score", "potential", "engagement"]
+    coverage = {f: (round(sum(1 for x in accts.values() if x["raw"].get(f)) / len(accts), 3) if f in acc_cols else None)
+                for f in fields}
+    unowned = [u for u in units.values() if not u["owner"]]
+    leavers = sorted(r for r, v in reps.items() if not v["active"])
+    leaver_books = {r: before[r] for r in leavers}
+    split_fams = sorted({m["company_id"] for m in moves + holds if m["type"] == "roll-up"})
+    multinational = sum(1 for u in units.values()
+                        if len({(a["raw"].get("country") or "").upper() for a in u["members"]} - {""}) > 1)
+    proxy_n = sum(1 for x in accts.values() if x["pot_src"].startswith("proxy"))
+    no_pot = sum(1 for x in accts.values() if x["pot_src"].startswith("not assessed"))
+    not_assessed = []
+    if not hist_rows:
+        not_assessed.append("outcome separation in the segment explorer (no history file)")
+    else:
+        for col, what in (("account_id", "all history (no account ID column)"),
+                          ("outcome", "all history (no outcome column: expected won / lost / churned)"),
+                          ("amount", "deal size and history-based attainment (no amount column)"),
+                          ("cycle_days", "sales cycle (no cycle days column)"),
+                          ("rep", "history-based attainment (no rep column)")):
+            if col not in hist_cols:
+                not_assessed.append(what)
+    no_start = sorted(r for r, v in reps.items() if v["active"] and v["in_roster"] and v["start"] is None)
+    if no_start:
+        not_assessed.append("ramp for " + ", ".join(no_start[:8]) + " (no start date; counted as fully ramped)")
+    if not rep_rows:
+        not_assessed.append("ramp, quota, pipeline / quota and capacity (no rep roster)")
+    elif "quota" not in rep_cols:
+        not_assessed.append("pipeline / quota and capacity (no quota column in the roster)")
+    if "pipeline" not in acc_cols:
+        not_assessed.append("open-pipeline locks and pipeline balance (no open pipeline column)")
+    if "engagement" not in acc_cols:
+        not_assessed.append("engagement ordering of moves and active-relationship locks (no engagement column)")
+    if "arr" not in acc_cols:
+        not_assessed.append("large-customer locks and handover notes (no ARR column)")
+    if cap.get("status", "").startswith("not assessed") and rep_rows:
+        not_assessed.append("capacity: " + cap["status"].replace("not assessed: ", ""))
+
+    # recommendations
+    recs = []
+    band_s = f"±{frac(cfg['band_pct']):.0%}"
+    for g, s in gstats_before.items():
+        gm = sorted({m["company_id"] for m in moves if m["peer_group"] == g and m["type"] == "balance"})
+        if s.get("reps", 0) >= 2 and (s["outside_band"] or (s["cv"] or 0) >= cfg["cv_rebalance"]):
+            worst = max(peer[g], key=lambda r: (abs(before[r][metric] / s["mean"] - 1) if s["mean"] else 0, r))
+            dev = before[worst][metric] / s["mean"] - 1 if s["mean"] else 0
+            recs.append({"when": "this quarter", "what": f"Apply the {len(gm)} proposed balance moves in {g} at the start of the next quarter",
+                         "why": f"{s['outside_band']} of {s['reps']} reps sit outside the {band_s} band on {metric} "
+                                f"(worst: {worst} at {dev:+.0%}); CV {s['cv']}"
+                                + ("; fewer than %d reps, so indicative only" % cfg["min_peer_reps"] if s["indicative"] else ""),
+                         "measure": f"reps inside the {band_s} band and CV in {g} after the moves", "owner": "RevOps and sales leader",
+                         "effort": "M", "decision": True})
+    roll = [m for m in moves if m["type"] == "roll-up"]
+    if roll or holds:
+        recs.append({"when": "this week", "what": f"Move {len(roll)} subsidiaries to their parent's rep"
+                     + (f"; hold {len(holds)} until their open deal closes" if holds else ""),
+                     "why": f"{len(split_fams)} companies are split across reps; one company should have one owner",
+                     "measure": "companies with more than one owner", "owner": "RevOps", "effort": "S"})
+    if leavers and any(leaver_books[r]["companies"] for r in leavers):
+        n = sum(leaver_books[r]["companies"] for r in leavers)
+        recs.append({"when": "this week", "what": f"Decide how to cover the books of reps marked inactive ({', '.join(leavers)}): split now, hold for the backfill, or move strategic accounts now",
+                     "why": f"{n} companies sit with reps who are leaving", "measure": "days any active account goes without an owner",
+                     "owner": "sales leader", "effort": "S", "decision": True})
+    if unowned:
+        recs.append({"when": "this week", "what": f"Assign the {len(unowned)} companies with no owner",
+                     "why": "no active account should be unowned for more than a week", "measure": "unowned companies",
+                     "owner": "RevOps", "effort": "S"})
+    if secondary:
+        wr = secondary["outcomes"]["win_rate"]
+        detail = ""
+        if wr["verdict"] == "separates":
+            hi = max(wr["by_group"], key=lambda k: (wr["by_group"][k], k))
+            lo = min(wr["by_group"], key=lambda k: (wr["by_group"][k], k))
+            detail = f": win rate {wr['by_group'][hi]:.0%} in {hi} vs {wr['by_group'][lo]:.0%} in {lo}"
+        recs.append({"when": "this quarter", "what": f"Within {secondary['scope']}, specialise by {secondary['dimension']}",
+                     "why": f"it separates outcomes there{detail}, and each group can carry a full book",
+                     "measure": "win rate by group two quarters after the change", "owner": "sales leader",
+                     "effort": "L", "decision": True})
+    for rid, co, sh in concentrated:
+        recs.append({"when": "this quarter", "what": f"Consider a named-account owner or a co-owner for {co} ({units[co]['name'] or 'no name'}) in {rid}'s book",
+                     "why": f"it holds {sh:.0%} of {rid}'s potential, so one account decides the book",
+                     "measure": "largest company's share of the book", "owner": "sales leader", "effort": "S", "decision": True})
+    if need_named:
+        recs.append({"when": "this quarter", "what": f"Carve out a named-account tier for the top {named_n} companies by potential",
+                     "why": f"they hold {named_share:.0%} of all potential", "measure": "coverage and pipeline on named accounts",
+                     "owner": "sales leader", "effort": "M", "decision": True})
+    hires_ok = [h for h in cap.get("hires", []) if h["hires_needed"] is not None]
+    if cap.get("status") == "gap" and hires_ok:
+        h = hires_ok[0]
+        h2 = hires_ok[1] if len(hires_ok) > 1 else None
+        recs.append({"when": "this quarter", "what": f"Hire {h['hires_needed']} rep{'s' if h['hires_needed'] != 1 else ''} starting at the {h['start']}"
+                     + (f" (or {h2['hires_needed']} if they start at the {h2['start']})" if h2 else ""),
+                     "why": f"capacity {money(cap['capacity'])} vs target {money(target)}: a gap of {money(cap['gap'])}",
+                     "measure": "capacity vs target each quarter", "owner": "sales leader and finance", "effort": "L", "decision": True})
+    bf = cap.get("attrition", {}).get("backfills", 0)
+    if bf and cap.get("status") != "gap":
+        recs.append({"when": "this quarter", "what": f"Plan {bf} backfill hire{'s' if bf != 1 else ''} for expected rep departures",
+                     "why": f"at your attrition input of {cap['attrition']['rate']:.0%} a year, {cap['attrition']['expected_departures']:g} reps are expected to leave",
+                     "measure": "open seats and days each seat stays empty", "owner": "sales leader and finance",
+                     "effort": "M", "decision": True})
+    offs = len({r["company_id"] for r in review if r["type"] == "off-segment"})
+    offs_norep = len({r["company_id"] for r in review if r["type"] == "off-segment, no rep in group"})
+    if offs:
+        recs.append({"when": "this quarter", "what": f"Move the {offs} off-segment companies listed in `moves.csv` (action review) to the suggested reps in their segment at the next planning cycle",
+                     "why": "one rep, one segment", "measure": "reps with accounts in more than one segment", "owner": "RevOps",
+                     "effort": "M"})
+    low_cov = [r["dimension"] for r in explorer if r["coverage"] < cfg["min_coverage"] and r["dimension"] in ("company_type", "use_case")]
+    if low_cov:
+        recs.append({"when": "this quarter", "what": "Fill " + " and ".join(low_cov) + " from each company's website (labelled inferred)",
+                     "why": "these dimensions can't be judged at their current coverage", "measure": "field coverage",
+                     "owner": "RevOps", "effort": "M"})
+    lowpipe = [r["rep"] for r in score_rows if r["pipeline_coverage"] == "low" and r["active"] == "yes"]
+    if lowpipe:
+        recs.append({"when": "this quarter", "what": f"Review pipeline generation for the {len(lowpipe)} reps under {lo_cov}x pipeline to quota",
+                     "why": f"{', '.join(lowpipe[:6])}{'...' if len(lowpipe) > 6 else ''} are below {lo_cov}x",
+                     "measure": "pipeline / quota per rep", "owner": "sales leader", "effort": "M"})
+    week = [r for r in recs if r["when"] == "this week"]
+    for r in week[3:]:
+        r["when"] = "this quarter"
+    recs.sort(key=lambda r: r["when"] != "this week")
+
+    summary = {
+        "as_of": as_of.isoformat(), "config": cfg, "segment_by": seg_by, "balance_on": metric,
+        "data": {**dq, "companies": len(units), "potential_unit": unit_kind, "potential_proxy_accounts": proxy_n,
+                 "potential_missing_accounts": no_pot, "coverage": coverage, "parse_failures": dict(sorted(p.fail.items())),
+                 "mixed_date_formats": p.mixed_dates(), "unknown_statuses_as_open": dict(sorted(p.unknown_status.items())),
+                 "history_rows_unmatched": unmatched, "closed_deals": len(deals), "churned_companies": len(churn),
+                 "not_assessed": not_assessed},
+        "segments": {"primary": primary["dimension"] if primary else None, "primary_basis": primary_basis,
+                     "secondary": {"scope": secondary["scope"], "dimension": secondary["dimension"]} if secondary else None,
+                     "named_tier_needed": need_named, "named_share": round(named_share, 3),
+                     "named_tier_assessed": named_ok, "statistics": stats, "combined_peer_groups": combined,
+                     "options": [{k: v for k, v in r.items() if k not in ("keys", "tests")} for r in explorer + second_rows]},
+        "balance": {"before": gstats_before, "after": gstats_after, "stop_reasons": stop},
+        "moves": {"balance": len({m["company_id"] for m in moves if m["type"] == "balance"}),
+                  "balance_accounts": sum(1 for m in moves if m["type"] == "balance"), "roll_up": len(roll), "held": len(holds),
+                  "handover_notes": sum(1 for m in moves if m["handover_note"])},
+        "capacity": cap, "rules_of_engagement": {"multinational_companies": multinational, "unowned_companies": len(unowned),
+                                                  "leaving_reps": leavers, "split_companies": len(split_fams)},
+        "recommendations": recs,
+    }
+    with open(os.path.join(a.out, "territories_summary.json"), "w", encoding="utf-8") as fh:
+        json.dump(summary, fh, indent=2, default=str)
+
+    # ---------- report ----------
+    U = unit_kind
+    L = ["# Territory and capacity report", "",
+         f"Data as of {as_of}. {len(units)} companies ({len(accts)} accounts) across {len(active)} active reps. "
+         f"Balanced on **{metric}** within peer groups set by **{', '.join(seg_by)}**"
+         + ("" if a.segment_by else " (the default; confirm the segmentation below before acting on any move)") + ".",
+         "", f"*Limit:* {NOT_WORKLOAD}", "", "## Data checks", "",
+         f"- Rows read: {dq['rows']}. Duplicates removed: {dq['duplicate_ids']} repeated IDs, {dq['duplicate_domains']} repeated domains"
+         + (" (" + ", ".join(f"{k} merged into {v}" for k, v in list(dq["merged_ids"].items())[:6]) + "; history and locks follow the kept ID)"
+            if dq["merged_ids"] else "") + ". Subsidiaries sharing a parent's domain are kept.",
+         f"- Companies with subsidiaries: {len([f for f in fams.values() if len(f) > 1])}. "
+         f"Parent ID not in the file: {dq['parent_not_in_file']}; parent loops: {dq['parent_loops']}.",
+         f"- Potential: {len(accts) - proxy_n - no_pot} accounts supplied, {proxy_n} from a headcount proxy (labelled per account), "
+         f"{no_pot} not assessed." + (" No supplied potential, so potential is an index, not money." if U == "index" else "")]
+    L.append(f"- Locks applied: {dq['locks_applied']} accounts (locks file and `locked` column)."
+             + (f" Lock IDs not read because they match no account: {', '.join(dq['locks_unmatched'][:10])}"
+                + (" …" if len(dq['locks_unmatched']) > 10 else "") + "." if dq["locks_unmatched"] else ""))
+    for c in dq["owner_conflicts"][:5]:
+        L.append(f"- Duplicate rows with different owners: {', '.join(c['ids'])} ({c['kind']}; owners "
+                 f"{', '.join(c['owners'])}; kept {c['kept'] or 'none'}). Confirm the owner.")
+    if p.ambiguous:
+        L.append("- Dates in " + ", ".join(sorted(p.ambiguous)) + " read either way (no day or month above 12): "
+                 "read month-first. Confirm the format.")
+    L += [f"- {n}" for n in p.notes]
+    if p.fail:
+        L.append("- Values that could not be read (left blank, not guessed): " + ", ".join(f"{k} {v}" for k, v in sorted(p.fail.items())) + ".")
+    if p.mixed_dates():
+        L.append("- **Mixed date formats** (day-first and month-first in one column): " + ", ".join(p.mixed_dates())
+                 + ". Check these before trusting ramp or attainment.")
+    if p.unknown_status:
+        L.append("- Outcomes not recognised, treated as open and left out: " + ", ".join(f'"{k}" ({v})' for k, v in sorted(p.unknown_status.items())) + ".")
+    if hist_rows:
+        L.append(f"- History: {len(deals)} closed deals, {len(churn)} churned companies; {unmatched} rows match no account.")
+    L += rep_notes and [f"- {n}" for n in rep_notes] or []
+    L.append("- Field coverage: " + ", ".join(f"{k} {pct(v)}" if v is not None else f"{k} missing" for k, v in coverage.items()) + ".")
+    if not_assessed:
+        L += ["- **Not assessed:** " + "; ".join(not_assessed) + "."]
+
+    q = stats["q"]
+    L += ["", "## Segment explorer", "",
+          "Each dimension is tested on all accounts, then inside each group of the applied segmentation. "
+          f"*Separates* means the gap clears the effect floor (win rate {frac(cfg['winrate_gap']) * 100:.0f} points, retention "
+          f"{frac(cfg['retention_gap']) * 100:.0f} points, "
+          f"deal size and cycle {cfg['size_ratio']}x; [pack default]) **and** survives a Benjamini-Hochberg false-discovery "
+          f"correction at q = {q} [pack default] across all {stats['tests']} tests. Each p-value comes from shuffling group labels "
+          "across companies (inside size bands for other dimensions), "
+          f"{cfg['permutations']} shuffles first and up to {stats['permutations_refined']} for close cases [pack default]. "
+          f"Groups with fewer than {cfg['min_group_deals']} closed deals ({cfg['min_group_won']} won deals for size and cycle) "
+          f"are left out [pack default]. *Staffable* means at least two groups each carry a full book and together hold "
+          f"{cfg['staff_share']:.0%}+ of the potential [pack default].", ""]
+    if history_range:
+        L.append(f"History used: {history_range[0]} to {history_range[1]} ({len(deals)} closed deals).")
+        L.append("")
+    L += ["| Dimension | Coverage | Groups (full books) | Staffable | Win rate | Deal size | Cycle | Retention |",
+          "|---|---|---|---|---|---|---|---|"]
+
+    def short(o, k):
+        if not o:
+            return "not assessed"
+        v = o[k]
+        return "not assessed" if v["verdict"] == "not assessed" else ("**separates**" if v["verdict"] == "separates" else "no")
+    for r in explorer:
+        if r["dimension"] in no_col and r["coverage"] == 0:
+            L.append(f"| {r['dimension']} | not assessed ({no_col[r['dimension']]}) | - | - | - | - | - | - |")
+            continue
+        if r["dimension"] == "named_tier" and not named_ok:
+            L.append(f"| named_tier | not assessed (fewer than {cfg['named_min_companies']} companies [pack default]) | - | - | - | - | - | - |")
+            continue
+        L.append(f"| {r['dimension']} | {pct(r['coverage'])} | {r['groups']} ({r['groups_with_full_book']}) | "
+                 f"{'yes' if r['staffable'] else 'no'} | {short(r['outcomes'], 'win_rate')} | {short(r['outcomes'], 'deal_size')} | "
+                 f"{short(r['outcomes'], 'cycle')} | {short(r['outcomes'], 'retention')} |")
+    L.append("")
+
+    def gain_cost(row):
+        """Specialisation gain (effect size) vs coverage cost (extra groups, geographic spread)."""
+        o = row["outcomes"] or {}
+        gains = []
+        for ms, label in (("win_rate", "win rate"), ("retention", "retention"), ("deal_size", "deal size"), ("cycle", "cycle")):
+            v = o.get(ms)
+            if v and v.get("verdict") == "separates":
+                gains.append(f"{label} gap {v['effect'] * 100:.0f} points" if ms in ("win_rate", "retention")
+                             else f"{label} {v['effect']:.1f}x between groups")
+        extra = max(0, row["groups_with_full_book"] - 1)
+        spread = ""
+        if fam.get(row["dimension"]) != "geo":
+            regs = defaultdict(set)
+            for uid, k in row["keys"].items():
+                if k != "(missing)":
+                    regs[k].add(region_of(units[uid]["top"]["raw"].get("country")) or "unknown")
+            if regs:
+                spread = f"; each group spans up to {max(len(v) for v in regs.values())} regions"
+        return (f"  - Specialisation gain vs coverage cost: gain = {', '.join(gains) or 'none measured'}; "
+                f"cost = {extra} extra peer group{'s' if extra != 1 else ''}{spread}.")
+
+    if primary and primary_basis == "outcomes":
+        L.append(f"- **Recommended primary dimension: {primary['dimension']}** "
+                 f"({primary['metrics_separating']} outcome measure{'s' if primary['metrics_separating'] != 1 else ''} separate).")
+        L.append(gain_cost(primary))
+    elif primary:
+        L.append("- **Primary: size bands as a convention; no dimension separates outcomes**"
+                 + (" (no history, so outcomes are not assessed)." if not hist_rows else "."))
+    else:
+        L.append(f"- No dimension has {cfg['min_coverage']:.0%}+ coverage [pack default] and can be staffed; fix the data first.")
+    if seg_note:
+        L.append(f"- {seg_note}")
+    if secondary:
+        wr = secondary["outcomes"]["win_rate"]
+        L.append(f"- **Recommended secondary: {secondary['dimension']} within {secondary['scope']}**. Win rate by group: "
+                 + ", ".join(f"{k} {v:.0%} (n={wr['n'][k]})" for k, v in wr["by_group"].items()) + ".")
+        L.append(gain_cost(secondary))
+    else:
+        L.append("- No secondary dimension separates win rate within the applied groups"
+                 + ("" if hist_rows else " (not assessed: no history)") + ".")
+    if combined:
+        L.append("- Combined peer groups (primary / secondary, 2+ reps each): " + ", ".join(combined)
+                 + ". Reps in a combination with fewer than 2 reps stay in their primary group.")
+    if named_ok:
+        L.append(f"- Named tier: the top {named_n} companies hold {named_share:.0%} of potential (flag at "
+                 f"{cfg['named_flag_share']:.0%} [pack default]); "
+                 + ("a named-account tier is worth carving out." if need_named else "no separate named tier needed on this data."))
+    else:
+        L.append(f"- Named tier: not assessed (fewer than {cfg['named_min_companies']} companies [pack default]).")
+    L.append("- Full table, including every dimension inside each group: `segment_options.csv`.")
+
+    L += ["", "## Balance by peer group", "", f"Main metric: {metric}. Band: {band_s} of the peer mean "
+          "[research, adapted from Zoltners and Lorimer's workload band]. CV: fine at or under "
+          f"{cfg['cv_ok']}, rebalance at {cfg['cv_rebalance']}+ [practitioner, Umbrex, adapted from workload per capacity]. "
+          f"Largest / smallest book: {cfg['max_min']} or less [pack default]. Groups under {cfg['min_peer_reps']} reps "
+          "are indicative only [practitioner].", "",
+          "| Peer group | Reps | Mean | CV | Max / min | Outside band | Verdict | After moves: CV, outside band |", "|---|---|---|---|---|---|---|---|"]
+    for g, s in gstats_before.items():
+        s1 = gstats_after[g]
+        mean_s = f"{s['mean']:.0f}" if metric == "tier_weighted" else money(s["mean"], U if metric == "potential" else "currency")
+        L.append(f"| {g}{' (indicative only)' if s['indicative'] else ''} | {s['reps']} | {mean_s} | {s['cv'] if s['cv'] is not None else '-'} | "
+                 f"{s['max_min'] if s['max_min'] is not None else 'n/a'} | {s['outside_band']} | {s['verdict']} | "
+                 f"{s1['cv'] if s1['cv'] is not None else '-'}, {s1['outside_band']} |")
+    worse = [g for g in gstats_before if (gstats_mid[g].get("cv") or 0) > (gstats_before[g].get("cv") or 0) + 1e-9]
+    if worse and any(m["type"] == "roll-up" for m in moves):
+        L += ["", "Roll-ups come first and can raise the spread: CV rose after roll-ups in " + ", ".join(
+            f"{g} ({gstats_before[g]['cv']} to {gstats_mid[g]['cv']})" for g in worse)
+              + ". Balance moves then start from the rolled-up books."]
+    out_reps = [r for r in score_rows if r["in_band"] == "no"]
+    if out_reps:
+        L += ["", "Reps outside the band: " + ", ".join(f"{r['rep']} ({r[f'{metric}_vs_peer_mean']}, {r['peer_group']})" for r in out_reps) + "."]
+    act_rows = [r for r in score_rows if r["active"] == "yes"]
+    L.append("Customers (companies with ARR above 0) and the largest company's share of potential, per rep: "
+             + ", ".join(f"{r['rep']} {r['customers']}" + (f" / {r['largest_company_share']}" if r["largest_company_share"] else "")
+                         for r in act_rows) + ".")
+    if concentrated:
+        L.append(f"Concentrated books (one company holds more than {conc_cut:.0%} of the book's potential [pack default]): "
+                 + ", ".join(f"{rid} ({co} {units[co]['name'] or ''}, {sh:.0%})".replace(" ,", ",") for rid, co, sh in concentrated)
+                 + ". Consider a named-account owner or a co-owner for that company.")
+    else:
+        L.append(f"No book has one company above {conc_cut:.0%} of its potential [pack default].")
+    ramping = [r for r in score_rows if r["active"] == "yes" and r["ramp_pct"] != "" and r["ramp_pct"] < 100]
+    if ramping:
+        L.append("Ramping reps (ramp-adjusted fair share in `balance_scorecard.csv`): "
+                 + ", ".join(f"{r['rep']} {r['ramp_pct']}% ramped, {r['ramp_adjusted_vs_fair_share']} vs a ramp-adjusted share" for r in ramping) + ".")
+    loads = {g: round(sum(before[r]["companies"] for r in mem) / len(mem)) for g, mem in sorted(peer.items()) if mem}
+    L.append("Companies per rep: " + ", ".join(f"{g} {v}" for g, v in loads.items()) + ". For context only, not a test: "
+             "published loads differ (Clay: 60 / 50 / 45 by size band [company]; Umbrex: SMB 150-300, mid-market 50-150, "
+                 "enterprise 15-40 [practitioner, no source cited]).")
+    if offs:
+        L.append(f"Off-segment companies (rep owns accounts outside their peer group): {offs}, listed in `moves.csv` "
+                 "as `action = review`, type `off-segment`, each with a suggested rep. One rep, one segment [practitioner].")
+    if offs_norep:
+        L.append(f"Off-segment companies whose group has no active rep: {offs_norep}, listed in `moves.csv` as type "
+                 "`off-segment, no rep in group`: staff the group or keep them where they are.")
+    n_missing = sum(1 for r in review if r["type"] == "missing segment value")
+    if n_missing:
+        L.append(f"Accounts with no {applied} value: {n_missing}. They are kept out of balancing and listed in `moves.csv` "
+                 "(`action = review`, type `missing segment value`) for a separate assignment step.")
+    if any(r["pipeline_coverage"] for r in score_rows):
+        L.append(f"Pipeline / quota outside {lo_cov}-{hi_cov}x [practitioner]: "
+                 + (", ".join(f"{r['rep']} {r['pipeline_x_quota']}x" for r in score_rows if r["active"] == "yes" and r["pipeline_coverage"] in ("low", "high")) or "none") + ".")
+
+    bal_rows = [m for m in moves if m["type"] == "balance"]
+    bal = sorted({m["company_id"] for m in bal_rows})
+    tot_units = len(units)
+    tot_pot = sum(u["potential"] for u in units.values()) or 1
+    L += ["", "## Proposed moves", "",
+          f"- Balance moves: **{len(bal)}** companies ({len(bal) / tot_units:.1%} of companies, "
+          f"{sum(m['potential'] for m in bal_rows) / tot_pot:.1%} of potential). Budget: {frac(cfg['disruption_accounts_pct']):.0%} of companies "
+          f"or {frac(cfg['disruption_potential_pct']):.0%} of potential per peer group [pack default]. A company only moves from a rep "
+          "above the peer mean to one below it, and never to a ramping rep already at or above their ramp-adjusted share.",
+          f"- Roll-up moves (subsidiary to parent's rep): {len(roll)}. Held until an open deal closes: {len(holds)}.",
+          f"- Locked and never moved: open pipeline, accounts locked in the file, and customers with ARR of {money(cfg['large_arr'])}+ "
+          "and high engagement. Moved customers of that size get a handover note [research, adapted: Zoltners and Lorimer found "
+          "large accounts lost sales after reassignment unless a handover was run]."
+          + (" Balancing on pipeline: accounts with open pipeline are locked by rule, so only the rest can move, "
+             "and pipeline balance can improve only by moving companies with no pipeline." if metric == "pipeline" else ""),
+          "- Where each group stopped: " + "; ".join(f"{g}: {s}" for g, s in sorted(stop.items())) + ".", ""]
+    for m in (moves + holds)[:15]:
+        L.append(f"- {m['action']} {m['account_id']} ({m['account_name']}) {m['from_rep']} → {m['to_rep'] or '-'}: {m['reason']}.")
+    if len(moves + holds) > 15:
+        L.append(f"- … {len(moves + holds) - 15} more in `moves.csv`.")
+    L.append("\nPer rep before and after: `before_after.csv`. Apply moves at the start of a quarter, not mid-cycle.")
+
+    L += ["", "## Capacity", ""]
+    if "capacity" in cap:
+        src = (f"config value {cfg['expected_attainment']} read as {cap['attainment']:.1%}" if cap["attainment_source"] == "config"
+               else cap["attainment_source"])
+        L.append(f"- Capacity for the next 12 months: **{money(cap['capacity'])}** = quota × attainment ({cap['attainment']:.0%}, "
+                 f"{src}) × ramp ({cfg['ramp_months']}-month linear ramp [research firm: Bridge Group average; linear is a pack default]), "
+                 f"for {cap['reps_with_quota']} active reps with a quota.")
+        at = cap["attrition"]
+        if at["rate"]:
+            L.append(f"- Attrition buffer: {at['rate']:.0%} of reps a year (`rep_attrition_pct`, your input, not a benchmark) = "
+                     f"{at['expected_departures']:g} expected departures spread over the year. Capacity above is net of "
+                     f"{money(at['capacity_lost'])} lost to their empty months and backfill ramp (gross {money(cap['gross_capacity'])}). "
+                     f"Backfills to hire: {at['backfills']}.")
+        else:
+            L.append("- Attrition: no attrition assumed. Set `rep_attrition_pct` to your own trailing rep attrition "
+                     "(a user input; the pack sets no default rate).")
+        if target is not None:
+            L.append(f"- Target {money(target)}: " + (f"**gap of {money(cap['gap'])}**." if cap["gap"] > 0 else f"covered with {money(-cap['gap'])} to spare."))
+            for h in cap.get("hires", []):
+                L.append(f"  - Hires starting at the {h['start']}: " + (
+                    (f"{h['hires_needed']} ({h['hires_for_gap']} for the gap + {h['backfills']} backfills; " if h["backfills"]
+                     else f"{h['hires_needed']} (") + f"each adds about {money(h['contribution_each'])} this year)."
+                    if h["hires_needed"] is not None else "not assessed (a hire at this point adds nothing this year)."))
+            if cap.get("hires"):
+                L.append("  - Hires after Q2 add little this year: plan them for next year's number [practitioner].")
+            if "quota_to_target" in cap:
+                L.append(f"- Quota assigned vs target: {cap['quota_to_target']}x (sum of active reps' quotas ÷ target; "
+                         "shown, not tested).")
+        else:
+            L.append("- Gap not assessed: pass `--target`.")
+        if "quota_to_ote" in cap:
+            qlo, qhi = cfg["quota_ote_range"]
+            L.append(f"- Median quota-to-OTE: {cap['quota_to_ote']}x" + ("" if qlo <= cap["quota_to_ote"] <= qhi else f" (outside {qlo}-{qhi}x [pack default], a band around Bridge Group's 4.6x [research firm])") + ".")
+        L.append(f"- Median quota {money(cap['median_quota'])}. Reference only (Bridge Group 2026): 48% of reps reach quota; "
+                 "median SaaS quota $875K; average ramp 6.2 months.")
+    else:
+        L.append(f"Not assessed: {cap['status'].replace('not assessed: ', '')}.")
+    if cap.get("trailing_12m"):
+        L.append("- Trailing 12-month bookings and attainment per rep (also in `balance_scorecard.csv`): "
+                 + ", ".join(f"{k} {money(v['bookings'])}" + (f" ({v['attainment']:.0%})" if v["attainment"] is not None else "")
+                             for k, v in cap["trailing_12m"].items()) + ".")
+
+    L += ["", "## Rules of engagement (draft, from your data)", "",
+          f"- Multinationals: {multinational} companies have accounts in more than one country. Proposed: the parent's rep owns the "
+          "whole company; local reps support with split credit.",
+          f"- Leaving reps: {', '.join(leavers) if leavers else 'none in the roster'}"
+          + (f" with {sum(leaver_books[r]['companies'] for r in leavers)} companies. Choose: split now, hold for the backfill, "
+             "or move strategic accounts now." if leavers else "."),
+          f"- Unowned: {len(unowned)} companies have no owner today. Rule: no active account unowned for more than a week.",
+          f"- Split companies: {len(split_fams)}. Rule: subsidiaries go to the parent's rep.",
+          "- Split credit, escalation path and the full template: `references/rules-of-engagement.md`."]
+
+    L += ["", "## Recommendation candidates", "", "The agent turns these into the final recommendations (see SKILL.md).", ""]
+    for r in recs:
+        dec = " **(decision for you)**" if r.get("decision") else ""
+        L.append(f"- **{r['when']}:** {r['what']}{dec}. Why: {r['why']}. Measure: {r['measure']}. Owner: {r['owner']}. Effort: {r['effort']}.")
+    with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(L) + "\n")
+    print(json.dumps({"out": os.path.abspath(a.out), "companies": len(units), "reps_active": len(active),
+                      "primary": summary["segments"]["primary"], "secondary": summary["segments"]["secondary"],
+                      "moves": summary["moves"], "capacity_status": cap.get("status")}, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

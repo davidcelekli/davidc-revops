@@ -1,0 +1,138 @@
+record_id,object,check,dimension,severity,amount_at_risk,owner,detail
+A0010,account,duplicate_account,uniqueness,high,316500.0,U07,"group A003: same domain orbquinpoint.example and country US and matching names; records disagree on status or type (customer vs prospect): review, don't merge"
+A0005,account,duplicate_account,uniqueness,high,157500.0,U04,group A001: same domain roswexgrid.example and country US and matching names; proposed survivor A0005
+O0066,opportunity,orphan,integrity,high,134000.0,U09,owned by an inactive user
+A0007,account,duplicate_account,uniqueness,high,123000.0,U06,group A002: same name after removing legal suffixes (one record has no domain); proposed survivor A0007
+O0020,opportunity,past_close_date,timeliness,high,111500.0,U05,close date 2026-10-11 is 50 days before 2026-11-30
+O0021,opportunity,past_close_date,timeliness,high,110500.0,U04,close date 2026-10-06 is 55 days before 2026-11-30
+O0013,opportunity,no_next_step,completeness,high,106500.0,U06,no next step or next-step date at stage Negotiation
+O0056,opportunity,single_threaded,integrity,high,101500.0,U05,0 contact roles at late stage Awaiting Signature
+O0067,opportunity,orphan,integrity,high,94500.0,U09,owned by an inactive user
+O0055,opportunity,single_threaded,integrity,high,69000.0,U02,1 contact role at late stage Awaiting Signature
+O0052,opportunity,single_threaded,integrity,high,68500.0,U05,1 contact role at late stage Legal Review
+O0025,opportunity,past_close_date,timeliness,high,67000.0,U08,close date 2026-09-01 is 90 days before 2026-11-30
+O0026,opportunity,past_close_date,timeliness,high,67000.0,U02,close date 2026-09-03 is 88 days before 2026-11-30
+O0070,opportunity,orphan,integrity,high,56000.0,U06,deal with no account
+O0023,opportunity,past_close_date,timeliness,high,54500.0,U04,close date 2026-11-08 is 22 days before 2026-11-30
+O0166,opportunity,duplicate_deal,uniqueness,high,50500.0,U08,"group D001: likely the same deal entered twice (same account A0001, amounts within 1%, close dates within 30 days); proposed survivor O0166"
+O0198,opportunity,duplicate_deal,uniqueness,high,50500.0,U07,"group D001: likely the same deal entered twice (same account A0001, amounts within 1%, close dates within 30 days); proposed survivor O0166"
+O0024,opportunity,past_close_date,timeliness,high,42500.0,U01,close date 2026-09-04 is 87 days before 2026-11-30
+O0054,opportunity,single_threaded,integrity,high,37500.0,U04,1 contact role at late stage Business Case
+O0053,opportunity,single_threaded,integrity,high,35000.0,U02,1 contact role at late stage Legal Review
+O0050,opportunity,single_threaded,integrity,high,32500.0,U02,1 contact role at late stage Awaiting Signature
+O0012,opportunity,no_next_step,completeness,high,24000.0,U01,no next step or next-step date at stage Negotiation
+O0051,opportunity,single_threaded,integrity,high,23500.0,U04,1 contact role at late stage Legal Review
+O0022,opportunity,past_close_date,timeliness,high,15000.0,U01,close date 2026-09-29 is 62 days before 2026-11-30
+A0020,account,duplicate_account,uniqueness,high,14000.0,U04,group A004: same name after removing legal suffixes (one record has no domain); proposed survivor A0020
+O0027,opportunity,past_close_date,timeliness,high,13500.0,U06,close date 2026-11-11 is 19 days before 2026-11-30
+O0065,opportunity,orphan,integrity,high,6000.0,U09,owned by an inactive user
+A0121,account,duplicate_account,uniqueness,high,0.0,U04,group A001: same domain roswexgrid.example and country US and matching names; proposed survivor A0005
+A0123,account,duplicate_account,uniqueness,high,0.0,U06,group A002: same name after removing legal suffixes (one record has no domain); proposed survivor A0007
+A0124,account,duplicate_account,uniqueness,high,0.0,U04,group A004: same name after removing legal suffixes (one record has no domain); proposed survivor A0020
+A0128,account,duplicate_account,uniqueness,high,0.0,U07,"group A003: same domain orbquinpoint.example and country US and matching names; records disagree on status or type (customer vs prospect): review, don't merge"
+O0045,opportunity,zero_amount,completeness,high,0.0,U06,amount is zero at stage Qualification
+O0046,opportunity,zero_amount,completeness,high,0.0,U01,amount is blank at stage Business Case
+O0047,opportunity,zero_amount,completeness,high,0.0,U08,amount is zero at stage Business Case
+O0048,opportunity,zero_amount,completeness,high,0.0,U04,amount is blank at stage Qualification
+A0040,account,account_hierarchy,integrity,medium,207500.0,U04,shares domain calrosware.example with A0126 (DE) but neither is the other's parent; link them rather than merge
+O0075,opportunity,required_field_blank,completeness,medium,133500.0,U05,'economic_buyer' is blank at stage Business Case
+O0031,opportunity,stale_deal,timeliness,medium,132500.0,U01,no activity for 113 days
+O0041,opportunity,repeat_pushes,timeliness,medium,126000.0,U08,close date pushed 5 times
+O0032,opportunity,stale_deal,timeliness,medium,116500.0,U04,no activity for 94 days
+O0030,opportunity,stale_deal,timeliness,medium,103000.0,U08,no activity for 52 days
+O0037,opportunity,stale_deal,timeliness,medium,92000.0,U07,"aged: 300 days in stage, at or over 2x the stage median of 15 days"
+O0010,opportunity,no_next_step,completeness,medium,88000.0,U03,no next step or next-step date at stage Needs Analysis
+O0015,opportunity,no_next_step,completeness,medium,85000.0,U08,no next step or next-step date at stage Technical Evaluation
+O0011,opportunity,no_next_step,completeness,medium,79000.0,U08,no next step or next-step date at stage Needs Analysis
+O0014,opportunity,no_next_step,completeness,medium,72500.0,U04,no next step or next-step date at stage Needs Analysis
+O0043,opportunity,repeat_pushes,timeliness,medium,70000.0,U05,close date pushed 3 times
+O0077,opportunity,required_field_blank,completeness,medium,62500.0,U06,'economic_buyer' is blank at stage Business Case
+O0036,opportunity,stale_deal,timeliness,medium,46000.0,U03,no activity for 108 days
+O0033,opportunity,stale_deal,timeliness,medium,42000.0,U07,no activity for 80 days
+O0076,opportunity,required_field_blank,completeness,medium,38500.0,U08,'economic_buyer' is blank at stage Business Case
+O0034,opportunity,stale_deal,timeliness,medium,23500.0,U04,no activity for 49 days
+O0042,opportunity,repeat_pushes,timeliness,medium,14000.0,U03,close date pushed 3 times
+O0035,opportunity,stale_deal,timeliness,medium,6000.0,U07,no activity for 91 days
+O0040,opportunity,repeat_pushes,timeliness,medium,5000.0,U06,close date pushed 3 times
+A0125,account,account_hierarchy,integrity,medium,0.0,U02,owner differs from parent A0030's owner (U07); reparenting doesn't update child owners
+A0126,account,account_hierarchy,integrity,medium,0.0,U04,shares domain calrosware.example with A0040 (US) but neither is the other's parent; link them rather than merge
+K0965,contact,bounced_email,validity,medium,0.0,U01,email hard-bounced; find a current address or archive the contact
+K0004,contact,duplicate_contact,uniqueness,medium,0.0,U06,group C001: same email address (***@ethbelhq.example); proposed survivor K0004
+K0031,contact,duplicate_contact,uniqueness,medium,0.0,U01,group C003: same email address (***@ashverpoint.example); proposed survivor K0031
+K0077,contact,duplicate_contact,uniqueness,medium,0.0,U04,group C002: same email address (***@ulmbelio.example); proposed survivor K0077
+K0901,contact,duplicate_contact,uniqueness,medium,0.0,U06,group C001: same email address (***@ethbelhq.example); proposed survivor K0004
+K0902,contact,duplicate_contact,uniqueness,medium,0.0,U01,group C003: same email address (***@ashverpoint.example); proposed survivor K0031
+K0903,contact,duplicate_contact,uniqueness,medium,0.0,U04,group C002: same email address (***@ulmbelio.example); proposed survivor K0077
+account.legacy_segment,field,field_ownership,field and stage setup,medium,0.0,,no owner and source system on an important field
+opportunity.economic_buyer,field,field_ownership,field and stage setup,medium,0.0,,no owner on an important field
+K0961,contact,invalid_email,validity,medium,0.0,U01,email isn't a valid address (needs one @ and a domain such as name.com)
+K0963,contact,junk_record,validity,medium,0.0,U01,"looks like a test or junk record (test words in the name or email, or a placeholder domain)"
+O0263,opportunity,lost_without_reason,completeness,medium,0.0,U01,loss reason 'n/a' is a placeholder
+O0268,opportunity,lost_without_reason,completeness,medium,0.0,U02,loss reason 'Other' is a placeholder
+O0276,opportunity,lost_without_reason,completeness,medium,0.0,U07,loss reason is blank
+O0285,opportunity,lost_without_reason,completeness,medium,0.0,U07,loss reason is blank
+O0287,opportunity,lost_without_reason,completeness,medium,0.0,U07,loss reason 'n/a' is a placeholder
+O0288,opportunity,lost_without_reason,completeness,medium,0.0,U03,loss reason 'Other' is a placeholder
+O0289,opportunity,lost_without_reason,completeness,medium,0.0,U05,loss reason is blank
+O0293,opportunity,lost_without_reason,completeness,medium,0.0,U03,loss reason 'n/a' is a placeholder
+O0296,opportunity,lost_without_reason,completeness,medium,0.0,U06,loss reason 'n/a' is a placeholder
+O0310,opportunity,lost_without_reason,completeness,medium,0.0,U05,loss reason 'n/a' is a placeholder
+O0311,opportunity,lost_without_reason,completeness,medium,0.0,U02,loss reason is blank
+O0324,opportunity,lost_without_reason,completeness,medium,0.0,U06,loss reason is blank
+O0325,opportunity,lost_without_reason,completeness,medium,0.0,U01,loss reason is blank
+O0328,opportunity,lost_without_reason,completeness,medium,0.0,U02,loss reason 'Other' is a placeholder
+O0333,opportunity,lost_without_reason,completeness,medium,0.0,U03,loss reason 'n/a' is a placeholder
+O0340,opportunity,lost_without_reason,completeness,medium,0.0,U07,loss reason 'n/a' is a placeholder
+O0351,opportunity,lost_without_reason,completeness,medium,0.0,U04,loss reason 'n/a' is a placeholder
+O0353,opportunity,lost_without_reason,completeness,medium,0.0,U08,loss reason is blank
+O0366,opportunity,lost_without_reason,completeness,medium,0.0,U03,loss reason 'Other' is a placeholder
+O0370,opportunity,lost_without_reason,completeness,medium,0.0,U05,loss reason 'Other' is a placeholder
+O0379,opportunity,lost_without_reason,completeness,medium,0.0,U04,loss reason 'Other' is a placeholder
+O0380,opportunity,lost_without_reason,completeness,medium,0.0,U05,loss reason 'n/a' is a placeholder
+O0382,opportunity,lost_without_reason,completeness,medium,0.0,U07,loss reason is blank
+O0385,opportunity,lost_without_reason,completeness,medium,0.0,U07,loss reason 'Other' is a placeholder
+O0386,opportunity,lost_without_reason,completeness,medium,0.0,U02,loss reason 'Other' is a placeholder
+O0390,opportunity,lost_without_reason,completeness,medium,0.0,U03,loss reason 'Other' is a placeholder
+O0393,opportunity,lost_without_reason,completeness,medium,0.0,U03,loss reason is blank
+A0060,account,orphan,integrity,medium,0.0,U09,owned by an inactive user
+A0061,account,orphan,integrity,medium,0.0,U09,owned by an inactive user
+A0062,account,orphan,integrity,medium,0.0,U09,owned by an inactive user
+K0178,contact,orphan,integrity,medium,0.0,U09,owned by an inactive user
+K0179,contact,orphan,integrity,medium,0.0,U09,owned by an inactive user
+K0180,contact,orphan,integrity,medium,0.0,U09,owned by an inactive user
+K0181,contact,orphan,integrity,medium,0.0,U09,owned by an inactive user
+K0182,contact,orphan,integrity,medium,0.0,U09,owned by an inactive user
+K0183,contact,orphan,integrity,medium,0.0,U09,owned by an inactive user
+K0184,contact,orphan,integrity,medium,0.0,U09,owned by an inactive user
+K0185,contact,orphan,integrity,medium,0.0,U09,owned by an inactive user
+K0186,contact,orphan,integrity,medium,0.0,U09,owned by an inactive user
+K0951,contact,orphan,integrity,medium,0.0,U03,contact with no account
+K0952,contact,orphan,integrity,medium,0.0,U03,contact with no account
+K0953,contact,orphan,integrity,medium,0.0,U03,contact with no account
+K0954,contact,orphan,integrity,medium,0.0,U03,contact with no account
+K0955,contact,orphan,integrity,medium,0.0,U03,contact with no account
+opportunity.lead_source,field,picklist_sprawl,validity,medium,0.0,,32% of filled values are placeholders (Other/Unknown); flag above 20%
+pipeline,stage,stage_design,field and stage setup,medium,0.0,,10 open stages; flag above 8
+O0090,opportunity,picklist_sprawl,validity,low,139000.0,U08,lead_source 'webinar' is case variant of 'Webinar'
+O0094,opportunity,picklist_sprawl,validity,low,132000.0,U01,lead_source 'partner' is case variant of 'Partner'
+O0095,opportunity,picklist_sprawl,validity,low,111000.0,U03,lead_source 'Unknown' is not in the allowed list
+O0092,opportunity,picklist_sprawl,validity,low,103500.0,U08,lead_source 'inbound' is case variant of 'Inbound'
+O0093,opportunity,picklist_sprawl,validity,low,96500.0,U05,lead_source 'Outbund' is spelling variant of 'Outbound'
+O0091,opportunity,picklist_sprawl,validity,low,68000.0,U03,lead_source 'WEBINAR' is case variant of 'Webinar'
+A0012,account,account_hierarchy,integrity,low,0.0,U08,shares domain holverly.example and country GB with A0122 but the names differ: possible subsidiary or related company; review and link rather than merge
+A0122,account,account_hierarchy,integrity,low,0.0,U08,shares domain holverly.example and country GB with A0012 but the names differ: possible subsidiary or related company; review and link rather than merge
+K0964,contact,email_domain_mismatch,integrity,low,0.0,U01,email domain ashverpoint.example differs from account A0010's domain orbquinpoint.example: a job change or the wrong account?
+opportunity.competitor_notes,field,field_ownership,field and stage setup,low,0.0,,no source system
+opportunity.partner_region,field,field_ownership,field and stage setup,low,0.0,,no owner
+K0966,contact,inactive_contact,timeliness,low,0.0,U01,no activity for 500 days: archive candidate
+opportunity.lead_source,field,picklist_sprawl,validity,low,0.0,,"6 values outside the list or misspelt: Outbund, Unknown, WEBINAR, inbound, partner, webinar"
+A0123,account,required_field_blank,completeness,low,0.0,U06,'domain' is blank on the account
+A0124,account,required_field_blank,completeness,low,0.0,U04,'domain' is blank on the account
+K0962,contact,required_field_blank,completeness,low,0.0,U01,'last_name' is blank on the contact
+K0962,contact,role_mailbox,validity,low,0.0,U01,a shared role mailbox (info@...) rather than a person
+Proposal Sent,stage,stage_design,field and stage setup,low,0.0,,named for a seller activity; name stages for what the buyer has verified
+Security Review,stage,stage_design,field and stage setup,low,0.0,,holds 1 of 260 open deals created in the last 365 days (0.4%); flag under 2%
+Security Review,stage,stage_design,field and stage setup,low,0.0,,probability 55% is lower than an earlier stage's (Proposal Sent at 60%); probabilities should rise with stage order
+account.legacy_segment,field,unused_field,field and stage setup,low,0.0,,0% filled (unused); created 2021-01-15
+opportunity.competitor_notes,field,unused_field,field and stage setup,low,0.0,RevOps,3% filled (underused); created 2022-06-01
+opportunity.partner_region,field,unused_field,field and stage setup,low,0.0,,0% filled (unused); created 2023-02-01

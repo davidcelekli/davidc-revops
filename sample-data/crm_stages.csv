@@ -1,0 +1,13 @@
+stage,order,probability,is_closed,is_won,required_fields
+Discovery,1,10,false,false,
+Qualification,2,20,false,false,amount
+Needs Analysis,3,30,false,false,next_step
+Technical Evaluation,4,40,false,false,
+Business Case,5,50,false,false,economic_buyer
+Proposal Sent,6,60,false,false,
+Security Review,7,55,false,false,
+Negotiation,8,75,false,false,
+Legal Review,9,85,false,false,
+Awaiting Signature,10,90,false,false,
+Closed Won,11,100,true,true,
+Closed Lost,12,0,true,false,

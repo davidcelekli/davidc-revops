@@ -1,0 +1,283 @@
+# Method: how `territories.py` segments, balances and moves
+
+Source labels: [research], [practitioner], [company], [vendor], [pack default] (definitions in
+`../../revops-icp-scoring/references/method.md`). [research firm] is a survey firm, between
+[research] and [practitioner]; [consultancy] likewise. [convention] is a standard statistical
+technique. "(excerpt)" means only a search excerpt was read. Every key below can be changed in
+`--config` (a JSON object).
+
+**Percentages:** for every percentage key (`band_pct`, `disruption_accounts_pct`,
+`disruption_potential_pct`, `winrate_gap`, `retention_gap`, `fdr_q`, `expected_attainment`,
+`min_coverage`, `staff_share`, `named_share`, `named_flag_share`, `tier_shares`,
+`rep_attrition_pct`, `concentration_share`), a value of 1 or
+more is a percentage and a value under 1 is a fraction.
+So 15 and 0.15 both mean 15%, 105 means 105%, and **1 means 1%** (write 100% as 100). The report
+prints how it read `expected_attainment`.
+
+## 1. Data checks and clean-up
+
+- **Row order:** rows are sorted after reading, so the order of a file never changes a result.
+- **Encoding:** UTF-8 first, then Windows-1252. A file that is neither stops with a JSON error.
+- **Duplicates:** the same account ID twice, or the same domain under a new ID.
+  - The survivor is the row with an owner, then the most filled-in row, then the lowest ID.
+    Blanks are filled from the repeat.
+  - Duplicate rows with different owners are flagged in the report as a conflict to confirm.
+  - Open pipeline, ARR or a lock on the dropped row carries over.
+  - The dropped ID points to the kept one, so history and `--locks` still match.
+  - Rows with a parent ID are never merged by domain, because subsidiaries often share the
+    parent's domain.
+- **Roll-up:** every account maps to its top parent through the parent ID chain. Parent IDs not in
+  the file and parent loops are counted, not guessed; accounts in a loop are left unrolled (each
+  stays its own company) and listed. A company (parent plus subsidiaries) has one
+  owner: the parent's rep, or the rep holding most of its potential if the parent has none.
+  Subsidiaries go to the parent's rep: Clay [company].
+- **Parsing:** numbers accept `$`, commas, `K`/`M`/`B` (`$2.5B`) and bands (`51-200` becomes
+  125.5, the midpoint). Dates accept ISO, slash dates and text such as `Mar 10, 2026`.
+  - Day/month order is decided once per file and date column, before any row is read. A day above
+    12 means day-first; a month above 12 means month-first. If no value settles it, the column is
+    read month-first and the report asks the user to confirm.
+  - A column holding both orders is flagged.
+  - Anything unreadable is counted per field and left blank.
+- **Countries and ZIPs:** country names are normalised (`USA`, `United States` → `US`). Numeric US
+  ZIPs are left-padded to 5 digits (`2134` → `02134`), which spreadsheets often strip.
+- **Locks:** a `locked` column or a `--locks` file. The file needs an ID column (`account_id`,
+  `account`, `id` and similar); without one the run stops with a JSON error. Any non-blank lock
+  value locks the account except an explicit `no`, `false` or `0`. Lock IDs that match no account
+  are listed, and the report counts the locks applied.
+- **Rep status:** `active` values such as resigned, on leave, terminated, inactive and leaving mark
+  a rep as not active.
+- **Outcomes:** `won`, `Closed Won`, `closed-won` and the like become won; `lost` variants become
+  lost; `churned`, `cancelled` and `not renewed` become churned. Anything else is open and counted
+  in the report.
+- **Scales:** a fit or engagement score where every value is 1 or less is read as 0-1 and
+  multiplied by 100; the report says so. Percentages in the config follow the rule at the top.
+- **Missing inputs:** a check whose input is missing is "not assessed" and listed in the report.
+  Without history there is no outcome test; without a roster there is no ramp, quota or capacity.
+  Without a pipeline column there are no open-pipeline locks. History without an outcome, amount,
+  cycle or rep column marks the checks that need it. A rep with no start date is counted as fully
+  ramped and listed in the report.
+
+## 2. Potential per account
+
+| Case | Potential | Label in the data |
+|---|---|---|
+| A `potential` column value | used as given | supplied |
+| No potential, headcount (or revenue) known | min(headcount, 10,000) × fit score / 100 (if a fit score exists), scaled by the median ratio of supplied potential to this proxy | proxy |
+| Nothing usable | 0, counted | not assessed |
+
+Headcount stands in for seats because seats drive SaaS revenue: Tunguz [practitioner]. The
+10,000 cap stops a few giants dominating: [pack default]. Revenue is converted to headcount with
+the file's median revenue per employee. If no row has supplied potential, potential is an index,
+not money, and the report says so.
+
+**Tiers for tier-weighted counts:** top 20% of companies by potential are tier A (weight 3), the
+next 30% tier B (weight 2), the rest tier C (weight 1): [pack default].
+
+## 3. Segment explorer
+
+| Dimension | Levels | Source |
+|---|---|---|
+| `size_band` | SMB under 100 employees, Mid-market 100-999, Enterprise 1,000+ (parent headcount) | a common convention, not a standard: ZoomInfo says there is no universal rule [vendor, excerpt]; Clay segments on parent headcount [company] |
+| `size_class` | Enterprise: 1,000+ employees or revenue of $250M+; Startup: under 50 employees or funding stage pre-seed, angel, seed or Series A; else Commercial | [pack default] |
+| `region`, `country`, `state`, `zip3`, `metro`, `time_zone` | each tested as its own flat dimension, so a row never mixes levels; `metro` and `time_zone` only when the file has the column, else "not assessed (no column)" | Salesforce lists geography among five territory types [vendor]; finer geography as the company scales: Mostly Metrics [practitioner] |
+| `industry`, `sub_industry`, `naics` | NAICS starts at 6 digits and rolls up to 4, 3, then 2 until a group carries a book | Salesforce [vendor]; Alexander Group lists industry as a design input [consultancy] |
+| `use_case`, `company_type` | as in the file, or inferred from the website by the agent and labelled `inferred` | Alexander Group's inputs include seller expertise [consultancy]; the levels are a [pack default] |
+| `named_tier` | Named = the top 5% of companies by potential; Territory = the rest. Only assessed with at least 20 companies (`named_min_companies`) | Clay carves out its largest accounts separately [company]; 5% and 20 are [pack default] |
+
+**One full book** in a scope = the scope's potential ÷ the active reps in it (for a group of the
+applied segmentation, the reps whose roster segment matches). Groups below one book roll up their
+hierarchy; flat dimensions merge small groups into "Other" (a generalist book).
+
+**Can it be staffed?** Yes if at least two groups (Other included, missing excluded) each carry a
+full book and together hold 70%+ of the scope's potential [pack default].
+
+**Is the data there?** Coverage = share of companies with a value. A primary dimension needs 80%+
+coverage [pack default].
+
+**Does it separate outcomes?** (history only) Per group, on the groups before small ones merge:
+
+| Measure | Records | Minimum per group | Effect floor |
+|---|---|---|---|
+| Win rate | won and lost deals | 20 deals | 10 points between the best and worst group |
+| Deal size | median won amount | 10 won deals | best ÷ worst ≥ 1.5 |
+| Cycle | median days to close, won deals | 10 won deals | longest ÷ shortest ≥ 1.5 |
+| Retention | won companies that later churned | 20 companies | 10 points |
+
+All [pack default]. A measure "separates" only if the effect clears the floor **and** it survives
+a false-discovery correction across every test run:
+
+1. **Unit of shuffling: the company.** Group labels are shuffled across companies, so all of a
+   company's deals move together. For dimensions outside the size family the shuffle stays
+   **within size bands**, so a group that only looks different because it holds bigger companies
+   doesn't count. Permutation tests are a standard technique [convention].
+2. **Statistic:** Σ n × (group rate − overall rate)² for rates; the max ÷ min median ratio for
+   sizes and cycles.
+3. **Adaptive shuffles:** each test gets `permutations` = 200 shuffles first and stops early once
+   `stop_hits` = 10 shuffles reach the observed value (the p-value is then too large to matter).
+   Tests that could still pass are re-run with ⌈m ÷ q⌉ + 1 shuffles (m = number of tests), capped
+   at `permutation_cap` = 20,000. Each test has its own seed (from `seed` = 1 and the test's name),
+   so results don't depend on test order. All [pack default].
+4. **Benjamini-Hochberg** false-discovery correction at `fdr_q` = 0.05 over every test assessed:
+   all dimensions, all scopes and all four measures [convention for the method; q is a pack
+   default]. A test under its effect floor is counted in the family with p = 1.
+
+**Recommendation:**
+- Primary: the dimension with 80%+ coverage that can be staffed and separates the most measures
+  (ties: lowest p, then the order in the table).
+- If no dimension separates (or there is no history), the report says "size bands as a
+  convention; no dimension separates outcomes", and `primary_basis` in the JSON is `convention`.
+- Secondary: every other dimension is re-tested inside each group of the applied segmentation. The
+  candidate must separate **win rate** there, have 80%+ coverage and be staffable; the lowest
+  win-rate p wins (e.g. industry within Enterprise).
+- Each recommended dimension gets a **specialisation gain vs coverage cost** line: the gain is the
+  effect size of each measure that separates; the cost is the extra peer groups it creates and,
+  for non-geographic dimensions, how many regions each group spans.
+- A named tier is suggested when the top 5% of companies hold 25%+ of potential [pack default],
+  and only with at least 20 companies.
+
+The user confirms the segmentation before any move is acted on. `--segment-by primary[,secondary]`
+applies it:
+- The primary sets the peer groups.
+- The secondary splits them into combined peer groups (`Enterprise / Fintech`) wherever 2 or more
+  active reps share the combination; a rep whose combination has fewer than 2 reps stays in the
+  primary group [pack default]. The report lists the combined groups.
+- A dimension named explicitly with coverage under 80% is refused with a JSON error naming the
+  coverage. Without `--segment-by`, low size-band coverage falls back to the roster segments, or to
+  one peer group, and the report says so.
+- Companies with no value for the primary are kept out of balancing and listed in `moves.csv`
+  (`action = review`, type `missing segment value`) for a separate assignment step.
+
+## 4. Balance
+
+Peer group of a rep = their roster segment if it matches a group of the applied dimension, else the
+group holding most of their potential. Reps marked inactive are left out (their books go to the
+rules of engagement).
+
+| Test | Default | Source |
+|---|---|---|
+| Main metric (`balance_on`) | potential (or `tier_weighted`, `pipeline`) | balance potential so performance can be judged fairly: Zoltners and Lorimer [research]; similar TAM per territory: Mostly Metrics [practitioner] |
+| Each rep vs the peer-group mean | within ±15% | **adapted** from Zoltners and Lorimer's ±15% band, which was for *workload*, not potential [research, 2000, mostly field sales] |
+| Coefficient of variation | ≤ 0.25 fine, 0.25-0.30 watch, ≥ 0.30 rebalance | Umbrex [practitioner, weak: no data cited], **adapted from workload per capacity** to potential |
+| Group verdict | "rebalance" if any rep is outside the band, CV ≥ 0.30 or max/min above 1.5; "watch" if CV is 0.25-0.30; else "fine" | [pack default] combining the three tests |
+| Largest ÷ smallest book | ≤ 1.5 | [pack default]; no source gives a number |
+| Peer group size | under 10 reps → "indicative only" | Umbrex [practitioner] |
+| Pipeline ÷ quota | 3-5x | Mostly Metrics [practitioner] |
+| One rep, one segment | companies outside the rep's primary group are counted and listed in `moves.csv` as `review` rows with a suggested rep (the least-loaded rep of the right group) | Mostly Metrics [practitioner] |
+| Trailing bookings | trailing 12-month won amount and attainment per rep, shown in the scorecard | [pack default] |
+| Customers per book | companies in the book with ARR above 0, shown per rep, not tested | [pack default] |
+| Largest company's share | the biggest company's share of the rep's potential; above 40% (`concentration_share`) the book is flagged as concentrated, with a candidate to consider a named-account owner or a co-owner | [pack default]; no source gives a number |
+| Ramp-adjusted share | the rep's share of group potential if shares followed ramp; shown per rep, and a ramping rep at or above it receives no balance move (section 5) | [pack default] |
+| Ramp-adjusted capacity | quota × ramp factor today, shown per rep | QuotaPath, Lative [vendor] |
+| Account load | companies per rep shown next to published ranges, not tested: Clay 60 / 50 / 45 [company]; Umbrex SMB 150-300, mid-market 50-150, enterprise 15-40 [practitioner, no source cited] | |
+
+Without activity or call-time data the skill can't measure workload as Zoltners and Lorimer did.
+Every report says so.
+
+## 5. Moves
+
+1. **Roll-up first.** A subsidiary owned by a different rep moves to the parent's rep. If it has
+   an open deal (or is locked in the file), it is **held** until the deal closes.
+2. **Locks.** A company never moves if any account in it has open pipeline or is locked (a
+   `locked` column or `--locks` file), or if it is a large customer (ARR $50K+) with high
+   engagement. Clay keeps accounts with an open opportunity out of *new* books [company]; the pack
+   applies the same rule to reassignment, which is an adaptation.
+3. **Balance moves**, per peer group, on the same account-level books as the scorecard (a
+   held subsidiary stays with its current rep):
+   - Donors are reps above the group mean, tried from the most loaded down; if one donor has no
+     movable company, the next is tried before the group stops.
+   - Recipients are reps below the mean. A ramping rep already at or above their ramp-adjusted
+     share (group total × their ramp ÷ the sum of ramps) receives nothing.
+   - The donor's least-engaged, then smallest, unlocked company (parent and subsidiaries together,
+     in the donor's primary group) moves, without pushing the donor below the recipient. Every
+     move goes from above the mean to below it, so the spread never rises.
+   - Repeat until every rep is in the band, CV ≤ 0.25 and max/min ≤ 1.5.
+   - Or stop when the disruption budget runs out: 10% of the group's companies or 10% of its
+     potential [pack default]. The report gives the stop reason per group.
+   - With `balance_on: pipeline`, accounts with open pipeline are still locked, so only companies
+     without pipeline can move. The report says so.
+   - Roll-ups run first and can raise the spread; the report notes when they did.
+4. **Handover note** on every moved company with ARR of $50K+. Zoltners and Lorimer found sales
+   to reassigned large accounts fell about 20%, while accounts under $50K a year, and large ones
+   with a relationship-transition programme, showed no loss [research]. Their $50K was annual
+   sales in a 2000 field-sales study; using it as an ARR cut-off is an adaptation.
+5. **`moves.csv`** has one row per account. A company moved for balance lists every account in it
+   under the same `company_id`, so applying the file can't split a company. Holds are listed with
+   `action = hold`.
+6. **Timing.** Apply moves at the start of a year or quarter, not mid-cycle:
+   - Mostly Metrics [practitioner];
+   - Alexander Group: realign annually [consultancy];
+   - Gong: quarter start [vendor];
+   - Gradient Works: plan in Q3 [vendor].
+
+## 6. Capacity
+
+```
+rep capacity = quota × attainment × average ramp factor over the next 12 months
+ramp factor  = months since start ÷ ramp months, capped at 1 (linear)
+gap          = target − sum of rep capacity
+hires        = gap ÷ (median quota × attainment × ramp factor averaged over the months left)
+```
+
+The formula follows QuotaPath and Lative [vendor]: ramped reps plus ramping reps × ramp %,
+× quota × attainment. Ramp months default to 6.2, Bridge Group's 2026 average ramp
+[research firm]; the linear shape is a [pack default].
+
+**Attainment**, in this order:
+1. `expected_attainment` in the config.
+2. The median trailing-12-month attainment of ramped reps, from history with a rep column. Only
+   won deals with a readable amount, a date and a rep count; with none, attainment is not
+   computed (never 0%).
+3. Otherwise capacity is "not assessed". A hire count that can't be computed is shown as "not
+   assessed", never as a blank number.
+
+**Attrition buffer** (`rep_attrition_pct`, default 0; a user input, ideally their own trailing rep
+attrition, never a benchmark):
+- Expected departures = rate × reps with a quota, spread evenly over the 12 months.
+- Each departure loses the departed rep's remaining months. A backfill starts the month the rep
+  leaves and ramps on the same linear ramp, so the loss is quota × attainment × (1 − backfill ramp
+  factor) summed over the months left, using the median quota.
+- Capacity is shown net of that loss, with the gross figure beside it.
+- Backfills = departures rounded up [pack default]. Each hiring line adds them to the hires the
+  gap needs; when the target is covered, a separate candidate says to plan the backfills.
+- At 0 the report prints "no attrition assumed".
+
+**Quota assigned vs target** = sum of active reps' quotas ÷ target, shown, not tested.
+
+Bridge Group's 48% of reps at quota is shown as a reference, never used as a default.
+
+**Other checks:**
+- Quota-to-OTE outside 4-5x is flagged. The band is a [pack default] around Bridge Group's 2026
+  figure of 4.6x across B2B [research firm]; Bridge Group gives a median, not a band.
+- Hires starting after Q2 add little this year: Mostly Metrics [practitioner].
+
+## 7. Recommendation triggers
+
+| Candidate | Trigger |
+|---|---|
+| Apply balance moves in a group | any rep outside the band or CV ≥ 0.30 |
+| Roll subsidiaries up | any split company |
+| Cover a leaver's book (decision) | a rep marked inactive still owns companies |
+| Assign unowned companies | any company without an owner (rule: none unowned for more than a week, Mostly Metrics [practitioner]) |
+| Specialise within a group | a secondary dimension was found (section 3) |
+| Named tier | top 5% hold 25%+ of potential |
+| Hire | capacity gap above zero (hiring lines include backfills) |
+| Plan backfills | attrition input above 0 and the target is covered |
+| Named-account owner or co-owner | a book where one company holds more than 40% of its potential |
+| Off-segment clean-up | any company listed in `moves.csv` as an off-segment `review` row with a suggested rep |
+| Infer company type / use case | coverage under 80% |
+| Pipeline generation | active reps under 3x pipeline ÷ quota |
+
+At most 3 are "this week"; the rest move to "this quarter" [pack rule from the spec].
+
+## Config keys (all optional)
+
+`size_bands`, `size_labels`, `enterprise_revenue`, `startup_employees`, `startup_funding`,
+`named_share`, `named_flag_share`, `balance_on`, `band_pct`, `cv_ok`, `cv_rebalance`, `max_min`,
+`min_peer_reps`, `pipeline_coverage`, `disruption_accounts_pct`, `disruption_potential_pct`,
+`large_arr`, `tier_shares`, `tier_weights`, `proxy_employee_cap`, `min_coverage`, `staff_share`,
+`min_group_deals`, `min_group_won`, `winrate_gap`, `retention_gap`, `size_ratio`, `cycle_ratio`,
+`fdr_q`, `permutations`, `permutation_cap`, `stop_hits`, `seed`, `named_min_companies`,
+`ramp_months`, `expected_attainment`, `target`, `rep_attrition_pct`, `concentration_share`,
+`quota_ote_range`.
+
+Engagement given as a 0-100 score counts as high from 67 and medium from 34 [pack default].

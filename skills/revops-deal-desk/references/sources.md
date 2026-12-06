@@ -1,0 +1,33 @@
+# Sources behind the defaults
+
+Read on 2026-12-05. Vendor material supports the practice described, not the size of any number.
+
+| Topic | What it supports | Source |
+|---|---|---|
+| Deal desk scope and trigger | definition, intake → review → routing → handoff; trigger = order-form errors and approval delays [vendor] | Salesforce: https://www.salesforce.com/blog/sales/deal-desk/ |
+| Deal desk role and metrics | quote-to-cash role, deal margin, contract error rate [vendor] | Zuora: https://www.zuora.com/guides/what-is-a-deal-desk |
+| Starting a deal desk | audit last year's deals; process, committee, systems [vendor] | RevOps.io: https://www.revops.io/blog/deal-desk-framework |
+| Service levels | response vs decision SLA, completeness gate, median/p90, parallel approvals, give-get [practitioner] | Umbrex: https://umbrex.com/resources/deal-desk-playbook/approvals-slas-and-decision-quality-faster-without-getting-sloppy/ |
+| Public example | deal desk response targets and KPIs (partly from search excerpts) [company] | GitLab: https://handbook.gitlab.com/handbook/sales/field-operations/sales-operations/deal-desk/ and https://handbook.gitlab.com/handbook/sales/field-operations/sales-operations/deal-desk-order-mgmt-kpis/ |
+| Approval tiers | tiered approvals by discount % [company docs] | HubSpot: https://knowledge.hubspot.com/quotes/quote-approval-use-cases-and-commonly-used-properties |
+| Approval rule logic | condition-based approval rules [company docs] | Salesforce Trailhead: https://trailhead.salesforce.com/content/learn/modules/advanced-approvals-for-admins/manage-approval-logic-with-approval-rules-conditions-and-variables |
+| Example bands | under 10 / 10-20 / over 20 [vendor] | Resonate: https://www.resonatehq.com/blog/hubspot-approval-workflows |
+| Discount vs win rate | break-even arithmetic; round, high discounts signal weak process; trade, don't cut [practitioner] | Winning by Design: https://winningbydesign.com/resources/research/the-relationship-between-discount-and-win-rate/ |
+| Dispersion and reason codes | variance explained by price drivers; reason code per discount [practitioner] | Ibbaka: https://oleander-parsnip-c6hh.squarespace.com/ibbaka-market-blog/saas-discounting-practices-and-pricing |
+| Win rate by band | analysis set incl. quarter-end spike [practitioner] | Umbrex: https://umbrex.com/resources/company-analysis/sales/discount-impact-on-win-rate/ |
+| Quarter-end effect | lower win rates at quarter end (2017, general B2B) [vendor] | InsideSales Labs via Sales Growth: https://salesgrowth.com/cost-of-quarter-end-discounting/ |
+| Multi-year discount | 10-20% extra is typical; more gives up downstream revenue [practitioner] | SaaStr: https://www.saastr.com/how-big-a-discount-should-i-give-for-multi-year-deals/ |
+| 30% line | discounts above 30% erode lifetime value (2014, ~30 companies, read as a summary) [practitioner] | McKinsey: https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/how-much-value-did-you-give-away-to-close-your-last-saas-deal |
+| Leakage points | unbilled escalators, out-of-policy discounts, amendments, start dates [vendor] | Conga: https://conga.com/node/11891 · Sentra: https://www.sentra.app/articles/revenue-leakage-unbilled-revenue · Zuora: https://www.zuora.com/guides/how-to-detect-and-prevent-revenue-leakage/ · DealHub: https://dealhub.io/blog/quote-to-revenue/why-quotes-order-forms-and-invoices-dont-match/ |
+| Reconciliation practice | same-date exports, billing start required [vendor] | Orb: https://www.withorb.com/blog/saas-revenue-reconciliation |
+| No-negotiation model | public pricing, no one-off discounts [company] | Atlassian: https://www.atlassian.com/blog/innovation/8-principles-to-guide-your-saas-pricing-strategy |
+| Contract shapes | committed capacity billed annually in advance, usage in arrears [company filings] | Snowflake 10-K: https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/R11.htm · Datadog 10-K: https://www.sec.gov/Archives/edgar/data/1561550/000156155024000009/ddog-20231231.htm |
+
+Not used as benchmarks: vendor leakage percentages, unsourced SaaS quarter-end discount figures,
+and staffing ratios attributed to analysts without a primary source.
+
+Check ideas prompted by B2B-revops-skills (MIT, Rutger Katz / Neon Triforce), revopsskills (MIT, Stan Rymkiewicz / DefaultHQ) and coreyhaines31/marketingskills; no thresholds adopted.
+
+These
+checks are the pack's own, with [pack default] numbers: discounts bunched under an approval line,
+the effective discount with free months, exceptions granted again and again, and discount expiry.

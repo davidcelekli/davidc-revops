@@ -1,0 +1,37 @@
+object,field,label,type,required,created_date,picklist_values,owner,source_system,used_in_reports
+Opportunity,opportunity_id,Opportunity ID,id,true,2022-03-01,,RevOps,CRM,3
+Opportunity,opportunity_name,Opportunity Name,text,true,2022-03-01,,RevOps,CRM,3
+Opportunity,account_id,Account,lookup,true,2022-03-01,,RevOps,CRM,3
+Opportunity,owner,Owner,lookup,true,2022-03-01,,Sales Ops,CRM,3
+Opportunity,stage,Stage,stage,true,2022-03-01,,Sales Ops,CRM,3
+Opportunity,amount,Amount,currency,false,2022-03-01,,Finance,CRM,3
+Opportunity,close_date,Close Date,date,true,2022-03-01,,Sales Ops,CRM,3
+Opportunity,created_date,Created Date,date,true,2022-03-01,,RevOps,CRM system,3
+Opportunity,last_activity_date,Last Activity,date,false,2022-03-01,,RevOps,Email and calendar sync,3
+Opportunity,next_step,Next Step,text,false,2022-03-01,,Sales Ops,CRM,3
+Opportunity,next_step_date,Next Step Date,date,false,2022-03-01,,Sales Ops,CRM,3
+Opportunity,push_count,Close Date Push Count,number,false,2022-03-01,,RevOps,Scheduled flow,3
+Opportunity,lead_source,Lead Source,picklist,false,2022-03-01,Inbound;Outbound;Partner;Event;Webinar;Other,Marketing Ops,CRM,3
+Opportunity,type,Type,picklist,false,2022-03-01,New business;Expansion;Renewal,RevOps,CRM,3
+Opportunity,forecast_category,Forecast Category,picklist,false,2022-03-01,Pipeline;Best case;Commit;Omitted,Sales Ops,CRM,3
+Opportunity,economic_buyer,Economic Buyer,text,false,2022-03-01,,,CRM,3
+Opportunity,partner_region,Partner Region,text,false,2023-02-01,,,CRM,0
+Opportunity,competitor_notes,Competitor Notes,long text,false,2022-06-01,,RevOps,,0
+Opportunity,renewal_owner,Renewal Owner,lookup,false,2026-10-01,,CS Ops,CRM,0
+Account,account_id,Account ID,id,true,2022-03-01,,RevOps,CRM,3
+Account,account_name,Account Name,text,true,2022-03-01,,RevOps,CRM,3
+Account,website,Website,url,false,2022-03-01,,RevOps,Enrichment provider,3
+Account,parent_id,Parent Account,lookup,false,2022-03-01,,RevOps,CRM,3
+Account,owner,Account Owner,lookup,true,2022-03-01,,Sales Ops,CRM,3
+Account,country,Billing Country,text,false,2022-03-01,,RevOps,Enrichment provider,3
+Account,industry,Industry,picklist,false,2022-03-01,Fintech;Healthtech;SaaS;Logistics;Manufacturing;E-commerce,RevOps,Enrichment provider,3
+Account,employees,Employees,number,false,2022-03-01,,RevOps,Enrichment provider,3
+Account,legacy_segment,Legacy Segment,picklist,false,2021-01-15,SMB;MM;ENT,,,0
+Contact,contact_id,Contact ID,id,true,2022-03-01,,RevOps,CRM,3
+Contact,email,Email,email,true,2022-03-01,,Marketing Ops,CRM,3
+Contact,first_name,First Name,text,false,2022-03-01,,RevOps,CRM,3
+Contact,last_name,Last Name,text,true,2022-03-01,,RevOps,CRM,3
+Contact,phone,Phone,phone,false,2022-03-01,,RevOps,CRM,3
+Contact,account_id,Account,lookup,false,2022-03-01,,RevOps,CRM,3
+Contact,owner,Contact Owner,lookup,false,2022-03-01,,RevOps,CRM,3
+Contact,title,Title,text,false,2022-03-01,,RevOps,Enrichment provider,3

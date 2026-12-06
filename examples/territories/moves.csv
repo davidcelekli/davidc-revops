@@ -1,0 +1,13 @@
+action,type,account_id,account_name,company_id,from_rep,to_rep,peer_group,potential,open_pipeline,arr,handover_note,from_vs_mean,to_vs_mean,reason
+move,roll-up,T0540,Toryarstack Europe,T0123,R02,R06,Mid-market,325300.0,0.0,85000.0,yes,,,"subsidiary of T0123; one owner per company, so it goes to the parent's rep"
+move,roll-up,T0541,Toryarstack Labs,T0123,R04,R06,Mid-market,264900.0,0.0,0.0,,,,"subsidiary of T0123; one owner per company, so it goes to the parent's rep"
+move,roll-up,T0542,Iskcalhq Europe,T0321,R14,R16,Enterprise,231500.0,0.0,0.0,,,,"subsidiary of T0321; one owner per company, so it goes to the parent's rep"
+move,balance,T0253,Ulmyarhq,T0253,R12,R14,Enterprise,353900.0,0.0,0.0,,0.1908,-0.1484,"R12 is +19% vs the Enterprise mean on potential, R14 is -15%; low engagement, no open pipeline, 1 account(s) move together"
+move,balance,T0249,Lumbrampath,T0249,R12,R14,Enterprise,1012400.0,0.0,0.0,,0.174,-0.1316,"R12 is +17% vs the Enterprise mean on potential, R14 is -13%; low engagement, no open pipeline, 1 account(s) move together"
+move,balance,T0047,Ashsallabs,T0047,R03,R01,Mid-market,262000.0,0.0,0.0,,0.4363,-0.2011,"R03 is +44% vs the Mid-market mean on potential, R01 is -20%; low engagement, no open pipeline, 1 account(s) move together"
+move,balance,T0050,Normarflow,T0050,R03,R01,Mid-market,302300.0,0.0,0.0,,0.3995,-0.1642,"R03 is +40% vs the Mid-market mean on potential, R01 is -16%; low engagement, no open pipeline, 1 account(s) move together"
+move,balance,T0046,Lumgarlabs,T0046,R03,R07,Mid-market,508900.0,0.0,0.0,,0.3569,-0.1362,"R03 is +36% vs the Mid-market mean on potential, R07 is -14%; low engagement, no open pipeline, 1 account(s) move together"
+move,balance,T0054,Orbmarpoint,T0054,R03,R09,Mid-market,625800.0,0.0,170700.0,yes,0.2853,-0.1353,"R03 is +29% vs the Mid-market mean on potential, R09 is -14%; low engagement, no open pipeline, 1 account(s) move together; large customer: joint handover call before the switch"
+move,balance,T0065,Salsalware,T0065,R03,R01,Mid-market,254400.0,0.0,0.0,,0.1972,-0.1216,"R03 is +20% vs the Mid-market mean on potential, R01 is -12%; medium engagement, no open pipeline, 1 account(s) move together"
+move,balance,T0043,Rosnorlabs,T0043,R03,R01,Mid-market,343500.0,0.0,0.0,,0.1614,-0.0858,"R03 is +16% vs the Mid-market mean on potential, R01 is -9%; medium engagement, no open pipeline, 1 account(s) move together"
+hold,roll-up,T0539,Ashcalbase Europe,T0323,R11,,Enterprise,257200.0,40000.0,0.0,,,,"subsidiary of T0323 (owned by R16), but it has an open deal: hand over after the deal closes"

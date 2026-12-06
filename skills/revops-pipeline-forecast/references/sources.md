@@ -1,0 +1,44 @@
+# Sources behind the defaults
+
+Read on 2026-12-05. Labels as in `method.md`. Vendor material supports the practice described, not
+the size of any number.
+
+| Topic | What it supports | Source |
+|---|---|---|
+| Coverage is not 1 / win rate | narrow vs broad win rate; week-3 pipeline conversion (the pack reads week 3 as days 14-20); 34% → about 2.9x [practitioner] | Dave Kellogg: https://www.kellblog.com/target-pipeline-coverage-is-not-the-inverse-of-win-rate/ |
+| To-go coverage | remaining pipeline / amount still to sell; scrub weeks 2, 5, 8; snapshots weeks 3, 6, 9 [practitioner] | Kellogg: https://www.kellblog.com/using-to-go-coverage-to-better-understand-pipeline-and-improve-forecasting/ |
+| Triangulation | roll-up, stage-weighted, category-weighted and conversion forecasts side by side [practitioner] | Kellogg: https://www.kellblog.com/use-triangulation-forecasts-for-better-conversations-about-the-forecast/ |
+| Coverage rule of thumb | coverage ≈ 1 / win rate; 3x ↔ 33% [vendor] | Salesforce: https://www.salesforce.com/blog/pipeline-coverage/ · Outreach: https://outreach.io/resources/blog/sales-pipeline-coverage-ratio |
+| Higher coverage view | at least 5x of the bookings target [practitioner] | Tomasz Tunguz: https://www.tomtunguz.com/sales-implementation-guide/index.md |
+| Two-proportion test | pooled z-test for a difference between two win rates, with n shown [research] | NIST/SEMATECH e-Handbook of Statistical Methods, section 7.3.3: https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm |
+| Decision-maker on commit deals | the economic buyer has the authority to buy; don't commit a deal without them [practitioner] | MEDDICC: https://meddicc.com/meddpicc-sales-methodology-and-process |
+| Velocity | (opportunities x average value x win rate) / cycle days [vendor] | Salesforce: https://www.salesforce.com/blog/sales-velocity/ |
+| Velocity by segment | split by segment, measure over at least a quarter [vendor] | HubSpot: https://blog.hubspot.com/sales/sales-velocity |
+| Net new pipeline | created minus removed as a leading indicator [practitioner] | a16z: https://a16z.com/11-key-gtm-metrics-for-b2b-startups/ |
+| Stale deals | the practice of flagging deals at a multiple of normal time in stage [vendor page]; the 1.5x and 2x multiples are [pack default], as no named practitioner or study was found | Outreach: https://www.outreach.ai/resources/blog/sales-pipeline-ageing |
+| Slippage | pushes of 3+ weeks or out of the month/quarter win less (13,439 opportunities) [vendor] | Gong: https://www.gong.io/blog/your-crm-close-date-isnt-giving-you-the-full-picture-heres-what-youre-missing |
+| Waterfall | start, new, won, increased, moved in, moved out, decreased, lost [vendor] | Salesforce Trailhead: https://trailhead.salesforce.com/content/learn/modules/sell-smarter-with-pipeline-inspection/understand-pipeline-health-with-metrics-and-charts |
+| Same-period deals | created and closed in one period need explicit handling [vendor] | Fullcast: https://support.fullcast.com/performance/docs/pipeline-change |
+| Forecast categories | Pipeline, Best Case, Commit, Closed, Omitted; cumulative roll-ups [company docs] | Salesforce Trailhead: https://trailhead.salesforce.com/content/learn/modules/sales-forecasting/configure-sales-forecasting-in-salesforce |
+| Commit at 90% | commit should close about 90%; five commit questions [vendor] | Salesloft (Clari): https://www.salesloft.com/resources/blog/defining-sales-forecast-categories-to-drive-reliable-revenue |
+| Commit at 90%+ | [practitioner] | SaaStr: https://www.saastr.com/dear-saastr-what-are-the-different-types-of-commits-each-sales-rep-should-make |
+| Forecast and review | forecast = won + committed + upside x historical close rate; no next step → closed-lost [practitioner] | Point Nine: https://writing.pointnine.com/p/sales-forecasts-and-pipeline-reviews |
+| Probabilities | calculated by sales ops across many deals, not rep guesses [research firm] | Forrester: https://www.forrester.com/blogs/stop-asking-salespeople-to-estimate-probabilities-in-their-forecast-process/ |
+| CRM defaults | stage probability defaults to 100% until changed [company docs] | Pipedrive: https://support.pipedrive.com/en/article/probability-in-pipedrive.md |
+| Recalibrate | build probabilities from 12+ months of own conversion, recalibrate quarterly [practitioner] | https://hackernoon.com/your-crm-stage-probabilities-were-made-up-calibrate-them-in-an-afternoon |
+| Accuracy and bias | 1 - abs error / actual; bias per rep; WAPE [practitioner] | Umbrex: https://umbrex.com/resources/company-analysis/sales/forecast-accuracy/ · https://hackernoon.com/measuring-sales-forecast-bias-with-tracking-signals-and-sql |
+| Accuracy goal | over half miss monthly forecast by more than 10% (Forrester Consulting survey) [vendor-cited] | Salesloft: https://www.salesloft.com/resources/blog/defining-sales-forecast-categories-to-drive-reliable-revenue |
+| Stage criteria | clear, objective entry and exit criteria [practitioner] | Winning by Design: https://winningbydesign.com/design/gtm-process-design |
+| Buyer-verified stages | forecasts driven by verifiable buyer outcomes (2018 report, abstract) [research firm] | Forrester: https://www.forrester.com/report/enabling-better-pipelineforecasting-accuracy/RES174031 |
+| Buyer-verified exits | exit on a verifiable buyer commitment, not "proposal sent" [practitioner] | https://www.supered.io/blog/sales-process-template/ · https://resources.rework.com/libraries/pipeline-management/pipeline-stages-design |
+| Stage count | 5-7 stages; beyond about 8 reps can't tell them apart (guide-level) [practitioner] | https://digitalapplied.com/blog/sales-pipeline-stage-definitions-2026-crm-framework |
+| Weekly rhythm | CEO and COO review week-over-week forecast changes [company] | Salesforce: https://www.salesforce.com/blog/salesforce-forecasting/ |
+| Weekly rhythm | Monday deep dive; managers focus on warnings and the roll-up vs call gap [company] | Gong: https://www.gong.io/blog/accurate-sales-forecasting-gong-at-gong · https://help.gong.io/docs/start-using-gong-forecast |
+| Commit cross-check | commit deals need two-way activity and a booked next meeting [vendor] | Gong: https://help.gong.io/v1/docs/recipe-cross-check-your-teams-forecast |
+| Public stage example | stages, exit criteria, MEDDPPICC [company handbook] | GitLab: https://handbook.gitlab.com/handbook/sales/commercial/comm-sales-opp-stages/ |
+
+Check ideas prompted by B2B-revops-skills (MIT, Rutger Katz / Neon Triforce), revopsskills (MIT, Stan Rymkiewicz / DefaultHQ) and coreyhaines31/marketingskills; no thresholds adopted.
+
+Not used as benchmarks: Clari's "98% by week 2" and 96-98% accuracy claims, Gong's "80% less
+likely without a decision-maker", and the Pavilion and Ebsta coverage and win-rate medians (seen
+only second-hand).

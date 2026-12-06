@@ -1,0 +1,309 @@
+# Method: formulas, defaults and their sources
+
+Source labels: [research], [practitioner], [company], [vendor] or [pack default], as defined in
+`../../revops-icp-scoring/references/method.md`. Forrester and Gartner are a [research firm], which
+sits between [research] and [practitioner]. Every threshold can be changed in the config JSON.
+
+## Config file
+
+```json
+{
+  "fiscal_year_start_month": 1,
+  "history_quarters": 4,
+  "min_stage_n": 30,
+  "win_rate_basis": "broad",
+  "stage_order": ["Discovery", "Qualified", "Proposal", "Negotiation"],
+  "aging_warn": 1.5, "aging_flag": 2.0,
+  "push_days": 21, "repeat_push_count": 3,
+  "commit_activity_days": 14, "commit_close_goal": 0.9,
+  "accuracy_goal": 0.1, "bias_flag": 0.1
+}
+```
+
+Keys left out keep their defaults. Other keys: `segment_min_n`, `median_min_n`,
+`rule_of_thumb_coverage`, `week3_days`, `commit_stage_min`, `commit_min_n`, `rep_commit_min_n`,
+`bias_min_periods`, `max_stages`, `skip_flag`, `skip_min_n`, `swing_share`, `alpha`,
+`audit_missing_share`, `scrub_trigger`, `seller_activity_words`, `lost_stage_words`,
+`decision_maker_words`, `risk_points`, `source_min_n`, `source_concentration`,
+`push_reason_missing_flag`, `call_swing_flag`, `call_swing_min_calls`. A value out of
+range (for example `history_quarters` of 0, or a fraction above 1) stops the run with a JSON
+error naming the key.
+
+## Reading the data
+
+- **Fiscal quarters:** a fiscal year is named for the calendar year it ends in. With a February
+  start, November 2026 to January 2027 is 2027-Q4. Works for any start month. The report states
+  this convention on its first line. Target periods can be quarter labels (`2026-Q4`, `Q4 2026`,
+  `FY27 Q4`), a `period_start` date, or calendar months (`2026-10`), which are summed into quarters.
+- **Statuses:** the status column is read first, then the stage name. "lost", "no decision" and
+  the exit-stage words count as lost: by default disqualified, dead, cancelled, not won, won't
+  pursue, unqualified, abandoned (`lost_stage_words` [pack default], extendable). "won" counts only
+  as a whole word, so "Not won" and "Won't pursue" are lost, not won. A status of just "Closed"
+  takes its outcome from the stage; a deal marked only "Closed" (status or stage) with no won or
+  lost outcome is counted as lost, and the report says how many. Anything else is treated as open
+  and counted in the report.
+- **Exit stages** (won, lost or any of the words above) are left out of the stage funnel, stage
+  order and days in stage, with or without a status column.
+- **As-of date:** `--as-of`, else the latest date in the data. Every input is rebuilt as it stood on
+  that day: deals created later are left out; deals closed later count as open at the stage they
+  held then (stage history, else the latest snapshot, else "unknown at as-of"); open deals whose
+  stage or close date changed later go back to the values they had then; stage history,
+  snapshots and close-date changes after it are ignored. Activity dated after it is treated as
+  unknown, so it neither clears nor triggers the quiet-commit check. The report counts each.
+- **Row order:** apart from duplicate IDs (the first row in the file is kept, and duplicates are
+  counted), no result depends on the order of rows. Same-day stage entries are put in funnel order
+  and counted; stage order ties are broken alphabetically; two calls for the same rep, quarter and
+  date keep the higher one; sums use exact float summation.
+- **No-decisions:** a status or loss reason containing "no decision".
+- **Dates:** ISO, US, day-first and text dates ("Mar 10, 2026"). Day/month order is decided once
+  per file, from every date column in it, so "05/12/2026" reads the same way in every column. A
+  file whose numeric dates show both day-first and month-first evidence is reported as mixed.
+  Unreadable values are counted, left blank and never guessed.
+- **Amounts:** currency symbols and codes, `%` and accounting parentheses are stripped. Only
+  plain numbers (`1234.5`, `1,234.50`) are read; a value whose decimal separator is ambiguous
+  (`1.234,50`, `120.001,20`) is a parse failure, reported and left blank, never guessed.
+- **Columns:** one source column per field, chosen once per file. A deal with a blank amount stays
+  blank; the script never falls back to another column (such as ARR) row by row. Headers that match
+  no field are listed in the readiness section.
+- **Encoding:** UTF-8 (with or without BOM), else Windows-1252, which the report notes.
+- **Errors:** unreadable files, bad config and missing columns end with a JSON error and exit 1,
+  never a traceback.
+- **Probabilities:** if every value in a CRM probability column is 1 or less, it is read as a
+  fraction; otherwise as a percentage. Without stage history the stage-weighted forecast uses the
+  median CRM probability per stage, and lists stages whose deals carry different values.
+- **Stage order:** from config; otherwise inferred from stage history (the stage entered before
+  the most others comes first); otherwise numeric prefixes; otherwise file order, flagged.
+- **Rows with no ID** are left out and counted. Duplicate IDs keep the first row.
+- **Data audit pointer:** any duplicate or missing ID, or more than 5% of deals with no amount,
+  adds a line suggesting a full CRM data audit first [pack default].
+- **History window:** the last 4 full quarters before the current one [pack default; a
+  practitioner guide recommends 12+ months of own conversion]. Fewer than 4 quarters with closed
+  deals, or fewer than 30 closed deals, makes the report "indicative only".
+
+## Win rate
+
+```
+narrow = won / (won + lost, excluding no-decisions)
+broad  = won / (won + lost + no-decisions)
+```
+
+Both by count and by value. The broad rate is used by default when no-decisions are identifiable,
+because no-decisions use up pipeline [pack default, following Kellogg's point that the choice
+changes the coverage target, practitioner]. Without them, broad is "not assessed" and narrow is
+used.
+
+## Stage conversion and probabilities
+
+From closed deals in the window that have stage history:
+
+```
+reached(s)          = deals that entered s or any later stage
+skipped share(s)    = deals that entered a later stage but never s / deals that entered a later stage
+conversion(s)       = reached(next stage) / reached(s)
+win probability(s)  = won among reached(s) / reached(s)
+```
+
+Counting "entered s or later" keeps a skipped stage from breaking the funnel. Probabilities come
+from history, not CRM defaults: Pipedrive defaults stages to 100% [company docs]; Forrester says
+sales ops should calculate probabilities across many deals rather than ask reps [research firm].
+A stage needs 30 closed deals before its rate is trusted [pack default].
+
+Days in stage: completed visits (next stage entry, or the close date for a closed deal's last
+stage). A stage median needs 10+ completed visits; a stage-and-segment median is used where the
+segment has 10+ visits [pack default]. Open deals in a stage without a median aren't aged.
+
+## Coverage
+
+```
+total coverage   = open pipeline closing in the quarter / target
+to-go coverage   = open pipeline closing in the quarter / (target - won so far)
+target coverage  = 1 / own conversion
+gap              = target coverage x (target - won so far) - open pipeline
+```
+
+- To-go coverage, and the advice to track its trend: Kellogg [practitioner].
+- Own conversion is the week-3 pipeline conversion when snapshots exist: bookings in the quarter
+  / pipeline in the first snapshot taken on days 14-20 of the quarter (`week3_days`), averaged over
+  up to 4 quarters. Week 3 and the example of 34% conversion, about 2.9x, are Kellogg's
+  [practitioner]; the exact day window is a [pack default].
+- Without snapshots, the fallback is 1 / the used win rate by value: Salesforce and Outreach
+  [vendor]. The recommendation says "1 / win rate" was used and that it ignores how far deals
+  have progressed.
+- The gap is shown for the next quarter and for the current quarter only until day 20, because
+  target coverage is a start-of-quarter measure [pack default]. The next-quarter need is a target
+  for week 3 of that quarter (a "this quarter" item, not "this week"), compared with the average
+  pipeline created per quarter over the history window.
+- 3x appears as a reference only [vendor rule of thumb]. Tunguz argues for at least 5x
+  [practitioner]. Neither enters the arithmetic.
+
+## By source and by segment
+
+Needs a `source` column (and a `segment` column for the segment rows); without it, "not assessed".
+
+| Check | Default | Source |
+|---|---|---|
+| Win rate by source | the used win rate (by count and value) per source over the history window, with n; under 10 closed deals (`source_min_n`) shown as "too few" | [pack default] |
+| Open pipeline and coverage by source and by segment | per quarter: open pipeline, share, and coverage = that group's open pipeline / the quarter's target, so the rows sum to total coverage | [pack default] |
+| One source carries the pipeline | one source above 60% of all open pipeline (`source_concentration`) adds a "this quarter" recommendation | [pack default] |
+
+Sources differ in deal size, segment and cycle, so the report presents a gap in win rate as a
+question, not a ranking. No external coverage-by-source or funnel benchmark is used.
+
+## Velocity and net new pipeline
+
+```
+velocity ($/day) = open deals x average won deal x win rate / median won cycle days
+net new          = pipeline created in the quarter - pipeline lost in the quarter
+```
+
+Velocity formula: Salesforce; split it by segment over at least a quarter: HubSpot [vendor].
+Segments with under 10 closed deals are not scored [pack default]. Net new pipeline as a leading
+indicator: a16z [practitioner]. Wins are conversion, not removal, so they aren't subtracted.
+
+## Aging and slippage
+
+| Check | Default | Source |
+|---|---|---|
+| Aged (warn) | days in stage at 1.5x the stage (and segment) median | [pack default]. No published standard or named practitioner found; a vendor blog describes the same practice (`sources.md`) |
+| Aged (flag) | 2x the median | [pack default], as above. The data-audit skill uses the same label |
+| Aging without stage history | deal age since created vs the median won cycle, labelled approximate | [pack default] |
+| Pushed | close date moved 21+ days, or into a later quarter | Gong, 13,439 opportunities [vendor] |
+| Repeatedly pushed | 3+ pushes | [pack default] |
+| Historical check | win rate of pushed vs other closed deals, each with 10+ deals; two-proportion z-test, a difference only at p < 0.05 (`alpha`), else "no clear difference"; n and p shown | [research] standard test; threshold [pack default] |
+
+**Pushes without a reason:** with a reason column in the close-date history (`reason`,
+`push_reason` or `comment`), each change that moves a close date later than the one before it
+counts as a push; the report gives the share with a blank reason. Above 50%
+(`push_reason_missing_flag`) it adds a recommendation to make a reason required [pack default].
+No reason column, or no close-date history, gives "not assessed".
+
+Slippage basis, best first: snapshots or close-date history (dated pushes; a deal's
+`original_close_date`, when present, starts its timeline); `push_count` and `original_close_date`
+on the deal (approximate: pushes aren't dated); otherwise "not assessed".
+
+## Waterfall
+
+Needs two snapshots inside the current quarter. For deals closing in the quarter:
+
+```
+start + new + pulled in + increased - decreased - won - lost - pushed out = end
+```
+
+Deals created and closed in the period count in New and in Won or Lost, so they are neither
+double-counted nor missed. Categories follow Salesforce Pipeline Inspection [vendor]; the
+same-period rule follows Fullcast's documentation [vendor].
+
+## Forecast
+
+| Method | Formula | Source |
+|---|---|---|
+| Rep roll-up: commit | won so far + open Commit | Salesforce categories [company docs] |
+| Rep roll-up: best case | won so far + Commit + Best case (cumulative) | Salesforce [company docs] |
+| Rep call | sum of each rep's latest call for the period, if supplied | the user's own calls [company] |
+| Stage-weighted | won so far + each open deal x its stage's win probability | Kellogg's triangulation [practitioner] |
+| Category-weighted | won so far + each open deal x its category's historical close rate | Kellogg [practitioner]; Point Nine's upside = in-play x historical close rate [practitioner] |
+| Historical conversion | won so far + open pipeline x own conversion | Kellogg [practitioner] |
+
+- **Own conversion for the forecast:** with snapshots, the share of in-quarter open pipeline at
+  the same day of past quarters (within 7 days [pack default]) that then closed won that quarter.
+  Without, the week-3 rate or the used win rate by value. Both are labelled as running high or
+  as a win-rate fallback, and a method the report labels biased is left out of the point estimate
+  (it stays in the table). The week-3 rate runs high here: it counts bookings from deals created
+  after week 3.
+- **Deals without a rate:** an open deal whose stage or category has no closed history counts as
+  0 in that method, and the basis line says how many deals and dollars that affects.
+- **Each row** shows how many open deals it covers; the point line names the closed deals and
+  quarters the rates come from.
+- **Range:** low = commit roll-up, high = best-case roll-up.
+- **Point estimate:** the median of the unbiased model methods (stage, category, conversion). The
+  report shows how many there were and their spread. When the point falls below the commit
+  roll-up or above the best-case roll-up, the report says so plainly: that gap is the forecast
+  conversation, deal by deal.
+- **Stage probability wording:** the basis line names its source: the stage's historical win
+  probability from stage history, or the median CRM probability column value (not calibrated).
+- **Gap drivers:** open Commit deals ranked by amount x (1 - stage win probability).
+- Back-test on quarters not used to calibrate before trusting any method.
+
+## Commit quality
+
+Commit should close at 90% or better historically: Clari/Salesloft [vendor] and SaaStr
+[practitioner]. The rate comes from the category in the last snapshot before close, or, without
+snapshots, the category still on the closed deal (approximate). The company rate needs 20+
+closed commit deals before it flags deals or triggers a recommendation; below that it is shown as
+indicative. Per-rep rates need 10+ closed commit deals [pack default]. The commit test in the recommendations is Salesloft's five questions
+[vendor]: authority to buy, confirmed timeline, mutual action plan started, purchase process
+understood, reason to buy now.
+
+## Deal risk reasons
+
+| Reason | Points | Source |
+|---|---|---|
+| Pushed out of the quarter | 3 | Gong [vendor] |
+| Pushed 21+ days | 2 | Gong [vendor] |
+| Pushed 3+ times | 2 | [pack default] |
+| 2x stage median | 3 | [pack default] |
+| 1.5x stage median | 1 | [pack default] |
+| Close date passed | 2 | [pack default] |
+| No next step or next step date | 2 | Point Nine: no next step means closed-lost [practitioner] |
+| Next step date passed | 1 | [pack default] |
+| Commit with no activity in 14 days | 3 | [pack default]; Gong's cross-check wants two-way activity on commit deals [vendor] |
+| Commit where commit deals close under 90% (rep's rate with 10+ deals, else the company's with 20+) | 1 | Clari/Salesloft [vendor]; SaaStr [practitioner] |
+| Commit at a stage that wins under 50% | 2 | [pack default] |
+| Commit or best case with no decision-maker contact (needs a decision-maker column, where any value but blank/no/false/none/unknown counts, or a contact role or title column, where a role matching `decision_maker_words` counts) | 2 | MEDDPICC economic buyer [practitioner]; points [pack default] |
+| Commit with no next meeting booked (needs a next meeting date column) | 2 | [pack default] |
+
+Deals are ranked by amount x points; the points are a [pack default]. Each deal gets the review
+question for its heaviest reason. Missing columns (activity date, next step) make that reason
+"not assessed", never a flag.
+
+## Accuracy and bias
+
+```
+accuracy = 1 - |actual - forecast| / actual
+bias     = (forecast - actual) / actual
+WAPE     = sum |actual - forecast| / sum actual
+```
+
+Per rep, over completed quarters only, using each rep's latest call per quarter; undefined when
+actual is zero (those calls are left out and counted). Needs an owner column on the deals. Method sources: Umbrex and a tracking-signal write-up [practitioner]. Goal: within
+10% of actual; a Forrester Consulting survey cited by Clari/Salesloft found over half miss the
+monthly forecast by more than 10% [vendor-cited]. A rep is flagged over-optimistic or
+under-calling only with 3+ completed quarters (`bias_min_periods`), a mean bias beyond ±10%, and
+either the same sign every quarter or a 95% t-interval for the mean that excludes zero [pack
+default]. Otherwise the verdict is "no clear bias yet". Team bias is shown
+too, with the warning that it can hide individual errors [practitioner].
+
+## Call trajectory
+
+With dated forecast calls, for each rep and completed quarter: the first, middle and latest call,
+each as (call - result) / result, and the swing = (largest call - smallest call) / result. A rep
+with 3+ calls in a quarter (`call_swing_min_calls`) and a swing above 25% (`call_swing_flag`) is
+flagged "late-moving forecast" [pack default]. Accuracy and bias still use only the latest call.
+
+## Stage design notes
+
+| Check | Default | Source |
+|---|---|---|
+| Too many stages | more than 8 (5-7 advised) | guide-level advice [practitioner] |
+| Skipped stage | 50%+ of deals that passed it never entered it, with 10+ deals | [pack default] |
+| Named for seller activity | names containing sent, scheduled, demo, call, meeting, email, presented, delivered, contacted | buyer-verified exits: Forrester [research firm], Winning by Design [practitioner], practitioner guides |
+| Moves back a stage | counted | [pack default] |
+| Win probability falls as stages advance | a stage whose win probability (from history, or the median CRM probability) is below an earlier stage's; marked in `stage_conversion.csv` (`below_earlier_stage`) and the report | [pack default]; a later stage should be at least as likely to close |
+
+## Weekly review agenda
+
+What changed in the last 7 days, swing deals (open deals worth 10%+ of what is still to sell
+[pack default], else the three largest), call vs model, aged and pushed deals, next quarter's
+pipeline, and "no next step, no deal". The rhythm follows Salesforce's week-over-week forecast
+review and Gong's Monday review that focuses on deals with warnings and the gap between roll-up
+and call [company]; the next-step rule is Point Nine's [practitioner].
+
+## Recommendations
+
+At most 3 "this week" (the pack's rule). Triggers: a next-quarter gap (a week-3 target,
+"this quarter"); commit close rate under
+the goal (with 20+ commit deals); open deals with no next step; open deals with a past close date;
+an over-optimistic rep; a skipped stage; seller-activity stage names; 5+ aged (2x) or pushed deals
+(`scrub_trigger` [pack default]); stage probabilities calibrated from history; no snapshots.
+Report and recommendation text quote the configured thresholds, not these defaults. Kellogg's scrub rhythm (weeks 2, 5 and 8)
+[practitioner] is the suggested fix for aged and pushed deals.

@@ -1,0 +1,479 @@
+{
+  "as_of": "2026-11-30",
+  "policy_source": "default (no policy supplied)",
+  "policy": {
+    "tiers": [
+      {
+        "max_discount": 10,
+        "approver": "none"
+      },
+      {
+        "max_discount": 20,
+        "approver": "Manager"
+      },
+      {
+        "max_discount": 30,
+        "approver": "VP Sales"
+      },
+      {
+        "max_discount": 100,
+        "approver": "CFO"
+      }
+    ],
+    "approver_rank": {
+      "": 0,
+      "none": 0,
+      "manager": 1,
+      "sales manager": 1,
+      "director": 1,
+      "vp sales": 2,
+      "vp": 2,
+      "vice president": 2,
+      "head of sales": 2,
+      "cro": 2,
+      "chief revenue officer": 2,
+      "chief sales officer": 2,
+      "cfo": 3,
+      "chief financial officer": 3,
+      "ceo": 3,
+      "chief executive officer": 3
+    },
+    "review_terms": [
+      "opt_out",
+      "mfn",
+      "uncapped_liability",
+      "free_months",
+      "ramp",
+      "termination_for_convenience"
+    ],
+    "standard_payment_terms": [
+      "annual_upfront",
+      "net_30"
+    ],
+    "term_min": 12,
+    "term_max": 36,
+    "multi_year_discount_flag": 20,
+    "price_tolerance_pct": 0.5,
+    "net_math_tolerance_pct": 1.0,
+    "reason_required_from": 10,
+    "line_share_floor_pct": 10,
+    "fiscal_year_start_month": 1,
+    "late_quarter_days": 14,
+    "rep_outlier_ratio": 1.5,
+    "rep_min_deals": 5,
+    "round_number_flag": 0.4,
+    "r2_flag": 0.3,
+    "missing_reason_flag": 0.2,
+    "late_quarter_gap_points": 3,
+    "min_won_deals": 30,
+    "billing_gap_days": 30,
+    "late_start_timing_days": 90,
+    "recon_tolerance_pct": 2.0,
+    "timing_window_days": 45,
+    "anniversary_snap_days": 7,
+    "bunching_window_points": 2,
+    "bunching_min_under": 5,
+    "bunching_ratio": 3,
+    "repeat_exception_share": 0.2,
+    "repeat_exception_min_deals": 10
+  },
+  "won_deals": 110,
+  "lost_deals": 50,
+  "open_deals": 0,
+  "status_column": true,
+  "approver_column": true,
+  "indicative_only": false,
+  "data_notes": {
+    "parse_failures": {},
+    "date_orders": {},
+    "discount_as_fraction": false,
+    "lines_without_price": 0
+  },
+  "rule_counts": {
+    "under_approved": 36,
+    "approver_unrecognised": 0,
+    "no_reason_code": 34,
+    "price_errors": 15,
+    "non_standard_terms": 19,
+    "line_discounts": 1,
+    "multi_year": 1,
+    "payment_terms": 44,
+    "term_range": 13,
+    "effective_discount_tier": 9,
+    "effective_discount_no_term": 0,
+    "no_discount_expiry": 20
+  },
+  "multi_year_12_month_median": 16.8,
+  "discounts": {
+    "deals": 110,
+    "weighted_discount": 14.4,
+    "median_discount": 17.4,
+    "share_discounted": 0.809,
+    "bands": {
+      "10-20%": 38,
+      "20-30%": 36,
+      "0%": 21,
+      "30%+": 5,
+      "0-10%": 10
+    },
+    "by_rep": [
+      {
+        "rep": "R07",
+        "deals": 17,
+        "avg_discount": 25.5,
+        "vs_team": 1.67
+      },
+      {
+        "rep": "R01",
+        "deals": 10,
+        "avg_discount": 17.5,
+        "vs_team": 1.15
+      },
+      {
+        "rep": "R02",
+        "deals": 16,
+        "avg_discount": 14.3,
+        "vs_team": 0.93
+      },
+      {
+        "rep": "R06",
+        "deals": 13,
+        "avg_discount": 14.2,
+        "vs_team": 0.93
+      },
+      {
+        "rep": "R08",
+        "deals": 16,
+        "avg_discount": 13.5,
+        "vs_team": 0.88
+      },
+      {
+        "rep": "R05",
+        "deals": 17,
+        "avg_discount": 13.3,
+        "vs_team": 0.87
+      },
+      {
+        "rep": "R04",
+        "deals": 11,
+        "avg_discount": 10.6,
+        "vs_team": 0.7
+      },
+      {
+        "rep": "R03",
+        "deals": 10,
+        "avg_discount": 9.8,
+        "vs_team": 0.64
+      }
+    ],
+    "rep_outliers": [
+      {
+        "rep": "R07",
+        "deals": 17,
+        "avg_discount": 25.5,
+        "vs_team": 1.67
+      }
+    ],
+    "by_segment": {
+      "Mid-market": 13.7,
+      "Enterprise": 14.4,
+      "SMB": 20.7
+    },
+    "by_product": {
+      "Platform seat": {
+        "deals": 110,
+        "weighted_discount": 14.5
+      },
+      "Premium support": {
+        "deals": 23,
+        "weighted_discount": 12.3
+      },
+      "Reconciliation add-on": {
+        "deals": 38,
+        "weighted_discount": 13.5
+      }
+    },
+    "quarter_end": {
+      "late_deals": 18,
+      "late_avg": 22.4,
+      "other_avg": 13.9,
+      "undated": 0
+    },
+    "by_week_of_quarter": {
+      "1": {
+        "deals": 6,
+        "avg_discount": 23.1
+      },
+      "2": {
+        "deals": 8,
+        "avg_discount": 12.8
+      },
+      "3": {
+        "deals": 9,
+        "avg_discount": 9.5
+      },
+      "4": {
+        "deals": 6,
+        "avg_discount": 9.3
+      },
+      "5": {
+        "deals": 10,
+        "avg_discount": 14.5
+      },
+      "6": {
+        "deals": 8,
+        "avg_discount": 9.5
+      },
+      "7": {
+        "deals": 11,
+        "avg_discount": 16.4
+      },
+      "8": {
+        "deals": 6,
+        "avg_discount": 17.2
+      },
+      "9": {
+        "deals": 3,
+        "avg_discount": 7.6
+      },
+      "10": {
+        "deals": 13,
+        "avg_discount": 16.1
+      },
+      "11": {
+        "deals": 11,
+        "avg_discount": 13.6
+      },
+      "12": {
+        "deals": 8,
+        "avg_discount": 19.7
+      },
+      "13": {
+        "deals": 11,
+        "avg_discount": 22.9
+      }
+    },
+    "round_number_share": 0.326,
+    "explained_by_size_and_term": 0.046,
+    "explained_status": "ok",
+    "win_rate_by_band": {
+      "0%": {
+        "deals": 26,
+        "win_rate": 0.808
+      },
+      "0-10%": {
+        "deals": 23,
+        "win_rate": 0.435
+      },
+      "10-20%": {
+        "deals": 61,
+        "win_rate": 0.623
+      },
+      "20-30%": {
+        "deals": 44,
+        "win_rate": 0.818
+      },
+      "30%+": {
+        "deals": 6,
+        "win_rate": 0.833
+      }
+    },
+    "break_even": {
+      "win_rate": 0.688,
+      "avg_discount": 14.4,
+      "win_rate_multiplier_needed": 1.169
+    },
+    "practice_by_approver": {
+      "Manager": {
+        "deals": 39,
+        "min": 10.0,
+        "max": 29.1,
+        "median": 17.7
+      },
+      "VP Sales": {
+        "deals": 29,
+        "min": 20.0,
+        "max": 33.6,
+        "median": 25.0
+      },
+      "none": {
+        "deals": 19,
+        "min": 5.0,
+        "max": 18.6,
+        "median": 9.5
+      },
+      "CFO": {
+        "deals": 2,
+        "min": 36.6,
+        "max": 45.0,
+        "median": 40.8
+      }
+    },
+    "bunching": [
+      {
+        "boundary": 10,
+        "under": 4,
+        "over": 10,
+        "under_share": 0.036,
+        "over_share": 0.091,
+        "flagged": false
+      },
+      {
+        "boundary": 20,
+        "under": 10,
+        "over": 15,
+        "under_share": 0.091,
+        "over_share": 0.136,
+        "flagged": false
+      },
+      {
+        "boundary": 30,
+        "under": 6,
+        "over": 1,
+        "under_share": 0.055,
+        "over_share": 0.009,
+        "flagged": true
+      }
+    ]
+  },
+  "repeat_exceptions": [
+    {
+      "term": "price_lock",
+      "scope": "Enterprise",
+      "deals": 14,
+      "of": 44,
+      "share": 0.318
+    },
+    {
+      "term": "payment terms: monthly",
+      "scope": "Enterprise",
+      "deals": 10,
+      "of": 44,
+      "share": 0.227
+    },
+    {
+      "term": "payment terms: net_60",
+      "scope": "Mid-market",
+      "deals": 10,
+      "of": 46,
+      "share": 0.217
+    }
+  ],
+  "segment_column": true,
+  "reconciliation": {
+    "exceptions": 18,
+    "possible_leakage": 468270.45,
+    "possible_timing": 109463.48,
+    "possible_overbilling": 0,
+    "invoices_not_matched_to_a_won_deal": 0,
+    "deals_without_start": 0,
+    "invoices_without_date": 0
+  },
+  "reconciliation_not_assessed": null,
+  "recommendations": [
+    {
+      "when": "this week",
+      "what": "Enforce discount approval in the quoting tool so a quote can't be sent without the required approver",
+      "why": "36 of 110 won deals (33%) were approved below the level their discount needed",
+      "measure": "share of deals approved at the right level",
+      "owner": "RevOps",
+      "effort": "M"
+    },
+    {
+      "when": "this week",
+      "what": "Finance to review the reconciliation exceptions, largest first",
+      "why": "$468,270 of possible leakage across 9 exceptions",
+      "measure": "dollars confirmed and invoiced; exceptions closed",
+      "owner": "finance",
+      "effort": "M",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Require a discount reason code from 10% (multi-year, volume, competitive, reference, strategic)",
+      "why": "34 discounted deals (31% of won deals, flag above 20% [pack default]) have no reason, so discounts can't be tied to anything received in return",
+      "measure": "share of discounted deals with a reason code",
+      "owner": "RevOps",
+      "effort": "S"
+    },
+    {
+      "when": "this quarter",
+      "what": "Review R07's discounting with their manager; consider one approval level higher for a quarter",
+      "why": "average discount 25.5% across 17 deals, 1.67x the team average (flag at 1.5x with 5+ deals [pack default])",
+      "measure": "R07's average discount and win rate next quarter",
+      "owner": "sales leader",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Add an end-of-quarter guardrail: no new discount bands in the last two weeks without the next approver up",
+      "why": "deals closed in the last 14 days of a quarter averaged 22.4% off vs 13.9% otherwise (flag at 3+ points [pack default])",
+      "measure": "gap between late-quarter and other discounts",
+      "owner": "sales leader",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Publish discount bands tied to deal size and term, with a give-get list (longer term, prepayment, case study, volume commitment)",
+      "why": "deal size and term explain only 5% of discount variation (flag under 30% [pack default])",
+      "measure": "share of discount variation explained by size and term",
+      "owner": "RevOps and finance",
+      "effort": "M",
+      "decision": true
+    },
+    {
+      "when": "this week",
+      "what": "Lock list prices to the price book in the quoting tool",
+      "why": "15 deals have a list or net price that doesn't match the price book or the discount",
+      "measure": "price mismatches per month",
+      "owner": "RevOps",
+      "effort": "S"
+    },
+    {
+      "when": "this quarter",
+      "what": "Review the 6 deals discounted just under the 30% approval line and consider approval by deal-level margin, not the discount line alone",
+      "why": "discounts cluster just under the 30% approval line: 6 won deals at 28-30% vs 1 at 30-32% (window 2 points [pack default]; flag at 5+ under and 3x as many under as over [pack default])",
+      "measure": "won deals just under vs just over the 30% line",
+      "owner": "RevOps and finance",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "price_lock: make it a standard option with set rules, or stop granting it",
+      "why": "granted on 14 of 44 (32%) won deals in the Enterprise segment (flag at 20% of won deals, overall or in a segment with 10+ won deals [pack default])",
+      "measure": "share of won deals carrying price_lock as an exception",
+      "owner": "RevOps and finance",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "payment terms: monthly: make it a standard option with set rules, or stop granting it",
+      "why": "granted on 10 of 44 (23%) won deals in the Enterprise segment (flag at 20% of won deals, overall or in a segment with 10+ won deals [pack default])",
+      "measure": "share of won deals carrying payment terms: monthly as an exception",
+      "owner": "RevOps and finance",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "payment terms: net_60: make it a standard option with set rules, or stop granting it",
+      "why": "granted on 10 of 46 (22%) won deals in the Mid-market segment (flag at 20% of won deals, overall or in a segment with 10+ won deals [pack default])",
+      "measure": "share of won deals carrying payment terms: net_60 as an exception",
+      "owner": "RevOps and finance",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Make billing start a required field at close and complete the deal record within 24 hours of signature",
+      "why": "some contracts started billing more than 30 days [pack default] after their start date",
+      "measure": "days from contract start to first invoice",
+      "owner": "RevOps and finance",
+      "effort": "S"
+    }
+  ]
+}

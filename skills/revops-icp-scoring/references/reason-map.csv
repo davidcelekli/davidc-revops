@@ -1,0 +1,37 @@
+pattern,group,note
+no real need,not_fit,no problem the product solves
+no need,not_fit,
+not a fit,not_fit,
+too small to use it,not_fit,company too small to get value
+too small,not_fit,
+wrong buyer,not_fit,nobody with the problem and the budget
+no use case,not_fit,
+low adoption,not_fit,churn: never used it enough to get value
+no value,not_fit,churn: didn't get value
+out of scope,not_fit,needs something the product will never do
+missing feature,partial_fit,could be fixed by the roadmap
+feature gap,partial_fit,
+integration,partial_fit,missing or weak integration
+integrate,partial_fit,
+security review,partial_fit,security or compliance blocker
+compliance,partial_fit,
+price,partial_fit,bare "price" is ambiguous: kept as partial fit; the patterns below catch losses after a real evaluation
+pricing,partial_fit,same as a bare "price"
+too expensive,partial_fit,same as a bare "price"
+chose a cheaper,situational,evaluated and picked a cheaper option: they need the product
+lost on price after evaluating,situational,
+too expensive after trial,situational,
+budget too small,partial_fit,
+lost to competitor,situational,chose another product in the category: a good-fit signal
+competitor,situational,
+went with,situational,chose another vendor (any reason naming a competitor is situational)
+timing,situational,
+budget freeze,situational,
+no decision,situational,
+status quo,situational,kept what they had: same as no decision
+incumbent,situational,lost to the current vendor
+champion left,situational,
+acquired,situational,churn: bought by another company
+went out of business,situational,
+shut down,situational,
+reorg,situational,

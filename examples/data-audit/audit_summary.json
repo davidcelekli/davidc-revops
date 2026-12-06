@@ -1,0 +1,1044 @@
+{
+  "as_of": "2026-11-30",
+  "as_of_source": "--as-of",
+  "config": {
+    "free_mail_domains": [
+      "gmail.com",
+      "googlemail.com",
+      "yahoo.com",
+      "hotmail.com",
+      "outlook.com",
+      "live.com",
+      "msn.com",
+      "aol.com",
+      "icloud.com",
+      "me.com",
+      "proton.me",
+      "protonmail.com",
+      "gmx.com",
+      "gmx.de",
+      "web.de",
+      "mail.com",
+      "yandex.com",
+      "zoho.com"
+    ],
+    "legal_suffixes": [
+      "inc",
+      "incorporated",
+      "ltd",
+      "limited",
+      "llc",
+      "llp",
+      "lp",
+      "plc",
+      "gmbh",
+      "ag",
+      "sa",
+      "sas",
+      "sarl",
+      "bv",
+      "nv",
+      "pty",
+      "corp",
+      "corporation",
+      "co",
+      "company"
+    ],
+    "platform_domains": [
+      "linkedin.com",
+      "facebook.com",
+      "fb.com",
+      "instagram.com",
+      "twitter.com",
+      "x.com",
+      "youtube.com",
+      "tiktok.com",
+      "pinterest.com",
+      "myshopify.com",
+      "shopify.com",
+      "github.io",
+      "github.com",
+      "gitlab.io",
+      "sites.google.com",
+      "business.site",
+      "wordpress.com",
+      "blogspot.com",
+      "blogger.com",
+      "wixsite.com",
+      "wix.com",
+      "squarespace.com",
+      "notion.site",
+      "notion.so",
+      "webflow.io",
+      "carrd.co",
+      "netlify.app",
+      "vercel.app",
+      "herokuapp.com",
+      "weebly.com",
+      "medium.com",
+      "substack.com",
+      "linktr.ee",
+      "godaddysites.com",
+      "yolasite.com",
+      "jimdosite.com",
+      "strikingly.com",
+      "bigcartel.com",
+      "etsy.com",
+      "amazon.com",
+      "ebay.com",
+      "yelp.com",
+      "crunchbase.com",
+      "glassdoor.com",
+      "angel.co",
+      "wellfound.com",
+      "bit.ly"
+    ],
+    "name_similarity": 0.92,
+    "name_similarity_no_domain": 0.97,
+    "stale_days": 30,
+    "stage_median_multiple": 2.0,
+    "min_deals_for_stage_median": 5,
+    "push_flag": 3,
+    "default_required": {
+      "close_date": 1,
+      "amount": 2,
+      "next_step": 2
+    },
+    "won_required": [
+      "account_id",
+      "owner",
+      "amount",
+      "close_date"
+    ],
+    "account_required": [
+      "name",
+      "domain",
+      "owner"
+    ],
+    "contact_required": [
+      "email",
+      "account_id"
+    ],
+    "late_stage_probability": 50,
+    "min_contact_roles": 2,
+    "max_open_stages": 8,
+    "min_stage_share": 0.02,
+    "stage_window_days": 365,
+    "min_deals_for_stage_share": 50,
+    "placeholder_share": 0.2,
+    "placeholder_values": [
+      "other",
+      "unknown",
+      "n/a",
+      "na",
+      "none",
+      "-",
+      "tbd",
+      "not specified"
+    ],
+    "underused_fill": 0.05,
+    "new_field_days": 183,
+    "auto_close_days": 90,
+    "accuracy_number_tolerance": 0.1,
+    "duplicate_deal_amount_pct": 0.01,
+    "duplicate_deal_days": 30,
+    "indicative_checks_share": 0.5,
+    "indicative_min_records": 30,
+    "decimal_separator": "",
+    "loss_reason_placeholders": [
+      "other",
+      "others",
+      "n/a",
+      "na",
+      "-",
+      "--",
+      "unknown",
+      "none",
+      "tbd",
+      ".",
+      "not specified",
+      "no reason",
+      "misc"
+    ],
+    "loss_reason_share": 0.2,
+    "merge_size_ratio": 3.0,
+    "role_mailboxes": [
+      "info",
+      "sales",
+      "support",
+      "admin",
+      "administrator",
+      "office",
+      "contact",
+      "hello",
+      "hi",
+      "enquiries",
+      "inquiries",
+      "enquiry",
+      "billing",
+      "accounts",
+      "accounting",
+      "finance",
+      "hr",
+      "jobs",
+      "careers",
+      "recruiting",
+      "marketing",
+      "team",
+      "help",
+      "helpdesk",
+      "noreply",
+      "no-reply",
+      "donotreply",
+      "webmaster",
+      "postmaster",
+      "hostmaster",
+      "abuse",
+      "security",
+      "press",
+      "media",
+      "service",
+      "orders",
+      "reception",
+      "legal",
+      "privacy",
+      "procurement",
+      "purchasing",
+      "ops",
+      "operations",
+      "general",
+      "mail",
+      "all",
+      "everyone"
+    ],
+    "junk_words": [
+      "test",
+      "testing",
+      "tester",
+      "asdf",
+      "qwerty",
+      "dummy",
+      "fake",
+      "sample",
+      "placeholder",
+      "xxx",
+      "xxxx",
+      "aaa",
+      "zzz",
+      "foo",
+      "bar",
+      "noname",
+      "nobody"
+    ],
+    "junk_domains": [
+      "example.com",
+      "example.org",
+      "example.net",
+      "test.com",
+      "domain.com",
+      "email.com",
+      "mailinator.com",
+      "invalid"
+    ],
+    "inactive_contact_days": 365,
+    "never_lose_fields": [
+      "opt_out",
+      "optout",
+      "optedout",
+      "opted_out",
+      "do_not_call",
+      "donotcall",
+      "do_not_email",
+      "donotemail",
+      "consent",
+      "unsubscribed",
+      "unsubscribe",
+      "gdpr"
+    ],
+    "stage_order": []
+  },
+  "readiness": [
+    {
+      "input": "Opportunities",
+      "rows": 400,
+      "columns_found": [
+        "account_id",
+        "amount",
+        "close_date",
+        "created_date",
+        "id",
+        "is_closed",
+        "is_won",
+        "last_activity",
+        "loss_reason",
+        "name",
+        "next_step",
+        "next_step_date",
+        "owner",
+        "push_count",
+        "stage",
+        "stage_entered"
+      ],
+      "columns_missing": [
+        "last_modified",
+        "probability",
+        "status"
+      ],
+      "columns_not_recognised": [
+        "competitor_notes",
+        "economic_buyer",
+        "forecast_category",
+        "lead_source",
+        "partner_region",
+        "renewal_owner",
+        "type"
+      ],
+      "duplicate_ids": 0,
+      "date_range": "2024-06-13 to 2027-03-30"
+    },
+    {
+      "input": "Accounts",
+      "rows": 128,
+      "columns_found": [
+        "country",
+        "created_date",
+        "domain",
+        "employees",
+        "id",
+        "lifecycle",
+        "name",
+        "owner",
+        "parent_id"
+      ],
+      "columns_missing": [
+        "revenue",
+        "size_band"
+      ],
+      "columns_not_recognised": [
+        "industry",
+        "legacy_segment"
+      ],
+      "duplicate_ids": 0,
+      "date_range": "2022-10-24 to 2026-10-22"
+    },
+    {
+      "input": "Contacts",
+      "rows": 389,
+      "columns_found": [
+        "account_id",
+        "created_date",
+        "email",
+        "email_status",
+        "first_name",
+        "id",
+        "last_activity",
+        "last_name",
+        "owner"
+      ],
+      "columns_missing": [
+        "name"
+      ],
+      "columns_not_recognised": [
+        "email_opt_out",
+        "phone",
+        "title"
+      ],
+      "duplicate_ids": 0,
+      "date_range": "2024-06-13 to 2026-11-11"
+    },
+    {
+      "input": "Field list",
+      "rows": 36,
+      "columns_found": [
+        "created_date",
+        "field",
+        "label",
+        "object",
+        "owner",
+        "picklist_values",
+        "required",
+        "source_system",
+        "type",
+        "used_in"
+      ],
+      "columns_missing": [
+        "definition",
+        "fill_count",
+        "fill_rate"
+      ],
+      "columns_not_recognised": [],
+      "duplicate_ids": 0,
+      "date_range": "2021-01-15 to 2026-10-01"
+    },
+    {
+      "input": "Users",
+      "rows": 10,
+      "columns_found": [
+        "active",
+        "id",
+        "name",
+        "role"
+      ],
+      "columns_missing": [],
+      "columns_not_recognised": [],
+      "duplicate_ids": 0,
+      "date_range": ""
+    },
+    {
+      "input": "Stage settings",
+      "rows": 12,
+      "columns_found": [
+        "is_closed",
+        "is_won",
+        "order",
+        "probability",
+        "required_fields",
+        "stage"
+      ],
+      "columns_missing": [],
+      "columns_not_recognised": [],
+      "duplicate_ids": 0,
+      "date_range": ""
+    },
+    {
+      "input": "Contact roles",
+      "rows": 798,
+      "columns_found": [
+        "contact_id",
+        "opportunity_id",
+        "role"
+      ],
+      "columns_missing": [],
+      "columns_not_recognised": [],
+      "duplicate_ids": 0,
+      "date_range": ""
+    },
+    {
+      "input": "Field-owner notes",
+      "rows": null
+    },
+    {
+      "input": "Trusted source",
+      "rows": null
+    }
+  ],
+  "stage_order": [
+    "Discovery",
+    "Qualification",
+    "Needs Analysis",
+    "Technical Evaluation",
+    "Business Case",
+    "Proposal Sent",
+    "Security Review",
+    "Negotiation",
+    "Legal Review",
+    "Awaiting Signature"
+  ],
+  "stage_order_source": "stage settings (order)",
+  "scores": {
+    "dimensions": {
+      "completeness": {
+        "score": 0.953,
+        "records": 917,
+        "failing": 43,
+        "checks": [
+          "lost_without_reason",
+          "no_next_step",
+          "required_field_blank",
+          "zero_amount"
+        ],
+        "indicative": false
+      },
+      "uniqueness": {
+        "score": 0.983,
+        "records": 917,
+        "failing": 16,
+        "checks": [
+          "duplicate_account",
+          "duplicate_contact",
+          "duplicate_deal",
+          "duplicate_id"
+        ],
+        "indicative": false
+      },
+      "validity": {
+        "score": 0.989,
+        "records": 917,
+        "failing": 10,
+        "checks": [
+          "bounced_email",
+          "invalid_email",
+          "junk_record",
+          "picklist_sprawl",
+          "role_mailbox",
+          "unreadable_value"
+        ],
+        "indicative": false
+      },
+      "timeliness": {
+        "score": 0.968,
+        "records": 649,
+        "failing": 21,
+        "checks": [
+          "inactive_contact",
+          "past_close_date",
+          "repeat_pushes",
+          "stale_deal"
+        ],
+        "indicative": false
+      },
+      "integrity": {
+        "score": 0.956,
+        "records": 777,
+        "failing": 34,
+        "checks": [
+          "account_hierarchy",
+          "email_domain_mismatch",
+          "orphan",
+          "single_threaded"
+        ],
+        "indicative": false
+      }
+    },
+    "checks_run": {
+      "opportunity": {
+        "ran": 13,
+        "of": 13,
+        "share": 1.0,
+        "not_run": []
+      },
+      "account": {
+        "ran": 7,
+        "of": 7,
+        "share": 1.0,
+        "not_run": []
+      },
+      "contact": {
+        "ran": 11,
+        "of": 12,
+        "share": 0.917,
+        "not_run": [
+          "picklist_sprawl"
+        ]
+      }
+    },
+    "overall": {
+      "score": 0.868,
+      "records": 917,
+      "clean": 796,
+      "checks_run_share": 0.969,
+      "indicative": false
+    },
+    "pipeline_weighted": {
+      "score": 0.828,
+      "open_pipeline": 19501000.0,
+      "clean_open_pipeline": 16144500.0
+    },
+    "accuracy": null,
+    "usage": {
+      "score": 0.889,
+      "records": 36
+    }
+  },
+  "not_assessed": {},
+  "notes": [
+    "27 of 78 closed-lost deals (35%) have no real loss reason (blank or a placeholder such as Other or N/A). Win/loss analysis and ICP scoring depend on these.",
+    "Stage use is measured from each deal's current stage. Stage history would show stages deals skip, which current stage can't."
+  ],
+  "issue_counts": {
+    "account_hierarchy": 5,
+    "bounced_email": 1,
+    "duplicate_account": 8,
+    "duplicate_contact": 6,
+    "duplicate_deal": 2,
+    "email_domain_mismatch": 1,
+    "field_ownership": 4,
+    "inactive_contact": 1,
+    "invalid_email": 1,
+    "junk_record": 1,
+    "lost_without_reason": 27,
+    "no_next_step": 6,
+    "orphan": 21,
+    "past_close_date": 8,
+    "picklist_sprawl": 8,
+    "repeat_pushes": 4,
+    "required_field_blank": 6,
+    "role_mailbox": 1,
+    "single_threaded": 7,
+    "stage_design": 4,
+    "stale_deal": 8,
+    "unused_field": 3,
+    "zero_amount": 4
+  },
+  "change_since_last_run": "first run",
+  "loss_reasons": {
+    "without_reason": 27,
+    "lost": 78,
+    "share": 0.346
+  },
+  "merge_groups": {
+    "account": 4,
+    "contact": 3,
+    "opportunity": 1
+  },
+  "fix_plan": [
+    {
+      "check": "past_close_date",
+      "fix": "Update the close date or close the deal, for every open deal with a past date",
+      "records": 8,
+      "open_amount": 481500.0,
+      "stage_weight": 0.52,
+      "effort": "S",
+      "priority": 250825.0,
+      "owner": "reps, chased by sales managers",
+      "success_measure": "open deals with a past close date: 8 \u2192 0",
+      "rank": 1
+    },
+    {
+      "check": "duplicate_account",
+      "fix": "Review the account merge proposals, largest open pipeline first, and merge in the CRM",
+      "records": 8,
+      "open_amount": 611000.0,
+      "stage_weight": 0.7,
+      "effort": "M",
+      "priority": 215350.0,
+      "owner": "RevOps",
+      "success_measure": "duplicate accounts: 8 \u2192 0",
+      "rank": 2
+    },
+    {
+      "check": "stale_deal",
+      "fix": "Managers review stale deals with each rep: re-engage, re-date or close",
+      "records": 8,
+      "open_amount": 561500.0,
+      "stage_weight": 0.38,
+      "effort": "S",
+      "priority": 211525.0,
+      "owner": "sales managers",
+      "success_measure": "stale deals: 8 \u2192 0",
+      "rank": 3
+    },
+    {
+      "check": "no_next_step",
+      "fix": "Add a next step and date to every open deal from Needs Analysis",
+      "records": 6,
+      "open_amount": 455000.0,
+      "stage_weight": 0.45,
+      "effort": "S",
+      "priority": 203725.0,
+      "owner": "reps, chased by sales managers",
+      "success_measure": "no next step where one is required: 6 \u2192 0",
+      "rank": 4
+    },
+    {
+      "check": "orphan",
+      "fix": "Reassign records owned by inactive users; link deals and contacts to accounts",
+      "records": 21,
+      "open_amount": 290500.0,
+      "stage_weight": 0.69,
+      "effort": "S",
+      "priority": 200475.0,
+      "owner": "sales managers and RevOps",
+      "success_measure": "orphan records and inactive owners: 21 \u2192 under 5",
+      "rank": 5
+    },
+    {
+      "check": "repeat_pushes",
+      "fix": "Review deals pushed 3+ times in the forecast call; close or re-qualify them",
+      "records": 4,
+      "open_amount": 215000.0,
+      "stage_weight": 0.82,
+      "effort": "S",
+      "priority": 175950.0,
+      "owner": "sales managers",
+      "success_measure": "close date pushed repeatedly: 4 \u2192 0",
+      "rank": 6
+    },
+    {
+      "check": "single_threaded",
+      "fix": "Bring late-stage deals to 2+ contacts, ideally including the economic buyer",
+      "records": 7,
+      "open_amount": 367500.0,
+      "stage_weight": 0.84,
+      "effort": "M",
+      "priority": 154700.0,
+      "owner": "reps, chased by sales managers",
+      "success_measure": "single-threaded late-stage deals: 7 \u2192 0",
+      "rank": 7
+    },
+    {
+      "check": "picklist_sprawl",
+      "fix": "Map variant values to the allowed list and restrict the picklists",
+      "records": 7,
+      "open_amount": 650000.0,
+      "stage_weight": 0.39,
+      "effort": "M",
+      "priority": 125150.0,
+      "owner": "CRM admin",
+      "success_measure": "picklist values outside the list or misspelt: 7 \u2192 0",
+      "rank": 8
+    },
+    {
+      "check": "required_field_blank",
+      "fix": "Fill the fields your stages require; then enforce them at stage entry",
+      "records": 6,
+      "open_amount": 234500.0,
+      "stage_weight": 0.5,
+      "effort": "S",
+      "priority": 117250.0,
+      "owner": "reps, chased by sales managers",
+      "success_measure": "required fields left blank: 6 \u2192 0",
+      "rank": 9
+    },
+    {
+      "check": "duplicate_deal",
+      "fix": "Check each likely duplicate deal with its owner; close the copy and move its contacts and activity",
+      "records": 2,
+      "open_amount": 101000.0,
+      "stage_weight": 0.72,
+      "effort": "S",
+      "priority": 73225.0,
+      "owner": "sales managers",
+      "success_measure": "likely duplicate deals: 2 \u2192 0",
+      "rank": 10
+    },
+    {
+      "check": "account_hierarchy",
+      "fix": "Fix parent links and align child owners with the parent's owner",
+      "records": 5,
+      "open_amount": 207500.0,
+      "stage_weight": 0.6,
+      "effort": "M",
+      "priority": 62250.0,
+      "owner": "RevOps",
+      "success_measure": "account hierarchy gaps: 5 \u2192 0",
+      "rank": 11
+    },
+    {
+      "check": "zero_amount",
+      "fix": "Put an amount on every open deal from Qualification, or move it back a stage",
+      "records": 4,
+      "open_amount": 0.0,
+      "stage_weight": 0.0,
+      "effort": "S",
+      "priority": 0.0,
+      "owner": "reps, chased by sales managers",
+      "success_measure": "zero or blank amount where one is required: 4 \u2192 0",
+      "rank": 12
+    },
+    {
+      "check": "lost_without_reason",
+      "fix": "Make the loss reason a required picklist when a deal is closed lost, and fill the gaps",
+      "records": 27,
+      "open_amount": 0.0,
+      "stage_weight": 0.0,
+      "effort": "S",
+      "priority": 0.0,
+      "owner": "reps, chased by sales managers",
+      "success_measure": "closed-lost deals with no real loss reason: 27 \u2192 under 5",
+      "rank": 13
+    },
+    {
+      "check": "duplicate_contact",
+      "fix": "Merge contacts that share an email address (see merge_proposals.csv)",
+      "records": 6,
+      "open_amount": 0.0,
+      "stage_weight": 0.0,
+      "effort": "S",
+      "priority": 0.0,
+      "owner": "RevOps",
+      "success_measure": "duplicate contacts: 6 \u2192 0",
+      "rank": 14
+    },
+    {
+      "check": "field_ownership",
+      "fix": "Name one owner and a source system for every field, important fields first",
+      "records": 4,
+      "open_amount": 0.0,
+      "stage_weight": 0.0,
+      "effort": "S",
+      "priority": 0.0,
+      "owner": "RevOps lead",
+      "success_measure": "fields with no owner or source system: 4 \u2192 0",
+      "rank": 15
+    },
+    {
+      "check": "stage_design",
+      "fix": "Merge or retire rarely used stages and rename activity-named stages for buyer outcomes",
+      "records": 3,
+      "open_amount": 0.0,
+      "stage_weight": 0.0,
+      "effort": "L",
+      "priority": 0.0,
+      "owner": "RevOps and sales leader",
+      "success_measure": "too many, unused or activity-named stages: 3 \u2192 0",
+      "rank": 16
+    },
+    {
+      "check": "bounced_email",
+      "fix": "Find current addresses for hard-bounced contacts, or archive them",
+      "records": 1,
+      "open_amount": 0.0,
+      "stage_weight": 0.0,
+      "effort": "S",
+      "priority": 0.0,
+      "owner": "marketing ops",
+      "success_measure": "hard-bounced contact emails: 1 \u2192 0",
+      "rank": 17
+    },
+    {
+      "check": "invalid_email",
+      "fix": "Correct or remove malformed contact emails, then validate the email field on entry",
+      "records": 1,
+      "open_amount": 0.0,
+      "stage_weight": 0.0,
+      "effort": "S",
+      "priority": 0.0,
+      "owner": "RevOps",
+      "success_measure": "malformed contact emails: 1 \u2192 0",
+      "rank": 18
+    },
+    {
+      "check": "junk_record",
+      "fix": "Delete test and junk contacts after checking they have no deals or activity",
+      "records": 1,
+      "open_amount": 0.0,
+      "stage_weight": 0.0,
+      "effort": "S",
+      "priority": 0.0,
+      "owner": "RevOps",
+      "success_measure": "test or junk contact records: 1 \u2192 0",
+      "rank": 19
+    },
+    {
+      "check": "unused_field",
+      "fix": "Retire unused fields: hide from layouts, mark deprecated, stop writes, wait, then delete",
+      "records": 3,
+      "open_amount": 0.0,
+      "stage_weight": 0.0,
+      "effort": "M",
+      "priority": 0.0,
+      "owner": "CRM admin",
+      "success_measure": "unused and underused fields: 3 \u2192 0",
+      "rank": 20
+    },
+    {
+      "check": "email_domain_mismatch",
+      "fix": "Check contacts whose email domain differs from their account's: moved jobs or wrong account",
+      "records": 1,
+      "open_amount": 0.0,
+      "stage_weight": 0.0,
+      "effort": "S",
+      "priority": 0.0,
+      "owner": "RevOps",
+      "success_measure": "contact email domain differs from the account's: 1 \u2192 0",
+      "rank": 21
+    },
+    {
+      "check": "inactive_contact",
+      "fix": "Review the archive list of contacts with no activity in a year, then archive (see archive_proposals.csv)",
+      "records": 1,
+      "open_amount": 0.0,
+      "stage_weight": 0.0,
+      "effort": "S",
+      "priority": 0.0,
+      "owner": "RevOps",
+      "success_measure": "contacts with no activity in a year or more: 1 \u2192 0",
+      "rank": 22
+    },
+    {
+      "check": "role_mailbox",
+      "fix": "Replace role mailboxes with named people, or mark them as non-person records",
+      "records": 1,
+      "open_amount": 0.0,
+      "stage_weight": 0.0,
+      "effort": "S",
+      "priority": 0.0,
+      "owner": "RevOps",
+      "success_measure": "role mailboxes stored as contacts: 1 \u2192 0",
+      "rank": 23
+    }
+  ],
+  "recommendations": [
+    {
+      "check": "past_close_date",
+      "when": "this week",
+      "what": "Reps update or close the 8 open deals with a past close date",
+      "why": "they carry $481,500 of open pipeline that the forecast still counts",
+      "measure": "open deals with a past close date, checked every Monday",
+      "owner": "sales managers",
+      "effort": "S",
+      "decision": false
+    },
+    {
+      "check": "duplicate_account",
+      "when": "this week",
+      "what": "Review and apply the 4 account merge proposals, largest pipeline first",
+      "why": "4 duplicate groups hold open pipeline, which splits activity and double-counts accounts",
+      "measure": "duplicate account groups: 4 \u2192 0",
+      "owner": "RevOps",
+      "effort": "M",
+      "decision": false
+    },
+    {
+      "check": "orphan",
+      "when": "this week",
+      "what": "Reassign the 15 records owned by inactive users",
+      "why": "nobody is working them, and open deals among them go unforecast",
+      "measure": "records owned by inactive users: 0",
+      "owner": "sales managers and RevOps",
+      "effort": "S",
+      "decision": false
+    },
+    {
+      "check": "stale_deal",
+      "when": "this quarter",
+      "what": "Schedule a weekly stale-deal sweep and auto-close deals inactive for 90 days, with a manager override",
+      "why": "8 open deals ($561,500) show no recent activity or sit far longer than usual in their stage",
+      "measure": "stale open deals and their share of pipeline",
+      "owner": "RevOps",
+      "effort": "M",
+      "decision": true
+    },
+    {
+      "check": "no_next_step",
+      "when": "this quarter",
+      "what": "Enforce a next step and next-step date from Needs Analysis",
+      "why": "6 open deals from Needs Analysis have neither",
+      "measure": "share of open deals from Needs Analysis with a dated next step",
+      "owner": "RevOps",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "check": "repeat_pushes",
+      "when": "this quarter",
+      "what": "Add a push counter that increments on each close-date push; review 3+ in the forecast call",
+      "why": "4 deals have been pushed 3 or more times",
+      "measure": "deals pushed 3+ times",
+      "owner": "RevOps",
+      "effort": "S",
+      "decision": false
+    },
+    {
+      "check": "single_threaded",
+      "when": "this quarter",
+      "what": "Require 2 contact roles before a deal enters a late stage",
+      "why": "7 late-stage deals ($367,500) rely on one contact or none",
+      "measure": "late-stage deals with 2+ contacts",
+      "owner": "sales leader",
+      "effort": "M",
+      "decision": true
+    },
+    {
+      "check": "picklist_sprawl",
+      "when": "this quarter",
+      "what": "Clean and restrict the picklists with variant or placeholder values",
+      "why": "7 records or fields use values outside the list, case variants or too many Other/Unknown values",
+      "measure": "values outside the allowed lists: 0; placeholder share under 20%",
+      "owner": "CRM admin",
+      "effort": "M",
+      "decision": false
+    },
+    {
+      "check": "duplicate_deal",
+      "when": "this quarter",
+      "what": "Check the 2 likely duplicate deals with their owners",
+      "why": "they hold $101,000 of open pipeline that may be counted twice",
+      "measure": "likely duplicate deals: 0",
+      "owner": "sales managers",
+      "effort": "S",
+      "decision": false
+    },
+    {
+      "check": "account_hierarchy",
+      "when": "this quarter",
+      "what": "Fix parent links and align child account owners",
+      "why": "5 accounts have a broken parent link, a different owner from their parent, or a matching domain with no parent",
+      "measure": "hierarchy issues: 0",
+      "owner": "RevOps",
+      "effort": "M",
+      "decision": true
+    },
+    {
+      "check": "zero_amount",
+      "when": "this quarter",
+      "what": "Enforce a non-zero amount from Qualification",
+      "why": "4 open deals from Qualification have no amount, so coverage is understated",
+      "measure": "open deals from Qualification with no amount: 0",
+      "owner": "RevOps",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "check": "stage_design",
+      "when": "this quarter",
+      "what": "Redesign stages: merge or retire rarely used ones and name each for a buyer outcome",
+      "why": "Proposal Sent: named for a seller activity; Security Review: holds 1 of 260 open deals created in the last 365 days (0.4%); Security Review: probability 55% is lower than an earlier stage's (Proposal Sent at 60%); pipeline: 10 open stages",
+      "measure": "open stages at 8 or fewer, each with written exit criteria",
+      "owner": "RevOps and sales leader",
+      "effort": "L",
+      "decision": true
+    },
+    {
+      "check": "unused_field",
+      "when": "this quarter",
+      "what": "Retire or repurpose 3 unused and underused fields",
+      "why": "fields nobody fills clutter layouts and confuse reports",
+      "measure": "fields under 5% filled (excluding new fields)",
+      "owner": "CRM admin",
+      "effort": "M",
+      "decision": true
+    },
+    {
+      "check": "field_ownership",
+      "when": "this quarter",
+      "what": "Name an owner and source system for every important field",
+      "why": "4 fields have no owner or source system",
+      "measure": "important fields with a named owner: all",
+      "owner": "RevOps lead",
+      "effort": "S",
+      "decision": false
+    },
+    {
+      "check": "lost_without_reason",
+      "when": "this quarter",
+      "what": "Require a loss reason from a fixed list when a deal is closed lost",
+      "why": "27 of 78 closed-lost deals (35%) have none or a placeholder, above the 20% line; win/loss analysis and ICP scoring depend on them",
+      "measure": "share of closed-lost deals with a real loss reason",
+      "owner": "RevOps",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "check": "invalid_email",
+      "when": "this quarter",
+      "what": "Clean contact records: fix malformed and bounced emails, replace role mailboxes, delete test records, check contacts whose email domain differs from their account's",
+      "why": "1 malformed contact emails, 1 role mailboxes stored as contacts, 1 test or junk contact records, 1 hard-bounced contact emails, 1 contact email domain differs from the account's",
+      "measure": "contact hygiene issues: 0",
+      "owner": "RevOps",
+      "effort": "S",
+      "decision": false
+    },
+    {
+      "check": "inactive_contact",
+      "when": "this quarter",
+      "what": "Archive the 1 contacts with no activity in 365+ days, after a review of archive_proposals.csv",
+      "why": "they clutter lists and campaigns and no one is working them",
+      "measure": "contacts with no activity in a year",
+      "owner": "RevOps",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "check": "duplicate_contact",
+      "when": "this quarter",
+      "what": "Turn on a duplicate rule that matches contacts on exact email",
+      "why": "6 contacts share an email with another contact",
+      "measure": "contacts sharing an email: 0",
+      "owner": "CRM admin",
+      "effort": "S",
+      "decision": false
+    }
+  ]
+}

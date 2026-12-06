@@ -1,0 +1,1083 @@
+#!/usr/bin/env python3
+"""Derive an ICP from customer outcomes and rank prospects by fit, with reasons.
+
+Standard library only (openpyxl is used for .xlsx files if installed). No network. Reads files,
+writes a report folder; never touches a CRM.
+
+    python3 icp_score.py --customers customers.csv --prospects prospects.csv \
+        [--lost lost_deals.csv] [--reason-map ../references/reason-map.csv] \
+        [--config config.json] --out icp-report/
+
+Writes to --out:
+  report.md              data check, ICP one-pager, validation, enrichment plan, recommendation candidates
+  scored_prospects.csv   one row per prospect: score, tier, reasons, look-alikes, routing, gaps
+  icp_model.json         selected attributes, weights, thresholds, backtest numbers
+
+Method (see ../references/method.md): customers are labelled by outcome (NRR, else ARR, else
+retention), lost and churned records are weighted by the group their reason maps to, every
+candidate attribute is scored by weight of evidence (WoE) and information value (IV), the strongest
+3-5 attributes form a transparent points score from 0 to 100 (50 = no evidence either way), and a
+5-fold backtest, with attributes chosen inside each fold and compared against shuffled outcomes,
+checks that retention rises and fit failures fall with each tier.
+Exit codes: 0 ok, 1 bad input (a JSON error on stdout).
+"""
+
+import argparse
+import csv
+import json
+import math
+import os
+import random
+import re
+import sys
+from collections import Counter, defaultdict
+
+ALIASES = {
+    "account_id": ["account_id", "id", "opportunity_id", "prospect_id", "record_id"],
+    "company": ["company", "company_name", "account_name", "account", "name"],
+    "domain": ["domain", "website", "company_domain", "url"],
+    "industry": ["industry", "vertical"],
+    "sub_industry": ["sub_industry", "subindustry", "sub_vertical"],
+    "naics": ["naics", "naics_code"],
+    "employees": ["employees", "headcount", "employee_count", "company_size", "num_employees"],
+    "country": ["country", "billing_country", "hq_country"],
+    "state": ["state", "region", "province", "billing_state"],
+    "funding_stage": ["funding_stage", "funding", "last_funding_round"],
+    "company_type": ["company_type", "digital_maturity", "company_class"],
+    "use_case": ["use_case", "usecase", "primary_use_case"],
+    "tech_stack": ["tech_stack", "technologies", "technographics", "tech"],
+    "gtm_share_pct": ["gtm_share_pct", "gtm_share", "sales_headcount_pct"],
+    "arr": ["arr", "acv", "annual_contract_value"],
+    "nrr_pct": ["nrr_pct", "nrr", "net_revenue_retention", "ndr"],
+    "status": ["status", "customer_status"],
+    "churn_reason": ["churn_reason", "cancellation_reason"],
+    "lost_reason": ["lost_reason", "closed_lost_reason", "loss_reason", "reason_lost"],
+    "competitor": ["competitor", "lost_to", "competitor_name"],
+    "amount": ["amount", "opportunity_amount", "deal_size"],
+    "engagement": ["engagement", "intent", "engagement_level", "engagement_score"],
+    "sales_cycle_days": ["sales_cycle_days", "sales_cycle", "days_to_close"],
+}
+NUMERIC = {"employees": "count", "arr": "num", "nrr_pct": "num", "gtm_share_pct": "num", "sales_cycle_days": "num"}
+
+# Candidate attributes: name -> (source field, family). One attribute per family is used, except
+# tech, where up to two tools may be used. Families stop near-duplicates being counted twice.
+CANDIDATES = {
+    "industry": ("industry", "industry"), "sub_industry": ("sub_industry", "industry"),
+    "naics_3": ("naics", "industry"), "size_band": ("employees", "size"),
+    "country": ("country", "geo"), "funding_stage": ("funding_stage", "funding"),
+    "company_type": ("company_type", "company_type"), "use_case": ("use_case", "use_case"),
+    "gtm_share_band": ("gtm_share_pct", "gtm"),
+}
+FAMILY_LIMIT = {"tech": 2}
+SIZE_BANDS = [(1, 49, "1-49"), (50, 199, "50-199"), (200, 999, "200-999"), (1000, 4999, "1,000-4,999"),
+              (5000, 10**9, "5,000+")]
+DEFAULTS = {
+    "best_share": 0.4,                 # top share of active customers, by outcome, labelled "best"
+    "weights": {"best": 1.0, "other_active": 0.3, "competitor_loss_positive": 0.3},
+    "group_weights": {"not_fit": 1.0, "partial_fit": 0.5, "unknown": 0.2, "situational": 0.0},
+    "tiers": {"tier1": 70, "tier2": 50},
+    "iv_keep": 0.10, "iv_floor": 0.02, "min_attrs": 3, "max_attrs": 5, "min_coverage": 0.4,
+    "min_wins": 30, "unknown_reason_flag": 0.30, "min_confidence": 0.5, "exclude": [],
+    "drop_attributes": [],
+    "backtest": {"min_tier_records": 20, "retention_margin": 0.10, "fit_failure_margin": 0.05,
+                 "shuffles": 5, "capture_flag": 0.60},
+    "tier_share_range": [0.15, 0.35], "cutoff_targets": {"tier1": 0.12, "tier12": 0.30},
+    "worst_value_woe": -0.7, "cutoff_min_prospects": 20,
+    "competitor_domains": [],
+}
+ALPHA = 0.5
+SITUATIONAL_WORDS = re.compile(r"competitor|went with")
+# Free-mail providers: the first label of the domain, followed by a short country or generic ending
+FREE_MAIL_NAMES = {"gmail", "googlemail", "yahoo", "ymail", "hotmail", "outlook", "live", "msn", "icloud", "aol",
+                   "proton", "protonmail", "gmx", "yandex", "qq", "163"}
+FREE_MAIL_EXACT = {"mail.ru", "pm.me"}
+
+
+class InputError(Exception):
+    pass
+
+
+# ---------- input ----------
+
+def norm_header(h):
+    return re.sub(r"[^a-z0-9]+", "_", (h or "").strip().lower()).strip("_")
+
+
+def normalise(r):
+    """Map one raw row (any header spelling) to canonical field names."""
+    r = {norm_header(k): ("" if v is None else str(v).strip()) for k, v in r.items()}
+    rec = {}
+    for canon, names in ALIASES.items():
+        for n in names:
+            if n in r and r[n] != "":
+                rec[canon] = r[n]
+                break
+    rec["_raw"] = r
+    return rec
+
+
+def read_table(path):
+    """Return (records, canonical columns present in the header)."""
+    if not os.path.isfile(path):
+        raise InputError(f"{path}: file not found")
+    if path.lower().endswith((".xlsx", ".xlsm")):
+        try:
+            import openpyxl
+        except ImportError:
+            raise InputError(f"{path}: reading .xlsx needs openpyxl (pip install openpyxl), or save as CSV")
+        ws = openpyxl.load_workbook(path, read_only=True, data_only=True).active
+        rows = list(ws.iter_rows(values_only=True))
+        if not rows:
+            return [], set()
+        head = [norm_header(str(h)) if h is not None else "" for h in rows[0]]
+        data = [{head[i]: v for i, v in enumerate(r) if i < len(head)} for r in rows[1:]
+                if any(v not in (None, "") for v in r)]
+    else:
+        with open(path, newline="", encoding="utf-8-sig") as fh:
+            reader = csv.DictReader(fh)
+            head = [norm_header(h) for h in (reader.fieldnames or [])]
+            data = list(reader)
+    cols = {c for c, names in ALIASES.items() if any(n in head for n in names)}
+    return [normalise(r) for r in data], cols
+
+
+def norm_domain(v):
+    """'https://www.X.com/about' -> 'x.com'. Also takes an email address or a host with a port."""
+    s = str(v or "").strip().lower()
+    if "@" in s:
+        s = s.rsplit("@", 1)[1]
+    s = re.sub(r"^[a-z][a-z0-9+.\-]*://", "", s)
+    s = re.split(r"[/?#]", s, maxsplit=1)[0].split(":")[0].strip(".")
+    return s[4:] if s.startswith("www.") else s
+
+
+def is_free_mail(domain):
+    d = norm_domain(domain)
+    first, _, rest = d.partition(".")
+    return d in FREE_MAIL_EXACT or (first in FREE_MAIL_NAMES and bool(re.fullmatch(r"[a-z]{2,3}(\.[a-z]{2})?", rest)))
+
+
+def is_competitor(domain, competitors):
+    d = norm_domain(domain)
+    return bool(d) and any(d == c or d.endswith("." + c) for c in (norm_domain(x) for x in competitors or []) if c)
+
+
+def num(v):
+    try:
+        return float(str(v).replace(",", "").replace("$", "").replace("%", "").strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_count(v):
+    """Headcount: a number, a band like "51-200" (midpoint) or "1,000+" (lower bound)."""
+    if v is None:
+        return None
+    s = str(v).strip().lower().replace(",", "").replace(" ", "")
+    if not s:
+        return None
+
+    def n(x, k):
+        return float(x) * (1000 if k else 1)
+
+    mm = re.fullmatch(r"(\d+(?:\.\d+)?)(k?)\+", s)
+    if mm:
+        return n(*mm.groups())
+    mm = re.fullmatch(r"(\d+(?:\.\d+)?)(k?)(?:-|–|to)(\d+(?:\.\d+)?)(k?)", s)
+    if mm:
+        a, ka, b, kb = mm.groups()
+        return (n(a, ka) + n(b, kb)) / 2
+    mm = re.fullmatch(r"(\d+(?:\.\d+)?)(k?)", s)
+    return n(*mm.groups()) if mm else None
+
+
+def parse_failures(records, label):
+    """Count values that are present but can't be read as numbers, per column."""
+    out = Counter()
+    for r in records:
+        for col, kind in NUMERIC.items():
+            v = r.get(col)
+            if v in (None, ""):
+                continue
+            if (parse_count(v) if kind == "count" else num(v)) is None:
+                out[f"{label}.{col}"] += 1
+    return out
+
+
+def load_reason_map(path):
+    rules = []
+    if path and os.path.exists(path):
+        with open(path, newline="", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                rules.append((r["pattern"].strip().lower(), r["group"].strip()))
+    return rules
+
+
+def reason_group(reason, rules):
+    """Map a free-text lost/churn reason to not_fit / partial_fit / situational / unknown."""
+    t = (reason or "").strip().lower()
+    if not t or t in ("other", "unknown", "n/a", "none", "-"):
+        return "unknown", False
+    for pat, grp in rules:
+        if pat == t:
+            return grp, True
+    for pat, grp in sorted(rules, key=lambda r: -len(r[0])):  # longest pattern wins
+        if pat and pat in t:
+            return grp, True
+    return "unknown", False
+
+
+def load_config(path):
+    cfg = json.loads(json.dumps(DEFAULTS))
+    if not path:
+        return cfg
+    try:
+        with open(path, encoding="utf-8") as fh:
+            user = json.load(fh)
+    except (OSError, ValueError) as e:
+        raise InputError(f"{path}: can't read config ({e})")
+    unknown = sorted(k for k in user if k not in DEFAULTS)
+    if unknown:
+        raise InputError(f"unknown config keys: {', '.join(unknown)} (allowed: {', '.join(sorted(DEFAULTS))})")
+    for k, v in user.items():
+        if isinstance(v, dict) and isinstance(cfg.get(k), dict):
+            cfg[k].update(v)
+        else:
+            cfg[k] = v
+    return cfg
+
+
+# ---------- features ----------
+
+def size_band(v):
+    n = parse_count(v)
+    if n is None:
+        return None
+    for lo, hi, label in SIZE_BANDS:
+        if lo <= n <= hi:
+            return label
+    return None
+
+
+def features(rec):
+    f = {}
+    for name, (src, _fam) in CANDIDATES.items():
+        v = rec.get(src)
+        if v in (None, ""):
+            continue
+        if name == "size_band":
+            v = size_band(v)
+        elif name == "gtm_share_band":
+            n = num(v)
+            v = None if n is None else ("under 10%" if n < 10 else "10-20%" if n <= 20 else "over 20%")
+        elif name == "naics_3":
+            digits = re.sub(r"\D", "", str(v))
+            v = digits[:3] if len(digits) >= 3 else None
+        if v:
+            f[name] = str(v).strip()
+    tech = rec.get("tech_stack")
+    if tech:
+        tools = {t.strip() for t in re.split(r"[;,|]", tech) if t.strip()}
+        f["_tech"] = tools
+    return f
+
+
+def weighted(recs):
+    """Records that carry any evidence. Zero-weight rows (situational losses) say nothing about fit."""
+    return [r for r in recs if r["pos"] > 0 or r["neg"] > 0]
+
+
+def tech_candidates(records):
+    c = Counter()
+    for r in weighted(records):
+        c.update(r["f"].get("_tech", ()))
+    return sorted(t for t, n in c.items() if n >= 5)
+
+
+def value_of(f, attr):
+    if attr.startswith("tech:"):
+        if "_tech" not in f:
+            return None
+        return "yes" if attr[5:] in f["_tech"] else "no"
+    return f.get(attr)
+
+
+def family(attr):
+    return "tech" if attr.startswith("tech:") else CANDIDATES[attr][1]
+
+
+# ---------- labelling ----------
+
+def label_training(customers, lost, rules, cfg, has_status=True):
+    """Return training records with positive and negative weights, plus labelling notes."""
+    w, gw = cfg["weights"], cfg["group_weights"]
+    warnings = []
+    if has_status:
+        active = [c for c in customers if (c.get("status") or "active").lower() not in ("churned", "cancelled", "lost")]
+    else:
+        active = list(customers)
+        warnings.append("Customer file has no status column, so every customer is treated as active. "
+                        "Churn reasons are not used and retention can't be tested.")
+    active_ids = {id(c) for c in active}
+    churned = [c for c in customers if id(c) not in active_ids]
+    n_act = max(1, len(active))
+    has = {f: sum(1 for c in active if num(c.get(f)) is not None) for f in ("nrr_pct", "arr")}
+    if has["nrr_pct"] >= 0.6 * n_act:
+        outcome = "nrr_pct"
+    elif has["arr"] >= 0.6 * n_act:
+        outcome = "arr"
+    elif has_status and churned:
+        outcome = "retention"
+    else:
+        raise InputError("no outcome field: the customer file needs NRR %, ARR, or a status column that "
+                         "marks churned customers, so best customers can be told from the rest")
+
+    def key(c):
+        o, a, s = num(c.get(outcome)), num(c.get("arr")), num(c.get("sales_cycle_days"))
+        return (o is not None, o or 0.0, a or 0.0, -(s if s is not None else 1e9), c.get("company") or "",
+                c.get("account_id") or "")
+
+    if outcome == "retention":
+        best_ids = active_ids
+    else:
+        ranked = sorted(active, key=key, reverse=True)
+        best_ids = {id(c) for c in ranked[:max(1, round(len(ranked) * cfg["best_share"]))]}
+    recs, unmapped, groups = [], Counter(), Counter()
+    for c in active:
+        is_best = id(c) in best_ids
+        recs.append({"rec": c, "f": features(c), "pos": w["best"] if is_best else 0.0,
+                     "neg": 0.0 if is_best else w["other_active"], "kind": "best" if is_best else "active",
+                     "won": 1, "retained": 1})
+    for c in churned:
+        g, mapped = reason_group(c.get("churn_reason"), rules)
+        groups[("churn", g)] += 1
+        if c.get("churn_reason") and not mapped:
+            unmapped[c["churn_reason"]] += 1
+        recs.append({"rec": c, "f": features(c), "pos": 0.0, "neg": gw[g], "kind": "churned:" + g,
+                     "reason": c.get("churn_reason", ""), "won": 1, "retained": 0})
+    for l in lost:
+        reason = l.get("lost_reason") or ""
+        competitor = bool(l.get("competitor")) or bool(SITUATIONAL_WORDS.search(reason.lower()))
+        g, mapped = reason_group(reason, rules)
+        if competitor:
+            g, mapped = "situational", True
+        groups[("lost", g)] += 1
+        if reason and not mapped:
+            unmapped[reason] += 1
+        recs.append({"rec": l, "f": features(l), "pos": w["competitor_loss_positive"] if competitor else 0.0,
+                     "neg": gw[g], "kind": "lost:" + g, "reason": reason, "won": 0, "retained": None})
+    notes = {"outcome_field": outcome, "active": len(active), "churned": len(churned), "lost": len(lost),
+             "best": len(best_ids), "reason_groups": {f"{k[0]}:{k[1]}": v for k, v in sorted(groups.items())},
+             "unmapped_reasons": dict(unmapped.most_common(20)), "warnings": warnings}
+    return recs, notes
+
+
+# ---------- weight of evidence ----------
+
+def woe_table(recs, attr):
+    pos, neg, P, N = Counter(), Counter(), 0.0, 0.0
+    present = 0
+    for r in weighted(recs):
+        v = value_of(r["f"], attr)
+        if v is None:
+            continue
+        present += 1
+        pos[v] += r["pos"]
+        neg[v] += r["neg"]
+        P += r["pos"]
+        N += r["neg"]
+    vals = sorted(v for v in set(pos) | set(neg) if pos[v] + neg[v] > 0)
+    if P == 0 or N == 0 or len(vals) < 2:
+        return {}, 0.0, present
+    k = len(vals)
+    table, iv = {}, 0.0
+    for v in vals:
+        p = (pos[v] + ALPHA) / (P + ALPHA * k)
+        n = (neg[v] + ALPHA) / (N + ALPHA * k)
+        wv = math.log(p / n)
+        table[v] = {"woe": round(wv, 4), "pos_share": round(p, 4), "neg_share": round(n, 4)}
+        iv += (p - n) * wv
+    return table, iv, present
+
+
+def dropped(attr, cfg):
+    drop = {str(d).strip().lower() for d in cfg.get("drop_attributes") or []}
+    return attr.lower() in drop or attr_label(attr).lower() in drop or CANDIDATES.get(attr, ("",))[0] in drop
+
+
+def select_attributes(recs, cfg):
+    """Return (chosen, all scored, floor_lowered)."""
+    cands = [a for a in list(CANDIDATES) + ["tech:" + t for t in tech_candidates(recs)] if not dropped(a, cfg)]
+    n = max(1, len(weighted(recs)))
+    scored = []
+    for a in cands:
+        table, iv, present = woe_table(recs, a)
+        scored.append({"attr": a, "iv": round(iv, 4), "coverage": round(present / n, 3), "table": table})
+    scored.sort(key=lambda s: (-s["iv"], s["attr"]))
+    chosen, fam_count, lowered = [], Counter(), False
+    for floor in (cfg["iv_keep"], cfg["iv_floor"]):
+        for s in scored:
+            if len(chosen) >= cfg["max_attrs"]:
+                break
+            if s in chosen or s["iv"] < floor or s["coverage"] < cfg["min_coverage"] or not s["table"]:
+                continue
+            fam = family(s["attr"])
+            if fam_count[fam] >= FAMILY_LIMIT.get(fam, 1):
+                continue
+            chosen.append(s)
+            fam_count[fam] += 1
+            lowered = lowered or floor < cfg["iv_keep"]
+        if len(chosen) >= cfg["min_attrs"]:
+            break
+    return chosen, scored, lowered
+
+
+def score_features(f, model):
+    """Points score: raw = sum of WoE; 0 maps to 50, the best possible raw to 100, the worst to 0."""
+    raw, lo, hi, contribs, weight_present, weight_total = 0.0, 0.0, 0.0, [], 0.0, 0.0
+    for s in model:
+        woes = [t["woe"] for t in s["table"].values()]
+        lo += min(0.0, min(woes))
+        hi += max(0.0, max(woes))
+        weight_total += s["iv"]
+        v = value_of(f, s["attr"])
+        if v is None:
+            contribs.append((s["attr"], None, 0.0))
+            continue
+        weight_present += s["iv"]
+        wv = s["table"].get(v, {"woe": 0.0})["woe"]
+        raw += wv
+        contribs.append((s["attr"], v, wv))
+    if raw > 0 and hi > 0:
+        score = 50.0 + 50.0 * raw / hi
+    elif raw < 0 and lo < 0:
+        score = 50.0 + 50.0 * raw / (-lo)
+    else:
+        score = 50.0
+    conf = weight_present / weight_total if weight_total else 0.0
+    return round(score, 1), contribs, round(conf, 2)
+
+
+def tier_of(score, cfg, conf=None, cutoffs=None):
+    if conf is not None and conf < cfg["min_confidence"]:
+        return "Enrich first"
+    t = cutoffs or cfg["tiers"]
+    return "Tier 1" if score >= t["tier1"] else "Tier 2" if score >= t["tier2"] else "Tier 3"
+
+
+def yn(v):
+    return "not enough data" if v is None else ("yes" if v else "NO")
+
+
+def attr_label(a):
+    return {"size_band": "employees", "gtm_share_band": "GTM share of headcount", "naics_3": "NAICS (3-digit)",
+            "sub_industry": "sub-industry", "funding_stage": "funding stage", "company_type": "company type",
+            "use_case": "use case"}.get(a, ("uses " + a[5:]) if a.startswith("tech:") else a)
+
+
+def explain(contribs, n=3):
+    out = []
+    for a, v, wv in sorted((c for c in contribs if c[1] is not None and c[2] != 0), key=lambda c: -abs(c[2]))[:n]:
+        ratio = math.exp(abs(wv))
+        what = f"{attr_label(a)} = {v}" if not a.startswith("tech:") else f"{attr_label(a)}: {v}"
+        side = "good-fit" if wv > 0 else "poor-fit"
+        out.append(f"{what} ({ratio:.1f}x more common among {side} accounts)")
+    return out
+
+
+# ---------- backtest ----------
+
+def cv_scores(recs, cfg, folds, seed):
+    """Score each record with a model whose attributes were chosen and weighted without it."""
+    rng = random.Random(seed)
+    idx = list(range(len(recs)))
+    rng.shuffle(idx)
+    scores = {}
+    for k in range(folds):
+        test = set(idx[k::folds])
+        train = [recs[i] for i in idx if i not in test]
+        model, _, _ = select_attributes(train, cfg)
+        for i in test:
+            scores[i] = score_features(recs[i]["f"], model)[0]
+    return scores
+
+
+def median_or_none(values):
+    v = sorted(values)
+    if not v:
+        return None
+    mid = len(v) // 2
+    x = v[mid] if len(v) % 2 else (v[mid - 1] + v[mid]) / 2
+    return round(x, 1) if x != int(x) else int(x)
+
+
+def tier_rows(recs, scores, cfg):
+    by_tier = defaultdict(lambda: {"n": 0, "won": 0, "cust": 0, "retained": 0, "best": 0, "sit": 0, "fitfail": 0,
+                                   "cycle": [], "size": []})
+    for i, s in scores.items():
+        r, t = recs[i], tier_of(s, cfg)
+        b = by_tier[t]
+        src = r.get("rec")
+        if src is not None and r["won"]:   # descriptive only, from real records (not the shuffled copies)
+            cyc, size = num(src.get("sales_cycle_days")), num(src.get("arr"))
+            size = size if size is not None else num(src.get("amount"))
+            if cyc is not None:
+                b["cycle"].append(cyc)
+            if size is not None:
+                b["size"].append(size)
+        b["n"] += 1
+        b["won"] += r["won"]
+        if r["retained"] is not None:
+            b["cust"] += 1
+            b["retained"] += r["retained"]
+        b["best"] += r["kind"] == "best"
+        b["sit"] += r["kind"] == "lost:situational"
+        b["fitfail"] += r["kind"].endswith(":not_fit")
+    rows = []
+    for t in ("Tier 1", "Tier 2", "Tier 3"):
+        b = by_tier[t]
+        fit_n = b["n"] - b["sit"]
+        rows.append({"tier": t, "records": b["n"], "customers": b["cust"], "best": b["best"], "wins": b["won"],
+                     "win_rate": round(b["won"] / b["n"], 3) if b["n"] else None,
+                     "win_rate_fit_losses_only": round(b["won"] / fit_n, 3) if fit_n else None,
+                     "retention": round(b["retained"] / b["cust"], 3) if b["cust"] else None,
+                     "fit_failure_rate": round(b["fitfail"] / b["n"], 3) if b["n"] else None,
+                     "median_cycle_days_won": median_or_none(b["cycle"]),
+                     "median_won_deal_size": median_or_none(b["size"])})
+    return rows
+
+
+def top_minus_bottom(rows, key, size, min_n=20):
+    """Tier 1 minus Tier 3 on `key`; None ("not enough data") when either has fewer than min_n records."""
+    t1, t3 = rows[0], rows[-1]
+    if t1[key] is None or t3[key] is None or t1[size] < min_n or t3[size] < min_n:
+        return None
+    return round(t1[key] - t3[key], 3)
+
+
+def raw_win_sentence(raw):
+    s = ("- Raw win rate is shown for completeness. Deals lost to a competitor or on timing are often good fits, "
+         "so raw win rate is a weak test of fit.")
+    if raw is False:
+        s += " Here it does not rise by tier, which is expected when many good-fit deals are lost to competitors."
+    return s
+
+
+def backtest(recs, cfg, folds=5, seed=11):
+    bc = cfg["backtest"]
+    mn = bc["min_tier_records"]
+    rows = tier_rows(recs, cv_scores(recs, cfg, folds, seed), cfg)
+    has_churn = any(r["retained"] == 0 for r in recs)
+    ret_gap = top_minus_bottom(rows, "retention", "customers", mn) if has_churn else None
+    ff = top_minus_bottom(rows, "fit_failure_rate", "records", mn)
+    ff_drop = None if ff is None else round(-ff, 3)
+    has_lost = any(r["won"] == 0 for r in recs)
+    has_fit_fail = any(r["kind"].endswith(":not_fit") for r in recs)
+    shuffled = []
+    labels = [(r["pos"], r["neg"], r["kind"], r["won"], r["retained"]) for r in recs]
+    for s in range(bc["shuffles"]):
+        lab = labels[:]
+        random.Random(1000 + s).shuffle(lab)
+        fake = [{"f": r["f"], "pos": a, "neg": b, "kind": k, "won": w, "retained": t}
+                for r, (a, b, k, w, t) in zip(recs, lab)]
+        shuffled.append(top_minus_bottom(tier_rows(fake, cv_scores(fake, cfg, folds, seed), cfg),
+                                         "retention", "customers", mn))
+    valid = [g for g in shuffled if g is not None]
+    max_shuffled = max(valid) if valid else None
+    beats = None if ret_gap is None else (ret_gap > (max_shuffled if max_shuffled is not None else 0.0))
+    retention_ok = None if ret_gap is None else (ret_gap >= bc["retention_margin"] and beats)
+    ff_ok = None if ff_drop is None or not has_fit_fail else ff_drop >= bc["fit_failure_margin"]
+    fit_win = top_minus_bottom(rows, "win_rate_fit_losses_only", "records", mn) if has_lost else None
+    raw_win = top_minus_bottom(rows, "win_rate", "records", mn) if has_lost else None
+    total_best = sum(1 for r in recs if r["kind"] == "best")
+    total_wins = sum(r["won"] for r in recs)
+    won_src = [r["rec"] for r in recs if r["won"] and r.get("rec") is not None]
+    assessed = {"sales_cycle_days": any(num(x.get("sales_cycle_days")) is not None for x in won_src),
+                "won_deal_size": any(num(x.get("arr")) is not None or num(x.get("amount")) is not None for x in won_src)}
+    return {"tiers": rows, "folds": folds, "descriptives_assessed": assessed,
+            "best_captured_tier12": round((rows[0]["best"] + rows[1]["best"]) / total_best, 3) if total_best else None,
+            "wins_captured_tier12": round((rows[0]["wins"] + rows[1]["wins"]) / total_wins, 3) if total_wins else None,
+            "retention_gap": ret_gap, "fit_failure_drop": ff_drop,
+            "shuffled_retention_gaps": shuffled, "max_shuffled_retention_gap": max_shuffled,
+            "beats_shuffled": beats,
+            "retention_rises_with_tier": retention_ok,
+            "fit_failures_fall_with_tier": ff_ok,
+            "fit_win_rate_rises_with_tier": None if fit_win is None else fit_win >= bc["retention_margin"],
+            "raw_win_rate_rises_with_tier": None if raw_win is None else raw_win >= bc["retention_margin"],
+            "passed": retention_ok is True and ff_ok is not False}
+
+
+# ---------- prospects ----------
+
+def engagement_level(v):
+    if v in (None, ""):
+        return None
+    n = num(v)
+    if n is not None:
+        return "high" if n >= 50 else "low"
+    return "high" if str(v).strip().lower() in ("high", "hot", "yes", "active") else "low"
+
+
+def route(tier, eng, excluded, reason=""):
+    if excluded:
+        return "none: competitor" if reason.startswith("Competitor") else "none: excluded by your rule"
+    if tier == "Check record":
+        return "check the record: free-mail domain, find the company's own domain"
+    if tier == "Enrich first":
+        return "enrich before routing"
+    table = {("Tier 1", "high"): "AE now", ("Tier 1", None): "SDR outbound", ("Tier 1", "low"): "SDR outbound",
+             ("Tier 2", "high"): "SDR follow-up", ("Tier 2", None): "nurture", ("Tier 2", "low"): "nurture",
+             ("Tier 3", "high"): "qualification check", ("Tier 3", None): "self-serve or deprioritise",
+             ("Tier 3", "low"): "self-serve or deprioritise"}
+    return table[(tier, eng)]
+
+
+def quadrant(tier, eng):
+    if eng is None or tier not in ("Tier 1", "Tier 2", "Tier 3"):
+        return ""
+    fit = "high fit" if tier in ("Tier 1", "Tier 2") else "low fit"
+    return f"{fit}, {eng} engagement"
+
+
+def canonical_field(field):
+    f = norm_header(field)
+    return next((c for c, names in ALIASES.items() if f == c or f in names), f)
+
+
+def excluded_by(rec, rules):
+    for r in rules:
+        field = canonical_field(r["field"])
+        v = rec.get(field)
+        if "in" in r and v is not None:
+            if field == "domain":
+                hit = norm_domain(v) in {norm_domain(x) for x in r["in"]}
+            else:
+                hit = str(v).strip().lower() in {str(x).strip().lower() for x in r["in"]}
+            if hit:
+                return f"{field} is {v}"
+        n = parse_count(v) if field == "employees" else num(v)
+        if "lt" in r and n is not None and n < r["lt"]:
+            return f"{r['field']} under {r['lt']}"
+        if "gt" in r and n is not None and n > r["gt"]:
+            return f"{r['field']} over {r['gt']}"
+    return ""
+
+
+def prospect_tier(p, score, conf, cfg):
+    """(tier, excluded_because). Order: competitor domain, your exclude rules, free-mail domain, then fit."""
+    if is_competitor(p.get("domain"), cfg.get("competitor_domains")):
+        return "Excluded", "Competitor: excluded"
+    excl = excluded_by(p, cfg["exclude"])
+    if excl:
+        return "Excluded", excl
+    if is_free_mail(p.get("domain")):
+        return "Check record", ""
+    return tier_of(score, cfg, conf), ""
+
+
+def similarity(f1, f2, model):
+    s = 0.0
+    for m in model:
+        a, b = value_of(f1, m["attr"]), value_of(f2, m["attr"])
+        if a is not None and a == b:
+            s += m["iv"]
+    return s
+
+
+def pct(values, q):
+    v = sorted(values)
+    if not v:
+        return None
+    k = (len(v) - 1) * q
+    lo, hi = math.floor(k), math.ceil(k)
+    return v[lo] + (v[hi] - v[lo]) * (k - lo)
+
+
+ENRICH_SOURCES = {
+    "industry": "company website, business registries, firmographic data providers",
+    "sub_industry": "company website, firmographic data providers",
+    "naics_3": "business registries, firmographic data providers",
+    "size_band": "company pages, professional-network headcount, firmographic data providers",
+    "country": "company website (HQ address), registries",
+    "funding_stage": "public funding announcements, startup databases",
+    "company_type": "the company's own website and job posts, read by the skill (labelled inferred)",
+    "use_case": "your CRM discovery notes, or the company's website, read by the skill (labelled inferred)",
+    "gtm_share_band": "job posts and professional-network headcount by department",
+    "tech": "website source code, job posts, technographic data providers",
+}
+EXTRA_DATAPOINTS = [
+    ("headcount growth (6-12 months)", "professional-network headcount history, job posts"),
+    ("open GTM or finance roles", "public job posts"),
+    ("product usage, trial signups, web visits", "your own product analytics and CRM"),
+    ("intent topics", "intent-data providers"),
+]
+EXPECTED_COLUMNS = {
+    "customers": ["company", "domain", "industry", "employees", "country", "status", "churn_reason", "arr", "nrr_pct"],
+    "prospects": ["company", "domain", "industry", "employees", "country"],
+    "lost": ["company", "industry", "employees", "lost_reason", "competitor"],
+}
+
+
+def suggest_cutoffs(scores, cfg):
+    """Cutoffs that land Tier 1 near 12% and Tier 1-2 near 30% of tiered prospects."""
+    sc = sorted(scores, reverse=True)
+    if not sc:
+        return None
+    t = cfg["cutoff_targets"]
+    c1 = sc[max(0, int(len(sc) * t["tier1"]) - 1)]
+    c2 = sc[max(0, int(len(sc) * t["tier12"]) - 1)]
+    return {"tier1": round(c1, 1), "tier2": round(min(c2, c1), 1)}
+
+
+def data_check(name, recs, cols):
+    ids = Counter(r.get("account_id") for r in recs if r.get("account_id"))
+    doms = Counter(norm_domain(r.get("domain")) for r in recs if norm_domain(r.get("domain")))
+    return {"file": name, "rows": len(recs), "columns_found": sorted(cols),
+            "missing_expected": [c for c in EXPECTED_COLUMNS[name] if c not in cols],
+            "duplicate_ids": sum(n - 1 for n in ids.values() if n > 1),
+            "duplicate_domains": sum(n - 1 for n in doms.values() if n > 1),
+            "free_mail_domains": sum(1 for r in recs if is_free_mail(r.get("domain")))}
+
+
+def run(a):
+    cfg = load_config(a.config)
+    customers, ccols = read_table(a.customers)
+    prospects, pcols = read_table(a.prospects)
+    lost, lcols = read_table(a.lost) if a.lost else ([], set())
+    if not customers or not prospects:
+        raise InputError("customers and prospects files must have rows")
+    rules = load_reason_map(a.reason_map)
+    has_status = "status" in ccols
+    recs, notes = label_training(customers, lost, rules, cfg, has_status=has_status)
+    fails = parse_failures(customers, "customers") + parse_failures(prospects, "prospects") + parse_failures(lost, "lost")
+    checks = [data_check("customers", customers, ccols), data_check("prospects", prospects, pcols)]
+    if a.lost:
+        checks.append(data_check("lost", lost, lcols))
+    chosen, all_scored, floor_lowered = select_attributes(recs, cfg)
+    if not chosen:
+        raise InputError("no attribute separates good from poor fits; add lost/churn data or fields")
+    bt = backtest(recs, cfg)
+    has_lost = bool(lost)
+
+    best = [r for r in recs if r["kind"] == "best"]
+    active = [r for r in recs if r["kind"] in ("best", "active")]
+
+    os.makedirs(a.out, exist_ok=True)
+    out_rows, missing_counts, n_workable = [], Counter(), 0
+    for p in prospects:
+        f = features(p)
+        score, contribs, conf = score_features(f, chosen)
+        tier, excl = prospect_tier(p, score, conf, cfg)
+        eng = engagement_level(p.get("engagement"))
+        twins, band = [], ""
+        top_sim = max((similarity(f, r["f"], chosen) for r in active), default=0.0)
+        if top_sim > 0:
+            twins = [r["rec"].get("company", "?") for r in
+                     sorted(best, key=lambda r: -similarity(f, r["f"], chosen))[:3] if similarity(f, r["f"], chosen) > 0]
+            sims = sorted(active, key=lambda r: -similarity(f, r["f"], chosen))
+            arrs = [num(r["rec"].get("arr")) for r in sims[:5] if num(r["rec"].get("arr"))]
+            lo, hi = pct(arrs, 0.25), pct(arrs, 0.75)
+            band = f"{lo:,.0f}-{hi:,.0f}" if lo is not None else ""
+        present = [m for m in chosen if value_of(f, m["attr"]) is not None]
+        need = max(3, math.ceil(0.6 * len(present)))
+        near = [r for r in weighted(recs)
+                if sum(1 for m in present if value_of(f, m["attr"]) == value_of(r["f"], m["attr"])) >= need]
+        close_bad = [r for r in near if r["kind"].endswith(":not_fit")]
+        flag = ""
+        if len(present) >= 3 and len(close_bad) >= 3 and len(close_bad) / len(near) >= 0.4:
+            common = Counter(r.get("reason") or "unknown" for r in close_bad).most_common(1)[0][0]
+            flag = f"similar to {len(close_bad)} accounts lost or churned for fit reasons (most common: {common})"
+        gaps = []
+        workable = tier not in ("Excluded", "Check record")   # not routed, so not worth enriching yet
+        n_workable += workable
+        for s, c in zip(chosen, contribs):
+            if c[1] is None:
+                missing_counts[s["attr"]] += workable
+                gaps.append(attr_label(s["attr"]))
+        out_rows.append({
+            "prospect_id": p.get("account_id", ""), "company": p.get("company", ""), "domain": p.get("domain", ""),
+            "fit_score": score, "tier": tier, "data_confidence": conf,
+            "reasons": " | ".join(explain(contribs)), "excluded_because": excl, "fit_flag": flag,
+            "look_alike_customers": "; ".join(twins), "value_band": band,
+            "engagement": eng or "", "fit_x_engagement": quadrant(tier, eng),
+            "suggested_routing": route(tier, eng, bool(excl), excl),
+            "missing_data": "; ".join(gaps),
+        })
+    order = {"Tier 1": 0, "Tier 2": 1, "Tier 3": 2, "Enrich first": 3, "Check record": 4, "Excluded": 5}
+    out_rows.sort(key=lambda r: (order[r["tier"]], -r["fit_score"], r["prospect_id"]))
+    with open(os.path.join(a.out, "scored_prospects.csv"), "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(out_rows[0]))
+        w.writeheader()
+        w.writerows(out_rows)
+    tiers = Counter(r["tier"] for r in out_rows)
+
+    # enrichment plan
+    n_p = len(prospects)
+    enrich = []
+    for s in chosen:
+        miss = missing_counts[s["attr"]] / n_workable if n_workable else 0.0
+        enrich.append({"attribute": attr_label(s["attr"]), "prospect_coverage": round(1 - miss, 2),
+                       "priority": round(s["iv"] * miss, 3),
+                       "where_to_get_it": ENRICH_SOURCES["tech" if s["attr"].startswith("tech:") else s["attr"]]})
+    enrich.sort(key=lambda e: -e["priority"])
+    not_in_data = [(attr_label(n), ENRICH_SOURCES[n]) for n, (src, _f) in CANDIDATES.items() if src not in pcols]
+    if "tech_stack" not in pcols:
+        not_in_data.append(("tech stack", ENRICH_SOURCES["tech"]))
+
+    wins = notes["active"] + notes["churned"]
+    lost_total = notes["lost"] + notes["churned"]
+    unknown_share = ((notes["reason_groups"].get("lost:unknown", 0) + notes["reason_groups"].get("churn:unknown", 0))
+                     / lost_total) if lost_total else 0.0
+    tiered = [r for r in out_rows if r["tier"] in ("Tier 1", "Tier 2", "Tier 3")]
+    t12 = (tiers["Tier 1"] + tiers["Tier 2"]) / len(tiered) if tiered else 0.0
+    lo_share, hi_share = cfg["tier_share_range"]
+    cut = (suggest_cutoffs([r["fit_score"] for r in tiered], cfg)
+           if len(tiered) >= cfg["cutoff_min_prospects"] and not lo_share <= t12 <= hi_share else None)
+    weak = floor_lowered or not bt["passed"]
+
+    recs_out = []
+    top = [f"{attr_label(s['attr'])} = {max(s['table'], key=lambda v: s['table'][v]['woe'])}" for s in chosen[:3]]
+    n_t1 = sum(1 for r in tiered if r["fit_score"] >= cut["tier1"]) if cut else tiers["Tier 1"]
+    if n_t1:
+        recs_out.append({"when": "this week",
+                         "what": f"Work the {n_t1} Tier 1 prospects first"
+                         + (f" (at the suggested Tier 1 cutoff of {cut['tier1']:g})" if cut else ""),
+                         "why": "they match your best customers on " + ", ".join(top)
+                         + (" (the backtest did not validate the tiers, so treat this as a test)" if weak else ""),
+                         "measure": "meetings and pipeline from Tier 1 vs other tiers over the next 60 days",
+                         "owner": "sales leader", "effort": "S"})
+    worst = []
+    for s in chosen:
+        v = min(s["table"], key=lambda v: s["table"][v]["woe"])
+        if s["table"][v]["woe"] < cfg["worst_value_woe"]:
+            worst.append(f"{attr_label(s['attr'])} = {v}")
+    if worst:
+        recs_out.append({"when": "this quarter", "what": "Qualify harder (or stop prospecting) where: " + "; ".join(worst[:3]),
+                         "why": f"these values are far more common among accounts lost or churned for fit reasons "
+                                f"(WoE below {cfg['worst_value_woe']} [pack default])",
+                         "measure": "share of new pipeline in these groups; their churn rate", "owner": "RevOps",
+                         "effort": "S", "decision": True})
+    if lost_total and unknown_share > cfg["unknown_reason_flag"]:
+        recs_out.append({"when": "this week", "what": "Make lost and churn reason a required picklist",
+                         "why": f"{unknown_share:.0%} of lost or churned records have no usable reason (flag above "
+                                f"{cfg['unknown_reason_flag']:.0%} [pack default]), so fit and bad luck can't be told apart",
+                         "measure": "share of closed-lost and churn records with a mapped reason", "owner": "RevOps", "effort": "S"})
+    if enrich and enrich[0]["priority"] > 0:
+        recs_out.append({"when": "this quarter", "what": f"Enrich prospects with {enrich[0]['attribute']}",
+                         "why": f"it carries a lot of the score but only {enrich[0]['prospect_coverage']:.0%} of prospects have it",
+                         "measure": f"share of prospects scored with data confidence of {cfg['min_confidence']} or more",
+                         "owner": "RevOps", "effort": "M"})
+    if wins < cfg["min_wins"]:
+        recs_out.append({"when": "this quarter", "what": "Treat the scores as indicative and re-run with more history",
+                         "why": f"only {wins} won deals; below {cfg['min_wins']} [vendor: Clay] the weights are unstable",
+                         "measure": "won deals available for the next run", "owner": "RevOps", "effort": "S"})
+    if not bt["passed"]:
+        recs_out.append({"when": "this week", "what": "Do not route on these tiers yet",
+                         "why": "the backtest did not show retention rising and fit failures falling from Tier 3 to "
+                                "Tier 1 by the required margin, or the model did no better than shuffled outcomes",
+                         "measure": "backtest after adding fields or history", "owner": "RevOps", "effort": "S"})
+    if cut:
+        recs_out.append({"when": "this week", "what": f"Set tier cutoffs to Tier 1 >= {cut['tier1']:g} and Tier 2 >= {cut['tier2']:g}",
+                         "why": f"with the current cutoffs {t12:.0%} of scored prospects are Tier 1-2; a useful list is "
+                                f"about {lo_share * 100:.0f}-{hi_share:.0%} [vendor: MadKudu]",
+                         "measure": "Tier 1-2 share and Tier 1 meeting rate", "owner": "RevOps", "effort": "S",
+                         "decision": True})
+    model = {"config": cfg, "labelling": notes, "data_check": checks, "parse_failures": dict(fails),
+             "attributes": [{"attr": s["attr"], "label": attr_label(s["attr"]), "iv": s["iv"],
+                             "coverage": s["coverage"], "values": s["table"]} for s in chosen],
+             "all_candidates": [{"attr": s["attr"], "iv": s["iv"], "coverage": s["coverage"]} for s in all_scored],
+             "iv_floor_lowered": floor_lowered, "model_is_weak": weak,
+             "backtest": bt, "prospect_tiers": dict(tiers), "suggested_cutoffs": cut, "enrichment": enrich,
+             "recommendations": recs_out}
+    with open(os.path.join(a.out, "icp_model.json"), "w", encoding="utf-8") as fh:
+        json.dump(model, fh, indent=2)
+    with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
+        fh.write(render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost, tiers, t12, cut,
+                               enrich, not_in_data, out_rows, n_p, wins, recs_out, weak, "domain" in pcols))
+    return {"out": os.path.abspath(a.out), "attributes": [c["attr"] for c in chosen],
+            "tiers": dict(tiers), "backtest": {k: v for k, v in bt.items() if k != "tiers"}}
+
+
+def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost, tiers, t12, cut, enrich,
+                  not_in_data, out_rows, n_p, wins, recs_out, weak, has_domain=True):
+    bc = cfg["backtest"]
+    lo_share, hi_share = cfg["tier_share_range"]
+
+    def pc(v):
+        return "-" if v is None else f"{v:.0%}"
+
+    L = ["# ICP and prospect scoring report", ""]
+    L += ["*Generated from your files. Website and pricing-page comparison: see the section the agent adds below.*", ""]
+    L += ["## Data check", "", "| File | Rows | Duplicate IDs | Duplicate domains | Expected columns missing |",
+          "|---|---|---|---|---|"]
+    for c in checks:
+        L.append(f"| {c['file']} | {c['rows']} | {c['duplicate_ids']} | {c['duplicate_domains']} | "
+                 f"{', '.join(c['missing_expected']) or 'none'} |")
+    if fails:
+        L.append("\nValues that could not be read (left blank): "
+                 + ", ".join(f"{k} {v}" for k, v in sorted(fails.items())) + ".")
+    for w in notes["warnings"]:
+        L.append(f"\n**Warning:** {w}")
+    if not has_lost:
+        L.append("\nNo lost-deals file: confidence is lower, and win-rate checks are not assessed.")
+    outcome_text = {"nrr_pct": "**NRR**", "arr": "**ARR**",
+                    "retention": "**retention** (active vs churned)"}[notes["outcome_field"]]
+    L += ["", "## Data used", "",
+          f"- Customers: {notes['active']} active, {notes['churned']} churned. Lost deals: {notes['lost']}."]
+    if notes["outcome_field"] == "retention":
+        L.append(f"- Best customers: all {notes['best']} active customers. No usable NRR or ARR, so retention was the "
+                 "only outcome: the ICP separates customers who stayed from those who churned or were lost.")
+    else:
+        L.append(f"- Best customers: top {notes['best']} active customers ({cfg['best_share']:.0%} [pack default]) by "
+                 f"{outcome_text}, ties broken by ARR, then shorter sales cycle."
+                 + ("" if notes["outcome_field"] == "nrr_pct" else " No usable NRR, so ARR was used: the ICP will lean toward big deals."))
+    if notes["reason_groups"]:
+        L.append("- Lost and churn reasons by group: " + ", ".join(f"{k} {v}" for k, v in notes["reason_groups"].items()) + ".")
+    if notes["unmapped_reasons"]:
+        L.append("- Reasons not in the reason map, treated as unknown (weight "
+                 f"{cfg['group_weights']['unknown']} [pack default]): "
+                 + ", ".join(f'"{k}" ({v})' for k, v in notes["unmapped_reasons"].items())
+                 + ". To fix: add a row for each to `reason-map.csv` with its group and re-run.")
+    if wins < cfg["min_wins"]:
+        L.append(f"- **Indicative only:** {wins} won deals, under the {cfg['min_wins']} won deals [vendor: Clay] needed to trust the weights.")
+    else:
+        L.append(f"- {wins} won deals, at or above the {cfg['min_wins']} won deals [vendor: Clay] needed to trust the weights.")
+    if weak:
+        why = []
+        if floor_lowered:
+            why.append(f"fewer than {cfg['min_attrs']} attributes reached IV {cfg['iv_keep']} [convention], so the floor "
+                       f"was lowered to {cfg['iv_floor']}")
+        if not bt["passed"]:
+            why.append("the backtest did not pass")
+        L += ["", f"**The model is weak:** {'; '.join(why)}. Use the tiers as a starting hypothesis, not for routing."]
+    L += ["", "## The ICP: attributes that separate good from poor fits", "",
+          f"Kept: IV of at least {cfg['iv_keep']} [convention], in at least {cfg['min_coverage']:.0%} of records "
+          f"[pack default], {cfg['min_attrs']}-{cfg['max_attrs']} attributes [practitioner: Lenny's survey].", "",
+          "| Attribute | Strength (IV) | Best values | Worst values |", "|---|---|---|---|"]
+    for s in chosen:
+        order = sorted(s["table"], key=lambda v: -s["table"][v]["woe"])
+        good = ", ".join(f"{v} ({math.exp(s['table'][v]['woe']):.1f}x)" for v in order[:2] if s["table"][v]["woe"] > 0)
+        bad = ", ".join(f"{v} ({math.exp(-s['table'][v]['woe']):.1f}x)" for v in order[::-1][:2] if s["table"][v]["woe"] < 0)
+        L.append(f"| {attr_label(s['attr'])} | {s['iv']:.2f} | {good or '-'} | {bad or '-'} |")
+    strong = [attr_label(c["attr"]) for c in chosen if c["iv"] > 0.5]
+    if strong:
+        L += ["", "Very strong separators (IV above 0.5 [convention]): " + ", ".join(strong) + ". Before trusting them, "
+              "check the field was known before the sale and isn't filled in afterwards (for example a field set during "
+              "onboarding). To drop one, add it to `drop_attributes` in the config and re-run."]
+    L += ["", "Ratios read as \"N times more common among good-fit (or poor-fit) accounts\"."]
+    if has_lost:
+        gw = cfg["group_weights"]
+        L.append(f"Lost and churned records are weighted by reason group [pack default]: not fit {gw['not_fit']}, partial "
+                 f"fit {gw['partial_fit']}, unknown {gw['unknown']}, situational {gw['situational']}. Losses to a "
+                 f"competitor or on timing carry no fit penalty, and a loss to a competitor adds "
+                 f"+{cfg['weights']['competitor_loss_positive']} [pack default] as a mild good-fit signal.")
+    else:
+        L.append(f"Churned customers are weighted by churn-reason group [pack default]; other active customers count "
+                 f"{cfg['weights']['other_active']} [pack default] against the best.")
+    t = cfg["tiers"]
+    L += ["", "## Prospects by tier", "",
+          f"Cutoffs: Tier 1 at {t['tier1']} [pack default], Tier 2 at {t['tier2']} [pack default]. A score of 50 means no "
+          f"evidence either way. Prospects with data confidence under {cfg['min_confidence']} [pack default] are "
+          "\"Enrich first\" and are not tiered.", ""]
+    for tt in ("Tier 1", "Tier 2", "Tier 3", "Enrich first"):
+        L.append(f"- {tt}: {tiers[tt]}")
+    n_comp = sum(1 for r in out_rows if r["excluded_because"] == "Competitor: excluded")
+    if not has_domain:
+        L.append("- Free-mail and competitor domains: not assessed: no domain column in the prospect file.")
+        L.append(f"- Excluded: {tiers['Excluded']} (by your `exclude` rules).")
+    else:
+        L.append(f"- Check record (free-mail domain: {tiers['Check record']}): the domain is on the free-mail list "
+                 "[pack default], so the record can't be matched to a company. Not tiered, routed or enriched.")
+        L.append(f"- Excluded: {tiers['Excluded']} (Competitor: excluded: {n_comp}"
+                 + (", from `competitor_domains`" if cfg.get("competitor_domains") else ", no `competitor_domains` set")
+                 + "; the rest by your `exclude` rules). Domains are compared without scheme, www., path or case.")
+    L.append(f"- Tier 1-2 share of tiered prospects: {t12:.0%} (expected {lo_share * 100:.0f}-{hi_share:.0%} [vendor: MadKudu] "
+             "for a useful list).")
+    if cut:
+        tg = cfg["cutoff_targets"]
+        L.append(f"- Suggested cutoffs: Tier 1 >= {cut['tier1']:g}, Tier 2 >= {cut['tier2']:g} (aimed at Tier 1 near "
+                 f"{tg['tier1']:.0%} and Tier 1-2 near {tg['tier12']:.0%} [pack default]).")
+    L += ["", f"## Backtest ({bt['folds']}-fold: attributes were chosen and weighted inside each fold, so each record "
+          "is scored by a model that never saw it)", "",
+          "| Tier | Records | Win rate (all) | Win rate (fit losses only) | Retention | Lost or churned for fit |",
+          "|---|---|---|---|---|---|"]
+    for r in bt["tiers"]:
+        L.append(f"| {r['tier']} | {r['records']} | {pc(r['win_rate']) if has_lost else 'n/a'} | "
+                 f"{pc(r['win_rate_fit_losses_only']) if has_lost else 'n/a'} | {pc(r['retention'])} | {pc(r['fit_failure_rate'])} |")
+    flag = bc["capture_flag"]
+    gaps = ", ".join("-" if g is None else f"{g * 100:+.0f}" for g in bt["shuffled_retention_gaps"])
+    real_gap = "not enough data" if bt["retention_gap"] is None else f"{bt['retention_gap'] * 100:+.0f} points"
+    L += ["", f"Tests [pack default]: Tier 1 and Tier 3 each need at least {bc['min_tier_records']} records; retention must be "
+          f"at least {bc['retention_margin'] * 100:.0f} points higher in Tier 1 than in Tier 3, and beat the "
+          f"same model fitted on {bc['shuffles']} shuffled copies of the outcomes; fit failures must fall by at least "
+          f"{bc['fit_failure_margin'] * 100:.0f} points.", "",
+          (f"- Retention, Tier 1 minus Tier 3: {real_gap}; on shuffled outcomes: {gaps} points. Retention rises "
+           f"with each tier: {yn(bt['retention_rises_with_tier'])}." if any(r["retention"] is not None and r["retention"] < 1
+                                                                           for r in bt["tiers"])
+           else "- Retention: not assessed (no churned customers in the data), so the backtest can't pass."),
+          f"- Fit failures fall with each tier: {yn(bt['fit_failures_fall_with_tier'])}"
+          + ("" if bt["fit_failure_drop"] is None else f" ({bt['fit_failure_drop'] * 100:+.0f} points)") + "."]
+    cap = bt["best_captured_tier12"]
+    if cap is not None:
+        L.append(f"- Best customers landing in Tier 1-2: {cap:.0%} (flag under {flag:.0%} [pack default], after MadKudu's "
+                 f"recall scale [vendor]){' **flagged**' if cap < flag else ''}. All won deals: {pc(bt['wins_captured_tier12'])}.")
+    if has_lost:
+        L.append(f"- Win rate, counting only fit-related losses, rises with each tier: {yn(bt['fit_win_rate_rises_with_tier'])}.")
+        L.append(raw_win_sentence(bt["raw_win_rate_rises_with_tier"]))
+    else:
+        L.append("- No lost deals supplied, so win-rate checks are not assessed.")
+    da = bt.get("descriptives_assessed", {})
+
+    def per_tier(key, fmt):
+        return ", ".join(f"{r['tier']} {'-' if r[key] is None else fmt(r[key])}" for r in bt["tiers"])
+
+    L.append("- Median sales cycle of won deals by tier: "
+             + (per_tier("median_cycle_days_won", lambda v: f"{v:g} days") if da.get("sales_cycle_days")
+                else "not assessed (no sales cycle days in the customer file)")
+             + ". Descriptive only, not part of the pass test.")
+    L.append("- Median won deal size by tier: "
+             + (per_tier("median_won_deal_size", lambda v: f"{v:,.0f}") if da.get("won_deal_size")
+                else "not assessed (no ARR or amount in the customer file)")
+             + ". Descriptive only, not part of the pass test.")
+    L.append(f"- **Backtest: {'passed' if bt['passed'] else 'NOT passed'}.**")
+    L += ["- Check for look-ahead: firmographics should be as they were when each deal was signed. If your export has "
+          "today's values (e.g. headcount after years of growth), say so in the report.", "",
+          "## Enrichment plan", "", "| Datapoint | Prospects that have it | Priority | Where to get it |", "|---|---|---|---|"]
+    for e in enrich:
+        L.append(f"| {e['attribute']} | {e['prospect_coverage']:.0%} | {e['priority']:.3f} | {e['where_to_get_it']} |")
+    low_conf = sum(1 for r in out_rows if r["tier"] == "Enrich first")
+    L.append(f"\n{low_conf} of {n_p} prospects have data confidence under {cfg['min_confidence']} [pack default] and are "
+             "marked \"Enrich first\". Coverage and priority leave out excluded and \"Check record\" prospects.")
+    if not_in_data:
+        L += ["", "Not in your prospect file at all: " + "; ".join(f"{n} ({src})" for n, src in not_in_data) + "."]
+    L += ["", "Datapoints that would sharpen the next run:"] + [f"- {n}: {src}" for n, src in EXTRA_DATAPOINTS]
+    L += ["", "## Recommendation candidates", "",
+          "The agent turns these into the final recommendations (see SKILL.md).", ""]
+    for r in recs_out:
+        dec = " **(decision for you)**" if r.get("decision") else ""
+        L.append(f"- **{r['when']}:** {r['what']}{dec}. Why: {r['why']}. Measure: {r['measure']}. "
+                 f"Owner: {r['owner']}. Effort: {r['effort']}.")
+    return "\n".join(L) + "\n"
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--customers", required=True)
+    ap.add_argument("--prospects", required=True)
+    ap.add_argument("--lost")
+    ap.add_argument("--reason-map", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
+                                                       "references", "reason-map.csv"))
+    ap.add_argument("--config")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args(argv)
+    try:
+        result = run(a)
+    except InputError as e:
+        print(json.dumps({"error": str(e)}))
+        return 1
+    print(json.dumps(result, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

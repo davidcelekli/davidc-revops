@@ -1,0 +1,142 @@
+---
+name: revops-data-audit
+description: "Scores CRM data quality from exports: duplicates, blanks, stale and past-due deals, picklist and stage sprawl, orphans. Ranks fixes, proposes merges with rollback, and drafts prevention rules. Read-only. Use for CRM audits or data cleanup."
+---
+
+# RevOps data audit
+
+Answer four questions from a company's own CRM exports: how trustworthy is the data, what exactly
+is broken, how much open pipeline it touches, and which rules stop it coming back. Every issue
+names the record, the check it failed and why.
+
+The skill reads files. It never writes to the CRM, never merges or reassigns anything, and never
+sends records to an enrichment service. Merges come out as proposals with a rollback file that
+the user applies, or doesn't.
+
+## When to use / when not
+
+| Situation | Use |
+|---|---|
+| "How clean is our CRM?", "what should we fix first?", "find our duplicates" | this skill |
+| Before scoring an ICP, balancing territories or forecasting on messy data | this skill first |
+| Coverage, forecast, deal risk on data you trust | `revops-pipeline-forecast` |
+| Discount, approval and billing checks | `revops-deal-desk` |
+| Enriching records from outside data | not this skill; it only reads your files |
+
+## Inputs
+
+| Input | Needed? | Notes |
+|---|---|---|
+| Opportunities (CSV/XLSX) | Required | ID and stage at minimum. Better: name, account ID, owner, amount, close date, created date, last activity (or last modified), stage entered date, next step and next-step date, closed/won flags, push count, loss reason. |
+| Accounts | Recommended | ID, name, website or domain, parent ID, owner, country; type or lifecycle stage and employees or size band help keep conflicting duplicates out of merges. Enables duplicate accounts and hierarchy checks. |
+| Contacts or leads | Recommended | ID, email, account ID, owner; first and last name, last activity, email status (bounces) and opt-out or consent columns if available. Duplicates are matched on normalised email only. |
+| Field list (metadata) | Recommended | Object, field, type, required, created date, picklist values; fill counts, owner, source system and report usage if available. Enables unused-field, picklist, ownership and usage checks. |
+| Users | Recommended | User ID or name, active flag. Enables the inactive-owner check. |
+| Stage settings | Optional | Stage, order or probability, closed and won flags, required fields per stage. Without an order, stage-relative checks are not assessed. |
+| Opportunity contact roles | Optional | Opportunity ID, contact ID. Enables single-threaded and no-contact checks. |
+| Field-owner notes | Optional | Object, field, owner, source system. Overrides the field list. |
+| Trusted source | Optional | Account ID or domain plus industry, employees, country from a source the user trusts. Enables the accuracy score. |
+| `--as-of` date, config JSON | Optional | Thresholds in `references/method.md`. |
+| `--previous` earlier audit folder | Optional | Adds a "Change since last run" table. Without it the report says "first run". |
+
+Column names are matched loosely per object, including Salesforce and HubSpot export names
+(`StageName`, `OwnerId`, `IsActive`, `Deal Stage`, `Deal owner` all work). `templates/` has a
+header-only CSV for every input; the readiness table lists columns that weren't recognised. Dates
+can be ISO, US, day-first or text ("Mar 10, 2026"); the day/month order and the decimal separator
+for amounts are detected once per file. If a required column is missing, ask for it by name;
+don't guess.
+
+## Workflow
+
+1. **Check the files.** Rows per file, columns found and missing, duplicate IDs, date ranges,
+   how open and closed deals are told apart, and where the stage order comes from. Tell the user
+   which checks will be "not assessed" and what would turn each one on.
+2. **Confirm the stage setup.** Ask which stage counts as discovery or qualification, and which
+   stages are late. If there is no stage settings export, ask for the stage order and put it in
+   the config (`stage_order`), or leave those checks not assessed.
+3. **Run the audit:**
+   ```bash
+   python3 scripts/data_audit.py --opportunities opps.csv [--accounts accounts.csv] \
+     [--contacts contacts.csv] [--fields fields.csv] [--users users.csv] [--stages stages.csv] \
+     [--contact-roles roles.csv] [--field-owners owners.csv] [--trusted trusted.csv] \
+     [--config config.json] [--previous last-audit/] --as-of YYYY-MM-DD --out data-audit/
+   ```
+4. **Read the output critically before writing anything:**
+   - Merge proposals: open a few groups. Same-domain accounts in different countries are flagged
+     as hierarchy gaps, not duplicates; check the survivor choice and the reason in each group.
+   - Stale deals: if staleness came from last modified, automation edits can hide stale deals.
+     Say so.
+   - Unused fields: a field filled by an integration or used only in reports may still matter.
+     Ask before proposing to retire it.
+   - Stage share comes from each deal's current stage. A stage deals pass through quickly can
+     look unused. Ask before calling it dead.
+   - Any file that mixes day-first and month-first dates, or decimal commas and points: confirm
+     the format with the user (set `decimal_separator` in the config for amounts).
+   - Likely duplicate deals: same account, similar amount and close date can also be a genuine
+     second deal (a renewal and an expansion). Check with the owner.
+   - If the scorecard says "indicative only", say so in the summary and name the missing inputs.
+   - Groups marked "review, don't merge" disagree on customer status or size; "possible subsidiary"
+     accounts share a domain but not a name. Ask before treating either as a duplicate. Carry every
+     `keep_fields` value (opt-outs, consent) into a merge.
+   - Contact archive list (`archive_proposals.csv`): a proposal only. Check for open deals and
+     legal holds before archiving.
+5. **Write the fix plan and prevention rules** from `fix_plan.csv` and `prevention_rules.md`.
+   Require a field only at the stage where the rep can know the answer.
+6. **Write the recommendations** (format below) from the report's candidates plus what you found
+   in step 4.
+
+## Outputs
+
+Hand back the `data-audit/` folder and a summary in chat:
+
+1. **Scorecard** (`report.md`): overall share of records with no issues, the pipeline-weighted
+   score, the five measured dimensions (completeness, uniqueness, validity, timeliness,
+   integrity), accuracy and usage when their inputs exist, the share of checks that ran per
+   object, and every check not assessed with why. Scores are "indicative only" when under half the
+   checks ran or fewer than 30 records were scored.
+2. **Issues** (`issues.csv`): record ID, object, check, dimension, severity, amount at risk,
+   owner, detail. Emails show only the domain.
+3. **Fix plan** (`fix_plan.csv`): ranked by open amount × stage weight ÷ effort, each with an
+   owner and a success measure ("duplicate accounts: 84 → under 10").
+4. **Prevention rules** (`prevention_rules.md`): validation and duplicate rules, fields required
+   at each stage, scheduled sweeps (push counter, auto-close with manager override), field owners.
+5. **Data dictionary draft** (`data_dictionary_draft.csv`): one row per field, to finish by hand.
+   Template: `references/data-dictionary-template.csv`.
+6. **Merge proposals** (`merge_proposals.csv`) and **rollback** (`merge_rollback.csv`): survivor,
+   records to merge, reason, and every original value a merge would change, by record ID.
+7. **Archive proposals** (`archive_proposals.csv`): contacts with no activity for a year, masked.
+8. **Summary** (`audit_summary.json`): the numbers behind the report, and the change since the
+   previous run when `--previous` is given.
+9. **Recommendations**: at most 3 "this week", the rest "this quarter". Each has what, why (the
+   finding), expected effect as a direction or range (never an invented number), owner, effort
+   (S/M/L) and the measure that shows it worked. Mark policy changes as decisions for the user.
+
+## Rules
+
+- Read-only. Merges, reassignments and field retirements are proposals the user applies.
+- A missing file or column means "not assessed", never a pass and never a violation. A dimension
+  with no assessed check shows no score.
+- Contacts are matched on email, never on name alone. Accounts with no domain are matched on an
+  exact name only, and a group never mixes two real domains or two countries.
+- Label every threshold with its source (`references/method.md`). Never present vendor statistics
+  (data decay rates, duplicate shares) as benchmarks, and don't grade scores as healthy or poor:
+  no published standard exists.
+- Mask emails and phone numbers in everything you write. The rollback file still holds names;
+  tell the user to keep it local. No uploads without the user's go-ahead.
+
+## Anti-patterns
+
+- Bulk-merging on fuzzy name matches without reading the groups.
+- Requiring every field from the first stage. Reps fill early required fields with junk.
+- Deleting unused fields straight away instead of hiding, deprecating and waiting first.
+- Reporting a single "data quality score" without the records and pipeline behind it.
+- Quoting "30% of CRM data decays every year" or similar figures. They have no traceable source.
+
+## References
+
+- `references/method.md`: every check, default threshold, severity, scoring and ranking rule, with
+  its source label; config keys.
+- `references/sources.md`: the research behind each default, with links.
+- `references/data-dictionary-template.csv`: the data dictionary columns with an example row.
+- `templates/`: header-only CSVs for each input (opportunities, accounts, contacts, fields, users,
+  stages, contact roles, field owners, trusted accounts).

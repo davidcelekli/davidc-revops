@@ -1,0 +1,4241 @@
+{
+  "as_of": "2026-12-01",
+  "config": {
+    "size_bands": [
+      100,
+      1000
+    ],
+    "size_labels": [
+      "SMB",
+      "Mid-market",
+      "Enterprise"
+    ],
+    "enterprise_revenue": 250000000,
+    "startup_employees": 50,
+    "startup_funding": [
+      "pre-seed",
+      "seed",
+      "angel",
+      "series a"
+    ],
+    "named_share": 0.05,
+    "named_flag_share": 0.25,
+    "balance_on": "potential",
+    "band_pct": 15,
+    "cv_ok": 0.25,
+    "cv_rebalance": 0.3,
+    "max_min": 1.5,
+    "min_peer_reps": 10,
+    "pipeline_coverage": [
+      3,
+      5
+    ],
+    "disruption_accounts_pct": 10,
+    "disruption_potential_pct": 10,
+    "large_arr": 50000,
+    "tier_shares": [
+      0.2,
+      0.3
+    ],
+    "tier_weights": [
+      3,
+      2,
+      1
+    ],
+    "proxy_employee_cap": 10000,
+    "min_coverage": 0.8,
+    "staff_share": 0.7,
+    "min_group_deals": 20,
+    "min_group_won": 10,
+    "winrate_gap": 10,
+    "retention_gap": 10,
+    "size_ratio": 1.5,
+    "cycle_ratio": 1.5,
+    "fdr_q": 0.05,
+    "permutations": 200,
+    "permutation_cap": 20000,
+    "stop_hits": 10,
+    "seed": 1,
+    "named_min_companies": 20,
+    "ramp_months": 6.2,
+    "expected_attainment": null,
+    "target": null,
+    "rep_attrition_pct": 0,
+    "concentration_share": 40,
+    "quota_ote_range": [
+      4,
+      5
+    ]
+  },
+  "segment_by": [
+    "size_band"
+  ],
+  "balance_on": "potential",
+  "data": {
+    "rows": 569,
+    "accounts": 563,
+    "duplicate_ids": 3,
+    "duplicate_domains": 3,
+    "merged_ids": {
+      "T0564": "T0393",
+      "T0565": "T0214",
+      "T0566": "T0204"
+    },
+    "owner_conflicts": [],
+    "locks_unmatched": [],
+    "locks_applied": 1,
+    "parent_not_in_file": 0,
+    "parent_loops": 0,
+    "loop_ids": [],
+    "companies": 538,
+    "potential_unit": "currency",
+    "potential_proxy_accounts": 75,
+    "potential_missing_accounts": 0,
+    "coverage": {
+      "parent_id": 0.044,
+      "employees": 1.0,
+      "revenue": 1.0,
+      "country": 1.0,
+      "state": 1.0,
+      "zip": 0.59,
+      "industry": 1.0,
+      "sub_industry": 1.0,
+      "naics": 1.0,
+      "use_case": 0.707,
+      "company_type": 0.661,
+      "funding_stage": 1.0,
+      "pipeline": 1.0,
+      "arr": 1.0,
+      "fit_score": 1.0,
+      "potential": 0.867,
+      "engagement": 1.0
+    },
+    "parse_failures": {},
+    "mixed_date_formats": [],
+    "unknown_statuses_as_open": {},
+    "history_rows_unmatched": 0,
+    "closed_deals": 1517,
+    "churned_companies": 29,
+    "not_assessed": []
+  },
+  "segments": {
+    "primary": "size_band",
+    "primary_basis": "outcomes",
+    "secondary": {
+      "scope": "size_band = Enterprise",
+      "dimension": "industry"
+    },
+    "named_tier_needed": true,
+    "named_share": 0.326,
+    "named_tier_assessed": true,
+    "statistics": {
+      "tests": 121,
+      "q": 0.05,
+      "permutations_refined": 2421
+    },
+    "combined_peer_groups": [],
+    "options": [
+      {
+        "scope": "all accounts",
+        "dimension": "size_band",
+        "coverage": 1.0,
+        "groups": 3,
+        "groups_with_full_book": 3,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 9661255.19,
+        "group_potential": {
+          "Enterprise": 127553618.0,
+          "Mid-market": 74835089.0,
+          "SMB": 10158908.0
+        },
+        "group_accounts": {
+          "Enterprise": 119,
+          "Mid-market": 226,
+          "SMB": 193
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.074,
+            "p": 1.0,
+            "by_group": {
+              "Enterprise": 0.29,
+              "Mid-market": 0.216,
+              "SMB": 0.218
+            },
+            "n": {
+              "Enterprise": 524,
+              "Mid-market": 621,
+              "SMB": 372
+            }
+          },
+          "deal_size": {
+            "verdict": "separates",
+            "effect": 6.466,
+            "p": 0.00041,
+            "by_group": {
+              "Enterprise": 274150.0,
+              "Mid-market": 175550.0,
+              "SMB": 42400.0
+            },
+            "n": {
+              "Enterprise": 152,
+              "Mid-market": 134,
+              "SMB": 81
+            }
+          },
+          "cycle": {
+            "verdict": "separates",
+            "effect": 4.391,
+            "p": 0.00041,
+            "by_group": {
+              "Enterprise": 140.5,
+              "Mid-market": 67.5,
+              "SMB": 32.0
+            },
+            "n": {
+              "Enterprise": 152,
+              "Mid-market": 134,
+              "SMB": 81
+            }
+          },
+          "retention": {
+            "verdict": "no clear difference",
+            "effect": 0.065,
+            "p": 1.0,
+            "by_group": {
+              "Enterprise": 0.084,
+              "Mid-market": 0.15,
+              "SMB": 0.085
+            },
+            "n": {
+              "Enterprise": 83,
+              "Mid-market": 107,
+              "SMB": 71
+            }
+          }
+        },
+        "metrics_separating": 2
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "size_class",
+        "coverage": 1.0,
+        "groups": 3,
+        "groups_with_full_book": 2,
+        "potential_in_full_book_groups": 0.965,
+        "staffable": true,
+        "one_book": 9661255.19,
+        "group_potential": {
+          "Commercial": 77575620.0,
+          "Enterprise": 127553618.0,
+          "Startup": 7418377.0
+        },
+        "group_accounts": {
+          "Commercial": 264,
+          "Enterprise": 119,
+          "Startup": 155
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.078,
+            "p": 1.0,
+            "by_group": {
+              "Commercial": 0.213,
+              "Enterprise": 0.29,
+              "Startup": 0.226
+            },
+            "n": {
+              "Commercial": 701,
+              "Enterprise": 524,
+              "Startup": 292
+            }
+          },
+          "deal_size": {
+            "verdict": "separates",
+            "effect": 6.361,
+            "p": 0.00041,
+            "by_group": {
+              "Commercial": 163500.0,
+              "Enterprise": 274150.0,
+              "Startup": 43100.0
+            },
+            "n": {
+              "Commercial": 149,
+              "Enterprise": 152,
+              "Startup": 66
+            }
+          },
+          "cycle": {
+            "verdict": "separates",
+            "effect": 4.323,
+            "p": 0.00041,
+            "by_group": {
+              "Commercial": 64.0,
+              "Enterprise": 140.5,
+              "Startup": 32.5
+            },
+            "n": {
+              "Commercial": 149,
+              "Enterprise": 152,
+              "Startup": 66
+            }
+          },
+          "retention": {
+            "verdict": "no clear difference",
+            "effect": 0.056,
+            "p": 1.0,
+            "by_group": {
+              "Commercial": 0.14,
+              "Enterprise": 0.084,
+              "Startup": 0.088
+            },
+            "n": {
+              "Commercial": 121,
+              "Enterprise": 83,
+              "Startup": 57
+            }
+          }
+        },
+        "metrics_separating": 2
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "region",
+        "coverage": 1.0,
+        "groups": 3,
+        "groups_with_full_book": 3,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 9661255.19,
+        "group_potential": {
+          "APAC": 10484915.0,
+          "EMEA": 58270644.0,
+          "NA": 143792055.0
+        },
+        "group_accounts": {
+          "APAC": 25,
+          "EMEA": 144,
+          "NA": 369
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.02,
+            "p": 1.0,
+            "by_group": {
+              "APAC": 0.236,
+              "EMEA": 0.256,
+              "NA": 0.237
+            },
+            "n": {
+              "APAC": 72,
+              "EMEA": 399,
+              "NA": 1046
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.074,
+            "p": 1.0,
+            "by_group": {
+              "APAC": 174900.0,
+              "EMEA": 187050.0,
+              "NA": 187800.0
+            },
+            "n": {
+              "APAC": 17,
+              "EMEA": 102,
+              "NA": 248
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.096,
+            "p": 1.0,
+            "by_group": {
+              "APAC": 73.0,
+              "EMEA": 80.0,
+              "NA": 79.0
+            },
+            "n": {
+              "APAC": 17,
+              "EMEA": 102,
+              "NA": 248
+            }
+          },
+          "retention": {
+            "verdict": "no clear difference",
+            "effect": 0.053,
+            "p": 1.0,
+            "by_group": {
+              "EMEA": 0.155,
+              "NA": 0.102
+            },
+            "n": {
+              "EMEA": 71,
+              "NA": 177
+            }
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "country",
+        "coverage": 1.0,
+        "groups": 6,
+        "groups_with_full_book": 6,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 9661255.19,
+        "group_potential": {
+          "AU": 10484915.0,
+          "CA": 16345591.0,
+          "DE": 23495604.0,
+          "FR": 20983567.0,
+          "GB": 13791473.0,
+          "US": 127446463.0
+        },
+        "group_accounts": {
+          "AU": 25,
+          "CA": 47,
+          "DE": 52,
+          "FR": 40,
+          "GB": 52,
+          "US": 322
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.063,
+            "p": 1.0,
+            "by_group": {
+              "AU": 0.236,
+              "CA": 0.208,
+              "DE": 0.262,
+              "FR": 0.271,
+              "GB": 0.238,
+              "US": 0.241
+            },
+            "n": {
+              "AU": 72,
+              "CA": 125,
+              "DE": 145,
+              "FR": 107,
+              "GB": 147,
+              "US": 921
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.407,
+            "p": 1.0,
+            "by_group": {
+              "AU": 174900.0,
+              "CA": 162200.0,
+              "DE": 192750.0,
+              "FR": 151300.0,
+              "GB": 212900.0,
+              "US": 188200.0
+            },
+            "n": {
+              "AU": 17,
+              "CA": 26,
+              "DE": 38,
+              "FR": 29,
+              "GB": 35,
+              "US": 222
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.435,
+            "p": 1.0,
+            "by_group": {
+              "AU": 73.0,
+              "CA": 70.0,
+              "DE": 79.5,
+              "FR": 69.0,
+              "GB": 99.0,
+              "US": 79.5
+            },
+            "n": {
+              "AU": 17,
+              "CA": 26,
+              "DE": 38,
+              "FR": 29,
+              "GB": 35,
+              "US": 222
+            }
+          },
+          "retention": {
+            "verdict": "no clear difference",
+            "effect": 0.114,
+            "p": 0.55,
+            "by_group": {
+              "CA": 0.1,
+              "DE": 0.214,
+              "FR": 0.1,
+              "GB": 0.13,
+              "US": 0.102
+            },
+            "n": {
+              "CA": 20,
+              "DE": 28,
+              "FR": 20,
+              "GB": 23,
+              "US": 157
+            }
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "state",
+        "coverage": 1.0,
+        "groups": 11,
+        "groups_with_full_book": 11,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 9661255.19,
+        "group_potential": {
+          "CA-ON": 10048660.0,
+          "DE-BY": 15906078.0,
+          "FR-IDF": 20983567.0,
+          "Other": 38162846.0,
+          "US-CA": 23371312.0,
+          "US-GA": 9897926.0,
+          "US-IL": 19884098.0,
+          "US-MA": 17871184.0,
+          "US-NY": 17587327.0,
+          "US-TX": 17025342.0,
+          "US-WA": 21809274.0
+        },
+        "group_accounts": {
+          "CA-ON": 25,
+          "DE-BY": 28,
+          "FR-IDF": 40,
+          "Other": 123,
+          "US-CA": 45,
+          "US-GA": 39,
+          "US-IL": 41,
+          "US-MA": 45,
+          "US-NY": 49,
+          "US-TX": 43,
+          "US-WA": 60
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.178,
+            "p": 1.0,
+            "by_group": {
+              "AU-NSW": 0.234,
+              "AU-VIC": 0.24,
+              "CA-BC": 0.278,
+              "CA-ON": 0.155,
+              "DE-BE": 0.333,
+              "DE-BY": 0.212,
+              "FR-IDF": 0.271,
+              "GB-ENG": 0.188,
+              "GB-SCT": 0.299,
+              "US-CA": 0.211,
+              "US-GA": 0.265,
+              "US-IL": 0.214,
+              "US-MA": 0.244,
+              "US-NY": 0.259,
+              "US-TX": 0.287,
+              "US-WA": 0.219
+            },
+            "n": {
+              "AU-NSW": 47,
+              "AU-VIC": 25,
+              "CA-BC": 54,
+              "CA-ON": 71,
+              "DE-BE": 60,
+              "DE-BY": 85,
+              "FR-IDF": 107,
+              "GB-ENG": 80,
+              "GB-SCT": 67,
+              "US-CA": 123,
+              "US-GA": 98,
+              "US-IL": 126,
+              "US-MA": 135,
+              "US-NY": 139,
+              "US-TX": 122,
+              "US-WA": 178
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.618,
+            "p": 0.84615,
+            "by_group": {
+              "AU-NSW": 174900.0,
+              "CA-BC": 144400.0,
+              "CA-ON": 180000.0,
+              "DE-BE": 179550.0,
+              "DE-BY": 192750.0,
+              "FR-IDF": 151300.0,
+              "GB-ENG": 187700.0,
+              "GB-SCT": 222050.0,
+              "US-CA": 195550.0,
+              "US-GA": 187400.0,
+              "US-IL": 233700.0,
+              "US-MA": 161600.0,
+              "US-NY": 169500.0,
+              "US-TX": 189000.0,
+              "US-WA": 191800.0
+            },
+            "n": {
+              "AU-NSW": 11,
+              "CA-BC": 15,
+              "CA-ON": 11,
+              "DE-BE": 20,
+              "DE-BY": 18,
+              "FR-IDF": 29,
+              "GB-ENG": 15,
+              "GB-SCT": 20,
+              "US-CA": 26,
+              "US-GA": 26,
+              "US-IL": 27,
+              "US-MA": 33,
+              "US-NY": 36,
+              "US-TX": 35,
+              "US-WA": 39
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.856,
+            "p": 1.0,
+            "by_group": {
+              "AU-NSW": 67.0,
+              "CA-BC": 59.0,
+              "CA-ON": 80.0,
+              "DE-BE": 75.0,
+              "DE-BY": 95.5,
+              "FR-IDF": 69.0,
+              "GB-ENG": 76.0,
+              "GB-SCT": 109.5,
+              "US-CA": 76.5,
+              "US-GA": 80.5,
+              "US-IL": 95.0,
+              "US-MA": 79.0,
+              "US-NY": 88.0,
+              "US-TX": 62.0,
+              "US-WA": 80.0
+            },
+            "n": {
+              "AU-NSW": 11,
+              "CA-BC": 15,
+              "CA-ON": 11,
+              "DE-BE": 20,
+              "DE-BY": 18,
+              "FR-IDF": 29,
+              "GB-ENG": 15,
+              "GB-SCT": 20,
+              "US-CA": 26,
+              "US-GA": 26,
+              "US-IL": 27,
+              "US-MA": 33,
+              "US-NY": 36,
+              "US-TX": 35,
+              "US-WA": 39
+            }
+          },
+          "retention": {
+            "verdict": "no clear difference",
+            "effect": 0.077,
+            "p": 1.0,
+            "by_group": {
+              "FR-IDF": 0.1,
+              "US-CA": 0.048,
+              "US-MA": 0.091,
+              "US-NY": 0.115,
+              "US-TX": 0.115,
+              "US-WA": 0.038
+            },
+            "n": {
+              "FR-IDF": 20,
+              "US-CA": 21,
+              "US-MA": 22,
+              "US-NY": 26,
+              "US-TX": 26,
+              "US-WA": 26
+            }
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "zip3",
+        "coverage": 0.599,
+        "groups": 2,
+        "groups_with_full_book": 2,
+        "potential_in_full_book_groups": 0.6,
+        "staffable": false,
+        "one_book": 9661255.19,
+        "group_potential": {
+          "(missing)": 85101151.0,
+          "Other": 115943063.0,
+          "US 945": 11503400.0
+        },
+        "group_accounts": {
+          "(missing)": 216,
+          "Other": 319,
+          "US 945": 3
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.405,
+            "p": 0.35484,
+            "by_group": {
+              "US 022": 0.5,
+              "US 024": 0.179,
+              "US 104": 0.217,
+              "US 308": 0.409,
+              "US 607": 0.258,
+              "US 757": 0.375,
+              "US 940": 0.25,
+              "US 980": 0.3,
+              "US 981": 0.275,
+              "US 982": 0.167,
+              "US 985": 0.095
+            },
+            "n": {
+              "US 022": 24,
+              "US 024": 28,
+              "US 104": 23,
+              "US 308": 22,
+              "US 607": 31,
+              "US 757": 24,
+              "US 940": 20,
+              "US 980": 20,
+              "US 981": 40,
+              "US 982": 24,
+              "US 985": 21
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.199,
+            "p": 1.0,
+            "by_group": {
+              "US 022": 220050.0,
+              "US 981": 263800.0
+            },
+            "n": {
+              "US 022": 12,
+              "US 981": 11
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.018,
+            "p": 1.0,
+            "by_group": {
+              "US 022": 138.5,
+              "US 981": 141.0
+            },
+            "n": {
+              "US 022": 12,
+              "US 981": 11
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "metro",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 9661255.19,
+        "group_potential": {
+          "(missing)": 212547614.0
+        },
+        "group_accounts": {
+          "(missing)": 538
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          },
+          "deal_size": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "cycle": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "time_zone",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 9661255.19,
+        "group_potential": {
+          "(missing)": 212547614.0
+        },
+        "group_accounts": {
+          "(missing)": 538
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          },
+          "deal_size": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "cycle": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "industry",
+        "coverage": 1.0,
+        "groups": 5,
+        "groups_with_full_book": 5,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 9661255.19,
+        "group_potential": {
+          "Fintech": 28872286.0,
+          "Healthtech": 37431065.0,
+          "Logistics": 68413603.0,
+          "Manufacturing": 34813569.0,
+          "SaaS": 43017092.0
+        },
+        "group_accounts": {
+          "Fintech": 84,
+          "Healthtech": 108,
+          "Logistics": 115,
+          "Manufacturing": 115,
+          "SaaS": 116
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "separates",
+            "effect": 0.158,
+            "p": 0.00124,
+            "by_group": {
+              "Fintech": 0.359,
+              "Healthtech": 0.254,
+              "Logistics": 0.226,
+              "Manufacturing": 0.201,
+              "SaaS": 0.201
+            },
+            "n": {
+              "Fintech": 237,
+              "Healthtech": 307,
+              "Logistics": 345,
+              "Manufacturing": 304,
+              "SaaS": 324
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.329,
+            "p": 1.0,
+            "by_group": {
+              "Fintech": 207800.0,
+              "Healthtech": 169750.0,
+              "Logistics": 198450.0,
+              "Manufacturing": 163600.0,
+              "SaaS": 156400.0
+            },
+            "n": {
+              "Fintech": 85,
+              "Healthtech": 78,
+              "Logistics": 78,
+              "Manufacturing": 61,
+              "SaaS": 65
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.721,
+            "p": 0.00528,
+            "by_group": {
+              "Fintech": 105.0,
+              "Healthtech": 69.5,
+              "Logistics": 82.0,
+              "Manufacturing": 73.0,
+              "SaaS": 61.0
+            },
+            "n": {
+              "Fintech": 85,
+              "Healthtech": 78,
+              "Logistics": 78,
+              "Manufacturing": 61,
+              "SaaS": 65
+            }
+          },
+          "retention": {
+            "verdict": "no clear difference",
+            "effect": 0.051,
+            "p": 1.0,
+            "by_group": {
+              "Fintech": 0.13,
+              "Healthtech": 0.14,
+              "Logistics": 0.089,
+              "Manufacturing": 0.1,
+              "SaaS": 0.096
+            },
+            "n": {
+              "Fintech": 46,
+              "Healthtech": 57,
+              "Logistics": 56,
+              "Manufacturing": 50,
+              "SaaS": 52
+            }
+          }
+        },
+        "metrics_separating": 1
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "sub_industry",
+        "coverage": 1.0,
+        "groups": 11,
+        "groups_with_full_book": 11,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 9661255.19,
+        "group_potential": {
+          "Care delivery": 11819311.0,
+          "Components": 18933120.0,
+          "Dev tools": 13805126.0,
+          "Freight tech": 24391143.0,
+          "HR tech": 14773855.0,
+          "Health data": 16194964.0,
+          "Industrial equipment": 15880449.0,
+          "Other": 27969529.0,
+          "Payments": 10319546.0,
+          "Security": 14438111.0,
+          "Warehousing": 44022460.0
+        },
+        "group_accounts": {
+          "Care delivery": 36,
+          "Components": 56,
+          "Dev tools": 42,
+          "Freight tech": 50,
+          "HR tech": 37,
+          "Health data": 42,
+          "Industrial equipment": 59,
+          "Other": 87,
+          "Payments": 27,
+          "Security": 37,
+          "Warehousing": 65
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "separates",
+            "effect": 0.31,
+            "p": 0.00124,
+            "by_group": {
+              "Care delivery": 0.212,
+              "Components": 0.171,
+              "Dev tools": 0.154,
+              "Freight tech": 0.224,
+              "HR tech": 0.263,
+              "Health data": 0.29,
+              "Industrial equipment": 0.233,
+              "Lending": 0.316,
+              "Payments": 0.289,
+              "Pharmacy tech": 0.25,
+              "Security": 0.202,
+              "Warehousing": 0.228,
+              "Wealth tech": 0.463
+            },
+            "n": {
+              "Care delivery": 104,
+              "Components": 158,
+              "Dev tools": 130,
+              "Freight tech": 143,
+              "HR tech": 95,
+              "Health data": 131,
+              "Industrial equipment": 146,
+              "Lending": 79,
+              "Payments": 76,
+              "Pharmacy tech": 72,
+              "Security": 99,
+              "Warehousing": 202,
+              "Wealth tech": 82
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.74,
+            "p": 0.35484,
+            "by_group": {
+              "Care delivery": 143300.0,
+              "Components": 176900.0,
+              "Dev tools": 130950.0,
+              "Freight tech": 200600.0,
+              "HR tech": 196500.0,
+              "Health data": 198900.0,
+              "Industrial equipment": 121650.0,
+              "Lending": 165400.0,
+              "Payments": 173000.0,
+              "Pharmacy tech": 171100.0,
+              "Security": 144300.0,
+              "Warehousing": 198450.0,
+              "Wealth tech": 211650.0
+            },
+            "n": {
+              "Care delivery": 22,
+              "Components": 27,
+              "Dev tools": 20,
+              "Freight tech": 32,
+              "HR tech": 25,
+              "Health data": 38,
+              "Industrial equipment": 34,
+              "Lending": 25,
+              "Payments": 22,
+              "Pharmacy tech": 18,
+              "Security": 20,
+              "Warehousing": 46,
+              "Wealth tech": 38
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.932,
+            "p": 0.73333,
+            "by_group": {
+              "Care delivery": 59.0,
+              "Components": 80.0,
+              "Dev tools": 61.5,
+              "Freight tech": 69.0,
+              "HR tech": 110.0,
+              "Health data": 79.5,
+              "Industrial equipment": 61.0,
+              "Lending": 88.0,
+              "Payments": 114.0,
+              "Pharmacy tech": 69.5,
+              "Security": 60.5,
+              "Warehousing": 102.0,
+              "Wealth tech": 108.5
+            },
+            "n": {
+              "Care delivery": 22,
+              "Components": 27,
+              "Dev tools": 20,
+              "Freight tech": 32,
+              "HR tech": 25,
+              "Health data": 38,
+              "Industrial equipment": 34,
+              "Lending": 25,
+              "Payments": 22,
+              "Pharmacy tech": 18,
+              "Security": 20,
+              "Warehousing": 46,
+              "Wealth tech": 38
+            }
+          },
+          "retention": {
+            "verdict": "no clear difference",
+            "effect": 0.146,
+            "p": 0.6875,
+            "by_group": {
+              "Components": 0.182,
+              "Freight tech": 0.115,
+              "Health data": 0.083,
+              "Industrial equipment": 0.036,
+              "Warehousing": 0.067
+            },
+            "n": {
+              "Components": 22,
+              "Freight tech": 26,
+              "Health data": 24,
+              "Industrial equipment": 28,
+              "Warehousing": 30
+            }
+          }
+        },
+        "metrics_separating": 1
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "naics",
+        "coverage": 1.0,
+        "groups": 12,
+        "groups_with_full_book": 11,
+        "potential_in_full_book_groups": 0.956,
+        "staffable": true,
+        "one_book": 9661255.19,
+        "group_potential": {
+          "NAICS 333249": 15880449.0,
+          "NAICS 334418": 18933120.0,
+          "NAICS 488510": 24391143.0,
+          "NAICS 493110": 44022460.0,
+          "NAICS 513210": 13805126.0,
+          "NAICS 52": 18552740.0,
+          "NAICS 522320": 10319546.0,
+          "NAICS 541511": 16194964.0,
+          "NAICS 541519": 14438111.0,
+          "NAICS 541612": 14773855.0,
+          "NAICS 621111": 11819311.0,
+          "Other": 9416790.0
+        },
+        "group_accounts": {
+          "NAICS 333249": 59,
+          "NAICS 334418": 56,
+          "NAICS 488510": 50,
+          "NAICS 493110": 65,
+          "NAICS 513210": 42,
+          "NAICS 52": 57,
+          "NAICS 522320": 27,
+          "NAICS 541511": 42,
+          "NAICS 541519": 37,
+          "NAICS 541612": 37,
+          "NAICS 621111": 36,
+          "Other": 30
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "separates",
+            "effect": 0.237,
+            "p": 0.0033,
+            "by_group": {
+              "NAICS 333249": 0.233,
+              "NAICS 334418": 0.171,
+              "NAICS 45": 0.25,
+              "NAICS 488510": 0.224,
+              "NAICS 493110": 0.228,
+              "NAICS 513210": 0.154,
+              "NAICS 52": 0.391,
+              "NAICS 522320": 0.289,
+              "NAICS 541511": 0.29,
+              "NAICS 541519": 0.202,
+              "NAICS 541612": 0.263,
+              "NAICS 621111": 0.212
+            },
+            "n": {
+              "NAICS 333249": 146,
+              "NAICS 334418": 158,
+              "NAICS 45": 72,
+              "NAICS 488510": 143,
+              "NAICS 493110": 202,
+              "NAICS 513210": 130,
+              "NAICS 52": 161,
+              "NAICS 522320": 76,
+              "NAICS 541511": 131,
+              "NAICS 541519": 99,
+              "NAICS 541612": 95,
+              "NAICS 621111": 104
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.72,
+            "p": 0.57895,
+            "by_group": {
+              "NAICS 333249": 121650.0,
+              "NAICS 334418": 176900.0,
+              "NAICS 45": 171100.0,
+              "NAICS 488510": 200600.0,
+              "NAICS 493110": 198450.0,
+              "NAICS 513210": 130950.0,
+              "NAICS 52": 209200.0,
+              "NAICS 522320": 173000.0,
+              "NAICS 541511": 198900.0,
+              "NAICS 541519": 144300.0,
+              "NAICS 541612": 196500.0,
+              "NAICS 621111": 143300.0
+            },
+            "n": {
+              "NAICS 333249": 34,
+              "NAICS 334418": 27,
+              "NAICS 45": 18,
+              "NAICS 488510": 32,
+              "NAICS 493110": 46,
+              "NAICS 513210": 20,
+              "NAICS 52": 63,
+              "NAICS 522320": 22,
+              "NAICS 541511": 38,
+              "NAICS 541519": 20,
+              "NAICS 541612": 25,
+              "NAICS 621111": 22
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.932,
+            "p": 0.61111,
+            "by_group": {
+              "NAICS 333249": 61.0,
+              "NAICS 334418": 80.0,
+              "NAICS 45": 69.5,
+              "NAICS 488510": 69.0,
+              "NAICS 493110": 102.0,
+              "NAICS 513210": 61.5,
+              "NAICS 52": 102.0,
+              "NAICS 522320": 114.0,
+              "NAICS 541511": 79.5,
+              "NAICS 541519": 60.5,
+              "NAICS 541612": 110.0,
+              "NAICS 621111": 59.0
+            },
+            "n": {
+              "NAICS 333249": 34,
+              "NAICS 334418": 27,
+              "NAICS 45": 18,
+              "NAICS 488510": 32,
+              "NAICS 493110": 46,
+              "NAICS 513210": 20,
+              "NAICS 52": 63,
+              "NAICS 522320": 22,
+              "NAICS 541511": 38,
+              "NAICS 541519": 20,
+              "NAICS 541612": 25,
+              "NAICS 621111": 22
+            }
+          },
+          "retention": {
+            "verdict": "no clear difference",
+            "effect": 0.146,
+            "p": 0.55,
+            "by_group": {
+              "NAICS 333249": 0.036,
+              "NAICS 334418": 0.182,
+              "NAICS 488510": 0.115,
+              "NAICS 493110": 0.067,
+              "NAICS 52": 0.176,
+              "NAICS 541511": 0.083
+            },
+            "n": {
+              "NAICS 333249": 28,
+              "NAICS 334418": 22,
+              "NAICS 488510": 26,
+              "NAICS 493110": 30,
+              "NAICS 52": 34,
+              "NAICS 541511": 24
+            }
+          }
+        },
+        "metrics_separating": 1
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "use_case",
+        "coverage": 0.703,
+        "groups": 4,
+        "groups_with_full_book": 4,
+        "potential_in_full_book_groups": 0.695,
+        "staffable": false,
+        "one_book": 9661255.19,
+        "group_potential": {
+          "(missing)": 64827939.0,
+          "Audit readiness": 41842978.0,
+          "Close automation": 34911416.0,
+          "Revenue reconciliation": 42534387.0,
+          "Spend control": 28430894.0
+        },
+        "group_accounts": {
+          "(missing)": 160,
+          "Audit readiness": 94,
+          "Close automation": 93,
+          "Revenue reconciliation": 113,
+          "Spend control": 78
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.058,
+            "p": 1.0,
+            "by_group": {
+              "Audit readiness": 0.219,
+              "Close automation": 0.254,
+              "Revenue reconciliation": 0.274,
+              "Spend control": 0.217
+            },
+            "n": {
+              "Audit readiness": 297,
+              "Close automation": 256,
+              "Revenue reconciliation": 317,
+              "Spend control": 226
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.287,
+            "p": 1.0,
+            "by_group": {
+              "Audit readiness": 189000.0,
+              "Close automation": 165400.0,
+              "Revenue reconciliation": 212800.0,
+              "Spend control": 170100.0
+            },
+            "n": {
+              "Audit readiness": 65,
+              "Close automation": 65,
+              "Revenue reconciliation": 87,
+              "Spend control": 49
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.269,
+            "p": 1.0,
+            "by_group": {
+              "Audit readiness": 85.0,
+              "Close automation": 78.0,
+              "Revenue reconciliation": 83.0,
+              "Spend control": 67.0
+            },
+            "n": {
+              "Audit readiness": 65,
+              "Close automation": 65,
+              "Revenue reconciliation": 87,
+              "Spend control": 49
+            }
+          },
+          "retention": {
+            "verdict": "no clear difference",
+            "effect": 0.183,
+            "p": 0.06077,
+            "by_group": {
+              "Audit readiness": 0.022,
+              "Close automation": 0.089,
+              "Revenue reconciliation": 0.088,
+              "Spend control": 0.205
+            },
+            "n": {
+              "Audit readiness": 45,
+              "Close automation": 45,
+              "Revenue reconciliation": 57,
+              "Spend control": 39
+            }
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "company_type",
+        "coverage": 0.667,
+        "groups": 4,
+        "groups_with_full_book": 4,
+        "potential_in_full_book_groups": 0.603,
+        "staffable": false,
+        "one_book": 9661255.19,
+        "group_potential": {
+          "(missing)": 84470556.0,
+          "AI-native": 34868962.0,
+          "Digital-native": 30500265.0,
+          "Legacy-industrial": 29252468.0,
+          "Traditional": 33455363.0
+        },
+        "group_accounts": {
+          "(missing)": 179,
+          "AI-native": 97,
+          "Digital-native": 85,
+          "Legacy-industrial": 78,
+          "Traditional": 99
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.102,
+            "p": 0.10377,
+            "by_group": {
+              "AI-native": 0.235,
+              "Digital-native": 0.203,
+              "Legacy-industrial": 0.305,
+              "Traditional": 0.246
+            },
+            "n": {
+              "AI-native": 285,
+              "Digital-native": 232,
+              "Legacy-industrial": 246,
+              "Traditional": 256
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.374,
+            "p": 1.0,
+            "by_group": {
+              "AI-native": 163200.0,
+              "Digital-native": 192200.0,
+              "Legacy-industrial": 224300.0,
+              "Traditional": 171600.0
+            },
+            "n": {
+              "AI-native": 67,
+              "Digital-native": 47,
+              "Legacy-industrial": 75,
+              "Traditional": 63
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.787,
+            "p": 0.00838,
+            "by_group": {
+              "AI-native": 61.0,
+              "Digital-native": 79.0,
+              "Legacy-industrial": 109.0,
+              "Traditional": 72.0
+            },
+            "n": {
+              "AI-native": 67,
+              "Digital-native": 47,
+              "Legacy-industrial": 75,
+              "Traditional": 63
+            }
+          },
+          "retention": {
+            "verdict": "no clear difference",
+            "effect": 0.067,
+            "p": 1.0,
+            "by_group": {
+              "AI-native": 0.078,
+              "Digital-native": 0.132,
+              "Legacy-industrial": 0.091,
+              "Traditional": 0.146
+            },
+            "n": {
+              "AI-native": 51,
+              "Digital-native": 38,
+              "Legacy-industrial": 44,
+              "Traditional": 48
+            }
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "named_tier",
+        "coverage": 1.0,
+        "groups": 2,
+        "groups_with_full_book": 2,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 9661255.19,
+        "group_potential": {
+          "Named": 69332182.0,
+          "Territory": 143215433.0
+        },
+        "group_accounts": {
+          "Named": 27,
+          "Territory": 511
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.037,
+            "p": 1.0,
+            "by_group": {
+              "Named": 0.275,
+              "Territory": 0.238
+            },
+            "n": {
+              "Named": 149,
+              "Territory": 1368
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.579,
+            "p": 0.40741,
+            "by_group": {
+              "Named": 277400.0,
+              "Territory": 175650.0
+            },
+            "n": {
+              "Named": 41,
+              "Territory": 326
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.972,
+            "p": 0.275,
+            "by_group": {
+              "Named": 142.0,
+              "Territory": 72.0
+            },
+            "n": {
+              "Named": 41,
+              "Territory": 326
+            }
+          },
+          "retention": {
+            "verdict": "no clear difference",
+            "effect": 0.12,
+            "p": 0.11,
+            "by_group": {
+              "Named": 0.0,
+              "Territory": 0.12
+            },
+            "n": {
+              "Named": 20,
+              "Territory": 241
+            }
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Enterprise",
+        "dimension": "region",
+        "coverage": 1.0,
+        "groups": 3,
+        "groups_with_full_book": 2,
+        "potential_in_full_book_groups": 0.948,
+        "staffable": true,
+        "one_book": 21258936.27,
+        "group_potential": {
+          "EMEA": 35876069.0,
+          "NA": 85104843.0,
+          "Other": 6572705.0
+        },
+        "group_accounts": {
+          "EMEA": 36,
+          "NA": 78,
+          "Other": 5
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.127,
+            "p": 0.55,
+            "by_group": {
+              "APAC": 0.208,
+              "EMEA": 0.336,
+              "NA": 0.276
+            },
+            "n": {
+              "APAC": 24,
+              "EMEA": 149,
+              "NA": 351
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.06,
+            "p": 1.0,
+            "by_group": {
+              "EMEA": 261350.0,
+              "NA": 277000.0
+            },
+            "n": {
+              "EMEA": 50,
+              "NA": 97
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.068,
+            "p": 1.0,
+            "by_group": {
+              "EMEA": 133.0,
+              "NA": 142.0
+            },
+            "n": {
+              "EMEA": 50,
+              "NA": 97
+            }
+          },
+          "retention": {
+            "verdict": "no clear difference",
+            "effect": 0.09,
+            "p": 1.0,
+            "by_group": {
+              "EMEA": 0.148,
+              "NA": 0.058
+            },
+            "n": {
+              "EMEA": 27,
+              "NA": 52
+            }
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Enterprise",
+        "dimension": "country",
+        "coverage": 1.0,
+        "groups": 2,
+        "groups_with_full_book": 2,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 21258936.27,
+        "group_potential": {
+          "Other": 52556475.0,
+          "US": 74997143.0
+        },
+        "group_accounts": {
+          "Other": 52,
+          "US": 67
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.164,
+            "p": 0.78571,
+            "by_group": {
+              "AU": 0.208,
+              "CA": 0.225,
+              "DE": 0.295,
+              "FR": 0.351,
+              "GB": 0.373,
+              "US": 0.283
+            },
+            "n": {
+              "AU": 24,
+              "CA": 40,
+              "DE": 61,
+              "FR": 37,
+              "GB": 51,
+              "US": 311
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.094,
+            "p": 1.0,
+            "by_group": {
+              "DE": 253700.0,
+              "FR": 251100.0,
+              "GB": 274700.0,
+              "US": 271200.0
+            },
+            "n": {
+              "DE": 18,
+              "FR": 13,
+              "GB": 19,
+              "US": 88
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.249,
+            "p": 1.0,
+            "by_group": {
+              "DE": 122.5,
+              "FR": 142.0,
+              "GB": 153.0,
+              "US": 142.0
+            },
+            "n": {
+              "DE": 18,
+              "FR": 13,
+              "GB": 19,
+              "US": 88
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Enterprise",
+        "dimension": "state",
+        "coverage": 1.0,
+        "groups": 1,
+        "groups_with_full_book": 1,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": false,
+        "one_book": 21258936.27,
+        "group_potential": {
+          "Other": 127553618.0
+        },
+        "group_accounts": {
+          "Other": 119
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.287,
+            "p": 0.73333,
+            "by_group": {
+              "CA-ON": 0.161,
+              "DE-BY": 0.222,
+              "FR-IDF": 0.351,
+              "GB-ENG": 0.273,
+              "GB-SCT": 0.448,
+              "US-CA": 0.22,
+              "US-GA": 0.4,
+              "US-IL": 0.298,
+              "US-MA": 0.227,
+              "US-NY": 0.354,
+              "US-TX": 0.211,
+              "US-WA": 0.286
+            },
+            "n": {
+              "CA-ON": 31,
+              "DE-BY": 45,
+              "FR-IDF": 37,
+              "GB-ENG": 22,
+              "GB-SCT": 29,
+              "US-CA": 41,
+              "US-GA": 30,
+              "US-IL": 47,
+              "US-MA": 44,
+              "US-NY": 48,
+              "US-TX": 38,
+              "US-WA": 63
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.352,
+            "p": 1.0,
+            "by_group": {
+              "DE-BY": 253700.0,
+              "FR-IDF": 251100.0,
+              "GB-SCT": 262800.0,
+              "US-GA": 332000.0,
+              "US-IL": 309600.0,
+              "US-MA": 260100.0,
+              "US-NY": 245500.0,
+              "US-WA": 258050.0
+            },
+            "n": {
+              "DE-BY": 10,
+              "FR-IDF": 13,
+              "GB-SCT": 13,
+              "US-GA": 12,
+              "US-IL": 14,
+              "US-MA": 10,
+              "US-NY": 17,
+              "US-WA": 18
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.48,
+            "p": 1.0,
+            "by_group": {
+              "DE-BY": 110.5,
+              "FR-IDF": 142.0,
+              "GB-SCT": 153.0,
+              "US-GA": 131.5,
+              "US-IL": 163.5,
+              "US-MA": 156.0,
+              "US-NY": 141.0,
+              "US-WA": 141.5
+            },
+            "n": {
+              "DE-BY": 10,
+              "FR-IDF": 13,
+              "GB-SCT": 13,
+              "US-GA": 12,
+              "US-IL": 14,
+              "US-MA": 10,
+              "US-NY": 17,
+              "US-WA": 18
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Enterprise",
+        "dimension": "zip3",
+        "coverage": 0.563,
+        "groups": 1,
+        "groups_with_full_book": 1,
+        "potential_in_full_book_groups": 0.588,
+        "staffable": false,
+        "one_book": 21258936.27,
+        "group_potential": {
+          "(missing)": 52556475.0,
+          "Other": 74997143.0
+        },
+        "group_accounts": {
+          "(missing)": 52,
+          "Other": 67
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          },
+          "deal_size": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "cycle": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Enterprise",
+        "dimension": "metro",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 21258936.27,
+        "group_potential": {
+          "(missing)": 127553618.0
+        },
+        "group_accounts": {
+          "(missing)": 119
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          },
+          "deal_size": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "cycle": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Enterprise",
+        "dimension": "time_zone",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 21258936.27,
+        "group_potential": {
+          "(missing)": 127553618.0
+        },
+        "group_accounts": {
+          "(missing)": 119
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          },
+          "deal_size": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "cycle": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Enterprise",
+        "dimension": "industry",
+        "coverage": 1.0,
+        "groups": 3,
+        "groups_with_full_book": 3,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 21258936.27,
+        "group_potential": {
+          "Logistics": 51352182.0,
+          "Other": 47697070.0,
+          "SaaS": 28504366.0
+        },
+        "group_accounts": {
+          "Logistics": 32,
+          "Other": 57,
+          "SaaS": 30
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "separates",
+            "effect": 0.484,
+            "p": 0.00041,
+            "by_group": {
+              "Fintech": 0.676,
+              "Healthtech": 0.216,
+              "Logistics": 0.254,
+              "Manufacturing": 0.25,
+              "SaaS": 0.191
+            },
+            "n": {
+              "Fintech": 74,
+              "Healthtech": 88,
+              "Logistics": 142,
+              "Manufacturing": 84,
+              "SaaS": 136
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.239,
+            "p": 1.0,
+            "by_group": {
+              "Fintech": 279200.0,
+              "Healthtech": 307200.0,
+              "Logistics": 271750.0,
+              "Manufacturing": 248000.0,
+              "SaaS": 252450.0
+            },
+            "n": {
+              "Fintech": 50,
+              "Healthtech": 19,
+              "Logistics": 36,
+              "Manufacturing": 21,
+              "SaaS": 26
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.25,
+            "p": 1.0,
+            "by_group": {
+              "Fintech": 130.0,
+              "Healthtech": 142.0,
+              "Logistics": 155.0,
+              "Manufacturing": 124.0,
+              "SaaS": 128.5
+            },
+            "n": {
+              "Fintech": 50,
+              "Healthtech": 19,
+              "Logistics": 36,
+              "Manufacturing": 21,
+              "SaaS": 26
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 1
+      },
+      {
+        "scope": "size_band = Enterprise",
+        "dimension": "sub_industry",
+        "coverage": 1.0,
+        "groups": 2,
+        "groups_with_full_book": 2,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 21258936.27,
+        "group_potential": {
+          "Other": 92845992.0,
+          "Warehousing": 34707626.0
+        },
+        "group_accounts": {
+          "Other": 100,
+          "Warehousing": 19
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "separates",
+            "effect": 0.694,
+            "p": 0.00041,
+            "by_group": {
+              "Care delivery": 0.056,
+              "Components": 0.255,
+              "Dev tools": 0.148,
+              "Freight tech": 0.204,
+              "HR tech": 0.325,
+              "Health data": 0.34,
+              "Industrial equipment": 0.243,
+              "Lending": 0.571,
+              "Payments": 0.667,
+              "Security": 0.114,
+              "Warehousing": 0.28,
+              "Wealth tech": 0.75
+            },
+            "n": {
+              "Care delivery": 36,
+              "Components": 47,
+              "Dev tools": 61,
+              "Freight tech": 49,
+              "HR tech": 40,
+              "Health data": 47,
+              "Industrial equipment": 37,
+              "Lending": 21,
+              "Payments": 21,
+              "Security": 35,
+              "Warehousing": 93,
+              "Wealth tech": 32
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.341,
+            "p": 1.0,
+            "by_group": {
+              "Components": 228600.0,
+              "Freight tech": 266350.0,
+              "HR tech": 259400.0,
+              "Health data": 306450.0,
+              "Lending": 286700.0,
+              "Payments": 263050.0,
+              "Warehousing": 276650.0,
+              "Wealth tech": 272100.0
+            },
+            "n": {
+              "Components": 12,
+              "Freight tech": 10,
+              "HR tech": 13,
+              "Health data": 16,
+              "Lending": 12,
+              "Payments": 14,
+              "Warehousing": 26,
+              "Wealth tech": 24
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.197,
+            "p": 1.0,
+            "by_group": {
+              "Components": 134.0,
+              "Freight tech": 155.0,
+              "HR tech": 132.0,
+              "Health data": 144.5,
+              "Lending": 129.5,
+              "Payments": 148.0,
+              "Warehousing": 155.0,
+              "Wealth tech": 130.0
+            },
+            "n": {
+              "Components": 12,
+              "Freight tech": 10,
+              "HR tech": 13,
+              "Health data": 16,
+              "Lending": 12,
+              "Payments": 14,
+              "Warehousing": 26,
+              "Wealth tech": 24
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 1
+      },
+      {
+        "scope": "size_band = Enterprise",
+        "dimension": "naics",
+        "coverage": 1.0,
+        "groups": 3,
+        "groups_with_full_book": 3,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 21258936.27,
+        "group_potential": {
+          "NAICS 493110": 34707626.0,
+          "NAICS 541": 28998466.0,
+          "Other": 63847526.0
+        },
+        "group_accounts": {
+          "NAICS 493110": 19,
+          "NAICS 541": 27,
+          "Other": 73
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "separates",
+            "effect": 0.62,
+            "p": 0.00041,
+            "by_group": {
+              "NAICS 33": 0.25,
+              "NAICS 48": 0.204,
+              "NAICS 493110": 0.28,
+              "NAICS 51": 0.148,
+              "NAICS 52": 0.676,
+              "NAICS 541": 0.27,
+              "NAICS 62": 0.056
+            },
+            "n": {
+              "NAICS 33": 84,
+              "NAICS 48": 49,
+              "NAICS 493110": 93,
+              "NAICS 51": 61,
+              "NAICS 52": 74,
+              "NAICS 541": 122,
+              "NAICS 62": 36
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.126,
+            "p": 1.0,
+            "by_group": {
+              "NAICS 33": 248000.0,
+              "NAICS 48": 266350.0,
+              "NAICS 493110": 276650.0,
+              "NAICS 52": 279200.0,
+              "NAICS 541": 275600.0
+            },
+            "n": {
+              "NAICS 33": 21,
+              "NAICS 48": 10,
+              "NAICS 493110": 26,
+              "NAICS 52": 50,
+              "NAICS 541": 33
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.25,
+            "p": 1.0,
+            "by_group": {
+              "NAICS 33": 124.0,
+              "NAICS 48": 155.0,
+              "NAICS 493110": 155.0,
+              "NAICS 52": 130.0,
+              "NAICS 541": 141.0
+            },
+            "n": {
+              "NAICS 33": 21,
+              "NAICS 48": 10,
+              "NAICS 493110": 26,
+              "NAICS 52": 50,
+              "NAICS 541": 33
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 1
+      },
+      {
+        "scope": "size_band = Enterprise",
+        "dimension": "use_case",
+        "coverage": 0.714,
+        "groups": 3,
+        "groups_with_full_book": 3,
+        "potential_in_full_book_groups": 0.679,
+        "staffable": false,
+        "one_book": 21258936.27,
+        "group_potential": {
+          "(missing)": 40969427.0,
+          "Audit readiness": 26575341.0,
+          "Other": 33546019.0,
+          "Revenue reconciliation": 26462830.0
+        },
+        "group_accounts": {
+          "(missing)": 34,
+          "Audit readiness": 23,
+          "Other": 34,
+          "Revenue reconciliation": 28
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.153,
+            "p": 0.25,
+            "by_group": {
+              "Audit readiness": 0.239,
+              "Close automation": 0.325,
+              "Revenue reconciliation": 0.331,
+              "Spend control": 0.177
+            },
+            "n": {
+              "Audit readiness": 117,
+              "Close automation": 83,
+              "Revenue reconciliation": 127,
+              "Spend control": 62
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.364,
+            "p": 1.0,
+            "by_group": {
+              "Audit readiness": 249800.0,
+              "Close automation": 228100.0,
+              "Revenue reconciliation": 311150.0,
+              "Spend control": 251100.0
+            },
+            "n": {
+              "Audit readiness": 28,
+              "Close automation": 27,
+              "Revenue reconciliation": 42,
+              "Spend control": 11
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.279,
+            "p": 1.0,
+            "by_group": {
+              "Audit readiness": 131.0,
+              "Close automation": 129.0,
+              "Revenue reconciliation": 141.5,
+              "Spend control": 165.0
+            },
+            "n": {
+              "Audit readiness": 28,
+              "Close automation": 27,
+              "Revenue reconciliation": 42,
+              "Spend control": 11
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Enterprise",
+        "dimension": "company_type",
+        "coverage": 0.697,
+        "groups": 1,
+        "groups_with_full_book": 1,
+        "potential_in_full_book_groups": 0.548,
+        "staffable": false,
+        "one_book": 21258936.27,
+        "group_potential": {
+          "(missing)": 57657412.0,
+          "Other": 69896206.0
+        },
+        "group_accounts": {
+          "(missing)": 36,
+          "Other": 83
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.157,
+            "p": 0.20755,
+            "by_group": {
+              "AI-native": 0.214,
+              "Digital-native": 0.254,
+              "Legacy-industrial": 0.371,
+              "Traditional": 0.286
+            },
+            "n": {
+              "AI-native": 103,
+              "Digital-native": 67,
+              "Legacy-industrial": 124,
+              "Traditional": 77
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.174,
+            "p": 1.0,
+            "by_group": {
+              "AI-native": 260200.0,
+              "Digital-native": 290600.0,
+              "Legacy-industrial": 268750.0,
+              "Traditional": 305450.0
+            },
+            "n": {
+              "AI-native": 22,
+              "Digital-native": 17,
+              "Legacy-industrial": 46,
+              "Traditional": 22
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.24,
+            "p": 1.0,
+            "by_group": {
+              "AI-native": 138.0,
+              "Digital-native": 129.0,
+              "Legacy-industrial": 160.0,
+              "Traditional": 134.5
+            },
+            "n": {
+              "AI-native": 22,
+              "Digital-native": 17,
+              "Legacy-industrial": 46,
+              "Traditional": 22
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "region",
+        "coverage": 1.0,
+        "groups": 3,
+        "groups_with_full_book": 2,
+        "potential_in_full_book_groups": 0.955,
+        "staffable": true,
+        "one_book": 7483508.85,
+        "group_potential": {
+          "EMEA": 19705349.0,
+          "NA": 51742069.0,
+          "Other": 3387671.0
+        },
+        "group_accounts": {
+          "EMEA": 59,
+          "NA": 157,
+          "Other": 10
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.08,
+            "p": 1.0,
+            "by_group": {
+              "APAC": 0.273,
+              "EMEA": 0.192,
+              "NA": 0.22
+            },
+            "n": {
+              "APAC": 33,
+              "EMEA": 156,
+              "NA": 432
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.05,
+            "p": 1.0,
+            "by_group": {
+              "EMEA": 180150.0,
+              "NA": 171600.0
+            },
+            "n": {
+              "EMEA": 30,
+              "NA": 95
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.061,
+            "p": 1.0,
+            "by_group": {
+              "EMEA": 66.0,
+              "NA": 70.0
+            },
+            "n": {
+              "EMEA": 30,
+              "NA": 95
+            }
+          },
+          "retention": {
+            "verdict": "no clear difference",
+            "effect": 0.046,
+            "p": 1.0,
+            "by_group": {
+              "EMEA": 0.192,
+              "NA": 0.147
+            },
+            "n": {
+              "EMEA": 26,
+              "NA": 75
+            }
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "country",
+        "coverage": 1.0,
+        "groups": 3,
+        "groups_with_full_book": 3,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 7483508.85,
+        "group_potential": {
+          "DE": 8210092.0,
+          "Other": 20282283.0,
+          "US": 46342714.0
+        },
+        "group_accounts": {
+          "DE": 21,
+          "Other": 65,
+          "US": 140
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.133,
+            "p": 0.84615,
+            "by_group": {
+              "AU": 0.273,
+              "CA": 0.234,
+              "DE": 0.172,
+              "FR": 0.14,
+              "GB": 0.255,
+              "US": 0.218
+            },
+            "n": {
+              "AU": 33,
+              "CA": 47,
+              "DE": 58,
+              "FR": 43,
+              "GB": 55,
+              "US": 385
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.447,
+            "p": 1.0,
+            "by_group": {
+              "CA": 127800.0,
+              "DE": 184900.0,
+              "GB": 181400.0,
+              "US": 177150.0
+            },
+            "n": {
+              "CA": 11,
+              "DE": 10,
+              "GB": 14,
+              "US": 84
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.186,
+            "p": 1.0,
+            "by_group": {
+              "CA": 59.0,
+              "DE": 70.0,
+              "GB": 61.5,
+              "US": 70.0
+            },
+            "n": {
+              "CA": 11,
+              "DE": 10,
+              "GB": 14,
+              "US": 84
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "state",
+        "coverage": 1.0,
+        "groups": 3,
+        "groups_with_full_book": 3,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 7483508.85,
+        "group_potential": {
+          "Other": 58905634.0,
+          "US-MA": 8126934.0,
+          "US-NY": 7802521.0
+        },
+        "group_accounts": {
+          "Other": 184,
+          "US-MA": 21,
+          "US-NY": 21
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.173,
+            "p": 0.78571,
+            "by_group": {
+              "AU-NSW": 0.25,
+              "CA-BC": 0.276,
+              "DE-BE": 0.231,
+              "DE-BY": 0.125,
+              "FR-IDF": 0.14,
+              "GB-ENG": 0.235,
+              "GB-SCT": 0.286,
+              "US-CA": 0.224,
+              "US-GA": 0.125,
+              "US-IL": 0.186,
+              "US-MA": 0.298,
+              "US-NY": 0.196,
+              "US-TX": 0.295,
+              "US-WA": 0.169
+            },
+            "n": {
+              "AU-NSW": 28,
+              "CA-BC": 29,
+              "DE-BE": 26,
+              "DE-BY": 32,
+              "FR-IDF": 43,
+              "GB-ENG": 34,
+              "GB-SCT": 21,
+              "US-CA": 49,
+              "US-GA": 32,
+              "US-IL": 59,
+              "US-MA": 57,
+              "US-NY": 56,
+              "US-TX": 61,
+              "US-WA": 71
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.246,
+            "p": 1.0,
+            "by_group": {
+              "US-CA": 178100.0,
+              "US-IL": 170700.0,
+              "US-MA": 156400.0,
+              "US-NY": 163600.0,
+              "US-TX": 194900.0,
+              "US-WA": 176150.0
+            },
+            "n": {
+              "US-CA": 11,
+              "US-IL": 11,
+              "US-MA": 17,
+              "US-NY": 11,
+              "US-TX": 18,
+              "US-WA": 12
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.411,
+            "p": 1.0,
+            "by_group": {
+              "US-CA": 74.0,
+              "US-IL": 56.0,
+              "US-MA": 72.0,
+              "US-NY": 79.0,
+              "US-TX": 65.0,
+              "US-WA": 64.0
+            },
+            "n": {
+              "US-CA": 11,
+              "US-IL": 11,
+              "US-MA": 17,
+              "US-NY": 11,
+              "US-TX": 18,
+              "US-WA": 12
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "zip3",
+        "coverage": 0.619,
+        "groups": 1,
+        "groups_with_full_book": 1,
+        "potential_in_full_book_groups": 0.619,
+        "staffable": false,
+        "one_book": 7483508.85,
+        "group_potential": {
+          "(missing)": 28492374.0,
+          "Other": 46342714.0
+        },
+        "group_accounts": {
+          "(missing)": 86,
+          "Other": 140
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          },
+          "deal_size": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "cycle": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "metro",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 7483508.85,
+        "group_potential": {
+          "(missing)": 74835089.0
+        },
+        "group_accounts": {
+          "(missing)": 226
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          },
+          "deal_size": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "cycle": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "time_zone",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 7483508.85,
+        "group_potential": {
+          "(missing)": 74835089.0
+        },
+        "group_accounts": {
+          "(missing)": 226
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          },
+          "deal_size": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "cycle": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "industry",
+        "coverage": 1.0,
+        "groups": 5,
+        "groups_with_full_book": 5,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 7483508.85,
+        "group_potential": {
+          "Fintech": 13212022.0,
+          "Healthtech": 19531074.0,
+          "Logistics": 15322737.0,
+          "Manufacturing": 15199011.0,
+          "SaaS": 11570245.0
+        },
+        "group_accounts": {
+          "Fintech": 39,
+          "Healthtech": 54,
+          "Logistics": 48,
+          "Manufacturing": 49,
+          "SaaS": 36
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.107,
+            "p": 0.2619,
+            "by_group": {
+              "Fintech": 0.182,
+              "Healthtech": 0.277,
+              "Logistics": 0.218,
+              "Manufacturing": 0.202,
+              "SaaS": 0.17
+            },
+            "n": {
+              "Fintech": 110,
+              "Healthtech": 155,
+              "Logistics": 133,
+              "Manufacturing": 129,
+              "SaaS": 94
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.302,
+            "p": 1.0,
+            "by_group": {
+              "Fintech": 142050.0,
+              "Healthtech": 170700.0,
+              "Logistics": 185000.0,
+              "Manufacturing": 174250.0,
+              "SaaS": 144300.0
+            },
+            "n": {
+              "Fintech": 20,
+              "Healthtech": 43,
+              "Logistics": 29,
+              "Manufacturing": 26,
+              "SaaS": 16
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.174,
+            "p": 1.0,
+            "by_group": {
+              "Fintech": 71.0,
+              "Healthtech": 67.0,
+              "Logistics": 66.0,
+              "Manufacturing": 69.0,
+              "SaaS": 60.5
+            },
+            "n": {
+              "Fintech": 20,
+              "Healthtech": 43,
+              "Logistics": 29,
+              "Manufacturing": 26,
+              "SaaS": 16
+            }
+          },
+          "retention": {
+            "verdict": "no clear difference",
+            "effect": 0.07,
+            "p": 1.0,
+            "by_group": {
+              "Healthtech": 0.206,
+              "Logistics": 0.136,
+              "Manufacturing": 0.136
+            },
+            "n": {
+              "Healthtech": 34,
+              "Logistics": 22,
+              "Manufacturing": 22
+            }
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "sub_industry",
+        "coverage": 1.0,
+        "groups": 3,
+        "groups_with_full_book": 3,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 7483508.85,
+        "group_potential": {
+          "Components": 8158096.0,
+          "Other": 58536794.0,
+          "Warehousing": 8140198.0
+        },
+        "group_accounts": {
+          "Components": 27,
+          "Other": 175,
+          "Warehousing": 24
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.217,
+            "p": 0.5,
+            "by_group": {
+              "Care delivery": 0.3,
+              "Components": 0.176,
+              "Dev tools": 0.107,
+              "Freight tech": 0.254,
+              "HR tech": 0.129,
+              "Health data": 0.255,
+              "Industrial equipment": 0.236,
+              "Lending": 0.211,
+              "Payments": 0.083,
+              "Pharmacy tech": 0.28,
+              "Security": 0.257,
+              "Warehousing": 0.182,
+              "Wealth tech": 0.25
+            },
+            "n": {
+              "Care delivery": 50,
+              "Components": 74,
+              "Dev tools": 28,
+              "Freight tech": 67,
+              "HR tech": 31,
+              "Health data": 55,
+              "Industrial equipment": 55,
+              "Lending": 38,
+              "Payments": 36,
+              "Pharmacy tech": 50,
+              "Security": 35,
+              "Warehousing": 66,
+              "Wealth tech": 36
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.421,
+            "p": 1.0,
+            "by_group": {
+              "Care delivery": 147100.0,
+              "Components": 171600.0,
+              "Freight tech": 209000.0,
+              "Health data": 186700.0,
+              "Industrial equipment": 187700.0,
+              "Pharmacy tech": 176400.0,
+              "Warehousing": 181150.0
+            },
+            "n": {
+              "Care delivery": 15,
+              "Components": 13,
+              "Freight tech": 17,
+              "Health data": 14,
+              "Industrial equipment": 13,
+              "Pharmacy tech": 14,
+              "Warehousing": 12
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.177,
+            "p": 1.0,
+            "by_group": {
+              "Care delivery": 62.0,
+              "Components": 69.0,
+              "Freight tech": 65.0,
+              "Health data": 62.5,
+              "Industrial equipment": 69.0,
+              "Pharmacy tech": 70.5,
+              "Warehousing": 73.0
+            },
+            "n": {
+              "Care delivery": 15,
+              "Components": 13,
+              "Freight tech": 17,
+              "Health data": 14,
+              "Industrial equipment": 13,
+              "Pharmacy tech": 14,
+              "Warehousing": 12
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "naics",
+        "coverage": 1.0,
+        "groups": 5,
+        "groups_with_full_book": 5,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 7483508.85,
+        "group_potential": {
+          "NAICS 334418": 8158096.0,
+          "NAICS 493110": 8140198.0,
+          "NAICS 522": 8310470.0,
+          "NAICS 5415": 9925678.0,
+          "Other": 40300645.0
+        },
+        "group_accounts": {
+          "NAICS 334418": 27,
+          "NAICS 493110": 24,
+          "NAICS 522": 25,
+          "NAICS 5415": 32,
+          "Other": 118
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.193,
+            "p": 0.34375,
+            "by_group": {
+              "NAICS 33": 0.236,
+              "NAICS 334418": 0.176,
+              "NAICS 45": 0.28,
+              "NAICS 48": 0.254,
+              "NAICS 493110": 0.182,
+              "NAICS 51": 0.107,
+              "NAICS 52": 0.25,
+              "NAICS 522": 0.149,
+              "NAICS 54": 0.129,
+              "NAICS 5415": 0.256,
+              "NAICS 62": 0.3
+            },
+            "n": {
+              "NAICS 33": 55,
+              "NAICS 334418": 74,
+              "NAICS 45": 50,
+              "NAICS 48": 67,
+              "NAICS 493110": 66,
+              "NAICS 51": 28,
+              "NAICS 52": 36,
+              "NAICS 522": 74,
+              "NAICS 54": 31,
+              "NAICS 5415": 90,
+              "NAICS 62": 50
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.639,
+            "p": 0.16418,
+            "by_group": {
+              "NAICS 33": 187700.0,
+              "NAICS 334418": 171600.0,
+              "NAICS 45": 176400.0,
+              "NAICS 48": 209000.0,
+              "NAICS 493110": 181150.0,
+              "NAICS 522": 127500.0,
+              "NAICS 5415": 181300.0,
+              "NAICS 62": 147100.0
+            },
+            "n": {
+              "NAICS 33": 13,
+              "NAICS 334418": 13,
+              "NAICS 45": 14,
+              "NAICS 48": 17,
+              "NAICS 493110": 12,
+              "NAICS 522": 11,
+              "NAICS 5415": 23,
+              "NAICS 62": 15
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.279,
+            "p": 1.0,
+            "by_group": {
+              "NAICS 33": 69.0,
+              "NAICS 334418": 69.0,
+              "NAICS 45": 70.5,
+              "NAICS 48": 65.0,
+              "NAICS 493110": 73.0,
+              "NAICS 522": 78.0,
+              "NAICS 5415": 61.0,
+              "NAICS 62": 62.0
+            },
+            "n": {
+              "NAICS 33": 13,
+              "NAICS 334418": 13,
+              "NAICS 45": 14,
+              "NAICS 48": 17,
+              "NAICS 493110": 12,
+              "NAICS 522": 11,
+              "NAICS 5415": 23,
+              "NAICS 62": 15
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "use_case",
+        "coverage": 0.712,
+        "groups": 4,
+        "groups_with_full_book": 4,
+        "potential_in_full_book_groups": 0.727,
+        "staffable": true,
+        "one_book": 7483508.85,
+        "group_potential": {
+          "(missing)": 20420372.0,
+          "Audit readiness": 13893610.0,
+          "Close automation": 15316307.0,
+          "Revenue reconciliation": 14031498.0,
+          "Spend control": 11173303.0
+        },
+        "group_accounts": {
+          "(missing)": 65,
+          "Audit readiness": 42,
+          "Close automation": 42,
+          "Revenue reconciliation": 43,
+          "Spend control": 34
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.041,
+            "p": 1.0,
+            "by_group": {
+              "Audit readiness": 0.217,
+              "Close automation": 0.207,
+              "Revenue reconciliation": 0.248,
+              "Spend control": 0.223
+            },
+            "n": {
+              "Audit readiness": 120,
+              "Close automation": 111,
+              "Revenue reconciliation": 113,
+              "Spend control": 103
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.101,
+            "p": 1.0,
+            "by_group": {
+              "Audit readiness": 182950.0,
+              "Close automation": 188500.0,
+              "Revenue reconciliation": 171150.0,
+              "Spend control": 181500.0
+            },
+            "n": {
+              "Audit readiness": 26,
+              "Close automation": 23,
+              "Revenue reconciliation": 28,
+              "Spend control": 23
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.12,
+            "p": 1.0,
+            "by_group": {
+              "Audit readiness": 62.5,
+              "Close automation": 66.0,
+              "Revenue reconciliation": 65.0,
+              "Spend control": 70.0
+            },
+            "n": {
+              "Audit readiness": 26,
+              "Close automation": 23,
+              "Revenue reconciliation": 28,
+              "Spend control": 23
+            }
+          },
+          "retention": {
+            "verdict": "no clear difference",
+            "effect": 0.15,
+            "p": 0.5,
+            "by_group": {
+              "Audit readiness": 0.05,
+              "Revenue reconciliation": 0.2
+            },
+            "n": {
+              "Audit readiness": 20,
+              "Revenue reconciliation": 20
+            }
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "company_type",
+        "coverage": 0.668,
+        "groups": 4,
+        "groups_with_full_book": 4,
+        "potential_in_full_book_groups": 0.687,
+        "staffable": false,
+        "one_book": 7483508.85,
+        "group_potential": {
+          "(missing)": 23396443.0,
+          "AI-native": 14203595.0,
+          "Digital-native": 13183588.0,
+          "Legacy-industrial": 11553719.0,
+          "Traditional": 12497743.0
+        },
+        "group_accounts": {
+          "(missing)": 75,
+          "AI-native": 40,
+          "Digital-native": 46,
+          "Legacy-industrial": 28,
+          "Traditional": 37
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.151,
+            "p": 0.10476,
+            "by_group": {
+              "AI-native": 0.246,
+              "Digital-native": 0.146,
+              "Legacy-industrial": 0.297,
+              "Traditional": 0.229
+            },
+            "n": {
+              "AI-native": 114,
+              "Digital-native": 130,
+              "Legacy-industrial": 74,
+              "Traditional": 96
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.098,
+            "p": 1.0,
+            "by_group": {
+              "AI-native": 169700.0,
+              "Digital-native": 186400.0,
+              "Legacy-industrial": 175550.0,
+              "Traditional": 174750.0
+            },
+            "n": {
+              "AI-native": 28,
+              "Digital-native": 19,
+              "Legacy-industrial": 22,
+              "Traditional": 22
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.296,
+            "p": 1.0,
+            "by_group": {
+              "AI-native": 57.5,
+              "Digital-native": 73.0,
+              "Legacy-industrial": 74.5,
+              "Traditional": 68.5
+            },
+            "n": {
+              "AI-native": 28,
+              "Digital-native": 19,
+              "Legacy-industrial": 22,
+              "Traditional": 22
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = SMB",
+        "dimension": "region",
+        "coverage": 1.0,
+        "groups": 3,
+        "groups_with_full_book": 2,
+        "potential_in_full_book_groups": 0.948,
+        "staffable": true,
+        "one_book": 1693151.35,
+        "group_potential": {
+          "EMEA": 2689226.0,
+          "NA": 6945143.0,
+          "Other": 524539.0
+        },
+        "group_accounts": {
+          "EMEA": 49,
+          "NA": 134,
+          "Other": 10
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.021,
+            "p": 1.0,
+            "by_group": {
+              "EMEA": 0.234,
+              "NA": 0.213
+            },
+            "n": {
+              "EMEA": 94,
+              "NA": 263
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.035,
+            "p": 1.0,
+            "by_group": {
+              "EMEA": 41650.0,
+              "NA": 43100.0
+            },
+            "n": {
+              "EMEA": 22,
+              "NA": 56
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.097,
+            "p": 1.0,
+            "by_group": {
+              "EMEA": 34.0,
+              "NA": 31.0
+            },
+            "n": {
+              "EMEA": 22,
+              "NA": 56
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = SMB",
+        "dimension": "country",
+        "coverage": 1.0,
+        "groups": 2,
+        "groups_with_full_book": 2,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 1693151.35,
+        "group_potential": {
+          "Other": 4052302.0,
+          "US": 6106606.0
+        },
+        "group_accounts": {
+          "Other": 78,
+          "US": 115
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "separates",
+            "effect": 0.336,
+            "p": 0.00289,
+            "by_group": {
+              "CA": 0.158,
+              "DE": 0.385,
+              "FR": 0.37,
+              "GB": 0.049,
+              "US": 0.222
+            },
+            "n": {
+              "CA": 38,
+              "DE": 26,
+              "FR": 27,
+              "GB": 41,
+              "US": 225
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.082,
+            "p": 1.0,
+            "by_group": {
+              "DE": 43400.0,
+              "FR": 40100.0,
+              "US": 43100.0
+            },
+            "n": {
+              "DE": 10,
+              "FR": 10,
+              "US": 50
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.111,
+            "p": 1.0,
+            "by_group": {
+              "DE": 35.0,
+              "FR": 33.0,
+              "US": 31.5
+            },
+            "n": {
+              "DE": 10,
+              "FR": 10,
+              "US": 50
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 1
+      },
+      {
+        "scope": "size_band = SMB",
+        "dimension": "state",
+        "coverage": 1.0,
+        "groups": 1,
+        "groups_with_full_book": 1,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": false,
+        "one_book": 1693151.35,
+        "group_potential": {
+          "Other": 10158908.0
+        },
+        "group_accounts": {
+          "Other": 193
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.35,
+            "p": 0.08943,
+            "by_group": {
+              "CA-ON": 0.136,
+              "FR-IDF": 0.37,
+              "GB-ENG": 0.042,
+              "US-CA": 0.182,
+              "US-GA": 0.278,
+              "US-IL": 0.1,
+              "US-MA": 0.176,
+              "US-NY": 0.229,
+              "US-TX": 0.391,
+              "US-WA": 0.205
+            },
+            "n": {
+              "CA-ON": 22,
+              "FR-IDF": 27,
+              "GB-ENG": 24,
+              "US-CA": 33,
+              "US-GA": 36,
+              "US-IL": 20,
+              "US-MA": 34,
+              "US-NY": 35,
+              "US-TX": 23,
+              "US-WA": 44
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.198,
+            "p": 1.0,
+            "by_group": {
+              "FR-IDF": 40100.0,
+              "US-GA": 48050.0
+            },
+            "n": {
+              "FR-IDF": 10,
+              "US-GA": 10
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.061,
+            "p": 1.0,
+            "by_group": {
+              "FR-IDF": 33.0,
+              "US-GA": 35.0
+            },
+            "n": {
+              "FR-IDF": 10,
+              "US-GA": 10
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = SMB",
+        "dimension": "zip3",
+        "coverage": 0.596,
+        "groups": 1,
+        "groups_with_full_book": 1,
+        "potential_in_full_book_groups": 0.601,
+        "staffable": false,
+        "one_book": 1693151.35,
+        "group_potential": {
+          "(missing)": 4052302.0,
+          "Other": 6106606.0
+        },
+        "group_accounts": {
+          "(missing)": 78,
+          "Other": 115
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          },
+          "deal_size": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "cycle": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = SMB",
+        "dimension": "metro",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 1693151.35,
+        "group_potential": {
+          "(missing)": 10158908.0
+        },
+        "group_accounts": {
+          "(missing)": 193
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          },
+          "deal_size": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "cycle": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = SMB",
+        "dimension": "time_zone",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 1693151.35,
+        "group_potential": {
+          "(missing)": 10158908.0
+        },
+        "group_accounts": {
+          "(missing)": 193
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          },
+          "deal_size": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "cycle": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = SMB",
+        "dimension": "industry",
+        "coverage": 1.0,
+        "groups": 4,
+        "groups_with_full_book": 4,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 1693151.35,
+        "group_potential": {
+          "Logistics": 1738684.0,
+          "Manufacturing": 2614884.0,
+          "Other": 2862859.0,
+          "SaaS": 2942482.0
+        },
+        "group_accounts": {
+          "Logistics": 35,
+          "Manufacturing": 45,
+          "Other": 63,
+          "SaaS": 50
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.129,
+            "p": 0.2619,
+            "by_group": {
+              "Fintech": 0.283,
+              "Healthtech": 0.25,
+              "Logistics": 0.186,
+              "Manufacturing": 0.154,
+              "SaaS": 0.245
+            },
+            "n": {
+              "Fintech": 53,
+              "Healthtech": 64,
+              "Logistics": 70,
+              "Manufacturing": 91,
+              "SaaS": 94
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.178,
+            "p": 1.0,
+            "by_group": {
+              "Fintech": 40000.0,
+              "Healthtech": 39950.0,
+              "Logistics": 42300.0,
+              "Manufacturing": 47050.0,
+              "SaaS": 42400.0
+            },
+            "n": {
+              "Fintech": 15,
+              "Healthtech": 16,
+              "Logistics": 13,
+              "Manufacturing": 14,
+              "SaaS": 23
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.365,
+            "p": 1.0,
+            "by_group": {
+              "Fintech": 35.0,
+              "Healthtech": 33.0,
+              "Logistics": 26.0,
+              "Manufacturing": 35.5,
+              "SaaS": 30.0
+            },
+            "n": {
+              "Fintech": 15,
+              "Healthtech": 16,
+              "Logistics": 13,
+              "Manufacturing": 14,
+              "SaaS": 23
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = SMB",
+        "dimension": "sub_industry",
+        "coverage": 1.0,
+        "groups": 1,
+        "groups_with_full_book": 1,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": false,
+        "one_book": 1693151.35,
+        "group_potential": {
+          "Other": 10158908.0
+        },
+        "group_accounts": {
+          "Other": 193
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.279,
+            "p": 0.33333,
+            "by_group": {
+              "Components": 0.054,
+              "Dev tools": 0.195,
+              "Freight tech": 0.185,
+              "HR tech": 0.333,
+              "Health data": 0.276,
+              "Industrial equipment": 0.222,
+              "Lending": 0.25,
+              "Security": 0.241,
+              "Warehousing": 0.186
+            },
+            "n": {
+              "Components": 37,
+              "Dev tools": 41,
+              "Freight tech": 27,
+              "HR tech": 24,
+              "Health data": 29,
+              "Industrial equipment": 54,
+              "Lending": 20,
+              "Security": 29,
+              "Warehousing": 43
+            }
+          },
+          "deal_size": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "cycle": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 10+ records"
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = SMB",
+        "dimension": "naics",
+        "coverage": 1.0,
+        "groups": 3,
+        "groups_with_full_book": 3,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": true,
+        "one_book": 1693151.35,
+        "group_potential": {
+          "NAICS 33": 2614884.0,
+          "NAICS 541": 2507622.0,
+          "Other": 5036402.0
+        },
+        "group_accounts": {
+          "NAICS 33": 45,
+          "NAICS 541": 45,
+          "Other": 103
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.129,
+            "p": 0.18333,
+            "by_group": {
+              "NAICS 33": 0.154,
+              "NAICS 48": 0.185,
+              "NAICS 49": 0.186,
+              "NAICS 51": 0.195,
+              "NAICS 52": 0.283,
+              "NAICS 541": 0.28
+            },
+            "n": {
+              "NAICS 33": 91,
+              "NAICS 48": 27,
+              "NAICS 49": 43,
+              "NAICS 51": 41,
+              "NAICS 52": 53,
+              "NAICS 541": 82
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.206,
+            "p": 1.0,
+            "by_group": {
+              "NAICS 33": 47050.0,
+              "NAICS 52": 40000.0,
+              "NAICS 541": 39000.0
+            },
+            "n": {
+              "NAICS 33": 14,
+              "NAICS 52": 15,
+              "NAICS 541": 23
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.109,
+            "p": 1.0,
+            "by_group": {
+              "NAICS 33": 35.5,
+              "NAICS 52": 35.0,
+              "NAICS 541": 32.0
+            },
+            "n": {
+              "NAICS 33": 14,
+              "NAICS 52": 15,
+              "NAICS 541": 23
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = SMB",
+        "dimension": "use_case",
+        "coverage": 0.684,
+        "groups": 3,
+        "groups_with_full_book": 3,
+        "potential_in_full_book_groups": 0.662,
+        "staffable": false,
+        "one_book": 1693151.35,
+        "group_potential": {
+          "(missing)": 3438140.0,
+          "Close automation": 1749030.0,
+          "Other": 2931678.0,
+          "Revenue reconciliation": 2040059.0
+        },
+        "group_accounts": {
+          "(missing)": 61,
+          "Close automation": 31,
+          "Other": 59,
+          "Revenue reconciliation": 42
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.063,
+            "p": 1.0,
+            "by_group": {
+              "Audit readiness": 0.183,
+              "Close automation": 0.242,
+              "Revenue reconciliation": 0.221,
+              "Spend control": 0.246
+            },
+            "n": {
+              "Audit readiness": 60,
+              "Close automation": 62,
+              "Revenue reconciliation": 77,
+              "Spend control": 61
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.241,
+            "p": 1.0,
+            "by_group": {
+              "Audit readiness": 38100.0,
+              "Close automation": 47300.0,
+              "Revenue reconciliation": 42100.0,
+              "Spend control": 41700.0
+            },
+            "n": {
+              "Audit readiness": 11,
+              "Close automation": 15,
+              "Revenue reconciliation": 17,
+              "Spend control": 15
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.129,
+            "p": 1.0,
+            "by_group": {
+              "Audit readiness": 33.0,
+              "Close automation": 31.0,
+              "Revenue reconciliation": 35.0,
+              "Spend control": 35.0
+            },
+            "n": {
+              "Audit readiness": 11,
+              "Close automation": 15,
+              "Revenue reconciliation": 17,
+              "Spend control": 15
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = SMB",
+        "dimension": "company_type",
+        "coverage": 0.648,
+        "groups": 3,
+        "groups_with_full_book": 3,
+        "potential_in_full_book_groups": 0.664,
+        "staffable": false,
+        "one_book": 1693151.35,
+        "group_potential": {
+          "(missing)": 3416701.0,
+          "AI-native": 1864267.0,
+          "Other": 2651472.0,
+          "Traditional": 2226468.0
+        },
+        "group_accounts": {
+          "(missing)": 68,
+          "AI-native": 34,
+          "Other": 47,
+          "Traditional": 44
+        },
+        "outcomes": {
+          "win_rate": {
+            "verdict": "no clear difference",
+            "effect": 0.168,
+            "p": 0.37931,
+            "by_group": {
+              "AI-native": 0.25,
+              "Digital-native": 0.314,
+              "Legacy-industrial": 0.146,
+              "Traditional": 0.229
+            },
+            "n": {
+              "AI-native": 68,
+              "Digital-native": 35,
+              "Legacy-industrial": 48,
+              "Traditional": 83
+            }
+          },
+          "deal_size": {
+            "verdict": "no clear difference",
+            "effect": 1.302,
+            "p": 1.0,
+            "by_group": {
+              "AI-native": 49600.0,
+              "Digital-native": 38100.0,
+              "Traditional": 41000.0
+            },
+            "n": {
+              "AI-native": 17,
+              "Digital-native": 11,
+              "Traditional": 19
+            }
+          },
+          "cycle": {
+            "verdict": "no clear difference",
+            "effect": 1.25,
+            "p": 1.0,
+            "by_group": {
+              "AI-native": 30.0,
+              "Digital-native": 28.0,
+              "Traditional": 35.0
+            },
+            "n": {
+              "AI-native": 17,
+              "Digital-native": 11,
+              "Traditional": 19
+            }
+          },
+          "retention": {
+            "verdict": "not assessed",
+            "why": "fewer than 2 groups with 20+ records"
+          }
+        },
+        "metrics_separating": 0
+      }
+    ]
+  },
+  "balance": {
+    "before": {
+      "Enterprise": {
+        "reps": 6,
+        "mean": 21039452.939999998,
+        "cv": 0.109,
+        "max_min": 1.38,
+        "outside_band": 1,
+        "indicative": true,
+        "verdict": "rebalance"
+      },
+      "Mid-market": {
+        "reps": 10,
+        "mean": 7103649.017999999,
+        "cv": 0.176,
+        "max_min": 1.8,
+        "outside_band": 2,
+        "indicative": false,
+        "verdict": "rebalance"
+      },
+      "SMB": {
+        "reps": 6,
+        "mean": 1688501.3500000003,
+        "cv": 0.043,
+        "max_min": 1.12,
+        "outside_band": 0,
+        "indicative": true,
+        "verdict": "fine"
+      }
+    },
+    "after": {
+      "Enterprise": {
+        "reps": 6,
+        "mean": 21039452.939999998,
+        "cv": 0.082,
+        "max_min": 1.27,
+        "outside_band": 0,
+        "indicative": true,
+        "verdict": "fine"
+      },
+      "Mid-market": {
+        "reps": 10,
+        "mean": 7103649.017999999,
+        "cv": 0.071,
+        "max_min": 1.24,
+        "outside_band": 0,
+        "indicative": false,
+        "verdict": "fine"
+      },
+      "SMB": {
+        "reps": 6,
+        "mean": 1688501.3500000003,
+        "cv": 0.043,
+        "max_min": 1.12,
+        "outside_band": 0,
+        "indicative": true,
+        "verdict": "fine"
+      }
+    },
+    "stop_reasons": {
+      "Enterprise": "thresholds met",
+      "Mid-market": "thresholds met",
+      "SMB": "thresholds met"
+    }
+  },
+  "moves": {
+    "balance": 8,
+    "balance_accounts": 8,
+    "roll_up": 3,
+    "held": 1,
+    "handover_notes": 2
+  },
+  "capacity": {
+    "target": 30000000.0,
+    "reps_active": 22,
+    "reps_with_quota": 22,
+    "reference": {
+      "reps_at_quota": "48% (Bridge Group 2026)",
+      "median_saas_quota": 875000,
+      "average_ramp_months": 6.2,
+      "quota_to_ote_note": "roughly 4-5x (Bridge Group 2026: 4.6x across B2B)"
+    },
+    "trailing_12m": {
+      "R01": {
+        "bookings": 1439600.0,
+        "attainment": 1.2
+      },
+      "R02": {
+        "bookings": 731100.0,
+        "attainment": 0.609
+      },
+      "R03": {
+        "bookings": 1714100.0,
+        "attainment": 1.428
+      },
+      "R04": {
+        "bookings": 1126300.0,
+        "attainment": 0.939
+      },
+      "R05": {
+        "bookings": 1737900.0,
+        "attainment": 1.448
+      },
+      "R06": {
+        "bookings": 1177100.0,
+        "attainment": 0.981
+      },
+      "R07": {
+        "bookings": 1023400.0,
+        "attainment": 0.853
+      },
+      "R08": {
+        "bookings": 1959400.0,
+        "attainment": 1.633
+      },
+      "R09": {
+        "bookings": 549900.0,
+        "attainment": 0.458
+      },
+      "R10": {
+        "bookings": 1097300.0,
+        "attainment": 0.914
+      },
+      "R11": {
+        "bookings": 4390200.0,
+        "attainment": 1.568
+      },
+      "R12": {
+        "bookings": 2901600.0,
+        "attainment": 1.036
+      },
+      "R13": {
+        "bookings": 3502700.0,
+        "attainment": 1.251
+      },
+      "R14": {
+        "bookings": 2280000.0,
+        "attainment": 0.814
+      },
+      "R15": {
+        "bookings": 2028600.0,
+        "attainment": 0.725
+      },
+      "R16": {
+        "bookings": 4225500.0,
+        "attainment": 1.509
+      },
+      "R17": {
+        "bookings": 462200.0,
+        "attainment": 1.027
+      },
+      "R18": {
+        "bookings": 257800.0,
+        "attainment": 0.573
+      },
+      "R19": {
+        "bookings": 379300.0,
+        "attainment": 0.843
+      },
+      "R20": {
+        "bookings": 413100.0,
+        "attainment": 0.918
+      },
+      "R21": {
+        "bookings": 202900.0,
+        "attainment": 0.451
+      },
+      "R22": {
+        "bookings": 252200.0,
+        "attainment": 0.56
+      }
+    },
+    "trailing_attainment": {
+      "R01": 1.2,
+      "R02": 0.609,
+      "R03": 1.428,
+      "R04": 0.939,
+      "R05": 1.448,
+      "R06": 0.981,
+      "R07": 0.853,
+      "R08": 1.633,
+      "R09": 0.458,
+      "R11": 1.568,
+      "R12": 1.036,
+      "R13": 1.251,
+      "R14": 0.814,
+      "R15": 0.725,
+      "R16": 1.509,
+      "R17": 1.027,
+      "R18": 0.573,
+      "R19": 0.843,
+      "R20": 0.918,
+      "R21": 0.451,
+      "R22": 0.56
+    },
+    "attainment": 0.939,
+    "attainment_source": "trailing 12 months, median of ramped reps",
+    "attrition": {
+      "rate": 0,
+      "source": "none assumed (user input, default 0)",
+      "expected_departures": 0,
+      "backfills": 0,
+      "capacity_lost": 0.0
+    },
+    "gross_capacity": 29429650.0,
+    "capacity": 29429650.0,
+    "quota_to_ote": 4.62,
+    "median_quota": 1200000.0,
+    "quota_to_target": 1.05,
+    "gap": 570350.0,
+    "hires": [
+      {
+        "start": "beginning of the plan year",
+        "contribution_each": 834190.0,
+        "hires_for_gap": 1,
+        "backfills": 0,
+        "hires_needed": 1
+      },
+      {
+        "start": "beginning of Q2",
+        "contribution_each": 553112.0,
+        "hires_for_gap": 2,
+        "backfills": 0,
+        "hires_needed": 2
+      },
+      {
+        "start": "beginning of Q3",
+        "contribution_each": 273029.0,
+        "hires_for_gap": 3,
+        "backfills": 0,
+        "hires_needed": 3
+      },
+      {
+        "start": "beginning of Q4",
+        "contribution_each": 69128.0,
+        "hires_for_gap": 9,
+        "backfills": 0,
+        "hires_needed": 9
+      }
+    ],
+    "status": "gap"
+  },
+  "rules_of_engagement": {
+    "multinational_companies": 14,
+    "unowned_companies": 6,
+    "leaving_reps": [
+      "R23"
+    ],
+    "split_companies": 3
+  },
+  "recommendations": [
+    {
+      "when": "this week",
+      "what": "Move 3 subsidiaries to their parent's rep; hold 1 until their open deal closes",
+      "why": "3 companies are split across reps; one company should have one owner",
+      "measure": "companies with more than one owner",
+      "owner": "RevOps",
+      "effort": "S"
+    },
+    {
+      "when": "this week",
+      "what": "Decide how to cover the books of reps marked inactive (R23): split now, hold for the backfill, or move strategic accounts now",
+      "why": "10 companies sit with reps who are leaving",
+      "measure": "days any active account goes without an owner",
+      "owner": "sales leader",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "when": "this week",
+      "what": "Assign the 6 companies with no owner",
+      "why": "no active account should be unowned for more than a week",
+      "measure": "unowned companies",
+      "owner": "RevOps",
+      "effort": "S"
+    },
+    {
+      "when": "this quarter",
+      "what": "Apply the 2 proposed balance moves in Enterprise at the start of the next quarter",
+      "why": "1 of 6 reps sit outside the \u00b115% band on potential (worst: R12 at +19%); CV 0.109; fewer than 10 reps, so indicative only",
+      "measure": "reps inside the \u00b115% band and CV in Enterprise after the moves",
+      "owner": "RevOps and sales leader",
+      "effort": "M",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Apply the 6 proposed balance moves in Mid-market at the start of the next quarter",
+      "why": "2 of 10 reps sit outside the \u00b115% band on potential (worst: R03 at +44%); CV 0.176",
+      "measure": "reps inside the \u00b115% band and CV in Mid-market after the moves",
+      "owner": "RevOps and sales leader",
+      "effort": "M",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Within size_band = Enterprise, specialise by industry",
+      "why": "it separates outcomes there: win rate 68% in Fintech vs 19% in SaaS, and each group can carry a full book",
+      "measure": "win rate by group two quarters after the change",
+      "owner": "sales leader",
+      "effort": "L",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Consider a named-account owner or a co-owner for T0313 (Ashyarpoint) in R15's book",
+      "why": "it holds 50% of R15's potential, so one account decides the book",
+      "measure": "largest company's share of the book",
+      "owner": "sales leader",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Carve out a named-account tier for the top 27 companies by potential",
+      "why": "they hold 33% of all potential",
+      "measure": "coverage and pipeline on named accounts",
+      "owner": "sales leader",
+      "effort": "M",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Hire 1 rep starting at the beginning of the plan year (or 2 if they start at the beginning of Q2)",
+      "why": "capacity $29,429,650 vs target $30,000,000: a gap of $570,350",
+      "measure": "capacity vs target each quarter",
+      "owner": "sales leader and finance",
+      "effort": "L",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Fill use_case and company_type from each company's website (labelled inferred)",
+      "why": "these dimensions can't be judged at their current coverage",
+      "measure": "field coverage",
+      "owner": "RevOps",
+      "effort": "M"
+    },
+    {
+      "when": "this quarter",
+      "what": "Review pipeline generation for the 11 reps under 3x pipeline to quota",
+      "why": "R01, R06, R07, R08, R09, R17... are below 3x",
+      "measure": "pipeline / quota per rep",
+      "owner": "sales leader",
+      "effort": "M"
+    }
+  ]
+}

@@ -1,0 +1,2601 @@
+#!/usr/bin/env python3
+"""Audit CRM data quality from exports: score it, list every issue, rank the fixes, and propose
+rules that stop the issues coming back. Read-only: reads files, writes a report folder.
+
+Standard library only (openpyxl for .xlsx if installed). No network. Never writes to a CRM;
+merges come out as proposals with a rollback file.
+
+    python3 data_audit.py --opportunities opps.csv [--accounts accounts.csv] \
+        [--contacts contacts.csv] [--fields fields.csv] [--users users.csv] [--stages stages.csv] \
+        [--contact-roles roles.csv] [--field-owners owners.csv] [--trusted trusted_accounts.csv] \
+        [--config config.json] [--previous earlier-audit/] [--as-of 2026-11-30] --out data-audit/
+
+Writes to --out:
+  report.md                 scorecard, top issues, fix plan, prevention rules, recommendation candidates
+  issues.csv                one row per issue: record, object, check, severity, amount at risk, owner
+  fix_plan.csv              fixes ranked by open amount x stage weight / effort
+  prevention_rules.md       validation rules, required-at-stage fields, scheduled sweeps, field owners
+  data_dictionary_draft.csv one row per field, to finish by hand
+  merge_proposals.csv       duplicate groups: survivor, records to merge, reason (proposals only)
+  merge_rollback.csv        original values of every record a merge would touch
+  archive_proposals.csv     contacts with no activity for a year (proposals only)
+  audit_summary.json        the numbers behind the report
+
+Any check whose input is missing is reported as "not assessed", never guessed. Email addresses
+are masked to their domain in every output. Exit codes: 0 ok, 1 bad input.
+"""
+
+import argparse
+import csv
+import datetime as dt
+import json
+import math
+import os
+import re
+import statistics
+import sys
+from collections import Counter, defaultdict
+
+ALIASES = {
+    # names are matched after normalising headers (lowercase, non-alphanumerics to "_"), so "OwnerId" is
+    # "ownerid" and "Deal owner" is "deal_owner". Salesforce and HubSpot export names are included.
+    "opportunity": {
+        "id": ["opportunity_id", "opp_id", "deal_id", "id", "record_id", "opportunityid"],
+        "name": ["opportunity_name", "deal_name", "name"],
+        "account_id": ["account_id", "accountid", "company_id", "associated_company_id", "associated_company_ids",
+                       "associated_company"],
+        "owner": ["owner", "owner_id", "ownerid", "opportunity_owner", "owner_name", "deal_owner", "hubspot_owner",
+                  "hubspot_owner_id", "rep"],
+        "stage": ["stage", "stage_name", "deal_stage", "stagename", "dealstage"],
+        "amount": ["amount", "opportunity_amount", "deal_amount", "value"],
+        "close_date": ["close_date", "closedate", "expected_close_date"],
+        "created_date": ["created_date", "createddate", "created_at", "create_date", "createdate"],
+        "last_activity": ["last_activity_date", "last_activity", "lastactivitydate", "last_contacted",
+                          "notes_last_updated"],
+        "last_modified": ["last_modified_date", "last_modified", "lastmodifieddate", "updated_at",
+                          "systemmodstamp"],
+        "stage_entered": ["stage_entered_date", "last_stage_change_date", "stage_change_date",
+                          "laststagechangedate"],
+        "next_step": ["next_step", "nextstep", "next_steps"],
+        "next_step_date": ["next_step_date", "next_step_due"],
+        "is_closed": ["is_closed", "closed", "isclosed", "is_closed_won_or_lost"],
+        "is_won": ["is_won", "won", "iswon", "is_closed_won"],
+        "status": ["status", "outcome", "deal_status"],
+        "probability": ["probability", "probability_pct", "win_probability", "deal_probability"],
+        "push_count": ["push_count", "close_date_push_count", "push_counter", "pushes", "pushcount"],
+        "loss_reason": ["loss_reason", "lost_reason", "closed_lost_reason", "reason_lost", "loss_reason_c",
+                        "closedlostreason"],
+    },
+    "account": {
+        "id": ["account_id", "id", "company_id", "record_id", "accountid"],
+        "name": ["account_name", "company_name", "company", "name"],
+        "domain": ["domain", "website", "company_domain", "company_domain_name", "website_url", "url"],
+        "parent_id": ["parent_id", "parent_account_id", "parentid", "parent_company", "parent_company_id"],
+        "owner": ["owner", "owner_id", "ownerid", "account_owner", "owner_name", "company_owner", "hubspot_owner",
+                  "hubspot_owner_id"],
+        "country": ["country", "billing_country", "billingcountry", "hq_country", "country_region"],
+        "created_date": ["created_date", "createddate", "created_at", "create_date", "createdate"],
+        "lifecycle": ["lifecycle_stage", "lifecyclestage", "type", "account_type", "customer_status",
+                      "customer_type", "relationship", "status"],
+        "size_band": ["size_band", "employee_band", "company_size", "employee_range", "size"],
+        "employees": ["employees", "numberofemployees", "number_of_employees", "employee_count", "headcount"],
+        "revenue": ["annual_revenue", "annualrevenue", "revenue"],
+    },
+    "contact": {
+        "id": ["contact_id", "lead_id", "id", "record_id", "contactid"],
+        "email": ["email", "email_address"],
+        "account_id": ["account_id", "accountid", "company_id", "associated_company_id", "associated_company_ids",
+                       "associated_company"],
+        "owner": ["owner", "owner_id", "ownerid", "contact_owner", "owner_name", "hubspot_owner",
+                  "hubspot_owner_id"],
+        "created_date": ["created_date", "createddate", "created_at", "create_date", "createdate"],
+        "first_name": ["first_name", "firstname", "given_name"],
+        "last_name": ["last_name", "lastname", "surname", "family_name"],
+        "name": ["name", "full_name", "contact_name"],
+        "email_status": ["email_status", "bounce_status", "email_bounce_status", "email_deliverability",
+                         "email_bounced", "hasbounced", "is_email_bounced"],
+        "last_activity": ["last_activity_date", "lastactivitydate", "last_activity", "last_engagement_date",
+                          "last_contacted", "notes_last_contacted"],
+    },
+    "field": {
+        "object": ["object", "entity", "sobject", "object_name"],
+        "field": ["field", "field_name", "api_name", "name"],
+        "label": ["label", "field_label"],
+        "type": ["type", "field_type", "data_type"],
+        "required": ["required", "is_required"],
+        "created_date": ["created_date", "createddate", "created_at"],
+        "picklist_values": ["picklist_values", "allowed_values", "values"],
+        "fill_count": ["fill_count", "filled_count", "populated_count"],
+        "fill_rate": ["fill_rate", "fill_pct", "populated_pct"],
+        "owner": ["owner", "field_owner"],
+        "source_system": ["source_system", "source", "system_of_record"],
+        "used_in": ["used_in_reports", "report_count", "usage_count", "used_in"],
+        "definition": ["definition", "description", "help_text"],
+    },
+    "user": {
+        "id": ["user_id", "id", "owner_id", "ownerid"],
+        "name": ["name", "user_name", "full_name", "user", "owner_name"],
+        "active": ["active", "is_active", "isactive", "status", "user_status"],
+        "role": ["role", "title"],
+    },
+    "stage": {
+        "stage": ["stage", "stage_name", "name", "masterlabel", "label"],
+        "order": ["order", "sort_order", "position", "stage_order", "sortorder", "display_order"],
+        "probability": ["probability", "probability_pct", "win_probability", "defaultprobability"],
+        "is_closed": ["is_closed", "closed", "isclosed"],
+        "is_won": ["is_won", "won", "iswon"],
+        "required_fields": ["required_fields", "fields_required", "required"],
+    },
+    "role": {
+        "opportunity_id": ["opportunity_id", "opp_id", "deal_id", "opportunityid"],
+        "contact_id": ["contact_id", "lead_id", "contactid"],
+        "role": ["role", "contact_role"],
+    },
+    "owner_note": {
+        "object": ["object", "entity"],
+        "field": ["field", "field_name", "api_name"],
+        "owner": ["owner", "field_owner"],
+        "source_system": ["source_system", "source", "system_of_record"],
+    },
+    "trusted": {
+        "account_id": ["account_id", "id"],
+        "domain": ["domain", "website"],
+        "industry": ["industry"],
+        "employees": ["employees", "headcount", "employee_count"],
+        "country": ["country", "billing_country"],
+    },
+}
+
+FREE_MAIL = ["gmail.com", "googlemail.com", "yahoo.com", "hotmail.com", "outlook.com", "live.com", "msn.com",
+             "aol.com", "icloud.com", "me.com", "proton.me", "protonmail.com", "gmx.com", "gmx.de", "web.de",
+             "mail.com", "yandex.com", "zoho.com"]
+LEGAL_SUFFIXES = ["inc", "incorporated", "ltd", "limited", "llc", "llp", "lp", "plc", "gmbh", "ag", "sa", "sas",
+                  "sarl", "bv", "nv", "pty", "corp", "corporation", "co", "company"]
+# second-level labels under a two-letter country code (x.co.uk, x.ne.jp, x.nhs.uk). Not the full public
+# suffix list: rarer registries (some .us localities, private suffixes) can still be cut too short.
+SECOND_LEVEL = {"co", "com", "org", "net", "ac", "gov", "edu", "ltd", "plc", "ne", "or", "go", "govt", "nhs", "mil",
+                "sch", "gob", "gouv", "nic"}
+# hosts shared by many companies: a profile or shop page on one of these is not the company's own domain
+PLATFORM_DOMAINS = ["linkedin.com", "facebook.com", "fb.com", "instagram.com", "twitter.com", "x.com", "youtube.com",
+                    "tiktok.com", "pinterest.com", "myshopify.com", "shopify.com", "github.io", "github.com",
+                    "gitlab.io", "sites.google.com", "business.site", "wordpress.com", "blogspot.com", "blogger.com",
+                    "wixsite.com", "wix.com", "squarespace.com", "notion.site", "notion.so", "webflow.io",
+                    "carrd.co", "netlify.app", "vercel.app", "herokuapp.com", "weebly.com", "medium.com",
+                    "substack.com", "linktr.ee", "godaddysites.com", "yolasite.com", "jimdosite.com",
+                    "strikingly.com", "bigcartel.com", "etsy.com", "amazon.com", "ebay.com", "yelp.com",
+                    "crunchbase.com", "glassdoor.com", "angel.co", "wellfound.com", "bit.ly"]
+SELLER_ACTIVITY = re.compile(r"\b(sent|called|emailed|contacted|scheduled|booked|delivered|given|done|held|"
+                             r"completed|follow[- ]?up)\b", re.I)
+CORE_FIELDS = {"amount", "stage", "close_date", "next_step", "owner", "account_id", "email", "domain"}
+
+DEFAULTS = {
+    "free_mail_domains": FREE_MAIL,
+    "legal_suffixes": LEGAL_SUFFIXES,
+    "platform_domains": PLATFORM_DOMAINS,
+    "name_similarity": 0.92,          # Jaro-Winkler, picklist spelling variants only [pack default]
+    "name_similarity_no_domain": 0.97,  # accounts with no domain on either side [pack default]
+    "stale_days": 30,                 # HG Insights [vendor]; sources ranged 14-45
+    "stage_median_multiple": 2.0,     # "aged (flag)": [pack default], same label as revops-pipeline-forecast
+    "min_deals_for_stage_median": 5,  # [pack default]
+    "push_flag": 3,                   # [pack default]
+    "default_required": {"close_date": 1, "amount": 2, "next_step": 2},  # field -> from open-stage rank
+    "won_required": ["account_id", "owner", "amount", "close_date"],      # on closed-won deals [pack default]
+    "account_required": ["name", "domain", "owner"],                      # [pack default]
+    "contact_required": ["email", "account_id"],                          # [pack default]
+    "late_stage_probability": 50,     # [pack default]
+    "min_contact_roles": 2,           # HG Insights [vendor]
+    "max_open_stages": 8,             # [pack default]
+    "min_stage_share": 0.02,          # [pack default]
+    "stage_window_days": 365,         # [pack default]
+    "min_deals_for_stage_share": 50,  # [pack default]
+    "placeholder_share": 0.20,        # [pack default]
+    "placeholder_values": ["other", "unknown", "n/a", "na", "none", "-", "tbd", "not specified"],
+    "underused_fill": 0.05,           # [pack default]
+    "new_field_days": 183,            # Salesforce cleanup module [company]
+    "auto_close_days": 90,            # [pack default], after Rework's 90-day "not updated" signal
+    "accuracy_number_tolerance": 0.10,  # [pack default]
+    "duplicate_deal_amount_pct": 0.01,  # [pack default]
+    "duplicate_deal_days": 30,        # [pack default]
+    "indicative_checks_share": 0.5,   # score "indicative only" below this share of checks run [pack default]
+    "indicative_min_records": 30,     # ... or below this many records [pack default]
+    "decimal_separator": "",          # "," or "." to override detection
+    "loss_reason_placeholders": ["other", "others", "n/a", "na", "-", "--", "unknown", "none", "tbd", ".",
+                                 "not specified", "no reason", "misc"],
+    "loss_reason_share": 0.20,        # recommend a fix above this share of lost deals [pack default]
+    "merge_size_ratio": 3.0,          # employees or revenue differing by more: review, don't merge [pack default]
+    "role_mailboxes": ["info", "sales", "support", "admin", "administrator", "office", "contact", "hello", "hi",
+                       "enquiries", "inquiries", "enquiry", "billing", "accounts", "accounting", "finance", "hr",
+                       "jobs", "careers", "recruiting", "marketing", "team", "help", "helpdesk", "noreply",
+                       "no-reply", "donotreply", "webmaster", "postmaster", "hostmaster", "abuse", "security",
+                       "press", "media", "service", "orders", "reception", "legal", "privacy", "procurement",
+                       "purchasing", "ops", "operations", "general", "mail", "all", "everyone"],
+    "junk_words": ["test", "testing", "tester", "asdf", "qwerty", "dummy", "fake", "sample", "placeholder",
+                   "xxx", "xxxx", "aaa", "zzz", "foo", "bar", "noname", "nobody"],
+    "junk_domains": ["example.com", "example.org", "example.net", "test.com", "domain.com", "email.com",
+                     "mailinator.com", "invalid"],
+    "inactive_contact_days": 365,     # archive candidates [pack default]
+    "never_lose_fields": ["opt_out", "optout", "optedout", "opted_out", "do_not_call", "donotcall",
+                          "do_not_email", "donotemail", "consent", "unsubscribed", "unsubscribe", "gdpr"],
+    "stage_order": [],
+}
+
+# check -> (label, dimension or None for field/config level, effort S/M/L, fix owner)
+CHECKS = {
+    "duplicate_account": ("Duplicate accounts", "uniqueness", "M", "RevOps"),
+    "duplicate_contact": ("Duplicate contacts", "uniqueness", "S", "RevOps"),
+    "duplicate_id": ("Duplicate record IDs", "uniqueness", "M", "CRM admin"),
+    "duplicate_deal": ("Likely duplicate deals", "uniqueness", "S", "sales managers"),
+    "required_field_blank": ("Required fields left blank", "completeness", "S", "reps, chased by sales managers"),
+    "no_next_step": ("No next step where one is required", "completeness", "S", "reps, chased by sales managers"),
+    "zero_amount": ("Zero or blank amount where one is required", "completeness", "S",
+                    "reps, chased by sales managers"),
+    "past_close_date": ("Open deals with a past close date", "timeliness", "S", "reps, chased by sales managers"),
+    "stale_deal": ("Stale deals", "timeliness", "S", "sales managers"),
+    "repeat_pushes": ("Close date pushed repeatedly", "timeliness", "S", "sales managers"),
+    "picklist_sprawl": ("Picklist values outside the list or misspelt", "validity", "M", "CRM admin"),
+    "single_threaded": ("Single-threaded late-stage deals", "integrity", "M", "reps, chased by sales managers"),
+    "orphan": ("Orphan records and inactive owners", "integrity", "S", "sales managers and RevOps"),
+    "account_hierarchy": ("Account hierarchy gaps", "integrity", "M", "RevOps"),
+    "stage_design": ("Too many, unused or activity-named stages", None, "L", "RevOps and sales leader"),
+    "unused_field": ("Unused and underused fields", None, "M", "CRM admin"),
+    "field_ownership": ("Fields with no owner or source system", None, "S", "RevOps lead"),
+    "unreadable_value": ("Dates and amounts that can't be read", "validity", "S", "CRM admin"),
+    "lost_without_reason": ("Closed-lost deals with no real loss reason", "completeness", "S",
+                            "reps, chased by sales managers"),
+    "invalid_email": ("Malformed contact emails", "validity", "S", "RevOps"),
+    "role_mailbox": ("Role mailboxes stored as contacts", "validity", "S", "RevOps"),
+    "junk_record": ("Test or junk contact records", "validity", "S", "RevOps"),
+    "email_domain_mismatch": ("Contact email domain differs from the account's", "integrity", "S", "RevOps"),
+    "bounced_email": ("Hard-bounced contact emails", "validity", "S", "marketing ops"),
+    "inactive_contact": ("Contacts with no activity in a year or more", "timeliness", "S", "RevOps"),
+}
+DIMENSIONS = ["completeness", "uniqueness", "validity", "timeliness", "integrity"]
+# deal checks that examine open deals only (scores use open deals as their denominator)
+OPEN_ONLY = {"required_field_blank", "no_next_step", "zero_amount", "past_close_date", "stale_deal",
+             "repeat_pushes", "single_threaded", "orphan"}
+EFFORT_N = {"S": 1, "M": 2, "L": 3}
+SEV_RANK = {"high": 0, "medium": 1, "low": 2}
+# record-level checks that apply to each object, for the "checks run" share
+OBJECT_CHECKS = {
+    "opportunity": ["duplicate_id", "duplicate_deal", "required_field_blank", "no_next_step", "zero_amount",
+                    "past_close_date", "stale_deal", "repeat_pushes", "picklist_sprawl", "single_threaded", "orphan",
+                    "unreadable_value", "lost_without_reason"],
+    "account": ["duplicate_account", "duplicate_id", "required_field_blank", "picklist_sprawl", "orphan",
+                "account_hierarchy", "unreadable_value"],
+    "contact": ["duplicate_contact", "duplicate_id", "required_field_blank", "picklist_sprawl", "orphan",
+                "unreadable_value", "invalid_email", "role_mailbox", "junk_record", "email_domain_mismatch",
+                "bounced_email", "inactive_contact"],
+}
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+'-]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})")
+
+
+# ---------- input ----------
+
+def norm_header(h):
+    return re.sub(r"[^a-z0-9]+", "_", (h or "").strip().lower()).strip("_")
+
+
+def read_table(path, kind):
+    if path.lower().endswith((".xlsx", ".xlsm")):
+        try:
+            import openpyxl
+        except ImportError:
+            sys.exit(f"{path}: reading .xlsx needs openpyxl (pip install openpyxl), or save as CSV")
+        ws = openpyxl.load_workbook(path, read_only=True, data_only=True).active
+        rows = list(ws.iter_rows(values_only=True))
+        if not rows:
+            return []
+        head = [norm_header(str(h)) for h in rows[0]]
+        data = [{head[i]: ("" if v is None else str(v)).strip() for i, v in enumerate(r)} for r in rows[1:]]
+    else:
+        with open(path, newline="", encoding="utf-8-sig") as fh:
+            data = [{norm_header(k): (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(fh)]
+    return [map_row(r, kind) for r in data]
+
+
+def map_row(raw, kind):
+    rec = {}
+    for canon, names in ALIASES[kind].items():
+        for n in names:
+            if raw.get(n, "") != "":
+                rec[canon] = raw[n]
+                break
+    rec["_raw"] = raw
+    return rec
+
+
+def columns(rows, kind):
+    """Canonical columns present in the file header (even if every value is blank)."""
+    head = set()
+    for r in rows:
+        head.update(r["_raw"])
+    return {c for c, names in ALIASES[kind].items() if any(n in head for n in names)}
+
+
+CURRENCY_RE = re.compile(r"(?i)^\s*(usd|eur|gbp|cad|aud|chf|nzd|sek|nok|dkk|jpy)\s*|"
+                         r"\s*(usd|eur|gbp|cad|aud|chf|nzd|sek|nok|dkk|jpy)\s*$")
+
+
+def number_text(v):
+    """The bare number text: currency codes and symbols, spaces and apostrophe grouping removed."""
+    s = CURRENCY_RE.sub("", str(v))
+    return re.sub(r"[\s\u00a0\u202f'’$€£¥]", "", s)
+
+
+def amount_style(s):
+    """'eu' (decimal comma), 'us' (decimal point) or None, from one bare number's own evidence."""
+    if "," in s and "." in s:
+        return "eu" if s.rfind(",") > s.rfind(".") else "us"
+    if re.fullmatch(r"-?\d+,(\d{1,2}|\d{4,})", s) or re.fullmatch(r"-?\d{1,3}(\.\d{3}){2,}", s):
+        return "eu"
+    if re.fullmatch(r"-?\d+\.(\d{1,2}|\d{4,})", s) or re.fullmatch(r"-?\d{1,3}(,\d{3}){2,}", s):
+        return "us"
+    return None
+
+
+def parse_number(s, style=None):
+    """Read a bare number given the file's decimal style ('us', 'eu', 'mixed' or None for no evidence).
+    Returns (value, ambiguous). A value that could be read two ways under the style gives (None, True)."""
+    if not s:
+        return None, False
+    dec_for = {"us": ".", "eu": ","}
+    if "," in s and "." in s:
+        dec = "," if s.rfind(",") > s.rfind(".") else "."
+        if style == "mixed" or (style in dec_for and dec_for[style] != dec):
+            return None, True
+        t = s.replace("." if dec == "," else ",", "").replace(dec, ".")
+    elif "," in s or "." in s:
+        sep = "," if "," in s else "."
+        head, *tail = s.split(sep)
+        if style == "mixed":
+            return None, True
+        if len(tail) > 1:   # 1.234.567 or 1,234,567: grouping
+            if style in dec_for and dec_for[style] == sep:
+                return None, True
+            t = s.replace(sep, "")
+        else:
+            grouping = len(tail[0]) == 3 and re.fullmatch(r"-?[1-9]\d{0,2}", head) is not None
+            if style in dec_for:
+                if dec_for[style] == sep and grouping:
+                    return None, True      # 12,500 in a decimal-comma file: 12.5 or 12500?
+                if dec_for[style] != sep and not grouping:
+                    return None, True      # 12.5 in a decimal-comma file
+                grouping = dec_for[style] != sep
+            t = s.replace(sep, "") if grouping else s.replace(sep, ".")
+    else:
+        t = s
+    try:
+        return float(t), False
+    except ValueError:
+        return None, False
+
+
+def num(v, default=None):
+    """A number from '50,000', '$50,000', '€ 12.500', 'EUR 50000' or '1 234,56'. A percent sign means
+    percent, so '25%' is 0.25. A single separator before exactly three digits is read as grouping."""
+    if v is None:
+        return default
+    raw = str(v)
+    pct = "%" in raw
+    x, _ = parse_number(number_text(raw.replace("%", "")))
+    if x is None:
+        return default
+    return x / 100 if pct else x
+
+
+def file_amount_style(values, forced=""):
+    """Decimal style for a column of amounts: ('us'|'eu'|'mixed'|None, evidence counts)."""
+    if forced in (",", "."):
+        return ("eu" if forced == "," else "us"), {}
+    c = Counter(amount_style(number_text(v)) for v in values if v)
+    c.pop(None, None)
+    if c.get("eu") and c.get("us"):
+        return "mixed", dict(c)
+    return (next(iter(c)) if c else None), dict(c)
+
+
+def decimal(v):
+    """A probability or rate: never above 100, so a lone separator is always the decimal mark."""
+    s = number_text(str(v).replace("%", ""))
+    if "," in s and "." in s:
+        return parse_number(s)[0]
+    try:
+        return float(s.replace(",", "."))
+    except ValueError:
+        return None
+
+
+def percent_values(values):
+    """Read probability-like values as percents (0-100). Values with '%' are percents. If every other
+    value is 1 or less, they are fractions and are multiplied by 100. Returns (list, read_as_fractions)."""
+    plain = [decimal(v) for v in values if v not in (None, "") and "%" not in str(v)]
+    plain = [x for x in plain if x is not None]
+    frac = bool(plain) and all(0 <= x <= 1 for x in plain)
+    out = []
+    for v in values:
+        x = None if v in (None, "") else decimal(v)
+        if x is None:
+            out.append(None)
+        elif "%" in str(v):
+            out.append(x)
+        else:
+            out.append(x * 100 if frac else x)
+    return out, frac
+
+
+TEXT_DATE_FORMATS = ("%b %d, %Y", "%B %d, %Y", "%b %d %Y", "%B %d %Y", "%d %b %Y", "%d %B %Y", "%d-%b-%Y",
+                     "%d-%b-%y", "%b %d, %y")
+NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2}|\d{4})$")
+DATE_COLUMNS = {"opportunity": ["close_date", "created_date", "last_activity", "last_modified", "stage_entered",
+                                "next_step_date"],
+                "account": ["created_date"], "contact": ["created_date", "last_activity"], "field": ["created_date"]}
+
+
+def parse_date(v, order="mdy"):
+    """ISO (with or without time), numeric day/month/year in the given order, or text like 'Mar 10, 2026'."""
+    if v is None:
+        return None
+    s = str(v).strip()
+    if not s:
+        return None
+    m = re.match(r"^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[ T].*)?$", s)
+    try:
+        if m:
+            return dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        m = NUMERIC_DATE.match(s.split(" ")[0])
+        if m:
+            a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            y += 2000 if y < 100 else 0
+            d, mo = (a, b) if order == "dmy" else (b, a)
+            return dt.date(y, mo, d)
+    except ValueError:
+        return None
+    t = re.sub(r"\s+", " ", s.replace(".", ""))
+    for fmt in TEXT_DATE_FORMATS:
+        try:
+            return dt.datetime.strptime(t, fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def date(v):
+    return parse_date(v)
+
+
+def date_style(values):
+    """Decide day-first or month-first for a column of numeric dates. Returns (order, mixed)."""
+    dmy = mdy = 0
+    for v in values:
+        m = NUMERIC_DATE.match(str(v).strip().split(" ")[0])
+        if m:
+            a, b = int(m.group(1)), int(m.group(2))
+            dmy += a > 12
+            mdy += b > 12
+    return ("dmy" if dmy > mdy else "mdy"), bool(dmy and mdy)
+
+
+def prepare_dates(rows, kind):
+    """Rewrite each date column to ISO in place. Day/month order is decided once per file from every date
+    column together. Values that can't be read are kept as-is and listed in rec['_unreadable_values'].
+    Returns per-column stats (parsed, failed) plus '_file': the order used and whether evidence was mixed."""
+    stats = {}
+    cols = [c for c in DATE_COLUMNS.get(kind, []) if any(r.get(c) for r in rows)]
+    order, mixed = date_style([r[c] for r in rows for c in cols if r.get(c)])
+    other = "mdy" if order == "dmy" else "dmy"
+    for col in cols:
+        ok = bad = 0
+        for r in rows:
+            if not r.get(col):
+                continue
+            # with mixed evidence, a date that can only be read one way (25/12) is read that way
+            d = parse_date(r[col], order) or (parse_date(r[col], other) if mixed else None)
+            if d:
+                r[col] = d.isoformat()
+                ok += 1
+            else:
+                r.setdefault("_unreadable_values", []).append((col, r[col]))
+                bad += 1
+        stats[col] = {"parsed": ok, "failed": bad, "order": order}
+    if cols:
+        stats["_file"] = {"order": order, "mixed": mixed}
+    return stats
+
+
+def outcome(o, settings):
+    """won / lost / open, and which signal decided it."""
+    s = (o.get("stage") or "").strip().lower()
+    key = re.sub(r"[^a-z]", "", s)
+    st = settings.get(s)
+    if st and (st.get("is_closed") or "") != "":
+        if not closed_flag(st["is_closed"]):
+            return "open", "stage settings"
+        won = truthy(st.get("is_won")) if (st.get("is_won") or "") != "" else key.endswith("won")
+        return ("won" if won else "lost"), "stage settings"
+    if o.get("is_won") and truthy(o["is_won"]):
+        return "won", "won flag"
+    if o.get("is_closed"):
+        if not closed_flag(o["is_closed"]):
+            return "open", "closed flag"
+        return ("won" if key.endswith("won") else "lost"), "closed flag"
+    for v, src in ((o.get("status"), "status column"), (o.get("stage"), "stage name")):
+        k = re.sub(r"[^a-z]", "", (v or "").lower())
+        if not k:
+            continue
+        if k.endswith("won") or k in ("won", "booked", "closedwon"):
+            return "won", src
+        if "lost" in k or k in ("closed", "dead", "disqualified"):
+            return "lost", src
+        if src == "status column" and k in ("open", "active", "inprogress", "pipeline"):
+            return "open", src
+    return "open", "assumed open (no closed signal)"
+
+
+def truthy(v):
+    return str(v or "").strip().lower() in ("1", "true", "yes", "y", "t", "x", "active", "enabled", "on")
+
+
+def closed_flag(v):
+    return truthy(v) or str(v or "").strip().lower() == "closed"
+
+
+INACTIVE_WORDS = {"0", "false", "no", "n", "f", "off", "inactive", "deactivated", "disabled", "frozen", "suspended",
+                  "locked", "archived", "removed", "deleted", "former"}
+
+
+def user_active(v):
+    """A user is active unless the value says otherwise ('Deactivated', 'false', 'Frozen'); blank is active."""
+    return str(v or "").strip().lower() not in INACTIVE_WORDS
+
+
+def money(x):
+    return f"${x:,.0f}"
+
+
+def mask_email(v):
+    """Show only the domain of any email address in a string."""
+    return EMAIL_RE.sub(lambda m: "***@" + m.group(1).lower(), "" if v is None else str(v))
+
+
+PHONE_CANDIDATE = re.compile(r"(?<![\w.,/:-])\+?\(?\d[\d ().\-\u00a0]{5,}\d(?![\w,/:]|[.-]\d)")
+NOT_PHONE = [re.compile(p) for p in (
+    r"\d{4}[-.]\d{1,2}[-.]\d{1,2}",          # ISO date
+    r"\d{1,2}[-.]\d{1,2}[-.]\d{2,4}",        # day/month/year
+    r"-?\d+(\.\d+)?",                         # a plain number or decimal
+    r"\d{1,3}( \d{3})+([.,]\d+)?",            # 1 234 567 (space-grouped amount)
+)]
+
+
+def _phone(m):
+    s = m.group(0)
+    digits = re.sub(r"\D", "", s)
+    if not 7 <= len(digits) <= 15 or any(p.fullmatch(s) for p in NOT_PHONE):
+        return s
+    if not (s.startswith(("+", "(")) or re.search(r"[ \u00a0()-]", s) or s.count(".") >= 2):
+        return s
+    m = re.fullmatch(r"([1-9]\d*)-([1-9]\d*)", s)
+    if m and int(m.group(1)) < int(m.group(2)):
+        return s       # a numeric range such as 1001-5000 (employee or revenue bands)
+    return "***" + digits[-2:]
+
+
+def mask_text(v):
+    """Mask email addresses (domain kept) and phone numbers (last two digits kept) anywhere in a string."""
+    return PHONE_CANDIDATE.sub(_phone, mask_email(v))
+
+
+def mask_value(field, v):
+    """Mask a value for output: phone columns by name, and emails and phone numbers anywhere by pattern."""
+    v = "" if v is None else str(v)
+    if re.search(r"phone|mobile|fax|(^|_)(cell|tel|gsm)(_|$)", field or "") and re.search(r"\d", v) and "@" not in v:
+        digits = re.sub(r"\D", "", v)
+        return "***" + digits[-2:] if len(digits) > 2 else "***"
+    return mask_text(v)
+
+
+VALID_EMAIL = re.compile(r"[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+
+
+def canonical_email(v):
+    """Email for duplicate matching: trimmed, lowercase, '+tag' removed, googlemail.com read as gmail.com."""
+    e = str(v or "").strip().lower()
+    if e.count("@") != 1:
+        return e
+    local, dom = e.split("@")
+    local = local.split("+", 1)[0]
+    if dom == "googlemail.com":
+        dom = "gmail.com"
+    return f"{local}@{dom}"
+
+
+# ---------- matching ----------
+
+def jaro(a, b):
+    if a == b:
+        return 1.0
+    la, lb = len(a), len(b)
+    if not la or not lb:
+        return 0.0
+    win = max(0, max(la, lb) // 2 - 1)
+    ma, mb = [False] * la, [False] * lb
+    m = 0
+    for i, c in enumerate(a):
+        for j in range(max(0, i - win), min(lb, i + win + 1)):
+            if not mb[j] and b[j] == c:
+                ma[i] = mb[j] = True
+                m += 1
+                break
+    if not m:
+        return 0.0
+    t, k = 0, 0
+    for i in range(la):
+        if ma[i]:
+            while not mb[k]:
+                k += 1
+            if a[i] != b[k]:
+                t += 1
+            k += 1
+    return (m / la + m / lb + (m - t / 2) / m) / 3
+
+
+def jaro_winkler(a, b, p=0.1):
+    j = jaro(a, b)
+    prefix = 0
+    for x, y in zip(a[:4], b[:4]):
+        if x != y:
+            break
+        prefix += 1
+    return j + prefix * p * (1 - j)
+
+
+def norm_domain(v):
+    """Lowercase host with scheme, www., port and path removed; '' if it isn't a domain."""
+    s = str(v or "").strip().lower()
+    if "@" in s:
+        s = s.rsplit("@", 1)[1]
+    s = re.sub(r"^[a-z][a-z0-9+.-]*://", "", s)
+    s = re.split(r"[/?#]", s, 1)[0].split(":")[0].strip(".")
+    s = re.sub(r"^www\d*\.", "", s)
+    return s if re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+", s) else ""
+
+
+def registrable(host):
+    """The registrable part of a host: norlabs.example from eu.norlabs.example, x.co.uk from a.x.co.uk,
+    x.k12.ca.us from www.x.k12.ca.us. A short built-in list, not the full public suffix list."""
+    parts = host.split(".")
+    if len(parts) >= 4 and parts[-1] == "us" and parts[-3] == "k12":
+        return ".".join(parts[-4:])
+    if len(parts) >= 3 and len(parts[-1]) == 2 and (parts[-2] in SECOND_LEVEL or parts[-2] == "k12" or
+                                                    (parts[-1] == "us" and len(parts[-2]) == 2)):
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:])
+
+
+def company_domain(v, cfg=None):
+    """The company's own registrable domain from a website, URL or email; '' for free-mail and shared
+    platform hosts (social profiles, shop and site builders), which say nothing about the company."""
+    cfg = cfg or DEFAULTS
+    host = norm_domain(v)
+    if not host:
+        return ""
+    for p in list(cfg.get("platform_domains", [])) + list(cfg.get("free_mail_domains", [])):
+        if host == p or host.endswith("." + p):
+            return ""
+    return registrable(host)
+
+
+def norm_name(v, suffixes=LEGAL_SUFFIXES):
+    s = str(v or "").lower().replace("&", " and ")
+    toks = re.sub(r"[^a-z0-9 ]+", " ", s).split()
+    if toks and toks[0] == "the":
+        toks = toks[1:]
+    while len(toks) > 1 and toks[-1] in suffixes:
+        toks = toks[:-1]
+    return "".join(toks)
+
+
+class UnionFind:
+    def __init__(self):
+        self.p = {}
+
+    def find(self, x):
+        self.p.setdefault(x, x)
+        while self.p[x] != x:
+            self.p[x] = self.p[self.p[x]]
+            x = self.p[x]
+        return x
+
+    def union(self, a, b):
+        ra, rb = self.find(a), self.find(b)
+        if ra != rb:
+            self.p[max(ra, rb)] = min(ra, rb)
+
+
+# ---------- the audit ----------
+
+class Audit:
+    def __init__(self, data, cfg, as_of):
+        self.cfg, self.as_of = cfg, as_of
+        self.issues = []
+        self.assessed = {}       # check -> set of objects it examined
+        self.not_assessed = {}   # check -> reason
+        self.notes = []
+        self.merges = []         # merge groups
+        self.won_checked = False
+        self.scope = {}              # check -> {object: rows examined}, when not the default rows
+        self.archive = []            # contacts proposed for archiving
+        self.loss_reason_stats = None
+        self.owner_checked = set()   # objects whose blank owners the orphan check reports
+        data = dict(data)
+        for kind, label in (("account", "account"), ("contact", "contact")):
+            rows = data.get(kind)
+            if rows and "id" not in columns(rows, kind):
+                data[kind] = None
+                self.notes.append(f"The {label} export has no ID column the audit recognises (headers: "
+                                  f"{', '.join(sorted(rows[0]['_raw'])[:8])}), so it was treated as not supplied. "
+                                  f"Rename the ID column to {label}_id and re-run.")
+        self.d = data
+        self.opps = data["opportunity"]
+        self.accounts = data.get("account") or []
+        self.contacts = data.get("contact") or []
+        self.cols = {k: columns(v, k) for k, v in data.items() if v is not None}
+        self.date_stats = {k: prepare_dates(v, k) for k, v in data.items() if v}
+        self.acc_by_id = {a["id"]: a for a in self.accounts if a.get("id")}
+        self._prepare_amounts()
+        self._stage_setup()
+        self._open_pipeline()
+
+    def _prepare_amounts(self):
+        """Read every amount once, with the decimal style detected for the whole file."""
+        vals = [o.get("amount") for o in self.opps if o.get("amount")]
+        style, counts = file_amount_style(vals, self.cfg.get("decimal_separator") or "")
+        self.amount_style = style
+        n_bad = 0
+        for o in self.opps:
+            v = o.get("amount")
+            x, ambiguous = parse_number(number_text(v), style) if v else (None, False)
+            o["_amount"] = x
+            o["_amount_bad"] = "ambiguous" if ambiguous else ("unreadable" if v and x is None else "")
+            n_bad += bool(ambiguous)
+        if style == "eu":
+            self.notes.append("Amounts use a decimal comma (1.234,56), detected from the file"
+                              + (" (set by decimal_separator in the config)." if self.cfg.get("decimal_separator")
+                                 else "; set decimal_separator in the config if that's wrong."))
+        if style == "mixed":
+            self.notes.append(f"The amount column mixes decimal-comma and decimal-point formats ({counts.get('eu', 0)} "
+                              f"look like 1.234,56 and {counts.get('us', 0)} like 1,234.56), so {n_bad} amounts with a "
+                              "separator couldn't be read safely and are listed as unreadable. Set decimal_separator "
+                              "in the config to read them one way.")
+
+    def amount(self, o):
+        """The parsed amount, or None if blank or unreadable."""
+        return o.get("_amount")
+
+    # ----- helpers -----
+    def add(self, rec_id, obj, check, severity, amount, owner, detail):
+        self.issues.append({"record_id": rec_id, "object": obj, "check": check,
+                            "dimension": CHECKS[check][1] or "field and stage setup", "severity": severity,
+                            "amount_at_risk": round(amount or 0.0, 2), "owner": owner or "",
+                            "detail": mask_text(detail)})
+
+    def ran(self, check, objects):
+        self.assessed.setdefault(check, set()).update(objects)
+
+    def skip(self, check, reason):
+        if check not in self.assessed:
+            self.not_assessed.setdefault(check, reason)
+
+    def has(self, kind, col):
+        return col in self.cols.get(kind, set())
+
+    # ----- stages -----
+    def _stage_setup(self):
+        st = self.d.get("stage") or []
+        self.stage_settings = {s["stage"].strip().lower(): s for s in st if s.get("stage")}
+        open_names, order_src = [], None
+        if st:
+            rows = [s for s in st if s.get("stage") and outcome({"stage": s["stage"]}, self.stage_settings)[0] == "open"]
+            if any(s.get("order") for s in rows):
+                rows.sort(key=lambda s: num(s.get("order"), 1e9))
+                order_src = "stage settings (order)"
+            elif any(s.get("probability") for s in rows):
+                rows.sort(key=lambda s: num(s.get("probability"), 1e9))
+                order_src = "stage settings (probability)"
+            open_names = [s["stage"].strip() for s in rows]
+        # probabilities as percents; all values of 1 or less are fractions (0.8 = 80%)
+        st_named = [s for s in st if s.get("stage")]
+        pv, frac = percent_values([s.get("probability") for s in st_named])
+        settings_prob = {s["stage"].strip().lower(): p for s, p in zip(st_named, pv) if p is not None}
+        if frac:
+            self.notes.append("Stage-settings probabilities are all 1 or less, so they were read as fractions "
+                              "(0.8 = 80%).")
+        pv, frac = percent_values([o.get("probability") for o in self.opps])
+        for o, p in zip(self.opps, pv):
+            o["_prob"] = p
+        if frac:
+            self.notes.append("Opportunity probabilities are all 1 or less, so they were read as fractions "
+                              "(0.8 = 80%).")
+        self.outcome_sources = Counter()
+        self.assumed_open = Counter()
+        for o in self.opps:
+            o["_outcome"], src = outcome(o, self.stage_settings)
+            o["_closed"] = o["_outcome"] != "open"
+            self.outcome_sources[src] += 1
+            if src.startswith("assumed"):
+                self.assumed_open[(o.get("stage") or "(blank)").strip()] += 1
+        if order_src is None:
+            seen = sorted({o["stage"].strip() for o in self.opps if o.get("stage") and not o["_closed"]})
+            probs = defaultdict(list)
+            for o in self.opps:
+                if o.get("stage") and o["_prob"] is not None and not o["_closed"]:
+                    probs[o["stage"].strip()].append(o["_prob"])
+            if seen and all(probs.get(s) for s in seen):
+                open_names = sorted(seen, key=lambda s: statistics.median(probs[s]))
+                order_src = "median probability on the opportunities"
+            elif self.cfg["stage_order"]:
+                open_names = list(self.cfg["stage_order"])
+                order_src = "config stage_order"
+            elif not open_names:
+                open_names = seen
+        self.open_stages = open_names
+        self.order_src = order_src
+        self.rank = {s.lower(): i + 1 for i, s in enumerate(open_names)} if order_src else {}
+        self.stage_prob = {}
+        for s in open_names:
+            p = settings_prob.get(s.lower())
+            if p is None:
+                vals = [o["_prob"] for o in self.opps
+                        if (o.get("stage") or "").strip().lower() == s.lower() and o["_prob"] is not None]
+                p = statistics.median(vals) if vals else None
+            if p is not None:
+                self.stage_prob[s.lower()] = p
+        # required-at-stage map: a field listed in stage settings uses the earliest stage that lists it;
+        # other fields keep the default map
+        from_settings = {}
+        for name, s in self.stage_settings.items():
+            r = self.rank.get(name)
+            for f in re.split(r"[;,|]", s.get("required_fields") or ""):
+                f = norm_header(f)
+                if f and r:
+                    from_settings[f] = min(from_settings.get(f, r), r)
+        self.required_from_settings = from_settings
+        self.required = {**{k: int(v) for k, v in self.cfg["default_required"].items()}, **from_settings}
+
+    def _from_settings(self):
+        return set(self.required_from_settings)
+
+    def stage_rank(self, o):
+        return self.rank.get((o.get("stage") or "").strip().lower())
+
+    def stage_weight(self, o):
+        s = (o.get("stage") or "").strip().lower()
+        if s in self.stage_prob:
+            return max(0.0, min(1.0, self.stage_prob[s] / 100))
+        r = self.rank.get(s)
+        return r / (len(self.open_stages) + 1) if r else 0.5
+
+    def is_late(self, o):
+        s = (o.get("stage") or "").strip().lower()
+        if s in self.stage_prob:
+            return self.stage_prob[s] >= self.cfg["late_stage_probability"]
+        r = self.rank.get(s)
+        return bool(r and r > len(self.open_stages) / 2)
+
+    def _open_pipeline(self):
+        self.open_opps = [o for o in self.opps if not o["_closed"]]
+        self.acc_pipeline = defaultdict(float)
+        self.acc_weighted = defaultdict(float)
+        for o in self.open_opps:
+            amt = self.amount(o) or 0.0
+            if o.get("account_id"):
+                self.acc_pipeline[o["account_id"]] += amt
+                self.acc_weighted[o["account_id"]] = max(self.acc_weighted[o["account_id"]], self.stage_weight(o))
+
+    def amt(self, o):
+        return 0.0 if o.get("_closed", True) else (o.get("_amount") or 0.0)
+
+    # ----- uniqueness -----
+    def check_duplicate_ids(self):
+        for kind, rows in (("opportunity", self.opps), ("account", self.accounts), ("contact", self.contacts)):
+            if not rows:
+                continue
+            if not self.has(kind, "id"):
+                continue
+            self.ran("duplicate_id", [kind])
+            c = Counter(r.get("id") for r in rows if r.get("id"))
+            for rid, n in sorted(c.items()):
+                if n > 1:
+                    self.add(rid, kind, "duplicate_id", "high", 0, "",
+                             f"ID appears {n} times in the {kind} export")
+
+    def related(self, a, b):
+        pa, pb = a.get("parent_id"), b.get("parent_id")
+        return pa == b.get("id") or pb == a.get("id") or (pa and pa == pb)
+
+    def check_duplicate_accounts(self):
+        """Group accounts that are the same company. Records with a company domain group by (domain,
+        country); a record with no country joins its domain's group only if that domain has one country.
+        A record with no domain joins a group only on an exact normalised name match with exactly one
+        group. Two records with different real domains, or the same domain in different countries, are
+        never in one group: no chaining through a record that has no domain."""
+        if not self.accounts:
+            return self.skip("duplicate_account", "no account export")
+        if not (self.has("account", "domain") or self.has("account", "name")):
+            return self.skip("duplicate_account", "account export has no domain or name column")
+        self.ran("duplicate_account", ["account"])
+        if self.has("account", "domain") and self.has("account", "country"):
+            self.ran("account_hierarchy", ["account"])   # same domain, different country, no parent
+        cfg = self.cfg
+        accs = [a for a in self.accounts if a.get("id")]
+        by_dom = defaultdict(list)
+        for a in accs:
+            a["_dom"] = company_domain(a.get("domain"), cfg)
+            a["_name"] = norm_name(a.get("name"), cfg["legal_suffixes"])
+            a["_country"] = (a.get("country") or "").strip().lower()
+            if a["_dom"]:
+                by_dom[a["_dom"]].append(a)
+        # same domain, different country, neither the other's parent: a regional entity, link don't merge
+        for dom, group in sorted(by_dom.items()):
+            for i, a in enumerate(group):
+                for b in group[i + 1:]:
+                    if a["_country"] and b["_country"] and a["_country"] != b["_country"] and not self.related(a, b):
+                        for x, y in ((a, b), (b, a)):
+                            self.add(x["id"], "account", "account_hierarchy", "medium", self.acc_pipeline[x["id"]],
+                                     x.get("owner"), f"shares domain {dom} with {y['id']} ({y.get('country')}) but "
+                                     "neither is the other's parent; link them rather than merge")
+        clusters = defaultdict(list)    # key -> members
+        reasons = defaultdict(set)
+        for dom, group in sorted(by_dom.items()):
+            countries = sorted({a["_country"] for a in group if a["_country"]})
+            for a in group:
+                c = a["_country"] or (countries[0] if len(countries) == 1 else "" if not countries else None)
+                if c is None:
+                    self.add(a["id"], "account", "duplicate_account", "low", self.acc_pipeline[a["id"]], a.get("owner"),
+                             f"shares domain {dom} with accounts in {len(countries)} countries but has no country; "
+                             "review by hand")
+                    continue
+                clusters[("d", dom, c)].append(a)
+        # parent-child and sibling records share a domain on purpose
+        for key, members in list(clusters.items()):
+            ids = {m["id"] for m in members}
+            keep = [m for m in members if not (m.get("parent_id") in ids or any(
+                m is not x and m.get("parent_id") and m.get("parent_id") == x.get("parent_id") for x in members))]
+            del clusters[key]
+            # same domain and country but clearly different names: a possible subsidiary, not a duplicate
+            nf = UnionFind()
+            named = [m for m in keep if m["_name"]]
+            for i, a in enumerate(named):
+                nf.find(a["id"])
+                for b in named[i + 1:]:
+                    if a["_name"] == b["_name"] or jaro_winkler(a["_name"], b["_name"]) >= cfg["name_similarity"]:
+                        nf.union(a["id"], b["id"])
+            sub = defaultdict(list)
+            for m in named:
+                sub[nf.find(m["id"])].append(m)
+            subs = sorted(sub.values(), key=lambda g: (-len(g), min(x["id"] for x in g)))
+            if subs:
+                subs[0] += [m for m in keep if not m["_name"]]   # an unnamed record joins the main group
+            elif keep:
+                subs = [keep]
+            if len(subs) > 1:
+                self.ran("account_hierarchy", ["account"])
+                for gi, g in enumerate(subs):
+                    others = [x for gj, h in enumerate(subs) if gj != gi for x in h]
+                    for m in g:
+                        self.add(m["id"], "account", "account_hierarchy", "low", self.acc_pipeline[m["id"]],
+                                 m.get("owner"), f"shares domain {key[1]}" + (f" and country {key[2].upper()}"
+                                 if key[2] else "") + " with " + ", ".join(sorted(x["id"] for x in others)[:5])
+                                 + " but the names differ: possible subsidiary or related company; review and "
+                                 "link rather than merge")
+            for gi, g in enumerate(subs):
+                k = key + (gi,)
+                clusters[k] = g
+                if len(g) > 1:
+                    reasons[k].add(f"same domain {key[1]}" + (f" and country {key[2].upper()}" if key[2] else "")
+                                   + " and matching names")
+        by_name = defaultdict(set)      # exact normalised name -> domain cluster keys
+        for key, members in clusters.items():
+            for m in members:
+                if m["_name"]:
+                    by_name[m["_name"]].add(key)
+        no_dom = [a for a in accs if not a["_dom"] and a["_name"]]
+        pool = []
+        for a in no_dom:
+            keys = sorted(by_name.get(a["_name"], ()))
+            keys = [k for k in keys if not any(self.related(a, m) for m in clusters[k])]
+            if len(keys) == 1:
+                clusters[keys[0]].append(a)
+                reasons[keys[0]].add("same name after removing legal suffixes (one record has no domain)")
+            elif len(keys) > 1:
+                others = sorted({m["id"] for k in keys for m in clusters[k] if m["_name"] == a["_name"]})
+                self.add(a["id"], "account", "duplicate_account", "low", self.acc_pipeline[a["id"]], a.get("owner"),
+                         f"has no domain and its name matches {len(keys)} separate companies ({', '.join(others[:5])}); "
+                         "add its domain, then review by hand")
+            else:
+                pool.append(a)
+        # records with no domain on either side: exact name, or near-identical names at a high threshold
+        uf, sims = UnionFind(), {}
+        blocks = defaultdict(list)
+        for a in pool:
+            blocks[a["_name"][:2]].append(a)
+        for _, group in sorted(blocks.items()):
+            for i, a in enumerate(group):
+                for b in group[i + 1:]:
+                    if self.related(a, b):
+                        continue
+                    sim = 1.0 if a["_name"] == b["_name"] else jaro_winkler(a["_name"], b["_name"])
+                    if sim >= cfg["name_similarity_no_domain"]:
+                        uf.union(a["id"], b["id"])
+                        sims[(a["id"], b["id"])] = sim
+        pool_groups = defaultdict(list)
+        for a in pool:
+            if a["id"] in uf.p:
+                pool_groups[uf.find(a["id"])].append(a)
+        for root, members in pool_groups.items():
+            key = ("n", root, "")
+            clusters[key] = members
+            ids = {m["id"] for m in members}
+            sim = min((v for k, v in sims.items() if k[0] in ids), default=1.0)
+            reasons[key].add("same name after removing legal suffixes (no domain on either record)" if sim == 1.0 else
+                             f"near-identical names ({sim:.2f}) and no domain on either record")
+        groups = sorted(((sorted(m, key=lambda a: a["id"]), k) for k, m in clusters.items() if len(m) > 1),
+                        key=lambda g: g[0][0]["id"])
+        for n, (members, key) in enumerate(groups, 1):
+            members.sort(key=lambda a: (not self.acc_pipeline[a["id"]], not a["_dom"],
+                                        -sum(1 for v in a["_raw"].values() if v),
+                                        date(a.get("created_date")) or dt.date.max, a["id"]))
+            surv, rest = members[0], members[1:]
+            why = sorted(reasons[key])
+            pipe = sum(self.acc_pipeline[m["id"]] for m in members)
+            gid = f"A{n:03d}"
+            conflicts = self.merge_conflicts(members)
+            verdict = "review" if conflicts else "merge"
+            self.merges.append({"group_id": gid, "object": "account", "survivor": surv, "merge": rest,
+                                "reason": "; ".join(why), "open_pipeline": pipe, "verdict": verdict,
+                                "conflicts": conflicts})
+            tail = (f"; records disagree on {'; '.join(conflicts)}: review, don't merge" if conflicts else
+                    f"; proposed survivor {surv['id']}")
+            for m in members:
+                self.add(m["id"], "account", "duplicate_account", "high" if pipe else "medium",
+                         self.acc_pipeline[m["id"]], m.get("owner"), f"group {gid}: {'; '.join(why)}{tail}")
+
+    def merge_conflicts(self, members):
+        """Reasons a duplicate group needs a person: customer vs prospect status, or a size clash."""
+        out = []
+        for field, label in (("lifecycle", "status or type"), ("size_band", "size band")):
+            vals = sorted({(m.get(field) or "").strip().lower() for m in members} - {""})
+            if len(vals) > 1:
+                out.append(f"{label} ({' vs '.join(vals)})")
+        for field, label in (("employees", "employees"), ("revenue", "revenue")):
+            nums = [num(m.get(field)) for m in members if m.get(field)]
+            nums = [x for x in nums if x and x > 0]
+            if len(nums) > 1 and max(nums) / min(nums) > self.cfg["merge_size_ratio"]:
+                out.append(f"{label} ({min(nums):g} vs {max(nums):g})")
+        return out
+
+    def check_duplicate_contacts(self):
+        if not self.contacts:
+            return self.skip("duplicate_contact", "no contact export")
+        if not self.has("contact", "email"):
+            return self.skip("duplicate_contact", "contact export has no email column (never matched on name alone)")
+        self.ran("duplicate_contact", ["contact"])
+        by_email = defaultdict(list)
+        for c in self.contacts:
+            e = canonical_email(c.get("email"))
+            if c.get("id") and e and "@" in e:
+                by_email[e].append(c)
+        n = 0
+        for e, members in sorted(by_email.items()):
+            if len(members) < 2:
+                continue
+            n += 1
+            members.sort(key=lambda c: (not c.get("account_id"), date(c.get("created_date")) or dt.date.max, c["id"]))
+            gid = f"C{n:03d}"
+            dom = e.split("@", 1)[1]
+            self.merges.append({"group_id": gid, "object": "contact", "survivor": members[0], "merge": members[1:],
+                                "reason": f"same email address after normalising (***@{dom})", "open_pipeline": 0.0,
+                                "verdict": "merge", "conflicts": []})
+            for c in members:
+                self.add(c["id"], "contact", "duplicate_contact", "medium", 0, c.get("owner"),
+                         f"group {gid}: same email address (***@{dom}); proposed survivor {members[0]['id']}")
+
+    def check_duplicate_deals(self):
+        """Likely the same deal entered twice: same account, amounts within 1%, close dates within 30 days,
+        different IDs. Lost deals are left out."""
+        need = [c for c in ("id", "account_id", "amount", "close_date") if not self.has("opportunity", c)]
+        if need:
+            return self.skip("duplicate_deal", "opportunity export has no " + ", ".join(c.replace("_", " ") for c in need)
+                             + " column")
+        self.ran("duplicate_deal", ["opportunity"])
+        pct, days = self.cfg["duplicate_deal_amount_pct"], self.cfg["duplicate_deal_days"]
+        by_acc = defaultdict(list)
+        for o in self.opps:
+            if o.get("id") and o.get("account_id") and o["_outcome"] != "lost" and (o.get("_amount") or 0) > 0 \
+                    and date(o.get("close_date")):
+                by_acc[o["account_id"]].append(o)
+        uf = UnionFind()
+        for _, group in sorted(by_acc.items()):
+            group.sort(key=lambda o: o["id"])
+            for i, a in enumerate(group):
+                for b in group[i + 1:]:
+                    if a["id"] == b["id"]:
+                        continue   # reported as a duplicate ID
+                    x, y = a["_amount"], b["_amount"]
+                    if abs(x - y) <= pct * max(x, y) and \
+                            abs((date(a["close_date"]) - date(b["close_date"])).days) <= days:
+                        uf.union(a["id"], b["id"])
+        groups = defaultdict(list)
+        for o in self.opps:
+            if o.get("id") in uf.p and not any(o is m for m in groups[uf.find(o["id"])]):
+                groups[uf.find(o["id"])].append(o)
+        for n, (_, members) in enumerate(sorted(groups.items()), 1):
+            members.sort(key=lambda o: (date(o.get("created_date")) or dt.date.max,
+                                        -sum(1 for v in o["_raw"].values() if v), o["id"]))
+            surv = members[0]
+            gid = f"D{n:03d}"
+            why = (f"same account {surv['account_id']}, amounts within {pct:.0%}, close dates within {days} days")
+            pipe = sum(self.amt(m) for m in members)
+            self.merges.append({"group_id": gid, "object": "opportunity", "survivor": surv, "merge": members[1:],
+                                "reason": why, "open_pipeline": pipe, "verdict": "merge", "conflicts": []})
+            for m in members:
+                self.add(m["id"], "opportunity", "duplicate_deal", "high" if self.amt(m) else "medium", self.amt(m),
+                         m.get("owner"), f"group {gid}: likely the same deal entered twice ({why}); "
+                         f"proposed survivor {surv['id']}")
+
+    def check_loss_reasons(self):
+        """Closed-lost deals whose loss reason is blank or a placeholder: win/loss and ICP work need it."""
+        lost = [o for o in self.opps if o["_outcome"] == "lost"]
+        if not self.has("opportunity", "loss_reason"):
+            return self.skip("lost_without_reason", "no loss reason column in the opportunity export")
+        if not lost:
+            return self.skip("lost_without_reason", "no closed-lost deals in the export")
+        self.ran("lost_without_reason", ["opportunity"])
+        self.scope["lost_without_reason"] = {"opportunity": lost}
+        ph = {p.lower() for p in self.cfg["loss_reason_placeholders"]}
+        bad = 0
+        for o in lost:
+            v = (o.get("loss_reason") or "").strip()
+            if not v or v.lower() in ph:
+                bad += 1
+                self.add(o.get("id"), "opportunity", "lost_without_reason", "medium", 0, o.get("owner"),
+                         "loss reason is blank" if not v else f"loss reason '{v}' is a placeholder")
+        share = bad / len(lost)
+        self.loss_reason_stats = {"without_reason": bad, "lost": len(lost), "share": round(share, 3)}
+        self.notes.append(f"{bad} of {len(lost)} closed-lost deals ({share:.0%}) have no real loss reason (blank or "
+                          "a placeholder such as Other or N/A). Win/loss analysis and ICP scoring depend on these.")
+
+    def check_contact_hygiene(self):
+        """Malformed emails, role mailboxes, test or junk records, email domain vs account domain, hard
+        bounces, and contacts with no activity for a year (archive candidates). Details never show an
+        address in full."""
+        checks = ("invalid_email", "role_mailbox", "junk_record", "email_domain_mismatch", "bounced_email",
+                  "inactive_contact")
+        if not self.contacts:
+            for c in checks:
+                self.skip(c, "no contact export")
+            return
+        cfg = self.cfg
+        has_email = self.has("contact", "email")
+        roles = {r.lower() for r in cfg["role_mailboxes"]}
+        junk = {w.lower() for w in cfg["junk_words"]}
+        junk_dom = [d.lower() for d in cfg["junk_domains"]]
+        bounce_cols = [h for h in self.contacts[0]["_raw"] if "bounce" in h]
+        has_bounce = self.has("contact", "email_status") or bool(bounce_cols)
+        can_match = has_email and self.has("contact", "account_id") and self.has("account", "domain")
+        has_activity = self.has("contact", "last_activity")
+        if has_email:
+            self.ran("invalid_email", ["contact"])
+            self.ran("role_mailbox", ["contact"])
+        else:
+            for c in ("invalid_email", "role_mailbox"):
+                self.skip(c, "contact export has no email column")
+        if has_email or {"first_name", "last_name", "name"} & self.cols.get("contact", set()):
+            self.ran("junk_record", ["contact"])
+        else:
+            self.skip("junk_record", "contact export has no email or name column")
+        if can_match:
+            self.ran("email_domain_mismatch", ["contact"])
+        else:
+            self.skip("email_domain_mismatch", "needs contact email and account ID, and an account export with domains")
+        if has_bounce:
+            self.ran("bounced_email", ["contact"])
+        else:
+            self.skip("bounced_email", "no email status or bounce column on contacts")
+        if has_activity:
+            self.ran("inactive_contact", ["contact"])
+        else:
+            self.skip("inactive_contact", "no last activity column on contacts")
+        hard = {"bounced", "hard bounce", "hard_bounce", "hardbounce", "hard bounced", "hard-bounced",
+                "undeliverable", "invalid"}
+        for c in self.contacts:
+            cid, own = c.get("id"), c.get("owner")
+            e = (c.get("email") or "").strip()
+            bad_form = bool(e) and not VALID_EMAIL.fullmatch(e)
+            host = e.rsplit("@", 1)[1].lower() if not bad_form and "@" in e else ""
+            if bad_form:
+                self.add(cid, "contact", "invalid_email", "medium", 0, own,
+                         "email isn't a valid address (needs one @ and a domain such as name.com)")
+            local = e.split("@")[0].split("+")[0].lower() if e and not bad_form else ""
+            if local in roles:
+                self.add(cid, "contact", "role_mailbox", "low", 0, own,
+                         f"a shared role mailbox ({local}@...) rather than a person")
+            toks = set()
+            for f in ("first_name", "last_name", "name"):
+                toks.update(t for t in re.split(r"[^a-z0-9]+", (c.get(f) or "").lower()) if t)
+            toks.update(t for t in re.split(r"[^a-z0-9]+", local) if t)
+            is_junk = bool(toks & junk) or any(re.fullmatch(r"test\d+", t) for t in toks) or \
+                any(host == d or host.endswith("." + d) for d in junk_dom if host)
+            if is_junk:
+                self.add(cid, "contact", "junk_record", "medium", 0, own,
+                         "looks like a test or junk record (test words in the name or email, or a placeholder "
+                         "domain)")
+            if can_match and not bad_form and not is_junk and c.get("account_id") in self.acc_by_id:
+                cd = company_domain(e, cfg)
+                ad = company_domain(self.acc_by_id[c["account_id"]].get("domain"), cfg)
+                if cd and ad and cd != ad:
+                    self.add(cid, "contact", "email_domain_mismatch", "low", 0, own,
+                             f"email domain {cd} differs from account {c['account_id']}'s domain {ad}: a job change "
+                             "or the wrong account?")
+            if has_bounce:
+                st = (c.get("email_status") or "").strip().lower()
+                flag_col = any(truthy(c["_raw"].get(h)) for h in bounce_cols)
+                if st in hard or ("hard" in st and "bounc" in st) or flag_col:
+                    self.add(cid, "contact", "bounced_email", "medium", 0, own,
+                             "email hard-bounced; find a current address or archive the contact")
+            if has_activity:
+                last = date(c.get("last_activity"))
+                if last and (self.as_of - last).days >= cfg["inactive_contact_days"]:
+                    days = (self.as_of - last).days
+                    self.add(cid, "contact", "inactive_contact", "low", 0, own,
+                             f"no activity for {days} days: archive candidate")
+                    self.archive.append({"contact_id": cid, "account_id": c.get("account_id") or "",
+                                         "email": e, "owner": own or "", "last_activity": last.isoformat(),
+                                         "days_inactive": days})
+
+    # ----- completeness -----
+    def check_won_required(self):
+        """Closed-won deals feed bookings and commission: check the fields they must carry."""
+        fields = [f for f in self.cfg.get("won_required") or []]
+        won = [o for o in self.opps if o["_outcome"] == "won"]
+        if not fields or not won:
+            return
+        present = [f for f in fields if self.has("opportunity", f) or f in self.opps[0]["_raw"]]
+        missing = [f for f in fields if f not in present]
+        if missing:
+            self.notes.append("Closed-won deals weren't checked for " + ", ".join(missing)
+                              + ": the column isn't in the opportunity export.")
+        if not present:
+            return
+        self.ran("required_field_blank", ["opportunity"])
+        self.won_checked = True
+        for o in won:
+            for f in present:
+                v = o.get(f) if f in ALIASES["opportunity"] else o["_raw"].get(f)
+                if f == "amount":
+                    blank = not o.get("amount") or (o.get("_amount") == 0)
+                else:
+                    blank = not v
+                if blank:
+                    self.add(o.get("id"), "opportunity", "required_field_blank", "medium", 0, o.get("owner"),
+                             f"'{f}' is {'zero' if f == 'amount' and o.get('amount') else 'blank'} on a closed-won deal")
+
+    def check_object_required(self):
+        """Required fields on accounts and contacts: the configured defaults plus any field the field list
+        marks required. A blank the orphan check already reports isn't reported twice."""
+        meta = self.d.get("field") or []
+        for kind, rows, key in (("account", self.accounts, "account_required"),
+                                ("contact", self.contacts, "contact_required")):
+            if not rows:
+                continue
+            want = list(self.cfg.get(key) or [])
+            for f in meta:
+                if truthy(f.get("required")) and obj_of(f.get("object")) == kind:
+                    want.append(canonical(kind, f.get("field")))
+            skip = {"id"}
+            if kind in self.owner_checked:
+                skip.add("owner")
+            if kind == "contact" and self.has("contact", "account_id"):
+                skip.add("account_id")    # the orphan check reports contacts with no account
+            checkable, seen = [], set()
+            for f in want:
+                if f in seen or f in skip:
+                    continue
+                seen.add(f)
+                if self.has(kind, f) or f in rows[0]["_raw"]:
+                    checkable.append(f)
+                else:
+                    self.notes.append(f"Required {kind} field '{f}' isn't in the {kind} export, so it wasn't checked.")
+            if not checkable:
+                continue
+            self.ran("required_field_blank", [kind])
+            for r in rows:
+                for f in checkable:
+                    v = r.get(f) if f in ALIASES[kind] else r["_raw"].get(f)
+                    if not v:
+                        amount = self.acc_pipeline.get(r.get("id"), 0.0) if kind == "account" else 0
+                        self.add(r.get("id"), kind, "required_field_blank", "medium" if amount else "low", amount,
+                                 r.get("owner"), f"'{f}' is blank on the {kind}")
+
+    def check_required(self):
+        rq = self.required
+        dedicated = {"amount": "zero_amount", "next_step": "no_next_step"}
+        if not self.has("opportunity", "stage"):
+            for c in ("required_field_blank", "no_next_step", "zero_amount"):
+                self.skip(c, "no stage column")
+            return
+        for f, check in dedicated.items():
+            if not self.has("opportunity", f):
+                self.skip(check, f"no {f.replace('_', ' ')} column in the opportunity export")
+            elif rq.get(f, 99) > 1 and not self.rank:
+                self.skip(check, "stage order unknown: add stage settings with an order or probability, "
+                                 "a probability column, or stage_order in the config")
+        # amount and next step have their own checks; account and owner are covered by the orphan check;
+        # ID and stage can't be blank in a usable export. Each blank is counted once.
+        own_check = set(dedicated) | {"account_id", "owner", "opportunity_id", "id", "stage"}
+        other = {f: r for f, r in rq.items() if f not in own_check}
+        fields_meta = self.d.get("field") or []
+        always = {canonical("opportunity", f.get("field")) for f in fields_meta
+                  if truthy(f.get("required")) and obj_of(f.get("object")) == "opportunity"} - own_check
+        for f in always:
+            other[f] = 1
+        checkable = {}
+        for f, r in other.items():
+            canon = f if f in ALIASES["opportunity"] else None
+            present = (canon and self.has("opportunity", canon)) or any(f in o["_raw"] for o in self.opps[:1])
+            if not present:
+                self.notes.append(f"Required field '{f}' isn't in the opportunity export, so it wasn't checked.")
+                continue
+            if r > 1 and not self.rank:
+                continue
+            checkable[f] = (r, canon)
+        if checkable:
+            self.ran("required_field_blank", ["opportunity"])
+        elif "required_field_blank" not in self.assessed:
+            self.skip("required_field_blank", "no required field could be checked against the export")
+        for o in self.open_opps:
+            r = self.stage_rank(o)
+            for f, (frm, canon) in sorted(checkable.items()):
+                if frm > 1 and (r is None or r < frm):
+                    continue
+                v = o.get(canon) if canon else o["_raw"].get(f)
+                if not v:
+                    self.add(o.get("id"), "opportunity", "required_field_blank", "medium", self.amt(o), o.get("owner"),
+                             f"'{f}' is blank at stage {o.get('stage')}")
+        if self.has("opportunity", "next_step") and (rq.get("next_step", 99) <= 1 or self.rank):
+            self.ran("no_next_step", ["opportunity"])
+            for o in self.open_opps:
+                r = self.stage_rank(o) or (1 if rq.get("next_step", 99) <= 1 else None)
+                if r and r >= rq.get("next_step", 99) and not o.get("next_step") and not o.get("next_step_date"):
+                    self.add(o.get("id"), "opportunity", "no_next_step", "high" if self.is_late(o) else "medium",
+                             self.amt(o), o.get("owner"), f"no next step or next-step date at stage {o.get('stage')}")
+        if self.has("opportunity", "amount") and (rq.get("amount", 99) <= 1 or self.rank):
+            self.ran("zero_amount", ["opportunity"])
+            for o in self.open_opps:
+                r = self.stage_rank(o) or (1 if rq.get("amount", 99) <= 1 else None)
+                if o["_amount_bad"]:
+                    continue  # unreadable, reported as a format problem
+                if r and r >= rq.get("amount", 99) and not o["_amount"]:
+                    self.add(o.get("id"), "opportunity", "zero_amount", "high", 0, o.get("owner"),
+                             f"amount is {'blank' if not o.get('amount') else 'zero'} at stage {o.get('stage')}")
+
+    # ----- timeliness -----
+    def check_timeliness(self):
+        if self.has("opportunity", "close_date"):
+            self.ran("past_close_date", ["opportunity"])
+            for o in self.open_opps:
+                cd = date(o.get("close_date"))
+                if cd and cd < self.as_of:
+                    self.add(o.get("id"), "opportunity", "past_close_date", "high", self.amt(o), o.get("owner"),
+                             f"close date {cd} is {(self.as_of - cd).days} days before {self.as_of}")
+        else:
+            self.skip("past_close_date", "no close date column")
+        act_col = "last_activity" if self.has("opportunity", "last_activity") else (
+            "last_modified" if self.has("opportunity", "last_modified") else None)
+        if act_col == "last_modified":
+            self.notes.append("No last-activity column, so staleness uses last modified date. Edits that aren't "
+                              "sales activity (imports, automation) can hide stale deals.")
+        med = {}
+        if self.has("opportunity", "stage_entered"):
+            days = defaultdict(list)
+            for o in self.open_opps:
+                se = date(o.get("stage_entered"))
+                if se:
+                    o["_dis"] = (self.as_of - se).days
+                    days[(o.get("stage") or "").lower()].append(o["_dis"])
+            med = {s: statistics.median(v) for s, v in days.items() if len(v) >= self.cfg["min_deals_for_stage_median"]}
+        if act_col or med:
+            self.ran("stale_deal", ["opportunity"])
+            for o in self.open_opps:
+                why = []
+                last = date(o.get(act_col)) if act_col else None
+                unreadable = act_col and o.get(act_col) and last is None   # reported as a format problem
+                if act_col and not unreadable and (last is None or (self.as_of - last).days >= self.cfg["stale_days"]):
+                    why.append(f"no activity for {(self.as_of - last).days} days" if last else "no activity recorded")
+                m = med.get((o.get("stage") or "").lower())
+                if m and o.get("_dis") is not None and o["_dis"] >= self.cfg["stage_median_multiple"] * m:
+                    why.append(f"aged: {o['_dis']} days in stage, at or over {self.cfg['stage_median_multiple']:g}x "
+                               f"the stage median of {m:g} days")
+                if why:
+                    self.add(o.get("id"), "opportunity", "stale_deal", "medium", self.amt(o), o.get("owner"),
+                             "; ".join(why))
+        else:
+            self.skip("stale_deal", "no last activity, last modified or stage-entered date column")
+        if self.has("opportunity", "push_count"):
+            self.ran("repeat_pushes", ["opportunity"])
+            for o in self.open_opps:
+                n = num(o.get("push_count"), 0) or 0
+                if n >= self.cfg["push_flag"]:
+                    self.add(o.get("id"), "opportunity", "repeat_pushes", "medium", self.amt(o), o.get("owner"),
+                             f"close date pushed {n:g} times")
+        else:
+            self.skip("repeat_pushes", "no close-date push history (push count column)")
+
+    # ----- integrity -----
+    def check_contact_roles(self):
+        roles = self.d.get("role")
+        if roles is None:
+            self.skip("single_threaded", "no opportunity contact roles export")
+            self.notes.append("Without contact roles, deals with no contact can't be found.")
+            return
+        if not {"opportunity_id", "contact_id"} <= self.cols.get("role", set()):
+            self.skip("single_threaded", "contact roles export needs opportunity ID and contact ID columns")
+            return
+        if not self.rank and not self.stage_prob:
+            self.skip("single_threaded", "stage order unknown, so late stages can't be told apart")
+        n_roles = defaultdict(set)
+        for r in roles:
+            if r.get("opportunity_id") and r.get("contact_id"):
+                n_roles[r["opportunity_id"]].add(r["contact_id"])
+        self.ran("orphan", ["opportunity"])
+        if self.rank or self.stage_prob:
+            self.ran("single_threaded", ["opportunity"])
+        for o in self.open_opps:
+            k = len(n_roles.get(o.get("id"), ()))
+            late = (self.rank or self.stage_prob) and self.is_late(o)
+            if late and k < self.cfg["min_contact_roles"]:
+                self.add(o.get("id"), "opportunity", "single_threaded", "high", self.amt(o), o.get("owner"),
+                         f"{k} contact role{'s' if k != 1 else ''} at late stage {o.get('stage')}")
+            elif k == 0:
+                self.add(o.get("id"), "opportunity", "orphan", "medium", self.amt(o), o.get("owner"),
+                         "open deal with no contact")
+
+    def check_orphans(self):
+        if self.has("opportunity", "account_id"):
+            self.ran("orphan", ["opportunity"])
+            for o in self.open_opps:
+                a = o.get("account_id")
+                if not a:
+                    self.add(o.get("id"), "opportunity", "orphan", "high", self.amt(o), o.get("owner"), "deal with no account")
+                elif self.accounts and a not in self.acc_by_id:
+                    self.add(o.get("id"), "opportunity", "orphan", "high", self.amt(o), o.get("owner"),
+                             f"account {a} isn't in the account export")
+        else:
+            self.skip("orphan", "no account ID column on opportunities")
+        if self.contacts:
+            if self.has("contact", "account_id"):
+                self.ran("orphan", ["contact"])
+                for c in self.contacts:
+                    a = c.get("account_id")
+                    if not a:
+                        self.add(c.get("id"), "contact", "orphan", "medium", 0, c.get("owner"), "contact with no account")
+                    elif self.accounts and a not in self.acc_by_id:
+                        self.add(c.get("id"), "contact", "orphan", "medium", 0, c.get("owner"),
+                                 f"account {a} isn't in the account export")
+        users = self.d.get("user")
+        if users is None:
+            self.notes.append("No user list, so records owned by inactive users weren't checked.")
+            return
+        if not {"id", "name"} & self.cols.get("user", set()):
+            self.notes.append("The user list has no user ID or name column, so owners weren't checked.")
+            return
+        if "active" not in self.cols.get("user", set()):
+            self.notes.append("The user list has no active column, so every listed user was treated as active.")
+        status = {}
+        for u in users:
+            act = user_active(u.get("active"))
+            for k in (u.get("id"), u.get("name")):
+                if k:
+                    status[k.strip().lower()] = act
+        for kind, rows in (("opportunity", self.open_opps), ("account", self.accounts), ("contact", self.contacts)):
+            if not rows:
+                continue
+            if not self.has(kind, "owner"):
+                self.notes.append(f"A user list was supplied but the {kind} export has no owner column, so "
+                                  f"{kind} owners weren't checked for inactive users.")
+                continue
+            self.ran("orphan", [kind])
+            self.owner_checked.add(kind)
+            for r in rows:
+                own = (r.get("owner") or "").strip().lower()
+                amount = self.amt(r) if kind == "opportunity" else self.acc_pipeline.get(r.get("id"), 0.0) if kind == "account" else 0
+                if not own:
+                    self.add(r.get("id"), kind, "orphan", "medium", amount, "", "no owner")
+                elif own not in status:
+                    self.add(r.get("id"), kind, "orphan", "low", amount, r.get("owner"), "owner isn't in the user list")
+                elif not status[own]:
+                    self.add(r.get("id"), kind, "orphan", "high" if amount else "medium", amount, r.get("owner"),
+                             "owned by an inactive user")
+
+    def check_hierarchy(self):
+        if not self.accounts:
+            return self.skip("account_hierarchy", "no account export")
+        if not self.has("account", "parent_id"):
+            if "account_hierarchy" not in self.assessed:
+                self.skip("account_hierarchy", "no parent ID column on accounts")
+            return
+        self.ran("account_hierarchy", ["account"])
+        for a in self.accounts:
+            p = a.get("parent_id")
+            if not p:
+                continue
+            parent = self.acc_by_id.get(p)
+            if parent is None:
+                self.add(a.get("id"), "account", "account_hierarchy", "medium", self.acc_pipeline.get(a.get("id"), 0),
+                         a.get("owner"), f"parent {p} isn't in the account export")
+            elif a.get("owner") and parent.get("owner") and a["owner"] != parent["owner"]:
+                self.add(a.get("id"), "account", "account_hierarchy", "medium", self.acc_pipeline.get(a.get("id"), 0),
+                         a.get("owner"), f"owner differs from parent {p}'s owner ({parent['owner']}); "
+                         "reparenting doesn't update child owners")
+
+    # ----- validity: picklists and stages -----
+    def check_picklists(self):
+        cfg = self.cfg
+        ph = set(cfg["placeholder_values"])
+        targets = []   # (object, column, allowed list or None)
+        fields_meta = self.d.get("field")
+        rows_by = {"opportunity": self.opps, "account": self.accounts, "contact": self.contacts}
+        if fields_meta:
+            for f in fields_meta:
+                vals = [v.strip() for v in re.split(r"[;|]", f.get("picklist_values") or "") if v.strip()]
+                if not vals and "picklist" not in (f.get("type") or "").lower():
+                    continue
+                obj = obj_of(f.get("object"))
+                col = find_column(rows_by.get(obj) or [], f.get("field"), f.get("label"))
+                if col:
+                    targets.append((obj, col, vals or None))
+        else:
+            self.notes.append("No field list, so picklists were checked only for case variants and placeholder "
+                              "share on common fields, not against an allowed list.")
+            for obj, cols in (("opportunity", ["lead_source", "type", "forecast_category", "lost_reason",
+                                               "loss_reason"]), ("account", ["industry", "type"]),
+                              ("contact", ["lead_source", "status"])):
+                for c in cols:
+                    if rows_by.get(obj) and c in rows_by[obj][0]["_raw"]:
+                        targets.append((obj, c, None))
+        if self.stage_settings and self.has("opportunity", "stage"):
+            targets.append(("opportunity", "_stage", [s["stage"].strip() for s in self.stage_settings.values()]))
+        if not targets:
+            return self.skip("picklist_sprawl", "no picklist fields found (add a field list with picklist values)")
+        self.field_stats = getattr(self, "field_stats", {})
+        for obj, col, allowed in targets:
+            rows = rows_by.get(obj) or []
+            self.ran("picklist_sprawl", [obj])
+            get = (lambda r: (r.get("stage") or "").strip()) if col == "_stage" else (lambda r: r["_raw"].get(col, "").strip())
+            label = "stage" if col == "_stage" else col
+            observed = Counter(get(r) for r in rows if get(r))
+            canon = {}
+            if allowed:
+                low = {v.lower(): v for v in allowed}
+                for v in observed:
+                    if v in allowed:
+                        continue
+                    if v.lower() in low:
+                        canon[v] = (low[v.lower()], "case variant of")
+                    else:
+                        best = max(allowed, key=lambda a: jaro_winkler(v.lower(), a.lower()))
+                        if jaro_winkler(v.lower(), best.lower()) >= cfg["name_similarity"]:
+                            canon[v] = (best, "spelling variant of")
+                        else:
+                            canon[v] = (None, "not in the allowed list")
+            else:
+                groups = defaultdict(list)
+                for v, n in observed.items():
+                    groups[v.lower()].append((n, v))
+                for _, vs in groups.items():
+                    if len(vs) > 1:
+                        top = sorted(vs, key=lambda x: (-x[0], x[1]))[0][1]
+                        for _, v in vs:
+                            if v != top:
+                                canon[v] = (top, "case variant of")
+            for r in rows:
+                v = get(r)
+                if v in canon:
+                    target, how = canon[v]
+                    amount = self.amt(r) if obj == "opportunity" else 0
+                    self.add(r.get("id"), obj, "picklist_sprawl", "medium" if col == "_stage" else "low", amount,
+                             r.get("owner"), f"{label} '{v}' is {how}" + (f" '{target}'" if target else ""))
+            filled = sum(observed.values())
+            placeholders = sum(n for v, n in observed.items() if v.lower() in ph)
+            share = placeholders / filled if filled else 0
+            if col != "_stage" and filled and share > cfg["placeholder_share"]:
+                self.add(f"{obj}.{label}", "field", "picklist_sprawl", "medium", 0, "",
+                         f"{share:.0%} of filled values are placeholders (Other/Unknown); flag above "
+                         f"{cfg['placeholder_share']:.0%}")
+            if canon and col != "_stage":
+                self.add(f"{obj}.{label}", "field", "picklist_sprawl", "low", 0, "",
+                         f"{len(canon)} values outside the list or misspelt: " + ", ".join(sorted(canon)[:6]))
+            self.field_stats[(obj, label)] = {"variants": sorted(canon), "placeholder_share": round(share, 3),
+                                              "values": len(observed)}
+
+    def check_stage_design(self):
+        if not self.has("opportunity", "stage"):
+            return self.skip("stage_design", "no stage column")
+        self.ran("stage_design", ["stage"])
+        cfg = self.cfg
+        stages = self.open_stages
+        self.stage_stats = {}
+        if len(stages) > cfg["max_open_stages"]:
+            self.add("pipeline", "stage", "stage_design", "medium", 0, "",
+                     f"{len(stages)} open stages; flag above {cfg['max_open_stages']}")
+        window = [o for o in self.open_opps if not self.has("opportunity", "created_date") or (
+            date(o.get("created_date")) and (self.as_of - date(o["created_date"])).days <= cfg["stage_window_days"])]
+        counts = Counter((o.get("stage") or "").strip().lower() for o in window)
+        total = sum(counts.values())
+        indicative = total < cfg["min_deals_for_stage_share"]
+        top = None   # highest probability so far, in stage order
+        for s in stages:
+            n = counts.get(s.lower(), 0)
+            share = n / total if total else 0
+            self.stage_stats[s] = {"rank": self.rank.get(s.lower()), "open_deals": n, "share": round(share, 3),
+                                   "probability": self.stage_prob.get(s.lower())}
+            if total and share < cfg["min_stage_share"]:
+                self.add(s, "stage", "stage_design", "low", 0, "",
+                         f"holds {n} of {total} open deals created in the last {cfg['stage_window_days']} days ({share:.1%}); flag under "
+                         f"{cfg['min_stage_share']:.0%}" + (" (indicative only: few deals)" if indicative else ""))
+            p = self.stage_prob.get(s.lower())
+            if p is not None and self.order_src not in ("stage settings (probability)",
+                                                        "median probability on the opportunities"):
+                if top is not None and p < top[1]:
+                    self.add(s, "stage", "stage_design", "low", 0, "",
+                             f"probability {p:g}% is lower than an earlier stage's ({top[0]} at {top[1]:g}%); "
+                             "probabilities should rise with stage order")
+                if top is None or p > top[1]:
+                    top = (s, p)
+            if SELLER_ACTIVITY.search(s):
+                self.add(s, "stage", "stage_design", "low", 0, "",
+                         "named for a seller activity; name stages for what the buyer has verified")
+        if not self.has("opportunity", "created_date"):
+            self.notes.append(f"No created date, so stage use counts every open deal, not just the last "
+                          f"{cfg['stage_window_days']} days.")
+        self.notes.append("Stage use is measured from each deal's current stage. Stage history would show stages "
+                          "deals skip, which current stage can't.")
+
+    # ----- fields -----
+    def check_fields(self):
+        meta = [f for f in (self.d.get("field") or []) if f.get("field")]
+        notes = {(obj_of(n.get("object")), norm_header(n.get("field"))): n
+                 for n in (self.d.get("owner_note") or []) if n.get("field")}
+        self.field_rows = []
+        if not meta:
+            self.skip("unused_field", "no field list (metadata), or no field-name column in it")
+            if not notes:
+                self.skip("field_ownership", "no field list or field-owner notes")
+                return
+        rows_by = {"opportunity": self.opps, "account": self.accounts, "contact": self.contacts}
+        has_owner_info = bool(notes) or any(f.get("owner") or f.get("source_system") for f in meta) or \
+            bool({"owner", "source_system"} & self.cols.get("field", set()))
+        stage_fields = self._from_settings() | set(self.required)
+        unmeasured = []
+        # fields named only in the owner notes are checked for ownership too
+        listed = {(obj_of(f.get("object")), norm_header(f.get("field"))) for f in meta}
+        extra = [{"object": n.get("object"), "field": n.get("field"), "_notes_only": True}
+                 for k, n in sorted(notes.items()) if k not in listed]
+        # fill rates: '1%' is a percent; plain values are fractions if every one is 1 or less
+        rates, frac = percent_values([f.get("fill_rate") for f in meta])
+        for f, r in zip(meta, rates):
+            f["_fill_rate"] = None if r is None else r / 100
+        if frac:
+            self.notes.append("Fill rates in the field list are all 1 or less, so they were read as fractions "
+                              "(0.6 = 60%).")
+        for f in meta + extra:
+            obj, name = obj_of(f.get("object")), f.get("field") or ""
+            key = norm_header(name)
+            rows = rows_by.get(obj) or []
+            fill = None
+            if f.get("_notes_only"):
+                pass   # not in the field list: ownership only
+            elif f.get("_fill_rate") is not None:
+                fill = f["_fill_rate"]
+            elif f.get("fill_count") and rows:
+                fill = (num(f["fill_count"], 0) or 0) / len(rows)
+            else:
+                col = find_column(rows, name, f.get("label"))
+                if col:
+                    fill = sum(1 for r in rows if r["_raw"].get(col)) / len(rows)
+            created = date(f.get("created_date"))
+            new = bool(created and (self.as_of - created).days < self.cfg["new_field_days"])
+            status = "new (skipped)" if new else "not measured" if fill is None else "unused" if fill == 0 else \
+                "underused" if fill < self.cfg["underused_fill"] else "in use"
+            if truthy(f.get("required")) and status in ("unused", "underused"):
+                status = "required but never filled" if fill == 0 else "required but rarely filled"
+            note = notes.get((obj, key)) or {}
+            owner = note.get("owner") or f.get("owner") or ""
+            source = note.get("source_system") or f.get("source_system") or ""
+            important = truthy(f.get("required")) or bool(f.get("picklist_values")) or key in stage_fields or \
+                key.replace("_c", "") in CORE_FIELDS or key in CORE_FIELDS
+            self.field_rows.append({"object": obj, "field": name, "label": f.get("label") or "",
+                                    "type": f.get("type") or "", "definition": f.get("definition") or "",
+                                    "owner": owner, "allowed_values": "; ".join(
+                                        v.strip() for v in re.split(r"[;|]", f.get("picklist_values") or "") if v.strip()),
+                                    "required_at_stage": self.required_label(key, f), "source_system": source,
+                                    "update_rule": "", "fill_rate": "" if fill is None else round(fill, 3),
+                                    "status": status, "_important": important, "_used": f.get("used_in")})
+            if fill is None and not new and not f.get("_notes_only"):
+                unmeasured.append(name)
+            if status in ("unused", "underused"):
+                self.add(f"{obj}.{name}", "field", "unused_field", "low", 0, owner,
+                         f"{fill:.0%} filled ({status}); created {created or 'date unknown'}")
+            elif status.startswith("required but"):
+                self.ran("required_field_blank", ["field"])
+                self.add(f"{obj}.{name}", "field", "required_field_blank", "medium", 0, owner,
+                         f"{status}: fix the form (is the field on the layout, and can reps know the value "
+                         f"when it's required?); {fill:.1%} filled. Don't retire a required field.")
+            if has_owner_info and (not owner or not source):
+                gap = " and ".join(x for x, v in (("owner", owner), ("source system", source)) if not v)
+                self.add(f"{obj}.{name}", "field", "field_ownership", "medium" if important else "low", 0, "",
+                         f"no {gap}" + (" on an important field" if important else ""))
+        if meta:
+            self.ran("unused_field", ["field"])
+        if unmeasured:
+            self.notes.append(f"Fill rate couldn't be measured for {len(unmeasured)} fields (not in the exports and "
+                              "no fill counts): " + ", ".join(sorted(unmeasured)[:8]) + ".")
+        if has_owner_info:
+            self.ran("field_ownership", ["field"])
+        else:
+            self.skip("field_ownership", "no field owner or source-system information")
+
+    def required_label(self, key, f):
+        r = self.required.get(key)
+        if truthy(f.get("required")):
+            return "always"
+        if r is None:
+            return ""
+        if r <= 1:
+            return "every open stage"
+        st = self.open_stages[r - 1] if self.rank and r - 1 < len(self.open_stages) else f"stage {r}"
+        return f"from {st}"
+
+    # ----- accuracy and usage -----
+    def accuracy(self):
+        trusted = self.d.get("trusted")
+        if not trusted or not self.accounts:
+            return None
+        by_id = {t["account_id"]: t for t in trusted if t.get("account_id")}
+        by_dom = {registrable(norm_domain(t.get("domain"))): t for t in trusted if norm_domain(t.get("domain"))}
+        compared = passed = 0
+        tol = self.cfg["accuracy_number_tolerance"]
+        for a in self.accounts:
+            t = by_id.get(a.get("id")) or by_dom.get(registrable(norm_domain(a.get("domain"))) if norm_domain(a.get("domain")) else None)
+            if not t:
+                continue
+            ok, any_field = True, False
+            for f in ("industry", "employees", "country"):
+                mine = a["_raw"].get(f) or a.get(f)
+                if not t.get(f) or not mine:
+                    continue
+                any_field = True
+                x, y = num(mine), num(t[f])
+                if x is not None and y is not None:
+                    ok &= abs(x - y) <= tol * max(abs(y), 1)
+                else:
+                    ok &= str(mine).strip().lower() == str(t[f]).strip().lower()
+            if any_field:
+                compared += 1
+                passed += ok
+        return {"score": round(passed / compared, 3), "records": compared} if compared else None
+
+    def usage(self):
+        rows = [r for r in getattr(self, "field_rows", []) if r["_used"] not in (None, "")]
+        if not rows:
+            return None
+        used = sum(1 for r in rows if (num(r["_used"]) or 0) > 0 or truthy(r["_used"]))
+        return {"score": round(used / len(rows), 3), "records": len(rows)}
+
+    def check_dates(self):
+        any_dates = False
+        if self.has("opportunity", "amount"):
+            any_dates = True
+            self.ran("unreadable_value", ["opportunity"])
+            bad = [o for o in self.opps if o["_amount_bad"]]
+            for o in bad:
+                why = ("is ambiguous: the file mixes decimal formats" if o["_amount_bad"] == "ambiguous" and
+                       self.amount_style == "mixed" else "could be read two ways under the file's decimal format"
+                       if o["_amount_bad"] == "ambiguous" else "can't be read as a number")
+                self.add(o.get("id"), "opportunity", "unreadable_value", "medium", 0, o.get("owner"),
+                         f"amount '{o['amount']}' {why} (a format problem, not a missing value)")
+            if bad:
+                self.notes.append(f"{len(bad)} amounts couldn't be read safely as numbers, so they carry no "
+                                  "pipeline weight.")
+        for kind, rows in (("opportunity", self.opps), ("account", self.accounts), ("contact", self.contacts)):
+            stats = self.date_stats.get(kind) or {}
+            if not stats:
+                continue
+            any_dates = True
+            self.ran("unreadable_value", [kind])
+            for r in rows:
+                for col, v in r.get("_unreadable_values", []):
+                    amount = self.amt(r) if kind == "opportunity" else 0
+                    self.add(r.get("id"), kind, "unreadable_value", "medium", amount, r.get("owner"),
+                             f"{col} '{v}' can't be read as a date (a format problem, not a missing value)")
+            f = stats.get("_file")
+            if f and f["mixed"]:
+                way = "day-first" if f["order"] == "dmy" else "month-first"
+                self.add(f"{kind}.dates", "field", "unreadable_value", "medium", 0, "",
+                         f"the {kind} export mixes day-first and month-first dates; dates like 03/04 are ambiguous "
+                         f"and were read {way}")
+                self.notes.append(f"The {kind} export mixes day-first and month-first dates across its date "
+                                  f"columns. Dates that can only be read one way (25/12) were read that way; "
+                                  f"ambiguous ones (03/04) were read {way}. Check them.")
+            for col, s in sorted(stats.items()):
+                if col == "_file":
+                    continue
+                if s["failed"]:
+                    self.notes.append(f"{kind} {col}: {s['failed']} of {s['parsed'] + s['failed']} values couldn't be "
+                                      "read as dates.")
+        if not any_dates:
+            self.skip("unreadable_value", "no date or amount columns found")
+
+    # ----- run -----
+    def run(self):
+        self.check_dates()
+        self.check_duplicate_ids()
+        self.check_duplicate_accounts()
+        self.check_duplicate_contacts()
+        self.check_duplicate_deals()
+        self.check_required()
+        self.check_won_required()
+        self.check_loss_reasons()
+        self.check_timeliness()
+        self.check_contact_roles()
+        self.check_orphans()
+        self.check_object_required()
+        self.check_contact_hygiene()
+        self.check_hierarchy()
+        self.check_picklists()
+        self.check_stage_design()
+        self.check_fields()
+        if self.assumed_open:
+            n = sum(self.assumed_open.values())
+            self.notes.append(f"{n} deals had no won or lost signal (stage settings, closed flag, status or stage "
+                              "name), so they were treated as open. Their stages: "
+                              + ", ".join(sorted(self.assumed_open)[:10]) + ".")
+        for c in CHECKS:
+            if c in self.assessed:
+                self.not_assessed.pop(c, None)
+            elif c not in self.not_assessed:
+                self.not_assessed[c] = "input missing"
+        return self
+
+
+def canonical(kind, name):
+    """The audit's name for a column: 'Website' on accounts is 'domain', 'OwnerId' is 'owner'."""
+    n = norm_header(name)
+    if n in ALIASES[kind]:
+        return n
+    for canon, names in ALIASES[kind].items():
+        if n in names:
+            return canon
+    return n
+
+
+def obj_of(v):
+    s = (v or "").strip().lower()
+    if s.startswith(("opp", "deal")):
+        return "opportunity"
+    if s.startswith(("acc", "comp", "org")):
+        return "account"
+    if s.startswith(("con", "lead", "person")):
+        return "contact"
+    return s
+
+
+def find_column(rows, name, label=None):
+    if not rows:
+        return None
+    raw = rows[0]["_raw"]
+    for cand in (name, label):
+        if not cand:
+            continue
+        n = norm_header(cand)
+        for k in (n, re.sub(r"_c$", "", n)):
+            if k in raw:
+                return k
+    return None
+
+
+# ---------- scoring ----------
+
+def score(audit):
+    """Per-dimension and overall share of records passing, plus a pipeline-weighted score."""
+    objs = {"opportunity": audit.opps, "account": audit.accounts, "contact": audit.contacts}
+    bad = defaultdict(set)    # dimension -> {(object, id)}
+    for i in audit.issues:
+        if i["object"] in objs and CHECKS[i["check"]][1]:
+            bad[CHECKS[i["check"]][1]].add((i["object"], i["record_id"]))
+    # each dimension counts only the records its assessed checks examined: most deal checks look at
+    # open deals only, so closed deals don't inflate those scores
+    covered = defaultdict(set)    # dimension -> {(object, id)}
+    for c, objects in audit.assessed.items():
+        dim = CHECKS[c][1]
+        if not dim:
+            continue
+        for o in objects:
+            if o not in objs:
+                continue
+            rows = audit.open_opps if o == "opportunity" and c in OPEN_ONLY else objs[o]
+            if o in audit.scope.get(c, {}):
+                rows = audit.scope[c][o]
+            if o == "opportunity" and c == "required_field_blank" and audit.won_checked:
+                rows = rows + [x for x in audit.opps if x["_outcome"] == "won"]
+            covered[dim].update((o, r.get("id")) for r in rows)
+    dims = {}
+    for d in DIMENSIONS:
+        if not covered[d]:
+            dims[d] = {"score": None, "records": 0, "status": "not assessed"}
+            continue
+        recs = sorted(covered[d], key=str)
+        fails = sum(1 for k in recs if k in bad[d])
+        dims[d] = {"score": round(1 - fails / len(recs), 3), "records": len(recs),
+                   "failing": fails, "checks": sorted(c for c in audit.assessed if CHECKS[c][1] == d)}
+    recs = sorted(set().union(*covered.values()), key=str) if covered else []
+    any_bad = set().union(*bad.values()) if bad else set()
+    clean = sum(1 for k in recs if k not in any_bad)
+    total_open = sum(audit.amt(o) for o in audit.open_opps)
+    clean_open = sum(audit.amt(o) for o in audit.open_opps if ("opportunity", o.get("id")) not in any_bad)
+    # how much of the audit ran: record-level checks run per object, out of those that apply to it
+    cfg = audit.cfg
+    run_share, ran_n, all_n = {}, 0, 0
+    for o, checks in OBJECT_CHECKS.items():
+        if not objs[o]:
+            continue
+        ran = sorted(c for c in checks if o in audit.assessed.get(c, ()))
+        run_share[o] = {"ran": len(ran), "of": len(checks), "share": round(len(ran) / len(checks), 3),
+                        "not_run": sorted(set(checks) - set(ran))}
+        ran_n += len(ran)
+        all_n += len(checks)
+    share = ran_n / all_n if all_n else 0.0
+    indicative = share < cfg["indicative_checks_share"] or len(recs) < cfg["indicative_min_records"]
+    for d in dims.values():
+        if d.get("records"):
+            d["indicative"] = indicative or d["records"] < cfg["indicative_min_records"]
+    return {"dimensions": dims, "checks_run": run_share,
+            "overall": {"score": round(clean / len(recs), 3) if recs else None, "records": len(recs), "clean": clean,
+                        "checks_run_share": round(share, 3), "indicative": indicative},
+            "pipeline_weighted": {"score": round(clean_open / total_open, 3) if total_open else None,
+                                  "open_pipeline": round(total_open, 2), "clean_open_pipeline": round(clean_open, 2)},
+            "accuracy": audit.accuracy(), "usage": audit.usage()}
+
+
+# ---------- fix plan and recommendations ----------
+
+def target_for(n):
+    return 0 if n < 10 else int(math.ceil(n * 0.1 / 5.0) * 5)
+
+
+def fix_plan(audit):
+    by = defaultdict(list)
+    for i in audit.issues:
+        by[i["check"]].append(i)
+    opp_by_id = {o.get("id"): o for o in audit.opps}
+    rows = []
+    for c, items in by.items():
+        label, _dim, effort, owner = CHECKS[c]
+        seen, amount, weighted = set(), 0.0, 0.0
+        for i in items:
+            key = (i["object"], i["record_id"])
+            if key in seen:
+                continue
+            seen.add(key)
+            a = i["amount_at_risk"] or 0.0
+            if i["object"] == "opportunity" and i["record_id"] in opp_by_id:
+                w = audit.stage_weight(opp_by_id[i["record_id"]])
+            elif i["object"] == "account":
+                w = audit.acc_weighted.get(i["record_id"], 0.0)
+            else:
+                w = 0.0
+            amount += a
+            weighted += a * w
+        n = len(seen)
+        rows.append({"check": c, "fix": fix_text(audit, c), "records": n, "open_amount": round(amount, 2),
+                     "stage_weight": round(weighted / amount, 2) if amount else 0.0, "effort": effort,
+                     "priority": round(weighted / EFFORT_N[effort], 2), "owner": owner,
+                     "success_measure": f"{label.lower()}: {n} → {'0' if target_for(n) == 0 else 'under ' + str(target_for(n))}",
+                     "_worst": min(SEV_RANK[i["severity"]] for i in items)})
+    rows.sort(key=lambda r: (-r["priority"], r["_worst"], -r["records"], r["check"]))
+    for k, r in enumerate(rows, 1):
+        r["rank"] = k
+    return rows
+
+
+FIX_TEXT = {
+    "duplicate_account": "Review the account merge proposals, largest open pipeline first, and merge in the CRM",
+    "duplicate_contact": "Merge contacts that share an email address (see merge_proposals.csv)",
+    "duplicate_id": "Find why the export repeats record IDs (join to a child object?) and re-export",
+    "required_field_blank": "Fill the fields your stages require; then enforce them at stage entry",
+    "no_next_step": "Add a next step and date to every open deal {next_from}",
+    "zero_amount": "Put an amount on every open deal {amount_from}, or move it back a stage",
+    "past_close_date": "Update the close date or close the deal, for every open deal with a past date",
+    "stale_deal": "Managers review stale deals with each rep: re-engage, re-date or close",
+    "repeat_pushes": "Review deals pushed {push_flag}+ times in the forecast call; close or re-qualify them",
+    "picklist_sprawl": "Map variant values to the allowed list and restrict the picklists",
+    "single_threaded": "Bring late-stage deals to {min_contact_roles}+ contacts, ideally including the economic buyer",
+    "orphan": "Reassign records owned by inactive users; link deals and contacts to accounts",
+    "account_hierarchy": "Fix parent links and align child owners with the parent's owner",
+    "stage_design": "Merge or retire rarely used stages and rename activity-named stages for buyer outcomes",
+    "unused_field": "Retire unused fields: hide from layouts, mark deprecated, stop writes, wait, then delete",
+    "duplicate_deal": "Check each likely duplicate deal with its owner; close the copy and move its contacts and activity",
+    "lost_without_reason": "Make the loss reason a required picklist when a deal is closed lost, and fill the gaps",
+    "invalid_email": "Correct or remove malformed contact emails, then validate the email field on entry",
+    "role_mailbox": "Replace role mailboxes with named people, or mark them as non-person records",
+    "junk_record": "Delete test and junk contacts after checking they have no deals or activity",
+    "email_domain_mismatch": "Check contacts whose email domain differs from their account's: moved jobs or wrong account",
+    "bounced_email": "Find current addresses for hard-bounced contacts, or archive them",
+    "inactive_contact": "Review the archive list of contacts with no activity in a year, then archive (see archive_proposals.csv)",
+    "field_ownership": "Name one owner and a source system for every field, important fields first",
+    "unreadable_value": "Fix dates and amounts that can't be read, then restrict the fields to one format",
+}
+
+
+def fix_text(audit, check):
+    return FIX_TEXT[check].format(**text_vars(audit))
+
+
+def text_vars(audit):
+    """Numbers and stage names for report text, from the config and stage setup, never hard-coded."""
+    cfg = audit.cfg
+    return {"push_flag": cfg["push_flag"], "min_contact_roles": cfg["min_contact_roles"],
+            "placeholder_pct": f"{cfg['placeholder_share']:.0%}", "underused_pct": f"{cfg['underused_fill']:.0%}",
+            "window_days": cfg["stage_window_days"],
+            "next_from": audit.required_label("next_step", {}) or "where your process requires one",
+            "amount_from": audit.required_label("amount", {}) or "where your process requires one"}
+
+
+def recommendations(audit, plan, sc):
+    cnt = {r["check"]: r for r in plan}
+    tv = text_vars(audit)
+    out = []
+
+    def rec(check, when, what, why, measure, owner, effort, decision=False):
+        if check in cnt:
+            out.append({"check": check, "when": when, "what": what, "why": why, "measure": measure, "owner": owner,
+                        "effort": effort, "decision": decision, "_p": cnt[check]["priority"]})
+
+    def n(c):
+        return cnt[c]["records"] if c in cnt else 0
+
+    def amt(c):
+        return money(cnt[c]["open_amount"]) if c in cnt else "$0"
+
+    rec("past_close_date", "this week", f"Reps update or close the {n('past_close_date')} open deals with a past close date",
+        f"they carry {amt('past_close_date')} of open pipeline that the forecast still counts",
+        "open deals with a past close date, checked every Monday", "sales managers", "S")
+    inactive = sum(1 for i in audit.issues if i["check"] == "orphan" and "inactive" in i["detail"])
+    if inactive:
+        rec("orphan", "this week", f"Reassign the {inactive} records owned by inactive users",
+            "nobody is working them, and open deals among them go unforecast", "records owned by inactive users: 0",
+            "sales managers and RevOps", "S")
+    acc_groups = [m for m in audit.merges if m["object"] == "account"]
+    if acc_groups:
+        with_pipe = sum(1 for m in acc_groups if m["open_pipeline"])
+        rec("duplicate_account", "this week", f"Review and apply the {len(acc_groups)} account merge proposals, "
+            "largest pipeline first", f"{with_pipe} duplicate groups hold open pipeline, which splits activity and "
+            "double-counts accounts", f"duplicate account groups: {len(acc_groups)} → {target_for(len(acc_groups))}",
+            "RevOps", "M")
+    rec("no_next_step", "this quarter", f"Enforce a next step and next-step date {tv['next_from']}",
+        f"{n('no_next_step')} open deals {tv['next_from']} have neither",
+        f"share of open deals {tv['next_from']} with a dated next step",
+        "RevOps", "S", True)
+    rec("stale_deal", "this quarter", f"Schedule a weekly stale-deal sweep and auto-close deals inactive for "
+        f"{audit.cfg['auto_close_days']} days, with a manager override",
+        f"{n('stale_deal')} open deals ({amt('stale_deal')}) show no recent activity or sit far longer than usual in their stage",
+        "stale open deals and their share of pipeline", "RevOps", "M", True)
+    rec("repeat_pushes", "this quarter", f"Add a push counter that increments on each close-date push; review {tv['push_flag']}+ in the forecast call",
+        f"{n('repeat_pushes')} deals have been pushed {audit.cfg['push_flag']} or more times",
+        f"deals pushed {tv['push_flag']}+ times", "RevOps", "S")
+    rec("zero_amount", "this quarter", f"Enforce a non-zero amount {tv['amount_from']}",
+        f"{n('zero_amount')} open deals {tv['amount_from']} have no amount, so coverage is understated",
+        f"open deals {tv['amount_from']} with no amount: 0", "RevOps", "S", True)
+    rec("single_threaded", "this quarter", f"Require {tv['min_contact_roles']} contact roles before a deal enters a late stage",
+        f"{n('single_threaded')} late-stage deals ({amt('single_threaded')}) rely on one contact or none",
+        f"late-stage deals with {tv['min_contact_roles']}+ contacts", "sales leader", "M", True)
+    stage_items = [i for i in audit.issues if i["check"] == "stage_design"]
+    if stage_items:
+        rec("stage_design", "this quarter", "Redesign stages: merge or retire rarely used ones and name each for a buyer outcome",
+            "; ".join(sorted({i['record_id'] + ': ' + i['detail'].split(';')[0] for i in stage_items}))[:300],
+            f"open stages at {audit.cfg['max_open_stages']} or fewer, each with written exit criteria",
+            "RevOps and sales leader", "L", True)
+    rec("picklist_sprawl", "this quarter", "Clean and restrict the picklists with variant or placeholder values",
+        f"{n('picklist_sprawl')} records or fields use values outside the list, case variants or too many "
+        "Other/Unknown values", f"values outside the allowed lists: 0; placeholder share under {tv['placeholder_pct']}", "CRM admin", "M")
+    unused = sum(1 for i in audit.issues if i["check"] == "unused_field")
+    if unused:
+        rec("unused_field", "this quarter", f"Retire or repurpose {unused} unused and underused fields",
+            "fields nobody fills clutter layouts and confuse reports",
+            f"fields under {tv['underused_pct']} filled (excluding new fields)",
+            "CRM admin", "M", True)
+    rec("field_ownership", "this quarter", "Name an owner and source system for every important field",
+        f"{n('field_ownership')} fields have no owner or source system", "important fields with a named owner: all",
+        "RevOps lead", "S")
+    rec("account_hierarchy", "this quarter", "Fix parent links and align child account owners",
+        f"{n('account_hierarchy')} accounts have a broken parent link, a different owner from their parent, or a "
+        "matching domain with no parent", "hierarchy issues: 0", "RevOps", "M", True)
+    rec("duplicate_deal", "this quarter", f"Check the {n('duplicate_deal')} likely duplicate deals with their owners",
+        f"they hold {amt('duplicate_deal')} of open pipeline that may be counted twice",
+        "likely duplicate deals: 0", "sales managers", "S")
+    ls = audit.loss_reason_stats
+    if ls and ls["share"] > audit.cfg["loss_reason_share"]:
+        rec("lost_without_reason", "this quarter", "Require a loss reason from a fixed list when a deal is closed lost",
+            f"{ls['without_reason']} of {ls['lost']} closed-lost deals ({ls['share']:.0%}) have none or a placeholder, "
+            f"above the {audit.cfg['loss_reason_share']:.0%} line; win/loss analysis and ICP scoring depend on them",
+            "share of closed-lost deals with a real loss reason", "RevOps", "S", True)
+    hyg = [c for c in ("invalid_email", "role_mailbox", "junk_record", "bounced_email", "email_domain_mismatch")
+           if c in cnt]
+    if hyg:
+        rec(hyg[0], "this quarter", "Clean contact records: fix malformed and bounced emails, replace role mailboxes, "
+            "delete test records, check contacts whose email domain differs from their account's",
+            ", ".join(f"{n(c)} {CHECKS[c][0].lower()}" for c in hyg),
+            "contact hygiene issues: 0", "RevOps", "S")
+    rec("inactive_contact", "this quarter", f"Archive the {n('inactive_contact')} contacts with no activity in "
+        f"{audit.cfg['inactive_contact_days']}+ days, after a review of archive_proposals.csv",
+        "they clutter lists and campaigns and no one is working them", "contacts with no activity in a year",
+        "RevOps", "S", True)
+    rec("duplicate_contact", "this quarter", "Turn on a duplicate rule that matches contacts on exact email",
+        f"{n('duplicate_contact')} contacts share an email with another contact", "contacts sharing an email: 0",
+        "CRM admin", "S")
+    # at most 3 "this week"; the rest move to this quarter
+    out.sort(key=lambda r: (r["when"] != "this week", -r["_p"]))
+    k = 0
+    for r in out:
+        if r["when"] == "this week":
+            k += 1
+            if k > 3:
+                r["when"] = "this quarter"
+    for r in out:
+        r.pop("_p")
+    if audit.not_assessed:
+        out.append({"check": "", "when": "this quarter", "what": "Re-run with the missing exports or columns",
+                    "why": f"{len(audit.not_assessed)} checks were not assessed: "
+                    + ", ".join(CHECKS[c][0].lower() for c in sorted(audit.not_assessed)),
+                    "measure": "checks assessed", "owner": "RevOps", "effort": "S", "decision": False})
+    return out
+
+
+# ---------- outputs ----------
+
+def write_csv(path, rows, fields):
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
+        w.writeheader()
+        for r in rows:
+            w.writerow({k: mask_value(k, r.get(k, "")) for k in fields})
+
+
+def merge_files(audit):
+    proposals, rollback = [], []
+    opp_by_acc = defaultdict(list)
+    for o in audit.opps:
+        opp_by_acc[o.get("account_id")].append(o)
+    con_by_acc = defaultdict(list)
+    for c in audit.contacts:
+        con_by_acc[c.get("account_id")].append(c)
+    roles_by_con, roles_by_opp = defaultdict(list), defaultdict(list)
+    for r in audit.d.get("role") or []:
+        roles_by_con[r.get("contact_id")].append(r)
+        roles_by_opp[r.get("opportunity_id")].append(r)
+    for g in audit.merges:
+        s = g["survivor"]
+        moves = []
+        if g["object"] == "account":
+            for m in g["merge"]:
+                moves += [("opportunity", o.get("id"), "account_id", m["id"]) for o in opp_by_acc[m["id"]]]
+                moves += [("contact", c.get("id"), "account_id", m["id"]) for c in con_by_acc[m["id"]]]
+                moves += [("account", a.get("id"), "parent_id", m["id"]) for a in audit.accounts
+                          if a.get("parent_id") == m["id"]]
+        elif g["object"] == "opportunity":
+            for m in g["merge"]:
+                moves += [("contact_role", r.get("contact_id"), "opportunity_id", m["id"]) for r in roles_by_opp[m["id"]]]
+        else:
+            for m in g["merge"]:
+                moves += [("contact_role", r.get("opportunity_id"), "contact_id", m["id"]) for r in roles_by_con[m["id"]]]
+        keep = never_lose(audit.cfg, [s] + g["merge"])
+        review = g.get("verdict") == "review"
+        proposals.append({"group_id": g["group_id"], "object": g["object"], "survivor_id": s["id"],
+                          "verdict": g.get("verdict", "merge"), "conflicts": "; ".join(g.get("conflicts", [])),
+                          "keep_fields": keep,
+                          "survivor_name": s.get("name", "") if g["object"] != "contact" else "",
+                          "merge_ids": "; ".join(m["id"] for m in g["merge"]), "reason": g["reason"],
+                          "open_pipeline": round(g["open_pipeline"], 2), "linked_records_to_move": len(moves),
+                          "status": ("review, don't merge: records disagree on " + "; ".join(g["conflicts"])
+                                     if review else "proposal: review before applying")})
+        for role, rec in [("survivor", s)] + [("merged", m) for m in g["merge"]]:
+            for field, value in sorted(rec["_raw"].items()):
+                rollback.append({"group_id": g["group_id"], "object": g["object"], "record_id": rec["id"],
+                                 "role": role, "field": field, "original_value": mask_value(field, value)})
+        for obj, rid, field, value in moves:
+            rollback.append({"group_id": g["group_id"], "object": obj, "record_id": rid, "role": "linked",
+                             "field": field, "original_value": mask_value(field, value)})
+    return proposals, rollback
+
+
+def never_lose(cfg, records):
+    """Consent and opt-out fields set on any record in a merge group: the merged record must keep them."""
+    pats = [p.replace("_", "") for p in cfg["never_lose_fields"]]
+    out = []
+    for r in records:
+        for h, v in sorted(r["_raw"].items()):
+            key = h.replace("_", "")
+            if v and any(p in key for p in pats) and (truthy(v) or "consent" in key or "gdpr" in key):
+                out.append(f"{h}={v} on {r['id']}")
+    return "; ".join(out)
+
+
+def change_since(prev, now):
+    """Headline scores and issue counts against an earlier run's audit_summary.json."""
+    def pair(a, b):
+        return {"previous": a, "now": b, "change": None if a is None or b is None else round(b - a, 3)}
+    ps, ns = prev.get("scores", {}), now["scores"]
+    out = {"previous_as_of": prev.get("as_of"),
+           "overall": pair((ps.get("overall") or {}).get("score"), ns["overall"]["score"]),
+           "pipeline_weighted": pair((ps.get("pipeline_weighted") or {}).get("score"),
+                                     ns["pipeline_weighted"]["score"]),
+           "dimensions": {d: pair(((ps.get("dimensions") or {}).get(d) or {}).get("score"),
+                                  ns["dimensions"][d]["score"]) for d in DIMENSIONS}}
+    pc_, nc = prev.get("issue_counts") or {}, now["issue_counts"]
+    out["checks"] = {c: {"previous": pc_.get(c, 0), "now": nc.get(c, 0), "change": nc.get(c, 0) - pc_.get(c, 0)}
+                     for c in sorted(set(pc_) | set(nc)) if c in CHECKS}
+    return out
+
+
+def readiness(data, as_of=None, as_of_source=None):
+    out = []
+    for kind, label in (("opportunity", "Opportunities"), ("account", "Accounts"), ("contact", "Contacts"),
+                        ("field", "Field list"), ("user", "Users"), ("stage", "Stage settings"),
+                        ("role", "Contact roles"), ("owner_note", "Field-owner notes"), ("trusted", "Trusted source")):
+        rows = data.get(kind)
+        if rows is None:
+            out.append({"input": label, "rows": None})
+            continue
+        cols = columns(rows, kind)
+        missing = sorted(set(ALIASES[kind]) - cols)
+        head = set()
+        for r in rows:
+            head.update(r["_raw"])
+        known = {n for names in ALIASES[kind].values() for n in names}
+        ids = Counter(r.get("id") for r in rows if r.get("id")) if "id" in ALIASES[kind] else Counter()
+        dates = [date(r.get(c)) for r in rows for c in ("created_date", "close_date") if r.get(c)]
+        dates = [d for d in dates if d]
+        out.append({"input": label, "rows": len(rows), "columns_found": sorted(cols), "columns_missing": missing,
+                    "columns_not_recognised": sorted(head - known),
+                    "duplicate_ids": sum(1 for n in ids.values() if n > 1),
+                    "date_range": f"{min(dates)} to {max(dates)}" if dates else ""})
+    return out
+
+
+def write_prevention(path, audit, plan):
+    found = {r["check"] for r in plan}
+    cfg = audit.cfg
+    L = ["# Prevention rules", "",
+         "Proposed rules so the issues in this audit don't come back. Nothing here has been applied. "
+         "Each rule is a default to adjust before you build it.", "",
+         "Require a field only at the stage where the rep can know the answer. Required too early, it fills with "
+         "junk (Rework [practitioner]).", "", "## Validation and duplicate rules", ""]
+    rules = [
+        ("past_close_date", "Open deals can't be saved with a close date in the past."),
+        ("zero_amount", f"Amount must be above zero from {audit.required_label('amount', {})[5:] or 'qualification'}."),
+        ("no_next_step", f"Next step and next-step date are required from {audit.required_label('next_step', {})[5:] or 'the stage after discovery'}."),
+        ("duplicate_account", "Duplicate rule on accounts: same company domain (lowercase, no www. or path; "
+                              "free-mail and platform domains such as social profiles ignored) in the same country, "
+                              "or the exact same name after removing legal suffixes when a record has no domain. "
+                              "Alert first, then block once the backlog is merged. Report on bypassed alerts."),
+        ("duplicate_deal", "Alert when a new deal has the same account, an amount within "
+                           f"{cfg['duplicate_deal_amount_pct']:.0%} and a close date within "
+                           f"{cfg['duplicate_deal_days']} days of an open deal."),
+        ("duplicate_contact", "Duplicate rule on contacts: exact email match, case-insensitive. Never match on name alone."),
+        ("picklist_sprawl", "Restrict picklists to their value lists, so free text and case variants can't be saved."),
+        ("single_threaded", f"A deal can't enter a late stage with fewer than {cfg['min_contact_roles']} contact roles."),
+        ("orphan", "Deals and contacts must have an account; deactivating a user requires reassigning their records."),
+        ("account_hierarchy", "When a parent's owner changes, update child owners too (reparenting doesn't)."),
+    ]
+    for c, text in rules:
+        L.append(f"- {text}" + ("" if c in found else " *(no issues found; still worth having)*"))
+    L += ["", "## Fields required at each stage", "", "| Stage | Order | Fields required from here |", "|---|---|---|"]
+    if audit.rank:
+        for s in audit.open_stages:
+            r = audit.rank[s.lower()]
+            fields = sorted(f for f, frm in audit.required.items() if frm == r)
+            L.append(f"| {s} | {r} | {', '.join(fields) or '-'} |")
+        L.append("\nFields required at a stage stay required at every later stage.")
+    else:
+        L.append("| (stage order unknown) | - | close_date on every open deal |")
+    L += ["", "## Scheduled sweeps", "",
+          "| When | Sweep |", "|---|---|",
+          "| Weekly | Push past-due close dates out 30 days and add one to a push counter; send deals with "
+          f"{cfg['push_flag']}+ pushes to the manager (RevOps Co-op [practitioner]). |",
+          f"| Weekly | Auto-close deals with no activity for {cfg['auto_close_days']} days [pack default], unless a "
+          "manager ticks an override box (the override: RevOps Co-op [practitioner]). |",
+          f"| Weekly | List open deals with no activity for {cfg['stale_days']}+ days for each manager. |",
+          "| Weekly | List records owned by inactive users and reassign them. |",
+          "| Monthly | Duplicate report: new account and contact duplicates, and bypassed duplicate alerts. |",
+          "| Monthly | Alert when a field that used to be filled stops being filled (a likely broken integration; "
+          "Salesforce [company]). |",
+          "| Quarterly | Field and picklist review: fill rates, placeholder share, fields to retire, owners. |", "",
+          "## Field owners", "",
+          "One owner per field, accountable for its definition, values, quality, changes and retirement, even if "
+          "others fill it in (Rework [practitioner]).", "", "| Field | Owner | Source system |", "|---|---|---|"]
+    rows = [r for r in getattr(audit, "field_rows", []) if r["_important"]]
+    for r in rows:
+        L.append(f"| {r['object']}.{r['field']} | {r['owner'] or '**unassigned**'} | {r['source_system'] or '**unknown**'} |")
+    if not rows:
+        L.append("| (no field list supplied) | - | - |")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(mask_text("\n".join(L)) + "\n")
+
+
+def dictionary_rows(audit):
+    if audit.d.get("field"):
+        return audit.field_rows
+    notes = {(n["object"], norm_header(n["field"])): n for n in audit.field_rows}
+    rows = []
+    for kind, recs in (("opportunity", audit.opps), ("account", audit.accounts), ("contact", audit.contacts)):
+        if not recs:
+            continue
+        for col in sorted(recs[0]["_raw"]):
+            fill = sum(1 for r in recs if r["_raw"].get(col)) / len(recs)
+            note = notes.pop((kind, col), {})
+            rows.append({"object": kind, "field": col, "fill_rate": round(fill, 3), "owner": note.get("owner", ""),
+                         "source_system": note.get("source_system", ""),
+                         "required_at_stage": audit.required_label(col, {}), "status": "from export"})
+    rows += [n for _, n in sorted(notes.items())]   # owner-note fields not in any export
+    return rows
+
+
+DICT_FIELDS = ["object", "field", "label", "type", "definition", "owner", "allowed_values", "required_at_stage",
+               "source_system", "update_rule", "fill_rate", "status"]
+ISSUE_FIELDS = ["record_id", "object", "check", "dimension", "severity", "amount_at_risk", "owner", "detail"]
+
+
+def pc(v):
+    return "not assessed" if v is None else f"{v:.0%}"
+
+
+def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
+    L = ["# CRM data audit", "",
+         f"Data as of {audit.as_of} ({as_of_source}). Read-only: nothing was changed in the CRM. Merges are "
+         "proposals for you to review and apply.", "", "## Data readiness", "",
+         "| Input | Rows | Duplicate IDs | Dates | Columns not found | Columns not recognised (ignored) |",
+         "|---|---|---|---|---|---|"]
+
+    def short(xs, k=8):
+        return ", ".join(xs[:k]) + (" …" if len(xs) > k else "") or "-"
+    for r in ready:
+        if r["rows"] is None:
+            L.append(f"| {r['input']} | not supplied | - | - | - | - |")
+        else:
+            L.append(f"| {r['input']} | {r['rows']} | {r['duplicate_ids']} | {r['date_range'] or '-'} | "
+                     f"{short(r['columns_missing'])} | {short(r['columns_not_recognised'])} |")
+    L.append("\nA column that isn't recognised is ignored. If it holds something the audit needs (an owner, a "
+             "stage, an amount), rename it to the name in `templates/` and re-run.")
+    L.append(f"\nStage order from: {audit.order_src or 'unknown, so stage-relative checks were not assessed'}.")
+    ov = sc["overall"]
+    runs = "; ".join(f"{o}: {v['ran']} of {v['of']}" for o, v in sc["checks_run"].items())
+    L += ["", "## Scorecard", "",
+          "Each score is the share of records that pass every check in that dimension. Scores are for "
+          "tracking over time; there is no published standard to compare them with.", "",
+          f"Checks run: {ov['checks_run_share']:.0%} of the record checks that apply ({runs})."
+          + (f" **These scores are indicative only**: fewer than {audit.cfg['indicative_checks_share']:.0%} of "
+             f"checks ran or fewer than {audit.cfg['indicative_min_records']} records were scored [pack default]. "
+             "A record only counts as clean for the checks that ran on it." if ov["indicative"] else ""), "",
+          "| Measure | Score | Records | Failing |", "|---|---|---|---|",
+          f"| **Overall: records with no issues**{' (indicative only)' if ov['indicative'] else ''} | "
+          f"**{pc(sc['overall']['score'])}** | {sc['overall']['records']} | "
+          f"{sc['overall']['records'] - sc['overall']['clean']} |",
+          f"| **Pipeline-weighted: open pipeline on clean deals** | **{pc(sc['pipeline_weighted']['score'])}** | "
+          f"{money(sc['pipeline_weighted']['open_pipeline'])} open | "
+          f"{money(sc['pipeline_weighted']['open_pipeline'] - sc['pipeline_weighted']['clean_open_pipeline'])} |"]
+    for d in DIMENSIONS:
+        x = sc["dimensions"][d]
+        L.append(f"| {d.capitalize()} | {pc(x['score'])} | {x['records'] or '-'} | {x.get('failing', '-')} |")
+    for d in ("accuracy", "usage"):
+        x = sc[d]
+        why = "needs a trusted source (--trusted)" if d == "accuracy" else "needs report or automation usage in the field list"
+        L.append(f"| {d.capitalize()} | {pc(x['score']) if x else 'not assessed'} | {x['records'] if x else '-'} | "
+                 f"{'-' if x else why} |")
+    L += ["", "The pipeline-weighted score counts open deals only. Deals with no amount carry no weight, so they "
+          "show up in the overall score and the zero-amount check instead."]
+    L += ["", "## Change since last run", ""]
+    if not change:
+        L.append("First run: no earlier audit folder was given (`--previous`), so there is nothing to compare with.")
+    else:
+        def pts(x):
+            return "-" if x is None else f"{x * 100:+.0f} pts"
+        L += [f"Compared with the audit as of {change['previous_as_of'] or 'an unknown date'}. A change in the "
+              "inputs supplied also moves these numbers.", "",
+              "| Measure | Previous | Now | Change |", "|---|---|---|---|"]
+        rows = [("Overall", change["overall"]), ("Pipeline-weighted", change["pipeline_weighted"])] + \
+            [(d.capitalize(), change["dimensions"][d]) for d in DIMENSIONS]
+        for label, v in rows:
+            L.append(f"| {label} | {pc(v['previous'])} | {pc(v['now'])} | {pts(v['change'])} |")
+        for c, v in change["checks"].items():
+            if v["previous"] or v["now"]:
+                L.append(f"| {CHECKS[c][0]} (issues) | {v['previous']} | {v['now']} | {v['change']:+d} |")
+    if audit.not_assessed:
+        L += ["", "### Not assessed", ""]
+        for c, why in sorted(audit.not_assessed.items()):
+            L.append(f"- {CHECKS[c][0]}: {why}.")
+    if audit.notes:
+        L += ["", "### Notes on the data", ""] + [f"- {n}" for n in audit.notes]
+    by = Counter(i["check"] for i in audit.issues)
+    L += ["", "## Top issues", "", "| Check | Issues | Open amount affected | Worst severity |", "|---|---|---|---|"]
+    for r in sorted(plan, key=lambda r: (-r["open_amount"], -r["records"]))[:12]:
+        L.append(f"| {CHECKS[r['check']][0]} | {by[r['check']]} | {money(r['open_amount'])} | "
+                 f"{['high', 'medium', 'low'][r['_worst']]} |")
+    L.append("\nEvery issue is in `issues.csv` (emails show the domain only).")
+    acc = [m for m in audit.merges if m["object"] == "account"]
+    con = [m for m in audit.merges if m["object"] == "contact"]
+    deal = [m for m in audit.merges if m["object"] == "opportunity"]
+    review = [m for m in audit.merges if m.get("verdict") == "review"]
+    if acc or con or deal:
+        L += ["", "## Duplicates", "",
+              f"{len(acc)} account groups, {len(con)} contact groups and {len(deal)} likely duplicate deal groups "
+              "are proposed for merging in "
+              "`merge_proposals.csv`. `merge_rollback.csv` keeps every original value by record ID, including the "
+              "deals and contacts a merge would move, so a merge can be undone. Email addresses and phone numbers "
+              "there are masked: restore them from your original export by record ID. The file still holds "
+              "personal data (names, titles), so keep it local and delete it once the merges are done.", "",
+              f"{len(review)} groups are marked **review, don't merge** because their records disagree on customer "
+              "status, type or size. The `keep_fields` column lists opt-out, do-not-call and consent values that "
+              "the merged record must keep.", ""]
+        for m in sorted(acc, key=lambda m: -m["open_pipeline"])[:5]:
+            L.append(f"- {m['group_id']}: keep {m['survivor']['id']} ({m['survivor'].get('name', '')}), merge "
+                     f"{', '.join(x['id'] for x in m['merge'])}. {m['reason'].capitalize()}. Open pipeline "
+                     f"{money(m['open_pipeline'])}.")
+    if getattr(audit, "stage_stats", None):
+        L += ["", "## Stages", "", "| Stage | Order | Probability | Open deals | Share |", "|---|---|---|---|---|"]
+        for s, v in audit.stage_stats.items():
+            p = "-" if v["probability"] is None else f"{v['probability']:g}%"
+            L.append(f"| {s} | {v['rank'] or '-'} | {p} | {v['open_deals']} | {v['share']:.1%} |")
+    L += ["", "## Fix plan", "",
+          "Ranked by open amount affected × stage weight ÷ effort (S=1, M=2, L=3). Fixes with no open amount "
+          "follow, worst severity first. Full list: `fix_plan.csv`.", "",
+          "| # | Fix | Records | Open amount | Effort | Owner | Success measure |", "|---|---|---|---|---|---|---|"]
+    for r in plan[:12]:
+        L.append(f"| {r['rank']} | {r['fix']} | {r['records']} | {money(r['open_amount'])} | {r['effort']} | "
+                 f"{r['owner']} | {r['success_measure']} |")
+    L += ["", "## Prevention rules", "",
+          "`prevention_rules.md` lists the validation rules, the fields to require at each stage, the scheduled "
+          "sweeps and the field owners. `data_dictionary_draft.csv` has one row per field to finish by hand.", "",
+          "## Recommendation candidates", "", "The agent turns these into the final recommendations (see SKILL.md).", ""]
+    for r in recs:
+        dec = " **(decision for you)**" if r.get("decision") else ""
+        L.append(f"- **{r['when']}:** {r['what']}{dec}. Why: {r['why']}. Measure: {r['measure']}. "
+                 f"Owner: {r['owner']}. Effort: {r['effort']}.")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(mask_text("\n".join(L)) + "\n")
+
+
+# ---------- main ----------
+
+def load_config(path):
+    cfg = json.loads(json.dumps(DEFAULTS))
+    if path:
+        with open(path, encoding="utf-8") as fh:
+            user = json.load(fh)
+        for k, v in user.items():
+            if isinstance(v, dict) and isinstance(cfg.get(k), dict):
+                cfg[k].update(v)
+            else:
+                cfg[k] = v
+    return cfg
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--opportunities", required=True)
+    for f in ("accounts", "contacts", "fields", "users", "stages", "contact-roles", "field-owners", "trusted",
+              "config", "as-of", "previous"):
+        ap.add_argument("--" + f)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args(argv)
+    prev = None
+    if a.previous:
+        pp = os.path.join(a.previous, "audit_summary.json") if os.path.isdir(a.previous) else a.previous
+        try:
+            with open(pp, encoding="utf-8") as fh:
+                prev = json.load(fh)
+        except (OSError, ValueError):
+            print(json.dumps({"error": "--previous needs an earlier audit folder with audit_summary.json"}))
+            return 1
+    try:
+        cfg = load_config(a.config)
+    except (OSError, ValueError) as exc:
+        print(json.dumps({"error": f"config file can't be read: {type(exc).__name__}"}))
+        return 1
+    if not isinstance(cfg.get("default_required"), dict) or not isinstance(cfg.get("stage_order"), list):
+        print(json.dumps({"error": "config: default_required must be an object and stage_order a list"}))
+        return 1
+    kinds = {"opportunity": a.opportunities, "account": a.accounts, "contact": a.contacts, "field": a.fields,
+             "user": a.users, "stage": a.stages, "role": a.contact_roles, "owner_note": a.field_owners,
+             "trusted": a.trusted}
+    data, empty = {}, []
+    for k, p in kinds.items():
+        if p:
+            if not os.path.exists(p):
+                print(json.dumps({"error": f"file not found: {os.path.basename(p)}"}))
+                return 1
+            rows = read_table(p, k)
+            if rows or k == "opportunity":
+                data[k] = rows
+            else:
+                empty.append(f"{os.path.basename(p)} has no rows, so it was treated as not supplied.")
+    opps = data["opportunity"]
+    if not opps:
+        print(json.dumps({"error": "the opportunity export has no rows"}))
+        return 1
+    need = {"id", "stage"} - columns(opps, "opportunity")
+    if need:
+        print(json.dumps({"error": "opportunity export needs these columns: " + ", ".join(sorted(need))}))
+        return 1
+    if a.as_of:
+        as_of = date(a.as_of)
+        if not as_of:
+            print(json.dumps({"error": "--as-of must be a date (YYYY-MM-DD)"}))
+            return 1
+        as_of_source = "--as-of"
+    else:
+        ds = []
+        cols = ("last_modified", "last_activity", "created_date")
+        order, mixed = date_style([o.get(c) for o in opps for c in DATE_COLUMNS["opportunity"] if o.get(c)])
+        other = "mdy" if order == "dmy" else "dmy"
+        for c in cols:
+            ds += [d for d in (parse_date(o.get(c), order) or (parse_date(o.get(c), other) if mixed else None)
+                               for o in opps) if d]
+        as_of = max(ds) if ds else dt.date.today()
+        as_of_source = "latest date in the export; pass --as-of to set it"
+
+    audit = Audit(data, cfg, as_of)
+    audit.notes.extend(empty)
+    audit.run()
+    sc = score(audit)
+    plan = fix_plan(audit)
+    recs = recommendations(audit, plan, sc)
+    ready = readiness(data, as_of, as_of_source)
+
+    os.makedirs(a.out, exist_ok=True)
+    issues = sorted(audit.issues, key=lambda i: (SEV_RANK[i["severity"]], -i["amount_at_risk"], i["check"],
+                                                 str(i["record_id"])))
+    write_csv(os.path.join(a.out, "issues.csv"), issues, ISSUE_FIELDS)
+    write_csv(os.path.join(a.out, "fix_plan.csv"), plan,
+              ["rank", "check", "fix", "records", "open_amount", "stage_weight", "effort", "priority", "owner",
+               "success_measure"])
+    proposals, rollback = merge_files(audit)
+    write_csv(os.path.join(a.out, "merge_proposals.csv"), proposals,
+              ["group_id", "object", "verdict", "survivor_id", "survivor_name", "merge_ids", "reason", "conflicts",
+               "keep_fields", "open_pipeline", "linked_records_to_move", "status"])
+    write_csv(os.path.join(a.out, "merge_rollback.csv"), rollback,
+              ["group_id", "object", "record_id", "role", "field", "original_value"])
+    write_csv(os.path.join(a.out, "data_dictionary_draft.csv"), dictionary_rows(audit), DICT_FIELDS)
+    write_prevention(os.path.join(a.out, "prevention_rules.md"), audit, plan)
+    counts = dict(sorted(Counter(i["check"] for i in audit.issues).items()))
+    change = change_since(prev, {"scores": sc, "issue_counts": counts}) if prev else None
+    write_csv(os.path.join(a.out, "archive_proposals.csv"), audit.archive,
+              ["contact_id", "account_id", "email", "owner", "last_activity", "days_inactive"])
+    write_report(os.path.join(a.out, "report.md"), audit, sc, plan, recs, ready, as_of_source, change)
+    summary = {"as_of": as_of.isoformat(), "as_of_source": as_of_source, "config": cfg, "readiness": ready,
+               "stage_order": audit.open_stages if audit.rank else None, "stage_order_source": audit.order_src,
+               "scores": sc, "not_assessed": audit.not_assessed, "notes": audit.notes,
+               "issue_counts": counts, "change_since_last_run": change or "first run",
+               "loss_reasons": audit.loss_reason_stats,
+               "merge_groups": {k: sum(1 for m in audit.merges if m["object"] == k)
+                                for k in ("account", "contact", "opportunity")},
+               "fix_plan": [{k: v for k, v in r.items() if not k.startswith("_")} for r in plan],
+               "recommendations": recs}
+    with open(os.path.join(a.out, "audit_summary.json"), "w", encoding="utf-8") as fh:
+        fh.write(mask_text(json.dumps(summary, indent=2, default=str)))
+    print(json.dumps({"out": a.out, "overall": sc["overall"]["score"],
+                      "pipeline_weighted": sc["pipeline_weighted"]["score"],
+                      "issues": len(audit.issues), "not_assessed": sorted(audit.not_assessed)}, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

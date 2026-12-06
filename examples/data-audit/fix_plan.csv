@@ -1,0 +1,24 @@
+rank,check,fix,records,open_amount,stage_weight,effort,priority,owner,success_measure
+1,past_close_date,"Update the close date or close the deal, for every open deal with a past date",8,481500.0,0.52,S,250825.0,"reps, chased by sales managers",open deals with a past close date: 8 → 0
+2,duplicate_account,"Review the account merge proposals, largest open pipeline first, and merge in the CRM",8,611000.0,0.7,M,215350.0,RevOps,duplicate accounts: 8 → 0
+3,stale_deal,"Managers review stale deals with each rep: re-engage, re-date or close",8,561500.0,0.38,S,211525.0,sales managers,stale deals: 8 → 0
+4,no_next_step,Add a next step and date to every open deal from Needs Analysis,6,455000.0,0.45,S,203725.0,"reps, chased by sales managers",no next step where one is required: 6 → 0
+5,orphan,Reassign records owned by inactive users; link deals and contacts to accounts,21,290500.0,0.69,S,200475.0,sales managers and RevOps,orphan records and inactive owners: 21 → under 5
+6,repeat_pushes,Review deals pushed 3+ times in the forecast call; close or re-qualify them,4,215000.0,0.82,S,175950.0,sales managers,close date pushed repeatedly: 4 → 0
+7,single_threaded,"Bring late-stage deals to 2+ contacts, ideally including the economic buyer",7,367500.0,0.84,M,154700.0,"reps, chased by sales managers",single-threaded late-stage deals: 7 → 0
+8,picklist_sprawl,Map variant values to the allowed list and restrict the picklists,7,650000.0,0.39,M,125150.0,CRM admin,picklist values outside the list or misspelt: 7 → 0
+9,required_field_blank,Fill the fields your stages require; then enforce them at stage entry,6,234500.0,0.5,S,117250.0,"reps, chased by sales managers",required fields left blank: 6 → 0
+10,duplicate_deal,Check each likely duplicate deal with its owner; close the copy and move its contacts and activity,2,101000.0,0.72,S,73225.0,sales managers,likely duplicate deals: 2 → 0
+11,account_hierarchy,Fix parent links and align child owners with the parent's owner,5,207500.0,0.6,M,62250.0,RevOps,account hierarchy gaps: 5 → 0
+12,zero_amount,"Put an amount on every open deal from Qualification, or move it back a stage",4,0.0,0.0,S,0.0,"reps, chased by sales managers",zero or blank amount where one is required: 4 → 0
+13,lost_without_reason,"Make the loss reason a required picklist when a deal is closed lost, and fill the gaps",27,0.0,0.0,S,0.0,"reps, chased by sales managers",closed-lost deals with no real loss reason: 27 → under 5
+14,duplicate_contact,Merge contacts that share an email address (see merge_proposals.csv),6,0.0,0.0,S,0.0,RevOps,duplicate contacts: 6 → 0
+15,field_ownership,"Name one owner and a source system for every field, important fields first",4,0.0,0.0,S,0.0,RevOps lead,fields with no owner or source system: 4 → 0
+16,stage_design,Merge or retire rarely used stages and rename activity-named stages for buyer outcomes,3,0.0,0.0,L,0.0,RevOps and sales leader,"too many, unused or activity-named stages: 3 → 0"
+17,bounced_email,"Find current addresses for hard-bounced contacts, or archive them",1,0.0,0.0,S,0.0,marketing ops,hard-bounced contact emails: 1 → 0
+18,invalid_email,"Correct or remove malformed contact emails, then validate the email field on entry",1,0.0,0.0,S,0.0,RevOps,malformed contact emails: 1 → 0
+19,junk_record,Delete test and junk contacts after checking they have no deals or activity,1,0.0,0.0,S,0.0,RevOps,test or junk contact records: 1 → 0
+20,unused_field,"Retire unused fields: hide from layouts, mark deprecated, stop writes, wait, then delete",3,0.0,0.0,M,0.0,CRM admin,unused and underused fields: 3 → 0
+21,email_domain_mismatch,Check contacts whose email domain differs from their account's: moved jobs or wrong account,1,0.0,0.0,S,0.0,RevOps,contact email domain differs from the account's: 1 → 0
+22,inactive_contact,"Review the archive list of contacts with no activity in a year, then archive (see archive_proposals.csv)",1,0.0,0.0,S,0.0,RevOps,contacts with no activity in a year or more: 1 → 0
+23,role_mailbox,"Replace role mailboxes with named people, or mark them as non-person records",1,0.0,0.0,S,0.0,RevOps,role mailboxes stored as contacts: 1 → 0

@@ -1,0 +1,37 @@
+object,field,label,type,definition,owner,allowed_values,required_at_stage,source_system,update_rule,fill_rate,status
+opportunity,opportunity_id,Opportunity ID,id,,RevOps,,always,CRM,,1.0,in use
+opportunity,opportunity_name,Opportunity Name,text,,RevOps,,always,CRM,,1.0,in use
+opportunity,account_id,Account,lookup,,RevOps,,always,CRM,,0.998,in use
+opportunity,owner,Owner,lookup,,Sales Ops,,always,CRM,,1.0,in use
+opportunity,stage,Stage,stage,,Sales Ops,,always,CRM,,1.0,in use
+opportunity,amount,Amount,currency,,Finance,,from Qualification,CRM,,0.995,in use
+opportunity,close_date,Close Date,date,,Sales Ops,,always,CRM,,1.0,in use
+opportunity,created_date,Created Date,date,,RevOps,,always,CRM system,,1.0,in use
+opportunity,last_activity_date,Last Activity,date,,RevOps,,,Email and calendar sync,,1.0,in use
+opportunity,next_step,Next Step,text,,Sales Ops,,from Needs Analysis,CRM,,0.635,in use
+opportunity,next_step_date,Next Step Date,date,,Sales Ops,,,CRM,,0.635,in use
+opportunity,push_count,Close Date Push Count,number,,RevOps,,,Scheduled flow,,1.0,in use
+opportunity,lead_source,Lead Source,picklist,,Marketing Ops,Inbound; Outbound; Partner; Event; Webinar; Other,,CRM,,1.0,in use
+opportunity,type,Type,picklist,,RevOps,New business; Expansion; Renewal,,CRM,,1.0,in use
+opportunity,forecast_category,Forecast Category,picklist,,Sales Ops,Pipeline; Best case; Commit; Omitted,,CRM,,1.0,in use
+opportunity,economic_buyer,Economic Buyer,text,,,,from Business Case,CRM,,0.993,in use
+opportunity,partner_region,Partner Region,text,,,,,CRM,,0.0,unused
+opportunity,competitor_notes,Competitor Notes,long text,,RevOps,,,,,0.03,underused
+opportunity,renewal_owner,Renewal Owner,lookup,,CS Ops,,,CRM,,0.0,new (skipped)
+account,account_id,Account ID,id,,RevOps,,always,CRM,,1.0,in use
+account,account_name,Account Name,text,,RevOps,,always,CRM,,1.0,in use
+account,website,Website,url,,RevOps,,,Enrichment provider,,0.984,in use
+account,parent_id,Parent Account,lookup,,RevOps,,,CRM,,0.078,in use
+account,owner,Account Owner,lookup,,Sales Ops,,always,CRM,,1.0,in use
+account,country,Billing Country,text,,RevOps,,,Enrichment provider,,1.0,in use
+account,industry,Industry,picklist,,RevOps,Fintech; Healthtech; SaaS; Logistics; Manufacturing; E-commerce,,Enrichment provider,,1.0,in use
+account,employees,Employees,number,,RevOps,,,Enrichment provider,,1.0,in use
+account,legacy_segment,Legacy Segment,picklist,,,SMB; MM; ENT,,,,0.0,unused
+contact,contact_id,Contact ID,id,,RevOps,,always,CRM,,1.0,in use
+contact,email,Email,email,,Marketing Ops,,always,CRM,,1.0,in use
+contact,first_name,First Name,text,,RevOps,,,CRM,,0.997,in use
+contact,last_name,Last Name,text,,RevOps,,always,CRM,,0.997,in use
+contact,phone,Phone,phone,,RevOps,,,CRM,,0.972,in use
+contact,account_id,Account,lookup,,RevOps,,,CRM,,0.987,in use
+contact,owner,Contact Owner,lookup,,RevOps,,,CRM,,1.0,in use
+contact,title,Title,text,,RevOps,,,Enrichment provider,,1.0,in use

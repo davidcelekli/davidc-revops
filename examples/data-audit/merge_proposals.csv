@@ -1,0 +1,9 @@
+group_id,object,verdict,survivor_id,survivor_name,merge_ids,reason,conflicts,keep_fields,open_pipeline,linked_records_to_move,status
+A001,account,merge,A0005,Roswexgrid Ltd,A0121,same domain roswexgrid.example and country US and matching names,,,157500.0,3,proposal: review before applying
+A002,account,merge,A0007,Quinlumware Inc,A0123,same name after removing legal suffixes (one record has no domain),,,123000.0,0,proposal: review before applying
+A003,account,review,A0010,Orbquinpoint Inc,A0128,same domain orbquinpoint.example and country US and matching names,status or type (customer vs prospect),,316500.0,0,"review, don't merge: records disagree on status or type (customer vs prospect)"
+A004,account,merge,A0020,Yardellhq Ltd,A0124,same name after removing legal suffixes (one record has no domain),,,14000.0,0,proposal: review before applying
+C001,contact,merge,K0004,,K0901,same email address after normalising (***@ethbelhq.example),,,0.0,0,proposal: review before applying
+C002,contact,merge,K0077,,K0903,same email address after normalising (***@ulmbelio.example),,,0.0,0,proposal: review before applying
+C003,contact,merge,K0031,,K0902,same email address after normalising (***@ashverpoint.example),,email_opt_out=true on K0902,0.0,0,proposal: review before applying
+D001,opportunity,merge,O0166,Quinethworks - Expansion,O0198,"same account A0001, amounts within 1%, close dates within 30 days",,,101000.0,2,proposal: review before applying

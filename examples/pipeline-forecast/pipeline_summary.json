@@ -1,0 +1,1603 @@
+{
+  "as_of": "2026-11-30",
+  "fiscal_year_start_month": 1,
+  "current_quarter": "2026-Q4",
+  "next_quarter": "2027-Q1",
+  "config": {
+    "fiscal_year_start_month": 1,
+    "history_quarters": 4,
+    "min_stage_n": 30,
+    "segment_min_n": 10,
+    "win_rate_basis": "broad",
+    "rule_of_thumb_coverage": 3.0,
+    "week3_days": [
+      14,
+      20
+    ],
+    "aging_warn": 1.5,
+    "aging_flag": 2.0,
+    "push_days": 21,
+    "repeat_push_count": 3,
+    "commit_activity_days": 14,
+    "commit_close_goal": 0.9,
+    "commit_stage_min": 0.5,
+    "rep_commit_min_n": 10,
+    "accuracy_goal": 0.1,
+    "bias_flag": 0.1,
+    "bias_min_periods": 3,
+    "max_stages": 8,
+    "skip_flag": 0.5,
+    "skip_min_n": 10,
+    "swing_share": 0.1,
+    "alpha": 0.05,
+    "median_min_n": 10,
+    "commit_min_n": 20,
+    "audit_missing_share": 0.05,
+    "scrub_trigger": 5,
+    "source_min_n": 10,
+    "source_concentration": 0.6,
+    "push_reason_missing_flag": 0.5,
+    "call_swing_flag": 0.25,
+    "call_swing_min_calls": 3,
+    "stage_order": [],
+    "lost_stage_words": [
+      "disqualified",
+      "dead",
+      "cancelled",
+      "canceled",
+      "not won",
+      "won't pursue",
+      "unqualified",
+      "abandoned"
+    ],
+    "decision_maker_words": [
+      "economic buyer",
+      "decision maker",
+      "ceo",
+      "cfo",
+      "coo",
+      "cro",
+      "cto",
+      "cio",
+      "chief",
+      "president",
+      "vp",
+      "vice president",
+      "head",
+      "director",
+      "owner",
+      "founder"
+    ],
+    "seller_activity_words": [
+      "sent",
+      "scheduled",
+      "demo",
+      "call",
+      "meeting",
+      "email",
+      "presented",
+      "delivered",
+      "contacted"
+    ],
+    "risk_points": {
+      "out_of_quarter": 3,
+      "pushed": 2,
+      "repeated_push": 2,
+      "aged_flag": 3,
+      "aged_warn": 1,
+      "no_next_step": 2,
+      "next_step_overdue": 1,
+      "close_past": 2,
+      "commit_quiet": 3,
+      "commit_weak_rate": 1,
+      "commit_early_stage": 2,
+      "no_decision_maker": 2,
+      "commit_no_meeting": 2
+    }
+  },
+  "rows": {
+    "opportunities": 1629,
+    "stage_history": 6557,
+    "snapshots": 6892,
+    "close_date_history": 1168,
+    "forecast_calls": 104,
+    "targets": 25,
+    "stage_history_after_as_of": 0,
+    "snapshots_after_as_of": 0,
+    "close_date_history_after_as_of": 0
+  },
+  "as_of_rebuild": {
+    "dropped_created_after": 0,
+    "reopened_closed_after": 0
+  },
+  "unmatched_columns": {},
+  "encodings": {},
+  "history": {
+    "quarters_with_closed_deals": 8,
+    "window": [
+      "2025-Q4",
+      "2026-Q1",
+      "2026-Q2",
+      "2026-Q3"
+    ],
+    "closed_in_window": 736,
+    "indicative_only": false
+  },
+  "parse_failures": {},
+  "mixed_date_formats": [],
+  "hygiene": {
+    "duplicate_ids": 0,
+    "missing_id": 0,
+    "open_past_close": 5,
+    "zero_or_missing_amount": 0,
+    "missing_close_date": 0,
+    "missing_owner": 0,
+    "unknown_status": 0,
+    "stage_regressions": 0,
+    "same_day_stage_ties": 97,
+    "open_stage_not_in_order": []
+  },
+  "stage_order": {
+    "stages": [
+      "Discovery",
+      "Qualified",
+      "Demo scheduled",
+      "Proposal sent",
+      "Security review",
+      "Negotiation",
+      "Contract sent"
+    ],
+    "source": "inferred from stage history"
+  },
+  "win_rate": {
+    "won": 150,
+    "lost": 418,
+    "no_decision": 168,
+    "narrow": 0.2641,
+    "narrow_value": 0.2343,
+    "broad": 0.2038,
+    "broad_value": 0.1859,
+    "used": "broad",
+    "used_count": 0.2038,
+    "used_value": 0.1859
+  },
+  "median_won_cycle_days": 57.0,
+  "stage_probability_source": "own history (stage history file)",
+  "probability_conflicts": [],
+  "coverage": {
+    "conversion": 0.4050136528778744,
+    "conversion_basis": "week-3 pipeline conversion, mean of 4 quarter(s)",
+    "target_coverage": 2.469052568708183,
+    "rule_of_thumb": 3.0,
+    "week3": [
+      {
+        "quarter": "2025-Q4",
+        "snapshot": "2025-10-20",
+        "pipeline": 4138800.0,
+        "won": 2271800.0,
+        "conversion": 0.5489030636899584
+      },
+      {
+        "quarter": "2026-Q1",
+        "snapshot": "2026-01-19",
+        "pipeline": 4152600.0,
+        "won": 1516900.0,
+        "conversion": 0.365289216394548
+      },
+      {
+        "quarter": "2026-Q2",
+        "snapshot": "2026-04-20",
+        "pipeline": 5134600.0,
+        "won": 2291700.0,
+        "conversion": 0.44632493280878743
+      },
+      {
+        "quarter": "2026-Q3",
+        "snapshot": "2026-07-20",
+        "pipeline": 6658000.0,
+        "won": 1728000.0,
+        "conversion": 0.2595373986182037
+      }
+    ],
+    "current": {
+      "target": 2968000.0,
+      "won": 1219100.0,
+      "open_pipeline": 4996500.0,
+      "total": 1.6834568733153639,
+      "to_go": 2.856938647149637,
+      "target_met": false,
+      "target_coverage": 2.469052568708183,
+      "needed_pipeline": null,
+      "gap": null,
+      "period": "2026-Q4",
+      "late": true,
+      "reps": [
+        {
+          "target": 371000.0,
+          "won": 458300.0,
+          "open_pipeline": 113600.0,
+          "total": 0.30619946091644207,
+          "to_go": null,
+          "target_met": true,
+          "target_coverage": 2.469052568708183,
+          "needed_pipeline": 0,
+          "gap": 0,
+          "owner": "R01"
+        },
+        {
+          "target": 371000.0,
+          "won": 83400.0,
+          "open_pipeline": 542600.0,
+          "total": 1.462533692722372,
+          "to_go": 1.8866481223922114,
+          "target_met": false,
+          "target_coverage": 2.469052568708183,
+          "needed_pipeline": 710099.5187604734,
+          "gap": 167499.51876047335,
+          "owner": "R02"
+        },
+        {
+          "target": 371000.0,
+          "won": 10900.0,
+          "open_pipeline": 263900.0,
+          "total": 0.7113207547169811,
+          "to_go": 0.7328519855595668,
+          "target_met": false,
+          "target_coverage": 2.469052568708183,
+          "needed_pipeline": 889105.8299918167,
+          "gap": 625205.8299918167,
+          "owner": "R03"
+        },
+        {
+          "target": 371000.0,
+          "won": 182000.0,
+          "open_pipeline": 1028400.0,
+          "total": 2.771967654986523,
+          "to_go": 5.4412698412698415,
+          "target_met": false,
+          "target_coverage": 2.469052568708183,
+          "needed_pipeline": 466650.93548584654,
+          "gap": 0.0,
+          "owner": "R04"
+        },
+        {
+          "target": 371000.0,
+          "won": 99400.0,
+          "open_pipeline": 1079600.0,
+          "total": 2.9099730458221025,
+          "to_go": 3.9749631811487482,
+          "target_met": false,
+          "target_coverage": 2.469052568708183,
+          "needed_pipeline": 670594.6776611424,
+          "gap": 0.0,
+          "owner": "R05"
+        },
+        {
+          "target": 371000.0,
+          "won": 88300.0,
+          "open_pipeline": 1017200.0,
+          "total": 2.74177897574124,
+          "to_go": 3.598160594269544,
+          "target_met": false,
+          "target_coverage": 2.469052568708183,
+          "needed_pipeline": 698001.1611738033,
+          "gap": 0.0,
+          "owner": "R06"
+        },
+        {
+          "target": 371000.0,
+          "won": 176100.0,
+          "open_pipeline": 265500.0,
+          "total": 0.715633423180593,
+          "to_go": 1.362237044638276,
+          "target_met": false,
+          "target_coverage": 2.469052568708183,
+          "needed_pipeline": 481218.3456412248,
+          "gap": 215718.34564122482,
+          "owner": "R07"
+        },
+        {
+          "target": 371000.0,
+          "won": 120700.0,
+          "open_pipeline": 685700.0,
+          "total": 1.8482479784366577,
+          "to_go": 2.7395125848981223,
+          "target_met": false,
+          "target_coverage": 2.469052568708183,
+          "needed_pipeline": 618003.8579476582,
+          "gap": 0.0,
+          "owner": "R08"
+        }
+      ]
+    },
+    "next": {
+      "target": 3265000.0,
+      "won": 0.0,
+      "open_pipeline": 1247200.0,
+      "total": 0.3819908116385911,
+      "to_go": 0.3819908116385911,
+      "target_met": false,
+      "target_coverage": 2.469052568708183,
+      "needed_pipeline": 8061456.636832217,
+      "gap": 6814256.636832217,
+      "period": "2027-Q1",
+      "late": false,
+      "reps": [
+        {
+          "target": 408000.0,
+          "won": 0.0,
+          "open_pipeline": 258500.0,
+          "total": 0.633578431372549,
+          "to_go": 0.633578431372549,
+          "target_met": false,
+          "target_coverage": 2.469052568708183,
+          "needed_pipeline": 1007373.4480329385,
+          "gap": 748873.4480329385,
+          "owner": "R01"
+        },
+        {
+          "target": 408000.0,
+          "won": 0.0,
+          "open_pipeline": 18600.0,
+          "total": 0.045588235294117645,
+          "to_go": 0.045588235294117645,
+          "target_met": false,
+          "target_coverage": 2.469052568708183,
+          "needed_pipeline": 1007373.4480329385,
+          "gap": 988773.4480329385,
+          "owner": "R02"
+        },
+        {
+          "target": 408000.0,
+          "won": 0.0,
+          "open_pipeline": 23300.0,
+          "total": 0.0571078431372549,
+          "to_go": 0.0571078431372549,
+          "target_met": false,
+          "target_coverage": 2.469052568708183,
+          "needed_pipeline": 1007373.4480329385,
+          "gap": 984073.4480329385,
+          "owner": "R03"
+        },
+        {
+          "target": 408000.0,
+          "won": 0.0,
+          "open_pipeline": 112300.0,
+          "total": 0.2752450980392157,
+          "to_go": 0.2752450980392157,
+          "target_met": false,
+          "target_coverage": 2.469052568708183,
+          "needed_pipeline": 1007373.4480329385,
+          "gap": 895073.4480329385,
+          "owner": "R04"
+        },
+        {
+          "target": 408000.0,
+          "won": 0.0,
+          "open_pipeline": 232400.0,
+          "total": 0.5696078431372549,
+          "to_go": 0.5696078431372549,
+          "target_met": false,
+          "target_coverage": 2.469052568708183,
+          "needed_pipeline": 1007373.4480329385,
+          "gap": 774973.4480329385,
+          "owner": "R05"
+        },
+        {
+          "target": 408000.0,
+          "won": 0.0,
+          "open_pipeline": 22200.0,
+          "total": 0.054411764705882354,
+          "to_go": 0.054411764705882354,
+          "target_met": false,
+          "target_coverage": 2.469052568708183,
+          "needed_pipeline": 1007373.4480329385,
+          "gap": 985173.4480329385,
+          "owner": "R06"
+        },
+        {
+          "target": 408000.0,
+          "won": 0.0,
+          "open_pipeline": 520000.0,
+          "total": 1.2745098039215685,
+          "to_go": 1.2745098039215685,
+          "target_met": false,
+          "target_coverage": 2.469052568708183,
+          "needed_pipeline": 1007373.4480329385,
+          "gap": 487373.4480329385,
+          "owner": "R07"
+        },
+        {
+          "target": 408000.0,
+          "won": 0.0,
+          "open_pipeline": 59900.0,
+          "total": 0.14681372549019608,
+          "to_go": 0.14681372549019608,
+          "target_met": false,
+          "target_coverage": 2.469052568708183,
+          "needed_pipeline": 1007373.4480329385,
+          "gap": 947473.4480329385,
+          "owner": "R08"
+        }
+      ]
+    }
+  },
+  "velocity": [
+    {
+      "segment": "all",
+      "open_deals": 137,
+      "avg_won": 52056.0,
+      "win_rate": 0.2038,
+      "cycle_days": 57.0,
+      "closed_n": 736,
+      "enough": true,
+      "velocity_per_day": 25498.855326315792
+    },
+    {
+      "segment": "Enterprise",
+      "open_deals": 17,
+      "avg_won": 172069.5652173913,
+      "win_rate": 0.1769,
+      "cycle_days": 119,
+      "closed_n": 130,
+      "enough": true,
+      "velocity_per_day": 4348.443726708074
+    },
+    {
+      "segment": "Mid-market",
+      "open_deals": 68,
+      "avg_won": 52052.94117647059,
+      "win_rate": 0.1947,
+      "cycle_days": 73,
+      "closed_n": 262,
+      "enough": true,
+      "velocity_per_day": 9440.549589041097
+    },
+    {
+      "segment": "SMB",
+      "open_deals": 52,
+      "avg_won": 15738.157894736842,
+      "win_rate": 0.2209,
+      "cycle_days": 47.0,
+      "closed_n": 344,
+      "enough": true,
+      "velocity_per_day": 3846.4057894736843
+    }
+  ],
+  "net_new": [
+    {
+      "quarter": "2025-Q4",
+      "created": 9351500.0,
+      "removed": 7408900.0,
+      "net": 1942600.0
+    },
+    {
+      "quarter": "2026-Q1",
+      "created": 10293500.0,
+      "removed": 7268600.0,
+      "net": 3024900.0
+    },
+    {
+      "quarter": "2026-Q2",
+      "created": 11508800.0,
+      "removed": 9095100.0,
+      "net": 2413700.0
+    },
+    {
+      "quarter": "2026-Q3",
+      "created": 12623100.0,
+      "removed": 10422500.0,
+      "net": 2200600.0
+    },
+    {
+      "quarter": "2026-Q4",
+      "created": 3517900.0,
+      "removed": 2214300.0,
+      "net": 1303600.0
+    }
+  ],
+  "aging": {
+    "warn": 9,
+    "flag": 23,
+    "basis": "days in current stage vs the stage median from 10+ completed visits, by segment where it has 10+"
+  },
+  "slippage": {
+    "basis": "dated: snapshots and close-date history; push count and first close date for deals without history (approximate)",
+    "flagged": 8,
+    "out_of_quarter": 8,
+    "repeated": 8,
+    "historical": {
+      "pushed_n": 154,
+      "pushed_win": 0.2012987012987013,
+      "other_n": 582,
+      "other_win": 0.20446735395189003,
+      "p_value": 0.9308271144729386,
+      "verdict": "no clear difference"
+    },
+    "dated_deals": 137
+  },
+  "waterfall": {
+    "start": 7552100.0,
+    "new": 1032000.0,
+    "pulled_in": 0,
+    "increased": 28300.0,
+    "decreased": 49500.0,
+    "won": 1118900.0,
+    "lost": 2259200.0,
+    "pushed_out": 188300.0,
+    "end": 4996500.0,
+    "from": "2026-10-05",
+    "to": "2026-11-30"
+  },
+  "commit_quality": {
+    "rate": 0.7172413793103448,
+    "n": 145,
+    "enough": true,
+    "below_goal": true,
+    "source": "category at last snapshot before close",
+    "reps": {
+      "R01": {
+        "rate": 0.455,
+        "n": 11
+      },
+      "R02": {
+        "rate": 0.7,
+        "n": 20
+      },
+      "R03": {
+        "rate": 0.714,
+        "n": 21
+      },
+      "R04": {
+        "rate": 0.6,
+        "n": 10
+      },
+      "R05": {
+        "rate": 0.708,
+        "n": 24
+      },
+      "R06": {
+        "rate": 0.737,
+        "n": 19
+      },
+      "R07": {
+        "rate": 0.8,
+        "n": 20
+      },
+      "R08": {
+        "rate": 0.85,
+        "n": 20
+      }
+    }
+  },
+  "category_rates": {
+    "commit": {
+      "rate": 0.7172413793103448,
+      "n": 145,
+      "won": 104
+    },
+    "pipeline": {
+      "rate": 0.0,
+      "n": 475,
+      "won": 0
+    },
+    "best case": {
+      "rate": 0.39655172413793105,
+      "n": 116,
+      "won": 46
+    }
+  },
+  "forecast": {
+    "current": {
+      "rows": [
+        {
+          "method": "closed won to date",
+          "amount": 1219100.0,
+          "basis": "won deals closed in the period so far",
+          "open_deals": 0
+        },
+        {
+          "method": "rep roll-up: commit",
+          "amount": 4280000.0,
+          "basis": "closed won + open deals marked Commit",
+          "open_deals": 53
+        },
+        {
+          "method": "rep roll-up: best case",
+          "amount": 5645900.0,
+          "basis": "closed won + Commit + Best case (cumulative)",
+          "open_deals": 81
+        },
+        {
+          "method": "rep call",
+          "amount": 4191700.0,
+          "basis": "sum of each rep's latest call for the period",
+          "open_deals": null
+        },
+        {
+          "method": "stage-weighted",
+          "amount": 4652746.0,
+          "basis": "closed won + each open deal x its stage's historical win probability (from your stage history)",
+          "open_deals": 92
+        },
+        {
+          "method": "category-weighted",
+          "amount": 3956154.14,
+          "basis": "closed won + each open deal x its forecast category's historical close rate",
+          "open_deals": 92
+        },
+        {
+          "method": "historical conversion",
+          "amount": 2313646.52,
+          "basis": "closed won + open pipeline x the share of open pipeline at the same point in 4 past quarter(s) that closed won that quarter",
+          "open_deals": 92
+        }
+      ],
+      "low": 4280000.0,
+      "high": 5645900.0,
+      "point": 3956154.1379310344,
+      "spread": [
+        2313646.523748653,
+        4652746.0
+      ],
+      "n_models": 3,
+      "excluded": [],
+      "outside_range": "below",
+      "call_vs_model": 235545.86206896557,
+      "call_basis": "rep call",
+      "open_pipeline": 4996500.0,
+      "unrated": {
+        "stage": 0,
+        "category": 0
+      },
+      "period": "2026-Q4",
+      "gap_drivers": [
+        {
+          "id": "OP01555",
+          "account": "Account 630",
+          "owner": "R05",
+          "stage": "Proposal sent",
+          "amount": 227000.0,
+          "stage_probability": 0.556,
+          "shortfall": 100787.99999999999
+        },
+        {
+          "id": "OP01619",
+          "account": "Account 396",
+          "owner": "R04",
+          "stage": "Negotiation",
+          "amount": 212300.0,
+          "stage_probability": 0.781,
+          "shortfall": 46493.7
+        },
+        {
+          "id": "OP01567",
+          "account": "Account 119",
+          "owner": "R05",
+          "stage": "Demo scheduled",
+          "amount": 69600.0,
+          "stage_probability": 0.407,
+          "shortfall": 41272.799999999996
+        },
+        {
+          "id": "OP01559",
+          "account": "Account 399",
+          "owner": "R02",
+          "stage": "Negotiation",
+          "amount": 187300.0,
+          "stage_probability": 0.781,
+          "shortfall": 41018.7
+        },
+        {
+          "id": "OP01540",
+          "account": "Account 563",
+          "owner": "R06",
+          "stage": "Negotiation",
+          "amount": 180200.0,
+          "stage_probability": 0.781,
+          "shortfall": 39463.799999999996
+        }
+      ]
+    },
+    "next": {
+      "rows": [
+        {
+          "method": "closed won to date",
+          "amount": 0.0,
+          "basis": "won deals closed in the period so far",
+          "open_deals": 0
+        },
+        {
+          "method": "rep roll-up: commit",
+          "amount": 135400.0,
+          "basis": "closed won + open deals marked Commit",
+          "open_deals": 3
+        },
+        {
+          "method": "rep roll-up: best case",
+          "amount": 559900.0,
+          "basis": "closed won + Commit + Best case (cumulative)",
+          "open_deals": 10
+        },
+        {
+          "method": "rep call",
+          "amount": null,
+          "basis": "sum of each rep's latest call for the period",
+          "open_deals": null
+        },
+        {
+          "method": "stage-weighted",
+          "amount": 533812.0,
+          "basis": "closed won + each open deal x its stage's historical win probability (from your stage history)",
+          "open_deals": 20
+        },
+        {
+          "method": "category-weighted",
+          "amount": 265450.69,
+          "basis": "closed won + each open deal x its forecast category's historical close rate",
+          "open_deals": 20
+        },
+        {
+          "method": "historical conversion",
+          "amount": 273214.94,
+          "basis": "closed won + open pipeline x the share of open pipeline at the same point in 4 past quarter(s) that closed won that quarter",
+          "open_deals": 20
+        }
+      ],
+      "low": 135400.0,
+      "high": 559900.0,
+      "point": 273214.9353386011,
+      "spread": [
+        265450.6896551724,
+        533812.0
+      ],
+      "n_models": 3,
+      "excluded": [],
+      "outside_range": null,
+      "call_vs_model": -137814.93533860112,
+      "call_basis": "commit roll-up",
+      "open_pipeline": 1247200.0,
+      "unrated": {
+        "stage": 0,
+        "category": 0
+      },
+      "period": "2027-Q1"
+    }
+  },
+  "accuracy": {
+    "reps": [
+      {
+        "owner": "R01",
+        "periods": 4,
+        "accuracy": 0.9424,
+        "bias": -0.0028,
+        "interval": [
+          -0.1192,
+          0.1137
+        ],
+        "wape": 0.0559,
+        "verdict": "within the bias limit",
+        "over_optimistic": false,
+        "under_calling": false
+      },
+      {
+        "owner": "R02",
+        "periods": 4,
+        "accuracy": 0.9303,
+        "bias": -0.0574,
+        "interval": [
+          -0.1449,
+          0.03
+        ],
+        "wape": 0.0759,
+        "verdict": "within the bias limit",
+        "over_optimistic": false,
+        "under_calling": false
+      },
+      {
+        "owner": "R03",
+        "periods": 4,
+        "accuracy": 0.9589,
+        "bias": 0.0192,
+        "interval": [
+          -0.0574,
+          0.0959
+        ],
+        "wape": 0.0463,
+        "verdict": "within the bias limit",
+        "over_optimistic": false,
+        "under_calling": false
+      },
+      {
+        "owner": "R04",
+        "periods": 4,
+        "accuracy": 0.9745,
+        "bias": -0.0212,
+        "interval": [
+          -0.0907,
+          0.0483
+        ],
+        "wape": 0.0164,
+        "verdict": "within the bias limit",
+        "over_optimistic": false,
+        "under_calling": false
+      },
+      {
+        "owner": "R05",
+        "periods": 4,
+        "accuracy": 0.6644,
+        "bias": 0.3356,
+        "interval": [
+          0.2636,
+          0.4075
+        ],
+        "wape": 0.3516,
+        "verdict": "over-optimistic",
+        "over_optimistic": true,
+        "under_calling": false
+      },
+      {
+        "owner": "R06",
+        "periods": 4,
+        "accuracy": 0.9459,
+        "bias": -0.0025,
+        "interval": [
+          -0.1098,
+          0.1048
+        ],
+        "wape": 0.062,
+        "verdict": "within the bias limit",
+        "over_optimistic": false,
+        "under_calling": false
+      },
+      {
+        "owner": "R07",
+        "periods": 4,
+        "accuracy": 0.9478,
+        "bias": -0.0171,
+        "interval": [
+          -0.1225,
+          0.0883
+        ],
+        "wape": 0.0431,
+        "verdict": "within the bias limit",
+        "over_optimistic": false,
+        "under_calling": false
+      },
+      {
+        "owner": "R08",
+        "periods": 4,
+        "accuracy": 0.9321,
+        "bias": -0.042,
+        "interval": [
+          -0.1417,
+          0.0576
+        ],
+        "wape": 0.0724,
+        "verdict": "within the bias limit",
+        "over_optimistic": false,
+        "under_calling": false
+      }
+    ],
+    "team_bias": 0.0238,
+    "team_accuracy": 0.9762,
+    "skipped_zero_actual": 0,
+    "periods": [
+      "2025-Q4",
+      "2026-Q1",
+      "2026-Q2",
+      "2026-Q3"
+    ]
+  },
+  "call_trajectory": [
+    {
+      "owner": "R01",
+      "period": "2025-Q4",
+      "calls": 3,
+      "first": 228300.0,
+      "mid": 230400.0,
+      "latest": 228500.0,
+      "actual": 218500.0,
+      "first_vs_actual": 0.0449,
+      "mid_vs_actual": 0.0545,
+      "latest_vs_actual": 0.0458,
+      "swing": 0.0096,
+      "late_moving": false
+    },
+    {
+      "owner": "R01",
+      "period": "2026-Q1",
+      "calls": 3,
+      "first": 24800.0,
+      "mid": 26000.0,
+      "latest": 25000.0,
+      "actual": 23500.0,
+      "first_vs_actual": 0.0553,
+      "mid_vs_actual": 0.1064,
+      "latest_vs_actual": 0.0638,
+      "swing": 0.0511,
+      "late_moving": false
+    },
+    {
+      "owner": "R01",
+      "period": "2026-Q2",
+      "calls": 3,
+      "first": 121400.0,
+      "mid": 119000.0,
+      "latest": 122200.0,
+      "actual": 135300.0,
+      "first_vs_actual": -0.1027,
+      "mid_vs_actual": -0.1205,
+      "latest_vs_actual": -0.0968,
+      "swing": 0.0237,
+      "late_moving": false
+    },
+    {
+      "owner": "R01",
+      "period": "2026-Q3",
+      "calls": 3,
+      "first": 111200.0,
+      "mid": 107500.0,
+      "latest": 106600.0,
+      "actual": 109200.0,
+      "first_vs_actual": 0.0183,
+      "mid_vs_actual": -0.0156,
+      "latest_vs_actual": -0.0238,
+      "swing": 0.0421,
+      "late_moving": false
+    },
+    {
+      "owner": "R02",
+      "period": "2025-Q4",
+      "calls": 3,
+      "first": 180700.0,
+      "mid": 181100.0,
+      "latest": 180100.0,
+      "actual": 175800.0,
+      "first_vs_actual": 0.0279,
+      "mid_vs_actual": 0.0301,
+      "latest_vs_actual": 0.0245,
+      "swing": 0.0057,
+      "late_moving": false
+    },
+    {
+      "owner": "R02",
+      "period": "2026-Q1",
+      "calls": 3,
+      "first": 286600.0,
+      "mid": 283500.0,
+      "latest": 277000.0,
+      "actual": 304200.0,
+      "first_vs_actual": -0.0579,
+      "mid_vs_actual": -0.068,
+      "latest_vs_actual": -0.0894,
+      "swing": 0.0316,
+      "late_moving": false
+    },
+    {
+      "owner": "R02",
+      "period": "2026-Q2",
+      "calls": 3,
+      "first": 359700.0,
+      "mid": 355900.0,
+      "latest": 343300.0,
+      "actual": 376900.0,
+      "first_vs_actual": -0.0456,
+      "mid_vs_actual": -0.0557,
+      "latest_vs_actual": -0.0891,
+      "swing": 0.0435,
+      "late_moving": false
+    },
+    {
+      "owner": "R02",
+      "period": "2026-Q3",
+      "calls": 3,
+      "first": 178200.0,
+      "mid": 173500.0,
+      "latest": 172400.0,
+      "actual": 186500.0,
+      "first_vs_actual": -0.0445,
+      "mid_vs_actual": -0.0697,
+      "latest_vs_actual": -0.0756,
+      "swing": 0.0311,
+      "late_moving": false
+    },
+    {
+      "owner": "R03",
+      "period": "2025-Q4",
+      "calls": 3,
+      "first": 280700.0,
+      "mid": 243200.0,
+      "latest": 192100.0,
+      "actual": 190500.0,
+      "first_vs_actual": 0.4735,
+      "mid_vs_actual": 0.2766,
+      "latest_vs_actual": 0.0084,
+      "swing": 0.4651,
+      "late_moving": true
+    },
+    {
+      "owner": "R03",
+      "period": "2026-Q1",
+      "calls": 3,
+      "first": 240700.0,
+      "mid": 213500.0,
+      "latest": 171400.0,
+      "actual": 163600.0,
+      "first_vs_actual": 0.4713,
+      "mid_vs_actual": 0.305,
+      "latest_vs_actual": 0.0477,
+      "swing": 0.4236,
+      "late_moving": true
+    },
+    {
+      "owner": "R03",
+      "period": "2026-Q2",
+      "calls": 3,
+      "first": 664800.0,
+      "mid": 548300.0,
+      "latest": 437800.0,
+      "actual": 411200.0,
+      "first_vs_actual": 0.6167,
+      "mid_vs_actual": 0.3334,
+      "latest_vs_actual": 0.0647,
+      "swing": 0.552,
+      "late_moving": true
+    },
+    {
+      "owner": "R03",
+      "period": "2026-Q3",
+      "calls": 3,
+      "first": 315800.0,
+      "mid": 264600.0,
+      "latest": 211700.0,
+      "actual": 221400.0,
+      "first_vs_actual": 0.4264,
+      "mid_vs_actual": 0.1951,
+      "latest_vs_actual": -0.0438,
+      "swing": 0.4702,
+      "late_moving": true
+    },
+    {
+      "owner": "R04",
+      "period": "2025-Q4",
+      "calls": 3,
+      "first": 197500.0,
+      "mid": 203500.0,
+      "latest": 199400.0,
+      "actual": 199300.0,
+      "first_vs_actual": -0.009,
+      "mid_vs_actual": 0.0211,
+      "latest_vs_actual": 0.0005,
+      "swing": 0.0301,
+      "late_moving": false
+    },
+    {
+      "owner": "R04",
+      "period": "2026-Q1",
+      "calls": 3,
+      "first": 48800.0,
+      "mid": 47500.0,
+      "latest": 47800.0,
+      "actual": 52300.0,
+      "first_vs_actual": -0.0669,
+      "mid_vs_actual": -0.0918,
+      "latest_vs_actual": -0.086,
+      "swing": 0.0249,
+      "late_moving": false
+    },
+    {
+      "owner": "R04",
+      "period": "2026-Q2",
+      "calls": 3,
+      "first": 40400.0,
+      "mid": 40200.0,
+      "latest": 40900.0,
+      "actual": 41200.0,
+      "first_vs_actual": -0.0194,
+      "mid_vs_actual": -0.0243,
+      "latest_vs_actual": -0.0073,
+      "swing": 0.017,
+      "late_moving": false
+    },
+    {
+      "owner": "R04",
+      "period": "2026-Q3",
+      "calls": 3,
+      "first": 12200.0,
+      "mid": 12400.0,
+      "latest": 12600.0,
+      "actual": 12500.0,
+      "first_vs_actual": -0.024,
+      "mid_vs_actual": -0.008,
+      "latest_vs_actual": 0.008,
+      "swing": 0.032,
+      "late_moving": false
+    },
+    {
+      "owner": "R05",
+      "period": "2025-Q4",
+      "calls": 3,
+      "first": 381900.0,
+      "mid": 391100.0,
+      "latest": 393400.0,
+      "actual": 286600.0,
+      "first_vs_actual": 0.3325,
+      "mid_vs_actual": 0.3646,
+      "latest_vs_actual": 0.3726,
+      "swing": 0.0401,
+      "late_moving": false
+    },
+    {
+      "owner": "R05",
+      "period": "2026-Q1",
+      "calls": 3,
+      "first": 562600.0,
+      "mid": 566500.0,
+      "latest": 569500.0,
+      "actual": 413800.0,
+      "first_vs_actual": 0.3596,
+      "mid_vs_actual": 0.369,
+      "latest_vs_actual": 0.3763,
+      "swing": 0.0167,
+      "late_moving": false
+    },
+    {
+      "owner": "R05",
+      "period": "2026-Q2",
+      "calls": 3,
+      "first": 19900.0,
+      "mid": 20100.0,
+      "latest": 20000.0,
+      "actual": 15500.0,
+      "first_vs_actual": 0.2839,
+      "mid_vs_actual": 0.2968,
+      "latest_vs_actual": 0.2903,
+      "swing": 0.0129,
+      "late_moving": false
+    },
+    {
+      "owner": "R05",
+      "period": "2026-Q3",
+      "calls": 3,
+      "first": 405500.0,
+      "mid": 411200.0,
+      "latest": 410200.0,
+      "actual": 314800.0,
+      "first_vs_actual": 0.2881,
+      "mid_vs_actual": 0.3062,
+      "latest_vs_actual": 0.303,
+      "swing": 0.0181,
+      "late_moving": false
+    },
+    {
+      "owner": "R06",
+      "period": "2025-Q4",
+      "calls": 3,
+      "first": 407900.0,
+      "mid": 401600.0,
+      "latest": 409200.0,
+      "actual": 441800.0,
+      "first_vs_actual": -0.0767,
+      "mid_vs_actual": -0.091,
+      "latest_vs_actual": -0.0738,
+      "swing": 0.0172,
+      "late_moving": false
+    },
+    {
+      "owner": "R06",
+      "period": "2026-Q1",
+      "calls": 3,
+      "first": 31500.0,
+      "mid": 32900.0,
+      "latest": 31800.0,
+      "actual": 33100.0,
+      "first_vs_actual": -0.0483,
+      "mid_vs_actual": -0.006,
+      "latest_vs_actual": -0.0393,
+      "swing": 0.0423,
+      "late_moving": false
+    },
+    {
+      "owner": "R06",
+      "period": "2026-Q2",
+      "calls": 3,
+      "first": 247800.0,
+      "mid": 260700.0,
+      "latest": 254100.0,
+      "actual": 235800.0,
+      "first_vs_actual": 0.0509,
+      "mid_vs_actual": 0.1056,
+      "latest_vs_actual": 0.0776,
+      "swing": 0.0547,
+      "late_moving": false
+    },
+    {
+      "owner": "R06",
+      "period": "2026-Q3",
+      "calls": 3,
+      "first": 228600.0,
+      "mid": 231700.0,
+      "latest": 228700.0,
+      "actual": 223000.0,
+      "first_vs_actual": 0.0251,
+      "mid_vs_actual": 0.039,
+      "latest_vs_actual": 0.0256,
+      "swing": 0.0139,
+      "late_moving": false
+    },
+    {
+      "owner": "R07",
+      "period": "2025-Q4",
+      "calls": 3,
+      "first": 695800.0,
+      "mid": 672400.0,
+      "latest": 675900.0,
+      "actual": 690200.0,
+      "first_vs_actual": 0.0081,
+      "mid_vs_actual": -0.0258,
+      "latest_vs_actual": -0.0207,
+      "swing": 0.0339,
+      "late_moving": false
+    },
+    {
+      "owner": "R07",
+      "period": "2026-Q1",
+      "calls": 3,
+      "first": 300400.0,
+      "mid": 302300.0,
+      "latest": 301100.0,
+      "actual": 309500.0,
+      "first_vs_actual": -0.0294,
+      "mid_vs_actual": -0.0233,
+      "latest_vs_actual": -0.0271,
+      "swing": 0.0061,
+      "late_moving": false
+    },
+    {
+      "owner": "R07",
+      "period": "2026-Q2",
+      "calls": 3,
+      "first": 296100.0,
+      "mid": 279700.0,
+      "latest": 288000.0,
+      "actual": 269100.0,
+      "first_vs_actual": 0.1003,
+      "mid_vs_actual": 0.0394,
+      "latest_vs_actual": 0.0702,
+      "swing": 0.0609,
+      "late_moving": false
+    },
+    {
+      "owner": "R07",
+      "period": "2026-Q3",
+      "calls": 3,
+      "first": 254100.0,
+      "mid": 248900.0,
+      "latest": 248400.0,
+      "actual": 273200.0,
+      "first_vs_actual": -0.0699,
+      "mid_vs_actual": -0.0889,
+      "latest_vs_actual": -0.0908,
+      "swing": 0.0209,
+      "late_moving": false
+    },
+    {
+      "owner": "R08",
+      "period": "2025-Q4",
+      "calls": 3,
+      "first": 66300.0,
+      "mid": 67200.0,
+      "latest": 64200.0,
+      "actual": 69100.0,
+      "first_vs_actual": -0.0405,
+      "mid_vs_actual": -0.0275,
+      "latest_vs_actual": -0.0709,
+      "swing": 0.0434,
+      "late_moving": false
+    },
+    {
+      "owner": "R08",
+      "period": "2026-Q1",
+      "calls": 3,
+      "first": 233000.0,
+      "mid": 238600.0,
+      "latest": 228100.0,
+      "actual": 216900.0,
+      "first_vs_actual": 0.0742,
+      "mid_vs_actual": 0.1,
+      "latest_vs_actual": 0.0516,
+      "swing": 0.0484,
+      "late_moving": false
+    },
+    {
+      "owner": "R08",
+      "period": "2026-Q2",
+      "calls": 3,
+      "first": 770200.0,
+      "mid": 749300.0,
+      "latest": 742400.0,
+      "actual": 806700.0,
+      "first_vs_actual": -0.0452,
+      "mid_vs_actual": -0.0712,
+      "latest_vs_actual": -0.0797,
+      "swing": 0.0345,
+      "late_moving": false
+    },
+    {
+      "owner": "R08",
+      "period": "2026-Q3",
+      "calls": 3,
+      "first": 359000.0,
+      "mid": 364500.0,
+      "latest": 360600.0,
+      "actual": 387400.0,
+      "first_vs_actual": -0.0733,
+      "mid_vs_actual": -0.0591,
+      "latest_vs_actual": -0.0692,
+      "swing": 0.0142,
+      "late_moving": false
+    }
+  ],
+  "by_source": {
+    "open": {
+      "current": [
+        {
+          "group": "Inbound",
+          "open_deals": 74,
+          "open_pipeline": 3892600.0,
+          "share": 0.7791,
+          "coverage": 1.311522911051213
+        },
+        {
+          "group": "Partner",
+          "open_deals": 18,
+          "open_pipeline": 1103900.0,
+          "share": 0.2209,
+          "coverage": 0.37193396226415093
+        }
+      ],
+      "next": [
+        {
+          "group": "Inbound",
+          "open_deals": 18,
+          "open_pipeline": 1166200.0,
+          "share": 0.9351,
+          "coverage": 0.3571822358346095
+        },
+        {
+          "group": "Partner",
+          "open_deals": 2,
+          "open_pipeline": 81000.0,
+          "share": 0.0649,
+          "coverage": 0.024808575803981624
+        }
+      ]
+    },
+    "win_rates": [
+      {
+        "group": "Event",
+        "n": 132,
+        "won": 37,
+        "win_rate": 0.2803,
+        "win_rate_value": 0.2945,
+        "enough": true
+      },
+      {
+        "group": "Inbound",
+        "n": 301,
+        "won": 58,
+        "win_rate": 0.1927,
+        "win_rate_value": 0.177,
+        "enough": true
+      },
+      {
+        "group": "Outbound",
+        "n": 146,
+        "won": 20,
+        "win_rate": 0.137,
+        "win_rate_value": 0.1178,
+        "enough": true
+      },
+      {
+        "group": "Partner",
+        "n": 155,
+        "won": 34,
+        "win_rate": 0.2194,
+        "win_rate_value": 0.1831,
+        "enough": true
+      },
+      {
+        "group": "Referral",
+        "n": 2,
+        "won": 1,
+        "win_rate": 0.5,
+        "win_rate_value": 0.1538,
+        "enough": false
+      }
+    ],
+    "concentrated": {
+      "source": "Inbound",
+      "share": 0.8284
+    }
+  },
+  "by_segment": {
+    "open": {
+      "current": [
+        {
+          "group": "Enterprise",
+          "open_deals": 10,
+          "open_pipeline": 1980200.0,
+          "share": 0.3963,
+          "coverage": 0.6671832884097035
+        },
+        {
+          "group": "Mid-market",
+          "open_deals": 48,
+          "open_pipeline": 2397300.0,
+          "share": 0.4798,
+          "coverage": 0.8077156334231806
+        },
+        {
+          "group": "SMB",
+          "open_deals": 34,
+          "open_pipeline": 619000.0,
+          "share": 0.1239,
+          "coverage": 0.2085579514824798
+        }
+      ],
+      "next": [
+        {
+          "group": "Enterprise",
+          "open_deals": 3,
+          "open_pipeline": 657500.0,
+          "share": 0.5272,
+          "coverage": 0.20137825421133232
+        },
+        {
+          "group": "Mid-market",
+          "open_deals": 9,
+          "open_pipeline": 453100.0,
+          "share": 0.3633,
+          "coverage": 0.1387748851454824
+        },
+        {
+          "group": "SMB",
+          "open_deals": 8,
+          "open_pipeline": 136600.0,
+          "share": 0.1095,
+          "coverage": 0.041837672281776414
+        }
+      ]
+    }
+  },
+  "push_reasons": {
+    "pushes": 1168,
+    "without_reason": 811,
+    "share": 0.6943
+  },
+  "probability_not_rising": {
+    "history": {},
+    "crm": {
+      "Negotiation": "Proposal sent"
+    }
+  },
+  "risks": {
+    "count": 89,
+    "amount": 4781000.0
+  },
+  "stage_design": {
+    "notes": [
+      "Security review: 88% of deals that got past it never entered it. Drop it, merge it, or make it a checklist item inside another stage.",
+      "Named for seller activity, not a buyer commitment: Demo scheduled, Proposal sent, Contract sent. Redefine each by what the buyer has verified (e.g. 'economic buyer approved the ROI case')."
+    ],
+    "skipped_stages": [
+      "Security review"
+    ],
+    "seller_activity_stages": [
+      "Demo scheduled",
+      "Proposal sent",
+      "Contract sent"
+    ],
+    "stage_count": 7
+  },
+  "not_assessed": [
+    "No decision-maker contact: no contact role or title column, and no decision-maker column.",
+    "Commit with no next meeting: no next meeting date column."
+  ],
+  "recommendations": [
+    {
+      "when": "this week",
+      "what": "Apply a written commit test (authority to buy, confirmed timeline, mutual action plan started, purchase process understood, reason to buy now) and move commit deals that fail it to best case",
+      "why": "commit deals have closed at 72% over 145 deals, against a 90%+ expectation",
+      "measure": "commit close rate per quarter",
+      "owner": "sales leader",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "when": "this week",
+      "what": "Give every open deal a dated next step agreed with the buyer, or close it lost",
+      "why": "15 open deals ($548,700) have no next step",
+      "measure": "open deals without a dated next step",
+      "owner": "reps and managers",
+      "effort": "S"
+    },
+    {
+      "when": "this week",
+      "what": "Fix or close open deals whose close date has passed",
+      "why": "5 open deals have a close date before 2026-11-30",
+      "measure": "open deals with a past close date",
+      "owner": "reps",
+      "effort": "S"
+    },
+    {
+      "when": "this quarter",
+      "what": "Have $8,061,457 of pipeline closing in 2027-Q1 by week 3 of 2027-Q1 (day 20); $6,814,257 more than today",
+      "why": "2027-Q1 has $1,247,200 of pipeline against a $3,265,000 target (0.4x); your target coverage is 2.5x, from week-3 pipeline conversion, mean of 4 quarter(s). You created $10,944,225 per quarter on average over the last 4 quarter(s), created per quarter being the pace to compare with",
+      "measure": "2027-Q1 coverage, checked weekly to week 3",
+      "owner": "sales leader and marketing",
+      "effort": "L"
+    },
+    {
+      "when": "this quarter",
+      "what": "Review forecast calls with R05 and their manager; show the call next to their own history until the bias is inside 10%",
+      "why": "R05 called +34% above actual on average over 4 quarters",
+      "measure": "per-rep bias each quarter",
+      "owner": "sales leader",
+      "effort": "S"
+    },
+    {
+      "when": "this quarter",
+      "what": "Drop or merge the Security review stage",
+      "why": "88% of deals that passed it skipped it",
+      "measure": "number of stages and stage skip rate",
+      "owner": "RevOps",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Rewrite exit criteria for Demo scheduled, Proposal sent, Contract sent as things the buyer verifies",
+      "why": "these stages are named for what the seller did, so they move without the buyer moving",
+      "measure": "stage-to-stage conversion stability quarter to quarter",
+      "owner": "RevOps and sales leader",
+      "effort": "M",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Scrub aged and pushed deals in weeks 2, 5 and 8 of each quarter",
+      "why": "23 deals are at 2x their stage median or more and 8 were pushed 21+ days or out of the quarter",
+      "measure": "aged and pushed deal count at each scrub",
+      "owner": "RevOps",
+      "effort": "S"
+    },
+    {
+      "when": "this quarter",
+      "what": "Replace the CRM's stage probabilities with the calibrated ones in stage_conversion.csv and recalibrate each quarter",
+      "why": "probabilities should come from many deals, not defaults or rep guesses",
+      "measure": "stage-weighted forecast error vs actual",
+      "owner": "RevOps",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Build a second pipeline source alongside Inbound",
+      "why": "Inbound holds 83% of open pipeline (flag above 60%), so a dip in that one source moves every quarter's coverage",
+      "measure": "largest source's share of open pipeline",
+      "owner": "sales leader and marketing",
+      "effort": "M",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Make a reason required whenever a close date moves later",
+      "why": "69% of close-date pushes (811 of 1168) have no reason, so slippage can't be traced to a cause",
+      "measure": "share of pushes with a reason",
+      "owner": "RevOps",
+      "effort": "S"
+    }
+  ]
+}

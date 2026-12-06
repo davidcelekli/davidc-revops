@@ -1,0 +1,186 @@
+# Method: checks, defaults and scoring
+
+Source labels: [research], [practitioner], [company], [vendor], [pack default] (see
+`../../revops-icp-scoring/references/method.md` for definitions). "(excerpt)" means only a search
+excerpt of the source was read. Every threshold can be changed in the config file. Links are in
+`sources.md`.
+
+## Reading the exports
+
+| Rule | Default | Source |
+|---|---|---|
+| Missing file, empty file or missing column | the checks that need it are "not assessed", never passed or failed. An accounts or contacts file with no recognised ID column counts as not supplied, with a note | pack rule |
+| Column names | the audit's own names plus common Salesforce and HubSpot export names (`OwnerId`, `StageName`, `CloseDate`, `AccountId`, `IsActive`, `IsClosed`, `IsWon`, `Deal Stage`, `Deal owner`, `Associated Company IDs`, `Record ID`...). The readiness table lists columns that weren't recognised; `templates/` has the expected headers | pack rule |
+| Dates | ISO, numeric and text dates are read. Day/month order is decided once per file, from every date column together: day-first when values like 25/03 appear, otherwise month-first. When a file has both kinds, a date that can only be read one way is read that way, ambiguous ones (03/04) follow the majority, and the report warns. An unreadable date is a validity issue ("format problem"), not a blank, and isn't read as "no activity" | [pack default] |
+| Amounts | "50,000", "$50,000", "€ 12.500", "1 234,56", "EUR 50000" are read. The decimal separator is detected once per file (1.234,56 or 12,50 mean a decimal comma). A single separator before exactly three digits with no other evidence is grouping (12.500 = 12500). In a file that mixes both formats, or where a value reads two ways under the file's format, the amount counts as unreadable. `decimal_separator` in the config overrides detection. An unreadable amount is a format problem, not a zero amount, and carries no pipeline weight | [pack default] |
+| Percentages | "1%" is 1 percent. Probabilities and fill rates without a % sign are fractions when every value is 1 or less (0.8 = 80%), and the report says so | [pack default] |
+| Won / lost / open | stage settings first, then closed and won flags (true/yes/1/"Closed"), then a status column, then the stage name ("Closed Won", "closed-won", "Lost"). Anything else is open, and the report lists those stages | [pack default] |
+| Active users | active unless the value says otherwise: false, no, 0, inactive, deactivated, disabled, frozen, suspended. "Enabled", "Active" and "Yes" are active | [pack default] |
+| Stage order | stage settings (order, else probability), else the median probability on the deals, else `stage_order` in the config (also when stage settings exist but carry no order or probability). Otherwise stage-relative checks are not assessed | pack rule: never guessed |
+| As-of date | `--as-of`, else the latest created, modified or activity date in the export | [pack default] |
+
+## Checks
+
+| Check | Rule (default) | Source |
+|---|---|---|
+| Company domain | registrable domain after lowercasing and removing the scheme, `www.`, port and path. Free-mail domains and shared platform hosts (LinkedIn and other social profiles, myshopify.com, github.io, sites.google.com, wordpress.com, blogspot.com, wixsite.com, squarespace.com, notion.site and similar; `platform_domains` in the config) count as no domain. Country-code suffixes like co.uk, com.au, ne.jp, or.jp, nhs.uk, ac.nz, gov.au and k12.ca.us are handled. Known gap: this is a built-in list, not the full public suffix list, so a rarer registry suffix can be cut too short | [pack default] |
+| Duplicate accounts by domain | same company domain, same country and matching names (equal after cleaning, or Jaro-Winkler ≥ 0.92). Same domain and country with clearly different names (below 0.92) is a "possible subsidiary or related company", flagged as a hierarchy gap for review, never merged. A record with no country joins only when every record on that domain is in one country; if the domain spans several countries it is flagged for review ("has no country"), not merged | [pack default]. This is stricter than domain alone but looser than LeanData's default, under which a shared domain alone is not enough for a match (excerpt) [vendor]; here the output is a proposal a person reviews |
+| Duplicate accounts by name | a record with no domain joins a domain group only on an exact name match (after removing punctuation, a leading "The" and legal suffixes such as Inc, Ltd, LLC, GmbH) with exactly one group. If its name matches several companies it isn't merged but flagged for review. Two records that both have no domain also match at Jaro-Winkler ≥ 0.97 (so Acme East / Acme West, Unit 4 / Unit 5 and Summit Health / Summit Healthcare stay apart). Two records with different real domains are never merged | [pack default]; LeanData tolerates legal suffixes (excerpt) [vendor] |
+| No chaining | a group never holds two different real domains, or the same domain in two countries, even through a record with no domain | pack rule |
+| Same domain, different countries | not a duplicate: flagged as a hierarchy gap ("link them rather than merge") | [pack default] |
+| Merge survivor | has open pipeline, then has a domain, then most filled-in fields, then oldest, then lowest ID | [pack default] |
+| Review, don't merge | a duplicate account group whose records disagree on status or type (customer vs prospect, lifecycle stage) or size band, or whose employees or revenue differ by more than 3x, is listed with verdict "review" instead of a merge proposal | [pack default] |
+| Never-lose fields | each merge proposal lists opt-out, do-not-call, do-not-email, unsubscribe and consent values set on any record in the group (`keep_fields`); the merged record must keep them | [pack default] |
+| Likely duplicate deals | same account, amounts within 1%, close dates within 30 days, different IDs; lost deals left out. Survivor: oldest, then most filled-in | [pack default] |
+| Duplicate contacts | same email after normalising: trimmed, lowercase, a `+tag` removed, googlemail.com read as gmail.com. Never matched on name alone | SalesforceBen (excerpt) [practitioner]; the normalising is a [pack default] |
+| Malformed email | not one @ followed by a domain with a dot | [pack default] |
+| Role mailbox | the part before the @ is a shared mailbox word (info, sales, support, billing, office and others; `role_mailboxes`) | [pack default]; RFC 2142 names some common ones [research] |
+| Test or junk record | a name or email word such as test, asdf, qwerty, dummy, fake, or a placeholder domain such as example.com (`junk_words`, `junk_domains`) | [pack default] |
+| Email domain differs from the account's | the contact's company email domain isn't the account's domain; free-mail, platform, malformed and junk addresses are skipped. Often a job change or a wrong account link | [pack default] |
+| Hard bounce | an email status column saying hard bounce, bounced, undeliverable or invalid, or a bounce flag column set; soft bounces don't count | [pack default] |
+| Inactive contact | no activity for 365+ days: listed in `archive_proposals.csv` for review, never archived by the audit | [pack default] |
+| Duplicate record IDs | an ID that appears twice in one export | pack rule (data checks first) |
+| Required fields per stage | open deals: stage settings' required fields, which stay required at later stages; otherwise close date on every open deal. Amount, next step, account and owner on open deals are left to their own checks so a blank counts once | Salesforce Trailhead [company]; HubSpot conditional stage properties [company]; the default map is a [pack default] |
+| Required fields on closed-won deals | account, owner, amount (not zero) and close date (`won_required`) | [pack default] |
+| Required fields on accounts and contacts | accounts: name, domain, owner (`account_required`); contacts: email, account (`contact_required`); plus every field the field list marks required for that object. Owner and contact account are skipped when the orphan check already reports them | [pack default] |
+| Closed-lost with no loss reason | a closed-lost deal whose loss reason is blank or a placeholder (other, n/a, -, unknown, none, tbd...; `loss_reason_placeholders`). The share is reported; a recommendation appears above 20% | [pack default]; win/loss analysis and ICP scoring use these reasons |
+| Required field never filled | a field marked required that is 0% filled (or under 5%) is a form problem, "required but never filled: fix the form", not a field to retire | [pack default] |
+| No next step where one is required | open deal at or past the stage where next step is required (default: stage 2), with neither a next step nor a next-step date | Salesforce Trailhead example, where next steps were among the most often missing [company]; RevOps Co-op [practitioner]; stage 2 is a [pack default] |
+| Zero or blank amount where one is required | open deal at or past the stage where amount is required (default: stage 2) | HG Insights "uncategorized: amount missing" [vendor]; stage 2 is a [pack default] |
+| Past close date | open deal with a close date before the as-of date | HG Insights [vendor]; RevOps Co-op [practitioner]; Rework [practitioner] |
+| Stale deal | no activity for 30+ days (no activity date at all also counts), or "aged": days in the current stage at 2x that stage's median among open deals or more | 30 days: HG Insights [vendor]; the sources in the research ranged 14-45 days. Aged (flag) at 2x the median: [pack default]; no published standard or named practitioner was found (the same label as `revops-pipeline-forecast`); Clari compares deals with segment averages (excerpt) [vendor] |
+| Stage median | needs 5+ open deals with a stage-entered date in that stage | [pack default] |
+| Last modified as fallback | used when there is no activity date; the report warns that automation edits can hide stale deals | [pack default] |
+| Repeat pushes | close date pushed 3+ times (a push count column) | the push counter is RevOps Co-op's [practitioner]; 3 is a [pack default] |
+| Single-threaded | late-stage open deal with fewer than 2 contact roles. Late = stage probability ≥ 50%, else the later half of the open stages | fewer than 2 contacts: HG Insights [vendor]; the late-stage line is a [pack default] |
+| Deal with no contact | earlier-stage open deal with no contact role (late-stage ones are counted as single-threaded instead) | RevOps Co-op [practitioner] |
+| Probabilities that don't rise | an open stage whose probability is lower than an earlier stage's, when the order comes from stage settings' order or the config (an order taken from probability can't break this) | [pack default] |
+| Too many stages | more than 8 open stages | [pack default]; no source in the research sets a number |
+| Unused stage | an open stage holding under 2% of the open deals created in the last 12 months; "indicative only" under 50 deals | [pack default] |
+| Activity-named stage | stage name with a seller verb (sent, called, emailed, scheduled, booked, held, done, follow-up...) | Winning by Design on clear, objective stage criteria (excerpt) [practitioner] |
+| Picklist values | value not in the allowed list; case variant; spelling variant (Jaro-Winkler ≥ 0.92 to an allowed value). Without a field list, only case variants on common fields | Salesforce: compare value counts with the configured values [company]; 0.92 is a [pack default] |
+| Placeholder share | "Other", "Unknown", "N/A", "None", "TBD", "-" above 20% of filled values | Rework watches the placeholder rate [practitioner]; 20% and the list are [pack default] |
+| Unused and underused fields | 0% filled (unused) or under 5% (underused); fields created in the last 183 days and required fields skipped. Fill comes from the field list, or from the export column with the same name | 0% and the 6-month skip: Salesforce cleanup module [company]; 5% is a [pack default] |
+| Orphans | open deal with no account or an account not in the export; contact with no account; record with no owner, an owner not in the user list, or an inactive owner. Closed deals are not checked for inactive owners | RevOps Co-op admin dashboard for inactive owners [practitioner]; the rest is a [pack default] |
+| Field ownership | a field with no owner or no source system, when the field list or owner notes carry that information. Owner notes work on their own, without a field list | Rework field governance [practitioner] |
+| Account hierarchy | parent ID not in the export; child owner different from the parent's owner (needs a parent ID column); same domain, different country, no parent link (needs domain and country columns) | Traction Complete and Fullcast: reparenting doesn't update child owners [vendor] |
+| Unreadable values | a date or amount that can't be read or reads two ways; a file mixing day-first and month-first dates | [pack default] |
+
+"Important" fields (for ownership severity and the field-owner table): required fields, picklists,
+fields required at a stage, and amount, stage, close date, next step, owner, account, email and
+domain [pack default].
+
+## Severity
+
+| Severity | When | Source |
+|---|---|---|
+| High | duplicate accounts holding open pipeline; likely duplicate deals holding open pipeline; duplicate IDs; zero amount; past close date; single-threaded; deal with no account; inactive owner on open pipeline; no next step at a late stage | [pack default] |
+| Medium | other duplicates; closed-lost with no loss reason; malformed emails; junk records; hard bounces; required field blank on a deal, or on an account with open pipeline; required field never filled; no next step; stale; repeat pushes; stage value not in stage settings; placeholder share; hierarchy gaps; inactive owner without pipeline; no owner; no contact; unreadable dates and amounts; too many stages; ownership gap on an important field | [pack default] |
+| Low | role mailboxes; email domain differs from the account's; inactive contacts; possible subsidiaries; probabilities that don't rise; account or contact duplicates flagged "review by hand" (no domain matching several companies; no country on a multi-country domain); required field blank on a contact or an account without open pipeline; picklist variants; owner not in the user list; unused or activity-named stages; unused fields; other ownership gaps | [pack default] |
+
+## Scoring
+
+- **Dimensions.** Each score is the share of records (opportunities, accounts, contacts) that pass
+  every assessed check in that dimension. Completeness: required fields, next step, amount.
+  Uniqueness: duplicate accounts, contacts, deals and IDs. Validity: picklists, unreadable dates and amounts, malformed
+  emails, role mailboxes, junk records, hard bounces. Timeliness: past close date, stale, repeat
+  pushes, inactive contacts. Integrity: orphans, single-threaded, hierarchy, email domain vs account.
+  Completeness also covers closed-lost deals with no loss reason (scored over closed-lost deals). A dimension is
+  scored only over the records its assessed checks examined: checks on deal hygiene look at open
+  deals only, so closed deals don't count in those denominators. This starts from Salesforce's
+  data-quality dimensions [company].
+- **Overall:** share of records with no issue, counting a record with several issues once (the way
+  Insycle's CRM Data Grader counts [vendor]). A record is only "clean" for the checks that ran on it.
+- **Checks run:** for each object, the record checks that ran out of those that apply to it. The
+  scores are labelled "indicative only" when under 50% of the checks ran or fewer than 30 records
+  were scored [pack default].
+- **Pipeline-weighted:** open amount on deals with no issue ÷ total open amount [pack default].
+  Deals with no amount carry no weight here.
+- **Accuracy:** only with `--trusted`: share of matched accounts whose industry, country and
+  employees (within 10%) agree [pack default for the tolerance]. **Usage:** only when the field
+  list has report or automation usage: share of fields used at least once. Otherwise "not
+  assessed" (Salesforce [company]).
+- **Change since last run:** with `--previous <earlier audit folder>`, the report compares the
+  headline scores, the dimension scores and the issue count per check with that run's
+  `audit_summary.json`. Without it the report says "first run". Changes in the inputs supplied
+  move the numbers too [pack default].
+- **No score bands.** No source sets a "healthy" score; one author's 85/70 bands were excluded.
+  Scores are for tracking over time.
+
+## Fix plan
+
+`priority = open amount affected × amount-weighted stage weight ÷ effort` [pack default], ranked
+highest first; fixes with no open amount follow, worst severity first. HG Insights ranks fixes by
+amount × intent signal [vendor]; the pack uses stage weight instead of intent.
+
+- **Stage weight:** the stage's probability (from stage settings or the deals), else its position
+  ÷ (open stages + 1), else 0.5 when the stage order is unknown. For accounts, the highest weight
+  among their open deals. Other records: 0 [pack default].
+- **Effort:** S = 1, M = 2, L = 3. S: contact duplicates, likely duplicate deals, loss reasons, contact hygiene, required fields, next step, amount, past
+  close date, stale, pushes, orphans, ownership, unreadable values. M: account duplicates, duplicate IDs,
+  single-threaded, picklists, unused fields, hierarchy. L: stage redesign [pack default].
+- **Success measure:** "check: N → under T", where T is 10% of N rounded up to the next 5, or 0
+  when N is under 10 [pack default]. The format follows Rework's example ("duplicate accounts with
+  open pipeline over $25k: 84 down to under 10"), which is an illustration, not a benchmark
+  [practitioner].
+
+## Recommendations
+
+Each candidate appears when its check found at least one issue [pack default]. Past close dates,
+inactive owners and account merges are "this week" candidates because they distort the forecast
+and ownership now; the rest are "this quarter" [pack default]. Within each group candidates are
+ordered by fix-plan priority, and at most 3 stay "this week" (pack rule).
+Policy changes (required fields, auto-close, stage redesign, field retirement, hierarchy rules)
+are marked as decisions. A "re-run with the missing exports" candidate appears when any check
+was not assessed.
+
+## Prevention rules and sweeps
+
+| Rule | Default | Source |
+|---|---|---|
+| Push past-due close dates | weekly flow: +30 days and add one to a push counter | RevOps Co-op [practitioner] |
+| Auto-close inactive deals | after 90 days without activity, with a manager-override box | 90 days is a [pack default] (Rework uses "not updated in 90 days" as a hygiene signal, not as an auto-close rule [practitioner]); the override box: RevOps Co-op [practitioner] |
+| Inactive-owner sweep | weekly | RevOps Co-op admin dashboard [practitioner] |
+| Sweep cadence | weekly for revenue risk, monthly for patterns, quarterly for governance | Rework [practitioner] |
+| Broken-integration alert | a field that stops being filled | Salesforce [company] |
+| Duplicate rules | alert first, block once the backlog is merged; report bypassed alerts | Salesforce duplicate management [company] |
+| Required too early | require a field only at the stage where the rep can know the answer | Rework [practitioner] |
+| Field retirement | hide from layouts, mark deprecated, stop writes, wait, then delete | Salesforce cleanup module [company] |
+| Merge safety | proposals plus a rollback file, applied by the user | Insycle's preview-and-rollback pattern (excerpt) [vendor] |
+| Data dictionary | object, field, label, type, definition, owner, allowed values, required-at stage, source system, update rule | Rework [practitioner] |
+
+## Privacy
+
+Emails are shown as `***@domain` and phone numbers as their last two digits in every output,
+including `prevention_rules.md` and the rollback file. Phones are found by column name (phone,
+mobile, fax, cell) and by value pattern in any column, including free-text notes. Restore originals
+from the original export by record ID. The rollback file still holds names and titles; keep it
+local and delete it once the merges are done.
+
+## Config keys (all optional)
+
+`free_mail_domains`, `platform_domains`, `legal_suffixes`, `name_similarity` (picklist spelling
+variants), `name_similarity_no_domain`, `stale_days`, `stage_median_multiple`,
+`min_deals_for_stage_median`, `push_flag`, `default_required` (field → stage position it applies
+from; 1 = every open stage), `won_required`, `account_required`, `contact_required`,
+`late_stage_probability`, `min_contact_roles`, `max_open_stages`, `min_stage_share`,
+`stage_window_days`, `min_deals_for_stage_share`, `placeholder_share`, `placeholder_values`,
+`underused_fill`, `new_field_days`, `auto_close_days`, `accuracy_number_tolerance`,
+`duplicate_deal_amount_pct`, `duplicate_deal_days`, `indicative_checks_share`, `loss_reason_placeholders`,
+`loss_reason_share`, `merge_size_ratio`, `role_mailboxes`, `junk_words`, `junk_domains`,
+`inactive_contact_days`, `never_lose_fields`,
+`indicative_min_records`, `decimal_separator` ("," or "."), `stage_order` (list of open stages,
+first to last).
+
+```json
+{"stale_days": 21, "stage_order": ["Discovery", "Qualification", "Proposal", "Negotiation"],
+ "default_required": {"close_date": 1, "amount": 2, "next_step": 2}}
+```
+
+## Not used
+
+Vendor statistics such as "30% of CRM data decays each year" or "25% of records are duplicates"
+have no traceable primary source and are never shown. Lusha's own measured figure (12.25% a year,
+for one narrow group) shows how shaky the common number is [vendor]. Vendor survey figures
+(Validity, Openprise) and Gartner's cost-of-poor-data figure (seen only in an excerpt) are not used
+as benchmarks.
