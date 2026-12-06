@@ -26,8 +26,9 @@ or [`examples/deal-desk/report.md`](examples/deal-desk/report.md).
 plus a revenue overview (ARR bridge, bookings pace against commit, base and best case, retention,
 a customer journey). Download one and open it in a browser; it needs no server or network.
 
-[`examples/cpq/`](examples/cpq/) holds four priced quotes with their order forms (Markdown, HTML, PDF), a signed
-copy with its certificate page and audit chain, and the catalogue check.
+[`examples/cpq/`](examples/cpq/) holds priced quotes with their order forms (Markdown, HTML, PDF), a signed copy
+with its certificate page and audit chain, the catalogue check, a quote priced from an agreed total, a template
+edited and previewed, and a catalogue edit.
 [`examples/doc-extract/`](examples/doc-extract/) holds what the extractor reads from sample order forms and an MSA
 excerpt: the fields with page citations, the section tree and the clean reading text.
 
@@ -75,6 +76,23 @@ node skills/revops-cpq/scripts/price.ts --catalogue skills/revops-cpq/examples-i
 node skills/revops-cpq/scripts/document.ts --quote out/cpq/quote/priced_quote.json --out out/cpq/document
 
 node skills/revops-doc-extract/scripts/parse.ts --in out/cpq/document/document.pdf --out out/extract
+```
+
+Work out a price, or the discount that reaches a total, and make your own order form:
+
+```bash
+node skills/revops-cpq/scripts/calc.ts --unit-price 360 --quantity 150 --discount 12
+node skills/revops-cpq/scripts/calc.ts --unit-price 360 --quantity 150 --total 40000
+
+node skills/revops-cpq/scripts/template.ts new --from order_form --slug my_order_form --name "My order form" \
+  --out out/cpq/my_order_form.json
+node skills/revops-cpq/scripts/template.ts edit --template out/cpq/my_order_form.json \
+  --changes skills/revops-cpq/examples-input/template_changes.json --out out/cpq/my_order_form.json --force
+node skills/revops-cpq/scripts/template.ts preview --template out/cpq/my_order_form.json --out out/cpq/preview
+
+node skills/revops-cpq/scripts/catalogue_edit.ts --catalogue skills/revops-cpq/examples-input/products.csv \
+  --rules skills/revops-cpq/examples-input/price_rules.csv \
+  --changes skills/revops-cpq/examples-input/catalogue_changes.json --out out/cpq/catalogue
 ```
 
 Open `report.md` in each folder under `out/`, and `dashboard.html` in each dashboard folder. The Python scripts need Python 3.9+ and nothing
@@ -132,7 +150,7 @@ revops-territories        balanced books, built on fit and potential
 revops-pipeline-forecast  coverage, deal risk, forecast
 revops-deal-desk          pricing discipline on the deals that close
 revops-dashboards         any of the above, or your own exports, as one page
-revops-cpq                price the quote, make the order form, record the signatures
+revops-cpq                price the quote, edit templates and the catalogue, make the order form, record the signatures
 revops-doc-extract        read the signed paper back, with citations, to check the CRM
 ```
 

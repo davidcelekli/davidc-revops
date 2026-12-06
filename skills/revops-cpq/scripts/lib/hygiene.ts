@@ -18,7 +18,7 @@ const appliesTo = (rule: Rule, product: Product) =>
 const byPriority = (a: Rule, b: Rule) => b.priority - a.priority || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 
 /** Every SKU a rule names, wherever it names one. */
-function skusNamed(rule: Rule): string[] {
+export function skusNamed(rule: Rule): string[] {
   const config = rule.config;
   const items = (key: string) => ((config[key] as { sku: string }[] | undefined) ?? []).map((one) => one.sku);
   return [...rule.skus, ...((config["skus"] as string[] | undefined) ?? []), ...items("includes"), ...items("items"),

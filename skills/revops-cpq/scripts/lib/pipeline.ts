@@ -1,12 +1,13 @@
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
-import type { Quote, Role, Section, Template } from "./types.ts";
+import { copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, readlinkSync, realpathSync, statSync, writeFileSync } from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
+import type { Quote, Role, Section, ServiceRow, Template } from "./types.ts";
 import type { Approval, Priced } from "./engine.ts";
 import { approvalCovers, pendingApprovals, priceQuote, rulesInForce, shapeBlockers } from "./engine.ts";
-import { date, InputError } from "./check.ts";
+import { array, date, InputError, object, text } from "./check.ts";
 import { checkCatalogue, hygieneReport } from "./hygiene.ts";
+import type { Catalogue, RuleSet } from "./inputs.ts";
 import { readCatalogue, readJsonFile, readQuote, readRules } from "./inputs.ts";
-import { applyChanges, quoteSections, quoteValues, readChanges } from "./quote.ts";
+import { applyChanges, quoteSections, quoteValues, readChanges, servicesOf } from "./quote.ts";
 import { compileSections, fillVariables, readTemplate, sectionProblems } from "./sections.ts";
 import { renderHtml } from "./html.ts";
 import { renderPdf } from "./pdf.ts";
@@ -23,10 +24,109 @@ export const SKILL_DIR = resolve(import.meta.dirname, "..", "..");
 export const TEMPLATES_DIR = join(SKILL_DIR, "templates");
 export const PRICED_FORMAT = "revops-cpq/priced-quote@1";
 
+/** The file a template name (templates/<name>.json) or path stands for. */
+function templateFile(nameOrPath: string): string {
+  const byName = /^[a-z][a-z0-9_]{0,40}$/.test(nameOrPath) ? join(TEMPLATES_DIR, `${nameOrPath}.json`) : null;
+  return byName !== null && existsSync(byName) ? byName : nameOrPath;
+}
+
+/** Are two existing paths the same file (by the file's identity, so spelling, links and case do not matter)? */
+function sameFile(a: string, b: string): boolean {
+  const x = statSync(a);
+  const y = statSync(b);
+  return x.dev === y.dev && x.ino === y.ino;
+}
+
+/** Do two template names or paths stand for the same file, from this folder? */
+export function sameTemplate(a: string, b: string): boolean {
+  const one = templateFile(a);
+  const two = templateFile(b);
+  if (!existsSync(one) || !existsSync(two)) return resolve(one) === resolve(two);
+  return sameFile(one, two);
+}
+
+/**
+ * Where price.ts read the quote's template, so document.ts can find it again from any folder: a starter by its name
+ * (no path, so the file holds none), any other template by its absolute path; and the SHA-256 of its bytes, which
+ * identifies it when that path no longer exists.
+ */
+export interface TemplateSource { starter: string | null; file: string | null; sha256: string }
+export function templateSource(nameOrPath: string): TemplateSource {
+  const path = templateFile(nameOrPath);
+  const bytes = readFileSync(path);
+  const dir = resolve(path, "..");
+  const starter = existsSync(TEMPLATES_DIR) && sameFile(dir, TEMPLATES_DIR) && /^[a-z][a-z0-9_]{0,40}\.json$/.test(basename(path)) ? basename(path, ".json") : null;
+  return { starter, file: starter === null ? resolve(path) : null, sha256: sha256(bytes) };
+}
+const recordedPath = (source: Partial<TemplateSource>): string | null => (typeof source.starter === "string" ? join(TEMPLATES_DIR, `${source.starter}.json`) : typeof source.file === "string" ? source.file : null);
+
+/** Is the template asked for the one the quote was priced with: the same file, or (if that file is gone) the same bytes? */
+function isPricedTemplate(given: string, file: PricedFile): boolean {
+  const source = file.template as Partial<TemplateSource>;
+  // A priced quote from before the source was recorded: compared by name or path from this folder.
+  if (typeof source.sha256 !== "string") return sameTemplate(given, file.quote.template);
+  const path = templateFile(given);
+  if (!existsSync(path)) return false;
+  const recorded = recordedPath(source);
+  if (recorded !== null && existsSync(recorded)) return sameFile(path, recorded);
+  return sha256(readFileSync(path)) === source.sha256;
+}
+
+// ------------------------------------------------------------------- the starters are never written
+
+export const STARTERS_NEVER_WRITTEN = "the skill's templates/ folder holds the starter templates and is never written";
+
+/** Where a path really leads: symlinks followed (a dangling one to where it points), then the real folder it sits in. */
+function realTarget(path: string): string {
+  let at = resolve(path);
+  for (let hop = 0; hop < 40; hop += 1) {
+    let link = false;
+    try {
+      link = lstatSync(at).isSymbolicLink();
+    } catch {
+      break;
+    }
+    if (!link) break;
+    at = resolve(dirname(at), readlinkSync(at));
+  }
+  const rest: string[] = [];
+  let base = at;
+  while (!existsSync(base) && dirname(base) !== base) {
+    rest.unshift(basename(base));
+    base = dirname(base);
+  }
+  return join(realpathSync.native(base), ...rest);
+}
+
+/**
+ * Refuse to write any of `paths` if it would land in the skill's templates/ folder: by the folder's identity (so a
+ * symlink, "..", or a case-insensitive disk cannot get past it), and by the file's identity (so a hard link to a
+ * starter outside the folder cannot either). `hint` says what to do instead.
+ */
+export function refuseStarters(paths: readonly string[], hint = ""): void {
+  if (!existsSync(TEMPLATES_DIR)) return;
+  const starters = statSync(TEMPLATES_DIR);
+  const files = readdirSync(TEMPLATES_DIR).map((name) => statSync(join(TEMPLATES_DIR, name)));
+  const no = () => {
+    throw new InputError(`${STARTERS_NEVER_WRITTEN}${hint}`);
+  };
+  for (const path of paths) {
+    for (const candidate of [resolve(path), realTarget(path)]) {
+      for (let at = candidate; ; at = dirname(at)) {
+        if (existsSync(at)) {
+          const here = statSync(at);
+          if (here.dev === starters.dev && here.ino === starters.ino) no();
+          if (at === candidate && here.isFile() && files.some((one) => one.dev === here.dev && one.ino === here.ino)) no();
+        }
+        if (dirname(at) === at) break;
+      }
+    }
+  }
+}
+
 /** A template by name (templates/<name>.json) or by path to a JSON file. */
 export function loadTemplate(nameOrPath: string): Template {
-  const byName = /^[a-z][a-z0-9_]{0,40}$/.test(nameOrPath) ? join(TEMPLATES_DIR, `${nameOrPath}.json`) : null;
-  const path = byName !== null && existsSync(byName) ? byName : nameOrPath;
+  const path = templateFile(nameOrPath);
   if (!existsSync(path)) throw new InputError(`there is no template "${nameOrPath}"; starter templates: order_form, amendment, enterprise_agreement, dpa, or give a path to a template JSON file`);
   return readTemplate(readJsonFile(path, "template"), "template");
 }
@@ -43,8 +143,10 @@ export interface PricedFile {
   format: typeof PRICED_FORMAT;
   status: "ready" | "needs_approval" | "missing_values" | "problems";
   quote: Quote;
-  template: { slug: string; name: string; roles: Role[] };
+  template: { slug: string; name: string; roles: Role[] } & TemplateSource;
   priced: Priced;
+  /** The products sold, as the catalogue describes them, for a services section (document.ts has no catalogue). */
+  services: ServiceRow[];
   approvals_pending: Approval[];
   missing_values: string[];
   problems: string[];
@@ -56,12 +158,22 @@ const statusOf = (pending: readonly unknown[], missing: readonly unknown[], prob
   problems.length > 0 ? "problems" : pending.length > 0 ? "needs_approval" : missing.length > 0 ? "missing_values" : "ready";
 
 /** What a quote's document would need: its sections built, problems, and template variables with no value. */
-function documentCheck(quote: Quote, sections: readonly Section[], priced: Priced) {
+function documentCheck(quote: Quote, sections: readonly Section[], priced: Priced, services: readonly ServiceRow[]) {
   const built = quoteSections(quote, sections, priced);
   const problems = sectionProblems(built.sections, built.line_items);
-  const body = problems.length === 0 ? compileSections(built.sections, built.line_items) : "";
+  const body = problems.length === 0 ? compileSections(built.sections, built.line_items, services) : "";
   const filled = fillVariables(body, quoteValues(quote));
   return { built, problems, body: filled.body, missing: filled.missing };
+}
+
+/** The engine on a quote: priced, catalogue and rule problems said, approvals pruned to the discounts they saw, and what still waits. */
+export function priceWith(start: Quote, catalogue: Catalogue, ruleSet: RuleSet): { quote: Quote; priced: Priced; pending: Approval[] } {
+  const priced = priceQuote(start, catalogue.products, ruleSet.rules);
+  if (catalogue.duplicates.length > 0) priced.warnings.unshift(`the catalogue lists ${[...new Set(catalogue.duplicates)].join(", ")} more than once; the first row of each is used`);
+  for (const problem of ruleSet.problems) priced.skipped_rules.push({ name: problem.name, kind: problem.kind, reason: `its settings do not read (${problem.reason})` });
+  // Approvals given stay only for exactly the discounts they approved.
+  const quote = { ...start, approved: start.approved.filter((one) => priced.approvals.some((need) => approvalCovers(one, need))) };
+  return { quote, priced, pending: pendingApprovals(priced, quote.approved) };
 }
 
 export function price(options: { catalogue: string; rules: string; quote: string; changes?: string; out: string }): Record<string, unknown> {
@@ -72,17 +184,15 @@ export function price(options: { catalogue: string; rules: string; quote: string
   if (quote.sections === null) quote = { ...quote, sections: structuredClone(template.sections) };
   const changes = options.changes === undefined ? [] : readChanges(readJsonFile(options.changes, "changes"));
   quote = applyChanges(quote, changes, rulesInForce(ruleSet.rules, quote.start_on).rules);
-  const priced = priceQuote(quote, catalogue.products, ruleSet.rules);
-  if (catalogue.duplicates.length > 0) priced.warnings.unshift(`the catalogue lists ${[...new Set(catalogue.duplicates)].join(", ")} more than once; the first row of each is used`);
-  for (const problem of ruleSet.problems) priced.skipped_rules.push({ name: problem.name, kind: problem.kind, reason: `its settings do not read (${problem.reason})` });
-  // Approvals given stay only for exactly the discounts they approved.
-  quote = { ...quote, approved: quote.approved.filter((one) => priced.approvals.some((need) => approvalCovers(one, need))) };
-  const pending = pendingApprovals(priced, quote.approved);
-  const checked = documentCheck(quote, quote.sections ?? template.sections, priced);
+  const engine = priceWith(quote, catalogue, ruleSet);
+  quote = engine.quote;
+  const { priced, pending } = engine;
+  const services = servicesOf(priced, catalogue.products);
+  const checked = documentCheck(quote, quote.sections ?? template.sections, priced, services);
   checked.problems.unshift(...priced.blockers);
   const file: PricedFile = {
     format: PRICED_FORMAT, status: statusOf(pending, checked.missing, checked.problems), quote,
-    template: { slug: template.slug, name: template.name, roles: template.roles }, priced, approvals_pending: pending,
+    template: { slug: template.slug, name: template.name, roles: template.roles, ...templateSource(quote.template) }, priced, services, approvals_pending: pending,
     missing_values: checked.missing, problems: checked.problems, rules_not_read: ruleSet.problems.map((one) => ({ row: one.row, name: one.name, reason: one.reason })), changes_applied: changes.length,
   };
   const dir = outDir(options.out);
@@ -99,22 +209,36 @@ export function price(options: { catalogue: string; rules: string; quote: string
 
 // ------------------------------------------------------------------- document
 
+/** The services list in a priced quote: rows of five texts. A priced quote from before services were listed has none. */
+function readServices(value: unknown, path: string): ServiceRow[] {
+  if (value === undefined) return [];
+  return array(value, path, 0, 500).map((one, index) => {
+    const row = object(one, `${path}[${index + 1}]`, ["sku", "name", "description", "unit", "billing"]);
+    const field = (key: string) => text(row[key], `${path}[${index + 1}].${key}`, { max: 4000 });
+    return { sku: field("sku"), name: field("name"), description: field("description"), unit: field("unit"), billing: field("billing") };
+  });
+}
+
 function readPriced(path: string): PricedFile {
   const raw = readJsonFile(path, "priced quote") as PricedFile;
   if (raw === null || typeof raw !== "object" || raw.format !== PRICED_FORMAT) throw new InputError(`${path} is not a priced quote from price.ts`);
-  // The quote inside is checked again, so a hand edit that does not read is refused here.
-  return { ...raw, quote: readQuote(raw.quote, "priced_quote.quote") };
+  // The quote inside is checked again, so a hand edit that does not read is refused here; so is the services list.
+  return { ...raw, quote: readQuote(raw.quote, "priced_quote.quote"), services: readServices(raw.services, `${path}: services`) };
 }
 
 export function makeDocument(options: { quote: string; template?: string; out: string }): Record<string, unknown> {
   const file = readPriced(options.quote);
   const quote = file.quote;
-  const chosen = options.template ?? quote.template;
+  // With no --template, the template price.ts recorded (found from any folder), else the quote's own name or path.
+  const recorded = recordedPath(file.template as Partial<TemplateSource>);
+  const chosen = options.template ?? (recorded !== null && existsSync(recorded) ? recorded : quote.template);
   const template = loadTemplate(chosen);
-  // The quote's own (possibly changed) copy of its template's sections, unless another template is asked for.
-  const sections = template.slug === quote.template && quote.sections !== null ? quote.sections : template.sections;
+  // The quote's own (possibly changed) copy of its template's sections, unless another template is asked for: the
+  // same template by short name or by any path to its file (or its same bytes, if it moved) keeps the quote's copy.
+  const own = (options.template === undefined || isPricedTemplate(options.template, file)) && quote.sections !== null;
+  const sections = own ? quote.sections! : template.sections;
   const pending = pendingApprovals(file.priced, quote.approved);
-  const checked = documentCheck(quote, sections, file.priced);
+  const checked = documentCheck(quote, sections, file.priced, file.services);
   const undeclared = sections.flatMap((section) => (section.kind === "signatures" ? section.parties.map((party) => party.role) : [])).filter((role) => !template.roles.some((one) => one.slug === role));
   const signers = template.roles.filter((role) => role.kind === "signer");
   // Everything price.ts would block on, checked again here: the shape of the quote, the engine's blockers, a total
@@ -136,7 +260,7 @@ export function makeDocument(options: { quote: string; template?: string; out: s
     throw new InputError(`${options.out} holds a document that has signature events; make the new document in another folder`);
   }
   const customerName = quote.customer["name"] === undefined ? "" : `: ${quote.customer["name"]}`;
-  const title = template.slug !== quote.template || quote.name === undefined ? `${template.name}${customerName}` : quote.name;
+  const title = !own || quote.name === undefined ? `${template.name}${customerName}` : quote.name;
   const date = quote.start_on ?? "2000-01-01";
   const markdown = checked.body;
   const html = renderHtml(markdown, title);
@@ -159,7 +283,7 @@ export function makeDocument(options: { quote: string; template?: string; out: s
   write(dir, "audit.json", serialiseAudit({ format: AUDIT_FORMAT, consents: {}, events: [{ ...created, hash: eventHash(created as unknown as AuditEvent) } as CreatedEvent] }));
   return {
     ok: true, out: options.out, files: ["document.md", "document.html", "document.pdf", "document.json", "document.sha256", "audit.json"],
-    title, template: template.slug, pages: pdf.pages, document_sha256: manifest.files["document.pdf"],
+    title, template: template.slug, sections_from: own ? "quote" : "template", pages: pdf.pages, document_sha256: manifest.files["document.pdf"],
     signers: template.roles.filter((role) => role.kind === "signer").map((role) => ({ role: role.slug, step: role.step })),
     replaced_characters: pdf.replaced,
   };

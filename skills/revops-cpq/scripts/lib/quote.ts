@@ -1,10 +1,12 @@
-import type { PriceLine, Quote, QuoteLine, Rule, Section, Signatory } from "./types.ts";
+import type { PriceLine, Product, Quote, QuoteLine, Rule, Section, ServiceRow, Signatory } from "./types.ts";
 import type { Priced } from "./engine.ts";
 import { expandPackage } from "./engine.ts";
-import { parseDecimal } from "./money.ts";
+import { parseDecimal, TOTAL_DIGITS } from "./money.ts";
 import { array, DATE, decimal, fail, InputError, integer, object, oneOf, optionalText, text, valueKeyProblem } from "./check.ts";
 import { readLine, SIGNATORY, SPECIAL_TERM } from "./inputs.ts";
-import { neutralise, readSection } from "./sections.ts";
+import { neutralise } from "./sections.ts";
+import type { SectionChange } from "./section_changes.ts";
+import { applySectionChange, isSectionAction, readSectionChange } from "./section_changes.ts";
 
 /**
  * Typed changes to a quote, applied in order to a copy: what someone asks for in words becomes one of these, so what
@@ -12,7 +14,7 @@ import { neutralise, readSection } from "./sections.ts";
  */
 
 export const CHANGE_ACTIONS = [
-  "add_lines", "add_package", "update_line", "remove_line", "set_discount", "set_years", "set_term", "set_values",
+  "add_lines", "add_package", "update_line", "remove_line", "set_discount", "set_line_total", "set_years", "set_term", "set_values",
   "add_special_term", "remove_special_term", "set_signatories", "insert_section", "replace_section", "update_section",
   "remove_section", "move_section",
 ] as const;
@@ -24,17 +26,14 @@ export type Change =
   | { action: "update_line"; year?: string; sku: string; set: Partial<QuoteLine> }
   | { action: "remove_line"; year?: string; sku: string }
   | { action: "set_discount"; year?: string; sku?: string; discount_percent: string | null }
+  | { action: "set_line_total"; year?: string; sku: string; total: string | null }
   | { action: "set_years"; count: number; copy_lines: boolean }
   | { action: "set_term"; term_months?: number; start_on?: string; currency?: string }
   | { action: "set_values"; values: Record<string, string | null> }
   | { action: "add_special_term"; heading?: string; text: string }
   | { action: "remove_special_term"; index: number }
   | { action: "set_signatories"; signatories: Signatory[] }
-  | { action: "insert_section"; at?: number; section: Section }
-  | { action: "replace_section"; index: number; section: Section }
-  | { action: "update_section"; index: number; set: Record<string, unknown> }
-  | { action: "remove_section"; index: number }
-  | { action: "move_section"; from: number; to: number };
+  | SectionChange;
 
 /** One change, checked; unknown keys and actions are refused. */
 export function readChange(value: unknown, path: string): Change {
@@ -66,6 +65,11 @@ export function readChange(value: unknown, path: string): Change {
       const sku = optionalText(raw["sku"], `${path}.sku`, { max: 60 });
       if (!("discount_percent" in raw)) fail(path, "needs discount_percent (null puts back the rules' own discounts)");
       return { action, ...year(raw), ...(sku === undefined ? {} : { sku }), discount_percent: raw["discount_percent"] === null ? null : decimal(raw["discount_percent"], `${path}.discount_percent`, { min: 0n, max: 100n }) };
+    }
+    case "set_line_total": {
+      const raw = object(value, path, ["action", "year", "sku", "total"]);
+      if (!("total" in raw)) fail(path, "needs total (null puts back the rules' own discounts)");
+      return { action, ...year(raw), sku: text(raw["sku"], `${path}.sku`, { min: 1, max: 60 }), total: raw["total"] === null ? null : decimal(raw["total"], `${path}.total`, { whole: TOTAL_DIGITS }) };
     }
     case "set_years": {
       const raw = object(value, path, ["action", "count", "copy_lines"]);
@@ -100,24 +104,9 @@ export function readChange(value: unknown, path: string): Change {
       const raw = object(value, path, ["action", "signatories"]);
       return { action, signatories: array(raw["signatories"], `${path}.signatories`, 1, 6).map((one, i) => SIGNATORY(one, `${path}.signatories[${i + 1}]`)) };
     }
-    case "insert_section": {
-      const raw = object(value, path, ["action", "at", "section"]);
-      return { action, ...(raw["at"] === undefined ? {} : { at: index(raw, "at") }), section: readSection(raw["section"], `${path}.section`) };
-    }
-    case "replace_section": {
-      const raw = object(value, path, ["action", "index", "section"]);
-      return { action, index: index(raw, "index"), section: readSection(raw["section"], `${path}.section`) };
-    }
-    case "update_section": {
-      const raw = object(value, path, ["action", "index", "set"]);
-      return { action, index: index(raw, "index"), set: object(raw["set"], `${path}.set`) };
-    }
-    case "remove_section":
-      return { action, index: index(object(value, path, ["action", "index"]), "index") };
-    case "move_section": {
-      const raw = object(value, path, ["action", "from", "to"]);
-      return { action, from: index(raw, "from"), to: index(raw, "to") };
-    }
+    default:
+      if (isSectionAction(action)) return readSectionChange(value, path, action);
+      return fail(`${path}.action`, `unknown action ${action}`);
   }
 }
 
@@ -143,7 +132,6 @@ export function applyChanges(start: Quote, changes: readonly Change[], rules: re
       return found.length > 0 ? found : no(`there is no year "${ref}"; the quote has ${quote.years.map((year) => year.label).join(", ")}`);
     };
     const sections = () => quote.sections ?? no("the quote has no sections yet");
-    const at = (list: readonly unknown[], index: number) => (index > list.length ? no(`there is no section ${index}; there are ${list.length}`) : index - 1);
     switch (change.action) {
       case "add_lines":
         for (const year of yearsOf(change.year)) year.lines.push(...change.lines.map((line) => ({ ...line })));
@@ -163,7 +151,13 @@ export function applyChanges(start: Quote, changes: readonly Change[], rules: re
           if (index < 0) continue;
           found = true;
           if (change.action === "remove_line") year.lines.splice(index, 1);
-          else year.lines[index] = { ...year.lines[index]!, ...change.set };
+          else {
+            // An agreed total and an agreed discount replace each other.
+            const current = { ...year.lines[index]! };
+            if (change.set.total !== undefined) delete current.discount_percent;
+            if (change.set.discount_percent !== undefined) delete current.total;
+            year.lines[index] = { ...current, ...change.set };
+          }
         }
         if (!found) no(`no line has the SKU ${change.sku}`);
         break;
@@ -174,11 +168,25 @@ export function applyChanges(start: Quote, changes: readonly Change[], rules: re
           year.lines = year.lines.map((line) => {
             if (change.sku !== undefined && line.sku !== change.sku) return line;
             found = true;
-            const { discount_percent: _dropped, ...rest } = line;
+            // A discount set (or put back) replaces an agreed total on the line.
+            const { discount_percent: _dropped, total: _total, ...rest } = line;
             return change.discount_percent === null ? rest : { ...rest, discount_percent: change.discount_percent };
           });
         }
         if (!found) no(change.sku === undefined ? "the quote has no lines" : `no line has the SKU ${change.sku}`);
+        break;
+      }
+      case "set_line_total": {
+        let found = false;
+        for (const year of yearsOf(change.year)) {
+          year.lines = year.lines.map((line) => {
+            if (line.sku !== change.sku) return line;
+            found = true;
+            const { discount_percent: _dropped, total: _total, ...rest } = line;
+            return change.total === null ? rest : { ...rest, total: change.total };
+          });
+        }
+        if (!found) no(`no line has the SKU ${change.sku}`);
         break;
       }
       case "set_years": {
@@ -226,43 +234,9 @@ export function applyChanges(start: Quote, changes: readonly Change[], rules: re
         else list[index] = { ...(list[index] as Extract<Section, { kind: "signatures" }>), parties };
         break;
       }
-      case "insert_section": {
-        const list = sections();
-        const before = change.at === undefined ? list.findIndex((section) => section.kind === "signatures") : change.at - 1;
-        list.splice(before < 0 ? list.length : Math.min(before, list.length), 0, change.section);
+      default:
+        applySectionChange(sections(), change, no);
         break;
-      }
-      case "replace_section": {
-        const list = sections();
-        list[at(list, change.index)] = change.section;
-        break;
-      }
-      case "update_section": {
-        const list = sections();
-        const index = at(list, change.index);
-        const current = list[index]!;
-        if ("kind" in change.set && change.set["kind"] !== current.kind) no("update_section keeps a section's kind; replace it to change the kind");
-        try {
-          list[index] = readSection({ ...current, ...change.set }, `section ${change.index}`);
-        } catch (thrown) {
-          if (thrown instanceof InputError) no(`the section would not read: ${thrown.message}`);
-          throw thrown;
-        }
-        break;
-      }
-      case "remove_section": {
-        const list = sections();
-        list.splice(at(list, change.index), 1);
-        break;
-      }
-      case "move_section": {
-        const list = sections();
-        const from = at(list, change.from);
-        const to = at(list, change.to);
-        const [moved] = list.splice(from, 1);
-        list.splice(to, 0, moved!);
-        break;
-      }
     }
   });
   return quote;
@@ -329,4 +303,25 @@ export function quoteSections(quote: Quote, sections: readonly Section[], priced
   }
   const line_items = Object.fromEntries(priced.years.filter((year) => yearKeys.has(year.key)).map((year) => [year.key, year.lines.map((one) => one.line)]));
   return { sections: out, line_items };
+}
+
+/**
+ * The services a quote sells: one per distinct SKU on any year's priced lines, in first-appearance order, described
+ * by the catalogue. Products a bundle includes for free count; credit lines (a negative price, from an upgrade) do
+ * not. A line with no catalogue product is named by its own description, "-" for the rest.
+ */
+export function servicesOf(priced: Priced, catalogue: ReadonlyMap<string, Product>): ServiceRow[] {
+  const out = new Map<string, ServiceRow>();
+  for (const year of priced.years) {
+    for (const { line } of year.lines) {
+      const sku = line.sku ?? line.description;
+      if (out.has(sku) || line.unit_price.trim().startsWith("-")) continue;
+      const product = line.sku === undefined ? undefined : catalogue.get(line.sku);
+      const or = (value: string | null | undefined) => (value === null || value === undefined || value.trim() === "" ? "-" : value);
+      out.set(sku, product === undefined
+        ? { sku: or(line.sku), name: or(line.description), description: "-", unit: "-", billing: "-" }
+        : { sku: product.sku, name: or(product.name), description: or(product.description), unit: or(product.unit), billing: or(product.billing) });
+    }
+  }
+  return [...out.values()];
 }

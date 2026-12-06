@@ -16,8 +16,8 @@
     },
     "document": {
       "folder": "annual/document",
-      "pages": 2,
-      "document_sha256": "f0c50a9b397fa10945db629e80e226cf4663b654c029dc25e0cadd0285f8482c"
+      "pages": 3,
+      "document_sha256": "4c57541e4e5564ed8345d972f9201de74de39cd920abc4234bb8a1121764a5b2"
     },
     "signed": {
       "folder": "annual/signed",
@@ -34,8 +34,8 @@
     },
     "document": {
       "folder": "three_year/document",
-      "pages": 3,
-      "document_sha256": "2f68be33eb66bb1cea290813eb6c2d66ac172b23006e97113849944a78744703"
+      "pages": 4,
+      "document_sha256": "afa61b0496acec6196e18de96b007b8638569be1821441112040ff0267cbabc3"
     },
     "signed": {
       "folder": "three_year/signed",
@@ -72,5 +72,46 @@
       "status": "complete",
       "verified": true
     }
+  },
+  "target_total": {
+    "quote": {
+      "folder": "target_total/quote",
+      "status": "ready",
+      "tcv": "$40,800.00",
+      "acv": "$40,800.00"
+    },
+    "document": {
+      "folder": "target_total/document",
+      "pages": 3,
+      "document_sha256": "c917a49f13be79b1fbea85d85592758b24decd7e9f57db73abaab5f1868cc53d"
+    },
+    "signed": {
+      "folder": "target_total/signed",
+      "status": "complete",
+      "verified": true
+    }
+  },
+  "template_edit": {
+    "folder": "template_edit",
+    "applied": 7,
+    "problems": [],
+    "preview": {
+      "folder": "template_edit/preview",
+      "pages": 3,
+      "unfilled": [
+        "reseller.name"
+      ]
+    }
+  },
+  "catalogue_edit": {
+    "folder": "catalogue_edit",
+    "applied": 4,
+    "findings": 6,
+    "files": [
+      "products.csv",
+      "price_rules.csv",
+      "catalogue_report.md",
+      "catalogue_check.json"
+    ]
   }
 }

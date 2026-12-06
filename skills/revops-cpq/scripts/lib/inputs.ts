@@ -4,7 +4,7 @@ import type { Approved, Product, Quote, QuoteLine, QuoteYear, Rule, RuleKind, Si
 import { RULE_KINDS } from "./types.ts";
 import { csvObjects } from "./csv.ts";
 import { array, bool, date, decimal, fail, InputError, integer, KEY, object, VALUE_KEY_PATTERN, oneOf, optionalDate, optionalDecimal, optionalText, text, textRecord, valueKeyProblem } from "./check.ts";
-import { decimalText, parseDecimal } from "./money.ts";
+import { decimalText, parseDecimal, TOTAL_DIGITS } from "./money.ts";
 import { readSections } from "./sections.ts";
 
 /**
@@ -34,13 +34,31 @@ function rowsOf(path: string, what: string): { header: string[] | null; rows: Re
   return csvObjects(raw);
 }
 
-const PRODUCT_COLUMNS = ["sku", "name", "family", "description", "list_price", "unit", "billing", "active", "currency"] as const;
-const RULE_COLUMNS = ["name", "kind", "skus", "families", "priority", "active", "starts_on", "ends_on", "config"] as const;
+export const PRODUCT_COLUMNS = ["sku", "name", "family", "description", "list_price", "unit", "billing", "active", "currency"] as const;
+export const RULE_COLUMNS = ["name", "kind", "skus", "families", "priority", "active", "starts_on", "ends_on", "config"] as const;
 const BILLING = ["recurring", "one_time", "usage"] as const;
 const cellText = (value: unknown) => (value === undefined || value === null ? "" : typeof value === "string" ? value.trim() : String(value));
 
 export interface ProductRow { row: number; product: Product }
 export interface Catalogue { products: Map<string, Product>; rows: ProductRow[]; duplicates: string[] }
+
+/** One catalogue row (CSV cells or a JSON object), checked and defaults filled; throws an InputError naming `where`. */
+export function readProductRow(raw: Record<string, unknown>, where: string): Product {
+  const sku = text(cellText(raw["sku"]), `${where} sku`, { min: 1, max: 60 });
+  const price = cellText(raw["list_price"]);
+  const billing = cellText(raw["billing"]).toLowerCase().replace(/[\s-]+/g, "_");
+  const currency = cellText(raw["currency"]).toUpperCase();
+  return {
+    sku, name: text(cellText(raw["name"]) || sku, `${where} name`, { max: 200 }),
+    family: cellText(raw["family"]) === "" ? null : text(cellText(raw["family"]), `${where} family`, { max: 100 }),
+    description: text(cellText(raw["description"]), `${where} description`, { max: 4000 }),
+    list_price: price === "" ? null : decimal(price, `${where} list_price`, { min: 0n }),
+    unit: cellText(raw["unit"]) || "unit",
+    billing: billing === "" ? "recurring" : oneOf(billing, `${where} billing`, BILLING),
+    active: bool(raw["active"], `${where} active`, true),
+    currency: currency === "" ? null : text(currency, `${where} currency`, { pattern: /^[A-Z]{3}$/, hint: "must be a three-letter currency code" }),
+  };
+}
 
 /** The catalogue: every row checked; a SKU used twice keeps its first row and is said. */
 export function readCatalogue(path: string): Catalogue {
@@ -55,20 +73,8 @@ export function readCatalogue(path: string): Catalogue {
   rows.forEach((raw, index) => {
     const where = `catalogue row ${index + (header === null ? 1 : 2)}`;
     if (header === null) object(raw, where, PRODUCT_COLUMNS);
-    const sku = text(cellText(raw["sku"]), `${where} sku`, { min: 1, max: 60 });
-    const price = cellText(raw["list_price"]);
-    const billing = cellText(raw["billing"]).toLowerCase().replace(/[\s-]+/g, "_");
-    const currency = cellText(raw["currency"]).toUpperCase();
-    const product: Product = {
-      sku, name: text(cellText(raw["name"]) || sku, `${where} name`, { max: 200 }),
-      family: cellText(raw["family"]) === "" ? null : text(cellText(raw["family"]), `${where} family`, { max: 100 }),
-      description: text(cellText(raw["description"]), `${where} description`, { max: 4000 }),
-      list_price: price === "" ? null : decimal(price, `${where} list_price`, { min: 0n }),
-      unit: cellText(raw["unit"]) || "unit",
-      billing: billing === "" ? "recurring" : oneOf(billing, `${where} billing`, BILLING),
-      active: bool(raw["active"], `${where} active`, true),
-      currency: currency === "" ? null : text(currency, `${where} currency`, { pattern: /^[A-Z]{3}$/, hint: "must be a three-letter currency code" }),
-    };
+    const product = readProductRow(raw, where);
+    const sku = product.sku;
     out.push({ row: index + (header === null ? 1 : 2), product });
     if (products.has(sku)) duplicates.push(sku);
     else products.set(sku, product);
@@ -140,6 +146,28 @@ export function readRuleConfig(kind: RuleKind, value: unknown, path: string): Re
 export interface RuleProblem { row: number; name: string; kind: string; reason: string }
 export interface RuleSet { rules: Rule[]; rows: { row: number; rule: Rule }[]; problems: RuleProblem[] }
 
+/** One rule row (CSV cells or a JSON object), checked and its settings read for its kind; throws an InputError naming `where`. */
+export function readRuleRow(raw: Record<string, unknown>, where: string): Rule {
+  const name = text(cellText(raw["name"]), `${where} name`, { min: 1, max: 200 });
+  const kind = oneOf(cellText(raw["kind"]), `${where} kind`, RULE_KINDS);
+  let config: unknown = raw["config"];
+  if (typeof config === "string") {
+    const trimmed = config.trim();
+    try {
+      config = trimmed === "" ? {} : JSON.parse(trimmed);
+    } catch {
+      fail(`${where} config`, "is not valid JSON");
+    }
+  }
+  return {
+    name, kind, skus: list(raw["skus"]), families: list(raw["families"]),
+    priority: cellText(raw["priority"]) === "" ? 0 : integer(raw["priority"], `${where} priority`, -1_000_000, 1_000_000),
+    active: bool(raw["active"], `${where} active`, true),
+    starts_on: optionalDate(cellText(raw["starts_on"]), `${where} starts_on`), ends_on: optionalDate(cellText(raw["ends_on"]), `${where} ends_on`),
+    config: readRuleConfig(kind, config ?? {}, `${where} config`),
+  };
+}
+
 /** The rules: a rule whose settings do not read is listed with its problem and never applied. */
 export function readRules(path: string): RuleSet {
   const { header, rows } = rowsOf(path, "rules");
@@ -155,30 +183,13 @@ export function readRules(path: string): RuleSet {
     const where = `rules row ${row}`;
     if (header === null) object(raw, where, RULE_COLUMNS);
     const name = text(cellText(raw["name"]), `${where} name`, { min: 1, max: 200 });
-    const kindText = cellText(raw["kind"]);
     try {
-      const kind = oneOf(kindText, `${where} kind`, RULE_KINDS);
-      let config: unknown = raw["config"];
-      if (typeof config === "string") {
-        const trimmed = config.trim();
-        try {
-          config = trimmed === "" ? {} : JSON.parse(trimmed);
-        } catch {
-          fail(`${where} config`, "is not valid JSON");
-        }
-      }
-      const rule: Rule = {
-        name, kind, skus: list(raw["skus"]), families: list(raw["families"]),
-        priority: cellText(raw["priority"]) === "" ? 0 : integer(raw["priority"], `${where} priority`, -1_000_000, 1_000_000),
-        active: bool(raw["active"], `${where} active`, true),
-        starts_on: optionalDate(cellText(raw["starts_on"]), `${where} starts_on`), ends_on: optionalDate(cellText(raw["ends_on"]), `${where} ends_on`),
-        config: readRuleConfig(kind, config ?? {}, `${where} config`),
-      };
+      const rule = readRuleRow(raw, where);
       rules.push(rule);
       kept.push({ row, rule });
     } catch (thrown) {
       if (!(thrown instanceof InputError)) throw thrown;
-      problems.push({ row, name, kind: kindText, reason: thrown.message });
+      problems.push({ row, name, kind: cellText(raw["kind"]), reason: thrown.message });
     }
   });
   return { rules, rows: kept, problems };
@@ -186,7 +197,7 @@ export function readRules(path: string): RuleSet {
 
 // ------------------------------------------------------------------- the quote
 
-const LINE_KEYS = ["sku", "quantity", "unit_price", "discount_percent", "description", "one_time", "package", "upgrade_from"] as const;
+const LINE_KEYS = ["sku", "quantity", "unit_price", "discount_percent", "total", "description", "one_time", "package", "upgrade_from"] as const;
 export function readLine(value: unknown, path: string, partial = false): Partial<QuoteLine> {
   const raw = object(value, path, LINE_KEYS);
   const out: Partial<QuoteLine> = {};
@@ -198,6 +209,9 @@ export function readLine(value: unknown, path: string, partial = false): Partial
   if (unitPrice !== undefined) out.unit_price = unitPrice;
   const discount = optionalDecimal(raw["discount_percent"], `${path}.discount_percent`, { min: 0n, max: 100n });
   if (discount !== undefined) out.discount_percent = discount;
+  // A total below zero or above the line's gross is the engine's problem to say, with the amounts; here it must be a number.
+  const total = optionalDecimal(raw["total"], `${path}.total`, { whole: TOTAL_DIGITS });
+  if (total !== undefined) out.total = total;
   const description = optionalText(raw["description"], `${path}.description`, { max: 500 });
   if (description !== undefined) out.description = description;
   if (raw["one_time"] !== undefined) out.one_time = bool(raw["one_time"], `${path}.one_time`, false);

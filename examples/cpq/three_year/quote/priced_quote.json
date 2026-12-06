@@ -77,7 +77,14 @@
     ],
     "customer": {
       "name": "Meridian Freight",
-      "billing_address": "400 Example Avenue, Port Sample"
+      "billing_address": "400 Example Avenue, Port Sample",
+      "company_number": "MF-778120",
+      "registered_address": "400 Example Avenue, Port Sample",
+      "tax_id": "EX-TAX-778120",
+      "phone": "555-0123",
+      "billing_contact": "Jonas Weller",
+      "billing_email": "ap.meridian@example.com",
+      "po_number": "PO-MF-2027-001"
     },
     "values": {
       "seller_name": "Example Software Ltd",
@@ -86,7 +93,14 @@
       "offer_expires": "2027-01-15",
       "billing_frequency": "Annually in advance",
       "payment_terms": "Net 45",
-      "agreement_date": "2026-10-20"
+      "agreement_date": "2026-10-20",
+      "use_case": "Fleet and shipment reporting across regions",
+      "permitted_users": "Named users up to the seats on this order",
+      "entities_covered": "Meridian Freight and its wholly owned subsidiaries",
+      "data_region": "European Union",
+      "payment_method": "Bank transfer",
+      "seller_legal_name": "Example Software Ltd",
+      "remittance_details": "Bank details are printed on each invoice"
     },
     "special_terms": [
       {
@@ -101,7 +115,7 @@
         "lines": [
           "{{seller_address}}"
         ],
-        "reference": "Order {{order_number}}"
+        "reference": "Order form {{order_number}}"
       },
       {
         "kind": "title",
@@ -117,15 +131,23 @@
         "columns": 2,
         "rows": [
           {
-            "label": "Customer",
+            "label": "Customer (legal name)",
             "value": "{{customer.name}}"
           },
           {
-            "label": "Billing address",
-            "value": "{{customer.billing_address}}"
+            "label": "Company number",
+            "value": "{{customer.company_number}}"
           },
           {
-            "label": "Contact",
+            "label": "Registered address",
+            "value": "{{customer.registered_address}}"
+          },
+          {
+            "label": "Tax ID / VAT number",
+            "value": "{{customer.tax_id}}"
+          },
+          {
+            "label": "Primary contact",
             "value": "{{client.name}}"
           },
           {
@@ -133,20 +155,51 @@
             "value": "{{client.email}}"
           },
           {
-            "label": "Order number",
-            "value": "{{order_number}}"
+            "label": "Contact title",
+            "value": "{{client.title}}"
           },
           {
-            "label": "Offer valid until",
-            "value": "{{offer_expires}}"
+            "label": "Contact phone",
+            "value": "{{customer.phone}}"
           }
         ]
       },
       {
         "kind": "details",
-        "title": "Subscription",
+        "title": "Billing",
         "columns": 2,
         "rows": [
+          {
+            "label": "Billing contact",
+            "value": "{{customer.billing_contact}}"
+          },
+          {
+            "label": "Billing email",
+            "value": "{{customer.billing_email}}"
+          },
+          {
+            "label": "Billing address",
+            "value": "{{customer.billing_address}}"
+          },
+          {
+            "label": "Purchase order number",
+            "value": "{{customer.po_number}}"
+          }
+        ]
+      },
+      {
+        "kind": "details",
+        "title": "Order",
+        "columns": 2,
+        "rows": [
+          {
+            "label": "Order form number",
+            "value": "{{order_number}}"
+          },
+          {
+            "label": "Offer valid until",
+            "value": "{{offer_expires}}"
+          },
           {
             "label": "Start date",
             "value": "{{start_on}}"
@@ -156,21 +209,45 @@
             "value": "{{end_on}}"
           },
           {
-            "label": "Term",
+            "label": "Subscription term",
             "value": "{{term}}"
           },
           {
             "label": "Currency",
             "value": "{{currency}}"
-          },
-          {
-            "label": "Billing",
-            "value": "{{billing_frequency}}"
-          },
-          {
-            "label": "Payment terms",
-            "value": "{{payment_terms}}"
           }
+        ]
+      },
+      {
+        "kind": "details",
+        "title": "Use case and scope",
+        "columns": 2,
+        "rows": [
+          {
+            "label": "Use case",
+            "value": "{{use_case}}"
+          },
+          {
+            "label": "Permitted users",
+            "value": "{{permitted_users}}"
+          },
+          {
+            "label": "Entities covered",
+            "value": "{{entities_covered}}"
+          },
+          {
+            "label": "Data location",
+            "value": "{{data_region}}"
+          }
+        ]
+      },
+      {
+        "kind": "services",
+        "title": "Services",
+        "intro": "Each service below is provided as described in the provider's service documentation in effect on the start date.",
+        "columns": [
+          "name",
+          "description"
         ]
       },
       {
@@ -192,32 +269,111 @@
         "show_discount_total": true
       },
       {
+        "kind": "details",
+        "title": "Payment",
+        "columns": 2,
+        "rows": [
+          {
+            "label": "Billing frequency",
+            "value": "{{billing_frequency}}"
+          },
+          {
+            "label": "Payment terms",
+            "value": "{{payment_terms}}"
+          },
+          {
+            "label": "Payment method",
+            "value": "{{payment_method}}"
+          },
+          {
+            "label": "Invoices sent to",
+            "value": "{{customer.billing_email}}"
+          },
+          {
+            "label": "Pay to",
+            "value": "{{seller_legal_name}}"
+          },
+          {
+            "label": "Remittance details",
+            "value": "{{remittance_details}}"
+          }
+        ]
+      },
+      {
         "kind": "terms",
         "title": "Commercial terms",
         "numbered": true,
         "clauses": [
           {
-            "heading": "Fees",
-            "text": "The customer pays the net total of each year shown above, invoiced as set out under Billing and due within the payment terms. Taxes are added where they apply."
+            "heading": "Invoicing and payment",
+            "text": "The provider invoices at the billing frequency above, by email to the billing contact. Invoices are due under the payment terms above, in the currency above, by the payment method above. A purchase order number, where given, is quoted on each invoice; a missing purchase order does not delay payment."
           },
           {
-            "heading": "Term and renewal",
-            "text": "The subscription runs from the start date to the end date. Any renewal is agreed in a new order form."
+            "heading": "Taxes",
+            "text": "Fees exclude sales, use, value added and similar taxes. The customer pays those taxes, except taxes on the provider's income. Where the customer must withhold tax, it pays the amount needed so the provider receives the full fee, unless it gives a valid exemption certificate."
           },
           {
-            "heading": "More units",
-            "text": "Units added during the term are priced at the unit prices above, for the rest of the term, on a further order form."
+            "heading": "Late payment",
+            "text": "If an undisputed invoice is more than thirty days overdue, the provider may, after written notice, charge interest at the lower of one percent a month or the highest rate the law allows, and may suspend the services until it is paid. The customer raises any dispute in good faith before the due date and pays the undisputed part."
           },
           {
-            "heading": "Governing agreement",
-            "text": "This order form is made under the agreement between the parties dated {{agreement_date}}. Where the two differ, this order form decides for the items listed above."
+            "heading": "Payment details",
+            "text": "The provider's bank details are printed on each invoice. The customer confirms any change to them by phone with a known contact at the provider before paying, and the provider never asks for a change by email alone."
+          },
+          {
+            "heading": "Renewal",
+            "text": "At the end of the subscription term, this order form renews for a term of the same length unless either party gives written notice of non-renewal at least thirty days before the term ends. Renewal pricing may increase by the uplift stated in the special terms, if any."
+          },
+          {
+            "heading": "Additional purchases",
+            "text": "The customer may buy more of any listed service during the term at the unit prices above, prorated to the end of the term, by signing a further order form."
+          }
+        ]
+      },
+      {
+        "kind": "terms",
+        "title": "Terms of service",
+        "numbered": true,
+        "clauses": [
+          {
+            "heading": "Use of the services",
+            "text": "The customer may use the services during the term, for its internal business purposes and the use case above, by the permitted users and entities above."
+          },
+          {
+            "heading": "Acceptable use",
+            "text": "The customer will not resell or sublicense the services, reverse engineer them, use them to build a competing service, or use them to break the law or the rights of others. The provider may suspend use that does, after notice where it can give it."
+          },
+          {
+            "heading": "Support and service levels",
+            "text": "Support and service levels are those in the provider's support policy in effect on the start date, unless the special terms say otherwise."
+          },
+          {
+            "heading": "Customer data",
+            "text": "The customer owns the data it puts into the services and is responsible for having the rights to it. The provider uses it only to provide the services, keeps it in the data location above where the services allow, and processes personal data under the data processing addendum the parties sign."
+          },
+          {
+            "heading": "Confidentiality",
+            "text": "Each party keeps the other's confidential information, including this order form's pricing, secret and uses it only to perform this order form."
+          }
+        ]
+      },
+      {
+        "kind": "terms",
+        "title": "Agreement",
+        "numbered": false,
+        "clauses": [
+          {
+            "text": "This order form is governed by the agreement between the customer and the provider dated {{agreement_date}} (the \"Agreement\"). Terms not defined here have the meaning given in the Agreement. If this order form and the Agreement conflict, this order form governs for the services listed above."
+          },
+          {
+            "text": "This order form replaces any earlier proposal, quote or purchase order for the same services. Pre-printed terms on a purchase order have no effect."
           }
         ]
       },
       {
         "kind": "signatures",
         "title": "Signatures",
-        "intro": "Each party signs to accept this order form.",
+        "intro": "By signing, each party agrees to this order form as of the start date above.",
         "parties": [
           {
             "role": "client",
@@ -225,6 +381,7 @@
             "lines": [
               "name",
               "title",
+              "email",
               "signature",
               "date"
             ]
@@ -235,6 +392,7 @@
             "lines": [
               "name",
               "title",
+              "email",
               "signature",
               "date"
             ]
@@ -275,7 +433,10 @@
         "kind": "signer",
         "step": 2
       }
-    ]
+    ],
+    "starter": "order_form",
+    "file": null,
+    "sha256": "1279b069700015ebd4280d2985b6a525fcb0771b24e29472f28be4a4872322ec"
   },
   "priced": {
     "years": [
@@ -293,7 +454,9 @@
               "discount_percent": "15"
             },
             "list_minor": "2400000",
+            "gross": "$24,000.00",
             "discount_minor": "360000",
+            "discount": "$3,600.00",
             "total_minor": "2040000",
             "total": "$20,400.00"
           },
@@ -306,7 +469,9 @@
               "discount_percent": "15"
             },
             "list_minor": "900000",
+            "gross": "$9,000.00",
             "discount_minor": "135000",
+            "discount": "$1,350.00",
             "total_minor": "765000",
             "total": "$7,650.00"
           },
@@ -319,7 +484,9 @@
               "discount_percent": "5"
             },
             "list_minor": "3780000",
+            "gross": "$37,800.00",
             "discount_minor": "189000",
+            "discount": "$1,890.00",
             "total_minor": "3591000",
             "total": "$35,910.00"
           },
@@ -331,7 +498,9 @@
               "unit_price": "0.002"
             },
             "list_minor": "200000",
+            "gross": "$2,000.00",
             "discount_minor": "0",
+            "discount": "$0.00",
             "total_minor": "200000",
             "total": "$2,000.00"
           },
@@ -343,7 +512,9 @@
               "unit_price": "0.0015"
             },
             "list_minor": "225000",
+            "gross": "$2,250.00",
             "discount_minor": "0",
+            "discount": "$0.00",
             "total_minor": "225000",
             "total": "$2,250.00"
           },
@@ -357,7 +528,9 @@
               "one_time": true
             },
             "list_minor": "600000",
+            "gross": "$6,000.00",
             "discount_minor": "600000",
+            "discount": "$6,000.00",
             "total_minor": "0",
             "total": "$0.00"
           }
@@ -386,7 +559,9 @@
               "discount_percent": "15"
             },
             "list_minor": "2568000",
+            "gross": "$25,680.00",
             "discount_minor": "385200",
+            "discount": "$3,852.00",
             "total_minor": "2182800",
             "total": "$21,828.00"
           },
@@ -399,7 +574,9 @@
               "discount_percent": "10"
             },
             "list_minor": "963000",
+            "gross": "$9,630.00",
             "discount_minor": "96300",
+            "discount": "$963.00",
             "total_minor": "866700",
             "total": "$8,667.00"
           },
@@ -412,7 +589,9 @@
               "discount_percent": "5"
             },
             "list_minor": "4044600",
+            "gross": "$40,446.00",
             "discount_minor": "202230",
+            "discount": "$2,022.30",
             "total_minor": "3842370",
             "total": "$38,423.70"
           },
@@ -424,7 +603,9 @@
               "unit_price": "0.00214"
             },
             "list_minor": "214000",
+            "gross": "$2,140.00",
             "discount_minor": "0",
+            "discount": "$0.00",
             "total_minor": "214000",
             "total": "$2,140.00"
           },
@@ -436,7 +617,9 @@
               "unit_price": "0.001605"
             },
             "list_minor": "240750",
+            "gross": "$2,407.50",
             "discount_minor": "0",
+            "discount": "$0.00",
             "total_minor": "240750",
             "total": "$2,407.50"
           }
@@ -465,7 +648,9 @@
               "discount_percent": "15"
             },
             "list_minor": "2747760",
+            "gross": "$27,477.60",
             "discount_minor": "412164",
+            "discount": "$4,121.64",
             "total_minor": "2335596",
             "total": "$23,355.96"
           },
@@ -478,7 +663,9 @@
               "discount_percent": "10"
             },
             "list_minor": "1030410",
+            "gross": "$10,304.10",
             "discount_minor": "103041",
+            "discount": "$1,030.41",
             "total_minor": "927369",
             "total": "$9,273.69"
           },
@@ -491,7 +678,9 @@
               "discount_percent": "5"
             },
             "list_minor": "4327722",
+            "gross": "$43,277.22",
             "discount_minor": "216386",
+            "discount": "$2,163.86",
             "total_minor": "4111336",
             "total": "$41,113.36"
           },
@@ -503,7 +692,9 @@
               "unit_price": "0.00229"
             },
             "list_minor": "229000",
+            "gross": "$2,290.00",
             "discount_minor": "0",
+            "discount": "$0.00",
             "total_minor": "229000",
             "total": "$2,290.00"
           },
@@ -515,7 +706,9 @@
               "unit_price": "0.001717"
             },
             "list_minor": "257550",
+            "gross": "$2,575.50",
             "discount_minor": "0",
+            "discount": "$0.00",
             "total_minor": "257550",
             "total": "$2,575.50"
           }
@@ -559,6 +752,43 @@
       "effective_discount_percent": "9.57"
     }
   },
+  "services": [
+    {
+      "sku": "PLAT-CORE",
+      "name": "Core platform",
+      "description": "Workspace with standard reporting",
+      "unit": "year",
+      "billing": "recurring"
+    },
+    {
+      "sku": "SUP-PREM",
+      "name": "Premium support",
+      "description": "24x7 support, named engineer",
+      "unit": "year",
+      "billing": "recurring"
+    },
+    {
+      "sku": "SEAT",
+      "name": "User seat",
+      "description": "One named user for a year",
+      "unit": "user",
+      "billing": "recurring"
+    },
+    {
+      "sku": "API-CALLS",
+      "name": "API calls",
+      "description": "Calls to the public API, committed volume",
+      "unit": "call",
+      "billing": "usage"
+    },
+    {
+      "sku": "ONBOARD",
+      "name": "Onboarding",
+      "description": "Guided setup over six weeks",
+      "unit": "project",
+      "billing": "one_time"
+    }
+  ],
   "approvals_pending": [],
   "missing_values": [],
   "problems": [],

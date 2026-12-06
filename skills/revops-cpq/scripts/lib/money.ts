@@ -8,15 +8,29 @@ import type { PriceLine } from "./types.ts";
 
 export const ONE = 1_000_000n;
 export const HUNDRED = 100n * ONE;
-const DECIMAL = /^-?\d{1,12}(\.\d{1,6})?$/;
+/** Whole digits a price, quantity or percentage may have; a total (quantity × price) may have twice as many. */
+export const WHOLE_DIGITS = 12;
+export const TOTAL_DIGITS = 2 * WHOLE_DIGITS;
+
+/**
+ * A decimal as written, made plain: commas are read only as thousands grouping ("12,000", "1,234,567.5"), so
+ * "1,2,0,0,0" or "12,00" is refused rather than guessed. Up to `whole` digits before the point and 6 after; null
+ * when it does not read.
+ */
+export function plainDecimal(text: string, whole = WHOLE_DIGITS): string | null {
+  const trimmed = text.trim();
+  if (trimmed.includes(",") && !/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(trimmed)) return null;
+  const clean = trimmed.replace(/,/g, "");
+  return new RegExp(`^-?\\d{1,${whole}}(\\.\\d{1,6})?$`).test(clean) ? clean : null;
+}
 
 /** A decimal string as millionths, or null when it does not read. Thousands separators are allowed. */
-export function parseDecimal(text: string): bigint | null {
-  const clean = text.trim().replace(/,/g, "");
-  if (!DECIMAL.test(clean)) return null;
+export function parseDecimal(text: string, whole = WHOLE_DIGITS): bigint | null {
+  const clean = plainDecimal(text, whole);
+  if (clean === null) return null;
   const negative = clean.startsWith("-");
-  const [whole = "0", fraction = ""] = clean.replace(/^-/, "").split(".");
-  const value = BigInt(whole) * ONE + BigInt(fraction.padEnd(6, "0"));
+  const [digits = "0", fraction = ""] = clean.replace(/^-/, "").split(".");
+  const value = BigInt(digits) * ONE + BigInt(fraction.padEnd(6, "0"));
   return negative ? -value : value;
 }
 

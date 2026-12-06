@@ -4,6 +4,8 @@
  * silently ignored.
  */
 
+import { plainDecimal, WHOLE_DIGITS } from "./money.ts";
+
 export class InputError extends Error {
   readonly details: Record<string, unknown> | undefined;
   constructor(message: string, details?: Record<string, unknown>) {
@@ -13,7 +15,6 @@ export class InputError extends Error {
 }
 
 export type Obj = Record<string, unknown>;
-const DECIMAL = /^-?\d{1,12}(\.\d{1,6})?$/;
 export const DATE = /^\d{4}-\d{2}-\d{2}$/;
 export const KEY = /^[a-z][a-z0-9_]{0,40}$/;
 /** A name in a quote's `values`: `seller_name`. Dotted names belong to customer.* and the signatories. */
@@ -59,21 +60,22 @@ export function text(value: unknown, path: string, options: TextOptions = {}): s
 export const optionalText = (value: unknown, path: string, options: TextOptions = {}): string | undefined =>
   value === undefined || value === null ? undefined : text(value, path, options);
 
-/** A decimal written as text ("12.5") or a plain JSON number that reads as one; kept as text. */
-export function decimal(value: unknown, path: string, range?: { min?: bigint; max?: bigint }): string {
+/** A decimal written as text ("12.5") or a plain JSON number that reads as one; kept as text. `whole`: digits before the point. */
+export function decimal(value: unknown, path: string, range?: { min?: bigint; max?: bigint; whole?: number }): string {
   const raw = typeof value === "number" && Number.isFinite(value) ? String(value) : value;
   if (typeof raw !== "string") return fail(path, "must be a decimal number such as \"12.5\"");
-  const clean = raw.trim().replace(/,/g, "");
-  if (!DECIMAL.test(clean)) return fail(path, `"${raw}" is not a decimal number (up to 12 digits, 6 after the point)`);
+  const whole = range?.whole ?? WHOLE_DIGITS;
+  const clean = plainDecimal(raw, whole);
+  if (clean === null) return fail(path, `"${raw}" is not a decimal number (up to ${whole} digits, 6 after the point; commas only between thousands)`);
   if (range !== undefined) {
-    const [whole = "0", fraction = ""] = clean.replace(/^-/, "").split(".");
-    const millionths = (BigInt(whole) * 1_000_000n + BigInt(fraction.padEnd(6, "0"))) * (clean.startsWith("-") ? -1n : 1n);
+    const [digits = "0", fraction = ""] = clean.replace(/^-/, "").split(".");
+    const millionths = (BigInt(digits) * 1_000_000n + BigInt(fraction.padEnd(6, "0"))) * (clean.startsWith("-") ? -1n : 1n);
     if (range.min !== undefined && millionths < range.min * 1_000_000n) fail(path, `must be at least ${range.min}`);
     if (range.max !== undefined && millionths > range.max * 1_000_000n) fail(path, `must be at most ${range.max}`);
   }
   return clean;
 }
-export const optionalDecimal = (value: unknown, path: string, range?: { min?: bigint; max?: bigint }): string | undefined =>
+export const optionalDecimal = (value: unknown, path: string, range?: { min?: bigint; max?: bigint; whole?: number }): string | undefined =>
   value === undefined || value === null || value === "" ? undefined : decimal(value, path, range);
 
 export function integer(value: unknown, path: string, min: number, max: number): number {

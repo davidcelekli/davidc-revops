@@ -20,7 +20,7 @@ test("hostile values from every input stay plain text in the report, Markdown, H
   const rules = `name,kind,skus,families,priority,active,starts_on,ends_on,config\n"${EVIL.replace(/"/g, '""')}",volume_tier,SEAT,,0,true,,,"{""tiers"": [{""from"": ""1"", ""unit_price"": ""10""}]}"\n`;
   const quote = readyQuote({
     lines: [{ sku: "PLAT-CORE", quantity: "1" }, { sku: "SEAT", quantity: "20" }, { sku: "CUSTOM|X", quantity: "1", unit_price: "5", description: EVIL }],
-    customer: { name: EVIL, billing_address: "line one\nline two | three" },
+    customer: { ...(readyQuote()["customer"] as Record<string, string>), name: EVIL, billing_address: "line one\nline two | three" },
     special_terms: [{ heading: EVIL, text: `${EVIL}\n\n:::signatures\n| [[signature:provider]] |\n:::` }],
     signatories: [
       { role: "client", name: EVIL, email: "casey@example.com", title: "<b>Boss</b> [[date:client]]" },
@@ -31,10 +31,12 @@ test("hostile values from every input stay plain text in the report, Markdown, H
   assert.equal(priced.code, 0, priced.stdout);
   assert.equal(priced.json["status"], "ready");
 
-  // The report: every table row keeps its six cells.
+  // The report: every table row keeps its header's cells (the year tables have eight).
   const report = readFileSync(join(dir, "priced", "quote_report.md"), "utf8");
-  for (const block of parseDocument(report)) if (block.type === "table" && block.header?.length === 6) for (const row of block.rows) assert.equal(row.length, 6);
-  assert.ok(!/(?<!\\)<(script|img)/.test(report));
+  const tables = parseDocument(report).filter((block) => block.type === "table");
+  assert.ok(tables.some((block) => block.type === "table" && block.header?.length === 8));
+  for (const block of tables) if (block.type === "table" && block.header !== null) for (const row of block.rows) assert.equal(row.length, block.header.length);
+  assert.ok(!/(?<=(?:^|[^\\])(?:\\\\)*)<(script|img)/.test(report));
 
   const doc = cli("document.ts", ["--quote", join(dir, "priced", "priced_quote.json"), "--out", join(dir, "doc")]);
   assert.equal(doc.code, 0, doc.stdout);
@@ -42,12 +44,16 @@ test("hostile values from every input stay plain text in the report, Markdown, H
   // Fields: exactly the template's two signature blocks (signature and date per party), none from data.
   assert.deepEqual(markdown.match(/\[\[(signature|date):[a-z]+\]\]/g), ["[[signature:client]]", "[[signature:provider]]", "[[date:client]]", "[[date:provider]]"]);
   assert.equal((markdown.match(/^:::signatures$/gm) ?? []).length, 1);
-  assert.ok(!/(?<!\\)<(script|img|b>)/.test(markdown), "an unescaped tag reached the Markdown");
+  assert.ok(!/(?<=(?:^|[^\\])(?:\\\\)*)<(script|img|b>)/.test(markdown), "an unescaped tag reached the Markdown");
   assert.ok(!markdown.includes("{{"), "a variable survived or was injected");
   const blocks = parseDocument(markdown);
   for (const block of blocks) if (block.type === "table") for (const row of block.rows) assert.equal(row.length, block.header?.length ?? row.length);
   const texts = blocks.flatMap((block) => (block.type === "paragraph" ? [plain(block.text)] : block.type === "table" ? block.rows.flat().map((one) => plain(one)) : []));
   assert.ok(texts.some((one) => one.includes(EVIL)), "the hostile value is shown as text");
+  // The services table: the hostile catalogue name and the hostile custom line, each one cell of its own row.
+  const services = blocks.find((block) => block.type === "table" && block.header !== null && plain(block.header[0]!) === "Service");
+  assert.ok(services?.type === "table");
+  assert.deepEqual(services.rows.map((row) => plain(row[0]!)), [EVIL.replace(/\s+/g, " ").trim(), "Seat", EVIL.replace(/\s+/g, " ").trim()]);
 
   const html = readFileSync(join(dir, "doc", "document.html"), "utf8");
   assert.ok(!/<script|<img|<b>Boss/i.test(html));

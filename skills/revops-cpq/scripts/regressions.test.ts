@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cli, readyQuote, SAMPLES, scratch, writeJson, writeText } from "./test_helpers.ts";
 import { InputError } from "./lib/check.ts";
-import { makeDocument, price } from "./lib/pipeline.ts";
+import { loadTemplate, makeDocument, price } from "./lib/pipeline.ts";
 import { parseDocument } from "./lib/markdown.ts";
 import { parseDecimal } from "./lib/money.ts";
 
@@ -48,7 +48,7 @@ test("P0-3 end to end: discounts written as prices, a negative custom line and a
   // quote_over_limit's deal with each discount written as an agreed price.
   const evade = run(readyQuote({ lines: [{ sku: "PLAT-CORE", quantity: "1", unit_price: "16800" }, { sku: "SEAT", quantity: "60" }, { sku: "TRAIN", quantity: "2", unit_price: "2125" }] }));
   assert.deepEqual([evade.priced.json["status"], evade.doc?.code], ["needs_approval", 1]);
-  assert.deepEqual((evade.priced.json["approvals_pending"] as { sku: string; discount_percent: string }[]).map((one) => [one.sku, one.discount_percent]), [["PLAT-CORE", "30.00"], ["TRAIN", "15.00"]]);
+  assert.deepEqual((evade.priced.json["approvals_pending"] as { sku: string; discount_percent: string }[]).map((one) => [one.sku, one.discount_percent]), [["PLAT-CORE", "30"], ["TRAIN", "15"]]);
   const cut = run(readyQuote({ lines: [{ sku: "SEAT", quantity: "40", unit_price: "1" }] }));
   assert.deepEqual([cut.priced.json["status"], cut.doc?.code], ["needs_approval", 1]);
   const custom = run(readyQuote({ lines: [{ sku: "SEAT", quantity: "40" }, { sku: "GOODWILL", quantity: "1", unit_price: "-14000", description: "goodwill" }] }));
@@ -64,7 +64,7 @@ test("P0-4 end to end: a year label or period cannot make a field or expand a va
   const quote = readyQuote({ lines: undefined, years: [{ key: "year_1", label: "Year 1 [[date:provider]]", period: "Year 1 [[signature:client]] {{client.name}}", lines: [{ sku: "SEAT", quantity: "10" }] }] });
   const { priced, doc, markdown } = run(quote);
   assert.deepEqual([priced.json["status"], doc?.code], ["ready", 0]);
-  assert.deepEqual(markdown!.match(/(?<!\\)\[\[(signature|date):[a-z]+\]\]/g), ["[[signature:client]]", "[[signature:provider]]", "[[date:client]]", "[[date:provider]]"]);
+  assert.deepEqual(markdown!.match(/(?<=(?:^|[^\\])(?:\\\\)*)\[\[(signature|date):[a-z]+\]\]/g), ["[[signature:client]]", "[[signature:provider]]", "[[date:client]]", "[[date:provider]]"]);
   assert.match(markdown!, /\*\*Year 1 \\\[\\\[signature:client\\\]\\\] \\\{\\\{client\.name\\\}\\\}\*\*/);
 });
 
@@ -89,7 +89,7 @@ test("P1-1/P1-2/P1-5/P2-4/P2-12 end to end: term mismatch, values that shadow bu
   assert.equal(viaChange.priced.code, 1);
   const unknown = run(readyQuote(), [{ action: "add_lines", lines: [{ sku: "NOPE", quantity: "1" }] }]);
   assert.deepEqual([unknown.priced.json["status"], unknown.doc?.code], ["problems", 1]);
-  const noSignatures = run(readyQuote(), [{ action: "remove_section", index: 8 }]);
+  const noSignatures = run(readyQuote(), [{ action: "remove_section", index: loadTemplate("order_form").sections.findIndex((section) => section.kind === "signatures") + 1 }]);
   assert.equal(noSignatures.doc?.code, 1);
   assert.match(String(noSignatures.doc?.json["problems"]), /no signature field for the signer role client/);
 });
@@ -143,7 +143,7 @@ function setAt(root: unknown, path: readonly (string | number)[], value: unknown
 
 /** What data must never change: the fields in order, the named blocks, page breaks, and each named table's shape. */
 function skeleton(markdown: string): string {
-  const fields = markdown.match(/(?<!\\)\[\[(signature|date):[a-z_]+\]\]/g) ?? [];
+  const fields = markdown.match(/(?<=(?:^|[^\\])(?:\\\\)*)\[\[(signature|date):[a-z_]+\]\]/g) ?? [];
   const blocks = markdown.match(/^:::[a-z]*$/gm) ?? [];
   const named = parseDocument(markdown).filter((block) => block.type === "table" && block.block !== null).map((block) => (block.type === "table" ? `${block.block}:${block.header?.length}x${block.rows.length}:${block.rows.map((row) => row.length).join(",")}` : ""));
   return JSON.stringify({ fields, blocks, breaks: (markdown.match(/^--- page ---$/gm) ?? []).length, named });

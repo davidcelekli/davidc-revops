@@ -80,7 +80,7 @@ test("an upgrade credits what is left, and a discount above the limit waits for 
   ] }]), CATALOGUE, RULES);
   const credit = priced.years[0]!.lines.find((one) => one.line.unit_price.startsWith("-"))!.line;
   assert.deepEqual(credit, { sku: "PLAT", description: "Credit for 6 unused months of Platform", quantity: "1", unit_price: "-6000", one_time: true });
-  assert.deepEqual(priced.approvals, [{ year: "Year 1", sku: "PLAT-PRO", discount_percent: "25", max_percent: "20", rule: "Rep limit", basis: "discount" }]);
+  assert.deepEqual(priced.approvals, [{ year: "Year 1", sku: "PLAT-PRO", discount_percent: "25", shown_percent: "25.00", max_percent: "20", rule: "Rep limit", basis: "discount" }]);
   assert.deepEqual(priced.blockers, ["Year 1: there is no product with the SKU NOPE, so the line is not priced; give a description and unit price to quote it as a custom line"]);
   // 18,000 - 6,000 + 500.
   assert.equal(priced.totals.net, "$12,500.00");
@@ -227,13 +227,13 @@ test("property: graduated bands always add up to the line's quantity, and each w
 test("P0-3: a discount written as an agreed price, a tier price or a stack is measured as net against catalogue list", () => {
   const limit = RULES.filter((one) => one.name === "Rep limit");
   const agreed = priceQuote(quote([{ key: "year_1", label: "Year 1", lines: [{ sku: "PLAT", quantity: "1", unit_price: "8400" }] }]), CATALOGUE, limit);
-  assert.deepEqual(agreed.approvals, [{ year: "Year 1", sku: "PLAT", discount_percent: "30.00", max_percent: "20", rule: "Rep limit", basis: "net_vs_list" }]);
+  assert.deepEqual(agreed.approvals, [{ year: "Year 1", sku: "PLAT", discount_percent: "30", shown_percent: "30.00", max_percent: "20", rule: "Rep limit", basis: "net_vs_list" }]);
   // A seat tier price of 100 against a 120 list, and 15% agreed on top: 85 against 120 is 29.17% off.
   const stacked = priceQuote(quote([{ key: "year_1", label: "Year 1", lines: [{ sku: "SEAT", quantity: "150", discount_percent: "15" }] }]), CATALOGUE, [...limit, ...RULES.filter((one) => one.name === "Seat volume")]);
-  assert.deepEqual(stacked.approvals.map((one) => [one.discount_percent, one.basis]), [["29.17", "net_vs_list"]]);
+  assert.deepEqual(stacked.approvals.map((one) => [one.discount_percent, one.shown_percent, one.basis]), [["29.166667", "29.17", "net_vs_list"]]);
   // A price of 1 against a list of 120.
   const cut = priceQuote(quote([{ key: "year_1", label: "Year 1", lines: [{ sku: "SEAT", quantity: "40", unit_price: "1" }] }]), CATALOGUE, limit);
-  assert.deepEqual(cut.approvals.map((one) => one.discount_percent), ["99.17"]);
+  assert.deepEqual(cut.approvals.map((one) => [one.discount_percent, one.shown_percent]), [["99.166667", "99.17"]]);
 });
 
 test("P0-3: a negative price is refused, a credit needs an upgrade rule and is capped at its line, and TCV cannot go below zero", () => {

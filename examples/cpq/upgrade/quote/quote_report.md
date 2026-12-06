@@ -19,11 +19,11 @@ TCV and ACV are the engine's sums of rounded lines. ACV is the recurring net per
 
 ## Rest of term (2027-05-01 to 2027-12-31)
 
-| SKU | Item | Quantity | Unit price | Discount | Total |
-| --- | --- | ---: | ---: | ---: | ---: |
-| PLAT-PRO | Pro platform, 8 months prorated | 1 | $32,000.00 | - | $32,000.00 |
-| PLAT-CORE | Credit for 8 unused months of Core platform (one-time) | 1 | -$16,000.00 | - | -$16,000.00 |
-| | **Net** | | | | **$16,000.00** |
+| SKU | Item | Quantity | Unit price | Gross | Discount | Discount amount | Total |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| PLAT-PRO | Pro platform, 8 months prorated | 1 | $32,000.00 | $32,000.00 | - | - | $32,000.00 |
+| PLAT-CORE | Credit for 8 unused months of Core platform (one-time) | 1 | -$16,000.00 | -$16,000.00 | - | - | -$16,000.00 |
+| | **Net** | | | | | | **$16,000.00** |
 
 Why each price is what it is:
 

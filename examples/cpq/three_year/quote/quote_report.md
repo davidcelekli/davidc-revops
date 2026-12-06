@@ -21,15 +21,15 @@ TCV and ACV are the engine's sums of rounded lines. ACV is the recurring net per
 
 ## Year 1
 
-| SKU | Item | Quantity | Unit price | Discount | Total |
-| --- | --- | ---: | ---: | ---: | ---: |
-| PLAT-CORE | Core platform | 1 | $24,000.00 | 15% | $20,400.00 |
-| SUP-PREM | Premium support | 1 | $9,000.00 | 15% | $7,650.00 |
-| SEAT | User seat | 120 | $315.00 | 5% | $35,910.00 |
-| API-CALLS | API calls (1-1,000,000) | 1,000,000 | $0.002 | - | $2,000.00 |
-| API-CALLS | API calls (1,000,001-5,000,000) | 1,500,000 | $0.0015 | - | $2,250.00 |
-| ONBOARD | Onboarding (included with Platform with premium support) (one-time) | 1 | $6,000.00 | 100% | $0.00 |
-| | **Net** | | | | **$68,210.00** |
+| SKU | Item | Quantity | Unit price | Gross | Discount | Discount amount | Total |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| PLAT-CORE | Core platform | 1 | $24,000.00 | $24,000.00 | 15% | $3,600.00 | $20,400.00 |
+| SUP-PREM | Premium support | 1 | $9,000.00 | $9,000.00 | 15% | $1,350.00 | $7,650.00 |
+| SEAT | User seat | 120 | $315.00 | $37,800.00 | 5% | $1,890.00 | $35,910.00 |
+| API-CALLS | API calls (1-1,000,000) | 1,000,000 | $0.002 | $2,000.00 | - | - | $2,000.00 |
+| API-CALLS | API calls (1,000,001-5,000,000) | 1,500,000 | $0.0015 | $2,250.00 | - | - | $2,250.00 |
+| ONBOARD | Onboarding (included with Platform with premium support) (one-time) | 1 | $6,000.00 | $6,000.00 | 100% | $6,000.00 | $0.00 |
+| | **Net** | | | | | | **$68,210.00** |
 
 Why each price is what it is:
 
@@ -41,14 +41,14 @@ Why each price is what it is:
 
 ## Year 2
 
-| SKU | Item | Quantity | Unit price | Discount | Total |
-| --- | --- | ---: | ---: | ---: | ---: |
-| PLAT-CORE | Core platform | 1 | $25,680.00 | 15% | $21,828.00 |
-| SUP-PREM | Premium support | 1 | $9,630.00 | 10% | $8,667.00 |
-| SEAT | User seat | 120 | $337.05 | 5% | $38,423.70 |
-| API-CALLS | API calls (1-1,000,000) | 1,000,000 | $0.00214 | - | $2,140.00 |
-| API-CALLS | API calls (1,000,001-5,000,000) | 1,500,000 | $0.001605 | - | $2,407.50 |
-| | **Net** | | | | **$73,466.20** |
+| SKU | Item | Quantity | Unit price | Gross | Discount | Discount amount | Total |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| PLAT-CORE | Core platform | 1 | $25,680.00 | $25,680.00 | 15% | $3,852.00 | $21,828.00 |
+| SUP-PREM | Premium support | 1 | $9,630.00 | $9,630.00 | 10% | $963.00 | $8,667.00 |
+| SEAT | User seat | 120 | $337.05 | $40,446.00 | 5% | $2,022.30 | $38,423.70 |
+| API-CALLS | API calls (1-1,000,000) | 1,000,000 | $0.00214 | $2,140.00 | - | - | $2,140.00 |
+| API-CALLS | API calls (1,000,001-5,000,000) | 1,500,000 | $0.001605 | $2,407.50 | - | - | $2,407.50 |
+| | **Net** | | | | | | **$73,466.20** |
 
 Why each price is what it is:
 
@@ -60,14 +60,14 @@ Why each price is what it is:
 
 ## Year 3
 
-| SKU | Item | Quantity | Unit price | Discount | Total |
-| --- | --- | ---: | ---: | ---: | ---: |
-| PLAT-CORE | Core platform | 1 | $27,477.60 | 15% | $23,355.96 |
-| SUP-PREM | Premium support | 1 | $10,304.10 | 10% | $9,273.69 |
-| SEAT | User seat | 120 | $360.6435 | 5% | $41,113.36 |
-| API-CALLS | API calls (1-1,000,000) | 1,000,000 | $0.00229 | - | $2,290.00 |
-| API-CALLS | API calls (1,000,001-5,000,000) | 1,500,000 | $0.001717 | - | $2,575.50 |
-| | **Net** | | | | **$78,608.51** |
+| SKU | Item | Quantity | Unit price | Gross | Discount | Discount amount | Total |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| PLAT-CORE | Core platform | 1 | $27,477.60 | $27,477.60 | 15% | $4,121.64 | $23,355.96 |
+| SUP-PREM | Premium support | 1 | $10,304.10 | $10,304.10 | 10% | $1,030.41 | $9,273.69 |
+| SEAT | User seat | 120 | $360.6435 | $43,277.22 | 5% | $2,163.86 | $41,113.36 |
+| API-CALLS | API calls (1-1,000,000) | 1,000,000 | $0.00229 | $2,290.00 | - | - | $2,290.00 |
+| API-CALLS | API calls (1,000,001-5,000,000) | 1,500,000 | $0.001717 | $2,575.50 | - | - | $2,575.50 |
+| | **Net** | | | | | | **$78,608.51** |
 
 Why each price is what it is:
 

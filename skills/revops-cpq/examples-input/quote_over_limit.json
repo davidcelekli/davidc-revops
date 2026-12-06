@@ -9,11 +9,19 @@
     { "sku": "SEAT", "quantity": "60" },
     { "sku": "TRAIN", "quantity": "2", "discount_percent": "15" }
   ],
-  "customer": { "name": "Copperleaf Health", "billing_address": "8 Example Row, Sampleville" },
+  "customer": {
+    "name": "Copperleaf Health", "billing_address": "8 Example Row, Sampleville", "company_number": "CLH-20931",
+    "registered_address": "8 Example Row, Sampleville", "tax_id": "EX-TAX-220931", "phone": "555-0177",
+    "billing_contact": "Priya Natarajan", "billing_email": "ap.copperleaf@example.com", "po_number": "PO-CLH-5521"
+  },
   "values": {
     "seller_name": "Example Software Ltd", "seller_address": "1 Sample Street, Exampleton",
     "order_number": "Q-2027-0115", "offer_expires": "2027-01-10", "billing_frequency": "Annually in advance",
-    "payment_terms": "Net 30", "agreement_date": "2026-09-01"
+    "payment_terms": "Net 30", "agreement_date": "2026-09-01",
+    "use_case": "Clinic operations dashboards (no patient records)", "permitted_users": "Named staff users on the order form",
+    "entities_covered": "Copperleaf Health and its two sample clinics", "data_region": "United States",
+    "payment_method": "ACH transfer", "seller_legal_name": "Example Software Ltd",
+    "remittance_details": "Bank details are printed on each invoice"
   },
   "signatories": [
     { "role": "client", "name": "Lee Marsh", "email": "lee.marsh@example.com", "title": "COO" },

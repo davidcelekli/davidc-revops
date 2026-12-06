@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-2027-0102",
+      "quote_sha256": "dc704e395e762cb5988b9a34a75cf62bfdc3e77e5fa8f36444815d723c37a99a",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dana Rivers",
+          "email": "dana.rivers@example.com"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sam Okafor",
+          "email": "sam.okafor@example.org"
+        }
+      ],
+      "document_sha256": "c917a49f13be79b1fbea85d85592758b24decd7e9f57db73abaab5f1868cc53d",
+      "manifest_sha256": "44e774cab738fe758669325dea53f5433c98450cb6fb89e3ab2198cff2267149",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "4c4495c0ffb66bd607208df3001e3295c0790ea121580d124da564d716d31731"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dana Rivers",
+      "email": "dana.rivers@example.com",
+      "signature_text": "Dana Rivers",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-04T09:30:00Z",
+      "document_sha256": "c917a49f13be79b1fbea85d85592758b24decd7e9f57db73abaab5f1868cc53d",
+      "manifest_sha256": "44e774cab738fe758669325dea53f5433c98450cb6fb89e3ab2198cff2267149",
+      "prev_hash": "4c4495c0ffb66bd607208df3001e3295c0790ea121580d124da564d716d31731",
+      "hash": "f9b1654eebcddd87292a4bfbaa435fe12ca167fddfb9932ac171dba9c934c55e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sam Okafor",
+      "email": "sam.okafor@example.org",
+      "signature_text": "Sam Okafor",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-04T16:00:00Z",
+      "document_sha256": "c917a49f13be79b1fbea85d85592758b24decd7e9f57db73abaab5f1868cc53d",
+      "manifest_sha256": "44e774cab738fe758669325dea53f5433c98450cb6fb89e3ab2198cff2267149",
+      "prev_hash": "f9b1654eebcddd87292a4bfbaa435fe12ca167fddfb9932ac171dba9c934c55e",
+      "hash": "ab40f4ef52f64dab3fc5d486d8ec7d18b08a68b06204754b861b23ab1c3b8e72"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-04T16:00:00Z",
+      "document_sha256": "c917a49f13be79b1fbea85d85592758b24decd7e9f57db73abaab5f1868cc53d",
+      "manifest_sha256": "44e774cab738fe758669325dea53f5433c98450cb6fb89e3ab2198cff2267149",
+      "prev_hash": "ab40f4ef52f64dab3fc5d486d8ec7d18b08a68b06204754b861b23ab1c3b8e72",
+      "hash": "f32ab8ffe17ef3cfe3902bba47d83d0748796a81dd38a5ded728c4e4db2075c1"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "1975f73447a689128251ad6888cafc384e8a5d9c92a14de075457b626a5870ef",
+      "at": "2026-12-04T16:00:00Z",
+      "document_sha256": "c917a49f13be79b1fbea85d85592758b24decd7e9f57db73abaab5f1868cc53d",
+      "manifest_sha256": "44e774cab738fe758669325dea53f5433c98450cb6fb89e3ab2198cff2267149",
+      "prev_hash": "f32ab8ffe17ef3cfe3902bba47d83d0748796a81dd38a5ded728c4e4db2075c1",
+      "hash": "2c70ecb45c02dce4d55e5d268eb1afea46faf7e95d319a538aade6972164c0b0"
+    }
+  ]
+}

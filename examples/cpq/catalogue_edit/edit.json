@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "files": [
+    "products.csv",
+    "price_rules.csv",
+    "catalogue_report.md",
+    "catalogue_check.json"
+  ],
+  "applied": 4,
+  "products": 11,
+  "rules": 15,
+  "as_of": "2026-12-01",
+  "hygiene": {
+    "findings": 6,
+    "counts": {
+      "expired_rule": 1,
+      "rule_names_unknown_sku": 1,
+      "inactive_in_bundle": 1,
+      "tier_over_limit": 3
+    },
+    "recommendations": 4,
+    "new_findings": [
+      {
+        "check": "tier_over_limit",
+        "severity": "medium",
+        "subject": "SSO"
+      }
+    ],
+    "resolved": [
+      {
+        "check": "no_list_price",
+        "severity": "medium",
+        "subject": "DATA-EXPORT"
+      }
+    ]
+  }
+}

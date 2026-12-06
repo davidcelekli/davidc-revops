@@ -1,11 +1,12 @@
 ---
 name: revops-cpq
-description: "Prices quotes from a CSV catalogue and pricing rules with exact money, builds order forms and amendments as Markdown, HTML and PDF, and keeps a local hash-chained e-signature record. Use for CPQ, quotes, order forms or signing."
+description: "Prices quotes from a CSV catalogue and pricing rules with exact money, edits templates, catalogues and discounts, builds order forms as Markdown, HTML and PDF, and keeps a local e-signature record. Use for CPQ, quotes, templates or signing."
 ---
 
 # RevOps CPQ
 
-Turn a product catalogue, pricing rules and a quote request into three things:
+Turn a product catalogue, pricing rules and a quote request into three things, and keep the
+templates, the catalogue and the rules behind them in shape:
 
 1. **A priced quote.** Lines per year, why each price is what it is, warnings, problems that block the quote,
    discounts waiting for approval, totals, ACV, TCV and the effective discount against list.
@@ -14,6 +15,10 @@ Turn a product catalogue, pricing rules and a quote request into three things:
 3. **A local e-signature record.** Typed names, consent, UTC times, the SHA-256 of the exact
    unsigned PDF, a hash-chained audit that starts with the roster of who may sign, and a signed PDF
    with a certificate page.
+
+It also makes and edits your own templates (sections, clauses, the price table, signers), edits
+the catalogue and the pricing rules with checked changes, and works sums backwards: give the total
+you want and the engine finds the discount.
 
 The scripts never send anything, never call a network and never write to a CRM. Everything goes
 to `--out`. **They give no legal, tax or accounting advice.** The starter templates are example
@@ -30,6 +35,9 @@ run directly by Node's type stripping. No npm install is needed: they use Node b
 |---|---|
 | "Price this quote", "what does a 3-year deal with 150 seats come to?", "make the order form" | this skill |
 | "Is our price list and rule set sane?", "do our tier prices fight our discount limits?" | this skill (`catalogue_check.ts`) |
+| "Make our own order form", "add a clause", "change the signers", "change the price table" | this skill (`template.ts`) |
+| "Add a product", "change the tiers", "set a discount limit" | this skill (`catalogue_edit.ts`) |
+| "What discount gets us to 40,000?", "what's 150 seats at 12% off?" | this skill (`calc.ts`, or `total` on a quote line) |
 | "Have them sign it", "is this signed copy intact?" for drafts, internal approvals, demos | this skill |
 | Legally binding signatures with identity checks, delivery and a trusted timestamp | a signing service; this skill only drafts the document |
 | Auditing discounts on deals already closed, booked vs billed | `revops-deal-desk` |
@@ -41,8 +49,8 @@ run directly by Node's type stripping. No npm install is needed: they use Node b
 |---|---|---|
 | Catalogue (`--catalogue`, CSV or JSON) | Required | `sku, name, family, description, list_price, unit, billing (recurring, one_time, usage), active, currency`. One list price per product, zero or more; a different `currency` is warned about, never converted. |
 | Pricing rules (`--rules`, CSV or JSON) | Required (may be header only) | `name, kind, skus, families, priority, active, starts_on, ends_on, config` (config is JSON). Kinds and settings: `references/method.md`. |
-| Quote (`--quote`, JSON) | Required | Template, currency, term, start date, one year of lines per 12 months of the term (or `lines`, copied to each year), customer values, other values, special terms, `approved`, signatories. No negative quantity or price. |
-| Changes (`--changes`, JSON) | Optional | Typed changes applied in order, all or nothing. |
+| Quote (`--quote`, JSON) | Required | Template, currency, term, start date, one year of lines per 12 months of the term (or `lines`, copied to each year), customer values, other values, special terms, `approved`, signatories. No negative quantity or price. A line may give `total` (its agreed net) in place of a discount. |
+| Changes (`--changes`, JSON) | Optional | Typed changes applied in order, all or nothing: to a quote, a template or the catalogue (`references/method.md`). |
 | Who signs, their emails, the seller's name and address | For the document | Every signer role needs a signatory, and every template variable a value. |
 
 Header-only files to fill: `templates/products.csv` and `templates/price_rules.csv`. Starter
@@ -69,7 +77,8 @@ node scripts/catalogue_check.ts --catalogue examples-input/products.csv --rules 
   [--as-of YYYY-MM-DD] --out out/catalogue
 
 # 3. Document: document.md/.html/.pdf, document.json (manifest), document.sha256, audit.json (the created event).
-#    Refused (exit 1, listed) unless the quote's status is ready.
+#    Refused (exit 1, listed) unless the quote's status is ready. The quote's own sections (with its section
+#    changes) are used unless --template names a different template; sections_from says which.
 node scripts/document.ts --quote out/quote/priced_quote.json [--template order_form|path.json] --out out/doc
 
 # 4. Sign (one call per signer, in step order; --decline --reason "..." records a decline)
@@ -81,9 +90,29 @@ node scripts/sign.ts --document out/doc --role provider --name "Sam Okafor" \
 # 5. Verify: recomputes every hash, the chain and the signing order; exit 1 if anything was changed
 node scripts/verify.ts --signed out/signed [--expect-head <chain_head kept elsewhere>]
 
+# 6. Templates: copy a starter (or blank), see its outline, edit it, preview it with the example quote
+node scripts/template.ts new --from order_form --slug reseller_form --name "Reseller order form" --out my/reseller_form.json
+node scripts/template.ts show --template my/reseller_form.json
+node scripts/template.ts edit --template my/reseller_form.json --changes examples-input/template_changes.json \
+  --out my/reseller_form.json --force
+node scripts/template.ts preview --template my/reseller_form.json [--catalogue --rules --quote] --out out/preview
+
+# 7. Catalogue and rules: products, tiers, bundles, limits; writes products.csv, price_rules.csv and the hygiene report
+node scripts/catalogue_edit.ts --catalogue examples-input/products.csv --rules examples-input/price_rules.csv \
+  --changes examples-input/catalogue_changes.json [--as-of YYYY-MM-DD] --out out/catalogue_edit [--force]
+
+# 8. Calculator: one line through the engine; exactly one of --discount, --discount-amount, --total
+node scripts/calc.ts --unit-price 360 --quantity 150 --discount 12
+node scripts/calc.ts --sku SEAT --catalogue examples-input/products.csv --rules examples-input/price_rules.csv \
+  --quantity 150 [--year 2 --term-months 36 --start-on YYYY-MM-DD] --total 40000
+
 # Example outputs, deterministic
 node scripts/make_examples.ts --out examples/cpq
 ```
+
+`template.ts new` and `edit` refuse to overwrite a file without `--force`; they, `preview` and
+`catalogue_edit.ts` never write into the skill's own `templates/`, by any path or link; `show` exits 0 and lists problems. A preview folder holds only
+`preview.md`, `.html` and `.pdf`, so `sign.ts` refuses it.
 
 When the last signer signs, `sign.ts` writes `signed.pdf` with a certificate page, seals
 `audit.json` and prints `chain_head`. Email that hash to the parties (see Limits). Tests:
@@ -91,8 +120,9 @@ When the last signer signs, `sign.ts` writes `signed.pdf` with a certificate pag
 rather than skip.
 
 To change a quote in words ("make it three years, give them 15% on support, add a price hold"),
-write the typed changes (`references/method.md`, "Changes") and run `price.ts --changes`. Never
-compute a price yourself; every amount comes from the engine.
+write the typed changes (`references/method.md`, "Changes") and run `price.ts --changes`. For
+"get it to 40,000", put `total` on the line (or `set_line_total`) and let the engine derive the
+discount. Never compute a price or a discount yourself; every amount comes from the engine.
 
 ## What to check before trusting the output
 
@@ -114,6 +144,17 @@ compute a price yourself; every amount comes from the engine.
   list price. It is lower than the line discounts suggest when uplifts apply.
 - **Characters.** The PDF draws WinAnsi only (Latin-1 plus a few). `replaced_characters` in
   `document.json` lists anything drawn as `?`. Fix names in other scripts before sending.
+- **A template before you use it.** Run `template.ts show` and fix every problem it lists (a
+  signer with no signature block, a price table without its item or total column). Then run
+  `preview` and read the PDF: `unfilled` lists variables shown as `[name]`, which a quote must
+  fill. The preview prices the example quote by the engine; it is not for signature.
+- **After a catalogue edit.** Read `hygiene.new_findings` and `catalogue_report.md` before using
+  the new files. A tier price past a discount limit (`tier_over_limit`) sends every such quote
+  for approval.
+- **A derived discount.** A total gives the percentage with the fewest decimals (up to 6) that
+  lands on it to the cent: 47,250.00 to 40,000.00 is 15.34392%. When none does (graduated bands
+  each round to the cent), the closest is used and a warning gives the difference. The derived
+  percentage is checked against the discount limits like any discount.
 - **The signed folder.** Run `verify.ts`, with `--expect-head` when you have the emailed chain
   head. Its `events` and `declined` show what happened. "Intact" means unchanged since signing,
   not that the signer is who they typed.
@@ -157,6 +198,8 @@ threshold with its source (`references/sources.md`). For a single quote, say pla
   but re-run `price.ts` after any hand edit.
 - **Template text.** The starter templates are short example terms, not legal advice. Have your
   own lawyer write or review what you send.
+- **Catalogue edits.** `catalogue_edit.ts` refuses a catalogue with a SKU listed twice or a rules
+  file with a rule that does not read, rather than drop them; fix those rows by hand first.
 
 ## References
 

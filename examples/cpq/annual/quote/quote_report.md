@@ -19,12 +19,12 @@ TCV and ACV are the engine's sums of rounded lines. ACV is the recurring net per
 
 ## Year 1
 
-| SKU | Item | Quantity | Unit price | Discount | Total |
-| --- | --- | ---: | ---: | ---: | ---: |
-| PLAT-CORE | Core platform | 1 | $24,000.00 | - | $24,000.00 |
-| SEAT | User seat | 40 | $360.00 | - | $14,400.00 |
-| SSO | Single sign-on add-on | 1 | $4,800.00 | - | $4,800.00 |
-| | **Net** | | | | **$43,200.00** |
+| SKU | Item | Quantity | Unit price | Gross | Discount | Discount amount | Total |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| PLAT-CORE | Core platform | 1 | $24,000.00 | $24,000.00 | - | - | $24,000.00 |
+| SEAT | User seat | 40 | $360.00 | $14,400.00 | - | - | $14,400.00 |
+| SSO | Single sign-on add-on | 1 | $4,800.00 | $4,800.00 | - | - | $4,800.00 |
+| | **Net** | | | | | | **$43,200.00** |
 
 Why each price is what it is:
 

@@ -1,5 +1,5 @@
 import type { PriceLine, Product, Quote, QuoteLine, Rule, RuleKind } from "./types.ts";
-import { decimalText, divideRounded, formatMoney, formatQuantity, HUNDRED, lineAmount, minorDigits, ONE, parseDecimal, percentOf, priceLines, roundTo, times } from "./money.ts";
+import { decimalText, divideRounded, formatMoney, formatQuantity, HUNDRED, lineAmount, minorDigits, ONE, parseDecimal, percentOf, priceLines, roundTo, TOTAL_DIGITS, times, WHOLE_DIGITS } from "./money.ts";
 
 /**
  * The price engine: a quote's lines, the catalogue and the pricing rules in; each year's priced lines out, with why
@@ -16,10 +16,16 @@ const byPriority = (a: Rule, b: Rule) => b.priority - a.priority || (a.name < b.
 const min = (a: bigint, b: bigint) => (a < b ? a : b);
 const max = (a: bigint, b: bigint) => (a > b ? a : b);
 
-export interface LineOut { line: PriceLine; list_minor: string; discount_minor: string; total_minor: string; total: string }
+/** `list_minor`/`gross`: quantity × unit price; `discount_minor`/`discount`: what the discount takes off; `total`: the net. */
+export interface LineOut { line: PriceLine; list_minor: string; gross: string; discount_minor: string; discount: string; total_minor: string; total: string }
 export interface PricedYear { key: string; label: string; period: string | undefined; months: number; lines: LineOut[]; notes: string[]; net: string; net_minor: string }
-/** `basis`: "discount" when the percentage on the line is what is over the limit, "net_vs_list" when the line's net is measured against catalogue list. */
-export interface Approval { year: string; sku: string; discount_percent: string; max_percent: string; rule: string; basis: "discount" | "net_vs_list" }
+/**
+ * `basis`: "discount" when the percentage on the line is what is over the limit, "net_vs_list" when the line's net is
+ * measured against catalogue list. `discount_percent` is the key an approval must match: the line's own percentage, or
+ * the measured one to millionths of a percent, so an approval holds for exactly what it saw. `shown_percent` is the
+ * same to two decimals, for people to read.
+ */
+export interface Approval { year: string; sku: string; discount_percent: string; shown_percent: string; max_percent: string; rule: string; basis: "discount" | "net_vs_list" }
 export interface SkippedRule { name: string; kind: string; reason: string }
 export interface Totals {
   list: string; list_minor: string; discount: string; discount_minor: string; one_time: string; one_time_minor: string;
@@ -55,6 +61,59 @@ export function shapeBlockers(quote: Pick<Quote, "term_months" | "years">): stri
 
 interface Tier { from: string; unit_price?: string; discount_percent?: string; at: bigint }
 interface Band { quantity: bigint; price: bigint; label: string }
+
+/**
+ * The discount that takes a line's bands to an agreed total (`target`, millionths of the currency), each band rounded
+ * as the engine rounds it. It uses the fewest decimals that hit the total exactly (a whole percent, then one decimal,
+ * up to six: the engine's millionths), and of those the one nearest the exact ratio (gross - total) ÷ gross. When no
+ * millionth of a percent hits (bands each rounded to the cent can skip it), the closest, with `exact` false.
+ */
+export function discountForTotal(bands: readonly { quantity: bigint; price: bigint }[], target: bigint, targetText: string, currency: string):
+  { percent: bigint; net: bigint; target: bigint; exact: boolean } | { problem: string } {
+  const scale = 10n ** BigInt(6 - minorDigits(currency));
+  if (target % scale !== 0n) return { problem: `the total ${targetText} has more decimals than ${currency} allows` };
+  if (target < 0n) return { problem: `the total ${targetText} is below zero` };
+  const wanted = target / scale;
+  const netAt = (percent: bigint) => priceLines(bands.map((band) => ({ description: "", quantity: decimalText(band.quantity), unit_price: decimalText(band.price), discount_percent: decimalText(percent) })), currency).totals.net;
+  const gross = netAt(0n);
+  if (wanted > gross) return { problem: `the total ${targetText} is above the list total ${formatMoney(gross, currency)}; set unit_price instead` };
+  if (wanted === gross) return { percent: 0n, net: gross, target: wanted, exact: true };
+  let closest: { percent: bigint; net: bigint } | null = null;
+  for (let decimals = 0; decimals <= 6; decimals += 1) {
+    const step = 10n ** BigInt(6 - decimals);
+    const steps = HUNDRED / step;
+    const net = (k: bigint) => netAt(k * step);
+    // The net falls as the discount rises: the first step at or below the total, and the last step at or above it.
+    let lo = 0n;
+    let hi = steps;
+    while (lo < hi) {
+      const mid = (lo + hi) / 2n;
+      if (net(mid) <= wanted) hi = mid;
+      else lo = mid + 1n;
+    }
+    const first = lo;
+    if (net(first) === wanted) {
+      lo = first;
+      hi = steps;
+      while (lo < hi) {
+        const mid = (lo + hi + 1n) / 2n;
+        if (net(mid) >= wanted) lo = mid;
+        else hi = mid - 1n;
+      }
+      // The exact ratio, in steps, rounded half up, then kept inside the steps that hit.
+      const ratio = ((gross - wanted) * steps * 2n + gross) / (2n * gross);
+      const k = ratio < first ? first : ratio > lo ? lo : ratio;
+      return { percent: k * step, net: wanted, target: wanted, exact: true };
+    }
+    if (decimals === 6) {
+      const below = net(first);
+      const above = net(first - 1n);
+      // Closest; on a tie, the smaller discount.
+      closest = wanted - below < above - wanted ? { percent: first * step, net: below } : { percent: (first - 1n) * step, net: above };
+    }
+  }
+  return { ...closest!, target: wanted, exact: false };
+}
 
 /**
  * Graduated bands: each tier's `from` is the first unit of its band, so band i covers the units after (from_i - 1) up
@@ -104,6 +163,11 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
     const out: PriceLine[] = [];
     const reference: bigint[] = [];
     const push = (line: PriceLine, listReference: bigint) => {
+      // Every line the engine makes must read back as a price: one past the limit (a huge credit) is refused, never zero.
+      if (parseDecimal(line.unit_price) === null) {
+        blockers.push(`${year.label}: ${line.sku ?? line.description}: a unit price of ${line.unit_price} is past the ${WHOLE_DIGITS} digits a price may have; split the line or give it an agreed unit_price`);
+        return;
+      }
       out.push(line);
       reference.push(listReference);
     };
@@ -123,6 +187,10 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
       if (product?.currency != null && product.currency !== currency && !currencyWarned.has(line.sku)) {
         currencyWarned.add(line.sku);
         warnings.push(`${line.sku} has a ${product.currency} list price and the quote is in ${currency}; the number is used as is, not converted`);
+      }
+      if (line.total !== undefined && line.discount_percent !== undefined) {
+        blockers.push(`${year.label}: ${line.sku} has both total and discount_percent; give one`);
+        return;
       }
       const quantity = dec(line.quantity);
       if (quantity === null || quantity < 0n) {
@@ -182,6 +250,12 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
             return { ...band, price: roundTo(next, priceDigits(band.price)) };
           });
           reasons.push(`${decimalText(pct)}% a year uplift (${uplift.name})`);
+          // A price past the limit would not read back as a price (and would price at nothing): refused, never zero.
+          const past = bands.find((band) => band.price >= 10n ** BigInt(WHOLE_DIGITS) * ONE);
+          if (past !== undefined) {
+            blockers.push(`${year.label}: ${line.sku}: the uplift (${uplift.name}) takes its price to ${decimalText(past.price)}, past the ${WHOLE_DIGITS} digits a price may have; give the line an agreed unit_price`);
+            return;
+          }
         }
       }
       // The term discount for the longest term the quote reaches; priority, then name, breaks a tie.
@@ -207,6 +281,21 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
       let discount = manualDiscount ?? autoDiscount;
       if (discount > HUNDRED) discount = HUNDRED;
       if (manualDiscount !== null) reasons.push("discount agreed on the line");
+      // An agreed total: the discount that takes the line's gross (after tiers and uplift) to it, in place of the rules'.
+      if (line.total !== undefined) {
+        const target = line.total === undefined ? null : parseDecimal(line.total, TOTAL_DIGITS);
+        const derived = target === null ? { problem: `the total ${line.total} is not a number` } : discountForTotal(bands, target, line.total, currency);
+        if ("problem" in derived) {
+          blockers.push(`${year.label}: ${line.sku}: ${derived.problem}`);
+          return;
+        }
+        discount = derived.percent;
+        reasons.push(`discount derived from the agreed total ${formatMoney(derived.target, currency)}`);
+        if (!derived.exact) {
+          const gap = derived.net - derived.target;
+          warnings.push(`${year.label}: ${line.sku}: no discount with at most 6 decimals gives exactly ${formatMoney(derived.target, currency)}; ${decimalText(discount)}% gives ${formatMoney(derived.net, currency)}, ${formatMoney(gap < 0n ? -gap : gap, currency)} ${gap > 0n ? "above" : "below"}`);
+        }
+      }
       if (manualPrice !== null) reasons.push("price agreed on the line");
 
       // The strictest limit covering the line decides. What it measures is the line's net against its catalogue list
@@ -222,10 +311,11 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
           const off = listTotal - netTotal;
           if (off * HUNDRED > limit.max * listTotal) {
             const exact = off * HUNDRED === discount * listTotal;
-            approvals.push({ year: year.label, sku: line.sku, discount_percent: exact ? decimalText(discount) : percentOf(off, listTotal)!, max_percent: decimalText(limit.max), rule: limit.rule.name, basis: exact ? "discount" : "net_vs_list" });
+            const measured = exact ? discount : divideRounded(off * HUNDRED, listTotal);
+            approvals.push({ year: year.label, sku: line.sku, discount_percent: decimalText(measured), shown_percent: percentOf(measured, HUNDRED)!, max_percent: decimalText(limit.max), rule: limit.rule.name, basis: exact ? "discount" : "net_vs_list" });
           }
         } else if (discount > limit.max) {
-          approvals.push({ year: year.label, sku: line.sku, discount_percent: decimalText(discount), max_percent: decimalText(limit.max), rule: limit.rule.name, basis: "discount" });
+          approvals.push({ year: year.label, sku: line.sku, discount_percent: decimalText(discount), shown_percent: percentOf(discount, HUNDRED)!, max_percent: decimalText(limit.max), rule: limit.rule.name, basis: "discount" });
         }
       }
       let lineNet = 0n;
@@ -286,7 +376,7 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
     grand = { list: grand.list + totals.list, discount: grand.discount + totals.discount, one_time: grand.one_time + totals.one_time, net: grand.net + totals.net };
     return {
       key: year.key, label: year.label, period: year.period, months,
-      lines: priced.map((one) => ({ line: one.line, list_minor: one.list.toString(), discount_minor: one.discount.toString(), total_minor: one.total.toString(), total: formatMoney(one.total, currency) })),
+      lines: priced.map((one) => ({ line: one.line, list_minor: one.list.toString(), gross: formatMoney(one.list, currency), discount_minor: one.discount.toString(), discount: formatMoney(one.discount, currency), total_minor: one.total.toString(), total: formatMoney(one.total, currency) })),
       notes, net: formatMoney(totals.net, currency), net_minor: totals.net.toString(),
     };
   });

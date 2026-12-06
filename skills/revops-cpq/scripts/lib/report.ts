@@ -23,12 +23,12 @@ export function quoteReport(file: PricedFile): string {
   L.push(`| Recurring lines at catalogue list price, for the months each year covers | ${t.catalogue_list} |`, `| Effective discount vs catalogue list | ${t.effective_discount_percent === null ? "n/a" : `${t.effective_discount_percent}%`} |`, "");
   L.push("TCV and ACV are the engine's sums of rounded lines. ACV is the recurring net per year of the term. The effective discount is the recurring lines' net against the same lines at catalogue list price for the months each year covers, so volume-tier prices, agreed prices and percentage discounts count and an uplift lowers it.", "");
   for (const year of priced.years) {
-    L.push(`## ${say(year.label)}${year.period === undefined ? "" : ` (${say(year.period)})`}`, "", "| SKU | Item | Quantity | Unit price | Discount | Total |", "| --- | --- | ---: | ---: | ---: | ---: |");
-    if (year.lines.length === 0) L.push("| | No items | | | | |");
+    L.push(`## ${say(year.label)}${year.period === undefined ? "" : ` (${say(year.period)})`}`, "", "| SKU | Item | Quantity | Unit price | Gross | Discount | Discount amount | Total |", "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |");
+    if (year.lines.length === 0) L.push("| | No items | | | | | | |");
     for (const one of year.lines) {
-      L.push(`| ${say(one.line.sku ?? "")} | ${say(one.line.description)}${one.line.one_time === true ? " (one-time)" : ""} | ${formatQuantity(one.line.quantity)} | ${formatUnitPrice(one.line.unit_price, quote.currency)} | ${one.line.discount_percent === undefined ? "-" : formatPercent(one.line.discount_percent)} | ${one.total} |`);
+      L.push(`| ${say(one.line.sku ?? "")} | ${say(one.line.description)}${one.line.one_time === true ? " (one-time)" : ""} | ${formatQuantity(one.line.quantity)} | ${formatUnitPrice(one.line.unit_price, quote.currency)} | ${one.gross} | ${one.line.discount_percent === undefined ? "-" : formatPercent(one.line.discount_percent)} | ${one.line.discount_percent === undefined ? "-" : one.discount} | ${one.total} |`);
     }
-    L.push(`| | **Net** | | | | **${year.net}** |`, "");
+    L.push(`| | **Net** | | | | | | **${year.net}** |`, "");
     if (year.notes.length > 0) {
       L.push("Why each price is what it is:", "");
       for (const note of year.notes) L.push(`- ${say(note)}`);
@@ -39,10 +39,10 @@ export function quoteReport(file: PricedFile): string {
   if (priced.approvals.length === 0) L.push("No discount is above a discount limit.");
   for (const need of priced.approvals) {
     const given = quote.approved.find((one) => approvalCovers(one, need));
-    const what = need.basis === "net_vs_list" ? `the net is ${need.discount_percent}% below catalogue list` : `${need.discount_percent}% off`;
+    const what = need.basis === "net_vs_list" ? `the net is ${need.shown_percent}% below catalogue list (approve as ${need.discount_percent})` : `${need.discount_percent}% off`;
     L.push(`- ${say(need.year)}, ${say(need.sku)}: ${what}, above the ${need.max_percent}% limit (${say(need.rule)}): ${given === undefined ? "**waiting for approval**" : `approved by ${say(given.by)}`}.`);
   }
-  if (priced.approvals.some((need) => need.basis === "net_vs_list")) L.push("", "A limit measures each line's net against its catalogue list price, so a discount written as an agreed price or reached through tier prices needs the same approval as a percentage. Approve it with the percentage shown.");
+  if (priced.approvals.some((need) => need.basis === "net_vs_list")) L.push("", "A limit measures each line's net against its catalogue list price, so a discount written as an agreed price or reached through tier prices needs the same approval as a percentage. Approve it with the exact percentage in brackets: an approval holds for exactly the discount it saw.");
   L.push("");
   L.push("## Warnings", "");
   if (priced.warnings.length === 0) L.push("None.");

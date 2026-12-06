@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Harbor Lane Analytics (agreed total)",
+  "template": "order_form",
+  "date": "2027-01-01",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dana Rivers",
+      "email": "dana.rivers@example.com",
+      "title": "Head of Operations"
+    },
+    {
+      "role": "provider",
+      "name": "Sam Okafor",
+      "email": "sam.okafor@example.org",
+      "title": "VP Sales"
+    }
+  ],
+  "files": {
+    "document.md": "e41767542179786e71a78272e82086d2b7c8ff8f3cc2ac969ce85c904c0d36d1",
+    "document.html": "6fbc00265bbc4ebab85121bf6abe026828a47726a8d749a079c9678ed5d395cf",
+    "document.pdf": "c917a49f13be79b1fbea85d85592758b24decd7e9f57db73abaab5f1868cc53d"
+  },
+  "replaced_characters": []
+}

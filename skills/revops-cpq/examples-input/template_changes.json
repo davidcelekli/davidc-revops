@@ -1,0 +1,11 @@
+{
+  "changes": [
+    { "action": "set_template", "name": "Reseller order form", "note": "Our reseller order form, built from the order_form starter. Example terms, not legal advice." },
+    { "action": "update_section", "index": 2, "set": { "text": "Reseller Order Form" } },
+    { "action": "add_clause", "heading": "Data protection", "text": "Each party follows the data protection law that applies to it. Personal data is processed under the data processing agreement between the parties." },
+    { "action": "update_clause", "clause": 5, "set": { "text": "The subscription runs from the start date to the end date shown under Order. Any renewal is agreed in a new order form signed by {{customer.name}}." } },
+    { "action": "set_pricing", "columns": ["description", "quantity", "unit_price", "discount", "total"], "show_discount_total": true, "note": "Prices exclude taxes." },
+    { "action": "add_signer", "slug": "finance", "name": "Finance", "kind": "cc", "step": 3 },
+    { "action": "add_signer", "slug": "reseller", "name": "Reseller", "kind": "signer", "step": 2, "label": "Reseller", "lines": ["name", "signature", "date"] }
+  ]
+}

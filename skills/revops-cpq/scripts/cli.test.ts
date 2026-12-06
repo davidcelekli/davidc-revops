@@ -52,7 +52,7 @@ test("bad input exits 1 with a JSON error that says where", () => {
   const quote = join(dir, "q.json");
   writeFileSync(quote, JSON.stringify({ template: "order_form", lines: [{ sku: "SEAT", quantity: "ten" }] }));
   const bad = cli("price.ts", ["--catalogue", sample("products.csv"), "--rules", sample("price_rules.csv"), "--quote", quote, "--out", dir]);
-  assert.deepEqual([bad.code, bad.json["error"]], [1, 'quote.lines[1].quantity: "ten" is not a decimal number (up to 12 digits, 6 after the point)']);
+  assert.deepEqual([bad.code, bad.json["error"]], [1, 'quote.lines[1].quantity: "ten" is not a decimal number (up to 12 digits, 6 after the point; commas only between thousands)']);
   const time = cli("sign.ts", ["--document", dir, "--role", "client", "--name", "A", "--email", "a@example.com", "--out", dir]);
   assert.equal(time.code, 1);
 });
@@ -84,7 +84,8 @@ test("make_examples.ts writes the same bytes twice, with no absolute path in any
     assert.ok(!/\/(Users|home|private|tmp)\//.test(bytes.toString("latin1")), `${name} holds an absolute path`);
   }
   const index = JSON.parse(first.get("index.json")!.toString("utf8"));
-  assert.deepEqual(Object.keys(index), ["catalogue", "annual", "three_year", "over_limit", "upgrade"]);
+  assert.deepEqual(Object.keys(index), ["catalogue", "annual", "three_year", "over_limit", "upgrade", "target_total", "template_edit", "catalogue_edit"]);
   assert.equal(index.over_limit.document.refused, true);
-  for (const name of ["annual", "three_year", "upgrade"]) assert.equal(index[name].signed.verified, true);
+  for (const name of ["annual", "three_year", "upgrade", "target_total"]) assert.equal(index[name].signed.verified, true);
+  assert.deepEqual([index.template_edit.applied, index.template_edit.problems, index.catalogue_edit.applied], [7, [], 4]);
 });

@@ -37,8 +37,15 @@ export function readyQuote(overrides: Record<string, unknown> = {}): Record<stri
   return {
     name: "Test order form", template: "order_form", currency: "USD", term_months: 12, start_on: "2027-01-01",
     lines: [{ sku: "PLAT-CORE", quantity: "1" }, { sku: "SEAT", quantity: "20" }],
-    customer: { name: "Test Customer", billing_address: "1 Test Road" },
-    values: { seller_name: "Seller Ltd", seller_address: "2 Seller Road", order_number: "T-1", offer_expires: "2026-12-31", billing_frequency: "Annually", payment_terms: "Net 30", agreement_date: "2026-01-01" },
+    customer: {
+      name: "Test Customer", billing_address: "1 Test Road", company_number: "TC-000001", registered_address: "1 Test Road", tax_id: "TX-000001",
+      phone: "555-0100", billing_contact: "Bill Payer", billing_email: "billing@example.com", po_number: "PO-1",
+    },
+    values: {
+      seller_name: "Seller Ltd", seller_address: "2 Seller Road", order_number: "T-1", offer_expires: "2026-12-31", billing_frequency: "Annually", payment_terms: "Net 30", agreement_date: "2026-01-01",
+      use_case: "Test reporting", permitted_users: "Named users only", entities_covered: "Test Customer only", data_region: "United States",
+      payment_method: "Bank transfer", seller_legal_name: "Seller Ltd", remittance_details: "Bank details are printed on each invoice",
+    },
     signatories: [
       { role: "client", name: "Casey Client", email: "casey@example.com", title: "CEO" },
       { role: "provider", name: "Pat Provider", email: "pat@example.org", title: "CRO" },
@@ -80,3 +87,175 @@ export function checkStructure(pdf: Buffer): number {
   return Number(count) - 1;
 }
 
+
+/**
+ * A fixed order form (the starter as it was before it grew billing, use-case and services sections), for tests that
+ * edit sections by number: they keep their numbers when the starter in templates/ changes.
+ */
+export const ORDER_FORM_FIXTURE: Record<string, unknown> = {
+  "slug": "order_form",
+  "name": "Order form",
+  "note": "Example terms, not legal advice. Have your own lawyer review any template before you send it.",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "sections": [
+    {
+      "kind": "header",
+      "name": "{{seller_name}}",
+      "lines": [
+        "{{seller_address}}"
+      ],
+      "reference": "Order {{order_number}}"
+    },
+    {
+      "kind": "title",
+      "text": "Order Form"
+    },
+    {
+      "kind": "text",
+      "body": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
+    },
+    {
+      "kind": "details",
+      "title": "Customer",
+      "columns": 2,
+      "rows": [
+        {
+          "label": "Customer",
+          "value": "{{customer.name}}"
+        },
+        {
+          "label": "Billing address",
+          "value": "{{customer.billing_address}}"
+        },
+        {
+          "label": "Contact",
+          "value": "{{client.name}}"
+        },
+        {
+          "label": "Contact email",
+          "value": "{{client.email}}"
+        },
+        {
+          "label": "Order number",
+          "value": "{{order_number}}"
+        },
+        {
+          "label": "Offer valid until",
+          "value": "{{offer_expires}}"
+        }
+      ]
+    },
+    {
+      "kind": "details",
+      "title": "Subscription",
+      "columns": 2,
+      "rows": [
+        {
+          "label": "Start date",
+          "value": "{{start_on}}"
+        },
+        {
+          "label": "End date",
+          "value": "{{end_on}}"
+        },
+        {
+          "label": "Term",
+          "value": "{{term}}"
+        },
+        {
+          "label": "Currency",
+          "value": "{{currency}}"
+        },
+        {
+          "label": "Billing",
+          "value": "{{billing_frequency}}"
+        },
+        {
+          "label": "Payment terms",
+          "value": "{{payment_terms}}"
+        }
+      ]
+    },
+    {
+      "kind": "pricing",
+      "key": "year_1",
+      "title": "Pricing",
+      "period": "Year 1",
+      "currency": "USD",
+      "columns": [
+        "sku",
+        "description",
+        "quantity",
+        "unit_price",
+        "discount",
+        "total"
+      ],
+      "items": [],
+      "show_list_total": true,
+      "show_discount_total": true
+    },
+    {
+      "kind": "terms",
+      "title": "Commercial terms",
+      "numbered": true,
+      "clauses": [
+        {
+          "heading": "Fees",
+          "text": "The customer pays the net total of each year shown above, invoiced as set out under Billing and due within the payment terms. Taxes are added where they apply."
+        },
+        {
+          "heading": "Term and renewal",
+          "text": "The subscription runs from the start date to the end date. Any renewal is agreed in a new order form."
+        },
+        {
+          "heading": "More units",
+          "text": "Units added during the term are priced at the unit prices above, for the rest of the term, on a further order form."
+        },
+        {
+          "heading": "Governing agreement",
+          "text": "This order form is made under the agreement between the parties dated {{agreement_date}}. Where the two differ, this order form decides for the items listed above."
+        }
+      ]
+    },
+    {
+      "kind": "signatures",
+      "title": "Signatures",
+      "intro": "Each party signs to accept this order form.",
+      "parties": [
+        {
+          "role": "client",
+          "label": "{{customer.name}}",
+          "lines": [
+            "name",
+            "title",
+            "signature",
+            "date"
+          ]
+        },
+        {
+          "role": "provider",
+          "label": "{{seller_name}}",
+          "lines": [
+            "name",
+            "title",
+            "signature",
+            "date"
+          ]
+        }
+      ]
+    }
+  ]
+};

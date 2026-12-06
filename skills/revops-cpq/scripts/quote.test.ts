@@ -49,7 +49,7 @@ test("term, years, values, special terms and signatories", () => {
   assert.equal(changed.customer["name"], "Renamed Co");
   assert.deepEqual(changed.special_terms, [{ text: "Second." }]);
   const block = changed.sections!.find((section) => section.kind === "signatures");
-  assert.deepEqual(block?.kind === "signatures" ? block.parties : null, [{ role: "client", label: "Renamed Co", lines: ["name", "title", "signature", "date"] }]);
+  assert.deepEqual(block?.kind === "signatures" ? block.parties : null, [{ role: "client", label: "Renamed Co", lines: ["name", "title", "email", "signature", "date"] }]);
   assert.equal(quoteValues(changed)["client.name"], "New Person");
   assert.equal(quoteValues(changed)["end_on"], "2030-02-28");
 });

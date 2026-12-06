@@ -1,0 +1,12 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+API-CALLS,API calls,usage,"Calls to the public API, committed volume",0.002,call,usage,true,USD
+AUDIT-LOG,Audit log add-on,addons,"Exportable audit log, kept for a year",2400,year,recurring,true,USD
+DATA-EXPORT,Data export add-on,addons,Scheduled exports to a warehouse,,year,recurring,false,USD
+LEGACY-RPT,Legacy reporting add-on,addons,Retired in favour of Pro platform,3000,year,recurring,false,USD
+ONBOARD,Onboarding,services,Guided setup over six weeks,6000,project,one_time,true,USD
+PLAT-CORE,Core platform,platform,Workspace with standard reporting,24000,year,recurring,true,USD
+PLAT-PRO,Pro platform,platform,Workspace with advanced reporting and sandboxes,48000,year,recurring,true,USD
+SEAT,User seat,seats,One named user for a year,360,user,recurring,true,USD
+SSO,Single sign-on add-on,addons,SAML single sign-on and SCIM,4800,year,recurring,true,USD
+SUP-PREM,Premium support,support,"24x7 support, named engineer",9000,year,recurring,true,USD
+TRAIN,Training day,services,One remote training day,2500,project,one_time,true,USD

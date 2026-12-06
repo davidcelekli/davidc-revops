@@ -47,3 +47,11 @@ export function csvObjects(input: string): { header: string[]; rows: Record<stri
   const header = (head ?? []).map((name) => name.trim().toLowerCase());
   return { header, rows: body.map((cells) => Object.fromEntries(header.map((name, index) => [name, (cells[index] ?? "").trim()]))) };
 }
+
+/** One CSV cell: quoted when it holds a comma, a quote, a line break or edge spaces; quotes doubled. */
+export function csvCell(value: string): string {
+  return /[",\r\n]|^\s|\s$/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
+}
+
+/** Rows as CSV text, LF line ends, ending with a line break (what parseCsv reads back to the same cells). */
+export const toCsv = (rows: readonly (readonly string[])[]): string => rows.map((row) => row.map(csvCell).join(",")).join("\n") + "\n";

@@ -9,11 +9,19 @@
     { "sku": "SEAT", "quantity": "40" },
     { "sku": "SSO", "quantity": "1" }
   ],
-  "customer": { "name": "Harbor Lane Analytics", "billing_address": "12 Example Quay, Springfield" },
+  "customer": {
+    "name": "Harbor Lane Analytics", "billing_address": "12 Example Quay, Springfield", "company_number": "HLA-00412",
+    "registered_address": "12 Example Quay, Springfield", "tax_id": "EX-TAX-104412", "phone": "555-0142",
+    "billing_contact": "Morgan Lee", "billing_email": "accounts.harborlane@example.com", "po_number": "PO-HLA-2027-07"
+  },
   "values": {
     "seller_name": "Example Software Ltd", "seller_address": "1 Sample Street, Exampleton",
     "order_number": "Q-2027-0101", "offer_expires": "2026-12-31", "billing_frequency": "Annually in advance",
-    "payment_terms": "Net 30", "agreement_date": "2026-11-02"
+    "payment_terms": "Net 30", "agreement_date": "2026-11-02",
+    "use_case": "Operational reporting for the analytics team", "permitted_users": "Up to 40 named users",
+    "entities_covered": "Harbor Lane Analytics only", "data_region": "United States",
+    "payment_method": "Bank transfer", "seller_legal_name": "Example Software Ltd",
+    "remittance_details": "Bank details are printed on each invoice"
   },
   "signatories": [
     { "role": "client", "name": "Dana Rivers", "email": "dana.rivers@example.com", "title": "Head of Operations" },

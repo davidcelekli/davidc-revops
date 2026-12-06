@@ -172,7 +172,10 @@
         "kind": "signer",
         "step": 2
       }
-    ]
+    ],
+    "starter": "amendment",
+    "file": null,
+    "sha256": "0b84e04a3e22d4e1d25fc410d13979b75c21e3fe94470dfa9852a29a75190a4e"
   },
   "priced": {
     "years": [
@@ -190,7 +193,9 @@
               "unit_price": "32000"
             },
             "list_minor": "3200000",
+            "gross": "$32,000.00",
             "discount_minor": "0",
+            "discount": "$0.00",
             "total_minor": "3200000",
             "total": "$32,000.00"
           },
@@ -203,7 +208,9 @@
               "one_time": true
             },
             "list_minor": "-1600000",
+            "gross": "-$16,000.00",
             "discount_minor": "0",
+            "discount": "$0.00",
             "total_minor": "-1600000",
             "total": "-$16,000.00"
           }
@@ -244,6 +251,15 @@
       "effective_discount_percent": "0.00"
     }
   },
+  "services": [
+    {
+      "sku": "PLAT-PRO",
+      "name": "Pro platform",
+      "description": "Workspace with advanced reporting and sandboxes",
+      "unit": "year",
+      "billing": "recurring"
+    }
+  ],
   "approvals_pending": [],
   "missing_values": [],
   "problems": [],

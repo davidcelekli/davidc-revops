@@ -1,0 +1,8 @@
+{
+  "changes": [
+    { "action": "add_product", "product": { "sku": "AUDIT-LOG", "name": "Audit log add-on", "family": "addons", "description": "Exportable audit log, kept for a year", "list_price": "2400", "unit": "year", "billing": "recurring", "active": true, "currency": "USD" } },
+    { "action": "add_rule", "rule": { "name": "SSO volume", "kind": "volume_tier", "skus": ["SSO"], "priority": 10, "config": { "mode": "volume", "tiers": [{ "from": "1", "unit_price": "4800" }, { "from": "5", "unit_price": "4320" }] } } },
+    { "action": "set_discount_limit", "name": "Add-on discount limit", "max_percent": "15", "families": ["addons"] },
+    { "action": "update_product", "sku": "DATA-EXPORT", "set": { "active": false } }
+  ]
+}

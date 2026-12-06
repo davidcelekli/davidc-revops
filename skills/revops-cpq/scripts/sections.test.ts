@@ -13,7 +13,7 @@ test("a neutralised value is one line and opens no variable, field, cell, block,
   const safe = neutralise(HOSTILE);
   assert.ok(!safe.includes("\n"));
   // Every opener left in the text is escaped by a backslash (CommonMark reads `\<` as a plain "<").
-  for (const opener of [/\{\{/, /\}\}/, /\[\[/, /\]\]/, /:::/, /(?<!\\)</, /(?<!\\)\*\*/, /(?<!\\)\]\(/, /(?<!\\)\|/, /(?<!\\)`/]) assert.ok(!opener.test(safe), `${opener} survived: ${safe}`);
+  for (const opener of [/\{\{/, /\}\}/, /\[\[/, /\]\]/, /:::/, /(?<=(?:^|[^\\])(?:\\\\)*)</, /(?<=(?:^|[^\\])(?:\\\\)*)\*\*/, /(?<=(?:^|[^\\])(?:\\\\)*)\]\(/, /(?<=(?:^|[^\\])(?:\\\\)*)\|/, /(?<=(?:^|[^\\])(?:\\\\)*)`/]) assert.ok(!opener.test(safe), `${opener} survived: ${safe}`);
   assert.deepEqual(variablesIn(safe), []);
   // Read back, it is exactly the original text on one line.
   const [block] = parseDocument(`Value: ${safe}`);
@@ -67,4 +67,48 @@ test("templates: every starter reads, names only declared signer roles, and says
   assert.throws(() => readTemplate({ slug: "x", name: "X", roles: [{ slug: "a", name: "A" }], sections: [{ kind: "signatures", parties: [{ role: "b", label: "B" }] }] }, "t"), /does not declare/);
   assert.throws(() => readTemplate({ slug: "x", name: "X", roles: [{ slug: "a", name: "A", kind: "cc" }], sections: [{ kind: "signatures", parties: [{ role: "a", label: "A" }] }] }, "t"), /cc roles never sign/);
   assert.throws(() => readSections([{ kind: "title", text: "x", colour: "red" }], "s"), /unknown key "colour"/);
+});
+
+// ------------------------------------------------------------------- backslash runs (review P0)
+
+/** A `<`, `>`, `[` or `]` after an even run of backslashes (none included) is live in any CommonMark viewer. */
+const LIVE = /(?:^|[^\\])(?:\\\\)*[<>[\]]/m;
+const withoutFields = (markdown: string) => markdown.replace(/\[\[(signature|date):[a-z_]+\]\]/g, "");
+
+test("no run of backslashes in author text can un-escape a tag, a link, a field, a block or a table", () => {
+  for (let run = 1; run <= 4; run += 1) {
+    const b = "\\".repeat(run);
+    const hostile = `A ${b}<img src=x onerror=alert(1)${b}> B ${b}[here${b}](https://evil.example) C ${b}[[signature:client${b}]] D ${b}<${b}/b>`;
+    const lines = `${b}:::signatures\n${b}| x | y |\n${b}| --- | --- |\n:::details\n| a | b |`;
+    const body = compileSections(readSections([
+      { kind: "header", name: hostile, lines: [hostile], reference: hostile },
+      { kind: "title", text: hostile },
+      { kind: "pricing", key: "year_1", title: hostile, period: hostile, note: `${hostile}\n\n${lines}` },
+      { kind: "services", title: hostile, intro: `${hostile}\n\n${lines}` },
+      { kind: "text", title: hostile, body: `${hostile}\n\n${lines}` },
+      { kind: "terms", clauses: [{ heading: hostile, text: `${hostile}\n\n${lines}` }] },
+      { kind: "details", rows: [{ label: hostile, value: hostile }] },
+      { kind: "table", columns: [hostile], rows: [[hostile]] },
+      { kind: "signatures", intro: hostile, parties: [{ role: "client", label: hostile }] },
+    ], "s"), {}, [{ sku: "S", name: hostile, description: lines, unit: "-", billing: "-" }]);
+    const live = LIVE.exec(withoutFields(body));
+    assert.equal(live, null, `${run} backslash(es): live "${live?.[0]}" in\n${body}`);
+    // Read back: the only named block is the template's own signatures, and the only plain table is the table section.
+    const blocks = parseDocument(body);
+    assert.deepEqual(blocks.filter((one) => one.type === "table").map((one) => (one.type === "table" ? one.block : "")), ["pricing", null, "details", null, "signatures"], `${run}`);
+    assert.equal((body.match(/^:::signatures$/gm) ?? []).length, 1);
+    assert.deepEqual(body.match(/\[\[(signature|date):[a-z]+\]\]/g), ["[[signature:client]]", "[[date:client]]"]);
+    const html = renderHtml(body, "t");
+    assert.ok(!/<img|<a |<\/b>/i.test(html), `${run}: a tag or link in the HTML`);
+  }
+});
+
+test("a backslash before a variable cannot turn the filled value's escape into a literal backslash", () => {
+  for (let run = 1; run <= 4; run += 1) {
+    const b = "\\".repeat(run);
+    const body = compileSections(readSections([{ kind: "text", body: `Hello ${b}{{customer.name}} and ${b}{{customer.name}}` }], "s"));
+    const filled = fillVariables(body, { "customer.name": "<img src=x onerror=alert(1)> [x](https://evil.example)" }).body;
+    assert.equal(LIVE.exec(filled), null, `${run}: ${filled}`);
+    assert.ok(!/<img|<a /.test(renderHtml(filled, "t")));
+  }
 });

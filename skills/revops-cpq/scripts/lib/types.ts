@@ -36,6 +36,8 @@ export interface QuoteLine {
   unit_price?: string;
   /** A discount agreed for this line, instead of the rules' discounts. */
   discount_percent?: string;
+  /** The line's agreed net for the year; the engine derives the discount from it (never with discount_percent). */
+  total?: string;
   description?: string;
   one_time?: boolean;
   /** The package this line came in with (a package rule's name). */
@@ -84,7 +86,11 @@ export const PRICING_COLUMNS = ["sku", "description", "quantity", "unit_price", 
 export type PricingColumn = (typeof PRICING_COLUMNS)[number];
 export const SIGNATURE_LINES = ["name", "title", "email", "signature", "date"] as const;
 export type SignatureLine = (typeof SIGNATURE_LINES)[number];
-export const SECTION_KINDS = ["header", "title", "details", "pricing", "table", "text", "terms", "signatures", "page_break"] as const;
+export const SECTION_KINDS = ["header", "title", "details", "pricing", "table", "text", "terms", "signatures", "page_break", "services"] as const;
+export const SERVICE_COLUMNS = ["sku", "name", "description", "unit", "billing"] as const;
+export type ServiceColumn = (typeof SERVICE_COLUMNS)[number];
+/** One product on a quote, as the catalogue describes it ("-" where it says nothing); written by price.ts into priced_quote.json. */
+export interface ServiceRow { sku: string; name: string; description: string; unit: string; billing: string }
 
 export type Section =
   | { kind: "header"; name: string; lines: string[]; reference?: string }
@@ -95,7 +101,8 @@ export type Section =
   | { kind: "text"; title?: string; body: string }
   | { kind: "terms"; title?: string; numbered: boolean; clauses: { heading?: string; text: string }[] }
   | { kind: "signatures"; title?: string; intro?: string; parties: { role: string; label: string; lines: SignatureLine[] }[] }
-  | { kind: "page_break" };
+  | { kind: "page_break" }
+  | { kind: "services"; title?: string; intro?: string; columns: ServiceColumn[] };
 
 export interface Role { slug: string; name: string; kind: "signer" | "cc"; step: number }
-export interface Template { slug: string; name: string; roles: Role[]; sections: Section[] }
+export interface Template { slug: string; name: string; note?: string; roles: Role[]; sections: Section[] }

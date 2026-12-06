@@ -1,0 +1,502 @@
+{
+  "format": "revops-cpq/priced-quote@1",
+  "status": "ready",
+  "quote": {
+    "template": "order_form",
+    "currency": "USD",
+    "term_months": 12,
+    "start_on": "2027-01-01",
+    "years": [
+      {
+        "key": "year_1",
+        "label": "Year 1",
+        "lines": [
+          {
+            "sku": "PLAT-CORE",
+            "quantity": "1"
+          },
+          {
+            "sku": "SEAT",
+            "quantity": "40",
+            "total": "12000"
+          },
+          {
+            "sku": "SSO",
+            "quantity": "1"
+          }
+        ]
+      }
+    ],
+    "customer": {
+      "name": "Harbor Lane Analytics",
+      "billing_address": "12 Example Quay, Springfield",
+      "company_number": "HLA-00412",
+      "registered_address": "12 Example Quay, Springfield",
+      "tax_id": "EX-TAX-104412",
+      "phone": "555-0142",
+      "billing_contact": "Morgan Lee",
+      "billing_email": "accounts.harborlane@example.com",
+      "po_number": "PO-HLA-2027-11"
+    },
+    "values": {
+      "seller_name": "Example Software Ltd",
+      "seller_address": "1 Sample Street, Exampleton",
+      "order_number": "Q-2027-0102",
+      "offer_expires": "2026-12-31",
+      "billing_frequency": "Annually in advance",
+      "payment_terms": "Net 30",
+      "agreement_date": "2026-11-02",
+      "use_case": "Operational reporting for the analytics team",
+      "permitted_users": "Up to 40 named users",
+      "entities_covered": "Harbor Lane Analytics only",
+      "data_region": "United States",
+      "payment_method": "Bank transfer",
+      "seller_legal_name": "Example Software Ltd",
+      "remittance_details": "Bank details are printed on each invoice"
+    },
+    "special_terms": [],
+    "sections": [
+      {
+        "kind": "header",
+        "name": "{{seller_name}}",
+        "lines": [
+          "{{seller_address}}"
+        ],
+        "reference": "Order form {{order_number}}"
+      },
+      {
+        "kind": "title",
+        "text": "Order Form"
+      },
+      {
+        "kind": "text",
+        "body": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
+      },
+      {
+        "kind": "details",
+        "title": "Customer",
+        "columns": 2,
+        "rows": [
+          {
+            "label": "Customer (legal name)",
+            "value": "{{customer.name}}"
+          },
+          {
+            "label": "Company number",
+            "value": "{{customer.company_number}}"
+          },
+          {
+            "label": "Registered address",
+            "value": "{{customer.registered_address}}"
+          },
+          {
+            "label": "Tax ID / VAT number",
+            "value": "{{customer.tax_id}}"
+          },
+          {
+            "label": "Primary contact",
+            "value": "{{client.name}}"
+          },
+          {
+            "label": "Contact email",
+            "value": "{{client.email}}"
+          },
+          {
+            "label": "Contact title",
+            "value": "{{client.title}}"
+          },
+          {
+            "label": "Contact phone",
+            "value": "{{customer.phone}}"
+          }
+        ]
+      },
+      {
+        "kind": "details",
+        "title": "Billing",
+        "columns": 2,
+        "rows": [
+          {
+            "label": "Billing contact",
+            "value": "{{customer.billing_contact}}"
+          },
+          {
+            "label": "Billing email",
+            "value": "{{customer.billing_email}}"
+          },
+          {
+            "label": "Billing address",
+            "value": "{{customer.billing_address}}"
+          },
+          {
+            "label": "Purchase order number",
+            "value": "{{customer.po_number}}"
+          }
+        ]
+      },
+      {
+        "kind": "details",
+        "title": "Order",
+        "columns": 2,
+        "rows": [
+          {
+            "label": "Order form number",
+            "value": "{{order_number}}"
+          },
+          {
+            "label": "Offer valid until",
+            "value": "{{offer_expires}}"
+          },
+          {
+            "label": "Start date",
+            "value": "{{start_on}}"
+          },
+          {
+            "label": "End date",
+            "value": "{{end_on}}"
+          },
+          {
+            "label": "Subscription term",
+            "value": "{{term}}"
+          },
+          {
+            "label": "Currency",
+            "value": "{{currency}}"
+          }
+        ]
+      },
+      {
+        "kind": "details",
+        "title": "Use case and scope",
+        "columns": 2,
+        "rows": [
+          {
+            "label": "Use case",
+            "value": "{{use_case}}"
+          },
+          {
+            "label": "Permitted users",
+            "value": "{{permitted_users}}"
+          },
+          {
+            "label": "Entities covered",
+            "value": "{{entities_covered}}"
+          },
+          {
+            "label": "Data location",
+            "value": "{{data_region}}"
+          }
+        ]
+      },
+      {
+        "kind": "services",
+        "title": "Services",
+        "intro": "Each service below is provided as described in the provider's service documentation in effect on the start date.",
+        "columns": [
+          "name",
+          "description"
+        ]
+      },
+      {
+        "kind": "pricing",
+        "key": "year_1",
+        "title": "Pricing",
+        "period": "Year 1",
+        "currency": "USD",
+        "columns": [
+          "sku",
+          "description",
+          "quantity",
+          "unit_price",
+          "discount",
+          "total"
+        ],
+        "items": [],
+        "show_list_total": true,
+        "show_discount_total": true
+      },
+      {
+        "kind": "details",
+        "title": "Payment",
+        "columns": 2,
+        "rows": [
+          {
+            "label": "Billing frequency",
+            "value": "{{billing_frequency}}"
+          },
+          {
+            "label": "Payment terms",
+            "value": "{{payment_terms}}"
+          },
+          {
+            "label": "Payment method",
+            "value": "{{payment_method}}"
+          },
+          {
+            "label": "Invoices sent to",
+            "value": "{{customer.billing_email}}"
+          },
+          {
+            "label": "Pay to",
+            "value": "{{seller_legal_name}}"
+          },
+          {
+            "label": "Remittance details",
+            "value": "{{remittance_details}}"
+          }
+        ]
+      },
+      {
+        "kind": "terms",
+        "title": "Commercial terms",
+        "numbered": true,
+        "clauses": [
+          {
+            "heading": "Invoicing and payment",
+            "text": "The provider invoices at the billing frequency above, by email to the billing contact. Invoices are due under the payment terms above, in the currency above, by the payment method above. A purchase order number, where given, is quoted on each invoice; a missing purchase order does not delay payment."
+          },
+          {
+            "heading": "Taxes",
+            "text": "Fees exclude sales, use, value added and similar taxes. The customer pays those taxes, except taxes on the provider's income. Where the customer must withhold tax, it pays the amount needed so the provider receives the full fee, unless it gives a valid exemption certificate."
+          },
+          {
+            "heading": "Late payment",
+            "text": "If an undisputed invoice is more than thirty days overdue, the provider may, after written notice, charge interest at the lower of one percent a month or the highest rate the law allows, and may suspend the services until it is paid. The customer raises any dispute in good faith before the due date and pays the undisputed part."
+          },
+          {
+            "heading": "Payment details",
+            "text": "The provider's bank details are printed on each invoice. The customer confirms any change to them by phone with a known contact at the provider before paying, and the provider never asks for a change by email alone."
+          },
+          {
+            "heading": "Renewal",
+            "text": "At the end of the subscription term, this order form renews for a term of the same length unless either party gives written notice of non-renewal at least thirty days before the term ends. Renewal pricing may increase by the uplift stated in the special terms, if any."
+          },
+          {
+            "heading": "Additional purchases",
+            "text": "The customer may buy more of any listed service during the term at the unit prices above, prorated to the end of the term, by signing a further order form."
+          }
+        ]
+      },
+      {
+        "kind": "terms",
+        "title": "Terms of service",
+        "numbered": true,
+        "clauses": [
+          {
+            "heading": "Use of the services",
+            "text": "The customer may use the services during the term, for its internal business purposes and the use case above, by the permitted users and entities above."
+          },
+          {
+            "heading": "Acceptable use",
+            "text": "The customer will not resell or sublicense the services, reverse engineer them, use them to build a competing service, or use them to break the law or the rights of others. The provider may suspend use that does, after notice where it can give it."
+          },
+          {
+            "heading": "Support and service levels",
+            "text": "Support and service levels are those in the provider's support policy in effect on the start date, unless the special terms say otherwise."
+          },
+          {
+            "heading": "Customer data",
+            "text": "The customer owns the data it puts into the services and is responsible for having the rights to it. The provider uses it only to provide the services, keeps it in the data location above where the services allow, and processes personal data under the data processing addendum the parties sign."
+          },
+          {
+            "heading": "Confidentiality",
+            "text": "Each party keeps the other's confidential information, including this order form's pricing, secret and uses it only to perform this order form."
+          }
+        ]
+      },
+      {
+        "kind": "terms",
+        "title": "Agreement",
+        "numbered": false,
+        "clauses": [
+          {
+            "text": "This order form is governed by the agreement between the customer and the provider dated {{agreement_date}} (the \"Agreement\"). Terms not defined here have the meaning given in the Agreement. If this order form and the Agreement conflict, this order form governs for the services listed above."
+          },
+          {
+            "text": "This order form replaces any earlier proposal, quote or purchase order for the same services. Pre-printed terms on a purchase order have no effect."
+          }
+        ]
+      },
+      {
+        "kind": "signatures",
+        "title": "Signatures",
+        "intro": "By signing, each party agrees to this order form as of the start date above.",
+        "parties": [
+          {
+            "role": "client",
+            "label": "{{customer.name}}",
+            "lines": [
+              "name",
+              "title",
+              "email",
+              "signature",
+              "date"
+            ]
+          },
+          {
+            "role": "provider",
+            "label": "{{seller_name}}",
+            "lines": [
+              "name",
+              "title",
+              "email",
+              "signature",
+              "date"
+            ]
+          }
+        ]
+      }
+    ],
+    "approved": [],
+    "signatories": [
+      {
+        "role": "client",
+        "name": "Dana Rivers",
+        "email": "dana.rivers@example.com",
+        "title": "Head of Operations"
+      },
+      {
+        "role": "provider",
+        "name": "Sam Okafor",
+        "email": "sam.okafor@example.org",
+        "title": "VP Sales"
+      }
+    ],
+    "name": "Order form: Harbor Lane Analytics (agreed total)"
+  },
+  "template": {
+    "slug": "order_form",
+    "name": "Order form",
+    "roles": [
+      {
+        "slug": "client",
+        "name": "Customer",
+        "kind": "signer",
+        "step": 1
+      },
+      {
+        "slug": "provider",
+        "name": "Provider",
+        "kind": "signer",
+        "step": 2
+      }
+    ],
+    "starter": "order_form",
+    "file": null,
+    "sha256": "1279b069700015ebd4280d2985b6a525fcb0771b24e29472f28be4a4872322ec"
+  },
+  "priced": {
+    "years": [
+      {
+        "key": "year_1",
+        "label": "Year 1",
+        "months": 12,
+        "lines": [
+          {
+            "line": {
+              "sku": "PLAT-CORE",
+              "description": "Core platform",
+              "quantity": "1",
+              "unit_price": "24000"
+            },
+            "list_minor": "2400000",
+            "gross": "$24,000.00",
+            "discount_minor": "0",
+            "discount": "$0.00",
+            "total_minor": "2400000",
+            "total": "$24,000.00"
+          },
+          {
+            "line": {
+              "sku": "SEAT",
+              "description": "User seat",
+              "quantity": "40",
+              "unit_price": "360",
+              "discount_percent": "16.6667"
+            },
+            "list_minor": "1440000",
+            "gross": "$14,400.00",
+            "discount_minor": "240000",
+            "discount": "$2,400.00",
+            "total_minor": "1200000",
+            "total": "$12,000.00"
+          },
+          {
+            "line": {
+              "sku": "SSO",
+              "description": "Single sign-on add-on",
+              "quantity": "1",
+              "unit_price": "4800"
+            },
+            "list_minor": "480000",
+            "gross": "$4,800.00",
+            "discount_minor": "0",
+            "discount": "$0.00",
+            "total_minor": "480000",
+            "total": "$4,800.00"
+          }
+        ],
+        "notes": [
+          "SEAT: volume tier from 1 (Seat volume); discount derived from the agreed total $12,000.00"
+        ],
+        "net": "$40,800.00",
+        "net_minor": "4080000"
+      }
+    ],
+    "warnings": [],
+    "blockers": [],
+    "approvals": [],
+    "skipped_rules": [
+      {
+        "name": "Autumn promotion",
+        "kind": "term_discount",
+        "reason": "ended 2025-11-30, before the quote's start 2027-01-01"
+      }
+    ],
+    "totals": {
+      "list": "$43,200.00",
+      "list_minor": "4320000",
+      "discount": "$2,400.00",
+      "discount_minor": "240000",
+      "one_time": "$0.00",
+      "one_time_minor": "0",
+      "net": "$40,800.00",
+      "net_minor": "4080000",
+      "tcv": "$40,800.00",
+      "tcv_minor": "4080000",
+      "acv": "$40,800.00",
+      "acv_minor": "4080000",
+      "catalogue_list": "$43,200.00",
+      "catalogue_list_minor": "4320000",
+      "effective_discount_percent": "5.56"
+    }
+  },
+  "services": [
+    {
+      "sku": "PLAT-CORE",
+      "name": "Core platform",
+      "description": "Workspace with standard reporting",
+      "unit": "year",
+      "billing": "recurring"
+    },
+    {
+      "sku": "SEAT",
+      "name": "User seat",
+      "description": "One named user for a year",
+      "unit": "user",
+      "billing": "recurring"
+    },
+    {
+      "sku": "SSO",
+      "name": "Single sign-on add-on",
+      "description": "SAML single sign-on and SCIM",
+      "unit": "year",
+      "billing": "recurring"
+    }
+  ],
+  "approvals_pending": [],
+  "missing_values": [],
+  "problems": [],
+  "rules_not_read": [],
+  "changes_applied": 0
+}

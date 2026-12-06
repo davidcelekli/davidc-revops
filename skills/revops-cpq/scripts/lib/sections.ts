@@ -1,11 +1,11 @@
-import type { PriceLine, PricingColumn, Role, Section, SignatureLine, Template } from "./types.ts";
-import { PRICING_COLUMNS, SECTION_KINDS, SIGNATURE_LINES } from "./types.ts";
+import type { PriceLine, PricingColumn, Role, Section, ServiceColumn, ServiceRow, SignatureLine, Template } from "./types.ts";
+import { PRICING_COLUMNS, SECTION_KINDS, SERVICE_COLUMNS, SIGNATURE_LINES } from "./types.ts";
 import { array, bool, fail, integer, KEY, object, oneOf, optionalText, text } from "./check.ts";
 import { formatMoney, formatPercent, formatQuantity, formatUnitPrice, lineProblem, priceLines } from "./money.ts";
 
 /**
- * Sectioned templates: a document built from typed sections in order (header, title, details, pricing, table, text,
- * terms, signatures, page_break), compiled into one Markdown text. Tables sit in named blocks (`:::details`,
+ * Sectioned templates: a document built from typed sections in order (header, title, details, pricing, services,
+ * table, text, terms, signatures, page_break), compiled into one Markdown text. Tables sit in named blocks (`:::details`,
  * `:::pricing`, `:::signatures`, `:::header`, closed by `:::`) so the HTML and the PDF can set them as an order form.
  * A page break is the line `--- page ---`.
  *
@@ -90,6 +90,11 @@ export function readSection(value: unknown, path: string): Section {
     case "page_break":
       object(value, path, ["kind"]);
       return { kind };
+    case "services": {
+      const raw = object(value, path, ["kind", "title", "intro", "columns"]);
+      const columns = raw["columns"] === undefined ? ["name", "description"] as ServiceColumn[] : array(raw["columns"], `${path}.columns`, 1, 5).map((one, i) => oneOf(one, `${path}.columns[${i + 1}]`, SERVICE_COLUMNS));
+      return { kind, ...opt(raw, "title"), ...opt(raw, "intro", 2000), columns };
+    }
   }
 }
 
@@ -125,7 +130,8 @@ export function readTemplate(value: unknown, path: string): Template {
       if (role?.kind === "cc") fail(`${path}.sections`, `a signature block names the cc role ${party.role}; cc roles never sign`);
     }
   }
-  return { slug: text(raw["slug"], `${path}.slug`, { pattern: KEY }), name: text(raw["name"], `${path}.name`, { min: 1, max: 200 }), roles, sections };
+  const note = optionalText(raw["note"], `${path}.note`, T(2000));
+  return { slug: text(raw["slug"], `${path}.slug`, { pattern: KEY }), name: text(raw["name"], `${path}.name`, { min: 1, max: 200 }), ...(note === undefined ? {} : { note }), roles, sections };
 }
 
 // ------------------------------------------------------------------- neutralising
@@ -143,13 +149,38 @@ export function neutralise(value: string): string {
 }
 
 /**
- * Author text (a template's or a quote's sections): its own Markdown stays, but nothing in it can make a signature or
+ * Author text (a template's or a quote's sections): its own Markdown (bold, headings) stays, but nothing in it can make a signature or
  * date field (every bracket is escaped: fields come only from a signatures section), open or close a block, start
- * the header's reference line or break a page. Variables in it stay live; they are filled with neutralised values.
+ * the header's reference line, start a table, open an HTML tag or break a page. Variables in it stay live; they are
+ * filled with neutralised values.
  */
+/** ASCII punctuation: what a backslash escapes in CommonMark (and in this skill's reader). */
+const ESCAPABLE = /^[!-/:-@[-`{-~]$/;
+
 export function authorText(value: string): string {
-  return value.normalize("NFC").replace(/\r\n/g, "\n").replace(/(?<!\\)\[/g, "\\[").replace(/(?<!\\)\]/g, "\\]")
-    .split("\n").map((line) => (/^\s*:/.test(line) ? line.replace(/:/, "\\:") : line.trim() === PAGE_BREAK ? `\\${line.trim()}` : line)).join("\n");
+  // One pass, reading the text as CommonMark does: a backslash and the punctuation after it are a pair (an escape the
+  // author wrote, or one neutralise() made), kept as they are; any other bracket or angle bracket is escaped, so no
+  // run of backslashes before one can leave it live. Angle brackets are escaped so no HTML tag (or quote marker)
+  // reaches the Markdown file; a line that starts with a colon could open a block, one that starts with a pipe a table.
+  const lines = value.normalize("NFC").replace(/\r\n/g, "\n").split("\n");
+  return lines.map((line) => {
+    if (line.trim() === PAGE_BREAK) return `\\${line.trim()}`;
+    let out = "";
+    let lead = true;
+    for (let at = 0; at < line.length; at += 1) {
+      const char = line[at]!;
+      if (char === "\\" && at + 1 < line.length && ESCAPABLE.test(line[at + 1]!)) {
+        out += char + line[at + 1];
+        at += 1;
+        lead = false;
+        continue;
+      }
+      if ("[]<>".includes(char) || (lead && (char === ":" || char === "|"))) out += `\\${char}`;
+      else out += char;
+      if (char !== " " && char !== "\t") lead = false;
+    }
+    return out;
+  }).join("\n");
 }
 
 /** Author text in a cell or heading: one line, every pipe that is not already escaped kept from closing the cell. */
@@ -258,8 +289,13 @@ function signatureTables(section: Extract<Section, { kind: "signatures" }>): str
   return out;
 }
 
-/** The sections as one Markdown text, pricing tables filled with the lines given for their key (or their own). */
-export function compileSections(sections: readonly Section[], lineItems: Readonly<Record<string, readonly PriceLine[]>> = {}): string {
+const SERVICE_LABEL: Record<ServiceColumn, string> = { sku: "SKU", name: "Service", description: "Description", unit: "Unit", billing: "Billing" };
+
+/**
+ * The sections as one Markdown text, pricing tables filled with the lines given for their key (or their own), and a
+ * services section with one row per service given (left out, heading and all, when there are none).
+ */
+export function compileSections(sections: readonly Section[], lineItems: Readonly<Record<string, readonly PriceLine[]>> = {}, services: readonly ServiceRow[] = []): string {
   const blocks: string[] = [];
   for (const section of sections) {
     switch (section.kind) {
@@ -312,6 +348,15 @@ export function compileSections(sections: readonly Section[], lineItems: Readonl
       case "page_break":
         blocks.push(PAGE_BREAK);
         break;
+      case "services": {
+        if (services.length === 0) break;
+        blocks.push(...heading(section.title));
+        if (section.intro !== undefined && section.intro.trim() !== "") blocks.push(paragraphText(section.intro));
+        // Every cell is data (the catalogue's, or a line's own description): neutralised, "-" where it is empty.
+        const value = (text: string) => (text.trim() === "" ? "-" : neutralise(text));
+        blocks.push([row(section.columns.map((column) => SERVICE_LABEL[column])), separator(section.columns.map(() => "left")), ...services.map((one) => row(section.columns.map((column) => value(one[column]))))].join("\n"));
+        break;
+      }
     }
   }
   return `${blocks.filter((block) => block.trim() !== "").join("\n\n")}\n`;
@@ -329,13 +374,16 @@ export function variablesIn(body: string): string[] {
 /** Variables filled in one pass with neutralised values; the ones with no value are listed and left as they are. */
 export function fillVariables(body: string, values: Readonly<Record<string, string>>): { body: string; missing: string[] } {
   const missing = new Set<string>();
-  const filled = body.replace(VARIABLE, (whole, name: string) => {
+  const filled = body.replace(VARIABLE, (whole, name: string, at: number) => {
     const value = values[name];
     if (value === undefined || value.trim() === "") {
       missing.add(name);
       return whole;
     }
-    return neutralise(value);
+    // After an odd run of backslashes the value's first character would pair with the last one, so a value that
+    // starts with an escape (`\<`) would show its backslash and leave the `<` live; one more backslash closes the run.
+    const run = /\\*$/.exec(body.slice(0, at))![0].length;
+    return `${run % 2 === 1 ? "\\" : ""}${neutralise(value)}`;
   });
   return { body: filled, missing: [...missing] };
 }
