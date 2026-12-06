@@ -37,55 +37,45 @@
     {
       "n": 4,
       "kind": "details",
-      "summary": "Customer: Customer (legal name), Company number, Registered address, Tax ID / VAT number, Primary contact, Contact email, Contact title, Contact phone"
+      "summary": "Customer and order: Customer (legal name), Company number, Registered address, Tax ID / VAT number, Primary contact, Contact email, Contact title, Contact phone, Billing contact, Billing email, Billing address, Purchase order number, Order form number, Offer valid until, Start date, End date, Subscription term, Currency"
     },
     {
       "n": 5,
       "kind": "details",
-      "summary": "Billing: Billing contact, Billing email, Billing address, Purchase order number"
-    },
-    {
-      "n": 6,
-      "kind": "details",
-      "summary": "Order: Order form number, Offer valid until, Start date, End date, Subscription term, Currency"
-    },
-    {
-      "n": 7,
-      "kind": "details",
       "summary": "Use case and scope: Use case, Permitted users, Entities covered, Data location"
     },
     {
-      "n": 8,
+      "n": 6,
       "kind": "services",
       "summary": "Services: one row per product on the quote (name, description)"
     },
     {
-      "n": 9,
+      "n": 7,
       "kind": "pricing",
       "summary": "Pricing (year_1): sku, description, quantity, unit_price, discount, total; list total, discount total"
     },
     {
-      "n": 10,
+      "n": 8,
       "kind": "details",
       "summary": "Payment: Billing frequency, Payment terms, Payment method, Invoices sent to, Pay to, Remittance details"
     },
     {
-      "n": 11,
+      "n": 9,
       "kind": "terms",
       "summary": "Commercial terms: 1. Invoicing and payment; 2. Taxes; 3. Late payment; 4. Payment details; 5. Renewal; 6. Additional purchases"
     },
     {
-      "n": 12,
+      "n": 10,
       "kind": "terms",
       "summary": "Terms of service: 1. Use of the services; 2. Acceptable use; 3. Support and service levels; 4. Customer data; 5. Confidentiality"
     },
     {
-      "n": 13,
+      "n": 11,
       "kind": "terms",
       "summary": "Agreement: 1. This order form is governed by ...; 2. This order form replaces any earlier ..."
     },
     {
-      "n": 14,
+      "n": 12,
       "kind": "signatures",
       "summary": "Signatures: client, provider"
     }
@@ -94,59 +84,59 @@
     {
       "name": "agreement_date",
       "where": [
-        "section 13 (terms)"
+        "section 11 (terms)"
       ]
     },
     {
       "name": "billing_frequency",
       "where": [
-        "section 10 (details)"
+        "section 8 (details)"
       ]
     },
     {
       "name": "client.email",
       "where": [
         "section 4 (details)",
-        "section 14 (signatures)"
+        "section 12 (signatures)"
       ]
     },
     {
       "name": "client.name",
       "where": [
         "section 4 (details)",
-        "section 14 (signatures)"
+        "section 12 (signatures)"
       ]
     },
     {
       "name": "client.title",
       "where": [
         "section 4 (details)",
-        "section 14 (signatures)"
+        "section 12 (signatures)"
       ]
     },
     {
       "name": "currency",
       "where": [
-        "section 6 (details)"
+        "section 4 (details)"
       ]
     },
     {
       "name": "customer.billing_address",
       "where": [
-        "section 5 (details)"
+        "section 4 (details)"
       ]
     },
     {
       "name": "customer.billing_contact",
       "where": [
-        "section 5 (details)"
+        "section 4 (details)"
       ]
     },
     {
       "name": "customer.billing_email",
       "where": [
-        "section 5 (details)",
-        "section 10 (details)"
+        "section 4 (details)",
+        "section 8 (details)"
       ]
     },
     {
@@ -159,7 +149,7 @@
       "name": "customer.name",
       "where": [
         "section 4 (details)",
-        "section 14 (signatures)"
+        "section 12 (signatures)"
       ]
     },
     {
@@ -171,7 +161,7 @@
     {
       "name": "customer.po_number",
       "where": [
-        "section 5 (details)"
+        "section 4 (details)"
       ]
     },
     {
@@ -189,74 +179,74 @@
     {
       "name": "data_region",
       "where": [
-        "section 7 (details)"
+        "section 5 (details)"
       ]
     },
     {
       "name": "end_on",
       "where": [
-        "section 6 (details)"
+        "section 4 (details)"
       ]
     },
     {
       "name": "entities_covered",
       "where": [
-        "section 7 (details)"
+        "section 5 (details)"
       ]
     },
     {
       "name": "offer_expires",
       "where": [
-        "section 6 (details)"
+        "section 4 (details)"
       ]
     },
     {
       "name": "order_number",
       "where": [
         "section 1 (header)",
-        "section 6 (details)"
+        "section 4 (details)"
       ]
     },
     {
       "name": "payment_method",
       "where": [
-        "section 10 (details)"
+        "section 8 (details)"
       ]
     },
     {
       "name": "payment_terms",
       "where": [
-        "section 10 (details)"
+        "section 8 (details)"
       ]
     },
     {
       "name": "permitted_users",
       "where": [
-        "section 7 (details)"
+        "section 5 (details)"
       ]
     },
     {
       "name": "provider.email",
       "where": [
-        "section 14 (signatures)"
+        "section 12 (signatures)"
       ]
     },
     {
       "name": "provider.name",
       "where": [
-        "section 14 (signatures)"
+        "section 12 (signatures)"
       ]
     },
     {
       "name": "provider.title",
       "where": [
-        "section 14 (signatures)"
+        "section 12 (signatures)"
       ]
     },
     {
       "name": "remittance_details",
       "where": [
-        "section 10 (details)"
+        "section 8 (details)"
       ]
     },
     {
@@ -268,32 +258,32 @@
     {
       "name": "seller_legal_name",
       "where": [
-        "section 10 (details)"
+        "section 8 (details)"
       ]
     },
     {
       "name": "seller_name",
       "where": [
         "section 1 (header)",
-        "section 14 (signatures)"
+        "section 12 (signatures)"
       ]
     },
     {
       "name": "start_on",
       "where": [
-        "section 6 (details)"
+        "section 4 (details)"
       ]
     },
     {
       "name": "term",
       "where": [
-        "section 6 (details)"
+        "section 4 (details)"
       ]
     },
     {
       "name": "use_case",
       "where": [
-        "section 7 (details)"
+        "section 5 (details)"
       ]
     }
   ],

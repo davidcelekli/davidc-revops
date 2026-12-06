@@ -13,17 +13,17 @@
     {
       "check": "document.md matches its manifest hash",
       "ok": true,
-      "detail": "e41767542179786e71a78272e82086d2b7c8ff8f3cc2ac969ce85c904c0d36d1"
+      "detail": "9809c8040b00a1f75380f6c4436d906f28b8c1372b5fc0b133ebb3a0c02dc9c0"
     },
     {
       "check": "document.html matches its manifest hash",
       "ok": true,
-      "detail": "6fbc00265bbc4ebab85121bf6abe026828a47726a8d749a079c9678ed5d395cf"
+      "detail": "5193e6f23feb20d04918739e2551e718d86941d52dc28601e608a7edfd55d3f3"
     },
     {
       "check": "document.pdf matches its manifest hash",
       "ok": true,
-      "detail": "c917a49f13be79b1fbea85d85592758b24decd7e9f57db73abaab5f1868cc53d"
+      "detail": "71b5527803c443067e0791575ca5ec8338214b850d8c3fe013b639b76bc77ce1"
     },
     {
       "check": "document.sha256 lists the same hashes",
@@ -61,13 +61,13 @@
     "client",
     "provider"
   ],
-  "chain_head": "2c70ecb45c02dce4d55e5d268eb1afea46faf7e95d319a538aade6972164c0b0",
+  "chain_head": "0c9d36b55c3cb453281039a61cedcedbd942c303131b716f27c9191247dc003d",
   "anchored": false,
   "events": [
     {
       "seq": 1,
       "type": "created",
-      "hash": "4c4495c0ffb66bd607208df3001e3295c0790ea121580d124da564d716d31731"
+      "hash": "e0cf9244da64925b13272c609bb57f735e60404999a4ebef41915b225f50fb82"
     },
     {
       "seq": 2,
@@ -75,7 +75,7 @@
       "role": "client",
       "name": "Dana Rivers",
       "at": "2026-12-04T09:30:00Z",
-      "hash": "f9b1654eebcddd87292a4bfbaa435fe12ca167fddfb9932ac171dba9c934c55e"
+      "hash": "61501956c760d41f21b973247a91bf4e6a7e014fb9a3edf11e3cc5e1ab24742a"
     },
     {
       "seq": 3,
@@ -83,19 +83,19 @@
       "role": "provider",
       "name": "Sam Okafor",
       "at": "2026-12-04T16:00:00Z",
-      "hash": "ab40f4ef52f64dab3fc5d486d8ec7d18b08a68b06204754b861b23ab1c3b8e72"
+      "hash": "2e020e5fbdd4202125ae90867f076e7501c73f24f913bfa118490b34544e3358"
     },
     {
       "seq": 4,
       "type": "completed",
       "at": "2026-12-04T16:00:00Z",
-      "hash": "f32ab8ffe17ef3cfe3902bba47d83d0748796a81dd38a5ded728c4e4db2075c1"
+      "hash": "42f57464d3718566d511cc6bcc795a0fc57feecb2967af8865b4eb1fc594d221"
     },
     {
       "seq": 5,
       "type": "sealed",
       "at": "2026-12-04T16:00:00Z",
-      "hash": "2c70ecb45c02dce4d55e5d268eb1afea46faf7e95d319a538aade6972164c0b0"
+      "hash": "0c9d36b55c3cb453281039a61cedcedbd942c303131b716f27c9191247dc003d"
     }
   ]
 }

@@ -75,7 +75,7 @@
       },
       {
         "kind": "details",
-        "title": "Customer",
+        "title": "Customer and order",
         "columns": 2,
         "rows": [
           {
@@ -109,14 +109,7 @@
           {
             "label": "Contact phone",
             "value": "{{customer.phone}}"
-          }
-        ]
-      },
-      {
-        "kind": "details",
-        "title": "Billing",
-        "columns": 2,
-        "rows": [
+          },
           {
             "label": "Billing contact",
             "value": "{{customer.billing_contact}}"
@@ -132,14 +125,7 @@
           {
             "label": "Purchase order number",
             "value": "{{customer.po_number}}"
-          }
-        ]
-      },
-      {
-        "kind": "details",
-        "title": "Order",
-        "columns": 2,
-        "rows": [
+          },
           {
             "label": "Order form number",
             "value": "{{order_number}}"
@@ -384,7 +370,7 @@
     ],
     "starter": "order_form",
     "file": null,
-    "sha256": "1279b069700015ebd4280d2985b6a525fcb0771b24e29472f28be4a4872322ec"
+    "sha256": "9f73d8988fa47da6be771d3ac68b21c3b5bb3192a05b6fd741e32931bb566573"
   },
   "priced": {
     "years": [

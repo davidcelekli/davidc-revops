@@ -71,7 +71,7 @@
     },
     {
       "kind": "details",
-      "title": "Customer",
+      "title": "Customer and order",
       "columns": 2,
       "rows": [
         {
@@ -105,14 +105,7 @@
         {
           "label": "Contact phone",
           "value": "{{customer.phone}}"
-        }
-      ]
-    },
-    {
-      "kind": "details",
-      "title": "Billing",
-      "columns": 2,
-      "rows": [
+        },
         {
           "label": "Billing contact",
           "value": "{{customer.billing_contact}}"
@@ -128,14 +121,7 @@
         {
           "label": "Purchase order number",
           "value": "{{customer.po_number}}"
-        }
-      ]
-    },
-    {
-      "kind": "details",
-      "title": "Order",
-      "columns": 2,
-      "rows": [
+        },
         {
           "label": "Order form number",
           "value": "{{order_number}}"

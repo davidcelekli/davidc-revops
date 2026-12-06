@@ -11,7 +11,7 @@
 
 **Example terms, not legal advice.** Replace them with your own reviewed wording before use.
 
-## Customer
+## Customer and order
 
 :::details
 
@@ -19,22 +19,8 @@
 | **Registered address** | 400 Example Avenue, Port Sample | **Tax ID / VAT number** | EX-TAX-778120 |
 | **Primary contact** | Priya Natarajan | **Contact email** | priya.n@example.com |
 | **Contact title** | CFO | **Contact phone** | 555-0123 |
-
-:::
-
-## Billing
-
-:::details
-
 | **Billing contact** | Jonas Weller | **Billing email** | ap.meridian@example.com |
 | **Billing address** | 400 Example Avenue, Port Sample | **Purchase order number** | PO-MF-2027-001 |
-
-:::
-
-## Order
-
-:::details
-
 | **Order form number** | Q-2027-0207-B | **Offer valid until** | 2027-01-15 |
 | **Start date** | 2027-02-01 | **End date** | 2030-01-31 |
 | **Subscription term** | 36 months | **Currency** | USD |

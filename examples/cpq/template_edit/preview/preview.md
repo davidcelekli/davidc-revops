@@ -13,7 +13,7 @@
 
 **Example terms, not legal advice.** Replace them with your own reviewed wording before use.
 
-## Customer
+## Customer and order
 
 :::details
 
@@ -21,22 +21,8 @@
 | **Registered address** | 12 Example Quay, Springfield | **Tax ID / VAT number** | EX-TAX-104412 |
 | **Primary contact** | Dana Rivers | **Contact email** | dana.rivers@example.com |
 | **Contact title** | Head of Operations | **Contact phone** | 555-0142 |
-
-:::
-
-## Billing
-
-:::details
-
 | **Billing contact** | Morgan Lee | **Billing email** | accounts.harborlane@example.com |
 | **Billing address** | 12 Example Quay, Springfield | **Purchase order number** | PO-HLA-2027-07 |
-
-:::
-
-## Order
-
-:::details
-
 | **Order form number** | Q-2027-0101 | **Offer valid until** | 2026-12-31 |
 | **Start date** | 2027-01-01 | **End date** | 2027-12-31 |
 | **Subscription term** | 12 months | **Currency** | USD |
