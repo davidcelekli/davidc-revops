@@ -877,7 +877,20 @@ def tier1_caveat(bt, floor_lowered, cfg):
     return ""
 
 
+def canonical_order(recs):
+    """The records in an order that depends on their content, not on the order of rows in the file.
+
+    Fold assignment and the shuffled-outcome copies are seeded, but a seeded shuffle of a list still
+    depends on where each record starts. Without this, sorting the same customers file differently put
+    different customers in each fold and changed the backtest's retention gap and verdict."""
+    def key(r):
+        return (json.dumps(r.get("rec"), sort_keys=True, default=str), r["kind"], r["won"], r["retained"],
+                r["pos"], r["neg"])
+    return sorted(recs, key=key)
+
+
 def backtest(recs, cfg, folds=5, seed=11):
+    recs = canonical_order(recs)
     bc = cfg["backtest"]
     mn = bc["min_tier_records"]
     rows = tier_rows(recs, cv_scores(recs, cfg, folds, seed), cfg)
