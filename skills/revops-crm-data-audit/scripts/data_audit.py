@@ -921,7 +921,21 @@ def norm_name(v, suffixes=LEGAL_SUFFIXES):
 MARKER_WORDS = {"north", "south", "east", "west", "northeast", "northwest", "southeast", "southwest", "central",
                 "upper", "lower", "greater", "new", "old"}
 ROMAN = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv"}
-NAME_STOPWORDS = {"of", "and", "the", "de", "la", "le", "du", "der", "und", "y", "et", "a", "an"}
+# Single letters are not stopwords: "Fund A" vs "Fund B" (or vs "Fund") are different funds.
+NAME_STOPWORDS = {"of", "and", "the", "de", "la", "le", "du", "der", "und", "et", "an"}
+GLUED_TAIL = re.compile(r"^(?P<stem>[a-z]+?)(?P<tail>\d+|(?:x{0,3})(?:ix|iv|v?i{0,3}))$")
+
+
+def glued_marker(x, y):
+    """'health1' vs 'health2', 'fundi' vs 'fundii', 'site12' vs 'site': the same word with a different number
+    glued on. A string score sees one changed character; the number says a different entity."""
+    mx, my = GLUED_TAIL.match(x), GLUED_TAIL.match(y)
+    stems = {m.group("stem") for m in (mx, my) if m and m.group("tail")}
+    for m, other in ((mx, y), (my, x)):
+        if m and m.group("tail") and m.group("stem") == other and len(other) >= 3:
+            return True            # 'site12' vs 'site'
+    return bool(mx and my and len(stems) == 1 and mx.group("tail") != my.group("tail")
+                and mx.group("stem") == my.group("stem") and len(mx.group("stem")) >= 3)
 
 
 def name_tokens(v, suffixes=LEGAL_SUFFIXES):
@@ -951,6 +965,10 @@ def distinguishing_words(ta, tb):
         if marker(x):
             other = ub if x in ua else ua
             return f"'{x}'" + (f" vs '{other[0]}'" if other else " in one name only")
+    for x in ua:
+        for y in ub:
+            if glued_marker(x, y):
+                return f"'{x}' vs '{y}'"
     left = list(ub)
     for x in ua:
         match = max((y for y in left if y[0] == x[0] and jaro_winkler(x, y) >= 0.9),

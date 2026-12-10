@@ -12,7 +12,11 @@ from test_data_audit import opp, rows, run  # noqa: E402
 
 # Each pair scores 0.97 or more on Jaro-Winkler after normalising, the no-domain merge threshold.
 DIFFERENT = [("Summit Partners East", "Summit Partners West"), ("Northwind Health 1", "Northwind Health 2"),
-             ("Blue River Capital Fund I", "Blue River Capital Fund II"), ("Contoso Pharma UK", "Contoso Pharma US")]
+             ("Blue River Capital Fund I", "Blue River Capital Fund II"), ("Contoso Pharma UK", "Contoso Pharma US"),
+             # the number glued on, and single letters, which are not stopwords
+             ("Northwind Health1", "Northwind Health2"), ("Blue River Capital FundI", "Blue River Capital FundII"),
+             ("Harbor Point Site12", "Harbor Point Site13"), ("Blue River Capital Fund A", "Blue River Capital Fund"),
+             ("Blue River Capital Fund A", "Blue River Capital Fund B")]
 SAME = [("Initech Software", "Initech Softwares"), ("Acme Labs", "Acme Lab"), ("Bank of Ireland", "Bank of Irland"),
         ("Brightpath Analytics", "Brightpath Analytcs"), ("Fabrikam Logistics Inc", "Fabrikam Logistic")]
 
