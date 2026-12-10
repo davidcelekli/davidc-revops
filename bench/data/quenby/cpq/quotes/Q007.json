@@ -1,0 +1,59 @@
+{
+  "currency": "CAD",
+  "customer": {
+    "billing_address": "74 Example Road",
+    "billing_contact": "Ada Gangrorn",
+    "billing_email": "ap@dryxhub.example",
+    "company_number": "CN-17498",
+    "name": "Dryxhub Ltd",
+    "phone": "555-0172",
+    "po_number": "PO-6624",
+    "registered_address": "48 Example Road",
+    "tax_id": "EX-TAX-192788"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "27",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Dryxhub Ltd",
+  "signatories": [
+    {
+      "email": "ada.gangrorn@dryxhub.example",
+      "name": "Ada Gangrorn",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "gil.bigryrn@quenby.example",
+      "name": "Gil Bigryrn",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Dryxhub Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-QUEN-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CA",
+    "seller_legal_name": "Quenby Managed IT Inc.",
+    "seller_name": "Quenby Managed IT",
+    "use_case": "Reporting for Dryxhub Ltd"
+  }
+}

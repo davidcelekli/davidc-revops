@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "38 Example Road",
+    "billing_contact": "Yves Wiskteiv",
+    "billing_email": "ap@gaport.example",
+    "company_number": "CN-74630",
+    "name": "Gaport LLC",
+    "phone": "555-0190",
+    "po_number": "PO-9210",
+    "registered_address": "69 Example Road",
+    "tax_id": "EX-TAX-465711"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "29",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Gaport LLC",
+  "signatories": [
+    {
+      "email": "yves.wiskteiv@gaport.example",
+      "name": "Yves Wiskteiv",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "calla.mexgrei@nettlebank.example",
+      "name": "Calla Mexgrei",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Gaport LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NETT-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Nettlebank Data Inc.",
+    "seller_name": "Nettlebank Data",
+    "use_case": "Analytics for Gaport LLC"
+  }
+}

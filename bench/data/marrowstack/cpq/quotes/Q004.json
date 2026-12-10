@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "58 Example Road",
+    "billing_contact": "Bram Vixkeil",
+    "billing_email": "ap@brymark.example",
+    "company_number": "CN-71469",
+    "name": "Brymark",
+    "phone": "555-0127",
+    "po_number": "PO-9010",
+    "registered_address": "62 Example Road",
+    "tax_id": "EX-TAX-919433"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "34",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Brymark",
+  "signatories": [
+    {
+      "email": "bram.vixkeil@brymark.example",
+      "name": "Bram Vixkeil",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "yuki.stoulhe@marrowstack.example",
+      "name": "Yuki Stoulhe",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Brymark only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MARR-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Marrowstack Cloud Inc.",
+    "seller_name": "Marrowstack Cloud",
+    "use_case": "Automation for Brymark"
+  }
+}

@@ -1,0 +1,7 @@
+name,kind,skus,families,priority,active,starts_on,ends_on,config
+Rep discount limit,discount_limit,,,0,true,,,"{""max_percent"": ""20""}"
+Services discount limit,discount_limit,,services,0,true,,,"{""max_percent"": ""10""}"
+Three-year term,term_discount,,platform,0,true,,,"{""discount_percent"": ""5"", ""min_months"": 36}"
+Unit minimum,minimum,SVC-UNIT,,0,true,,,"{""min_quantity"": ""5""}"
+Yearly uplift,year_uplift,,,0,true,,,"{""percent"": ""5""}"
+Spring promotion,term_discount,,platform,5,true,2026-03-15,2026-06-13,"{""discount_percent"": ""10"", ""min_months"": 12}"

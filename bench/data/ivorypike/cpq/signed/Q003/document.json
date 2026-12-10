@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Durkwour",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Vale Grouvolt",
+      "email": "vale.grouvolt@durkwour.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hollis Jiassje",
+      "email": "hollis.jiassje@ivorypike.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ae8014e67d8019c56bfa9463cd34f5de39e25e9451f877afc542a38eeabae9f3",
+    "document.html": "306400f1729adedf57b125ff674255caf5695c27478324a4056fba32da6fcb50",
+    "document.pdf": "276a105669349705c3586d79ed5b7118475d0e42139bd5bd209f334b2ae1aaa3"
+  },
+  "replaced_characters": []
+}

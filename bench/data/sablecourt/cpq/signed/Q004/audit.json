@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SABL-Q004",
+      "quote_sha256": "cd949660aa6f9bf612015eeaee657e71515a35fef0cb5795720cde081254b561",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ivo Vexjo",
+          "email": "ivo.vexjo@boltgrove.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Hana Jiasklurn",
+          "email": "hana.jiasklurn@sablecourt.example"
+        }
+      ],
+      "document_sha256": "af14070be789023c3fba304274b99bbc3990b155d794a76f4027004a55dc6e3f",
+      "manifest_sha256": "108da7a9290142d3a7afaa837d1483a057cade0ebc67d365a4abaf54313bd52d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "22720f6868930c4eab0bc095a2011678129434bb37c8ce0d76b5d6140b7f8f79"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ivo Vexjo",
+      "email": "ivo.vexjo@boltgrove.example",
+      "signature_text": "Ivo Vexjo",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "af14070be789023c3fba304274b99bbc3990b155d794a76f4027004a55dc6e3f",
+      "manifest_sha256": "108da7a9290142d3a7afaa837d1483a057cade0ebc67d365a4abaf54313bd52d",
+      "prev_hash": "22720f6868930c4eab0bc095a2011678129434bb37c8ce0d76b5d6140b7f8f79",
+      "hash": "b6fa1d0c13c6f4ab2e0f69a9db3d7067773490d27300b2b8b214726763e8075b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Hana Jiasklurn",
+      "email": "hana.jiasklurn@sablecourt.example",
+      "signature_text": "Hana Jiasklurn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "af14070be789023c3fba304274b99bbc3990b155d794a76f4027004a55dc6e3f",
+      "manifest_sha256": "108da7a9290142d3a7afaa837d1483a057cade0ebc67d365a4abaf54313bd52d",
+      "prev_hash": "b6fa1d0c13c6f4ab2e0f69a9db3d7067773490d27300b2b8b214726763e8075b",
+      "hash": "44f84b4a4d472a2106967afd0b38837025720dcdb943614ed15e407c6444161f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "af14070be789023c3fba304274b99bbc3990b155d794a76f4027004a55dc6e3f",
+      "manifest_sha256": "108da7a9290142d3a7afaa837d1483a057cade0ebc67d365a4abaf54313bd52d",
+      "prev_hash": "44f84b4a4d472a2106967afd0b38837025720dcdb943614ed15e407c6444161f",
+      "hash": "a0068789e4efb2162fb3187f0f7ceb37d326fc934a1725443ceb163384ef49c8"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "79be9514ee3bafb058c98bf469d30a469230b2efde9226ba3426aecb116061ad",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "af14070be789023c3fba304274b99bbc3990b155d794a76f4027004a55dc6e3f",
+      "manifest_sha256": "108da7a9290142d3a7afaa837d1483a057cade0ebc67d365a4abaf54313bd52d",
+      "prev_hash": "a0068789e4efb2162fb3187f0f7ceb37d326fc934a1725443ceb163384ef49c8",
+      "hash": "0f36a8809fd0cf784171a88e62b62984d4ac20211bf72945742074990b123b0d"
+    }
+  ]
+}

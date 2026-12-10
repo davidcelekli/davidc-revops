@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "81 Example Road",
+    "billing_contact": "Elin Subouth",
+    "billing_email": "ap@treithridge.example",
+    "company_number": "CN-22499",
+    "name": "Treithridge",
+    "phone": "555-0155",
+    "po_number": "PO-3730",
+    "registered_address": "35 Example Road",
+    "tax_id": "EX-TAX-342367"
+  },
+  "lines": [
+    {
+      "discount_percent": "0",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "60",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Treithridge",
+  "signatories": [
+    {
+      "email": "elin.subouth@treithridge.example",
+      "name": "Elin Subouth",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rhea.jathkia@stroudline.example",
+      "name": "Rhea Jathkia",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Treithridge only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-STRO-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Stroudline Dental Inc.",
+    "seller_name": "Stroudline Dental",
+    "use_case": "Analytics for Treithridge"
+  }
+}

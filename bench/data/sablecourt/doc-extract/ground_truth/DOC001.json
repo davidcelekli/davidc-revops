@@ -1,0 +1,77 @@
+{
+  "account_id": "A00013",
+  "contract_id": "K000762",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC001",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 49558.68
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Naskford"
+    },
+    "discount": {
+      "page": 1,
+      "value": 15.4
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-05-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 58580.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 49558.68
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2026-08-19"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 3
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-06-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 49558.68
+    }
+  },
+  "file": "documents/DOC001.pdf",
+  "format": "pdf",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "renewal_date"
+  ],
+  "title": "Order Form - Naskford"
+}

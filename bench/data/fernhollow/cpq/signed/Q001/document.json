@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Devmark LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dov Prufy",
+      "email": "dov.prufy@devmark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Greer Fouxseirn",
+      "email": "greer.fouxseirn@fernhollow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "234f0cf799c32e0f63611927913d81f35b8a995423fe20724770b17273356112",
+    "document.html": "b7cd21448b3b193bb5902d91fb5693953837971f78b2e559063ff270b518a093",
+    "document.pdf": "c761e76a1c243e22eb3d3fd0cdb69c98af6cef1bacb37aeabdb48eea22efafd9"
+  },
+  "replaced_characters": []
+}

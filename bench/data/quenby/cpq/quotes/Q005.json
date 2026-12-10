@@ -1,0 +1,57 @@
+{
+  "currency": "CAD",
+  "customer": {
+    "billing_address": "34 Example Road",
+    "billing_contact": "Ulla Gialtstalt",
+    "billing_email": "ap@leiskcraft.example",
+    "company_number": "CN-37768",
+    "name": "Leiskcraft LLC",
+    "phone": "555-0114",
+    "po_number": "PO-9255",
+    "registered_address": "2 Example Road",
+    "tax_id": "EX-TAX-500910"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "44",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Leiskcraft LLC",
+  "signatories": [
+    {
+      "email": "ulla.gialtstalt@leiskcraft.example",
+      "name": "Ulla Gialtstalt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "milo.sotou@quenby.example",
+      "name": "Milo Sotou",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Leiskcraft LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-QUEN-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CA",
+    "seller_legal_name": "Quenby Managed IT Inc.",
+    "seller_name": "Quenby Managed IT",
+    "use_case": "Compliance for Leiskcraft LLC"
+  }
+}

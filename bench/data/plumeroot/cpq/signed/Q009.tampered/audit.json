@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PLUM-Q009",
+      "quote_sha256": "4a7538ace4d04439951a9e32cdda5a59321cb1ff3022cdbb185ff5e57626487c",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Una Pryssgria",
+          "email": "una.pryssgria@quyrkbrou.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Teo Meirkvyss",
+          "email": "teo.meirkvyss@plumeroot.example"
+        }
+      ],
+      "document_sha256": "e15be8dfc7c1f203f71ee85d414b1d4901ebaacb4ce27cbd0b16cbb1277da48e",
+      "manifest_sha256": "96414eb1766374d76f7fe051d26255caed846d3442936554ffc0d10ee526089d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "bf916f8e7442e746979942a20da118a2c9587dbba145f5e40730990338b87b54"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Una Pryssgria",
+      "email": "una.pryssgria@quyrkbrou.example",
+      "signature_text": "Una Pryssgria",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "e15be8dfc7c1f203f71ee85d414b1d4901ebaacb4ce27cbd0b16cbb1277da48e",
+      "manifest_sha256": "96414eb1766374d76f7fe051d26255caed846d3442936554ffc0d10ee526089d",
+      "prev_hash": "bf916f8e7442e746979942a20da118a2c9587dbba145f5e40730990338b87b54",
+      "hash": "57b19fcb83095137da8bceae7196728f782c0647c86ed4a37f43896afbff26d6"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Teo Meirkvyss",
+      "email": "teo.meirkvyss@plumeroot.example",
+      "signature_text": "Teo Meirkvyss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e15be8dfc7c1f203f71ee85d414b1d4901ebaacb4ce27cbd0b16cbb1277da48e",
+      "manifest_sha256": "96414eb1766374d76f7fe051d26255caed846d3442936554ffc0d10ee526089d",
+      "prev_hash": "57b19fcb83095137da8bceae7196728f782c0647c86ed4a37f43896afbff26d6",
+      "hash": "4f31cc61f88a199be50bc2e1ab3581d83b6a9a2d380d08c1926f2fe0eea8389f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e15be8dfc7c1f203f71ee85d414b1d4901ebaacb4ce27cbd0b16cbb1277da48e",
+      "manifest_sha256": "96414eb1766374d76f7fe051d26255caed846d3442936554ffc0d10ee526089d",
+      "prev_hash": "4f31cc61f88a199be50bc2e1ab3581d83b6a9a2d380d08c1926f2fe0eea8389f",
+      "hash": "75fe73b5b5a52a1a1e90f802e277e3708c22ef6bd0e11f595ae3a422c466817e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "08075da25bae15c11bde97e3707bd5a1a4b9a5f92d1555cccd99b67103f363c6",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e15be8dfc7c1f203f71ee85d414b1d4901ebaacb4ce27cbd0b16cbb1277da48e",
+      "manifest_sha256": "96414eb1766374d76f7fe051d26255caed846d3442936554ffc0d10ee526089d",
+      "prev_hash": "75fe73b5b5a52a1a1e90f802e277e3708c22ef6bd0e11f595ae3a422c466817e",
+      "hash": "b6264f4612111f6b4bbeba0a4f0f91d76834867ea92f07938c4cc76b4487e6b7"
+    }
+  ]
+}

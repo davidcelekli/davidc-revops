@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-OMBR-Q004",
+      "quote_sha256": "cbc9a6a39efa07001a21630d0a2daf4a5e01e5d2bce1869ec849e4ad7f2b9cc1",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Vero Terquoun",
+          "email": "vero.terquoun@leirysk.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Kit Theimciav",
+          "email": "kit.theimciav@ombrefield.example"
+        }
+      ],
+      "document_sha256": "eebaf9d46cefb9e1732fdf70e1eaf84b060841da32d61361f56227e328d30956",
+      "manifest_sha256": "6f999ac3466fcedfd3b4be2eeaa409cb056b18c2b1152fe7b743fec5e5f4856c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "fcdfc123a347b6f624dc1db089a7eb548c413b4548c7154ac1704ef209ec9716"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Vero Terquoun",
+      "email": "vero.terquoun@leirysk.example",
+      "signature_text": "Vero Terquoun",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "eebaf9d46cefb9e1732fdf70e1eaf84b060841da32d61361f56227e328d30956",
+      "manifest_sha256": "6f999ac3466fcedfd3b4be2eeaa409cb056b18c2b1152fe7b743fec5e5f4856c",
+      "prev_hash": "fcdfc123a347b6f624dc1db089a7eb548c413b4548c7154ac1704ef209ec9716",
+      "hash": "43974adfb24c16204cf1f3bd0c9d77ca14e3539552e5deab66780de4911555fc"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Kit Theimciav",
+      "email": "kit.theimciav@ombrefield.example",
+      "signature_text": "Kit Theimciav",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "eebaf9d46cefb9e1732fdf70e1eaf84b060841da32d61361f56227e328d30956",
+      "manifest_sha256": "6f999ac3466fcedfd3b4be2eeaa409cb056b18c2b1152fe7b743fec5e5f4856c",
+      "prev_hash": "43974adfb24c16204cf1f3bd0c9d77ca14e3539552e5deab66780de4911555fc",
+      "hash": "ffc770378ae96672c7ce4843703eb1ab85fbb47c46d9b3a7fa19cd2abb3f8290"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "eebaf9d46cefb9e1732fdf70e1eaf84b060841da32d61361f56227e328d30956",
+      "manifest_sha256": "6f999ac3466fcedfd3b4be2eeaa409cb056b18c2b1152fe7b743fec5e5f4856c",
+      "prev_hash": "ffc770378ae96672c7ce4843703eb1ab85fbb47c46d9b3a7fa19cd2abb3f8290",
+      "hash": "e34345fb9a14aad302e9a1f7bd71b701d21da656344f5a2477ab1725dccdfce2"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "0f82eb10e33b4cda95ca8d27e7bf6df7bba12bc0968f1504332c5ac8e11a0f93",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "eebaf9d46cefb9e1732fdf70e1eaf84b060841da32d61361f56227e328d30956",
+      "manifest_sha256": "6f999ac3466fcedfd3b4be2eeaa409cb056b18c2b1152fe7b743fec5e5f4856c",
+      "prev_hash": "e34345fb9a14aad302e9a1f7bd71b701d21da656344f5a2477ab1725dccdfce2",
+      "hash": "fb8d66a56501df6442a9b2ce2cc614167a3f4a8ce878c67f720b814ab35fb70d"
+    }
+  ]
+}

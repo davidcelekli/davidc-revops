@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Vusworks",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Mael Tifiar",
+      "email": "mael.tifiar@vusworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vida Zyprouth",
+      "email": "vida.zyprouth@harrowgate.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "929278a6bdd49578db6ed9140345aeec186023fb05f0302232aec678dd11d416",
+    "document.html": "529d4d23cb8e9f0aa7852313420fd5d7c4934b4876d567e3a8b06aac1b8b2d72",
+    "document.pdf": "a1b500f896750294bb672ebe5d1363d83743e1837e453f6f010f7c1a483f5948"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,77 @@
+{
+  "account_id": "A00034",
+  "contract_id": "K000043",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC003",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 441474.88
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Raendlan plc"
+    },
+    "discount": {
+      "page": 1,
+      "value": 9.8
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2024-12-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 489440.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 441474.88
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2022-12-21"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 5
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2023-01-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 882949.76
+    }
+  },
+  "file": "documents/DOC003.pdf",
+  "format": "pdf",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "renewal_date"
+  ],
+  "title": "Order Form - Raendlan plc"
+}

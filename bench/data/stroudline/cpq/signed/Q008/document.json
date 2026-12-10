@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shialine",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dace Wybu",
+      "email": "dace.wybu@shialine.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Quin Jopou",
+      "email": "quin.jopou@stroudline.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "9492f73bdcabdafc9321ec5e025ac2db2a949966757995666eca8c40f2a17c2f",
+    "document.html": "1d6d736988507b8360c65d9a973e2ab632dacfc52b37de94302df9ac823057bc",
+    "document.pdf": "9acbfb9c10cb5a8f924c4c460310a01c3942d8d83b06a9bfd8de1b0e918e7144"
+  },
+  "replaced_characters": []
+}

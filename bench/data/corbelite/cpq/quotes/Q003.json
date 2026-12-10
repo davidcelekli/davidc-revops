@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "13 Example Road",
+    "billing_contact": "Yves Pultbolt",
+    "billing_email": "ap@haesspro.example",
+    "company_number": "CN-10055",
+    "name": "Haesspro BV",
+    "phone": "555-0101",
+    "po_number": "PO-3495",
+    "registered_address": "6 Example Road",
+    "tax_id": "EX-TAX-258500"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "SVC-CONTRACT"
+    },
+    {
+      "quantity": "50",
+      "sku": "SVC-UNIT"
+    }
+  ],
+  "name": "Order form: Haesspro BV",
+  "signatories": [
+    {
+      "email": "yves.pultbolt@haesspro.example",
+      "name": "Yves Pultbolt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "yves.gubei@corbelite.example",
+      "name": "Yves Gubei",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Haesspro BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CORB-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Corbelite Systems Inc.",
+    "seller_name": "Corbelite Systems",
+    "use_case": "Automation for Haesspro BV"
+  }
+}

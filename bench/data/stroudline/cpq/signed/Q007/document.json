@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Fyrkcraft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Vida Jialtdaesk",
+      "email": "vida.jialtdaesk@fyrkcraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Nell Hosgren",
+      "email": "nell.hosgren@stroudline.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "7e1eafb411336378afe8b774c03c828c8408e05cd8c308e8c666d9246310887a",
+    "document.html": "b1b0e41b6c2a32a045e1afe9186e4fb9f87eac833e70062b2d2e9ecf2ac91fce",
+    "document.pdf": "9e27e0021adf4d5375763e8f2fdb30edfc850a38de496796e0714a58f288665a"
+  },
+  "replaced_characters": []
+}

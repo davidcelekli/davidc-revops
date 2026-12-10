@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Dryvshae",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Orin Vaereisk",
+      "email": "orin.vaereisk@dryvshae.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Pia Quiazaesk",
+      "email": "pia.quiazaesk@lumenquay.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "65cffdaae265e69c42a07600cbbd46c33491ed60bb15f345c5d3ed995b6235bc",
+    "document.html": "fd6fb3fc4fa332eeb42c6292edaab4a6d1ef20296301e0b04d18f756f1e9161c",
+    "document.pdf": "7428d32507e64411735c8979626ed211e3c10ac8b80c078214878fa020b4e46e"
+  },
+  "replaced_characters": []
+}

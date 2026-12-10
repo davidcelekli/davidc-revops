@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Kymgresk",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Gil Prugre",
+      "email": "gil.prugre@kymgresk.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Pia Thideilt",
+      "email": "pia.thideilt@vexarbor.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "20246a5669f8015fd747db4e025a6ff2983454ea009e569c9f874772d5656895",
+    "document.html": "7ac5c9b28f2d95ec1d17cb591e9f4e096581b4658e88ebc90942bc1b62e81338",
+    "document.pdf": "ae990df6ed31b44a9fec7a47544a62cea374a72430f7d5f5657bac8699417289"
+  },
+  "replaced_characters": []
+}

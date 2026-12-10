@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-FERN-Q004",
+      "quote_sha256": "2340830bd102d5b5400698f7c6c9b566c81c28fa96005b6969d4f1c5cdc5be8d",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Otto Hendrind",
+          "email": "otto.hendrind@pyshub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ivo Stawoth",
+          "email": "ivo.stawoth@fernhollow.example"
+        }
+      ],
+      "document_sha256": "b3f4bfa355687b65201faac69aca6d022db4166eb0a57a6031970dddc32dcae8",
+      "manifest_sha256": "612f71e2dfb5c06e035c149391f01100d3a062273922673ccdd744f559a198ea",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "7e77c3ce8097ec43a53e48cd559540a4753a41f0516a5db533b5b13f21f47b0d"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Otto Hendrind",
+      "email": "otto.hendrind@pyshub.example",
+      "signature_text": "Otto Hendrind",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "b3f4bfa355687b65201faac69aca6d022db4166eb0a57a6031970dddc32dcae8",
+      "manifest_sha256": "612f71e2dfb5c06e035c149391f01100d3a062273922673ccdd744f559a198ea",
+      "prev_hash": "7e77c3ce8097ec43a53e48cd559540a4753a41f0516a5db533b5b13f21f47b0d",
+      "hash": "13012d0522004ab420b9dd0b3e31eefa147efe2f4ef40b0d3a1a3637162cff9d"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ivo Stawoth",
+      "email": "ivo.stawoth@fernhollow.example",
+      "signature_text": "Ivo Stawoth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b3f4bfa355687b65201faac69aca6d022db4166eb0a57a6031970dddc32dcae8",
+      "manifest_sha256": "612f71e2dfb5c06e035c149391f01100d3a062273922673ccdd744f559a198ea",
+      "prev_hash": "13012d0522004ab420b9dd0b3e31eefa147efe2f4ef40b0d3a1a3637162cff9d",
+      "hash": "44c8bddcf9e515ef07581eb926460baefbf36ac04354078e5ff0920c76f1285c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b3f4bfa355687b65201faac69aca6d022db4166eb0a57a6031970dddc32dcae8",
+      "manifest_sha256": "612f71e2dfb5c06e035c149391f01100d3a062273922673ccdd744f559a198ea",
+      "prev_hash": "44c8bddcf9e515ef07581eb926460baefbf36ac04354078e5ff0920c76f1285c",
+      "hash": "e80c3e67b01477d9beaf96bfb19771924ff869cf71cac72e99bbe57ae02d4f9e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "6626b3aab309f74c4521fcd00558b70286d111ac105048f96f3fbf28bf3d07e7",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b3f4bfa355687b65201faac69aca6d022db4166eb0a57a6031970dddc32dcae8",
+      "manifest_sha256": "612f71e2dfb5c06e035c149391f01100d3a062273922673ccdd744f559a198ea",
+      "prev_hash": "e80c3e67b01477d9beaf96bfb19771924ff869cf71cac72e99bbe57ae02d4f9e",
+      "hash": "428f0297447d895142c4fe267c05203fdf5eb9a66ade0964498fd4602a087726"
+    }
+  ]
+}

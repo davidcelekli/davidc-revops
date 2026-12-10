@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KEST-Q007",
+      "quote_sha256": "8c0fa8c790d7bea3e5445d2449443f8a63464c50c89db062ca15a96d3d89651c",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Lene Jisstha",
+          "email": "lene.jisstha@trialtzae.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Keld Miltliask",
+          "email": "keld.miltliask@kestrelane.example"
+        }
+      ],
+      "document_sha256": "585acb347a2659ff43974dbbe7c8de70ce44ae7aab9c6fb0290babd941030b9d",
+      "manifest_sha256": "433b60dc17dd6fa37f4036f05f1b5d6984f96f8509e777d4102ec2acef017ae8",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "544af3805ada7655c466bc9a7547babad58d2724939a66e4b75fd2a13015c5f4"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Lene Jisstha",
+      "email": "lene.jisstha@trialtzae.example",
+      "signature_text": "Lene Jisstha",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "585acb347a2659ff43974dbbe7c8de70ce44ae7aab9c6fb0290babd941030b9d",
+      "manifest_sha256": "433b60dc17dd6fa37f4036f05f1b5d6984f96f8509e777d4102ec2acef017ae8",
+      "prev_hash": "544af3805ada7655c466bc9a7547babad58d2724939a66e4b75fd2a13015c5f4",
+      "hash": "a5eba956b8768b2ce99e6aa9e943d550569063e9091fe6b732a7bc145ea26dba"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Keld Miltliask",
+      "email": "keld.miltliask@kestrelane.example",
+      "signature_text": "Keld Miltliask",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "585acb347a2659ff43974dbbe7c8de70ce44ae7aab9c6fb0290babd941030b9d",
+      "manifest_sha256": "433b60dc17dd6fa37f4036f05f1b5d6984f96f8509e777d4102ec2acef017ae8",
+      "prev_hash": "a5eba956b8768b2ce99e6aa9e943d550569063e9091fe6b732a7bc145ea26dba",
+      "hash": "dde0e2d0a383a3a66d96f44f74a84d68efe7c684a57cc6e3fe4035ffed24ecc0"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "585acb347a2659ff43974dbbe7c8de70ce44ae7aab9c6fb0290babd941030b9d",
+      "manifest_sha256": "433b60dc17dd6fa37f4036f05f1b5d6984f96f8509e777d4102ec2acef017ae8",
+      "prev_hash": "dde0e2d0a383a3a66d96f44f74a84d68efe7c684a57cc6e3fe4035ffed24ecc0",
+      "hash": "62b8d0f3ce42de64868a4b076575f4db299e966654e245b7f332473854853edf"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c7e4529687c290c9b3c54f2380bdcf60ec4ca895657cec320209f7f44dc2a225",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "585acb347a2659ff43974dbbe7c8de70ce44ae7aab9c6fb0290babd941030b9d",
+      "manifest_sha256": "433b60dc17dd6fa37f4036f05f1b5d6984f96f8509e777d4102ec2acef017ae8",
+      "prev_hash": "62b8d0f3ce42de64868a4b076575f4db299e966654e245b7f332473854853edf",
+      "hash": "490d6766853207dd02a2ea8dde2291d6bd402de20faaabd1d3e3a980e63bae82"
+    }
+  ]
+}

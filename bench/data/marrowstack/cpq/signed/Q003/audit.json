@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MARR-Q003",
+      "quote_sha256": "5ba29571ffe0022ca71e81d83d1d63cfabf43946a80f58583bef167f74789343",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Xan Feishae",
+          "email": "xan.feishae@querncraft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Tamsin Pintrei",
+          "email": "tamsin.pintrei@marrowstack.example"
+        }
+      ],
+      "document_sha256": "85052b6ae9ff07eec12ff99c8480f4fcd6d015b07dba6fca94b155d0132f1b80",
+      "manifest_sha256": "8119b97f00404b9f29f600979640570cc6cc92146f96d3c45c215e6d2c74d029",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "2d0072d8f7868b61af6751f76cbfdb4902a6364db596e4cbe38f238141cde56d"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Xan Feishae",
+      "email": "xan.feishae@querncraft.example",
+      "signature_text": "Xan Feishae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "85052b6ae9ff07eec12ff99c8480f4fcd6d015b07dba6fca94b155d0132f1b80",
+      "manifest_sha256": "8119b97f00404b9f29f600979640570cc6cc92146f96d3c45c215e6d2c74d029",
+      "prev_hash": "2d0072d8f7868b61af6751f76cbfdb4902a6364db596e4cbe38f238141cde56d",
+      "hash": "810b5b0d6caac8390e144c34da3060b41bfce3299443a6a081b2128bb4a9201e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Tamsin Pintrei",
+      "email": "tamsin.pintrei@marrowstack.example",
+      "signature_text": "Tamsin Pintrei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "85052b6ae9ff07eec12ff99c8480f4fcd6d015b07dba6fca94b155d0132f1b80",
+      "manifest_sha256": "8119b97f00404b9f29f600979640570cc6cc92146f96d3c45c215e6d2c74d029",
+      "prev_hash": "810b5b0d6caac8390e144c34da3060b41bfce3299443a6a081b2128bb4a9201e",
+      "hash": "9cf69f457e41fbd15c8a745669bedf8ee713f516c59172342ce0e35581df64e7"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "85052b6ae9ff07eec12ff99c8480f4fcd6d015b07dba6fca94b155d0132f1b80",
+      "manifest_sha256": "8119b97f00404b9f29f600979640570cc6cc92146f96d3c45c215e6d2c74d029",
+      "prev_hash": "9cf69f457e41fbd15c8a745669bedf8ee713f516c59172342ce0e35581df64e7",
+      "hash": "e350e48a168447067b36362b19cda21a196e30a1ac29b490c736c34647c15fdc"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "44e0fae1a8fc1496fe45a6bf522b9f2444555c3b44381cc9873584e655cd4c28",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "85052b6ae9ff07eec12ff99c8480f4fcd6d015b07dba6fca94b155d0132f1b80",
+      "manifest_sha256": "8119b97f00404b9f29f600979640570cc6cc92146f96d3c45c215e6d2c74d029",
+      "prev_hash": "e350e48a168447067b36362b19cda21a196e30a1ac29b490c736c34647c15fdc",
+      "hash": "cda1c73c4c58949ed0959272796ae92c8e8cf8ace2b03509beafdad28b295668"
+    }
+  ]
+}

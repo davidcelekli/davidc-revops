@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "63 Example Road",
+    "billing_contact": "Lark Shibalt",
+    "billing_email": "ap@nirkwan.example",
+    "company_number": "CN-79151",
+    "name": "Nirkwan",
+    "phone": "555-0156",
+    "po_number": "PO-9930",
+    "registered_address": "21 Example Road",
+    "tax_id": "EX-TAX-892963"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "46",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Nirkwan",
+  "signatories": [
+    {
+      "email": "lark.shibalt@nirkwan.example",
+      "name": "Lark Shibalt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "lene.miathstiax@oddfathom.example",
+      "name": "Lene Miathstiax",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Nirkwan only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ODDF-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Oddfathom Inc.",
+    "seller_name": "Oddfathom",
+    "use_case": "Analytics for Nirkwan"
+  }
+}

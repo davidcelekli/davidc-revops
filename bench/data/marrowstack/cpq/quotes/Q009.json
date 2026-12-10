@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "35 Example Road",
+    "billing_contact": "Hollis Waessmaesk",
+    "billing_email": "ap@piwell.example",
+    "company_number": "CN-94420",
+    "name": "Piwell",
+    "phone": "555-0107",
+    "po_number": "PO-6706",
+    "registered_address": "63 Example Road",
+    "tax_id": "EX-TAX-908617"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "39",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Piwell",
+  "signatories": [
+    {
+      "email": "hollis.waessmaesk@piwell.example",
+      "name": "Hollis Waessmaesk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bram.prathfy@marrowstack.example",
+      "name": "Bram Prathfy",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Piwell only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MARR-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Marrowstack Cloud Inc.",
+    "seller_name": "Marrowstack Cloud",
+    "use_case": "Analytics for Piwell"
+  }
+}

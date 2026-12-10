@@ -1,0 +1,71 @@
+{
+  "account_id": "A00040",
+  "contract_id": "K000045",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC008",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 4359.76
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Colline SA"
+    },
+    "discount": {
+      "page": 1,
+      "value": 18.9
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2028-01-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 5375.78
+    },
+    "net_price": {
+      "page": 1,
+      "value": 4359.76
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2026-01-11"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-02-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 8719.52
+    }
+  },
+  "file": "documents/DOC008.pdf",
+  "format": "pdf",
+  "hazard": "two_column",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Colline SA"
+}

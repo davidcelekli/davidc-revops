@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Haeline",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Orin Myssta",
+      "email": "orin.myssta@haeline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wilf Troquei",
+      "email": "wilf.troquei@vexarbor.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "6ee918c269dcfb712bc6ca4da2fd2c62321ce3968e25567a85a022de6b616252",
+    "document.html": "5cbad21315d049c1dd5d364cae74f712621a3bd8f7798efba14a7080078af188",
+    "document.pdf": "53b6e006e2ea3e8675f0fa71e639341cb3ec46d1c6244cd902331f53af0e4c00"
+  },
+  "replaced_characters": []
+}

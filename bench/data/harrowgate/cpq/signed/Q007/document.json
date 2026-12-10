@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Trussra Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fenn Drecia",
+      "email": "fenn.drecia@trussra.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Amos Nyndbrou",
+      "email": "amos.nyndbrou@harrowgate.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "b8b390d7b24e1ca1bcea9b2f1a04fa3d795a87bf2a0794d730c06f48f6cdef94",
+    "document.html": "1e25c724c46ee7961364df8eb83984366a7eb84e0c259b3b119543ab9ad4b3c5",
+    "document.pdf": "76e23a93660d95b0ba6fd2e21c22b1b56348a4a58e197fea0267c39e3a1b91b3"
+  },
+  "replaced_characters": []
+}

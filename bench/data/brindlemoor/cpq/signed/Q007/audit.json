@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BRIN-Q007",
+      "quote_sha256": "09cb2abe604247ac7984912fced3b8f36b7bbf204661a2be11fba5f914785dd9",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Calla Grugrerk",
+          "email": "calla.grugrerk@shanbase.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bram Stuner",
+          "email": "bram.stuner@brindlemoor.example"
+        }
+      ],
+      "document_sha256": "85f492b5d0eb53f465e22296e3d9df2d9e352c50fe5797a53353abfc690e49e6",
+      "manifest_sha256": "8638a53e7ee47bc9f947ea9457e4c2395377da18c35be1a4ea85250e0d321367",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "3b00eaedc8f3e5c612d94cdd321f2af750327816d94572396d274228761c3bc1"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Calla Grugrerk",
+      "email": "calla.grugrerk@shanbase.example",
+      "signature_text": "Calla Grugrerk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "85f492b5d0eb53f465e22296e3d9df2d9e352c50fe5797a53353abfc690e49e6",
+      "manifest_sha256": "8638a53e7ee47bc9f947ea9457e4c2395377da18c35be1a4ea85250e0d321367",
+      "prev_hash": "3b00eaedc8f3e5c612d94cdd321f2af750327816d94572396d274228761c3bc1",
+      "hash": "6eafc1c252d19389f23a1959393a9f3b0a8bf95dc3788caa03e940f3c5659d86"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bram Stuner",
+      "email": "bram.stuner@brindlemoor.example",
+      "signature_text": "Bram Stuner",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "85f492b5d0eb53f465e22296e3d9df2d9e352c50fe5797a53353abfc690e49e6",
+      "manifest_sha256": "8638a53e7ee47bc9f947ea9457e4c2395377da18c35be1a4ea85250e0d321367",
+      "prev_hash": "6eafc1c252d19389f23a1959393a9f3b0a8bf95dc3788caa03e940f3c5659d86",
+      "hash": "2445ae04b2b88669563a8105604af33a1d2ab7f916777359e90381b9d06ec17d"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "85f492b5d0eb53f465e22296e3d9df2d9e352c50fe5797a53353abfc690e49e6",
+      "manifest_sha256": "8638a53e7ee47bc9f947ea9457e4c2395377da18c35be1a4ea85250e0d321367",
+      "prev_hash": "2445ae04b2b88669563a8105604af33a1d2ab7f916777359e90381b9d06ec17d",
+      "hash": "d3b8f9411c5c0afe6e039850c419ebf9177f532d82e75b9b18276d8754e65d9c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "49fe6e6cdcfee1227bf37507d3c09a6b97169b04ce249ad667e71e10c1f65c03",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "85f492b5d0eb53f465e22296e3d9df2d9e352c50fe5797a53353abfc690e49e6",
+      "manifest_sha256": "8638a53e7ee47bc9f947ea9457e4c2395377da18c35be1a4ea85250e0d321367",
+      "prev_hash": "d3b8f9411c5c0afe6e039850c419ebf9177f532d82e75b9b18276d8754e65d9c",
+      "hash": "eec14f222cac9ad7e0b97dd487748c359b6da40d6c73a46a269c136255222f93"
+    }
+  ]
+}

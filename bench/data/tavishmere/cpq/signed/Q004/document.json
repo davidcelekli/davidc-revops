@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Biabase",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hollis Noudael",
+      "email": "hollis.noudael@biabase.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Juno Thaeras",
+      "email": "juno.thaeras@tavishmere.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "caf154fd6214e57130ba67a8a54ff9597ec55af9cf903651832d32aece4d1d2a",
+    "document.html": "088068494664a3259a01a7c4df4f0c644be2614e8efe9237457c2fbbcf2835f7",
+    "document.pdf": "5536dec9ef1e21304d5bb92335ffbeaab6993e74aedee8eb19b81d7d36644f17"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HARR-Q004",
+      "quote_sha256": "b1b462c6f7a6092df1bbf2c37f31e4c434252acfbe4063245977ae2e51452016",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Soren Bisquar",
+          "email": "soren.bisquar@braloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Greer Leirkaerk",
+          "email": "greer.leirkaerk@harrowgate.example"
+        }
+      ],
+      "document_sha256": "755f9e05149d95b436b9245b2c9103dd0ed5dbd9dce64a8edcad664f6c039f3a",
+      "manifest_sha256": "114635050ed1a9a7eeda9836e2c2ce8e72aa1e1abfbc0f8f19b09518377cba09",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8e12c14972bfc05fad843962e63d8c0948b0c56dca6a2f0bbec66f5ed8e9f678"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Soren Bisquar",
+      "email": "soren.bisquar@braloft.example",
+      "signature_text": "Soren Bisquar",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "755f9e05149d95b436b9245b2c9103dd0ed5dbd9dce64a8edcad664f6c039f3a",
+      "manifest_sha256": "114635050ed1a9a7eeda9836e2c2ce8e72aa1e1abfbc0f8f19b09518377cba09",
+      "prev_hash": "8e12c14972bfc05fad843962e63d8c0948b0c56dca6a2f0bbec66f5ed8e9f678",
+      "hash": "d865fe647aa9f4faf3064e3abdc7e78e3bea1fa0c6df1cfb386ca3bd5c9e8440"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Greer Leirkaerk",
+      "email": "greer.leirkaerk@harrowgate.example",
+      "signature_text": "Greer Leirkaerk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "755f9e05149d95b436b9245b2c9103dd0ed5dbd9dce64a8edcad664f6c039f3a",
+      "manifest_sha256": "114635050ed1a9a7eeda9836e2c2ce8e72aa1e1abfbc0f8f19b09518377cba09",
+      "prev_hash": "d865fe647aa9f4faf3064e3abdc7e78e3bea1fa0c6df1cfb386ca3bd5c9e8440",
+      "hash": "3565b01045261aa6e6629083fa03d7d8aefd88a56ec3fa72813570ec3ac19d95"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "755f9e05149d95b436b9245b2c9103dd0ed5dbd9dce64a8edcad664f6c039f3a",
+      "manifest_sha256": "114635050ed1a9a7eeda9836e2c2ce8e72aa1e1abfbc0f8f19b09518377cba09",
+      "prev_hash": "3565b01045261aa6e6629083fa03d7d8aefd88a56ec3fa72813570ec3ac19d95",
+      "hash": "7b2c5169abf8d9e1b5e8e035cf882c065e765c8cc71f069f1a639eb6ffba956c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "676f619140a17e045699f4ea8ed25a3e92770f8fc289775c44ca1b7cd1d7b820",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "755f9e05149d95b436b9245b2c9103dd0ed5dbd9dce64a8edcad664f6c039f3a",
+      "manifest_sha256": "114635050ed1a9a7eeda9836e2c2ce8e72aa1e1abfbc0f8f19b09518377cba09",
+      "prev_hash": "7b2c5169abf8d9e1b5e8e035cf882c065e765c8cc71f069f1a639eb6ffba956c",
+      "hash": "21701f8adf873c51fcff3c4e4b39e008dd669148d8038e5a80d99b358bad6f9b"
+    }
+  ]
+}

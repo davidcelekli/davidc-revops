@@ -1,0 +1,74 @@
+{
+  "account_id": "A00145",
+  "contract_id": "K000503",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC001",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 555293.51
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Colstack"
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-01-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 555293.51
+    },
+    "net_price": {
+      "page": 1,
+      "value": 555293.51
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 30
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2025-01-06"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 45"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 5
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2025-02-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 1110587.02
+    }
+  },
+  "file": "documents/DOC001.pdf",
+  "format": "pdf",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "discount",
+    "free_months",
+    "non_standard_clauses",
+    "renewal_date"
+  ],
+  "title": "Order Form - Colstack"
+}

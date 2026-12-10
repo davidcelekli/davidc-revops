@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KEST-Q003",
+      "quote_sha256": "a2208e0640b258d0992f273fbe16fa015d61d0eaf553e22d3fb3380b23f61104",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Tamsin Quagouss",
+          "email": "tamsin.quagouss@gritry.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Odo Treitrev",
+          "email": "odo.treitrev@kestrelane.example"
+        }
+      ],
+      "document_sha256": "b533bc0dda76eb85319e23b895bf1771eb8b82d5d5efc872156f728817b18f3b",
+      "manifest_sha256": "245eb310fbc8be2b03823681a5c5e7c36bc997e24f2581db51a9ee7ba3a40754",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0c47dede0eef20a955fee1d802c67c94c4cb933474d3aff5c9ba12280e4ea7b0"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Tamsin Quagouss",
+      "email": "tamsin.quagouss@gritry.example",
+      "signature_text": "Tamsin Quagouss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "b533bc0dda76eb85319e23b895bf1771eb8b82d5d5efc872156f728817b18f3b",
+      "manifest_sha256": "245eb310fbc8be2b03823681a5c5e7c36bc997e24f2581db51a9ee7ba3a40754",
+      "prev_hash": "0c47dede0eef20a955fee1d802c67c94c4cb933474d3aff5c9ba12280e4ea7b0",
+      "hash": "6d636a822f7215912439b47f193f7e709b4c5a8c452e833893a60652e3757402"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Odo Treitrev",
+      "email": "odo.treitrev@kestrelane.example",
+      "signature_text": "Odo Treitrev",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b533bc0dda76eb85319e23b895bf1771eb8b82d5d5efc872156f728817b18f3b",
+      "manifest_sha256": "245eb310fbc8be2b03823681a5c5e7c36bc997e24f2581db51a9ee7ba3a40754",
+      "prev_hash": "6d636a822f7215912439b47f193f7e709b4c5a8c452e833893a60652e3757402",
+      "hash": "6a11159894a908e47979da4be32b6580cd9d4f407e409986c07a02b070df7422"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b533bc0dda76eb85319e23b895bf1771eb8b82d5d5efc872156f728817b18f3b",
+      "manifest_sha256": "245eb310fbc8be2b03823681a5c5e7c36bc997e24f2581db51a9ee7ba3a40754",
+      "prev_hash": "6a11159894a908e47979da4be32b6580cd9d4f407e409986c07a02b070df7422",
+      "hash": "76e6a55f52005d5f1f69d582364c45fb9098b71032749197b3f0e99a503c67d5"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ed330fd1a3c68d3790cd7b394d6621d62bae1e4f321899a50f084cceeb4770ba",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b533bc0dda76eb85319e23b895bf1771eb8b82d5d5efc872156f728817b18f3b",
+      "manifest_sha256": "245eb310fbc8be2b03823681a5c5e7c36bc997e24f2581db51a9ee7ba3a40754",
+      "prev_hash": "76e6a55f52005d5f1f69d582364c45fb9098b71032749197b3f0e99a503c67d5",
+      "hash": "42c1048caa8d679e326fa2c962e2bc03f93304f57c8108a8afad9e6480bab690"
+    }
+  ]
+}

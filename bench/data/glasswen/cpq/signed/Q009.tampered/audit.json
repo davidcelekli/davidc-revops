@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-GLAS-Q009",
+      "quote_sha256": "90fbf4d07583f05416cd7dafa7c1e307385889a17417de5275159ec14c32f983",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Pia Lelyv",
+          "email": "pia.lelyv@jenpoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Lene Leixress",
+          "email": "lene.leixress@glasswen.example"
+        }
+      ],
+      "document_sha256": "626c80fc9484ef34955f179ad2cfa9fdcaf76b582585080cb227b402cdd7c86f",
+      "manifest_sha256": "ad346f7ffbf2cd9edde255305f8c9ceda78f6d13f6642dc5bd0ba2558ea4fbb5",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "bd47e6556a2f2457c794cf4d0535199ca33c1718f7f9d2962d7bea8b828926fc"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Pia Lelyv",
+      "email": "pia.lelyv@jenpoint.example",
+      "signature_text": "Pia Lelyv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "626c80fc9484ef34955f179ad2cfa9fdcaf76b582585080cb227b402cdd7c86f",
+      "manifest_sha256": "ad346f7ffbf2cd9edde255305f8c9ceda78f6d13f6642dc5bd0ba2558ea4fbb5",
+      "prev_hash": "bd47e6556a2f2457c794cf4d0535199ca33c1718f7f9d2962d7bea8b828926fc",
+      "hash": "95a5c80a18d1066cde347ec227953449205095605b3367c8a6786fd884cfa1b3"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Lene Leixress",
+      "email": "lene.leixress@glasswen.example",
+      "signature_text": "Lene Leixress",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "626c80fc9484ef34955f179ad2cfa9fdcaf76b582585080cb227b402cdd7c86f",
+      "manifest_sha256": "ad346f7ffbf2cd9edde255305f8c9ceda78f6d13f6642dc5bd0ba2558ea4fbb5",
+      "prev_hash": "95a5c80a18d1066cde347ec227953449205095605b3367c8a6786fd884cfa1b3",
+      "hash": "ba8e9c84425514e572290f6fc4317c408a4a1fbf34622768022f7de81ad35762"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "626c80fc9484ef34955f179ad2cfa9fdcaf76b582585080cb227b402cdd7c86f",
+      "manifest_sha256": "ad346f7ffbf2cd9edde255305f8c9ceda78f6d13f6642dc5bd0ba2558ea4fbb5",
+      "prev_hash": "ba8e9c84425514e572290f6fc4317c408a4a1fbf34622768022f7de81ad35762",
+      "hash": "74282ca871bac3a6d5485918937346de31b2803d932e7ccdfe3bc11d0bd8fa21"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "9e8a54bb7147c9ffab8001b5975a9ae00d9b4ccdd777aa5880b7cffda1713767",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "626c80fc9484ef34955f179ad2cfa9fdcaf76b582585080cb227b402cdd7c86f",
+      "manifest_sha256": "ad346f7ffbf2cd9edde255305f8c9ceda78f6d13f6642dc5bd0ba2558ea4fbb5",
+      "prev_hash": "74282ca871bac3a6d5485918937346de31b2803d932e7ccdfe3bc11d0bd8fa21",
+      "hash": "b54905397ac1ebc50c0905d3ad836079a26ad2de4b5e1673a9fcc8100e8cb669"
+    }
+  ]
+}

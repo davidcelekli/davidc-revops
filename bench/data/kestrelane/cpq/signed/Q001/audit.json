@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KEST-Q001",
+      "quote_sha256": "ebd5f9759026f96b351760446fb62dfa832fd4355cf3f6c107938a8c77d8c9c9",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bryn Carkfa",
+          "email": "bryn.carkfa@cyrkhub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Calla Gysbraelt",
+          "email": "calla.gysbraelt@kestrelane.example"
+        }
+      ],
+      "document_sha256": "be7e99e3c45328f5bd1b0505c5653d3ffb6f2c14e3ae3e809fc68e70cf547592",
+      "manifest_sha256": "e76a940e6d91f8dfb9e39f2ebb382ba32953d98bc8f96f01ffbfea8e0b34cecf",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a338f75d99ae2b4588a50bf29137a6cf597eedffa2a409b7e8cdf3682081d523"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bryn Carkfa",
+      "email": "bryn.carkfa@cyrkhub.example",
+      "signature_text": "Bryn Carkfa",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "be7e99e3c45328f5bd1b0505c5653d3ffb6f2c14e3ae3e809fc68e70cf547592",
+      "manifest_sha256": "e76a940e6d91f8dfb9e39f2ebb382ba32953d98bc8f96f01ffbfea8e0b34cecf",
+      "prev_hash": "a338f75d99ae2b4588a50bf29137a6cf597eedffa2a409b7e8cdf3682081d523",
+      "hash": "ca96beeb53ed392d6ea78a142a11b0412e28ede5d47f10ad6b3451727ca6793e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Calla Gysbraelt",
+      "email": "calla.gysbraelt@kestrelane.example",
+      "signature_text": "Calla Gysbraelt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "be7e99e3c45328f5bd1b0505c5653d3ffb6f2c14e3ae3e809fc68e70cf547592",
+      "manifest_sha256": "e76a940e6d91f8dfb9e39f2ebb382ba32953d98bc8f96f01ffbfea8e0b34cecf",
+      "prev_hash": "ca96beeb53ed392d6ea78a142a11b0412e28ede5d47f10ad6b3451727ca6793e",
+      "hash": "592661ef9032fda1c0c62bf49dfbd36f911199d902210626c85381231b353648"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "be7e99e3c45328f5bd1b0505c5653d3ffb6f2c14e3ae3e809fc68e70cf547592",
+      "manifest_sha256": "e76a940e6d91f8dfb9e39f2ebb382ba32953d98bc8f96f01ffbfea8e0b34cecf",
+      "prev_hash": "592661ef9032fda1c0c62bf49dfbd36f911199d902210626c85381231b353648",
+      "hash": "df6e08a87ef60c66bf8c77d0c2979b4db0f5ee8e9fa477547913d40e620a47b1"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7930f34e433a91e824d498d02926eb02c8bb224459ec695e126d3060834e725b",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "be7e99e3c45328f5bd1b0505c5653d3ffb6f2c14e3ae3e809fc68e70cf547592",
+      "manifest_sha256": "e76a940e6d91f8dfb9e39f2ebb382ba32953d98bc8f96f01ffbfea8e0b34cecf",
+      "prev_hash": "df6e08a87ef60c66bf8c77d0c2979b4db0f5ee8e9fa477547913d40e620a47b1",
+      "hash": "1351d499151b051f4461526e3a1ed363b6555975bf0ac44f434ae245fa08f13b"
+    }
+  ]
+}

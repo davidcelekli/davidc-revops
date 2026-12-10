@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "2 Example Road",
+    "billing_contact": "Rafe Loltgril",
+    "billing_email": "ap@nipoint.example",
+    "company_number": "CN-26226",
+    "name": "Nipoint",
+    "phone": "555-0128",
+    "po_number": "PO-8314",
+    "registered_address": "15 Example Road",
+    "tax_id": "EX-TAX-375985"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "46",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Nipoint",
+  "signatories": [
+    {
+      "email": "rafe.loltgril@nipoint.example",
+      "name": "Rafe Loltgril",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "keld.pratroum@brindlemoor.example",
+      "name": "Keld Pratroum",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Nipoint only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BRIN-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Brindlemoor Mutual Ltd",
+    "seller_name": "Brindlemoor Mutual",
+    "use_case": "Analytics for Nipoint"
+  }
+}

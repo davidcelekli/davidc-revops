@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Brusloft plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Sian Stossdyl",
+      "email": "sian.stossdyl@brusloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hana Gruvtraern",
+      "email": "hana.gruvtraern@oddfathom.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "d6cc391b45c3f104fd322525f89835ae7a23391da3506372b523b5903f67b93d",
+    "document.html": "8cb235bc6040de5362ed64c5f2c592698b3745cb03f4f737ec715a62c95786f9",
+    "document.pdf": "ad964232ffcff0e39536a4cd3ee2c21e147586db98f72c55bd9ac45f7160c790"
+  },
+  "replaced_characters": []
+}

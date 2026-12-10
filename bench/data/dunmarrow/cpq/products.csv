@@ -1,0 +1,10 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,GBP
+LEGACY-ADD,Legacy add-on,addons,Legacy add-on (addons),16300,year,recurring,false,GBP
+ONBOARD,Onboarding,services,Onboarding (services),34000,project,one_time,true,GBP
+PLAT-CORE,Core platform,platform,Core platform (platform),144000,year,recurring,true,GBP
+PLAT-PRO,Pro platform,platform,Pro platform (platform),288000,year,recurring,true,GBP
+SEAT,User seat,seats,User seat (seats),1600,user,recurring,true,GBP
+SUP-PREM,Premium support,support,Premium support (support),50500,year,recurring,true,GBP
+TRAIN,Training day,services,Training day (services),13600,project,one_time,true,GBP
+USAGE-UNIT,Usage units (thousand),usage,Usage units (thousand) (usage),2,unit,usage,true,GBP

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CASK-Q001",
+      "quote_sha256": "4240599d6868b2dc28319d7d875fe2a17264d8eedb56fb689b03f217664accca",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Noor Hikou",
+          "email": "noor.hikou@drogate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Zuri Gruvvarn",
+          "email": "zuri.gruvvarn@caskwell.example"
+        }
+      ],
+      "document_sha256": "c69c02dd7388845bfef74cb2468aa438a0e437d9a91a033a61843431db83ab19",
+      "manifest_sha256": "0c0573d527b75b9137cbc90b67dccf0ae26c9364cb412d9adf04edc4dd7fd1b6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "3092134c9bbb2d05b177841a4e21a0e978f693fbebc2b466bc8b65630322b942"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Noor Hikou",
+      "email": "noor.hikou@drogate.example",
+      "signature_text": "Noor Hikou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c69c02dd7388845bfef74cb2468aa438a0e437d9a91a033a61843431db83ab19",
+      "manifest_sha256": "0c0573d527b75b9137cbc90b67dccf0ae26c9364cb412d9adf04edc4dd7fd1b6",
+      "prev_hash": "3092134c9bbb2d05b177841a4e21a0e978f693fbebc2b466bc8b65630322b942",
+      "hash": "36552b860aa00e6ba60f82e21e7443701d675aa7624a4f2ece56d439b5b8d912"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Zuri Gruvvarn",
+      "email": "zuri.gruvvarn@caskwell.example",
+      "signature_text": "Zuri Gruvvarn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c69c02dd7388845bfef74cb2468aa438a0e437d9a91a033a61843431db83ab19",
+      "manifest_sha256": "0c0573d527b75b9137cbc90b67dccf0ae26c9364cb412d9adf04edc4dd7fd1b6",
+      "prev_hash": "36552b860aa00e6ba60f82e21e7443701d675aa7624a4f2ece56d439b5b8d912",
+      "hash": "61eb3ac096ecd322a19a47225b1e78973a951cf1801e377c9e71d36b0f318800"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c69c02dd7388845bfef74cb2468aa438a0e437d9a91a033a61843431db83ab19",
+      "manifest_sha256": "0c0573d527b75b9137cbc90b67dccf0ae26c9364cb412d9adf04edc4dd7fd1b6",
+      "prev_hash": "61eb3ac096ecd322a19a47225b1e78973a951cf1801e377c9e71d36b0f318800",
+      "hash": "2ab4e45157e9efea707462194806159e79368e87ddb8f9f0d4aee1168d58e97a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "d52528aa8d4cef8ba9d2b1020ee4b9457edf466cef790e4affef769e11e1ad83",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c69c02dd7388845bfef74cb2468aa438a0e437d9a91a033a61843431db83ab19",
+      "manifest_sha256": "0c0573d527b75b9137cbc90b67dccf0ae26c9364cb412d9adf04edc4dd7fd1b6",
+      "prev_hash": "2ab4e45157e9efea707462194806159e79368e87ddb8f9f0d4aee1168d58e97a",
+      "hash": "cc8546f7355997525175ac312916b863be94bdf599e833a7e4046f7c4d3e6cfd"
+    }
+  ]
+}

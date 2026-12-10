@@ -1,0 +1,371 @@
+OPPORTUNITY ID, Company ,Domain,Industry:,SUB INDUSTRY, NAICS ,Employees,Country:,STATE, Funding Stage ,Company_Type,Use Case:,TECH STACK, GTM Share % ,Lost_Reason,Competitor:,AMOUNT
+O000001,Dialine,dialine.example,Logistics,,,34,MX,,Public,private,automation,payments-p,7.3,No budget,,17762.5
+O000037,Zoltbase LLC,zoltbase.example,Logistics,,,30,US,,Series B,private,analytics,crm-y;ticketing-t,5.95,Champion left,,18125.8
+O000039,Zaeshund plc,zaeshund.example,Logistics,,,2240,MX,,Series C,private,analytics,hris-h;warehouse-x,3.4,No budget,Quessant,56636.36
+O000041,Profield AG,profield.example,Healthcare,,,69,MX,,Series C,private,automation,billing-q,6.02,Champion left,,24791.21
+O000042,Dreford,dreford.example,Manufacturing,,,30,US,,Seed,private,reporting,billing-q;hris-h,6.44,Price,,23819.3
+O000044,Stouswouss,stouswouss.example,Logistics,,,51,MX,,Series A,private,operations,bi-k;warehouse-x,7.71,No budget,,18513.6
+O000047,Trirgrove Inc,trirgrove.example,Retail,,,140,US,,Series B,private,reporting,billing-q;erp-z,18.31,Price,,29309.7
+O000063,Stuskcraft,stuskcraft.example,Manufacturing,,,35,US,,Series A,private,automation,hris-h,27.1,No budget,,17864
+O000065,Trossloft AG,trossloft.example,Manufacturing,,,377,US,,Public,private,automation,crm-y,4.3,Competitor,Orrimoor,42520
+O000066,Nawell,nawell.example,Retail,,,370,US,,Public,private,compliance,bi-k;payments-p,13.5,Competitor,Quessant,56985.6
+O000067,Kournloft,kournloft.example,Healthcare,,,60,US,,Seed,private,analytics,bi-k;payments-p;ticketing-t,3.41,Competitor,Fernbrook,18899.3
+O000068,Briamere,briamere.example,Logistics,,,3588,MX,,Seed,private,operations,ticketing-t,7.08,No budget,,60959.62
+O000081,Baltgrove,baltgrove.example,Retail,,,47,US,,Seed,private,automation,billing-q;erp-z,7.24,Competitor,Brightwold,27674.56
+O000084,Tibase,tibase.example,Logistics,,,4560,US,,Seed,private,analytics,crm-y;ticketing-t,6.17,Competitor,Fernbrook,55108.8
+O000087,Mylfy,mylfy.example,Retail,,,285,MX,,Private,private,reporting,payments-p,10.11,No budget,Fernbrook,21579.75
+O000090,Brasworks,brasworks.example,Manufacturing,,,1198,US,,Seed,private,operations,payments-p,26.15,Missing feature,Tamberlyn,64740
+O000091,Kondbase plc,kondbase.example,Healthcare,,,24,MX,,Private,private,operations,bi-k;payments-p,1.02,No budget,,27015.51
+O000099,Grilko plc,grilko.example,Retail,,,86,US,,Seed,private,automation,billing-q;ticketing-t,17.64,No budget,,20559.84
+O000100,Deiscraft,deiscraft.example,Manufacturing,,,219,MX,,Public,private,compliance,erp-z,21.5,No budget,,18168.5
+O000101,Markgrove,markgrove.example,Logistics,,,53,US,,Seed,private,compliance,hris-h;ticketing-t,7.14,Missing feature,,22261.04
+O000102,Noundtourn,noundtourn.example,Manufacturing,,,29,US,,Series A,private,compliance,ticketing-t;warehouse-x,18.36,Missing feature,,20458.04
+O000104,Daskport BV,daskport.example,Logistics,,,75,MX,,Public,private,reporting,bi-k;erp-z;hris-h,3.77,Competitor,Quessant,26548.5
+O000107,Brosshub Ltd,brosshub.example,Manufacturing,,,4896,MX,,Public,private,operations,billing-q;payments-p,19.57,Champion left,,43711.92
+O000108,Ceworks AG,ceworks.example,Logistics,,,235,US,,Series C,private,automation,billing-q;hris-h;payments-p,8.37,Competitor,Vantleigh,20300
+O000110,Kuthgate,kuthgate.example,Logistics,,,88,US,,Series B,private,reporting,bi-k;crm-y,15.98,Champion left,,17606.16
+O000123,Coustoum,coustoum.example,Retail,,,874,US,,Series C,private,automation,warehouse-x,23.92,Missing feature,,34937.6
+O000127,Heindgate GmbH,heindgate.example,Manufacturing,,,153,US,,Series C,private,automation,erp-z,3.23,Missing feature,,24380.88
+O000129,Viaskmark,viaskmark.example,Manufacturing,,,24,MX,,Public,private,reporting,crm-y;warehouse-x,10.79,No decision,,18635.4
+O000131,Troxgia SA,troxgia.example,Retail,,,37,US,,Public,private,reporting,bi-k;billing-q;payments-p,8.25,Price,Brightwold,29980
+O000143,Thaernbase GmbH,thaernbase.example,Logistics,,,1551,US,,Seed,private,compliance,warehouse-x,3.67,No decision,,84170.74
+O000145,Moubase,moubase.example,Healthcare,,,49,US,,Series B,private,analytics,crm-y,7.92,No budget,Quessant,18716.6
+O000148,Savgrove,savgrove.example,Retail,,,3320,US,,Seed,private,operations,payments-p,7.93,Price,,93761.28
+O000149,Nyrkworks plc,nyrkworks.example,Logistics,,,28,MX,,Private,private,analytics,warehouse-x,1.46,Missing feature,Orrimoor,63425.07
+O000151,Thaegrove,thaegrove.example,Healthcare,,,166,MX,,Series A,private,reporting,ticketing-t;warehouse-x,18.89,Competitor,Fernbrook,23569.92
+O000154,Greipry,greipry.example,Retail,,,1502,US,,Series B,private,analytics,crm-y,5.09,No budget,,40391.4
+O000159,Faestu AG,faestu.example,Logistics,,,22,US,,Public,private,automation,warehouse-x,6.6,No decision,,25453.8
+O000160,Loudraen Inc,loudraen.example,Healthcare,,,25,US,,Private,private,automation,erp-z;hris-h,5.65,Price,,21855.96
+O000161,Thuline,thuline.example,Retail,,,125,US,,Seed,private,compliance,warehouse-x,13.42,No budget,,26040
+O000162,Nyhub LLC,nyhub.example,Retail,,,277,US,,Seed,private,compliance,payments-p,24.21,No decision,Brightwold,18168.5
+O000163,Gremere Ltd,gremere.example,Healthcare,,,202,US,,Series C,private,reporting,crm-y,29.57,Timing,,24354.72
+O000167,Grufield,grufield.example,Manufacturing,,,43,US,,Private,private,compliance,payments-p,18.99,Champion left,,20831.8
+O000168,Laeltridge,laeltridge.example,Healthcare,,,118,US,,Private,private,automation,hris-h;payments-p,22.62,Champion left,,31691.52
+O000170,Fitriav,fitriav.example,Retail,,,350,US,,Series A,private,compliance,bi-k;crm-y,22.86,No budget,,56912.16
+O000176,Gralttos Inc,gralttos.example,Manufacturing,,,21,US,,Series C,private,compliance,hris-h;ticketing-t;warehouse-x,6.2,Missing feature,Orrimoor,18635.4
+O000180,Wiavloft SA,wiavloft.example,Healthcare,,,753,US,,Seed,private,compliance,billing-q;payments-p,24.75,Timing,,80033.32
+O000182,Cuworks BV,cuworks.example,Healthcare,,,207,US,,Public,private,operations,payments-p,16.69,Champion left,,17421.48
+O000194,Breiltpoint BV,breiltpoint.example,Manufacturing,,,52,US,,Public,private,automation,payments-p;ticketing-t,18.82,No budget,,16280.6
+O000195,Meloft AG,meloft.example,Healthcare,,,42,US,,Series A,private,operations,crm-y;erp-z;hris-h,4.59,Competitor,Tamberlyn,22622.9
+O000197,Shaskvale,shaskvale.example,Retail,,,130,US,,Series C,private,reporting,billing-q;erp-z;warehouse-x,13.22,No decision,,18452.7
+O000198,Novisk plc,novisk.example,Manufacturing,,,226,MX,,Public,private,reporting,ticketing-t;warehouse-x,22.03,Missing feature,,18777.5
+O000199,Maexmerk,maexmerk.example,Manufacturing,,,43,US,,Public,private,automation,billing-q;hris-h,28.21,Timing,,17315.9
+O000201,Shournias,shournias.example,Retail,,,90,US,,Private,private,automation,erp-z,24.97,Timing,,40320
+O000202,Ceivbase,ceivbase.example,Manufacturing,,,1748,US,,Seed,private,compliance,hris-h,22.69,Competitor,Fernbrook,63276.06
+O000204,Kornmere,kornmere.example,Retail,,,706,US,,Seed,private,compliance,billing-q;warehouse-x,16.2,Price,,42774.42
+O000207,Liapoint,liapoint.example,Logistics,,,55,US,,Series B,private,reporting,erp-z;hris-h;ticketing-t,5.57,Timing,Vantleigh,24920
+O000211,Stouthford,stouthford.example,Healthcare,,,97,US,,Series A,private,reporting,bi-k;hris-h;payments-p,25.56,Competitor,Orrimoor,19003.2
+O000213,Grendwell Pty Ltd,grendwell.example,Manufacturing,,,1736,US,,Series A,private,compliance,bi-k,14.43,Competitor,Fernbrook,61790.04
+O000222,Brasshub AG,brasshub.example,Manufacturing,,,234,US,,Series A,private,analytics,payments-p;ticketing-t,27.65,Price,,16808.4
+O000223,Tronaern,tronaern.example,Retail,,,666,MX,,Public,private,operations,erp-z;hris-h,13.69,Price,,37953.12
+O000224,Naeltloft,naeltloft.example,Logistics,,,21,US,,Seed,private,analytics,bi-k;erp-z,2.05,No decision,Vantleigh,20300
+O000225,Siapirn,siapirn.example,Manufacturing,,,68,US,,Seed,private,reporting,crm-y;erp-z,16.89,Timing,,21505.28
+O000226,Jaepoint,jaepoint.example,Manufacturing,,,139,US,,Public,private,compliance,billing-q,16.98,Price,Tamberlyn,25360
+O000230,Musdro,musdro.example,Manufacturing,,,1100,US,,Series A,private,analytics,bi-k;ticketing-t,12.96,Champion left,,63860
+O000231,Houssmere,houssmere.example,Healthcare,,,24,US,,Series B,private,reporting,billing-q;warehouse-x,17.26,Champion left,,18229.4
+O000232,Wolhub,wolhub.example,Retail,,,43,MX,,Series C,private,compliance,billing-q,13.57,No budget,,20300
+O000233,Hostask GmbH,hostask.example,Healthcare,,,768,MX,,Series B,private,automation,erp-z;ticketing-t,20.49,Missing feature,,35365.78
+O000252,Stornle Oy,stornle.example,Logistics,,,222,MX,,Series B,private,automation,billing-q;erp-z,28.33,No decision,,20539.39
+O000253,Drolfield SA,drolfield.example,Retail,,,123,MX,,Private,private,automation,crm-y,19.54,Competitor,Orrimoor,27293.86
+O000254,Lessline Pty Ltd,lessline.example,Manufacturing,,,94,US,,Seed,private,compliance,hris-h,8.67,No budget,,18243.62
+O000256,Durkmere Oy,durkmere.example,Manufacturing,,,57,US,,Series C,private,reporting,erp-z,21.12,Price,,17803.1
+O000258,Bicraft,bicraft.example,Manufacturing,,,133,MX,,Public,private,compliance,payments-p,4.5,Missing feature,,17453.94
+O000259,Quouvpi,quouvpi.example,Retail,,,759,MX,,Public,private,operations,bi-k;erp-z;payments-p,25.96,Competitor,Orrimoor,75440.28
+O000260,Laxbase,laxbase.example,Manufacturing,,,31,US,,Series B,private,operations,erp-z;payments-p,6.28,Competitor,Vantleigh,24163.72
+O000261,Praelwell Inc,praelwell.example,Retail,,,1851,MX,,Private,private,operations,bi-k,29.74,No decision,Brightwold,36490.2
+O000281,Shaevmere GmbH,shaevmere.example,Manufacturing,,,425,US,,Public,private,analytics,crm-y;ticketing-t,7.68,Competitor,Fernbrook,75080
+O000282,Wabase plc,wabase.example,Manufacturing,,,128,MX,,Series B,private,compliance,bi-k;ticketing-t,23.77,Missing feature,,21834.96
+O000284,Probase,probase.example,Healthcare,,,57,US,,Private,private,automation,crm-y;hris-h;payments-p,1.22,Price,,25645.92
+O000285,Raskgrove AG,raskgrove.example,Manufacturing,,,1071,US,,Private,private,analytics,crm-y,8.34,Champion left,,69063.26
+O000286,Doulstack,doulstack.example,Manufacturing,,,28,US,,Private,private,operations,erp-z;hris-h;warehouse-x,14.4,No budget,,19532.4
+O000289,Nulworks,nulworks.example,Manufacturing,,,122,MX,,Seed,private,compliance,crm-y;warehouse-x,19.34,No decision,,20759.05
+O000290,Droltmere,droltmere.example,Manufacturing,,,312,US,,Seed,private,automation,crm-y;hris-h,17.74,Champion left,,19777.5
+O000292,Fithdou Oy,fithdou.example,Manufacturing,,,77,US,,Seed,private,analytics,payments-p;ticketing-t,21.99,Timing,Tamberlyn,22429.8
+O000306,Pywux,pywux.example,Logistics,,,182,US,,Public,private,reporting,erp-z,14.21,Champion left,,18412.1
+O000308,Tiarridge,tiarridge.example,Healthcare,,,1101,US,,Public,private,automation,crm-y,11.41,Missing feature,Quessant,34864.96
+O000309,Shiasbase Ltd,shiasbase.example,Retail,,,189,MX,,Private,private,reporting,erp-z,8.97,No budget,,21657.45
+O000310,Fythstack Pty Ltd,fythstack.example,Manufacturing,,,84,US,,Series C,private,analytics,erp-z,24.91,Missing feature,,21840
+O000311,Griavgrath,griavgrath.example,Healthcare,,,577,US,,Seed,private,analytics,bi-k,8.83,No budget,,29815.2
+O000322,Nundford AG,nundford.example,Healthcare,,,2414,US,,Seed,private,reporting,payments-p,5.03,Price,,78778.96
+O000324,Wathhub,wathhub.example,Retail,,,286,US,,Public,private,analytics,crm-y;warehouse-x,20.68,Champion left,,18026.4
+O000325,Turnmark Oy,turnmark.example,Manufacturing,,,1731,US,,Series A,private,analytics,crm-y,9.18,Champion left,,75145.84
+O000326,Lythridge BV,lythridge.example,Manufacturing,,,46,US,,Public,private,automation,warehouse-x,19.04,Timing,,24040
+O000327,Shamere,shamere.example,Logistics,,,239,US,,Series C,private,compliance,hris-h,15,No budget,,14636.74
+O000329,Ternloft,ternloft.example,Healthcare,,,81,US,,Series A,private,reporting,billing-q;payments-p;warehouse-x,9.93,Price,,39108.56
+O000330,Cemere,cemere.example,Healthcare,,,41,US,,Series B,private,reporting,erp-z;payments-p,3.79,Champion left,,20300
+O000331,Jeivbase Pty Ltd,jeivbase.example,Manufacturing,,,99,US,,Seed,private,analytics,bi-k;crm-y;hris-h,20.63,No budget,,29663.56
+O000342,Thypyrk plc,thypyrk.example,Retail,,,54,US,,Series A,private,compliance,bi-k;ticketing-t;warehouse-x,3.52,Competitor,Brightwold,15842.64
+O000343,Toumere Oy,toumere.example,Logistics,,,286,US,,Private,private,operations,hris-h,27.29,Price,,26020
+O000344,Susksta,susksta.example,Healthcare,,,21,US,,Seed,private,automation,billing-q;crm-y;warehouse-x,13.95,Missing feature,,16788.1
+O000346,Bourdrirn,bourdrirn.example,Logistics,,,115,US,,Public,private,operations,crm-y;warehouse-x,19.41,Price,,20832.48
+O000348,Zerngrove,zerngrove.example,Retail,,,500,US,,Series B,private,operations,billing-q;warehouse-x,18.29,Competitor,Orrimoor,90424.04
+O000366,Drinworks SA,drinworks.example,Manufacturing,,,1229,US,,Public,private,compliance,billing-q;ticketing-t,18.27,Price,,76620
+O000367,Shykaend,shykaend.example,Retail,,,41,US,,Series A,private,compliance,warehouse-x,4.99,Missing feature,Orrimoor,17031.7
+O000368,Wiagrove,wiagrove.example,Retail,,,407,US,,Private,private,reporting,ticketing-t,3.21,No decision,,57700
+O000369,Jiagrove AG,jiagrove.example,Retail,,,46,US,,Public,private,operations,hris-h;ticketing-t,4.57,No decision,,23380
+O000371,Quiaridge,quiaridge.example,Logistics,,,160,US,,Series B,private,compliance,crm-y,9.09,Missing feature,,32584.14
+O000372,Kusloft LLC,kusloft.example,Manufacturing,,,698,US,,Series C,private,analytics,payments-p,23.31,No budget,,74783
+O000381,Fustoth GmbH,fustoth.example,Logistics,,,379,US,,Private,private,analytics,crm-y;warehouse-x,12,Timing,,23825.24
+O000382,Koltfield,koltfield.example,Logistics,,,134,MX,,Seed,private,operations,crm-y;hris-h,5.23,Champion left,,16585.1
+O000385,Mavcraft,mavcraft.example,Manufacturing,,,542,MX,,Series C,private,reporting,billing-q;warehouse-x,26.93,Timing,,21461.63
+O000387,Niavmark,niavmark.example,Healthcare,,,1050,US,,Private,private,analytics,erp-z;ticketing-t,15.89,Missing feature,,43081.8
+O000388,Zeirnba,zeirnba.example,Retail,,,309,US,,Private,private,reporting,hris-h;ticketing-t,16.86,Competitor,Brightwold,15773.1
+O000389,Tiaridge,tiaridge.example,Logistics,,,21,US,,Series C,private,compliance,billing-q;crm-y;ticketing-t,29.46,Price,,20300
+O000390,Doumark,doumark.example,Manufacturing,,,29,US,,Series C,private,compliance,erp-z;ticketing-t,16.96,No budget,,21859.5
+O000391,Comark GmbH,comark.example,Manufacturing,,,613,US,,Seed,private,automation,bi-k;hris-h,24.06,Competitor,Brightwold,49597.2
+O000392,Vaeltqualt Pty Ltd,vaeltqualt.example,Manufacturing,,,48,US,,Series A,private,reporting,billing-q;ticketing-t,7.35,Competitor,Tamberlyn,27147.04
+O000393,Jormere GmbH,jormere.example,Retail,,,38,US,,Series C,private,compliance,hris-h;ticketing-t;warehouse-x,23.84,Missing feature,,20362.5
+O000394,Thaendbrou,thaendbrou.example,Retail,,,179,MX,,Public,private,reporting,crm-y,6.75,No decision,,15894.9
+O000401,Styline,styline.example,Retail,,,139,US,,Series B,private,analytics,bi-k;hris-h;warehouse-x,4.71,Competitor,Quessant,25087.58
+O000402,Praskfield,praskfield.example,Logistics,,,873,US,,Private,private,automation,erp-z;warehouse-x,17.05,Champion left,,54047.88
+O000406,Jeibase,jeibase.example,Healthcare,,,711,US,,Series C,private,operations,billing-q,5.75,No decision,,71891
+O000415,Vuthline,vuthline.example,Logistics,,,78,US,,Seed,private,analytics,bi-k;hris-h;warehouse-x,1.42,Missing feature,Quessant,17194.1
+O000422,Preford AG,preford.example,Manufacturing,,,292,US,,Series A,private,operations,bi-k;hris-h;warehouse-x,3.69,Competitor,Tamberlyn,16674.96
+O000423,Groumark,groumark.example,Manufacturing,,,137,US,,Private,private,compliance,erp-z;hris-h,21.12,Champion left,,14612.5
+O000424,Breimere,breimere.example,Manufacturing,,,3330,US,,Seed,private,operations,billing-q;warehouse-x,10.03,No decision,,54964.26
+O000440,Braskport plc,braskport.example,Manufacturing,,,374,US,,Private,private,analytics,billing-q;erp-z;warehouse-x,22.11,Champion left,,41815.2
+O000441,Dastack,dastack.example,Retail,,,254,US,,Seed,private,operations,billing-q,17.49,No decision,,17139.84
+O000442,Goport,goport.example,Retail,,,583,MX,,Series A,private,compliance,crm-y;hris-h,11.61,No decision,,54382.92
+O000444,Nyndport BV,nyndport.example,Retail,,,83,US,,Series A,private,automation,bi-k,16.42,No budget,,17661
+O000445,Diathtryss AG,diathtryss.example,Manufacturing,,,602,US,,Seed,private,compliance,payments-p;ticketing-t,29.86,Missing feature,,78820
+O000446,Quirworks,quirworks.example,Retail,,,313,MX,,Private,private,compliance,warehouse-x,17.67,Champion left,,18533.9
+O000449,Tuhub Pty Ltd,tuhub.example,Logistics,,,2238,US,,Series A,private,automation,crm-y;ticketing-t;warehouse-x,5.49,Timing,,72330.72
+O000457,Shyloft,shyloft.example,Retail,,,298,US,,Series C,private,reporting,crm-y;hris-h;payments-p,12.9,Price,,22543.92
+O000466,Mamsher,mamsher.example,Manufacturing,,,345,US,,Public,private,operations,crm-y;erp-z,13.57,No decision,,55500
+O000471,Grithurk plc,grithurk.example,Manufacturing,,,737,MX,,Series A,private,analytics,warehouse-x,26.84,Competitor,Fernbrook,117100.09
+O000472,Theline Ltd,theline.example,Logistics,,,337,MX,,Public,private,compliance,crm-y;payments-p;ticketing-t,4.14,Timing,,37842.84
+O000474,Stoumloft,stoumloft.example,Logistics,,,396,MX,,Seed,private,compliance,ticketing-t,13.47,Price,,79129.92
+O000475,Queistack Ltd,queistack.example,Healthcare,,,117,US,,Private,private,compliance,erp-z;payments-p;ticketing-t,19.65,No budget,,21082.4
+O000477,Roumkurk,roumkurk.example,Manufacturing,,,33,US,,Seed,private,operations,hris-h,11.71,Competitor,Orrimoor,39763.36
+O000478,Shymere,shymere.example,Logistics,,,980,MX,,Seed,private,automation,bi-k;crm-y;hris-h,27.14,Champion left,,42740.02
+O000479,Vuwell Ltd,vuwell.example,Retail,,,758,MX,,Seed,private,automation,billing-q;erp-z;warehouse-x,24.44,Missing feature,,42111.79
+O000497,Ticraft GmbH,ticraft.example,Retail,,,355,US,,Seed,private,analytics,warehouse-x,13.29,Competitor,Brightwold,75072.6
+O000499,Dryridge,dryridge.example,Manufacturing,,,464,MX,,Series A,private,compliance,hris-h;warehouse-x,3.75,Competitor,Brightwold,54380.39
+O000500,Jiavmark,jiavmark.example,Manufacturing,,,99,US,,Private,private,operations,bi-k;erp-z;ticketing-t,26.57,Timing,,33060
+O000501,Truridge,truridge.example,Retail,,,24,MX,,Private,private,operations,crm-y,9.12,No budget,,27431.7
+O000502,Priandloft Oy,priandloft.example,Manufacturing,,,51,US,,Private,private,compliance,bi-k;payments-p,12.99,No budget,Orrimoor,36230.4
+O000503,Zassworn,zassworn.example,Retail,,,1005,US,,Public,private,operations,bi-k;warehouse-x,12.54,Missing feature,,59900
+O000504,Kylar,kylar.example,Logistics,,,45,MX,,Series B,private,analytics,erp-z,6,Missing feature,,17498.6
+O000522,Brouvhub Inc,brouvhub.example,Manufacturing,,,186,US,,Private,private,operations,bi-k,4.43,No budget,,19102.3
+O000523,Rouskford Oy,rouskford.example,Retail,,,83,US,,Series C,private,analytics,hris-h;ticketing-t,27.6,Missing feature,Brightwold,33738.48
+O000524,Cohub Oy,cohub.example,Manufacturing,,,4668,US,,Series C,private,analytics,erp-z;payments-p,5.35,Price,,49427.64
+O000525,Sykyr,sykyr.example,Manufacturing,,,35,US,,Seed,private,operations,billing-q;ticketing-t;warehouse-x,23.88,Price,Quessant,33720
+O000526,Staeford SA,staeford.example,Manufacturing,,,109,US,,Series A,private,compliance,bi-k;warehouse-x,16.85,No decision,,18473
+O000528,Daesssa,daesssa.example,Manufacturing,,,1825,US,,Series C,private,reporting,billing-q;crm-y,10.91,Timing,Vantleigh,30108.26
+O000542,Taeskwell,taeskwell.example,Retail,,,22,US,,Series C,private,reporting,billing-q,27.94,Champion left,,22280
+O000543,Dyrridge,dyrridge.example,Manufacturing,,,2294,US,,Public,private,analytics,payments-p,28.63,No budget,,66168
+O000544,Droridge AG,droridge.example,Healthcare,,,80,US,,Public,private,analytics,hris-h;ticketing-t,14,Competitor,Quessant,32089.88
+O000546,Draertrur,draertrur.example,Retail,,,181,US,,Series A,private,reporting,bi-k;erp-z;hris-h,22.36,No decision,,18919.6
+O000547,Lithgate Pty Ltd,lithgate.example,Logistics,,,1290,US,,Series A,private,automation,bi-k;erp-z,12.02,Price,,85263.06
+O000548,Diaskhub,diaskhub.example,Healthcare,,,71,US,,Private,private,automation,hris-h;payments-p,2.5,Timing,,16706.9
+O000549,Droskgryv,droskgryv.example,Manufacturing,,,36,US,,Series A,private,compliance,erp-z;warehouse-x,6.52,Price,,17153.5
+O000551,Grymport Ltd,grymport.example,Logistics,,,107,US,,Private,private,reporting,erp-z;ticketing-t,24.58,Missing feature,Quessant,18658.06
+O000552,Kiasque,kiasque.example,Healthcare,,,120,US,,Series A,private,analytics,erp-z;hris-h,6.01,Timing,,14959.08
+O000565,Zendline BV,zendline.example,Retail,,,1588,US,,Series B,private,automation,warehouse-x,4.31,Missing feature,,30617.6
+O000566,Bromdri Pty Ltd,bromdri.example,Manufacturing,,,318,US,,Private,private,operations,billing-q;erp-z;hris-h,7.41,Champion left,,45859.36
+O000567,Prosksto,prosksto.example,Healthcare,,,49,US,,Private,private,compliance,hris-h,5.52,Price,,20300
+O000569,Diavale,diavale.example,Manufacturing,,,4839,MX,,Series A,private,compliance,ticketing-t,10.48,No budget,,41180.43
+O000570,Puthstack,puthstack.example,Logistics,,,2171,US,,Public,private,automation,payments-p,16.06,Champion left,,52640
+O000572,Thenddaev Pty Ltd,thenddaev.example,Retail,,,892,US,,Series A,private,compliance,ticketing-t,3.58,No budget,,32840
+O000575,Lirkhub Pty Ltd,lirkhub.example,Retail,,,207,US,,Series B,private,compliance,billing-q;hris-h;warehouse-x,14.93,Missing feature,,19486.08
+O000587,Zouford,zouford.example,Logistics,,,55,MX,,Private,private,reporting,billing-q;erp-z,16.87,Price,,19957.51
+O000588,Koltdriav,koltdriav.example,Manufacturing,,,2720,US,,Private,private,analytics,bi-k,3.05,Price,,40540
+O000589,Thiarnstack Inc,thiarnstack.example,Manufacturing,,,59,US,,Public,private,compliance,crm-y;payments-p,8.11,Competitor,Fernbrook,26460
+O000590,Piagrove Pty Ltd,piagrove.example,Retail,,,139,US,,Private,private,analytics,erp-z;hris-h,26.21,Missing feature,,21378.48
+O000591,Heiskridge SA,heiskridge.example,Retail,,,29,MX,,Seed,private,operations,warehouse-x,26.47,No decision,,20740
+O000594,Taexgrove,taexgrove.example,Retail,,,49,US,,Series C,private,reporting,hris-h,17.26,Competitor,Brightwold,18594.8
+O000595,Peiline GmbH,peiline.example,Logistics,,,144,US,,Public,private,reporting,erp-z,22.44,Missing feature,,18452.7
+O000609,Gremstith,gremstith.example,Manufacturing,,,569,US,,Private,private,operations,crm-y;warehouse-x,25.58,No budget,,46103.1
+O000611,Haefield,haefield.example,Healthcare,,,143,US,,Public,private,automation,billing-q,11,Champion left,,23153.68
+O000612,Shaesaem,shaesaem.example,Retail,,,290,US,,Public,private,reporting,bi-k;crm-y;erp-z,22.03,Competitor,Tamberlyn,20300
+O000613,Buvlern AG,buvlern.example,Healthcare,,,138,US,,Series A,private,operations,bi-k;ticketing-t,9.93,No decision,,66609.3
+O000615,Saehub plc,saehub.example,Manufacturing,,,1648,US,,Series B,private,reporting,billing-q;erp-z;hris-h,13.07,Champion left,,66466.56
+O000617,Neimaesk,neimaesk.example,Manufacturing,,,775,US,,Public,private,reporting,billing-q;payments-p;warehouse-x,19.19,Missing feature,,35732.12
+O000631,Bunand BV,bunand.example,Healthcare,,,1793,US,,Series A,private,analytics,erp-z;payments-p;warehouse-x,6.94,No budget,,35887.2
+O000632,Geiltcraft,geiltcraft.example,Retail,,,123,US,,Public,private,compliance,bi-k,23.2,Champion left,,21723.84
+O000633,Nyvshith,nyvshith.example,Healthcare,,,609,US,,Public,private,analytics,erp-z;hris-h;warehouse-x,27.51,No budget,,84159.76
+O000635,Quybase,quybase.example,Retail,,,128,US,,Series B,private,compliance,hris-h,16.69,Champion left,,26020
+O000642,Bissridge BV,bissridge.example,Retail,,,51,US,,Public,private,reporting,ticketing-t;warehouse-x,26.76,Price,,28836
+O000643,Heilviask,heilviask.example,Logistics,,,29,US,,Public,private,compliance,erp-z,1.72,Missing feature,,30229.2
+O000644,Korvund Pty Ltd,korvund.example,Retail,,,377,MX,,Series C,private,operations,ticketing-t,21.02,No budget,,108060.22
+O000645,Sturntrax,sturntrax.example,Retail,,,164,US,,Series A,private,analytics,bi-k;crm-y,14.95,Missing feature,,32271.84
+O000646,Trysloft,trysloft.example,Manufacturing,,,70,MX,,Public,private,reporting,bi-k;billing-q,24.22,Missing feature,,22720
+O000652,Tigrove,tigrove.example,Logistics,,,126,MX,,Series B,private,automation,bi-k;ticketing-t,24.32,Timing,,40806.55
+O000659,Thohiark,thohiark.example,Retail,,,43,US,,Series C,private,reporting,bi-k;warehouse-x,14.14,Champion left,Orrimoor,19822.5
+O000661,Thebase BV,thebase.example,Healthcare,,,3307,US,,Series C,private,automation,payments-p,3.45,No decision,Fernbrook,82546.8
+O000665,Praety BV,praety.example,Retail,,,2801,US,,Private,private,reporting,erp-z;payments-p,13.54,Champion left,,64520
+O000667,Quouthnex,quouthnex.example,Manufacturing,,,2887,US,,Private,private,compliance,crm-y;erp-z;warehouse-x,29.82,No budget,,50831.56
+O000668,Ziloft GmbH,ziloft.example,Logistics,,,377,US,,Public,private,reporting,warehouse-x,3.86,Missing feature,Fernbrook,57412.48
+O000691,Tyskline Ltd,tyskline.example,Logistics,,,102,US,,Series B,private,operations,crm-y;ticketing-t,10.52,Champion left,,22491
+O000693,Sofield,sofield.example,Retail,,,181,US,,Series B,private,automation,payments-p,20.29,Competitor,Quessant,20300
+O000697,Viaridge SA,viaridge.example,Retail,,,2658,US,,Seed,private,operations,bi-k,15.12,Champion left,,62320
+O000698,Balfei,balfei.example,Retail,,,107,MX,,Series A,private,reporting,payments-p;ticketing-t,26.06,Competitor,Brightwold,20300
+O000699,Braerkse Pty Ltd,braerkse.example,Logistics,,,439,US,,Public,private,reporting,bi-k;billing-q;ticketing-t,14.76,Timing,,46040
+O000701,Thorngrove AG,thorngrove.example,Retail,,,101,US,,Series B,private,reporting,erp-z,23.8,No decision,,23863.02
+O000703,Dourloft,dourloft.example,Manufacturing,,,248,MX,,Series B,private,reporting,hris-h;payments-p,18.53,Missing feature,,19747.64
+O000705,Prornjeirn,prornjeirn.example,Logistics,,,215,US,,Private,private,reporting,billing-q;ticketing-t,29.66,Timing,,18006.8
+O000707,Graeltline,graeltline.example,Retail,,,158,US,,Series B,private,automation,billing-q,21.15,No budget,,20937.78
+O000716,Stialline BV,stialline.example,Manufacturing,,,49,US,,Private,private,analytics,hris-h;ticketing-t,6,Price,Fernbrook,20815.2
+O000718,Shaerhub,shaerhub.example,Manufacturing,,,20,US,,Private,private,compliance,billing-q;crm-y;ticketing-t,7.75,No budget,Orrimoor,17742.2
+O000720,Nugate AG,nugate.example,Healthcare,,,256,US,,Public,private,analytics,billing-q,12.81,Competitor,Quessant,20300
+O000721,Pyssmere Oy,pyssmere.example,Manufacturing,,,75,MX,,Seed,private,compliance,bi-k;warehouse-x,16.85,No decision,,19567.82
+O000722,Meibase plc,meibase.example,Manufacturing,,,70,MX,,Series C,private,reporting,crm-y;erp-z;ticketing-t,10.89,Competitor,Orrimoor,47800.06
+O000723,Greitri plc,greitri.example,Manufacturing,,,2121,MX,,Seed,private,reporting,bi-k;hris-h;warehouse-x,21.61,Timing,,56669.08
+O000744,Treiltbyv,treiltbyv.example,Manufacturing,,,45,US,,Series C,private,automation,bi-k;crm-y,15.84,Price,Tamberlyn,19844.68
+O000745,Taeza Ltd,taeza.example,Manufacturing,,,771,US,,Public,private,compliance,bi-k;hris-h;warehouse-x,22.89,Competitor,Tamberlyn,65073.4
+O000747,Rouskridge Pty Ltd,rouskridge.example,Manufacturing,,,1117,US,,Public,private,operations,billing-q;crm-y;ticketing-t,17.96,Champion left,,72384.84
+O000748,Baendgound BV,baendgound.example,Healthcare,,,117,US,,Series A,private,operations,crm-y;hris-h;payments-p,20.2,Competitor,Tamberlyn,28896.82
+O000749,Thialje GmbH,thialje.example,Manufacturing,,,340,US,,Series B,private,reporting,billing-q,12.2,No decision,,77354.1
+O000750,Stoulgrove SA,stoulgrove.example,Healthcare,,,734,US,,Private,private,compliance,crm-y;ticketing-t,12.73,No budget,,42047.2
+O000753,Raelbris,raelbris.example,Retail,,,137,US,,Series A,private,automation,bi-k;hris-h;warehouse-x,21.6,No budget,,24480
+O000775,Stogate Oy,stogate.example,Retail,,,229,MX,,Series C,private,reporting,bi-k;hris-h,24.85,No decision,,19142.9
+O000776,Wupun GmbH,wupun.example,Logistics,,,2193,US,,Private,private,compliance,ticketing-t,5.14,No budget,,54215.76
+O000779,Giridge AG,giridge.example,Manufacturing,,,48,US,,Series C,private,automation,hris-h;warehouse-x,3.67,Missing feature,Orrimoor,35040
+O000781,Pithgate Ltd,pithgate.example,Retail,,,44,MX,,Series B,private,operations,hris-h;warehouse-x,11.82,Price,,18877.51
+O000782,Deimcir Ltd,deimcir.example,Manufacturing,,,232,US,,Series A,private,automation,hris-h;payments-p,20.66,No decision,,37453.4
+O000794,Zaecu,zaecu.example,Logistics,,,178,US,,Series B,private,operations,hris-h;ticketing-t,5.32,No budget,,18899.3
+O000797,Wupoint BV,wupoint.example,Manufacturing,,,1649,US,,Series B,private,automation,crm-y,8.31,Timing,,37347.74
+O000798,Prussvale BV,prussvale.example,Retail,,,227,US,,Series B,private,analytics,bi-k;warehouse-x,27.62,Timing,,19729.6
+O000815,Nussridge Oy,nussridge.example,Manufacturing,,,1227,MX,,Public,private,compliance,crm-y,19.35,Missing feature,,37460.02
+O000818,Hymosk,hymosk.example,Retail,,,67,MX,,Private,private,analytics,crm-y,11.52,Price,,16828.7
+O000820,Tenmere,tenmere.example,Logistics,,,435,US,,Series B,private,automation,erp-z;hris-h,9.26,Missing feature,Tamberlyn,58377.62
+O000822,Pouvmark Ltd,pouvmark.example,Manufacturing,,,114,US,,Seed,private,compliance,hris-h,24.88,Champion left,,20300
+O000823,Driapriam BV,driapriam.example,Manufacturing,,,4072,US,,Series A,private,automation,bi-k;hris-h;warehouse-x,20.54,Champion left,,64978.48
+O000841,Stiagrove SA,stiagrove.example,Manufacturing,,,72,US,,Private,private,compliance,crm-y;payments-p,24.05,Price,Fernbrook,18391.8
+O000842,Turcraft Ltd,turcraft.example,Retail,,,43,MX,,Series A,private,reporting,hris-h,3.18,Price,,25572.95
+O000844,Geirpi SA,geirpi.example,Manufacturing,,,53,MX,,Private,private,reporting,warehouse-x,4.24,Timing,,17011.4
+O000846,Draenline,draenline.example,Manufacturing,,,1000,MX,,Series B,private,automation,billing-q,27.45,Champion left,,67571.28
+O000847,Ceivale Ltd,ceivale.example,Logistics,,,72,US,,Private,private,operations,erp-z;ticketing-t,2.5,No budget,,19409.8
+O000848,Mounstack AG,mounstack.example,Manufacturing,,,1928,US,,Private,private,compliance,bi-k;payments-p,9.04,Price,,45965.04
+O000849,Gialtridge Ltd,gialtridge.example,Healthcare,,,1464,US,,Private,private,operations,hris-h;ticketing-t,22.71,Competitor,Tamberlyn,38780
+O000850,Tacraft BV,tacraft.example,Logistics,,,30,US,,Series B,private,operations,hris-h;payments-p;ticketing-t,4.68,Price,,19264.7
+O000852,Boumgate AG,boumgate.example,Retail,,,952,MX,,Seed,private,reporting,ticketing-t,11.59,Missing feature,,49120.03
+O000853,Deifield GmbH,deifield.example,Retail,,,129,MX,,Seed,private,automation,erp-z;payments-p,25.21,No decision,Fernbrook,34676.62
+O000866,Tuvale,tuvale.example,Logistics,,,585,US,,Public,private,operations,bi-k,17.06,Champion left,,50880
+O000867,Ciajia plc,ciajia.example,Retail,,,329,US,,Series C,private,compliance,bi-k;ticketing-t,22.13,No decision,,83922
+O000868,Shiaxpoint plc,shiaxpoint.example,Logistics,,,561,US,,Private,private,automation,crm-y;erp-z;warehouse-x,8.84,Timing,,63406.4
+O000870,Prarriam BV,prarriam.example,Healthcare,,,1875,US,,Seed,private,compliance,payments-p;warehouse-x,10.97,Competitor,Orrimoor,41193.72
+O000871,Jysvale AG,jysvale.example,Logistics,,,309,US,,Series C,private,operations,erp-z;payments-p;ticketing-t,4.88,Timing,,28000
+O000874,Wiarnline,wiarnline.example,Manufacturing,,,21,US,,Public,private,automation,bi-k,20.43,Timing,,20300
+O000885,Trondcraft,trondcraft.example,Manufacturing,,,58,MX,,Series B,private,compliance,bi-k;payments-p;warehouse-x,16.56,No decision,,23380
+O000888,Peixford BV,peixford.example,Logistics,,,309,US,,Public,private,automation,ticketing-t;warehouse-x,15.45,Champion left,,33617.3
+O000889,Tomline Ltd,tomline.example,Manufacturing,,,179,MX,,Private,private,analytics,bi-k;crm-y;warehouse-x,8.1,No decision,Vantleigh,19609.8
+O000890,Zerkford,zerkford.example,Logistics,,,142,US,,Series B,private,reporting,crm-y;erp-z;warehouse-x,26.74,No decision,,16016.7
+O000891,Geillus LLC,geillus.example,Logistics,,,3107,MX,,Series C,private,compliance,bi-k;ticketing-t,4.06,Competitor,Fernbrook,33549.3
+O000893,Kozurn BV,kozurn.example,Logistics,,,534,MX,,Private,private,analytics,ticketing-t,14.81,Competitor,Orrimoor,58799.94
+O000901,Praloft Pty Ltd,praloft.example,Logistics,,,1113,MX,,Private,private,analytics,warehouse-x,15.81,No decision,Fernbrook,44500.02
+O000902,Drymridge GmbH,drymridge.example,Manufacturing,,,1673,US,,Seed,private,analytics,crm-y;payments-p,9.67,No decision,,97240
+O000903,Greigate GmbH,greigate.example,Retail,,,4273,MX,,Series B,private,automation,billing-q,22.44,Timing,,39880.02
+O000904,Zeimworks,zeimworks.example,Logistics,,,23,MX,,Series A,private,reporting,billing-q;payments-p;ticketing-t,27.5,Champion left,,21617.6
+O000905,Kiarksae Oy,kiarksae.example,Healthcare,,,117,MX,,Private,private,reporting,crm-y;erp-z,13.32,Missing feature,,16158.8
+O000907,Duvford Inc,duvford.example,Manufacturing,,,992,US,,Seed,private,operations,billing-q;payments-p,14.29,Timing,,56357.24
+O000908,Shiaxwia,shiaxwia.example,Retail,,,139,US,,Series C,private,automation,billing-q;erp-z;ticketing-t,13.05,No budget,Vantleigh,17376.8
+O000910,Steline,steline.example,Retail,,,53,US,,Series C,private,operations,hris-h;payments-p,16.85,Competitor,Quessant,16564.8
+O000911,Quournford,quournford.example,Manufacturing,,,236,US,,Seed,private,automation,hris-h,4.42,Missing feature,Brightwold,27491.66
+O000912,Kipraerk AG,kipraerk.example,Logistics,,,275,US,,Series A,private,compliance,billing-q;erp-z;ticketing-t,17.99,Timing,,20300
+O000918,Dahub AG,dahub.example,Logistics,,,1336,US,,Public,private,compliance,erp-z;payments-p;warehouse-x,10.53,Price,,66539.44
+O000920,Themlask Oy,themlask.example,Retail,,,304,US,,Series C,private,compliance,billing-q;ticketing-t,18.89,No budget,,20623.06
+O000923,Dryrkte,dryrkte.example,Retail,,,213,MX,,Series B,private,analytics,bi-k;warehouse-x,22.12,Competitor,Brightwold,26124.12
+O000925,Calpoint,calpoint.example,Manufacturing,,,163,US,,Private,private,compliance,crm-y,11.45,Champion left,,21307.2
+O000927,Geigrove,geigrove.example,Manufacturing,,,216,MX,,Series C,private,analytics,bi-k;billing-q;warehouse-x,21.61,Price,,21436.05
+O000928,Rouhub plc,rouhub.example,Healthcare,,,138,US,,Series A,private,compliance,billing-q;erp-z,29.13,Price,,19167.9
+O000929,Ciaquei,ciaquei.example,Manufacturing,,,61,US,,Series A,private,analytics,billing-q;hris-h;payments-p,3.77,Timing,Brightwold,20300
+O000955,Vianu,vianu.example,Healthcare,,,57,US,,Private,private,analytics,crm-y;payments-p,2.14,Missing feature,,20300
+O000956,Pemmark AG,pemmark.example,Manufacturing,,,697,MX,,Series A,private,automation,crm-y,15.51,Competitor,Fernbrook,48240.03
+O000957,Gaerkridge,gaerkridge.example,Healthcare,,,351,US,,Series A,private,analytics,ticketing-t,25.7,Champion left,,25800
+O000958,Voumloft,voumloft.example,Healthcare,,,134,MX,,Series C,private,analytics,payments-p;warehouse-x,4.06,Competitor,Quessant,16280.6
+O000960,Gathpy plc,gathpy.example,Manufacturing,,,277,US,,Series C,private,automation,payments-p,25.37,Timing,,23331.2
+O000961,Vimark AG,vimark.example,Retail,,,167,US,,Public,private,automation,crm-y;erp-z;ticketing-t,11.49,No decision,,47213.24
+O000963,Ciwell,ciwell.example,Healthcare,,,2927,US,,Series B,private,automation,billing-q;ticketing-t,29.18,Missing feature,,50681.16
+O000965,Nastack BV,nastack.example,Manufacturing,,,271,US,,Series C,private,compliance,erp-z;hris-h;warehouse-x,26.45,Champion left,,22500
+O000967,Sheltmern,sheltmern.example,Logistics,,,49,US,,Series B,private,reporting,hris-h;warehouse-x,6.21,Champion left,,28386.96
+O000975,Hythgate AG,hythgate.example,Healthcare,,,79,US,,Series B,private,compliance,crm-y;erp-z;ticketing-t,5.48,Missing feature,Quessant,21620
+O000976,Nemark Oy,nemark.example,Retail,,,67,US,,Series B,private,automation,payments-p,24.54,No decision,,18738.72
+O000977,Brivshy,brivshy.example,Manufacturing,,,33,MX,,Series A,private,operations,billing-q;ticketing-t;warehouse-x,22.65,Champion left,,21229.05
+O000978,Leiport,leiport.example,Logistics,,,1848,US,,Public,private,compliance,billing-q;erp-z;hris-h,3.62,No budget,,123421.2
+O000980,Trethbri Inc,trethbri.example,Healthcare,,,900,US,,Private,private,compliance,hris-h;warehouse-x,25.56,Missing feature,,64425.4
+O000983,Shopoint LLC,shopoint.example,Healthcare,,,912,US,,Private,private,operations,crm-y;ticketing-t,7.72,Timing,,52200
+O000994,Thyryr GmbH,thyryr.example,Retail,,,2498,MX,,Seed,private,compliance,bi-k;warehouse-x,29.82,Competitor,Orrimoor,35260.01
+O000997,Lerkcraft,lerkcraft.example,Logistics,,,64,US,,Series B,private,compliance,bi-k;payments-p,3.65,No budget,Orrimoor,20300
+O000999,Queigrove plc,queigrove.example,Manufacturing,,,48,MX,,Private,private,compliance,hris-h;ticketing-t,24.71,Champion left,,42865.2
+O001000,Griscun,griscun.example,Healthcare,,,29,US,,Series C,private,operations,crm-y;payments-p;ticketing-t,1.27,Price,,25759.9
+O001001,Kymwir Oy,kymwir.example,Manufacturing,,,24,US,,Series A,private,operations,hris-h,13.03,No decision,Vantleigh,17701.6
+O001002,Horidge,horidge.example,Manufacturing,,,23,MX,,Seed,private,analytics,crm-y,9.45,Timing,,20300
+O001022,Linmark Inc,linmark.example,Retail,,,60,US,,Private,private,analytics,erp-z,12.3,Champion left,,19224.1
+O001023,Rindloft GmbH,rindloft.example,Manufacturing,,,95,MX,,Series C,private,reporting,hris-h,27.26,Competitor,Brightwold,20300
+O001024,Pesswell,pesswell.example,Manufacturing,,,137,US,,Seed,private,reporting,hris-h,27.51,Competitor,Orrimoor,20300
+O001025,Pultport AG,pultport.example,Manufacturing,,,110,US,,Series C,private,operations,crm-y,5.43,No budget,,16808.4
+O001026,Ceiltdos,ceiltdos.example,Manufacturing,,,30,US,,Series B,private,compliance,bi-k,14.07,No decision,,18290.3
+O001029,Huxcraft plc,huxcraft.example,Healthcare,,,162,US,,Private,private,reporting,ticketing-t,5.34,Price,Orrimoor,26934.66
+O001030,Boumvale,boumvale.example,Manufacturing,,,172,US,,Seed,private,compliance,billing-q;crm-y,15.9,Timing,,19544.88
+O001031,Breistack,breistack.example,Retail,,,840,US,,Series B,private,operations,hris-h;payments-p,12.96,No decision,Orrimoor,72007.92
+O001032,Vouwell,vouwell.example,Logistics,,,22,MX,,Series A,private,analytics,ticketing-t,4.81,Price,,21594
+O001033,Rido Pty Ltd,rido.example,Logistics,,,1600,US,,Series C,private,reporting,warehouse-x,20.54,Timing,,41860
+O001034,Toheiss,toheiss.example,Manufacturing,,,2308,US,,Series A,private,automation,erp-z;hris-h;warehouse-x,14.05,Missing feature,,67424.52
+O001035,Naesspoint AG,naesspoint.example,Manufacturing,,,432,MX,,Public,private,automation,crm-y;ticketing-t;warehouse-x,17.98,Price,,39220.02
+O001052,Zoxloft SA,zoxloft.example,Retail,,,602,US,,Seed,private,reporting,hris-h;payments-p,14.79,No budget,,56443.8
+O001053,Brougrove,brougrove.example,Healthcare,,,277,MX,,Series C,private,reporting,erp-z,3.98,Timing,,23376.11
+O001054,Wouxmere Oy,wouxmere.example,Manufacturing,,,3964,MX,,Private,private,operations,bi-k;payments-p,22.17,No decision,,71800.64
+O001056,Trouvri,trouvri.example,Retail,,,30,US,,Public,private,operations,bi-k;erp-z;warehouse-x,5.25,Timing,,27074.22
+O001057,Drerkhub,drerkhub.example,Manufacturing,,,2222,US,,Series C,private,operations,hris-h,4.87,Competitor,Orrimoor,81690
+O001058,Joumfei Oy,joumfei.example,Retail,,,485,MX,,Seed,private,operations,crm-y;hris-h;ticketing-t,20.42,Competitor,Fernbrook,45820.02
+O001077,Dentreiss plc,dentreiss.example,Retail,,,69,MX,,Series B,private,automation,bi-k,19.92,No decision,,26020.01
+O001079,Trofield Pty Ltd,trofield.example,Manufacturing,,,3668,US,,Private,private,compliance,bi-k;crm-y;warehouse-x,27.89,Champion left,,28587.52
+O001083,Mimline,mimline.example,Retail,,,41,US,,Series C,private,operations,bi-k;ticketing-t,25.3,Competitor,Tamberlyn,23724.12
+O001085,Taevcae GmbH,taevcae.example,Healthcare,,,88,US,,Private,private,operations,payments-p,16.79,No budget,,24700
+O001086,Seirnridge SA,seirnridge.example,Retail,,,3216,US,,Public,private,operations,hris-h;payments-p;warehouse-x,28.92,Missing feature,,42879.56
+O001087,Wywell,wywell.example,Retail,,,104,US,,Public,private,analytics,payments-p,25.02,Champion left,,39671.16
+O001099,Stucraft,stucraft.example,Retail,,,293,US,,Private,private,analytics,billing-q;crm-y;ticketing-t,3.83,Competitor,Orrimoor,31960
+O001103,Tryzour,tryzour.example,Manufacturing,,,34,MX,,Public,private,reporting,hris-h;ticketing-t,4.31,No budget,,25286.01
+O001104,Shassridge,shassridge.example,Manufacturing,,,880,MX,,Series C,private,operations,billing-q;warehouse-x,15.42,No budget,Fernbrook,41520.76
+O001105,Bricraft,bricraft.example,Retail,,,20,US,,Series B,private,analytics,billing-q;crm-y;warehouse-x,14.9,Timing,,18351.2
+O001106,Jaerkline AG,jaerkline.example,Retail,,,313,US,,Private,private,compliance,billing-q;ticketing-t,28.91,Champion left,Vantleigh,19224.1
+O001107,Wybase,wybase.example,Manufacturing,,,165,US,,Series B,private,operations,billing-q;ticketing-t,16.31,No decision,,19730.8
+O001108,Miworks LLC,miworks.example,Manufacturing,,,189,US,,Series C,private,automation,erp-z,26.6,No decision,Brightwold,20300
+O001109,Byport,byport.example,Manufacturing,,,57,US,,Public,private,analytics,erp-z;hris-h,16.63,Missing feature,,24507.9
+O001110,Baford Oy,baford.example,Retail,,,124,US,,Public,private,reporting,hris-h;payments-p,8.37,Missing feature,,19765.2
+O001126,Feiltvale,feiltvale.example,Retail,,,1255,US,,Series C,private,compliance,payments-p,12.76,Competitor,Fernbrook,132566.54
+O001127,Kogate GmbH,kogate.example,Logistics,,,111,US,,Series C,private,compliance,crm-y,27.53,Champion left,,19671.02
+O001128,Sucraft GmbH,sucraft.example,Retail,,,4699,US,,Seed,private,operations,crm-y;payments-p,24.76,No decision,,42960
+O001129,Quymark Ltd,quymark.example,Manufacturing,,,59,MX,,Series C,private,analytics,crm-y,29.32,No decision,,24700
+O001132,Dorloft,dorloft.example,Logistics,,,243,US,,Series A,private,operations,ticketing-t,16.04,Price,,25284
+O001134,Zaemark,zaemark.example,Manufacturing,,,275,US,,Series A,private,reporting,ticketing-t,15.36,No decision,,20300
+O001149,Viahour,viahour.example,Logistics,,,27,US,,Series B,private,reporting,crm-y;payments-p;warehouse-x,3.79,Champion left,,18554.2
+O001151,Gyfield,gyfield.example,Retail,,,4550,US,,Seed,private,analytics,billing-q;hris-h,15.45,Competitor,Orrimoor,43840
+O001152,Wamere BV,wamere.example,Logistics,,,45,US,,Seed,private,analytics,billing-q;erp-z,24.99,Timing,Orrimoor,16731
+O001153,Nourkvale BV,nourkvale.example,Manufacturing,,,1542,US,,Public,private,analytics,hris-h;payments-p,21.98,Champion left,,25759.9
+O001156,Quoxridge Ltd,quoxridge.example,Manufacturing,,,1641,MX,,Series C,private,operations,crm-y;payments-p,22.81,Timing,,25029.79
+O001158,Leifield Inc,leifield.example,Logistics,,,57,US,,Seed,private,compliance,crm-y;hris-h,6.43,No decision,,29853.18
+O001161,Foloft GmbH,foloft.example,Manufacturing,,,2319,MX,,Private,private,reporting,erp-z,13.61,Competitor,Vantleigh,58287.36
+O001174,Thulline AG,thulline.example,Retail,,,4975,US,,Public,private,operations,billing-q;hris-h,24.78,Price,,103008
+O001175,Vouxgate Inc,vouxgate.example,Retail,,,1496,US,,Private,private,reporting,erp-z;warehouse-x,23.75,Champion left,,33925.3
+O001178,Zoutra GmbH,zoutra.example,Manufacturing,,,358,US,,Series C,private,compliance,bi-k,11.97,Timing,Tamberlyn,87180
+O001179,Trastack plc,trastack.example,Retail,,,277,MX,,Private,private,automation,payments-p;warehouse-x,16.64,Timing,,20300
+O001189,Draexport,draexport.example,Manufacturing,,,4289,US,,Series C,private,automation,erp-z;warehouse-x,6.15,No budget,,52020.48
+O001190,Zoloft,zoloft.example,Logistics,,,605,US,,Series A,private,automation,billing-q,18.87,Timing,,51960.48
+O001191,Dukyrn Pty Ltd,dukyrn.example,Manufacturing,,,78,US,,Series A,private,compliance,erp-z;hris-h;warehouse-x,18.86,Competitor,Brightwold,18087.3
+O001192,Toundstack GmbH,toundstack.example,Logistics,,,21,US,,Seed,private,operations,payments-p;ticketing-t,3.1,Competitor,Quessant,20300
+O001193,Trangrove,trangrove.example,Manufacturing,,,2894,MX,,Series A,private,analytics,bi-k;crm-y;erp-z,11.1,Competitor,Orrimoor,43326.06
+O001196,Riltvale plc,riltvale.example,Manufacturing,,,617,MX,,Series B,private,operations,bi-k;billing-q;payments-p,21.46,Missing feature,,32957.46
+O001198,Thidra,thidra.example,Retail,,,20,US,,Public,private,compliance,erp-z;hris-h;ticketing-t,11.55,No budget,,20036.28
+O001199,Broussford LLC,broussford.example,Retail,,,292,US,,Series C,private,reporting,crm-y;hris-h,24.45,Competitor,Brightwold,20575.1
+O001201,Tenloft Inc,tenloft.example,Logistics,,,216,MX,,Public,private,reporting,billing-q,24.26,Price,,18182.42
+O001205,Dryrncraft,dryrncraft.example,Manufacturing,,,207,US,,Seed,private,compliance,bi-k;crm-y,13.08,Timing,,17518.9
+O001206,Timvale Inc,timvale.example,Manufacturing,,,384,US,,Series B,private,analytics,billing-q;payments-p,8.31,Timing,,61099.52
+O001207,Paemdux GmbH,paemdux.example,Retail,,,512,US,,Series B,private,compliance,billing-q,5.27,Competitor,Vantleigh,42113.52
+O001209,Nyjia,nyjia.example,Manufacturing,,,90,US,,Public,private,compliance,bi-k,15.75,No decision,,18420.1
+O001211,Gethgei GmbH,gethgei.example,Manufacturing,,,63,US,,Public,private,reporting,billing-q;payments-p,13.6,No budget,,17640.7
+O001212,Laenthysk plc,laenthysk.example,Retail,,,3358,US,,Series A,private,reporting,erp-z,3.78,Price,Quessant,78804
+O001249,Hojyl AG,hojyl.example,Manufacturing,,,56,MX,,Series C,private,analytics,billing-q,24.94,Timing,Brightwold,35379.74
+O001251,Teimcraft LLC,teimcraft.example,Manufacturing,,,37,US,,Public,private,analytics,payments-p;ticketing-t,15.89,Champion left,,17823.4
+O001253,Sathford,sathford.example,Logistics,,,248,US,,Series A,private,analytics,ticketing-t;warehouse-x,26.23,Champion left,,37460
+O001254,Triaskmia,triaskmia.example,Retail,,,1694,US,,Series B,private,analytics,bi-k;payments-p,19.97,Champion left,,46040
+O001255,Dyrnfo,dyrnfo.example,Retail,,,410,US,,Series A,private,analytics,bi-k;crm-y;warehouse-x,6.5,Timing,,70158.08
+O001256,Praethhub plc,praethhub.example,Manufacturing,,,185,MX,,Seed,private,analytics,crm-y;erp-z,29.76,Timing,,15225
+O001257,Jiasbalt Oy,jiasbalt.example,Logistics,,,83,US,,Series A,private,reporting,payments-p,10.5,Champion left,,20300
+O001258,Shuport,shuport.example,Logistics,,,81,US,,Series A,private,compliance,hris-h,27.39,Price,,22500
+O001264,Stourngrove Oy,stourngrove.example,Retail,,,21,US,,Private,private,automation,payments-p,27.71,Competitor,Brightwold,26273.74
+O001265,Rusktum,rusktum.example,Manufacturing,,,4101,US,,Series C,private,operations,bi-k;hris-h,8.02,Price,,61548.84
+O001268,Raeridge,raeridge.example,Manufacturing,,,66,MX,,Seed,private,reporting,billing-q;hris-h;warehouse-x,9.61,Timing,,17864
+O001270,Sheirkkesk,sheirkkesk.example,Retail,,,30,MX,,Series B,private,compliance,crm-y;ticketing-t,11.65,No decision,,33066.04
+O001280,Pyltsous,pyltsous.example,Retail,,,109,US,,Public,private,analytics,erp-z;hris-h;payments-p,18.53,Timing,,24055.44

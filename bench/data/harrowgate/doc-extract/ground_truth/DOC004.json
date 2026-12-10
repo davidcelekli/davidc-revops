@@ -1,0 +1,74 @@
+{
+  "account_id": "A00219",
+  "contract_id": "K000607",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 327354.8
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Rianstack plc"
+    },
+    "discount": {
+      "page": 1,
+      "value": 27.8
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2028-11-30"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 453400.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 327354.8
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2025-11-11"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2025-12-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 36
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 982064.4
+    }
+  },
+  "file": "documents/DOC004.docx",
+  "format": "docx",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Rianstack plc"
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ODDF-Q008",
+      "quote_sha256": "fa988e2743fa6fe7001e5004ebfa4eeddd11602f797101557e013c001c5aadcf",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Keld Byssyth",
+          "email": "keld.byssyth@teworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Hana Gruvtraern",
+          "email": "hana.gruvtraern@oddfathom.example"
+        }
+      ],
+      "document_sha256": "b186c11e702710c282433882d555b31b46aedb541137d0d962ee8ee5a049cc05",
+      "manifest_sha256": "1d1e9609b395a95aa7172014af4f4bd1215fc9a15a4a242483028be46facb4ab",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "6c0a969b0af0a2d33d1b5cf0ed37f5459ec9eef01170ba3f34a4e51d039b279c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Keld Byssyth",
+      "email": "keld.byssyth@teworks.example",
+      "signature_text": "Keld Byssyth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "b186c11e702710c282433882d555b31b46aedb541137d0d962ee8ee5a049cc05",
+      "manifest_sha256": "1d1e9609b395a95aa7172014af4f4bd1215fc9a15a4a242483028be46facb4ab",
+      "prev_hash": "6c0a969b0af0a2d33d1b5cf0ed37f5459ec9eef01170ba3f34a4e51d039b279c",
+      "hash": "77837756971be28db59f94cdae1487bdbddd0ce284566b4561264673455d3044"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Hana Gruvtraern",
+      "email": "hana.gruvtraern@oddfathom.example",
+      "signature_text": "Hana Gruvtraern",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b186c11e702710c282433882d555b31b46aedb541137d0d962ee8ee5a049cc05",
+      "manifest_sha256": "1d1e9609b395a95aa7172014af4f4bd1215fc9a15a4a242483028be46facb4ab",
+      "prev_hash": "77837756971be28db59f94cdae1487bdbddd0ce284566b4561264673455d3044",
+      "hash": "375ae4d2a1651a41988e73bb60e2707f9ecdcbf695a758fe2da9c1188a711c68"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b186c11e702710c282433882d555b31b46aedb541137d0d962ee8ee5a049cc05",
+      "manifest_sha256": "1d1e9609b395a95aa7172014af4f4bd1215fc9a15a4a242483028be46facb4ab",
+      "prev_hash": "375ae4d2a1651a41988e73bb60e2707f9ecdcbf695a758fe2da9c1188a711c68",
+      "hash": "d7129adadfbfcd6c8ea8e5700b18a5902f0ae93ebb76f0145efcf028c476e13f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e0e7fec18dce678939b70bd8d9369953feff6bd210bd6cf2dda8fef92beee0d9",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b186c11e702710c282433882d555b31b46aedb541137d0d962ee8ee5a049cc05",
+      "manifest_sha256": "1d1e9609b395a95aa7172014af4f4bd1215fc9a15a4a242483028be46facb4ab",
+      "prev_hash": "d7129adadfbfcd6c8ea8e5700b18a5902f0ae93ebb76f0145efcf028c476e13f",
+      "hash": "78e7b148b09b9ce0e3ae09e7643214415c17a93d73d865e80d1aaaf61e8f45b3"
+    }
+  ]
+}

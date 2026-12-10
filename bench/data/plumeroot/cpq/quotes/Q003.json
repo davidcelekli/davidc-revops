@@ -1,0 +1,59 @@
+{
+  "currency": "CHF",
+  "customer": {
+    "billing_address": "61 Example Road",
+    "billing_contact": "Hale Zocyv",
+    "billing_email": "ap@viaridge.example",
+    "company_number": "CN-10706",
+    "name": "Viaridge SA",
+    "phone": "555-0132",
+    "po_number": "PO-3824",
+    "registered_address": "3 Example Road",
+    "tax_id": "EX-TAX-902628"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "33",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Viaridge SA",
+  "signatories": [
+    {
+      "email": "hale.zocyv@viaridge.example",
+      "name": "Hale Zocyv",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "liv.zialtjia@plumeroot.example",
+      "name": "Liv Zialtjia",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Viaridge SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PLUM-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CH",
+    "seller_legal_name": "Plumeroot Bio Inc.",
+    "seller_name": "Plumeroot Bio",
+    "use_case": "Automation for Viaridge SA"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Bimark",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bea Coldi",
+      "email": "bea.coldi@bimark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ivo Quyrncour",
+      "email": "ivo.quyrncour@corbelite.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ff1ef393598b992ade6a9796115a611f21b62c97517ee0fd5420d8eedd598834",
+    "document.html": "1ceac4691f32097bb843283678dc5bbfd0c92b5e2a9b7c291b5634e4cc9c830c",
+    "document.pdf": "b12288b826daea14d8ef4c62f0c00dfb59255806415f52a6d1fc126a61e7fe26"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "43 Example Road",
+    "billing_contact": "Téo Prusspa",
+    "billing_email": "ap@joxport.example",
+    "company_number": "CN-52382",
+    "name": "Joxport",
+    "phone": "555-0109",
+    "po_number": "PO-2342",
+    "registered_address": "68 Example Road",
+    "tax_id": "EX-TAX-186406"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "28",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Joxport",
+  "signatories": [
+    {
+      "email": "teo.prusspa@joxport.example",
+      "name": "Téo Prusspa",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "liv.seixtheith@caskwell.example",
+      "name": "Liv Seixtheith",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Joxport only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CASK-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Caskwell Provisions Inc.",
+    "seller_name": "Caskwell Provisions",
+    "use_case": "Operations for Joxport"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-WREN-Q003",
+      "quote_sha256": "f32e49bf4a4b8a9a68137558c9aa2609c503fdefc1719f022287881e9324d46f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bea Drerkoth",
+          "email": "bea.drerkoth@vylvale.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Zara Praltdi",
+          "email": "zara.praltdi@wrenhalt.example"
+        }
+      ],
+      "document_sha256": "99b69fb86af97bfa3fcc2311de80c2c4f222a028eef301a2fb079498aa32b042",
+      "manifest_sha256": "4fb097022f42a8efaadc2c061a162fa4e6733fa5b23d68673125f33a6483856c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "cb4004ce24e4f910bac745265d45c1d8b58573d9dc33fda90fce9e4c16bb4591"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bea Drerkoth",
+      "email": "bea.drerkoth@vylvale.example",
+      "signature_text": "Bea Drerkoth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "99b69fb86af97bfa3fcc2311de80c2c4f222a028eef301a2fb079498aa32b042",
+      "manifest_sha256": "4fb097022f42a8efaadc2c061a162fa4e6733fa5b23d68673125f33a6483856c",
+      "prev_hash": "cb4004ce24e4f910bac745265d45c1d8b58573d9dc33fda90fce9e4c16bb4591",
+      "hash": "3385c82330e7780bf57f0f8fcf28b51fc672393dac12891a8df888103b0360ab"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Zara Praltdi",
+      "email": "zara.praltdi@wrenhalt.example",
+      "signature_text": "Zara Praltdi",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "99b69fb86af97bfa3fcc2311de80c2c4f222a028eef301a2fb079498aa32b042",
+      "manifest_sha256": "4fb097022f42a8efaadc2c061a162fa4e6733fa5b23d68673125f33a6483856c",
+      "prev_hash": "3385c82330e7780bf57f0f8fcf28b51fc672393dac12891a8df888103b0360ab",
+      "hash": "6e1497850c18bf0f9f67c33d46023f4fe8d662a0a1282e2a2a8057476b4a9401"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "99b69fb86af97bfa3fcc2311de80c2c4f222a028eef301a2fb079498aa32b042",
+      "manifest_sha256": "4fb097022f42a8efaadc2c061a162fa4e6733fa5b23d68673125f33a6483856c",
+      "prev_hash": "6e1497850c18bf0f9f67c33d46023f4fe8d662a0a1282e2a2a8057476b4a9401",
+      "hash": "3eb8dfcf67b7a2f618b25dcd4b1878f945bb63e1f49ec3982edfe564d9d4d29c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "d1c93dfdb900a562c781edb29d0486fcb43563a32e79284bff6409265a4925d4",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "99b69fb86af97bfa3fcc2311de80c2c4f222a028eef301a2fb079498aa32b042",
+      "manifest_sha256": "4fb097022f42a8efaadc2c061a162fa4e6733fa5b23d68673125f33a6483856c",
+      "prev_hash": "3eb8dfcf67b7a2f618b25dcd4b1878f945bb63e1f49ec3982edfe564d9d4d29c",
+      "hash": "d91555884bc46cbede15775cedc2cb959adc1f344b09deb8118a457b4c7b0e42"
+    }
+  ]
+}

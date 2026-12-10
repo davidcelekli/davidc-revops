@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MARR-Q004",
+      "quote_sha256": "3890be7e7412f2e01c207d516100199ec1411760d7ddb0901af4471cfc308051",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bram Vixkeil",
+          "email": "bram.vixkeil@brymark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Yuki Stoulhe",
+          "email": "yuki.stoulhe@marrowstack.example"
+        }
+      ],
+      "document_sha256": "6addd06835a6682d7a857a5baa588e9799a381540275438ede6ca9d3c3ac537c",
+      "manifest_sha256": "e61cacf8646c4597660b3bfe70dad0c92cd83c070117e61106b27c741f6da99a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "843c2e64b1e271fc62404ed6666909869d2cc2476a0db716bd2f20aac313624e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bram Vixkeil",
+      "email": "bram.vixkeil@brymark.example",
+      "signature_text": "Bram Vixkeil",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "6addd06835a6682d7a857a5baa588e9799a381540275438ede6ca9d3c3ac537c",
+      "manifest_sha256": "e61cacf8646c4597660b3bfe70dad0c92cd83c070117e61106b27c741f6da99a",
+      "prev_hash": "843c2e64b1e271fc62404ed6666909869d2cc2476a0db716bd2f20aac313624e",
+      "hash": "821d844aedadd48ebb9ea5eab98c1a7a2b3940f92f2774d259dc386d34bece62"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Yuki Stoulhe",
+      "email": "yuki.stoulhe@marrowstack.example",
+      "signature_text": "Yuki Stoulhe",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6addd06835a6682d7a857a5baa588e9799a381540275438ede6ca9d3c3ac537c",
+      "manifest_sha256": "e61cacf8646c4597660b3bfe70dad0c92cd83c070117e61106b27c741f6da99a",
+      "prev_hash": "821d844aedadd48ebb9ea5eab98c1a7a2b3940f92f2774d259dc386d34bece62",
+      "hash": "18d156a67097cc975333202c1ef85346406decd158846056f05af8f6ab633bdd"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6addd06835a6682d7a857a5baa588e9799a381540275438ede6ca9d3c3ac537c",
+      "manifest_sha256": "e61cacf8646c4597660b3bfe70dad0c92cd83c070117e61106b27c741f6da99a",
+      "prev_hash": "18d156a67097cc975333202c1ef85346406decd158846056f05af8f6ab633bdd",
+      "hash": "5803332df3eeb501b6882ce8e07d60b562e7981a3caa0b701b9f63a0f40a866f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "0d9b82428a515569443dc39775bdbef35a5a46a0d346af6cbcd352f5898aee00",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6addd06835a6682d7a857a5baa588e9799a381540275438ede6ca9d3c3ac537c",
+      "manifest_sha256": "e61cacf8646c4597660b3bfe70dad0c92cd83c070117e61106b27c741f6da99a",
+      "prev_hash": "5803332df3eeb501b6882ce8e07d60b562e7981a3caa0b701b9f63a0f40a866f",
+      "hash": "7ea24fdd349dd5b19f9a99d9980367307f6958863082d4b79851d7cbc51f40fa"
+    }
+  ]
+}

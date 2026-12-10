@@ -1,0 +1,59 @@
+{
+  "currency": "CHF",
+  "customer": {
+    "billing_address": "51 Example Road",
+    "billing_contact": "Una Pryssgria",
+    "billing_email": "ap@quyrkbrou.example",
+    "company_number": "CN-65687",
+    "name": "Quyrkbrou Oy",
+    "phone": "555-0109",
+    "po_number": "PO-4032",
+    "registered_address": "15 Example Road",
+    "tax_id": "EX-TAX-591677"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "50",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Quyrkbrou Oy",
+  "signatories": [
+    {
+      "email": "una.pryssgria@quyrkbrou.example",
+      "name": "Una Pryssgria",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "teo.meirkvyss@plumeroot.example",
+      "name": "Teo Meirkvyss",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CH",
+    "entities_covered": "Quyrkbrou Oy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PLUM-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CH",
+    "seller_legal_name": "Plumeroot Bio Inc.",
+    "seller_name": "Plumeroot Bio",
+    "use_case": "Automation for Quyrkbrou Oy"
+  }
+}

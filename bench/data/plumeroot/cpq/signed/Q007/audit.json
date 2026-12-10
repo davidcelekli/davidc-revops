@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PLUM-Q007",
+      "quote_sha256": "4aed7b78b0ac8c744415ccd9604530c3da6566fc87a19e422006f8b0c2d1922f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Vida Geissdaeth",
+          "email": "vida.geissdaeth@volwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ada Halmiath",
+          "email": "ada.halmiath@plumeroot.example"
+        }
+      ],
+      "document_sha256": "71bc7003c1076622b50906cd5d711d9bd13513ff3065b828ca8daeb627cc1258",
+      "manifest_sha256": "1191717d4db8578cba50841d456f046fd7f39fa3ad69985ae706842090f4a288",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "eada3e35235793a55d6ae57fd589858eafdf7be80e1fe1d764d155ca878817a8"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Vida Geissdaeth",
+      "email": "vida.geissdaeth@volwell.example",
+      "signature_text": "Vida Geissdaeth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "71bc7003c1076622b50906cd5d711d9bd13513ff3065b828ca8daeb627cc1258",
+      "manifest_sha256": "1191717d4db8578cba50841d456f046fd7f39fa3ad69985ae706842090f4a288",
+      "prev_hash": "eada3e35235793a55d6ae57fd589858eafdf7be80e1fe1d764d155ca878817a8",
+      "hash": "ebb550ea099f76f25e66c849caed83542face8d5df269ad180887711a8f17bb2"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ada Halmiath",
+      "email": "ada.halmiath@plumeroot.example",
+      "signature_text": "Ada Halmiath",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "71bc7003c1076622b50906cd5d711d9bd13513ff3065b828ca8daeb627cc1258",
+      "manifest_sha256": "1191717d4db8578cba50841d456f046fd7f39fa3ad69985ae706842090f4a288",
+      "prev_hash": "ebb550ea099f76f25e66c849caed83542face8d5df269ad180887711a8f17bb2",
+      "hash": "ec532c7d8b79f7fede9b3e37c4e02a4ad8dcdee322851423b8ede251cdb665de"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "71bc7003c1076622b50906cd5d711d9bd13513ff3065b828ca8daeb627cc1258",
+      "manifest_sha256": "1191717d4db8578cba50841d456f046fd7f39fa3ad69985ae706842090f4a288",
+      "prev_hash": "ec532c7d8b79f7fede9b3e37c4e02a4ad8dcdee322851423b8ede251cdb665de",
+      "hash": "0342e865bc27c2809771f599572eca0aae3889f6e9da7f909d1713000fdb318a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "104d09d8036b4df3fd4364f4143ee2479e70a6c89852b7201afa0476fe22a6c8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "71bc7003c1076622b50906cd5d711d9bd13513ff3065b828ca8daeb627cc1258",
+      "manifest_sha256": "1191717d4db8578cba50841d456f046fd7f39fa3ad69985ae706842090f4a288",
+      "prev_hash": "0342e865bc27c2809771f599572eca0aae3889f6e9da7f909d1713000fdb318a",
+      "hash": "d86849ca4cbbdd4ab4859a17783d67fa7b04899d13dba4c1e447f7651ddc86c7"
+    }
+  ]
+}

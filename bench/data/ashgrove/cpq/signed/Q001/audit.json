@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ASHG-Q001",
+      "quote_sha256": "4b0abffe779e97d797540cf928649f49b8219ad6c66b7965bc40f66435bc87cb",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hale Quindfeirn",
+          "email": "hale.quindfeirn@themere.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Elin Rahysk",
+          "email": "elin.rahysk@ashgrove.example"
+        }
+      ],
+      "document_sha256": "6e13466b04b6c5f0e674f17359537dece4b08da6c539523a64368dfca30af71d",
+      "manifest_sha256": "54aaa6d9316b7b929a7eff7b36c3998c4462f36ddc3dd4dfe5c3d68d7e4a9630",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "06de2ab80c1fb2241162e3737ff54d63c6aacc362302dd427a3ba15665458d8c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hale Quindfeirn",
+      "email": "hale.quindfeirn@themere.example",
+      "signature_text": "Hale Quindfeirn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "6e13466b04b6c5f0e674f17359537dece4b08da6c539523a64368dfca30af71d",
+      "manifest_sha256": "54aaa6d9316b7b929a7eff7b36c3998c4462f36ddc3dd4dfe5c3d68d7e4a9630",
+      "prev_hash": "06de2ab80c1fb2241162e3737ff54d63c6aacc362302dd427a3ba15665458d8c",
+      "hash": "2fb2e9e95b95bfd0b5dc6abca2d82045f4a14f0a1a58cf0d500784cd61f727fa"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Elin Rahysk",
+      "email": "elin.rahysk@ashgrove.example",
+      "signature_text": "Elin Rahysk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6e13466b04b6c5f0e674f17359537dece4b08da6c539523a64368dfca30af71d",
+      "manifest_sha256": "54aaa6d9316b7b929a7eff7b36c3998c4462f36ddc3dd4dfe5c3d68d7e4a9630",
+      "prev_hash": "2fb2e9e95b95bfd0b5dc6abca2d82045f4a14f0a1a58cf0d500784cd61f727fa",
+      "hash": "4caebb73d8603f8ee325e85dd78b3b7ddd67aae494764cd7aa5f06c45361a954"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6e13466b04b6c5f0e674f17359537dece4b08da6c539523a64368dfca30af71d",
+      "manifest_sha256": "54aaa6d9316b7b929a7eff7b36c3998c4462f36ddc3dd4dfe5c3d68d7e4a9630",
+      "prev_hash": "4caebb73d8603f8ee325e85dd78b3b7ddd67aae494764cd7aa5f06c45361a954",
+      "hash": "09a004e98e0e73eae4030265cc97cd7e94920d9c81cf74133225d4bcfda5652d"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ecee8eba73bab98eb2e3ff970046fd3f37e1dd0a46cb54fc92c18fe8e20c805e",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6e13466b04b6c5f0e674f17359537dece4b08da6c539523a64368dfca30af71d",
+      "manifest_sha256": "54aaa6d9316b7b929a7eff7b36c3998c4462f36ddc3dd4dfe5c3d68d7e4a9630",
+      "prev_hash": "09a004e98e0e73eae4030265cc97cd7e94920d9c81cf74133225d4bcfda5652d",
+      "hash": "e5df7213aa21002197799ab66d618b3171cc3086851071176d439a48ed83407d"
+    }
+  ]
+}

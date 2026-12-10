@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "10 Example Road",
+    "billing_contact": "Ilse Drianriam",
+    "billing_email": "ap@prourvale.example",
+    "company_number": "CN-30724",
+    "name": "Prourvale GmbH",
+    "phone": "555-0159",
+    "po_number": "PO-5176",
+    "registered_address": "82 Example Road",
+    "tax_id": "EX-TAX-428788"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "42",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Prourvale GmbH",
+  "signatories": [
+    {
+      "email": "ilse.drianriam@prourvale.example",
+      "name": "Ilse Drianriam",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ivo.stawoth@fernhollow.example",
+      "name": "Ivo Stawoth",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Prourvale GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FERN-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Fernhollow Studio Inc.",
+    "seller_name": "Fernhollow Studio",
+    "use_case": "Reporting for Prourvale GmbH"
+  }
+}

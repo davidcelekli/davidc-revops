@@ -1,0 +1,13 @@
+field,label,type,picklist_values
+Opportunity ID,Opportunity ID,text,
+Account Name,Account Name,text,
+Stage,Stage,picklist,Discovery;Qualified;Solution;Proposal;Negotiation;Closed Won;Closed Lost
+Close Date,Close Date,date,
+Amount,Amount,currency,
+Economic Buyer,Economic Buyer,text,
+Champion,Champion,text,
+Next Step,Next Step,text,
+Next Step Date,Next Step Date,date,
+Competitor,Competitor,text,
+Forecast Category,Forecast Category,picklist,best_case;closed;commit;omitted;pipeline
+Website,Website,text,

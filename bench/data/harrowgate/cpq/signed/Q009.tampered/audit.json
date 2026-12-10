@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HARR-Q009",
+      "quote_sha256": "8aac50e16cd86c8bbc8e8ede5517542fee81811448795fea02f9311681bde089",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Wyn Quosshylt",
+          "email": "wyn.quosshylt@haelgrove.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Pia Deihian",
+          "email": "pia.deihian@harrowgate.example"
+        }
+      ],
+      "document_sha256": "13ba8ac57c3a732fe2b503ab52e4374161cc27264dc57117148bbf7fd84fb708",
+      "manifest_sha256": "70165f955c75c897c956deaab2075251bd6c4ee94bc4842e1b4c74f6fdc66f30",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "680eac5d8d5f9b22cbcfb7a67bdd5eeed242ab8258fd376b57d009454039f9fc"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Wyn Quosshylt",
+      "email": "wyn.quosshylt@haelgrove.example",
+      "signature_text": "Wyn Quosshylt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "13ba8ac57c3a732fe2b503ab52e4374161cc27264dc57117148bbf7fd84fb708",
+      "manifest_sha256": "70165f955c75c897c956deaab2075251bd6c4ee94bc4842e1b4c74f6fdc66f30",
+      "prev_hash": "680eac5d8d5f9b22cbcfb7a67bdd5eeed242ab8258fd376b57d009454039f9fc",
+      "hash": "afe2e6b9210b0c049472afba3b2a125296d2bb56207f8168167f98a6e194fcfb"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Pia Deihian",
+      "email": "pia.deihian@harrowgate.example",
+      "signature_text": "Pia Deihian",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "13ba8ac57c3a732fe2b503ab52e4374161cc27264dc57117148bbf7fd84fb708",
+      "manifest_sha256": "70165f955c75c897c956deaab2075251bd6c4ee94bc4842e1b4c74f6fdc66f30",
+      "prev_hash": "afe2e6b9210b0c049472afba3b2a125296d2bb56207f8168167f98a6e194fcfb",
+      "hash": "8e383b5dce654fcc1a236aeb4fe711c8c9ae78fdf8840e2dc48280a711ef340a"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "13ba8ac57c3a732fe2b503ab52e4374161cc27264dc57117148bbf7fd84fb708",
+      "manifest_sha256": "70165f955c75c897c956deaab2075251bd6c4ee94bc4842e1b4c74f6fdc66f30",
+      "prev_hash": "8e383b5dce654fcc1a236aeb4fe711c8c9ae78fdf8840e2dc48280a711ef340a",
+      "hash": "6b5e33032a8aeea3a8e6fd5d76cbfeaac2f246814fa27ca19fd53b579c929ff5"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "64adc208ae6e0c693f13bcd5ffbf5635a4e9eeb8f266167dcf6130bd0b336c75",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "13ba8ac57c3a732fe2b503ab52e4374161cc27264dc57117148bbf7fd84fb708",
+      "manifest_sha256": "70165f955c75c897c956deaab2075251bd6c4ee94bc4842e1b4c74f6fdc66f30",
+      "prev_hash": "6b5e33032a8aeea3a8e6fd5d76cbfeaac2f246814fa27ca19fd53b579c929ff5",
+      "hash": "e50badba9ccb69ad815a8f48ed6616adeced212b62eace295786dbc2ca726584"
+    }
+  ]
+}

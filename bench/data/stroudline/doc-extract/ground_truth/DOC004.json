@@ -1,0 +1,74 @@
+{
+  "account_id": "A00523",
+  "contract_id": "K000623",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 8940.52
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Nouswell Ltd"
+    },
+    "discount": {
+      "page": 1,
+      "value": 3.3
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2028-04-30"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 9245.63
+    },
+    "net_price": {
+      "page": 1,
+      "value": 8940.52
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 90
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2026-04-05"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Annual upfront"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-05-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 17881.04
+    }
+  },
+  "file": "documents/DOC004.docx",
+  "format": "docx",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Nouswell Ltd"
+}

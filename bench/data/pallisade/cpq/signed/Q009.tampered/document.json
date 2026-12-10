@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Dasspia",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Kaia Queivdei",
+      "email": "kaia.queivdei@dasspia.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Gale Staendwae",
+      "email": "gale.staendwae@pallisade.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "4de14aae8ae385a27b04de3e1a3087da62054d9d069d19eed83a70cb83696c94",
+    "document.html": "ebae95a8425760637d21a59baac483ce4f34725b757e30d33bbac7441febc42d",
+    "document.pdf": "5f96d1facb3e59620641313634939f6b94b3e173dc063a6f2f7c9558e658d057"
+  },
+  "replaced_characters": []
+}

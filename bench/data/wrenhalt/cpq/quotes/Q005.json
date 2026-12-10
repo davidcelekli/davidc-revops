@@ -1,0 +1,57 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "12 Example Road",
+    "billing_contact": "Cora Douquess",
+    "billing_email": "ap@barnhyrn.example",
+    "company_number": "CN-46201",
+    "name": "Barnhyrn",
+    "phone": "555-0100",
+    "po_number": "PO-1435",
+    "registered_address": "5 Example Road",
+    "tax_id": "EX-TAX-739904"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "31",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Barnhyrn",
+  "signatories": [
+    {
+      "email": "cora.douquess@barnhyrn.example",
+      "name": "Cora Douquess",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "jory.pralpra@wrenhalt.example",
+      "name": "Jory Pralpra",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "PL",
+    "entities_covered": "Barnhyrn only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-WREN-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Wrenhalt Freight Ltd",
+    "seller_name": "Wrenhalt Freight",
+    "use_case": "Compliance for Barnhyrn"
+  }
+}

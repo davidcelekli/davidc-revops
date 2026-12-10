@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Miford",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Gil Rixviask",
+      "email": "gil.rixviask@miford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ivo Fequas",
+      "email": "ivo.fequas@thistlegrid.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "bd80ed5d26d756fc9023abfe66c86bdfeb5c4a48220ac0552d480fcacb03e8ab",
+    "document.html": "727a18592d7bc29bf81d6928c9a872042ddb9bcee773cfeea57a27b5d3c5cfe9",
+    "document.pdf": "7f1f39b79b1f85feebf51bc69ae079a7e138b13631e978bc8e190b8a8894e691"
+  },
+  "replaced_characters": []
+}

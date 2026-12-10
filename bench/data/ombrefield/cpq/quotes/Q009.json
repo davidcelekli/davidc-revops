@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "86 Example Road",
+    "billing_contact": "Téo Syfeiss",
+    "billing_email": "ap@shohub.example",
+    "company_number": "CN-12738",
+    "name": "Shohub",
+    "phone": "555-0136",
+    "po_number": "PO-3403",
+    "registered_address": "5 Example Road",
+    "tax_id": "EX-TAX-736767"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "12",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Shohub",
+  "signatories": [
+    {
+      "email": "teo.syfeiss@shohub.example",
+      "name": "Téo Syfeiss",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "calla.rirkbriax@ombrefield.example",
+      "name": "Calla Rirkbriax",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Shohub only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-OMBR-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ombrefield Suite Inc.",
+    "seller_name": "Ombrefield Suite",
+    "use_case": "Operations for Shohub"
+  }
+}

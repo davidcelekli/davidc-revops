@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-DUNM-Q001",
+      "quote_sha256": "817dd2a3351932a34329a944d41a409e49707dacb75c2c1158354aabc6245f4f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yara Sinthylt",
+          "email": "yara.sinthylt@jevloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Joss Quamstym",
+          "email": "joss.quamstym@dunmarrow.example"
+        }
+      ],
+      "document_sha256": "aad7697f35265bbd6f58785be3c6f56b29c3c8a9d07fac928675737e0504a3eb",
+      "manifest_sha256": "1eddda59d09ec0badc7ef7059e3814701b137ad887c1d9d5a8f39a4d2b869a22",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "faa1fc3b7dcee0f001d64b610c005efa6334ea8a0b1a77755381aa86cb00d9c7"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yara Sinthylt",
+      "email": "yara.sinthylt@jevloft.example",
+      "signature_text": "Yara Sinthylt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "aad7697f35265bbd6f58785be3c6f56b29c3c8a9d07fac928675737e0504a3eb",
+      "manifest_sha256": "1eddda59d09ec0badc7ef7059e3814701b137ad887c1d9d5a8f39a4d2b869a22",
+      "prev_hash": "faa1fc3b7dcee0f001d64b610c005efa6334ea8a0b1a77755381aa86cb00d9c7",
+      "hash": "596e606a5d60f07778cbcdb65355e95bd41db7e870514c0a8ccc4791fb7793a2"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Joss Quamstym",
+      "email": "joss.quamstym@dunmarrow.example",
+      "signature_text": "Joss Quamstym",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "aad7697f35265bbd6f58785be3c6f56b29c3c8a9d07fac928675737e0504a3eb",
+      "manifest_sha256": "1eddda59d09ec0badc7ef7059e3814701b137ad887c1d9d5a8f39a4d2b869a22",
+      "prev_hash": "596e606a5d60f07778cbcdb65355e95bd41db7e870514c0a8ccc4791fb7793a2",
+      "hash": "1cea6ef0fe3e85975cdcd3e931f7477a1dcf091f3b61eea85abc0ecfbc49a9ad"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "aad7697f35265bbd6f58785be3c6f56b29c3c8a9d07fac928675737e0504a3eb",
+      "manifest_sha256": "1eddda59d09ec0badc7ef7059e3814701b137ad887c1d9d5a8f39a4d2b869a22",
+      "prev_hash": "1cea6ef0fe3e85975cdcd3e931f7477a1dcf091f3b61eea85abc0ecfbc49a9ad",
+      "hash": "9612b0beeb6570aadcdf01c7be172c7f64acc73800a45bbcbff65a075b5eef6d"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f96726f72388d6426dc57fea612b92f5d6ee1416a496294a8c3f1a927d947ba6",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "aad7697f35265bbd6f58785be3c6f56b29c3c8a9d07fac928675737e0504a3eb",
+      "manifest_sha256": "1eddda59d09ec0badc7ef7059e3814701b137ad887c1d9d5a8f39a4d2b869a22",
+      "prev_hash": "9612b0beeb6570aadcdf01c7be172c7f64acc73800a45bbcbff65a075b5eef6d",
+      "hash": "3ef93a281b49bc0667e74b7beb91db36e66f1b7578ddb28a655fb516a5a5f5eb"
+    }
+  ]
+}

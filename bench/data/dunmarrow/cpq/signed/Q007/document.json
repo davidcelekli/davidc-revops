@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Touvale BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Cora Rebrind",
+      "email": "cora.rebrind@touvale.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Tove Breivzath",
+      "email": "tove.breivzath@dunmarrow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "14e10673aa99e2e67c47f70f1a86803d113f35bfcd49686e5aa337c2dcc5ae4c",
+    "document.html": "e69af90988f35270fd5c68d5f11323dbfdaac8b1ac66c4ddf0dcd8afa305ae0b",
+    "document.pdf": "8a36c8311b17d19011f28ff3a44f5493f7bd68f1c4e3fc981f2306fb6f1612be"
+  },
+  "replaced_characters": []
+}

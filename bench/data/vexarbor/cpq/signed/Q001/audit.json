@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VEXA-Q001",
+      "quote_sha256": "289e9caf13579f887f8888db570803c2605f956c5294c68a53b6feaf3b9486f2",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Gil Prugre",
+          "email": "gil.prugre@kymgresk.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Pia Thideilt",
+          "email": "pia.thideilt@vexarbor.example"
+        }
+      ],
+      "document_sha256": "ae990df6ed31b44a9fec7a47544a62cea374a72430f7d5f5657bac8699417289",
+      "manifest_sha256": "86eeda3053899866fee4a6624178aba262bd53e54d3cdad974dd21fce4ae1387",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "b6dae2407f7ad0ad7d950ce86ee12b7efa36ef657ff30b345005054f145281c3"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Gil Prugre",
+      "email": "gil.prugre@kymgresk.example",
+      "signature_text": "Gil Prugre",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ae990df6ed31b44a9fec7a47544a62cea374a72430f7d5f5657bac8699417289",
+      "manifest_sha256": "86eeda3053899866fee4a6624178aba262bd53e54d3cdad974dd21fce4ae1387",
+      "prev_hash": "b6dae2407f7ad0ad7d950ce86ee12b7efa36ef657ff30b345005054f145281c3",
+      "hash": "64c1b7d5fe7af1169f7a4f4d187d269192f42cca12c9cc3494850abb94107270"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Pia Thideilt",
+      "email": "pia.thideilt@vexarbor.example",
+      "signature_text": "Pia Thideilt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ae990df6ed31b44a9fec7a47544a62cea374a72430f7d5f5657bac8699417289",
+      "manifest_sha256": "86eeda3053899866fee4a6624178aba262bd53e54d3cdad974dd21fce4ae1387",
+      "prev_hash": "64c1b7d5fe7af1169f7a4f4d187d269192f42cca12c9cc3494850abb94107270",
+      "hash": "ecd75740e0a40425b65e187ce1e01ba3ccd90ad3702e95430d978e22d0037279"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ae990df6ed31b44a9fec7a47544a62cea374a72430f7d5f5657bac8699417289",
+      "manifest_sha256": "86eeda3053899866fee4a6624178aba262bd53e54d3cdad974dd21fce4ae1387",
+      "prev_hash": "ecd75740e0a40425b65e187ce1e01ba3ccd90ad3702e95430d978e22d0037279",
+      "hash": "97509d61d0fad8be2f21d35c7b301562ba87e795cb6d520dd7b6bc03b304bef4"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "30246e0c4962a585e72203cb32c1e0f5b6644da957c1214de2c205690aa80bc3",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ae990df6ed31b44a9fec7a47544a62cea374a72430f7d5f5657bac8699417289",
+      "manifest_sha256": "86eeda3053899866fee4a6624178aba262bd53e54d3cdad974dd21fce4ae1387",
+      "prev_hash": "97509d61d0fad8be2f21d35c7b301562ba87e795cb6d520dd7b6bc03b304bef4",
+      "hash": "1b704aa8d14944f989f3720b47cf143b12b533e60427b296172524fbac01bcbb"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-THIS-Q001",
+      "quote_sha256": "d7f65add3d5d87322ad172a470d767df02f8a1cad09984000c16e934aa1335f0",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Greer Fendgrisk",
+          "email": "greer.fendgrisk@brendpoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Tove Driltpra",
+          "email": "tove.driltpra@thistlegrid.example"
+        }
+      ],
+      "document_sha256": "ae6740def0b82bf7856200db97aa8bed392f5fc8927610b52738975c85b26f46",
+      "manifest_sha256": "4c0b88bbb276150b022cbc194082c5ad8c79cfae238d63be7144f6f4c4fc49cd",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "85c4afeda221467890bd044767c98a5684dbc65e9d6d3d54f25769b6d83f832e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Greer Fendgrisk",
+      "email": "greer.fendgrisk@brendpoint.example",
+      "signature_text": "Greer Fendgrisk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ae6740def0b82bf7856200db97aa8bed392f5fc8927610b52738975c85b26f46",
+      "manifest_sha256": "4c0b88bbb276150b022cbc194082c5ad8c79cfae238d63be7144f6f4c4fc49cd",
+      "prev_hash": "85c4afeda221467890bd044767c98a5684dbc65e9d6d3d54f25769b6d83f832e",
+      "hash": "51ed8533aa57969c80c9473696e1982690bdf66314bdc39104f1912954d15060"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Tove Driltpra",
+      "email": "tove.driltpra@thistlegrid.example",
+      "signature_text": "Tove Driltpra",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ae6740def0b82bf7856200db97aa8bed392f5fc8927610b52738975c85b26f46",
+      "manifest_sha256": "4c0b88bbb276150b022cbc194082c5ad8c79cfae238d63be7144f6f4c4fc49cd",
+      "prev_hash": "51ed8533aa57969c80c9473696e1982690bdf66314bdc39104f1912954d15060",
+      "hash": "0e51a0c0f57efacaefa84b48bcc45d476c6795a783fcc58b7688e86862f2922c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ae6740def0b82bf7856200db97aa8bed392f5fc8927610b52738975c85b26f46",
+      "manifest_sha256": "4c0b88bbb276150b022cbc194082c5ad8c79cfae238d63be7144f6f4c4fc49cd",
+      "prev_hash": "0e51a0c0f57efacaefa84b48bcc45d476c6795a783fcc58b7688e86862f2922c",
+      "hash": "35c88067fdb53a69c7e229a78a6a3eca818b553b8246ef61078a5f9539d9b909"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "18e8ff4f9248e716e8de54fac257bbc4230aaf13068675ccea40c41db7180377",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ae6740def0b82bf7856200db97aa8bed392f5fc8927610b52738975c85b26f46",
+      "manifest_sha256": "4c0b88bbb276150b022cbc194082c5ad8c79cfae238d63be7144f6f4c4fc49cd",
+      "prev_hash": "35c88067fdb53a69c7e229a78a6a3eca818b553b8246ef61078a5f9539d9b909",
+      "hash": "e22f59fa347227425f33d9363dfe7ba29b1b077fb9c54a9c6c9892fa01cb2011"
+    }
+  ]
+}

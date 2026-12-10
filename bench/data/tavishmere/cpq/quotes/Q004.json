@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "21 Example Road",
+    "billing_contact": "Hollis Noudael",
+    "billing_email": "ap@biabase.example",
+    "company_number": "CN-77690",
+    "name": "Biabase",
+    "phone": "555-0151",
+    "po_number": "PO-3092",
+    "registered_address": "59 Example Road",
+    "tax_id": "EX-TAX-213247"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "37",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Biabase",
+  "signatories": [
+    {
+      "email": "hollis.noudael@biabase.example",
+      "name": "Hollis Noudael",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "juno.thaeras@tavishmere.example",
+      "name": "Juno Thaeras",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Biabase only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TAVI-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tavishmere Pay Inc.",
+    "seller_name": "Tavishmere Pay",
+    "use_case": "Compliance for Biabase"
+  }
+}

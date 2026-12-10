@@ -1,0 +1,62 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "82 Example Road",
+    "billing_contact": "Elin Heixvi",
+    "billing_email": "ap@koumwux.example",
+    "company_number": "CN-25787",
+    "name": "Koumwux",
+    "phone": "555-0145",
+    "po_number": "PO-9950",
+    "registered_address": "60 Example Road",
+    "tax_id": "EX-TAX-998815"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "SVC-CONTRACT"
+    },
+    {
+      "quantity": "39",
+      "sku": "SVC-UNIT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Koumwux",
+  "signatories": [
+    {
+      "email": "elin.heixvi@koumwux.example",
+      "name": "Elin Heixvi",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wyn.raendre@harrowgate.example",
+      "name": "Wyn Raendre",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Koumwux only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HARR-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Harrowgate Maschinen Ltd",
+    "seller_name": "Harrowgate Maschinen",
+    "use_case": "Analytics for Koumwux"
+  }
+}

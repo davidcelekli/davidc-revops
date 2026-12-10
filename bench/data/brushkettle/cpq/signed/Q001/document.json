@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Briado AG",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yara Ropirn",
+      "email": "yara.ropirn@briado.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hale Tryrnwu",
+      "email": "hale.tryrnwu@brushkettle.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "1e2c525684f9e604eddd6df74c4f766da2a24bf46d457941358ae10f4e671604",
+    "document.html": "1ce0d8bad8f608fef12f04dff881178799dcaf9623f9594c0a0438696e46eca2",
+    "document.pdf": "7844352d93edc7971f2fa94aca62b10d0e4975215ef840266455d4688f6a1b57"
+  },
+  "replaced_characters": []
+}

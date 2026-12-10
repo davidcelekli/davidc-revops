@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Niaworks",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dace Shipra",
+      "email": "dace.shipra@niaworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Pia Thideilt",
+      "email": "pia.thideilt@vexarbor.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "96700b7f9df3701a08b193c0857b042516e1b05bfb6c0ae0812909fa833598eb",
+    "document.html": "fa2487a4d60b0b52869eadbe776e7345a6e409dc29bf7697c1d4bd82587bf228",
+    "document.pdf": "c03eab562b6052dd063e6292b63de73b512390cc454a565fd43ce8c038e9d107"
+  },
+  "replaced_characters": []
+}

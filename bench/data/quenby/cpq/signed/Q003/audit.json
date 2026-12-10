@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-QUEN-Q003",
+      "quote_sha256": "b18e05cc3ad262d88902d7986615e7a373c0b9c71242681ab48ed48776f17881",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Alder Dythouss",
+          "email": "alder.dythouss@tixhy.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Milo Sotou",
+          "email": "milo.sotou@quenby.example"
+        }
+      ],
+      "document_sha256": "685a7d7b88f48ffd3715d83504f39d1cea2ac9bcf8f5e7e64084356deeb249c5",
+      "manifest_sha256": "d9ba70f07fa7f6eab6924c7d2e90853e6b3cdc8fcd87de02c6e80346228ced95",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "32f12bb09ad23b16ec0c84e42c853b826f9bebb68027f852b4d0352bd52191ba"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Alder Dythouss",
+      "email": "alder.dythouss@tixhy.example",
+      "signature_text": "Alder Dythouss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "685a7d7b88f48ffd3715d83504f39d1cea2ac9bcf8f5e7e64084356deeb249c5",
+      "manifest_sha256": "d9ba70f07fa7f6eab6924c7d2e90853e6b3cdc8fcd87de02c6e80346228ced95",
+      "prev_hash": "32f12bb09ad23b16ec0c84e42c853b826f9bebb68027f852b4d0352bd52191ba",
+      "hash": "dedf731c46fe65f328cb37ae4e6009d3057c74474d4661d6666a9bfd0d93a99f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Milo Sotou",
+      "email": "milo.sotou@quenby.example",
+      "signature_text": "Milo Sotou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "685a7d7b88f48ffd3715d83504f39d1cea2ac9bcf8f5e7e64084356deeb249c5",
+      "manifest_sha256": "d9ba70f07fa7f6eab6924c7d2e90853e6b3cdc8fcd87de02c6e80346228ced95",
+      "prev_hash": "dedf731c46fe65f328cb37ae4e6009d3057c74474d4661d6666a9bfd0d93a99f",
+      "hash": "c27a4323185e114a43ea16ceeeb0e882b3ab4cff5e287a409c4f56712a40ceec"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "685a7d7b88f48ffd3715d83504f39d1cea2ac9bcf8f5e7e64084356deeb249c5",
+      "manifest_sha256": "d9ba70f07fa7f6eab6924c7d2e90853e6b3cdc8fcd87de02c6e80346228ced95",
+      "prev_hash": "c27a4323185e114a43ea16ceeeb0e882b3ab4cff5e287a409c4f56712a40ceec",
+      "hash": "b9ae4f7203e0100cc483ccdccad741fd5f6bec25563c1c442e460aa7ac8d010e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "eaab944f296ddac0f907bc399b91619c64b6af21c5a7a5b56aef63d23e5b3602",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "685a7d7b88f48ffd3715d83504f39d1cea2ac9bcf8f5e7e64084356deeb249c5",
+      "manifest_sha256": "d9ba70f07fa7f6eab6924c7d2e90853e6b3cdc8fcd87de02c6e80346228ced95",
+      "prev_hash": "b9ae4f7203e0100cc483ccdccad741fd5f6bec25563c1c442e460aa7ac8d010e",
+      "hash": "75e17a588e797b6a279ef047737986107ca19632fb65a7008b71043a595e73c2"
+    }
+  ]
+}

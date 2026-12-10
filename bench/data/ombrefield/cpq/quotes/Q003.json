@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "8 Example Road",
+    "billing_contact": "Milo Proumfael",
+    "billing_email": "ap@kymere.example",
+    "company_number": "CN-55875",
+    "name": "Kymere",
+    "phone": "555-0155",
+    "po_number": "PO-2147",
+    "registered_address": "50 Example Road",
+    "tax_id": "EX-TAX-807801"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "43",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Kymere",
+  "signatories": [
+    {
+      "email": "milo.proumfael@kymere.example",
+      "name": "Milo Proumfael",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rafe.fornshy@ombrefield.example",
+      "name": "Rafe Fornshy",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Kymere only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-OMBR-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ombrefield Suite Inc.",
+    "seller_name": "Ombrefield Suite",
+    "use_case": "Automation for Kymere"
+  }
+}

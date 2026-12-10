@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-GLAS-Q008",
+      "quote_sha256": "e7cb56cb625e65f9973a7888776bd9fb240d510723b488cfb95437c17b2a9f12",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Juno Staetrin",
+          "email": "juno.staetrin@stundridge.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ulla Dyxthou",
+          "email": "ulla.dyxthou@glasswen.example"
+        }
+      ],
+      "document_sha256": "cd1cfb4d5b75bcad6edd72d51708e27671013cc0e227daa80ebd770dbfae87dd",
+      "manifest_sha256": "151a0e027647c66a1302a4ff6cd698942dfb53f2bd3726d785001fde6810b8c8",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a5a35a9f3eb8137dea5ee54c33b8b2fb79c16a983c316fa0b2769e81f76d227c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Juno Staetrin",
+      "email": "juno.staetrin@stundridge.example",
+      "signature_text": "Juno Staetrin",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "cd1cfb4d5b75bcad6edd72d51708e27671013cc0e227daa80ebd770dbfae87dd",
+      "manifest_sha256": "151a0e027647c66a1302a4ff6cd698942dfb53f2bd3726d785001fde6810b8c8",
+      "prev_hash": "a5a35a9f3eb8137dea5ee54c33b8b2fb79c16a983c316fa0b2769e81f76d227c",
+      "hash": "8b0e86f8c16ee25de2fb3d3297357cf6c48c5caaff69f9e6b81ec9f94b120ca4"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ulla Dyxthou",
+      "email": "ulla.dyxthou@glasswen.example",
+      "signature_text": "Ulla Dyxthou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cd1cfb4d5b75bcad6edd72d51708e27671013cc0e227daa80ebd770dbfae87dd",
+      "manifest_sha256": "151a0e027647c66a1302a4ff6cd698942dfb53f2bd3726d785001fde6810b8c8",
+      "prev_hash": "8b0e86f8c16ee25de2fb3d3297357cf6c48c5caaff69f9e6b81ec9f94b120ca4",
+      "hash": "5f08676e42e92daf779233005f65c5858e82f864c5b768c02695fa896d414e5c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cd1cfb4d5b75bcad6edd72d51708e27671013cc0e227daa80ebd770dbfae87dd",
+      "manifest_sha256": "151a0e027647c66a1302a4ff6cd698942dfb53f2bd3726d785001fde6810b8c8",
+      "prev_hash": "5f08676e42e92daf779233005f65c5858e82f864c5b768c02695fa896d414e5c",
+      "hash": "87a90faa67ac4bfd15f28d754730ba19bbb150eafd308bc70a3f5fe60d0f0b7a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ac7d2862d1c6f9c126dcc4e986e5f29ecf3b4f1971496e6a13e1945e4e9d7a8b",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cd1cfb4d5b75bcad6edd72d51708e27671013cc0e227daa80ebd770dbfae87dd",
+      "manifest_sha256": "151a0e027647c66a1302a4ff6cd698942dfb53f2bd3726d785001fde6810b8c8",
+      "prev_hash": "87a90faa67ac4bfd15f28d754730ba19bbb150eafd308bc70a3f5fe60d0f0b7a",
+      "hash": "602da8bffe5eb41e28616214c1e82076b2ab1de298d49fd322ef32262a864b98"
+    }
+  ]
+}

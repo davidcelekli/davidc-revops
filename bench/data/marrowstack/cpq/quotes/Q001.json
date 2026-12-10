@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "3 Example Road",
+    "billing_contact": "Yves Zaemoun",
+    "billing_email": "ap@cuvgrove.example",
+    "company_number": "CN-96509",
+    "name": "Cuvgrove SA",
+    "phone": "555-0185",
+    "po_number": "PO-7028",
+    "registered_address": "16 Example Road",
+    "tax_id": "EX-TAX-363709"
+  },
+  "lines": [
+    {
+      "discount_percent": "15",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "30",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Cuvgrove SA",
+  "signatories": [
+    {
+      "email": "yves.zaemoun@cuvgrove.example",
+      "name": "Yves Zaemoun",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "sable.rideth@marrowstack.example",
+      "name": "Sable Rideth",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Cuvgrove SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MARR-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Marrowstack Cloud Inc.",
+    "seller_name": "Marrowstack Cloud",
+    "use_case": "Reporting for Cuvgrove SA"
+  }
+}

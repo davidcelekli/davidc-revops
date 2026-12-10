@@ -1,0 +1,294 @@
+{
+  "as_of": "2026-11-30",
+  "sections": [
+    {
+      "claim": "ARR at the last bridge quarter is 28,566,406 USD.",
+      "id": "where",
+      "title": "Where we are",
+      "widgets": [
+        "arr-bridge",
+        "bookings-pace"
+      ]
+    },
+    {
+      "claim": "Net revenue retention in 2027-Q2 is 98.4%.",
+      "highlight": [
+        "2027-Q2"
+      ],
+      "id": "retention-sec",
+      "title": "Are customers staying",
+      "widgets": [
+        "retention",
+        "logo-churn"
+      ]
+    },
+    {
+      "claim": "Open pipeline closing in 2027-Q2 is 2,625,774 USD against a 2,999,750 target.",
+      "id": "next",
+      "title": "Where the next quarter comes from",
+      "widgets": [
+        "coverage"
+      ]
+    },
+    {
+      "claim": "ARR at the last bridge quarter is 28,566,406 USD.",
+      "id": "act",
+      "title": "What to do",
+      "widgets": [
+        "at-risk"
+      ]
+    }
+  ],
+  "source": "bench/data revenue_*.csv (synthetic world export)",
+  "subtitle": "Is revenue on plan this quarter, are customers staying, and where does the next quarter come from?",
+  "takeaways": [
+    "ARR at the last bridge quarter is 28,566,406 USD.",
+    "Net revenue retention in 2027-Q2 is 98.4%.",
+    "Open pipeline closing in 2027-Q2 is 2,625,774 USD against a 2,999,750 target."
+  ],
+  "title": "Revenue overview: Kestrelane Health",
+  "widgets": [
+    {
+      "agg": "last",
+      "data": "data/revenue_arr_bridge.csv",
+      "explains": "where",
+      "format": "$0.0a",
+      "neutral": true,
+      "period": "2027-Q2 to date",
+      "position": {
+        "sizeX": 3,
+        "sizeY": 5
+      },
+      "source": "ARR bridge",
+      "spark": true,
+      "target": {
+        "column": "target",
+        "data": "data/revenue_targets.csv",
+        "source_column": "source",
+        "where": {
+          "metric": "arr"
+        }
+      },
+      "target_label": "Year-end plan",
+      "title": "ARR",
+      "type": "kpi",
+      "value": "end",
+      "x": "quarter"
+    },
+    {
+      "data": "data/revenue_arr_bridge.csv",
+      "explains": "where",
+      "format": "$0.0a",
+      "period": "2027-Q2",
+      "position": {
+        "sizeX": 3,
+        "sizeY": 5
+      },
+      "source": "ARR bridge",
+      "target": {
+        "column": "target",
+        "data": "data/revenue_targets.csv",
+        "source_column": "source",
+        "where": {
+          "metric": "net_new_arr"
+        }
+      },
+      "target_label": "Plan",
+      "title": "Net-new ARR",
+      "type": "kpi",
+      "value": "net_new",
+      "where": {
+        "quarter": "2027-Q2"
+      }
+    },
+    {
+      "agg": "last",
+      "data": "data/revenue_retention.csv",
+      "explains": "retention-sec",
+      "format": "0.0%",
+      "period": "2027-Q2",
+      "position": {
+        "sizeX": 2,
+        "sizeY": 5
+      },
+      "source": "ARR bridge",
+      "spark": true,
+      "target": {
+        "column": "target",
+        "data": "data/revenue_targets.csv",
+        "source_column": "source",
+        "where": {
+          "metric": "nrr_pct"
+        }
+      },
+      "title": "Net revenue retention",
+      "type": "kpi",
+      "value": "nrr_pct",
+      "x": "quarter"
+    },
+    {
+      "data": "data/revenue_closed_won_daily.csv",
+      "explains": "where",
+      "format": "$0.0a",
+      "period": "2027-Q2",
+      "position": {
+        "sizeX": 2,
+        "sizeY": 5
+      },
+      "source": "closed-won by day",
+      "target": {
+        "column": "target",
+        "data": "data/revenue_targets.csv",
+        "source_column": "source",
+        "where": {
+          "metric": "bookings",
+          "period": "2027-Q2"
+        }
+      },
+      "target_label": "Quota",
+      "title": "Bookings, quarter to date",
+      "type": "kpi",
+      "value": "amount",
+      "where": {
+        "quarter": "2027-Q2"
+      }
+    },
+    {
+      "agg": "last",
+      "data": "data/revenue_retention.csv",
+      "delta_good": "down",
+      "explains": "retention-sec",
+      "format": "0.0%",
+      "period": "2027-Q2",
+      "position": {
+        "sizeX": 2,
+        "sizeY": 5
+      },
+      "source": "ARR movements",
+      "spark": true,
+      "target": {
+        "column": "target",
+        "data": "data/revenue_targets.csv",
+        "source_column": "source",
+        "where": {
+          "metric": "logo_churn_pct"
+        }
+      },
+      "target_label": "Ceiling",
+      "title": "Logo churn",
+      "type": "kpi",
+      "value": "logo_churn_pct",
+      "x": "quarter"
+    },
+    {
+      "data": "data/revenue_arr_bridge.csv",
+      "format": "$0.0a",
+      "id": "arr-bridge",
+      "period": "quarter",
+      "position": {
+        "sizeX": 6,
+        "sizeY": 8
+      },
+      "subtitle": "Starting ARR, what was added and lost, ending ARR ($); pick a quarter in the card",
+      "title": "ARR bridge by quarter",
+      "type": "arr_bridge"
+    },
+    {
+      "data": "data/revenue_closed_won_daily.csv",
+      "format": "$0.0a",
+      "id": "bookings-pace",
+      "period": "quarter",
+      "position": {
+        "sizeX": 6,
+        "sizeY": 8
+      },
+      "subtitle": "Cumulative closed won ($). Dashed: the usual shape of past quarters toward the target. Dotted: today's total carried forward",
+      "target": {
+        "column": "target",
+        "data": "data/revenue_targets.csv",
+        "source_column": "source",
+        "where": {
+          "metric": "bookings",
+          "period": "2027-Q2"
+        }
+      },
+      "tiers": "data/revenue_forecast_tiers.csv",
+      "title": "Bookings pacing this quarter",
+      "type": "pacing",
+      "x": "date",
+      "y": "amount"
+    },
+    {
+      "data": "data/revenue_retention.csv",
+      "format": "0.0%",
+      "id": "retention",
+      "position": {
+        "sizeX": 6,
+        "sizeY": 7
+      },
+      "subtitle": "NRR: ARR kept and grown from existing customers ÷ starting ARR. GRR: the same without expansion, so never above 100%",
+      "title": "Net and gross revenue retention",
+      "type": "line",
+      "x": "quarter",
+      "x_label": "Quarter",
+      "y": [
+        "nrr_pct",
+        "grr_pct"
+      ],
+      "y_label": "Retention (%)"
+    },
+    {
+      "data": "data/revenue_retention.csv",
+      "format": "0.0%",
+      "id": "logo-churn",
+      "position": {
+        "sizeX": 6,
+        "sizeY": 7
+      },
+      "subtitle": "Customers lost in the quarter ÷ customers at its start",
+      "title": "Customers lost per quarter",
+      "type": "column",
+      "x": "quarter",
+      "x_label": "Quarter",
+      "y": "logo_churn_pct",
+      "y_label": "Customers lost (%)"
+    },
+    {
+      "category": "quarter",
+      "data": "data/revenue_pipeline_coverage.csv",
+      "format": "0.0x",
+      "id": "coverage",
+      "position": {
+        "sizeX": 12,
+        "sizeY": 5
+      },
+      "subtitle": "Open pipeline ÷ bookings quota (x); the tick is the 2.5x a quarter needs at its week 3",
+      "target": "needed_coverage",
+      "target_label": "Needed at week 3",
+      "title": "Open pipeline against quota",
+      "type": "bullet",
+      "value": "coverage"
+    },
+    {
+      "columns": [
+        "account",
+        "segment",
+        "movement",
+        {
+          "field": "arr_lost",
+          "format": "$0,0",
+          "label": "ARR lost"
+        },
+        "month"
+      ],
+      "data": "data/revenue_at_risk.csv",
+      "id": "at-risk",
+      "position": {
+        "sizeX": 12,
+        "sizeY": 7
+      },
+      "title": "Recent churn and contraction",
+      "type": "table"
+    }
+  ]
+}

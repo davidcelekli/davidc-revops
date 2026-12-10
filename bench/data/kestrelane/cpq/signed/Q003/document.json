@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Gritry",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Tamsin Quagouss",
+      "email": "tamsin.quagouss@gritry.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Odo Treitrev",
+      "email": "odo.treitrev@kestrelane.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "d77c61ea8b50b093fb4a0616eef64aedcf6bc981774294888a881d35f4f0f92d",
+    "document.html": "bb62909983680b28346e52972d83b8258c441e879bcff11f2688ee4e9e78f320",
+    "document.pdf": "b533bc0dda76eb85319e23b895bf1771eb8b82d5d5efc872156f728817b18f3b"
+  },
+  "replaced_characters": []
+}

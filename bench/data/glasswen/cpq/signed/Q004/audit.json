@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-GLAS-Q004",
+      "quote_sha256": "b3d709ef45685f0fd0c132c0dff35c1aee25cc6314355a2c9a5fa6dac07e5bb2",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Pell Draexsheirn",
+          "email": "pell.draexsheirn@lougate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Esme Stiju",
+          "email": "esme.stiju@glasswen.example"
+        }
+      ],
+      "document_sha256": "6f974e0d7333e9ea3668d779c0cf9be2d7e2e7bb906a651a8ad280b4372a4f1e",
+      "manifest_sha256": "5a35f9dee11b691981eddcd78ee7cdfbe84b7cfc7dae75fdba8bfc5ab621c722",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f436db1e9fd20c6f75bbbd243868294cf81e9d66cc0188b7d37c53e19ab31948"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Pell Draexsheirn",
+      "email": "pell.draexsheirn@lougate.example",
+      "signature_text": "Pell Draexsheirn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "6f974e0d7333e9ea3668d779c0cf9be2d7e2e7bb906a651a8ad280b4372a4f1e",
+      "manifest_sha256": "5a35f9dee11b691981eddcd78ee7cdfbe84b7cfc7dae75fdba8bfc5ab621c722",
+      "prev_hash": "f436db1e9fd20c6f75bbbd243868294cf81e9d66cc0188b7d37c53e19ab31948",
+      "hash": "1038bbb329d772e0f230df46c1d36410a80347c439aa5e2f01c7286f199d6c78"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Esme Stiju",
+      "email": "esme.stiju@glasswen.example",
+      "signature_text": "Esme Stiju",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6f974e0d7333e9ea3668d779c0cf9be2d7e2e7bb906a651a8ad280b4372a4f1e",
+      "manifest_sha256": "5a35f9dee11b691981eddcd78ee7cdfbe84b7cfc7dae75fdba8bfc5ab621c722",
+      "prev_hash": "1038bbb329d772e0f230df46c1d36410a80347c439aa5e2f01c7286f199d6c78",
+      "hash": "99587743a0b2bf4c49fd979bbdf1270082fd153d57f7e74fdc3dceceb8cfcb0b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6f974e0d7333e9ea3668d779c0cf9be2d7e2e7bb906a651a8ad280b4372a4f1e",
+      "manifest_sha256": "5a35f9dee11b691981eddcd78ee7cdfbe84b7cfc7dae75fdba8bfc5ab621c722",
+      "prev_hash": "99587743a0b2bf4c49fd979bbdf1270082fd153d57f7e74fdc3dceceb8cfcb0b",
+      "hash": "c3e73d78c88de3c680fac25158f86ae4cd9caebc2ba16c929ecf7ecf8de2471e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "8ed672441cc348866b9fdca8b1e6dd167c8d14ba0a0133a5336edbc063e41611",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6f974e0d7333e9ea3668d779c0cf9be2d7e2e7bb906a651a8ad280b4372a4f1e",
+      "manifest_sha256": "5a35f9dee11b691981eddcd78ee7cdfbe84b7cfc7dae75fdba8bfc5ab621c722",
+      "prev_hash": "c3e73d78c88de3c680fac25158f86ae4cd9caebc2ba16c929ecf7ecf8de2471e",
+      "hash": "4ac8dd16f795cbded4f07eeaa1644f0ddba45fcd208a0a30b17a85af5929dfa9"
+    }
+  ]
+}

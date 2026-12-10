@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shymark AG",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ivo Trumia",
+      "email": "ivo.trumia@shymark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Liv Zialtjia",
+      "email": "liv.zialtjia@plumeroot.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "371a34b6e515c08c19ac32dd45ac8282441b92d7090b6a9efeff1af6c92b8a35",
+    "document.html": "ee2de5436ff85ec595ee83700f34cb3872992027cf2f16656049c2de6ab492d7",
+    "document.pdf": "465dbb2f989da57a71dcd59713fdd55a8e20e85ff07133fdd0351b4e170674d4"
+  },
+  "replaced_characters": []
+}

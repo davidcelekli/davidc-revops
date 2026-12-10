@@ -1,0 +1,380 @@
+Cust No,Fld Company,Fld Domain,Fld Industry,Fld Sub Industry,Fld NAICS,Fld Employees,Fld Country,Fld State,Fld Funding Stage,Fld Company Type,Fld Use Case,Fld Tech Stack,Fld GTM Share %,Result Flag,Fld Churn Reason,Fld ARR,Fld Lifetime Revenue,start_date,Fld Sales Cycle Days
+A00001,Nergate SA,nergate.example,Hospitals,,,49,US,,Public,private,reporting,payments-p;warehouse-x,6.76,churned,Timing,27600,,2021-06-01,
+A00002,Poskgrith,poskgrith.example,Hospitals,,,12049,US,,Seed,private,operations,billing-q;erp-z,10.15,active,,417666.22,2053278.26,2021-09-01,61
+A00003,Prici,prici.example,Schools,,,858,US,,Seed,private,reporting,billing-q;hris-h,5.16,churned,No decision,113000,,2022-01-01,
+A00004,Vaerjolt Ltd,vaerjolt.example,Hospitals,,,1318,US,,Series A,private,analytics,payments-p,4.03,churned,Timing,91800,,2021-12-01,
+A00005,Jyfield GmbH,jyfield.example,Restaurants,,,11,US,,Private,private,compliance,payments-p;ticketing-t,22.11,churned,Missing feature,19400,,2021-06-01,
+A00006,Dasport,dasport.example,Hospitals,,,5494,US,,Seed,public,reporting,erp-z,13.02,active,,402560,1991364.22,2021-12-01,56
+A00007,Shorkjou Oy,shorkjou.example,Schools,,,3790,US,,Private,private,reporting,payments-p;ticketing-t;warehouse-x,29.08,active,,819659.4,2471798.76,2021-05-01,33
+A00008,Jemgate,jemgate.example,Restaurants,,,87,US,,Series C,private,analytics,erp-z,16.6,churned,Champion left,29800,,2021-05-01,
+A00009,Quyxport GmbH,quyxport.example,Hotels,,,15,US,,Series B,private,compliance,crm-y;erp-z,4.42,churned,Missing feature,20200,,2021-02-01,
+A00010,Naemvale Oy,naemvale.example,Hospitals,,,35,US,,Series C,private,operations,payments-p;warehouse-x,21.11,churned,Missing feature,28922.4,28922.4,2021-12-01,37
+A00011,Tapoint Inc,tapoint.example,Hospitals,,,53,US,,Seed,private,analytics,erp-z;hris-h,15.56,churned,Missing feature,35500,,2021-05-01,
+A00012,Bryrnworks,bryrnworks.example,Hospitals,,,35,US,,Private,private,automation,billing-q;erp-z;hris-h,8.86,churned,Price,33300,,2021-08-01,
+A00013,Jovvale,jovvale.example,Restaurants,,,107,US,,Private,private,compliance,warehouse-x,15.71,churned,Champion left,13300,,2021-04-01,
+A00014,Quaskpoint Inc,quaskpoint.example,Hotels,,,11893,US,,Series A,private,reporting,crm-y;hris-h,22.26,active,,402940,1558064.48,2021-07-01,51
+A00015,Broultgrove SA,broultgrove.example,Schools,,,6371,US,,Series B,private,compliance,bi-k;billing-q;crm-y,27.83,active,,610229.2,2485559.26,2021-08-01,40
+A00016,Dondbase AG,dondbase.example,Hospitals,,,374,US,,Private,private,operations,billing-q;warehouse-x,13.92,churned,Price,142000,,2021-03-01,
+A00017,Jutryrk Inc,jutryrk.example,Schools,,,1221,US,,Series B,private,automation,erp-z;hris-h,19.67,active,,109529.82,537677.08,2022-01-01,62
+A00018,Benworks,benworks.example,Schools,,,8432,US,,Series A,private,reporting,bi-k;erp-z;payments-p,5.1,active,,863485.1,2765954.3,2021-02-01,47
+A00019,Vyvbase,vyvbase.example,Restaurants,,,63,US,,Series A,private,operations,billing-q;hris-h,16,churned,Price,22800,,2021-09-01,
+A00020,Rivloft AG,rivloft.example,Restaurants,,,50,US,,Seed,private,operations,crm-y;hris-h;payments-p,3.05,churned,Champion left,21500,,2021-03-01,
+A00021,Limsoun,limsoun.example,Hospitals,,,24,US,,Seed,private,operations,erp-z;warehouse-x,26.82,churned,Competitor,13300,,2021-05-01,
+A00022,Tiamark LLC,tiamark.example,Restaurants,,,10357,US,,Series C,private,automation,billing-q,20.17,active,,407889.36,2100457.42,2021-05-01,102
+A00023,Houmpoint AG,houmpoint.example,Restaurants,,,48,US,,Series A,private,compliance,ticketing-t;warehouse-x,17.06,churned,Timing,21200,,2021-03-01,
+A00024,Thaskdusk,thaskdusk.example,Restaurants,,,1206,US,,Seed,private,analytics,hris-h;payments-p,28.57,churned,Timing,143809.2,143809.2,2021-03-01,38
+A00025,Dryrkgate LLC,dryrkgate.example,Restaurants,,,87,US,,Seed,private,analytics,payments-p,7.94,churned,Missing feature,15200,,2021-10-01,
+A00026,Caeford Inc,caeford.example,Restaurants,,,11,US,,Private,private,reporting,erp-z;warehouse-x,3.23,churned,Champion left,9613.62,9613.62,2021-09-01,14
+A00027,Triamvale LLC,triamvale.example,Hospitals,,,1256,US,,Private,private,analytics,bi-k;hris-h,29.05,churned,No budget,107323.32,107323.32,2021-12-01,46
+A00028,Trylbase,trylbase.example,Hospitals,,,11394,US,,Series A,public,reporting,billing-q;crm-y,24.92,active,,557649.7,2076853.22,2021-06-01,61
+A00029,Quarkvale,quarkvale.example,Hospitals,,,975,US,,Seed,private,operations,billing-q;payments-p,17.21,churned,No budget,116000,,2021-06-01,
+A00030,Siapoint Oy,siapoint.example,Restaurants,,,20,US,,Seed,private,compliance,ticketing-t,19.71,churned,Timing,33400,,2021-10-01,
+A00031,Quapoint,quapoint.example,Schools,,,32,US,,Seed,private,analytics,crm-y;erp-z;warehouse-x,3.84,churned,Price,15000,,2021-07-01,
+A00032,Tocraft Inc,tocraft.example,Restaurants,,,14,US,,Series C,private,analytics,crm-y,18.35,churned,No decision,6169.3,6169.3,2021-10-01,43
+A00033,Gruhub LLC,gruhub.example,Hotels,,,951,US,,Private,private,compliance,hris-h;ticketing-t,18.13,active,,192965.34,637280.84,2022-01-01,85
+A00034,Waesstaesk,waesstaesk.example,Hospitals,,,61,US,,Seed,private,analytics,billing-q;erp-z;payments-p,17.52,churned,No decision,13680,13680,2021-11-01,8
+A00035,Vaehyrn,vaehyrn.example,Restaurants,,,18,US,,Series A,private,analytics,billing-q;erp-z,18.04,churned,Champion left,25700,,2021-10-01,
+A00036,Hisfei LLC,hisfei.example,Hospitals,,,54,US,,Series B,private,analytics,crm-y;erp-z;hris-h,7.7,churned,Competitor,29000,,2021-08-01,
+A00037,Moxloft,moxloft.example,Restaurants,,,15,US,,Public,private,compliance,bi-k,17.63,churned,Champion left,16700,,2021-03-01,
+A00038,Gussnaen AG,gussnaen.example,Restaurants,,,11,US,,Private,private,operations,billing-q;warehouse-x,19.93,churned,Champion left,28900,,2021-05-01,
+A00039,Courntro Ltd,courntro.example,Restaurants,,,3073,US,,Series C,private,analytics,hris-h;warehouse-x,16.91,active,,813476,2866464.32,2021-07-01,70
+A00040,Haeltcraft,haeltcraft.example,Restaurants,,,141,US,,Public,private,analytics,hris-h;payments-p,27.43,churned,Missing feature,106920,213795.58,2021-10-01,98
+A00041,Shouwell,shouwell.example,Restaurants,,,610,US,,Series C,private,analytics,bi-k;billing-q;hris-h,6.49,churned,Price,54400,,2021-04-01,
+A00042,Shunpoint plc,shunpoint.example,Hospitals,,,1216,US,,Series B,private,automation,hris-h,22.26,churned,Timing,75000,,2021-11-01,
+A00043,Piajiss,piajiss.example,Hospitals,,,131,US,,Private,private,compliance,billing-q;crm-y;warehouse-x,19.72,churned,No decision,69028.8,545785.36,2021-11-01,72
+A00044,Praline Ltd,praline.example,Restaurants,,,22,US,,Seed,private,automation,crm-y;hris-h;ticketing-t,7.53,churned,Timing,39800,,2021-04-01,
+A00045,Boupoint,boupoint.example,Hospitals,,,1950,US,,Series C,private,automation,billing-q,18.82,active,,481697.84,1867379.38,2021-10-01,38
+A00046,Giarkline Pty Ltd,giarkline.example,Restaurants,,,104,US,,Seed,private,analytics,payments-p;warehouse-x,18.12,active,,50344,199657.58,2021-06-01,100
+A00047,Rovwell,rovwell.example,Hospitals,,,36,US,,Seed,private,operations,payments-p;ticketing-t,27.77,churned,Price,31700,,2021-04-01,
+A00048,Gregate BV,gregate.example,Restaurants,,,813,US,,Public,private,automation,warehouse-x,11.22,active,,104211.8,527500.66,2021-03-01,50
+A00049,Thousoun Pty Ltd,thousoun.example,Restaurants,,,16,US,,Series B,private,analytics,hris-h,26.34,churned,No budget,36221.22,103964.22,2021-03-01,69
+A00050,Petask SA,petask.example,Restaurants,,,95,US,,Public,private,reporting,hris-h;payments-p;ticketing-t,24.56,churned,Champion left,16434.24,16434.24,2021-06-01,13
+A00051,Staemark,staemark.example,Hotels,,,98,US,,Series A,private,reporting,bi-k,29.91,churned,Price,24600,,2021-09-01,
+A00052,Vysswell Oy,vysswell.example,Hotels,,,110,US,,Seed,private,analytics,crm-y;erp-z,8.57,churned,Price,50557.44,146705.52,2021-03-01,77
+A00053,Cestei,cestei.example,Schools,,,562,US,,Private,private,analytics,ticketing-t;warehouse-x,25.38,active,,60040.64,336509.16,2021-01-01,46
+A00054,Pavale,pavale.example,Restaurants,,,19,US,,Series A,private,compliance,billing-q,6.37,churned,Missing feature,41300,,2021-05-01,
+A00055,Gobou SA,gobou.example,Restaurants,,,137,US,,Public,private,compliance,erp-z,24.2,active,,182928.64,732361.42,2021-03-01,84
+A00056,Wondvale,wondvale.example,Hotels,,,1022,US,,Public,private,reporting,bi-k;ticketing-t,24.8,churned,Competitor,123759.32,123759.32,2021-09-01,51
+A00057,Pithworks,pithworks.example,Restaurants,,,10831,US,,Seed,public,automation,billing-q;crm-y;hris-h,14.54,churned,Missing feature,233300.16,688540.24,2021-02-01,84
+A00058,Vaengrove plc,vaengrove.example,Hospitals,,,362,US,,Public,private,automation,warehouse-x,13.73,active,,128200,609855.66,2021-04-01,71
+A00059,Shialoft,shialoft.example,Schools,,,29,US,,Series A,private,analytics,warehouse-x,7.02,churned,No budget,41500,,2021-09-01,
+A00060,Jiford,jiford.example,Restaurants,,,116,US,,Series A,private,automation,bi-k;hris-h,19.07,churned,Price,33309.9,33309.9,2021-10-01,56
+A00061,Fyldaelt BV,fyldaelt.example,Hotels,,,19,US,,Seed,private,analytics,erp-z;payments-p,1.2,active,,32537.7,120322.8,2021-01-01,42
+A00062,Doubro plc,doubro.example,Hospitals,,,17,US,,Series B,private,compliance,hris-h,24.04,churned,No decision,19400,,2021-08-01,
+A00063,Drarline plc,drarline.example,Hospitals,,,12,US,,Public,private,reporting,crm-y;hris-h;warehouse-x,8.34,churned,Champion left,23400,,2021-04-01,
+A00064,Paepoint,paepoint.example,Hotels,,,483,US,,Series A,private,reporting,hris-h,7.83,churned,Competitor,163802.2,391368.34,2021-12-01,56
+A00065,Trysssav BV,trysssav.example,Restaurants,,,16,US,,Series B,private,analytics,hris-h,27.9,active,,36444.3,137771.98,2021-03-01,74
+A00066,Syxvale Pty Ltd,syxvale.example,Hotels,,,3883,US,,Series B,private,compliance,billing-q;crm-y;payments-p,9.24,active,,527587.14,2500583.6,2021-09-01,55
+A00067,Vaelvale LLC,vaelvale.example,Hospitals,,,89,US,,Series C,private,reporting,bi-k;crm-y,14.32,churned,No decision,27700,,2021-08-01,
+A00068,Quastack AG,quastack.example,Restaurants,,,637,US,,Private,private,operations,bi-k;crm-y,9.16,churned,Competitor,72500,,2021-07-01,
+A00069,Nathline,nathline.example,Restaurants,,,18,US,,Series B,private,compliance,billing-q;warehouse-x,14.04,active,,48611.5,183350.62,2022-01-01,56
+A00070,Dyxstack,dyxstack.example,Hospitals,,,32,US,,Public,private,operations,hris-h;warehouse-x,28.73,churned,Timing,32327.1,56944.26,2021-07-01,69
+A00071,Beimark GmbH,beimark.example,Schools,,,2197,US,,Series B,private,compliance,erp-z;hris-h,29.79,churned,Competitor,274181.56,1096459.12,2021-04-01,49
+A00072,Jaerkhub,jaerkhub.example,Hospitals,,,14135,US,,Private,public,compliance,bi-k;payments-p,19.08,active,,366840,1716054.48,2021-11-01,64
+A00073,Kimwell Ltd,kimwell.example,Restaurants,,,89,US,,Series B,private,analytics,bi-k,10.5,active,,43506.12,196496.64,2021-05-01,55
+A00074,Daessvale,daessvale.example,Restaurants,,,2028,US,,Series A,private,analytics,billing-q;warehouse-x,5.36,active,,374522.82,1826293.64,2021-05-01,36
+A00075,Wostes Pty Ltd,wostes.example,Restaurants,,,15973,US,,Series B,private,operations,billing-q;ticketing-t,28.88,active,,997009.38,4009659.74,2021-05-01,82
+A00076,Jithgate Ltd,jithgate.example,Restaurants,,,174,US,,Series B,private,reporting,bi-k,18.98,churned,Competitor,70200,70200,2021-06-01,41
+A00077,Jethmere BV,jethmere.example,Restaurants,,,701,US,,Series C,private,compliance,bi-k;billing-q,7.96,active,,78531.16,224396.08,2022-01-01,84
+A00078,Thesswo,thesswo.example,Restaurants,,,49,US,,Seed,private,compliance,bi-k;erp-z,14.24,active,,54413.92,227870.62,2021-08-01,76
+A00079,Jerquond,jerquond.example,Hotels,,,19,US,,Public,private,reporting,erp-z;warehouse-x,4.69,churned,Price,35575.02,35575.02,2021-04-01,62
+A00080,Fugate,fugate.example,Hotels,,,1513,US,,Series C,private,operations,billing-q;crm-y;erp-z,19.1,active,,190419.84,903920.08,2021-02-01,64
+A00081,Cumworks,cumworks.example,Hospitals,,,57,US,,Public,private,compliance,crm-y;erp-z,24.56,churned,Price,35100,35100,2021-05-01,38
+A00082,Maeport BV,maeport.example,Schools,,,5924,US,,Private,public,operations,erp-z,9.12,active,,334920,963794.64,2021-09-01,137
+A00083,Ziarbase Inc,ziarbase.example,Hotels,,,85,US,,Private,private,compliance,hris-h;warehouse-x,17.38,churned,Price,35100,35100,2021-02-01,105
+A00084,Quaexloft SA,quaexloft.example,Restaurants,,,375,US,,Seed,private,analytics,bi-k;crm-y;erp-z,7.77,active,,57211.56,266364.74,2021-08-01,72
+A00085,Wambria,wambria.example,Schools,,,229,US,,Series A,private,operations,hris-h;ticketing-t,21.92,churned,Champion left,91205,91205,2021-03-01,63
+A00086,Pigrove,pigrove.example,Schools,,,61,US,,Seed,private,operations,bi-k;crm-y;warehouse-x,4.07,churned,Champion left,35956.96,83633.08,2021-08-01,10
+A00087,Haesmark,haesmark.example,Hotels,,,26,US,,Private,private,reporting,crm-y;ticketing-t,6.6,churned,Price,32678.1,44954,2021-02-01,51
+A00088,Jirzalt,jirzalt.example,Hospitals,,,63,US,,Private,private,compliance,erp-z;hris-h;warehouse-x,25.11,churned,Timing,35100,44920.72,2021-07-01,77
+A00089,Juridge GmbH,juridge.example,Restaurants,,,25,US,,Series C,private,reporting,bi-k;hris-h,26.36,active,,6934.62,165710.46,2021-05-01,61
+A00090,Dafield,dafield.example,Hospitals,,,159,US,,Seed,private,compliance,crm-y;payments-p,6.84,churned,Timing,158654.16,317225.16,2021-08-01,66
+A00091,Droskgrove,droskgrove.example,Hotels,,,14,US,,Series C,private,reporting,ticketing-t,3.35,churned,Missing feature,44114.64,128105.94,2021-03-01,50
+A00092,Mouxgrove Ltd,mouxgrove.example,Schools,,,250,US,,Series C,private,analytics,billing-q;erp-z;hris-h,13.89,churned,Timing,126133.8,126133.8,2021-03-01,53
+A00093,Drothvale,drothvale.example,Hotels,,,35,US,,Series A,private,operations,hris-h,25.22,churned,Price,53741.28,125028.48,2021-03-01,63
+A00094,Pybas,pybas.example,Hospitals,,,446,US,,Public,private,operations,bi-k,4.38,churned,No budget,81338.04,158745.8,2021-02-01,59
+A00095,Quesloft,quesloft.example,Hotels,,,29,US,,Series C,private,automation,bi-k;payments-p,6.6,churned,No budget,28408.8,28408.8,2021-02-01,65
+A00096,Tuspox Pty Ltd,tuspox.example,Hotels,,,1388,US,,Series A,private,automation,erp-z;payments-p;warehouse-x,9.2,churned,Missing feature,116502.48,116502.48,2021-10-01,47
+A00097,Gurgosk,gurgosk.example,Hospitals,,,121,US,,Series C,private,operations,ticketing-t,20.57,churned,No budget,35312.9,69552.98,2021-08-01,62
+A00098,Porkloft SA,porkloft.example,Restaurants,,,485,US,,Series B,private,operations,hris-h;payments-p,9.73,churned,Timing,52219.2,75694.08,2021-05-01,38
+A00099,Vevdriath Pty Ltd,vevdriath.example,Hotels,,,41,US,,Series B,private,analytics,bi-k;billing-q;ticketing-t,7.55,active,,46790.12,136242.44,2021-09-01,121
+A00100,Cythfield SA,cythfield.example,Restaurants,,,32,US,,Seed,private,compliance,ticketing-t,7.62,active,,47374.08,185608.76,2021-06-01,59
+A00101,Karidge,karidge.example,Schools,,,48,US,,Private,private,automation,bi-k,7.79,churned,Price,35100,98459.68,2021-09-01,69
+A00102,Driskgrove,driskgrove.example,Hospitals,,,1494,US,,Public,private,compliance,bi-k;crm-y;erp-z,21.8,active,,112978.84,419050.22,2022-01-01,37
+A00103,Douford,douford.example,Hotels,,,1457,US,,Series B,private,analytics,hris-h,26.79,churned,No decision,65880,65880,2021-02-01,54
+A00104,Waepoint,waepoint.example,Hospitals,,,168,US,,Public,private,reporting,erp-z;warehouse-x,18.85,active,,35204.5,650239.9,2021-09-01,35
+A00105,Drogate Ltd,drogate.example,Restaurants,,,129,US,,Series C,private,compliance,hris-h,5.16,active,,231732.56,796715.24,2022-01-01,32
+A00106,Gywell Pty Ltd,gywell.example,Restaurants,,,16912,US,,Series C,public,compliance,ticketing-t,28.08,active,,693424.8,3042748.14,2021-05-01,119
+A00107,Saskpeir Pty Ltd,saskpeir.example,Hospitals,,,96,US,,Series A,private,compliance,bi-k;crm-y,15.84,churned,Timing,44980,44980,2021-06-01,55
+A00108,Drourkline,drourkline.example,Restaurants,,,8243,US,,Series C,public,analytics,bi-k;billing-q;hris-h,27.67,active,,256725.22,1291542.02,2021-10-01,92
+A00109,Kuport AG,kuport.example,Hospitals,,,80,US,,Public,private,reporting,hris-h;payments-p,12,churned,No budget,35100,72681.78,2021-05-01,49
+A00110,Nethford GmbH,nethford.example,Restaurants,,,4482,US,,Private,private,automation,hris-h,14.06,active,,425114.88,1953287.48,2021-07-01,69
+A00111,Grouworks,grouworks.example,Restaurants,,,19,US,,Series C,private,operations,bi-k;billing-q,26.11,churned,Timing,35851.6,103033,2021-09-01,82
+A00112,Shostack,shostack.example,Hotels,,,14721,US,,Series B,private,compliance,bi-k;erp-z;ticketing-t,4.96,active,,357910.52,1572349.92,2021-11-01,81
+A00113,Trody Ltd,trody.example,Hotels,,,43,US,,Series B,private,reporting,warehouse-x,2.46,churned,Missing feature,35100,35100,2021-07-01,68
+A00114,Gouridge Inc,gouridge.example,Hospitals,,,34,US,,Series B,private,automation,crm-y;ticketing-t,23.36,churned,Missing feature,35100,70200,2021-03-01,59
+A00115,Liaridge SA,liaridge.example,Restaurants,,,78,US,,Public,private,operations,payments-p;ticketing-t,13.99,churned,Champion left,44000,,2021-11-01,
+A00116,Zoscraft Pty Ltd,zoscraft.example,Restaurants,,,96,US,,Series C,private,compliance,billing-q,6.78,churned,Champion left,0,31519.8,2021-12-01,52
+A00117,Werkstux Pty Ltd,werkstux.example,Restaurants,,,256,US,,Private,private,automation,bi-k;crm-y;hris-h,22.79,churned,Champion left,71484,104813.8,2021-11-01,60
+A00118,Poukum Pty Ltd,poukum.example,Hotels,,,93,US,,Public,private,analytics,billing-q;erp-z;ticketing-t,20.87,churned,No decision,30150.9,30150.9,2021-08-01,57
+A00119,Feigate,feigate.example,Schools,,,60,US,,Series B,private,automation,ticketing-t,1.44,churned,No decision,37954.62,109828.36,2021-05-01,40
+A00120,Progate Pty Ltd,progate.example,Hospitals,,,574,US,,Series C,private,reporting,bi-k;payments-p;warehouse-x,17.28,churned,No decision,75647.64,218811.48,2021-08-01,62
+A00121,Pryvthe AG,pryvthe.example,Hotels,,,154,US,,Public,private,reporting,erp-z,7.19,active,,200400,949127.4,2021-06-01,81
+A00122,Stiangov SA,stiangov.example,Restaurants,,,165,US,,Series A,private,compliance,erp-z;warehouse-x,20.8,churned,Missing feature,92388.18,268443.22,2021-05-01,64
+A00123,Shiastack,shiastack.example,Hospitals,,,12,US,,Public,private,reporting,bi-k;crm-y,23.83,churned,No budget,32958.9,32958.9,2021-07-01,48
+A00124,Luworks,luworks.example,Schools,,,25,US,,Seed,private,automation,hris-h;payments-p,24.1,churned,Missing feature,35100,41235.48,2021-04-01,44
+A00125,Boultpoint,boultpoint.example,Schools,,,4180,US,,Series A,private,reporting,crm-y;hris-h,23.99,active,,502613.5,1915395.74,2021-10-01,105
+A00126,Jaga plc,jaga.example,Schools,,,29,US,,Series A,private,analytics,billing-q;hris-h;payments-p,10.89,active,,74961.6,288663.26,2021-11-01,12
+A00127,Pethvale plc,pethvale.example,Hotels,,,16,US,,Series B,private,operations,bi-k;billing-q,3.21,active,,38099,147104.28,2022-01-01,62
+A00128,Hendport,hendport.example,Hotels,,,31,US,,Private,private,reporting,hris-h;ticketing-t;warehouse-x,10.37,active,,89387.76,400587.12,2021-09-01,19
+A00129,Goundport GmbH,goundport.example,Hospitals,,,3779,US,,Series A,private,compliance,erp-z;hris-h,19.73,churned,No budget,257253.6,502321.42,2021-04-01,64
+A00130,Houskford,houskford.example,Hotels,,,367,US,,Private,private,automation,billing-q;erp-z;payments-p,3.72,churned,No budget,97249.32,288695.7,2021-05-01,64
+A00131,Draebase GmbH,draebase.example,Hospitals,,,20,US,,Series A,private,automation,erp-z,9.74,churned,Competitor,55701.8,65581.8,2022-01-01,39
+A00132,Riaridge Pty Ltd,riaridge.example,Restaurants,,,3377,US,,Seed,private,compliance,warehouse-x,15.61,active,,666412.92,2812430.58,2021-06-01,66
+A00135,Feirmere,feirmere.example,Hotels,,,11,US,,Public,private,automation,bi-k;crm-y;ticketing-t,2.86,churned,Competitor,32432.4,32432.4,2022-02-05,30
+A00136,Shihub plc,shihub.example,Restaurants,,,11190,US,,Seed,public,operations,payments-p,28.23,active,,,219945,2022-02-25,50
+A00137,Quirfield Inc,quirfield.example,Hospitals,,,28,US,,Series C,private,analytics,crm-y;erp-z,19.84,churned,Missing feature,35100,46880,2022-02-04,24
+A00142,Treiloft Oy,treiloft.example,Schools,,,50,US,,Private,private,reporting,bi-k;warehouse-x,4.22,active,,,35100,2022-02-13,10
+A00145,Briaport Pty Ltd,briaport.example,Schools,,,15,US,,Series B,private,operations,payments-p;warehouse-x,1.58,active,,,32643,2022-03-24,36
+A00147,Kourpoint,kourpoint.example,Schools,,,3402,US,,Public,private,operations,billing-q;erp-z;hris-h,21.97,churned,Missing feature,433340,1307833.36,2022-05-10,81
+A00151,Jisktress,jisktress.example,Hospitals,,,31,US,,Seed,private,automation,crm-y;ticketing-t;warehouse-x,28.54,churned,Competitor,35025.06,70125.06,2022-04-01,32
+A00153,Ziaxso,ziaxso.example,Hospitals,,,81,US,,Private,private,automation,crm-y;warehouse-x,12.09,active,,,32678.1,2022-03-27,14
+A00155,Kexworks,kexworks.example,Restaurants,,,11,US,,Series A,private,automation,erp-z,18.73,churned,Timing,34910.4,100547.4,2022-04-18,28
+A00158,Nepoint,nepoint.example,Restaurants,,,214,US,,Series B,private,operations,billing-q,23.99,active,,,119890.7,2022-04-30,34
+A00159,Trathwell Oy,trathwell.example,Schools,,,1900,US,,Series C,private,analytics,warehouse-x,10.07,active,,349360.2,1347941.04,2022-05-28,61
+A00161,Tiridge,tiridge.example,Hospitals,,,7124,US,,Seed,public,operations,erp-z,15.63,active,,,208534.2,2022-07-26,119
+A00168,Teskpryss,teskpryss.example,Restaurants,,,7526,US,,Private,public,automation,bi-k,12.66,churned,Competitor,331785.6,663546.68,2022-07-09,88
+A00172,Briaskport Oy,briaskport.example,Restaurants,,,130,US,,Series B,private,compliance,payments-p;warehouse-x,15.55,active,,33929,345436.8,2022-06-13,48
+A00173,Zimport Oy,zimport.example,Restaurants,,,53,US,,Seed,private,analytics,ticketing-t,28.32,active,,,32327.1,2022-06-05,40
+A00174,Caefuv,caefuv.example,Restaurants,,,2045,US,,Private,private,operations,bi-k;erp-z,8.76,active,,,709760.64,2022-07-09,69
+A00175,Rouport,rouport.example,Schools,,,2635,US,,Seed,private,compliance,bi-k;hris-h;payments-p,4.98,active,,887254.44,3023421.24,2022-07-02,59
+A00176,Bespoint,bespoint.example,Hotels,,,102,US,,Series C,private,automation,billing-q;crm-y;hris-h,15.28,churned,Competitor,34783.68,87199.8,2022-05-27,22
+A00178,Roumhub Oy,roumhub.example,Hospitals,,,15,US,,Series C,private,reporting,erp-z,4.85,churned,Price,32572.8,32572.8,2022-06-09,31
+A00179,Neirncraft Inc,neirncraft.example,Hospitals,,,61,US,,Seed,private,automation,billing-q;crm-y;warehouse-x,7.53,churned,Timing,37042.88,109260.96,2022-05-19,9
+A00182,Thiskwa GmbH,thiskwa.example,Hospitals,,,783,US,,Series B,private,reporting,bi-k;billing-q;payments-p,18.3,churned,Price,128163.5,170044.82,2022-07-01,48
+A00185,Zourtem,zourtem.example,Schools,,,100,US,,Series A,private,operations,bi-k;ticketing-t;warehouse-x,8.01,active,,71960,308563.12,2022-07-02,36
+A00187,Traemmark,traemmark.example,Schools,,,788,US,,Private,private,automation,erp-z;hris-h,23.38,churned,Competitor,70955.86,315078.32,2022-07-28,56
+A00188,Theixfield GmbH,theixfield.example,Restaurants,,,20,US,,Series A,private,operations,erp-z;hris-h,7.28,active,,73750.4,370701.76,2022-07-10,28
+A00190,Koungate,koungate.example,Schools,,,16654,US,,Series C,private,reporting,erp-z;hris-h;ticketing-t,26.68,active,,354772.98,1353028.18,2022-10-20,129
+A00193,Lomere Inc,lomere.example,Schools,,,36,US,,Series C,private,operations,bi-k;hris-h,24.11,active,,,33590.7,2022-08-02,28
+A00194,Stevgrove Inc,stevgrove.example,Hospitals,,,10737,US,,Private,public,reporting,bi-k;crm-y,24.44,churned,Price,318867.42,318867.42,2022-10-18,100
+A00196,Naeltstei,naeltstei.example,Hotels,,,17,US,,Series A,private,reporting,bi-k;erp-z;hris-h,6.26,active,,36814.92,142510.6,2022-08-12,27
+A00198,Bruxbase plc,bruxbase.example,Schools,,,434,US,,Series A,private,compliance,bi-k;billing-q,26.05,active,,107561.28,425615.9,2022-08-31,40
+A00203,Dromere Oy,dromere.example,Schools,,,176,US,,Public,private,compliance,bi-k;payments-p,16,active,,166401.62,797691.14,2022-10-04,57
+A00206,Brornridge plc,brornridge.example,Restaurants,,,581,US,,Series C,private,automation,billing-q;crm-y,7.33,active,,,78865.5,2022-10-02,49
+A00207,Traltworks,traltworks.example,Schools,,,336,US,,Series A,private,reporting,warehouse-x,3.81,active,,210953.24,841711.64,2022-10-04,44
+A00209,Shaelbase,shaelbase.example,Restaurants,,,284,US,,Series A,private,operations,erp-z;hris-h,10.75,active,,141880,662696.04,2022-10-02,39
+A00211,Thimark,thimark.example,Restaurants,,,263,US,,Series B,private,compliance,hris-h,21.5,churned,Price,56809.92,56809.92,2022-10-15,49
+A00214,Gryrkwell,gryrkwell.example,Restaurants,,,11,US,,Series A,private,automation,erp-z;warehouse-x,25.61,active,,,31203.9,2022-10-14,41
+A00216,Brunmark BV,brunmark.example,Restaurants,,,643,US,,Series C,private,automation,hris-h;ticketing-t,8.27,churned,Missing feature,34963.5,103228.18,2022-10-16,38
+A00220,Haepoint Ltd,haepoint.example,Restaurants,,,227,US,,Private,private,compliance,bi-k;hris-h,24.32,active,,,130924.2,2022-10-29,38
+A00222,Meridge,meridge.example,Hospitals,,,13882,US,,Series A,private,analytics,billing-q;crm-y;ticketing-t,6.37,active,,722748.78,3452262.24,2022-11-06,37
+A00224,Fibase plc,fibase.example,Restaurants,,,73,US,,Public,private,analytics,billing-q,16.1,active,,53566.26,230757.82,2022-10-31,28
+A00226,Brernquarn SA,brernquarn.example,Restaurants,,,9261,US,,Private,public,compliance,crm-y,15.01,active,,,236169.92,2022-11-27,47
+A00227,Pirnwell,pirnwell.example,Restaurants,,,1385,US,,Series C,private,analytics,payments-p;ticketing-t,16.09,churned,Missing feature,60075.04,176924.08,2022-11-08,21
+A00230,Naxpyrn,naxpyrn.example,Restaurants,,,2044,US,,Series A,private,operations,hris-h;ticketing-t,9.89,active,,274510.76,1046010.24,2023-02-07,102
+A00231,Fossvale Inc,fossvale.example,Restaurants,,,574,US,,Public,private,automation,billing-q;erp-z;hris-h,22.6,churned,Champion left,75482,75482,2022-12-08,39
+A00232,Niavae,niavae.example,Hospitals,,,37,US,,Public,private,analytics,crm-y;payments-p,13.55,churned,Price,35100,35100,2022-12-03,32
+A00233,Shandhub Ltd,shandhub.example,Restaurants,,,105,US,,Public,private,analytics,billing-q,15.4,active,,68575.08,155949.96,2022-12-07,35
+A00241,Griwell SA,griwell.example,Hospitals,,,158,US,,Series B,private,reporting,bi-k,21.84,active,,,71200,2023-01-12,56
+A00243,Bryrnhub GmbH,bryrnhub.example,Restaurants,,,105,US,,Private,private,reporting,billing-q;payments-p,21.24,active,,36955,105968.64,2023-01-16,49
+A00244,Gaemere,gaemere.example,Hospitals,,,357,US,,Seed,private,reporting,crm-y;payments-p,29.68,active,,,70060,2023-01-09,42
+A00250,Touwell BV,touwell.example,Restaurants,,,5784,US,,Seed,public,automation,bi-k;billing-q,28.95,active,,,261497,2023-01-21,34
+A00253,Priabase,priabase.example,Restaurants,,,39,US,,Series C,private,automation,billing-q;hris-h;payments-p,22.75,active,,37833.92,147059.52,2023-01-24,32
+A00254,Thouhub,thouhub.example,Restaurants,,,675,US,,Series B,private,reporting,bi-k;payments-p;warehouse-x,29.88,churned,Champion left,126888.54,365289,2023-01-18,24
+A00259,Bonto,bonto.example,Restaurants,,,777,US,,Series C,private,compliance,erp-z;hris-h,24.03,active,,,78792.96,2023-03-03,53
+A00261,Wurnworks,wurnworks.example,Hospitals,,,69,US,,Series B,private,automation,bi-k;crm-y,25.63,active,,,32853.6,2023-02-20,41
+A00264,Greldou plc,greldou.example,Hotels,,,521,US,,Series B,private,automation,bi-k,11.64,churned,No budget,142750.14,278671.18,2023-03-10,48
+A00265,Droline Oy,droline.example,Restaurants,,,170,US,,Series C,private,compliance,billing-q;hris-h;ticketing-t,15.65,active,,103737.6,330216.36,2023-03-11,49
+A00270,Draefoult,draefoult.example,Hotels,,,256,US,,Series B,private,reporting,payments-p,8.42,active,,,177276.6,2023-04-06,65
+A00271,Leixmere,leixmere.example,Hotels,,,21,US,,Series B,private,automation,crm-y;hris-h;warehouse-x,20.64,churned,Timing,44301.6,87389.74,2023-03-20,46
+A00272,Nialtstack Oy,nialtstack.example,Schools,,,516,US,,Public,private,compliance,crm-y;payments-p;warehouse-x,21.58,active,,178109.88,672413.86,2023-03-16,38
+A00273,Kukass AG,kukass.example,Restaurants,,,51,US,,Series A,private,analytics,bi-k;hris-h;ticketing-t,18.06,churned,Champion left,35168.76,68513.76,2023-03-10,29
+A00277,Shumgrove,shumgrove.example,Hospitals,,,22,US,,Series B,private,reporting,billing-q;warehouse-x,18.61,active,,,34362.9,2023-04-28,46
+A00281,Theskmere,theskmere.example,Schools,,,284,US,,Public,private,reporting,billing-q,20.52,active,,,87160,2023-06-14,82
+A00284,Naeliss Pty Ltd,naeliss.example,Hotels,,,150,US,,Series B,private,compliance,payments-p,19.76,churned,No budget,111121.92,111121.92,2023-06-05,63
+A00285,Liarnford AG,liarnford.example,Hotels,,,1665,US,,Series A,private,operations,payments-p,9.73,active,,,270418.26,2023-05-21,47
+A00286,Niarfield,niarfield.example,Restaurants,,,226,US,,Private,private,reporting,bi-k;erp-z;ticketing-t,16.05,active,,84375.72,248116.46,2023-05-24,49
+A00288,Kismere SA,kismere.example,Hospitals,,,43,US,,Public,private,operations,hris-h;warehouse-x,18.33,churned,Competitor,35100,64527.72,2023-05-06,21
+A00289,Mexfield Ltd,mexfield.example,Restaurants,,,235,US,,Series A,private,operations,warehouse-x,13.84,active,,179880,685489.92,2023-07-06,78
+A00290,Bruline,bruline.example,Hotels,,,550,US,,Series A,private,analytics,erp-z;warehouse-x,23.49,churned,Timing,71200,140500,2023-05-13,23
+A00294,Zaesy,zaesy.example,Hotels,,,179,US,,Seed,private,reporting,billing-q;erp-z,21.65,churned,No decision,69792.06,115616.56,2023-06-19,46
+A00295,Cyrae,cyrae.example,Restaurants,,,16,US,,Series A,private,automation,bi-k;warehouse-x,21.78,churned,No decision,30150.9,30150.9,2023-06-02,29
+A00298,Kaesstack LLC,kaesstack.example,Restaurants,,,837,US,,Seed,private,compliance,erp-z;payments-p;warehouse-x,13.64,active,,37291.2,238541.5,2023-06-24,37
+A00299,Vaevale Oy,vaevale.example,Schools,,,298,US,,Series A,private,automation,billing-q;ticketing-t;warehouse-x,11.66,active,,,63833.28,2023-07-03,44
+A00306,Stisline,stisline.example,Hospitals,,,12,US,,Series B,private,compliance,crm-y,17.83,active,,36004.16,137747.26,2023-06-26,11
+A00308,Stianford LLC,stianford.example,Restaurants,,,21,US,,Public,private,automation,erp-z;hris-h,6.18,active,,,34543.86,2023-07-04,19
+A00310,Gostack,gostack.example,Restaurants,,,1513,US,,Series C,private,automation,bi-k;payments-p,18.97,active,,93618.3,369878.14,2023-07-31,41
+A00311,Prydeiv,prydeiv.example,Hospitals,,,298,US,,Public,private,reporting,crm-y;hris-h;warehouse-x,25.4,active,,102953.48,406709.76,2023-07-25,34
+A00312,Coline,coline.example,Restaurants,,,18,US,,Series C,private,compliance,erp-z,22.48,churned,Missing feature,35100,93471.3,2023-07-28,32
+A00313,Graston,graston.example,Restaurants,,,247,US,,Series A,private,analytics,bi-k;ticketing-t,17.28,active,,,154166.04,2023-08-05,39
+A00315,Neimark BV,neimark.example,Hotels,,,47,US,,Series B,private,compliance,hris-h;payments-p;ticketing-t,8.78,churned,Champion left,47502,93524.66,2023-08-04,30
+A00317,Foport SA,foport.example,Restaurants,,,65,US,,Series B,private,analytics,billing-q;crm-y;erp-z,7.58,active,,42700,150893.98,2023-07-23,10
+A00318,Mufield,mufield.example,Hospitals,,,492,US,,Series A,private,automation,billing-q;crm-y,13.16,churned,Competitor,113815.84,224441.68,2023-08-30,48
+A00320,Traexgrove SA,traexgrove.example,Schools,,,165,US,,Series C,private,automation,crm-y;payments-p;ticketing-t,21.02,active,,,174663.48,2023-08-04,19
+A00321,Shuskfield plc,shuskfield.example,Hospitals,,,129,US,,Series B,private,operations,billing-q;ticketing-t,8.72,active,,124125.3,489878.64,2023-08-19,30
+A00325,Zouthrian,zouthrian.example,Restaurants,,,19,US,,Private,private,automation,erp-z;hris-h,3.16,active,,34937.88,134844.68,2023-08-23,17
+A00330,Fyrkou,fyrkou.example,Restaurants,,,279,US,,Private,private,analytics,payments-p,3.47,active,,186147.6,723825.8,2023-10-07,28
+A00331,Lerkbase AG,lerkbase.example,Restaurants,,,18804,US,,Series C,public,reporting,crm-y;warehouse-x,24.81,active,,84657.56,816277.04,2023-10-21,41
+A00333,Prucraft LLC,prucraft.example,Restaurants,,,7273,US,,Series B,private,automation,bi-k;erp-z;hris-h,18.71,active,,480840,1397166.9,2023-12-13,92
+A00334,Wuthgate,wuthgate.example,Hospitals,,,26,US,,Series A,private,analytics,hris-h,17.93,active,,25532,126856.54,2023-10-15,31
+A00337,Pobase Oy,pobase.example,Schools,,,12,US,,Series B,private,reporting,billing-q;erp-z,6.94,active,,34776.6,130215.36,2023-10-20,34
+A00338,Fiathridge plc,fiathridge.example,Restaurants,,,79,US,,Public,private,compliance,billing-q;hris-h,7.27,active,,,33134.4,2023-10-26,31
+A00339,Cundport,cundport.example,Hospitals,,,1938,US,,Series A,private,automation,bi-k;warehouse-x,5.84,active,,266520,1030009.82,2023-11-20,51
+A00341,Queiri,queiri.example,Schools,,,282,US,,Public,private,analytics,crm-y;ticketing-t,22.04,active,,197753.6,572713.6,2024-01-19,100
+A00342,Daerkline BV,daerkline.example,Schools,,,2821,US,,Seed,private,analytics,bi-k,29.56,active,,190876.08,376076.08,2024-02-03,113
+A00347,Burkstack plc,burkstack.example,Hospitals,,,3276,US,,Series C,private,operations,hris-h;ticketing-t;warehouse-x,14.85,active,,,259961.7,2024-01-15,84
+A00348,Graeskdrei SA,graeskdrei.example,Hospitals,,,890,US,,Series A,private,compliance,bi-k;crm-y,9.73,active,,,137898.72,2024-01-03,69
+A00349,Wusgrove,wusgrove.example,Restaurants,,,2597,US,,Series A,private,analytics,payments-p,9.75,active,,513679.32,1343359.6,2024-02-12,108
+A00353,Waefield Inc,waefield.example,Schools,,,5730,US,,Series C,public,reporting,crm-y;hris-h;warehouse-x,14.9,active,,,498972.1,2024-02-11,102
+A00354,Louvale Pty Ltd,louvale.example,Restaurants,,,919,US,,Series C,private,compliance,crm-y;erp-z;hris-h,13.42,active,,,39793.8,2024-01-03,63
+A00357,Seirnridge,seirnridge.example,Hospitals,,,854,US,,Series C,private,reporting,payments-p,21.97,active,,117126.72,343026.8,2024-01-18,70
+A00358,Grypoint,grypoint.example,Hospitals,,,44,US,,Seed,private,automation,warehouse-x,5.82,active,,49540,131901.34,2024-01-15,66
+A00359,Joxport,joxport.example,Restaurants,,,35,US,,Public,private,operations,billing-q;hris-h;ticketing-t,20.63,active,,30502.08,98485.7,2024-01-18,66
+A00361,Seisline LLC,seisline.example,Hotels,,,283,US,,Series C,private,operations,bi-k;hris-h,3.63,active,,,86526.72,2024-01-02,43
+A00362,Thussstack Ltd,thussstack.example,Schools,,,1381,US,,Seed,private,operations,bi-k;crm-y,18.92,churned,Competitor,85430.24,129074.98,2024-01-21,59
+A00363,Lujirn,lujirn.example,Hospitals,,,109,US,,Private,private,analytics,hris-h;payments-p,20.23,churned,Timing,31456.32,50836.32,2024-01-21,58
+A00367,Dygrove Inc,dygrove.example,Hotels,,,487,US,,Series A,private,analytics,bi-k;hris-h,19.95,churned,Champion left,83818.34,163628.58,2024-02-09,68
+A00371,Wofield,wofield.example,Schools,,,1303,US,,Private,private,analytics,erp-z;hris-h,19.99,active,,115414.2,345942.3,2024-01-06,31
+A00372,Thirkfiass BV,thirkfiass.example,Hospitals,,,472,US,,Series B,private,reporting,ticketing-t,21.31,active,,67697.28,196392.96,2024-01-13,35
+A00374,Staxkev,staxkev.example,Schools,,,574,US,,Series B,private,automation,billing-q,17.22,active,,176621.52,533242.78,2024-01-25,35
+A00382,Stouline,stouline.example,Schools,,,1691,US,,Public,private,reporting,bi-k;billing-q;hris-h,23.36,active,,411887.04,1211548.68,2024-03-24,68
+A00383,Fermark Oy,fermark.example,Schools,,,20,US,,Public,private,analytics,billing-q;erp-z;hris-h,21.05,churned,Competitor,53490.4,99840.3,2024-02-11,26
+A00385,Daewaes AG,daewaes.example,Restaurants,,,754,US,,Series C,private,analytics,hris-h;warehouse-x,22.51,active,,,103704.3,2024-02-18,23
+A00391,Bupoint Pty Ltd,bupoint.example,Schools,,,23,US,,Series B,private,compliance,crm-y,1.88,active,,33319.8,98605.8,2024-03-01,17
+A00396,Feiridge SA,feiridge.example,Hospitals,,,15082,US,,Series A,private,operations,billing-q,13.02,active,,,326899.76,2024-06-18,114
+A00397,Shousfield,shousfield.example,Hospitals,,,563,US,,Series A,private,reporting,hris-h;ticketing-t,12.03,active,,,56711.2,2024-04-05,37
+A00401,Kyrwell,kyrwell.example,Restaurants,,,1497,US,,Public,private,analytics,ticketing-t,23.1,active,,130100,382822.9,2024-05-04,59
+A00403,Kadres GmbH,kadres.example,Restaurants,,,27,US,,Private,private,reporting,billing-q,12.77,active,,,30221.1,2024-04-13,22
+A00404,Kiacraft,kiacraft.example,Hospitals,,,54,US,,Series B,private,analytics,payments-p,4.5,active,,66283.88,118444.36,2024-04-21,28
+A00405,Wathpoint,wathpoint.example,Hospitals,,,27,US,,Seed,private,reporting,billing-q;payments-p;warehouse-x,24.4,active,,30817.8,59248.8,2024-05-23,52
+A00410,Quuline BV,quuline.example,Restaurants,,,57,US,,Series C,private,operations,hris-h;payments-p,16.38,active,,32659.36,102835.36,2024-05-18,31
+A00412,Hothline Ltd,hothline.example,Hotels,,,37,US,,Public,private,operations,bi-k;payments-p,7.8,churned,Champion left,33204.6,33204.6,2024-05-08,18
+A00414,Troussstack GmbH,troussstack.example,Restaurants,,,10,US,,Seed,private,reporting,bi-k;erp-z,13.91,active,,34928,101189.6,2024-05-12,21
+A00416,Counpoint,counpoint.example,Restaurants,,,2151,US,,Private,private,analytics,erp-z;hris-h,10.69,active,,456285.36,1340333.14,2024-07-05,73
+A00418,Graerkusk Inc,graerkusk.example,Hotels,,,30,US,,Series B,private,automation,billing-q;hris-h,29.13,active,,,33450.3,2024-06-16,30
+A00421,Stycraft,stycraft.example,Restaurants,,,4477,US,,Series B,private,analytics,billing-q;hris-h;payments-p,7.43,active,,,361038.96,2024-07-07,46
+A00422,Jethprin Pty Ltd,jethprin.example,Hospitals,,,6640,US,,Series B,private,analytics,crm-y,15.04,active,,501416.08,1475152.52,2024-07-31,68
+A00423,Drovale plc,drovale.example,Restaurants,,,2379,US,,Public,private,analytics,crm-y,24.8,active,,,567480,2024-07-02,39
+A00424,Stiport SA,stiport.example,Restaurants,,,26,US,,Private,private,operations,billing-q;erp-z,25.55,active,,,38039.04,2024-07-02,38
+A00425,Bivale,bivale.example,Restaurants,,,2844,US,,Private,private,operations,bi-k,24.29,active,,627415.2,1236635.36,2024-06-20,25
+A00426,Ziandpuss,ziandpuss.example,Hospitals,,,115,US,,Series C,private,operations,bi-k;payments-p,23.56,active,,,33345,2024-07-16,47
+A00429,Heijaem,heijaem.example,Restaurants,,,926,US,,Series B,private,automation,billing-q;erp-z,16.03,active,,210660,563212.96,2024-07-27,52
+A00431,Traepoint AG,traepoint.example,Hospitals,,,76,US,,Series B,private,analytics,crm-y;ticketing-t,19.28,active,,,27167.4,2024-07-20,39
+A00435,Stourmere BV,stourmere.example,Restaurants,,,49,US,,Series C,private,reporting,warehouse-x,26.38,churned,Missing feature,33792.04,33792.04,2024-07-17,19
+A00438,Stossloft,stossloft.example,Restaurants,,,692,US,,Seed,private,automation,ticketing-t,11.17,active,,92021.64,264482.96,2024-07-29,25
+A00439,Goumark BV,goumark.example,Hospitals,,,2241,US,,Series B,private,analytics,erp-z;hris-h,21.05,active,,,301291.2,2024-10-11,97
+A00445,Teirngae Inc,teirngae.example,Restaurants,,,12,US,,Seed,private,compliance,bi-k;hris-h,10.89,churned,Timing,35100,35100,2024-08-10,14
+A00446,Drindline,drindline.example,Hospitals,,,398,US,,Series B,private,operations,hris-h,24.78,active,,,93257.76,2024-11-10,105
+A00450,Feinpoint,feinpoint.example,Restaurants,,,187,US,,Seed,private,reporting,bi-k;billing-q;warehouse-x,3.69,active,,114900,306183.36,2024-10-11,57
+A00456,Grialtridge,grialtridge.example,Restaurants,,,6784,US,,Series A,private,operations,erp-z;payments-p,8.16,churned,No decision,206535.86,206535.86,2024-11-11,66
+A00457,Daexki Oy,daexki.example,Schools,,,213,US,,Seed,private,reporting,billing-q;crm-y,4.2,active,,,111338,2024-10-03,25
+A00464,Pryngrox Ltd,pryngrox.example,Hospitals,,,4434,US,,Series B,private,operations,erp-z;hris-h,4.32,active,,342527.6,1034614.8,2024-11-23,55
+A00466,Suvcraft,suvcraft.example,Restaurants,,,15,US,,Series A,private,reporting,ticketing-t,25.58,active,,34875.54,99775.44,2024-10-19,15
+A00471,Vuloft AG,vuloft.example,Restaurants,,,65,US,,Private,private,analytics,billing-q,28.25,active,,51660,156005.88,2024-11-06,18
+A00472,Broxline,broxline.example,Restaurants,,,735,US,,Series B,private,operations,bi-k;hris-h;warehouse-x,11.64,active,,,75143.6,2024-12-01,42
+A00476,Gonstack AG,gonstack.example,Schools,,,88,US,,Public,private,operations,payments-p,11.4,active,,39868.76,77835.16,2024-12-22,42
+A00477,Bryworks,bryworks.example,Schools,,,1178,US,,Seed,private,reporting,erp-z,28.87,active,,86480,170518.4,2024-12-19,35
+A00479,Shiandquei AG,shiandquei.example,Schools,,,645,US,,Series C,private,automation,hris-h,5.73,active,,107302.84,174444.88,2025-01-17,63
+A00488,Wevline,wevline.example,Restaurants,,,28,US,,Seed,private,compliance,bi-k,13.12,active,,35100,63215.1,2024-12-21,17
+A00494,Sheiridge,sheiridge.example,Restaurants,,,486,US,,Public,private,analytics,crm-y,19.66,active,,54540,127260,2025-01-09,21
+A00495,Sogrove Ltd,sogrove.example,Hospitals,,,123,US,,Public,private,compliance,billing-q;crm-y,24.49,active,,33191.04,65483.04,2025-01-15,27
+A00497,Queidi,queidi.example,Restaurants,,,82,US,,Seed,private,compliance,billing-q;erp-z;payments-p,4.87,active,,,31519.8,2025-02-23,64
+A00501,Stougate Inc,stougate.example,Schools,,,60,US,,Private,private,operations,ticketing-t,5.56,active,,32643,62091.9,2025-01-27,23
+A00503,Quethzu Oy,quethzu.example,Hospitals,,,1428,US,,Seed,private,automation,billing-q;hris-h;ticketing-t,13.11,active,,,104868.06,2025-02-25,49
+A00504,Daembase Pty Ltd,daembase.example,Schools,,,24,US,,Series B,private,automation,bi-k;billing-q;ticketing-t,1.42,active,,,33625.8,2025-02-03,24
+A00506,Sindpoint Oy,sindpoint.example,Hotels,,,18,US,,Seed,private,automation,payments-p,6.09,active,,,31976.1,2025-03-23,67
+A00508,Souskpoint,souskpoint.example,Schools,,,116,US,,Series A,private,analytics,warehouse-x,13.45,churned,No decision,31800.6,31800.6,2025-02-20,14
+A00509,Cushei Inc,cushei.example,Restaurants,,,12,US,,Series B,private,automation,hris-h,26.41,active,,,35100,2025-02-22,14
+A00511,Sirnford,sirnford.example,Schools,,,273,US,,Private,private,operations,billing-q,28.13,active,,97559.96,97559.96,2025-04-01,48
+A00517,Sipoint,sipoint.example,Restaurants,,,52,US,,Series C,private,analytics,crm-y;hris-h;ticketing-t,19.56,churned,Missing feature,34117.2,34117.2,2025-04-17,31
+A00518,Stomford,stomford.example,Restaurants,,,69,US,,Private,private,operations,ticketing-t,23.77,churned,Champion left,35100,35100,2025-04-09,19
+A00521,Wiport Pty Ltd,wiport.example,Restaurants,,,7168,US,,Series B,private,reporting,crm-y,8.85,active,,395364.24,771822,2025-05-26,56
+A00522,Coworks,coworks.example,Hotels,,,140,US,,Seed,private,compliance,bi-k,17.27,active,,,154040,2025-04-27,27
+A00523,Tahub,tahub.example,Hospitals,,,13,US,,Seed,private,reporting,billing-q,24.43,active,,31944.96,63745.56,2025-05-05,34
+A00525,Pugate,pugate.example,Restaurants,,,3082,US,,Series A,private,reporting,hris-h;warehouse-x,26.48,active,,318843.88,628282.32,2025-05-04,28
+A00530,Maeskha,maeskha.example,Hotels,,,479,US,,Series C,private,operations,erp-z;payments-p,26.88,active,,109550.98,109550.98,2025-05-28,36
+A00533,Zoridge,zoridge.example,Hospitals,,,523,US,,Series C,private,analytics,billing-q;erp-z;hris-h,22.37,active,,171900,335747.2,2025-05-25,25
+A00534,Pusto Ltd,pusto.example,Hospitals,,,16,US,,Series B,private,analytics,payments-p,26.54,active,,,52472,2025-05-22,21
+A00535,Shavale GmbH,shavale.example,Restaurants,,,39,US,,Series B,private,operations,warehouse-x,12.91,active,,29737.44,59432.04,2025-06-06,35
+A00539,Shugo,shugo.example,Restaurants,,,6271,US,,Series C,public,compliance,payments-p,3.81,active,,287728.38,575528.38,2025-10-08,131
+A00540,Gralmark,gralmark.example,Restaurants,,,11,US,,Public,private,compliance,bi-k;crm-y;warehouse-x,29.96,active,,35100,67076.1,2025-06-25,26
+A00542,Noxford,noxford.example,Hospitals,,,26,US,,Series C,private,compliance,crm-y,18.24,active,,39549.42,79194.06,2025-07-04,26
+A00543,Gaesszeim,gaesszeim.example,Restaurants,,,991,US,,Private,private,operations,bi-k;hris-h;ticketing-t,20.43,active,,107227.8,239589.24,2025-07-19,40
+A00544,Viwell,viwell.example,Hospitals,,,133,US,,Series A,private,automation,bi-k;billing-q;erp-z,21.1,active,,84015.52,165416.36,2025-10-23,134
+A00545,Dimgate LLC,dimgate.example,Hotels,,,111,US,,Private,private,automation,hris-h;ticketing-t,12.07,active,,32042.5,62684.8,2025-07-02,16
+A00546,Heithline AG,heithline.example,Hospitals,,,17,US,,Series A,private,automation,hris-h;payments-p,11.87,active,,38045.68,76175.68,2025-07-05,13
+A00547,Tuvgate plc,tuvgate.example,Restaurants,,,5192,US,,Public,public,operations,crm-y;ticketing-t,5.75,active,,432384.96,864834.46,2025-08-31,70
+A00550,Giline Inc,giline.example,Restaurants,,,46,US,,Series B,private,operations,crm-y,17.13,active,,,33239.7,2025-07-15,22
+A00552,Keivgate SA,keivgate.example,Schools,,,18,US,,Public,private,automation,erp-z;payments-p,5.87,active,,41943,82046.6,2025-08-21,48
+A00554,Ciamwell,ciamwell.example,Restaurants,,,732,US,,Private,private,reporting,bi-k;billing-q;ticketing-t,29.13,active,,123642.92,123642.92,2025-10-19,105
+A00555,Thassmere,thassmere.example,Restaurants,,,168,US,,Series C,private,automation,bi-k,9.77,active,,,119192.42,2025-08-05,27
+A00556,Daegate Oy,daegate.example,Hospitals,,,61,US,,Series B,private,analytics,erp-z;hris-h,17.86,active,,40138,78408.4,2025-10-03,83
+A00557,Zuwell GmbH,zuwell.example,Hotels,,,31,US,,Seed,private,operations,erp-z;payments-p;ticketing-t,1.41,active,,33739.44,65996.34,2025-07-27,14
+A00558,Vanu Inc,vanu.example,Restaurants,,,12,US,,Series A,private,automation,billing-q;erp-z,6.87,active,,,41567.2,2025-08-05,20
+A00561,Theirnford,theirnford.example,Hospitals,,,140,US,,Series B,private,operations,bi-k;crm-y,14.63,active,,,129745.84,2025-10-12,78
+A00562,Shultmark Oy,shultmark.example,Hotels,,,519,US,,Public,private,reporting,crm-y;erp-z,21.74,active,,175700,351350.4,2025-10-16,81
+A00564,Mamark,mamark.example,Hospitals,,,92,US,,Series A,private,analytics,bi-k;crm-y;payments-p,27.08,churned,Price,31695.3,31695.3,2025-10-02,48
+A00566,Cussworks AG,cussworks.example,Hospitals,,,27,US,,Series B,private,automation,erp-z,26.67,active,,31870.8,60723,2025-10-07,46
+A00567,Thymere LLC,thymere.example,Hotels,,,140,US,,Series C,private,automation,billing-q;warehouse-x,18.83,active,,138761.5,277548.34,2025-10-13,49
+A00568,Shessline AG,shessline.example,Hospitals,,,11,US,,Series A,private,analytics,warehouse-x,4.31,active,,35552.88,76688.82,2025-10-17,48
+A00571,Vihub,vihub.example,Schools,,,1926,US,,Private,private,operations,erp-z;warehouse-x,8.83,active,,366572.46,733252.26,2025-10-25,47
+A00575,Shirkmark GmbH,shirkmark.example,Hospitals,,,10047,US,,Public,public,operations,bi-k,14.46,active,,,179889,2025-12-14,89
+A00576,Dialoft,dialoft.example,Restaurants,,,6462,US,,Seed,public,compliance,billing-q;ticketing-t;warehouse-x,11.51,active,,311075.4,637635.4,2025-12-16,90
+A00577,Laesneiv Inc,laesneiv.example,Hotels,,,69,US,,Series A,private,analytics,bi-k;ticketing-t,21.68,churned,No budget,32923.8,32923.8,2025-11-04,43
+A00578,Zubase,zubase.example,Restaurants,,,19595,US,,Private,public,compliance,ticketing-t;warehouse-x,25.71,active,,,379401.4,2025-11-30,67
+A00580,Vashy Oy,vashy.example,Schools,,,2505,US,,Public,private,compliance,bi-k;crm-y;ticketing-t,5.35,active,,716361.96,716361.96,2025-12-30,92
+A00585,Stiaswa,stiaswa.example,Hotels,,,1380,US,,Seed,private,analytics,erp-z,20.58,active,,,61815.36,2026-01-18,89
+A00586,Gryxcaer GmbH,gryxcaer.example,Hotels,,,5311,US,,Series A,private,analytics,billing-q;crm-y;erp-z,15.48,active,,,223719.3,2026-01-03,74
+A00588,Shawell Ltd,shawell.example,Restaurants,,,7330,US,,Public,private,reporting,crm-y,15.68,active,,438346.2,438346.2,2026-01-04,70
+A00591,Moucraft Ltd,moucraft.example,Hospitals,,,235,US,,Series B,private,automation,billing-q;ticketing-t,8.33,active,,121094.4,121094.4,2026-01-02,61
+A00593,Treiworks,treiworks.example,Hotels,,,13,US,,Series A,private,operations,bi-k;hris-h;payments-p,28.39,active,,26395.2,26395.2,2026-01-08,61
+A00594,Taevport plc,taevport.example,Hospitals,,,6157,US,,Public,public,compliance,billing-q;erp-z,18.52,active,,511037.32,511037.32,2026-01-12,64
+A00597,Dyvline Pty Ltd,dyvline.example,Hospitals,,,48,US,,Seed,private,automation,bi-k;payments-p,19.99,active,,28606.5,28606.5,2026-01-11,60
+A00600,Gegate,gegate.example,Hospitals,,,9568,US,,Public,private,analytics,crm-y;hris-h;ticketing-t,11.4,active,,589900,589900,2026-01-04,45
+A00601,Kytraen plc,kytraen.example,Hospitals,,,1122,US,,Series A,private,reporting,bi-k;crm-y;erp-z,7.42,active,,81573.2,81573.2,2026-01-07,44
+A00602,Harnhub Oy,harnhub.example,Hotels,,,96,US,,Public,private,compliance,erp-z,9.15,active,,37349.46,37349.46,2026-01-06,39
+A00604,Brexvale GmbH,brexvale.example,Schools,,,12,US,,Series B,private,operations,bi-k;billing-q;ticketing-t,7.57,active,,31414.5,31414.5,2026-01-20,51
+A00608,Workvale GmbH,workvale.example,Schools,,,14,US,,Series B,private,reporting,erp-z,6.13,active,,35100,35100,2026-01-26,34
+A00609,Laskworks GmbH,laskworks.example,Schools,,,509,US,,Private,private,compliance,hris-h;ticketing-t;warehouse-x,23.35,active,,65198.32,65198.32,2026-02-21,59
+A00612,Jysswell,jysswell.example,Hotels,,,20,US,,Seed,private,automation,crm-y,4.83,active,,33345,33345,2026-01-15,16
+A00615,Ceisbase,ceisbase.example,Hospitals,,,30,US,,Series A,private,analytics,warehouse-x,20.71,active,,,32783.4,2026-02-06,33
+A00618,Nuskline AG,nuskline.example,Restaurants,,,3538,US,,Series C,private,reporting,crm-y,9.53,active,,303098.32,303098.32,2026-02-16,28
+A00619,Touze BV,touze.example,Schools,,,646,US,,Private,private,analytics,billing-q;ticketing-t;warehouse-x,7.17,active,,72847.5,72847.5,2026-02-11,23
+A00620,Riscraft Pty Ltd,riscraft.example,Restaurants,,,1187,US,,Seed,private,compliance,ticketing-t,21.8,active,,108828.06,108828.06,2026-04-14,82
+A00622,Shaemark,shaemark.example,Hospitals,,,431,US,,Series B,private,compliance,bi-k;billing-q,25.98,active,,81840,81840,2026-03-07,38
+A00623,Kymstun,kymstun.example,Hotels,,,111,US,,Series C,private,compliance,warehouse-x,12.26,active,,31800.6,31800.6,2026-02-26,28
+A00630,Hyrngate,hyrngate.example,Hospitals,,,796,US,,Series A,private,operations,warehouse-x,15.69,active,,201538.26,201538.26,2026-04-24,66
+A00633,Preithmere Ltd,preithmere.example,Restaurants,,,98,US,,Series B,private,operations,billing-q;crm-y,29.55,active,,40236.72,40236.72,2026-03-22,24
+A00634,Hythcraft SA,hythcraft.example,Restaurants,,,13,US,,Private,private,compliance,erp-z,3.58,active,,32489.16,32489.16,2026-04-13,40
+A00635,Rargei,rargei.example,Hospitals,,,17,US,,Seed,private,compliance,crm-y,14.94,active,,28571.4,28571.4,2026-03-18,14
+A00636,Theitrun,theitrun.example,Hospitals,,,12,US,,Series C,private,automation,bi-k;payments-p,25.16,active,,47875.84,47875.84,2026-04-23,32
+A00638,Zaernfax,zaernfax.example,Hospitals,,,2019,US,,Seed,private,automation,erp-z;warehouse-x,17.5,active,,400978.92,400978.92,2026-10-18,204
+A00639,Mundmere Inc,mundmere.example,Restaurants,,,195,US,,Private,private,compliance,hris-h;ticketing-t,26.34,active,,85863.6,85863.6,2026-05-02,31
+A00641,Haethga,haethga.example,Hospitals,,,34,US,,Series C,private,reporting,erp-z;hris-h;ticketing-t,4.45,active,,32011.2,32011.2,2026-05-01,13
+A00644,Houvwyn,houvwyn.example,Hotels,,,13088,US,,Private,public,compliance,warehouse-x,5.95,active,,388880,388880,2026-07-24,89
+A00646,Thandfe GmbH,thandfe.example,Hospitals,,,4147,US,,Series A,private,reporting,hris-h,16.41,active,,382566.52,382566.52,2026-07-09,67
+A00647,Dreworks,dreworks.example,Restaurants,,,474,US,,Public,private,reporting,erp-z,23.43,active,,111221.9,111221.9,2026-07-06,56
+A00648,Brorline Inc,brorline.example,Hospitals,,,1059,US,,Private,private,reporting,hris-h,15.13,active,,105505.6,105505.6,2026-05-29,17
+A00652,Luskvale LLC,luskvale.example,Hospitals,,,11021,US,,Series A,private,operations,crm-y;hris-h;ticketing-t,15.46,active,,297759.3,297759.3,2026-08-06,58
+A00653,Trimark BV,trimark.example,Restaurants,,,6057,US,,Seed,public,compliance,payments-p;warehouse-x,10.73,active,,472877.76,472877.76,2026-10-17,122
+A00655,Shaemgate,shaemgate.example,Restaurants,,,231,US,,Public,private,reporting,bi-k;erp-z,12.58,active,,92100,92100,2026-08-07,45
+A00657,Thouxport plc,thouxport.example,Schools,,,28,US,,Series C,private,operations,billing-q;warehouse-x,1.47,active,,32432.4,32432.4,2026-07-14,15
+A00665,Joultpoint,joultpoint.example,Schools,,,106,US,,Series A,private,reporting,crm-y,14.9,active,,47611.04,47611.04,2026-10-18,94
+A00666,Gyndiask Inc,gyndiask.example,Schools,,,29,US,,Public,private,compliance,warehouse-x,5.8,active,,33941.7,33941.7,2026-08-01,15
+A00668,Syridge,syridge.example,Hotels,,,80,US,,Series A,private,compliance,crm-y;ticketing-t,20.95,active,,,33558.24,2026-08-06,11
+A00670,Cibase,cibase.example,Restaurants,,,390,US,,Seed,private,reporting,ticketing-t,17.48,active,,,219940.02,2026-08-24,27
+A00672,Zaepoint Inc,zaepoint.example,Hotels,,,30,US,,Public,private,operations,hris-h;ticketing-t;warehouse-x,22.23,active,,42908.24,42908.24,2026-08-31,32
+A00676,Ceifield Inc,ceifield.example,Schools,,,878,US,,Series B,private,compliance,erp-z;payments-p,5.07,active,,108974.4,108974.4,2026-10-13,69
+A00679,Zaloft,zaloft.example,Hospitals,,,18492,US,,Series B,private,compliance,billing-q;crm-y;erp-z,15.72,active,,,267787.74,2026-11-17,94
+A00683,Travline Oy,travline.example,Schools,,,14,US,,Seed,private,automation,billing-q,3.81,active,,32818.5,32818.5,2026-10-04,42
+A00687,Shiawell,shiawell.example,Restaurants,,,22,US,,Public,private,compliance,payments-p;warehouse-x,13.61,active,,31063.5,31063.5,2026-10-04,37
+A00688,Weixgrove Oy,weixgrove.example,Hospitals,,,40,US,,Private,private,operations,crm-y,4.51,active,,31695.3,31695.3,2026-10-07,37
+A00691,Fimark Ltd,fimark.example,Hotels,,,16,US,,Public,private,automation,crm-y,4.03,active,,,33169.5,2026-10-21,46
+A00692,Canmere plc,canmere.example,Restaurants,,,646,US,,Series A,private,automation,payments-p,6.93,active,,,84195.72,2026-10-11,33
+A00694,Virkstaerk,virkstaerk.example,Hospitals,,,324,US,,Seed,private,automation,crm-y;erp-z;hris-h,4.23,active,,,105121.76,2026-11-29,70
+A00695,Quysfield,quysfield.example,Restaurants,,,62,US,,Private,private,analytics,bi-k;hris-h,15.52,active,,,31379.4,2026-10-13,21
+A00697,Piloft,piloft.example,Hospitals,,,11704,US,,Series C,public,analytics,billing-q;warehouse-x,3.72,active,,,608037.04,2026-11-16,52
+A00700,Pamport Oy,pamport.example,Restaurants,,,744,US,,Series A,private,analytics,crm-y;payments-p,15.49,active,,,89307.7,2026-11-23,52
+A00944,Dimgate LLC.,dimgate.example,Hotels,,,111,US,,Private,private,automation,hris-h;ticketing-t,12.07,active,,,,2025-07-02,
+A00946,Giline Europe,giline-europe.example,Restaurants,,,46,DE,,Series B,private,operations,crm-y,17.13,active,,,,2025-07-15,

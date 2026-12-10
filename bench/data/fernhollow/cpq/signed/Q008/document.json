@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quugate plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Vale Fiarsha",
+      "email": "vale.fiarsha@quugate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Greer Fouxseirn",
+      "email": "greer.fouxseirn@fernhollow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "d6899dc7348d2d510bb9c8a6561649e8f8ce9a1609649530691e18c65f1673b1",
+    "document.html": "bcc5431826bbc419d1a7ec05d670589123e59f898bb81c7be5440dfbf55e1a37",
+    "document.pdf": "37d26cd706aecca00326817842520509b6ae6d6e47d0c15bb082d80760f3c4b9"
+  },
+  "replaced_characters": []
+}

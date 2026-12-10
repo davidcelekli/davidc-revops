@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-DUNM-Q007",
+      "quote_sha256": "1cda2321d7f5b7af4ed816e528e7925ff7e715acee50eae8d571c28b19ca11b0",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Cora Rebrind",
+          "email": "cora.rebrind@touvale.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Tove Breivzath",
+          "email": "tove.breivzath@dunmarrow.example"
+        }
+      ],
+      "document_sha256": "8a36c8311b17d19011f28ff3a44f5493f7bd68f1c4e3fc981f2306fb6f1612be",
+      "manifest_sha256": "04b3e0b4f08ad2e127bc725f72b12c70935d1f6e4ab879d18530c8189ca2b044",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e6d87fde2c0ebf77df8b452de63de8a57cffcab6db58724125866232cdb3c3b7"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Cora Rebrind",
+      "email": "cora.rebrind@touvale.example",
+      "signature_text": "Cora Rebrind",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "8a36c8311b17d19011f28ff3a44f5493f7bd68f1c4e3fc981f2306fb6f1612be",
+      "manifest_sha256": "04b3e0b4f08ad2e127bc725f72b12c70935d1f6e4ab879d18530c8189ca2b044",
+      "prev_hash": "e6d87fde2c0ebf77df8b452de63de8a57cffcab6db58724125866232cdb3c3b7",
+      "hash": "db9f17edec3f81cc517bedbf901a8e2ba026547a5797081f25257a96e6874177"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Tove Breivzath",
+      "email": "tove.breivzath@dunmarrow.example",
+      "signature_text": "Tove Breivzath",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8a36c8311b17d19011f28ff3a44f5493f7bd68f1c4e3fc981f2306fb6f1612be",
+      "manifest_sha256": "04b3e0b4f08ad2e127bc725f72b12c70935d1f6e4ab879d18530c8189ca2b044",
+      "prev_hash": "db9f17edec3f81cc517bedbf901a8e2ba026547a5797081f25257a96e6874177",
+      "hash": "36cb8e5720106b41e2707ee7152dbd6fb02bcffb62c4b0b3d1a709a88e5a4a78"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8a36c8311b17d19011f28ff3a44f5493f7bd68f1c4e3fc981f2306fb6f1612be",
+      "manifest_sha256": "04b3e0b4f08ad2e127bc725f72b12c70935d1f6e4ab879d18530c8189ca2b044",
+      "prev_hash": "36cb8e5720106b41e2707ee7152dbd6fb02bcffb62c4b0b3d1a709a88e5a4a78",
+      "hash": "3edd9768e0ca3261494dc8b14b3d7082821e6df1f90e28a0ff95a57a49a93503"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "cc6299c136fed4331d3d19cd817783770fb61a2d2ca65fb53711cb034ff151d9",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8a36c8311b17d19011f28ff3a44f5493f7bd68f1c4e3fc981f2306fb6f1612be",
+      "manifest_sha256": "04b3e0b4f08ad2e127bc725f72b12c70935d1f6e4ab879d18530c8189ca2b044",
+      "prev_hash": "3edd9768e0ca3261494dc8b14b3d7082821e6df1f90e28a0ff95a57a49a93503",
+      "hash": "4d6105db258c47ee7d508c7479970ee527387091f4e0a2445c788f9edee12657"
+    }
+  ]
+}

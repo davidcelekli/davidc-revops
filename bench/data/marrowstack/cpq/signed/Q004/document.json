@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Brymark",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bram Vixkeil",
+      "email": "bram.vixkeil@brymark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Yuki Stoulhe",
+      "email": "yuki.stoulhe@marrowstack.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "88830b7c569f2cc9204a3f466faa89609bcf86258bfddc675427948402a8f322",
+    "document.html": "a5daf36f0381fd290328c261204f0f5c01e8d0ee6bafbb36fd7249855fb49beb",
+    "document.pdf": "6addd06835a6682d7a857a5baa588e9799a381540275438ede6ca9d3c3ac537c"
+  },
+  "replaced_characters": []
+}

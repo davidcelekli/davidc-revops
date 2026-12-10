@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Laeford SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Sable Kossbov",
+      "email": "sable.kossbov@laeford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Inès Preitraess",
+      "email": "ines.preitraess@tavishmere.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ac147b09e555b6b916df940d3c27d9db7c8a8273f3a1c3ea519b45971f2a1eb4",
+    "document.html": "3aec074f983d3557f30f4a10e8c13cf1795965068ed85e64218468af61af4a85",
+    "document.pdf": "fde765a7971496a00cb32e4b8159d9631bde62e256cd064acb57d08c7e6e40d8"
+  },
+  "replaced_characters": []
+}

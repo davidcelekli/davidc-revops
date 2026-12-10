@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quexford",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Orin Shaty",
+      "email": "orin.shaty@quexford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Orin Deidruth",
+      "email": "orin.deidruth@wrenhalt.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "7600492081b5478e9483a4e739cc203f0340ea5a5abed124b098535ec40c95a4",
+    "document.html": "892f1c6f1536671eaf9d7ab8a07401a5249713908b73ea367125726d33f8d4f5",
+    "document.pdf": "9a1653c3bdcefa46a749b4d06c9a513ecf9bc4ed58545ae959b6c799d83ddd6f"
+  },
+  "replaced_characters": []
+}

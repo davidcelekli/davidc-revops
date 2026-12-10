@@ -1,0 +1,64 @@
+{
+  "columns": {
+    "Bill No": "invoice_id",
+    "Customer Acct": "account",
+    "Deal Val": "amount",
+    "Fld Annual Change": "annual_change",
+    "Fld Approved At": "approved_at",
+    "Fld Approver Role": "approver_role",
+    "Fld Billing Start": "billing_start",
+    "Fld Charge Type": "charge_type",
+    "Fld Contract Start": "contract_start",
+    "Fld Discount %": "discount_pct",
+    "Fld Discount Expiry": "discount_expiry",
+    "Fld Discount Reason": "discount_reason",
+    "Fld Effective Date": "effective_date",
+    "Fld Invoice Date": "invoice_date",
+    "Fld List Price": "list_price",
+    "Fld Net Price": "net_price",
+    "Fld Nonstandard Terms": "nonstandard_terms",
+    "Fld Payment Terms": "payment_terms",
+    "Fld Period End": "period_end",
+    "Fld Period Start": "period_start",
+    "Fld Product": "product",
+    "Fld Quantity": "quantity",
+    "Fld Requested At": "requested_at",
+    "Fld Segment": "segment",
+    "Fld Source Deal ID": "source_deal_id",
+    "Fld Term Months": "term_months",
+    "Fld Type": "invoice_type",
+    "Fld Unit": "unit",
+    "Fld Uplift %": "uplift_pct",
+    "Opp Ref": "deal_id",
+    "Result Flag": "status",
+    "Seller Name": "rep",
+    "Target Close": "close_date"
+  },
+  "fiscal_year_start_month": 1,
+  "stage_values": {
+    "CLOSED LOST": "lost",
+    "CLOSED WON": "won",
+    "S1 - Discovery": "open",
+    "S2 - Qualified": "open",
+    "S3 - Proposal": "open",
+    "S4 - Negotiation": "open"
+  },
+  "tiers": [
+    {
+      "approver": "none",
+      "max_discount": 10
+    },
+    {
+      "approver": "Manager",
+      "max_discount": 20
+    },
+    {
+      "approver": "VP Sales",
+      "max_discount": 30
+    },
+    {
+      "approver": "CFO",
+      "max_discount": 100
+    }
+  ]
+}

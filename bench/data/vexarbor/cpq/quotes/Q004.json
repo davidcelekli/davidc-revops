@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "51 Example Road",
+    "billing_contact": "Kit Stossty",
+    "billing_email": "ap@jethnaelt.example",
+    "company_number": "CN-88043",
+    "name": "Jethnaelt",
+    "phone": "555-0133",
+    "po_number": "PO-6764",
+    "registered_address": "67 Example Road",
+    "tax_id": "EX-TAX-609235"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "46",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Jethnaelt",
+  "signatories": [
+    {
+      "email": "kit.stossty@jethnaelt.example",
+      "name": "Kit Stossty",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ines.grymeisk@vexarbor.example",
+      "name": "Inès Grymeisk",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Jethnaelt only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VEXA-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Vexarbor Inc.",
+    "seller_name": "Vexarbor",
+    "use_case": "Automation for Jethnaelt"
+  }
+}

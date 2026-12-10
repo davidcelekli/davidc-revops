@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HARR-Q007",
+      "quote_sha256": "1ef39e1498bdd1999d6d53ca8e27fa850325a4e9d2925891e18e450125904ba6",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fenn Drecia",
+          "email": "fenn.drecia@trussra.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Amos Nyndbrou",
+          "email": "amos.nyndbrou@harrowgate.example"
+        }
+      ],
+      "document_sha256": "76e23a93660d95b0ba6fd2e21c22b1b56348a4a58e197fea0267c39e3a1b91b3",
+      "manifest_sha256": "b679b8ae4e1e9cbd70f8c915186fa172c85313b3a32fe86c0611503dd121e8ef",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "fa94211d6eaeb3e6fe71453e4db009927ab86db43aaa1ab97baac968714f88f9"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fenn Drecia",
+      "email": "fenn.drecia@trussra.example",
+      "signature_text": "Fenn Drecia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "76e23a93660d95b0ba6fd2e21c22b1b56348a4a58e197fea0267c39e3a1b91b3",
+      "manifest_sha256": "b679b8ae4e1e9cbd70f8c915186fa172c85313b3a32fe86c0611503dd121e8ef",
+      "prev_hash": "fa94211d6eaeb3e6fe71453e4db009927ab86db43aaa1ab97baac968714f88f9",
+      "hash": "5f0078bb4671141a87ea008109cdfc2a59c34f5e8c5637f5e3347c00e883f975"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Amos Nyndbrou",
+      "email": "amos.nyndbrou@harrowgate.example",
+      "signature_text": "Amos Nyndbrou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "76e23a93660d95b0ba6fd2e21c22b1b56348a4a58e197fea0267c39e3a1b91b3",
+      "manifest_sha256": "b679b8ae4e1e9cbd70f8c915186fa172c85313b3a32fe86c0611503dd121e8ef",
+      "prev_hash": "5f0078bb4671141a87ea008109cdfc2a59c34f5e8c5637f5e3347c00e883f975",
+      "hash": "e6f9ce7199b158714e831ffdc67a845b9203c83298bc48abe0c4ca2e72beecf1"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "76e23a93660d95b0ba6fd2e21c22b1b56348a4a58e197fea0267c39e3a1b91b3",
+      "manifest_sha256": "b679b8ae4e1e9cbd70f8c915186fa172c85313b3a32fe86c0611503dd121e8ef",
+      "prev_hash": "e6f9ce7199b158714e831ffdc67a845b9203c83298bc48abe0c4ca2e72beecf1",
+      "hash": "024c1b63409f636bd9ed5343f7206fd87a897a790afea16074a33522a898d997"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "cadbfbaff813ebbff227ba7255e6b19989096e73593687f62f1da2c2202adb69",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "76e23a93660d95b0ba6fd2e21c22b1b56348a4a58e197fea0267c39e3a1b91b3",
+      "manifest_sha256": "b679b8ae4e1e9cbd70f8c915186fa172c85313b3a32fe86c0611503dd121e8ef",
+      "prev_hash": "024c1b63409f636bd9ed5343f7206fd87a897a790afea16074a33522a898d997",
+      "hash": "08d192b95d255dd7b0057a570bd69565e32d14bf5fe2c266d24920705900e6d6"
+    }
+  ]
+}

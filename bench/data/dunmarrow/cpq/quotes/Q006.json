@@ -1,0 +1,62 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "63 Example Road",
+    "billing_contact": "Vero Thosty",
+    "billing_email": "ap@garidge.example",
+    "company_number": "CN-32696",
+    "name": "Garidge LLC",
+    "phone": "555-0180",
+    "po_number": "PO-4677",
+    "registered_address": "48 Example Road",
+    "tax_id": "EX-TAX-653466"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "51",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Garidge LLC",
+  "signatories": [
+    {
+      "email": "vero.thosty@garidge.example",
+      "name": "Vero Thosty",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "lene.samquy@dunmarrow.example",
+      "name": "Lene Samquy",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Garidge LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-DUNM-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Dunmarrow Wholesale Ltd",
+    "seller_name": "Dunmarrow Wholesale",
+    "use_case": "Analytics for Garidge LLC"
+  }
+}

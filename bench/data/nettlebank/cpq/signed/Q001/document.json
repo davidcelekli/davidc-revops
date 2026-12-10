@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Stevford",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Elin Zami",
+      "email": "elin.zami@stevford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hollis Guvound",
+      "email": "hollis.guvound@nettlebank.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "d659e90d9be44fb5551c665d911ac1be6beeb790878e03468e357ac5340a939b",
+    "document.html": "62e8973cc489d15557613947691dbdd7c372648ad959c56de5b174503490275b",
+    "document.pdf": "cd7750506e8fcc22447d89c32b603f940b914c2157cbcc4d2e603181b4a8df0a"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Diahe AG",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Amos Jaca",
+      "email": "amos.jaca@diahe.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Yuki Liskbal",
+      "email": "yuki.liskbal@brushkettle.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "7d46fecaa3a34ca0767f91c532030862375d2636204c1a4f269f7fe0c262be77",
+    "document.html": "4d37bfba4912f0bd4bed9d29e0615f1e8e3fe37e305eaa97ddab110281e25f8d",
+    "document.pdf": "75b72267bff5e46c828c7421c834bd6ee37d3c2b55100058d09a1ecf77ed4cdc"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Jethnaelt",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Kit Stossty",
+      "email": "kit.stossty@jethnaelt.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Inès Grymeisk",
+      "email": "ines.grymeisk@vexarbor.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "0f9f4f746f1b169f85617c3d70cebfe1f6812c138529cf5a70248b4d1486ca83",
+    "document.html": "9ad90686096124b5189e19fc73e737e8776d7c927f20d5592a90aca31d8669a5",
+    "document.pdf": "e3dcdaff8fdb10cd08356496fa33cbdb7f9b423d6d9772231257061630e3460d"
+  },
+  "replaced_characters": []
+}

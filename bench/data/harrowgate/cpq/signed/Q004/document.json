@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Braloft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Soren Bisquar",
+      "email": "soren.bisquar@braloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Greer Leirkaerk",
+      "email": "greer.leirkaerk@harrowgate.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "bc2f1c39889f0dc6394a954884aec58e9ee0d981b3217cb97a2a872bf2d965dc",
+    "document.html": "6875e901e4cefc65e19b30950841dd6c5a03a435210a620019a6cb00ab69e3e6",
+    "document.pdf": "755f9e05149d95b436b9245b2c9103dd0ed5dbd9dce64a8edcad664f6c039f3a"
+  },
+  "replaced_characters": []
+}

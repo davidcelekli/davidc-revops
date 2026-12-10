@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "83 Example Road",
+    "billing_contact": "Ivo Donthu",
+    "billing_email": "ap@bryworks.example",
+    "company_number": "CN-96735",
+    "name": "Bryworks",
+    "phone": "555-0158",
+    "po_number": "PO-6498",
+    "registered_address": "17 Example Road",
+    "tax_id": "EX-TAX-130345"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "56",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Bryworks",
+  "signatories": [
+    {
+      "email": "ivo.donthu@bryworks.example",
+      "name": "Ivo Donthu",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "amos.nibia@caskwell.example",
+      "name": "Amos Nibia",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Bryworks only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CASK-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Caskwell Provisions Inc.",
+    "seller_name": "Caskwell Provisions",
+    "use_case": "Reporting for Bryworks"
+  }
+}

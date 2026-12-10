@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "30 Example Road",
+    "billing_contact": "Fenn Lelwu",
+    "billing_email": "ap@juridge.example",
+    "company_number": "CN-18085",
+    "name": "Juridge GmbH",
+    "phone": "555-0151",
+    "po_number": "PO-5164",
+    "registered_address": "88 Example Road",
+    "tax_id": "EX-TAX-807921"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "46",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Juridge GmbH",
+  "signatories": [
+    {
+      "email": "fenn.lelwu@juridge.example",
+      "name": "Fenn Lelwu",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zuri.gruvvarn@caskwell.example",
+      "name": "Zuri Gruvvarn",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Juridge GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CASK-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Caskwell Provisions Inc.",
+    "seller_name": "Caskwell Provisions",
+    "use_case": "Reporting for Juridge GmbH"
+  }
+}

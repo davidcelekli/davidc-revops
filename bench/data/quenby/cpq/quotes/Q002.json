@@ -1,0 +1,59 @@
+{
+  "currency": "CAD",
+  "customer": {
+    "billing_address": "43 Example Road",
+    "billing_contact": "Zuri Quivsind",
+    "billing_email": "ap@shondloft.example",
+    "company_number": "CN-34929",
+    "name": "Shondloft plc",
+    "phone": "555-0193",
+    "po_number": "PO-9833",
+    "registered_address": "21 Example Road",
+    "tax_id": "EX-TAX-148210"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "49",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Shondloft plc",
+  "signatories": [
+    {
+      "email": "zuri.quivsind@shondloft.example",
+      "name": "Zuri Quivsind",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "liv.pyly@quenby.example",
+      "name": "Liv Pyly",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Shondloft plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-QUEN-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CA",
+    "seller_legal_name": "Quenby Managed IT Inc.",
+    "seller_name": "Quenby Managed IT",
+    "use_case": "Operations for Shondloft plc"
+  }
+}

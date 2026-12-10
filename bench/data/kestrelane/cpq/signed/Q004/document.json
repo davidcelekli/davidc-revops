@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Deloft Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ivo Zubreirn",
+      "email": "ivo.zubreirn@deloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Teo Stouskri",
+      "email": "teo.stouskri@kestrelane.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "8546d38b9d8f0eefbd16db455a88ffa5b9733277f8e88a6afa8580af721cf044",
+    "document.html": "fcdbe3928b6ef8d049d97e78967506ba63b272612aefb2408ff919daf8ba0c3e",
+    "document.pdf": "526b00e8eb73d754dc188512f309a25c2539bc2b620821b799b796aec57cd413"
+  },
+  "replaced_characters": []
+}

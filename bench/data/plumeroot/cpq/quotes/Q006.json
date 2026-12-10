@@ -1,0 +1,62 @@
+{
+  "currency": "CHF",
+  "customer": {
+    "billing_address": "34 Example Road",
+    "billing_contact": "Vero Lyskdesk",
+    "billing_email": "ap@wiarnhub.example",
+    "company_number": "CN-24019",
+    "name": "Wiarnhub LLC",
+    "phone": "555-0101",
+    "po_number": "PO-6945",
+    "registered_address": "30 Example Road",
+    "tax_id": "EX-TAX-628741"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "45",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Wiarnhub LLC",
+  "signatories": [
+    {
+      "email": "vero.lyskdesk@wiarnhub.example",
+      "name": "Vero Lyskdesk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "liv.zialtjia@plumeroot.example",
+      "name": "Liv Zialtjia",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Wiarnhub LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PLUM-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CH",
+    "seller_legal_name": "Plumeroot Bio Inc.",
+    "seller_name": "Plumeroot Bio",
+    "use_case": "Compliance for Wiarnhub LLC"
+  }
+}

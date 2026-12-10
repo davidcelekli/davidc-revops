@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "46 Example Road",
+    "billing_contact": "Liv Wiabei",
+    "billing_email": "ap@handquia.example",
+    "company_number": "CN-26888",
+    "name": "Handquia BV",
+    "phone": "555-0190",
+    "po_number": "PO-6250",
+    "registered_address": "41 Example Road",
+    "tax_id": "EX-TAX-163162"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "22",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Handquia BV",
+  "signatories": [
+    {
+      "email": "liv.wiabei@handquia.example",
+      "name": "Liv Wiabei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "nyla.stousarn@oddfathom.example",
+      "name": "Nyla Stöusarn",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Handquia BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ODDF-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Oddfathom Inc.",
+    "seller_name": "Oddfathom",
+    "use_case": "Automation for Handquia BV"
+  }
+}

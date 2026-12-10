@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TAVI-Q001",
+      "quote_sha256": "40a2437d7054e9f46fad13b7238a781dfb3147529a79bbb04f51fa0e546c333e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Tamsin Gampria",
+          "email": "tamsin.gampria@lithje.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Joss Praxrom",
+          "email": "joss.praxrom@tavishmere.example"
+        }
+      ],
+      "document_sha256": "63f067e9c8809caae6ecb55ac1d5c2aebc7eafaf071f8ee4fcb9ce49ec983116",
+      "manifest_sha256": "013d0fd68fb17288ff3cf92fe93fbf3ede86b8e2cbf9d524cb11d7000fb24cd4",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "30e9144b3af4ea2b2cffa1ed1c8e943bc8551b246e7c76dd89e026db7b93e614"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Tamsin Gampria",
+      "email": "tamsin.gampria@lithje.example",
+      "signature_text": "Tamsin Gampria",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "63f067e9c8809caae6ecb55ac1d5c2aebc7eafaf071f8ee4fcb9ce49ec983116",
+      "manifest_sha256": "013d0fd68fb17288ff3cf92fe93fbf3ede86b8e2cbf9d524cb11d7000fb24cd4",
+      "prev_hash": "30e9144b3af4ea2b2cffa1ed1c8e943bc8551b246e7c76dd89e026db7b93e614",
+      "hash": "4b940f6c084feb2350cff5e7d088d3af24aaf7b69882bb9f5c77898232c4ff5a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Joss Praxrom",
+      "email": "joss.praxrom@tavishmere.example",
+      "signature_text": "Joss Praxrom",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "63f067e9c8809caae6ecb55ac1d5c2aebc7eafaf071f8ee4fcb9ce49ec983116",
+      "manifest_sha256": "013d0fd68fb17288ff3cf92fe93fbf3ede86b8e2cbf9d524cb11d7000fb24cd4",
+      "prev_hash": "4b940f6c084feb2350cff5e7d088d3af24aaf7b69882bb9f5c77898232c4ff5a",
+      "hash": "5714defe424aa328e3e5e7850c76d504d9ed2da5dedebedd6ea230553333ac99"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "63f067e9c8809caae6ecb55ac1d5c2aebc7eafaf071f8ee4fcb9ce49ec983116",
+      "manifest_sha256": "013d0fd68fb17288ff3cf92fe93fbf3ede86b8e2cbf9d524cb11d7000fb24cd4",
+      "prev_hash": "5714defe424aa328e3e5e7850c76d504d9ed2da5dedebedd6ea230553333ac99",
+      "hash": "9f951dc5108b35ea5b1920e886eb235dad0b819161153e2ec2d69f9c1b62c02f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "83f874dc083a3d71def7765f287f2dad552dba45592e23ea2285312f1edbe2f4",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "63f067e9c8809caae6ecb55ac1d5c2aebc7eafaf071f8ee4fcb9ce49ec983116",
+      "manifest_sha256": "013d0fd68fb17288ff3cf92fe93fbf3ede86b8e2cbf9d524cb11d7000fb24cd4",
+      "prev_hash": "9f951dc5108b35ea5b1920e886eb235dad0b819161153e2ec2d69f9c1b62c02f",
+      "hash": "d3ba01d15fd590dfccbff69f93f3f67c9306b4c0c8883e544f0afdd348b6676d"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Themere",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hale Quindfeirn",
+      "email": "hale.quindfeirn@themere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Elin Rahysk",
+      "email": "elin.rahysk@ashgrove.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "2934a0ce9686e748aa8126513cd9b1ec15ba6541797c6a3b68ed31c32fc97f7f",
+    "document.html": "83dc3180a5ef962c623c2ce3f7aef11be5552c908cef704d510164c5a660edd5",
+    "document.pdf": "6e13466b04b6c5f0e674f17359537dece4b08da6c539523a64368dfca30af71d"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "65 Example Road",
+    "billing_contact": "Tamsin Seilthia",
+    "billing_email": "ap@wyrridge.example",
+    "company_number": "CN-60305",
+    "name": "Wyrridge Oy",
+    "phone": "555-0118",
+    "po_number": "PO-5341",
+    "registered_address": "26 Example Road",
+    "tax_id": "EX-TAX-487840"
+  },
+  "lines": [
+    {
+      "discount_percent": "0",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "20",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Wyrridge Oy",
+  "signatories": [
+    {
+      "email": "tamsin.seilthia@wyrridge.example",
+      "name": "Tamsin Seilthia",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "mael.hygir@glasswen.example",
+      "name": "Mael Hygir",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Wyrridge Oy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GLAS-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Glasswen Energy Analytics Ltd",
+    "seller_name": "Glasswen Energy Analytics",
+    "use_case": "Reporting for Wyrridge Oy"
+  }
+}

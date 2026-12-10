@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Stundridge GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Juno Staetrin",
+      "email": "juno.staetrin@stundridge.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ulla Dyxthou",
+      "email": "ulla.dyxthou@glasswen.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "9cd83060efd6c80dd444814fa54f8c45853be403aad76a12c80a3df3ab41c6e7",
+    "document.html": "b1f5d0d37253f92fab947d162745080a038d98ae1259d23f3c442dfa96113504",
+    "document.pdf": "cd1cfb4d5b75bcad6edd72d51708e27671013cc0e227daa80ebd770dbfae87dd"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "83 Example Road",
+    "billing_contact": "Cora Rebrind",
+    "billing_email": "ap@touvale.example",
+    "company_number": "CN-11256",
+    "name": "Touvale BV",
+    "phone": "555-0137",
+    "po_number": "PO-7959",
+    "registered_address": "88 Example Road",
+    "tax_id": "EX-TAX-740096"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "17",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Touvale BV",
+  "signatories": [
+    {
+      "email": "cora.rebrind@touvale.example",
+      "name": "Cora Rebrind",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "tove.breivzath@dunmarrow.example",
+      "name": "Tove Breivzath",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Touvale BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-DUNM-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Dunmarrow Wholesale Ltd",
+    "seller_name": "Dunmarrow Wholesale",
+    "use_case": "Compliance for Touvale BV"
+  }
+}

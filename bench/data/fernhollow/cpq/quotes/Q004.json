@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "16 Example Road",
+    "billing_contact": "Otto Hendrind",
+    "billing_email": "ap@pyshub.example",
+    "company_number": "CN-63869",
+    "name": "Pyshub SA",
+    "phone": "555-0171",
+    "po_number": "PO-8989",
+    "registered_address": "84 Example Road",
+    "tax_id": "EX-TAX-770657"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "41",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Pyshub SA",
+  "signatories": [
+    {
+      "email": "otto.hendrind@pyshub.example",
+      "name": "Otto Hendrind",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ivo.stawoth@fernhollow.example",
+      "name": "Ivo Stawoth",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Pyshub SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FERN-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Fernhollow Studio Inc.",
+    "seller_name": "Fernhollow Studio",
+    "use_case": "Reporting for Pyshub SA"
+  }
+}

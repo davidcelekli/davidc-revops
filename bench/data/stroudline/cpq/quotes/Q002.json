@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "69 Example Road",
+    "billing_contact": "Juno Kaeskbo",
+    "billing_email": "ap@cyvale.example",
+    "company_number": "CN-94786",
+    "name": "Cyvale",
+    "phone": "555-0171",
+    "po_number": "PO-8213",
+    "registered_address": "88 Example Road",
+    "tax_id": "EX-TAX-476707"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "33",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Cyvale",
+  "signatories": [
+    {
+      "email": "juno.kaeskbo@cyvale.example",
+      "name": "Juno Kaeskbo",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "esme.taernstorn@stroudline.example",
+      "name": "Esme Taernstorn",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Cyvale only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-STRO-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Stroudline Dental Inc.",
+    "seller_name": "Stroudline Dental",
+    "use_case": "Compliance for Cyvale"
+  }
+}

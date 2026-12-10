@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Bufield Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bram Thirndein",
+      "email": "bram.thirndein@bufield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vida Bryrnfa",
+      "email": "vida.bryrnfa@ivorypike.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "4e09196fc582448ed78af388376580350dd861fb3e17655e145a7421825dbb28",
+    "document.html": "6e895eae926a737b5e056435831375db9602de18122eb6ac65eb8e1d4c5b07e7",
+    "document.pdf": "2ac59b285330455923c74004f9a86489130cb77fda3f1f3816ad1a152c9e2773"
+  },
+  "replaced_characters": []
+}

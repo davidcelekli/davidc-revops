@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Gromcraft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Sian Ziarnshend",
+      "email": "sian.ziarnshend@gromcraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Pell Stothkei",
+      "email": "pell.stothkei@pallisade.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "abed13599194caa80fd7f21f5d8b61c55b2abb0b1e7e792d3b881e9f1c4eddec",
+    "document.html": "5f32fdb156ad9838e005b061533f04908affd34ffea76e26b5557965dc4295f2",
+    "document.pdf": "717c0e81acee77c3f0a46b1462fc7563c490d3c5be7d98a2bf3bad9b4ac11cfc"
+  },
+  "replaced_characters": []
+}

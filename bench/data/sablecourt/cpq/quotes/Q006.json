@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "20 Example Road",
+    "billing_contact": "Moss Grytria",
+    "billing_email": "ap@beimere.example",
+    "company_number": "CN-18498",
+    "name": "Beimere Inc",
+    "phone": "555-0165",
+    "po_number": "PO-7506",
+    "registered_address": "28 Example Road",
+    "tax_id": "EX-TAX-745026"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "48",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Beimere Inc",
+  "signatories": [
+    {
+      "email": "moss.grytria@beimere.example",
+      "name": "Moss Grytria",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rook.grourrou@sablecourt.example",
+      "name": "Rook Grourrou",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Beimere Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SABL-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Sablecourt Payroll Inc.",
+    "seller_name": "Sablecourt Payroll",
+    "use_case": "Reporting for Beimere Inc"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PLUM-Q003",
+      "quote_sha256": "4fe80a2620350b2b4e65444b7557494f6a022cba32435c4dac8586d5ed074b8d",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hale Zocyv",
+          "email": "hale.zocyv@viaridge.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Liv Zialtjia",
+          "email": "liv.zialtjia@plumeroot.example"
+        }
+      ],
+      "document_sha256": "3d63443a5b71e1d274c21bf65540d4002b397680cc07bb8b85574482c938c23e",
+      "manifest_sha256": "d79affaf11b049b241870ad170c0ac07a9e094559361c465f64b5a647ca42955",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "297883e04d1c80e4d3e8d8ce2d6411a69e9a254a858a603df5c5ed53a8dd4d16"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hale Zocyv",
+      "email": "hale.zocyv@viaridge.example",
+      "signature_text": "Hale Zocyv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "3d63443a5b71e1d274c21bf65540d4002b397680cc07bb8b85574482c938c23e",
+      "manifest_sha256": "d79affaf11b049b241870ad170c0ac07a9e094559361c465f64b5a647ca42955",
+      "prev_hash": "297883e04d1c80e4d3e8d8ce2d6411a69e9a254a858a603df5c5ed53a8dd4d16",
+      "hash": "fba473c4872136fe57900cc1dd3141a1474262c806238456cc37c51656bcacf8"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Liv Zialtjia",
+      "email": "liv.zialtjia@plumeroot.example",
+      "signature_text": "Liv Zialtjia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3d63443a5b71e1d274c21bf65540d4002b397680cc07bb8b85574482c938c23e",
+      "manifest_sha256": "d79affaf11b049b241870ad170c0ac07a9e094559361c465f64b5a647ca42955",
+      "prev_hash": "fba473c4872136fe57900cc1dd3141a1474262c806238456cc37c51656bcacf8",
+      "hash": "d8651f0c21eff6f4c07e2b2100e7bd58a30e83d7ad58c170e7f2f942789b06e4"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3d63443a5b71e1d274c21bf65540d4002b397680cc07bb8b85574482c938c23e",
+      "manifest_sha256": "d79affaf11b049b241870ad170c0ac07a9e094559361c465f64b5a647ca42955",
+      "prev_hash": "d8651f0c21eff6f4c07e2b2100e7bd58a30e83d7ad58c170e7f2f942789b06e4",
+      "hash": "7ab8a3ab2a0c46751e104a1e2fbfa2ebc87a47801f94c79cf75fb40ee5782676"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "482ec831dda4faaf72246cfd5e89dc944d1989dd12d556a96d1700f08b48642b",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3d63443a5b71e1d274c21bf65540d4002b397680cc07bb8b85574482c938c23e",
+      "manifest_sha256": "d79affaf11b049b241870ad170c0ac07a9e094559361c465f64b5a647ca42955",
+      "prev_hash": "7ab8a3ab2a0c46751e104a1e2fbfa2ebc87a47801f94c79cf75fb40ee5782676",
+      "hash": "9b6795bb1ff306048e2900649cf3fcbd35fcfe2bfd4a9e0a1584869cd2a0d476"
+    }
+  ]
+}

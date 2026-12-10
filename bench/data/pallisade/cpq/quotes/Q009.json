@@ -1,0 +1,59 @@
+{
+  "currency": "AUD",
+  "customer": {
+    "billing_address": "10 Example Road",
+    "billing_contact": "Kaia Queivdei",
+    "billing_email": "ap@dasspia.example",
+    "company_number": "CN-26673",
+    "name": "Dasspia",
+    "phone": "555-0175",
+    "po_number": "PO-2654",
+    "registered_address": "47 Example Road",
+    "tax_id": "EX-TAX-536936"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "46",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Dasspia",
+  "signatories": [
+    {
+      "email": "kaia.queivdei@dasspia.example",
+      "name": "Kaia Queivdei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "gale.staendwae@pallisade.example",
+      "name": "Gale Staendwae",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "AU",
+    "entities_covered": "Dasspia only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PALL-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, AU",
+    "seller_legal_name": "Pallisade Build Inc.",
+    "seller_name": "Pallisade Build",
+    "use_case": "Operations for Dasspia"
+  }
+}

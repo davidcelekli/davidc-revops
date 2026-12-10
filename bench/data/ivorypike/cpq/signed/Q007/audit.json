@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-IVOR-Q007",
+      "quote_sha256": "6b5081e55162d2646856ee1e91a54625b04fee85cb696276c6b660706bea331c",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Sable Daehusk",
+          "email": "sable.daehusk@trympoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wilf Burnquiss",
+          "email": "wilf.burnquiss@ivorypike.example"
+        }
+      ],
+      "document_sha256": "7766c84c9d593cea99ca23a62f3345ac9ebab558f92aad87c4539b4d0bfdbb2c",
+      "manifest_sha256": "97cc8fa999d927f21b3e5fc2898caf6ecd5fdb4a85e829763afdb7d4ebc71a75",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "2c1331d4c0dff1a7cbc1093d2da0b35cdabe05e920e01786a89c47467bbed971"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Sable Daehusk",
+      "email": "sable.daehusk@trympoint.example",
+      "signature_text": "Sable Daehusk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "7766c84c9d593cea99ca23a62f3345ac9ebab558f92aad87c4539b4d0bfdbb2c",
+      "manifest_sha256": "97cc8fa999d927f21b3e5fc2898caf6ecd5fdb4a85e829763afdb7d4ebc71a75",
+      "prev_hash": "2c1331d4c0dff1a7cbc1093d2da0b35cdabe05e920e01786a89c47467bbed971",
+      "hash": "b3a899ee2b1c65f0cb9ceb44207fe351f5b27cb5b02efde3fcb5d76b6fc8000b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wilf Burnquiss",
+      "email": "wilf.burnquiss@ivorypike.example",
+      "signature_text": "Wilf Burnquiss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7766c84c9d593cea99ca23a62f3345ac9ebab558f92aad87c4539b4d0bfdbb2c",
+      "manifest_sha256": "97cc8fa999d927f21b3e5fc2898caf6ecd5fdb4a85e829763afdb7d4ebc71a75",
+      "prev_hash": "b3a899ee2b1c65f0cb9ceb44207fe351f5b27cb5b02efde3fcb5d76b6fc8000b",
+      "hash": "73ef48c6357b9f52ec2456e7322b7733fb05d011dda06a58fcd8870b2530ece8"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7766c84c9d593cea99ca23a62f3345ac9ebab558f92aad87c4539b4d0bfdbb2c",
+      "manifest_sha256": "97cc8fa999d927f21b3e5fc2898caf6ecd5fdb4a85e829763afdb7d4ebc71a75",
+      "prev_hash": "73ef48c6357b9f52ec2456e7322b7733fb05d011dda06a58fcd8870b2530ece8",
+      "hash": "0e2e875c15ad2693123cb8e2498d261bbe97796f7f130453e65919ea504faba2"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "90eaa624d296988ad4c976cca44edbba2db1fd1d13b9af545afb0d83fa4587c6",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7766c84c9d593cea99ca23a62f3345ac9ebab558f92aad87c4539b4d0bfdbb2c",
+      "manifest_sha256": "97cc8fa999d927f21b3e5fc2898caf6ecd5fdb4a85e829763afdb7d4ebc71a75",
+      "prev_hash": "0e2e875c15ad2693123cb8e2498d261bbe97796f7f130453e65919ea504faba2",
+      "hash": "473b6c86d1ce6d3b56952cdd98ca425ae4ff57faa705c1a665330d43a5201d44"
+    }
+  ]
+}

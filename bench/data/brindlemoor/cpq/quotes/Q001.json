@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "82 Example Road",
+    "billing_contact": "Wyn Paenzi",
+    "billing_email": "ap@cuvfield.example",
+    "company_number": "CN-25440",
+    "name": "Cuvfield Ltd",
+    "phone": "555-0199",
+    "po_number": "PO-4338",
+    "registered_address": "38 Example Road",
+    "tax_id": "EX-TAX-101050"
+  },
+  "lines": [
+    {
+      "discount_percent": "0",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "35",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Cuvfield Ltd",
+  "signatories": [
+    {
+      "email": "wyn.paenzi@cuvfield.example",
+      "name": "Wyn Paenzi",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zara.jaevni@brindlemoor.example",
+      "name": "Zara Jaevni",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Cuvfield Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BRIN-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Brindlemoor Mutual Ltd",
+    "seller_name": "Brindlemoor Mutual",
+    "use_case": "Automation for Cuvfield Ltd"
+  }
+}

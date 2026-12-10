@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "65 Example Road",
+    "billing_contact": "Edda Sisdrex",
+    "billing_email": "ap@fyldaelt.example",
+    "company_number": "CN-28185",
+    "name": "Fyldaelt BV",
+    "phone": "555-0148",
+    "po_number": "PO-7046",
+    "registered_address": "47 Example Road",
+    "tax_id": "EX-TAX-813153"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "49",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Fyldaelt BV",
+  "signatories": [
+    {
+      "email": "edda.sisdrex@fyldaelt.example",
+      "name": "Edda Sisdrex",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zuri.gruvvarn@caskwell.example",
+      "name": "Zuri Gruvvarn",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Fyldaelt BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CASK-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Caskwell Provisions Inc.",
+    "seller_name": "Caskwell Provisions",
+    "use_case": "Analytics for Fyldaelt BV"
+  }
+}

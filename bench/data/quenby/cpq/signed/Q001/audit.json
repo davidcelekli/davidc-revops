@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-QUEN-Q001",
+      "quote_sha256": "4533cb672ea96828ebef29f191a48e5f8bd51a781b7003520c6502157023c400",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yara Zeire",
+          "email": "yara.zeire@groungrove.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Edda Zernlia",
+          "email": "edda.zernlia@quenby.example"
+        }
+      ],
+      "document_sha256": "7fd79218a1f4723392a7ab67958112d4169d04e9af21b4327ee1a6e1d9f89c55",
+      "manifest_sha256": "ca9c3a9120731a0c059a4b393dda2aca823d38a3045bbd1d45d1ab867b48fc69",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "86ccb12fc14d3e6657a527ee5208b48416071a58d716e2f3735384d3e690af4a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yara Zeire",
+      "email": "yara.zeire@groungrove.example",
+      "signature_text": "Yara Zeire",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "7fd79218a1f4723392a7ab67958112d4169d04e9af21b4327ee1a6e1d9f89c55",
+      "manifest_sha256": "ca9c3a9120731a0c059a4b393dda2aca823d38a3045bbd1d45d1ab867b48fc69",
+      "prev_hash": "86ccb12fc14d3e6657a527ee5208b48416071a58d716e2f3735384d3e690af4a",
+      "hash": "c696bb48ac7bb23139e8d59ae308b7a4abef912eeb97b3cb52c61a7078c521e3"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Edda Zernlia",
+      "email": "edda.zernlia@quenby.example",
+      "signature_text": "Edda Zernlia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7fd79218a1f4723392a7ab67958112d4169d04e9af21b4327ee1a6e1d9f89c55",
+      "manifest_sha256": "ca9c3a9120731a0c059a4b393dda2aca823d38a3045bbd1d45d1ab867b48fc69",
+      "prev_hash": "c696bb48ac7bb23139e8d59ae308b7a4abef912eeb97b3cb52c61a7078c521e3",
+      "hash": "3aa0dbf528e471dc2e16a2cfc04ced9ac75787ec682b63de55c026491ce72bf3"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7fd79218a1f4723392a7ab67958112d4169d04e9af21b4327ee1a6e1d9f89c55",
+      "manifest_sha256": "ca9c3a9120731a0c059a4b393dda2aca823d38a3045bbd1d45d1ab867b48fc69",
+      "prev_hash": "3aa0dbf528e471dc2e16a2cfc04ced9ac75787ec682b63de55c026491ce72bf3",
+      "hash": "3b9435264e8eb8ce995ae186718e19896ac93563b06a794a770f23d67d75aca1"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "bb7e30f99b6b125c76eab8b718640beff06aa760fe77703914b9c7b90816b7b7",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7fd79218a1f4723392a7ab67958112d4169d04e9af21b4327ee1a6e1d9f89c55",
+      "manifest_sha256": "ca9c3a9120731a0c059a4b393dda2aca823d38a3045bbd1d45d1ab867b48fc69",
+      "prev_hash": "3b9435264e8eb8ce995ae186718e19896ac93563b06a794a770f23d67d75aca1",
+      "hash": "4b2881add2870e73d73bd5fcbc7b36a213be8bde8cfa543d4400c56596b0a352"
+    }
+  ]
+}

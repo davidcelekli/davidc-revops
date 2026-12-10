@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Pyshub SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Otto Hendrind",
+      "email": "otto.hendrind@pyshub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ivo Stawoth",
+      "email": "ivo.stawoth@fernhollow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "7304fc5f91165ddfd841f7b03694539410c411a9ac8f182ed2cc73b010cff2cf",
+    "document.html": "b43ba4a1a3bd7774de47740d35da66327535dcb6926293496662dcc4947177ff",
+    "document.pdf": "b3f4bfa355687b65201faac69aca6d022db4166eb0a57a6031970dddc32dcae8"
+  },
+  "replaced_characters": []
+}

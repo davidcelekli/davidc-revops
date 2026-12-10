@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Boltgrove",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ivo Vexjo",
+      "email": "ivo.vexjo@boltgrove.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hana Jiasklurn",
+      "email": "hana.jiasklurn@sablecourt.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "41647ba8bf6b11a90ca91936c8f3ff7c0765f18bddd4fddc01937b3f0e8aca41",
+    "document.html": "3213fa96161617235d9cb00e9f6775689443ef29b0eff2c646215439526e1f3c",
+    "document.pdf": "af14070be789023c3fba304274b99bbc3990b155d794a76f4027004a55dc6e3f"
+  },
+  "replaced_characters": []
+}

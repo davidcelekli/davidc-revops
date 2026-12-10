@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Thoucraft Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yara Greimtuth",
+      "email": "yara.greimtuth@thoucraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ilse Therkmy",
+      "email": "ilse.therkmy@slotmeadow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "33c04e558b7e96b14622d356020af979a1203c890c6498791fb77af8e4ae600b",
+    "document.html": "972879d35d7e395fd1e52c2411773db2ad10fc4cd933da26c560a7493d418f7f",
+    "document.pdf": "409f51861339beb54a287de121099d44c8742b9ddd4ad18685b70dbb968d34e2"
+  },
+  "replaced_characters": []
+}

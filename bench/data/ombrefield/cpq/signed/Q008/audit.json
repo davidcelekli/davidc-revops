@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-OMBR-Q008",
+      "quote_sha256": "291b7a0e779b8c26bbd6b5b431f5efe1ee46f4008dcd63c579ffee67ccff4a95",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dov Tasshiarn",
+          "email": "dov.tasshiarn@dyworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Nell Siahiass",
+          "email": "nell.siahiass@ombrefield.example"
+        }
+      ],
+      "document_sha256": "79e55c239dd03715f267af659fc907f6db4d90759293eca5d54bdfba4e8c6285",
+      "manifest_sha256": "257987cc127091f5de79674468e549f3aa80978499ec1a1b83955b030ce485dc",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "b5d91dfbc494180425de3b9ffc2b3bcc06de86ae6bfeaba624f0d28a2f3821b8"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dov Tasshiarn",
+      "email": "dov.tasshiarn@dyworks.example",
+      "signature_text": "Dov Tasshiarn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "79e55c239dd03715f267af659fc907f6db4d90759293eca5d54bdfba4e8c6285",
+      "manifest_sha256": "257987cc127091f5de79674468e549f3aa80978499ec1a1b83955b030ce485dc",
+      "prev_hash": "b5d91dfbc494180425de3b9ffc2b3bcc06de86ae6bfeaba624f0d28a2f3821b8",
+      "hash": "03e48b25a6336446bdce1d3f6472049ad3b2227b7d85551c264272bec3766425"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Nell Siahiass",
+      "email": "nell.siahiass@ombrefield.example",
+      "signature_text": "Nell Siahiass",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "79e55c239dd03715f267af659fc907f6db4d90759293eca5d54bdfba4e8c6285",
+      "manifest_sha256": "257987cc127091f5de79674468e549f3aa80978499ec1a1b83955b030ce485dc",
+      "prev_hash": "03e48b25a6336446bdce1d3f6472049ad3b2227b7d85551c264272bec3766425",
+      "hash": "e8d0f48c8e46f0fe36a84faa9adccdbd3fe6c6b128e33c1665f418a5f420feb2"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "79e55c239dd03715f267af659fc907f6db4d90759293eca5d54bdfba4e8c6285",
+      "manifest_sha256": "257987cc127091f5de79674468e549f3aa80978499ec1a1b83955b030ce485dc",
+      "prev_hash": "e8d0f48c8e46f0fe36a84faa9adccdbd3fe6c6b128e33c1665f418a5f420feb2",
+      "hash": "fe71d5acdb83efad51f5eccc980ff855af17c303744e47298c4393c005c60296"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "347072889c0a28c82de271835436b1b046b3db1804a28d13a5f32cd924549aca",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "79e55c239dd03715f267af659fc907f6db4d90759293eca5d54bdfba4e8c6285",
+      "manifest_sha256": "257987cc127091f5de79674468e549f3aa80978499ec1a1b83955b030ce485dc",
+      "prev_hash": "fe71d5acdb83efad51f5eccc980ff855af17c303744e47298c4393c005c60296",
+      "hash": "a418f545904973488467cf283e545ef182d480ef77e9baebaa2833909850cc41"
+    }
+  ]
+}

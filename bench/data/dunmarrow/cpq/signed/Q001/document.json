@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Jevloft SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yara Sinthylt",
+      "email": "yara.sinthylt@jevloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Joss Quamstym",
+      "email": "joss.quamstym@dunmarrow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "e7ad9ae77538f1f03b2a18ab0109215aec4cd1a0abd44ee9cacb64efffd125d4",
+    "document.html": "814b38df4b02d64762d1bcba7e6c82fd44759afc91a6de97750ead1d63c582d6",
+    "document.pdf": "aad7697f35265bbd6f58785be3c6f56b29c3c8a9d07fac928675737e0504a3eb"
+  },
+  "replaced_characters": []
+}

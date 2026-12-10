@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SABL-Q001",
+      "quote_sha256": "796bcbfa378cee486cabf5735ea043be1317672482d305d2e7b10d147022057e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ugo Lasste",
+          "email": "ugo.lasste@myridge.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ugo Lirzar",
+          "email": "ugo.lirzar@sablecourt.example"
+        }
+      ],
+      "document_sha256": "fc3336c9c0649f9410bfdd355480c07855a5f74360e3b17ea134ef5b3b63967b",
+      "manifest_sha256": "6919d8062af3554fbca6029a0bf7dfcf33470563a112ab17b9ee799a4d90e22a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "fc253cb838f296db898971209672e3859169441e75a8f6a155e2f6886da8e9e2"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ugo Lasste",
+      "email": "ugo.lasste@myridge.example",
+      "signature_text": "Ugo Lasste",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "fc3336c9c0649f9410bfdd355480c07855a5f74360e3b17ea134ef5b3b63967b",
+      "manifest_sha256": "6919d8062af3554fbca6029a0bf7dfcf33470563a112ab17b9ee799a4d90e22a",
+      "prev_hash": "fc253cb838f296db898971209672e3859169441e75a8f6a155e2f6886da8e9e2",
+      "hash": "04d8e1e5fcb6705ade14f37ef9c9e0e7b686ad337b24148d7c511029f38b51a9"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ugo Lirzar",
+      "email": "ugo.lirzar@sablecourt.example",
+      "signature_text": "Ugo Lirzar",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fc3336c9c0649f9410bfdd355480c07855a5f74360e3b17ea134ef5b3b63967b",
+      "manifest_sha256": "6919d8062af3554fbca6029a0bf7dfcf33470563a112ab17b9ee799a4d90e22a",
+      "prev_hash": "04d8e1e5fcb6705ade14f37ef9c9e0e7b686ad337b24148d7c511029f38b51a9",
+      "hash": "8942bc997cdfa4cec950f30227fb41ead4fe13b69f978bd4e0ddebe4b1e43e2c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fc3336c9c0649f9410bfdd355480c07855a5f74360e3b17ea134ef5b3b63967b",
+      "manifest_sha256": "6919d8062af3554fbca6029a0bf7dfcf33470563a112ab17b9ee799a4d90e22a",
+      "prev_hash": "8942bc997cdfa4cec950f30227fb41ead4fe13b69f978bd4e0ddebe4b1e43e2c",
+      "hash": "5f6206ad42030c4985c3676d0fd33bdbedb496bbb88ddbc1975b6c2c84c6fadb"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "538a1992d63c9cfad3cedb8b98e44e9791a47cea447803ec97217ce68e31d650",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fc3336c9c0649f9410bfdd355480c07855a5f74360e3b17ea134ef5b3b63967b",
+      "manifest_sha256": "6919d8062af3554fbca6029a0bf7dfcf33470563a112ab17b9ee799a4d90e22a",
+      "prev_hash": "5f6206ad42030c4985c3676d0fd33bdbedb496bbb88ddbc1975b6c2c84c6fadb",
+      "hash": "4daa50dcc9bef9e2019926a6f629685748faad1d4d19a72fadba34fb9de70a3b"
+    }
+  ]
+}

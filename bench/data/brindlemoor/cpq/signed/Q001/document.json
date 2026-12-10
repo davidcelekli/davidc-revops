@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Cuvfield Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Wyn Paenzi",
+      "email": "wyn.paenzi@cuvfield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zara Jaevni",
+      "email": "zara.jaevni@brindlemoor.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "f8d77b43f14616a62e533594f0626b62bb33cfae5cf3d2e6291292c98067c17d",
+    "document.html": "ce60d6ee930f47d4cda6e5e6eb37d616637380d894566aaa7b7d699985c9a759",
+    "document.pdf": "a41a533a21d4ff7a1e98c98f0567c5d245dc7a53eb3cbc90875e8e4791e6512b"
+  },
+  "replaced_characters": []
+}

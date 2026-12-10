@@ -1,0 +1,50 @@
+{
+  "balance_on": "potential",
+  "columns": {
+    " Customer Acct ": "name",
+    " Fld Employees ": "employees",
+    " Fld Funding Stage ": "funding_stage",
+    " Fld Locked ": "locked",
+    " Fld OTE ": "ote",
+    " Fld Outcome ": "outcome",
+    " Fld Postal Code ": "zip",
+    " Fld Role ": "role",
+    " Fld Sub Industry ": "sub_industry",
+    "CUST NO": "account_id",
+    "Deal_Val": "amount",
+    "FLD COMPANY TYPE": "company_type",
+    "FLD INDUSTRY": "industry",
+    "FLD POTENTIAL": "potential",
+    "FLD QUOTA": "quota",
+    "FLD STATE": "state",
+    "Fld ARR:": "arr",
+    "Fld Active:": "active",
+    "Fld Country:": "country",
+    "Fld Cycle Days:": "cycle_days",
+    "Fld Parent ID:": "parent_id",
+    "Fld Start Date:": "start_date",
+    "Fld Time Zone:": "time_zone",
+    "Fld Use Case:": "use_case",
+    "Fld_Annual_Revenue": "revenue",
+    "Fld_Domain": "domain",
+    "Fld_Location": "location",
+    "Fld_Metro": "metro",
+    "Fld_NAICS": "naics",
+    "Fld_Open_Pipeline": "pipeline",
+    "Fld_Segment": "segment",
+    "SELLER": "owner",
+    "SELLER NAME": "rep",
+    "TARGET CLOSE": "close_date"
+  },
+  "concentration_share": 40,
+  "expected_attainment": null,
+  "rep_attrition_pct": 0,
+  "size_bands": [
+    2244
+  ],
+  "size_labels": [
+    "Mid-market",
+    "Enterprise"
+  ],
+  "target": 136873000.0
+}

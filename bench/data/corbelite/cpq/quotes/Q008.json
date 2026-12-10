@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "10 Example Road",
+    "billing_contact": "Esme Pethshound",
+    "billing_email": "ap@quamford.example",
+    "company_number": "CN-23636",
+    "name": "Quamford",
+    "phone": "555-0172",
+    "po_number": "PO-9497",
+    "registered_address": "76 Example Road",
+    "tax_id": "EX-TAX-204113"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "SVC-CONTRACT"
+    },
+    {
+      "quantity": "5",
+      "sku": "SVC-UNIT"
+    }
+  ],
+  "name": "Order form: Quamford",
+  "signatories": [
+    {
+      "email": "esme.pethshound@quamford.example",
+      "name": "Esme Pethshound",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "orin.shiarkthi@corbelite.example",
+      "name": "Orin Shiarkthi",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "KR",
+    "entities_covered": "Quamford only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CORB-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Corbelite Systems Inc.",
+    "seller_name": "Corbelite Systems",
+    "use_case": "Automation for Quamford"
+  }
+}

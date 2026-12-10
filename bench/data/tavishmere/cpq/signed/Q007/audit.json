@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TAVI-Q007",
+      "quote_sha256": "f03c4bf08dcb0c7399430d8227874ab57ffd1213821f92838ba550d8457d3d46",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fia Gafal",
+          "email": "fia.gafal@saline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Esmé Pougres",
+          "email": "esme.pougres@tavishmere.example"
+        }
+      ],
+      "document_sha256": "c74c08c11d894f5b5adc63ccea0a16ff84141aaff43943329c43ce1adda94c69",
+      "manifest_sha256": "dad5af2790c0e9737a14817aed2c0083256f82fcdf2f2a031b3f3d2cc1ecec75",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d408596aa7ce9397c8361f1a034a900b5619a88aacd8585441160ee614649744"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fia Gafal",
+      "email": "fia.gafal@saline.example",
+      "signature_text": "Fia Gafal",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c74c08c11d894f5b5adc63ccea0a16ff84141aaff43943329c43ce1adda94c69",
+      "manifest_sha256": "dad5af2790c0e9737a14817aed2c0083256f82fcdf2f2a031b3f3d2cc1ecec75",
+      "prev_hash": "d408596aa7ce9397c8361f1a034a900b5619a88aacd8585441160ee614649744",
+      "hash": "c43a415131d9c2d03e2a52eda5445556ff84c9028ad4a492a5cd13c2c162368c"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Esmé Pougres",
+      "email": "esme.pougres@tavishmere.example",
+      "signature_text": "Esmé Pougres",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c74c08c11d894f5b5adc63ccea0a16ff84141aaff43943329c43ce1adda94c69",
+      "manifest_sha256": "dad5af2790c0e9737a14817aed2c0083256f82fcdf2f2a031b3f3d2cc1ecec75",
+      "prev_hash": "c43a415131d9c2d03e2a52eda5445556ff84c9028ad4a492a5cd13c2c162368c",
+      "hash": "a41c3a14cf86d63350ebe6535da28cbce29c6ca8e44d4e2d0be02ac87c46d5af"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c74c08c11d894f5b5adc63ccea0a16ff84141aaff43943329c43ce1adda94c69",
+      "manifest_sha256": "dad5af2790c0e9737a14817aed2c0083256f82fcdf2f2a031b3f3d2cc1ecec75",
+      "prev_hash": "a41c3a14cf86d63350ebe6535da28cbce29c6ca8e44d4e2d0be02ac87c46d5af",
+      "hash": "6852e83ddfedd6c6061c0c14b4dcef151e7e5865a4ea3c9074239d8d50213c14"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a0a0a0c0b383fa77f404d6b1d80516ad072de89d70038af46cf96bba1045e590",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c74c08c11d894f5b5adc63ccea0a16ff84141aaff43943329c43ce1adda94c69",
+      "manifest_sha256": "dad5af2790c0e9737a14817aed2c0083256f82fcdf2f2a031b3f3d2cc1ecec75",
+      "prev_hash": "6852e83ddfedd6c6061c0c14b4dcef151e7e5865a4ea3c9074239d8d50213c14",
+      "hash": "d50d71dfceb365b79d96e575206b237bbc4a89222380e9ea6d99f937a9fba243"
+    }
+  ]
+}

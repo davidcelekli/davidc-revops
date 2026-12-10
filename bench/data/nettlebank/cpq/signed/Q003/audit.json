@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-NETT-Q003",
+      "quote_sha256": "e6b1891cc20a8fa9e4d693582e82a9ba28d6eb5eff04aca6a3392594bede8443",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yves Wiskteiv",
+          "email": "yves.wiskteiv@gaport.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Calla Mexgrei",
+          "email": "calla.mexgrei@nettlebank.example"
+        }
+      ],
+      "document_sha256": "92a2a6ff39bcb2df684f784ef425ecc66272b5f7f5d8e930108474c51d11bb0e",
+      "manifest_sha256": "d981502489b78cd220ed2af1ce70dc0a8e2c3ca5fd617dc39fe59a7ea0cfeca9",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "073be3457d3eb48caa3eca57826689802b1d0b7642aef3f94055e2f32185ba3f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yves Wiskteiv",
+      "email": "yves.wiskteiv@gaport.example",
+      "signature_text": "Yves Wiskteiv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "92a2a6ff39bcb2df684f784ef425ecc66272b5f7f5d8e930108474c51d11bb0e",
+      "manifest_sha256": "d981502489b78cd220ed2af1ce70dc0a8e2c3ca5fd617dc39fe59a7ea0cfeca9",
+      "prev_hash": "073be3457d3eb48caa3eca57826689802b1d0b7642aef3f94055e2f32185ba3f",
+      "hash": "2ebfb497cf6f7364937de422dfcd6e86dddeeeeee3d04bc89ac56537140c84cb"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Calla Mexgrei",
+      "email": "calla.mexgrei@nettlebank.example",
+      "signature_text": "Calla Mexgrei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "92a2a6ff39bcb2df684f784ef425ecc66272b5f7f5d8e930108474c51d11bb0e",
+      "manifest_sha256": "d981502489b78cd220ed2af1ce70dc0a8e2c3ca5fd617dc39fe59a7ea0cfeca9",
+      "prev_hash": "2ebfb497cf6f7364937de422dfcd6e86dddeeeeee3d04bc89ac56537140c84cb",
+      "hash": "f9550218f86e6669efeee216e767fe6cb7b6b6d8087ae646e6703dd664d6dba3"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "92a2a6ff39bcb2df684f784ef425ecc66272b5f7f5d8e930108474c51d11bb0e",
+      "manifest_sha256": "d981502489b78cd220ed2af1ce70dc0a8e2c3ca5fd617dc39fe59a7ea0cfeca9",
+      "prev_hash": "f9550218f86e6669efeee216e767fe6cb7b6b6d8087ae646e6703dd664d6dba3",
+      "hash": "021f327854be12fbec43cfbd04e04e4d8c949808c0c2d39450a1ff855c9faefc"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "758f9a8ec4bfa792cdefc254f0d1ac24f7e1d1733cbf2531b8d801b935ce16b4",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "92a2a6ff39bcb2df684f784ef425ecc66272b5f7f5d8e930108474c51d11bb0e",
+      "manifest_sha256": "d981502489b78cd220ed2af1ce70dc0a8e2c3ca5fd617dc39fe59a7ea0cfeca9",
+      "prev_hash": "021f327854be12fbec43cfbd04e04e4d8c949808c0c2d39450a1ff855c9faefc",
+      "hash": "35f2a3ee1e217aaaaedce8aef6277ac1067749fbf12d5efcbe4755fc97f0ac3c"
+    }
+  ]
+}

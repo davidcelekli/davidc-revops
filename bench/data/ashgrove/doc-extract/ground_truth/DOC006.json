@@ -1,0 +1,71 @@
+{
+  "account_id": "A00037",
+  "contract_id": "K000025",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC006",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 976679.98
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Briaxgrove"
+    },
+    "discount": {
+      "page": 1,
+      "value": 11.3
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2025-12-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 1101104.83
+    },
+    "net_price": {
+      "page": 1,
+      "value": 976679.98
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2025-01-05"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2025-01-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 976679.98
+    }
+  },
+  "file": "documents/DOC006.pdf",
+  "format": "pdf",
+  "hazard": "cross_page_table",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Briaxgrove"
+}

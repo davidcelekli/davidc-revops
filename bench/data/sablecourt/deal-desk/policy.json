@@ -1,0 +1,39 @@
+{
+  "columns": {
+    " Account Name ": "account",
+    "Discount_%": "discount_pct",
+    "Sales_Rep": "rep",
+    "Uplift %:": "uplift_pct"
+  },
+  "fiscal_year_start_month": 2,
+  "fx_rates": {
+    "MXN": 0.06,
+    "USD": 1
+  },
+  "stage_values": {
+    "Closed Lost": "lost",
+    "Closed Won": "won",
+    "Discovery": "open",
+    "Negotiation": "open",
+    "Proposal": "open",
+    "Qualified": "open"
+  },
+  "tiers": [
+    {
+      "approver": "none",
+      "max_discount": 10
+    },
+    {
+      "approver": "Manager",
+      "max_discount": 20
+    },
+    {
+      "approver": "VP Sales",
+      "max_discount": 30
+    },
+    {
+      "approver": "CFO",
+      "max_discount": 100
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "70 Example Road",
+    "billing_contact": "Zara Karntriand",
+    "billing_email": "ap@gadiv.example",
+    "company_number": "CN-91174",
+    "name": "Gadiv",
+    "phone": "555-0179",
+    "po_number": "PO-6151",
+    "registered_address": "20 Example Road",
+    "tax_id": "EX-TAX-275909"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "14",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Gadiv",
+  "signatories": [
+    {
+      "email": "zara.karntriand@gadiv.example",
+      "name": "Zara Karntriand",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rafe.preitrolt@brindlemoor.example",
+      "name": "Rafe Preitrolt",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Gadiv only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BRIN-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Brindlemoor Mutual Ltd",
+    "seller_name": "Brindlemoor Mutual",
+    "use_case": "Reporting for Gadiv"
+  }
+}

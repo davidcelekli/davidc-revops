@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "77 Example Road",
+    "billing_contact": "Gil Rixviask",
+    "billing_email": "ap@miford.example",
+    "company_number": "CN-53655",
+    "name": "Miford",
+    "phone": "555-0114",
+    "po_number": "PO-5078",
+    "registered_address": "46 Example Road",
+    "tax_id": "EX-TAX-104917"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "51",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Miford",
+  "signatories": [
+    {
+      "email": "gil.rixviask@miford.example",
+      "name": "Gil Rixviask",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ivo.fequas@thistlegrid.example",
+      "name": "Ivo Fequas",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Miford only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-THIS-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Thistlegrid Inc.",
+    "seller_name": "Thistlegrid",
+    "use_case": "Operations for Miford"
+  }
+}

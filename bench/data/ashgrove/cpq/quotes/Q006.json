@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "51 Example Road",
+    "billing_contact": "Faro Wiwu",
+    "billing_email": "ap@gummere.example",
+    "company_number": "CN-99608",
+    "name": "Gummere GmbH",
+    "phone": "555-0155",
+    "po_number": "PO-2305",
+    "registered_address": "9 Example Road",
+    "tax_id": "EX-TAX-440534"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "27",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Gummere GmbH",
+  "signatories": [
+    {
+      "email": "faro.wiwu@gummere.example",
+      "name": "Faro Wiwu",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ulla.kuthu@ashgrove.example",
+      "name": "Ulla Kuthu",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Gummere GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ASHG-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ashgrove Robotics Inc.",
+    "seller_name": "Ashgrove Robotics",
+    "use_case": "Compliance for Gummere GmbH"
+  }
+}

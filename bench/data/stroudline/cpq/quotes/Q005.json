@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "69 Example Road",
+    "billing_contact": "Sian Prarkvei",
+    "billing_email": "ap@breisto.example",
+    "company_number": "CN-92383",
+    "name": "Breisto plc",
+    "phone": "555-0199",
+    "po_number": "PO-1789",
+    "registered_address": "22 Example Road",
+    "tax_id": "EX-TAX-750288"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "50",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Breisto plc",
+  "signatories": [
+    {
+      "email": "sian.prarkvei@breisto.example",
+      "name": "Sian Prarkvei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "xan.novem@stroudline.example",
+      "name": "Xan Novem",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Breisto plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-STRO-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Stroudline Dental Inc.",
+    "seller_name": "Stroudline Dental",
+    "use_case": "Analytics for Breisto plc"
+  }
+}

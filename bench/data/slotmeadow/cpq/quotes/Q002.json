@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "15 Example Road",
+    "billing_contact": "Hollis Hejiax",
+    "billing_email": "ap@traendbeth.example",
+    "company_number": "CN-44531",
+    "name": "Traendbeth LLC",
+    "phone": "555-0148",
+    "po_number": "PO-6206",
+    "registered_address": "8 Example Road",
+    "tax_id": "EX-TAX-757260"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "30",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Traendbeth LLC",
+  "signatories": [
+    {
+      "email": "hollis.hejiax@traendbeth.example",
+      "name": "Hollis Hejiax",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ilse.praejei@slotmeadow.example",
+      "name": "Ilse Praejei",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Traendbeth LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SLOT-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Slotmeadow Inc.",
+    "seller_name": "Slotmeadow",
+    "use_case": "Automation for Traendbeth LLC"
+  }
+}

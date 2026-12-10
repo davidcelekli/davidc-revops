@@ -1,0 +1,59 @@
+{
+  "currency": "CHF",
+  "customer": {
+    "billing_address": "43 Example Road",
+    "billing_contact": "Ivo Trumia",
+    "billing_email": "ap@shymark.example",
+    "company_number": "CN-79986",
+    "name": "Shymark AG",
+    "phone": "555-0114",
+    "po_number": "PO-3321",
+    "registered_address": "69 Example Road",
+    "tax_id": "EX-TAX-854121"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "5",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Shymark AG",
+  "signatories": [
+    {
+      "email": "ivo.trumia@shymark.example",
+      "name": "Ivo Trumia",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "liv.zialtjia@plumeroot.example",
+      "name": "Liv Zialtjia",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CH",
+    "entities_covered": "Shymark AG only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PLUM-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CH",
+    "seller_legal_name": "Plumeroot Bio Inc.",
+    "seller_name": "Plumeroot Bio",
+    "use_case": "Automation for Shymark AG"
+  }
+}

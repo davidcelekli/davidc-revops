@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Trympoint Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Sable Daehusk",
+      "email": "sable.daehusk@trympoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wilf Burnquiss",
+      "email": "wilf.burnquiss@ivorypike.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "f7cb0cb545f61e5f38257a3f2b33700760b36e283dc2fededacd87c73f2e19f7",
+    "document.html": "fd4553c892b1bf419f6a01b308f19ca6b3a509e92e1b63bd01139f79b2a5b738",
+    "document.pdf": "7766c84c9d593cea99ca23a62f3345ac9ebab558f92aad87c4539b4d0bfdbb2c"
+  },
+  "replaced_characters": []
+}

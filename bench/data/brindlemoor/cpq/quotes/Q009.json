@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "7 Example Road",
+    "billing_contact": "Juno Feisssouv",
+    "billing_email": "ap@nyrkford.example",
+    "company_number": "CN-86778",
+    "name": "Nyrkford SA",
+    "phone": "555-0101",
+    "po_number": "PO-5871",
+    "registered_address": "81 Example Road",
+    "tax_id": "EX-TAX-241380"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "51",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Nyrkford SA",
+  "signatories": [
+    {
+      "email": "juno.feisssouv@nyrkford.example",
+      "name": "Juno Feisssouv",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zara.jaevni@brindlemoor.example",
+      "name": "Zara Jaevni",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Nyrkford SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BRIN-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Brindlemoor Mutual Ltd",
+    "seller_name": "Brindlemoor Mutual",
+    "use_case": "Compliance for Nyrkford SA"
+  }
+}

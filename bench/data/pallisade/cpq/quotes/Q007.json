@@ -1,0 +1,59 @@
+{
+  "currency": "AUD",
+  "customer": {
+    "billing_address": "43 Example Road",
+    "billing_contact": "Sian Ziarnshend",
+    "billing_email": "ap@gromcraft.example",
+    "company_number": "CN-52422",
+    "name": "Gromcraft",
+    "phone": "555-0146",
+    "po_number": "PO-2762",
+    "registered_address": "67 Example Road",
+    "tax_id": "EX-TAX-229105"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "55",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Gromcraft",
+  "signatories": [
+    {
+      "email": "sian.ziarnshend@gromcraft.example",
+      "name": "Sian Ziarnshend",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "pell.stothkei@pallisade.example",
+      "name": "Pell Stothkei",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "AU",
+    "entities_covered": "Gromcraft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PALL-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, AU",
+    "seller_legal_name": "Pallisade Build Inc.",
+    "seller_name": "Pallisade Build",
+    "use_case": "Analytics for Gromcraft"
+  }
+}

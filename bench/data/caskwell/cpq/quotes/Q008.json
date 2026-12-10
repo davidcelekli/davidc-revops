@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "56 Example Road",
+    "billing_contact": "Lark Ciave",
+    "billing_email": "ap@seilport.example",
+    "company_number": "CN-64433",
+    "name": "Seilport plc",
+    "phone": "555-0105",
+    "po_number": "PO-7866",
+    "registered_address": "29 Example Road",
+    "tax_id": "EX-TAX-884825"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "5",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Seilport plc",
+  "signatories": [
+    {
+      "email": "lark.ciave@seilport.example",
+      "name": "Lark Ciave",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "quin.thastia@caskwell.example",
+      "name": "Quin Thastia",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Seilport plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CASK-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Caskwell Provisions Inc.",
+    "seller_name": "Caskwell Provisions",
+    "use_case": "Compliance for Seilport plc"
+  }
+}

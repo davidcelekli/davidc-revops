@@ -1,0 +1,59 @@
+{
+  "currency": "CHF",
+  "customer": {
+    "billing_address": "49 Example Road",
+    "billing_contact": "Quin Beixgrus",
+    "billing_email": "ap@tythbase.example",
+    "company_number": "CN-96708",
+    "name": "Tythbase AG",
+    "phone": "555-0154",
+    "po_number": "PO-7262",
+    "registered_address": "51 Example Road",
+    "tax_id": "EX-TAX-906804"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "30",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Tythbase AG",
+  "signatories": [
+    {
+      "email": "quin.beixgrus@tythbase.example",
+      "name": "Quin Beixgrus",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zuri.diandgi@plumeroot.example",
+      "name": "Zuri Diandgi",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Tythbase AG only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PLUM-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CH",
+    "seller_legal_name": "Plumeroot Bio Inc.",
+    "seller_name": "Plumeroot Bio",
+    "use_case": "Compliance for Tythbase AG"
+  }
+}

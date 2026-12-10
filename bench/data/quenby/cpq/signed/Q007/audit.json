@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-QUEN-Q007",
+      "quote_sha256": "ea703a94a4fdc5a6b072b218cc3d4c0c9ca4af650a6c1226c51bdc029dab5f63",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ada Gangrorn",
+          "email": "ada.gangrorn@dryxhub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Gil Bigryrn",
+          "email": "gil.bigryrn@quenby.example"
+        }
+      ],
+      "document_sha256": "3e4d251eade75f0922e4ea12e5f3ecae953c06dd5097f40d533e04791533a176",
+      "manifest_sha256": "37ad9b0112cecf9b5c83bc5fd001b1749b6c6501b2e29a6f180da66dbf29d5fa",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "456d5036eaa8323ff17af797f9fc20a9396fd5fb461be24363b9a02d970f2558"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ada Gangrorn",
+      "email": "ada.gangrorn@dryxhub.example",
+      "signature_text": "Ada Gangrorn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "3e4d251eade75f0922e4ea12e5f3ecae953c06dd5097f40d533e04791533a176",
+      "manifest_sha256": "37ad9b0112cecf9b5c83bc5fd001b1749b6c6501b2e29a6f180da66dbf29d5fa",
+      "prev_hash": "456d5036eaa8323ff17af797f9fc20a9396fd5fb461be24363b9a02d970f2558",
+      "hash": "2f92fc66026789957e501df83976ec3e4127914ca960a91bd47c6ce1f2f41a9e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Gil Bigryrn",
+      "email": "gil.bigryrn@quenby.example",
+      "signature_text": "Gil Bigryrn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3e4d251eade75f0922e4ea12e5f3ecae953c06dd5097f40d533e04791533a176",
+      "manifest_sha256": "37ad9b0112cecf9b5c83bc5fd001b1749b6c6501b2e29a6f180da66dbf29d5fa",
+      "prev_hash": "2f92fc66026789957e501df83976ec3e4127914ca960a91bd47c6ce1f2f41a9e",
+      "hash": "1ff3b310042d6e7d87d9e9363d1a2c78da3f07a1bd0ac04404508aee7629c1af"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3e4d251eade75f0922e4ea12e5f3ecae953c06dd5097f40d533e04791533a176",
+      "manifest_sha256": "37ad9b0112cecf9b5c83bc5fd001b1749b6c6501b2e29a6f180da66dbf29d5fa",
+      "prev_hash": "1ff3b310042d6e7d87d9e9363d1a2c78da3f07a1bd0ac04404508aee7629c1af",
+      "hash": "e9b3c245ca14eee6d0cc02d797b526297909b26a161da5be6b2782d78354ebdb"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "22ac9c4ec62ffcb3f645d0b07bc52c7113c93acaff50d4685a81bd52b362bf18",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3e4d251eade75f0922e4ea12e5f3ecae953c06dd5097f40d533e04791533a176",
+      "manifest_sha256": "37ad9b0112cecf9b5c83bc5fd001b1749b6c6501b2e29a6f180da66dbf29d5fa",
+      "prev_hash": "e9b3c245ca14eee6d0cc02d797b526297909b26a161da5be6b2782d78354ebdb",
+      "hash": "184dcc62f9c22909f5f15a33dd83c851312e7103f59bb9543717fe42be09a645"
+    }
+  ]
+}

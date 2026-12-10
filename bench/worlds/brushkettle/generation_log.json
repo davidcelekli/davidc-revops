@@ -1,0 +1,69 @@
+{
+ "counts": {
+  "accounts": 274,
+  "activities": 1196,
+  "amendments": 17,
+  "approvals": 63,
+  "arr_movements": 869,
+  "calls": 4,
+  "close_date_changes": 345,
+  "contact_roles": 722,
+  "contacts": 834,
+  "contracts": 178,
+  "crm_fields": 12,
+  "departments": 9,
+  "documents": 8,
+  "email_threads": 3,
+  "employees": 11,
+  "events": 1,
+  "forecast_calls": 65,
+  "health_signals": 469,
+  "invoices": 648,
+  "opportunities": 362,
+  "opportunity_changes": 829,
+  "plants": 128,
+  "price_changes": 0,
+  "price_rules": 6,
+  "products": 9,
+  "prospects": 60,
+  "quotes": 9,
+  "snapshot_dates": 79,
+  "snapshots": 673,
+  "stage_events": 1485,
+  "stages": 6,
+  "targets": 32,
+  "territories": 5,
+  "usage": 0
+ },
+ "skipped_plants": [
+  {
+   "entry": 8,
+   "finding_type": "new_rep_small_sample",
+   "n": 0,
+   "reason": "no rep with 1-2 completed quarters",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "entry": 37,
+   "finding_type": "in_band_decoy",
+   "n": 0,
+   "reason": "no peer group of 3 ramped reps without the overloaded rep",
+   "skill": "territories"
+  },
+  {
+   "entry": 48,
+   "finding_type": "quiet_decoy",
+   "n": 0,
+   "reason": "no open deal",
+   "skill": "deal-journeys"
+  },
+  {
+   "entry": 48,
+   "finding_type": "quiet_decoy",
+   "n": 1,
+   "reason": "no open deal",
+   "skill": "deal-journeys"
+  }
+ ],
+ "slug": "brushkettle"
+}

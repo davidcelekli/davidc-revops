@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ODDF-Q009",
+      "quote_sha256": "bcd8f92d9b57f06769f35e2a6f436a13c79059a4175aabd60ab08fd058276711",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Liv Wiabei",
+          "email": "liv.wiabei@handquia.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Nyla Stöusarn",
+          "email": "nyla.stousarn@oddfathom.example"
+        }
+      ],
+      "document_sha256": "ce57ae5206cbe6fdc45ec96143447d698a6557fbad28e6ba899b2aaa3650a29c",
+      "manifest_sha256": "4f1ae715f5f3bd72eaf5c67d61cc50b3c83b57979b8c51de64c935fb4465f9b0",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a6d6598ef3e1a571e874528b61b176abc306d71937cafb237e91422d8ca7cd2c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Liv Wiabei",
+      "email": "liv.wiabei@handquia.example",
+      "signature_text": "Liv Wiabei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ce57ae5206cbe6fdc45ec96143447d698a6557fbad28e6ba899b2aaa3650a29c",
+      "manifest_sha256": "4f1ae715f5f3bd72eaf5c67d61cc50b3c83b57979b8c51de64c935fb4465f9b0",
+      "prev_hash": "a6d6598ef3e1a571e874528b61b176abc306d71937cafb237e91422d8ca7cd2c",
+      "hash": "63a3403ab02e68a246048eaf9849d41138f23ca076b0ddb3913ebda938c1416a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Nyla Stöusarn",
+      "email": "nyla.stousarn@oddfathom.example",
+      "signature_text": "Nyla Stöusarn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ce57ae5206cbe6fdc45ec96143447d698a6557fbad28e6ba899b2aaa3650a29c",
+      "manifest_sha256": "4f1ae715f5f3bd72eaf5c67d61cc50b3c83b57979b8c51de64c935fb4465f9b0",
+      "prev_hash": "63a3403ab02e68a246048eaf9849d41138f23ca076b0ddb3913ebda938c1416a",
+      "hash": "515f03d1a8ae5da9f4955769e4d6a59dbc7704afa48748b747a1448efb7b7e25"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ce57ae5206cbe6fdc45ec96143447d698a6557fbad28e6ba899b2aaa3650a29c",
+      "manifest_sha256": "4f1ae715f5f3bd72eaf5c67d61cc50b3c83b57979b8c51de64c935fb4465f9b0",
+      "prev_hash": "515f03d1a8ae5da9f4955769e4d6a59dbc7704afa48748b747a1448efb7b7e25",
+      "hash": "5c6e153dfc305fe6b30260d3d31111aa3ea2bcbdf96e885a86189b63bc88644d"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "bced3bed13bbadb0c9ae0a295abfc1f6ccbac3b1dfbf2d1726ae822266c84462",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ce57ae5206cbe6fdc45ec96143447d698a6557fbad28e6ba899b2aaa3650a29c",
+      "manifest_sha256": "4f1ae715f5f3bd72eaf5c67d61cc50b3c83b57979b8c51de64c935fb4465f9b0",
+      "prev_hash": "5c6e153dfc305fe6b30260d3d31111aa3ea2bcbdf96e885a86189b63bc88644d",
+      "hash": "f9003211abb6a15933668848814dcc337adbef32c543f6d2d151a6b62223ace5"
+    }
+  ]
+}

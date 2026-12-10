@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Briwell BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ines Griasjin",
+      "email": "ines.griasjin@briwell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Calla Traevstarn",
+      "email": "calla.traevstarn@lumenquay.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "c120a7266f972023a5c96215f5a1c6c1b713c5ee1adbe6c88c9d582ad47e581c",
+    "document.html": "b8fea71efb6c4a140fe11f4979342617ccda6731195355c22d233532f3b17bc3",
+    "document.pdf": "b966de35da6b48ac85d0dbea312e34a4f65f12482443f9b4582928acfb9350e8"
+  },
+  "replaced_characters": []
+}

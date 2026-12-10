@@ -1,0 +1,59 @@
+{
+  "currency": "AUD",
+  "customer": {
+    "billing_address": "36 Example Road",
+    "billing_contact": "Una Jeirdro",
+    "billing_email": "ap@voupoint.example",
+    "company_number": "CN-45020",
+    "name": "Voupoint plc",
+    "phone": "555-0134",
+    "po_number": "PO-5136",
+    "registered_address": "75 Example Road",
+    "tax_id": "EX-TAX-849617"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "27",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Voupoint plc",
+  "signatories": [
+    {
+      "email": "una.jeirdro@voupoint.example",
+      "name": "Una Jeirdro",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "moss.shavkouth@pallisade.example",
+      "name": "Moss Shavkouth",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "AU",
+    "entities_covered": "Voupoint plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PALL-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, AU",
+    "seller_legal_name": "Pallisade Build Inc.",
+    "seller_name": "Pallisade Build",
+    "use_case": "Reporting for Voupoint plc"
+  }
+}

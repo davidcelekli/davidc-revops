@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "10 Example Road",
+    "billing_contact": "Wyn Quosshylt",
+    "billing_email": "ap@haelgrove.example",
+    "company_number": "CN-99602",
+    "name": "Haelgrove plc",
+    "phone": "555-0194",
+    "po_number": "PO-6785",
+    "registered_address": "76 Example Road",
+    "tax_id": "EX-TAX-658164"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "SVC-CONTRACT"
+    },
+    {
+      "quantity": "10",
+      "sku": "SVC-UNIT"
+    }
+  ],
+  "name": "Order form: Haelgrove plc",
+  "signatories": [
+    {
+      "email": "wyn.quosshylt@haelgrove.example",
+      "name": "Wyn Quosshylt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "pia.deihian@harrowgate.example",
+      "name": "Pia Deihian",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Haelgrove plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HARR-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Harrowgate Maschinen Ltd",
+    "seller_name": "Harrowgate Maschinen",
+    "use_case": "Analytics for Haelgrove plc"
+  }
+}

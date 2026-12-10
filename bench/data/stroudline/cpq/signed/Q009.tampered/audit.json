@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-STRO-Q009",
+      "quote_sha256": "d5e43737f2641525d7581304f51edde100dfc4e469a98fccc8d0120116f0d7dd",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fenn Suquyn",
+          "email": "fenn.suquyn@triandcraft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Lark Zunshi",
+          "email": "lark.zunshi@stroudline.example"
+        }
+      ],
+      "document_sha256": "77943435bd9100562125df88ea2b58bb7f96a1444be1a8ed61a1cef3bda5b4fa",
+      "manifest_sha256": "9d2159af3504bbc278f27842cbe9909f066e49f085ff5e913b6ad709f915b7d4",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a70cca9c9e515fa59af3ab2d5ddca383cb8c70255de07bea7676fcae236c7450"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fenn Suquyn",
+      "email": "fenn.suquyn@triandcraft.example",
+      "signature_text": "Fenn Suquyn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "77943435bd9100562125df88ea2b58bb7f96a1444be1a8ed61a1cef3bda5b4fa",
+      "manifest_sha256": "9d2159af3504bbc278f27842cbe9909f066e49f085ff5e913b6ad709f915b7d4",
+      "prev_hash": "a70cca9c9e515fa59af3ab2d5ddca383cb8c70255de07bea7676fcae236c7450",
+      "hash": "fc15ae0223c5b3764386484c43db9741e9909fdff84757077efabbb43d8b34e6"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Lark Zunshi",
+      "email": "lark.zunshi@stroudline.example",
+      "signature_text": "Lark Zunshi",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "77943435bd9100562125df88ea2b58bb7f96a1444be1a8ed61a1cef3bda5b4fa",
+      "manifest_sha256": "9d2159af3504bbc278f27842cbe9909f066e49f085ff5e913b6ad709f915b7d4",
+      "prev_hash": "fc15ae0223c5b3764386484c43db9741e9909fdff84757077efabbb43d8b34e6",
+      "hash": "d8133ff6e42ff519d8a99efecc1c93f4509cd66357f668197c0ce8e16dbfb3ef"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "77943435bd9100562125df88ea2b58bb7f96a1444be1a8ed61a1cef3bda5b4fa",
+      "manifest_sha256": "9d2159af3504bbc278f27842cbe9909f066e49f085ff5e913b6ad709f915b7d4",
+      "prev_hash": "d8133ff6e42ff519d8a99efecc1c93f4509cd66357f668197c0ce8e16dbfb3ef",
+      "hash": "7c536b61260d8aa6f5db6c93480fe46e00beba601ba702c33d861db7f79ac0bd"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c86471ca1d44dd6c3d1e67a0a4847a4bfdbee0dbaf57152d724f060ab40f00cd",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "77943435bd9100562125df88ea2b58bb7f96a1444be1a8ed61a1cef3bda5b4fa",
+      "manifest_sha256": "9d2159af3504bbc278f27842cbe9909f066e49f085ff5e913b6ad709f915b7d4",
+      "prev_hash": "7c536b61260d8aa6f5db6c93480fe46e00beba601ba702c33d861db7f79ac0bd",
+      "hash": "044b445361f25bfa0d2ca1b6e3abe41dee8c6475df2359e2e357495efe6d196b"
+    }
+  ]
+}

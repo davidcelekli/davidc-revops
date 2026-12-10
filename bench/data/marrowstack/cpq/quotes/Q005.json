@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "39 Example Road",
+    "billing_contact": "Juno Bapaerk",
+    "billing_email": "ap@darsi.example",
+    "company_number": "CN-16466",
+    "name": "Darsi Ltd",
+    "phone": "555-0198",
+    "po_number": "PO-9180",
+    "registered_address": "88 Example Road",
+    "tax_id": "EX-TAX-344002"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "40",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Darsi Ltd",
+  "signatories": [
+    {
+      "email": "juno.bapaerk@darsi.example",
+      "name": "Juno Bapaerk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rhea.noungul@marrowstack.example",
+      "name": "Rhea Noungul",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Darsi Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MARR-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Marrowstack Cloud Inc.",
+    "seller_name": "Marrowstack Cloud",
+    "use_case": "Operations for Darsi Ltd"
+  }
+}

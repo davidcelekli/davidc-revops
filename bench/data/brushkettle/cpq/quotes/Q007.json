@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "53 Example Road",
+    "billing_contact": "Gale Virbult",
+    "billing_email": "ap@zyskdorn.example",
+    "company_number": "CN-95921",
+    "name": "Zyskdorn LLC",
+    "phone": "555-0140",
+    "po_number": "PO-9835",
+    "registered_address": "63 Example Road",
+    "tax_id": "EX-TAX-608081"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "30",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Zyskdorn LLC",
+  "signatories": [
+    {
+      "email": "gale.virbult@zyskdorn.example",
+      "name": "Gale Virbult",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hale.tryrnwu@brushkettle.example",
+      "name": "Hale Tryrnwu",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "PT",
+    "entities_covered": "Zyskdorn LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BRUS-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PT",
+    "seller_legal_name": "Brushkettle Ltd",
+    "seller_name": "Brushkettle",
+    "use_case": "Compliance for Zyskdorn LLC"
+  }
+}

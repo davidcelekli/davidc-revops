@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LUME-Q001",
+      "quote_sha256": "6e3a8adc853cf4b41048d1e2700c7a366e59347f07ad021fd61efa16984ff97a",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bryn Thiavyrn",
+          "email": "bryn.thiavyrn@steskstack.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dace Stiapass",
+          "email": "dace.stiapass@lumenquay.example"
+        }
+      ],
+      "document_sha256": "ce3a7ea3b81d5b010591294905f19fd50791ef47124ea4a948aee6b7fcb96424",
+      "manifest_sha256": "ce04985ea01742aba087402fe2d3d39f7f36a9cd2da0044a953ebb2bf98d870f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "edf110f3a6b36ea6cfabcd804b525c95896dcf46e6b148ec283e6084741a5a7a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bryn Thiavyrn",
+      "email": "bryn.thiavyrn@steskstack.example",
+      "signature_text": "Bryn Thiavyrn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ce3a7ea3b81d5b010591294905f19fd50791ef47124ea4a948aee6b7fcb96424",
+      "manifest_sha256": "ce04985ea01742aba087402fe2d3d39f7f36a9cd2da0044a953ebb2bf98d870f",
+      "prev_hash": "edf110f3a6b36ea6cfabcd804b525c95896dcf46e6b148ec283e6084741a5a7a",
+      "hash": "a450d63a10a596b3ef861786fcb6b7bcdc3af294a2637e69e76f9409b4254de7"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dace Stiapass",
+      "email": "dace.stiapass@lumenquay.example",
+      "signature_text": "Dace Stiapass",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ce3a7ea3b81d5b010591294905f19fd50791ef47124ea4a948aee6b7fcb96424",
+      "manifest_sha256": "ce04985ea01742aba087402fe2d3d39f7f36a9cd2da0044a953ebb2bf98d870f",
+      "prev_hash": "a450d63a10a596b3ef861786fcb6b7bcdc3af294a2637e69e76f9409b4254de7",
+      "hash": "47193a67025a83301873872481494edb375ba796b250fa595095995b87072670"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ce3a7ea3b81d5b010591294905f19fd50791ef47124ea4a948aee6b7fcb96424",
+      "manifest_sha256": "ce04985ea01742aba087402fe2d3d39f7f36a9cd2da0044a953ebb2bf98d870f",
+      "prev_hash": "47193a67025a83301873872481494edb375ba796b250fa595095995b87072670",
+      "hash": "5514c37d4e19cf420cf0ed9f9f1fd901821f843205c02faaa41886500f387798"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7257326cbbdbfcf7835184aa872199cc6fcbe2f5280fa24306db10d9bd6ed0dd",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ce3a7ea3b81d5b010591294905f19fd50791ef47124ea4a948aee6b7fcb96424",
+      "manifest_sha256": "ce04985ea01742aba087402fe2d3d39f7f36a9cd2da0044a953ebb2bf98d870f",
+      "prev_hash": "5514c37d4e19cf420cf0ed9f9f1fd901821f843205c02faaa41886500f387798",
+      "hash": "6bf7ee2abf7a1ce006161c8e44c162c0a9ad3d0e914cf8ffe71db9d6f4433982"
+    }
+  ]
+}

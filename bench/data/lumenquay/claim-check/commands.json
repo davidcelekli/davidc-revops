@@ -1,0 +1,48 @@
+{
+  "check": [
+    "python3",
+    "skills/revops-claim-check/scripts/check_claims.py",
+    "--doc",
+    "{data}/claim-check/qbr_draft.md",
+    "--claims",
+    "{data}/claim-check/claims.json",
+    "--data",
+    "{data}/claim-check/data",
+    "--config",
+    "{data}/claim-check/config.json",
+    "--out",
+    "{run}/claim-check/check"
+  ],
+  "pack": [
+    "python3",
+    "skills/revops-claim-check/scripts/build_pack.py",
+    "--kind",
+    "qbr",
+    "--pipeline",
+    "{run}/pipeline-forecast/main",
+    "--deal-desk",
+    "{run}/deal-desk/main",
+    "--data-audit",
+    "{run}/data-audit/main",
+    "--icp",
+    "{run}/icp-scoring/main",
+    "--territories",
+    "{run}/territories/main",
+    "--renewals",
+    "{run}/renewals/main",
+    "--revenue",
+    "{revenue}",
+    "--commentary",
+    "{data}/claim-check/commentary.json",
+    "--config",
+    "{data}/claim-check/config.json",
+    "--out",
+    "{run}/claim-check/pack"
+  ],
+  "pack_note": "no --root: build_pack needs it to contain every input folder (run and data alike), and its default is their common parent; run after the other skills; drop each input flag (--pipeline ... --revenue) whose folder lacks its file (build_pack exits 1 on a named folder without it; an omitted flag is a flagged data gap); a refused pack exits 1 and writes build_failures.* only",
+  "placeholders": {
+    "data": "bench/data/<slug>",
+    "revenue": "{data}/claim-check/revenue when it exists (copied from lane B1's dashboards/data); else drop --revenue",
+    "run": "bench/out/<run_id>/<slug>"
+  }
+}

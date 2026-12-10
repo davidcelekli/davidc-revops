@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-THIS-Q008",
+      "quote_sha256": "aca67b7236ec48628cb7660d3dc8ec2ce5aa29bb30ec0f43996f81e4221573d7",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Pell Bygev",
+          "email": "pell.bygev@shyltworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Faro Drukou",
+          "email": "faro.drukou@thistlegrid.example"
+        }
+      ],
+      "document_sha256": "728fc33589e9f703b01908d28ad04216b320b40a9a5e40ee8124c951cff3e2c9",
+      "manifest_sha256": "4f25f793218432b45ba0a87d5265369172579bbd6cbd2e5a3f7c1cbedbe3c7a2",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "04ed94d6b689b4598d9ee2aee2ab47427ee738387547189e4a0db0f4c47480cc"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Pell Bygev",
+      "email": "pell.bygev@shyltworks.example",
+      "signature_text": "Pell Bygev",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "728fc33589e9f703b01908d28ad04216b320b40a9a5e40ee8124c951cff3e2c9",
+      "manifest_sha256": "4f25f793218432b45ba0a87d5265369172579bbd6cbd2e5a3f7c1cbedbe3c7a2",
+      "prev_hash": "04ed94d6b689b4598d9ee2aee2ab47427ee738387547189e4a0db0f4c47480cc",
+      "hash": "3c276e5c2e05ba52dadcd6d4d21145e311dfaf5168d6daf6e14b289d24806cc5"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Faro Drukou",
+      "email": "faro.drukou@thistlegrid.example",
+      "signature_text": "Faro Drukou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "728fc33589e9f703b01908d28ad04216b320b40a9a5e40ee8124c951cff3e2c9",
+      "manifest_sha256": "4f25f793218432b45ba0a87d5265369172579bbd6cbd2e5a3f7c1cbedbe3c7a2",
+      "prev_hash": "3c276e5c2e05ba52dadcd6d4d21145e311dfaf5168d6daf6e14b289d24806cc5",
+      "hash": "04fd47c819e442f6f9ca5214f1343af910a3884c51e54add8ec5058fbac67f36"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "728fc33589e9f703b01908d28ad04216b320b40a9a5e40ee8124c951cff3e2c9",
+      "manifest_sha256": "4f25f793218432b45ba0a87d5265369172579bbd6cbd2e5a3f7c1cbedbe3c7a2",
+      "prev_hash": "04fd47c819e442f6f9ca5214f1343af910a3884c51e54add8ec5058fbac67f36",
+      "hash": "4faa51fddf5205de4f7777281b9e366cd5850fb8afe2f738c520ab5b3e3f5848"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "780cb27be384aecfc0a141c418557abd395f96d9295766ba3fda313f19b2722c",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "728fc33589e9f703b01908d28ad04216b320b40a9a5e40ee8124c951cff3e2c9",
+      "manifest_sha256": "4f25f793218432b45ba0a87d5265369172579bbd6cbd2e5a3f7c1cbedbe3c7a2",
+      "prev_hash": "4faa51fddf5205de4f7777281b9e366cd5850fb8afe2f738c520ab5b3e3f5848",
+      "hash": "ab2475955d98a9db7b0b8e87ad2576c2cb2bc613fa948eb7c4525f94bc0164e6"
+    }
+  ]
+}

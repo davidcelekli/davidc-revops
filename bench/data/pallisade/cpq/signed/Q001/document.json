@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quicraft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Xan Santrialt",
+      "email": "xan.santrialt@quicraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Rafe Quiapult",
+      "email": "rafe.quiapult@pallisade.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "6f0716de10be8a9fc84585dd5ba4f28e6d6584e0918b3e63018ffd7cd0851388",
+    "document.html": "4c2878654912b2b12704e2bad3ab1fb7551c3cd4c6893101695b725f82ba13f8",
+    "document.pdf": "0ceb5612f2eb6d4b18d66325a5939ea656d21dd59f66ce898db417b98df1f596"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BRUS-Q003",
+      "quote_sha256": "35a2daa61a11e5851f5febd9a766d86a290e2054f7d355dd598901f6cf9ccb4c",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Moss Preilzin",
+          "email": "moss.preilzin@stovbase.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dorin Pourkhym",
+          "email": "dorin.pourkhym@brushkettle.example"
+        }
+      ],
+      "document_sha256": "21547bfc40fa0dc9ec6835f1fa593d6a541122efecef1ee1aa52bd0ca228b204",
+      "manifest_sha256": "3782a4ce72db3d598b59d63ff61423be8b9e03a1471dc62fd5ad2dd927bf2cb0",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "ed36e0fd80f85a48c7029514fb77ebc163431a33a1d4a0f3d2a615b229ea04c6"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Moss Preilzin",
+      "email": "moss.preilzin@stovbase.example",
+      "signature_text": "Moss Preilzin",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "21547bfc40fa0dc9ec6835f1fa593d6a541122efecef1ee1aa52bd0ca228b204",
+      "manifest_sha256": "3782a4ce72db3d598b59d63ff61423be8b9e03a1471dc62fd5ad2dd927bf2cb0",
+      "prev_hash": "ed36e0fd80f85a48c7029514fb77ebc163431a33a1d4a0f3d2a615b229ea04c6",
+      "hash": "86897d5dce175b414d97fcbe339dad7be3c2e7c7b8f2784794fea7f11d07e45f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dorin Pourkhym",
+      "email": "dorin.pourkhym@brushkettle.example",
+      "signature_text": "Dorin Pourkhym",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "21547bfc40fa0dc9ec6835f1fa593d6a541122efecef1ee1aa52bd0ca228b204",
+      "manifest_sha256": "3782a4ce72db3d598b59d63ff61423be8b9e03a1471dc62fd5ad2dd927bf2cb0",
+      "prev_hash": "86897d5dce175b414d97fcbe339dad7be3c2e7c7b8f2784794fea7f11d07e45f",
+      "hash": "50fbdbc763fc220455cc86d7e33d41febfe397cb2245efea447f4a7d7553fd65"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "21547bfc40fa0dc9ec6835f1fa593d6a541122efecef1ee1aa52bd0ca228b204",
+      "manifest_sha256": "3782a4ce72db3d598b59d63ff61423be8b9e03a1471dc62fd5ad2dd927bf2cb0",
+      "prev_hash": "50fbdbc763fc220455cc86d7e33d41febfe397cb2245efea447f4a7d7553fd65",
+      "hash": "f6360c24b49c27ac70b38c88d5cb0d9f498ff53e9c6f50af47ae1076825186d6"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ef0711db2f411afabf95d8f23c8605d9d4c37673bdf1b733aae554ae726d0f00",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "21547bfc40fa0dc9ec6835f1fa593d6a541122efecef1ee1aa52bd0ca228b204",
+      "manifest_sha256": "3782a4ce72db3d598b59d63ff61423be8b9e03a1471dc62fd5ad2dd927bf2cb0",
+      "prev_hash": "f6360c24b49c27ac70b38c88d5cb0d9f498ff53e9c6f50af47ae1076825186d6",
+      "hash": "38479307985eff996961f70d8139a449f4bbab3c92af112e1a1609e381f3b6a1"
+    }
+  ]
+}

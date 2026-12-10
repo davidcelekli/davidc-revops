@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "10 Example Road",
+    "billing_contact": "Edda Veilma",
+    "billing_email": "ap@quiarkwell.example",
+    "company_number": "CN-21843",
+    "name": "Quiarkwell",
+    "phone": "555-0173",
+    "po_number": "PO-3905",
+    "registered_address": "32 Example Road",
+    "tax_id": "EX-TAX-503984"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "52",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Quiarkwell",
+  "signatories": [
+    {
+      "email": "edda.veilma@quiarkwell.example",
+      "name": "Edda Veilma",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "nyla.sembuth@dunmarrow.example",
+      "name": "Nyla Sembuth",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Quiarkwell only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-DUNM-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Dunmarrow Wholesale Ltd",
+    "seller_name": "Dunmarrow Wholesale",
+    "use_case": "Analytics for Quiarkwell"
+  }
+}

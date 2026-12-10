@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "37 Example Road",
+    "billing_contact": "Orin Shaty",
+    "billing_email": "ap@quexford.example",
+    "company_number": "CN-47642",
+    "name": "Quexford",
+    "phone": "555-0144",
+    "po_number": "PO-9545",
+    "registered_address": "88 Example Road",
+    "tax_id": "EX-TAX-877385"
+  },
+  "lines": [
+    {
+      "discount_percent": "15",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "56",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Quexford",
+  "signatories": [
+    {
+      "email": "orin.shaty@quexford.example",
+      "name": "Orin Shaty",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "orin.deidruth@wrenhalt.example",
+      "name": "Orin Deidruth",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "PL",
+    "entities_covered": "Quexford only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-WREN-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Wrenhalt Freight Ltd",
+    "seller_name": "Wrenhalt Freight",
+    "use_case": "Compliance for Quexford"
+  }
+}

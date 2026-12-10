@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "19 Example Road",
+    "billing_contact": "Xan Ciansourn",
+    "billing_email": "ap@jurkmark.example",
+    "company_number": "CN-13534",
+    "name": "Jurkmark",
+    "phone": "555-0198",
+    "po_number": "PO-7117",
+    "registered_address": "83 Example Road",
+    "tax_id": "EX-TAX-954445"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "35",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Jurkmark",
+  "signatories": [
+    {
+      "email": "xan.ciansourn@jurkmark.example",
+      "name": "Xan Ciansourn",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "perrin.zathkia@ombrefield.example",
+      "name": "Perrin Zathkia",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Jurkmark only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-OMBR-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ombrefield Suite Inc.",
+    "seller_name": "Ombrefield Suite",
+    "use_case": "Operations for Jurkmark"
+  }
+}

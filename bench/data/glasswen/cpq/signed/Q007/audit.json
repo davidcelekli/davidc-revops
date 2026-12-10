@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-GLAS-Q007",
+      "quote_sha256": "bc79142b8cf6193a5dbca5aa3d9d28990cc9de019e54a1e0a998f927c48b823c",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hollis Jiaxraern",
+          "email": "hollis.jiaxraern@raendlan.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ulla Dyxthou",
+          "email": "ulla.dyxthou@glasswen.example"
+        }
+      ],
+      "document_sha256": "cff7ae7b9b4ee2f849184f7f3c0302c646420a13ad964b7b1386901ed7ab5efa",
+      "manifest_sha256": "b40a23c7cc917bebc3f97b191ea8a29a7189f00a2fe6233836d2839579558cb4",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "df491da91f2c5716c25eff5b4a2960a86de5e136c9d1cbc4e9579be565a698f0"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hollis Jiaxraern",
+      "email": "hollis.jiaxraern@raendlan.example",
+      "signature_text": "Hollis Jiaxraern",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "cff7ae7b9b4ee2f849184f7f3c0302c646420a13ad964b7b1386901ed7ab5efa",
+      "manifest_sha256": "b40a23c7cc917bebc3f97b191ea8a29a7189f00a2fe6233836d2839579558cb4",
+      "prev_hash": "df491da91f2c5716c25eff5b4a2960a86de5e136c9d1cbc4e9579be565a698f0",
+      "hash": "c22aca1235ff8fe4e9245a4c74f6ee7a34e29d26e07ffd96def0fab2594b7793"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ulla Dyxthou",
+      "email": "ulla.dyxthou@glasswen.example",
+      "signature_text": "Ulla Dyxthou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cff7ae7b9b4ee2f849184f7f3c0302c646420a13ad964b7b1386901ed7ab5efa",
+      "manifest_sha256": "b40a23c7cc917bebc3f97b191ea8a29a7189f00a2fe6233836d2839579558cb4",
+      "prev_hash": "c22aca1235ff8fe4e9245a4c74f6ee7a34e29d26e07ffd96def0fab2594b7793",
+      "hash": "6a25cde9c53039a405a1567df4a47e4fa16b3c215237305c6c50f12340631e8e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cff7ae7b9b4ee2f849184f7f3c0302c646420a13ad964b7b1386901ed7ab5efa",
+      "manifest_sha256": "b40a23c7cc917bebc3f97b191ea8a29a7189f00a2fe6233836d2839579558cb4",
+      "prev_hash": "6a25cde9c53039a405a1567df4a47e4fa16b3c215237305c6c50f12340631e8e",
+      "hash": "fe408fa80d3cb188b0a8f3dd4786fecc6282d9c1e4a811f6c51ba5bf49dab74b"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "b35b04995b107b2d3a9a18b1643cdcffcba09e9bd6457884845311063192dc8b",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cff7ae7b9b4ee2f849184f7f3c0302c646420a13ad964b7b1386901ed7ab5efa",
+      "manifest_sha256": "b40a23c7cc917bebc3f97b191ea8a29a7189f00a2fe6233836d2839579558cb4",
+      "prev_hash": "fe408fa80d3cb188b0a8f3dd4786fecc6282d9c1e4a811f6c51ba5bf49dab74b",
+      "hash": "01281e1523f4c9238354001d7d8d5cf116ea6cc483066b40a73e7d26fc463afa"
+    }
+  ]
+}

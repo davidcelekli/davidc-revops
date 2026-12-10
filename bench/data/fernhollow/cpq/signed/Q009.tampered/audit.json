@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-FERN-Q009",
+      "quote_sha256": "d823785f1dbe5956fc6ddecacd49c8f40266f7c30a03d182997471b63690e669",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Lark Dirkdrand",
+          "email": "lark.dirkdrand@sessmark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ivo Stawoth",
+          "email": "ivo.stawoth@fernhollow.example"
+        }
+      ],
+      "document_sha256": "991e2e31558b2c18f3867806a843b2aba1dd41b7de10190acc2eb8d027adf515",
+      "manifest_sha256": "ed76e07b304286984e2a5f6e9a14019189e55c7300e3c43193e4e0b796bb728b",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "2e4fe93f8c1608e8e0685c8973b7d43c5882c73d01d10445838f97ccb90ec529"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Lark Dirkdrand",
+      "email": "lark.dirkdrand@sessmark.example",
+      "signature_text": "Lark Dirkdrand",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "991e2e31558b2c18f3867806a843b2aba1dd41b7de10190acc2eb8d027adf515",
+      "manifest_sha256": "ed76e07b304286984e2a5f6e9a14019189e55c7300e3c43193e4e0b796bb728b",
+      "prev_hash": "2e4fe93f8c1608e8e0685c8973b7d43c5882c73d01d10445838f97ccb90ec529",
+      "hash": "51e8c23983562c3dbb0a40981ea240707d48c19d1508d9c2c96b2f5ecbd2e0bf"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ivo Stawoth",
+      "email": "ivo.stawoth@fernhollow.example",
+      "signature_text": "Ivo Stawoth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "991e2e31558b2c18f3867806a843b2aba1dd41b7de10190acc2eb8d027adf515",
+      "manifest_sha256": "ed76e07b304286984e2a5f6e9a14019189e55c7300e3c43193e4e0b796bb728b",
+      "prev_hash": "51e8c23983562c3dbb0a40981ea240707d48c19d1508d9c2c96b2f5ecbd2e0bf",
+      "hash": "f60e33206a70b9498dc68efa3816d24ceb4be905816f9f3c61f491f91aadd0cc"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "991e2e31558b2c18f3867806a843b2aba1dd41b7de10190acc2eb8d027adf515",
+      "manifest_sha256": "ed76e07b304286984e2a5f6e9a14019189e55c7300e3c43193e4e0b796bb728b",
+      "prev_hash": "f60e33206a70b9498dc68efa3816d24ceb4be905816f9f3c61f491f91aadd0cc",
+      "hash": "a2c8fa9d6a541118cd7eb153a492187b43506d634a6b2a6af37337d2ce91386b"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "b7fa4ac802c395ab507e634ae31bfbb40e343709b54ef342419c24388356a464",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "991e2e31558b2c18f3867806a843b2aba1dd41b7de10190acc2eb8d027adf515",
+      "manifest_sha256": "ed76e07b304286984e2a5f6e9a14019189e55c7300e3c43193e4e0b796bb728b",
+      "prev_hash": "a2c8fa9d6a541118cd7eb153a492187b43506d634a6b2a6af37337d2ce91386b",
+      "hash": "2eacc29f3340136c38329ce3bc8f81ba401a7d7b34da8e7deae652ee735de18e"
+    }
+  ]
+}

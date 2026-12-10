@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ASHG-Q003",
+      "quote_sha256": "f46fd950d1fafabd0846f4f8d60b35d21098b873cb264d7ff7a9f5d5702b76c5",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Quin Sheriam",
+          "email": "quin.sheriam@briaxgrove.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bea Wadreind",
+          "email": "bea.wadreind@ashgrove.example"
+        }
+      ],
+      "document_sha256": "4377385122d65d7c4bc0af8f14257a5ade5c35934f847148d68f226fd1d5635e",
+      "manifest_sha256": "c043b398cd6905d48363de410a16598cdccab7d85d9dd6108f64c02b80aa5b07",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "1617a5a43dd58765d097a558444c1921907ec23357ea3b966886d8fdb95139b8"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Quin Sheriam",
+      "email": "quin.sheriam@briaxgrove.example",
+      "signature_text": "Quin Sheriam",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "4377385122d65d7c4bc0af8f14257a5ade5c35934f847148d68f226fd1d5635e",
+      "manifest_sha256": "c043b398cd6905d48363de410a16598cdccab7d85d9dd6108f64c02b80aa5b07",
+      "prev_hash": "1617a5a43dd58765d097a558444c1921907ec23357ea3b966886d8fdb95139b8",
+      "hash": "1fdef923eaf7d794fa1bbcbad4db857e95262eb7d9d7fd79395209a0c8a7fb2f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bea Wadreind",
+      "email": "bea.wadreind@ashgrove.example",
+      "signature_text": "Bea Wadreind",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4377385122d65d7c4bc0af8f14257a5ade5c35934f847148d68f226fd1d5635e",
+      "manifest_sha256": "c043b398cd6905d48363de410a16598cdccab7d85d9dd6108f64c02b80aa5b07",
+      "prev_hash": "1fdef923eaf7d794fa1bbcbad4db857e95262eb7d9d7fd79395209a0c8a7fb2f",
+      "hash": "11c4e0be76dac786bcb8486cccbdbf441fd361a6ccc101ea4e9b73bef72e2888"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4377385122d65d7c4bc0af8f14257a5ade5c35934f847148d68f226fd1d5635e",
+      "manifest_sha256": "c043b398cd6905d48363de410a16598cdccab7d85d9dd6108f64c02b80aa5b07",
+      "prev_hash": "11c4e0be76dac786bcb8486cccbdbf441fd361a6ccc101ea4e9b73bef72e2888",
+      "hash": "290778a630860b99dcda7eab2245bcca1ef5778167e1d58b94f15972cb278bb9"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f825c9ec4af3ecd319d6d8ee9c6a7c8f4d6e6dd7bbc35b39ba4342497a317dae",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4377385122d65d7c4bc0af8f14257a5ade5c35934f847148d68f226fd1d5635e",
+      "manifest_sha256": "c043b398cd6905d48363de410a16598cdccab7d85d9dd6108f64c02b80aa5b07",
+      "prev_hash": "290778a630860b99dcda7eab2245bcca1ef5778167e1d58b94f15972cb278bb9",
+      "hash": "b9bfe007ca84feca30ed2d0be61ef5fc952db4db14f808242ad6aed8004487b5"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "18 Example Road",
+    "billing_contact": "Perrin Saxfaem",
+    "billing_email": "ap@stoloft.example",
+    "company_number": "CN-14298",
+    "name": "Stoloft",
+    "phone": "555-0155",
+    "po_number": "PO-3088",
+    "registered_address": "23 Example Road",
+    "tax_id": "EX-TAX-863018"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "36",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Stoloft",
+  "signatories": [
+    {
+      "email": "perrin.saxfaem@stoloft.example",
+      "name": "Perrin Saxfaem",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dace.briastei@thistlegrid.example",
+      "name": "Dace Briastei",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Stoloft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-THIS-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Thistlegrid Inc.",
+    "seller_name": "Thistlegrid",
+    "use_case": "Compliance for Stoloft"
+  }
+}

@@ -1,0 +1,8 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,CAD
+LEGACY-ADD,Legacy add-on,addons,Legacy add-on (addons),2100,year,recurring,false,CAD
+ONBOARD,Project kickoff,services,Project kickoff (services),4200,project,one_time,true,CAD
+PLAT-CORE,Retainer,platform,Retainer (platform),21000,year,recurring,true,CAD
+SEAT,Service block,seats,Service block (seats),240,unit,recurring,true,CAD
+SUP-PREM,Priority service,support,Priority service (support),6300,year,recurring,true,CAD
+TRAIN,Workshop,services,Workshop (services),1700,project,one_time,true,CAD

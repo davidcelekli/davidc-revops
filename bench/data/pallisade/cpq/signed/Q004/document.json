@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Thassridge",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Zuri Harnjei",
+      "email": "zuri.harnjei@thassridge.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Otto Sovzy",
+      "email": "otto.sovzy@pallisade.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "a035ac290281e0305901d8ac09f54ed8c68d09f67ec645c880382446f97e1973",
+    "document.html": "bfa076029aec69bf849f4470c3087779b04ab4d1c45d13953ec6a0e245a7f516",
+    "document.pdf": "6849382cca434b5e882faf4f92bb12e98f4c22b26514eb3b59ef7954ec31496c"
+  },
+  "replaced_characters": []
+}

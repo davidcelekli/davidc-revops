@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SLOT-Q001",
+      "quote_sha256": "946db5734dc524f5e0782bcc93b739bd651094f356df50aa0e6638728acc7672",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Greer Shetern",
+          "email": "greer.shetern@tiapiam.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bea Sovbun",
+          "email": "bea.sovbun@slotmeadow.example"
+        }
+      ],
+      "document_sha256": "5965c2828ca81bcc6cfbae27e1425e314b13d97bbfe8cfbaac52f1714e11b4e5",
+      "manifest_sha256": "0489df6825c87e9545a4d018656f1d49a5c3ee0ce3c48518fe4050d6cb8b269e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "48a8f29e77aab0a7e6e7557d64ee92227e9699109dd99befa1588c74b43842b9"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Greer Shetern",
+      "email": "greer.shetern@tiapiam.example",
+      "signature_text": "Greer Shetern",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "5965c2828ca81bcc6cfbae27e1425e314b13d97bbfe8cfbaac52f1714e11b4e5",
+      "manifest_sha256": "0489df6825c87e9545a4d018656f1d49a5c3ee0ce3c48518fe4050d6cb8b269e",
+      "prev_hash": "48a8f29e77aab0a7e6e7557d64ee92227e9699109dd99befa1588c74b43842b9",
+      "hash": "dda3a93b4f9cc37d3da6ffd000f51fb986b8189ffa6966fbcd34f7184846bec6"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bea Sovbun",
+      "email": "bea.sovbun@slotmeadow.example",
+      "signature_text": "Bea Sovbun",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5965c2828ca81bcc6cfbae27e1425e314b13d97bbfe8cfbaac52f1714e11b4e5",
+      "manifest_sha256": "0489df6825c87e9545a4d018656f1d49a5c3ee0ce3c48518fe4050d6cb8b269e",
+      "prev_hash": "dda3a93b4f9cc37d3da6ffd000f51fb986b8189ffa6966fbcd34f7184846bec6",
+      "hash": "a2ccbad463b7f3a4a6455f3092aac5e470919c8fea8b5bcca2ccc293e9ee4ced"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5965c2828ca81bcc6cfbae27e1425e314b13d97bbfe8cfbaac52f1714e11b4e5",
+      "manifest_sha256": "0489df6825c87e9545a4d018656f1d49a5c3ee0ce3c48518fe4050d6cb8b269e",
+      "prev_hash": "a2ccbad463b7f3a4a6455f3092aac5e470919c8fea8b5bcca2ccc293e9ee4ced",
+      "hash": "63108079ee4e74c348b20ce84edcbdfa901dfa49786eb1170b2e588a1607a4b3"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f93b2f6a50249a77cbdf772be648572865553ec0c5424d8a1d8e140d796e5d38",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5965c2828ca81bcc6cfbae27e1425e314b13d97bbfe8cfbaac52f1714e11b4e5",
+      "manifest_sha256": "0489df6825c87e9545a4d018656f1d49a5c3ee0ce3c48518fe4050d6cb8b269e",
+      "prev_hash": "63108079ee4e74c348b20ce84edcbdfa901dfa49786eb1170b2e588a1607a4b3",
+      "hash": "8a686e0978bf90fe6fb7645656a35d6a4e217077b9ec0c7d65a80e5aadd9119c"
+    }
+  ]
+}

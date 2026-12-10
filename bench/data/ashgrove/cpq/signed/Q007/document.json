@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Rusloft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yara Driasto",
+      "email": "yara.driasto@rusloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Lark Kymtheir",
+      "email": "lark.kymtheir@ashgrove.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "d88662ef4515e15a93395c79ab848f3265afff9e943cca0447f90567f76f350b",
+    "document.html": "ae7948452760d1c8597985e41aa6e5744da6454dd8c9dde0fdba243a382d54ad",
+    "document.pdf": "f1216aabdea9fa4c6dbd4b126629ce143343a3860f8ca0d25bca6f1f91c589d8"
+  },
+  "replaced_characters": []
+}

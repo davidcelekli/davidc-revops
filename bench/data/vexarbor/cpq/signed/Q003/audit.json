@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VEXA-Q003",
+      "quote_sha256": "fe02b0749f622dbac2242f06c93f22af0b74048e0cec84e795ccbe7a1eddd91e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Quin Jystiav",
+          "email": "quin.jystiav@zesbase.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Hana Jurkpor",
+          "email": "hana.jurkpor@vexarbor.example"
+        }
+      ],
+      "document_sha256": "bf4cc558f3e0fa03bae90286c3f3721152887e00c1ed1d22eb4449ab2ab67ecd",
+      "manifest_sha256": "d20422054854c79ce9fc0e490e6afba7f72de7234411c5c1a6dc14e6f54f8669",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "026139f8ba9af74fc1cee5defe836472c3f5e9eb491a5421fb92d22547b48efc"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Quin Jystiav",
+      "email": "quin.jystiav@zesbase.example",
+      "signature_text": "Quin Jystiav",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "bf4cc558f3e0fa03bae90286c3f3721152887e00c1ed1d22eb4449ab2ab67ecd",
+      "manifest_sha256": "d20422054854c79ce9fc0e490e6afba7f72de7234411c5c1a6dc14e6f54f8669",
+      "prev_hash": "026139f8ba9af74fc1cee5defe836472c3f5e9eb491a5421fb92d22547b48efc",
+      "hash": "5de25b9c0b27057d6ffc67b9e262d66faa79e1ba57346f870783303bd4838aa2"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Hana Jurkpor",
+      "email": "hana.jurkpor@vexarbor.example",
+      "signature_text": "Hana Jurkpor",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bf4cc558f3e0fa03bae90286c3f3721152887e00c1ed1d22eb4449ab2ab67ecd",
+      "manifest_sha256": "d20422054854c79ce9fc0e490e6afba7f72de7234411c5c1a6dc14e6f54f8669",
+      "prev_hash": "5de25b9c0b27057d6ffc67b9e262d66faa79e1ba57346f870783303bd4838aa2",
+      "hash": "05e5f57eff6c6a6068ad3410b6e20a1990674d8aebf8a7e82aba555d6c557696"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bf4cc558f3e0fa03bae90286c3f3721152887e00c1ed1d22eb4449ab2ab67ecd",
+      "manifest_sha256": "d20422054854c79ce9fc0e490e6afba7f72de7234411c5c1a6dc14e6f54f8669",
+      "prev_hash": "05e5f57eff6c6a6068ad3410b6e20a1990674d8aebf8a7e82aba555d6c557696",
+      "hash": "b15387d22ec5c91d48264e8abfe14429b0010a380b1c49eb15806ce0fc9ab074"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "967052fec698f1867024b8ba287ed0604975768af65f52cfd649cdb3d8244f6a",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bf4cc558f3e0fa03bae90286c3f3721152887e00c1ed1d22eb4449ab2ab67ecd",
+      "manifest_sha256": "d20422054854c79ce9fc0e490e6afba7f72de7234411c5c1a6dc14e6f54f8669",
+      "prev_hash": "b15387d22ec5c91d48264e8abfe14429b0010a380b1c49eb15806ce0fc9ab074",
+      "hash": "ca61b129d6f6838b99e5169b17da425681dad1017d5ac325133b3589ee1d0f53"
+    }
+  ]
+}

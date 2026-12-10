@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Myridge plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ugo Lasste",
+      "email": "ugo.lasste@myridge.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ugo Lirzar",
+      "email": "ugo.lirzar@sablecourt.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "d0a3691b5593993208cac95377031a4d92468a734669f354a251f5fe1091eaf1",
+    "document.html": "7de0a1de079c83a766b48e9b53f815f7787d9c142ef4e9c40b65ffb8185079d8",
+    "document.pdf": "fc3336c9c0649f9410bfdd355480c07855a5f74360e3b17ea134ef5b3b63967b"
+  },
+  "replaced_characters": []
+}

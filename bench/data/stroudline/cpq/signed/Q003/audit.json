@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-STRO-Q003",
+      "quote_sha256": "77b31412fb56202519c9115d1adc4fb2f023622943bae0fe02b0cc30aceb7979",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Nyla Bandcy",
+          "email": "nyla.bandcy@wiamere.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Nell Hosgren",
+          "email": "nell.hosgren@stroudline.example"
+        }
+      ],
+      "document_sha256": "3aaf0ed873b449c1948f647e2a0f286f44b0f40a8b2731aa293b7b212bd6716b",
+      "manifest_sha256": "49c90f37a349947d520874fc5bac4ea9d8f8ffbc1ed2d83019c51885a7176747",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "b38e240154c2fe579ce55864cccedb81a0387ebdf4093702259d3cabe319746a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Nyla Bandcy",
+      "email": "nyla.bandcy@wiamere.example",
+      "signature_text": "Nyla Bandcy",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "3aaf0ed873b449c1948f647e2a0f286f44b0f40a8b2731aa293b7b212bd6716b",
+      "manifest_sha256": "49c90f37a349947d520874fc5bac4ea9d8f8ffbc1ed2d83019c51885a7176747",
+      "prev_hash": "b38e240154c2fe579ce55864cccedb81a0387ebdf4093702259d3cabe319746a",
+      "hash": "34f6e4b65238101204cfdb668daf00aa59614c293f164054f00633f3b2fcfb00"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Nell Hosgren",
+      "email": "nell.hosgren@stroudline.example",
+      "signature_text": "Nell Hosgren",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3aaf0ed873b449c1948f647e2a0f286f44b0f40a8b2731aa293b7b212bd6716b",
+      "manifest_sha256": "49c90f37a349947d520874fc5bac4ea9d8f8ffbc1ed2d83019c51885a7176747",
+      "prev_hash": "34f6e4b65238101204cfdb668daf00aa59614c293f164054f00633f3b2fcfb00",
+      "hash": "21e6908a7efbb82eb2a0faaf8a029b5cf30cb01dbc972db3aff837c96b68f237"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3aaf0ed873b449c1948f647e2a0f286f44b0f40a8b2731aa293b7b212bd6716b",
+      "manifest_sha256": "49c90f37a349947d520874fc5bac4ea9d8f8ffbc1ed2d83019c51885a7176747",
+      "prev_hash": "21e6908a7efbb82eb2a0faaf8a029b5cf30cb01dbc972db3aff837c96b68f237",
+      "hash": "55ac4e9ea2cf317f3fa78e22d2cbd457105561c0c77bce31d27cfb0548554428"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "49f3ce7550c67f290eb673ce52a868713f43db6d3895ce1bf3d1eefbbfad536d",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3aaf0ed873b449c1948f647e2a0f286f44b0f40a8b2731aa293b7b212bd6716b",
+      "manifest_sha256": "49c90f37a349947d520874fc5bac4ea9d8f8ffbc1ed2d83019c51885a7176747",
+      "prev_hash": "55ac4e9ea2cf317f3fa78e22d2cbd457105561c0c77bce31d27cfb0548554428",
+      "hash": "bdc927d0e902350545ae802e85d7738917435328fd1b9f7c577d6682ddf7bdb7"
+    }
+  ]
+}

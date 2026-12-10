@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-WREN-Q004",
+      "quote_sha256": "5bbb005286760d2fb19f91666851981c94f7a6a3818b0af405358dc5f26ea7cc",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Vida Lylrev",
+          "email": "vida.lylrev@javjuss.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dace Ciatrand",
+          "email": "dace.ciatrand@wrenhalt.example"
+        }
+      ],
+      "document_sha256": "a45a1ebdb5997b8b2295c85425f367263103987f9287c478445d9ef518d5f291",
+      "manifest_sha256": "9d3b19e3c7e5ebd32e95cbed06eb122f859b3c867ce0559e54c65a0bbe09745c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "46ab0e2a1fb97776ee89304394cd5af4452efefb119bf478e654a71e2a70ff12"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Vida Lylrev",
+      "email": "vida.lylrev@javjuss.example",
+      "signature_text": "Vida Lylrev",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "a45a1ebdb5997b8b2295c85425f367263103987f9287c478445d9ef518d5f291",
+      "manifest_sha256": "9d3b19e3c7e5ebd32e95cbed06eb122f859b3c867ce0559e54c65a0bbe09745c",
+      "prev_hash": "46ab0e2a1fb97776ee89304394cd5af4452efefb119bf478e654a71e2a70ff12",
+      "hash": "91a747b130676d53c4180586c2356fc4cf98ae0585f8f11b026bbb1ded9c5d7f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dace Ciatrand",
+      "email": "dace.ciatrand@wrenhalt.example",
+      "signature_text": "Dace Ciatrand",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a45a1ebdb5997b8b2295c85425f367263103987f9287c478445d9ef518d5f291",
+      "manifest_sha256": "9d3b19e3c7e5ebd32e95cbed06eb122f859b3c867ce0559e54c65a0bbe09745c",
+      "prev_hash": "91a747b130676d53c4180586c2356fc4cf98ae0585f8f11b026bbb1ded9c5d7f",
+      "hash": "991e50f7bda559f5cd17d5b62e86c21cc6f7ab73f54b5fc20ffc1c892118a162"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a45a1ebdb5997b8b2295c85425f367263103987f9287c478445d9ef518d5f291",
+      "manifest_sha256": "9d3b19e3c7e5ebd32e95cbed06eb122f859b3c867ce0559e54c65a0bbe09745c",
+      "prev_hash": "991e50f7bda559f5cd17d5b62e86c21cc6f7ab73f54b5fc20ffc1c892118a162",
+      "hash": "ebcd4fa7a572841b603fdf8808b3cf42f749d7bfc6b54336bf7a1ab57409c31b"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7e8eb119389d74911b91acb614f05d69c743b40dc3518ba5bb874dd31a8495a1",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a45a1ebdb5997b8b2295c85425f367263103987f9287c478445d9ef518d5f291",
+      "manifest_sha256": "9d3b19e3c7e5ebd32e95cbed06eb122f859b3c867ce0559e54c65a0bbe09745c",
+      "prev_hash": "ebcd4fa7a572841b603fdf8808b3cf42f749d7bfc6b54336bf7a1ab57409c31b",
+      "hash": "ba72c33460890ead7544b5202315819118274e30c63e8df5a1ac3928acf28fb2"
+    }
+  ]
+}

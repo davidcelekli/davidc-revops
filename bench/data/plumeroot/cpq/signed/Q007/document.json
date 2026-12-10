@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Volwell",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Vida Geissdaeth",
+      "email": "vida.geissdaeth@volwell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ada Halmiath",
+      "email": "ada.halmiath@plumeroot.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "25f13bf9cfe042b309175f2e140f5142f0bba976d19dbec4ac9951be2ea5982d",
+    "document.html": "18d15ce947b1192161acd26d2c32a1cdda4eea23c0c5f566232440fd856640f5",
+    "document.pdf": "71bc7003c1076622b50906cd5d711d9bd13513ff3065b828ca8daeb627cc1258"
+  },
+  "replaced_characters": []
+}

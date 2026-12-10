@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "10 Example Road",
+    "billing_contact": "Gale Misgre",
+    "billing_email": "ap@jaeskford.example",
+    "company_number": "CN-24633",
+    "name": "Jaeskford",
+    "phone": "555-0145",
+    "po_number": "PO-7650",
+    "registered_address": "31 Example Road",
+    "tax_id": "EX-TAX-481524"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "43",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Jaeskford",
+  "signatories": [
+    {
+      "email": "gale.misgre@jaeskford.example",
+      "name": "Gale Misgre",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "keld.suxhialt@dunmarrow.example",
+      "name": "Keld Suxhialt",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "IE",
+    "entities_covered": "Jaeskford only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-DUNM-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Dunmarrow Wholesale Ltd",
+    "seller_name": "Dunmarrow Wholesale",
+    "use_case": "Automation for Jaeskford"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Fumere Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Wren Kiarksex",
+      "email": "wren.kiarksex@fumere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Teo Stouskri",
+      "email": "teo.stouskri@kestrelane.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "bff6ff5611fbccb71efd7418c01a134cf7908114d5fcdc921229c0698bfcaaa2",
+    "document.html": "a390f4b05546a3a9639772c85e0a4a4aa8c21c7f93f7cf71b044558d632ccd6b",
+    "document.pdf": "4a78392b335f28caeab387ab31b9f375db2a33a1df2af39b6bf37869013dfc98"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "41 Example Road",
+    "billing_contact": "Calla Quiarkmou",
+    "billing_email": "ap@brialtgate.example",
+    "company_number": "CN-13378",
+    "name": "Brialtgate Inc",
+    "phone": "555-0179",
+    "po_number": "PO-4529",
+    "registered_address": "10 Example Road",
+    "tax_id": "EX-TAX-339592"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "SVC-CONTRACT"
+    },
+    {
+      "quantity": "26",
+      "sku": "SVC-UNIT"
+    }
+  ],
+  "name": "Order form: Brialtgate Inc",
+  "signatories": [
+    {
+      "email": "calla.quiarkmou@brialtgate.example",
+      "name": "Calla Quiarkmou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rook.verwim@corbelite.example",
+      "name": "Rook Verwim",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "TW",
+    "entities_covered": "Brialtgate Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CORB-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Corbelite Systems Inc.",
+    "seller_name": "Corbelite Systems",
+    "use_case": "Operations for Brialtgate Inc"
+  }
+}

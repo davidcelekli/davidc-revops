@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Dyworks",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dov Tasshiarn",
+      "email": "dov.tasshiarn@dyworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Nell Siahiass",
+      "email": "nell.siahiass@ombrefield.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "6be45ad0518e3a75a38e8148c2f4041e903fc049d8e09ef3377af966846d5f12",
+    "document.html": "ba010f70b8498f2c1cfc8d4d4107374174a6582d925155a107ef8ac863edac0a",
+    "document.pdf": "79e55c239dd03715f267af659fc907f6db4d90759293eca5d54bdfba4e8c6285"
+  },
+  "replaced_characters": []
+}

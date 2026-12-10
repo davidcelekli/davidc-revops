@@ -1,0 +1,74 @@
+{
+  "account_id": "A00009",
+  "contract_id": "K000006",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC002",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 409097.3
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Pamend GmbH"
+    },
+    "discount": {
+      "page": 1,
+      "value": 10.1
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2024-01-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 455058.18
+    },
+    "net_price": {
+      "page": 1,
+      "value": 409097.3
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2023-01-15"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2023-02-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 409097.3
+    }
+  },
+  "file": "documents/DOC002.json",
+  "format": "firecrawl",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Pamend GmbH"
+}

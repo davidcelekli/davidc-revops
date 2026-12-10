@@ -1,0 +1,13 @@
+field,label,type,picklist_values
+Deal Ref,Deal Ref,text,
+Customer,Customer,text,
+Opp Stage,Opp Stage,picklist,S1 - Trial;S2 - Qualified;S3 - Proposal;S4 - Negotiation;CLOSED WON;CLOSED LOST
+Expected Signature,Expected Signature,date,
+Yearly Value,Yearly Value,currency,
+Signer,Signer,text,
+Sponsor,Sponsor,text,
+Agreed Action,Agreed Action,text,
+Action Due,Action Due,date,
+Rival,Rival,text,
+Commit Level,Commit Level,picklist,best_case;closed;commit;omitted;pipeline
+Customer Web,Customer Web,text,

@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "68 Example Road",
+    "billing_contact": "Pell Griaquor",
+    "billing_email": "ap@nemloft.example",
+    "company_number": "CN-91722",
+    "name": "Nemloft Pty Ltd",
+    "phone": "555-0163",
+    "po_number": "PO-3892",
+    "registered_address": "73 Example Road",
+    "tax_id": "EX-TAX-154301"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "17",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Nemloft Pty Ltd",
+  "signatories": [
+    {
+      "email": "pell.griaquor@nemloft.example",
+      "name": "Pell Griaquor",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "nyla.nanteilt@slotmeadow.example",
+      "name": "Nyla Nanteilt",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Nemloft Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SLOT-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Slotmeadow Inc.",
+    "seller_name": "Slotmeadow",
+    "use_case": "Compliance for Nemloft Pty Ltd"
+  }
+}

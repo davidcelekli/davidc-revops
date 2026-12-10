@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "90 Example Road",
+    "billing_contact": "Yves Paendsia",
+    "billing_email": "ap@waegate.example",
+    "company_number": "CN-46596",
+    "name": "Waegate BV",
+    "phone": "555-0163",
+    "po_number": "PO-1817",
+    "registered_address": "75 Example Road",
+    "tax_id": "EX-TAX-337100"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "10",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Waegate BV",
+  "signatories": [
+    {
+      "email": "yves.paendsia@waegate.example",
+      "name": "Yves Paendsia",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ulla.kuthu@ashgrove.example",
+      "name": "Ulla Kuthu",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Waegate BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ASHG-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ashgrove Robotics Inc.",
+    "seller_name": "Ashgrove Robotics",
+    "use_case": "Compliance for Waegate BV"
+  }
+}

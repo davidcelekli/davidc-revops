@@ -1,0 +1,43 @@
+{
+  "columns": {
+    "Customer Acct": "account",
+    "Deal Val": "amount",
+    "Fld Actual": "actual",
+    "Fld Call Date": "call_date",
+    "Fld Changed At": "changed_at",
+    "Fld Competitor": "competitor",
+    "Fld Contact Role": "contact_role",
+    "Fld Currency": "currency",
+    "Fld Decision Maker": "decision_maker",
+    "Fld Entered Date": "entered",
+    "Fld Forecast": "forecast",
+    "Fld Forecast Category": "forecast_category",
+    "Fld Last Activity Date": "last_activity",
+    "Fld Loss Reason": "loss_reason",
+    "Fld Next Meeting Date": "next_meeting",
+    "Fld Next Step": "next_step",
+    "Fld Next Step Date": "next_step_date",
+    "Fld Original Close Date": "original_close_date",
+    "Fld Period": "period",
+    "Fld Probability": "probability",
+    "Fld Push Count": "push_count",
+    "Fld Push Reason": "push_reason",
+    "Fld Segment": "segment",
+    "Fld Snapshot Date": "snapshot_date",
+    "Fld Source": "source",
+    "Fld Target": "target",
+    "Opened On": "created",
+    "Opp Ref": "id",
+    "Phase": "stage",
+    "Result Flag": "status",
+    "Seller": "owner",
+    "Target Close": "close_date"
+  },
+  "fiscal_year_start_month": 1,
+  "stage_order": [
+    "S1 - Discovery",
+    "S2 - Qualified",
+    "S3 - Proposal",
+    "S4 - Negotiation"
+  ]
+}

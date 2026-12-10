@@ -1,0 +1,952 @@
+OPPORTUNITY ID, Account Name ,Opportunity_Owner,Segment:,AMOUNT, Stage ,Status,Loss Reason:,FORECAST CATEGORY, Probability ,Created_Date,Close Date:,ORIGINAL CLOSE DATE, Push Count ,Next_Step,Next Step Date:,NEXT MEETING DATE, Last Activity Date ,Contact_Role,Decision Maker:,SOURCE, Competitor ,Currency
+O000001,Shiarfield,Joss Praxrom,SMB,74000,Closed Lost,lost,Champion left,Omitted,0,2022-01-01,2022-02-21,2022-01-27,2,,,,2022-01-06,Champion; Economic Buyer,Téo Foubev,Outbound,,USD
+O000002,Trussport Pty Ltd,Joss Praxrom,SMB,73999.99,Closed Lost,lost,Timing,Omitted,0,2022-01-01,2022-01-29,2022-02-01,0,,,,2022-01-29,Champion; Economic Buyer,Wilf Tyse,Inbound,,USD
+O000003,Nuxmark,Joss Praxrom,Mid-market,189108,Closed Lost,lost,No decision,Omitted,0,2022-01-01,2022-03-07,2022-03-14,0,,,,2022-01-11,Champion; Economic Buyer,Amos Teimtrialt,Inbound,Fernbrook,USD
+O000004,Heiworks LLC,Joss Praxrom,SMB,64676.01,Closed Lost,lost,Competitor,Omitted,0,2022-01-01,2022-01-23,2022-01-29,0,,,,2022-01-10,Champion; Economic Buyer,Wyn Shudreisk,Outbound,Brightwold,USD
+O000005,Kefield Pty Ltd,Joss Praxrom,Mid-market,188042.31,Closed Lost,lost,Price,Omitted,0,2022-01-01,2022-02-14,2022-02-02,1,,,,2022-01-25,Champion; Economic Buyer,Fia Bibaen,Inbound,,USD
+O000006,Duxworks BV,Joss Praxrom,Mid-market,160916.68,Closed Won,won,,Closed,100,2022-01-01,2022-02-14,2022-02-15,0,,,,2022-01-31,Champion; Economic Buyer,Hale Toureix,Partner,,USD
+O000007,Foutro,Joss Praxrom,Enterprise,777999.29,Closed Won,won,,Closed,100,2022-01-01,2022-03-17,2022-02-19,1,,,,2022-01-25,Champion; Economic Buyer,,Inbound,,USD
+O000008,Seiltmere Pty Ltd,Joss Praxrom,Mid-market,187600,Closed Lost,lost,Champion left,Omitted,0,2022-01-01,2022-02-16,2022-02-15,1,,,,2022-01-03,Champion; Economic Buyer,Lene Kothiav,Outbound,,USD
+O000009,Firhub,Joss Praxrom,SMB,68598,Closed Won,won,,Closed,100,2022-01-01,2022-03-04,2022-03-06,0,,,,2022-01-01,Champion; Economic Buyer,Vale Faelga,Inbound,,USD
+O000010,Fyssia,Ilse Caewiask,SMB,78800,Closed Won,won,,Closed,100,2022-01-01,2022-02-22,2022-01-29,1,,,,2022-01-11,Champion; Economic Buyer,Pia Thouji,Outbound,,USD
+O000011,Zifield plc,Pell Seijia,SMB,74000,Closed Lost,lost,Champion left,Omitted,0,2022-01-01,2022-02-08,2022-02-04,1,,,,2022-01-03,Champion; Economic Buyer,Wilf Dreirkgaem,Outbound,Orrimoor,USD
+O000012,Wumere plc,Ilse Caewiask,Enterprise,1328162.4,Closed Won,won,,Closed,100,2022-01-01,2022-03-06,2022-03-05,1,,,,2022-01-04,Champion; Economic Buyer,Calla Treizom,Inbound,,USD
+O000013,Nimere,Ilse Faessu,Enterprise,440270.4,Closed Won,won,,Closed,100,2022-01-01,2022-03-05,2022-02-04,2,,,,2022-02-14,Champion; Economic Buyer,Orin Tavdalt,Partner,,USD
+O000014,Goford,Joss Praxrom,Mid-market,145199.92,Closed Lost,lost,Missing feature,Omitted,0,2022-01-01,2022-02-02,2022-01-28,1,,,,2022-01-03,Champion; Economic Buyer,,Event,,USD
+O000015,Doumark,Joss Praxrom,Mid-market,176252.6,Closed Won,won,,Closed,100,2022-01-01,2022-03-17,2022-02-07,1,,,,2022-01-22,Champion; Economic Buyer,,Outbound,,USD
+O000016,Lithje,Joss Praxrom,Enterprise,987862.27,Closed Won,won,,Closed,100,2022-01-01,2022-02-23,2022-03-05,0,,,,2022-01-03,Champion; Economic Buyer,Tamsin Gampria,Inbound,,USD
+O000017,Sturkgrove,Joss Praxrom,SMB,126074.43,Closed Won,won,,Closed,100,2022-01-01,2022-02-15,2022-01-31,1,,,,2022-01-23,Champion; Economic Buyer,Cora Gyvstuss,Inbound,,USD
+O000018,Cyford Pty Ltd,Joss Praxrom,Enterprise,1009956.68,Closed Won,won,,Closed,100,2022-01-01,2022-03-29,2022-04-07,0,,,,2022-01-03,Champion; Economic Buyer,Noor Dibae,Inbound,,USD
+O000019,Jeihub,Joss Praxrom,SMB,73520.4,Closed Won,won,,Closed,100,2022-01-01,2022-03-01,2022-03-01,0,,,,2022-01-04,Champion; Economic Buyer,,Inbound,,USD
+O000020,Sheltgrove plc,Joss Praxrom,SMB,67044,Closed Lost,lost,Price,Omitted,0,2022-01-01,2022-01-22,2022-01-15,1,,,,2022-01-02,Champion; Economic Buyer,Moss Praskwe,Inbound,,USD
+O000021,Vynnysk Ltd,Joss Praxrom,Mid-market,270000,Closed Won,won,,Closed,100,2022-01-01,2022-04-08,2022-04-11,0,,,,2022-03-18,Champion; Economic Buyer,Alder Wondwym,Inbound,,USD
+O000022,Weicraft,Zev Posknaesk,Enterprise,530339.27,Closed Won,won,,Closed,100,2022-01-01,2022-03-10,2022-03-16,0,,,,2022-01-11,Champion; Economic Buyer,Wren Kiahusk,Inbound,,USD
+O000023,Foultdrei,Milo Coukur,Enterprise,596957.48,Closed Lost,lost,Price,Omitted,0,2022-01-02,2022-04-20,2022-04-24,0,,,,2022-01-28,Champion; Economic Buyer,Bea Droskgriss,Inbound,,USD
+O000024,Houxkisk Oy,Joss Praxrom,Mid-market,55529.22,Closed Lost,lost,Competitor,Omitted,0,2022-01-04,2022-03-06,2022-03-11,0,,,,2022-01-07,Champion; Economic Buyer,,Outbound,Tamberlyn,USD
+O000025,Quussnia,Jory Pravark,SMB,73999.99,Closed Lost,lost,Price,Omitted,0,2022-01-08,2022-01-19,2022-01-19,0,,,,2022-01-17,Champion; Economic Buyer,Nell Lislork,Inbound,,USD
+O000026,Jyfield,Wren Stodi,Enterprise,693170.8,Closed Lost,lost,Missing feature,Omitted,0,2022-01-10,2022-04-23,2022-04-26,0,,,,2022-03-09,Champion; Economic Buyer,Tamsin Disto,Inbound,,USD
+O000027,Peiltridge BV,Joss Praxrom,Enterprise,177275.34,Closed Lost,lost,Missing feature,Omitted,0,2022-01-10,2022-04-02,2022-03-28,1,,,,2022-02-22,Champion; Economic Buyer,Nell Taerkguss,Event,,USD
+O000028,Grouwell,Kit Miatis,Mid-market,181936.1,Closed Won,won,,Closed,100,2022-01-12,2022-02-25,2022-02-13,1,,,,2022-01-14,Champion; Economic Buyer,Inès Noumsha,Inbound,Orrimoor,USD
+O000029,Kefield Pty Ltd,Joss Praxrom,Mid-market,88736.47,Closed Won,won,,Closed,100,2022-01-14,2022-05-14,2022-05-17,0,,,,2022-03-11,Champion; Economic Buyer,Fia Bibaen,Inbound,Vantleigh,USD
+O000030,Grondport,Yves Dosult,SMB,57794.01,Closed Lost,lost,No budget,Omitted,0,2022-01-17,2022-03-02,2022-03-12,0,,,,2022-02-28,Champion; Economic Buyer,Dorin Kaesult,Partner,,USD
+O000031,Gavbase BV,Joss Praxrom,SMB,26697.73,Closed Lost,lost,No budget,Omitted,0,2022-01-28,2022-02-21,2022-02-10,1,,,,2022-02-14,Champion; Economic Buyer,,Inbound,,USD
+O000032,Drevgate,Joss Praxrom,SMB,69263.97,Closed Lost,lost,Missing feature,Omitted,0,2022-01-30,2022-05-01,2022-03-25,1,,,,2022-03-26,Champion; Economic Buyer,Greer Badark,Inbound,,USD
+O000033,Quialdrond Ltd,Wren Stodi,Enterprise,571771.2,Closed Won,won,,Closed,100,2022-01-30,2022-03-09,2022-03-19,0,,,,2022-02-10,Champion; Economic Buyer,,Inbound,,USD
+O000034,Zaelline Inc,Joss Praxrom,Mid-market,220399.84,Closed Lost,lost,Missing feature,Omitted,0,2022-01-30,2022-03-05,2022-03-15,0,,,,2022-02-07,Champion; Economic Buyer,Tamsin Vetouth,Inbound,,USD
+O000035,Fibryth,Joss Praxrom,Enterprise,1443954.29,Closed Won,won,,Closed,100,2022-01-30,2022-06-03,2022-06-12,0,,,,2022-01-31,Champion; Economic Buyer,Mael Keirkwiark,Outbound,,USD
+O000036,Holtmark,Joss Praxrom,Mid-market,155686.8,Closed Won,won,,Closed,100,2022-01-30,2022-05-07,2022-05-14,0,,,,2022-02-14,Champion; Economic Buyer,,Event,,USD
+O000037,Warnhub,Joss Praxrom,Enterprise,907600,Closed Won,won,,Closed,100,2022-01-30,2022-03-31,2022-03-05,1,,,,2022-03-04,Champion; Economic Buyer,Liv Mourtre,Inbound,,USD
+O000038,Gavbase BV,Joss Praxrom,SMB,15611.27,Closed Lost,lost,Price,Omitted,0,2022-02-02,2022-03-10,2022-03-18,0,,,,2022-02-25,Champion; Economic Buyer,,Inbound,,USD
+O000039,Beiford,Joss Praxrom,SMB,26843.03,Closed Won,won,,Closed,100,2022-02-06,2022-03-04,2022-02-20,1,,,,2022-02-19,Champion; Economic Buyer,Juno Syriv,Partner,,USD
+O000040,Leiloft,Tamsin Sarnria,Mid-market,361550,Closed Lost,lost,No budget,Omitted,0,2022-02-07,2022-04-02,2022-03-28,1,,,,2022-02-13,Champion; Economic Buyer,Mael Kuthvu,Outbound,,USD
+O000041,Noxfield plc,Bea Weinteis,SMB,69708.01,Closed Lost,lost,No budget,Omitted,0,2022-02-19,2022-03-30,2022-04-07,0,,,,2022-02-22,Champion; Economic Buyer,Amos Mornsta,Outbound,,USD
+O000042,Prouport,Milo Coukur,Enterprise,905482,Closed Lost,lost,No budget,Omitted,0,2022-03-01,2022-09-24,2022-09-25,0,,,,2022-03-04,Champion; Economic Buyer,Hollis Greithzurk,Event,,USD
+O000043,Torkbase,Vida Piazus,Enterprise,1226647.2,Closed Lost,lost,Timing,Omitted,0,2022-03-01,2022-11-02,2022-11-07,0,,,,2022-06-21,Champion; Economic Buyer,Noor Shiamtrul,Partner,Vantleigh,USD
+O000044,Hialoft,Kit Miatis,Mid-market,184399.88,Closed Lost,lost,No budget,Omitted,0,2022-03-02,2022-07-05,2022-07-13,0,,,,2022-04-30,Champion; Economic Buyer,Dorin Shumquu,Inbound,,USD
+O000045,Noline plc,Joss Praxrom,Enterprise,1502798.56,Closed Won,won,,Closed,100,2022-03-02,2022-04-08,2022-03-21,1,,,,2022-03-04,Champion; Economic Buyer,,Outbound,,USD
+O000046,Drelpoint,Joss Praxrom,SMB,70012.8,Closed Lost,lost,Champion left,Omitted,0,2022-03-02,2022-04-11,2022-04-17,0,,,,2022-03-22,Champion; Economic Buyer,Greer Pyquux,Inbound,Fernbrook,USD
+O000047,Pulwell,Joss Praxrom,SMB,70744,Closed Lost,lost,No budget,Omitted,0,2022-03-02,2022-04-14,2022-03-26,1,,,,2022-03-21,Champion; Economic Buyer,,Inbound,,USD
+O000048,Caerkford GmbH,Joss Praxrom,Enterprise,650885.6,Closed Won,won,,Closed,100,2022-03-02,2022-04-14,2022-04-20,0,,,,2022-03-19,Champion; Economic Buyer,,Inbound,,USD
+O000049,Siarkwell AG,Joss Praxrom,Mid-market,181321.2,Closed Lost,lost,Competitor,Omitted,0,2022-03-02,2022-04-05,2022-04-03,1,,,,2022-03-06,Champion; Economic Buyer,Rhea Goththeiv,Partner,Orrimoor,USD
+O000050,Treswell plc,Zev Posknaesk,Enterprise,735756,Closed Won,won,,Closed,100,2022-03-03,2022-05-20,2022-05-27,0,,,,2022-03-23,Champion; Economic Buyer,,Partner,,USD
+O000051,Prialoft,Joss Praxrom,SMB,33990.4,Closed Won,won,,Closed,100,2022-03-03,2022-03-22,2022-03-14,1,,,,2022-03-07,Champion; Economic Buyer,Jory Caxcu,Outbound,,USD
+O000052,Peithmere,Keld Fethpryrn,Mid-market,133801.72,Closed Won,won,,Closed,100,2022-03-05,2022-05-27,2022-05-01,1,,,,2022-04-23,Champion; Economic Buyer,Wilf Hentae,Outbound,,USD
+O000053,Bosho,Zev Posknaesk,Enterprise,1158060.57,Closed Lost,lost,Missing feature,Omitted,0,2022-03-11,2022-06-25,2022-07-02,0,,,,2022-05-13,Champion; Economic Buyer,Vero Nodi,Outbound,,USD
+O000054,Veisport,Yves Dosult,SMB,69411.97,Closed Won,won,,Closed,100,2022-03-15,2022-05-20,2022-05-20,0,,,,2022-03-28,Champion; Economic Buyer,,Inbound,,USD
+O000055,Luvfield Ltd,Bryn Bevei,SMB,74000,Closed Lost,lost,Missing feature,Omitted,0,2022-03-15,2022-04-21,2022-04-30,0,,,,2022-03-24,Champion; Economic Buyer,,Outbound,,USD
+O000056,Voussport,Lene Gate,Mid-market,144778.28,Closed Won,won,,Closed,100,2022-03-17,2022-05-27,2022-05-30,0,,,,2022-03-26,Champion; Economic Buyer,,Event,,USD
+O000057,Keworks,Dorin Quathlaelt,SMB,64306,Closed Lost,lost,No decision,Omitted,0,2022-03-23,2022-04-11,2022-04-16,0,,,,2022-03-26,Champion; Economic Buyer,Keld Ziltseis,Partner,,USD
+O000058,Proundbraem,Zev Posknaesk,Enterprise,964408.09,Closed Lost,lost,Champion left,Omitted,0,2022-03-27,2022-09-06,2022-07-28,1,,,,2022-05-15,Champion; Economic Buyer,Yuki Larnquom,Outbound,,USD
+O000059,Zorkmere plc,Vida Piazus,Enterprise,678958.12,Closed Won,won,,Closed,100,2022-03-31,2022-07-11,2022-07-13,0,,,,2022-04-02,Champion; Economic Buyer,Yara Shaexbrir,Partner,,USD
+O000060,Dosshia BV,Joss Praxrom,Enterprise,968346.87,Closed Won,won,,Closed,100,2022-04-01,2022-05-23,2022-05-08,1,,,,2022-05-08,Champion; Economic Buyer,Zev Doultleix,Inbound,,USD
+O000061,Womark,Joss Praxrom,Enterprise,2771049.2,Closed Won,won,,Closed,100,2022-04-01,2022-06-20,2022-06-25,0,,,,2022-06-15,Champion; Economic Buyer,Tamsin Riskpro,Outbound,Orrimoor,USD
+O000062,Lequur,Rook Wivsty,Mid-market,219599.85,Closed Lost,lost,No budget,Omitted,0,2022-04-05,2022-05-18,2022-05-25,0,,,,2022-04-23,Champion; Economic Buyer,Dace Micy,Inbound,,USD
+O000063,Vynnysk Ltd,Joss Praxrom,Mid-market,63571.2,Closed Lost,lost,Competitor,Omitted,0,2022-04-05,2022-05-14,2022-05-19,0,,,,2022-04-15,Champion; Economic Buyer,Alder Wondwym,Inbound,Quessant,USD
+O000064,Waefield,Joss Praxrom,Enterprise,250916.62,Closed Lost,lost,Price,Omitted,0,2022-04-10,2022-07-17,2022-07-19,0,,,,2022-07-16,Champion; Economic Buyer,Rhea Traltdraeth,Partner,,USD
+O000065,Mixpoint Ltd,Ilse Faessu,SMB,63122,Closed Won,won,,Closed,100,2022-04-14,2022-05-26,2022-05-22,1,,,,2022-04-14,Champion; Economic Buyer,Esmé Batre,Event,,USD
+O000066,Shivloft,Ivo Nyxquei,Mid-market,297558,Closed Won,won,,Closed,100,2022-04-26,2022-06-20,2022-06-05,1,,,,2022-04-30,Champion; Economic Buyer,Cass Rourfia,Outbound,,USD
+O000067,Wacraft AG,Pell Seijia,SMB,74000,Closed Lost,lost,Timing,Omitted,0,2022-04-27,2022-06-21,2022-05-26,2,,,,2022-06-19,Champion; Economic Buyer,Téo Vanhu,Outbound,,USD
+O000068,Gracraft,Ilse Caewiask,SMB,65120,Closed Lost,lost,Timing,Omitted,0,2022-04-28,2022-06-06,2022-06-09,0,,,,2022-04-29,Champion; Economic Buyer,Soren Vopiarn,Event,Tamberlyn,USD
+O000069,Weicraft,Zev Posknaesk,Enterprise,303999.7,Closed Won,won,,Closed,100,2022-04-28,2022-07-16,2022-07-12,1,,,,2022-05-06,Champion; Economic Buyer,Wren Kiahusk,Partner,,USD
+O000070,Pretia Oy,Pell Seijia,SMB,73999.99,Closed Lost,lost,Missing feature,Omitted,0,2022-05-02,2022-06-28,2022-06-11,1,,,,2022-05-04,Champion; Economic Buyer,Yara Quursaern,Inbound,,USD
+O000071,Zaexridge LLC,Kit Miatis,Mid-market,209199.86,Closed Lost,lost,Missing feature,Omitted,0,2022-05-02,2022-06-11,2022-06-21,0,,,,2022-05-04,Champion; Economic Buyer,Gale Losthias,Partner,,USD
+O000072,Dresworks,Dorin Quathlaelt,SMB,89630.34,Closed Lost,lost,No decision,Omitted,0,2022-05-02,2022-06-03,2022-06-11,0,,,,2022-05-30,Champion; Economic Buyer,,Partner,,USD
+O000073,Geicraft,Joss Praxrom,Mid-market,179179.2,Closed Lost,lost,Competitor,Omitted,0,2022-05-02,2022-06-12,2022-06-20,0,,,,2022-05-05,Champion; Economic Buyer,,Outbound,Quessant,USD
+O000074,Tilhub,Joss Praxrom,Enterprise,835600,Closed Won,won,,Closed,100,2022-05-02,2022-06-29,2022-06-08,2,,,,2022-06-18,Champion; Economic Buyer,Nell Daefia,Outbound,,USD
+O000075,Houxkisk Oy,Joss Praxrom,Mid-market,267337.07,Closed Won,won,,Closed,100,2022-05-02,2022-07-02,2022-06-05,2,,,,2022-06-08,Champion; Economic Buyer,Ivo Curfiav,Partner,,USD
+O000076,Steissbys Ltd,Joss Praxrom,Enterprise,690799.37,Closed Won,won,,Closed,100,2022-05-02,2022-07-22,2022-07-04,1,,,,2022-05-12,Champion; Economic Buyer,Téo Sheskgroul,Inbound,,USD
+O000077,Meirtou Ltd,Yves Dosult,SMB,66451.97,Closed Won,won,,Closed,100,2022-05-02,2022-07-03,2022-07-10,0,,,,2022-06-24,Champion; Economic Buyer,Ugo Myrzork,Inbound,,USD
+O000078,Prialoft,Joss Praxrom,SMB,74000,Closed Won,won,,Closed,100,2022-05-02,2022-06-21,2022-06-19,1,,,,2022-05-06,Champion; Economic Buyer,Jory Caxcu,Inbound,,USD
+O000079,Zaemford,Joss Praxrom,Mid-market,184800,Closed Won,won,,Closed,100,2022-05-02,2022-06-26,2022-06-03,2,,,,2022-05-22,Champion; Economic Buyer,Wilf Quejen,Outbound,Brightwold,USD
+O000080,Hirkjei Pty Ltd,Kit Miatis,Mid-market,277685,Closed Lost,lost,No decision,Omitted,0,2022-05-03,2022-07-05,2022-07-10,0,,,,2022-05-05,Champion; Economic Buyer,Dace Drynbria,Inbound,,USD
+O000081,Koubase,Dorin Griahy,Enterprise,740096.25,Closed Lost,lost,Timing,Omitted,0,2022-05-07,2022-07-10,2022-07-18,0,,,,2022-05-18,Champion; Economic Buyer,Rhea Russquan,Outbound,,USD
+O000082,Deifield Pty Ltd,Zev Posknaesk,Enterprise,1008763.26,Closed Lost,lost,Champion left,Omitted,0,2022-05-08,2022-12-16,2022-12-16,0,,,,2022-05-09,Champion; Economic Buyer,Quin Dujia,Inbound,Orrimoor,USD
+O000083,Dragate,Zev Posknaesk,Enterprise,770088.4,Closed Lost,lost,Champion left,Omitted,0,2022-05-10,2022-07-18,2022-07-26,0,,,,2022-05-27,Champion; Economic Buyer,Vero Hesli,Inbound,,USD
+O000084,Thouvdreth,Orin Misshei,Mid-market,213902.8,Closed Won,won,,Closed,100,2022-05-14,2022-10-21,2022-10-21,0,,,,2022-06-11,Champion; Economic Buyer,Zara Kernpryv,Inbound,,USD
+O000085,Guford,Joss Praxrom,SMB,12022.4,Closed Won,won,,Closed,100,2022-05-19,2022-06-14,2022-06-11,1,,,,2022-06-11,Champion; Economic Buyer,Rafe Theircian,Inbound,,USD
+O000086,Shilcraft GmbH,Dorin Quathlaelt,SMB,73999.99,Closed Won,won,,Closed,100,2022-05-24,2022-07-18,2022-07-13,1,,,,2022-06-19,Champion; Economic Buyer,Pell Quiamle,Event,,USD
+O000087,Beiford,Joss Praxrom,SMB,19999.98,Closed Won,won,,Closed,100,2022-05-24,2022-06-27,2022-06-28,0,,,,2022-06-13,Champion; Economic Buyer,Juno Syriv,Inbound,,USD
+O000088,Greipoint SA,Ilse Caewiask,SMB,66526,Closed Lost,lost,No decision,Omitted,0,2022-05-25,2022-07-04,2022-07-11,0,,,,2022-06-24,Champion; Economic Buyer,Soren Dialdy,Event,,USD
+O000089,Nyvale,Yves Dosult,SMB,73999.99,Closed Lost,lost,Timing,Omitted,0,2022-05-26,2022-08-02,2022-08-09,0,,,,2022-06-18,Champion; Economic Buyer,Esmé Cequa,Partner,Brightwold,USD
+O000090,Breiridge Inc,Joss Praxrom,SMB,18813.6,Closed Won,won,,Closed,100,2022-05-26,2022-07-24,2022-07-04,1,,,,2022-06-05,Champion; Economic Buyer,Noor Greissgrult,Outbound,,USD
+O000091,Tiamei,Yves Dosult,SMB,68080,Closed Won,won,,Closed,100,2022-06-01,2022-10-04,2022-10-10,0,,,,2022-06-25,Champion; Economic Buyer,Edda Geissjiask,Inbound,,USD
+O000092,Progrur,Joss Praxrom,SMB,13558.4,Closed Lost,lost,No decision,Omitted,0,2022-06-01,2022-06-16,2022-06-16,0,,,,2022-06-04,Champion; Economic Buyer,,Inbound,,USD
+O000093,Bandbalt Pty Ltd,Joss Praxrom,Enterprise,925200,Closed Won,won,,Closed,100,2022-06-02,2022-10-16,2022-10-21,0,,,,2022-06-26,Champion; Economic Buyer,Cass Staethgeilt,Partner,Fernbrook,USD
+O000094,Byrworks,Pell Seijia,SMB,69412,Closed Lost,lost,Timing,Omitted,0,2022-06-02,2022-07-10,2022-07-12,0,,,,2022-06-06,Champion; Economic Buyer,Greer Farklurn,Outbound,,USD
+O000095,Quuskkynd LLC,Joss Praxrom,SMB,69412,Closed Lost,lost,No decision,Omitted,0,2022-06-02,2022-07-02,2022-06-27,1,,,,2022-06-16,Champion; Economic Buyer,Téo Vourheind,Inbound,Fernbrook,USD
+O000096,Horngate,Joss Praxrom,Mid-market,139758.94,Closed Lost,lost,Timing,Omitted,0,2022-06-02,2022-08-20,2022-08-28,0,,,,2022-07-08,Champion; Economic Buyer,Zuri Dreiltmo,Event,,USD
+O000097,Troupoint,Joss Praxrom,Enterprise,649688.83,Closed Won,won,,Closed,100,2022-06-02,2022-08-07,2022-07-24,1,,,,2022-07-23,Champion; Economic Buyer,Gil Sousklysk,Event,,USD
+O000098,Grestack Pty Ltd,Joss Praxrom,Mid-market,132704,Closed Won,won,,Closed,100,2022-06-02,2022-07-17,2022-07-25,0,,,,2022-06-29,Champion; Economic Buyer,,Partner,,USD
+O000099,Gavbase BV,Joss Praxrom,SMB,56684.01,Closed Won,won,,Closed,100,2022-06-02,2022-07-22,2022-07-25,0,,,,2022-06-13,Champion; Economic Buyer,,Inbound,Fernbrook,USD
+O000100,Caexhub,Joss Praxrom,SMB,59570,Closed Won,won,,Closed,100,2022-06-02,2022-08-20,2022-08-23,0,,,,2022-07-21,Champion; Economic Buyer,Noor Thaenshyv,Inbound,,USD
+O000101,Drucraft,Dorin Quathlaelt,SMB,76399.99,Closed Won,won,,Closed,100,2022-06-02,2022-08-11,2022-08-15,0,,,,2022-08-10,Champion; Economic Buyer,Lark Stypril,Inbound,,USD
+O000102,Waefield,Joss Praxrom,Enterprise,506799.56,Closed Won,won,,Closed,100,2022-06-02,2022-07-31,2022-07-26,1,,,,2022-07-20,Champion; Economic Buyer,Rhea Traltdraeth,Inbound,,USD
+O000103,Rafield,Ilse Caewiask,SMB,46418.4,Closed Won,won,,Closed,100,2022-06-02,2022-07-27,2022-06-30,2,,,,2022-07-18,Champion; Economic Buyer,Ada Sobrou,Inbound,,USD
+O000104,Pruxwial Inc,Joss Praxrom,Enterprise,1040279.2,Closed Won,won,,Closed,100,2022-06-02,2022-08-27,2022-07-24,1,,,,2022-07-16,Champion; Economic Buyer,,Outbound,,USD
+O000105,Thostack BV,Ilse Caewiask,SMB,74000,Closed Won,won,,Closed,100,2022-06-02,2022-08-01,2022-07-28,1,,,,2022-06-08,Champion; Economic Buyer,Liv Toupryn,Inbound,,USD
+O000106,Lithje,Joss Praxrom,Enterprise,238426.93,Closed Lost,lost,No budget,Omitted,0,2022-06-13,2022-09-26,2022-08-16,1,,,,2022-06-16,Champion; Economic Buyer,Tamsin Gampria,Inbound,,USD
+O000107,Raecraft Pty Ltd,Ilse Caewiask,SMB,76381.98,Closed Won,won,,Closed,100,2022-06-17,2022-08-16,2022-07-23,1,,,,2022-06-18,Champion; Economic Buyer,Fia Riarkcia,Event,Tamberlyn,USD
+O000108,Tyndport GmbH,Jory Pravark,SMB,118947.6,Closed Won,won,,Closed,100,2022-06-18,2022-10-18,2022-09-05,1,,,,2022-07-07,Champion; Economic Buyer,Ulla Monraer,Outbound,,USD
+O000109,Thiathport,Dorin Quathlaelt,SMB,68080,Closed Won,won,,Closed,100,2022-06-26,2022-08-05,2022-08-01,1,,,,2022-07-24,Champion; Economic Buyer,Kaia Luthbrei,Inbound,,USD
+O000110,Drerncis,Bryn Bevei,SMB,73443.94,Closed Lost,lost,Missing feature,Omitted,0,2022-07-01,2022-11-05,2022-11-07,0,,,,2022-08-14,Champion; Economic Buyer,Bram Leltshia,Outbound,,USD
+O000111,Womark,Joss Praxrom,Enterprise,314571.2,Closed Lost,lost,Timing,Omitted,0,2022-07-02,2022-10-20,2022-10-19,1,,,,2022-08-10,Champion; Economic Buyer,Tamsin Riskpro,Partner,,USD
+O000112,Troci,Joss Praxrom,Enterprise,626928,Closed Won,won,,Closed,100,2022-07-02,2022-10-10,2022-10-20,0,,,,2022-08-22,Champion; Economic Buyer,Téo Boge,Partner,,USD
+O000113,Viasklask,Joss Praxrom,SMB,69930,Closed Lost,lost,No budget,Omitted,0,2022-07-02,2022-07-28,2022-08-06,0,,,,2022-07-15,Champion; Economic Buyer,Fenn Fiastul,Partner,Fernbrook,USD
+O000114,Drendkaesk Oy,Joss Praxrom,SMB,69116,Closed Lost,lost,Missing feature,Omitted,0,2022-07-02,2022-07-14,2022-07-24,0,,,,2022-07-04,Champion; Economic Buyer,Jory Pelwas,Inbound,,USD
+O000115,Progrur,Joss Praxrom,SMB,74000,Closed Lost,lost,Champion left,Omitted,0,2022-07-02,2022-07-21,2022-07-12,1,,,,2022-07-11,Champion; Economic Buyer,Orin Cebia,Inbound,,USD
+O000116,Thevbae,Joss Praxrom,Mid-market,170000,Closed Lost,lost,Missing feature,Omitted,0,2022-07-02,2022-08-17,2022-08-13,1,,,,2022-07-13,Champion; Economic Buyer,Pia Nesti,Inbound,,USD
+O000117,Meirnquo Pty Ltd,Joss Praxrom,SMB,66969.99,Closed Won,won,,Closed,100,2022-07-02,2022-10-21,2022-10-23,0,,,,2022-07-21,Champion; Economic Buyer,,Partner,,USD
+O000118,Rissloft Pty Ltd,Joss Praxrom,SMB,94574.8,Closed Won,won,,Closed,100,2022-07-02,2022-10-18,2022-09-29,1,,,,2022-08-11,Champion; Economic Buyer,Zev Trouzy,Outbound,,USD
+O000119,Pouridge,Joss Praxrom,SMB,68080,Closed Won,won,,Closed,100,2022-07-02,2022-08-12,2022-07-22,2,,,,2022-07-08,Champion; Economic Buyer,Fia Tryja,Outbound,,USD
+O000120,Zeloft,Ilse Faessu,SMB,72027.6,Closed Won,won,,Closed,100,2022-07-02,2022-10-10,2022-10-18,0,,,,2022-08-22,Champion; Economic Buyer,Vero Paesusk,Inbound,,USD
+O000121,Caeline,Milo Coukur,Enterprise,1115892,Closed Lost,lost,No budget,Omitted,0,2022-07-05,2022-09-17,2022-09-15,1,,,,2022-07-05,Champion; Economic Buyer,,Inbound,,USD
+O000122,Sultcys Oy,Sian Bratria,SMB,65638,Closed Lost,lost,No budget,Omitted,0,2022-07-15,2022-08-07,2022-08-07,0,,,,2022-07-19,Champion; Economic Buyer,,Event,,USD
+O000123,Kiathmere,Bryn Bevei,SMB,69634,Closed Lost,lost,Missing feature,Omitted,0,2022-07-20,2022-08-04,2022-07-29,1,,,,2022-07-31,Champion; Economic Buyer,Alder Caliss,Inbound,,USD
+O000124,Piaskgirk SA,Ilse Caewiask,SMB,65564,Closed Lost,lost,Competitor,Omitted,0,2022-07-27,2022-09-17,2022-09-05,1,,,,2022-07-30,Champion; Economic Buyer,Cass Riasrylt,Outbound,Tamberlyn,USD
+O000125,Jugryr,Jory Pravark,SMB,67932,Closed Won,won,,Closed,100,2022-07-29,2022-08-29,2022-08-22,1,,,,2022-08-02,Champion; Economic Buyer,Liv Graevbri,Outbound,,USD
+O000126,Graeloft AG,Joss Praxrom,Mid-market,88032.1,Closed Won,won,,Closed,100,2022-07-31,2022-10-12,2022-10-21,0,,,,2022-08-01,Champion; Economic Buyer,Yves Farsten,Inbound,,USD
+O000127,Stamhub Inc,Rook Wivsty,Mid-market,183124.8,Closed Lost,lost,Champion left,Omitted,0,2022-08-02,2022-11-19,2022-10-03,2,,,,2022-08-15,Champion; Economic Buyer,Greer Jyvsto,Outbound,,USD
+O000128,Praetharn,Ilse Faessu,Mid-market,257999.81,Closed Won,won,,Closed,100,2022-08-02,2022-10-16,2022-10-22,0,,,,2022-08-14,Champion; Economic Buyer,,Partner,,USD
+O000129,Sistou AG,Joss Praxrom,Enterprise,556428.55,Closed Won,won,,Closed,100,2022-08-02,2022-10-18,2022-09-16,1,,,,2022-08-21,Champion; Economic Buyer,Joss Jouvfound,Partner,Quessant,USD
+O000130,Pampoint plc,Joss Praxrom,SMB,68672,Closed Won,won,,Closed,100,2022-08-02,2022-11-06,2022-10-17,1,,,,2022-08-21,Champion; Economic Buyer,Moss Fefiar,Outbound,,USD
+O000131,Wapoint,Orin Misshei,Mid-market,217999.85,Closed Won,won,,Closed,100,2022-08-02,2022-10-06,2022-10-08,0,,,,2022-08-23,Champion; Economic Buyer,Kaia Laendstu,Outbound,,USD
+O000132,Breiridge Inc,Joss Praxrom,SMB,75620,Closed Won,won,,Closed,100,2022-08-02,2022-10-12,2022-10-14,0,,,,2022-08-06,Champion; Economic Buyer,Noor Greissgrult,Partner,Fernbrook,USD
+O000133,Tipoint,Joss Praxrom,SMB,67784.01,Closed Won,won,,Closed,100,2022-08-02,2022-10-16,2022-09-20,2,,,,2022-09-16,Champion; Economic Buyer,Kaia Pruskvaeth,Inbound,,USD
+O000134,Preixford plc,Ilse Faessu,SMB,65786,Closed Won,won,,Closed,100,2022-08-02,2022-10-10,2022-10-16,0,,,,2022-08-06,Champion; Economic Buyer,,Inbound,,USD
+O000135,Keiltvu Oy,Joss Praxrom,SMB,66377.97,Closed Won,won,,Closed,100,2022-08-02,2022-10-10,2022-10-18,0,,,,2022-08-19,Champion; Economic Buyer,Pell Guldi,Inbound,,USD
+O000136,Trandcraft SA,Kit Miatis,Mid-market,242800,Closed Won,won,,Closed,100,2022-08-02,2022-10-08,2022-10-04,1,,,,2022-09-04,Champion; Economic Buyer,,Outbound,,USD
+O000137,Nimere,Ilse Faessu,Enterprise,148569.6,Closed Won,won,,Closed,100,2022-08-04,2022-10-21,2022-10-29,0,,,,2022-09-20,Champion; Economic Buyer,,Outbound,,USD
+O000138,Biapoint,Dorin Griahy,Enterprise,512569.89,Closed Lost,lost,No budget,Omitted,0,2022-08-07,2022-10-29,2022-10-13,1,,,,2022-09-09,Champion; Economic Buyer,Sian Mouthe,Inbound,,USD
+O000139,Grixfield Ltd,Kit Miatis,Mid-market,197010,Closed Lost,lost,Champion left,Omitted,0,2022-08-12,2022-10-17,2022-10-14,1,,,,2022-10-08,Champion; Economic Buyer,Vale Tandli,Event,,USD
+O000140,Haeskmark,Dorin Quathlaelt,SMB,74000,Closed Lost,lost,No decision,Omitted,0,2022-08-20,2022-09-06,2022-09-02,1,,,,2022-08-31,Champion; Economic Buyer,Pell Jyxdros,Inbound,Fernbrook,USD
+O000141,Jithford Ltd,Bea Weinteis,SMB,73999.99,Closed Lost,lost,No budget,Omitted,0,2022-08-20,2022-09-05,2022-08-31,1,,,,2022-08-24,Champion; Economic Buyer,Keld Grirkrou,Inbound,Quessant,USD
+O000142,Thashub,Vida Grecaer,SMB,66304,Closed Lost,lost,No budget,Omitted,0,2022-08-26,2022-12-10,2022-10-28,1,,,,2022-09-26,Champion; Economic Buyer,Edda Henjalt,Outbound,,USD
+O000143,Styrkbro,Vida Piazus,Enterprise,1382798.68,Closed Won,won,,Closed,100,2022-08-27,2022-12-20,2022-11-23,1,,,,2022-09-29,Champion; Economic Buyer,Rafe Timfia,Inbound,,USD
+O000144,Jympoint,Ilse Faessu,SMB,88591.6,Closed Lost,lost,No budget,Omitted,0,2022-08-29,2022-09-13,2022-09-09,1,,,,2022-09-11,Champion; Economic Buyer,Jory Reissprei,Inbound,Vantleigh,USD
+O000145,Dosshia BV,Joss Praxrom,Enterprise,267199.73,Closed Won,won,,Closed,100,2022-08-30,2022-12-31,2022-12-27,1,,,,2022-09-20,Champion; Economic Buyer,Zev Doultleix,Inbound,,USD
+O000146,Doumark,Joss Praxrom,Mid-market,48411.42,Closed Won,won,,Closed,100,2022-08-30,2022-11-05,2022-11-03,1,,,,2022-09-23,Champion; Economic Buyer,Gale Huskmae,Event,,USD
+O000147,Sathfam,Joss Praxrom,Enterprise,619527.6,Closed Won,won,,Closed,100,2022-09-01,2022-10-23,2022-10-28,0,,,,2022-09-01,Champion; Economic Buyer,Una Baequou,Event,Brightwold,USD
+O000148,Douvridge AG,Bea Weinteis,SMB,62604,Closed Lost,lost,No budget,Omitted,0,2022-09-01,2022-09-24,2022-09-15,1,,,,2022-09-02,Champion; Economic Buyer,Orin Mupre,Outbound,,USD
+O000149,Braemark,Joss Praxrom,SMB,66330,Closed Lost,lost,Competitor,Omitted,0,2022-09-01,2022-10-28,2022-11-03,0,,,,2022-09-28,Champion; Economic Buyer,Moss Greigry,Outbound,Orrimoor,USD
+O000150,Ryrnmy Oy,Joss Praxrom,SMB,70892,Closed Lost,lost,Champion left,Omitted,0,2022-09-01,2022-09-30,2022-10-03,0,,,,2022-09-15,Champion; Economic Buyer,,Inbound,,USD
+O000151,Guford,Joss Praxrom,SMB,74000,Closed Lost,lost,No budget,Omitted,0,2022-09-01,2022-10-22,2022-11-01,0,,,,2022-10-14,Champion; Economic Buyer,Rafe Theircian,Inbound,,USD
+O000152,Liacraft,Joss Praxrom,SMB,60383.97,Closed Lost,lost,Competitor,Omitted,0,2022-09-01,2022-10-11,2022-10-16,0,,,,2022-09-07,Champion; Economic Buyer,Moss Tirntind,Inbound,Fernbrook,USD
+O000153,Peimline,Joss Praxrom,SMB,68598,Closed Lost,lost,No budget,Omitted,0,2022-09-01,2022-10-02,2022-10-12,0,,,,2022-09-05,Champion; Economic Buyer,,Inbound,,USD
+O000154,Sathfam,Joss Praxrom,Enterprise,253627.2,Closed Lost,lost,Price,Omitted,0,2022-09-03,2022-10-24,2022-11-03,0,,,,2022-09-07,Champion; Economic Buyer,,Inbound,,USD
+O000155,Waeskveiss Oy,Vida Piazus,Enterprise,700304.73,Closed Lost,lost,Competitor,Omitted,0,2022-09-11,2023-02-04,2022-12-28,1,,,,2022-09-12,Champion; Economic Buyer,,Outbound,Tamberlyn,USD
+O000156,Praetharn,Ilse Faessu,Mid-market,55188.38,Closed Lost,lost,Champion left,Omitted,0,2022-09-12,2022-10-12,2022-10-16,0,,,,2022-10-08,Champion; Economic Buyer,,Inbound,,USD
+O000157,Lindcil,Sian Bratria,SMB,61938,Closed Lost,lost,No budget,Omitted,0,2022-09-18,2022-12-08,2022-12-17,0,,,,2022-12-08,Champion; Economic Buyer,Rhea Vaethlu,Inbound,Tamberlyn,USD
+O000158,Vaskgrun SA,Jory Pravark,SMB,74000,Closed Lost,lost,No budget,Omitted,0,2022-09-19,2022-10-01,2022-09-26,1,,,,2022-09-21,Champion; Economic Buyer,Amos Heiskkern,Outbound,,USD
+O000159,Reilbase plc,Soren Pyrnquirk,Mid-market,229686.85,Closed Lost,lost,Timing,Omitted,0,2022-09-19,2022-12-01,2022-11-19,1,,,,2022-10-22,Champion; Economic Buyer,Nell Doultvu,Event,,USD
+O000160,Womark,Joss Praxrom,Enterprise,297600,Closed Lost,lost,No budget,Omitted,0,2022-09-23,2022-10-27,2022-10-29,0,,,,2022-09-30,Champion; Economic Buyer,,Inbound,,USD
+O000161,Drisheim GmbH,Vida Grecaer,SMB,69782,Closed Lost,lost,Competitor,Omitted,0,2022-09-28,2022-11-17,2022-10-26,1,,,,2022-10-15,Champion; Economic Buyer,Zev Thousy,Outbound,Orrimoor,USD
+O000162,Raepoint,Ilse Caewiask,SMB,71262,Closed Lost,lost,Timing,Omitted,0,2022-10-02,2022-11-09,2022-11-06,1,,,,2022-10-28,Champion; Economic Buyer,Ivo Braendveilt,Event,,USD
+O000163,Pralou,Joss Praxrom,Mid-market,209276,Closed Won,won,,Closed,100,2022-10-02,2022-12-01,2022-11-08,1,,,,2022-10-02,Champion; Economic Buyer,Esmé Tiamour,Partner,,USD
+O000164,Peiltridge BV,Joss Praxrom,Enterprise,864727.93,Closed Won,won,,Closed,100,2022-10-02,2022-12-20,2022-12-30,0,,,,2022-11-10,Champion; Economic Buyer,Nell Taerkguss,Inbound,Vantleigh,USD
+O000165,Joussbound BV,Vida Piazus,Enterprise,564108,Closed Won,won,,Closed,100,2022-10-02,2022-12-06,2022-11-08,1,,,,2022-10-20,Champion; Economic Buyer,Fia Grurngi,Outbound,,USD
+O000166,Graeloft AG,Joss Praxrom,Mid-market,150926.3,Closed Won,won,,Closed,100,2022-10-02,2022-12-01,2022-12-02,0,,,,2022-11-03,Champion; Economic Buyer,Yves Farsten,Inbound,,USD
+O000167,Zeloft,Ilse Faessu,SMB,27468.8,Closed Won,won,,Closed,100,2022-10-03,2022-11-14,2022-11-03,1,,,,2022-10-08,Champion; Economic Buyer,Vero Paesusk,Outbound,,USD
+O000168,Ziarkvale,Milo Steltpruss,Mid-market,176400,Closed Lost,lost,No decision,Omitted,0,2022-10-06,2022-12-07,2022-12-11,0,,,,2022-10-27,Champion; Economic Buyer,Téo Stiarand,Event,,USD
+O000169,Pralou,Joss Praxrom,Mid-market,82051.2,Closed Lost,lost,Missing feature,Omitted,0,2022-10-06,2022-11-10,2022-11-05,1,,,,2022-10-12,Champion; Economic Buyer,Esmé Tiamour,Outbound,,USD
+O000170,Quefarn Pty Ltd,Pell Seijia,SMB,73999.99,Closed Lost,lost,No budget,Omitted,0,2022-10-07,2022-11-18,2022-11-26,0,,,,2022-10-27,Champion; Economic Buyer,,Inbound,,USD
+O000171,Mavjur Oy,Ada Pranquou,Mid-market,178800,Closed Won,won,,Closed,100,2022-10-14,2022-12-29,2022-12-09,1,,,,2022-10-24,Champion; Economic Buyer,Cass Meishern,Inbound,,USD
+O000172,Facraft,Jory Pravark,SMB,54760,Closed Lost,lost,Missing feature,Omitted,0,2022-10-22,2022-12-03,2022-11-25,1,,,,2022-11-15,Champion; Economic Buyer,Zev Traerkzes,Inbound,,USD
+O000173,Keilwell,Yves Dosult,SMB,69337.98,Closed Lost,lost,Price,Omitted,0,2022-10-25,2022-12-10,2022-11-20,1,,,,2022-11-10,Champion; Economic Buyer,,Outbound,,USD
+O000174,Houdrim GmbH,Pell Seijia,SMB,62381.97,Closed Won,won,,Closed,100,2022-10-26,2022-11-23,2022-12-01,0,,,,2022-11-17,Champion; Economic Buyer,,Event,,USD
+O000175,Shilcraft GmbH,Dorin Quathlaelt,SMB,33227.82,Closed Won,won,,Closed,100,2022-10-26,2022-12-06,2022-12-16,0,,,,2022-11-15,Champion; Economic Buyer,Pell Quiamle,Partner,Quessant,USD
+O000176,Giavfield Inc,Ilse Faessu,SMB,83491.11,Closed Lost,lost,Timing,Omitted,0,2022-10-27,2022-11-26,2022-12-05,0,,,,2022-11-21,Champion; Economic Buyer,Juno Trovtru,Inbound,,USD
+O000177,Nourweis GmbH,Dorin Griahy,Enterprise,907228.8,Closed Lost,lost,Competitor,Omitted,0,2022-10-31,2023-01-16,2023-01-11,1,,,,2022-12-18,Champion; Economic Buyer,Vale Quaebrex,Partner,Quessant,USD
+O000178,Triagate,Joss Praxrom,Mid-market,68126.4,Closed Won,won,,Closed,100,2022-10-31,2022-12-24,2023-01-03,0,,,,2022-12-01,Champion; Economic Buyer,Téo Tiskquia,Inbound,,USD
+O000179,Couworks,Vida Grecaer,SMB,74000,Closed Won,won,,Closed,100,2022-11-02,2023-02-15,2023-01-06,1,,,,2022-11-08,Champion; Economic Buyer,Bram Fotryr,Event,,USD
+O000180,Triport AG,Joss Praxrom,SMB,66822.42,Closed Lost,lost,Competitor,Omitted,0,2022-11-02,2023-02-04,2022-12-26,2,,,,2022-11-04,Champion; Economic Buyer,Lene Thiavse,Event,Quessant,USD
+O000181,Duxworks BV,Joss Praxrom,Mid-market,165837.63,Closed Lost,lost,Timing,Omitted,0,2022-11-02,2022-12-13,2022-12-03,1,,,,2022-11-17,Champion; Economic Buyer,Hale Toureix,Event,,USD
+O000182,Lithje,Joss Praxrom,Enterprise,987702.14,Closed Won,won,,Closed,100,2022-11-02,2022-12-04,2022-12-07,0,,,,2022-11-30,Champion; Economic Buyer,,Event,,USD
+O000183,Doumark,Joss Praxrom,Mid-market,176344.58,Closed Lost,lost,Timing,Omitted,0,2022-11-02,2022-12-26,2022-12-22,1,,,,2022-11-04,Champion; Economic Buyer,Gale Huskmae,Outbound,,USD
+O000184,Vynnysk Ltd,Joss Praxrom,Mid-market,270186,Closed Won,won,,Closed,100,2022-11-02,2022-12-23,2022-12-03,1,,,,2022-11-04,Champion; Economic Buyer,Alder Wondwym,Inbound,,USD
+O000185,Waelzo,Milo Steltpruss,Mid-market,224534.8,Closed Lost,lost,Missing feature,Omitted,0,2022-11-03,2022-12-22,2022-12-22,0,,,,2022-11-28,Champion; Economic Buyer,Yves Rorkhiarn,Outbound,,USD
+O000186,Baport GmbH,Bryn Bevei,SMB,73999.99,Closed Lost,lost,Champion left,Omitted,0,2022-11-08,2022-12-09,2022-12-10,0,,,,2022-11-28,Champion; Economic Buyer,Soren Baerkbro,Outbound,,USD
+O000187,Keistuss,Hollis Grundpyr,Mid-market,272516.68,Closed Lost,lost,Price,Omitted,0,2022-11-09,2023-02-24,2023-02-24,0,,,,2022-12-16,Champion; Economic Buyer,Odo Nousktim,Partner,,USD
+O000188,Gathridge,Bryn Bevei,SMB,61864,Closed Lost,lost,Timing,Omitted,0,2022-11-10,2022-12-06,2022-11-26,1,,,,2022-11-23,Champion; Economic Buyer,Vida Byvgrae,Outbound,,USD
+O000189,Luhub,Jory Pravark,SMB,68449.97,Closed Won,won,,Closed,100,2022-11-11,2022-12-12,2022-12-08,1,,,,2022-11-26,Champion; Economic Buyer,Vida Piatri,Inbound,,USD
+O000190,Goushub,Vida Piazus,Enterprise,599542.06,Closed Lost,lost,Timing,Omitted,0,2022-11-11,2022-12-17,2022-12-27,0,,,,2022-11-29,Champion; Economic Buyer,Kaia Mirtiss,Partner,,USD
+O000191,Jamere LLC,Vida Grecaer,SMB,62455.97,Closed Lost,lost,No budget,Omitted,0,2022-11-17,2022-12-24,2022-12-20,1,,,,2022-11-23,Champion; Economic Buyer,Cora Themjel,Inbound,,USD
+O000192,Vynnysk Ltd,Joss Praxrom,Mid-market,120128.8,Closed Lost,lost,Missing feature,Omitted,0,2022-11-21,2022-12-27,2022-12-30,0,,,,2022-11-26,Champion; Economic Buyer,Alder Wondwym,Inbound,Brightwold,USD
+O000193,Bithgreiss,Yves Dosult,SMB,61123.98,Closed Lost,lost,No budget,Omitted,0,2022-11-22,2022-12-07,2022-12-12,0,,,,2022-12-06,Champion; Economic Buyer,Bram Hyltpro,Partner,,USD
+O000194,Veisport,Yves Dosult,SMB,23744.07,Closed Lost,lost,Price,Omitted,0,2022-11-25,2022-12-26,2023-01-05,0,,,,2022-11-27,Champion; Economic Buyer,Zuri Steixquirk,Outbound,,USD
+O000195,Rafield,Ilse Caewiask,SMB,28273.6,Closed Lost,lost,Competitor,Omitted,0,2022-11-28,2022-12-23,2023-01-01,0,,,,2022-12-16,Champion; Economic Buyer,Ada Sobrou,Inbound,Fernbrook,USD
+O000196,Triagate,Joss Praxrom,Mid-market,127057.2,Closed Lost,lost,Timing,Omitted,0,2022-11-30,2022-12-28,2022-12-17,1,,,,2022-12-06,Champion; Economic Buyer,Téo Tiskquia,Outbound,,USD
+O000197,Beiford,Joss Praxrom,SMB,67932,Closed Lost,lost,Competitor,Omitted,0,2022-11-30,2023-01-11,2023-01-08,1,,,,2022-12-03,Champion; Economic Buyer,Juno Syriv,Event,Orrimoor,USD
+O000198,Grouwell,Kit Miatis,Mid-market,190744.93,Closed Won,won,,Closed,100,2022-11-30,2022-12-28,2022-12-30,0,,,,2022-12-10,Champion; Economic Buyer,Inès Noumsha,Outbound,,USD
+O000199,Jeihub,Joss Praxrom,SMB,77532,Closed Lost,lost,Timing,Omitted,0,2022-11-30,2023-02-18,2023-02-18,0,,,,2023-02-11,Champion; Economic Buyer,Keld Hixgo,Inbound,,USD
+O000200,Firhub,Joss Praxrom,SMB,71716.8,Closed Won,won,,Closed,100,2022-11-30,2023-01-20,2022-12-29,1,,,,2022-12-01,Champion; Economic Buyer,Vale Faelga,Inbound,,USD
+O000201,Nimere,Ilse Faessu,Enterprise,618636,Closed Won,won,,Closed,100,2022-11-30,2023-03-16,2023-03-16,0,,,,2022-12-19,Champion; Economic Buyer,Orin Tavdalt,Outbound,,USD
+O000202,Weicraft,Zev Posknaesk,Enterprise,859613.91,Closed Won,won,,Closed,100,2022-11-30,2023-01-30,2023-01-28,1,,,,2023-01-03,Champion; Economic Buyer,,Inbound,,USD
+O000203,Foutro,Joss Praxrom,Enterprise,801496.53,Closed Won,won,,Closed,100,2022-11-30,2023-01-27,2023-01-28,0,,,,2023-01-01,Champion; Economic Buyer,Sian Cisstei,Partner,,USD
+O000204,Cyford Pty Ltd,Joss Praxrom,Enterprise,1108277.48,Closed Won,won,,Closed,100,2022-11-30,2023-03-05,2023-03-11,0,,,,2022-12-23,Champion; Economic Buyer,Noor Dibae,Outbound,,USD
+O000205,Zeloft,Ilse Faessu,SMB,15288,Closed Lost,lost,Timing,Omitted,0,2022-12-03,2022-12-14,2022-12-11,1,,,,2022-12-07,Champion; Economic Buyer,,Outbound,,USD
+O000206,Kultport AG,Dorin Quathlaelt,SMB,65193.98,Closed Lost,lost,Missing feature,Omitted,0,2022-12-05,2022-12-17,2022-12-12,1,,,,2022-12-07,Champion; Economic Buyer,Noor Shaewiark,Inbound,,USD
+O000207,Thouvale,Soren Pyrnquirk,Mid-market,160819.89,Closed Won,won,,Closed,100,2022-12-06,2023-02-20,2023-02-03,1,,,,2022-12-13,Champion; Economic Buyer,,Inbound,Quessant,USD
+O000208,Thostack BV,Ilse Caewiask,SMB,17645.6,Closed Won,won,,Closed,100,2022-12-08,2023-01-14,2023-01-07,1,,,,2022-12-14,Champion; Economic Buyer,,Outbound,,USD
+O000209,Baelline,Dorin Quathlaelt,SMB,74000,Closed Won,won,,Closed,100,2022-12-19,2023-01-19,2023-01-24,0,,,,2022-12-23,Champion; Economic Buyer,,Outbound,,USD
+O000210,Zianshian,Milo Steltpruss,Mid-market,301268,Closed Won,won,,Closed,100,2022-12-20,2023-03-26,2023-03-25,1,,,,2022-12-24,Champion; Economic Buyer,Liv Vourpreis,Partner,,USD
+O000211,Meissgate,Vida Grecaer,SMB,135600,Closed Lost,lost,No decision,Omitted,0,2022-12-20,2023-01-28,2023-02-01,0,,,,2023-01-06,Champion; Economic Buyer,,Event,,USD
+O000212,Guford,Joss Praxrom,SMB,21600,Closed Lost,lost,Missing feature,Omitted,0,2022-12-21,2023-01-10,2023-01-11,0,,,,2022-12-23,Champion; Economic Buyer,,Inbound,,USD
+O000213,Sylline Oy,Milo Steltpruss,Mid-market,367512.4,Closed Won,won,,Closed,100,2022-12-22,2023-02-19,2023-02-16,1,,,,2023-01-11,Champion; Economic Buyer,Otto Nialtsum,Partner,,USD
+O000214,Tyridge LLC,Vida Grecaer,SMB,65786,Closed Won,won,,Closed,100,2022-12-25,2023-01-27,2023-02-02,0,,,,2023-01-01,Champion; Economic Buyer,,Outbound,,USD
+O000215,Stouport,Dorin Quathlaelt,SMB,66526,Closed Lost,lost,Timing,Omitted,0,2022-12-25,2023-02-08,2023-02-17,0,,,,2022-12-29,Champion; Economic Buyer,Fenn Deirsa,Outbound,,USD
+O000216,Shavcraft LLC,Yves Dosult,SMB,64676.01,Closed Lost,lost,No decision,Omitted,0,2022-12-26,2023-02-09,2023-02-06,1,,,,2023-01-16,Champion; Economic Buyer,,Event,,USD
+O000217,Paessvia GmbH,Rhea Thuvtath,Mid-market,160210.4,Closed Lost,lost,Price,Omitted,0,2022-12-27,2023-04-22,2023-04-20,1,,,,2023-02-21,Champion; Economic Buyer,Zuri Droultfex,Inbound,,USD
+O000218,Daestack plc,Yves Dosult,SMB,65934,Closed Lost,lost,Champion left,Omitted,0,2022-12-29,2023-01-14,2023-01-23,0,,,,2023-01-07,Champion; Economic Buyer,Liv Loundrolt,Inbound,,USD
+O000219,Sturkgrove,Joss Praxrom,SMB,126234.44,Closed Lost,lost,Champion left,Omitted,0,2022-12-31,2023-01-29,2023-02-07,0,,,,2023-01-03,Champion; Economic Buyer,Cora Gyvstuss,Inbound,,USD
+O000220,Beiford,Joss Praxrom,SMB,71409.97,Closed Lost,lost,Competitor,Omitted,0,2022-12-31,2023-03-03,2023-03-13,0,,,,2023-01-21,Champion; Economic Buyer,Juno Syriv,Inbound,Tamberlyn,USD
+O000221,Wumere plc,Ilse Caewiask,Enterprise,1328076,Closed Won,won,,Closed,100,2022-12-31,2023-02-01,2023-02-02,0,,,,2023-01-01,Champion; Economic Buyer,Calla Treizom,Inbound,,USD
+O000222,Prialoft,Joss Praxrom,SMB,67266,Closed Lost,lost,Champion left,Omitted,0,2022-12-31,2023-02-23,2023-03-04,0,,,,2023-01-05,Champion; Economic Buyer,,Outbound,,USD
+O000223,Quimridge,Sian Bratria,SMB,61864,Closed Won,won,,Closed,100,2023-01-02,2023-04-12,2023-04-10,1,,,,2023-01-20,Champion; Economic Buyer,,Event,,USD
+O000224,Leiwell BV,Rook Wivsty,Mid-market,221200,Closed Won,won,,Closed,100,2023-01-07,2023-04-30,2023-03-31,2,,,,2023-03-14,Champion; Economic Buyer,,Outbound,,USD
+O000225,Pouridge,Joss Praxrom,SMB,22032,Closed Won,won,,Closed,100,2023-01-11,2023-03-03,2023-03-07,0,,,,2023-01-14,Champion; Economic Buyer,Fia Tryja,Outbound,,USD
+O000226,Peinford,Ada Pranquou,Mid-market,150174.41,Closed Lost,lost,No decision,Omitted,0,2023-01-13,2023-09-06,2023-09-10,0,,,,2023-04-01,Champion; Economic Buyer,Elin Kyspae,Inbound,,USD
+O000227,Shomark,Ilse Faessu,SMB,73999.99,Closed Won,won,,Closed,100,2023-01-13,2023-02-12,2023-02-18,0,,,,2023-01-23,Champion; Economic Buyer,Dov Lourlym,Outbound,,USD
+O000228,Gryvfield,Lene Gate,Mid-market,191200.54,Closed Lost,lost,Missing feature,Omitted,0,2023-01-15,2023-03-06,2023-02-26,1,,,,2023-02-11,Champion; Economic Buyer,,Partner,,USD
+O000229,Tournline GmbH,Sian Bratria,SMB,69411.97,Closed Lost,lost,Missing feature,Omitted,0,2023-01-16,2023-02-24,2023-03-01,0,,,,2023-02-17,Champion; Economic Buyer,,Outbound,,USD
+O000230,Shiandfi AG,Ilse Faessu,SMB,60532.01,Closed Lost,lost,No budget,Omitted,0,2023-01-18,2023-03-01,2023-03-03,0,,,,2023-02-20,Champion; Economic Buyer,,Event,,USD
+O000231,Troci,Joss Praxrom,Enterprise,399752,Closed Won,won,,Closed,100,2023-01-19,2023-04-21,2023-04-05,1,,,,2023-01-19,Champion; Economic Buyer,Téo Boge,Outbound,,USD
+O000232,Heistack Ltd,Yves Dosult,SMB,68894,Closed Won,won,,Closed,100,2023-01-20,2023-04-05,2023-03-02,1,,,,2023-02-13,Champion; Economic Buyer,Rook Shesae,Inbound,,USD
+O000233,Quialdrond Ltd,Wren Stodi,Enterprise,600681.2,Closed Lost,lost,Price,Omitted,0,2023-01-30,2023-02-28,2023-02-28,0,,,,2023-01-31,Champion; Economic Buyer,Dorin Raeshou,Outbound,,USD
+O000234,Warnhub,Joss Praxrom,Enterprise,953198.4,Closed Won,won,,Closed,100,2023-01-30,2023-02-28,2023-02-20,1,,,,2023-02-03,Champion; Economic Buyer,Liv Mourtre,Outbound,,USD
+O000235,Holtmark,Joss Praxrom,Mid-market,160674,Closed Won,won,,Closed,100,2023-01-30,2023-04-03,2023-03-14,1,,,,2023-02-01,Champion; Economic Buyer,Nyla Voulfiar,Inbound,,USD
+O000236,Fibryth,Joss Praxrom,Enterprise,1443776.4,Closed Won,won,,Closed,100,2023-01-30,2023-04-09,2023-04-05,1,,,,2023-03-16,Champion; Economic Buyer,Mael Keirkwiark,Event,,USD
+O000237,Thaport,Vida Piazus,Enterprise,767772.85,Closed Lost,lost,Missing feature,Omitted,0,2023-02-01,2023-05-02,2023-04-30,1,,,,2023-03-14,Champion; Economic Buyer,Ada Steindwaend,Outbound,,USD
+O000238,Piloft,Ilse Caewiask,SMB,69708.01,Closed Won,won,,Closed,100,2023-02-05,2023-03-20,2023-03-30,0,,,,2023-02-25,Champion; Economic Buyer,Vida Rafi,Inbound,,USD
+O000239,Shesria,Orin Misshei,Mid-market,280399.78,Closed Lost,lost,Price,Omitted,0,2023-02-07,2023-04-04,2023-03-25,1,,,,2023-02-16,Champion; Economic Buyer,Bea Tiastrass,Inbound,,USD
+O000240,Reirkcraft,Rhea Thuvtath,Mid-market,262042,Closed Lost,lost,Champion left,Omitted,0,2023-02-11,2023-03-09,2023-03-07,1,,,,2023-02-22,Champion; Economic Buyer,Edda Tiarpor,Event,,USD
+O000241,Riawell AG,Ilse Caewiask,SMB,61642.02,Closed Lost,lost,Missing feature,Omitted,0,2023-02-18,2023-04-04,2023-04-13,0,,,,2023-02-21,Champion; Economic Buyer,Keld Keihoux,Event,,USD
+O000242,Wiaxpoint Inc,Yves Dosult,SMB,66304,Closed Lost,lost,Missing feature,Omitted,0,2023-02-19,2023-05-03,2023-04-28,1,,,,2023-03-06,Champion; Economic Buyer,Amos Quaesspu,Partner,,USD
+O000243,Pixgrove,Yves Dosult,SMB,73999.99,Closed Won,won,,Closed,100,2023-02-19,2023-05-07,2023-04-03,2,,,,2023-03-04,Champion; Economic Buyer,Inès Thouthdaer,Outbound,,USD
+O000244,Fiaskfield GmbH,Orin Misshei,Mid-market,148851.2,Closed Lost,lost,Timing,Omitted,0,2023-02-20,2023-08-24,2023-09-02,0,,,,2023-04-15,Champion; Economic Buyer,,Partner,,USD
+O000245,Jinvale plc,Pell Seijia,SMB,71510.4,Closed Lost,lost,Timing,Omitted,0,2023-02-25,2023-04-09,2023-03-23,1,,,,2023-02-27,Champion; Economic Buyer,Perrin Shaskquux,Inbound,,USD
+O000246,Shogate BV,Ilse Caewiask,SMB,86249.13,Closed Lost,lost,Timing,Omitted,0,2023-02-27,2023-05-22,2023-04-14,2,,,,2023-03-10,Champion; Economic Buyer,,Inbound,,USD
+O000247,Stouvgarn GmbH,Keld Fethpryrn,Mid-market,196400,Closed Lost,lost,Champion left,Omitted,0,2023-03-02,2023-06-16,2023-06-18,0,,,,2023-04-20,Champion; Economic Buyer,Vero Dreiltdou,Event,,USD
+O000248,Noline plc,Joss Praxrom,Enterprise,1548237.6,Closed Won,won,,Closed,100,2023-03-02,2023-04-11,2023-04-07,1,,,,2023-03-20,Champion; Economic Buyer,Yara Veixstoul,Inbound,,USD
+O000249,Caerkford GmbH,Joss Praxrom,Enterprise,651229.6,Closed Won,won,,Closed,100,2023-03-02,2023-05-23,2023-05-10,1,,,,2023-03-11,Champion; Economic Buyer,,Event,,USD
+O000250,Treswell plc,Zev Posknaesk,Enterprise,758160,Closed Won,won,,Closed,100,2023-03-02,2023-04-28,2023-04-16,1,,,,2023-03-05,Champion; Economic Buyer,,Inbound,,USD
+O000251,Veisport,Yves Dosult,SMB,71480.73,Closed Lost,lost,Missing feature,Omitted,0,2023-03-02,2023-04-12,2023-04-16,0,,,,2023-03-27,Champion; Economic Buyer,Zuri Steixquirk,Event,,USD
+O000252,Peithmere,Keld Fethpryrn,Mid-market,145999.92,Closed Won,won,,Closed,100,2023-03-02,2023-04-16,2023-04-13,1,,,,2023-03-07,Champion; Economic Buyer,,Inbound,,USD
+O000253,Voussport,Lene Gate,Mid-market,152012.1,Closed Won,won,,Closed,100,2023-03-02,2023-04-26,2023-04-01,2,,,,2023-03-06,Champion; Economic Buyer,Pia Taebalt,Event,Tamberlyn,USD
+O000254,Zadru AG,Vida Grecaer,SMB,95150,Closed Won,won,,Closed,100,2023-03-11,2023-05-02,2023-04-12,1,,,,2023-04-08,Champion; Economic Buyer,Faro Lunbeix,Inbound,,USD
+O000255,Quyndgrand,Dorin Griahy,Enterprise,1000609.75,Closed Lost,lost,Competitor,Omitted,0,2023-03-26,2023-05-26,2023-06-02,0,,,,2023-05-20,Champion; Economic Buyer,Wren Thupor,Inbound,Vantleigh,USD
+O000256,Veiskpoint,Pell Seijia,SMB,67413.97,Closed Lost,lost,Price,Omitted,0,2023-03-27,2023-04-26,2023-04-25,1,,,,2023-04-07,Champion; Economic Buyer,Sian Laxtal,Partner,,USD
+O000257,Touridge AG,Yves Dosult,SMB,74000,Closed Lost,lost,Missing feature,Omitted,0,2023-03-28,2023-04-24,2023-04-25,0,,,,2023-04-01,Champion; Economic Buyer,,Outbound,,USD
+O000258,Drigrove BV,Bryn Bevei,SMB,65046,Closed Lost,lost,Competitor,Omitted,0,2023-04-01,2023-04-27,2023-05-06,0,,,,2023-04-10,Champion; Economic Buyer,,Inbound,Orrimoor,USD
+O000259,Dosshia BV,Joss Praxrom,Enterprise,1272398.79,Closed Won,won,,Closed,100,2023-04-01,2023-06-15,2023-06-25,0,,,,2023-04-21,Champion; Economic Buyer,Zev Doultleix,Partner,,USD
+O000260,Guford,Joss Praxrom,SMB,68672,Closed Lost,lost,Missing feature,Omitted,0,2023-04-01,2023-04-22,2023-04-12,1,,,,2023-04-07,Champion; Economic Buyer,Rafe Theircian,Partner,,USD
+O000261,Womark,Joss Praxrom,Enterprise,2909584,Closed Won,won,,Closed,100,2023-04-01,2023-05-22,2023-05-20,1,,,,2023-04-06,Champion; Economic Buyer,Tamsin Riskpro,Inbound,,USD
+O000262,Jiarstack,Milo Steltpruss,Mid-market,115945.2,Closed Lost,lost,Timing,Omitted,0,2023-04-03,2023-05-30,2023-06-02,0,,,,2023-04-06,Champion; Economic Buyer,Rhea Therdre,Inbound,,USD
+O000263,Baltgyn plc,Hollis Grundpyr,Mid-market,161999.2,Closed Won,won,,Closed,100,2023-04-03,2023-06-23,2023-05-18,1,,,,2023-05-18,Champion; Economic Buyer,Amos Kehy,Inbound,,USD
+O000264,Bumere GmbH,Dorin Quathlaelt,SMB,73999.99,Closed Lost,lost,No budget,Omitted,0,2023-04-03,2023-05-12,2023-04-24,1,,,,2023-04-18,Champion; Economic Buyer,Pia Fialfouss,Partner,Brightwold,USD
+O000265,Loskloft SA,Keld Fethpryrn,Mid-market,207465.36,Closed Lost,lost,Competitor,Omitted,0,2023-04-06,2023-04-28,2023-05-03,0,,,,2023-04-28,Champion; Economic Buyer,Perrin Taethyl,Inbound,Tamberlyn,USD
+O000266,Devridge,Keld Fethpryrn,Mid-market,166341.6,Closed Won,won,,Closed,100,2023-04-13,2023-05-18,2023-05-10,1,,,,2023-04-18,Champion; Economic Buyer,,Partner,,USD
+O000267,Rergate Inc,Pell Seijia,SMB,62234,Closed Lost,lost,Timing,Omitted,0,2023-04-14,2023-06-24,2023-06-04,1,,,,2023-04-24,Champion; Economic Buyer,Yves Zondmae,Partner,,USD
+O000268,Haerkport AG,Keld Fethpryrn,Mid-market,122568.8,Closed Lost,lost,Price,Omitted,0,2023-04-16,2023-06-30,2023-07-06,0,,,,2023-06-09,Champion; Economic Buyer,Esmé Ziathosk,Outbound,,USD
+O000269,Farkridge BV,Bea Weinteis,SMB,93597.8,Closed Won,won,,Closed,100,2023-04-30,2023-06-08,2023-06-17,0,,,,2023-05-20,Champion; Economic Buyer,Ulla Grethpand,Inbound,,USD
+O000270,Noline plc,Joss Praxrom,Enterprise,167999.83,Closed Lost,lost,Competitor,Omitted,0,2023-05-02,2023-12-29,2023-09-17,2,,,,2023-05-05,Champion; Economic Buyer,Yara Veixstoul,Outbound,Orrimoor,USD
+O000271,Myprorn,Joss Praxrom,Mid-market,142114.4,Closed Lost,lost,Timing,Omitted,0,2023-05-02,2023-06-11,2023-06-09,1,,,,2023-05-06,Champion; Economic Buyer,Cass Draxstein,Inbound,,USD
+O000272,Prialoft,Joss Praxrom,SMB,75908.8,Closed Lost,lost,No budget,Omitted,0,2023-05-02,2023-07-20,2023-07-17,1,,,,2023-05-24,Champion; Economic Buyer,Jory Caxcu,Inbound,Vantleigh,USD
+O000273,Zaemford,Joss Praxrom,Mid-market,184701.2,Closed Lost,lost,Missing feature,Omitted,0,2023-05-02,2023-05-25,2023-05-29,0,,,,2023-05-13,Champion; Economic Buyer,Wilf Quejen,Outbound,,USD
+O000274,Houxkisk Oy,Joss Praxrom,Mid-market,275599.79,Closed Lost,lost,Price,Omitted,0,2023-05-02,2023-06-04,2023-06-05,0,,,,2023-05-04,Champion; Economic Buyer,Ivo Curfiav,Inbound,Quessant,USD
+O000275,Meirtou Ltd,Yves Dosult,SMB,69476.39,Closed Won,won,,Closed,100,2023-05-02,2023-10-09,2023-07-29,2,,,,2023-06-13,Champion; Economic Buyer,Ugo Myrzork,Partner,,USD
+O000276,Zorkmere plc,Vida Piazus,Enterprise,699002.58,Closed Won,won,,Closed,100,2023-05-02,2023-06-15,2023-06-13,1,,,,2023-05-08,Champion; Economic Buyer,Yara Shaexbrir,Outbound,,USD
+O000277,Shilcraft GmbH,Dorin Quathlaelt,SMB,110540.62,Closed Won,won,,Closed,100,2023-05-02,2023-06-10,2023-06-20,0,,,,2023-05-10,Champion; Economic Buyer,Pell Quiamle,Outbound,,USD
+O000278,Steissbys Ltd,Joss Praxrom,Enterprise,711749.92,Closed Won,won,,Closed,100,2023-05-02,2023-06-12,2023-06-11,1,,,,2023-05-09,Champion; Economic Buyer,Téo Sheskgroul,Outbound,,USD
+O000279,Vendport,Bea Weinteis,SMB,74000,Closed Lost,lost,Missing feature,Omitted,0,2023-05-04,2023-05-18,2023-05-12,1,,,,2023-05-06,Champion; Economic Buyer,Alder Zylfy,Inbound,,USD
+O000280,Heifield Ltd,Bryn Bevei,SMB,65860,Closed Lost,lost,No decision,Omitted,0,2023-05-12,2023-06-16,2023-06-16,0,,,,2023-05-26,Champion; Economic Buyer,Sable Thourol,Outbound,,USD
+O000281,Heistack Ltd,Yves Dosult,SMB,28080,Closed Won,won,,Closed,100,2023-05-17,2023-06-03,2023-05-26,1,,,,2023-05-21,Champion; Economic Buyer,Rook Shesae,Inbound,Fernbrook,USD
+O000282,Josdry GmbH,Rook Wivsty,Mid-market,139171.68,Closed Lost,lost,No decision,Omitted,0,2023-05-18,2023-06-18,2023-06-22,0,,,,2023-05-22,Champion; Economic Buyer,Alder Nawul,Inbound,,USD
+O000283,Wumvale LLC,Pell Seijia,SMB,65564,Closed Won,won,,Closed,100,2023-05-25,2023-08-15,2023-08-14,1,,,,2023-06-19,Champion; Economic Buyer,Odo Jaernjind,Event,,USD
+O000284,Grestack Pty Ltd,Joss Praxrom,Mid-market,136533.6,Closed Lost,lost,No decision,Omitted,0,2023-06-02,2023-07-10,2023-06-29,1,,,,2023-06-07,Champion; Economic Buyer,Xan Taethu,Inbound,,USD
+O000285,Gavbase BV,Joss Praxrom,SMB,66822,Closed Lost,lost,Champion left,Omitted,0,2023-06-02,2023-07-04,2023-07-01,1,,,,2023-06-16,Champion; Economic Buyer,Hale Reindgia,Outbound,,USD
+O000286,Rafield,Ilse Caewiask,SMB,64380,Closed Lost,lost,No decision,Omitted,0,2023-06-02,2023-10-06,2023-10-07,0,,,,2023-06-04,Champion; Economic Buyer,Ada Sobrou,Partner,,USD
+O000287,Waefield,Joss Praxrom,Enterprise,506844,Closed Won,won,,Closed,100,2023-06-02,2023-08-08,2023-07-07,1,,,,2023-06-10,Champion; Economic Buyer,Rhea Traltdraeth,Partner,,USD
+O000288,Thostack BV,Ilse Caewiask,SMB,96547.2,Closed Won,won,,Closed,100,2023-06-02,2023-10-17,2023-09-22,1,,,,2023-07-22,Champion; Economic Buyer,Liv Toupryn,Event,Brightwold,USD
+O000289,Troupoint,Joss Praxrom,Enterprise,682516.78,Closed Won,won,,Closed,100,2023-06-02,2023-07-21,2023-07-23,0,,,,2023-06-14,Champion; Economic Buyer,,Outbound,,USD
+O000290,Drucraft,Dorin Quathlaelt,SMB,80189.96,Closed Won,won,,Closed,100,2023-06-02,2023-07-23,2023-07-24,0,,,,2023-07-21,Champion; Economic Buyer,Lark Stypril,Partner,,USD
+O000291,Raecraft Pty Ltd,Ilse Caewiask,SMB,76423.99,Closed Won,won,,Closed,100,2023-06-02,2023-08-06,2023-08-15,0,,,,2023-07-05,Champion; Economic Buyer,Fia Riarkcia,Partner,,USD
+O000292,Caexhub,Joss Praxrom,SMB,74000,Closed Won,won,,Closed,100,2023-06-02,2023-08-31,2023-08-26,1,,,,2023-06-25,Champion; Economic Buyer,Noor Thaenshyv,Outbound,,USD
+O000293,Pruxwial Inc,Joss Praxrom,Enterprise,1071600,Closed Won,won,,Closed,100,2023-06-02,2023-08-20,2023-08-23,0,,,,2023-06-26,Champion; Economic Buyer,Moss Quynoul,Partner,,USD
+O000294,Bandbalt Pty Ltd,Joss Praxrom,Enterprise,925111.2,Closed Won,won,,Closed,100,2023-06-02,2023-07-27,2023-07-09,1,,,,2023-06-25,Champion; Economic Buyer,Cass Staethgeilt,Event,,USD
+O000295,Peibum BV,Bea Weinteis,SMB,73999.99,Closed Lost,lost,Missing feature,Omitted,0,2023-06-13,2023-08-15,2023-08-17,0,,,,2023-06-14,Champion; Economic Buyer,Vida Hurkork,Outbound,Orrimoor,USD
+O000296,Tirpre,Rook Wivsty,Mid-market,321483.6,Closed Won,won,,Closed,100,2023-06-18,2023-10-20,2023-09-11,2,,,,2023-07-11,Champion; Economic Buyer,Jory Noudim,Outbound,,USD
+O000297,Steissbys Ltd,Joss Praxrom,Enterprise,242175.74,Closed Won,won,,Closed,100,2023-06-28,2023-08-11,2023-08-14,0,,,,2023-06-29,Champion; Economic Buyer,Téo Sheskgroul,Outbound,Orrimoor,USD
+O000298,Pampoint plc,Joss Praxrom,SMB,16580,Closed Won,won,,Closed,100,2023-06-29,2023-08-19,2023-08-26,0,,,,2023-07-17,Champion; Economic Buyer,Moss Fefiar,Event,,USD
+O000299,Lucraft Pty Ltd,Zev Posknaesk,Enterprise,979015.31,Closed Won,won,,Closed,100,2023-07-01,2023-10-04,2023-09-29,1,,,,2023-07-02,Champion; Economic Buyer,Ugo Treimgreith,Inbound,,USD
+O000300,Stiassmuth,Dorin Quathlaelt,SMB,60457.97,Closed Won,won,,Closed,100,2023-07-01,2023-07-25,2023-07-31,0,,,,2023-07-08,Champion; Economic Buyer,Sable Bouskpraern,Outbound,,USD
+O000301,Quursei GmbH,Vida Piazus,Enterprise,2920345.3,Closed Won,won,,Closed,100,2023-07-02,2023-08-31,2023-08-30,1,,,,2023-08-03,Champion; Economic Buyer,,Outbound,,USD
+O000302,Troci,Joss Praxrom,Enterprise,1077678,Closed Won,won,,Closed,100,2023-07-02,2023-08-25,2023-08-14,1,,,,2023-07-03,Champion; Economic Buyer,Téo Boge,Event,,USD
+O000303,Zeloft,Ilse Faessu,SMB,99698.8,Closed Lost,lost,Missing feature,Omitted,0,2023-07-02,2023-08-21,2023-08-10,1,,,,2023-08-03,Champion; Economic Buyer,Vero Paesusk,Inbound,Fernbrook,USD
+O000304,Rissloft Pty Ltd,Joss Praxrom,SMB,97162.8,Closed Lost,lost,Price,Omitted,0,2023-07-02,2023-07-23,2023-07-26,0,,,,2023-07-03,Champion; Economic Buyer,Zev Trouzy,Outbound,,USD
+O000305,Meirnquo Pty Ltd,Joss Praxrom,SMB,70058.8,Closed Lost,lost,Champion left,Omitted,0,2023-07-02,2023-08-23,2023-08-29,0,,,,2023-07-28,Champion; Economic Buyer,Faro Theindpa,Inbound,Quessant,USD
+O000306,Giarsty,Dorin Griahy,Enterprise,1308706.82,Closed Lost,lost,Price,Omitted,0,2023-07-03,2023-10-14,2023-10-13,1,,,,2023-08-03,Champion; Economic Buyer,Fenn Stunend,Outbound,Brightwold,USD
+O000307,Joford,Bea Weinteis,SMB,74000,Closed Lost,lost,Timing,Omitted,0,2023-07-05,2023-08-09,2023-08-14,0,,,,2023-07-12,Champion; Economic Buyer,Elin Nudu,Inbound,,USD
+O000308,Stustho,Soren Pyrnquirk,Mid-market,136856.1,Closed Lost,lost,Champion left,Omitted,0,2023-07-09,2023-09-05,2023-09-04,1,,,,2023-08-12,Champion; Economic Buyer,,Outbound,Orrimoor,USD
+O000309,Douford,Esmé Pougres,Enterprise,844178.4,Closed Lost,lost,Price,Omitted,0,2023-07-09,2023-11-04,2023-11-06,0,,,,2023-07-12,Champion; Economic Buyer,Soren Praessro,Partner,,USD
+O000310,Cyford Pty Ltd,Joss Praxrom,Enterprise,319693.33,Closed Lost,lost,Timing,Omitted,0,2023-07-09,2023-08-24,2023-08-22,1,,,,2023-07-12,Champion; Economic Buyer,Noor Dibae,Outbound,,USD
+O000311,Kypruth,Hollis Grundpyr,Mid-market,183751.86,Closed Won,won,,Closed,100,2023-07-13,2023-12-13,2023-12-11,1,,,,2023-09-28,Champion; Economic Buyer,Tove Rarktrys,Outbound,,USD
+O000312,Driaport,Dorin Griahy,Enterprise,1088455.2,Closed Won,won,,Closed,100,2023-07-15,2023-12-16,2023-12-15,1,,,,2023-10-23,Champion; Economic Buyer,Jory Cougei,Event,,USD
+O000313,Prolworks,Ilse Caewiask,SMB,74000,Closed Lost,lost,No budget,Omitted,0,2023-07-15,2023-09-09,2023-09-06,1,,,,2023-08-04,Champion; Economic Buyer,,Inbound,,USD
+O000314,Kongrove,Rook Wivsty,Mid-market,176886,Closed Won,won,,Closed,100,2023-07-15,2023-10-18,2023-09-06,1,,,,2023-07-20,Champion; Economic Buyer,,Inbound,,USD
+O000315,Pixgrove,Yves Dosult,SMB,25059.89,Closed Won,won,,Closed,100,2023-07-18,2023-10-04,2023-09-29,1,,,,2023-08-12,Champion; Economic Buyer,Inès Thouthdaer,Inbound,,USD
+O000316,Brusline,Vida Piazus,Enterprise,1156400,Closed Won,won,,Closed,100,2023-07-21,2023-12-04,2023-12-08,0,,,,2023-10-01,Champion; Economic Buyer,,Inbound,,USD
+O000317,Quimridge,Sian Bratria,SMB,14399.99,Closed Won,won,,Closed,100,2023-07-23,2023-08-30,2023-08-15,1,,,,2023-08-02,Champion; Economic Buyer,Zuri Stuxsath,Event,,USD
+O000318,Turmere LLC,Bryn Bevei,SMB,65415.97,Closed Lost,lost,Competitor,Omitted,0,2023-07-29,2023-08-23,2023-08-23,0,,,,2023-08-19,Champion; Economic Buyer,Zuri Prundvolt,Outbound,Brightwold,USD
+O000319,Fosspoint Inc,Yves Dosult,SMB,68746,Closed Lost,lost,Timing,Omitted,0,2023-07-30,2023-09-10,2023-09-09,1,,,,2023-07-31,Champion; Economic Buyer,Pia Miaxden,Event,Brightwold,USD
+O000320,Braerkcraft Pty Ltd,Sian Bratria,SMB,55726,Closed Won,won,,Closed,100,2023-07-31,2023-10-20,2023-09-11,1,,,,2023-08-10,Champion; Economic Buyer,Ugo Lasvov,Event,,USD
+O000321,Tiamei,Yves Dosult,SMB,71526,Closed Lost,lost,Timing,Omitted,0,2023-08-02,2023-08-31,2023-09-06,0,,,,2023-08-04,Champion; Economic Buyer,Edda Geissjiask,Outbound,,USD
+O000322,Wapoint,Orin Misshei,Mid-market,229246.06,Closed Lost,lost,No decision,Omitted,0,2023-08-02,2023-09-28,2023-09-14,1,,,,2023-08-13,Champion; Economic Buyer,,Inbound,,USD
+O000323,Trandcraft SA,Kit Miatis,Mid-market,254823.2,Closed Won,won,,Closed,100,2023-08-02,2023-10-11,2023-09-07,1,,,,2023-10-05,Champion; Economic Buyer,Wren Naetrend,Outbound,,USD
+O000324,Preixford plc,Ilse Faessu,SMB,67710,Closed Won,won,,Closed,100,2023-08-02,2023-10-06,2023-10-14,0,,,,2023-08-07,Champion; Economic Buyer,Vale Mundneth,Outbound,,USD
+O000325,Graeloft AG,Joss Praxrom,Mid-market,88334.24,Closed Won,won,,Closed,100,2023-08-02,2023-10-29,2023-11-04,0,,,,2023-08-29,Champion; Economic Buyer,Yves Farsten,Inbound,,USD
+O000326,Breiridge Inc,Joss Praxrom,SMB,77997.6,Closed Won,won,,Closed,100,2023-08-02,2023-10-06,2023-10-08,0,,,,2023-08-08,Champion; Economic Buyer,,Outbound,,USD
+O000327,Tyndport GmbH,Jory Pravark,SMB,118814.8,Closed Won,won,,Closed,100,2023-08-02,2023-10-03,2023-09-29,1,,,,2023-09-08,Champion; Economic Buyer,Ulla Monraer,Event,Orrimoor,USD
+O000328,Sistou AG,Joss Praxrom,Enterprise,556730.43,Closed Won,won,,Closed,100,2023-08-02,2023-10-20,2023-10-17,1,,,,2023-09-05,Champion; Economic Buyer,Joss Jouvfound,Inbound,,USD
+O000329,Thouvdreth,Orin Misshei,Mid-market,213749.2,Closed Won,won,,Closed,100,2023-08-02,2023-10-19,2023-10-26,0,,,,2023-09-21,Champion; Economic Buyer,Zara Kernpryv,Outbound,,USD
+O000330,Pampoint plc,Joss Praxrom,SMB,68802.8,Closed Won,won,,Closed,100,2023-08-02,2023-10-15,2023-10-14,1,,,,2023-08-25,Champion; Economic Buyer,Moss Fefiar,Event,,USD
+O000331,Routhridge,Bea Weinteis,SMB,63954,Closed Lost,lost,Champion left,Omitted,0,2023-08-03,2023-09-30,2023-09-06,1,,,,2023-09-10,Champion; Economic Buyer,,Inbound,,USD
+O000332,Focan,Lene Gate,Mid-market,175629.49,Closed Won,won,,Closed,100,2023-08-03,2023-10-30,2023-11-03,0,,,,2023-09-16,Champion; Economic Buyer,Milo Quarhes,Outbound,,USD
+O000333,Mendgate GmbH,Esmé Pougres,Enterprise,1030489.2,Closed Lost,lost,Price,Omitted,0,2023-08-06,2023-10-12,2023-09-23,1,,,,2023-08-31,Champion; Economic Buyer,Ivo Buthquousk,Partner,,USD
+O000334,Tiport,Keld Fethpryrn,Mid-market,183773.1,Closed Lost,lost,Timing,Omitted,0,2023-08-08,2023-09-02,2023-08-21,1,,,,2023-08-24,Champion; Economic Buyer,Perrin Fyltviask,Inbound,,USD
+O000335,Nouford GmbH,Zev Posknaesk,Enterprise,783409.58,Closed Lost,lost,Price,Omitted,0,2023-08-09,2023-11-12,2023-11-15,0,,,,2023-09-27,Champion; Economic Buyer,Tove Paethda,Inbound,,USD
+O000336,Viahub GmbH,Jory Pravark,SMB,74236.83,Closed Lost,lost,No decision,Omitted,0,2023-08-10,2023-09-08,2023-09-15,0,,,,2023-08-17,Champion; Economic Buyer,Mael Taendlou,Outbound,,USD
+O000337,Dreipoint BV,Ada Pranquou,Mid-market,458182.8,Closed Lost,lost,No decision,Omitted,0,2023-08-11,2023-12-08,2023-10-13,1,,,,2023-08-26,Champion; Economic Buyer,,Inbound,,USD
+O000338,Bryltmere,Bryn Bevei,SMB,65046,Closed Lost,lost,Missing feature,Omitted,0,2023-08-13,2023-09-25,2023-09-25,0,,,,2023-08-14,Champion; Economic Buyer,,Outbound,Brightwold,USD
+O000339,Tianhub plc,Wren Stodi,Enterprise,644388.8,Closed Lost,lost,Missing feature,Omitted,0,2023-08-13,2023-12-07,2023-12-07,0,,,,2023-09-21,Champion; Economic Buyer,Wren Briarzou,Event,,USD
+O000340,Lunpa,Orin Misshei,Mid-market,128522,Closed Won,won,,Closed,100,2023-08-18,2023-10-20,2023-10-27,0,,,,2023-10-18,Champion; Economic Buyer,Bram Rothe,Event,,USD
+O000341,Timark Oy,Joss Praxrom,SMB,74000,Closed Lost,lost,Price,Omitted,0,2023-09-01,2023-10-18,2023-10-16,1,,,,2023-09-04,Champion; Economic Buyer,Pell Zurkmond,Outbound,,USD
+O000342,Staessport Inc,Joss Praxrom,SMB,91036.8,Closed Lost,lost,Missing feature,Omitted,0,2023-09-01,2023-11-11,2023-10-11,1,,,,2023-09-29,Champion; Economic Buyer,Wren Riasmein,Outbound,,USD
+O000343,Sathfam,Joss Praxrom,Enterprise,619554,Closed Won,won,,Closed,100,2023-09-01,2023-12-15,2023-12-20,0,,,,2023-10-04,Champion; Economic Buyer,Una Baequou,Inbound,,USD
+O000344,Houdrim GmbH,Pell Seijia,SMB,64602.01,Closed Lost,lost,Champion left,Omitted,0,2023-09-01,2023-10-24,2023-10-08,1,,,,2023-09-21,Champion; Economic Buyer,Otto Zeivthiss,Inbound,Tamberlyn,USD
+O000345,Gaere,Jory Pravark,SMB,97202,Closed Lost,lost,Champion left,Omitted,0,2023-09-03,2023-10-21,2023-10-30,0,,,,2023-09-14,Champion; Economic Buyer,Dace Wowia,Inbound,,USD
+O000346,Ceisstae,Bea Weinteis,SMB,65564,Closed Won,won,,Closed,100,2023-09-11,2023-11-19,2023-11-03,1,,,,2023-10-30,Champion; Economic Buyer,Ada Vobae,Outbound,,USD
+O000347,Foworks,Dorin Quathlaelt,SMB,63640,Closed Lost,lost,Missing feature,Omitted,0,2023-09-12,2023-10-18,2023-10-10,1,,,,2023-09-18,Champion; Economic Buyer,Bram Brivy,Partner,,USD
+O000348,Greinhub Inc,Pell Seijia,SMB,61197.98,Closed Won,won,,Closed,100,2023-09-18,2023-11-05,2023-11-09,0,,,,2023-10-02,Champion; Economic Buyer,Amos Shialkev,Event,,USD
+O000349,Lycraft,Orin Misshei,Mid-market,168400,Closed Lost,lost,Champion left,Omitted,0,2023-09-20,2023-11-14,2023-11-14,0,,,,2023-09-30,Champion; Economic Buyer,Ilse Fybriam,Partner,,USD
+O000350,Thostack BV,Ilse Caewiask,SMB,29696,Closed Lost,lost,Competitor,Omitted,0,2023-09-24,2023-10-06,2023-10-01,1,,,,2023-09-28,Champion; Economic Buyer,Liv Toupryn,Partner,Fernbrook,USD
+O000351,Thaegate BV,Lene Gate,Mid-market,184620.07,Closed Lost,lost,No budget,Omitted,0,2023-09-25,2024-02-24,2024-02-19,1,,,,2023-10-02,Champion; Economic Buyer,Keld Heirim,Inbound,Brightwold,USD
+O000352,Haewell,Vida Piazus,Enterprise,926880.4,Closed Lost,lost,No decision,Omitted,0,2023-09-25,2024-03-17,2024-03-21,0,,,,2023-10-16,Champion; Economic Buyer,Soren Markdrou,Event,,USD
+O000353,Progrove Inc,Rhea Thuvtath,Mid-market,161999.9,Closed Lost,lost,Champion left,Omitted,0,2023-09-30,2023-12-09,2023-11-22,1,,,,2023-10-29,Champion; Economic Buyer,Vida Zyxlum,Partner,,USD
+O000354,Pralou,Joss Praxrom,Mid-market,215377.6,Closed Lost,lost,Competitor,Omitted,0,2023-10-02,2023-11-14,2023-11-02,1,,,,2023-11-10,Champion; Economic Buyer,Esmé Tiamour,Inbound,Brightwold,USD
+O000355,Joussbound BV,Vida Piazus,Enterprise,580861.6,Closed Won,won,,Closed,100,2023-10-02,2023-11-29,2023-11-11,1,,,,2023-10-15,Champion; Economic Buyer,,Outbound,Tamberlyn,USD
+O000356,Styrkbro,Milo Coukur,Enterprise,1423937.18,Closed Won,won,,Closed,100,2023-10-02,2023-12-10,2023-11-13,1,,,,2023-11-02,Champion; Economic Buyer,Rafe Timfia,Partner,,USD
+O000357,Peiltridge BV,Joss Praxrom,Enterprise,908185.75,Closed Won,won,,Closed,100,2023-10-02,2023-12-16,2023-11-16,2,,,,2023-10-04,Champion; Economic Buyer,Nell Taerkguss,Outbound,,USD
+O000358,Triagate,Joss Praxrom,Mid-market,75600,Closed Won,won,,Closed,100,2023-10-02,2023-12-26,2024-01-01,0,,,,2023-10-28,Champion; Economic Buyer,,Outbound,,USD
+O000359,Mavjur Oy,Ada Pranquou,Mid-market,178582.8,Closed Won,won,,Closed,100,2023-10-02,2023-12-05,2023-12-13,0,,,,2023-10-10,Champion; Economic Buyer,Cass Meishern,Inbound,,USD
+O000360,Ruvale plc,Dorin Quathlaelt,SMB,125356,Closed Lost,lost,No budget,Omitted,0,2023-10-03,2023-11-30,2023-12-04,0,,,,2023-10-26,Champion; Economic Buyer,Quin Vyqua,Inbound,,USD
+O000361,Souvhub,Esmé Pougres,Enterprise,659315.54,Closed Lost,lost,Competitor,Omitted,0,2023-10-05,2023-12-26,2023-12-26,0,,,,2023-11-30,Champion; Economic Buyer,Cass Maequorn,Outbound,Brightwold,USD
+O000362,Womark,Joss Praxrom,Enterprise,372220,Closed Lost,lost,Competitor,Omitted,0,2023-10-08,2023-12-13,2023-12-14,0,,,,2023-10-27,Champion; Economic Buyer,Tamsin Riskpro,Inbound,Quessant,USD
+O000363,Sirvale Ltd,Bryn Bevei,SMB,74000,Closed Won,won,,Closed,100,2023-10-10,2023-12-06,2023-12-14,0,,,,2023-10-16,Champion; Economic Buyer,Ada Quosria,Partner,,USD
+O000364,Laxga Inc,Wren Stodi,Enterprise,961977.6,Closed Lost,lost,No budget,Omitted,0,2023-10-11,2024-09-19,2024-06-23,1,,,,2024-07-10,Champion; Economic Buyer,Gale Zondmyx,Partner,,USD
+O000365,Stultna LLC,Rook Wivsty,Mid-market,207599.86,Closed Lost,lost,Champion left,Omitted,0,2023-10-12,2023-11-20,2023-11-23,0,,,,2023-11-19,Champion; Economic Buyer,Greer Peisssia,Inbound,,USD
+O000366,Hulworks SA,Dorin Quathlaelt,SMB,68154,Closed Lost,lost,No decision,Omitted,0,2023-10-12,2023-11-15,2023-11-04,1,,,,2023-10-13,Champion; Economic Buyer,Wren Feltgyl,Partner,,USD
+O000367,Hivale,Ilse Caewiask,SMB,67704.4,Closed Lost,lost,Price,Omitted,0,2023-10-14,2023-11-16,2023-11-07,1,,,,2023-10-17,Champion; Economic Buyer,Yuki Raxsiv,Event,,USD
+O000368,Shyvale,Bea Weinteis,SMB,70151.98,Closed Lost,lost,Missing feature,Omitted,0,2023-10-20,2023-11-05,2023-11-09,0,,,,2023-10-20,Champion; Economic Buyer,Greer Steiquax,Outbound,,USD
+O000369,Fossbase plc,Vida Grecaer,SMB,62146.03,Closed Won,won,,Closed,100,2023-10-22,2023-11-20,2023-11-27,0,,,,2023-10-26,Champion; Economic Buyer,Ugo Quornshe,Inbound,,USD
+O000370,Priagrourk,Ilse Caewiask,SMB,64972,Closed Lost,lost,Champion left,Omitted,0,2023-11-02,2023-11-26,2023-12-05,0,,,,2023-11-11,Champion; Economic Buyer,Téo Veimsty,Outbound,,USD
+O000371,Lithje,Joss Praxrom,Enterprise,1037042.83,Closed Won,won,,Closed,100,2023-11-02,2023-12-13,2023-12-13,0,,,,2023-12-13,Champion; Economic Buyer,Tamsin Gampria,Inbound,,USD
+O000372,Vynnysk Ltd,Joss Praxrom,Mid-market,270316.8,Closed Lost,lost,No decision,Omitted,0,2023-11-02,2023-12-09,2023-11-24,1,,,,2023-11-18,Champion; Economic Buyer,Alder Wondwym,Event,,USD
+O000373,Baelline,Dorin Quathlaelt,SMB,76112.4,Closed Won,won,,Closed,100,2023-11-02,2023-11-28,2023-11-16,1,,,,2023-11-07,Champion; Economic Buyer,Yves Rolqua,Outbound,,USD
+O000374,Tyridge LLC,Vida Grecaer,SMB,74000,Closed Won,won,,Closed,100,2023-11-02,2023-12-25,2023-12-10,1,,,,2023-12-18,Champion; Economic Buyer,Edda Kaeskoult,Inbound,,USD
+O000375,Vaxpryrn BV,Milo Steltpruss,Mid-market,218388.8,Closed Lost,lost,Champion left,Omitted,0,2023-11-04,2024-01-21,2023-12-23,1,,,,2023-11-15,Champion; Economic Buyer,,Inbound,Orrimoor,USD
+O000376,Jugryr,Jory Pravark,SMB,26613.52,Closed Lost,lost,Champion left,Omitted,0,2023-11-05,2023-11-14,2023-11-14,0,,,,2023-11-07,Champion; Economic Buyer,Liv Graevbri,Event,,USD
+O000377,Veissty BV,Rook Wivsty,Mid-market,171599.89,Closed Lost,lost,No decision,Omitted,0,2023-11-06,2023-12-02,2023-11-30,1,,,,2023-11-08,Champion; Economic Buyer,,Inbound,,USD
+O000378,Wivei Oy,Rhea Thuvtath,Mid-market,190285.2,Closed Lost,lost,Timing,Omitted,0,2023-11-08,2024-06-05,2024-06-11,0,,,,2024-04-29,Champion; Economic Buyer,Gale Staendte,Partner,,USD
+O000379,Boridge Ltd,Wren Stodi,Enterprise,813430.8,Closed Won,won,,Closed,100,2023-11-11,2024-05-26,2024-04-06,2,,,,2023-11-13,Champion; Economic Buyer,Ivo Tialtdin,Inbound,,USD
+O000380,Brundloft GmbH,Ilse Faessu,SMB,68449.97,Closed Lost,lost,Champion left,Omitted,0,2023-11-13,2024-01-05,2024-01-14,0,,,,2023-11-14,Champion; Economic Buyer,Moss Tialourn,Inbound,,USD
+O000381,Luprei,Vida Grecaer,SMB,65119.98,Closed Lost,lost,Price,Omitted,0,2023-11-15,2023-12-09,2023-12-16,0,,,,2023-11-27,Champion; Economic Buyer,Ilse Brodyv,Partner,,USD
+O000382,Gonmere,Milo Steltpruss,Mid-market,169279.2,Closed Lost,lost,Missing feature,Omitted,0,2023-11-24,2024-02-07,2024-02-17,0,,,,2023-12-02,Champion; Economic Buyer,Noor Thosdia,Inbound,,USD
+O000383,Teiloft,Bryn Bevei,SMB,73999.99,Closed Lost,lost,No decision,Omitted,0,2023-11-26,2023-12-28,2024-01-02,0,,,,2023-11-29,Champion; Economic Buyer,Esmé Lotaes,Inbound,,USD
+O000384,Caexridge,Sian Bratria,SMB,72152,Closed Lost,lost,Missing feature,Omitted,0,2023-11-26,2024-01-12,2024-01-09,1,,,,2023-12-04,Champion; Economic Buyer,Sian Shouxvol,Partner,Fernbrook,USD
+O000385,Prilcia Oy,Sian Bratria,SMB,82269.52,Closed Lost,lost,No budget,Omitted,0,2023-11-28,2023-12-17,2023-12-11,1,,,,2023-12-06,Champion; Economic Buyer,Noor Jerkpri,Partner,Tamberlyn,USD
+O000386,Fyssia,Ilse Caewiask,SMB,81453.6,Closed Lost,lost,No budget,Omitted,0,2023-12-01,2024-02-08,2024-02-09,0,,,,2023-12-05,Champion; Economic Buyer,Pia Thouji,Event,,USD
+O000387,Firhub,Joss Praxrom,SMB,73554,Closed Lost,lost,Price,Omitted,0,2023-12-01,2023-12-30,2024-01-03,0,,,,2023-12-11,Champion; Economic Buyer,Vale Faelga,Outbound,,USD
+O000388,Foutro,Joss Praxrom,Enterprise,825658.76,Closed Won,won,,Closed,100,2023-12-01,2023-12-26,2023-12-16,1,,,,2023-12-02,Champion; Economic Buyer,Sian Cisstei,Partner,,USD
+O000389,Weicraft,Zev Posknaesk,Enterprise,902519.69,Closed Won,won,,Closed,100,2023-12-01,2024-02-23,2024-01-27,1,,,,2023-12-05,Champion; Economic Buyer,Wren Kiahusk,Partner,,USD
+O000390,Shomark,Ilse Faessu,SMB,77782.5,Closed Lost,lost,Champion left,Omitted,0,2023-12-01,2024-01-09,2024-01-17,0,,,,2023-12-01,Champion; Economic Buyer,Dov Lourlym,Inbound,,USD
+O000391,Couworks,Vida Grecaer,SMB,77543.2,Closed Lost,lost,No budget,Omitted,0,2023-12-01,2024-01-18,2024-01-13,1,,,,2024-01-07,Champion; Economic Buyer,Bram Fotryr,Inbound,,USD
+O000392,Sylline Oy,Milo Steltpruss,Mid-market,367872.4,Closed Won,won,,Closed,100,2023-12-01,2024-02-03,2024-02-03,0,,,,2023-12-15,Champion; Economic Buyer,,Inbound,,USD
+O000393,Thouvale,Soren Pyrnquirk,Mid-market,168954.64,Closed Won,won,,Closed,100,2023-12-01,2024-01-05,2023-12-24,1,,,,2023-12-08,Champion; Economic Buyer,Pia Thexco,Outbound,,USD
+O000394,Cyford Pty Ltd,Joss Praxrom,Enterprise,1108611.22,Closed Won,won,,Closed,100,2023-12-01,2024-04-05,2024-02-17,1,,,,2023-12-12,Champion; Economic Buyer,Noor Dibae,Outbound,,USD
+O000395,Thaltstack,Bea Weinteis,SMB,79648.8,Closed Lost,lost,Timing,Omitted,0,2023-12-04,2024-01-01,2023-12-30,1,,,,2023-12-05,Champion; Economic Buyer,,Outbound,,USD
+O000396,Putouth,Vida Grecaer,SMB,69708.01,Closed Won,won,,Closed,100,2023-12-07,2024-01-13,2024-01-09,1,,,,2024-01-09,Champion; Economic Buyer,,Outbound,,USD
+O000397,Feincraft,Dorin Griahy,Enterprise,1415136.28,Closed Lost,lost,Missing feature,Omitted,0,2023-12-07,2024-04-22,2024-04-24,0,,,,2023-12-09,Champion; Economic Buyer,Tamsin Heissthol,Inbound,,USD
+O000398,Womark,Joss Praxrom,Enterprise,321308,Closed Lost,lost,Timing,Omitted,0,2023-12-10,2024-05-03,2024-04-28,1,,,,2023-12-20,Champion; Economic Buyer,Tamsin Riskpro,Partner,Tamberlyn,USD
+O000399,Pruxwial Inc,Joss Praxrom,Enterprise,267472.8,Closed Lost,lost,Champion left,Omitted,0,2023-12-11,2024-03-19,2024-03-03,1,,,,2024-02-09,Champion; Economic Buyer,Moss Quynoul,Inbound,,USD
+O000400,Biasscraft LLC,Jory Pravark,SMB,73999.99,Closed Lost,lost,Missing feature,Omitted,0,2023-12-15,2024-01-06,2024-01-06,0,,,,2023-12-22,Champion; Economic Buyer,,Outbound,,USD
+O000401,Drucraft,Dorin Quathlaelt,SMB,17056.88,Closed Won,won,,Closed,100,2023-12-15,2024-01-06,2024-01-02,1,,,,2023-12-30,Champion; Economic Buyer,Lark Stypril,Inbound,,USD
+O000402,Hiltport,Vida Piazus,Enterprise,927999.6,Closed Won,won,,Closed,100,2023-12-16,2024-06-07,2024-06-07,0,,,,2024-01-25,Champion; Economic Buyer,Ugo Therbyl,Outbound,,USD
+O000403,Zilvale SA,Ada Pranquou,Mid-market,188568,Closed Lost,lost,No budget,Omitted,0,2023-12-19,2024-01-23,2024-01-19,1,,,,2024-01-01,Champion; Economic Buyer,Wilf Naese,Outbound,Fernbrook,USD
+O000404,Jaexbase,Ilse Caewiask,SMB,106683.2,Closed Lost,lost,No decision,Omitted,0,2023-12-28,2024-01-28,2024-01-17,1,,,,2024-01-03,Champion; Economic Buyer,Soren Siabrun,Partner,,USD
+O000405,Wumere plc,Ilse Caewiask,Enterprise,796089.6,Closed Lost,lost,No budget,Omitted,0,2023-12-28,2024-04-07,2024-02-23,1,,,,2023-12-28,Champion; Economic Buyer,Calla Treizom,Inbound,Fernbrook,USD
+O000406,Raendworks Inc,Inès Preitraess,Mid-market,143307.6,Closed Won,won,,Closed,100,2023-12-29,2024-03-20,2024-03-25,0,,,,2024-03-01,Champion; Economic Buyer,Milo Hussbaeth,Inbound,,USD
+O000407,Peiwousk Oy,Sian Bratria,SMB,63196,Closed Lost,lost,Champion left,Omitted,0,2024-01-01,2024-02-03,2024-01-18,1,,,,2024-01-08,Champion; Economic Buyer,,Partner,,USD
+O000408,Wumere plc,Ilse Caewiask,Enterprise,1367598.7,Closed Won,won,,Closed,100,2024-01-01,2024-05-03,2024-05-10,0,,,,2024-03-05,Champion; Economic Buyer,Calla Treizom,Inbound,,USD
+O000409,Zianshian,Milo Steltpruss,Mid-market,301337.2,Closed Lost,lost,Price,Omitted,0,2024-01-01,2024-03-09,2024-03-09,0,,,,2024-01-28,Champion; Economic Buyer,Liv Vourpreis,Inbound,,USD
+O000410,Lefield,Vida Grecaer,SMB,69041.99,Closed Won,won,,Closed,100,2024-01-07,2024-02-09,2024-02-07,1,,,,2024-01-10,Champion; Economic Buyer,Bram Zothtiarn,Inbound,,USD
+O000411,Provpass Ltd,Vida Grecaer,SMB,66007.99,Closed Won,won,,Closed,100,2024-01-07,2024-02-01,2024-02-04,0,,,,2024-01-13,Champion; Economic Buyer,Calla Nytraerk,Outbound,Quessant,USD
+O000412,Fibryth,Joss Praxrom,Enterprise,316799.68,Closed Lost,lost,No decision,Omitted,0,2024-01-09,2024-02-24,2024-02-27,0,,,,2024-01-14,Champion; Economic Buyer,Mael Keirkwiark,Event,,USD
+O000413,Maemmark,Milo Steltpruss,Mid-market,162669.6,Closed Lost,lost,Timing,Omitted,0,2024-01-11,2024-05-07,2024-05-05,1,,,,2024-01-12,Champion; Economic Buyer,Rhea Cavvas,Inbound,,USD
+O000414,Lygrove,Dorin Griahy,Enterprise,881328,Closed Won,won,,Closed,100,2024-01-29,2024-05-12,2024-05-08,1,,,,2024-03-11,Champion; Economic Buyer,Calla Drycei,Inbound,,USD
+O000415,Holtmark,Joss Praxrom,Mid-market,160400,Closed Lost,lost,No decision,Omitted,0,2024-01-31,2024-03-26,2024-02-29,2,,,,2024-02-04,Champion; Economic Buyer,Nyla Voulfiar,Inbound,,USD
+O000416,Heistack Ltd,Yves Dosult,SMB,101480,Closed Lost,lost,Timing,Omitted,0,2024-01-31,2024-03-09,2024-03-05,1,,,,2024-02-04,Champion; Economic Buyer,,Inbound,,USD
+O000417,Fibryth,Joss Praxrom,Enterprise,1460310.64,Closed Won,won,,Closed,100,2024-01-31,2024-04-13,2024-04-18,0,,,,2024-03-05,Champion; Economic Buyer,Mael Keirkwiark,Inbound,,USD
+O000418,Quimridge,Sian Bratria,SMB,80369.88,Closed Lost,lost,No budget,Omitted,0,2024-01-31,2024-03-02,2024-02-26,1,,,,2024-02-25,Champion; Economic Buyer,Zuri Stuxsath,Partner,,USD
+O000419,Leiwell BV,Rook Wivsty,Mid-market,232218,Closed Won,won,,Closed,100,2024-01-31,2024-04-04,2024-03-09,1,,,,2024-02-10,Champion; Economic Buyer,,Inbound,,USD
+O000420,Fyssia,Ilse Caewiask,SMB,18720,Closed Won,won,,Closed,100,2024-02-01,2024-03-04,2024-02-17,1,,,,2024-02-12,Champion; Economic Buyer,Pia Thouji,Event,,USD
+O000421,Myjorn,Hollis Grundpyr,Mid-market,139941.36,Closed Lost,lost,Price,Omitted,0,2024-02-04,2024-05-08,2024-03-31,1,,,,2024-04-09,Champion; Economic Buyer,Zev Huthstoul,Inbound,Orrimoor,USD
+O000422,Verkhub,Yves Dosult,SMB,60754,Closed Lost,lost,No decision,Omitted,0,2024-02-05,2024-04-18,2024-04-21,0,,,,2024-04-14,Champion; Economic Buyer,,Outbound,Brightwold,USD
+O000423,Zeindwe,Jory Pravark,SMB,73031.2,Closed Lost,lost,No decision,Omitted,0,2024-02-06,2024-04-13,2024-04-09,1,,,,2024-02-08,Champion; Economic Buyer,Gil Cynshuv,Outbound,,USD
+O000424,Joussbound BV,Vida Piazus,Enterprise,341508.8,Closed Won,won,,Closed,100,2024-02-16,2024-05-07,2024-04-11,1,,,,2024-03-18,Champion; Economic Buyer,Fia Grurngi,Inbound,Tamberlyn,USD
+O000425,Shouvale LLC,Dorin Griahy,Enterprise,971594.4,Closed Lost,lost,Champion left,Omitted,0,2024-02-17,2024-05-01,2024-04-08,2,,,,2024-02-20,Champion; Economic Buyer,,Inbound,,USD
+O000426,Hiworks,Dorin Quathlaelt,SMB,66748.01,Closed Lost,lost,No budget,Omitted,0,2024-02-18,2024-03-30,2024-03-19,1,,,,2024-02-29,Champion; Economic Buyer,Alder Jaetra,Event,,USD
+O000427,Leithwae,Bea Weinteis,SMB,65490,Closed Lost,lost,No decision,Omitted,0,2024-02-21,2024-04-08,2024-04-04,1,,,,2024-02-21,Champion; Economic Buyer,Wyn Zipe,Inbound,Orrimoor,USD
+O000428,Memmere LLC,Dorin Griahy,Enterprise,415068.66,Closed Lost,lost,No budget,Omitted,0,2024-02-22,2024-07-12,2024-05-29,1,,,,2024-03-21,Champion; Economic Buyer,,Inbound,Brightwold,USD
+O000429,Peidov,Pell Seijia,SMB,66082,Closed Lost,lost,Competitor,Omitted,0,2024-02-23,2024-03-19,2024-03-06,1,,,,2024-03-14,Champion; Economic Buyer,Dace Zildi,Outbound,Fernbrook,USD
+O000430,Pixgrove,Yves Dosult,SMB,17659.23,Closed Won,won,,Closed,100,2024-02-25,2024-03-12,2024-03-22,0,,,,2024-02-27,Champion; Economic Buyer,Inès Thouthdaer,Inbound,,USD
+O000431,Mixpoint Ltd,Ilse Faessu,SMB,65040.8,Closed Lost,lost,Competitor,Omitted,0,2024-03-02,2024-04-27,2024-04-02,1,,,,2024-03-04,Champion; Economic Buyer,Esmé Batre,Inbound,Fernbrook,USD
+O000432,Noline plc,Joss Praxrom,Enterprise,1625486.02,Closed Won,won,,Closed,100,2024-03-02,2024-04-01,2024-03-22,1,,,,2024-03-28,Champion; Economic Buyer,Yara Veixstoul,Inbound,,USD
+O000433,Peithmere,Keld Fethpryrn,Mid-market,145999.92,Closed Lost,lost,No budget,Omitted,0,2024-03-02,2024-05-04,2024-04-24,1,,,,2024-04-10,Champion; Economic Buyer,,Outbound,,USD
+O000434,Treswell plc,Zev Posknaesk,Enterprise,780694.4,Closed Won,won,,Closed,100,2024-03-02,2024-05-07,2024-04-16,1,,,,2024-04-07,Champion; Economic Buyer,Vida Faevmae,Partner,,USD
+O000435,Pixgrove,Yves Dosult,SMB,103739.76,Closed Lost,lost,No budget,Omitted,0,2024-03-02,2024-04-17,2024-04-13,1,,,,2024-04-11,Champion; Economic Buyer,Inès Thouthdaer,Event,,USD
+O000436,Devridge,Keld Fethpryrn,Mid-market,174761.39,Closed Won,won,,Closed,100,2024-03-02,2024-04-29,2024-05-04,0,,,,2024-03-28,Champion; Economic Buyer,Dov Tougaev,Outbound,,USD
+O000437,Vossford Pty Ltd,Rook Wivsty,Mid-market,236289.71,Closed Won,won,,Closed,100,2024-03-03,2024-05-26,2024-05-21,1,,,,2024-03-21,Champion; Economic Buyer,Wyn Kolbo,Outbound,,USD
+O000438,Keirnport,Wren Stodi,Enterprise,691899.6,Closed Lost,lost,No budget,Omitted,0,2024-03-05,2024-04-23,2024-04-20,1,,,,2024-03-15,Champion; Economic Buyer,,Inbound,,USD
+O000439,Sedrisk,Hollis Grundpyr,Mid-market,246598.42,Closed Lost,lost,Missing feature,Omitted,0,2024-03-08,2024-04-30,2024-05-02,0,,,,2024-04-19,Champion; Economic Buyer,Yves Toumsiask,Outbound,Vantleigh,USD
+O000440,Banport,Bea Weinteis,SMB,59348,Closed Lost,lost,Price,Omitted,0,2024-03-25,2024-05-04,2024-05-02,1,,,,2024-04-06,Champion; Economic Buyer,,Outbound,,USD
+O000441,Jaevful BV,Vida Grecaer,SMB,70004,Closed Won,won,,Closed,100,2024-03-27,2024-10-03,2024-09-28,1,,,,2024-06-25,Champion; Economic Buyer,Nell Kyxquult,Outbound,,USD
+O000442,Lucraft Pty Ltd,Zev Posknaesk,Enterprise,329269.28,Closed Lost,lost,Competitor,Omitted,0,2024-03-29,2024-06-20,2024-06-30,0,,,,2024-04-19,Champion; Economic Buyer,Ugo Treimgreith,Inbound,Quessant,USD
+O000443,Zurkgrove,Vida Piazus,Enterprise,1365300,Closed Won,won,,Closed,100,2024-03-31,2024-08-27,2024-08-27,0,,,,2024-05-17,Champion; Economic Buyer,Zara Giade,Partner,,USD
+O000444,Shivloft,Ivo Nyxquei,Mid-market,297752.4,Closed Lost,lost,Price,Omitted,0,2024-04-01,2024-06-05,2024-05-23,1,,,,2024-05-06,Champion; Economic Buyer,Cass Rourfia,Inbound,,USD
+O000445,Womark,Joss Praxrom,Enterprise,2909860.8,Closed Won,won,,Closed,100,2024-04-01,2024-06-03,2024-05-29,1,,,,2024-04-04,Champion; Economic Buyer,Tamsin Riskpro,Outbound,,USD
+O000446,Farkridge BV,Bea Weinteis,SMB,96732.6,Closed Lost,lost,Timing,Omitted,0,2024-04-01,2024-05-25,2024-05-20,1,,,,2024-04-23,Champion; Economic Buyer,Ulla Grethpand,Inbound,,USD
+O000447,Dosshia BV,Joss Praxrom,Enterprise,1272121.6,Closed Won,won,,Closed,100,2024-04-01,2024-06-11,2024-06-09,1,,,,2024-04-04,Champion; Economic Buyer,,Inbound,,USD
+O000448,Baltgyn plc,Hollis Grundpyr,Mid-market,166708.8,Closed Won,won,,Closed,100,2024-04-01,2024-06-14,2024-05-28,1,,,,2024-04-30,Champion; Economic Buyer,Amos Kehy,Outbound,,USD
+O000449,Daelousk,Sian Bratria,SMB,65342,Closed Lost,lost,No budget,Omitted,0,2024-04-12,2024-06-07,2024-06-12,0,,,,2024-04-14,Champion; Economic Buyer,Cass Fiskgael,Event,,USD
+O000450,Sewell,Hollis Grundpyr,Mid-market,210820.85,Closed Won,won,,Closed,100,2024-04-14,2024-06-21,2024-05-27,1,,,,2024-04-16,Champion; Economic Buyer,Ugo Kerntrerk,Inbound,Vantleigh,USD
+O000451,Rurndan AG,Pell Seijia,SMB,79200,Closed Lost,lost,Champion left,Omitted,0,2024-04-26,2024-06-16,2024-06-04,1,,,,2024-04-27,Champion; Economic Buyer,Una Quoty,Inbound,,USD
+O000452,Fegri,Vida Grecaer,SMB,73999.99,Closed Lost,lost,Missing feature,Omitted,0,2024-04-27,2024-05-28,2024-05-15,1,,,,2024-05-04,Champion; Economic Buyer,Liv Kyjarn,Event,,USD
+O000453,Doworks LLC,Yves Dosult,SMB,70892,Closed Lost,lost,No budget,Omitted,0,2024-04-27,2024-07-12,2024-06-18,2,,,,2024-05-18,Champion; Economic Buyer,Kaia Bresbreis,Inbound,,USD
+O000454,Tilhub,Joss Praxrom,Enterprise,860400,Closed Won,won,,Closed,100,2024-05-02,2024-06-14,2024-05-25,1,,,,2024-05-05,Champion; Economic Buyer,Nell Daefia,Partner,,USD
+O000455,Breiridge Inc,Joss Praxrom,SMB,69412,Closed Lost,lost,Timing,Omitted,0,2024-05-02,2024-06-06,2024-06-10,0,,,,2024-05-23,Champion; Economic Buyer,,Inbound,,USD
+O000456,Shilcraft GmbH,Dorin Quathlaelt,SMB,116089.88,Closed Lost,lost,No budget,Omitted,0,2024-05-02,2024-07-01,2024-06-29,1,,,,2024-05-28,Champion; Economic Buyer,Pell Quiamle,Outbound,Vantleigh,USD
+O000457,Steissbys Ltd,Joss Praxrom,Enterprise,906913.47,Closed Won,won,,Closed,100,2024-05-02,2024-07-07,2024-06-15,1,,,,2024-05-12,Champion; Economic Buyer,Téo Sheskgroul,Outbound,Quessant,USD
+O000458,Zorkmere plc,Vida Piazus,Enterprise,720091.48,Closed Won,won,,Closed,100,2024-05-02,2024-07-30,2024-08-09,0,,,,2024-05-03,Champion; Economic Buyer,Yara Shaexbrir,Inbound,,USD
+O000459,Stiassmuth,Dorin Quathlaelt,SMB,63936,Closed Lost,lost,Champion left,Omitted,0,2024-05-02,2024-06-11,2024-06-09,1,,,,2024-05-03,Champion; Economic Buyer,Sable Bouskpraern,Outbound,Orrimoor,USD
+O000460,Meirtou Ltd,Yves Dosult,SMB,71374.78,Closed Lost,lost,Timing,Omitted,0,2024-05-02,2024-06-01,2024-05-29,1,,,,2024-05-05,Champion; Economic Buyer,Ugo Myrzork,Partner,,USD
+O000461,Ziawell Ltd,Ilse Faessu,SMB,69189.98,Closed Won,won,,Closed,100,2024-05-06,2024-06-17,2024-05-27,2,,,,2024-05-29,Champion; Economic Buyer,Cora Morlen,Partner,,USD
+O000462,Bemmark,Ilse Faessu,SMB,74000,Closed Lost,lost,No budget,Omitted,0,2024-05-07,2024-06-18,2024-06-17,1,,,,2024-05-17,Champion; Economic Buyer,Fia Nodra,Partner,,USD
+O000463,Vassstack,Bea Weinteis,SMB,62234,Closed Lost,lost,Champion left,Omitted,0,2024-05-10,2024-07-04,2024-07-14,0,,,,2024-06-08,Champion; Economic Buyer,Rhea Kianaex,Inbound,,USD
+O000464,Treindline,Jory Pravark,SMB,65045.99,Closed Lost,lost,Timing,Omitted,0,2024-05-11,2024-05-26,2024-05-23,1,,,,2024-05-15,Champion; Economic Buyer,Wilf Jiski,Outbound,Orrimoor,USD
+O000465,Troupoint,Joss Praxrom,Enterprise,323640.46,Closed Won,won,,Closed,100,2024-05-21,2024-08-02,2024-08-04,0,,,,2024-05-29,Champion; Economic Buyer,Gil Sousklysk,Inbound,Tamberlyn,USD
+O000466,Thougate plc,Soren Pyrnquirk,Mid-market,119279.78,Closed Won,won,,Closed,100,2024-05-22,2024-08-17,2024-08-27,0,,,,2024-06-15,Champion; Economic Buyer,,Partner,,USD
+O000467,Traehub,Orin Misshei,Mid-market,222453.06,Closed Lost,lost,Timing,Omitted,0,2024-05-24,2024-07-22,2024-07-31,0,,,,2024-07-09,Champion; Economic Buyer,Keld Wevev,Partner,,USD
+O000468,Cixport,Dorin Griahy,Enterprise,446800,Closed Lost,lost,Timing,Omitted,0,2024-05-26,2024-11-02,2024-10-28,1,,,,2024-05-27,Champion; Economic Buyer,Wren Feinquiav,Inbound,,USD
+O000469,Thouvale,Soren Pyrnquirk,Mid-market,56716.33,Closed Won,won,,Closed,100,2024-05-29,2024-08-18,2024-07-15,1,,,,2024-06-17,Champion; Economic Buyer,Pia Thexco,Partner,,USD
+O000470,Drucraft,Dorin Quathlaelt,SMB,19310.34,Closed Won,won,,Closed,100,2024-05-31,2024-08-20,2024-08-23,0,,,,2024-06-03,Champion; Economic Buyer,Lark Stypril,Inbound,Tamberlyn,USD
+O000471,Mivstack,Yves Dosult,SMB,62826,Closed Lost,lost,Competitor,Omitted,0,2024-06-01,2024-07-10,2024-07-11,0,,,,2024-06-04,Champion; Economic Buyer,Wilf Kadraeth,Event,Quessant,USD
+O000472,Belttri Inc,Lene Gate,Mid-market,133999.93,Closed Lost,lost,Missing feature,Omitted,0,2024-06-02,2024-07-01,2024-06-28,1,,,,2024-06-07,Champion; Economic Buyer,Pell Dryltpraeth,Inbound,,USD
+O000473,Thiathport,Dorin Quathlaelt,SMB,69856,Closed Lost,lost,No budget,Omitted,0,2024-06-02,2024-07-01,2024-06-20,1,,,,2024-07-01,Champion; Economic Buyer,Kaia Luthbrei,Partner,Tamberlyn,USD
+O000474,Jugryr,Jory Pravark,SMB,67932,Closed Lost,lost,Price,Omitted,0,2024-06-02,2024-07-10,2024-07-09,1,,,,2024-06-19,Champion; Economic Buyer,Liv Graevbri,Inbound,,USD
+O000475,Troupoint,Joss Praxrom,Enterprise,716701.24,Closed Won,won,,Closed,100,2024-06-02,2024-08-06,2024-07-10,1,,,,2024-06-19,Champion; Economic Buyer,Gil Sousklysk,Event,,USD
+O000476,Bandbalt Pty Ltd,Joss Praxrom,Enterprise,971600,Closed Won,won,,Closed,100,2024-06-02,2024-08-31,2024-09-07,0,,,,2024-07-02,Champion; Economic Buyer,,Inbound,,USD
+O000477,Raecraft Pty Ltd,Ilse Caewiask,SMB,78773.88,Closed Lost,lost,Champion left,Omitted,0,2024-06-02,2024-07-02,2024-07-10,0,,,,2024-06-04,Champion; Economic Buyer,,Partner,,USD
+O000478,Waefield,Joss Praxrom,Enterprise,522415.52,Closed Won,won,,Closed,100,2024-06-02,2024-10-18,2024-10-13,1,,,,2024-06-04,Champion; Economic Buyer,Rhea Traltdraeth,Inbound,,USD
+O000479,Wumvale LLC,Pell Seijia,SMB,68154,Closed Lost,lost,No budget,Omitted,0,2024-06-02,2024-07-19,2024-07-10,1,,,,2024-07-12,Champion; Economic Buyer,Odo Jaernjind,Outbound,,USD
+O000480,Pruxwial Inc,Joss Praxrom,Enterprise,1125107.2,Closed Won,won,,Closed,100,2024-06-02,2024-07-24,2024-06-28,1,,,,2024-06-22,Champion; Economic Buyer,Moss Quynoul,Inbound,,USD
+O000481,Caexhub,Joss Praxrom,SMB,77666.4,Closed Lost,lost,Missing feature,Omitted,0,2024-06-02,2024-07-15,2024-07-16,0,,,,2024-06-30,Champion; Economic Buyer,,Inbound,Fernbrook,USD
+O000482,Thostack BV,Ilse Caewiask,SMB,99253.2,Closed Lost,lost,No budget,Omitted,0,2024-06-02,2024-07-23,2024-07-07,1,,,,2024-06-20,Champion; Economic Buyer,Liv Toupryn,Inbound,,USD
+O000483,Kaehub Ltd,Lene Gate,Mid-market,113021.65,Closed Won,won,,Closed,100,2024-06-03,2024-10-16,2024-10-24,0,,,,2024-07-26,Champion; Economic Buyer,Hale Poltdund,Inbound,,USD
+O000484,Graltcraft,Bryn Bevei,SMB,57275.97,Closed Lost,lost,Timing,Omitted,0,2024-06-07,2024-07-05,2024-07-01,1,,,,2024-06-27,Champion; Economic Buyer,Quin Foumbeind,Partner,,USD
+O000485,Seivline,Keld Fethpryrn,Mid-market,280126,Closed Won,won,,Closed,100,2024-06-10,2024-10-03,2024-09-03,2,,,,2024-07-05,Champion; Economic Buyer,Wilf Sourpiark,Outbound,,USD
+O000486,Caerkford GmbH,Joss Praxrom,Enterprise,221465.6,Closed Lost,lost,No budget,Omitted,0,2024-06-15,2024-07-31,2024-08-04,0,,,,2024-06-16,Champion; Economic Buyer,Dace Pisgei,Inbound,,USD
+O000487,Zynpilt,Wren Stodi,Enterprise,552266.4,Closed Lost,lost,Missing feature,Omitted,0,2024-06-18,2024-12-02,2024-09-11,1,,,,2024-07-10,Champion; Economic Buyer,Noor Droskquaend,Inbound,,USD
+O000488,Merwell,Vida Piazus,Enterprise,835120,Closed Lost,lost,Missing feature,Omitted,0,2024-06-19,2024-08-31,2024-08-31,0,,,,2024-08-07,Champion; Economic Buyer,Calla Gouxjouth,Inbound,,USD
+O000489,Riline,Bea Weinteis,SMB,79921.62,Closed Won,won,,Closed,100,2024-06-26,2024-08-16,2024-08-24,0,,,,2024-08-05,Champion; Economic Buyer,Keld Thycy,Inbound,,USD
+O000490,Wahub,Lene Gate,Mid-market,138700.8,Closed Won,won,,Closed,100,2024-06-27,2024-08-26,2024-09-02,0,,,,2024-07-05,Champion; Economic Buyer,Dace Trialtkuv,Partner,,USD
+O000491,Pimford Ltd,Dorin Quathlaelt,SMB,73999.99,Closed Lost,lost,Competitor,Omitted,0,2024-06-28,2024-08-05,2024-07-24,1,,,,2024-07-03,Champion; Economic Buyer,,Inbound,Quessant,USD
+O000492,Boridge Ltd,Wren Stodi,Enterprise,275676.8,Closed Won,won,,Closed,100,2024-06-28,2024-10-11,2024-09-24,1,,,,2024-07-19,Champion; Economic Buyer,Ivo Tialtdin,Outbound,,USD
+O000493,Fyltpoint plc,Wren Stodi,Enterprise,1065550.53,Closed Lost,lost,Missing feature,Omitted,0,2024-07-02,2024-08-21,2024-08-24,0,,,,2024-08-12,Champion; Economic Buyer,Odo Bouje,Inbound,,USD
+O000494,Pouridge,Joss Praxrom,SMB,90306,Closed Lost,lost,Missing feature,Omitted,0,2024-07-02,2024-08-21,2024-08-20,1,,,,2024-07-09,Champion; Economic Buyer,Fia Tryja,Outbound,,USD
+O000495,Quursei GmbH,Vida Piazus,Enterprise,3065997,Closed Won,won,,Closed,100,2024-07-02,2024-10-10,2024-10-12,0,,,,2024-07-06,Champion; Economic Buyer,Wren Thournpoum,Inbound,,USD
+O000496,Nimere,Ilse Faessu,Enterprise,468800,Closed Won,won,,Closed,100,2024-07-03,2024-10-11,2024-10-12,0,,,,2024-08-01,Champion; Economic Buyer,Orin Tavdalt,Inbound,,USD
+O000497,Haltgriark,Dorin Griahy,Enterprise,716082.01,Closed Lost,lost,Competitor,Omitted,0,2024-07-05,2024-10-02,2024-10-03,0,,,,2024-07-26,Champion; Economic Buyer,Odo Wyrsel,Inbound,Orrimoor,USD
+O000498,Hywell,Vida Piazus,Enterprise,947378.8,Closed Lost,lost,Price,Omitted,0,2024-07-06,2024-10-03,2024-09-30,1,,,,2024-07-20,Champion; Economic Buyer,,Outbound,,USD
+O000499,Siarmark,Esmé Pougres,Enterprise,827599.24,Closed Lost,lost,Missing feature,Omitted,0,2024-07-07,2024-09-12,2024-08-18,2,,,,2024-07-09,Champion; Economic Buyer,,Inbound,Orrimoor,USD
+O000500,Shoundbralt Ltd,Bea Weinteis,SMB,74000,Closed Won,won,,Closed,100,2024-07-08,2024-11-20,2024-11-15,1,,,,2024-07-22,Champion; Economic Buyer,Rhea Bradaern,Inbound,,USD
+O000501,Praethyrk,Rook Wivsty,Mid-market,153999.91,Closed Won,won,,Closed,100,2024-07-09,2024-10-03,2024-10-13,0,,,,2024-09-01,Champion; Economic Buyer,Sian Stiartaem,Inbound,,USD
+O000502,Caeford,Yves Dosult,SMB,67562,Closed Lost,lost,Champion left,Omitted,0,2024-07-09,2024-08-21,2024-08-19,1,,,,2024-08-18,Champion; Economic Buyer,Greer Dexpa,Inbound,,USD
+O000503,Wousquoul Pty Ltd,Rook Wivsty,Mid-market,171529.2,Closed Lost,lost,Champion left,Omitted,0,2024-07-11,2024-09-19,2024-09-14,1,,,,2024-07-11,Champion; Economic Buyer,,Outbound,,USD
+O000504,Kypruth,Hollis Grundpyr,Mid-market,92045.29,Closed Lost,lost,Missing feature,Omitted,0,2024-07-14,2024-11-12,2024-11-13,0,,,,2024-08-18,Champion; Economic Buyer,Tove Rarktrys,Event,,USD
+O000505,Viarloft plc,Jory Pravark,SMB,71114,Closed Lost,lost,No decision,Omitted,0,2024-07-20,2024-09-05,2024-08-14,2,,,,2024-08-07,Champion; Economic Buyer,Ulla Vianen,Outbound,Orrimoor,USD
+O000506,Stoxgate plc,Rhea Thuvtath,Mid-market,198237.2,Closed Won,won,,Closed,100,2024-07-21,2024-10-16,2024-10-17,0,,,,2024-10-09,Champion; Economic Buyer,Liv Shiandsoum,Inbound,,USD
+O000507,Faevmark,Ilse Faessu,SMB,68820,Closed Won,won,,Closed,100,2024-07-21,2024-10-09,2024-10-04,1,,,,2024-08-01,Champion; Economic Buyer,Noor Diathdei,Inbound,,USD
+O000508,Vundridge,Sian Bratria,SMB,73999.99,Closed Lost,lost,Competitor,Omitted,0,2024-07-27,2024-09-14,2024-08-21,1,,,,2024-08-31,Champion; Economic Buyer,Alder Tianou,Inbound,Quessant,USD
+O000509,Jasgryr,Ilse Faessu,SMB,70004,Closed Lost,lost,No budget,Omitted,0,2024-07-30,2024-09-21,2024-09-20,1,,,,2024-08-15,Champion; Economic Buyer,Vero Galttrei,Inbound,Brightwold,USD
+O000510,Tandshis AG,Jory Pravark,SMB,64009.99,Closed Lost,lost,No decision,Omitted,0,2024-07-31,2024-09-27,2024-09-04,1,,,,2024-08-11,Champion; Economic Buyer,Milo Gryrncouss,Inbound,,USD
+O000511,Keiltvu Oy,Joss Praxrom,SMB,69819.62,Closed Lost,lost,Timing,Omitted,0,2024-08-02,2024-09-09,2024-09-19,0,,,,2024-08-17,Champion; Economic Buyer,Pell Guldi,Partner,,USD
+O000512,Praetharn,Ilse Faessu,Mid-market,270799.79,Closed Lost,lost,No decision,Omitted,0,2024-08-02,2024-08-28,2024-09-07,0,,,,2024-08-07,Champion; Economic Buyer,Bea Driskdrork,Partner,Fernbrook,USD
+O000513,Tipoint,Joss Praxrom,SMB,73999.99,Closed Lost,lost,No decision,Omitted,0,2024-08-02,2024-09-06,2024-08-22,1,,,,2024-08-21,Champion; Economic Buyer,Kaia Pruskvaeth,Outbound,,USD
+O000514,Tyndport GmbH,Jory Pravark,SMB,118800,Closed Lost,lost,Missing feature,Omitted,0,2024-08-02,2024-10-07,2024-10-04,1,,,,2024-08-04,Champion; Economic Buyer,,Inbound,,USD
+O000515,Preixford plc,Ilse Faessu,SMB,69557.2,Closed Won,won,,Closed,100,2024-08-02,2024-10-06,2024-10-01,1,,,,2024-08-23,Champion; Economic Buyer,Vale Mundneth,Inbound,,USD
+O000516,Breiridge Inc,Joss Praxrom,SMB,81681.6,Closed Won,won,,Closed,100,2024-08-02,2024-10-12,2024-09-14,1,,,,2024-08-16,Champion; Economic Buyer,Noor Greissgrult,Event,Quessant,USD
+O000517,Trandcraft SA,Kit Miatis,Mid-market,256734,Closed Won,won,,Closed,100,2024-08-02,2024-10-12,2024-09-12,2,,,,2024-08-17,Champion; Economic Buyer,Wren Naetrend,Inbound,,USD
+O000518,Pampoint plc,Joss Praxrom,SMB,69013.2,Closed Won,won,,Closed,100,2024-08-02,2024-10-04,2024-10-08,0,,,,2024-08-03,Champion; Economic Buyer,,Event,,USD
+O000519,Thouvdreth,Orin Misshei,Mid-market,224577.6,Closed Won,won,,Closed,100,2024-08-02,2024-10-11,2024-10-17,0,,,,2024-08-03,Champion; Economic Buyer,,Outbound,Orrimoor,USD
+O000520,Tirpre,Rook Wivsty,Mid-market,337278,Closed Won,won,,Closed,100,2024-08-02,2024-10-06,2024-09-20,1,,,,2024-09-15,Champion; Economic Buyer,Jory Noudim,Outbound,,USD
+O000521,Braerkcraft Pty Ltd,Sian Bratria,SMB,67192,Closed Won,won,,Closed,100,2024-08-02,2024-10-20,2024-10-17,1,,,,2024-10-01,Champion; Economic Buyer,Ugo Lasvov,Inbound,,USD
+O000522,Sistou AG,Joss Praxrom,Enterprise,584596.68,Closed Won,won,,Closed,100,2024-08-02,2024-10-26,2024-10-08,1,,,,2024-08-21,Champion; Economic Buyer,Joss Jouvfound,Outbound,,USD
+O000523,Lunpa,Orin Misshei,Mid-market,132400,Closed Won,won,,Closed,100,2024-08-02,2024-10-05,2024-10-09,0,,,,2024-08-10,Champion; Economic Buyer,Bram Rothe,Inbound,,USD
+O000524,Graeloft AG,Joss Praxrom,Mid-market,92772.98,Closed Won,won,,Closed,100,2024-08-02,2024-10-07,2024-10-17,0,,,,2024-08-08,Champion; Economic Buyer,,Partner,,USD
+O000525,Naefei,Keld Fethpryrn,Mid-market,174729.86,Closed Won,won,,Closed,100,2024-08-03,2024-11-09,2024-09-21,2,,,,2024-10-02,Champion; Economic Buyer,Sable Roxwei,Inbound,,USD
+O000526,Nouzu GmbH,Bryn Bevei,SMB,74000,Closed Won,won,,Closed,100,2024-08-10,2024-10-18,2024-09-25,2,,,,2024-10-06,Champion; Economic Buyer,Quin Praezy,Outbound,,USD
+O000527,Quiagate LLC,Ilse Faessu,SMB,72998.85,Closed Lost,lost,Competitor,Omitted,0,2024-08-17,2024-09-30,2024-10-08,0,,,,2024-08-17,Champion; Economic Buyer,,Inbound,Quessant,USD
+O000528,Viador,Esmé Pougres,Enterprise,537200,Closed Lost,lost,No budget,Omitted,0,2024-08-20,2024-10-27,2024-10-08,1,,,,2024-09-22,Champion; Economic Buyer,Greer Vupru,Inbound,,USD
+O000529,Foutro,Joss Praxrom,Enterprise,257183.42,Closed Lost,lost,No decision,Omitted,0,2024-08-21,2024-10-10,2024-10-15,0,,,,2024-08-26,Champion; Economic Buyer,Sian Cisstei,Inbound,,USD
+O000530,Warnhub,Joss Praxrom,Enterprise,348195.2,Closed Lost,lost,No decision,Omitted,0,2024-08-23,2024-10-25,2024-10-30,0,,,,2024-09-15,Champion; Economic Buyer,Liv Mourtre,Outbound,Quessant,USD
+O000531,Thaehub SA,Jory Pravark,SMB,64379.97,Closed Lost,lost,No decision,Omitted,0,2024-08-27,2024-09-13,2024-09-04,1,,,,2024-09-01,Champion; Economic Buyer,Rook Beirkcou,Event,,USD
+O000532,Graeloft AG,Joss Praxrom,Mid-market,93881.11,Closed Lost,lost,Missing feature,Omitted,0,2024-08-27,2024-09-25,2024-09-30,0,,,,2024-08-31,Champion; Economic Buyer,,Outbound,,USD
+O000533,Houthloft,Zev Posknaesk,Enterprise,726827.76,Closed Lost,lost,Price,Omitted,0,2024-08-31,2025-03-21,2025-03-28,0,,,,2024-10-18,Champion; Economic Buyer,,Outbound,,USD
+O000534,Greinhub Inc,Pell Seijia,SMB,61254.18,Closed Lost,lost,No decision,Omitted,0,2024-09-01,2024-09-27,2024-09-27,0,,,,2024-09-17,Champion; Economic Buyer,Amos Shialkev,Event,,USD
+O000535,Ceisstae,Bea Weinteis,SMB,74000,Closed Lost,lost,Champion left,Omitted,0,2024-09-01,2024-10-03,2024-10-09,0,,,,2024-09-04,Champion; Economic Buyer,Ada Vobae,Inbound,,USD
+O000536,Fossbase plc,Vida Grecaer,SMB,68449.97,Closed Lost,lost,Champion left,Omitted,0,2024-09-01,2024-09-30,2024-09-20,1,,,,2024-09-30,Champion; Economic Buyer,Ugo Quornshe,Outbound,,USD
+O000537,Sathfam,Joss Praxrom,Enterprise,619659.2,Closed Won,won,,Closed,100,2024-09-01,2024-10-17,2024-10-24,0,,,,2024-09-07,Champion; Economic Buyer,Una Baequou,Inbound,,USD
+O000538,Draemia AG,Pell Seijia,SMB,74000,Closed Lost,lost,Champion left,Omitted,0,2024-09-06,2024-10-16,2024-10-06,1,,,,2024-09-12,Champion; Economic Buyer,Xan Tirhourk,Inbound,Quessant,USD
+O000539,Fimhub Oy,Bryn Bevei,SMB,66526,Closed Won,won,,Closed,100,2024-09-10,2024-10-11,2024-10-07,1,,,,2024-09-29,Champion; Economic Buyer,Sian Stunhae,Event,,USD
+O000540,Broumu Ltd,Esmé Pougres,Enterprise,510850.71,Closed Won,won,,Closed,100,2024-09-18,2025-10-23,2025-10-29,0,,,,2025-08-30,Champion; Economic Buyer,Pia Zashilt,Partner,,USD
+O000541,Vilmeth,Wren Stodi,Enterprise,1024429.81,Closed Won,won,,Closed,100,2024-09-20,2024-12-13,2024-11-12,2,,,,2024-10-02,Champion; Economic Buyer,Ugo Wiali,Event,,USD
+O000542,Huhub,Jory Pravark,SMB,73999.99,Closed Lost,lost,No decision,Omitted,0,2024-09-26,2024-10-17,2024-10-20,0,,,,2024-09-26,Champion; Economic Buyer,Noor Lilshym,Inbound,Brightwold,USD
+O000543,Wundridge Inc,Hollis Grundpyr,Mid-market,193921.2,Closed Lost,lost,Timing,Omitted,0,2024-10-01,2024-10-28,2024-10-16,1,,,,2024-10-06,Champion; Economic Buyer,,Partner,Orrimoor,USD
+O000544,Graeloft AG,Joss Praxrom,Mid-market,158386.29,Closed Lost,lost,No decision,Omitted,0,2024-10-02,2024-10-31,2024-11-03,0,,,,2024-10-05,Champion; Economic Buyer,,Event,Quessant,USD
+O000545,Luhub,Jory Pravark,SMB,73999.99,Closed Won,won,,Closed,100,2024-10-02,2024-11-13,2024-10-31,1,,,,2024-10-09,Champion; Economic Buyer,Vida Piatri,Outbound,,USD
+O000546,Joussbound BV,Vida Piazus,Enterprise,922000,Closed Won,won,,Closed,100,2024-10-02,2024-11-13,2024-11-11,1,,,,2024-10-20,Champion; Economic Buyer,Fia Grurngi,Outbound,Brightwold,USD
+O000547,Brusline,Vida Piazus,Enterprise,1214195.2,Closed Won,won,,Closed,100,2024-10-02,2024-12-27,2024-11-29,1,,,,2024-11-15,Champion; Economic Buyer,Gil Shounwa,Inbound,,USD
+O000548,Mavjur Oy,Ada Pranquou,Mid-market,187600,Closed Won,won,,Closed,100,2024-10-02,2025-01-01,2024-12-13,1,,,,2024-12-11,Champion; Economic Buyer,,Inbound,,USD
+O000549,Sirvale Ltd,Bryn Bevei,SMB,76400,Closed Won,won,,Closed,100,2024-10-02,2025-01-10,2025-01-16,0,,,,2024-10-05,Champion; Economic Buyer,Ada Quosria,Inbound,,USD
+O000550,Styrkbro,Milo Coukur,Enterprise,1424130.45,Closed Won,won,,Closed,100,2024-10-02,2025-01-03,2024-12-29,1,,,,2024-10-02,Champion; Economic Buyer,Rafe Timfia,Outbound,Fernbrook,USD
+O000551,Kypruth,Hollis Grundpyr,Mid-market,189199.88,Closed Won,won,,Closed,100,2024-10-02,2025-01-12,2025-01-13,0,,,,2024-11-05,Champion; Economic Buyer,Tove Rarktrys,Event,,USD
+O000552,Driaport,Dorin Griahy,Enterprise,1088654.4,Closed Won,won,,Closed,100,2024-10-02,2025-01-14,2025-01-20,0,,,,2024-11-12,Champion; Economic Buyer,Jory Cougei,Inbound,Quessant,USD
+O000553,Triagate,Joss Praxrom,Mid-market,79662,Closed Won,won,,Closed,100,2024-10-02,2025-01-14,2024-12-20,2,,,,2024-12-25,Champion; Economic Buyer,Téo Tiskquia,Inbound,,USD
+O000554,Zincraft,Pell Seijia,SMB,66229.97,Closed Lost,lost,Missing feature,Omitted,0,2024-10-04,2024-10-20,2024-10-20,0,,,,2024-10-05,Champion; Economic Buyer,Cora Drythdem,Outbound,Quessant,USD
+O000555,Womark,Joss Praxrom,Enterprise,613704,Closed Won,won,,Closed,100,2024-10-04,2025-01-17,2025-01-16,1,,,,2024-11-22,Champion; Economic Buyer,Tamsin Riskpro,Partner,,USD
+O000556,Triagate,Joss Praxrom,Mid-market,98736,Closed Lost,lost,No decision,Omitted,0,2024-10-06,2024-12-24,2024-12-10,1,,,,2024-10-17,Champion; Economic Buyer,Téo Tiskquia,Outbound,,USD
+O000557,Ganku Inc,Keld Fethpryrn,Mid-market,262668,Closed Lost,lost,No decision,Omitted,0,2024-10-08,2024-12-05,2024-12-12,0,,,,2024-10-28,Champion; Economic Buyer,Bea Queilthae,Inbound,,USD
+O000558,Troupoint,Joss Praxrom,Enterprise,200355.41,Closed Won,won,,Closed,100,2024-10-11,2025-01-13,2025-01-19,0,,,,2024-10-17,Champion; Economic Buyer,Gil Sousklysk,Inbound,Vantleigh,USD
+O000559,Grimceim LLC,Dorin Quathlaelt,SMB,74000,Closed Lost,lost,Champion left,Omitted,0,2024-10-13,2024-11-23,2024-11-20,1,,,,2024-10-14,Champion; Economic Buyer,Soren Peirkkia,Inbound,,USD
+O000560,Jeiskne,Rook Wivsty,Mid-market,234158.4,Closed Lost,lost,No budget,Omitted,0,2024-10-16,2024-11-22,2024-11-27,0,,,,2024-10-28,Champion; Economic Buyer,Otto Teimaen,Outbound,,USD
+O000561,Stumere Oy,Vida Grecaer,SMB,66008,Closed Lost,lost,Missing feature,Omitted,0,2024-10-16,2024-12-13,2024-12-09,1,,,,2024-10-16,Champion; Economic Buyer,Vale Cysork,Outbound,,USD
+O000562,Troupoint,Joss Praxrom,Enterprise,377677.79,Closed Lost,lost,Competitor,Omitted,0,2024-10-18,2024-12-28,2024-12-29,0,,,,2024-11-12,Champion; Economic Buyer,Gil Sousklysk,Outbound,Fernbrook,USD
+O000563,Braerkcraft Pty Ltd,Sian Bratria,SMB,24249.6,Closed Won,won,,Closed,100,2024-10-19,2025-01-16,2024-12-31,1,,,,2024-10-27,Champion; Economic Buyer,Ugo Lasvov,Outbound,,USD
+O000564,Prousford SA,Wren Stodi,Enterprise,575656,Closed Lost,lost,No decision,Omitted,0,2024-10-21,2024-11-24,2024-11-23,1,,,,2024-11-08,Champion; Economic Buyer,Lark Raegorn,Inbound,,USD
+O000565,Steridge LLC,Dorin Griahy,Enterprise,1307797.77,Closed Lost,lost,Champion left,Omitted,0,2024-10-22,2025-01-19,2024-12-18,1,,,,2024-11-17,Champion; Economic Buyer,Zuri Maxva,Outbound,,USD
+O000566,Marmark SA,Yves Dosult,SMB,67636,Closed Lost,lost,Timing,Omitted,0,2024-10-22,2024-11-23,2024-12-02,0,,,,2024-11-08,Champion; Economic Buyer,,Outbound,,USD
+O000567,Tiathfield,Dorin Quathlaelt,SMB,66969.99,Closed Lost,lost,Competitor,Omitted,0,2024-10-27,2024-12-07,2024-11-23,1,,,,2024-11-09,Champion; Economic Buyer,Quin Vegi,Outbound,Fernbrook,USD
+O000568,Leindmere,Wren Stodi,Enterprise,1035425.87,Closed Lost,lost,Champion left,Omitted,0,2024-10-28,2025-03-17,2025-03-13,1,,,,2025-01-09,Champion; Economic Buyer,Inès Graha,Outbound,,USD
+O000569,Baelline,Dorin Quathlaelt,SMB,75844.8,Closed Lost,lost,No budget,Omitted,0,2024-11-02,2024-12-28,2025-01-02,0,,,,2024-11-13,Champion; Economic Buyer,Yves Rolqua,Inbound,,USD
+O000570,Lithje,Joss Praxrom,Enterprise,1037220.09,Closed Won,won,,Closed,100,2024-11-02,2025-01-18,2024-12-24,1,,,,2024-12-15,Champion; Economic Buyer,,Outbound,,USD
+O000571,Tyridge LLC,Vida Grecaer,SMB,77925.6,Closed Lost,lost,Timing,Omitted,0,2024-11-02,2024-12-20,2024-11-30,1,,,,2024-11-03,Champion; Economic Buyer,Edda Kaeskoult,Inbound,,USD
+O000572,Drucraft,Dorin Quathlaelt,SMB,72223.97,Closed Lost,lost,No decision,Omitted,0,2024-11-02,2024-12-04,2024-12-02,1,,,,2024-11-03,Champion; Economic Buyer,Lark Stypril,Event,,USD
+O000573,Putouth,Vida Grecaer,SMB,73195.11,Closed Lost,lost,Champion left,Omitted,0,2024-11-02,2024-12-24,2024-12-30,0,,,,2024-11-04,Champion; Economic Buyer,Ulla Jikein,Outbound,,USD
+O000574,Nerkline,Pell Seijia,SMB,66008,Closed Lost,lost,No decision,Omitted,0,2024-11-15,2024-12-30,2024-12-09,1,,,,2024-11-20,Champion; Economic Buyer,,Inbound,Quessant,USD
+O000575,Raerkwell,Ilse Faessu,SMB,66970,Closed Lost,lost,Missing feature,Omitted,0,2024-11-29,2024-12-19,2024-12-16,1,,,,2024-11-30,Champion; Economic Buyer,,Outbound,,USD
+O000576,Grouwell,Kit Miatis,Mid-market,196422.76,Closed Lost,lost,Missing feature,Omitted,0,2024-11-30,2025-01-14,2024-12-28,1,,,,2025-01-09,Champion; Economic Buyer,Inès Noumsha,Outbound,,USD
+O000577,Nimere,Ilse Faessu,Enterprise,1087218,Closed Won,won,,Closed,100,2024-11-30,2025-01-16,2025-01-11,1,,,,2024-12-08,Champion; Economic Buyer,Orin Tavdalt,Partner,,USD
+O000578,Foutro,Joss Praxrom,Enterprise,825492.24,Closed Won,won,,Closed,100,2024-11-30,2025-01-07,2024-12-29,1,,,,2024-12-01,Champion; Economic Buyer,Sian Cisstei,Partner,,USD
+O000579,Thouvale,Soren Pyrnquirk,Mid-market,232399.83,Closed Lost,lost,Champion left,Omitted,0,2024-11-30,2025-01-05,2024-12-20,1,,,,2024-12-18,Champion; Economic Buyer,Pia Thexco,Inbound,,USD
+O000580,Provpass Ltd,Vida Grecaer,SMB,71113.98,Closed Lost,lost,No budget,Omitted,0,2024-11-30,2025-01-17,2025-01-05,1,,,,2024-12-01,Champion; Economic Buyer,Calla Nytraerk,Outbound,,USD
+O000581,Sylline Oy,Milo Steltpruss,Mid-market,386080.8,Closed Won,won,,Closed,100,2024-11-30,2025-02-08,2025-02-04,1,,,,2024-12-18,Champion; Economic Buyer,Otto Nialtsum,Inbound,,USD
+O000582,Lefield,Vida Grecaer,SMB,68863.67,Closed Lost,lost,Missing feature,Omitted,0,2024-11-30,2024-12-30,2025-01-08,0,,,,2024-12-23,Champion; Economic Buyer,Bram Zothtiarn,Event,,USD
+O000583,Weicraft,Zev Posknaesk,Enterprise,947618.01,Closed Won,won,,Closed,100,2024-11-30,2025-01-21,2025-01-24,0,,,,2024-12-18,Champion; Economic Buyer,Wren Kiahusk,Outbound,,USD
+O000584,Cyford Pty Ltd,Joss Praxrom,Enterprise,1141998.92,Closed Won,won,,Closed,100,2024-11-30,2025-01-19,2025-01-17,1,,,,2024-12-01,Champion; Economic Buyer,Noor Dibae,Outbound,,USD
+O000585,Quondport,Vida Piazus,Enterprise,1233320.4,Closed Lost,lost,Timing,Omitted,0,2024-12-02,2025-06-28,2025-06-27,1,,,,2024-12-26,Champion; Economic Buyer,Pia Boshund,Inbound,,USD
+O000586,Pugate,Bryn Bevei,SMB,96361.2,Closed Lost,lost,Competitor,Omitted,0,2024-12-07,2025-02-15,2025-01-11,2,,,,2025-01-12,Champion; Economic Buyer,Zuri Trivpreind,Inbound,Fernbrook,USD
+O000587,Dyndzind,Milo Steltpruss,Mid-market,159274,Closed Lost,lost,Champion left,Omitted,0,2024-12-09,2025-01-11,2025-01-11,0,,,,2024-12-27,Champion; Economic Buyer,Cora Stimtreirn,Inbound,,USD
+O000588,Kiltvale Ltd,Dorin Quathlaelt,SMB,73999.99,Closed Lost,lost,No budget,Omitted,0,2024-12-12,2025-01-14,2025-01-01,1,,,,2025-01-01,Champion; Economic Buyer,Gil Treisshaern,Partner,Vantleigh,USD
+O000589,Jaworks,Wren Stodi,Enterprise,846709.2,Closed Lost,lost,Timing,Omitted,0,2024-12-13,2025-05-19,2025-04-21,1,,,,2025-04-06,Champion; Economic Buyer,Elin Maethon,Inbound,,USD
+O000590,Peipoint,Bryn Bevei,SMB,74000,Closed Won,won,,Closed,100,2024-12-16,2025-01-16,2025-01-02,1,,,,2024-12-24,Champion; Economic Buyer,,Outbound,,USD
+O000591,Miadrei,Yves Dosult,SMB,73999.99,Closed Won,won,,Closed,100,2024-12-18,2025-03-16,2025-03-25,0,,,,2024-12-28,Champion; Economic Buyer,Gale Braegess,Inbound,Tamberlyn,USD
+O000592,Devridge,Keld Fethpryrn,Mid-market,32651.91,Closed Lost,lost,Champion left,Omitted,0,2024-12-29,2025-01-09,2025-01-16,0,,,,2025-01-02,Champion; Economic Buyer,Dov Tougaev,Outbound,,USD
+O000593,Piloft,Ilse Caewiask,SMB,71739.55,Closed Lost,lost,Price,Omitted,0,2024-12-31,2025-01-29,2025-02-02,0,,,,2025-01-12,Champion; Economic Buyer,Vida Rafi,Outbound,,USD
+O000594,Raendworks Inc,Inès Preitraess,Mid-market,150684,Closed Lost,lost,No decision,Omitted,0,2024-12-31,2025-01-18,2025-01-12,1,,,,2025-01-18,Champion; Economic Buyer,,Outbound,,USD
+O000595,Wumere plc,Ilse Caewiask,Enterprise,1408583.76,Closed Won,won,,Closed,100,2024-12-31,2025-02-18,2025-02-20,0,,,,2025-01-02,Champion; Economic Buyer,Calla Treizom,Outbound,,USD
+O000596,Riama,Esmé Pougres,Enterprise,751600,Closed Won,won,,Closed,100,2025-01-03,2025-04-01,2025-03-28,1,,,,2025-02-06,Champion; Economic Buyer,Ada Thaeskfu,Outbound,,USD
+O000597,Journmere Ltd,Ilse Faessu,SMB,65928.8,Closed Lost,lost,Champion left,Omitted,0,2025-01-07,2025-02-21,2025-02-10,1,,,,2025-02-01,Champion; Economic Buyer,Bram Thyrkjaer,Inbound,,USD
+O000598,Saesshyx,Ilse Faessu,SMB,73999.99,Closed Lost,lost,Competitor,Omitted,0,2025-01-09,2025-01-21,2025-01-24,0,,,,2025-01-11,Champion; Economic Buyer,,Inbound,Orrimoor,USD
+O000599,Shouque AG,Dorin Quathlaelt,SMB,81681.48,Closed Won,won,,Closed,100,2025-01-11,2025-03-10,2025-02-20,1,,,,2025-02-21,Champion; Economic Buyer,Vida Theiquein,Inbound,,USD
+O000600,Dourktou,Yves Dosult,SMB,72076,Closed Lost,lost,Champion left,Omitted,0,2025-01-17,2025-02-10,2025-02-15,0,,,,2025-01-21,Champion; Economic Buyer,Nell Trojond,Inbound,,USD
+O000601,Stuvford plc,Vida Piazus,Enterprise,646000,Closed Lost,lost,Champion left,Omitted,0,2025-01-18,2025-03-17,2025-03-01,1,,,,2025-02-09,Champion; Economic Buyer,Faro Liamthirn,Inbound,,USD
+O000602,Treswell plc,Zev Posknaesk,Enterprise,601062.4,Closed Lost,lost,No budget,Omitted,0,2025-01-19,2025-03-14,2025-02-24,1,,,,2025-01-20,Champion; Economic Buyer,Vida Faevmae,Inbound,,USD
+O000603,Weltcraft,Bryn Bevei,SMB,69190,Closed Lost,lost,Champion left,Omitted,0,2025-01-24,2025-03-14,2025-03-09,1,,,,2025-01-27,Champion; Economic Buyer,Liv Jaesdei,Partner,Orrimoor,USD
+O000604,Thivgrove,Inès Preitraess,Mid-market,99878.4,Closed Won,won,,Closed,100,2025-01-28,2025-03-23,2025-03-18,1,,,,2025-03-22,Champion; Economic Buyer,Liv Raxtult,Outbound,,USD
+O000605,Warnhub,Joss Praxrom,Enterprise,981620.8,Closed Lost,lost,Timing,Omitted,0,2025-01-30,2025-04-08,2025-03-14,1,,,,2025-02-09,Champion; Economic Buyer,,Outbound,,USD
+O000606,Leiwell BV,Rook Wivsty,Mid-market,227655.2,Closed Won,won,,Closed,100,2025-01-30,2025-04-16,2025-04-21,0,,,,2025-02-02,Champion; Economic Buyer,Dace Brouho,Outbound,Quessant,USD
+O000607,Fibryth,Joss Praxrom,Enterprise,1486798.58,Closed Won,won,,Closed,100,2025-01-30,2025-03-06,2025-03-10,0,,,,2025-02-05,Champion; Economic Buyer,,Partner,,USD
+O000608,Kurkvale,Lene Gate,Mid-market,136606.36,Closed Lost,lost,Champion left,Omitted,0,2025-02-01,2025-05-10,2025-03-28,1,,,,2025-02-07,Champion; Economic Buyer,Mael Nuvbe,Outbound,,USD
+O000609,Liandpru Oy,Rook Wivsty,Mid-market,300648.54,Closed Won,won,,Closed,100,2025-02-01,2025-04-27,2025-05-06,0,,,,2025-04-07,Champion; Economic Buyer,Wren Weiltlu,Event,,USD
+O000610,Sunquiam,Soren Pyrnquirk,Mid-market,230800,Closed Won,won,,Closed,100,2025-02-06,2025-05-27,2025-04-26,1,,,,2025-03-07,Champion; Economic Buyer,,Inbound,Vantleigh,USD
+O000611,Nyntrass,Keld Fethpryrn,Mid-market,246465.32,Closed Lost,lost,No budget,Omitted,0,2025-02-06,2025-04-23,2025-04-22,1,,,,2025-02-13,Champion; Economic Buyer,Zuri Thiltgork,Partner,,USD
+O000612,Sulcraft SA,Vida Grecaer,SMB,86378.4,Closed Lost,lost,No decision,Omitted,0,2025-02-11,2025-03-30,2025-03-08,1,,,,2025-03-10,Champion; Economic Buyer,Lene Vouxthaer,Inbound,,USD
+O000613,Wowell Pty Ltd,Bryn Bevei,SMB,74000,Closed Lost,lost,No decision,Omitted,0,2025-02-15,2025-03-19,2025-03-09,1,,,,2025-02-22,Champion; Economic Buyer,Odo Noumprym,Event,,USD
+O000614,Ceisport,Dorin Griahy,Enterprise,636994.82,Closed Lost,lost,Champion left,Omitted,0,2025-02-17,2025-04-27,2025-04-27,0,,,,2025-02-19,Champion; Economic Buyer,Soren Styrnlyss,Inbound,,USD
+O000615,Gugrove,Milo Steltpruss,Mid-market,202524.51,Closed Lost,lost,Timing,Omitted,0,2025-02-21,2025-04-08,2025-04-17,0,,,,2025-03-02,Champion; Economic Buyer,,Inbound,,USD
+O000616,Muworks Pty Ltd,Ilse Faessu,SMB,95599.97,Closed Lost,lost,No decision,Omitted,0,2025-02-23,2025-03-28,2025-03-13,1,,,,2025-03-18,Champion; Economic Buyer,Nyla Prunev,Event,,USD
+O000617,Nouzu GmbH,Bryn Bevei,SMB,24808,Closed Won,won,,Closed,100,2025-02-24,2025-03-31,2025-03-26,1,,,,2025-03-12,Champion; Economic Buyer,Quin Praezy,Inbound,,USD
+O000618,Sewell,Hollis Grundpyr,Mid-market,197599.8,Closed Lost,lost,Champion left,Omitted,0,2025-03-01,2025-04-28,2025-05-03,0,,,,2025-03-20,Champion; Economic Buyer,Ugo Kerntrerk,Inbound,,USD
+O000619,Focan,Lene Gate,Mid-market,96776.2,Closed Won,won,,Closed,100,2025-03-02,2025-05-08,2025-05-18,0,,,,2025-04-17,Champion; Economic Buyer,Milo Quarhes,Inbound,,USD
+O000620,Voussport,Lene Gate,Mid-market,159931.14,Closed Won,won,,Closed,100,2025-03-02,2025-04-03,2025-03-19,1,,,,2025-03-05,Champion; Economic Buyer,Pia Taebalt,Partner,,USD
+O000621,Zadru AG,Vida Grecaer,SMB,99854.4,Closed Won,won,,Closed,100,2025-03-02,2025-07-16,2025-07-26,0,,,,2025-03-21,Champion; Economic Buyer,,Inbound,,USD
+O000622,Caerkford GmbH,Joss Praxrom,Enterprise,670768,Closed Won,won,,Closed,100,2025-03-02,2025-04-29,2025-04-06,1,,,,2025-03-03,Champion; Economic Buyer,Dace Pisgei,Outbound,,USD
+O000623,Noline plc,Joss Praxrom,Enterprise,1625262.89,Closed Won,won,,Closed,100,2025-03-02,2025-06-04,2025-05-09,2,,,,2025-05-06,Champion; Economic Buyer,Yara Veixstoul,Inbound,Brightwold,USD
+O000624,Devridge,Keld Fethpryrn,Mid-market,174635.42,Closed Won,won,,Closed,100,2025-03-02,2025-04-19,2025-04-14,1,,,,2025-03-12,Champion; Economic Buyer,Dov Tougaev,Inbound,,USD
+O000625,Treswell plc,Zev Posknaesk,Enterprise,804217.2,Closed Won,won,,Closed,100,2025-03-02,2025-05-15,2025-05-15,0,,,,2025-03-03,Champion; Economic Buyer,Vida Faevmae,Outbound,,USD
+O000626,Lygrove,Dorin Griahy,Enterprise,907800.8,Closed Won,won,,Closed,100,2025-03-02,2025-04-21,2025-03-31,1,,,,2025-03-06,Champion; Economic Buyer,,Outbound,,USD
+O000627,Boridge Ltd,Wren Stodi,Enterprise,1143570.4,Closed Won,won,,Closed,100,2025-03-02,2025-05-08,2025-05-14,0,,,,2025-03-02,Champion; Economic Buyer,,Outbound,,USD
+O000628,Vossford Pty Ltd,Rook Wivsty,Mid-market,236399.83,Closed Won,won,,Closed,100,2025-03-02,2025-05-09,2025-05-17,0,,,,2025-03-04,Champion; Economic Buyer,Wyn Kolbo,Inbound,Fernbrook,USD
+O000629,Shialoft,Wren Stodi,Enterprise,595599.47,Closed Won,won,,Closed,100,2025-03-03,2025-12-08,2025-12-14,0,,,,2025-10-17,Champion; Economic Buyer,Faro Deimeilt,Inbound,,USD
+O000630,Jiford,Vida Piazus,Enterprise,1088398.98,Closed Lost,lost,No decision,Omitted,0,2025-03-06,2025-05-07,2025-05-05,1,,,,2025-03-26,Champion; Economic Buyer,Sable Liazyr,Outbound,,USD
+O000631,Habase Ltd,Ilse Faessu,SMB,102601.02,Closed Lost,lost,Missing feature,Omitted,0,2025-03-13,2025-05-22,2025-05-29,0,,,,2025-03-22,Champion; Economic Buyer,Keld Progo,Event,,USD
+O000632,Styskloft,Jory Pravark,SMB,94234,Closed Won,won,,Closed,100,2025-03-16,2025-05-17,2025-05-25,0,,,,2025-04-30,Champion; Economic Buyer,,Partner,,USD
+O000633,Trurnhub,Dorin Quathlaelt,SMB,73999.99,Closed Lost,lost,Competitor,Omitted,0,2025-03-20,2025-05-10,2025-04-29,1,,,,2025-03-23,Champion; Economic Buyer,,Inbound,Tamberlyn,USD
+O000634,Fouthzound,Pell Seijia,SMB,74000,Closed Won,won,,Closed,100,2025-03-21,2025-05-21,2025-05-05,1,,,,2025-04-19,Champion; Economic Buyer,Fia Shousktiv,Outbound,,USD
+O000635,Praethyrk,Rook Wivsty,Mid-market,196799.8,Closed Lost,lost,No budget,Omitted,0,2025-03-22,2025-05-03,2025-04-29,1,,,,2025-03-26,Champion; Economic Buyer,Sian Stiartaem,Inbound,,USD
+O000636,Womark,Joss Praxrom,Enterprise,3523396.8,Closed Won,won,,Closed,100,2025-04-01,2025-06-06,2025-05-20,1,,,,2025-04-02,Champion; Economic Buyer,Tamsin Riskpro,Inbound,,USD
+O000637,Hiltport,Vida Piazus,Enterprise,927850,Closed Won,won,,Closed,100,2025-04-01,2025-05-24,2025-05-29,0,,,,2025-04-17,Champion; Economic Buyer,Ugo Therbyl,Inbound,,USD
+O000638,Dosshia BV,Joss Praxrom,Enterprise,1310077.3,Closed Won,won,,Closed,100,2025-04-01,2025-05-19,2025-05-23,0,,,,2025-05-07,Champion; Economic Buyer,,Inbound,Quessant,USD
+O000639,Baltgyn plc,Hollis Grundpyr,Mid-market,171600,Closed Lost,lost,Champion left,Omitted,0,2025-04-01,2025-06-15,2025-05-29,1,,,,2025-04-15,Champion; Economic Buyer,,Inbound,,USD
+O000640,Sewell,Hollis Grundpyr,Mid-market,211045.02,Closed Lost,lost,No decision,Omitted,0,2025-04-01,2025-05-18,2025-04-26,2,,,,2025-04-04,Champion; Economic Buyer,Ugo Kerntrerk,Event,,USD
+O000641,Shouque AG,Dorin Quathlaelt,SMB,26399.97,Closed Lost,lost,No decision,Omitted,0,2025-04-03,2025-04-16,2025-04-12,1,,,,2025-04-06,Champion; Economic Buyer,Vida Theiquein,Outbound,,USD
+O000642,Miadrei,Yves Dosult,SMB,16431.16,Closed Won,won,,Closed,100,2025-04-10,2025-05-15,2025-04-30,1,,,,2025-04-25,Champion; Economic Buyer,Gale Braegess,Inbound,,USD
+O000643,Troci,Joss Praxrom,Enterprise,413590.4,Closed Lost,lost,No budget,Omitted,0,2025-04-10,2025-06-18,2025-05-25,2,,,,2025-05-09,Champion; Economic Buyer,,Outbound,Quessant,USD
+O000644,Triagate,Joss Praxrom,Mid-market,56000,Closed Won,won,,Closed,100,2025-04-20,2025-06-08,2025-06-06,1,,,,2025-05-14,Champion; Economic Buyer,Téo Tiskquia,Inbound,Orrimoor,USD
+O000645,Faevmark,Ilse Faessu,SMB,30400,Closed Won,won,,Closed,100,2025-04-21,2025-06-07,2025-06-09,0,,,,2025-05-02,Champion; Economic Buyer,Noor Diathdei,Inbound,,USD
+O000646,Nergrove plc,Keld Fethpryrn,Mid-market,348435.6,Closed Lost,lost,No decision,Omitted,0,2025-04-23,2025-08-24,2025-06-25,2,,,,2025-06-18,Champion; Economic Buyer,,Outbound,,USD
+O000647,Geirkridge,Bea Weinteis,SMB,66748,Closed Lost,lost,Missing feature,Omitted,0,2025-04-28,2025-05-26,2025-05-28,0,,,,2025-05-17,Champion; Economic Buyer,,Inbound,,USD
+O000648,Massvale Oy,Sian Bratria,SMB,60383.97,Closed Lost,lost,No budget,Omitted,0,2025-05-01,2025-06-12,2025-05-22,2,,,,2025-05-06,Champion; Economic Buyer,,Inbound,,USD
+O000649,Quaceth,Yves Dosult,SMB,77389.04,Closed Won,won,,Closed,100,2025-05-02,2025-07-08,2025-06-18,1,,,,2025-05-09,Champion; Economic Buyer,Rafe Densei,Inbound,,USD
+O000650,Nohub AG,Wren Stodi,Enterprise,655830,Closed Lost,lost,Missing feature,Omitted,0,2025-05-02,2026-02-16,2026-02-17,0,,,,2026-01-07,Champion; Economic Buyer,Hollis Fandwo,Inbound,,USD
+O000651,Tilhub,Joss Praxrom,Enterprise,886000,Closed Lost,lost,No decision,Omitted,0,2025-05-02,2025-06-12,2025-06-01,1,,,,2025-05-18,Champion; Economic Buyer,Nell Daefia,Inbound,Orrimoor,USD
+O000652,Steissbys Ltd,Joss Praxrom,Enterprise,1001537.37,Closed Won,won,,Closed,100,2025-05-02,2025-06-20,2025-06-03,1,,,,2025-05-02,Champion; Economic Buyer,Téo Sheskgroul,Inbound,,USD
+O000653,Zorkmere plc,Vida Piazus,Enterprise,756399.31,Closed Won,won,,Closed,100,2025-05-02,2025-07-07,2025-07-08,0,,,,2025-06-27,Champion; Economic Buyer,Yara Shaexbrir,Event,,USD
+O000654,Paerkport AG,Ilse Caewiask,SMB,68672.01,Closed Lost,lost,Champion left,Omitted,0,2025-05-05,2025-05-22,2025-05-30,0,,,,2025-05-16,Champion; Economic Buyer,Mael Jeipeirk,Inbound,Brightwold,USD
+O000655,Wiasswell BV,Orin Misshei,Mid-market,250212,Closed Lost,lost,Competitor,Omitted,0,2025-05-09,2025-07-10,2025-06-23,1,,,,2025-05-17,Champion; Economic Buyer,Yves Didialt,Inbound,Orrimoor,USD
+O000656,Nimere,Ilse Faessu,Enterprise,423523.2,Closed Won,won,,Closed,100,2025-05-12,2025-07-15,2025-07-25,0,,,,2025-07-14,Champion; Economic Buyer,Orin Tavdalt,Event,,USD
+O000657,Peipoint,Bryn Bevei,SMB,29749.6,Closed Won,won,,Closed,100,2025-05-14,2025-06-22,2025-06-17,1,,,,2025-05-21,Champion; Economic Buyer,Rhea Hungry,Inbound,,USD
+O000658,Dovale,Ada Pranquou,Mid-market,409200,Closed Lost,lost,Price,Omitted,0,2025-05-15,2025-08-31,2025-07-29,1,,,,2025-07-21,Champion; Economic Buyer,Rafe Cyxby,Outbound,,USD
+O000659,Shulworks BV,Sian Bratria,SMB,73606.4,Closed Lost,lost,Timing,Omitted,0,2025-05-16,2025-06-21,2025-06-10,1,,,,2025-06-02,Champion; Economic Buyer,Juno Dasdria,Inbound,,USD
+O000660,Rilwell,Dorin Quathlaelt,SMB,77344.8,Closed Won,won,,Closed,100,2025-06-02,2025-07-11,2025-07-11,0,,,,2025-06-05,Champion; Economic Buyer,Perrin Quiajourn,Partner,,USD
+O000661,Brouwell Inc,Pell Seijia,SMB,68448.38,Closed Won,won,,Closed,100,2025-06-02,2025-07-21,2025-07-26,0,,,,2025-06-08,Champion; Economic Buyer,Sian Deria,Partner,Orrimoor,USD
+O000662,Drucraft,Dorin Quathlaelt,SMB,83905.64,Closed Won,won,,Closed,100,2025-06-02,2025-08-23,2025-09-02,0,,,,2025-07-01,Champion; Economic Buyer,,Outbound,Brightwold,USD
+O000663,Pruxwial Inc,Joss Praxrom,Enterprise,1158687.2,Closed Won,won,,Closed,100,2025-06-02,2025-07-18,2025-07-16,1,,,,2025-06-11,Champion; Economic Buyer,Moss Quynoul,Inbound,,USD
+O000664,Troupoint,Joss Praxrom,Enterprise,1240493.25,Closed Won,won,,Closed,100,2025-06-02,2025-08-14,2025-08-11,1,,,,2025-06-11,Champion; Economic Buyer,Gil Sousklysk,Inbound,,USD
+O000665,Riline,Bea Weinteis,SMB,82459.91,Closed Won,won,,Closed,100,2025-06-02,2025-08-05,2025-08-11,0,,,,2025-06-03,Champion; Economic Buyer,Keld Thycy,Partner,,USD
+O000666,Thougate plc,Soren Pyrnquirk,Mid-market,119192.28,Closed Won,won,,Closed,100,2025-06-02,2025-08-13,2025-08-13,0,,,,2025-06-30,Champion; Economic Buyer,Noor Share,Event,,USD
+O000667,Zurkgrove,Vida Piazus,Enterprise,1365200,Closed Won,won,,Closed,100,2025-06-02,2025-07-21,2025-07-02,1,,,,2025-07-02,Champion; Economic Buyer,Zara Giade,Partner,,USD
+O000668,Bandbalt Pty Ltd,Joss Praxrom,Enterprise,1020400,Closed Won,won,,Closed,100,2025-06-02,2025-07-10,2025-07-17,0,,,,2025-07-07,Champion; Economic Buyer,Cass Staethgeilt,Inbound,,USD
+O000669,Waefield,Joss Praxrom,Enterprise,537877.61,Closed Won,won,,Closed,100,2025-06-02,2025-08-04,2025-08-02,1,,,,2025-06-14,Champion; Economic Buyer,Rhea Traltdraeth,Partner,,USD
+O000670,Douskpre AG,Sian Bratria,SMB,74000,Closed Lost,lost,No budget,Omitted,0,2025-06-03,2025-07-03,2025-07-03,0,,,,2025-06-21,Champion; Economic Buyer,Una Vialleiss,Inbound,,USD
+O000671,Styrkbro,Milo Coukur,Enterprise,494464.36,Closed Won,won,,Closed,100,2025-06-04,2025-10-19,2025-10-20,0,,,,2025-10-15,Champion; Economic Buyer,Rafe Timfia,Outbound,,USD
+O000672,Shafield Ltd,Milo Steltpruss,Mid-market,285156.24,Closed Won,won,,Closed,100,2025-06-09,2025-10-09,2025-09-11,1,,,,2025-10-08,Champion; Economic Buyer,Elin Gougrar,Inbound,,USD
+O000673,Tuwell AG,Bea Weinteis,SMB,74000,Closed Lost,lost,Missing feature,Omitted,0,2025-06-14,2025-08-07,2025-08-16,0,,,,2025-06-17,Champion; Economic Buyer,Kit Reissbry,Event,Vantleigh,USD
+O000674,Peipoint,Bryn Bevei,SMB,40180.8,Closed Lost,lost,Missing feature,Omitted,0,2025-06-15,2025-09-07,2025-08-06,2,,,,2025-08-25,Champion; Economic Buyer,Rhea Hungry,Outbound,,USD
+O000675,Quiline LLC,Orin Misshei,Mid-market,191865.84,Closed Lost,lost,Competitor,Omitted,0,2025-06-16,2025-07-21,2025-07-11,1,,,,2025-07-17,Champion; Economic Buyer,,Partner,Fernbrook,USD
+O000676,Fimhub Oy,Bryn Bevei,SMB,30273.6,Closed Won,won,,Closed,100,2025-06-24,2025-07-19,2025-07-14,1,,,,2025-07-15,Champion; Economic Buyer,Sian Stunhae,Partner,,USD
+O000677,Troci,Joss Praxrom,Enterprise,1110143.2,Closed Won,won,,Closed,100,2025-07-02,2025-08-11,2025-08-21,0,,,,2025-07-21,Champion; Economic Buyer,Téo Boge,Inbound,,USD
+O000678,Noundgrove BV,Rhea Thuvtath,Mid-market,422497.79,Closed Lost,lost,Timing,Omitted,0,2025-07-05,2025-09-03,2025-08-24,1,,,,2025-09-02,Champion; Economic Buyer,Cass Buver,Partner,,USD
+O000679,Berngate,Hollis Grundpyr,Mid-market,330948.4,Closed Won,won,,Closed,100,2025-07-05,2025-10-25,2025-10-28,0,,,,2025-10-13,Champion; Economic Buyer,Fenn Privnax,Inbound,,USD
+O000680,Graesmere Ltd,Lene Gate,Mid-market,384946.25,Closed Lost,lost,Competitor,Omitted,0,2025-07-11,2025-11-17,2025-11-26,0,,,,2025-09-26,Champion; Economic Buyer,,Inbound,Vantleigh,USD
+O000681,Lurgrove,Vida Piazus,Enterprise,890971.2,Closed Lost,lost,Missing feature,Omitted,0,2025-07-12,2025-09-21,2025-08-18,2,,,,2025-08-21,Champion; Economic Buyer,Soren Quiaswend,Inbound,,USD
+O000682,Hiastath LLC,Milo Steltpruss,Mid-market,407224.8,Closed Won,won,,Closed,100,2025-07-12,2025-12-27,2025-12-25,1,,,,2025-11-22,Champion; Economic Buyer,Tamsin Balstork,Partner,,USD
+O000683,Steiprei Oy,Hollis Grundpyr,Mid-market,292224,Closed Won,won,,Closed,100,2025-07-13,2025-11-21,2025-09-22,2,,,,2025-09-30,Champion; Economic Buyer,Milo Jeine,Event,Orrimoor,USD
+O000684,Wygrove,Yves Dosult,SMB,74000,Closed Won,won,,Closed,100,2025-07-15,2025-08-16,2025-08-22,0,,,,2025-07-22,Champion; Economic Buyer,Amos Prysswir,Outbound,Brightwold,USD
+O000685,Diavae,Bea Weinteis,SMB,72885.6,Closed Lost,lost,Timing,Omitted,0,2025-07-15,2025-08-10,2025-08-04,1,,,,2025-08-04,Champion; Economic Buyer,Ivo Nesshou,Outbound,,USD
+O000686,Thouvdreth,Orin Misshei,Mid-market,35512,Closed Lost,lost,Champion left,Omitted,0,2025-07-19,2025-08-20,2025-08-10,1,,,,2025-07-27,Champion; Economic Buyer,,Outbound,,USD
+O000687,Stouvale Ltd,Milo Steltpruss,Mid-market,151576.41,Closed Lost,lost,No budget,Omitted,0,2025-07-21,2025-08-25,2025-08-21,1,,,,2025-08-03,Champion; Economic Buyer,Odo Taestirn,Outbound,,USD
+O000688,Zibase,Vida Grecaer,SMB,67784.01,Closed Lost,lost,Missing feature,Omitted,0,2025-07-22,2025-09-04,2025-08-30,1,,,,2025-08-24,Champion; Economic Buyer,,Inbound,Tamberlyn,USD
+O000689,Leiwell BV,Rook Wivsty,Mid-market,67782.4,Closed Lost,lost,Missing feature,Omitted,0,2025-07-24,2025-09-20,2025-09-16,1,,,,2025-09-19,Champion; Economic Buyer,Dace Brouho,Outbound,,USD
+O000690,Ciapia,Rhea Thuvtath,Mid-market,252235.12,Closed Won,won,,Closed,100,2025-07-27,2025-10-06,2025-10-10,0,,,,2025-09-26,Champion; Economic Buyer,Jory Jite,Inbound,,USD
+O000691,Wilridge plc,Sian Bratria,SMB,71336,Closed Lost,lost,Champion left,Omitted,0,2025-07-30,2025-11-19,2025-11-17,1,,,,2025-09-30,Champion; Economic Buyer,Yara Vashaes,Outbound,Quessant,USD
+O000692,Lostack GmbH,Orin Misshei,Mid-market,280514.03,Closed Lost,lost,No budget,Omitted,0,2025-07-31,2026-02-17,2025-11-16,2,,,,2026-02-05,Champion; Economic Buyer,Yara Drerom,Outbound,,USD
+O000693,Praerkfield SA,Hollis Grundpyr,Mid-market,526024.8,Closed Lost,lost,Competitor,Omitted,0,2025-08-02,2025-09-24,2025-09-21,1,,,,2025-09-21,Champion; Economic Buyer,Faro Buwou,Inbound,Brightwold,USD
+O000694,Lucraft Pty Ltd,Zev Posknaesk,Enterprise,979030.8,Closed Lost,lost,Champion left,Omitted,0,2025-08-02,2025-08-27,2025-08-19,1,,,,2025-08-08,Champion; Economic Buyer,Ugo Treimgreith,Partner,,USD
+O000695,Kongrove,Rook Wivsty,Mid-market,181933.2,Closed Won,won,,Closed,100,2025-08-02,2025-10-12,2025-09-11,1,,,,2025-10-10,Champion; Economic Buyer,Edda Quournfyrk,Event,,USD
+O000696,Focan,Lene Gate,Mid-market,279599.79,Closed Won,won,,Closed,100,2025-08-02,2025-10-07,2025-09-20,1,,,,2025-10-03,Champion; Economic Buyer,Milo Quarhes,Inbound,,USD
+O000697,Jaevful BV,Vida Grecaer,SMB,73632,Closed Won,won,,Closed,100,2025-08-02,2025-10-01,2025-10-01,0,,,,2025-09-26,Champion; Economic Buyer,Nell Kyxquult,Outbound,,USD
+O000698,Seivline,Keld Fethpryrn,Mid-market,294000,Closed Won,won,,Closed,100,2025-08-02,2025-10-11,2025-09-26,1,,,,2025-09-26,Champion; Economic Buyer,Wilf Sourpiark,Outbound,,USD
+O000699,Praethyrk,Rook Wivsty,Mid-market,154061.44,Closed Won,won,,Closed,100,2025-08-02,2025-10-20,2025-09-24,1,,,,2025-10-19,Champion; Economic Buyer,Sian Stiartaem,Inbound,,USD
+O000700,Pampoint plc,Joss Praxrom,SMB,72259.2,Closed Won,won,,Closed,100,2025-08-02,2025-10-06,2025-10-16,0,,,,2025-09-11,Champion; Economic Buyer,Moss Fefiar,Inbound,,USD
+O000701,Lunpa,Orin Misshei,Mid-market,136218,Closed Won,won,,Closed,100,2025-08-02,2025-10-03,2025-10-03,0,,,,2025-09-29,Champion; Economic Buyer,Bram Rothe,Outbound,Tamberlyn,USD
+O000702,Preixford plc,Ilse Faessu,SMB,72885.6,Closed Won,won,,Closed,100,2025-08-02,2025-10-20,2025-10-26,0,,,,2025-10-15,Champion; Economic Buyer,Vale Mundneth,Partner,,USD
+O000703,Tirpre,Rook Wivsty,Mid-market,238420,Closed Won,won,,Closed,100,2025-08-02,2025-10-16,2025-10-23,0,,,,2025-09-25,Champion; Economic Buyer,,Inbound,,USD
+O000704,Graeloft AG,Joss Praxrom,Mid-market,95283.54,Closed Won,won,,Closed,100,2025-08-02,2025-10-03,2025-09-28,1,,,,2025-09-04,Champion; Economic Buyer,Yves Farsten,Outbound,,USD
+O000705,Faevmark,Ilse Faessu,SMB,99202,Closed Won,won,,Closed,100,2025-08-02,2025-10-16,2025-09-11,1,,,,2025-10-09,Champion; Economic Buyer,Noor Diathdei,Inbound,,USD
+O000706,Thouvdreth,Orin Misshei,Mid-market,235554,Closed Won,won,,Closed,100,2025-08-02,2025-10-11,2025-09-29,1,,,,2025-10-09,Champion; Economic Buyer,Zara Kernpryv,Inbound,,USD
+O000707,Fimhub Oy,Bryn Bevei,SMB,99761.2,Closed Won,won,,Closed,100,2025-08-02,2025-10-24,2025-10-30,0,,,,2025-10-22,Champion; Economic Buyer,Sian Stunhae,Outbound,,USD
+O000708,Breiridge Inc,Joss Praxrom,SMB,81447.6,Closed Won,won,,Closed,100,2025-08-02,2025-10-15,2025-10-22,0,,,,2025-09-04,Champion; Economic Buyer,Noor Greissgrult,Partner,,USD
+O000709,Trandcraft SA,Kit Miatis,Mid-market,270611.6,Closed Won,won,,Closed,100,2025-08-02,2025-11-08,2025-11-08,0,,,,2025-10-05,Champion; Economic Buyer,Wren Naetrend,Outbound,,USD
+O000710,Kaehub Ltd,Lene Gate,Mid-market,118799.95,Closed Won,won,,Closed,100,2025-08-02,2025-08-31,2025-08-20,1,,,,2025-08-26,Champion; Economic Buyer,Hale Poltdund,Inbound,,USD
+O000711,Stoxgate plc,Rhea Thuvtath,Mid-market,198475.2,Closed Won,won,,Closed,100,2025-08-02,2025-10-10,2025-09-28,1,,,,2025-10-04,Champion; Economic Buyer,Liv Shiandsoum,Partner,,USD
+O000712,Nouzu GmbH,Bryn Bevei,SMB,103376.4,Closed Won,won,,Closed,100,2025-08-02,2025-10-04,2025-09-12,1,,,,2025-09-26,Champion; Economic Buyer,,Inbound,,USD
+O000713,Braerkcraft Pty Ltd,Sian Bratria,SMB,94365.6,Closed Won,won,,Closed,100,2025-08-02,2025-11-01,2025-09-25,1,,,,2025-08-22,Champion; Economic Buyer,Ugo Lasvov,Inbound,,USD
+O000714,Sistou AG,Joss Praxrom,Enterprise,602504.9,Closed Won,won,,Closed,100,2025-08-02,2025-10-19,2025-10-22,0,,,,2025-10-13,Champion; Economic Buyer,Joss Jouvfound,Outbound,,USD
+O000715,Gorngate Ltd,Yves Dosult,SMB,64379.97,Closed Lost,lost,Missing feature,Omitted,0,2025-08-04,2025-09-20,2025-09-11,1,,,,2025-08-19,Champion; Economic Buyer,Sian Fyskmy,Outbound,,USD
+O000716,Ziworks GmbH,Wren Stodi,Enterprise,1253576.89,Closed Lost,lost,Champion left,Omitted,0,2025-08-11,2025-12-19,2025-10-27,1,,,,2025-10-09,Champion; Economic Buyer,,Partner,,USD
+O000717,Thougate plc,Soren Pyrnquirk,Mid-market,120799.88,Closed Lost,lost,Timing,Omitted,0,2025-08-16,2025-09-07,2025-09-07,0,,,,2025-09-01,Champion; Economic Buyer,Noor Share,Partner,,USD
+O000718,Rupoint LLC,Ilse Caewiask,SMB,66452,Closed Lost,lost,Competitor,Omitted,0,2025-08-26,2025-10-26,2025-10-23,1,,,,2025-10-07,Champion; Economic Buyer,Jory Faxfoss,Inbound,Tamberlyn,USD
+O000719,Nilstack SA,Dorin Quathlaelt,SMB,74000,Closed Lost,lost,Missing feature,Omitted,0,2025-08-29,2025-11-17,2025-10-19,1,,,,2025-11-09,Champion; Economic Buyer,Pia Soultdei,Event,Fernbrook,USD
+O000720,Sathfam,Joss Praxrom,Enterprise,619380,Closed Won,won,,Closed,100,2025-09-01,2025-10-29,2025-10-26,1,,,,2025-10-26,Champion; Economic Buyer,Una Baequou,Partner,,USD
+O000721,Driltpoint SA,Bea Weinteis,SMB,87752.8,Closed Lost,lost,No decision,Omitted,0,2025-09-02,2025-10-12,2025-10-15,0,,,,2025-10-01,Champion; Economic Buyer,,Outbound,,USD
+O000722,Vinfield,Wren Stodi,Enterprise,936400,Closed Won,won,,Closed,100,2025-09-04,2026-02-17,2025-12-04,1,,,,2026-02-01,Champion; Economic Buyer,Odo Wigross,Inbound,Fernbrook,USD
+O000723,Staeltwe plc,Rook Wivsty,Mid-market,266728.27,Closed Lost,lost,Competitor,Omitted,0,2025-09-06,2025-09-25,2025-09-22,1,,,,2025-09-17,Champion; Economic Buyer,Mael Ciavdylt,Inbound,Brightwold,USD
+O000724,Wumere plc,Ilse Caewiask,Enterprise,508623.43,Closed Won,won,,Closed,100,2025-09-06,2025-11-09,2025-10-19,1,,,,2025-09-27,Champion; Economic Buyer,Calla Treizom,Outbound,,USD
+O000725,Leinworks AG,Esmé Pougres,Enterprise,1299176.46,Closed Lost,lost,Missing feature,Omitted,0,2025-09-09,2026-01-09,2026-01-16,0,,,,2025-12-23,Champion; Economic Buyer,Kit Gygour,Inbound,,USD
+O000726,Tarwell,Esmé Pougres,Enterprise,984194,Closed Won,won,,Closed,100,2025-09-09,2026-07-30,2026-07-28,1,,,,2026-07-20,Champion; Economic Buyer,Orin Cure,Event,,USD
+O000727,Syvale plc,Soren Pyrnquirk,Mid-market,154881.94,Closed Lost,lost,Missing feature,Omitted,0,2025-09-13,2025-10-18,2025-10-28,0,,,,2025-10-14,Champion; Economic Buyer,Inès Baevzilt,Outbound,,USD
+O000728,Debase GmbH,Jory Pravark,SMB,65416,Closed Won,won,,Closed,100,2025-09-16,2025-10-19,2025-10-16,1,,,,2025-10-18,Champion; Economic Buyer,Inès Cyxwyx,Event,,USD
+O000729,Doumfield,Zev Posknaesk,Enterprise,874799.19,Closed Lost,lost,Price,Omitted,0,2025-09-24,2025-10-27,2025-10-18,1,,,,2025-10-19,Champion; Economic Buyer,Yves Naekouv,Inbound,,USD
+O000730,Revpyrk,Hollis Grundpyr,Mid-market,276386,Closed Lost,lost,No budget,Omitted,0,2025-09-25,2025-10-16,2025-10-21,0,,,,2025-10-12,Champion; Economic Buyer,Téo Couliam,Partner,Quessant,USD
+O000731,Quehub Pty Ltd,Vida Grecaer,SMB,82546.8,Closed Lost,lost,Missing feature,Omitted,0,2025-10-01,2025-11-24,2025-11-29,0,,,,2025-11-23,Champion; Economic Buyer,Bryn Diabresk,Outbound,,USD
+O000732,Tenport SA,Lene Gate,Mid-market,225199.84,Closed Lost,lost,Competitor,Omitted,0,2025-10-02,2025-11-25,2025-11-23,1,,,,2025-11-22,Champion; Economic Buyer,Bea Bypiath,Inbound,Vantleigh,USD
+O000733,Jouvale,Ada Pranquou,Mid-market,291902.27,Closed Won,won,,Closed,100,2025-10-02,2025-12-18,2025-12-24,0,,,,2025-11-28,Champion; Economic Buyer,,Outbound,,USD
+O000734,Peiltridge BV,Joss Praxrom,Enterprise,908048.76,Closed Won,won,,Closed,100,2025-10-02,2025-12-14,2025-12-01,1,,,,2025-11-26,Champion; Economic Buyer,Nell Taerkguss,Outbound,,USD
+O000735,Luhub,Jory Pravark,SMB,77526.81,Closed Lost,lost,No budget,Omitted,0,2025-10-02,2025-11-20,2025-11-27,0,,,,2025-11-16,Champion; Economic Buyer,Vida Piatri,Partner,,USD
+O000736,Joussbound BV,Vida Piazus,Enterprise,922152,Closed Won,won,,Closed,100,2025-10-02,2025-12-26,2025-12-30,0,,,,2025-12-25,Champion; Economic Buyer,Fia Grurngi,Inbound,,USD
+O000737,Brusline,Vida Piazus,Enterprise,1250776.8,Closed Won,won,,Closed,100,2025-10-02,2025-12-15,2025-11-13,1,,,,2025-11-18,Champion; Economic Buyer,Gil Shounwa,Outbound,,USD
+O000738,Mavjur Oy,Ada Pranquou,Mid-market,187846.4,Closed Lost,lost,Competitor,Omitted,0,2025-10-02,2025-12-19,2025-12-20,0,,,,2025-12-15,Champion; Economic Buyer,Cass Meishern,Outbound,Vantleigh,USD
+O000739,Styrkbro,Milo Coukur,Enterprise,1495593.19,Closed Won,won,,Closed,100,2025-10-02,2025-12-16,2025-12-11,1,,,,2025-11-10,Champion; Economic Buyer,Rafe Timfia,Partner,Brightwold,USD
+O000740,Sirvale Ltd,Bryn Bevei,SMB,78667.6,Closed Won,won,,Closed,100,2025-10-02,2025-12-03,2025-12-10,0,,,,2025-11-30,Champion; Economic Buyer,Ada Quosria,Event,,USD
+O000741,Kypruth,Hollis Grundpyr,Mid-market,198955.49,Closed Won,won,,Closed,100,2025-10-02,2025-11-16,2025-10-28,1,,,,2025-10-04,Champion; Economic Buyer,,Inbound,,USD
+O000742,Myhub,Ada Pranquou,Mid-market,145706.4,Closed Lost,lost,Missing feature,Omitted,0,2025-10-06,2025-11-09,2025-10-24,1,,,,2025-11-06,Champion; Economic Buyer,Orin Zeiskos,Inbound,Orrimoor,USD
+O000743,Kadrial,Inès Preitraess,Mid-market,186000,Closed Lost,lost,No budget,Omitted,0,2025-10-08,2025-11-11,2025-11-02,1,,,,2025-11-06,Champion; Economic Buyer,,Inbound,,USD
+O000744,Deirkqui,Vida Grecaer,SMB,67636,Closed Won,won,,Closed,100,2025-10-11,2025-12-21,2025-12-21,0,,,,2025-12-02,Champion; Economic Buyer,Dov Wiscousk,Outbound,,USD
+O000745,Thovbase LLC,Orin Misshei,Mid-market,264060,Closed Won,won,,Closed,100,2025-10-11,2025-12-26,2026-01-05,0,,,,2025-12-19,Champion; Economic Buyer,Sable Fixpae,Event,,USD
+O000746,Siavport plc,Jory Pravark,SMB,51874,Closed Lost,lost,Missing feature,Omitted,0,2025-10-14,2025-12-08,2025-12-13,0,,,,2025-12-03,Champion; Economic Buyer,,Inbound,Fernbrook,USD
+O000747,Thougate plc,Soren Pyrnquirk,Mid-market,51408,Closed Won,won,,Closed,100,2025-10-16,2025-12-26,2026-01-04,0,,,,2025-12-21,Champion; Economic Buyer,Noor Share,Inbound,,USD
+O000748,Braebase plc,Sian Bratria,SMB,74000,Closed Lost,lost,Competitor,Omitted,0,2025-10-18,2025-12-10,2025-12-10,0,,,,2025-12-10,Champion; Economic Buyer,,Inbound,Quessant,USD
+O000749,Povneir plc,Ilse Faessu,SMB,57498,Closed Lost,lost,Champion left,Omitted,0,2025-10-19,2025-12-15,2025-11-25,1,,,,2025-12-08,Champion; Economic Buyer,Tove Veltpre,Partner,Vantleigh,USD
+O000750,Hiltport,Vida Piazus,Enterprise,368836,Closed Lost,lost,Missing feature,Omitted,0,2025-10-25,2026-01-28,2026-01-28,0,,,,2026-01-22,Champion; Economic Buyer,Ugo Therbyl,Inbound,,USD
+O000751,Peipoint,Bryn Bevei,SMB,109200,Closed Lost,lost,No budget,Omitted,0,2025-11-02,2025-12-05,2025-12-15,0,,,,2025-12-04,Champion; Economic Buyer,Rhea Hungry,Outbound,Vantleigh,USD
+O000752,Lithje,Joss Praxrom,Enterprise,1007260.82,Closed Won,won,,Closed,100,2025-11-02,2025-12-24,2025-12-13,1,,,,2025-12-13,Champion; Economic Buyer,,Inbound,,USD
+O000753,Theilwun,Jory Pravark,SMB,77052.8,Closed Lost,lost,Champion left,Omitted,0,2025-11-12,2025-11-26,2025-11-25,1,,,,2025-11-24,Champion; Economic Buyer,Wyn Dorstind,Inbound,,USD
+O000754,Hiltport,Vida Piazus,Enterprise,315200,Closed Lost,lost,Champion left,Omitted,0,2025-11-17,2026-02-21,2026-01-25,2,,,,2026-01-09,Champion; Economic Buyer,Ugo Therbyl,Inbound,,USD
+O000755,Brinfield,Bryn Bevei,SMB,74000,Closed Lost,lost,Timing,Omitted,0,2025-11-24,2025-12-25,2025-12-22,1,,,,2025-12-22,Champion; Economic Buyer,Faro Quesksess,Outbound,,USD
+O000756,Drugate,Wren Stodi,Enterprise,1598560.09,Closed Lost,lost,No decision,Omitted,0,2025-11-30,2026-06-15,2026-03-24,2,,,,2026-04-28,Champion; Economic Buyer,Tamsin Grouzar,Inbound,Orrimoor,USD
+O000757,Trandcraft SA,Kit Miatis,Mid-market,81179.2,Closed Lost,lost,Price,Omitted,0,2025-11-30,2026-01-27,2026-02-04,0,,,,2026-01-06,Champion; Economic Buyer,Wren Naetrend,Outbound,,USD
+O000758,Foutro,Joss Praxrom,Enterprise,866732.14,Closed Lost,lost,Timing,Omitted,0,2025-11-30,2025-12-20,2025-12-18,1,,,,2025-12-16,Champion; Economic Buyer,,Partner,,USD
+O000759,Nimere,Ilse Faessu,Enterprise,1586000,Closed Won,won,,Closed,100,2025-11-30,2026-01-19,2025-12-30,1,,,,2026-01-16,Champion; Economic Buyer,Orin Tavdalt,Event,,USD
+O000760,Cyford Pty Ltd,Joss Praxrom,Enterprise,1176553.79,Closed Won,won,,Closed,100,2025-11-30,2025-12-27,2025-12-18,1,,,,2025-12-25,Champion; Economic Buyer,Noor Dibae,Inbound,,USD
+O000761,Weicraft,Zev Posknaesk,Enterprise,947279.43,Closed Won,won,,Closed,100,2025-11-30,2026-02-11,2026-02-15,0,,,,2026-01-26,Champion; Economic Buyer,Wren Kiahusk,Event,Brightwold,USD
+O000762,Sylline Oy,Milo Steltpruss,Mid-market,385779.6,Closed Won,won,,Closed,100,2025-11-30,2026-01-01,2025-12-22,1,,,,2025-12-31,Champion; Economic Buyer,Otto Nialtsum,Outbound,,USD
+O000763,Treswell plc,Zev Posknaesk,Enterprise,346580.8,Closed Lost,lost,Competitor,Omitted,0,2025-12-02,2026-02-09,2026-01-21,1,,,,2026-01-20,Champion; Economic Buyer,,Inbound,Fernbrook,USD
+O000764,Gaegate,Vida Grecaer,SMB,70930,Closed Lost,lost,No budget,Omitted,0,2025-12-09,2026-01-28,2026-01-17,1,,,,2026-01-25,Champion; Economic Buyer,Greer Pundwaem,Partner,,USD
+O000765,Breissjym,Jory Pravark,SMB,79599.99,Closed Won,won,,Closed,100,2025-12-14,2026-03-25,2026-02-15,2,,,,2026-03-09,Champion; Economic Buyer,Hale Cixkyn,Inbound,,USD
+O000766,Nummark,Ilse Faessu,SMB,64824,Closed Won,won,,Closed,100,2025-12-21,2026-01-12,2026-01-04,1,,,,2026-01-07,Champion; Economic Buyer,,Outbound,,USD
+O000767,Paeline,Vida Piazus,Enterprise,530024.56,Closed Lost,lost,Champion left,Omitted,0,2025-12-21,2026-04-20,2026-04-26,0,,,,2026-04-15,Champion; Economic Buyer,Esmé Thiarkgroult,Outbound,,USD
+O000768,Stiavale GmbH,Ilse Caewiask,SMB,73999.99,Closed Lost,lost,No budget,Omitted,0,2025-12-27,2026-01-27,2026-01-30,0,,,,2026-01-12,Champion; Economic Buyer,Quin Maforn,Partner,,USD
+O000769,Wumere plc,Ilse Caewiask,Enterprise,2002985.77,Closed Won,won,,Closed,100,2025-12-31,2026-03-07,2026-03-08,0,,,,2026-03-03,Champion; Economic Buyer,Calla Treizom,Inbound,Tamberlyn,USD
+O000770,Miadrei,Yves Dosult,SMB,90576.93,Closed Lost,lost,Price,Omitted,0,2025-12-31,2026-02-10,2026-02-10,0,,,,2026-02-04,Champion; Economic Buyer,Gale Braegess,Inbound,,USD
+O000771,Wevjuv,Bea Weinteis,SMB,98000,Closed Lost,lost,Timing,Omitted,0,2026-01-02,2026-01-25,2026-01-23,1,,,,2026-01-25,Champion; Economic Buyer,Edda Turkmia,Event,,USD
+O000772,Shiavreilt,Ilse Caewiask,SMB,98989.37,Closed Lost,lost,No budget,Omitted,0,2026-01-05,2026-01-21,2026-01-16,1,,,,2026-01-18,Champion; Economic Buyer,Wilf Trydry,Partner,Brightwold,USD
+O000773,Steiprei Oy,Hollis Grundpyr,Mid-market,63782.4,Closed Lost,lost,Champion left,Omitted,0,2026-01-07,2026-01-25,2026-01-30,0,,,,2026-01-22,Champion; Economic Buyer,Milo Jeine,Outbound,Tamberlyn,USD
+O000774,Jivre,Lene Gate,Mid-market,338000,Closed Lost,lost,Champion left,Omitted,0,2026-01-10,2026-03-02,2026-02-08,1,,,,2026-02-22,Champion; Economic Buyer,Zuri Griaxca,Inbound,,USD
+O000775,Drilmark LLC,Orin Misshei,Mid-market,248595,Closed Won,won,,Closed,100,2026-01-10,2026-03-08,2026-03-05,1,,,,2026-03-08,Champion; Economic Buyer,Vale Routei,Inbound,,USD
+O000776,Lithje,Joss Praxrom,Enterprise,279179.49,Closed Lost,lost,Price,Omitted,0,2026-01-15,2026-05-02,2026-04-29,1,,,,2026-04-24,Champion; Economic Buyer,Tamsin Gampria,Outbound,,USD
+O000777,Rimae Ltd,Yves Dosult,SMB,73999.99,Closed Lost,lost,Champion left,Omitted,0,2026-01-21,2026-02-16,2026-02-07,1,,,,2026-02-16,Champion; Economic Buyer,Cora Pixtund,Inbound,,USD
+O000778,Gaendcraft,Dorin Griahy,Enterprise,718800,Closed Lost,lost,No budget,Omitted,0,2026-01-26,2026-03-31,2026-04-07,0,,,,2026-03-01,Champion; Economic Buyer,Kit Sovmae,Inbound,,USD
+O000779,Vasa Ltd,Yves Dosult,SMB,68142.76,Closed Lost,lost,Champion left,Omitted,0,2026-01-27,2026-02-18,2026-02-28,0,,,,2026-02-12,Champion; Economic Buyer,Wilf Shexstae,Inbound,,USD
+O000780,Fibryth,Joss Praxrom,Enterprise,1561411.65,Closed Won,won,,Closed,100,2026-01-30,2026-03-09,2026-03-09,0,,,,2026-02-18,Champion; Economic Buyer,Mael Keirkwiark,Inbound,,USD
+O000781,Riama,Esmé Pougres,Enterprise,789200,Closed Lost,lost,No decision,Omitted,0,2026-01-30,2026-04-05,2026-04-07,0,,,,2026-04-02,Champion; Economic Buyer,Ada Thaeskfu,Partner,,USD
+O000782,Leiwell BV,Rook Wivsty,Mid-market,239250,Closed Won,won,,Closed,100,2026-01-30,2026-04-03,2026-03-13,1,,,,2026-03-21,Champion; Economic Buyer,Dace Brouho,Outbound,,USD
+O000783,Liandpru Oy,Rook Wivsty,Mid-market,319645.45,Closed Won,won,,Closed,100,2026-01-30,2026-04-04,2026-03-05,1,,,,2026-03-31,Champion; Economic Buyer,Wren Weiltlu,Outbound,,USD
+O000784,Briamere AG,Ilse Caewiask,SMB,56906,Closed Lost,lost,No decision,Omitted,0,2026-02-01,2026-02-14,2026-02-20,0,,,,2026-02-08,Champion; Economic Buyer,Quin Gipind,Event,Brightwold,USD
+O000785,Reixwell,Jory Pravark,SMB,73874.07,Closed Lost,lost,Missing feature,Omitted,0,2026-02-04,2026-02-23,2026-02-19,1,,,,2026-02-21,Champion; Economic Buyer,Fia Hurask,Outbound,Tamberlyn,USD
+O000786,Doudre LLC,Yves Dosult,SMB,68154,Closed Lost,lost,No decision,Omitted,0,2026-02-08,2026-04-18,2026-03-29,1,,,,2026-04-05,Champion; Economic Buyer,Soren Greiltna,Inbound,,USD
+O000787,Wurnworks Oy,Vida Piazus,Enterprise,673199.39,Closed Lost,lost,Competitor,Omitted,0,2026-02-09,2026-07-14,2026-07-15,0,,,,2026-07-03,Champion; Economic Buyer,Yuki Quizo,Outbound,Brightwold,USD
+O000788,Zevwell Inc,Soren Pyrnquirk,Mid-market,254739.77,Closed Won,won,,Closed,100,2026-02-10,2026-03-23,2026-03-31,0,,,,2026-03-23,Champion; Economic Buyer,Joss Drondvo,Event,,USD
+O000789,Quaehub,Ada Pranquou,Mid-market,244399.82,Closed Won,won,,Closed,100,2026-02-11,2026-06-07,2026-06-04,1,,,,2026-04-08,Champion; Economic Buyer,Sian Dreiskquirk,Outbound,,USD
+O000790,Weline,Soren Pyrnquirk,Mid-market,202799.86,Closed Won,won,,Closed,100,2026-02-12,2026-06-20,2026-06-25,0,,,,2026-06-13,Champion; Economic Buyer,Yara Houskbaerk,Partner,,USD
+O000791,Doupeix Pty Ltd,Lark Lylmyss,SMB,74000,Closed Won,won,,Closed,100,2026-02-25,2026-04-01,2026-03-22,1,,,,2026-03-30,Champion; Economic Buyer,,Inbound,,USD
+O000792,Joussbound BV,Vida Piazus,Enterprise,475416,Closed Lost,lost,Price,Omitted,0,2026-03-02,2026-11-21,2026-11-24,0,,,,2026-11-18,Champion; Economic Buyer,,Outbound,,USD
+O000793,Voussport,Lene Gate,Mid-market,168038.61,Closed Lost,lost,Price,Omitted,0,2026-03-02,2026-03-28,2026-03-20,1,,,,2026-03-28,Champion; Economic Buyer,Pia Taebalt,Inbound,Brightwold,USD
+O000794,Lygrove,Dorin Griahy,Enterprise,934848,Closed Won,won,,Closed,100,2026-03-02,2026-04-30,2026-04-11,1,,,,2026-04-30,Champion; Economic Buyer,Calla Drycei,Event,,USD
+O000795,Caerkford GmbH,Joss Praxrom,Enterprise,670800,Closed Won,won,,Closed,100,2026-03-02,2026-05-11,2026-05-16,0,,,,2026-05-08,Champion; Economic Buyer,Dace Pisgei,Outbound,Vantleigh,USD
+O000796,Vossford Pty Ltd,Rook Wivsty,Mid-market,243560.04,Closed Lost,lost,Timing,Omitted,0,2026-03-02,2026-03-31,2026-04-04,0,,,,2026-03-31,Champion; Economic Buyer,Wyn Kolbo,Inbound,Brightwold,USD
+O000797,Treswell plc,Zev Posknaesk,Enterprise,804254.8,Closed Won,won,,Closed,100,2026-03-02,2026-04-09,2026-03-23,1,,,,2026-03-30,Champion; Economic Buyer,Vida Faevmae,Inbound,,USD
+O000798,Styskloft,Jory Pravark,SMB,97219.6,Closed Won,won,,Closed,100,2026-03-02,2026-05-03,2026-04-29,1,,,,2026-04-26,Champion; Economic Buyer,Calla Kornwisk,Outbound,,USD
+O000799,Fouthzound,Pell Seijia,SMB,77563.6,Closed Won,won,,Closed,100,2026-03-02,2026-05-28,2026-05-25,1,,,,2026-05-26,Champion; Economic Buyer,Fia Shousktiv,Event,,USD
+O000800,Sunquiam,Soren Pyrnquirk,Mid-market,237463.2,Closed Won,won,,Closed,100,2026-03-02,2026-05-28,2026-05-26,1,,,,2026-05-07,Champion; Economic Buyer,,Outbound,,USD
+O000801,Zadru AG,Vida Grecaer,SMB,100105.6,Closed Won,won,,Closed,100,2026-03-02,2026-04-25,2026-05-05,0,,,,2026-04-16,Champion; Economic Buyer,,Outbound,,USD
+O000802,Fouthzound,Pell Seijia,SMB,29664,Closed Lost,lost,Champion left,Omitted,0,2026-03-16,2026-03-30,2026-03-29,1,,,,2026-03-29,Champion; Economic Buyer,Fia Shousktiv,Partner,,USD
+O000803,Hiastack Pty Ltd,Dorin Quathlaelt,SMB,55500.02,Closed Won,won,,Closed,100,2026-03-19,2026-08-21,2026-07-21,1,,,,2026-08-19,Champion; Economic Buyer,Keld Trothpurn,Outbound,,USD
+O000804,Hothpoint AG,Hollis Grundpyr,Mid-market,319256.75,Closed Lost,lost,Competitor,Omitted,0,2026-03-21,2026-08-06,2026-08-10,0,,,,2026-07-21,Champion; Economic Buyer,Cora Hiskti,Event,Brightwold,USD
+O000805,Souford,Vida Piazus,Enterprise,644432.55,Closed Lost,lost,Timing,Omitted,0,2026-03-22,2026-05-14,2026-04-20,1,,,,2026-05-09,Champion; Economic Buyer,Moss Kaetaess,Outbound,,USD
+O000806,Leiwell BV,Rook Wivsty,Mid-market,116188.8,Closed Lost,lost,Champion left,Omitted,0,2026-03-22,2026-06-25,2026-05-11,1,,,,2026-06-22,Champion; Economic Buyer,Dace Brouho,Outbound,,USD
+O000807,Voussport,Lene Gate,Mid-market,115545.72,Closed Won,won,,Closed,100,2026-03-23,2026-07-03,2026-07-02,1,,,,2026-06-11,Champion; Economic Buyer,Pia Taebalt,Outbound,Orrimoor,USD
+O000808,Grupoint,Ada Pranquou,Mid-market,149200,Closed Won,won,,Closed,100,2026-03-24,2026-05-18,2026-05-25,0,,,,2026-04-26,Champion; Economic Buyer,Inès Truzox,Event,,USD
+O000809,Haeworks,Esmé Pougres,Enterprise,1187441.29,Closed Lost,lost,Price,Omitted,0,2026-03-28,2026-10-17,2026-10-13,1,,,,2026-10-13,Champion; Economic Buyer,Ivo Pimoux,Outbound,Quessant,USD
+O000810,Trepoint,Bea Weinteis,SMB,80637.24,Closed Lost,lost,Price,Omitted,0,2026-03-29,2026-04-17,2026-04-22,0,,,,2026-04-15,Champion; Economic Buyer,Gale Preirnshirn,Inbound,,USD
+O000811,Sipiark SA,Rook Wivsty,Mid-market,235435.2,Closed Won,won,,Closed,100,2026-04-01,2026-10-07,2026-08-27,1,,,,2026-08-20,Champion; Economic Buyer,Soren Jimou,Outbound,Tamberlyn,USD
+O000812,Ziawell Ltd,Ilse Faessu,SMB,73999.99,Closed Lost,lost,Timing,Omitted,0,2026-04-01,2026-05-02,2026-04-28,1,,,,2026-05-01,Champion; Economic Buyer,Cora Morlen,Inbound,,USD
+O000813,Hiltport,Vida Piazus,Enterprise,974359.6,Closed Won,won,,Closed,100,2026-04-01,2026-05-31,2026-05-19,1,,,,2026-05-30,Champion; Economic Buyer,Ugo Therbyl,Inbound,,USD
+O000814,Womark,Joss Praxrom,Enterprise,3699650.8,Closed Won,won,,Closed,100,2026-04-01,2026-05-22,2026-05-31,0,,,,2026-05-19,Champion; Economic Buyer,Tamsin Riskpro,Inbound,,USD
+O000815,Triagate,Joss Praxrom,Mid-market,69042,Closed Lost,lost,No budget,Omitted,0,2026-04-01,2026-04-27,2026-05-01,0,,,,2026-04-27,Champion; Economic Buyer,Téo Tiskquia,Inbound,,USD
+O000816,Cefield Ltd,Ada Pranquou,Mid-market,205999.86,Closed Won,won,,Closed,100,2026-04-06,2026-06-22,2026-06-27,0,,,,2026-06-12,Champion; Economic Buyer,Cora Neskjul,Partner,,USD
+O000817,Thorvale,Vida Piazus,Enterprise,998236.48,Closed Lost,lost,No budget,Omitted,0,2026-04-11,2026-06-15,2026-06-13,1,,,,2026-05-14,Champion; Economic Buyer,Vida Catraev,Inbound,Vantleigh,USD
+O000818,Shurnjou plc,Bryn Bevei,SMB,71410,Closed Lost,lost,Competitor,Omitted,0,2026-04-15,2026-05-21,2026-05-09,1,,,,2026-05-19,Champion; Economic Buyer,Fia Quulwyx,Event,Tamberlyn,USD
+O000819,Jaevful BV,Vida Grecaer,SMB,34003.2,Closed Lost,lost,Missing feature,Omitted,0,2026-04-19,2026-06-13,2026-06-19,0,,,,2026-06-13,Champion; Economic Buyer,Nell Kyxquult,Partner,,USD
+O000820,Naefield GmbH,Bea Weinteis,SMB,73880.4,Closed Lost,lost,Timing,Omitted,0,2026-04-21,2026-05-14,2026-05-21,0,,,,2026-05-13,Champion; Economic Buyer,Gale Pruskfuss,Outbound,Vantleigh,USD
+O000821,Fouloft,Bryn Bevei,SMB,69412,Closed Won,won,,Closed,100,2026-04-23,2026-08-25,2026-08-21,1,,,,2026-08-25,Champion; Economic Buyer,,Event,,USD
+O000822,Drivou,Rhea Thuvtath,Mid-market,417130.8,Closed Lost,lost,No decision,Omitted,0,2026-04-25,2026-07-17,2026-07-14,1,,,,2026-07-14,Champion; Economic Buyer,Vida Zalsarn,Inbound,,USD
+O000823,Cavbase,Jory Pravark,SMB,98240.4,Closed Lost,lost,No budget,Omitted,0,2026-04-27,2026-07-22,2026-08-01,0,,,,2026-06-21,Champion; Economic Buyer,Dov Prothro,Inbound,,USD
+O000824,Bundbase,Vida Piazus,Enterprise,904805.2,Closed Won,won,,Closed,100,2026-04-27,2026-11-09,2026-11-09,0,,,,2026-09-06,Champion; Economic Buyer,,Outbound,Fernbrook,USD
+O000825,Steissbys Ltd,Joss Praxrom,Enterprise,1001199.06,Closed Lost,lost,Timing,Omitted,0,2026-05-02,2026-06-08,2026-06-15,0,,,,2026-05-30,Champion; Economic Buyer,Téo Sheskgroul,Inbound,,USD
+O000826,Zorkmere plc,Vida Piazus,Enterprise,778799.29,Closed Won,won,,Closed,100,2026-05-02,2026-06-27,2026-06-17,1,,,,2026-06-14,Champion; Economic Buyer,Yara Shaexbrir,Partner,Fernbrook,USD
+O000827,Quaceth,Yves Dosult,SMB,66092.05,Closed Won,won,,Closed,100,2026-05-02,2026-06-18,2026-06-24,0,,,,2026-06-10,Champion; Economic Buyer,,Partner,Brightwold,USD
+O000828,Rilwell,Dorin Quathlaelt,SMB,79600,Closed Won,won,,Closed,100,2026-05-02,2026-07-05,2026-07-09,0,,,,2026-06-11,Champion; Economic Buyer,Perrin Quiajourn,Outbound,,USD
+O000829,Brouwell Inc,Pell Seijia,SMB,71663.15,Closed Won,won,,Closed,100,2026-05-02,2026-07-11,2026-07-14,0,,,,2026-06-13,Champion; Economic Buyer,Sian Deria,Inbound,,USD
+O000830,Debase GmbH,Jory Pravark,SMB,20000,Closed Lost,lost,Champion left,Omitted,0,2026-05-05,2026-05-18,2026-05-19,0,,,,2026-05-16,Champion; Economic Buyer,Inès Cyxwyx,Inbound,,USD
+O000831,Leiwell BV,Rook Wivsty,Mid-market,99297.6,Closed Lost,lost,Competitor,Omitted,0,2026-05-13,2026-06-15,2026-06-12,1,,,,2026-06-15,Champion; Economic Buyer,,Outbound,Brightwold,USD
+O000832,Quaeskford LLC,Lark Lylmyss,SMB,66526.01,Closed Lost,lost,No budget,Omitted,0,2026-05-17,2026-06-01,2026-05-30,1,,,,2026-05-31,Champion; Economic Buyer,Bea Gruxdrun,Inbound,,USD
+O000833,Zuthloft,Jory Pravark,SMB,74000,Closed Lost,lost,Missing feature,Omitted,0,2026-05-24,2026-07-13,2026-07-12,1,,,,2026-07-05,Champion; Economic Buyer,Ilse Mushen,Inbound,,USD
+O000834,Souheith,Zev Posknaesk,Enterprise,847707.06,Negotiation,open,,Commit,80,2026-05-26,2027-01-21,2027-01-21,0,,,2026-12-07,2026-11-19,Champion; Economic Buyer,Vale Sandgoum,Inbound,,USD
+O000835,Faevmark,Ilse Faessu,SMB,33600,Closed Won,won,,Closed,100,2026-05-26,2026-07-17,2026-07-21,0,,,,2026-07-12,Champion; Economic Buyer,Noor Diathdei,Outbound,Tamberlyn,USD
+O000836,Wahub,Lene Gate,Mid-market,146000,Closed Lost,lost,No decision,Omitted,0,2026-06-02,2026-07-30,2026-07-03,2,,,,2026-07-09,Champion; Economic Buyer,Dace Trialtkuv,Inbound,Quessant,USD
+O000837,Bandbalt Pty Ltd,Joss Praxrom,Enterprise,1020300,Closed Won,won,,Closed,100,2026-06-02,2026-08-23,2026-08-29,0,,,,2026-08-10,Champion; Economic Buyer,Cass Staethgeilt,Inbound,,USD
+O000838,Zurkgrove,Vida Piazus,Enterprise,1406164,Closed Won,won,,Closed,100,2026-06-02,2026-08-11,2026-07-29,1,,,,2026-08-11,Champion; Economic Buyer,Zara Giade,Event,,USD
+O000839,Waefield,Joss Praxrom,Enterprise,554326.33,Closed Won,won,,Closed,100,2026-06-02,2026-08-10,2026-07-11,1,,,,2026-08-03,Champion; Economic Buyer,Rhea Traltdraeth,Inbound,,USD
+O000840,Riline,Bea Weinteis,SMB,78373.12,Closed Won,won,,Closed,100,2026-06-02,2026-08-26,2026-09-02,0,,,,2026-08-23,Champion; Economic Buyer,Keld Thycy,Inbound,Fernbrook,USD
+O000841,Thougate plc,Soren Pyrnquirk,Mid-market,178850.33,Closed Won,won,,Closed,100,2026-06-02,2026-08-21,2026-08-31,0,,,,2026-08-01,Champion; Economic Buyer,,Inbound,,USD
+O000842,Troupoint,Joss Praxrom,Enterprise,1302675.18,Closed Won,won,,Closed,100,2026-06-02,2026-10-06,2026-10-07,0,,,,2026-09-29,Champion; Economic Buyer,Gil Sousklysk,Inbound,Brightwold,USD
+O000843,Wygrove,Yves Dosult,SMB,59718,Closed Won,won,,Closed,100,2026-06-02,2026-07-26,2026-07-13,1,,,,2026-07-19,Champion; Economic Buyer,Amos Prysswir,Partner,,USD
+O000844,Drucraft,Dorin Quathlaelt,SMB,76233.97,Closed Won,won,,Closed,100,2026-06-02,2026-08-13,2026-08-15,0,,,,2026-08-03,Champion; Economic Buyer,Lark Stypril,Outbound,,USD
+O000845,Peport Oy,Bryn Bevei,SMB,80598.4,Closed Lost,lost,No budget,Omitted,0,2026-06-03,2026-07-05,2026-07-11,0,,,,2026-07-05,Champion; Economic Buyer,Amos Thadou,Outbound,,USD
+O000846,Vinfield,Wren Stodi,Enterprise,199038.4,Closed Won,won,,Closed,100,2026-06-08,2026-07-25,2026-07-23,1,,,,2026-07-21,Champion; Economic Buyer,Odo Wigross,Partner,,USD
+O000847,Shouque AG,Dorin Quathlaelt,SMB,21343.95,Closed Won,won,,Closed,100,2026-06-11,2026-07-20,2026-07-05,1,,,,2026-07-09,Champion; Economic Buyer,Vida Theiquein,Partner,,USD
+O000848,Drovvale Pty Ltd,Esmé Pougres,Enterprise,729085.04,Closed Lost,lost,Missing feature,Omitted,0,2026-06-12,2026-09-18,2026-09-18,0,,,,2026-09-12,Champion; Economic Buyer,Kaia Riastoss,Outbound,,USD
+O000849,Trymark,Soren Pyrnquirk,Mid-market,182385.81,Qualified,open,,Pipeline,33,2026-06-16,2026-11-12,2026-11-12,0,Send order form,2026-12-12,,2026-11-24,Champion; Economic Buyer,Hale Theipaern,Outbound,,USD
+O000850,Weiltloft,Bryn Bevei,SMB,90616,Closed Lost,lost,,Omitted,0,2026-06-16,2026-08-14,2026-08-20,0,,,,2026-08-03,Champion; Economic Buyer,,Inbound,Vantleigh,USD
+O000851,Kefield Pty Ltd,Joss Praxrom,Mid-market,56799.94,Closed Won,won,,Closed,100,2026-06-20,2026-08-26,2026-08-31,0,,,,2026-07-30,Champion; Economic Buyer,Fia Bibaen,Inbound,,USD
+O000852,Womark,Joss Praxrom,Enterprise,873824,Closed Won,won,,Closed,100,2026-06-24,2026-11-02,2026-11-09,0,,,,2026-10-12,Champion; Economic Buyer,Tamsin Riskpro,Inbound,,USD
+O000853,Raevvale Oy,Milo Steltpruss,Mid-market,257224.66,Closed Lost,lost,Missing feature,Omitted,0,2026-06-25,2026-08-17,2026-07-30,1,,,,2026-08-17,Champion; Economic Buyer,Yuki Nyvliand,Inbound,Orrimoor,USD
+O000854,Duskgate LLC,Dorin Quathlaelt,SMB,66896,Closed Won,won,,Closed,100,2026-06-28,2026-10-06,2026-09-02,1,,,,2026-09-24,Champion; Economic Buyer,,Inbound,,USD
+O000855,Pryrkridge,Soren Pyrnquirk,Mid-market,281253.6,Closed Lost,lost,Missing feature,Omitted,0,2026-07-01,2026-08-17,2026-08-27,0,,,,2026-08-09,Champion; Economic Buyer,Ulla Heirnteil,Inbound,Orrimoor,USD
+O000856,Laeford SA,Inès Preitraess,Mid-market,298799.77,Negotiation,open,,Commit,80,2026-07-02,2027-02-08,2026-10-31,1,Send order form,2026-12-05,2026-12-05,2026-11-28,Champion; Economic Buyer,Sable Kossbov,Inbound,,USD
+O000857,Quursei GmbH,Vida Piazus,Enterprise,3219253.9,Closed Won,won,,Closed,100,2026-07-02,2026-08-06,2026-07-23,1,,,,2026-07-26,Champion; Economic Buyer,,Outbound,,USD
+O000858,Troci,Joss Praxrom,Enterprise,1143589.6,Closed Won,won,,Closed,100,2026-07-02,2026-08-09,2026-08-08,1,,,,2026-08-04,Champion; Economic Buyer,Téo Boge,Outbound,,USD
+O000859,Lumgruv,Ada Pranquou,Mid-market,286578.72,Closed Lost,lost,Competitor,Omitted,0,2026-07-05,2026-08-01,2026-08-03,0,,,,2026-07-31,Champion; Economic Buyer,Amos Drudruth,Inbound,Fernbrook,USD
+O000860,Quirom AG,Juno Thaeras,Mid-market,279600,Closed Won,won,,Closed,100,2026-07-11,2026-08-20,2026-07-31,1,,,,2026-08-16,Champion; Economic Buyer,Zuri Pramdreind,Outbound,,USD
+O000861,Lygrove,Dorin Griahy,Enterprise,522648,Closed Lost,lost,Champion left,Omitted,0,2026-07-26,2026-10-04,2026-10-12,0,,,,2026-09-05,Champion; Economic Buyer,Calla Drycei,Partner,,USD
+O000862,Griawell,Wren Stodi,Enterprise,889999.17,Closed Lost,lost,Champion left,Omitted,0,2026-07-29,2026-11-20,2026-10-25,2,,,,2026-11-04,Champion; Economic Buyer,Tove Gundhoss,Event,,USD
+O000863,Kaehub Ltd,Lene Gate,Mid-market,124656.12,Closed Lost,lost,Price,Omitted,0,2026-08-02,2026-08-19,2026-08-26,0,,,,2026-08-09,Champion; Economic Buyer,,Event,,USD
+O000864,Jaevful BV,Vida Grecaer,SMB,77512.4,Closed Lost,lost,Timing,Omitted,0,2026-08-02,2026-08-29,2026-08-15,1,,,,2026-08-17,Champion; Economic Buyer,Nell Kyxquult,Inbound,Orrimoor,USD
+O000865,Lunpa,Orin Misshei,Mid-market,136070.4,Closed Lost,lost,Missing feature,Omitted,0,2026-08-02,2026-09-07,2026-09-05,1,,,,2026-09-01,Champion; Economic Buyer,Bram Rothe,Inbound,,USD
+O000866,Nouzu GmbH,Bryn Bevei,SMB,106800,Closed Lost,lost,Price,Omitted,0,2026-08-02,2026-09-18,2026-09-21,0,,,,2026-09-08,Champion; Economic Buyer,Quin Praezy,Inbound,,USD
+O000867,Ciapia,Rhea Thuvtath,Mid-market,252399.81,Closed Lost,lost,No budget,Omitted,0,2026-08-02,2026-09-01,2026-09-11,0,,,,2026-08-09,Champion; Economic Buyer,Jory Jite,Outbound,,USD
+O000868,Pampoint plc,Joss Praxrom,SMB,74568,Closed Lost,lost,Competitor,Omitted,0,2026-08-02,2026-09-02,2026-09-11,0,,,,2026-09-02,Champion; Economic Buyer,Moss Fefiar,Inbound,Vantleigh,USD
+O000869,Focan,Lene Gate,Mid-market,293919.33,Closed Won,won,,Closed,100,2026-08-02,2026-10-30,2026-11-03,0,,,,2026-10-28,Champion; Economic Buyer,Milo Quarhes,Outbound,,USD
+O000870,Shafield Ltd,Milo Steltpruss,Mid-market,293999.77,Closed Won,won,,Closed,100,2026-08-02,2026-10-09,2026-10-06,1,,,,2026-10-05,Champion; Economic Buyer,Elin Gougrar,Event,Quessant,USD
+O000871,Stoxgate plc,Rhea Thuvtath,Mid-market,198692.4,Closed Won,won,,Closed,100,2026-08-02,2026-10-05,2026-09-11,1,,,,2026-10-05,Champion; Economic Buyer,,Partner,,USD
+O000872,Seivline,Keld Fethpryrn,Mid-market,303111.2,Closed Won,won,,Closed,100,2026-08-02,2026-10-06,2026-10-13,0,,,,2026-09-08,Champion; Economic Buyer,,Partner,,USD
+O000873,Thouvdreth,Orin Misshei,Mid-market,235662,Closed Won,won,,Closed,100,2026-08-02,2026-11-04,2026-11-03,1,,,,2026-10-30,Champion; Economic Buyer,Zara Kernpryv,Event,,USD
+O000874,Kongrove,Rook Wivsty,Mid-market,190800,Closed Won,won,,Closed,100,2026-08-02,2026-10-11,2026-10-17,0,,,,2026-09-21,Champion; Economic Buyer,,Inbound,,USD
+O000875,Breiridge Inc,Joss Praxrom,SMB,85650.8,Closed Lost,lost,Missing feature,Omitted,0,2026-08-02,2026-09-18,2026-09-06,1,,,,2026-09-11,Champion; Economic Buyer,Noor Greissgrult,Inbound,,USD
+O000876,Tirpre,Rook Wivsty,Mid-market,364540,Closed Won,won,,Closed,100,2026-08-02,2026-10-04,2026-10-14,0,,,,2026-09-19,Champion; Economic Buyer,Jory Noudim,Outbound,,USD
+O000877,Faevmark,Ilse Faessu,SMB,136777.2,Closed Won,won,,Closed,100,2026-08-02,2026-10-20,2026-09-21,2,,,,2026-10-04,Champion; Economic Buyer,Noor Diathdei,Outbound,Vantleigh,USD
+O000878,Sistou AG,Joss Praxrom,Enterprise,602635.31,Closed Won,won,,Closed,100,2026-08-02,2026-10-19,2026-10-03,1,,,,2026-10-01,Champion; Economic Buyer,Joss Jouvfound,Outbound,,USD
+O000879,Debase GmbH,Jory Pravark,SMB,68376.4,Closed Won,won,,Closed,100,2026-08-02,2026-10-01,2026-10-02,0,,,,2026-10-01,Champion; Economic Buyer,Inès Cyxwyx,Inbound,,USD
+O000880,Praethyrk,Rook Wivsty,Mid-market,161582.61,Closed Won,won,,Closed,100,2026-08-02,2026-11-24,2026-10-24,2,,,,2026-10-30,Champion; Economic Buyer,Sian Stiartaem,Outbound,Brightwold,USD
+O000881,Preixford plc,Ilse Faessu,SMB,75233.2,Closed Won,won,,Closed,100,2026-08-02,2026-11-02,2026-11-06,0,,,,2026-11-02,Champion; Economic Buyer,Vale Mundneth,Inbound,Orrimoor,USD
+O000882,Broumu Ltd,Esmé Pougres,Enterprise,525917.72,Closed Won,won,,Closed,100,2026-08-02,2026-10-03,2026-10-06,0,,,,2026-09-28,Champion; Economic Buyer,Pia Zashilt,Partner,,USD
+O000883,Fimhub Oy,Bryn Bevei,SMB,99474,Closed Won,won,,Closed,100,2026-08-02,2026-10-14,2026-10-14,0,,,,2026-10-11,Champion; Economic Buyer,,Inbound,,USD
+O000884,Berngate,Hollis Grundpyr,Mid-market,331185.6,Closed Won,won,,Closed,100,2026-08-02,2026-10-18,2026-10-01,1,,,,2026-10-14,Champion; Economic Buyer,Fenn Privnax,Outbound,,USD
+O000885,Braerkcraft Pty Ltd,Sian Bratria,SMB,97126.4,Closed Won,won,,Closed,100,2026-08-02,2026-10-02,2026-09-02,1,,,,2026-09-23,Champion; Economic Buyer,Ugo Lasvov,Inbound,,USD
+O000886,Nummark,Ilse Faessu,SMB,37319.94,Closed Won,won,,Closed,100,2026-08-04,2026-10-25,2026-10-24,1,,,,2026-10-21,Champion; Economic Buyer,Wren Keishei,Inbound,,USD
+O000887,Drilmark LLC,Orin Misshei,Mid-market,123199.88,Closed Lost,lost,Missing feature,Omitted,0,2026-08-12,2026-09-22,2026-09-30,0,,,,2026-09-21,Champion; Economic Buyer,Vale Routei,Inbound,Fernbrook,USD
+O000888,Breissjym,Jory Pravark,SMB,24314.32,Closed Won,won,,Closed,100,2026-08-15,2026-10-13,2026-10-18,0,,,,2026-10-11,Champion; Economic Buyer,Hale Cixkyn,Outbound,,USD
+O000889,Seirmark,Yves Dosult,SMB,74000,Closed Lost,lost,Champion left,Omitted,0,2026-08-18,2026-09-09,2026-08-30,1,,,,2026-09-07,Champion; Economic Buyer,,Outbound,,USD
+O000890,Thomtrylt,Dorin Quathlaelt,SMB,83437.23,Closed Lost,lost,Competitor,Omitted,0,2026-08-18,2026-11-10,2026-11-14,0,,,,2026-11-05,Champion; Economic Buyer,Yves Hiagrorn,Inbound,Tamberlyn,USD
+O000891,Biabase,Juno Thaeras,Mid-market,146985.2,Negotiation,open,,Commit,80,2026-08-21,2026-12-29,2026-12-29,0,Security review call,2026-12-05,,2026-11-23,Champion; Economic Buyer,Hollis Noudael,Inbound,,USD
+O000892,Shosmere Oy,Wren Stodi,Enterprise,1573846.4,Qualified,open,,Pipeline,33,2026-07-30,2026-12-27,2026-10-16,1,Security review call,2026-12-12,,2026-11-30,Champion; Economic Buyer,Jory Ceirnpy,Outbound,Quessant,USD
+O000893,Fimhub Oy,Bryn Bevei,SMB,36377.6,Closed Lost,lost,Price,Omitted,0,2026-08-23,2026-09-19,2026-09-07,1,,,,2026-09-15,Champion; Economic Buyer,,Inbound,,USD
+O000894,Woultwess BV,Hana Shahe,SMB,62234,Closed Won,won,,Closed,100,2026-08-29,2026-10-18,2026-10-22,0,,,,2026-10-10,Champion; Economic Buyer,Soren Pereis,Inbound,,USD
+O000895,Rilwell,Dorin Quathlaelt,SMB,27175.2,Closed Lost,lost,No budget,Omitted,0,2026-08-29,2026-10-18,2026-10-25,0,,,,2026-10-08,Champion; Economic Buyer,Perrin Quiajourn,Inbound,,USD
+O000896,Caefield Pty Ltd,Yves Dosult,SMB,79655.6,Closed Lost,lost,Missing feature,Omitted,0,2026-08-31,2026-11-11,2026-11-14,0,,,,2026-11-07,Champion; Economic Buyer,Quin Stornshy,Outbound,,USD
+O000897,Darkcraft LLC,Ilse Caewiask,SMB,66526,Closed Lost,lost,Competitor,Omitted,0,2026-09-01,2026-10-17,2026-09-30,1,,,,2026-10-05,Champion; Economic Buyer,,Inbound,Fernbrook,USD
+O000898,Naefei,Keld Fethpryrn,Mid-market,174931.74,Closed Lost,lost,No decision,Omitted,0,2026-09-01,2026-09-30,2026-10-07,0,,,,2026-09-23,Champion; Economic Buyer,Sable Roxwei,Outbound,,USD
+O000899,Shoundbralt Ltd,Bea Weinteis,SMB,73882,Closed Lost,lost,No decision,Omitted,0,2026-09-01,2026-09-28,2026-09-16,1,,,,2026-09-27,Champion; Economic Buyer,Rhea Bradaern,Inbound,,USD
+O000900,Sathfam,Joss Praxrom,Enterprise,650270.4,Proposal,open,,Best Case,57,2026-05-11,2027-01-17,2026-07-03,4,Exec sponsor meeting,2026-12-06,2026-12-18,2026-11-28,Champion; Economic Buyer,Una Baequou,Inbound,,USD
+O000901,Steiprei Oy,Hollis Grundpyr,Mid-market,307092,Closed Won,won,,Closed,100,2026-09-01,2026-11-03,2026-11-09,0,,,,2026-10-24,Champion; Economic Buyer,,Inbound,Tamberlyn,USD
+O000902,Jevbase Inc,Kit Miatis,Enterprise,861558.2,Qualified,open,,Pipeline,33,2026-09-04,2027-03-22,2027-03-22,0,Send proposal,2026-12-07,,2026-11-30,Champion; Economic Buyer,Cass Bultia,Outbound,,USD
+O000903,Thorkdial,Wren Stodi,Enterprise,776485.2,Closed Lost,lost,Competitor,Omitted,0,2026-09-13,2026-10-30,2026-11-07,0,,,,2026-10-20,Champion; Economic Buyer,,Event,Vantleigh,USD
+O000904,Vustack,Rhea Thuvtath,Mid-market,199080,Closed Lost,lost,Missing feature,Omitted,0,2026-09-13,2026-11-23,2026-10-26,1,,,,2026-09-29,Champion; Economic Buyer,Keld Tureis,Inbound,,USD
+O000905,Neixgate LLC,Juno Thaeras,Mid-market,248531.37,Qualified,open,,Pipeline,33,2026-09-19,2027-02-08,2026-12-19,1,Pricing review,2026-12-20,,2026-11-20,Champion; Economic Buyer,Bea Jeirntiath,Inbound,,USD
+O000906,Felwell,Jory Pravark,SMB,64676,Proposal,open,,Best Case,57,2026-09-21,2026-12-20,2026-11-24,1,,,2026-12-16,2026-11-30,Champion; Economic Buyer,,Outbound,,USD
+O000907,Boundloft LLC,Hollis Grundpyr,Mid-market,243642.58,Proposal,open,,Best Case,57,2026-09-25,2027-02-04,2026-12-18,1,Technical demo,2026-12-09,2026-12-06,2026-11-25,Champion; Economic Buyer,Vale Teithtra,Inbound,,USD
+O000908,Hoskdruth BV,Lark Lylmyss,SMB,74000,Closed Lost,lost,Timing,Omitted,0,2026-09-25,2026-11-01,2026-10-21,1,,,,2026-10-20,Champion; Economic Buyer,Rhea Surkmal,Partner,Tamberlyn,USD
+O000909,Treltcraft Ltd,Rhea Thuvtath,Mid-market,287600,Closed Lost,lost,No decision,Omitted,0,2026-09-25,2026-11-17,2026-10-23,1,,,,2026-11-05,Champion; Economic Buyer,,Partner,,USD
+O000910,Sornworks,Soren Pyrnquirk,Mid-market,317200,Closed Lost,lost,Competitor,Omitted,0,2026-09-25,2026-10-20,2026-10-16,1,,,,2026-10-16,Champion; Economic Buyer,Ugo Quirkmiar,Inbound,Tamberlyn,USD
+O000911,Daeline,Ilse Caewiask,SMB,70670,Qualified,open,,Pipeline,33,2026-10-02,2027-02-08,2027-01-06,1,Send order form,2026-12-20,,2026-11-24,Champion; Economic Buyer,Quin Doress,Outbound,Orrimoor,USD
+O000912,Vilmeth,Wren Stodi,Enterprise,1075514.99,Proposal,open,,Best Case,57,2026-10-02,2026-12-15,2026-12-15,0,Send order form,2026-12-20,,2026-11-26,Champion; Economic Buyer,Ugo Wiali,Inbound,,USD
+O000913,Driaport,Dorin Griahy,Enterprise,1121472,Closed Won,won,,Closed,100,2026-10-02,2026-11-20,2026-11-18,1,,,,2026-11-18,Champion; Economic Buyer,Jory Cougei,Inbound,,USD
+O000914,Triagate,Joss Praxrom,Mid-market,79600,Closed Lost,lost,No decision,Omitted,0,2026-10-02,2026-10-24,2026-10-31,0,,,,2026-10-17,Champion; Economic Buyer,Téo Tiskquia,Outbound,,USD
+O000915,Sirvale Ltd,Bryn Bevei,SMB,78800,Closed Lost,lost,Champion left,Omitted,0,2026-10-02,2026-11-27,2026-11-02,2,,,,2026-10-26,Champion; Economic Buyer,Ada Quosria,Outbound,,USD
+O000916,Shialoft,Wren Stodi,Enterprise,613282.15,Negotiation,open,,Commit,80,2026-10-02,2027-01-07,2026-12-15,2,Pricing review,2026-12-05,2026-12-10,2026-11-20,Champion; Economic Buyer,Faro Deimeilt,Partner,,USD
+O000917,Peiltridge BV,Joss Praxrom,Enterprise,907937.01,Negotiation,open,,Commit,80,2026-10-02,2027-01-02,2026-12-12,1,Exec sponsor meeting,2026-12-07,2026-12-13,2026-11-11,Champion; Economic Buyer,Nell Taerkguss,Inbound,,USD
+O000918,Brusline,Vida Piazus,Enterprise,1313114.8,Negotiation,open,,Commit,80,2026-10-02,2027-02-11,2026-12-17,1,Security review call,2026-12-09,2026-12-04,2026-11-28,Champion; Economic Buyer,,Outbound,,USD
+O000919,Styrkbro,Milo Coukur,Enterprise,1495598.57,Negotiation,open,,Commit,80,2026-10-02,2027-01-17,2026-12-27,1,,,,2026-11-19,Champion; Economic Buyer,Rafe Timfia,Event,,USD
+O000920,Deirkqui,Vida Grecaer,SMB,70226,Closed Lost,lost,No budget,Omitted,0,2026-10-02,2026-11-15,2026-10-31,1,,,,2026-11-13,Champion; Economic Buyer,,Partner,,USD
+O000921,Joussbound BV,Vida Piazus,Enterprise,968003.2,Negotiation,open,,Commit,80,2026-10-02,2027-01-09,2027-01-09,0,Technical demo,2026-12-15,,2026-11-19,Champion; Economic Buyer,Fia Grurngi,Outbound,,USD
+O000922,Thovbase LLC,Orin Misshei,Mid-market,298899.02,Negotiation,open,,Commit,80,2026-10-02,2027-01-04,2027-01-04,0,Technical demo,2026-12-20,2026-12-03,2026-11-21,Champion; Economic Buyer,Sable Fixpae,Outbound,,USD
+O000923,Hiastath LLC,Milo Steltpruss,Mid-market,406990.8,Negotiation,open,,Commit,80,2026-10-02,2027-02-04,2026-12-06,1,Security review call,2026-12-09,,2026-11-19,Champion; Economic Buyer,Tamsin Balstork,Inbound,,USD
+O000924,Baloft,Bryn Bevei,SMB,118096,Closed Lost,lost,Missing feature,Omitted,0,2026-10-05,2026-11-09,2026-11-12,0,,,,2026-10-28,Champion; Economic Buyer,,Inbound,Vantleigh,USD
+O000925,Pruxwial Inc,Joss Praxrom,Enterprise,298127.2,Proposal,open,,Best Case,57,2026-10-05,2027-02-04,2026-12-26,2,Security review call,2026-12-06,2026-12-09,2026-11-23,Champion; Economic Buyer,Moss Quynoul,Inbound,,USD
+O000926,Kiaskworks AG,Dorin Griahy,Enterprise,1330770.19,Discovery,open,,Pipeline,10,2026-10-07,2027-02-14,2027-02-14,0,Technical demo,2026-12-18,,2026-11-11,Champion; Economic Buyer,Otto Byltnu,Outbound,,USD
+O000927,Liport,Dorin Quathlaelt,SMB,100269.73,Negotiation,open,,Commit,80,2026-10-10,2027-01-29,2026-11-11,1,Technical demo,2026-12-18,2026-12-04,2026-11-28,Champion; Economic Buyer,Liv Meistom,Event,,USD
+O000928,Saline LLC,Esmé Pougres,Enterprise,1109880.76,Negotiation,open,,Commit,80,2026-10-10,2027-01-18,2027-01-18,0,Technical demo,2026-12-05,2026-12-12,2026-11-23,Champion; Economic Buyer,Fia Gafal,Inbound,,USD
+O000929,Stournhub,Yves Dosult,SMB,73999.99,Proposal,open,,Best Case,57,2026-08-20,2027-02-02,2026-12-12,2,Pricing review,2026-12-03,,2026-09-10,Champion; Economic Buyer,,Outbound,Orrimoor,USD
+O000930,Brymba,Inès Taedia,Mid-market,258985.66,Qualified,open,,Pipeline,33,2026-08-29,2027-01-18,2027-01-18,0,Send order form,2026-12-20,,2026-10-06,Champion; Economic Buyer,Jory Truskde,Outbound,,USD
+O000931,Lewell,Ilse Faessu,SMB,71409.97,Negotiation,open,,Commit,80,2026-10-18,2027-01-17,2026-12-27,1,Send order form,2026-12-21,2026-12-03,2026-11-18,Champion; Economic Buyer,,Inbound,,USD
+O000932,Feithqueim,Lark Lylmyss,SMB,60606.01,Proposal,open,,Best Case,57,2026-10-22,2027-02-10,2026-12-15,1,,,2026-12-16,2026-11-28,Champion; Economic Buyer,Fia Siaxsho,Inbound,,USD
+O000933,Savhub,Juno Thaeras,Mid-market,301635.11,Closed Lost,lost,No decision,Omitted,0,2026-10-25,2026-11-16,2026-11-10,1,,,,2026-11-15,Champion; Economic Buyer,Ilse Sunqueind,Outbound,,USD
+O000934,Soultprurn BV,Hana Shahe,SMB,74800,Qualified,open,,Pipeline,33,2026-10-26,2027-01-13,2027-01-13,0,,,,2026-11-29,Champion; Economic Buyer,Keld Sheindjiav,Outbound,,USD
+O000935,Bongate GmbH,Bryn Bevei,SMB,67562,Closed Lost,lost,Price,Omitted,0,2026-10-26,2026-11-20,2026-11-12,1,,,,2026-11-17,Champion; Economic Buyer,Gil Kynlou,Inbound,,USD
+O000936,Quirtroult LLC,Dorin Quathlaelt,SMB,130832.51,Closed Lost,lost,Champion left,Omitted,0,2026-10-28,2026-11-15,2026-11-21,0,,,,2026-11-13,Champion; Economic Buyer,Amos Stasel,Partner,,USD
+O000937,Sylline Oy,Milo Steltpruss,Mid-market,104310.4,Closed Lost,lost,Champion left,Omitted,0,2026-10-28,2026-11-14,2026-11-05,1,,,,2026-11-14,Champion; Economic Buyer,Otto Nialtsum,Partner,,USD
+O000938,Lithje,Joss Praxrom,Enterprise,1100551.61,Proposal,open,,Best Case,57,2026-11-02,2027-01-14,2027-01-14,0,Technical demo,2026-12-08,2026-12-15,2026-11-30,Champion; Economic Buyer,,Inbound,,USD
+O000939,Nummark,Ilse Faessu,SMB,107293.67,Closed Lost,lost,Competitor,Omitted,0,2026-11-02,2026-11-27,2026-11-19,1,,,,2026-11-27,Champion; Economic Buyer,Wren Keishei,Inbound,Fernbrook,USD
+O000940,Preixford plc,Ilse Faessu,SMB,35200,Qualified,open,,Pipeline,33,2026-11-06,2027-01-16,2027-01-16,0,Technical demo,2026-12-06,,2026-11-30,Champion; Economic Buyer,Vale Mundneth,Partner,Orrimoor,USD
+O000941,Poulex BV,Sian Bratria,SMB,65638.02,Proposal,open,,Best Case,57,2026-11-07,2026-11-29,2026-11-29,0,Pricing review,2026-12-02,,2026-11-30,Champion; Economic Buyer,Rafe Tashu,Outbound,Fernbrook,USD
+O000942,Reissridge Inc,Lene Gate,Mid-market,372075.6,Discovery,open,,Pipeline,10,2026-11-08,2027-01-30,2027-01-30,0,Security review call,2026-12-18,,2026-11-30,Champion; Economic Buyer,Bram Vanthuth,Outbound,,USD
+O000943,Thyvstack SA,Bryn Bevei,SMB,87984,Negotiation,open,,Commit,80,2026-11-10,2027-01-31,2026-12-11,2,Security review call,2026-12-16,2026-12-11,2026-11-29,Champion; Economic Buyer,Keld Theistiar,Outbound,,USD
+O000944,Thissstack LLC,Bryn Bevei,SMB,68450,Qualified,open,,Pipeline,33,2026-11-13,2027-02-01,2026-12-04,1,Pricing review,2026-12-08,,2026-11-26,Champion; Economic Buyer,,Inbound,,USD
+O000945,Quuskpoint,Inès Taedia,Mid-market,224106.7,Discovery,open,,Pipeline,10,2026-11-15,2027-02-15,2026-12-26,1,Send order form,2026-12-18,,2026-11-30,Champion; Economic Buyer,Tove Driaprae,Inbound,,USD
+O000946,Zadru AG,Vida Grecaer,SMB,32000,Qualified,open,,Pipeline,33,2026-11-15,2027-02-12,2026-11-25,2,Exec sponsor meeting,2026-12-12,,2026-11-29,Champion; Economic Buyer,Faro Lunbeix,Outbound,,USD
+O000947,Horkmere,Esmé Pougres,Enterprise,1193998.87,Discovery,open,,Pipeline,10,2026-11-22,2027-02-05,2027-02-05,0,Send proposal,2026-12-13,,2026-11-30,Champion; Economic Buyer,Vale Hodae,Inbound,,USD
+O000948,Cyford Pty Ltd,Joss Praxrom,Enterprise,1212057.96,Discovery,open,,Pipeline,10,2026-11-30,2027-01-15,2027-01-15,0,Pricing review,2026-12-02,,,Champion; Economic Buyer,Noor Dibae,Inbound,,USD
+O000949,Weicraft,Zev Posknaesk,Enterprise,947145.93,Discovery,open,,Pipeline,10,2026-11-30,2027-02-01,2027-01-11,2,Send proposal,2026-12-12,,,Champion; Economic Buyer,Wren Kiahusk,Inbound,Quessant,USD
+O000950,Vinfield,Wren Stodi,Enterprise,1169359.6,Discovery,open,,Pipeline,10,2026-11-30,2027-01-14,2027-01-14,0,Security review call,2026-12-10,,2026-11-30,Champion; Economic Buyer,Odo Wigross,Inbound,Fernbrook,USD
+O000951,Pruxwial Inc,Joss Praxrom,Enterprise,89400,Discovery,open,,Pipeline,10,2026-11-15,2027-01-29,2027-01-29,0,Scope the add-on,2026-12-07,2026-12-09,,,Moss Quynoul,Inbound,,USD

@@ -1,0 +1,59 @@
+{
+  "currency": "CHF",
+  "customer": {
+    "billing_address": "42 Example Road",
+    "billing_contact": "Vida Geissdaeth",
+    "billing_email": "ap@volwell.example",
+    "company_number": "CN-60209",
+    "name": "Volwell",
+    "phone": "555-0189",
+    "po_number": "PO-5195",
+    "registered_address": "26 Example Road",
+    "tax_id": "EX-TAX-447741"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "11",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Volwell",
+  "signatories": [
+    {
+      "email": "vida.geissdaeth@volwell.example",
+      "name": "Vida Geissdaeth",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ada.halmiath@plumeroot.example",
+      "name": "Ada Halmiath",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Volwell only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PLUM-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CH",
+    "seller_legal_name": "Plumeroot Bio Inc.",
+    "seller_name": "Plumeroot Bio",
+    "use_case": "Operations for Volwell"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Heindcraft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Keld Kyrngoss",
+      "email": "keld.kyrngoss@heindcraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Lark Kymtheir",
+      "email": "lark.kymtheir@ashgrove.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "0b7f1a5f8c0041541f5f13acf08f52346e44044929241aa757e8144c55e6dfb0",
+    "document.html": "32c8a3b1a87344f77ab6c754430e91e0df973add541692c7ea8763f5e0543fd9",
+    "document.pdf": "1a961a6b112379e9e0a4d20b3769cbfe58ba5f160632098111715963678928aa"
+  },
+  "replaced_characters": []
+}

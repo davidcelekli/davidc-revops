@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "47 Example Road",
+    "billing_contact": "Nell Trixsi",
+    "billing_email": "ap@comsu.example",
+    "company_number": "CN-33918",
+    "name": "Comsu LLC",
+    "phone": "555-0129",
+    "po_number": "PO-2031",
+    "registered_address": "26 Example Road",
+    "tax_id": "EX-TAX-519967"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "23",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Comsu LLC",
+  "signatories": [
+    {
+      "email": "nell.trixsi@comsu.example",
+      "name": "Nell Trixsi",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "otto.griaszia@kestrelane.example",
+      "name": "Otto Griaszia",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Comsu LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KEST-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Kestrelane Health Inc.",
+    "seller_name": "Kestrelane Health",
+    "use_case": "Automation for Comsu LLC"
+  }
+}

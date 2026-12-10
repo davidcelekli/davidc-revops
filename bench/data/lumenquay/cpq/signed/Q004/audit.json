@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LUME-Q004",
+      "quote_sha256": "9aba5c533e8d6d6346b9ff26ed35ecc3c221f666504a5a77588ee5b404306f04",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Orin Vaereisk",
+          "email": "orin.vaereisk@dryvshae.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Pia Quiazaesk",
+          "email": "pia.quiazaesk@lumenquay.example"
+        }
+      ],
+      "document_sha256": "7428d32507e64411735c8979626ed211e3c10ac8b80c078214878fa020b4e46e",
+      "manifest_sha256": "21303df5f80e71d3e989bee48f054c151cb0878af4d0df86e4ad4f2474cce5fc",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "69efd9b6fad354d93bc0fb02beab5ba57dcff3b48397f8c00dedf1e27c51251a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Orin Vaereisk",
+      "email": "orin.vaereisk@dryvshae.example",
+      "signature_text": "Orin Vaereisk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "7428d32507e64411735c8979626ed211e3c10ac8b80c078214878fa020b4e46e",
+      "manifest_sha256": "21303df5f80e71d3e989bee48f054c151cb0878af4d0df86e4ad4f2474cce5fc",
+      "prev_hash": "69efd9b6fad354d93bc0fb02beab5ba57dcff3b48397f8c00dedf1e27c51251a",
+      "hash": "1cea5422c8b978dee031a41d9fd2e19028fa1b2317740488b9f00df1aec67d99"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Pia Quiazaesk",
+      "email": "pia.quiazaesk@lumenquay.example",
+      "signature_text": "Pia Quiazaesk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7428d32507e64411735c8979626ed211e3c10ac8b80c078214878fa020b4e46e",
+      "manifest_sha256": "21303df5f80e71d3e989bee48f054c151cb0878af4d0df86e4ad4f2474cce5fc",
+      "prev_hash": "1cea5422c8b978dee031a41d9fd2e19028fa1b2317740488b9f00df1aec67d99",
+      "hash": "690562fe2f9a1995fb5b77576db7a1c52ba0ac17ee7fbdce30cba614debb883e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7428d32507e64411735c8979626ed211e3c10ac8b80c078214878fa020b4e46e",
+      "manifest_sha256": "21303df5f80e71d3e989bee48f054c151cb0878af4d0df86e4ad4f2474cce5fc",
+      "prev_hash": "690562fe2f9a1995fb5b77576db7a1c52ba0ac17ee7fbdce30cba614debb883e",
+      "hash": "c6309dd845ec013a8949097f4098775a54fd8f40df424ea0389f5bc4d0b25246"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "1124332f2231eddfc980d36bc5837cc4118621778d4b9ea1ab001c7dcf30ab42",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7428d32507e64411735c8979626ed211e3c10ac8b80c078214878fa020b4e46e",
+      "manifest_sha256": "21303df5f80e71d3e989bee48f054c151cb0878af4d0df86e4ad4f2474cce5fc",
+      "prev_hash": "c6309dd845ec013a8949097f4098775a54fd8f40df424ea0389f5bc4d0b25246",
+      "hash": "9622616afd7dd756b029841e62ae29c72990783b02fe575ef326bb7ca39410cb"
+    }
+  ]
+}

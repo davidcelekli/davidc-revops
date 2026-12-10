@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Jaeskford",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Gale Misgre",
+      "email": "gale.misgre@jaeskford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Keld Suxhialt",
+      "email": "keld.suxhialt@dunmarrow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "0bce9fbb6f345be03bd3220c00edc55108da6ed29d7cdbcbb47d060def85b1b8",
+    "document.html": "5ce0c931e9e7a6b2080e5b9c825644335ba687db80478affa5086711688ee29e",
+    "document.pdf": "6342365e7b89487f74d2a737e051104277883a7bd3bde16589fcf16b18b3808d"
+  },
+  "replaced_characters": []
+}

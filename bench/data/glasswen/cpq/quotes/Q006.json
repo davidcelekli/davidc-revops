@@ -1,0 +1,62 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "5 Example Road",
+    "billing_contact": "Wilf Zexva",
+    "billing_email": "ap@dultport.example",
+    "company_number": "CN-61669",
+    "name": "Dultport",
+    "phone": "555-0186",
+    "po_number": "PO-7095",
+    "registered_address": "73 Example Road",
+    "tax_id": "EX-TAX-200165"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "54",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Dultport",
+  "signatories": [
+    {
+      "email": "wilf.zexva@dultport.example",
+      "name": "Wilf Zexva",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "alder.stirkbralt@glasswen.example",
+      "name": "Alder Stirkbralt",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Dultport only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GLAS-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Glasswen Energy Analytics Ltd",
+    "seller_name": "Glasswen Energy Analytics",
+    "use_case": "Automation for Dultport"
+  }
+}

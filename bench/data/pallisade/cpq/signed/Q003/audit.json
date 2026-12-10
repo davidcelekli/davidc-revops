@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PALL-Q003",
+      "quote_sha256": "1c38b1a9f6aff3fbf2af05720c166e7c5673d3d4e5ab4f5442beea2765825fdc",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Sable Syndpi",
+          "email": "sable.syndpi@fithfield.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Zara Buthrusk",
+          "email": "zara.buthrusk@pallisade.example"
+        }
+      ],
+      "document_sha256": "ec853f5f2ee549059d6dfe4d4d5b1ce026ed5774c4edf03093057b4fc3ed3deb",
+      "manifest_sha256": "521579999dbfab1f02aa5b387f48cd735483d8471e5da0dffd10dd33a929ffd5",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "4ef7de26047e260ef8415ccbef96a7610403f98571a8db534c97cc883a823e79"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Sable Syndpi",
+      "email": "sable.syndpi@fithfield.example",
+      "signature_text": "Sable Syndpi",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ec853f5f2ee549059d6dfe4d4d5b1ce026ed5774c4edf03093057b4fc3ed3deb",
+      "manifest_sha256": "521579999dbfab1f02aa5b387f48cd735483d8471e5da0dffd10dd33a929ffd5",
+      "prev_hash": "4ef7de26047e260ef8415ccbef96a7610403f98571a8db534c97cc883a823e79",
+      "hash": "0ace4770d250bbdae89a93cdc8453b82dd0472cbcc997201fa2c3c7e98795bd7"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Zara Buthrusk",
+      "email": "zara.buthrusk@pallisade.example",
+      "signature_text": "Zara Buthrusk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ec853f5f2ee549059d6dfe4d4d5b1ce026ed5774c4edf03093057b4fc3ed3deb",
+      "manifest_sha256": "521579999dbfab1f02aa5b387f48cd735483d8471e5da0dffd10dd33a929ffd5",
+      "prev_hash": "0ace4770d250bbdae89a93cdc8453b82dd0472cbcc997201fa2c3c7e98795bd7",
+      "hash": "dd94db66def06808a594502baa3a4a479c8a3eed6dd825fe2bcd27c5caa509f6"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ec853f5f2ee549059d6dfe4d4d5b1ce026ed5774c4edf03093057b4fc3ed3deb",
+      "manifest_sha256": "521579999dbfab1f02aa5b387f48cd735483d8471e5da0dffd10dd33a929ffd5",
+      "prev_hash": "dd94db66def06808a594502baa3a4a479c8a3eed6dd825fe2bcd27c5caa509f6",
+      "hash": "6243a471c58bd6bf38bb88a34c9d4ec23ebd6965011c3ef8188194fe899d6fac"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "d4d3a46c18496dad83b6fbffcb5545973b0c7da893e7b2eb3bf60529d34f6c68",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ec853f5f2ee549059d6dfe4d4d5b1ce026ed5774c4edf03093057b4fc3ed3deb",
+      "manifest_sha256": "521579999dbfab1f02aa5b387f48cd735483d8471e5da0dffd10dd33a929ffd5",
+      "prev_hash": "6243a471c58bd6bf38bb88a34c9d4ec23ebd6965011c3ef8188194fe899d6fac",
+      "hash": "eae5946db8b7dbb506d14d870a3100c4ac2818c1b93838eed6a7d46fbadec956"
+    }
+  ]
+}

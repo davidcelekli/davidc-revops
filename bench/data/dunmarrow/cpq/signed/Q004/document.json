@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quiarkwell",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Edda Veilma",
+      "email": "edda.veilma@quiarkwell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Nyla Sembuth",
+      "email": "nyla.sembuth@dunmarrow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "e67714776810fadb2135da42252b36f360072166d91917129e0da847a1b895ee",
+    "document.html": "4c8b1b00e36effaa32ace4aed33d7dbf255fa24e3c4bba48d945d41289b163cd",
+    "document.pdf": "54f6bb0ad7790b848ba8ff9f64db15960e19be7f833eceb4842aaa9683c8dfed"
+  },
+  "replaced_characters": []
+}

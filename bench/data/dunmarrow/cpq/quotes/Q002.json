@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "74 Example Road",
+    "billing_contact": "Dace Denfon",
+    "billing_email": "ap@breltworks.example",
+    "company_number": "CN-68487",
+    "name": "Breltworks LLC",
+    "phone": "555-0193",
+    "po_number": "PO-7739",
+    "registered_address": "87 Example Road",
+    "tax_id": "EX-TAX-263849"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "26",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Breltworks LLC",
+  "signatories": [
+    {
+      "email": "dace.denfon@breltworks.example",
+      "name": "Dace Denfon",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "lene.samquy@dunmarrow.example",
+      "name": "Lene Samquy",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Breltworks LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-DUNM-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Dunmarrow Wholesale Ltd",
+    "seller_name": "Dunmarrow Wholesale",
+    "use_case": "Operations for Breltworks LLC"
+  }
+}

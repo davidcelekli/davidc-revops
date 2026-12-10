@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Drogate Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Noor Hikou",
+      "email": "noor.hikou@drogate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zuri Gruvvarn",
+      "email": "zuri.gruvvarn@caskwell.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "72abb2d7d031b25c09dd2d2457461ea1b9ee0da6dc2b500735160fe80d9992b1",
+    "document.html": "e21e054cf98b540f715753398bca88463dbf833f3d69e65df0e3933ff1a44a31",
+    "document.pdf": "c69c02dd7388845bfef74cb2468aa438a0e437d9a91a033a61843431db83ab19"
+  },
+  "replaced_characters": []
+}

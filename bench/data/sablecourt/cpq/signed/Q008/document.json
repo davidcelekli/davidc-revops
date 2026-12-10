@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shoumdiar SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Jory Staendfiv",
+      "email": "jory.staendfiv@shoumdiar.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ugo Lirzar",
+      "email": "ugo.lirzar@sablecourt.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "2867083946bfcb28a690cb66e3ee87df1e62a0c1c7faf988ddabd145ab69171e",
+    "document.html": "1a39459245a626239bc662ef6a14f0a5a9e43f5c8d3cb1bb851a3a84e7a236c8",
+    "document.pdf": "105995ccc329f3b89c962e0b7030b56be0574ae8548f16655eda4c0126c8ff47"
+  },
+  "replaced_characters": []
+}

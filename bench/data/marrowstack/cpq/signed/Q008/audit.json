@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MARR-Q008",
+      "quote_sha256": "ebe6627d3997e35d2d898bc43ebbc3e6ace5759f02d476f6f174eef3d035f7f3",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Kit Piantraesk",
+          "email": "kit.piantraesk@caeltstia.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Milo Weingran",
+          "email": "milo.weingran@marrowstack.example"
+        }
+      ],
+      "document_sha256": "549c1c2f1496a5af55a0f468e927f2ba737cb50c4f0b91177e1f1168e75188f8",
+      "manifest_sha256": "6e6af4b870edcb82fda920afaf3c464568934beaf95dc279eab3b7c558e9a6ac",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "ff410168db53a4fde5dd5c625d7f22fb1be523736a7e1282efa962523bae4afb"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Kit Piantraesk",
+      "email": "kit.piantraesk@caeltstia.example",
+      "signature_text": "Kit Piantraesk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "549c1c2f1496a5af55a0f468e927f2ba737cb50c4f0b91177e1f1168e75188f8",
+      "manifest_sha256": "6e6af4b870edcb82fda920afaf3c464568934beaf95dc279eab3b7c558e9a6ac",
+      "prev_hash": "ff410168db53a4fde5dd5c625d7f22fb1be523736a7e1282efa962523bae4afb",
+      "hash": "6b9e3fce97f6543a1fafad10c7d119369e057f7f99e1f34229badb3892d568c5"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Milo Weingran",
+      "email": "milo.weingran@marrowstack.example",
+      "signature_text": "Milo Weingran",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "549c1c2f1496a5af55a0f468e927f2ba737cb50c4f0b91177e1f1168e75188f8",
+      "manifest_sha256": "6e6af4b870edcb82fda920afaf3c464568934beaf95dc279eab3b7c558e9a6ac",
+      "prev_hash": "6b9e3fce97f6543a1fafad10c7d119369e057f7f99e1f34229badb3892d568c5",
+      "hash": "16b0d8eed7f0dafc6c6cb3eedd27316a484c9862d11318faec4ec09d6cf75e33"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "549c1c2f1496a5af55a0f468e927f2ba737cb50c4f0b91177e1f1168e75188f8",
+      "manifest_sha256": "6e6af4b870edcb82fda920afaf3c464568934beaf95dc279eab3b7c558e9a6ac",
+      "prev_hash": "16b0d8eed7f0dafc6c6cb3eedd27316a484c9862d11318faec4ec09d6cf75e33",
+      "hash": "e93d00f9f3fbf2951333eca4df1b134b105180cc317508c98097ee23dda3e5ce"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c4bb02b00aa0e4d9088b40a6aad4d74dbb4c64c5ce7a6246c498ee2df30b3ee7",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "549c1c2f1496a5af55a0f468e927f2ba737cb50c4f0b91177e1f1168e75188f8",
+      "manifest_sha256": "6e6af4b870edcb82fda920afaf3c464568934beaf95dc279eab3b7c558e9a6ac",
+      "prev_hash": "e93d00f9f3fbf2951333eca4df1b134b105180cc317508c98097ee23dda3e5ce",
+      "hash": "e311d58256739be4396278c65deaf7fb22da76265b4cd760f266bab50e1eb1dd"
+    }
+  ]
+}
