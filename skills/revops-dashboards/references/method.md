@@ -54,6 +54,7 @@ board plan).
 | A bridge must reconcile | start + new + expansion − contraction − churn = end, within `tolerance` (default $1). A miss is a visible "doesn't reconcile by $X" warning; the numbers are never adjusted to fit | [pack default] |
 | NRR = (start + expansion − contraction − churn) / start | Revenue kept and grown from customers you had at the start; new logos excluded | [convention] |
 | GRR = (start − contraction − churn) / start | Revenue kept, ignoring expansion; it can't exceed 100% | [convention] |
+| NRR and GRR come from the bridge's period totals | The bridge has no account detail, so contraction or churn from an account that started during the period lowers both. For cohort-exact retention (only accounts that held ARR at the start), use revops-renewals' `retention.csv` | [limit] |
 | Journey phases | pre-MQL (first touch to MQL), MQL to deal (to deal created), open deal (to closed won or lost), customer (after closed won). Touches are counted per phase; the so-what gives the days between milestones | [convention] |
 | Stage durations are medians of accounts that reached both ends | A mean is pulled by a few stalled deals; accounts that never reached the later milestone are left out, and the count behind each bar is stated | [practitioner] |
 | Every KPI has a target or says it hasn't | "No target set" rather than a bare number; a target always carries its source tag (the tile shows the tag, the full source is in its hover title) | [pack default] |
@@ -93,8 +94,25 @@ and the missing part is listed under "Not assessed" where it matters):
 | Pipeline | `by_source.win_rates`, `velocity` (low, high, n) | win rate by source with whiskers; a table of source and segment rates with 95% low, high and n |
 | Deal desk | `realization.csv` | net as % of list by quarter (chart) and by segment and rep (table) |
 | Deal desk | check `possible double billing` in `reconciliation_exceptions.csv` | its own bar; counted apart from the billed-short exceptions in the title |
+| Deal desk | `currency` column in its CSVs; `*_by_currency` and `by_currency` in the summary | see "Deal desk in several currencies" below |
 | Territories | `win_rate_by_group`, `retention_by_group` columns; `segments.options[].outcomes.win_rate` | in the segment table; win rate per group on the primary cut with whiskers |
 | Data audit | `reviewed_earlier.csv`; `fingerprint` in `issues.csv` | count and table of findings reviewed earlier; the fingerprint shown in the issues table |
+
+**Deal desk in several currencies.** Amounts in two currencies are never added or compared. When
+the deal-desk run has more than one currency (deals with no currency written count as their own
+group, "no currency stated"), the page header says "Amounts in N currencies (…) are not added or
+compared". The currencies are ranked by won deals, never by amount (ties by code); the one with
+most won deals leads. The average-discount and leakage tiles show that currency, name it in the
+title, and list the others, unadded, under the value. A currency missing from the summary's
+`by_currency.possible_leakage` was reconciled with nothing billed short (0), unless every deal in it
+was not assessed. When only one currency had anything billed short, the skill writes one total and
+no per-currency figures; that total is shown as the currency of the leakage rows. A null total with
+no per-currency figures is "Not assessed", never 0. The
+booked-vs-billed bars and the list-to-net waterfall are drawn once per currency, the leading one in
+the story and the others under More detail; realization by quarter has one series per currency;
+the approvals, exceptions and realization tables gain a currency column and drop the `$`, and the
+approvals table lists the leading currency first, largest first within each. With one stated
+currency, USD, EUR and GBP use their symbol and any other its code; with none written, `$` as before.
 
 A headline names the top group among those with 30+ deals [pack default] when there are any, so a
 1-of-2 group never leads a title.
@@ -180,6 +198,10 @@ each named ramp of brand shades, the step that makes the palette pass.
 
 A subset of numeral.js, so the same pattern works in Redash. `%` appends the sign and does not
 multiply (Redash's setting): store 33.0 for 33%. Rounding is half away from zero.
+
+Reading numbers from CSV and XLSX cells (`scripts/tables.py`): currency symbols, ISO codes and the
+prefixed dollars A$, AU$, C$, CA$, US$, NZ$, HK$, S$, SG$, MX$ and R$ are stripped; any other
+letters before `$` (`ZZ$5`) make the cell unreadable, never a guess.
 
 | Pattern | 1234.5 | Notes |
 |---|---|---|

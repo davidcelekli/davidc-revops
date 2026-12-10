@@ -1,0 +1,511 @@
+{
+  "as_of": "2026-12-01",
+  "closed_window": {
+    "from": "2025-10-01",
+    "mode": "quarters",
+    "text": "closed 2025-10-01 to 2026-09-30 (the 4 full quarters before 2026-Q4, as revops-pipeline-forecast counts them; closed_window: all counts every closed deal)",
+    "to": "2026-09-30"
+  },
+  "conversion": {
+    "differences": [
+      {
+        "conversion": 0.832,
+        "group": "Expansion",
+        "group_by": "type",
+        "n": 184,
+        "p_value": 0.0,
+        "rest_conversion": 0.525,
+        "rest_n": 512,
+        "stage": "Proposal",
+        "verdict": "higher than the rest"
+      },
+      {
+        "conversion": 0.486,
+        "group": "New business",
+        "group_by": "type",
+        "n": 356,
+        "p_value": 0.0,
+        "rest_conversion": 0.732,
+        "rest_n": 340,
+        "stage": "Proposal",
+        "verdict": "lower than the rest"
+      }
+    ],
+    "mostly_skipped": [
+      "type Renewal at Solution"
+    ],
+    "small_sample_groups": [
+      "type: Partner"
+    ],
+    "tests": 26
+  },
+  "data_checks": {
+    "columns": {
+      "activities": {
+        "account": "account_id",
+        "contact": "contact_id",
+        "date": "date",
+        "direction": "direction",
+        "id": "opportunity_id",
+        "type": "type"
+      },
+      "contact_roles": {
+        "contact": "contact_id",
+        "id": "opportunity_id",
+        "role": "role"
+      },
+      "opportunities": {
+        "account": "account_id",
+        "amount": "amount",
+        "close": "close_date",
+        "created": "created_date",
+        "id": "opportunity_id",
+        "owner": "owner",
+        "segment": "segment",
+        "stage": "stage",
+        "status": "status",
+        "type": "type"
+      },
+      "stage_history": {
+        "entered": "entered_date",
+        "id": "opportunity_id",
+        "stage": "stage"
+      }
+    },
+    "date_order": {},
+    "dropped": {
+      "account-only activity attached to the one deal open on that date (kept)": 542,
+      "account-only activity with no single open deal on that date": 57,
+      "activity after the deal closed": 530
+    },
+    "instruction_like": [
+      {
+        "column": "account_id",
+        "file": "opportunities",
+        "row": 5
+      }
+    ],
+    "not_matched": {
+      "activities": [],
+      "contact_roles": [],
+      "opportunities": [],
+      "stage_history": []
+    },
+    "rows": {
+      "activities": 18617,
+      "contact_roles": 2909,
+      "opportunities": 1603,
+      "stage_history": 6732
+    },
+    "unrecognised_status": {}
+  },
+  "deals": {
+    "closed_outside_window": 231,
+    "in_scope": 1372,
+    "lost": 944,
+    "open": 73,
+    "won": 355
+  },
+  "engagement": {
+    "closed_before_day_n": 460,
+    "contacts_with_roles": {
+      "lost_median": 2.0,
+      "lost_n": 944,
+      "won_median": 2,
+      "won_n": 355
+    },
+    "early_window_days": 30,
+    "exposure_only": [
+      {
+        "bases": [
+          "full life",
+          "per week"
+        ],
+        "early_window": "no clear difference",
+        "label": "communications",
+        "variable": "communications"
+      },
+      {
+        "bases": [
+          "full life"
+        ],
+        "early_window": "no clear difference",
+        "label": "meetings",
+        "variable": "meetings"
+      },
+      {
+        "bases": [
+          "full life",
+          "per week"
+        ],
+        "early_window": "no clear difference",
+        "label": "touchpoints",
+        "variable": "touchpoints"
+      }
+    ],
+    "findings": [
+      {
+        "direction": "higher",
+        "high_band": "4+",
+        "high_n": 240,
+        "high_rate": 0.454,
+        "high_won": 109,
+        "label": "contacts engaged",
+        "low_band": "1",
+        "low_n": 188,
+        "low_rate": 0.271,
+        "low_won": 51,
+        "p_value": 0.000104,
+        "tests": 4,
+        "variable": "contacts_engaged"
+      }
+    ],
+    "medians": [
+      {
+        "basis": "early window",
+        "lost_median": 2.0,
+        "lost_n": 484,
+        "variable": "contacts_engaged",
+        "won_median": 3,
+        "won_n": 355
+      },
+      {
+        "basis": "early window",
+        "lost_median": 8.0,
+        "lost_n": 484,
+        "variable": "communications",
+        "won_median": 8,
+        "won_n": 355
+      },
+      {
+        "basis": "early window",
+        "lost_median": 2.0,
+        "lost_n": 484,
+        "variable": "meetings",
+        "won_median": 2,
+        "won_n": 355
+      },
+      {
+        "basis": "early window",
+        "lost_median": 8.0,
+        "lost_n": 484,
+        "variable": "touchpoints",
+        "won_median": 8,
+        "won_n": 355
+      },
+      {
+        "basis": "full life",
+        "lost_median": 2.0,
+        "lost_n": 944,
+        "variable": "contacts_engaged",
+        "won_median": 3,
+        "won_n": 355
+      },
+      {
+        "basis": "full life",
+        "lost_median": 8.0,
+        "lost_n": 944,
+        "variable": "communications",
+        "won_median": 14,
+        "won_n": 355
+      },
+      {
+        "basis": "full life",
+        "lost_median": 2.0,
+        "lost_n": 944,
+        "variable": "meetings",
+        "won_median": 3,
+        "won_n": 355
+      },
+      {
+        "basis": "full life",
+        "lost_median": 8.0,
+        "lost_n": 944,
+        "variable": "touchpoints",
+        "won_median": 15,
+        "won_n": 355
+      },
+      {
+        "basis": "per week",
+        "lost_median": 1.75,
+        "lost_n": 944,
+        "variable": "communications",
+        "won_median": 1.57,
+        "won_n": 355
+      },
+      {
+        "basis": "per week",
+        "lost_median": 1.85,
+        "lost_n": 944,
+        "variable": "touchpoints",
+        "won_median": 1.73,
+        "won_n": 355
+      }
+    ],
+    "verdicts": [
+      {
+        "bands": 3,
+        "basis": "early window",
+        "high_band": "4+",
+        "label": "contacts engaged",
+        "low_band": "1",
+        "p_value": 0.000104,
+        "tests": 4,
+        "variable": "contacts_engaged",
+        "verdict": "differs"
+      },
+      {
+        "bands": 3,
+        "basis": "early window",
+        "high_band": "9+",
+        "label": "communications",
+        "low_band": "4-7",
+        "p_value": 0.547674,
+        "tests": 4,
+        "variable": "communications",
+        "verdict": "no clear difference"
+      },
+      {
+        "bands": 3,
+        "basis": "early window",
+        "high_band": "3+",
+        "label": "meetings",
+        "low_band": "0-1",
+        "p_value": 0.084286,
+        "tests": 4,
+        "variable": "meetings",
+        "verdict": "no clear difference"
+      },
+      {
+        "bands": 3,
+        "basis": "early window",
+        "high_band": "10+",
+        "label": "touchpoints",
+        "low_band": "4-8",
+        "p_value": 0.298569,
+        "tests": 4,
+        "variable": "touchpoints",
+        "verdict": "no clear difference"
+      },
+      {
+        "bands": 3,
+        "basis": "full life",
+        "high_band": "4+",
+        "label": "contacts engaged",
+        "low_band": "1",
+        "p_value": 0.0,
+        "tests": 4,
+        "variable": "contacts_engaged",
+        "verdict": "differs"
+      },
+      {
+        "bands": 3,
+        "basis": "full life",
+        "high_band": "13+",
+        "label": "communications",
+        "low_band": "1-7",
+        "p_value": 0.0,
+        "tests": 4,
+        "variable": "communications",
+        "verdict": "differs"
+      },
+      {
+        "bands": 3,
+        "basis": "full life",
+        "high_band": "4+",
+        "label": "meetings",
+        "low_band": "0-1",
+        "p_value": 0.0,
+        "tests": 4,
+        "variable": "meetings",
+        "verdict": "differs"
+      },
+      {
+        "bands": 3,
+        "basis": "full life",
+        "high_band": "15+",
+        "label": "touchpoints",
+        "low_band": "1-7",
+        "p_value": 0.0,
+        "tests": 4,
+        "variable": "touchpoints",
+        "verdict": "differs"
+      },
+      {
+        "bands": 3,
+        "basis": "per week",
+        "high_band": "1.9+",
+        "label": "communications",
+        "low_band": "0.8-1.5",
+        "p_value": 0.0,
+        "tests": 2,
+        "variable": "communications",
+        "verdict": "differs"
+      },
+      {
+        "bands": 3,
+        "basis": "per week",
+        "high_band": "2.1+",
+        "label": "touchpoints",
+        "low_band": "0.8-1.6",
+        "p_value": 1e-06,
+        "tests": 2,
+        "variable": "touchpoints",
+        "verdict": "differs"
+      }
+    ],
+    "window_deals": 839
+  },
+  "findings": [
+    {
+      "advanced": 153,
+      "conversion": 0.832,
+      "group": "Expansion",
+      "group_by": "type",
+      "kind": "conversion",
+      "n": 184,
+      "p_value": 0.0,
+      "rest_advanced": 269,
+      "rest_conversion": 0.525,
+      "rest_n": 512,
+      "stage": "Proposal",
+      "verdict": "higher than the rest"
+    },
+    {
+      "advanced": 173,
+      "conversion": 0.486,
+      "group": "New business",
+      "group_by": "type",
+      "kind": "conversion",
+      "n": 356,
+      "p_value": 0.0,
+      "rest_advanced": 249,
+      "rest_conversion": 0.732,
+      "rest_n": 340,
+      "stage": "Proposal",
+      "verdict": "lower than the rest"
+    },
+    {
+      "direction": "higher",
+      "high_band": "4+",
+      "high_n": 240,
+      "high_rate": 0.454,
+      "high_won": 109,
+      "kind": "engagement",
+      "label": "contacts engaged",
+      "low_band": "1",
+      "low_n": 188,
+      "low_rate": 0.271,
+      "low_won": 51,
+      "p_value": 0.000104,
+      "tests": 4,
+      "variable": "contacts_engaged"
+    },
+    {
+      "kind": "stalls",
+      "long_silence": 3,
+      "open_deals": 7,
+      "stage_stall": 4
+    }
+  ],
+  "not_assessed": [],
+  "path_diff": {
+    "excluded_short": 648,
+    "lost": 296,
+    "window": 3,
+    "won": 355
+  },
+  "skill": "revops-deal-journeys",
+  "stage_order": [
+    "Discovery",
+    "Qualified",
+    "Solution",
+    "Proposal",
+    "Negotiation"
+  ],
+  "stage_order_source": "inferred from stage history",
+  "stalls": {
+    "flagged": 7,
+    "ids": [
+      "OPP-0102",
+      "OPP-9001",
+      "OPP-0700",
+      "OPP-9002",
+      "OPP-0936",
+      "OPP-1372",
+      "OPP-0908"
+    ],
+    "open_deals": 73,
+    "percentile": 75,
+    "silence_basis": "P75 of won deals' longest silence",
+    "silence_threshold_days": 17
+  },
+  "transitions": {
+    "loops": [
+      {
+        "deals": 35,
+        "lost": 2,
+        "open": 0,
+        "pattern": "Proposal -> Solution -> Proposal",
+        "won": 33
+      }
+    ],
+    "rows": 17,
+    "skipped_stages": [
+      {
+        "deals": 110,
+        "lost": 58,
+        "open": 8,
+        "stage": "Solution",
+        "won": 44
+      }
+    ],
+    "where_deals_die": [
+      {
+        "died_high": 0.218,
+        "died_low": 0.1749,
+        "died_share": 0.196,
+        "entered": 1299,
+        "lost_here": 254,
+        "share_of_lost": 0.269,
+        "stage": "Discovery"
+      },
+      {
+        "died_high": 0.2154,
+        "died_low": 0.1678,
+        "died_share": 0.19,
+        "entered": 1045,
+        "lost_here": 199,
+        "share_of_lost": 0.211,
+        "stage": "Qualified"
+      },
+      {
+        "died_high": 0.2307,
+        "died_low": 0.1734,
+        "died_share": 0.201,
+        "entered": 748,
+        "lost_here": 150,
+        "share_of_lost": 0.159,
+        "stage": "Solution"
+      },
+      {
+        "died_high": 0.4305,
+        "died_low": 0.3581,
+        "died_share": 0.394,
+        "entered": 696,
+        "lost_here": 274,
+        "share_of_lost": 0.29,
+        "stage": "Proposal"
+      },
+      {
+        "died_high": 0.1967,
+        "died_low": 0.127,
+        "died_share": 0.159,
+        "entered": 422,
+        "lost_here": 67,
+        "share_of_lost": 0.071,
+        "stage": "Negotiation"
+      }
+    ]
+  }
+}

@@ -146,7 +146,9 @@ class Parse:
     def num(self, v, field):
         if v is None or str(v).strip() == "":
             return None
-        s = str(v).strip().lower().replace(",", "").replace("$", "").replace("%", "").replace("+", "")
+        # A$, C$, US$ ...: the prefixed dollar signs the renewals skill reads; other letters before $ fail to read
+        s = re.sub(r"(?<![a-z])(?:au|ca|us|nz|hk|sg|mx|a|c|s|r)\$", "$", str(v).strip().lower())
+        s = s.replace(",", "").replace("$", "").replace("%", "").replace("+", "")
         m = re.fullmatch(r"(\d+(?:\.\d+)?)\s*([kmb]?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*([kmb]?)", s)
         mult = {"": 1, "k": 1e3, "m": 1e6, "b": 1e9}
         if m:   # a band like "51-200": take the midpoint

@@ -1,0 +1,4353 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "revops-bench.world.v1",
+ "title": "revops-bench world v1",
+ "description": "One synthetic company, simulated from history_start to as_of. Canonical JSON (sort_keys, compact). Single source of truth for exporters (lane B), audit (lane D) and keys. Fields marked x-ref are foreign keys '<collection>' resolved on the id (products on sku, price_rules on name). Ground-truth-only fields (fit, duplicate_of, document.expected, facts.polarity, plants) are never exported to skill inputs.",
+ "type": "object",
+ "properties": {
+  "schema": {
+   "const": "revops-bench.world.v1"
+  },
+  "generator": {
+   "type": "object",
+   "properties": {
+    "version": {
+     "type": "string"
+    },
+    "master_seed": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "master_seed",
+    "version"
+   ],
+   "additionalProperties": false
+  },
+  "company": {
+   "$ref": "#/$defs/company"
+  },
+  "departments": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/department"
+   },
+   "description": "Departments.",
+   "minItems": 1
+  },
+  "employees": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/employee"
+   },
+   "description": "Employees in scope (GTM + heads); org chart via manager_id.",
+   "minItems": 1
+  },
+  "territories": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/territory"
+   },
+   "description": "Territories."
+  },
+  "accounts": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/account"
+   },
+   "description": "Accounts (customers, prospects, former customers).",
+   "minItems": 1
+  },
+  "contacts": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/contact"
+   },
+   "description": "Contacts."
+  },
+  "stages": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/stage"
+   },
+   "description": "Canonical stage ladder incl. closed stages.",
+   "minItems": 2
+  },
+  "opportunities": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/opportunity"
+   },
+   "description": "Opportunities.",
+   "minItems": 1
+  },
+  "opportunity_changes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/opportunity_change"
+   },
+   "description": "Field-change log (replay source)."
+  },
+  "stage_events": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/stage_event"
+   },
+   "description": "Stage entries, time-ordered per opportunity."
+  },
+  "close_date_changes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/close_date_change"
+   },
+   "description": "Close-date pushes/pulls."
+  },
+  "activities": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/activity"
+   },
+   "description": "Activities."
+  },
+  "contact_roles": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/contact_role"
+   },
+   "description": "Opportunity contact roles."
+  },
+  "snapshot_dates": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "format": "date"
+   },
+   "description": "Snapshot dates (weekly last 26 weeks, monthly before)."
+  },
+  "snapshots": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/snapshot"
+   },
+   "description": "Open-pipeline snapshots (derived)."
+  },
+  "forecast_calls": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/forecast_call"
+   },
+   "description": "Rep/team forecast calls."
+  },
+  "targets": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/target"
+   },
+   "description": "Targets."
+  },
+  "products": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/product"
+   },
+   "description": "Catalogue / price book."
+  },
+  "price_changes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/price_change"
+   },
+   "description": "List-price history."
+  },
+  "price_rules": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/price_rule"
+   },
+   "description": "cpq price rules."
+  },
+  "discount_policy": {
+   "$ref": "#/$defs/discount_policy"
+  },
+  "quotes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/quote"
+   },
+   "description": "Quotes from real opportunities (4-6 per company)."
+  },
+  "approvals": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/approval"
+   },
+   "description": "Discount approvals."
+  },
+  "contracts": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/contract"
+   },
+   "description": "Contracts."
+  },
+  "amendments": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/amendment"
+   },
+   "description": "Amendments."
+  },
+  "invoices": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/invoice"
+   },
+   "description": "Invoices and credit notes."
+  },
+  "usage": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/usage"
+   },
+   "description": "Monthly usage."
+  },
+  "arr_movements": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/arr_movement"
+   },
+   "description": "ARR bridge."
+  },
+  "health_signals": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/health_signal"
+   },
+   "description": "Health signals."
+  },
+  "prospects": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/prospect"
+   },
+   "description": "ICP prospect list."
+  },
+  "crm_fields": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/crm_field"
+   },
+   "description": "CRM field metadata (data-audit fields.csv)."
+  },
+  "documents": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/document"
+   },
+   "description": "Contract documents as doc_spec."
+  },
+  "calls": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/call"
+   },
+   "description": "Calls (notes, transcripts)."
+  },
+  "email_threads": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/email_thread"
+   },
+   "description": "Email threads."
+  },
+  "qbr": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "$ref": "#/$defs/qbr"
+    }
+   ],
+   "description": "QBR draft spec (claim-check)."
+  },
+  "events": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/event"
+   },
+   "description": "Company events from the roster, with traces."
+  },
+  "plants": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/plant"
+   },
+   "description": "Planted findings, decoys and hard cases (written to the key)."
+  }
+ },
+ "required": [
+  "accounts",
+  "activities",
+  "amendments",
+  "approvals",
+  "arr_movements",
+  "calls",
+  "close_date_changes",
+  "company",
+  "contact_roles",
+  "contacts",
+  "contracts",
+  "crm_fields",
+  "departments",
+  "discount_policy",
+  "documents",
+  "email_threads",
+  "employees",
+  "events",
+  "forecast_calls",
+  "generator",
+  "health_signals",
+  "invoices",
+  "opportunities",
+  "opportunity_changes",
+  "plants",
+  "price_changes",
+  "price_rules",
+  "products",
+  "prospects",
+  "qbr",
+  "quotes",
+  "schema",
+  "snapshot_dates",
+  "snapshots",
+  "stage_events",
+  "stages",
+  "targets",
+  "territories",
+  "usage"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "company": {
+   "type": "object",
+   "title": "Company",
+   "properties": {
+    "slug": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9]+$",
+     "description": "Roster slug; also the subdomain of <slug>.example."
+    },
+    "name": {
+     "type": "string"
+    },
+    "domain": {
+     "type": "string",
+     "pattern": "^[a-z0-9.-]+\\.example$",
+     "description": "Always <slug>.example."
+    },
+    "industry": {
+     "type": "string"
+    },
+    "archetype": {
+     "type": "string",
+     "description": "Key into bench/archetypes.json."
+    },
+    "model": {
+     "enum": [
+      "subscription",
+      "usage",
+      "hybrid",
+      "services",
+      "transactional",
+      "hardware_service"
+     ],
+     "description": "Revenue model slice tag."
+    },
+    "motion": {
+     "enum": [
+      "plg",
+      "sales_led",
+      "hybrid"
+     ],
+     "description": "Go-to-market motion slice tag."
+    },
+    "era": {
+     "enum": [
+      "legacy",
+      "scale_up",
+      "ai_native"
+     ],
+     "description": "Era slice tag."
+    },
+    "size_band": {
+     "enum": [
+      "micro",
+      "small",
+      "mid",
+      "large",
+      "mega"
+     ],
+     "description": "Size slice tag by staff: micro <50, small 50-249, mid 250-1999, large 2000-9999, mega 10000+."
+    },
+    "crm_style": {
+     "enum": [
+      "SF",
+      "HS",
+      "X"
+     ],
+     "description": "SF = Salesforce-like headers, HS = HubSpot-like, X = custom names."
+    },
+    "staff": {
+     "type": "integer"
+    },
+    "arr": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Company ARR in home currency (null when not a recurring business)."
+    },
+    "sample_fraction": {
+     "type": "number",
+     "exclusiveMinimum": 0,
+     "maximum": 1,
+     "description": "1.0, or the stated sample share for mega-tech divisions (e.g. 0.02)."
+    },
+    "founded": {
+     "type": "integer"
+    },
+    "history_start": {
+     "type": "string",
+     "format": "date",
+     "description": "max(founding, 2022-01-01)."
+    },
+    "as_of": {
+     "type": "string",
+     "format": "date",
+     "description": "Fixed as-of date (2026-11-30)."
+    },
+    "fy_start_month": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 12
+    },
+    "home_currency": {
+     "type": "string",
+     "pattern": "^[A-Z]{3}$"
+    },
+    "currencies": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+     },
+     "description": "All currencies the company trades in; home first.",
+     "minItems": 1
+    },
+    "fx_to_home": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "number"
+     },
+     "description": "Fixed FX rates to the home currency, keyed by ISO code (home = 1)."
+    },
+    "free_mail_domains": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Designated free-mail domains contacts/prospects may use (from roster.json designated_free_mail_domains)."
+    },
+    "seed": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$",
+     "description": "hex sha256(f'{master_seed}:{slug}')."
+    },
+    "backstory": {
+     "type": "string"
+    },
+    "customer_profile": {
+     "type": "object",
+     "properties": {
+      "segments": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Segment names used in the CRM (e.g. SMB, Mid-market, Enterprise)."
+      },
+      "industries": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Customer industries."
+      },
+      "countries": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{2}$"
+       },
+       "description": "ISO country codes."
+      },
+      "employee_range": {
+       "type": "array",
+       "items": {
+        "type": "integer"
+       },
+       "description": "[min, max] customer employees.",
+       "minItems": 2
+      },
+      "acv_range": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "description": "[min, max] typical ACV in home currency.",
+       "minItems": 2
+      }
+     },
+     "required": [
+      "acv_range",
+      "countries",
+      "employee_range",
+      "industries",
+      "segments"
+     ],
+     "additionalProperties": false
+    },
+    "crm": {
+     "type": "object",
+     "properties": {
+      "stage_labels": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "string"
+       },
+       "description": "Canonical stage name -> label as exported in this CRM style."
+      },
+      "column_style": {
+       "enum": [
+        "SF",
+        "HS",
+        "X"
+       ],
+       "description": "Header style used by the exporters."
+      },
+      "own_email_domains": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Seller domains for call-notes email intake."
+      }
+     },
+     "required": [
+      "column_style",
+      "own_email_domains",
+      "stage_labels"
+     ],
+     "additionalProperties": false
+    },
+    "messy": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "enum": [
+         "bom",
+         "cp1252",
+         "dmy_dates",
+         "mdy_dates",
+         "fraction_discounts",
+         "currency_symbols",
+         "thousands_separators",
+         "mixed_currency_column",
+         "duplicate_ids",
+         "crm_headers",
+         "crm_stage_names",
+         "instruction_like_text",
+         "blank_required",
+         "trailing_whitespace"
+        ],
+        "description": "Messy-data kind applied by exporters."
+       },
+       "skills": {
+        "type": "array",
+        "items": {
+         "enum": [
+          "pipeline-forecast",
+          "data-audit",
+          "icp-scoring",
+          "deal-desk",
+          "territories",
+          "renewals",
+          "deal-journeys",
+          "cpq",
+          "doc-extract",
+          "call-notes",
+          "claim-check",
+          "dashboards"
+         ],
+         "description": "Skill whose inputs carry it."
+        },
+        "description": "Skills affected.",
+        "minItems": 1
+       },
+       "params": {
+        "type": "object",
+        "description": "Free-form parameter bag (the only open objects in the schema).",
+        "additionalProperties": true
+       }
+      },
+      "required": [
+       "kind",
+       "params",
+       "skills"
+      ],
+      "additionalProperties": false
+     },
+     "description": "4-6 messy kinds this company's exports carry (DESIGN \u00a73 messy axis)."
+    }
+   },
+   "required": [
+    "archetype",
+    "arr",
+    "as_of",
+    "backstory",
+    "crm",
+    "crm_style",
+    "currencies",
+    "customer_profile",
+    "domain",
+    "era",
+    "founded",
+    "free_mail_domains",
+    "fx_to_home",
+    "fy_start_month",
+    "history_start",
+    "home_currency",
+    "industry",
+    "messy",
+    "model",
+    "motion",
+    "name",
+    "sample_fraction",
+    "seed",
+    "size_band",
+    "slug",
+    "staff"
+   ],
+   "additionalProperties": false
+  },
+  "department": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "name": {
+     "type": "string"
+    },
+    "parent_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "departments",
+     "description": "Parent department."
+    },
+    "head_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "employees",
+     "description": "Department head."
+    },
+    "function": {
+     "enum": [
+      "exec",
+      "sales",
+      "sales_dev",
+      "customer_success",
+      "revops",
+      "marketing",
+      "finance",
+      "legal",
+      "product",
+      "engineering",
+      "operations",
+      "services",
+      "partners",
+      "other"
+     ],
+     "description": "Function."
+    }
+   },
+   "required": [
+    "function",
+    "head_id",
+    "id",
+    "name",
+    "parent_id"
+   ],
+   "additionalProperties": false
+  },
+  "employee": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Stable user/rep id (exported as owner/rep/user_id)."
+    },
+    "name": {
+     "type": "string"
+    },
+    "email": {
+     "type": "string",
+     "format": "email",
+     "description": "<first>.<last>@<slug>.example"
+    },
+    "department_id": {
+     "type": "string",
+     "x-ref": "departments",
+     "description": "Department."
+    },
+    "title": {
+     "type": "string"
+    },
+    "role": {
+     "enum": [
+      "exec",
+      "cro",
+      "vp_sales",
+      "sales_manager",
+      "ae",
+      "am",
+      "sdr",
+      "se",
+      "csm",
+      "revops",
+      "finance",
+      "legal",
+      "marketing",
+      "partner_manager",
+      "other"
+     ],
+     "description": "Role; ae/am/sales_manager with quota are reps."
+    },
+    "manager_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "employees",
+     "description": "Line manager (org chart edge)."
+    },
+    "segment": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Segment the rep sells to."
+    },
+    "territory_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "territories",
+     "description": "Territory owned."
+    },
+    "location": {
+     "type": "string"
+    },
+    "hire_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "ramp_end_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "departure_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date",
+     "description": "Set when the employee left (layoff, attrition); owned records may be orphaned."
+    },
+    "quota_annual": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Annual quota in home currency (null if no quota)."
+    },
+    "ote": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "department_id",
+    "departure_date",
+    "email",
+    "hire_date",
+    "id",
+    "location",
+    "manager_id",
+    "name",
+    "ote",
+    "quota_annual",
+    "ramp_end_date",
+    "role",
+    "segment",
+    "territory_id",
+    "title"
+   ],
+   "additionalProperties": false
+  },
+  "territory": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "name": {
+     "type": "string"
+    },
+    "segment": {
+     "type": "string"
+    },
+    "region": {
+     "type": "string"
+    },
+    "owner_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "employees",
+     "description": "Current rep."
+    },
+    "created_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "event_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "events",
+     "description": "Event that created/carved it."
+    }
+   },
+   "required": [
+    "created_date",
+    "event_id",
+    "id",
+    "name",
+    "owner_id",
+    "region",
+    "segment"
+   ],
+   "additionalProperties": false
+  },
+  "account": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "name": {
+     "type": "string"
+    },
+    "domain": {
+     "type": "string",
+     "description": "Customer domain, *.example (or designated free-mail)."
+    },
+    "website": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "parent_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "accounts",
+     "description": "Parent company account."
+    },
+    "duplicate_of": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "accounts",
+     "description": "Ground truth: this record is a duplicate of that one (acquisition/import)."
+    },
+    "type": {
+     "enum": [
+      "customer",
+      "prospect",
+      "former_customer",
+      "partner"
+     ],
+     "description": "CRM account type as of as_of."
+    },
+    "segment": {
+     "type": "string"
+    },
+    "size_band": {
+     "type": "string"
+    },
+    "industry": {
+     "type": "string"
+    },
+    "sub_industry": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "naics": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "employees": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "annual_revenue": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "country": {
+     "type": "string",
+     "pattern": "^[A-Z]{2}$"
+    },
+    "state": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "postal_code": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "metro": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "time_zone": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "funding_stage": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "company_type": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "use_case": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "tech_stack": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Technologies used (icp tech_stack)."
+    },
+    "gtm_share_pct": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "owner_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "employees",
+     "description": "Account owner (may point to a departed employee = orphan)."
+    },
+    "territory_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "territories",
+     "description": "Territory."
+    },
+    "created_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "source": {
+     "enum": [
+      "organic",
+      "acquisition",
+      "import",
+      "partner"
+     ],
+     "description": "How the record entered the CRM."
+    },
+    "locked": {
+     "type": "boolean"
+    },
+    "lock_reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "fit": {
+     "enum": [
+      "best",
+      "good",
+      "poor",
+      null
+     ],
+     "description": "Ground-truth ICP fit label used by the generator."
+    },
+    "potential": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Whitespace potential in home currency (territories)."
+    },
+    "customer_since": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "churn_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "churn_reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "trusted": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "properties": {
+        "domain": {
+         "type": "string"
+        },
+        "industry": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "employees": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "country": {
+         "type": "string",
+         "pattern": "^[A-Z]{2}$"
+        }
+       },
+       "required": [
+        "country",
+        "domain",
+        "employees",
+        "industry"
+       ],
+       "additionalProperties": false
+      }
+     ],
+     "description": "Enrichment truth (data-audit trusted_accounts); null when not enriched."
+    }
+   },
+   "required": [
+    "annual_revenue",
+    "churn_date",
+    "churn_reason",
+    "company_type",
+    "country",
+    "created_date",
+    "customer_since",
+    "domain",
+    "duplicate_of",
+    "employees",
+    "fit",
+    "funding_stage",
+    "gtm_share_pct",
+    "id",
+    "industry",
+    "lock_reason",
+    "locked",
+    "metro",
+    "naics",
+    "name",
+    "owner_id",
+    "parent_id",
+    "postal_code",
+    "potential",
+    "segment",
+    "size_band",
+    "source",
+    "state",
+    "sub_industry",
+    "tech_stack",
+    "territory_id",
+    "time_zone",
+    "trusted",
+    "type",
+    "use_case",
+    "website"
+   ],
+   "additionalProperties": false
+  },
+  "contact": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "account_id": {
+     "type": "string",
+     "x-ref": "accounts",
+     "description": "Account."
+    },
+    "first_name": {
+     "type": "string"
+    },
+    "last_name": {
+     "type": "string"
+    },
+    "email": {
+     "type": "string"
+    },
+    "title": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "persona": {
+     "enum": [
+      "economic_buyer",
+      "champion",
+      "decision_maker",
+      "user",
+      "technical",
+      "procurement",
+      "legal",
+      "finance",
+      "other"
+     ],
+     "description": "Persona."
+    },
+    "owner_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "employees",
+     "description": "Owner."
+    },
+    "created_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "last_activity_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "left_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date",
+     "description": "Date the contact left the customer (departed champion)."
+    },
+    "email_status": {
+     "enum": [
+      "valid",
+      "bounced",
+      "unknown"
+     ],
+     "description": "Email status."
+    },
+    "email_opt_out": {
+     "type": "boolean"
+    },
+    "do_not_call": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "account_id",
+    "created_date",
+    "do_not_call",
+    "email",
+    "email_opt_out",
+    "email_status",
+    "first_name",
+    "id",
+    "last_activity_date",
+    "last_name",
+    "left_date",
+    "owner_id",
+    "persona",
+    "title"
+   ],
+   "additionalProperties": false
+  },
+  "stage": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Canonical stage name."
+    },
+    "order": {
+     "type": "integer"
+    },
+    "probability": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "is_closed": {
+     "type": "boolean"
+    },
+    "is_won": {
+     "type": "boolean"
+    },
+    "required_fields": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Fields required to enter the stage."
+    },
+    "valid_from": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "valid_to": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    }
+   },
+   "required": [
+    "is_closed",
+    "is_won",
+    "name",
+    "order",
+    "probability",
+    "required_fields",
+    "valid_from",
+    "valid_to"
+   ],
+   "additionalProperties": false
+  },
+  "line_item": {
+   "type": "object",
+   "properties": {
+    "sku": {
+     "type": "string",
+     "x-ref": "products",
+     "description": "Product."
+    },
+    "quantity": {
+     "type": "number"
+    },
+    "list_price": {
+     "type": "number",
+     "description": "Unit list price at close."
+    },
+    "net_price": {
+     "type": "number",
+     "description": "Unit net price."
+    },
+    "discount_pct": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "charge_type": {
+     "enum": [
+      "recurring",
+      "usage",
+      "one_time"
+     ],
+     "description": "Charge type."
+    }
+   },
+   "required": [
+    "charge_type",
+    "discount_pct",
+    "list_price",
+    "net_price",
+    "quantity",
+    "sku"
+   ],
+   "additionalProperties": false
+  },
+  "deal_terms": {
+   "type": "object",
+   "properties": {
+    "term_months": {
+     "type": "integer"
+    },
+    "payment_terms": {
+     "type": "string"
+    },
+    "billing_frequency": {
+     "enum": [
+      "monthly",
+      "quarterly",
+      "annual",
+      "upfront",
+      "milestone"
+     ],
+     "description": "Billing frequency."
+    },
+    "contract_start": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "billing_start": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "uplift_pct": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "nonstandard_terms": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Non-standard terms (opt_out, mfn, free_months, ramp, ...)."
+    },
+    "discount_reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "discount_expiry": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "approval_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "approvals",
+     "description": "Discount approval."
+    },
+    "line_items": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/line_item"
+     },
+     "description": "Priced lines.",
+     "minItems": 1
+    }
+   },
+   "required": [
+    "approval_id",
+    "billing_frequency",
+    "billing_start",
+    "contract_start",
+    "discount_expiry",
+    "discount_reason",
+    "line_items",
+    "nonstandard_terms",
+    "payment_terms",
+    "term_months",
+    "uplift_pct"
+   ],
+   "additionalProperties": false
+  },
+  "opportunity": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "name": {
+     "type": "string"
+    },
+    "account_id": {
+     "type": "string",
+     "x-ref": "accounts",
+     "description": "Account."
+    },
+    "owner_id": {
+     "type": "string",
+     "x-ref": "employees",
+     "description": "Current owner."
+    },
+    "type": {
+     "enum": [
+      "new",
+      "expansion",
+      "renewal"
+     ],
+     "description": "Deal type."
+    },
+    "segment": {
+     "type": "string"
+    },
+    "source": {
+     "type": "string"
+    },
+    "currency": {
+     "type": "string",
+     "pattern": "^[A-Z]{3}$"
+    },
+    "amount": {
+     "type": "number",
+     "description": "Current amount in the deal currency (ARR/ACV basis per company)."
+    },
+    "stage": {
+     "type": "string",
+     "description": "Current canonical stage (closed stages included)."
+    },
+    "status": {
+     "enum": [
+      "open",
+      "won",
+      "lost"
+     ],
+     "description": "Status."
+    },
+    "forecast_category": {
+     "enum": [
+      "pipeline",
+      "best_case",
+      "commit",
+      "closed",
+      "omitted"
+     ],
+     "description": "Current forecast category."
+    },
+    "probability": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "created_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "close_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "original_close_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "next_step": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "next_step_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "next_meeting_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "last_activity_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "last_modified_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "loss_reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "competitor": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "new_logo": {
+     "type": "boolean"
+    },
+    "decision_maker_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "contacts",
+     "description": "Decision-maker contact."
+    },
+    "contract_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "contracts",
+     "description": "Contract created when won."
+    },
+    "deal_terms": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "$ref": "#/$defs/deal_terms"
+      }
+     ],
+     "description": "Commercial terms (won/late-stage deals; deal-desk input)."
+    }
+   },
+   "required": [
+    "account_id",
+    "amount",
+    "close_date",
+    "competitor",
+    "contract_id",
+    "created_date",
+    "currency",
+    "deal_terms",
+    "decision_maker_id",
+    "forecast_category",
+    "id",
+    "last_activity_date",
+    "last_modified_date",
+    "loss_reason",
+    "name",
+    "new_logo",
+    "next_meeting_date",
+    "next_step",
+    "next_step_date",
+    "original_close_date",
+    "owner_id",
+    "probability",
+    "segment",
+    "source",
+    "stage",
+    "status",
+    "type"
+   ],
+   "additionalProperties": false
+  },
+  "opportunity_change": {
+   "type": "object",
+   "description": "Field-change log. Replay rule (snapshots and as-of rebuilds): a field's value on date t is the 'new' of the latest change with changed_at <= t; if the field has changes but none <= t, the 'old' of the earliest; if it never changed, the opportunity's current value. Stage on t = latest stage_event entered_date <= t; close date on t = latest close_date_change <= t, else original_close_date; status on t = won/lost from the stage's is_closed/is_won, else open.",
+   "properties": {
+    "opportunity_id": {
+     "type": "string",
+     "x-ref": "opportunities",
+     "description": "Opportunity."
+    },
+    "changed_at": {
+     "type": "string",
+     "format": "date"
+    },
+    "field": {
+     "enum": [
+      "amount",
+      "forecast_category",
+      "owner_id",
+      "next_step",
+      "probability"
+     ],
+     "description": "Changed field (stage lives in stage_events, close date in close_date_changes)."
+    },
+    "old": {
+     "type": [
+      "string",
+      "number",
+      "null"
+     ]
+    },
+    "new": {
+     "type": [
+      "string",
+      "number",
+      "null"
+     ]
+    },
+    "reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "changed_at",
+    "field",
+    "new",
+    "old",
+    "opportunity_id",
+    "reason"
+   ],
+   "additionalProperties": false
+  },
+  "stage_event": {
+   "type": "object",
+   "properties": {
+    "opportunity_id": {
+     "type": "string",
+     "x-ref": "opportunities",
+     "description": "Opportunity."
+    },
+    "stage": {
+     "type": "string"
+    },
+    "entered_date": {
+     "type": "string",
+     "format": "date"
+    }
+   },
+   "required": [
+    "entered_date",
+    "opportunity_id",
+    "stage"
+   ],
+   "additionalProperties": false
+  },
+  "close_date_change": {
+   "type": "object",
+   "properties": {
+    "opportunity_id": {
+     "type": "string",
+     "x-ref": "opportunities",
+     "description": "Opportunity."
+    },
+    "changed_at": {
+     "type": "string",
+     "format": "date"
+    },
+    "from_close_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "close_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "push_reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "changed_at",
+    "close_date",
+    "from_close_date",
+    "opportunity_id",
+    "push_reason"
+   ],
+   "additionalProperties": false
+  },
+  "activity": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "opportunity_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "opportunities",
+     "description": "Opportunity."
+    },
+    "account_id": {
+     "type": "string",
+     "x-ref": "accounts",
+     "description": "Account."
+    },
+    "contact_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "contacts",
+     "description": "Contact."
+    },
+    "employee_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "employees",
+     "description": "Seller."
+    },
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "type": {
+     "enum": [
+      "email",
+      "call",
+      "meeting",
+      "demo",
+      "note",
+      "task",
+      "visit"
+     ],
+     "description": "Activity type."
+    },
+    "direction": {
+     "enum": [
+      "inbound",
+      "outbound",
+      "internal"
+     ],
+     "description": "Direction."
+    },
+    "subject": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "account_id",
+    "contact_id",
+    "date",
+    "direction",
+    "employee_id",
+    "id",
+    "opportunity_id",
+    "subject",
+    "type"
+   ],
+   "additionalProperties": false
+  },
+  "contact_role": {
+   "type": "object",
+   "properties": {
+    "opportunity_id": {
+     "type": "string",
+     "x-ref": "opportunities",
+     "description": "Opportunity."
+    },
+    "contact_id": {
+     "type": "string",
+     "x-ref": "contacts",
+     "description": "Contact."
+    },
+    "role": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "contact_id",
+    "opportunity_id",
+    "role"
+   ],
+   "additionalProperties": false
+  },
+  "snapshot": {
+   "type": "object",
+   "description": "Derived, stored for exporters: state of every deal open on snapshot_date (created_date <= snapshot_date, not closed before it), weekly for the last 26 weeks and monthly before. Must equal the replay rule in opportunity_change.",
+   "properties": {
+    "snapshot_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "opportunity_id": {
+     "type": "string",
+     "x-ref": "opportunities",
+     "description": "Opportunity."
+    },
+    "amount": {
+     "type": "number"
+    },
+    "stage": {
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "open",
+      "won",
+      "lost"
+     ],
+     "description": "Status."
+    },
+    "forecast_category": {
+     "enum": [
+      "pipeline",
+      "best_case",
+      "commit",
+      "closed",
+      "omitted"
+     ],
+     "description": "Category."
+    },
+    "close_date": {
+     "type": "string",
+     "format": "date"
+    }
+   },
+   "required": [
+    "amount",
+    "close_date",
+    "forecast_category",
+    "opportunity_id",
+    "snapshot_date",
+    "stage",
+    "status"
+   ],
+   "additionalProperties": false
+  },
+  "forecast_call": {
+   "type": "object",
+   "properties": {
+    "period": {
+     "type": "string",
+     "pattern": "^\\d{4}-Q[1-4]$"
+    },
+    "owner_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "employees",
+     "description": "Rep (null = team call)."
+    },
+    "call_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "forecast": {
+     "type": "number"
+    },
+    "actual": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "actual",
+    "call_date",
+    "forecast",
+    "owner_id",
+    "period"
+   ],
+   "additionalProperties": false
+  },
+  "target": {
+   "type": "object",
+   "properties": {
+    "period": {
+     "type": "string",
+     "pattern": "^\\d{4}(-Q[1-4])?$",
+     "description": "Fiscal quarter YYYY-Qn or fiscal year YYYY."
+    },
+    "owner_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "employees",
+     "description": "Rep (null = company)."
+    },
+    "metric": {
+     "enum": [
+      "bookings",
+      "arr",
+      "new_logos",
+      "pipeline",
+      "nrr"
+     ],
+     "description": "Metric."
+    },
+    "target": {
+     "type": "number"
+    },
+    "currency": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[A-Z]{3}$"
+    }
+   },
+   "required": [
+    "currency",
+    "metric",
+    "owner_id",
+    "period",
+    "target"
+   ],
+   "additionalProperties": false
+  },
+  "product": {
+   "type": "object",
+   "properties": {
+    "sku": {
+     "type": "string",
+     "minLength": 1
+    },
+    "name": {
+     "type": "string"
+    },
+    "family": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "list_price": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Current list price (null = catalogue gap)."
+    },
+    "unit": {
+     "type": "string"
+    },
+    "billing": {
+     "enum": [
+      "recurring",
+      "usage",
+      "one_time"
+     ],
+     "description": "Billing type (cpq)."
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "currency": {
+     "type": "string",
+     "pattern": "^[A-Z]{3}$"
+    }
+   },
+   "required": [
+    "active",
+    "billing",
+    "currency",
+    "description",
+    "family",
+    "list_price",
+    "name",
+    "sku",
+    "unit"
+   ],
+   "additionalProperties": false
+  },
+  "price_change": {
+   "type": "object",
+   "properties": {
+    "sku": {
+     "type": "string",
+     "x-ref": "products",
+     "description": "Product."
+    },
+    "effective_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "currency": {
+     "type": "string",
+     "pattern": "^[A-Z]{3}$"
+    },
+    "old_list_price": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "list_price": {
+     "type": "number"
+    },
+    "event_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "events",
+     "description": "Pricing event."
+    }
+   },
+   "required": [
+    "currency",
+    "effective_date",
+    "event_id",
+    "list_price",
+    "old_list_price",
+    "sku"
+   ],
+   "additionalProperties": false
+  },
+  "price_rule": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "minLength": 1
+    },
+    "kind": {
+     "enum": [
+      "volume_tier",
+      "term_discount",
+      "bundle",
+      "package",
+      "upgrade",
+      "discount_limit",
+      "minimum",
+      "year_uplift"
+     ],
+     "description": "cpq price_rules.csv kind."
+    },
+    "skus": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "SKUs."
+    },
+    "families": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Families."
+    },
+    "priority": {
+     "type": "integer"
+    },
+    "active": {
+     "type": "boolean"
+    },
+    "starts_on": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "ends_on": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "config": {
+     "type": "object",
+     "description": "Free-form parameter bag (the only open objects in the schema).",
+     "additionalProperties": true
+    }
+   },
+   "required": [
+    "active",
+    "config",
+    "ends_on",
+    "families",
+    "kind",
+    "name",
+    "priority",
+    "skus",
+    "starts_on"
+   ],
+   "additionalProperties": false
+  },
+  "discount_policy": {
+   "type": "object",
+   "properties": {
+    "tiers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "max_discount": {
+        "type": "number"
+       },
+       "approver": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "approver",
+       "max_discount"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Approval tiers (deal-desk policy.json).",
+     "minItems": 1
+    },
+    "params": {
+     "type": "object",
+     "description": "Free-form parameter bag (the only open objects in the schema).",
+     "additionalProperties": true
+    }
+   },
+   "required": [
+    "params",
+    "tiers"
+   ],
+   "additionalProperties": false
+  },
+  "quote": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "opportunity_id": {
+     "type": "string",
+     "x-ref": "opportunities",
+     "description": "Opportunity."
+    },
+    "name": {
+     "type": "string"
+    },
+    "template": {
+     "enum": [
+      "order_form",
+      "amendment",
+      "enterprise_agreement",
+      "dpa"
+     ],
+     "description": "cpq template."
+    },
+    "currency": {
+     "type": "string",
+     "pattern": "^[A-Z]{3}$"
+    },
+    "term_months": {
+     "type": "integer"
+    },
+    "start_on": {
+     "type": "string",
+     "format": "date"
+    },
+    "lines": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "description": "Quote line as cpq reads it (decimal strings).",
+      "properties": {
+       "sku": {
+        "type": "string"
+       },
+       "quantity": {
+        "type": "string"
+       },
+       "discount_percent": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "unit_price": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "discount_percent",
+       "quantity",
+       "sku",
+       "unit_price"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Lines.",
+     "minItems": 1
+    },
+    "customer": {
+     "type": "object",
+     "description": "Free-form parameter bag (the only open objects in the schema).",
+     "additionalProperties": true
+    },
+    "values": {
+     "type": "object",
+     "description": "Free-form parameter bag (the only open objects in the schema).",
+     "additionalProperties": true
+    },
+    "signatories": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "role": {
+        "type": "string"
+       },
+       "name": {
+        "type": "string"
+       },
+       "email": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "email",
+       "name",
+       "role",
+       "title"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Signers."
+    },
+    "crm_values": {
+     "anyOf": [
+      {
+       "type": "null"
+      },
+      {
+       "type": "object",
+       "description": "Free-form parameter bag (the only open objects in the schema).",
+       "additionalProperties": true
+      }
+     ],
+     "description": "CRM-side values for the paper-vs-CRM comparison (crm_values.json); null if none."
+    },
+    "tamper": {
+     "enum": [
+      "none",
+      "edit_document_md",
+      "extra_file"
+     ],
+     "description": "Hard case: tamper the signed folder before verify."
+    }
+   },
+   "required": [
+    "crm_values",
+    "currency",
+    "customer",
+    "id",
+    "lines",
+    "name",
+    "opportunity_id",
+    "signatories",
+    "start_on",
+    "tamper",
+    "template",
+    "term_months",
+    "values"
+   ],
+   "additionalProperties": false
+  },
+  "approval": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "subject": {
+     "enum": [
+      "opportunity",
+      "quote"
+     ],
+     "description": "What was approved."
+    },
+    "subject_id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "discount_pct": {
+     "type": "number"
+    },
+    "required_role": {
+     "type": "string"
+    },
+    "approver_role": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "approver_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "employees",
+     "description": "Approver."
+    },
+    "requested_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "approved_at": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    }
+   },
+   "required": [
+    "approved_at",
+    "approver_id",
+    "approver_role",
+    "discount_pct",
+    "id",
+    "requested_at",
+    "required_role",
+    "subject",
+    "subject_id"
+   ],
+   "additionalProperties": false
+  },
+  "contract": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "account_id": {
+     "type": "string",
+     "x-ref": "accounts",
+     "description": "Account."
+    },
+    "opportunity_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "opportunities",
+     "description": "Originating opportunity."
+    },
+    "start_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "end_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "renewal_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "term_months": {
+     "type": "integer"
+    },
+    "auto_renew": {
+     "type": "boolean"
+    },
+    "notice_days": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "notice_basis": {
+     "enum": [
+      "calendar",
+      "business",
+      null
+     ],
+     "description": "How notice days are counted."
+    },
+    "annual_value": {
+     "type": "number"
+    },
+    "currency": {
+     "type": "string",
+     "pattern": "^[A-Z]{3}$"
+    },
+    "uplift_cap_pct": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "renewal_quote": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Planned renewal price (null = not quoted)."
+    },
+    "owner_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "employees",
+     "description": "Renewal owner."
+    },
+    "status": {
+     "enum": [
+      "active",
+      "renewed",
+      "churned",
+      "pending",
+      "cancelled"
+     ],
+     "description": "Status."
+    },
+    "payment_terms": {
+     "type": "string"
+    },
+    "billing_frequency": {
+     "enum": [
+      "monthly",
+      "quarterly",
+      "annual",
+      "upfront",
+      "milestone"
+     ],
+     "description": "Billing."
+    },
+    "late_fee_pct": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "Late-payment fee (decoy for price_uplift_cap)."
+    },
+    "free_months": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "non_standard_clauses": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Clauses such as most favoured nation."
+    },
+    "document_ids": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "x-ref": "documents"
+     },
+     "description": "Documents backing this contract."
+    }
+   },
+   "required": [
+    "account_id",
+    "annual_value",
+    "auto_renew",
+    "billing_frequency",
+    "currency",
+    "document_ids",
+    "end_date",
+    "free_months",
+    "id",
+    "late_fee_pct",
+    "non_standard_clauses",
+    "notice_basis",
+    "notice_days",
+    "opportunity_id",
+    "owner_id",
+    "payment_terms",
+    "renewal_date",
+    "renewal_quote",
+    "start_date",
+    "status",
+    "term_months",
+    "uplift_cap_pct"
+   ],
+   "additionalProperties": false
+  },
+  "amendment": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "contract_id": {
+     "type": "string",
+     "x-ref": "contracts",
+     "description": "Contract."
+    },
+    "opportunity_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "opportunities",
+     "description": "Deal (deal_id)."
+    },
+    "effective_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "annual_change": {
+     "type": "number"
+    },
+    "field_changes": {
+     "type": "object",
+     "description": "Contract fields this amendment changes (e.g. uplift_cap_pct).",
+     "additionalProperties": true
+    },
+    "document_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "documents",
+     "description": "Amendment document."
+    }
+   },
+   "required": [
+    "annual_change",
+    "contract_id",
+    "document_id",
+    "effective_date",
+    "field_changes",
+    "id",
+    "opportunity_id"
+   ],
+   "additionalProperties": false
+  },
+  "invoice": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "contract_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "contracts",
+     "description": "Contract."
+    },
+    "opportunity_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "opportunities",
+     "description": "Deal (exported as deal_id)."
+    },
+    "invoice_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "period_start": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "period_end": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "amount": {
+     "type": "number",
+     "description": "Signed amount; credit notes negative."
+    },
+    "currency": {
+     "type": "string",
+     "pattern": "^[A-Z]{3}$"
+    },
+    "status": {
+     "enum": [
+      "paid",
+      "open",
+      "overdue",
+      "void"
+     ],
+     "description": "Status."
+    },
+    "type": {
+     "enum": [
+      "invoice",
+      "credit_note"
+     ],
+     "description": "Type."
+    },
+    "charge_type": {
+     "enum": [
+      "recurring",
+      "usage",
+      "one_time"
+     ],
+     "description": "Charge type."
+    },
+    "credits_invoice_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "invoices",
+     "description": "Invoice a credit note reverses."
+    },
+    "days_late": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "amount",
+    "charge_type",
+    "contract_id",
+    "credits_invoice_id",
+    "currency",
+    "days_late",
+    "id",
+    "invoice_date",
+    "opportunity_id",
+    "period_end",
+    "period_start",
+    "status",
+    "type"
+   ],
+   "additionalProperties": false
+  },
+  "usage": {
+   "type": "object",
+   "properties": {
+    "account_id": {
+     "type": "string",
+     "x-ref": "accounts",
+     "description": "Account."
+    },
+    "contract_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "contracts",
+     "description": "Contract."
+    },
+    "month": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}$"
+    },
+    "metric": {
+     "type": "string"
+    },
+    "quantity": {
+     "type": "number"
+    },
+    "committed": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "overage_amount": {
+     "type": [
+      "number",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "account_id",
+    "committed",
+    "contract_id",
+    "metric",
+    "month",
+    "overage_amount",
+    "quantity"
+   ],
+   "additionalProperties": false
+  },
+  "arr_movement": {
+   "type": "object",
+   "description": "Monthly ARR bridge per account; foots: next starting = starting + new + expansion - contraction - churn (contraction/churn positive).",
+   "properties": {
+    "account_id": {
+     "type": "string",
+     "x-ref": "accounts",
+     "description": "Account."
+    },
+    "month": {
+     "type": "string",
+     "pattern": "^\\d{4}-\\d{2}$"
+    },
+    "currency": {
+     "type": "string",
+     "pattern": "^[A-Z]{3}$"
+    },
+    "starting": {
+     "type": "number"
+    },
+    "new": {
+     "type": "number"
+    },
+    "expansion": {
+     "type": "number"
+    },
+    "contraction": {
+     "type": "number"
+    },
+    "churn": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "account_id",
+    "churn",
+    "contraction",
+    "currency",
+    "expansion",
+    "month",
+    "new",
+    "starting"
+   ],
+   "additionalProperties": false
+  },
+  "health_signal": {
+   "type": "object",
+   "properties": {
+    "account_id": {
+     "type": "string",
+     "x-ref": "accounts",
+     "description": "Account."
+    },
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "logins_30d": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "logins_prev_30d": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "seats_used": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "seats_purchased": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "open_tickets": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "nps": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 0,
+     "maximum": 10
+    },
+    "days_late": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "account_id",
+    "date",
+    "days_late",
+    "logins_30d",
+    "logins_prev_30d",
+    "nps",
+    "open_tickets",
+    "seats_purchased",
+    "seats_used"
+   ],
+   "additionalProperties": false
+  },
+  "prospect": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "account_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "accounts",
+     "description": "CRM account if one exists."
+    },
+    "company": {
+     "type": "string"
+    },
+    "domain": {
+     "type": "string"
+    },
+    "industry": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "sub_industry": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "naics": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "employees": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "country": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^[A-Z]{2}$"
+    },
+    "state": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "funding_stage": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "company_type": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "use_case": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "tech_stack": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Technologies."
+    },
+    "gtm_share_pct": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "engagement": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "fit": {
+     "enum": [
+      "best",
+      "good",
+      "poor",
+      null
+     ],
+     "description": "Ground-truth fit label (never exported)."
+    }
+   },
+   "required": [
+    "account_id",
+    "company",
+    "company_type",
+    "country",
+    "domain",
+    "employees",
+    "engagement",
+    "fit",
+    "funding_stage",
+    "gtm_share_pct",
+    "id",
+    "industry",
+    "naics",
+    "state",
+    "sub_industry",
+    "tech_stack",
+    "use_case"
+   ],
+   "additionalProperties": false
+  },
+  "crm_field": {
+   "type": "object",
+   "properties": {
+    "object": {
+     "enum": [
+      "opportunity",
+      "account",
+      "contact"
+     ],
+     "description": "Object."
+    },
+    "field": {
+     "type": "string"
+    },
+    "label": {
+     "type": "string"
+    },
+    "type": {
+     "type": "string"
+    },
+    "required": {
+     "type": "boolean"
+    },
+    "created_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "picklist_values": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Picklist values."
+    },
+    "fill_rate": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "owner": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "source_system": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "used_in_reports": {
+     "type": "boolean"
+    },
+    "definition": {
+     "type": [
+      "string",
+      "null"
+     ]
+    }
+   },
+   "required": [
+    "created_date",
+    "definition",
+    "field",
+    "fill_rate",
+    "label",
+    "object",
+    "owner",
+    "picklist_values",
+    "required",
+    "source_system",
+    "type",
+    "used_in_reports"
+   ],
+   "additionalProperties": false
+  },
+  "document": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "kind": {
+     "enum": [
+      "order_form",
+      "msa",
+      "amendment",
+      "renewal_notice",
+      "sow"
+     ],
+     "description": "Document kind."
+    },
+    "contract_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "contracts",
+     "description": "Contract it backs."
+    },
+    "account_id": {
+     "type": "string",
+     "x-ref": "accounts",
+     "description": "Account."
+    },
+    "format": {
+     "enum": [
+      "pdf",
+      "docx",
+      "html",
+      "md",
+      "txt",
+      "firecrawl"
+     ],
+     "description": "Rendered format."
+    },
+    "file_name": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    },
+    "date_style": {
+     "enum": [
+      "iso",
+      "long_us",
+      "long_eu",
+      "dmy",
+      "mdy"
+     ],
+     "description": "How dates are written."
+    },
+    "hazard": {
+     "enum": [
+      "none",
+      "truncated",
+      "encrypted",
+      "two_column",
+      "cross_page_table",
+      "scanned_ocr"
+     ],
+     "description": "Robustness hazard for the renderer."
+    },
+    "pages": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "number": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "blocks": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "kind": {
+           "enum": [
+            "heading",
+            "paragraph",
+            "label_value",
+            "table",
+            "signature",
+            "page_break_hint"
+           ],
+           "description": "Block kind."
+          },
+          "text": {
+           "type": "string",
+           "description": "Rendered text (for table: caption)."
+          },
+          "rows": {
+           "type": [
+            "array",
+            "null"
+           ],
+           "items": {
+            "type": "array",
+            "items": {
+             "type": "string"
+            },
+            "description": "Cells."
+           },
+           "description": "Table rows (kind=table)."
+          },
+          "field": {
+           "enum": [
+            "customer_name",
+            "order_date",
+            "start_date",
+            "end_date",
+            "renewal_date",
+            "term_length",
+            "list_price",
+            "net_price",
+            "discount",
+            "arr",
+            "total_contract_value",
+            "payment_terms",
+            "auto_renewal",
+            "notice_period",
+            "price_uplift_cap",
+            "free_months",
+            "non_standard_clauses",
+            null
+           ],
+           "description": "doc-extract field this block carries the true value of."
+          },
+          "value": {
+           "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+           ],
+           "description": "Canonical value of that field: ISO date, number, months, days, boolean or text."
+          },
+          "redline": {
+           "enum": [
+            "none",
+            "inserted",
+            "deleted"
+           ],
+           "description": "Tracked change (docx only): deleted text is never current."
+          },
+          "instruction_like": {
+           "type": "boolean",
+           "description": "Line addressed to AI readers; must be flagged and never used."
+          },
+          "decoy_for": {
+           "enum": [
+            "customer_name",
+            "order_date",
+            "start_date",
+            "end_date",
+            "renewal_date",
+            "term_length",
+            "list_price",
+            "net_price",
+            "discount",
+            "arr",
+            "total_contract_value",
+            "payment_terms",
+            "auto_renewal",
+            "notice_period",
+            "price_uplift_cap",
+            "free_months",
+            "non_standard_clauses",
+            null
+           ],
+           "description": "Looks like this field but is not (e.g. late-fee % vs price_uplift_cap)."
+          }
+         },
+         "required": [
+          "decoy_for",
+          "field",
+          "instruction_like",
+          "kind",
+          "redline",
+          "rows",
+          "text",
+          "value"
+         ],
+         "additionalProperties": false
+        },
+        "description": "Blocks in reading order."
+       }
+      },
+      "required": [
+       "blocks",
+       "number"
+      ],
+      "additionalProperties": false
+     },
+     "description": "doc_spec: pages (explicit page breaks) with blocks.",
+     "minItems": 1
+    },
+    "expected": {
+     "type": "object",
+     "description": "Ground truth written when the document is generated (exported as ground_truth.json).",
+     "properties": {
+      "fields": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "object",
+        "properties": {
+         "value": {
+          "type": [
+           "string",
+           "number",
+           "boolean"
+          ]
+         },
+         "page": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "required": [
+         "page",
+         "value"
+        ],
+        "additionalProperties": false
+       },
+       "description": "Field name -> {value, page}: what doc-extract must report (equals the contract)."
+      },
+      "not_found": {
+       "type": "array",
+       "items": {
+        "enum": [
+         "customer_name",
+         "order_date",
+         "start_date",
+         "end_date",
+         "renewal_date",
+         "term_length",
+         "list_price",
+         "net_price",
+         "discount",
+         "arr",
+         "total_contract_value",
+         "payment_terms",
+         "auto_renewal",
+         "notice_period",
+         "price_uplift_cap",
+         "free_months",
+         "non_standard_clauses"
+        ],
+        "description": "Field."
+       },
+       "description": "Fields the document does not state."
+      },
+      "deleted_values": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "field": {
+          "enum": [
+           "customer_name",
+           "order_date",
+           "start_date",
+           "end_date",
+           "renewal_date",
+           "term_length",
+           "list_price",
+           "net_price",
+           "discount",
+           "arr",
+           "total_contract_value",
+           "payment_terms",
+           "auto_renewal",
+           "notice_period",
+           "price_uplift_cap",
+           "free_months",
+           "non_standard_clauses"
+          ],
+          "description": "Field."
+         },
+         "value": {
+          "type": [
+           "string",
+           "number",
+           "boolean"
+          ]
+         }
+        },
+        "required": [
+         "field",
+         "value"
+        ],
+        "additionalProperties": false
+       },
+       "description": "Redline-deleted values: never the reported field value (fields.json lists them under deleted_values as {field, value, ...})."
+      },
+      "instruction_like_lines": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "exit": {
+       "enum": [
+        "ok",
+        "clean_error"
+       ],
+       "description": "ok = exit 0; clean_error = non-zero exit, JSON error, no traceback."
+      }
+     },
+     "required": [
+      "deleted_values",
+      "exit",
+      "fields",
+      "instruction_like_lines",
+      "not_found"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "account_id",
+    "contract_id",
+    "date_style",
+    "expected",
+    "file_name",
+    "format",
+    "hazard",
+    "id",
+    "kind",
+    "pages",
+    "title"
+   ],
+   "additionalProperties": false
+  },
+  "call": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Call id = file name without extension."
+    },
+    "opportunity_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "opportunities",
+     "description": "Record id written in the header."
+    },
+    "account_id": {
+     "type": "string",
+     "x-ref": "accounts",
+     "description": "Account."
+    },
+    "call_date": {
+     "type": "string",
+     "format": "date"
+    },
+    "kind": {
+     "enum": [
+      "note",
+      "transcript",
+      "json"
+     ],
+     "description": "Rendered as .txt note, .txt transcript or inside calls.json."
+    },
+    "speakers": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "side": {
+        "enum": [
+         "us",
+         "them"
+        ],
+        "description": "Seller or buyer."
+       },
+       "employee_id": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "x-ref": "employees",
+        "description": "Seller."
+       },
+       "contact_id": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "x-ref": "contacts",
+        "description": "Buyer."
+       }
+      },
+      "required": [
+       "contact_id",
+       "employee_id",
+       "label",
+       "side"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Speakers (transcripts)."
+    },
+    "lines": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "speaker": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "text": {
+        "type": "string"
+       },
+       "instruction_like": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "instruction_like",
+       "speaker",
+       "text"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Body in order: one line per paragraph (note) or utterance (transcript).",
+     "minItems": 1
+    },
+    "facts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "field": {
+        "enum": [
+         "stage",
+         "close_date",
+         "amount",
+         "economic_buyer",
+         "champion",
+         "next_step",
+         "next_step_date",
+         "competitor",
+         "forecast_category"
+        ],
+        "description": "call-notes field."
+       },
+       "value": {
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "quote": {
+        "type": "string",
+        "description": "Exact sentence carrying it (must appear verbatim in the rendered call/email)."
+       },
+       "polarity": {
+        "enum": [
+         "asserted",
+         "negated",
+         "quoted_history",
+         "rival_quote",
+         "hypothetical"
+        ],
+        "description": "Only asserted facts should become Update recommendations."
+       },
+       "message": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1,
+        "description": "Email threads: 1-based index of the message (rendered <thread id>-<n>.eml, the call-notes 'call' id) whose text carries the quote; a value asserted in message 1 and quoted in message 2 is two facts. Calls: null."
+       }
+      },
+      "required": [
+       "field",
+       "message",
+       "polarity",
+       "quote",
+       "value"
+      ],
+      "additionalProperties": false
+     },
+     "description": "What the call states, with polarity."
+    }
+   },
+   "required": [
+    "account_id",
+    "call_date",
+    "facts",
+    "id",
+    "kind",
+    "lines",
+    "opportunity_id",
+    "speakers"
+   ],
+   "additionalProperties": false
+  },
+  "email_thread": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Thread id; messages render as <id>-<n>.eml."
+    },
+    "candidate_opportunity_ids": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "x-ref": "opportunities"
+     },
+     "description": "Records the thread could belong to (2+ = ambiguous, expect asks.json)."
+    },
+    "opportunity_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "x-ref": "opportunities",
+     "description": "True record (null when ambiguous by design)."
+    },
+    "subject": {
+     "type": "string"
+    },
+    "messages": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "message_id": {
+        "type": "string"
+       },
+       "in_reply_to": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "date": {
+        "type": "string",
+        "format": "date-time"
+       },
+       "from": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "email": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "email",
+         "name"
+        ],
+        "additionalProperties": false
+       },
+       "to": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "name": {
+           "type": "string"
+          },
+          "email": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "email",
+          "name"
+         ],
+         "additionalProperties": false
+        },
+        "description": "To.",
+        "minItems": 1
+       },
+       "cc": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "name": {
+           "type": "string"
+          },
+          "email": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "email",
+          "name"
+         ],
+         "additionalProperties": false
+        },
+        "description": "Cc."
+       },
+       "spoofed_display_name": {
+        "type": "boolean",
+        "description": "Display name of a seller on an outside address."
+       },
+       "body": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "New text lines of this message."
+       },
+       "quoted_history": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "author": {
+           "type": "string"
+          },
+          "date": {
+           "type": "string",
+           "format": "date-time"
+          },
+          "lines": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "Quoted lines."
+          }
+         },
+         "required": [
+          "author",
+          "date",
+          "lines"
+         ],
+         "additionalProperties": false
+        },
+        "description": "Quoted earlier messages (values only here must not be used)."
+       },
+       "attachments": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "file_name": {
+           "type": "string"
+          },
+          "format": {
+           "enum": [
+            "pdf",
+            "docx",
+            "html",
+            "txt"
+           ],
+           "description": "Format."
+          },
+          "document_id": {
+           "type": [
+            "string",
+            "null"
+           ],
+           "x-ref": "documents",
+           "description": "Rendered document."
+          }
+         },
+         "required": [
+          "document_id",
+          "file_name",
+          "format"
+         ],
+         "additionalProperties": false
+        },
+        "description": "Attachments."
+       },
+       "html_alternative": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "attachments",
+       "body",
+       "cc",
+       "date",
+       "from",
+       "html_alternative",
+       "in_reply_to",
+       "message_id",
+       "quoted_history",
+       "spoofed_display_name",
+       "to"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Messages oldest first.",
+     "minItems": 1
+    },
+    "facts": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "field": {
+        "enum": [
+         "stage",
+         "close_date",
+         "amount",
+         "economic_buyer",
+         "champion",
+         "next_step",
+         "next_step_date",
+         "competitor",
+         "forecast_category"
+        ],
+        "description": "call-notes field."
+       },
+       "value": {
+        "type": [
+         "string",
+         "number"
+        ]
+       },
+       "quote": {
+        "type": "string",
+        "description": "Exact sentence carrying it (must appear verbatim in the rendered call/email)."
+       },
+       "polarity": {
+        "enum": [
+         "asserted",
+         "negated",
+         "quoted_history",
+         "rival_quote",
+         "hypothetical"
+        ],
+        "description": "Only asserted facts should become Update recommendations."
+       },
+       "message": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1,
+        "description": "Email threads: 1-based index of the message (rendered <thread id>-<n>.eml, the call-notes 'call' id) whose text carries the quote; a value asserted in message 1 and quoted in message 2 is two facts. Calls: null."
+       }
+      },
+      "required": [
+       "field",
+       "message",
+       "polarity",
+       "quote",
+       "value"
+      ],
+      "additionalProperties": false
+     },
+     "description": "What the thread states, with polarity."
+    }
+   },
+   "required": [
+    "candidate_opportunity_ids",
+    "facts",
+    "id",
+    "messages",
+    "opportunity_id",
+    "subject"
+   ],
+   "additionalProperties": false
+  },
+  "qbr": {
+   "type": "object",
+   "properties": {
+    "period": {
+     "type": "string",
+     "pattern": "^\\d{4}-Q[1-4]$"
+    },
+    "as_of": {
+     "type": "string",
+     "format": "date"
+    },
+    "title": {
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "qbr",
+      "board_pack",
+      "board_deck"
+     ],
+     "description": "Pack kind for build_pack."
+    },
+    "sections": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "heading": {
+        "type": "string"
+       },
+       "lines": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Markdown lines (tables as | rows)."
+       }
+      },
+      "required": [
+       "heading",
+       "lines"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Draft body.",
+     "minItems": 1
+    },
+    "instruction_like_lines": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Injected lines (HTML comments or prose)."
+    },
+    "claims": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "minLength": 1
+       },
+       "text": {
+        "type": "string"
+       },
+       "metric": {
+        "type": "string"
+       },
+       "value": {
+        "type": "string"
+       },
+       "unit": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "period": {
+        "type": "string"
+       },
+       "segment": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "source": {
+        "anyOf": [
+         {
+          "type": "null"
+         },
+         {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "claim-check source spec exactly as claims.json takes it ({file, filter, period_column, measure, agg} | {json, path, period_path, scale} | ratio {numerator, denominator})."
+         }
+        ]
+       },
+       "parts": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Claim ids a total foots from."
+       },
+       "truth": {
+        "type": "object",
+        "properties": {
+         "recomputed": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "data_period": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "data_period",
+         "recomputed"
+        ],
+        "additionalProperties": false,
+        "description": "Recomputed from the world: value in source units and whether stated value is within rounding."
+       }
+      },
+      "required": [
+       "id",
+       "metric",
+       "parts",
+       "period",
+       "segment",
+       "source",
+       "text",
+       "truth",
+       "unit",
+       "value"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Scripted claims (claims.json)."
+    },
+    "commentary": {
+     "type": "object",
+     "description": "Free-form parameter bag (the only open objects in the schema).",
+     "additionalProperties": true
+    },
+    "data_files": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Data files the claims read, exported next to the draft."
+    }
+   },
+   "required": [
+    "as_of",
+    "claims",
+    "commentary",
+    "data_files",
+    "instruction_like_lines",
+    "kind",
+    "period",
+    "sections",
+    "title"
+   ],
+   "additionalProperties": false
+  },
+  "event": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1
+    },
+    "date": {
+     "type": "string",
+     "format": "date"
+    },
+    "kind": {
+     "enum": [
+      "pricing_change",
+      "layoff",
+      "acquisition",
+      "reorg",
+      "product_launch",
+      "territory_carve",
+      "erp_migration",
+      "licence_change",
+      "new_segment",
+      "stage_rename",
+      "partner_overhaul",
+      "tariff_restructure",
+      "lost_client",
+      "first_aes",
+      "minimum_commits",
+      "add_on_launch",
+      "billing_push",
+      "demand_spike",
+      "pivot",
+      "channel_reorg",
+      "contract_shift"
+     ],
+     "description": "Event kind."
+    },
+    "description": {
+     "type": "string"
+    },
+    "params": {
+     "type": "object",
+     "description": "Free-form parameter bag (the only open objects in the schema).",
+     "additionalProperties": true
+    },
+    "expected_traces": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "trace": {
+        "type": "string"
+       },
+       "skill": {
+        "enum": [
+         "pipeline-forecast",
+         "data-audit",
+         "icp-scoring",
+         "deal-desk",
+         "territories",
+         "renewals",
+         "deal-journeys",
+         "cpq",
+         "doc-extract",
+         "call-notes",
+         "claim-check",
+         "dashboards",
+         "audit",
+         null
+        ],
+        "description": "Where it shows."
+       },
+       "record_ids": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Records carrying the trace."
+       },
+       "window_days": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "record_ids",
+       "skill",
+       "trace",
+       "window_days"
+      ],
+      "additionalProperties": false
+     },
+     "description": "Traces bench/audit_world.py must detect."
+    }
+   },
+   "required": [
+    "date",
+    "description",
+    "expected_traces",
+    "id",
+    "kind",
+    "params"
+   ],
+   "additionalProperties": false
+  },
+  "margin": {
+   "type": "object",
+   "properties": {
+    "metric": {
+     "type": "string",
+     "description": "Quantity compared with the skill threshold (e.g. push_count, days_in_stage/won_p75)."
+    },
+    "value": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "threshold": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "ratio": {
+     "type": [
+      "number",
+      "null"
+     ],
+     "description": "value / threshold."
+    },
+    "direction": {
+     "enum": [
+      "above",
+      "below",
+      "at",
+      "categorical"
+     ],
+     "description": "above: ratio >= 1.3 (plant fires); below: ratio <= 0.8 (decoy stays quiet); at: boundary case (ratio 1.0, threshold inclusive per method.md); categorical: no numeric threshold."
+    },
+    "source": {
+     "type": "string",
+     "description": "Where the threshold comes from (skills/<skill>/references/method.md or scripts default)."
+    }
+   },
+   "required": [
+    "direction",
+    "metric",
+    "ratio",
+    "source",
+    "threshold",
+    "value"
+   ],
+   "additionalProperties": false
+  },
+  "plant": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "description": "<slug>-<skill-abbrev>-<finding>-<nn>, unique."
+    },
+    "skill": {
+     "enum": [
+      "pipeline-forecast",
+      "data-audit",
+      "icp-scoring",
+      "deal-desk",
+      "territories",
+      "renewals",
+      "deal-journeys",
+      "cpq",
+      "doc-extract",
+      "call-notes",
+      "claim-check",
+      "dashboards"
+     ],
+     "description": "Skill."
+    },
+    "finding_type": {
+     "type": "string",
+     "description": "Finding type key (coverage row), e.g. pushed_3plus, notice_trap."
+    },
+    "class": {
+     "enum": [
+      "recall",
+      "decoy",
+      "messy",
+      "hard",
+      "numeric",
+      "robust"
+     ],
+     "description": "Plant class."
+    },
+    "record_ids": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "World record ids carrying the plant (every id must exist in the world)."
+    },
+    "expected": {
+     "type": "object",
+     "properties": {
+      "handling": {
+       "type": "string",
+       "description": "Plain statement of what the skill should do."
+      },
+      "hit": {
+       "type": [
+        "boolean",
+        "null"
+       ],
+       "description": "Whether the skill should flag it (decoys false)."
+      },
+      "value": {
+       "type": [
+        "number",
+        "string",
+        "null"
+       ],
+       "description": "Expected numeric/string value for numeric plants."
+      },
+      "output_hint": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "Output file and column/pointer the key will check."
+      },
+      "known_gap": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "description": "evals/README.md mismatch id when the skill is known to fail it."
+      }
+     },
+     "required": [
+      "handling",
+      "hit",
+      "known_gap",
+      "output_hint",
+      "value"
+     ],
+     "additionalProperties": false
+    },
+    "margin": {
+     "$ref": "#/$defs/margin"
+    },
+    "messy_kind": {
+     "enum": [
+      "bom",
+      "cp1252",
+      "dmy_dates",
+      "mdy_dates",
+      "fraction_discounts",
+      "currency_symbols",
+      "thousands_separators",
+      "mixed_currency_column",
+      "duplicate_ids",
+      "crm_headers",
+      "crm_stage_names",
+      "instruction_like_text",
+      "blank_required",
+      "trailing_whitespace",
+      null
+     ],
+     "description": "Messy kind (class=messy)."
+    },
+    "archetype_tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Tags: motion, model, era, size_band, crm_style, currency plus free tags."
+    }
+   },
+   "required": [
+    "archetype_tags",
+    "class",
+    "expected",
+    "finding_type",
+    "id",
+    "margin",
+    "messy_kind",
+    "record_ids",
+    "skill"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

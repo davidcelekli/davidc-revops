@@ -1,0 +1,8 @@
+deal_id,account,rep,close_date,list_annual,net_annual,discount_pct,term_months,required_approver,recorded_approver,discount_reason,worst_severity,issues,currency,source_currency
+D3,AD3,R2,2026-03-01,20000.0,15000.0,25.0,12.0,VP Sales,Manager,volume,high,"25% discount needed VP Sales, approved by Manager",USD,USD
+D1,AD1,R1,2026-03-01,10000.0,8000.0,20.0,12.0,VP Sales,Manager,volume,high,"20% discount needed VP Sales, approved by Manager",EUR,EUR
+D6,AD6,R3,2026-03-01,10000.0,7200.0,28.0,12.0,VP Sales,Manager,volume,high,"28% discount needed VP Sales, approved by Manager",EUR,EUR
+D5,AD5,R1,2026-03-01,30000.0,27000.0,10.0,12.0,Manager,Manager,volume,,,USD,USD
+D4,AD4,R3,2026-03-01,20000.0,15000.0,25.0,12.0,VP Sales,VP Sales,volume,,,JPY,JPY
+D2,AD2,R2,2026-03-01,20000.0,10000.0,50.0,12.0,CFO,CFO,volume,,,USD,USD
+D7,AD7,R1,2026-03-01,10000.0,9000.0,10.0,12.0,Manager,Manager,volume,,,,

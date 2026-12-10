@@ -1,0 +1,4 @@
+name,kind,skus,families,priority,active,starts_on,ends_on,config
+Rep discount limit,discount_limit,,,0,true,,,"{""max_percent"": ""20""}"
+Services discount limit,discount_limit,,services,0,true,,,"{""max_percent"": ""10""}"
+Seat minimum,minimum,SEAT,,0,true,,,"{""min_quantity"": ""10""}"

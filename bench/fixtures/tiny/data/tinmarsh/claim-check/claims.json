@@ -1,0 +1,36 @@
+{
+ "claims": [
+  {
+   "id": "pipeline_q4",
+   "metric": "open pipeline",
+   "period": "2026-Q4",
+   "source": {
+    "agg": "sum",
+    "file": "deals.csv",
+    "filter": {
+     "status": "open"
+    },
+    "measure": "amount",
+    "period_column": "close_date"
+   },
+   "text": "Open pipeline closing in Q4 stands at $54k.",
+   "value": "$54k"
+  },
+  {
+   "id": "target_q4",
+   "metric": "bookings target",
+   "period": "2026-Q4",
+   "source": {
+    "agg": "value",
+    "file": "targets.csv",
+    "filter": {
+     "metric": "bookings"
+    },
+    "measure": "target",
+    "period_column": "period"
+   },
+   "text": "Bookings target for Q4 is $90k.",
+   "value": "$90k"
+  }
+ ]
+}

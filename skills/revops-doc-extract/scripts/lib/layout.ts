@@ -130,15 +130,43 @@ export function findGutter(rows: { y: number; segs: Seg[] }[], width: number): {
   const gutter: { from: number; to: number } = best;
   const left = ordinary.filter((seg) => seg.x1 <= gutter.from + 0.5);
   const right = ordinary.filter((seg) => seg.x0 >= gutter.to - 0.5);
-  if (left.length < 3 || right.length < 3) return null;
-  // Narrow pieces on either side are table cells or label/value pairs, not a second column of prose.
-  if (median(left.map((s) => s.x1 - s.x0)) < 0.18 * width || median(right.map((s) => s.x1 - s.x0)) < 0.18 * width) return null;
+  if (left.length < 2 || right.length < 2) return null;
   const range = (list: { y: number }[]): [number, number] => [Math.min(...list.map((s) => s.y)), Math.max(...list.map((s) => s.y))];
   const [l0, l1] = range(left);
   const [r0, r1] = range(right);
   const overlap = Math.min(l1, r1) - Math.max(l0, r0);
   if (overlap < 0.5 * Math.min(l1 - l0, r1 - r0)) return null;
+  // Two independent flows of text: lines on one side sit between the other side's lines. Table rows share baselines.
+  if (staggered(left, right) || staggered(right, left)) return gutter;
+  if (left.length < 3 || right.length < 3) return null;
+  // Narrow pieces on either side are table cells or label/value pairs, not a second column of prose.
+  if (median(left.map((s) => s.x1 - s.x0)) < 0.18 * width || median(right.map((s) => s.x1 - s.x0)) < 0.18 * width) return null;
   return gutter;
+}
+
+/**
+ * Whether a body-size line of `side` with three or more words (and `other` mostly such lines) sits off the line grid of `other` (3+ baselines; pitch = their smallest gap):
+ * inside its height range, further from its nearest baseline than one row's tolerance and nearer than one line pitch
+ * less that tolerance. A table's wrapped
+ * cells stay on the shared grid (a whole pitch away), so they do not count.
+ */
+function staggered(side: (Seg & { y: number })[], other: (Seg & { y: number })[]): boolean {
+  const ys = [...new Set(other.map((s) => Math.round(s.y * 100) / 100))].sort((a, b) => a - b);
+  // Fewer than three lines give no reliable pitch (two page numbers in a contents page are a whole block apart).
+  if (ys.length < 3) return false;
+  const pitch = Math.min(...ys.slice(1).map((y, i) => y - (ys[i] as number)));
+  const body = median([...side, ...other].map((s) => s.size));
+  // Both flows must be prose, not table cells: lines of three or more words. A column of amounts beside wrapped
+  // descriptions (or an amount centred on a two-line row) is a table.
+  const prose = (seg: Seg): boolean => (seg.text.match(/\p{L}{2,}/gu) ?? []).length >= 3;
+  if (other.filter(prose).length * 2 < other.length) return false;
+  return side.some((seg) => {
+    if (seg.size < 0.8 * body || !prose(seg)) return false;
+    if (seg.y <= (ys[0] as number) || seg.y >= (ys[ys.length - 1] as number)) return false;
+    const tol = Math.max(1.5, 0.35 * seg.size);
+    const d = Math.min(...ys.map((y) => Math.abs(y - seg.y)));
+    return d > tol && d < pitch - tol;
+  });
 }
 
 function protoFromSegs(segs: Seg[], y: number, column: number): ProtoLine {

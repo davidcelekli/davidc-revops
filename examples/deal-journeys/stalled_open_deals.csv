@@ -1,0 +1,8 @@
+opportunity_id,account,type,segment,owner,amount,stage,days_in_stage,won_p75_days,p75_basis,stage_stall,days_since_last_comm,silence_threshold_days,long_silence,reasons
+OPP-0102,ACC-Iskisk-0092,Expansion,Enterprise,R07,206200,Proposal,5,12,"Proposal, Expansion",no,21,17,yes,no communication for 21 days (threshold 17)
+OPP-9001,ACC-Planted-9001,Expansion,Mid-market,R04,96000,Proposal,120,12,"Proposal, Expansion",yes,4,17,no,"120 days in Proposal, won-deal P75 is 12 (Proposal, Expansion)"
+OPP-0700,ACC-Ashlum-0700,New business,Mid-market,R02,65500,Qualified,19,17,"Qualified, New business",yes,1,17,no,"19 days in Qualified, won-deal P75 is 17 (Qualified, New business)"
+OPP-9002,ACC-Planted-9002,New business,Mid-market,R04,61000,Qualified,8,17,"Qualified, New business",no,70,17,yes,no communication for 70 days (threshold 17)
+OPP-0936,ACC-Lumulm-0936,New business,Mid-market,R06,37500,Proposal,8,33,"Proposal, New business",no,18,17,yes,no communication for 18 days (threshold 17)
+OPP-1372,ACC-Pelcor-1372,New business,SMB,R08,26100,Negotiation,20,19,"Negotiation, New business",yes,1,17,no,"20 days in Negotiation, won-deal P75 is 19 (Negotiation, New business)"
+OPP-0908,ACC-Fennor-0045,Expansion,SMB,R04,14300,Solution,16,15,"Solution, Expansion",yes,6,17,no,"16 days in Solution, won-deal P75 is 15 (Solution, Expansion)"

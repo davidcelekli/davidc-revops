@@ -1,111 +1,111 @@
-deal_id,account,rep,close_date,list_annual,net_annual,discount_pct,term_months,required_approver,recorded_approver,discount_reason,worst_severity,issues
-D0096,Account 096,R04,2026-05-05,254400.0,200467.2,21.2,12.0,VP Sales,Manager,,high,"21.2% discount needed VP Sales, approved by Manager | 21.2% discount with no reason code"
-D0144,Account 144,R05,2026-06-09,198400.0,198400.0,0.0,36.0,Manager,,,high,"0% discount with non-standard terms needed Manager, approved by nobody | non-standard terms need finance/legal review: opt_out | non-standard payment terms: net_60"
-D0037,Account 037,R02,2026-02-01,238400.0,187114.2,21.51,24.0,VP Sales,Manager,,high,"Reconciliation add-on: list price 360.00 on the deal, price book says 400.00 | 27.55% discount needed VP Sales, approved by Manager | 21.51% discount with no reason code"
-D0002,Account 002,R02,2025-09-22,175600.0,158040.0,10.0,36.0,VP Sales,Manager,,high,"10% discount with non-standard terms needed VP Sales, approved by Manager | 10% discount with no reason code | non-standard terms need finance/legal review: free_months"
-D0040,Account 040,R08,2025-12-10,190400.0,156394.56,17.86,12.0,CFO,Manager,reference,high,"Platform seat: list price 1,080.00 on the deal, price book says 1,200.00 | Platform seat line (75% of deal value) is discounted 20.08%, which on its own needs VP Sales: sets the approval level for the deal | 20.08% discount with non-standard terms needed CFO, approved by Manager | non-standard terms need finance/legal review: opt_out | 17.86% discount with no discount expiry date, so a renewal inherits it"
-D0029,Account 029,R03,2025-01-29,171600.0,152895.6,10.9,12.0,Manager,,competitive,high,"10.9% discount needed Manager, approved by nobody | 10.9% discount with no discount expiry date, so a renewal inherits it"
-D0105,Account 105,R08,2026-01-12,160800.0,152760.0,5.0,12.0,VP Sales,,,high,"effective discount 28.75% (headline 5%, 3 free months over 12 months) needs VP Sales: the effective rate sets the approval level | 28.75% effective discount needed VP Sales, approved by nobody | non-standard terms need finance/legal review: free_months | non-standard payment terms: net_60"
-D0148,Account 148,R08,2026-05-31,180000.0,152460.0,15.3,36.0,Manager,,strategic,high,"15.3% discount needed Manager, approved by nobody | non-standard payment terms: monthly"
-D0145,Account 145,R06,2026-10-03,209600.0,146573.28,30.07,12.0,CFO,VP Sales,competitive,high,"Platform seat: list price 1,080.00 on the deal, price book says 1,200.00 | 31.96% discount with non-standard terms needed CFO, approved by VP Sales | non-standard terms need finance/legal review: opt_out"
-D0003,Account 003,R02,2026-06-29,169200.0,134344.8,20.6,48.0,VP Sales,Manager,,high,"20.6% discount needed VP Sales, approved by Manager | 20.6% discount with no reason code | non-standard payment terms: monthly | term of 48 months is outside 12-36"
-D0154,Account 154,R08,2025-01-09,164400.0,131520.0,20.0,12.0,CFO,VP Sales,multi-year,high,"20% discount with non-standard terms needed CFO, approved by VP Sales | non-standard terms need finance/legal review: free_months | non-standard payment terms: net_60"
-D0107,Account 107,R08,2025-09-28,151200.0,129578.4,14.3,12.0,Manager,,,high,"14.3% discount needed Manager, approved by nobody | 14.3% discount with no reason code | non-standard payment terms: net_60 | 14.3% discount with no discount expiry date, so a renewal inherits it"
-D0083,Account 083,R08,2025-03-15,158400.0,128937.6,18.6,24.0,VP Sales,,strategic,high,"effective discount 25.38% (headline 18.6%, 2 free months over 24 months) needs VP Sales: the effective rate sets the approval level | 25.38% effective discount needed VP Sales, approved by nobody | non-standard terms need finance/legal review: free_months, price_lock"
-D0080,Account 080,R05,2026-07-08,158400.0,128304.0,19.0,36.0,Manager,Manager,strategic,high,"Platform seat: list price 1,080.00 on the deal, price book says 1,200.00 | non-standard payment terms: monthly | 19% discount with no discount expiry date, so a renewal inherits it"
-D0068,Account 068,R07,2025-08-08,155200.0,128195.2,17.4,24.0,VP Sales,,multi-year,high,"effective discount 24.28% (headline 17.4%, 2 free months over 24 months) needs VP Sales: the effective rate sets the approval level | 24.28% effective discount needed VP Sales, approved by nobody | non-standard terms need finance/legal review: free_months"
-D0006,Account 006,R07,2026-03-29,157200.0,125760.0,20.0,24.0,VP Sales,Manager,volume,high,"20% discount needed VP Sales, approved by Manager | non-standard payment terms: monthly | 20% discount with no discount expiry date, so a renewal inherits it"
-D0076,Account 076,R05,2025-04-19,170400.0,121154.4,28.9,12.0,VP Sales,VP Sales,reference,high,"Platform seat: list price 1,080.00 on the deal, price book says 1,200.00 | non-standard payment terms: monthly | 28.9% discount with no discount expiry date, so a renewal inherits it"
-D0059,Account 059,R04,2025-10-08,112800.0,112800.0,0.0,12.0,Manager,,,high,"0% discount with non-standard terms needed Manager, approved by nobody | non-standard terms need finance/legal review: mfn"
-D0125,Account 125,R02,2025-05-13,151200.0,112039.2,25.9,12.0,CFO,VP Sales,competitive,high,"effective discount 32.07% (headline 25.9%, 1 free months over 12 months) needs CFO: the effective rate sets the approval level | 32.07% effective discount needed CFO, approved by VP Sales | non-standard terms need finance/legal review: free_months"
-D0142,Account 142,R08,2026-03-25,122400.0,104040.0,15.0,12.0,Manager,,,high,"15% discount needed Manager, approved by nobody | 15% discount with no reason code"
-D0113,Account 113,R02,2025-09-03,134400.0,101875.2,24.2,12.0,CFO,VP Sales,,high,"24.2% discount with non-standard terms needed CFO, approved by VP Sales | 24.2% discount with no reason code | non-standard terms need finance/legal review: opt_out | non-standard payment terms: monthly | 24.2% discount with no discount expiry date, so a renewal inherits it"
-D0007,Account 007,R01,2026-09-08,144000.0,95644.8,33.58,48.0,CFO,VP Sales,strategic,high,"Platform seat: list price 1,080.00 on the deal, price book says 1,200.00 | 33.58% discount needed CFO, approved by VP Sales | non-standard payment terms: monthly | term of 48 months is outside 12-36"
-D0098,Account 098,R03,2025-07-15,114800.0,93791.6,18.3,36.0,Manager,,,high,"18.3% discount needed Manager, approved by nobody | 18.3% discount with no reason code"
-D0075,Account 075,R08,2026-06-10,104400.0,83520.0,20.0,12.0,VP Sales,Manager,reference,high,"20% discount needed VP Sales, approved by Manager | non-standard payment terms: quarterly"
-D0091,Account 091,R07,2025-06-30,117600.0,83143.2,29.3,36.0,CFO,VP Sales,volume,high,"effective discount 31.26% (headline 29.3%, 1 free months over 36 months) needs CFO: the effective rate sets the approval level | 31.26% effective discount needed CFO, approved by VP Sales | non-standard terms need finance/legal review: free_months | non-standard payment terms: net_60"
-D0066,Account 066,R06,2025-08-16,88800.0,82228.8,7.4,12.0,VP Sales,,,high,"effective discount 22.83% (headline 7.4%, 2 free months over 12 months) needs VP Sales: the effective rate sets the approval level | 22.83% effective discount needed VP Sales, approved by nobody | non-standard terms need finance/legal review: free_months | 7.4% discount with no discount expiry date, so a renewal inherits it"
-D0072,Account 072,R04,2026-05-19,102000.0,75072.0,26.4,36.0,CFO,VP Sales,,high,"26.4% discount with non-standard terms needed CFO, approved by VP Sales | 26.4% discount with no reason code | non-standard terms need finance/legal review: mfn | non-standard payment terms: monthly"
-D0085,Account 085,R06,2026-09-16,78400.0,74088.0,5.5,36.0,Manager,,competitive,high,"effective discount 10.75% (headline 5.5%, 2 free months over 36 months) needs Manager: the effective rate sets the approval level | 10.75% effective discount needed Manager, approved by nobody | non-standard terms need finance/legal review: free_months | non-standard payment terms: quarterly"
-D0095,Account 095,R06,2025-06-25,76800.0,65664.0,14.5,12.0,Manager,Manager,volume,high,"Platform seat: net price 1,026.00 doesn't match list x (1 - 10%) = 1,080.00 | 14.5% discount with no discount expiry date, so a renewal inherits it"
-D0035,Account 035,R05,2025-05-19,81600.0,64700.64,20.71,36.0,VP Sales,Manager,multi-year,high,"Platform seat: list price 1,080.00 on the deal, price book says 1,200.00 | 20.71% discount needed VP Sales, approved by Manager"
-D0147,Account 147,R02,2026-05-17,79200.0,64548.0,18.5,36.0,Manager,,,high,"18.5% discount needed Manager, approved by nobody | 18.5% discount with no reason code"
-D0118,Account 118,R02,2026-09-24,78000.0,62400.0,20.0,12.0,CFO,Manager,,high,"effective discount 40% (headline 20%, 3 free months over 12 months) needs CFO: the effective rate sets the approval level | 40% effective discount with non-standard terms needed CFO, approved by Manager | 20% discount with no reason code | non-standard terms need finance/legal review: free_months, opt_out | 20% discount with no discount expiry date, so a renewal inherits it"
-D0001,Account 001,R04,2026-01-15,72000.0,59667.3,17.13,12.0,Manager,Manager,reference,high,"Platform seat: net price 981.54 doesn't match list x (1 - 13.9%) = 1,033.20 | non-standard payment terms: quarterly"
-D0108,Account 108,R01,2026-02-21,67200.0,54519.0,18.87,36.0,Manager,Manager,competitive,high,"Platform seat: net price 969.00 doesn't match list x (1 - 15%) = 1,020.00"
-D0050,Account 050,R01,2025-06-05,61200.0,52020.0,15.0,24.0,VP Sales,Manager,reference,high,"15% discount with non-standard terms needed VP Sales, approved by Manager | non-standard terms need finance/legal review: opt_out"
-D0077,Account 077,R06,2025-10-01,65600.0,50354.56,23.24,36.0,VP Sales,Manager,strategic,high,"Platform seat: net price 921.12 doesn't match list x (1 - 19.2%) = 969.60 | Reconciliation add-on: net price 307.04 doesn't match list x (1 - 19.2%) = 323.20 | 23.24% discount needed VP Sales, approved by Manager"
-D0048,Account 048,R07,2026-06-09,57200.0,44224.0,22.69,12.0,VP Sales,VP Sales,volume,high,Platform seat: net price 912.00 doesn't match list x (1 - 20%) = 960.00
-D0124,Account 124,R03,2026-02-18,50400.0,38455.2,23.7,48.0,VP Sales,Manager,,high,"23.7% discount needed VP Sales, approved by Manager | 23.7% discount with no reason code | term of 48 months is outside 12-36"
-D0078,Account 078,R07,2025-05-08,45600.0,36936.0,19.0,36.0,Manager,Manager,,high,"Platform seat: list price 1,080.00 on the deal, price book says 1,200.00 | 19% discount with no reason code"
-D0101,Account 101,R06,2026-04-27,30000.0,25051.5,16.5,12.0,Manager,,,high,"Platform seat: net price 1,002.06 doesn't match list x (1 - 12.1%) = 1,054.80 | 16.5% discount needed Manager, approved by nobody | 16.5% discount with no reason code"
-D0093,Account 093,R07,2025-03-19,32000.0,20280.0,36.62,48.0,CFO,CFO,,high,"Reconciliation add-on: list price 360.00 on the deal, price book says 400.00 | 36.62% discount with no reason code | term of 48 months is outside 12-36"
-D0090,Account 090,R06,2025-04-26,19200.0,17452.8,9.1,36.0,Manager,,,high,"9.1% discount with non-standard terms needed Manager, approved by nobody | non-standard terms need finance/legal review: mfn"
-D0063,Account 063,R07,2025-12-18,24000.0,17016.0,29.1,12.0,CFO,Manager,competitive,high,"effective discount 46.83% (headline 29.1%, 3 free months over 12 months) needs CFO: the effective rate sets the approval level | 46.83% effective discount needed CFO, approved by Manager | non-standard terms need finance/legal review: free_months"
-D0149,Account 149,R07,2025-03-11,19200.0,12768.0,33.5,24.0,CFO,VP Sales,competitive,high,"33.5% discount needed CFO, approved by VP Sales | non-standard payment terms: quarterly"
-D0028,Account 028,R02,2026-07-15,254000.0,254000.0,0.0,12.0,none,,,medium,non-standard payment terms: monthly
-D0099,Account 099,R02,2025-09-12,233600.0,233600.0,0.0,12.0,none,,,medium,non-standard payment terms: monthly
-D0151,Account 151,R05,2025-08-11,214000.0,190460.0,11.0,24.0,Manager,Manager,,medium,11% discount with no reason code | non-standard payment terms: quarterly
-D0054,Account 054,R04,2025-09-02,166000.0,152222.0,8.3,12.0,none,,,medium,non-standard payment terms: net_60
-D0140,Account 140,R04,2025-05-02,166800.0,150120.0,10.0,12.0,Manager,Manager,,medium,"10% discount with no reason code | 10% discount with no discount expiry date, so a renewal inherits it"
-D0018,Account 018,R05,2026-08-22,164400.0,147960.0,10.0,24.0,Manager,Manager,,medium,10% discount with no reason code
-D0087,Account 087,R03,2026-01-04,184800.0,147840.0,20.0,12.0,VP Sales,VP Sales,,medium,20% discount with no reason code
-D0156,Account 156,R05,2026-03-12,179200.0,143360.0,20.0,36.0,VP Sales,VP Sales,,medium,20% discount with no reason code
-D0023,Account 023,R04,2026-03-12,190800.0,143100.0,25.0,12.0,VP Sales,VP Sales,reference,medium,non-standard payment terms: net_60
-D0069,Account 069,R02,2026-07-04,159600.0,130552.8,18.2,24.0,Manager,Manager,,medium,18.2% discount with no reason code
-D0081,Account 081,R05,2025-05-04,146400.0,124440.0,15.0,36.0,Manager,Manager,,medium,"15% discount with no reason code | 15% discount with no discount expiry date, so a renewal inherits it"
-D0049,Account 049,R05,2025-03-22,154800.0,116100.0,25.0,36.0,VP Sales,VP Sales,,medium,25% discount with no reason code
-D0036,Account 036,R04,2025-01-15,114000.0,114000.0,0.0,12.0,none,,,medium,non-standard payment terms: quarterly
-D0089,Account 089,R03,2025-01-18,121200.0,113806.8,6.1,48.0,none,,competitive,medium,non-standard payment terms: monthly | term of 48 months is outside 12-36
-D0022,Account 022,R08,2025-06-09,117600.0,104428.8,11.2,24.0,Manager,Manager,,medium,"11.2% discount with no reason code | 11.2% discount with no discount expiry date, so a renewal inherits it"
-D0053,Account 053,R07,2026-02-24,146400.0,104090.4,28.9,48.0,VP Sales,VP Sales,,medium,28.9% discount with no reason code | non-standard payment terms: monthly | term of 48 months is outside 12-36
-D0103,Account 103,R05,2026-01-30,121600.0,100441.6,17.4,12.0,Manager,Manager,volume,medium,non-standard payment terms: monthly
-D0008,Account 008,R07,2025-08-18,124800.0,98966.4,20.7,36.0,VP Sales,VP Sales,,medium,20.7% discount with no reason code
-D0138,Account 138,R01,2026-06-22,109200.0,98280.0,10.0,24.0,Manager,Manager,,medium,"10% discount with no reason code | 10% discount with no discount expiry date, so a renewal inherits it"
-D0129,Account 129,R01,2025-08-10,105600.0,94617.6,10.4,12.0,Manager,Manager,multi-year,medium,non-standard payment terms: net_60
-D0088,Account 088,R01,2025-10-13,116400.0,93934.8,19.3,36.0,Manager,Manager,reference,medium,non-standard payment terms: quarterly
-D0038,Account 038,R08,2025-12-08,92400.0,92400.0,0.0,36.0,none,,,medium,non-standard payment terms: net_60
-D0097,Account 097,R02,2025-02-11,92400.0,92400.0,0.0,36.0,none,,,medium,non-standard payment terms: net_60
-D0074,Account 074,R08,2025-03-29,104400.0,88740.0,15.0,48.0,Manager,Manager,,medium,15% discount with no reason code | term of 48 months is outside 12-36
-D0052,Account 052,R06,2025-01-07,104400.0,84981.6,18.6,12.0,Manager,Manager,,medium,"18.6% discount with no reason code | 18.6% discount with no discount expiry date, so a renewal inherits it"
-D0004,Account 004,R03,2026-02-10,79200.0,79200.0,0.0,12.0,none,,,medium,non-standard payment terms: net_60
-D0058,Account 058,R05,2025-10-25,97600.0,78080.0,20.0,36.0,VP Sales,VP Sales,,medium,20% discount with no reason code
-D0128,Account 128,R02,2025-02-20,102400.0,76800.0,25.0,12.0,VP Sales,VP Sales,strategic,medium,non-standard payment terms: net_60
-D0073,Account 073,R08,2025-06-10,91200.0,69676.8,23.6,36.0,VP Sales,VP Sales,,medium,23.6% discount with no reason code | non-standard payment terms: quarterly
-D0134,Account 134,R07,2025-04-12,75600.0,66528.0,12.0,12.0,Manager,Manager,,medium,12% discount with no reason code
-D0131,Account 131,R05,2025-01-29,86400.0,64800.0,25.0,12.0,VP Sales,VP Sales,multi-year,medium,"non-standard payment terms: quarterly | 25% discount with no discount expiry date, so a renewal inherits it"
-D0067,Account 067,R01,2025-04-19,75200.0,63920.0,15.0,36.0,Manager,Manager,,medium,15% discount with no reason code | non-standard payment terms: monthly
-D0102,Account 102,R04,2026-07-29,68800.0,62539.2,9.1,24.0,none,,,medium,non-standard payment terms: net_60
-D0150,Account 150,R07,2025-08-13,75200.0,61889.6,17.7,48.0,Manager,Manager,volume,medium,non-standard payment terms: net_60 | term of 48 months is outside 12-36
-D0130,Account 130,R06,2025-07-29,54000.0,45900.0,15.0,36.0,Manager,Manager,reference,medium,non-standard payment terms: net_60
-D0020,Account 020,R05,2025-11-15,39600.0,39600.0,0.0,12.0,none,,,medium,non-standard payment terms: quarterly
-D0026,Account 026,R07,2026-04-05,48000.0,34224.0,28.7,12.0,VP Sales,VP Sales,reference,medium,non-standard payment terms: monthly
-D0079,Account 079,R02,2026-09-21,38400.0,28339.2,26.2,24.0,VP Sales,VP Sales,multi-year,medium,non-standard payment terms: net_60
-D0094,Account 094,R08,2025-04-09,33600.0,26880.0,20.0,12.0,VP Sales,VP Sales,reference,medium,"non-standard payment terms: monthly | 20% discount with no discount expiry date, so a renewal inherits it"
-D0084,Account 084,R07,2025-12-31,46400.0,25520.0,45.0,48.0,CFO,CFO,,medium,45% discount with no reason code | term of 48 months is outside 12-36 | multi-year discount of 45% is 28.2 points more than the 12-month median of 16.8% (flag above 20 points)
-D0092,Account 092,R05,2025-04-14,20400.0,19012.8,6.8,12.0,none,,,medium,non-standard payment terms: quarterly
-D0051,Account 051,R07,2026-05-23,12000.0,9576.0,20.2,24.0,VP Sales,VP Sales,multi-year,medium,"non-standard payment terms: monthly | 20.2% discount with no discount expiry date, so a renewal inherits it"
-D0010,Account 010,R05,2026-02-26,166800.0,154123.2,7.6,48.0,none,,,low,term of 48 months is outside 12-36
-D0120,Account 120,R01,2025-03-11,131200.0,97481.6,25.7,48.0,VP Sales,VP Sales,reference,low,"term of 48 months is outside 12-36 | 25.7% discount with no discount expiry date, so a renewal inherits it"
-D0104,Account 104,R06,2025-03-15,63600.0,63600.0,0.0,48.0,none,,,low,term of 48 months is outside 12-36
-D0021,Account 021,R06,2026-09-04,72000.0,61200.0,15.0,36.0,Manager,Manager,strategic,low,"15% discount with no discount expiry date, so a renewal inherits it"
-D0086,Account 086,R06,2026-01-28,60800.0,54720.0,10.0,48.0,Manager,Manager,strategic,low,term of 48 months is outside 12-36
-D0034,Account 034,R05,2025-06-13,232000.0,232000.0,0.0,12.0,none,,,,
-D0044,Account 044,R05,2025-07-30,214400.0,214400.0,0.0,12.0,none,,,,
-D0045,Account 045,R02,2025-06-30,254400.0,208862.4,17.9,12.0,Manager,Manager,reference,,
-D0100,Account 100,R03,2025-09-05,179200.0,179200.0,0.0,12.0,none,,,,
-D0155,Account 155,R08,2026-02-16,187200.0,169416.0,9.5,36.0,none,,reference,,
-D0061,Account 061,R01,2025-10-26,153600.0,153600.0,0.0,36.0,none,,,,
-D0160,Account 160,R02,2025-02-05,144000.0,144000.0,0.0,24.0,none,,,,
-D0016,Account 016,R03,2025-01-15,141600.0,141600.0,0.0,12.0,none,,,,
-D0012,Account 012,R02,2025-08-25,127200.0,127200.0,0.0,12.0,none,,,,
-D0062,Account 062,R07,2026-03-15,166800.0,125100.0,25.0,12.0,VP Sales,VP Sales,competitive,,
-D0152,Account 152,R03,2025-11-28,120000.0,120000.0,0.0,36.0,none,,,,
-D0025,Account 025,R04,2025-09-12,108000.0,108000.0,0.0,36.0,none,,,,
-D0123,Account 123,R01,2026-06-28,99600.0,72708.0,27.0,36.0,VP Sales,VP Sales,competitive,,
-D0013,Account 013,R04,2025-04-22,63600.0,63600.0,0.0,12.0,none,,,,
-D0112,Account 112,R08,2026-08-12,66000.0,59400.0,10.0,24.0,Manager,Manager,strategic,,
-D0157,Account 157,R07,2026-09-24,62400.0,44865.6,28.1,12.0,VP Sales,VP Sales,strategic,,
-D0005,Account 005,R06,2025-06-07,41600.0,33280.0,20.0,36.0,VP Sales,VP Sales,reference,,
-D0030,Account 030,R03,2025-08-05,38400.0,31296.0,18.5,12.0,Manager,Manager,strategic,,
-D0115,Account 115,R08,2026-07-21,30000.0,30000.0,0.0,36.0,none,,,,
+deal_id,account,rep,close_date,list_annual,net_annual,discount_pct,term_months,required_approver,recorded_approver,discount_reason,worst_severity,issues,currency,source_currency
+D0096,Account 096,R04,2026-05-05,254400.0,200467.2,21.2,12.0,VP Sales,Manager,,high,"21.2% discount needed VP Sales, approved by Manager | 21.2% discount with no reason code",,
+D0144,Account 144,R05,2026-06-09,198400.0,198400.0,0.0,36.0,Manager,,,high,"0% discount with non-standard terms needed Manager, approved by nobody | non-standard terms need finance/legal review: opt_out | non-standard payment terms: net_60",,
+D0037,Account 037,R02,2026-02-01,238400.0,187114.2,21.51,24.0,VP Sales,Manager,,high,"Reconciliation add-on: list price 360.00 on the deal, price book says 400.00 | 27.55% discount needed VP Sales, approved by Manager | 21.51% discount with no reason code",,
+D0002,Account 002,R02,2025-09-22,175600.0,158040.0,10.0,36.0,VP Sales,Manager,,high,"10% discount with non-standard terms needed VP Sales, approved by Manager | 10% discount with no reason code | non-standard terms need finance/legal review: free_months",,
+D0040,Account 040,R08,2025-12-10,190400.0,156394.56,17.86,12.0,CFO,Manager,reference,high,"Platform seat: list price 1,080.00 on the deal, price book says 1,200.00 | Platform seat line (75% of deal value) is discounted 20.08%, which on its own needs VP Sales: sets the approval level for the deal | 20.08% discount with non-standard terms needed CFO, approved by Manager | non-standard terms need finance/legal review: opt_out | 17.86% discount with no discount expiry date, so a renewal inherits it",,
+D0029,Account 029,R03,2025-01-29,171600.0,152895.6,10.9,12.0,Manager,,competitive,high,"10.9% discount needed Manager, approved by nobody | 10.9% discount with no discount expiry date, so a renewal inherits it",,
+D0105,Account 105,R08,2026-01-12,160800.0,152760.0,5.0,12.0,VP Sales,,,high,"effective discount 28.75% (headline 5%, 3 free months over 12 months) needs VP Sales: the effective rate sets the approval level | 28.75% effective discount needed VP Sales, approved by nobody | non-standard terms need finance/legal review: free_months | non-standard payment terms: net_60",,
+D0148,Account 148,R08,2026-05-31,180000.0,152460.0,15.3,36.0,Manager,,strategic,high,"15.3% discount needed Manager, approved by nobody | non-standard payment terms: monthly",,
+D0145,Account 145,R06,2026-10-03,209600.0,146573.28,30.07,12.0,CFO,VP Sales,competitive,high,"Platform seat: list price 1,080.00 on the deal, price book says 1,200.00 | 31.96% discount with non-standard terms needed CFO, approved by VP Sales | non-standard terms need finance/legal review: opt_out",,
+D0003,Account 003,R02,2026-06-29,169200.0,134344.8,20.6,48.0,VP Sales,Manager,,high,"20.6% discount needed VP Sales, approved by Manager | 20.6% discount with no reason code | non-standard payment terms: monthly | term of 48 months is outside 12-36",,
+D0154,Account 154,R08,2025-01-09,164400.0,131520.0,20.0,12.0,CFO,VP Sales,multi-year,high,"20% discount with non-standard terms needed CFO, approved by VP Sales | non-standard terms need finance/legal review: free_months | non-standard payment terms: net_60",,
+D0107,Account 107,R08,2025-09-28,151200.0,129578.4,14.3,12.0,Manager,,,high,"14.3% discount needed Manager, approved by nobody | 14.3% discount with no reason code | non-standard payment terms: net_60 | 14.3% discount with no discount expiry date, so a renewal inherits it",,
+D0083,Account 083,R08,2025-03-15,158400.0,128937.6,18.6,24.0,VP Sales,,strategic,high,"effective discount 25.38% (headline 18.6%, 2 free months over 24 months) needs VP Sales: the effective rate sets the approval level | 25.38% effective discount needed VP Sales, approved by nobody | non-standard terms need finance/legal review: free_months, price_lock",,
+D0080,Account 080,R05,2026-07-08,158400.0,128304.0,19.0,36.0,Manager,Manager,strategic,high,"Platform seat: list price 1,080.00 on the deal, price book says 1,200.00 | non-standard payment terms: monthly | 19% discount with no discount expiry date, so a renewal inherits it",,
+D0068,Account 068,R07,2025-08-08,155200.0,128195.2,17.4,24.0,VP Sales,,multi-year,high,"effective discount 24.28% (headline 17.4%, 2 free months over 24 months) needs VP Sales: the effective rate sets the approval level | 24.28% effective discount needed VP Sales, approved by nobody | non-standard terms need finance/legal review: free_months",,
+D0006,Account 006,R07,2026-03-29,157200.0,125760.0,20.0,24.0,VP Sales,Manager,volume,high,"20% discount needed VP Sales, approved by Manager | non-standard payment terms: monthly | 20% discount with no discount expiry date, so a renewal inherits it",,
+D0076,Account 076,R05,2025-04-19,170400.0,121154.4,28.9,12.0,VP Sales,VP Sales,reference,high,"Platform seat: list price 1,080.00 on the deal, price book says 1,200.00 | non-standard payment terms: monthly | 28.9% discount with no discount expiry date, so a renewal inherits it",,
+D0059,Account 059,R04,2025-10-08,112800.0,112800.0,0.0,12.0,Manager,,,high,"0% discount with non-standard terms needed Manager, approved by nobody | non-standard terms need finance/legal review: mfn",,
+D0125,Account 125,R02,2025-05-13,151200.0,112039.2,25.9,12.0,CFO,VP Sales,competitive,high,"effective discount 32.07% (headline 25.9%, 1 free months over 12 months) needs CFO: the effective rate sets the approval level | 32.07% effective discount needed CFO, approved by VP Sales | non-standard terms need finance/legal review: free_months",,
+D0142,Account 142,R08,2026-03-25,122400.0,104040.0,15.0,12.0,Manager,,,high,"15% discount needed Manager, approved by nobody | 15% discount with no reason code",,
+D0113,Account 113,R02,2025-09-03,134400.0,101875.2,24.2,12.0,CFO,VP Sales,,high,"24.2% discount with non-standard terms needed CFO, approved by VP Sales | 24.2% discount with no reason code | non-standard terms need finance/legal review: opt_out | non-standard payment terms: monthly | 24.2% discount with no discount expiry date, so a renewal inherits it",,
+D0007,Account 007,R01,2026-09-08,144000.0,95644.8,33.58,48.0,CFO,VP Sales,strategic,high,"Platform seat: list price 1,080.00 on the deal, price book says 1,200.00 | 33.58% discount needed CFO, approved by VP Sales | non-standard payment terms: monthly | term of 48 months is outside 12-36",,
+D0098,Account 098,R03,2025-07-15,114800.0,93791.6,18.3,36.0,Manager,,,high,"18.3% discount needed Manager, approved by nobody | 18.3% discount with no reason code",,
+D0075,Account 075,R08,2026-06-10,104400.0,83520.0,20.0,12.0,VP Sales,Manager,reference,high,"20% discount needed VP Sales, approved by Manager | non-standard payment terms: quarterly",,
+D0091,Account 091,R07,2025-06-30,117600.0,83143.2,29.3,36.0,CFO,VP Sales,volume,high,"effective discount 31.26% (headline 29.3%, 1 free months over 36 months) needs CFO: the effective rate sets the approval level | 31.26% effective discount needed CFO, approved by VP Sales | non-standard terms need finance/legal review: free_months | non-standard payment terms: net_60",,
+D0066,Account 066,R06,2025-08-16,88800.0,82228.8,7.4,12.0,VP Sales,,,high,"effective discount 22.83% (headline 7.4%, 2 free months over 12 months) needs VP Sales: the effective rate sets the approval level | 22.83% effective discount needed VP Sales, approved by nobody | non-standard terms need finance/legal review: free_months | 7.4% discount with no discount expiry date, so a renewal inherits it",,
+D0072,Account 072,R04,2026-05-19,102000.0,75072.0,26.4,36.0,CFO,VP Sales,,high,"26.4% discount with non-standard terms needed CFO, approved by VP Sales | 26.4% discount with no reason code | non-standard terms need finance/legal review: mfn | non-standard payment terms: monthly",,
+D0085,Account 085,R06,2026-09-16,78400.0,74088.0,5.5,36.0,Manager,,competitive,high,"effective discount 10.75% (headline 5.5%, 2 free months over 36 months) needs Manager: the effective rate sets the approval level | 10.75% effective discount needed Manager, approved by nobody | non-standard terms need finance/legal review: free_months | non-standard payment terms: quarterly",,
+D0095,Account 095,R06,2025-06-25,76800.0,65664.0,14.5,12.0,Manager,Manager,volume,high,"Platform seat: net price 1,026.00 doesn't match list x (1 - 10%) = 1,080.00 | 14.5% discount with no discount expiry date, so a renewal inherits it",,
+D0035,Account 035,R05,2025-05-19,81600.0,64700.64,20.71,36.0,VP Sales,Manager,multi-year,high,"Platform seat: list price 1,080.00 on the deal, price book says 1,200.00 | 20.71% discount needed VP Sales, approved by Manager",,
+D0147,Account 147,R02,2026-05-17,79200.0,64548.0,18.5,36.0,Manager,,,high,"18.5% discount needed Manager, approved by nobody | 18.5% discount with no reason code",,
+D0118,Account 118,R02,2026-09-24,78000.0,62400.0,20.0,12.0,CFO,Manager,,high,"effective discount 40% (headline 20%, 3 free months over 12 months) needs CFO: the effective rate sets the approval level | 40% effective discount with non-standard terms needed CFO, approved by Manager | 20% discount with no reason code | non-standard terms need finance/legal review: free_months, opt_out | 20% discount with no discount expiry date, so a renewal inherits it",,
+D0001,Account 001,R04,2026-01-15,72000.0,59667.3,17.13,12.0,Manager,Manager,reference,high,"Platform seat: net price 981.54 doesn't match list x (1 - 13.9%) = 1,033.20 | non-standard payment terms: quarterly",,
+D0108,Account 108,R01,2026-02-21,67200.0,54519.0,18.87,36.0,Manager,Manager,competitive,high,"Platform seat: net price 969.00 doesn't match list x (1 - 15%) = 1,020.00",,
+D0050,Account 050,R01,2025-06-05,61200.0,52020.0,15.0,24.0,VP Sales,Manager,reference,high,"15% discount with non-standard terms needed VP Sales, approved by Manager | non-standard terms need finance/legal review: opt_out",,
+D0077,Account 077,R06,2025-10-01,65600.0,50354.56,23.24,36.0,VP Sales,Manager,strategic,high,"Platform seat: net price 921.12 doesn't match list x (1 - 19.2%) = 969.60 | Reconciliation add-on: net price 307.04 doesn't match list x (1 - 19.2%) = 323.20 | 23.24% discount needed VP Sales, approved by Manager",,
+D0048,Account 048,R07,2026-06-09,57200.0,44224.0,22.69,12.0,VP Sales,VP Sales,volume,high,Platform seat: net price 912.00 doesn't match list x (1 - 20%) = 960.00,,
+D0124,Account 124,R03,2026-02-18,50400.0,38455.2,23.7,48.0,VP Sales,Manager,,high,"23.7% discount needed VP Sales, approved by Manager | 23.7% discount with no reason code | term of 48 months is outside 12-36",,
+D0078,Account 078,R07,2025-05-08,45600.0,36936.0,19.0,36.0,Manager,Manager,,high,"Platform seat: list price 1,080.00 on the deal, price book says 1,200.00 | 19% discount with no reason code",,
+D0101,Account 101,R06,2026-04-27,30000.0,25051.5,16.5,12.0,Manager,,,high,"Platform seat: net price 1,002.06 doesn't match list x (1 - 12.1%) = 1,054.80 | 16.5% discount needed Manager, approved by nobody | 16.5% discount with no reason code",,
+D0093,Account 093,R07,2025-03-19,32000.0,20280.0,36.62,48.0,CFO,CFO,,high,"Reconciliation add-on: list price 360.00 on the deal, price book says 400.00 | 36.62% discount with no reason code | term of 48 months is outside 12-36",,
+D0090,Account 090,R06,2025-04-26,19200.0,17452.8,9.1,36.0,Manager,,,high,"9.1% discount with non-standard terms needed Manager, approved by nobody | non-standard terms need finance/legal review: mfn",,
+D0063,Account 063,R07,2025-12-18,24000.0,17016.0,29.1,12.0,CFO,Manager,competitive,high,"effective discount 46.83% (headline 29.1%, 3 free months over 12 months) needs CFO: the effective rate sets the approval level | 46.83% effective discount needed CFO, approved by Manager | non-standard terms need finance/legal review: free_months",,
+D0149,Account 149,R07,2025-03-11,19200.0,12768.0,33.5,24.0,CFO,VP Sales,competitive,high,"33.5% discount needed CFO, approved by VP Sales | non-standard payment terms: quarterly",,
+D0028,Account 028,R02,2026-07-15,254000.0,254000.0,0.0,12.0,none,,,medium,non-standard payment terms: monthly,,
+D0099,Account 099,R02,2025-09-12,233600.0,233600.0,0.0,12.0,none,,,medium,non-standard payment terms: monthly,,
+D0151,Account 151,R05,2025-08-11,214000.0,190460.0,11.0,24.0,Manager,Manager,,medium,11% discount with no reason code | non-standard payment terms: quarterly,,
+D0054,Account 054,R04,2025-09-02,166000.0,152222.0,8.3,12.0,none,,,medium,non-standard payment terms: net_60,,
+D0140,Account 140,R04,2025-05-02,166800.0,150120.0,10.0,12.0,Manager,Manager,,medium,"10% discount with no reason code | 10% discount with no discount expiry date, so a renewal inherits it",,
+D0018,Account 018,R05,2026-08-22,164400.0,147960.0,10.0,24.0,Manager,Manager,,medium,10% discount with no reason code,,
+D0087,Account 087,R03,2026-01-04,184800.0,147840.0,20.0,12.0,VP Sales,VP Sales,,medium,20% discount with no reason code,,
+D0156,Account 156,R05,2026-03-12,179200.0,143360.0,20.0,36.0,VP Sales,VP Sales,,medium,20% discount with no reason code,,
+D0023,Account 023,R04,2026-03-12,190800.0,143100.0,25.0,12.0,VP Sales,VP Sales,reference,medium,non-standard payment terms: net_60,,
+D0069,Account 069,R02,2026-07-04,159600.0,130552.8,18.2,24.0,Manager,Manager,,medium,18.2% discount with no reason code,,
+D0081,Account 081,R05,2025-05-04,146400.0,124440.0,15.0,36.0,Manager,Manager,,medium,"15% discount with no reason code | 15% discount with no discount expiry date, so a renewal inherits it",,
+D0049,Account 049,R05,2025-03-22,154800.0,116100.0,25.0,36.0,VP Sales,VP Sales,,medium,25% discount with no reason code,,
+D0036,Account 036,R04,2025-01-15,114000.0,114000.0,0.0,12.0,none,,,medium,non-standard payment terms: quarterly,,
+D0089,Account 089,R03,2025-01-18,121200.0,113806.8,6.1,48.0,none,,competitive,medium,non-standard payment terms: monthly | term of 48 months is outside 12-36,,
+D0022,Account 022,R08,2025-06-09,117600.0,104428.8,11.2,24.0,Manager,Manager,,medium,"11.2% discount with no reason code | 11.2% discount with no discount expiry date, so a renewal inherits it",,
+D0053,Account 053,R07,2026-02-24,146400.0,104090.4,28.9,48.0,VP Sales,VP Sales,,medium,28.9% discount with no reason code | non-standard payment terms: monthly | term of 48 months is outside 12-36,,
+D0103,Account 103,R05,2026-01-30,121600.0,100441.6,17.4,12.0,Manager,Manager,volume,medium,non-standard payment terms: monthly,,
+D0008,Account 008,R07,2025-08-18,124800.0,98966.4,20.7,36.0,VP Sales,VP Sales,,medium,20.7% discount with no reason code,,
+D0138,Account 138,R01,2026-06-22,109200.0,98280.0,10.0,24.0,Manager,Manager,,medium,"10% discount with no reason code | 10% discount with no discount expiry date, so a renewal inherits it",,
+D0129,Account 129,R01,2025-08-10,105600.0,94617.6,10.4,12.0,Manager,Manager,multi-year,medium,non-standard payment terms: net_60,,
+D0088,Account 088,R01,2025-10-13,116400.0,93934.8,19.3,36.0,Manager,Manager,reference,medium,non-standard payment terms: quarterly,,
+D0038,Account 038,R08,2025-12-08,92400.0,92400.0,0.0,36.0,none,,,medium,non-standard payment terms: net_60,,
+D0097,Account 097,R02,2025-02-11,92400.0,92400.0,0.0,36.0,none,,,medium,non-standard payment terms: net_60,,
+D0074,Account 074,R08,2025-03-29,104400.0,88740.0,15.0,48.0,Manager,Manager,,medium,15% discount with no reason code | term of 48 months is outside 12-36,,
+D0052,Account 052,R06,2025-01-07,104400.0,84981.6,18.6,12.0,Manager,Manager,,medium,"18.6% discount with no reason code | 18.6% discount with no discount expiry date, so a renewal inherits it",,
+D0004,Account 004,R03,2026-02-10,79200.0,79200.0,0.0,12.0,none,,,medium,non-standard payment terms: net_60,,
+D0058,Account 058,R05,2025-10-25,97600.0,78080.0,20.0,36.0,VP Sales,VP Sales,,medium,20% discount with no reason code,,
+D0128,Account 128,R02,2025-02-20,102400.0,76800.0,25.0,12.0,VP Sales,VP Sales,strategic,medium,non-standard payment terms: net_60,,
+D0073,Account 073,R08,2025-06-10,91200.0,69676.8,23.6,36.0,VP Sales,VP Sales,,medium,23.6% discount with no reason code | non-standard payment terms: quarterly,,
+D0134,Account 134,R07,2025-04-12,75600.0,66528.0,12.0,12.0,Manager,Manager,,medium,12% discount with no reason code,,
+D0131,Account 131,R05,2025-01-29,86400.0,64800.0,25.0,12.0,VP Sales,VP Sales,multi-year,medium,"non-standard payment terms: quarterly | 25% discount with no discount expiry date, so a renewal inherits it",,
+D0067,Account 067,R01,2025-04-19,75200.0,63920.0,15.0,36.0,Manager,Manager,,medium,15% discount with no reason code | non-standard payment terms: monthly,,
+D0102,Account 102,R04,2026-07-29,68800.0,62539.2,9.1,24.0,none,,,medium,non-standard payment terms: net_60,,
+D0150,Account 150,R07,2025-08-13,75200.0,61889.6,17.7,48.0,Manager,Manager,volume,medium,non-standard payment terms: net_60 | term of 48 months is outside 12-36,,
+D0130,Account 130,R06,2025-07-29,54000.0,45900.0,15.0,36.0,Manager,Manager,reference,medium,non-standard payment terms: net_60,,
+D0020,Account 020,R05,2025-11-15,39600.0,39600.0,0.0,12.0,none,,,medium,non-standard payment terms: quarterly,,
+D0026,Account 026,R07,2026-04-05,48000.0,34224.0,28.7,12.0,VP Sales,VP Sales,reference,medium,non-standard payment terms: monthly,,
+D0079,Account 079,R02,2026-09-21,38400.0,28339.2,26.2,24.0,VP Sales,VP Sales,multi-year,medium,non-standard payment terms: net_60,,
+D0094,Account 094,R08,2025-04-09,33600.0,26880.0,20.0,12.0,VP Sales,VP Sales,reference,medium,"non-standard payment terms: monthly | 20% discount with no discount expiry date, so a renewal inherits it",,
+D0084,Account 084,R07,2025-12-31,46400.0,25520.0,45.0,48.0,CFO,CFO,,medium,45% discount with no reason code | term of 48 months is outside 12-36 | multi-year discount of 45% is 28.2 points more than the 12-month median of 16.8% (flag above 20 points),,
+D0092,Account 092,R05,2025-04-14,20400.0,19012.8,6.8,12.0,none,,,medium,non-standard payment terms: quarterly,,
+D0051,Account 051,R07,2026-05-23,12000.0,9576.0,20.2,24.0,VP Sales,VP Sales,multi-year,medium,"non-standard payment terms: monthly | 20.2% discount with no discount expiry date, so a renewal inherits it",,
+D0010,Account 010,R05,2026-02-26,166800.0,154123.2,7.6,48.0,none,,,low,term of 48 months is outside 12-36,,
+D0120,Account 120,R01,2025-03-11,131200.0,97481.6,25.7,48.0,VP Sales,VP Sales,reference,low,"term of 48 months is outside 12-36 | 25.7% discount with no discount expiry date, so a renewal inherits it",,
+D0104,Account 104,R06,2025-03-15,63600.0,63600.0,0.0,48.0,none,,,low,term of 48 months is outside 12-36,,
+D0021,Account 021,R06,2026-09-04,72000.0,61200.0,15.0,36.0,Manager,Manager,strategic,low,"15% discount with no discount expiry date, so a renewal inherits it",,
+D0086,Account 086,R06,2026-01-28,60800.0,54720.0,10.0,48.0,Manager,Manager,strategic,low,term of 48 months is outside 12-36,,
+D0034,Account 034,R05,2025-06-13,232000.0,232000.0,0.0,12.0,none,,,,,,
+D0044,Account 044,R05,2025-07-30,214400.0,214400.0,0.0,12.0,none,,,,,,
+D0045,Account 045,R02,2025-06-30,254400.0,208862.4,17.9,12.0,Manager,Manager,reference,,,,
+D0100,Account 100,R03,2025-09-05,179200.0,179200.0,0.0,12.0,none,,,,,,
+D0155,Account 155,R08,2026-02-16,187200.0,169416.0,9.5,36.0,none,,reference,,,,
+D0061,Account 061,R01,2025-10-26,153600.0,153600.0,0.0,36.0,none,,,,,,
+D0160,Account 160,R02,2025-02-05,144000.0,144000.0,0.0,24.0,none,,,,,,
+D0016,Account 016,R03,2025-01-15,141600.0,141600.0,0.0,12.0,none,,,,,,
+D0012,Account 012,R02,2025-08-25,127200.0,127200.0,0.0,12.0,none,,,,,,
+D0062,Account 062,R07,2026-03-15,166800.0,125100.0,25.0,12.0,VP Sales,VP Sales,competitive,,,,
+D0152,Account 152,R03,2025-11-28,120000.0,120000.0,0.0,36.0,none,,,,,,
+D0025,Account 025,R04,2025-09-12,108000.0,108000.0,0.0,36.0,none,,,,,,
+D0123,Account 123,R01,2026-06-28,99600.0,72708.0,27.0,36.0,VP Sales,VP Sales,competitive,,,,
+D0013,Account 013,R04,2025-04-22,63600.0,63600.0,0.0,12.0,none,,,,,,
+D0112,Account 112,R08,2026-08-12,66000.0,59400.0,10.0,24.0,Manager,Manager,strategic,,,,
+D0157,Account 157,R07,2026-09-24,62400.0,44865.6,28.1,12.0,VP Sales,VP Sales,strategic,,,,
+D0005,Account 005,R06,2025-06-07,41600.0,33280.0,20.0,36.0,VP Sales,VP Sales,reference,,,,
+D0030,Account 030,R03,2025-08-05,38400.0,31296.0,18.5,12.0,Manager,Manager,strategic,,,,
+D0115,Account 115,R08,2026-07-21,30000.0,30000.0,0.0,36.0,none,,,,,,

@@ -1,0 +1,37 @@
+{
+  "title": "Quarterly business review: 2026-Q4",
+  "situation": "Q4 bookings stand at {{bookings_qtd}}, {{bookings_attainment}} of the {{bookings_target}} target, with one month of the quarter left.",
+  "findings": [
+    "Deals marked Commit have closed {{commit_close_rate}} of the time against a {{commit_close_goal}} goal, so the commit roll-up overstates what will land.",
+    "Next quarter has {{next_open_pipeline}} of open pipeline against a {{next_target}} target, {{next_coverage}} coverage.",
+    "{{under_approved}} won deals carried a discount above their approval level."
+  ],
+  "resolution": "Hold the forecast at the stage-weighted {{forecast_stage_weighted}} and rebuild next quarter's pipeline before January.",
+  "recommendations": [
+    {
+      "action": "Run a commit scrub on every deal in Commit with no buyer meeting booked",
+      "owner": "VP Sales",
+      "date": "2026-12-12",
+      "expected_result": "a commit call that matches the stage-weighted {{forecast_stage_weighted}}"
+    },
+    {
+      "action": "Launch a pipeline-generation sprint for 2027-Q1",
+      "owner": "Head of Marketing",
+      "date": "2027-01-15",
+      "expected_result": "close the {{next_gap}} pipeline gap"
+    },
+    {
+      "action": "Enforce discount approvals in the quoting tool",
+      "owner": "RevOps lead",
+      "date": "2027-01-31",
+      "expected_result": "no won deal above its approval level"
+    }
+  ],
+  "asks": [
+    {
+      "decision": "Approve the 2027-Q1 pipeline sprint budget",
+      "owner": "CFO",
+      "date": "2026-12-15"
+    }
+  ]
+}

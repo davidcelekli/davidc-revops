@@ -1,0 +1,45 @@
+{
+  "kind": "qbr",
+  "title": "Quarterly business review: 2026-Q4",
+  "as_of": "2026-11-30",
+  "period": "2026-Q4",
+  "sections": [
+    "Executive summary",
+    "Headline numbers vs target",
+    "Bookings and pipeline",
+    "Forecast range",
+    "Retention and renewals",
+    "Risks",
+    "Asks and decisions"
+  ],
+  "inputs": {
+    "data_audit": "examples/data-audit",
+    "deal_desk": "examples/deal-desk",
+    "icp": "examples/icp-scoring",
+    "pipeline": "examples/pipeline-forecast",
+    "revenue": "sample-data",
+    "territories": "examples/territories"
+  },
+  "claims": 83,
+  "counts": {
+    "TRUE": 83,
+    "PARTIAL": 0,
+    "FALSE": 0,
+    "UNVERIFIED": 0
+  },
+  "data_gaps": [
+    "Renewals: no renewals output supplied, so renewals due and renewed in the quarter are not shown; retention comes from the revenue CSVs.",
+    "Sources have different as-of dates: data audit 2026-11-30, deal desk 2026-11-30, pipeline forecast 2026-11-30, territories 2026-12-01."
+  ],
+  "not_shown": [],
+  "all_true": true,
+  "files": [
+    "pack.md",
+    "deck.html",
+    "claims.json",
+    "claim_check.md",
+    "claim_check_summary.json",
+    "claim_results.csv",
+    "pack_summary.json"
+  ]
+}

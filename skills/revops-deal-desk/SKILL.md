@@ -32,8 +32,16 @@ contract interpretation and any re-billing belong to the client's controller, au
 | Deals export (CSV/XLSX) | Required | One row per deal line: deal ID, account, rep, status (read as won, lost or open), close date, product, quantity, list price, net price and/or discount % (or a fraction), term ("36", "36 months", "3 years"), payment terms, contract start, uplift %, non-standard terms, approver, discount reason. Optional: discount expiry date (`discount_expiry`, `discount_end_date` or `promo_end_date`). |
 | Approval policy (JSON) | Optional | Without one, the script uses default tiers **and** shows what happens in practice, so you can propose a policy. |
 | Invoice export (CSV/XLSX) | Optional | Deal ID, period start, period end (if known), amount. Enables booked-vs-billed reconciliation; without a deal ID column it is "not assessed". Optional: `status` (void, draft, failed and uncollectible are left out of billed), `type` (credit notes and refunds net against billed) and `charge_type` (one-time rows are compared with the booked one-time fees). |
-| Amendments (CSV/XLSX) | Optional | Deal ID, effective date, annual change. Adjusts the expected billing from the effective date. |
+| Amendments (CSV/XLSX) | Optional | Deal ID, effective date, annual change. Adjusts the expected billing from the effective date. Optional `source_deal_id`: the deal that sold the change (an expansion billed on the parent), so that deal isn't flagged "no invoice" and a missing top-up is reported against it. |
 | Approval timestamps | Optional | `requested_at`, `approved_at` columns enable approval cycle time. |
+
+Amounts can carry a currency symbol or code before or after the number (`CA$ 12,000`, `12 000 EUR`,
+`£9,500.00`, `(1,200)` for a negative), with either `1,234.56` or `1.234,56` separators. The script
+records each row's currency and never adds or compares two currencies: a deal priced in GBP against a USD
+price book, or invoiced in another currency, is "not assessed: currency mismatch", and value-weighted
+figures come one per currency. To convert instead, give rates in the policy (`fx_rates`, see the table
+below); the report states them. An amount that reads both ways (`1.200` with nothing else in the column
+to tell) is left out and counted, never guessed.
 
 Non-standard terms go in one field, separated by `;`, e.g. `free_months:2;opt_out;mfn` (case and
 spaces don't matter). Column names are matched loosely; if a required one is missing, ask for it
@@ -66,6 +74,8 @@ Every key is optional, and without them each output is exactly what it was befor
 |---|---|
 | `columns` | `{"Deal Stage": "status", "Disc %": "discount_pct"}`: read your header as that field, in any of the files. |
 | `stage_values` | `{"Booked": "won", "Dead": "lost"}`: what each of your stage values means. Without it, a stage needs "won" or "lost" in its name, so "Booked" reads as open and is never checked. `status_values` is read the same way. |
+| `date_order` | `"dmy"`, `"mdy"` or `"auto"` (default). Use it when every day in a file is 12 or under, so the dates can't show their order. `--date-order` on the command line overrides it. |
+| `fx_rates` | `{"USD": 1, "EUR": 1.08}`: the value of one unit in your report currency (the one at 1). Every amount is converted and the report states the rates; a currency in the files with no rate stops the run. Without it, currencies are kept apart. |
 | `approver_rank`, `tiers` | Your approver titles and who approves what (see Inputs). Prep ranks titles it doesn't know from their words (Mgr 1, RVP 2, CFO 3) and names each tier's approver with the title your deals use most at that rank. The discount limits stay the policy's until the user changes them. |
 
 Discounts are compared within each segment under the segment names in the file, so Startups, SMB or
@@ -74,7 +84,10 @@ Named Accounts all work as they are.
 ## Workflow
 
 1. **Check the files.** The report's "Data check" section lists rows, deals, date range, missing
-   columns, unreadable values and the date order it detected. Also check products not in the price
+   columns, unreadable values, the currencies found and the date order. Day-first or month-first is
+   decided once per file from all its date columns; a file whose dates disagree (25/03 in one column,
+   03/25 in another) stops with an error naming them. "Assumed" means no date showed the order: ask the
+   user and set `date_order`. Also check products not in the price
    book and whether status covers lost deals. Say which analyses are "not assessed" (no approver
    column, no lost deals, no invoice deal ID). Under 30 won deals everything is "indicative only".
 2. **Confirm the policy.** If the user has one, write it to `policy.json` (see
@@ -84,7 +97,7 @@ Named Accounts all work as they are.
    ```bash
    python3 scripts/deal_check.py --deals deals.csv --price-book price_book.csv \
      [--invoices invoices.csv] [--amendments amendments.csv] [--policy policy.json] \
-     [--as-of YYYY-MM-DD] --out deal-desk-report/
+     [--as-of YYYY-MM-DD] [--date-order dmy|mdy] --out deal-desk-report/
    ```
 4. **Read the report critically before writing anything:**
    - Under-approved deals: confirm the approver field means what you think it does. Some CRMs
@@ -144,6 +157,11 @@ Hand back the `deal-desk-report/` folder and a summary in chat:
    quarter, segment and rep.
 6. **Deal desk process note**: whether they need one yet (signal: frequent order-form errors and
    approval delays, not company size), who owns it, intake checklist, service levels, metrics.
+Every CSV row carries its `currency` as a last column (`deal_checks.csv` also `source_currency`, the
+currency in the file before any `fx_rates` conversion). When won deals come in more than one currency
+and no rates are given, the summary's single figures (weighted discount, overall realization, leakage
+totals) are `null` and the per-currency figures sit next to them; say so rather than adding them up.
+
 7. **Recommendations**: at most 3 "this week", the rest "this quarter". Each has what, why (the
    finding), expected effect as a direction or range (never an invented number), owner, effort
    (S/M/L) and the measure that shows it worked. Mark policy changes as decisions for the user.

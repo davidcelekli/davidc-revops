@@ -1,0 +1,5 @@
+deal_id,account,check,label,amount_at_stake,detail,currency
+D7,AD7,year 1 underbilled,possible leakage,4800.0,"expected $9,000, billed $4,200",
+D1,AD1,year 1 underbilled,possible leakage,3000.0,"expected EUR 8,000, billed EUR 5,000",EUR
+D5,AD5,possible double billing,possible overbilling (customer risk),27000.0,"invoice I5 and invoice I8 both bill the period from 2025-01-01 for $27,000; the second is left out of the year checks",USD
+D2,AD2,year 1 underbilled,possible leakage,6900.0,"expected $10,000, billed $3,100",USD

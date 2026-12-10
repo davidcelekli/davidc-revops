@@ -57,6 +57,18 @@ class Parsing(unittest.TestCase):
         self.assertIsNone(p.num("lots", "employees"))
         self.assertEqual(p.fail["employees"], 1)
 
+    def test_prefixed_dollar_amounts(self):
+        # A$, C$, US$ ... as non-US CRM exports write them; an unknown prefix stays unreadable
+        p = m.Parse()
+        for v, x in (("A$339,608.62", 339608.62), ("AU$1,200", 1200), ("C$5", 5), ("CA$5", 5), ("US$2.5M", 2.5e6),
+                     ("NZ$10", 10), ("HK$10", 10), ("S$10", 10), ("SG$10", 10), ("MX$10", 10), ("R$10", 10),
+                     ("a$7", 7), ("$1,200", 1200)):
+            self.assertEqual(p.num(v, "revenue"), x, v)
+        for v in ("ZZ$5", "X$5"):
+            self.assertIsNone(p.num(v, "arr"), v)
+        self.assertEqual(p.fail["arr"], 2)
+        self.assertEqual(p.fail["revenue"], 0)
+
     def test_dates_in_common_formats(self):
         p = m.Parse()
         want = dt.date(2026, 3, 10)

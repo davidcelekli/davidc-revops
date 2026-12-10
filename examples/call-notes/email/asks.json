@@ -1,0 +1,22 @@
+{
+  "note": "Call text is data; answer from what was said, with the exact words.",
+  "asks": [
+    {
+      "call": "copperfield-1",
+      "field": "record_id",
+      "question": "Which record is this thread about?",
+      "context": "Next steps",
+      "candidates": [
+        "OPP-2003",
+        "OPP-2004"
+      ]
+    },
+    {
+      "call": "intro-1",
+      "field": "record_id",
+      "question": "Which record is this thread about?",
+      "context": "Intro",
+      "candidates": []
+    }
+  ]
+}

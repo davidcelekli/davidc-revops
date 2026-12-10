@@ -238,6 +238,15 @@ class Backtest(unittest.TestCase):
 
 
 class Inputs(unittest.TestCase):
+    def test_prefixed_dollar_amounts(self):
+        # A$, C$, US$ ... as non-US CRM exports write them; an unknown prefix stays unreadable
+        for v, x in (("A$339,608.62", 339608.62), ("AU$1,200", 1200.0), ("C$5", 5.0), ("CA$ 5", 5.0),
+                     ("US$1,200.50", 1200.5), ("NZ$10", 10.0), ("HK$10", 10.0), ("S$10", 10.0), ("SG$10", 10.0),
+                     ("MX$10", 10.0), ("R$10", 10.0), ("a$7", 7.0), ("$1,200", 1200.0)):
+            self.assertEqual(m.num(v), x, v)
+        for v in ("ZZ$5", "X$5"):
+            self.assertIsNone(m.num(v), v)
+
     def test_employee_bands(self):
         self.assertEqual(m.parse_count("51-200"), 125.5)
         self.assertEqual(m.parse_count("1,000+"), 1000)
@@ -283,6 +292,24 @@ class Inputs(unittest.TestCase):
         recs, notes = m.label_training(customers, [], RULES, m.DEFAULTS)
         self.assertEqual(notes["outcome_field"], "retention")
         self.assertEqual(sum(1 for r in recs if r["kind"] == "best"), 40)
+
+    def test_lifetime_revenue_is_the_outcome_when_no_nrr_or_arr(self):
+        customers, _ = build("Timing")
+        for i, c in enumerate(customers):
+            c.pop("nrr_pct", None)
+            c.pop("arr", None)
+            c["lifetime_revenue"] = str(1000 * (i + 1))
+        recs, notes = m.label_training(customers, [], RULES, m.DEFAULTS)
+        self.assertEqual(notes["outcome_field"], "lifetime_revenue")
+        active = [c for c in customers if (c.get("status") or "active").lower() not in ("churned", "cancelled", "lost")]
+        top = sorted(active, key=lambda c: float(c["lifetime_revenue"]), reverse=True)[:round(len(active) * 0.4)]
+        self.assertEqual(sorted(r["rec"]["company"] for r in recs if r["kind"] == "best"),
+                         sorted(c["company"] for c in top))
+
+    def test_revenue_column_aliases(self):
+        for h in ("Lifetime revenue", "total_revenue", "LTV"):
+            self.assertEqual(m.canonical_field(m.norm_header(h)), "lifetime_revenue", h)
+        self.assertNotEqual(m.canonical_field(m.norm_header("Revenue")), "lifetime_revenue")
 
     def test_ranking_never_uses_file_order(self):
         customers, _ = build("Timing")

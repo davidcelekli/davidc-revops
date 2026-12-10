@@ -18,6 +18,9 @@ Salesforce, HubSpot or a CSV import file, only with `--execute` and after writin
 | [`revops-cpq`](skills/revops-cpq/SKILL.md) | What does this quote cost, does any discount need approval, and can we produce and sign the order form? | ready |
 | [`revops-doc-extract`](skills/revops-doc-extract/SKILL.md) | What does the signed paper actually say: prices, term, renewal, notice and payment terms, with page citations? | ready |
 | [`revops-call-notes`](skills/revops-call-notes/SKILL.md) | What did the call change: which CRM fields are missing or out of date, each with the sentence it came from? | ready |
+| [`revops-renewals`](skills/revops-renewals/SKILL.md) | Which renewals and notice deadlines are coming, where is uplift owed or capped, which accounts are at risk, how is retention trending? | ready |
+| [`revops-deal-journeys`](skills/revops-deal-journeys/SKILL.md) | How do deals really move: where they stall or die, conversion by deal type, and how contacts, touchpoints and gaps between them relate to winning? | ready |
+| [`revops-claim-check`](skills/revops-claim-check/SKILL.md) | Is every number in this QBR or board deck true, and can we build one where every number traces to the data? | ready |
 
 Across the pack:
 
@@ -48,6 +51,14 @@ excerpt: the fields with page citations, the section tree and the clean reading 
 [`examples/call-notes/`](examples/call-notes/) holds the CRM updates recommended from six sample calls, each with
 its quote, the prep that learned the CRM's own field and stage names, and one approved update applied to a CSV
 export with its rollback file.
+[`examples/call-notes/email/`](examples/call-notes/email/) holds the same run on email threads (`.eml`): quoted
+replies stripped, records matched by domain, attachments saved for doc-extract.
+[`examples/renewals/`](examples/renewals/) holds a renewal calendar with notice deadlines, auto-renew traps, uplift
+checks, at-risk accounts and retention by cohort.
+[`examples/deal-journeys/`](examples/deal-journeys/) holds stage transitions, conversion by deal type and the
+engagement of every deal compared with its outcome on an equal early window.
+[`examples/claim-check/`](examples/claim-check/) holds a QBR draft checked claim by claim, and a QBR, board pack and
+board deck (HTML and PowerPoint) built from the other skills' examples, every number traced to its file.
 
 ## Try it in a minute
 
@@ -158,8 +169,8 @@ file. Some check ideas were prompted by other open RevOps skill collections, cre
 ## Your names
 
 Every team names things its own way: Startups or SMB, Named Accounts or Tier 1, "Will close" or
-Commit, "Opp Stage" or Stage. Six skills (ICP scoring, territories, pipeline forecast, deal desk, data
-audit and call notes) take `--prep` before a first run. Prep reads your exports, changes nothing, and writes a
+Commit, "Opp Stage" or Stage. Nine skills (ICP scoring, territories, pipeline forecast, deal desk, data
+audit, call notes, renewals, deal journeys and claim check) take `--prep` before a first run. Prep reads your exports, changes nothing, and writes a
 proposed config in your words: which header holds which field, what each stage or forecast category
 means, and the names for tiers and segments. The agent asks you about every guess before the run. The
 reports, the CSVs and the dashboards then use your names, and the numbers stay exactly the same: each
@@ -168,9 +179,9 @@ names to read and write the CRM; `names` changes only the words in its report.
 
 | Config key | Skills | Example |
 |---|---|---|
-| `columns` | all six | `{"Opp Stage": "stage"}` |
-| `names` | ICP scoring, territories, pipeline forecast, call notes | `{"Tier 1": "Named Accounts"}`, `{"Commit": "Will close"}`, `{"Economic buyer": "Signer"}` |
-| `stage_values` | deal desk, data audit, call notes | `{"Booked": "won", "Dead": "lost"}` |
+| `columns` | all nine | `{"Opp Stage": "stage"}` |
+| `names` | ICP scoring, territories, pipeline forecast, call notes, renewals, deal journeys, claim check | `{"Tier 1": "Named Accounts"}`, `{"Commit": "Will close"}`, `{"Economic buyer": "Signer"}` |
+| `stage_values` | deal desk, data audit, call notes, deal journeys | `{"Booked": "won", "Dead": "lost"}` |
 | `size_labels`, `segment_codes` | territories | `["Small Business", "Mid-Market", "Named Accounts"]` |
 | `forecast_categories` | pipeline forecast, call notes | `{"Will close": "commit"}` |
 
@@ -188,6 +199,31 @@ for d in skills/*/; do
   else (cd "$d/scripts" && python3 -m unittest -q); fi
 done
 ```
+
+## Benchmark
+
+`bench/` tests all twelve skills against 26 fictional companies of different sizes, industries, eras
+and sales motions (product-led, sales-led and hybrid; subscription, usage, services, hardware and
+transactional; AI-native start-ups through legacy firms). Each company's CRM, GTM, billing, call and
+document history is simulated from 2022 to the as-of date, with known findings, look-alike decoys
+and messy exports planted on purpose. Each plant's expected answer is computed from the world model
+when it is planted, never by running a skill. The latest run grades 6,909 checks: every skill finds
+all its planted findings, flags no decoys and never crashes. The first full run scored 95.8% recall;
+the misses were fixed in the skills (currency prefixes, two-column PDFs, payment-terms wording,
+amendment billing and others) or, where a plant was ambiguous under a skill's documented method, in
+the bench. `bench/README.md` explains the companies, the checks and how to add more, and
+[`bench/RESULTS.md`](bench/RESULTS.md) has the full test, eval and benchmark results.
+
+```bash
+python3 bench/gen/world.py --all       # generate the 26 worlds (deterministic)
+python3 bench/gen/export_all.py        # each skill's inputs and the answer keys
+python3 bench/audit_world.py           # check the data before any skill runs
+python3 bench/coverage.py              # every finding type across every slice
+sh bench/gate.sh <run_id>              # run, grade with gradia, compare with the frozen baseline
+```
+
+Grading calls gradia, an external evaluation harness, by path: set `GRADIA_HOME` to its folder (by
+default a `gradia-main` folder next to this repo).
 
 ## How the skills fit together
 

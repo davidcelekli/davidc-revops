@@ -91,7 +91,9 @@
     ],
     "small_sample_n": 30,
     "double_billing_overlap": 0.5,
-    "credit_match_days": 60
+    "credit_match_days": 60,
+    "date_order": "auto",
+    "fx_rates": {}
   },
   "won_deals": 110,
   "lost_deals": 50,
@@ -102,6 +104,10 @@
   "data_notes": {
     "parse_failures": {},
     "date_orders": {},
+    "date_order": {
+      "deals": "no day/month dates (ISO or month names), nothing to decide",
+      "invoices": "no day/month dates (ISO or month names), nothing to decide"
+    },
     "one_time_products": [],
     "assumed_recurring": [],
     "discount_as_fraction": false,
@@ -426,7 +432,8 @@
     "possible_overbilling": 0,
     "invoices_not_matched_to_a_won_deal": 0,
     "deals_without_start": 0,
-    "invoices_without_date": 0
+    "invoices_without_date": 0,
+    "not_assessed": {}
   },
   "reconciliation_not_assessed": null,
   "recommendations": [

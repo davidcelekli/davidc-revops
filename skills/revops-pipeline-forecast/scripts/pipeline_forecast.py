@@ -379,7 +379,8 @@ PLAIN_NUMBER = re.compile(r"[-+]?(\d+(\.\d+)?|\d{1,3}(,\d{3})+(\.\d+)?)")
 
 
 def to_num(v):
-    """A number with '.' as the decimal point and optional ',' thousands. Comma decimals, space thousands
+    """A number with '.' as the decimal point and optional ',' thousands, after a currency sign or code (A$, US$ and
+    the other prefixed dollars the renewals skill reads; ZZ$ is not one). Comma decimals, space thousands
     and suffixes like 'k' are ambiguous, so they return None (a parse failure), never a guess."""
     if v is None:
         return None
@@ -388,7 +389,7 @@ def to_num(v):
         return None
     neg = s.startswith("(") and s.endswith(")")
     s = s.strip("()").strip()
-    s = re.sub(r"^(?:[A-Za-z]{3}\s*|[$€£¥]\s*)", "", s)
+    s = re.sub(r"^(?:(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$\s*|[A-Za-z]{3}\s*|[$€£¥]\s*)", "", s, flags=re.I)
     s = re.sub(r"(?:\s*[A-Za-z]{3}|\s*[$€£¥])$", "", s)
     s = s.strip().rstrip("%").strip()
     if not PLAIN_NUMBER.fullmatch(s):
@@ -1591,6 +1592,11 @@ def run():
     hist_after = sum(1 for e in hist.values() for _, x in e if x > as_of)
     hist_cut = {k for k, e in hist.items() if any(x > as_of for _, x in e)}
     hist = {k: v for k, v in ((k, [(s, x) for s, x in e if x <= as_of]) for k, e in hist.items()) if v}
+    # nothing after the outcome is part of the path: a closed deal's entries after its close date are left out
+    closed_on = {d["id"]: d["close"] for d in deals if d["status"] in ("won", "lost") and d["close"]}
+    hist_after_close = sum(1 for k, e in hist.items() for _, x in e if k in closed_on and x > closed_on[k])
+    hist = {k: v for k, v in ((k, [(s, x) for s, x in e if k not in closed_on or x <= closed_on[k]])
+                              for k, e in hist.items()) if v}
 
     # ----- stage order and same-day ties -----
     ties = 0
@@ -2292,6 +2298,7 @@ def run():
                          "stage_count": len(order)},
         "not_assessed": not_assessed, "recommendations": recs,
         "time_to_win": ttw, "losses_by_reason": loss_rows, "stage_path_diff": {"meta": pmeta, "rows": len(pdiff)} if pmeta else None,
+        "data_checks": {"dropped": {"stage entry after the deal closed": hist_after_close}},
     }
     with open(os.path.join(a.out, "pipeline_summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2, default=str)
@@ -2334,6 +2341,9 @@ def run():
         L.append(f"- Rebuilt as at {as_of}: {rebuild['dropped_created_after']} deals created later left out, "
                  f"{rebuild['reopened_closed_after']} deals closed later counted as open at their stage then; "
                  f"{hist_after + snaps_after + cdh_after} later history rows ignored.")
+    if hist_after_close:
+        L.append(f"- stage entry after the deal closed: {hist_after_close} (left out: nothing after the outcome counts "
+                 "toward conversion, time in stage or paths).")
     if ties:
         L.append(f"- {ties} same-day stage changes were put in funnel order (the file can't say which came first).")
     if prob_conflicts:

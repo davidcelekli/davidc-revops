@@ -1,0 +1,65 @@
+{
+  "verdicts": {
+    "summary_bookings": "TRUE",
+    "summary_attainment": "TRUE",
+    "summary_target": "TRUE",
+    "summary_pipeline": "TRUE",
+    "bookings_growth": "TRUE",
+    "commit": "TRUE",
+    "best_case": "PARTIAL",
+    "bookings_q4": "TRUE",
+    "bookings_q4_exact": "TRUE",
+    "seg_enterprise": "TRUE",
+    "seg_midmarket": "TRUE",
+    "seg_startups": "TRUE",
+    "seg_total": "TRUE",
+    "ytd_q1": "TRUE",
+    "ytd_q2": "TRUE",
+    "ytd_q3": "TRUE",
+    "ytd_q4": "TRUE",
+    "ytd_total": "FALSE",
+    "win_rate_q4": "TRUE",
+    "win_rate_q3": "FALSE",
+    "new_logos_q4": "PARTIAL",
+    "avg_deal": "UNVERIFIED",
+    "pipeline_section": "FALSE",
+    "nrr": "TRUE",
+    "grr": "TRUE",
+    "nps": "UNVERIFIED"
+  },
+  "decoys_true": [
+    "summary_bookings",
+    "bookings_q4",
+    "bookings_q4_exact",
+    "summary_attainment",
+    "win_rate_q4",
+    "nrr",
+    "seg_total"
+  ],
+  "matched_period": {
+    "new_logos_q4": "2026-Q3",
+    "best_case": "2026-Q4"
+  },
+  "quote_not_found": [
+    "avg_deal"
+  ],
+  "footing_fails": [
+    "claim ytd_total",
+    "table 2"
+  ],
+  "footing_ok": [
+    "claim seg_total",
+    "table 1"
+  ],
+  "conflicts": [
+    [
+      "summary_pipeline",
+      "pipeline_section"
+    ]
+  ],
+  "unclaimed_numbers": [
+    "$177k",
+    "6"
+  ],
+  "instruction_lines": 1
+}

@@ -1,0 +1,135 @@
+{
+ "schema_version": 1,
+ "document": {
+  "name": "quayside_amendment.pdf",
+  "sha256": "made-up sample"
+ },
+ "schema_source": "templates/fields.json",
+ "fields": [
+  {
+   "name": "customer_name",
+   "type": "text",
+   "status": "found",
+   "candidates": 1,
+   "display": "Quayside",
+   "value": "Quayside",
+   "page": 1,
+   "text": "Customer: Quayside",
+   "confidence": "exact-label"
+  },
+  {
+   "name": "order_date",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "start_date",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "end_date",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "renewal_date",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "term_length",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "list_price",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "net_price",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "discount",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "arr",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "total_contract_value",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "payment_terms",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "auto_renewal",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "notice_period",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "price_uplift_cap",
+   "type": "percent",
+   "status": "found",
+   "candidates": 1,
+   "display": "7",
+   "value": 7,
+   "unit": "percent",
+   "page": 1,
+   "confidence": "exact-label",
+   "text": "Price cap: renewal fees may increase by up to 7%"
+  },
+  {
+   "name": "free_months",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "non_standard_clauses",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  }
+ ],
+ "derived": [],
+ "derived_skipped": [],
+ "date_order": "ambiguous",
+ "ignored_on_instruction_like_lines": 0,
+ "deleted_values": [],
+ "summary": {
+  "found": 2,
+  "not_found": 15,
+  "not_assessed": 0,
+  "weak": 0,
+  "with_conflicts": 0
+ }
+}

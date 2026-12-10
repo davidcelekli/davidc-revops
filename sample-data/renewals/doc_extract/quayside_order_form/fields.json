@@ -1,0 +1,162 @@
+{
+ "schema_version": 1,
+ "document": {
+  "name": "quayside_order_form.pdf",
+  "sha256": "made-up sample"
+ },
+ "schema_source": "templates/fields.json",
+ "fields": [
+  {
+   "name": "customer_name",
+   "type": "text",
+   "status": "found",
+   "candidates": 1,
+   "display": "Quayside",
+   "value": "Quayside",
+   "page": 1,
+   "text": "Customer: Quayside",
+   "confidence": "exact-label"
+  },
+  {
+   "name": "order_date",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "start_date",
+   "type": "date",
+   "status": "found",
+   "candidates": 1,
+   "display": "2026-05-01",
+   "value": "2026-05-01",
+   "page": 1,
+   "text": "Subscription Start Date: May 1, 2026",
+   "confidence": "exact-label"
+  },
+  {
+   "name": "end_date",
+   "type": "date",
+   "status": "found",
+   "candidates": 1,
+   "display": "2027-04-30",
+   "value": "2027-04-30",
+   "page": 1,
+   "text": "Subscription End Date: April 30, 2027",
+   "confidence": "exact-label"
+  },
+  {
+   "name": "renewal_date",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "term_length",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "list_price",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "net_price",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "discount",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "arr",
+   "type": "money",
+   "status": "found",
+   "candidates": 1,
+   "display": "60000.00",
+   "value": "60000.00",
+   "currency": "USD",
+   "page": 1,
+   "text": "Annual Subscription Fee: $60,000.00",
+   "confidence": "exact-label"
+  },
+  {
+   "name": "total_contract_value",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "payment_terms",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "auto_renewal",
+   "type": "boolean",
+   "status": "found",
+   "candidates": 1,
+   "display": "True",
+   "value": true,
+   "page": 2,
+   "text": "automatically renew",
+   "confidence": "pattern"
+  },
+  {
+   "name": "notice_period",
+   "type": "days",
+   "status": "found",
+   "candidates": 1,
+   "display": "60",
+   "value": 60,
+   "unit": "days",
+   "page": 2,
+   "text": "notice of non-renewal at least sixty (60) days",
+   "confidence": "pattern"
+  },
+  {
+   "name": "price_uplift_cap",
+   "type": "percent",
+   "status": "found",
+   "candidates": 1,
+   "display": "5",
+   "value": 5,
+   "unit": "percent",
+   "page": 2,
+   "confidence": "pattern",
+   "text": "Renewal pricing may increase by no more than five percent (5%)"
+  },
+  {
+   "name": "free_months",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "non_standard_clauses",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  }
+ ],
+ "derived": [],
+ "derived_skipped": [],
+ "date_order": "ambiguous",
+ "ignored_on_instruction_like_lines": 0,
+ "deleted_values": [],
+ "summary": {
+  "found": 7,
+  "not_found": 10,
+  "not_assessed": 0,
+  "weak": 0,
+  "with_conflicts": 0
+ }
+}

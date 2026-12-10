@@ -1,0 +1,336 @@
+{
+  "as_of": "2026-11-30",
+  "policy_source": "default (no policy supplied)",
+  "policy": {
+    "tiers": [
+      {
+        "max_discount": 10,
+        "approver": "none"
+      },
+      {
+        "max_discount": 20,
+        "approver": "Manager"
+      },
+      {
+        "max_discount": 30,
+        "approver": "VP Sales"
+      },
+      {
+        "max_discount": 100,
+        "approver": "CFO"
+      }
+    ],
+    "approver_rank": {
+      "": 0,
+      "none": 0,
+      "manager": 1,
+      "sales manager": 1,
+      "director": 1,
+      "vp sales": 2,
+      "vp": 2,
+      "vice president": 2,
+      "head of sales": 2,
+      "cro": 2,
+      "chief revenue officer": 2,
+      "chief sales officer": 2,
+      "cfo": 3,
+      "chief financial officer": 3,
+      "ceo": 3,
+      "chief executive officer": 3
+    },
+    "review_terms": [
+      "opt_out",
+      "mfn",
+      "uncapped_liability",
+      "free_months",
+      "ramp",
+      "termination_for_convenience"
+    ],
+    "standard_payment_terms": [
+      "annual_upfront",
+      "net_30"
+    ],
+    "term_min": 12,
+    "term_max": 36,
+    "multi_year_discount_flag": 20,
+    "price_tolerance_pct": 0.5,
+    "net_math_tolerance_pct": 1.0,
+    "reason_required_from": 10,
+    "line_share_floor_pct": 10,
+    "fiscal_year_start_month": 1,
+    "late_quarter_days": 14,
+    "rep_outlier_ratio": 1.5,
+    "rep_min_deals": 5,
+    "round_number_flag": 0.4,
+    "r2_flag": 0.3,
+    "missing_reason_flag": 0.2,
+    "late_quarter_gap_points": 3,
+    "min_won_deals": 30,
+    "billing_gap_days": 30,
+    "late_start_timing_days": 90,
+    "recon_tolerance_pct": 2.0,
+    "timing_window_days": 45,
+    "anniversary_snap_days": 7,
+    "bunching_window_points": 2,
+    "bunching_min_under": 5,
+    "bunching_ratio": 3,
+    "repeat_exception_share": 0.2,
+    "repeat_exception_min_deals": 10,
+    "one_time_units": [
+      "one_time",
+      "once",
+      "project",
+      "setup",
+      "sprint",
+      "engagement",
+      "workshop",
+      "implementation",
+      "fixed_fee",
+      "flat_fee",
+      "non_recurring"
+    ],
+    "small_sample_n": 30,
+    "double_billing_overlap": 0.5,
+    "credit_match_days": 60,
+    "date_order": "auto",
+    "fx_rates": {}
+  },
+  "won_deals": 7,
+  "lost_deals": 0,
+  "open_deals": 0,
+  "status_column": true,
+  "approver_column": true,
+  "indicative_only": true,
+  "data_notes": {
+    "parse_failures": {},
+    "date_orders": {},
+    "date_order": {
+      "deals": "no day/month dates (ISO or month names), nothing to decide",
+      "invoices": "no day/month dates (ISO or month names), nothing to decide"
+    },
+    "one_time_products": [],
+    "assumed_recurring": [],
+    "discount_as_fraction": false,
+    "lines_without_price": 0
+  },
+  "rule_counts": {
+    "under_approved": 3,
+    "approver_unrecognised": 0,
+    "no_reason_code": 0,
+    "price_errors": 0,
+    "non_standard_terms": 0,
+    "line_discounts": 0,
+    "multi_year": 0,
+    "payment_terms": 0,
+    "term_range": 0,
+    "effective_discount_tier": null,
+    "effective_discount_no_term": null,
+    "no_discount_expiry": null
+  },
+  "multi_year_12_month_median": 25.0,
+  "discounts": {
+    "deals": 7,
+    "weighted_discount": null,
+    "weighted_discount_by_currency": {
+      "EUR": 24.0,
+      "JPY": 25.0,
+      "USD": 25.7,
+      "unstated": 10.0
+    },
+    "median_discount": 25.0,
+    "share_discounted": 1.0,
+    "bands": {
+      "20-30%": 4,
+      "30%+": 1,
+      "10-20%": 2
+    },
+    "by_rep": [
+      {
+        "rep": "R2",
+        "deals": 2,
+        "avg_discount": 37.5,
+        "vs_team": 1.56
+      },
+      {
+        "rep": "R3",
+        "deals": 2,
+        "avg_discount": 26.5,
+        "vs_team": 1.1
+      },
+      {
+        "rep": "R1",
+        "deals": 3,
+        "avg_discount": 13.3,
+        "vs_team": 0.56
+      }
+    ],
+    "rep_outliers": [],
+    "by_segment": {
+      "SMB": 19.3,
+      "Ent": 27.5
+    },
+    "by_product": {
+      "Max": {
+        "deals": 1,
+        "weighted_discount": 10.0
+      },
+      "Pro": {
+        "deals": 3,
+        "weighted_discount": null
+      },
+      "Seat": {
+        "deals": 3,
+        "weighted_discount": null
+      }
+    },
+    "quarter_end": {
+      "late_deals": 0,
+      "late_avg": null,
+      "other_avg": 24.0,
+      "undated": 0
+    },
+    "by_week_of_quarter": {
+      "9": {
+        "deals": 7,
+        "avg_discount": 24.0
+      }
+    },
+    "round_number_share": 0.857,
+    "explained_by_size_and_term": null,
+    "explained_status": "not assessed: currency mismatch",
+    "practice_by_approver": {
+      "Manager": {
+        "deals": 5,
+        "min": 10.0,
+        "max": 28.0,
+        "median": 20.0
+      },
+      "CFO": {
+        "deals": 1,
+        "min": 50.0,
+        "max": 50.0,
+        "median": 50.0
+      },
+      "VP Sales": {
+        "deals": 1,
+        "min": 25.0,
+        "max": 25.0,
+        "median": 25.0
+      }
+    },
+    "bunching": [
+      {
+        "boundary": 10,
+        "under": 0,
+        "over": 2,
+        "under_share": 0.0,
+        "over_share": 0.286,
+        "flagged": false
+      },
+      {
+        "boundary": 20,
+        "under": 0,
+        "over": 1,
+        "under_share": 0.0,
+        "over_share": 0.143,
+        "flagged": false
+      },
+      {
+        "boundary": 30,
+        "under": 1,
+        "over": 0,
+        "under_share": 0.143,
+        "over_share": 0.0,
+        "flagged": false
+      }
+    ]
+  },
+  "repeat_exceptions": [],
+  "segment_column": true,
+  "reconciliation": {
+    "exceptions": 4,
+    "possible_leakage": null,
+    "possible_timing": null,
+    "possible_overbilling": null,
+    "invoices_not_matched_to_a_won_deal": 0,
+    "deals_without_start": 0,
+    "invoices_without_date": 0,
+    "not_assessed": {},
+    "by_currency": {
+      "possible_leakage": {
+        "": 4800.0,
+        "EUR": 3000.0,
+        "USD": 6900.0
+      },
+      "possible_timing": {},
+      "possible_overbilling": {
+        "USD": 27000.0
+      }
+    }
+  },
+  "reconciliation_not_assessed": null,
+  "recommendations": [
+    {
+      "when": "this week",
+      "what": "Enforce discount approval in the quoting tool so a quote can't be sent without the required approver",
+      "why": "3 of 7 won deals (43%) were approved below the level their discount needed (indicative only: under 30 won deals)",
+      "measure": "share of deals approved at the right level",
+      "owner": "RevOps",
+      "effort": "M"
+    },
+    {
+      "when": "this week",
+      "what": "Finance to review the reconciliation exceptions, largest first",
+      "why": "4,800 (no currency written) and EUR 3,000 and $6,900 of possible leakage across 3 exceptions (indicative only: under 30 won deals)",
+      "measure": "dollars confirmed and invoiced; exceptions closed",
+      "owner": "finance",
+      "effort": "M",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Publish discount bands tied to deal size and term, with a give-get list (longer term, prepayment, case study, volume commitment)",
+      "why": "86% of discounts are round numbers (flag above 40% [pack default]) (indicative only: under 30 won deals)",
+      "measure": "share of discount variation explained by size and term",
+      "owner": "RevOps and finance",
+      "effort": "M",
+      "decision": true
+    }
+  ],
+  "rate_intervals": {
+    "share_discounted": {
+      "n": 7,
+      "ci_low": 0.646,
+      "ci_high": 1.0,
+      "small_sample": true
+    },
+    "round_number_share": {
+      "n": 7,
+      "ci_low": 0.487,
+      "ci_high": 0.974,
+      "small_sample": true
+    },
+    "no_reason_code": {
+      "n": 7,
+      "ci_low": 0.0,
+      "ci_high": 0.354,
+      "small_sample": true
+    },
+    "under_approved": {
+      "n": 7,
+      "ci_low": 0.158,
+      "ci_high": 0.75,
+      "small_sample": true
+    }
+  },
+  "realization": {
+    "overall_pct": null,
+    "by_quarter": {},
+    "by_currency": {
+      "EUR": 76.0,
+      "JPY": 75.0,
+      "USD": 74.3,
+      "unstated": 90.0
+    }
+  }
+}

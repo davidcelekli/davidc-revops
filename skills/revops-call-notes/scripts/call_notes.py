@@ -22,7 +22,7 @@ Standard library only. Deterministic. No network except the Salesforce or HubSpo
 Credentials are never taken from arguments or files.
 
 Writes to --out (recommend): report.md, recommendations.csv, changes.proposed.json, asks.json, summary.json,
-objections.csv, call_outcomes.json. --allow-closed recommends changes to records already won or lost.
+objections.csv, call_outcomes.json (and attachments/ for .eml input). --allow-closed recommends changes to records already won or lost.
 Exit codes: 0 ok, 1 bad input or refused, 2 conflict (the CRM changed since the recommendation), 3 outcome unknown
 (no answer to a write: re-read the records before doing anything else).
 """
@@ -39,6 +39,7 @@ import unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import crm as crmlib  # noqa: E402
+import email_intake as ei  # noqa: E402
 import outcomes  # noqa: E402
 import revops_labels as rl  # noqa: E402  (shared with the other RevOps skills; keep the copies identical)
 import rules  # noqa: E402
@@ -48,7 +49,7 @@ MEANINGS = ("commit", "best case", "pipeline", "omitted", "closed")
 STAGE_MEANINGS = ("open", "won", "lost")
 LABEL_KEYS = ("columns", "forecast_categories", "category_names")
 CONFIG_KEYS = ("crm", "columns", "names", "stages", "stage_values", "forecast_categories", "category_names", "amount_is", "fields",
-               "call_outcomes")
+               "call_outcomes", "email")
 # Names the report shows, which config "names" can change ({"Economic buyer": "Signer", "Check": "Review"}). Only
 # report.md changes: the CSV and JSON files keep the standard names, because the apply step and other tools read them.
 STANDARD_NAMES = [label for _, label in rules.FIELDS] + ["Forecast category"] + [v for v in STATUS_NAME.values() if v]
@@ -114,10 +115,16 @@ def overlaps(quote, sentence):
 # ---------- reading calls ----------
 
 def read_calls(path):
+    return read_inputs(path)[0]
+
+
+def read_inputs(path):
+    """(calls from .json, .txt and .md files, paths of .eml files). Emails become calls later, once they are threaded
+    and matched to a record."""
     if not os.path.exists(path):
         raise InputError(f"calls not found: {path}")
     if os.path.isdir(path):
-        calls = []
+        calls, emls = [], []
         for name in sorted(os.listdir(path)):
             full = os.path.join(path, name)
             if name.startswith(".") or not os.path.isfile(full):
@@ -126,12 +133,16 @@ def read_calls(path):
                 calls += calls_from_json(full)
             elif name.lower().endswith((".txt", ".md")):
                 calls.append(call_from_text(full))
-        if not calls:
-            raise InputError(f"no .json, .txt or .md calls in {path}")
-        return calls
+            elif name.lower().endswith(".eml"):
+                emls.append(full)
+        if not calls and not emls:
+            raise InputError(f"no .json, .txt, .md or .eml calls in {path}")
+        return calls, emls
     if path.lower().endswith(".json"):
-        return calls_from_json(path)
-    return [call_from_text(path)]
+        return calls_from_json(path), []
+    if path.lower().endswith(".eml"):
+        return [], [path]
+    return [call_from_text(path)], []
 
 
 def calls_from_json(path):
@@ -203,6 +214,105 @@ def read_proposals(path):
     return out
 
 
+def read_thread_answers(path):
+    """Answers to "Which record is this thread about?": {"threads": [{call, record_id}]} in the proposals file."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError) as e:
+        raise InputError(f"proposals could not be read: {e}")
+    items = data.get("threads", []) if isinstance(data, dict) else []
+    out = {}
+    for n, t in enumerate(items, 1):
+        if not isinstance(t, dict) or not t.get("call") or not str(t.get("record_id") or "").strip():
+            raise InputError(f"threads answer {n} needs call (any message of the thread) and record_id")
+        out[str(t["call"])] = str(t["record_id"]).strip()
+    return out
+
+
+# ---------- email threads ----------
+
+def email_calls(paths, cfg, ad, records_path, answers, taken):
+    """Calls from .eml files: one per message with new text, in thread and date order, each carrying its thread's
+    record (or the question when zero or several records match), plus what the report says about the threads."""
+    ecfg = cfg.get("email") or {}
+    own = [ei.site_domain(d) for d in ecfg.get("own_domains") or []]
+    msgs, skipped = [], []
+    for p in paths:
+        try:
+            msgs.append(ei.parse_file(p))
+        except OSError as e:
+            skipped.append({"file": os.path.basename(p), "reason": f"could not be read ({e})"})
+    records = []
+    domain_column = None
+    if ad.name == "csv" and records_path:
+        records, domain_column = ei.records_with_domains(records_path, ad.columns().get("id"), ecfg)
+    calls, threads = [], []
+    domains_of = {r["id"]: [d for d in r["domains"] if not ei.free_domain(d, ecfg.get("free_domains") or ())] for r in records}
+    for n, group in enumerate(ei.thread(msgs, own), 1):
+        own_texts, kept = {}, []
+        for m in group:
+            text, removed = ei.strip_quoted(m["body"])
+            own_texts[m["file"]] = text
+            m["removed"] = removed
+            if m["date"] is None:
+                skipped.append({"file": m["file"], "reason": "no readable Date header, so it can't be dated"})
+            elif not ei.RECORD_LINE.sub("", text).strip():
+                skipped.append({"file": m["file"], "reason": "no new text after quoted history and the signature were removed"})
+            else:
+                kept.append(m)
+        ids = {}
+        for m in kept:
+            cid = os.path.splitext(m["file"])[0]
+            while cid in taken:
+                cid += "-email"
+            taken.add(cid)
+            ids[m["file"]] = cid
+        answer = next((answers[ids[m["file"]]] for m in kept if ids[m["file"]] in answers), None)
+        ignored = []
+        rid, how, candidates = ei.match_record(group, own_texts, records, ecfg, answer, ignored)
+        info = {"thread": n, "subject": group[0]["subject"], "record_id": rid, "matched_by": how if rid else None,
+                "candidates": candidates, "messages": [],
+                "ignored_record_ids": [{"call": ids.get(x["file"], os.path.splitext(x["file"])[0]), **{k: x[k] for k in ("from", "record_id", "how")}}
+                                       for x in ignored]}
+        if not rid:
+            info["problem"] = how
+        for m in kept:
+            cid = ids[m["file"]]
+            meta = {"call": cid, "file": m["file"], "date": m["date"].date().isoformat(), "from": m["from_addr"],
+                    "side": ei.party(m["from_addr"], own, domains_of.get(rid, [])), "source": m["source"],
+                    "alt_mismatch": m["alt_mismatch"], "quoted_lines_removed": m["removed"],
+                    "display_name_address": ei.display_name_address(m["from_name"], m["from_addr"]),
+                    "subject": m["subject"], "hidden": m["hidden"], "thread": n}
+            info["messages"].append({k: v for k, v in meta.items() if k not in ("subject", "hidden", "thread")})
+            calls.append({"id": cid, "record_id": rid or "", "call_date": meta["date"], "transcript": "", "file": m["file"],
+                          "note": re.sub(r"\n{3,}", "\n\n", ei.RECORD_LINE.sub("", own_texts[m["file"]])).strip(),
+                          "email": meta, "_msg": m})
+        if not rid and kept:
+            info["ask"] = {"call": ids[kept[0]["file"]], "field": "record_id", "question": "Which record is this thread about?",
+                           "context": group[0]["subject"], "candidates": candidates}
+        threads.append(info)
+    return calls, {"own_domains": own, "domain_column": domain_column, "threads": threads, "skipped": skipped,
+                   "hidden_html": [], "attachments": []}
+
+
+def save_email_attachments(calls, info, cfg, out):
+    ecfg = cfg.get("email") or {}
+    max_count = int(ecfg.get("max_attachments", ei.MAX_ATTACHMENTS))
+    max_bytes = int(float(ecfg.get("max_attachment_mb", ei.MAX_ATTACHMENT_MB)) * 1024 * 1024)
+    for c in calls:
+        if not c.get("email"):
+            continue
+        m = c.pop("_msg")
+        for h in m["hidden"]:
+            info["hidden_html"].append({"call": c["id"], "text": h})
+        for item in ei.save_attachments(m, c["id"], out, max_count, max_bytes):
+            item = {"call": c["id"], **item}
+            if item["saved_as"]:
+                item["command"] = ei.doc_extract_command(item["saved_as"])
+            info["attachments"].append(item)
+
+
 # ---------- config ----------
 
 def load_config(path):
@@ -251,6 +361,10 @@ def check_config(cfg):
         return "amount_is must be 'yearly' or 'total'"
     if "fields" in cfg and (not isinstance(cfg["fields"], list) or any(f not in rules.FIELD_KEYS for f in cfg["fields"])):
         return f"fields must be a list drawn from {', '.join(rules.FIELD_KEYS)}"
+    if "email" in cfg:
+        problem = ei.check_config(cfg["email"])
+        if problem:
+            return problem
     if "call_outcomes" in cfg:
         return outcomes.check_config(cfg["call_outcomes"])
     return None
@@ -469,17 +583,25 @@ def digest(changes):
 
 
 def run_recommend(a, cfg):
-    calls = read_calls(a.calls)
+    calls, emls = read_inputs(a.calls)
     proposals = read_proposals(a.proposals) if a.proposals else {}
-    unknown = sorted(set(proposals) - {c["id"] for c in calls})
-    if unknown:
-        raise InputError(f"proposals name calls that aren't in --calls: {', '.join(unknown)}")
+    answers = read_thread_answers(a.proposals) if a.proposals and emls else {}
     for c in calls:
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c["call_date"] or ""):
             raise InputError(f"call {c['id']}: needs call_date as YYYY-MM-DD (dates without a year are read from it)")
         if not c["note"] and not c["transcript"]:
             raise InputError(f"call {c['id']}: no note or transcript text")
     ad = crmlib.adapter(cfg.get("crm") or a.crm, a.records, cfg.get("columns"))
+    email_info = None
+    if emls:
+        more, email_info = email_calls(emls, cfg, ad, a.records, answers, {c["id"] for c in calls})
+        calls += more
+        unknown = sorted(set(answers) - {c["id"] for c in more})
+        if unknown:
+            raise InputError(f"threads answers name calls that aren't in --calls: {', '.join(unknown)}")
+    unknown = sorted(set(proposals) - {c["id"] for c in calls})
+    if unknown:
+        raise InputError(f"proposals name calls that aren't in --calls: {', '.join(unknown)}")
     cols = ad.columns()
     writable = ad.writable()
     ids = sorted({c["record_id"] for c in calls if c["record_id"]})
@@ -494,15 +616,38 @@ def run_recommend(a, cfg):
                 stages.append(s)
 
     os.makedirs(a.out, exist_ok=True)
+    if email_info:
+        save_email_attachments(calls, email_info, cfg, a.out)
+    asked = set()
     results, flagged, all_asks, changes, not_mapped = [], [], [], [], []
     read_out = read_outcomes(calls, records, cfg.get("call_outcomes"))
     for call in calls:
+        meta = call.get("email")
+        if meta and (instruction_like(meta["subject"]) or instruction_like(visible(meta["subject"]))):
+            flagged.append({"call": call["id"], "line": f"Subject: {meta['subject']}"})
         record = records.get(call["record_id"])
         if record is None:
-            results.append({"call": call, "record": None, "rows": [], "held": [],
-                            "problem": "no record ID given" if not call["record_id"] else f"no CRM record with ID {call['record_id']}"})
+            problem = "no record ID given" if not call["record_id"] else f"no CRM record with ID {call['record_id']}"
+            if meta and not call["record_id"]:
+                thread = email_info["threads"][meta["thread"] - 1]
+                problem = f"which record this thread is about isn't known ({thread['problem']}); see the question below"
+                if thread.get("ask") and meta["thread"] not in asked:
+                    asked.add(meta["thread"])
+                    all_asks.append(thread["ask"])
+            results.append({"call": call, "record": None, "rows": [], "held": [], "problem": problem})
             continue
         rows, held, asks = recommend(call, record, cfg, stages, proposals, flagged, allow_closed=a.allow_closed)
+        why = []
+        if meta and meta["side"] == "unknown party":
+            why.append(f"Sent by {meta['from']}, whose domain is neither the account's nor yours; a stranger's statement is "
+                       "never written without a check.")
+        if meta and meta["display_name_address"]:
+            why.append(f"The sender's display name shows another address, {meta['display_name_address']}; the message came from "
+                       f"{meta['from']}. Check it was really sent by the buyer.")
+        if why:
+            for r in rows:
+                if r["status"] == "change":
+                    r.update(status="review", reason=" ".join(([r["reason"]] if r["reason"] else []) + why))
         if record["id"] in dups:
             # One ID on several rows: which row is the record is unknown, so nothing is offered for it.
             why = f"record ID {record['id']} is on {dups[record['id']]} rows of the export; fix the export so each record has one row."
@@ -564,12 +709,24 @@ def run_recommend(a, cfg):
               "closed_check_unavailable": sum(1 for r in results if r.get("closed_check") == "unavailable"),
               "objections": sum(len(o["objections"]) for o in read_out),
               "call_outcomes": sum(1 for o in read_out if o["outcome"])}
-    write_json(os.path.join(a.out, "summary.json"), {"crm": ad.name, "counts": counts, "stages": stages,
-                                                     "columns": cols, "flagged": flagged, "not_mapped": not_mapped})
+    summary = {"crm": ad.name, "counts": counts, "stages": stages, "columns": cols, "flagged": flagged, "not_mapped": not_mapped}
+    extra = {}
+    if email_info:
+        # Only when emails were read, so a run on notes alone writes exactly what it always did.
+        threads = [{k: v for k, v in t.items() if k != "ask"} for t in email_info["threads"]]
+        email_info = {**email_info, "threads": threads}
+        counts.update(email_messages=sum(len(t["messages"]) for t in threads), email_threads=len(threads),
+                      emails_skipped=len(email_info["skipped"]),
+                      attachments_saved=sum(1 for x in email_info["attachments"] if x["saved_as"]),
+                      attachments_skipped=sum(1 for x in email_info["attachments"] if not x["saved_as"]))
+        summary["email"] = email_info
+        if counts["attachments_saved"]:
+            extra["attachments_dir"] = os.path.join(a.out, "attachments")
+    write_json(os.path.join(a.out, "summary.json"), summary)
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
         fh.write(render_report(results, changes, not_mapped, flagged, all_asks, counts, ad.name, cols, rl.Names(cfg.get("names")),
-                               read_out, bool(cfg.get("call_outcomes"))))
-    print(json.dumps({"ok": True, "report": os.path.join(a.out, "report.md"), **counts}))
+                               read_out, bool(cfg.get("call_outcomes")), email_info))
+    print(json.dumps({"ok": True, "report": os.path.join(a.out, "report.md"), **counts, **extra}))
     return 0
 
 
@@ -633,7 +790,7 @@ def cell(v):
     return str(v).replace("|", "\\|").replace("\n", " ")
 
 
-def render_report(results, changes, not_mapped, flagged, asks, counts, crm_name, cols, names=None, read_out=(), coded=False):
+def render_report(results, changes, not_mapped, flagged, asks, counts, crm_name, cols, names=None, read_out=(), coded=False, email_info=None):
     # Your names replace only the labels and statuses the script writes; call text and CRM values are never renamed.
     nm = (names or rl.Names({})).cell
     st = lambda status: nm(STATUS_NAME[status])  # noqa: E731
@@ -649,6 +806,8 @@ def render_report(results, changes, not_mapped, flagged, asks, counts, crm_name,
         call, rec = r["call"], r["record"]
         L += [f"## {call['id']}" + (f": {rec.get('account')}" if rec and rec.get("account") else ""), ""]
         kind = "note" if call["note"] else "transcript"
+        if call.get("email"):
+            kind = f"email from {cell(call['email']['from'])} ({call['email']['side']})"
         L.append(f"{call['call_date']} · {kind} · {call['file']}" + (f" · record {rec['id']}" if rec else ""))
         L.append("")
         if r.get("problem"):
@@ -670,6 +829,8 @@ def render_report(results, changes, not_mapped, flagged, asks, counts, crm_name,
             L += [f"{nm('Held back')}:", ""]
             L += [f"- {nm(x['label'])} “{cell(fmt(x['value']))}” ({x.get('by', 'rule')}): {x['reason']}" for x in r["held"]]
             L.append("")
+    if email_info:
+        L += render_email(email_info)
     if flagged:
         L += ["## Lines that read like instructions to an AI", "", "Kept as call content. No value was taken from them.", ""]
         L += [f"- {f['call']}: “{cell(f['line'])}”" + (f" (hidden characters: {', '.join(f['hidden_characters'])}; "
@@ -703,13 +864,62 @@ def render_report(results, changes, not_mapped, flagged, asks, counts, crm_name,
         L += ["## Needs a reading", "",
               "The rules stop where judgement is needed. Answer each with a proposal (value plus the exact words) and run again.", ""]
         for q in asks:
-            L.append(f"- {q['call']} · {q['field']}: {q['question']}" + (f" “{cell(q['context'])}” (named: {', '.join(q['candidates'])})" if q["context"] else ""))
+            named = "records" if q["field"] == "record_id" else "named"
+            L.append(f"- {q['call']} · {q['field']}: {q['question']}" + (f" “{cell(q['context'])}”" if q["context"] else "")
+                     + (f" ({named}: {', '.join(q['candidates'])})" if q["context"] and (q["candidates"] or q["field"] != "record_id") else ""))
         L.append("")
     L += ["## To write these to the CRM", "",
           f"{len(changes)} change(s) are in `changes.proposed.json`. Show the user each one. Copy the file to "
           "`changes.approved.json` and set `approved: true` on the changes they agree to, then run `--apply` "
           "(a dry run) and `--apply ... --execute`. A rollback file is written before anything changes.", ""]
     return "\n".join(L)
+
+
+def render_email(info):
+    L = ["## Email threads", "",
+         "Each message is one note holding only its own new text: quoted history, forwarded blocks and the signature are "
+         "removed first, so a value is never taken from what someone else wrote earlier. Names and addresses come from "
+         "the email headers, which anyone can write: a thread is matched to a record by the address domain only.", ""]
+    if not info["own_domains"]:
+        L += ["Config `email.own_domains` isn't set, so which senders are your team and which are the buyer isn't known.", ""]
+    for t in info["threads"]:
+        if t["record_id"]:
+            where = f"record {t['record_id']} (matched by {t['matched_by']})"
+        else:
+            where = f"record not known: {t['problem']}" + (f" ({', '.join(t['candidates'])})" if t["candidates"] else "") + \
+                    ". See \"Which record is this thread about?\" below."
+        L.append(f"- Thread {t['thread']} “{cell(t['subject'])}”: {where}")
+        for m in t["messages"]:
+            L.append(f"  - {m['call']} · {m['date']} · from {cell(m['from'])} ({m['side']}) · {m['source'] or 'no'} text"
+                     + (f" · {m['quoted_lines_removed']} quoted or signature line(s) removed" if m["quoted_lines_removed"] else ""))
+            if m["side"] == "unknown party" and t["record_id"]:
+                L.append("    - The sender's domain is neither the account's nor yours: values from this message are Check at most.")
+            if m.get("alt_mismatch"):
+                L.append("    - The plain-text part says things the HTML a person sees doesn't, so the visible HTML was read instead.")
+            if m["display_name_address"]:
+                L.append(f"    - The display name shows another address, {cell(m['display_name_address'])}, but the message came "
+                         f"from {cell(m['from'])}. Values from this message are Check.")
+        for x in t.get("ignored_record_ids", []):
+            L.append(f"  - Not used: {x['how']} {cell(x['record_id'])} in {x['call']}, from {cell(x['from'])}. Only a line from your "
+                     "own domains (`email.own_domains`) picks the record.")
+    L.append("")
+    if info["skipped"]:
+        L += ["Not read:", ""] + [f"- {cell(s['file'])}: {s['reason']}" for s in info["skipped"]] + [""]
+    if info["hidden_html"]:
+        L += ["Hidden text in HTML (not shown to a person reading the email, so never read):", ""]
+        L += [f"- {h['call']}: “{cell(h['text'])}”" for h in info["hidden_html"]] + [""]
+    if info["attachments"]:
+        saved = [x for x in info["attachments"] if x["saved_as"]]
+        skipped = [x for x in info["attachments"] if not x["saved_as"]]
+        L += ["Attachments were never opened. PDF, DOCX and HTML files are saved under new names in `attachments/`; the "
+              "email's own filename is shown only as text. To read one, run revops-doc-extract from its skill folder, "
+              "with `<out>` replaced by this output folder:", ""]
+        L += [f"- {x['call']} #{x['index']} “{cell(x['name'])}” → `{x['saved_as']}` ({x['bytes']:,} bytes): `{x['command']}`" for x in saved]
+        if skipped:
+            L += ["", "Attachments not saved:", ""]
+            L += [f"- {x['call']} #{x['index']} “{cell(x['name'])}”: {x['reason']}" for x in skipped]
+        L.append("")
+    return L
 
 
 # ---------- prep ----------
@@ -1061,12 +1271,12 @@ def run_rollback(a, cfg):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--calls", help="a call file (.json, .txt, .md) or a folder of them")
+    ap.add_argument("--calls", help="a call file (.json, .txt, .md, .eml) or a folder of them")
     ap.add_argument("--crm", choices=("csv", "salesforce", "hubspot"), default="csv")
     ap.add_argument("--records", help="the CRM export to read (csv CRM)")
     ap.add_argument("--fields", help="optional field dictionary CSV for --prep (field, label, type, picklist_values)")
     ap.add_argument("--config")
-    ap.add_argument("--proposals", help="the agent's readings: [{call, field, value, quote}]")
+    ap.add_argument("--proposals", help="the agent's readings: [{call, field, value, quote}], and threads: [{call, record_id}]")
     ap.add_argument("--prep", action="store_true", help="profile the CRM and propose a config in your own names, then stop")
     ap.add_argument("--apply", help="changes.approved.json: plan the approved changes (dry run unless --execute)")
     ap.add_argument("--rollback", help="rollback.json from an --execute run")

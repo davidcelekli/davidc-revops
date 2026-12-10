@@ -1,0 +1,457 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "revops-bench.key.v1",
+ "title": "revops-bench answer key v1 (one company)",
+ "description": "What the harness grades for one company. Written by lane B from the world model (never from a skill run) to bench/keys/<slug>.json. Each check names a skill run folder bench/out/<run_id>/<slug>/<skill>/<run>/ (run conventions in bench/schema/outputs.v1.json), a file in it, how to find the row/element (locate) and what to expect. Grading semantics for bench/adapter.py: (1) ran = the run's exit status matched the check's expectation (exit 0 unless locate.kind is exit_code) and output_file exists (not needed for exit_code) and, when given, the requires locate hits. If ran is false the check FAILS whatever expect says, so a decoy (hit false) can never pass on a crash. (2) hit = locate found a matching row/element (and, for json_value with equals, the value equalled it). (3) value = the located field normalised to a number: strip leading/trailing whitespace, currency symbols and codes, thousands separators (comma, space, apostrophe) and a trailing %; parenthesised numbers are negative; '' / null / unparsable -> null. Fields ending in _minor are integers in minor units: write expect.value in the same units as the field. Exact non-numeric values (dates, names, enums such as status or verdict) belong in locate.match, never in expect. String matching in match is exact after trimming whitespace; match_ci is case-insensitive exact; regex uses Python re.search. Messy checks are ordinary checks run on the messy export and graded against the world truth (the same expected value a clean export would give); there is no clean-twin run. Numeric checks all use one tolerance (rel_tol 0.005, the numeric shard's rubric tolerance); exact values go in locate.match.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "slug",
+  "as_of",
+  "world_fingerprint",
+  "tags",
+  "checks"
+ ],
+ "properties": {
+  "schema": {
+   "const": "revops-bench.key.v1"
+  },
+  "slug": {
+   "type": "string",
+   "pattern": "^[a-z][a-z0-9]+$"
+  },
+  "as_of": {
+   "type": "string",
+   "format": "date"
+  },
+  "world_fingerprint": {
+   "type": "string",
+   "description": "sha256 of the canonical world.json the key was derived from; the harness refuses a key whose fingerprint differs from the data's."
+  },
+  "tags": {
+   "$ref": "#/$defs/tags",
+   "description": "Company-level slice tags (copied onto every check)."
+  },
+  "checks": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/check"
+   },
+   "minItems": 1
+  }
+ },
+ "$defs": {
+  "skill": {
+   "enum": [
+    "pipeline-forecast",
+    "data-audit",
+    "icp-scoring",
+    "deal-desk",
+    "territories",
+    "renewals",
+    "deal-journeys",
+    "cpq",
+    "doc-extract",
+    "call-notes",
+    "claim-check",
+    "dashboards"
+   ]
+  },
+  "tags": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "motion",
+    "model",
+    "era",
+    "size_band",
+    "crm_style",
+    "currency"
+   ],
+   "properties": {
+    "motion": {
+     "enum": [
+      "plg",
+      "sales_led",
+      "hybrid"
+     ]
+    },
+    "model": {
+     "enum": [
+      "subscription",
+      "usage",
+      "hybrid",
+      "services",
+      "transactional",
+      "hardware_service"
+     ]
+    },
+    "era": {
+     "enum": [
+      "legacy",
+      "scale_up",
+      "ai_native"
+     ]
+    },
+    "size_band": {
+     "enum": [
+      "micro",
+      "small",
+      "mid",
+      "large",
+      "mega"
+     ]
+    },
+    "crm_style": {
+     "enum": [
+      "SF",
+      "HS",
+      "X"
+     ]
+    },
+    "currency": {
+     "enum": [
+      "single",
+      "multi"
+     ]
+    },
+    "archetype": {
+     "type": "string",
+     "description": "Key into bench/archetypes.json."
+    },
+    "messy_kind": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Messy kind for class=messy checks (world.v1 company.messy kinds)."
+    },
+    "doc_format": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "doc-extract format slice (pdf, docx, html, md, txt, firecrawl)."
+    },
+    "input_kind": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "call-notes input slice (note, transcript, json, eml)."
+    }
+   }
+  },
+  "check": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "skill",
+    "run",
+    "class",
+    "finding_type",
+    "plant_id",
+    "output_file",
+    "locate",
+    "expect",
+    "tags"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[a-z0-9]+-[A-Za-z0-9_.:-]+$",
+     "description": "<slug>-<rest>, unique across all keys; the case file name derives from it."
+    },
+    "skill": {
+     "$ref": "#/$defs/skill"
+    },
+    "run": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Run folder under <skill>/: 'main', a quote id or 'catalogue' (cpq), a document id (doc-extract), 'notes' or 'email' (call-notes), 'check' or 'pack' (claim-check), a source skill (dashboards)."
+    },
+    "class": {
+     "enum": [
+      "recall",
+      "decoy",
+      "messy",
+      "numeric",
+      "robust"
+     ],
+     "description": "Shard class. Plants of class 'hard' land in recall or decoy (by expected hit) with hard: true."
+    },
+    "hard": {
+     "type": "boolean",
+     "description": "From a hard-case plant (counted for coverage, sharded by class)."
+    },
+    "finding_type": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Coverage row key, same as the plant's finding_type."
+    },
+    "plant_id": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "World plant this check grades (null for generic checks such as dashboards exit 0)."
+    },
+    "output_file": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Path relative to the run folder; must be listed for that skill/run in outputs.v1.json (ignored by exit_code/no_traceback)."
+    },
+    "locate": {
+     "$ref": "#/$defs/locate"
+    },
+    "requires": {
+     "$ref": "#/$defs/locate",
+     "description": "Precondition: must hit (same output_file) or the check counts as not ran (fails). Use it on every hit:false check so a missing row/file can't pass a decoy (e.g. the contract's uplift.csv row exists)."
+    },
+    "expect": {
+     "$ref": "#/$defs/expect"
+    },
+    "tags": {
+     "$ref": "#/$defs/tags"
+    },
+    "known_gap": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "evals/README.md mismatch id or short reason; expected to fail at baseline, reported separately, 'improved' when it passes."
+    },
+    "note": {
+     "type": "string",
+     "description": "Human-readable reason, for the report only."
+    }
+   }
+  },
+  "match": {
+   "type": "object",
+   "description": "Column/key -> exact value (strings compared after trimming; numbers compared as numbers).",
+   "additionalProperties": {
+    "type": [
+     "string",
+     "number",
+     "boolean",
+     "null"
+    ]
+   }
+  },
+  "regex": {
+   "type": "object",
+   "description": "Column/key -> Python regex searched in that cell (e.g. reasons ~ 'close date pushed \\\\d+ times').",
+   "additionalProperties": {
+    "type": "string"
+   }
+  },
+  "locate": {
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "match"
+     ],
+     "description": "A CSV row: every match/match_ci/regex condition holds on the same row. field = column whose value is read (for numeric expects).",
+     "properties": {
+      "kind": {
+       "const": "csv_row"
+      },
+      "match": {
+       "$ref": "#/$defs/match"
+      },
+      "match_ci": {
+       "$ref": "#/$defs/match"
+      },
+      "regex": {
+       "$ref": "#/$defs/regex"
+      },
+      "field": {
+       "type": "string"
+      },
+      "unique": {
+       "type": "boolean",
+       "description": "More than one matching row makes hit false (default false)."
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "pointer",
+      "value"
+     ],
+     "description": "JSON array at pointer contains value (e.g. /traps/missed_window contains R-1001; /stalls/ids contains OPP-0102).",
+     "properties": {
+      "kind": {
+       "const": "json_contains"
+      },
+      "pointer": {
+       "type": "string",
+       "pattern": "^(/[^/]*)*$"
+      },
+      "value": {
+       "type": [
+        "string",
+        "number"
+       ]
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "pointer",
+      "match"
+     ],
+     "description": "JSON array of objects at pointer; an element where every match/regex holds. field = JSON pointer inside that element to read (e.g. /value in fields.json /fields elements).",
+     "properties": {
+      "kind": {
+       "const": "json_find"
+      },
+      "pointer": {
+       "type": "string",
+       "pattern": "^(/[^/]*)*$"
+      },
+      "match": {
+       "$ref": "#/$defs/match"
+      },
+      "match_ci": {
+       "$ref": "#/$defs/match"
+      },
+      "regex": {
+       "$ref": "#/$defs/regex"
+      },
+      "field": {
+       "type": "string",
+       "pattern": "^(/[^/]*)*$"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "pointer"
+     ],
+     "description": "Value at pointer exists (and equals 'equals' if given; or matches 'regex_value'). The value read is the pointed-to value.",
+     "properties": {
+      "kind": {
+       "const": "json_value"
+      },
+      "pointer": {
+       "type": "string",
+       "pattern": "^(/[^/]*)*$"
+      },
+      "equals": {
+       "type": [
+        "string",
+        "number",
+        "boolean",
+        "null"
+       ]
+      },
+      "regex_value": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind"
+     ],
+     "description": "output_file exists and is non-empty.",
+     "properties": {
+      "kind": {
+       "const": "file_exists"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "code"
+     ],
+     "description": "Process exit status: 0, or 'nonzero' (a clean refusal). hit = status matched AND stderr/stdout has no Python/Node traceback.",
+     "properties": {
+      "kind": {
+       "const": "exit_code"
+      },
+      "code": {
+       "enum": [
+        0,
+        "nonzero"
+       ]
+      },
+      "stdout_regex": {
+       "type": "string",
+       "description": "Optional regex the combined output must contain (e.g. 'not a readable PDF')."
+      }
+     }
+    }
+   ]
+  },
+  "expect": {
+   "oneOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "hit"
+     ],
+     "description": "recall/messy/robust: hit true; decoy: hit false. Prefer a positive decoy where an enum exists (locate flag == 'Within cap' with hit true) over an absence.",
+     "properties": {
+      "hit": {
+       "type": "boolean"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "value",
+      "rel_tol"
+     ],
+     "description": "numeric: |got - value| / max(|value|, 1e-9) <= rel_tol. The gradia rubric sees the relative error (expected 0, tolerance rel_tol).",
+     "properties": {
+      "value": {
+       "type": "number"
+      },
+      "rel_tol": {
+       "const": 0.005,
+       "description": "Fixed: one rubric tolerance per numeric shard (gradia takes one config per evaluate)."
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "at_least"
+     ],
+     "description": "Counter at locate is >= at_least (e.g. summary instruction_like_lines >= 1).",
+     "properties": {
+      "at_least": {
+       "type": "number"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

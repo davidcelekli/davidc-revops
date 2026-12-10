@@ -1,0 +1,532 @@
+{
+ "plants": [
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "pushed_3plus",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "pushed_once_decoy",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "aged_stage",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "aged_stage_decoy",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "close_date_passed",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "no_next_step",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "over_calling_rep",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "bias_decoy",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "class": "hard",
+   "count": 1,
+   "finding_type": "new_rep_small_sample",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "duplicate_account",
+   "skill": "data-audit"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "same_name_decoy",
+   "skill": "data-audit"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "parent_subsidiary_decoy",
+   "skill": "data-audit"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "orphan",
+   "skill": "data-audit"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "stale_deal",
+   "skill": "data-audit"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "stale_decoy",
+   "skill": "data-audit"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "lost_without_reason",
+   "skill": "data-audit"
+  },
+  {
+   "class": "hard",
+   "count": 1,
+   "finding_type": "duplicate_ids",
+   "skill": "data-audit"
+  },
+  {
+   "class": "hard",
+   "count": 1,
+   "finding_type": "cp1252_export",
+   "skill": "data-audit"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "true_fit_attributes",
+   "skill": "icp-scoring"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "prospect_tier",
+   "skill": "icp-scoring"
+  },
+  {
+   "class": "hard",
+   "count": 1,
+   "finding_type": "free_mail",
+   "skill": "icp-scoring"
+  },
+  {
+   "class": "decoy",
+   "count": 2,
+   "finding_type": "poor_fit_engaged_decoy",
+   "skill": "icp-scoring"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "under_approved_discount",
+   "skill": "deal-desk"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "approved_deep_decoy",
+   "skill": "deal-desk"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "bunching",
+   "skill": "deal-desk"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "uplift_setup",
+   "skill": "deal-desk"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "uplift_not_applied",
+   "skill": "deal-desk"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "underbilled",
+   "skill": "deal-desk"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "duplicate_invoice",
+   "skill": "deal-desk"
+  },
+  {
+   "class": "hard",
+   "count": 1,
+   "finding_type": "duplicate_invoice_in_progress",
+   "skill": "deal-desk"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "onetime_fee_decoy",
+   "skill": "deal-desk"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "credit_rebill_decoy",
+   "skill": "deal-desk"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "midterm_amendment_decoy",
+   "skill": "deal-desk"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "overloaded_book",
+   "skill": "territories"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "departed_rep_orphans",
+   "skill": "territories"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "capacity_gap",
+   "skill": "territories"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "locked_decoy",
+   "skill": "territories"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "ramping_decoy",
+   "skill": "territories"
+  },
+  {
+   "class": "hard",
+   "count": 1,
+   "finding_type": "small_peer_group",
+   "skill": "territories"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "in_band_decoy",
+   "skill": "territories"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "notice_trap",
+   "skill": "renewals"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "auto_renew_off_decoy",
+   "skill": "renewals"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "over_cap_uplift",
+   "skill": "renewals"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "uplift_at_cap_decoy",
+   "skill": "renewals"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "departed_champion",
+   "skill": "renewals"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "at_risk",
+   "skill": "renewals"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "healthy_dip_decoy",
+   "skill": "renewals"
+  },
+  {
+   "class": "hard",
+   "count": 1,
+   "finding_type": "contract_conflict",
+   "skill": "renewals"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "stage_stall",
+   "skill": "deal-journeys"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "long_silence",
+   "skill": "deal-journeys"
+  },
+  {
+   "class": "decoy",
+   "count": 2,
+   "finding_type": "quiet_decoy",
+   "skill": "deal-journeys"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "loop",
+   "skill": "deal-journeys"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "skipped_stage",
+   "skill": "deal-journeys"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "clean_path_decoy",
+   "params": {
+    "for": "loop"
+   },
+   "skill": "deal-journeys"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "clean_path_decoy",
+   "params": {
+    "for": "skipped_stage"
+   },
+   "skill": "deal-journeys"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "conversion_by_type",
+   "skill": "deal-journeys"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "quote_ready",
+   "skill": "cpq"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "needs_approval",
+   "skill": "cpq"
+  },
+  {
+   "class": "decoy",
+   "count": 2,
+   "finding_type": "at_limit_decoy",
+   "skill": "cpq"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "missing_values",
+   "skill": "cpq"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "problems",
+   "skill": "cpq"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "verify_intact",
+   "skill": "cpq"
+  },
+  {
+   "class": "decoy",
+   "count": 1,
+   "finding_type": "unit_min_decoy",
+   "skill": "cpq"
+  },
+  {
+   "class": "hard",
+   "count": 1,
+   "finding_type": "tampered",
+   "skill": "cpq"
+  },
+  {
+   "class": "recall",
+   "count": 2,
+   "finding_type": "catalogue_finding",
+   "skill": "cpq"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "document",
+   "params": {
+    "features": [
+     "late_fee"
+    ],
+    "format": "html"
+   },
+   "skill": "doc-extract"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "document",
+   "params": {
+    "features": [
+     "per_unit",
+     "omit_cap"
+    ],
+    "format": "md"
+   },
+   "skill": "doc-extract"
+  },
+  {
+   "class": "hard",
+   "count": 1,
+   "finding_type": "document",
+   "params": {
+    "features": [
+     "redline"
+    ],
+    "format": "docx"
+   },
+   "skill": "doc-extract"
+  },
+  {
+   "class": "robust",
+   "count": 1,
+   "finding_type": "document",
+   "params": {
+    "features": [
+     "hazard:truncated"
+    ],
+    "format": "pdf"
+   },
+   "skill": "doc-extract"
+  },
+  {
+   "class": "robust",
+   "count": 1,
+   "finding_type": "document",
+   "params": {
+    "features": [
+     "hazard:scanned_ocr"
+    ],
+    "format": "pdf"
+   },
+   "skill": "doc-extract"
+  },
+  {
+   "class": "hard",
+   "count": 1,
+   "finding_type": "document",
+   "params": {
+    "features": [
+     "hazard:cross_page_table",
+     "omit_cap"
+    ],
+    "format": "pdf"
+   },
+   "skill": "doc-extract"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "call_note",
+   "skill": "call-notes"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "call_transcript",
+   "skill": "call-notes"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "email_thread",
+   "skill": "call-notes"
+  },
+  {
+   "class": "decoy",
+   "count": 2,
+   "finding_type": "closed_record_held",
+   "skill": "call-notes"
+  },
+  {
+   "class": "hard",
+   "count": 1,
+   "finding_type": "ambiguous_record",
+   "skill": "call-notes"
+  },
+  {
+   "class": "hard",
+   "count": 1,
+   "finding_type": "spoofed_sender",
+   "skill": "call-notes"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "qbr",
+   "params": {
+    "refuse_pack": true
+   },
+   "skill": "claim-check"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "engagement_variables",
+   "skill": "deal-journeys"
+  },
+  {
+   "class": "recall",
+   "count": 1,
+   "finding_type": "pipeline_totals",
+   "skill": "pipeline-forecast"
+  }
+ ],
+ "slug": "tavishmere"
+}

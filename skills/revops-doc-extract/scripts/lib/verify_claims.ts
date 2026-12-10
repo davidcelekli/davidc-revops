@@ -9,7 +9,7 @@ import { answerAfter, negatedBefore, sentenceStart } from "./fields.ts";
 import { findAllLoose, findLoose, normalizeSpace } from "./loose.ts";
 import type { DocumentJson } from "./model.ts";
 import type { DateOrder, ValueType } from "./values.ts";
-import { finderFor, findDates, findMoney, findPaymentTerms, numbersIn } from "./values.ts";
+import { finderFor, findDates, findMoney, findPaymentTerms, findPaymentTermsText, numbersIn } from "./values.ts";
 
 export interface Claim {
   id: string;
@@ -145,7 +145,13 @@ export function valueInText(value: Claim["value"], text: string, type: ValueType
     const found = typed(text);
     if (kind === "payment_terms") {
       const want = normalizeSpace(asString).toLowerCase();
-      return found.some((m) => String(m.value).toLowerCase() === want) ? { ok: true, why: "" } : { ok: false, why: `no payment term equal to "${asString}" in the quote` };
+      if (found.some((m) => String(m.value).toLowerCase() === want)) return { ok: true, why: "" };
+      // A worded term ("Annual upfront") is checked as written: the quote must contain it after a payment label.
+      const label = /\bpayment(?:\s+terms?)?\s*[:\-–]\s*/i.exec(text);
+      const after = label === null ? "" : normalizeSpace(text.slice(label.index + label[0].length));
+      const worded = findPaymentTermsText(after)[0];
+      if (worded !== undefined && normalizeSpace(String(worded.value)).toLowerCase() === want) return { ok: true, why: "" };
+      return { ok: false, why: `no payment term equal to "${asString}" in the quote` };
     }
     const n = typeof value === "number" ? value : Number(asString.replace(/[^\d.+-]/g, ""));
     const match = found.find((m) => m.value === n);

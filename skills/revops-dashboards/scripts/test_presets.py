@@ -479,6 +479,9 @@ class Story(Base):
             if have(kind):
                 spec, _, html = self.preset(kind)
                 yield kind, spec, html
+        # a deal-desk run in four currencies: one chart per currency must still follow the story rules
+        spec, _, html = self.preset("deal_desk", os.path.join(HERE, "fixtures", "deal_desk_currencies"))
+        yield "deal_desk", spec, html
 
     def test_budget_and_sections(self):
         for kind, spec, html in self.presets_built():

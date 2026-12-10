@@ -45,6 +45,13 @@ error naming the key.
   and counted in the report.
 - **Exit stages** (won, lost or any of the words above) are left out of the stage funnel, stage
   order and days in stage, with or without a status column.
+- **Stage entries after a deal closed** (a won or lost deal's entries dated later than its close
+  date) are left out and counted: nothing after the outcome is part of the path, for stage order,
+  conversion, days in stage (median and Kaplan-Meier) and won vs lost paths alike. A deal whose
+  close date precedes all its history drops out of the stage tables. The report's data readiness
+  section gives the count; `pipeline_summary.json` has it under
+  `data_checks.dropped["stage entry after the deal closed"]`. Same rule and wording as
+  `revops-deal-journeys`.
 - **As-of date:** `--as-of`, else the latest date in the data. Every input is rebuilt as it stood on
   that day: deals created later are left out; deals closed later count as open at the stage they
   held then (stage history, else the latest snapshot, else "unknown at as-of"); open deals whose
@@ -63,6 +70,8 @@ error naming the key.
 - **Amounts:** currency symbols and codes, `%` and accounting parentheses are stripped. Only
   plain numbers (`1234.5`, `1,234.50`) are read; a value whose decimal separator is ambiguous
   (`1.234,50`, `120.001,20`) is a parse failure, reported and left blank, never guessed.
+  Prefixed dollars (A$, AU$, C$, CA$, US$, NZ$, HK$, S$, SG$, MX$, R$) are read like `$`; any
+  other letters before `$` (`ZZ$5`) are a parse failure.
 - **Columns:** one source column per field, chosen once per file. A deal with a blank amount stays
   blank; the script never falls back to another column (such as ARR) row by row. Headers that match
   no field are listed in the readiness section.

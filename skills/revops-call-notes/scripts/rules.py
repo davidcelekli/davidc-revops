@@ -104,8 +104,24 @@ def dates_in(sentence, call_date):
     return sorted(keep, key=lambda d: d["at"])
 
 
+# A$, C$, US$ ...: the prefixed dollar signs the renewals skill reads. Any other letters glued to $ (ZZ$5) are no amount.
+PREFIXED_DOLLAR = re.compile(r"(?<![A-Za-z])(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$", I)
+
+
+def dollars(text):
+    """text with every known prefixed dollar (A$, US$ ...) written as a plain $, so the cues before it still read."""
+    return PREFIXED_DOLLAR.sub("$", text)
+
+
+def glued(s, start):
+    """True when one or two letters sit right before the figure at start: an unknown prefix such as ZZ$. A longer
+    run (AUD$48,000) is a currency code and reads as before."""
+    m = re.search(r"(?<![A-Za-z])[A-Za-z]{1,2}\Z", s[:start])
+    return m is not None
+
+
 def parse_money(text):
-    m = re.fullmatch(r"\$\s?(\d[\d,]*(?:\.\d+)?)\s?([km])?", text.strip(), I)
+    m = re.fullmatch(r"\$\s?(\d[\d,]*(?:\.\d+)?)\s?([km])?", dollars(text.strip()), I)
     if not m:
         return None
     scale = (1e3 if m.group(2).lower() == "k" else 1e6) if m.group(2) else 1
@@ -184,6 +200,8 @@ RE_NOT_AMOUNT_NAMED = re.compile(r"\b(?:list(?: price)?|budget|rate card|sticker
 def amount_points(s, start, end, text):
     """Score one figure in a sentence as the yearly deal amount. Above zero: it reads as the yearly amount."""
     before, after = s[:start].lower(), s[end:].lower()
+    # "quoted us €971,000": a currency sign the figure doesn't carry still belongs to it, not to the words before.
+    before = re.sub(r"[€£¥]\s?\Z", "", before)
     yearly = bool(RE_YEARLY_AFTER.search(after))
     if not text.startswith("$") and not yearly:
         return None
@@ -206,9 +224,12 @@ def amount_points(s, start, end, text):
 
 def amount_rule(lst, rivals):
     best = None
-    for s in lst:
+    for quote in lst:
+        s = dollars(quote)
         for m in RE_MONEY.finditer(s):
             text = m.group(0)
+            if glued(s, m.start()):
+                continue
             n = parse_money(text if text.startswith("$") else "$" + text)
             if n is None:
                 continue
@@ -216,7 +237,7 @@ def amount_rule(lst, rivals):
             if points is None:
                 continue
             if points > 0 and (best is None or points > best["points"]):
-                best = {"points": points, "value": str(n), "quote": s}
+                best = {"points": points, "value": str(n), "quote": quote}
     if not best:
         return None
     rival = next((r for r in rivals if r and re.search(r"\b" + re.escape(r) + r"\b", best["quote"], I)), None)
@@ -543,7 +564,7 @@ def iso_date(text):
 
 
 def money(text):
-    m = re.fullmatch(r"\$?\s*(\d[\d,]*(?:\.\d+)?)\s*([km])?", str(text).strip(), I)
+    m = re.fullmatch(r"\$?\s*(\d[\d,]*(?:\.\d+)?)\s*([km])?", dollars(str(text).strip()), I)
     if not m:
         return None
     scale = (1e3 if m.group(2).lower() == "k" else 1e6) if m.group(2) else 1
@@ -728,9 +749,10 @@ def agent_checks(row, key):
         return
     if key == "amount":
         n = row["value"]
+        q = dollars(q)
         for m in RE_MONEY.finditer(q):
             text = m.group(0)
-            if parse_money(text if text.startswith("$") else "$" + text) != n:
+            if glued(q, m.start()) or parse_money(text if text.startswith("$") else "$" + text) != n:
                 continue
             before, after = q[:m.start()].lower(), q[m.end():].lower()
             if RE_NOT_AMOUNT_BEFORE.search(before) or RE_NOT_AMOUNT_AFTER.search(after) or RE_NOT_AMOUNT_NAMED.search(before):

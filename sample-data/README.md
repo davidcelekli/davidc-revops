@@ -12,6 +12,11 @@ free-mail checks have something to find. Each generator is deterministic: same s
 | `pipeline_opportunities.csv`, `pipeline_targets.csv`, `pipeline_stage_history.csv`, `pipeline_close_date_history.csv`, `pipeline_snapshots.csv`, `pipeline_forecast_calls.csv` | revops-pipeline-forecast | `tools/make_pipeline_data.py` |
 | `crm_opportunities.csv`, `crm_accounts.csv`, `crm_contacts.csv`, `crm_contact_roles.csv`, `crm_fields.csv`, `crm_users.csv`, `crm_stages.csv` | revops-data-audit | `tools/make_audit_data.py` |
 | `revenue_arr_movements.csv`, `revenue_arr_bridge.csv`, `revenue_retention.csv`, `revenue_closed_won_daily.csv`, `revenue_forecast_tiers.csv`, `revenue_targets.csv`, `revenue_pipeline_coverage.csv`, `revenue_at_risk.csv`, `journey_touchpoints.csv`, `journey_milestones.csv` | revops-dashboards (revenue overview) | `tools/make_revenue_data.py` |
+| `call_notes/`, `call_notes_records.csv`, `call_notes_fields.csv`, `call_notes_proposals.json` | revops-call-notes | written by hand |
+| `call_notes_email/` | revops-call-notes (email threads) | `tools/make_call_notes_email_data.py` |
+| `renewals/` | revops-renewals | `tools/make_renewals_data.py` |
+| `deal-journeys/` | revops-deal-journeys | `tools/make_deal_journeys_data.py` |
+| `claim-check/` | revops-claim-check | `tools/make_claim_check_data.py` |
 
 Each generator plants known problems (duplicates, discount clusters, a concentrated book, a
 late-moving forecaster and so on) so the reports have findings, and the tests check that each one

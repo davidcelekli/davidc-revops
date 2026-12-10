@@ -680,6 +680,14 @@ class OneTimeFees(unittest.TestCase):
                             "product": "Implementation", "quantity": "1", "net_price": "5000"}], BOOK_FEE, POLICY)["D1"]
         self.assertEqual(m.reconcile([d], self.inv(("2025-01-01", 5000)), POLICY, D(2026, 11, 30)), [])
 
+    def test_one_time_only_deal_billed_by_a_labelled_one_time_invoice_is_clean(self):
+        d = m.build_deals([{"deal_id": "D1", "status": "won", "contract_start": "2025-01-01", "term_months": "12",
+                            "product": "Implementation", "quantity": "1", "net_price": "5000"}], BOOK_FEE, POLICY)["D1"]
+        invs = [{"deal_id": "D1", "period_start": "2025-01-01", "amount": "5000", "charge_type": "one_time"}]
+        self.assertEqual(m.reconcile([d], invs, POLICY, D(2026, 11, 30)), [])
+        ex = m.reconcile([d], [], POLICY, D(2026, 11, 30))   # never billed at all is still caught
+        self.assertEqual([(e["check"], round(e["amount_at_stake"])) for e in ex], [("no invoice", 5000)])
+
     def test_charge_type_column_on_the_deal_line(self):
         book = [{"product": "Seat", "list_price": "1000"}, {"product": "Implementation", "list_price": "5000"}]
         self.assertEqual(self.won(book=book)["one_time"], 0)   # no unit, no charge type: recurring as before
@@ -1039,6 +1047,179 @@ class ReviewFixes(unittest.TestCase):
 
 
 @unittest.skipUnless(os.path.exists(os.path.join(SAMPLE, "deals.csv")), "sample data not generated")
+class AmendmentsAndHoles(unittest.TestCase):
+    """An amendment billed alongside the base, a skipped period mid-year, a duplicated top-up invoice."""
+    def won(self, **kw):
+        base = {"deal_id": "D1", "product": "Seat", "quantity": "10", "list_price": "1000", "net_price": "1000",
+                "discount_pct": "0", "status": "won", "contract_start": "2024-01-01", "term_months": "36"}
+        base.update(kw)
+        return m.build_deals([base], BOOK, POLICY)["D1"]
+
+    def inv(self, *rows):
+        return [{"deal_id": "D1", "invoice_id": f"I{i}", "period_start": p, "period_end": e, "amount": str(a)}
+                for i, (p, e, a) in enumerate(rows)]
+
+    def test_missing_uplift_with_amendment_in_the_year(self):
+        d = self.won(uplift_pct="5")
+        amend = [{"deal_id": "D1", "effective_date": "2025-07-01", "annual_change": "2000"}]
+        invs = self.inv(("2024-01-01", "2024-12-31", 10000), ("2025-01-01", "2025-12-31", 10000),
+                        ("2025-07-01", "2025-12-31", 1008.22))
+        ex = m.reconcile([d], invs, POLICY, D(2026, 1, 15), amend)
+        self.assertEqual([e["check"] for e in ex], ["uplift not applied"])
+        self.assertAlmostEqual(ex[0]["amount_at_stake"], 500, delta=5)
+
+    def test_missing_uplift_with_amendment_from_year_one(self):
+        d = self.won(uplift_pct="5")
+        amend = [{"deal_id": "D1", "effective_date": "2024-07-01", "annual_change": "2000"}]
+        invs = self.inv(("2024-01-01", "2024-12-31", 10000), ("2024-07-01", "2024-12-31", 1005.48),
+                        ("2025-01-01", "2025-12-31", 12000))
+        ex = m.reconcile([d], invs, POLICY, D(2026, 1, 15), amend)
+        self.assertEqual([e["check"] for e in ex], ["uplift not applied"])
+
+    def test_uplift_applied_with_amendment_is_clean(self):
+        d = self.won(uplift_pct="5")
+        amend = [{"deal_id": "D1", "effective_date": "2024-07-01", "annual_change": "2000"}]
+        invs = self.inv(("2024-01-01", "2024-12-31", 10000), ("2024-07-01", "2024-12-31", 1005.48),
+                        ("2025-01-01", "2025-12-31", 12500))
+        self.assertEqual(m.reconcile([d], invs, POLICY, D(2026, 1, 15), amend), [])
+
+    def quarters(self, starts, amount=2500):
+        rows = []
+        for s in starts:
+            ps = dt.date.fromisoformat(s)
+            rows.append((s, (m.add_months(ps, 3) - dt.timedelta(days=1)).isoformat(), amount))
+        return self.inv(*rows)
+
+    def test_skipped_quarter_in_the_year_in_progress(self):
+        d = self.won(contract_start="2025-04-01", term_months="24", payment_terms="quarterly")
+        invs = self.quarters(["2025-04-01", "2025-07-01", "2025-10-01", "2026-01-01", "2026-04-01", "2026-10-01"])
+        ex = m.reconcile([d], invs, POLICY, D(2026, 11, 30))
+        self.assertEqual([(e["check"], e["label"]) for e in ex], [("year 2 underbilled", "possible leakage")])
+        self.assertAlmostEqual(ex[0]["amount_at_stake"], 2500, delta=30)
+        self.assertIn("2026-07-01", ex[0]["detail"])
+
+    def test_quarters_up_to_date_are_clean(self):
+        d = self.won(contract_start="2025-04-01", term_months="24", payment_terms="quarterly")
+        invs = self.quarters(["2025-04-01", "2025-07-01", "2025-10-01", "2026-01-01", "2026-04-01", "2026-07-01",
+                              "2026-10-01"])
+        self.assertEqual(m.reconcile([d], invs, POLICY, D(2026, 11, 30)), [])
+
+    def test_duplicated_amendment_top_up_is_double_billing(self):
+        d = self.won(contract_start="2025-12-01", term_months="12")
+        amend = [{"deal_id": "D1", "effective_date": "2026-08-01", "annual_change": "3000"}]
+        invs = self.inv(("2025-12-01", "2026-11-30", 10000), ("2026-08-01", "2026-11-30", 1000),
+                        ("2026-08-01", "2026-11-30", 1000))
+        ex = m.reconcile([d], invs, POLICY, D(2026, 11, 30), amend)
+        self.assertEqual([e["check"] for e in ex], ["possible double billing"])
+        self.assertIn("I2", ex[0]["detail"])
+
+    def test_amendment_note_uses_the_deal_currency(self):
+        d = self.won(contract_start="2025-01-01", term_months="24")
+        amend = [{"deal_id": "D1", "effective_date": "2025-07-01", "annual_change": "3000", "currency": "EUR"}]
+        invs = [{"deal_id": "D1", "period_start": "2025-01-01", "period_end": "2025-12-31", "amount": "10000",
+                 "currency": "EUR"}]
+        ex = m.reconcile([d], invs, POLICY, D(2026, 1, 20), amend, run_currencies=("EUR",))
+        self.assertIn("amendment of EUR 3,000", ex[0]["detail"])
+        self.assertNotIn("$", ex[0]["detail"])
+
+    def months(self, nums, amount=1000, year=2026):
+        rows = []
+        for n in nums:
+            ps = D(year, n, 1)
+            rows.append((ps.isoformat(), (m.add_months(ps, 1) - dt.timedelta(days=1)).isoformat(), amount))
+        return self.inv(*rows)
+
+    def test_skipped_thirty_day_month_under_monthly_billing(self):
+        d = self.won(contract_start="2026-01-01", term_months="12", quantity="12", payment_terms="monthly")
+        invs = self.months([1, 2, 3, 4, 5, 7, 8, 9, 10])
+        ex = m.reconcile([d], invs, POLICY, D(2026, 10, 31))
+        self.assertEqual([e["check"] for e in ex], ["year 1 underbilled"])
+        self.assertIn("2026-06-01 to 2026-06-30", ex[0]["detail"])
+
+    def test_free_months_taken_mid_year_are_clean(self):
+        d = self.won(contract_start="2026-01-01", term_months="12", quantity="12", payment_terms="monthly",
+                     nonstandard_terms="free_months:2")
+        invs = self.months([1, 2, 3, 6, 7, 8, 9, 10])
+        self.assertEqual(m.reconcile([d], invs, POLICY, D(2026, 10, 31)), [])
+
+    def test_single_amendment_top_up_is_clean(self):
+        d = self.won(contract_start="2025-12-01", term_months="12")
+        amend = [{"deal_id": "D1", "effective_date": "2026-08-01", "annual_change": "3000"}]
+        invs = self.inv(("2025-12-01", "2026-11-30", 10000), ("2026-08-01", "2026-11-30", 1000))
+        self.assertEqual(m.reconcile([d], invs, POLICY, D(2026, 11, 30), amend), [])
+
+
+class ExpansionsBilledOnParent(unittest.TestCase):
+    """An amendment naming the deal that sold it (source_deal_id): that deal is billed on the parent."""
+    def deals(self, parent_start="2024-01-01", exp_start="2024-06-20"):
+        rows = [{"deal_id": "D1", "product": "Seat", "quantity": "10", "list_price": "1000", "net_price": "1000",
+                 "discount_pct": "0", "status": "won", "contract_start": parent_start, "term_months": "36"},
+                {"deal_id": "E1", "product": "Seat", "quantity": "6", "list_price": "1000", "net_price": "1000",
+                 "discount_pct": "0", "status": "won", "contract_start": exp_start, "term_months": "12"}]
+        return list(m.build_deals(rows, BOOK, POLICY).values())
+
+    def inv(self, *rows):
+        return [{"deal_id": "D1", "invoice_id": f"I{i}", "period_start": p, "period_end": e, "amount": str(a)}
+                for i, (p, e, a) in enumerate(rows)]
+
+    def amend(self, eff="2024-07-01", source="E1"):
+        return [{"deal_id": "D1", "effective_date": eff, "annual_change": "6000", "source_deal_id": source}]
+
+    def test_expansion_billed_through_the_parent_is_clean(self):
+        invs = self.inv(("2024-01-01", "2024-12-31", 10000), ("2024-07-01", "2024-12-31", 3016.39),
+                        ("2025-01-01", "2025-12-31", 16000))
+        self.assertEqual(m.reconcile(self.deals(), invs, POLICY, D(2025, 3, 1), self.amend()), [])
+
+    def test_missing_top_up_shows_on_the_expansion(self):
+        invs = self.inv(("2024-01-01", "2024-12-31", 10000), ("2025-01-01", "2025-12-31", 16000))
+        stats = {}
+        ex = m.reconcile(self.deals(), invs, POLICY, D(2025, 3, 1), self.amend(), stats)
+        self.assertEqual([(e["deal_id"], e["check"], e["label"]) for e in ex],
+                         [("E1", "amendment not invoiced", "possible leakage")])
+        self.assertAlmostEqual(ex[0]["amount_at_stake"], 3000, delta=5)   # six months of 6000 a year
+        self.assertIn("D1", ex[0]["detail"])
+        self.assertEqual(stats["billed_on_parent"], 1)
+
+    def test_missing_top_up_at_the_parent_start(self):
+        deals = self.deals(parent_start="2025-01-01", exp_start="2024-12-10")
+        invs = self.inv(("2025-01-01", "2025-12-31", 10000))
+        ex = m.reconcile(deals, invs, POLICY, D(2025, 6, 1), self.amend(eff="2025-01-01"))
+        self.assertEqual([(e["deal_id"], e["check"]) for e in ex], [("E1", "amendment not invoiced")])
+
+    def test_missing_uplift_on_the_parent_is_not_put_on_the_expansion(self):
+        deals = self.deals()
+        deals[0]["uplift_pct"] = "5"
+        invs = self.inv(("2024-01-01", "2024-12-31", 10000), ("2024-07-01", "2024-12-31", 3016.39),
+                        ("2025-01-01", "2025-12-31", 16000))
+        ex = m.reconcile(deals, invs, POLICY, D(2026, 1, 15), self.amend())
+        self.assertEqual([(e["deal_id"], e["check"]) for e in ex], [("D1", "uplift not applied")])
+
+    def test_without_the_column_nothing_changes(self):
+        invs = self.inv(("2024-01-01", "2024-12-31", 10000), ("2025-01-01", "2025-12-31", 16000))
+        ex = m.reconcile(self.deals(), invs, POLICY, D(2025, 3, 1), self.amend(source=""))
+        self.assertEqual(sorted((e["deal_id"], e["check"]) for e in ex),
+                         [("D1", "year 1 underbilled"), ("E1", "no invoice")])
+
+    def test_quarters_of_different_length_bill_the_same_rate(self):
+        # 90-, 91- and 92-day quarters bill the same; a one-month top-up of 6000 a year is 500
+        deals = self.deals(parent_start="2025-01-01", exp_start="2025-02-10")
+        invs = self.inv(("2025-01-01", "2025-03-31", 2500), ("2025-03-01", "2025-03-31", 500),
+                        ("2025-04-01", "2025-06-30", 4000), ("2025-07-01", "2025-09-30", 4000))
+        self.assertEqual(m.reconcile(deals, invs, POLICY, D(2025, 8, 1), self.amend(eff="2025-03-01")), [])
+        self.assertAlmostEqual(m.month_span(D(2025, 2, 1), D(2025, 3, 1)), 1.0)
+        self.assertAlmostEqual(m.month_span(D(2025, 1, 1), D(2025, 4, 1)), 3.0)
+        self.assertAlmostEqual(m.month_span(D(2025, 6, 1), D(2025, 6, 16)), 0.5)
+
+    def test_source_column_aliases(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = os.path.join(t, "a.csv")
+            with open(p, "w") as fh:
+                fh.write("deal_id,effective_date,annual_change,expansion_deal_id\nD1,2024-07-01,6000,E1\n")
+            rows, cols = m.read_table(p, "amendments")
+            self.assertEqual(rows[0]["source_deal_id"], "E1")
+            self.assertIn("source_deal_id", cols)
+
+
 class EndToEnd(unittest.TestCase):
     def test_sample_run_fires_the_new_checks(self):
         with tempfile.TemporaryDirectory() as d:

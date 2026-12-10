@@ -1,0 +1,167 @@
+# bench: a synthetic GTM benchmark for the twelve revops skills
+
+`bench/` tests every skill in this pack against 26 fictional companies. Each company is simulated from
+`max(founding, 2022-01-01)` to the fixed as-of date 2026-11-30: org chart, reps who are hired, ramp and
+leave, accounts, contacts, deals with stage and close-date history, weekly pipeline snapshots, quotes,
+contracts, invoices, an ARR bridge, health signals, contract documents, call notes, email threads and a
+QBR draft. Known findings ("plants"), look-alikes that must stay quiet ("decoys"), hard cases and messy
+data are written into each world on purpose. Each plant goes into an answer key when it is planted, so
+expected values come from the world model and never from running a skill.
+
+The pipeline is: **generate, export, audit, coverage, run skills, report, gate**. The gate fails when a
+skill gets worse than the frozen baseline.
+
+## The 26 companies
+
+All names, people and domains are invented. Company domains are `<slug>.example`. CRM styles: `SF` and
+`HS` follow the header and stage naming of the two most common CRM exports; `X` is custom naming.
+
+| Company | What it sells | Archetype | Model | Motion | Era | Size (staff) | CRM | Currency | Founded | Events with traces |
+|---|---|---|---|---|---|---|---|---|---|---|
+| lumenquay | AI-native agent platform | plg_usage | usage | plg | ai_native | small (60) | HS | USD | 2023 | 2024 pricing change; 2026 product launch |
+| vexarbor | AI-native legal copilot | hybrid_seat_usage | hybrid | hybrid | ai_native | small (140) | SF | USD | 2022 | 2025 layoff; 2025 pricing change |
+| oddfathom | Developer tools | plg_freemium | subscription | plg | ai_native | micro (35) | HS | USD | 2021 | 2025 first AEs |
+| thistlegrid | Cybersecurity | enterprise_saas | subscription | sales_led | scale_up | mid (900) | SF | USD, EUR, GBP | 2014 | 2024 acquisition; 2025 reorg |
+| marrowstack | Mega-tech cloud division (2% sample) | mega_tech_sample | usage | hybrid | legacy | mega (40,000) | X | USD, EUR, JPY, GBP | 2004 | 2023 territory carve; 2026 product launch |
+| ombrefield | Mega-tech productivity suite (sample) | mega_tech_sample | subscription | hybrid | legacy | mega (12,000) | SF | USD, JPY | 2009 | 2025 pricing change |
+| harrowgate | Industrial machinery | legacy_hardware_service | hardware_service | sales_led | legacy | large (5,200) | X | EUR | 1961 | 2024 product launch |
+| caskwell | Food distribution | legacy_transactional | transactional | sales_led | legacy | large (2,100) | X | USD | 1978 | 2025 ERP migration |
+| brindlemoor | Commercial insurance carrier | broker_channel | subscription | sales_led | legacy | large (3,000) | SF | GBP | 1949 | 2023 channel reorg |
+| pallisade | Commercial construction services | services_projects | services | sales_led | legacy | mid (650) | HS | AUD | 1992 | 2026 new segment |
+| quenby | Managed IT services | services_retainer | services | sales_led | legacy | small (220) | HS | CAD | 2006 | 2024 acquisition |
+| fernhollow | Marketing agency | services_projects | services | sales_led | scale_up | micro (28) | HS | USD | 2017 | 2025 lost client |
+| stroudline | Vertical SaaS (dental) | smb_inside_sales | subscription | hybrid | scale_up | mid (310) | SF | USD | 2013 | 2024 add-on launch; 2024 billing push |
+| tavishmere | Fintech payments API | usage_platform | usage | hybrid | scale_up | mid (480) | SF | USD, EUR | 2016 | 2025 minimum commits |
+| kestrelane | Healthtech EHR integration | enterprise_saas | subscription | sales_led | scale_up | mid (260) | SF | USD | 2015 | 2026 new segment |
+| glasswen | Climate and energy analytics | enterprise_saas | subscription | sales_led | scale_up | small (120) | HS | EUR | 2019 | 2025 layoff; 2025 pivot |
+| dunmarrow | Telecom wholesale | legacy_usage_contracts | usage | sales_led | legacy | large (8,000) | X | GBP, EUR | 1987 | 2024 tariff restructure |
+| ivorypike | Edtech | seasonal_edu | subscription | hybrid | scale_up | small (190) | HS | USD | 2012 | 2023 contract shift |
+| sablecourt | HR and payroll | channel_saas | subscription | sales_led | scale_up | mid (700) | SF | USD, MXN | 2010 | 2025 partner overhaul |
+| wrenhalt | Logistics marketplace | marketplace | transactional | plg | scale_up | mid (400) | X | EUR, PLN | 2018 | 2024 product launch |
+| corbelite | Semiconductor equipment | legacy_hardware_service | hardware_service | sales_led | legacy | mid (1,500) | X | USD, JPY, KRW | 1983 | 2026 demand spike |
+| nettlebank | Data infrastructure (open core) | usage_platform | usage | plg | scale_up | mid (330) | SF | USD | 2017 | 2025 licence change |
+| plumeroot | Biotech lab software | enterprise_saas | subscription | sales_led | scale_up | micro (45) | HS | CHF | 2020 | 2026 stage rename |
+| ashgrove | Robotics-as-a-service | hardware_usage_subscription | hybrid | sales_led | ai_native | small (90) | HS | USD | 2022 | 2025 contract shift |
+| brushkettle | Prosumer design and whiteboard tool | plg_freemium | subscription | plg | scale_up | small (85) | HS | EUR | 2019 | 2025 product launch |
+| slotmeadow | Scheduling and collaboration app | plg_freemium | subscription | plg | scale_up | mid (260) | SF | USD | 2016 | 2024 contract shift |
+
+`bench/roster.json` is the source of this table: backstories, departments, org-chart layers, customer
+profiles, messy-data kinds and the traces each event must leave. `bench/archetypes.json` holds the realism
+bands per archetype (win rate, median cycle, median discount, gross churn, rep attainment spread, fiscal-Q4
+share of bookings, ACV). `bench/fixtures/tiny/` is a hand-written three-account company (`tinmarsh`) for
+fast tests.
+
+## How to run
+
+Everything is Python 3.10 standard library (Node 22 built-ins render PDF and DOCX documents). Run from the
+repository root. Every step is deterministic: the same command twice writes byte-identical files.
+
+```sh
+# 1. Generate the worlds: bench/worlds/<slug>/world.json
+python3 bench/gen/world.py --all                 # or --only <slug>
+
+# 2. Export each skill's inputs and the answer keys:
+#    bench/data/<slug>/<skill>/..., bench/data/<slug>/manifest.json, bench/keys/<slug>.json
+python3 bench/gen/export_all.py
+
+# 3. Audit the data before any skill runs: bench/reports/audit/AUDIT.md + audit.json
+python3 bench/audit_world.py                     # exit 1 on any hard failure
+python3 bench/audit_world.py --slug lumenquay --skip-determinism   # quick look at one company
+
+# 4. Check coverage: bench/reports/coverage/COVERAGE.md + coverage.json
+python3 bench/coverage.py                        # exit 1 naming each short cell
+
+# 5-7. Run the skills, grade with gradia, gate against the baseline
+bench/gate.sh <run_id>                           # run_skills.py -> make_cases.py -> report.py -> gate.py
+BENCH_FREEZE=1 bench/gate.sh <run_id>            # freeze this run as the baseline instead
+```
+
+Steps 5 to 7 one at a time: `python3 bench/run_skills.py --run-id <id>` writes
+`bench/out/<id>/<slug>/<skill>/<run>/`; `python3 bench/make_cases.py --run-dir bench/out/<id>` shards the
+key checks into gradia datasets; `python3 bench/report.py --cases bench/out/<id>/cases --slot candidate`
+writes `bench/reports/<id>/REPORT.md` and `scorecard.json`; `python3 bench/gate.py --report
+bench/reports/<id>` passes or fails the run. Don't run the skills or the gate on data whose audit failed.
+
+### What the audit checks
+
+`audit_world.py` fails hard on any of these:
+
+- **Consistency:** the world validates against `schema/world.v1.json` and its foreign keys resolve.
+  Dates are ordered (created, then each stage, then close; ordered stage history; unbroken close-date
+  and field-change chains). Stored snapshots equal the world replayed to each snapshot date. Recurring
+  invoices, net of credit notes, match the contract rate month by month, allowing for amendments, uplift
+  and free months. The ARR bridge foots month to month and equals the active contracts at each month end.
+  Line items follow the price book. cpq total plants equal price-book arithmetic. Every document's ground
+  truth equals its own blocks and its contract, and the exported `ground_truth/<id>.json` equals the world.
+- **Exports and keys:** every row of an export traces to a world entity. Files the export manifest
+  declares are checked on their trace column. The key validates, its `world_fingerprint` equals the
+  world's sha256, every plant it grades exists, and every record id it names appears in the exports.
+- **Event traces:** every roster event is in the world with its traces, and every record a trace names
+  exists and is dated in the event's window. These kinds have their own detector: pricing change and
+  tariff restructure (a list-price step on the date), layoff (departures, with each traced record still
+  owned by a leaver or reassigned within 30 days), acquisition (acquired accounts plus near-duplicates),
+  reorg, territory carve, channel reorg and partner overhaul (new territories or owner changes), product
+  launch, add-on launch and minimum commits when the event names a SKU (never sold before the date),
+  stage rename (stage valid-from/to), lost client (a churn), licence change (churn spike), demand spike
+  (creation spike) and first AEs (no earlier AE hires). ERP migration, new segment, pivot, billing push
+  and contract shift only get the generic record-and-date check.
+- **Realism:** each band in `archetypes.json` fails outside the band and warns within 10% of an edge.
+  Below a minimum sample (for example fewer than 30 closed deals) it warns instead of judging.
+- **Privacy:** see below.
+- **Determinism:** `python3 bench/gen/world.py --only <slug> --out <tmp>` runs twice. Both outputs must
+  be byte-identical and equal to the committed world. `--gen-cmd` changes the command;
+  `--skip-determinism` skips this check.
+
+A break that shares a record with a registered plant of the matching kind is reported as `planted`, not
+failed. The rules are in `EXEMPT` at the top of the script; one example is a duplicate invoice planted for
+deal-desk.
+
+## When coverage is short
+
+`coverage.py` reads the keys and counts plants per skill and finding type. It checks the minimums from
+the design: 8 plants across 6 companies, 3 per motion and per era, one decoy per two plants, 2 decoys per
+company per skill, 3 per messy kind, 6 hard cases per skill, the doc-format, call-notes input,
+cpq-status and claim-verdict minimums, and a dashboard per company per source skill. Each short cell is
+printed with up to three companies that could host the missing plant: they match the slice, are allowed
+by the host rules, and carry the fewest plants of that kind so far.
+
+To fix a short cell:
+
+1. Plant plans live in `bench/plants/<slug>.json`. `bench/gen/plan_plants.py` writes them (one entry per
+   finding type per company, plus company-specific hard cases). Add or change the entry for a suggested
+   company in `plan_for()` there and rerun `python3 bench/gen/plan_plants.py`. The planters in
+   `bench/gen/plants.py` carry out each entry. If no company fits, add one to `bench/roster.json`.
+2. Regenerate that company (`python3 bench/gen/world.py --only <slug>`), re-export it
+   (`python3 bench/gen/export_all.py`), then run the audit and coverage again. A planter that cannot fit a
+   company's data writes a skip to `bench/worlds/<slug>/generation_log.json` instead of planting a weak
+   case. Look there when a planned entry does not show up in the key.
+3. Never hand-edit `bench/worlds/`, `bench/data/` or `bench/keys/`; they are regenerated outputs.
+
+Some cells cannot exist for an archetype. cp1252 exports, for example, are planted only at the four
+companies whose roster messy kinds include cp1252, so a hybrid or ai_native cp1252 cell is impossible.
+Those go in `bench/coverage_exemptions.json` with a reason. `cells` entries lower a minimum; `hosts`
+entries keep unsuitable companies out of the suggestions. Coverage lists any exemption that matches no
+cell, so stale entries get noticed.
+
+## What is gradia and what is ours
+
+- **gradia** is an external evaluation harness, checked out as `gradia-main` next to this repository
+  (`report.py --gradia DIR` or `GRADIA_HOME` points elsewhere).
+  It has no licence file, so nothing is copied from it and nothing is written inside it. The bench calls
+  two of its files by path: `gradia/agent_eval.py` (it runs each case through `bench/adapter.py:grade`)
+  and `gradia/evaluation_checks.py` (it scores candidate against baseline). It is used only in steps 5
+  to 7.
+- **Ours** (MIT, like the rest of the pack) is everything under `bench/`: the schema, roster, archetypes,
+  generator, exporters, keys, audit, coverage, harness, adapter, report and gate.
+
+## Privacy
+
+- Every company, person, product and customer is invented. Names are built from syllables, and the
+  audit checks them against a blocklist of real brand names.
+- Every domain is `*.example`. The only exception is contact and prospect addresses on generic free-mail
+  providers (`gmail.com`, `outlook.com`, `yahoo.com`), which the ICP and data-audit free-mail checks need.
+  Their local part must be built from that contact's own fictional name.
+- The audit fails on any other real-looking domain or e-mail address, on secret-like strings (API keys,
+  tokens, private keys, high-entropy blobs) and on a short list of forbidden internal project names (kept
+  ROT13-encoded in the script so the names never appear in the repository).
+- Nothing in the bench calls the network.

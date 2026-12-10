@@ -52,6 +52,7 @@ ALIASES = {
     "gtm_share_pct": ["gtm_share_pct", "gtm_share", "sales_headcount_pct"],
     "arr": ["arr", "acv", "annual_contract_value"],
     "nrr_pct": ["nrr_pct", "nrr", "net_revenue_retention", "ndr"],
+    "lifetime_revenue": ["lifetime_revenue", "total_revenue", "ltv", "lifetime_value", "total_billed"],
     "status": ["status", "customer_status"],
     "churn_reason": ["churn_reason", "cancellation_reason"],
     "lost_reason": ["lost_reason", "closed_lost_reason", "loss_reason", "reason_lost"],
@@ -64,7 +65,7 @@ ALIASES = {
     "current_arr": ["current_arr"],
     "potential_arr": ["potential_arr", "arr_potential"],
 }
-NUMERIC = {"employees": "count", "arr": "num", "nrr_pct": "num", "gtm_share_pct": "num", "sales_cycle_days": "num"}
+NUMERIC = {"employees": "count", "arr": "num", "nrr_pct": "num", "lifetime_revenue": "num", "gtm_share_pct": "num", "sales_cycle_days": "num"}
 
 # Candidate attributes: name -> (source field, family). One attribute per family is used, except
 # tech, where up to two tools may be used. Families stop near-duplicates being counted twice.
@@ -253,9 +254,13 @@ def match_customer(domain, idx):
     return None
 
 
+# A$, C$, US$ ...: the prefixed dollar signs the renewals skill reads; other letters before $ stay and fail to read
+PREFIXED_DOLLAR = re.compile(r"(?i)(?<![A-Za-z])(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$")
+
+
 def num(v):
     try:
-        return float(str(v).replace(",", "").replace("$", "").replace("%", "").strip())
+        return float(PREFIXED_DOLLAR.sub("$", str(v)).replace(",", "").replace("$", "").replace("%", "").strip())
     except (TypeError, ValueError):
         return None
 
@@ -420,16 +425,18 @@ def label_training(customers, lost, rules, cfg, has_status=True):
     active_ids = {id(c) for c in active}
     churned = [c for c in customers if id(c) not in active_ids]
     n_act = max(1, len(active))
-    has = {f: sum(1 for c in active if num(c.get(f)) is not None) for f in ("nrr_pct", "arr")}
+    has = {f: sum(1 for c in active if num(c.get(f)) is not None) for f in ("nrr_pct", "arr", "lifetime_revenue")}
     if has["nrr_pct"] >= 0.6 * n_act:
         outcome = "nrr_pct"
     elif has["arr"] >= 0.6 * n_act:
         outcome = "arr"
+    elif has["lifetime_revenue"] >= 0.6 * n_act:
+        outcome = "lifetime_revenue"   # project, services and one-off sales: lifetime revenue stands in for ARR
     elif has_status and churned:
         outcome = "retention"
     else:
-        raise InputError("no outcome field: the customer file needs NRR %, ARR, or a status column that "
-                         "marks churned customers, so best customers can be told from the rest")
+        raise InputError("no outcome field: the customer file needs NRR %, ARR, lifetime revenue, or a status "
+                         "column that marks churned customers, so best customers can be told from the rest")
 
     def key(c):
         o, a, s = num(c.get(outcome)), num(c.get("arr")), num(c.get("sales_cycle_days"))
@@ -1273,7 +1280,7 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
         L.append(f"\n**Warning:** {w}")
     if not has_lost:
         L.append("\nNo lost-deals file: confidence is lower, and win-rate checks are not assessed.")
-    outcome_text = {"nrr_pct": "**NRR**", "arr": "**ARR**",
+    outcome_text = {"nrr_pct": "**NRR**", "arr": "**ARR**", "lifetime_revenue": "**lifetime revenue**",
                     "retention": "**retention** (active vs churned)"}[notes["outcome_field"]]
     L += ["", "## Data used", "",
           f"- Customers: {notes['active']} active, {notes['churned']} churned. Lost deals: {notes['lost']}."]

@@ -1,0 +1,143 @@
+{
+ "schema_version": 1,
+ "document": {
+  "name": "rowan_order_form.pdf",
+  "sha256": "made-up sample"
+ },
+ "schema_source": "templates/fields.json",
+ "fields": [
+  {
+   "name": "customer_name",
+   "type": "text",
+   "status": "found",
+   "candidates": 1,
+   "display": "Rowan",
+   "value": "Rowan",
+   "page": 1,
+   "text": "Customer: Rowan",
+   "confidence": "exact-label"
+  },
+  {
+   "name": "order_date",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "start_date",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "end_date",
+   "type": "date",
+   "status": "found",
+   "candidates": 1,
+   "display": "2027-05-31",
+   "value": "2027-05-31",
+   "page": 3,
+   "confidence": "weak",
+   "text": "the term runs until May 31, 2027 unless extended",
+   "flags": [
+    "running_text: the value sits inside a sentence, not after a label"
+   ]
+  },
+  {
+   "name": "renewal_date",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "term_length",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "list_price",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "net_price",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "discount",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "arr",
+   "type": "money",
+   "status": "found",
+   "candidates": 1,
+   "display": "33000.00",
+   "value": "33000.00",
+   "currency": "USD",
+   "page": 1,
+   "text": "Annual Fee: $33,000.00",
+   "confidence": "exact-label"
+  },
+  {
+   "name": "total_contract_value",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "payment_terms",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "auto_renewal",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "notice_period",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "price_uplift_cap",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "free_months",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "non_standard_clauses",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  }
+ ],
+ "derived": [],
+ "derived_skipped": [],
+ "date_order": "ambiguous",
+ "ignored_on_instruction_like_lines": 0,
+ "deleted_values": [],
+ "summary": {
+  "found": 3,
+  "not_found": 14,
+  "not_assessed": 0,
+  "weak": 0,
+  "with_conflicts": 0
+ }
+}

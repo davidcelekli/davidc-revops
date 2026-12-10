@@ -9,6 +9,7 @@ Not legal, tax or accounting advice. Every exception below is *possible* and nee
 - Deals file: 244 rows, 160 deals, closed 2025-01-07 to 2026-10-03.
 - Expected columns missing: none.
 - Duplicate deal and product lines: 0.
+- Date order, decided once per file from all its date columns: deals no day/month dates (ISO or month names), nothing to decide; invoices no day/month dates (ISO or month names), nothing to decide.
 
 ## Rule checks
 

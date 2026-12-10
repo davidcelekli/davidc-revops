@@ -1,0 +1,59 @@
+{
+ "currency": "CAD",
+ "customer": {
+  "billing_address": "4 Example Wharf, Toronto",
+  "billing_contact": "Hana Ostrow",
+  "billing_email": "ap@brackwell.example",
+  "company_number": "BF-0091",
+  "name": "Brackwell Foods Ltd",
+  "phone": "555-0101",
+  "po_number": "PO-BF-2027-01",
+  "registered_address": "4 Example Wharf, Toronto",
+  "tax_id": "EX-TAX-0091"
+ },
+ "lines": [
+  {
+   "discount_percent": "20",
+   "quantity": "1",
+   "sku": "PLAT-CORE"
+  },
+  {
+   "quantity": "40",
+   "sku": "SEAT"
+  }
+ ],
+ "name": "Order form: Brackwell Foods expansion",
+ "signatories": [
+  {
+   "email": "hana.ostrow@brackwell.example",
+   "name": "Hana Ostrow",
+   "role": "client",
+   "title": "CFO"
+  },
+  {
+   "email": "lisette.brann@tinmarsh.example",
+   "name": "Lisette Brann",
+   "role": "provider",
+   "title": "VP Sales"
+  }
+ ],
+ "start_on": "2027-01-01",
+ "template": "order_form",
+ "term_months": 12,
+ "values": {
+  "agreement_date": "2024-12-10",
+  "billing_frequency": "Annually in advance",
+  "data_region": "Canada",
+  "entities_covered": "Brackwell Foods Ltd only",
+  "offer_expires": "2026-12-31",
+  "order_number": "Q-2027-0001",
+  "payment_method": "Bank transfer",
+  "payment_terms": "Net 30",
+  "permitted_users": "Up to 40 named users",
+  "remittance_details": "Bank details are printed on each invoice",
+  "seller_address": "9 Sample Row, Toronto",
+  "seller_legal_name": "Tinmarsh Analytics Inc.",
+  "seller_name": "Tinmarsh Analytics",
+  "use_case": "Freight and inventory reporting"
+ }
+}

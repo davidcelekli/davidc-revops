@@ -1,0 +1,2332 @@
+{
+  "claims": [
+    {
+      "id": "bookings_qtd",
+      "text": "**Situation.** Q4 bookings stand at $1.22M, 41% of the $2.97M target, with one month of the quarter left.",
+      "metric": "bookings won to date",
+      "value": "$1.22M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.won"
+      }
+    },
+    {
+      "id": "bookings_attainment",
+      "text": "**Situation.** Q4 bookings stand at $1.22M, 41% of the $2.97M target, with one month of the quarter left.",
+      "metric": "bookings vs target",
+      "value": "41%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "agg": "ratio",
+        "numerator": {
+          "json": "examples/pipeline-forecast/pipeline_summary.json",
+          "path": "coverage.current.won"
+        },
+        "denominator": {
+          "json": "examples/pipeline-forecast/pipeline_summary.json",
+          "path": "coverage.current.target"
+        },
+        "scale": 100
+      }
+    },
+    {
+      "id": "bookings_target",
+      "text": "**Situation.** Q4 bookings stand at $1.22M, 41% of the $2.97M target, with one month of the quarter left.",
+      "metric": "bookings target",
+      "value": "$2.97M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.target"
+      }
+    },
+    {
+      "id": "commit_close_rate",
+      "text": "Deals marked Commit have closed 72% of the time against a 90% goal, so the commit roll-up overstates what will land.",
+      "metric": "commit close rate",
+      "value": "72%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "commit_quality.rate",
+        "scale": 100
+      }
+    },
+    {
+      "id": "commit_close_goal",
+      "text": "Deals marked Commit have closed 72% of the time against a 90% goal, so the commit roll-up overstates what will land.",
+      "metric": "commit close goal",
+      "value": "90%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "config.commit_close_goal",
+        "scale": 100
+      }
+    },
+    {
+      "id": "next_open_pipeline",
+      "text": "Next quarter has $1.25M of open pipeline against a $3.27M target, 0.38x coverage.",
+      "metric": "open pipeline",
+      "value": "$1.25M",
+      "unit": "currency",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.next.open_pipeline"
+      }
+    },
+    {
+      "id": "next_target",
+      "text": "Next quarter has $1.25M of open pipeline against a $3.27M target, 0.38x coverage.",
+      "metric": "bookings target",
+      "value": "$3.27M",
+      "unit": "currency",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.next.target"
+      }
+    },
+    {
+      "id": "next_coverage",
+      "text": "Next quarter has $1.25M of open pipeline against a $3.27M target, 0.38x coverage.",
+      "metric": "coverage",
+      "value": "0.38x",
+      "unit": "multiple",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.next.total"
+      }
+    },
+    {
+      "id": "under_approved",
+      "text": "36 won deals carried a discount above their approval level.",
+      "metric": "won deals above their approval level",
+      "value": "36",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/deal-desk/deal_desk_summary.json",
+        "path": "rule_counts.under_approved"
+      }
+    },
+    {
+      "id": "forecast_stage_weighted",
+      "text": "**Resolution.** Hold the forecast at the stage-weighted $4.65M and rebuild next quarter's pipeline before January.",
+      "metric": "forecast: stage-weighted",
+      "value": "$4.65M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.rows[method=stage-weighted].amount",
+        "period_path": "forecast.current.period"
+      }
+    },
+    {
+      "id": "forecast_stage_weighted_2",
+      "text": "Run a commit scrub on every deal in Commit with no buyer meeting booked (VP Sales, by 2026-12-12). Expected result: a commit call that matches the stage-weighted $4.65M.",
+      "metric": "forecast: stage-weighted",
+      "value": "$4.65M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.rows[method=stage-weighted].amount",
+        "period_path": "forecast.current.period"
+      }
+    },
+    {
+      "id": "next_gap",
+      "text": "Launch a pipeline-generation sprint for 2027-Q1 (Head of Marketing, by 2027-01-15). Expected result: close the $6.81M pipeline gap.",
+      "metric": "pipeline gap",
+      "value": "$6.81M",
+      "unit": "currency",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.next.gap"
+      }
+    },
+    {
+      "id": "bookings_qtd_2",
+      "text": "Bookings 2026-Q4 to date | $1.22M | $2.97M | 41%",
+      "metric": "bookings won to date",
+      "value": "$1.22M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.won"
+      }
+    },
+    {
+      "id": "bookings_target_2",
+      "text": "Bookings 2026-Q4 to date | $1.22M | $2.97M | 41%",
+      "metric": "bookings target",
+      "value": "$2.97M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.target"
+      }
+    },
+    {
+      "id": "bookings_attainment_2",
+      "text": "Bookings 2026-Q4 to date | $1.22M | $2.97M | 41%",
+      "metric": "bookings vs target",
+      "value": "41%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "agg": "ratio",
+        "numerator": {
+          "json": "examples/pipeline-forecast/pipeline_summary.json",
+          "path": "coverage.current.won"
+        },
+        "denominator": {
+          "json": "examples/pipeline-forecast/pipeline_summary.json",
+          "path": "coverage.current.target"
+        },
+        "scale": 100
+      }
+    },
+    {
+      "id": "forecast_stage_weighted_3",
+      "text": "Forecast 2026-Q4, stage-weighted | $4.65M | $2.97M | 157%",
+      "metric": "forecast: stage-weighted",
+      "value": "$4.65M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.rows[method=stage-weighted].amount",
+        "period_path": "forecast.current.period"
+      }
+    },
+    {
+      "id": "bookings_target_3",
+      "text": "Forecast 2026-Q4, stage-weighted | $4.65M | $2.97M | 157%",
+      "metric": "bookings target",
+      "value": "$2.97M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.target"
+      }
+    },
+    {
+      "id": "forecast_vs_target",
+      "text": "Forecast 2026-Q4, stage-weighted | $4.65M | $2.97M | 157%",
+      "metric": "stage-weighted forecast vs target",
+      "value": "157%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "agg": "ratio",
+        "numerator": {
+          "json": "examples/pipeline-forecast/pipeline_summary.json",
+          "path": "forecast.current.rows[method=stage-weighted].amount",
+          "period_path": "forecast.current.period"
+        },
+        "denominator": {
+          "json": "examples/pipeline-forecast/pipeline_summary.json",
+          "path": "coverage.current.target"
+        },
+        "scale": 100
+      }
+    },
+    {
+      "id": "arr_end",
+      "text": "ARR at the end of 2026-Q4 | $10.03M | $10.53M | 95%",
+      "metric": "ARR",
+      "value": "$10.03M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "end"
+      }
+    },
+    {
+      "id": "arr_target",
+      "text": "ARR at the end of 2026-Q4 | $10.03M | $10.53M | 95%",
+      "metric": "ARR target",
+      "value": "$10.53M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_targets.csv",
+        "period_column": "period",
+        "agg": "value",
+        "measure": "target",
+        "filter": {
+          "metric": "arr"
+        }
+      }
+    },
+    {
+      "id": "arr_attainment",
+      "text": "ARR at the end of 2026-Q4 | $10.03M | $10.53M | 95%",
+      "metric": "ARR vs target",
+      "value": "95%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "agg": "ratio",
+        "scale": 100,
+        "numerator": {
+          "file": "sample-data/revenue_arr_bridge.csv",
+          "period_column": "quarter",
+          "measure": "end",
+          "agg": "value"
+        },
+        "denominator": {
+          "file": "sample-data/revenue_targets.csv",
+          "period_column": "period",
+          "filter": {
+            "metric": "arr"
+          },
+          "measure": "target",
+          "agg": "value"
+        }
+      }
+    },
+    {
+      "id": "arr_net_new",
+      "text": "Net new ARR 2026-Q4 | $692k | $944k | 73%",
+      "metric": "net new ARR",
+      "value": "$692k",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "net_new"
+      }
+    },
+    {
+      "id": "net_new_target",
+      "text": "Net new ARR 2026-Q4 | $692k | $944k | 73%",
+      "metric": "net new ARR target",
+      "value": "$944k",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_targets.csv",
+        "period_column": "period",
+        "agg": "value",
+        "measure": "target",
+        "filter": {
+          "metric": "net_new_arr"
+        }
+      }
+    },
+    {
+      "id": "net_new_attainment",
+      "text": "Net new ARR 2026-Q4 | $692k | $944k | 73%",
+      "metric": "net new ARR vs target",
+      "value": "73%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "agg": "ratio",
+        "scale": 100,
+        "numerator": {
+          "file": "sample-data/revenue_arr_bridge.csv",
+          "period_column": "quarter",
+          "measure": "net_new",
+          "agg": "value"
+        },
+        "denominator": {
+          "file": "sample-data/revenue_targets.csv",
+          "period_column": "period",
+          "filter": {
+            "metric": "net_new_arr"
+          },
+          "measure": "target",
+          "agg": "value"
+        }
+      }
+    },
+    {
+      "id": "nrr",
+      "text": "Net revenue retention 2026-Q4 | 102.5% | 105.0% | -",
+      "metric": "net revenue retention",
+      "value": "102.5%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_retention.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "nrr_pct"
+      }
+    },
+    {
+      "id": "nrr_target",
+      "text": "Net revenue retention 2026-Q4 | 102.5% | 105.0% | -",
+      "metric": "net revenue retention target",
+      "value": "105.0%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_targets.csv",
+        "period_column": "period",
+        "agg": "value",
+        "measure": "target",
+        "filter": {
+          "metric": "nrr_pct"
+        }
+      }
+    },
+    {
+      "id": "forecast_low",
+      "text": "Scenario range for 2026-Q4: $4.28M (rep commit roll-up) to $5.65M (best case roll-up). This is a scenario range built from rep categories, not a statistical interval.",
+      "metric": "forecast: commit roll-up",
+      "value": "$4.28M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.low"
+      }
+    },
+    {
+      "id": "forecast_high",
+      "text": "Scenario range for 2026-Q4: $4.28M (rep commit roll-up) to $5.65M (best case roll-up). This is a scenario range built from rep categories, not a statistical interval.",
+      "metric": "forecast: best case roll-up",
+      "value": "$5.65M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.high"
+      }
+    },
+    {
+      "id": "forecast_stage_weighted_4",
+      "text": "Stage-weighted forecast $4.65M; rep call $4.19M.",
+      "metric": "forecast: stage-weighted",
+      "value": "$4.65M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.rows[method=stage-weighted].amount",
+        "period_path": "forecast.current.period"
+      }
+    },
+    {
+      "id": "forecast_rep_call",
+      "text": "Stage-weighted forecast $4.65M; rep call $4.19M.",
+      "metric": "forecast: rep call",
+      "value": "$4.19M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.rows[method=rep call].amount",
+        "period_path": "forecast.current.period"
+      }
+    },
+    {
+      "id": "sim_p10",
+      "text": "Simulated P10 to P90: $4.24M to $5.07M from 10,000 seeded runs of the open deals: a model range, not back-tested.",
+      "metric": "simulated P10",
+      "value": "$4.24M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.simulation.p10"
+      }
+    },
+    {
+      "id": "sim_p90",
+      "text": "Simulated P10 to P90: $4.24M to $5.07M from 10,000 seeded runs of the open deals: a model range, not back-tested.",
+      "metric": "simulated P90",
+      "value": "$5.07M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.simulation.p90"
+      }
+    },
+    {
+      "id": "sim_runs",
+      "text": "Simulated P10 to P90: $4.24M to $5.07M from 10,000 seeded runs of the open deals: a model range, not back-tested.",
+      "metric": "simulation runs",
+      "value": "10,000",
+      "unit": "number",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.simulation.runs"
+      }
+    },
+    {
+      "id": "bookings_target_4",
+      "text": "Target for 2026-Q4: $2.97M.",
+      "metric": "bookings target",
+      "value": "$2.97M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.target"
+      }
+    },
+    {
+      "id": "commit_close_rate_2",
+      "text": "Deals marked Commit have closed 72% of the time (95% CI 64% to 78%, n=145) against a 90% goal.",
+      "metric": "commit close rate",
+      "value": "72%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "commit_quality.rate",
+        "scale": 100
+      }
+    },
+    {
+      "id": "commit_low",
+      "text": "Deals marked Commit have closed 72% of the time (95% CI 64% to 78%, n=145) against a 90% goal.",
+      "metric": "commit close rate interval low",
+      "value": "64%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "commit_quality.low",
+        "scale": 100
+      }
+    },
+    {
+      "id": "commit_high",
+      "text": "Deals marked Commit have closed 72% of the time (95% CI 64% to 78%, n=145) against a 90% goal.",
+      "metric": "commit close rate interval high",
+      "value": "78%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "commit_quality.high",
+        "scale": 100
+      }
+    },
+    {
+      "id": "commit_n",
+      "text": "Deals marked Commit have closed 72% of the time (95% CI 64% to 78%, n=145) against a 90% goal.",
+      "metric": "commit deals",
+      "value": "145",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "commit_quality.n"
+      }
+    },
+    {
+      "id": "commit_close_goal_2",
+      "text": "Deals marked Commit have closed 72% of the time (95% CI 64% to 78%, n=145) against a 90% goal.",
+      "metric": "commit close goal",
+      "value": "90%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "config.commit_close_goal",
+        "scale": 100
+      }
+    },
+    {
+      "id": "bookings_qtd_3",
+      "text": "Won so far in 2026-Q4: $1.22M against a $2.97M target.",
+      "metric": "bookings won to date",
+      "value": "$1.22M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.won"
+      }
+    },
+    {
+      "id": "bookings_target_5",
+      "text": "Won so far in 2026-Q4: $1.22M against a $2.97M target.",
+      "metric": "bookings target",
+      "value": "$2.97M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.target"
+      }
+    },
+    {
+      "id": "open_pipeline",
+      "text": "Open pipeline closing in 2026-Q4: $5.00M, 2.86x of what is left to win; your own conversion needs 2.47x.",
+      "metric": "open pipeline",
+      "value": "$5.00M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.open_pipeline"
+      }
+    },
+    {
+      "id": "coverage_to_go",
+      "text": "Open pipeline closing in 2026-Q4: $5.00M, 2.86x of what is left to win; your own conversion needs 2.47x.",
+      "metric": "coverage of what is left to win",
+      "value": "2.86x",
+      "unit": "multiple",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.to_go"
+      }
+    },
+    {
+      "id": "coverage_needed",
+      "text": "Open pipeline closing in 2026-Q4: $5.00M, 2.86x of what is left to win; your own conversion needs 2.47x.",
+      "metric": "coverage needed at own conversion",
+      "value": "2.47x",
+      "unit": "multiple",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.target_coverage"
+      }
+    },
+    {
+      "id": "next_open_pipeline_2",
+      "text": "2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $6.81M more pipeline is needed at your conversion.",
+      "metric": "open pipeline",
+      "value": "$1.25M",
+      "unit": "currency",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.next.open_pipeline"
+      }
+    },
+    {
+      "id": "next_target_2",
+      "text": "2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $6.81M more pipeline is needed at your conversion.",
+      "metric": "bookings target",
+      "value": "$3.27M",
+      "unit": "currency",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.next.target"
+      }
+    },
+    {
+      "id": "next_coverage_2",
+      "text": "2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $6.81M more pipeline is needed at your conversion.",
+      "metric": "coverage",
+      "value": "0.38x",
+      "unit": "multiple",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.next.total"
+      }
+    },
+    {
+      "id": "next_gap_2",
+      "text": "2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $6.81M more pipeline is needed at your conversion.",
+      "metric": "pipeline gap",
+      "value": "$6.81M",
+      "unit": "currency",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.next.gap"
+      }
+    },
+    {
+      "id": "win_rate",
+      "text": "Win rate over the trailing year: 20% (95% CI 18% to 23%, n=736).",
+      "metric": "win rate",
+      "value": "20%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "win_rate.used_count",
+        "scale": 100
+      }
+    },
+    {
+      "id": "win_rate_low",
+      "text": "Win rate over the trailing year: 20% (95% CI 18% to 23%, n=736).",
+      "metric": "win rate interval low",
+      "value": "18%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "win_rate.used_low",
+        "scale": 100
+      }
+    },
+    {
+      "id": "win_rate_high",
+      "text": "Win rate over the trailing year: 20% (95% CI 18% to 23%, n=736).",
+      "metric": "win rate interval high",
+      "value": "23%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "win_rate.used_high",
+        "scale": 100
+      }
+    },
+    {
+      "id": "win_rate_n",
+      "text": "Win rate over the trailing year: 20% (95% CI 18% to 23%, n=736).",
+      "metric": "win rate deals",
+      "value": "736",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "win_rate.used_n"
+      }
+    },
+    {
+      "id": "arr_new",
+      "text": "New | $455k",
+      "metric": "new ARR",
+      "value": "$455k",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "new"
+      }
+    },
+    {
+      "id": "arr_expansion",
+      "text": "Expansion | $371k",
+      "metric": "expansion ARR",
+      "value": "$371k",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "expansion"
+      }
+    },
+    {
+      "id": "arr_contraction",
+      "text": "Contraction | -$102k",
+      "metric": "contraction ARR",
+      "value": "-$102k",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "contraction",
+        "scale": -1
+      }
+    },
+    {
+      "id": "arr_churn",
+      "text": "Churn | -$32k",
+      "metric": "churned ARR",
+      "value": "-$32k",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "churn",
+        "scale": -1
+      }
+    },
+    {
+      "id": "arr_net_new_2",
+      "text": "Total net new ARR | $692k",
+      "metric": "net new ARR",
+      "value": "$692k",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "net_new"
+      }
+    },
+    {
+      "id": "arr_start",
+      "text": "ARR moved from $9.34M to $10.03M in 2026-Q4.",
+      "metric": "ARR at quarter start",
+      "value": "$9.34M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "start"
+      }
+    },
+    {
+      "id": "arr_end_2",
+      "text": "ARR moved from $9.34M to $10.03M in 2026-Q4.",
+      "metric": "ARR",
+      "value": "$10.03M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "end"
+      }
+    },
+    {
+      "id": "nrr_2",
+      "text": "Net revenue retention in 2026-Q4: 102.5% against a 105.0% target; gross revenue retention 98.6% against 92.0%.",
+      "metric": "net revenue retention",
+      "value": "102.5%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_retention.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "nrr_pct"
+      }
+    },
+    {
+      "id": "nrr_target_2",
+      "text": "Net revenue retention in 2026-Q4: 102.5% against a 105.0% target; gross revenue retention 98.6% against 92.0%.",
+      "metric": "net revenue retention target",
+      "value": "105.0%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_targets.csv",
+        "period_column": "period",
+        "agg": "value",
+        "measure": "target",
+        "filter": {
+          "metric": "nrr_pct"
+        }
+      }
+    },
+    {
+      "id": "grr",
+      "text": "Net revenue retention in 2026-Q4: 102.5% against a 105.0% target; gross revenue retention 98.6% against 92.0%.",
+      "metric": "gross revenue retention",
+      "value": "98.6%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_retention.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "grr_pct"
+      }
+    },
+    {
+      "id": "grr_target",
+      "text": "Net revenue retention in 2026-Q4: 102.5% against a 105.0% target; gross revenue retention 98.6% against 92.0%.",
+      "metric": "gross revenue retention target",
+      "value": "92.0%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_targets.csv",
+        "period_column": "period",
+        "agg": "value",
+        "measure": "target",
+        "filter": {
+          "metric": "grr_pct"
+        }
+      }
+    },
+    {
+      "id": "logos_churned",
+      "text": "Logos churned: 2 of 174 customers at the start of the quarter.",
+      "metric": "logos churned",
+      "value": "2",
+      "unit": "number",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_retention.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "logos_churned"
+      }
+    },
+    {
+      "id": "logos_start",
+      "text": "Logos churned: 2 of 174 customers at the start of the quarter.",
+      "metric": "logos at quarter start",
+      "value": "174",
+      "unit": "number",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_retention.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "logos_start"
+      }
+    },
+    {
+      "id": "arr_at_risk",
+      "text": "ARR lost or contracting so far in 2026-Q4: $134k across 11 accounts.",
+      "metric": "ARR lost or contracting",
+      "value": "$134k",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_at_risk.csv",
+        "period_column": "month",
+        "measure": "arr_lost",
+        "agg": "sum"
+      }
+    },
+    {
+      "id": "at_risk_accounts",
+      "text": "ARR lost or contracting so far in 2026-Q4: $134k across 11 accounts.",
+      "metric": "accounts losing or contracting ARR",
+      "value": "11",
+      "unit": "number",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_at_risk.csv",
+        "period_column": "month",
+        "agg": "count"
+      }
+    },
+    {
+      "id": "aged_flagged",
+      "text": "23 open deals have sat in their stage for more than twice the usual time; 8 were pushed out of the quarter.",
+      "metric": "deals aged past twice the stage median",
+      "value": "23",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "aging.flag"
+      }
+    },
+    {
+      "id": "slipped_out",
+      "text": "23 open deals have sat in their stage for more than twice the usual time; 8 were pushed out of the quarter.",
+      "metric": "deals pushed out of the quarter",
+      "value": "8",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "slippage.out_of_quarter"
+      }
+    },
+    {
+      "id": "source_share",
+      "text": "83% of open pipeline comes from one source (Inbound).",
+      "metric": "open pipeline from one source",
+      "value": "83%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "by_source.concentrated.share",
+        "scale": 100
+      }
+    },
+    {
+      "id": "source_name",
+      "text": "83% of open pipeline comes from one source (Inbound).",
+      "kind": "label",
+      "metric": "concentrated lead source",
+      "value": "Inbound",
+      "unit": "label",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "by_source.concentrated.source"
+      }
+    },
+    {
+      "id": "under_approved_2",
+      "text": "36 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.",
+      "metric": "won deals above their approval level",
+      "value": "36",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/deal-desk/deal_desk_summary.json",
+        "path": "rule_counts.under_approved"
+      }
+    },
+    {
+      "id": "won_deals",
+      "text": "36 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.",
+      "metric": "won deals checked",
+      "value": "110",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/deal-desk/deal_desk_summary.json",
+        "path": "won_deals"
+      }
+    },
+    {
+      "id": "price_errors",
+      "text": "36 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.",
+      "metric": "deals with price errors",
+      "value": "15",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/deal-desk/deal_desk_summary.json",
+        "path": "rule_counts.price_errors"
+      }
+    },
+    {
+      "id": "weighted_discount",
+      "text": "36 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.",
+      "metric": "weighted average discount",
+      "value": "14.4%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/deal-desk/deal_desk_summary.json",
+        "path": "discounts.weighted_discount"
+      }
+    },
+    {
+      "id": "audit_issues",
+      "text": "CRM data audit: 137 open issues across 23 checks.",
+      "metric": "CRM data issues",
+      "value": "137",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/data-audit/audit_summary.json",
+        "path": "issue_counts",
+        "agg": "sum"
+      }
+    },
+    {
+      "id": "audit_issue_types",
+      "text": "CRM data audit: 137 open issues across 23 checks.",
+      "metric": "CRM data checks with issues",
+      "value": "23",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/data-audit/audit_summary.json",
+        "path": "issue_counts",
+        "agg": "count"
+      }
+    },
+    {
+      "id": "rebalance_segments",
+      "text": "2 of 3 territory segments need rebalancing.",
+      "metric": "territory segments to rebalance",
+      "value": "2",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/territories/territories_summary.json",
+        "path": "balance.before",
+        "filter": {
+          "verdict": "rebalance"
+        },
+        "agg": "count"
+      }
+    },
+    {
+      "id": "territory_segments",
+      "text": "2 of 3 territory segments need rebalancing.",
+      "metric": "territory segments",
+      "value": "3",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/territories/territories_summary.json",
+        "path": "balance.before",
+        "agg": "count"
+      }
+    }
+  ],
+  "deck_claims": [
+    {
+      "id": "deck_bookings_qtd",
+      "text": "Q4 bookings stand at $1.22M, 41% of the $2.97M target, with one month of the quarter left.",
+      "metric": "bookings won to date",
+      "value": "$1.22M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.won"
+      }
+    },
+    {
+      "id": "deck_bookings_attainment",
+      "text": "Q4 bookings stand at $1.22M, 41% of the $2.97M target, with one month of the quarter left.",
+      "metric": "bookings vs target",
+      "value": "41%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "agg": "ratio",
+        "numerator": {
+          "json": "examples/pipeline-forecast/pipeline_summary.json",
+          "path": "coverage.current.won"
+        },
+        "denominator": {
+          "json": "examples/pipeline-forecast/pipeline_summary.json",
+          "path": "coverage.current.target"
+        },
+        "scale": 100
+      }
+    },
+    {
+      "id": "deck_bookings_target",
+      "text": "Q4 bookings stand at $1.22M, 41% of the $2.97M target, with one month of the quarter left.",
+      "metric": "bookings target",
+      "value": "$2.97M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.target"
+      }
+    },
+    {
+      "id": "deck_commit_close_rate",
+      "text": "Deals marked Commit have closed 72% of the time against a 90% goal, so the commit roll-up overstates what will land.",
+      "metric": "commit close rate",
+      "value": "72%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "commit_quality.rate",
+        "scale": 100
+      }
+    },
+    {
+      "id": "deck_commit_close_goal",
+      "text": "Deals marked Commit have closed 72% of the time against a 90% goal, so the commit roll-up overstates what will land.",
+      "metric": "commit close goal",
+      "value": "90%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "config.commit_close_goal",
+        "scale": 100
+      }
+    },
+    {
+      "id": "deck_next_open_pipeline",
+      "text": "Next quarter has $1.25M of open pipeline against a $3.27M target, 0.38x coverage.",
+      "metric": "open pipeline",
+      "value": "$1.25M",
+      "unit": "currency",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.next.open_pipeline"
+      }
+    },
+    {
+      "id": "deck_next_target",
+      "text": "Next quarter has $1.25M of open pipeline against a $3.27M target, 0.38x coverage.",
+      "metric": "bookings target",
+      "value": "$3.27M",
+      "unit": "currency",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.next.target"
+      }
+    },
+    {
+      "id": "deck_next_coverage",
+      "text": "Next quarter has $1.25M of open pipeline against a $3.27M target, 0.38x coverage.",
+      "metric": "coverage",
+      "value": "0.38x",
+      "unit": "multiple",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.next.total"
+      }
+    },
+    {
+      "id": "deck_under_approved",
+      "text": "36 won deals carried a discount above their approval level.",
+      "metric": "won deals above their approval level",
+      "value": "36",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/deal-desk/deal_desk_summary.json",
+        "path": "rule_counts.under_approved"
+      }
+    },
+    {
+      "id": "deck_forecast_stage_weighted",
+      "text": "Hold the forecast at the stage-weighted $4.65M and rebuild next quarter's pipeline before January.",
+      "metric": "forecast: stage-weighted",
+      "value": "$4.65M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.rows[method=stage-weighted].amount",
+        "period_path": "forecast.current.period"
+      }
+    },
+    {
+      "id": "deck_forecast_stage_weighted_2",
+      "text": "Run a commit scrub on every deal in Commit with no buyer meeting booked (VP Sales, by 2026-12-12). Expected result: a commit call that matches the stage-weighted $4.65M.",
+      "metric": "forecast: stage-weighted",
+      "value": "$4.65M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.rows[method=stage-weighted].amount",
+        "period_path": "forecast.current.period"
+      }
+    },
+    {
+      "id": "deck_next_gap",
+      "text": "Launch a pipeline-generation sprint for 2027-Q1 (Head of Marketing, by 2027-01-15). Expected result: close the $6.81M pipeline gap.",
+      "metric": "pipeline gap",
+      "value": "$6.81M",
+      "unit": "currency",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.next.gap"
+      }
+    },
+    {
+      "id": "deck_bookings_qtd_2",
+      "text": "$1.22M",
+      "metric": "bookings won to date",
+      "value": "$1.22M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.won"
+      }
+    },
+    {
+      "id": "deck_bookings_target_2",
+      "text": "$2.97M",
+      "metric": "bookings target",
+      "value": "$2.97M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.target"
+      }
+    },
+    {
+      "id": "deck_bookings_attainment_2",
+      "text": "41%",
+      "metric": "bookings vs target",
+      "value": "41%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "agg": "ratio",
+        "numerator": {
+          "json": "examples/pipeline-forecast/pipeline_summary.json",
+          "path": "coverage.current.won"
+        },
+        "denominator": {
+          "json": "examples/pipeline-forecast/pipeline_summary.json",
+          "path": "coverage.current.target"
+        },
+        "scale": 100
+      }
+    },
+    {
+      "id": "deck_forecast_stage_weighted_3",
+      "text": "$4.65M",
+      "metric": "forecast: stage-weighted",
+      "value": "$4.65M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.rows[method=stage-weighted].amount",
+        "period_path": "forecast.current.period"
+      }
+    },
+    {
+      "id": "deck_bookings_target_3",
+      "text": "$2.97M",
+      "metric": "bookings target",
+      "value": "$2.97M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.target"
+      }
+    },
+    {
+      "id": "deck_forecast_vs_target",
+      "text": "157%",
+      "metric": "stage-weighted forecast vs target",
+      "value": "157%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "agg": "ratio",
+        "numerator": {
+          "json": "examples/pipeline-forecast/pipeline_summary.json",
+          "path": "forecast.current.rows[method=stage-weighted].amount",
+          "period_path": "forecast.current.period"
+        },
+        "denominator": {
+          "json": "examples/pipeline-forecast/pipeline_summary.json",
+          "path": "coverage.current.target"
+        },
+        "scale": 100
+      }
+    },
+    {
+      "id": "deck_arr_end",
+      "text": "$10.03M",
+      "metric": "ARR",
+      "value": "$10.03M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "end"
+      }
+    },
+    {
+      "id": "deck_arr_target",
+      "text": "$10.53M",
+      "metric": "ARR target",
+      "value": "$10.53M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_targets.csv",
+        "period_column": "period",
+        "agg": "value",
+        "measure": "target",
+        "filter": {
+          "metric": "arr"
+        }
+      }
+    },
+    {
+      "id": "deck_arr_attainment",
+      "text": "95%",
+      "metric": "ARR vs target",
+      "value": "95%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "agg": "ratio",
+        "scale": 100,
+        "numerator": {
+          "file": "sample-data/revenue_arr_bridge.csv",
+          "period_column": "quarter",
+          "measure": "end",
+          "agg": "value"
+        },
+        "denominator": {
+          "file": "sample-data/revenue_targets.csv",
+          "period_column": "period",
+          "filter": {
+            "metric": "arr"
+          },
+          "measure": "target",
+          "agg": "value"
+        }
+      }
+    },
+    {
+      "id": "deck_arr_net_new",
+      "text": "$692k",
+      "metric": "net new ARR",
+      "value": "$692k",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "net_new"
+      }
+    },
+    {
+      "id": "deck_net_new_target",
+      "text": "$944k",
+      "metric": "net new ARR target",
+      "value": "$944k",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_targets.csv",
+        "period_column": "period",
+        "agg": "value",
+        "measure": "target",
+        "filter": {
+          "metric": "net_new_arr"
+        }
+      }
+    },
+    {
+      "id": "deck_net_new_attainment",
+      "text": "73%",
+      "metric": "net new ARR vs target",
+      "value": "73%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "agg": "ratio",
+        "scale": 100,
+        "numerator": {
+          "file": "sample-data/revenue_arr_bridge.csv",
+          "period_column": "quarter",
+          "measure": "net_new",
+          "agg": "value"
+        },
+        "denominator": {
+          "file": "sample-data/revenue_targets.csv",
+          "period_column": "period",
+          "filter": {
+            "metric": "net_new_arr"
+          },
+          "measure": "target",
+          "agg": "value"
+        }
+      }
+    },
+    {
+      "id": "deck_nrr",
+      "text": "102.5%",
+      "metric": "net revenue retention",
+      "value": "102.5%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_retention.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "nrr_pct"
+      }
+    },
+    {
+      "id": "deck_nrr_target",
+      "text": "105.0%",
+      "metric": "net revenue retention target",
+      "value": "105.0%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_targets.csv",
+        "period_column": "period",
+        "agg": "value",
+        "measure": "target",
+        "filter": {
+          "metric": "nrr_pct"
+        }
+      }
+    },
+    {
+      "id": "deck_forecast_low",
+      "text": "Scenario range for 2026-Q4: $4.28M (rep commit roll-up) to $5.65M (best case roll-up). This is a scenario range built from rep categories, not a statistical interval.",
+      "metric": "forecast: commit roll-up",
+      "value": "$4.28M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.low"
+      }
+    },
+    {
+      "id": "deck_forecast_high",
+      "text": "Scenario range for 2026-Q4: $4.28M (rep commit roll-up) to $5.65M (best case roll-up). This is a scenario range built from rep categories, not a statistical interval.",
+      "metric": "forecast: best case roll-up",
+      "value": "$5.65M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.high"
+      }
+    },
+    {
+      "id": "deck_forecast_stage_weighted_4",
+      "text": "Stage-weighted forecast $4.65M; rep call $4.19M.",
+      "metric": "forecast: stage-weighted",
+      "value": "$4.65M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.rows[method=stage-weighted].amount",
+        "period_path": "forecast.current.period"
+      }
+    },
+    {
+      "id": "deck_forecast_rep_call",
+      "text": "Stage-weighted forecast $4.65M; rep call $4.19M.",
+      "metric": "forecast: rep call",
+      "value": "$4.19M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.rows[method=rep call].amount",
+        "period_path": "forecast.current.period"
+      }
+    },
+    {
+      "id": "deck_sim_p10",
+      "text": "Simulated P10 to P90: $4.24M to $5.07M from 10,000 seeded runs of the open deals: a model range, not back-tested.",
+      "metric": "simulated P10",
+      "value": "$4.24M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.simulation.p10"
+      }
+    },
+    {
+      "id": "deck_sim_p90",
+      "text": "Simulated P10 to P90: $4.24M to $5.07M from 10,000 seeded runs of the open deals: a model range, not back-tested.",
+      "metric": "simulated P90",
+      "value": "$5.07M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.simulation.p90"
+      }
+    },
+    {
+      "id": "deck_sim_runs",
+      "text": "Simulated P10 to P90: $4.24M to $5.07M from 10,000 seeded runs of the open deals: a model range, not back-tested.",
+      "metric": "simulation runs",
+      "value": "10,000",
+      "unit": "number",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "forecast.current.simulation.runs"
+      }
+    },
+    {
+      "id": "deck_bookings_target_4",
+      "text": "Target for 2026-Q4: $2.97M.",
+      "metric": "bookings target",
+      "value": "$2.97M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.target"
+      }
+    },
+    {
+      "id": "deck_commit_close_rate_2",
+      "text": "Deals marked Commit have closed 72% of the time (95% CI 64% to 78%, n=145) against a 90% goal.",
+      "metric": "commit close rate",
+      "value": "72%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "commit_quality.rate",
+        "scale": 100
+      }
+    },
+    {
+      "id": "deck_commit_low",
+      "text": "Deals marked Commit have closed 72% of the time (95% CI 64% to 78%, n=145) against a 90% goal.",
+      "metric": "commit close rate interval low",
+      "value": "64%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "commit_quality.low",
+        "scale": 100
+      }
+    },
+    {
+      "id": "deck_commit_high",
+      "text": "Deals marked Commit have closed 72% of the time (95% CI 64% to 78%, n=145) against a 90% goal.",
+      "metric": "commit close rate interval high",
+      "value": "78%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "commit_quality.high",
+        "scale": 100
+      }
+    },
+    {
+      "id": "deck_commit_n",
+      "text": "Deals marked Commit have closed 72% of the time (95% CI 64% to 78%, n=145) against a 90% goal.",
+      "metric": "commit deals",
+      "value": "145",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "commit_quality.n"
+      }
+    },
+    {
+      "id": "deck_commit_close_goal_2",
+      "text": "Deals marked Commit have closed 72% of the time (95% CI 64% to 78%, n=145) against a 90% goal.",
+      "metric": "commit close goal",
+      "value": "90%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "config.commit_close_goal",
+        "scale": 100
+      }
+    },
+    {
+      "id": "deck_bookings_qtd_3",
+      "text": "Won so far in 2026-Q4: $1.22M against a $2.97M target.",
+      "metric": "bookings won to date",
+      "value": "$1.22M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.won"
+      }
+    },
+    {
+      "id": "deck_bookings_target_5",
+      "text": "Won so far in 2026-Q4: $1.22M against a $2.97M target.",
+      "metric": "bookings target",
+      "value": "$2.97M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.target"
+      }
+    },
+    {
+      "id": "deck_open_pipeline",
+      "text": "Open pipeline closing in 2026-Q4: $5.00M, 2.86x of what is left to win; your own conversion needs 2.47x.",
+      "metric": "open pipeline",
+      "value": "$5.00M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.open_pipeline"
+      }
+    },
+    {
+      "id": "deck_coverage_to_go",
+      "text": "Open pipeline closing in 2026-Q4: $5.00M, 2.86x of what is left to win; your own conversion needs 2.47x.",
+      "metric": "coverage of what is left to win",
+      "value": "2.86x",
+      "unit": "multiple",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.current.to_go"
+      }
+    },
+    {
+      "id": "deck_coverage_needed",
+      "text": "Open pipeline closing in 2026-Q4: $5.00M, 2.86x of what is left to win; your own conversion needs 2.47x.",
+      "metric": "coverage needed at own conversion",
+      "value": "2.47x",
+      "unit": "multiple",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.target_coverage"
+      }
+    },
+    {
+      "id": "deck_next_open_pipeline_2",
+      "text": "2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $6.81M more pipeline is needed at your conversion.",
+      "metric": "open pipeline",
+      "value": "$1.25M",
+      "unit": "currency",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.next.open_pipeline"
+      }
+    },
+    {
+      "id": "deck_next_target_2",
+      "text": "2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $6.81M more pipeline is needed at your conversion.",
+      "metric": "bookings target",
+      "value": "$3.27M",
+      "unit": "currency",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.next.target"
+      }
+    },
+    {
+      "id": "deck_next_coverage_2",
+      "text": "2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $6.81M more pipeline is needed at your conversion.",
+      "metric": "coverage",
+      "value": "0.38x",
+      "unit": "multiple",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.next.total"
+      }
+    },
+    {
+      "id": "deck_next_gap_2",
+      "text": "2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $6.81M more pipeline is needed at your conversion.",
+      "metric": "pipeline gap",
+      "value": "$6.81M",
+      "unit": "currency",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "coverage.next.gap"
+      }
+    },
+    {
+      "id": "deck_win_rate",
+      "text": "Win rate over the trailing year: 20% (95% CI 18% to 23%, n=736).",
+      "metric": "win rate",
+      "value": "20%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "win_rate.used_count",
+        "scale": 100
+      }
+    },
+    {
+      "id": "deck_win_rate_low",
+      "text": "Win rate over the trailing year: 20% (95% CI 18% to 23%, n=736).",
+      "metric": "win rate interval low",
+      "value": "18%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "win_rate.used_low",
+        "scale": 100
+      }
+    },
+    {
+      "id": "deck_win_rate_high",
+      "text": "Win rate over the trailing year: 20% (95% CI 18% to 23%, n=736).",
+      "metric": "win rate interval high",
+      "value": "23%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "win_rate.used_high",
+        "scale": 100
+      }
+    },
+    {
+      "id": "deck_win_rate_n",
+      "text": "Win rate over the trailing year: 20% (95% CI 18% to 23%, n=736).",
+      "metric": "win rate deals",
+      "value": "736",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "win_rate.used_n"
+      }
+    },
+    {
+      "id": "deck_arr_new",
+      "text": "$455k",
+      "metric": "new ARR",
+      "value": "$455k",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "new"
+      }
+    },
+    {
+      "id": "deck_arr_expansion",
+      "text": "$371k",
+      "metric": "expansion ARR",
+      "value": "$371k",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "expansion"
+      }
+    },
+    {
+      "id": "deck_arr_contraction",
+      "text": "-$102k",
+      "metric": "contraction ARR",
+      "value": "-$102k",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "contraction",
+        "scale": -1
+      }
+    },
+    {
+      "id": "deck_arr_churn",
+      "text": "-$32k",
+      "metric": "churned ARR",
+      "value": "-$32k",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "churn",
+        "scale": -1
+      }
+    },
+    {
+      "id": "deck_arr_net_new_2",
+      "text": "$692k",
+      "metric": "net new ARR",
+      "value": "$692k",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "net_new"
+      }
+    },
+    {
+      "id": "deck_arr_start",
+      "text": "ARR moved from $9.34M to $10.03M in 2026-Q4.",
+      "metric": "ARR at quarter start",
+      "value": "$9.34M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "start"
+      }
+    },
+    {
+      "id": "deck_arr_end_2",
+      "text": "ARR moved from $9.34M to $10.03M in 2026-Q4.",
+      "metric": "ARR",
+      "value": "$10.03M",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_arr_bridge.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "end"
+      }
+    },
+    {
+      "id": "deck_nrr_2",
+      "text": "Net revenue retention in 2026-Q4: 102.5% against a 105.0% target; gross revenue retention 98.6% against 92.0%.",
+      "metric": "net revenue retention",
+      "value": "102.5%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_retention.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "nrr_pct"
+      }
+    },
+    {
+      "id": "deck_nrr_target_2",
+      "text": "Net revenue retention in 2026-Q4: 102.5% against a 105.0% target; gross revenue retention 98.6% against 92.0%.",
+      "metric": "net revenue retention target",
+      "value": "105.0%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_targets.csv",
+        "period_column": "period",
+        "agg": "value",
+        "measure": "target",
+        "filter": {
+          "metric": "nrr_pct"
+        }
+      }
+    },
+    {
+      "id": "deck_grr",
+      "text": "Net revenue retention in 2026-Q4: 102.5% against a 105.0% target; gross revenue retention 98.6% against 92.0%.",
+      "metric": "gross revenue retention",
+      "value": "98.6%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_retention.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "grr_pct"
+      }
+    },
+    {
+      "id": "deck_grr_target",
+      "text": "Net revenue retention in 2026-Q4: 102.5% against a 105.0% target; gross revenue retention 98.6% against 92.0%.",
+      "metric": "gross revenue retention target",
+      "value": "92.0%",
+      "unit": "percent",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_targets.csv",
+        "period_column": "period",
+        "agg": "value",
+        "measure": "target",
+        "filter": {
+          "metric": "grr_pct"
+        }
+      }
+    },
+    {
+      "id": "deck_logos_churned",
+      "text": "Logos churned: 2 of 174 customers at the start of the quarter.",
+      "metric": "logos churned",
+      "value": "2",
+      "unit": "number",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_retention.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "logos_churned"
+      }
+    },
+    {
+      "id": "deck_logos_start",
+      "text": "Logos churned: 2 of 174 customers at the start of the quarter.",
+      "metric": "logos at quarter start",
+      "value": "174",
+      "unit": "number",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_retention.csv",
+        "period_column": "quarter",
+        "agg": "value",
+        "measure": "logos_start"
+      }
+    },
+    {
+      "id": "deck_arr_at_risk",
+      "text": "ARR lost or contracting so far in 2026-Q4: $134k across 11 accounts.",
+      "metric": "ARR lost or contracting",
+      "value": "$134k",
+      "unit": "currency",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_at_risk.csv",
+        "period_column": "month",
+        "measure": "arr_lost",
+        "agg": "sum"
+      }
+    },
+    {
+      "id": "deck_at_risk_accounts",
+      "text": "ARR lost or contracting so far in 2026-Q4: $134k across 11 accounts.",
+      "metric": "accounts losing or contracting ARR",
+      "value": "11",
+      "unit": "number",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "file": "sample-data/revenue_at_risk.csv",
+        "period_column": "month",
+        "agg": "count"
+      }
+    },
+    {
+      "id": "deck_aged_flagged",
+      "text": "23 open deals have sat in their stage for more than twice the usual time; 8 were pushed out of the quarter.",
+      "metric": "deals aged past twice the stage median",
+      "value": "23",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "aging.flag"
+      }
+    },
+    {
+      "id": "deck_slipped_out",
+      "text": "23 open deals have sat in their stage for more than twice the usual time; 8 were pushed out of the quarter.",
+      "metric": "deals pushed out of the quarter",
+      "value": "8",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "slippage.out_of_quarter"
+      }
+    },
+    {
+      "id": "deck_source_share",
+      "text": "83% of open pipeline comes from one source (Inbound).",
+      "metric": "open pipeline from one source",
+      "value": "83%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "by_source.concentrated.share",
+        "scale": 100
+      }
+    },
+    {
+      "id": "deck_source_name",
+      "text": "83% of open pipeline comes from one source (Inbound).",
+      "kind": "label",
+      "metric": "concentrated lead source",
+      "value": "Inbound",
+      "unit": "label",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/pipeline-forecast/pipeline_summary.json",
+        "path": "by_source.concentrated.source"
+      }
+    },
+    {
+      "id": "deck_under_approved_2",
+      "text": "36 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.",
+      "metric": "won deals above their approval level",
+      "value": "36",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/deal-desk/deal_desk_summary.json",
+        "path": "rule_counts.under_approved"
+      }
+    },
+    {
+      "id": "deck_won_deals",
+      "text": "36 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.",
+      "metric": "won deals checked",
+      "value": "110",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/deal-desk/deal_desk_summary.json",
+        "path": "won_deals"
+      }
+    },
+    {
+      "id": "deck_price_errors",
+      "text": "36 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.",
+      "metric": "deals with price errors",
+      "value": "15",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/deal-desk/deal_desk_summary.json",
+        "path": "rule_counts.price_errors"
+      }
+    },
+    {
+      "id": "deck_weighted_discount",
+      "text": "36 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.",
+      "metric": "weighted average discount",
+      "value": "14.4%",
+      "unit": "percent",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/deal-desk/deal_desk_summary.json",
+        "path": "discounts.weighted_discount"
+      }
+    },
+    {
+      "id": "deck_audit_issues",
+      "text": "CRM data audit: 137 open issues across 23 checks.",
+      "metric": "CRM data issues",
+      "value": "137",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/data-audit/audit_summary.json",
+        "path": "issue_counts",
+        "agg": "sum"
+      }
+    },
+    {
+      "id": "deck_audit_issue_types",
+      "text": "CRM data audit: 137 open issues across 23 checks.",
+      "metric": "CRM data checks with issues",
+      "value": "23",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/data-audit/audit_summary.json",
+        "path": "issue_counts",
+        "agg": "count"
+      }
+    },
+    {
+      "id": "deck_rebalance_segments",
+      "text": "2 of 3 territory segments need rebalancing.",
+      "metric": "territory segments to rebalance",
+      "value": "2",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/territories/territories_summary.json",
+        "path": "balance.before",
+        "filter": {
+          "verdict": "rebalance"
+        },
+        "agg": "count"
+      }
+    },
+    {
+      "id": "deck_territory_segments",
+      "text": "2 of 3 territory segments need rebalancing.",
+      "metric": "territory segments",
+      "value": "3",
+      "unit": "number",
+      "period": "",
+      "segment": "",
+      "source": {
+        "json": "examples/territories/territories_summary.json",
+        "path": "balance.before",
+        "agg": "count"
+      }
+    }
+  ]
+}

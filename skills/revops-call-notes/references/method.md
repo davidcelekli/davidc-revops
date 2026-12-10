@@ -20,7 +20,7 @@ sentence saying nothing came up ("No signing date or signer came up yet") is not
 |---|---|---|
 | Stage | An explicit move ("move to proposal", "mark it closed lost", "we're in negotiation") that names one of the user's stages, or the first word of exactly one of them ("negotiation" for "Negotiation/Review"). A move to a stage the user doesn't have becomes a question for the agent, with their stages as the choices. Wording that only sounds like a win or a loss ("signed the order form this morning", "they went with Plexus") gives the won or lost stage as **Check**. | Any negated or conditional sentence (`not`, `never`, `no longer`, `unless`, `until`, `if`, `once`, `n't`). |
 | Close date | A sentence about signing, closing or a decision that states a date. The last date in the sentence wins. | A date that marks when something else starts or ends ("their fiscal year starts Feb 1", "frozen until"). A sentence about the next step. Today's date, unless the sentence says it signed or closed. |
-| Amount (yearly) | A dollar figure, or a bare figure followed by a yearly word ("48k annual"). It is scored: "a year", "/yr", "annual", "ARR" or "ACV" after it add points, as do "annual price is" or "contract value is" before it; "from $30k **to $55k**" takes the new figure. The figure with the most points wins, if it has any. | A list price, a budget, an "up to" or "over" threshold, a discount ("off"), what someone pays today, or a rival's quote (each scores -5). A total over the term ("$144,000 over 3 years", "total") scores -4. |
+| Amount (yearly) | A dollar figure, or a bare figure followed by a yearly word ("48k annual"). A prefixed dollar (A$, AU$, C$, CA$, US$, NZ$, HK$, S$, SG$, MX$, R$) is a dollar figure, and the cues before it read as they would before `$`; other letters glued to `$` ("ZZ$5") make it no amount. It is scored: "a year", "/yr", "annual", "ARR" or "ACV" after it add points, as do "annual price is" or "contract value is" before it; "from $30k **to $55k**" takes the new figure. The figure with the most points wins, if it has any. | A list price, a budget, an "up to" or "over" threshold, a discount ("off"), what someone pays today, or a rival's quote (each scores -5). A €, £ or ¥ sign right before a bare figure is read as part of the figure, so "quoted us €971,000 a year" is still a rival's quote. A total over the term ("$144,000 over 3 years", "total") scores -4. |
 | Economic buyer | A sentence that says someone signs, approves, decides or owns the budget, and names exactly one person (or one person in the clause with that word). | Names in a sentence with two people where the clause doesn't settle it: that becomes a question for the agent. |
 | Champion | A sentence that says someone is pushing for us, championing, making the case, or is a fan or a sponsor. A champion who is leaving stays as the value but becomes **Check**. | The same two-person rule. |
 | Next step | The sentence with "next step", or else one with a booking word ("I'll send", "kickoff set for", "scheduled"). The text is trimmed of its date. | |
@@ -234,6 +234,7 @@ the module every Python skill in the pack ships an identical copy of.
 | `amount_is` | `yearly` or `total`. With `total`, every amount is **Check** | `yearly` |
 | `fields` | which of the eight fields to recommend | all |
 | `call_outcomes` | `{"code": ["words or phrases", ...]}`, the user's outcome codes and what shows each (section 8) | none: no outcome is chosen |
+| `email` | `own_domains`, `record_header`, `domain_column`, `max_attachments`, `max_attachment_mb`, `free_domains` for `.eml` input (section 10) | no own domains; the `domain` or `website` column; 20 attachments; 25 MB; the built-in free-mail list |
 
 ## 7. Report-side CSV cells
 
@@ -316,3 +317,131 @@ The port also adds three guards the browser rules lack, each with a test:
 The set is small and every note is made up, so these numbers show the rules work as designed.
 They aren't a benchmark. Re-score on the user's own calls before trusting **Update** rows without a
 look.
+
+## 10. Email threads
+
+`.eml` files (one message each) are read with Python's `email` package (`policy=default`), next to
+`.txt`, `.md` and `.json` calls in the same folder. Nothing in an email is run or opened.
+
+**Reading a message.** Headers are decoded from RFC 2047 encoded-words. The body is decoded from
+base64 or quoted-printable. HTML is turned into text with the standard HTML parser. The conversion:
+- drops `script`, `style` and `head`;
+- drops `<blockquote>`, Gmail's "On ... wrote:" line and Yahoo, Thunderbird and Apple quote blocks;
+- drops everything from Outlook's reply header (`divRplyFwdMsg`, `appendonsend`) to the end;
+- keeps new text inside a Gmail quote block, which is an inline reply.
+
+Text a person can't see is never read and is listed under "Hidden text in HTML". That covers:
+- `display:none`, `visibility:hidden`, `opacity` 0, `mso-hide:all` and the `hidden` attribute;
+- a font under 2px, including `font-size:0 !important`;
+- zero height or width with `overflow:hidden`, or `max-height:0`;
+- text pushed 999px or more off screen;
+- white or transparent text with no background of its own;
+- each of the above set through a `<style>` class or id rule.
+
+A message with both parts is read from `text/plain` only when that part says nothing the visible
+HTML doesn't: every number in it is in the HTML, and 85% of its words are [pack default].
+Otherwise the visible HTML is read and the message is flagged. A part with an unknown character
+set is read as UTF-8, with unreadable bytes replaced.
+
+**Its own text only.** Before any rule runs, each message loses:
+- every line starting with `>`, and any line right after one with no blank line between: a long
+  quoted line the sender's client wrapped;
+- everything from an attribution line: "On ... wrote:" (also when "wrote:" wraps to the next line),
+  "Am ... schrieb ...:", "Le ... a écrit :", "El ... escribió:", "Op ... schreef ...:", "Il ... ha
+  scritto:". The line must hold a digit or an address, so "On budget, our CFO wrote:" is not one;
+- everything from "-----Original Message-----" and its German, French, Spanish, Italian, Dutch and
+  Swedish forms, a forwarded-message line in those languages, "Begin forwarded message:", or an
+  Outlook underscore rule;
+- everything from a From line (`From:`, `Von:`, `De :`, `Da:`, `Van:` ...) followed by two more
+  header lines (`Sent:`/`Gesendet:`/`Envoyé :`/`Enviado:`, `To:`/`An:`/`À :`/`Para:`, `Subject:`/
+  `Betreff:`/`Objet :`/`Asunto:` and the like) within six lines;
+- the signature after a `-- ` line (RFC 3676's delimiter; a bare `--` counts too).
+
+New text between quoted lines (an inline reply) is kept when a blank line sets it apart. The rules, the instruction checks
+and the agent's quotes all use this text. A value found only in quoted history, a forward or a
+signature is not taken from that message, even when the agent proposes it with an exact quote.
+
+**One note per message.** Each message is one note, dated by its Date header in the sender's own
+offset (14:30 +0100 on 17 Nov is 17 Nov). The call ID is the file name without `.eml`. A message
+with no readable Date, or with no new text once quotes are removed (a bare forward), is skipped and
+listed under "Not read"; the run goes on. Calls from notes come first, then email messages thread
+by thread, each thread in the order sent, so a later message's value replaces an earlier one's.
+
+**Threads.** Messages are grouped when they share a Message-ID through In-Reply-To or References,
+even when the message they all point to isn't in the folder. A message with no reply headers but a
+"Re:" or "Fwd:" subject joins the one other thread with the same subject without its prefixes. It
+joins only when its sender's domain is one of yours or already appears in that thread, so a subject
+never carries a record to a stranger. If two threads have that subject, it stays on its own. Two messages with the same plain subject and no
+prefix are not grouped.
+
+**Which record.** In this order:
+1. Your answer: a `threads` entry in the proposals file, `{"threads": [{"call": "<any message of
+   the thread>", "record_id": "OPP-2003"}]}`.
+2. A `record_id: OPP-1001` line in a message's own text, or the header named in
+   `email.record_header` (e.g. `X-CRM-Record`). Either counts only in a message from
+   `email.own_domains`: anyone can write one. Others are listed as "Not used". Without
+   `own_domains`, none counts. Two different IDs in one thread are a question. So is an ID that
+   disagrees with a single domain match.
+3. The participants' address domains (From, To, Cc), without `email.own_domains`, matched to the
+   records' domain column (`email.domain_column`, else a column named Domain, Website, Account
+   domain and similar). A website value is cut to its host, without `www.`. Domains match on a label
+   boundary: `eu.northgate.example.com` matches `northgate.example.com`, but `northgate.example.com`
+   doesn't match `gate.example.com`. Free-mail, social and site-builder domains never match on
+   either side, because anyone can have an address there. The built-in list [pack default] covers
+   gmail.com, outlook.com, yahoo.com, icloud.com, proton.me, linkedin.com, facebook.com,
+   wordpress.com and others; `email.free_domains` adds to it. The report says "domain" when a
+   sender's domain matched and "domain (recipients only)" when only To or Cc did. Every record at the domain counts, closed ones too: last
+   year's won deal next to this year's renewal is two matches, so it is a question.
+
+Zero or several matches is the question "Which record is this thread about?" in `asks.json`, with
+the candidate record IDs. The thread is "Not assessed" until it is answered. The script never picks one.
+Domain matching needs the CSV export; with `--crm salesforce` or `hubspot`, use a `record_id:`
+line, the header, or an answer.
+
+**Headers are untrusted.** Anyone can write a From line. Matching uses the address, never the
+display name. A display name that holds a different email address (`"ceo@birch.example.org"
+<tom.k@mail.example.net>`, also written as `ceo at birch.example.org` or with a full-width `＠`) is flagged in the report, and that message's **Update** rows become
+**Check**. A `record_id:` line is matching, not proof: every change still needs approval.
+
+**Speakers.** The sender is the speaker, and is one of three parties:
+- "us": the sender's domain is in `email.own_domains`;
+- "buyer": the domain is one of the record's account domains;
+- "unknown party": anyone else, a buyer writing from free mail included.
+
+An unknown party's values are **Check** at most, with the reason. A stranger who Cc's the buyer or
+replies into the thread is listed, and nothing they say is written without a person's look. A first-person line ("I've been pushing for this") names no
+person, so it gives no champion. The sender's name isn't added to the text, because a forged
+display name could then pass the quote check.
+
+**Instructions in email.** The message's own text goes through the same checks as a note (section 4),
+hidden characters included. A subject that reads like an instruction to an AI is listed with the
+other flagged lines.
+
+**Attachments.** Never opened or run. Leaf parts are walked without going into an attached email
+(`message/rfc822` is listed as "an attached email: not opened"). A part is saved when it is a PDF,
+a DOCX or HTML, by its content type, or by its extension when the type is
+`application/octet-stream`. Its first bytes must also match: `%PDF-` for a PDF, a zip header for a
+DOCX. Everything else is listed with the reason. A saved file is named
+`<call>-<6-character hash of the call ID>-<n>.<ext>` in `<out>/attachments/`, so two calls whose IDs
+clean to the same stem ("a b", "a.b") never share a name. No part of the email's filename reaches
+the disk, so `../../x.pdf`, an absolute path or an RFC 2231 encoded name can't leave the folder,
+and the path is checked again before writing. A file is never overwritten: one already there with
+the same bytes counts as saved, a different one is refused. The limits must be finite numbers. Limits [pack default], configurable in `email`:
+
+| Limit | Default |
+|---|---|
+| Saved attachments per message (`max_attachments`) | 20 |
+| Size per attachment (`max_attachment_mb`) | 25 MB, checked from the encoded size before decoding and again after |
+
+The report gives the revops-doc-extract command for each saved file,
+`node scripts/parse.ts --in <out>/attachments/<file> --out <out>/attachments/<file>-extract/`, to run
+from that skill's folder. This skill prints the command and never runs Node.
+
+**Output.** Only when an email was read: `summary.json` gains an `email` object (threads, messages
+with date, sender, side and lines removed, skipped messages, hidden HTML text, attachments) and
+email counts. `report.md` gains a call line "email from <address> (<side>)" and an "Email threads"
+section. A run on notes alone writes exactly what it wrote before.
+
+Tested on `sample-data/call_notes_email/` (made up by `tools/make_call_notes_email_data.py`, every
+domain an example one), with planted values and near-miss decoys (`scripts/test_email_intake.py`).
+

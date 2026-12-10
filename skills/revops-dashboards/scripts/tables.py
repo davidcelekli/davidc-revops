@@ -2,8 +2,8 @@
 """Read CSV and XLSX files and parse numbers and dates, with the same rules as the pack's other skills.
 
 - Encoding: UTF-8 (with or without BOM), else Windows-1252.
-- Numbers: currency symbols and ISO codes, one %, a K/M/B suffix, accounting brackets and ','
-  thousands. Anything else ("1.234,50", "1.5 mil", "Feb 12") is a parse failure, never a guess.
+- Numbers: currency symbols (prefixed dollars such as A$, C$, US$ too) and ISO codes, one %, a K/M/B
+  suffix, accounting brackets and ',' thousands. Anything else ("1.234,50", "1.5 mil", "Feb 12") is a parse failure, never a guess.
 - Dates: ISO (with or without time), US, day-first and text dates. Day/month order is decided once
   per column from all its values.
 """
@@ -108,17 +108,19 @@ def find_column(columns, name):
 
 
 CODES = "usd|eur|gbp|cad|aud|chf|nzd|sek|nok|dkk|jpy"  # the ISO codes the data-audit skill strips
+# A$, C$, US$ ...: the prefixed dollar signs the renewals skill reads; any other letters before $ are unreadable
 NUMBER = re.compile(
-    r"(?P<s1>[-+])?\s*(?P<c1>[$€£¥])?\s*(?P<s2>[-+])?"
+    r"(?P<s1>[-+])?\s*(?P<c1>(?i:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)?\$|[€£¥])?\s*(?P<s2>[-+])?"
     r"(?P<n>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)"
     r"(?:\s*(?P<k>[kmbKMB]))?\s*(?P<c2>[$€£¥])?\s*(?P<pct>%)?")
 MULT = {"k": 1e3, "m": 1e6, "b": 1e9}
 
 
 def to_num(v):
-    """A number from text, or None. Accepted: currency symbols and ISO codes, one %, a K/M/B suffix (as the
-    territories skill reads them), ',' thousands, '.' decimals and accounting brackets. Anything else
-    ("1.5 mil", "ABC123", "Feb 12", "10 pts", "1.234,50") is unreadable: never stripped and guessed."""
+    """A number from text, or None. Accepted: currency symbols (and A$, AU$, C$, CA$, US$, NZ$, HK$, S$, SG$,
+    MX$, R$) and ISO codes, one %, a K/M/B suffix (as the territories skill reads them), ',' thousands, '.'
+    decimals and accounting brackets. Anything else ("ZZ$5", "1.5 mil", "ABC123", "Feb 12", "10 pts",
+    "1.234,50") is unreadable: never stripped and guessed."""
     if v is None:
         return None
     if isinstance(v, (int, float)) and not isinstance(v, bool):

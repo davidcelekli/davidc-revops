@@ -35,6 +35,17 @@ class Numbers(unittest.TestCase):
         for text, want in cases.items():
             self.assertEqual(tables.to_num(text), want, text)
 
+    def test_prefixed_dollar_amounts(self):
+        # A$, C$, US$ ... as non-US CRM exports write them; an unknown prefix stays unreadable
+        cases = {"A$339,608.62": 339608.62, "AU$1,200": 1200.0, "C$5": 5.0, "CA$ 5": 5.0, "US$2.5M": 2.5e6,
+                 "NZ$10": 10.0, "HK$10": 10.0, "S$10": 10.0, "SG$10": 10.0, "MX$10": 10.0, "R$10": 10.0,
+                 "(A$1,500)": -1500.0, "-A$1,500": -1500.0, "A$-1,500": -1500.0, "a$7": 7.0}
+        for text, want in cases.items():
+            self.assertEqual(tables.to_num(text), want, text)
+        for text in ("ZZ$5", "X$5", "A$$5", "5A$"):
+            self.assertIsNone(tables.to_num(text), text)
+        self.assertTrue(tables.mostly_numeric(["A$1,000", "A$2,500", ""]))
+
     def test_numeric_share(self):
         self.assertTrue(tables.mostly_numeric(["1", "2", "x", ""]))
         self.assertFalse(tables.mostly_numeric(["A1", "B2", "3", ""]))

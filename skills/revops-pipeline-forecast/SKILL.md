@@ -94,6 +94,7 @@ names in `forecast.csv` keep their standard spelling, because the dashboards loo
      --forecast-calls sample-data/pipeline_forecast_calls.csv --as-of 2026-11-30 --out pipeline-report/
    ```
    Everything is rebuilt as it stood on the as-of date: later deals, closes and history are set aside.
+   Stage entries dated after a won or lost deal's close date are left out too, and counted under data readiness.
 3. **Read the report critically before writing anything:**
    - Data readiness: unread values, mixed date formats, unknown statuses, duplicate IDs. If the
      hygiene section says the data is poor, say so first and suggest a data audit.

@@ -1,0 +1,9 @@
+opportunity_id,opportunity_name,account_id,owner,stage,amount,close_date,created_date,last_activity_date,stage_entered_date,next_step,next_step_date,is_closed,is_won,push_count,lead_source,type,forecast_category,economic_buyer,partner_region,competitor_notes,renewal_owner,loss_reason
+O001,Brackwell Foods - new,A001,E03,Closed Won,48000,2024-12-10,2024-10-01,2024-12-10,2024-12-10,,,true,true,0,Inbound,New business,closed,,,,,
+O002,Quillon Freight - new,A002,E03,Closed Won,30000,2025-06-20,2025-03-12,2025-06-20,2025-06-20,,,true,true,0,Inbound,New business,closed,,,,,
+O003,Brackwell Foods - analytics expansion,A001,E03,Negotiation,36000,2026-12-20,2026-03-02,2026-11-20,2026-09-01,Send revised order form,2026-12-04,false,false,4,Inbound,Expansion,commit,,,,,
+O004,Quillon Freight - seats expansion,A002,E03,Proposal,18000,2026-12-15,2026-06-15,2026-11-25,2026-08-03,Pricing review with COO,2026-12-03,false,false,1,Inbound,Expansion,best_case,,,,,
+O005,Saltmere Health - platform,A003,E04,Qualified,42000,2026-12-31,2026-03-20,2026-06-15,2026-05-01,,,false,false,0,Inbound,New business,pipeline,,,,,
+O006,Saltmere Health - pilot,A003,E04,Closed Lost,15000,2025-11-14,2025-08-20,2025-11-10,2025-11-14,,,true,false,1,Inbound,New business,omitted,,,Fernbrook,,Price
+O007,Quillon Freight - renewal 2027,A002,E03,Discovery,31500,2027-06-15,2026-11-10,2026-11-24,2026-11-10,Renewal scoping call,2026-12-10,false,false,0,Inbound,Expansion,pipeline,,,,,
+O008,Brackwell Foods - data export add-on,A001,E03,Closed Lost,9000,2026-02-27,2025-11-03,2026-02-20,2026-02-27,,,true,false,1,Inbound,Expansion,omitted,,,,,No decision

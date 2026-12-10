@@ -1,0 +1,762 @@
+{
+ "schema": "revops-bench.archetypes.v1",
+ "$comment": "Realism bands bench/audit_world.py checks (warn inside 10% of an edge, fail outside). win_rate_pct = won/(won+lost) over closed deals; median_cycle_days = created to close of won deals; median_discount_pct over won deals; gross_churn_annual_pct = churned ARR / starting ARR per year; attainment_p90_p10 = ratio of the 90th to 10th percentile rep attainment (full-year, ramped reps); q4_bookings_share_pct = share of fiscal-year bookings in fiscal Q4. generator holds phase-2 starting parameters (not audited).",
+ "archetypes": {
+  "plg_usage": {
+   "description": "Self-serve signup, usage (tokens/calls) billing, sales assist on large accounts",
+   "seasonality": "flat; month-end usage spikes",
+   "bands": {
+    "win_rate_pct": [
+     25,
+     40
+    ],
+    "median_cycle_days": [
+     14,
+     45
+    ],
+    "median_discount_pct": [
+     0,
+     10
+    ],
+    "gross_churn_annual_pct": [
+     15,
+     35
+    ],
+    "attainment_p90_p10": [
+     1.8,
+     4.0
+    ],
+    "q4_bookings_share_pct": [
+     22,
+     32
+    ],
+    "acv": [
+     2000,
+     60000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.32,
+    "cycle_median": 28,
+    "discount_mean": 5,
+    "churn_annual": 0.25,
+    "push_rate": 0.25,
+    "no_decision_share": 0.2
+   }
+  },
+  "plg_freemium": {
+   "description": "Freemium developer tool; founder-led then first AEs",
+   "seasonality": "flat",
+   "bands": {
+    "win_rate_pct": [
+     25,
+     40
+    ],
+    "median_cycle_days": [
+     20,
+     45
+    ],
+    "median_discount_pct": [
+     0,
+     12
+    ],
+    "gross_churn_annual_pct": [
+     18,
+     35
+    ],
+    "attainment_p90_p10": [
+     2.0,
+     5.0
+    ],
+    "q4_bookings_share_pct": [
+     22,
+     32
+    ],
+    "acv": [
+     1000,
+     30000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.3,
+    "cycle_median": 32,
+    "discount_mean": 6,
+    "churn_annual": 0.26,
+    "push_rate": 0.25,
+    "no_decision_share": 0.25
+   }
+  },
+  "hybrid_seat_usage": {
+   "description": "Seats plus usage; mid-market and enterprise AE teams",
+   "seasonality": "Q4 heavier",
+   "bands": {
+    "win_rate_pct": [
+     18,
+     30
+    ],
+    "median_cycle_days": [
+     45,
+     120
+    ],
+    "median_discount_pct": [
+     8,
+     20
+    ],
+    "gross_churn_annual_pct": [
+     8,
+     18
+    ],
+    "attainment_p90_p10": [
+     1.8,
+     3.5
+    ],
+    "q4_bookings_share_pct": [
+     26,
+     36
+    ],
+    "acv": [
+     15000,
+     250000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.24,
+    "cycle_median": 75,
+    "discount_mean": 13,
+    "churn_annual": 0.12,
+    "push_rate": 0.35,
+    "no_decision_share": 0.25
+   }
+  },
+  "hardware_usage_subscription": {
+   "description": "Robots/devices placed on site, billed per hour used plus a platform fee",
+   "seasonality": "pilot-to-fleet steps",
+   "bands": {
+    "win_rate_pct": [
+     15,
+     28
+    ],
+    "median_cycle_days": [
+     90,
+     210
+    ],
+    "median_discount_pct": [
+     5,
+     18
+    ],
+    "gross_churn_annual_pct": [
+     5,
+     15
+    ],
+    "attainment_p90_p10": [
+     2.0,
+     4.0
+    ],
+    "q4_bookings_share_pct": [
+     25,
+     35
+    ],
+    "acv": [
+     50000,
+     600000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.22,
+    "cycle_median": 140,
+    "discount_mean": 11,
+    "churn_annual": 0.1,
+    "push_rate": 0.4,
+    "no_decision_share": 0.3
+   }
+  },
+  "midmarket_saas": {
+   "description": "Sales-led mid-market subscription",
+   "seasonality": "Q4 heavier",
+   "bands": {
+    "win_rate_pct": [
+     18,
+     30
+    ],
+    "median_cycle_days": [
+     45,
+     100
+    ],
+    "median_discount_pct": [
+     8,
+     20
+    ],
+    "gross_churn_annual_pct": [
+     8,
+     16
+    ],
+    "attainment_p90_p10": [
+     1.8,
+     3.5
+    ],
+    "q4_bookings_share_pct": [
+     26,
+     36
+    ],
+    "acv": [
+     15000,
+     120000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.24,
+    "cycle_median": 70,
+    "discount_mean": 13,
+    "churn_annual": 0.11,
+    "push_rate": 0.35,
+    "no_decision_share": 0.25
+   }
+  },
+  "enterprise_saas": {
+   "description": "Sales-led enterprise subscription, long cycles, multi-year",
+   "seasonality": "Q4 and fiscal year-end heavy",
+   "bands": {
+    "win_rate_pct": [
+     15,
+     25
+    ],
+    "median_cycle_days": [
+     120,
+     270
+    ],
+    "median_discount_pct": [
+     10,
+     25
+    ],
+    "gross_churn_annual_pct": [
+     5,
+     12
+    ],
+    "attainment_p90_p10": [
+     2.0,
+     4.0
+    ],
+    "q4_bookings_share_pct": [
+     28,
+     40
+    ],
+    "acv": [
+     60000,
+     900000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.2,
+    "cycle_median": 170,
+    "discount_mean": 16,
+    "churn_annual": 0.08,
+    "push_rate": 0.45,
+    "no_decision_share": 0.3
+   }
+  },
+  "smb_inside_sales": {
+   "description": "Vertical SMB subscription sold by inside sales, monthly or annual",
+   "seasonality": "January and September bumps",
+   "bands": {
+    "win_rate_pct": [
+     25,
+     40
+    ],
+    "median_cycle_days": [
+     14,
+     40
+    ],
+    "median_discount_pct": [
+     0,
+     12
+    ],
+    "gross_churn_annual_pct": [
+     15,
+     30
+    ],
+    "attainment_p90_p10": [
+     1.6,
+     3.0
+    ],
+    "q4_bookings_share_pct": [
+     22,
+     30
+    ],
+    "acv": [
+     2000,
+     25000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.32,
+    "cycle_median": 24,
+    "discount_mean": 6,
+    "churn_annual": 0.22,
+    "push_rate": 0.25,
+    "no_decision_share": 0.2
+   }
+  },
+  "usage_platform": {
+   "description": "Usage-priced platform (bps, compute) with minimum commits for enterprise",
+   "seasonality": "volume grows with customers' seasonality",
+   "bands": {
+    "win_rate_pct": [
+     18,
+     32
+    ],
+    "median_cycle_days": [
+     45,
+     150
+    ],
+    "median_discount_pct": [
+     5,
+     18
+    ],
+    "gross_churn_annual_pct": [
+     6,
+     15
+    ],
+    "attainment_p90_p10": [
+     2.0,
+     4.0
+    ],
+    "q4_bookings_share_pct": [
+     25,
+     35
+    ],
+    "acv": [
+     20000,
+     1500000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.25,
+    "cycle_median": 90,
+    "discount_mean": 10,
+    "churn_annual": 0.1,
+    "push_rate": 0.35,
+    "no_decision_share": 0.25
+   }
+  },
+  "mega_tech_sample": {
+   "description": "Division of a mega-tech vendor; stated 1-2% sample of deals",
+   "seasonality": "fiscal Q4 spike",
+   "bands": {
+    "win_rate_pct": [
+     18,
+     35
+    ],
+    "median_cycle_days": [
+     60,
+     240
+    ],
+    "median_discount_pct": [
+     10,
+     30
+    ],
+    "gross_churn_annual_pct": [
+     3,
+     10
+    ],
+    "attainment_p90_p10": [
+     1.5,
+     3.0
+    ],
+    "q4_bookings_share_pct": [
+     27,
+     38
+    ],
+    "acv": [
+     20000,
+     5000000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.27,
+    "cycle_median": 110,
+    "discount_mean": 18,
+    "churn_annual": 0.06,
+    "push_rate": 0.4,
+    "no_decision_share": 0.25
+   }
+  },
+  "legacy_hardware_service": {
+   "description": "Machines sold once, service contracts renewed yearly or multi-year",
+   "seasonality": "fiscal year-end capex spike",
+   "bands": {
+    "win_rate_pct": [
+     20,
+     35
+    ],
+    "median_cycle_days": [
+     90,
+     240
+    ],
+    "median_discount_pct": [
+     5,
+     20
+    ],
+    "gross_churn_annual_pct": [
+     4,
+     12
+    ],
+    "attainment_p90_p10": [
+     1.5,
+     3.0
+    ],
+    "q4_bookings_share_pct": [
+     26,
+     36
+    ],
+    "acv": [
+     30000,
+     2000000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.27,
+    "cycle_median": 150,
+    "discount_mean": 12,
+    "churn_annual": 0.07,
+    "push_rate": 0.4,
+    "no_decision_share": 0.25
+   }
+  },
+  "legacy_transactional": {
+   "description": "Repeat orders, annual supply agreements and rebates",
+   "seasonality": "holiday peak",
+   "bands": {
+    "win_rate_pct": [
+     30,
+     55
+    ],
+    "median_cycle_days": [
+     20,
+     75
+    ],
+    "median_discount_pct": [
+     3,
+     15
+    ],
+    "gross_churn_annual_pct": [
+     5,
+     15
+    ],
+    "attainment_p90_p10": [
+     1.4,
+     2.5
+    ],
+    "q4_bookings_share_pct": [
+     24,
+     32
+    ],
+    "acv": [
+     10000,
+     800000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.42,
+    "cycle_median": 40,
+    "discount_mean": 8,
+    "churn_annual": 0.1,
+    "push_rate": 0.25,
+    "no_decision_share": 0.15
+   }
+  },
+  "legacy_usage_contracts": {
+   "description": "Wholesale usage on multi-year contracts with tariff schedules",
+   "seasonality": "flat",
+   "bands": {
+    "win_rate_pct": [
+     20,
+     35
+    ],
+    "median_cycle_days": [
+     90,
+     210
+    ],
+    "median_discount_pct": [
+     5,
+     20
+    ],
+    "gross_churn_annual_pct": [
+     4,
+     10
+    ],
+    "attainment_p90_p10": [
+     1.5,
+     3.0
+    ],
+    "q4_bookings_share_pct": [
+     25,
+     33
+    ],
+    "acv": [
+     50000,
+     3000000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.27,
+    "cycle_median": 140,
+    "discount_mean": 11,
+    "churn_annual": 0.06,
+    "push_rate": 0.4,
+    "no_decision_share": 0.25
+   }
+  },
+  "broker_channel": {
+   "description": "Sold through brokers/partners; annual policies or subscriptions renew yearly",
+   "seasonality": "1 January renewal season",
+   "bands": {
+    "win_rate_pct": [
+     20,
+     35
+    ],
+    "median_cycle_days": [
+     45,
+     120
+    ],
+    "median_discount_pct": [
+     3,
+     15
+    ],
+    "gross_churn_annual_pct": [
+     8,
+     18
+    ],
+    "attainment_p90_p10": [
+     1.5,
+     3.0
+    ],
+    "q4_bookings_share_pct": [
+     30,
+     45
+    ],
+    "acv": [
+     10000,
+     400000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.28,
+    "cycle_median": 70,
+    "discount_mean": 8,
+    "churn_annual": 0.12,
+    "push_rate": 0.3,
+    "no_decision_share": 0.2
+   }
+  },
+  "channel_saas": {
+   "description": "Mid-market subscription where partners source half the pipeline",
+   "seasonality": "Q4 heavier; January payroll go-lives",
+   "bands": {
+    "win_rate_pct": [
+     20,
+     32
+    ],
+    "median_cycle_days": [
+     40,
+     110
+    ],
+    "median_discount_pct": [
+     8,
+     22
+    ],
+    "gross_churn_annual_pct": [
+     8,
+     16
+    ],
+    "attainment_p90_p10": [
+     1.8,
+     3.5
+    ],
+    "q4_bookings_share_pct": [
+     27,
+     36
+    ],
+    "acv": [
+     15000,
+     200000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.25,
+    "cycle_median": 65,
+    "discount_mean": 14,
+    "churn_annual": 0.11,
+    "push_rate": 0.35,
+    "no_decision_share": 0.25
+   }
+  },
+  "services_projects": {
+   "description": "Project work quoted per job; some recurring maintenance or retainers",
+   "seasonality": "construction season / budget cycles",
+   "bands": {
+    "win_rate_pct": [
+     25,
+     45
+    ],
+    "median_cycle_days": [
+     20,
+     90
+    ],
+    "median_discount_pct": [
+     0,
+     12
+    ],
+    "gross_churn_annual_pct": [
+     15,
+     40
+    ],
+    "attainment_p90_p10": [
+     1.5,
+     3.5
+    ],
+    "q4_bookings_share_pct": [
+     22,
+     32
+    ],
+    "acv": [
+     5000,
+     2000000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.35,
+    "cycle_median": 45,
+    "discount_mean": 6,
+    "churn_annual": 0.3,
+    "push_rate": 0.3,
+    "no_decision_share": 0.2
+   }
+  },
+  "services_retainer": {
+   "description": "Managed services on monthly retainers plus projects",
+   "seasonality": "flat",
+   "bands": {
+    "win_rate_pct": [
+     25,
+     40
+    ],
+    "median_cycle_days": [
+     30,
+     90
+    ],
+    "median_discount_pct": [
+     0,
+     12
+    ],
+    "gross_churn_annual_pct": [
+     8,
+     18
+    ],
+    "attainment_p90_p10": [
+     1.5,
+     3.0
+    ],
+    "q4_bookings_share_pct": [
+     24,
+     32
+    ],
+    "acv": [
+     12000,
+     300000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.32,
+    "cycle_median": 50,
+    "discount_mean": 6,
+    "churn_annual": 0.12,
+    "push_rate": 0.3,
+    "no_decision_share": 0.2
+   }
+  },
+  "seasonal_edu": {
+   "description": "School/district subscriptions bought before the school year",
+   "seasonality": "spring-summer buying, June/July renewals, summer login dip",
+   "bands": {
+    "win_rate_pct": [
+     25,
+     40
+    ],
+    "median_cycle_days": [
+     30,
+     120
+    ],
+    "median_discount_pct": [
+     5,
+     18
+    ],
+    "gross_churn_annual_pct": [
+     10,
+     22
+    ],
+    "attainment_p90_p10": [
+     1.6,
+     3.0
+    ],
+    "q4_bookings_share_pct": [
+     15,
+     25
+    ],
+    "acv": [
+     3000,
+     250000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.3,
+    "cycle_median": 60,
+    "discount_mean": 10,
+    "churn_annual": 0.15,
+    "push_rate": 0.3,
+    "no_decision_share": 0.25
+   }
+  },
+  "marketplace": {
+   "description": "Take-rate marketplace with a newer SaaS tier for shippers",
+   "seasonality": "Q4 shipping peak",
+   "bands": {
+    "win_rate_pct": [
+     28,
+     45
+    ],
+    "median_cycle_days": [
+     14,
+     60
+    ],
+    "median_discount_pct": [
+     0,
+     12
+    ],
+    "gross_churn_annual_pct": [
+     15,
+     35
+    ],
+    "attainment_p90_p10": [
+     1.6,
+     3.0
+    ],
+    "q4_bookings_share_pct": [
+     25,
+     35
+    ],
+    "acv": [
+     3000,
+     150000
+    ]
+   },
+   "generator": {
+    "win_rate": 0.36,
+    "cycle_median": 30,
+    "discount_mean": 6,
+    "churn_annual": 0.25,
+    "push_rate": 0.25,
+    "no_decision_share": 0.2
+   }
+  }
+ }
+}

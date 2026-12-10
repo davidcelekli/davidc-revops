@@ -792,6 +792,86 @@ ACTION_ROWS = 10
 # under this many deals a rate is a small sample, the threshold the other skills use [pack default]
 SMALL_SAMPLE = 30
 BAND_ORDER = ("0%", "0-10%", "10-20%", "20-30%", "30%+")
+# the only currency symbols the number formats accept; any other currency is written as its code
+SYMBOL = {"USD": "$", "EUR": "€", "GBP": "£"}
+UNSTATED = "unstated"
+
+
+class Currencies:
+    """The currencies of a deal-desk run. Amounts in two currencies are never added or compared: with several,
+    `order` lists them by won deals (never by amount), most first, then by code, and each tile and chart shows
+    one of them. With one, `one` is its code, or None when no currency was written (shown as $, as before)."""
+
+    def __init__(self, s, checks):
+        rows = (checks or {}).get("rows", [])
+        found = {self.norm(r.get("currency")) for r in rows}
+        rec = g(s, "reconciliation") or {}
+        maps = [g(s, "discounts", "weighted_discount_by_currency") or {}, g(s, "realization", "by_currency") or {},
+                *[(rec.get("by_currency") or {}).get(k) or {} for k in ("possible_leakage", "possible_timing")]]
+        found |= {self.norm(k) for m in maps for k in m}
+        stated = found - {UNSTATED}
+        self.multi = len(stated) > 1 or (len(stated) == 1 and UNSTATED in found and any(maps))
+        self.deals = {}
+        for r in rows:
+            k = self.key(r.get("currency"))
+            self.deals[k] = self.deals.get(k, 0) + 1
+        self.order = sorted(found, key=lambda k: (-self.deals.get(k, 0), k == UNSTATED, k)) if self.multi else []
+        self.one = None if self.multi else (rec.get("currency") or (stated.pop() if stated else None))
+
+    @staticmethod
+    def norm(v):
+        v = str(v or "").strip()
+        return UNSTATED if not v or v.lower() == UNSTATED else v.upper()
+
+    def key(self, v):
+        return self.norm(v) if self.multi else None
+
+    def by(self, m):
+        """A per-currency dict from the summary with its keys read the same way ('' and 'unstated' are one)."""
+        return {self.norm(k): v for k, v in (m or {}).items()}
+
+    def fmt(self, cur, pattern="0.0a"):
+        """A number format for one currency; cur None with several currencies (a mixed table): no symbol."""
+        if self.multi:
+            return SYMBOL.get(cur, "") + pattern
+        return ("$" if self.one is None else SYMBOL.get(self.one, "")) + pattern
+
+    def unit(self, cur):
+        """For axis labels: '$', '€', or the code."""
+        cur = cur if self.multi else self.one
+        return "$" if cur is None else ("no currency stated" if cur == UNSTATED else cur if self.multi else SYMBOL.get(cur, cur))
+
+    def money(self, v, cur=None):
+        """One amount in its own currency, for a title after prefix(): '$6.9k', 'JPY 15.0k'."""
+        if v is None:
+            return "not assessed"
+        cur = cur if self.multi else self.one
+        body = fmt.format_value(v, self.fmt(cur))
+        return body if cur is None or cur in SYMBOL or cur == UNSTATED else f"{cur} {body}"
+
+    def text(self, v, cur, pattern="0.0a"):
+        """One figure in a list of currencies, code first: 'EUR 3.0k', 'EUR 24.0%'."""
+        body = "not assessed" if v is None else fmt.format_value(v, pattern)
+        return f"{body} with no currency stated" if cur == UNSTATED else f"{cur} {body}"
+
+    def listing(self, vals, pattern="0.0a"):
+        parts = [self.text(vals[k], k, pattern) for k in self.order if k in vals]
+        return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1] if parts else ""
+
+    def names(self):
+        out = [("no currency stated" if k == UNSTATED else k) for k in self.order]
+        return ", ".join(out[:-1]) + " and " + out[-1]
+
+    def slug(self, cur):
+        return "" if cur == self.order[0] else "-" + re.sub(r"[^a-z0-9]+", "-", cur.lower())
+
+    def prefix(self, cur):
+        return ("In " + ("deals with no currency stated" if cur == UNSTATED else cur) + ", ") if self.multi else ""
+
+    def note(self):
+        return (f"Amounts in {len(self.order)} currencies are not added or compared ({self.names()}): each tile "
+                f"and chart shows one currency, {self.order[0]} (the most won deals) in the story and the others "
+                "under More detail.")
 
 
 def deal_desk(c):
@@ -801,23 +881,44 @@ def deal_desk(c):
     disc = g(s, "discounts") or {}
     bands = disc.get("bands") or {}
     tiers = g(s, "policy", "tiers") or []
+    chk = c.table("deal_checks.csv")
+    cur = Currencies(s, chk)
+    if cur.multi:
+        c.top["notes"] = " ".join(x for x in (c.top.get("notes"), cur.note()) if x)
     free = min((t["max_discount"] for t in tiers if str(t.get("approver", "")).strip().lower() in ("none", "")), default=None)
     pol = ("[pack default] default policy" if str(s.get("policy_source") or "").startswith("default")
            else "[your policy] " + str(s.get("policy_source") or "discount policy"))
-    c.kpi("avg_discount", "Average discount", disc.get("weighted_discount"), free, pol if free is not None else None, "0.0%",
+    split = (f"amounts in {len(cur.order)} currencies are not added, and no figure per currency could be read"
+             if cur.multi else None)
+    wd, wd_cur = disc.get("weighted_discount"), None
+    wd_by = cur.by(disc.get("weighted_discount_by_currency")) if cur.multi else {}
+    if wd_by:   # several currencies: a per-currency figure, never the run's total
+        wd_cur = next(k for k in cur.order if k in wd_by)
+        wd = wd_by[wd_cur]
+    c.kpi("avg_discount", "Average discount" + (f" ({cur.unit(wd_cur)})" if wd_cur else ""), wd, free,
+          pol if free is not None else None, "0.0%",
           explains="where", target_label="No-approval ceiling", delta_good="down", period="won deals, value-weighted",
-          missing="no won deals with list and net price")
+          detail=("Not added: " + cur.listing({k: v for k, v in wd_by.items() if k != wd_cur}, "0.0%") + ".")
+          if len(wd_by) > 1 else None,
+          missing=split if cur.multi and wd is None else "no won deals with list and net price")
     under = g(s, "rule_counts", "under_approved")
     c.kpi("right_level", "Approved at the right level", (won - under) / won * 100 if won and under is not None else None,
           100, "[pack default] every discount signed at its policy level", "0.0%", explains="risk",
           period=f"{won} won deals" if won else None, missing="no approver column or approval policy")
     recon_k = g(s, "reconciliation")
-    c.kpi("leakage", "Possible leakage", recon_k.get("possible_leakage") if recon_k else None, 0,
-          "[pack default] nothing billed below the contract", "$0.0a", explains="risk", delta_good="down",
+    leak_by = deal_desk_leakage(c, cur, recon_k, chk)
+    leak, leak_cur = (recon_k.get("possible_leakage") if recon_k else None), None
+    if leak_by:
+        leak_cur = next(k for k in cur.order if k in leak_by)
+        leak = leak_by[leak_cur]
+    named = leak_cur or (cur.one if cur.one and cur.one not in SYMBOL else None)
+    c.kpi("leakage", "Possible leakage" + (f" ({cur.unit(named)})" if named else ""), leak, 0,
+          "[pack default] nothing billed below the contract", cur.fmt(leak_cur), explains="risk", delta_good="down",
           period="booked vs billed, to confirm",
-          missing="no invoices file was reconciled")
+          detail=("Not added: " + cur.listing({k: v for k, v in leak_by.items() if k != leak_cur}) + ".")
+          if len(leak_by) > 1 else None,
+          missing=split if recon_k and cur.multi else "no invoices file was reconciled")
     reason_from = g(s, "policy", "reason_required_from") or 10
-    chk = c.table("deal_checks.csv")
     need = [r for r in (chk or {}).get("rows", []) if (tables.to_num(r.get("discount_pct")) or 0) >= reason_from]
     rcol = tables.find_column(chk["columns"], "discount_reason") if chk else None
     with_reason = (sum(1 for r in need if str(r.get(rcol) or "").strip()) / len(need) * 100) if need and rcol else None
@@ -827,7 +928,7 @@ def deal_desk(c):
           "0.0%", period=f"{len(need)} deals at {fmt.format_value(reason_from, '0')}%+ off" if need else None,
           source="deal_checks.csv", explains="act",
           missing="no discount reason column in deal_checks.csv")
-    facts.update(free=free, weighted=disc.get("weighted_discount"), share=disc.get("share_discounted"), won=won)
+    facts.update(free=free, weighted=wd, wd_cur=wd_cur, share=disc.get("share_discounted"), won=won)
     if bands:
         order = [b for b in BAND_ORDER if b in bands] + [b for b in bands if b not in BAND_ORDER]
         wr = disc.get("win_rate_by_band") or {}
@@ -879,8 +980,11 @@ def deal_desk(c):
             return rank.get((v or "").strip().lower(), 0)
         viol = [r for r in checks["rows"] if rk(r.get("required_approver")) > rk(r.get("recorded_approver"))]
         cols = ["deal_id", "account", "rep", "close_date", "net_annual", "discount_pct", "required_approver", "recorded_approver"]
-        data = c.write("approval_violations.csv", cols, [[r.get(k, "") or ("nobody" if k == "recorded_approver" else "")
-                                                          for k in cols] for r in viol])
+        if cur.multi:   # largest first within each currency, the currency with most won deals first
+            viol.sort(key=lambda r: (cur.order.index(cur.key(r.get("currency"))), -(tables.to_num(r.get("net_annual")) or 0)))
+        data = c.write("approval_violations.csv", cols + (["currency"] if cur.multi else []),
+                       [[r.get(k, "") or ("nobody" if k == "recorded_approver" else "") for k in cols]
+                        + ([cur.key(r.get("currency"))] if cur.multi else []) for r in viol])
         pairs = {}
         for r in viol:
             key = f"{r.get('required_approver')} needed, {(r.get('recorded_approver') or 'nobody')} approved"
@@ -896,10 +1000,12 @@ def deal_desk(c):
               so_what="Make the quoting tool require the approver before a quote goes out; then check billing →",
               position={"sizeX": 6, "sizeY": 7})
         c.add(type="table", id="approvals-below",
-              title=f"{len(viol)} deals were approved below policy: fix the largest first", data=data,
-              columns=["deal_id", "account", "rep", {"field": "net_annual", "label": "Net annual", "format": "$0,0"},
+              title=f"{len(viol)} deals were approved below policy: fix the largest first"
+                    + (" in each currency" if cur.multi else ""), data=data,
+              columns=["deal_id", "account", "rep", {"field": "net_annual", "label": "Net annual", "format": cur.fmt(None, "0,0")},
                        {"field": "discount_pct", "label": "Discount", "format": "0.0%"},
-                       {"field": "required_approver", "label": "Needed"}, {"field": "recorded_approver", "label": "Approved by"}],
+                       {"field": "required_approver", "label": "Needed"}, {"field": "recorded_approver", "label": "Approved by"}]
+                      + ([{"field": "currency", "label": "Currency"}] if cur.multi else []),
               sort="desc", limit=ACTION_ROWS, so_what="Each row needs a retro sign-off from the approver its discount required, "
                                              "and the rep a reminder of the policy.",
               position={"sizeX": 12, "sizeY": 9})
@@ -911,63 +1017,59 @@ def deal_desk(c):
     rec = c.table("reconciliation_exceptions.csv")
     recon = g(s, "reconciliation")
     if rec and recon:
-        by = {}
-        dbl = [r for r in rec["rows"] if str(r.get("check") or "").strip().lower() == "possible double billing"]
-        for r in rec["rows"]:
-            # double billing is overbilling (customer risk): its own bar, never counted as billed short
-            k = "Possible double billing" if r in dbl else label(r.get("label", ""))
-            by[k] = by.get(k, 0) + (tables.to_num(r.get("amount_at_stake")) or 0)
-        data = c.write("exceptions_by_label.csv", ["exception", "amount_at_stake"], sorted(by.items(), key=lambda kv: -kv[1]))
-        facts["leak"] = recon.get("possible_leakage")
-        short = [r for r in rec["rows"] if r not in dbl and "overbilling" not in str(r.get("label") or "")]
-        dbl_amt = sum(tables.to_num(r.get("amount_at_stake")) or 0 for r in dbl)
-        c.add(type="hbar", id="billing-exceptions",
-              title=f"{money(recon.get('possible_leakage'))} may be billed short across {len(short)} exceptions"
-                    + (f"; {len(dbl)} possible double billing{'s' if len(dbl) != 1 else ''} ({money(dbl_amt)}) may overbill"
-                       if dbl else ""),
-              data=data, x="exception", y="amount_at_stake", format="$0.0a", y_label="At stake ($)",
-              subtitle="Booked against billed, by kind of mismatch, over each contract's billing term",
-              so_what="Finance confirms each one against the contract before anyone calls the customer"
-                      + ("; for a double billing, check the invoice numbers and credit notes first." if dbl else "."),
-              position={"sizeX": 6, "sizeY": 7})
+        timing_by = cur.by((recon.get("by_currency") or {}).get("possible_timing"))
+        groups = [k for k in cur.order if any(cur.key(r.get("currency")) == k for r in rec["rows"])] if cur.multi else [None]
+        for i, k in enumerate(groups):
+            sub = [r for r in rec["rows"] if cur.key(r.get("currency")) == k]
+            leak_k = leak_by.get(k) if cur.multi else recon.get("possible_leakage")
+            deal_desk_exceptions(c, cur, k, sub, leak_k, "" if i == 0 else cur.slug(k))
+        facts["leak"] = None if cur.multi else recon.get("possible_leakage")
         c.add(type="table", id="exceptions-list", title=f"{len(rec['rows'])} booked-vs-billed exceptions",
               data="data/reconciliation_exceptions.csv",
-              columns=["deal_id", "account", "check", {"field": "amount_at_stake", "label": "At stake", "format": "$0,0"}, "detail"],
+              columns=["deal_id", "account", "check",
+                       {"field": "amount_at_stake", "label": "At stake", "format": cur.fmt(None, "0,0")}, "detail"]
+                      + ([{"field": "currency", "label": "Currency"}] if cur.multi else []),
               sort="desc", position={"sizeX": 12, "sizeY": 9},
               so_what="Possible, not confirmed: each row needs the contract and the invoice side by side.")
         n_leak = sum(1 for r in rec["rows"] if "leakage" in (r.get("label") or ""))
         if checks:
-            lst = sum(tables.to_num(r.get("list_annual")) or 0 for r in checks["rows"])
-            net = sum(tables.to_num(r.get("net_annual")) or 0 for r in checks["rows"])
-            leak, timing = recon.get("possible_leakage") or 0, recon.get("possible_timing") or 0
-            # one basis only: annual contract value. Exception amounts are billing amounts over each contract's
-            # term (a 24-month deal counts twice), so they stay in the exceptions chart, not in this bridge.
-            data = c.write("leakage_waterfall.csv", ["step", "amount"],
-                           [["List price", round(lst, 2)], ["Discounts", round(net - lst, 2)], ["Net booked", round(net, 2)]])
-            facts["disc_off"] = (lst - net, (lst - net) / lst if lst else 0)
-            c.add(type="waterfall", id="leakage-waterfall",
-                  title=f"Discounts take {money(lst - net)} ({pct((lst - net) / lst) if lst else '0%'}) off annual list price",
-                  data=data, x="step", subtitle="From list price to net booked, annual contract value ($)",
-                  y="amount", totals=["List price", "Net booked"], format="$0.0a", y_label="Annual contract value ($)",
-                  so_what=f"Every point of discount held back is worth about {money((lst) / 100)} a year; "
-                          "the approvals below show where the policy slipped ↓",
-                  note=f"All bars are annual contract value. The {money(leak + timing)} in booked-vs-billed exceptions is "
-                       "measured over each contract's billing term, so it is charted on its own, not subtracted here.",
-                  position={"sizeX": 6, "sizeY": 7})
-        take.append(f"{money(recon.get('possible_leakage'))} of possible leakage sits in {n_leak} booked-vs-billed exceptions, "
-                    f"plus {money(recon.get('possible_timing'))} of likely timing differences.")
+            wgroups = [k for k in cur.order if any(cur.key(r.get("currency")) == k for r in checks["rows"])] \
+                if cur.multi else [None]
+            for i, k in enumerate(wgroups):
+                sub = [r for r in checks["rows"] if cur.key(r.get("currency")) == k]
+                if cur.multi:
+                    lk, tm = leak_by.get(k), timing_by.get(k, 0 if k in leak_by else None)
+                    gap = None if lk is None or tm is None else lk + tm
+                else:
+                    gap = (recon.get("possible_leakage") or 0) + (recon.get("possible_timing") or 0) \
+                        if recon.get("possible_leakage") is not None else None
+                off = deal_desk_waterfall(c, cur, k, sub, gap, "" if i == 0 else cur.slug(k))
+                if i == 0:
+                    facts["disc_off"], facts["disc_cur"] = off, k
+        if cur.multi:
+            tm = cur.listing(timing_by) if timing_by else None
+            take.append(f"Possible leakage, per currency and not added: {cur.listing(leak_by) or 'not assessed'}, "
+                        f"in {n_leak} booked-vs-billed exceptions" + (f"; likely timing differences: {tm}." if tm else "."))
+        else:
+            take.append(f"{cur.money(recon.get('possible_leakage'))} of possible leakage sits in {n_leak} booked-vs-billed "
+                        f"exceptions, plus {cur.money(recon.get('possible_timing'))} of likely timing differences.")
     else:
         c.missing("Booked vs billed and the leakage waterfall: no invoices file was reconciled "
                   + (f"({g(s, 'reconciliation_not_assessed')})." if g(s, "reconciliation_not_assessed") else "(no reconciliation_exceptions.csv)."))
-    deal_desk_realization(c)
+    deal_desk_realization(c, cur)
     while len(take) < 3:
-        take.append(f"Median discount on won deals is {fmt.format_value(disc.get('median_discount') or 0, '0.0%')}; "
-                    f"weighted by value it is {fmt.format_value(disc.get('weighted_discount') or 0, '0.0%')}."
+        md = disc.get("median_discount")
+        take.append((f"Median discount on won deals is {fmt.format_value(md, '0.0%') if md is not None else 'not assessed'}; "
+                     + (f"weighted by value it is {fmt.format_value(disc['weighted_discount'], '0.0%')}."
+                        if disc.get("weighted_discount") is not None else
+                        f"weighted by value, per currency and not added: {cur.listing(wd_by, '0.0%')}." if wd_by else
+                        "weighted by value it is not assessed."))
                     if disc else f"{won or 0} won deals were checked against the discount policy.")
     f = facts
+    in_cur = f" in {cur.unit(f['wd_cur'])} deals" if f.get("wd_cur") else ""
     c.section("where", "Where we are",
               (f"{pct(f['share'])} of {f['won']} won deals carry a discount, {fmt.format_value(f['weighted'], '0.0%')} "
-               f"on average by value" + (f" against a {fmt.format_value(f['free'], '0%')} no-approval ceiling." if f.get("free") is not None else "."))
+               f"on average by value{in_cur}" + (f" against a {fmt.format_value(f['free'], '0%')} no-approval ceiling." if f.get("free") is not None else "."))
               if f.get("share") is not None and f.get("weighted") is not None else f"{f.get('won') or 0} won deals were checked.",
               ["discount-bands", "discount-by-segment"])
     o1 = f.get("o1")
@@ -975,14 +1077,18 @@ def deal_desk(c):
     if o1:
         why.append(f"{o1['rep']} discounts {fmt.format_value(o1.get('vs_team') or 0, '0.0')}x the team average")
     if f.get("disc_off"):
-        why.append(f"discounts take {money(f['disc_off'][0])} a year off list price")
+        p = cur.prefix(f.get("disc_cur"))
+        why.append(f"{p[:1].lower() + p[1:]}discounts take {cur.money(f['disc_off'][0], f.get('disc_cur'))} "
+                   "a year off list price")
     c.section("why", "Why", ("; ".join(why) + ".")[:1].upper() + ("; ".join(why) + ".")[1:] if why else "1 rep view and 1 price view.",
               ["discount-by-rep", "leakage-waterfall"], highlight=f.get("outl") or None)
     risk = []
     if f.get("viol") is not None:
         risk.append(f"{f['viol']} won deals were signed below the approver their discount needed")
     if f.get("leak") is not None:
-        risk.append(f"{money(f['leak'])} may be billed short")
+        risk.append(f"{cur.money(f['leak'])} may be billed short")
+    elif cur.multi and leak_by and rec:
+        risk.append(f"{cur.listing(leak_by)} may be billed short (per currency, not added)")
     c.section("risk", "What's at risk", ("; ".join(risk) + ".")[:1].upper() + ("; ".join(risk) + ".")[1:] if risk
               else "0 risks could be measured.", ["approval-gaps", "billing-exceptions"])
     c.section("act", "What to do", (f"Get retro sign-off on the {f['viol']} under-approved deals, largest first."
@@ -992,41 +1098,125 @@ def deal_desk(c):
                   question="Are discounts within policy, signed at the right level and billed as booked?")
 
 
-def deal_desk_realization(c):
+def deal_desk_leakage(c, cur, recon, checks):
+    """Possible leakage per currency when the run has several, else {}. A currency the skill left out had nothing
+    billed short (0), unless every deal in it was not assessed. When only one currency had anything billed short
+    the skill writes one total and no per-currency figures: the total belongs to the currency of the leakage rows.
+    A null total with no per-currency figures gives {} (not assessed)."""
+    if not cur.multi or not recon:
+        return {}
+    by = recon.get("by_currency")
+    if isinstance(by, dict):
+        leak = cur.by(by.get("possible_leakage"))
+    elif recon.get("possible_leakage") is None:
+        return {}
+    else:
+        path = os.path.join(c.folder, "reconciliation_exceptions.csv")
+        rows = tables.read_table(path)["rows"] if os.path.isfile(path) else []
+        found = {cur.key(r.get("currency")) for r in rows if "leakage" in str(r.get("label") or "")}
+        if len(found) > 1:
+            return {}
+        leak = {found.pop(): recon["possible_leakage"]} if found else {}
+    skipped = {d for ids in ((recon.get("not_assessed") or {}).values()) for d in ids}
+    out = {}
+    for k in cur.order:
+        ids = {r.get("deal_id") for r in (checks or {}).get("rows", []) if cur.key(r.get("currency")) == k}
+        out[k] = leak.get(k, None if ids and ids <= skipped else 0)
+    return out
+
+
+def deal_desk_exceptions(c, cur, k, rows, leak, slug):
+    """The booked-vs-billed chart for one currency (k None: the run has one)."""
+    by = {}
+    dbl = [r for r in rows if str(r.get("check") or "").strip().lower() == "possible double billing"]
+    for r in rows:
+        # double billing is overbilling (customer risk): its own bar, never counted as billed short
+        name = "Possible double billing" if r in dbl else label(r.get("label", ""))
+        by[name] = by.get(name, 0) + (tables.to_num(r.get("amount_at_stake")) or 0)
+    data = c.write(f"exceptions_by_label{slug.replace('-', '_')}.csv", ["exception", "amount_at_stake"],
+                   sorted(by.items(), key=lambda kv: -kv[1]))
+    short = [r for r in rows if r not in dbl and "overbilling" not in str(r.get("label") or "")]
+    dbl_amt = sum(tables.to_num(r.get("amount_at_stake")) or 0 for r in dbl)
+    c.add(type="hbar", id="billing-exceptions" + slug,
+          title=(f"{cur.prefix(k)}{cur.money(leak, k)} may be billed short across {len(short)} exceptions" if leak is not None
+                 else f"{cur.prefix(k)}{len(short)} exceptions may be billed short; the amount is not assessed")
+                + (f"; {len(dbl)} possible double billing{'s' if len(dbl) != 1 else ''} ({cur.money(dbl_amt, k)}) may overbill"
+                   if dbl else ""),
+          data=data, x="exception", y="amount_at_stake", format=cur.fmt(k), y_label=f"At stake ({cur.unit(k)})",
+          subtitle="Booked against billed, by kind of mismatch, over each contract's billing term",
+          so_what=("Finance confirms each one against the contract before anyone calls the customer"
+                   + ("; for a double billing, check the invoice numbers and credit notes first." if dbl else "."))
+          if not slug else f"Confirmed the same way as the {cur.order[0]} exceptions, in {cur.unit(k)}.",
+          position={"sizeX": 6, "sizeY": 7})
+
+
+def deal_desk_waterfall(c, cur, k, rows, gap, slug):
+    """List price to net booked for one currency's won deals; returns (discounts off, share of list)."""
+    lst = sum(tables.to_num(r.get("list_annual")) or 0 for r in rows)
+    net = sum(tables.to_num(r.get("net_annual")) or 0 for r in rows)
+    # one basis only: annual contract value. Exception amounts are billing amounts over each contract's
+    # term (a 24-month deal counts twice), so they stay in the exceptions chart, not in this bridge.
+    data = c.write(f"leakage_waterfall{slug.replace('-', '_')}.csv", ["step", "amount"],
+                   [["List price", round(lst, 2)], ["Discounts", round(net - lst, 2)], ["Net booked", round(net, 2)]])
+    u = cur.unit(k)
+    title = (f"{cur.prefix(k)}discounts take {cur.money(lst - net, k)} ({pct((lst - net) / lst) if lst else '0%'}) "
+             "off annual list price")
+    c.add(type="waterfall", id="leakage-waterfall" + slug, title=title[:1].upper() + title[1:],
+          data=data, x="step", subtitle=f"From list price to net booked, annual contract value ({u})",
+          y="amount", totals=["List price", "Net booked"], format=cur.fmt(k), y_label=f"Annual contract value ({u})",
+          so_what=f"Every point of discount held back is worth about {cur.money(lst / 100, k)} a year"
+                  + ("; the approvals below show where the policy slipped ↓" if not slug else "."),
+          note=f"All bars are annual contract value. The {cur.money(gap, k)} in booked-vs-billed exceptions is "
+               "measured over each contract's billing term, so it is charted on its own, not subtracted here.",
+          position={"sizeX": 6, "sizeY": 7})
+    return lst - net, (lst - net) / lst if lst else 0
+
+
+def deal_desk_realization(c, cur):
     """Price realization (net as a share of list, value-weighted) by quarter, and the segment and rep rows in a
-    table, from realization.csv."""
+    table, from realization.csv. With several currencies, one series per currency."""
     rz = c.table("realization.csv")
     rows = (rz or {}).get("rows", [])
     q = [r for r in rows if r.get("dimension") == "quarter" and tables.to_num(r.get("realization_pct")) is not None]
     if not q:
         c.missing("Price realization: realization.csv is not in the folder.")
         return
-    allr = next((tables.to_num(r.get("realization_pct")) for r in rows if r.get("dimension") == "all"), None)
-    data = c.write("realization_by_quarter.csv", ["quarter", "realization_pct", "deals"],
-                   [[r["group"], tables.to_num(r["realization_pct"]), tables.to_num(r.get("deals"))] for r in q])
-    low = min(q, key=lambda r: tables.to_num(r["realization_pct"]))
+    main = next((k for k in cur.order if any(cur.key(r.get("currency")) == k for r in q)), None)
+    alls = [r for r in rows if r.get("dimension") == "all" and cur.key(r.get("currency")) == main]
+    allr = tables.to_num(alls[0].get("realization_pct")) if alls else None
+    data = c.write("realization_by_quarter.csv", ["quarter", "realization_pct", "deals"] + (["currency"] if cur.multi else []),
+                   [[r["group"], tables.to_num(r["realization_pct"]), tables.to_num(r.get("deals"))]
+                    + ([cur.key(r.get("currency"))] if cur.multi else []) for r in q])
+    mq = [r for r in q if cur.key(r.get("currency")) == main]
+    low = min(mq, key=lambda r: tables.to_num(r["realization_pct"]))
     lp = fmt.format_value(tables.to_num(low["realization_pct"]), "0.0%")
     c.add(type="column", id="realization",
-          title=f"{low['group']} realizes {lp} of list, the lowest of {len(q)} quarters",
-          data=data, x="quarter", y="realization_pct", format="0.0%", sort="none", highlight=[low["group"]],
-          y_label="Net as % of list", subtitle="Won deals: net value as a share of list value, weighted by deal value",
-          so_what=(f"Across all won deals it is {fmt.format_value(allr, '0.0%')}; " if allr is not None else "")
+          title=f"{cur.prefix(main)}{low['group']} realizes {lp} of list, the lowest of {len(mq)} quarters",
+          data=data, x="quarter", y="realization_pct", format="0.0%", sort="none",
+          series="currency" if cur.multi else None, highlight=None if cur.multi else [low["group"]],
+          y_label="Net as % of list", subtitle="Won deals: net value as a share of list value, weighted by deal value"
+                                               + (", one series per currency" if cur.multi else ""),
+          so_what=(f"{cur.prefix(main)}all won deals realize {fmt.format_value(allr, '0.0%')}; " if cur.multi and allr is not None
+                   else f"Across all won deals it is {fmt.format_value(allr, '0.0%')}; " if allr is not None else "")
                   + f"{low['group']} rests on {tables.to_num(low.get('deals')) or 0:,.0f} deals, so check its size before reading a trend.",
           position={"sizeX": 6, "sizeY": 7})
     det = [r for r in rows if r.get("dimension") in ("segment", "rep")]
     if det:
-        ddata = c.write("realization_detail.csv", ["dimension", "name", "deals", "list_value", "net_value", "realization_pct"],
+        ddata = c.write("realization_detail.csv", ["dimension", "name", "deals", "list_value", "net_value", "realization_pct"]
+                        + (["currency"] if cur.multi else []),
                         [[label(r["dimension"]), r.get("group"), tables.to_num(r.get("deals")), tables.to_num(r.get("list_value")),
-                          tables.to_num(r.get("net_value")), tables.to_num(r.get("realization_pct"))] for r in det])
+                          tables.to_num(r.get("net_value")), tables.to_num(r.get("realization_pct"))]
+                         + ([cur.key(r.get("currency"))] if cur.multi else []) for r in det])
         worst = min(det, key=lambda r: tables.to_num(r.get("realization_pct")) or 0)
         c.add(type="table", id="realization-detail",
               title=f"{worst['group']} realizes {fmt.format_value(tables.to_num(worst.get('realization_pct')) or 0, '0.0%')} "
                     f"of list, the lowest of {len(det)} segments and reps",
               data=ddata, columns=[{"field": "dimension", "label": "By"}, {"field": "name", "label": "Name"},
                                    {"field": "deals", "label": "Won deals", "format": "0,0"},
-                                   {"field": "list_value", "label": "List", "format": "$0,0"},
-                                   {"field": "net_value", "label": "Net", "format": "$0,0"},
-                                   {"field": "realization_pct", "label": "Net as % of list", "format": "0.0%"}],
+                                   {"field": "list_value", "label": "List", "format": cur.fmt(None, "0,0")},
+                                   {"field": "net_value", "label": "Net", "format": cur.fmt(None, "0,0")},
+                                   {"field": "realization_pct", "label": "Net as % of list", "format": "0.0%"}]
+                                  + ([{"field": "currency", "label": "Currency"}] if cur.multi else []),
               position={"sizeX": 12, "sizeY": 8})
 
 

@@ -42,9 +42,55 @@ reported as "approver not recognised".
 - **Discounts**: when every discount value without a % sign is 1 or less, the column is read as
   fractions (0.15 = 15%) and the report says so.
 - **Dates**: ISO, US ("3/10/2026"), "Mar 10, 2026", "10 March 2026", "10.03.2026". Day-first or
-  month-first is decided per column and per separator from values above 12; with no evidence,
-  slash dates are month-first and dot or dash dates day-first. Unreadable values are counted per
+  month-first is decided once per file (deals, invoices, amendments each on their own), from the
+  numeric dates in all its date columns that can only be read one way (25/03/2026); `requested_at`,
+  `approved_at` and the discount expiry count as evidence too. One column is enough to settle the
+  whole file. A file with both kinds stops the run with a JSON error naming the columns and a value
+  from each. With no evidence, slash dates are month-first and dot or dash dates day-first, and the
+  Data check says "assumed". `date_order` in the policy (`dmy`, `mdy`, `auto`) or `--date-order`
+  (which wins) sets the order for every file. The decision per file is in the summary under
+  `data_notes.date_order` (evidence in `date_order_evidence`). Unreadable values are counted per
   column in the report's "Data check". An `--as-of` that doesn't parse stops the run.
+- **Amounts** (deal list and net price, price-book list price, invoice amount, amendment change):
+  a currency symbol or ISO code before or after the number (`CA$ 12,000`, `¥1,200,000`,
+  `12 000 EUR`, `USD 5,000`), a minus sign or brackets for a negative, and spaces or `'` as
+  thousands separators. A bare `$` is read as USD and a bare `¥` as JPY [pack default]; an amount
+  with no currency written fits any currency. Thousands and decimal separators are decided per
+  column from values that read one way only (`1,234.56`, `8.400,50`, `9500.00`, `1.200.000`), else
+  from the file's other amount columns. A single separator before three digits is a decimal mark
+  when the part before it is 0 or longer than three digits (`0.125`, `12345.678`). With no evidence,
+  `1,200` reads as 1200 (as before) but `1.200` is left out and counted ("separator could be
+  thousands or decimals"), never guessed. In a deals file that shows comma decimals and nothing else,
+  discount, uplift and quantity are read the same way (`12,5` is 12.5). In a
+  column that uses both conventions each value is read by its own separators and the ones that read
+  either way are left out. An unreadable net price is not a sale at list: the line is left out
+  unless a discount gives the net. An unreadable invoice or amendment amount makes that deal's
+  reconciliation "not assessed: unreadable amount", so it can't pose as leakage.
+- **Currencies.** Each deal, exception and realization row records its currency (new last columns
+  `currency` in all three CSVs, and `source_currency` in `deal_checks.csv`). Amounts in two
+  currencies are never added or compared:
+  - deal vs price book in different currencies: the price-book check is "not assessed: currency
+    mismatch" and the deal is priced against its own list price;
+  - lines of one deal in different currencies: the odd line is left out, with a finding;
+  - invoices or amendments in another currency than the deal: that deal's reconciliation is "not
+    assessed: currency mismatch" (summary `reconciliation.not_assessed`);
+  - won deals in several currencies: `weighted_discount`, overall realization and the leakage,
+    timing and overbilling totals are `null`, with one figure per currency next to them
+    (`weighted_discount_by_currency`, `realization.by_currency`, `reconciliation.by_currency`);
+    `realization.csv` gets one row per group and currency (deals with no currency written form an
+    "unstated" group when two or more currencies are stated, else join the one stated); R-squared on deal size is "not
+    assessed: currency mismatch". Rates and shares counted from deals are unaffected.
+  - deals with no currency written join the run's only currency; when the files hold two or more,
+    they are keyed "unstated" everywhere (exception `currency`, `realization.csv`, every per-currency
+    figure), and their amounts are shown with no symbol. Whenever more than one currency appears
+    anywhere in the run (deals, price book, invoices or amendments), the leakage, timing and
+    overbilling totals are `null` with `reconciliation.by_currency` beside them, even if only one
+    currency has exceptions; `reconciliation.currencies_in_run` lists them.
+  - `fx_rates` (`{"USD": 1, "EUR": 1.08}`, value of one unit in the report currency, which is the
+    one at 1) converts every amount when it is read, so all checks run in one currency; amounts
+    with no currency written are taken as the report currency. The report's Data check states the
+    rates, `source_currency` keeps the original, and a currency in the files with no rate stops the
+    run.
 - **Missing inputs** make a check "not assessed", never a violation: no approver column (approval
   check), no lost deals (win rate by band), no 12-month deals (multi-year check), no invoice deal
   ID column or no dates (reconciliation), no non-standard terms column (effective discount and
@@ -136,6 +182,19 @@ a first invoice that starts when the free months end is not a late start. A fina
 (`--amendments`: deal_id, effective_date, annual_change) add their annual change from the
 effective date, prorated by days.
 
+**Expansions billed on the parent.** An amendment may name the deal that sold it
+(`source_deal_id`; also read from `expansion_deal_id`, `source_opportunity_id`,
+`expansion_opportunity_id`, `upsell_deal_id`). That won deal, when it has no invoices of its own,
+is billed through the amendment: it is not checked for invoices and the report counts it. The
+amendment's billing is checked in the contract year it takes effect, on the parent's days
+invoiced since then: the rate billed after the effective date less the rate billed before it in
+that year (or, when it takes effect at the start of a year, less the contracted base rate), against
+the annual change prorated by days. A shortfall beyond 2% of that expected amount is "amendment
+not invoiced" (nothing billed) or "amendment underbilled" against the source deal, possible timing
+difference within 45 days of the effective date and possible leakage after. That shortfall is then
+left out of the parent's year check so it isn't counted twice. In later years the change is part
+of the parent's rate. Without the column nothing changes.
+
 **Assigning invoices.** Each invoice's service period (period start to period end) is spread
 over contract years by the days it overlaps each year; never by rounding dates. When there is no
 period end, the period is one billing period long, capped at the next invoice's start. The billing
@@ -176,9 +235,10 @@ changes.
 
 **Double billing.** Invoices are paired when their service periods overlap by at least half the
 shorter one, the amounts are within the 2% tolerance, and together they bill more than the rate
-in force for that period, uplifts and amendments included. So two lines billed separately for
-one period, or an upsell billed on its own invoice after an amendment, are not a pair; nor is an
-overlapping invoice for a different amount. Days invoiced are counted once, however many
+in force for that period, uplifts and amendments included, less what the other invoices already
+bill for it. So two lines billed separately for one period, or an upsell billed on its own invoice
+after an amendment, are not a pair; nor is an overlapping invoice for a different amount. An
+amendment top-up invoiced twice on top of a year already prepaid is a pair. Days invoiced are counted once, however many
 invoices cover them, and amendments are expected from their effective date. An
 invoice without a period end runs one billing period, cut at the next later start; so without
 period ends only invoices on the same start date can pair. The half-period overlap
@@ -198,16 +258,23 @@ amount is taken off any year-1 shortfall.
 **Years checked.** A finished year, or one fully covered by invoices, is compared with its full
 expected amount. The year in progress is checked two ways: the rate billed on the days invoiced
 so far (catches a missed uplift or wrong price), and how far invoicing lags the days elapsed,
-with one billing period of slack. Defaults: 2% tolerance, 45-day timing window for a missing
+with one billing period of slack. A period skipped inside the year (a gap of more than half a
+billing period, at least 7 and at most 30 days, before the as-of date, with a later period of the
+same year invoiced) gets no slack: it is a "year N underbilled" row naming the dates, valued at the
+year's rate for those days. Year 1's gap before the first invoice stays under late billing start,
+and year 1 gaps adding up to no more than the free months are read as the free months. "Uplift not applied" compares the
+base rate only: the amendment share of each year is taken off what was billed in it, so an
+amendment billed alongside the base doesn't hide a missed uplift. Defaults: 2% tolerance, 45-day timing window for a missing
 invoice [pack default].
 
 | Exception | Label |
 |---|---|
-| No invoice, contract started more than 30 days ago | possible timing difference within 45 days, otherwise possible leakage |
+| No invoice, contract started more than 30 days ago (not raised when nothing recurring is due and the one-time charges were billed: those are checked against the fee) | possible timing difference within 45 days, otherwise possible leakage |
 | First invoice starts more than 30 days after contract start | timing difference up to 90 days, otherwise possible leakage; check the service start date |
 | A contract year that started more than 30 days ago with no invoice starting in it | possible timing difference within 45 days, otherwise possible leakage |
 | Year billed at the previous year's rate despite an uplift | possible leakage |
 | Year underbilled beyond tolerance (including an amendment not billed) | possible leakage |
+| Amendment naming its source deal not billed, or billed short, in the year it takes effect | "amendment not invoiced" / "amendment underbilled" on the source deal; timing within 45 days, otherwise possible leakage |
 | Year overbilled beyond tolerance | possible overbilling (customer risk) |
 
 | Two invoices whose service periods overlap by half the shorter one or more, amounts within tolerance, that together bill more than the contract rate for that period | "possible double billing", possible overbilling (customer risk); the second invoice is left out of the year checks so the dollars aren't counted twice |
@@ -251,7 +318,8 @@ invoice file with no deal ID column means reconciliation is "not assessed".
 `late_quarter_gap_points`, `min_won_deals`, `billing_gap_days`, `late_start_timing_days`,
 `recon_tolerance_pct`, `timing_window_days`, `anniversary_snap_days`, `bunching_window_points` (2),
 `bunching_min_under` (5), `bunching_ratio` (3), `repeat_exception_share` (0.2),
-`repeat_exception_min_deals` (10), `one_time_units` (see One-time fees), `small_sample_n` (30), `double_billing_overlap` (0.5), `credit_match_days` (60).
+`repeat_exception_min_deals` (10), `one_time_units` (see One-time fees), `small_sample_n` (30), `double_billing_overlap` (0.5), `credit_match_days` (60),
+`date_order` ("auto"), `fx_rates` ({}; see Currencies).
 
 ## Output safety
 

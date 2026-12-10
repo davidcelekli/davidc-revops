@@ -133,8 +133,12 @@ const MAGNITUDE_POW: Record<string, number> = { k: 3, K: 3, thousand: 3, M: 6, M
 
 // ---------------------------------------------------------------- money
 
-const CODES = "USD|EUR|GBP|CAD|AUD|NZD|JPY|CHF|SEK|NOK|DKK|INR|SGD|HKD|BRL|MXN|ZAR";
-const SYMBOL: Record<string, string> = { $: "USD", "US$": "USD", "C$": "CAD", "A$": "AUD", "€": "EUR", "£": "GBP", "¥": "JPY" };
+// ISO 4217 codes read before or after an amount. Codes that are also common words or product names before a number
+// (ALL, TOP, TRY, PEN, CUP, PHP) are left out on purpose.
+const CODES = "USD|EUR|GBP|CAD|AUD|NZD|JPY|CHF|SEK|NOK|DKK|ISK|PLN|CZK|HUF|RON|BGN|ILS|AED|SAR|INR|SGD|HKD|CNY|TWD|KRW|THB|MYR|IDR|BRL|MXN|ZAR";
+const SYMBOL: Record<string, string> = { $: "USD", "US$": "USD", "CA$": "CAD", "C$": "CAD", "AU$": "AUD", "A$": "AUD", "NZ$": "NZD", "HK$": "HKD", "S$": "SGD", "SG$": "SGD", "MX$": "MXN", "R$": "BRL", "€": "EUR", "£": "GBP", "¥": "JPY", "₩": "KRW", "₹": "INR" };
+/** Currencies written without minor units. */
+const ZERO_DECIMAL = new Set(["JPY", "KRW", "ISK"]);
 const PER_UNIT = /^\s*(?:per|\/|each|a)\s*(users?|seats?|units?|licen[cs]es?|members?|employees?|months?|mo|years?|yr|annum|days?|hours?|hr|instances?|devices?|accounts?)\b(?:\s*(?:per|\/)\s*(months?|mo|years?|yr|annum))?/i;
 
 function scaleDecimal(int: string, frac: string, pow: number, places: number): string {
@@ -163,7 +167,7 @@ export function findMoney(text: string): ValueMatch[] {
   const tokens = [...numericTokens(text), ...numericTokens(text, CODE_JOINED)].sort((a, b) => a.start - b.start);
   for (const t of tokens) {
     const before = text.slice(Math.max(0, t.start - 8), t.start);
-    const pre = new RegExp(String.raw`(?:(?<![A-Za-z])(${CODES})|(US\$|C\$|A\$|[$€£¥]))\s?$`).exec(before);
+    const pre = new RegExp(String.raw`(?:(?<![A-Za-z])(${CODES})|(?<![A-Za-z])(US\$|CA\$|AU\$|NZ\$|HK\$|SG\$|MX\$|S\$|C\$|A\$|R\$)|([$€£¥₩₹]))\s?$`).exec(before);
     let end = t.end;
     const mag = MAGNITUDE.exec(text.slice(end));
     let pow = 0;
@@ -171,8 +175,8 @@ export function findMoney(text: string): ValueMatch[] {
       pow = MAGNITUDE_POW[(mag[1] ?? mag[2] ?? "").trim()] ?? 0;
       end += mag[0].length;
     }
-    let currency: string | undefined = pre === null ? undefined : (pre[1] ?? SYMBOL[pre[2] ?? ""]);
-    const post = new RegExp(String.raw`^\s?(?:(${CODES})\b|([€£¥]))`).exec(text.slice(end));
+    let currency: string | undefined = pre === null ? undefined : (pre[1] ?? SYMBOL[pre[2] ?? pre[3] ?? ""]);
+    const post = new RegExp(String.raw`^\s?(?:(${CODES})\b|([€£¥₩₹]))`).exec(text.slice(end));
     if (currency === undefined && post !== null) {
       currency = post[1] ?? SYMBOL[post[2] ?? ""];
       end += post[0].length;
@@ -180,7 +184,7 @@ export function findMoney(text: string): ValueMatch[] {
     if (currency === undefined) continue;
     if (/^\s?%/.test(text.slice(end))) continue;
     const start = pre === null ? t.start : t.start - pre[0].length;
-    const value = scaleDecimal(t.int, t.frac, pow, currency === "JPY" ? 0 : 2);
+    const value = scaleDecimal(t.int, t.frac, pow, ZERO_DECIMAL.has(currency) ? 0 : 2);
     const match: ValueMatch = { start, end, value, display: formatMoney(value, currency), currency };
     const unit = PER_UNIT.exec(text.slice(end));
     if (unit !== null) {
@@ -347,6 +351,23 @@ export function findPaymentTerms(text: string): ValueMatch[] {
     out.push({ start: m.index ?? 0, end: (m.index ?? 0) + m[0].length, value: "Due on receipt", display: "Due on receipt", days: 0 });
   }
   return out.sort((x, y) => x.start - y.start);
+}
+
+/** Words that make a short phrase a payment schedule ("Annual upfront", "quarterly in advance"). */
+export const PAYMENT_SCHEDULE = /\b(?:up[- ]?front|in advance|in arrears|pre-?paid|prepayment|(?:upon|on) (?:signature|signing|execution|invoice|receipt)|(?:semi-?)?annual(?:ly)?|quarterly|monthly)\b/i;
+
+/**
+ * A worded payment term right at the start of the text (the text after a "Payment terms:" label): the phrase up to
+ * the end of its sentence or line, at most 8 words and 60 characters, kept as written. Only called after a label;
+ * never scanned for across a page.
+ */
+export function findPaymentTermsText(text: string): ValueMatch[] {
+  const m = /^[ \t]*([A-Za-z][A-Za-z0-9 \t,'’()\/-]{1,59}?)[ \t]*(?:[.;]?(?=[ \t]*(?:\n|\||$))|[.;](?=\s))/.exec(text);
+  if (m === null) return [];
+  const value = (m[1] ?? "").trim().replace(/[,]$/, "");
+  if (value.split(/\s+/).length > 8 || !PAYMENT_SCHEDULE.test(value) || /\d/.test(value)) return [];
+  const start = m[0].length - m[0].trimStart().length;
+  return [{ start, end: start + value.length, value, display: value }];
 }
 
 /** Text after a label: the rest of the line, trimmed, up to 120 characters. */

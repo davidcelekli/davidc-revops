@@ -20,13 +20,18 @@ domains, and a count of values that couldn't be read per column (for example `em
 "lots"). Unreadable values are left blank; they are never guessed.
 
 - **Employees** may be a number or a band: "51-200" uses the midpoint, "1,000+" the lower bound.
+- **Amounts** (ARR, amount, potential ARR) may carry `$` or a prefixed dollar (A$, AU$, C$, CA$, US$, NZ$,
+  HK$, S$, SG$, MX$, R$) and `,` thousands; other letters before `$` ("ZZ$5") make the value unreadable.
 - **Domains** are normalised before every comparison (duplicates, exclude rules, competitor and
   free-mail checks): lower case, no scheme, no `www.`, no path, query or port, and the part after
   `@` for an email address. `https://www.X.com/about` matches `x.com`.
 - **No status column:** every customer is treated as active, the report warns, churn reasons are
   not used, and retention can't be tested.
-- **Outcome:** NRR if at least 60% of active customers have it, else ARR (same rule), else, when a
-  status column marks churned customers, retention: every active customer is "best" and the
+- **Outcome:** NRR if at least 60% of active customers have it, else ARR (same rule), else lifetime
+  revenue (`lifetime_revenue`, `total_revenue`, `ltv`; a bare `revenue` column is not read, as it usually
+  means company size; same rule; for project, services and
+  one-off sales businesses with no recurring revenue), else, when a status column marks churned
+  customers, retention: every active customer is "best" and the
   report says retention was the only outcome. With none of these the script stops with a JSON
   error asking for an outcome field. Customers are never ranked by file order: ties break on ARR,
   then the shorter sales cycle.

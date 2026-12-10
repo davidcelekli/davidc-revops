@@ -84,7 +84,7 @@ Needs Node 22.18 or later (TypeScript runs directly) and nothing else: no npm in
    Each claim passes only if the quote is on that page as whole words (whitespace, case, quote and dash styles
    ignored), is long enough to locate the value (20 characters, 4 words, or the field's label), and the value read
    from the quote by the field's type equals the claim: same amount and currency, same percent, months or days,
-   the whole "Net 45". A yes claim fails if its sentence negates it. A fail says why and, for a quote on another
+   the whole "Net 45" (or a worded term like "Annual upfront" after its label). A yes claim fails if its sentence negates it. A fail says why and, for a quote on another
    page, where it is. Fix the claim or drop the value.
 7. **Report only verified values** (format below). Optional: add fields with
    `node scripts/extract.ts --doc extract/ --schema my_fields.json`. This reruns extraction and rewrites

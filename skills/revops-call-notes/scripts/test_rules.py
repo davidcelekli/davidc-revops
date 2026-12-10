@@ -117,6 +117,44 @@ class Rules(unittest.TestCase):
             with self.subTest(note=note):
                 self.assertEqual(rows["amount"]["status"], "empty")
 
+    def test_prefixed_dollar_amounts(self):
+        # A$, C$, US$ ... are dollar figures; the letters must not hide the cues before them. ZZ$ is not a currency.
+        for text, want in (("A$339,608.62", rules.parse_money("$339,608.62")), ("AU$48k", 48000), ("C$5", 5), ("CA$ 5", 5), ("US$1.5m", 1500000),
+                           ("NZ$10", 10), ("HK$10", 10), ("S$10", 10), ("SG$10", 10), ("MX$10", 10), ("R$10", 10),
+                           ("$48,000", 48000)):
+            with self.subTest(text=text):
+                self.assertEqual(rules.parse_money(text), want)
+                self.assertEqual(rules.money(text), want)
+        for text in ("ZZ$5", "X$5"):
+            with self.subTest(text=text):
+                self.assertIsNone(rules.parse_money(text))
+                self.assertIsNone(rules.money(text))
+        rows, _ = run("The annual price is A$48,000.")
+        self.assertEqual(rows["amount"]["value"], 48000)
+        rows, _ = run("We moved from A$30k to A$55k a year.")
+        self.assertEqual(rows["amount"]["value"], 55000)
+        for note in ("Brightwold quoted us A$971,000 a year.", "List price is US$90,000 a year.",
+                     "The annual price is ZZ$48,000."):
+            rows, _ = run(note)
+            with self.subTest(note=note):
+                self.assertEqual(rows["amount"]["status"], "empty")
+        rows, _ = run("We can do AUD$48,000 a year.")   # a code glued to $ reads as it did before
+        self.assertEqual(rows["amount"]["value"], 48000)
+        row = {"value": 971000, "quote": "Brightwold quoted us A$971,000 a year.", "status": "change"}
+        rules.agent_checks(row, "amount")
+        self.assertEqual(row["status"], "dropped")
+
+    def test_rival_quote_in_euros_or_pounds_is_never_the_amount(self):
+        # A currency sign other than $ sits between "quoted us" and the figure; it must not hide the rival cue.
+        for sign in ("€", "£"):
+            note = f"Brightwold quoted us {sign}971,000 a year. We can do {sign}1,526,000 a year on a two-year term."
+            rows, _ = run(note)
+            with self.subTest(sign=sign):
+                self.assertEqual(rows["amount"]["value"], 1526000)
+            rows, _ = run(f"Brightwold quoted us {sign}971,000 a year.")
+            with self.subTest(sign=sign, alone=True):
+                self.assertEqual(rows["amount"]["status"], "empty")
+
     def test_three_year_total_is_not_the_yearly_amount(self):
         rows, _ = run("The total is $144,000 over 3 years.")
         self.assertEqual(rows["amount"]["status"], "empty")

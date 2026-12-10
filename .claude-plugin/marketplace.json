@@ -1,6 +1,6 @@
 {
   "name": "davidc-revops",
-  "description": "Agent skills for revenue operations: ICP scoring, deal desk, territories, pipeline forecast, CRM data audit, dashboards, CPQ, contract extraction and call notes to CRM.",
+  "description": "Agent skills for revenue operations: ICP scoring, deal desk, territories, pipeline forecast, CRM data audit, dashboards, CPQ, contract extraction, call notes to CRM, renewals, deal journeys and claim checking with QBR and board packs.",
   "owner": {
     "name": "David M. Celekli"
   },
@@ -73,6 +73,30 @@
       "name": "revops-call-notes",
       "source": "./skills/revops-call-notes",
       "description": "Reads sales call notes and transcripts, extracts CRM fields (stage, close date, yearly amount, buyer, champion, next step, competitor) with the sentence each came from, and recommends updates for...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-renewals",
+      "source": "./skills/revops-renewals",
+      "description": "Reads contracts (CSV/XLSX or revops-doc-extract output) and builds a renewal calendar with notice deadlines, auto-renew traps, uplift-cap checks, at-risk accounts from health signals and champion...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-deal-journeys",
+      "source": "./skills/revops-deal-journeys",
+      "description": "Shows how B2B deals move from CRM exports: stage transitions, where deals die, loops and skips, conversion by deal type, engagement per deal and its link to winning on an equal early window, won...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-claim-check",
+      "source": "./skills/revops-claim-check",
+      "description": "Checks every number in a QBR, board pack, forecast email or deck against the data: TRUE, PARTIAL, FALSE or UNVERIFIED with the recomputed value, plus totals that don't foot and one metric stated...",
       "skills": [
         "."
       ]

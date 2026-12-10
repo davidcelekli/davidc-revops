@@ -1,0 +1,31 @@
+variable,basis,band,deals,won,lost,win_rate,win_rate_low,win_rate_high,small_sample,verdict,p_value
+contacts_engaged,early window,1,188,51,137,0.271,0.2128,0.3389,no,differs,0.0001
+contacts_engaged,early window,2-3,411,195,216,0.474,0.4266,0.5227,no,differs,0.0001
+contacts_engaged,early window,4+,240,109,131,0.454,0.3924,0.5174,no,differs,0.0001
+communications,early window,4-7,364,155,209,0.426,0.3761,0.4771,no,no clear difference,0.5477
+communications,early window,8,199,89,110,0.447,0.3798,0.5167,no,no clear difference,0.5477
+communications,early window,9+,276,111,165,0.402,0.3461,0.461,no,no clear difference,0.5477
+meetings,early window,0-1,333,144,189,0.432,0.3803,0.4861,no,no clear difference,0.0843
+meetings,early window,2,278,129,149,0.464,0.4063,0.5227,no,no clear difference,0.0843
+meetings,early window,3+,228,82,146,0.36,0.3002,0.4238,no,no clear difference,0.0843
+touchpoints,early window,4-8,441,189,252,0.429,0.3832,0.4752,no,no clear difference,0.2986
+touchpoints,early window,9,158,73,85,0.462,0.3861,0.5397,no,no clear difference,0.2986
+touchpoints,early window,10+,240,93,147,0.388,0.3281,0.4504,no,no clear difference,0.2986
+contacts_engaged,full life,1,398,51,347,0.128,0.0988,0.1646,no,differs,0.0
+contacts_engaged,full life,2-3,613,195,418,0.318,0.2825,0.356,no,differs,0.0
+contacts_engaged,full life,4+,288,109,179,0.378,0.3244,0.4357,no,differs,0.0
+communications,full life,1-7,482,14,468,0.029,0.0174,0.0482,no,differs,0.0
+communications,full life,8-12,388,129,259,0.332,0.2874,0.3808,no,differs,0.0
+communications,full life,13+,429,212,217,0.494,0.4471,0.5413,no,differs,0.0
+meetings,full life,0-1,479,48,431,0.1,0.0764,0.1304,no,differs,0.0
+meetings,full life,2-3,444,139,305,0.313,0.2717,0.3576,no,differs,0.0
+meetings,full life,4+,376,168,208,0.447,0.3973,0.4973,no,differs,0.0
+touchpoints,full life,1-7,447,7,440,0.016,0.0076,0.032,no,differs,0.0
+touchpoints,full life,8-14,464,156,308,0.336,0.2947,0.3804,no,differs,0.0
+touchpoints,full life,15+,388,192,196,0.495,0.4454,0.5444,no,differs,0.0
+communications,per week,0.8-1.5,479,166,313,0.347,0.3053,0.3902,no,differs,0.0
+communications,per week,1.6-1.8,391,112,279,0.286,0.2439,0.3332,no,differs,0.0
+communications,per week,1.9+,429,77,352,0.179,0.1461,0.2186,no,differs,0.0
+touchpoints,per week,0.8-1.6,459,152,307,0.331,0.2897,0.3755,no,differs,0
+touchpoints,per week,1.7-2,479,139,340,0.29,0.2513,0.3324,no,differs,0
+touchpoints,per week,2.1+,361,64,297,0.177,0.1413,0.22,no,differs,0

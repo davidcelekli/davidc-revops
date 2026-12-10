@@ -348,6 +348,17 @@ class Formats(unittest.TestCase):
         a = run([opp(1, amount="1,234.50"), opp(2, amount="12,500"), opp(3, amount="$7")])
         self.assertEqual([a.amount(o) for o in a.opps], [1234.5, 12500.0, 7.0])
 
+    def test_prefixed_dollar_amounts(self):
+        # A$, C$, US$ ... as non-US CRM exports write them; an unknown prefix stays unreadable
+        for v, x in (("A$339,608.62", 339608.62), ("AU$1,200", 1200.0), ("C$5", 5.0), ("CA$ 5", 5.0),
+                     ("US$1,200.50", 1200.5), ("NZ$10", 10.0), ("HK$10", 10.0), ("S$10", 10.0), ("SG$10", 10.0),
+                     ("MX$10", 10.0), ("R$10", 10.0), ("a$7", 7.0)):
+            self.assertEqual(da.num(v), x, v)
+        for v in ("ZZ$5", "X$5"):
+            self.assertIsNone(da.num(v), v)
+        a = run([opp(1, amount="A$339,608.62"), opp(2, amount="C$12,500"), opp(3, amount="ZZ$7")])
+        self.assertEqual([a.amount(o) for o in a.opps], [339608.62, 12500.0, None])
+
     def test_ambiguous_amounts_are_parse_failures(self):
         a = run([opp(1, amount="1,234.50"), opp(2, amount="1.234,50"), opp(3, amount="12,500"), opp(4, amount="900")])
         self.assertEqual(flagged(a, "unreadable_value"), ["O1", "O2", "O3"])

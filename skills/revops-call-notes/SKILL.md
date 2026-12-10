@@ -33,7 +33,7 @@ words it came from, and the script checks your answer the same way.
 
 | Input | Needed? | Notes |
 |---|---|---|
-| Calls | Required | A folder or file. `.txt`/`.md`: optional header lines `record_id:`, `call_date:`, `kind: note` or `transcript`, then a blank line and the text. `.json`: `{"calls": [{id, record_id, call_date, note, transcript}]}`, where a transcript is text or `[[speaker, line], ...]`. Every call needs `call_date` (YYYY-MM-DD) and the CRM record ID. |
+| Calls | Required | A folder or file. `.txt`/`.md`: optional header lines `record_id:`, `call_date:`, `kind: note` or `transcript`, then a blank line and the text. `.json`: `{"calls": [{id, record_id, call_date, note, transcript}]}`, where a transcript is text or `[[speaker, line], ...]`. Every call needs `call_date` (YYYY-MM-DD) and the CRM record ID. `.eml`: one email each, see "Email threads". |
 | CRM | Required | `--crm csv --records export.csv` needs no account. `--crm salesforce` reads `SALESFORCE_INSTANCE_URL` and `SALESFORCE_ACCESS_TOKEN` (optional `SALESFORCE_API_VERSION`); `--crm hubspot` reads `HUBSPOT_ACCESS_TOKEN` (scopes `crm.objects.deals.read` and `crm.schemas.deals.read`, plus `crm.objects.deals.write` to apply; optional `HUBSPOT_API_VERSION`, default `2026-09`). Credentials come only from environment variables. Never ask the user to paste a token into chat, an argument or a file. |
 | Config | From `--prep` | The user's field names, stages and forecast categories. |
 | Field dictionary | Optional | `--fields fields.csv` (field, label, type, picklist_values) for `--prep` with a CSV export, to get the stage order and picklists. |
@@ -76,8 +76,38 @@ Every key is optional:
 | `names` | `{"Economic buyer": "Signer", "Check": "Review"}`: your words for the field and status names in `report.md`. The CSV and JSON files keep the standard names, because `--apply` reads them; call text and CRM values are never renamed. |
 | `stages`, `amount_is`, `fields`, `crm` | the stage order, yearly or total amount, which fields to recommend, and the CRM. See `references/method.md`. |
 | `call_outcomes` | `{"meeting_booked": ["booked a demo"], "closed_lost": ["went with"]}`: your outcome codes and the words that show each. One outcome per call, with its sentence, or "none supported". Never a CRM field. |
+| `email` | `{"own_domains": ["yourco.com"], "record_header": "X-CRM-Record"}`: for `.eml` input. Also `domain_column`, `free_domains`, `max_attachments` (20) and `max_attachment_mb` (25). See "Email threads". |
 
 A field with no CRM field is still recommended in the report, but it is never written.
+
+## Email threads
+
+Put `.eml` files in the calls folder (or pass one with `--calls`). Each message becomes one note,
+dated by its Date header, holding only that message's new text. Replies quoted with `>`, "On ...
+wrote:" blocks, forwarded blocks and the signature after `-- ` are removed first. A value that is
+only in quoted history is never taken from that message. Messages are grouped into threads by their
+Message-ID, In-Reply-To and References headers (or by subject for a "Re:" with none).
+
+- **Which record.** A `record_id:` line in the email, the header in `email.record_header`, or the
+  participants' address domains matched to the domain or website column of the export. A
+  `record_id:` line or header counts only from your own domains, and free-mail or social domains
+  (gmail.com, linkedin.com ...) never match. When zero or several records match, `asks.json` asks "Which record is this thread about?". Ask the user, then
+  answer in the proposals file: `{"threads": [{"call": "<message>", "record_id": "OPP-1001"}]}`.
+  Never pick one yourself.
+- **Senders.** The sender is the speaker: "us" when their domain is in `email.own_domains`, "buyer"
+  when it is the account's, else an "unknown party", whose values are Check at most. Headers can
+  lie: matching uses the address, and a display name that shows a different email address is
+  flagged, with that message's values lowered to Check.
+- **Attachments** are never opened. PDFs, DOCX and HTML files are saved to `<out>/attachments/`
+  under new names (up to 20 per message, 25 MB each). The report prints the revops-doc-extract
+  command for each. Don't run it unless the user asks. Other types are listed and skipped.
+- Email text gets the same instruction and hidden-character checks as notes. Hidden HTML text is
+  listed and never read. When the plain-text part says more than the HTML a person sees, the HTML is
+  read and the message flagged.
+
+```bash
+python3 scripts/call_notes.py --calls emails/ --crm csv --records export.csv --config config.json --out call-notes/
+```
 
 ## Workflow
 
@@ -163,7 +193,8 @@ A field with no CRM field is still recommended in the report, but it is never wr
   competitor/vendor, trust, need), with the sentence. **`call_outcomes.json`**: the outcome per
   call when `call_outcomes` is set, plus each call's objections. Neither is a CRM field, and
   neither ever reaches `changes.proposed.json` or the CRM import.
-- **`summary.json`**: counts, stages and columns used.
+- **`summary.json`**: counts, stages and columns used, plus an `email` object when emails were read.
+- **`attachments/`**: saved email attachments, when there are any.
 
 In `recommendations.csv` and `objections.csv`, a cell that starts with `=`, `+`, `-`, `@` (or their full-width forms), a tab
 or a line break gets a leading `'`, so a spreadsheet shows it instead of running it. The JSON files, the

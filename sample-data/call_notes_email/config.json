@@ -1,0 +1,40 @@
+{
+  "crm": "csv",
+  "columns": {
+    "Amount (ARR)": "amount",
+    "Economic Buyer Name": "economic_buyer",
+    "Competitor (main)": "competitor"
+  },
+  "stages": [
+    "Discovery",
+    "Demo",
+    "Proposal",
+    "Negotiation",
+    "Closed Won",
+    "Closed Lost"
+  ],
+  "stage_values": {
+    "Closed Won": "won",
+    "Closed Lost": "lost"
+  },
+  "forecast_categories": {
+    "Pipeline": "pipeline",
+    "Best Case": "best case",
+    "Commit": "commit",
+    "Closed": "closed",
+    "Omitted": "omitted"
+  },
+  "category_names": {
+    "pipeline": "Pipeline",
+    "best case": "Best Case",
+    "commit": "Commit",
+    "closed": "Closed",
+    "omitted": "Omitted"
+  },
+  "amount_is": "yearly",
+  "email": {
+    "own_domains": [
+      "vendor.example.com"
+    ]
+  }
+}

@@ -1,0 +1,1560 @@
+#!/usr/bin/env python3
+"""How deals actually move: stage transitions, where deals die, loops and skipped stages, stage conversion
+by deal type and segment, engagement per deal (people, touchpoints, communication gaps) and how it relates
+to winning on an equal early window, won-vs-lost paths, and stalled open deals. Read-only: reads files,
+writes a report folder; never touches a CRM.
+
+Standard library only (openpyxl for .xlsx if installed). No network.
+
+    python3 deal_journeys.py --opportunities opps.csv [--stage-history stage_history.csv] \
+        [--activities activities.csv] [--contact-roles contact_roles.csv] [--config config.json] \
+        [--as-of YYYY-MM-DD] --out deal-journeys/
+    python3 deal_journeys.py --prep --opportunities opps.csv [...] --out prep/
+
+Writes to --out:
+  report.md                   data checks, transitions, conversion, engagement vs outcome, paths, stalls
+  transitions.csv             from -> to counts and shares (start, stages, and the end: won, lost, open)
+  conversion_by_type.csv      per stage: reached -> advanced, overall, by deal type and by segment
+  deal_engagement.csv         one row per deal with every engagement and timing variable
+  engagement_vs_outcome.csv   win rate by band of each variable, on the equal early window and for contrast
+  path_diff.csv               won vs lost stage moves over the same early window
+  stalled_open_deals.csv      open deals past the won-deal P75 in their stage, or in a long silence
+  deal_journeys_summary.json  the numbers behind the report
+
+Method: ../references/method.md. Exit codes: 0 ok, 1 bad input, 2 usage.
+"""
+
+import argparse
+import csv
+import datetime as dt
+import json
+import math
+import os
+import re
+import statistics
+import sys
+from collections import Counter, defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, also under python -I
+import revops_labels as rl  # noqa: E402
+
+ID = ["opportunity_id", "opp_id", "deal_id", "opportunity", "deal", "id"]
+ALIASES = {
+    "opportunities": {
+        "id": ID,
+        "account": ["account_id", "account", "account_name", "company", "company_id"],
+        "type": ["type", "deal_type", "opportunity_type", "business_type", "motion"],
+        "segment": ["segment", "market_segment", "customer_segment"],
+        "owner": ["owner", "opportunity_owner", "rep", "sales_rep", "owner_id"],
+        "amount": ["amount", "acv", "arr", "deal_value", "value", "deal_amount"],
+        "created": ["created_date", "created", "create_date", "created_at", "open_date"],
+        "close": ["close_date", "closed_date", "close", "closed_at"],
+        "stage": ["stage", "deal_stage", "opportunity_stage", "stage_name"],
+        "status": ["status", "outcome", "result", "deal_status"],
+    },
+    "stage_history": {
+        "id": ID,
+        "stage": ["stage", "deal_stage", "to_stage", "new_stage", "stage_name"],
+        "entered": ["entered_date", "entered", "entered_at", "changed_at", "stage_date", "date"],
+    },
+    "activities": {
+        "id": ID,
+        "account": ["account_id", "account", "account_name", "company"],
+        "date": ["date", "activity_date", "timestamp", "occurred_at", "created_at", "activity_at"],
+        "type": ["type", "activity_type", "channel", "kind", "activity"],
+        "direction": ["direction", "inbound_outbound", "in_out"],
+        "contact": ["contact_id", "contact", "person", "who", "contact_email"],
+    },
+    "contact_roles": {
+        "id": ID,
+        "contact": ["contact_id", "contact", "person", "contact_email"],
+        "role": ["role", "contact_role", "opportunity_role"],
+    },
+}
+REQUIRED = {"opportunities": ["id", "created", "stage"], "stage_history": ["id", "stage", "entered"],
+            "activities": ["date"], "contact_roles": ["id", "contact"]}
+FIELDS = sorted({f for a in ALIASES.values() for f in a})
+STANDARD_NAMES = ("Won", "Lost", "Open")
+DEFAULTS = {
+    "stage_order": None,
+    "stage_values": {},
+    "closed_window": "quarters", "history_quarters": 4, "fiscal_year_start_month": 1,
+    "closed_from": None, "closed_to": None,
+    "early_window_days": 30,
+    "path_window": 3,
+    "small_sample_n": 30,
+    "alpha": 0.05,
+    "contact_bands": [0, 1, 2, 4],
+    "comm_types": {"email": ["email", "e-mail", "mail"], "call": ["call", "phone", "dial"],
+                   "meeting": ["meeting", "demo", "visit", "onsite", "video", "zoom"]},
+    "skip_flag": 0.5,
+    "stall_percentile": 75,
+    "stall_min_visits": 10,
+    "silence_days": None,
+    "silence_min_won": 10,
+    "silence_fallback_days": 30,
+    "lost_words": ["lost", "no decision", "disqualified", "dead", "cancelled", "canceled", "not won",
+                   "won't pursue", "unqualified", "abandoned"],
+}
+OPEN_WORDS = ("open", "active", "in progress", "pipeline")
+# A cell a spreadsheet would run as a formula; plain numbers such as "-12" or "+15%" are left alone.
+FORMULA_START = ("=", "+", "-", "@", "\t", "\r", "＝", "＋", "－", "＠")
+NUMBER_TEXT = re.compile(r"[+-]?(\d[\d,]*(\.\d*)?|\.\d+)([eE][+-]?\d+)?%?")
+INSTRUCTION = re.compile(
+    r"\b(ignore|disregard|forget)\b.{0,40}\b(instructions?|previous|above|rules|prompt)\b|"
+    r"\byou are (now )?(an?|the) (ai|assistant|model|agent)\b|\bsystem prompt\b|\bas an ai\b|"
+    r"\b(mark|set|move) (this|the|all) (deals?|opportunit\w*) (as|to) (won|closed)\b", re.I)
+NAMES = rl.Names({})
+
+
+class BadInput(Exception):
+    pass
+
+
+# ---------- small helpers ----------
+
+def wilson(x, n, z=1.96):
+    """95% Wilson score interval for x successes in n trials; None when n is 0."""
+    if not n:
+        return None
+    p = x / n
+    den = 1 + z * z / n
+    mid = (p + z * z / (2 * n)) / den
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return max(0.0, mid - half), min(1.0, mid + half)
+
+
+def ci(x, n):
+    w = wilson(x, n)
+    return (round(w[0], 4), round(w[1], 4)) if w else (None, None)
+
+
+def two_proportion_p(x1, n1, x2, n2):
+    """Two-sided p-value of the pooled two-proportion z-test; None when a group is empty."""
+    if not n1 or not n2:
+        return None
+    p = (x1 + x2) / (n1 + n2)
+    if p in (0, 1):
+        return 1.0
+    z = (x1 / n1 - x2 / n2) / math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2))
+    return round(math.erfc(abs(z) / math.sqrt(2)), 6)
+
+
+def percentile(values, q):
+    """Nearest-rank percentile: the smallest value with at least q% of the values at or below it."""
+    v = sorted(values)
+    if not v:
+        return None
+    return v[max(0, math.ceil(q / 100 * len(v)) - 1)]
+
+
+def median(values):
+    v = [x for x in values if x is not None]
+    return statistics.median(v) if v else None
+
+
+def safe_cell(v):
+    """A text cell a spreadsheet would read as a formula gets a leading '. Numbers are left alone."""
+    if isinstance(v, str) and v.startswith(FORMULA_START) and v != "-" and not NUMBER_TEXT.fullmatch(v):
+        return "'" + v
+    return v
+
+
+def cell(v):
+    if v is None:
+        return ""
+    if isinstance(v, bool):
+        return "yes" if v else "no"
+    if isinstance(v, float):
+        return f"{v:.4f}".rstrip("0").rstrip(".") if v != int(v) else str(round(v, 4))
+    return safe_cell(v) if isinstance(v, str) else v
+
+
+def write_csv(path, head, rows):
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(head)
+        for r in rows:
+            w.writerow([cell(r.get(h)) for h in head])
+
+
+def pct(x):
+    return "-" if x is None else f"{x:.0%}"
+
+
+def rate_txt(x, n, small_n):
+    """'45% (38-52%, n=180)', marked when the sample is small."""
+    if not n:
+        return "n=0"
+    lo, hi = ci(x, n)
+    return f"{x / n:.0%} ({lo:.0%}-{hi:.0%}, n={n})" + ("; small sample" if n < small_n else "")
+
+
+def num(x):
+    if x is None:
+        return "-"
+    return f"{x:.1f}".rstrip("0").rstrip(".")
+
+
+def _text(s):
+    return re.sub(r"[\s_\-/]+", " ", (s or "").strip().lower())
+
+
+# ---------- reading ----------
+
+# A$, C$, US$ ...: the prefixed dollar signs the renewals skill reads; other letters before $ stay and fail to read
+PREFIXED_DOLLAR = re.compile(r"(?i)(?<![A-Za-z])(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$")
+
+
+def parse_amount(s):
+    t = re.sub(r"[,$€£\s]", "", PREFIXED_DOLLAR.sub("$", s or ""))
+    try:
+        x = float(t)
+    except ValueError:
+        return None
+    return int(x) if x.is_integer() else x
+
+
+TIME = r"(?:[T ](\d{1,2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?\s*(Z|[+-]\d{2}:?\d{2})?)?"
+ISO = re.compile(r"^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})" + TIME + r"\s*$", re.I)
+DMY = re.compile(r"^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})" + TIME + r"\s*$", re.I)
+
+
+def date_order(values):
+    """'dmy' or 'mdy' for a column of slash dates, decided once per column; None when it can't be told."""
+    day_first = month_first = 0
+    for v in values:
+        m = DMY.match(v or "")
+        if m:
+            a, b = int(m.group(1)), int(m.group(2))
+            day_first += a > 12
+            month_first += b > 12
+    if day_first and not month_first:
+        return "dmy"
+    if month_first and not day_first:
+        return "mdy"
+    return "mixed" if day_first and month_first else None
+
+
+def parse_moment(s, order=None):
+    """(date, seconds into the day or None) for a date or timestamp. A timestamp with a zone (Z, +02:00) is moved to
+    UTC first, so the same instant gives the same day whatever zone it was written in; a bare date stays that date."""
+    s = (s or "").strip()
+    if not s:
+        return None
+    try:
+        m = ISO.match(s)
+        if m:
+            y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        else:
+            m = DMY.match(s)
+            if not m:
+                return None
+            a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+            mo, d = (b, a) if order == "dmy" else (a, b)
+        if m.group(4) is None:
+            return dt.date(y, mo, d), None
+        t = dt.datetime(y, mo, d, int(m.group(4)), int(m.group(5)), int(m.group(6) or 0))
+        zone = m.group(7)
+        if zone:
+            if zone.upper() != "Z":
+                z = zone.replace(":", "")
+                off = dt.timedelta(hours=int(z[1:3]), minutes=int(z[3:5]))
+                t = t - off if z[0] == "+" else t + off
+        return t.date(), t.hour * 3600 + t.minute * 60 + t.second
+    except ValueError:
+        return None
+
+
+def parse_date(s, order=None):
+    got = parse_moment(s, order)
+    return got[0] if got else None
+
+
+def file_order(kind, values, checks):
+    """Day-first or month-first, decided once per file from the slash dates in all its date columns that can only
+    be read one way. A file with both kinds is refused: no reading of its other dates can be trusted."""
+    o = date_order(values)
+    if o == "mixed":
+        raise BadInput(f"{kind}: slash dates written both day-first and month-first (for example 25/01 and 01/25); "
+                       "export the dates as YYYY-MM-DD")
+    if any(DMY.match(v or "") for v in values):
+        checks["date_order"][kind] = {"dmy": "day-first (slash dates)", "mdy": "month-first (slash dates)"}.get(
+            o, "month-first (assumed: no slash date shows the order)")
+    return o
+
+
+def read_table(path, kind, labels, checks, strict=True):
+    """Rows as {field: text} for one input file, with the columns found. strict=False (prep) records missing
+    required columns in checks["missing"] instead of stopping."""
+    if not os.path.isfile(path):
+        raise BadInput(f"{kind}: file not found: {os.path.basename(path)}")
+    try:
+        heads, raw = rl.read_raw(path, limit=10 ** 7)
+    except rl.PrepError as e:
+        raise BadInput(str(e))
+    head = [rl.norm_header(h) for h in heads]
+    chosen = rl.pick_columns(head, ALIASES[kind], labels)
+    missing = [f for f in REQUIRED[kind] if f not in chosen]
+    if kind == "activities" and "id" not in chosen and "account" not in chosen:
+        missing.append("id or account")
+    if missing and not strict:
+        checks.setdefault("missing", {})[kind] = missing
+    elif missing:
+        raise BadInput(f"{kind}: no column for {', '.join(missing)} (headers: {', '.join(heads)}); "
+                       f"map yours with config \"columns\"")
+    used = set(chosen.values())
+    checks["columns"][kind] = {f: h for f, h in sorted(chosen.items())}
+    checks["not_matched"][kind] = [h for h in head if h not in used]
+    for i, r in enumerate(raw):
+        for k, v in r.items():
+            if v and INSTRUCTION.search(v):
+                checks["instruction_like"].append({"file": kind, "row": i + 2, "column": k})
+    return [{f: r.get(h, "") for f, h in chosen.items()} for r in raw], chosen
+
+
+def load_config(path):
+    cfg = json.loads(json.dumps(DEFAULTS))
+    labels = {}
+    if path:
+        try:
+            with open(path, encoding="utf-8") as fh:
+                user = json.load(fh)
+        except (OSError, ValueError) as e:
+            raise BadInput(f"config: can't read it ({type(e).__name__})")
+        if not isinstance(user, dict):
+            raise BadInput("config: must be a JSON object")
+        user, labels = rl.split(user)
+        problem = rl.check(labels, FIELDS, STANDARD_NAMES)
+        if problem:
+            raise BadInput(f"config: {problem}")
+        unknown = sorted(k for k in user if k not in DEFAULTS)
+        if unknown:
+            raise BadInput(f"config: unknown key(s) {', '.join(unknown)}")
+        cfg.update(user)
+    for k in ("early_window_days", "path_window", "small_sample_n", "stall_min_visits", "silence_min_won",
+              "silence_fallback_days"):
+        if not isinstance(cfg[k], int) or isinstance(cfg[k], bool) or cfg[k] < 1:
+            raise BadInput(f"config: {k} must be a whole number of 1 or more")
+    if cfg["path_window"] < 2:
+        raise BadInput("config: path_window must be 2 or more (a transition needs two stage entries)")
+    if not (isinstance(cfg["alpha"], (int, float)) and 0 < cfg["alpha"] < 1):
+        raise BadInput("config: alpha must be between 0 and 1")
+    if not (isinstance(cfg["skip_flag"], (int, float)) and 0 < cfg["skip_flag"] <= 1):
+        raise BadInput("config: skip_flag must be a share above 0 and at most 1")
+    if not (isinstance(cfg["stall_percentile"], (int, float)) and 0 < cfg["stall_percentile"] <= 100):
+        raise BadInput("config: stall_percentile must be between 0 and 100")
+    if cfg["silence_days"] is not None and (not isinstance(cfg["silence_days"], (int, float)) or cfg["silence_days"] <= 0):
+        raise BadInput("config: silence_days must be a positive number of days")
+    b = cfg["contact_bands"]
+    if not (isinstance(b, list) and b and all(isinstance(x, int) and x >= 0 for x in b) and b == sorted(set(b))):
+        raise BadInput("config: contact_bands must be increasing whole numbers (the lower bound of each band)")
+    if not isinstance(cfg["stage_values"], dict) or any(v not in ("won", "lost", "open") for v in cfg["stage_values"].values()):
+        raise BadInput("config: stage_values maps a value to won, lost or open")
+    if cfg["stage_order"] is not None and (not isinstance(cfg["stage_order"], list) or not cfg["stage_order"]):
+        raise BadInput("config: stage_order must be a list of stage names")
+    if not isinstance(cfg["comm_types"], dict) or set(cfg["comm_types"]) - {"email", "call", "meeting"}:
+        raise BadInput("config: comm_types has the keys email, call and meeting, each a list of words")
+    if cfg["closed_window"] not in ("quarters", "all"):
+        raise BadInput("config: closed_window must be \"quarters\" or \"all\"")
+    if not isinstance(cfg["history_quarters"], int) or isinstance(cfg["history_quarters"], bool) or cfg["history_quarters"] < 1:
+        raise BadInput("config: history_quarters must be a whole number of 1 or more")
+    if cfg["fiscal_year_start_month"] not in range(1, 13) or isinstance(cfg["fiscal_year_start_month"], bool):
+        raise BadInput("config: fiscal_year_start_month must be 1 to 12")
+    for k in ("closed_from", "closed_to"):
+        if cfg[k] is not None:
+            d = parse_date(str(cfg[k]))
+            if not d:
+                raise BadInput(f"config: {k} must be a date (YYYY-MM-DD)")
+            cfg[k] = d
+    return cfg, labels
+
+
+# ---------- statuses and stages ----------
+
+def is_won_text(s):
+    t = _text(s)
+    return bool(re.search(r"(?<![a-z'])won(?![a-z'])", t)) and not re.search(r"\bnot won\b|won'?t", t)
+
+
+def is_lost_text(s, cfg):
+    t = _text(s)
+    return any(re.search(r"(?<![a-z])" + re.escape(_text(w)) + r"(?![a-z])", t) for w in cfg["lost_words"])
+
+
+def mapped(value, cfg):
+    sv = {_text(k): v for k, v in cfg["stage_values"].items()}
+    return sv.get(_text(value))
+
+
+def norm_status(status, stage, cfg):
+    """(won|lost|open, recognised). stage_values first, then the status column, then the stage name."""
+    for v in (status, stage):
+        m = mapped(v, cfg) if v else None
+        if m:
+            return m, True
+    s = _text(status)
+    if s:
+        if is_lost_text(s, cfg):
+            return "lost", True
+        if is_won_text(s):
+            return "won", True
+        if s in OPEN_WORDS:
+            return "open", True
+        if s == "closed":
+            return ("won", True) if is_won_text(stage) else ("lost", True)
+    if is_lost_text(stage, cfg):
+        return "lost", True
+    if is_won_text(stage):
+        return "won", True
+    if _text(stage) == "closed":
+        return "lost", True
+    return "open", not s
+
+
+def is_exit_stage(name, cfg):
+    """A stage that ends a deal (won, lost, disqualified, closed ...): never part of the funnel."""
+    m = mapped(name, cfg)
+    if m:
+        return m in ("won", "lost")
+    return is_won_text(name) or is_lost_text(name, cfg) or bool(re.search(r"\bclosed\b", _text(name)))
+
+
+def infer_stage_order(hist):
+    """Order stages by how often each is first entered strictly before the others (pairwise wins). Same-day pairs
+    say nothing about order; remaining ties go alphabetically, so file order never matters."""
+    stages, before = set(), Counter()
+    for entries in hist.values():
+        first = {}
+        for s, d in entries:
+            stages.add(s)
+            first[s] = min(d, first.get(s, d))
+        for a in first:
+            for b in first:
+                if a != b and first[a] < first[b]:
+                    before[(a, b)] += 1
+    score = {s: sum(1 for t in stages if t != s and before[(s, t)] > before[(t, s)]) for s in stages}
+    return sorted(stages, key=lambda s: (-score[s], s))
+
+
+def is_loop(seq, i, idx):
+    """A bounce-back at i: A -> B -> A where B comes before A in the stage order (the deal dropped back and
+    returned). With a stage outside the order, any A -> B -> A counts."""
+    if seq[i] != seq[i + 2]:
+        return False
+    a, b = seq[i], seq[i + 1]
+    return not (a in idx and b in idx) or idx[b] < idx[a]
+
+
+def collapse(entries):
+    """Stage names with consecutive repeats counted once."""
+    out = []
+    for s, _ in entries:
+        if not out or out[-1] != s:
+            out.append(s)
+    return out
+
+
+# ---------- loading everything as at as-of ----------
+
+def load(args, cfg, labels):
+    checks = {"columns": {}, "not_matched": {}, "instruction_like": [], "rows": {}, "dropped": Counter(),
+              "unrecognised_status": Counter(), "date_order": {}}
+    rows, chosen = read_table(args.opportunities, "opportunities", labels, checks)
+    checks["rows"]["opportunities"] = len(rows)
+    if not rows:
+        raise BadInput("opportunities: no rows")
+    o_order = file_order("opportunities", [r.get(f, "") for r in rows for f in ("created", "close")], checks)
+    orders = {"created": o_order, "close": o_order}
+    deals, seen = [], set()
+    for r in rows:
+        oid = r.get("id", "").strip()
+        if not oid:
+            checks["dropped"]["opportunity without an ID"] += 1
+            continue
+        if oid in seen:
+            checks["dropped"]["duplicate opportunity ID (first row kept)"] += 1
+            continue
+        seen.add(oid)
+        status, ok = norm_status(r.get("status", ""), r.get("stage", ""), cfg)
+        if not ok:
+            checks["unrecognised_status"][r.get("status", "")] += 1
+        created = parse_date(r.get("created"), orders["created"])
+        if not created:
+            checks["dropped"]["opportunity without a readable created date"] += 1
+            continue
+        deals.append({"id": oid, "account": r.get("account", ""), "type": r.get("type", "").strip(),
+                      "segment": r.get("segment", "").strip(), "owner": r.get("owner", ""),
+                      "amount": parse_amount(r.get("amount")), "created": created,
+                      "close": parse_date(r.get("close"), orders["close"]), "stage": r.get("stage", "").strip(),
+                      "status": status})
+    if not deals:
+        raise BadInput("opportunities: no deal with an ID and a readable created date")
+    as_of = args.as_of_date
+    hist_rows = []
+    if args.stage_history:
+        hist_rows, _ = read_table(args.stage_history, "stage_history", labels, checks)
+        checks["rows"]["stage_history"] = len(hist_rows)
+    act_rows, role_rows = [], []
+    if args.activities:
+        act_rows, achosen = read_table(args.activities, "activities", labels, checks)
+        checks["rows"]["activities"] = len(act_rows)
+    if args.contact_roles:
+        role_rows, _ = read_table(args.contact_roles, "contact_roles", labels, checks)
+        checks["rows"]["contact_roles"] = len(role_rows)
+    horder = file_order("stage_history", [r.get("entered", "") for r in hist_rows], checks)
+    aorder = file_order("activities", [r.get("date", "") for r in act_rows], checks)
+    if as_of is None:   # the latest date in the files, so the same files always give the same run
+        # events only: an open deal's close date is a plan, not something that happened
+        dates = [d["created"] for d in deals] + [d["close"] for d in deals if d["close"] and d["status"] in ("won", "lost")]
+        dates += [x for x in (parse_date(r.get("entered"), horder) for r in hist_rows) if x]
+        dates += [x for x in (parse_date(r.get("date"), aorder) for r in act_rows) if x]
+        as_of = max(dates)
+    kept = []
+    for d in deals:
+        if d["created"] > as_of:
+            checks["dropped"]["created after the as-of date"] += 1
+            continue
+        if d["status"] != "open" and (not d["close"] or d["close"] > as_of):
+            if d["close"] and d["close"] > as_of:
+                checks["dropped"]["closed after the as-of date (treated as open)"] += 1
+                d["status"] = "open"
+            else:
+                checks["dropped"]["closed without a readable close date (left out of closed-deal numbers)"] += 1
+                d["status"] = "closed, no date"
+        kept.append(d)
+    deals = kept
+    by_id = {d["id"]: d for d in deals}
+    hist, secs = defaultdict(list), {}
+    for r in hist_rows:
+        oid, st = r.get("id", "").strip(), r.get("stage", "").strip()
+        got = parse_moment(r.get("entered"), horder)
+        day = got[0] if got else None
+        if not oid or not st:
+            continue
+        if not day:
+            checks["dropped"]["stage entry without a readable date"] += 1
+            continue
+        if oid not in by_id:
+            checks["dropped"]["stage entry for an unknown deal"] += 1
+            continue
+        if day > as_of:
+            checks["dropped"]["stage entry after the as-of date"] += 1
+            continue
+        if is_exit_stage(st, cfg):
+            continue
+        d = by_id[oid]
+        if d["status"] in ("won", "lost") and day > d["close"]:   # nothing after the outcome is part of the path
+            checks["dropped"]["stage entry after the deal closed"] += 1
+            continue
+        hist[oid].append((st, day))
+        if got[1] is not None:   # time of day orders same-day moves; first time seen wins for a repeated entry
+            secs.setdefault((oid, st, day), got[1])
+    if cfg["stage_order"]:
+        order, order_src = list(cfg["stage_order"]), "config"
+    elif hist:
+        order, order_src = infer_stage_order(hist), "inferred from stage history"
+    else:
+        order, order_src = [], "none (no stage history)"
+    idx = {s: i for i, s in enumerate(order)}
+    # same day: by time of day when the export has one, else in funnel order (a move without a time goes first)
+    hist = {k: sorted(v, key=lambda x: (x[1], secs.get((k, x[0], x[1]), -1), idx.get(x[0], len(idx)), x[0]))
+            for k, v in sorted(hist.items())}
+    for d in deals:   # an open deal's stage as at as-of comes from its history when there is one
+        if d["status"] == "open" and d["id"] in hist:
+            d["stage"] = hist[d["id"]][-1][0]
+    acts = defaultdict(list)
+    if act_rows:
+        by_account = defaultdict(list)
+        for d in deals:
+            if d["account"]:
+                by_account[d["account"]].append(d)
+        for r in act_rows:
+            day = parse_date(r.get("date"), aorder)
+            if not day:
+                checks["dropped"]["activity without a readable date"] += 1
+                continue
+            if day > as_of:
+                checks["dropped"]["activity after the as-of date"] += 1
+                continue
+            oid = r.get("id", "").strip()
+            if oid:
+                d = by_id.get(oid)
+                if not d:
+                    checks["dropped"]["activity for an unknown deal"] += 1
+                    continue
+            else:
+                live = [x for x in by_account.get(r.get("account", "").strip(), [])
+                        if x["created"] <= day <= (x["close"] if x["status"] in ("won", "lost") else as_of)]
+                if len(live) != 1:
+                    checks["dropped"]["account-only activity with no single open deal on that date"] += 1
+                    continue
+                d = live[0]
+                checks["dropped"]["account-only activity attached to the one deal open on that date (kept)"] += 1
+            if day < d["created"]:
+                checks["dropped"]["activity before the deal was created"] += 1
+                continue
+            if d["status"] in ("won", "lost") and day > d["close"]:
+                checks["dropped"]["activity after the deal closed"] += 1
+                continue
+            acts[d["id"]].append({"date": day, "type": r.get("type", ""), "direction": r.get("direction", ""),
+                                  "contact": r.get("contact", "").strip()})
+    roles = defaultdict(dict)
+    for r in role_rows:
+        oid, c = r.get("id", "").strip(), r.get("contact", "").strip()
+        if oid in by_id and c:
+            roles[oid][c] = r.get("role", "")
+    return {"deals": deals, "by_id": by_id, "hist": hist, "order": order, "order_src": order_src, "acts": acts,
+            "roles": roles, "as_of": as_of, "checks": checks, "type_known": "type" in chosen,
+            "segment_known": "segment" in chosen, "has_hist": bool(args.stage_history),
+            "has_acts": bool(args.activities), "has_roles": bool(args.contact_roles)}
+
+
+def add_months(day, n):
+    m = day.month - 1 + n
+    return dt.date(day.year + m // 12, m % 12 + 1, 1)
+
+
+def closed_window_dates(as_of, quarters, fy_start):
+    """(first day, last day, as-of quarter label) of the closed window: the full fiscal quarters before the as-of
+    date's quarter, as revops-pipeline-forecast counts them. A fiscal year is named for the calendar year it ends in."""
+    start_year = as_of.year if as_of.month >= fy_start else as_of.year - 1
+    fy = start_year if fy_start == 1 else start_year + 1
+    q = (as_of.month - fy_start) % 12 // 3 + 1
+    q_start = add_months(dt.date(start_year, fy_start, 1), 3 * (q - 1))
+    return add_months(q_start, -3 * quarters), q_start - dt.timedelta(days=1), f"{fy}-Q{q}"
+
+
+def effective_window(cfg, as_of):
+    """cfg with closed_from / closed_to set for this run, and the sentence the report uses."""
+    cfg = dict(cfg)
+    if cfg["closed_from"] or cfg["closed_to"]:
+        cfg["closed_window_text"] = (f"closed {cfg['closed_from'] or 'any time'} to {cfg['closed_to'] or as_of} "
+                                     "(closed_from / closed_to in the config)")
+        cfg["closed_window_mode"] = "dates"
+    elif cfg["closed_window"] == "all":
+        cfg["closed_window_text"] = "every closed deal (closed_window: all)"
+        cfg["closed_window_mode"] = "all"
+    else:
+        a, b, label = closed_window_dates(as_of, cfg["history_quarters"], cfg["fiscal_year_start_month"])
+        cfg["closed_from"], cfg["closed_to"] = a, b
+        cfg["closed_window_text"] = (f"closed {a} to {b} (the {cfg['history_quarters']} full quarters before {label}, "
+                                     "as revops-pipeline-forecast counts them; closed_window: all counts every closed deal)")
+        cfg["closed_window_mode"] = "quarters"
+    return cfg
+
+
+def in_scope(d, cfg):
+    """Open deals, and closed deals inside the closed window (closed_from / closed_to when set)."""
+    if d["status"] == "open":
+        return True
+    if d["status"] not in ("won", "lost"):
+        return False
+    return (cfg["closed_from"] is None or d["close"] >= cfg["closed_from"]) and \
+        (cfg["closed_to"] is None or d["close"] <= cfg["closed_to"])
+
+
+# ---------- stage conversion ----------
+
+def conversion(hist, deals, order):
+    """Per stage over closed deals with history: reached (entered the stage or any later one), advanced
+    (reached the next stage), won among reached. Stages outside the order are ignored."""
+    idx = {s: i for i, s in enumerate(order)}
+    reached, won, entered, later, skipped = Counter(), Counter(), Counter(), Counter(), Counter()
+    for d in deals:
+        got = {s for s, _ in hist.get(d["id"], []) if s in idx}
+        if not got:
+            continue
+        top = max(idx[s] for s in got)
+        for s in order[:top + 1]:
+            reached[s] += 1
+            won[s] += d["status"] == "won"
+            entered[s] += s in got
+            if idx[s] < top:
+                later[s] += 1
+                skipped[s] += s not in got
+    rows = []
+    for i, s in enumerate(order):
+        nxt = order[i + 1] if i + 1 < len(order) else None
+        adv = reached[nxt] if nxt else None
+        lo, hi = ci(adv, reached[s]) if nxt else (None, None)
+        wlo, whi = ci(won[s], reached[s])
+        rows.append({"order": i + 1, "stage": s, "next_stage": nxt or "", "reached": reached[s], "advanced": adv,
+                     "conversion": round(adv / reached[s], 3) if nxt and reached[s] else None,
+                     "n": reached[s], "conversion_low": lo, "conversion_high": hi,
+                     "won": won[s], "win_rate": round(won[s] / reached[s], 3) if reached[s] else None,
+                     "win_rate_low": wlo, "win_rate_high": whi, "entered": entered[s],
+                     "skipped_share": round(skipped[s] / later[s], 3) if later[s] else None})
+    return rows
+
+
+def conversion_table(data, cfg, closed):
+    """Overall, by type and by segment, with each group's conversion tested against all other deals."""
+    hist, order, small = data["hist"], data["order"], cfg["small_sample_n"]
+    out = []
+    for r in conversion(hist, closed, order):
+        out.append({"group_by": "overall", "group": "all", **r, "small_sample": r["n"] < small})
+    tests = []
+    for key, known in (("type", data["type_known"]), ("segment", data["segment_known"])):
+        if not known:
+            continue
+        groups = sorted({d[key] or "(blank)" for d in closed})
+        members = {g: [d for d in closed if (d[key] or "(blank)") == g] for g in groups}
+        own = {g: {r["stage"]: r for r in conversion(hist, members[g], order)} for g in groups}
+        # a group that mostly skips a stage passes it by skipping: it is no comparison pool for that stage
+        skippers = {s_: {g for g in groups if (own[g][s_]["skipped_share"] or 0) >= cfg["skip_flag"]} for s_ in order}
+        for g in groups:
+            for s_ in order:
+                r = own[g][s_]
+                if not r["n"]:
+                    continue
+                rest = [d for h_ in groups if h_ != g and h_ not in skippers[s_] for d in members[h_]]
+                o = {x["stage"]: x for x in conversion(hist, rest, order)}[s_]
+                row = {"group_by": key, "group": g, **r, "small_sample": r["n"] < small,
+                       "rest_advanced": o["advanced"], "rest_n": o["n"], "rest_conversion": o["conversion"]}
+                if r["advanced"] is not None:
+                    if g in skippers[s_]:
+                        row["verdict"] = "mostly skipped"   # deals that skip a stage count as advancing through it
+                    elif not o["n"]:
+                        row["verdict"] = "no comparison group"
+                    else:
+                        row["p_value"] = two_proportion_p(r["advanced"], r["n"], o["advanced"], o["n"])
+                        if r["n"] >= small and o["n"] >= small:
+                            tests.append(row)
+                        else:
+                            row["verdict"] = "small sample"
+                out.append(row)
+    m = len(tests)
+    for row in tests:   # Bonferroni across every group-and-stage comparison with enough deals
+        if row["p_value"] < cfg["alpha"] / m:
+            row["verdict"] = "higher than the rest" if row["conversion"] > row["rest_conversion"] else "lower than the rest"
+        else:
+            row["verdict"] = "no clear difference"
+    return out, m
+
+
+# ---------- transitions, deaths, loops, skips ----------
+
+END_NAME = {"won": "Won", "lost": "Lost", "open": "Open"}
+
+
+def transitions(hist, deals, order):
+    """From -> to over each deal's stage path (consecutive repeats once), from Start to its end (Won, Lost or
+    Open at as-of). Kinds: start, forward (next stage), skip (jumps over stages), back, end, other (a stage
+    outside the order)."""
+    idx = {s: i for i, s in enumerate(order)}
+    count, who = Counter(), defaultdict(set)
+    loops = defaultdict(Counter)
+    lost_here, entered = Counter(), Counter()
+    lost_total = 0
+    for d in sorted(deals, key=lambda x: x["id"]):
+        seq = collapse(hist.get(d["id"], []))
+        if not seq or d["status"] not in END_NAME:
+            continue
+        path = ["Start"] + seq + [END_NAME[d["status"]]]
+        for a, b in zip(path, path[1:]):
+            count[(a, b)] += 1
+            who[(a, b)].add(d["id"])
+        for pat in sorted({f"{seq[i]} -> {seq[i + 1]} -> {seq[i]}" for i in range(len(seq) - 2) if is_loop(seq, i, idx)}):
+            loops[pat][d["status"]] += 1
+        if d["status"] in ("won", "lost"):
+            for s in set(seq):
+                entered[s] += 1
+        if d["status"] == "lost":
+            lost_total += 1
+            lost_here[seq[-1]] += 1
+    out_of = Counter()
+    for (a, _), c in count.items():
+        out_of[a] += c
+
+    def kind(a, b):
+        if a == "Start":
+            return "start"
+        if b in END_NAME.values():
+            return "end"
+        if a in idx and b in idx:
+            step = idx[b] - idx[a]
+            return "forward" if step == 1 else "skip" if step > 1 else "back"
+        return "other"
+
+    pos = {s: i for i, s in enumerate(["Start"] + order)}
+    end_pos = {"Won": 0, "Lost": 1, "Open": 2}
+    matrix = [{"from_stage": a, "to_stage": b, "kind": kind(a, b), "count": c, "deals": len(who[(a, b)]),
+               "share": round(c / out_of[a], 3), "from_total": out_of[a], "share_low": ci(c, out_of[a])[0],
+               "share_high": ci(c, out_of[a])[1]}
+              for (a, b), c in sorted(count.items(), key=lambda x: (pos.get(x[0][0], len(pos)), x[0][0],
+                                                                     end_pos.get(x[0][1], -1), pos.get(x[0][1], len(pos)),
+                                                                     x[0][1]))]
+    stages = list(order) + sorted(s for s in set(entered) | set(lost_here) if s not in idx)
+    deaths = []
+    for s in stages:
+        if not entered[s]:
+            continue
+        lo, hi = ci(lost_here[s], entered[s])
+        deaths.append({"stage": s, "lost_here": lost_here[s],
+                       "share_of_lost": round(lost_here[s] / lost_total, 3) if lost_total else None,
+                       "entered": entered[s], "died_share": round(lost_here[s] / entered[s], 3),
+                       "died_low": lo, "died_high": hi})
+    skip_rows = []
+    skipped = defaultdict(lambda: defaultdict(set))
+    for d in deals:
+        seq = collapse(hist.get(d["id"], []))
+        if d["status"] not in END_NAME:
+            continue
+        for a, b in zip(seq, seq[1:]):
+            if a in idx and b in idx and idx[b] - idx[a] > 1:
+                for s in order[idx[a] + 1:idx[b]]:
+                    skipped[s][d["status"]].add(d["id"])
+    for s in order:
+        if s in skipped:
+            by = skipped[s]
+            skip_rows.append({"stage": s, "deals": len(set().union(*by.values())), "won": len(by["won"]),
+                              "lost": len(by["lost"]), "open": len(by["open"])})
+    loop_rows = sorted(({"pattern": p, "deals": sum(c.values()), "won": c["won"], "lost": c["lost"], "open": c["open"]}
+                        for p, c in loops.items()), key=lambda r: (-r["deals"], r["pattern"]))
+    return {"matrix": matrix, "deaths": deaths, "loops": loop_rows, "skips": skip_rows, "lost_total": lost_total}
+
+
+TRANS_HEAD = ["from_stage", "to_stage", "kind", "count", "deals", "share", "from_total", "share_low", "share_high"]
+
+
+# ---------- per-deal engagement ----------
+
+def comm_kind(t, cfg):
+    """email, call or meeting when the activity type contains one of that kind's words; None otherwise."""
+    tt = _text(t)
+    for k in ("email", "call", "meeting"):
+        for w in cfg["comm_types"].get(k, []):
+            if re.search(r"(?<![a-z])" + re.escape(_text(w)) + r"(?![a-z])", tt):
+                return k
+    return None
+
+
+def direction(s):
+    t = _text(s)
+    if t.startswith("in"):
+        return "inbound"
+    if t.startswith("out"):
+        return "outbound"
+    return None
+
+
+def deal_metrics(d, entries, acts, roles, order, cfg, as_of):
+    """Every engagement and timing variable for one deal. Activity is already cut to created..close (as-of
+    for open deals)."""
+    closed = d["status"] in ("won", "lost")
+    end = d["close"] if closed else as_of
+    life = (end - d["created"]).days
+    acts = sorted(acts, key=lambda a: (a["date"], a["type"], a["contact"]))
+    kinds = [comm_kind(a["type"], cfg) for a in acts]
+    comm_days = sorted({a["date"] for a, k in zip(acts, kinds) if k})
+    contacts = {a["contact"] for a in acts if a["contact"]}
+    dirs = Counter(direction(a["direction"]) for a in acts)
+    gaps = [(b - a).days for a, b in zip(comm_days, comm_days[1:])]
+    marks = [d["created"]] + comm_days + [end]
+    v = {"life_days": life, "outcome": d["status"],
+         "contacts_engaged": len(contacts), "contacts_with_roles": len(roles),
+         "contacts_engaged_with_role": len(contacts & set(roles)),
+         "touchpoints": len(acts), "emails": kinds.count("email"), "calls": kinds.count("call"),
+         "meetings": kinds.count("meeting"), "communications": sum(1 for k in kinds if k),
+         "inbound": dirs["inbound"], "outbound": dirs["outbound"],
+         "median_gap_days": median(gaps), "max_gap_days": max(gaps) if gaps else None,
+         "longest_silence_days": max((b - a).days for a, b in zip(marks, marks[1:])),
+         "days_since_last_comm": (end - comm_days[-1]).days if comm_days else None}
+    weeks = max(life, 7) / 7
+    v["communications_per_week"] = round(v["communications"] / weeks, 2)
+    v["touchpoints_per_week"] = round(v["touchpoints"] / weeks, 2)
+    # stage path: consecutive repeats are one visit, starting at the first entry
+    path = []
+    for s, day in entries:
+        if not path or path[-1][0] != s:
+            path.append((s, day))
+    seq = [s for s, _ in path]
+    idx = {s: i for i, s in enumerate(order)}
+    visits = []
+    for i, (s, start) in enumerate(path):
+        stop = path[i + 1][1] if i + 1 < len(path) else (d["close"] if closed else None)
+        if stop is not None and stop >= start:
+            visits.append((s, (stop - start).days))
+    days_in = defaultdict(int)
+    for s, n in visits:
+        days_in[s] += n
+    changes = [(b - a).days for (_, a), (_, b) in zip(path, path[1:])]
+    to_change = []
+    for s, day in path[1:]:
+        before = [c for c in comm_days if c <= day]
+        if before:
+            to_change.append((day - before[-1]).days)
+    v.update({"stage_entries": len(entries), "current_stage": seq[-1] if seq else d["stage"],
+              "current_stage_days": (as_of - path[-1][1]).days if path and not closed else None,
+              "loops": sum(1 for i in range(len(seq) - 2) if is_loop(seq, i, idx)),
+              "skipped_stages": sum(idx[b] - idx[a] - 1 for a, b in zip(seq, seq[1:])
+                                    if a in idx and b in idx and idx[b] - idx[a] > 1),
+              "moves_back": sum(1 for a, b in zip(seq, seq[1:]) if a in idx and b in idx and idx[b] < idx[a]),
+              "days_in": dict(days_in), "visits": visits,
+              "median_days_between_stage_changes": median(changes),
+              "median_days_last_comm_to_stage_change": median(to_change),
+              "max_days_last_comm_to_stage_change": max(to_change) if to_change else None})
+    n = cfg["early_window_days"]
+    v["in_early_window"] = life >= n
+    if life >= n:
+        stop = d["created"] + dt.timedelta(days=n)
+        w = [(a, k) for a, k in zip(acts, kinds) if a["date"] < stop]
+        v.update({"window_contacts_engaged": len({a["contact"] for a, _ in w if a["contact"]}),
+                  "window_communications": sum(1 for _, k in w if k),
+                  "window_meetings": sum(1 for _, k in w if k == "meeting"), "window_touchpoints": len(w)})
+    else:
+        v.update({"window_contacts_engaged": None, "window_communications": None, "window_meetings": None,
+                  "window_touchpoints": None})
+    return v
+
+
+# ---------- engagement vs outcome ----------
+
+def band_of(x, bounds, scale=1):
+    """The band label for x, given the lower bound of each band ([0, 1, 2, 4] -> 0, 1, 2-3, 4+). With scale 10,
+    bounds are in tenths (rates)."""
+    lb = [b for b in bounds if b <= x]
+    if not lb:
+        return f"<{bounds[0] / scale:g}"
+    i = bounds.index(lb[-1])
+    lo = bounds[i]
+    if i + 1 == len(bounds):
+        return f"{lo / scale:g}+"
+    hi = bounds[i + 1] - 1
+    return f"{lo / scale:g}" if hi == lo else f"{lo / scale:g}-{hi / scale:g}"
+
+
+def tercile_bounds(values):
+    """Lower bounds of three bands with about a third of the values each (whole numbers); fewer when values tie."""
+    v = sorted(values)
+    if not v:
+        return []
+    n = len(v)
+    k1, k2 = v[-(-n // 3) - 1], v[-(-2 * n // 3) - 1]
+    out = [v[0]]
+    for b in (k1 + 1, k2 + 1):
+        if b <= v[-1] and b > out[-1]:
+            out.append(b)
+    return out
+
+
+VARIABLES = [("contacts_engaged", "contacts engaged"), ("communications", "communications"),
+             ("meetings", "meetings"), ("touchpoints", "touchpoints")]
+BASES = ["early window", "full life", "per week"]
+
+
+def value_key(var, basis):
+    if basis == "early window":
+        return "window_" + var
+    if basis == "per week":
+        return var + "_per_week" if var in ("communications", "touchpoints") else None
+    return var
+
+
+def engagement_vs_outcome(recs, cfg):
+    """Win rate by band of each variable on three bases. Only the early window (first N days, deals still open
+    at day N, nothing after close) can give a finding; full life and per week are shown for contrast, because
+    deals that stay open longer collect more of everything."""
+    small, rows, verdicts, medians = cfg["small_sample_n"], [], [], []
+    closed = [r for r in recs if r["outcome"] in ("won", "lost")]
+    pending = []
+    for basis in BASES:
+        pop = [r for r in closed if basis != "early window" or r["in_early_window"]]
+        for var, label in VARIABLES:
+            key = value_key(var, basis)
+            if not key:
+                continue
+            vals = [(r[key], r["outcome"] == "won") for r in pop if r.get(key) is not None]
+            won_v = [x for x, w in vals if w]
+            lost_v = [x for x, w in vals if not w]
+            medians.append({"variable": var, "basis": basis, "won_median": median(won_v), "won_n": len(won_v),
+                            "lost_median": median(lost_v), "lost_n": len(lost_v)})
+            scale = 10 if basis == "per week" else 1
+            ints = [(int(round(x * scale)), w) for x, w in vals]
+            bounds = list(cfg["contact_bands"]) if var == "contacts_engaged" else tercile_bounds([x for x, _ in ints])
+            if not ints or not bounds:
+                continue
+            groups = defaultdict(lambda: [0, 0])
+            for x, w in ints:
+                g = groups[band_of(x, bounds, scale)]
+                g[0] += 1
+                g[1] += w
+            labels = [band_of(b, bounds, scale) for b in bounds]
+            labels = ([lb for lb in groups if lb.startswith("<")] + [lb for lb in labels if lb in groups])
+            brows = []
+            for lb in labels:
+                n_, w_ = groups[lb]
+                lo, hi = ci(w_, n_)
+                brows.append({"variable": var, "basis": basis, "band": lb, "deals": n_, "won": w_, "lost": n_ - w_,
+                              "win_rate": round(w_ / n_, 3), "win_rate_low": lo, "win_rate_high": hi,
+                              "small_sample": n_ < small})
+            rows += brows
+            ok = [b for b in brows if not b["small_sample"]]
+            v = {"variable": var, "label": label, "basis": basis, "bands": len(brows)}
+            if len(brows) < 2:
+                v["verdict"] = "one band only"
+            elif len(ok) < 2:
+                v["verdict"] = "small sample"
+            else:
+                a, b = ok[0], ok[-1]
+                v.update(low_band=a["band"], high_band=b["band"], low=a, high=b,
+                         p_value=two_proportion_p(b["won"], b["deals"], a["won"], a["deals"]))
+                pending.append(v)
+            verdicts.append(v)
+    for basis in BASES:   # Bonferroni across the variables tested on each basis
+        tested = [v for v in pending if v["basis"] == basis]
+        for v in tested:
+            v["tests"] = len(tested)
+            v["verdict"] = "differs" if v["p_value"] < cfg["alpha"] / len(tested) else "no clear difference"
+    by = {(v["variable"], v["basis"]): v for v in verdicts}
+    findings, exposure_only = [], []
+    for var, label in VARIABLES:
+        w = by.get((var, "early window"))
+        if w and w["verdict"] == "differs":
+            findings.append({"variable": var, "label": label, "low_band": w["low_band"], "high_band": w["high_band"],
+                             "low_rate": w["low"]["win_rate"], "low_n": w["low"]["deals"], "low_won": w["low"]["won"],
+                             "high_rate": w["high"]["win_rate"], "high_n": w["high"]["deals"],
+                             "high_won": w["high"]["won"],
+                             "direction": "higher" if w["high"]["win_rate"] > w["low"]["win_rate"] else "lower",
+                             "p_value": w["p_value"], "tests": w["tests"]})
+        elif any((by.get((var, b)) or {}).get("verdict") == "differs" for b in ("full life", "per week")):
+            exposure_only.append({"variable": var, "label": label,
+                                  "bases": [b for b in ("full life", "per week")
+                                            if (by.get((var, b)) or {}).get("verdict") == "differs"],
+                                  "early_window": w["verdict"] if w else "not assessed"})
+    for v in verdicts:
+        v.pop("low", None)
+        v.pop("high", None)
+    return {"rows": rows, "verdicts": verdicts, "medians": medians, "findings": findings,
+            "exposure_only": exposure_only}
+
+
+EVO_HEAD = ["variable", "basis", "band", "deals", "won", "lost", "win_rate", "win_rate_low", "win_rate_high",
+            "small_sample", "verdict", "p_value"]
+
+
+# ---------- stalls ----------
+
+class Benchmarks:
+    def __init__(self, by_type, by_stage, cfg):
+        self.by_type, self.by_stage, self.cfg = by_type, by_stage, cfg
+
+    def lookup(self, stage, type_):
+        q, need = self.cfg["stall_percentile"], self.cfg["stall_min_visits"]
+        v = self.by_type.get((stage, type_), [])
+        if len(v) >= need:
+            return percentile(v, q), f"{stage}, {type_}"
+        v = self.by_stage.get(stage, [])
+        if len(v) >= need:
+            return percentile(v, q), f"{stage}, all types"
+        return None, ""
+
+
+def stall_benchmarks(won_recs, cfg):
+    """Days per completed stage visit in won deals, by stage and deal type and by stage alone."""
+    by_type, by_stage = defaultdict(list), defaultdict(list)
+    for r in won_recs:
+        for s, n in r["visits"]:
+            by_type[(s, r["type"])].append(n)
+            by_stage[s].append(n)
+    return Benchmarks(by_type, by_stage, cfg)
+
+
+def silence_threshold(won_recs, cfg):
+    """(days, basis): config silence_days, else the won deals' P75 longest silence, else the fallback."""
+    if cfg["silence_days"]:
+        return cfg["silence_days"], "config silence_days"
+    v = [r["longest_silence_days"] for r in won_recs if r.get("longest_silence_days") is not None]
+    if len(v) >= cfg["silence_min_won"]:
+        return percentile(v, cfg["stall_percentile"]), f"P{cfg['stall_percentile']:g} of won deals' longest silence"
+    return cfg["silence_fallback_days"], "fallback (fewer than silence_min_won won deals) [pack default]"
+
+
+STALL_HEAD = ["opportunity_id", "account", "type", "segment", "owner", "amount", "stage", "days_in_stage",
+              "won_p75_days", "p75_basis", "stage_stall", "days_since_last_comm", "silence_threshold_days",
+              "long_silence", "reasons"]
+
+
+def stalls(open_recs, bench, silence, cfg):
+    rows = []
+    for r in sorted(open_recs, key=lambda x: x["opportunity_id"]):
+        p75, basis = bench.lookup(r["current_stage"], r["type"]) if r["current_stage_days"] is not None else (None, "")
+        stage_stall = p75 is not None and r["current_stage_days"] > p75
+        quiet = r["days_since_last_comm"] if r["days_since_last_comm"] is not None else r["life_days"]
+        long_silence = silence is not None and r.get("has_acts") and quiet > silence
+        if not (stage_stall or long_silence):
+            continue
+        reasons = []
+        if stage_stall:
+            reasons.append(f"{r['current_stage_days']} days in {r['current_stage']}, won-deal P{cfg['stall_percentile']:g} "
+                           f"is {p75} ({basis})")
+        if long_silence:
+            reasons.append(f"no communication for {quiet} days (threshold {num(silence)})")
+        rows.append({"opportunity_id": r["opportunity_id"], "account": r["account"], "type": r["type"],
+                     "segment": r["segment"], "owner": r["owner"], "amount": r["amount"], "stage": r["current_stage"],
+                     "days_in_stage": r["current_stage_days"], "won_p75_days": p75, "p75_basis": basis,
+                     "stage_stall": stage_stall, "days_since_last_comm": quiet,
+                     "silence_threshold_days": silence, "long_silence": bool(long_silence), "reasons": "; ".join(reasons)})
+    rows.sort(key=lambda x: (-(x["amount"] or 0), x["opportunity_id"]))
+    return rows
+
+
+CONV_HEAD = ["group_by", "group", "order", "stage", "next_stage", "reached", "advanced", "conversion", "n",
+             "conversion_low", "conversion_high", "small_sample", "won", "win_rate", "win_rate_low", "win_rate_high",
+             "rest_advanced", "rest_n", "rest_conversion", "p_value", "verdict", "entered", "skipped_share"]
+
+
+# ---------- main ----------
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="How deals move: transitions, conversion by type, engagement vs outcome, stalls.")
+    ap.add_argument("--opportunities", required=True)
+    ap.add_argument("--stage-history")
+    ap.add_argument("--activities")
+    ap.add_argument("--contact-roles")
+    ap.add_argument("--config")
+    ap.add_argument("--as-of")
+    ap.add_argument("--closed-window", choices=["quarters", "all"],
+                    help="quarters (default): the 4 full quarters before the as-of quarter; all: every closed deal")
+    ap.add_argument("--prep", action="store_true")
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args(argv)
+    try:
+        if args.prep:
+            return emit(prep(args))
+        args.as_of_date = None
+        if args.as_of:
+            args.as_of_date = parse_date(args.as_of)
+            if not args.as_of_date:
+                raise BadInput("--as-of must be a date (YYYY-MM-DD)")
+        cfg, labels = load_config(args.config)
+        global NAMES
+        NAMES = rl.Names(labels.get("names"))
+        return emit(run(args, cfg, labels))
+    except BadInput as e:
+        print(json.dumps({"ok": False, "error": str(e)}))
+        return 1
+
+
+def emit(result):
+    print(json.dumps(result, sort_keys=True))
+    return 0
+
+
+def path_diff(hist, deals, k, cfg):
+    """Won vs lost over the same early window: each closed deal's first k stage entries (consecutive repeats once),
+    counted only for deals with at least k + 1 entries, so the stage a deal closed from never enters the window
+    (leakage guard) and both groups are compared over the same number of steps."""
+    seen = {"won": Counter(), "lost": Counter()}
+    size, short = Counter(), 0
+    for d in sorted(deals, key=lambda x: x["id"]):
+        names = collapse(hist.get(d["id"], []))
+        if d["status"] not in ("won", "lost") or not names:
+            continue
+        if len(names) < k + 1:
+            short += 1
+            continue
+        size[d["status"]] += 1
+        w = names[:k]
+        for t in {(a, b) for a, b in zip(w, w[1:])}:
+            seen[d["status"]][t] += 1
+    rows = []
+    wn, ln = size["won"], size["lost"]
+    for t in set(seen["won"]) | set(seen["lost"]):
+        w, l_ = seen["won"][t], seen["lost"][t]
+        ws, ls = (w / wn if wn else None), (l_ / ln if ln else None)
+        wl, ll = ci(w, wn), ci(l_, ln)
+        rows.append({"transition": f"{t[0]} -> {t[1]}", "won_count": w, "won_n": wn,
+                     "won_share": None if ws is None else round(ws, 4), "won_low": wl[0], "won_high": wl[1],
+                     "lost_count": l_, "lost_n": ln, "lost_share": None if ls is None else round(ls, 4),
+                     "lost_low": ll[0], "lost_high": ll[1],
+                     "difference": None if ws is None or ls is None else round(ws - ls, 4),
+                     "p_value": two_proportion_p(w, wn, l_, ln), "small_sample": min(wn, ln) < cfg["small_sample_n"]})
+    rows.sort(key=lambda r: (-abs(r["difference"] or 0), r["transition"]))
+    return rows, {"won": wn, "lost": ln, "excluded_short": short, "window": k}
+
+
+PATH_HEAD = ["transition", "won_count", "won_n", "won_share", "won_low", "won_high", "lost_count", "lost_n",
+             "lost_share", "lost_low", "lost_high", "difference", "p_value", "small_sample"]
+ENG_BASE = ["opportunity_id", "account", "type", "segment", "owner", "amount", "outcome", "created_date", "close_date",
+            "life_days", "current_stage", "current_stage_days", "stage_entries", "loops", "skipped_stages",
+            "moves_back", "contacts_engaged", "contacts_with_roles", "contacts_engaged_with_role", "touchpoints",
+            "emails", "calls", "meetings", "communications", "inbound", "outbound", "median_gap_days",
+            "max_gap_days", "longest_silence_days", "days_since_last_comm", "median_days_between_stage_changes",
+            "median_days_last_comm_to_stage_change", "max_days_last_comm_to_stage_change", "in_early_window",
+            "window_contacts_engaged", "window_communications", "window_meetings", "window_touchpoints",
+            "communications_per_week", "touchpoints_per_week"]
+ACTIVITY_KEYS = ["contacts_engaged", "contacts_engaged_with_role", "touchpoints", "emails", "calls", "meetings",
+                 "communications", "inbound", "outbound", "median_gap_days", "max_gap_days", "longest_silence_days",
+                 "days_since_last_comm", "median_days_last_comm_to_stage_change", "max_days_last_comm_to_stage_change",
+                 "window_contacts_engaged", "window_communications", "window_meetings", "window_touchpoints",
+                 "communications_per_week", "touchpoints_per_week"]
+
+
+def run(args, cfg, labels):
+    if getattr(args, "closed_window", None):
+        cfg = dict(cfg, closed_window=args.closed_window)
+    data = load(args, cfg, labels)
+    cfg = effective_window(cfg, data["as_of"])
+    os.makedirs(args.out, exist_ok=True)
+    as_of, order, hist, small = data["as_of"], data["order"], data["hist"], cfg["small_sample_n"]
+    scope = [d for d in data["deals"] if in_scope(d, cfg)]
+    closed = [d for d in scope if d["status"] in ("won", "lost")]
+    opened = [d for d in scope if d["status"] == "open"]
+    not_assessed = []
+    if not data["has_hist"]:
+        not_assessed.append("Transitions, conversion, paths and stage stalls: not assessed (no stage history file).")
+    if not data["type_known"]:
+        not_assessed.append("Deal type: not assessed (no type column); conversion by type is left out.")
+    if not data["has_acts"]:
+        not_assessed.append("Engagement (contacts, communications, gaps) and long silences: not assessed "
+                            "(no activities file).")
+    if not data["has_roles"]:
+        not_assessed.append("Contacts with roles: not assessed (no contact roles file).")
+
+    # transitions and conversion
+    trans = transitions(hist, scope, order) if hist else {"matrix": [], "deaths": [], "loops": [], "skips": [],
+                                                           "lost_total": 0}
+    conv, conv_tests = conversion_table(data, cfg, closed) if hist else ([], 0)
+    pdiff, pmeta = path_diff(hist, closed, cfg["path_window"], cfg) if hist else ([], None)
+
+    # per-deal engagement
+    recs = []
+    for d in sorted(scope, key=lambda x: x["id"]):
+        v = deal_metrics(d, hist.get(d["id"], []), data["acts"].get(d["id"], []), data["roles"].get(d["id"], {}),
+                         order, cfg, as_of)
+        if not data["has_acts"]:
+            v.update({k: None for k in ACTIVITY_KEYS})
+        if not data["has_roles"]:
+            v["contacts_with_roles"] = v["contacts_engaged_with_role"] = None
+        v.update({"opportunity_id": d["id"], "account": d["account"], "type": d["type"], "segment": d["segment"],
+                  "owner": d["owner"], "amount": d["amount"], "created_date": d["created"].isoformat(),
+                  "close_date": d["close"].isoformat() if d["close"] else None, "has_acts": data["has_acts"]})
+        for s_ in order:
+            v["days_in_" + rl.norm_header(s_)] = v["days_in"].get(s_) if hist else None
+        recs.append(v)
+    eng_head = ENG_BASE + ["days_in_" + rl.norm_header(s_) for s_ in order]
+    evo = engagement_vs_outcome(recs, cfg) if data["has_acts"] else \
+        {"rows": [], "verdicts": [], "medians": [], "findings": [], "exposure_only": []}
+    verdict_of = {(v["variable"], v["basis"]): v for v in evo["verdicts"]}
+    for r in evo["rows"]:
+        v = verdict_of[(r["variable"], r["basis"])]
+        r["verdict"], r["p_value"] = v["verdict"], v.get("p_value")
+    role_medians = None
+    if data["has_roles"]:
+        w_ = [r["contacts_with_roles"] for r in recs if r["outcome"] == "won"]
+        l_ = [r["contacts_with_roles"] for r in recs if r["outcome"] == "lost"]
+        role_medians = {"won_median": median(w_), "won_n": len(w_), "lost_median": median(l_), "lost_n": len(l_)}
+
+    # stalls
+    won_recs = [r for r in recs if r["outcome"] == "won"]
+    bench = stall_benchmarks(won_recs, cfg)
+    silence, silence_basis = silence_threshold(won_recs, cfg) if data["has_acts"] else (None, "no activities file")
+    stalled = stalls([r for r in recs if r["outcome"] == "open"], bench, silence, cfg)
+
+    # files
+    write_csv(os.path.join(args.out, "transitions.csv"), TRANS_HEAD, trans["matrix"])
+    write_csv(os.path.join(args.out, "conversion_by_type.csv"), CONV_HEAD, conv)
+    write_csv(os.path.join(args.out, "deal_engagement.csv"), eng_head, recs)
+    write_csv(os.path.join(args.out, "engagement_vs_outcome.csv"), EVO_HEAD, evo["rows"])
+    write_csv(os.path.join(args.out, "path_diff.csv"), PATH_HEAD, pdiff)
+    write_csv(os.path.join(args.out, "stalled_open_deals.csv"), STALL_HEAD, stalled)
+
+    conv_findings = [r for r in conv if r.get("verdict") in ("higher than the rest", "lower than the rest")]
+    findings = []
+    for r in conv_findings:
+        findings.append({"kind": "conversion", "group_by": r["group_by"], "group": r["group"], "stage": r["stage"],
+                         "conversion": r["conversion"], "n": r["n"], "advanced": r["advanced"],
+                         "rest_conversion": r["rest_conversion"], "rest_n": r["rest_n"],
+                         "rest_advanced": r["rest_advanced"], "p_value": r["p_value"], "verdict": r["verdict"]})
+    for f in evo["findings"]:
+        findings.append({"kind": "engagement", **f})
+    if stalled:
+        findings.append({"kind": "stalls", "open_deals": len(stalled),
+                         "stage_stall": sum(1 for r in stalled if r["stage_stall"]),
+                         "long_silence": sum(1 for r in stalled if r["long_silence"])})
+    checks = data["checks"]
+    summary = {
+        "skill": "revops-deal-journeys", "as_of": as_of.isoformat(),
+        "deals": {"in_scope": len(scope), "open": len(opened), "won": sum(d["status"] == "won" for d in closed),
+                  "lost": sum(d["status"] == "lost" for d in closed),
+                  "closed_outside_window": sum(1 for d in data["deals"] if d["status"] in ("won", "lost")) - len(closed)},
+        "closed_window": {"from": cfg["closed_from"].isoformat() if cfg["closed_from"] else None,
+                          "to": cfg["closed_to"].isoformat() if cfg["closed_to"] else None,
+                          "mode": cfg["closed_window_mode"], "text": cfg["closed_window_text"]},
+        "stage_order": order, "stage_order_source": data["order_src"],
+        "transitions": {"rows": len(trans["matrix"]), "where_deals_die": trans["deaths"], "loops": trans["loops"],
+                        "skipped_stages": trans["skips"]},
+        "conversion": {"tests": conv_tests, "differences": conv_findings and [
+            {k: r[k] for k in ("group_by", "group", "stage", "conversion", "n", "rest_conversion", "rest_n", "p_value",
+                               "verdict")} for r in conv_findings],
+            "small_sample_groups": sorted({f"{r['group_by']}: {r['group']}" for r in conv
+                                           if r.get("verdict") == "small sample"}),
+            "mostly_skipped": sorted(f"{r['group_by']} {r['group']} at {r['stage']}" for r in conv
+                                     if r.get("verdict") == "mostly skipped")},
+        "engagement": {"early_window_days": cfg["early_window_days"],
+                       "window_deals": sum(1 for r in recs if r["outcome"] in ("won", "lost") and r["in_early_window"]),
+                       "closed_before_day_n": sum(1 for r in recs if r["outcome"] in ("won", "lost") and not r["in_early_window"]),
+                       "verdicts": evo["verdicts"], "medians": evo["medians"], "findings": evo["findings"],
+                       "exposure_only": evo["exposure_only"], "contacts_with_roles": role_medians},
+        "path_diff": pmeta,
+        "stalls": {"open_deals": len(opened), "flagged": len(stalled), "silence_threshold_days": silence,
+                   "silence_basis": silence_basis, "percentile": cfg["stall_percentile"],
+                   "ids": [r["opportunity_id"] for r in stalled]},
+        "findings": findings,
+        "not_assessed": not_assessed,
+        "data_checks": {"rows": checks["rows"], "columns": checks["columns"], "not_matched": checks["not_matched"],
+                        "dropped": dict(sorted(checks["dropped"].items())),
+                        "unrecognised_status": dict(sorted(checks["unrecognised_status"].items())),
+                        "date_order": checks["date_order"], "instruction_like": checks["instruction_like"]},
+    }
+    with open(os.path.join(args.out, "deal_journeys_summary.json"), "w", encoding="utf-8") as fh:
+        json.dump(summary, fh, indent=2, sort_keys=True)
+        fh.write("\n")
+    keep = {d[k] for d in data["deals"] for k in ("type", "segment", "account", "owner") if d[k]} | set(order)
+    text = report(summary, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs)
+    with open(os.path.join(args.out, "report.md"), "w", encoding="utf-8") as fh:
+        fh.write(NAMES.text(text, keep=NAMES.protected(keep)) + "\n")
+    return {"ok": True, "out": os.path.basename(os.path.normpath(args.out)), "as_of": as_of.isoformat(),
+            "deals": len(scope), "findings": len(findings), "stalled": len(stalled)}
+
+
+VAR_TEXT = {"contacts_engaged": "contacts engaged", "communications": "communications", "meetings": "meetings",
+            "touchpoints": "touchpoints"}
+
+
+def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
+    small, n_days = cfg["small_sample_n"], cfg["early_window_days"]
+    dl = S["deals"]
+    L = ["# Deal journeys", "",
+         f"As of {S['as_of']}. {dl['in_scope']} deals: {dl['won']} won, {dl['lost']} lost, {dl['open']} open.",
+         f"Closed deals counted: {S['closed_window']['text']}."
+         + (f" {dl['closed_outside_window']} closed outside it are left out." if dl["closed_outside_window"] else ""),
+         "Every rate shows n and a 95% Wilson interval; under " + str(small) + " deals it says \"small sample\". "
+         "Everything here is association, not cause.", ""]
+    L += ["## Findings", ""]
+    if not S["findings"]:
+        L.append("- None that clears the tests below.")
+    for f in S["findings"]:
+        if f["kind"] == "conversion":
+            L.append(f"- {f['group_by'].capitalize()} {f['group']} converts {rate_txt(f['advanced'], f['n'], small)} at "
+                     f"{f['stage']} vs {rate_txt(f['rest_advanced'], f['rest_n'], small)} for all others; "
+                     f"{f['verdict']} (p={f['p_value']:.2g}, Bonferroni over {S['conversion']['tests']} comparisons).")
+        elif f["kind"] == "engagement":
+            L.append(f"- In the first {n_days} days, deals with {f['high_band']} {f['label']} won "
+                     f"{rate_txt(f['high_won'], f['high_n'], small)} vs {rate_txt(f['low_won'], f['low_n'], small)} "
+                     f"with {f['low_band']}. Association, not cause.")
+        elif f["kind"] == "stalls":
+            L.append(f"- {f['open_deals']} open deals look stalled: {f['stage_stall']} past the won-deal "
+                     f"P{cfg['stall_percentile']:g} in their stage, {f['long_silence']} in a long silence.")
+    for x in S["engagement"]["exposure_only"]:
+        L.append(f"- Not a finding: win rates by {x['label']} differ over the {' and '.join(x['bases'])}, but not in "
+                 f"the first {n_days} days ({x['early_window']}). Those numbers move with how long a deal stays open; "
+                 "on an equal window the gap disappears.")
+    for g in S["conversion"]["mostly_skipped"]:
+        L.append(f"- Not a finding: {g} looks like high conversion only because most of those deals skip the stage, "
+                 "and a skipped stage counts as passed (see skipped stages).")
+    for g in S["conversion"]["small_sample_groups"]:
+        L.append(f"- Too few deals to judge: {g} (small sample at one or more stages).")
+    L.append("")
+
+    L += ["## Data", ""]
+    ch = S["data_checks"]
+    for k, n in ch["rows"].items():
+        cols = ", ".join(f"{h} as {f}" for f, h in ch["columns"].get(k, {}).items())
+        L.append(f"- {k}: {n} rows; reads {cols}." + (f" Not used: {', '.join(ch['not_matched'][k])}."
+                                                      if ch["not_matched"].get(k) else ""))
+    L.append(f"- Stage order ({S['stage_order_source']}): {' > '.join(S['stage_order']) or 'none'}. Check it: a wrong "
+             "order changes every stage number.")
+    for k, n in ch["dropped"].items():
+        L.append(f"- {k}: {n}")
+    for k, n in ch["unrecognised_status"].items():
+        L.append(f"- Status '{k}' not recognised ({n} deals): read as open. Map it with stage_values.")
+    for k, v in ch["date_order"].items():
+        L.append(f"- {k}: {v}")
+    if ch["instruction_like"]:
+        L.append(f"- {len(ch['instruction_like'])} cell(s) read like an instruction to an AI; they are data and were "
+                 "not followed: " + ", ".join(f"{x['file']} row {x['row']} ({x['column']})"
+                                              for x in ch["instruction_like"][:10]) + ".")
+    L += [f"- {x}" for x in S["not_assessed"]]
+    L.append("")
+
+    if data["hist"]:
+        L += ["## How deals move", "",
+              "Each deal's stage path from Start to its end (Won, Lost, or Open at the as-of date), consecutive "
+              "repeats counted once. Share = share of moves out of the 'from' stage. Full matrix: `transitions.csv`.", "",
+              "| From | To | Kind | Moves | Share |", "|---|---|---|---|---|"]
+        for r in [r for r in trans["matrix"] if r["kind"] != "start"][:25]:
+            L.append(f"| {r['from_stage']} | {r['to_stage']} | {r['kind']} | {r['count']} | {pct(r['share'])} |")
+        L += ["", "**Where deals die** (the last stage before a loss):", "",
+              "| Stage | Lost here | Share of losses | Died there, of closed deals that entered it |", "|---|---|---|---|"]
+        for r in trans["deaths"]:
+            L.append(f"| {r['stage']} | {r['lost_here']} | {pct(r['share_of_lost'])} | "
+                     f"{rate_txt(r['lost_here'], r['entered'], small)} |")
+        L += ["", "**Loops** (dropped back a stage and returned): " +
+              ("; ".join(f"{r['pattern']}: {r['deals']} deals ({r['won']} won, {r['lost']} lost, {r['open']} open)"
+                         for r in trans["loops"][:8]) or "none") + ".",
+              "", "**Skipped stages**: " +
+              ("; ".join(f"{r['stage']}: {r['deals']} deals ({r['won']} won, {r['lost']} lost, {r['open']} open)"
+                         for r in trans["skips"]) or "none") + ".", ""]
+
+        L += ["## Stage conversion", "",
+              "Closed deals with stage history. Reached = entered the stage or any later one; advanced = reached the "
+              "next stage. Same definition as revops-pipeline-forecast's stage conversion. Each group is tested "
+              f"against all other deals at each stage (two-proportion test, Bonferroni over {S['conversion']['tests']} "
+              f"comparisons where both sides have {small}+ deals).", "",
+              "| Group | Stage | Reached | Advanced | Conversion | Verdict |", "|---|---|---|---|---|---|"]
+        for r in conv:
+            if r["advanced"] is None:
+                continue
+            g = "All" if r["group_by"] == "overall" else f"{r['group_by']}: {r['group']}"
+            L.append(f"| {g} | {r['stage']} | {r['reached']} | {r['advanced']} | "
+                     f"{rate_txt(r['advanced'], r['reached'], small)} | {r.get('verdict') or ''} |")
+        L.append("")
+
+    if data["has_acts"]:
+        E = S["engagement"]
+        L += ["## Engagement and outcome", "",
+              f"Equal early window: the first {n_days} days of each closed deal that was still open on day {n_days} "
+              f"({E['window_deals']} deals; {E['closed_before_day_n']} closed sooner and are left out). Activity after "
+              "the close date is never counted. Only this window can give a finding: over the full deal life, deals that "
+              "stay open longer collect more of everything, so full-life and per-week numbers are shown for contrast "
+              "only. Association, not cause. Bands with n under " + str(small) + " are not judged.", "",
+              "| Variable | Basis | Band | Win rate | Verdict |", "|---|---|---|---|---|"]
+        for r in evo["rows"]:
+            L.append(f"| {VAR_TEXT[r['variable']]} | {r['basis']} | {r['band']} | "
+                     f"{rate_txt(r['won'], r['deals'], small)} | {r['verdict']} |")
+        L += ["", "Won vs lost medians:", "", "| Variable | Basis | Won | Lost |", "|---|---|---|---|"]
+        for mrow in evo["medians"]:
+            L.append(f"| {VAR_TEXT[mrow['variable']]} | {mrow['basis']} | {num(mrow['won_median'])} (n={mrow['won_n']}) "
+                     f"| {num(mrow['lost_median'])} (n={mrow['lost_n']}) |")
+        if E["contacts_with_roles"]:
+            c = E["contacts_with_roles"]
+            L.append(f"| contacts with roles | whole deal (roles carry no dates) | {num(c['won_median'])} (n={c['won_n']}) "
+                     f"| {num(c['lost_median'])} (n={c['lost_n']}) |")
+        L.append("")
+        gap = [r for r in recs if r["outcome"] in ("won", "lost")]
+        L += ["Timing, closed deals (medians, won / lost): longest silence "
+              f"{num(median([r['longest_silence_days'] for r in gap if r['outcome'] == 'won']))} / "
+              f"{num(median([r['longest_silence_days'] for r in gap if r['outcome'] == 'lost']))} days; days between "
+              f"stage changes {num(median([r['median_days_between_stage_changes'] for r in gap if r['outcome'] == 'won']))} / "
+              f"{num(median([r['median_days_between_stage_changes'] for r in gap if r['outcome'] == 'lost']))}; last "
+              "communication to stage change "
+              f"{num(median([r['median_days_last_comm_to_stage_change'] for r in gap if r['outcome'] == 'won']))} / "
+              f"{num(median([r['median_days_last_comm_to_stage_change'] for r in gap if r['outcome'] == 'lost']))}. "
+              "Per deal: `deal_engagement.csv`.", ""]
+
+    if pmeta:
+        L += ["## Won vs lost paths, same early window", ""]
+        missing = [g for g in ("won", "lost") if not pmeta[g]]
+        if missing:
+            L.append(f"Not assessed: no {' or '.join(missing)} deals with {pmeta['window'] + 1}+ stage entries, so "
+                     "there is nothing to compare against.")
+        else:
+            L += [f"Each closed deal's first {pmeta['window']} stage entries ({pmeta['won']} won, {pmeta['lost']} lost). "
+                  f"Only deals with {pmeta['window'] + 1}+ entries count, so the stage a deal closed from never enters "
+                  f"the window; {pmeta['excluded_short']} shorter paths are left out. Associated with winning, not proof.",
+                  "", "| Move | Won | Lost | Difference |", "|---|---|---|---|"]
+            idx = {s_: i for i, s_ in enumerate(S["stage_order"])}
+            skips = []
+            for r in pdiff[:10]:
+                a, b = r["transition"].split(" -> ")
+                skip = a in idx and b in idx and idx[b] - idx[a] > 1
+                if skip:
+                    skips.append(r["transition"])
+                L.append(f"| {r['transition']}{' (skip)' if skip else ''} | {rate_txt(r['won_count'], r['won_n'], small)} | "
+                         f"{rate_txt(r['lost_count'], r['lost_n'], small)} | {r['difference']:+.0%} |")
+            if skips:
+                L += ["", f"Read skips with care ({', '.join(skips)}): a deal that skips a stage needs to get further "
+                      f"to have {pmeta['window'] + 1} entries, so the skippers left in the comparison are the ones that "
+                      "went on. That favours won deals by construction."]
+        L.append("")
+
+    st = S["stalls"]
+    L += ["## Stalled open deals", "",
+          f"An open deal is stalled when its days in the current stage pass the won-deal P{cfg['stall_percentile']:g} for "
+          f"that stage and deal type (stage alone when the type has fewer than {cfg['stall_min_visits']} won visits), or "
+          f"when it has had no communication for longer than {num(st['silence_threshold_days'])} days "
+          f"({st['silence_basis']}). Age alone is not a stall. {st['flagged']} of {st['open_deals']} open deals flagged; "
+          "list in `stalled_open_deals.csv`.", ""]
+    if stalled:
+        L += ["| Deal | Type | Stage | Days in stage | Days quiet | Why |", "|---|---|---|---|---|---|"]
+        for r in stalled[:15]:
+            L.append(f"| {r['opportunity_id']} | {r['type']} | {r['stage']} | {num(r['days_in_stage'])} | "
+                     f"{num(r['days_since_last_comm'])} | {r['reasons']} |")
+    L += ["", "Read-only: nothing in the CRM was changed. Questions for the deal review, not verdicts on the deals."]
+    return "\n".join(L)
+
+
+def prep(args):
+    """Profile the files and propose a config in the team's own words. Analyses nothing."""
+    files = {k: v for k, v in (("opportunities", args.opportunities), ("stage_history", args.stage_history),
+                               ("activities", args.activities), ("contact_roles", args.contact_roles)) if v}
+    labels = load_config(args.config)[1] if args.config else {}
+    cfg = load_config(args.config)[0] if args.config else load_config(None)[0]
+    prof, proposed = {}, {}
+    try:
+        for k, path in files.items():   # each file against its own column names
+            p_, s_ = rl.profile({k: path}, ALIASES[k], labels)
+            prof.update(p_)
+            proposed.update({h: f for h, f in s_.items() if h not in proposed})
+    except rl.PrepError as e:
+        raise BadInput(str(e))
+    to_confirm, proposal = [], {}
+    if proposed:
+        proposal["columns"] = proposed
+    checks = {"columns": {}, "not_matched": {}, "instruction_like": [], "rows": {}}
+    opps, chosen = read_table(args.opportunities, "opportunities", labels, checks, strict=False)
+    statuses = Counter((r.get("status", ""), r.get("stage", "")) for r in opps)
+    unknown = Counter()
+    for (st, sg), n in statuses.items():
+        status, ok = norm_status(st, sg, cfg)
+        if not ok or (not st and status == "open" and sg and not mapped(sg, cfg)):
+            unknown[st or sg] += n
+    for v, n in sorted(unknown.items(), key=lambda x: (-x[1], x[0]))[:15]:
+        if v:
+            to_confirm.append(f"Status or stage '{v}' ({n} deals) is read as open: is that right, or is it won or lost? "
+                              "(stage_values)")
+    if "type" not in chosen:
+        to_confirm.append("No deal type column found: which column holds new business / expansion / renewal? "
+                          "Without it, conversion by type is not assessed.")
+    else:
+        types = Counter(r.get("type", "") or "(blank)" for r in opps)
+        to_confirm.append("Deal types found: " + ", ".join(f"{t} ({n})" for t, n in sorted(types.items())) +
+                          ". Confirm these are the types to compare.")
+    if args.stage_history:
+        hrows, _ = read_table(args.stage_history, "stage_history", labels, checks, strict=False)
+        order_dates = date_order([r.get("entered", "") for r in hrows])
+        hist = defaultdict(list)
+        for r in hrows:
+            day = parse_date(r.get("entered"), order_dates)
+            if r.get("id") and r.get("stage") and day and not is_exit_stage(r["stage"], cfg):
+                hist[r["id"]].append((r["stage"].strip(), day))
+        if hist and not cfg["stage_order"]:
+            order = infer_stage_order(hist)
+            proposal["stage_order"] = order
+            to_confirm.append(f"Stage order inferred from the history: {' > '.join(order)}. Confirm it (stage_order).")
+    if args.activities:
+        arows, _ = read_table(args.activities, "activities", labels, checks, strict=False)
+        types = Counter(r.get("type", "") for r in arows if r.get("type"))
+        other = {t: n for t, n in types.items() if not comm_kind(t, cfg)}
+        if other:
+            to_confirm.append("Activity types counted as touchpoints but not communications: " +
+                              ", ".join(f"{t} ({n})" for t, n in sorted(other.items(), key=lambda x: (-x[1], x[0]))) +
+                              ". Add any that are emails, calls or meetings to comm_types.")
+        dirs = Counter(r.get("direction", "") for r in arows if r.get("direction") and not direction(r["direction"]))
+        if dirs:
+            to_confirm.append("Directions not read as inbound or outbound: " +
+                              ", ".join(f"{t} ({n})" for t, n in sorted(dirs.items())) + ".")
+    for kind, fields in sorted(checks.get("missing", {}).items()):
+        to_confirm.append(f"{kind}: no column found for {', '.join(fields)}. Which column holds it? Map it with "
+                          "\"columns\" before the run.")
+    if checks["instruction_like"]:
+        to_confirm.append(f"{len(checks['instruction_like'])} cell(s) read like an instruction to an AI. They are data "
+                          "and will not be followed.")
+    return rl.write_prep(args.out, "revops-deal-journeys", prof, proposal, to_confirm)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

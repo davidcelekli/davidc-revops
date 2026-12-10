@@ -121,7 +121,9 @@ the skill".
 The presets also read the skills' newer outputs when present: the ICP back-test verdict as stated
 (passed, inconclusive, not passed), expansion list, expected-value order and lost-reason gaps; the
 pipeline's simulated P10-P90 (labelled not back-tested), losses by reason, Kaplan-Meier time to
-win and win rates with intervals; deal desk price realization and possible double billing;
+win and win rates with intervals; deal desk price realization and possible double billing (a deal-desk
+run in several currencies gets one tile figure and chart per currency, never a sum, and the page says
+"Amounts in N currencies are not added");
 territory win and churn rates per group with intervals; the audit's reviewed-earlier findings and
 fingerprints. The call-notes preset shows field changes by status, objections, call outcomes,
 held-back reasons and the recommendations to check. Everything new sits under More detail.

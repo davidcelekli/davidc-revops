@@ -10,7 +10,7 @@ import { addressesReader } from "./layout.ts";
 import type { Block, DocumentJson, Line, Page, TableInfo } from "./model.ts";
 import { SCHEMA_VERSION } from "./model.ts";
 import type { DateOrder, ValueMatch, ValueType } from "./values.ts";
-import { finderFor, isoDate } from "./values.ts";
+import { finderFor, findPaymentTermsText, isoDate } from "./values.ts";
 
 export interface FieldSpec {
   name: string;
@@ -320,12 +320,43 @@ function tableRows(page: Page, block: Block, pages: Page[]): { page: Page; line:
 
 // ---------------------------------------------------------------- per-type extraction
 
-function tableCandidates(page: Page, line: Line, labelStart: number, spec: FieldSpec, find: (t: string) => ValueMatch[], label: string, ctx: Context): Candidate[] {
+/**
+ * The value written right after a label: "Customer: Acme" (free text only after an explicit "Label:"), "Term is
+ * twelve (12) months", or a worded payment term after "Payment terms:". `rest` is the text after the label up to the
+ * end of its line or cell; `at` is its offset in the page text.
+ */
+function directValue(page: Page, ls: number, at: number, rest: string, spec: FieldSpec, find: (t: string) => ValueMatch[], label: string): Candidate | null {
+  const colon = /^[ \t]*[:\-–]/.test(rest);
+  if (spec.type === "text" && !colon && !/[:.#]$/.test(label)) return null;
+  const connector = CONNECTOR.exec(rest)?.[0].length ?? 0;
+  const direct = find(rest.slice(connector))[0];
+  if (direct !== undefined && direct.start === 0) return candidate(page, ls, at + connector + direct.end, direct, "exact-label", `${spec.name}.label_value`, label);
+  if (spec.type === "payment_terms" && colon) {
+    const worded = findPaymentTermsText(rest.slice(connector))[0];
+    if (worded !== undefined) return candidate(page, ls, at + connector + worded.end, worded, "exact-label", `${spec.name}.label_text`, label);
+  }
+  return null;
+}
+
+function tableCandidates(page: Page, line: Line, labelStart: number, labelEnd: number, spec: FieldSpec, find: (t: string) => ValueMatch[], label: string, ctx: Context): Candidate[] {
   const out: Candidate[] = [];
   const cells = line.cells ?? [];
   const cellIndex = cells.findIndex((c) => c.start <= labelStart && labelStart < c.end);
   const cell = cells[cellIndex];
   if (cell === undefined) return out;
+  // "Label: value" inside one cell (a grid of label/value pairs): the cell's own value, never the next cell's.
+  if (labelEnd <= cell.end) {
+    const own = directValue(page, labelStart, labelEnd, page.text.slice(labelEnd, cell.end), spec, find, label);
+    if (own !== null) {
+      own.rule = `${spec.name}.table_cell`;
+      out.push(own);
+      return out;
+    }
+    // More words after the label in its own cell ("List Price: ..." for the label "list", "Customer ID: 5" for
+    // "customer"): that cell is about something else, so the next cell is not this label's value either.
+    const restOfCell = page.text.slice(labelEnd, cell.end);
+    if (restOfCell.slice(CONNECTOR.exec(restOfCell)?.[0].length ?? 0).trim() !== "") return out;
+  }
   // Label in a row: the value sits in a later cell of the same row.
   for (const next of cells.slice(cellIndex + 1)) {
     const m = find(next.text)[0];
@@ -397,19 +428,16 @@ function labelCandidates(page: Page, spec: FieldSpec, ctx: Context): Candidate[]
       const line = lineAt(page, ls);
       if (line === undefined) continue;
       if (line.cells !== undefined && line.cells.length >= 2) {
-        out.push(...tableCandidates(page, line, ls, spec, find, label, ctx));
+        out.push(...tableCandidates(page, line, ls, le, spec, find, label, ctx));
         continue;
       }
-      // exact-label: the value right after the label (and an optional connector) on the same line.
+      // exact-label: the value right after the label (and an optional connector) on the same line. Free text is
+      // read only after an explicit "Label:" (or a label that ends in ":", "." or "#", like "Order Form No.") so
+      // "Customer shall pay" never becomes a name.
       const rest = page.text.slice(le, line.end);
-      // Free text is read only after an explicit "Label:" (or a label that ends in ":", "." or "#", like
-      // "Order Form No.") so "Customer shall pay" never becomes a name.
-      if (spec.type === "text" && !/^[ \t]*[:\-–]/.test(rest) && !/[:.#]$/.test(label)) continue;
-      const connector = CONNECTOR.exec(rest)?.[0].length ?? 0;
-      const direct = find(rest.slice(connector))[0];
-      if (direct !== undefined && direct.start === 0) {
-        const vEnd = le + connector + direct.end;
-        out.push(candidate(page, ls, vEnd, direct, "exact-label", `${spec.name}.label_value`, label));
+      const direct = directValue(page, ls, le, rest, spec, find, label);
+      if (direct !== null) {
+        out.push(direct);
         continue;
       }
       if (spec.type === "text") continue;

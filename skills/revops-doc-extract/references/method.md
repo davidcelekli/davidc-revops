@@ -9,7 +9,7 @@ README. `sources.md` has the details.
 |---|---|---|---|
 | Read | pdf.js text layer: each text item's string, x, y (baseline), size and font. Bold from the font's real name (e.g. `Helvetica-Bold`), read after the page's operator list is built. | none | pdf.js API [vendor docs] |
 | Rows | Items on one baseline (within 0.35 x font size) form a row. A gap wider than 1.5 x font size (min 9 pt) splits the row into segments (cells). | 0.35, 1.5 | [pack default] |
-| Columns | Two columns when a strip at least 12 pt wide between 25% and 75% of the page width crosses no segment narrower than 60% of the page, with at least 3 segments on each side, a median width of at least 18% of the page on each side, and overlapping heights. Narrow pieces mean a table, not columns. Full-width rows split the page into bands. Each band is read left column, then right. | 12 pt, 18% | idea from a deep-document parser (sources.md); numbers [pack default] |
+| Columns | Two columns when a strip at least 12 pt wide between 25% and 75% of the page width crosses no segment narrower than 60% of the page, and overlapping heights, plus either (a) at least 3 segments on each side with a median width of at least 18% of the page on each side (narrow pieces mean a table, not columns), or (b) at least 2 segments on each side and staggered baselines: a body-size line of three or more words on one side (the other side mostly such lines too) sits inside the other side's height range, off its line grid (further from its nearest baseline than the row tolerance, nearer than its line pitch less that tolerance; pitch = the smallest gap between 3 or more baselines). Table rows share baselines and wrapped cells stay a whole pitch away, so (b) does not fire on tables; a column of amounts beside wrapped descriptions is not prose, so it does not count either. Full-width rows split the page into bands. Each band is read left column, then right. | 12 pt, 18% | idea from a deep-document parser (sources.md); numbers [pack default] |
 | Headers/footers | A line in the top or bottom 12% of the page, with the same text (digits ignored) at the same height (6 pt bands) on at least 60% of pages (and at least 3), is dropped and listed in `document.json` `removed`. | 60%, 3 pages | idea from a deep-document parser; numbers [pack default] |
 | Headings | A single-segment line of at most 120 characters that is set at least 1.15 x the body size, or all bold (at most 100 characters), or numbered (`1.`, `1.2`, `Section 4`, `ARTICLE IV`), at most 80 characters, title case, with no closing punctuation. Body size: the size most characters are set in. | 1.15 | [pack default] |
 | Heading levels | ARTICLE = 1; decimal depth = level (`4.1` = 2). Unnumbered headings larger than any numbered one sit above them, ranked by size. Markdown `#` sets the level directly. | none | [convention] |
@@ -45,12 +45,12 @@ blank line (`pages[].offset`). Quotes copied from `reading_order.md` therefore v
 
 | Type | Finds | Value |
 |---|---|---|
-| money | `$56,000.00`, `USD 1,200`, `3,500.50 GBP`, `EUR 1.200,50`, `EUR 10 000`, `CHF 1'250.00`, `$24k`, `$1.2M`, `USD 3bn`, `$2 million`; `per user per month` or `/seat` after it is kept as `unit` | decimal string, `currency`, `unit` |
+| money | `$56,000.00`, `USD 1,200`, `3,500.50 GBP`, `EUR 1.200,50`, `EUR 10 000`, `CHF 1'250.00`, `PLN 91,489.01`, `CA$29,440.80`, `₩2,000`, `$24k`, `$1.2M`, `USD 3bn`, `$2 million`; `per user per month` or `/seat` after it is kept as `unit`. Codes: USD EUR GBP CAD AUD NZD JPY CHF SEK NOK DKK ISK PLN CZK HUF RON BGN ILS AED SAR INR SGD HKD CNY TWD KRW THB MYR IDR BRL MXN ZAR (codes that are also words or product names before a number, such as ALL, TOP, TRY, PEN, CUP, PHP, are left out); symbols `$ US$ CA$ C$ AU$ A$ NZ$ HK$ S$ SG$ MX$ R$ € £ ¥ ₩ ₹`; JPY, KRW and ISK have no minor units | decimal string, `currency`, `unit` |
 | percent | `5%`, `1,5%`, `17.6 percent`, `five percent` | number (0-100) |
 | duration | `thirty-six (36) months`, `36-month`, `3 years` (36), `2.5 years` (30), `one hundred twenty months` | months |
 | days | `sixty (60) days`, `30 calendar days`, `2 weeks` (14), `10 business days` (unit `business_days`) | days, `unit` |
 | date | ISO, `March 3, 2026`, `1 April 2026`, `the 1st day of July 2026`, `13/04/2026`; `03/04/2026` is ambiguous unless `--date-order mdy` or `dmy` is given | ISO date |
-| payment_terms | `Net 45`, `net-30`, `due upon receipt` | `Net 45`, `days` |
+| payment_terms | `Net 45`, `net-30`, `due upon receipt`; right after a `Payment terms:` label (a `:` or `-` is required), a worded term of at most 8 words with no digits that names a schedule (`Annual upfront`, `quarterly in advance`, `monthly in arrears`, `due on signature`), kept as written | `Net 45`, `days`; or the worded term |
 | count | a whole number that is not money, a percent, a duration or a date (`Seats: 250 named users`) | number |
 | text | the rest of the line after `Label:` | string |
 | boolean | `true_phrases` / `false_phrases` (false wins where they overlap); an answer after the phrase (`Auto-renew: No`, `[X] No`, `does not apply`) | true / false |
@@ -67,6 +67,8 @@ How a field is found, best first:
 | Confidence | Rule id suffix | Meaning |
 |---|---|---|
 | exact-label | `label_value` | the value follows the label on its line, after an optional `:`, `-`, `is`, `of`, `shall be` |
+| exact-label | `label_text` | `payment_terms` only: a worded term right after `Payment terms:` (never scanned for without a label) |
+| exact-label | `table_cell` | label and value in the same table cell (`Customer: Acme \| List Price: $5`, a grid of label/value pairs): the cell's own value, never the next cell's; a cell with other words after the label (`List Price:` for the label `list`) gives nothing from the next cell either |
 | exact-label | `table_row` | label in a table cell, value in a later cell of the row |
 | exact-label | `table_total` / `table_single` | label is a column header; value from the Total row, or from the only data row; rows of a table continued on the next page count, and the value is cited on its row's page |
 | pattern | `label_sentence` | the value appears later in the label's sentence |
@@ -149,7 +151,7 @@ A claim is `{id, field?, type?, value, page, quote}`. Checks, in order:
    such as `Net 45`.
 4. The value parsed from the quote by the field's type equals the claim. Money: same amount and, when the claim
    names one, the same currency; a per-unit amount never verifies a `total` field. Percent, months, days and counts
-   compare the parsed number. Payment terms compare the whole term. Dates compare as ISO dates; an ambiguous date
+   compare the parsed number. Payment terms compare the whole term (a worded term such as `Annual upfront` must follow a `Payment terms:` label in the quote, compared as written, ignoring case). Dates compare as ISO dates; an ambiguous date
    fails unless `--date-order` was given. Without a field or type, numbers compare numerically from whole tokens
    or number words.
 5. A yes claim fails when the quote negates it, or when the clause leading into it on the page has not, no, never,

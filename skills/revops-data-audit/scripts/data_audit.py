@@ -381,9 +381,14 @@ CURRENCY_RE = re.compile(r"(?i)^\s*(usd|eur|gbp|cad|aud|chf|nzd|sek|nok|dkk|jpy)
                          r"\s*(usd|eur|gbp|cad|aud|chf|nzd|sek|nok|dkk|jpy)\s*$")
 
 
+# A$, C$, US$ ...: the prefixed dollar signs the renewals skill reads; other letters before $ stay and fail to read
+PREFIXED_DOLLAR_RE = re.compile(r"(?i)(?<![A-Za-z])(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$")
+
+
 def number_text(v):
-    """The bare number text: currency codes and symbols, spaces and apostrophe grouping removed."""
-    s = CURRENCY_RE.sub("", str(v))
+    """The bare number text: currency codes and symbols (A$ and the other prefixed dollars too), spaces and
+    apostrophe grouping removed."""
+    s = PREFIXED_DOLLAR_RE.sub("$", CURRENCY_RE.sub("", str(v)))
     return re.sub(r"[\s\u00a0\u202f'’$€£¥]", "", s)
 
 

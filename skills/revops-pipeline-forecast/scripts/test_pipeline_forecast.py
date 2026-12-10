@@ -815,6 +815,15 @@ class ReviewParsing(unittest.TestCase):
         for v, x in (("$1,200", 1200), ("1,200.50", 1200.5), ("USD 1200", 1200), ("-500", -500), ("12%", 12), ("€1000", 1000)):
             self.assertEqual(m.to_num(v), x, v)
 
+    def test_prefixed_dollar_amounts(self):
+        # A$, C$, US$ ... as non-US CRM exports write them; an unknown prefix stays a parse failure
+        for v, x in (("A$339,608.62", 339608.62), ("AU$1,200", 1200), ("C$5", 5), ("CA$ 5", 5), ("US$1,200.50", 1200.5),
+                     ("NZ$10", 10), ("HK$10", 10), ("S$10", 10), ("SG$10", 10), ("MX$10", 10), ("R$10", 10),
+                     ("(A$1,500)", -1500), ("a$7", 7)):
+            self.assertEqual(m.to_num(v), x, v)
+        for v in ("ZZ$5", "X$5", "A$$5"):
+            self.assertIsNone(m.to_num(v), v)
+
     def test_euro_amounts_are_counted_as_failures(self):
         deals = [opp("A", "€1.200,50", "Demo", "2026-10-01", "2026-12-05"), opp("B", "1 200,00 €", "Demo", "2026-10-01", "2026-12-05")]
         with tempfile.TemporaryDirectory() as tmp:
@@ -1532,6 +1541,39 @@ class EndToEnd(unittest.TestCase):
         f = self.s["forecast"]["current"]
         self.assertLessEqual(f["low"], f["high"])
         self.assertIsNotNone(f["point"])
+
+
+class StageEntriesAfterClose(unittest.TestCase):
+    """A closed deal's stage entries dated after its close date are left out of conversion, time in stage and
+    paths, and counted in the data checks."""
+
+    def test_entries_after_close_are_left_out_and_counted(self):
+        deals = [opp(f"W{i}", 100, "Closed Won", "2026-01-01", "2026-03-01", status="won") for i in range(5)] + \
+                [opp("L1", 100, "Closed Lost", "2026-01-01", "2026-03-01", status="lost"),
+                 opp("L2", 100, "Closed Lost", "2026-01-01", "2026-03-01", status="lost")]
+        hist = [{"opportunity_id": f"W{i}", "stage": s, "entered_date": d} for i in range(5)
+                for s, d in (("Disc", "2026-01-05"), ("Qual", "2026-01-20"), ("Nego", "2026-02-10"),
+                             ("Contract", "2026-02-20"))]
+        hist += [{"opportunity_id": "L1", "stage": s, "entered_date": d}
+                 for s, d in (("Disc", "2026-01-05"), ("Qual", "2026-01-20"), ("Demo", "2026-02-01"),
+                              ("Nego", "2026-03-10"))]    # Negotiation entered after the deal closed lost
+        hist += [{"opportunity_id": "L2", "stage": "Disc", "entered_date": "2026-04-01"}]   # all history after close
+        with tempfile.TemporaryDirectory() as tmp:
+            c = os.path.join(tmp, "c.json")
+            with open(c, "w") as fh:
+                json.dump({"stage_order": ["Disc", "Qual", "Demo", "Nego", "Contract"]}, fh)
+            rc, s, report, out = run_case(tmp, deals, extra={"--stage-history": hist},
+                                          args=("--as-of", "2026-11-30", "--config", c))
+            with open(os.path.join(tmp, "out", "stage_conversion.csv")) as fh:
+                rows = {r["stage"]: r for r in csv.DictReader(fh)}
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(rows["Nego"]["reached"], "5")
+        self.assertEqual(rows["Disc"]["reached"], "6")        # L2 has no history left
+        self.assertEqual(rows["Demo"]["km_median_days"], "28")  # L1's Demo visit ends at its close, not 2026-03-10
+        self.assertEqual(s["stage_path_diff"]["meta"]["lost"], 0)  # L1 has 3 entries left, short of window + 1
+        self.assertEqual(s["data_checks"]["dropped"]["stage entry after the deal closed"], 2)
+        self.assertEqual(list(s)[-1], "data_checks")
+        self.assertIn("- stage entry after the deal closed: 2 (left out", report)
 
 
 if __name__ == "__main__":

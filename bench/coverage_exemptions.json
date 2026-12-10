@@ -1,0 +1,90 @@
+{
+ "schema": "revops-bench.coverage-exemptions.v1",
+ "$comment": "Cells an archetype cannot host. 'cells' lower a minimum (min) for matching coverage cells: rule (ft_plants, ft_companies, ft_motion, ft_era, decoy_ratio, decoys_per_company, messy, hard, doc_format, doc_format_companies, input_kind, input_kind_companies, cpq_status, claim_verdict, claim_footing, claim_packs, claim_refused, dashboards), skill, finding_type, slice, value; '*' or a missing field matches anything; the first match wins. 'hosts' keep companies out of the 'could host' suggestions: exclude/only map a roster tag (motion, era, model, size_band, crm_style, currency, archetype, messy_kinds; a list tag matches when any value is listed) to values. Every entry needs a reason. coverage.py lists entries that match no cell so stale ones get removed. Finding-type names are the plant finding_type values from bench/gen/plan_plants.py. Only add an entry that the roster or the plan makes impossible; skips a planter logs in worlds/<slug>/generation_log.json are generator gaps, not exemptions.",
+ "cells": [
+  {
+   "rule": "ft_era",
+   "skill": "deal-desk",
+   "finding_type": "messy_dmy_dates",
+   "slice": "era",
+   "value": "ai_native",
+   "min": 1,
+   "reason": "Only four roster companies are ai_native (lumenquay, vexarbor, oddfathom, ashgrove) and dmy_dates excludes mdy_dates on a company; mdy_dates needs >= 3 ai_native companies, so at most one (vexarbor) can carry dmy_dates."
+  },
+  {
+   "rule": "ft_era",
+   "skill": "renewals",
+   "finding_type": "messy_dmy_dates",
+   "slice": "era",
+   "value": "ai_native",
+   "min": 1,
+   "reason": "Only four roster companies are ai_native (lumenquay, vexarbor, oddfathom, ashgrove) and dmy_dates excludes mdy_dates on a company; mdy_dates needs >= 3 ai_native companies, so at most one (vexarbor) can carry dmy_dates."
+  },
+  {
+   "rule": "ft_era",
+   "skill": "deal-journeys",
+   "finding_type": "messy_dmy_dates",
+   "slice": "era",
+   "value": "ai_native",
+   "min": 1,
+   "reason": "Only four roster companies are ai_native (lumenquay, vexarbor, oddfathom, ashgrove) and dmy_dates excludes mdy_dates on a company; mdy_dates needs >= 3 ai_native companies, so at most one (vexarbor) can carry dmy_dates."
+  },
+  {
+   "rule": "ft_era",
+   "skill": "data-audit",
+   "finding_type": "cp1252_export",
+   "slice": "era",
+   "value": "ai_native",
+   "min": 2,
+   "reason": "Only four roster companies are ai_native (lumenquay, vexarbor, oddfathom, ashgrove). A data-audit export has one encoding, so a company's data-audit inputs carry bom or cp1252, never both: 3 + 3 would need six ai_native companies. Two each: bom on lumenquay and ashgrove, cp1252 on vexarbor and oddfathom. gen/plan_plants.py plants cp1252_export only where the data-audit export is cp1252."
+  },
+  {
+   "rule": "ft_era",
+   "skill": "data-audit",
+   "finding_type": "messy_cp1252",
+   "slice": "era",
+   "value": "ai_native",
+   "min": 2,
+   "reason": "Only four roster companies are ai_native (lumenquay, vexarbor, oddfathom, ashgrove). A data-audit export has one encoding, so a company's data-audit inputs carry bom or cp1252, never both: 3 + 3 would need six ai_native companies. Two each: bom on lumenquay and ashgrove, cp1252 on vexarbor and oddfathom."
+  },
+  {
+   "rule": "ft_era",
+   "skill": "data-audit",
+   "finding_type": "messy_bom",
+   "slice": "era",
+   "value": "ai_native",
+   "min": 2,
+   "reason": "Only four roster companies are ai_native (lumenquay, vexarbor, oddfathom, ashgrove). A data-audit export has one encoding, so a company's data-audit inputs carry bom or cp1252, never both: 3 + 3 would need six ai_native companies. Two each: bom on lumenquay and ashgrove, cp1252 on vexarbor and oddfathom."
+  },
+  {
+   "rule": "ft_era",
+   "skill": "deal-journeys",
+   "finding_type": "no_type_column",
+   "slice": "era",
+   "value": "ai_native",
+   "min": 2,
+   "reason": "Only four roster companies are ai_native (lumenquay, vexarbor, oddfathom, ashgrove), and a company's deal-journeys export either carries the opportunity type or drops it (gen/plan_plants.py NO_TYPE_COMPANIES): conversion_by_type and no_type_column can't both reach 3. Two each: no type at vexarbor and oddfathom, type at lumenquay and ashgrove."
+  },
+  {
+   "rule": "ft_era",
+   "skill": "deal-journeys",
+   "finding_type": "conversion_by_type",
+   "slice": "era",
+   "value": "ai_native",
+   "min": 2,
+   "reason": "Only four roster companies are ai_native (lumenquay, vexarbor, oddfathom, ashgrove), and a company's deal-journeys export either carries the opportunity type or drops it (gen/plan_plants.py NO_TYPE_COMPANIES): conversion_by_type and no_type_column can't both reach 3. Two each: no type at vexarbor and oddfathom, type at lumenquay and ashgrove."
+  }
+ ],
+ "hosts": [
+  {
+   "skill": "data-audit",
+   "finding_type": "cp1252_export",
+   "only": {
+    "messy_kinds": [
+     "cp1252"
+    ]
+   },
+   "reason": "gen/plan_plants.py plants cp1252_export only where the company's data-audit export is cp1252 (roster messy_kinds cp1252, unless messy_skills moves cp1252 to territories only)."
+  }
+ ]
+}

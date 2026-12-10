@@ -31,7 +31,8 @@ prints how it read `expected_attainment`.
   stays its own company) and listed. A company (parent plus subsidiaries) has one
   owner: the parent's rep, or the rep holding most of its potential if the parent has none.
   Subsidiaries go to the parent's rep: Clay [company].
-- **Parsing:** numbers accept `$`, commas, `K`/`M`/`B` (`$2.5B`) and bands (`51-200` becomes
+- **Parsing:** numbers accept `$` (and the prefixed dollars A$, AU$, C$, CA$, US$, NZ$, HK$, S$,
+  SG$, MX$, R$; other letters before `$`, such as `ZZ$5`, are unreadable), commas, `K`/`M`/`B` (`$2.5B`) and bands (`51-200` becomes
   125.5, the midpoint). Dates accept ISO, slash dates and text such as `Mar 10, 2026`.
   - Day/month order is decided once per file and date column, before any row is read. A day above
     12 means day-first; a month above 12 means month-first. If no value settles it, the column is
