@@ -1,0 +1,84 @@
+{
+  "configured": false,
+  "note": "Read from the calls by plain rules, each with its sentence. Not CRM fields: never in changes.proposed.json or the CRM import. Add call_outcomes to the config to choose an outcome per call.",
+  "outcomes": [
+    {
+      "call": "01-harbor-pike",
+      "record_id": "OPP-1001",
+      "account": "Harbor & Pike Logistics",
+      "outcome": null,
+      "quote": "",
+      "status": "not configured",
+      "matched": [],
+      "objections": []
+    },
+    {
+      "call": "02-tidewater",
+      "record_id": "OPP-1002",
+      "account": "Tidewater Bank",
+      "outcome": null,
+      "quote": "",
+      "status": "not configured",
+      "matched": [],
+      "objections": []
+    },
+    {
+      "call": "03-brightline",
+      "record_id": "OPP-1003",
+      "account": "Brightline Logistics",
+      "outcome": null,
+      "quote": "",
+      "status": "not configured",
+      "matched": [],
+      "objections": []
+    },
+    {
+      "call": "04-harbor-dental",
+      "record_id": "OPP-1004",
+      "account": "Harbor Dental Group",
+      "outcome": null,
+      "quote": "",
+      "status": "not configured",
+      "matched": [],
+      "objections": []
+    },
+    {
+      "call": "05-kestrel",
+      "record_id": "OPP-1005",
+      "account": "Kestrel Manufacturing",
+      "outcome": null,
+      "quote": "",
+      "status": "not configured",
+      "matched": [],
+      "objections": [
+        {
+          "category": "competitor/vendor",
+          "quote": "bad news, lisa called, they went with plexus."
+        },
+        {
+          "category": "competitor/vendor",
+          "quote": "tom felt their price ($81k) was too hard to pass up vs our 95."
+        }
+      ]
+    },
+    {
+      "call": "06-quarry-lane",
+      "record_id": "OPP-1006",
+      "account": "Quarry Lane Foods",
+      "outcome": null,
+      "quote": "",
+      "status": "not configured",
+      "matched": [],
+      "objections": [
+        {
+          "category": "price",
+          "quote": "Northwind quoted us $52,000 a year, so we pushed on yours."
+        },
+        {
+          "category": "competitor/vendor",
+          "quote": "Northwind quoted us $52,000 a year, so we pushed on yours."
+        }
+      ]
+    }
+  ]
+}

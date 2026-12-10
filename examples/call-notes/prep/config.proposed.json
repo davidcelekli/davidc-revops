@@ -1,0 +1,43 @@
+{
+  "crm": "csv",
+  "columns": {
+    "Opportunity ID": "id",
+    "Account Name": "account",
+    "Stage": "stage",
+    "Close Date": "close_date",
+    "Champion": "champion",
+    "Next Step": "next_step",
+    "Next Step Date": "next_step_date",
+    "Forecast Category": "forecast_category",
+    "Amount (ARR)": "amount",
+    "Economic Buyer Name": "economic_buyer",
+    "Competitor (main)": "competitor"
+  },
+  "stages": [
+    "Discovery",
+    "Demo",
+    "Proposal",
+    "Negotiation",
+    "Closed Won",
+    "Closed Lost"
+  ],
+  "stage_values": {
+    "Closed Won": "won",
+    "Closed Lost": "lost"
+  },
+  "forecast_categories": {
+    "Pipeline": "pipeline",
+    "Best Case": "best case",
+    "Commit": "commit",
+    "Closed": "closed",
+    "Omitted": "omitted"
+  },
+  "category_names": {
+    "pipeline": "Pipeline",
+    "best case": "Best Case",
+    "commit": "Commit",
+    "closed": "Closed",
+    "omitted": "Omitted"
+  },
+  "amount_is": "yearly"
+}

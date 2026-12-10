@@ -1,0 +1,72 @@
+{
+  "crm": "csv",
+  "execute": true,
+  "plan": [
+    {
+      "change_id": "C001",
+      "id": "OPP-1001",
+      "field": "stage",
+      "crm_field": "Stage",
+      "before": "Discovery",
+      "value": "Proposal",
+      "quote": "We agreed to move to proposal."
+    },
+    {
+      "change_id": "C002",
+      "id": "OPP-1001",
+      "field": "close_date",
+      "crm_field": "Close Date",
+      "before": "2026-12-31",
+      "value": "2027-01-15",
+      "quote": "Legal won't sign anything before mid-January, so close is realistically Jan 15."
+    },
+    {
+      "change_id": "C003",
+      "id": "OPP-1001",
+      "field": "amount",
+      "crm_field": "Amount (ARR)",
+      "before": "40000",
+      "value": 48000,
+      "quote": "They want the 150-seat plan plus 20 extra seats for the Denver team, which takes it to $48,000 a year."
+    },
+    {
+      "change_id": "C004",
+      "id": "OPP-1001",
+      "field": "economic_buyer",
+      "crm_field": "Economic Buyer Name",
+      "before": "",
+      "value": "Dana Ortiz",
+      "quote": "Dana signs anything over $25k, so she's the one to win."
+    },
+    {
+      "change_id": "C005",
+      "id": "OPP-1001",
+      "field": "next_step",
+      "crm_field": "Next Step",
+      "before": "",
+      "value": "We send pricing and the security pack",
+      "quote": "Next step: we send pricing and the security pack by Friday, Nov 21."
+    },
+    {
+      "change_id": "C006",
+      "id": "OPP-1001",
+      "field": "next_step_date",
+      "crm_field": "Next Step Date",
+      "before": "",
+      "value": "2026-11-21",
+      "quote": "Next step: we send pricing and the security pack by Friday, Nov 21."
+    },
+    {
+      "change_id": "C007",
+      "id": "OPP-1001",
+      "field": "competitor",
+      "crm_field": "Competitor (main)",
+      "before": "",
+      "value": "Forecastly",
+      "quote": "They're also looking at Forecastly, mostly on price."
+    }
+  ],
+  "conflicts": [],
+  "already_applied": [],
+  "held_back": []
+}

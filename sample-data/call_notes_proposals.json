@@ -1,0 +1,59 @@
+{
+  "about": "The agent's readings, written by Claude as the agent running the skill: its answer to the rules' question on 01-harbor-pike (who is pushing?) and its reading of the Quarry Lane transcript (06-quarry-lane.txt). Each value quotes the exact words it came from; for a person who is speaking, the quote starts with the speaker label. The script checks every one.",
+  "proposals": [
+    {
+      "call": "01-harbor-pike",
+      "field": "champion",
+      "value": "Marcus",
+      "quote": "Marcus (RevOps manager) is pushing hard for us internally"
+    },
+    {
+      "call": "06-quarry-lane",
+      "field": "stage",
+      "value": "Negotiation",
+      "quote": "Then let's move this to negotiation."
+    },
+    {
+      "call": "06-quarry-lane",
+      "field": "close_date",
+      "value": "2026-12-15",
+      "quote": "Legal wants to sign by December 15."
+    },
+    {
+      "call": "06-quarry-lane",
+      "field": "amount",
+      "value": "58000",
+      "quote": "We can do $58,000 a year on the two-year term."
+    },
+    {
+      "call": "06-quarry-lane",
+      "field": "economic_buyer",
+      "value": "Victor Hale",
+      "quote": "Our COO, Victor Hale, has final sign-off."
+    },
+    {
+      "call": "06-quarry-lane",
+      "field": "champion",
+      "value": "Ines Duarte",
+      "quote": "Ines Duarte: Good news. I've been pushing for this internally for weeks"
+    },
+    {
+      "call": "06-quarry-lane",
+      "field": "next_step",
+      "value": "Send the redlines",
+      "quote": "I'll send the redlines on Friday, Nov 20."
+    },
+    {
+      "call": "06-quarry-lane",
+      "field": "next_step_date",
+      "value": "2026-11-20",
+      "quote": "I'll send the redlines on Friday, Nov 20."
+    },
+    {
+      "call": "06-quarry-lane",
+      "field": "competitor",
+      "value": "Northwind",
+      "quote": "Northwind quoted us $52,000 a year, so we pushed on yours."
+    }
+  ]
+}

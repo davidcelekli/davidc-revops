@@ -1,0 +1,253 @@
+{
+  "crm": "csv",
+  "object": "call_notes_records.csv",
+  "fields": [
+    {
+      "name": "Opportunity ID",
+      "label": "Opportunity ID",
+      "type": "id",
+      "filled": 12,
+      "rows": 12,
+      "picklist": []
+    },
+    {
+      "name": "Account Name",
+      "label": "Account",
+      "type": "lookup",
+      "filled": 12,
+      "rows": 12,
+      "picklist": []
+    },
+    {
+      "name": "Stage",
+      "label": "Stage",
+      "type": "picklist",
+      "filled": 12,
+      "rows": 12,
+      "picklist": [
+        "Discovery",
+        "Demo",
+        "Proposal",
+        "Negotiation",
+        "Closed Won",
+        "Closed Lost"
+      ]
+    },
+    {
+      "name": "Close Date",
+      "label": "Close Date",
+      "type": "date",
+      "filled": 12,
+      "rows": 12,
+      "picklist": []
+    },
+    {
+      "name": "Amount (ARR)",
+      "label": "Amount (ARR)",
+      "type": "currency",
+      "filled": 12,
+      "rows": 12,
+      "picklist": []
+    },
+    {
+      "name": "Economic Buyer Name",
+      "label": "Economic Buyer",
+      "type": "text",
+      "filled": 6,
+      "rows": 12,
+      "picklist": []
+    },
+    {
+      "name": "Champion",
+      "label": "Champion",
+      "type": "text",
+      "filled": 7,
+      "rows": 12,
+      "picklist": []
+    },
+    {
+      "name": "Next Step",
+      "label": "Next Step",
+      "type": "text",
+      "filled": 8,
+      "rows": 12,
+      "picklist": []
+    },
+    {
+      "name": "Next Step Date",
+      "label": "Next Step Date",
+      "type": "date",
+      "filled": 8,
+      "rows": 12,
+      "picklist": []
+    },
+    {
+      "name": "Competitor (main)",
+      "label": "Primary Competitor",
+      "type": "picklist",
+      "filled": 4,
+      "rows": 12,
+      "picklist": [
+        "ClearChart",
+        "Forecastly",
+        "Northwind",
+        "Plexus Systems"
+      ]
+    },
+    {
+      "name": "Forecast Category",
+      "label": "Forecast Category",
+      "type": "picklist",
+      "filled": 12,
+      "rows": 12,
+      "picklist": [
+        "Pipeline",
+        "Best Case",
+        "Commit",
+        "Closed",
+        "Omitted"
+      ]
+    },
+    {
+      "name": "Owner",
+      "label": "Opportunity Owner",
+      "type": "lookup",
+      "filled": 12,
+      "rows": 12,
+      "picklist": [
+        "Ana Okoye",
+        "Sam Rivera"
+      ]
+    }
+  ],
+  "columns_found": {
+    "id": "Opportunity ID",
+    "account": "Account Name",
+    "stage": "Stage",
+    "close_date": "Close Date",
+    "champion": "Champion",
+    "next_step": "Next Step",
+    "next_step_date": "Next Step Date",
+    "forecast_category": "Forecast Category"
+  },
+  "columns_proposed": {
+    "Amount (ARR)": "amount",
+    "Economic Buyer Name": "economic_buyer",
+    "Competitor (main)": "competitor"
+  },
+  "stages": [
+    {
+      "stage": "Discovery",
+      "records": 2,
+      "meaning": "open"
+    },
+    {
+      "stage": "Demo",
+      "records": 2,
+      "meaning": "open"
+    },
+    {
+      "stage": "Proposal",
+      "records": 2,
+      "meaning": "open"
+    },
+    {
+      "stage": "Negotiation",
+      "records": 3,
+      "meaning": "open"
+    },
+    {
+      "stage": "Closed Won",
+      "records": 2,
+      "meaning": "won"
+    },
+    {
+      "stage": "Closed Lost",
+      "records": 1,
+      "meaning": "lost"
+    }
+  ],
+  "forecast_categories": [
+    {
+      "value": "Pipeline",
+      "records": 4,
+      "meaning": "pipeline",
+      "how": "standard"
+    },
+    {
+      "value": "Best Case",
+      "records": 2,
+      "meaning": "best case",
+      "how": "standard"
+    },
+    {
+      "value": "Commit",
+      "records": 3,
+      "meaning": "commit",
+      "how": "standard"
+    },
+    {
+      "value": "Closed",
+      "records": 2,
+      "meaning": "closed",
+      "how": "standard"
+    },
+    {
+      "value": "Omitted",
+      "records": 1,
+      "meaning": "omitted",
+      "how": "standard"
+    }
+  ],
+  "proposed_config": {
+    "crm": "csv",
+    "columns": {
+      "Opportunity ID": "id",
+      "Account Name": "account",
+      "Stage": "stage",
+      "Close Date": "close_date",
+      "Champion": "champion",
+      "Next Step": "next_step",
+      "Next Step Date": "next_step_date",
+      "Forecast Category": "forecast_category",
+      "Amount (ARR)": "amount",
+      "Economic Buyer Name": "economic_buyer",
+      "Competitor (main)": "competitor"
+    },
+    "stages": [
+      "Discovery",
+      "Demo",
+      "Proposal",
+      "Negotiation",
+      "Closed Won",
+      "Closed Lost"
+    ],
+    "stage_values": {
+      "Closed Won": "won",
+      "Closed Lost": "lost"
+    },
+    "forecast_categories": {
+      "Pipeline": "pipeline",
+      "Best Case": "best case",
+      "Commit": "commit",
+      "Closed": "closed",
+      "Omitted": "omitted"
+    },
+    "category_names": {
+      "pipeline": "Pipeline",
+      "best case": "Best Case",
+      "commit": "Commit",
+      "closed": "Closed",
+      "omitted": "Omitted"
+    },
+    "amount_is": "yearly"
+  },
+  "to_confirm": [
+    "field 'Amount (ARR)' read as amount",
+    "field 'Economic Buyer Name' read as economic_buyer",
+    "field 'Competitor (main)' read as competitor",
+    "stage 'Closed Won' read as won",
+    "stage 'Closed Lost' read as lost",
+    "the Amount (ARR) field holds the yearly amount (set amount_is to 'total' if it holds the whole contract)"
+  ]
+}

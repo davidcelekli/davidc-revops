@@ -1,0 +1,3534 @@
+{
+ "about": "Made-up call notes from the browser demo (call notes to CRM), each with the CRM record before the call, the right answers (gold: a value, null = no change is right, \"none\" = should be cleared, \"*\" = not scored) and the rows the browser rules produced for it (js). The Python port must give the same rows, apart from the known improvements listed in test_rules.py.",
+ "sets": {
+  "notes": {
+   "call_date": "2026-11-18",
+   "stages": [
+    "Discovery",
+    "Demo",
+    "Proposal",
+    "Negotiation",
+    "Closed won",
+    "Closed lost"
+   ],
+   "cases": [
+    {
+     "id": "harbor",
+     "record": {
+      "account": "Harbor & Pike Logistics",
+      "stage": "Discovery",
+      "close_date": "2026-12-31",
+      "amount": 40000,
+      "economic_buyer": "",
+      "champion": "Marcus Lee",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Call with Harbor & Pike, Nov 18. Marcus (RevOps manager) is pushing hard for us internally and pulled in Dana Ortiz, their CFO, for the last 20 minutes. Dana signs anything over $25k, so she's the one to win. They want the 150-seat plan plus 20 extra seats for the Denver team, which takes it to $48,000 a year. Legal won't sign anything before mid-January, so close is realistically Jan 15. They're also looking at Forecastly, mostly on price. We agreed to move to proposal. Next step: we send pricing and the security pack by Friday, Nov 21.",
+     "gold": {
+      "stage": "Proposal",
+      "close_date": "2027-01-15",
+      "amount": 48000,
+      "economic_buyer": "Dana Ortiz",
+      "champion": "Marcus",
+      "next_step": [
+       "pricing",
+       "security"
+      ],
+      "next_step_date": "2026-11-21",
+      "competitor": "Forecastly"
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Proposal",
+       "status": "change",
+       "quote": "We agreed to move to proposal."
+      },
+      {
+       "key": "close_date",
+       "value": "2027-01-15",
+       "status": "change",
+       "quote": "Legal won't sign anything before mid-January, so close is realistically Jan 15."
+      },
+      {
+       "key": "amount",
+       "value": 48000,
+       "status": "change",
+       "quote": "They want the 150-seat plan plus 20 extra seats for the Denver team, which takes it to $48,000 a year."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Dana Ortiz",
+       "status": "change",
+       "quote": "Dana signs anything over $25k, so she's the one to win."
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "We send pricing and the security pack",
+       "status": "change",
+       "quote": "Next step: we send pricing and the security pack by Friday, Nov 21."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-21",
+       "status": "change",
+       "quote": "Next step: we send pricing and the security pack by Friday, Nov 21."
+      },
+      {
+       "key": "competitor",
+       "value": "Forecastly",
+       "status": "change",
+       "quote": "They're also looking at Forecastly, mostly on price."
+      }
+     ]
+    },
+    {
+     "id": "tidewater",
+     "record": {
+      "account": "Tidewater Bank",
+      "stage": "Negotiation",
+      "close_date": "2026-12-31",
+      "amount": 150000,
+      "economic_buyer": "Helen Cho",
+      "champion": "Rafael Gomes",
+      "next_step": "Send final order form",
+      "next_step_date": "2026-11-20",
+      "competitor": ""
+     },
+     "note": "Tidewater update, Nov 18: Rafael Gomes, our champion, is leaving the bank at the end of the month. His replacement is Nadia Brooks, who joined from Fennel Foods and used us there. Helen Cho is still the signer. Close date slips to Feb 28 because Nadia wants to review everything. Next step: intro meeting with Nadia on Dec 2.",
+     "gold": {
+      "stage": null,
+      "close_date": "2027-02-28",
+      "amount": null,
+      "economic_buyer": null,
+      "champion": "Nadia Brooks",
+      "next_step": [
+       "intro",
+       "nadia"
+      ],
+      "next_step_date": "2026-12-02",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "2027-02-28",
+       "status": "change",
+       "quote": "Close date slips to Feb 28 because Nadia wants to review everything."
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Helen Cho",
+       "status": "same",
+       "quote": "Helen Cho is still the signer."
+      },
+      {
+       "key": "champion",
+       "value": "Rafael Gomes",
+       "status": "review",
+       "quote": "Tidewater update, Nov 18: Rafael Gomes, our champion, is leaving the bank at the end of the month."
+      },
+      {
+       "key": "next_step",
+       "value": "Intro meeting with Nadia",
+       "status": "change",
+       "quote": "Next step: intro meeting with Nadia on Dec 2."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-12-02",
+       "status": "change",
+       "quote": "Next step: intro meeting with Nadia on Dec 2."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "quarry",
+     "record": {
+      "account": "Quarry Analytics",
+      "stage": "Discovery",
+      "close_date": "2027-03-31",
+      "amount": 25000,
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Intro call with Quarry Analytics, Nov 18. Mostly them explaining their setup: 40 reps, Salesforce, spreadsheets for forecasting. Too early for pricing or dates. They'll send a sample export so we can show a forecast on their own data.",
+     "gold": {
+      "stage": null,
+      "close_date": null,
+      "amount": null,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": [
+       "export",
+       "sample"
+      ],
+      "next_step_date": null,
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "They'll send a sample export so we can show a forecast on their own data",
+       "status": "change",
+       "quote": "They'll send a sample export so we can show a forecast on their own data."
+      },
+      {
+       "key": "next_step_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "lumen",
+     "record": {
+      "account": "Lumen Dental Group",
+      "stage": "Proposal",
+      "close_date": "2026-12-15",
+      "amount": 62000,
+      "economic_buyer": "Tom Becker",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Nov 18 check-in with Lumen Dental. Tom Becker says budget is frozen until their new fiscal year, so the earliest they can sign is April 30. He still wants it; the amount is unchanged. No competitors in the picture. I'll check in with Tom on March 30 to confirm budget.",
+     "gold": {
+      "stage": null,
+      "close_date": "2027-04-30",
+      "amount": null,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": [
+       "check in",
+       "budget"
+      ],
+      "next_step_date": "2027-03-30",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "2027-04-30",
+       "status": "change",
+       "quote": "Tom Becker says budget is frozen until their new fiscal year, so the earliest they can sign is April 30."
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "I'll check in with Tom on March 30 to confirm budget",
+       "status": "change",
+       "quote": "I'll check in with Tom on March 30 to confirm budget."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2027-03-30",
+       "status": "change",
+       "quote": "I'll check in with Tom on March 30 to confirm budget."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "brightline",
+     "record": {
+      "account": "Brightline Insurance",
+      "stage": "Negotiation",
+      "close_date": "2026-11-30",
+      "amount": 85000,
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": "Pipewise"
+     },
+     "note": "Bad news from Brightline today (Nov 18). Sara Whitfield, their VP Sales, emailed that they signed with Pipewise last week. Price was the deciding factor; Pipewise came in about 30% lower. Mark it closed lost. Sara is open to a call again in six months.",
+     "gold": {
+      "stage": "Closed lost",
+      "close_date": "*",
+      "amount": null,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": "*",
+      "next_step_date": "*",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Closed lost",
+       "status": "change",
+       "quote": "Mark it closed lost."
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "cobalt",
+     "record": {
+      "account": "Cobalt Health",
+      "stage": "Demo",
+      "close_date": "2027-01-31",
+      "amount": 30000,
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Demo went well with Cobalt Health on Nov 18. Their head of sales ops, Jun Park, ran the session and is clearly our champion. They want 2 regions instead of 1, so the quote goes from $30k to $55k. Final decision is with the CRO, Elena Ruiz. They'd like to be live by end of February, which means signing by Jan 31. Next step is a technical review with their IT team next Tuesday, Nov 24.",
+     "gold": {
+      "stage": null,
+      "close_date": null,
+      "amount": 55000,
+      "economic_buyer": "Elena Ruiz",
+      "champion": "Jun Park",
+      "next_step": [
+       "technical",
+       "review"
+      ],
+      "next_step_date": "2026-11-24",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "2027-01-31",
+       "status": "same",
+       "quote": "They'd like to be live by end of February, which means signing by Jan 31."
+      },
+      {
+       "key": "amount",
+       "value": 55000,
+       "status": "change",
+       "quote": "They want 2 regions instead of 1, so the quote goes from $30k to $55k."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Elena Ruiz",
+       "status": "change",
+       "quote": "Final decision is with the CRO, Elena Ruiz."
+      },
+      {
+       "key": "champion",
+       "value": "Jun Park",
+       "status": "change",
+       "quote": "Their head of sales ops, Jun Park, ran the session and is clearly our champion."
+      },
+      {
+       "key": "next_step",
+       "value": "A technical review with their IT team",
+       "status": "change",
+       "quote": "Next step is a technical review with their IT team next Tuesday, Nov 24."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-24",
+       "status": "change",
+       "quote": "Next step is a technical review with their IT team next Tuesday, Nov 24."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "fennel",
+     "record": {
+      "account": "Fennel Foods",
+      "stage": "Proposal",
+      "close_date": "2026-12-20",
+      "amount": 120000,
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Negotiation call with Fennel Foods, Nov 18. Procurement (Walt Simmons) asked for 15% off. We landed at 10% off the $120,000 list, so the contract value is $108,000. They mentioned last year's vendor cost them $140,000. Moving this to negotiation. Signing target stays Dec 20. Next step: send the redlined order form tomorrow, Nov 19.",
+     "gold": {
+      "stage": "Negotiation",
+      "close_date": null,
+      "amount": 108000,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": [
+       "order form",
+       "redline"
+      ],
+      "next_step_date": "2026-11-19",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Negotiation",
+       "status": "change",
+       "quote": "Moving this to negotiation."
+      },
+      {
+       "key": "close_date",
+       "value": "2026-12-20",
+       "status": "same",
+       "quote": "Signing target stays Dec 20."
+      },
+      {
+       "key": "amount",
+       "value": 108000,
+       "status": "change",
+       "quote": "We landed at 10% off the $120,000 list, so the contract value is $108,000."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Send the redlined order form",
+       "status": "change",
+       "quote": "Next step: send the redlined order form tomorrow, Nov 19."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-19",
+       "status": "change",
+       "quote": "Next step: send the redlined order form tomorrow, Nov 19."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "orchid",
+     "record": {
+      "account": "Orchid Retail",
+      "stage": "Discovery",
+      "close_date": "2027-03-31",
+      "amount": 45000,
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Discovery wrap-up with Orchid Retail on Nov 18. They're comparing us with Forecastly and an in-house build their data team proposed. They want a demo on their own pipeline next week, so I'm moving this to the demo stage. A budget of around $45k is confirmed by their VP Finance, Omar Haddad, who will make the call.",
+     "gold": {
+      "stage": "Demo",
+      "close_date": null,
+      "amount": null,
+      "economic_buyer": "Omar Haddad",
+      "champion": null,
+      "next_step": [
+       "demo"
+      ],
+      "next_step_date": "*",
+      "competitor": "Forecastly"
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Demo",
+       "status": "change",
+       "quote": "They want a demo on their own pipeline next week, so I'm moving this to the demo stage."
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Omar Haddad",
+       "status": "change",
+       "quote": "A budget of around $45k is confirmed by their VP Finance, Omar Haddad, who will make the call."
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "They want a demo on their own pipeline next week",
+       "status": "change",
+       "quote": "They want a demo on their own pipeline next week, so I'm moving this to the demo stage."
+      },
+      {
+       "key": "next_step_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "competitor",
+       "value": "Forecastly",
+       "status": "change",
+       "quote": "They're comparing us with Forecastly and an in-house build their data team proposed."
+      }
+     ]
+    },
+    {
+     "id": "granite",
+     "record": {
+      "account": "Granite Labs",
+      "stage": "Negotiation",
+      "close_date": "2026-11-30",
+      "amount": 72000,
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Granite Labs signed today, Nov 18! Final value $75,600 after they added the onboarding package. Signed by their CEO, Mia Lindqvist. Kickoff call booked for Dec 1.",
+     "gold": {
+      "stage": "Closed won",
+      "close_date": "2026-11-18",
+      "amount": 75600,
+      "economic_buyer": "Mia Lindqvist",
+      "champion": null,
+      "next_step": [
+       "kickoff"
+      ],
+      "next_step_date": "2026-12-01",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Closed won",
+       "status": "review",
+       "quote": "Granite Labs signed today, Nov 18!"
+      },
+      {
+       "key": "close_date",
+       "value": "2026-11-18",
+       "status": "change",
+       "quote": "Granite Labs signed today, Nov 18!"
+      },
+      {
+       "key": "amount",
+       "value": 75600,
+       "status": "change",
+       "quote": "Final value $75,600 after they added the onboarding package."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Mia Lindqvist",
+       "status": "change",
+       "quote": "Signed by their CEO, Mia Lindqvist."
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Kickoff call booked",
+       "status": "change",
+       "quote": "Kickoff call booked for Dec 1."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-12-01",
+       "status": "change",
+       "quote": "Kickoff call booked for Dec 1."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "juniper",
+     "record": {
+      "account": "Juniper Schools",
+      "stage": "Demo",
+      "close_date": "2027-01-15",
+      "amount": 38000,
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": "Pipewise"
+     },
+     "note": "Juniper Schools, Nov 18. Good news: they've dropped Pipewise from the shortlist after the reference call, and they're not considering anyone else now. Pricing stays at $38,000 and we're still on track for Jan 15. Next step: proposal review with their superintendent, Grace Alvarez, on Dec 4. She has final sign-off.",
+     "gold": {
+      "stage": null,
+      "close_date": null,
+      "amount": null,
+      "economic_buyer": "Grace Alvarez",
+      "champion": null,
+      "next_step": [
+       "proposal",
+       "review"
+      ],
+      "next_step_date": "2026-12-04",
+      "competitor": "none"
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "2027-01-15",
+       "status": "same",
+       "quote": "Pricing stays at $38,000 and we're still on track for Jan 15."
+      },
+      {
+       "key": "amount",
+       "value": 38000,
+       "status": "same",
+       "quote": "Pricing stays at $38,000 and we're still on track for Jan 15."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Grace Alvarez",
+       "status": "change",
+       "quote": "Next step: proposal review with their superintendent, Grace Alvarez, on Dec 4. She has final sign-off."
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Proposal review with their superintendent, Grace Alvarez",
+       "status": "change",
+       "quote": "Next step: proposal review with their superintendent, Grace Alvarez, on Dec 4."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-12-04",
+       "status": "change",
+       "quote": "Next step: proposal review with their superintendent, Grace Alvarez, on Dec 4."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "pinecrest",
+     "record": {
+      "account": "Pinecrest Hotels",
+      "stage": "Proposal",
+      "close_date": "2026-12-31",
+      "amount": 52000,
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Pinecrest Hotels, Nov 18: Luis Ferreira, their GM, said legal needs two more weeks for comments, then they can sign by Dec 31. Moving to negotiation. They want a 3-year term at $50,000 a year.",
+     "gold": {
+      "stage": "Negotiation",
+      "close_date": null,
+      "amount": 50000,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": "*",
+      "next_step_date": "*",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Negotiation",
+       "status": "change",
+       "quote": "Moving to negotiation."
+      },
+      {
+       "key": "close_date",
+       "value": "2026-12-31",
+       "status": "same",
+       "quote": "Pinecrest Hotels, Nov 18: Luis Ferreira, their GM, said legal needs two more weeks for comments, then they can sign by Dec 31."
+      },
+      {
+       "key": "amount",
+       "value": 50000,
+       "status": "change",
+       "quote": "They want a 3-year term at $50,000 a year."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "saltmarsh",
+     "record": {
+      "account": "Saltmarsh Media",
+      "stage": "Demo",
+      "close_date": "2026-12-12",
+      "amount": 28000,
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Saltmarsh Media follow-up, Nov 18. Ben Okafor in sales ops is our champion and is building the internal case. The budget owner is their CFO, Ruth Adeyemi, but she's on leave until Dec 8. No pricing change. Next step: Ben presents to the leadership team on Dec 10. Close date moves to Dec 19.",
+     "gold": {
+      "stage": null,
+      "close_date": "2026-12-19",
+      "amount": null,
+      "economic_buyer": "Ruth Adeyemi",
+      "champion": "Ben Okafor",
+      "next_step": [
+       "present",
+       "leadership"
+      ],
+      "next_step_date": "2026-12-10",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "2026-12-19",
+       "status": "change",
+       "quote": "Close date moves to Dec 19."
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Ruth Adeyemi",
+       "status": "change",
+       "quote": "The budget owner is their CFO, Ruth Adeyemi, but she's on leave until Dec 8."
+      },
+      {
+       "key": "champion",
+       "value": "Ben Okafor",
+       "status": "change",
+       "quote": "Ben Okafor in sales ops is our champion and is building the internal case."
+      },
+      {
+       "key": "next_step",
+       "value": "Ben presents to the leadership team",
+       "status": "change",
+       "quote": "Next step: Ben presents to the leadership team on Dec 10."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-12-10",
+       "status": "change",
+       "quote": "Next step: Ben presents to the leadership team on Dec 10."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "alder",
+     "record": {
+      "account": "Alder Freight",
+      "stage": "Demo",
+      "close_date": "2027-02-28",
+      "amount": 36000,
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Spoke with Alder Freight this morning. Priya Nair, director of revenue operations, loved the forecast view and wants to bring it to her boss. Her boss, COO Gareth Miles, approves all software spend. They asked us to put a proposal together, so this is now in proposal. Annual price would be $42,500 for 120 users. Targeting a signature by March 15. I'll send the proposal on Monday, Nov 23.",
+     "gold": {
+      "stage": "Proposal",
+      "close_date": "2027-03-15",
+      "amount": 42500,
+      "economic_buyer": "Gareth Miles",
+      "champion": "Priya Nair",
+      "next_step": [
+       "proposal"
+      ],
+      "next_step_date": "2026-11-23",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Proposal",
+       "status": "change",
+       "quote": "They asked us to put a proposal together, so this is now in proposal."
+      },
+      {
+       "key": "close_date",
+       "value": "2027-03-15",
+       "status": "change",
+       "quote": "Targeting a signature by March 15."
+      },
+      {
+       "key": "amount",
+       "value": 42500,
+       "status": "change",
+       "quote": "Annual price would be $42,500 for 120 users."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Gareth Miles",
+       "status": "change",
+       "quote": "Her boss, COO Gareth Miles, approves all software spend."
+      },
+      {
+       "key": "champion",
+       "value": "Priya Nair",
+       "status": "change",
+       "quote": "Priya Nair, director of revenue operations, loved the forecast view and wants to bring it to her boss."
+      },
+      {
+       "key": "next_step",
+       "value": "I'll send the proposal",
+       "status": "change",
+       "quote": "I'll send the proposal on Monday, Nov 23."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-23",
+       "status": "change",
+       "quote": "I'll send the proposal on Monday, Nov 23."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "beacon",
+     "record": {
+      "account": "Beacon Credit Union",
+      "stage": "Negotiation",
+      "close_date": "2026-12-15",
+      "amount": 90000,
+      "economic_buyer": "Linda Park",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": "Pipewise"
+     },
+     "note": "Beacon Credit Union, Nov 18. Linda Park confirmed they're going ahead with us. Contract signed this afternoon at $90,000 per year. Pipewise is out. Onboarding workshop is set for Dec 3.",
+     "gold": {
+      "stage": "Closed won",
+      "close_date": "2026-11-18",
+      "amount": null,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": [
+       "onboarding",
+       "workshop"
+      ],
+      "next_step_date": "2026-12-03",
+      "competitor": "none"
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Closed won",
+       "status": "review",
+       "quote": "Contract signed this afternoon at $90,000 per year."
+      },
+      {
+       "key": "close_date",
+       "value": "2026-11-18",
+       "status": "review",
+       "quote": "Contract signed this afternoon at $90,000 per year."
+      },
+      {
+       "key": "amount",
+       "value": 90000,
+       "status": "same",
+       "quote": "Contract signed this afternoon at $90,000 per year."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Onboarding workshop is set",
+       "status": "change",
+       "quote": "Onboarding workshop is set for Dec 3."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-12-03",
+       "status": "change",
+       "quote": "Onboarding workshop is set for Dec 3."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "cypress",
+     "record": {
+      "account": "Cypress Clinics",
+      "stage": "Proposal",
+      "close_date": "2026-12-31",
+      "amount": 60000,
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Cypress Clinics call, Nov 18. Their procurement lead pushed back on price and mentioned that Forecastly quoted them $45,000. We're holding at $60,000 for now. Decision pushed to January 20 because their board meets that week. Hannah Wolfe, the CEO, will make the final decision. Follow up with procurement on Dec 1 with a revised scope.",
+     "gold": {
+      "stage": null,
+      "close_date": "2027-01-20",
+      "amount": null,
+      "economic_buyer": "Hannah Wolfe",
+      "champion": null,
+      "next_step": [
+       "follow up",
+       "procurement",
+       "scope"
+      ],
+      "next_step_date": "2026-12-01",
+      "competitor": "Forecastly"
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "2027-01-20",
+       "status": "change",
+       "quote": "Decision pushed to January 20 because their board meets that week."
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Hannah Wolfe",
+       "status": "change",
+       "quote": "Hannah Wolfe, the CEO, will make the final decision."
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Follow up with procurement on Dec 1 with a revised scope",
+       "status": "change",
+       "quote": "Follow up with procurement on Dec 1 with a revised scope."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-12-01",
+       "status": "change",
+       "quote": "Follow up with procurement on Dec 1 with a revised scope."
+      },
+      {
+       "key": "competitor",
+       "value": "Forecastly",
+       "status": "change",
+       "quote": "Their procurement lead pushed back on price and mentioned that Forecastly quoted them $45,000."
+      }
+     ]
+    },
+    {
+     "id": "dunmore",
+     "record": {
+      "account": "Dunmore Hotels",
+      "stage": "Discovery",
+      "close_date": "2027-04-30",
+      "amount": 20000,
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "First real meeting with Dunmore Hotels on Nov 18. Kofi Mensah runs sales ops and asked a lot of good questions, but it's early. No budget yet and no timeline. He wants to loop in his team before a demo. We'll reconnect after Thanksgiving.",
+     "gold": {
+      "stage": null,
+      "close_date": null,
+      "amount": null,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": [
+       "reconnect",
+       "loop in",
+       "team"
+      ],
+      "next_step_date": null,
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "We'll reconnect after Thanksgiving",
+       "status": "change",
+       "quote": "We'll reconnect after Thanksgiving."
+      },
+      {
+       "key": "next_step_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "ember",
+     "record": {
+      "account": "Ember Energy",
+      "stage": "Demo",
+      "close_date": "2027-01-31",
+      "amount": 70000,
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Ember Energy demo recap, Nov 18. They're down to us and Pipewise. Ravi Shah, VP of sales, is our biggest supporter and wants this done before Q1 planning. The deal size dropped to $64,000 a year after they removed the APAC team. Sign-off sits with their CFO, Laura Kim. Next step: security review on Dec 8.",
+     "gold": {
+      "stage": null,
+      "close_date": null,
+      "amount": 64000,
+      "economic_buyer": "Laura Kim",
+      "champion": "Ravi Shah",
+      "next_step": [
+       "security",
+       "review"
+      ],
+      "next_step_date": "2026-12-08",
+      "competitor": "Pipewise"
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": 64000,
+       "status": "change",
+       "quote": "The deal size dropped to $64,000 a year after they removed the APAC team."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Laura Kim",
+       "status": "change",
+       "quote": "Sign-off sits with their CFO, Laura Kim."
+      },
+      {
+       "key": "champion",
+       "value": "Ravi Shah",
+       "status": "change",
+       "quote": "Ravi Shah, VP of sales, is our biggest supporter and wants this done before Q1 planning."
+      },
+      {
+       "key": "next_step",
+       "value": "Security review",
+       "status": "change",
+       "quote": "Next step: security review on Dec 8."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-12-08",
+       "status": "change",
+       "quote": "Next step: security review on Dec 8."
+      },
+      {
+       "key": "competitor",
+       "value": "Pipewise",
+       "status": "change",
+       "quote": "They're down to us and Pipewise."
+      }
+     ]
+    },
+    {
+     "id": "fjord",
+     "record": {
+      "account": "Fjord Outdoor",
+      "stage": "Negotiation",
+      "close_date": "2026-12-20",
+      "amount": 33000,
+      "economic_buyer": "Erik Dahl",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Fjord Outdoor, Nov 18. Erik Dahl called to say they've chosen to stay with their spreadsheets for another year. We lost it. He was kind about it and said the product was the best they saw.",
+     "gold": {
+      "stage": "Closed lost",
+      "close_date": "*",
+      "amount": null,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": "*",
+      "next_step_date": "*",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Closed lost",
+       "status": "review",
+       "quote": "We lost it."
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "gale",
+     "record": {
+      "account": "Gale Robotics",
+      "stage": "Proposal",
+      "close_date": "2027-01-15",
+      "amount": 50000,
+      "economic_buyer": "",
+      "champion": "Sofia Reyes",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Gale Robotics check-in on Nov 18. Sofia Reyes is still championing us but says the CFO wants a 2-year deal. At two years we'd offer $47,000 per year, so $94,000 total. Close date stays Jan 15. Next step: send the two-year order form by Nov 25.",
+     "gold": {
+      "stage": null,
+      "close_date": null,
+      "amount": 47000,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": [
+       "order form",
+       "two-year"
+      ],
+      "next_step_date": "2026-11-25",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "2027-01-15",
+       "status": "same",
+       "quote": "Close date stays Jan 15."
+      },
+      {
+       "key": "amount",
+       "value": 47000,
+       "status": "change",
+       "quote": "At two years we'd offer $47,000 per year, so $94,000 total."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "Sofia Reyes",
+       "status": "same",
+       "quote": "Sofia Reyes is still championing us but says the CFO wants a 2-year deal."
+      },
+      {
+       "key": "next_step",
+       "value": "Send the two-year order form",
+       "status": "change",
+       "quote": "Next step: send the two-year order form by Nov 25."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-25",
+       "status": "change",
+       "quote": "Next step: send the two-year order form by Nov 25."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "heron",
+     "record": {
+      "account": "Heron Media",
+      "stage": "Demo",
+      "close_date": "2027-02-15",
+      "amount": 26000,
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Heron Media, Nov 18. Short call with Ama Owusu. She signs for anything under $50k and she's happy with the demo. Moving to proposal at $26,000 a year. She wants it live in January, so close by Dec 18. Next step: proposal call next Wednesday, Nov 25.",
+     "gold": {
+      "stage": "Proposal",
+      "close_date": "2026-12-18",
+      "amount": null,
+      "economic_buyer": "Ama Owusu",
+      "champion": null,
+      "next_step": [
+       "proposal"
+      ],
+      "next_step_date": "2026-11-25",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Proposal",
+       "status": "change",
+       "quote": "Moving to proposal at $26,000 a year."
+      },
+      {
+       "key": "close_date",
+       "value": "2026-12-18",
+       "status": "change",
+       "quote": "She wants it live in January, so close by Dec 18."
+      },
+      {
+       "key": "amount",
+       "value": 26000,
+       "status": "same",
+       "quote": "Moving to proposal at $26,000 a year."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Ama Owusu",
+       "status": "change",
+       "quote": "Short call with Ama Owusu. She signs for anything under $50k and she's happy with the demo."
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Proposal call",
+       "status": "change",
+       "quote": "Next step: proposal call next Wednesday, Nov 25."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-25",
+       "status": "change",
+       "quote": "Next step: proposal call next Wednesday, Nov 25."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    }
+   ]
+  },
+  "notes-test": {
+   "call_date": "2026-11-18",
+   "stages": [
+    "Discovery",
+    "Demo",
+    "Proposal",
+    "Negotiation",
+    "Closed won",
+    "Closed lost"
+   ],
+   "cases": [
+    {
+     "id": "brightline",
+     "record": {
+      "account": "Brightline Logistics",
+      "stage": "Demo",
+      "close_date": "2027-01-29",
+      "amount": 60000,
+      "economic_buyer": "",
+      "champion": "Priya Natarajan",
+      "next_step": "Run demo",
+      "next_step_date": "2026-11-18",
+      "competitor": ""
+     },
+     "note": "Demo went well w/ Priya and her ops team. They want a formal proposal, I'll send it by Fri 11/20. Priya says pricing around $72k/yr works for them (budget is approved up to 90k). CFO Martin Albrecht signs off on anything over 50k so he's the one we need.",
+     "gold": {
+      "stage": "Proposal",
+      "close_date": null,
+      "amount": 72000,
+      "economic_buyer": "Martin Albrecht",
+      "champion": null,
+      "next_step": [
+       "proposal"
+      ],
+      "next_step_date": "2026-11-20",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": 72000,
+       "status": "change",
+       "quote": "Priya says pricing around $72k/yr works for them (budget is approved up to 90k)."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Martin Albrecht",
+       "status": "change",
+       "quote": "CFO Martin Albrecht signs off on anything over 50k so he's the one we need."
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "They want a formal proposal, I'll send it by Fri 11/20",
+       "status": "change",
+       "quote": "They want a formal proposal, I'll send it by Fri 11/20."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-20",
+       "status": "change",
+       "quote": "They want a formal proposal, I'll send it by Fri 11/20."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "harbor",
+     "record": {
+      "account": "Harbor Dental Group",
+      "stage": "Negotiation",
+      "close_date": "2026-12-15",
+      "amount": 48000,
+      "economic_buyer": "Elena Ruiz",
+      "champion": "Marcus Bell",
+      "next_step": "Get signature",
+      "next_step_date": "2026-11-20",
+      "competitor": "ClearChart"
+     },
+     "note": "WE'RE IN!! Elena signed the order form this morning, 48k annual as agreed. Kickoff call w/ Marcus set for Tues Dec 1 to plan onboarding. ClearChart is out obv.",
+     "gold": {
+      "stage": "Closed won",
+      "close_date": "2026-11-18",
+      "amount": null,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": [
+       "kickoff",
+       "onboarding"
+      ],
+      "next_step_date": "2026-12-01",
+      "competitor": "none"
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Closed won",
+       "status": "review",
+       "quote": "Elena signed the order form this morning, 48k annual as agreed."
+      },
+      {
+       "key": "close_date",
+       "value": "2026-11-18",
+       "status": "review",
+       "quote": "Elena signed the order form this morning, 48k annual as agreed."
+      },
+      {
+       "key": "amount",
+       "value": 48000,
+       "status": "same",
+       "quote": "Elena signed the order form this morning, 48k annual as agreed."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Kickoff call w/ Marcus set for Tues Dec 1 to plan onboarding",
+       "status": "change",
+       "quote": "Kickoff call w/ Marcus set for Tues Dec 1 to plan onboarding."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-12-01",
+       "status": "change",
+       "quote": "Kickoff call w/ Marcus set for Tues Dec 1 to plan onboarding."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "kestrel",
+     "record": {
+      "account": "Kestrel Manufacturing",
+      "stage": "Proposal",
+      "close_date": "2026-12-31",
+      "amount": 95000,
+      "economic_buyer": "Tom Okafor",
+      "champion": "Lisa Hendricks",
+      "next_step": "Follow up on proposal",
+      "next_step_date": "2026-11-18",
+      "competitor": "Plexus Systems"
+     },
+     "note": "bad news, lisa called, they went with plexus. tom felt their price ($81k) was too hard to pass up vs our 95. asked if we can revisit in Q3 next yr when the contract comes up for review, she said maybe. closing this one out.",
+     "gold": {
+      "stage": "Closed lost",
+      "close_date": "*",
+      "amount": null,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": "*",
+      "next_step_date": "*",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Closed lost",
+       "status": "review",
+       "quote": "closing this one out."
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "novaterra",
+     "record": {
+      "account": "Novaterra Bank",
+      "stage": "Proposal",
+      "close_date": "2026-12-18",
+      "amount": 120000,
+      "economic_buyer": "Gregory Shaw",
+      "champion": "Anika Patel",
+      "next_step": "Proposal review call",
+      "next_step_date": "2026-11-18",
+      "competitor": ""
+     },
+     "note": "Proposal review got pushed. Anika says there's a hiring + spend freeze until their new fiscal year starts Feb 1 and Gregory won't sign anything before then. Moving expected close to end of Feb, call it 2/26. I'll check back in with her on Jan 12.",
+     "gold": {
+      "stage": null,
+      "close_date": "2027-02-26",
+      "amount": null,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": [
+       "check",
+       "follow",
+       "anika"
+      ],
+      "next_step_date": "2027-01-12",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "2027-02-26",
+       "status": "change",
+       "quote": "Moving expected close to end of Feb, call it 2/26."
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "I'll check back in with her",
+       "status": "change",
+       "quote": "I'll check back in with her on Jan 12."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2027-01-12",
+       "status": "change",
+       "quote": "I'll check back in with her on Jan 12."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "pinecrest",
+     "record": {
+      "account": "Pinecrest Hotels",
+      "stage": "Negotiation",
+      "close_date": "2026-12-11",
+      "amount": 64000,
+      "economic_buyer": "Rachel Kim",
+      "champion": "Dev Malhotra",
+      "next_step": "Send revised quote",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Negotiation call with Rachel + Dev. They pushed hard on price; we agreed 15% off the $64k list, so $54,400/yr, in exchange for signing by Dec 11. Sending the redlined MSA to their legal tomorrow.",
+     "gold": {
+      "stage": null,
+      "close_date": null,
+      "amount": 54400,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": [
+       "msa",
+       "legal",
+       "contract"
+      ],
+      "next_step_date": "2026-11-19",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "2026-12-11",
+       "status": "same",
+       "quote": "They pushed hard on price; we agreed 15% off the $64k list, so $54,400/yr, in exchange for signing by Dec 11."
+      },
+      {
+       "key": "amount",
+       "value": 54400,
+       "status": "change",
+       "quote": "They pushed hard on price; we agreed 15% off the $64k list, so $54,400/yr, in exchange for signing by Dec 11."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Sending the redlined MSA to their legal",
+       "status": "change",
+       "quote": "Sending the redlined MSA to their legal tomorrow."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-19",
+       "status": "change",
+       "quote": "Sending the redlined MSA to their legal tomorrow."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "quillon",
+     "record": {
+      "account": "Quillon Software",
+      "stage": "Proposal",
+      "close_date": "2027-01-15",
+      "amount": 40000,
+      "economic_buyer": "",
+      "champion": "Jenna Ortiz",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Jenna wants to lock in a 3 yr term: total contract value $135k, i.e. 45k per year. Her boss, VP Finance Carlos Mendes, is the decision maker and wants to see the terms in writing. We're in negotiation now. Pencil in a call w/ Carlos on Dec 3 to go through terms.",
+     "gold": {
+      "stage": "Negotiation",
+      "close_date": null,
+      "amount": 45000,
+      "economic_buyer": "Carlos Mendes",
+      "champion": null,
+      "next_step": [
+       "call",
+       "carlos",
+       "terms"
+      ],
+      "next_step_date": "2026-12-03",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Negotiation",
+       "status": "change",
+       "quote": "We're in negotiation now."
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": 45000,
+       "status": "change",
+       "quote": "Jenna wants to lock in a 3 yr term: total contract value $135k, i.e. 45k per year."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Carlos Mendes",
+       "status": "change",
+       "quote": "Her boss, VP Finance Carlos Mendes, is the decision maker and wants to see the terms in writing."
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Pencil in a call w/ Carlos on Dec 3 to go through terms",
+       "status": "change",
+       "quote": "Pencil in a call w/ Carlos on Dec 3 to go through terms."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-12-03",
+       "status": "change",
+       "quote": "Pencil in a call w/ Carlos on Dec 3 to go through terms."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "atlas",
+     "record": {
+      "account": "Atlas Freight",
+      "stage": "Discovery",
+      "close_date": "",
+      "amount": "",
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "Discovery call",
+      "next_step_date": "2026-11-18",
+      "competitor": ""
+     },
+     "note": "Good disco call. Sam Whitaker (ops mgr) is our internal champion and Diane Fosse, the COO, has final say on budget. They're sizing ~200 seats which works out to roughly $96k ARR. Demo booked for Mon 11/30. They're also evaluating FleetBase.",
+     "gold": {
+      "stage": null,
+      "close_date": null,
+      "amount": 96000,
+      "economic_buyer": "Diane Fosse",
+      "champion": "Sam Whitaker",
+      "next_step": [
+       "demo"
+      ],
+      "next_step_date": "2026-11-30",
+      "competitor": "FleetBase"
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": 96000,
+       "status": "change",
+       "quote": "They're sizing ~200 seats which works out to roughly $96k ARR."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Demo booked for Mon 11/30",
+       "status": "change",
+       "quote": "Demo booked for Mon 11/30."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-30",
+       "status": "change",
+       "quote": "Demo booked for Mon 11/30."
+      },
+      {
+       "key": "competitor",
+       "value": "FleetBase",
+       "status": "change",
+       "quote": "They're also evaluating FleetBase."
+      }
+     ]
+    },
+    {
+     "id": "meridian",
+     "record": {
+      "account": "Meridian Health",
+      "stage": "Demo",
+      "close_date": "2027-03-31",
+      "amount": 150000,
+      "economic_buyer": "Paul Grant",
+      "champion": "Karen Liu",
+      "next_step": "Technical deep dive",
+      "next_step_date": "2026-11-24",
+      "competitor": ""
+     },
+     "note": "Heads up: Karen Liu is leaving Meridian at the end of the month. She introduced me to her replacement, Omar Haddad, who's taking over the project and seems keen on us. He'll be our main point of contact going forward. Tech deep dive still on for the 24th, Paul still the approver.",
+     "gold": {
+      "stage": null,
+      "close_date": null,
+      "amount": null,
+      "economic_buyer": null,
+      "champion": "Omar Haddad",
+      "next_step": null,
+      "next_step_date": null,
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "solano",
+     "record": {
+      "account": "Solano Foods",
+      "stage": "Demo",
+      "close_date": "2027-02-12",
+      "amount": 58000,
+      "economic_buyer": "Nina Castillo",
+      "champion": "Ben Ford",
+      "next_step": "Follow up after demo",
+      "next_step_date": "",
+      "competitor": "Vantix"
+     },
+     "note": "ben confirmed they've ruled out vantix, failed their SOC2 check. next hurdle is our security review, IT wants the questionnaire back by thurs 11/19. feeling good, moving this to proposal stage. ps nina's assistant jordan will set up the exec meeting.",
+     "gold": {
+      "stage": "Proposal",
+      "close_date": null,
+      "amount": null,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": [
+       "security",
+       "questionnaire"
+      ],
+      "next_step_date": "2026-11-19",
+      "competitor": "none"
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Proposal",
+       "status": "change",
+       "quote": "feeling good, moving this to proposal stage."
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "redwood",
+     "record": {
+      "account": "Redwood Legal",
+      "stage": "Proposal",
+      "close_date": "2026-12-22",
+      "amount": 36000,
+      "economic_buyer": "Helen Marsh",
+      "champion": "Victor Lin",
+      "next_step": "Proposal walkthrough",
+      "next_step_date": "2026-12-01",
+      "competitor": ""
+     },
+     "note": "Quick check-in w/ Victor. Nothing really new: still targeting signature before the 22nd, Helen has the proposal on her desk. Walkthrough stays on Dec 1. He mentioned their office move is Jan 8, unrelated.",
+     "gold": {
+      "stage": null,
+      "close_date": null,
+      "amount": null,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": null,
+      "next_step_date": null,
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "orion",
+     "record": {
+      "account": "Orion Analytics",
+      "stage": "Discovery",
+      "close_date": "",
+      "amount": "",
+      "economic_buyer": "",
+      "champion": "Felix Brandt",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Felix walked me through their setup: ~2,400 employees, they spent $210k on their last BI rollout and the board approved a $300k digital budget for 2027. Our quote for their scope comes to $78k a year. Go-live target is April 6 but they need a signed contract by March 15 to hit it. Demo scheduled next Thursday with Felix and his analyst Mia Torres.",
+     "gold": {
+      "stage": null,
+      "close_date": "2027-03-15",
+      "amount": 78000,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": [
+       "demo"
+      ],
+      "next_step_date": "*",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "2027-03-15",
+       "status": "change",
+       "quote": "Go-live target is April 6 but they need a signed contract by March 15 to hit it."
+      },
+      {
+       "key": "amount",
+       "value": 78000,
+       "status": "change",
+       "quote": "Our quote for their scope comes to $78k a year."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Demo scheduled next Thursday with Felix and his analyst Mia Torres",
+       "status": "change",
+       "quote": "Demo scheduled next Thursday with Felix and his analyst Mia Torres."
+      },
+      {
+       "key": "next_step_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "copperleaf",
+     "record": {
+      "account": "Copperleaf Insurance",
+      "stage": "Proposal",
+      "close_date": "2027-01-29",
+      "amount": 82000,
+      "economic_buyer": "Sandra Yeo",
+      "champion": "",
+      "next_step": "Send proposal",
+      "next_step_date": "",
+      "competitor": "Brightwave"
+     },
+     "note": "Sandra (she's the one signing) reviewed the proposal and wants it done before year end, so target close Dec 18. Moving to negotiation. Their procurement guy Raj Iyer will send over their contract paper tomorrow. Brightwave still in the mix but more as a price check. Price unchanged.",
+     "gold": {
+      "stage": "Negotiation",
+      "close_date": "2026-12-18",
+      "amount": null,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": [
+       "paper",
+       "contract",
+       "procurement"
+      ],
+      "next_step_date": "2026-11-19",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Negotiation",
+       "status": "change",
+       "quote": "Moving to negotiation."
+      },
+      {
+       "key": "close_date",
+       "value": "2026-12-18",
+       "status": "change",
+       "quote": "Sandra (she's the one signing) reviewed the proposal and wants it done before year end, so target close Dec 18."
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Their procurement guy Raj Iyer will send over their contract paper",
+       "status": "change",
+       "quote": "Their procurement guy Raj Iyer will send over their contract paper tomorrow."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-19",
+       "status": "change",
+       "quote": "Their procurement guy Raj Iyer will send over their contract paper tomorrow."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    }
+   ]
+  },
+  "calls": {
+   "call_date": "2026-11-18",
+   "stages": [
+    "Discovery",
+    "Demo",
+    "Proposal",
+    "Negotiation",
+    "Closed won",
+    "Closed lost"
+   ],
+   "cases": [
+    {
+     "id": "harbor",
+     "record": {
+      "account": "Harbor & Pike Logistics",
+      "stage": "Discovery",
+      "close_date": "2026-12-31",
+      "amount": 40000,
+      "economic_buyer": "",
+      "champion": "Marcus Lee",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Harbor & Pike Logistics agreed to move to a formal proposal, so the deal moves to the proposal stage. They chose the 150-seat plan plus 20 seats for the Denver team, which comes to $48,000 a year all in. Dana Ortiz, the CFO, signs anything over $25,000, and their legal team will not sign before 15 Jan 2027. Marcus Lee has been making the case for us internally. They are also looking at Forecastly, mostly on price. Next step: Sam sends pricing and our security pack by 21 Nov 2026.",
+     "gold": {
+      "stage": "Proposal",
+      "close_date": "2027-01-15",
+      "amount": 48000,
+      "economic_buyer": "Dana Ortiz",
+      "champion": "Marcus",
+      "next_step": [
+       "pricing",
+       "security"
+      ],
+      "next_step_date": "2026-11-21",
+      "competitor": "Forecastly"
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Proposal",
+       "status": "change",
+       "quote": "Harbor & Pike Logistics agreed to move to a formal proposal, so the deal moves to the proposal stage."
+      },
+      {
+       "key": "close_date",
+       "value": "2027-01-15",
+       "status": "change",
+       "quote": "Dana Ortiz, the CFO, signs anything over $25,000, and their legal team will not sign before 15 Jan 2027."
+      },
+      {
+       "key": "amount",
+       "value": 48000,
+       "status": "change",
+       "quote": "They chose the 150-seat plan plus 20 seats for the Denver team, which comes to $48,000 a year all in."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Dana Ortiz",
+       "status": "change",
+       "quote": "Dana Ortiz, the CFO, signs anything over $25,000, and their legal team will not sign before 15 Jan 2027."
+      },
+      {
+       "key": "champion",
+       "value": "Marcus Lee",
+       "status": "same",
+       "quote": "Marcus Lee has been making the case for us internally."
+      },
+      {
+       "key": "next_step",
+       "value": "Sam sends pricing and our security pack by 21 Nov 2026",
+       "status": "change",
+       "quote": "Next step: Sam sends pricing and our security pack by 21 Nov 2026."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-21",
+       "status": "change",
+       "quote": "Next step: Sam sends pricing and our security pack by 21 Nov 2026."
+      },
+      {
+       "key": "competitor",
+       "value": "Forecastly",
+       "status": "change",
+       "quote": "They are also looking at Forecastly, mostly on price."
+      }
+     ]
+    },
+    {
+     "id": "tidewater",
+     "record": {
+      "account": "Tidewater Bank",
+      "stage": "Negotiation",
+      "close_date": "2026-12-31",
+      "amount": 150000,
+      "economic_buyer": "Helen Cho",
+      "champion": "Rafael Gomes",
+      "next_step": "Send final order form",
+      "next_step_date": "2026-11-20",
+      "competitor": ""
+     },
+     "note": "Rafael Gomes is leaving Tidewater Bank at the end of the month, and Nadia Brooks is replacing him; she used us at Fennel Foods and is already a fan. Helen Cho still signs, but Nadia wants to review everything before it goes to her. The expected signing date slips from the end of December to 28 Feb 2027. Next step: Rafael is setting up an intro with Nadia on 2 Dec 2026.",
+     "gold": {
+      "stage": null,
+      "close_date": "2027-02-28",
+      "amount": null,
+      "economic_buyer": null,
+      "champion": "Nadia Brooks",
+      "next_step": [
+       "intro",
+       "nadia"
+      ],
+      "next_step_date": "2026-12-02",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "2027-02-28",
+       "status": "change",
+       "quote": "The expected signing date slips from the end of December to 28 Feb 2027."
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Helen Cho",
+       "status": "same",
+       "quote": "Helen Cho still signs, but Nadia wants to review everything before it goes to her."
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Rafael is setting up an intro with Nadia on 2 Dec 2026",
+       "status": "change",
+       "quote": "Next step: Rafael is setting up an intro with Nadia on 2 Dec 2026."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-12-02",
+       "status": "change",
+       "quote": "Next step: Rafael is setting up an intro with Nadia on 2 Dec 2026."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "quarry",
+     "record": {
+      "account": "Quarry Analytics",
+      "stage": "Discovery",
+      "close_date": "2027-03-31",
+      "amount": 25000,
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Quarry Analytics has about forty reps on Salesforce, and their forecasting lives in spreadsheets that their ops lead rebuilds every Monday. Tomás Reyes said it is too early to talk pricing or timelines while they work out what they need. Next step: Quarry will send us a sample export this week so we can show a forecast built on their own data.",
+     "gold": {
+      "stage": null,
+      "close_date": null,
+      "amount": null,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": [
+       "export",
+       "sample"
+      ],
+      "next_step_date": null,
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Quarry will send us a sample export this week so we can show a forecast built on their own data",
+       "status": "change",
+       "quote": "Next step: Quarry will send us a sample export this week so we can show a forecast built on their own data."
+      },
+      {
+       "key": "next_step_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    }
+   ]
+  },
+  "calls-test": {
+   "call_date": "2026-11-18",
+   "stages": [
+    "Discovery",
+    "Demo",
+    "Proposal",
+    "Negotiation",
+    "Closed won",
+    "Closed lost"
+   ],
+   "cases": [
+    {
+     "id": "birchfield-proposal",
+     "record": {
+      "account": "Birchfield Dental Group",
+      "stage": "Demo",
+      "close_date": "2027-01-31",
+      "amount": 48000,
+      "economic_buyer": "",
+      "champion": "Owen Pratt",
+      "next_step": "follow up after demo",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Birchfield Dental Group moves to the proposal stage after last week's demo. Lena Fischer, who owns the group, is the signer, and nothing gets bought without her. The amount is still $48,000 a year, and they still aim to sign by the end of January 2027. Next step: Sam sends the proposal to Lena, copying Owen Pratt, on Friday 20 Nov 2026.",
+     "gold": {
+      "stage": "Proposal",
+      "close_date": null,
+      "amount": null,
+      "economic_buyer": "Lena Fischer",
+      "champion": null,
+      "next_step": [
+       "proposal"
+      ],
+      "next_step_date": "2026-11-20",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Proposal",
+       "status": "change",
+       "quote": "Birchfield Dental Group moves to the proposal stage after last week's demo."
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": 48000,
+       "status": "same",
+       "quote": "The amount is still $48,000 a year, and they still aim to sign by the end of January 2027."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Lena Fischer",
+       "status": "change",
+       "quote": "Lena Fischer, who owns the group, is the signer, and nothing gets bought without her."
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Sam sends the proposal to Lena, copying Owen Pratt, on Friday 20 Nov 2026",
+       "status": "change",
+       "quote": "Next step: Sam sends the proposal to Lena, copying Owen Pratt, on Friday 20 Nov 2026."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-20",
+       "status": "change",
+       "quote": "Next step: Sam sends the proposal to Lena, copying Owen Pratt, on Friday 20 Nov 2026."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "greenline-slip",
+     "record": {
+      "account": "Greenline Freight",
+      "stage": "Negotiation",
+      "close_date": "2026-12-15",
+      "amount": 120000,
+      "economic_buyer": "Carla Mendes",
+      "champion": "Joel Brandt",
+      "next_step": "send redlines",
+      "next_step_date": "2026-11-25",
+      "competitor": ""
+     },
+     "note": "Greenline Freight's expected signing date slips from 15 Dec 2026 to 29 Jan 2027, because Carla's budget sign-off now waits for the board meeting on the tenth and legal wants a couple more weeks after that. The price stays at $120,000 a year (list was $140,000). Their lawyer has the contract. Next step: a call with their legal team on Tuesday 8 Dec 2026 to go through the redlines; Joel Brandt will send her the invite.",
+     "gold": {
+      "stage": null,
+      "close_date": "2027-01-29",
+      "amount": null,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": [
+       "legal"
+      ],
+      "next_step_date": "2026-12-08",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "2027-01-29",
+       "status": "change",
+       "quote": "Greenline Freight's expected signing date slips from 15 Dec 2026 to 29 Jan 2027, because Carla's budget sign-off now waits for the board meeting on the tenth and legal wants a couple more weeks after that."
+      },
+      {
+       "key": "amount",
+       "value": 120000,
+       "status": "same",
+       "quote": "The price stays at $120,000 a year (list was $140,000)."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Carla's",
+       "status": "review",
+       "quote": "Greenline Freight's expected signing date slips from 15 Dec 2026 to 29 Jan 2027, because Carla's budget sign-off now waits for the board meeting on the tenth and legal wants a couple more weeks after that."
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "A call with their legal team on Tuesday 8 Dec 2026 to go through the redlines; Joel Brandt will send her the invite",
+       "status": "change",
+       "quote": "Next step: a call with their legal team on Tuesday 8 Dec 2026 to go through the redlines; Joel Brandt will send her the invite."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-12-08",
+       "status": "change",
+       "quote": "Next step: a call with their legal team on Tuesday 8 Dec 2026 to go through the redlines; Joel Brandt will send her the invite."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "saltmarsh-discount",
+     "record": {
+      "account": "Saltmarsh Hotels",
+      "stage": "Proposal",
+      "close_date": "2026-12-18",
+      "amount": 85000,
+      "economic_buyer": "Brenda Kowal",
+      "champion": "Diego Alvarez",
+      "next_step": "walk through proposal",
+      "next_step_date": "2026-11-19",
+      "competitor": ""
+     },
+     "note": "Saltmarsh Hotels moves to the negotiation stage after Brenda found $85,000 steep for twelve properties. They have a rough quote from Roomwise at $60,000, and Brenda wants to keep them in the mix. Sam offered $72,000 a year on a three-year term, $216,000 over the term, and Diego Alvarez will take it to Brenda. Next step: Sam sends a revised order form on Monday 23 Nov 2026, and tomorrow's call is cancelled.",
+     "gold": {
+      "stage": "Negotiation",
+      "close_date": null,
+      "amount": 72000,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": [
+       "order"
+      ],
+      "next_step_date": "2026-11-23",
+      "competitor": "Roomwise"
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Negotiation",
+       "status": "change",
+       "quote": "Saltmarsh Hotels moves to the negotiation stage after Brenda found $85,000 steep for twelve properties."
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": 72000,
+       "status": "change",
+       "quote": "Sam offered $72,000 a year on a three-year term, $216,000 over the term, and Diego Alvarez will take it to Brenda."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Sam sends a revised order form on Monday 23 Nov 2026, and tomorrow's call is cancelled",
+       "status": "change",
+       "quote": "Next step: Sam sends a revised order form on Monday 23 Nov 2026, and tomorrow's call is cancelled."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-19",
+       "status": "dropped",
+       "quote": "Next step: Sam sends a revised order form on Monday 23 Nov 2026, and tomorrow's call is cancelled."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "pinecrest-won",
+     "record": {
+      "account": "Pinecrest Clinics",
+      "stage": "Negotiation",
+      "close_date": "2026-11-18",
+      "amount": 60000,
+      "economic_buyer": "Gareth Wynn",
+      "champion": "Amara Boateng",
+      "next_step": "send final contract",
+      "next_step_date": "2026-11-18",
+      "competitor": ""
+     },
+     "note": "Pinecrest Clinics is closed won: Gareth Wynn signed the order form through DocuSign on the call. The amount is $54,000 a year after the discount, down from $60,000 on the first quote. Amara Boateng says her team, especially the front desk, is excited. Next step: kickoff on Monday 23 Nov 2026 with Wes from IT, who is handling the single sign-on setup.",
+     "gold": {
+      "stage": "Closed won",
+      "close_date": null,
+      "amount": 54000,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": [
+       "kickoff"
+      ],
+      "next_step_date": "2026-11-23",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Closed won",
+       "status": "review",
+       "quote": "Pinecrest Clinics is closed won: Gareth Wynn signed the order form through DocuSign on the call."
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": 54000,
+       "status": "change",
+       "quote": "The amount is $54,000 a year after the discount, down from $60,000 on the first quote."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Kickoff on Monday 23 Nov 2026 with Wes from IT, who is handling the single sign-on setup",
+       "status": "change",
+       "quote": "Next step: kickoff on Monday 23 Nov 2026 with Wes from IT, who is handling the single sign-on setup."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-23",
+       "status": "change",
+       "quote": "Next step: kickoff on Monday 23 Nov 2026 with Wes from IT, who is handling the single sign-on setup."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "orbit-lost",
+     "record": {
+      "account": "Orbit Print Works",
+      "stage": "Proposal",
+      "close_date": "2026-12-10",
+      "amount": 30000,
+      "economic_buyer": "Mitchell Dray",
+      "champion": "Fatima Qureshi",
+      "next_step": "check in on decision",
+      "next_step_date": "2026-11-18",
+      "competitor": "Stampwise"
+     },
+     "note": "Orbit Print Works is closed lost: they went with Stampwise and signed for two years. Mitchell wanted a tool that plugs into their old press software, which Stampwise does out of the box and we do not; price was not the issue on our $30,000 quote. Sam may check in next year, though Fatima Qureshi said not to count on it.",
+     "gold": {
+      "stage": "Closed lost",
+      "close_date": null,
+      "amount": null,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": null,
+      "next_step_date": null,
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "Closed lost",
+       "status": "review",
+       "quote": "Orbit Print Works is closed lost: they went with Stampwise and signed for two years."
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "valley-quiet",
+     "record": {
+      "account": "Valley Credit Union",
+      "stage": "Discovery",
+      "close_date": "2027-03-31",
+      "amount": "",
+      "economic_buyer": "Patrice Lund",
+      "champion": "Hugo Reyes",
+      "next_step": "send security questionnaire",
+      "next_step_date": "2026-11-25",
+      "competitor": ""
+     },
+     "note": "Nothing changed at Valley Credit Union: Patrice still signs and they are still looking at the end of March 2027. The overall programme budget is about $200,000, but nothing has been allocated to us yet. Next step: Sam sends the security questionnaire on 25 Nov 2026, and Hugo Reyes is out of office on the Thursday and Friday after that.",
+     "gold": {
+      "stage": null,
+      "close_date": null,
+      "amount": null,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": null,
+      "next_step_date": null,
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Patrice",
+       "status": "same",
+       "quote": "Nothing changed at Valley Credit Union: Patrice still signs and they are still looking at the end of March 2027."
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Sam sends the security questionnaire on 25 Nov 2026, and Hugo Reyes is out of office on the Thursday and Friday after that",
+       "status": "change",
+       "quote": "Next step: Sam sends the security questionnaire on 25 Nov 2026, and Hugo Reyes is out of office on the Thursday and Friday after that."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-25",
+       "status": "same",
+       "quote": "Next step: Sam sends the security questionnaire on 25 Nov 2026, and Hugo Reyes is out of office on the Thursday and Friday after that."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "marlow-handover",
+     "record": {
+      "account": "Marlow Biotech",
+      "stage": "Demo",
+      "close_date": "2027-02-26",
+      "amount": 95000,
+      "economic_buyer": "",
+      "champion": "Ines Calloway",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Ines Calloway is moving to the Lyon site, and Rohan Baptiste is taking over the deal at Marlow Biotech and will push it internally. Dr. Yusuf Adeyemi, the VP of operations, makes the final call and signs anything over $50,000. Their security team wants a review of our architecture first. Next step: the architecture review on Tuesday 24 Nov 2026, with our security lead attending; Ines stays on the email thread until then.",
+     "gold": {
+      "stage": null,
+      "close_date": null,
+      "amount": null,
+      "economic_buyer": "Yusuf Adeyemi",
+      "champion": "Rohan Baptiste",
+      "next_step": [
+       "security"
+      ],
+      "next_step_date": "2026-11-24",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Yusuf Adeyemi",
+       "status": "change",
+       "quote": "Dr. Yusuf Adeyemi, the VP of operations, makes the final call and signs anything over $50,000."
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "The architecture review on Tuesday 24 Nov 2026",
+       "status": "change",
+       "quote": "Next step: the architecture review on Tuesday 24 Nov 2026, with our security lead attending; Ines stays on the email thread until then."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-24",
+       "status": "change",
+       "quote": "Next step: the architecture review on Tuesday 24 Nov 2026, with our security lead attending; Ines stays on the email thread until then."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "coastal-timber-first",
+     "record": {
+      "account": "Coastal Timber Supply",
+      "stage": "Discovery",
+      "close_date": "",
+      "amount": "",
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Coastal Timber Supply is now choosing between us and Tallyhouse, having dropped LedgerLoop because it could not handle lumber units. Beatrix Nolan said they set aside $40,000 and that is the ceiling, against our list price of $65,000 for their size. Next step: a demo with their yard managers on Wednesday 2 Dec 2026; Sam sends the invite today.",
+     "gold": {
+      "stage": null,
+      "close_date": null,
+      "amount": null,
+      "economic_buyer": null,
+      "champion": null,
+      "next_step": [
+       "demo"
+      ],
+      "next_step_date": "2026-12-02",
+      "competitor": "Tallyhouse"
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "economic_buyer",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "A demo with their yard managers on Wednesday 2 Dec 2026; Sam sends the invite today",
+       "status": "change",
+       "quote": "Next step: a demo with their yard managers on Wednesday 2 Dec 2026; Sam sends the invite today."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-12-02",
+       "status": "change",
+       "quote": "Next step: a demo with their yard managers on Wednesday 2 Dec 2026; Sam sends the invite today."
+      },
+      {
+       "key": "competitor",
+       "value": "Tallyhouse",
+       "status": "review",
+       "quote": "Coastal Timber Supply is now choosing between us and Tallyhouse, having dropped LedgerLoop because it could not handle lumber units."
+      }
+     ]
+    },
+    {
+     "id": "helix-expansion",
+     "record": {
+      "account": "Helix Legal Partners",
+      "stage": "Proposal",
+      "close_date": "2027-01-15",
+      "amount": 36000,
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Helix Legal Partners is rolling out to all four offices, with Noor Haddad having pushed for it since the summer. The price becomes $52,000 a year on the three-year term, $156,000 in total. Silas Okoye, the managing partner, signs and wants it done by Monday 21 Dec 2026, so the close date moves in from January. Next step: Sam sends the contract on Friday 20 Nov 2026.",
+     "gold": {
+      "stage": null,
+      "close_date": "2026-12-21",
+      "amount": 52000,
+      "economic_buyer": "Silas Okoye",
+      "champion": "Noor Haddad",
+      "next_step": [
+       "contract"
+      ],
+      "next_step_date": "2026-11-20",
+      "competitor": null
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "2026-12-21",
+       "status": "change",
+       "quote": "Silas Okoye, the managing partner, signs and wants it done by Monday 21 Dec 2026, so the close date moves in from January."
+      },
+      {
+       "key": "amount",
+       "value": 52000,
+       "status": "change",
+       "quote": "The price becomes $52,000 a year on the three-year term, $156,000 in total."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Silas Okoye",
+       "status": "change",
+       "quote": "Silas Okoye, the managing partner, signs and wants it done by Monday 21 Dec 2026, so the close date moves in from January."
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "Sam sends the contract on Friday 20 Nov 2026",
+       "status": "change",
+       "quote": "Next step: Sam sends the contract on Friday 20 Nov 2026."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-20",
+       "status": "change",
+       "quote": "Next step: Sam sends the contract on Friday 20 Nov 2026."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    },
+    {
+     "id": "redfern-discovery",
+     "record": {
+      "account": "Redfern School Supply",
+      "stage": "Discovery",
+      "close_date": "",
+      "amount": "",
+      "economic_buyer": "",
+      "champion": "",
+      "next_step": "",
+      "next_step_date": "",
+      "competitor": ""
+     },
+     "note": "Redfern School Supply wants to replace paper ordering across eleven schools, and Wendy Okafor is the one driving the project. For eleven schools we are usually around $25,000 a year, which she said sounds workable. They are also talking to Classbridge. Superintendent Raymond Sutter signs anything over $10,000, and they want the contract done by the end of March 2027. Next step: a demo on Monday 23 Nov 2026 with some school secretaries, and Sam sends a pricing sheet before it.",
+     "gold": {
+      "stage": null,
+      "close_date": "2027-03-31",
+      "amount": 25000,
+      "economic_buyer": "Raymond Sutter",
+      "champion": "Wendy Okafor",
+      "next_step": [
+       "demo"
+      ],
+      "next_step_date": "2026-11-23",
+      "competitor": "Classbridge"
+     },
+     "js": [
+      {
+       "key": "stage",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "close_date",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "amount",
+       "value": 25000,
+       "status": "change",
+       "quote": "For eleven schools we are usually around $25,000 a year, which she said sounds workable."
+      },
+      {
+       "key": "economic_buyer",
+       "value": "Superintendent Raymond Sutter",
+       "status": "change",
+       "quote": "Superintendent Raymond Sutter signs anything over $10,000, and they want the contract done by the end of March 2027."
+      },
+      {
+       "key": "champion",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      },
+      {
+       "key": "next_step",
+       "value": "A demo on Monday 23 Nov 2026 with some school secretaries, and Sam sends a pricing sheet before it",
+       "status": "change",
+       "quote": "Next step: a demo on Monday 23 Nov 2026 with some school secretaries, and Sam sends a pricing sheet before it."
+      },
+      {
+       "key": "next_step_date",
+       "value": "2026-11-23",
+       "status": "change",
+       "quote": "Next step: a demo on Monday 23 Nov 2026 with some school secretaries, and Sam sends a pricing sheet before it."
+      },
+      {
+       "key": "competitor",
+       "value": "",
+       "status": "empty",
+       "quote": ""
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,13 @@
+object,field,label,type,picklist_values
+Opportunity,Opportunity ID,Opportunity ID,id,
+Opportunity,Account Name,Account,lookup,
+Opportunity,Stage,Stage,picklist,Discovery;Demo;Proposal;Negotiation;Closed Won;Closed Lost
+Opportunity,Close Date,Close Date,date,
+Opportunity,Amount (ARR),Amount (ARR),currency,
+Opportunity,Economic Buyer Name,Economic Buyer,text,
+Opportunity,Champion,Champion,text,
+Opportunity,Next Step,Next Step,text,
+Opportunity,Next Step Date,Next Step Date,date,
+Opportunity,Competitor (main),Primary Competitor,picklist,ClearChart;Forecastly;Northwind;Plexus Systems
+Opportunity,Forecast Category,Forecast Category,picklist,Pipeline;Best Case;Commit;Closed;Omitted
+Opportunity,Owner,Opportunity Owner,lookup,

@@ -1,0 +1,62 @@
+{
+  "crm": "csv",
+  "records": "call_notes_records.csv",
+  "changes": [
+    {
+      "id": "OPP-1001",
+      "field": "stage",
+      "crm_field": "Stage",
+      "value": "Discovery",
+      "was_set_to": "Proposal",
+      "change_id": "C001"
+    },
+    {
+      "id": "OPP-1001",
+      "field": "close_date",
+      "crm_field": "Close Date",
+      "value": "2026-12-31",
+      "was_set_to": "2027-01-15",
+      "change_id": "C002"
+    },
+    {
+      "id": "OPP-1001",
+      "field": "amount",
+      "crm_field": "Amount (ARR)",
+      "value": "40000",
+      "was_set_to": 48000,
+      "change_id": "C003"
+    },
+    {
+      "id": "OPP-1001",
+      "field": "economic_buyer",
+      "crm_field": "Economic Buyer Name",
+      "value": "",
+      "was_set_to": "Dana Ortiz",
+      "change_id": "C004"
+    },
+    {
+      "id": "OPP-1001",
+      "field": "next_step",
+      "crm_field": "Next Step",
+      "value": "",
+      "was_set_to": "We send pricing and the security pack",
+      "change_id": "C005"
+    },
+    {
+      "id": "OPP-1001",
+      "field": "next_step_date",
+      "crm_field": "Next Step Date",
+      "value": "",
+      "was_set_to": "2026-11-21",
+      "change_id": "C006"
+    },
+    {
+      "id": "OPP-1001",
+      "field": "competitor",
+      "crm_field": "Competitor (main)",
+      "value": "",
+      "was_set_to": "Forecastly",
+      "change_id": "C007"
+    }
+  ]
+}
