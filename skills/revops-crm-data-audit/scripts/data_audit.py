@@ -916,6 +916,53 @@ def norm_name(v, suffixes=LEGAL_SUFFIXES):
     return "".join(toks)
 
 
+# Words that make two near-identical names two companies: "Summit Partners East" vs "West", "Fund I" vs "Fund II",
+# "Pharma UK" vs "Pharma US". A string score sees one or two changed letters; the words say a different entity.
+MARKER_WORDS = {"north", "south", "east", "west", "northeast", "northwest", "southeast", "southwest", "central",
+                "upper", "lower", "greater", "new", "old"}
+ROMAN = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv"}
+NAME_STOPWORDS = {"of", "and", "the", "de", "la", "le", "du", "der", "und", "y", "et", "a", "an"}
+
+
+def name_tokens(v, suffixes=LEGAL_SUFFIXES):
+    """The words of a company name, normalised like norm_name but kept apart."""
+    s = str(v or "").lower().replace("&", " and ")
+    toks = re.sub(r"[^a-z0-9 ]+", " ", s).split()
+    if toks and toks[0] == "the":
+        toks = toks[1:]
+    while len(toks) > 1 and toks[-1] in suffixes:
+        toks = toks[:-1]
+    return [x for x in toks if x not in NAME_STOPWORDS]
+
+
+def distinguishing_words(ta, tb):
+    """Why two names that read alike still name different companies, or None when they differ only in spelling.
+
+    Words in one name and not the other must pair up as spelling variants (same first letter, Jaro-Winkler 0.9+,
+    neither a number, a Roman numeral, a two-letter code or a direction/entity word). Anything left over, such as
+    'east' vs 'west', '1' vs '2', 'uk' vs 'us' or an extra word, keeps the records apart."""
+    ua = sorted(x for x in ta if x not in tb)
+    ub = sorted(x for x in tb if x not in ta)
+
+    def marker(x):
+        return x.isdigit() or x in ROMAN or len(x) <= 2 or x in MARKER_WORDS
+
+    for x in ua + ub:
+        if marker(x):
+            other = ub if x in ua else ua
+            return f"'{x}'" + (f" vs '{other[0]}'" if other else " in one name only")
+    left = list(ub)
+    for x in ua:
+        match = max((y for y in left if y[0] == x[0] and jaro_winkler(x, y) >= 0.9),
+                    key=lambda y: jaro_winkler(x, y), default=None)
+        if match is None:
+            return f"'{x}'" + (f" vs '{left[0]}'" if left else " in one name only")
+        left.remove(match)
+    if left:
+        return f"'{left[0]}' in one name only"
+    return None
+
+
 class UnionFind:
     def __init__(self):
         self.p = {}
@@ -1185,6 +1232,7 @@ class Audit:
         for a in accs:
             a["_dom"] = company_domain(a.get("domain"), cfg)
             a["_name"] = norm_name(a.get("name"), cfg["legal_suffixes"])
+            a["_toks"] = name_tokens(a.get("name"), cfg["legal_suffixes"])
             a["_country"] = (a.get("country") or "").strip().lower()
             if a["_dom"]:
                 by_dom[a["_dom"]].append(a)
@@ -1269,6 +1317,7 @@ class Audit:
                 pool.append(a)
         # records with no domain on either side: exact name, or near-identical names at a high threshold
         uf, sims = UnionFind(), {}
+        kept_apart = []
         blocks = defaultdict(list)
         for a in pool:
             blocks[a["_name"][:2]].append(a)
@@ -1279,8 +1328,21 @@ class Audit:
                         continue
                     sim = 1.0 if a["_name"] == b["_name"] else jaro_winkler(a["_name"], b["_name"])
                     if sim >= cfg["name_similarity_no_domain"]:
+                        apart = distinguishing_words(a["_toks"], b["_toks"]) if sim < 1.0 else None
+                        if apart:
+                            kept_apart.append((a, b, sim, apart))
+                            continue
                         uf.union(a["id"], b["id"])
                         sims[(a["id"], b["id"])] = sim
+        if kept_apart:
+            shown = "; ".join(f"{a.get('name')} ({a['id']}) and {b.get('name')} ({b['id']}): {why}"
+                              for a, b, _, why in kept_apart[:5])
+            more = f", and {len(kept_apart) - 5} more" if len(kept_apart) > 5 else ""
+            self.notes.append(f"{len(kept_apart)} pair(s) of accounts with no domain have near-identical names but a "
+                              f"word that marks a different company, so they were not proposed as duplicates: "
+                              f"{shown}{more}. Check them by hand if they are the same company.")
+            self.names_kept_apart = [{"a": a["id"], "b": b["id"], "similarity": round(s, 3), "differs_on": why}
+                                     for a, b, s, why in kept_apart]
         pool_groups = defaultdict(list)
         for a in pool:
             if a["id"] in uf.p:
@@ -3906,6 +3968,8 @@ def main(argv=None):
                                       for v in ("merge", "review")} for k in ("account", "contact", "opportunity")},
                "fix_plan": [{k: v for k, v in r.items() if not k.startswith("_")} for r in plan],
                "recommendations": recs}
+    if getattr(audit, "names_kept_apart", None):
+        summary["names_kept_apart"] = audit.names_kept_apart
     if decisions is not None:
         summary["reviewed_earlier"] = [{k: i.get(k) for k in ("fingerprint", "check", "object", "record_id", "verdict",
                                                                "reason", "date")} for i in audit.reviewed]
