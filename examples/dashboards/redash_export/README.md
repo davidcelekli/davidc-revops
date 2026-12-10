@@ -18,6 +18,10 @@ Written by the revops-dashboards skill. Nothing here has been sent anywhere.
 - `queries/deal-risks.json`: built from `data/deal_risks.csv`
 - `queries/stage-conversion.json`: built from `data/stage_conversion.csv`
 - `queries/pipeline-by-source.json`: built from `data/pipeline_by_source.csv`
+- `queries/losses-overall.json`: built from `data/losses_overall.csv`
+- `queries/time-to-win.json`: built from `data/time_to_win.csv`
+- `queries/win-rate-by-source.json`: built from `data/win_rate_by_source.csv`
+- `queries/win-rates.json`: built from `data/win_rates.csv`
 
 ## Steps
 
@@ -51,3 +55,6 @@ SQL you edited here unless you pass `--force`.
 - Open pipeline fell from $7.6m to $5.0m since 2026-10-05 (waterfall): Redash has no waterfall chart: this shows each step as a column. Return step, amount.
 - Open pipeline covers 1.7x of 2026-Q4's target; 2027-Q1 has 0.4x (bullet): Redash has no bullet chart: value and target are drawn as two column series.
 - Number formats are numeral.js patterns; the pack's `x` multiple suffix is dropped.
+- Each query carries typed parameters for the page's filters its columns include: a multi-value enum (every value
+  selected, like "All") for a select filter and a date-range for a date filter; never free text.
+- These payload shapes follow Redash's source (models and handlers); they have not been tested against a live Redash.

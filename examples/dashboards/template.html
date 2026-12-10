@@ -214,6 +214,21 @@ section.story .w-table .tablewrap{flex:none}
   .w-table{max-height:none}
   .masthead{padding-top:0}
 }
+.whisker line{stroke:var(--ink);stroke-width:1.25}
+.mark.small-n{fill-opacity:.5}
+.small-n-lbl{font-size:11px}
+.ctl-band{fill:var(--s1);opacity:.08}
+.ctl-mean{stroke:var(--ink-2);stroke-width:1;stroke-dasharray:3 3}
+.ctl-signal{fill:none;stroke:var(--ink);stroke-width:1.5}
+.ctl-signal.out{stroke-width:2.5}
+.alerts{margin:16px 0 0;padding:12px 16px;border:1px solid var(--border);border-left:4px solid var(--critical);border-radius:6px;max-width:960px}
+.alerts h2{margin:0 0 6px;font-size:14px;font-weight:600}
+.alerts ul{margin:0;padding-left:0;list-style:none;display:grid;gap:4px;font-size:14px}
+.alerts .al-triggered b{color:var(--bad-text)}
+.alerts .al-ok b{color:var(--good-text)}
+.alerts .al-unknown b{color:var(--ink-2)}
+.alerts .al-why{color:var(--ink-2);font-size:13px}
+.alerts a{color:inherit}
 </style>
 </head>
 <body>
@@ -224,6 +239,7 @@ section.story .w-table .tablewrap{flex:none}
 </div>
 <p class="subtitle">Is the year on target, and do pipeline and discounts support the next quarter?</p>
 <p class="meta">As of <time datetime="2026-11-30">2026-11-30</time> · Source: templates/data/*.csv (made-up sample data); the More detail section shows the remaining chart types</p>
+<section class="alerts" aria-labelledby="al-h"><h2 id="al-h">2 of 2 alerts triggered</h2><ul><li class="al-triggered"><b>Triggered</b> <a href="#coverage">This quarter&#x27;s coverage under 2x</a></li><li class="al-triggered"><b>Triggered</b> <a href="#deep-discounts">An open deal discounted over 30%</a></li></ul></section>
 <section class="takeaways" aria-labelledby="tk-h"><h2 id="tk-h">What the data says</h2><ul>
 <li>Bookings are 5.1% above target for the year so far, and Enterprise brings in 51% of them.</li>
 <li>2026-Q4 pipeline covers 1.7x of quota against the 2.5x needed; 2027-Q1 has 0.4x so far.</li>
@@ -678,15 +694,81 @@ section.story .w-table .tablewrap{flex:none}
   }
 
   // rows for the table view: mirrors display_rows() in build_dashboard.py
+  // ---------- rates: n and a 95% interval (mirrors wilson()/rate_interval() in build_dashboard.py) ----------
+  var Z95 = 1.959964;
+  function wilson(p, n) {
+    p = Math.min(1, Math.max(0, p));
+    var z = Z95, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d;
+    var h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+    return [Math.max(0, c - h), Math.min(1, c + h)];
+  }
+  function rateMeasures(w) {
+    return ["y"].concat(["low", "high"].filter(function (m) { return w.data.cols.indexOf(m) >= 0; }));
+  }
+  function rateInterval(r, o) {
+    var ro = o.rate, n = ro.weighted ? r["y#n"] : null;
+    if (r.y === null || r.y === undefined) return [null, null, n];
+    if ((r.__n || 1) > 1) {
+      if (!n) return [null, null, n];
+      var ci = wilson(r.y / ro.scale, n);
+      return [ci[0] * ro.scale, ci[1] * ro.scale, n];
+    }
+    if (!ro.interval) return [null, null, n];
+    return [r.low === undefined ? null : r.low, r.high === undefined ? null : r.high, n];
+  }
+  function ciText(lo, hi, pattern) {
+    if (lo === null || lo === undefined || hi === null || hi === undefined) return "";
+    var a = fmt(lo, pattern || "0,0[.]00");
+    if (/%\s*$/.test(pattern || "")) a = a.replace(/%$/, "");
+    return a + "\u2013" + fmt(hi, pattern || "0,0[.]00");
+  }
+  function rateFields(r, o, pattern) {
+    var iv = rateInterval(r, o), n = iv[2];
+    return { ci: ciText(iv[0], iv[1], pattern), lowv: iv[0], highv: iv[1], n: n,
+      sample: n !== null && n !== undefined && n < o.rate.small ? "small sample" : "" };
+  }
+  // ---------- signal vs noise: XmR limits (mirrors scripts/xmr.py) ----------
+  function xmr(values) {
+    var v = values.map(Number), n = v.length;
+    if (n < 8) return { mean: null, lo: null, hi: null, outside: [], run: [], verdict: "too few points", n: n };
+    var mean = v.reduce(function (a, b) { return a + b; }, 0) / n, mr = 0;
+    for (var i = 1; i < n; i++) mr += Math.abs(v[i] - v[i - 1]);
+    mr /= n - 1;
+    var lo = mean - 2.66 * mr, hi = mean + 2.66 * mr;
+    var outside = [], run = [], start = 0;
+    v.forEach(function (x, k) { if (x > hi || x < lo) outside.push(k); });
+    var side = function (k) { return (v[k] > mean ? 1 : 0) - (v[k] < mean ? 1 : 0); };
+    for (var j = 1; j <= n; j++) {
+      if (j === n || side(j) !== side(start) || side(j) === 0) {
+        if (side(start) !== 0 && j - start >= 8) for (var q = start; q < j; q++) run.push(q);
+        start = j;
+      }
+    }
+    return { mean: mean, lo: lo, hi: hi, outside: outside, run: run,
+      verdict: outside.length || run.length ? "change" : "within normal variation", n: n };
+  }
+
+  // "62% (95% CI 51–72%, n=48)", plus ", small sample" under the threshold
+  function rateText(w, r) {
+    var v = r.y === null || r.y === undefined ? "no value" : fmt(r.y, w.format);
+    var bits = [];
+    if (r.ci) bits.push("95% CI " + r.ci);
+    if (r.n !== null && r.n !== undefined) bits.push("n=" + fmt(r.n, "0,0"));
+    if (r.sample) bits.push(r.sample);
+    return v + (bits.length ? " (" + bits.join(", ") + ")" : "");
+  }
+
   function tableRows(w, rows) {
     var t = w.type, o = w.opts || {};
     if (["line", "area", "column", "stacked_column", "grouped_bar", "hbar", "waterfall"].indexOf(t) >= 0) {
-      var g = aggregate(rows, ["x", "series"], ["y"], o.agg || "sum");
+      var g = aggregate(rows, ["x", "series"], rateMeasures(w), o.agg || "sum");
       var byx = new Map();
       (o.xOrder || []).forEach(function (x) { byx.set(x, { x: x }); });
       g.forEach(function (r) {
         if (!byx.has(r.x)) byx.set(r.x, { x: r.x });
-        byx.get(r.x)["y" + (w.series && w.series.length ? ":" + r.series : "")] = r.y;
+        var rec = byx.get(r.x);
+        rec["y" + (w.series && w.series.length ? ":" + r.series : "")] = r.y;
+        if (o.rate) Object.assign(rec, rateFields(r, o, w.format));
       });
       var present = new Set(g.map(function (r) { return r.x; }));
       var out = Array.from(byx.values()).filter(function (r) { return present.has(r.x); });
@@ -814,7 +896,8 @@ section.story .w-table .tablewrap{flex:none}
     entityOf: entityOf, narrowRows: narrowRows,
     fmt: fmt, parseFormat: parseFormat, axisFormat: axisFormat, regroup: regroup, aggregate: aggregate,
     finalValue: finalValue, applyFilters: applyFilters, tableRows: tableRows, cellText: cellText, unpack: unpack,
-    binIndex: binIndex, wrapLabel: wrapLabel, keepLabels: keepLabels, seriesFill: seriesFill
+    binIndex: binIndex, wrapLabel: wrapLabel, keepLabels: keepLabels, seriesFill: seriesFill,
+    wilson: wilson, rateText: rateText, xmr: xmr
   };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
   if (typeof document === "undefined") return;
@@ -1124,7 +1207,21 @@ section.story .w-table .tablewrap{flex:none}
 
   function seriesValues(w, rows) {
     var how = (w.opts && w.opts.agg) || "sum";
-    return aggregate(rows, ["x", "series"], ["y"], how);
+    var g = aggregate(rows, ["x", "series"], rateMeasures(w), how);
+    if (w.opts && w.opts.rate) g.forEach(function (r) { Object.assign(r, rateFields(r, w.opts, w.format)); });
+    return g;
+  }
+  // the interval whisker: a hairline from low to high with end caps, across the bar's middle
+  function whisker(g, horizontal, a, b, at, cap) {
+    var gg = g.append("g").attr("class", "whisker");
+    if (horizontal) {
+      gg.append("line").attr("x1", a).attr("x2", b).attr("y1", at).attr("y2", at);
+      [a, b].forEach(function (v) { gg.append("line").attr("x1", v).attr("x2", v).attr("y1", at - cap).attr("y2", at + cap); });
+    } else {
+      gg.append("line").attr("y1", a).attr("y2", b).attr("x1", at).attr("x2", at);
+      [a, b].forEach(function (v) { gg.append("line").attr("y1", v).attr("y2", v).attr("x1", at - cap).attr("x2", at + cap); });
+    }
+    return gg;
   }
 
   function xDomain(w, g) {
@@ -1160,6 +1257,14 @@ section.story .w-table .tablewrap{flex:none}
       stackData = d3.stack().keys(names).offset(d3.stackOffsetDiverging)(table);
       vals = vals.concat(stackData.flat().map(function (d) { return d[1]; }), stackData.flat().map(function (d) { return d[0]; }));
     }
+    var ctl = null;
+    if (o.control && names.length === 1) {
+      var cpts = xs.map(function (xv) { return { x: xv, y: byKey.get(xv + "\u0000" + names[0]) }; })
+        .filter(function (p) { return p.y !== null && p.y !== undefined; });
+      ctl = xmr(cpts.map(function (p) { return p.y; }));
+      ctl.pts = cpts;
+      if (ctl.mean !== null) vals = vals.concat([ctl.lo, ctl.hi]);
+    }
     var hi = d3.max(vals) || 1, dmin = d3.min(vals) || 0;
     // bars and areas start at zero; a line whose values sit in a narrow band (all above zero, spread under
     // half the top value) zooms to that band so the movement the title talks about is visible
@@ -1185,6 +1290,12 @@ section.story .w-table .tablewrap{flex:none}
     } else categoryAxis(f, x, xs);
     xAxisTitle(f, o.x_label); yAxisTitle(f, o.y_label);
     if (lo < 0) f.g.append("line").attr("x1", 0).attr("x2", f.w).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "var(--axis)");
+    if (ctl && ctl.mean !== null) {
+      // normal variation: a faint band from the lower to the upper limit, the mean as a dashed line
+      f.g.append("rect").attr("class", "ctl-band").attr("x", 0).attr("width", f.w)
+        .attr("y", y(ctl.hi)).attr("height", Math.max(0, y(ctl.lo) - y(ctl.hi)));
+      f.g.append("line").attr("class", "ctl-mean").attr("x1", 0).attr("x2", f.w).attr("y1", y(ctl.mean)).attr("y2", y(ctl.mean));
+    }
     var ends = [];
     names.forEach(function (s, si) {
       var color = names.length > 1 || w.series.length ? colorOf(w, s) : "var(--s1)";
@@ -1215,6 +1326,21 @@ section.story .w-table .tablewrap{flex:none}
         ends.push({ s: s, y: y(last.y), x: X(last.x), color: color, v: last.y });
       }
     });
+    if (ctl) {
+      if (ctl.mean !== null) {
+        var sig = {};
+        ctl.outside.concat(ctl.run).forEach(function (k) { sig[k] = true; });
+        Object.keys(sig).forEach(function (k) {
+          var p = ctl.pts[+k];
+          f.g.append("circle").attr("class", "ctl-signal" + (ctl.outside.indexOf(+k) >= 0 ? " out" : ""))
+            .attr("cx", X(p.x)).attr("cy", y(p.y)).attr("r", 5);
+        });
+      }
+      var cap = ctl.verdict === "change"
+        ? "Change: " + [ctl.outside.length ? ctl.outside.length + " outside the limits" : "", ctl.run.length ? "a run of 8+ on one side" : ""].filter(Boolean).join(", ")
+        : ctl.verdict === "too few points" ? "Under 8 points: no limits" : "Within normal variation";
+      f.g.append("text").attr("class", "lbl ctl-cap").attr("x", 0).attr("y", -8).text(cap + " (XmR)");
+    }
     var labelled = false;
     if (direct) {
       ends.sort(function (a, b) { return a.y - b.y; });
@@ -1258,6 +1384,10 @@ section.story .w-table .tablewrap{flex:none}
     } else {
       lo = Math.min(0, d3.min(g, function (r) { return r.y; }) || 0);
       hi = Math.max(0, d3.max(g, function (r) { return r.y; }) || 0);
+      if (o.rate) g.forEach(function (r) {
+        if (r.lowv !== null && r.lowv !== undefined) lo = Math.min(lo, r.lowv);
+        if (r.highv !== null && r.highv !== undefined) hi = Math.max(hi, r.highv);
+      });
     }
     if (hi === lo) hi = lo + 1;
     if (horizontal) return drawGroupedHorizontal(w, card, plot, xs, names, byKey, lo, hi);
@@ -1314,14 +1444,23 @@ section.story .w-table .tablewrap{flex:none}
           f.g.append("path").attr("class", "mark").attr("d", path).style("fill", fill).datum({ x: xv });
         });
         var colHl = o.highlight ? [].concat(o.highlight).map(String) : null;
-        if (names.length === 1 && x.bandwidth() >= 28 && xs.length <= 16 && (!colHl || colHl.indexOf(String(xv)) >= 0)) {
-          var v1 = byKey.get(xv + "\u0000" + names[0]) || 0;
-          f.g.append("text").attr("class", "val").attr("x", x(xv) + x.bandwidth() / 2).attr("y", v1 >= 0 ? y(v1) - 6 : y(v1) + 14).attr("text-anchor", "middle").text(fmt(v1, w.format));
+        var rr = o.rate ? (g.filter(function (r) { return r.x === xv; })[0] || {}) : null;
+        var top1 = null;
+        if (rr && rr.lowv !== null && rr.lowv !== undefined && rr.highv !== null && rr.highv !== undefined) {
+          whisker(f.g, false, y(rr.lowv), y(rr.highv), x(xv) + x.bandwidth() / 2, Math.min(5, sub / 2));
+          top1 = y(rr.highv);
         }
+        var v1 = byKey.get(xv + "\u0000" + names[0]) || 0;
+        var ly = v1 >= 0 ? Math.min(y(v1), top1 === null ? Infinity : top1) - 6 : y(v1) + 14;
+        var showVal = names.length === 1 && x.bandwidth() >= 28 && xs.length <= 16 && (!colHl || colHl.indexOf(String(xv)) >= 0);
+        if (showVal) f.g.append("text").attr("class", "val").attr("x", x(xv) + x.bandwidth() / 2).attr("y", ly).attr("text-anchor", "middle").text(fmt(v1, w.format));
+        // a small sample is always said, highlighted or not
+        if (rr && rr.sample) f.g.append("text").attr("class", "lbl small-n-lbl").attr("x", x(xv) + x.bandwidth() / 2).attr("y", showVal ? ly - 14 : ly).attr("text-anchor", "middle").text("small sample");
+        if (rr && rr.sample) f.g.selectAll(".mark").filter(function (d) { return d && d.x === xv; }).classed("small-n", true);
         points.push({
           cx: x(xv) + x.bandwidth() / 2 + m.left, cy: m.top + f.h / 2, x0: x(xv) + m.left - x.step() * x.paddingInner() / 2, x1: x(xv) + x.bandwidth() + m.left + x.step() * x.paddingInner() / 2, y0: 0, y1: f.H,
           head: String(xv),
-          rows: names.map(function (s) { return { color: seriesFill(w, s), label: s || o.y_label, value: fmt(byKey.get(xv + "\u0000" + s) || 0, w.format) }; }),
+          rows: names.map(function (s) { return { color: seriesFill(w, s), label: s || o.y_label, value: rr ? rateText(w, rr) : fmt(byKey.get(xv + "\u0000" + s) || 0, w.format) }; }),
           mark: f.g.selectAll(".mark").filter(function (d) { return d && d.x === xv; })
         });
       });
@@ -1390,9 +1529,11 @@ section.story .w-table .tablewrap{flex:none}
     var o = w.opts, g = seriesValues(w, rows);
     var xs = xDomain(w, g);
     var byX = new Map(g.map(function (r) { return [r.x, r.y]; }));
+    var byR = new Map(g.map(function (r) { return [r.x, r]; }));
     var vals = xs.map(function (x) { return byX.get(x) || 0; });
+    var ends = o.rate ? g.reduce(function (a, r) { return a.concat([r.lowv, r.highv].filter(function (v) { return v !== null && v !== undefined; })); }, []) : [];
     var band = o.band;
-    var lo = Math.min(0, d3.min(vals) || 0, band ? band[0] : 0), hi = Math.max(0, d3.max(vals) || 0, band ? band[1] : 0);
+    var lo = Math.min(0, d3.min(vals) || 0, band ? band[0] : 0, d3.min(ends) || 0), hi = Math.max(0, d3.max(vals) || 0, band ? band[1] : 0, d3.max(ends) || 0);
     if (o.diverging) { var ext = Math.max(Math.abs(lo), Math.abs(hi)) || 1; lo = -ext; hi = ext; }
     if (hi === lo) hi = lo + 1;
     var lc = labelColumn(plot, xs), labelW = lc.w;
@@ -1400,6 +1541,7 @@ section.story .w-table .tablewrap{flex:none}
     var need = xs.length * rowH + 64;
     if (isMobile()) plot.style.height = need + "px"; else plot.style.minHeight = need + "px";
     var valW = d3.max(vals, function (v) { return textWidth(fmt(v, w.format)); }) || 30;
+    if (o.rate && g.some(function (r) { return r.sample; })) valW += textWidth(" · small sample", 11);
     var m = { top: band ? 34 : 24, right: valW + 16, bottom: 32, left: labelW };
     if (o.diverging) m.left = 8;  // category labels sit beside zero, on the side away from the bar
     var f = frame(w, plot, m);
@@ -1426,11 +1568,19 @@ section.story .w-table .tablewrap{flex:none}
         f.g.append("text").attr("class", "lbl").attr("x", v < 0 ? x(0) + 8 : x(0) - 8).attr("y", yy + bh / 2).attr("dy", "0.32em")
           .attr("text-anchor", v < 0 ? "start" : "end").text(truncate(xv, f.w / 2 - 12)).append("title").text(xv);
       } else catLabel(f.g, xv, -8, yy + bh / 2, "end", labelW - 12);
+      var rr = byR.get(xv) || {}, lx = x1;
+      if (o.rate && rr.lowv !== null && rr.lowv !== undefined && rr.highv !== null && rr.highv !== undefined) {
+        whisker(f.g, true, x(rr.lowv), x(rr.highv), yy + bh / 2, Math.min(5, bh / 2));
+        lx = v >= 0 ? Math.max(x1, x(rr.highv)) : Math.min(x1, x(rr.lowv));
+      }
+      if (o.rate && rr.sample) mark.classed("small-n", true);
       // with a highlight, only the bars the title talks about carry a value label; the axis covers the rest
-      if (picked) f.g.append("text").attr("class", "val").attr("x", v >= 0 ? x1 + 6 : x1 - 6).attr("y", yy + bh / 2).attr("dy", "0.32em")
-        .attr("text-anchor", v >= 0 ? "start" : "end").text(fmt(v, w.format));
+      if (picked) f.g.append("text").attr("class", "val").attr("x", v >= 0 ? lx + 6 : lx - 6).attr("y", yy + bh / 2).attr("dy", "0.32em")
+        .attr("text-anchor", v >= 0 ? "start" : "end").text(fmt(v, w.format) + (o.rate && rr.sample ? " · small sample" : ""));
+      else if (o.rate && rr.sample) f.g.append("text").attr("class", "lbl small-n-lbl").attr("x", v >= 0 ? lx + 6 : lx - 6).attr("y", yy + bh / 2).attr("dy", "0.32em")
+        .attr("text-anchor", v >= 0 ? "start" : "end").text("small sample");
       points.push({ cx: m.left + Math.max(x0, x1), cy: m.top + yy + bh / 2, x0: 0, x1: f.W, y0: m.top + y(xv) - 4, y1: m.top + y(xv) + y.bandwidth() + 4,
-        head: String(xv), rows: [{ color: color, label: o.y_label, value: fmt(v, w.format) }], mark: mark });
+        head: String(xv), rows: [{ color: color, label: o.y_label, value: o.rate ? rateText(w, rr) : fmt(v, w.format) }], mark: mark });
     });
     f.g.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", f.h).attr("stroke", "var(--axis)");
     var dl = o.diverging_labels || ["Below zero", "Above zero"];

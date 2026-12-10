@@ -12,6 +12,10 @@
     {"column": "segment", "label": "Segment"},
     {"column": "close_date", "label": "Close date", "type": "date"}
   ],
+  "alerts": [
+    {"name": "This quarter's coverage under 2x", "widget": "coverage", "column": "coverage", "op": "<", "value": 2, "selector": "first"},
+    {"name": "An open deal discounted over 30%", "widget": "deep-discounts", "column": "discount_pct", "op": ">", "value": 30, "selector": "max"}
+  ],
   "widgets": [
     {"type": "kpi", "id": "kpi-bookings", "title": "Bookings this year", "data": "data/bookings_by_month.csv",
      "value": "bookings", "target": "target", "target_source": "[your targets]", "target_label": "Target to date",

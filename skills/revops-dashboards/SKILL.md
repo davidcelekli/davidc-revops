@@ -18,7 +18,7 @@ is run by the user, with their own key, and does a dry run unless told `--execut
 Use it to:
 
 - chart the output folder of `revops-pipeline-forecast`, `revops-deal-desk`, `revops-territories`,
-  `revops-icp-scoring` or `revops-data-audit` (`--from-skill`, no spec needed);
+  `revops-icp-scoring`, `revops-data-audit` or `revops-call-notes` (`--from-skill`, no spec needed);
 - build a dashboard from any CSV/XLSX exports with a short JSON spec, including a revenue page:
   ARR bridge, NRR and GRR, bookings pacing against commit, base, best case and target, and one
   account's customer journey (`templates/revenue_overview.json`);
@@ -44,7 +44,15 @@ itself (the five sibling skills do that; this one draws it).
 data (6 in the story, the rest under More detail); `templates/revenue_overview.json` adds the KPI
 row and the four revenue types. Top level: `title`, `subtitle` (the page's question), `as_of`,
 `source`, `takeaways` (three), `filters`, `widgets`, `sections`, `notes`, and optionally `targets`
-(named targets with their source) and `fiscal_year_start_month`.
+(named targets with their source), `fiscal_year_start_month` and `alerts`.
+
+Rates: give an hbar or column `low`, `high` and `n` columns and each bar gets its 95% interval
+whisker, the tooltip reads "62% (95% CI 51–72%, n=48)" and under 30 it says "small sample". When
+filters merge rows the rate is weighted by n, never averaged plainly. A single-series line with
+`control: true` gets XmR limits; only points outside them, or 8 in a row on one side of the mean,
+are called a change. `alerts` (`[{widget, column, op, value, selector}]`) are checked at build time
+and shown in a banner: Triggered, OK or Unknown (Unknown is never a pass). Details:
+`references/chart-types.md`.
 Each widget: `type`, `id`, `title` (the finding, with its number), `subtitle` (measure and unit),
 `so_what` (what to look at or do next), `data` (path relative to the spec), its field names,
 `format` and an optional `position` `{col, row, sizeX, sizeY}` on a 12-column grid. Missing
@@ -106,7 +114,17 @@ why, what's at risk, what to do), uses the skill's own column names, writes thre
 takeaways computed from the files, and turns anything the folder lacks into a "Not assessed" tile
 or panel instead of an empty chart. `--source-data` points at the skill's input folder for charts
 its output lacks: the pipeline preset reads closed-won dates from `pipeline_opportunities.csv`
-there to draw bookings pacing (only file names reach the page).
+there to draw bookings pacing (only file names reach the page). If a table there is newer than the
+skill's summary file, the header and stdout say "The skill's output is older than its input; rerun
+the skill".
+
+The presets also read the skills' newer outputs when present: the ICP back-test verdict as stated
+(passed, inconclusive, not passed), expansion list, expected-value order and lost-reason gaps; the
+pipeline's simulated P10-P90 (labelled not back-tested), losses by reason, Kaplan-Meier time to
+win and win rates with intervals; deal desk price realization and possible double billing;
+territory win and churn rates per group with intervals; the audit's reviewed-earlier findings and
+fingerprints. The call-notes preset shows field changes by status, objections, call outcomes,
+held-back reasons and the recommendations to check. Everything new sits under More detail.
 
 ## Check it before sending
 
@@ -128,7 +146,10 @@ says so. A 10,000-row CSV builds in about a second and stays under 1.5 MB.
 `queries/` (one per data file: placeholder SQL plus the exact column list), `visualizations/`,
 `README.md` and `push_to_redash.py`. The user replaces each query's SQL, then runs
 `python3 push_to_redash.py --data-source-id N` (dry run) and adds `--execute` with `REDASH_URL`
-and `REDASH_API_KEY` set. Waterfall, bullet, range, histogram and the ARR bridge have no exact
+and `REDASH_API_KEY` set. Spec alerts are exported to `alerts/` and created with POST
+/api/alerts; each query carries typed parameters for the page's filters (an enum or a date range,
+never free text). These payloads follow Redash's source and have not been tried on a live Redash.
+Waterfall, bullet, range, histogram and the ARR bridge have no exact
 Redash equivalent; the export says how each one is approximated. KPI tiles, pacing, journey and
 stage durations are HTML only and export as text widgets that say so.
 

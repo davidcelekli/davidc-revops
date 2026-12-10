@@ -38,6 +38,8 @@ board plan).
 | A running period is not a miss | A counter given `elapsed` stays neutral, says how much of the period is gone and marks even pace with a dashed tick | [practitioner] |
 | Value labels never overlap | Waterfall labels that would touch a neighbour are dropped; the tooltip and table keep every value. The waterfall plot is at least 220 px tall | [pack default] |
 | Wide tables say they scroll | A table wider than its card fades at the right edge under a "Scroll sideways for more columns →" line; presets keep tables to 7 columns, numbers right-aligned | [pack default] |
+| A rate carries n and an interval | Widgets given `low`, `high`, `n` draw a whisker and read "62% (95% CI 51–72%, n=48)"; under 30 the bar says "small sample". Merged rows are weighted by n (sum of rate × n over sum of n), never averaged unweighted, and get the Wilson interval of the pooled rate; without n a merged bar shows no interval | [research] Wilson 1927; threshold 30 [pack default] |
+| Only a signal is a change | A line with `control: true` gets XmR limits (mean ± 2.66 × mean moving range). Only points outside them, or 8 in a row on one side of the mean, are called a change; everything else is "within normal variation". Fewer than 8 points: no limits | [pack default] (2.66, the run of 8 and the 8-point minimum, after XmR practice) |
 | Say the denominator | When two shares of different bases appear on one page, title and so-what name the base ("of open pipeline closing in 2026-Q4") | [practitioner] |
 
 ## Revenue charts and KPI tiles
@@ -67,11 +69,54 @@ discount vs the no-approval ceiling, share approved at the right level (100%), p
 (all), widest book spread vs the CV ceiling, capacity vs target, unowned companies (0). ICP:
 Tier 1-2 share vs the skill's range, prospects needing enrichment, back-test pass, best customers
 in Tier 1-2 vs the capture flag. Data audit: overall and pipeline-weighted score, duplicate groups
-(0), deals past close date (0), lost without a reason vs the skill's ceiling. Thresholds are read
+(0), deals past close date (0), lost without a reason vs the skill's ceiling. Call notes: calls read, field
+updates proposed, to check, held back, lines that read like instructions (counts from its
+`summary.json`; detected by `changes.proposed.json`, which only that skill writes). Thresholds are read
 from the skill's own config in its summary; a tile whose input is missing says "Not assessed" and
 what was missing. The pipeline preset draws the bookings pacing chart when
 `pipeline_opportunities.csv` is in the output folder or in the folder given as `--source-data`;
 otherwise the bookings tile names that file.
+
+Newer skill outputs the presets read, each optional (an older folder without them still builds,
+and the missing part is listed under "Not assessed" where it matters):
+
+| Preset | File or field | Shown as |
+|---|---|---|
+| ICP | `backtest.verdict` (passed, inconclusive, NOT passed; older models: `backtest.passed`) | the back-test tile says the verdict as stated; "Inconclusive" and "Not passed" also change the retention so-what, the section title and the action claim (don't route on the tiers yet) |
+| ICP | `expansion_list.csv` | table of prospects already customers, for account owners |
+| ICP | `expected_arr`, `expected_rank` in `scored_prospects.csv` | table in expected-value order |
+| ICP | `lost_reasons.csv` | ranked bars of the reasons over-represented in a segment, titled in "N of M" |
+| ICP | `backtest.tiers[].retention_ci`, `customers` | interval whiskers and n on retention by tier |
+| Pipeline | `simulated (P50)` row of `forecast.csv` with `p10`, `p90` | an extra range row per quarter, labelled "simulated, not back-tested"; left out of the methods note, since the skill keeps it out of the point estimate |
+| Pipeline | `losses_by_reason.csv` (the `all` rows only) | "Where we lose": lost deals by reason, "N of M"; the amounts in the so-what |
+| Pipeline | `time_to_win` | won-only median, Kaplan-Meier median and 75th percentile, in days |
+| Pipeline | `by_source.win_rates`, `velocity` (low, high, n) | win rate by source with whiskers; a table of source and segment rates with 95% low, high and n |
+| Deal desk | `realization.csv` | net as % of list by quarter (chart) and by segment and rep (table) |
+| Deal desk | check `possible double billing` in `reconciliation_exceptions.csv` | its own bar; counted apart from the billed-short exceptions in the title |
+| Territories | `win_rate_by_group`, `retention_by_group` columns; `segments.options[].outcomes.win_rate` | in the segment table; win rate per group on the primary cut with whiskers |
+| Data audit | `reviewed_earlier.csv`; `fingerprint` in `issues.csv` | count and table of findings reviewed earlier; the fingerprint shown in the issues table |
+
+A headline names the top group among those with 30+ deals [pack default] when there are any, so a
+1-of-2 group never leads a title.
+
+With `--source-data`, a CSV, XLSX or JSON file in that folder modified more than 2 seconds
+[pack default] after the skill's summary file puts "The skill's output is older than its input;
+rerun the skill" in the page header and in stdout (`notes.Page`), naming the newest files. File
+times only: a copy or checkout can make files look newer or older than they are.
+
+## Alerts and the Redash parameters
+
+Alerts follow Redash's Alert model (`column`, `op`, `value`, `selector` first/min/max, evaluated on
+the query rows) with one change: a non-numeric value with an ordering op is Unknown, never OK (Redash
+compares it as text). Exported filters become typed query parameters, never free text: a select
+filter is a multi-value `enum` (every value selected by default, like "All"; values quoted with `'`
+and joined with `,`), a date filter a `date-range` from the column's first to last date. A filter value
+holding a quote, backslash, semicolon, control character, `--`, `/*`, `*/` or `{{` is left out of the
+options and counted in the export's README, since Redash substitutes enum values into the SQL as
+they are. The placeholder SQL names the parameters in a comment without braces, so nothing from the
+data is executable. The alert, parameter and query payload shapes were read from Redash's source
+(`models/__init__.py` Alert, `models/parameterized_query.py`, `handlers/alerts.py`); they have not
+been tested against a live Redash.
 
 ## Story rules
 

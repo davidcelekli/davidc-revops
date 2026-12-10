@@ -32,10 +32,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
+import alerts  # noqa: E402
 import fmt  # noqa: E402
 import palette_check as pc  # noqa: E402
 import revenue_types as rt  # noqa: E402
 import story  # noqa: E402
+import xmr  # noqa: E402
 import tables  # noqa: E402
 from tables import InputError  # noqa: E402
 
@@ -54,6 +56,8 @@ STATIC_ROWS = 100       # rows in the no-JavaScript table per widget [pack defau
 SERIES_CAP = 8          # categorical series per chart; the rest fold into "Other" [convention]
 SCATTER_SERIES_CAP = 3  # any two scatter marks can touch, and only the first three slots pass all-pairs
 HBAR_LIMIT = 20         # ranked bars shown before the tail folds into "Other" [pack default]
+SMALL_SAMPLE = 30       # a rate on fewer than this many is marked "small sample" [pack default]
+Z95 = 1.959964          # two-sided 95% normal quantile, for the Wilson score interval
 
 CHART_XY = ("line", "area", "column", "stacked_column", "grouped_bar", "hbar")
 TYPES = CHART_XY + ("scatter", "histogram", "waterfall", "funnel", "cohort", "counter", "bullet", "range",
@@ -70,15 +74,16 @@ TYPE_SIZE["range"] = ("CHART", 6, 5, 2, 5)
 TYPE_SIZE.update(rt.TYPE_SIZE)
 
 TOP_KEYS = {"title", "subtitle", "as_of", "source", "filters", "takeaways", "widgets", "notes", "targets",
-            "fiscal_year_start_month", "sections"}
+            "fiscal_year_start_month", "sections", "alerts"}
 COMMON = {"type", "title", "so_what", "data", "format", "position", "note", "id", "subtitle"}
 TYPE_KEYS = {
-    "line": {"x", "y", "series", "agg", "sort", "x_label", "y_label"},
+    "line": {"x", "y", "series", "agg", "sort", "x_label", "y_label", "control"},
     "area": {"x", "y", "series", "agg", "sort", "x_label", "y_label"},
-    "column": {"x", "y", "series", "agg", "sort", "x_label", "y_label", "limit", "highlight"},
+    "column": {"x", "y", "series", "agg", "sort", "x_label", "y_label", "limit", "highlight", "low", "high", "n"},
     "stacked_column": {"x", "y", "series", "agg", "sort", "x_label", "y_label"},
     "grouped_bar": {"x", "y", "series", "agg", "sort", "x_label", "y_label", "horizontal", "band"},
-    "hbar": {"x", "y", "agg", "sort", "x_label", "y_label", "limit", "band", "diverging", "diverging_labels", "highlight"},
+    "hbar": {"x", "y", "agg", "sort", "x_label", "y_label", "limit", "band", "diverging", "diverging_labels", "highlight",
+             "low", "high", "n"},
     "scatter": {"x", "y", "series", "label", "x_format", "x_label", "y_label"},
     "histogram": {"value", "bins", "x_label", "y_label", "markers"},
     "waterfall": {"x", "y", "totals", "x_label", "y_label"},
@@ -100,7 +105,7 @@ REQUIRED.update(rt.REQUIRED)
 NUMERIC_FIELDS = {"y", "value", "target", "low", "point", "high", "total", "band_low", "band_high"}
 AGGS = ("sum", "mean", "count", "min", "max", "first", "last")
 FILTER_KEYS = {"column", "label", "type"}
-RESERVED_IDS = {"dash-data", "grid", "tk-h"}
+RESERVED_IDS = {"dash-data", "grid", "tk-h", "al-h"}
 
 
 def err_json(msg, errors=None):
@@ -196,7 +201,7 @@ def _fields_of(w):
     """(role, column name) pairs a widget reads from its data file."""
     out = []
     for k in ("x", "series", "label", "value", "target", "step", "cohort", "period", "total", "category",
-              "low", "point", "high", "band_low", "band_high"):
+              "low", "point", "high", "band_low", "band_high", "n"):
         v = w.get(k)
         if isinstance(v, str):
             out.append((k, v))
@@ -279,7 +284,7 @@ def validate_spec(spec, base):
             if w.get(k) in (None, "", []):
                 errors.append(f"{name}: a {t} needs '{k}'")
         for k in ("x", "series", "label", "value", "target", "step", "cohort", "period", "total", "category",
-                  "low", "point", "high", "band_low", "band_high"):
+                  "low", "point", "high", "band_low", "band_high", "n"):
             if t in rt.TYPES:
                 break  # the revenue types check their own fields
             if w.get(k) is not None and k in (COMMON | TYPE_KEYS[t]) and not isinstance(w[k], str):
@@ -340,6 +345,18 @@ def validate_spec(spec, base):
             errors.append(f"{name}: diverging_labels must be [label below zero, label above zero]")
         if w.get("limit") is not None and (not isinstance(w["limit"], int) or w["limit"] < 2):
             errors.append(f"{name}: limit must be a whole number of 2 or more")
+        if t in ("hbar", "column") and any(w.get(k) is not None for k in ("low", "high", "n")):
+            if (w.get("low") is None) != (w.get("high") is None):
+                errors.append(f"{name}: a rate interval needs both low and high (95% interval columns, same unit as y)")
+            if w.get("n") is not None and w.get("agg") not in (None, "mean"):
+                errors.append(f"{name}: with n the rate is weighted by n when rows merge; agg must be mean or left out")
+            if w.get("series") or isinstance(w.get("y"), list):
+                errors.append(f"{name}: low, high and n work on a chart with one y column and no series")
+        if "control" in w and t == "line":
+            if not isinstance(w["control"], bool):
+                errors.append(f"{name}: control must be true or false")
+            elif w["control"] and (w.get("series") or isinstance(w.get("y"), list)):
+                errors.append(f"{name}: control limits work on a single-series line (no series, one y column)")
         if w.get("bins") is not None and (not isinstance(w["bins"], int) or not 2 <= w["bins"] <= 100):
             errors.append(f"{name}: bins must be 2-100")
         if t in rt.TYPES:
@@ -390,6 +407,7 @@ def validate_spec(spec, base):
     for f, hits in filter_hits.items():
         if hits == 0:
             errors.append(f"filter column '{f}' is in none of the widgets' data")
+    errors += alerts.validate(spec, base, cache)
     sec_errors = story.validate(spec)
     errors += sec_errors
     if not any("position" in e for e in errors) and not sec_errors:
@@ -645,6 +663,18 @@ def prepare_widget(w, i, pos, base, spec_filters, cache, series_cap=SERIES_CAP, 
         ycols_real = [tables.find_column(cols, c) for c in ycols]
         yvals = [_parse_num_col(raw, c, stats) for c in ycols_real]
         scol = col.get("series")
+        # a rate with its 95% interval and sample size: low/high travel as measures; with n the rate (and the
+        # interval ends) are carried as rate x n over n, so merged rows average weighted by n
+        interval = t in ("hbar", "column") and w.get("low") is not None
+        weighted = t in ("hbar", "column") and w.get("n") is not None
+        extra = {}
+        if interval:
+            extra["low"] = _parse_num_col(raw, col["low"], stats)
+            extra["high"] = _parse_num_col(raw, col["high"], stats)
+        nvals = _parse_num_col(raw, col["n"], stats) if weighted else None
+        if weighted:
+            agg = "mean"
+        measures = ["y"] + list(extra)
         if xtype == "time":
             # a date filter on the chart's own time axis filters x directly: no duplicate key to embed
             for (f, c) in fcols:
@@ -669,6 +699,10 @@ def prepare_widget(w, i, pos, base, spec_filters, cache, series_cap=SERIES_CAP, 
                 rec["series"] = ((raw[j].get(scol) or "(blank)") if scol
                                  else (humanize(re.sub(r"_pct$", "", yc)) if len(ycols) > 1 else ""))
                 rec["y"] = yvals[k][j]
+                for m, vals in extra.items():
+                    rec[m] = vals[j]
+                if weighted:
+                    rec["_w"] = nvals[j]
                 long.append(rec)
         # series folding on unfiltered totals
         totals = OrderedDict()
@@ -698,8 +732,22 @@ def prepare_widget(w, i, pos, base, spec_filters, cache, series_cap=SERIES_CAP, 
                 r["series"] = mapping[r["series"]]
         # x ordering and hbar/column limits
         how = "sum" if t == "waterfall" else agg
-        seed(long, ["y"])
-        xt = OrderedDict((r["x"], r["y"] or 0.0) for r in aggregate(long, ["x"], ["y"], how))
+        seed(long, measures)
+        if weighted:
+            unweighted = 0
+            for r in long:
+                nn = r.pop("_w", None)
+                for m in measures:
+                    if r.get(m) is None or not nn or nn <= 0:
+                        r[m], r[m + "#n"] = None, 0
+                    else:
+                        r[m], r[m + "#n"] = r[m] * nn, nn
+                unweighted += 1 if (not nn or nn <= 0) else 0
+            if unweighted:
+                model["notes"].append(f"{unweighted} row(s) with no sample size (n) are left out: a rate is "
+                                      "weighted by its n.")
+        xt0 = OrderedDict((r["x"], r["y"]) for r in aggregate(long, ["x"], ["y"], how))
+        xt = OrderedDict((k, v or 0.0) for k, v in xt0.items())
         sort = w.get("sort") or ("desc" if t == "hbar" else "x" if xtype == "time" else "none")
         xs = list(xt)
         if sort == "desc":
@@ -726,8 +774,8 @@ def prepare_widget(w, i, pos, base, spec_filters, cache, series_cap=SERIES_CAP, 
                 long[:] = [r for r in long if r["x"] in keep]
                 xs = xs[:limit]
         keys = ["x", "series"] + fkeys
-        data = regroup(long, keys, ["y"], how)
-        data = _cap(data, keys, fkeys, model, ["y"], how)
+        data = regroup(long, keys, measures, how)
+        data = _cap(data, keys, fkeys, model, measures, how)
         model["series"] = [s for s in series if s != ""] if scol or len(ycols) > 1 else []
         model["colors"] = {s: ("other" if s == "Other" else k + 1) for k, s in enumerate(model["series"])}
         model["opts"].update({"xType": xtype, "xOrder": xs, "agg": how,
@@ -738,17 +786,29 @@ def prepare_widget(w, i, pos, base, spec_filters, cache, series_cap=SERIES_CAP, 
                                   "diverging_labels": w.get("diverging_labels"), "highlight": w.get("highlight")})
         if t == "column":
             model["opts"]["highlight"] = w.get("highlight")
+        if t == "line" and w.get("control"):
+            model["opts"]["control"] = True
+            pts = [(x, xt0[x]) for x in xs if xt0.get(x) is not None]
+            model["notes"].append(xmr.finding(xmr.xmr([v for _, v in pts]), [x for x, _ in pts]))
         if t == "grouped_bar":
             model["opts"]["horizontal"] = bool(w.get("horizontal"))
             model["opts"]["band"] = w.get("band")
         if t == "waterfall":
             model["opts"]["totals"] = w.get("totals") or []
-        model["data"] = pack(data, ["x", "series"] + embed_cols(["y"], how) + fkeys)
+        if interval or weighted:
+            model["opts"]["rate"] = {"interval": interval, "weighted": weighted, "small": SMALL_SAMPLE,
+                                     "scale": 100 if fmt_.rstrip().endswith("%") else 1}
+        model["data"] = pack(data, ["x", "series"] + embed_cols(measures, how) + fkeys)
         model["table"] = [{"key": "x", "label": model["opts"]["x_label"]}]
         if model["series"]:
             model["table"] += [{"key": "y", "series": s, "label": s, "format": fmt_, "num": True} for s in model["series"]]
         else:
             model["table"] += [{"key": "y", "label": model["opts"]["y_label"], "format": fmt_, "num": True}]
+        if interval or weighted:
+            model["table"].append({"key": "ci", "label": "95% interval"})
+            if weighted:
+                model["table"] += [{"key": "n", "label": "Sample size (n)", "format": "0,0", "num": True},
+                                   {"key": "sample", "label": "Sample"}]
         if t == "waterfall":
             model["table"].append({"key": "running", "label": "Running total", "format": fmt_, "num": True})
 
@@ -990,12 +1050,15 @@ def display_rows(model):
     rows = unpack(model["data"])
     o = model["opts"]
     if t in CHART_XY or t == "waterfall":
-        g = aggregate(rows, ["x", "series"], ["y"], o.get("agg", "sum"))
+        ms = ["y"] + [m for m in ("low", "high") if m in model["data"]["cols"]]
+        g = aggregate(rows, ["x", "series"], ms, o.get("agg", "sum"))
         order = o.get("xOrder") or []
         byx = OrderedDict((x, {"x": x}) for x in order)
         for r in g:
             rec = byx.setdefault(r["x"], {"x": r["x"]})
             rec["y" + (":" + r["series"] if model["series"] else "")] = r["y"]
+            if o.get("rate"):
+                rec.update(rate_fields(r, o, model["format"]))
         out = list(byx.values())
         if t == "waterfall":
             run = 0.0
@@ -1050,6 +1113,48 @@ def display_rows(model):
                 r["delta"] = r["value"] - r["target"]
         return g
     return rows
+
+
+def wilson(p, n, z=Z95):
+    """95% Wilson score interval for a proportion p (0-1) over n trials. Mirrors wilson() in dashboard.js."""
+    p = min(1.0, max(0.0, p))
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return max(0.0, c - h), min(1.0, c + h)
+
+
+def rate_interval(r, o):
+    """(low, high, n) of an aggregated rate row. One source row keeps its own interval; merged rows get the
+    Wilson interval of the pooled rate over the summed n, or none without n. Mirrors rateInterval() in dashboard.js."""
+    ro = o["rate"]
+    n = r.get("y#n") if ro["weighted"] else None
+    if r.get("y") is None:
+        return None, None, n
+    if (r.get("__n") or 1) > 1:
+        if not n:
+            return None, None, n
+        lo, hi = wilson(r["y"] / ro["scale"], n)
+        return lo * ro["scale"], hi * ro["scale"], n
+    if not ro["interval"]:
+        return None, None, n
+    return r.get("low"), r.get("high"), n
+
+
+def ci_text(lo, hi, pattern):
+    """'51–72%': the interval in the widget's format, the unit said once."""
+    if lo is None or hi is None:
+        return ""
+    a = fmt.format_value(lo, pattern or "0,0[.]00")
+    if (pattern or "").rstrip().endswith("%"):
+        a = a.rstrip("%")
+    return f"{a}–{fmt.format_value(hi, pattern or '0,0[.]00')}"
+
+
+def rate_fields(r, o, pattern):
+    lo, hi, n = rate_interval(r, o)
+    return {"ci": ci_text(lo, hi, pattern), "lowv": lo, "highv": hi, "n": n,
+            "sample": "small sample" if n is not None and n < o["rate"]["small"] else ""}
 
 
 def _bin_index(v, edges):
@@ -1270,6 +1375,7 @@ def render_html(page, theme):
         meta.append(f"Source: {esc(page['source'])}")
     if meta:
         h.append('<p class="meta">' + " · ".join(meta) + "</p>")
+    h.append(alerts.banner_html(page.get("alerts")))
     if page.get("takeaways"):
         h.append('<section class="takeaways" aria-labelledby="tk-h"><h2 id="tk-h">What the data says</h2><ul>')
         h += [f"<li>{_inline(t)}</li>" for t in page["takeaways"]]
@@ -1365,7 +1471,8 @@ def prepare_page(spec, base, series_cap=SERIES_CAP):
         fmodel.append(entry)
     return {"title": spec["title"], "subtitle": spec.get("subtitle"), "as_of": spec.get("as_of"),
             "source": spec.get("source"), "takeaways": spec.get("takeaways") or [], "notes": spec.get("notes"),
-            "widgets": models, "filters_model": fmodel, "sections": sections}
+            "widgets": models, "filters_model": fmodel, "sections": sections,
+            "alerts": alerts.evaluate_spec(spec, base)}
 
 
 def assign_colors(models, cap=SERIES_CAP):
@@ -1417,6 +1524,8 @@ def build(spec_path, out_dir, theme_path=None, redash=False, write_spec=False, f
             json.dump(spec, fh, indent=2, ensure_ascii=False)
     result = {"html": "dashboard.html", "bytes": len(doc.encode("utf-8")), "widgets": len(page["widgets"]),
               "notes": {w["title"]: w["notes"] for w in page["widgets"] if w["notes"]}}
+    if page.get("alerts"):
+        result["alerts"] = alerts.counts(page["alerts"])
     if redash:
         import redash_export
         result["redash_export"] = redash_export.write_export(spec, page, out_dir, base, force)
@@ -1467,6 +1576,9 @@ def run(argv=None):
         spec_path, kind = presets.write_preset(a.from_skill, a.out, source_data=a.source_data)
         result = build(spec_path, a.out, a.theme, a.redash, write_spec=False, force=a.force)
         result["preset"] = kind
+        stale = presets.stale_note(a.from_skill, a.source_data)
+        if stale:
+            result["notes"]["Page"] = [stale]
     else:
         result = build(a.spec, a.out, a.theme, a.redash, force=a.force)
     print(json.dumps(result, ensure_ascii=False))

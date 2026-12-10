@@ -1,0 +1,47 @@
+{
+  "query": "losses-overall",
+  "name": "No decision is the commonest loss reason: 353 of 1188 lost deals",
+  "description": "By amount, Lost to competitor leads with $19.9m of $68.0m lost. The skill's file splits each reason by segment, source and rep.",
+  "type": "CHART",
+  "options": {
+    "globalSeriesType": "column",
+    "columnMapping": {
+      "reason": "x",
+      "lost_count": "y"
+    },
+    "series": {
+      "stacking": null,
+      "error_y": {
+        "type": "data",
+        "visible": true
+      }
+    },
+    "seriesOptions": {},
+    "swappedAxes": true,
+    "sortX": false,
+    "legend": {
+      "enabled": false
+    },
+    "xAxis": {
+      "type": "-",
+      "labels": {
+        "enabled": true
+      },
+      "title": {
+        "text": ""
+      }
+    },
+    "yAxis": [
+      {
+        "type": "linear",
+        "title": {
+          "text": "Lost deals"
+        }
+      }
+    ],
+    "numberFormat": "0,0",
+    "percentFormat": "0[.]00%",
+    "showDataLabels": true,
+    "missingValuesAsZero": true
+  }
+}

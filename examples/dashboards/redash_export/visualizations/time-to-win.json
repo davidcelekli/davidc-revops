@@ -1,0 +1,47 @@
+{
+  "query": "time-to-win",
+  "name": "Half of deals take 89 days or more to win, counting open ones; won deals alone say 57",
+  "description": "Plan pipeline creation on the longer figure: the won-only median leaves out deals still open.",
+  "type": "CHART",
+  "options": {
+    "globalSeriesType": "column",
+    "columnMapping": {
+      "measure": "x",
+      "days": "y"
+    },
+    "series": {
+      "stacking": null,
+      "error_y": {
+        "type": "data",
+        "visible": true
+      }
+    },
+    "seriesOptions": {},
+    "swappedAxes": false,
+    "sortX": false,
+    "legend": {
+      "enabled": false
+    },
+    "xAxis": {
+      "type": "-",
+      "labels": {
+        "enabled": true
+      },
+      "title": {
+        "text": ""
+      }
+    },
+    "yAxis": [
+      {
+        "type": "linear",
+        "title": {
+          "text": "Days"
+        }
+      }
+    ],
+    "numberFormat": "0,0",
+    "percentFormat": "0[.]00%",
+    "showDataLabels": true,
+    "missingValuesAsZero": true
+  }
+}

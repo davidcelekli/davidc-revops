@@ -18,7 +18,7 @@ import presets  # noqa: E402
 PACK = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 EXAMPLES = os.path.join(PACK, "examples")
 FOLDERS = {"pipeline": "pipeline-forecast", "deal_desk": "deal-desk", "territories": "territories",
-           "icp": "icp-scoring", "data_audit": "data-audit"}
+           "icp": "icp-scoring", "data_audit": "data-audit", "call_notes": "call-notes"}
 
 
 def load(path):

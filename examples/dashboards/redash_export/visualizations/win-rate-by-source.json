@@ -1,0 +1,47 @@
+{
+  "query": "win-rate-by-source",
+  "name": "Event wins 28% of closed deals (95% interval 21–36%, n=132)",
+  "description": "Bars whose whiskers overlap are not shown to differ; a small sample is marked.",
+  "type": "CHART",
+  "options": {
+    "globalSeriesType": "column",
+    "columnMapping": {
+      "source": "x",
+      "win_rate_pct": "y"
+    },
+    "series": {
+      "stacking": null,
+      "error_y": {
+        "type": "data",
+        "visible": true
+      }
+    },
+    "seriesOptions": {},
+    "swappedAxes": true,
+    "sortX": false,
+    "legend": {
+      "enabled": false
+    },
+    "xAxis": {
+      "type": "-",
+      "labels": {
+        "enabled": true
+      },
+      "title": {
+        "text": ""
+      }
+    },
+    "yAxis": [
+      {
+        "type": "linear",
+        "title": {
+          "text": "Win rate (%)"
+        }
+      }
+    ],
+    "numberFormat": "0.0%",
+    "percentFormat": "0[.]00%",
+    "showDataLabels": true,
+    "missingValuesAsZero": true
+  }
+}

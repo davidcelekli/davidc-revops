@@ -156,16 +156,51 @@ def comment_safe(text):
     return t.replace("*/", "* /").replace("/*", "/ *").replace("--", "- -")
 
 
-def placeholder_sql(name, data, cols, agg=None):
+def placeholder_sql(name, data, cols, agg=None, params=None):
     """A comment naming the columns, then a fixed no-op. Nothing from the data file is ever executable."""
     lines = [f"{MARKER} for '{comment_safe(name)}'.",
              f"-- The dashboard was drawn from {comment_safe(data)}. Replace this with SQL against your own",
              "-- warehouse that returns these columns, with these exact names:",
              *[f"--   {comment_safe(c)}" for c in cols],
              *([f"-- {comment_safe(a)}" for a in agg] if agg else []),
+             *([f"-- Typed parameters for the page's filters: {comment_safe(', '.join(params))}. Use each in your WHERE "
+                "clause (a multi-value list for a select, start and end for a date range)."] if params else []),
              "-- To use a dashboard filter, alias its column with a ::filter suffix, e.g. segment AS \"segment::filter\".",
              NOOP_SQL]
     return "\n".join(lines)
+
+
+# a filter value is offered as an enum option only when it can't break SQL once Redash substitutes it
+UNSAFE_VALUE = re.compile(r"['\"`\\;\x00-\x1f\x7f]|--|/\*|\*/|\{\{|\}\}")
+
+
+def filter_parameters(spec, tbl):
+    """Typed Redash query parameters for the page's filters that this data file carries: enum (multi-value,
+    every value selected, like the page's "All") for a select, date-range for a date filter. Never text.
+    Returns (parameters, {column: values left out})."""
+    params, dropped = [], {}
+    for f in spec.get("filters") or []:
+        col = tables.find_column(tbl["columns"], f["column"])
+        if col is None:
+            continue
+        cells = [r.get(col) for r in tbl["rows"] if r.get(col) not in (None, "")]
+        title = f.get("label") or f["column"]
+        if f.get("type") == "date":
+            df = tables.day_first(cells)
+            ds = sorted(d.isoformat() for d in (tables.to_date(v, df) for v in cells) if d)
+            if ds:
+                params.append({"name": f["column"], "title": title, "type": "date-range",
+                               "value": {"start": ds[0], "end": ds[-1]}, "global": False, "locals": []})
+            continue
+        vals = sorted({str(v) for v in cells}, key=str.lower)
+        safe = [v for v in vals if not UNSAFE_VALUE.search(v)]
+        if len(safe) < len(vals):
+            dropped[f["column"]] = len(vals) - len(safe)
+        if safe:
+            params.append({"name": f["column"], "title": title, "type": "enum", "enumOptions": "\n".join(safe),
+                           "value": safe, "multiValuesOptions": {"prefix": "'", "suffix": "'", "separator": ","},
+                           "global": False, "locals": []})
+    return params, dropped
 
 
 def edited_queries(root):
@@ -195,6 +230,31 @@ def write_export(spec, page, out_dir, base, force=False):
     os.makedirs(os.path.join(root, "queries"))
     os.makedirs(os.path.join(root, "visualizations"))
     taken_q, taken_v, queries, widgets, approx = set(), set(), {}, [], []
+    dropped_all = {}
+
+    def ensure_query(data):
+        if data in queries:
+            return queries[data]
+        tbl = tables.read_table(os.path.normpath(os.path.join(base, data)))
+        cols = tbl["columns"]
+        key = slug(os.path.splitext(os.path.basename(data))[0], taken_q)
+        queries[data] = key
+        aggs = [f"{x.get('title')}: {x.get('agg') or 'sum'} of {x.get('value')}" for x in spec["widgets"]
+                if x.get("type") == "counter" and x.get("data") == data]
+        params, dropped = filter_parameters(spec, tbl)
+        for k, v in dropped.items():
+            dropped_all[k] = max(dropped_all.get(k, 0), v)
+        q = {"name": f"{spec['title']}: {os.path.basename(data)}",
+             "query": placeholder_sql(os.path.basename(data), data, cols,
+                                      [f"Counter '{a}': return it as one row" for a in aggs],
+                                      [f"{p['name']} ({p['type']})" for p in params]),
+             "data_source_id": None, "schedule": None, "options": {"parameters": params},
+             "description": f"Placeholder from revops-dashboards. Columns: {', '.join(cols)}.",
+             "columns": cols}
+        with open(os.path.join(root, "queries", key + ".json"), "w", encoding="utf-8") as fh:
+            json.dump(q, fh, indent=2, ensure_ascii=False)
+        return key
+
     for w, model in zip(spec["widgets"], page["widgets"]):
         pos = {k: model["pos"][k] for k in ("col", "row", "sizeX", "sizeY")}
         if w["type"] == "text":
@@ -212,19 +272,7 @@ def write_export(spec, page, out_dir, base, force=False):
             continue
         data = w["data"]
         cols = tables.read_table(os.path.normpath(os.path.join(base, data)))["columns"]
-        if data not in queries:
-            key = slug(os.path.splitext(os.path.basename(data))[0], taken_q)
-            queries[data] = key
-            aggs = [f"{x.get('title')}: {x.get('agg') or 'sum'} of {x.get('value')}" for x in spec["widgets"]
-                    if x.get("type") == "counter" and x.get("data") == data]
-            q = {"name": f"{spec['title']}: {os.path.basename(data)}",
-                 "query": placeholder_sql(os.path.basename(data), data, cols,
-                                          [f"Counter '{a}': return it as one row" for a in aggs]),
-                 "data_source_id": None, "schedule": None, "options": {"parameters": []},
-                 "description": f"Placeholder from revops-dashboards. Columns: {', '.join(cols)}.",
-                 "columns": cols}
-            with open(os.path.join(root, "queries", key + ".json"), "w", encoding="utf-8") as fh:
-                json.dump(q, fh, indent=2, ensure_ascii=False)
+        ensure_query(data)
         vtype, options = viz_for(w, cols)
         vkey = slug(w.get("id") or w["title"], taken_v)
         desc = w.get("so_what") or ""
@@ -235,19 +283,37 @@ def write_export(spec, page, out_dir, base, force=False):
         with open(os.path.join(root, "visualizations", vkey + ".json"), "w", encoding="utf-8") as fh:
             json.dump(v, fh, indent=2, ensure_ascii=False)
         widgets.append({"visualization": vkey, "text": "", "width": 1, "options": {"position": pos, "isHidden": False}})
+    alerts_out = []
+    by_id = {w.get("id"): w for w in spec["widgets"]}
+    if page.get("alerts"):
+        os.makedirs(os.path.join(root, "alerts"))
+        taken_a = set()
+        for a in page["alerts"]:
+            key = slug(a["name"], taken_a)
+            body = {"name": a["name"], "query": ensure_query(by_id[a["widget"]]["data"]),
+                    "options": {"column": a["column"], "op": a["op"], "value": a["value"], "selector": a["selector"]},
+                    "rearm": None, "offline_state": a["state"]}
+            with open(os.path.join(root, "alerts", key + ".json"), "w", encoding="utf-8") as fh:
+                json.dump(body, fh, indent=2, ensure_ascii=False)
+            alerts_out.append(f"`alerts/{key}.json`: {a['name']} (on the HTML page: {a['state']})")
     dash = {"name": spec["title"], "tags": ["revops-dashboards"],
             "dashboard_filters_enabled": bool(spec.get("filters")), "is_draft": False, "widgets": widgets}
     with open(os.path.join(root, "dashboard.json"), "w", encoding="utf-8") as fh:
         json.dump(dash, fh, indent=2, ensure_ascii=False)
     shutil.copyfile(PUSH_SCRIPT, os.path.join(root, "push_to_redash.py"))
     with open(os.path.join(root, "README.md"), "w", encoding="utf-8") as fh:
-        fh.write(readme(spec, queries, approx))
+        fh.write(readme(spec, queries, approx, alerts_out, dropped_all))
     return {"dir": "redash_export", "queries": len(queries), "visualizations": sum(1 for x in widgets if x["visualization"]),
-            "widgets": len(widgets)}
+            "widgets": len(widgets), "alerts": len(alerts_out)}
 
 
-def readme(spec, queries, approx):
+def readme(spec, queries, approx, alerts_out=(), dropped=None):
     qlist = "\n".join(f"- `queries/{k}.json`: built from `{d}`" for d, k in queries.items())
+    alist = ("\n\nAlerts (`alerts/`), created with POST /api/alerts after their query:\n\n"
+             + "\n".join(f"- {a}" for a in alerts_out)) if alerts_out else ""
+    plist = ("\n- " + "; ".join(f"{n} {c} value{'s' if n != 1 else ''} left out of its parameter's options: "
+                                 "they hold quotes, semicolons, line breaks or comment marks, which could break the SQL "
+                                 "once Redash substitutes them" for c, n in dropped.items())) if dropped else ""
     ap = "\n".join(f"- {a}" for a in approx) or "- None: every widget has a direct Redash equivalent."
     filt = ", ".join(f["column"] for f in spec.get("filters") or []) or "none"
     return f"""# Redash export: {spec['title']}
@@ -262,7 +328,7 @@ Written by the revops-dashboards skill. Nothing here has been sent anywhere.
 - `visualizations/`: one per chart, naming its query by file key.
 - `push_to_redash.py`: creates the queries, visualizations, dashboard and widgets through the Redash API.
 
-{qlist}
+{qlist}{alist}
 
 ## Steps
 
@@ -288,4 +354,7 @@ SQL you edited here unless you pass `--force`.
 
 {ap}
 - Number formats are numeral.js patterns; the pack's `x` multiple suffix is dropped.
+- Each query carries typed parameters for the page's filters its columns include: a multi-value enum (every value
+  selected, like "All") for a select filter and a date-range for a date filter; never free text.{plist}
+- These payload shapes follow Redash's source (models and handlers); they have not been tested against a live Redash.
 """

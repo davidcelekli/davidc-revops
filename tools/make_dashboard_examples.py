@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL = os.path.join(ROOT, "skills", "revops-dashboards")
 BUILD = os.path.join(SKILL, "scripts", "build_dashboard.py")
 OUT = os.path.join(ROOT, "examples", "dashboards")
-PRESETS = ("pipeline-forecast", "deal-desk", "territories", "icp-scoring", "data-audit")
+PRESETS = ("pipeline-forecast", "deal-desk", "territories", "icp-scoring", "data-audit", "call-notes")
 EXPORT_FROM = "pipeline-forecast"
 
 

@@ -203,13 +203,69 @@
       }
     },
     {
+      "visualization": "losses-by-reason",
+      "text": "",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 0,
+          "row": 43,
+          "sizeX": 6,
+          "sizeY": 7
+        },
+        "isHidden": false
+      }
+    },
+    {
+      "visualization": "time-to-win",
+      "text": "",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 6,
+          "row": 44,
+          "sizeX": 6,
+          "sizeY": 7
+        },
+        "isHidden": false
+      }
+    },
+    {
+      "visualization": "win-rate-by-source",
+      "text": "",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 0,
+          "row": 50,
+          "sizeX": 6,
+          "sizeY": 7
+        },
+        "isHidden": false
+      }
+    },
+    {
+      "visualization": "win-rates",
+      "text": "",
+      "width": 1,
+      "options": {
+        "position": {
+          "col": 0,
+          "row": 57,
+          "sizeX": 12,
+          "sizeY": 8
+        },
+        "isHidden": false
+      }
+    },
+    {
       "visualization": null,
       "text": "## Not assessed\n\nThese parts of the dashboard had no data in the folder, so nothing is drawn for them:\n\n- No decision-maker contact: no contact role or title column, and no decision-maker column. (reported by the pipeline skill)\n- Commit with no next meeting: no next meeting date column. (reported by the pipeline skill)",
       "width": 1,
       "options": {
         "position": {
           "col": 0,
-          "row": 44,
+          "row": 65,
           "sizeX": 12,
           "sizeY": 5
         },

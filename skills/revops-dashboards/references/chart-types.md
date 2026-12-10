@@ -9,12 +9,12 @@ numbers stay right (means are re-divided, not averaged twice).
 
 | Type | Fields | Options | Default size | Redash |
 |---|---|---|---|---|
-| `line` | **x**, **y** (or a list of y columns), series | agg, sort, x_label, y_label | 6×8 | CHART line |
+| `line` | **x**, **y** (or a list of y columns), series | agg, sort, x_label, y_label, control (true: XmR limits) | 6×8 | CHART line |
 | `area` | **x**, **y**, series (stacks when present) | agg, sort, x_label, y_label | 6×8 | CHART area |
-| `column` | **x**, **y**, series | agg, sort, limit, highlight [names], x_label, y_label | 6×8 | CHART column |
+| `column` | **x**, **y**, series | agg, sort, limit, highlight [names], low, high, n (a rate's interval), x_label, y_label | 6×8 | CHART column |
 | `stacked_column` | **x**, **y**, series | agg, sort, x_label, y_label | 6×8 | CHART column, stacking "stack" |
 | `grouped_bar` | **x**, **y**, series | horizontal, band [lo, hi], agg, sort, x_label, y_label | 6×8 | CHART column (swapped axes if horizontal) |
-| `hbar` | **x** (category), **y** | sort (desc), limit (20), diverging, diverging_labels [below, above], band [lo, hi], highlight [names] | 6×8 | CHART column, swapped axes |
+| `hbar` | **x** (category), **y** | sort (desc), limit (20), diverging, diverging_labels [below, above], band [lo, hi], highlight [names], low, high, n | 6×8 | CHART column, swapped axes |
 | `scatter` | **x**, **y**, series, label | x_format, x_label, y_label | 6×8 | CHART scatter |
 | `histogram` | **value** | bins (2-100, default 20, snapped to round edges); markers: up to 4 `{value, label}` vertical lines, e.g. a tier cutoff | 6×8 | CHART column; bin in SQL |
 | `waterfall` | **x** (step), **y** (signed amount) | totals [step names drawn as totals] | 6×8 | CHART column (approximation) |
@@ -43,6 +43,21 @@ numbers stay right (means are re-divided, not averaged twice).
   labels; the rest go grey (on a diverging hbar they fade instead). Use it to point at the one or
   two bars the title names. A section's `highlight` reaches every hbar and column in it that has
   none of its own.
+- **Rates with n and an interval** (hbar, column without series). `low` and `high` name the 95%
+  interval columns, in the same unit as `y` (store 51.0 for 51% with a `%` format); `n` names the
+  sample size column. Each bar gets a whisker from low to high; the tooltip and the table read
+  "62% (95% CI 51–72%, n=48)", and the table adds "95% interval", "Sample size (n)" and "Sample"
+  columns. Under 30 [pack default] the bar is drawn lighter and labelled "small sample". With `n`
+  the rate is weighted by n whenever rows merge (a filter or several rows per bar): the bar is
+  sum(rate × n) / sum(n) and its interval is the Wilson interval of that pooled rate over the summed
+  n. `agg` must then be `mean` or left out. Without `n`, a bar built from several rows has no
+  interval (it can't be pooled honestly). Validated like other fields: both low and high, real
+  columns, no series.
+- **control** (line, one series). `true` adds an XmR check: limits at mean ± 2.66 × the mean moving
+  range, drawn as a faint band with the mean dashed. Points outside the limits, and runs of 8 or
+  more in a row on one side of the mean, are circled. The caption says "Change: ..." only for those,
+  otherwise "Within normal variation"; under 8 points it draws no limits and says so. The limits
+  are recomputed after each filter; the build note gives the unfiltered verdict.
 - **waterfall.** Rows in file order. Steps in `totals` are drawn from zero in grey; the rest
   float from the running total in the two diverging colours. The plot is at least 220 px tall;
   value labels that would collide are dropped (the tooltip keeps them). The table view adds the
@@ -115,11 +130,12 @@ Story order per preset (a section with no data drops out; its claim never invent
 
 | Preset | Where we are | Why | What's at risk | What to do | More detail |
 |---|---|---|---|---|---|
-| pipeline | bookings pacing, forecast range | pipeline movement, coverage | stuck deals, rep forecast bias (offending reps highlighted) | the 10 riskiest deals | stage funnel, pipeline by source, not assessed |
-| deal desk | discount bands, discount by segment | discount by rep, leakage waterfall | approval gaps, billing exceptions | the 10 largest under-approved deals | all billing exceptions |
-| territories | each rep against peer mean (top 12, outside the band highlighted) | what the moves fix: before and after, spread by group | | the moves to approve | scorecard, segment options |
-| ICP | prospects by tier, fit scores | strongest attributes (IV), retention by tier | enrichment gaps | the top 10 Tier 1 prospects | back-test, not assessed |
-| data audit | score by dimension and top issues, one section | | fix plan, duplicate groups | the first 10 fixes | merges, every issue, not assessed |
+| pipeline | bookings pacing, forecast range (with the simulated P10-P90 rows) | pipeline movement, coverage | stuck deals, rep forecast bias (offending reps highlighted) | the 10 riskiest deals | stage funnel, pipeline by source, where we lose, time to win, win rate by source (with intervals), win rates table, not assessed |
+| deal desk | discount bands, discount by segment | discount by rep, leakage waterfall | approval gaps, billing exceptions (double billing on its own bar) | the 10 largest under-approved deals | all billing exceptions, price realization by quarter, realization by segment and rep |
+| territories | each rep against peer mean (top 12, outside the band highlighted) | what the moves fix: before and after, spread by group | | the moves to approve | scorecard, segment options (with win rate and churn per group, n and interval), win rate on the primary cut |
+| ICP | prospects by tier, fit scores | strongest attributes (IV), retention by tier (with intervals) | enrichment gaps | the top 10 Tier 1 prospects | back-test, existing customers (expansion), expected-value order, lost reasons that set a segment apart, not assessed |
+| data audit | score by dimension and top issues, one section | | fix plan, duplicate groups | the first 10 fixes | merges, every issue (with fingerprint), reviewed earlier, not assessed |
+| call notes | changes by status, updates by field | | objections, call outcomes | the recommendations to check | held-back reasons, lines that read like instructions, not assessed |
 | `templates/dashboard.json` | bookings by segment, ARR bridge | coverage, forecast range | discount by segment, discount spread | the 10 deepest open discounts | pipeline by source and the other 7 chart types |
 | `templates/revenue_overview.json` | ARR bridge, bookings pacing | retention, logo churn | coverage, one account's journey | accounts that cut or left | stage durations |
 
@@ -132,3 +148,15 @@ Story order per preset (a section with no data drops out; its claim never invent
 - A drawing error: the card shows the message and falls back to the table.
 - A missing input in a `--from-skill` preset: a "Not assessed" panel lists it; nothing is drawn
   from guesses.
+
+## Alerts
+
+Top-level `alerts`: `[{widget, column, op, value, selector, name}]`. `widget` is a widget id;
+`column` a column of that widget's data file; `op` one of `>`, `<`, `>=`, `<=`, `==`, `!=`;
+`selector` `first` (default), `min` or `max`; `name` optional. Each is evaluated at build time on
+the data file's rows, as Redash evaluates an alert on its query result, and shown in a banner under
+the header: Triggered, OK or Unknown, linked to the widget. Unknown is never a pass: it covers no
+rows, a blank first cell, a value that isn't a number with an ordering op, an unreadable cell under
+min or max, and a threshold that isn't a number. `==` and `!=` compare text when the value isn't a
+number. Stdout gives the counts. With `--redash`, each alert is written to `redash_export/alerts/`
+and created by `push_to_redash.py` with POST /api/alerts after its query.

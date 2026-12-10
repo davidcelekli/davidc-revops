@@ -1,0 +1,74 @@
+{
+  "query": "win-rates",
+  "name": "Event wins 28% of its closed deals, the highest of 7 groups with 30+ deals",
+  "description": "Read the interval, not the point: two groups whose intervals overlap widely are not shown to differ.",
+  "type": "TABLE",
+  "options": {
+    "itemsPerPage": 25,
+    "columns": [
+      {
+        "name": "dimension",
+        "title": "By",
+        "visible": true,
+        "order": 0,
+        "displayAs": "string",
+        "alignContent": "left",
+        "numberFormat": null
+      },
+      {
+        "name": "name",
+        "title": "Group",
+        "visible": true,
+        "order": 1,
+        "displayAs": "string",
+        "alignContent": "left",
+        "numberFormat": null
+      },
+      {
+        "name": "win_rate_pct",
+        "title": "Win rate",
+        "visible": true,
+        "order": 2,
+        "displayAs": "number",
+        "alignContent": "right",
+        "numberFormat": "0.0%"
+      },
+      {
+        "name": "low_pct",
+        "title": "95% low",
+        "visible": true,
+        "order": 3,
+        "displayAs": "number",
+        "alignContent": "right",
+        "numberFormat": "0.0%"
+      },
+      {
+        "name": "high_pct",
+        "title": "95% high",
+        "visible": true,
+        "order": 4,
+        "displayAs": "number",
+        "alignContent": "right",
+        "numberFormat": "0.0%"
+      },
+      {
+        "name": "n",
+        "title": "Closed deals (n)",
+        "visible": true,
+        "order": 5,
+        "displayAs": "number",
+        "alignContent": "right",
+        "numberFormat": "0,0"
+      },
+      {
+        "name": "small_sample",
+        "title": "Small sample",
+        "visible": true,
+        "order": 6,
+        "displayAs": "string",
+        "alignContent": "left",
+        "numberFormat": null
+      }
+    ]
+  }
+}

@@ -14,6 +14,7 @@ Output: one JSON document on stdout. Exit 0 on success, 1 with {"error": ...} ot
 
 Calls, in order (bodies match the ones Redash's own API tests send):
   POST /api/queries          {name, query, data_source_id, schedule, options}   -> id
+  POST /api/alerts           {name, query_id, options, rearm}                    (only if alerts/ exists)
   POST /api/visualizations   {query_id, name, description, options, type}       -> id
   POST /api/dashboards       {name}                                              -> id, slug, version
   POST /api/widgets          {dashboard_id, visualization_id, options, width, text}
@@ -70,13 +71,31 @@ def load(export_dir):
     return dash, queries, vizs
 
 
-def plan(dash, queries, vizs, data_source_id):
+def load_alerts(export_dir):
+    """alerts/*.json, if the export has any (older exports don't)."""
+    out = {}
+    for p in sorted(glob.glob(os.path.join(export_dir, "alerts", "*.json"))):
+        try:
+            with open(p, encoding="utf-8") as fh:
+                out[os.path.splitext(os.path.basename(p))[0]] = json.load(fh)
+        except (OSError, ValueError) as e:
+            raise PushError(f"can't read alerts/{os.path.basename(p)}: {e}")
+    return out
+
+
+def plan(dash, queries, vizs, data_source_id, alerts=None):
     """The calls as (key, method, path, body); '{q:key}' style placeholders stand for ids not known yet."""
     calls = []
     for k, q in queries.items():
         calls.append((f"q:{k}", "POST", "/api/queries",
                       {"name": q["name"], "query": q["query"], "data_source_id": data_source_id,
                        "schedule": q.get("schedule"), "options": q.get("options") or {}}))
+    for k, a in (alerts or {}).items():
+        if a.get("query") not in queries:
+            raise PushError(f"alerts/{k}.json names query '{a.get('query')}', which isn't in queries/")
+        calls.append((f"a:{k}", "POST", "/api/alerts",
+                      {"name": a["name"], "query_id": "{q:%s}" % a["query"], "options": a["options"],
+                       "rearm": a.get("rearm")}))
     for k, v in vizs.items():
         calls.append((f"v:{k}", "POST", "/api/visualizations",
                       {"query_id": "{q:%s}" % v["query"], "name": v["name"], "description": v.get("description", ""),
@@ -163,7 +182,7 @@ def run(argv=None):
                     help="push queries that still hold the export's placeholder SQL")
     a = ap.parse_args(argv)
     dash, queries, vizs = load(a.export)
-    calls = plan(dash, queries, vizs, a.data_source_id)
+    calls = plan(dash, queries, vizs, a.data_source_id, load_alerts(a.export))
     if not a.execute:
         print(json.dumps({"dry_run": True, "calls": [{"method": m, "path": p, "body": b} for _, m, p, b in calls],
                           "next": "check the SQL in queries/, then re-run with --data-source-id N --execute"},

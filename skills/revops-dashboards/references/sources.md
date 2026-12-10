@@ -10,6 +10,10 @@ practice, [convention] common usage, [vendor] product documentation, [pack defau
 |---|---|---|---|
 | Redash | Grid constants (12 columns, 50 px rows, 15 px margins, 800 px breakpoint, per-type default sizes), auto-placement rule, visualization option names and the API request bodies the export and its tests follow. Re-implemented; no Redash code is copied. Licence text in `third_party/REDASH-LICENSE`. [vendor] | BSD-2-Clause, (c) Arik Fraimovich | https://github.com/getredash/redash (`client/app/config/dashboard-grid-options.js`, `client/app/services/widget.js`, `tests/handlers/`) |
 | d3 v7.9.0 | Scales, axes, shapes and stacks, inlined in each page; SHA-256 checked at build time. Licence text in `third_party/D3-LICENSE`. | ISC, (c) Mike Bostock | https://d3js.org, https://github.com/d3/d3 |
+| Redash alerts and parameters | Alert fields (`column`, `op`, `value`, `selector`), the operators and evaluation order, the POST /api/alerts body, and the typed parameter definitions (`enum` with `enumOptions` and `multiValuesOptions`, `date-range`). Re-implemented; payloads not tested against a live Redash. [vendor] | BSD-2-Clause, (c) Arik Fraimovich | `redash/models/__init__.py` (Alert, `next_state`), `redash/models/parameterized_query.py`, `redash/handlers/alerts.py` |
+| retentioneering (gotchas) | The idea that every rate shown carries its n and an interval, and small samples are marked. Ideas only, no code. | Apache-2.0 | retentioneering (repository name as given; URL not checked) |
+| ECC skills, `quality-nonconformance` | XmR limits and Western Electric run rules to separate signal from noise on line charts. Ideas only, no code. | MIT | ECC skills (as given; URL not checked) |
+| seed-skill, `seed-plan` | Warn when a tool's output is older than its input. Ideas only, no code. | MIT | seed-skill (as given; URL not checked) |
 | numeral.js | The format-string syntax, so specs carry over to Redash. Re-implemented subset. [convention] | MIT | http://numeraljs.com |
 
 ## Colour and accessibility
@@ -42,3 +46,10 @@ The chart, palette and page guidance in `method.md` and `design.md` re-expresses
 own words, general practice also covered by the `dataviz` and `frontend-design` skills (form
 chosen by question, validated palettes, light and dark as separate sets, tokens, states, a named
 visual direction). No text or code from those skills is copied here.
+
+## Statistics
+
+| Topic | What it supports | Source |
+|---|---|---|
+| Wilson score interval | The pooled 95% interval when rate rows merge [research] | Wilson (1927), "Probable inference, the law of succession, and statistical inference", JASA 22(158): 209-212 |
+| XmR chart | Limits at mean ± 2.66 × mean moving range (3 / d2, d2 = 1.128) [pack default] | Wheeler, *Understanding Variation* (2nd ed., 2000); Western Electric, *Statistical Quality Control Handbook* (1956) for run rules |

@@ -202,3 +202,18 @@ section.story .w-table .tablewrap{flex:none}
   .w-table{max-height:none}
   .masthead{padding-top:0}
 }
+.whisker line{stroke:var(--ink);stroke-width:1.25}
+.mark.small-n{fill-opacity:.5}
+.small-n-lbl{font-size:11px}
+.ctl-band{fill:var(--s1);opacity:.08}
+.ctl-mean{stroke:var(--ink-2);stroke-width:1;stroke-dasharray:3 3}
+.ctl-signal{fill:none;stroke:var(--ink);stroke-width:1.5}
+.ctl-signal.out{stroke-width:2.5}
+.alerts{margin:16px 0 0;padding:12px 16px;border:1px solid var(--border);border-left:4px solid var(--critical);border-radius:6px;max-width:960px}
+.alerts h2{margin:0 0 6px;font-size:14px;font-weight:600}
+.alerts ul{margin:0;padding-left:0;list-style:none;display:grid;gap:4px;font-size:14px}
+.alerts .al-triggered b{color:var(--bad-text)}
+.alerts .al-ok b{color:var(--good-text)}
+.alerts .al-unknown b{color:var(--ink-2)}
+.alerts .al-why{color:var(--ink-2);font-size:13px}
+.alerts a{color:inherit}

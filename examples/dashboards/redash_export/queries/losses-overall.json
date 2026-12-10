@@ -1,0 +1,16 @@
+{
+  "name": "Pipeline and forecast: losses_overall.csv",
+  "query": "-- revops-dashboards placeholder for 'losses_overall.csv'.\n-- The dashboard was drawn from data/losses_overall.csv. Replace this with SQL against your own\n-- warehouse that returns these columns, with these exact names:\n--   reason\n--   lost_count\n--   lost_amount\n--   share_text\n-- To use a dashboard filter, alias its column with a ::filter suffix, e.g. segment AS \"segment::filter\".\nSELECT 1 AS placeholder WHERE 1 = 0;",
+  "data_source_id": null,
+  "schedule": null,
+  "options": {
+    "parameters": []
+  },
+  "description": "Placeholder from revops-dashboards. Columns: reason, lost_count, lost_amount, share_text.",
+  "columns": [
+    "reason",
+    "lost_count",
+    "lost_amount",
+    "share_text"
+  ]
+}
