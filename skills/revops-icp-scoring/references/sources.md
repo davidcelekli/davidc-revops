@@ -22,6 +22,12 @@ Read on 2026-12-05. Labels as in `method.md`. Vendor figures are starting points
 | Weights and signal count | Weights 1x-20x, up to 30 signals, avoid over-weighting one [vendor] | Keyplay: https://docs.keyplay.io/en/articles/8712837-build-your-icp-scoring-model |
 | Timing bands | Fit as a filter, timing as priority bands [vendor] | Common Room: https://www.commonroom.io/blog/account-prioritization/ |
 | Weight of evidence, IV | Credit-scorecard technique and IV reading bands [convention] | Standard credit-scoring practice (e.g. N. Siddiqi, *Credit Risk Scorecards*, Wiley) |
+| Intervals on rates | 95% Wilson score interval [convention] | E. B. Wilson (1927), "Probable inference, the law of succession, and statistical inference", *JASA* 22(158) |
+| Rank agreement | Spearman's rank correlation [convention] | Standard statistics (C. Spearman, 1904) |
+| Lost-reason differential | A theme's share in one group minus its pooled share in the others; at least 2 items and 5% share. Idea only, no code copied | seed-scout, in Jake Schincariol's seed skills (MIT licence) |
+| Existing customers, expected value | Match prospects to customers on domains and aliases; rank by headroom x win chance from your own history. Mechanism only | an internal account-ranking method; no names, labels or numbers taken |
+| Shrinking small-sample rates | Pull a rate toward the overall rate by m pseudo-deals; m = 10 is the pack's own [pack default] | Standard empirical-Bayes / additive smoothing [convention] |
+| CSV formula safety | Prefix cells starting = + - @ tab CR with ' | OWASP, "CSV Injection": https://owasp.org/www-community/attacks/CSV_Injection |
 
 Not used: Snowflake's reported 2x conversion (a vendor case study), and HubSpot's ICP impact
 figures (no stated method).

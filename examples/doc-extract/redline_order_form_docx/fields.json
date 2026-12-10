@@ -1,0 +1,445 @@
+{
+ "schema_version": 1,
+ "document": {
+  "name": "redline_order_form.docx",
+  "sha256": "45f4e12418b455e191666677e3652b7fddcc5912b5dfd55dd4067eb4cb891db5"
+ },
+ "schema_source": "templates/fields.json",
+ "schema": {
+  "fields": [
+   {
+    "name": "customer_name",
+    "type": "text",
+    "description": "Customer legal name as written after its label",
+    "labels": [
+     "customer name",
+     "customer legal name",
+     "customer",
+     "client",
+     "bill to"
+    ]
+   },
+   {
+    "name": "order_date",
+    "type": "date",
+    "description": "Date the order form is dated or signed (compare with the CRM close date)",
+    "labels": [
+     "order date",
+     "signature date",
+     "date signed",
+     "agreement date"
+    ]
+   },
+   {
+    "name": "start_date",
+    "type": "date",
+    "labels": [
+     "subscription start date",
+     "service start date",
+     "start date",
+     "commencement date",
+     "effective date"
+    ]
+   },
+   {
+    "name": "end_date",
+    "type": "date",
+    "labels": [
+     "subscription end date",
+     "service end date",
+     "end date",
+     "expiration date",
+     "expiry date"
+    ]
+   },
+   {
+    "name": "renewal_date",
+    "type": "date",
+    "labels": [
+     "renewal date",
+     "next renewal"
+    ]
+   },
+   {
+    "name": "term_length",
+    "type": "duration",
+    "description": "Initial term in months",
+    "labels": [
+     "subscription term",
+     "initial term",
+     "term length",
+     "contract term",
+     "term"
+    ]
+   },
+   {
+    "name": "list_price",
+    "type": "money",
+    "description": "Total at list price",
+    "labels": [
+     "list price",
+     "list total",
+     "total list",
+     "list"
+    ],
+    "total": true
+   },
+   {
+    "name": "net_price",
+    "type": "money",
+    "description": "Total after discount",
+    "labels": [
+     "net price",
+     "net total",
+     "total net",
+     "net amount",
+     "net fees"
+    ],
+    "total": true
+   },
+   {
+    "name": "discount",
+    "type": "percent",
+    "labels": [
+     "discount",
+     "discounted by",
+     "reduction"
+    ]
+   },
+   {
+    "name": "arr",
+    "type": "money",
+    "description": "Annual recurring amount as stated",
+    "labels": [
+     "annual recurring revenue",
+     "annual subscription fee",
+     "annual recurring fee",
+     "annual fee",
+     "arr"
+    ]
+   },
+   {
+    "name": "total_contract_value",
+    "type": "money",
+    "labels": [
+     "total contract value",
+     "tcv",
+     "contract value",
+     "total fees"
+    ],
+    "total": true
+   },
+   {
+    "name": "payment_terms",
+    "type": "payment_terms",
+    "labels": [
+     "payment terms",
+     "payment term",
+     "payment"
+    ],
+    "match_without_label": true
+   },
+   {
+    "name": "auto_renewal",
+    "type": "boolean",
+    "true_phrases": [
+     "automatically renew",
+     "automatically renews",
+     "auto-renew",
+     "auto-renews",
+     "auto-renewal",
+     "automatic renewal",
+     "renew automatically",
+     "renews automatically",
+     "shall renew for successive",
+     "will renew for successive"
+    ],
+    "false_phrases": [
+     "will not automatically renew",
+     "shall not automatically renew",
+     "does not automatically renew",
+     "will not renew automatically",
+     "no automatic renewal",
+     "not auto-renew",
+     "not automatically renew"
+    ]
+   },
+   {
+    "name": "notice_period",
+    "type": "days",
+    "description": "Notice needed to stop renewal",
+    "labels": [
+     "notice of non-renewal",
+     "non-renewal notice",
+     "notice of nonrenewal",
+     "notice period",
+     "non-renewal"
+    ]
+   },
+   {
+    "name": "price_uplift_cap",
+    "type": "percent",
+    "description": "Most the price may rise at renewal or per year",
+    "labels": [
+     "uplift",
+     "price increase",
+     "fee increase",
+     "renewal pricing",
+     "price cap",
+     "escalator",
+     "fees may increase",
+     "prices may increase",
+     "pricing may increase",
+     "fees will increase",
+     "prices will increase"
+    ],
+    "exclude_context": [
+     "late",
+     "overdue",
+     "past due",
+     "interest",
+     "unpaid",
+     "late payment"
+    ]
+   },
+   {
+    "name": "free_months",
+    "type": "duration",
+    "labels": [
+     "free months",
+     "months free",
+     "free of charge",
+     "at no charge",
+     "no-charge period"
+    ]
+   },
+   {
+    "name": "non_standard_clauses",
+    "type": "clause",
+    "description": "Terms a deal desk reviews",
+    "phrases": [
+     "most favored",
+     "most favoured",
+     "terminate for convenience",
+     "termination for convenience",
+     "unlimited liability",
+     "uncapped liability",
+     "opt-out",
+     "opt out",
+     "exclusivity",
+     "price protection",
+     "price lock",
+     "ramp",
+     "free months",
+     "service credits",
+     "source code escrow"
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "customer_name",
+   "type": "text",
+   "status": "found",
+   "candidates": 1,
+   "value": "Northwind Analytics Ltd",
+   "display": "Northwind Analytics Ltd",
+   "page": 1,
+   "start": 12,
+   "end": 45,
+   "text": "Customer: Northwind Analytics Ltd",
+   "confidence": "exact-label",
+   "rule": "customer_name.label_value",
+   "label": "customer"
+  },
+  {
+   "name": "order_date",
+   "type": "date",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "start_date",
+   "type": "date",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "end_date",
+   "type": "date",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "renewal_date",
+   "type": "date",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "term_length",
+   "type": "duration",
+   "status": "found",
+   "candidates": 2,
+   "value": 36,
+   "display": "36 months",
+   "unit": "months",
+   "page": 2,
+   "start": 25,
+   "end": 68,
+   "text": "Subscription Term is thirty-six (36) months",
+   "confidence": "exact-label",
+   "rule": "term_length.label_value",
+   "label": "subscription term"
+  },
+  {
+   "name": "list_price",
+   "type": "money",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "net_price",
+   "type": "money",
+   "status": "found",
+   "candidates": 1,
+   "value": "56000.00",
+   "display": "USD 56,000.00",
+   "currency": "USD",
+   "page": 1,
+   "start": 185,
+   "end": 209,
+   "text": "Total |  |  | $56,000.00",
+   "confidence": "exact-label",
+   "rule": "net_price.table_total",
+   "label": "net price"
+  },
+  {
+   "name": "discount",
+   "type": "percent",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "arr",
+   "type": "money",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "total_contract_value",
+   "type": "money",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "payment_terms",
+   "type": "payment_terms",
+   "status": "found",
+   "candidates": 1,
+   "value": "Net 45",
+   "display": "Net 45",
+   "days": 45,
+   "page": 2,
+   "start": 191,
+   "end": 212,
+   "text": "Payment terms: Net 45",
+   "confidence": "exact-label",
+   "rule": "payment_terms.label_value",
+   "label": "payment terms",
+   "flags": [
+    "tracked_insertion: inserted by Dana Whitfield on 2026-05-04, not accepted yet"
+   ],
+   "note": "a tracked deletion struck Net 30 (page 2, by Sam Okafor); see the revisions"
+  },
+  {
+   "name": "auto_renewal",
+   "type": "boolean",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "notice_period",
+   "type": "days",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "price_uplift_cap",
+   "type": "percent",
+   "status": "found",
+   "candidates": 2,
+   "value": 7,
+   "display": "7%",
+   "unit": "percent",
+   "page": 2,
+   "start": 104,
+   "end": 167,
+   "text": "Renewal pricing may increase by no more than seven percent (7%)",
+   "confidence": "pattern",
+   "rule": "price_uplift_cap.label_sentence",
+   "label": "renewal pricing",
+   "flags": [
+    "tracked_insertion: inserted by Dana Whitfield on 2026-05-04, not accepted yet"
+   ],
+   "note": "a tracked deletion struck 5% (page 2, by Sam Okafor); see the revisions"
+  },
+  {
+   "name": "free_months",
+   "type": "duration",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "non_standard_clauses",
+   "type": "clause",
+   "status": "not found",
+   "candidates": 0,
+   "note": "a tracked deletion struck terminate for convenience (page 2, by Sam Okafor); see the revisions"
+  }
+ ],
+ "derived": [],
+ "derived_skipped": [],
+ "date_order": "ambiguous",
+ "ignored_on_instruction_like_lines": 0,
+ "deleted_values": [
+  {
+   "field": "price_uplift_cap",
+   "value": 5,
+   "display": "5%",
+   "page": 2,
+   "deleted_text": "five percent (5%)",
+   "author": "Sam Okafor",
+   "date": "2026-05-03T09:30:00Z",
+   "text": "Renewal pricing may increase by no more than five percent (5%)"
+  },
+  {
+   "field": "non_standard_clauses",
+   "value": "terminate for convenience",
+   "display": "terminate for convenience",
+   "page": 2,
+   "deleted_text": "Customer may terminate for convenience on thirty (30) days written notice.",
+   "author": "Sam Okafor",
+   "date": "2026-05-03T09:30:00Z",
+   "text": "terminate for convenience"
+  },
+  {
+   "field": "payment_terms",
+   "value": "Net 30",
+   "display": "Net 30",
+   "page": 2,
+   "deleted_text": "30",
+   "author": "Sam Okafor",
+   "date": "2026-05-03T09:30:00Z",
+   "text": "Payment terms: Net 30"
+  }
+ ],
+ "summary": {
+  "found": 5,
+  "not_found": 12,
+  "not_assessed": 0,
+  "weak": 0,
+  "with_conflicts": 0
+ }
+}

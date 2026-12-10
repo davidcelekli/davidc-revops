@@ -168,8 +168,8 @@ class TemplateData(unittest.TestCase):
         total = sum(float(d["amount"]) for d in got)
         self.assertIn(f"Review {len(got)} open deals", w["title"])
         self.assertIn(f"${round(total / 1000)}k", w["title"])
-        smb = sum(d["segment"] == "SMB" for d in got)
-        self.assertIn(f"{smb} of the {len(got)} are SMB", w["so_what"])
+        smb = sum(d["segment"] == "Startups" for d in got)
+        self.assertIn(f"{smb} of the {len(got)} are Startups", w["so_what"])
 
 
 class LinkedHighlight(unittest.TestCase):

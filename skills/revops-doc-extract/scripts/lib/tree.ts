@@ -4,6 +4,7 @@
  * to read by structure instead of by similarity. Pure.
  */
 import { findLoose } from "./loose.ts";
+import { sameTitle } from "./toc.ts";
 import type { DocumentJson, Page, TreeJson, TreeNode } from "./model.ts";
 import { documentText, pageOfOffset, SCHEMA_VERSION } from "./model.ts";
 
@@ -14,6 +15,7 @@ interface Flat {
   /** Where the node's own text starts (after its heading). */
   bodyStart: number;
   titleFound: boolean;
+  pageLabel?: string;
 }
 
 const SUMMARY_CHARS = 240;
@@ -46,6 +48,24 @@ function fromOutline(doc: DocumentJson): Flat[] {
   return flats;
 }
 
+/** Entries of a printed table of contents, each placed on its heading (or at the top of its page when not found). */
+function fromPrintedToc(doc: DocumentJson): Flat[] {
+  const toc = doc.printed_toc;
+  if (toc === undefined) return [];
+  const flats: Flat[] = [];
+  for (const entry of toc.entries) {
+    // Only entries whose title matched a heading become nodes; the rest stay listed in document.json.
+    if (entry.page === null || !entry.matched) continue;
+    const page = doc.pages[entry.page - 1];
+    if (page === undefined) continue;
+    // The same title test detection used: numbering and punctuation ignored.
+    const heading = page.blocks.find((b) => b.kind === "heading" && sameTitle(b.title ?? "", entry.title));
+    const hit = heading !== undefined ? { start: heading.start, end: heading.end } : findLoose(page.text, entry.title);
+    flats.push({ title: entry.title, level: entry.level, start: page.offset + (hit?.start ?? 0), bodyStart: page.offset + (hit?.end ?? 0), titleFound: hit !== null, pageLabel: String(entry.printed_page) });
+  }
+  return flats;
+}
+
 function fromHeadings(pages: Page[]): Flat[] {
   const flats: Flat[] = [];
   for (const page of pages) {
@@ -62,9 +82,17 @@ export function buildTree(doc: DocumentJson): TreeJson {
   const total = text.length;
   const lastPage = doc.pages[doc.pages.length - 1]?.n ?? 1;
   const outline = fromOutline(doc);
-  const source: TreeJson["source"] = outline.length > 0 ? "outline" : "headings";
-  let flats = source === "outline" ? outline : fromHeadings(doc.pages);
+  const printed = outline.length > 0 ? [] : fromPrintedToc(doc);
+  const source: TreeJson["source"] = outline.length > 0 ? "outline" : printed.length > 0 ? "printed_toc" : "headings";
+  let flats = source === "outline" ? outline : source === "printed_toc" ? printed : fromHeadings(doc.pages);
   // Keep document order; an outline entry pointing backwards keeps its place but not an earlier start.
+  const issues: string[] = [];
+  flats.forEach((f, i) => {
+    const before = flats[i - 1];
+    if (before !== undefined && f.start < before.start) {
+      issues.push(`entry "${f.title}" points before the entry above it ("${before.title}"); it is placed after it`);
+    }
+  });
   let floor = 0;
   flats = flats.map((f) => {
     const start = Math.max(f.start, floor);
@@ -94,7 +122,7 @@ export function buildTree(doc: DocumentJson): TreeJson {
       }
     }
     const nextStart = flats[i + 1]?.start ?? end;
-    return {
+    const node: TreeNode = {
       id: `n${String(i + 1).padStart(4, "0")}`,
       title: f.title,
       level: f.level,
@@ -106,6 +134,12 @@ export function buildTree(doc: DocumentJson): TreeJson {
       title_found: f.titleFound,
       children: [],
     };
+    if (f.pageLabel !== undefined) {
+      // children stays last in tree.json.
+      const { children, ...rest } = node;
+      return { ...rest, page_label: f.pageLabel, children };
+    }
+    return node;
   });
   const stack: TreeNode[] = [root];
   for (const node of nodes) {
@@ -113,7 +147,69 @@ export function buildTree(doc: DocumentJson): TreeJson {
     (stack[stack.length - 1] as TreeNode).children.push(node);
     stack.push(node);
   }
-  return { schema_version: SCHEMA_VERSION, source: nodes.length === 0 ? "none" : source, title: doc.title, root };
+  addIntroNodes(root, text, pageAt);
+  const tocPages = new Set(doc.printed_toc?.toc_pages ?? []);
+  const textPages = doc.pages.filter((p) => p.status === "ok" && p.text.trim() !== "" && !tocPages.has(p.n)).map((p) => p.n);
+  const checks = validateTree(root, textPages).map((i) => (i.startsWith("pages covered") && tocPages.size > 0 ? `${i} (the contents pages are not counted)` : i));
+  return { schema_version: SCHEMA_VERSION, source: nodes.length === 0 ? "none" : source, title: doc.title, root, tree_issues: [...issues, ...checks] };
+}
+
+/**
+ * A section whose own text comes before its first sub-section gets a first child "<title> (intro)" for that text.
+ * It starts where its section starts (so it adds no chunk boundary) and ends where the first sub-section starts.
+ * Its id is the section's id plus ".0", so the other ids do not move.
+ */
+function addIntroNodes(root: TreeNode, text: string, pageAt: (offset: number) => number): void {
+  const walk = (node: TreeNode): void => {
+    node.children.forEach(walk);
+    const first = node.children[0];
+    if (node.level === 0 || first === undefined) return;
+    const headingEnd = node.start + (text.slice(node.start, first.start).indexOf("\n") + 1 || first.start - node.start);
+    const own = text.slice(headingEnd, first.start);
+    if (own.trim() === "") return;
+    node.children.unshift({
+      id: `${node.id}.0`,
+      title: `${node.title} (intro)`,
+      level: first.level,
+      page_start: pageAt(node.start),
+      page_end: pageAt(Math.max(node.start, first.start - 1)),
+      start: node.start,
+      end: first.start,
+      summary: extractiveSummary(own),
+      title_found: true,
+      ...(node.page_label !== undefined ? { page_label: node.page_label } : {}),
+      children: [],
+    });
+  };
+  walk(root);
+}
+
+/**
+ * Structural checks (after PageIndex's validate): a node whose start is after its end, a child outside its parent,
+ * a node that starts before the sibling before it ends, and pages with text that no section covers.
+ */
+export function validateTree(root: TreeNode, textPages: number[]): string[] {
+  const issues: string[] = [];
+  const covered = new Set<number>();
+  let sections = 0;
+  const walk = (node: TreeNode, parent: TreeNode | null): void => {
+    if (node.start > node.end) issues.push(`[${node.id}] start ${node.start} is after end ${node.end}`);
+    if (node.page_start > node.page_end) issues.push(`[${node.id}] page_start ${node.page_start} is after page_end ${node.page_end}`);
+    if (parent !== null && (node.start < parent.start || node.end > parent.end)) issues.push(`[${node.id}] span ${node.start}-${node.end} is outside its parent ${parent.id} (${parent.start}-${parent.end})`);
+    if (parent !== null) {
+      sections += 1;
+      for (let p = node.page_start; p <= node.page_end; p += 1) covered.add(p);
+    }
+    node.children.forEach((child, i) => {
+      const before = node.children[i - 1];
+      if (before !== undefined && child.start < before.end) issues.push(`[${child.id}] starts before the sibling before it (${before.id}) ends`);
+      walk(child, node);
+    });
+  };
+  walk(root, null);
+  const gaps = textPages.filter((p) => !covered.has(p));
+  if (sections > 0 && gaps.length > 0) issues.push(`pages covered by no section: ${gaps.join(", ")}`);
+  return issues;
 }
 
 export function flattenTree(root: TreeNode): TreeNode[] {

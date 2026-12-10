@@ -26,7 +26,7 @@ account,owner,Account Owner,lookup,,Sales Ops,,always,CRM,,1.0,in use
 account,country,Billing Country,text,,RevOps,,,Enrichment provider,,1.0,in use
 account,industry,Industry,picklist,,RevOps,Fintech; Healthtech; SaaS; Logistics; Manufacturing; E-commerce,,Enrichment provider,,1.0,in use
 account,employees,Employees,number,,RevOps,,,Enrichment provider,,1.0,in use
-account,legacy_segment,Legacy Segment,picklist,,,SMB; MM; ENT,,,,0.0,unused
+account,legacy_segment,Legacy Segment,picklist,,,Startups; MM; ENT,,,,0.0,unused
 contact,contact_id,Contact ID,id,,RevOps,,always,CRM,,1.0,in use
 contact,email,Email,email,,Marketing Ops,,always,CRM,,1.0,in use
 contact,first_name,First Name,text,,RevOps,,,CRM,,0.997,in use

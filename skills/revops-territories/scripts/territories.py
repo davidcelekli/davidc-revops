@@ -33,6 +33,9 @@ import statistics
 import sys
 from collections import Counter, defaultdict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, also under python -I
+import revops_labels as rl  # noqa: E402
+
 ALIASES = {
     "account_id": ["account_id", "id", "record_id", "company_id"],
     "name": ["account_name", "name", "company", "company_name", "account"],
@@ -75,7 +78,7 @@ ALIASES = {
     "reason": ["reason", "lock_reason"],
 }
 DEFAULTS = {
-    "size_bands": [100, 1000], "size_labels": ["SMB", "Mid-market", "Enterprise"],
+    "size_bands": [100, 1000], "size_labels": ["Startups", "Mid-market", "Enterprise"],
     "enterprise_revenue": 250_000_000, "startup_employees": 50,
     "startup_funding": ["pre-seed", "seed", "angel", "series a"],
     "named_share": 0.05, "named_flag_share": 0.25,
@@ -91,7 +94,11 @@ DEFAULTS = {
     "ramp_months": 6.2, "expected_attainment": None, "target": None, "rep_attrition_pct": 0,
     "concentration_share": 40,
     "quota_ote_range": [4, 5],
+    "small_sample": 30,
 }
+# A cell a spreadsheet would run as a formula; plain numbers such as "-12%" or "+15%" are left alone.
+FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
+NUMBER_TEXT = re.compile(r"[+-]?(\d[\d,]*(\.\d*)?|\.\d+)([eE][+-]?\d+)?%?")
 DIMENSIONS = [  # name, family, label
     ("size_band", "size", "employee band"), ("size_class", "size", "startup / commercial / enterprise"),
     ("region", "geo", "region"), ("country", "geo", "country"), ("state", "geo", "state"),
@@ -102,6 +109,17 @@ DIMENSIONS = [  # name, family, label
     ("named_tier", "named", "named / strategic tier"),
 ]
 DIM_NAMES = [d[0] for d in DIMENSIONS]
+# Group names the skill makes up itself; config "names" can rename them. Size bands are named with size_labels.
+STANDARD_NAMES = ("Startup", "Commercial", "Enterprise", "Named", "Territory")
+SIZE_WORDS = [("startup", 0), ("smb", 1), ("small", 1), ("commercial", 2), ("growth", 2), ("mid", 3),
+              ("corporate", 4), ("enterprise", 5), ("large", 5), ("strategic", 6), ("named", 6), ("global", 7)]
+LABELS = {}
+NAMES = rl.Names({})
+STANDARD = {}   # the team's group name -> the standard one, so random draws never depend on what a group is called
+
+
+def standard(name):
+    return STANDARD.get(name, name)
 REGIONS = {"NA": ["US", "CA", "USA", "UNITED STATES", "CANADA"],
            "EMEA": ["GB", "UK", "DE", "FR", "NL", "IE", "ES", "IT", "SE", "DK", "NO", "FI", "BE", "CH", "AT",
                     "PL", "PT", "IL", "AE", "ZA", "UNITED KINGDOM", "GERMANY", "FRANCE"],
@@ -257,7 +275,15 @@ def canon(r, found=None):
     """Map loose column names to the canonical fields (first non-blank alias wins)."""
     rec = {}
     r = {norm_header(k): ("" if v is None else str(v).strip()) for k, v in r.items()}
+    for h, key in rl.column_map(LABELS).items():   # the user's own column names first
+        if h in r:
+            if found is not None:
+                found.add(key)
+            if r[h] != "":
+                rec[key] = r[h]
     for key, names in ALIASES.items():
+        if key in rec:
+            continue
         for n in names:
             if n in r:
                 if found is not None:
@@ -537,10 +563,10 @@ def dim_chain(u, dim, cfg):
         if t["emp"] is None and t["revenue"] is None and not fund:
             return None
         if (t["emp"] or 0) >= cfg["size_bands"][-1] or (t["revenue"] or 0) >= cfg["enterprise_revenue"]:
-            return ["Enterprise"]
+            return [NAMES.cell("Enterprise")]
         if fund in cfg["startup_funding"] or (t["emp"] is not None and t["emp"] < cfg["startup_employees"]):
-            return ["Startup"]
-        return ["Commercial"]
+            return [NAMES.cell("Startup")]
+        return [NAMES.cell("Commercial")]
     if dim == "region":
         return [region_of(country)] if country else None
     if dim == "country":
@@ -555,7 +581,7 @@ def dim_chain(u, dim, cfg):
         n = re.sub(r"\D", "", r.get("naics") or "")
         return [f"NAICS {n[:k]}" for k in (6, 4, 3, 2) if len(n) >= k] or None
     if dim == "named_tier":
-        return ["Named" if u["named"] else "Territory"]
+        return [NAMES.cell("Named" if u["named"] else "Territory")]
     v = (r.get(dim) or "").strip()
     return [v] if v else None
 
@@ -631,9 +657,25 @@ def prepare_test(keys, recs, strata, measure, cfg):
     by = group_summary(t, labels)
     t["by_group"] = {k: round(v, 3) for k, v in sorted(by.items())}
     t["n"] = dict(sorted(Counter({k: size[k] for k in set(labels)}).items()))
+    if not t["ratio"]:   # a rate: each group's n and 95% Wilson interval
+        hits = defaultdict(float)
+        for k, (sm, _n) in zip(labels, t["sums"]):
+            hits[k] += sm
+        t["interval_95"] = {k: [round(x, 3) for x in wilson(hits[k], n)] for k, n in t["n"].items()}
     vals = list(by.values())
     t["effect"] = (max(vals) / min(vals) if min(vals) > 0 else float("inf")) if t["ratio"] else max(vals) - min(vals)
     return t
+
+
+def wilson(k, n, z=1.96):
+    """95% Wilson score interval for k successes in n, or None when n is 0."""
+    if not n:
+        return None
+    p = k / n
+    den = 1 + z * z / n
+    mid = (p + z * z / (2 * n)) / den
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return max(0.0, mid - half), min(1.0, mid + half)
 
 
 def group_summary(t, labels):
@@ -699,7 +741,7 @@ def bh_reject(pvals, q):
 
 
 def explore(units, scope_ids, dims, recs, cfg, n_reps, scope_name):
-    size_strata = {uid: (dim_chain(units[uid], "size_band", cfg) or ["?"])[0] for uid in scope_ids}
+    size_strata = {uid: standard((dim_chain(units[uid], "size_band", cfg) or ["?"])[0]) for uid in scope_ids}
     scope = {uid: units[uid] for uid in scope_ids}
     srecs = {uid: recs[uid] for uid in scope_ids if uid in recs}
     total = sum(u["potential"] for u in scope.values())
@@ -740,7 +782,11 @@ def score_tests(rows, cfg):
     q = frac(cfg["fdr_q"])
     need = min(cfg["permutation_cap"], max(cfg["permutations"], math.ceil(m / q) + 1)) if m else 0
     for r, ms, t in family:
-        seed = f"{cfg['seed']}|{r['scope']}|{r['dimension']}|{ms}"
+        scope = r["scope"]
+        if " = " in scope:   # "size_band = Named Accounts" draws as "size_band = Enterprise"
+            d, g = scope.split(" = ", 1)
+            scope = f"{d} = {standard(g)}"
+        seed = f"{cfg['seed']}|{scope}|{r['dimension']}|{ms}"
         if t["effect"] < t["floor"]:
             t["p"] = 1.0   # under the effect floor: counted in the family, never a finding
             continue
@@ -760,6 +806,8 @@ def score_tests(rows, cfg):
             else:
                 o[ms] = {"verdict": "separates" if t["separates"] else "no clear difference",
                          "effect": round(t["effect"], 3), "p": round(t["p"], 5), "by_group": t["by_group"], "n": t["n"]}
+                if "interval_95" in t:
+                    o[ms]["interval_95"] = t["interval_95"]
         r["outcomes"] = o
         r["metrics_separating"] = sum(1 for v in o.values() if v["verdict"] == "separates")
     return {"tests": m, "q": q, "permutations_refined": need}
@@ -1115,16 +1163,99 @@ def pct(x):
     return "-" if x is None else f"{x:.0%}"
 
 
+def short_code(name):
+    """A territory code for a group name with no code set: the initials of a name of several words
+    ("Named Accounts" -> "NA"), else its first four letters ("Commercial" -> "COMM")."""
+    words = re.findall(r"[A-Za-z0-9]+", name)
+    if len(words) > 1:
+        code = "".join(w[0] for w in words).upper()[:4]
+        # a code that reads as a region ("NA") would make names like NA-NA-01; use the first word instead
+        return words[0].upper()[:5] if code in REGIONS or code in ("XX", "GEN") else code
+    return re.sub(r"[^A-Z0-9]", "", name.upper())[:4] or "GEN"
+
+
+def csv_safe(v):
+    """A text cell starting = + - @ tab or CR gets a leading ' so a spreadsheet shows it instead of running it.
+    Numbers, and text that is only a number ("-12%"), are left as they are."""
+    if isinstance(v, str) and v.startswith(FORMULA_START) and v != "-" and not NUMBER_TEXT.fullmatch(v):
+        return "'" + v
+    return v
+
+
+def rate_text(group, rate, n, interval, cfg, word=""):
+    """'Fintech 68% (n=74, 95% 57%-77%)', with 'small sample' under cfg small_sample."""
+    small = ", small sample" if n < cfg["small_sample"] else ""
+    return f"{group} {rate:.0%}{word} (n={n}, 95% {interval[0]:.0%}-{interval[1]:.0%}{small})"
+
+
 def write_csv(path, rows, cols):
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
-        w.writerows(rows)
+        w.writerows({k: csv_safe(v) for k, v in r.items()} for r in rows)
 
 
 def fail(msg):
     print(json.dumps({"error": msg}))
     return 1
+
+
+def size_rank(name):
+    """Where a segment name sits from small to large, from the words in it; None when no word says."""
+    n = name.lower()
+    hits = [r for w, r in SIZE_WORDS if w in n]
+    return min(hits) if hits else None
+
+
+def prep(a, cfg):
+    """Profile the files and propose a config in the team's words. Changes nothing."""
+    files = {k: v for k, v in (("accounts", a.accounts), ("reps", a.reps), ("history", a.history)) if v}
+    for k, v in files.items():
+        if not os.path.isfile(v):
+            return fail(f"{v}: file not found")
+    try:
+        prof, cols = rl.profile(files, ALIASES, LABELS)
+    except rl.PrepError as e:
+        return fail(str(e))
+    proposal, confirm, lines = {}, [], []
+    if cols or LABELS.get("columns"):
+        proposal["columns"] = {**cols, **(LABELS.get("columns") or {})}
+        confirm += [f"column '{h}' read as {f}" for h, f in cols.items()]
+    segs = (prof.get("reps") or {}).get("values", {}).get("segment") or {}
+    if segs:
+        lines.append("Your reps file names these segments: " + ", ".join(f"{v} ({n} reps)" for v, n in segs.items()) + ".")
+        n_bands = len(cfg["size_bands"]) + 1
+        ranks = {v: size_rank(v) for v in segs}
+        if len(segs) == n_bands and all(r is not None for r in ranks.values()) and len(set(ranks.values())) == n_bands:
+            order = sorted(segs, key=lambda v: ranks[v])
+            if order != cfg["size_labels"]:
+                proposal["size_labels"] = order
+            lines.append(f"Proposed size_labels, smallest to largest: {', '.join(order)}. Accounts under "
+                         f"{cfg['size_bands'][0]:,} employees fall in {order[0]}, and {cfg['size_bands'][-1]:,}+ in {order[-1]}.")
+            confirm.append("the employee cut-offs between " + ", ".join(order) + f" ({', '.join(f'{b:,}' for b in cfg['size_bands'])}) match how your team splits them")
+        else:
+            lines.append(f"These are not {n_bands} size segments the words make clear, so the rep's segment is "
+                         "matched to account groups by name only. Set size_labels (smallest first) and size_bands "
+                         "if the segments are size bands; segment by another column (--segment-by) if they are not.")
+            confirm.append("whether the rep segments are size bands, and their order from smallest to largest")
+        codes = {v: short_code(v) for v in segs}
+        known = {"Startups": "ST", "SMB": "SMB", "Mid-market": "MM", "Enterprise": "ENT"}
+        codes = {v: known.get(v, c) for v, c in codes.items()}
+        if len(set(codes.values())) < len(codes):
+            confirm.append("two segments get the same territory code (" + ", ".join(f"{v}: {c}" for v, c in codes.items())
+                           + "); set segment_codes")
+        lines.append("Territory codes: " + ", ".join(f"{v} = {c}" for v, c in codes.items()) + " (segment_codes changes them).")
+    else:
+        lines.append("No rep segment column found, so segments keep the standard names: "
+                     + ", ".join(cfg["size_labels"]) + ". size_labels renames them.")
+    lines.append("Other group names (Startup, Commercial, Enterprise for --segment-by size_class; Named, Territory "
+                 "for named_tier) can be renamed under names.")
+    return emit(rl.write_prep(a.out, "revops-territories", prof, proposal, confirm, [("Segments", lines)]))
+
+
+def emit(result):
+    print(json.dumps(result, indent=1))
+    return 0
 
 
 def main(argv=None):
@@ -1137,16 +1268,39 @@ def main(argv=None):
     ap.add_argument("--segment-by")
     ap.add_argument("--target")
     ap.add_argument("--as-of")
+    ap.add_argument("--prep", action="store_true",
+                    help="profile the files and propose a config in the team's own names, then stop")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
 
+    global LABELS, NAMES
     cfg = json.loads(json.dumps(DEFAULTS))
+    LABELS, NAMES = {}, rl.Names({})
     if a.config:
         try:
             with open(a.config, encoding="utf-8") as fh:
-                cfg.update(json.load(fh))
+                user = json.load(fh)
         except (OSError, ValueError) as e:
             return fail(f"config: {e}")
+        if not isinstance(user, dict):
+            return fail("config: must be a JSON object")
+        user, LABELS = rl.split(user)
+        problem = rl.check(LABELS, ALIASES, STANDARD_NAMES)
+        if problem:
+            return fail(f"config: {problem}")
+        NAMES = rl.Names(LABELS.get("names"))
+        cfg.update(user)
+    labs = cfg["size_labels"]
+    if (not isinstance(labs, list) or len(labs) != len(cfg["size_bands"]) + 1
+            or not all(isinstance(x, str) and x.strip() for x in labs) or len({x.strip().lower() for x in labs}) != len(labs)):
+        return fail(f"config: size_labels needs {len(cfg['size_bands']) + 1} different names, one more than size_bands")
+    global STANDARD
+    std_bands = DEFAULTS["size_labels"] if len(labs) == len(DEFAULTS["size_labels"]) else [f"band {i + 1}" for i in range(len(labs))]
+    STANDARD = {**NAMES.back, **dict(zip(labs, std_bands))}
+    if not isinstance(cfg.get("segment_codes", {}), dict):
+        return fail("config: segment_codes must be an object of group name to code")
+    if a.prep:
+        return prep(a, cfg)
     try:   # share keys are read once here; the other percent keys go through frac() where they are used
         for k in ("min_coverage", "staff_share", "named_share", "named_flag_share"):
             cfg[k] = frac(float(cfg[k]))
@@ -1304,7 +1458,8 @@ def main(argv=None):
         if o in reps and keys[uid] != "(missing)" and keys[uid] != reps[o]["peer_primary"]:
             off_seg_sets[o].add(uid)
     off_seg = Counter({o: len(v) for o, v in off_seg_sets.items()})
-    seg_code = {"SMB": "SMB", "Mid-market": "MM", "Enterprise": "ENT"}
+    seg_code = {"Startups": "ST", "SMB": "SMB", "Mid-market": "MM", "Enterprise": "ENT",
+                **{k: str(v) for k, v in (cfg.get("segment_codes") or {}).items()}}
     fam_of = {d: f for d, f, _ in DIMENSIONS}
     name_n = Counter()
     lo_cov, hi_cov = cfg["pipeline_coverage"]
@@ -1322,7 +1477,7 @@ def main(argv=None):
         gs = gstats_before.get(r["peer"], {})
         mean = gs.get("mean") if r["active"] else None
         reg = max(sorted(region_pot[rid]), key=lambda k: region_pot[rid][k]) if region_pot[rid] else "XX"
-        code = seg_code.get(r["peer"], re.sub(r"[^A-Z0-9]", "", r["peer"].upper())[:4] or "GEN")
+        code = seg_code.get(r["peer"]) or short_code(r["peer"])
         sec = ""
         if sec_keys and sec_pot[rid]:
             sv = max(sorted(sec_pot[rid]), key=lambda k: sec_pot[rid][k])
@@ -1407,6 +1562,12 @@ def main(argv=None):
             if v["verdict"] == "not assessed":
                 return f"not assessed ({v['why']})"
             return f"{v['verdict']} (effect {v['effect']}, p={v['p']})"
+
+        def rates(k, word=""):
+            v = o.get(k)
+            if not v or "interval_95" not in v:
+                return ""
+            return "; ".join(rate_text(g, v["by_group"][g], v["n"][g], v["interval_95"][g], cfg, word) for g in v["by_group"])
         opt_rows.append({"scope": r["scope"], "dimension": r["dimension"], "coverage": r["coverage"],
                          "groups": r["groups"], "groups_with_full_book": r["groups_with_full_book"],
                          "potential_in_full_book_groups": r["potential_in_full_book_groups"],
@@ -1415,7 +1576,8 @@ def main(argv=None):
                          "retention": cell("retention"), "metrics_separating": r["metrics_separating"] if o else "",
                          "groups_detail": "; ".join(f"{k}: {r['group_accounts'][k]} cos, {v:,.0f}"
                                                     for k, v in r["group_potential"].items())
-                         if r["coverage"] > 0 else f"not assessed ({no_col.get(r['dimension'], 'no values')})"})
+                         if r["coverage"] > 0 else f"not assessed ({no_col.get(r['dimension'], 'no values')})",
+                         "win_rate_by_group": rates("win_rate"), "retention_by_group": rates("retention", " churned")})
     write_csv(os.path.join(a.out, "segment_options.csv"), opt_rows, list(opt_rows[0]))
 
     # data checks
@@ -1672,7 +1834,8 @@ def main(argv=None):
     if secondary:
         wr = secondary["outcomes"]["win_rate"]
         L.append(f"- **Recommended secondary: {secondary['dimension']} within {secondary['scope']}**. Win rate by group: "
-                 + ", ".join(f"{k} {v:.0%} (n={wr['n'][k]})" for k, v in wr["by_group"].items()) + ".")
+                 + ", ".join(rate_text(k, v, wr["n"][k], wr["interval_95"][k], cfg) for k, v in wr["by_group"].items())
+                 + f". 95% Wilson intervals; under {cfg['small_sample']} deals is a small sample [pack default].")
         L.append(gain_cost(secondary))
     else:
         L.append("- No secondary dimension separates win rate within the applied groups"

@@ -25,7 +25,8 @@ Keys left out keep their defaults. Other keys: `segment_min_n`, `median_min_n`,
 `bias_min_periods`, `max_stages`, `skip_flag`, `skip_min_n`, `swing_share`, `alpha`,
 `audit_missing_share`, `scrub_trigger`, `seller_activity_words`, `lost_stage_words`,
 `decision_maker_words`, `risk_points`, `source_min_n`, `source_concentration`,
-`push_reason_missing_flag`, `call_swing_flag`, `call_swing_min_calls`. A value out of
+`push_reason_missing_flag`, `call_swing_flag`, `call_swing_min_calls`, `small_sample_n`,
+`path_window`, `simulation_runs`, `simulation_seed`, `tracking_signal_flag`. A value out of
 range (for example `history_quarters` of 0, or a fraction above 1) stops the run with a JSON
 error naming the key.
 
@@ -92,6 +93,56 @@ because no-decisions use up pipeline [pack default, following Kellogg's point th
 changes the coverage target, practitioner]. Without them, broad is "not assessed" and narrow is
 used.
 
+## Intervals on rates
+
+Every win rate and stage rate by count carries n and a 95% Wilson score interval (Wilson 1927)
+[research]:
+
+```
+centre = (p + z²/2n) / (1 + z²/n)
+half   = z × sqrt(p(1 - p)/n + z²/4n²) / (1 + z²/n),   z = 1.96
+```
+
+It covers the overall win rate (narrow, broad and the one used), win rate by source and by segment,
+close rate by forecast category and per rep, pushed vs other deals, and each stage's conversion to
+the next and win probability (n = deals that reached the stage). Rates under 30 deals
+(`small_sample_n`) are marked "small sample" [pack default]. Rates by value get no interval: a few
+large deals drive them, and a count interval would claim more than it knows. Fields: `*_n`, `*_low`,
+`*_high` in the summary and at the end of `stage_conversion.csv`.
+
+## Losses by reason
+
+`losses_by_reason.csv`, from every deal closed lost up to the as-of date (not only the history window:
+loss reasons are sparse, and nothing here feeds a rate). A blank reason on a no-decision deal reads "No
+decision"; otherwise "(blank)". With a `competitor` column (`competitor`, `lost_to`,
+`primary_competitor`), each row is a reason and competitor pair.
+
+| Rows | Columns |
+|---|---|
+| `group_by` = all | count, amount, share of all losses ("N of M"), share of lost amount |
+| `group_by` = segment, source, owner | the reason's share of that group's losses ("N of M") vs its pooled share in every other group ("N of M"); `differential` = the first minus the second; two-proportion p-value; `small_sample` when the group has under 30 losses |
+
+The report lists up to 5 group rows with a positive differential, p < `alpha` and 30+ losses in the
+group, as questions to look into. The differential share idea is from whale-skill's seed scout
+(MIT); the thresholds are [pack default].
+
+## Won vs lost stage paths
+
+`stage_path_diff.csv`, from closed deals in the window with stage history:
+
+- Window: each deal's first `path_window` stage entries (default 3 [pack default]; consecutive repeats
+  of a stage count once). Only deals with at least `path_window` + 1 entries count, so both groups are
+  compared over the same number of steps and the stage a deal closed from never enters the window
+  (leakage guard: a lost deal's last stage is where it died). Shorter paths are counted and left out.
+- Per transition (A -> B within the window): share of won deals that made it, share of lost deals,
+  difference, Wilson intervals for each share, two-proportion p-value, and `small_sample` when either
+  group is under 30.
+- Read it as "associated with winning". Paths that follow the funnel in order give differences near
+  zero; skipped stages, moves back and unusual orders are what it finds.
+
+Ideas from retentioneering-tools' converted-vs-dropped and micro-journey recipes (Apache-2.0).
+Without stage history: "not assessed".
+
 ## Stage conversion and probabilities
 
 From closed deals in the window that have stage history:
@@ -111,6 +162,32 @@ A stage needs 30 closed deals before its rate is trusted [pack default].
 Days in stage: completed visits (next stage entry, or the close date for a closed deal's last
 stage). A stage median needs 10+ completed visits; a stage-and-segment median is used where the
 segment has 10+ visits [pack default]. Open deals in a stage without a median aren't aged.
+
+## Time to win and time in stage, counting open deals
+
+Medians of completed visits and of won cycles leave out deals that are still waiting, so they run
+short. Alongside them (not instead), the report gives a Kaplan-Meier (product-limit) estimate
+(Kaplan and Meier 1958) [research], in which an open deal counts as "not done yet" at its age on the as-of date (censored):
+
+```
+S(t) = product over event days u <= t of (1 - done on u / still waiting on u)
+median = first day S(t) <= 0.5;  P75 = first day S(t) <= 0.25;  "not reached" when S never gets there
+```
+
+- **Time to win:** created to close for won deals closed in the window (events), plus every open deal
+  at its age (censored). Lost deals are left out because they will never win. Shown with n, the
+  number censored and the won-only median. The won-only median runs short; this one runs long to the
+  extent today's open deals will be lost.
+- **Time in stage:** every visit of a deal closed in the window or open now; a visit ends at the next
+  stage entry or the close date; an open deal's current visit is censored. Columns `km_median_days`,
+  `km_p75_days`, `km_n`, `km_censored` in `stage_conversion.csv`.
+- **Aging is unchanged:** the 1.5x and 2x cutoffs still compare days in stage with the completed-visit
+  median. Kaplan-Meier answers "how long do deals usually take, counting the ones still waiting"; the
+  cutoff answers "is this deal slow compared with deals that moved on". When the two medians differ a
+  lot, many deals are sitting in that stage now.
+
+Censoring-aware timing follows retentioneering-tools' time-to-outcome recipe and its right-censoring
+check (Apache-2.0).
 
 ## Coverage
 
@@ -222,6 +299,18 @@ same-period rule follows Fullcast's documentation [vendor].
 - **Stage probability wording:** the basis line names its source: the stage's historical win
   probability from stage history, or the median CRM probability column value (not calibrated).
 - **Gap drivers:** open Commit deals ranked by amount x (1 - stage win probability).
+- **Simulated range (fifth method):** 10,000 runs (`simulation_runs`) of a seeded Python `random`
+  generator (`simulation_seed` 7), both [pack default]. In each run every open deal closing in the
+  period wins with its stage's historical win probability (from stage history), else its category's
+  historical close rate; a deal with no rate never wins and the basis says how many. Deals are taken
+  in ID order, so row order never changes the result. P10, P50 and P90 by nearest rank; the
+  `forecast.csv` row "simulated (P50)" carries P50 in `amount` and the others in `p10` and `p90`. The
+  mean equals the stage- (or category-) weighted number; what the simulation adds is the spread. It is
+  not in the point estimate, ignores slippage (a deal wins in the period or not at all) and treats
+  deals as independent, so the spread is narrower than reality. **Not back-tested:** the skill has no
+  back-test of past quarters yet, and the report says so. Monte Carlo idea from agency-agents'
+  sales-pipeline-analyst and retentioneering-tools' what-if recipe (validate against observed outcomes
+  before trusting).
 - Back-test on quarters not used to calibrate before trusting any method.
 
 ## Commit quality
@@ -273,12 +362,30 @@ either the same sign every quarter or a 95% t-interval for the mean that exclude
 default]. Otherwise the verdict is "no clear bias yet". Team bias is shown
 too, with the warning that it can hide individual errors [practitioner].
 
+**Tracking signal** per rep, over the same completed quarters [practitioner, the tracking-signal
+write-up above]:
+
+```
+error = call - actual (positive = over-called)
+TS    = sum of errors / mean absolute error
+```
+
+Flagged when |TS| > 4 (`tracking_signal_flag`) [pack default; the ±4 band is common in demand
+planning, an idea from ECC's inventory-demand-planning skill]. |TS| can't exceed the number of
+quarters, so a flag needs 5+. It is shown next to the bias verdict and doesn't change it.
+
 ## Call trajectory
 
 With dated forecast calls, for each rep and completed quarter: the first, middle and latest call,
 each as (call - result) / result, and the swing = (largest call - smallest call) / result. A rep
 with 3+ calls in a quarter (`call_swing_min_calls`) and a swing above 25% (`call_swing_flag`) is
 flagged "late-moving forecast" [pack default]. Accuracy and bias still use only the latest call.
+
+## Spreadsheet safety
+
+Every CSV the skill writes neutralises text that a spreadsheet would run as a formula: a text cell
+starting with `=`, `+`, `-`, `@`, a tab or a carriage return gets a leading `'`. Numbers are left as
+numbers. This follows OWASP's CSV injection guidance [practitioner].
 
 ## Stage design notes
 

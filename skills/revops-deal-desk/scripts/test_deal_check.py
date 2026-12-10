@@ -584,7 +584,7 @@ class RepeatExceptions(unittest.TestCase):
 
     def test_segment_level_repeat(self):
         rows = [won_deal(i, "Enterprise", nonstandard_terms="price_lock" if i < 3 else "") for i in range(10)]
-        rows += [won_deal(100 + i, "SMB") for i in range(20)]
+        rows += [won_deal(100 + i, "Startups") for i in range(20)]
         found = m.repeat_exceptions(self.deals(rows), POLICY, has_segment=True)
         self.assertEqual([(f["term"], f["scope"], f["deals"], f["of"]) for f in found],
                          [("price_lock", "Enterprise", 3, 10)])
@@ -631,6 +631,411 @@ class NotAssessed(unittest.TestCase):
             with open(os.path.join(out, "deal_checks.csv"), newline="") as fh:
                 flagged = [r["deal_id"] for r in csv.DictReader(fh) if "no discount expiry" in r["issues"]]
             self.assertEqual(flagged, ["D1"])
+
+
+BOOK_FEE = [{"product": "Seat", "unit": "seat/year", "list_price": "1000"},
+            {"product": "Implementation", "unit": "project", "list_price": "5000"}]
+
+
+class OneTimeFees(unittest.TestCase):
+    def won(self, fee="5000", policy=POLICY, book=BOOK_FEE, extra=None, **kw):
+        base = {"deal_id": "D1", "status": "won", "contract_start": "2025-01-01", "term_months": "24",
+                "discount_pct": "0"}
+        base.update(kw)
+        lines = [dict(base, product="Seat", quantity="10", list_price="1000", net_price="1000")]
+        if fee:
+            lines.append(dict(base, product="Implementation", quantity="1", list_price="5000", net_price=fee,
+                              **(extra or {})))
+        return m.build_deals(lines, book, policy)["D1"]
+
+    def inv(self, *rows):
+        return [{"deal_id": "D1", "period_start": p, "amount": str(a)} for p, a in rows]
+
+    def test_project_unit_is_one_time_and_billed_once_is_clean(self):
+        d = self.won()
+        self.assertEqual((d["recurring_annual"], d["one_time"]), (10000, 5000))
+        self.assertEqual(d["net_annual"], 15000)   # discount figures still see the whole deal
+        ex = m.reconcile([d], self.inv(("2025-01-01", 15000), ("2026-01-01", 10000)), POLICY, D(2026, 11, 30))
+        self.assertEqual(ex, [])
+
+    def test_monthly_billing_with_the_fee_in_the_first_invoice_is_clean(self):
+        d = self.won(contract_start="2026-01-01", term_months="12", payment_terms="monthly", fee="3000")
+        months = [f"2026-{mo:02d}-01" for mo in range(1, 12)]
+        invs = self.inv(*[(p, round(10000 / 12, 2) + (3000 if i == 0 else 0)) for i, p in enumerate(months)])
+        self.assertEqual(m.reconcile([d], invs, POLICY, D(2026, 11, 30)), [])
+
+    def test_fee_never_billed_is_leakage_naming_the_fee(self):
+        d = self.won()
+        ex = m.reconcile([d], self.inv(("2025-01-01", 10000), ("2026-01-01", 10000)), POLICY, D(2026, 11, 30))
+        self.assertEqual([(e["check"], round(e["amount_at_stake"])) for e in ex], [("year 1 underbilled", 5000)])
+        self.assertIn("one-time", ex[0]["detail"])
+
+    def test_no_invoice_counts_the_fee(self):
+        d = self.won(contract_start="2026-01-01", term_months="12")
+        ex = m.reconcile([d], [], POLICY, D(2026, 11, 30))
+        self.assertEqual([(e["check"], round(e["amount_at_stake"])) for e in ex], [("no invoice", 15000)])
+
+    def test_services_only_deal_billed_once_is_clean(self):
+        d = m.build_deals([{"deal_id": "D1", "status": "won", "contract_start": "2025-01-01", "term_months": "24",
+                            "product": "Implementation", "quantity": "1", "net_price": "5000"}], BOOK_FEE, POLICY)["D1"]
+        self.assertEqual(m.reconcile([d], self.inv(("2025-01-01", 5000)), POLICY, D(2026, 11, 30)), [])
+
+    def test_charge_type_column_on_the_deal_line(self):
+        book = [{"product": "Seat", "list_price": "1000"}, {"product": "Implementation", "list_price": "5000"}]
+        self.assertEqual(self.won(book=book)["one_time"], 0)   # no unit, no charge type: recurring as before
+        d = self.won(book=book, extra={"charge_type": "One-time"})
+        self.assertEqual((d["recurring_annual"], d["one_time"]), (10000, 5000))
+
+    def test_charge_type_column_in_the_price_book(self):
+        book = [{"product": "Seat", "list_price": "1000", "charge_type": "recurring"},
+                {"product": "Implementation", "list_price": "5000", "charge_type": "non-recurring"}]
+        self.assertEqual(self.won(book=book)["one_time"], 5000)
+
+    def test_charge_values_that_say_neither_fall_back_to_the_unit(self):
+        self.assertEqual(self.won(extra={"charge_type": "Advance"})["one_time"], 5000)
+        self.assertEqual(self.won(extra={"charge_type": "Recurring"})["one_time"], 0)
+        self.assertEqual(self.won(extra={"charge_type": "Managed services"})["one_time"], 5000)   # unit decides
+        self.assertFalse(m.is_one_time("Professional services", None, POLICY))
+        self.assertFalse(m.is_one_time("Managed services", "seat/year", POLICY))
+        d = self.won()
+        invs = [dict(x, charge_type="Advance") for x in self.inv(("2025-01-01", 15000), ("2026-01-01", 10000))]
+        self.assertEqual(m.reconcile([d], invs, POLICY, D(2026, 11, 30)), [])
+
+    def test_billing_type_header_through_the_cli(self):
+        with tempfile.TemporaryDirectory() as d:
+            f, b = os.path.join(d, "d.csv"), os.path.join(d, "b.csv")
+            write_csv(b, [{"product": "Seat", "list_price": 1000, "Billing Type": "Recurring"},
+                          {"product": "Implementation", "list_price": 5000, "Billing Type": "One-time"}])
+            write_csv(f, [{"deal_id": "D1", "status": "won", "close_date": "2025-01-01", "product": p,
+                           "quantity": q, "net_price": n, "contract_start": "2025-01-01", "term_months": 24}
+                          for p, q, n in (("Seat", 10, 1000), ("Implementation", 1, 5000))])
+            inv = os.path.join(d, "i.csv")
+            write_csv(inv, [{"deal_id": "D1", "period_start": "2025-01-01", "amount": 15000},
+                            {"deal_id": "D1", "period_start": "2026-01-01", "amount": 10000}])
+            p, out = run(d, f, invoices=inv, book=b)
+            self.assertEqual(p.returncode, 0, p.stdout)
+            self.assertEqual(summary(out)["reconciliation"]["exceptions"], 0)
+
+    def test_unit_with_a_period_is_recurring_and_units_are_configurable(self):
+        book = [{"product": "Seat", "unit": "seat/year", "list_price": "1000"},
+                {"product": "Implementation", "unit": "project/year", "list_price": "5000"}]
+        self.assertEqual(self.won(book=book)["one_time"], 0)
+        book[1]["unit"] = "kickoff"
+        self.assertEqual(self.won(book=book)["one_time"], 0)
+        policy = dict(POLICY, one_time_units=["kickoff"])
+        self.assertEqual(self.won(book=book, policy=policy)["one_time"], 5000)
+
+    def test_invoice_rows_marked_one_time_are_compared_with_the_fee(self):
+        d = self.won()
+        invs = self.inv(("2025-01-01", 10000), ("2026-01-01", 10000))
+        invs.append({"deal_id": "D1", "period_start": "2025-01-01", "amount": "5000", "charge_type": "one_time"})
+        self.assertEqual(m.reconcile([d], invs, POLICY, D(2026, 11, 30)), [])
+        invs[-1]["amount"] = "8000"
+        ex = m.reconcile([d], invs, POLICY, D(2026, 11, 30))
+        self.assertEqual([(e["check"], e["label"], round(e["amount_at_stake"])) for e in ex],
+                         [("one-time fee overbilled", "possible overbilling (customer risk)", 3000)])
+
+    def test_report_lists_the_products_read_as_one_time(self):
+        with tempfile.TemporaryDirectory() as d:
+            f, b = os.path.join(d, "d.csv"), os.path.join(d, "b.csv")
+            write_csv(b, BOOK_FEE)
+            write_csv(f, [{"deal_id": "D1", "status": "won", "close_date": "2026-01-01", "product": "Seat",
+                           "quantity": 10, "net_price": 1000, "contract_start": "2026-01-01"},
+                          {"deal_id": "D1", "status": "won", "close_date": "2026-01-01", "product": "Implementation",
+                           "quantity": 1, "net_price": 5000, "contract_start": "2026-01-01"}])
+            p, out = run(d, f, book=b)
+            self.assertEqual(p.returncode, 0, p.stdout)
+            self.assertIn("one-time: Implementation", report(out))
+
+
+class DoubleBilling(unittest.TestCase):
+    def won(self, **kw):
+        base = {"deal_id": "D1", "product": "Seat", "quantity": "12", "list_price": "1000", "net_price": "1000",
+                "discount_pct": "0", "status": "won", "contract_start": "2026-01-20", "term_months": "12",
+                "payment_terms": "monthly"}
+        base.update(kw)
+        return m.build_deals([base], BOOK, POLICY)["D1"]
+
+    def monthly(self):
+        invs = []
+        for i in range(11):
+            ps = m.add_months(D(2026, 1, 20), i)
+            invs.append({"invoice_id": f"I{i:02d}", "deal_id": "D1", "period_start": ps.isoformat(),
+                         "period_end": (m.add_months(ps, 1) - dt.timedelta(days=1)).isoformat(), "amount": "1000"})
+        return invs
+
+    def test_duplicate_monthly_invoice_in_a_year_in_progress(self):
+        d = self.won()
+        self.assertEqual(m.reconcile([d], self.monthly(), POLICY, D(2026, 11, 30)), [])
+        invs = self.monthly()
+        invs.insert(1, dict(invs[0], invoice_id="I99", invoice_date="2026-01-23"))
+        ex = m.reconcile([d], invs, POLICY, D(2026, 11, 30))
+        self.assertEqual([(e["check"], e["label"], e["amount_at_stake"]) for e in ex],
+                         [("possible double billing", "possible overbilling (customer risk)", 1000)])
+        self.assertIn("I00", ex[0]["detail"])
+        self.assertIn("I99", ex[0]["detail"])
+
+    def test_duplicate_annual_invoice_is_one_exception_not_two(self):
+        d = self.won(contract_start="2025-01-01", term_months="24", payment_terms="annual_upfront", quantity="10")
+        invs = [{"deal_id": "D1", "period_start": p, "amount": "10000"} for p in ("2025-01-01", "2025-01-01", "2026-01-01")]
+        ex = m.reconcile([d], invs, POLICY, D(2026, 11, 30))
+        self.assertEqual([(e["check"], e["amount_at_stake"]) for e in ex], [("possible double billing", 10000)])
+
+    def test_overlap_share_is_a_policy_setting(self):
+        d = self.won(contract_start="2025-01-01", term_months="24", payment_terms="annual_upfront", quantity="10")
+        invs = [{"deal_id": "D1", "period_start": "2025-01-01", "period_end": "2025-12-31", "amount": "10000"},
+                {"deal_id": "D1", "period_start": "2025-06-01", "period_end": "2026-05-31", "amount": "10000"},
+                {"deal_id": "D1", "period_start": "2026-06-01", "period_end": "2026-12-31", "amount": "5800"}]
+        self.assertIn("possible double billing", [e["check"] for e in m.reconcile([d], invs, POLICY, D(2026, 11, 30))])
+        strict = dict(POLICY, double_billing_overlap=0.8)
+        self.assertNotIn("possible double billing", [e["check"] for e in m.reconcile([d], invs, strict, D(2026, 11, 30))])
+
+    def test_equal_invoices_that_together_make_the_period_are_not_duplicates(self):
+        d = self.won(contract_start="2025-01-01", payment_terms="annual_upfront", quantity="10")
+        invs = [{"deal_id": "D1", "period_start": "2025-01-01", "amount": "5000"} for _ in range(2)]
+        self.assertEqual(m.reconcile([d], invs, POLICY, D(2026, 11, 30)), [])
+
+
+class InvoiceStatusAndCredits(unittest.TestCase):
+    def won(self, **kw):
+        base = {"deal_id": "D1", "product": "Seat", "quantity": "10", "list_price": "1000", "net_price": "1000",
+                "discount_pct": "0", "status": "won", "contract_start": "2025-01-01", "term_months": "12",
+                "payment_terms": "annual_upfront"}
+        base.update(kw)
+        return m.build_deals([base], BOOK, POLICY)["D1"]
+
+    def inv(self, amount, start="2025-01-01", **kw):
+        return dict({"deal_id": "D1", "period_start": start, "amount": str(amount)}, **kw)
+
+    def test_void_draft_failed_and_uncollectible_are_not_billed(self):
+        d = self.won()
+        for st in ("void", "Draft", "failed", "uncollectible"):
+            stats = {}
+            ex = m.reconcile([d], [self.inv(10000, status="paid"), self.inv(10000, status=st)], POLICY,
+                             D(2026, 11, 30), stats=stats)
+            self.assertEqual(ex, [], st)
+            self.assertEqual(stats["invoices_not_billed"], {st.lower(): 1})
+
+    def test_unknown_status_counts_as_billed_and_is_counted(self):
+        stats = {}
+        ex = m.reconcile([self.won()], [self.inv(10000, status="reviewed")], POLICY, D(2026, 11, 30), stats=stats)
+        self.assertEqual(ex, [])
+        self.assertEqual(stats["unknown_invoice_status"], {"reviewed": 1})
+
+    def test_credit_note_nets_against_billed(self):
+        d = self.won()
+        over = m.reconcile([d], [self.inv(12000)], POLICY, D(2026, 11, 30))
+        self.assertEqual([e["check"] for e in over], ["year 1 overbilled"])
+        for amt in ("2000", "-2000"):   # positive or already negative, it nets the same way
+            ex = m.reconcile([d], [self.inv(12000), self.inv(amt, "2025-03-01", invoice_type="credit_note")], POLICY,
+                             D(2026, 11, 30))
+            self.assertEqual(ex, [], amt)
+        ex = m.reconcile([d], [self.inv(10000), self.inv(3000, "2025-03-01", invoice_type="Refund")], POLICY, D(2026, 11, 30))
+        self.assertEqual([(e["check"], round(e["amount_at_stake"])) for e in ex], [("year 1 underbilled", 3000)])
+
+    def test_credited_duplicate_is_not_double_billing(self):
+        d = self.won()
+        invs = [self.inv(10000), self.inv(10000), self.inv(10000, "2025-01-10", invoice_type="credit_note")]
+        self.assertEqual(m.reconcile([d], invs, POLICY, D(2026, 11, 30)), [])
+
+    def test_a_credit_note_is_not_a_billing_start(self):
+        d = self.won()
+        invs = [self.inv(100, "2025-01-05", invoice_type="credit_note"), self.inv(10100, "2025-06-01")]
+        self.assertIn("late billing start", [e["check"] for e in m.reconcile([d], invs, POLICY, D(2026, 11, 30))])
+
+    def test_report_counts_left_out_invoices(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "d.csv")
+            write_csv(f, [{"deal_id": "D1", "status": "won", "close_date": "2025-01-01", "product": "Seat",
+                           "quantity": 10, "net_price": 1200, "contract_start": "2025-01-01"}])
+            inv = os.path.join(d, "i.csv")
+            write_csv(inv, [{"deal_id": "D1", "period_start": "2025-01-01", "amount": 12000, "status": "paid",
+                             "type": "invoice"},
+                            {"deal_id": "D1", "period_start": "2025-01-01", "amount": 12000, "status": "void",
+                             "type": "invoice"},
+                            {"deal_id": "D1", "period_start": "2025-02-01", "amount": 100, "status": "paid",
+                             "type": "Credit Note"}])
+            p, out = run(d, f, invoices=inv)
+            self.assertEqual(p.returncode, 0, p.stdout)
+            self.assertIn("1 invoices left out as not billed (void 1)", report(out))
+            self.assertIn("1 credit notes or refunds netted against billed", report(out))
+
+
+class WilsonIntervals(unittest.TestCase):
+    def test_wilson_worked_values(self):
+        lo, hi = m.wilson(0, 10)
+        self.assertEqual(lo, 0.0)
+        self.assertAlmostEqual(hi, 0.2775, places=3)
+        lo, hi = m.wilson(8, 10)
+        self.assertAlmostEqual(lo, 0.490, places=3)
+        self.assertAlmostEqual(hi, 0.943, places=3)
+        self.assertEqual(m.wilson(0, 0), (None, None))
+
+    def test_win_rates_and_shares_carry_n_and_an_interval(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "d.csv")
+            rows = [won_deal(i, nonstandard_terms="mfn" if i < 4 else "") for i in range(12)]
+            rows += [won_deal(100 + i, status="lost") for i in range(4)]
+            write_csv(f, rows)
+            p, out = run(d, f)
+            self.assertEqual(p.returncode, 0, p.stdout)
+            s, text = summary(out), report(out)
+            band = s["discounts"]["win_rate_by_band"]["0%"]
+            self.assertEqual((band["n"], band["win_rate"]), (16, 0.75))
+            self.assertAlmostEqual(band["ci_low"], 0.505, places=3)
+            self.assertAlmostEqual(band["ci_high"], 0.898, places=3)
+            self.assertTrue(band["small_sample"])
+            be = s["discounts"]["break_even"]
+            self.assertEqual((be["n"], be["ci_low"], be["small_sample"]), (16, band["ci_low"], True))
+            rep = [r for r in s["repeat_exceptions"] if r["term"] == "mfn"][0]
+            self.assertEqual((rep["n"], rep["small_sample"]), (12, True))
+            self.assertAlmostEqual(rep["ci_low"], m.wilson(4, 12)[0], places=3)
+            shares = s["rate_intervals"]
+            self.assertEqual(shares["share_discounted"]["n"], 12)
+            self.assertEqual(shares["share_discounted"]["ci_high"], round(m.wilson(0, 12)[1], 3))
+            self.assertIn("| Discount band | Deals | Win rate | 95% interval |", text)
+            self.assertIn("51-90% (small sample)", text)
+
+    def test_small_sample_line_is_configurable(self):
+        with tempfile.TemporaryDirectory() as d:
+            f, pol = os.path.join(d, "d.csv"), os.path.join(d, "p.json")
+            write_csv(f, [won_deal(i) for i in range(12)] + [won_deal(100 + i, status="lost") for i in range(4)])
+            with open(pol, "w") as fh:
+                json.dump({"small_sample_n": 10}, fh)
+            p, out = run(d, f, policy=pol)
+            self.assertEqual(p.returncode, 0, p.stdout)
+            self.assertFalse(summary(out)["discounts"]["win_rate_by_band"]["0%"]["small_sample"])
+
+
+class Realization(unittest.TestCase):
+    def test_value_weighted_realization_by_quarter_segment_and_rep(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "d.csv")
+            write_csv(f, [won_deal(1, rep="Ana", close_date="2026-02-10", quantity=10, net_price=1200),
+                          won_deal(2, rep="Ana", close_date="2026-03-10", quantity=1, net_price=600),
+                          won_deal(3, rep="Bo", segment="Enterprise", close_date="2026-05-10", quantity=10,
+                                   net_price=900)])
+            p, out = run(d, f)
+            self.assertEqual(p.returncode, 0, p.stdout)
+            with open(os.path.join(out, "realization.csv"), newline="") as fh:
+                rows = {(r["dimension"], r["group"]): r for r in csv.DictReader(fh)}
+            # 12,600 net on 13,200 list: weighted by value, not the 75% average of the two deals
+            self.assertEqual(rows[("quarter", "2026-Q1")]["realization_pct"], "95.5")
+            self.assertEqual(rows[("quarter", "2026-Q1")]["deals"], "2")
+            self.assertEqual(rows[("quarter", "2026-Q2")]["realization_pct"], "75.0")
+            self.assertEqual(rows[("rep", "Ana")]["list_value"], "13200.0")
+            self.assertEqual(rows[("segment", "Enterprise")]["net_value"], "9000.0")
+            s = summary(out)
+            overall = rows[("all", "all won deals")]
+            self.assertAlmostEqual(float(overall["realization_pct"]), 100 - s["discounts"]["weighted_discount"], places=0)
+            self.assertIn("## Price realization", report(out))
+            self.assertEqual(s["realization"]["overall_pct"], float(overall["realization_pct"]))
+
+    def test_fiscal_quarter_labels(self):
+        self.assertEqual(m.quarter_label(D(2026, 3, 10), 1), "2026-Q1")
+        self.assertEqual(m.quarter_label(D(2026, 1, 10), 2), "FY2026-Q4")
+        self.assertEqual(m.quarter_label(D(2026, 2, 10), 2), "FY2027-Q1")
+
+
+class FormulaSafety(unittest.TestCase):
+    def test_cell_rule(self):
+        self.assertEqual(m.csv_safe('=HYPERLINK("x")'), '\'=HYPERLINK("x")')
+        for v in ("+cmd", "-cmd", "@SUM(A1)", "\tx", "\rx"):
+            self.assertEqual(m.csv_safe(v), "'" + v)
+        for v in (-12.5, 3, "-12.5", "+4", "-1,200.50", "-5%", "Acme", ""):
+            self.assertEqual(m.csv_safe(v), v)
+
+    def test_written_csvs_neutralise_formulas_and_keep_negative_numbers(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "d.csv")
+            write_csv(f, [won_deal(1, account='=HYPERLINK("x")', rep="@rep", net_price=1320, discount_pct=-10,
+                                   contract_start="2026-01-01")])
+            inv = os.path.join(d, "i.csv")
+            write_csv(inv, [{"deal_id": "D1", "period_start": "2026-01-01", "amount": 30000}])
+            p, out = run(d, f, invoices=inv)
+            self.assertEqual(p.returncode, 0, p.stdout)
+
+            def rows(name):
+                with open(os.path.join(out, name), newline="") as fh:
+                    return list(csv.DictReader(fh))
+            chk = rows("deal_checks.csv")[0]
+            self.assertEqual(chk["account"], '\'=HYPERLINK("x")')
+            self.assertEqual(chk["rep"], "'@rep")
+            self.assertEqual(chk["discount_pct"], "-10.0")
+            self.assertEqual(rows("reconciliation_exceptions.csv")[0]["account"], '\'=HYPERLINK("x")')
+            self.assertIn("'@rep", [r["group"] for r in rows("realization.csv")])
+
+
+class ReviewFixes(unittest.TestCase):
+    """Repros from an independent review of the reconciliation additions."""
+    def won(self, book=BOOK, **kw):
+        base = {"deal_id": "D1", "product": "Seat", "quantity": "10", "list_price": "1200", "net_price": "1200",
+                "discount_pct": "0", "status": "won", "contract_start": "2026-01-01", "term_months": "12",
+                "payment_terms": "monthly"}
+        base.update(kw)
+        return m.build_deals([base], book, POLICY)["D1"]
+
+    def monthly(self, months=10, amount=1000, prefix="I", start=1, **kw):
+        out = []
+        for mo in range(start, start + months):
+            ps = D(2026, mo, 1)
+            out.append(dict({"invoice_id": f"{prefix}{mo:02d}", "deal_id": "D1", "period_start": ps.isoformat(),
+                             "period_end": (m.add_months(ps, 1) - dt.timedelta(days=1)).isoformat(),
+                             "amount": str(amount)}, **kw))
+        return out
+
+    def test_upsell_billed_on_separate_invoices_is_not_double_billing(self):
+        d = self.won()
+        amend = [{"deal_id": "D1", "effective_date": "2026-07-01", "annual_change": "12000"}]
+        invs = self.monthly() + self.monthly(4, prefix="U", start=7)
+        self.assertEqual(m.reconcile([d], invs, POLICY, D(2026, 10, 31), amend), [])
+        # without the amendment the same invoices are double billing
+        self.assertIn("possible double billing", [e["check"] for e in m.reconcile([d], invs, POLICY, D(2026, 10, 31))])
+
+    def test_recurring_words_win_over_one_time_words(self):
+        for v in ("Subscription incl. setup", "Recurring (setup fee waived)",
+                  "Professional services retainer - monthly", "per month setup"):
+            self.assertEqual(m.charge_kind(v), "recurring", v)
+        for v in ("Services", "Professional services", "Advance"):
+            self.assertIsNone(m.charge_kind(v), v)
+        self.assertEqual(m.charge_kind("One-time setup"), "one_time")
+        d = self.won(book=[{"product": "Seat", "unit": "site/year", "list_price": "1200"}])
+        invs = self.monthly(charge_type="Subscription incl. setup")
+        self.assertEqual(m.reconcile([d], invs, POLICY, D(2026, 10, 31)), [])
+
+    def test_unit_with_other_words_is_assumed_recurring(self):
+        book = [{"product": "Seat", "unit": "per site (setup included)", "list_price": "1200"}]
+        notes = {}
+        d = m.build_deals([{"deal_id": "D1", "product": "Seat", "quantity": "10", "net_price": "1200",
+                            "status": "won", "contract_start": "2026-01-01", "term_months": "12",
+                            "payment_terms": "monthly"}], book, POLICY, notes)["D1"]
+        self.assertEqual(d["one_time"], 0)
+        self.assertEqual(notes["assumed_recurring"], ["Seat (per site (setup included))"])
+        ex = m.reconcile([d], self.monthly(2), POLICY, D(2026, 10, 31))
+        self.assertEqual([e["check"] for e in ex], ["year 1 underbilled"])
+        for unit in ("project", "setup fee", "one-time", "implementation project"):
+            self.assertTrue(m.is_one_time(None, unit, POLICY), unit)
+
+    def test_credit_note_without_a_period_cancels_a_recent_duplicate(self):
+        d = self.won()
+        invs = self.monthly() + [dict(self.monthly(1)[0], invoice_id="I01R"),
+                                 {"invoice_id": "CN1", "deal_id": "D1", "invoice_date": "2026-02-05", "amount": "1000",
+                                  "invoice_type": "credit note"}]
+        self.assertEqual(m.reconcile([d], invs, POLICY, D(2026, 10, 31)), [])
+
+    def test_credit_and_refund_match_whole_type_values_only(self):
+        d = self.won()
+        invs = self.monthly()
+        invs[2]["invoice_type"] = "Credit card payment"
+        invs[3]["invoice_type"] = "Non-refundable deposit"
+        self.assertEqual(m.reconcile([d], invs, POLICY, D(2026, 10, 31)), [])
+        for v in ("credit_note", "Credit Note", "credit memo", "Refund", "CN"):
+            self.assertTrue(m.is_credit(v), v)
+
+    def test_single_annual_amount_without_period_end_is_annual_prepay(self):
+        d = self.won()
+        invs = [{"invoice_id": "P1", "deal_id": "D1", "period_start": "2026-01-01", "amount": "12000"}]
+        self.assertEqual(m.reconcile([d], invs, POLICY, D(2026, 10, 31)), [])
 
 
 @unittest.skipUnless(os.path.exists(os.path.join(SAMPLE, "deals.csv")), "sample data not generated")

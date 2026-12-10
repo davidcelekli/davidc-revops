@@ -14,7 +14,9 @@ Writes to --out:
                           weekly agenda, recommendation candidates
   deal_risks.csv          open deals with at least one risk reason, ranked by amount x risk points
   forecast.csv            each forecast method's number with its basis
-  stage_conversion.csv    per-stage reach, skip share, conversion, win probability, median days
+  stage_conversion.csv    per-stage reach, skip share, conversion, win probability, median days, intervals
+  losses_by_reason.csv    lost deals by reason (and competitor), overall and per segment, source and owner
+  stage_path_diff.csv     won vs lost deals' stage moves over the same early window
   pipeline_summary.json   the numbers behind the report
 
 Missing inputs make the checks that need them "not assessed"; nothing is guessed.
@@ -27,6 +29,7 @@ import datetime as dt
 import json
 import math
 import os
+import random
 import re
 import statistics
 import sys
@@ -56,6 +59,7 @@ ALIASES = {
                        "economic_buyer_identified"],
     "contact_role": ["contact_role", "contact_roles", "primary_contact_role", "contact_title", "primary_contact_title"],
     "next_meeting": ["next_meeting_date", "next_meeting", "next_meeting_at"],
+    "competitor": ["competitor", "competitor_name", "primary_competitor", "lost_to", "lost_to_competitor"],
     # stage history
     "entered": ["entered_date", "entered", "entered_at", "date"],
     # close-date history
@@ -106,6 +110,11 @@ DEFAULT_CONFIG = {
     "push_reason_missing_flag": 0.5,
     "call_swing_flag": 0.25,
     "call_swing_min_calls": 3,
+    "small_sample_n": 30,
+    "path_window": 3,
+    "simulation_runs": 10000,
+    "simulation_seed": 7,
+    "tracking_signal_flag": 4.0,
     "stage_order": [],
     "lost_stage_words": ["disqualified", "dead", "cancelled", "canceled", "not won", "won't pursue", "unqualified",
                          "abandoned"],
@@ -140,9 +149,68 @@ def merge_config(user):
     return cfg
 
 
+# ---------- the user's own names ----------
+# Inside, a forecast category is always one of MEANINGS. The user's names only change what is read
+# (columns, forecast_categories) and what is shown (category_names). These keys are optional and absent by
+# default, so a run without them is unchanged. `--prep` proposes them from the user's own files.
+MEANINGS = ("commit", "best case", "pipeline", "omitted", "closed")
+LABEL_KEYS = ("columns", "forecast_categories", "category_names", "names")
+LABELS = {"columns": {}, "forecast_categories": {}, "category_names": {}}
+
+
+def cat_key(v):
+    return re.sub(r"[\s_-]+", " ", (v or "").strip().lower())
+
+
+def set_labels(cfg):
+    LABELS["columns"] = {norm_header(k): v for k, v in (cfg.get("columns") or {}).items()}
+    LABELS["forecast_categories"] = {cat_key(k): v for k, v in (cfg.get("forecast_categories") or {}).items()}
+    # "names" is the pack-wide key ({"Commit": "Will close"}); category_names is this skill's own spelling
+    LABELS["category_names"] = {**{cat_key(k): v for k, v in (cfg.get("names") or {}).items()},
+                                **dict(cfg.get("category_names") or {})}
+
+
+def check_labels(cfg):
+    for k in LABEL_KEYS:
+        if k in cfg and not isinstance(cfg[k], dict):
+            return f"{k} must be an object"
+    for head, canon in (cfg.get("columns") or {}).items():
+        if canon not in ALIASES:
+            return f"columns: '{head}' maps to '{canon}', which is not a field this skill reads (fields: {', '.join(sorted(ALIASES))})"
+    for val, meaning in (cfg.get("forecast_categories") or {}).items():
+        if meaning not in MEANINGS:
+            return f"forecast_categories: '{val}' maps to '{meaning}'; use one of {', '.join(MEANINGS)}"
+    seen = {}
+    both = {**{cat_key(k): v for k, v in (cfg.get("names") or {}).items()}, **(cfg.get("category_names") or {})}
+    for meaning, name in both.items():
+        if meaning not in MEANINGS:
+            return f"category_names: '{meaning}' is not a category meaning; use one of {', '.join(MEANINGS)}"
+        if not isinstance(name, str) or not name.strip():
+            return f"category_names: the name for '{meaning}' must be non-empty text"
+        other = cat_key(name)
+        if other in MEANINGS and other != meaning:
+            return f"category_names: '{name}' is the standard name of another category ({other}); pick a different name"
+        if other in seen:
+            return f"category_names: '{name}' is used for both '{seen[other]}' and '{meaning}'"
+        seen[other] = meaning
+    return None
+
+
+def method_name(method):
+    """A forecast method as the report shows it. The method itself stays fixed: dashboards look it up."""
+    return method.replace("roll-up: commit", "roll-up: " + nm("commit", "commit")) \
+        .replace("roll-up: best case", "roll-up: " + nm("best case", "best case"))
+
+
+def nm(meaning, default):
+    """The user's name for a category meaning, or the text this report has always used at that spot."""
+    return LABELS["category_names"].get(meaning, default)
+
+
 POSITIVE_INTS = ("scrub_trigger", "history_quarters", "min_stage_n", "segment_min_n", "median_min_n", "push_days", "repeat_push_count",
                  "commit_activity_days", "rep_commit_min_n", "commit_min_n", "bias_min_periods", "max_stages", "skip_min_n",
-                 "source_min_n", "call_swing_min_calls")
+                 "source_min_n", "call_swing_min_calls", "small_sample_n", "path_window", "simulation_runs",
+                 "simulation_seed")
 FRACTIONS = ("commit_close_goal", "commit_stage_min", "accuracy_goal", "bias_flag", "skip_flag", "swing_share",
              "alpha", "audit_missing_share", "source_concentration", "push_reason_missing_flag", "call_swing_flag")
 
@@ -167,6 +235,13 @@ def check_config(cfg):
             return "win_rate_basis must be 'narrow' or 'broad'"
         if float(cfg["rule_of_thumb_coverage"]) <= 0:
             return "rule_of_thumb_coverage must be positive"
+        if cfg["path_window"] < 2:
+            return "path_window must be 2 or more (a transition needs two stage entries)"
+        if float(cfg["tracking_signal_flag"]) <= 0:
+            return "tracking_signal_flag must be positive"
+        problem = check_labels(cfg)
+        if problem:
+            return problem
     except (KeyError, TypeError, ValueError) as e:
         return f"bad value ({e})"
     return None
@@ -211,8 +286,11 @@ def read_table(path, label=None, stats=None):
                 stats["encodings"].setdefault("cp1252", []).append(label)
     except OSError as e:
         raise InputError(f"could not read {path}: {e.strerror or e}")
-    chosen = {}
+    # The user's own column names (config "columns") win over the built-in aliases.
+    chosen = {canon: h for h, canon in LABELS["columns"].items() if h in head}
     for canon, names in ALIASES.items():
+        if canon in chosen:
+            continue
         hit = next((n for n in names if n in head), None)
         if hit:
             chosen[canon] = hit
@@ -393,21 +471,38 @@ def norm_status(status, stage, reason, cfg=None):
     return "open", False, not s
 
 
+STANDARD_CATEGORIES = {"commit": "commit", "committed": "commit", "best case": "best case", "bestcase": "best case",
+                       "upside": "best case", "most likely": "best case", "pipeline": "pipeline",
+                       "omitted": "omitted", "omit": "omitted", "closed": "closed", "closed won": "closed",
+                       "won": "closed"}
+NEGATED = re.compile(r"\b(un|non|not|no)\s?commit", re.I)
+
+
+def guess_category(s):
+    """(meaning, how) for a normalised category value without a config entry. how is 'standard' for a
+    standard name, 'guess' for a word match, or None when the value is left as its own category."""
+    if s in STANDARD_CATEGORIES:
+        return STANDARD_CATEGORIES[s], "standard"
+    if "commit" in s and not NEGATED.search(s):   # "Uncommitted" and "Non-commit" are not Commit
+        return "commit", "guess"
+    if "best" in s or "upside" in s or "most likely" in s:
+        return "best case", "guess"
+    if "omit" in s:
+        return "omitted", "guess"
+    if "closed" in s or s == "won":
+        return "closed", "guess"
+    if "pipe" in s:
+        return "pipeline", "guess"
+    return s, None
+
+
 def norm_category(c):
-    s = re.sub(r"[\s_-]+", " ", (c or "").strip().lower())
+    s = cat_key(c)
     if not s:
         return ""
-    if "commit" in s:
-        return "commit"
-    if "best" in s or "upside" in s or "most likely" in s:
-        return "best case"
-    if "omit" in s:
-        return "omitted"
-    if "closed" in s or s == "won":
-        return "closed"
-    if "pipe" in s:
-        return "pipeline"
-    return s
+    if s in LABELS["forecast_categories"]:
+        return LABELS["forecast_categories"][s]
+    return guess_category(s)[0]
 
 
 OPP_DATES = ("created", "close_date", "original_close_date", "next_step_date", "last_activity", "stage_entered",
@@ -439,7 +534,8 @@ def load_deals(rows, cfg, stats):
             "next_step_date": dates["next_step_date"][i], "last_activity": dates["last_activity"][i],
             "probability": prob[i], "stage_entered": dates["stage_entered"][i],
             "contact_role": r.get("contact_role", ""), "decision_maker": r.get("decision_maker", ""),
-            "next_meeting": dates["next_meeting"][i]})
+            "next_meeting": dates["next_meeting"][i], "loss_reason": r.get("loss_reason", ""),
+            "competitor": r.get("competitor", "")})
         if _text(r.get("status")) in ("", "closed") and status == "lost" and not is_lost_text(r.get("stage"), cfg) \
                 and not NO_DECISION.search(r.get("stage") or "") and _text(r.get("stage")) in ("closed", ""):
             bare_closed += 1
@@ -579,6 +675,11 @@ def stage_table(hist, deals_by_id, order, cfg):
             "conversion_to_next": round(reached[nxt] / reached[s], 3) if nxt and reached[s] else None,
             "win_probability": round(won[s] / reached[s], 3) if reached[s] else None,
             "trusted": reached[s] >= cfg["min_stage_n"]})
+        conv = ci(reached[nxt], reached[s]) if nxt else (None, None)
+        winp = ci(won[s], reached[s])
+        rows[-1].update({"conversion_n": reached[s] if nxt else None, "conversion_low": conv[0], "conversion_high": conv[1],
+                         "win_probability_low": winp[0], "win_probability_high": winp[1],
+                         "small_sample": reached[s] < cfg["small_sample_n"]})
     return rows
 
 
@@ -613,6 +714,46 @@ def stage_medians(hist, deals_by_id, order, cfg):
     return med
 
 
+def km_quantiles(obs):
+    """Kaplan-Meier (product-limit) estimate from [(days, event)], event False = still open (censored).
+    median / p75: the first day the share not yet done falls to 50% / 25%; None when not reached."""
+    out = {"n": len(obs), "events": sum(1 for _, e in obs if e), "censored": sum(1 for _, e in obs if not e),
+           "median": None, "p75": None}
+    at_risk, surv = len(obs), 1.0
+    by_day = defaultdict(lambda: [0, 0])
+    for t, e in obs:
+        by_day[t][0 if e else 1] += 1
+    for t in sorted(by_day):
+        done, cens = by_day[t]
+        if done:
+            surv *= 1 - done / at_risk
+            if out["median"] is None and surv <= 0.5:
+                out["median"] = t
+            if out["p75"] is None and surv <= 0.25:
+                out["p75"] = t
+        at_risk -= done + cens
+    return out
+
+
+def stage_time_km(hist, deals_by_id, as_of):
+    """{stage: km_quantiles} over every visit: a visit ends at the next stage entry or a closed deal's close
+    date; an open deal's current visit is censored at the as-of date."""
+    obs = defaultdict(list)
+    for oid, entries in hist.items():
+        d = deals_by_id.get(oid)
+        if not d:
+            continue
+        seq = [e for i, e in enumerate(entries) if i == 0 or e[0] != entries[i - 1][0]]
+        for i, (s, start) in enumerate(seq):
+            if i + 1 < len(seq):
+                obs[s].append(((seq[i + 1][1] - start).days, True))
+            elif d["status"] != "open" and d["close"] and d["close"] >= start:
+                obs[s].append(((d["close"] - start).days, True))
+            elif d["status"] == "open" and as_of >= start:
+                obs[s].append(((as_of - start).days, False))
+    return {s: km_quantiles(v) for s, v in obs.items()}
+
+
 def aging_level(days, median, cfg):
     if days is None or not median:
         return ""
@@ -621,6 +762,23 @@ def aging_level(days, median, cfg):
 
 
 # ---------- metrics ----------
+
+def wilson(x, n, z=1.96):
+    """95% Wilson score interval for x successes in n trials; None when n is 0."""
+    if not n:
+        return None
+    p = x / n
+    den = 1 + z * z / n
+    mid = (p + z * z / (2 * n)) / den
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return max(0.0, mid - half), min(1.0, mid + half)
+
+
+def ci(x, n):
+    """(low, high) of the Wilson interval, rounded for output; (None, None) when n is 0."""
+    w = wilson(x, n)
+    return (round(w[0], 4), round(w[1], 4)) if w else (None, None)
+
 
 def win_rates(closed, cfg, nd_known):
     won = [d for d in closed if d["status"] == "won"]
@@ -639,6 +797,12 @@ def win_rates(closed, cfg, nd_known):
     out["used"] = basis
     out["used_count"] = out[basis]
     out["used_value"] = out[basis + "_value"]
+    sizes = {"narrow": len(won) + len(lost), "broad": len(won) + len(lost) + len(nd) if nd_known else None}
+    for k in ("narrow", "broad", "used"):
+        n = sizes[basis if k == "used" else k]
+        out[k + "_n"] = n
+        out[k + "_low"], out[k + "_high"] = ci(len(won), n or 0)
+    out["used_small_sample"] = (out["used_n"] or 0) < cfg["small_sample_n"]
     return out
 
 
@@ -739,7 +903,7 @@ def category_rates(closed):
         if c and c not in ("closed", "omitted"):
             by[c][0] += d["status"] == "won"
             by[c][1] += 1
-    return {c: {"rate": w / n, "n": n, "won": w} for c, (w, n) in by.items() if n}
+    return {c: dict(zip(("rate", "n", "won", "low", "high"), (w / n, n, w) + ci(w, n))) for c, (w, n) in by.items() if n}
 
 
 def biased_basis(basis):
@@ -771,9 +935,9 @@ def forecast(won_to_date, open_q, stage_prob, cat_rates, conversion, conversion_
     n_best = sum(d["category"] == "best case" for d in open_q)
     add("closed won to date", won_to_date, "won deals closed in the period so far", 0)
     add("rep roll-up: commit", won_to_date + commit if has_cat else None,
-        "closed won + open deals marked Commit", n_commit)
+        f"closed won + open deals marked {nm('commit', 'Commit')}", n_commit)
     add("rep roll-up: best case", won_to_date + commit + best if has_cat else None,
-        "closed won + Commit + Best case (cumulative)", n_commit + n_best)
+        f"closed won + {nm('commit', 'Commit')} + {nm('best case', 'Best case')} (cumulative)", n_commit + n_best)
     add("rep call", rep_call, "sum of each rep's latest call for the period", None)
     sw, missing, note = None, {}, ""
     if stage_prob:
@@ -841,6 +1005,96 @@ def two_proportion_p(x1, n1, x2, n2):
     return math.erfc(abs(z) / math.sqrt(2))
 
 
+def loss_reasons(lost, group_keys, competitor_known, cfg=None):
+    """Lost deals by reason (and competitor, when the export has that column). 'all' rows: count, amount and
+    share of all losses. Group rows (one per group_keys value, e.g. segment): the reason's share of that group's
+    losses against its pooled share everywhere else, as 'N of M', the difference and a two-proportion p-value."""
+    cfg = cfg or DEFAULT_CONFIG
+
+    def key(d):
+        reason = d.get("loss_reason") or ("No decision" if d.get("no_decision") else "(blank)")
+        return reason, (d.get("competitor") or "") if competitor_known else ""
+
+    total, total_amt = len(lost), math.fsum(map(amt, lost))
+    count, amount = Counter(key(d) for d in lost), defaultdict(float)
+    for d in lost:
+        amount[key(d)] += amt(d)
+    rows = []
+    for k in sorted(count, key=lambda k: (-count[k], k)):
+        rows.append({"group_by": "all", "group": "all", "reason": k[0], "competitor": k[1], "lost_count": count[k],
+                     "lost_amount": round(amount[k], 2), "share": round(count[k] / total, 4),
+                     "share_text": f"{count[k]} of {total}",
+                     "amount_share": round(amount[k] / total_amt, 4) if total_amt else None})
+    for gk in group_keys:
+        groups = defaultdict(list)
+        for d in lost:
+            groups[d.get(gk) or "(blank)"].append(d)
+        for g in sorted(groups):
+            m_, here = len(groups[g]), Counter(key(d) for d in groups[g])
+            for k in sorted(here, key=lambda k: (-here[k], k)):
+                n_, rest_n, rest_m = here[k], count[k] - here[k], total - m_
+                share, rest = n_ / m_, (rest_n / rest_m if rest_m else None)
+                rows.append({"group_by": gk, "group": g, "reason": k[0], "competitor": k[1], "lost_count": n_,
+                             "lost_amount": round(math.fsum(amt(d) for d in groups[g] if key(d) == k), 2),
+                             "share": round(share, 4), "share_text": f"{n_} of {m_}",
+                             "rest_share": None if rest is None else round(rest, 4),
+                             "rest_text": f"{rest_n} of {rest_m}" if rest_m else "",
+                             "differential": None if rest is None else round(share - rest, 4),
+                             "p_value": two_proportion_p(n_, m_, rest_n, rest_m),
+                             "small_sample": m_ < cfg["small_sample_n"]})
+    return rows
+
+
+def path_diff(hist, deals_by_id, ids, k, cfg):
+    """Won vs lost over the same early window: each closed deal's first k stage entries, counted only for deals
+    with at least k + 1 entries, so the stage a deal closed from never enters the window (leakage guard) and
+    both groups are compared over the same number of steps. Per transition: share of won and of lost deals
+    that made it, the difference, Wilson intervals and a two-proportion p-value."""
+    seen = {"won": Counter(), "lost": Counter()}
+    size = Counter()
+    short = 0
+    for oid in sorted(ids):
+        d, entries = deals_by_id.get(oid), hist.get(oid)
+        if not d or d["status"] not in ("won", "lost") or not entries:
+            continue
+        names = [s for i, (s, _) in enumerate(entries) if i == 0 or s != entries[i - 1][0]]
+        if len(names) < k + 1:
+            short += 1
+            continue
+        size[d["status"]] += 1
+        window = names[:k]
+        for t in {(a, b) for a, b in zip(window, window[1:])}:
+            seen[d["status"]][t] += 1
+    rows = []
+    wn, ln = size["won"], size["lost"]
+    for t in set(seen["won"]) | set(seen["lost"]):
+        w, l_ = seen["won"][t], seen["lost"][t]
+        ws, ls = (w / wn if wn else None), (l_ / ln if ln else None)
+        wl, ll = ci(w, wn), ci(l_, ln)
+        rows.append({"transition": f"{t[0]} -> {t[1]}", "won_count": w, "won_n": wn,
+                     "won_share": None if ws is None else round(ws, 4), "lost_count": l_, "lost_n": ln,
+                     "lost_share": None if ls is None else round(ls, 4),
+                     "difference": None if ws is None or ls is None else round(ws - ls, 4), "n": w + l_,
+                     "won_low": wl[0], "won_high": wl[1], "lost_low": ll[0], "lost_high": ll[1],
+                     "p_value": two_proportion_p(w, wn, l_, ln),
+                     "small_sample": min(wn, ln) < cfg["small_sample_n"]})
+    rows.sort(key=lambda r: (-abs(r["difference"] or 0), r["transition"]))
+    return rows, {"won": wn, "lost": ln, "excluded_short": short, "window": k}
+
+
+def simulate(won_to_date, items, runs, seed):
+    """Seeded Monte Carlo: in each run every open deal (id, amount, probability) wins with its probability.
+    Deals are taken in ID order, so the result never depends on row order. P10/P50/P90 by nearest rank."""
+    rng = random.Random(seed)
+    deals_ = sorted(items)
+    totals = sorted(won_to_date + math.fsum(a for _, a, p in deals_ if rng.random() < p) for _ in range(runs))
+
+    def q(x):
+        return round(totals[max(0, math.ceil(x * runs) - 1)], 2)
+    return {"p10": q(0.1), "p50": q(0.5), "p90": q(0.9), "mean": round(math.fsum(totals) / runs, 2),
+            "runs": runs, "seed": seed, "open_deals": len(deals_)}
+
+
 def latest_calls(calls):
     """One call per rep and period: the one with the latest call date; on the same date, the higher call
     (so the result never depends on row order)."""
@@ -881,10 +1135,14 @@ def rep_accuracy(calls, actual, completed, cfg):
             (same_sign or (half is not None and abs(b) > half))
         verdict = ("over-optimistic" if b > 0 else "under-calling") if clear else \
             "no clear bias yet" if abs(b) > cfg["bias_flag"] or n < cfg["bias_min_periods"] else "within the bias limit"
+        errors = [f - a for a, f in pairs]
+        mad = statistics.mean(abs(e) for e in errors)
+        ts = round(math.fsum(errors) / mad, 2) if mad else 0.0
         reps.append({"owner": rep, "periods": n, "accuracy": round(statistics.mean(accs), 4), "bias": round(b, 4),
                      "interval": None if half is None else [round(b - half, 4), round(b + half, 4)],
                      "wape": round(sum(abs(a - f) for a, f in pairs) / sum(a for a, _ in pairs), 4),
-                     "verdict": verdict, "over_optimistic": clear and b > 0, "under_calling": clear and b < 0})
+                     "verdict": verdict, "over_optimistic": clear and b > 0, "under_calling": clear and b < 0,
+                     "tracking_signal": ts, "tracking_flag": abs(ts) > cfg["tracking_signal_flag"]})
     return {"reps": reps, "team_bias": round((tf - ta) / ta, 4) if ta else None,
             "team_accuracy": round(1 - abs(ta - tf) / ta, 4) if ta else None, "skipped_zero_actual": skipped_zero}
 
@@ -919,7 +1177,9 @@ def group_win_rates(closed, key, cfg, nd_known):
     for g in sorted(groups):
         w = win_rates(groups[g], cfg, nd_known)
         out.append({"group": g, "n": len(groups[g]), "won": w["won"], "win_rate": w["used_count"],
-                    "win_rate_value": w["used_value"], "enough": len(groups[g]) >= cfg["source_min_n"]})
+                    "win_rate_value": w["used_value"], "enough": len(groups[g]) >= cfg["source_min_n"],
+                    "rate_n": w["used_n"], "low": w["used_low"], "high": w["used_high"],
+                    "small_sample": (w["used_n"] or 0) < cfg["small_sample_n"]})
     return out
 
 
@@ -1000,11 +1260,31 @@ def signed(x):
     return "0%" if abs(x) < 0.005 else f"{x:+.0%}"
 
 
+def safe_cell(v):
+    """A text cell a spreadsheet would read as a formula (starts with = + - @, tab or CR) gets a leading '.
+    Numbers are left alone."""
+    return "'" + v if isinstance(v, str) and v[:1] in ("=", "+", "-", "@", "\t", "\r") else v
+
+
+def ci_txt(low, high, n, small_n):
+    """'95% CI 23-30%, n=568', with 'small sample' under small_n."""
+    if low is None:
+        return f"n={n or 0}"
+    return f"95% CI {low:.0%}-{high:.0%}, n={n}" + ("; small sample" if n < small_n else "")
+
+
+def in_cell(rate, low, high, n, small_n):
+    """A rate with its interval for a table cell: '20% (17-23%)', marked when the sample is small."""
+    if rate is None:
+        return "-"
+    return f"{rate:.0%} ({low:.0%}-{high:.0%})" + (" small sample" if n is not None and n < small_n else "")
+
+
 def write_csv(path, rows, fields):
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
-        w.writerows(rows)
+        w.writerows({k: safe_cell(v) for k, v in r.items()} for r in rows)
 
 
 def err(msg, **extra):
@@ -1033,6 +1313,142 @@ QUESTIONS = {
 }
 
 
+# ---------- prep: learn the user's own names before the first run ----------
+
+PREP_FILES = (("opportunities", "opportunities"), ("targets", "targets"), ("stage_history", "stage history"),
+              ("close_date_history", "close-date history"), ("snapshots", "snapshots"),
+              ("forecast_calls", "forecast calls"))
+PROFILE_FIELDS = ("forecast_category", "segment", "stage", "status", "source")
+
+
+def suggest_field(header):
+    """The field an unmatched header most likely holds, or None. Only a close spelling of a known alias counts."""
+    import difflib
+    names = {n: canon for canon, ns in ALIASES.items() for n in ns}
+    hit = difflib.get_close_matches(header, list(names), n=1, cutoff=0.8)
+    if hit:
+        return names[hit[0]]
+    words = set(header.split("_"))
+    abbrev = {"fcst": "forecast_category", "cat": "forecast_category", "seg": "segment", "amt": "amount",
+              "acv": "amount", "arr": "amount", "close": "close_date", "owner": "owner", "rep": "owner"}
+    for w, canon in abbrev.items():
+        if w in words:
+            return canon
+    return None
+
+
+def headers_as_written(path):
+    """{normalised header: header as the file writes it}, for proposing columns in the user's spelling."""
+    try:
+        if path.lower().endswith((".xlsx", ".xlsm")):
+            import openpyxl
+            ws = openpyxl.load_workbook(path, read_only=True, data_only=True).active
+            first = next(ws.iter_rows(values_only=True), ())
+        else:
+            with open(path, newline="", encoding="utf-8-sig", errors="replace") as fh:
+                first = next(csv.reader(fh), [])
+    except Exception:   # the read above already reported any problem with the file
+        return {}
+    return {norm_header(str(h)): str(h).strip() for h in first if h is not None}
+
+
+def prep(a):
+    """Profile the files and propose a config in the user's own names. Deterministic; changes nothing.
+    The agent running the skill reviews the proposal (and asks the user about anything unclear) before the run."""
+    os.makedirs(a.out, exist_ok=True)
+    files, values = {}, {f: Counter() for f in PROFILE_FIELDS}
+    proposed_cols, written = {}, {}
+    for key, label in PREP_FILES:
+        path = getattr(a, key, None)
+        if not path:
+            continue
+        stats = new_stats()
+        rows = read_table(path, key, stats)
+        found = sorted(columns(rows))
+        unmatched = stats["unmatched"].get(key, [])
+        written.update(headers_as_written(path))
+        sugg = {h: suggest_field(h) for h in unmatched}
+        for h, canon in sugg.items():
+            if canon and canon not in found and canon not in proposed_cols.values():
+                proposed_cols[h] = canon
+        files[key] = {"file": os.path.basename(path), "rows": len(rows), "fields_found": found,
+                      "headers_not_matched": unmatched, "suggested": {h: c for h, c in sugg.items() if c}}
+    # Read the values again with the proposed column names applied, so a renamed column still gets profiled.
+    given = dict(LABELS["columns"])
+    LABELS["columns"] = {**proposed_cols, **given}
+    for key in ("opportunities", "snapshots"):
+        if getattr(a, key, None):
+            for r in read_table(getattr(a, key), key):
+                for f in PROFILE_FIELDS:
+                    if r.get(f):
+                        values[f][r[f]] += 1
+    LABELS["columns"] = given
+    # Each distinct forecast category, what it is taken to mean, and how sure that is.
+    cats, mapping, by_meaning = [], {}, defaultdict(Counter)
+    for raw, n in sorted(values["forecast_category"].items(), key=lambda x: (-x[1], x[0])):
+        k = cat_key(raw)
+        if k in LABELS["forecast_categories"]:
+            meaning, how = LABELS["forecast_categories"][k], "config"
+        else:
+            meaning, how = guess_category(k)
+            if how is None:
+                meaning = None
+        cats.append({"value": raw, "deals": n, "meaning": meaning, "how": how or "unmapped"})
+        if meaning:
+            mapping[raw] = meaning
+            if meaning != "closed":
+                by_meaning[meaning][raw] += n
+    # Show each meaning under the user's most common name for it.
+    names = {m: c.most_common(1)[0][0] for m, c in sorted(by_meaning.items())}
+    names.update(LABELS["category_names"])
+    proposal = {}
+    if proposed_cols or LABELS["columns"]:
+        # under the header as the file writes it ("Fcst Cat"); the run reads either spelling
+        proposal["columns"] = {**{written.get(h, h): c for h, c in proposed_cols.items()},
+                               **{h: c for h, c in LABELS["columns"].items()}}
+    if mapping:
+        proposal["forecast_categories"] = mapping
+    if names:
+        proposal["category_names"] = names
+    open_q = [c for c in cats if c["how"] in ("guess", "unmapped")]
+    out = {"files": files, "forecast_categories": cats,
+           "values": {f: dict(sorted(values[f].items(), key=lambda x: (-x[1], x[0]))[:40]) for f in PROFILE_FIELDS
+                      if f != "forecast_category"},
+           "proposed_config": proposal,
+           "to_confirm": [f"forecast category '{c['value']}' ({c['deals']} rows): "
+                          + (f"read as {c['meaning']} from its wording" if c["meaning"] else "meaning unknown")
+                          for c in open_q] +
+                         [f"column '{written.get(h, h)}' read as {c}" for h, c in proposed_cols.items()]}
+    with open(os.path.join(a.out, "prep.json"), "w", encoding="utf-8") as fh:
+        json.dump(out, fh, indent=2)
+    with open(os.path.join(a.out, "config.proposed.json"), "w", encoding="utf-8") as fh:
+        json.dump(proposal, fh, indent=2)
+    L = ["# Prep: your data, in your words", "",
+         "Nothing was analysed yet. This lists what the files call things, so the run can use your names.", "",
+         "## Forecast categories", ""]
+    if cats:
+        L += ["| Your value | Rows (opportunities + snapshots) | Read as | How |", "|---|---|---|---|"]
+        L += [f"| {c['value']} | {c['deals']} | {c['meaning'] or '(own category)'} | {c['how']} |" for c in cats]
+    else:
+        L.append("No forecast category column found.")
+    L += ["", "## Columns", ""]
+    for key, f in files.items():
+        L.append(f"- {key} ({f['file']}, {f['rows']} rows): read {', '.join(f['fields_found']) or 'nothing'}"
+                 + (f"; not matched: {', '.join(f['headers_not_matched'])}" if f["headers_not_matched"] else ""))
+    for f in ("segment", "stage"):
+        if out["values"].get(f):
+            L += ["", f"## {f.capitalize()} values (used as written)", "",
+                  ", ".join(f"{v} ({n})" for v, n in out["values"][f].items())]
+    L += ["", "## To confirm before the run", ""]
+    L += [f"- {t}" for t in out["to_confirm"]] or ["- Nothing: every value matched a standard name or your config."]
+    with open(os.path.join(a.out, "prep.md"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join(L) + "\n")
+    print(json.dumps({"ok": True, "prep": os.path.join(a.out, "prep.md"),
+                      "proposed_config": os.path.join(a.out, "config.proposed.json"),
+                      "to_confirm": len(out["to_confirm"])}))
+    return 0
+
+
 def main():
     try:
         return run()
@@ -1045,7 +1461,7 @@ def main():
 def run():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--opportunities", required=True)
-    ap.add_argument("--targets", required=True)
+    ap.add_argument("--targets")
     ap.add_argument("--stage-history")
     ap.add_argument("--close-date-history")
     ap.add_argument("--snapshots")
@@ -1053,6 +1469,8 @@ def run():
     ap.add_argument("--as-of")
     ap.add_argument("--fiscal-year-start", type=int)
     ap.add_argument("--config")
+    ap.add_argument("--prep", action="store_true",
+                    help="profile the files and propose a config in the user's own names, then stop")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -1069,6 +1487,14 @@ def run():
     problem = check_config(cfg)
     if problem:
         return err(f"config: {problem}")
+    set_labels(cfg)
+    if "names" in cfg:   # recorded under one key, which the dashboards read
+        cfg.pop("names")
+        cfg["category_names"] = dict(LABELS["category_names"])
+    if a.prep:
+        return prep(a)
+    if not a.targets:
+        return err("--targets is required (only --prep runs without it)")
     fy = int(cfg["fiscal_year_start_month"])
 
     stats = new_stats()
@@ -1270,9 +1696,24 @@ def run():
     won_hist = [d for d in closed if d["status"] == "won"]
     cycle = statistics.median([(d["close"] - d["created"]).days for d in won_hist if d["created"]]) \
         if any(d["created"] for d in won_hist) else None
+    # Kaplan-Meier time to win: won deals closed in the window are events; open deals are censored at their age
+    ttw = km_quantiles([((d["close"] - d["created"]).days, True) for d in won_hist if d["created"]] +
+                       [((as_of - d["created"]).days, False) for d in live if d["created"]])
+    ttw["won_only_median"] = cycle
+    ttw["small_sample"] = ttw["n"] < cfg["small_sample_n"]
+
+    # ----- losses by reason -----
+    lost_all = [d for d in closed_all if d["status"] == "lost"]
+    competitor_known = "competitor" in found
+    loss_rows = None
+    if "loss_reason" in found or competitor_known:
+        loss_rows = loss_reasons(lost_all, [k for k in ("segment", "source", "owner") if k in found], competitor_known, cfg)
+    else:
+        not_assessed.append("Losses by reason: no loss reason or competitor column.")
 
     # ----- stage conversion -----
     stab, medians, stage_prob, prob_conflicts = [], {}, None, []
+    pdiff, pmeta = [], None
     crm_by_stage = defaultdict(list)
     for d in live:
         if d["probability"] is not None:
@@ -1283,12 +1724,16 @@ def run():
         hist_window = {k: v for k, v in hist.items() if k in closed_ids or by_id.get(k, {}).get("status") == "open"}
         stab = stage_table(hist_window, by_id, order, cfg)
         medians = stage_medians(hist_window, by_id, order, cfg)
+        skm = stage_time_km(hist_window, by_id, as_of)
         stage_prob = {r["stage"]: r["win_probability"] for r in stab if r["win_probability"] is not None}
         for r in stab:
             r["median_days"] = medians.get((r["stage"], None))
             ods = [d for d in live if d["stage"] == r["stage"]]
             r["open_deals"] = len(ods)
             r["open_amount"] = math.fsum(map(amt, ods))
+            k_ = skm.get(r["stage"], km_quantiles([]))
+            r.update(km_median_days=k_["median"], km_p75_days=k_["p75"], km_n=k_["n"], km_censored=k_["censored"])
+        pdiff, pmeta = path_diff(hist, by_id, closed_ids, cfg["path_window"], cfg)
         prob_src = "own history (stage history file)"
         prob_label = "stage's historical win probability (from your stage history)"
     elif crm_prob:
@@ -1301,6 +1746,8 @@ def run():
     else:
         prob_src = prob_label = None
         not_assessed.append("Stage conversion, days in stage and the stage-weighted forecast: no stage history.")
+    if not hist:
+        not_assessed.append("Won vs lost stage paths: no stage history.")
 
     hist_not_rising = not_rising(order, {r["stage"]: r["win_probability"] for r in stab}) if stab else None
     for r in stab:
@@ -1439,7 +1886,8 @@ def run():
         enough = len(cl) >= cfg["segment_min_n"]
         vel.append({"segment": seg or "all", "open_deals": len(op), "avg_won": avg, "win_rate": w["used_count"],
                     "cycle_days": cyc, "closed_n": len(cl), "enough": enough,
-                    "velocity_per_day": velocity(len(op), avg, w["used_count"], cyc) if enough else None})
+                    "velocity_per_day": velocity(len(op), avg, w["used_count"], cyc) if enough else None,
+                    "win_rate_n": w["used_n"], "win_rate_low": w["used_low"], "win_rate_high": w["used_high"]})
     nn = net_new(deals, hist_labels + [cur_label], fy)
 
     # ----- aging -----
@@ -1506,6 +1954,7 @@ def run():
             pv = two_proportion_p(xp, len(p_), xo, len(np_))
             slippage["historical"] = {"pushed_n": len(p_), "pushed_win": xp / len(p_), "other_n": len(np_),
                                       "other_win": xo / len(np_), "p_value": pv,
+                                      "pushed_interval": list(ci(xp, len(p_))), "other_interval": list(ci(xo, len(np_))),
                                       "verdict": ("no clear difference" if pv is None or pv >= cfg["alpha"] else
                                                   "pushed deals win less" if xp / len(p_) < xo / len(np_) else
                                                   "pushed deals win more")}
@@ -1533,15 +1982,17 @@ def run():
             if rr and rr["n"] >= cfg["rep_commit_min_n"]:
                 rep_rates[rep] = rr
         cq = {"rate": crates["commit"]["rate"], "n": crates["commit"]["n"],
+              "low": crates["commit"]["low"], "high": crates["commit"]["high"],
               "enough": crates["commit"]["n"] >= cfg["commit_min_n"],
               "below_goal": crates["commit"]["rate"] < cfg["commit_close_goal"] and crates["commit"]["n"] >= cfg["commit_min_n"],
               "source": "category at last snapshot before close" if snap_dates else
               "forecast category still on the closed deal, so approximate",
-              "reps": {k: {"rate": round(v["rate"], 3), "n": v["n"]} for k, v in rep_rates.items()}}
+              "reps": {k: {"rate": round(v["rate"], 3), "n": v["n"], "low": v["low"], "high": v["high"]}
+                       for k, v in rep_rates.items()}}
     elif closed:
-        not_assessed.append("Commit close rate: closed deals carry no Commit category (export shows only Closed or nothing).")
+        not_assessed.append(f"{nm('commit', 'Commit')} close rate: closed deals carry no {nm('commit', 'Commit')} category (export shows only Closed or nothing).")
     else:
-        not_assessed.append("Commit close rate: no closed deals in the history window.")
+        not_assessed.append(f"{nm('commit', 'Commit')} close rate: no closed deals in the history window.")
 
     # ----- forecast -----
     calls = []
@@ -1569,6 +2020,25 @@ def run():
                      crates or None, fc_conv, fc_basis, rep_call if key == "current" else None,
                      prob_label or "stage's historical win probability")
         f["period"] = lab
+        # simulated range: each open deal wins with its historical stage (else category) win probability
+        sim_rates, sim_by = None, None
+        if stage_prob and prob_src.startswith("own"):
+            sim_rates, sim_by = stage_prob, "stage"
+        elif crates and has_cat:
+            sim_rates, sim_by = {c: v["rate"] for c, v in crates.items()}, "category"
+        f["simulation"] = None
+        if sim_rates is not None:
+            sim = simulate(won_q, [(d["id"], amt(d), sim_rates.get(d[sim_by], 0.0)) for d in oq],
+                           cfg["simulation_runs"], cfg["simulation_seed"])
+            miss = [d for d in oq if d[sim_by] not in sim_rates]
+            sim.update(by=sim_by, unrated=len(miss))
+            f["simulation"] = sim
+            f["rows"].append({"method": "simulated (P50)", "amount": sim["p50"], "open_deals": len(oq), "p10": sim["p10"],
+                              "p90": sim["p90"],
+                              "basis": f"closed won + {sim['runs']:,} seeded runs (seed {sim['seed']}) in which each open deal "
+                                       f"wins with its {sim_by}'s historical win probability; P10 {money(sim['p10'])}, "
+                                       f"P90 {money(sim['p90'])}; not back-tested; not in the point estimate"
+                                       + (f"; {len(miss)} open deals have no rate and never win" if miss else "")})
         if stage_prob is not None and key == "current":
             f["gap_drivers"] = sorted(
                 ({"id": d["id"], "account": d["account"], "owner": d["owner"], "stage": d["stage"], "amount": amt(d),
@@ -1602,7 +2072,7 @@ def run():
     activity_known = "last_activity" in found
     nextstep_known = bool({"next_step", "next_step_date"} & found)
     if not activity_known:
-        not_assessed.append("Commit deals with no recent activity: no last activity date column.")
+        not_assessed.append(f"{nm('commit', 'Commit')} deals with no recent activity: no last activity date column.")
     if not nextstep_known:
         not_assessed.append("Next step checks: no next step or next step date column.")
     dm_flag_known, dm_role_known, meet_known = "decision_maker" in found, "contact_role" in found, "next_meeting" in found
@@ -1610,7 +2080,7 @@ def run():
     if not dm_known:
         not_assessed.append("No decision-maker contact: no contact role or title column, and no decision-maker column.")
     if not meet_known:
-        not_assessed.append("Commit with no next meeting: no next meeting date column.")
+        not_assessed.append(f"{nm('commit', 'Commit')} with no next meeting: no next meeting date column.")
     dm_words = [w.lower() for w in cfg["decision_maker_words"]]
     risks = []
     for d in open_deals:
@@ -1637,18 +2107,18 @@ def run():
         if d["category"] == "commit":
             if activity_known and not d["activity_unknown"] and (not d["last_activity"] or (as_of - d["last_activity"]).days > cfg["commit_activity_days"]):
                 days = (as_of - d["last_activity"]).days if d["last_activity"] else None
-                reasons.append(("commit_quiet", f"commit with no activity in {days} days" if days is not None
-                                else "commit with no recorded activity"))
+                reasons.append(("commit_quiet", f"{nm('commit', 'commit')} with no activity in {days} days" if days is not None
+                                else f"{nm('commit', 'commit')} with no recorded activity"))
             if cq and cq["enough"]:
                 rr = cq["reps"].get(d["owner"])
-                rate, who = (rr["rate"], f"{d['owner']}'s commit deals") if rr else (cq["rate"], "commit deals here")
+                rate, who = (rr["rate"], f"{d['owner']}'s {nm('commit', 'commit')} deals") if rr else (cq["rate"], f"{nm('commit', 'commit')} deals here")
                 if rate < cfg["commit_close_goal"]:
-                    reasons.append(("commit_weak_rate", f"commit, but {who} have closed at {rate:.0%} "
+                    reasons.append(("commit_weak_rate", f"{nm('commit', 'commit')}, but {who} have closed at {rate:.0%} "
                                                         f"(goal {cfg['commit_close_goal']:.0%}+)"))
             if p_stage is not None and p_stage < cfg["commit_stage_min"]:
-                reasons.append(("commit_early_stage", f"commit at a stage that has won {p_stage:.0%} of the time"))
+                reasons.append(("commit_early_stage", f"{nm('commit', 'commit')} at a stage that has won {p_stage:.0%} of the time"))
             if meet_known and (not d["next_meeting"] or d["next_meeting"] < as_of):
-                reasons.append(("commit_no_meeting", "commit with no next meeting booked"))
+                reasons.append(("commit_no_meeting", f"{nm('commit', 'commit')} with no next meeting booked"))
         if dm_known and d["category"] in ("commit", "best case"):
             flag = _text(d["decision_maker"])
             role = _text(d["contact_role"])
@@ -1660,7 +2130,7 @@ def run():
             score = sum(pts.get(k, 1) for k, _ in reasons)
             top = max(reasons, key=lambda r: pts.get(r[0], 1))[0]
             risks.append({"opportunity_id": d["id"], "account": d["account"], "owner": d["owner"],
-                          "segment": d["segment"], "stage": d["stage"], "forecast_category": d["category"],
+                          "segment": d["segment"], "stage": d["stage"], "forecast_category": nm(d["category"], d["category"]),
                           "amount": amt(d), "close_date": d["close"].isoformat() if d["close"] else "",
                           "risk_points": score, "risk_value": round(amt(d) * score, 2),
                           "reasons": "; ".join(t for _, t in reasons), "review_question": QUESTIONS[top],
@@ -1688,17 +2158,26 @@ def run():
             frows.append({"period": f["period"], "method": r["method"],
                           "amount": "" if r["amount"] is None else r["amount"],
                           "open_deals": "" if r["open_deals"] is None else r["open_deals"],
-                          "basis": r["basis"] if r["amount"] is not None else "not assessed"})
+                          "basis": r["basis"] if r["amount"] is not None else "not assessed",
+                          "p10": r.get("p10", ""), "p90": r.get("p90", "")})
         frows.append({"period": f["period"], "method": "range low (commit)", "amount": "" if f["low"] is None else f["low"],
-                      "basis": "rep roll-up commit"})
+                      "basis": f"rep roll-up {nm('commit', 'commit')}"})
         frows.append({"period": f["period"], "method": "range high (best case)", "amount": "" if f["high"] is None else f["high"],
-                      "basis": "rep roll-up best case"})
+                      "basis": f"rep roll-up {nm('best case', 'best case')}"})
         frows.append({"period": f["period"], "method": "point estimate", "amount": "" if f["point"] is None else round(f["point"], 2),
                       "basis": f"median of {f['n_models']} model method(s)" if f["point"] is not None else "not assessed"})
-    write_csv(os.path.join(a.out, "forecast.csv"), frows, ["period", "method", "amount", "open_deals", "basis"])
+    write_csv(os.path.join(a.out, "forecast.csv"), frows, ["period", "method", "amount", "open_deals", "basis", "p10", "p90"])
     write_csv(os.path.join(a.out, "stage_conversion.csv"), stab,
               ["order", "stage", "reached", "entered", "skipped_share", "conversion_to_next", "win_probability",
-               "trusted", "median_days", "open_deals", "open_amount", "below_earlier_stage"])
+               "trusted", "median_days", "open_deals", "open_amount", "below_earlier_stage", "conversion_n",
+               "conversion_low", "conversion_high", "win_probability_low", "win_probability_high", "small_sample",
+               "km_median_days", "km_p75_days", "km_n", "km_censored"])
+    write_csv(os.path.join(a.out, "losses_by_reason.csv"), loss_rows or [],
+              ["group_by", "group", "reason", "competitor", "lost_count", "lost_amount", "share", "share_text",
+               "amount_share", "rest_share", "rest_text", "differential", "p_value", "small_sample"])
+    write_csv(os.path.join(a.out, "stage_path_diff.csv"), pdiff,
+              ["transition", "won_count", "won_n", "won_share", "lost_count", "lost_n", "lost_share", "difference", "n",
+               "won_low", "won_high", "lost_low", "lost_high", "p_value", "small_sample"])
 
     # ----- recommendations -----
     recs = []
@@ -1718,10 +2197,10 @@ def run():
                         "created per quarter being the pace to compare with" if avg_created is not None else ""),
                      "measure": f"{nxt_label} coverage, checked weekly to week 3", "owner": "sales leader and marketing", "effort": "L"})
     if cq and cq["below_goal"]:
-        recs.append({"when": "this week", "what": "Apply a written commit test (authority to buy, confirmed timeline, mutual "
-                     "action plan started, purchase process understood, reason to buy now) and move commit deals that fail it to best case",
+        recs.append({"when": "this week", "what": f"Apply a written {nm('commit', 'commit')} test (authority to buy, confirmed timeline, mutual "
+                     f"action plan started, purchase process understood, reason to buy now) and move {nm('commit', 'commit')} deals that fail it to {nm('best case', 'best case')}",
                      "why": f"commit deals have closed at {cq['rate']:.0%} over {cq['n']} deals, against a {cfg['commit_close_goal']:.0%}+ expectation",
-                     "measure": "commit close rate per quarter", "owner": "sales leader", "effort": "S", "decision": True})
+                     "measure": f"{nm('commit', 'commit')} close rate per quarter", "owner": "sales leader", "effort": "S", "decision": True})
     no_next = [r for r in risks if "no_next_step" in r["_keys"]]
     if no_next:
         recs.append({"when": "this week", "what": "Give every open deal a dated next step agreed with the buyer, or close it lost",
@@ -1812,6 +2291,7 @@ def run():
         "stage_design": {"notes": notes, "skipped_stages": skipped, "seller_activity_stages": activity_stages,
                          "stage_count": len(order)},
         "not_assessed": not_assessed, "recommendations": recs,
+        "time_to_win": ttw, "losses_by_reason": loss_rows, "stage_path_diff": {"meta": pmeta, "rows": len(pdiff)} if pmeta else None,
     }
     with open(os.path.join(a.out, "pipeline_summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2, default=str)
@@ -1884,25 +2364,86 @@ def run():
     if wr["narrow"] is None:
         L.append("Not assessed: no closed deals in the history window.")
     else:
-        L += [f"- Narrow (won / won + lost): **{pct(wr['narrow'])}** by count, {pct(wr['narrow_value'])} by value "
-              f"({wr['won']} won, {wr['lost']} lost).",
-              (f"- Broad (counting {wr['no_decision']} no-decisions): **{pct(wr['broad'])}** by count, {pct(wr['broad_value'])} by value."
+        L += [f"- Narrow (won / won + lost): **{pct(wr['narrow'])}** by count "
+              f"({ci_txt(wr['narrow_low'], wr['narrow_high'], wr['narrow_n'], cfg['small_sample_n'])}), "
+              f"{pct(wr['narrow_value'])} by value ({wr['won']} won, {wr['lost']} lost).",
+              (f"- Broad (counting {wr['no_decision']} no-decisions): **{pct(wr['broad'])}** by count "
+               f"({ci_txt(wr['broad_low'], wr['broad_high'], wr['broad_n'], cfg['small_sample_n'])}), {pct(wr['broad_value'])} by value."
                if wr["broad"] is not None else "- Broad (counting no-decisions): not assessed."),
+              f"- Intervals are 95% Wilson intervals on the count; under {cfg['small_sample_n']} deals a rate is marked "
+              "small sample.",
               f"- Used below: the **{wr['used']}** rate. No-decisions use up pipeline, so leaving them out flatters coverage.",
               f"- Median won cycle: {num_txt(cycle)} days." if cycle is not None else "- Median won cycle: not assessed."]
+
+    L += ["", "## Losses by reason", ""]
+    if loss_rows is None:
+        L.append("Not assessed: no loss reason or competitor column.")
+    elif not lost_all:
+        L.append("No lost deals up to the as-of date.")
+    else:
+        span = sorted(d["close"] for d in lost_all)
+        top = [r for r in loss_rows if r["group_by"] == "all"]
+        L += [f"Every deal closed lost from {span[0]} to {span[-1]} ({len(lost_all)} deals, {money(math.fsum(map(amt, lost_all)))}). "
+              "Full table, with each reason's share by segment, source and owner against the rest: `losses_by_reason.csv`.", "",
+              "| Reason | " + ("Competitor | " if competitor_known else "") + "Lost | Amount | Share |",
+              "|---|" + ("---|" if competitor_known else "") + "---|---|---|"]
+        for r in top[:12]:
+            L.append(f"| {r['reason']} | " + (f"{r['competitor'] or '-'} | " if competitor_known else "") +
+                     f"{r['lost_count']} | {money(r['lost_amount'])} | {r['share_text']} ({pct(r['share'])}) |")
+        if len(top) > 12:
+            L.append(f"| {len(top) - 12} more in the CSV | | | |" if not competitor_known else f"| {len(top) - 12} more in the CSV | | | | |")
+        stand = sorted((r for r in loss_rows if r["group_by"] != "all" and r["p_value"] is not None
+                        and r["p_value"] < cfg["alpha"] and (r["differential"] or 0) > 0
+                        and not r["small_sample"]), key=lambda r: (-r["differential"], r["group_by"], r["group"], r["reason"]))
+        L.append("")
+        if stand:
+            L.append(f"Reasons that stand out in one group (share of that group's losses vs everywhere else, two-proportion "
+                     f"test p<{cfg['alpha']:g}, groups with {cfg['small_sample_n']}+ losses). A question to look into, not a cause:")
+            L.append("")
+            for r in stand[:5]:
+                who = r["reason"] + (f" ({r['competitor']})" if r["competitor"] else "")
+                L.append(f"- {r['group_by'].capitalize()} {r['group']}: {who} is {r['share_text']} losses ({pct(r['share'])}) "
+                         f"vs {r['rest_text']} elsewhere ({pct(r['rest_share'])}).")
+        else:
+            L.append(f"No reason stands out in one segment, source or owner (two-proportion test p<{cfg['alpha']:g}, "
+                     f"groups with {cfg['small_sample_n']}+ losses).")
 
     L += ["", "## Stage conversion", ""]
     if stab:
         L += [f"From {stab[0]['reached'] if stab else 0} deals closed in the window that have stage history. 'Reached' counts deals that entered the stage or any later one, so a skipped stage doesn't "
-              f"break the funnel. Stages with under {cfg['min_stage_n']} closed deals are indicative only.", "",
-              "| Stage | Reached | Entered | Skipped | To next | Win probability | Median days | Trusted |", "|---|---|---|---|---|---|---|---|"]
+              f"break the funnel. Stages with under {cfg['min_stage_n']} closed deals are indicative only. Rates show "
+              "their 95% Wilson interval; n is the Reached column. Median days uses completed visits of closed deals "
+              "(the aging cutoffs use it); 'incl. open' is a Kaplan-Meier estimate that also counts deals still in the "
+              "stage today, so it is longer when deals sit.", "",
+              "| Stage | Reached | Entered | Skipped | To next | Win probability | Median days | Median incl. open | "
+              "P75 incl. open | Trusted |", "|---|---|---|---|---|---|---|---|---|---|"]
         for r in stab:
             L.append(f"| {r['stage']} | {r['reached']} | {r['entered']} | {pct(r['skipped_share']) if r['skipped_share'] is not None else '-'} | "
-                     f"{pct(r['conversion_to_next']) if r['conversion_to_next'] is not None else '-'} | {pct(r['win_probability'])} | "
-                     f"{num_txt(r['median_days'])} | {'yes' if r['trusted'] else 'no'} |")
+                     f"{in_cell(r['conversion_to_next'], r['conversion_low'], r['conversion_high'], r['conversion_n'], cfg['small_sample_n'])} | "
+                     f"{in_cell(r['win_probability'], r['win_probability_low'], r['win_probability_high'], r['reached'], cfg['small_sample_n'])} | "
+                     f"{num_txt(r['median_days'])} | {num_txt(r['km_median_days'])} | {num_txt(r['km_p75_days'])} | "
+                     f"{'yes' if r['trusted'] else 'no'} |")
     else:
         L.append("Not assessed: no stage history." + (" The stage-weighted forecast uses the CRM's probabilities, which "
                                                      "are often placeholders." if stage_prob else ""))
+
+    L += ["", "## Won vs lost stage paths", ""]
+    if not pmeta:
+        L.append("Not assessed: no stage history.")
+    elif not pdiff:
+        L.append(f"No closed deal in the window has {pmeta['window'] + 1}+ stage entries, so there is nothing to compare.")
+    else:
+        L += [f"Deals closed in the window, compared over the same early window: their first {pmeta['window']} stage "
+              f"entries ({pmeta['won']} won, {pmeta['lost']} lost). Only deals with {pmeta['window'] + 1}+ entries count, so "
+              f"the stage a deal closed from never enters the window; {pmeta['excluded_short']} shorter paths are left out. "
+              "Share = deals that made the move. Full table: `stage_path_diff.csv`. Associated with winning, not proof "
+              "it causes it.", "",
+              "| Move | Won | Lost | Difference | p |", "|---|---|---|---|---|"]
+        for r in pdiff[:8]:
+            pv = "-" if r["p_value"] is None else f"{r['p_value']:.2f}"
+            L.append(f"| {r['transition']} | {in_cell(r['won_share'], r['won_low'], r['won_high'], r['won_n'], cfg['small_sample_n'])} | "
+                     f"{in_cell(r['lost_share'], r['lost_low'], r['lost_high'], r['lost_n'], cfg['small_sample_n'])} | "
+                     f"{'-' if r['difference'] is None else signed(r['difference'])} | {pv} |")
 
     L += ["", "## Coverage", "",
           (f"Target coverage = 1 / your own conversion ({conv_basis}) = **{ratio(tcov)}**. " if tcov else
@@ -1928,10 +2469,11 @@ def run():
         L += [f"Win rate by source ({wr['used']} rate, deals closed {hist_labels[0]} to {hist_labels[-1]}); sources with "
               f"under {cfg['source_min_n']} closed deals are shown as too few. Sources differ in deal size, segment "
               "and cycle, so a gap here is a question to look into, not proof one source is better.", "",
-              "| Source | Closed n | Win rate | By value |", "|---|---|---|---|"]
+              "| Source | Closed n | Win rate (95% CI) | By value |", "|---|---|---|---|"]
         for r in by_source["win_rates"]:
-            L.append(f"| {r['group']} | {r['n']} | " + (f"{pct(r['win_rate'])} | {pct(r['win_rate_value'])} |"
-                                                        if r["enough"] else "too few | - |"))
+            L.append(f"| {r['group']} | {r['n']} | " + (
+                f"{in_cell(r['win_rate'], r['low'], r['high'], r['rate_n'], cfg['small_sample_n'])} | {pct(r['win_rate_value'])} |"
+                if r["enough"] else "too few | - |"))
     else:
         L.append("- By source: not assessed (no source column).")
     for label_, grp in (("Source", by_source), ("Segment", by_segment)):
@@ -1958,10 +2500,10 @@ def run():
     L += ["", "## Velocity and pipeline creation", "",
           "Velocity = open deals x average won deal x win rate / median cycle days. Segments with under "
           f"{cfg['segment_min_n']} closed deals are not scored.", "",
-          "| Segment | Open deals | Avg won deal | Win rate | Cycle days | Closed n | $ per day |", "|---|---|---|---|---|---|---|"]
+          "| Segment | Open deals | Avg won deal | Win rate (95% CI) | Cycle days | Closed n | $ per day |", "|---|---|---|---|---|---|---|"]
     for v in vel:
         L.append(f"| {v['segment']} | {v['open_deals']} | {money(v['avg_won']) if v['avg_won'] else '-'} | "
-                 f"{pct(v['win_rate']) if v['win_rate'] is not None else '-'} | {num_txt(v['cycle_days'])} | "
+                 f"{in_cell(v['win_rate'], v['win_rate_low'], v['win_rate_high'], v['win_rate_n'], cfg['small_sample_n'])} | {num_txt(v['cycle_days'])} | "
                  f"{v['closed_n']} | {money(v['velocity_per_day']) if v['velocity_per_day'] else 'too few'} |")
     L += ["", "Net new pipeline (created minus lost in the quarter; wins are conversion, not removal):", "",
           "| Quarter | Created | Lost | Net |", "|---|---|---|---|"]
@@ -1972,14 +2514,26 @@ def run():
     L += ["", "## Aging and slippage", ""]
     L.append(f"- Aging ({aging['basis']}): {aging['flag']} open deals at {cfg['aging_flag']:g}x the median or more, "
              f"{aging['warn']} more at {cfg['aging_warn']:g}x." if aging["basis"] else "- Aging: not assessed.")
+    if ttw["events"]:
+        L.append(f"- Time to win (Kaplan-Meier: {ttw['events']} won deals closed in the window, plus {ttw['censored']} open "
+                 "deals counted as not won yet at their age today; lost deals left out): median "
+                 + (f"{num_txt(ttw['median'])} days" if ttw["median"] is not None else "not reached")
+                 + ", P75 " + (f"{num_txt(ttw['p75'])} days" if ttw["p75"] is not None else "not reached")
+                 + f" (n={ttw['n']}" + ("; small sample" if ttw["small_sample"] else "") + "). "
+                 + f"The won-only median is {num_txt(ttw['won_only_median'])} days. The won-only median runs short, because "
+                 "deals that have waited a long time are not in it; this one runs long to the extent today's open deals "
+                 "will be lost. The aging cutoffs still use completed visits; the stage table shows both.")
+    else:
+        L.append("- Time to win: not assessed (no won deals with a created date in the window).")
     if slip_basis:
         L.append(f"- Slippage ({'approximate: from push count and first close date, pushes not dated' if slip_basis == 'approximate' else slip_basis}): "
                  f"{slippage['flagged']} open deals pushed {cfg['push_days'] // 7}+ weeks or out of the quarter "
                  f"({slippage['out_of_quarter']} out of the quarter); {slippage['repeated']} pushed {cfg['repeat_push_count']}+ times.")
         h = slippage["historical"]
         if h:
-            L.append(f"- In your closed history, pushed deals won {h['pushed_win']:.0%} (n={h['pushed_n']}) vs "
-                     f"{h['other_win']:.0%} for the rest (n={h['other_n']}): {h['verdict']} in your data "
+            L.append(f"- In your closed history, pushed deals won {h['pushed_win']:.0%} "
+                     f"({ci_txt(*h['pushed_interval'], h['pushed_n'], cfg['small_sample_n'])}) vs "
+                     f"{h['other_win']:.0%} for the rest ({ci_txt(*h['other_interval'], h['other_n'], cfg['small_sample_n'])}): {h['verdict']} in your data "
                      f"(two-proportion test, p={h['p_value']:.2f}; a difference counts at p<{cfg['alpha']:g}).")
     else:
         L.append("- Slippage: not assessed.")
@@ -2006,11 +2560,11 @@ def run():
         L += [f"### {f['period']}{' (current)' if key == 'current' else ' (next)'}", "",
               "| Method | Amount | Open deals | Basis |", "|---|---|---|---|"]
         for r in f["rows"]:
-            L.append(f"| {r['method']} | {money(r['amount'])} | {'-' if r['open_deals'] is None else r['open_deals']} | "
+            L.append(f"| {method_name(r['method'])} | {money(r['amount'])} | {'-' if r['open_deals'] is None else r['open_deals']} | "
                      f"{r['basis'] if r['amount'] is not None else '-'} |")
         L.append("")
         if f["low"] is not None:
-            L.append(f"- Range: **{money(f['low'])}** (commit) to **{money(f['high'])}** (best case).")
+            L.append(f"- Range: **{money(f['low'])}** ({nm('commit', 'commit')}) to **{money(f['high'])}** ({nm('best case', 'best case')}).")
         else:
             L.append("- Range: not assessed (no forecast categories).")
         if f["point"] is not None:
@@ -2020,9 +2574,17 @@ def run():
         else:
             L.append("- Point estimate: not assessed (no stage history, category history or conversion rate).")
         if f["point"] is not None and f.get("outside_range"):
-            edge = "below the commit roll-up" if f["outside_range"] == "below" else "above the best-case roll-up"
+            edge = f"below the {nm('commit', 'commit')} roll-up" if f["outside_range"] == "below" else f"above the {nm('best case', 'best-case')} roll-up"
             L.append(f"- The model point is **{edge}**. The models and the reps disagree; that gap is the forecast "
                      "conversation for this quarter, deal by deal, before either number is sent up.")
+        sim = f.get("simulation")
+        if sim:
+            L.append(f"- Simulated range: P10 **{money(sim['p10'])}**, P50 {money(sim['p50'])}, P90 **{money(sim['p90'])}** "
+                     f"({sim['runs']:,} runs, seed {sim['seed']}; each open deal wins with its {sim['by']}'s historical win "
+                     "probability). It assumes every open deal either wins in the period or not at all, so it ignores slippage and "
+                     "runs high late in a quarter. "
+                     "Not back-tested: the skill has no back-test yet, so treat P10-P90 as the spread the rates imply, "
+                     "not a calibrated interval. It is not part of the point estimate.")
         if f.get("excluded"):
             L.append("- Left out of the point estimate because this report labels it as biased: " +
                      ", ".join(f["excluded"]) + ".")
@@ -2030,21 +2592,23 @@ def run():
             L.append(f"- The {f['call_basis']} is {money(abs(f['call_vs_model']))} "
                      f"{'above' if f['call_vs_model'] > 0 else 'below'} the model point.")
         if f.get("gap_drivers"):
-            L.append("- Commit deals driving the gap (amount x (1 - stage win probability)): " + "; ".join(
+            L.append(f"- {nm('commit', 'Commit')} deals driving the gap (amount x (1 - stage win probability)): " + "; ".join(
                 f"{g['id']} {g['account']} {money(g['amount'])} at {g['stage']} ({pct(g['stage_probability'])})"
                 for g in f["gap_drivers"]) + ".")
         L.append("")
 
-    L += ["## Commit quality", ""]
+    L += [f"## {nm('commit', 'Commit')} quality", ""]
     if cq:
-        L.append(f"- Commit deals closed at **{cq['rate']:.0%}** (n={cq['n']}; {cq['source']}). "
-                 + (f"Indicative only: under {cfg['commit_min_n']} closed commit deals, so no deal is flagged on it."
-                    if not cq["enough"] else f"Below the {cfg['commit_close_goal']:.0%} a commit should close at."
+        L.append(f"- {nm('commit', 'Commit')} deals closed at **{cq['rate']:.0%}** "
+                 f"({ci_txt(cq['low'], cq['high'], cq['n'], cfg['small_sample_n'])}; {cq['source']}). "
+                 + (f"Indicative only: under {cfg['commit_min_n']} closed {nm('commit', 'commit')} deals, so no deal is flagged on it."
+                    if not cq["enough"] else f"Below the {cfg['commit_close_goal']:.0%} a {nm('commit', 'commit')} should close at."
                     if cq["below_goal"] else f"At or above the {cfg['commit_close_goal']:.0%} goal."))
         if cq["reps"]:
-            L.append(f"- By rep ({cfg['rep_commit_min_n']}+ closed commit deals): " + ", ".join(f"{k} {v['rate']:.0%} (n={v['n']})"
-                                                                       for k, v in cq["reps"].items()) + ".")
-        rates = ", ".join(f"{c} {v['rate']:.0%} (n={v['n']})" for c, v in sorted(crates.items()))
+            L.append(f"- By rep ({cfg['rep_commit_min_n']}+ closed {nm('commit', 'commit')} deals): " + ", ".join(
+                f"{k} {v['rate']:.0%} ({ci_txt(v['low'], v['high'], v['n'], cfg['small_sample_n'])})" for k, v in cq["reps"].items()) + ".")
+        rates = ", ".join(f"{nm(c, c)} {v['rate']:.0%} ({ci_txt(v['low'], v['high'], v['n'], cfg['small_sample_n'])})"
+                          for c, v in sorted(crates.items()))
         L.append(f"- Close rate by category: {rates}.")
     else:
         L.append("Not assessed: closed deals don't carry the forecast category they held." if closed else
@@ -2064,11 +2628,15 @@ def run():
               f"({', '.join(acc['periods'])}). Goal: within {cfg['accuracy_goal']:.0%} of actual.", "",
               f"A rep is flagged only with {cfg['bias_min_periods']}+ quarters, a mean bias beyond "
               f"{cfg['bias_flag']:.0%}, and the same direction every quarter or a 95% interval that excludes zero.", "",
-              "| Rep | Quarters | Accuracy | Bias | 95% interval | WAPE | Verdict |", "|---|---|---|---|---|---|---|"]
+              f"Tracking signal = sum of (call - actual) / mean absolute error, over the same quarters; beyond "
+              f"±{cfg['tracking_signal_flag']:g} it is flagged. It can't exceed the number of quarters, so a flag needs "
+              f"{int(cfg['tracking_signal_flag']) + 1}+ quarters.", "",
+              "| Rep | Quarters | Accuracy | Bias | 95% interval | WAPE | Tracking signal | Verdict |",
+              "|---|---|---|---|---|---|---|---|"]
         for r in acc["reps"]:
             iv = f"{signed(r['interval'][0])} to {signed(r['interval'][1])}" if r.get("interval") else "-"
             L.append(f"| {r['owner']} | {r['periods']} | {r['accuracy']:.0%} | {signed(r['bias'])} | {iv} | "
-                     f"{r['wape']:.0%} | {r['verdict']} |")
+                     f"{r['wape']:.0%} | {r['tracking_signal']:+.1f}{' (flag)' if r['tracking_flag'] else ''} | {r['verdict']} |")
         if acc["team_bias"] is not None:
             L += ["", f"Team bias {signed(acc['team_bias'])}, team accuracy {pct(acc['team_accuracy'])}. Team numbers can look "
                   "fine while individual reps are far off, so read the rows."]
@@ -2122,10 +2690,10 @@ def run():
           + 
           f"{sum(d['status'] == 'won' for d in closed_wk)} won and {sum(d['status'] == 'lost' for d in closed_wk)} lost."
           + ("" if snap_dates else " Week-over-week changes in amount and close date need snapshots."),
-          "2. **Swing deals:** " + ("; ".join(f"{' '.join(x for x in (d['id'], d['account']) if x)} {money(amt(d))} ({d['stage']}, {d['category'] or 'no category'})"
+          "2. **Swing deals:** " + ("; ".join(f"{' '.join(x for x in (d['id'], d['account']) if x)} {money(amt(d))} ({d['stage']}, {nm(d['category'], d['category']) or 'no category'})"
                                               for d in swing) or "none open this quarter") + ".",
           "3. **Call vs model:** " + (f"{fcs['current']['call_basis']} {money(fcs['current']['rows'][3]['amount'] if fcs['current']['rows'][3]['amount'] is not None else fcs['current']['low'])} "
-                                      f"vs model {money(fcs['current']['point'])}. Go through the commit deals listed under Forecast."
+                                      f"vs model {money(fcs['current']['point'])}. Go through the {nm('commit', 'commit')} deals listed under Forecast."
                                       if fcs["current"]["call_vs_model"] is not None else "not assessed."),
           (f"4. **Aged and pushed deals:** aged {aging['flag'] if aging['basis'] else 'not assessed'}; "
            f"pushed {slippage['flagged'] if slip_basis else 'not assessed'}. "

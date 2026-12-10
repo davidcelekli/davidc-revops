@@ -1,0 +1,289 @@
+{
+ "schema_version": 1,
+ "tool": "revops-doc-extract 1.0.0",
+ "source": {
+  "name": "scanned_ocr.firecrawl.json",
+  "format": "firecrawl_json",
+  "bytes": 969,
+  "sha256": "e34a5bc45fb6aa0aab74b255daf5cd5751ede4f9f795e7e093b32449acec2220"
+ },
+ "status": "ok",
+ "title": "Order Form",
+ "body_size": 0,
+ "pages": [
+  {
+   "n": 1,
+   "width": 1000,
+   "height": 1000,
+   "status": "ok",
+   "text": "# Order Form\n\nCustomer: Northwind Analytics Ltd.\nSubscription Start Date: April 1, 2026\n\n## 1. Fees\n\nProduct | Quantity | Net Price\nAnalytics Platform | 50 | $48,000.00\nTotal | 50 | $48,000.00",
+   "offset": 0,
+   "columns": 1,
+   "lines": [
+    {
+     "text": "# Order Form",
+     "start": 0,
+     "end": 12,
+     "x": 0,
+     "y": 0,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "Customer: Northwind Analytics Ltd.",
+     "start": 14,
+     "end": 48,
+     "x": 0,
+     "y": -2,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "Subscription Start Date: April 1, 2026",
+     "start": 49,
+     "end": 87,
+     "x": 0,
+     "y": -3,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "## 1. Fees",
+     "start": 89,
+     "end": 99,
+     "x": 0,
+     "y": -5,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "Product | Quantity | Net Price",
+     "start": 101,
+     "end": 131,
+     "x": 0,
+     "y": -7,
+     "size": 0,
+     "bold": false,
+     "column": 0,
+     "cells": [
+      {
+       "text": "Product",
+       "start": 101,
+       "end": 108,
+       "col": 0
+      },
+      {
+       "text": "Quantity",
+       "start": 111,
+       "end": 119,
+       "col": 1
+      },
+      {
+       "text": "Net Price",
+       "start": 122,
+       "end": 131,
+       "col": 2
+      }
+     ]
+    },
+    {
+     "text": "Analytics Platform | 50 | $48,000.00",
+     "start": 132,
+     "end": 168,
+     "x": 0,
+     "y": -9,
+     "size": 0,
+     "bold": false,
+     "column": 0,
+     "cells": [
+      {
+       "text": "Analytics Platform",
+       "start": 132,
+       "end": 150,
+       "col": 0
+      },
+      {
+       "text": "50",
+       "start": 153,
+       "end": 155,
+       "col": 1
+      },
+      {
+       "text": "$48,000.00",
+       "start": 158,
+       "end": 168,
+       "col": 2
+      }
+     ]
+    },
+    {
+     "text": "Total | 50 | $48,000.00",
+     "start": 169,
+     "end": 192,
+     "x": 0,
+     "y": -10,
+     "size": 0,
+     "bold": false,
+     "column": 0,
+     "cells": [
+      {
+       "text": "Total",
+       "start": 169,
+       "end": 174,
+       "col": 0
+      },
+      {
+       "text": "50",
+       "start": 177,
+       "end": 179,
+       "col": 1
+      },
+      {
+       "text": "$48,000.00",
+       "start": 182,
+       "end": 192,
+       "col": 2
+      }
+     ]
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "heading",
+     "start": 0,
+     "end": 12,
+     "lines": [
+      0
+     ],
+     "title": "Order Form",
+     "level": 1
+    },
+    {
+     "kind": "paragraph",
+     "start": 14,
+     "end": 87,
+     "lines": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "heading",
+     "start": 89,
+     "end": 99,
+     "lines": [
+      3
+     ],
+     "title": "1. Fees",
+     "level": 2,
+     "numbering": "1"
+    },
+    {
+     "kind": "table",
+     "start": 101,
+     "end": 192,
+     "lines": [
+      4,
+      5,
+      6
+     ],
+     "table": {
+      "header": [
+       "Product",
+       "Quantity",
+       "Net Price"
+      ],
+      "rows": [
+       4,
+       5,
+       6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "width": 1000,
+   "height": 1000,
+   "status": "ok",
+   "text": "## 2. Term\n\nThe Subscription Term is thirty-six (36) months.\n\nPayment terms: Net 45 from the invoice date.",
+   "offset": 194,
+   "columns": 1,
+   "lines": [
+    {
+     "text": "## 2. Term",
+     "start": 0,
+     "end": 10,
+     "x": 0,
+     "y": 0,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "The Subscription Term is thirty-six (36) months.",
+     "start": 12,
+     "end": 60,
+     "x": 0,
+     "y": -2,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "Payment terms: Net 45 from the invoice date.",
+     "start": 62,
+     "end": 106,
+     "x": 0,
+     "y": -4,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "heading",
+     "start": 0,
+     "end": 10,
+     "lines": [
+      0
+     ],
+     "title": "2. Term",
+     "level": 2,
+     "numbering": "2"
+    },
+    {
+     "kind": "paragraph",
+     "start": 12,
+     "end": 60,
+     "lines": [
+      1
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "start": 62,
+     "end": 106,
+     "lines": [
+      2
+     ]
+    }
+   ]
+  }
+ ],
+ "outline": [],
+ "removed": [],
+ "suspicious": [],
+ "notes": [
+  "Text from OCR (a saved Firecrawl response): every value is flagged ocr_source and kept at pattern confidence or lower; check values against the scan.",
+  "1 table(s) on page 1; cells are separated by \" | \" in the text."
+ ],
+ "text_length": 300,
+ "network_attempts": 0
+}

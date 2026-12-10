@@ -68,9 +68,9 @@ refusal prints `{"error": ..., ...}` with the details (for example `approvals_pe
 and exits 1.
 
 ```bash
-# 1. Price: priced_quote.json, quote_report.md, quote.json (the quote after changes)
+# 1. Price: priced_quote.json, quote_report.md, quote.json (the quote after changes); prints quote_hash
 node scripts/price.ts --catalogue examples-input/products.csv --rules examples-input/price_rules.csv \
-  --quote examples-input/quote_annual.json [--changes changes.json] --out out/quote
+  --quote examples-input/quote_annual.json [--changes changes.json] [--lint lint.json] --out out/quote
 
 # 2. Catalogue and rule hygiene: catalogue_report.md, catalogue_check.json
 node scripts/catalogue_check.ts --catalogue examples-input/products.csv --rules examples-input/price_rules.csv \
@@ -79,7 +79,11 @@ node scripts/catalogue_check.ts --catalogue examples-input/products.csv --rules 
 # 3. Document: document.md/.html/.pdf, document.json (manifest), document.sha256, audit.json (the created event).
 #    Refused (exit 1, listed) unless the quote's status is ready. The quote's own sections (with its section
 #    changes) are used unless --template names a different template; sections_from says which.
-node scripts/document.ts --quote out/quote/priced_quote.json [--template order_form|path.json] --out out/doc
+#    Quote lint runs first: a placeholder or a missing essential refuses it; claim phrases come back as lint_warnings.
+node scripts/document.ts --quote out/quote/priced_quote.json [--template order_form|path.json] [--lint lint.json] --out out/doc
+
+# Quote lint on any rendered document (a document folder or a .md); writes nothing, exit 1 on an error
+node scripts/lint.ts --document out/doc [--template order_form] [--party "Harbor Lane Analytics"] [--lint lint.json]
 
 # 4. Sign (one call per signer, in step order; --decline --reason "..." records a decline)
 node scripts/sign.ts --document out/doc --role client --name "Dana Rivers" \
@@ -140,6 +144,20 @@ discount. Never compute a price or a discount yourself; every amount comes from 
   prices or stacked from rules needs approval like a percentage does. An approval holds for
   exactly the percentage it names. Run `catalogue_check.ts`: `tier_over_limit` lists tier prices
   that send every quote at that volume for approval.
+- **Approval binding.** Bind each approval to the quote it saw: copy the `quote_hash` that
+  `price.ts` prints into the entry, with `at` (the day given) and, if it lapses, `expires_on`.
+  Any later change to a priced line, the term, the dates, the customer or the special terms
+  refuses it, and so does an `expires_on` before the quote's start date; `approvals_refused`
+  says why. An entry without `quote_hash` still works, but the report says "approval not bound
+  to this quote". Approver and date go into the audit and the signing certificate.
+- **Quote lint.** `problems` lists any placeholder left in the filled document (`[fill: ...]`,
+  `TODO`, `TBD`, live `{{...}}`) and, for an order form, a missing price total, start date or
+  term, payment terms or party name. `lint_warnings` flags urgency and claims nobody can check
+  ("act now", "guaranteed", "#1"); cut them or back them up. `lint_scope` says what was
+  checked: `no_essentials` means the template is not on the list (your own copy of the order
+  form under a new slug needs adding), `not_run` means fix Document readiness first. The lists
+  change with `--lint`; pass the same file to `price.ts` and `document.ts`
+  (`references/method.md`, "Quote lint").
 - **The effective discount** is the recurring lines' net against the same lines at catalogue
   list price. It is lower than the line discounts suggest when uplifts apply.
 - **Characters.** The PDF draws WinAnsi only (Latin-1 plus a few). `replaced_characters` in
@@ -199,11 +217,13 @@ threshold with its source (`references/sources.md`). For a single quote, say pla
 - **Template text.** The starter templates are short example terms, not legal advice. Have your
   own lawyer write or review what you send.
 - **Catalogue edits.** `catalogue_edit.ts` refuses a catalogue with a SKU listed twice or a rules
-  file with a rule that does not read, rather than drop them; fix those rows by hand first.
+  file with a rule that does not read, rather than drop them; fix those rows by hand first. It
+  also refuses to write any cell a spreadsheet would run as a formula (one starting `=`, `+`,
+  `@`, tab, CR, or `-` on a non-number), from the inputs or the changes.
 
 ## References
 
 - `references/method.md`: engine order, money rules, rule kinds and settings, input formats,
-  changes, statuses, ACV/TCV.
+  changes, approval binding, quote lint, CSV output, statuses, ACV/TCV.
 - `references/esignature.md`: the signing record, the audit chain, what verification checks.
 - `references/sources.md`: where each convention and default comes from.

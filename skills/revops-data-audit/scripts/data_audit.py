@@ -28,6 +28,8 @@ are masked to their domain in every output. Exit codes: 0 ok, 1 bad input.
 import argparse
 import csv
 import datetime as dt
+import hashlib
+import io
 import json
 import math
 import os
@@ -35,6 +37,9 @@ import re
 import statistics
 import sys
 from collections import Counter, defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, also under python -I
+import revops_labels as rl  # noqa: E402
 
 ALIASES = {
     # names are matched after normalising headers (lowercase, non-alphanumerics to "_"), so "OwnerId" is
@@ -266,6 +271,9 @@ OBJECT_CHECKS = {
                 "unreadable_value", "invalid_email", "role_mailbox", "junk_record", "email_domain_mismatch",
                 "bounced_email", "inactive_contact"],
 }
+KEY_COLUMNS = {n for kind in ALIASES.values() for canon, names in kind.items()
+               if canon == "id" or canon.endswith("_id") for n in names} | {
+    "record_id", "survivor_id", "merge_ids", "group_id", "fingerprint", "linked_key"}
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+'-]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})")
 
 
@@ -273,6 +281,36 @@ EMAIL_RE = re.compile(r"[A-Za-z0-9._%+'-]+@([A-Za-z0-9.-]+\.[A-Za-z]{2,})")
 
 def norm_header(h):
     return re.sub(r"[^a-z0-9]+", "_", (h or "").strip().lower()).strip("_")
+
+
+def read_csv_rows(path, heads=None):
+    """Rows as {normalised header: text}. Each line is read as UTF-8 (a BOM is fine), and only a line that
+    isn't UTF-8 falls back to Windows-1252, as Excel saves it; the count is noted. `heads` collects the
+    export's own header for each normalised one."""
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    if raw.startswith(b"\xef\xbb\xbf"):
+        raw = raw[3:]
+    lines, fallback = [], 0
+    for b in raw.splitlines(keepends=True):
+        try:
+            lines.append(b.decode("utf-8"))
+        except UnicodeDecodeError:
+            try:
+                lines.append(b.decode("cp1252"))
+            except UnicodeDecodeError:
+                raise InputError(f"{os.path.basename(path)} is not UTF-8 or Windows-1252 text; save it as CSV UTF-8 "
+                                 "and re-run")
+            fallback += 1
+    reader = csv.DictReader(io.StringIO("".join(lines), newline=""))
+    data = [{norm_header(k): (v or "").strip() for k, v in r.items() if k} for r in reader]
+    if heads is not None:
+        heads.update({norm_header(h): h for h in reader.fieldnames or [] if h})
+    if fallback:
+        READ_NOTES.append(f"{os.path.basename(path)}: {fallback} of {len(lines)} lines were read as Windows-1252 "
+                          "(they aren't UTF-8). Check that accented names on those lines look right; saving the "
+                          "export as CSV UTF-8 avoids this.")
+    return data
 
 
 def read_table(path, kind):
@@ -286,11 +324,38 @@ def read_table(path, kind):
         if not rows:
             return []
         head = [norm_header(str(h)) for h in rows[0]]
+        HEADERS.setdefault(kind, {}).update({norm_header(str(h)): str(h) for h in rows[0] if h is not None})
         data = [{head[i]: ("" if v is None else str(v)).strip() for i, v in enumerate(r)} for r in rows[1:]]
     else:
-        with open(path, newline="", encoding="utf-8-sig") as fh:
-            data = [{norm_header(k): (v or "").strip() for k, v in r.items() if k} for r in csv.DictReader(fh)]
+        data = read_csv_rows(path, HEADERS.setdefault(kind, {}))
+    written = {norm_header(h): h for h in (LABELS.get("columns") or {})}
+    ren = {h: ALIASES[kind][f][0] for h, f in rl.column_map(LABELS).items() if f in ALIASES[kind]}
+    if ren and data:   # the team's header is read as the standard one everywhere, in its own position
+        head = set(data[0])
+        ren = {h: std for h, std in ren.items() if h in head and std not in head}
+        data = [{ren.get(k, k): v for k, v in r.items()} for r in data]
+        RENAMED.update({(kind, std): written.get(h, h) for h, std in ren.items()})
     return [map_row(r, kind) for r in data]
+
+
+class InputError(Exception):
+    """An input file the audit can't read; reported as a JSON error, not a traceback."""
+
+
+READ_NOTES = []   # per-file reading notes (encoding fallback), cleared each run
+HEADERS = {}      # kind -> {normalised header: the export's own header}, cleared each run
+
+
+def export_header(kind, key):
+    """The export's own header for a field as the audit holds it, so a rollback applies to the export."""
+    return RENAMED.get((kind, key)) or HEADERS.get(kind, {}).get(key, key)
+
+
+# The team's own column names and stage values (config "columns" and "stage_values"). Kept out of the
+# config the summary records, so a run without them writes exactly what it always wrote.
+LABELS = {}
+STAGE_VALUES = {}
+RENAMED = {}   # (kind, standard header) -> the team's own header, for the data dictionary
 
 
 def map_row(raw, kind):
@@ -505,6 +570,8 @@ def prepare_dates(rows, kind):
 def outcome(o, settings):
     """won / lost / open, and which signal decided it."""
     s = (o.get("stage") or "").strip().lower()
+    if s in STAGE_VALUES:
+        return STAGE_VALUES[s], "your stage_values"
     key = re.sub(r"[^a-z]", "", s)
     st = settings.get(s)
     if st and (st.get("is_closed") or "") != "":
@@ -580,17 +647,34 @@ def _phone(m):
 
 
 def mask_text(v):
-    """Mask email addresses (domain kept) and phone numbers (last two digits kept) anywhere in a string."""
+    """Mask email addresses (domain kept) and phone numbers (last two digits kept) anywhere in a string.
+    Only for free text (notes, comments): in other columns a phone-like pattern is usually an ID or a code."""
     return PHONE_CANDIDATE.sub(_phone, mask_email(v))
 
 
+PHONE_COLUMN = re.compile(r"phone|mobile|fax|(^|_)(cell|tel|gsm)(_|$)")
+FREE_TEXT_COLUMN = re.compile(r"note|comment|description|memo|message|remark|(^|_)body(_|$)")
+
+
+def is_key_column(field):
+    """IDs and keys are never masked: they are how a person finds the record again."""
+    f = norm_header(field)
+    return f in KEY_COLUMNS or f == "id" or f.endswith(("_id", "_ids"))
+
+
 def mask_value(field, v):
-    """Mask a value for output: phone columns by name, and emails and phone numbers anywhere by pattern."""
+    """Mask a value for output by its column: phone columns keep the last two digits, free-text columns are
+    masked by pattern, every other column only has email addresses masked. IDs and keys are never masked."""
     v = "" if v is None else str(v)
-    if re.search(r"phone|mobile|fax|(^|_)(cell|tel|gsm)(_|$)", field or "") and re.search(r"\d", v) and "@" not in v:
+    f = norm_header(field)
+    if is_key_column(f):
+        return v
+    if PHONE_COLUMN.search(f) and re.search(r"\d", v) and "@" not in v:
         digits = re.sub(r"\D", "", v)
         return "***" + digits[-2:] if len(digits) > 2 else "***"
-    return mask_text(v)
+    if FREE_TEXT_COLUMN.search(f):
+        return mask_text(v)
+    return mask_email(v)
 
 
 VALID_EMAIL = re.compile(r"[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
@@ -741,6 +825,10 @@ class Audit:
         self.cols = {k: columns(v, k) for k, v in data.items() if v is not None}
         self.date_stats = {k: prepare_dates(v, k) for k, v in data.items() if v}
         self.acc_by_id = {a["id"]: a for a in self.accounts if a.get("id")}
+        # an ID that appears twice can't be merged or rolled back by ID: those records stay out of merge groups
+        self.dup_ids = {k: {i for i, n in Counter(r.get("id") for r in rows if r.get("id")).items() if n > 1}
+                        for k, rows in (("opportunity", self.opps), ("account", self.accounts),
+                                        ("contact", self.contacts))}
         self._prepare_amounts()
         self._stage_setup()
         self._open_pipeline()
@@ -772,11 +860,11 @@ class Audit:
         return o.get("_amount")
 
     # ----- helpers -----
-    def add(self, rec_id, obj, check, severity, amount, owner, detail):
+    def add(self, rec_id, obj, check, severity, amount, owner, detail, members=None, key=""):
         self.issues.append({"record_id": rec_id, "object": obj, "check": check,
                             "dimension": CHECKS[check][1] or "field and stage setup", "severity": severity,
                             "amount_at_risk": round(amount or 0.0, 2), "owner": owner or "",
-                            "detail": mask_text(detail)})
+                            "detail": mask_email(detail), "_members": members, "_key": key})
 
     def ran(self, check, objects):
         self.assessed.setdefault(check, set()).update(objects)
@@ -926,7 +1014,7 @@ class Audit:
         if self.has("account", "domain") and self.has("account", "country"):
             self.ran("account_hierarchy", ["account"])   # same domain, different country, no parent
         cfg = self.cfg
-        accs = [a for a in self.accounts if a.get("id")]
+        accs = [a for a in self.accounts if a.get("id") and a["id"] not in self.dup_ids["account"]]
         by_dom = defaultdict(list)
         for a in accs:
             a["_dom"] = company_domain(a.get("domain"), cfg)
@@ -942,7 +1030,7 @@ class Audit:
                         for x, y in ((a, b), (b, a)):
                             self.add(x["id"], "account", "account_hierarchy", "medium", self.acc_pipeline[x["id"]],
                                      x.get("owner"), f"shares domain {dom} with {y['id']} ({y.get('country')}) but "
-                                     "neither is the other's parent; link them rather than merge")
+                                     "neither is the other's parent; link them rather than merge", key="regional:" + y["id"])
         clusters = defaultdict(list)    # key -> members
         reasons = defaultdict(set)
         for dom, group in sorted(by_dom.items()):
@@ -986,7 +1074,7 @@ class Audit:
                                  m.get("owner"), f"shares domain {key[1]}" + (f" and country {key[2].upper()}"
                                  if key[2] else "") + " with " + ", ".join(sorted(x["id"] for x in others)[:5])
                                  + " but the names differ: possible subsidiary or related company; review and "
-                                 "link rather than merge")
+                                 "link rather than merge", key="subsidiary")
             for gi, g in enumerate(subs):
                 k = key + (gi,)
                 clusters[k] = g
@@ -1057,7 +1145,8 @@ class Audit:
                     f"; proposed survivor {surv['id']}")
             for m in members:
                 self.add(m["id"], "account", "duplicate_account", "high" if pipe else "medium",
-                         self.acc_pipeline[m["id"]], m.get("owner"), f"group {gid}: {'; '.join(why)}{tail}")
+                         self.acc_pipeline[m["id"]], m.get("owner"), f"group {gid}: {'; '.join(why)}{tail}",
+                         [x["id"] for x in members])
 
     def merge_conflicts(self, members):
         """Reasons a duplicate group needs a person: customer vs prospect status, or a size clash."""
@@ -1082,7 +1171,7 @@ class Audit:
         by_email = defaultdict(list)
         for c in self.contacts:
             e = canonical_email(c.get("email"))
-            if c.get("id") and e and "@" in e:
+            if c.get("id") and e and "@" in e and c["id"] not in self.dup_ids["contact"]:
                 by_email[e].append(c)
         n = 0
         for e, members in sorted(by_email.items()):
@@ -1097,7 +1186,8 @@ class Audit:
                                 "verdict": "merge", "conflicts": []})
             for c in members:
                 self.add(c["id"], "contact", "duplicate_contact", "medium", 0, c.get("owner"),
-                         f"group {gid}: same email address (***@{dom}); proposed survivor {members[0]['id']}")
+                         f"group {gid}: same email address (***@{dom}); proposed survivor {members[0]['id']}",
+                         [x["id"] for x in members])
 
     def check_duplicate_deals(self):
         """Likely the same deal entered twice: same account, amounts within 1%, close dates within 30 days,
@@ -1111,7 +1201,7 @@ class Audit:
         by_acc = defaultdict(list)
         for o in self.opps:
             if o.get("id") and o.get("account_id") and o["_outcome"] != "lost" and (o.get("_amount") or 0) > 0 \
-                    and date(o.get("close_date")):
+                    and date(o.get("close_date")) and o["id"] not in self.dup_ids["opportunity"]:
                 by_acc[o["account_id"]].append(o)
         uf = UnionFind()
         for _, group in sorted(by_acc.items()):
@@ -1140,7 +1230,7 @@ class Audit:
             for m in members:
                 self.add(m["id"], "opportunity", "duplicate_deal", "high" if self.amt(m) else "medium", self.amt(m),
                          m.get("owner"), f"group {gid}: likely the same deal entered twice ({why}); "
-                         f"proposed survivor {surv['id']}")
+                         f"proposed survivor {surv['id']}", [x["id"] for x in members])
 
     def check_loss_reasons(self):
         """Closed-lost deals whose loss reason is blank or a placeholder: win/loss and ICP work need it."""
@@ -1277,7 +1367,7 @@ class Audit:
                     blank = not v
                 if blank:
                     self.add(o.get("id"), "opportunity", "required_field_blank", "medium", 0, o.get("owner"),
-                             f"'{f}' is {'zero' if f == 'amount' and o.get('amount') else 'blank'} on a closed-won deal")
+                             f"'{f}' is {'zero' if f == 'amount' and o.get('amount') else 'blank'} on a closed-won deal", key=f)
 
     def check_object_required(self):
         """Required fields on accounts and contacts: the configured defaults plus any field the field list
@@ -1314,7 +1404,7 @@ class Audit:
                     if not v:
                         amount = self.acc_pipeline.get(r.get("id"), 0.0) if kind == "account" else 0
                         self.add(r.get("id"), kind, "required_field_blank", "medium" if amount else "low", amount,
-                                 r.get("owner"), f"'{f}' is blank on the {kind}")
+                                 r.get("owner"), f"'{f}' is blank on the {kind}", key=f)
 
     def check_required(self):
         rq = self.required
@@ -1360,7 +1450,7 @@ class Audit:
                 v = o.get(canon) if canon else o["_raw"].get(f)
                 if not v:
                     self.add(o.get("id"), "opportunity", "required_field_blank", "medium", self.amt(o), o.get("owner"),
-                             f"'{f}' is blank at stage {o.get('stage')}")
+                             f"'{f}' is blank at stage {o.get('stage')}", key=f)
         if self.has("opportunity", "next_step") and (rq.get("next_step", 99) <= 1 or self.rank):
             self.ran("no_next_step", ["opportunity"])
             for o in self.open_opps:
@@ -1457,7 +1547,7 @@ class Audit:
                          f"{k} contact role{'s' if k != 1 else ''} at late stage {o.get('stage')}")
             elif k == 0:
                 self.add(o.get("id"), "opportunity", "orphan", "medium", self.amt(o), o.get("owner"),
-                         "open deal with no contact")
+                         "open deal with no contact", key="no_contact")
 
     def check_orphans(self):
         if self.has("opportunity", "account_id"):
@@ -1465,10 +1555,10 @@ class Audit:
             for o in self.open_opps:
                 a = o.get("account_id")
                 if not a:
-                    self.add(o.get("id"), "opportunity", "orphan", "high", self.amt(o), o.get("owner"), "deal with no account")
+                    self.add(o.get("id"), "opportunity", "orphan", "high", self.amt(o), o.get("owner"), "deal with no account", key="no_account")
                 elif self.accounts and a not in self.acc_by_id:
                     self.add(o.get("id"), "opportunity", "orphan", "high", self.amt(o), o.get("owner"),
-                             f"account {a} isn't in the account export")
+                             f"account {a} isn't in the account export", key="account_missing")
         else:
             self.skip("orphan", "no account ID column on opportunities")
         if self.contacts:
@@ -1477,10 +1567,10 @@ class Audit:
                 for c in self.contacts:
                     a = c.get("account_id")
                     if not a:
-                        self.add(c.get("id"), "contact", "orphan", "medium", 0, c.get("owner"), "contact with no account")
+                        self.add(c.get("id"), "contact", "orphan", "medium", 0, c.get("owner"), "contact with no account", key="no_account")
                     elif self.accounts and a not in self.acc_by_id:
                         self.add(c.get("id"), "contact", "orphan", "medium", 0, c.get("owner"),
-                                 f"account {a} isn't in the account export")
+                                 f"account {a} isn't in the account export", key="account_missing")
         users = self.d.get("user")
         if users is None:
             self.notes.append("No user list, so records owned by inactive users weren't checked.")
@@ -1509,12 +1599,13 @@ class Audit:
                 own = (r.get("owner") or "").strip().lower()
                 amount = self.amt(r) if kind == "opportunity" else self.acc_pipeline.get(r.get("id"), 0.0) if kind == "account" else 0
                 if not own:
-                    self.add(r.get("id"), kind, "orphan", "medium", amount, "", "no owner")
+                    self.add(r.get("id"), kind, "orphan", "medium", amount, "", "no owner", key="no_owner")
                 elif own not in status:
-                    self.add(r.get("id"), kind, "orphan", "low", amount, r.get("owner"), "owner isn't in the user list")
+                    self.add(r.get("id"), kind, "orphan", "low", amount, r.get("owner"), "owner isn't in the user list",
+                             key="owner_not_listed")
                 elif not status[own]:
                     self.add(r.get("id"), kind, "orphan", "high" if amount else "medium", amount, r.get("owner"),
-                             "owned by an inactive user")
+                             "owned by an inactive user", key="owner_inactive")
 
     def check_hierarchy(self):
         if not self.accounts:
@@ -1531,11 +1622,11 @@ class Audit:
             parent = self.acc_by_id.get(p)
             if parent is None:
                 self.add(a.get("id"), "account", "account_hierarchy", "medium", self.acc_pipeline.get(a.get("id"), 0),
-                         a.get("owner"), f"parent {p} isn't in the account export")
+                         a.get("owner"), f"parent {p} isn't in the account export", key="parent")
             elif a.get("owner") and parent.get("owner") and a["owner"] != parent["owner"]:
                 self.add(a.get("id"), "account", "account_hierarchy", "medium", self.acc_pipeline.get(a.get("id"), 0),
                          a.get("owner"), f"owner differs from parent {p}'s owner ({parent['owner']}); "
-                         "reparenting doesn't update child owners")
+                         "reparenting doesn't update child owners", key="parent_owner")
 
     # ----- validity: picklists and stages -----
     def check_picklists(self):
@@ -1603,17 +1694,17 @@ class Audit:
                     target, how = canon[v]
                     amount = self.amt(r) if obj == "opportunity" else 0
                     self.add(r.get("id"), obj, "picklist_sprawl", "medium" if col == "_stage" else "low", amount,
-                             r.get("owner"), f"{label} '{v}' is {how}" + (f" '{target}'" if target else ""))
+                             r.get("owner"), f"{label} '{v}' is {how}" + (f" '{target}'" if target else ""), key=label)
             filled = sum(observed.values())
             placeholders = sum(n for v, n in observed.items() if v.lower() in ph)
             share = placeholders / filled if filled else 0
             if col != "_stage" and filled and share > cfg["placeholder_share"]:
                 self.add(f"{obj}.{label}", "field", "picklist_sprawl", "medium", 0, "",
                          f"{share:.0%} of filled values are placeholders (Other/Unknown); flag above "
-                         f"{cfg['placeholder_share']:.0%}")
+                         f"{cfg['placeholder_share']:.0%}", key="placeholders")
             if canon and col != "_stage":
                 self.add(f"{obj}.{label}", "field", "picklist_sprawl", "low", 0, "",
-                         f"{len(canon)} values outside the list or misspelt: " + ", ".join(sorted(canon)[:6]))
+                         f"{len(canon)} values outside the list or misspelt: " + ", ".join(sorted(canon)[:6]), key="values")
             self.field_stats[(obj, label)] = {"variants": sorted(canon), "placeholder_share": round(share, 3),
                                               "values": len(observed)}
 
@@ -1641,19 +1732,19 @@ class Audit:
             if total and share < cfg["min_stage_share"]:
                 self.add(s, "stage", "stage_design", "low", 0, "",
                          f"holds {n} of {total} open deals created in the last {cfg['stage_window_days']} days ({share:.1%}); flag under "
-                         f"{cfg['min_stage_share']:.0%}" + (" (indicative only: few deals)" if indicative else ""))
+                         f"{cfg['min_stage_share']:.0%}" + (" (indicative only: few deals)" if indicative else ""), key="unused")
             p = self.stage_prob.get(s.lower())
             if p is not None and self.order_src not in ("stage settings (probability)",
                                                         "median probability on the opportunities"):
                 if top is not None and p < top[1]:
                     self.add(s, "stage", "stage_design", "low", 0, "",
                              f"probability {p:g}% is lower than an earlier stage's ({top[0]} at {top[1]:g}%); "
-                             "probabilities should rise with stage order")
+                             "probabilities should rise with stage order", key="probability")
                 if top is None or p > top[1]:
                     top = (s, p)
             if SELLER_ACTIVITY.search(s):
                 self.add(s, "stage", "stage_design", "low", 0, "",
-                         "named for a seller activity; name stages for what the buyer has verified")
+                         "named for a seller activity; name stages for what the buyer has verified", key="activity")
         if not self.has("opportunity", "created_date"):
             self.notes.append(f"No created date, so stage use counts every open deal, not just the last "
                           f"{cfg['stage_window_days']} days.")
@@ -1802,7 +1893,7 @@ class Audit:
                        self.amount_style == "mixed" else "could be read two ways under the file's decimal format"
                        if o["_amount_bad"] == "ambiguous" else "can't be read as a number")
                 self.add(o.get("id"), "opportunity", "unreadable_value", "medium", 0, o.get("owner"),
-                         f"amount '{o['amount']}' {why} (a format problem, not a missing value)")
+                         f"amount '{o['amount']}' {why} (a format problem, not a missing value)", key="amount")
             if bad:
                 self.notes.append(f"{len(bad)} amounts couldn't be read safely as numbers, so they carry no "
                                   "pipeline weight.")
@@ -1816,7 +1907,7 @@ class Audit:
                 for col, v in r.get("_unreadable_values", []):
                     amount = self.amt(r) if kind == "opportunity" else 0
                     self.add(r.get("id"), kind, "unreadable_value", "medium", amount, r.get("owner"),
-                             f"{col} '{v}' can't be read as a date (a format problem, not a missing value)")
+                             f"{col} '{v}' can't be read as a date (a format problem, not a missing value)", key=col)
             f = stats.get("_file")
             if f and f["mixed"]:
                 way = "day-first" if f["order"] == "dmy" else "month-first"
@@ -1854,6 +1945,11 @@ class Audit:
         self.check_picklists()
         self.check_stage_design()
         self.check_fields()
+        n_dup = sum(len(v) for v in self.dup_ids.values())
+        if n_dup:
+            self.notes.append(f"{n_dup} record IDs appear more than once, so those records were left out of duplicate "
+                              "matching and merge proposals: a merge or rollback by ID would be ambiguous. Fix the "
+                              "IDs and re-run.")
         if self.assumed_open:
             n = sum(self.assumed_open.values())
             self.notes.append(f"{n} deals had no won or lost signal (stage settings, closed flag, status or stage "
@@ -1864,7 +1960,18 @@ class Audit:
                 self.not_assessed.pop(c, None)
             elif c not in self.not_assessed:
                 self.not_assessed[c] = "input missing"
+        self.fingerprint_all()
         return self
+
+    def fingerprint_all(self):
+        """A stable ID per finding: the check plus its records. A duplicate group's rows and its merge proposal
+        share one. Where one record can fail a check in several ways (two blank required fields, a picklist
+        problem in two columns), a short fixed key (the field, or the kind of problem) keeps them apart."""
+        for g in self.merges:
+            g["fingerprint"] = fingerprint(GROUP_CHECK[g["object"]], g["object"],
+                                           [g["survivor"]["id"]] + [m["id"] for m in g["merge"]])
+        for i in self.issues:
+            i["fingerprint"] = fingerprint(i["check"], i["object"], i["_members"] or [i["record_id"]], i["_key"])
 
 
 def canonical(kind, name):
@@ -2162,12 +2269,14 @@ def recommendations(audit, plan, sc):
 
 # ---------- outputs ----------
 
-def write_csv(path, rows, fields):
+def write_csv(path, rows, fields, safe=True):
+    """Masked by column and formula-safe. safe=False writes the rows as they are: the rollback file is masked
+    field by field when it is built and must keep every other original value exactly."""
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
         w.writeheader()
         for r in rows:
-            w.writerow({k: mask_value(k, r.get(k, "")) for k in fields})
+            w.writerow({k: cell_safe(mask_value(k, r.get(k, ""))) if safe else r.get(k, "") for k in fields})
 
 
 def merge_files(audit):
@@ -2187,18 +2296,23 @@ def merge_files(audit):
         moves = []
         if g["object"] == "account":
             for m in g["merge"]:
-                moves += [("opportunity", o.get("id"), "account_id", m["id"]) for o in opp_by_acc[m["id"]]]
-                moves += [("contact", c.get("id"), "account_id", m["id"]) for c in con_by_acc[m["id"]]]
-                moves += [("account", a.get("id"), "parent_id", m["id"]) for a in audit.accounts
-                          if a.get("parent_id") == m["id"]]
+                moves += [("opportunity", o.get("id"), raw_header(o, "opportunity", "account_id"), m["id"], "")
+                          for o in opp_by_acc[m["id"]]]
+                moves += [("contact", c.get("id"), raw_header(c, "contact", "account_id"), m["id"], "")
+                          for c in con_by_acc[m["id"]]]
+                moves += [("account", a.get("id"), raw_header(a, "account", "parent_id"), m["id"], "")
+                          for a in audit.accounts if a.get("parent_id") == m["id"]]
         elif g["object"] == "opportunity":
             for m in g["merge"]:
-                moves += [("contact_role", r.get("contact_id"), "opportunity_id", m["id"]) for r in roles_by_opp[m["id"]]]
+                moves += [("contact_role", r.get("contact_id"), raw_header(r, "role", "opportunity_id"), m["id"],
+                           role_key(r, "opportunity_id")) for r in roles_by_opp[m["id"]]]
         else:
             for m in g["merge"]:
-                moves += [("contact_role", r.get("opportunity_id"), "contact_id", m["id"]) for r in roles_by_con[m["id"]]]
+                moves += [("contact_role", r.get("opportunity_id"), raw_header(r, "role", "contact_id"), m["id"],
+                           role_key(r, "contact_id")) for r in roles_by_con[m["id"]]]
         keep = never_lose(audit.cfg, [s] + g["merge"])
         review = g.get("verdict") == "review"
+        evidence, confidence = merge_evidence(audit, g)
         proposals.append({"group_id": g["group_id"], "object": g["object"], "survivor_id": s["id"],
                           "verdict": g.get("verdict", "merge"), "conflicts": "; ".join(g.get("conflicts", [])),
                           "keep_fields": keep,
@@ -2206,15 +2320,163 @@ def merge_files(audit):
                           "merge_ids": "; ".join(m["id"] for m in g["merge"]), "reason": g["reason"],
                           "open_pipeline": round(g["open_pipeline"], 2), "linked_records_to_move": len(moves),
                           "status": ("review, don't merge: records disagree on " + "; ".join(g["conflicts"])
-                                     if review else "proposal: review before applying")})
+                                     if review else "proposal: review before applying"),
+                          "fingerprint": g["fingerprint"], "match_evidence": evidence, "confidence": confidence})
         for role, rec in [("survivor", s)] + [("merged", m) for m in g["merge"]]:
             for field, value in sorted(rec["_raw"].items()):
                 rollback.append({"group_id": g["group_id"], "object": g["object"], "record_id": rec["id"],
-                                 "role": role, "field": field, "original_value": mask_value(field, value)})
-        for obj, rid, field, value in moves:
+                                 "role": role, "field": export_header(g["object"], field),
+                                 "original_value": mask_value(field, value),
+                                 "masked": "yes" if mask_value(field, value) != value else ""})
+        for obj, rid, field, value, key in moves:
+            kind = "role" if obj == "contact_role" else obj
             rollback.append({"group_id": g["group_id"], "object": obj, "record_id": rid, "role": "linked",
-                             "field": field, "original_value": mask_value(field, value)})
+                             "field": export_header(kind, field), "original_value": mask_value(field, value),
+                             "linked_key": key, "masked": "yes" if mask_value(field, value) != value else ""})
     return proposals, rollback
+
+
+GROUP_CHECK = {"account": "duplicate_account", "contact": "duplicate_contact", "opportunity": "duplicate_deal"}
+VERDICTS = ("keep_apart", "accepted_exception", "fixed")
+
+
+def fingerprint(check, obj, ids, key=""):
+    """'f' and 11 hex characters from the check, the object, the sorted record IDs and a short fixed key, if any.
+    The leading letter stops a spreadsheet reading it as a number (0123 or 1e5)."""
+    text = "|".join([check, obj, "\x1f".join(sorted(str(i or "") for i in ids)), key])
+    return "f" + hashlib.sha256(text.encode("utf-8")).hexdigest()[:11]
+
+
+def read_decisions(path):
+    """fingerprint, verdict (keep_apart | accepted_exception | fixed), reason, date: earlier review decisions."""
+    rows = read_csv_rows(path)
+    if rows and "fingerprint" not in rows[0]:
+        raise InputError(f"{os.path.basename(path)} needs a fingerprint column (template: templates/decisions.csv)")
+    out = {}
+    for r in rows:
+        fp, verdict = r.get("fingerprint", ""), r.get("verdict", "").lower()
+        if not fp:
+            continue
+        if verdict not in VERDICTS:
+            raise InputError(f"{os.path.basename(path)}: verdict '{r.get('verdict', '')}' for {fp} must be one of "
+                             + ", ".join(VERDICTS))
+        out[fp] = {"verdict": verdict, "reason": r.get("reason", ""), "date": r.get("date", "")}
+    return out
+
+
+def apply_decisions(audit, decisions):
+    """Keep-apart and accepted findings move to "Reviewed earlier" and stop counting. A finding marked fixed
+    that is still found stays counted and is listed as back. New members mean a new fingerprint: it shows again."""
+    found = {i["fingerprint"] for i in audit.issues} | {g["fingerprint"] for g in audit.merges}
+    hide = {fp for fp, d in decisions.items() if d["verdict"] != "fixed"}
+    audit.reviewed = [{**i, **decisions[i["fingerprint"]]} for i in audit.issues if i["fingerprint"] in hide]
+    audit.reviewed_groups = [{**g, **decisions[g["fingerprint"]]} for g in audit.merges if g["fingerprint"] in hide]
+    audit.issues = [i for i in audit.issues if i["fingerprint"] not in hide]
+    kept = {i["record_id"] for i in audit.reviewed if i["check"] == "inactive_contact"}
+    audit.archive = [r for r in audit.archive if r["contact_id"] not in kept]
+    audit.merges = [g for g in audit.merges if g["fingerprint"] not in hide]
+    audit.reopened = [{**i, **decisions[i["fingerprint"]]} for i in audit.issues
+                      if decisions.get(i["fingerprint"], {}).get("verdict") == "fixed"]
+    audit.not_found = sorted(fp for fp in decisions if fp not in found)
+
+
+NICKNAMES = [{"william", "bill", "billy", "will", "liam"}, {"robert", "bob", "bobby", "rob", "robbie"},
+             {"elizabeth", "liz", "beth", "betty", "eliza", "lizzie"}, {"richard", "rick", "rich", "dick"},
+             {"james", "jim", "jimmy", "jamie"}, {"john", "jack", "johnny"}, {"margaret", "maggie", "peggy", "meg"},
+             {"katherine", "catherine", "kathryn", "kate", "kathy", "katie", "cathy"}, {"michael", "mike", "mick"},
+             {"thomas", "tom", "tommy"}, {"joseph", "joe", "joey"}, {"charles", "chuck", "charlie"},
+             {"christopher", "chris"}, {"daniel", "dan", "danny"}, {"edward", "ed", "eddie", "ted"},
+             {"jennifer", "jen", "jenny"}, {"patricia", "pat", "patty", "trish"}, {"susan", "sue", "susie"},
+             {"anthony", "tony"}, {"steven", "stephen", "steve"}, {"alexander", "alex"}, {"andrew", "andy", "drew"},
+             {"benjamin", "ben"}, {"matthew", "matt"}, {"nicholas", "nick"}, {"samuel", "sam"}, {"timothy", "tim"},
+             {"deborah", "debbie", "deb"}, {"rebecca", "becky"}, {"david", "dave"}, {"jonathan", "jon"}]
+
+
+def nickname_match(a, b):
+    """Bill and William, Liz and Elizabeth: supporting evidence only, never a reason to merge."""
+    a, b = str(a or "").strip().lower(), str(b or "").strip().lower()
+    return a != b and any(a in g and b in g for g in NICKNAMES)
+
+
+def _how(a, b, norm, fuzzy=None, nickname=False):
+    """exact, normalised, nickname, fuzzy (similarity) or differs; None when either side is blank."""
+    a, b = str(a or "").strip(), str(b or "").strip()
+    if not a or not b:
+        return None
+    if a == b:
+        return "exact"
+    if norm(a) == norm(b):
+        return "normalised"
+    if nickname and nickname_match(a, b):
+        return "nickname"
+    if fuzzy is not None and norm(a) and norm(b) and jaro_winkler(norm(a), norm(b)) >= fuzzy:
+        return "fuzzy"
+    return "differs"
+
+
+def merge_evidence(audit, g):
+    """Which fields matched and how, per merged record, and a confidence label for the group."""
+    cfg, obj, s = audit.cfg, g["object"], g["survivor"]
+    fold = lambda v: " ".join(str(v).lower().split())   # noqa: E731
+    parts, levels = [], []
+    for m in g["merge"]:
+        if obj == "account":
+            doms = [company_domain(x.get("domain"), cfg) for x in (s, m)]   # free-mail and platform hosts: none
+            ev = [("domain", _how(s.get("domain"), m.get("domain"), lambda v: company_domain(v, cfg))
+                   if all(doms) else None),
+                  ("country", _how(s.get("country"), m.get("country"), fold)),
+                  ("name", _how(s.get("name"), m.get("name"), lambda v: norm_name(v, cfg["legal_suffixes"]),
+                                cfg["name_similarity"]))]
+            other, name = [h for f, h in ev[:2]], ev[2][1]
+            if not ev[0][1]:   # a name alone: an exact name is medium at best, a near-identical one low
+                name = {"exact": "fuzzy", "normalised": "fuzzy", "fuzzy": "differs"}.get(name, name)
+        elif obj == "contact":
+            ev = [("email", _how(s.get("email"), m.get("email"), canonical_email))]
+            for f in ("first_name", "last_name") if (s.get("first_name") or s.get("last_name")) else ("name",):
+                ev.append((f, _how(s.get(f), m.get(f), fold, cfg["name_similarity"], nickname=f != "last_name")))
+            ev.append(("account", _how(s.get("account_id"), m.get("account_id"), fold)))
+            other = [ev[-1][1]]
+            names = [h for f, h in ev[1:-1] if h]
+            name = "differs" if "differs" in names else "fuzzy" if "fuzzy" in names else "exact" if names else None
+        else:
+            ev = [("account", _how(s.get("account_id"), m.get("account_id"), fold)),
+                  ("amount", "exact" if audit.amt(s) == audit.amt(m) else f"within {cfg['duplicate_deal_amount_pct']:.0%}"),
+                  ("close_date", "exact" if date(s.get("close_date")) == date(m.get("close_date"))
+                   else f"within {cfg['duplicate_deal_days']} days"),
+                  ("name", _how(s.get("name"), m.get("name"), fold, cfg["name_similarity"]))]
+            other, name = [], ev[3][1]
+        # high: names agree and nothing else disagrees; medium: names close or missing, or (contacts) another
+        # account; low: names differ, or an account's country differs
+        if name == "differs" or (obj == "account" and "differs" in other):
+            levels.append(0)
+        elif name in ("exact", "normalised", "nickname") and "differs" not in other:
+            levels.append(2)
+        else:
+            levels.append(1)
+        parts.append(f"{m['id']}: " + "; ".join(f"{f} {h}" for f, h in ev if h))
+    return " | ".join(parts), ["low", "medium", "high"][min(levels)] if levels else ""
+
+
+PLAIN_NUMBER = re.compile(r"[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?")
+
+
+def cell_safe(v):
+    """A text cell a spreadsheet would run as a formula gets a leading apostrophe; plain numbers stay as they are."""
+    if isinstance(v, str) and v[:1] in ("=", "+", "-", "@", "\t", "\r") and not PLAIN_NUMBER.fullmatch(v):
+        return "'" + v
+    return v
+
+
+def raw_header(rec, kind, canon):
+    """The export's own header that holds a field on this record (AccountId, account_id...)."""
+    return next((n for n in ALIASES[kind][canon] if rec["_raw"].get(n, "") != ""), canon)
+
+
+def role_key(r, moved):
+    """A contact role row has no ID of its own: its other values, as JSON, say which row a rollback restores."""
+    skip = raw_header(r, "role", moved)
+    return json.dumps({export_header("role", h): mask_value(h, v) for h, v in sorted(r["_raw"].items()) if h != skip},
+                      ensure_ascii=False)
 
 
 def never_lose(cfg, records):
@@ -2328,7 +2590,7 @@ def write_prevention(path, audit, plan):
     if not rows:
         L.append("| (no field list supplied) | - | - |")
     with open(path, "w", encoding="utf-8") as fh:
-        fh.write(mask_text("\n".join(L)) + "\n")
+        fh.write(mask_email("\n".join(L)) + "\n")
 
 
 def dictionary_rows(audit):
@@ -2345,6 +2607,8 @@ def dictionary_rows(audit):
             rows.append({"object": kind, "field": col, "fill_rate": round(fill, 3), "owner": note.get("owner", ""),
                          "source_system": note.get("source_system", ""),
                          "required_at_stage": audit.required_label(col, {}), "status": "from export"})
+            if (kind, col) in RENAMED:   # the team's own header, read as this field
+                rows[-1]["label"] = RENAMED[(kind, col)]
     rows += [n for _, n in sorted(notes.items())]   # owner-note fields not in any export
     return rows
 
@@ -2356,6 +2620,34 @@ ISSUE_FIELDS = ["record_id", "object", "check", "dimension", "severity", "amount
 
 def pc(v):
     return "not assessed" if v is None else f"{v:.0%}"
+
+
+def reviewed_section(audit):
+    """Findings settled by the decisions file: not counted in the scores, issues or fix plan."""
+    L = ["", "## Reviewed earlier", "",
+         "Findings whose fingerprint is in the decisions file as keep_apart or accepted_exception. They are left out "
+         "of the scores, `issues.csv`, the fix plan and the merge proposals (full list: `reviewed_earlier.csv`). A "
+         "finding whose records change gets a new fingerprint and shows again.", ""]
+    if audit.reviewed or audit.reviewed_groups:
+        L += ["| Fingerprint | Check | Records | Verdict | Reason | Date |", "|---|---|---|---|---|---|"]
+        rows = defaultdict(list)
+        for i in audit.reviewed:
+            rows[(i["fingerprint"], i["check"], i["verdict"], i["reason"], i["date"])].append(str(i["record_id"]))
+        for g in audit.reviewed_groups:
+            k = (g["fingerprint"], GROUP_CHECK[g["object"]], g["verdict"], g["reason"], g["date"])
+            if k not in rows:
+                rows[k] = [g["survivor"]["id"]] + [m["id"] for m in g["merge"]]
+        for (fp, check, verdict, reason, when), ids in rows.items():
+            L.append(f"| {fp} | {CHECKS[check][0]} | {', '.join(ids[:6])}{' …' if len(ids) > 6 else ''} | {verdict} | "
+                     f"{reason or '-'} | {when or '-'} |")
+    elif not audit.reopened:
+        L.append("None of the decisions matched a finding in this run.")
+    if audit.reopened:
+        fps = sorted({i["fingerprint"] for i in audit.reopened})
+        L += ["", f"Back after being marked fixed, so still counted: {', '.join(fps)}."]
+    if audit.not_found:
+        L += ["", "Decisions that matched nothing (fixed, or the records changed): " + ", ".join(audit.not_found) + "."]
+    return L
 
 
 def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
@@ -2439,16 +2731,33 @@ def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
               f"{len(acc)} account groups, {len(con)} contact groups and {len(deal)} likely duplicate deal groups "
               "are proposed for merging in "
               "`merge_proposals.csv`. `merge_rollback.csv` keeps every original value by record ID, including the "
-              "deals and contacts a merge would move, so a merge can be undone. Email addresses and phone numbers "
-              "there are masked: restore them from your original export by record ID. The file still holds "
+              "deals and contacts a merge would move, so a merge can be undone. Its `field` column holds your "
+              "export's own headers. Email addresses, phone numbers and contact details in notes are masked there: "
+              "restore those cells from your original export by record ID and field. The file still holds "
               "personal data (names, titles), so keep it local and delete it once the merges are done.", "",
               f"{len(review)} groups are marked **review, don't merge** because their records disagree on customer "
               "status, type or size. The `keep_fields` column lists opt-out, do-not-call and consent values that "
-              "the merged record must keep.", ""]
+              "the merged record must keep. `match_evidence` says which fields matched and how, and `confidence` "
+              "rates the match (high, medium, low); read the low ones first.", ""]
+        cells = getattr(audit, "rollback_masked", {})
+        if cells:
+            n_cells = sum(len(v) for v in cells.values())
+            L += [f"{n_cells} cells in merge_rollback.csv are masked (marked `yes` in its `masked` column); take "
+                  "these from your original export when you roll back: "
+                  + "; ".join(f"{k}: {', '.join(v)}" for k, v in list(cells.items())[:20])
+                  + (f"; and {len(cells) - 20} more records" if len(cells) > 20 else "") + ".", ""]
+        n, ids = getattr(audit, "rollback_formulas", (0, []))
+        if n:
+            L += [f"**merge_rollback.csv holds {n} values a spreadsheet would read as a formula** (records "
+                  f"{', '.join(ids[:8])}{' …' if len(ids) > 8 else ''}). They are kept exactly so a rollback "
+                  "restores them. Import the file with every column as text; don't open it by double-clicking. "
+                  "The other CSVs start such values with an apostrophe.", ""]
         for m in sorted(acc, key=lambda m: -m["open_pipeline"])[:5]:
             L.append(f"- {m['group_id']}: keep {m['survivor']['id']} ({m['survivor'].get('name', '')}), merge "
                      f"{', '.join(x['id'] for x in m['merge'])}. {m['reason'].capitalize()}. Open pipeline "
                      f"{money(m['open_pipeline'])}.")
+    if hasattr(audit, "reviewed"):
+        L += reviewed_section(audit)
     if getattr(audit, "stage_stats", None):
         L += ["", "## Stages", "", "| Stage | Order | Probability | Open deals | Share |", "|---|---|---|---|---|"]
         for s, v in audit.stage_stats.items():
@@ -2470,16 +2779,33 @@ def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
         L.append(f"- **{r['when']}:** {r['what']}{dec}. Why: {r['why']}. Measure: {r['measure']}. "
                  f"Owner: {r['owner']}. Effort: {r['effort']}.")
     with open(path, "w", encoding="utf-8") as fh:
-        fh.write(mask_text("\n".join(L)) + "\n")
+        fh.write(mask_email("\n".join(L)) + "\n")
 
 
 # ---------- main ----------
 
 def load_config(path):
+    global LABELS, STAGE_VALUES
+
     cfg = json.loads(json.dumps(DEFAULTS))
+    LABELS, STAGE_VALUES = {}, {}
+    RENAMED.clear()
+    READ_NOTES.clear()
+    HEADERS.clear()
     if path:
         with open(path, encoding="utf-8") as fh:
             user = json.load(fh)
+        if not isinstance(user, dict):
+            raise ValueError("the config must be a JSON object")
+        user, LABELS = rl.split(user)
+        problem = rl.check({k: v for k, v in LABELS.items() if k == "columns"},
+                           {f for kind in ALIASES.values() for f in kind}, ())
+        if problem or "names" in LABELS:
+            raise ValueError(problem or "names is not used by this skill")
+        sv = user.pop("stage_values", {})
+        if not isinstance(sv, dict) or any(str(v).lower() not in ("won", "lost", "open") for v in sv.values()):
+            raise ValueError("stage_values maps each of your stage names to won, lost or open")
+        STAGE_VALUES = {str(k).strip().lower(): str(v).lower() for k, v in sv.items()}
         for k, v in user.items():
             if isinstance(v, dict) and isinstance(cfg.get(k), dict):
                 cfg[k].update(v)
@@ -2488,12 +2814,60 @@ def load_config(path):
     return cfg
 
 
+CLOSED_STAGE = re.compile(r"\b(closed|signed|booked|cancel+ed|dead|churned|disqualified|rejected|executed|"
+                          r"won|lost|no decision|unqualified)\b")
+
+
+def prep(a, kinds):
+    """Profile the files and propose columns and stage meanings in the team's words. Changes nothing."""
+    files = {k: p for k, p in kinds.items() if p}
+    for k, p in files.items():
+        if not os.path.exists(p):
+            print(json.dumps({"error": f"file not found: {os.path.basename(p)}"}))
+            return 1
+    prof, cols = {}, {}
+    for k, p in files.items():
+        try:
+            pk, ck = rl.profile({k: p}, ALIASES[k], LABELS)
+        except rl.PrepError as e:
+            print(json.dumps({"error": str(e)}))
+            return 1
+        prof.update(pk)
+        cols.update({h: f for h, f in ck.items() if h not in cols})
+    proposal, confirm, sections = {}, [], []
+    if cols or LABELS.get("columns"):
+        proposal["columns"] = {**cols, **(LABELS.get("columns") or {})}
+        confirm += [f"column '{h}' read as {f}" for h, f in cols.items()]
+    stages = prof["opportunity"]["values"].get("stage") or {}
+    if stages:
+        settings = {}
+        if "stage" in files:
+            settings = {(r.get("stage") or "").strip().lower(): r for r in read_table(files["stage"], "stage")}
+        lines, mine = [], {}
+        for v, n in stages.items():
+            how, why = outcome({"stage": v}, settings)
+            lines.append(f"- {v} ({n} deals): {how} ({why})")
+            if why.startswith("assumed") and CLOSED_STAGE.search(v.lower()):
+                mine[v] = "lost" if re.search(r"cancel|dead|churn|disqual|reject|lost|no decision|unqualified",
+                                              v.lower()) else "won"
+                confirm.append(f"stage '{v}' would be assumed open; proposed {mine[v]}")
+        if mine or STAGE_VALUES:
+            proposal["stage_values"] = {**STAGE_VALUES, **mine}
+        sections.append(("Stages", ["How each stage reads. Open deals get the pipeline checks (next step, "
+                                    "close date, stale); closed ones don't.", "", *lines]))
+    result = rl.write_prep(a.out, "revops-data-audit", prof, proposal, confirm, sections)
+    print(json.dumps(result, indent=1))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--opportunities", required=True)
     for f in ("accounts", "contacts", "fields", "users", "stages", "contact-roles", "field-owners", "trusted",
-              "config", "as-of", "previous"):
+              "config", "as-of", "previous", "decisions"):
         ap.add_argument("--" + f)
+    ap.add_argument("--prep", action="store_true",
+                    help="profile the files and propose a config in the team's own words, then stop")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     prev = None
@@ -2507,8 +2881,12 @@ def main(argv=None):
             return 1
     try:
         cfg = load_config(a.config)
-    except (OSError, ValueError) as exc:
+    except json.JSONDecodeError as exc:
         print(json.dumps({"error": f"config file can't be read: {type(exc).__name__}"}))
+        return 1
+    except (OSError, ValueError) as exc:
+        msg = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
+        print(json.dumps({"error": f"config: {msg}" if isinstance(exc, ValueError) else f"config file can't be read: {msg}"}))
         return 1
     if not isinstance(cfg.get("default_required"), dict) or not isinstance(cfg.get("stage_order"), list):
         print(json.dumps({"error": "config: default_required must be an object and stage_order a list"}))
@@ -2516,13 +2894,19 @@ def main(argv=None):
     kinds = {"opportunity": a.opportunities, "account": a.accounts, "contact": a.contacts, "field": a.fields,
              "user": a.users, "stage": a.stages, "role": a.contact_roles, "owner_note": a.field_owners,
              "trusted": a.trusted}
+    if a.prep:
+        return prep(a, kinds)
     data, empty = {}, []
     for k, p in kinds.items():
         if p:
             if not os.path.exists(p):
                 print(json.dumps({"error": f"file not found: {os.path.basename(p)}"}))
                 return 1
-            rows = read_table(p, k)
+            try:
+                rows = read_table(p, k)
+            except InputError as e:
+                print(json.dumps({"error": str(e)}))
+                return 1
             if rows or k == "opportunity":
                 data[k] = rows
             else:
@@ -2552,9 +2936,21 @@ def main(argv=None):
         as_of = max(ds) if ds else dt.date.today()
         as_of_source = "latest date in the export; pass --as-of to set it"
 
+    decisions = None
+    if a.decisions:
+        if not os.path.exists(a.decisions):
+            print(json.dumps({"error": f"file not found: {os.path.basename(a.decisions)}"}))
+            return 1
+        try:
+            decisions = read_decisions(a.decisions)
+        except InputError as e:
+            print(json.dumps({"error": str(e)}))
+            return 1
     audit = Audit(data, cfg, as_of)
-    audit.notes.extend(empty)
+    audit.notes.extend(READ_NOTES + empty)
     audit.run()
+    if decisions is not None:
+        apply_decisions(audit, decisions)
     sc = score(audit)
     plan = fix_plan(audit)
     recs = recommendations(audit, plan, sc)
@@ -2563,16 +2959,28 @@ def main(argv=None):
     os.makedirs(a.out, exist_ok=True)
     issues = sorted(audit.issues, key=lambda i: (SEV_RANK[i["severity"]], -i["amount_at_risk"], i["check"],
                                                  str(i["record_id"])))
-    write_csv(os.path.join(a.out, "issues.csv"), issues, ISSUE_FIELDS)
+    write_csv(os.path.join(a.out, "issues.csv"), issues, ISSUE_FIELDS + ["fingerprint"])
     write_csv(os.path.join(a.out, "fix_plan.csv"), plan,
               ["rank", "check", "fix", "records", "open_amount", "stage_weight", "effort", "priority", "owner",
                "success_measure"])
     proposals, rollback = merge_files(audit)
     write_csv(os.path.join(a.out, "merge_proposals.csv"), proposals,
               ["group_id", "object", "verdict", "survivor_id", "survivor_name", "merge_ids", "reason", "conflicts",
-               "keep_fields", "open_pipeline", "linked_records_to_move", "status"])
+               "keep_fields", "open_pipeline", "linked_records_to_move", "status", "fingerprint", "match_evidence",
+               "confidence"])
     write_csv(os.path.join(a.out, "merge_rollback.csv"), rollback,
-              ["group_id", "object", "record_id", "role", "field", "original_value"])
+              ["group_id", "object", "record_id", "role", "field", "original_value", "linked_key", "masked"],
+              safe=False)
+    risky = [r for r in rollback if cell_safe(r["original_value"]) != r["original_value"]]
+    masked = defaultdict(list)
+    for r in rollback:
+        if r["masked"]:
+            masked[str(r["record_id"])].append(r["field"])
+    audit.rollback_masked = {k: sorted(set(v)) for k, v in sorted(masked.items())}
+    audit.rollback_formulas = (len(risky), sorted({str(r["record_id"]) for r in risky}))
+    if decisions is not None:
+        write_csv(os.path.join(a.out, "reviewed_earlier.csv"), audit.reviewed,
+                  ISSUE_FIELDS + ["fingerprint", "verdict", "reason", "date"])
     write_csv(os.path.join(a.out, "data_dictionary_draft.csv"), dictionary_rows(audit), DICT_FIELDS)
     write_prevention(os.path.join(a.out, "prevention_rules.md"), audit, plan)
     counts = dict(sorted(Counter(i["check"] for i in audit.issues).items()))
@@ -2589,8 +2997,14 @@ def main(argv=None):
                                 for k in ("account", "contact", "opportunity")},
                "fix_plan": [{k: v for k, v in r.items() if not k.startswith("_")} for r in plan],
                "recommendations": recs}
+    if decisions is not None:
+        summary["reviewed_earlier"] = [{k: i.get(k) for k in ("fingerprint", "check", "object", "record_id", "verdict",
+                                                               "reason", "date")} for i in audit.reviewed]
+        summary["decisions"] = {"merge_groups_reviewed": [g["group_id"] for g in audit.reviewed_groups],
+                                "marked_fixed_but_found": sorted({i["fingerprint"] for i in audit.reopened}),
+                                "no_longer_found": audit.not_found}
     with open(os.path.join(a.out, "audit_summary.json"), "w", encoding="utf-8") as fh:
-        fh.write(mask_text(json.dumps(summary, indent=2, default=str)))
+        fh.write(mask_email(json.dumps(summary, indent=2, default=str)))
     print(json.dumps({"out": a.out, "overall": sc["overall"]["score"],
                       "pipeline_weighted": sc["pipeline_weighted"]["score"],
                       "issues": len(audit.issues), "not_assessed": sorted(audit.not_assessed)}, indent=1))

@@ -48,7 +48,11 @@ export interface QuoteLine {
 
 export interface QuoteYear { key: string; label: string; period?: string; lines: QuoteLine[] }
 export interface SpecialTerm { heading?: string; text: string }
-export interface Approved { year: string; sku: string; discount_percent: string; by: string }
+/**
+ * An approval of one discount. `at` is when it was given; `expires_on` the last quote start date it holds for;
+ * `quote_hash` the content hash (price.ts prints it) of the priced quote it saw. Without `quote_hash` it is not bound.
+ */
+export interface Approved { year: string; sku: string; discount_percent: string; by: string; at?: string; expires_on?: string; quote_hash?: string }
 export interface Signatory { role: string; name: string; email: string; title?: string; label?: string }
 
 export interface Quote {

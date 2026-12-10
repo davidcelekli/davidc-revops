@@ -39,6 +39,8 @@ Why each price is what it is:
 - Year 1, PLAT-CORE: 30% off, above the 20% limit (Rep discount limit): **waiting for approval**.
 - Year 1, TRAIN: 15% off, above the 10% limit (Services discount limit): **waiting for approval**.
 
+Quote hash: `6dd856dc6c53ce889703ef21fe76943ab3f804752a41fd27b51622724d8b8375`. Bind an approval to this exact quote by giving it as `quote_hash`, with `at` (the day it was given) and, if it lapses, `expires_on`. Any change to a priced line, the term, the dates, the customer or the special terms changes the hash, and a bound approval then releases nothing.
+
 ## Warnings
 
 None.
@@ -46,6 +48,10 @@ None.
 ## Rules not applied
 
 - Autumn promotion (term\_discount): ended 2025-11-30, before the quote's start 2027-01-15.
+
+## Document lint
+
+No urgency or unprovable claim found. Placeholders and missing essentials, if any, are listed under Document readiness.
 
 ## Document readiness
 

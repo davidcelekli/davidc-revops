@@ -37,8 +37,8 @@ class Workdir(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.dir)
         write_csv(os.path.join(self.dir, "q.csv"), [
             ["quarter", "segment", "amount", "target"],
-            ["2026-Q1", "SMB", "100", "120"], ["2026-Q1", "Enterprise", "300", "250"],
-            ["2026-Q2", "SMB", "140", "120"], ["2026-Q2", "Enterprise", "280", "250"],
+            ["2026-Q1", "Startups", "100", "120"], ["2026-Q1", "Enterprise", "300", "250"],
+            ["2026-Q2", "Startups", "140", "120"], ["2026-Q2", "Enterprise", "280", "250"],
         ])
 
     def spec(self, widgets, **top):
@@ -74,7 +74,7 @@ COL = {"type": "column", "title": "Amount by quarter", "data": "q.csv", "x": "qu
 class SpecValidation(Workdir):
     def test_review_shapes_are_named_errors(self):
         # each of these used to crash with "unexpected error" or pass silently
-        cases = [({"x": ["quarter"]}, "x"), ({"y": 5}, "y"), ({"highlight": "SMB", "type": "hbar"}, "highlight"),
+        cases = [({"x": ["quarter"]}, "x"), ({"y": 5}, "y"), ({"highlight": "Startups", "type": "hbar"}, "highlight"),
                  ({"band": [1, True], "type": "hbar"}, "band"), ({"totals": "x", "type": "waterfall"}, "totals"),
                  ({"position": {"sizeX": 6, "sizeY": 100000}}, "sizeY"),
                  ({"y": [f"c{i}" for i in range(9)]}, "8")]
@@ -402,7 +402,7 @@ class OtherFolding(Workdir):
         for m in page["widgets"]:
             for name, k in m["colors"].items():
                 slots.setdefault(name, set()).add(k)
-        for seg in ("Enterprise", "Mid-market", "SMB"):
+        for seg in ("Enterprise", "Mid-market", "Startups"):
             self.assertEqual(len(slots[seg]), 1, (seg, slots[seg]))
 
     def test_colour_clash_in_one_widget_takes_a_free_slot(self):
@@ -426,7 +426,7 @@ class SizeAndSpeed(Workdir):
         rows = [["day", "rep", "segment", "amount", "discount"]]
         for _ in range(10000):
             day = dt.date(2025, 1, 1) + dt.timedelta(days=rng.randrange(700))
-            rows.append([day.isoformat(), f"R{rng.randrange(23):02d}", rng.choice(["SMB", "Mid", "Ent"]),
+            rows.append([day.isoformat(), f"R{rng.randrange(23):02d}", rng.choice(["Startups", "Mid", "Ent"]),
                          f"{rng.uniform(500, 90000):.2f}", f"{rng.uniform(0, 45):.1f}"])
         write_csv(os.path.join(self.dir, "big.csv"), rows)
         ws = [
@@ -486,7 +486,7 @@ class OutputHygiene(Workdir):
         html, _ = self.build_ok(self.spec([COL], filters=[{"column": "segment", "label": "Segment"}]))
         m = re.search(r'<script type="application/json" id="dash-data">(.*?)</script>', html, re.S)
         data = json.loads(m.group(1))
-        self.assertEqual(data["filters"][0]["values"], ["Enterprise", "SMB"])
+        self.assertEqual(data["filters"][0]["values"], ["Enterprise", "Startups"])
         self.assertIn("f:segment", data["widgets"][0]["data"]["cols"])
 
     def test_print_uses_light_tokens_whatever_the_screen_theme(self):

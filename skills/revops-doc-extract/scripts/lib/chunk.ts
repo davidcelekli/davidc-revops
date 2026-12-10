@@ -47,7 +47,7 @@ export function buildChunks(doc: DocumentJson, tree: TreeJson, maxTokens = DEFAU
   const budget = Math.max(40, maxTokens * CHARS_PER_TOKEN);
   const boundaries = new Set(flattenTree(tree.root).filter((n) => n.level >= 1 && n.level <= 2).map((n) => n.start));
   const chunks: Chunk[] = [];
-  const emit = (page: Page, piece: Piece, kind: Chunk["kind"], header?: string): void => {
+  const emit = (page: Page, piece: Piece, kind: Chunk["kind"], header?: string, toc?: boolean): void => {
     const p = trimPiece(page.text, piece);
     if (p.end <= p.start) return;
     const path = pathAt(tree.root, page.offset + p.start);
@@ -67,6 +67,7 @@ export function buildChunks(doc: DocumentJson, tree: TreeJson, maxTokens = DEFAU
       text,
     };
     if (header !== undefined) chunk.table_header = header;
+    if (toc === true) chunk.toc = true;
     chunks.push(chunk);
   };
   for (const page of doc.pages) {
@@ -82,7 +83,20 @@ export function buildChunks(doc: DocumentJson, tree: TreeJson, maxTokens = DEFAU
       for (let o = page.offset + block.start; o < page.offset + block.end; o += 1) if (boundaries.has(o)) return true;
       return false;
     };
+    let toc: Piece | null = null;
+    const flushToc = (): void => {
+      if (toc !== null) for (const piece of splitSpan(page.text, toc.start, toc.end, budget)) emit(page, piece, "text", undefined, true);
+      toc = null;
+    };
     for (const block of page.blocks) {
+      // Printed contents lines form chunks of their own, flagged so the index leaves them out.
+      if (block.lines.length > 0 && block.lines.every((i) => page.lines[i]?.toc === true)) {
+        flush();
+        if (toc === null) toc = { start: block.start, end: block.end };
+        else toc.end = block.end;
+        continue;
+      }
+      flushToc();
       if (block.kind === "table") {
         flush();
         emitTable(page, block, budget, emit);
@@ -93,18 +107,21 @@ export function buildChunks(doc: DocumentJson, tree: TreeJson, maxTokens = DEFAU
       if (open === null) open = { start: block.start, end: block.end };
       else open.end = block.end;
     }
+    flushToc();
     flush();
   }
   return chunks;
 }
 
 function emitTable(page: Page, block: Block, budget: number, emit: (page: Page, piece: Piece, kind: Chunk["kind"], header?: string) => void): void {
+  // A part of a table continued from the page before names the header it is read with.
+  const carried = block.table?.continues_from !== undefined && block.table.repeated_header !== true ? block.table.header.join(" | ") : undefined;
   if (block.end - block.start <= budget) {
-    emit(page, { start: block.start, end: block.end }, "table");
+    emit(page, { start: block.start, end: block.end }, "table", carried);
     return;
   }
   const rows = block.lines.map((i) => page.lines[i]).filter((l) => l !== undefined);
-  const header = rows[0]?.text ?? "";
+  const header = carried ?? rows[0]?.text ?? "";
   let part: Piece | null = null;
   for (const row of rows) {
     if (part !== null && row.end - part.start > budget) {

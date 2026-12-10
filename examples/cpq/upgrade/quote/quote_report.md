@@ -42,6 +42,12 @@ None.
 
 - Autumn promotion (term\_discount): ended 2025-11-30, before the quote's start 2027-05-01.
 
+## Document lint
+
+The essentials (price total, dates, payment terms, party) were not checked: the template amendment is not on the lint's require_for list. Placeholders and claims were checked.
+
+No urgency or unprovable claim found. Placeholders and missing essentials, if any, are listed under Document readiness.
+
 ## Document readiness
 
 Every template variable has a value.

@@ -43,7 +43,10 @@
     },
     "worst_value_woe": -0.7,
     "cutoff_min_prospects": 20,
-    "competitor_domains": []
+    "competitor_domains": [],
+    "small_sample": 30,
+    "win_chance_prior": 10,
+    "lost_reason_min_share": 0.05
   },
   "labelling": {
     "outcome_field": "nrr_pct",
@@ -404,7 +407,21 @@
         "retention": 0.979,
         "fit_failure_rate": 0.011,
         "median_cycle_days_won": 43,
-        "median_won_deal_size": 54000
+        "median_won_deal_size": 54000,
+        "retained": 46,
+        "fit_failures": 1,
+        "win_rate_ci": [
+          0.42,
+          0.622
+        ],
+        "retention_ci": [
+          0.889,
+          0.996
+        ],
+        "fit_failure_ci": [
+          0.002,
+          0.06
+        ]
       },
       {
         "tier": "Tier 2",
@@ -417,7 +434,21 @@
         "retention": 0.889,
         "fit_failure_rate": 0.083,
         "median_cycle_days_won": 45.5,
-        "median_won_deal_size": 45000
+        "median_won_deal_size": 45000,
+        "retained": 16,
+        "fit_failures": 2,
+        "win_rate_ci": [
+          0.551,
+          0.88
+        ],
+        "retention_ci": [
+          0.672,
+          0.969
+        ],
+        "fit_failure_ci": [
+          0.023,
+          0.258
+        ]
       },
       {
         "tier": "Tier 3",
@@ -430,7 +461,21 @@
         "retention": 0.64,
         "fit_failure_rate": 0.228,
         "median_cycle_days_won": 93,
-        "median_won_deal_size": 14400
+        "median_won_deal_size": 14400,
+        "retained": 48,
+        "fit_failures": 31,
+        "win_rate_ci": [
+          0.468,
+          0.633
+        ],
+        "retention_ci": [
+          0.527,
+          0.739
+        ],
+        "fit_failure_ci": [
+          0.165,
+          0.305
+        ]
       }
     ],
     "folds": 5,
@@ -455,7 +500,9 @@
     "fit_failures_fall_with_tier": true,
     "fit_win_rate_rises_with_tier": true,
     "raw_win_rate_rises_with_tier": false,
-    "passed": true
+    "passed": true,
+    "verdict": "passed",
+    "retention_intervals_overlap": false
   },
   "prospect_tiers": {
     "Tier 1": 31,
@@ -535,5 +582,121 @@
       "effort": "S",
       "decision": true
     }
-  ]
+  ],
+  "lost_reasons": {
+    "min_share": 0.05,
+    "file": "lost_reasons.csv",
+    "top": [
+      {
+        "dimension": "size_band",
+        "segment": "5,000+",
+        "reason": "Price",
+        "in_segment": "2 of 2",
+        "share_pct": 100.0,
+        "elsewhere": "7 of 108",
+        "elsewhere_pct": 6.5,
+        "difference_points": 93.5,
+        "segment_lost": 2
+      },
+      {
+        "dimension": "size_band",
+        "segment": "1-49",
+        "reason": "No real need",
+        "in_segment": "7 of 12",
+        "share_pct": 58.3,
+        "elsewhere": "0 of 98",
+        "elsewhere_pct": 0.0,
+        "difference_points": 58.3,
+        "segment_lost": 12
+      },
+      {
+        "dimension": "size_band",
+        "segment": "1-49",
+        "reason": "Wrong buyer",
+        "in_segment": "4 of 12",
+        "share_pct": 33.3,
+        "elsewhere": "2 of 98",
+        "elsewhere_pct": 2.0,
+        "difference_points": 31.3,
+        "segment_lost": 12
+      },
+      {
+        "dimension": "industry",
+        "segment": "SaaS",
+        "reason": "Champion left",
+        "in_segment": "6 of 17",
+        "share_pct": 35.3,
+        "elsewhere": "7 of 93",
+        "elsewhere_pct": 7.5,
+        "difference_points": 27.8,
+        "segment_lost": 17
+      },
+      {
+        "dimension": "industry",
+        "segment": "Logistics",
+        "reason": "Wrong buyer",
+        "in_segment": "2 of 7",
+        "share_pct": 28.6,
+        "elsewhere": "4 of 103",
+        "elsewhere_pct": 3.9,
+        "difference_points": 24.7,
+        "segment_lost": 7
+      },
+      {
+        "dimension": "industry",
+        "segment": "Manufacturing",
+        "reason": "Price",
+        "in_segment": "3 of 10",
+        "share_pct": 30.0,
+        "elsewhere": "6 of 100",
+        "elsewhere_pct": 6.0,
+        "difference_points": 24.0,
+        "segment_lost": 10
+      },
+      {
+        "dimension": "size_band",
+        "segment": "1,000-4,999",
+        "reason": "Price",
+        "in_segment": "3 of 10",
+        "share_pct": 30.0,
+        "elsewhere": "6 of 100",
+        "elsewhere_pct": 6.0,
+        "difference_points": 24.0,
+        "segment_lost": 10
+      },
+      {
+        "dimension": "industry",
+        "segment": "Manufacturing",
+        "reason": "Security review",
+        "in_segment": "3 of 10",
+        "share_pct": 30.0,
+        "elsewhere": "8 of 100",
+        "elsewhere_pct": 8.0,
+        "difference_points": 22.0,
+        "segment_lost": 10
+      },
+      {
+        "dimension": "size_band",
+        "segment": "50-199",
+        "reason": "Other",
+        "in_segment": "5 of 21",
+        "share_pct": 23.8,
+        "elsewhere": "3 of 89",
+        "elsewhere_pct": 3.4,
+        "difference_points": 20.4,
+        "segment_lost": 21
+      },
+      {
+        "dimension": "size_band",
+        "segment": "200-999",
+        "reason": "Champion left",
+        "in_segment": "13 of 65",
+        "share_pct": 20.0,
+        "elsewhere": "0 of 45",
+        "elsewhere_pct": 0.0,
+        "difference_points": 20.0,
+        "segment_lost": 65
+      }
+    ]
+  }
 }

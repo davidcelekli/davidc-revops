@@ -127,7 +127,7 @@ class DealDesk(Base):
         spec, _, html = self.preset("deal_desk")
         self.common(spec, html)
         self.assertIn("36 of 110", spec["takeaways"][0])
-        self.assertIn("SMB", spec["takeaways"][1])
+        self.assertIn("Startups", spec["takeaways"][1])
         wf = self.widget(spec, "leakage-waterfall")
         self.assertEqual(wf["type"], "waterfall")
         # review P1-1: one basis. Exception amounts span contract terms, so they are not subtracted from annual value

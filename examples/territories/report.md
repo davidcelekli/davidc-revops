@@ -38,7 +38,7 @@ History used: 2024-12-31 to 2026-11-21 (1517 closed deals).
 
 - **Recommended primary dimension: size_band** (2 outcome measures separate).
   - Specialisation gain vs coverage cost: gain = deal size 6.5x between groups, cycle 4.4x between groups; cost = 2 extra peer groups; each group spans up to 3 regions.
-- **Recommended secondary: industry within size_band = Enterprise**. Win rate by group: Fintech 68% (n=74), Healthtech 22% (n=88), Logistics 25% (n=142), Manufacturing 25% (n=84), SaaS 19% (n=136).
+- **Recommended secondary: industry within size_band = Enterprise**. Win rate by group: Fintech 68% (n=74, 95% 56%-77%), Healthtech 22% (n=88, 95% 14%-31%), Logistics 25% (n=142, 95% 19%-33%), Manufacturing 25% (n=84, 95% 17%-35%), SaaS 19% (n=136, 95% 13%-26%). 95% Wilson intervals; under 30 deals is a small sample [pack default].
   - Specialisation gain vs coverage cost: gain = win rate gap 48 points; cost = 2 extra peer groups; each group spans up to 3 regions.
 - Named tier: the top 27 companies hold 33% of potential (flag at 25% [pack default]); a named-account tier is worth carving out.
 - Full table, including every dimension inside each group: `segment_options.csv`.
@@ -51,7 +51,7 @@ Main metric: potential. Band: ±15% of the peer mean [research, adapted from Zol
 |---|---|---|---|---|---|---|---|
 | Enterprise (indicative only) | 6 | $21,039,453 | 0.109 | 1.38 | 1 | rebalance | 0.082, 0 |
 | Mid-market | 10 | $7,103,649 | 0.176 | 1.8 | 2 | rebalance | 0.071, 0 |
-| SMB (indicative only) | 6 | $1,688,501 | 0.043 | 1.12 | 0 | fine | 0.043, 0 |
+| Startups (indicative only) | 6 | $1,688,501 | 0.043 | 1.12 | 0 | fine | 0.043, 0 |
 
 Roll-ups come first and can raise the spread: CV rose after roll-ups in Enterprise (0.109 to 0.113). Balance moves then start from the rolled-up books.
 
@@ -59,7 +59,7 @@ Reps outside the band: R12 (+19%, Enterprise), R01 (-20%, Mid-market), R03 (+44%
 Customers (companies with ARR above 0) and the largest company's share of potential, per rep: R11 5 / 10%, R12 6 / 21%, R13 7 / 17%, R14 7 / 14%, R15 5 / 50%, R16 6 / 25%, R01 7 / 10%, R02 7 / 9%, R03 3 / 13%, R04 7 / 11%, R05 5 / 11%, R06 9 / 8%, R07 10 / 13%, R08 10 / 17%, R09 7 / 10%, R10 7 / 9%, R17 15 / 8%, R18 8 / 8%, R19 17 / 7%, R20 19 / 6%, R21 13 / 6%, R22 12 / 6%.
 Concentrated books (one company holds more than 40% of the book's potential [pack default]): R15 (T0313 Ashyarpoint, 50%). Consider a named-account owner or a co-owner for that company.
 Ramping reps (ramp-adjusted fair share in `balance_scorecard.csv`): R10 32% ramped, +164% vs a ramp-adjusted share.
-Companies per rep: Enterprise 20, Mid-market 22, SMB 32. For context only, not a test: published loads differ (Clay: 60 / 50 / 45 by size band [company]; Umbrex: SMB 150-300, mid-market 50-150, enterprise 15-40 [practitioner, no source cited]).
+Companies per rep: Enterprise 20, Mid-market 22, Startups 32. For context only, not a test: published loads differ (Clay: 60 / 50 / 45 by size band [company]; Umbrex: SMB 150-300, mid-market 50-150, enterprise 15-40 [practitioner, no source cited]).
 Pipeline / quota outside 3-5x [practitioner]: R12 5.39x, R01 1.46x, R06 2.82x, R07 1.68x, R08 2.4x, R09 2.92x, R17 2.33x, R18 1.62x, R19 1.87x, R20 2.5x, R21 2.16x, R22 2.23x.
 
 ## Proposed moves
@@ -67,7 +67,7 @@ Pipeline / quota outside 3-5x [practitioner]: R12 5.39x, R01 1.46x, R06 2.82x, R
 - Balance moves: **8** companies (1.5% of companies, 1.7% of potential). Budget: 10% of companies or 10% of potential per peer group [pack default]. A company only moves from a rep above the peer mean to one below it, and never to a ramping rep already at or above their ramp-adjusted share.
 - Roll-up moves (subsidiary to parent's rep): 3. Held until an open deal closes: 1.
 - Locked and never moved: open pipeline, accounts locked in the file, and customers with ARR of $50,000+ and high engagement. Moved customers of that size get a handover note [research, adapted: Zoltners and Lorimer found large accounts lost sales after reassignment unless a handover was run].
-- Where each group stopped: Enterprise: thresholds met; Mid-market: thresholds met; SMB: thresholds met.
+- Where each group stopped: Enterprise: thresholds met; Mid-market: thresholds met; Startups: thresholds met.
 
 - move T0540 (Toryarstack Europe) R02 → R06: subsidiary of T0123; one owner per company, so it goes to the parent's rep.
 - move T0541 (Toryarstack Labs) R04 → R06: subsidiary of T0123; one owner per company, so it goes to the parent's rep.

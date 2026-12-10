@@ -25,12 +25,23 @@ export interface Line {
   cells?: Cell[];
   /** Reads like an instruction to an AI system: kept as content, never used for a field. */
   suspicious?: boolean;
+  /** A line of a printed table of contents: kept as content, never used for a field or a search hit. */
+  toc?: boolean;
 }
 
 export interface TableInfo {
+  /** Header cells. On a continuation part, the header of the part where the table starts. */
   header: string[];
-  /** Line indices of the rows, header first. */
+  /** Line indices of the rows, header first (a continuation part starts with data, or with a repeated header). */
   rows: number[];
+  /** A table that breaks across pages: every page it is on, set on each part. */
+  pages?: number[];
+  /** This part continues the table in that block (index into the page's blocks). */
+  continues_from?: { page: number; block: number };
+  /** The table goes on in that block on the next page. */
+  continued_on?: { page: number; block: number };
+  /** This continuation part starts with a copy of the header row; it is not data. */
+  repeated_header?: boolean;
 }
 
 export interface Block {
@@ -58,12 +69,49 @@ export interface Page {
   columns: number;
   lines: Line[];
   blocks: Block[];
+  /** The page number printed on the page, worked out from a printed table of contents (PDF page minus offset). */
+  page_label?: string;
 }
 
 export interface OutlineEntry {
   title: string;
   page: number | null;
   level: number;
+}
+
+export interface TocEntry {
+  title: string;
+  /** Page number as printed in the contents. */
+  printed_page: number;
+  /** PDF page: printed page + offset; null when that is outside the document. */
+  page: number | null;
+  level: number;
+  /** A heading with this title was found after the contents pages. */
+  matched: boolean;
+}
+
+export interface PrintedToc {
+  toc_pages: number[];
+  /** PDF page minus printed page: the most common difference over matched entries. */
+  offset: number;
+  entries: TocEntry[];
+}
+
+/** A tracked change in a Word document. */
+export interface Revision {
+  kind: "insertion" | "deletion";
+  author: string;
+  date: string;
+  text: string;
+  /** Approximate page, from the page breaks saved in the file. */
+  page: number;
+  /** Insertions: page-local span of the inserted text in the current text. */
+  start?: number;
+  end?: number;
+  /** Deletions: the paragraph as it read before the change, and where the deleted text sat in it. */
+  before?: string;
+  before_start?: number;
+  before_end?: number;
 }
 
 export interface Removed {
@@ -83,7 +131,7 @@ export interface Suspicious {
 export interface DocumentJson {
   schema_version: number;
   tool: string;
-  source: { name: string; format: "pdf" | "text" | "markdown" | "html"; bytes: number; sha256: string };
+  source: { name: string; format: "pdf" | "text" | "markdown" | "html" | "docx" | "firecrawl_json"; bytes: number; sha256: string };
   status: "ok" | "partial" | "not_assessed";
   not_assessed_reason?: string;
   title: string;
@@ -98,6 +146,12 @@ export interface DocumentJson {
   network_attempts?: number;
   /** How to read 03/04/2026: set by --date-order; absent means such dates are flagged ambiguous. */
   date_order?: "mdy" | "dmy";
+  /** A printed table of contents found in the first pages (any format with pages). */
+  printed_toc?: PrintedToc;
+  /** Pages come from saved page breaks (Word), not from a fixed layout: page numbers are approximate. */
+  pages_approximate?: boolean;
+  /** Word tracked changes, in document order (absent for other formats). */
+  revisions?: Revision[];
 }
 
 export interface TreeNode {
@@ -112,14 +166,18 @@ export interface TreeNode {
   summary: string;
   /** Outline entries whose title was not found on their page start at the top of that page. */
   title_found: boolean;
+  /** Printed page number of page_start, when a printed table of contents gives it. */
+  page_label?: string;
   children: TreeNode[];
 }
 
 export interface TreeJson {
   schema_version: number;
-  source: "outline" | "headings" | "none";
+  source: "outline" | "printed_toc" | "headings" | "none";
   title: string;
   root: TreeNode;
+  /** Structural problems found while building and checking the tree; empty when it is sound. */
+  tree_issues: string[];
 }
 
 export interface Chunk {
@@ -135,6 +193,8 @@ export interface Chunk {
   tokens: number;
   text: string;
   table_header?: string;
+  /** Text of a printed table of contents: kept in chunks.jsonl, left out of the search index. */
+  toc?: boolean;
 }
 
 /** Whole-document text: pages joined by a blank line, as the offsets in Page.offset assume. */

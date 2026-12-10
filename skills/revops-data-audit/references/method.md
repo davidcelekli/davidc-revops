@@ -9,6 +9,7 @@ excerpt of the source was read. Every threshold can be changed in the config fil
 
 | Rule | Default | Source |
 |---|---|---|
+| Text encoding | each line is read as UTF-8 (a byte-order mark is fine); only a line that isn't UTF-8 is read as Windows-1252, the encoding Excel often saves CSVs in, so one stray byte doesn't garble the rest of the file. The report and the summary notes say, per file, how many lines were read as Windows-1252. A line that is neither stops the run with an error naming the file | pack rule (the same fallback as `revops-pipeline-forecast` and `revops-territories`, applied per line) |
 | Missing file, empty file or missing column | the checks that need it are "not assessed", never passed or failed. An accounts or contacts file with no recognised ID column counts as not supplied, with a note | pack rule |
 | Column names | the audit's own names plus common Salesforce and HubSpot export names (`OwnerId`, `StageName`, `CloseDate`, `AccountId`, `IsActive`, `IsClosed`, `IsWon`, `Deal Stage`, `Deal owner`, `Associated Company IDs`, `Record ID`...). The readiness table lists columns that weren't recognised; `templates/` has the expected headers | pack rule |
 | Dates | ISO, numeric and text dates are read. Day/month order is decided once per file, from every date column together: day-first when values like 25/03 appear, otherwise month-first. When a file has both kinds, a date that can only be read one way is read that way, ambiguous ones (03/04) follow the majority, and the report warns. An unreadable date is a validity issue ("format problem"), not a blank, and isn't read as "no activity" | [pack default] |
@@ -29,6 +30,9 @@ excerpt of the source was read. Every threshold can be changed in the config fil
 | No chaining | a group never holds two different real domains, or the same domain in two countries, even through a record with no domain | pack rule |
 | Same domain, different countries | not a duplicate: flagged as a hierarchy gap ("link them rather than merge") | [pack default] |
 | Merge survivor | has open pipeline, then has a domain, then most filled-in fields, then oldest, then lowest ID | [pack default] |
+| Repeated IDs | a record whose ID appears more than once in its export is left out of duplicate matching and merge proposals (a merge or rollback by ID would be ambiguous); it is reported as a duplicate ID, with a note | pack rule |
+| Merge evidence | `match_evidence` lists, for each merged record against the survivor, the fields compared and how they matched: `exact` (same text), `normalised` (same after the matching rules above: domain, legal suffixes, case and spacing, email `+tag`), `nickname` (first names in the built-in table: Bill/William, Bob/Robert, Liz/Elizabeth and about 30 more), `fuzzy` (Jaro-Winkler at or above `name_similarity`), `differs`, or a range for deal amounts and dates. A field blank on either side is left out. Accounts: domain (only when both records have a company domain; free-mail and platform hosts count as none), country, name. Contacts: email, first and last name (else full name), account. Deals: account, amount, close date, name | [pack default] |
+| Merge confidence | per group, the lowest over its merged records. High: the names agree (exact, normalised or nickname) and nothing else compared differs. Medium: names close (fuzzy) or missing on one side; a contact on another account; an account matched on an exact name with no domain on one side. Low: a name differs; an account's country differs; near-identical names with no domain. Descriptive only: groups are formed exactly as above, and a nickname never makes a match on its own | [pack default] |
 | Review, don't merge | a duplicate account group whose records disagree on status or type (customer vs prospect, lifecycle stage) or size band, or whose employees or revenue differ by more than 3x, is listed with verdict "review" instead of a merge proposal | [pack default] |
 | Never-lose fields | each merge proposal lists opt-out, do-not-call, do-not-email, unsubscribe and consent values set on any record in the group (`keep_fields`); the merged record must keep them | [pack default] |
 | Likely duplicate deals | same account, amounts within 1%, close dates within 30 days, different IDs; lost deals left out. Survivor: oldest, then most filled-in | [pack default] |
@@ -69,6 +73,15 @@ excerpt of the source was read. Every threshold can be changed in the config fil
 "Important" fields (for ownership severity and the field-owner table): required fields, picklists,
 fields required at a stage, and amount, stage, close date, next step, owner, account, email and
 domain [pack default].
+
+## Fingerprints and decisions
+
+| Rule | Default | Source |
+|---|---|---|
+| Fingerprint | "f" and the first 11 hex characters of SHA-256 over the check, the object, the sorted record IDs and a short fixed key. The letter stops a spreadsheet reading it as a number. A duplicate group's issue rows and its merge proposal share one (members: every record in the group). The key separates the ways one record can fail one check: the field for blank required fields, unreadable values and picklist values; the kind of problem for orphans (no account, account not in the export, no owner, owner not in the user list, inactive owner, no contact), hierarchy (parent, parent owner, subsidiary, regional entity), stage design (unused, probability, activity name) and field-level picklist findings (placeholders, values). No numbers or values from the detail go in, so fixing one finding never changes another's fingerprint. Exact repeat rows (from a repeated ID) share one | [pack default] |
+| Decisions file | `--decisions`: CSV with `fingerprint`, `verdict`, `reason`, `date` (template `templates/decisions.csv`). Verdicts: `keep_apart`, `accepted_exception`, `fixed`; any other verdict stops the run with an error | [pack default] |
+| Effect | keep_apart and accepted_exception: the finding (and a group's proposal and rollback rows) leaves `issues.csv`, the scores, the fix plan and the recommendations, (an accepted inactive contact also leaves `archive_proposals.csv`) and is listed under "Reviewed earlier" in the report and in `reviewed_earlier.csv`. fixed: a finding still found stays counted and is listed as back. A decision that matches nothing is listed as no longer found. Group IDs (A001...) keep their numbers | [pack default]; the suppress-by-fingerprint pattern follows Cloudflare's security-audit-skill |
+| Changed members | adding or removing a record changes the fingerprint, so the group shows again for review | pack rule |
 
 ## Severity
 
@@ -151,11 +164,28 @@ was not assessed.
 
 ## Privacy
 
-Emails are shown as `***@domain` and phone numbers as their last two digits in every output,
-including `prevention_rules.md` and the rollback file. Phones are found by column name (phone,
-mobile, fax, cell) and by value pattern in any column, including free-text notes. Restore originals
-from the original export by record ID. The rollback file still holds names and titles; keep it
-local and delete it once the merges are done.
+Masking goes by column. Email addresses are shown as `***@domain` wherever they appear. Phone
+columns (phone, mobile, fax, cell, tel) show the last two digits. Free-text columns (notes, comments,
+descriptions, memos, messages) also have phone numbers masked by pattern. Other columns are left as
+they are, so a ZIP+4 or an account ID like 8100-2001 is never mistaken for a phone. IDs and key
+columns (record, survivor, merge and group IDs, every `*_id` column) are never masked.
+
+In the rollback file, `field` holds the export's own header (Billing Zip, AccountId), so a rollback
+applies to the export as it was. A cell whose value was masked has `yes` in the `masked` column, and
+the report lists those cells by record and field: restore them from the original export. A moved
+contact role has no ID of its own: the row's `record_id` is the other side of the role, and
+`linked_key` holds the row's other values as JSON (keys are the export's headers), with IDs as they
+were before any merge. The rollback file still holds names and titles; keep it local and delete it
+once the merges are done.
+
+## Spreadsheet formulas
+
+In `issues.csv`, `fix_plan.csv`, `merge_proposals.csv`, `data_dictionary_draft.csv`,
+`archive_proposals.csv` and `reviewed_earlier.csv`, a text cell starting with `=`, `+`, `-`, `@`, a tab
+or a carriage return gets a leading apostrophe, so a spreadsheet shows it instead of running it. Plain
+numbers (-500, +3, 1e5) are left alone. `merge_rollback.csv` keeps original values exactly so a
+rollback restores them; the report counts the values there that a spreadsheet would read as a formula
+and names their records [pack default]; OWASP CSV injection guidance [practitioner].
 
 ## Config keys (all optional)
 

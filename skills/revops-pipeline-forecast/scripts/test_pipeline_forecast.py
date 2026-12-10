@@ -21,7 +21,7 @@ D = dt.date
 
 def deal(i, status="won", amount=100.0, **kw):
     base = {"id": f"O{i}", "status": status, "no_decision": False, "amount": amount, "owner": "R1",
-            "segment": "SMB", "stage": "", "category": "", "created": D(2026, 1, 1), "close": D(2026, 3, 1)}
+            "segment": "Startups", "stage": "", "category": "", "created": D(2026, 1, 1), "close": D(2026, 3, 1)}
     base.update(kw)
     return base
 
@@ -186,10 +186,10 @@ class Aging(unittest.TestCase):
     def test_stage_medians_by_segment_need_enough_deals(self):
         hist = {f"O{i}": [("A", D(2026, 1, 1)), ("B", D(2026, 1, 1) + dt.timedelta(days=10 + i % 3))]
                 for i in range(12)}
-        deals = {f"O{i}": deal(i, segment="SMB" if i < 11 else "Enterprise") for i in range(12)}
+        deals = {f"O{i}": deal(i, segment="Startups" if i < 11 else "Enterprise") for i in range(12)}
         med = m.stage_medians(hist, deals, ["A", "B"], CFG)
         self.assertEqual(med[("A", None)], 11)
-        self.assertIn(("A", "SMB"), med)
+        self.assertIn(("A", "Startups"), med)
         self.assertNotIn(("A", "Enterprise"), med)
 
 
@@ -1021,10 +1021,10 @@ class AddSource(unittest.TestCase):
 
     def deals(self):
         d = [opp(f"I{i}", 100, "Closed Won" if i < 4 else "Closed Lost", "2026-01-01", "2026-05-10",
-                 status="won" if i < 4 else "lost", source="Inbound", segment="SMB") for i in range(12)]
+                 status="won" if i < 4 else "lost", source="Inbound", segment="Startups") for i in range(12)]
         d += [opp(f"P{i}", 100, "Closed Won" if i < 1 else "Closed Lost", "2026-01-01", "2026-05-10",
-                  status="won" if i < 1 else "lost", source="Partner", segment="SMB") for i in range(3)]
-        d += [opp("O1", 700, "Demo", "2026-10-01", "2026-12-10", source="Inbound", segment="SMB"),
+                  status="won" if i < 1 else "lost", source="Partner", segment="Startups") for i in range(3)]
+        d += [opp("O1", 700, "Demo", "2026-10-01", "2026-12-10", source="Inbound", segment="Startups"),
               opp("O2", 300, "Demo", "2026-10-01", "2026-12-10", source="Partner", segment="Enterprise")]
         return d
 
@@ -1171,6 +1171,267 @@ class AddLabels(unittest.TestCase):
         self.assertIn("no thresholds adopted", sources)
 
 
+class AddWilson(unittest.TestCase):
+    """Every win rate and stage conversion rate carries n and a 95% Wilson interval."""
+
+    def test_worked_example(self):
+        lo, hi = m.wilson(8, 10)
+        self.assertAlmostEqual(lo, 0.4902, places=4)
+        self.assertAlmostEqual(hi, 0.9433, places=4)
+        lo, hi = m.wilson(0, 10)
+        self.assertEqual(lo, 0.0)
+        self.assertAlmostEqual(hi, 0.2775, places=4)
+        self.assertIsNone(m.wilson(0, 0))
+
+    def test_win_rate_fields(self):
+        closed = [deal(i, "won") for i in range(8)] + [deal(10 + i, "lost") for i in range(2)]
+        w = m.win_rates(closed, CFG, nd_known=False)
+        self.assertEqual(w["used"], "narrow")
+        self.assertEqual(w["used_n"], 10)
+        self.assertAlmostEqual(w["used_low"], 0.4902, places=4)
+        self.assertAlmostEqual(w["used_high"], 0.9433, places=4)
+        self.assertTrue(w["used_small_sample"])          # under 30 [pack default]
+
+    def test_stage_rows(self):
+        sc = StageConversion()
+        sc.setUp()
+        rows = {r["stage"]: r for r in m.stage_table(sc.hist, sc.deals, sc.order, CFG)}
+        disc = rows["Disc"]
+        self.assertEqual(disc["conversion_n"], 10)                      # 6 of 10 reached Demo
+        lo, hi = m.wilson(6, 10)
+        self.assertAlmostEqual(disc["conversion_low"], round(lo, 4))
+        self.assertAlmostEqual(disc["conversion_high"], round(hi, 4))
+        lo, hi = m.wilson(2, 10)
+        self.assertAlmostEqual(disc["win_probability_low"], round(lo, 4))
+        self.assertAlmostEqual(disc["win_probability_high"], round(hi, 4))
+        self.assertTrue(disc["small_sample"])
+        self.assertIsNone(rows["Nego"]["conversion_n"])                 # last stage has no next
+
+    def test_group_and_category_rates(self):
+        closed = [deal(i, "won", source="Web") for i in range(3)] + [deal(9, "lost", source="Web")]
+        g = m.group_win_rates(closed, "source", CFG, nd_known=False)[0]
+        lo, hi = m.wilson(3, 4)
+        self.assertEqual((g["low"], g["high"], g["small_sample"]), (round(lo, 4), round(hi, 4), True))
+        c = m.category_rates([dict(d, category="commit") for d in closed])["commit"]
+        self.assertAlmostEqual(c["low"], round(lo, 4))
+
+
+class AddKaplanMeier(unittest.TestCase):
+    """Time to win and time in stage count open deals as censored at the as-of date."""
+
+    def test_worked_example(self):
+        obs = [(2, True), (4, True), (5, False), (6, True), (8, True), (10, False)]
+        k = m.km_quantiles(obs)
+        self.assertEqual((k["n"], k["events"], k["censored"]), (6, 4, 2))
+        self.assertEqual(k["median"], 6)     # completed-only median of 2, 4, 6, 8 would be 5
+        self.assertEqual(k["p75"], 8)
+
+    def test_not_reached(self):
+        k = m.km_quantiles([(3, True)] + [(50, False)] * 5)
+        self.assertIsNone(k["median"])
+        self.assertIsNone(m.km_quantiles([])["median"])
+
+    def test_open_visits_are_censored(self):
+        hist = {"A": [("S1", D(2026, 1, 1)), ("S2", D(2026, 1, 11))],
+                "B": [("S1", D(2026, 1, 1)), ("S2", D(2026, 1, 21))],
+                "C": [("S1", D(2026, 1, 1))]}
+        deals_ = {"A": deal(1, "won", close=D(2026, 2, 1)), "B": deal(2, "lost", close=D(2026, 2, 1)),
+                  "C": deal(3, "open", close=None)}
+        out = m.stage_time_km(hist, deals_, D(2026, 3, 1))
+        s1 = out["S1"]
+        self.assertEqual((s1["n"], s1["censored"]), (3, 1))        # C still in S1 after 59 days
+        self.assertEqual(s1["median"], 20)
+
+
+class AddLossReasons(unittest.TestCase):
+    def lost(self):
+        rows = []
+        for i in range(4):
+            rows.append(deal(i, "lost", segment="X", loss_reason="Went with Rival" if i < 3 else "Price"))
+        for i in range(6):
+            rows.append(deal(10 + i, "lost", segment="Y", loss_reason="Went with Rival" if i == 0 else "Timing"))
+        return rows
+
+    def test_overall_and_differential(self):
+        rows = m.loss_reasons(self.lost(), ["segment"], competitor_known=False)
+        allr = {r["reason"]: r for r in rows if r["group_by"] == "all"}
+        self.assertEqual(allr["Went with Rival"]["lost_count"], 4)
+        self.assertEqual(allr["Went with Rival"]["lost_amount"], 400.0)
+        self.assertEqual(allr["Went with Rival"]["share_text"], "4 of 10")
+        self.assertAlmostEqual(allr["Went with Rival"]["share"], 0.4)
+        x = [r for r in rows if r["group_by"] == "segment" and r["group"] == "X" and r["reason"] == "Went with Rival"][0]
+        self.assertEqual((x["share_text"], x["rest_text"]), ("3 of 4", "1 of 6"))
+        self.assertAlmostEqual(x["differential"], 0.75 - 1 / 6, places=4)
+
+    def test_competitor_column(self):
+        lost = [dict(d, competitor="Rival" if d["loss_reason"] == "Went with Rival" else "") for d in self.lost()]
+        rows = m.loss_reasons(lost, [], competitor_known=True)
+        r = [x for x in rows if x["competitor"] == "Rival"][0]
+        self.assertEqual(r["lost_count"], 4)
+
+
+class AddPathDiff(unittest.TestCase):
+    def test_equal_window_and_leakage_guard(self):
+        hist, deals_ = {}, {}
+        paths = {"won": [["A", "B", "C", "D"]] * 4, "lost": [["A", "C", "D", "E"]] * 3 + [["A"]] * 5}
+        i = 0
+        for status, ps in paths.items():
+            for p in ps:
+                hist[f"O{i}"] = [(s, D(2026, 1, 1) + dt.timedelta(days=5 * k)) for k, s in enumerate(p)]
+                deals_[f"O{i}"] = deal(i, status)
+                i += 1
+        rows, meta = m.path_diff(hist, deals_, set(deals_), 3, CFG)
+        self.assertEqual((meta["won"], meta["lost"], meta["excluded_short"]), (4, 3, 5))
+        by = {r["transition"]: r for r in rows}
+        self.assertEqual((by["A -> B"]["won_share"], by["A -> B"]["lost_share"]), (1.0, 0.0))
+        self.assertEqual((by["A -> C"]["won_share"], by["A -> C"]["lost_share"]), (0.0, 1.0))
+        self.assertEqual(by["A -> B"]["difference"], 1.0)
+        # won deals' C -> D is the move into the stage they closed from, so it is outside their window
+        self.assertEqual((by["C -> D"]["won_share"], by["C -> D"]["lost_share"]), (0.0, 1.0))
+        self.assertNotIn("D -> E", by)     # the stage held at close never enters the window
+        self.assertNotIn("B -> C", [r["transition"] for r in rows if r["lost_count"]])
+        lo, hi = m.wilson(4, 4)
+        self.assertEqual((by["A -> B"]["won_low"], by["A -> B"]["won_high"]), (round(lo, 4), round(hi, 4)))
+
+
+    def test_only_lost_deals_in_the_report(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            o, t, h, out = (os.path.join(tmp, x) for x in ("o.csv", "t.csv", "h.csv", "out"))
+            write_csv(o, [{"id": f"L{i}", "amount": "100", "stage": "Closed Lost", "status": "lost",
+                           "created": "2026-01-01", "close_date": "2026-06-01"} for i in range(3)])
+            write_csv(h, [{"id": f"L{i}", "stage": s, "entered": f"2026-0{k + 1}-01"}
+                          for i in range(3) for k, s in enumerate(("A", "B", "C", "D"))])
+            write_csv(t, [{"period": "2026-Q4", "target": "1000"}])
+            p = run_cli("--opportunities", o, "--targets", t, "--stage-history", h, "--as-of", "2026-11-30", "--out", out)
+            self.assertEqual(p.returncode, 0, p.stdout)
+            with open(os.path.join(out, "report.md")) as fh:
+                self.assertIn("| A -> B | - | 100%", fh.read())
+
+
+class AddSimulation(unittest.TestCase):
+    def test_certain_deals(self):
+        s = m.simulate(50.0, [("a", 100.0, 1.0), ("b", 70.0, 0.0)], runs=1000, seed=7)
+        self.assertEqual((s["p10"], s["p50"], s["p90"]), (150.0, 150.0, 150.0))
+
+    def test_range_and_determinism(self):
+        items = [("a", 100.0, 0.5), ("b", 40.0, 0.3), ("c", 10.0, 0.9)]
+        s = m.simulate(0.0, items, runs=10000, seed=7)
+        self.assertLessEqual(s["p10"], s["p50"])
+        self.assertLessEqual(s["p50"], s["p90"])
+        self.assertAlmostEqual(s["mean"], 100 * 0.5 + 40 * 0.3 + 10 * 0.9, delta=2.0)
+        self.assertEqual(s, m.simulate(0.0, list(reversed(items)), runs=10000, seed=7))   # row order doesn't matter
+        one = m.simulate(0.0, [("a", 100.0, 0.5)], runs=10000, seed=7)
+        self.assertEqual((one["p10"], one["p90"]), (0.0, 100.0))
+
+
+class AddTrackingSignal(unittest.TestCase):
+    def test_ts_and_flag(self):
+        qs = ("2025-Q3", "2025-Q4", "2026-Q1", "2026-Q2", "2026-Q3")
+        calls = ([{"owner": "A", "period": q, "forecast": 120} for q in qs] +
+                 [{"owner": "B", "period": q, "forecast": f} for q, f in zip(qs, (120, 80, 120, 80, 100))])
+        actual = {(r, q): 100 for r in "AB" for q in qs}
+        reps = {x["owner"]: x for x in m.rep_accuracy(calls, actual, set(qs), CFG)["reps"]}
+        self.assertAlmostEqual(reps["A"]["tracking_signal"], 5.0)   # +20 x 5 / MAD 20
+        self.assertTrue(reps["A"]["tracking_flag"])                 # |TS| > 4 [pack default]
+        self.assertAlmostEqual(reps["B"]["tracking_signal"], 0.0)
+        self.assertFalse(reps["B"]["tracking_flag"])
+
+
+class AddCsvSafety(unittest.TestCase):
+    def test_cells(self):
+        for v in ("=1+1", "+1", "-1", "@SUM(A1)", "\tx", "\rx"):
+            self.assertEqual(m.safe_cell(v), "'" + v)
+        for v in (-5, 3.5, "Acme", "", None, "2026-01-01"):
+            self.assertEqual(m.safe_cell(v), v)
+
+    def test_review_csvs_neutralise_a_formula_name(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            o, t, out = os.path.join(tmp, "o.csv"), os.path.join(tmp, "t.csv"), os.path.join(tmp, "out")
+            write_csv(o, [{"id": "A", "account": '=HYPERLINK("x")', "amount": "5000", "stage": "Demo",
+                           "created": "2026-10-01", "close_date": "2026-11-01", "status": "Open"},
+                          {"id": "B", "account": "@evil", "amount": "700", "stage": "Demo", "created": "2026-01-01",
+                           "close_date": "2026-03-01", "status": "lost", "loss_reason": "=cmd"}])
+            write_csv(t, [{"period": "2026-Q4", "target": "10000"}])
+            p = run_cli("--opportunities", o, "--targets", t, "--as-of", "2026-11-30", "--out", out)
+            self.assertEqual(p.returncode, 0, p.stderr + p.stdout)
+            with open(os.path.join(out, "deal_risks.csv"), newline="") as fh:
+                risk = list(csv.DictReader(fh))[0]
+            self.assertEqual(risk["account"], "'=HYPERLINK(\"x\")")
+            self.assertEqual(risk["amount"], "5000.0")
+            with open(os.path.join(out, "losses_by_reason.csv"), newline="") as fh:
+                self.assertIn("'=cmd", [r["reason"] for r in csv.DictReader(fh)])
+
+
+@unittest.skipUnless(os.path.exists(os.path.join(SAMPLE, "pipeline_opportunities.csv")), "sample data not generated")
+class AddEndToEnd(unittest.TestCase):
+    """The additions on the pack's sample data."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        out = cls.out = cls.tmp.name
+        p = run_cli("--opportunities", os.path.join(SAMPLE, "pipeline_opportunities.csv"),
+                    "--targets", os.path.join(SAMPLE, "pipeline_targets.csv"),
+                    "--stage-history", os.path.join(SAMPLE, "pipeline_stage_history.csv"),
+                    "--forecast-calls", os.path.join(SAMPLE, "pipeline_forecast_calls.csv"),
+                    "--snapshots", os.path.join(SAMPLE, "pipeline_snapshots.csv"),
+                    "--close-date-history", os.path.join(SAMPLE, "pipeline_close_date_history.csv"),
+                    "--as-of", "2026-11-30", "--out", out)
+        assert p.returncode == 0, p.stderr + p.stdout
+        with open(os.path.join(out, "pipeline_summary.json")) as fh:
+            cls.s = json.load(fh)
+        with open(os.path.join(out, "report.md")) as fh:
+            cls.report = fh.read()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def rows(self, name):
+        with open(os.path.join(self.out, name), newline="") as fh:
+            return list(csv.DictReader(fh))
+
+    def test_intervals_in_report_and_csv(self):
+        self.assertTrue("95% CI" in self.report)
+        head = list(self.rows("stage_conversion.csv")[0])
+        self.assertEqual(head[:12], ["order", "stage", "reached", "entered", "skipped_share", "conversion_to_next",
+                                     "win_probability", "trusted", "median_days", "open_deals", "open_amount",
+                                     "below_earlier_stage"])     # new columns only at the end
+        self.assertIn("win_probability_low", head)
+        self.assertIn("km_median_days", head)
+
+    def test_time_to_win(self):
+        t = self.s["time_to_win"]
+        self.assertGreater(t["censored"], 0)
+        self.assertIsNotNone(t["median"])
+        self.assertTrue("Time to win" in self.report, "Time to win")
+
+    def test_losses_by_reason(self):
+        rows = self.rows("losses_by_reason.csv")
+        allr = {r["reason"]: r for r in rows if r["group_by"] == "all"}
+        self.assertIn("Lost to competitor", allr)
+        self.assertTrue("Losses by reason" in self.report, "Losses by reason")
+
+    def test_path_diff(self):
+        rows = self.rows("stage_path_diff.csv")
+        self.assertTrue(rows)
+        self.assertTrue("Won vs lost stage paths" in self.report, "Won vs lost stage paths")
+
+    def test_simulated_method(self):
+        fc = self.rows("forecast.csv")
+        self.assertEqual(list(fc[0])[:5], ["period", "method", "amount", "open_deals", "basis"])
+        sim = [r for r in fc if r["method"] == "simulated (P50)"]
+        self.assertEqual(len(sim), 2)
+        self.assertTrue(float(sim[0]["p10"]) <= float(sim[0]["amount"]) <= float(sim[0]["p90"]))
+        self.assertTrue("not back-tested" in self.report, "not back-tested")
+        f = self.s["forecast"]["current"]
+        self.assertEqual(f["n_models"], 3)     # the simulation is not in the point estimate
+
+    def test_tracking_signal(self):
+        self.assertIn("tracking_signal", self.s["accuracy"]["reps"][0])
+        self.assertTrue("Tracking signal" in self.report, "Tracking signal")
+
+
 @unittest.skipUnless(os.path.exists(os.path.join(SAMPLE, "pipeline_opportunities.csv")), "sample data not generated")
 class EndToEnd(unittest.TestCase):
     @classmethod
@@ -1239,7 +1500,7 @@ class EndToEnd(unittest.TestCase):
                                - wf["lost"] - wf["pushed_out"], wf["end"], places=2)
         self.assertGreater(wf["increased"], 0)
         self.assertGreater(wf["pushed_out"], 0)
-        self.assertIn("in 2027-Q1 by week 3", self.report)
+        self.assertTrue("in 2027-Q1 by week 3" in self.report, "in 2027-Q1 by week 3")
         for f in ("report.md", "deal_risks.csv", "forecast.csv", "stage_conversion.csv", "pipeline_summary.json"):
             self.assertTrue(os.path.exists(os.path.join(self.out, f)), f)
         for bad in ("None", "nan"):
@@ -1265,7 +1526,7 @@ class EndToEnd(unittest.TestCase):
 
     def test_probability_not_rising(self):
         self.assertEqual(self.s["probability_not_rising"]["crm"], {"Negotiation": "Proposal sent"})
-        self.assertIn("CRM probability falls as stages advance", self.report)
+        self.assertTrue("CRM probability falls as stages advance" in self.report, "CRM probability falls as stages advance")
 
     def test_forecast_has_range_and_point(self):
         f = self.s["forecast"]["current"]

@@ -336,7 +336,7 @@ def fields():
     add("Account", "country", "Billing Country", "text", source="Enrichment provider")
     add("Account", "industry", "Industry", "picklist", values=";".join(INDUSTRIES), source="Enrichment provider")
     add("Account", "employees", "Employees", "number", source="Enrichment provider")
-    add("Account", "legacy_segment", "Legacy Segment", "picklist", created="2021-01-15", values="SMB;MM;ENT",
+    add("Account", "legacy_segment", "Legacy Segment", "picklist", created="2021-01-15", values="Startups;MM;ENT",
         owner="", source="", used=0)
     add("Contact", "contact_id", "Contact ID", "id", "true")
     add("Contact", "email", "Email", "email", "true", owner="Marketing Ops")

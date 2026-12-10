@@ -13,6 +13,7 @@ Writes to --out:
                                   reconciliation, recommendation candidates
   deal_checks.csv                 one row per won deal with every rule it broke
   reconciliation_exceptions.csv   booked-vs-billed gaps, ranked by dollars (only with --invoices)
+  realization.csv                 net / list weighted by value, by quarter, segment and rep
   deal_desk_summary.json          the numbers behind the report
 
 Deals: one row per deal line (deal_id repeats for multi-product deals). Statuses are read as
@@ -31,6 +32,9 @@ import re
 import statistics
 import sys
 from collections import Counter, defaultdict
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, also under python -I
+import revops_labels as rl  # noqa: E402
 
 ALIASES = {
     "deals": {
@@ -56,11 +60,13 @@ ALIASES = {
         "requested_at": ["requested_at", "approval_requested_at"],
         "approved_at": ["approved_at", "approval_completed_at"],
         "discount_expiry": ["discount_expiry", "discount_end_date", "promo_end_date"],
+        "charge_type": ["charge_type", "billing_type", "charge_model", "recurrence", "revenue_type"],
     },
     "book": {
         "product": ["product", "product_name", "sku"],
         "unit": ["unit", "billing_unit"],
         "list_price": ["list_price", "unit_list_price", "list", "price"],
+        "charge_type": ["charge_type", "billing_type", "charge_model", "recurrence", "revenue_type"],
     },
     "invoices": {
         "invoice_id": ["invoice_id", "invoice_number", "id"],
@@ -69,6 +75,9 @@ ALIASES = {
         "period_start": ["period_start", "service_period_start", "service_start"],
         "period_end": ["period_end", "service_period_end", "service_end"],
         "amount": ["amount", "invoice_amount", "total", "amount_due"],
+        "charge_type": ["charge_type", "billing_type", "charge_model", "recurrence", "revenue_type"],
+        "status": ["status", "invoice_status", "payment_status"],
+        "invoice_type": ["type", "invoice_type", "document_type", "doc_type", "transaction_type"],
     },
     "amendments": {
         "deal_id": ["deal_id", "opportunity_id", "quote_id", "contract_id"],
@@ -102,6 +111,9 @@ DEFAULT_POLICY = {
     "anniversary_snap_days": 7,
     "bunching_window_points": 2, "bunching_min_under": 5, "bunching_ratio": 3,
     "repeat_exception_share": 0.2, "repeat_exception_min_deals": 10,
+    "one_time_units": ["one_time", "once", "project", "setup", "sprint", "engagement", "workshop", "implementation",
+                       "fixed_fee", "flat_fee", "non_recurring"],
+    "small_sample_n": 30, "double_billing_overlap": 0.5, "credit_match_days": 60,
 }
 LABEL = "[pack default]"
 
@@ -111,6 +123,16 @@ class InputError(Exception):
 
 
 # ---------- input ----------
+
+# The team's own column names and stage values, from the policy's "columns" and "stage_values".
+# Kept out of the policy itself, so a run without them writes exactly what it always wrote.
+LABELS = {}
+STATUS_VALUES = {}
+
+
+def all_fields():
+    return {f for kind in ALIASES.values() for f in kind}
+
 
 def norm_header(h):
     return re.sub(r"[^a-z0-9]+", "_", (h or "").strip().lower()).strip("_")
@@ -139,10 +161,14 @@ def read_table(path, kind):
             head = [norm_header(h) for h in (reader.fieldnames or [])]
             data = [{norm_header(k): (v or "").strip() for k, v in r.items() if k is not None} for r in reader]
     cols = {c for c, names in aliases.items() if any(n in head for n in names)}
+    mine = {h: f for h, f in rl.column_map(LABELS).items() if h in head and f in aliases}
+    cols |= set(mine.values())
     out = []
     for r in data:
-        rec = {}
+        rec = {f: r[h] for h, f in mine.items() if r.get(h, "") != ""}   # the team's own column names first
         for canon, names in aliases.items():
+            if canon in rec:
+                continue
             for n in names:
                 if n in r and r[n] != "":
                     rec[canon] = r[n]
@@ -262,6 +288,9 @@ def parse_term(v):
 
 
 def normalise_status(s):
+    mine = STATUS_VALUES.get(str(s or "").strip().lower())
+    if mine:
+        return mine
     words = set(re.findall(r"[a-z]+", str(s or "").lower()))
     if "won" in words or "closedwon" in words:
         return "won"
@@ -290,18 +319,102 @@ def parse_terms(text):
     return out
 
 
+PERIOD_WORDS = {"year", "years", "yr", "yearly", "annual", "annually", "month", "months", "mo", "monthly",
+                "quarter", "quarterly", "week", "weekly", "day", "daily", "recurring", "subscription"}
+ONE_TIME_CHARGE = re.compile(r"(^|_)(one_?time|once|setup|set_up|one_off)($|_)")
+RECURRING_WORDS = PERIOD_WORDS | {"usage", "metered", "retainer", "renewal", "renewing"}
+UNIT_FILLER = {"per", "a", "an", "each", "the", "fee", "fees", "charge", "only"}
+
+
+def recurring_words(key):
+    return set(key.replace("non_recurring", "").split("_")) & RECURRING_WORDS
+
+
+def charge_kind(charge):
+    """"one_time", "recurring", or None when the charge-type text says neither (e.g. Advance,
+    Services). A recurring or period word wins over a one-time one ("Subscription incl. setup")."""
+    c = term_key(charge or "")
+    if not c:
+        return None
+    if recurring_words(c):
+        return "recurring"
+    if "non_recurring" in c or ONE_TIME_CHARGE.search(c):
+        return "one_time"
+    return None
+
+
+def unit_kind(unit, policy):
+    """"one_time" only when the unit is made of one-time words (project, setup fee, one-time) and
+    nothing else; "doubt" when it mentions one alongside other words ("per site (setup included)"),
+    read as recurring and listed; otherwise "recurring"."""
+    u = term_key(unit or "")
+    if not u or recurring_words(u):
+        return "recurring"
+    rest, hit = "_" + u + "_", False
+    for w in sorted((term_key(w) for w in policy.get("one_time_units", [])), key=len, reverse=True):
+        if w and "_" + w + "_" in rest:
+            hit = True
+            rest = rest.replace("_" + w + "_", "_")
+    if not hit:
+        return "recurring"
+    return "one_time" if not set(t for t in rest.split("_") if t) - UNIT_FILLER else "doubt"
+
+
+def is_one_time(charge, unit, policy):
+    """A line billed once: its charge type says so, or, when the charge type says neither, its
+    price-book unit is a one-time unit. When in doubt it stays recurring."""
+    kind = charge_kind(charge)
+    if kind:
+        return kind == "one_time"
+    return unit_kind(unit, policy) == "one_time"
+
+
+FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
+PLAIN_NUMBER = re.compile(r"^[+-]?(\d[\d,]*(\.\d*)?|\.\d+)%?$")
+
+
+def csv_safe(v):
+    """A text cell a spreadsheet would run as a formula gets a leading quote. Numbers, and text that
+    is just a number ("-12.5"), are left as they are."""
+    if isinstance(v, str) and v.startswith(FORMULA_START) and not PLAIN_NUMBER.match(v):
+        return "'" + v
+    return v
+
+
+def write_rows(path, fields, rows):
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields)
+        w.writeheader()
+        w.writerows({k: csv_safe(v) for k, v in r.items()} for r in rows)
+
+
 def money(x):
     return f"${x:,.0f}"
 
 
 def load_policy(path):
+    global LABELS, STATUS_VALUES
     policy = json.loads(json.dumps(DEFAULT_POLICY))
+    LABELS, STATUS_VALUES = {}, {}
     if path:
         try:
             with open(path, encoding="utf-8") as fh:
                 user = json.load(fh)
         except (OSError, ValueError) as e:
             raise InputError(f"{path}: can't read policy ({e})")
+        if not isinstance(user, dict):
+            raise InputError(f"{path}: the policy must be a JSON object")
+        user, LABELS = rl.split(user)
+        problem = rl.check({k: v for k, v in LABELS.items() if k == "columns"}, all_fields(), ())
+        if problem:
+            raise InputError(f"policy: {problem}")
+        if "names" in LABELS:
+            raise InputError("policy: names is not used here; approver titles go in tiers and approver_rank")
+        # stage_values is the pack-wide key; status_values is accepted too
+        sv = {**user.pop("status_values", {}), **user.pop("stage_values", {})}
+        if not isinstance(sv, dict) or any(str(v).lower() not in ("won", "lost", "open") for v in sv.values()):
+            raise InputError("policy: stage_values maps each of your stage values to won, lost or open")
+        STATUS_VALUES = {str(k).strip().lower(): str(v).lower() for k, v in sv.items()}
         unknown = sorted(k for k in user if k not in DEFAULT_POLICY)
         if unknown:
             raise InputError(f"unknown policy keys: {', '.join(unknown)} (allowed: {', '.join(sorted(DEFAULT_POLICY))})")
@@ -325,6 +438,9 @@ def build_deals(lines, book, policy, notes=None, has_status=True):
     notes = notes if notes is not None else {}
     deals = {}
     book_price = {b["product"].strip().lower(): num(b.get("list_price")) for b in book if b.get("product")}
+    book_kind = {b["product"].strip().lower(): (b.get("charge_type"), b.get("unit")) for b in book if b.get("product")}
+    once = notes.setdefault("one_time_products", [])
+    doubt = notes.setdefault("assumed_recurring", [])
     raw = [str(ln.get("discount_pct")).strip() for ln in lines if ln.get("discount_pct") not in (None, "")]
     bare = [num(v) for v in raw if "%" not in v and num(v) is not None]
     fraction = bool(bare) and all(0 <= x <= 1 for x in bare) and any(x > 0 for x in bare)
@@ -343,7 +459,7 @@ def build_deals(lines, book, policy, notes=None, has_status=True):
             if ln.get(k) and not d.get(k):
                 d[k] = ln[k]
     for d in deals.values():
-        lt = nt = 0.0
+        lt = nt = ot = 0.0
         d["line_info"] = []
         for ln in d["lines"]:
             q = num(ln.get("quantity"), 1.0)
@@ -375,10 +491,21 @@ def build_deals(lines, book, policy, notes=None, has_status=True):
             if ref is not None and npx is not None:
                 lt += ref * q
                 nt += npx * q
+                charge, unit = book_kind.get(prod, (None, None))
+                charge = ln.get("charge_type") if charge_kind(ln.get("charge_type")) else charge
+                if not charge_kind(charge) and unit_kind(unit, policy) == "doubt" \
+                        and f"{ln.get('product')} ({unit})" not in doubt:
+                    doubt.append(f"{ln.get('product')} ({unit})")
+                if is_one_time(charge, unit, policy):
+                    ot += npx * q
+                    if (ln.get("product") or "") not in once:
+                        once.append(ln.get("product") or "")
                 d["line_info"].append({"product": ln.get("product") or "unknown", "list": ref * q, "net": npx * q,
                                        "discount": round(100 * (1 - npx / ref), 2) if ref else 0.0})
         d["list_total"] = lt
         d["net_annual"] = nt
+        d["one_time"] = ot                  # billed once; reconciliation keeps it out of the contract years
+        d["recurring_annual"] = nt - ot
         d["discount"] = round(100 * (1 - nt / lt), 2) if lt else 0.0
         term = parse_term(d.get("term_months")) if d.get("term_months") else None
         if d.get("term_months") and term is None:
@@ -566,7 +693,7 @@ def repeat_exceptions(won, policy, has_segment=True):
                 if scope == "all won deals":
                     overall.add(term)
                 found.append({"term": term, "scope": scope, "deals": c, "of": len(deals),
-                              "share": round(c / len(deals), 3)})
+                              "share": round(c / len(deals), 3), **rate_ci(c, len(deals), policy)})
     found.sort(key=lambda f: (-f["share"], f["term"], f["scope"]))
     return found
 
@@ -589,6 +716,34 @@ def week_of_quarter(day, fy_start):
     qe = quarter_end(day, fy_start)
     qs = add_months(dt.date(qe.year, qe.month, 1), -2)
     return min(13, (day - qs).days // 7 + 1)
+
+
+def quarter_label(day, fy_start):
+    """"2026-Q1" with a calendar fiscal year; otherwise "FY2027-Q1", named by the year the fiscal year ends."""
+    q = (day.month - fy_start) % 12 // 3 + 1
+    if fy_start == 1:
+        return f"{day.year}-Q{q}"
+    begins = day.year if day.month >= fy_start else day.year - 1
+    return f"FY{begins + 1}-Q{q}"
+
+
+def realization(won, policy):
+    """Price realization: net / price-book list, weighted by deal value, overall and by fiscal quarter,
+    segment and rep. Annual values, so a deal's term doesn't weigh it."""
+    groups = defaultdict(lambda: [0, 0.0, 0.0])
+    fy = policy["fiscal_year_start_month"]
+    for d in won:
+        cd = date(d.get("close_date"))
+        for dim, g in (("all", "all won deals"), ("quarter", quarter_label(cd, fy) if cd else "unknown"),
+                       ("segment", d.get("segment") or "unknown"), ("rep", d.get("rep") or "unknown")):
+            x = groups[(dim, g)]
+            x[0] += 1
+            x[1] += d["list_total"]
+            x[2] += d["net_annual"]
+    order = {"all": 0, "quarter": 1, "segment": 2, "rep": 3}
+    return [{"dimension": dim, "group": g, "deals": n, "list_value": round(lv, 2), "net_value": round(nv, 2),
+             "realization_pct": round(100 * nv / lv, 1) if lv else None}
+            for (dim, g), (n, lv, nv) in sorted(groups.items(), key=lambda kv: (order[kv[0][0]], kv[0][1]))]
 
 
 def ols_r2(rows):
@@ -620,6 +775,31 @@ def ols_r2(rows):
     ss_tot = sum((v - mean) ** 2 for v in y)
     ss_res = sum((y[i] - sum(beta[j] * X[i][j] for j in range(k))) ** 2 for i in range(n))
     return max(0.0, 1 - ss_res / ss_tot), "ok"
+
+
+def wilson(k, n, z=1.96):
+    """95% Wilson score interval for k successes out of n, or (None, None) when n is 0."""
+    if not n:
+        return None, None
+    p = k / n
+    den = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / den
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return max(0.0, centre - half), min(1.0, centre + half)
+
+
+def rate_ci(k, n, policy):
+    """n, the 95% Wilson interval and a small-sample flag, for a rate counted from k of n."""
+    lo, hi = wilson(k, n)
+    return {"n": n, "ci_low": None if lo is None else round(lo, 3), "ci_high": None if hi is None else round(hi, 3),
+            "small_sample": n < policy["small_sample_n"]}
+
+
+def ci_text(k, n, policy):
+    lo, hi = wilson(k, n)
+    if lo is None:
+        return "-"
+    return f"{lo * 100:.0f}-{hi * 100:.0f}%" + (" (small sample)" if n < policy["small_sample_n"] else "")
 
 
 def band(dpct):
@@ -687,12 +867,14 @@ def analyse_discounts(won, lost, policy):
         wonb = Counter(band(d["discount"]) for d in won)
         for b in ("0%", "0-10%", "10-20%", "20-30%", "30%+"):
             if allb[b]:
-                wr[b] = {"deals": allb[b], "win_rate": round(wonb[b] / allb[b], 3)}
+                wr[b] = {"deals": allb[b], "win_rate": round(wonb[b] / allb[b], 3), "wins": wonb[b],
+                         **rate_ci(wonb[b], allb[b], policy)}
         a["win_rate_by_band"] = wr
         w = len(won) / (len(won) + len(lost))
         dd = weighted / 100
         a["break_even"] = {"win_rate": round(w, 3), "avg_discount": round(weighted, 1),
-                           "win_rate_multiplier_needed": round(1 / (1 - dd), 3) if dd < 1 else None}
+                           "win_rate_multiplier_needed": round(1 / (1 - dd), 3) if dd < 1 else None,
+                           **rate_ci(len(won), len(won) + len(lost), policy)}
     by_appr = defaultdict(list)
     for d in won:
         if d["discount"] > 0.05:
@@ -736,7 +918,7 @@ def overlap(a0, a1, b0, b1):
 def contract_years(d, anchor, uplift, amends):
     """Contract years from `anchor`: expected amount with uplift, free months off year 1, a final
     partial year prorated, and amendments from their effective date."""
-    annual, term = d["net_annual"], d["term"]
+    annual, term = d.get("recurring_annual", d["net_annual"]), d["term"]
     end = add_months(anchor, term)
     years = []
     for k in range(max(1, math.ceil(term / 12))):
@@ -746,14 +928,91 @@ def contract_years(d, anchor, uplift, amends):
         exp = annual * (1 + uplift) ** k * months / 12
         if k == 0 and d["free_months"]:
             exp -= annual * d["free_months"] / 12
-        note = ""
+        note, base = "", exp
         for eff, chg in amends:
             part = chg * overlap(eff, dt.date.max, ys, ye) / full_days
             if part:
                 exp += part
                 note = f"; includes an amendment of {money(chg)} a year from {eff}"
-        years.append({"k": k, "ys": ys, "ye": ye, "months": months, "exp": max(0.0, exp), "note": note})
+        years.append({"k": k, "ys": ys, "ye": ye, "months": months, "exp": max(0.0, exp), "note": note,
+                      "base": base, "full_days": full_days})
     return years
+
+
+NOT_BILLED = {"void", "voided", "failed", "draft", "uncollectible", "cancelled", "canceled", "deleted", "written_off"}
+BILLED = {"paid", "open", "sent", "issued", "posted", "due", "overdue", "past_due", "unpaid", "partially_paid",
+          "pending", "finalized", "finalised", "outstanding", "settled", "closed"}
+CREDIT_TYPES = {"credit", "credit_note", "credit_notes", "creditnote", "credit_memo", "creditmemo", "cn",
+                "refund", "refunds", "refund_note"}
+
+
+def is_credit(invoice_type):
+    return term_key(invoice_type or "") in CREDIT_TYPES
+
+
+def billing_period(invs, d):
+    """Billing period in months: from the invoice periods, else payment terms, else the spacing between
+    invoices, else 12."""
+    explicit = [round((x[1] - x[0]).days / 30.44) for x in invs if x[1]]
+    starts = [x[0] for x in invs]
+    spacing = [round((b - a).days / 30.44) for a, b in zip(starts, starts[1:]) if (b - a).days > 0]
+    L = (int(statistics.median(explicit)) if explicit else None) or period_months(d.get("payment_terms")) \
+        or (int(statistics.median(spacing)) if len(spacing) >= 2 and statistics.median(spacing) >= 1 else None) or 12
+    return max(1, min(12, L))
+
+
+def merge_spans(spans):
+    out = []
+    for a, b in sorted(spans):
+        if out and a <= out[-1][1]:
+            out[-1] = (out[-1][0], max(out[-1][1], b))
+        else:
+            out.append((a, b))
+    return out
+
+
+def inv_name(x):
+    return f"invoice {x[3]}" if x[3] else f"an invoice from {x[0]}"
+
+
+def double_billed(invs, L, yearly, tol, credits=(), share=0.5, credit_days=60):
+    """Duplicates among the invoices. A pair overlaps by at least `share` of the shorter period, has the
+    same amount within the tolerance, and together bills more than the rate in force for that period
+    (uplifts and amendments included), so an upsell billed on its own invoice or two lines billed
+    separately are not pairs. Returns (pairs as (kept, duplicate), cancelled as (duplicate, credit)):
+    a credit note for the duplicate's amount, inside its period or, with no period of its own, dated
+    within `credit_days` of it, cancels it."""
+    # without a period end an invoice runs one billing period, cut at the next later start (as in the year checks)
+    span = []
+    for i, x in enumerate(invs):
+        nxt = [y[0] for y in invs[i + 1:] if y[0] > x[0]]
+        span.append((x[0], x[1] or min([add_months(x[0], L)] + nxt[:1])))
+    pairs, cancelled, used, used_credits = [], [], set(), set()
+    for i, a in enumerate(invs):
+        for j in range(i + 1, len(invs)):
+            b = invs[j]
+            if i in used or j in used or a[2] <= 0 or b[2] <= 0:
+                continue
+            (a0, a1), (b0, b1) = span[i], span[j]
+            shorter = min((a1 - a0).days, (b1 - b0).days)
+            if shorter <= 0 or overlap(a0, a1, b0, b1) < shorter * share:
+                continue
+            if abs(a[2] - b[2]) > tol * max(a[2], b[2]):
+                continue
+            lo, hi = min(a0, b0), max(a1, b1)
+            expected = sum(yearly(lo + dt.timedelta(days=n)) for n in range((hi - lo).days)) / 365
+            if expected <= 0 or a[2] + b[2] <= expected * (1 + tol):
+                continue
+            used.add(j)
+            cancel = next((c for c in credits if id(c) not in used_credits and abs(abs(c[2]) - b[2]) <= tol * b[2]
+                           and (b0 <= c[0] < b1 or (c[1] is None and b0 <= c[0] <= b1 + dt.timedelta(days=credit_days)))),
+                          None)
+            if cancel is not None:
+                used_credits.add(id(cancel))
+                cancelled.append((b, cancel))
+            else:
+                pairs.append((a, b))
+    return pairs, cancelled
 
 
 def reconcile(won, invoices, policy, as_of, amendments=None, stats=None):
@@ -761,6 +1020,7 @@ def reconcile(won, invoices, policy, as_of, amendments=None, stats=None):
     their service period overlaps each year; the year in progress is compared pro rata."""
     stats = stats if stats is not None else {}
     stats.update({"deals_without_start": 0, "invoices_without_date": 0})
+    not_billed, unknown_status, n_credits = Counter(), Counter(), 0
     by_deal = defaultdict(list)
     for v in invoices:
         if v.get("deal_id"):
@@ -785,33 +1045,82 @@ def reconcile(won, invoices, policy, as_of, amendments=None, stats=None):
             continue
         if start > as_of:
             continue
-        annual = d["net_annual"]
+        annual = d.get("recurring_annual", d["net_annual"])
+        fee = d.get("one_time", 0.0)
         uplift = num(d.get("uplift_pct"), 0.0) / 100
         term = d["term"]
         snap = policy["anniversary_snap_days"]
 
-        invs = []
+        invs, credits, fee_billed, labelled = [], [], 0.0, False
         for v in by_deal.get(d["deal_id"], []):
+            st = term_key(v.get("status") or "")
+            if st in NOT_BILLED:          # void, draft, failed, uncollectible: never billed
+                not_billed[st] += 1
+                continue
+            if st and st not in BILLED:
+                unknown_status[st] += 1   # read as billed, and counted in the report
             ps = date(v.get("period_start")) or date(v.get("invoice_date"))
             if not ps:
                 stats["invoices_without_date"] += 1
                 continue
             pe = date(v.get("period_end"))
-            invs.append([ps, pe + dt.timedelta(days=1) if pe and pe >= ps else None, num(v.get("amount"), 0.0)])
+            amt = num(v.get("amount"), 0.0)
+            credit = is_credit(v.get("invoice_type"))
+            if credit:
+                amt = -abs(amt)           # credit notes and refunds net against billed, whatever sign the export uses
+                n_credits += 1
+            if charge_kind(v.get("charge_type")):
+                labelled = True
+                if charge_kind(v["charge_type"]) == "one_time":   # a one-time row is compared with the fee
+                    fee_billed += amt
+                    continue
+            x = [ps, pe + dt.timedelta(days=1) if pe and pe >= ps else None, amt, v.get("invoice_id") or ""]
+            (credits if credit else invs).append(x)
+        age0 = (as_of - start).days
+        if labelled and fee_billed > fee * (1 + tol) + 0.005:
+            add(d, "one-time fee overbilled", "possible overbilling (customer risk)", fee_billed - fee,
+                f"one-time charges billed {money(fee_billed)}, booked {money(fee)}")
+        elif labelled and fee and fee_billed < fee * (1 - tol) and age0 > gap_days:
+            add(d, "one-time fee underbilled", "possible timing difference" if age0 <= tw else "possible leakage",
+                fee - fee_billed, f"one-time charges billed {money(fee_billed)}, booked {money(fee)}")
+        fee_off = 0.0 if labelled else fee   # unlabelled invoices: the fee is taken off year 1's billing
         invs.sort(key=lambda x: x[0])
-        explicit = [round((pe - ps).days / 30.44) for ps, pe, _ in invs if pe]
+        deal_amends = amends.get(d["deal_id"], [])
+
+        def yearly(day):
+            """Annual rate in force on `day`: uplifted by contract year, plus amendments already effective."""
+            k = max(0, (day - start).days // 365)
+            return annual * (1 + uplift) ** k + sum(chg for eff, chg in deal_amends if eff <= day)
+
+        # one amount the size of a year's billing, with no period end and no other invoice starting within
+        # the year, is an annual prepayment, whatever the payment terms say
+        for x in invs:
+            yr_end = add_months(x[0], 12) - dt.timedelta(days=snap)
+            if x[1] is None and annual > 0 and abs(x[2] - yearly(x[0])) <= tol * yearly(x[0]) \
+                    and not any(x[0] < y[0] < yr_end for y in invs):
+                x[1] = add_months(x[0], 12)
+        L = billing_period(invs, d)
+        pairs, cancelled = double_billed(invs, L, yearly, tol, credits, policy["double_billing_overlap"],
+                                         policy["credit_match_days"])
+        for keep, dup in pairs:
+            add(d, "possible double billing", "possible overbilling (customer risk)", dup[2],
+                f"{inv_name(keep)} and {inv_name(dup)} both bill the period from {dup[0]} for {money(dup[2])}; "
+                "the second is left out of the year checks")
+            invs.remove(dup)
+        for dup, credit in cancelled:   # a duplicate and the credit note that reverses it both drop out
+            invs.remove(dup)
+            credits.remove(credit)
+        L = billing_period(invs, d)
         starts = [x[0] for x in invs]
-        spacing = [round((b - a).days / 30.44) for a, b in zip(starts, starts[1:]) if (b - a).days > 0]
-        L = (int(statistics.median(explicit)) if explicit else None) or period_months(d.get("payment_terms")) \
-            or (int(statistics.median(spacing)) if len(spacing) >= 2 and statistics.median(spacing) >= 1 else None) or 12
-        L = max(1, min(12, L))
 
         if not invs:
             years = contract_years(d, start, uplift, amends.get(d["deal_id"], []))
+            if credits:
+                stats["credits_without_invoice"] = stats.get("credits_without_invoice", 0) + len(credits)
             age = (as_of - start).days
             if age > gap_days:
                 label = "possible timing difference" if age <= tw else "possible leakage"
-                due = sum(y["exp"] if (L >= 12 or y["ye"] <= as_of) else y["exp"] * min(1.0, ((as_of - y["ys"]).days + 1) / (y["ye"] - y["ys"]).days)
+                due = fee_off + sum(y["exp"] if (L >= 12 or y["ye"] <= as_of) else y["exp"] * min(1.0, ((as_of - y["ys"]).days + 1) / (y["ye"] - y["ys"]).days)
                           for y in years if y["ys"] <= as_of)
                 add(d, "no invoice", label, due, f"contract started {start}, {age} days ago, no invoice found")
             continue
@@ -848,18 +1157,23 @@ def reconcile(won, invoices, policy, as_of, amendments=None, stats=None):
                     x[1] = min(x[1], invs[i + 1][0])
 
         alloc = [0.0] * len(years)
-        cover = [0] * len(years)
-        for ps, pe, amt in invs:
+        spans = [[] for _ in years]
+        # a credit with no period end nets on its own date; credits never count as days invoiced
+        for ps, pe, amt, iid in invs + [[c[0], c[1] or c[0] + dt.timedelta(days=1), c[2], None] for c in credits]:
             days = max(1, (pe - ps).days)
             for y in years:
                 lo = dt.date.min if y["k"] == 0 else y["ys"]
                 hi = dt.date.max if y["k"] == len(years) - 1 else y["ye"]
                 alloc[y["k"]] += amt * overlap(ps, pe, lo, hi) / days
-                cover[y["k"]] += overlap(ps, pe, y["ys"], y["ye"])
+                if iid is not None and overlap(ps, pe, y["ys"], y["ye"]):
+                    spans[y["k"]].append((max(ps, y["ys"]), min(pe, y["ye"])))
+        covered_spans = [merge_spans(sp) for sp in spans]   # days invoiced, counted once however many invoices
+        cover = [sum((b - a).days for a, b in sp) for sp in covered_spans]
+        alloc[0] -= fee_off
 
         late_amt = 0.0
         first = invs[0][0]
-        if gap > gap_days:
+        if gap > gap_days and annual > 0:
             late_amt = 0.0 if shifted else annual * gap / 365
             label = ("possible timing difference — check the service start date"
                      if gap <= policy["late_start_timing_days"] else "possible leakage")
@@ -875,7 +1189,7 @@ def reconcile(won, invoices, policy, as_of, amendments=None, stats=None):
             got = alloc[k]
             done = ye <= as_of
             covered = cover[k] >= ydays - policy["anniversary_snap_days"]
-            started_here = any(ys <= ps < ye for ps, _, _ in invs) or (k == 0 and first < ys)
+            started_here = any(ys <= x[0] < ye for x in invs) or (k == 0 and first < ys)
             age = (as_of - ys).days
             strict = done or covered
             owed = exp if (strict or L >= 12) else exp * min(1.0, (age + 1) / ydays)
@@ -889,8 +1203,9 @@ def reconcile(won, invoices, policy, as_of, amendments=None, stats=None):
                 due = exp
                 basis = f"expected {money(exp)}"
             else:
-                # year in progress: check the rate on the days invoiced so far
-                due = exp * cover[k] / ydays
+                # year in progress: check the rate on the days invoiced so far, amendments where they fall
+                due = y["base"] * cover[k] / ydays + sum(chg * overlap(eff, dt.date.max, a0, a1) / y["full_days"]
+                                                         for eff, chg in deal_amends for a0, a1 in covered_spans[k])
                 basis = f"expected {money(due)} for the {cover[k]} days invoiced so far"
             # free months may be spread over year 1 or taken as months with no invoice
             due_hi = due if (strict or k or not free_days) else \
@@ -905,10 +1220,12 @@ def reconcile(won, invoices, policy, as_of, amendments=None, stats=None):
                 else:
                     add(d, f"year {k + 1} underbilled", "possible leakage", due - absorbed - got,
                         f"{basis}, billed {money(got)}{y['note']}"
-                        + (f"; {money(absorbed)} of the gap is counted under late billing start" if absorbed else ""))
+                        + (f"; {money(absorbed)} of the gap is counted under late billing start" if absorbed else "")
+                        + (f"; a {money(fee_off)} one-time fee was taken off year 1's billing" if k == 0 and fee_off else ""))
             elif got > due_hi * (1 + tol) and got - due_hi > tol * exp:
                 add(d, f"year {k + 1} overbilled", "possible overbilling (customer risk)", got - due_hi,
-                    f"{basis}, billed {money(got)}{y['note']}")
+                    f"{basis}, billed {money(got)}{y['note']}"
+                    + (f" after taking off a {money(fee_off)} one-time fee" if k == 0 and fee_off else ""))
             elif not strict and age > gap_days:
                 lag = min(age + 1, ydays) - cover[k] - L * 30.44 - (free_days if k == 0 else 0)
                 if lag > 0:
@@ -916,6 +1233,12 @@ def reconcile(won, invoices, policy, as_of, amendments=None, stats=None):
                     add(d, f"year {k + 1} underbilled", "possible leakage", short,
                         f"invoices cover {cover[k]} of the {min(age + 1, ydays)} days of year {k + 1} so far "
                         f"(more than one billing period behind as of {as_of}){y['note']}")
+    if not_billed:
+        stats["invoices_not_billed"] = dict(not_billed)
+    if unknown_status:
+        stats["unknown_invoice_status"] = dict(unknown_status)
+    if n_credits:
+        stats["credit_notes"] = n_credits
     ex.sort(key=lambda e: (-e["amount_at_stake"], e["deal_id"]))
     return ex
 
@@ -924,7 +1247,7 @@ def reconcile(won, invoices, policy, as_of, amendments=None, stats=None):
 
 def run(a):
     policy = load_policy(a.policy)
-    policy_source = a.policy or "default (no policy supplied)"
+    policy_source = os.path.basename(a.policy) if a.policy else "default (no policy supplied)"
     notes = {"parse_failures": {}, "date_orders": {}}
     lines, dcols = read_table(a.deals, "deals")
     book, _bcols = read_table(a.price_book, "book")
@@ -963,6 +1286,7 @@ def run(a):
     my_base = flag_multi_year(won, policy)
     analysis = analyse_discounts(won, lost, policy)
     analysis["bunching"] = find_bunching(won, policy)
+    real = realization(won, policy)
     repeats = repeat_exceptions(won, policy, "segment" in dcols) if has_terms or "payment_terms" in dcols else None
 
     recon_reason, exceptions, rstats = None, [], {}
@@ -993,15 +1317,12 @@ def run(a):
                      "discount_reason": d.get("discount_reason") or "",
                      "worst_severity": min((i["severity"] for i in d["issues"]), key=lambda s: sev_rank[s], default=""),
                      "issues": " | ".join(i["msg"] for i in d["issues"])})
-    with open(os.path.join(a.out, "deal_checks.csv"), "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(rows[0]))
-        w.writeheader()
-        w.writerows(rows)
+    # review-only CSVs: a cell like =HYPERLINK(...) from the CRM must not run when opened in a spreadsheet
+    write_rows(os.path.join(a.out, "deal_checks.csv"), list(rows[0]), rows)
+    write_rows(os.path.join(a.out, "realization.csv"), list(real[0]), real)
     if not recon_reason:
-        with open(os.path.join(a.out, "reconciliation_exceptions.csv"), "w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=["deal_id", "account", "check", "label", "amount_at_stake", "detail"])
-            w.writeheader()
-            w.writerows(exceptions)
+        write_rows(os.path.join(a.out, "reconciliation_exceptions.csv"),
+                   ["deal_id", "account", "check", "label", "amount_at_stake", "detail"], exceptions)
 
     def having(code):
         return [d for d in won if any(i["code"] == code for i in d["issues"])]
@@ -1021,6 +1342,13 @@ def run(a):
     timing = sum(e["amount_at_stake"] for e in exceptions if e["label"].startswith("possible timing difference"))
     over = sum(e["amount_at_stake"] for e in exceptions if e["label"].startswith("possible overbilling"))
     small = len(won) < policy["min_won_deals"]
+    discounted = [d for d in won if d["discount"] > 0.05]
+    rates = {"share_discounted": rate_ci(len(discounted), len(won), policy),
+             "round_number_share": rate_ci(sum(1 for d in discounted if abs(d["discount"] - round(d["discount"] / 5) * 5) < 0.05),
+                                           len(discounted), policy),
+             "no_reason_code": rate_ci(counts["no_reason_code"], len(won), policy)}
+    if has_approver:
+        rates["under_approved"] = rate_ci(len(under), len(won), policy)
     recs = recommendations(policy, won, counts, under, exceptions, leak, analysis, small, repeats)
     summary = {"as_of": as_of.isoformat() if as_of else None, "policy_source": policy_source, "policy": policy,
                "won_deals": len(won), "lost_deals": len(lost), "open_deals": len(opened),
@@ -1030,13 +1358,15 @@ def run(a):
                "reconciliation": None if recon_reason else
                {"exceptions": len(exceptions), "possible_leakage": round(leak, 2), "possible_timing": round(timing, 2),
                 "possible_overbilling": round(over, 2), "invoices_not_matched_to_a_won_deal": unmatched, **rstats},
-               "reconciliation_not_assessed": recon_reason, "recommendations": recs}
+               "reconciliation_not_assessed": recon_reason, "recommendations": recs, "rate_intervals": rates,
+               "realization": {"overall_pct": real[0]["realization_pct"],
+                               "by_quarter": {r["group"]: r["realization_pct"] for r in real if r["dimension"] == "quarter"}}}
     with open(os.path.join(a.out, "deal_desk_summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2, default=str)
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
         fh.write(render_report(policy, policy_source, as_of, lines, deals, won, lost, opened, dcols, notes, counts,
                                my_base, analysis, recon_reason, exceptions, leak, timing, over, unmatched, rstats,
-                               small, recs, a, repeats))
+                               small, recs, a, repeats, real))
     return {"out": os.path.abspath(a.out), "won": len(won), "lost": len(lost), "open": len(opened),
             "rule_counts": counts, "reconciliation": summary["reconciliation"]}
 
@@ -1129,7 +1459,8 @@ def pct_or_dash(v):
 
 
 def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened, dcols, notes, counts, my_base,
-                  analysis, recon_reason, exceptions, leak, timing, over, unmatched, rstats, small, recs, a, repeats=None):
+                  analysis, recon_reason, exceptions, leak, timing, over, unmatched, rstats, small, recs, a, repeats=None,
+                  real=None):
     qe = analysis["quarter_end"]
     dates = [d for d in (date(x.get("close_date")) for x in deals.values()) if d]
     dup = sum(n - 1 for n in Counter((ln.get("deal_id"), (ln.get("product") or "").lower()) for ln in lines).values() if n > 1)
@@ -1149,6 +1480,12 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
           f"- Duplicate deal and product lines: {dup}."]
     if notes.get("discount_as_fraction"):
         L.append("- Every discount value is 1 or less, so the discount column was read as fractions (0.15 = 15%).")
+    if notes.get("one_time_products"):
+        L.append("- Products read as one-time (unit or charge type; billed once, so reconciliation keeps them out of "
+                 "the contract years): one-time: " + ", ".join(notes["one_time_products"]) + ".")
+    if notes.get("assumed_recurring"):
+        L.append("- Products assumed recurring (the unit mentions a one-time word among others; set charge_type "
+                 "to be sure): " + ", ".join(notes["assumed_recurring"]) + ".")
     if notes.get("lines_without_price"):
         L.append(f"- {notes['lines_without_price']} lines had no net price or discount and were treated as sold at list price.")
     if notes.get("parse_failures"):
@@ -1166,7 +1503,8 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
         L.append("- Approval level: not assessed: no approver column.")
     else:
         L.append(f"- Approved below the level the discount needed: **{counts['under_approved']}** "
-                 f"({counts['under_approved'] / len(won):.0%} of won deals).")
+                 f"({counts['under_approved'] / len(won):.0%} of won deals; 95% interval "
+                 f"{ci_text(counts['under_approved'], len(won), policy)}).")
         if counts["approver_unrecognised"]:
             L.append(f"- Approver not recognised (add it to approver_rank, then re-run): **{counts['approver_unrecognised']}**.")
     L += [f"- Discount of {policy['reason_required_from']}% {LABEL} or more with no reason code (Ibbaka [practitioner]: a "
@@ -1227,7 +1565,8 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
         L.append("- Exceptions granted again and again: not assessed: no non-standard terms or payment terms column.")
     else:
         seg = "" if "segment" in dcols else " (no segment column, so overall only)"
-        found = "; ".join(f"{f['term']} on {f['deals']} of {f['of']} ({f['share']:.0%}) "
+        found = "; ".join(f"{f['term']} on {f['deals']} of {f['of']} ({f['share']:.0%}, 95% interval "
+                          f"{ci_text(f['deals'], f['of'], policy)}) "
                           + ("won deals" if f["scope"] == "all won deals" else f"{f['scope']} deals") for f in repeats)
         L.append(f"- Exceptions granted again and again (on {policy['repeat_exception_share']:.0%} {LABEL} or more of won "
                  f"deals, overall or in a segment with {policy['repeat_exception_min_deals']}+ won deals {LABEL}){seg}: "
@@ -1248,13 +1587,15 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
         L.append(f"| {r['rep']} | {r['deals']} | {r['avg_discount']}% | {r['vs_team'] if r['vs_team'] is not None else '-'}x{flag} |")
     L.append(f"\nOutlier: {policy['rep_outlier_ratio']}x the team average with {policy['rep_min_deals']}+ deals {LABEL}.")
     if "win_rate_by_band" in analysis:
-        L += ["", "| Discount band | Deals | Win rate |", "|---|---|---|"]
+        L += ["", "| Discount band | Deals | Win rate | 95% interval |", "|---|---|---|---|"]
         for b, v in analysis["win_rate_by_band"].items():
-            L.append(f"| {b} | {v['deals']} | {v['win_rate']:.0%} |")
+            L.append(f"| {b} | {v['deals']} | {v['win_rate']:.0%} | {ci_text(v['wins'], v['n'], policy)} |")
         be = analysis["break_even"]
         mult = be["win_rate_multiplier_needed"]
         if mult:
-            L += ["", f"Overall win rate {be['win_rate']:.0%} (open deals left out). At a {be['avg_discount']}% average discount "
+            L += ["", f"Overall win rate {be['win_rate']:.0%} (95% interval {ci_text(len(won), be['n'], policy)}; "
+                      f"Wilson score interval, small sample under {policy['small_sample_n']} {LABEL}; "
+                      f"open deals left out). At a {be['avg_discount']}% average discount "
                       f"each win brings in {be['avg_discount']}% less, so discounting only pays if it lifts win rate by at least "
                       f"{mult - 1:.0%} in relative terms (for example from 20% to {0.2 * mult:.0%}), before counting lower "
                       "renewals (Winning by Design's break-even arithmetic [practitioner]). Win rate by band above is not proof "
@@ -1264,6 +1605,16 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
     if "approval_hours" in analysis:
         h = analysis["approval_hours"]
         L.append(f"\nApproval time: median {h['median']} hours, 90th percentile {h['p90']} hours ({h['n']} deals).")
+    if real:
+        def part(dim):
+            return [r for r in real if r["dimension"] == dim and r["realization_pct"] is not None]
+        reps = sorted(part("rep"), key=lambda r: (r["realization_pct"], r["group"]))[:3]
+        L += ["", "## Price realization", "",
+              f"Net as a share of price-book list, weighted by deal value (won deals, annual values): "
+              f"**{real[0]['realization_pct']}%** overall. Full table: `realization.csv`.",
+              "- By quarter: " + ", ".join(f"{r['group']} {r['realization_pct']}% ({r['deals']})" for r in part("quarter")) + ".",
+              "- By segment: " + ", ".join(f"{r['group']} {r['realization_pct']}% ({r['deals']})" for r in part("segment")) + ".",
+              "- Lowest reps: " + ", ".join(f"{r['group']} {r['realization_pct']}% ({r['deals']} deals)" for r in reps) + "."]
     L += ["", "## What happens in practice: discounts by approver", "", "| Approver | Deals | Range | Median |", "|---|---|---|---|"]
     for k, v in sorted(analysis["practice_by_approver"].items(), key=lambda kv: (kv[1]["median"], kv[0])):
         L.append(f"| {k} | {v['deals']} | {v['min']}-{v['max']}% | {v['median']}% |")
@@ -1295,6 +1646,17 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
             L.append(f"- {rstats['invoices_without_date']} invoices have no readable period start or invoice date and were skipped.")
         if unmatched:
             L.append(f"- {unmatched} invoices point to a deal that isn't a won deal in the deals file.")
+        if rstats.get("invoices_not_billed"):
+            nb = rstats["invoices_not_billed"]
+            L.append(f"- {sum(nb.values())} invoices left out as not billed ("
+                     + ", ".join(f"{k} {v}" for k, v in sorted(nb.items())) + ").")
+        if rstats.get("unknown_invoice_status"):
+            L.append("- Invoice statuses not recognised, read as billed: "
+                     + ", ".join(f"{k} {v}" for k, v in sorted(rstats["unknown_invoice_status"].items())) + ".")
+        if rstats.get("credit_notes"):
+            L.append(f"- {rstats['credit_notes']} credit notes or refunds netted against billed.")
+        if rstats.get("credits_without_invoice"):
+            L.append(f"- {rstats['credits_without_invoice']} credit notes belong to deals with no invoice and were not used.")
         L.append("")
         for e in exceptions[:10]:
             L.append(f"- {e['deal_id']} ({e['account']}): {e['check']}, {e['label']}, {money(e['amount_at_stake'])}. {e['detail']}.")
@@ -1305,6 +1667,79 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
     return "\n".join(L) + "\n"
 
 
+CLOSED_WORDS = re.compile(r"\b(closed|signed|booked|cancel+ed|dead|churned|disqualified|rejected|executed|done)\b")
+RANK_WORDS = [(3, r"\b(cfo|ceo|chief|president|board)\b"), (2, r"\b(vp|vice|head|cro|svp|evp|avp|rvp|gvp)\b"),
+              (1, r"\b(manager|director|lead|mgr|dir|rsd)\b")]
+
+
+def prep(a):
+    """Profile the files and propose columns, stage values and approver titles in the team's words."""
+    policy = load_policy(a.policy)
+    files = {k: v for k, v in (("deals", a.deals), ("book", a.price_book), ("invoices", a.invoices),
+                               ("amendments", a.amendments)) if v}
+    for k, v in files.items():
+        if not os.path.isfile(v):
+            raise InputError(f"{v}: file not found")
+    prof, cols = {}, {}
+    for k, v in files.items():
+        pk, ck = rl.profile({k: v}, ALIASES[k], LABELS)
+        prof.update(pk)
+        cols.update({h: f for h, f in ck.items() if h not in cols})
+    proposal, confirm, sections = {}, [], []
+    if cols or LABELS.get("columns"):
+        proposal["columns"] = {**cols, **(LABELS.get("columns") or {})}
+        confirm += [f"column '{h}' read as {f}" for h, f in cols.items()]
+    vals = prof["deals"]["values"]
+    st = vals.get("status") or {}
+    if st:
+        lines, mine = [], {}
+        for v, n in st.items():
+            how = normalise_status(v)
+            lines.append(f"- {v} ({n} lines): read as {how}")
+            if how == "open" and CLOSED_WORDS.search(v.lower()):
+                mine[v] = "lost" if re.search(r"cancel|dead|churn|disqual|reject|lost", v.lower()) else "won"
+                confirm.append(f"stage '{v}' reads as open; proposed {mine[v]}")
+        if mine or STATUS_VALUES:
+            proposal["stage_values"] = {**{k: v for k, v in STATUS_VALUES.items()}, **mine}
+        sections.append(("Stages", ["Only won deals are checked against the policy; lost and open deals are counted.",
+                                    "", *lines]))
+    apr = vals.get("approver_role") or {}
+    if apr:
+        lines, ranks = [], {}
+        for v, n in apr.items():
+            r = approver_rank(v, policy)
+            if r is None:
+                low = v.lower()
+                r = next((rk for rk, pat in RANK_WORDS if re.search(pat, low)), None)
+                if r is not None:
+                    ranks[v] = r
+                confirm.append(f"approver '{v}' is not in approver_rank" + (f"; proposed rank {r}" if r is not None else "; give it a rank"))
+                lines.append(f"- {v} ({n} lines): not recognised" + (f", proposed rank {r}" if r is not None else ""))
+            else:
+                lines.append(f"- {v} ({n} lines): rank {r}")
+        if ranks:
+            proposal["approver_rank"] = {**{k: v for k, v in policy["approver_rank"].items() if k}, **ranks}
+            # name each tier's approver with the team's most used title at that rank
+            by_rank = defaultdict(Counter)
+            for v, n in apr.items():
+                rk = ranks.get(v, approver_rank(v, policy))
+                if rk:
+                    by_rank[rk][v] += n
+            tiers = [dict(t, approver=by_rank[approver_rank(t["approver"], policy)].most_common(1)[0][0])
+                     if by_rank.get(approver_rank(t["approver"], policy)) else dict(t) for t in policy["tiers"]]
+            if tiers != policy["tiers"]:
+                proposal["tiers"] = tiers
+                lines.append("Proposed tiers: " + "; ".join(f"up to {t['max_discount']}%: {t['approver']}" for t in tiers))
+                confirm.append("the discount limits per approver (kept at the policy's: "
+                               + ", ".join(f"{t['max_discount']}%" for t in tiers) + ")")
+        sections.append(("Approvers", ["Rank 0 needs no approval; higher ranks can approve bigger discounts.", "", *lines]))
+    segs = vals.get("segment") or {}
+    if segs:
+        sections.append(("Segments", ["Discounts are compared within each segment, under your own names: "
+                                      + ", ".join(f"{v} ({n})" for v, n in segs.items()) + "."]))
+    return rl.write_prep(a.out, "revops-deal-desk", prof, proposal, confirm, sections)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--deals", required=True)
@@ -1313,11 +1748,13 @@ def main(argv=None):
     ap.add_argument("--amendments", help="CSV/XLSX with deal_id, effective_date, annual_change")
     ap.add_argument("--policy")
     ap.add_argument("--as-of")
+    ap.add_argument("--prep", action="store_true",
+                    help="profile the files and propose policy entries in the team's own words, then stop")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     try:
-        result = run(a)
-    except InputError as e:
+        result = prep(a) if a.prep else run(a)
+    except (InputError, rl.PrepError) as e:
         print(json.dumps({"error": str(e)}))
         return 1
     print(json.dumps(result, indent=1, default=str))

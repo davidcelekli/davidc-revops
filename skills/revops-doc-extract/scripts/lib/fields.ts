@@ -7,7 +7,7 @@
 import { readFileSync } from "node:fs";
 import { looseSource } from "./loose.ts";
 import { addressesReader } from "./layout.ts";
-import type { DocumentJson, Line, Page } from "./model.ts";
+import type { Block, DocumentJson, Line, Page, TableInfo } from "./model.ts";
 import { SCHEMA_VERSION } from "./model.ts";
 import type { DateOrder, ValueMatch, ValueType } from "./values.ts";
 import { finderFor, isoDate } from "./values.ts";
@@ -85,6 +85,20 @@ export interface SkippedDerivation {
   reason: string;
 }
 
+/** A value a tracked deletion struck: found in the paragraph as it read before the change. */
+export interface DeletedValue {
+  field: string;
+  value: string | number | boolean;
+  display: string;
+  page: number;
+  /** The deleted text and who struck it. */
+  deleted_text: string;
+  author: string;
+  date: string;
+  /** The matched text in the paragraph as it read before the change. */
+  text: string;
+}
+
 export interface FieldsJson {
   schema_version: number;
   document: { name: string; sha256: string };
@@ -95,6 +109,8 @@ export interface FieldsJson {
   derived_skipped: SkippedDerivation[];
   date_order: DateOrder;
   ignored_on_instruction_like_lines: number;
+  /** Word redlines: values that tracked deletions struck (empty for other formats). */
+  deleted_values: DeletedValue[];
   summary: { found: number; not_found: number; not_assessed: number; weak: number; with_conflicts: number };
 }
 
@@ -256,6 +272,9 @@ function contextFlags(doc: DocumentJson, page: Page, c: Candidate): void {
   const scope = [page.text.slice(line?.start ?? c.start, c.start), blockLines[0]?.text ?? "", heading?.title ?? ""];
   if (scope.some((t) => SUPERSEDED.test(t))) lower(c, "superseded_section");
   if (blockLines.some((l) => l.suspicious === true || addressesReader(l.text)) || (line !== undefined && addressesReader(line.text))) lower(c, "suspicious_context");
+  // A Word redline: the value sits in a tracked insertion that is not accepted yet. Kept at its confidence, flagged.
+  const inserted = (doc.revisions ?? []).find((r) => r.kind === "insertion" && r.page === page.n && r.start !== undefined && r.end !== undefined && r.start < c.end && c.start < r.end);
+  if (inserted !== undefined) c.flags = [...(c.flags ?? []), `tracked_insertion: inserted by ${inserted.author || "unknown"}${inserted.date === "" ? "" : ` on ${inserted.date.slice(0, 10)}`}, not accepted yet`];
   // "CPI + 3%", "the greater of 5% or inflation": the percent is not the whole cap.
   if (typeof c.value === "number" && c.unit === "percent") {
     const lead = page.text.slice(sentenceStart(page.text, c.start), c.start + (c.end - c.start));
@@ -273,6 +292,30 @@ interface Context {
   ignored: number;
   notes: Set<string>;
   dateOrder?: DateOrder;
+  /** Every page, to follow a table onto the next page. */
+  pages?: Page[];
+}
+
+/** Data rows of a table with the page each is on, following continuation parts onto later pages. */
+function tableRows(page: Page, block: Block, pages: Page[]): { page: Page; line: Line }[] {
+  const out: { page: Page; line: Line }[] = [];
+  let current: { page: Page; block: Block } | undefined = { page, block };
+  let first = true;
+  for (let guard = 0; current !== undefined && guard < 500; guard += 1) {
+    const info: TableInfo | undefined = current.block.table;
+    if (info === undefined) break;
+    const skip = first || info.repeated_header === true ? 1 : 0;
+    for (const i of info.rows.slice(skip)) {
+      const line = current.page.lines[i];
+      if (line !== undefined) out.push({ page: current.page, line });
+    }
+    first = false;
+    const next: { page: number; block: number } | undefined = info.continued_on;
+    const nextPage: Page | undefined = next === undefined ? undefined : pages.find((p) => p.n === next.page);
+    const nextBlock: Block | undefined = next === undefined ? undefined : nextPage?.blocks[next.block];
+    current = nextPage !== undefined && nextBlock !== undefined ? { page: nextPage, block: nextBlock } : undefined;
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------- per-type extraction
@@ -291,19 +334,21 @@ function tableCandidates(page: Page, line: Line, labelStart: number, spec: Field
       return out;
     }
   }
-  // Label as a column header: the value is in the Total row, or in the only data row.
+  // Label as a column header: the value is in the Total row, or in the only data row. A table that goes on to the
+  // next page is read as one table, and the value is cited on the page its row is on. A repeated header on a
+  // continuation part is not read again.
   const block = page.blocks.find((b) => b.kind === "table" && b.lines.some((i) => page.lines[i] === line));
-  if (block?.table === undefined || page.lines[block.table.rows[0] ?? -1] !== line || cell.col === undefined) return out;
-  const rows = block.table.rows.slice(1).map((i) => page.lines[i]).filter((l): l is Line => l !== undefined);
-  const total = rows.find((r) => /^(grand\s+)?total\b/i.test(r.cells?.[0]?.text ?? r.text));
+  if (block?.table === undefined || block.table.continues_from !== undefined || page.lines[block.table.rows[0] ?? -1] !== line || cell.col === undefined) return out;
+  const rows = tableRows(page, block, ctx.pages ?? [page]);
+  const total = rows.find((r) => /^(grand\s+)?total\b/i.test(r.line.cells?.[0]?.text ?? r.line.text));
   const target = total ?? (rows.length === 1 ? rows[0] : undefined);
   if (target === undefined) {
     if (rows.length > 1) ctx.notes.add(`column "${cell.text}" found in the table on page ${page.n}, but the table has no Total row`);
     return out;
   }
-  const valueCell = target.cells?.find((c) => c.col === cell.col);
+  const valueCell = target.line.cells?.find((c) => c.col === cell.col);
   const m = valueCell === undefined ? undefined : find(valueCell.text)[0];
-  if (m !== undefined) out.push(candidate(page, target.start, target.end, m, "exact-label", `${spec.name}.${total !== undefined ? "table_total" : "table_single"}`, label));
+  if (m !== undefined) out.push(candidate(target.page, target.line.start, target.line.end, m, "exact-label", `${spec.name}.${total !== undefined ? "table_total" : "table_single"}`, label));
   return out;
 }
 
@@ -519,7 +564,7 @@ export function extractField(doc: DocumentJson, spec: FieldSpec, ctx: Context): 
     result.note = doc.not_assessed_reason ?? "no readable text";
     return result;
   }
-  const local: Context = { ignored: 0, notes: new Set() };
+  const local: Context = { ignored: 0, notes: new Set(), pages: doc.pages };
   if (ctx.dateOrder !== undefined) local.dateOrder = ctx.dateOrder;
   let all: Candidate[] = [];
   for (const page of readable) {
@@ -528,6 +573,9 @@ export function extractField(doc: DocumentJson, spec: FieldSpec, ctx: Context): 
     else all.push(...labelCandidates(page, spec, local));
   }
   ctx.ignored += local.ignored;
+  // A printed table of contents names sections, not terms: nothing on its lines is a value.
+  const onToc = (c: Candidate): boolean => readable.find((p) => p.n === c.page)?.lines.some((l) => l.toc === true && l.start < c.end && c.start < l.end) === true;
+  all = all.filter((c) => !onToc(c));
   for (const c of all) {
     const page = readable.find((p) => p.n === c.page);
     if (page !== undefined) contextFlags(doc, page, c);
@@ -542,12 +590,21 @@ export function extractField(doc: DocumentJson, spec: FieldSpec, ctx: Context): 
   if (notes.length > 0) result.note = notes.join("; ");
   if (spec.type === "clause") {
     if (all.length === 0) return result;
+    if (doc.source.format === "firecrawl_json") for (const c of all) c.flags = [...(c.flags ?? []), "ocr_source: text from OCR; check the value against the scan"];
     all.sort((a, b) => a.page - b.page || a.start - b.start);
     result.status = "found";
     result.matches = all;
     result.value = [...new Set(all.map((c) => String(c.value)))].join("; ");
     result.display = result.value;
     return result;
+  }
+  // OCR text (a Firecrawl response): misread digits are possible, so no value is above pattern confidence. Capped
+  // after ranking, so the order among matches stays the one the text gives.
+  if (doc.source.format === "firecrawl_json") {
+    for (const c of all) {
+      if (c.confidence === "exact-label") c.confidence = "pattern";
+      c.flags = [...(c.flags ?? []), "ocr_source: text from OCR; check the value against the scan"];
+    }
   }
   const best = all[0];
   if (best === undefined) return result;
@@ -556,7 +613,7 @@ export function extractField(doc: DocumentJson, spec: FieldSpec, ctx: Context): 
     if (best[key] !== undefined) (result as unknown as Record<string, unknown>)[key] = best[key];
   }
   // A plain weak match (a value on the next line) is not a conflict; one lowered for its context is.
-  const conflicts = all.filter((c) => c !== best && (c.confidence !== "weak" || c.flags !== undefined) && !sameValue(c, best));
+  const conflicts = all.filter((c) => c !== best && (c.confidence !== "weak" || (c.flags ?? []).some((f) => !f.startsWith("ocr_source"))) && !sameValue(c, best));
   if (conflicts.length > 0) result.conflicts = conflicts;
   return result;
 }
@@ -616,11 +673,45 @@ export function deriveFields(fields: FieldResult[]): Derived[] {
   return out;
 }
 
+/**
+ * Values that tracked deletions struck: each deleted text is put back into its paragraph as it read before the
+ * change, the fields are matched on that text, and a match that overlaps the deleted span is reported. This finds a
+ * whole struck clause and a value-only strike ("no more than [5%] 7%") alike.
+ */
+export function deletedValues(doc: DocumentJson, schema: Schema, dateOrder?: DateOrder): DeletedValue[] {
+  const out: DeletedValue[] = [];
+  for (const rev of doc.revisions ?? []) {
+    if (rev.kind !== "deletion" || rev.before === undefined || rev.before_start === undefined || rev.before_end === undefined) continue;
+    const text = rev.before;
+    const line: Line = { text, start: 0, end: text.length, x: 0, y: 0, size: 0, bold: false, column: 0 };
+    const page: Page = { n: rev.page, width: 0, height: 0, status: "ok", text, offset: 0, columns: 1, lines: [line], blocks: [{ kind: "paragraph", start: 0, end: text.length, lines: [0] }] };
+    const ctx: Context = { ignored: 0, notes: new Set(), pages: [page] };
+    if (dateOrder !== undefined) ctx.dateOrder = dateOrder;
+    for (const spec of schema.fields) {
+      const found = spec.type === "boolean" ? booleanCandidates(page, spec, ctx) : spec.type === "clause" ? clauseCandidates(page, spec, ctx) : labelCandidates(page, spec, ctx);
+      for (const c of found) {
+        if (!(c.start < (rev.before_end as number) && (rev.before_start as number) < c.end)) continue;
+        // One entry per field and deletion, even when several labels reach the same struck value.
+        if (out.some((d) => d.field === spec.name && d.page === rev.page && d.deleted_text === rev.text && String(d.value) === String(c.value))) continue;
+        out.push({ field: spec.name, value: c.value, display: c.display, page: rev.page, deleted_text: rev.text, author: rev.author, date: rev.date, text: c.text });
+      }
+    }
+  }
+  return out;
+}
+
 export function extractFields(doc: DocumentJson, schema: Schema, schemaSource: string): FieldsJson {
   const ctx: Context = { ignored: 0, notes: new Set() };
   const dateOrder: DateOrder = doc.date_order ?? "ambiguous";
   if (dateOrder !== "ambiguous") ctx.dateOrder = dateOrder;
   const fields = schema.fields.map((spec) => extractField(doc, spec, ctx));
+  const struck = deletedValues(doc, schema, ctx.dateOrder);
+  for (const f of fields) {
+    const mine = struck.filter((d) => d.field === f.name);
+    if (mine.length === 0) continue;
+    const note = `a tracked deletion struck ${mine.map((d) => `${d.display} (page ${d.page}, by ${d.author || "unknown"})`).join(", ")}; see the revisions`;
+    f.note = f.note === undefined ? note : `${f.note}; ${note}`;
+  }
   return {
     schema_version: SCHEMA_VERSION,
     document: { name: doc.source.name, sha256: doc.source.sha256 },
@@ -631,6 +722,7 @@ export function extractFields(doc: DocumentJson, schema: Schema, schemaSource: s
     derived_skipped: skippedDerivations(fields),
     date_order: dateOrder,
     ignored_on_instruction_like_lines: ctx.ignored,
+    deleted_values: struck,
     summary: {
       found: fields.filter((f) => f.status === "found").length,
       not_found: fields.filter((f) => f.status === "not found").length,

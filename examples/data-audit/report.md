@@ -70,9 +70,11 @@ Every issue is in `issues.csv` (emails show the domain only).
 
 ## Duplicates
 
-4 account groups, 3 contact groups and 1 likely duplicate deal groups are proposed for merging in `merge_proposals.csv`. `merge_rollback.csv` keeps every original value by record ID, including the deals and contacts a merge would move, so a merge can be undone. Email addresses and phone numbers there are masked: restore them from your original export by record ID. The file still holds personal data (names, titles), so keep it local and delete it once the merges are done.
+4 account groups, 3 contact groups and 1 likely duplicate deal groups are proposed for merging in `merge_proposals.csv`. `merge_rollback.csv` keeps every original value by record ID, including the deals and contacts a merge would move, so a merge can be undone. Its `field` column holds your export's own headers. Email addresses, phone numbers and contact details in notes are masked there: restore those cells from your original export by record ID and field. The file still holds personal data (names, titles), so keep it local and delete it once the merges are done.
 
-1 groups are marked **review, don't merge** because their records disagree on customer status, type or size. The `keep_fields` column lists opt-out, do-not-call and consent values that the merged record must keep.
+1 groups are marked **review, don't merge** because their records disagree on customer status, type or size. The `keep_fields` column lists opt-out, do-not-call and consent values that the merged record must keep. `match_evidence` says which fields matched and how, and `confidence` rates the match (high, medium, low); read the low ones first.
+
+12 cells in merge_rollback.csv are masked (marked `yes` in its `masked` column); take these from your original export when you roll back: K0004: email, phone; K0031: email, phone; K0077: email, phone; K0901: email, phone; K0902: email, phone; K0903: email, phone.
 
 - A003: keep A0010 (Orbquinpoint Inc), merge A0128. Same domain orbquinpoint.example and country us and matching names. Open pipeline $316,500.
 - A001: keep A0005 (Roswexgrid Ltd), merge A0121. Same domain roswexgrid.example and country us and matching names. Open pipeline $157,500.

@@ -41,7 +41,7 @@ FIRST = ["Avery", "Blake", "Casey", "Devon", "Emery", "Finley", "Harper", "Jorda
          "Parker", "Quinn", "Reese", "Rowan", "Sawyer", "Taylor", "Wren"]
 LAST = ["Arden", "Brook", "Calder", "Dane", "Ellis", "Frost", "Greer", "Hale", "Ives", "Kerr", "Lane", "Marsh",
         "Noble", "Oakes", "Pryce", "Quade", "Rowe", "Sloan"]
-SEGMENTS = (("Enterprise", 90000, 240000), ("Mid-market", 30000, 90000), ("SMB", 8000, 30000))
+SEGMENTS = (("Enterprise", 90000, 240000), ("Mid-market", 30000, 90000), ("Startups", 8000, 30000))
 
 
 def quarter_of(d):

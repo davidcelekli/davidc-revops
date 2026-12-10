@@ -17,6 +17,7 @@ import re
 import shutil
 
 import fmt
+import revops_labels as rl
 import tables
 from tables import InputError
 
@@ -111,6 +112,9 @@ class Ctx:
         self.widgets, self.not_assessed, self.files = [], [], [summary_name]
         self.kpis, self.top, self.source_data, self.inputs = [], {}, None, []
         self.sections = []
+        # The skill run's own names (its summary's labels.names): the preset reads the standard names and the
+        # finished dashboard shows the user's.
+        self.names = rl.Names(((self.s.get("labels") or {}).get("names")) if isinstance(self.s.get("labels"), dict) else {})
 
     def table(self, name):
         """A CSV from the skill folder, copied into out/data, or None when it isn't there."""
@@ -120,6 +124,8 @@ class Ctx:
         tbl = tables.read_table(path)
         shutil.copyfile(path, os.path.join(self.data_dir, name))
         self.files.append(name)
+        if self.names:   # read the user's names back as the standard ones; the display pass turns them round
+            tbl["rows"] = [{k: self.names.cell_back(v) for k, v in r.items()} for r in tbl["rows"]]
         return tbl
 
     def write(self, name, header, rows):
@@ -225,10 +231,38 @@ class Ctx:
                 "widgets": self.widgets}
         if as_of:
             spec = {"title": spec.pop("title"), "subtitle": spec.pop("subtitle"), "as_of": str(as_of), **spec}
+        if self.names:
+            spec = self.show_names(spec)
         path = os.path.join(self.out, "dashboard.json")
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(spec, fh, indent=2, ensure_ascii=False)
         return path
+
+    DISPLAY_KEYS = {"title", "subtitle", "claim", "text", "so_what", "note", "takeaways", "detail", "missing",
+                    "highlight", "label", "target_label", "period_label", "x_label", "y_label", "diverging_labels",
+                    "value_labels"}
+
+    def show_names(self, spec):
+        """The user's names in every text the reader sees, and in the data cells the charts draw. Ids, file
+        paths and column names are left alone."""
+        keep = set()
+
+        def walk(x, show, cell=False):
+            if isinstance(x, dict):
+                return {k: walk(v, show or k in self.DISPLAY_KEYS, cell or k in ("where", "values")) for k, v in x.items()}
+            if isinstance(x, list):
+                return [walk(v, show, cell) for v in x]
+            return self.names.cell(x) if cell else self.names.text(x, keep) if show else x
+        for fn in sorted(os.listdir(self.data_dir)):
+            if fn.endswith(".csv"):
+                fp = os.path.join(self.data_dir, fn)
+                with open(fp, newline="", encoding="utf-8-sig") as fh:
+                    rows = list(csv.reader(fh))
+                keep |= self.names.protected({v for r in rows[1:] for v in r})
+                with open(fp, "w", newline="", encoding="utf-8") as fh:
+                    w = csv.writer(fh)
+                    w.writerows([rows[0]] + [[self.names.cell(v) for v in r] for r in rows[1:]] if rows else [])
+        return walk(spec, False)
 
 
 def write_preset(folder, out, source_data=None):
@@ -262,8 +296,15 @@ def g(d, *keys, default=None):
 
 
 # ---------------------------------------------------------------- pipeline-forecast
+def cat_names(s):
+    """The user's names for forecast categories, as the pipeline run recorded them (config category_names)."""
+    names = (g(s, "config") or {}).get("category_names") or {}
+    return lambda meaning, default: names.get(meaning, default)
+
+
 def pipeline(c):
     s = c.s
+    nm = cat_names(s)
     cov = g(s, "coverage") or {}
     periods = [p for p in (g(cov, "current"), g(cov, "next")) if p]
     take, facts = [], {}
@@ -333,7 +374,7 @@ def pipeline(c):
         c.kpi("forecast", f"Forecast, {fcur.get('period')}", fcur["point"], (periods[0].get("target") if periods else None),
               "[your targets] pipeline_targets file", "$0.0a", explains="where", target_label="Target",
               period="model point estimate",
-              detail=f"Commit {money(fcur.get('low'))} · best case {money(fcur.get('high'))}")
+              detail=f"{nm('commit', 'Commit')} {money(fcur.get('low'))} · {nm('best case', 'best case')} {money(fcur.get('high'))}")
     else:
         c.kpi("forecast", "Forecast", None, missing="the pipeline run produced no forecast")
     sl = g(s, "slippage", "flagged")
@@ -357,20 +398,20 @@ def pipeline(c):
             where = "below" if r0[2] < r0[1] else "above" if r0[2] > r0[3] else "inside"
             cur_p = r0[0]
             # the methods behind the range go in its note: one chart for one question
-            meth = [f"{label(r['method']).lower()} {money(tables.to_num(r['amount']))}" for r in fc["rows"]
+            meth = [f"{label(r['method']).lower().replace('roll-up: commit', 'roll-up: ' + nm('commit', 'commit')).replace('roll-up: best case', 'roll-up: ' + nm('best case', 'best case'))} {money(tables.to_num(r['amount']))}" for r in fc["rows"]
                     if r.get("period") == cur_p and not r["method"].startswith("range ")
                     and r["method"] != "point estimate" and tables.to_num(r.get("amount")) is not None]
             facts.update(point=r0[2], low=r0[1], high=r0[3], where=where)
             c.add(type="range", id="forecast-range",
-                  title=f"The model expects {money(r0[2])} for {r0[0]}, {where} the reps' {money(r0[1])} commit"
+                  title=f"The model expects {money(r0[2])} for {r0[0]}, {where} the reps' {money(r0[1])} {nm('commit', 'commit')}"
                         if where == "below" else f"The model expects {money(r0[2])} for {r0[0]}, {where} the reps' range",
                   data=data, category="period", low="low", point="point", high="high", target="target", format="$0.0a",
-                  subtitle="Dot: model point estimate. Bar: reps' commit to best case. Tick: target ($)",
-                  so_what=(f"Ask which commit deals the model doubts: the gap to commit is {money(abs(r0[1] - r0[2]))}."
+                  subtitle=f"Dot: model point estimate. Bar: reps' {nm('commit', 'commit')} to {nm('best case', 'best case')}. Tick: target ($)",
+                  so_what=(f"Ask which {nm('commit', 'commit')} deals the model doubts: the gap to {nm('commit', 'commit')} is {money(abs(r0[1] - r0[2]))}."
                            if where == "below" else f"The call and the model agree within {money(r0[3] - r0[1])}."),
                   note=("Methods behind the point estimate: " + "; ".join(meth) + ".") if meth else None,
                   position={"sizeX": 5, "sizeY": 8} if facts.get("pace") else {"sizeX": 6, "sizeY": 7})
-            take.append(f"The {r0[0]} point estimate of {money(r0[2])} sits {where} the reps' commit-to-best-case range "
+            take.append(f"The {r0[0]} point estimate of {money(r0[2])} sits {where} the reps' {nm('commit', 'commit')}-to-{nm('best case', 'best-case')} range "
                         f"of {money(r0[1])}–{money(r0[3])}.")
     else:
         c.missing("Forecast range: forecast.csv is not in the folder.")
@@ -438,7 +479,7 @@ def pipeline(c):
               data=data, x="owner", y="bias_pct", highlight=[r[0] for r in off] or None,
               diverging=True, band=[-flag, flag], diverging_labels=["Called under actual", "Called over actual"], format="+0.0%",
               y_label="Bias (% of actual)", subtitle="Each rep's forecast call against what closed, last 4 quarters (%)",
-              so_what=(f"Discount {off[0][0]}'s commit by that margin until it comes back inside the band." if off
+              so_what=(f"Discount {off[0][0]}'s {nm('commit', 'commit')} by that margin until it comes back inside the band." if off
                        else "Rep calls can be taken at face value."),
               position={"sizeX": 6, "sizeY": 7})
         take.append(f"{off[0][0]} has called {fmt.format_value(off[0][1], '+0%')} against actuals over {off[0][2]} quarters, "
@@ -583,8 +624,12 @@ def pipeline_pacing(c, cur):
     c.top["fiscal_year_start_month"] = int(c.s.get("fiscal_year_start_month") or 1)
     fy = c.top["fiscal_year_start_month"]
     won_now = sum(v for d, v in by.items() if rt.quarter_label(dt.date.fromisoformat(d), fy) == cur["period"])
-    note = ("Commit is the reps' commit roll-up (the forecast's range low), base is the model point estimate and best "
-            "case the range high, from forecast.csv.")
+    nm = cat_names(c.s)
+    note = (f"{nm('commit', 'Commit')} is the reps' {nm('commit', 'commit')} roll-up (the forecast's range low), base is the model "
+            f"point estimate and {nm('best case', 'best case')} the range high, from forecast.csv.") \
+        if nm("commit", None) or nm("best case", None) else \
+        ("Commit is the reps' commit roll-up (the forecast's range low), base is the model point estimate and best "
+         "case the range high, from forecast.csv.")
     if cur.get("won") is not None and abs(won_now - cur["won"]) > max(1.0, 0.005 * cur["won"]):
         note += (f" Closed won from {name} adds to {money(won_now)}; the pipeline summary says {money(cur['won'])}: "
                  "check the as-of date and status values.")
@@ -592,6 +637,8 @@ def pipeline_pacing(c, cur):
         note += f" {bad} won deal{'s' if bad != 1 else ''} with no readable close date or amount {'are' if bad != 1 else 'is'} left out."
     c.add(type="pacing", id="bookings-pace", title=f"{cur['period']} bookings against the usual pace: {money(won_now)} so far",
           data=data, x="date", y="amount", tiers=tdata, current=cur["period"], format="$0.0a", note=note,
+          **({"tier_labels": {"Commit": nm("commit", "Commit"), "Best case": nm("best case", "Best case")}}
+             if nm("commit", None) or nm("best case", None) else {}),
           subtitle="Cumulative closed won ($). Dashed: where past quarters' shape says you'd be. Dotted: today's total carried forward",
           position={"sizeX": 7, "sizeY": 8})
     return "bookings-pace"

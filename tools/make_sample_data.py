@@ -222,7 +222,7 @@ def deal_data(rng, out, extra=None):
         if rng.random() < 0.05:
             terms.append("mfn")
         pay = rng.choice(["annual_upfront"] * 6 + ["net_60", "quarterly", "monthly"])
-        segment = "Enterprise" if seats > 100 else "Mid-market" if seats > 40 else "SMB"
+        segment = "Enterprise" if seats > 100 else "Mid-market" if seats > 40 else "Startups"
         if extra is not None and segment == "Enterprise" and extra.random() < 0.4:
             terms.append("price_lock")   # an exception granted so often it is really a standard term
         expiry = ""

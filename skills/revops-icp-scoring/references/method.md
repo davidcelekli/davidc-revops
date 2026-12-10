@@ -119,7 +119,14 @@ optional statistical model for large histories is **not built** in this version.
   googlemail, yahoo, ymail, hotmail, outlook, live, msn, icloud, aol, proton, protonmail, gmx,
   yandex, qq, 163 (each followed by a short ending such as `.com` or `.co.uk`), plus mail.ru and
   pm.me. The score and reasons are still shown.
-- **Order:** competitor domain, then your exclude rules, then free-mail, then "Enrich first", then
+- **Existing customers.** A prospect whose domain, or a parent domain of it, matches a current
+  customer's domain or one of its `aliases` (separated by `;`, `,` or `|`) gets the status
+  **"Existing customer: expansion"** and the routing "account owner: expansion". It is not tiered,
+  ranked or enriched as a new prospect, and it is listed in `expansion_list.csv` with the customer
+  it matched and how (`domain` or `alias x.com`). Churned customers don't match: they are prospects
+  again. Free-mail domains never match. The mechanism follows an internal account-ranking method
+  (matching on domains and aliases); no names or numbers were taken from it.
+- **Order:** already a customer, then competitor domain, then your exclude rules, then free-mail, then "Enrich first", then
   the fit tiers. Excluded and "Check record" prospects are left out of tier shares, routing and
   enrichment priority. With no domain column in the prospect file, the free-mail and competitor
   checks are "not assessed".
@@ -165,6 +172,22 @@ The report also shows, per tier, the median sales cycle and the median deal size
 descriptive only and don't affect the pass, prompted by the idea that Tier 1 should also close
 faster and bigger.
 
+**Intervals.** Every rate per tier (win rate, retention, fit failures) is shown with its n and a
+95% Wilson score interval [convention]; under 30 records [pack default] (`small_sample`) is marked
+"small sample". Wilson rather than the plain normal interval because it stays inside 0-100% and
+behaves at small n and at rates near 0 or 1.
+
+**Verdict: passed, inconclusive or NOT passed.** `passed` is unchanged. The report says
+"inconclusive" instead of "NOT passed" only when all of these hold: retention is the only failing
+check, Tier 1 retention is above Tier 3, the gap beats the shuffled outcomes, the 95% intervals
+of Tier 1 and Tier 3 retention overlap, and they still allow a gap of the full margin (Tier 1's upper
+bound minus Tier 3's lower bound is at least `retention_margin`). Then the shortfall against the margin is smaller than the
+sample can resolve, so "failed" would claim more than the data shows; "passed" would too. A gap that
+points the wrong way, a noise-level gap, or rising fit failures stay "NOT passed". Inconclusive is
+not a pass: the tiers are still not for routing, and `backtest.passed` stays false. When the test
+passes but the intervals overlap, the report says the pass rests on the point estimates. The
+thresholds were not changed for this.
+
 The report prints the real gap, the five shuffled gaps and the verdict. When the backtest fails,
 or the IV floor was lowered, it prints "The model is weak" and recommends not routing on the
 tiers yet. Without lost deals, win-rate checks are "not assessed". Best customers landing in
@@ -175,7 +198,59 @@ says "indicative only". Pedowitz checks that conversion steps up by tier using o
 at scoring time [practitioner]. Firmographics in an export are usually today's values, not the
 values at signing. Say so when that applies.
 
-## 7. Enrichment priority
+## 7. Expected value (optional)
+
+On when the prospect file has `potential_arr`; without it the outputs are unchanged.
+
+```
+headroom     = max(0, potential_arr - current_arr)        # current blank: 0, or the matched customer's ARR
+win_chance   = (wins at stage + m x p) / (closed at stage + m)
+expected_arr = headroom x win_chance
+```
+
+Wins are customers (active or churned) with that `relationship_stage`; closed adds lost deals with
+it; p is the overall win rate across every staged deal; m = 10 deals [pack default]
+(`win_chance_prior`). The pull toward p keeps a stage with three deals from claiming 100%. A
+prospect with no stage, or a stage not in the history, takes its tier's win rate from the backtest;
+an "Enrich first" prospect takes the overall win rate. `win_chance_n` is the number of closed deals
+behind the chance. The stage on customers should be the stage when the deal was signed, not today's:
+a stage set after the sale inflates its win chance (the same look-ahead as with firmographics). Without lost deals there is no win rate, so only headroom is filled in.
+Existing customers get headroom only: new-logo history says nothing about expansion odds.
+
+`expected_rank` orders Tier 1-3 and "Enrich first" prospects by expected ARR (ties: fit score, then
+ID). The report shows the top 10 by expected value next to the top 10 by fit, and the stage table
+with raw rates and their 95% intervals. Fit and expected value stay separate lists, like fit and
+engagement.
+
+## 8. Lost reasons that set a segment apart
+
+With a lost-deals file, `lost_reasons.csv` lists, per competitor, industry and employee band, each
+reason's share of the segment's lost deals minus its share of all other lost deals (the pooled rest),
+shown as "N of M" both ways. A reason needs at least 2 deals and 5% [pack default]
+(`lost_reason_min_share`) of the segment's losses. Within a competitor, a reason that only says
+"competitor" or "went with" is left out, as it is true by definition. Rows are sorted by the
+difference; the report shows the top 10 positive ones and marks segments with under 30 lost deals
+as a small sample. The idea is seed-scout's "weak point" (a theme's share of one app's low reviews
+minus the pooled share of the others) [practitioner, MIT].
+
+## 9. A rep's ranking vs the fit ranking
+
+`--compare-list rep_ranked.csv` reads a list with a prospect ID, domain or company, and optionally a
+rank (`rank`, `priority`, `position`; else file order) and a reason (`reason`, `notes`, `why`,
+`comment`). Rows match on ID, then domain, then company name; unmatched rows are counted. Over the
+accounts on both lists the report gives Spearman's rank correlation (Pearson on average ranks, so ties
+are fair; under 3 accounts "not assessed") [convention] and the 10 biggest disagreements, with the fit
+reasons and the rep's reason side by side. Ranks are positions among the accounts on both lists.
+Everything is in `rank_comparison.csv`, sorted by the size of the gap.
+
+## 10. CSV formula safety
+
+In every CSV the skill writes, a text cell that starts with `=`, `+`, `-`, `@`, a tab or a carriage
+return gets a leading `'`, so a spreadsheet shows it rather than running it (an account named
+`=HYPERLINK("x")` stays text). Numbers, and text that is only a number such as `-12%`, are left as
+they are.
+
+## 11. Enrichment priority
 
 `priority = attribute IV x share of prospects missing it`, counting only prospects that can be
 routed (not Excluded, not "Check record"). The highest-priority gaps come first,
@@ -206,3 +281,6 @@ Unknown keys stop the run with a JSON error, so a typo can't be silently ignored
 | `cutoff_targets` | tier1 0.12, tier12 0.30 | [pack default] |
 | `cutoff_min_prospects` | 20 | [pack default] |
 | `worst_value_woe` | -0.7 | [pack default] |
+| `small_sample` | 30 records | [pack default] |
+| `win_chance_prior` | 10 deals | [pack default] |
+| `lost_reason_min_share` | 0.05 | [pack default] |

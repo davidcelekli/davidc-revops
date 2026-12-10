@@ -21,6 +21,10 @@ Read on 2026-12-05. Vendor material supports the practice described, not the siz
 | Leakage points | unbilled escalators, out-of-policy discounts, amendments, start dates [vendor] | Conga: https://conga.com/node/11891 · Sentra: https://www.sentra.app/articles/revenue-leakage-unbilled-revenue · Zuora: https://www.zuora.com/guides/how-to-detect-and-prevent-revenue-leakage/ · DealHub: https://dealhub.io/blog/quote-to-revenue/why-quotes-order-forms-and-invoices-dont-match/ |
 | Reconciliation practice | same-date exports, billing start required [vendor] | Orb: https://www.withorb.com/blog/saas-revenue-reconciliation |
 | No-negotiation model | public pricing, no one-off discounts [company] | Atlassian: https://www.atlassian.com/blog/innovation/8-principles-to-guide-your-saas-pricing-strategy |
+| Invoice status and credit notes | void/draft/failed/uncollectible not billed; credit notes and refunds net against billed (idea only, no code) | ECC skills customer-billing-ops and finance-billing-ops (MIT) |
+| Intervals on small-sample rates | report n and an interval, not a bare rate, when counts are small (idea only) | retentioneering (Apache-2.0) |
+| Price realization | value-weighted net / list by period, segment and rep (idea only) | agency-agents specialized-pricing-analyst (MIT) |
+| CSV formula safety | neutralise cells that start with = + - @ in exported CSVs (idea only) | pstack show-me-your-work (MIT) |
 | Contract shapes | committed capacity billed annually in advance, usage in arrears [company filings] | Snowflake 10-K: https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/R11.htm · Datadog 10-K: https://www.sec.gov/Archives/edgar/data/1561550/000156155024000009/ddog-20231231.htm |
 
 Not used as benchmarks: vendor leakage percentages, unsourced SaaS quarter-end discount figures,

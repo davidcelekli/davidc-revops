@@ -26,7 +26,7 @@ Account,owner,Account Owner,lookup,true,2022-03-01,,Sales Ops,CRM,3
 Account,country,Billing Country,text,false,2022-03-01,,RevOps,Enrichment provider,3
 Account,industry,Industry,picklist,false,2022-03-01,Fintech;Healthtech;SaaS;Logistics;Manufacturing;E-commerce,RevOps,Enrichment provider,3
 Account,employees,Employees,number,false,2022-03-01,,RevOps,Enrichment provider,3
-Account,legacy_segment,Legacy Segment,picklist,false,2021-01-15,SMB;MM;ENT,,,0
+Account,legacy_segment,Legacy Segment,picklist,false,2021-01-15,Startups;MM;ENT,,,0
 Contact,contact_id,Contact ID,id,true,2022-03-01,,RevOps,CRM,3
 Contact,email,Email,email,true,2022-03-01,,Marketing Ops,CRM,3
 Contact,first_name,First Name,text,false,2022-03-01,,RevOps,CRM,3

@@ -4,6 +4,8 @@ Agent skills for revenue operations work in B2B SaaS. Each one reads exports a c
 has (CSV or XLSX), runs transparent checks, and hands back a report with the reasons behind
 every number and a short list of recommendations. They are read-only: nothing is written to a
 CRM, quoting tool or billing system.
+The one exception is `revops-call-notes`, which can write the changes a user approved to
+Salesforce, HubSpot or a CSV import file, only with `--execute` and after writing a rollback file.
 
 | Skill | Question it answers | Status |
 |---|---|---|
@@ -15,6 +17,18 @@ CRM, quoting tool or billing system.
 | [`revops-dashboards`](skills/revops-dashboards/SKILL.md) | How do we show it: KPIs against target and the charts that explain them, as one readable page? | ready |
 | [`revops-cpq`](skills/revops-cpq/SKILL.md) | What does this quote cost, does any discount need approval, and can we produce and sign the order form? | ready |
 | [`revops-doc-extract`](skills/revops-doc-extract/SKILL.md) | What does the signed paper actually say: prices, term, renewal, notice and payment terms, with page citations? | ready |
+| [`revops-call-notes`](skills/revops-call-notes/SKILL.md) | What did the call change: which CRM fields are missing or out of date, each with the sentence it came from? | ready |
+
+Across the pack:
+
+- **Every rate has its sample size.** Win rates, conversion and retention come with n and a 95% Wilson interval,
+  and say "small sample" under 30.
+- **Spreadsheet-safe CSVs.** Review CSVs never let a cell run as a formula when opened in a spreadsheet. Files a
+  skill reads back (approved changes, rollback files) keep values exactly and the report flags risky ones instead.
+- **Writes you can trust.** Call notes holds back changes to won or lost records and checks each write by reading
+  the record back. A timed-out write counts as "unknown", never as done or failed, and is not retried.
+- **Hidden text is caught.** Lines that address an AI are flagged even when zero-width or other invisible
+  characters split the words.
 
 ## See the output first
 
@@ -31,6 +45,9 @@ with its certificate page and audit chain, the catalogue check, a quote priced f
 edited and previewed, and a catalogue edit.
 [`examples/doc-extract/`](examples/doc-extract/) holds what the extractor reads from sample order forms and an MSA
 excerpt: the fields with page citations, the section tree and the clean reading text.
+[`examples/call-notes/`](examples/call-notes/) holds the CRM updates recommended from six sample calls, each with
+its quote, the prep that learned the CRM's own field and stage names, and one approved update applied to a CSV
+export with its rollback file.
 
 ## Try it in a minute
 
@@ -95,6 +112,16 @@ node skills/revops-cpq/scripts/catalogue_edit.ts --catalogue skills/revops-cpq/e
   --changes skills/revops-cpq/examples-input/catalogue_changes.json --out out/cpq/catalogue
 ```
 
+Recommend CRM updates from call notes and transcripts (`--prep` first learns your field and stage names):
+
+```bash
+python3 skills/revops-call-notes/scripts/call_notes.py --prep --crm csv \
+  --records sample-data/call_notes_records.csv --fields sample-data/call_notes_fields.csv --out out/call-notes-prep
+python3 skills/revops-call-notes/scripts/call_notes.py --calls sample-data/call_notes --crm csv \
+  --records sample-data/call_notes_records.csv --config out/call-notes-prep/config.proposed.json \
+  --proposals sample-data/call_notes_proposals.json --out out/call-notes
+```
+
 Open `report.md` in each folder under `out/`, and `dashboard.html` in each dashboard folder. The Python scripts need Python 3.9+ and nothing
 else; `openpyxl` is used only if you pass `.xlsx` files. Optional inputs not shown above (for
 example `--close-date-history` and `--snapshots` for the forecast, `--previous` for the data
@@ -128,6 +155,27 @@ Each skill's `references/sources.md` lists the links. Every threshold can be cha
 file. Some check ideas were prompted by other open RevOps skill collections, credited in each
 `sources.md`; none of their thresholds were adopted.
 
+## Your names
+
+Every team names things its own way: Startups or SMB, Named Accounts or Tier 1, "Will close" or
+Commit, "Opp Stage" or Stage. Six skills (ICP scoring, territories, pipeline forecast, deal desk, data
+audit and call notes) take `--prep` before a first run. Prep reads your exports, changes nothing, and writes a
+proposed config in your words: which header holds which field, what each stage or forecast category
+means, and the names for tiers and segments. The agent asks you about every guess before the run. The
+reports, the CSVs and the dashboards then use your names, and the numbers stay exactly the same: each
+skill's tests run the sample data under other names and compare. Call notes uses your field and stage
+names to read and write the CRM; `names` changes only the words in its report.
+
+| Config key | Skills | Example |
+|---|---|---|
+| `columns` | all six | `{"Opp Stage": "stage"}` |
+| `names` | ICP scoring, territories, pipeline forecast, call notes | `{"Tier 1": "Named Accounts"}`, `{"Commit": "Will close"}`, `{"Economic buyer": "Signer"}` |
+| `stage_values` | deal desk, data audit, call notes | `{"Booked": "won", "Dead": "lost"}` |
+| `size_labels`, `segment_codes` | territories | `["Small Business", "Mid-Market", "Named Accounts"]` |
+| `forecast_categories` | pipeline forecast, call notes | `{"Will close": "commit"}` |
+
+Each SKILL.md has the details under "Your names: the prep run".
+
 ## Tests
 
 ```bash
@@ -152,6 +200,7 @@ revops-deal-desk          pricing discipline on the deals that close
 revops-dashboards         any of the above, or your own exports, as one page
 revops-cpq                price the quote, edit templates and the catalogue, make the order form, record the signatures
 revops-doc-extract        read the signed paper back, with citations, to check the CRM
+revops-call-notes         keep the CRM current from what was said on each call, with quotes
 ```
 
 ## Licence

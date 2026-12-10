@@ -6,7 +6,7 @@
       1000
     ],
     "size_labels": [
-      "SMB",
+      "Startups",
       "Mid-market",
       "Enterprise"
     ],
@@ -65,7 +65,8 @@
     "quota_ote_range": [
       4,
       5
-    ]
+    ],
+    "small_sample": 30
   },
   "segment_by": [
     "size_band"
@@ -147,12 +148,12 @@
         "group_potential": {
           "Enterprise": 127553618.0,
           "Mid-market": 74835089.0,
-          "SMB": 10158908.0
+          "Startups": 10158908.0
         },
         "group_accounts": {
           "Enterprise": 119,
           "Mid-market": 226,
-          "SMB": 193
+          "Startups": 193
         },
         "outcomes": {
           "win_rate": {
@@ -162,12 +163,26 @@
             "by_group": {
               "Enterprise": 0.29,
               "Mid-market": 0.216,
-              "SMB": 0.218
+              "Startups": 0.218
             },
             "n": {
               "Enterprise": 524,
               "Mid-market": 621,
-              "SMB": 372
+              "Startups": 372
+            },
+            "interval_95": {
+              "Enterprise": [
+                0.253,
+                0.33
+              ],
+              "Mid-market": [
+                0.185,
+                0.25
+              ],
+              "Startups": [
+                0.179,
+                0.262
+              ]
             }
           },
           "deal_size": {
@@ -177,12 +192,12 @@
             "by_group": {
               "Enterprise": 274150.0,
               "Mid-market": 175550.0,
-              "SMB": 42400.0
+              "Startups": 42400.0
             },
             "n": {
               "Enterprise": 152,
               "Mid-market": 134,
-              "SMB": 81
+              "Startups": 81
             }
           },
           "cycle": {
@@ -192,12 +207,12 @@
             "by_group": {
               "Enterprise": 140.5,
               "Mid-market": 67.5,
-              "SMB": 32.0
+              "Startups": 32.0
             },
             "n": {
               "Enterprise": 152,
               "Mid-market": 134,
-              "SMB": 81
+              "Startups": 81
             }
           },
           "retention": {
@@ -207,12 +222,26 @@
             "by_group": {
               "Enterprise": 0.084,
               "Mid-market": 0.15,
-              "SMB": 0.085
+              "Startups": 0.085
             },
             "n": {
               "Enterprise": 83,
               "Mid-market": 107,
-              "SMB": 71
+              "Startups": 71
+            },
+            "interval_95": {
+              "Enterprise": [
+                0.041,
+                0.164
+              ],
+              "Mid-market": [
+                0.094,
+                0.229
+              ],
+              "Startups": [
+                0.039,
+                0.172
+              ]
             }
           }
         },
@@ -251,6 +280,20 @@
               "Commercial": 701,
               "Enterprise": 524,
               "Startup": 292
+            },
+            "interval_95": {
+              "Commercial": [
+                0.184,
+                0.244
+              ],
+              "Enterprise": [
+                0.253,
+                0.33
+              ],
+              "Startup": [
+                0.182,
+                0.277
+              ]
             }
           },
           "deal_size": {
@@ -296,6 +339,20 @@
               "Commercial": 121,
               "Enterprise": 83,
               "Startup": 57
+            },
+            "interval_95": {
+              "Commercial": [
+                0.09,
+                0.214
+              ],
+              "Enterprise": [
+                0.041,
+                0.164
+              ],
+              "Startup": [
+                0.038,
+                0.189
+              ]
             }
           }
         },
@@ -334,6 +391,20 @@
               "APAC": 72,
               "EMEA": 399,
               "NA": 1046
+            },
+            "interval_95": {
+              "APAC": [
+                0.153,
+                0.346
+              ],
+              "EMEA": [
+                0.215,
+                0.301
+              ],
+              "NA": [
+                0.212,
+                0.264
+              ]
             }
           },
           "deal_size": {
@@ -377,6 +448,16 @@
             "n": {
               "EMEA": 71,
               "NA": 177
+            },
+            "interval_95": {
+              "EMEA": [
+                0.089,
+                0.257
+              ],
+              "NA": [
+                0.065,
+                0.155
+              ]
             }
           }
         },
@@ -427,6 +508,32 @@
               "FR": 107,
               "GB": 147,
               "US": 921
+            },
+            "interval_95": {
+              "AU": [
+                0.153,
+                0.346
+              ],
+              "CA": [
+                0.146,
+                0.287
+              ],
+              "DE": [
+                0.197,
+                0.339
+              ],
+              "FR": [
+                0.196,
+                0.362
+              ],
+              "GB": [
+                0.176,
+                0.313
+              ],
+              "US": [
+                0.215,
+                0.27
+              ]
             }
           },
           "deal_size": {
@@ -488,6 +595,28 @@
               "FR": 20,
               "GB": 23,
               "US": 157
+            },
+            "interval_95": {
+              "CA": [
+                0.028,
+                0.301
+              ],
+              "DE": [
+                0.102,
+                0.395
+              ],
+              "FR": [
+                0.028,
+                0.301
+              ],
+              "GB": [
+                0.045,
+                0.321
+              ],
+              "US": [
+                0.064,
+                0.159
+              ]
             }
           }
         },
@@ -568,6 +697,72 @@
               "US-NY": 139,
               "US-TX": 122,
               "US-WA": 178
+            },
+            "interval_95": {
+              "AU-NSW": [
+                0.136,
+                0.372
+              ],
+              "AU-VIC": [
+                0.115,
+                0.434
+              ],
+              "CA-BC": [
+                0.176,
+                0.409
+              ],
+              "CA-ON": [
+                0.089,
+                0.257
+              ],
+              "DE-BE": [
+                0.227,
+                0.459
+              ],
+              "DE-BY": [
+                0.138,
+                0.31
+              ],
+              "FR-IDF": [
+                0.196,
+                0.362
+              ],
+              "GB-ENG": [
+                0.117,
+                0.287
+              ],
+              "GB-SCT": [
+                0.202,
+                0.417
+              ],
+              "US-CA": [
+                0.149,
+                0.292
+              ],
+              "US-GA": [
+                0.188,
+                0.36
+              ],
+              "US-IL": [
+                0.152,
+                0.294
+              ],
+              "US-MA": [
+                0.18,
+                0.323
+              ],
+              "US-NY": [
+                0.193,
+                0.338
+              ],
+              "US-TX": [
+                0.214,
+                0.373
+              ],
+              "US-WA": [
+                0.165,
+                0.285
+              ]
             }
           },
           "deal_size": {
@@ -667,6 +862,32 @@
               "US-NY": 26,
               "US-TX": 26,
               "US-WA": 26
+            },
+            "interval_95": {
+              "FR-IDF": [
+                0.028,
+                0.301
+              ],
+              "US-CA": [
+                0.008,
+                0.227
+              ],
+              "US-MA": [
+                0.025,
+                0.278
+              ],
+              "US-NY": [
+                0.04,
+                0.29
+              ],
+              "US-TX": [
+                0.04,
+                0.29
+              ],
+              "US-WA": [
+                0.007,
+                0.189
+              ]
             }
           }
         },
@@ -721,6 +942,52 @@
               "US 981": 40,
               "US 982": 24,
               "US 985": 21
+            },
+            "interval_95": {
+              "US 022": [
+                0.314,
+                0.686
+              ],
+              "US 024": [
+                0.079,
+                0.356
+              ],
+              "US 104": [
+                0.097,
+                0.419
+              ],
+              "US 308": [
+                0.233,
+                0.613
+              ],
+              "US 607": [
+                0.137,
+                0.432
+              ],
+              "US 757": [
+                0.212,
+                0.573
+              ],
+              "US 940": [
+                0.112,
+                0.469
+              ],
+              "US 980": [
+                0.145,
+                0.519
+              ],
+              "US 981": [
+                0.161,
+                0.428
+              ],
+              "US 982": [
+                0.067,
+                0.359
+              ],
+              "US 985": [
+                0.027,
+                0.289
+              ]
             }
           },
           "deal_size": {
@@ -867,6 +1134,28 @@
               "Logistics": 345,
               "Manufacturing": 304,
               "SaaS": 324
+            },
+            "interval_95": {
+              "Fintech": [
+                0.3,
+                0.422
+              ],
+              "Healthtech": [
+                0.209,
+                0.306
+              ],
+              "Logistics": [
+                0.185,
+                0.273
+              ],
+              "Manufacturing": [
+                0.159,
+                0.249
+              ],
+              "SaaS": [
+                0.161,
+                0.248
+              ]
             }
           },
           "deal_size": {
@@ -924,6 +1213,28 @@
               "Logistics": 56,
               "Manufacturing": 50,
               "SaaS": 52
+            },
+            "interval_95": {
+              "Fintech": [
+                0.061,
+                0.257
+              ],
+              "Healthtech": [
+                0.073,
+                0.253
+              ],
+              "Logistics": [
+                0.039,
+                0.193
+              ],
+              "Manufacturing": [
+                0.043,
+                0.214
+              ],
+              "SaaS": [
+                0.042,
+                0.206
+              ]
             }
           }
         },
@@ -998,6 +1309,60 @@
               "Security": 99,
               "Warehousing": 202,
               "Wealth tech": 82
+            },
+            "interval_95": {
+              "Care delivery": [
+                0.144,
+                0.3
+              ],
+              "Components": [
+                0.12,
+                0.237
+              ],
+              "Dev tools": [
+                0.102,
+                0.226
+              ],
+              "Freight tech": [
+                0.163,
+                0.299
+              ],
+              "HR tech": [
+                0.185,
+                0.36
+              ],
+              "Health data": [
+                0.219,
+                0.373
+              ],
+              "Industrial equipment": [
+                0.172,
+                0.308
+              ],
+              "Lending": [
+                0.224,
+                0.425
+              ],
+              "Payments": [
+                0.2,
+                0.4
+              ],
+              "Pharmacy tech": [
+                0.164,
+                0.361
+              ],
+              "Security": [
+                0.135,
+                0.292
+              ],
+              "Warehousing": [
+                0.175,
+                0.29
+              ],
+              "Wealth tech": [
+                0.36,
+                0.571
+              ]
             }
           },
           "deal_size": {
@@ -1087,6 +1452,28 @@
               "Health data": 24,
               "Industrial equipment": 28,
               "Warehousing": 30
+            },
+            "interval_95": {
+              "Components": [
+                0.073,
+                0.385
+              ],
+              "Freight tech": [
+                0.04,
+                0.29
+              ],
+              "Health data": [
+                0.023,
+                0.258
+              ],
+              "Industrial equipment": [
+                0.006,
+                0.177
+              ],
+              "Warehousing": [
+                0.018,
+                0.213
+              ]
             }
           }
         },
@@ -1161,6 +1548,56 @@
               "NAICS 541519": 99,
               "NAICS 541612": 95,
               "NAICS 621111": 104
+            },
+            "interval_95": {
+              "NAICS 333249": [
+                0.172,
+                0.308
+              ],
+              "NAICS 334418": [
+                0.12,
+                0.237
+              ],
+              "NAICS 45": [
+                0.164,
+                0.361
+              ],
+              "NAICS 488510": [
+                0.163,
+                0.299
+              ],
+              "NAICS 493110": [
+                0.175,
+                0.29
+              ],
+              "NAICS 513210": [
+                0.102,
+                0.226
+              ],
+              "NAICS 52": [
+                0.319,
+                0.468
+              ],
+              "NAICS 522320": [
+                0.2,
+                0.4
+              ],
+              "NAICS 541511": [
+                0.219,
+                0.373
+              ],
+              "NAICS 541519": [
+                0.135,
+                0.292
+              ],
+              "NAICS 541612": [
+                0.185,
+                0.36
+              ],
+              "NAICS 621111": [
+                0.144,
+                0.3
+              ]
             }
           },
           "deal_size": {
@@ -1248,6 +1685,32 @@
               "NAICS 493110": 30,
               "NAICS 52": 34,
               "NAICS 541511": 24
+            },
+            "interval_95": {
+              "NAICS 333249": [
+                0.006,
+                0.177
+              ],
+              "NAICS 334418": [
+                0.073,
+                0.385
+              ],
+              "NAICS 488510": [
+                0.04,
+                0.29
+              ],
+              "NAICS 493110": [
+                0.018,
+                0.213
+              ],
+              "NAICS 52": [
+                0.083,
+                0.335
+              ],
+              "NAICS 541511": [
+                0.023,
+                0.258
+              ]
             }
           }
         },
@@ -1292,6 +1755,24 @@
               "Close automation": 256,
               "Revenue reconciliation": 317,
               "Spend control": 226
+            },
+            "interval_95": {
+              "Audit readiness": [
+                0.176,
+                0.269
+              ],
+              "Close automation": [
+                0.204,
+                0.311
+              ],
+              "Revenue reconciliation": [
+                0.228,
+                0.326
+              ],
+              "Spend control": [
+                0.168,
+                0.275
+              ]
             }
           },
           "deal_size": {
@@ -1343,6 +1824,24 @@
               "Close automation": 45,
               "Revenue reconciliation": 57,
               "Spend control": 39
+            },
+            "interval_95": {
+              "Audit readiness": [
+                0.004,
+                0.116
+              ],
+              "Close automation": [
+                0.035,
+                0.207
+              ],
+              "Revenue reconciliation": [
+                0.038,
+                0.189
+              ],
+              "Spend control": [
+                0.108,
+                0.355
+              ]
             }
           }
         },
@@ -1387,6 +1886,24 @@
               "Digital-native": 232,
               "Legacy-industrial": 246,
               "Traditional": 256
+            },
+            "interval_95": {
+              "AI-native": [
+                0.19,
+                0.288
+              ],
+              "Digital-native": [
+                0.156,
+                0.259
+              ],
+              "Legacy-industrial": [
+                0.251,
+                0.365
+              ],
+              "Traditional": [
+                0.197,
+                0.302
+              ]
             }
           },
           "deal_size": {
@@ -1438,6 +1955,24 @@
               "Digital-native": 38,
               "Legacy-industrial": 44,
               "Traditional": 48
+            },
+            "interval_95": {
+              "AI-native": [
+                0.031,
+                0.185
+              ],
+              "Digital-native": [
+                0.058,
+                0.273
+              ],
+              "Legacy-industrial": [
+                0.036,
+                0.212
+              ],
+              "Traditional": [
+                0.072,
+                0.272
+              ]
             }
           }
         },
@@ -1472,6 +2007,16 @@
             "n": {
               "Named": 149,
               "Territory": 1368
+            },
+            "interval_95": {
+              "Named": [
+                0.21,
+                0.352
+              ],
+              "Territory": [
+                0.216,
+                0.262
+              ]
             }
           },
           "deal_size": {
@@ -1511,6 +2056,16 @@
             "n": {
               "Named": 20,
               "Territory": 241
+            },
+            "interval_95": {
+              "Named": [
+                0.0,
+                0.161
+              ],
+              "Territory": [
+                0.085,
+                0.167
+              ]
             }
           }
         },
@@ -1549,6 +2104,20 @@
               "APAC": 24,
               "EMEA": 149,
               "NA": 351
+            },
+            "interval_95": {
+              "APAC": [
+                0.092,
+                0.405
+              ],
+              "EMEA": [
+                0.265,
+                0.415
+              ],
+              "NA": [
+                0.232,
+                0.325
+              ]
             }
           },
           "deal_size": {
@@ -1588,6 +2157,16 @@
             "n": {
               "EMEA": 27,
               "NA": 52
+            },
+            "interval_95": {
+              "EMEA": [
+                0.059,
+                0.325
+              ],
+              "NA": [
+                0.02,
+                0.156
+              ]
             }
           }
         },
@@ -1630,6 +2209,32 @@
               "FR": 37,
               "GB": 51,
               "US": 311
+            },
+            "interval_95": {
+              "AU": [
+                0.092,
+                0.405
+              ],
+              "CA": [
+                0.123,
+                0.375
+              ],
+              "DE": [
+                0.196,
+                0.419
+              ],
+              "FR": [
+                0.218,
+                0.512
+              ],
+              "GB": [
+                0.253,
+                0.51
+              ],
+              "US": [
+                0.236,
+                0.335
+              ]
             }
           },
           "deal_size": {
@@ -1720,6 +2325,56 @@
               "US-NY": 48,
               "US-TX": 38,
               "US-WA": 63
+            },
+            "interval_95": {
+              "CA-ON": [
+                0.071,
+                0.326
+              ],
+              "DE-BY": [
+                0.125,
+                0.363
+              ],
+              "FR-IDF": [
+                0.218,
+                0.512
+              ],
+              "GB-ENG": [
+                0.132,
+                0.482
+              ],
+              "GB-SCT": [
+                0.284,
+                0.625
+              ],
+              "US-CA": [
+                0.12,
+                0.367
+              ],
+              "US-GA": [
+                0.246,
+                0.577
+              ],
+              "US-IL": [
+                0.187,
+                0.44
+              ],
+              "US-MA": [
+                0.128,
+                0.37
+              ],
+              "US-NY": [
+                0.234,
+                0.496
+              ],
+              "US-TX": [
+                0.111,
+                0.363
+              ],
+              "US-WA": [
+                0.189,
+                0.407
+              ]
             }
           },
           "deal_size": {
@@ -1923,6 +2578,28 @@
               "Logistics": 142,
               "Manufacturing": 84,
               "SaaS": 136
+            },
+            "interval_95": {
+              "Fintech": [
+                0.563,
+                0.771
+              ],
+              "Healthtech": [
+                0.143,
+                0.313
+              ],
+              "Logistics": [
+                0.189,
+                0.331
+              ],
+              "Manufacturing": [
+                0.17,
+                0.352
+              ],
+              "SaaS": [
+                0.134,
+                0.265
+              ]
             }
           },
           "deal_size": {
@@ -2019,6 +2696,56 @@
               "Security": 35,
               "Warehousing": 93,
               "Wealth tech": 32
+            },
+            "interval_95": {
+              "Care delivery": [
+                0.015,
+                0.181
+              ],
+              "Components": [
+                0.153,
+                0.395
+              ],
+              "Dev tools": [
+                0.08,
+                0.257
+              ],
+              "Freight tech": [
+                0.115,
+                0.336
+              ],
+              "HR tech": [
+                0.201,
+                0.48
+              ],
+              "Health data": [
+                0.222,
+                0.483
+              ],
+              "Industrial equipment": [
+                0.134,
+                0.401
+              ],
+              "Lending": [
+                0.365,
+                0.755
+              ],
+              "Payments": [
+                0.454,
+                0.828
+              ],
+              "Security": [
+                0.045,
+                0.26
+              ],
+              "Warehousing": [
+                0.199,
+                0.378
+              ],
+              "Wealth tech": [
+                0.579,
+                0.867
+              ]
             }
           },
           "deal_size": {
@@ -2119,6 +2846,36 @@
               "NAICS 52": 74,
               "NAICS 541": 122,
               "NAICS 62": 36
+            },
+            "interval_95": {
+              "NAICS 33": [
+                0.17,
+                0.352
+              ],
+              "NAICS 48": [
+                0.115,
+                0.336
+              ],
+              "NAICS 493110": [
+                0.199,
+                0.378
+              ],
+              "NAICS 51": [
+                0.08,
+                0.257
+              ],
+              "NAICS 52": [
+                0.563,
+                0.771
+              ],
+              "NAICS 541": [
+                0.2,
+                0.355
+              ],
+              "NAICS 62": [
+                0.015,
+                0.181
+              ]
             }
           },
           "deal_size": {
@@ -2203,6 +2960,24 @@
               "Close automation": 83,
               "Revenue reconciliation": 127,
               "Spend control": 62
+            },
+            "interval_95": {
+              "Audit readiness": [
+                0.171,
+                0.324
+              ],
+              "Close automation": [
+                0.234,
+                0.432
+              ],
+              "Revenue reconciliation": [
+                0.255,
+                0.416
+              ],
+              "Spend control": [
+                0.102,
+                0.29
+              ]
             }
           },
           "deal_size": {
@@ -2279,6 +3054,24 @@
               "Digital-native": 67,
               "Legacy-industrial": 124,
               "Traditional": 77
+            },
+            "interval_95": {
+              "AI-native": [
+                0.145,
+                0.302
+              ],
+              "Digital-native": [
+                0.165,
+                0.369
+              ],
+              "Legacy-industrial": [
+                0.291,
+                0.459
+              ],
+              "Traditional": [
+                0.197,
+                0.395
+              ]
             }
           },
           "deal_size": {
@@ -2355,6 +3148,20 @@
               "APAC": 33,
               "EMEA": 156,
               "NA": 432
+            },
+            "interval_95": {
+              "APAC": [
+                0.151,
+                0.442
+              ],
+              "EMEA": [
+                0.138,
+                0.261
+              ],
+              "NA": [
+                0.183,
+                0.261
+              ]
             }
           },
           "deal_size": {
@@ -2394,6 +3201,16 @@
             "n": {
               "EMEA": 26,
               "NA": 75
+            },
+            "interval_95": {
+              "EMEA": [
+                0.085,
+                0.379
+              ],
+              "NA": [
+                0.084,
+                0.244
+              ]
             }
           }
         },
@@ -2438,6 +3255,32 @@
               "FR": 43,
               "GB": 55,
               "US": 385
+            },
+            "interval_95": {
+              "AU": [
+                0.151,
+                0.442
+              ],
+              "CA": [
+                0.136,
+                0.372
+              ],
+              "DE": [
+                0.096,
+                0.289
+              ],
+              "FR": [
+                0.066,
+                0.273
+              ],
+              "GB": [
+                0.158,
+                0.383
+              ],
+              "US": [
+                0.18,
+                0.262
+              ]
             }
           },
           "deal_size": {
@@ -2536,6 +3379,64 @@
               "US-NY": 56,
               "US-TX": 61,
               "US-WA": 71
+            },
+            "interval_95": {
+              "AU-NSW": [
+                0.127,
+                0.434
+              ],
+              "CA-BC": [
+                0.147,
+                0.457
+              ],
+              "DE-BE": [
+                0.11,
+                0.421
+              ],
+              "DE-BY": [
+                0.05,
+                0.281
+              ],
+              "FR-IDF": [
+                0.066,
+                0.273
+              ],
+              "GB-ENG": [
+                0.124,
+                0.4
+              ],
+              "GB-SCT": [
+                0.138,
+                0.5
+              ],
+              "US-CA": [
+                0.13,
+                0.359
+              ],
+              "US-GA": [
+                0.05,
+                0.281
+              ],
+              "US-IL": [
+                0.107,
+                0.304
+              ],
+              "US-MA": [
+                0.195,
+                0.427
+              ],
+              "US-NY": [
+                0.113,
+                0.318
+              ],
+              "US-TX": [
+                0.196,
+                0.419
+              ],
+              "US-WA": [
+                0.099,
+                0.273
+              ]
             }
           },
           "deal_size": {
@@ -2735,6 +3636,28 @@
               "Logistics": 133,
               "Manufacturing": 129,
               "SaaS": 94
+            },
+            "interval_95": {
+              "Fintech": [
+                0.121,
+                0.264
+              ],
+              "Healthtech": [
+                0.213,
+                0.353
+              ],
+              "Logistics": [
+                0.156,
+                0.296
+              ],
+              "Manufacturing": [
+                0.141,
+                0.279
+              ],
+              "SaaS": [
+                0.108,
+                0.259
+              ]
             }
           },
           "deal_size": {
@@ -2788,6 +3711,20 @@
               "Healthtech": 34,
               "Logistics": 22,
               "Manufacturing": 22
+            },
+            "interval_95": {
+              "Healthtech": [
+                0.103,
+                0.368
+              ],
+              "Logistics": [
+                0.047,
+                0.333
+              ],
+              "Manufacturing": [
+                0.047,
+                0.333
+              ]
             }
           }
         },
@@ -2846,6 +3783,60 @@
               "Security": 35,
               "Warehousing": 66,
               "Wealth tech": 36
+            },
+            "interval_95": {
+              "Care delivery": [
+                0.191,
+                0.438
+              ],
+              "Components": [
+                0.106,
+                0.278
+              ],
+              "Dev tools": [
+                0.037,
+                0.272
+              ],
+              "Freight tech": [
+                0.165,
+                0.369
+              ],
+              "HR tech": [
+                0.051,
+                0.289
+              ],
+              "Health data": [
+                0.158,
+                0.383
+              ],
+              "Industrial equipment": [
+                0.144,
+                0.363
+              ],
+              "Lending": [
+                0.111,
+                0.363
+              ],
+              "Payments": [
+                0.029,
+                0.218
+              ],
+              "Pharmacy tech": [
+                0.175,
+                0.417
+              ],
+              "Security": [
+                0.142,
+                0.421
+              ],
+              "Warehousing": [
+                0.107,
+                0.291
+              ],
+              "Wealth tech": [
+                0.138,
+                0.411
+              ]
             }
           },
           "deal_size": {
@@ -2954,6 +3945,52 @@
               "NAICS 54": 31,
               "NAICS 5415": 90,
               "NAICS 62": 50
+            },
+            "interval_95": {
+              "NAICS 33": [
+                0.144,
+                0.363
+              ],
+              "NAICS 334418": [
+                0.106,
+                0.278
+              ],
+              "NAICS 45": [
+                0.175,
+                0.417
+              ],
+              "NAICS 48": [
+                0.165,
+                0.369
+              ],
+              "NAICS 493110": [
+                0.107,
+                0.291
+              ],
+              "NAICS 51": [
+                0.037,
+                0.272
+              ],
+              "NAICS 52": [
+                0.138,
+                0.411
+              ],
+              "NAICS 522": [
+                0.085,
+                0.247
+              ],
+              "NAICS 54": [
+                0.051,
+                0.289
+              ],
+              "NAICS 5415": [
+                0.177,
+                0.354
+              ],
+              "NAICS 62": [
+                0.191,
+                0.438
+              ]
             }
           },
           "deal_size": {
@@ -3052,6 +4089,24 @@
               "Close automation": 111,
               "Revenue reconciliation": 113,
               "Spend control": 103
+            },
+            "interval_95": {
+              "Audit readiness": [
+                0.152,
+                0.299
+              ],
+              "Close automation": [
+                0.142,
+                0.292
+              ],
+              "Revenue reconciliation": [
+                0.177,
+                0.335
+              ],
+              "Spend control": [
+                0.154,
+                0.313
+              ]
             }
           },
           "deal_size": {
@@ -3099,6 +4154,16 @@
             "n": {
               "Audit readiness": 20,
               "Revenue reconciliation": 20
+            },
+            "interval_95": {
+              "Audit readiness": [
+                0.009,
+                0.236
+              ],
+              "Revenue reconciliation": [
+                0.081,
+                0.416
+              ]
             }
           }
         },
@@ -3143,6 +4208,24 @@
               "Digital-native": 130,
               "Legacy-industrial": 74,
               "Traditional": 96
+            },
+            "interval_95": {
+              "AI-native": [
+                0.176,
+                0.332
+              ],
+              "Digital-native": [
+                0.096,
+                0.217
+              ],
+              "Legacy-industrial": [
+                0.205,
+                0.409
+              ],
+              "Traditional": [
+                0.156,
+                0.323
+              ]
             }
           },
           "deal_size": {
@@ -3187,7 +4270,7 @@
         "metrics_separating": 0
       },
       {
-        "scope": "size_band = SMB",
+        "scope": "size_band = Startups",
         "dimension": "region",
         "coverage": 1.0,
         "groups": 3,
@@ -3217,6 +4300,16 @@
             "n": {
               "EMEA": 94,
               "NA": 263
+            },
+            "interval_95": {
+              "EMEA": [
+                0.16,
+                0.329
+              ],
+              "NA": [
+                0.168,
+                0.266
+              ]
             }
           },
           "deal_size": {
@@ -3253,7 +4346,7 @@
         "metrics_separating": 0
       },
       {
-        "scope": "size_band = SMB",
+        "scope": "size_band = Startups",
         "dimension": "country",
         "coverage": 1.0,
         "groups": 2,
@@ -3273,7 +4366,7 @@
           "win_rate": {
             "verdict": "separates",
             "effect": 0.336,
-            "p": 0.00289,
+            "p": 0.00248,
             "by_group": {
               "CA": 0.158,
               "DE": 0.385,
@@ -3287,6 +4380,28 @@
               "FR": 27,
               "GB": 41,
               "US": 225
+            },
+            "interval_95": {
+              "CA": [
+                0.074,
+                0.304
+              ],
+              "DE": [
+                0.224,
+                0.575
+              ],
+              "FR": [
+                0.215,
+                0.558
+              ],
+              "GB": [
+                0.013,
+                0.161
+              ],
+              "US": [
+                0.173,
+                0.281
+              ]
             }
           },
           "deal_size": {
@@ -3327,7 +4442,7 @@
         "metrics_separating": 1
       },
       {
-        "scope": "size_band = SMB",
+        "scope": "size_band = Startups",
         "dimension": "state",
         "coverage": 1.0,
         "groups": 1,
@@ -3345,7 +4460,7 @@
           "win_rate": {
             "verdict": "no clear difference",
             "effect": 0.35,
-            "p": 0.08943,
+            "p": 0.0618,
             "by_group": {
               "CA-ON": 0.136,
               "FR-IDF": 0.37,
@@ -3369,6 +4484,48 @@
               "US-NY": 35,
               "US-TX": 23,
               "US-WA": 44
+            },
+            "interval_95": {
+              "CA-ON": [
+                0.047,
+                0.333
+              ],
+              "FR-IDF": [
+                0.215,
+                0.558
+              ],
+              "GB-ENG": [
+                0.007,
+                0.202
+              ],
+              "US-CA": [
+                0.086,
+                0.344
+              ],
+              "US-GA": [
+                0.158,
+                0.44
+              ],
+              "US-IL": [
+                0.028,
+                0.301
+              ],
+              "US-MA": [
+                0.083,
+                0.335
+              ],
+              "US-NY": [
+                0.121,
+                0.39
+              ],
+              "US-TX": [
+                0.222,
+                0.592
+              ],
+              "US-WA": [
+                0.112,
+                0.345
+              ]
             }
           },
           "deal_size": {
@@ -3405,7 +4562,7 @@
         "metrics_separating": 0
       },
       {
-        "scope": "size_band = SMB",
+        "scope": "size_band = Startups",
         "dimension": "zip3",
         "coverage": 0.596,
         "groups": 1,
@@ -3442,7 +4599,7 @@
         "metrics_separating": 0
       },
       {
-        "scope": "size_band = SMB",
+        "scope": "size_band = Startups",
         "dimension": "metro",
         "coverage": 0.0,
         "groups": 0,
@@ -3477,7 +4634,7 @@
         "metrics_separating": 0
       },
       {
-        "scope": "size_band = SMB",
+        "scope": "size_band = Startups",
         "dimension": "time_zone",
         "coverage": 0.0,
         "groups": 0,
@@ -3512,7 +4669,7 @@
         "metrics_separating": 0
       },
       {
-        "scope": "size_band = SMB",
+        "scope": "size_band = Startups",
         "dimension": "industry",
         "coverage": 1.0,
         "groups": 4,
@@ -3536,7 +4693,7 @@
           "win_rate": {
             "verdict": "no clear difference",
             "effect": 0.129,
-            "p": 0.2619,
+            "p": 0.23404,
             "by_group": {
               "Fintech": 0.283,
               "Healthtech": 0.25,
@@ -3550,6 +4707,28 @@
               "Logistics": 70,
               "Manufacturing": 91,
               "SaaS": 94
+            },
+            "interval_95": {
+              "Fintech": [
+                0.18,
+                0.416
+              ],
+              "Healthtech": [
+                0.16,
+                0.368
+              ],
+              "Logistics": [
+                0.112,
+                0.292
+              ],
+              "Manufacturing": [
+                0.094,
+                0.242
+              ],
+              "SaaS": [
+                0.169,
+                0.34
+              ]
             }
           },
           "deal_size": {
@@ -3598,7 +4777,7 @@
         "metrics_separating": 0
       },
       {
-        "scope": "size_band = SMB",
+        "scope": "size_band = Startups",
         "dimension": "sub_industry",
         "coverage": 1.0,
         "groups": 1,
@@ -3616,7 +4795,7 @@
           "win_rate": {
             "verdict": "no clear difference",
             "effect": 0.279,
-            "p": 0.33333,
+            "p": 0.28205,
             "by_group": {
               "Components": 0.054,
               "Dev tools": 0.195,
@@ -3638,6 +4817,44 @@
               "Lending": 20,
               "Security": 29,
               "Warehousing": 43
+            },
+            "interval_95": {
+              "Components": [
+                0.015,
+                0.177
+              ],
+              "Dev tools": [
+                0.102,
+                0.34
+              ],
+              "Freight tech": [
+                0.082,
+                0.367
+              ],
+              "HR tech": [
+                0.18,
+                0.533
+              ],
+              "Health data": [
+                0.147,
+                0.457
+              ],
+              "Industrial equipment": [
+                0.132,
+                0.349
+              ],
+              "Lending": [
+                0.112,
+                0.469
+              ],
+              "Security": [
+                0.122,
+                0.421
+              ],
+              "Warehousing": [
+                0.097,
+                0.326
+              ]
             }
           },
           "deal_size": {
@@ -3656,7 +4873,7 @@
         "metrics_separating": 0
       },
       {
-        "scope": "size_band = SMB",
+        "scope": "size_band = Startups",
         "dimension": "naics",
         "coverage": 1.0,
         "groups": 3,
@@ -3678,7 +4895,7 @@
           "win_rate": {
             "verdict": "no clear difference",
             "effect": 0.129,
-            "p": 0.18333,
+            "p": 0.30556,
             "by_group": {
               "NAICS 33": 0.154,
               "NAICS 48": 0.185,
@@ -3694,6 +4911,32 @@
               "NAICS 51": 41,
               "NAICS 52": 53,
               "NAICS 541": 82
+            },
+            "interval_95": {
+              "NAICS 33": [
+                0.094,
+                0.242
+              ],
+              "NAICS 48": [
+                0.082,
+                0.367
+              ],
+              "NAICS 49": [
+                0.097,
+                0.326
+              ],
+              "NAICS 51": [
+                0.102,
+                0.34
+              ],
+              "NAICS 52": [
+                0.18,
+                0.416
+              ],
+              "NAICS 541": [
+                0.195,
+                0.386
+              ]
             }
           },
           "deal_size": {
@@ -3734,7 +4977,7 @@
         "metrics_separating": 0
       },
       {
-        "scope": "size_band = SMB",
+        "scope": "size_band = Startups",
         "dimension": "use_case",
         "coverage": 0.684,
         "groups": 3,
@@ -3770,6 +5013,24 @@
               "Close automation": 62,
               "Revenue reconciliation": 77,
               "Spend control": 61
+            },
+            "interval_95": {
+              "Audit readiness": [
+                0.106,
+                0.299
+              ],
+              "Close automation": [
+                0.152,
+                0.362
+              ],
+              "Revenue reconciliation": [
+                0.143,
+                0.325
+              ],
+              "Spend control": [
+                0.155,
+                0.367
+              ]
             }
           },
           "deal_size": {
@@ -3814,7 +5075,7 @@
         "metrics_separating": 0
       },
       {
-        "scope": "size_band = SMB",
+        "scope": "size_band = Startups",
         "dimension": "company_type",
         "coverage": 0.648,
         "groups": 3,
@@ -3838,7 +5099,7 @@
           "win_rate": {
             "verdict": "no clear difference",
             "effect": 0.168,
-            "p": 0.37931,
+            "p": 0.57895,
             "by_group": {
               "AI-native": 0.25,
               "Digital-native": 0.314,
@@ -3850,6 +5111,24 @@
               "Digital-native": 35,
               "Legacy-industrial": 48,
               "Traditional": 83
+            },
+            "interval_95": {
+              "AI-native": [
+                0.162,
+                0.364
+              ],
+              "Digital-native": [
+                0.186,
+                0.48
+              ],
+              "Legacy-industrial": [
+                0.072,
+                0.272
+              ],
+              "Traditional": [
+                0.152,
+                0.33
+              ]
             }
           },
           "deal_size": {
@@ -3911,7 +5190,7 @@
         "indicative": false,
         "verdict": "rebalance"
       },
-      "SMB": {
+      "Startups": {
         "reps": 6,
         "mean": 1688501.3500000003,
         "cv": 0.043,
@@ -3940,7 +5219,7 @@
         "indicative": false,
         "verdict": "fine"
       },
-      "SMB": {
+      "Startups": {
         "reps": 6,
         "mean": 1688501.3500000003,
         "cv": 0.043,
@@ -3953,7 +5232,7 @@
     "stop_reasons": {
       "Enterprise": "thresholds met",
       "Mid-market": "thresholds met",
-      "SMB": "thresholds met"
+      "Startups": "thresholds met"
     }
   },
   "moves": {

@@ -14,6 +14,8 @@ practice described, never the size of any number.
 | Glyph widths | Helvetica and Helvetica-Bold advance widths, taken from Adobe's core-14 AFM files with their notice kept (`third_party/ADOBE-CORE14-AFM-NOTICE.txt`) [convention] | Adobe core-14 AFM metrics |
 | Canonical JSON for hashing | sorted keys, no whitespace, in the spirit of the JSON Canonicalization Scheme [convention] | RFC 8785: https://www.rfc-editor.org/rfc/rfc8785 |
 | E-signature scope | electronic signatures in US commerce; EU levels of electronic signature (simple, advanced, qualified), cited for scope only, not legal advice [convention] | ESIGN Act, 15 U.S.C. 7001: https://www.law.cornell.edu/uscode/text/15/7001 · eIDAS, Regulation (EU) No 910/2014: https://eur-lex.europa.eu/eli/reg/2014/910/oj |
+| Approvals bound to the draft | an approval is bound to the exact draft it saw, and a stale or expired decision releases nothing; used for `quote_hash`, `at` and `expires_on` on approvals (ideas only, no code copied) [convention] | ECC-main, `skills/operator-approval-loop`, MIT licence |
+| Offer lint | an offer is refused while a `[fill: ...]` is left or an essential is missing, and fake urgency and claims nobody can check are flagged; used for quote lint (ideas only, no code copied; the phrase list and the essentials are the pack's) [convention] | whale-skill, `offer-builder`, MIT licence |
 
 ## Pack defaults
 
@@ -44,6 +46,10 @@ These are the pack's own choices; no source sets them:
   that can apply.
 - **Signing.** The default consent text. Matching a signer's email against the quote's
   signatory.
+- **Approval binding.** What the quote hash covers, and checking `expires_on` against the
+  quote's start date (refused on an undated quote).
+- **Quote lint.** The placeholder patterns, the essentials and the templates they apply to
+  (`order_form`), and the claim phrases.
 
 The starter templates are the pack's own example wording, written for it. They are short,
 marked "example terms, not legal advice", and not usable as contracts.

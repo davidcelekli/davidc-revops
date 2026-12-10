@@ -77,7 +77,8 @@ export function chunkIndexText(chunk: Chunk): string {
 
 export function buildIndex(chunks: Chunk[]): IndexJson {
   const df: Record<string, number> = {};
-  const docs: IndexDoc[] = chunks.map((chunk) => {
+  // Printed table-of-contents chunks stay in chunks.jsonl but are never a search hit.
+  const docs: IndexDoc[] = chunks.filter((chunk) => chunk.toc !== true).map((chunk) => {
     const tokens = tokenize(chunkIndexText(chunk));
     const tf: Record<string, number> = {};
     for (const t of tokens) tf[t] = (tf[t] ?? 0) + 1;

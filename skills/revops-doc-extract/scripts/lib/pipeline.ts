@@ -15,6 +15,10 @@ import { extractPdf } from "./pdf_extract.ts";
 import { PdfReadError } from "./pdf_read.ts";
 import { renderReadingOrder, renderReport } from "./report.ts";
 import { decodeText, htmlToMarkdown, textPage } from "./text_formats.ts";
+import { readDocx } from "./docx.ts";
+import { ZipError } from "./zip.ts";
+import { FirecrawlError, readFirecrawl } from "./firecrawl.ts";
+import type { Revision } from "./model.ts";
 import { buildTree } from "./tree.ts";
 
 export interface ParseOptions {
@@ -25,6 +29,8 @@ export interface ParseOptions {
   boldDetection: boolean;
   /** How to read 03/04/2026; unset means such dates are flagged ambiguous and reported as weak. */
   dateOrder?: "mdy" | "dmy";
+  /** .docx: cap on the uncompressed bytes read from the package (default ZIP_MAX_UNZIPPED_BYTES). */
+  maxUnzippedBytes?: number;
 }
 
 /** [pack default] limits for untrusted files. */
@@ -45,10 +51,12 @@ function formatOf(path: string, bytes: Uint8Array): Format {
   if (head.includes("%PDF-")) return "pdf";
   const ext = extname(path).toLowerCase();
   if (ext === ".pdf") return "pdf";
+  if (ext === ".docx") return "docx";
+  if (ext === ".json") return "firecrawl_json";
   if (ext === ".md" || ext === ".markdown") return "markdown";
   if (ext === ".html" || ext === ".htm" || ext === ".xhtml") return "html";
   if (ext === ".txt" || ext === ".text" || ext === "") return "text";
-  throw new InputError("unsupported", `unsupported file type "${ext}": give a PDF, .txt, .md or .html file (export office files to PDF first)`);
+  throw new InputError("unsupported", `unsupported file type "${ext}": give a PDF, .docx, .txt, .md or .html file, or a saved Firecrawl response (.json) (export other office files to PDF first)`);
 }
 
 function emptyDoc(name: string, format: Format, bytes: Uint8Array, sha256: string, reason: string): DocumentJson {
@@ -93,7 +101,28 @@ export async function parseBytes(name: string, bytes: Uint8Array, options: Parse
   let metaTitle: string | null = null;
   const notes: string[] = [];
   let networkAttempts = 0;
-  if (format === "pdf") {
+  let revisions: Revision[] | undefined;
+  if (format === "docx") {
+    try {
+      const docx = readDocx(bytes, { maxPages: options.maxPages, timeoutMs: options.pageTimeoutMs, ...(options.maxUnzippedBytes !== undefined ? { maxUnzippedBytes: options.maxUnzippedBytes } : {}) });
+      protoPages = docx.pages;
+      revisions = docx.revisions;
+      notes.push(...docx.notes);
+    } catch (error) {
+      if (error instanceof ZipError) throw new InputError(error.kind === "too_large" && /pages/.test(error.message) ? "too_many_pages" : error.kind, error.message);
+      throw error;
+    }
+  } else if (format === "firecrawl_json") {
+    try {
+      const ocr = readFirecrawl(decodeText(bytes), options.maxPages);
+      protoPages = ocr.pages;
+      metaTitle = ocr.title;
+      notes.push("Text from OCR (a saved Firecrawl response): every value is flagged ocr_source and kept at pattern confidence or lower; check values against the scan.");
+    } catch (error) {
+      if (error instanceof FirecrawlError) throw new InputError(error.kind, error.message);
+      throw error;
+    }
+  } else if (format === "pdf") {
     try {
       const raw = await extractPdf(bytes.slice(), options);
       protoPages = raw.pages.map(protoPage);
@@ -114,8 +143,19 @@ export async function parseBytes(name: string, bytes: Uint8Array, options: Parse
       protoPages = [textPage(html.text, true)];
     } else protoPages = [textPage(text, format === "markdown")];
   }
-  const removed = removeRepeated(protoPages);
+  // Running headers and footers are a PDF matter; other formats have no page positions to compare.
+  const removed = format === "pdf" ? removeRepeated(protoPages) : [];
   const layout = layoutPages(protoPages);
+  if (revisions !== undefined) {
+    for (const mark of layout.marks) {
+      const rev = revisions[mark.ref];
+      if (rev === undefined) continue;
+      rev.page = mark.page;
+      rev.start = Math.min(rev.start ?? mark.start, mark.start);
+      rev.end = Math.max(rev.end ?? mark.end, mark.end);
+    }
+    revisions = revisions.filter((r) => r.text !== "");
+  }
   const pages = layout.pages;
   const textChars = pages.reduce((n, p) => n + p.text.length, 0);
   const naPages = pages.filter((p) => p.status !== "ok");
@@ -154,6 +194,16 @@ export async function parseBytes(name: string, bytes: Uint8Array, options: Parse
     network_attempts: networkAttempts,
   };
   if (reason !== undefined) doc.not_assessed_reason = reason;
+  if (format === "docx") {
+    doc.pages_approximate = true;
+    doc.revisions = revisions ?? [];
+    if (doc.revisions.length > 0) notes.push(`${doc.revisions.length} tracked change(s): inserted text is read as current text, deleted text is not; see the revisions list.`);
+  }
+  for (const [from, to] of layout.joinedTables) notes.push(`The table on page ${from} continues on page ${to}: read as one table (columns line up, nothing between the parts); quotes still cite the page each row is on.`);
+  if (layout.printedToc !== undefined) {
+    doc.printed_toc = layout.printedToc;
+    notes.push(`Printed table of contents on page ${layout.printedToc.toc_pages.join(", ")}: its lines are kept as text but give no field value or search hit; printed page = PDF page - ${layout.printedToc.offset}.`);
+  }
   if (options.dateOrder !== undefined) doc.date_order = options.dateOrder;
   return doc;
 }

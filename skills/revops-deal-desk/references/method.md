@@ -107,6 +107,8 @@ cut.
 | Win rate by band | only with lost deals; open deals left out; confounded by deal size and competition | Umbrex analysis set [practitioner] |
 | Break-even | a discount d needs win rate x 1/(1-d) to keep revenue flat; e.g. 20% off needs 20% → 25% | Winning by Design [practitioner] |
 | Sample size | under 30 won deals the report and every recommendation say "indicative only" | [pack default] |
+| Intervals on rates | win rates (by band and overall), repeated-exception shares and the shares in `rate_intervals` carry n and a 95% Wilson score interval (`ci_low`, `ci_high`); n under 30 is flagged `small_sample` (`small_sample_n`). Only for rates counted from deals, never for value-weighted figures | Wilson interval: standard statistics; the 30 cutoff is a [pack default] |
+| Price realization | net / price-book list, summed over won deals (annual values), overall and by fiscal quarter, segment and rep, in `realization.csv`. Weighted by value, so one big deal counts for more than a small one; overall it is 100 minus the weighted discount | [pack default] cut |
 | Bunching under an approval line | for each tier boundary B, won deals with a discount in [B-2, B) vs [B, B+2). Flagged when 5 or more sit under the line and at least 3x as many as over it: "discounts cluster just under the B% approval line". Deals shaped to avoid the next approver | window, minimum and ratio are [pack default] |
 | Exceptions granted again and again | each non-standard term, and each non-standard payment term, on 20% or more of won deals overall (with 10+ won deals), or within one segment with 10+ won deals. A segment is reported only for terms not already that common overall | [pack default] |
 
@@ -142,6 +144,50 @@ annual), else the spacing between invoices, else 12 months. Invoice starts withi
 contract anniversary [pack default] are treated as on it. Amounts billed before the start or
 after the end fall into the first or last year.
 
+**One-time fees.** A deal line is one-time when its `charge_type` (deal line first, then the
+price book) says one-time, once, one-off, non-recurring or setup and has no recurring or period
+word: "Subscription incl. setup" or "Retainer - monthly" stay recurring, and "Services" alone says
+neither. Without a charge type that decides, the price-book unit must be made of one-time words
+only (`one_time_units`: one_time, once, project, setup, sprint, engagement, workshop,
+implementation, fixed_fee, flat_fee, non_recurring [pack default], plus filler like "per" or
+"fee"). A unit that mentions one among other words ("per site (setup included)") is assumed
+recurring and listed in the Data check. A blank or unknown unit stays recurring. Contract years,
+uplifts, free months and the late-start amount use the recurring value only. When the invoices
+carry `charge_type`, one-time rows are compared with the booked one-time total. Otherwise the
+fee is taken off year 1's billing, since it usually rides on the first invoice; a fee never
+billed then shows as a year-1 underbill that names it. Discounts, approvals and realization
+still use the whole deal. Setting `one_time_units` replaces the list, so name every word you need.
+A charge type that says neither one-time nor recurring (e.g. "Advance") leaves the unit to decide.
+Column names read as the charge type: `charge_type`, `billing_type`, `charge_model`, `recurrence`,
+`revenue_type`; map any other header with `columns`. Known gap: when a first invoice carrying the
+fee runs past the first anniversary, the part of the fee spread into year 2 isn't taken off.
+
+**Invoice status and credit notes.** With a `status` column, void, voided, failed, draft,
+uncollectible, cancelled and deleted invoices are left out of billed. Paid, open and other known
+billed statuses count; an unknown status counts as billed and is listed in the report. With a
+`type` column, credit notes and refunds (the whole value: credit note, credit memo, credit,
+refund, CN; not "Credit card payment") net against billed (as negatives, whatever sign the
+export uses). A credit for a duplicate's amount cancels it when it falls inside the duplicate's
+period or, with no period of its own, is dated within 60 days of it (`credit_match_days`
+[pack default]); both then drop out. Credits never count as days invoiced or as a billing
+start. Status is read from `status`, `invoice_status` or `payment_status`; type from `type`,
+`invoice_type`, `document_type`, `doc_type` or `transaction_type`. Without these columns nothing
+changes.
+
+**Double billing.** Invoices are paired when their service periods overlap by at least half the
+shorter one, the amounts are within the 2% tolerance, and together they bill more than the rate
+in force for that period, uplifts and amendments included. So two lines billed separately for
+one period, or an upsell billed on its own invoice after an amendment, are not a pair; nor is an
+overlapping invoice for a different amount. Days invoiced are counted once, however many
+invoices cover them, and amendments are expected from their effective date. An
+invoice without a period end runs one billing period, cut at the next later start; so without
+period ends only invoices on the same start date can pair. The half-period overlap
+(`double_billing_overlap`, 0.5) is a [pack default].
+
+**Annual prepayment.** An invoice with no period end whose amount matches a year at the rate in
+force, with no other invoice starting within that year, is read as covering 12 months, whatever
+the payment terms say.
+
 **Late billing start.** When the first invoice starts more than 30 days after the contract start
 [pack default], one "late billing start" exception (annual x gap days / 365) is raised: "possible
 timing difference — check the service start date" up to 90 days [pack default], "possible
@@ -163,6 +209,9 @@ invoice [pack default].
 | Year billed at the previous year's rate despite an uplift | possible leakage |
 | Year underbilled beyond tolerance (including an amendment not billed) | possible leakage |
 | Year overbilled beyond tolerance | possible overbilling (customer risk) |
+
+| Two invoices whose service periods overlap by half the shorter one or more, amounts within tolerance, that together bill more than the contract rate for that period | "possible double billing", possible overbilling (customer risk); the second invoice is left out of the year checks so the dollars aren't counted twice |
+| One-time charges billed above or below the booked one-time fees (only when invoices carry `charge_type`) | "one-time fee overbilled" (customer risk) or "one-time fee underbilled" (timing within 45 days, otherwise leakage) |
 
 These are the leakage points named across Conga, Sentra, Zuora and DealHub [vendor]. Reconcile
 exports taken on the same date and for the same customers; sync lag creates false mismatches. An
@@ -202,4 +251,11 @@ invoice file with no deal ID column means reconciliation is "not assessed".
 `late_quarter_gap_points`, `min_won_deals`, `billing_gap_days`, `late_start_timing_days`,
 `recon_tolerance_pct`, `timing_window_days`, `anniversary_snap_days`, `bunching_window_points` (2),
 `bunching_min_under` (5), `bunching_ratio` (3), `repeat_exception_share` (0.2),
-`repeat_exception_min_deals` (10).
+`repeat_exception_min_deals` (10), `one_time_units` (see One-time fees), `small_sample_n` (30), `double_billing_overlap` (0.5), `credit_match_days` (60).
+
+## Output safety
+
+`deal_checks.csv`, `reconciliation_exceptions.csv` and `realization.csv` are for review. A text
+cell starting with =, +, -, @, a tab or a carriage return gets a leading `'`, so a spreadsheet
+shows it instead of running it as a formula. Numbers, and text that is just a number ("-12.5"),
+are left alone.

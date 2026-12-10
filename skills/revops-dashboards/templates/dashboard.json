@@ -6,7 +6,7 @@
   "takeaways": [
     "Bookings are 5.1% above target for the year so far, and Enterprise brings in 51% of them.",
     "2026-Q4 pipeline covers 1.7x of quota against the 2.5x needed; 2027-Q1 has 0.4x so far.",
-    "SMB deals carry the deepest discounts, 16.6% on average against 11.0% in Enterprise."
+    "Startup deals carry the deepest discounts, 16.6% on average against 11.0% in Enterprise."
   ],
   "filters": [
     {"column": "segment", "label": "Segment"},
@@ -53,14 +53,14 @@
      "data": "data/pipeline_by_source_current.csv", "x": "source", "y": "pipeline", "format": "$0.0a",
      "highlight": ["Inbound"]},
 
-    {"type": "column", "id": "discount-by-segment", "title": "SMB deals average 16.6% off, 5.6 points more than Enterprise",
+    {"type": "column", "id": "discount-by-segment", "title": "Startup deals average 16.6% off, 5.6 points more than Enterprise",
      "subtitle": "Average discount by segment (%), all 240 deals",
      "so_what": "The spread next to it shows how many deals go deep →",
      "data": "data/deals.csv", "x": "segment", "y": "discount_pct", "agg": "mean", "format": "0.0%",
-     "y_label": "Average discount (%)", "highlight": ["SMB"], "position": {"sizeX": 6, "sizeY": 7}},
+     "y_label": "Average discount (%)", "highlight": ["Startups"], "position": {"sizeX": 6, "sizeY": 7}},
 
     {"type": "table", "id": "deep-discounts", "title": "Review 22 open deals at 20% off or more: $629k of bookings",
-     "so_what": "Deepest first; 16 of the 22 are SMB. Approve or rework each before it closes.",
+     "so_what": "Deepest first; 16 of the 22 are Startups. Approve or rework each before it closes.",
      "data": "data/open_deep_discounts.csv", "limit": 10, "position": {"sizeX": 12, "sizeY": 9}, "columns": [
        "account", {"field": "owner", "label": "Owner"}, "segment",
        {"field": "close_date", "label": "Close date"},
@@ -99,8 +99,8 @@
      "claim": "Not yet: every quarter is under the 2.5x coverage it needs, and 2026-Q4's $3.96m point forecast sits below its own range.",
      "widgets": ["coverage", "forecast"]},
     {"id": "discounts", "title": "Where price slips",
-     "claim": "Discounts run deepest in SMB, where the average deal gives away 16.6%.",
-     "widgets": ["discount-by-segment", "discount-spread"], "highlight": ["SMB"]},
+     "claim": "Discounts run deepest in Startups, where the average deal gives away 16.6%.",
+     "widgets": ["discount-by-segment", "discount-spread"], "highlight": ["Startups"]},
     {"id": "act", "title": "What to do",
      "claim": "22 open deals sit at 20% off or more: review them before they close.",
      "widgets": ["deep-discounts"]},

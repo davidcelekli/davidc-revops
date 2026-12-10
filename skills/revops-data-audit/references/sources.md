@@ -25,6 +25,10 @@ not the size of any number. "(excerpt)" means only a search excerpt was read.
 | Account hierarchy | one parent per account; reparenting doesn't update child owners [vendor] | Traction Complete: https://tractioncomplete.com/articles/salesforce-account-hierarchy-audit/ · Fullcast: https://support.fullcast.com/docs/configuring-the-account-hierarchy-policy-in-salesforce |
 | Public example | stages with exit criteria [company] | GitLab handbook: https://handbook.gitlab.com/handbook/sales/commercial/comm-sales-opp-stages/ |
 | Decay figures | the common "30% a year" has no primary source; Lusha's own 12.25% is narrow [vendor] | Lusha: https://lusha.com/blog/b2b-data-decay-rate-measured/ |
+| Merge rollback test | apply the merge proposals to a copy, apply the rollback, require the original back; no record in two groups. Idea only, no code copied | agentic-qe (MIT), database-testing skill |
+| Finding fingerprints, decisions | a stable hash per finding; reviewed findings suppressed by fingerprint until their records change. Idea only; the 12-character length and the verdicts are [pack default] | Cloudflare security-audit-skill (MIT), VALIDATION-AND-REPORTING |
+| Merge evidence | per-field match evidence, a confidence label, nicknames as supporting evidence only. Idea only; the confidence rules and the nickname list are [pack default] | agency-agents (MIT), specialized/identity-graph-operator |
+| Formula-safe CSVs | prefix cells starting with = + - @ tab or CR [practitioner] | OWASP: https://owasp.org/www-community/attacks/CSV_Injection |
 
 Check ideas prompted by B2B-revops-skills (MIT, Rutger Katz / Neon Triforce), revopsskills (MIT, Stan Rymkiewicz / DefaultHQ) and coreyhaines31/marketingskills; no thresholds adopted.
 revopsskills is published by a vendor and cites no sources [vendor]. Every threshold behind those checks

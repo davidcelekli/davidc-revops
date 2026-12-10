@@ -65,6 +65,15 @@ Tests [pack default]: Tier 1 and Tier 3 each need at least 20 records; retention
 - Raw win rate is shown for completeness. Deals lost to a competitor or on timing are often good fits, so raw win rate is a weak test of fit. Here it does not rise by tier, which is expected when many good-fit deals are lost to competitors.
 - Median sales cycle of won deals by tier: Tier 1 43 days, Tier 2 45.5 days, Tier 3 93 days. Descriptive only, not part of the pass test.
 - Median won deal size by tier: Tier 1 54,000, Tier 2 45,000, Tier 3 14,400. Descriptive only, not part of the pass test.
+
+95% Wilson intervals (n, interval; under 30 records is a small sample [pack default]):
+
+| Tier | Win rate | Retention | Lost or churned for fit |
+|---|---|---|---|
+| Tier 1 | 52% (n=90, 42%-62%) | 98% (n=47, 89%-100%) | 1% (n=90, 0%-6%) |
+| Tier 2 | 75% (n=24, 55%-88%) small sample | 89% (n=18, 67%-97%) small sample | 8% (n=24, 2%-26%) small sample |
+| Tier 3 | 55% (n=136, 47%-63%) | 64% (n=75, 53%-74%) | 23% (n=136, 16%-30%) |
+
 - **Backtest: passed.**
 - Check for look-ahead: firmographics should be as they were when each deal was signed. If your export has today's values (e.g. headcount after years of growth), say so in the report.
 
@@ -85,6 +94,23 @@ Datapoints that would sharpen the next run:
 - open GTM or finance roles: public job posts
 - product usage, trial signups, web visits: your own product analytics and CRM
 - intent topics: intent-data providers
+
+## Lost reasons that set a segment apart
+
+For each competitor, industry and employee band: a reason's share of the segment's lost deals minus its share of all other lost deals. A reason needs 2+ deals and 5% of the segment's losses [pack default]. A segment with under 30 lost deals is a small sample [pack default]: read its difference as a lead to check, not a finding. Full table: `lost_reasons.csv`.
+
+| Segment | Reason | In the segment | Elsewhere | Difference |
+|---|---|---|---|---|
+| size_band = 5,000+ | Price | 2 of 2 (100%, small sample) | 7 of 108 (6.5%) | +93.5 points |
+| size_band = 1-49 | No real need | 7 of 12 (58.3%, small sample) | 0 of 98 (0%) | +58.3 points |
+| size_band = 1-49 | Wrong buyer | 4 of 12 (33.3%, small sample) | 2 of 98 (2%) | +31.3 points |
+| industry = SaaS | Champion left | 6 of 17 (35.3%, small sample) | 7 of 93 (7.5%) | +27.8 points |
+| industry = Logistics | Wrong buyer | 2 of 7 (28.6%, small sample) | 4 of 103 (3.9%) | +24.7 points |
+| industry = Manufacturing | Price | 3 of 10 (30%, small sample) | 6 of 100 (6%) | +24 points |
+| size_band = 1,000-4,999 | Price | 3 of 10 (30%, small sample) | 6 of 100 (6%) | +24 points |
+| industry = Manufacturing | Security review | 3 of 10 (30%, small sample) | 8 of 100 (8%) | +22 points |
+| size_band = 50-199 | Other | 5 of 21 (23.8%, small sample) | 3 of 89 (3.4%) | +20.4 points |
+| size_band = 200-999 | Champion left | 13 of 65 (20%) | 0 of 45 (0%) | +20 points |
 
 ## Recommendation candidates
 

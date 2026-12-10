@@ -42,6 +42,10 @@ None.
 
 - Autumn promotion (term\_discount): ended 2025-11-30, before the quote's start 2027-01-01.
 
+## Document lint
+
+No urgency or unprovable claim found. Placeholders and missing essentials, if any, are listed under Document readiness.
+
 ## Document readiness
 
 Every template variable has a value.

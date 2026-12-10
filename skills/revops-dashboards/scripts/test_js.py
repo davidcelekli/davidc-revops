@@ -133,9 +133,9 @@ class FilteredNumbers(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.dir)
         self.rows = [
             # rep, segment, stage, discount (one blank), amount, target, day
-            ["R1", "SMB", "Lead", "10", "100", "120", "2026-01-15"],
-            ["R1", "SMB", "Qualified", "", "60", "120", "2026-02-10"],
-            ["R2", "SMB", "Lead", "20", "200", "150", "2026-02-20"],
+            ["R1", "Startups", "Lead", "10", "100", "120", "2026-01-15"],
+            ["R1", "Startups", "Qualified", "", "60", "120", "2026-02-10"],
+            ["R2", "Startups", "Lead", "20", "200", "150", "2026-02-20"],
             ["R2", "Enterprise", "Qualified", "30", "90", "150", "2026-03-05"],
             ["R3", "Enterprise", "Won", "40", "45", "80", "2026-03-25"],
             ["R3", "Enterprise", "Lead", "5", "300", "80", "2026-04-02"],
@@ -161,8 +161,8 @@ class FilteredNumbers(unittest.TestCase):
         return node(RUN, {"widgets": self.widgets, "tasks": tasks})
 
     def test_mean_with_blanks_survives_filtering(self):
-        out = self.run_tasks([{"w": 0, "state": {}}, {"w": 0, "state": {"f:segment": "SMB"}}])
-        for got, seg in zip(out, (None, "SMB")):
+        out = self.run_tasks([{"w": 0, "state": {}}, {"w": 0, "state": {"f:segment": "Startups"}}])
+        for got, seg in zip(out, (None, "Startups")):
             want = {}
             for rep in sorted({r[0] for r in self.subset(seg)}):
                 vals = [float(r[3]) for r in self.subset(seg) if r[0] == rep and r[3] != ""]

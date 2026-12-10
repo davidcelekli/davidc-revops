@@ -32,6 +32,9 @@ import re
 import sys
 from collections import Counter, defaultdict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, also under python -I
+import revops_labels as rl  # noqa: E402
+
 ALIASES = {
     "account_id": ["account_id", "id", "opportunity_id", "prospect_id", "record_id"],
     "company": ["company", "company_name", "account_name", "account", "name"],
@@ -56,6 +59,10 @@ ALIASES = {
     "amount": ["amount", "opportunity_amount", "deal_size"],
     "engagement": ["engagement", "intent", "engagement_level", "engagement_score"],
     "sales_cycle_days": ["sales_cycle_days", "sales_cycle", "days_to_close"],
+    "aliases": ["aliases", "domain_aliases", "other_domains", "alt_domains"],
+    "relationship_stage": ["relationship_stage", "relationship"],
+    "current_arr": ["current_arr"],
+    "potential_arr": ["potential_arr", "arr_potential"],
 }
 NUMERIC = {"employees": "count", "arr": "num", "nrr_pct": "num", "gtm_share_pct": "num", "sales_cycle_days": "num"}
 
@@ -84,7 +91,13 @@ DEFAULTS = {
     "tier_share_range": [0.15, 0.35], "cutoff_targets": {"tier1": 0.12, "tier12": 0.30},
     "worst_value_woe": -0.7, "cutoff_min_prospects": 20,
     "competitor_domains": [],
+    "small_sample": 30, "win_chance_prior": 10, "lost_reason_min_share": 0.05,
 }
+EXISTING = "Existing customer: expansion"
+WORKABLE = ("Tier 1", "Tier 2", "Tier 3", "Enrich first")
+# A cell a spreadsheet would run as a formula; plain numbers such as "-12%" or "+15%" are left alone.
+FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
+NUMBER_TEXT = re.compile(r"[+-]?(\d[\d,]*(\.\d*)?|\.\d+)([eE][+-]?\d+)?%?")
 ALPHA = 0.5
 SITUATIONAL_WORDS = re.compile(r"competitor|went with")
 # Free-mail providers: the first label of the domain, followed by a short country or generic ending
@@ -103,11 +116,28 @@ def norm_header(h):
     return re.sub(r"[^a-z0-9]+", "_", (h or "").strip().lower()).strip("_")
 
 
+# The user's own names (config "columns" and "names"); empty unless the config sets them.
+LABELS = {}
+TIER_NAMES = ("Tier 1", "Tier 2", "Tier 3", "Enrich first", "Check record", "Excluded", EXISTING)
+NAMES = rl.Names({})
+
+
+def set_labels(labels):
+    global LABELS, NAMES
+    LABELS = labels
+    NAMES = rl.Names(labels.get("names"))   # "Tier 1-2" and "Tier 1 or 2" follow from Tier 1 and Tier 2
+
+
 def normalise(r):
     """Map one raw row (any header spelling) to canonical field names."""
     r = {norm_header(k): ("" if v is None else str(v).strip()) for k, v in r.items()}
     rec = {}
+    for h, canon in rl.column_map(LABELS).items():   # the user's own column names first
+        if r.get(h, "") != "":
+            rec[canon] = r[h]
     for canon, names in ALIASES.items():
+        if canon in rec:
+            continue
         for n in names:
             if n in r and r[n] != "":
                 rec[canon] = r[n]
@@ -138,6 +168,7 @@ def read_table(path):
             head = [norm_header(h) for h in (reader.fieldnames or [])]
             data = list(reader)
     cols = {c for c, names in ALIASES.items() if any(n in head for n in names)}
+    cols |= {c for h, c in rl.column_map(LABELS).items() if h in head}
     return [normalise(r) for r in data], cols
 
 
@@ -160,6 +191,66 @@ def is_free_mail(domain):
 def is_competitor(domain, competitors):
     d = norm_domain(domain)
     return bool(d) and any(d == c or d.endswith("." + c) for c in (norm_domain(x) for x in competitors or []) if c)
+
+
+def csv_safe(v):
+    """A text cell starting = + - @ tab or CR gets a leading ' so a spreadsheet shows it instead of running it.
+    Numbers, and text that is only a number ("-12%"), are left as they are."""
+    if isinstance(v, str) and v.startswith(FORMULA_START) and v != "-" and not NUMBER_TEXT.fullmatch(v):
+        return "'" + v
+    return v
+
+
+def write_rows(path, rows, cols):
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        w.writerows({k: csv_safe(v) for k, v in r.items()} for r in rows)
+
+
+def wilson(k, n, z=1.96):
+    """95% Wilson score interval for k successes in n, or None when n is 0."""
+    if not n:
+        return None
+    p = k / n
+    den = 1 + z * z / n
+    mid = (p + z * z / (2 * n)) / den
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return max(0.0, mid - half), min(1.0, mid + half)
+
+
+def ci(k, n):
+    w = wilson(k, n)
+    return None if w is None else [round(w[0], 3), round(w[1], 3)]
+
+
+def customer_index(customers, has_status=True):
+    """Domain -> (customer, how it matched) for current customers, from the domain and aliases columns.
+    Free-mail domains are left out: they would match every prospect on the same provider."""
+    idx = {}
+    for c in customers:
+        if has_status and (c.get("status") or "active").lower() in ("churned", "cancelled", "lost"):
+            continue
+        doms = [(c.get("domain"), "domain")]
+        doms += [(a, "alias " + norm_domain(a)) for a in re.split(r"[;,|\s]+", c.get("aliases") or "") if a]
+        for d, how in doms:
+            d = norm_domain(d)
+            if d and "." in d and not is_free_mail(d):
+                idx.setdefault(d, (c, how))
+    return idx
+
+
+def match_customer(domain, idx):
+    """The customer a prospect's domain (or a parent domain of it) belongs to, or None."""
+    d = norm_domain(domain)
+    if not d or is_free_mail(d):
+        return None
+    parts = d.split(".")
+    for i in range(len(parts) - 1):
+        hit = idx.get(".".join(parts[i:]))
+        if hit:
+            return hit
+    return None
 
 
 def num(v):
@@ -229,6 +320,7 @@ def reason_group(reason, rules):
 
 def load_config(path):
     cfg = json.loads(json.dumps(DEFAULTS))
+    set_labels({})
     if not path:
         return cfg
     try:
@@ -236,6 +328,13 @@ def load_config(path):
             user = json.load(fh)
     except (OSError, ValueError) as e:
         raise InputError(f"{path}: can't read config ({e})")
+    if not isinstance(user, dict):
+        raise InputError(f"{path}: the config must be a JSON object")
+    user, labels = rl.split(user)
+    problem = rl.check(labels, ALIASES, TIER_NAMES)
+    if problem:
+        raise InputError(f"config: {problem}")
+    set_labels(labels)
     unknown = sorted(k for k in user if k not in DEFAULTS)
     if unknown:
         raise InputError(f"unknown config keys: {', '.join(unknown)} (allowed: {', '.join(sorted(DEFAULTS))})")
@@ -543,8 +642,45 @@ def tier_rows(recs, scores, cfg):
                      "retention": round(b["retained"] / b["cust"], 3) if b["cust"] else None,
                      "fit_failure_rate": round(b["fitfail"] / b["n"], 3) if b["n"] else None,
                      "median_cycle_days_won": median_or_none(b["cycle"]),
-                     "median_won_deal_size": median_or_none(b["size"])})
+                     "median_won_deal_size": median_or_none(b["size"]),
+                     "retained": b["retained"], "fit_failures": b["fitfail"],
+                     "win_rate_ci": ci(b["won"], b["n"]), "retention_ci": ci(b["retained"], b["cust"]),
+                     "fit_failure_ci": ci(b["fitfail"], b["n"])})
     return rows
+
+
+def retention_overlap(tiers):
+    """True when the 95% intervals of Tier 1 and Tier 3 retention overlap; None when either can't be computed."""
+    a = wilson(tiers[0]["retained"], tiers[0]["customers"])
+    b = wilson(tiers[-1]["retained"], tiers[-1]["customers"])
+    if a is None or b is None:
+        return None
+    return a[0] <= b[1] and b[0] <= a[1]
+
+
+def not_passed_why(bt):
+    if bt.get("verdict") == "inconclusive":
+        return ("the backtest is inconclusive: retention rises from Tier 3 to Tier 1 and beats shuffled outcomes, "
+                "but by less than the required margin, and the sample is too small to tell whether it would meet it")
+    return ("the backtest did not show retention rising and fit failures falling from Tier 3 to Tier 1 by the "
+            "required margin, or the model did no better than shuffled outcomes")
+
+
+def backtest_verdict(bt, margin=None):
+    """passed / inconclusive / NOT passed. Inconclusive only when retention is the one check that failed, it
+    points the right way and beats shuffled outcomes, but falls short of the margin by less than the data can
+    resolve: the Tier 1 and Tier 3 intervals overlap and still allow a gap of the full margin (Tier 1's upper
+    bound minus Tier 3's lower bound). `passed` itself is never changed."""
+    if bt["passed"]:
+        return "passed"
+    margin = DEFAULTS["backtest"]["retention_margin"] if margin is None else margin
+    t1, t3 = bt["tiers"][0], bt["tiers"][-1]
+    a, b = wilson(t1["retained"], t1["customers"]), wilson(t3["retained"], t3["customers"])
+    if (bt["retention_rises_with_tier"] is False and (bt["retention_gap"] or 0) > 0 and bt["beats_shuffled"]
+            and bt["fit_failures_fall_with_tier"] is not False and retention_overlap(bt["tiers"])
+            and a[1] - b[0] >= margin):
+        return "inconclusive"
+    return "NOT passed"
 
 
 def top_minus_bottom(rows, key, size, min_n=20):
@@ -594,7 +730,7 @@ def backtest(recs, cfg, folds=5, seed=11):
     won_src = [r["rec"] for r in recs if r["won"] and r.get("rec") is not None]
     assessed = {"sales_cycle_days": any(num(x.get("sales_cycle_days")) is not None for x in won_src),
                 "won_deal_size": any(num(x.get("arr")) is not None or num(x.get("amount")) is not None for x in won_src)}
-    return {"tiers": rows, "folds": folds, "descriptives_assessed": assessed,
+    out = {"tiers": rows, "folds": folds, "descriptives_assessed": assessed,
             "best_captured_tier12": round((rows[0]["best"] + rows[1]["best"]) / total_best, 3) if total_best else None,
             "wins_captured_tier12": round((rows[0]["wins"] + rows[1]["wins"]) / total_wins, 3) if total_wins else None,
             "retention_gap": ret_gap, "fit_failure_drop": ff_drop,
@@ -605,6 +741,158 @@ def backtest(recs, cfg, folds=5, seed=11):
             "fit_win_rate_rises_with_tier": None if fit_win is None else fit_win >= bc["retention_margin"],
             "raw_win_rate_rises_with_tier": None if raw_win is None else raw_win >= bc["retention_margin"],
             "passed": retention_ok is True and ff_ok is not False}
+    out["verdict"] = backtest_verdict(out, bc["retention_margin"])
+    out["retention_intervals_overlap"] = retention_overlap(rows)
+    return out
+
+
+# ---------- lost reasons, expected value, rank comparison ----------
+
+def lost_reason_differential(lost, min_share):
+    """Per competitor, industry and employee band: each lost reason's share inside the segment minus its pooled
+    share in every other lost deal. A reason needs 2+ deals and min_share of the segment's losses. Within a
+    competitor, a reason that only says "competitor" or "went with" is left out: it is true by definition."""
+    names, keyed = {}, []
+    for l in lost:
+        r = (l.get("lost_reason") or "").strip() or "(no reason)"
+        names.setdefault(r.lower(), r)
+        keyed.append(r.lower())
+    total, all_counts = len(lost), Counter(keyed)
+    rows = []
+    for dim in ("competitor", "industry", "size_band"):
+        segs = defaultdict(Counter)
+        for l, r in zip(lost, keyed):
+            v = size_band(l.get("employees")) if dim == "size_band" else (l.get(dim) or "").strip()
+            if v:
+                segs[v][r] += 1
+        for seg, counts in sorted(segs.items()):
+            n_in = sum(counts.values())
+            n_out = total - n_in
+            if not n_out:
+                continue
+            for r, k in sorted(counts.items()):
+                if k < 2 or k / n_in < min_share or (dim == "competitor" and SITUATIONAL_WORDS.search(r)):
+                    continue   # "lost to a competitor" is true of every deal with a competitor named
+                k_out = all_counts[r] - k
+                rows.append({"dimension": dim, "segment": seg, "reason": names[r],
+                             "in_segment": f"{k} of {n_in}", "share_pct": round(100 * k / n_in, 1),
+                             "elsewhere": f"{k_out} of {n_out}", "elsewhere_pct": round(100 * k_out / n_out, 1),
+                             "difference_points": round(100 * (k / n_in - k_out / n_out), 1), "segment_lost": n_in})
+    rows.sort(key=lambda x: (-x["difference_points"], x["dimension"], x["segment"], x["reason"]))
+    return rows
+
+
+def stage_win_chances(won, lost, prior):
+    """Win chance per relationship stage from the user's own closed deals: (wins + prior x p) / (closed + prior),
+    p = the overall win rate across stages, so a stage with few deals leans on the overall rate."""
+    wins, closed = Counter(), Counter()
+    for recs, w in ((won, 1), (lost, 0)):
+        for r in recs:
+            st = str(r.get("relationship_stage") or "").strip().lower()
+            if st:
+                closed[st] += 1
+                wins[st] += w
+    n = sum(closed.values())
+    if not n:
+        return {}, None
+    p = sum(wins.values()) / n
+    return {st: {"wins": wins[st], "closed": c, "win_chance": (wins[st] + prior * p) / (c + prior),
+                 "raw_ci": ci(wins[st], c)} for st, c in sorted(closed.items())}, p
+
+
+def avg_ranks(xs):
+    order = sorted(range(len(xs)), key=lambda i: xs[i])
+    out = [0.0] * len(xs)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and xs[order[j + 1]] == xs[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            out[order[k]] = (i + j) / 2 + 1
+        i = j + 1
+    return out
+
+
+def spearman(xs, ys):
+    """Spearman rank correlation (Pearson on average ranks, so ties are handled); None under 3 pairs."""
+    if len(xs) < 3:
+        return None
+    a, b = avg_ranks(xs), avg_ranks(ys)
+    ma, mb = sum(a) / len(a), sum(b) / len(b)
+    cov = sum((x - ma) * (y - mb) for x, y in zip(a, b))
+    va, vb = sum((x - ma) ** 2 for x in a), sum((y - mb) ** 2 for y in b)
+    return None if not va or not vb else cov / math.sqrt(va * vb)
+
+
+def expected_value(p, tier, match, stages, p_all, bt, recs, has_lost):
+    """headroom = potential - current (floor 0); win chance from the prospect's relationship stage, else its
+    tier's win rate in the backtest, else the overall win rate. Existing customers get headroom only."""
+    out = {"headroom": "", "win_chance": "", "win_chance_n": "", "expected_arr": "", "expected_rank": ""}
+    pot = num(p.get("potential_arr"))
+    if pot is None:
+        return out
+    cur = num(p.get("current_arr"))
+    if cur is None and match:
+        cur = num(match[0].get("arr"))
+    head = max(0.0, pot - (cur or 0.0))
+    out["headroom"] = round(head)
+    if tier not in WORKABLE or not has_lost:
+        return out
+    st = stages.get(str(p.get("relationship_stage") or "").strip().lower())
+    row = next((t for t in bt["tiers"] if t["tier"] == tier and t["records"]), None)
+    if st:
+        wc, n = st["win_chance"], st["closed"]
+    elif row:
+        wc, n = row["win_rate"], row["records"]
+    else:
+        wc, n = sum(r["won"] for r in recs) / len(recs), len(recs)
+    out.update(win_chance=round(wc, 3), win_chance_n=n, expected_arr=round(head * wc))
+    return out
+
+
+RANK_COLS = ("rank", "rep_rank", "priority", "position")
+REASON_COLS = ("reason", "reasons", "rep_reason", "why", "notes", "note", "comment", "comments")
+
+
+def compare_ranking(out_rows, rep_recs):
+    """Match the rep's list to the fit order by ID, then domain, then company name."""
+    by_id = {r["prospect_id"]: i for i, r in enumerate(out_rows) if r["prospect_id"]}
+    by_dom, by_name = {}, {}
+    for i, r in enumerate(out_rows):
+        d = norm_domain(r["domain"])
+        if d and not is_free_mail(d):
+            by_dom.setdefault(d, i)
+        if r["company"]:
+            by_name.setdefault(r["company"].strip().lower(), i)
+    pairs, seen, unmatched = [], set(), 0
+    for k, rec in enumerate(rep_recs):
+        raw = rec["_raw"]
+        d = norm_domain(rec.get("domain"))
+        i = by_id.get(rec.get("account_id") or "")
+        if i is None and d and not is_free_mail(d):
+            i = by_dom.get(d)
+        if i is None and rec.get("company"):
+            i = by_name.get(rec["company"].strip().lower())
+        if i is None or i in seen:
+            unmatched += i is None
+            continue
+        seen.add(i)
+        rank = next((num(raw[c]) for c in RANK_COLS if num(raw.get(c)) is not None), None)
+        reason = next((raw[c] for c in REASON_COLS if raw.get(c)), "")
+        pairs.append({"i": i, "rep": rank if rank is not None else k + 1, "file": k, "reason": reason})
+    rho = spearman([p["i"] for p in pairs], [p["rep"] for p in pairs])
+    ours = {p["i"]: n + 1 for n, p in enumerate(sorted(pairs, key=lambda p: p["i"]))}
+    theirs = {p["i"]: n + 1 for n, p in enumerate(sorted(pairs, key=lambda p: (p["rep"], p["file"])))}
+    rows = []
+    for p in pairs:
+        r = out_rows[p["i"]]
+        rows.append({"prospect_id": r["prospect_id"], "company": r["company"], "fit_rank": ours[p["i"]],
+                     "rep_rank": theirs[p["i"]], "rank_gap": theirs[p["i"]] - ours[p["i"]], "tier": r["tier"],
+                     "fit_score": r["fit_score"], "fit_reasons": r["reasons"], "rep_reason": p["reason"]})
+    rows.sort(key=lambda x: (-abs(x["rank_gap"]), x["fit_rank"]))
+    return {"matched": len(pairs), "unmatched_rep_rows": unmatched,
+            "spearman": None if rho is None else round(rho, 3)}, rows
 
 
 # ---------- prospects ----------
@@ -619,6 +907,8 @@ def engagement_level(v):
 
 
 def route(tier, eng, excluded, reason=""):
+    if tier == EXISTING:
+        return "account owner: expansion"
     if excluded:
         return "none: competitor" if reason.startswith("Competitor") else "none: excluded by your rule"
     if tier == "Check record":
@@ -663,8 +953,11 @@ def excluded_by(rec, rules):
     return ""
 
 
-def prospect_tier(p, score, conf, cfg):
-    """(tier, excluded_because). Order: competitor domain, your exclude rules, free-mail domain, then fit."""
+def prospect_tier(p, score, conf, cfg, customer=None):
+    """(tier, excluded_because). Order: already a customer, competitor domain, your exclude rules, free-mail
+    domain, then fit."""
+    if customer:
+        return EXISTING, ""
     if is_competitor(p.get("domain"), cfg.get("competitor_domains")):
         return "Excluded", "Competitor: excluded"
     excl = excluded_by(p, cfg["exclude"])
@@ -763,11 +1056,15 @@ def run(a):
     active = [r for r in recs if r["kind"] in ("best", "active")]
 
     os.makedirs(a.out, exist_ok=True)
-    out_rows, missing_counts, n_workable = [], Counter(), 0
+    cust_idx = customer_index(customers, has_status)
+    has_ev = "potential_arr" in pcols
+    stages, p_all = stage_win_chances(customers, lost, cfg["win_chance_prior"]) if has_ev and lost else ({}, None)
+    out_rows, missing_counts, n_workable, expansion = [], Counter(), 0, []
     for p in prospects:
         f = features(p)
         score, contribs, conf = score_features(f, chosen)
-        tier, excl = prospect_tier(p, score, conf, cfg)
+        match = match_customer(p.get("domain"), cust_idx)
+        tier, excl = prospect_tier(p, score, conf, cfg, customer=match)
         eng = engagement_level(p.get("engagement"))
         twins, band = [], ""
         top_sim = max((similarity(f, r["f"], chosen) for r in active), default=0.0)
@@ -788,7 +1085,7 @@ def run(a):
             common = Counter(r.get("reason") or "unknown" for r in close_bad).most_common(1)[0][0]
             flag = f"similar to {len(close_bad)} accounts lost or churned for fit reasons (most common: {common})"
         gaps = []
-        workable = tier not in ("Excluded", "Check record")   # not routed, so not worth enriching yet
+        workable = tier in WORKABLE   # excluded, check-record and existing customers are not worth enriching
         n_workable += workable
         for s, c in zip(chosen, contribs):
             if c[1] is None:
@@ -803,12 +1100,44 @@ def run(a):
             "suggested_routing": route(tier, eng, bool(excl), excl),
             "missing_data": "; ".join(gaps),
         })
-    order = {"Tier 1": 0, "Tier 2": 1, "Tier 3": 2, "Enrich first": 3, "Check record": 4, "Excluded": 5}
+        if has_ev:
+            out_rows[-1].update(expected_value(p, tier, match, stages, p_all, bt, recs, bool(lost)))
+        if match:
+            c, how = match
+            expansion.append({"prospect_id": p.get("account_id", ""), "company": p.get("company", ""),
+                              "domain": p.get("domain", ""), "matched_customer": c.get("company", ""),
+                              "customer_id": c.get("account_id", ""), "matched_on": how,
+                              "customer_status": c.get("status") or "active", "customer_arr": c.get("arr", ""),
+                              "fit_score": score, "status": EXISTING})
+            if has_ev:
+                expansion[-1]["headroom"] = out_rows[-1]["headroom"]
+    order = {"Tier 1": 0, "Tier 2": 1, "Tier 3": 2, "Enrich first": 3, "Check record": 4, EXISTING: 5, "Excluded": 6}
     out_rows.sort(key=lambda r: (order[r["tier"]], -r["fit_score"], r["prospect_id"]))
-    with open(os.path.join(a.out, "scored_prospects.csv"), "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(out_rows[0]))
-        w.writeheader()
-        w.writerows(out_rows)
+    ev_order = []
+    if has_ev:
+        ev_order = sorted((r for r in out_rows if r["expected_arr"] != ""),
+                          key=lambda r: (-r["expected_arr"], -r["fit_score"], r["prospect_id"]))
+        for k, r in enumerate(ev_order, 1):
+            r["expected_rank"] = k
+    write_rows(os.path.join(a.out, "scored_prospects.csv"),
+               [dict(r, tier=NAMES.cell(r["tier"])) for r in out_rows] if NAMES else out_rows, list(out_rows[0]))
+    if expansion:
+        write_rows(os.path.join(a.out, "expansion_list.csv"), [dict(r, status=NAMES.cell(r["status"])) for r in expansion],
+                   list(expansion[0]))
+    lost_diff = lost_reason_differential(lost, cfg["lost_reason_min_share"]) if lost else None
+    if lost_diff is not None:
+        write_rows(os.path.join(a.out, "lost_reasons.csv"), lost_diff,
+                   ["dimension", "segment", "reason", "in_segment", "share_pct", "elsewhere", "elsewhere_pct",
+                    "difference_points", "segment_lost"])
+    comparison = None
+    if a.compare_list:
+        rep_recs, _ = read_table(a.compare_list)
+        comparison, comp_rows = compare_ranking(out_rows, rep_recs)
+        write_rows(os.path.join(a.out, "rank_comparison.csv"),
+                   [dict(r, tier=NAMES.cell(r["tier"])) for r in comp_rows] if NAMES else comp_rows,
+                   ["prospect_id", "company", "fit_rank", "rep_rank", "rank_gap", "tier", "fit_score", "fit_reasons",
+                    "rep_reason"])
+        comparison["biggest_disagreements"] = comp_rows[:10]
     tiers = Counter(r["tier"] for r in out_rows)
 
     # enrichment plan
@@ -873,8 +1202,7 @@ def run(a):
                          "measure": "won deals available for the next run", "owner": "RevOps", "effort": "S"})
     if not bt["passed"]:
         recs_out.append({"when": "this week", "what": "Do not route on these tiers yet",
-                         "why": "the backtest did not show retention rising and fit failures falling from Tier 3 to "
-                                "Tier 1 by the required margin, or the model did no better than shuffled outcomes",
+                         "why": not_passed_why(bt),
                          "measure": "backtest after adding fields or history", "owner": "RevOps", "effort": "S"})
     if cut:
         recs_out.append({"when": "this week", "what": f"Set tier cutoffs to Tier 1 >= {cut['tier1']:g} and Tier 2 >= {cut['tier2']:g}",
@@ -882,6 +1210,14 @@ def run(a):
                                 f"about {lo_share * 100:.0f}-{hi_share:.0%} [vendor: MadKudu]",
                          "measure": "Tier 1-2 share and Tier 1 meeting rate", "owner": "RevOps", "effort": "S",
                          "decision": True})
+    if expansion:
+        recs_out.append({"when": "this week", "what": f"Hand the {len(expansion)} prospects that are already customers "
+                                                      "to their account owners as expansion, not new-logo outreach",
+                         "why": "their domain or an alias matches a current customer (expansion_list.csv)",
+                         "measure": "expansion pipeline opened on these accounts", "owner": "account management",
+                         "effort": "S"})
+    extra = {"expansion": expansion, "has_ev": has_ev, "has_lost": bool(lost), "stages": stages, "p_all": p_all,
+             "ev_order": ev_order, "lost_diff": lost_diff, "comparison": comparison}
     model = {"config": cfg, "labelling": notes, "data_check": checks, "parse_failures": dict(fails),
              "attributes": [{"attr": s["attr"], "label": attr_label(s["attr"]), "iv": s["iv"],
                              "coverage": s["coverage"], "values": s["table"]} for s in chosen],
@@ -889,17 +1225,34 @@ def run(a):
              "iv_floor_lowered": floor_lowered, "model_is_weak": weak,
              "backtest": bt, "prospect_tiers": dict(tiers), "suggested_cutoffs": cut, "enrichment": enrich,
              "recommendations": recs_out}
+    if expansion:
+        model["expansion"] = {"count": len(expansion), "file": "expansion_list.csv"}
+    if has_ev:
+        model["expected_value"] = {
+            "prior_deals": cfg["win_chance_prior"], "overall_win_rate": None if p_all is None else round(p_all, 3),
+            "stages": {k: dict(v, win_chance=round(v["win_chance"], 3)) for k, v in stages.items()},
+            "top": [{"prospect_id": r["prospect_id"], "expected_rank": r["expected_rank"],
+                     "expected_arr": r["expected_arr"], "tier": r["tier"]} for r in ev_order[:10]]}
+    if lost_diff is not None:
+        model["lost_reasons"] = {"min_share": cfg["lost_reason_min_share"], "file": "lost_reasons.csv",
+                                 "top": [r for r in lost_diff if r["difference_points"] > 0][:10]}
+    if comparison is not None:
+        model["rank_comparison"] = comparison
+    if NAMES:   # the dashboard shows the same names
+        model["labels"] = {"names": dict(LABELS.get("names") or {})}
     with open(os.path.join(a.out, "icp_model.json"), "w", encoding="utf-8") as fh:
         json.dump(model, fh, indent=2)
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
-        fh.write(render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost, tiers, t12, cut,
-                               enrich, not_in_data, out_rows, n_p, wins, recs_out, weak, "domain" in pcols))
+        keep = NAMES.protected({v for rec in customers + prospects + lost for v in rec["_raw"].values()})
+        fh.write(NAMES.text(keep=keep, s=render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost, tiers, t12, cut,
+                                          enrich, not_in_data, out_rows, n_p, wins, recs_out, weak, "domain" in pcols,
+                                          extra)))
     return {"out": os.path.abspath(a.out), "attributes": [c["attr"] for c in chosen],
             "tiers": dict(tiers), "backtest": {k: v for k, v in bt.items() if k != "tiers"}}
 
 
 def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost, tiers, t12, cut, enrich,
-                  not_in_data, out_rows, n_p, wins, recs_out, weak, has_domain=True):
+                  not_in_data, out_rows, n_p, wins, recs_out, weak, has_domain=True, extra=None):
     bc = cfg["backtest"]
     lo_share, hi_share = cfg["tier_share_range"]
 
@@ -948,7 +1301,7 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
             why.append(f"fewer than {cfg['min_attrs']} attributes reached IV {cfg['iv_keep']} [convention], so the floor "
                        f"was lowered to {cfg['iv_floor']}")
         if not bt["passed"]:
-            why.append("the backtest did not pass")
+            why.append("the backtest did not pass" + (" (it is inconclusive)" if bt.get("verdict") == "inconclusive" else ""))
         L += ["", f"**The model is weak:** {'; '.join(why)}. Use the tiers as a starting hypothesis, not for routing."]
     L += ["", "## The ICP: attributes that separate good from poor fits", "",
           f"Kept: IV of at least {cfg['iv_keep']} [convention], in at least {cfg['min_coverage']:.0%} of records "
@@ -991,6 +1344,10 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
         L.append(f"- Excluded: {tiers['Excluded']} (Competitor: excluded: {n_comp}"
                  + (", from `competitor_domains`" if cfg.get("competitor_domains") else ", no `competitor_domains` set")
                  + "; the rest by your `exclude` rules). Domains are compared without scheme, www., path or case.")
+    if extra and extra["expansion"]:
+        L.append(f"- {EXISTING}: {len(extra['expansion'])} prospects are already customers (their domain, a parent "
+                 "domain or an alias in the customer file matches a current customer). They are not tiered or ranked as "
+                 "new prospects; see `expansion_list.csv`.")
     L.append(f"- Tier 1-2 share of tiered prospects: {t12:.0%} (expected {lo_share * 100:.0f}-{hi_share:.0%} [vendor: MadKudu] "
              "for a useful list).")
     if cut:
@@ -1039,7 +1396,7 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
              + (per_tier("median_won_deal_size", lambda v: f"{v:,.0f}") if da.get("won_deal_size")
                 else "not assessed (no ARR or amount in the customer file)")
              + ". Descriptive only, not part of the pass test.")
-    L.append(f"- **Backtest: {'passed' if bt['passed'] else 'NOT passed'}.**")
+    L += interval_lines(bt, cfg)
     L += ["- Check for look-ahead: firmographics should be as they were when each deal was signed. If your export has "
           "today's values (e.g. headcount after years of growth), say so in the report.", "",
           "## Enrichment plan", "", "| Datapoint | Prospects that have it | Priority | Where to get it |", "|---|---|---|---|"]
@@ -1051,6 +1408,8 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
     if not_in_data:
         L += ["", "Not in your prospect file at all: " + "; ".join(f"{n} ({src})" for n, src in not_in_data) + "."]
     L += ["", "Datapoints that would sharpen the next run:"] + [f"- {n}: {src}" for n, src in EXTRA_DATAPOINTS]
+    if extra:
+        L += ev_lines(extra, out_rows, cfg) + lost_reason_lines(extra, cfg) + comparison_lines(extra)
     L += ["", "## Recommendation candidates", "",
           "The agent turns these into the final recommendations (see SKILL.md).", ""]
     for r in recs_out:
@@ -1058,6 +1417,151 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
         L.append(f"- **{r['when']}:** {r['what']}{dec}. Why: {r['why']}. Measure: {r['measure']}. "
                  f"Owner: {r['owner']}. Effort: {r['effort']}.")
     return "\n".join(L) + "\n"
+
+
+def cell_md(v):
+    return str(v).replace("|", "/").replace("\n", " ") if v not in (None, "") else "-"
+
+
+def ci_text(c):
+    return "-" if c is None else f"{c[0]:.0%}-{c[1]:.0%}"
+
+
+def interval_lines(bt, cfg):
+    """Wilson intervals per tier, then the verdict: passed, inconclusive or NOT passed."""
+    small = cfg["small_sample"]
+    L = ["", f"95% Wilson intervals (n, interval; under {small} records is a small sample [pack default]):", "",
+         "| Tier | Win rate | Retention | Lost or churned for fit |", "|---|---|---|---|"]
+    for r in bt["tiers"]:
+        def cell(rate, n, c):
+            if rate is None:
+                return "-"
+            return f"{rate:.0%} (n={n}, {ci_text(c)}){' small sample' if n < small else ''}"
+        L.append(f"| {r['tier']} | {cell(r['win_rate'], r['records'], r['win_rate_ci'])} | "
+                 f"{cell(r['retention'], r['customers'], r['retention_ci'])} | "
+                 f"{cell(r['fit_failure_rate'], r['records'], r['fit_failure_ci'])} |")
+    t1, t3 = bt["tiers"][0], bt["tiers"][-1]
+    both = (f"Tier 1 {ci_text(t1['retention_ci'])} (n={t1['customers']}), Tier 3 {ci_text(t3['retention_ci'])} "
+            f"(n={t3['customers']})")
+    v = bt.get("verdict") or ("passed" if bt["passed"] else "NOT passed")
+    L.append("")
+    if v == "inconclusive":
+        L.append(f"- **Backtest: inconclusive.** Retention is {bt['retention_gap'] * 100:.1f} points higher in Tier 1 "
+                 f"than in Tier 3, under the {cfg['backtest']['retention_margin'] * 100:.0f}-point margin, but the 95% "
+                 f"retention intervals overlap ({both}): this sample can't tell whether the tiers meet the margin. The "
+                 "other checks hold. It is not a pass: don't route on the tiers yet, and re-run with more churn history.")
+    else:
+        L.append(f"- **Backtest: {v}.**")
+        if v == "passed" and bt.get("retention_intervals_overlap"):
+            L.append(f"- The Tier 1 and Tier 3 retention intervals overlap ({both}): the pass rests on the point "
+                     "estimates and the shuffled-outcome check, so watch the next quarter's churn by tier.")
+    return L
+
+
+def ev_lines(extra, out_rows, cfg):
+    if not extra["has_ev"]:
+        return []
+    L = ["", "## Work first by expected value", "",
+         "expected ARR = headroom (potential minus current ARR, never below 0) x win chance. Win chance comes from your "
+         f"own closed deals at the prospect's relationship stage, pulled toward the overall rate by {cfg['win_chance_prior']} "
+         "deals' worth [pack default] so a stage with few deals doesn't swing it; without a known stage, the tier's "
+         "backtest win rate. Fit order and expected-value order are separate lists: fit says who looks like your best "
+         "customers, expected value says where the most revenue is likely."]
+    if not extra["has_lost"]:
+        return L + ["", "Win chance: not assessed (no lost-deals file), so only headroom is filled in."]
+    if extra["stages"]:
+        L += ["", f"Overall win rate across stages: {extra['p_all']:.0%}.", "",
+              "| Relationship stage | Won of closed | Raw rate (95% interval) | Win chance used |", "|---|---|---|---|"]
+        for st, v in extra["stages"].items():
+            small = " small sample" if v["closed"] < cfg["small_sample"] else ""
+            L.append(f"| {cell_md(st)} | {v['wins']} of {v['closed']} | {v['wins'] / v['closed']:.0%} "
+                     f"({ci_text(v['raw_ci'])}){small} | {v['win_chance']:.0%} |")
+    else:
+        L += ["", "No relationship stage in the customer or lost-deals files, so every win chance is the tier's win rate."]
+    L += ["", "| Rank | Prospect | Tier | Expected ARR | Headroom | Win chance (n) |", "|---|---|---|---|---|---|"]
+    for r in extra["ev_order"][:10]:
+        L.append(f"| {r['expected_rank']} | {cell_md(r['company'] or r['prospect_id'])} | {r['tier']} | "
+                 f"{r['expected_arr']:,.0f} | {r['headroom']:,.0f} | {r['win_chance']:.0%} ({r['win_chance_n']}) |")
+    fit = [r for r in out_rows if r["tier"] in WORKABLE][:10]
+    L += ["", "Top 10 ranked by fit, for comparison:", "", "| Fit rank | Prospect | Tier | Fit score | Expected rank |",
+          "|---|---|---|---|---|"]
+    for k, r in enumerate(fit, 1):
+        L.append(f"| {k} | {cell_md(r['company'] or r['prospect_id'])} | {r['tier']} | {r['fit_score']} | "
+                 f"{cell_md(r['expected_rank'])} |")
+    return L
+
+
+def lost_reason_lines(extra, cfg):
+    rows = extra["lost_diff"]
+    if rows is None:
+        return []
+    L = ["", "## Lost reasons that set a segment apart", "",
+         "For each competitor, industry and employee band: a reason's share of the segment's lost deals minus its "
+         f"share of all other lost deals. A reason needs 2+ deals and {cfg['lost_reason_min_share']:.0%} of the "
+         f"segment's losses [pack default]. A segment with under {cfg['small_sample']} lost deals is a small "
+         "sample [pack default]: read its difference as a lead to check, not a finding. Full table: `lost_reasons.csv`.", ""]
+    top = [r for r in rows if r["difference_points"] > 0][:10]
+    if not top:
+        return L + ["No reason stands out in any segment."]
+    L += ["| Segment | Reason | In the segment | Elsewhere | Difference |", "|---|---|---|---|---|"]
+    for r in top:
+        small = ", small sample" if r["segment_lost"] < cfg["small_sample"] else ""
+        L.append(f"| {r['dimension']} = {cell_md(r['segment'])} | {cell_md(r['reason'])} | {r['in_segment']} "
+                 f"({r['share_pct']:g}%{small}) | {r['elsewhere']} ({r['elsewhere_pct']:g}%) | {r['difference_points']:+g} points |")
+    return L
+
+
+def comparison_lines(extra):
+    c = extra["comparison"]
+    if c is None:
+        return []
+    rho = ("not assessed (fewer than 3 accounts on both lists)" if c["spearman"] is None else f"{c['spearman'] or 0.0:+.2f}")
+    L = ["", "## Your ranking vs the fit ranking", "",
+         f"Accounts on both lists: {c['matched']}; rows in your list with no match: {c['unmatched_rep_rows']} (matched on "
+         f"ID, then domain, then company name). Spearman rank correlation: {rho} (+1 same order, 0 unrelated, -1 reversed).",
+         "Ranks below are positions among the accounts on both lists. Full table: `rank_comparison.csv`."]
+    if c["biggest_disagreements"]:
+        L += ["", "| Prospect | Fit rank | Your rank | Gap | Fit reasons | Your reason |", "|---|---|---|---|---|---|"]
+        for r in c["biggest_disagreements"]:
+            L.append(f"| {cell_md(r['company'] or r['prospect_id'])} | {r['fit_rank']} | {r['rep_rank']} | "
+                     f"{r['rank_gap']:+d} | {cell_md(r['fit_reasons'])} | {cell_md(r['rep_reason'])} |")
+    return L
+
+
+def prep(a):
+    """Profile the files and propose columns and tier names in the user's words. Changes nothing."""
+    load_config(a.config)
+    files = {k: v for k, v in (("customers", a.customers), ("prospects", a.prospects), ("lost", a.lost)) if v}
+    for k, v in files.items():
+        if not os.path.isfile(v):
+            raise InputError(f"{v}: file not found")
+    prof, cols = rl.profile(files, ALIASES, LABELS)
+    proposal, confirm, lines = {}, [], []
+    if cols or LABELS.get("columns"):
+        proposal["columns"] = {**cols, **(LABELS.get("columns") or {})}
+        confirm += [f"column '{h}' read as {f}" for h, f in cols.items()]
+    # A tier the team already uses (a column of 2-5 values with tier/priority/named in its header) can lend
+    # its names. Which value is the best tier is the user's call, so the order is only proposed.
+    names = dict((LABELS.get("names") or {}))
+    for key, f in prof.items():
+        for col, vals in f["values"].items():
+            words = col.split("_")
+            if 2 <= len(vals) <= 5 and any(w in words for w in ("tier", "priority", "named", "focus", "target")) \
+                    and not names:
+                order = sorted(vals, key=lambda v: (re.sub(r"\D", "", v) or "9", vals[v], v))
+                for std, v in zip(("Tier 1", "Tier 2", "Tier 3"), order):
+                    names[std] = v
+                lines.append(f"Your {key} file already has `{col}`: " + ", ".join(f"{v} ({n})" for v, n in vals.items())
+                             + ". Proposed: " + ", ".join(f"{s} = {v}" for s, v in names.items()) + ".")
+                confirm.append(f"tier names taken from {key}.{col}; confirm which value is the best tier")
+    if names:
+        proposal["names"] = names
+    else:
+        lines.append("No tier column found, so the tiers keep their standard names: Tier 1, Tier 2, Tier 3. "
+                     "Any names can be set in the config under names.")
+    lines.append("There are always three fit tiers; only their names change. Enrich first, Check record and "
+                 "Excluded can be renamed too.")
+    return rl.write_prep(a.out, "revops-icp-scoring", prof, proposal, confirm, [("Tier names", lines)])
 
 
 def main(argv=None):
@@ -1068,11 +1572,14 @@ def main(argv=None):
     ap.add_argument("--reason-map", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
                                                        "references", "reason-map.csv"))
     ap.add_argument("--config")
+    ap.add_argument("--prep", action="store_true",
+                    help="profile the files and propose a config in the user's own names, then stop")
+    ap.add_argument("--compare-list", help="a rep's own ranked list (CSV/XLSX) to compare with the fit order")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     try:
-        result = run(a)
-    except InputError as e:
+        result = prep(a) if a.prep else run(a)
+    except (InputError, rl.PrepError) as e:
         print(json.dumps({"error": str(e)}))
         return 1
     print(json.dumps(result, indent=1))

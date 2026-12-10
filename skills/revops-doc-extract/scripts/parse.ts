@@ -1,6 +1,7 @@
 /**
- * parse.ts --in <file.pdf|.txt|.md|.html> --out <dir> [--schema fields.json] [--chunk-tokens 400]
- *          [--max-bytes 52428800] [--max-pages 500] [--page-timeout-ms 20000] [--no-bold] [--date-order mdy|dmy]
+ * parse.ts --in <file.pdf|.docx|.txt|.md|.html> --out <dir> [--schema fields.json] [--chunk-tokens 400]
+ *          [--max-bytes 52428800] [--max-pages 500] [--page-timeout-ms 20000] [--max-unzipped-bytes 104857600]
+ *          [--no-bold] [--date-order mdy|dmy]
  * Writes document.json, tree.json, chunks.jsonl, index.json, fields.json, report.md, reading_order.md. Known output
  * files (and verification.json) are deleted first, so a failed run leaves none from an earlier document.
  */
@@ -8,11 +9,11 @@ import { emit, parseFlags, requireString, runCli, UsageError } from "./lib/cli.t
 import { defaultSchemaUrl, loadSchema, mergeSchemas } from "./lib/fields.ts";
 import { buildAll, DEFAULT_LIMITS, parseFile, prepareOutDir, writeOutputs } from "./lib/pipeline.ts";
 
-const USAGE = "node scripts/parse.ts --in <file> --out <dir> [--schema fields.json] [--chunk-tokens 400] [--max-bytes N] [--max-pages N] [--page-timeout-ms N] [--no-bold] [--date-order mdy|dmy]";
+const USAGE = "node scripts/parse.ts --in <file> --out <dir> [--schema fields.json] [--chunk-tokens 400] [--max-bytes N] [--max-pages N] [--page-timeout-ms N] [--max-unzipped-bytes N] [--no-bold] [--date-order mdy|dmy]";
 
 runCli(async () => {
   const started = Date.now();
-  const flags = parseFlags(process.argv.slice(2), { in: "string", out: "string", schema: "string", "chunk-tokens": "number", "max-bytes": "number", "max-pages": "number", "page-timeout-ms": "number", "no-bold": "boolean", "date-order": "string" }, USAGE);
+  const flags = parseFlags(process.argv.slice(2), { in: "string", out: "string", schema: "string", "chunk-tokens": "number", "max-bytes": "number", "max-pages": "number", "page-timeout-ms": "number", "max-unzipped-bytes": "number", "no-bold": "boolean", "date-order": "string" }, USAGE);
   const input = requireString(flags, "in", USAGE);
   const out = requireString(flags, "out", USAGE);
   const dateOrder = flags["date-order"];
@@ -26,6 +27,7 @@ runCli(async () => {
     pageTimeoutMs: (flags["page-timeout-ms"] as number | undefined) ?? DEFAULT_LIMITS.pageTimeoutMs,
     maxHeapMb: DEFAULT_LIMITS.maxHeapMb,
     boldDetection: flags["no-bold"] !== true,
+    ...(typeof flags["max-unzipped-bytes"] === "number" ? { maxUnzippedBytes: flags["max-unzipped-bytes"] } : {}),
     ...(dateOrder === "mdy" || dateOrder === "dmy" ? { dateOrder } : {}),
   });
   const built = buildAll(doc, schema, typeof flags["schema"] === "string" ? "templates/fields.json + custom" : "templates/fields.json", Math.floor((flags["chunk-tokens"] as number | undefined) ?? 400));
@@ -59,6 +61,9 @@ runCli(async () => {
     derived: built.fields.derived,
     ...(built.fields.derived_skipped.length > 0 ? { derived_skipped: built.fields.derived_skipped } : {}),
     suspicious_lines: doc.suspicious.length,
+    ...(doc.pages_approximate === true ? { pages_approximate: true } : {}),
+    ...(doc.revisions !== undefined ? { revisions: doc.revisions.length, struck_values: built.fields.deleted_values.map((d) => ({ field: d.field, value: d.value, page: d.page })) } : {}),
+    ...(doc.printed_toc !== undefined ? { printed_toc: { pages: doc.printed_toc.toc_pages, offset: doc.printed_toc.offset } } : {}),
     out,
     files,
     ms: Date.now() - started,

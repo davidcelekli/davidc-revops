@@ -13,7 +13,7 @@ Not legal, tax or accounting advice. Every exception below is *possible* and nee
 ## Rule checks
 
 Approval tiers: none under 10%, Manager under 20%, VP Sales under 30%, CFO above (synthesis of HubSpot [company], Resonate [vendor] and T2D3 [practitioner]; 30% line: McKinsey [practitioner]).
-- Approved below the level the discount needed: **36** (33% of won deals).
+- Approved below the level the discount needed: **36** (33% of won deals; 95% interval 25-42%).
 - Discount of 10% [pack default] or more with no reason code (Ibbaka [practitioner]: a reason on every discount): **34**
 - List price more than 0.5% [pack default] off the price book, or net more than 1.0% [pack default] off list x (1 - discount): **15**
 - Non-standard terms needing review: **19**
@@ -29,12 +29,12 @@ Full list: `deal_checks.csv` (worst first).
 
 - Weighted average discount: **14.4%**; median 17.4%; 81% of deals discounted.
 - By band: 0% 21, 0-10% 10, 10-20% 38, 20-30% 36, 30%+ 5.
-- By segment: Enterprise 14.4%, Mid-market 13.7%, SMB 20.7%.
+- By segment: Enterprise 14.4%, Mid-market 13.7%, Startups 20.7%.
 - By product (weighted): Platform seat 14.5% (110 deals), Premium support 12.3% (23 deals), Reconciliation add-on 13.5% (38 deals).
 - Last 14 days [pack default] of the quarter: 18 deals averaging 22.4% vs 13.9% for the rest of the quarter. InsideSales Labs found lower win rates at quarter end (2017, general B2B [vendor]); it gives no day window.
 - Week of quarter (fiscal year starts in month 1): wk 1 23.1% (6), wk 2 12.8% (8), wk 3 9.5% (9), wk 4 9.3% (6), wk 5 14.5% (10), wk 6 9.5% (8), wk 7 16.4% (11), wk 8 17.2% (6), wk 9 7.6% (3), wk 10 16.1% (13), wk 11 13.6% (11), wk 12 19.7% (8), wk 13 22.9% (11).
 - Discounts near an approval line (within 2 points [pack default]; flagged at 5+ deals under and 3x as many under as over [pack default]): 10% line: 4 just under, 10 just over; 20% line: 10 just under, 15 just over; 30% line: 6 just under, 1 just over (**discounts cluster just under the 30% approval line**).
-- Exceptions granted again and again (on 20% [pack default] or more of won deals, overall or in a segment with 10+ won deals [pack default]): price_lock on 14 of 44 (32%) Enterprise deals; payment terms: monthly on 10 of 44 (23%) Enterprise deals; payment terms: net_60 on 10 of 46 (22%) Mid-market deals.
+- Exceptions granted again and again (on 20% [pack default] or more of won deals, overall or in a segment with 10+ won deals [pack default]): price_lock on 14 of 44 (32%, 95% interval 20-47%) Enterprise deals; payment terms: monthly on 10 of 44 (23%, 95% interval 13-37%) Enterprise deals; payment terms: net_60 on 10 of 46 (22%, 95% interval 12-36%) Mid-market deals.
 - Round-number discounts (multiples of 5%): 33% of discounted deals (flag above 40% [pack default]; Winning by Design [practitioner]).
 - Deal size and term explain **5%** of the variation in discount (flag under 30% [pack default]; Ibbaka's dispersion test [practitioner]).
 
@@ -51,15 +51,22 @@ Full list: `deal_checks.csv` (worst first).
 
 Outlier: 1.5x the team average with 5+ deals [pack default].
 
-| Discount band | Deals | Win rate |
-|---|---|---|
-| 0% | 26 | 81% |
-| 0-10% | 23 | 44% |
-| 10-20% | 61 | 62% |
-| 20-30% | 44 | 82% |
-| 30%+ | 6 | 83% |
+| Discount band | Deals | Win rate | 95% interval |
+|---|---|---|---|
+| 0% | 26 | 81% | 62-91% (small sample) |
+| 0-10% | 23 | 44% | 26-63% (small sample) |
+| 10-20% | 61 | 62% | 50-73% |
+| 20-30% | 44 | 82% | 68-90% |
+| 30%+ | 6 | 83% | 44-97% (small sample) |
 
-Overall win rate 69% (open deals left out). At a 14.4% average discount each win brings in 14.4% less, so discounting only pays if it lifts win rate by at least 17% in relative terms (for example from 20% to 23%), before counting lower renewals (Winning by Design's break-even arithmetic [practitioner]). Win rate by band above is not proof either way: bigger or more competitive deals get bigger discounts.
+Overall win rate 69% (95% interval 61-75%; Wilson score interval, small sample under 30 [pack default]; open deals left out). At a 14.4% average discount each win brings in 14.4% less, so discounting only pays if it lifts win rate by at least 17% in relative terms (for example from 20% to 23%), before counting lower renewals (Winning by Design's break-even arithmetic [practitioner]). Win rate by band above is not proof either way: bigger or more competitive deals get bigger discounts.
+
+## Price realization
+
+Net as a share of price-book list, weighted by deal value (won deals, annual values): **85.6%** overall. Full table: `realization.csv`.
+- By quarter: 2025-Q1 86.3% (17), 2025-Q2 84.0% (20), 2025-Q3 90.7% (18), 2025-Q4 88.8% (11), 2026-Q1 82.6% (17), 2026-Q2 82.6% (13), 2026-Q3 85.8% (13), 2026-Q4 69.9% (1).
+- By segment: Enterprise 85.9% (44), Mid-market 86.3% (46), Startups 78.7% (20).
+- Lowest reps: R07 76.1% (17 deals), R01 82.5% (10 deals), R06 83.4% (13 deals).
 
 ## What happens in practice: discounts by approver
 

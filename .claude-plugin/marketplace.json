@@ -1,6 +1,6 @@
 {
   "name": "davidc-revops",
-  "description": "Agent skills for revenue operations: ICP scoring, deal desk, territories, pipeline forecast, CRM data audit, dashboards, CPQ and contract extraction.",
+  "description": "Agent skills for revenue operations: ICP scoring, deal desk, territories, pipeline forecast, CRM data audit, dashboards, CPQ, contract extraction and call notes to CRM.",
   "owner": {
     "name": "David M. Celekli"
   },
@@ -32,7 +32,7 @@
     {
       "name": "revops-pipeline-forecast",
       "source": "./skills/revops-pipeline-forecast",
-      "description": "Checks B2B pipeline health from CRM exports: win rates, own stage conversion, coverage three ways, aging, slippage, deal risks with review questions, a forecast range from four methods, rep bias....",
+      "description": "Checks B2B pipeline health from CRM exports: win rates, own stage conversion, coverage three ways, aging, slippage, deal risks with review questions, a forecast range from five methods, rep bias....",
       "skills": [
         "."
       ]
@@ -64,7 +64,15 @@
     {
       "name": "revops-doc-extract",
       "source": "./skills/revops-doc-extract",
-      "description": "Reads order forms, MSAs, renewals and invoices (PDF, text, HTML), maps their sections, and extracts prices, term, renewal, notice and payment terms with page citations, then checks every quoted...",
+      "description": "Reads order forms, MSAs, renewals and invoices (PDF, Word, text, HTML), maps their sections, and extracts prices, term, renewal, notice and payment terms with page citations, then checks every quoted...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-call-notes",
+      "source": "./skills/revops-call-notes",
+      "description": "Reads sales call notes and transcripts, extracts CRM fields (stage, close date, yearly amount, buyer, champion, next step, competitor) with the sentence each came from, and recommends updates for...",
       "skills": [
         "."
       ]

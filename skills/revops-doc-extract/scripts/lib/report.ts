@@ -18,7 +18,8 @@ function valueText(f: FieldResult): string {
 
 function mapLines(node: TreeNode, depth: number, out: string[]): void {
   if (node.level > 0) {
-    const pages = node.page_start === node.page_end ? `p${node.page_start}` : `p${node.page_start}-${node.page_end}`;
+    const span = node.page_start === node.page_end ? `p${node.page_start}` : `p${node.page_start}-${node.page_end}`;
+    const pages = node.page_label === undefined ? span : `printed p.${node.page_label}, PDF ${span.replace(/^p/, "p.")}`;
     const flag = node.title_found ? "" : " (title not found on its page)";
     const summary = node.summary === "" ? "" : `: ${cell(node.summary, 140)}`;
     out.push(`${"  ".repeat(Math.max(0, depth - 1))}- \`${node.id}\` ${cell(node.title, 90)} (${pages})${flag}${summary}`);
@@ -36,6 +37,8 @@ export function renderReport(doc: DocumentJson, tree: TreeJson, chunks: Chunk[],
     `Status: **${doc.status}**${doc.not_assessed_reason !== undefined ? `: not assessed: ${doc.not_assessed_reason}` : ""}.`,
     "",
   );
+  if (doc.source.format === "firecrawl_json") out.push("Text from OCR (a saved Firecrawl response): every value is flagged `ocr_source` and at most pattern confidence. Check each value against the scan before using it.", "");
+  if (doc.pages_approximate === true) out.push("Page numbers are approximate: they come from the page breaks saved in the file, not from a fixed layout.", "");
   if (doc.status === "not_assessed") {
     out.push("Nothing was extracted. Every field below is \"not assessed\", not \"not found\".", "");
   }
@@ -88,6 +91,17 @@ export function renderReport(doc: DocumentJson, tree: TreeJson, chunks: Chunk[],
     out.push("");
   }
 
+  if ((doc.revisions ?? []).length > 0) {
+    out.push("## Revisions (tracked changes)", "", "Inserted text is read as current text; deleted text is not, and cannot be quoted. Pages are approximate. Values in an insertion are flagged `tracked_insertion`; values a deletion struck are listed here, not as found values.", "");
+    for (const r of doc.revisions ?? []) {
+      const who = `${r.kind} by ${cell(r.author || "unknown", 60)}${r.date === "" ? "" : ` on ${cell(r.date, 30)}`}`;
+      const struck = (fields.deleted_values ?? []).filter((d) => d.deleted_text === r.text && d.page === r.page && r.kind === "deletion");
+      const extra = struck.length === 0 ? "" : `; struck ${struck.map((d) => `${d.field} = ${cell(d.display, 40)}`).join(", ")}`;
+      out.push(`- page ~${r.page}, ${who}: "${cell(r.text, 160)}"${extra}`);
+    }
+    out.push("");
+  }
+
   if (doc.suspicious.length > 0) {
     out.push("## Lines that read like instructions to an AI", "", "Kept as document content. No field value was taken from them.", "");
     for (const s of doc.suspicious) out.push(`- page ${s.page}: "${cell(s.text, 200)}"`);
@@ -100,10 +114,29 @@ export function renderReport(doc: DocumentJson, tree: TreeJson, chunks: Chunk[],
     out.push("");
   }
 
-  out.push("## Document map", "", `Tree from the ${tree.source === "outline" ? "PDF outline" : tree.source === "headings" ? "detected headings" : "page text (no headings found)"}. Read a section by its span in \`tree.json\` or its pages in \`reading_order.md\`.`, "");
+  const toc = doc.printed_toc;
+  const from =
+    tree.source === "outline"
+      ? "PDF outline"
+      : tree.source === "printed_toc" && toc !== undefined
+        ? `printed table of contents on page ${toc.toc_pages.join(", ")} (printed page = PDF page - ${toc.offset})`
+        : tree.source === "headings"
+          ? "detected headings"
+          : "page text (no headings found)";
+  out.push("## Document map", "", `Tree from the ${from}. Read a section by its span in \`tree.json\` or its pages in \`reading_order.md\`.`, "");
   const lines: string[] = [];
   mapLines(tree.root, 1, lines);
   out.push(...(lines.length > 0 ? lines : ["- (no sections)"]), "");
+  const unmatched = (toc?.entries ?? []).filter((e) => !e.matched);
+  if (tree.source === "printed_toc" && unmatched.length > 0) {
+    out.push(`Contents entries with no matching heading (not in the map): ${unmatched.map((e) => `${cell(e.title, 60)} (printed p.${e.printed_page})`).join(", ")}.`, "");
+  }
+
+  if ((tree.tree_issues ?? []).length > 0) {
+    out.push("## Tree checks", "", "The map may mislead here; read the pages around these sections in `reading_order.md`.", "");
+    for (const issue of tree.tree_issues) out.push(`- ${cell(issue, 200)}`);
+    out.push("");
+  }
 
   out.push("## Parser notes", "");
   out.push(`- ${chunks.length} chunks (about 4 characters a token, at most ${chunks.reduce((m, c) => Math.max(m, c.tokens), 0)} tokens each, no overlap); tables are chunks of their own.`);

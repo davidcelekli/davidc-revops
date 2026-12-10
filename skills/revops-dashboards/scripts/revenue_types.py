@@ -28,7 +28,8 @@ from tables import InputError
 
 TYPES = ("pacing", "arr_bridge", "journey", "stage_durations", "kpi")
 TYPE_KEYS = {
-    "pacing": {"x", "y", "period", "current", "tiers", "target", "target_label", "period_label", "x_label", "y_label"},
+    "pacing": {"x", "y", "period", "current", "tiers", "tier_labels", "target", "target_label", "period_label", "x_label",
+               "y_label"},
     "arr_bridge": {"period", "start", "new", "expansion", "contraction", "churn", "end", "tolerance"},
     "journey": {"account", "time", "channel", "direction", "subject", "person", "milestones", "accounts", "channels",
                 "default_account"},
@@ -363,7 +364,9 @@ def prepare_pacing(w, model, base, cache, spec):
                      "actual": actual.get(d), "expected": goal * share[d - 1] if goal is not None else None,
                      "projected": (a_now * share[d - 1] / s_now) if (d >= now and s_now > 0) else None})
     pattern = w.get("format") or "$0,0"
-    ref_list = sorted(({"label": k, "value": v} for k, v in refs.items()), key=lambda r: r["value"])
+    # tier_labels shows each tier in the user's own words, e.g. {"Commit": "Will close"}
+    names = w.get("tier_labels") or {}
+    ref_list = sorted(({"label": names.get(k, k), "value": v} for k, v in refs.items()), key=lambda r: r["value"])
     model["opts"].update({"day": now, "days": days, "period": cur, "share_now": s_now, "basis": basis,
                           "projected_end": proj_end, "actual_now": a_now, "goal": goal, "goal_name": goal_name,
                           "expected_now": goal * s_now if goal is not None else None,

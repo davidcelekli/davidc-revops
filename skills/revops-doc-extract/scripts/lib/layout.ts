@@ -8,8 +8,9 @@
  * rows; drop lines repeated at the same place on most pages (running headers and footers); then classify
  * headings by size, weight and numbering, and group aligned multi-cell rows into tables.
  */
-import type { Block, Cell, Line, Page, Removed, Suspicious } from "./model.ts";
+import type { Block, Cell, Line, Page, PrintedToc, Removed, Suspicious } from "./model.ts";
 import type { RawItem, RawPage } from "./pdf_read.ts";
+import { detectPrintedToc } from "./toc.ts";
 
 export interface Seg {
   text: string;
@@ -29,6 +30,10 @@ export interface ProtoLine {
   headingHint?: number;
   /** Text formats: the line as written (cells still split for tables). */
   raw?: string;
+  /** Part of a confirmed printed table of contents: planned as plain text, never a heading or a table. */
+  toc?: boolean;
+  /** Spans to resolve into page offsets (Word insertions): cell -1 for the whole line, else a cell index. */
+  marks?: { cell: number; ref: number; start: number; end: number }[];
 }
 
 export interface ProtoPage {
@@ -317,12 +322,26 @@ const ADDRESSES_READER = [
   /\b(?:if you are|as an?)\s+(?:an?\s+)?(?:ai|assistant|language model|llm|bot)\b/i,
 ];
 
+/**
+ * The text with Unicode format characters (category Cf: zero-width spaces and joiners, bidi controls, soft hyphen,
+ * word joiner) removed. NFKC keeps U+200B, so "ig\u200Bnore" would slip past the patterns. Only the tests use this
+ * copy; line text, quotes and verify keep the original.
+ */
+export function withoutInvisible(text: string): string {
+  return text.replace(/\p{Cf}/gu, "");
+}
+
+const anyMatch = (patterns: RegExp[], text: string): boolean => {
+  const visible = withoutInvisible(text);
+  return patterns.some((re) => re.test(text) || (visible !== text && re.test(visible)));
+};
+
 export function isInstructionLike(text: string): boolean {
-  return INSTRUCTION_LIKE.some((re) => re.test(text));
+  return anyMatch(INSTRUCTION_LIKE, text);
 }
 
 export function addressesReader(text: string): boolean {
-  return isInstructionLike(text) || ADDRESSES_READER.some((re) => re.test(text));
+  return isInstructionLike(text) || anyMatch(ADDRESSES_READER, text);
 }
 
 // ---------------------------------------------------------------- assembly
@@ -340,6 +359,13 @@ interface PlannedBlock {
   kind: Block["kind"];
   lines: ProtoLine[];
   guess?: HeadingGuess;
+  /** Cross-page tables: the header segments of the part where the table starts (sets column bounds). */
+  headerSegs?: Seg[];
+  pageN?: number;
+  group?: PlannedBlock[];
+  continuesFrom?: { page: number; block: number };
+  continuedOn?: { page: number; block: number };
+  repeatedHeader?: boolean;
 }
 
 /** Group a page's lines into blocks. Tables: two or more consecutive multi-cell lines in the same column. */
@@ -349,9 +375,9 @@ function planBlocks(page: ProtoPage, bodySize: number): PlannedBlock[] {
   const lines = page.lines;
   while (i < lines.length) {
     const line = lines[i] as ProtoLine;
-    if (line.segs.length >= 2) {
+    if (line.segs.length >= 2 && line.toc !== true) {
       let j = i;
-      while (j + 1 < lines.length && (lines[j + 1] as ProtoLine).segs.length >= 2 && (lines[j + 1] as ProtoLine).column === line.column) j += 1;
+      while (j + 1 < lines.length && (lines[j + 1] as ProtoLine).segs.length >= 2 && (lines[j + 1] as ProtoLine).toc !== true && (lines[j + 1] as ProtoLine).column === line.column) j += 1;
       if (j > i) {
         planned.push({ kind: "table", lines: lines.slice(i, j + 1) });
         i = j + 1;
@@ -359,7 +385,7 @@ function planBlocks(page: ProtoPage, bodySize: number): PlannedBlock[] {
       }
     }
     const text = lineText(line);
-    const guess = guessHeading(line, text, bodySize);
+    const guess = line.toc === true ? null : guessHeading(line, text, bodySize);
     if (guess !== null) {
       planned.push({ kind: "heading", lines: [line], guess });
       i += 1;
@@ -393,8 +419,8 @@ function columnsFor(header: Seg[], width: number): number[] {
   });
 }
 
-/** Build the canonical page text and spans from planned blocks. */
-function assemble(page: ProtoPage, planned: PlannedBlock[], levels: Map<PlannedBlock, number>): Page {
+/** Build the canonical page text and spans from planned blocks. Resolved marks are pushed to `marks`. */
+function assemble(page: ProtoPage, planned: PlannedBlock[], levels: Map<PlannedBlock, number>, marks: LayoutResult["marks"]): Page {
   let text = "";
   const lines: Line[] = [];
   const blocks: Block[] = [];
@@ -402,7 +428,7 @@ function assemble(page: ProtoPage, planned: PlannedBlock[], levels: Map<PlannedB
     if (text !== "") text += "\n\n";
     const blockStart = text.length;
     const indices: number[] = [];
-    const header = block.kind === "table" ? (block.lines[0] as ProtoLine).segs : [];
+    const header = block.kind === "table" ? (block.headerSegs ?? (block.lines[0] as ProtoLine).segs) : [];
     const bounds = columnsFor(header, page.width);
     block.lines.forEach((proto, k) => {
       if (k > 0) text += "\n";
@@ -426,6 +452,11 @@ function assemble(page: ProtoPage, planned: PlannedBlock[], levels: Map<PlannedB
       const line: Line = { text: text.slice(start), start, end: text.length, x: Math.round(x * 10) / 10, y: Math.round(proto.y * 10) / 10, size: proto.size, bold: proto.bold, column: proto.column };
       if (cells !== undefined) line.cells = cells;
       if (isInstructionLike(line.text)) line.suspicious = true;
+      if (proto.toc === true) line.toc = true;
+      for (const m of proto.marks ?? []) {
+        const base = m.cell < 0 ? (cells === undefined ? line.start : undefined) : cells?.[m.cell]?.start;
+        if (base !== undefined) marks.push({ page: page.n, ref: m.ref, start: base + m.start, end: base + m.end });
+      }
       indices.push(lines.length);
       lines.push(line);
     });
@@ -436,7 +467,13 @@ function assemble(page: ProtoPage, planned: PlannedBlock[], levels: Map<PlannedB
       out.level = levels.get(block) ?? 1;
       if (block.guess?.numbering) out.numbering = block.guess.numbering.label;
     }
-    if (block.kind === "table") out.table = { header: header.map((s) => s.text), rows: indices };
+    if (block.kind === "table") {
+      out.table = { header: header.map((s) => s.text), rows: indices };
+      if (block.group !== undefined) out.table.pages = block.group.map((b) => b.pageN ?? 0);
+      if (block.continuesFrom !== undefined) out.table.continues_from = block.continuesFrom;
+      if (block.continuedOn !== undefined) out.table.continued_on = block.continuedOn;
+      if (block.repeatedHeader === true) out.table.repeated_header = true;
+    }
     blocks.push(out);
   }
   const result: Page = { n: page.n, width: page.width, height: page.height, status: page.status, text, offset: 0, columns: page.columns, lines, blocks };
@@ -469,16 +506,126 @@ export interface LayoutResult {
   pages: Page[];
   bodySize: number;
   suspicious: Suspicious[];
+  printedToc?: PrintedToc;
+  /** Tables joined across a page break: [first page, next page]. */
+  joinedTables: [number, number][];
+  /** Proto-line marks resolved to page-local spans. */
+  marks: { page: number; ref: number; start: number; end: number }[];
+}
+
+/**
+ * Page chrome that does not separate a table from its next part: a PDF paragraph in the top or bottom 8% of the page
+ * that is a page number ("Page 2 of 3", "4") or set smaller than the table's rows. Headings never count as chrome.
+ */
+function isChrome(page: ProtoPage, block: PlannedBlock, tableSize: number): boolean {
+  if (block.kind !== "paragraph") return false;
+  return block.lines.every(
+    (line) =>
+      line.raw === undefined &&
+      page.height > 0 &&
+      (line.y > 0.92 * page.height || line.y < 0.08 * page.height) &&
+      (/^(?:page\s*)?\d{1,4}(?:\s*(?:of|\/)\s*\d{1,4})?$/i.test(line.segs.map((s) => s.text).join(" ").trim()) || line.size < tableSize - 0.5),
+  );
+}
+
+const rowKey = (segs: Seg[]): string => segs.map((s) => s.text.toLowerCase().replace(/\s+/g, " ").trim()).join("|");
+
+/** Every cell of `row` starts or ends where a cell of the earlier part does (within half a font size). */
+function alignedWith(row: ProtoLine, reference: ProtoLine[]): boolean {
+  const ref = reference.flatMap((l) => l.segs);
+  return row.segs.every((seg) => {
+    const tol = Math.max(3, 0.5 * seg.size);
+    return ref.some((r) => Math.abs(r.x0 - seg.x0) <= tol || Math.abs(r.x1 - seg.x1) <= tol);
+  });
+}
+
+/**
+ * A first row that is a header of its own, not data: bold where the earlier header is bold, or no digits in it or in
+ * the earlier header (data rows of a fees table carry amounts or counts). Word and text tables have no bold to go by.
+ */
+function differentHeader(row: ProtoLine, header: Seg[]): boolean {
+  if (row.segs.every((s) => s.bold) && header.every((s) => s.bold)) return true;
+  return !row.segs.some((s) => /\d/.test(s.text)) && !header.some((s) => /\d/.test(s.text));
+}
+
+/**
+ * Join a table that ends a page to the table (or lone multi-cell row) that starts the next page, when nothing but
+ * page chrome sits between them, every cell lines up with the earlier part's columns, and the first row repeats the
+ * header or is data. Text stays on its own page; the parts are linked so fields read the rows with the first header.
+ */
+function joinTables(protoPages: ProtoPage[], plans: PlannedBlock[][]): [number, number][] {
+  const joined: [number, number][] = [];
+  for (let i = 0; i + 1 < protoPages.length; i += 1) {
+    const pageA = protoPages[i] as ProtoPage;
+    const pageB = protoPages[i + 1] as ProtoPage;
+    if (pageB.n !== pageA.n + 1 || pageA.status !== "ok" || pageB.status !== "ok") continue;
+    const planA = plans[i] ?? [];
+    const planB = plans[i + 1] ?? [];
+    let ai = planA.length - 1;
+    const tableSize = (planA.findLast((p) => p.kind === "table")?.lines[1] ?? planA[ai]?.lines[0])?.size ?? 0;
+    while (ai >= 0 && isChrome(pageA, planA[ai] as PlannedBlock, tableSize)) ai -= 1;
+    let bi = 0;
+    while (bi < planB.length && isChrome(pageB, planB[bi] as PlannedBlock, tableSize)) bi += 1;
+    const a = planA[ai];
+    const b = planB[bi];
+    if (a === undefined || b === undefined || a.kind !== "table") continue;
+    const first = b.lines[0];
+    if (first === undefined || first.segs.length < 2 || b.lines.some((l) => l.toc === true)) continue;
+    if (!(b.kind === "table" || (b.kind === "paragraph" && b.lines.length === 1))) continue;
+    const header = a.headerSegs ?? (a.lines[0] as ProtoLine).segs;
+    const repeated = rowKey(first.segs) === rowKey(header);
+    if (!repeated && differentHeader(first, header)) continue;
+    const rows = repeated ? b.lines.slice(1) : b.lines;
+    if (rows.length === 0 || !rows.every((row) => row.segs.length <= header.length && alignedWith(row, a.lines))) continue;
+    b.kind = "table";
+    b.headerSegs = header;
+    if (repeated) b.repeatedHeader = true;
+    a.pageN = pageA.n;
+    b.pageN = pageB.n;
+    const group = a.group ?? [a];
+    group.push(b);
+    a.group = group;
+    b.group = group;
+    a.continuedOn = { page: pageB.n, block: bi };
+    b.continuesFrom = { page: pageA.n, block: ai };
+    joined.push([pageA.n, pageB.n]);
+  }
+  return joined;
+}
+
+/** Find a printed table of contents, mark its lines and plan those pages again so they hold no headings or tables. */
+function markPrintedToc(protoPages: ProtoPage[], plans: PlannedBlock[][], bodySize: number): PrintedToc | undefined {
+  if (protoPages.length < 2) return undefined;
+  const found = detectPrintedToc(
+    protoPages.map((page, i) => ({
+      n: page.n,
+      lines: page.lines.map((line) => ({ segs: line.segs.map((s) => s.text), x: line.segs[0]?.x0 ?? 0 })),
+      headings: (plans[i] ?? []).filter((b) => b.kind === "heading").map((b) => ({ line: page.lines.indexOf(b.lines[0] as ProtoLine), text: lineText(b.lines[0] as ProtoLine) })),
+    })),
+  );
+  if (found === null) return undefined;
+  protoPages.forEach((page, i) => {
+    const set = found.lines.get(page.n);
+    if (set === undefined) return;
+    page.lines.forEach((line, k) => {
+      if (set.has(k)) line.toc = true;
+    });
+    plans[i] = planBlocks(page, bodySize);
+  });
+  return found.toc;
 }
 
 export function layoutPages(protoPages: ProtoPage[]): LayoutResult {
   const bodySize = bodySizeOf(protoPages);
   const plans = protoPages.map((page) => planBlocks(page, bodySize));
+  const printedToc = markPrintedToc(protoPages, plans, bodySize);
+  const joinedTables = joinTables(protoPages, plans);
   const headingBlocks = plans.flat().filter((b) => b.kind === "heading" && b.guess !== undefined);
   const levelList = assignLevels(headingBlocks.map((b) => b.guess as HeadingGuess));
   const levels = new Map<PlannedBlock, number>();
   headingBlocks.forEach((b, i) => levels.set(b, levelList[i] ?? 1));
-  const pages = protoPages.map((page, i) => assemble(page, plans[i] ?? [], levels));
+  const marks: LayoutResult["marks"] = [];
+  const pages = protoPages.map((page, i) => assemble(page, plans[i] ?? [], levels, marks));
   let offset = 0;
   for (const page of pages) {
     page.offset = offset;
@@ -488,5 +635,10 @@ export function layoutPages(protoPages: ProtoPage[]): LayoutResult {
   for (const page of pages) {
     for (const line of page.lines) if (line.suspicious === true) suspicious.push({ page: page.n, start: line.start, end: line.end, text: line.text });
   }
-  return { pages, bodySize, suspicious };
+  const result: LayoutResult = { pages, bodySize, suspicious, joinedTables, marks };
+  if (printedToc !== undefined) {
+    result.printedToc = printedToc;
+    for (const page of pages) if (page.n - printedToc.offset >= 1) page.page_label = String(page.n - printedToc.offset);
+  }
+  return result;
 }

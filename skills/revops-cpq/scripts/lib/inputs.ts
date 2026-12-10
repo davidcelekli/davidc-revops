@@ -274,8 +274,15 @@ export function readQuote(value: unknown, path = "quote"): Quote {
   }
   const approved: Approved[] = raw["approved"] === undefined ? [] : array(raw["approved"], `${path}.approved`, 0, 200).map((one, index) => {
     const where = `${path}.approved[${index + 1}]`;
-    const entry = object(one, where, ["year", "sku", "discount_percent", "by"]);
-    return { year: text(entry["year"], `${where}.year`, { min: 1 }), sku: text(entry["sku"], `${where}.sku`, { min: 1 }), discount_percent: decimalText(parseDecimal(decimal(entry["discount_percent"], `${where}.discount_percent`, { min: 0n, max: 100n }))!), by: text(entry["by"], `${where}.by`, { min: 1, max: 200 }) };
+    const entry = object(one, where, ["year", "sku", "discount_percent", "by", "at", "expires_on", "quote_hash"]);
+    const at = entry["at"] === undefined ? undefined : date(entry["at"], `${where}.at`);
+    const expires_on = entry["expires_on"] === undefined ? undefined : date(entry["expires_on"], `${where}.expires_on`);
+    if (at !== undefined && expires_on !== undefined && expires_on < at) fail(`${where}.expires_on`, `${expires_on} is before the approval's date (at ${at})`);
+    const quote_hash = entry["quote_hash"] === undefined ? undefined : text(entry["quote_hash"], `${where}.quote_hash`, { pattern: /^[0-9a-fA-F]{64}$/, hint: "must be the 64-character quote_hash price.ts prints" }).toLowerCase();
+    return {
+      year: text(entry["year"], `${where}.year`, { min: 1 }), sku: text(entry["sku"], `${where}.sku`, { min: 1 }), discount_percent: decimalText(parseDecimal(decimal(entry["discount_percent"], `${where}.discount_percent`, { min: 0n, max: 100n }))!), by: text(entry["by"], `${where}.by`, { min: 1, max: 200 }),
+      ...(at === undefined ? {} : { at }), ...(expires_on === undefined ? {} : { expires_on }), ...(quote_hash === undefined ? {} : { quote_hash }),
+    };
   });
   const signatories = raw["signatories"] === undefined ? [] : array(raw["signatories"], `${path}.signatories`, 0, 10).map((one, index) => SIGNATORY(one, `${path}.signatories[${index + 1}]`));
   const roles = new Set<string>();

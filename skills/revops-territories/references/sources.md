@@ -21,6 +21,8 @@ the size of any number. "(excerpt)" means only a search excerpt was read.
 | Holdouts and house accounts | thin: unowned pool, house and partner-owned books mentioned without detail (excerpt) | https://www.weflow.ai/blog/revops-90-day-gtm-rollout-plan ; https://mkarreth.substack.com/p/ultimate-guide-to-sales-rules-of |
 | Signed transition plans | acknowledgement of new books [practitioner] | RevOps Co-op: https://www.revopscoop.com/post/executing-a-territory-plan |
 | Published practice | moving heads from over-capacity territories (Snowflake, 2023); continuity, "time and territory" (Okta, 2026 call); mid-market to self-serve (MongoDB, 2025 call) [company] | https://www.fool.com/earnings/call-transcripts/2023/08/23/snowflake-snow-q2-2024-earnings-call-transcript/ ; https://www.investing.com/news/transcripts/earnings-call-transcript-okta-beats-q1-fy2027-forecasts-stock-rises-93CH-4715698 ; https://www.fool.com/earnings/call-transcripts/2025/06/04/mongodb-mdb-q1-2026-earnings-call-transcript/ |
+| Intervals on group rates | 95% Wilson score interval [convention] | E. B. Wilson (1927), "Probable inference, the law of succession, and statistical inference", *JASA* 22(158) |
+| CSV formula safety | Prefix cells starting = + - @ tab CR with ' | OWASP, "CSV Injection": https://owasp.org/www-community/attacks/CSV_Injection |
 
 Not used as benchmarks:
 - Contiguo's "CV of attainment above 20%" (vendor, excerpt only);

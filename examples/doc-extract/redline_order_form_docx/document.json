@@ -1,0 +1,444 @@
+{
+ "schema_version": 1,
+ "tool": "revops-doc-extract 1.0.0",
+ "source": {
+  "name": "redline_order_form.docx",
+  "format": "docx",
+  "bytes": 2371,
+  "sha256": "45f4e12418b455e191666677e3652b7fddcc5912b5dfd55dd4067eb4cb891db5"
+ },
+ "status": "ok",
+ "title": "Order Form",
+ "body_size": 0,
+ "pages": [
+  {
+   "n": 1,
+   "width": 1000,
+   "height": 1000,
+   "status": "ok",
+   "text": "Order Form\n\nCustomer: Northwind Analytics Ltd.\n\n1. Fees\n\nProduct | Billing | Quantity | Net Price\nAnalytics Platform | Annual | 50 | $48,000.00\nPremium Support | Annual | 1 | $8,000.00\nTotal |  |  | $56,000.00\n\nFees are invoiced annually in advance.",
+   "offset": 0,
+   "columns": 1,
+   "lines": [
+    {
+     "text": "Order Form",
+     "start": 0,
+     "end": 10,
+     "x": 0,
+     "y": -1,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "Customer: Northwind Analytics Ltd.",
+     "start": 12,
+     "end": 46,
+     "x": 0,
+     "y": -3,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "1. Fees",
+     "start": 48,
+     "end": 55,
+     "x": 0,
+     "y": -5,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "Product | Billing | Quantity | Net Price",
+     "start": 57,
+     "end": 97,
+     "x": 0,
+     "y": -7,
+     "size": 0,
+     "bold": false,
+     "column": 0,
+     "cells": [
+      {
+       "text": "Product",
+       "start": 57,
+       "end": 64,
+       "col": 0
+      },
+      {
+       "text": "Billing",
+       "start": 67,
+       "end": 74,
+       "col": 1
+      },
+      {
+       "text": "Quantity",
+       "start": 77,
+       "end": 85,
+       "col": 2
+      },
+      {
+       "text": "Net Price",
+       "start": 88,
+       "end": 97,
+       "col": 3
+      }
+     ]
+    },
+    {
+     "text": "Analytics Platform | Annual | 50 | $48,000.00",
+     "start": 98,
+     "end": 143,
+     "x": 0,
+     "y": -8,
+     "size": 0,
+     "bold": false,
+     "column": 0,
+     "cells": [
+      {
+       "text": "Analytics Platform",
+       "start": 98,
+       "end": 116,
+       "col": 0
+      },
+      {
+       "text": "Annual",
+       "start": 119,
+       "end": 125,
+       "col": 1
+      },
+      {
+       "text": "50",
+       "start": 128,
+       "end": 130,
+       "col": 2
+      },
+      {
+       "text": "$48,000.00",
+       "start": 133,
+       "end": 143,
+       "col": 3
+      }
+     ]
+    },
+    {
+     "text": "Premium Support | Annual | 1 | $8,000.00",
+     "start": 144,
+     "end": 184,
+     "x": 0,
+     "y": -9,
+     "size": 0,
+     "bold": false,
+     "column": 0,
+     "cells": [
+      {
+       "text": "Premium Support",
+       "start": 144,
+       "end": 159,
+       "col": 0
+      },
+      {
+       "text": "Annual",
+       "start": 162,
+       "end": 168,
+       "col": 1
+      },
+      {
+       "text": "1",
+       "start": 171,
+       "end": 172,
+       "col": 2
+      },
+      {
+       "text": "$8,000.00",
+       "start": 175,
+       "end": 184,
+       "col": 3
+      }
+     ]
+    },
+    {
+     "text": "Total |  |  | $56,000.00",
+     "start": 185,
+     "end": 209,
+     "x": 0,
+     "y": -10,
+     "size": 0,
+     "bold": false,
+     "column": 0,
+     "cells": [
+      {
+       "text": "Total",
+       "start": 185,
+       "end": 190,
+       "col": 0
+      },
+      {
+       "text": "",
+       "start": 193,
+       "end": 193,
+       "col": 1
+      },
+      {
+       "text": "",
+       "start": 196,
+       "end": 196,
+       "col": 2
+      },
+      {
+       "text": "$56,000.00",
+       "start": 199,
+       "end": 209,
+       "col": 3
+      }
+     ]
+    },
+    {
+     "text": "Fees are invoiced annually in advance.",
+     "start": 211,
+     "end": 249,
+     "x": 0,
+     "y": -12,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "heading",
+     "start": 0,
+     "end": 10,
+     "lines": [
+      0
+     ],
+     "title": "Order Form",
+     "level": 1
+    },
+    {
+     "kind": "paragraph",
+     "start": 12,
+     "end": 46,
+     "lines": [
+      1
+     ]
+    },
+    {
+     "kind": "heading",
+     "start": 48,
+     "end": 55,
+     "lines": [
+      2
+     ],
+     "title": "1. Fees",
+     "level": 2,
+     "numbering": "1"
+    },
+    {
+     "kind": "table",
+     "start": 57,
+     "end": 209,
+     "lines": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "table": {
+      "header": [
+       "Product",
+       "Billing",
+       "Quantity",
+       "Net Price"
+      ],
+      "rows": [
+       3,
+       4,
+       5,
+       6
+      ]
+     }
+    },
+    {
+     "kind": "paragraph",
+     "start": 211,
+     "end": 249,
+     "lines": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "width": 1000,
+   "height": 1000,
+   "status": "ok",
+   "text": "2. Term and Renewal\n\nThe Subscription Term is thirty-six (36) months from the Subscription Start Date.\n\nRenewal pricing may increase by no more than seven percent (7%) per year.\n\n3. Payment\n\nPayment terms: Net 45 from the invoice date.",
+   "offset": 251,
+   "columns": 1,
+   "lines": [
+    {
+     "text": "2. Term and Renewal",
+     "start": 0,
+     "end": 19,
+     "x": 0,
+     "y": -13,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "The Subscription Term is thirty-six (36) months from the Subscription Start Date.",
+     "start": 21,
+     "end": 102,
+     "x": 0,
+     "y": -15,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "Renewal pricing may increase by no more than seven percent (7%) per year.",
+     "start": 104,
+     "end": 177,
+     "x": 0,
+     "y": -17,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "3. Payment",
+     "start": 179,
+     "end": 189,
+     "x": 0,
+     "y": -19,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    },
+    {
+     "text": "Payment terms: Net 45 from the invoice date.",
+     "start": 191,
+     "end": 235,
+     "x": 0,
+     "y": -21,
+     "size": 0,
+     "bold": false,
+     "column": 0
+    }
+   ],
+   "blocks": [
+    {
+     "kind": "heading",
+     "start": 0,
+     "end": 19,
+     "lines": [
+      0
+     ],
+     "title": "2. Term and Renewal",
+     "level": 2,
+     "numbering": "2"
+    },
+    {
+     "kind": "paragraph",
+     "start": 21,
+     "end": 102,
+     "lines": [
+      1
+     ]
+    },
+    {
+     "kind": "paragraph",
+     "start": 104,
+     "end": 177,
+     "lines": [
+      2
+     ]
+    },
+    {
+     "kind": "heading",
+     "start": 179,
+     "end": 189,
+     "lines": [
+      3
+     ],
+     "title": "3. Payment",
+     "level": 2,
+     "numbering": "3"
+    },
+    {
+     "kind": "paragraph",
+     "start": 191,
+     "end": 235,
+     "lines": [
+      4
+     ]
+    }
+   ]
+  }
+ ],
+ "outline": [],
+ "removed": [],
+ "suspicious": [],
+ "notes": [
+  "Word document: pages are approximate, taken from the page breaks saved in the file (explicit breaks and Word's last rendered layout); headers, footers, footnotes and comments are not read.",
+  "1 table(s) on page 1; cells are separated by \" | \" in the text.",
+  "5 tracked change(s): inserted text is read as current text, deleted text is not; see the revisions list."
+ ],
+ "text_length": 486,
+ "network_attempts": 0,
+ "pages_approximate": true,
+ "revisions": [
+  {
+   "kind": "deletion",
+   "author": "Sam Okafor",
+   "date": "2026-05-03T09:30:00Z",
+   "text": "five percent (5%)",
+   "page": 2,
+   "before": "Renewal pricing may increase by no more than five percent (5%) per year.",
+   "before_start": 45,
+   "before_end": 62
+  },
+  {
+   "kind": "insertion",
+   "author": "Dana Whitfield",
+   "date": "2026-05-04T10:00:00Z",
+   "text": "seven percent (7%)",
+   "page": 2,
+   "start": 149,
+   "end": 167
+  },
+  {
+   "kind": "deletion",
+   "author": "Sam Okafor",
+   "date": "2026-05-03T09:30:00Z",
+   "text": "Customer may terminate for convenience on thirty (30) days written notice.",
+   "page": 2,
+   "before": "Customer may terminate for convenience on thirty (30) days written notice.",
+   "before_start": 0,
+   "before_end": 74
+  },
+  {
+   "kind": "deletion",
+   "author": "Sam Okafor",
+   "date": "2026-05-03T09:30:00Z",
+   "text": "30",
+   "page": 2,
+   "before": "Payment terms: Net 30 from the invoice date.",
+   "before_start": 19,
+   "before_end": 21
+  },
+  {
+   "kind": "insertion",
+   "author": "Dana Whitfield",
+   "date": "2026-05-04T10:00:00Z",
+   "text": "45",
+   "page": 2,
+   "start": 210,
+   "end": 212
+  }
+ ]
+}

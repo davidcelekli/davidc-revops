@@ -51,7 +51,8 @@ a year of 12 and a year of 6. The quote must have exactly ⌈term ÷ 12⌉ years
    quote's `approved` list holds for exactly that year, SKU and `discount_percent` (`25` and
    `25.0` are the same), so approving 25.004167 does not cover a lower total that also shows
    as 25.00%. Copy `year`, `sku` and `discount_percent` from `approvals_pending` into
-   `approved`, never the rounded `shown_percent`.
+   `approved`, never the rounded `shown_percent`. Binding and expiry: see "Approvals bound to
+   the quote" below.
 6. **Upgrade credit.** A line with `upgrade_from {sku, quantity?, remaining_months}` adds a
    one-time credit, truncated to millionths:
 
@@ -137,7 +138,8 @@ separated by commas (quote the cell), semicolons or pipes.
   "customer": { "name": "Example Co", "billing_address": "..." },
   "values": { "seller_name": "...", "order_number": "..." },
   "special_terms": [{ "heading": "Price hold", "text": "..." }],
-  "approved": [{ "year": "Year 1", "sku": "SEAT", "discount_percent": "25", "by": "CFO" }],
+  "approved": [{ "year": "Year 1", "sku": "SEAT", "discount_percent": "25", "by": "CFO",
+    "at": "2026-12-01", "expires_on": "2027-01-31", "quote_hash": "<64 hex characters>" }],
   "signatories": [{ "role": "client", "name": "...", "email": "...", "title": "..." }]
 }
 ```
@@ -330,13 +332,86 @@ an existing `products.csv` or `price_rules.csv` in `--out`, the inputs' own fold
 unless `--force` is given. It also refuses inputs it would lose rows of (a SKU listed twice, a
 rule that does not read).
 
+## Approvals bound to the quote
+
+An approval entry needs `year`, `sku`, `discount_percent` and `by`. Three optional keys bind it:
+- `at`: the day it was given (YYYY-MM-DD). Shown in the report and the audit.
+- `expires_on`: the last quote start date it holds for. It is checked against `start_on`, the
+  date the rules are checked against too: an approval holds on that day and is refused after
+  it. On a quote with no start date an expiry cannot be checked, so the approval is refused.
+  [pack default] An `expires_on` before `at` does not read.
+- `quote_hash`: the content hash of the priced quote it approved. `price.ts` prints it as
+  `quote_hash` (stdout, `priced_quote.json` and the report's Approvals section). It is the
+  SHA-256 of the canonical JSON of the currency, term, start date, customer values, special
+  terms, and each year's priced lines and nets with the totals. Approvals, signatories, the
+  other values and the sections are left out, so adding an approval or a signer does not move
+  it; any change to a priced line does. [pack default]
+
+An approval that matches a discount but has expired, or whose `quote_hash` is not the quote's,
+releases nothing. The discount stays in `approvals_pending`, and `approvals_refused` (in stdout,
+`priced_quote.json` and `document.ts`'s refusal) lists the approval with the reason. A refused
+approval stays on the quote, so the record shows what was tried. `document.ts` recomputes the
+hash from the quote and its prices as read, never from a stored field. An entry without
+`quote_hash` still works as before; the report marks it "approval not bound to this quote".
+
+When the quote has approvals, `document.ts` writes them into the audit's `created` event
+(`approvals`), and the signing certificate lists each one: the discount, who approved it, when,
+its expiry and the quote hash. A quote with none keeps the created event as before.
+
+## Quote lint
+
+`price.ts` (once nothing else is missing from the document) and `document.ts` lint the filled
+document text, read with Markdown escapes taken out, so a value counts as what it says.
+`lint.ts --document <folder or .md>` runs the same check on any rendered document and writes
+nothing; with no `--party` it looks for the parties named in the signature block.
+
+Errors fail closed (status `problems`; `document.ts` refuses):
+- a placeholder: `[fill: ...]`, `TODO` or `TBD` in capitals, or live (unescaped) `{{...}}`;
+- on the templates `require_for` lists, a missing essential. The default list is `order_form`,
+  which also matches a slug ending in `_order_form`. [pack default] The essentials:
+  - `price_total`: a line with "total" and an amount after it, in any currency's format;
+  - `dates`: a start, effective or term label with a date or a number of months;
+  - `payment_terms`: a filled Payment terms cell, "Net N", or "due on/within";
+  - `party`: the customer's name, the seller's name or a signer's party label.
+
+The amendment, the DPA and the enterprise agreement are not on the default list: an amendment
+keeps the order form's payment terms, and the other two carry no price.
+
+Warnings never block. They are listed in stdout (`lint_warnings`), `priced_quote.json` and the
+report's Document lint section:
+- an urgency or unprovable claim, matched as whole words in any case. The default list [pack
+  default]: act now, last chance, limited time, today only, guaranteed, risk-free, #1, best in
+  the industry;
+- braces a value holds as text (escaped, so shown as typed), since they read like a placeholder.
+
+`lint_scope` (stdout and `priced_quote.json`; `document.ts` stdout too) says what lint covered:
+`all`; `no_essentials` (the template is not on `require_for`; the report says so); or `not_run`
+(a value or a section problem comes first, so the document is not whole yet).
+
+`--lint lint.json` (on `price.ts`, `document.ts` and `lint.ts`) changes the defaults. Pass the
+same file to `price.ts` and `document.ts`: `document.ts` lints again, with the defaults if none is
+given. A copy of the order form under another slug (`reseller_form`) needs adding to
+`require_for` for its essentials to be checked. A key left out keeps its default:
+
+```json
+{ "claims": ["act now", "guaranteed"], "require": ["price_total", "dates", "payment_terms", "party"], "require_for": ["order_form"] }
+```
+
+## CSV output
+
+`catalogue_edit.ts` writes the only CSVs (`products.csv`, `price_rules.csv`). Every cell,
+including those carried over from the inputs, is checked before anything is written. A cell that
+starts with `=`, `+`, `@`, a tab, a CR, or `-` on anything but a number is refused, not
+rewritten. Edge spaces, tabs and CRs are trimmed when changes are read, so they cannot hide one.
+
 ## Statuses
 
 `price.ts` gives each quote one of four statuses:
 - `ready`;
 - `needs_approval` (a line is further below list than its limit allows);
 - `missing_values` (a template variable has no value);
-- `problems`: the engine's problems, or a pricing table that does not read. The engine's
+- `problems`: the engine's problems, a pricing table that does not read, or a quote lint
+  error. The engine's
   problems are:
   - an unknown SKU;
   - a negative or unreadable price or quantity;

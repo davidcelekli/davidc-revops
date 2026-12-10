@@ -1,21 +1,23 @@
-period,method,amount,open_deals,basis
-2026-Q4,closed won to date,1219100.0,0,won deals closed in the period so far
-2026-Q4,rep roll-up: commit,4280000.0,53,closed won + open deals marked Commit
-2026-Q4,rep roll-up: best case,5645900.0,81,closed won + Commit + Best case (cumulative)
-2026-Q4,rep call,4191700.0,,sum of each rep's latest call for the period
-2026-Q4,stage-weighted,4652746.0,92,closed won + each open deal x its stage's historical win probability (from your stage history)
-2026-Q4,category-weighted,3956154.14,92,closed won + each open deal x its forecast category's historical close rate
-2026-Q4,historical conversion,2313646.52,92,closed won + open pipeline x the share of open pipeline at the same point in 4 past quarter(s) that closed won that quarter
-2026-Q4,range low (commit),4280000.0,,rep roll-up commit
-2026-Q4,range high (best case),5645900.0,,rep roll-up best case
-2026-Q4,point estimate,3956154.14,,median of 3 model method(s)
-2027-Q1,closed won to date,0.0,0,won deals closed in the period so far
-2027-Q1,rep roll-up: commit,135400.0,3,closed won + open deals marked Commit
-2027-Q1,rep roll-up: best case,559900.0,10,closed won + Commit + Best case (cumulative)
-2027-Q1,rep call,,,not assessed
-2027-Q1,stage-weighted,533812.0,20,closed won + each open deal x its stage's historical win probability (from your stage history)
-2027-Q1,category-weighted,265450.69,20,closed won + each open deal x its forecast category's historical close rate
-2027-Q1,historical conversion,273214.94,20,closed won + open pipeline x the share of open pipeline at the same point in 4 past quarter(s) that closed won that quarter
-2027-Q1,range low (commit),135400.0,,rep roll-up commit
-2027-Q1,range high (best case),559900.0,,rep roll-up best case
-2027-Q1,point estimate,273214.94,,median of 3 model method(s)
+period,method,amount,open_deals,basis,p10,p90
+2026-Q4,closed won to date,1219100.0,0,won deals closed in the period so far,,
+2026-Q4,rep roll-up: commit,4280000.0,53,closed won + open deals marked Commit,,
+2026-Q4,rep roll-up: best case,5645900.0,81,closed won + Commit + Best case (cumulative),,
+2026-Q4,rep call,4191700.0,,sum of each rep's latest call for the period,,
+2026-Q4,stage-weighted,4652746.0,92,closed won + each open deal x its stage's historical win probability (from your stage history),,
+2026-Q4,category-weighted,3956154.14,92,closed won + each open deal x its forecast category's historical close rate,,
+2026-Q4,historical conversion,2313646.52,92,closed won + open pipeline x the share of open pipeline at the same point in 4 past quarter(s) that closed won that quarter,,
+2026-Q4,simulated (P50),4661900.0,92,"closed won + 10,000 seeded runs (seed 7) in which each open deal wins with its stage's historical win probability; P10 $4,237,900, P90 $5,067,000; not back-tested; not in the point estimate",4237900.0,5067000.0
+2026-Q4,range low (commit),4280000.0,,rep roll-up commit,,
+2026-Q4,range high (best case),5645900.0,,rep roll-up best case,,
+2026-Q4,point estimate,3956154.14,,median of 3 model method(s),,
+2027-Q1,closed won to date,0.0,0,won deals closed in the period so far,,
+2027-Q1,rep roll-up: commit,135400.0,3,closed won + open deals marked Commit,,
+2027-Q1,rep roll-up: best case,559900.0,10,closed won + Commit + Best case (cumulative),,
+2027-Q1,rep call,,,not assessed,,
+2027-Q1,stage-weighted,533812.0,20,closed won + each open deal x its stage's historical win probability (from your stage history),,
+2027-Q1,category-weighted,265450.69,20,closed won + each open deal x its forecast category's historical close rate,,
+2027-Q1,historical conversion,273214.94,20,closed won + open pipeline x the share of open pipeline at the same point in 4 past quarter(s) that closed won that quarter,,
+2027-Q1,simulated (P50),532600.0,20,"closed won + 10,000 seeded runs (seed 7) in which each open deal wins with its stage's historical win probability; P10 $273,100, P90 $783,400; not back-tested; not in the point estimate",273100.0,783400.0
+2027-Q1,range low (commit),135400.0,,rep roll-up commit,,
+2027-Q1,range high (best case),559900.0,,rep roll-up best case,,
+2027-Q1,point estimate,273214.94,,median of 3 model method(s),,

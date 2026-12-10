@@ -75,7 +75,23 @@
     "bunching_min_under": 5,
     "bunching_ratio": 3,
     "repeat_exception_share": 0.2,
-    "repeat_exception_min_deals": 10
+    "repeat_exception_min_deals": 10,
+    "one_time_units": [
+      "one_time",
+      "once",
+      "project",
+      "setup",
+      "sprint",
+      "engagement",
+      "workshop",
+      "implementation",
+      "fixed_fee",
+      "flat_fee",
+      "non_recurring"
+    ],
+    "small_sample_n": 30,
+    "double_billing_overlap": 0.5,
+    "credit_match_days": 60
   },
   "won_deals": 110,
   "lost_deals": 50,
@@ -86,6 +102,8 @@
   "data_notes": {
     "parse_failures": {},
     "date_orders": {},
+    "one_time_products": [],
+    "assumed_recurring": [],
     "discount_as_fraction": false,
     "lines_without_price": 0
   },
@@ -177,7 +195,7 @@
     "by_segment": {
       "Mid-market": 13.7,
       "Enterprise": 14.4,
-      "SMB": 20.7
+      "Startups": 20.7
     },
     "by_product": {
       "Platform seat": {
@@ -259,29 +277,58 @@
     "win_rate_by_band": {
       "0%": {
         "deals": 26,
-        "win_rate": 0.808
+        "win_rate": 0.808,
+        "wins": 21,
+        "n": 26,
+        "ci_low": 0.621,
+        "ci_high": 0.915,
+        "small_sample": true
       },
       "0-10%": {
         "deals": 23,
-        "win_rate": 0.435
+        "win_rate": 0.435,
+        "wins": 10,
+        "n": 23,
+        "ci_low": 0.256,
+        "ci_high": 0.632,
+        "small_sample": true
       },
       "10-20%": {
         "deals": 61,
-        "win_rate": 0.623
+        "win_rate": 0.623,
+        "wins": 38,
+        "n": 61,
+        "ci_low": 0.497,
+        "ci_high": 0.734,
+        "small_sample": false
       },
       "20-30%": {
         "deals": 44,
-        "win_rate": 0.818
+        "win_rate": 0.818,
+        "wins": 36,
+        "n": 44,
+        "ci_low": 0.68,
+        "ci_high": 0.905,
+        "small_sample": false
       },
       "30%+": {
         "deals": 6,
-        "win_rate": 0.833
+        "win_rate": 0.833,
+        "wins": 5,
+        "n": 6,
+        "ci_low": 0.436,
+        "ci_high": 0.97,
+        "small_sample": true
       }
     },
     "break_even": {
       "win_rate": 0.688,
       "avg_discount": 14.4,
-      "win_rate_multiplier_needed": 1.169
+      "win_rate_multiplier_needed": 1.169,
+      "n": 160,
+      "ci_low": 0.612,
+      "ci_high": 0.754,
+      "small_sample": false
     },
     "practice_by_approver": {
       "Manager": {
@@ -342,21 +389,33 @@
       "scope": "Enterprise",
       "deals": 14,
       "of": 44,
-      "share": 0.318
+      "share": 0.318,
+      "n": 44,
+      "ci_low": 0.2,
+      "ci_high": 0.466,
+      "small_sample": false
     },
     {
       "term": "payment terms: monthly",
       "scope": "Enterprise",
       "deals": 10,
       "of": 44,
-      "share": 0.227
+      "share": 0.227,
+      "n": 44,
+      "ci_low": 0.128,
+      "ci_high": 0.37,
+      "small_sample": false
     },
     {
       "term": "payment terms: net_60",
       "scope": "Mid-market",
       "deals": 10,
       "of": 46,
-      "share": 0.217
+      "share": 0.217,
+      "n": 46,
+      "ci_low": 0.123,
+      "ci_high": 0.356,
+      "small_sample": false
     }
   ],
   "segment_column": true,
@@ -475,5 +534,44 @@
       "owner": "RevOps and finance",
       "effort": "S"
     }
-  ]
+  ],
+  "rate_intervals": {
+    "share_discounted": {
+      "n": 110,
+      "ci_low": 0.726,
+      "ci_high": 0.872,
+      "small_sample": false
+    },
+    "round_number_share": {
+      "n": 89,
+      "ci_low": 0.237,
+      "ci_high": 0.429,
+      "small_sample": false
+    },
+    "no_reason_code": {
+      "n": 110,
+      "ci_low": 0.23,
+      "ci_high": 0.401,
+      "small_sample": false
+    },
+    "under_approved": {
+      "n": 110,
+      "ci_low": 0.247,
+      "ci_high": 0.419,
+      "small_sample": false
+    }
+  },
+  "realization": {
+    "overall_pct": 85.6,
+    "by_quarter": {
+      "2025-Q1": 86.3,
+      "2025-Q2": 84.0,
+      "2025-Q3": 90.7,
+      "2025-Q4": 88.8,
+      "2026-Q1": 82.6,
+      "2026-Q2": 82.6,
+      "2026-Q3": 85.8,
+      "2026-Q4": 69.9
+    }
+  }
 }

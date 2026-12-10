@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { Role, Signatory } from "./types.ts";
+import type { Approved, Role, Signatory } from "./types.ts";
 import { InputError } from "./check.ts";
 import { neutralise, PAGE_BREAK } from "./sections.ts";
 
@@ -79,8 +79,11 @@ interface Chained { seq: number; document_sha256: string; manifest_sha256: strin
 interface Base extends Chained { at: string }
 /** Who may sign, as the quote named them when the document was made. */
 export interface RosterEntry { role: string; kind: "signer" | "cc"; step: number; name: string; email: string }
-/** The first event: what was sent for signing. It has no time, so making a document stays deterministic. */
-export type CreatedEvent = Chained & { type: "created"; quote_id: string | null; quote_sha256: string; roster: RosterEntry[] };
+/**
+ * The first event: what was sent for signing. It has no time, so making a document stays deterministic. `approvals`
+ * (only when the quote has any): who approved which discount, when, and the quote_hash it was bound to.
+ */
+export type CreatedEvent = Chained & { type: "created"; quote_id: string | null; quote_sha256: string; roster: RosterEntry[]; approvals?: Approved[] };
 export type SignedEvent = Base & { type: "signed"; role: string; name: string; email: string; signature_text: string; consent_sha256: string };
 export type DeclinedEvent = Base & { type: "declined"; role: string; name: string; email: string; reason: string; consent_sha256: string };
 export type CompletedEvent = Base & { type: "completed" };
@@ -97,7 +100,7 @@ export const eventHash = (event: Omit<AuditEvent, "hash"> | AuditEvent): string 
 };
 
 const EVENT_KEYS: Record<AuditEvent["type"], readonly string[]> = {
-  created: ["seq", "type", "quote_id", "quote_sha256", "roster", "document_sha256", "manifest_sha256", "prev_hash", "hash"],
+  created: ["seq", "type", "quote_id", "quote_sha256", "roster", "approvals", "document_sha256", "manifest_sha256", "prev_hash", "hash"],
   signed: ["seq", "type", "role", "name", "email", "signature_text", "consent_sha256", "at", "document_sha256", "manifest_sha256", "prev_hash", "hash"],
   declined: ["seq", "type", "role", "name", "email", "reason", "consent_sha256", "at", "document_sha256", "manifest_sha256", "prev_hash", "hash"],
   completed: ["seq", "type", "at", "document_sha256", "manifest_sha256", "prev_hash", "hash"],
@@ -198,6 +201,8 @@ export function certificateMarkdown(manifest: Manifest, audit: Audit, completed:
     const named = roster.find((one) => one.role === event.role)?.name ?? "";
     return `| ${neutralise(role?.name ?? event.role)} (step ${role?.step ?? "?"}) | ${neutralise(named)} | ${neutralise(event.name)} | ${neutralise(event.email)} | ${event.at} |`;
   });
+  const created = audit.events.find((event): event is CreatedEvent => event.type === "created");
+  const approvals = (created?.approvals ?? []).map((one) => `| ${neutralise(`${one.year}, ${one.sku}, ${one.discount_percent}%`)} | ${neutralise(one.by)} | ${neutralise([one.at === undefined ? "" : `given ${one.at}`, one.expires_on === undefined ? "" : `expires ${one.expires_on}`].filter(Boolean).join("; ") || "-")} | ${one.quote_hash === undefined ? "not bound" : neutralise(one.quote_hash)} |`);
   const chain = audit.events.filter((event) => event.seq <= completed.seq).map((event) => `| ${event.seq} | ${event.type}${"role" in event ? ` (${neutralise(event.role)})` : ""} | ${timed(event) ? event.at : "-"} | ${event.hash} |`);
   return [
     PAGE_BREAK,
@@ -214,6 +219,13 @@ export function certificateMarkdown(manifest: Manifest, audit: Audit, completed:
     "| Role | Named in the quote | Typed name | Email | Signed (UTC) |",
     "| --- | --- | --- | --- | --- |",
     ...signedRows,
+    ...(approvals.length === 0 ? [] : [
+      "## Discount approvals",
+      "Recorded in the created event when the document was made: each discount over its limit, who approved it and when.",
+      "| Discount (year, SKU, percent) | Approved by | Dates | Quote hash |",
+      "| --- | --- | --- | --- |",
+      ...approvals,
+    ]),
     "## Audit chain",
     "| # | Event | At (UTC) | SHA-256 |",
     "| --- | --- | --- | --- |",

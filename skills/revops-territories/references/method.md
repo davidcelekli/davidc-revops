@@ -77,7 +77,7 @@ next 30% tier B (weight 2), the rest tier C (weight 1): [pack default].
 
 | Dimension | Levels | Source |
 |---|---|---|
-| `size_band` | SMB under 100 employees, Mid-market 100-999, Enterprise 1,000+ (parent headcount) | a common convention, not a standard: ZoomInfo says there is no universal rule [vendor, excerpt]; Clay segments on parent headcount [company] |
+| `size_band` | Startups under 100 employees, Mid-market 100-999, Enterprise 1,000+ (parent headcount) | a common convention, not a standard: ZoomInfo says there is no universal rule [vendor, excerpt]; Clay segments on parent headcount [company] |
 | `size_class` | Enterprise: 1,000+ employees or revenue of $250M+; Startup: under 50 employees or funding stage pre-seed, angel, seed or Series A; else Commercial | [pack default] |
 | `region`, `country`, `state`, `zip3`, `metro`, `time_zone` | each tested as its own flat dimension, so a row never mixes levels; `metro` and `time_zone` only when the file has the column, else "not assessed (no column)" | Salesforce lists geography among five territory types [vendor]; finer geography as the company scales: Mostly Metrics [practitioner] |
 | `industry`, `sub_industry`, `naics` | NAICS starts at 6 digits and rolls up to 4, 3, then 2 until a group carries a book | Salesforce [vendor]; Alexander Group lists industry as a design input [consultancy] |
@@ -120,6 +120,13 @@ a false-discovery correction across every test run:
 4. **Benjamini-Hochberg** false-discovery correction at `fdr_q` = 0.05 over every test assessed:
    all dimensions, all scopes and all four measures [convention for the method; q is a pack
    default]. A test under its effect floor is counted in the family with p = 1.
+5. **n and 95% interval per group** for the two rates (win rate; the share of won companies that
+   churned, shown as "churned"): a Wilson score interval [convention], in the JSON as `interval_95`
+   next to `by_group` and `n`, in `segment_options.csv` as `win_rate_by_group` and
+   `retention_by_group`, and in the report's secondary line. A group under `small_sample` = 30
+   deals [pack default] is marked "small sample". The interval treats deals as independent; deals of
+   one company aren't quite, so read it as a little too narrow. The verdict still comes from the
+   permutation test and Benjamini-Hochberg, not from the intervals.
 
 **Recommendation:**
 - Primary: the dimension with 80%+ coverage that can be staffed and separates the most measures
@@ -278,6 +285,13 @@ At most 3 are "this week"; the rest move to "this quarter" [pack rule from the s
 `min_group_deals`, `min_group_won`, `winrate_gap`, `retention_gap`, `size_ratio`, `cycle_ratio`,
 `fdr_q`, `permutations`, `permutation_cap`, `stop_hits`, `seed`, `named_min_companies`,
 `ramp_months`, `expected_attainment`, `target`, `rep_attrition_pct`, `concentration_share`,
-`quota_ote_range`.
+`quota_ote_range`, `small_sample`.
+
+## CSV formula safety
+
+In every CSV the skill writes, a text cell that starts with `=`, `+`, `-`, `@`, a tab or a carriage
+return gets a leading `'`, so a spreadsheet shows it rather than running it (an account named
+`=HYPERLINK("x")` stays text). Numbers, and text that is only a number such as `+15%`, are left as
+they are [convention: OWASP CSV injection guidance].
 
 Engagement given as a 0-100 score counts as high from 67 and medium from 34 [pack default].

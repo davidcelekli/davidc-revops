@@ -2,7 +2,11 @@ import { copyFileSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSy
 import { basename, dirname, join, resolve } from "node:path";
 import type { Quote, Role, Section, ServiceRow, Template } from "./types.ts";
 import type { Approval, Priced } from "./engine.ts";
-import { approvalCovers, pendingApprovals, priceQuote, rulesInForce, shapeBlockers } from "./engine.ts";
+import { approvalCovers, priceQuote, rulesInForce, shapeBlockers } from "./engine.ts";
+import type { Refused } from "./approvals.ts";
+import { bindingProblem, checkApprovals } from "./approvals.ts";
+import type { LintConfig, LintScope } from "./lint.ts";
+import { DEFAULT_LINT, lintText, partiesOf, readLintConfig, scopeOf } from "./lint.ts";
 import { array, date, InputError, object, text } from "./check.ts";
 import { checkCatalogue, hygieneReport } from "./hygiene.ts";
 import type { Catalogue, RuleSet } from "./inputs.ts";
@@ -152,6 +156,14 @@ export interface PricedFile {
   problems: string[];
   rules_not_read: { row: number; name: string; reason: string }[];
   changes_applied: number;
+  /** The content hash an approval binds to with `quote_hash` (approvals.ts). */
+  quote_hash: string;
+  /** Approvals that match a discount but do not hold: expired, or given for a quote whose content has changed. */
+  approvals_refused: Refused[];
+  /** Quote lint warnings on the filled document: urgency and claims nobody can check (its errors are in `problems`). */
+  lint_warnings: string[];
+  /** What quote lint covered (lint.ts): all, no_essentials (the template is not on require_for) or not_run. */
+  lint_scope: LintScope;
 }
 
 const statusOf = (pending: readonly unknown[], missing: readonly unknown[], problems: readonly unknown[]): PricedFile["status"] =>
@@ -166,17 +178,27 @@ function documentCheck(quote: Quote, sections: readonly Section[], priced: Price
   return { built, problems, body: filled.body, missing: filled.missing };
 }
 
-/** The engine on a quote: priced, catalogue and rule problems said, approvals pruned to the discounts they saw, and what still waits. */
-export function priceWith(start: Quote, catalogue: Catalogue, ruleSet: RuleSet): { quote: Quote; priced: Priced; pending: Approval[] } {
+/**
+ * The engine on a quote: priced, catalogue and rule problems said, approvals pruned to the discounts they saw, the ones
+ * that are stale refused (kept on the quote, so the record says what was tried), and what still waits.
+ */
+export function priceWith(start: Quote, catalogue: Catalogue, ruleSet: RuleSet): { quote: Quote; priced: Priced; pending: Approval[]; refused: Refused[]; quote_hash: string } {
   const priced = priceQuote(start, catalogue.products, ruleSet.rules);
   if (catalogue.duplicates.length > 0) priced.warnings.unshift(`the catalogue lists ${[...new Set(catalogue.duplicates)].join(", ")} more than once; the first row of each is used`);
   for (const problem of ruleSet.problems) priced.skipped_rules.push({ name: problem.name, kind: problem.kind, reason: `its settings do not read (${problem.reason})` });
   // Approvals given stay only for exactly the discounts they approved.
   const quote = { ...start, approved: start.approved.filter((one) => priced.approvals.some((need) => approvalCovers(one, need))) };
-  return { quote, priced, pending: pendingApprovals(priced, quote.approved) };
+  const checked = checkApprovals(quote, priced);
+  return { quote, priced, pending: checked.pending, refused: checked.refused, quote_hash: checked.quote_hash };
 }
 
-export function price(options: { catalogue: string; rules: string; quote: string; changes?: string; out: string }): Record<string, unknown> {
+/** Quote lint on a filled document body, once nothing else is missing from it. */
+function lintBody(body: string, quote: Quote, template: string, config: LintConfig) {
+  return lintText(body, { template, parties: partiesOf(quote), config });
+}
+
+export function price(options: { catalogue: string; rules: string; quote: string; changes?: string; lint?: string; out: string }): Record<string, unknown> {
+  const lintConfig = options.lint === undefined ? DEFAULT_LINT : readLintConfig(options.lint);
   const catalogue = readCatalogue(options.catalogue);
   const ruleSet = readRules(options.rules);
   let quote = readQuote(readJsonFile(options.quote, "quote"));
@@ -189,11 +211,16 @@ export function price(options: { catalogue: string; rules: string; quote: string
   const { priced, pending } = engine;
   const services = servicesOf(priced, catalogue.products);
   const checked = documentCheck(quote, quote.sections ?? template.sections, priced, services);
+  // Lint once the body is whole: an unfilled variable is already listed as missing.
+  const linted = checked.missing.length === 0 && checked.problems.length === 0 ? lintBody(checked.body, quote, template.slug, lintConfig) : null;
+  const lint = linted ?? { errors: [], warnings: [], required_checked: false };
+  checked.problems.push(...lint.errors);
   checked.problems.unshift(...priced.blockers);
   const file: PricedFile = {
     format: PRICED_FORMAT, status: statusOf(pending, checked.missing, checked.problems), quote,
     template: { slug: template.slug, name: template.name, roles: template.roles, ...templateSource(quote.template) }, priced, services, approvals_pending: pending,
     missing_values: checked.missing, problems: checked.problems, rules_not_read: ruleSet.problems.map((one) => ({ row: one.row, name: one.name, reason: one.reason })), changes_applied: changes.length,
+    quote_hash: engine.quote_hash, approvals_refused: engine.refused, lint_warnings: lint.warnings, lint_scope: scopeOf(linted),
   };
   const dir = outDir(options.out);
   write(dir, "priced_quote.json", `${JSON.stringify(file, null, 2)}\n`);
@@ -204,6 +231,7 @@ export function price(options: { catalogue: string; rules: string; quote: string
     currency: quote.currency, years: priced.years.map((year) => ({ label: year.label, net: year.net })),
     tcv: priced.totals.tcv, acv: priced.totals.acv, effective_discount_percent: priced.totals.effective_discount_percent,
     warnings: priced.warnings.length, problems: checked.problems, rules_skipped: priced.skipped_rules.length, approvals_pending: pending, missing_values: checked.missing, changes_applied: changes.length,
+    quote_hash: engine.quote_hash, approvals_refused: engine.refused, lint_warnings: lint.warnings, lint_scope: file.lint_scope,
   };
 }
 
@@ -226,7 +254,8 @@ function readPriced(path: string): PricedFile {
   return { ...raw, quote: readQuote(raw.quote, "priced_quote.quote"), services: readServices(raw.services, `${path}: services`) };
 }
 
-export function makeDocument(options: { quote: string; template?: string; out: string }): Record<string, unknown> {
+export function makeDocument(options: { quote: string; template?: string; lint?: string; out: string }): Record<string, unknown> {
+  const lintConfig = options.lint === undefined ? DEFAULT_LINT : readLintConfig(options.lint);
   const file = readPriced(options.quote);
   const quote = file.quote;
   // With no --template, the template price.ts recorded (found from any folder), else the quote's own name or path.
@@ -237,7 +266,9 @@ export function makeDocument(options: { quote: string; template?: string; out: s
   // same template by short name or by any path to its file (or its same bytes, if it moved) keeps the quote's copy.
   const own = (options.template === undefined || isPricedTemplate(options.template, file)) && quote.sections !== null;
   const sections = own ? quote.sections! : template.sections;
-  const pending = pendingApprovals(file.priced, quote.approved);
+  // The binding is checked again from the quote and its prices as read, never from a stored hash.
+  const approvals = checkApprovals(quote, file.priced);
+  const pending = approvals.pending;
   const checked = documentCheck(quote, sections, file.priced, file.services);
   const undeclared = sections.flatMap((section) => (section.kind === "signatures" ? section.parties.map((party) => party.role) : [])).filter((role) => !template.roles.some((one) => one.slug === role));
   const signers = template.roles.filter((role) => role.kind === "signer");
@@ -250,15 +281,20 @@ export function makeDocument(options: { quote: string; template?: string; out: s
     ...signers.filter((role) => !quote.signatories.some((one) => one.role === role.slug)).map((role) => `the quote names no signatory for the signer role ${role.slug}`),
     ...signers.filter((role) => !checked.body.includes(`[[signature:${role.slug}]]`)).map((role) => `the document has no signature field for the signer role ${role.slug}`),
   ])];
+  const linted = checked.missing.length === 0 && checked.problems.length === 0 ? lintBody(checked.body, quote, template.slug, lintConfig) : null;
+  const lint = linted ?? { errors: [], warnings: [], required_checked: false };
+  problems.push(...lint.errors.filter((one) => !problems.includes(one)));
   if (pending.length > 0 || checked.missing.length > 0 || problems.length > 0) {
     throw new InputError("the document is refused until every discount over its limit is approved, every template variable has a value and every problem below is fixed", {
-      approvals_pending: pending, missing_values: checked.missing, problems,
+      approvals_pending: pending, missing_values: checked.missing, problems, approvals_refused: approvals.refused,
     });
   }
   const existing = join(options.out, "audit.json");
   if (existsSync(existing) && readAudit(readFileSync(existing, "utf8")).events.some((event) => event.type !== "created")) {
     throw new InputError(`${options.out} holds a document that has signature events; make the new document in another folder`);
   }
+  // The approvals that hold go into the audit; a refused one beside them does not.
+  const held = quote.approved.filter((one) => bindingProblem(one, approvals.quote_hash, quote.start_on) === null);
   const customerName = quote.customer["name"] === undefined ? "" : `: ${quote.customer["name"]}`;
   const title = !own || quote.name === undefined ? `${template.name}${customerName}` : quote.name;
   const date = quote.start_on ?? "2000-01-01";
@@ -279,13 +315,13 @@ export function makeDocument(options: { quote: string; template?: string; out: s
   write(dir, "document.json", manifestText);
   write(dir, "document.sha256", checksumFile({ "document.pdf": manifest.files["document.pdf"], "document.md": manifest.files["document.md"], "document.html": manifest.files["document.html"], "document.json": sha256(manifestText) }));
   // The chain starts here: what was sent for signing, and to whom.
-  const created = { seq: 1, type: "created", quote_id: quote.values["order_number"] ?? quote.name ?? null, quote_sha256: sha256(canonicalJson(quote)), roster: rosterOf(manifest), document_sha256: manifest.files["document.pdf"], manifest_sha256: sha256(manifestText), prev_hash: GENESIS };
+  const created = { seq: 1, type: "created", quote_id: quote.values["order_number"] ?? quote.name ?? null, quote_sha256: sha256(canonicalJson(quote)), roster: rosterOf(manifest), ...(held.length === 0 ? {} : { approvals: held }), document_sha256: manifest.files["document.pdf"], manifest_sha256: sha256(manifestText), prev_hash: GENESIS };
   write(dir, "audit.json", serialiseAudit({ format: AUDIT_FORMAT, consents: {}, events: [{ ...created, hash: eventHash(created as unknown as AuditEvent) } as CreatedEvent] }));
   return {
     ok: true, out: options.out, files: ["document.md", "document.html", "document.pdf", "document.json", "document.sha256", "audit.json"],
     title, template: template.slug, sections_from: own ? "quote" : "template", pages: pdf.pages, document_sha256: manifest.files["document.pdf"],
     signers: template.roles.filter((role) => role.kind === "signer").map((role) => ({ role: role.slug, step: role.step })),
-    replaced_characters: pdf.replaced,
+    replaced_characters: pdf.replaced, lint_warnings: lint.warnings, lint_scope: scopeOf(linted),
   };
 }
 

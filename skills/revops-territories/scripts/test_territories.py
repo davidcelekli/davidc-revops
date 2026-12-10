@@ -730,7 +730,7 @@ class EndToEnd(unittest.TestCase):
         row = next(o for o in seg["options"] if o["scope"] == "size_band = Enterprise" and o["dimension"] == "industry")
         wr = row["outcomes"]["win_rate"]["by_group"]
         self.assertEqual(max(wr, key=wr.get), "Fintech")
-        for scope in ("size_band = SMB", "size_band = Mid-market"):
+        for scope in ("size_band = Startups", "size_band = Mid-market"):
             row = next(o for o in seg["options"] if o["scope"] == scope and o["dimension"] == "industry")
             self.assertNotEqual(row["outcomes"]["win_rate"]["verdict"], "separates", scope)
 

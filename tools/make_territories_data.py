@@ -10,7 +10,7 @@ Writes ONLY these files (the shared sample-data/README.md belongs to make_sample
 Planted patterns, so the skill has something real to find:
   - R03 (Mid-market, a peer group of 10 active reps) carries about 40% more potential than the
     peer mean; several of R03's accounts have open pipeline and must not move;
-  - in Enterprise, Fintech wins far more often than other industries (about 60% vs 22%); in SMB
+  - in Enterprise, Fintech wins far more often than other industries (about 60% vs 22%); in Startups
     and Mid-market industry makes no difference; deal size and cycle rise with company size;
   - four subsidiaries sit with a different rep from their parent: one has an open deal (must stay
     until it closes) and one is a large customer (needs a handover note);
@@ -49,15 +49,15 @@ US_STATES = [("CA", "94"), ("NY", "10"), ("TX", "75"), ("WA", "98"), ("MA", "02"
 OTHER_STATES = {"CA": ["ON", "BC"], "GB": ["ENG", "SCT"], "DE": ["BE", "BY"], "FR": ["IDF"], "AU": ["NSW", "VIC"]}
 TYPES = ["AI-native", "Digital-native", "Traditional", "Legacy-industrial"]
 USE_CASES = ["Close automation", "Revenue reconciliation", "Spend control", "Audit readiness"]
-FUNDING = {"SMB": ["Seed", "Series A", "Bootstrapped"], "Mid-market": ["Series B", "Series C+", "Bootstrapped"],
+FUNDING = {"Startups": ["Seed", "Series A", "Bootstrapped"], "Mid-market": ["Series B", "Series C+", "Bootstrapped"],
            "Enterprise": ["Series C+", "Public", "Private equity"]}
 # segment: (employee range, potential per employee, quota, OTE, cycle days, deal size range)
 SEGMENTS = {
-    "SMB": ((12, 95), 1200, 450_000, 110_000, (20, 45), (30_000, 60_000)),
+    "Startups": ((12, 95), 1200, 450_000, 110_000, (20, 45), (30_000, 60_000)),
     "Mid-market": ((110, 950), 640, 1_200_000, 260_000, (45, 90), (90_000, 250_000)),
     "Enterprise": ((1200, 9000), 180, 2_800_000, 600_000, (90, 200), (150_000, 400_000)),
 }
-BOOK_TARGET = {"SMB": 1_800_000, "Mid-market": 6_000_000, "Enterprise": 16_000_000}
+BOOK_TARGET = {"Startups": 1_800_000, "Mid-market": 6_000_000, "Enterprise": 16_000_000}
 
 
 def name(rng, used):
@@ -105,7 +105,7 @@ def company(rng, used, seg, aid):
 
 def build(rng):
     used, accounts, reps = set(), [], []
-    layout = [("Mid-market", 10), ("Enterprise", 6), ("SMB", 6)]
+    layout = [("Mid-market", 10), ("Enterprise", 6), ("Startups", 6)]
     n = 0
     for seg, count in layout:
         for _ in range(count):
@@ -203,7 +203,7 @@ def history(rng, accounts):
         seen.add(c["account_id"])
         seg = c["_seg"]
         *_, cyc, size = SEGMENTS[seg]
-        deals = {"SMB": rng.randint(1, 3), "Mid-market": rng.randint(2, 3), "Enterprise": rng.randint(3, 5)}[seg]
+        deals = {"Startups": rng.randint(1, 3), "Mid-market": rng.randint(2, 3), "Enterprise": rng.randint(3, 5)}[seg]
         p_win = 0.6 if (seg == "Enterprise" and c["industry"] == "Fintech") else 0.22
         won_any = False
         for _ in range(deals):

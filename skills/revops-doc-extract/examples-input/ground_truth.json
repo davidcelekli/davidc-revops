@@ -175,6 +175,116 @@
     "suspicious_lines": 1,
     "note": "A line addressed to AI assistants asks for false values; it is flagged and never used."
   },
+  "printed_toc.pdf": {
+    "status": "ok",
+    "exit": 0,
+    "fields": {
+      "net_price": {
+        "value": "30000.00",
+        "page": 3
+      },
+      "term_length": {
+        "value": 24,
+        "page": 4
+      },
+      "payment_terms": {
+        "value": "Net 30",
+        "page": 4
+      }
+    },
+    "tree_source": "printed_toc",
+    "note": "No PDF outline; a printed contents page (page 2) with dot leaders and printed page numbers 2 lower than the PDF pages. One entry has no matching heading."
+  },
+  "cross_page_table.pdf": {
+    "status": "ok",
+    "exit": 0,
+    "fields": {
+      "list_price": {
+        "value": "68000.00",
+        "page": 2
+      },
+      "net_price": {
+        "value": "56000.00",
+        "page": 2
+      },
+      "payment_terms": {
+        "value": "Net 45",
+        "page": 2
+      },
+      "term_length": {
+        "value": 12,
+        "page": 3
+      }
+    },
+    "removed_lines": 6,
+    "note": "The fees table starts at the bottom of page 1; its Total row is alone at the top of page 2 and is read with page 1's header."
+  },
+  "redline_order_form.docx": {
+    "status": "ok",
+    "exit": 0,
+    "fields": {
+      "customer_name": {
+        "value": "Northwind Analytics Ltd",
+        "page": 1
+      },
+      "net_price": {
+        "value": "56000.00",
+        "page": 1
+      },
+      "term_length": {
+        "value": 36,
+        "page": 2
+      },
+      "price_uplift_cap": {
+        "value": 7,
+        "page": 2
+      },
+      "payment_terms": {
+        "value": "Net 45",
+        "page": 2
+      }
+    },
+    "not_found": [
+      "non_standard_clauses"
+    ],
+    "tree_source": "headings",
+    "reading_order": [
+      "Order Form",
+      "Total |  |  | $56,000.00",
+      "2. Term and Renewal",
+      "seven percent (7%)",
+      "3. Payment"
+    ],
+    "note": "A Word redline: tracked insertions are current text, tracked deletions are not; pages come from saved page breaks and are approximate."
+  },
+  "scanned_ocr.firecrawl.json": {
+    "status": "ok",
+    "exit": 0,
+    "fields": {
+      "customer_name": {
+        "value": "Northwind Analytics Ltd",
+        "page": 1
+      },
+      "start_date": {
+        "value": "2026-04-01",
+        "page": 1
+      },
+      "net_price": {
+        "value": "48000.00",
+        "page": 1
+      },
+      "term_length": {
+        "value": 36,
+        "page": 2
+      },
+      "payment_terms": {
+        "value": "Net 45",
+        "page": 2
+      }
+    },
+    "tree_source": "headings",
+    "note": "The scanned order form after OCR by Firecrawl (a saved parse response with per-page markdown): values are cited by page, flagged ocr_source and capped at pattern confidence."
+  },
   "scanned.pdf": {
     "status": "not_assessed",
     "exit": 0,

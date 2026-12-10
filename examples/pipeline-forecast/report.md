@@ -29,24 +29,50 @@ Not assessed (input missing):
 
 ## Win rate
 
-- Narrow (won / won + lost): **26%** by count, 23% by value (150 won, 418 lost).
-- Broad (counting 168 no-decisions): **20%** by count, 19% by value.
+- Narrow (won / won + lost): **26%** by count (95% CI 23%-30%, n=568), 23% by value (150 won, 418 lost).
+- Broad (counting 168 no-decisions): **20%** by count (95% CI 18%-23%, n=736), 19% by value.
+- Intervals are 95% Wilson intervals on the count; under 30 deals a rate is marked small sample.
 - Used below: the **broad** rate. No-decisions use up pipeline, so leaving them out flatters coverage.
 - Median won cycle: 57 days.
 
+## Losses by reason
+
+Every deal closed lost from 2024-10-18 to 2026-11-14 (1188 deals, $67,962,500). Full table, with each reason's share by segment, source and owner against the rest: `losses_by_reason.csv`.
+
+| Reason | Lost | Amount | Share |
+|---|---|---|---|
+| No decision | 353 | $18,553,600 | 353 of 1188 (30%) |
+| Lost to competitor | 343 | $19,926,000 | 343 of 1188 (29%) |
+| Timing | 180 | $10,668,500 | 180 of 1188 (15%) |
+| Price | 159 | $9,627,400 | 159 of 1188 (13%) |
+| Missing feature | 153 | $9,187,000 | 153 of 1188 (13%) |
+
+Reasons that stand out in one group (share of that group's losses vs everywhere else, two-proportion test p<0.05, groups with 30+ losses). A question to look into, not a cause:
+
+- Owner R08: Timing is 35 of 149 losses (23%) vs 145 of 1039 elsewhere (14%).
+
 ## Stage conversion
 
-From 736 deals closed in the window that have stage history. 'Reached' counts deals that entered the stage or any later one, so a skipped stage doesn't break the funnel. Stages with under 30 closed deals are indicative only.
+From 736 deals closed in the window that have stage history. 'Reached' counts deals that entered the stage or any later one, so a skipped stage doesn't break the funnel. Stages with under 30 closed deals are indicative only. Rates show their 95% Wilson interval; n is the Reached column. Median days uses completed visits of closed deals (the aging cutoffs use it); 'incl. open' is a Kaplan-Meier estimate that also counts deals still in the stage today, so it is longer when deals sit.
 
-| Stage | Reached | Entered | Skipped | To next | Win probability | Median days | Trusted |
-|---|---|---|---|---|---|---|---|
-| Discovery | 736 | 736 | 0% | 64% | 20% | 14 | yes |
-| Qualified | 475 | 475 | 0% | 78% | 32% | 7 | yes |
-| Demo scheduled | 369 | 369 | 0% | 73% | 41% | 7 | yes |
-| Proposal sent | 270 | 270 | 0% | 73% | 56% | 8 | yes |
-| Security review | 196 | 27 | 88% | 98% | 76% | 10 | yes |
-| Negotiation | 192 | 192 | 0% | 86% | 78% | 7 | yes |
-| Contract sent | 165 | 165 | - | - | 91% | 10 | yes |
+| Stage | Reached | Entered | Skipped | To next | Win probability | Median days | Median incl. open | P75 incl. open | Trusted |
+|---|---|---|---|---|---|---|---|---|---|
+| Discovery | 736 | 736 | 0% | 64% (61%-68%) | 20% (18%-23%) | 14 | 14 | 22 | yes |
+| Qualified | 475 | 475 | 0% | 78% (74%-81%) | 32% (28%-36%) | 7 | 8 | 14 | yes |
+| Demo scheduled | 369 | 369 | 0% | 73% (68%-77%) | 41% (36%-46%) | 7 | 9 | 16 | yes |
+| Proposal sent | 270 | 270 | 0% | 73% (67%-78%) | 56% (50%-61%) | 8 | 9 | 18 | yes |
+| Security review | 196 | 27 | 88% | 98% (95%-99%) | 76% (70%-82%) | 10 | 11 | 16 | yes |
+| Negotiation | 192 | 192 | 0% | 86% (80%-90%) | 78% (72%-83%) | 7 | 10 | 19 | yes |
+| Contract sent | 165 | 165 | - | - | 91% (86%-94%) | 10 | 11 | 19 | yes |
+
+## Won vs lost stage paths
+
+Deals closed in the window, compared over the same early window: their first 3 stage entries (150 won, 120 lost). Only deals with 4+ entries count, so the stage a deal closed from never enters the window; 466 shorter paths are left out. Share = deals that made the move. Full table: `stage_path_diff.csv`. Associated with winning, not proof it causes it.
+
+| Move | Won | Lost | Difference | p |
+|---|---|---|---|---|
+| Discovery -> Qualified | 100% (98%-100%) | 100% (97%-100%) | 0% | 1.00 |
+| Qualified -> Demo scheduled | 100% (98%-100%) | 100% (97%-100%) | 0% | 1.00 |
 
 ## Coverage
 
@@ -67,12 +93,12 @@ By rep, 2027-Q1: R01 0.6x; R02 0.0x; R03 0.1x; R04 0.3x; R05 0.6x; R06 0.1x; R07
 
 Win rate by source (broad rate, deals closed 2025-Q4 to 2026-Q3); sources with under 10 closed deals are shown as too few. Sources differ in deal size, segment and cycle, so a gap here is a question to look into, not proof one source is better.
 
-| Source | Closed n | Win rate | By value |
+| Source | Closed n | Win rate (95% CI) | By value |
 |---|---|---|---|
-| Event | 132 | 28% | 29% |
-| Inbound | 301 | 19% | 18% |
-| Outbound | 146 | 14% | 12% |
-| Partner | 155 | 22% | 18% |
+| Event | 132 | 28% (21%-36%) | 29% |
+| Inbound | 301 | 19% (15%-24%) | 18% |
+| Outbound | 146 | 14% (9%-20%) | 12% |
+| Partner | 155 | 22% (16%-29%) | 18% |
 | Referral | 2 | too few | - |
 
 Open pipeline by source (coverage = that source's open pipeline / the quarter's target, so the rows add up to total coverage):
@@ -88,7 +114,7 @@ Open pipeline by segment (coverage = that segment's open pipeline / the quarter'
 |---|---|---|---|---|---|---|
 | Enterprise | $1,980,200 | 40% | 0.7x | $657,500 | 53% | 0.2x |
 | Mid-market | $2,397,300 | 48% | 0.8x | $453,100 | 36% | 0.1x |
-| SMB | $619,000 | 12% | 0.2x | $136,600 | 11% | 0.0x |
+| Startups | $619,000 | 12% | 0.2x | $136,600 | 11% | 0.0x |
 
 - **Inbound holds 83% of all open pipeline**, above the 60% flag: coverage depends on one source.
 
@@ -96,12 +122,12 @@ Open pipeline by segment (coverage = that segment's open pipeline / the quarter'
 
 Velocity = open deals x average won deal x win rate / median cycle days. Segments with under 10 closed deals are not scored.
 
-| Segment | Open deals | Avg won deal | Win rate | Cycle days | Closed n | $ per day |
+| Segment | Open deals | Avg won deal | Win rate (95% CI) | Cycle days | Closed n | $ per day |
 |---|---|---|---|---|---|---|
-| all | 137 | $52,056 | 20% | 57 | 736 | $25,499 |
-| Enterprise | 17 | $172,070 | 18% | 119 | 130 | $4,348 |
-| Mid-market | 68 | $52,053 | 19% | 73 | 262 | $9,441 |
-| SMB | 52 | $15,738 | 22% | 47 | 344 | $3,846 |
+| all | 137 | $52,056 | 20% (18%-23%) | 57 | 736 | $25,499 |
+| Enterprise | 17 | $172,070 | 18% (12%-25%) | 119 | 130 | $4,348 |
+| Mid-market | 68 | $52,053 | 19% (15%-25%) | 73 | 262 | $9,441 |
+| Startups | 52 | $15,738 | 22% (18%-27%) | 47 | 344 | $3,846 |
 
 Net new pipeline (created minus lost in the quarter; wins are conversion, not removal):
 
@@ -116,8 +142,9 @@ Net new pipeline (created minus lost in the quarter; wins are conversion, not re
 ## Aging and slippage
 
 - Aging (days in current stage vs the stage median from 10+ completed visits, by segment where it has 10+): 23 open deals at 2x the median or more, 9 more at 1.5x.
+- Time to win (Kaplan-Meier: 150 won deals closed in the window, plus 137 open deals counted as not won yet at their age today; lost deals left out): median 89 days, P75 136 days (n=287). The won-only median is 57 days. The won-only median runs short, because deals that have waited a long time are not in it; this one runs long to the extent today's open deals will be lost. The aging cutoffs still use completed visits; the stage table shows both.
 - Slippage (dated: snapshots and close-date history; push count and first close date for deals without history (approximate)): 8 open deals pushed 3+ weeks or out of the quarter (8 out of the quarter); 8 pushed 3+ times.
-- In your closed history, pushed deals won 20% (n=154) vs 20% for the rest (n=582): no clear difference in your data (two-proportion test, p=0.93; a difference counts at p<0.05).
+- In your closed history, pushed deals won 20% (95% CI 15%-27%, n=154) vs 20% for the rest (95% CI 17%-24%, n=582): no clear difference in your data (two-proportion test, p=0.93; a difference counts at p<0.05).
 - 69% of close-date pushes (811 of 1168) have no reason in the close-date history.
 
 Waterfall for 2026-Q4, 2026-10-05 to 2026-11-30 (deals created and closed inside the period count in New and in Won or Lost):
@@ -139,10 +166,12 @@ Waterfall for 2026-Q4, 2026-10-05 to 2026-11-30 (deals created and closed inside
 | stage-weighted | $4,652,746 | 92 | closed won + each open deal x its stage's historical win probability (from your stage history) |
 | category-weighted | $3,956,154 | 92 | closed won + each open deal x its forecast category's historical close rate |
 | historical conversion | $2,313,647 | 92 | closed won + open pipeline x the share of open pipeline at the same point in 4 past quarter(s) that closed won that quarter |
+| simulated (P50) | $4,661,900 | 92 | closed won + 10,000 seeded runs (seed 7) in which each open deal wins with its stage's historical win probability; P10 $4,237,900, P90 $5,067,000; not back-tested; not in the point estimate |
 
 - Range: **$4,280,000** (commit) to **$5,645,900** (best case).
 - Point estimate: **$3,956,154**, the median of 3 model method(s); they span $2,313,647 to $4,652,746. Rates come from 736 deals closed in 2025-Q4 to 2026-Q3.
 - The model point is **below the commit roll-up**. The models and the reps disagree; that gap is the forecast conversation for this quarter, deal by deal, before either number is sent up.
+- Simulated range: P10 **$4,237,900**, P50 $4,661,900, P90 **$5,067,000** (10,000 runs, seed 7; each open deal wins with its stage's historical win probability). It assumes every open deal either wins in the period or not at all, so it ignores slippage and runs high late in a quarter. Not back-tested: the skill has no back-test yet, so treat P10-P90 as the spread the rates imply, not a calibrated interval. It is not part of the point estimate.
 - The rep call is $235,546 above the model point.
 - Commit deals driving the gap (amount x (1 - stage win probability)): OP01555 Account 630 $227,000 at Proposal sent (56%); OP01619 Account 396 $212,300 at Negotiation (78%); OP01567 Account 119 $69,600 at Demo scheduled (41%); OP01559 Account 399 $187,300 at Negotiation (78%); OP01540 Account 563 $180,200 at Negotiation (78%).
 
@@ -157,15 +186,17 @@ Waterfall for 2026-Q4, 2026-10-05 to 2026-11-30 (deals created and closed inside
 | stage-weighted | $533,812 | 20 | closed won + each open deal x its stage's historical win probability (from your stage history) |
 | category-weighted | $265,451 | 20 | closed won + each open deal x its forecast category's historical close rate |
 | historical conversion | $273,215 | 20 | closed won + open pipeline x the share of open pipeline at the same point in 4 past quarter(s) that closed won that quarter |
+| simulated (P50) | $532,600 | 20 | closed won + 10,000 seeded runs (seed 7) in which each open deal wins with its stage's historical win probability; P10 $273,100, P90 $783,400; not back-tested; not in the point estimate |
 
 - Range: **$135,400** (commit) to **$559,900** (best case).
 - Point estimate: **$273,215**, the median of 3 model method(s); they span $265,451 to $533,812. Rates come from 736 deals closed in 2025-Q4 to 2026-Q3.
+- Simulated range: P10 **$273,100**, P50 $532,600, P90 **$783,400** (10,000 runs, seed 7; each open deal wins with its stage's historical win probability). It assumes every open deal either wins in the period or not at all, so it ignores slippage and runs high late in a quarter. Not back-tested: the skill has no back-test yet, so treat P10-P90 as the spread the rates imply, not a calibrated interval. It is not part of the point estimate.
 
 ## Commit quality
 
-- Commit deals closed at **72%** (n=145; category at last snapshot before close). Below the 90% a commit should close at.
-- By rep (10+ closed commit deals): R01 46% (n=11), R02 70% (n=20), R03 71% (n=21), R04 60% (n=10), R05 71% (n=24), R06 74% (n=19), R07 80% (n=20), R08 85% (n=20).
-- Close rate by category: best case 40% (n=116), commit 72% (n=145), pipeline 0% (n=475).
+- Commit deals closed at **72%** (95% CI 64%-78%, n=145; category at last snapshot before close). Below the 90% a commit should close at.
+- By rep (10+ closed commit deals): R01 46% (95% CI 21%-72%, n=11; small sample), R02 70% (95% CI 48%-85%, n=20; small sample), R03 71% (95% CI 50%-86%, n=21; small sample), R04 60% (95% CI 31%-83%, n=10; small sample), R05 71% (95% CI 51%-85%, n=24; small sample), R06 74% (95% CI 51%-88%, n=19; small sample), R07 80% (95% CI 58%-92%, n=20; small sample), R08 85% (95% CI 64%-95%, n=20; small sample).
+- Close rate by category: best case 40% (95% CI 31%-49%, n=116), commit 72% (95% CI 64%-78%, n=145), pipeline 0% (95% CI 0%-1%, n=475).
 
 ## Deal risks
 
@@ -188,16 +219,18 @@ Accuracy = 1 - |actual - forecast| / actual; bias = (forecast - actual) / actual
 
 A rep is flagged only with 3+ quarters, a mean bias beyond 10%, and the same direction every quarter or a 95% interval that excludes zero.
 
-| Rep | Quarters | Accuracy | Bias | 95% interval | WAPE | Verdict |
-|---|---|---|---|---|---|---|
-| R01 | 4 | 94% | 0% | -12% to +11% | 6% | within the bias limit |
-| R02 | 4 | 93% | -6% | -14% to +3% | 8% | within the bias limit |
-| R03 | 4 | 96% | +2% | -6% to +10% | 5% | within the bias limit |
-| R04 | 4 | 97% | -2% | -9% to +5% | 2% | within the bias limit |
-| R05 | 4 | 66% | +34% | +26% to +41% | 35% | over-optimistic |
-| R06 | 4 | 95% | 0% | -11% to +10% | 6% | within the bias limit |
-| R07 | 4 | 95% | -2% | -12% to +9% | 4% | within the bias limit |
-| R08 | 4 | 93% | -4% | -14% to +6% | 7% | within the bias limit |
+Tracking signal = sum of (call - actual) / mean absolute error, over the same quarters; beyond ±4 it is flagged. It can't exceed the number of quarters, so a flag needs 5+ quarters.
+
+| Rep | Quarters | Accuracy | Bias | 95% interval | WAPE | Tracking signal | Verdict |
+|---|---|---|---|---|---|---|---|
+| R01 | 4 | 94% | 0% | -12% to +11% | 6% | -0.6 | within the bias limit |
+| R02 | 4 | 93% | -6% | -14% to +3% | 8% | -3.6 | within the bias limit |
+| R03 | 4 | 96% | +2% | -6% to +10% | 5% | +2.3 | within the bias limit |
+| R04 | 4 | 97% | -2% | -9% to +5% | 2% | -3.7 | within the bias limit |
+| R05 | 4 | 66% | +34% | +26% to +41% | 35% | +4.0 | over-optimistic |
+| R06 | 4 | 95% | 0% | -11% to +10% | 6% | -0.7 | within the bias limit |
+| R07 | 4 | 95% | -2% | -12% to +9% | 4% | -1.7 | within the bias limit |
+| R08 | 4 | 93% | -4% | -14% to +6% | 7% | -3.2 | within the bias limit |
 
 Team bias +2%, team accuracy 98%. Team numbers can look fine while individual reps are far off, so read the rows.
 

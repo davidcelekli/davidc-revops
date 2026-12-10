@@ -43,7 +43,7 @@ STAGES = ["Discovery", "Qualified", "Demo scheduled", "Proposal sent", "Security
 PASS = {"Discovery": 0.66, "Qualified": 0.80, "Demo scheduled": 0.72, "Proposal sent": 0.76,
         "Security review": 0.85, "Negotiation": 0.86, "Contract sent": 0.92}
 SEGMENTS = {  # segment: (share, amount range, cycle days range)
-    "SMB": (0.45, (8000, 25000), (30, 60)),
+    "Startups": (0.45, (8000, 25000), (30, 60)),
     "Mid-market": (0.38, (25000, 80000), (50, 100)),
     "Enterprise": (0.17, (80000, 260000), (90, 170)),
 }
@@ -69,7 +69,7 @@ def pick_segment(rng):
         acc += share
         if r <= acc:
             return s
-    return "SMB"
+    return "Startups"
 
 
 def path(rng, segment):

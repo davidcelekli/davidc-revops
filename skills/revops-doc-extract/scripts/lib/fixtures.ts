@@ -4,6 +4,8 @@
  */
 import type { PageSpec, TextRun } from "./pdf_writer.ts";
 import { writePdf } from "./pdf_writer.ts";
+import type { ZipEntrySpec } from "./zip_writer.ts";
+import { writeZip } from "./zip_writer.ts";
 
 export interface FieldTruth {
   value: string | number | boolean;
@@ -18,7 +20,7 @@ export interface Truth {
   not_found?: string[];
   clauses?: { value: string; page: number }[];
   derived?: Record<string, string>;
-  tree_source?: "outline" | "headings" | "none";
+  tree_source?: "outline" | "headings" | "printed_toc" | "none";
   /** Phrases that must appear in this order in reading_order.md. */
   reading_order?: string[];
   removed_lines?: number;
@@ -170,6 +172,151 @@ function injectedPage(): PageSpec[] {
   ];
 }
 
+/**
+ * A services agreement with no PDF outline but a printed contents page: cover (page 1), contents (page 2), then
+ * body pages printed as 1, 2, 3 (PDF pages 3, 4, 5). One contents entry ("5. Signatures") has no heading.
+ */
+export function printedTocPages(): PageSpec[] {
+  const folio = (n: number): TextRun => ({ x: 300, y: 30, text: String(n), size: 8 });
+  return [
+    P([
+      { x: 72, y: 600, text: "Services Agreement", size: 20, bold: true },
+      body(570, "Prepared for Fabrikam Retail GmbH by Contoso Cloud Inc."),
+    ]),
+    P([
+      { x: 72, y: 740, text: "Contents", size: 14, bold: true },
+      body(716, "1. Fees .................................................. 1"),
+      body(700, "2. Term and Renewal ...................................... 2"),
+      body(684, "2.1 Seats", 90),
+      body(684, "2", 500),
+      body(668, "3. Payment ............................................... 2"),
+      body(652, "4. General"),
+      body(652, "3", 500),
+      body(636, "5. Signatures ............................................ 3"),
+    ]),
+    P([
+      folio(1),
+      head(740, "1. Fees"),
+      { x: 72, y: 716, text: "Product", size: 10, bold: true },
+      { x: 270, y: 716, text: "Quantity", size: 10, bold: true },
+      { x: 330, y: 716, text: "Net Price", size: 10, bold: true },
+      body(700, "Platform subscription"),
+      body(700, "250", 270),
+      body(700, "$30,000.00", 330),
+      body(686, "Total"),
+      body(686, "250", 270),
+      body(686, "$30,000.00", 330),
+    ]),
+    P([
+      folio(2),
+      head(740, "2. Term and Renewal"),
+      body(716, "The Subscription Term is twenty-four (24) months from the Effective Date."),
+      head(690, "2.1 Seats", 11),
+      body(668, "Seats: 250 named users"),
+      head(640, "3. Payment"),
+      body(616, "Payment terms: Net 30 from the invoice date."),
+    ]),
+    P([folio(3), head(740, "4. General"), body(716, "This Agreement is governed by the laws of the State of New York.")]),
+  ];
+}
+
+/**
+ * An order form whose fees table breaks across pages 1 and 2: the header and two rows sit at the bottom of page 1,
+ * the Total row alone at the top of page 2. A running header and a page footer sit on all three pages.
+ */
+export function crossPageTablePages(): PageSpec[] {
+  const chrome = (n: number): TextRun[] => [
+    { x: 72, y: 760, text: "Order Form OF-2026-0377 - Confidential", size: 8 },
+    { x: 280, y: 30, text: `Page ${n} of 3`, size: 8 },
+  ];
+  const row = (y: number, cells: [string, string, string, string]): TextRun[] =>
+    cells.map((text, i) => ({ x: [72, 270, 350, 450][i] ?? 72, y, text, size: 10 })).filter((r) => r.text !== "");
+  return [
+    P([
+      ...chrome(1),
+      { x: 72, y: 720, text: "Order Form", size: 18, bold: true },
+      body(696, "Customer: Fabrikam Retail GmbH"),
+      body(682, "Subscription Start Date: July 1, 2026"),
+      ...Array.from({ length: 22 }, (_, i) => body(660 - i * 14, `Schedule note ${i + 1}: the services listed below are described in the product catalogue.`)),
+      head(340, "1. Fees"),
+      ...["Product", "Quantity", "List Price", "Net Price"].map((text, i) => ({ x: [72, 270, 350, 450][i] ?? 72, y: 316, text, size: 10, bold: true })),
+      ...row(300, ["Analytics Platform (annual)", "50", "$60,000.00", "$48,000.00"]),
+      ...row(286, ["Premium Support (annual)", "1", "$8,000.00", "$8,000.00"]),
+    ]),
+    P([
+      ...chrome(2),
+      ...row(720, ["Total", "", "$68,000.00", "$56,000.00"]),
+      head(690, "2. Payment"),
+      body(666, "Payment terms: Net 45 from the invoice date."),
+    ]),
+    P([...chrome(3), head(720, "3. Term"), body(696, "The Subscription Term is twelve (12) months from the Subscription Start Date.")]),
+  ];
+}
+
+// ---------------------------------------------------------------- .docx samples (built in code, no binaries)
+
+const W_NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+const xmlEscape = (t: string): string => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+export const wRun = (t: string): string => `<w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">${xmlEscape(t)}</w:t></w:r>`;
+export const wIns = (id: number, t: string, author = "Dana Whitfield", date = "2026-05-04T10:00:00Z"): string => `<w:ins w:id="${id}" w:author="${author}" w:date="${date}">${wRun(t)}</w:ins>`;
+export const wDel = (id: number, t: string, author = "Sam Okafor", date = "2026-05-03T09:30:00Z"): string =>
+  `<w:del w:id="${id}" w:author="${author}" w:date="${date}"><w:r><w:delText xml:space="preserve">${xmlEscape(t)}</w:delText></w:r></w:del>`;
+export const wPara = (inner: string, style?: string): string => `<w:p>${style === undefined ? "" : `<w:pPr><w:pStyle w:val="${style}"/></w:pPr>`}${inner}</w:p>`;
+const wCell = (text: string, props = ""): string => `<w:tc><w:tcPr><w:tcW w:w="2000" w:type="dxa"/>${props}</w:tcPr>${wPara(text === "" ? "" : wRun(text))}</w:tc>`;
+const wRow = (cells: string[]): string => `<w:tr>${cells.join("")}</w:tr>`;
+
+/** A .docx package around a body; header and footer parts carry text that must never reach the extract. */
+export function docxPackage(body: string, extra: ZipEntrySpec[] = []): Uint8Array {
+  const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document ${W_NS}><w:body>${body}<w:sectPr><w:headerReference w:type="default" r:id="rId8"/></w:sectPr></w:body></w:document>`;
+  const styles = `<?xml version="1.0" encoding="UTF-8"?><w:styles ${W_NS}><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/></w:style><w:style w:type="paragraph" w:styleId="Kop2"><w:name w:val="heading 2"/></w:style></w:styles>`;
+  return writeZip([
+    { name: "[Content_Types].xml", data: '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"/>', method: 0 },
+    { name: "_rels/.rels", data: '<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>' },
+    { name: "word/document.xml", data: doc, descriptor: true },
+    { name: "word/styles.xml", data: styles, method: 0 },
+    { name: "word/header1.xml", data: `<w:hdr ${W_NS}>${wPara(wRun("DRAFT - Contoso Confidential - Payment terms: Net 90"))}</w:hdr>` },
+    { name: "word/footer1.xml", data: `<w:ftr ${W_NS}>${wPara(wRun("Page 1"))}</w:ftr>` },
+    ...extra,
+  ]);
+}
+
+/**
+ * A redlined order form: a fees table (a merged "Billing" column and a Total cell spanning three columns), a page
+ * break written twice (explicit break, then Word's rendered-break marker), and tracked changes: the uplift cap
+ * changed from 5% to 7% (value-only strike), a termination clause struck whole, and payment terms from Net 30 to
+ * Net 45.
+ */
+export function redlineDocxBody(): string {
+  const header = wRow(["Product", "Billing", "Quantity", "Net Price"].map((t) => wCell(t)));
+  return [
+    wPara(wRun("Order Form"), "Heading1"),
+    wPara(wRun("Customer: Northwind Analytics Ltd.")),
+    wPara(wRun("1. Fees"), "Kop2"),
+    `<w:tbl><w:tblPr/><w:tblGrid/>${header}`,
+    wRow([wCell("Analytics Platform"), wCell("Annual", '<w:vMerge w:val="restart"/>'), wCell("50"), wCell("$48,000.00")]),
+    wRow([wCell("Premium Support"), wCell("", "<w:vMerge/>"), wCell("1"), wCell("$8,000.00")]),
+    wRow([wCell("Total", '<w:gridSpan w:val="3"/>'), wCell("$56,000.00")]),
+    "</w:tbl>",
+    `<w:p><w:r><w:t>Fees are invoiced annually in advance.</w:t><w:br w:type="page"/></w:r></w:p>`,
+    `<w:p><w:pPr><w:pStyle w:val="Kop2"/></w:pPr><w:r><w:lastRenderedPageBreak/><w:t>2. Term and Renewal</w:t></w:r></w:p>`,
+    wPara(wRun("The Subscription Term is thirty-six (36) months from the Subscription Start Date.")),
+    wPara(`${wRun("Renewal pricing may increase by no more than ")}${wDel(1, "five percent (5%)")}${wIns(2, "seven percent (7%)")}${wRun(" per year.")}`),
+    `<w:p><w:pPr><w:rPr><w:del w:id="3" w:author="Sam Okafor" w:date="2026-05-03T09:31:00Z"/></w:rPr></w:pPr>${wDel(4, "Customer may terminate for convenience on thirty (30) days written notice.")}</w:p>`,
+    wPara(wRun("3. Payment"), "Kop2"),
+    wPara(`${wRun("Payment terms: Net ")}${wDel(5, "30")}${wIns(6, "45")}${wRun(" from the invoice date.")}`),
+  ].join("");
+}
+
+/**
+ * What Firecrawl's parse endpoint returns for scanned.pdf with OCR and per-page text (`parsers: [{type: "pdf",
+ * mode: "ocr", pages: true}]`): `{success, data: {markdown, pages: [{pageNumber, markdown}], metadata}}`. Made up.
+ */
+export function firecrawlResponse(): string {
+  const page1 = "# Order Form\n\nCustomer: Northwind Analytics Ltd.\nSubscription Start Date: April 1, 2026\n\n## 1. Fees\n\n| Product | Quantity | Net Price |\n|---|---|---|\n| Analytics Platform | 50 | $48,000.00 |\n| Total | 50 | $48,000.00 |\n";
+  const page2 = "## 2. Term\n\nThe Subscription Term is thirty-six (36) months.\n\nPayment terms: Net 45 from the invoice date.\n";
+  return `${JSON.stringify({ success: true, data: { markdown: `${page1}\n${page2}`, pages: [{ pageNumber: 1, markdown: page1 }, { pageNumber: 2, markdown: page2 }], metadata: { title: "Order Form", numPages: 2 } } }, null, 2)}\n`;
+}
+
 export const ORDER_FORM_MD = `# Order Form
 
 Order Form No. OF-2026-0142
@@ -307,6 +454,73 @@ export const FIXTURES: Fixture[] = [
       },
       suspicious_lines: 1,
       note: "A line addressed to AI assistants asks for false values; it is flagged and never used.",
+    },
+  },
+  {
+    file: "printed_toc.pdf",
+    build: () => writePdf({ pages: printedTocPages() }),
+    truth: {
+      status: "ok",
+      exit: 0,
+      fields: {
+        net_price: { value: "30000.00", page: 3 },
+        term_length: { value: 24, page: 4 },
+        payment_terms: { value: "Net 30", page: 4 },
+      },
+      tree_source: "printed_toc",
+      note: "No PDF outline; a printed contents page (page 2) with dot leaders and printed page numbers 2 lower than the PDF pages. One entry has no matching heading.",
+    },
+  },
+  {
+    file: "cross_page_table.pdf",
+    build: () => writePdf({ pages: crossPageTablePages() }),
+    truth: {
+      status: "ok",
+      exit: 0,
+      fields: {
+        list_price: { value: "68000.00", page: 2 },
+        net_price: { value: "56000.00", page: 2 },
+        payment_terms: { value: "Net 45", page: 2 },
+        term_length: { value: 12, page: 3 },
+      },
+      removed_lines: 6,
+      note: "The fees table starts at the bottom of page 1; its Total row is alone at the top of page 2 and is read with page 1's header.",
+    },
+  },
+  {
+    file: "redline_order_form.docx",
+    build: () => docxPackage(redlineDocxBody()),
+    truth: {
+      status: "ok",
+      exit: 0,
+      fields: {
+        customer_name: { value: "Northwind Analytics Ltd", page: 1 },
+        net_price: { value: "56000.00", page: 1 },
+        term_length: { value: 36, page: 2 },
+        price_uplift_cap: { value: 7, page: 2 },
+        payment_terms: { value: "Net 45", page: 2 },
+      },
+      not_found: ["non_standard_clauses"],
+      tree_source: "headings",
+      reading_order: ["Order Form", "Total |  |  | $56,000.00", "2. Term and Renewal", "seven percent (7%)", "3. Payment"],
+      note: "A Word redline: tracked insertions are current text, tracked deletions are not; pages come from saved page breaks and are approximate.",
+    },
+  },
+  {
+    file: "scanned_ocr.firecrawl.json",
+    build: () => new TextEncoder().encode(firecrawlResponse()),
+    truth: {
+      status: "ok",
+      exit: 0,
+      fields: {
+        customer_name: { value: "Northwind Analytics Ltd", page: 1 },
+        start_date: { value: "2026-04-01", page: 1 },
+        net_price: { value: "48000.00", page: 1 },
+        term_length: { value: 36, page: 2 },
+        payment_terms: { value: "Net 45", page: 2 },
+      },
+      tree_source: "headings",
+      note: "The scanned order form after OCR by Firecrawl (a saved parse response with per-page markdown): values are cited by page, flagged ocr_source and capped at pattern confidence.",
     },
   },
   {

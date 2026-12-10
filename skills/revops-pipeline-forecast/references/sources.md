@@ -35,7 +35,19 @@ the size of any number.
 | Weekly rhythm | CEO and COO review week-over-week forecast changes [company] | Salesforce: https://www.salesforce.com/blog/salesforce-forecasting/ |
 | Weekly rhythm | Monday deep dive; managers focus on warnings and the roll-up vs call gap [company] | Gong: https://www.gong.io/blog/accurate-sales-forecasting-gong-at-gong · https://help.gong.io/docs/start-using-gong-forecast |
 | Commit cross-check | commit deals need two-way activity and a booked next meeting [vendor] | Gong: https://help.gong.io/v1/docs/recipe-cross-check-your-teams-forecast |
+| Wilson interval | score interval for a proportion, sound at small n and near 0% or 100% [research] | Wilson, E. B. (1927), JASA 22(158): 209-212 · NIST/SEMATECH e-Handbook 7.2.4.1: https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm |
+| Kaplan-Meier | product-limit estimate with right-censored (still open) cases [research] | Kaplan, E. L. and Meier, P. (1958), JASA 53(282): 457-481 |
+| CSV injection | neutralise cells starting with = + - @ tab or CR with a leading quote [practitioner] | OWASP: https://owasp.org/www-community/attacks/CSV_Injection |
 | Public stage example | stages, exit criteria, MEDDPPICC [company handbook] | GitLab: https://handbook.gitlab.com/handbook/sales/commercial/comm-sales-opp-stages/ |
+
+Ideas borrowed (ideas only, no code copied; thresholds are [pack default] unless a row above sources them):
+
+| Project | Licence | Idea used here |
+|---|---|---|
+| retentioneering-tools (product-analytics skill: analysis recipes R2, R4, R7, R9 and its validation checklist) | Apache-2.0 | won vs lost path diff over an equal early window with outcome stages cut (leakage guard); n and Wilson intervals on small cells; counting censored (still open) cases in time to outcome; validate a simulation against outcomes before trusting it |
+| seed-skill (seed-scout) | MIT | differential share: share in this group minus the pooled share elsewhere, shown as "N of M" |
+| agency-agents (sales-pipeline-analyst) | MIT | Monte Carlo forecast range from per-deal win probabilities |
+| ECC (inventory-demand-planning) | MIT | tracking signal = cumulative error / MAD with a ±4 band |
 
 Check ideas prompted by B2B-revops-skills (MIT, Rutger Katz / Neon Triforce), revopsskills (MIT, Stan Rymkiewicz / DefaultHQ) and coreyhaines31/marketingskills; no thresholds adopted.
 

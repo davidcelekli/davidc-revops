@@ -1,14 +1,16 @@
 /**
  * The document for a priced quote -> document.md, document.html, document.pdf, document.json, document.sha256.
- * Refused (exit 1, listed) while a discount waits for approval or a template variable has no value.
+ * Refused (exit 1, listed) while a discount waits for approval, a template variable has no value, or quote lint finds
+ * a placeholder or a missing essential.
  *
- *   node scripts/document.ts --quote out/quote/priced_quote.json [--template order_form|path.json] --out out/doc
+ *   node scripts/document.ts --quote out/quote/priced_quote.json [--template order_form|path.json] [--lint lint.json] --out out/doc
  */
 import { maybe, need, parseArgs, run } from "./lib/cli.ts";
 import { makeDocument } from "./lib/pipeline.ts";
 
 run(() => {
-  const args = parseArgs(process.argv.slice(2), ["quote", "template", "out"]);
+  const args = parseArgs(process.argv.slice(2), ["quote", "template", "lint", "out"]);
   const template = maybe(args, "template");
-  return makeDocument({ quote: need(args, "quote"), ...(template === undefined ? {} : { template }), out: need(args, "out") });
+  const lint = maybe(args, "lint");
+  return makeDocument({ quote: need(args, "quote"), ...(template === undefined ? {} : { template }), ...(lint === undefined ? {} : { lint }), out: need(args, "out") });
 });
