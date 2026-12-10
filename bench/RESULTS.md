@@ -10,7 +10,7 @@ Results for all twelve revops skills as of 10 December 2026. There are three lay
 
 | Measure | Result |
 |---|---|
-| Skill unit tests | **1,981 / 1,981 pass** across 12 skills |
+| Skill unit tests | **1,977 / 1,977 pass** across 12 skills |
 | Bench unit tests (generator, keys, grading, gate) | **258 / 258 pass** |
 | Benchmark checks | **6,909**, every one passing |
 | Recall on planted findings | **100.0%** (2,988 / 2,988) |
@@ -38,7 +38,7 @@ Results for all twelve revops skills as of 10 December 2026. There are three lay
 | revops-pipeline-forecast | unittest | 149 | pass |
 | revops-renewals | unittest | 117 | pass |
 | revops-territories | unittest | 120 | pass |
-| **Total** | | **1,981** | **pass** |
+| **Total** | | **1,977** | **pass** |
 
 ## Benchmark results by skill (run `final1`)
 
