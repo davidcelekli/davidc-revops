@@ -10,7 +10,7 @@ Results for all twelve revops skills as of 10 December 2026. There are three lay
 
 | Measure | Result |
 |---|---|
-| Skill unit tests | **1,942 / 1,942 pass** across 12 skills |
+| Skill unit tests | **1,954 / 1,954 pass** across 12 skills |
 | Bench unit tests (generator, keys, grading, gate) | **258 / 258 pass** |
 | Benchmark checks | **6,909**, every one passing |
 | Recall on planted findings | **100.0%** (2,988 / 2,988) |
@@ -29,16 +29,16 @@ Results for all twelve revops skills as of 10 December 2026. There are three lay
 | revops-call-notes (with email intake) | unittest | 192 | pass |
 | revops-claim-check (with QBR and board pack) | unittest | 116 | pass |
 | revops-cpq | node --test | 161 | pass |
-| revops-dashboards | unittest | 295 | pass |
+| revops-dashboards | unittest | 299 | pass |
 | revops-data-audit | unittest | 201 | pass |
 | revops-deal-desk | unittest | 168 | pass |
 | revops-deal-journeys | unittest | 72 | pass |
 | revops-doc-extract | node --test | 271 | pass |
 | revops-icp-scoring | unittest | 88 | pass |
-| revops-pipeline-forecast | unittest | 141 | pass |
+| revops-pipeline-forecast | unittest | 149 | pass |
 | revops-renewals | unittest | 117 | pass |
 | revops-territories | unittest | 120 | pass |
-| **Total** | | **1,942** | **pass** |
+| **Total** | | **1,954** | **pass** |
 
 ## Benchmark results by skill (run `final1`)
 
@@ -171,7 +171,6 @@ Each expected answer is computed from the simulation when the finding is planted
 
 - Every known gap is fixed, so the benchmark has no headroom left. It works as a regression guard, not as a score that can still rise. New planted findings are the way to add difficulty.
 - Judgment-heavy outputs are graded only through their planted findings, not value by value. These are ICP tiers beyond the planted cases, territory moves and forecast methods.
-- The pipeline dashboard tile prints "$" whatever the company's home currency. The pipeline-forecast output carries no currency field yet.
 - Rows in the claim-check pack whose figure contains a comma get no verdict check.
 
 ## Reproduce

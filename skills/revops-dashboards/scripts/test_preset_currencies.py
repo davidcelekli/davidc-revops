@@ -204,3 +204,52 @@ class SingleCurrency(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PipelineCurrency(Base):
+    """The pipeline preset prints the pipeline run's currency (summary `currency`), not a fixed $."""
+
+    def build(self, code=None, mixed=False):
+        folder = os.path.join(self.dir, "pf")
+        shutil.copytree(os.path.join(EXAMPLES, FOLDERS["pipeline"]), folder)
+        path = os.path.join(folder, "pipeline_summary.json")
+        s = load(path)
+        s["currency"] = code
+        s["currency_check"] = {"code": code, "mixed": mixed, "found": ["EUR", "GBP"] if mixed else ([code] if code else [])}
+        save(path, s)
+        spec, _, html = self.preset("pipeline", folder)
+        return spec, html
+
+    def money_formats(self, spec):
+        return {w.get("format") for w in spec["widgets"] if "0.0a" in str(w.get("format") or "")}
+
+    def tile(self, spec, key):
+        return [w for w in spec["widgets"] if w["type"] == "kpi" and w.get("id", "").endswith(key)
+                or w["type"] == "kpi" and key in w["title"].lower()][0]
+
+    @unittest.skipUnless(have("pipeline"), "examples/pipeline-forecast missing")
+    def test_euro_run_uses_the_euro_sign(self):
+        spec, html = self.build("EUR")
+        self.assertEqual(self.money_formats(spec), {"€0.0a"})
+        self.assertNotIn("($)", json.dumps(spec))
+        self.assertIn('<p class="kpi-value">€', html)
+
+    @unittest.skipUnless(have("pipeline"), "examples/pipeline-forecast missing")
+    def test_yen_run_names_the_code(self):
+        spec, html = self.build("JPY")
+        self.assertEqual(self.money_formats(spec), {"0.0a"})
+        self.assertIn("(JPY)", self.tile(spec, "bookings")["title"])
+        self.assertNotIn('<p class="kpi-value">$', html)
+        self.assertIn("JPY ", json.dumps([w.get("title") for w in spec["widgets"]]))
+
+    @unittest.skipUnless(have("pipeline"), "examples/pipeline-forecast missing")
+    def test_mixed_run_has_no_sign_and_says_why(self):
+        spec, html = self.build(None, mixed=True)
+        self.assertEqual(self.money_formats(spec), {"0.0a"})
+        self.assertIn("several currencies (EUR, GBP)", spec["notes"])
+        self.assertNotIn('<p class="kpi-value">$', html)
+
+    @unittest.skipUnless(have("pipeline"), "examples/pipeline-forecast missing")
+    def test_no_currency_stated_keeps_the_dollar(self):
+        spec, html = self.build(None)
+        self.assertEqual(self.money_formats(spec), {"$0.0a"})

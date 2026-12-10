@@ -56,7 +56,7 @@ def label(raw, mapping=None):
     return out[:1].upper() + out[1:]
 
 
-def table_cols(tbl, wanted, money_cols=(), labels=None):
+def table_cols(tbl, wanted, money_cols=(), labels=None, money_fmt="$0,0"):
     """Up to 7 columns that exist in the file, in the order given; the rest stay in the CSV."""
     out = []
     for x in wanted:
@@ -64,7 +64,7 @@ def table_cols(tbl, wanted, money_cols=(), labels=None):
             continue
         c = {"field": x}
         if x in money_cols:
-            c["format"] = "$0,0"
+            c["format"] = money_fmt
         if labels and x in labels:
             c["label"] = labels[x]
         out.append(c if len(c) > 1 else x)
@@ -120,6 +120,33 @@ class Ctx:
         # The skill run's own names (its summary's labels.names): the preset reads the standard names and the
         # finished dashboard shows the user's.
         self.names = rl.Names(((self.s.get("labels") or {}).get("names")) if isinstance(self.s.get("labels"), dict) else {})
+        self.set_currency()
+
+    def set_currency(self):
+        """The pipeline run's currency (summary `currency`, `currency_check`): a sign for USD, EUR and GBP, the
+        code beside the figure for any other, none when the run added several currencies, and $ when the
+        summary states none (older runs, exports without a currency)."""
+        chk = self.s.get("currency_check") if isinstance(self.s.get("currency_check"), dict) else {}
+        code = str(self.s.get("currency") or "").strip().upper() or None
+        self.cur_mixed = bool(chk.get("mixed"))
+        self.cur_code = None if self.cur_mixed else code
+        sym = "" if self.cur_mixed else SYMBOL.get(code, "$" if code is None else "")
+        self.mfmt, self.cfmt = sym + "0.0a", sym + "0,0"
+        self.unit = ("mixed currencies" if self.cur_mixed else sym or code)
+        self.cur_label = "" if self.cur_mixed or sym else f" ({code})"
+        if self.cur_mixed:
+            found = ", ".join(chk.get("found") or [])
+            self.top["notes"] = " ".join(x for x in (self.top.get("notes"), (
+                f"The pipeline run added amounts in several currencies ({found}) as written, without converting: "
+                "amounts carry no currency sign and totals mix currencies. Convert to one currency and rerun."))
+                if x)
+
+    def money(self, v):
+        """One amount in the run's currency: '$1.2m', '€1.2m', 'JPY 1.2m'; no sign for a mixed run."""
+        if v is None:
+            return "not assessed"
+        body = fmt.format_value(v, self.mfmt)
+        return f"{self.cur_code} {body}" if self.cur_label else body
 
     def table(self, name):
         """A CSV from the skill folder, copied into out/data, or None when it isn't there."""
@@ -354,8 +381,8 @@ def pipeline(c):
         pace_id = pipeline_pacing(c, cur)
         facts.update(cur=cur["period"], won=cur.get("won"), target=cur.get("target"), el=el if running else None,
                      pace=bool(pace_id))
-        c.kpi("bookings", f"Bookings, {cur['period']}" + (" so far" if running else ""), cur.get("won"), cur.get("target"),
-              "[your targets] pipeline_targets file", "$0.0a", explains="where",
+        c.kpi("bookings", f"Bookings{c.cur_label}, {cur['period']}" + (" so far" if running else ""), cur.get("won"), cur.get("target"),
+              "[your targets] pipeline_targets file", c.mfmt, explains="where",
               target_label="Quarter target", elapsed=round(el, 4) if running else None,
               period_label="quarter" if running else None, period=cur["period"],
               detail=None if pace_id else "Pacing chart: add pipeline_opportunities.csv (closed-won dates) with --source-data")
@@ -404,10 +431,10 @@ def pipeline(c):
           missing="no closed deals in the history window")
     fcur = g(s, "forecast", "current") or {}
     if fcur.get("point") is not None:
-        c.kpi("forecast", f"Forecast, {fcur.get('period')}", fcur["point"], (periods[0].get("target") if periods else None),
-              "[your targets] pipeline_targets file", "$0.0a", explains="where", target_label="Target",
+        c.kpi("forecast", f"Forecast{c.cur_label}, {fcur.get('period')}", fcur["point"], (periods[0].get("target") if periods else None),
+              "[your targets] pipeline_targets file", c.mfmt, explains="where", target_label="Target",
               period="model point estimate",
-              detail=f"{nm('commit', 'Commit')} {money(fcur.get('low'))} · {nm('best case', 'best case')} {money(fcur.get('high'))}")
+              detail=f"{nm('commit', 'Commit')} {c.money(fcur.get('low'))} · {nm('best case', 'best case')} {c.money(fcur.get('high'))}")
     else:
         c.kpi("forecast", "Forecast", None, missing="the pipeline run produced no forecast")
     sl = g(s, "slippage", "flagged")
@@ -439,24 +466,24 @@ def pipeline(c):
             where = "below" if r0[2] < r0[1] else "above" if r0[2] > r0[3] else "inside"
             cur_p = r0[0]
             # the methods behind the range go in its note: one chart for one question
-            meth = [f"{label(r['method']).lower().replace('roll-up: commit', 'roll-up: ' + nm('commit', 'commit')).replace('roll-up: best case', 'roll-up: ' + nm('best case', 'best case'))} {money(tables.to_num(r['amount']))}" for r in fc["rows"]
+            meth = [f"{label(r['method']).lower().replace('roll-up: commit', 'roll-up: ' + nm('commit', 'commit')).replace('roll-up: best case', 'roll-up: ' + nm('best case', 'best case'))} {c.money(tables.to_num(r['amount']))}" for r in fc["rows"]
                     if r.get("period") == cur_p and not r["method"].startswith("range ")
                     and not r["method"].startswith("simulated")
                     and r["method"] != "point estimate" and tables.to_num(r.get("amount")) is not None]
             facts.update(point=r0[2], low=r0[1], high=r0[3], where=where)
             c.add(type="range", id="forecast-range",
-                  title=f"The model expects {money(r0[2])} for {r0[0]}, {where} the reps' {money(r0[1])} {nm('commit', 'commit')}"
-                        if where == "below" else f"The model expects {money(r0[2])} for {r0[0]}, {where} the reps' range",
-                  data=data, category="period", low="low", point="point", high="high", target="target", format="$0.0a",
-                  subtitle=f"Dot: model point estimate. Bar: reps' {nm('commit', 'commit')} to {nm('best case', 'best case')}. Tick: target ($)"
+                  title=f"The model expects {c.money(r0[2])} for {r0[0]}, {where} the reps' {c.money(r0[1])} {nm('commit', 'commit')}"
+                        if where == "below" else f"The model expects {c.money(r0[2])} for {r0[0]}, {where} the reps' range",
+                  data=data, category="period", low="low", point="point", high="high", target="target", format=c.mfmt,
+                  subtitle=f"Dot: model point estimate. Bar: reps' {nm('commit', 'commit')} to {nm('best case', 'best case')}. Tick: target ({c.unit})"
                            + (f". Rows marked {SIM_LABEL}: P10 to P90 of the skill's seeded runs, dot at P50, not in the point estimate"
                               if sims else ""),
-                  so_what=(f"Ask which {nm('commit', 'commit')} deals the model doubts: the gap to {nm('commit', 'commit')} is {money(abs(r0[1] - r0[2]))}."
-                           if where == "below" else f"The call and the model agree within {money(r0[3] - r0[1])}."),
+                  so_what=(f"Ask which {nm('commit', 'commit')} deals the model doubts: the gap to {nm('commit', 'commit')} is {c.money(abs(r0[1] - r0[2]))}."
+                           if where == "below" else f"The call and the model agree within {c.money(r0[3] - r0[1])}."),
                   note=("Methods behind the point estimate: " + "; ".join(meth) + ".") if meth else None,
                   position={"sizeX": 5, "sizeY": 8} if facts.get("pace") else {"sizeX": 6, "sizeY": 7})
-            take.append(f"The {r0[0]} point estimate of {money(r0[2])} sits {where} the reps' {nm('commit', 'commit')}-to-{nm('best case', 'best-case')} range "
-                        f"of {money(r0[1])}–{money(r0[3])}.")
+            take.append(f"The {r0[0]} point estimate of {c.money(r0[2])} sits {where} the reps' {nm('commit', 'commit')}-to-{nm('best case', 'best-case')} range "
+                        f"of {c.money(r0[1])}–{c.money(r0[3])}.")
     else:
         c.missing("Forecast range: forecast.csv is not in the folder.")
 
@@ -499,7 +526,7 @@ def pipeline(c):
         c.add(type="grouped_bar", id="by-source",
               title=(f"{conc['source']} holds {pct(conc['share'])} of pipeline closing in {conc['period']}" if conc
                      else f"Open pipeline by source, deals closing in {periods_txt}"), data=data, x="group",
-              y="open_pipeline", series="period", format="$0.0a", y_label="Open pipeline ($)", x_label="Source",
+              y="open_pipeline", series="period", format=c.mfmt, y_label=f"Open pipeline ({c.unit})", x_label="Source",
               so_what=(f"{conc['source']} holds {pct(conc['share'])} of the open pipeline closing in {conc['period']}{also}."
                        if conc else f"No single source holds {pct(bar)} or more of the open pipeline closing in "
                                     f"{rows[0][0]}."),
@@ -559,15 +586,15 @@ def pipeline(c):
         data = c.write("pipeline_waterfall.csv", ["step", "amount"], steps)
         facts["wf"] = wf
         c.add(type="waterfall", id="pipeline-movement",
-              title=f"Open pipeline fell from {money(wf['start'])} to {money(wf.get('end'))} since {wf.get('from')}"
+              title=f"Open pipeline fell from {c.money(wf['start'])} to {c.money(wf.get('end'))} since {wf.get('from')}"
                     if (wf.get("end") or 0) < wf["start"] else
-                    f"Open pipeline grew from {money(wf['start'])} to {money(wf.get('end'))} since {wf.get('from')}",
-              data=data, x="step", y="amount", totals=["Start", "End"], format="$0.0a",
-              subtitle=f"What added and took away open pipeline, {wf.get('from')} to {wf.get('to')} ($)",
-              so_what=(f"Lost deals took out {money(wf.get('lost'))}, more than the {money(wf.get('new'))} added: "
+                    f"Open pipeline grew from {c.money(wf['start'])} to {c.money(wf.get('end'))} since {wf.get('from')}",
+              data=data, x="step", y="amount", totals=["Start", "End"], format=c.mfmt,
+              subtitle=f"What added and took away open pipeline, {wf.get('from')} to {wf.get('to')} ({c.unit})",
+              so_what=(f"Lost deals took out {c.money(wf.get('lost'))}, more than the {c.money(wf.get('new'))} added: "
                        "what is left has to cover the quarter →"
                        if (wf.get("lost") or 0) > (wf.get("new") or 0) else
-                       f"New pipeline of {money(wf.get('new'))} outran the {money(wf.get('lost'))} lost →"),
+                       f"New pipeline of {c.money(wf.get('new'))} outran the {c.money(wf.get('lost'))} lost →"),
               position={"sizeX": 6, "sizeY": 7})
 
     pipeline_losses(c)
@@ -577,10 +604,10 @@ def pipeline(c):
     if risks:
         top = risks["rows"][:ACTION_ROWS]
         facts["review"] = (len(top), sum(tables.to_num(r.get("amount")) or 0 for r in top), len(risks["rows"]))
-        c.add(type="table", id="deal-risks", title=f"Review these {len(top)} deals first: {money(facts['review'][1])} at risk",
+        c.add(type="table", id="deal-risks", title=f"Review these {len(top)} deals first: {c.money(facts['review'][1])} at risk",
               data="data/deal_risks.csv",
               columns=table_cols(risks, ("opportunity_id", "account", "owner", "stage", "amount", "close_date", "reasons"),
-                                 ("amount",), {"opportunity_id": "Deal"}), limit=ACTION_ROWS,
+                                 ("amount",), {"opportunity_id": "Deal"}, c.cfmt), limit=ACTION_ROWS,
               so_what=f"Highest risk first, of {len(risks['rows'])} open deals with risk points. Ask each owner the "
                       "review question in the skill's file, then update the close date or the stage.",
               position={"sizeX": 12, "sizeY": 9})
@@ -616,8 +643,8 @@ def pipeline_losses(c):
           title=f"{top['reason']} is the commonest loss reason: {top.get('share_text') or top['lost_count']} lost deals",
           data=data, x="reason", y="lost_count", format="0,0", highlight=[top["reason"]], y_label="Lost deals",
           subtitle="Lost deals by the reason recorded, all segments, sources and reps",
-          so_what=(f"By amount, {by_amt['reason']} leads with {money(tables.to_num(by_amt.get('lost_amount')))}"
-                   + (f" of {money(total_amt)} lost" if total_amt else "")
+          so_what=(f"By amount, {by_amt['reason']} leads with {c.money(tables.to_num(by_amt.get('lost_amount')))}"
+                   + (f" of {c.money(total_amt)} lost" if total_amt else "")
                    + ". The skill's file splits each reason by segment, source and rep."),
           position={"sizeX": 6, "sizeY": 7})
 
@@ -696,18 +723,18 @@ def _pipeline_story(c, f):
     """Where we are, why, what's at risk, what to do."""
     cur = f.get("cur") or "This quarter"
     if f.get("won") is not None and f.get("target"):
-        where = (f"{cur} has closed {money(f['won'])} of its {money(f['target'])} target ({pct(f['won'] / f['target'])})"
+        where = (f"{cur} has closed {c.money(f['won'])} of its {c.money(f['target'])} target ({pct(f['won'] / f['target'])})"
                  + (f" with {pct(f['el'])} of the quarter gone." if f.get("el") else "."))
     else:
-        where = f"{cur}: {money(f.get('point'))} expected by the model."
+        where = f"{cur}: {c.money(f.get('point'))} expected by the model."
     pace = f.get("pace")
     c.section("where", "Where we are", where,
               ["bookings-pace", "forecast-range"] if pace else ["coverage", "forecast-range"])
     wf = f.get("wf")
-    why = (f"Lost deals took {money(wf.get('lost'))} out of open pipeline since {wf.get('from')}, against "
-           f"{money(wf.get('new'))} added." if wf else
+    why = (f"Lost deals took {c.money(wf.get('lost'))} out of open pipeline since {wf.get('from')}, against "
+           f"{c.money(wf.get('new'))} added." if wf else
            f"{f['cov_txt']}." if f.get("cov_txt") else
-           f"The model expects {money(f.get('point'))} for {cur}" + (f" against a {money(f['target'])} target." if f.get("target") else "."))
+           f"The model expects {c.money(f.get('point'))} for {cur}" + (f" against a {c.money(f['target'])} target." if f.get("target") else "."))
     c.section("why", "Why", why, ["pipeline-movement", "coverage"] if pace else ["pipeline-movement", "stage-funnel"])
     bits = []
     if f.get("aged") is not None:
@@ -719,7 +746,7 @@ def _pipeline_story(c, f):
     c.section("risk", "What's at risk", ("; ".join(bits) + ".") if bits else "0 risks could be measured.",
               ["aging", "rep-bias"], highlight=f.get("off") or None)
     rv = f.get("review")
-    c.section("act", "What to do", (f"Review {rv[0]} deals holding {money(rv[1])} first; {rv[2]} open deals carry risk "
+    c.section("act", "What to do", (f"Review {rv[0]} deals holding {c.money(rv[1])} first; {rv[2]} open deals carry risk "
                                     "points in all.") if rv else "1 list to work: the deals with risk points.",
               ["deal-risks"])
 
@@ -773,15 +800,15 @@ def pipeline_pacing(c, cur):
         ("Commit is the reps' commit roll-up (the forecast's range low), base is the model point estimate and best "
          "case the range high, from forecast.csv.")
     if cur.get("won") is not None and abs(won_now - cur["won"]) > max(1.0, 0.005 * cur["won"]):
-        note += (f" Closed won from {name} adds to {money(won_now)}; the pipeline summary says {money(cur['won'])}: "
+        note += (f" Closed won from {name} adds to {c.money(won_now)}; the pipeline summary says {c.money(cur['won'])}: "
                  "check the as-of date and status values.")
     if bad:
         note += f" {bad} won deal{'s' if bad != 1 else ''} with no readable close date or amount {'are' if bad != 1 else 'is'} left out."
-    c.add(type="pacing", id="bookings-pace", title=f"{cur['period']} bookings against the usual pace: {money(won_now)} so far",
-          data=data, x="date", y="amount", tiers=tdata, current=cur["period"], format="$0.0a", note=note,
+    c.add(type="pacing", id="bookings-pace", title=f"{cur['period']} bookings against the usual pace: {c.money(won_now)} so far",
+          data=data, x="date", y="amount", tiers=tdata, current=cur["period"], format=c.mfmt, note=note,
           **({"tier_labels": {"Commit": nm("commit", "Commit"), "Best case": nm("best case", "Best case")}}
              if nm("commit", None) or nm("best case", None) else {}),
-          subtitle="Cumulative closed won ($). Dashed: where past quarters' shape says you'd be. Dotted: today's total carried forward",
+          subtitle=f"Cumulative closed won ({c.unit}). Dashed: where past quarters' shape says you'd be. Dotted: today's total carried forward",
           position={"sizeX": 7, "sizeY": 8})
     return "bookings-pace"
 

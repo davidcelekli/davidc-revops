@@ -40,6 +40,8 @@ ALIASES = {
     "account": ["account", "account_name", "company"],
     "owner": ["owner", "opportunity_owner", "rep", "sales_rep"],
     "amount": ["amount", "arr", "acv", "deal_value", "value"],
+    "currency": ["currency", "currency_code", "currencyisocode", "currency_iso_code", "deal_currency_code",
+                 "deal_currency", "amount_currency"],
     "stage": ["stage", "stage_name", "deal_stage"],
     "created": ["created_date", "created", "create_date", "created_at"],
     "close_date": ["close_date", "closed_date", "expected_close_date", "close"],
@@ -1237,8 +1239,58 @@ def call_trajectory(calls, actual, completed, cfg):
 
 # ---------- formatting ----------
 
+# The run's currency, set once from --currency, a currency column or the signs on the amounts (resolve_currency).
+# None keeps the old "$". Only these three have a sign here; any other currency is written as its code.
+CURRENCY = {"code": None}
+SYMBOL = {"USD": "$", "EUR": "€", "GBP": "£"}
+# a sign in front of an amount that names one currency; a bare $ names no country, so it states no currency
+SIGN_CURRENCY = {"€": "EUR", "£": "GBP", "¥": "JPY", "US$": "USD", "AU$": "AUD", "A$": "AUD", "CA$": "CAD",
+                 "C$": "CAD", "NZ$": "NZD", "HK$": "HKD", "SG$": "SGD", "S$": "SGD", "MX$": "MXN", "R$": "BRL"}
+CODE = re.compile(r"[A-Z]{3}")
+
+
+def cell_currency(v):
+    """The currency an amount cell names by its sign or code ('€1,200', 'MX$900', '1200 EUR'), or None."""
+    s = str(v or "").strip().strip("()").strip()
+    if to_num(s) is None:
+        return None
+    m = re.match(r"(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$|[€£¥]", s, re.I)
+    if m:
+        return SIGN_CURRENCY.get(m.group(0).upper())
+    m = re.match(r"([A-Za-z]{3})\s*[\d.]", s) or re.search(r"[\d.]\s*([A-Za-z]{3})$", s)
+    return m.group(1).upper() if m else None
+
+
+def norm_currency(v):
+    v = str(v or "").strip().upper()
+    return v if CODE.fullmatch(v) else None
+
+
+def resolve_currency(rows, flag=None):
+    """The run's currency: --currency first, else the one currency the currency column or the amounts' signs
+    state. Two or more stated currencies are 'mixed': the skill adds amounts as written, so the dashboard and
+    report show no sign and say so. Returns {code, source, found, mixed, conflict}."""
+    col = {norm_currency(r.get("currency")) for r in rows} - {None}
+    signs = {cell_currency(r.get("amount")) for r in rows} - {None}
+    found = sorted(col | signs)
+    if flag:
+        code = norm_currency(flag)
+        return {"code": code, "source": "--currency", "found": found, "mixed": False,
+                "conflict": [c for c in found if c != code]}
+    if len(found) == 1:
+        return {"code": found[0], "source": "currency column" if col else "amount signs", "found": found,
+                "mixed": False, "conflict": []}
+    return {"code": None, "source": "not stated" if not found else "several stated", "found": found,
+            "mixed": len(found) > 1, "conflict": []}
+
+
 def money(x):
-    return "not assessed" if x is None else f"${x:,.0f}"
+    if x is None:
+        return "not assessed"
+    code = CURRENCY["code"]
+    if code is None or code in SYMBOL:
+        return f"{SYMBOL.get(code, '$') if not CURRENCY.get('mixed') else ''}{x:,.0f}"
+    return f"{code} {x:,.0f}"
 
 
 def pct(x, digits=0):
@@ -1469,6 +1521,7 @@ def run():
     ap.add_argument("--forecast-calls")
     ap.add_argument("--as-of")
     ap.add_argument("--fiscal-year-start", type=int)
+    ap.add_argument("--currency", help="ISO code of the amounts (e.g. EUR) when the export has no currency column")
     ap.add_argument("--config")
     ap.add_argument("--prep", action="store_true",
                     help="profile the files and propose a config in the user's own names, then stop")
@@ -1514,6 +1567,10 @@ def run():
                    missing_columns=[c for c in ("target", "period") if c not in tcols],
                    columns_not_matched=stats["unmatched"].get("targets", []))
 
+    if a.currency and not norm_currency(a.currency):
+        return err(f"--currency: '{a.currency}' is not a three-letter ISO code such as USD or EUR")
+    cur_check = resolve_currency(raw, a.currency)
+    CURRENCY.update(code=cur_check["code"], mixed=cur_check["mixed"])
     deals_all = load_deals(raw, cfg, stats)
     seen, deals, dupes, no_id = set(), [], 0, 0
     for d in deals_all:
@@ -2273,6 +2330,7 @@ def run():
     indicative = quarters_with_history < hq or len(closed) < cfg["min_stage_n"]
     summary = {
         "as_of": as_of.isoformat(), "fiscal_year_start_month": fy, "current_quarter": cur_label, "next_quarter": nxt_label,
+        "currency": cur_check["code"], "currency_check": cur_check,
         "config": cfg, "rows": {"opportunities": len(raw), "stage_history": len(hrows), "snapshots": len(snaps_raw),
                                 "close_date_history": len(cdh_raw), "forecast_calls": len(calls_raw), "targets": len(traw),
                                 "stage_history_after_as_of": hist_after, "snapshots_after_as_of": snaps_after,
@@ -2319,6 +2377,17 @@ def run():
                                                                           "segment", "owner", "original_close_date",
                                                                           "push_count", "contact_role", "next_meeting")
                                                        if k not in found)) or "none") + "."]
+    if cur_check["mixed"]:
+        L.append(f"- **Amounts in {len(cur_check['found'])} currencies** ({', '.join(cur_check['found'])}) are added as "
+                 "written, not converted: totals, coverage and the forecast mix them. Convert to one currency, or "
+                 "run once per currency, before relying on any amount.")
+    elif cur_check["conflict"]:
+        L.append(f"- Amounts read as {cur_check['code']} (--currency), but the export also states "
+                 f"{', '.join(cur_check['conflict'])}: check that every amount is in {cur_check['code']}.")
+    elif cur_check["code"]:
+        L.append(f"- Amounts are in {cur_check['code']} (from the {cur_check['source']}).")
+    else:
+        L.append("- No currency stated (no currency column, sign or --currency): amounts are shown with $.")
     dates = [d["created"] for d in deals if d["created"]] + [d["close"] for d in deals if d["close"]]
     if dates:
         L.append(f"- Dates run from {min(dates)} to {max(dates)}.")

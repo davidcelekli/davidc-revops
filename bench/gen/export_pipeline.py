@@ -25,7 +25,7 @@ PF_OPP_FIELDS = {"opportunity_id": "id", "account": "account", "owner": "owner",
                  "push_count": "push_count", "next_step": "next_step", "next_step_date": "next_step_date",
                  "next_meeting_date": "next_meeting", "last_activity_date": "last_activity",
                  "contact_role": "contact_role", "decision_maker": "decision_maker", "source": "source",
-                 "competitor": "competitor"}
+                 "competitor": "competitor", "currency": "currency"}
 PF_STAGE_FIELDS = {"opportunity_id": "id", "stage": "stage", "entered_date": "entered"}
 PF_SNAP_FIELDS = {"snapshot_date": "snapshot_date", "opportunity_id": "id", "amount": "amount", "stage": "stage",
                   "status": "status", "forecast_category": "forecast_category", "close_date": "close_date"}
@@ -79,7 +79,7 @@ def export_pipeline_forecast(world, root):
                      "next_step_date": o["next_step_date"], "next_meeting_date": o["next_meeting_date"],
                      "last_activity_date": o["last_activity_date"], "contact_role": "; ".join(roles),
                      "decision_maker": ec.contact_name(ix, o["decision_maker_id"]), "source": o["source"],
-                     "competitor": o["competitor"]})
+                     "competitor": o["competitor"], "currency": cur})
     cols = list(PF_OPP_FIELDS)
     sx.write(ec.Table("opportunities.csv", cols, rows, fields=PF_OPP_FIELDS,
                       dates=["created_date", "close_date", "original_close_date", "next_step_date",

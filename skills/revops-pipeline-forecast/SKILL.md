@@ -28,7 +28,7 @@ never contacts anyone. Changes come out as recommendations the user decides on.
 
 | Input | Needed? | Notes |
 |---|---|---|
-| Opportunity export (CSV/XLSX) | Required | Open **and** closed deals: ID, amount, stage, created date, close date; plus owner, account, status (open/won/lost), loss reason, forecast category, next step, next step date, next meeting date, last activity date, contact role or title, segment, source. At least 4 quarters of closed history. |
+| Opportunity export (CSV/XLSX) | Required | Open **and** closed deals: ID, amount, stage, created date, close date; plus owner, account, status (open/won/lost), loss reason, forecast category, next step, next step date, next meeting date, last activity date, contact role or title, segment, source, currency. At least 4 quarters of closed history. Without a currency column or signs on the amounts, pass `--currency EUR` so the report and dashboard print the right currency. |
 | Targets (CSV/XLSX) | Required | Target by period (`2026-Q4`, `Q4 2026` or a `period_start` date); add an `owner` column for rep targets. |
 | Stage history | Recommended | One row per stage entry: opportunity ID, stage, entered date. Enables true conversion, skipped stages and days in stage. |
 | Weekly snapshots or close-date history | Recommended | Snapshots: snapshot date, ID, amount, stage, close date, category, status. Close-date history: ID, close date, changed at, optional reason. Enable dated slippage, the waterfall and week-3 conversion. Without them, slippage comes from `push_count` and `original_close_date` (approximate) and the waterfall is "not assessed". |
@@ -82,8 +82,8 @@ names in `forecast.csv` keep their standard spelling, because the dashboards loo
    ```bash
    python3 scripts/pipeline_forecast.py --opportunities opps.csv --targets targets.csv \
      [--stage-history stage_history.csv] [--snapshots snapshots.csv] [--close-date-history close_dates.csv] \
-     [--forecast-calls calls.csv] [--as-of YYYY-MM-DD] [--fiscal-year-start 1] [--config config.json] \
-     --out pipeline-report/
+     [--forecast-calls calls.csv] [--as-of YYYY-MM-DD] [--fiscal-year-start 1] [--currency EUR] \
+     [--config config.json] --out pipeline-report/
    ```
    On the pack's sample data (from the pack root):
    ```bash

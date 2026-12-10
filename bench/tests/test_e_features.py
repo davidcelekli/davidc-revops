@@ -247,7 +247,11 @@ class Builders(unittest.TestCase):
         checks = {c["id"]: c for c in keys.generic_checks(self.K, ["pipeline-forecast", "call-notes"])}
         self.valid(list(checks.values()))
         rx = checks["minimo-DB-pipeline-kpi-bookings"]["locate"]["regex"][keys.HTML_HEAD]
-        self.assertRegex('<div class="kpi"><p class="kpi-value">£1.1k</p><p class="kpi-target">', rx)
+        # the run's currency: the test world's home currency sign, and no other sign
+        sign = {"USD": "$", "EUR": "€", "GBP": "£"}.get(self.K.w["company"]["home_currency"], "")
+        self.assertRegex(f'<div class="kpi"><p class="kpi-value">{sign}1.1k</p><p class="kpi-target">', rx)
+        for other in {"$", "€", "£", "JPY "} - {sign}:
+            self.assertNotRegex(f'<div class="kpi"><p class="kpi-value">{other}1.1k</p>', rx)
         rx = checks["minimo-DB-pipeline-kpi-win_rate"]["locate"]["regex"][keys.HTML_HEAD]
         self.assertRegex('<div class="kpi"><p class="kpi-value">66.7%</p>', rx)
         rx = checks["minimo-DB-call-notes-kpi-calls"]["locate"]["regex"][keys.HTML_HEAD]

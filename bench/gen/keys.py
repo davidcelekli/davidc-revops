@@ -936,15 +936,18 @@ KPI_TILE = '<div class="kpi"><p class="kpi-value">'
 
 def dashboard_kpis(world, source):
     """[(name, tile value regex)] for KPI tiles the world determines (dashboards method.md "Format strings"):
-    the pipeline's quarter bookings ($0.0a; the pipeline output carries no currency, so any prefix) and used win
-    rate (0.0%), and the number of calls the call-notes run read. None-valued figures (rounding boundary) and
+    the pipeline's quarter bookings in the run's currency (the export's currency column: $, EUR or GBP sign,
+    no sign for any other currency or for a mixed-currency column) and used win rate (0.0%), and the number of
+    calls the call-notes run read. None-valued figures (rounding boundary) and
     tiles that are skill judgments (audit scores, tier shares, discounts, balance) get no check."""
     out = []
     if source == "pipeline-forecast":
         t = orc.pipeline_totals(world)
         b = orc.numeral_abbrev(t["won_qtd"]) if t["won_qtd"] >= 1000 else None
         if b:
-            out.append(("bookings", re.escape(KPI_TILE) + r"[^\d<]{0,4}" + re.escape(b) + "</p>"))
+            mixed = "mixed_currency_column" in ec.messy_for(world, "pipeline-forecast")
+            sign = "" if mixed else {"USD": "$", "EUR": "€", "GBP": "£"}.get(world["company"]["home_currency"], "")
+            out.append(("bookings", re.escape(KPI_TILE + sign + b + "</p>")))
         r = orc.percent_1(100 * round(t["used_count"], 4)) if t["used_count"] is not None else None
         if r:
             out.append(("win_rate", re.escape(KPI_TILE + r + "</p>")))

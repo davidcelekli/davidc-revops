@@ -94,6 +94,7 @@ and the missing part is listed under "Not assessed" where it matters):
 | Pipeline | `by_source.win_rates`, `velocity` (low, high, n) | win rate by source with whiskers; a table of source and segment rates with 95% low, high and n |
 | Deal desk | `realization.csv` | net as % of list by quarter (chart) and by segment and rep (table) |
 | Deal desk | check `possible double billing` in `reconciliation_exceptions.csv` | its own bar; counted apart from the billed-short exceptions in the title |
+| Pipeline | `currency`, `currency_check` in the summary | money tiles, charts, titles and the risk table in that currency: `$`, `€`, `£`, or the code in the tile title (`Bookings (JPY)`); a mixed run has no sign and a page note; none stated, `$` |
 | Deal desk | `currency` column in its CSVs; `*_by_currency` and `by_currency` in the summary | see "Deal desk in several currencies" below |
 | Territories | `win_rate_by_group`, `retention_by_group` columns; `segments.options[].outcomes.win_rate` | in the segment table; win rate per group on the primary cut with whiskers |
 | Data audit | `reviewed_earlier.csv`; `fingerprint` in `issues.csv` | count and table of findings reviewed earlier; the fingerprint shown in the issues table |

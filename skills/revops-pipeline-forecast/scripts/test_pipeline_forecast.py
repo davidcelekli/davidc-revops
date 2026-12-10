@@ -1576,5 +1576,70 @@ class StageEntriesAfterClose(unittest.TestCase):
         self.assertIn("- stage entry after the deal closed: 2 (left out", report)
 
 
+class AddCurrency(unittest.TestCase):
+    """The run records the amounts' currency so the report and dashboard print the right sign, never a guessed $."""
+
+    def test_cell_currency_reads_signs_and_codes(self):
+        cases = {"€1,200": "EUR", "£50": "GBP", "MX$900": "MXN", "CA$10": "CAD", "A$5": "AUD", "1200 JPY": "JPY",
+                 "EUR 3.5": "EUR", "$100": None, "100": None, "": None, "about 5 EUR?": None}
+        for v, want in cases.items():
+            self.assertEqual(m.cell_currency(v), want, v)
+
+    def test_resolve_one_column_currency(self):
+        rows = [{"amount": "100", "currency": "eur"}, {"amount": "200", "currency": "EUR"}]
+        r = m.resolve_currency(rows)
+        self.assertEqual((r["code"], r["source"], r["mixed"]), ("EUR", "currency column", False))
+
+    def test_resolve_signs_and_mixed(self):
+        self.assertEqual(m.resolve_currency([{"amount": "£10"}, {"amount": "£20"}])["code"], "GBP")
+        r = m.resolve_currency([{"amount": "£10"}, {"amount": "€20"}])
+        self.assertEqual((r["code"], r["mixed"], r["found"]), (None, True, ["EUR", "GBP"]))
+        r = m.resolve_currency([{"amount": "10"}])
+        self.assertEqual((r["code"], r["mixed"], r["source"]), (None, False, "not stated"))
+
+    def test_flag_wins_and_reports_a_conflict(self):
+        r = m.resolve_currency([{"amount": "10", "currency": "USD"}], "jpy")
+        self.assertEqual((r["code"], r["source"], r["conflict"]), ("JPY", "--currency", ["USD"]))
+
+    def test_run_writes_currency_and_report_uses_it(self):
+        rows = [dict(o, currency="JPY") for o in HIST40] + [opp("N1", 5000, "Proposal", "2026-10-01", "2026-12-15",
+                                                              status="open", currency="JPY")]
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, s, report, out = run_case(tmp, rows)
+        self.assertEqual(rc, 0, out)
+        self.assertEqual(s["currency"], "JPY")
+        self.assertIn("Amounts are in JPY (from the currency column).", report)
+        self.assertIn("JPY 5,000", report)
+        self.assertNotIn("$5,000", report)
+
+    def test_run_with_flag_and_old_default(self):
+        rows = HIST40 + [opp("N1", 5000, "Proposal", "2026-10-01", "2026-12-15", status="open")]
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, s, report, out = run_case(tmp, rows, args=("--as-of", "2026-11-30", "--currency", "EUR"))
+            self.assertEqual((rc, s["currency"]), (0, "EUR"), out)
+            self.assertIn("€5,000", report)
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, s, report, out = run_case(tmp, rows)
+            self.assertEqual((rc, s["currency"]), (0, None), out)
+            self.assertIn("$5,000", report)
+            self.assertIn("No currency stated", report)
+
+    def test_mixed_currencies_are_flagged_not_signed(self):
+        rows = [dict(o, amount="€100") for o in HIST40] + [opp("N1", "£5,000", "Proposal", "2026-10-01", "2026-12-15",
+                                                              status="open")]
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, s, report, out = run_case(tmp, rows)
+        self.assertEqual(rc, 0, out)
+        self.assertIsNone(s["currency"])
+        self.assertTrue(s["currency_check"]["mixed"])
+        self.assertIn("**Amounts in 2 currencies** (EUR, GBP)", report)
+
+    def test_bad_flag_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, _, _, out = run_case(tmp, HIST40, args=("--as-of", "2026-11-30", "--currency", "euro"))
+        self.assertNotEqual(rc, 0)
+        self.assertIn("three-letter ISO code", out)
+
+
 if __name__ == "__main__":
     unittest.main()

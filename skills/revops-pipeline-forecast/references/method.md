@@ -72,6 +72,14 @@ error naming the key.
   (`1.234,50`, `120.001,20`) is a parse failure, reported and left blank, never guessed.
   Prefixed dollars (A$, AU$, C$, CA$, US$, NZ$, HK$, S$, SG$, MX$, R$) are read like `$`; any
   other letters before `$` (`ZZ$5`) are a parse failure.
+- **Currency:** `--currency` (an ISO code) wins; otherwise a `currency` column (also
+  `currency_code`, `CurrencyIsoCode`, `deal_currency_code`) or the signs and codes on the amounts
+  (`€`, `£`, `¥`, `MX$`, `1200 JPY`; a bare `$` names no country and states nothing). One stated
+  currency is written to the summary as `currency` and used by the report and the dashboards:
+  USD, EUR and GBP with their sign, any other as its code. Two or more stated currencies are
+  `currency_check.mixed`: amounts are added as written, never converted, so the report flags it
+  and the dashboard drops the sign and says so. None stated: `$`, as before. `--currency` that
+  disagrees with the export is reported as a conflict.
 - **Columns:** one source column per field, chosen once per file. A deal with a blank amount stays
   blank; the script never falls back to another column (such as ARR) row by row. Headers that match
   no field are listed in the readiness section.

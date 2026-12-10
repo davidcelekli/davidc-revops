@@ -7,6 +7,7 @@ Data as of 2026-11-30. Fiscal year starts in month 1. Current quarter 2026-Q4 (2
 - Opportunities: 1629 rows, 1629 unique IDs (137 open, 304 won, 1188 lost).
 - Optional files: stage history 6557 rows, snapshots 6892 rows, close-date history 1168 rows, forecast calls 104 rows; targets 25 rows.
 - Optional columns missing: contact_role, next_meeting.
+- No currency stated (no currency column, sign or --currency): amounts are shown with $.
 - Dates run from 2024-10-01 to 2027-08-28.
 - Closed history: 8 quarter(s) with closed deals before 2026-Q4; 736 deals closed in the 4-quarter window (2025-Q4 to 2026-Q3).
 - 97 same-day stage changes were put in funnel order (the file can't say which came first).
