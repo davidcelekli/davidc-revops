@@ -99,12 +99,20 @@ numbers stay right (means are re-divided, not averaged twice).
   more than `tolerance` shows a "doesn't reconcile by $X" warning above the chart.
 - **journey.** One account at a time (selector in the card; default: the account with the most
   milestones). Channels are lanes, time runs left to right; dots take the channel colour,
-  filled for inbound and hollow for outbound. Milestones are vertical lines labelled at the top:
-  closed lost dashed, renewals lighter. Stages are shaded: pre-MQL, MQL to deal, open deal,
-  customer. Milestones dated after `as_of` are left off with a note. Column names from common
-  CRM exports are recognised: HubSpot lifecycle dates (`hs_lifecyclestage_marketingqualifiedlead_date`,
+  filled for inbound and hollow for outbound; a touch with no direction (a deal update, a week of
+  product usage) is a square. Milestones are vertical lines labelled at the top: first touch, first
+  reply, MQL, deal created, closed won or lost, and every expansion and renewal (closed lost dashed,
+  expansions dotted, renewals lighter). A first reply not in the milestones file is derived: the
+  first inbound touch after an outbound first touch. Stages are shaded: pre-MQL (or "before the deal"
+  with no MQL), MQL to deal, open deal, customer. Zoom with the + and − buttons, ctrl or ⌘ + scroll or
+  a pinch, and drag to pan; Reset shows the whole timeline. Hovering a dot shows its date, channel,
+  direction, subject, person, deal, stage and the days since the last milestone; hovering a
+  milestone line shows the days since the previous one and the touchpoints in between. Milestones
+  dated after `as_of` are left off with a note. Column names from common CRM exports are recognised:
+  HubSpot lifecycle dates (`hs_lifecyclestage_marketingqualifiedlead_date`,
   `hs_lifecyclestage_customer_date`), Salesforce `CreatedDate`, `CloseDate` and `IsWon`; the
-  earliest touch stands in for a missing first-touch date.
+  earliest touch stands in for a missing first-touch date. revops-deal-journeys'
+  `timeline_touchpoints.csv` and `timeline_milestones.csv` read as they are.
 - **stage_durations.** Median days from first touch to MQL, MQL to deal created and deal created
   to close, across the accounts that reached both milestones (each count is in the note). Drawn
   as a ranked hbar.

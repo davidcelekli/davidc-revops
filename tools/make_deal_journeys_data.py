@@ -220,6 +220,85 @@ def planted(rng, opps, hist, acts, roles):
         [d(days=x) for x in range(299, 0, -3)], 74000)
 
 
+def stories(seed, opps, hist, acts, roles):
+    """Three whole customer journeys for the account timelines: outreach before any deal, a first reply, a new
+    business deal won, weekly product usage, an expansion and a renewal. Every deal closes before the closed
+    window (2025-10-01), so the conversion, engagement and stall numbers are the same with or without them.
+    Product usage is also written for 40 other accounts after their first won deal. Own random stream, so the
+    rest of the sample data does not move."""
+    rng = random.Random(seed + 101)
+    usage = []
+    plans = [  # account, first touch, days to reply, days to deal, sales cycle, expansion after won, amounts
+        ("ACC-Story-Halvard", dt.date(2023, 8, 7), 6, 34, 72, 190, (48000, 21000, 50000)),
+        ("ACC-Story-Ornelle", dt.date(2023, 10, 2), 11, 52, 95, 240, (86000, 30000, 88000)),
+        ("ACC-Story-Quillan", dt.date(2024, 1, 15), 3, 21, 48, 150, (24000, 12000, 25000)),
+    ]
+    events = ["Login", "Report built", "Dashboard viewed", "API call", "Seat added"]
+    for k, (acct, touch, reply, to_deal, cycle, to_exp, (nb_amt, exp_amt, ren_amt)) in enumerate(plans):
+        contacts = [f"K9{k}0{j}" for j in range(5)]
+        n = 0
+
+        def act(oid, day, kind, direction, who):
+            acts.append([oid, acct, day, kind, direction, contacts[who % len(contacts)]])
+
+        # outreach before the deal: outbound only until the first reply, then both ways (account only, no deal)
+        day = touch
+        while day < touch + dt.timedelta(days=reply):
+            act("", day, "Email" if n % 3 else "Call", "outbound", n)
+            day += dt.timedelta(days=rng.randint(2, 4))
+            n += 1
+        act("", touch + dt.timedelta(days=reply), "Email", "inbound", 0)
+        act("", touch + dt.timedelta(days=reply + 2), "Meeting", "outbound", 1)
+        created = touch + dt.timedelta(days=to_deal)
+        for day in sorted({touch + dt.timedelta(days=rng.randint(reply + 3, to_deal - 1)) for _ in range(4)}):
+            act("", day, rng.choice(["Email", "Call"]), rng.choice(["inbound", "outbound"]), rng.randint(0, 4))
+
+        def deal(oid, type_, start, length, amount, stages):
+            close = start + dt.timedelta(days=length)
+            opps.append([oid, acct, type_, "Mid-market", f"R0{k + 1}", amount, start, close, "Closed won", "won"])
+            step = max(1, length // (len(stages) + 1))
+            hist.extend([[oid, st, start + dt.timedelta(days=i * step)] for i, st in enumerate(stages)])
+            day = start
+            while day < close:
+                act(oid, day, rng.choice(["Email", "Email", "Call", "Meeting", "Demo"]),
+                    "inbound" if rng.random() < 0.4 else "outbound", rng.randint(0, 4))
+                day += dt.timedelta(days=rng.randint(3, 7))
+            roles.extend([[oid, contacts[j], ROLES[j]] for j in range(3)])
+            return close
+
+        won = deal(f"OPP-95{k}1", "New business", created, cycle, nb_amt, STAGES)
+        exp_start = won + dt.timedelta(days=to_exp - 40)
+        exp_won = deal(f"OPP-95{k}2", "Expansion", exp_start, 40, exp_amt, ["Discovery", "Proposal", "Negotiation"])
+        ren_start = won + dt.timedelta(days=365 - 45)
+        ren_won = deal(f"OPP-95{k}3", "Renewal", ren_start, 45, ren_amt, ["Qualified", "Proposal", "Negotiation"])
+        assert ren_won < dt.date(2025, 10, 1) and exp_won < dt.date(2025, 10, 1)
+        # customer: a check-in now and then (account only), and weekly product usage that grows before expansion
+        day = won + dt.timedelta(days=10)
+        while day < AS_OF:
+            act("", day, rng.choice(["Email", "Meeting", "Call"]), rng.choice(["inbound", "outbound"]),
+                rng.randint(0, 4))
+            day += dt.timedelta(days=rng.randint(20, 45))
+        day = won + dt.timedelta(days=7)
+        while day < AS_OF:
+            base = 20 + (60 if day >= exp_start - dt.timedelta(days=60) else 0) + (day - won).days // 20
+            usage.append([acct, day, rng.choice(events), base + rng.randint(0, 25)])
+            day += dt.timedelta(days=7)
+    # product usage for 40 other accounts after their first won deal (weekly, a few event names)
+    won_first = {}
+    for o in sorted(opps, key=lambda o: (o[6], o[0])):
+        if o[9] == "won" and o[1].startswith("ACC-") and not o[1].startswith(("ACC-Story", "ACC-Planted")):
+            won_first.setdefault(o[1], o[7])
+    for acct in sorted(won_first)[:40]:
+        day = won_first[acct] + dt.timedelta(days=rng.randint(3, 14))
+        while day < AS_OF:
+            usage.append([acct, day, rng.choice(events), rng.randint(3, 60)])
+            day += dt.timedelta(days=rng.choice([7, 7, 14]))
+    acts.sort(key=lambda a: (a[2], a[0], a[1], a[3], a[5]))
+    hist.sort(key=lambda h: (h[0], h[2], STAGES.index(h[1]) if h[1] in STAGES else 9))
+    usage.sort(key=lambda u: (u[1], u[0]))
+    return usage
+
+
 def write(path, head, rows):
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
@@ -236,12 +315,14 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     opps, hist, acts, roles = build(a.seed)
+    usage = stories(a.seed, opps, hist, acts, roles)
     write(os.path.join(a.out, "opportunities.csv"), ["opportunity_id", "account_id", "type", "segment", "owner",
                                                      "amount", "created_date", "close_date", "stage", "status"], opps)
     write(os.path.join(a.out, "stage_history.csv"), ["opportunity_id", "stage", "entered_date"], hist)
     write(os.path.join(a.out, "activities.csv"), ["opportunity_id", "account_id", "date", "type", "direction",
                                                   "contact_id"], acts)
     write(os.path.join(a.out, "contact_roles.csv"), ["opportunity_id", "contact_id", "role"], roles)
+    write(os.path.join(a.out, "usage.csv"), ["account_id", "date", "event", "count"], usage)
     print(f"wrote {len(opps)} deals, {len(hist)} stage entries, {len(acts)} activities, {len(roles)} roles to {a.out}")
 
 

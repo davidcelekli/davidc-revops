@@ -138,6 +138,7 @@ section.story .w-table .tablewrap{flex:none}
 .milestone{stroke:var(--ink);stroke-width:1.5}
 .milestone.lost{stroke-dasharray:4 3}
 .milestone.renewal{stroke:var(--ink-2)}
+.milestone.expansion{stroke:var(--ink-2);stroke-dasharray:2 3}
 .ms-lbl{font-size:11px;font-weight:600;fill:var(--ink)}
 .ms-lbl.lost{font-style:italic}
 .touch.out{stroke-width:2}
@@ -217,3 +218,8 @@ section.story .w-table .tablewrap{flex:none}
 .alerts .al-unknown b{color:var(--ink-2)}
 .alerts .al-why{color:var(--ink-2);font-size:13px}
 .alerts a{color:inherit}
+.zoom-ctl{position:absolute;top:2px;right:4px;display:flex;gap:4px;z-index:2}
+.zoom-ctl button{font:inherit;font-size:12px;line-height:1;padding:4px 8px;border:1px solid var(--grid);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
+.zoom-ctl button:hover:not(:disabled){border-color:var(--ink-2)}
+.zoom-ctl button:disabled{opacity:.45;cursor:default}
+.zoom-ctl button:focus-visible{outline:2px solid var(--s1);outline-offset:1px}

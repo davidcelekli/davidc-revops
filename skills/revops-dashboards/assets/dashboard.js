@@ -1539,75 +1539,154 @@
 
   function drawJourney(w, card, plot, rows) {
     var o = w.opts, acct = localValue(w);
+    if (w._jAcct !== acct) { w._jAcct = acct; w._jt = null; }  // a new account starts zoomed out
     var pts = rows.filter(function (r) { return String(r.account) === String(acct); });
     var ms = (o.milestones[acct] || []);
     var chans = o.channels.filter(function (c) { return pts.some(function (r) { return r.channel === c; }); });
     if (!chans.length) return false;
     var parse = function (t) { return new Date(String(t).length > 10 ? String(t) + "Z" : String(t) + "T00:00:00Z"); };
+    var DAY = 86400000;
     var dates = pts.map(function (r) { return parse(r.t); }).concat(ms.map(function (mm) { return parse(mm.date); }));
     var ext = d3.extent(dates);
-    var pad = Math.max(86400000 * 3, (ext[1] - ext[0]) * 0.03);
+    var pad = Math.max(DAY * 3, (ext[1] - ext[0]) * 0.03);
     var labelW = Math.min(plot.clientWidth * 0.3, 16 + d3.max(chans, function (c) { return textWidth(c); }));
     var laneH = 30;
-    var need = chans.length * laneH + 126;
+    var narrow = plot.clientWidth < 600, maxRow = narrow ? 4 : 3;  // milestone label rows above the plot
+    var need = chans.length * laneH + 74 + (maxRow + 1) * 13;
     if (isMobile()) plot.style.height = need + "px"; else plot.style.minHeight = need + "px";
-    var narrow = plot.clientWidth < 600, maxRow = narrow ? 3 : 2;  // milestone label rows above the plot
-    var m = { top: 74 + (narrow ? 13 : 0), right: 16, bottom: 32, left: labelW };
+    var m = { top: 34 + (maxRow + 1) * 13, right: 16, bottom: 32, left: labelW };
     var f = frame(w, plot, m);
-    var x = d3.scaleUtc().domain([new Date(+ext[0] - pad), new Date(+ext[1] + pad)]).range([0, f.w]);
+    var x0 = d3.scaleUtc().domain([new Date(+ext[0] - pad), new Date(+ext[1] + pad)]).range([0, f.w]);
     var y = d3.scaleBand().domain(chans).range([0, f.h]).paddingInner(0.2);
-    // stages between milestones, shaded lightly
     var when = {};
     ms.forEach(function (mm) { if (!when[mm.kind]) when[mm.kind] = parse(mm.date); });
     var close = when.closed_won || when.closed_lost;
-    var end = x.domain()[1];
-    var stages = [["Pre-MQL", when.first_touch, when.mql], ["MQL to deal", when.mql, when.deal_created],
+    var end = x0.domain()[1];
+    var stages = [[when.mql ? "Pre-MQL" : "Before the deal", when.first_touch, when.mql || when.deal_created], ["MQL to deal", when.mql, when.deal_created],
       ["Open deal", when.deal_created, close || (when.deal_created ? end : null)], ["Customer", when.closed_won, when.closed_won ? end : null]];
-    stages.forEach(function (st, i) {
-      if (!st[1] || !st[2]) return;
-      var x0 = x(st[1]), x1 = x(st[2]);
-      if (x1 - x0 < 1) return;
-      f.g.append("rect").attr("class", "stage-band s" + (i % 2)).attr("x", x0).attr("width", x1 - x0).attr("y", -18).attr("height", f.h + 18);
-      if (x1 - x0 > textWidth(st[0], 11) + 12) f.g.append("text").attr("class", "stage-lbl").attr("x", x0 + 6).attr("y", -6).attr("text-anchor", "start").text(st[0]);
-    });
+    var fmtDay = d3.utcFormat("%-d %b %Y");
+    var phaseOf = function (d) {
+      if (when.closed_won && d >= when.closed_won) return "customer";
+      if (when.deal_created && d >= when.deal_created && (!close || d < close)) return "open deal";
+      if (close && d >= close) return "after the deal closed";
+      if (when.mql && d >= when.mql) return "MQL to deal";
+      if (when.first_touch && d >= when.first_touch) return when.mql ? "pre-MQL" : "before the deal";
+      return "before the first touch";
+    };
+    var sinceLast = function (d) {  // the latest milestone on or before d, and how long since
+      var prev = null;
+      ms.forEach(function (mm) { var md = parse(mm.date); if (md <= d && (!prev || md >= prev.d)) prev = { d: md, label: mm.label }; });
+      if (!prev) return "";
+      var n = Math.round((d - prev.d) / DAY);
+      return n === 0 ? "on the day of " + prev.label.toLowerCase() : n + " day" + (n === 1 ? "" : "s") + " after " + prev.label.toLowerCase();
+    };
+    // fixed layers: lanes and their labels; moving layers are clipped to the plot area
     chans.forEach(function (c) {
       f.g.append("line").attr("class", "lane").attr("x1", 0).attr("x2", f.w).attr("y1", y(c) + y.bandwidth() / 2).attr("y2", y(c) + y.bandwidth() / 2);
       catLabel(f.g, c, -8, y(c) + y.bandwidth() / 2, "end", labelW - 12);
     });
-    var ticks = x.ticks(Math.max(2, Math.floor(f.w / 90)));
-    f.g.append("g").attr("class", "axis").attr("transform", "translate(0," + f.h + ")")
-      .call(d3.axisBottom(x).tickValues(ticks).tickSize(0).tickPadding(8).tickFormat(d3.utcFormat("%b %Y"))).select(".domain").attr("stroke", "var(--axis)");
-    // milestone lines, labelled at the top; labels step down a row when they would touch
-    var placed = [], unlabelled = [];
-    ms.forEach(function (mm) {
-      var xx = x(parse(mm.date));
-      var lost = mm.kind === "closed_lost";
-      var wdt = textWidth(mm.label, 11) + 8, row = 0;
-      var anchor = xx < wdt / 2 ? "start" : xx > f.w - wdt / 2 ? "end" : "middle";
-      var x0 = anchor === "start" ? xx : anchor === "end" ? xx - wdt : xx - wdt / 2;
-      var hits = function (r) { return placed.some(function (p) { return p.row === r && x0 < p.x1 && x0 + wdt > p.x0; }); };
-      while (hits(row) && row < maxRow) row++;
-      var hidden = hits(row);  // no free row left: keep the line, name it in the legend note instead
-      placed.push({ x0: x0, x1: x0 + wdt, row: row });
-      var ly = -(m.top - 16) + row * 13;
-      f.g.append("line").attr("class", "milestone" + (lost ? " lost" : "") + (mm.kind === "renewal" ? " renewal" : ""))
-        .attr("x1", xx).attr("x2", xx).attr("y1", ly + 4).attr("y2", f.h);
-      if (hidden) { unlabelled.push(mm.label + " " + mm.date); return; }
-      f.g.append("text").attr("class", "ms-lbl" + (lost ? " lost" : "")).attr("x", xx).attr("y", ly).attr("text-anchor", anchor).text(mm.label);
-    });
-    var points = [];
-    pts.forEach(function (r) {
-      var cx = x(parse(r.t)), cy = y(r.channel) + y.bandwidth() / 2;
-      var color = seriesFill(w, r.channel);
-      var inbound = r.direction === "inbound";
-      var dot = f.g.append("circle").attr("class", "mark touch" + (inbound ? "" : " out")).attr("cx", cx).attr("cy", cy).attr("r", 5)
-        .style("fill", inbound ? color : "var(--surface)").style("stroke", color).attr("stroke-width", 2);
-      points.push({ cx: m.left + cx, cy: m.top + cy, x0: -1, x1: -1, y0: -1, y1: -1, head: String(r.t).replace("T", " ") + " · " + r.channel,
-        rows: [{ color: color, label: "direction", value: r.direction || "not recorded" }, { color: "transparent", label: "subject", value: r.subject || "" },
-          { color: "transparent", label: "person", value: r.person || "" }], mark: dot });
-    });
+    var cid = "jclip-" + String(w.id).replace(/[^A-Za-z0-9_-]/g, "");
+    f.svg.append("defs").append("clipPath").attr("id", cid).append("rect").attr("x", 0).attr("y", -m.top).attr("width", f.w).attr("height", f.h + m.top);
+    var axisG = f.g.append("g").attr("class", "axis").attr("transform", "translate(0," + f.h + ")");
+    var moving = f.g.append("g").attr("clip-path", "url(#" + cid + ")");
+    var bandG = moving.append("g"), msG = moving.append("g"), dotG = moving.append("g");
+    moving.lower(); bandG.lower();
+    f.g.selectAll(".lane").lower();
+    var points = [], unlabelled = [];
+    function render(x) {
+      bandG.selectAll("*").remove(); msG.selectAll("*").remove(); dotG.selectAll("*").remove();
+      points.length = 0; unlabelled.length = 0;
+      stages.forEach(function (st, i) {
+        if (!st[1] || !st[2]) return;
+        var a = x(st[1]), b = x(st[2]);
+        if (b - a < 1) return;
+        bandG.append("rect").attr("class", "stage-band s" + (i % 2)).attr("x", a).attr("width", b - a).attr("y", -18).attr("height", f.h + 18);
+        var lx = Math.max(a, 0) + 6;
+        if (Math.min(b, f.w) - lx > textWidth(st[0], 11) + 6) bandG.append("text").attr("class", "stage-lbl").attr("x", lx).attr("y", -6).attr("text-anchor", "start").text(st[0]);
+      });
+      var span = (x.domain()[1] - x.domain()[0]) / DAY;
+      var ticks = x.ticks(Math.max(2, Math.floor(f.w / 90)));
+      axisG.call(d3.axisBottom(x).tickValues(ticks).tickSize(0).tickPadding(8)
+        .tickFormat(d3.utcFormat(span < 75 ? "%-d %b" : span < 400 ? "%b %Y" : "%b %Y"))).select(".domain").attr("stroke", "var(--axis)");
+      // milestone lines, labelled at the top; labels step down a row when they would touch
+      var placed = [];
+      ms.forEach(function (mm, i) {
+        var md = parse(mm.date), xx = x(md);
+        if (xx < -1 || xx > f.w + 1) return;
+        var lost = mm.kind === "closed_lost";
+        var wdt = textWidth(mm.label, 11) + 8, row = 0;
+        var anchor = xx < wdt / 2 ? "start" : xx > f.w - wdt / 2 ? "end" : "middle";
+        var a = anchor === "start" ? xx : anchor === "end" ? xx - wdt : xx - wdt / 2;
+        var hits = function (r) { return placed.some(function (p) { return p.row === r && a < p.x1 && a + wdt > p.x0; }); };
+        while (hits(row) && row < maxRow) row++;
+        var hidden = hits(row);  // no free row left: keep the line, name it in the legend note instead
+        placed.push({ x0: a, x1: a + wdt, row: row });
+        var ly = -(m.top - 16) + row * 13;
+        var line = msG.append("line").attr("class", "milestone mark" + (lost ? " lost" : "") + (mm.kind === "renewal" ? " renewal" : "") + (mm.kind === "expansion" ? " expansion" : ""))
+          .attr("x1", xx).attr("x2", xx).attr("y1", ly + 4).attr("y2", f.h);
+        var prev = i > 0 ? ms[i - 1] : null;
+        var gap = prev ? Math.round((md - parse(prev.date)) / DAY) : null;
+        var nTouch = pts.filter(function (r) { var d = parse(r.t); return d <= md && (!prev || d > parse(prev.date)); }).length;
+        points.push({ cx: m.left + xx, cy: m.top + ly, x0: m.left + xx - 4, x1: m.left + xx + 4, y0: m.top + ly - 10, y1: m.top + f.h,
+          head: mm.label + " · " + fmtDay(md),
+          rows: [{ color: "transparent", label: "since", value: prev ? gap + " days after " + prev.label.toLowerCase() : "the first milestone" },
+            { color: "transparent", label: "touchpoints", value: nTouch + (prev ? " since " + prev.label.toLowerCase() : " up to here") }], mark: line });
+        if (hidden) { unlabelled.push(mm.label + " " + mm.date); return; }
+        msG.append("text").attr("class", "ms-lbl" + (lost ? " lost" : "")).attr("x", xx).attr("y", ly).attr("text-anchor", anchor).text(mm.label);
+      });
+      pts.forEach(function (r) {
+        var d = parse(r.t), cx = x(d);
+        if (cx < -6 || cx > f.w + 6) return;
+        var cy = y(r.channel) + y.bandwidth() / 2;
+        var color = seriesFill(w, r.channel);
+        var inbound = r.direction === "inbound";
+        var dot = !r.direction
+          // no direction (a deal update, product usage): a filled square, so it never reads as an outbound touch
+          ? dotG.append("rect").attr("class", "mark touch event").attr("x", cx - 4.5).attr("y", cy - 4.5).attr("width", 9).attr("height", 9).style("fill", color)
+          : dotG.append("circle").attr("class", "mark touch" + (inbound ? "" : " out")).attr("cx", cx).attr("cy", cy).attr("r", 5)
+            .style("fill", inbound ? color : "var(--surface)").style("stroke", color).attr("stroke-width", 2);
+        var info = [{ color: color, label: "direction", value: r.direction || "none (an event)" }];
+        if (r.subject) info.push({ color: "transparent", label: "what", value: r.subject });
+        if (r.person) info.push({ color: "transparent", label: "who", value: r.person });
+        if (r.deal) info.push({ color: "transparent", label: "deal", value: r.deal });
+        info.push({ color: "transparent", label: "stage", value: phaseOf(d) });
+        var since = sinceLast(d);
+        if (since) info.push({ color: "transparent", label: "timing", value: since });
+        points.push({ cx: m.left + cx, cy: m.top + cy, x0: -1, x1: -1, y0: -1, y1: -1,
+          head: String(r.t).replace("T", " ") + " · " + r.channel, rows: info, mark: dot });
+      });
+    }
+    // zoom: buttons, ctrl/⌘ + wheel or pinch, drag to pan when zoomed in, double-click to zoom in
+    var zoom = d3.zoom().scaleExtent([1, 80]).extent([[m.left, 0], [m.left + f.w, f.H]]).translateExtent([[m.left, 0], [m.left + f.w, f.H]])
+      .filter(function (ev) {
+        if (ev.type === "wheel") return ev.ctrlKey || ev.metaKey;
+        // touch: a pinch always zooms; one finger pans only once zoomed in, so the page still scrolls
+        if (ev.type.indexOf("touch") === 0) return ev.touches.length > 1 || (w._jt && w._jt.k > 1.0001);
+        if (ev.type === "dblclick") return true;
+        return !ev.button && !!(w._jt && w._jt.k > 1.0001);   // drag pans only when there is somewhere to go
+      })
+      .on("zoom", function (ev) {
+        w._jt = ev.transform;
+        render(ev.transform.rescaleX(x0.copy().range([m.left, m.left + f.w])).range([0, f.w]));
+        if (reset) reset.disabled = ev.transform.k <= 1.0001;
+        f.svg.style("cursor", ev.transform.k > 1.0001 ? "grab" : null);
+      });
+    var ctl = document.createElement("div");
+    ctl.className = "zoom-ctl";
+    var mk = function (txt, label) { var b = document.createElement("button"); b.type = "button"; b.textContent = txt; b.setAttribute("aria-label", label); b.title = label; ctl.appendChild(b); return b; };
+    var zin = mk("+", "Zoom in on the timeline"), zout = mk("−", "Zoom out"), reset = mk("Reset", "Show the whole timeline");
+    zin.onclick = function () { f.svg.transition().duration(200).call(zoom.scaleBy, 2); };
+    zout.onclick = function () { f.svg.transition().duration(200).call(zoom.scaleBy, 0.5); };
+    reset.onclick = function () { f.svg.transition().duration(200).call(zoom.transform, d3.zoomIdentity); };
+    plot.style.position = "relative";
+    plot.appendChild(ctl);
+    render(x0);
+    f.svg.call(zoom).style("touch-action", "pan-y");
+    if (w._jt) f.svg.call(zoom.transform, w._jt); else reset.disabled = true;
     var items = chans.map(function (c) { return { label: c, color: seriesFill(w, c) }; });
-    items.push({ label: "Filled: inbound · hollow: outbound", kind: "note" });
+    var hasDir = pts.some(function (r) { return r.direction; }), hasEvent = pts.some(function (r) { return !r.direction; });
+    items.push({ label: (hasDir ? "Filled: inbound · hollow: outbound" : "") + (hasDir && hasEvent ? " · " : "") + (hasEvent ? "square: no direction (deal update, usage)" : ""), kind: "note" });
+    items.push({ label: "Zoom with + and −, ctrl or ⌘ + scroll, or a pinch; drag to move along the timeline", kind: "note" });
     if (unlabelled.length) items.push({ label: "Unlabelled lines: " + unlabelled.join(", "), kind: "note" });
     legend(card, items, "dot");
     interact(w, f.svg, points, { nearest: true });

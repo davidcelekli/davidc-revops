@@ -70,12 +70,18 @@
         "entered": "entered_date",
         "id": "opportunity_id",
         "stage": "stage"
+      },
+      "usage": {
+        "account": "account_id",
+        "count": "count",
+        "date": "date",
+        "event": "event"
       }
     },
     "date_order": {},
     "dropped": {
-      "account-only activity attached to the one deal open on that date (kept)": 542,
-      "account-only activity with no single open deal on that date": 57,
+      "account-only activity attached to the one deal open on that date (kept)": 550,
+      "account-only activity with no single open deal on that date": 173,
       "activity after the deal closed": 530
     },
     "instruction_like": [
@@ -89,18 +95,20 @@
       "activities": [],
       "contact_roles": [],
       "opportunities": [],
-      "stage_history": []
+      "stage_history": [],
+      "usage": []
     },
     "rows": {
-      "activities": 18617,
-      "contact_roles": 2909,
-      "opportunities": 1603,
-      "stage_history": 6732
+      "activities": 18837,
+      "contact_roles": 2936,
+      "opportunities": 1612,
+      "stage_history": 6765,
+      "usage": 1396
     },
     "unrecognised_status": {}
   },
   "deals": {
-    "closed_outside_window": 231,
+    "closed_outside_window": 240,
     "in_scope": 1372,
     "lost": 944,
     "open": 73,
@@ -439,6 +447,260 @@
     "percentile": 75,
     "silence_basis": "P75 of won deals' longest silence",
     "silence_threshold_days": 17
+  },
+  "timelines": {
+    "accounts": 968,
+    "accounts_reaching": {
+      "closed_lost": 707,
+      "closed_won": 190,
+      "deal_created": 967,
+      "expansion": 132,
+      "first_reply": 555,
+      "first_touch": 966,
+      "renewal": 61
+    },
+    "by_lane": {
+      "Deal update": 6774,
+      "Email": 8850,
+      "Event": 1398,
+      "Meeting": 4244,
+      "Phone": 4345,
+      "Product usage": 1396
+    },
+    "drawn": [
+      {
+        "account": "ACC-Story-Halvard",
+        "by_lane": {
+          "Deal update": 14,
+          "Email": 32,
+          "Meeting": 26,
+          "Phone": 18,
+          "Product usage": 157
+        },
+        "first": "2023-08-07",
+        "gaps_days": [
+          {
+            "between": "First touch to first reply",
+            "days": 6
+          },
+          {
+            "between": "First reply to deal opened",
+            "days": 28
+          },
+          {
+            "between": "Deal opened to closed won",
+            "days": 72
+          },
+          {
+            "between": "Closed won to expansion",
+            "days": 190
+          },
+          {
+            "between": "Expansion to renewal",
+            "days": 175
+          }
+        ],
+        "last": "2026-11-23",
+        "milestones": [
+          {
+            "date": "2023-08-07",
+            "label": "First touch",
+            "milestone": "first_touch",
+            "opportunity_id": ""
+          },
+          {
+            "date": "2023-08-13",
+            "label": "First reply",
+            "milestone": "first_reply",
+            "opportunity_id": ""
+          },
+          {
+            "date": "2023-09-10",
+            "label": "Deal opened",
+            "milestone": "deal_created",
+            "opportunity_id": "OPP-9501"
+          },
+          {
+            "date": "2023-11-21",
+            "label": "Closed won",
+            "milestone": "closed_won",
+            "opportunity_id": "OPP-9501"
+          },
+          {
+            "date": "2024-05-29",
+            "label": "Expansion",
+            "milestone": "expansion",
+            "opportunity_id": "OPP-9502"
+          },
+          {
+            "date": "2024-11-20",
+            "label": "Renewal",
+            "milestone": "renewal",
+            "opportunity_id": "OPP-9503"
+          }
+        ],
+        "svg": "timelines/ACC-Story-Halvard.svg",
+        "touchpoints": 247
+      },
+      {
+        "account": "ACC-Story-Ornelle",
+        "by_lane": {
+          "Deal update": 14,
+          "Email": 32,
+          "Meeting": 23,
+          "Phone": 27,
+          "Product usage": 144
+        },
+        "first": "2023-10-02",
+        "gaps_days": [
+          {
+            "between": "First touch to first reply",
+            "days": 11
+          },
+          {
+            "between": "First reply to deal opened",
+            "days": 41
+          },
+          {
+            "between": "Deal opened to closed won",
+            "days": 95
+          },
+          {
+            "between": "Closed won to expansion",
+            "days": 240
+          },
+          {
+            "between": "Expansion to renewal",
+            "days": 125
+          }
+        ],
+        "last": "2026-11-30",
+        "milestones": [
+          {
+            "date": "2023-10-02",
+            "label": "First touch",
+            "milestone": "first_touch",
+            "opportunity_id": ""
+          },
+          {
+            "date": "2023-10-13",
+            "label": "First reply",
+            "milestone": "first_reply",
+            "opportunity_id": ""
+          },
+          {
+            "date": "2023-11-23",
+            "label": "Deal opened",
+            "milestone": "deal_created",
+            "opportunity_id": "OPP-9511"
+          },
+          {
+            "date": "2024-02-26",
+            "label": "Closed won",
+            "milestone": "closed_won",
+            "opportunity_id": "OPP-9511"
+          },
+          {
+            "date": "2024-10-23",
+            "label": "Expansion",
+            "milestone": "expansion",
+            "opportunity_id": "OPP-9512"
+          },
+          {
+            "date": "2025-02-25",
+            "label": "Renewal",
+            "milestone": "renewal",
+            "opportunity_id": "OPP-9513"
+          }
+        ],
+        "svg": "timelines/ACC-Story-Ornelle.svg",
+        "touchpoints": 240
+      },
+      {
+        "account": "ACC-Story-Quillan",
+        "by_lane": {
+          "Deal update": 14,
+          "Email": 19,
+          "Meeting": 23,
+          "Phone": 20,
+          "Product usage": 140
+        },
+        "first": "2024-01-15",
+        "gaps_days": [
+          {
+            "between": "First touch to first reply",
+            "days": 3
+          },
+          {
+            "between": "First reply to deal opened",
+            "days": 18
+          },
+          {
+            "between": "Deal opened to closed won",
+            "days": 48
+          },
+          {
+            "between": "Closed won to expansion",
+            "days": 150
+          },
+          {
+            "between": "Expansion to renewal",
+            "days": 215
+          }
+        ],
+        "last": "2026-11-23",
+        "milestones": [
+          {
+            "date": "2024-01-15",
+            "label": "First touch",
+            "milestone": "first_touch",
+            "opportunity_id": ""
+          },
+          {
+            "date": "2024-01-18",
+            "label": "First reply",
+            "milestone": "first_reply",
+            "opportunity_id": ""
+          },
+          {
+            "date": "2024-02-05",
+            "label": "Deal opened",
+            "milestone": "deal_created",
+            "opportunity_id": "OPP-9521"
+          },
+          {
+            "date": "2024-03-24",
+            "label": "Closed won",
+            "milestone": "closed_won",
+            "opportunity_id": "OPP-9521"
+          },
+          {
+            "date": "2024-08-21",
+            "label": "Expansion",
+            "milestone": "expansion",
+            "opportunity_id": "OPP-9522"
+          },
+          {
+            "date": "2025-03-24",
+            "label": "Renewal",
+            "milestone": "renewal",
+            "opportunity_id": "OPP-9523"
+          }
+        ],
+        "svg": "timelines/ACC-Story-Quillan.svg",
+        "touchpoints": 216
+      }
+    ],
+    "files": [
+      "timeline_touchpoints.csv",
+      "timeline_milestones.csv",
+      "timelines/ACC-Story-Halvard.svg",
+      "timelines/ACC-Story-Ornelle.svg",
+      "timelines/ACC-Story-Quillan.svg"
+    ],
+    "not_found": [],
+    "touchpoints": 27007,
+    "usage_rows": 1396
   },
   "transitions": {
     "loops": [

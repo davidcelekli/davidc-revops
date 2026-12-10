@@ -54,21 +54,28 @@ TIER_NAMES = {"commit": "Commit", "commit roll up": "Commit", "range low commit"
 MILESTONE_ALIASES = {
     "first_touch": {"first_touch", "first_touch_date", "first_seen", "first_conversion_date",
                     "hs_analytics_first_timestamp", "first_activity_date"},
+    "first_reply": {"first_reply", "first_reply_date", "first_response", "first_response_date", "replied",
+                    "first_inbound", "first_inbound_date"},
     "mql": {"mql", "first_mql", "mql_date", "became_mql", "marketing_qualified_lead",
             "hs_lifecyclestage_marketingqualifiedlead_date", "became_a_marketing_qualified_lead_date",
             "marketing_qualified_lead_date", "mql_at"},
     "deal_created": {"deal_created", "deal_created_date", "opportunity_created", "opportunity_created_date",
-                     "createddate", "created_date", "createdate", "hs_createdate", "deal_create_date"},
+                     "createddate", "created_date", "createdate", "hs_createdate", "deal_create_date",
+                     "deal_opened", "deal_open", "deal_opened_date", "opportunity_opened"},
     "closed_won": {"closed_won", "closed_won_date", "won", "won_date", "hs_lifecyclestage_customer_date",
                    "became_a_customer_date", "customer_date"},
     "closed_lost": {"closed_lost", "closed_lost_date", "lost", "lost_date"},
+    "expansion": {"expansion", "expansion_date", "expansion_won", "upsell", "upsell_date", "expansion_closed"},
     "renewal": {"renewal", "renewal_date", "renewed", "next_renewal_date", "contract_end_date", "renewal_closed"},
 }
 CLOSE_DATE = {"closedate", "close_date", "closed_date"}
 IS_WON = {"iswon", "is_won", "won_flag"}
 ACCOUNT_COLS = ("account_id", "accountid", "account", "company_id", "companyid", "hs_object_id", "id")
-MILESTONE_LABEL = {"first_touch": "First touch", "mql": "MQL", "deal_created": "Deal created",
-                   "closed_won": "Closed won", "closed_lost": "Closed lost", "renewal": "Renewal"}
+MILESTONE_LABEL = {"first_touch": "First touch", "first_reply": "First reply", "mql": "MQL", "deal_created": "Deal opened",
+                   "closed_won": "Closed won", "closed_lost": "Closed lost", "expansion": "Expansion", "renewal": "Renewal"}
+MILESTONE_ORDER = ("first_touch", "first_reply", "mql", "deal_created", "closed_won", "closed_lost", "expansion",
+                   "renewal")
+REPEATS = ("expansion", "renewal")   # every one is drawn; the others keep their first occurrence
 PHASES = (("pre", "pre-MQL", "first_touch", "mql"), ("mql", "MQL to deal", "mql", "deal_created"),
           ("open", "open deal", "deal_created", "close"), ("customer", "customer", "closed_won", None))
 DURATIONS = (("First touch to MQL", "first_touch", "mql"), ("MQL to deal created", "mql", "deal_created"),
@@ -451,7 +458,7 @@ def _num(v):
 
 # ---------------------------------------------------------------- journeys
 
-def _milestones(w, base, cache, touch_first):
+def _milestones(w, base, cache, touch_first, first_reply=None):
     """{account: [(kind, date)]} from a long milestones file or milestone date columns on an accounts file."""
     out = {}
 
@@ -491,13 +498,16 @@ def _milestones(w, base, cache, touch_first):
         kinds = {k for k, _ in out.get(acct, [])}
         if "first_touch" not in kinds:
             out.setdefault(acct, []).append(("first_touch", first))
-    order = {k: i for i, k in enumerate(("first_touch", "mql", "deal_created", "closed_won", "closed_lost", "renewal"))}
+    for acct, reply in (first_reply or {}).items():   # derived from the touchpoints when no file states it
+        if "first_reply" not in {k for k, _ in out.get(acct, [])}:
+            out.setdefault(acct, []).append(("first_reply", reply))
+    order = {k: i for i, k in enumerate(MILESTONE_ORDER)}
     clean = {}
     for acct, ms in out.items():
         seen, keep = set(), []
         for k, d in sorted(ms, key=lambda kd: (kd[1], order[kd[0]])):
-            if k != "renewal" and k in seen:
-                continue  # first occurrence of each milestone; renewals can repeat
+            if k not in REPEATS and k in seen:
+                continue  # first occurrence of each milestone; expansions and renewals can repeat
             seen.add(k)
             keep.append((k, d))
         clean[acct] = keep
@@ -510,6 +520,8 @@ def _touches(w, base, cache):
     tc = _col(tbl, w.get("time") or _first_col(tbl, ("timestamp", "date", "time", "activity_date")) or "timestamp",
               "time", w["data"])
     cols = {k: (tables.find_column(tbl["columns"], w.get(k) or k)) for k in ("channel", "direction", "subject", "person")}
+    cols["deal"] = next((tables.find_column(tbl["columns"], k) for k in ((w.get("deal"),) if w.get("deal") else ())
+                         + ("opportunity_id", "deal_id", "deal", "opportunity") if k and tables.find_column(tbl["columns"], k)), None)
     name_c = _first_col(tbl, ("account_name", "account", "company", "name")) if norm(ac) != "account" else None
     out, names = [], {}
     for r in tbl["rows"]:
@@ -523,7 +535,8 @@ def _touches(w, base, cache):
         out.append({"account": str(r.get(ac)), "t": raw[:16] if len(raw) >= 16 and raw[10:11] in "T " else d.isoformat(),
                     "date": d, "channel": (r.get(cols["channel"]) or "other") if cols["channel"] else "other",
                     "direction": direction, "subject": r.get(cols["subject"]) if cols["subject"] else "",
-                    "person": r.get(cols["person"]) if cols["person"] else ""})
+                    "person": r.get(cols["person"]) if cols["person"] else "",
+                    "deal": r.get(cols["deal"]) if cols["deal"] else ""})
         if name_c and r.get(name_c):
             names[str(r.get(ac))] = r.get(name_c)
     if not out:
@@ -542,7 +555,8 @@ def _phase_of(d, ms):
         return "open"
     if when.get("mql") and d >= when["mql"] and (when.get("deal_created") is None or d < when["deal_created"]):
         return "mql"
-    if when.get("first_touch") and d >= when["first_touch"] and (when.get("mql") is None or d < when["mql"]):
+    if when.get("first_touch") and d >= when["first_touch"] and (when.get("mql") is None or d < when["mql"]) and (
+            when.get("deal_created") is None or d < when["deal_created"]):
         return "pre"
     return None
 
@@ -553,10 +567,12 @@ def journey_summary(acct_ms, acct_touches):
         when.setdefault(k, d)
     close = when.get("closed_won") or when.get("closed_lost")
     gaps = []
-    for label, a, b in (("from first touch to MQL", "first_touch", "mql"), ("from MQL to deal", "mql", "deal_created"),
-                        ("from deal to close", "deal_created", None)):
+    for label, a, b in (("from first touch to first reply", "first_touch", "first_reply"),
+                        ("from first touch to MQL", "first_touch", "mql"), ("from MQL to deal", "mql", "deal_created"),
+                        ("from deal to close", "deal_created", None), ("from won to first expansion", "closed_won", "expansion"),
+                        ("from won to first renewal", "closed_won", "renewal")):
         end = close if b is None else when.get(b)
-        if when.get(a) and end:
+        if when.get(a) and end and end >= when[a]:
             gaps.append(((end - when[a]).days, label))
     counts = {p[0]: 0 for p in PHASES}
     for t in acct_touches:
@@ -566,7 +582,10 @@ def journey_summary(acct_ms, acct_touches):
     parts = []
     for i, (n, label) in enumerate(gaps):
         parts.append(f"{n} days {label}" if i == 0 else f"{n} {label}")
-    phase_txt = ", ".join(f"{counts[p[0]]} {p[1]}" for p in PHASES if counts[p[0]] or p[0] in ("pre",))
+    names = {p[0]: p[1] for p in PHASES}
+    if not when.get("mql"):
+        names["pre"] = "before the deal"
+    phase_txt = ", ".join(f"{counts[p[0]]} {names[p[0]]}" for p in PHASES if counts[p[0]] or p[0] in ("pre",))
     outcome = ("won" if when.get("closed_won") else "lost" if when.get("closed_lost") else "still open"
                if when.get("deal_created") else "not yet a deal")
     text = (", ".join(parts) + ". " if parts else "No milestone pairs to time yet. ")
@@ -592,7 +611,18 @@ def prepare_journey(w, model, base, cache, spec):
     first = {}
     for t in touches:
         first[t["account"]] = min(first.get(t["account"], t["date"]), t["date"])
-    ms = _milestones(w, base, cache, first)
+    reply = {}
+    for t in sorted(touches, key=lambda t: (t["t"], t["channel"])):   # a reply answers an outbound first touch
+        a = t["account"]
+        if a in reply:
+            continue
+        lead = reply.setdefault("_lead_" + a, t)
+        if lead["direction"] != "outbound":
+            reply[a] = None
+        elif t["direction"] == "inbound":
+            reply[a] = t["date"]
+    reply = {a: d for a, d in reply.items() if not a.startswith("_lead_") and d}
+    ms = _milestones(w, base, cache, first, reply)
     as_of = _date(spec.get("as_of"))
     if as_of:  # a date still to come (a scheduled renewal) would stretch the time axis; say it, don't draw it
         later = sum(1 for a in ms for _, d in ms[a] if d > as_of)
@@ -610,7 +640,8 @@ def prepare_journey(w, model, base, cache, spec):
 
     def richness(a):
         kinds = {k for k, _ in ms.get(a, [])}
-        return (-len(kinds & {"mql", "deal_created", "closed_won", "renewal"}), -len(by_acct[a]), a)
+        return (-len(kinds & {"first_reply", "mql", "deal_created", "closed_won", "expansion", "renewal"}),
+                -len(by_acct[a]), a)
 
     sel = str(w.get("default_account") or min(accounts, key=richness))
     if sel not in by_acct:
@@ -624,8 +655,8 @@ def prepare_journey(w, model, base, cache, spec):
         "titles": {a: journey_title(names.get(a, a), ms.get(a, [])) for a in accounts}})
     auto = model["opts"]["summaries"][sel]
     model["so_what"] = f"{names.get(sel, sel)}: {auto}" if not model["so_what"] else model["so_what"]
-    model["data"] = {"cols": ["account", "t", "channel", "direction", "subject", "person", "phase"],
-                     "rows": [[t["account"], t["t"], t["channel"], t["direction"], t["subject"], t["person"],
+    model["data"] = {"cols": ["account", "t", "channel", "direction", "subject", "person", "deal", "phase"],
+                     "rows": [[t["account"], t["t"], t["channel"], t["direction"], t["subject"], t["person"], t["deal"],
                                _phase_of(t["date"], ms.get(t["account"], []))] for t in touches]}
     model["table"] = [{"key": "t", "label": "When"}, {"key": "channel", "label": "Channel"},
                       {"key": "direction", "label": "Direction"}, {"key": "subject", "label": "Subject", "wide": True},

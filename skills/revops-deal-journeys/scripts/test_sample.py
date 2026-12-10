@@ -18,14 +18,14 @@ SCRIPT = os.path.join(HERE, "deal_journeys.py")
 DATA = os.path.join(ROOT, "sample-data", "deal-journeys")
 EXAMPLES = os.path.join(ROOT, "examples", "deal-journeys")
 GENERATOR = os.path.join(ROOT, "tools", "make_deal_journeys_data.py")
-FILES = ["opportunities.csv", "stage_history.csv", "activities.csv", "contact_roles.csv"]
+FILES = ["opportunities.csv", "stage_history.csv", "activities.csv", "contact_roles.csv", "usage.csv"]
 
 
 def command(out):
     return [sys.executable, SCRIPT, "--opportunities", os.path.join(DATA, "opportunities.csv"),
             "--stage-history", os.path.join(DATA, "stage_history.csv"), "--activities",
             os.path.join(DATA, "activities.csv"), "--contact-roles", os.path.join(DATA, "contact_roles.csv"),
-            "--as-of", "2026-12-01", "--out", out]
+            "--usage", os.path.join(DATA, "usage.csv"), "--as-of", "2026-12-01", "--out", out]
 
 
 def read_csv(path):
@@ -138,7 +138,9 @@ class ExamplesCurrent(unittest.TestCase):
             out = os.path.join(d, "deal-journeys")
             p = subprocess.run(command(out), capture_output=True, text=True)
             self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
-            fresh, kept = sorted(os.listdir(out)), sorted(os.listdir(EXAMPLES))
+            def files(root):
+                return sorted(os.path.relpath(os.path.join(a, f), root) for a, _, fs in os.walk(root) for f in fs)
+            fresh, kept = files(out), files(EXAMPLES)
             self.assertEqual(fresh, kept)
             stale = [f for f in fresh if not filecmp.cmp(os.path.join(out, f), os.path.join(EXAMPLES, f), shallow=False)]
             self.assertEqual(stale, [], "examples are stale: regenerate with the command in SKILL.md")

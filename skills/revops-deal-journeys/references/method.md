@@ -203,6 +203,33 @@ in the comparison are the ones that went on. The report marks skip moves and say
 
 Ranked by amount. Each row says why. They are questions for the deal review, not verdicts.
 
+## Account timelines (`timeline_touchpoints.csv`, `timeline_milestones.csv`, `timelines/`)
+
+- **Which rows.** Every activity with a readable date up to the as-of date, attached to its account (an
+  activity with only a deal ID takes the deal's account). Unlike the engagement numbers, touches before a
+  deal opens and after it closes are kept: a timeline is the whole relationship.
+- **Lanes.** Email, Phone and Meeting by the config's `comm_types`; Event (event, webinar, conference,
+  trade show, booth, summit, workshop); Note (note, comment); Product usage (usage, login, product,
+  trial, sign up, activation, feature, seat, API call, session); everything else is Other. Deal updates
+  are made from the opportunities and stage history: one mark when a deal opens, one per stage entered,
+  one when it closes. Usage rows are summed per account and ISO week (Monday), with the top three event
+  names, so a daily export stays readable.
+- **Milestones.** First touch: the earliest communication (email, phone, meeting, event or other). First
+  reply: the first inbound communication on or after the first touch, only when the first touch was
+  outbound (an inbound first touch has nothing to reply to). Deal opened: the first new-business deal's
+  created date (the first deal of any type when there is no new business). Closed won: the first
+  new-business deal won; closed lost: the lead deal lost when no new business was won. Expansion and
+  renewal: every expansion (expansion, upsell, cross-sell, add-on, upgrade) and renewal deal won, each
+  its own line. Milestones after the as-of date are not drawn.
+- **Which accounts are drawn.** By default the three with the most milestone kinds, then the most
+  expansions and renewals won after the first win, then the most touchpoints. `--timeline-account`
+  names them instead; an account with no touchpoints or milestones is listed in the report.
+- **The SVG.** Time left to right, lanes top to bottom. Dots take the lane's colour (Okabe-Ito, safe for
+  common colour-vision deficiencies): filled inbound, hollow outbound; deal updates are squares; usage is
+  one bar per week scaled to the account's busiest week. Lines: solid for first touch, reply, opened and
+  won; dotted for expansion and renewal; dashed red for closed lost. Shaded bands mark before the deal,
+  open deal and customer. Every mark has a hover title.
+
 ## Safety
 
 - Read-only; no network. Writes only the output folder.

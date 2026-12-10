@@ -18,7 +18,7 @@ is run by the user, with their own key, and does a dry run unless told `--execut
 Use it to:
 
 - chart the output folder of `revops-pipeline-forecast`, `revops-deal-desk`, `revops-territories`,
-  `revops-icp-scoring`, `revops-data-audit` or `revops-call-notes` (`--from-skill`, no spec needed);
+  `revops-icp-scoring`, `revops-data-audit`, `revops-call-notes` or `revops-deal-journeys` (`--from-skill`, no spec needed);
 - build a dashboard from any CSV/XLSX exports with a short JSON spec, including a revenue page:
   ARR bridge, NRR and GRR, bookings pacing against commit, base, best case and target, and one
   account's customer journey (`templates/revenue_overview.json`);
@@ -126,7 +126,10 @@ run in several currencies gets one tile figure and chart per currency, never a s
 "Amounts in N currencies are not added");
 territory win and churn rates per group with intervals; the audit's reviewed-earlier findings and
 fingerprints. The call-notes preset shows field changes by status, objections, call outcomes,
-held-back reasons and the recommendations to check. Everything new sits under More detail.
+held-back reasons and the recommendations to check. The deal-journeys preset leads with the
+account timeline (a zoomable journey card over the 60 richest accounts), then milestones reached,
+touchpoints by channel, conversion differences by deal type, win rate by engagement band and the
+stalled open deals. Everything new sits under More detail.
 
 ## Check it before sending
 

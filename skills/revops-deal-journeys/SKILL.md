@@ -1,6 +1,6 @@
 ---
 name: revops-deal-journeys
-description: "Shows how B2B deals move from CRM exports: stage transitions, where deals die, loops and skips, conversion by deal type, engagement per deal and its link to winning on an equal early window, won vs lost paths, stalled open deals. Read-only. Use for deal path and engagement reviews."
+description: "Shows how B2B deals move from CRM exports: stage transitions, where deals die, loops and skips, conversion by deal type, engagement per deal and its link to winning on an equal early window, won vs lost paths, stalled open deals, and account timelines from first touch to renewal. Read-only. Use for deal path and engagement reviews."
 ---
 
 # RevOps deal journeys
@@ -21,6 +21,7 @@ The skill reads files only. It never edits the CRM, never moves a deal, and neve
 | "Do expansions convert better than new business?", "which stage is weakest for renewals?" | this skill |
 | "Do multi-threaded deals win more?", "does more activity mean more wins?" | this skill |
 | "Which open deals have gone quiet or stuck?" | this skill |
+| "Show me this account's whole journey: every touch, usage and deal step up to renewal" | this skill (account timelines) |
 | Coverage, forecast, slippage, rep forecast bias | `revops-pipeline-forecast` |
 | CRM data too messy to trust (duplicates, blanks, missing dates) | `revops-data-audit` first |
 | Turning call notes into CRM updates | `revops-call-notes` |
@@ -33,6 +34,7 @@ The skill reads files only. It never edits the CRM, never moves a deal, and neve
 | Stage history | Recommended | One row per stage entry: opportunity ID, stage, entered date. Unlocks transitions, conversion, paths and stage stalls. |
 | Activities | Recommended | Opportunity ID (or account only), date, type (email, call, meeting, demo, event...), direction (inbound/outbound), contact ID. Unlocks engagement and silences. |
 | Contact roles | Optional | Opportunity ID, contact ID, role. |
+| Product usage | Optional | Account, date, plus event name and count. Summed per account and week onto the timelines (`--usage`). |
 | Config (JSON) | Optional | Window, bands, thresholds, stage order. See `references/method.md`. |
 
 Header-only templates are in `templates/`. Column names are matched loosely (`opp_id`, `deal_id`,
@@ -84,7 +86,8 @@ never acted on.
      --opportunities sample-data/deal-journeys/opportunities.csv \
      --stage-history sample-data/deal-journeys/stage_history.csv \
      --activities sample-data/deal-journeys/activities.csv \
-     --contact-roles sample-data/deal-journeys/contact_roles.csv --as-of 2026-12-01 --out examples/deal-journeys
+     --contact-roles sample-data/deal-journeys/contact_roles.csv \
+     --usage sample-data/deal-journeys/usage.csv --as-of 2026-12-01 --out examples/deal-journeys
    ```
    Everything is rebuilt as it stood on the as-of date (default: the latest event in the files). Closed
    deals count by default only when they closed in the 4 full quarters before the as-of quarter, the same
@@ -108,6 +111,13 @@ never acted on.
      them with care.
    - Stalls: days in stage past the won-deal P75 for that stage and type, or no communication for longer
      than the won deals' P75 longest silence. Age alone is not a stall.
+   - Account timelines: one lane per channel (email, phone, meeting, event, note, product usage, deal
+     update, other) and a vertical line per milestone: first touch, first reply (the first inbound touch
+     after an outbound first touch), deal opened, closed won or lost (the first new-business deal), and
+     every expansion and renewal won. Unlike the engagement numbers, a timeline keeps touches before a
+     deal opens and after it closes. The three richest journeys are drawn by default;
+     `--timeline-account ID` (repeatable) picks accounts, `--timeline-accounts N` sets how many.
+     Check the lane each activity type landed in (the report counts them): an unknown type goes to Other.
 4. **Write the deliverables** from the report and CSVs.
 
 ## Outputs
@@ -125,7 +135,17 @@ Hand back the `deal-journeys/` folder and a summary in chat:
 - `engagement_vs_outcome.csv`: win rate by band per variable and basis, with n, interval and verdict.
 - `path_diff.csv`: won vs lost stage moves over the same early window.
 - `stalled_open_deals.csv`: flagged open deals with the reason.
-- `deal_journeys_summary.json`: the numbers behind the report, with a `findings` list.
+- `timeline_touchpoints.csv`: every touchpoint per account (account, timestamp, channel, direction,
+  subject, person, opportunity ID), with usage weeks and deal updates.
+- `timeline_milestones.csv`: account, milestone, date, label, opportunity ID.
+- `timelines/<account>.svg`: the drawn timelines; they open in any browser, and each dot names its date,
+  channel, direction, subject and person on hover.
+- `deal_journeys_summary.json`: the numbers behind the report, with a `findings` list and `timelines`.
+
+For a timeline you can zoom into, build the dashboard from the output folder:
+`python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill deal-journeys/ --out dash/`.
+Its journey card zooms and pans and shows every account in a picker; each dot's hover adds the stage
+and the days since the last milestone.
 
 The CSVs are safe to open in a spreadsheet: a text cell starting with `=`, `+`, `-`, `@` (or their
 full-width forms), a tab or a carriage return gets a leading `'`. Numbers are unchanged.

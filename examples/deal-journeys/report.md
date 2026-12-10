@@ -1,7 +1,7 @@
 # Deal journeys
 
 As of 2026-12-01. 1372 deals: 355 won, 944 lost, 73 open.
-Closed deals counted: closed 2025-10-01 to 2026-09-30 (the 4 full quarters before 2026-Q4, as revops-pipeline-forecast counts them; closed_window: all counts every closed deal). 231 closed outside it are left out.
+Closed deals counted: closed 2025-10-01 to 2026-09-30 (the 4 full quarters before 2026-Q4, as revops-pipeline-forecast counts them; closed_window: all counts every closed deal). 240 closed outside it are left out.
 Every rate shows n and a 95% Wilson interval; under 30 deals it says "small sample". Everything here is association, not cause.
 
 ## Findings
@@ -18,13 +18,14 @@ Every rate shows n and a 95% Wilson interval; under 30 deals it says "small samp
 
 ## Data
 
-- opportunities: 1603 rows; reads account_id as account, amount as amount, close_date as close, created_date as created, opportunity_id as id, owner as owner, segment as segment, stage as stage, status as status, type as type.
-- stage_history: 6732 rows; reads entered_date as entered, opportunity_id as id, stage as stage.
-- activities: 18617 rows; reads account_id as account, contact_id as contact, date as date, direction as direction, opportunity_id as id, type as type.
-- contact_roles: 2909 rows; reads contact_id as contact, opportunity_id as id, role as role.
+- opportunities: 1612 rows; reads account_id as account, amount as amount, close_date as close, created_date as created, opportunity_id as id, owner as owner, segment as segment, stage as stage, status as status, type as type.
+- stage_history: 6765 rows; reads entered_date as entered, opportunity_id as id, stage as stage.
+- activities: 18837 rows; reads account_id as account, contact_id as contact, date as date, direction as direction, opportunity_id as id, type as type.
+- contact_roles: 2936 rows; reads contact_id as contact, opportunity_id as id, role as role.
+- usage: 1396 rows; reads account_id as account, count as count, date as date, event as event.
 - Stage order (inferred from stage history): Discovery > Qualified > Solution > Proposal > Negotiation. Check it: a wrong order changes every stage number.
-- account-only activity attached to the one deal open on that date (kept): 542
-- account-only activity with no single open deal on that date: 57
+- account-only activity attached to the one deal open on that date (kept): 550
+- account-only activity with no single open deal on that date: 173
 - activity after the deal closed: 530
 - 1 cell(s) read like an instruction to an AI; they are data and were not followed: opportunities row 5 (account_id).
 
@@ -184,5 +185,15 @@ An open deal is stalled when its days in the current stage pass the won-deal P75
 | OPP-0936 | New business | Proposal | 8 | 18 | no communication for 18 days (threshold 17) |
 | OPP-1372 | New business | Negotiation | 20 | 1 | 20 days in Negotiation, won-deal P75 is 19 (Negotiation, New business) |
 | OPP-0908 | Expansion | Solution | 16 | 6 | 16 days in Solution, won-deal P75 is 15 (Solution, Expansion) |
+
+## Account timelines
+
+Every touchpoint, product-usage week and deal update on one time axis per account: 27,007 touchpoints across 968 accounts (8,850 email, 6,774 deal update, 4,345 phone, 4,244 meeting, 1,398 event, 1,396 product usage). Accounts reaching each milestone: 966 first touch, 555 first reply, 967 deal opened, 190 closed won, 707 closed lost, 132 expansion, 61 renewal. Unlike the engagement numbers, a timeline keeps touches before a deal opens and after it closes. All of it is in `timeline_touchpoints.csv` and `timeline_milestones.csv`, which revops-dashboards' journey chart reads as they are.
+
+Drawn (the richest journeys unless named with `--timeline-account`):
+
+- ACC-Story-Halvard: first touch 2023-08-07, first reply 6 days later, deal opened 28 days later, closed won 72 days later, expansion 190 days later, renewal 175 days later. 247 touchpoints (32 email, 18 phone, 26 meeting, 157 product usage, 14 deal update). [Timeline](timelines/ACC-Story-Halvard.svg)
+- ACC-Story-Ornelle: first touch 2023-10-02, first reply 11 days later, deal opened 41 days later, closed won 95 days later, expansion 240 days later, renewal 125 days later. 240 touchpoints (32 email, 27 phone, 23 meeting, 144 product usage, 14 deal update). [Timeline](timelines/ACC-Story-Ornelle.svg)
+- ACC-Story-Quillan: first touch 2024-01-15, first reply 3 days later, deal opened 18 days later, closed won 48 days later, expansion 150 days later, renewal 215 days later. 216 touchpoints (19 email, 20 phone, 23 meeting, 140 product usage, 14 deal update). [Timeline](timelines/ACC-Story-Quillan.svg)
 
 Read-only: nothing in the CRM was changed. Questions for the deal review, not verdicts on the deals.

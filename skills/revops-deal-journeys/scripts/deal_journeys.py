@@ -36,7 +36,8 @@ import sys
 from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, also under python -I
-import revops_labels as rl  # noqa: E402
+import revops_labels as rl
+import timeline as tl  # noqa: E402
 
 ID = ["opportunity_id", "opp_id", "deal_id", "opportunity", "deal", "id"]
 ALIASES = {
@@ -70,9 +71,17 @@ ALIASES = {
         "contact": ["contact_id", "contact", "person", "contact_email"],
         "role": ["role", "contact_role", "opportunity_role"],
     },
+    "usage": {
+        "account": ["account_id", "account", "account_name", "company", "company_id", "customer_id", "tenant_id",
+                    "workspace_id"],
+        "date": ["date", "day", "week", "event_date", "timestamp", "occurred_at", "activity_date", "usage_date"],
+        "event": ["event", "event_name", "feature", "action", "type", "event_type"],
+        "count": ["count", "events", "event_count", "sessions", "quantity", "value", "usage"],
+        "user": ["user_id", "user", "contact_id", "email", "user_email"],
+    },
 }
 REQUIRED = {"opportunities": ["id", "created", "stage"], "stage_history": ["id", "stage", "entered"],
-            "activities": ["date"], "contact_roles": ["id", "contact"]}
+            "activities": ["date"], "contact_roles": ["id", "contact"], "usage": ["account", "date"]}
 FIELDS = sorted({f for a in ALIASES.values() for f in a})
 STANDARD_NAMES = ("Won", "Lost", "Open")
 DEFAULTS = {
@@ -564,6 +573,7 @@ def load(args, cfg, labels):
         if d["status"] == "open" and d["id"] in hist:
             d["stage"] = hist[d["id"]][-1][0]
     acts = defaultdict(list)
+    timeline_acts = []   # every readable activity up to as_of, before or after a deal: the timeline shows all
     if act_rows:
         by_account = defaultdict(list)
         for d in deals:
@@ -578,6 +588,11 @@ def load(args, cfg, labels):
                 checks["dropped"]["activity after the as-of date"] += 1
                 continue
             oid = r.get("id", "").strip()
+            t_acct = r.get("account", "").strip() or (by_id[oid]["account"] if oid in by_id else "")
+            if t_acct:
+                timeline_acts.append({"account": t_acct, "opportunity_id": oid if oid in by_id else "", "date": day,
+                                      "type": r.get("type", ""), "direction": r.get("direction", ""),
+                                      "contact": r.get("contact", "").strip()})
             if oid:
                 d = by_id.get(oid)
                 if not d:
@@ -599,13 +614,20 @@ def load(args, cfg, labels):
                 continue
             acts[d["id"]].append({"date": day, "type": r.get("type", ""), "direction": r.get("direction", ""),
                                   "contact": r.get("contact", "").strip()})
+    usage = []
+    if getattr(args, "usage", None):
+        u_rows, _ = read_table(args.usage, "usage", labels, checks)
+        checks["rows"]["usage"] = len(u_rows)
+        uorder = file_order("usage", [r.get("date", "") for r in u_rows], checks)
+        usage = [{"account": r.get("account", "").strip(), "date": parse_date(r.get("date"), uorder),
+                  "event": r.get("event", "").strip(), "count": parse_amount(r.get("count"))} for r in u_rows]
     roles = defaultdict(dict)
     for r in role_rows:
         oid, c = r.get("id", "").strip(), r.get("contact", "").strip()
         if oid in by_id and c:
             roles[oid][c] = r.get("role", "")
     return {"deals": deals, "by_id": by_id, "hist": hist, "order": order, "order_src": order_src, "acts": acts,
-            "roles": roles, "as_of": as_of, "checks": checks, "type_known": "type" in chosen,
+            "roles": roles, "as_of": as_of, "checks": checks, "timeline_acts": timeline_acts, "usage": usage, "type_known": "type" in chosen,
             "segment_known": "segment" in chosen, "has_hist": bool(args.stage_history),
             "has_acts": bool(args.activities), "has_roles": bool(args.contact_roles)}
 
@@ -1113,6 +1135,11 @@ def main(argv=None):
     ap.add_argument("--stage-history")
     ap.add_argument("--activities")
     ap.add_argument("--contact-roles")
+    ap.add_argument("--usage", help="product usage events: account, date, optional event and count")
+    ap.add_argument("--timeline-account", action="append", default=[],
+                    help="draw this account's timeline (repeat for more); default: the richest journeys")
+    ap.add_argument("--timeline-accounts", type=int, default=3,
+                    help="how many account timelines to draw when none is named (default 3; 0 draws none)")
     ap.add_argument("--config")
     ap.add_argument("--as-of")
     ap.add_argument("--closed-window", choices=["quarters", "all"],
@@ -1260,6 +1287,19 @@ def run(args, cfg, labels):
     write_csv(os.path.join(args.out, "engagement_vs_outcome.csv"), EVO_HEAD, evo["rows"])
     write_csv(os.path.join(args.out, "path_diff.csv"), PATH_HEAD, pdiff)
     write_csv(os.path.join(args.out, "stalled_open_deals.csv"), STALL_HEAD, stalled)
+    timelines = None
+    if data["has_acts"] or data["has_hist"] or data["usage"]:
+        u_touch, u_drop = tl.usage_weeks(data["usage"], as_of)
+        data["checks"]["dropped"].update(u_drop)
+        touches, mstones = tl.build(data["deals"], hist, data["timeline_acts"], u_touch, as_of, cfg["comm_types"])
+        chosen = tl.choose(touches, mstones, getattr(args, "timeline_account", None) or None,
+                           getattr(args, "timeline_accounts", 3))
+        missing_acct = [a for a in (getattr(args, "timeline_account", None) or []) if a not in chosen]
+        timelines = tl.write(args.out, touches, mstones, chosen, as_of, write_csv)
+        timelines["not_found"] = missing_acct
+        timelines["usage_rows"] = len(data["usage"])
+    else:
+        not_assessed.append("Account timelines: not assessed (no activities, stage history or usage file).")
 
     conv_findings = [r for r in conv if r.get("verdict") in ("higher than the rest", "lower than the rest")]
     findings = []
@@ -1303,6 +1343,7 @@ def run(args, cfg, labels):
                    "silence_basis": silence_basis, "percentile": cfg["stall_percentile"],
                    "ids": [r["opportunity_id"] for r in stalled]},
         "findings": findings,
+        "timelines": timelines,
         "not_assessed": not_assessed,
         "data_checks": {"rows": checks["rows"], "columns": checks["columns"], "not_matched": checks["not_matched"],
                         "dropped": dict(sorted(checks["dropped"].items())),
@@ -1483,6 +1524,23 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
         for r in stalled[:15]:
             L.append(f"| {r['opportunity_id']} | {r['type']} | {r['stage']} | {num(r['days_in_stage'])} | "
                      f"{num(r['days_since_last_comm'])} | {r['reasons']} |")
+    tls = S.get("timelines")
+    if tls:
+        lanes = ", ".join(f"{n:,} {k.lower()}" for k, n in tls["by_lane"].items())
+        reach = ", ".join(f"{n} {tl.LABEL[k].lower()}" for k, n in tls["accounts_reaching"].items())
+        L += ["", "## Account timelines", "",
+              f"Every touchpoint, product-usage week and deal update on one time axis per account: {tls['touchpoints']:,} "
+              f"touchpoints across {tls['accounts']:,} accounts ({lanes}). Accounts reaching each milestone: {reach}. "
+              "Unlike the engagement numbers, a timeline keeps touches before a deal opens and after it closes. All "
+              "of it is in `timeline_touchpoints.csv` and `timeline_milestones.csv`, which revops-dashboards' journey "
+              "chart reads as they are.", ""]
+        if tls["drawn"]:
+            L.append("Drawn (the richest journeys unless named with `--timeline-account`):")
+            L.append("")
+            for rec in tls["drawn"]:
+                L.append(f"- {tl.sentence(rec)} [Timeline]({rec['svg']})")
+        if tls.get("not_found"):
+            L += ["", "No touchpoints or milestones for: " + ", ".join(tls["not_found"]) + "."]
     L += ["", "Read-only: nothing in the CRM was changed. Questions for the deal review, not verdicts on the deals."]
     return "\n".join(L)
 
@@ -1490,7 +1548,8 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
 def prep(args):
     """Profile the files and propose a config in the team's own words. Analyses nothing."""
     files = {k: v for k, v in (("opportunities", args.opportunities), ("stage_history", args.stage_history),
-                               ("activities", args.activities), ("contact_roles", args.contact_roles)) if v}
+                               ("activities", args.activities), ("contact_roles", args.contact_roles),
+                               ("usage", getattr(args, "usage", None))) if v}
     labels = load_config(args.config)[1] if args.config else {}
     cfg = load_config(args.config)[0] if args.config else load_config(None)[0]
     prof, proposed = {}, {}

@@ -18,7 +18,8 @@ import presets  # noqa: E402
 PACK = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 EXAMPLES = os.path.join(PACK, "examples")
 FOLDERS = {"pipeline": "pipeline-forecast", "deal_desk": "deal-desk", "territories": "territories",
-           "icp": "icp-scoring", "data_audit": "data-audit", "call_notes": "call-notes"}
+           "icp": "icp-scoring", "data_audit": "data-audit", "call_notes": "call-notes",
+           "deal_journeys": "deal-journeys"}
 
 
 def load(path):
@@ -177,6 +178,31 @@ class Territories(Base):
         self.widget(spec, "before-after")
         self.widget(spec, "segment-separation")
         self.assertIn({"column": "peer_group", "label": "Peer group"}, spec["filters"])
+
+
+@unittest.skipUnless(have("deal_journeys"), "deal journeys example missing")
+class DealJourneys(Base):
+    def test_builds_with_the_timeline_and_the_charts(self):
+        spec, _, html = self.preset("deal_journeys")
+        self.common(spec, html)
+        j = self.widget(spec, "journey")
+        self.assertEqual(j["type"], "journey")
+        self.assertEqual(j["time"], "timestamp")
+        self.assertEqual(j["milestones"], "data/timeline_milestones.csv")
+        summary = load(os.path.join(EXAMPLES, "deal-journeys", "deal_journeys_summary.json"))
+        self.assertEqual(j["default_account"], summary["timelines"]["drawn"][0]["account"])
+        self.assertLess(j["channels"].index("Email"), j["channels"].index("Deal update"))
+        for wid in ("milestones-reached", "touchpoints-by-lane", "conversion", "engagement", "stalled"):
+            self.widget(spec, wid)
+        self.assertIn("became customers", spec["takeaways"][0])
+
+    def test_journey_card_keeps_the_page_light(self):
+        spec, _, _ = self.preset("deal_journeys")
+        out = os.path.join(self.dir, "deal_journeys", "data", "timeline_touchpoints.csv")
+        with open(out, encoding="utf-8") as fh:
+            accounts = {line.split(",")[0] for line in list(fh)[1:]}
+        self.assertLessEqual(len(accounts), presets.JOURNEY_MAX_ACCOUNTS)
+        self.assertIn("richest", self.widget(spec, "journey")["subtitle"])
 
 
 @unittest.skipUnless(have("icp"), "ICP example missing")

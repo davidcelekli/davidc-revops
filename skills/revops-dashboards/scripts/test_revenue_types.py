@@ -215,6 +215,46 @@ class Journey(Base):
         self.assertEqual(got["Deal created to close"], 59)
         self.assertIn("accounts", m["so_what"])
 
+    def timeline_files(self):
+        """The shape revops-deal-journeys writes: timeline_touchpoints.csv and timeline_milestones.csv."""
+        write_csv(os.path.join(self.dir, "tp.csv"), [
+            ["account", "timestamp", "channel", "direction", "subject", "person", "opportunity_id"],
+            ["B1", "2026-01-02", "Email", "outbound", "Email", "K1", ""],
+            ["B1", "2026-01-05", "Phone", "outbound", "Call", "K1", ""],
+            ["B1", "2026-01-09", "Email", "inbound", "Email", "K1", ""],
+            ["B1", "2026-02-01", "Deal update", "", "New business N1 opened", "R1", "N1"],
+            ["B1", "2026-05-04", "Product usage", "", "40 usage events", "", ""],
+            ["B2", "2026-01-03", "Email", "outbound", "Email", "K2", ""]])
+        write_csv(os.path.join(self.dir, "tm.csv"), [
+            ["account", "milestone", "date", "label", "opportunity_id"],
+            ["B1", "first_touch", "2026-01-02", "First touch", ""], ["B1", "deal_created", "2026-02-01", "Deal opened", "N1"],
+            ["B1", "closed_won", "2026-03-01", "Closed won", "N1"], ["B1", "expansion", "2026-06-01", "Expansion", "E1"],
+            ["B1", "expansion", "2026-09-01", "Expansion", "E2"], ["B1", "renewal", "2026-10-01", "Renewal", "R1"]])
+        return {"type": "journey", "title": "Journey", "data": "tp.csv", "milestones": "tm.csv"}
+
+    def test_reply_is_derived_and_expansions_repeat(self):
+        m = self.model(self.timeline_files(), as_of="2026-11-30")
+        kinds = [x["kind"] for x in m["opts"]["milestones"]["B1"]]
+        self.assertEqual(kinds, ["first_touch", "first_reply", "deal_created", "closed_won", "expansion", "expansion",
+                                 "renewal"])
+        self.assertEqual(m["opts"]["milestones"]["B1"][1]["date"], "2026-01-09")
+        self.assertNotIn("first_reply", [x["kind"] for x in m["opts"]["milestones"]["B2"]])  # never answered
+
+    def test_reply_expansion_and_renewal_gaps_in_the_summary(self):
+        m = self.model(self.timeline_files(), as_of="2026-11-30")
+        s = m["opts"]["summaries"]["B1"]
+        self.assertIn("7 days from first touch to first reply", s)
+        self.assertIn("92 from won to first expansion", s)
+        self.assertIn("214 from won to first renewal", s)
+        self.assertIn("before the deal", s)   # no MQL: the first phase is named for what ends it
+        self.assertNotIn("pre-MQL", s)
+
+    def test_deal_column_and_events_without_direction(self):
+        m = self.model(self.timeline_files(), as_of="2026-11-30")
+        rows = self.rows(m)
+        self.assertIn("N1", {r["deal"] for r in rows})
+        self.assertIn("", {r["direction"] for r in rows if r["channel"] in ("Deal update", "Product usage")})
+
 
 class Kpi(Base):
     def test_gap_and_pace_from_literals(self):

@@ -23,12 +23,13 @@ from tables import InputError
 
 KINDS = (("pipeline_summary.json", "pipeline"), ("deal_desk_summary.json", "deal_desk"),
          ("territories_summary.json", "territories"), ("icp_model.json", "icp"),
-         ("audit_summary.json", "data_audit"), ("changes.proposed.json", "call_notes"))
+         ("audit_summary.json", "data_audit"), ("changes.proposed.json", "call_notes"),
+         ("deal_journeys_summary.json", "deal_journeys"))
 # a skill whose summary has a generic name is detected by a file only it writes, then reads its summary
 SUMMARY_OF = {"call_notes": "summary.json"}
 SKILL_NAMES = {"pipeline": "revops-pipeline-forecast", "deal_desk": "revops-deal-desk",
                "territories": "revops-territories", "icp": "revops-icp-scoring", "data_audit": "revops-data-audit",
-               "call_notes": "revops-call-notes"}
+               "call_notes": "revops-call-notes", "deal_journeys": "revops-deal-journeys"}
 
 
 def detect(folder):
@@ -2042,5 +2043,188 @@ def call_notes(c):
                   question="Which CRM fields can be updated from the calls, and what needs a person first?")
 
 
+JOURNEY_MAX_ACCOUNTS = 60   # accounts in the journey card's selector [pack default]
+JOURNEY_LANES = ["Email", "Phone", "Meeting", "Event", "Note", "Product usage", "Deal update", "Other"]
+MILESTONE_WORDS = (("first_touch", "First touch"), ("first_reply", "First reply"), ("deal_created", "Deal opened"),
+                   ("closed_won", "Closed won"), ("closed_lost", "Closed lost"), ("expansion", "Expansion"),
+                   ("renewal", "Renewal"))
+
+
+def deal_journeys(c):
+    s = c.s
+    dl = g(s, "deals") or {}
+    won, lost = dl.get("won") or 0, dl.get("lost") or 0
+    tl = s.get("timelines") or {}
+    st = g(s, "stalls") or {}
+    take, f = [], {}
+    win = won / (won + lost) if won + lost else None
+    c.kpi("deals", "Deals in scope", dl.get("in_scope"), fmt_="0,0", explains="journeys",
+          period=f"{dl.get('open') or 0} open, {won + lost} closed in the window", missing="the summary has no deal count")
+    c.kpi("win_rate", "Win rate, closed deals", None if win is None else round(win * 100, 1), fmt_="0.0%",
+          explains="moves", period=f"{won} won of {won + lost}", missing="no closed deals in the window")
+    reach = tl.get("accounts_reaching") or {}
+    c.kpi("customers", "Accounts that became customers", reach.get("closed_won") if tl else None, fmt_="0,0",
+          explains="journeys", period=f"of {tl.get('accounts') or 0} accounts with a timeline" if tl else None,
+          missing="no account timelines (no activities, stage history or usage file)")
+    c.kpi("stalled", "Open deals stalled", st.get("flagged"), fmt_="0,0", explains="act", delta_good="down",
+          period=f"of {st.get('open_deals') or 0} open", missing="the summary has no stall count")
+
+    # the journey: one account's touchpoints by lane, milestones as lines
+    tp = c.table("timeline_touchpoints.csv")
+    tm = c.table("timeline_milestones.csv")
+    drawn = tl.get("drawn") or []
+    if tp and tp["rows"] and tm is not None:
+        accts = {r.get("account") for r in tp["rows"]}
+        if len(accts) > JOURNEY_MAX_ACCOUNTS:   # keep the page light: the drawn accounts, then the richest
+            kinds, n = {}, {}
+            for r in tm["rows"]:
+                kinds.setdefault(r.get("account"), set()).add(r.get("milestone"))
+            for r in tp["rows"]:
+                n[r.get("account")] = n.get(r.get("account"), 0) + 1
+            keep = [d["account"] for d in drawn]
+            keep += sorted((a for a in accts if a not in keep), key=lambda a: (-len(kinds.get(a, ())), -n[a], a))
+            keep = set(keep[:JOURNEY_MAX_ACCOUNTS])
+            tp["rows"] = [r for r in tp["rows"] if r.get("account") in keep]
+            tm["rows"] = [r for r in tm["rows"] if r.get("account") in keep]
+            cols = list(tp["rows"][0].keys())
+            c.write("timeline_touchpoints.csv", cols, [[r.get(k) for k in cols] for r in tp["rows"]])
+            mcols = list(tm["rows"][0].keys()) if tm["rows"] else ["account", "milestone", "date"]
+            c.write("timeline_milestones.csv", mcols, [[r.get(k) for k in mcols] for r in tm["rows"]])
+            f["trimmed"] = (len(keep), len(accts))
+        seen = {r.get("channel") for r in tp["rows"]}
+        lanes = [x for x in JOURNEY_LANES if x in seen] + sorted(x for x in seen if x and x not in JOURNEY_LANES)
+        sel = drawn[0] if drawn else None
+        w = {"type": "journey", "id": "journey", "data": "data/timeline_touchpoints.csv",
+             "milestones": "data/timeline_milestones.csv", "time": "timestamp", "channels": lanes,
+             "subtitle": "One account's touchpoints by channel over time: filled dots inbound, hollow outbound, squares "
+                         "deal updates and product usage. Vertical lines are the commercial milestones. Pick any "
+                         "account in the card",
+             "position": {"sizeX": 12, "sizeY": 10}}
+        if f.get("trimmed"):
+            w["subtitle"] += (f" (the {f['trimmed'][0]} richest of {f['trimmed'][1]:,} accounts; every account is in the "
+                              "skill's touchpoint file)")
+        if sel:
+            w["default_account"] = sel["account"]
+            ms = sel.get("milestones") or []
+            first = ms[0] if ms else None
+            won_m = next((m for m in ms if m["milestone"] == "closed_won"), None)
+            if first and won_m:
+                days = (dt.date.fromisoformat(won_m["date"]) - dt.date.fromisoformat(first["date"])).days
+                w["title"] = f"{sel['account']} took {days} days from first touch to a won deal"
+            else:
+                w["title"] = f"{sel['account']}: {sel['touchpoints']} touchpoints on one time axis"
+            gaps = "; ".join(f"{x['between'].lower()}: {x['days']} days" for x in sel.get("gaps_days") or [])
+            w["so_what"] = (gaps[:1].upper() + gaps[1:] + "." if gaps else "No milestone pairs to time yet.")
+            steps = {x["between"].lower(): x["days"] for x in sel.get("gaps_days") or []}
+            bits = [f"{k} in {n} days" for k, n in steps.items()][:3]
+            f["sel"] = (sel["account"], f"{sel['account']}'s timeline: " + "; ".join(bits) if bits else w["title"])
+        else:
+            w["title"] = "Each account's touchpoints and milestones on one time axis"
+        c.add(**w)
+        rows = [[lbl, reach.get(k, 0)] for k, lbl in MILESTONE_WORDS if k in reach]
+        if rows:
+            data = c.write("milestones_reached.csv", ["milestone", "accounts"], rows)
+            n_acc = tl.get("accounts") or 0
+            reply = reach.get("first_reply", 0)
+            c.add(type="column", id="milestones-reached",
+                  title=f"{reach.get('closed_won', 0)} of {n_acc} accounts became customers; "
+                        f"{reach.get('expansion', 0)} expanded and {reach.get('renewal', 0)} renewed",
+                  data=data, x="milestone", y="accounts", format="0,0", sort="none", y_label="Accounts",
+                  highlight=["Closed won"], subtitle="Accounts that reached each milestone at least once",
+                  so_what=f"{reply} of {reach.get('first_touch', 0)} accounts replied to an outbound first touch; the "
+                          "timeline above shows what happened between the lines.",
+                  position={"sizeX": 6, "sizeY": 7})
+            take.append(f"{reach.get('closed_won', 0)} of {n_acc} accounts became customers, {reach.get('expansion', 0)} "
+                        f"expanded and {reach.get('renewal', 0)} renewed (account timelines).")
+        lanes_n = tl.get("by_lane") or {}
+        if lanes_n:
+            data = c.write("touchpoints_by_lane.csv", ["channel", "touchpoints"],
+                           [[k, lanes_n[k]] for k in lanes if k in lanes_n])
+            top = max(lanes_n, key=lanes_n.get)
+            c.add(type="hbar", id="touchpoints-by-lane",
+                  title=f"{top} carries the most touchpoints: {lanes_n[top]:,} of {sum(lanes_n.values()):,}",
+                  data=data, x="channel", y="touchpoints", format="0,0", sort="none", highlight=[top],
+                  y_label="Touchpoints", subtitle="Every touchpoint on the account timelines, by channel",
+                  so_what="Usage counts one mark per account and week; deal updates count each stage move.",
+                  position={"sizeX": 6, "sizeY": 7})
+    else:
+        c.missing("Account timelines: timeline_touchpoints.csv is not in the folder (rerun revops-deal-journeys "
+                  "with an activities, stage history or usage file).")
+
+    # conversion differences by deal type
+    diffs = (g(s, "conversion") or {}).get("differences") or []
+    if diffs:
+        rows = []
+        for d in diffs:
+            rows.append([f"{d['group']} at {d['stage']}", round(d["conversion"] * 100, 1),
+                         round(d["rest_conversion"] * 100, 1), d["n"], d["verdict"]])
+        data = c.write("conversion_differences.csv", ["group_stage", "conversion_pct", "rest_pct", "deals", "verdict"],
+                       rows)
+        best = max(diffs, key=lambda d: d["conversion"] - d["rest_conversion"])
+        c.add(type="hbar", id="conversion",
+              title=f"{best['group']} deals move past {best['stage']} {round(best['conversion'] * 100)}% of the time, "
+                    f"against {round(best['rest_conversion'] * 100)}% for the rest",
+              data=data, x="group_stage", y="conversion_pct", format="0.0%", sort="none",
+              highlight=[f"{d['group']} at {d['stage']}" for d in diffs if d["verdict"] == "higher than the rest"],
+              y_label="Moved to the next stage (%)",
+              subtitle="Stage conversion where a deal type differs clearly from the rest (closed deals in the window)",
+              so_what="Each bar passed the skill's test against the other types at the same stage; the full table is "
+                      "in conversion_by_type.csv.", position={"sizeX": 6, "sizeY": 7})
+        take.append(f"{best['group']} deals convert at {best['stage']} {round(best['conversion'] * 100)}% against "
+                    f"{round(best['rest_conversion'] * 100)}% for the rest (n={best['n']}).")
+        f["conv"] = best
+    else:
+        c.missing("Conversion by deal type: no clear difference, or no stage history or type column.")
+
+    # engagement bands for a variable that differs
+    evo = c.table("engagement_vs_outcome.csv")
+    verd = [v for v in (g(s, "engagement") or {}).get("verdicts") or [] if v.get("verdict") == "differs"]
+    if evo and evo["rows"] and verd:
+        v = verd[0]
+        rows = [[r["band"], round(float(r["win_rate"]) * 100, 1), r["deals"]] for r in evo["rows"]
+                if r.get("variable") == v["variable"] and r.get("basis") == v["basis"] and r.get("win_rate")]
+        if rows:
+            data = c.write("engagement_bands.csv", ["band", "win_rate_pct", "deals"], rows)
+            lo, hi = rows[0], rows[-1]
+            c.add(type="column", id="engagement",
+                  title=f"Deals with {hi[0]} {v['label']} win {hi[1]:.0f}%, against {lo[1]:.0f}% with {lo[0]}",
+                  data=data, x="band", y="win_rate_pct", format="0.0%", sort="none", highlight=[hi[0]],
+                  y_label="Win rate (%)", x_label=v["label"][:1].upper() + v["label"][1:],
+                  subtitle=f"Win rate by {v['label']} in the {v['basis']} (closed deals)",
+                  so_what="A difference in closed deals, not proof that more of it causes wins; the other measures "
+                          "are in engagement_vs_outcome.csv.", position={"sizeX": 6, "sizeY": 7})
+            take.append(f"Deals with {hi[0]} {v['label']} won {hi[1]:.0f}% against {lo[1]:.0f}% with {lo[0]}.")
+    else:
+        c.missing("Engagement and outcome: no activities file, or no measure differs between won and lost deals.")
+
+    sd = c.table("stalled_open_deals.csv")
+    if sd and sd["rows"]:
+        cols = ["opportunity_id", "account", "type", "stage", "days_in_stage", "days_since_last_comm", "reasons"]
+        c.add(type="table", id="stalled",
+              title=f"{len(sd['rows'])} open deals are stalled: past the won-deal time in stage, or quiet too long",
+              data="data/stalled_open_deals.csv", limit=ACTION_ROWS,
+              columns=table_cols(sd, cols, labels={"opportunity_id": "Deal", "days_in_stage": "Days in stage",
+                                                   "days_since_last_comm": "Days quiet", "reasons": "Why"}),
+              so_what="Questions for the deal review, not verdicts on the deals.", position={"sizeX": 12, "sizeY": 8})
+        f["stalled"] = len(sd["rows"])
+    elif sd is not None:
+        f["stalled"] = 0
+    while len(take) < 3:
+        take.append(f"{st.get('flagged') or 0} of {st.get('open_deals') or 0} open deals are stalled."
+                    if not any("stalled" in t for t in take) else
+                    f"{won} of {won + lost} closed deals in the window were won.")
+    c.section("journeys", "How accounts become customers",
+              (f"{f['sel'][1]}." if f.get("sel") else "Account timelines put every touchpoint on one axis."),
+              ["journey", "milestones-reached", "touchpoints-by-lane"])
+    c.section("moves", "Where deals move or stop",
+              (f"{f['conv']['group']} deals convert at {f['conv']['stage']} {round(f['conv']['conversion'] * 100)}% "
+               f"against {round(f['conv']['rest_conversion'] * 100)}% for the rest." if f.get("conv")
+               else "0 deal types differ clearly in conversion."), ["conversion", "engagement"])
+    c.section("act", "What to do", f"Review {f.get('stalled', 0)} stalled open deals.", ["stalled"])
+    return c.spec("deal_journeys", "Deal journeys: how accounts move from first touch to renewal", take[:3],
+                  [{"column": "type", "label": "Deal type"}],
+                  question="How do accounts move from first touch to customer, and where do deals stall?")
+
+
 BUILDERS = {"pipeline": pipeline, "deal_desk": deal_desk, "territories": territories, "icp": icp, "data_audit": data_audit,
-            "call_notes": call_notes}
+            "call_notes": call_notes, "deal_journeys": deal_journeys}
