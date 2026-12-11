@@ -1,0 +1,449 @@
+opportunity_id,company,domain,industry,sub_industry,naics,employees,country,state,funding_stage,company_type,use_case,tech_stack,gtm_share_pct,lost_reason,competitor,amount
+OP00001,Drocynlabs,drocynlabs.example,Agency,Digital agency,541810,11-50,US,CA,Series C+,Digital-native,Cost tracking,Kubernetes;Postgres,21.9,No real need,,5600
+OP00004,Bryfenops,bryfenops.example,Media,Streaming,516210,15,US,WA,Bootstrapped,Digital-native,Log search,Kafka;Postgres;Serverless,22.4,Too small to use it,,4000
+OP00005,Jaxlumhq,jaxlumhq.example,Media,Streaming,516210,355,US,CA,Series C+,Digital-native,API monitoring,Monolith on VMs;Serverless,27.3,Too small to use it,,97600
+OP00006,Talvellabs,talvellabs.example,Software,Developer platforms,511210,46,US,NY,Seed,AI-native,Log search,GraphQL;Monolith on VMs,15.6,Status quo,,13200
+OP00008,Orbdrostack,orbdrostack.example,Media,Streaming,516210,30,US,CA,Series C+,Digital-native,API monitoring,Kubernetes,14.0,Timing,,5500
+OP00009,Wexcynstack,wexcynstack.example,Software,Vertical SaaS,511210,36,US,CA,Seed,Digital-native,Log search,Postgres;Serverless,24.8,Low adoption,,8400
+OP00016,Orbfendev,orbfendev.example,Agency,Digital agency,541810,12,DE,BE,Series B,AI-native,Incident response,Postgres,24.2,Too small to use it,,2400
+OP00019,Orbnablabs,orbnablabs.example,Fintech,Payments,522320,30,GB,ENG,Series A,Digital-native,API monitoring,Kafka;Serverless,28.2,Too small to use it,,4300
+OP00021,Fenjaxly,fenjaxly.example,Software,Developer platforms,511210,200-999,US,CA,Series B,Digital-native,Cost tracking,Kubernetes;Monolith on VMs;Postgres,6.0,Price,,163100
+OP00023,Talnabio,talnabio.example,Software,Developer platforms,511210,169,US,MA,Series B,Digital-native,API monitoring,Monolith on VMs;Serverless,6.3,No decision,,22800
+OP00024,Rholumops,rholumops.example,E-commerce,Marketplaces,454110,11-50,CA,BC,Bootstrapped,Digital-native,Cost tracking,Kubernetes;Monolith on VMs,20.7,Low adoption,,2400
+OP00026,Pixvelly,pixvelly.example,Logistics,Freight tech,488510,11,IN,KA,Series A,AI-native,Log search,Kafka,5.5,Too small to use it,,3200
+OP00028,Droixly,droixly.example,Software,Vertical SaaS,511210,9306,US,CA,Series A,AI-native,Incident response,Monolith on VMs,4.5,Status quo,,1760000
+OP00032,Jaxtalai,jaxtalai.example,Agency,Digital agency,541810,54,DE,BY,Bootstrapped,Digital-native,Cost tracking,GraphQL;Kafka;Monolith on VMs,30.7,No real need,,4100
+OP00033,Wexpixai,wexpixai.example,Software,Vertical SaaS,511210,142,US,TX,Series C+,AI-native,Incident response,Kafka;Serverless,16.6,Went with Tracelane,Tracelane,13300
+OP00034,Murjaxlabs,murjaxlabs.example,Media,Streaming,516210,36,CA,BC,Bootstrapped,Traditional,Log search,Kafka,15.2,Too small to use it,,5200
+OP00040,Wexqualabs,wexqualabs.example,Healthtech,Digital health,621999,42,IN,KA,Seed,AI-native,Incident response,Kubernetes;Postgres;Serverless,24.3,No real need,,11100
+OP00041,Jaxixdev,jaxixdev.example,Agency,Digital agency,541810,11-50,DE,BE,Series A,AI-native,Log search,GraphQL;Postgres,24.3,Low adoption,,4200
+OP00044,Nabtallabs,nabtallabs.example,Agency,Digital agency,541810,200-999,CA,BC,Series C+,Traditional,API monitoring,Kubernetes,23.9,Timing,,65000
+OP00045,Lumixly,lumixly.example,E-commerce,Marketplaces,454110,43,CA,BC,Series C+,Traditional,Incident response,Kubernetes,5.9,Too small to use it,,5100
+OP00046,Torkaibase,torkaibase.example,Healthtech,Digital health,621999,50-199,US,MA,Series A,Traditional,Log search,GraphQL;Kubernetes;Serverless,4.4,Status quo,,23700
+OP00051,Bryzetcloud,bryzetcloud.example,E-commerce,Marketplaces,454110,8,US,CA,Series C+,Traditional,API monitoring,Monolith on VMs;Serverless,19.8,Too small to use it,,2000
+OP00052,Velquaops,velquaops.example,Software,Vertical SaaS,511210,8,IN,MH,Series A,Traditional,Log search,GraphQL;Kubernetes;Serverless,30.8,Low adoption,,2100
+OP00053,Kaifenly,kaifenly.example,Software,Vertical SaaS,511210,44,US,CA,Series C+,Traditional,Incident response,Kubernetes;Monolith on VMs,17.9,Low adoption,,9800
+OP00056,Cynmurio,cynmurio.example,Software,Developer platforms,511210,200-999,US,CA,Series C+,Legacy-industrial,Log search,Kubernetes,30.9,Low adoption,,57700
+OP00057,Ixbryops,ixbryops.example,Healthtech,Digital health,621999,773,US,WA,Series C+,Traditional,Log search,Kafka,28.1,Low adoption,,113800
+OP00058,Senixstack,senixstack.example,Healthtech,Digital health,621999,11-50,GB,SCT,Seed,Traditional,Cost tracking,GraphQL;Kubernetes;Serverless,23.9,Went with Tracelane,Tracelane,2100
+OP00060,Murbryly,murbryly.example,Logistics,Freight tech,488510,6,US,TX,Series A,Traditional,Incident response,GraphQL;Kubernetes;Postgres,31.3,No real need,,2100
+OP00063,Murorbhq,murorbhq.example,Agency,Digital agency,541810,5,US,MA,Series A,Digital-native,Cost tracking,Monolith on VMs;Postgres,8.6,Low adoption,,2000
+OP00064,Fennabstack,fennabstack.example,Software,Developer platforms,511210,51,GB,SCT,Series A,Traditional,Cost tracking,Serverless,25.6,Low adoption,,11400
+OP00067,Cynlumlabs,cynlumlabs.example,Media,Streaming,516210,"1,000+",US,NY,Seed,Traditional,Incident response,Kubernetes;Serverless,6.0,Too small to use it,,1377500
+OP00068,Ixtordev,ixtordev.example,Software,Developer platforms,511210,5,US,MA,Bootstrapped,Traditional,API monitoring,Kubernetes,11.3,Budget freeze,,2100
+OP00071,Wexdrodev,wexdrodev.example,Healthtech,Digital health,621999,50-199,US,NY,Bootstrapped,Traditional,Log search,Kubernetes,6.1,No real need,,19300
+OP00072,Wexlumly,wexlumly.example,Healthtech,Digital health,621999,19,US,NY,Series C+,Traditional,Incident response,GraphQL;Serverless,8.7,Low adoption,,5900
+OP00073,Quanabops,quanabops.example,Software,Vertical SaaS,511210,4452,GB,SCT,Seed,Traditional,API monitoring,Kubernetes;Postgres;Serverless,31.2,Low adoption,,409800
+OP00076,Jaxcynstack,jaxcynstack.example,Software,Vertical SaaS,511210,8,US,TX,Series A,Traditional,Incident response,GraphQL;Kubernetes;Postgres,26.6,No real need,,2100
+OP00077,Velnabbase,velnabbase.example,Logistics,Freight tech,488510,514,DE,BE,Bootstrapped,Traditional,Log search,Monolith on VMs,18.8,No real need,,46400
+OP00078,Torrholabs,torrholabs.example,Logistics,Freight tech,488510,28,US,MA,Series C+,AI-native,Incident response,Kubernetes,26.4,Status quo,,4300
+OP00080,Jaxcyncloud,jaxcyncloud.example,Media,Streaming,516210,8,US,WA,Series C+,AI-native,Cost tracking,Kafka;Kubernetes;Serverless,27.0,Missing feature,,2000
+OP00082,Pixcynio,pixcynio.example,Logistics,Freight tech,488510,33,US,WA,Series B,Digital-native,Incident response,GraphQL;Monolith on VMs;Postgres,27.1,No real need,,8600
+OP00083,Jaxwexdev,jaxwexdev.example,Fintech,Payments,522320,11-50,US,WA,Bootstrapped,Traditional,Log search,Kafka,25.8,Low adoption,,2600
+OP00084,Wexlumdev,wexlumdev.example,Fintech,Payments,522320,156,US,NY,Series C+,Digital-native,Cost tracking,Monolith on VMs,13.4,No real need,,39600
+OP00085,Nabcynlabs,nabcynlabs.example,Agency,Digital agency,541810,10292,US,CA,Seed,Digital-native,API monitoring,Kafka;Serverless,24.6,Missing feature,,2077500
+OP00087,Lumrhostack,lumrhostack.example,Software,Developer platforms,511210,3250,US,WA,Series A,Traditional,Cost tracking,Monolith on VMs;Serverless,17.4,Low adoption,,335300
+OP00088,Quanabio,quanabio.example,Fintech,Payments,522320,50-199,US,MA,Series C+,Digital-native,Cost tracking,Postgres;Serverless,25.3,Too small to use it,,34800
+OP00092,Quabrydev,quabrydev.example,E-commerce,Marketplaces,454110,11-50,US,MA,Seed,Digital-native,Log search,Kubernetes;Serverless,16.3,Low adoption,,5000
+OP00093,Zetsenstack,zetsenstack.example,Software,Vertical SaaS,511210,17,US,TX,Series A,AI-native,Incident response,Kafka;Postgres,27.0,Price,,3500
+OP00094,Kaibrycloud,kaibrycloud.example,Fintech,Payments,522320,504,GB,SCT,Series A,Legacy-industrial,Log search,Kubernetes;Monolith on VMs;Serverless,25.7,Too small to use it,,90400
+OP00097,Cynmurbase,cynmurbase.example,Software,Developer platforms,511210,2698,GB,ENG,Series C+,Legacy-industrial,Cost tracking,Kafka;Kubernetes,25.2,Budget freeze,,540000
+OP00098,Torquacloud,torquacloud.example,Agency,Digital agency,541810,27,US,CA,Series C+,AI-native,Cost tracking,Kubernetes;Monolith on VMs;Postgres,22.9,No decision,,2400
+OP00099,Rhosenops,rhosenops.example,Agency,Digital agency,541810,400,US,NY,Bootstrapped,Traditional,Incident response,Kafka;Serverless,20.0,Low adoption,,102000
+OP00100,Rhosenops,rhosenops.example,Agency,Digital agency,541810,400,US,NY,Bootstrapped,Traditional,Incident response,Kafka;Serverless,20.0,No decision,,84600
+OP00104,Kaibryhq,kaibryhq.example,Software,Developer platforms,511210,95,US,MA,Seed,AI-native,Log search,GraphQL;Postgres;Serverless,28.7,Went with Tracelane,Tracelane,8800
+OP00107,Ixfenio,ixfenio.example,Agency,Digital agency,541810,165,US,TX,Bootstrapped,Traditional,Log search,GraphQL,22.4,No real need,,25300
+OP00109,Tallumcloud,tallumcloud.example,E-commerce,Marketplaces,454110,2618,US,TX,Series A,AI-native,Log search,GraphQL;Serverless,25.0,Missing feature,,627200
+OP00110,Senzethq,senzethq.example,Logistics,Freight tech,488510,11-50,US,MA,Bootstrapped,AI-native,Cost tracking,Kubernetes;Postgres,13.2,Budget freeze,,4000
+OP00111,Zetlumai,zetlumai.example,Agency,Digital agency,541810,11-50,GB,ENG,Series C+,Digital-native,API monitoring,Postgres,4.3,No real need,,3800
+OP00112,Lumwexly,lumwexly.example,Media,Streaming,516210,216,DE,BE,Series A,Digital-native,Cost tracking,GraphQL;Kubernetes,27.2,Status quo,,59000
+OP00116,Murlumai,murlumai.example,Media,Streaming,516210,4836,GB,ENG,Series A,Digital-native,Log search,Kubernetes,30.4,Timing,,791400
+OP00117,Nablumops,nablumops.example,Media,Streaming,516210,11942,GB,SCT,Series B,Digital-native,API monitoring,GraphQL;Kafka;Monolith on VMs,30.3,Missing feature,,2737800
+OP00119,Rhoquabase,rhoquabase.example,Software,Vertical SaaS,511210,"1,000+",US,MA,Series C+,Digital-native,Cost tracking,Kafka,26.3,Went with Tracelane,Tracelane,2183800
+OP00121,Cynorbops,cynorbops.example,Healthtech,Digital health,621999,831,US,CA,Series A,Digital-native,Log search,Monolith on VMs;Postgres;Serverless,25.8,No decision,,123900
+OP00125,Tordrobase,tordrobase.example,Agency,Digital agency,541810,215,US,WA,Series C+,Digital-native,Incident response,Kafka;Monolith on VMs,26.6,Too small to use it,,26600
+OP00127,Murcynio,murcynio.example,Healthtech,Digital health,621999,200-999,US,CA,Seed,AI-native,Incident response,GraphQL;Kubernetes;Serverless,6.0,Timing,,29100
+OP00129,Talwexcloud,talwexcloud.example,Software,Developer platforms,511210,11-50,US,WA,Bootstrapped,Digital-native,Log search,Kafka;Kubernetes;Monolith on VMs,8.8,No real need,,2600
+OP00130,Talbrydev,talbrydev.example,Software,Vertical SaaS,511210,8,US,MA,Series B,Digital-native,API monitoring,Monolith on VMs,13.7,Low adoption,,2700
+OP00131,Zetkaibase,zetkaibase.example,Agency,Digital agency,541810,5,DE,BY,Series C+,AI-native,Cost tracking,GraphQL;Kafka;Monolith on VMs,5.2,No real need,,2100
+OP00135,Velixio,velixio.example,Fintech,Payments,522320,228,US,MA,Series A,Traditional,Log search,GraphQL,27.2,Status quo,,43600
+OP00136,Sendroio,sendroio.example,E-commerce,Marketplaces,454110,11-50,US,TX,Series B,Digital-native,Incident response,Monolith on VMs;Serverless,16.7,No real need,,2100
+OP00139,Rhonabbase,rhonabbase.example,Software,Vertical SaaS,511210,200-999,US,TX,Series A,Digital-native,Log search,Kubernetes;Postgres;Serverless,4.7,Timing,,108400
+OP00140,Fenixbase,fenixbase.example,Agency,Digital agency,541810,36,GB,SCT,Series C+,Traditional,Log search,Kafka;Monolith on VMs;Serverless,27.1,No real need,,5100
+OP00143,Brynabcloud,brynabcloud.example,Media,Streaming,516210,17,DE,BY,Seed,Digital-native,Cost tracking,Monolith on VMs;Postgres;Serverless,26.4,Low adoption,,3800
+OP00144,Jaxvelio,jaxvelio.example,Healthtech,Digital health,621999,15,US,MA,Bootstrapped,AI-native,Log search,GraphQL,10.8,No decision,,4800
+OP00145,Kaifendev,kaifendev.example,Agency,Digital agency,541810,73,US,NY,Series A,Traditional,Incident response,Postgres,23.7,No real need,,16200
+OP00148,Veldroly,veldroly.example,Logistics,Freight tech,488510,18,CA,ON,Series A,AI-native,Incident response,Kubernetes;Monolith on VMs;Serverless,10.9,Missing feature,,4800
+OP00149,Velsencloud,velsencloud.example,Logistics,Freight tech,488510,13,US,NY,Bootstrapped,AI-native,API monitoring,Monolith on VMs;Postgres;Serverless,12.1,Too small to use it,,2400
+OP00150,Wexrhocloud,wexrhocloud.example,Logistics,Freight tech,488510,112,US,WA,Seed,Legacy-industrial,Log search,GraphQL;Serverless,15.6,Status quo,,24300
+OP00151,Nabmurly,nabmurly.example,Media,Streaming,516210,29,CA,ON,Series A,AI-native,Cost tracking,Kafka;Postgres;Serverless,19.1,No real need,,7800
+OP00152,Tortalai,tortalai.example,Software,Developer platforms,511210,118,DE,BY,Series B,Legacy-industrial,Incident response,Kafka;Monolith on VMs;Postgres,26.0,No real need,,19200
+OP00153,Torkaistack,torkaistack.example,Fintech,Payments,522320,11-50,US,WA,Series A,Traditional,Cost tracking,Kubernetes;Postgres,12.8,Too small to use it,,2000
+OP00154,Kailumio,kailumio.example,Logistics,Freight tech,488510,11-50,GB,SCT,Seed,Digital-native,Log search,Kafka;Postgres,31.0,Went with Tracelane,Tracelane,2300
+OP00158,Dromurly,dromurly.example,Healthtech,Digital health,621999,327,GB,ENG,Series A,AI-native,Incident response,GraphQL;Kubernetes;Serverless,24.8,Budget freeze,,29500
+OP00161,Lumdrolabs,lumdrolabs.example,Agency,Digital agency,541810,9,US,MA,Series A,Digital-native,Cost tracking,Monolith on VMs,9.2,Low adoption,,3100
+OP00163,Orbdroly,orbdroly.example,Healthtech,Digital health,621999,5,US,MA,Series A,Legacy-industrial,Incident response,Kafka,16.0,Low adoption,,1900
+OP00164,Orbmurops,orbmurops.example,E-commerce,Marketplaces,454110,6,US,TX,Series A,Digital-native,Cost tracking,GraphQL;Kubernetes;Serverless,26.2,Too small to use it,,2500
+OP00170,Jaxsenbase,jaxsenbase.example,Healthtech,Digital health,621999,11-50,DE,BY,Seed,Traditional,Incident response,Kubernetes;Monolith on VMs;Serverless,10.3,Too small to use it,,7500
+OP00171,Rhosenops,rhosenops.example,Agency,Digital agency,541810,200-999,US,NY,Bootstrapped,Traditional,Incident response,Kafka;Serverless,20.0,Low adoption,,50000
+OP00172,Drovelai,drovelai.example,Agency,Digital agency,541810,305,GB,SCT,Bootstrapped,Digital-native,Log search,Postgres,8.0,Status quo,,49000
+OP00173,Bryjaxlabs,bryjaxlabs.example,Media,Streaming,516210,"1,000+",DE,BE,Series B,Legacy-industrial,API monitoring,Kubernetes;Monolith on VMs;Postgres,11.1,No real need,,970100
+OP00175,Talzetlabs,talzetlabs.example,Software,Vertical SaaS,511210,156,GB,SCT,Series B,AI-native,Cost tracking,GraphQL;Monolith on VMs;Postgres,27.0,Budget freeze,,25100
+OP00178,Senixio,senixio.example,E-commerce,Marketplaces,454110,2065,US,TX,Series A,Digital-native,Incident response,Kafka,9.0,Missing feature,,360300
+OP00179,Orbsenhq,orbsenhq.example,Healthtech,Digital health,621999,17,CA,BC,Series C+,Traditional,API monitoring,GraphQL;Monolith on VMs;Serverless,15.6,Low adoption,,5400
+OP00180,Jaxpixly,jaxpixly.example,Software,Developer platforms,511210,130,CA,ON,Series C+,Traditional,Incident response,Monolith on VMs;Serverless,5.0,No real need,,24100
+OP00182,Talpixhq,talpixhq.example,Software,Developer platforms,511210,531,US,MA,Bootstrapped,Legacy-industrial,Log search,GraphQL,16.2,No real need,,133400
+OP00186,Tallumhq,tallumhq.example,Agency,Digital agency,541810,41,DE,BY,Seed,Digital-native,API monitoring,GraphQL;Kubernetes;Monolith on VMs,6.8,No real need,,4800
+OP00188,Jaxsenhq,jaxsenhq.example,Fintech,Payments,522320,46,GB,ENG,Series C+,Traditional,Log search,Kubernetes;Monolith on VMs,25.0,Timing,,8600
+OP00189,Drocynstack,drocynstack.example,Logistics,Freight tech,488510,43,US,CA,Bootstrapped,AI-native,Log search,GraphQL;Kubernetes,6.7,No real need,,7100
+OP00191,Cynsenio,cynsenio.example,Software,Developer platforms,511210,8911,US,CA,Series C+,Digital-native,Cost tracking,Monolith on VMs;Serverless,29.3,Low adoption,,1126700
+OP00192,Pixvelly,pixvelly.example,Logistics,Freight tech,488510,11-50,IN,KA,Series A,AI-native,Log search,Kafka,5.5,Low adoption,,3700
+OP00194,Drocynstack,drocynstack.example,Logistics,Freight tech,488510,43,US,CA,Bootstrapped,AI-native,Log search,GraphQL;Kubernetes,6.7,Missing feature,,9200
+OP00201,Orbfenbase,orbfenbase.example,Healthtech,Digital health,621999,269,US,TX,Series B,AI-native,API monitoring,GraphQL;Kubernetes,29.8,Missing feature,,64200
+OP00202,Senorbai,senorbai.example,Healthtech,Digital health,621999,29,US,NY,Seed,Digital-native,API monitoring,GraphQL;Kubernetes,26.8,Missing feature,,5700
+OP00203,Fenquaio,fenquaio.example,Agency,Digital agency,541810,10,US,CA,Seed,AI-native,API monitoring,Monolith on VMs;Serverless,17.2,Too small to use it,,2000
+OP00204,Wexdrostack,wexdrostack.example,Software,Developer platforms,511210,330,US,CA,Series A,AI-native,Log search,GraphQL;Kubernetes,22.7,Status quo,,44800
+OP00205,Talquaio,talquaio.example,Healthtech,Digital health,621999,50-199,US,TX,Series A,Digital-native,Cost tracking,Kubernetes;Serverless,22.4,Price,,25500
+OP00206,Brycynai,brycynai.example,Agency,Digital agency,541810,175,US,WA,Series C+,Digital-native,Cost tracking,Kafka;Kubernetes,12.4,No real need,,19700
+OP00207,Zetfenlabs,zetfenlabs.example,Fintech,Payments,522320,19,DE,BE,Bootstrapped,Legacy-industrial,Cost tracking,Kafka;Kubernetes;Monolith on VMs,5.3,No real need,,4400
+OP00210,Zetfenbase,zetfenbase.example,Software,Developer platforms,511210,53,US,MA,Series A,Traditional,Incident response,Postgres,4.2,No real need,,12500
+OP00211,Jaxdrostack,jaxdrostack.example,Software,Vertical SaaS,511210,11-50,US,TX,Seed,Traditional,Log search,Kafka,17.4,Low adoption,,2100
+OP00212,Talfenai,talfenai.example,Healthtech,Digital health,621999,1261,US,WA,Series C+,Traditional,Log search,GraphQL;Monolith on VMs,12.8,No decision,,265500
+OP00213,Droixai,droixai.example,Logistics,Freight tech,488510,53,CA,BC,Series B,Traditional,Log search,GraphQL;Serverless,5.7,Low adoption,,13000
+OP00217,Lumorbstack,lumorbstack.example,Software,Vertical SaaS,511210,10034,GB,ENG,Seed,Digital-native,Cost tracking,GraphQL;Kubernetes,31.3,Missing feature,,1707700
+OP00218,Sennabcloud,sennabcloud.example,Media,Streaming,516210,14,US,CA,Seed,Digital-native,Log search,GraphQL;Monolith on VMs;Postgres,8.0,Missing feature,,3100
+OP00219,Orblumops,orblumops.example,Agency,Digital agency,541810,200-999,US,TX,Bootstrapped,Digital-native,Incident response,Kafka;Monolith on VMs;Serverless,28.6,Price,,84400
+OP00220,Zetorbops,zetorbops.example,Fintech,Payments,522320,44,GB,ENG,Series A,Traditional,Cost tracking,Kafka;Kubernetes,4.8,Status quo,,4700
+OP00232,Nabfenstack,nabfenstack.example,E-commerce,Marketplaces,454110,6847,US,NY,Series B,Digital-native,Incident response,Monolith on VMs,31.0,Went with Tracelane,Tracelane,426200
+OP00233,Wexvelai,wexvelai.example,Agency,Digital agency,541810,5,GB,ENG,Series C+,Traditional,API monitoring,Kafka;Kubernetes;Serverless,7.8,No real need,,1900
+OP00234,Jaxvelio,jaxvelio.example,Healthtech,Digital health,621999,11-50,US,MA,Bootstrapped,AI-native,Log search,GraphQL,10.8,Low adoption,,2300
+OP00236,Velfenio,velfenio.example,Fintech,Payments,522320,11-50,US,TX,Series B,AI-native,Cost tracking,Monolith on VMs,13.7,Too small to use it,,2600
+OP00237,Quaorbio,quaorbio.example,Fintech,Payments,522320,309,GB,SCT,Series A,Legacy-industrial,Log search,Monolith on VMs;Postgres,17.7,Too small to use it,,58200
+OP00238,Cynixstack,cynixstack.example,Healthtech,Digital health,621999,177,GB,ENG,Series B,Traditional,Cost tracking,Monolith on VMs;Serverless,5.5,No real need,,42400
+OP00239,Nabtalops,nabtalops.example,Logistics,Freight tech,488510,50-199,GB,ENG,Series A,Traditional,API monitoring,Monolith on VMs,13.3,No real need,,40700
+OP00243,Rhopixdev,rhopixdev.example,Healthtech,Digital health,621999,11-50,US,NY,Seed,Traditional,API monitoring,GraphQL;Kubernetes,14.3,Low adoption,,7900
+OP00245,Jaxcyncloud,jaxcyncloud.example,Media,Streaming,516210,8,US,WA,Series C+,AI-native,Cost tracking,Kafka;Kubernetes;Serverless,27.0,No decision,,1900
+OP00246,Fentalhq,fentalhq.example,Healthtech,Digital health,621999,12,DE,BE,Series B,Digital-native,Cost tracking,GraphQL;Kubernetes,6.4,Price,,4400
+OP00247,Torfendev,torfendev.example,Logistics,Freight tech,488510,11-50,US,MA,Series A,Digital-native,Log search,Kubernetes;Monolith on VMs;Serverless,23.1,No real need,,2500
+OP00248,Senpixio,senpixio.example,Fintech,Payments,522320,17,US,NY,Seed,Traditional,API monitoring,Kafka;Monolith on VMs,7.7,Missing feature,,4300
+OP00250,Droixlabs,droixlabs.example,Fintech,Payments,522320,454,GB,ENG,Series C+,Digital-native,Log search,Kubernetes;Postgres,15.4,Budget freeze,,64200
+OP00251,Zetsenbase,zetsenbase.example,Software,Vertical SaaS,511210,29,US,TX,Seed,AI-native,Cost tracking,Kafka;Kubernetes;Postgres,9.8,No decision,,7200
+OP00252,Fenorbbase,fenorbbase.example,Logistics,Freight tech,488510,37,US,TX,Series B,Legacy-industrial,Incident response,GraphQL;Serverless,15.8,Too small to use it,,7000
+OP00254,Jaxorbcloud,jaxorbcloud.example,Software,Vertical SaaS,511210,912,US,MA,Series B,Traditional,Cost tracking,GraphQL;Kubernetes;Monolith on VMs,10.0,Budget freeze,,81700
+OP00255,Kaitorio,kaitorio.example,Healthtech,Digital health,621999,11-50,US,NY,Seed,AI-native,Incident response,Kafka;Kubernetes,27.5,Timing,,6700
+OP00257,Quaixly,quaixly.example,Software,Developer platforms,511210,47,US,CA,Series B,Digital-native,Log search,Kafka;Monolith on VMs;Postgres,15.0,Too small to use it,,10800
+OP00261,Nabwexbase,nabwexbase.example,Fintech,Payments,522320,39,US,CA,Series B,Traditional,Incident response,Kafka;Kubernetes;Monolith on VMs,13.4,Low adoption,,8800
+OP00262,Jaxwexlabs,jaxwexlabs.example,Media,Streaming,516210,50-199,US,CA,Series C+,AI-native,Cost tracking,GraphQL;Monolith on VMs;Serverless,27.9,Missing feature,,6300
+OP00265,Quaorbdev,quaorbdev.example,Healthtech,Digital health,621999,200-999,US,TX,Series C+,Digital-native,Log search,GraphQL;Monolith on VMs;Serverless,7.3,Budget freeze,,236200
+OP00267,Ixkaihq,ixkaihq.example,Agency,Digital agency,541810,"1,000+",US,CA,Seed,AI-native,Cost tracking,Kafka;Monolith on VMs;Serverless,6.4,Too small to use it,,464800
+OP00268,Lumtorhq,lumtorhq.example,Healthtech,Digital health,621999,743,US,NY,Bootstrapped,AI-native,API monitoring,Kafka,5.1,Price,,176700
+OP00270,Cynquaops,cynquaops.example,Media,Streaming,516210,50-199,US,TX,Series A,Digital-native,Log search,Postgres,26.2,No real need,,8600
+OP00272,Orbzetio,orbzetio.example,Agency,Digital agency,541810,43,GB,SCT,Seed,Traditional,API monitoring,GraphQL,27.6,Low adoption,,11000
+OP00276,Talbryops,talbryops.example,Media,Streaming,516210,11-50,US,TX,Bootstrapped,Digital-native,Log search,GraphQL;Postgres,19.3,Too small to use it,,2600
+OP00277,Lumtorlabs,lumtorlabs.example,Logistics,Freight tech,488510,5,US,NY,Series B,Digital-native,Cost tracking,Kafka;Serverless,10.6,No real need,,2100
+OP00279,Torbrystack,torbrystack.example,Software,Developer platforms,511210,5,US,NY,Series B,AI-native,Incident response,Kafka,18.5,Status quo,,2100
+OP00281,Ixvelio,ixvelio.example,Agency,Digital agency,541810,22,US,NY,Series A,AI-native,API monitoring,Postgres,20.3,Budget freeze,,6100
+OP00282,Murixio,murixio.example,E-commerce,Marketplaces,454110,1277,US,MA,Series C+,Legacy-industrial,API monitoring,Postgres;Serverless,11.0,No real need,,233600
+OP00284,Murlumai,murlumai.example,Media,Streaming,516210,4836,GB,ENG,Series A,Digital-native,Log search,Kubernetes,30.4,Went with Tracelane,Tracelane,676500
+OP00285,Lumorbdev,lumorbdev.example,Fintech,Payments,522320,1757,IN,MH,Series C+,Traditional,Log search,GraphQL;Postgres;Serverless,5.4,Timing,,399700
+OP00286,Murdrolabs,murdrolabs.example,Software,Developer platforms,511210,6,US,WA,Series A,Digital-native,Cost tracking,Serverless,12.8,No real need,,2400
+OP00287,Tornabcloud,tornabcloud.example,Media,Streaming,516210,7,US,MA,Seed,Digital-native,Log search,Kafka;Kubernetes,8.4,Too small to use it,,2100
+OP00289,Orbsenhq,orbsenhq.example,Healthtech,Digital health,621999,11-50,CA,BC,Series C+,Traditional,API monitoring,GraphQL;Monolith on VMs;Serverless,15.6,Status quo,,3100
+OP00293,Senixio,senixio.example,E-commerce,Marketplaces,454110,"1,000+",US,TX,Series A,Digital-native,Incident response,Kafka,9.0,No real need,,446200
+OP00295,Kaijaxcloud,kaijaxcloud.example,Media,Streaming,516210,11-50,DE,BE,Bootstrapped,Traditional,Cost tracking,Kubernetes;Postgres,22.8,Too small to use it,,3900
+OP00296,Zetorbcloud,zetorbcloud.example,Healthtech,Digital health,621999,1126,GB,ENG,Series C+,Digital-native,Incident response,Postgres;Serverless,7.5,Missing feature,,90500
+OP00301,Orbzetlabs,orbzetlabs.example,Healthtech,Digital health,621999,36,US,CA,Series B,Digital-native,Incident response,Postgres,21.7,Price,,10700
+OP00306,Wexlumlabs,wexlumlabs.example,Software,Vertical SaaS,511210,11-50,US,NY,Seed,Digital-native,Incident response,Kubernetes;Postgres;Serverless,14.6,Price,,3200
+OP00309,Pixquastack,pixquastack.example,Fintech,Payments,522320,24,US,TX,Series C+,Digital-native,Cost tracking,Kafka;Kubernetes;Serverless,29.2,No decision,,5900
+OP00313,Kaivelio,kaivelio.example,E-commerce,Marketplaces,454110,24,GB,ENG,Series A,Traditional,API monitoring,Kubernetes;Postgres,13.4,Too small to use it,,3100
+OP00314,Jaxcynlabs,jaxcynlabs.example,Healthtech,Digital health,621999,19,US,TX,Series B,Digital-native,API monitoring,Kubernetes;Serverless,15.1,Too small to use it,,5500
+OP00315,Ixtorly,ixtorly.example,Fintech,Payments,522320,150,US,TX,Series C+,Digital-native,Incident response,Kubernetes;Serverless,15.5,No decision,,22600
+OP00316,Rhokaistack,rhokaistack.example,Media,Streaming,516210,10,US,NY,Seed,Digital-native,Incident response,GraphQL;Kafka,27.6,Price,,2000
+OP00321,Lumixly,lumixly.example,E-commerce,Marketplaces,454110,43,CA,BC,Series C+,Traditional,Incident response,Kubernetes,5.9,Too small to use it,,4300
+OP00322,Fenmurbase,fenmurbase.example,E-commerce,Marketplaces,454110,52,US,NY,Seed,AI-native,API monitoring,Kafka;Monolith on VMs,30.1,Missing feature,,6200
+OP00328,Wexorbbase,wexorbbase.example,Media,Streaming,516210,34,IN,KA,Series C+,Digital-native,Log search,Monolith on VMs;Serverless,22.8,Too small to use it,,7400
+OP00329,Zetvelops,zetvelops.example,Healthtech,Digital health,621999,200-999,US,MA,Series B,Legacy-industrial,Incident response,GraphQL,11.4,No decision,,118900
+OP00330,Zetkaistack,zetkaistack.example,Software,Vertical SaaS,511210,200-999,CA,ON,Series C+,Traditional,Log search,GraphQL;Kubernetes,15.0,No real need,,70600
+OP00335,Lumvelly,lumvelly.example,Logistics,Freight tech,488510,200-999,US,CA,Bootstrapped,Digital-native,Cost tracking,Kafka,31.1,Status quo,,171400
+OP00337,Nabmurlabs,nabmurlabs.example,Fintech,Payments,522320,12,US,TX,Series A,Digital-native,Log search,Monolith on VMs,5.7,Went with Tracelane,Tracelane,3200
+OP00338,Pixixlabs,pixixlabs.example,Media,Streaming,516210,9,GB,SCT,Series C+,Traditional,API monitoring,Kafka;Kubernetes;Serverless,7.5,Too small to use it,,2600
+OP00341,Senkaily,senkaily.example,Fintech,Payments,522320,5,GB,ENG,Series C+,AI-native,Cost tracking,GraphQL;Kafka;Monolith on VMs,4.8,Low adoption,,2200
+OP00344,Fentaldev,fentaldev.example,Fintech,Payments,522320,32,US,TX,Seed,AI-native,Log search,Kubernetes;Postgres;Serverless,28.2,Price,,9500
+OP00347,Pixsencloud,pixsencloud.example,E-commerce,Marketplaces,454110,2041,US,CA,Bootstrapped,Traditional,Cost tracking,Kubernetes,30.5,Low adoption,,248200
+OP00349,Nabcynly,nabcynly.example,Media,Streaming,516210,84,US,MA,Series A,Traditional,Cost tracking,Monolith on VMs;Postgres,30.3,No real need,,13700
+OP00351,Lumrhoai,lumrhoai.example,Media,Streaming,516210,200,DE,BE,Series A,Digital-native,Log search,GraphQL;Kubernetes;Postgres,26.2,Went with Tracelane,Tracelane,48900
+OP00356,Drorhocloud,drorhocloud.example,E-commerce,Marketplaces,454110,89,DE,BE,Bootstrapped,Digital-native,Incident response,Kafka;Postgres,4.3,Status quo,,7100
+OP00357,Pixcynio,pixcynio.example,Logistics,Freight tech,488510,33,US,WA,Series B,Digital-native,Incident response,GraphQL;Monolith on VMs;Postgres,27.1,No decision,,9700
+OP00362,Murlumcloud,murlumcloud.example,Software,Developer platforms,511210,2288,GB,ENG,Series A,AI-native,API monitoring,Kafka;Postgres,8.3,Went with Tracelane,Tracelane,435700
+OP00363,Wexlumlabs,wexlumlabs.example,Software,Vertical SaaS,511210,23,US,NY,Seed,Digital-native,Incident response,Kubernetes;Postgres;Serverless,14.6,Timing,,3700
+OP00364,Rhonabbase,rhonabbase.example,Software,Vertical SaaS,511210,200-999,US,TX,Series A,Digital-native,Log search,Kubernetes;Postgres;Serverless,4.7,No decision,,124900
+OP00365,Orbmurops,orbmurops.example,E-commerce,Marketplaces,454110,6,US,TX,Series A,Digital-native,Cost tracking,GraphQL;Kubernetes;Serverless,26.2,Price,,2100
+OP00366,Ixkaihq,ixkaihq.example,Agency,Digital agency,541810,5574,US,CA,Seed,AI-native,Cost tracking,Kafka;Monolith on VMs;Serverless,6.4,Status quo,,1276200
+OP00368,Quaorbly,quaorbly.example,Software,Developer platforms,511210,638,GB,ENG,Series C+,Digital-native,Log search,GraphQL;Monolith on VMs,16.7,Too small to use it,,70900
+OP00375,Wexqualy,wexqualy.example,Software,Developer platforms,511210,22,DE,BE,Series B,Digital-native,API monitoring,Postgres,4.6,No real need,,4700
+OP00376,Wexbrycloud,wexbrycloud.example,Logistics,Freight tech,488510,103,US,CA,Series A,Traditional,Log search,Postgres;Serverless,18.1,Status quo,,18500
+OP00377,Lumdroly,lumdroly.example,Software,Developer platforms,511210,614,US,WA,Series C+,Digital-native,Cost tracking,Kafka;Monolith on VMs;Serverless,10.1,Low adoption,,136700
+OP00385,Ixnabstack,ixnabstack.example,E-commerce,Marketplaces,454110,358,US,CA,Series C+,Digital-native,API monitoring,Monolith on VMs,6.8,Went with Tracelane,Tracelane,106600
+OP00390,Ixkaihq,ixkaihq.example,Agency,Digital agency,541810,5574,US,CA,Seed,AI-native,Cost tracking,Kafka;Monolith on VMs;Serverless,6.4,Low adoption,,490000
+OP00391,Talnabio,talnabio.example,Software,Developer platforms,511210,169,US,MA,Series B,Digital-native,API monitoring,Monolith on VMs;Serverless,6.3,Price,,27900
+OP00393,Zetjaxai,zetjaxai.example,Agency,Digital agency,541810,11-50,GB,ENG,Series C+,AI-native,Incident response,GraphQL;Postgres,5.8,Too small to use it,,6200
+OP00395,Quasenio,quasenio.example,Software,Developer platforms,511210,50-199,GB,SCT,Series B,Traditional,Incident response,GraphQL;Monolith on VMs;Serverless,26.6,Too small to use it,,36400
+OP00400,Pixtorly,pixtorly.example,Software,Vertical SaaS,511210,983,DE,BE,Series C+,AI-native,Log search,Monolith on VMs;Postgres,32.0,Low adoption,,199200
+OP00401,Fenjaxdev,fenjaxdev.example,Agency,Digital agency,541810,9798,US,MA,Bootstrapped,Digital-native,Log search,GraphQL;Monolith on VMs,9.8,No decision,,906000
+OP00402,Sentordev,sentordev.example,Software,Vertical SaaS,511210,96,GB,SCT,Series C+,Traditional,Cost tracking,Kafka;Serverless,22.0,Too small to use it,,10300
+OP00404,Wexnabdev,wexnabdev.example,Agency,Digital agency,541810,11-50,US,WA,Series C+,Traditional,Log search,Serverless,15.8,Low adoption,,4600
+OP00405,Pixtorstack,pixtorstack.example,Healthtech,Digital health,621999,85,US,NY,Bootstrapped,Traditional,Log search,Kubernetes;Monolith on VMs,8.5,No real need,,13800
+OP00406,Pixwexlabs,pixwexlabs.example,Agency,Digital agency,541810,20,US,TX,Series B,Digital-native,API monitoring,Kubernetes,23.3,No real need,,5000
+OP00407,Jaxzetly,jaxzetly.example,Agency,Digital agency,541810,132,US,CA,Seed,AI-native,Incident response,Kafka;Kubernetes,13.7,Budget freeze,,28400
+OP00409,Tordrocloud,tordrocloud.example,Healthtech,Digital health,621999,110,US,WA,Series C+,AI-native,Log search,GraphQL;Kafka,7.9,Low adoption,,26800
+OP00410,Kaitalstack,kaitalstack.example,Media,Streaming,516210,92,US,CA,Seed,Legacy-industrial,Log search,Serverless,5.0,No decision,,13500
+OP00411,Kaiorbstack,kaiorbstack.example,Software,Developer platforms,511210,909,US,WA,Series A,Traditional,Log search,Kubernetes;Postgres,10.7,No decision,,104000
+OP00415,Ixlumlabs,ixlumlabs.example,Software,Developer platforms,511210,6325,US,CA,Series C+,Traditional,Incident response,Postgres,24.3,Too small to use it,,1194800
+OP00417,Talnablabs,talnablabs.example,Agency,Digital agency,541810,31,GB,ENG,Bootstrapped,Digital-native,API monitoring,Kafka;Postgres;Serverless,4.8,No real need,,8800
+OP00418,Lumfenbase,lumfenbase.example,Media,Streaming,516210,14,GB,SCT,Series C+,Legacy-industrial,Cost tracking,Kubernetes,17.2,Low adoption,,3500
+OP00421,Sentalbase,sentalbase.example,Healthtech,Digital health,621999,5,US,MA,Series C+,Digital-native,Log search,GraphQL,5.6,Missing feature,,2000
+OP00422,Rhopixlabs,rhopixlabs.example,Agency,Digital agency,541810,402,US,TX,Series B,Traditional,Incident response,Kafka,31.3,Low adoption,,102800
+OP00423,Lumjaxops,lumjaxops.example,E-commerce,Marketplaces,454110,54,US,MA,Seed,Traditional,Log search,Kafka;Postgres,5.7,Too small to use it,,3700
+OP00424,Kaicyncloud,kaicyncloud.example,Software,Vertical SaaS,511210,"1,000+",DE,BE,Bootstrapped,Digital-native,API monitoring,GraphQL;Postgres,23.5,No decision,,1192800
+OP00425,Brypixhq,brypixhq.example,Media,Streaming,516210,19,US,TX,Series B,Digital-native,Cost tracking,Serverless,6.6,Too small to use it,,4000
+OP00428,Pixwexstack,pixwexstack.example,Healthtech,Digital health,621999,26,DE,BE,Series A,AI-native,Log search,Postgres;Serverless,10.2,No decision,,7600
+OP00433,Talkaiai,talkaiai.example,Logistics,Freight tech,488510,11-50,IN,KA,Series B,Legacy-industrial,API monitoring,Serverless,20.2,Too small to use it,,6300
+OP00442,Sentorops,sentorops.example,Software,Vertical SaaS,511210,45,CA,ON,Series B,Traditional,Log search,Kubernetes,18.4,Too small to use it,,12400
+OP00443,Ixorbdev,ixorbdev.example,Agency,Digital agency,541810,522,IN,MH,Series C+,Traditional,Cost tracking,GraphQL,10.6,No real need,,77400
+OP00444,Fentorbase,fentorbase.example,Fintech,Payments,522320,49,US,TX,Bootstrapped,Digital-native,Cost tracking,Monolith on VMs,21.6,No real need,,10900
+OP00450,Jaxixio,jaxixio.example,Software,Developer platforms,511210,78,US,NY,Seed,Digital-native,Incident response,GraphQL;Monolith on VMs,15.5,Missing feature,,16400
+OP00454,Lumixio,lumixio.example,Software,Vertical SaaS,511210,50-199,GB,ENG,Series B,AI-native,Log search,GraphQL;Kubernetes,7.7,Budget freeze,,11700
+OP00455,Zetsenstack,zetsenstack.example,Software,Vertical SaaS,511210,17,US,TX,Series A,AI-native,Incident response,Kafka;Postgres,27.0,No decision,,3300
+OP00458,Nabixlabs,nabixlabs.example,Logistics,Freight tech,488510,11-50,US,MA,Series A,Digital-native,Log search,GraphQL;Monolith on VMs,20.5,Low adoption,,9800
+OP00462,Cynzetly,cynzetly.example,E-commerce,Marketplaces,454110,535,US,NY,Series A,Traditional,Cost tracking,GraphQL;Kubernetes;Monolith on VMs,29.0,No real need,,84700
+OP00463,Orbzetio,orbzetio.example,Agency,Digital agency,541810,43,GB,SCT,Seed,Traditional,API monitoring,GraphQL,27.6,No real need,,8100
+OP00465,Cyntalio,cyntalio.example,Fintech,Payments,522320,5344,US,CA,Seed,Digital-native,API monitoring,GraphQL;Monolith on VMs,4.6,Status quo,,359600
+OP00468,Cynmurlabs,cynmurlabs.example,Agency,Digital agency,541810,11-50,GB,SCT,Series B,Digital-native,Log search,Postgres,5.0,Too small to use it,,2000
+OP00469,Lumixio,lumixio.example,Software,Vertical SaaS,511210,50-199,GB,ENG,Series B,AI-native,Log search,GraphQL;Kubernetes,7.7,No decision,,5800
+OP00470,Pixdrocloud,pixdrocloud.example,Media,Streaming,516210,561,US,CA,Seed,Digital-native,Cost tracking,Kafka,13.0,Too small to use it,,70400
+OP00472,Zetfenstack,zetfenstack.example,Logistics,Freight tech,488510,4005,CA,ON,Series A,Digital-native,Incident response,Kubernetes;Postgres;Serverless,18.5,Missing feature,,994100
+OP00473,Velfenai,velfenai.example,Fintech,Payments,522320,16,US,CA,Seed,AI-native,Incident response,Kafka;Kubernetes;Postgres,20.0,Status quo,,2700
+OP00474,Kaiorbdev,kaiorbdev.example,Logistics,Freight tech,488510,13,US,WA,Series B,Traditional,Cost tracking,Serverless,9.8,Too small to use it,,2900
+OP00477,Quaixops,quaixops.example,Healthtech,Digital health,621999,11-50,US,MA,Series C+,Traditional,Incident response,GraphQL;Serverless,26.3,Too small to use it,,5700
+OP00481,Zetquastack,zetquastack.example,Media,Streaming,516210,816,IN,KA,Series B,Traditional,API monitoring,Postgres;Serverless,20.2,Missing feature,,118800
+OP00482,Rhobrydev,rhobrydev.example,Agency,Digital agency,541810,60,US,TX,Bootstrapped,Traditional,Incident response,Kubernetes;Postgres,31.0,Too small to use it,,13500
+OP00484,Velfenbase,velfenbase.example,Media,Streaming,516210,50-199,US,TX,Series C+,AI-native,Log search,Kubernetes,10.4,Budget freeze,,26600
+OP00486,Wexbryly,wexbryly.example,Healthtech,Digital health,621999,799,GB,SCT,Series B,Traditional,API monitoring,GraphQL;Postgres,31.5,Status quo,,71500
+OP00490,Orbnablabs,orbnablabs.example,Fintech,Payments,522320,11-50,GB,ENG,Series A,Digital-native,API monitoring,Kafka;Serverless,28.2,Missing feature,,6500
+OP00492,Murzetcloud,murzetcloud.example,Fintech,Payments,522320,6,GB,ENG,Bootstrapped,AI-native,Incident response,Serverless,17.9,Price,,2000
+OP00497,Nabvelio,nabvelio.example,Software,Developer platforms,511210,361,US,NY,Series A,Digital-native,Log search,GraphQL;Monolith on VMs;Postgres,4.5,No real need,,48000
+OP00498,Zetbryops,zetbryops.example,Fintech,Payments,522320,11-50,DE,BY,Series A,Digital-native,Cost tracking,Kubernetes;Monolith on VMs;Serverless,31.9,Too small to use it,,2900
+OP00499,Rhojaxly,rhojaxly.example,Logistics,Freight tech,488510,52,US,WA,Series A,Traditional,Incident response,GraphQL;Monolith on VMs,18.5,No real need,,8900
+OP00500,Pixcynai,pixcynai.example,E-commerce,Marketplaces,454110,"1,000+",GB,ENG,Series C+,AI-native,Incident response,Kubernetes;Monolith on VMs;Postgres,30.9,Budget freeze,,934200
+OP00501,Wexpixai,wexpixai.example,Software,Vertical SaaS,511210,142,US,TX,Series C+,AI-native,Incident response,Kafka;Serverless,16.6,Price,,29000
+OP00503,Rhovelai,rhovelai.example,Logistics,Freight tech,488510,402,US,WA,Series B,Digital-native,Log search,GraphQL,4.2,Price,,89100
+OP00505,Nabtalhq,nabtalhq.example,Software,Vertical SaaS,511210,50-199,GB,SCT,Series C+,AI-native,API monitoring,GraphQL;Monolith on VMs;Postgres,30.6,Budget freeze,,7400
+OP00506,Senjaxio,senjaxio.example,Media,Streaming,516210,82,US,MA,Series B,Digital-native,API monitoring,GraphQL,19.2,Timing,,20700
+OP00508,Quazetlabs,quazetlabs.example,Software,Vertical SaaS,511210,43,US,TX,Series C+,Digital-native,Incident response,Kafka;Postgres;Serverless,24.5,Low adoption,,7300
+OP00510,Velnabio,velnabio.example,Software,Developer platforms,511210,25,US,WA,Series B,Traditional,Log search,Kafka;Monolith on VMs,17.0,Too small to use it,,4100
+OP00512,Vellumlabs,vellumlabs.example,Logistics,Freight tech,488510,901,US,CA,Series A,Traditional,API monitoring,Kafka;Kubernetes;Monolith on VMs,5.4,Price,,238300
+OP00515,Talrhoai,talrhoai.example,Media,Streaming,516210,11-50,US,NY,Series B,Digital-native,Log search,Postgres,22.8,Went with Tracelane,Tracelane,5100
+OP00517,Jaxdroio,jaxdroio.example,Logistics,Freight tech,488510,"1,000+",GB,SCT,Series B,Traditional,Log search,GraphQL;Kafka;Serverless,25.5,Too small to use it,,238600
+OP00519,Tornabcloud,tornabcloud.example,Media,Streaming,516210,11-50,US,MA,Seed,Digital-native,Log search,Kafka;Kubernetes,8.4,Budget freeze,,1900
+OP00520,Brytaldev,brytaldev.example,Media,Streaming,516210,126,IN,KA,Bootstrapped,Legacy-industrial,Incident response,GraphQL;Serverless,16.7,Too small to use it,,25600
+OP00521,Jaxpixdev,jaxpixdev.example,Healthtech,Digital health,621999,742,US,MA,Series B,Legacy-industrial,Log search,Kafka;Kubernetes;Postgres,5.4,Too small to use it,,82900
+OP00522,Torkaibase,torkaibase.example,Healthtech,Digital health,621999,97,US,MA,Series A,Traditional,Log search,GraphQL;Kubernetes;Serverless,4.4,Timing,,7200
+OP00523,Murkaidev,murkaidev.example,Logistics,Freight tech,488510,490,US,TX,Bootstrapped,AI-native,Log search,GraphQL;Kubernetes,25.0,Missing feature,,108700
+OP00524,Fenlumio,fenlumio.example,Logistics,Freight tech,488510,11-50,US,CA,Series A,Digital-native,Incident response,Kafka,9.7,No real need,,5700
+OP00526,Quabryai,quabryai.example,Software,Developer platforms,511210,178,DE,BE,Series C+,Digital-native,Log search,GraphQL;Postgres,14.4,Price,,24800
+OP00527,Lumvelops,lumvelops.example,Healthtech,Digital health,621999,40,GB,ENG,Series C+,Traditional,Log search,Kubernetes,20.9,No decision,,4600
+OP00529,Kainabdev,kainabdev.example,Healthtech,Digital health,621999,1166,GB,SCT,Series A,Traditional,Log search,GraphQL,29.3,Too small to use it,,189600
+OP00530,Cynvelly,cynvelly.example,Fintech,Payments,522320,8204,GB,SCT,Series B,Digital-native,Cost tracking,Kafka;Monolith on VMs,10.9,Status quo,,1161600
+OP00531,Rhokaidev,rhokaidev.example,Fintech,Payments,522320,12,DE,BY,Series A,AI-native,Cost tracking,Kafka,8.2,Missing feature,,2900
+OP00532,Nabcyncloud,nabcyncloud.example,Software,Vertical SaaS,511210,17,US,MA,Bootstrapped,AI-native,Incident response,GraphQL;Kafka;Serverless,11.4,No real need,,5400
+OP00534,Murzetstack,murzetstack.example,Healthtech,Digital health,621999,8,DE,BE,Series B,Digital-native,API monitoring,Kafka;Monolith on VMs;Postgres,15.9,Too small to use it,,2500
+OP00535,Velorbcloud,velorbcloud.example,Software,Vertical SaaS,511210,11-50,US,MA,Series B,Traditional,Log search,Serverless,28.5,No real need,,2300
+OP00536,Velkaistack,velkaistack.example,Media,Streaming,516210,11-50,CA,ON,Series B,Digital-native,Log search,Monolith on VMs;Serverless,20.8,Too small to use it,,2400
+OP00537,Pixsenhq,pixsenhq.example,Agency,Digital agency,541810,23,US,TX,Seed,Legacy-industrial,Log search,Kubernetes;Monolith on VMs;Postgres,22.7,No real need,,3000
+OP00538,Velorblabs,velorblabs.example,Software,Developer platforms,511210,118,US,CA,Series B,AI-native,Cost tracking,Kafka;Kubernetes;Postgres,16.5,No decision,,27900
+OP00540,Zetmurcloud,zetmurcloud.example,Logistics,Freight tech,488510,35,US,NY,Seed,Traditional,Incident response,Kafka,15.8,Too small to use it,,2800
+OP00541,Droixlabs,droixlabs.example,Fintech,Payments,522320,454,GB,ENG,Series C+,Digital-native,Log search,Kubernetes;Postgres,15.4,Price,,140400
+OP00545,Jaxpixcloud,jaxpixcloud.example,Software,Vertical SaaS,511210,808,US,TX,Series B,Digital-native,Cost tracking,GraphQL,19.2,Went with Tracelane,Tracelane,163700
+OP00546,Quavellabs,quavellabs.example,Healthtech,Digital health,621999,601,GB,ENG,Series B,Digital-native,Incident response,Kafka;Kubernetes;Serverless,22.2,Went with Tracelane,Tracelane,59700
+OP00548,Murbryops,murbryops.example,Healthtech,Digital health,621999,37,US,TX,Series C+,AI-native,Incident response,Kubernetes;Monolith on VMs,14.0,No real need,,4300
+OP00549,Pixcyncloud,pixcyncloud.example,E-commerce,Marketplaces,454110,7,US,NY,Series C+,Digital-native,Log search,GraphQL;Kubernetes;Serverless,15.2,Went with Tracelane,Tracelane,2500
+OP00551,Fenjaxly,fenjaxly.example,Software,Developer platforms,511210,775,US,CA,Series B,Digital-native,Cost tracking,Kubernetes;Monolith on VMs;Postgres,6.0,Price,,196400
+OP00553,Fenrhobase,fenrhobase.example,Software,Vertical SaaS,511210,8953,US,TX,Series A,Traditional,Cost tracking,Serverless,6.9,No decision,,2279500
+OP00554,Zetsenhq,zetsenhq.example,Healthtech,Digital health,621999,8,US,NY,Series C+,Digital-native,Incident response,Kafka;Serverless,4.4,Low adoption,,2300
+OP00555,Orbjaxbase,orbjaxbase.example,Media,Streaming,516210,21,CA,BC,Bootstrapped,Digital-native,Log search,GraphQL;Monolith on VMs,19.0,Low adoption,,4300
+OP00557,Rhokaiai,rhokaiai.example,Agency,Digital agency,541810,200-999,US,NY,Series C+,Digital-native,Incident response,Monolith on VMs;Postgres;Serverless,11.2,Low adoption,,59800
+OP00558,Lumvelops,lumvelops.example,Healthtech,Digital health,621999,40,GB,ENG,Series C+,Traditional,Log search,Kubernetes,20.9,Too small to use it,,10500
+OP00563,Brytalio,brytalio.example,Logistics,Freight tech,488510,42,US,CA,Series C+,Traditional,Incident response,Postgres,15.8,Too small to use it,,5900
+OP00565,Zetnablabs,zetnablabs.example,Fintech,Payments,522320,117,US,NY,Seed,Traditional,Cost tracking,Monolith on VMs;Serverless,12.1,Price,,36100
+OP00567,Torquacloud,torquacloud.example,Agency,Digital agency,541810,27,US,CA,Series C+,AI-native,Cost tracking,Kubernetes;Monolith on VMs;Postgres,22.9,No real need,,2600
+OP00569,Jaxlumhq,jaxlumhq.example,Media,Streaming,516210,355,US,CA,Series C+,Digital-native,API monitoring,Monolith on VMs;Serverless,27.3,Budget freeze,,54500
+OP00570,Veldrostack,veldrostack.example,Media,Streaming,516210,7217,CA,ON,Bootstrapped,Traditional,Cost tracking,Kubernetes,8.5,No decision,,776100
+OP00571,Rhotorhq,rhotorhq.example,Software,Vertical SaaS,511210,40,US,CA,Seed,Digital-native,Log search,GraphQL;Kafka,9.2,Status quo,,6700
+OP00574,Drobryops,drobryops.example,Fintech,Payments,522320,5,US,MA,Series B,Traditional,Log search,Postgres,4.6,Low adoption,,2000
+OP00575,Tortalai,tortalai.example,Software,Developer platforms,511210,118,DE,BY,Series B,Legacy-industrial,Incident response,Kafka;Monolith on VMs;Postgres,26.0,No real need,,29900
+OP00577,Rhoorbbase,rhoorbbase.example,Software,Vertical SaaS,511210,5,DE,BY,Seed,Digital-native,Incident response,GraphQL;Kubernetes;Serverless,31.5,Low adoption,,2000
+OP00578,Lummurbase,lummurbase.example,E-commerce,Marketplaces,454110,71,US,CA,Seed,Digital-native,API monitoring,GraphQL,19.7,No decision,,9800
+OP00582,Pixdrocloud,pixdrocloud.example,Media,Streaming,516210,561,US,CA,Seed,Digital-native,Cost tracking,Kafka,13.0,Missing feature,,68700
+OP00583,Talvellabs,talvellabs.example,Software,Developer platforms,511210,46,US,NY,Seed,AI-native,Log search,GraphQL;Monolith on VMs,15.6,Low adoption,,11500
+OP00584,Murorbhq,murorbhq.example,Agency,Digital agency,541810,5,US,MA,Series A,Digital-native,Cost tracking,Monolith on VMs;Postgres,8.6,Low adoption,,2100
+OP00585,Nabrhoai,nabrhoai.example,Software,Vertical SaaS,511210,11-50,IN,MH,Bootstrapped,Traditional,Log search,Kafka,29.2,Low adoption,,2900
+OP00593,Murorbbase,murorbbase.example,Software,Vertical SaaS,511210,200-999,US,NY,Seed,Digital-native,Log search,Kubernetes;Postgres;Serverless,28.3,Price,,79900
+OP00598,Murrhodev,murrhodev.example,Healthtech,Digital health,621999,200-999,US,MA,Series C+,AI-native,Log search,Postgres;Serverless,13.7,No decision,,118800
+OP00604,Rhoixlabs,rhoixlabs.example,Software,Developer platforms,511210,28,DE,BE,Seed,Digital-native,API monitoring,Serverless,24.1,Budget freeze,,6300
+OP00605,Orbcynlabs,orbcynlabs.example,Software,Vertical SaaS,511210,50-199,IN,MH,Bootstrapped,Legacy-industrial,Cost tracking,GraphQL;Monolith on VMs,8.5,No real need,,12800
+OP00606,Brymurly,brymurly.example,Agency,Digital agency,541810,23,CA,ON,Seed,Digital-native,Incident response,Monolith on VMs,23.5,Timing,,2700
+OP00611,Murdroops,murdroops.example,Media,Streaming,516210,5,GB,ENG,Bootstrapped,Legacy-industrial,Incident response,Monolith on VMs;Postgres;Serverless,4.0,Price,,2200
+OP00612,Rhomurai,rhomurai.example,Healthtech,Digital health,621999,8812,DE,BY,Seed,Digital-native,Cost tracking,Kafka;Kubernetes,15.0,Price,,715300
+OP00615,Nabvelai,nabvelai.example,Software,Developer platforms,511210,6,GB,ENG,Bootstrapped,Digital-native,Log search,Serverless,29.8,Low adoption,,2000
+OP00616,Jaxorbstack,jaxorbstack.example,Media,Streaming,516210,149,US,TX,Series C+,Digital-native,Log search,GraphQL,26.2,Timing,,24700
+OP00617,Rhovelstack,rhovelstack.example,Healthtech,Digital health,621999,2449,GB,ENG,Series C+,Traditional,API monitoring,Monolith on VMs,17.2,Budget freeze,,675100
+OP00619,Brysencloud,brysencloud.example,Software,Vertical SaaS,511210,11-50,US,CA,Seed,Digital-native,Incident response,Serverless,26.4,Budget freeze,,4300
+OP00622,Lumvelcloud,lumvelcloud.example,Software,Developer platforms,511210,200-999,DE,BY,Bootstrapped,Digital-native,API monitoring,GraphQL;Monolith on VMs,4.3,Timing,,39500
+OP00623,Lummurbase,lummurbase.example,E-commerce,Marketplaces,454110,71,US,CA,Seed,Digital-native,API monitoring,GraphQL,19.7,No decision,,14700
+OP00624,Murtalhq,murtalhq.example,Software,Vertical SaaS,511210,30,US,NY,Series A,Digital-native,Log search,Kafka;Kubernetes,6.3,No real need,,7500
+OP00626,Cynzetcloud,cynzetcloud.example,Healthtech,Digital health,621999,"1,000+",US,NY,Series A,Digital-native,Cost tracking,GraphQL;Monolith on VMs,29.9,Too small to use it,,844900
+OP00627,Nabmurbase,nabmurbase.example,Software,Vertical SaaS,511210,50-199,US,NY,Seed,Digital-native,Log search,Serverless,16.3,Status quo,,7600
+OP00632,Kaivelio,kaivelio.example,E-commerce,Marketplaces,454110,24,GB,ENG,Series A,Traditional,API monitoring,Kubernetes;Postgres,13.4,Too small to use it,,7600
+OP00633,Pixjaxops,pixjaxops.example,Logistics,Freight tech,488510,11-50,US,NY,Series A,Digital-native,API monitoring,Monolith on VMs,10.0,No real need,,2200
+OP00639,Senixstack,senixstack.example,Healthtech,Digital health,621999,9,GB,SCT,Seed,Traditional,Cost tracking,GraphQL;Kubernetes;Serverless,23.9,Missing feature,,2100
+OP00640,Kaivelio,kaivelio.example,E-commerce,Marketplaces,454110,24,GB,ENG,Series A,Traditional,API monitoring,Kubernetes;Postgres,13.4,Too small to use it,,6100
+OP00644,Bryjaxstack,bryjaxstack.example,E-commerce,Marketplaces,454110,203,US,NY,Seed,Digital-native,Incident response,Postgres,6.3,No decision,,39600
+OP00647,Talbryops,talbryops.example,Media,Streaming,516210,16,US,TX,Bootstrapped,Digital-native,Log search,GraphQL;Postgres,19.3,Too small to use it,,2400
+OP00648,Cynvelio,cynvelio.example,E-commerce,Marketplaces,454110,37,US,NY,Series B,Digital-native,Cost tracking,Kafka;Postgres,30.8,Timing,,9700
+OP00653,Orbjaxai,orbjaxai.example,Logistics,Freight tech,488510,9,US,TX,Series C+,Traditional,API monitoring,Monolith on VMs;Postgres;Serverless,15.5,Too small to use it,,3100
+OP00658,Jaxwexlabs,jaxwexlabs.example,Media,Streaming,516210,59,US,CA,Series C+,AI-native,Cost tracking,GraphQL;Monolith on VMs;Serverless,27.9,Status quo,,16700
+OP00660,Zetmurlabs,zetmurlabs.example,E-commerce,Marketplaces,454110,46,US,MA,Series C+,Digital-native,Cost tracking,GraphQL,19.2,No real need,,8100
+OP00661,Bryveldev,bryveldev.example,Fintech,Payments,522320,6,US,WA,Seed,AI-native,Incident response,Postgres;Serverless,12.0,Price,,2700
+OP00663,Brywexops,brywexops.example,Software,Developer platforms,511210,6,GB,SCT,Series B,Traditional,Incident response,Monolith on VMs,4.7,Low adoption,,2600
+OP00664,Quamurai,quamurai.example,E-commerce,Marketplaces,454110,11-50,US,TX,Series C+,AI-native,Cost tracking,Monolith on VMs;Postgres,15.5,No real need,,8700
+OP00665,Kaipixops,kaipixops.example,Software,Developer platforms,511210,19,US,NY,Seed,AI-native,Cost tracking,Kubernetes,28.5,Budget freeze,,2600
+OP00671,Cynquacloud,cynquacloud.example,Logistics,Freight tech,488510,11-50,US,WA,Seed,Traditional,Incident response,Kafka,26.4,Too small to use it,,3400
+OP00673,Lumixly,lumixly.example,E-commerce,Marketplaces,454110,11-50,CA,BC,Series C+,Traditional,Incident response,Kubernetes,5.9,Budget freeze,,11700
+OP00680,Murlumcloud,murlumcloud.example,Software,Developer platforms,511210,2288,GB,ENG,Series A,AI-native,API monitoring,Kafka;Postgres,8.3,Status quo,,148500
+OP00683,Torbrylabs,torbrylabs.example,E-commerce,Marketplaces,454110,653,CA,ON,Series C+,Digital-native,API monitoring,Monolith on VMs,10.6,Went with Tracelane,Tracelane,185500
+OP00685,Brypixbase,brypixbase.example,Software,Vertical SaaS,511210,11-50,US,MA,Seed,Traditional,API monitoring,Monolith on VMs;Postgres,24.4,Low adoption,,2700
+OP00686,Cynmurbase,cynmurbase.example,Software,Developer platforms,511210,"1,000+",GB,ENG,Series C+,Legacy-industrial,Cost tracking,Kafka;Kubernetes,25.2,Too small to use it,,312700
+OP00688,Rhojaxcloud,rhojaxcloud.example,Fintech,Payments,522320,1885,US,WA,Seed,Traditional,Cost tracking,Kubernetes;Monolith on VMs;Postgres,14.7,Low adoption,,109900
+OP00691,Murcynio,murcynio.example,Healthtech,Digital health,621999,236,US,CA,Seed,AI-native,Incident response,GraphQL;Kubernetes;Serverless,6.0,No decision,,20500
+OP00692,Nabzetcloud,nabzetcloud.example,Fintech,Payments,522320,6,US,MA,Series C+,Digital-native,Log search,Postgres,29.8,No real need,,1900
+OP00694,Murqualabs,murqualabs.example,Media,Streaming,516210,39,CA,BC,Series C+,Digital-native,Log search,Monolith on VMs,29.7,No real need,,9200
+OP00695,Quafenstack,quafenstack.example,Agency,Digital agency,541810,11-50,US,NY,Bootstrapped,Digital-native,API monitoring,GraphQL;Serverless,16.5,Low adoption,,3600
+OP00697,Senrhobase,senrhobase.example,Software,Vertical SaaS,511210,227,US,CA,Series C+,AI-native,Cost tracking,GraphQL;Kafka;Serverless,20.8,Low adoption,,41700
+OP00703,Jaxcynstack,jaxcynstack.example,Software,Vertical SaaS,511210,8,US,TX,Series A,Traditional,Incident response,GraphQL;Kubernetes;Postgres,26.6,Timing,,2200
+OP00704,Fenkailabs,fenkailabs.example,Software,Vertical SaaS,511210,44,GB,SCT,Series B,Traditional,Log search,Kafka;Monolith on VMs,10.0,Low adoption,,4500
+OP00707,Murlumcloud,murlumcloud.example,Software,Developer platforms,511210,2288,GB,ENG,Series A,AI-native,API monitoring,Kafka;Postgres,8.3,Missing feature,,220100
+OP00708,Brysenstack,brysenstack.example,Media,Streaming,516210,"1,000+",CA,ON,Seed,Traditional,Cost tracking,Kafka;Kubernetes,23.6,Went with Tracelane,Tracelane,212000
+OP00711,Kaiquahq,kaiquahq.example,Media,Streaming,516210,22,US,WA,Series B,AI-native,Cost tracking,Kubernetes,8.9,No decision,,3100
+OP00716,Zetdroly,zetdroly.example,Fintech,Payments,522320,11-50,DE,BY,Seed,Traditional,Log search,Serverless,29.4,Low adoption,,4200
+OP00717,Zetbrylabs,zetbrylabs.example,Agency,Digital agency,541810,7971,GB,ENG,Series B,AI-native,Incident response,Monolith on VMs;Postgres,31.5,Price,,959700
+OP00718,Murjaxbase,murjaxbase.example,Fintech,Payments,522320,"1,000+",US,TX,Bootstrapped,Digital-native,Incident response,Postgres,23.6,Too small to use it,,843400
+OP00722,Talvellabs,talvellabs.example,Software,Developer platforms,511210,11-50,US,NY,Seed,AI-native,Log search,GraphQL;Monolith on VMs,15.6,Too small to use it,,3500
+OP00723,Murtalio,murtalio.example,Software,Vertical SaaS,511210,8,US,CA,Series B,Traditional,Incident response,Kafka;Serverless,25.0,Low adoption,,2300
+OP00727,Lumvelly,lumvelly.example,Logistics,Freight tech,488510,607,US,CA,Bootstrapped,Digital-native,Cost tracking,Kafka,31.1,Low adoption,,58300
+OP00728,Nabixops,nabixops.example,Software,Vertical SaaS,511210,11-50,DE,BY,Series B,Digital-native,Log search,Postgres;Serverless,5.0,Low adoption,,2500
+OP00729,Kainabbase,kainabbase.example,E-commerce,Marketplaces,454110,11,DE,BE,Bootstrapped,Digital-native,Log search,Kubernetes;Serverless,21.9,No real need,,3300
+OP00730,Torzetai,torzetai.example,Healthtech,Digital health,621999,176,US,TX,Series B,Traditional,Log search,GraphQL;Kubernetes;Postgres,25.5,Too small to use it,,48200
+OP00733,Fentorlabs,fentorlabs.example,Software,Vertical SaaS,511210,40,GB,ENG,Series B,Digital-native,Incident response,Kubernetes;Postgres,29.6,Status quo,,3000
+OP00735,Jaxwexio,jaxwexio.example,E-commerce,Marketplaces,454110,214,GB,ENG,Series C+,Traditional,API monitoring,Kafka;Monolith on VMs;Serverless,13.5,Low adoption,,38500
+OP00737,Brytordev,brytordev.example,Software,Developer platforms,511210,19,US,MA,Series A,Digital-native,Log search,Kubernetes;Serverless,19.3,Too small to use it,,5800
+OP00739,Ixkaistack,ixkaistack.example,E-commerce,Marketplaces,454110,50-199,CA,BC,Bootstrapped,Traditional,Incident response,GraphQL;Kafka;Serverless,31.7,Went with Tracelane,Tracelane,26500
+OP00741,Zetbryops,zetbryops.example,Fintech,Payments,522320,10,DE,BY,Series A,Digital-native,Cost tracking,Kubernetes;Monolith on VMs;Serverless,31.9,Missing feature,,2900
+OP00742,Ixvelio,ixvelio.example,Agency,Digital agency,541810,22,US,NY,Series A,AI-native,API monitoring,Postgres,20.3,Went with Tracelane,Tracelane,5700
+OP00745,Rhopixbase,rhopixbase.example,Fintech,Payments,522320,11-50,GB,ENG,Series C+,Digital-native,Cost tracking,Monolith on VMs,17.7,Too small to use it,,3200
+OP00747,Orbwexai,orbwexai.example,Software,Vertical SaaS,511210,5,GB,ENG,Series C+,AI-native,API monitoring,Postgres,31.6,Price,,2100
+OP00750,Taldroly,taldroly.example,Media,Streaming,516210,18,CA,BC,Series C+,Digital-native,API monitoring,Kafka,10.9,Status quo,,4300
+OP00752,Drovelbase,drovelbase.example,Healthtech,Digital health,621999,3009,DE,BY,Series B,Digital-native,API monitoring,Kafka;Serverless,10.1,Price,,227700
+OP00755,Rhosendev,rhosendev.example,Software,Vertical SaaS,511210,9,US,TX,Seed,Digital-native,Cost tracking,GraphQL;Monolith on VMs,21.0,Low adoption,,2000
+OP00756,Wextorly,wextorly.example,Software,Developer platforms,511210,440,CA,ON,Series C+,AI-native,Log search,Kafka;Monolith on VMs;Serverless,31.7,Budget freeze,,61600
+OP00757,Quavelly,quavelly.example,Healthtech,Digital health,621999,7,US,NY,Series A,Traditional,Log search,Postgres,16.3,Low adoption,,1900
+OP00758,Fenkaicloud,fenkaicloud.example,Agency,Digital agency,541810,1238,US,WA,Seed,Legacy-industrial,Cost tracking,Monolith on VMs;Serverless,30.3,Too small to use it,,251700
+OP00759,Tordrocloud,tordrocloud.example,Healthtech,Digital health,621999,110,US,WA,Series C+,AI-native,Log search,GraphQL;Kafka,7.9,Missing feature,,27400
+OP00764,Orbdrodev,orbdrodev.example,Agency,Digital agency,541810,14,US,TX,Series C+,AI-native,Log search,Kubernetes;Postgres;Serverless,10.9,No real need,,3300
+OP00766,Senrhodev,senrhodev.example,Software,Developer platforms,511210,480,US,WA,Seed,Digital-native,Log search,Kafka;Kubernetes;Serverless,10.5,Price,,134000
+OP00767,Orbixio,orbixio.example,Software,Vertical SaaS,511210,31,GB,SCT,Bootstrapped,Digital-native,API monitoring,Monolith on VMs,30.3,Low adoption,,5400
+OP00770,Wexlumdev,wexlumdev.example,Fintech,Payments,522320,156,US,NY,Series C+,Digital-native,Cost tracking,Monolith on VMs,13.4,Too small to use it,,22600
+OP00774,Murfenio,murfenio.example,Logistics,Freight tech,488510,124,IN,KA,Bootstrapped,Traditional,Log search,Monolith on VMs;Serverless,19.1,No real need,,19400
+OP00775,Murfenio,murfenio.example,Logistics,Freight tech,488510,124,IN,KA,Bootstrapped,Traditional,Log search,Monolith on VMs;Serverless,19.1,No real need,,27500
+OP00776,Zetfenstack,zetfenstack.example,Logistics,Freight tech,488510,4005,CA,ON,Series A,Digital-native,Incident response,Kubernetes;Postgres;Serverless,18.5,Too small to use it,,724600
+OP00778,Orbrholabs,orbrholabs.example,Software,Vertical SaaS,511210,200-999,GB,SCT,Bootstrapped,Digital-native,API monitoring,Postgres,8.1,Low adoption,,117400
+OP00779,Lumjaxai,lumjaxai.example,Agency,Digital agency,541810,7,GB,SCT,Series B,Digital-native,Log search,Kafka,9.8,Too small to use it,,2400
+OP00780,Velfenops,velfenops.example,Software,Developer platforms,511210,30,DE,BE,Seed,AI-native,Log search,GraphQL;Monolith on VMs;Serverless,26.6,Too small to use it,,7800
+OP00785,Nabcyncloud,nabcyncloud.example,Software,Vertical SaaS,511210,17,US,MA,Bootstrapped,AI-native,Incident response,GraphQL;Kafka;Serverless,11.4,Timing,,2200
+OP00786,Murbryly,murbryly.example,Logistics,Freight tech,488510,11-50,US,TX,Series A,Traditional,Incident response,GraphQL;Kubernetes;Postgres,31.3,Too small to use it,,2100
+OP00787,Nabbryio,nabbryio.example,Software,Developer platforms,511210,50-199,US,TX,Series A,AI-native,API monitoring,Kubernetes,26.1,Missing feature,,5300
+OP00788,Fenpixcloud,fenpixcloud.example,Fintech,Payments,522320,6,CA,BC,Series A,Digital-native,Cost tracking,Kafka;Postgres,21.7,Went with Tracelane,Tracelane,2100
+OP00790,Naborbhq,naborbhq.example,Healthtech,Digital health,621999,112,US,WA,Series C+,AI-native,Incident response,GraphQL;Monolith on VMs,13.2,Status quo,,21800
+OP00792,Tormurhq,tormurhq.example,Logistics,Freight tech,488510,123,US,WA,Series B,Digital-native,API monitoring,Monolith on VMs;Serverless,28.6,Missing feature,,25200
+OP00793,Lumvelcloud,lumvelcloud.example,Software,Developer platforms,511210,596,DE,BY,Bootstrapped,Digital-native,API monitoring,GraphQL;Monolith on VMs,4.3,No decision,,141100
+OP00796,Talquaio,talquaio.example,Healthtech,Digital health,621999,50-199,US,TX,Series A,Digital-native,Cost tracking,Kubernetes;Serverless,22.4,Went with Tracelane,Tracelane,10400
+OP00798,Pixfenstack,pixfenstack.example,Healthtech,Digital health,621999,1085,US,TX,Series B,Digital-native,Log search,Postgres,16.8,No real need,,66500
+OP00801,Talixops,talixops.example,Healthtech,Digital health,621999,6,US,NY,Series C+,Digital-native,Log search,GraphQL,23.3,Too small to use it,,2700
+OP00803,Ixsenai,ixsenai.example,Fintech,Payments,522320,43,US,WA,Series C+,Digital-native,Cost tracking,GraphQL;Monolith on VMs,27.8,Too small to use it,,11100
+OP00806,Zetlumdev,zetlumdev.example,Healthtech,Digital health,621999,12,US,TX,Bootstrapped,AI-native,Log search,GraphQL;Kubernetes;Postgres,10.6,Went with Tracelane,Tracelane,3300
+OP00807,Orbtalstack,orbtalstack.example,Agency,Digital agency,541810,9,US,WA,Seed,Traditional,API monitoring,GraphQL;Monolith on VMs;Postgres,17.2,No real need,,2800
+OP00810,Senwexdev,senwexdev.example,Logistics,Freight tech,488510,307,GB,ENG,Seed,Legacy-industrial,API monitoring,Kubernetes;Postgres,14.4,Went with Tracelane,Tracelane,25600
+OP00813,Brykailabs,brykailabs.example,Software,Vertical SaaS,511210,11-50,US,WA,Seed,Digital-native,Incident response,GraphQL;Monolith on VMs;Postgres,24.0,Status quo,,5900
+OP00816,Cynjaxlabs,cynjaxlabs.example,Software,Vertical SaaS,511210,5,CA,ON,Series B,Legacy-industrial,Cost tracking,GraphQL;Kubernetes;Serverless,7.1,Too small to use it,,2000
+OP00818,Jaxpixdev,jaxpixdev.example,Healthtech,Digital health,621999,742,US,MA,Series B,Legacy-industrial,Log search,Kafka;Kubernetes;Postgres,5.4,Status quo,,139600
+OP00820,Orbvelhq,orbvelhq.example,Software,Vertical SaaS,511210,"1,000+",US,TX,Series B,Traditional,Log search,Monolith on VMs;Serverless,19.8,Low adoption,,1485300
+OP00821,Zetsenhq,zetsenhq.example,Healthtech,Digital health,621999,8,US,NY,Series C+,Digital-native,Incident response,Kafka;Serverless,4.4,Timing,,2100
+OP00822,Murdrolabs,murdrolabs.example,Software,Developer platforms,511210,6,US,WA,Series A,Digital-native,Cost tracking,Serverless,12.8,Status quo,,2000
+OP00823,Fennabstack,fennabstack.example,Software,Developer platforms,511210,51,GB,SCT,Series A,Traditional,Cost tracking,Serverless,25.6,Went with Tracelane,Tracelane,11400
+OP00824,Wexnabbase,wexnabbase.example,Software,Developer platforms,511210,20,DE,BE,Bootstrapped,Traditional,Incident response,GraphQL;Kubernetes;Postgres,16.0,Too small to use it,,2400
+OP00825,Quaixstack,quaixstack.example,E-commerce,Marketplaces,454110,80,US,CA,Series B,Digital-native,Log search,Monolith on VMs,31.2,Too small to use it,,11200
+OP00830,Naborbops,naborbops.example,Fintech,Payments,522320,29,GB,SCT,Series C+,Digital-native,Incident response,GraphQL,14.9,Went with Tracelane,Tracelane,4200
+OP00831,Pixtorlabs,pixtorlabs.example,Logistics,Freight tech,488510,85,US,TX,Bootstrapped,Digital-native,API monitoring,GraphQL;Monolith on VMs;Serverless,26.9,Too small to use it,,7700
+OP00836,Lummurops,lummurops.example,Healthtech,Digital health,621999,17,US,CA,Series C+,Legacy-industrial,Cost tracking,Kubernetes,20.3,Low adoption,,3600
+OP00837,Quapixops,quapixops.example,Agency,Digital agency,541810,378,US,NY,Seed,Digital-native,API monitoring,GraphQL;Kafka;Serverless,10.6,No decision,,59700
+OP00839,Jaxixcloud,jaxixcloud.example,Logistics,Freight tech,488510,11-50,US,TX,Series C+,AI-native,Incident response,GraphQL;Kubernetes;Serverless,26.1,Missing feature,,3100
+OP00840,Velfenio,velfenio.example,Fintech,Payments,522320,11,US,TX,Series B,AI-native,Cost tracking,Monolith on VMs,13.7,Too small to use it,,2500
+OP00841,Drotorlabs,drotorlabs.example,Fintech,Payments,522320,68,US,NY,Bootstrapped,Traditional,Incident response,Monolith on VMs,16.9,Low adoption,,18000
+OP00842,Droixai,droixai.example,Logistics,Freight tech,488510,53,CA,BC,Series B,Traditional,Log search,GraphQL;Serverless,5.7,Status quo,,11100
+OP00843,Vellumlabs,vellumlabs.example,Logistics,Freight tech,488510,200-999,US,CA,Series A,Traditional,API monitoring,Kafka;Kubernetes;Monolith on VMs,5.4,Low adoption,,146700
+OP00844,Bryzetio,bryzetio.example,Agency,Digital agency,541810,11-50,US,WA,Series C+,Traditional,Log search,GraphQL;Kafka,28.6,Too small to use it,,8900
+OP00845,Murzetcloud,murzetcloud.example,Fintech,Payments,522320,11-50,GB,ENG,Bootstrapped,AI-native,Incident response,Serverless,17.9,Price,,1900
+OP00846,Fenquaio,fenquaio.example,Agency,Digital agency,541810,10,US,CA,Seed,AI-native,API monitoring,Monolith on VMs;Serverless,17.2,Low adoption,,2400
+OP00847,Jaxwexdev,jaxwexdev.example,Fintech,Payments,522320,6,US,WA,Bootstrapped,Traditional,Log search,Kafka,25.8,No real need,,2000
+OP00850,Rhoorbly,rhoorbly.example,Healthtech,Digital health,621999,11-50,US,WA,Series B,AI-native,Log search,Kafka,6.8,No decision,,2300
+OP00855,Fenkaibase,fenkaibase.example,Agency,Digital agency,541810,10,US,CA,Series A,AI-native,API monitoring,Kafka;Monolith on VMs;Serverless,27.4,Low adoption,,2100
+OP00856,Quanabstack,quanabstack.example,Agency,Digital agency,541810,2498,US,WA,Series B,Traditional,Log search,Kafka;Postgres,14.8,Low adoption,,522300
+OP00857,Quazetlabs,quazetlabs.example,Software,Vertical SaaS,511210,43,US,TX,Series C+,Digital-native,Incident response,Kafka;Postgres;Serverless,24.5,No real need,,4900
+OP00858,Bryfenstack,bryfenstack.example,Software,Developer platforms,511210,200-999,IN,KA,Series B,Digital-native,Log search,GraphQL;Postgres,26.0,Budget freeze,,103200
+OP00859,Talvelai,talvelai.example,Software,Vertical SaaS,511210,15,CA,BC,Bootstrapped,Digital-native,Cost tracking,Kafka;Postgres;Serverless,26.2,No real need,,2000
+OP00863,Rhozetstack,rhozetstack.example,E-commerce,Marketplaces,454110,11-50,IN,MH,Seed,Digital-native,API monitoring,GraphQL;Kafka;Kubernetes,5.1,Went with Tracelane,Tracelane,2100
+OP00867,Nabzetbase,nabzetbase.example,Healthtech,Digital health,621999,200-999,US,CA,Bootstrapped,Digital-native,Log search,Kafka,4.5,Missing feature,,53800
+OP00872,Veltordev,veltordev.example,Agency,Digital agency,541810,"1,000+",GB,SCT,Series B,Digital-native,Log search,Monolith on VMs,21.2,Low adoption,,70300
+OP00873,Cynlumdev,cynlumdev.example,Agency,Digital agency,541810,11-50,US,NY,Series A,Digital-native,Incident response,Postgres,12.2,Low adoption,,3900
+OP00876,Rholumlabs,rholumlabs.example,Logistics,Freight tech,488510,7,GB,ENG,Series B,Traditional,Log search,GraphQL;Serverless,31.5,Low adoption,,2600
+OP00881,Torrhohq,torrhohq.example,Healthtech,Digital health,621999,659,GB,SCT,Seed,Digital-native,Cost tracking,Kafka,16.3,Missing feature,,163800
+OP00882,Cynkaibase,cynkaibase.example,Software,Vertical SaaS,511210,50-199,US,MA,Series B,Digital-native,Incident response,GraphQL;Kafka;Postgres,11.7,No decision,,21900
+OP00883,Talbryops,talbryops.example,Media,Streaming,516210,16,US,TX,Bootstrapped,Digital-native,Log search,GraphQL;Postgres,19.3,Low adoption,,3200
+OP00885,Talmurai,talmurai.example,Software,Vertical SaaS,511210,21,DE,BE,Bootstrapped,Digital-native,Incident response,Monolith on VMs;Postgres,23.9,Low adoption,,2900
+OP00887,Torpixcloud,torpixcloud.example,Software,Developer platforms,511210,110,DE,BY,Seed,Digital-native,Cost tracking,Kafka;Postgres,11.9,Status quo,,18500
+OP00888,Lumsenai,lumsenai.example,Software,Vertical SaaS,511210,345,GB,ENG,Series A,Digital-native,API monitoring,Kubernetes,31.5,Timing,,35900
+OP00890,Torlumbase,torlumbase.example,Media,Streaming,516210,11-50,GB,ENG,Bootstrapped,Traditional,API monitoring,Monolith on VMs;Postgres;Serverless,23.0,Low adoption,,9000
+OP00891,Kaitalstack,kaitalstack.example,Media,Streaming,516210,92,US,CA,Seed,Legacy-industrial,Log search,Serverless,5.0,Budget freeze,,16800
+OP00892,Murbryops,murbryops.example,Healthtech,Digital health,621999,37,US,TX,Series C+,AI-native,Incident response,Kubernetes;Monolith on VMs,14.0,Too small to use it,,6600
+OP00894,Pixmurbase,pixmurbase.example,Logistics,Freight tech,488510,17,US,WA,Series C+,Digital-native,Log search,GraphQL;Kafka,16.2,Too small to use it,,2400
+OP00898,Zettalai,zettalai.example,Software,Developer platforms,511210,3549,GB,SCT,Series B,Traditional,API monitoring,Kafka;Postgres;Serverless,17.8,Went with Tracelane,Tracelane,710300
+OP00899,Cynkaiai,cynkaiai.example,E-commerce,Marketplaces,454110,9,US,CA,Series B,Digital-native,API monitoring,Kubernetes,21.9,Missing feature,,2600
+OP00901,Zetnabai,zetnabai.example,Healthtech,Digital health,621999,956,US,WA,Series A,Digital-native,Cost tracking,GraphQL;Postgres;Serverless,8.5,Went with Tracelane,Tracelane,135900
+OP00903,Fenzetstack,fenzetstack.example,Software,Developer platforms,511210,21,US,MA,Bootstrapped,Traditional,Cost tracking,Monolith on VMs,5.0,Too small to use it,,6200
+OP00904,Veltorai,veltorai.example,Healthtech,Digital health,621999,8,US,MA,Series A,Digital-native,Log search,Kafka;Kubernetes,7.9,Missing feature,,2200
+OP00907,Lumnabcloud,lumnabcloud.example,Logistics,Freight tech,488510,11-50,US,WA,Bootstrapped,AI-native,API monitoring,Monolith on VMs,23.4,No decision,,3400
+OP00916,Rhoquaai,rhoquaai.example,Software,Vertical SaaS,511210,9,CA,ON,Bootstrapped,Digital-native,Incident response,Monolith on VMs;Serverless,20.6,Missing feature,,2300
+OP00917,Cyndroops,cyndroops.example,Software,Developer platforms,511210,107,CA,ON,Series A,Traditional,Incident response,Kubernetes;Monolith on VMs,25.9,Budget freeze,,11000
+OP00919,Orbwexly,orbwexly.example,Software,Vertical SaaS,511210,200-999,US,NY,Bootstrapped,AI-native,Incident response,Monolith on VMs;Postgres,15.7,Status quo,,31600
+OP00920,Kaiixio,kaiixio.example,Software,Developer platforms,511210,59,GB,ENG,Series C+,Traditional,API monitoring,GraphQL;Kubernetes;Postgres,4.5,Low adoption,,4600
+OP00921,Zetlumcloud,zetlumcloud.example,Agency,Digital agency,541810,24,US,NY,Series C+,AI-native,Cost tracking,Kubernetes,31.2,Too small to use it,,4900
+OP00924,Senjaxops,senjaxops.example,Agency,Digital agency,541810,984,US,NY,Bootstrapped,Traditional,Cost tracking,Kubernetes;Postgres,30.0,Missing feature,,87100
+OP00925,Jaxorbhq,jaxorbhq.example,E-commerce,Marketplaces,454110,11-50,US,WA,Series C+,Legacy-industrial,Incident response,Kafka;Kubernetes;Postgres,21.3,Timing,,2300
+OP00926,Cynjaxio,cynjaxio.example,Logistics,Freight tech,488510,25,US,NY,Series C+,Digital-native,API monitoring,Kafka,17.1,No real need,,6500
+OP00927,Zetlumdev,zetlumdev.example,Healthtech,Digital health,621999,12,US,TX,Bootstrapped,AI-native,Log search,GraphQL;Kubernetes;Postgres,10.6,Missing feature,,2700
+OP00931,Senjaxlabs,senjaxlabs.example,Fintech,Payments,522320,5,US,MA,Series B,Digital-native,Cost tracking,Kafka,21.5,Too small to use it,,2100
+OP00932,Cynkaibase,cynkaibase.example,Software,Vertical SaaS,511210,50-199,US,MA,Series B,Digital-native,Incident response,GraphQL;Kafka;Postgres,11.7,Status quo,,26000
+OP00934,Murtorcloud,murtorcloud.example,Agency,Digital agency,541810,16,DE,BE,Series B,Digital-native,Cost tracking,Kafka,5.2,Too small to use it,,4000
+OP00944,Fenixcloud,fenixcloud.example,Healthtech,Digital health,621999,50-199,DE,BY,Series B,Digital-native,Cost tracking,Kafka,14.9,Budget freeze,,11200
+OP00947,Senpixio,senpixio.example,Fintech,Payments,522320,17,US,NY,Seed,Traditional,API monitoring,Kafka;Monolith on VMs,7.7,No real need,,5600
+OP00959,Ixtalcloud,ixtalcloud.example,Software,Developer platforms,511210,6,US,WA,Series C+,Digital-native,Log search,Monolith on VMs;Serverless,19.8,Too small to use it,,2700
+OP00965,Velixstack,velixstack.example,Media,Streaming,516210,21,GB,ENG,Series B,AI-native,Log search,GraphQL;Postgres,25.7,Went with Tracelane,Tracelane,4400

@@ -1,0 +1,951 @@
+opportunity_id,account,owner,segment,source,amount,stage,status,loss_reason,forecast_category,probability,created_date,close_date,original_close_date,push_count,next_step,next_step_date,next_meeting_date,last_activity_date,decision_maker
+OP00001,Holmwaldlines,Ulla Quenridge,Mid-market,Inbound,EUR 91300,Closed won,won,,Commit,,04/07/2024,06/09/2024,04/09/2024,1,,,,06/09/2024,yes
+OP00002,Velsandspedition,Ulla Quenridge,Mid-market,Event,"45,700 €",Closed lost,lost,No real need,Pipeline,,04/07/2024,13/08/2024,07/09/2024,0,,,,13/08/2024,yes
+OP00003,Oostfjordfreight,Tove Lornstead,Mid-market,Event,204900,Closed won,won,,Commit,,04/07/2024,31/08/2024,20/08/2024,1,,,,31/08/2024,yes
+OP00004,Vellagolines,Fia Wyndwick,Mid-market,Event,120900,Closed lost,lost,Too small,Pipeline,,04/07/2024,17/09/2024,20/08/2024,2,,,,17/09/2024,yes
+OP00005,Stadbergshipping,Hollis Falridge,Enterprise,Partner,"€2,550,100",Closed won,won,,Commit,,06/07/2024,01/11/2024,03/11/2024,0,,,,01/11/2024,yes
+OP00006,Holmkrooncargo,Xan Stavley,Enterprise,Outbound,1517900,Closed won,won,,Commit,,06/07/2024,30/10/2024,01/11/2024,0,,,,30/10/2024,yes
+OP00007,Montlagocargo,Sefa Ashworth,Mid-market,Outbound,94500,Closed won,won,,Commit,,07/07/2024,22/10/2024,25/08/2024,3,,,,22/10/2024,yes
+OP00008,Lagorijspedition,Fia Wyndwick,Mid-market,Partner,23500,Closed lost,lost,Integration,Pipeline,,07/07/2024,28/09/2024,31/08/2024,2,,,,28/09/2024,yes
+OP00009,Waldtesshipping,Fia Wyndwick,Mid-market,Partner,117600,Closed lost,lost,Integration,Pipeline,,08/07/2024,11/10/2024,27/08/2024,2,,,,11/10/2024,yes
+OP00010,Lagoportofreight,Yeso Stavford,Enterprise,Outbound,1200600,Closed lost,lost,Lost to competitor,Commit,,09/07/2024,10/02/2025,17/10/2024,4,,,,10/02/2025,yes
+OP00011,Oostdornshipping,Liro Nylden,Mid-market,Outbound,39700,Closed lost,lost,Integration,Best case,,10/07/2024,04/09/2024,02/09/2024,1,,,,04/09/2024,yes
+OP00012,Portomarcargo,Vida Orrinwick,Mid-market,Outbound,118100,Closed won,won,,Commit,,11/07/2024,11/09/2024,05/09/2024,1,,,,11/09/2024,yes
+OP00013,Velkroonshipping,Fia Wyndwick,Mid-market,Outbound,63300,Closed won,won,,Commit,,11/07/2024,22/08/2024,07/09/2024,0,,,,22/08/2024,yes
+OP00014,Montvrachhaulage,Pell Raskridge,Enterprise,Event,640500,Closed lost,lost,Too small,Best case,,12/07/2024,03/11/2024,05/10/2024,2,,,,03/11/2024,yes
+OP00015,Rivabruglines,Jem Ivelmore,Enterprise,Event,2653200,Closed lost,lost,Timing,Commit,,14/07/2024,26/10/2024,03/11/2024,0,,,,26/10/2024,yes
+OP00016,Montvelfreight,Ulla Quenridge,Mid-market,Partner,104400,Closed lost,lost,Timing,Best case,,16/07/2024,25/11/2024,10/09/2024,3,,,,25/11/2024,yes
+OP00017,Rivaportofreight,Tove Lornstead,Mid-market,Event,195300,Closed lost,lost,Lost to competitor,Pipeline,,19/07/2024,28/08/2024,04/09/2024,0,,,,28/08/2024,yes
+OP00018,Rijvrachfreight,Ulla Quenridge,Mid-market,Partner,293700,Closed lost,lost,Integration,Pipeline,,19/07/2024,12/10/2024,07/09/2024,2,,,,12/10/2024,yes
+OP00019,Fjordbergcargo,Fenn Mabbhurst,Mid-market,Outbound,28600,Closed lost,lost,Lost to competitor,Pipeline,,22/07/2024,30/09/2024,11/09/2024,1,,,,30/09/2024,yes
+OP00020,Oostrivalogistik,Ulla Quenridge,Mid-market,Outbound,33600,Closed lost,lost,Lost to competitor,Best case,,27/07/2024,09/09/2024,12/09/2024,0,,,,09/09/2024,yes
+OP00021,Holmteslines,Jem Ivelmore,Enterprise,Outbound,276100,Closed won,won,,Commit,,28/07/2024,14/10/2024,26/10/2024,0,,,,14/10/2024,yes
+OP00022,Velstadtransport,Vida Orrinwick,Mid-market,Inbound,41100,Closed lost,lost,No decision,Pipeline,,28/07/2024,02/09/2024,27/09/2024,0,,,,02/09/2024,yes
+OP00023,Rivaoosthaulage,Jem Ivelmore,Enterprise,Outbound,1840900,Closed won,won,,Commit,,28/07/2024,28/11/2024,25/10/2024,2,,,,28/11/2024,yes
+OP00024,Waldlagolines,Sefa Ashworth,Mid-market,Partner,EUR 43500,Closed lost,lost,Timing,Pipeline,,31/07/2024,17/10/2024,02/10/2024,1,,,,17/10/2024,yes
+OP00025,Walddornlogistik,Fenn Mabbhurst,Mid-market,Partner,221300,Closed lost,lost,Lost to competitor,Pipeline,,02/08/2024,06/10/2024,07/10/2024,0,,,,06/10/2024,yes
+OP00026,Dornwaldlogistik,Fia Wyndwick,Mid-market,Outbound,56700,Closed won,won,,Commit,,06/08/2024,28/10/2024,24/09/2024,2,,,,28/10/2024,yes
+OP00027,Veloostshipping,Vida Orrinwick,Mid-market,Outbound,18300,Closed lost,lost,Lost to competitor,Best case,,08/08/2024,13/10/2024,04/10/2024,1,,,,13/10/2024,yes
+OP00028,Rijrivalines,Sefa Ashworth,Mid-market,Partner,144200,Closed lost,lost,No real need,Pipeline,,11/08/2024,14/11/2024,07/10/2024,2,,,,14/11/2024,yes
+OP00029,Sandrijlines,Fia Wyndwick,Mid-market,Inbound,35300,Closed lost,lost,No decision,Best case,,15/08/2024,11/11/2024,17/10/2024,1,,,,11/11/2024,yes
+OP00030,Lagorivashipping,Pell Raskridge,Enterprise,Outbound,857200,Closed lost,lost,Too small,Pipeline,,16/08/2024,25/12/2024,13/12/2024,1,,,,25/12/2024,yes
+OP00031,Rijholmlines,Liro Nylden,Mid-market,Outbound,149800,Closed lost,lost,Price,Best case,,17/08/2024,26/10/2024,02/10/2024,1,,,,26/10/2024,yes
+OP00032,Marberglines,Pell Raskridge,Enterprise,Outbound,"2,036,500 €",Closed lost,lost,No real need,Best case,,20/08/2024,19/06/2025,14/11/2024,9,,,,19/06/2025,yes
+OP00033,Vrachrijcargo,Yeso Stavford,Enterprise,Outbound,886200,Closed won,won,,Commit,,21/08/2024,31/01/2025,04/12/2024,2,,,,31/01/2025,yes
+OP00034,Dornlindcargo,Tove Lornstead,Mid-market,Partner,"316,300 €",Closed won,won,,Commit,,22/08/2024,24/11/2024,19/10/2024,2,,,,24/11/2024,yes
+OP00035,Berglagocargo,Yara Ulvford,Mid-market,Partner,65300,Closed lost,lost,Lost to competitor,Best case,,22/08/2024,14/11/2024,26/10/2024,1,,,,14/11/2024,yes
+OP00036,Vrachvellines,Hollis Falridge,Enterprise,Partner,570500,Closed lost,lost,Lost to competitor,Pipeline,,24/08/2024,28/12/2024,23/12/2024,1,,,,28/12/2024,yes
+OP00037,Rijsandhaulage,Fenn Mabbhurst,Mid-market,Event,80900,Closed lost,lost,Out of scope,Best case,,24/08/2024,22/10/2024,18/10/2024,1,,,,22/10/2024,yes
+OP00038,Waldstadlines,Liro Nylden,Mid-market,Outbound,36800,Closed won,won,,Commit,,25/08/2024,11/10/2024,26/10/2024,0,,,,11/10/2024,yes
+OP00039,Marstadlogistik,Yeso Stavford,Enterprise,Event,786700,Closed lost,lost,No real need,Pipeline,,26/08/2024,15/01/2025,10/12/2024,2,,,,15/01/2025,yes
+OP00040,Oostsandlines,Ulla Ivelwick,Enterprise,Outbound,1074200,Closed lost,lost,No real need,Pipeline,,27/08/2024,20/11/2024,22/11/2024,0,,,,20/11/2024,yes
+OP00041,Portostadhaulage,Sefa Ashworth,Mid-market,Outbound,50700,Closed lost,lost,No real need,Best case,,27/08/2024,01/11/2024,20/10/2024,1,,,,01/11/2024,yes
+OP00042,Lindmarfreight,Pell Raskridge,Enterprise,Partner,2524000,Closed won,won,,Commit,,29/08/2024,09/01/2025,16/12/2024,1,,,,09/01/2025,yes
+OP00043,Fjordwaldlines,Xan Stavley,Enterprise,Partner,341200,Closed lost,lost,Too small,Pipeline,,30/08/2024,08/12/2024,27/12/2024,0,,,,08/12/2024,yes
+OP00044,Vrachmarcargo,Tove Lornstead,Mid-market,Event,23400,Closed lost,lost,Timing,Pipeline,,30/08/2024,30/10/2024,30/10/2024,0,,,,30/10/2024,yes
+OP00045,Holmteslines,Jem Ivelmore,Enterprise,Inbound,328700,Closed won,won,,Commit,,03/09/2024,02/01/2025,27/12/2024,1,,,,02/01/2025,yes
+OP00046,Kroonmarshipping,Jem Ivelmore,Enterprise,Event,293600,Closed won,won,,Commit,,05/09/2024,30/01/2025,23/12/2024,2,,,,30/01/2025,yes
+OP00047,Rivaoostlines,Pell Raskridge,Enterprise,Partner,225500,Closed lost,lost,Lost to competitor,Best case,,05/09/2024,18/01/2025,27/12/2024,1,,,,18/01/2025,yes
+OP00048,Rivavrachcargo,Ulla Ivelwick,Enterprise,Inbound,EUR 282400,Closed won,won,,Commit,,05/09/2024,22/01/2025,04/01/2025,1,,,,22/01/2025,yes
+OP00049,Montvrachfreight,Ulla Quenridge,Mid-market,Outbound,199400,Closed won,won,,Commit,,06/09/2024,06/11/2024,23/10/2024,1,,,,06/11/2024,yes
+OP00050,Rijoostcargo,Jem Ivelmore,Enterprise,Outbound,1986300,Closed lost,lost,No real need,Pipeline,,09/09/2024,31/05/2025,03/12/2024,6,,,,31/05/2025,yes
+OP00051,Waldsandhaulage,Fenn Mabbhurst,Mid-market,Outbound,145100,Closed lost,lost,No decision,Commit,,09/09/2024,30/12/2024,04/11/2024,3,,,,30/12/2024,yes
+OP00052,Velholmcargo,Yara Ulvford,Mid-market,Outbound,28900,Closed won,won,,Commit,,10/09/2024,08/11/2024,01/11/2024,1,,,,08/11/2024,yes
+OP00053,Sandbrugcargo,Yeso Stavford,Enterprise,Partner,1144500,Closed lost,lost,Integration,Pipeline,,10/09/2024,23/12/2024,25/12/2024,0,,,,23/12/2024,yes
+OP00054,Velmarlogistik,Yara Ulvford,Mid-market,Outbound,190700,Closed won,won,,Commit,,12/09/2024,04/12/2024,30/10/2024,2,,,,04/12/2024,yes
+OP00055,Kroonrivalines,Ulla Quenridge,Mid-market,Partner,39700,Closed lost,lost,Lost to competitor,Pipeline,,15/09/2024,02/11/2024,14/11/2024,0,,,,02/11/2024,yes
+OP00056,Portovellogistik,Ulla Ivelwick,Enterprise,Outbound,276900,Closed lost,lost,Lost to competitor,Best case,,15/09/2024,01/01/2025,08/01/2025,0,,,,01/01/2025,yes
+OP00057,Rijfjordlines,Pell Raskridge,Enterprise,Outbound,332000,Closed won,won,,Commit,,16/09/2024,15/01/2025,22/12/2024,2,,,,15/01/2025,yes
+OP00058,Vrachteshaulage,Xan Stavley,Enterprise,Event,137600,Closed won,won,,Commit,,16/09/2024,23/12/2024,08/01/2025,0,,,,23/12/2024,yes
+OP00059,Brugmontshipping,Hollis Falridge,Enterprise,Outbound,831600,Closed won,won,,Commit,,19/09/2024,24/02/2025,18/12/2024,4,,,,24/02/2025,yes
+OP00060,Stadlindlines,Pell Raskridge,Enterprise,Event,545400,Closed lost,lost,Lost to competitor,Pipeline,,22/09/2024,04/04/2025,25/12/2024,5,,,,04/04/2025,yes
+OP00061,Tesvrachshipping,Vida Orrinwick,Mid-market,Partner,180400,Closed lost,lost,No decision,Pipeline,,26/09/2024,16/12/2024,30/11/2024,1,,,,16/12/2024,yes
+OP00062,Lindrijtransport,Xan Stavley,Enterprise,Outbound,483000,Closed lost,lost,Too small,Pipeline,,26/09/2024,11/12/2024,31/12/2024,0,,,,11/12/2024,yes
+OP00063,Dornportofreight,Hollis Falridge,Enterprise,Event,2385900,Closed lost,lost,Price,Pipeline,,27/09/2024,09/01/2025,28/12/2024,1,,,,09/01/2025,yes
+OP00064,Bergmarspedition,Fia Wyndwick,Mid-market,Partner,119600,Closed won,won,,Commit,,27/09/2024,03/12/2024,01/12/2024,1,,,,03/12/2024,yes
+OP00065,Stadlagolines,Yara Ulvford,Mid-market,Partner,19400,Closed lost,lost,Integration,Pipeline,,28/09/2024,15/11/2024,24/11/2024,0,,,,15/11/2024,yes
+OP00066,Portostadhaulage,Sefa Ashworth,Mid-market,Partner,21000,Closed lost,lost,Lost to competitor,Pipeline,,29/09/2024,25/11/2024,01/12/2024,0,,,,25/11/2024,yes
+OP00067,Rijlindfreight,Pell Raskridge,Enterprise,Outbound,104200,Closed lost,lost,Timing,Pipeline,,02/10/2024,25/12/2024,29/12/2024,0,,,,25/12/2024,yes
+OP00068,Lagorivashipping,Pell Raskridge,Enterprise,Partner,1192200,Closed won,won,,Commit,,03/10/2024,05/01/2025,28/12/2024,1,,,,05/01/2025,yes
+OP00069,Stadvelcargo,Xan Stavley,Enterprise,Outbound,397300,Closed won,won,,Commit,,07/10/2024,21/02/2025,01/01/2025,2,,,,21/02/2025,yes
+OP00070,Oostholmhaulage,Tove Lornstead,Mid-market,Partner,79600,Closed lost,lost,Timing,Pipeline,,07/10/2024,23/12/2024,24/11/2024,1,,,,23/12/2024,yes
+OP00071,Tesbrugshipping,Yeso Stavford,Enterprise,Outbound,429000,Closed lost,lost,Lost to competitor,Best case,,11/10/2024,26/12/2024,12/01/2025,0,,,,26/12/2024,yes
+OP00072,Rijmarspedition,Jem Ivelmore,Enterprise,Inbound,265600,Closed lost,lost,Too small,Best case,,11/10/2024,11/01/2025,30/01/2025,0,,,,11/01/2025,yes
+OP00073,Fjordbrughaulage,Hollis Falridge,Enterprise,Outbound,818600,Closed lost,lost,Lost to competitor,Best case,,12/10/2024,20/03/2025,02/02/2025,2,,,,20/03/2025,yes
+OP00074,Rivaportofreight,Tove Lornstead,Mid-market,Partner,EUR 96100,Closed lost,lost,No decision,Pipeline,,14/10/2024,20/11/2024,06/12/2024,0,,,,20/11/2024,yes
+OP00075,Dornsandlogistik,Hollis Falridge,Enterprise,Inbound,641700,Closed lost,lost,Lost to competitor,Pipeline,,16/10/2024,18/04/2025,02/02/2025,3,,,,18/04/2025,yes
+OP00076,Oostrijspedition,Sefa Ashworth,Mid-market,Partner,237800,Closed lost,lost,Out of scope,Pipeline,,17/10/2024,14/12/2024,13/12/2024,1,,,,14/12/2024,yes
+OP00077,Tesdornlines,Ulla Quenridge,Mid-market,Outbound,56400,Closed won,won,,Commit,,17/10/2024,03/12/2024,18/12/2024,0,,,,03/12/2024,yes
+OP00078,Rijsandlines,Ulla Ivelwick,Enterprise,Partner,2074200,Closed won,won,,Commit,,18/10/2024,04/02/2025,10/02/2025,0,,,,04/02/2025,yes
+OP00079,Dornbruglines,Fenn Mabbhurst,Mid-market,Inbound,146500,Closed won,won,,Commit,,19/10/2024,15/12/2024,19/12/2024,0,,,,15/12/2024,yes
+OP00080,Rivalindlogistik,Ulla Ivelwick,Enterprise,Inbound,689800,Closed lost,lost,Too small,Pipeline,,19/10/2024,05/02/2025,10/02/2025,0,,,,05/02/2025,yes
+OP00081,Brugholmfreight,Vida Orrinwick,Mid-market,Partner,92500,Closed won,won,,Commit,,20/10/2024,17/11/2024,22/12/2024,0,,,,17/11/2024,yes
+OP00082,Velbergshipping,Sefa Ashworth,Mid-market,Partner,274700,Closed lost,lost,Integration,Pipeline,,21/10/2024,02/12/2024,19/12/2024,0,,,,02/12/2024,yes
+OP00083,Veltescargo,Sefa Ashworth,Mid-market,Partner,149000,Closed won,won,,Commit,,24/10/2024,23/12/2024,20/12/2024,1,,,,23/12/2024,yes
+OP00084,Sandfjordcargo,Tove Lornstead,Mid-market,Outbound,32700,Closed won,won,,Commit,,24/10/2024,05/12/2024,27/12/2024,0,,,,05/12/2024,yes
+OP00085,Kroonrivalines,Ulla Quenridge,Mid-market,Partner,46400,Closed won,won,,Commit,,25/10/2024,29/12/2024,17/12/2024,1,,,,29/12/2024,yes
+OP00086,Waldmontcargo,Vida Orrinwick,Mid-market,Event,154500,Closed lost,lost,No decision,Pipeline,,25/10/2024,02/01/2025,11/12/2024,1,,,,02/01/2025,yes
+OP00087,Waldvrachcargo,Ulla Ivelwick,Enterprise,Inbound,484200,Closed lost,lost,Price,Commit,,26/10/2024,20/02/2025,15/02/2025,1,,,,20/02/2025,yes
+OP00088,Sandoostlines,Yeso Stavford,Enterprise,Event,"273,100 €",Closed lost,lost,No real need,Pipeline,,26/10/2024,18/02/2025,25/01/2025,1,,,,18/02/2025,yes
+OP00089,Stadvelshipping,Hollis Falridge,Enterprise,Outbound,217700,Closed lost,lost,Price,Pipeline,,27/10/2024,02/02/2025,12/02/2025,0,,,,02/02/2025,yes
+OP00090,Vrachportolines,Tove Lornstead,Mid-market,Outbound,EUR 106400,Closed lost,lost,Timing,Best case,,27/10/2024,15/12/2024,23/12/2024,0,,,,15/12/2024,yes
+OP00091,Brugstadcargo,Yara Ulvford,Mid-market,Event,152400,Closed lost,lost,No decision,Pipeline,,28/10/2024,19/12/2024,16/12/2024,1,,,,19/12/2024,yes
+OP00092,Rivavrachcargo,Ulla Ivelwick,Enterprise,Outbound,467800,Closed lost,lost,No decision,Pipeline,,01/11/2024,10/02/2025,03/02/2025,1,,,,10/02/2025,yes
+OP00093,Lindrijhaulage,Xan Stavley,Enterprise,Partner,871600,Closed lost,lost,No real need,Pipeline,,02/11/2024,28/02/2025,03/03/2025,0,,,,28/02/2025,yes
+OP00094,Lindmarcargo,Jem Ivelmore,Enterprise,Partner,372100,Closed lost,lost,Lost to competitor,Commit,,04/11/2024,27/03/2025,22/02/2025,1,,,,27/03/2025,yes
+OP00095,Portostadcargo,Ulla Quenridge,Mid-market,Inbound,"73,500 €",Closed lost,lost,Too small,Pipeline,,05/11/2024,09/12/2024,24/12/2024,0,,,,09/12/2024,yes
+OP00096,Portorijfreight,Ulla Quenridge,Mid-market,Partner,132000,Closed lost,lost,No decision,Best case,,06/11/2024,21/12/2024,26/12/2024,0,,,,21/12/2024,yes
+OP00097,Portostadhaulage,Sefa Ashworth,Mid-market,Partner,48600,Closed lost,lost,No decision,Pipeline,,07/11/2024,08/02/2025,07/01/2025,2,,,,08/02/2025,yes
+OP00098,Holmwaldlogistik,Liro Nylden,Mid-market,Outbound,"€21,000",Closed lost,lost,No real need,Best case,,08/11/2024,02/02/2025,04/01/2025,1,,,,02/02/2025,yes
+OP00099,Vrachoostlines,Liro Nylden,Mid-market,Event,119500,Closed won,won,,Commit,,09/11/2024,04/02/2025,01/01/2025,2,,,,04/02/2025,yes
+OP00100,Dornmarhaulage,Yara Ulvford,Mid-market,Outbound,40100,Closed lost,lost,No real need,Pipeline,,10/11/2024,31/12/2024,06/01/2025,0,,,,31/12/2024,yes
+OP00101,Montstadlogistik,Ulla Ivelwick,Enterprise,Event,734500,Closed lost,lost,Timing,Best case,,10/11/2024,04/02/2025,06/03/2025,0,,,,04/02/2025,yes
+OP00102,Brugstadcargo,Yara Ulvford,Mid-market,Partner,110200,Closed lost,lost,Price,Pipeline,,11/11/2024,28/01/2025,03/01/2025,1,,,,28/01/2025,yes
+OP00103,Montberglines,Yara Ulvford,Mid-market,Event,24800,Closed won,won,,Commit,,11/11/2024,11/01/2025,02/01/2025,1,,,,11/01/2025,yes
+OP00104,Kroonlindcargo,Ulla Ivelwick,Enterprise,Outbound,"€786,100",Closed lost,lost,Too small,Best case,,13/11/2024,09/02/2025,05/02/2025,1,,,,09/02/2025,yes
+OP00105,Montrijshipping,Liro Nylden,Mid-market,Inbound,32700,Closed lost,lost,No real need,Best case,,13/11/2024,21/12/2024,13/01/2025,0,,,,21/12/2024,yes
+OP00106,Holmbrughaulage,Liro Nylden,Mid-market,Outbound,EUR 47500,Closed lost,lost,Timing,Pipeline,,14/11/2024,03/01/2025,12/01/2025,0,,,,03/01/2025,yes
+OP00107,Dorntesspedition,Tove Lornstead,Mid-market,Partner,32400,Closed lost,lost,No decision,Pipeline,,16/11/2024,06/01/2025,05/01/2025,1,,,,06/01/2025,yes
+OP00108,Rivamontshipping,Xan Stavley,Enterprise,Outbound,1131200,Closed lost,lost,Price,Commit,,16/11/2024,07/03/2025,14/02/2025,2,,,,07/03/2025,yes
+OP00109,Montvellogistik,Fia Wyndwick,Mid-market,Outbound,101800,Closed won,won,,Commit,,17/11/2024,10/01/2025,10/01/2025,0,,,,10/01/2025,yes
+OP00110,Rivateslines,Tove Lornstead,Mid-market,Inbound,43200,Closed won,won,,Commit,,21/11/2024,28/12/2024,16/01/2025,0,,,,28/12/2024,yes
+OP00111,Veldornspedition,Sefa Ashworth,Mid-market,Inbound,72700,Closed lost,lost,Price,Pipeline,,24/11/2024,21/01/2025,24/01/2025,0,,,,21/01/2025,yes
+OP00112,Kroonwaldhaulage,Pell Raskridge,Enterprise,Outbound,1294400,Closed lost,lost,Too small,Best case,,25/11/2024,30/04/2025,01/03/2025,2,,,,30/04/2025,yes
+OP00113,Rivabruglines,Jem Ivelmore,Enterprise,Outbound,2010200,Closed lost,lost,Too small,Best case,,25/11/2024,18/03/2025,03/03/2025,1,,,,18/03/2025,yes
+OP00114,Holmrijtransport,Jem Ivelmore,Enterprise,Inbound,942200,Closed lost,lost,No real need,Pipeline,,27/11/2024,11/03/2025,20/03/2025,0,,,,11/03/2025,yes
+OP00115,Tesstadcargo,Vida Orrinwick,Mid-market,Event,122200,Closed won,won,,Commit,,29/11/2024,28/01/2025,14/01/2025,1,,,,28/01/2025,yes
+OP00116,Dornbergcargo,Yeso Stavford,Enterprise,Partner,323700,Closed won,won,,Commit,,29/11/2024,05/04/2025,17/03/2025,1,,,,05/04/2025,yes
+OP00117,Lindrijhaulage,Xan Stavley,Enterprise,Outbound,1978600,Closed won,won,,Commit,,29/11/2024,26/07/2025,10/03/2025,6,,,,26/07/2025,yes
+OP00118,Sandbergshipping,Yara Ulvford,Mid-market,Outbound,87500,Closed won,won,,Commit,,01/12/2024,31/01/2025,02/02/2025,0,,,,31/01/2025,yes
+OP00119,Velstadtransport,Vida Orrinwick,Mid-market,Partner,60000,Closed lost,lost,Lost to competitor,Pipeline,,01/12/2024,24/01/2025,24/01/2025,0,,,,24/01/2025,yes
+OP00120,Vrachlindlines,Fenn Mabbhurst,Mid-market,Inbound,132700,Closed lost,lost,Lost to competitor,Pipeline,,02/12/2024,06/04/2025,28/01/2025,3,,,,06/04/2025,yes
+OP00121,Stadvrachcargo,Xan Stavley,Enterprise,Outbound,EUR 655800,Closed lost,lost,No decision,Pipeline,,03/12/2024,02/06/2025,02/03/2025,3,,,,02/06/2025,yes
+OP00122,Dornwaldlogistik,Fia Wyndwick,Mid-market,Partner,73000,Closed lost,lost,Lost to competitor,Pipeline,,05/12/2024,17/01/2025,21/01/2025,0,,,,17/01/2025,yes
+OP00123,Rijlagotransport,Ulla Ivelwick,Enterprise,Partner,"775,300 €",Closed lost,lost,Out of scope,Best case,,08/12/2024,17/04/2025,30/03/2025,1,,,,17/04/2025,yes
+OP00124,Portorivafreight,Yeso Stavford,Enterprise,Event,1588700,Closed lost,lost,Price,Pipeline,,08/12/2024,04/03/2025,11/03/2025,0,,,,04/03/2025,yes
+OP00125,Dornsandlines,Jem Ivelmore,Enterprise,Outbound,297800,Closed won,won,,Commit,,09/12/2024,26/03/2025,21/03/2025,1,,,,26/03/2025,yes
+OP00126,Velbrugcargo,Ulla Ivelwick,Enterprise,Outbound,948700,Closed lost,lost,Timing,Pipeline,,10/12/2024,27/04/2025,31/03/2025,1,,,,27/04/2025,yes
+OP00127,Fjordstadfreight,Ulla Ivelwick,Enterprise,Event,"€2,345,200",Closed lost,lost,Out of scope,Pipeline,,12/12/2024,24/04/2025,11/03/2025,2,,,,24/04/2025,yes
+OP00128,Stadlagoshipping,Jem Ivelmore,Enterprise,Partner,225800,Closed lost,lost,Price,Pipeline,,13/12/2024,24/02/2025,11/03/2025,0,,,,24/02/2025,yes
+OP00129,Oostrijhaulage,Ulla Ivelwick,Enterprise,Partner,"€198,000",Closed won,won,,Commit,,15/12/2024,03/05/2025,05/04/2025,1,,,,03/05/2025,yes
+OP00130,Veldornspedition,Sefa Ashworth,Mid-market,Outbound,46200,Closed lost,lost,No real need,Pipeline,,15/12/2024,24/02/2025,05/02/2025,1,,,,24/02/2025,yes
+OP00131,Marvrachhaulage,Sefa Ashworth,Mid-market,Event,133400,Closed won,won,,Commit,,16/12/2024,27/02/2025,16/02/2025,1,,,,27/02/2025,yes
+OP00132,Bergstadhaulage,Pell Raskridge,Enterprise,Outbound,1263500,Closed lost,lost,Timing,Pipeline,,23/12/2024,23/04/2025,21/04/2025,1,,,,23/04/2025,yes
+OP00133,Portomarcargo,Vida Orrinwick,Mid-market,Inbound,129000,Closed won,won,,Commit,,27/12/2024,24/02/2025,25/02/2025,0,,,,24/02/2025,yes
+OP00134,Fjordvelcargo,Liro Nylden,Mid-market,Outbound,195900,Closed won,won,,Commit,,27/12/2024,11/05/2025,16/02/2025,4,,,,11/05/2025,yes
+OP00135,Waldmontlogistik,Hollis Falridge,Enterprise,Outbound,171500,Closed won,won,,Commit,,31/12/2024,10/04/2025,05/04/2025,1,,,,10/04/2025,yes
+OP00136,Waldvelspedition,Yara Ulvford,Mid-market,Event,"€97,600",Closed won,won,,Commit,,01/01/2025,23/02/2025,24/02/2025,0,,,,23/02/2025,yes
+OP00137,Portovelfreight,Sefa Ashworth,Mid-market,Outbound,114400,Closed lost,lost,Too small,Pipeline,,04/01/2025,11/03/2025,20/02/2025,1,,,,11/03/2025,yes
+OP00138,Tesrijhaulage,Xan Stavley,Enterprise,Outbound,"961,800 €",Closed lost,lost,Lost to competitor,Pipeline,,04/01/2025,12/05/2025,23/04/2025,1,,,,12/05/2025,yes
+OP00139,Rijfjordfreight,Ulla Ivelwick,Enterprise,Event,1605500,Closed lost,lost,Price,Best case,,07/01/2025,29/03/2025,02/04/2025,0,,,,29/03/2025,yes
+OP00140,Rivatesspedition,Xan Stavley,Enterprise,Outbound,793800,Closed lost,lost,Timing,Pipeline,,10/01/2025,09/09/2025,06/05/2025,5,,,,09/09/2025,yes
+OP00141,Holmrijshipping,Pell Raskridge,Enterprise,Outbound,547200,Closed lost,lost,Lost to competitor,Pipeline,,11/01/2025,12/03/2025,06/05/2025,0,,,,12/03/2025,yes
+OP00142,Montholmlines,Fenn Mabbhurst,Mid-market,Outbound,"213,200 €",Closed lost,lost,Lost to competitor,Pipeline,,12/01/2025,02/04/2025,01/03/2025,2,,,,02/04/2025,yes
+OP00143,Rivasandlogistik,Ulla Quenridge,Mid-market,Inbound,104700,Closed won,won,,Commit,,13/01/2025,10/03/2025,12/03/2025,0,,,,10/03/2025,yes
+OP00144,Dornlindcargo,Tove Lornstead,Mid-market,Event,175400,Closed lost,lost,Too small,Pipeline,,14/01/2025,01/03/2025,10/03/2025,0,,,,01/03/2025,yes
+OP00145,Lagomonthaulage,Pell Raskridge,Enterprise,Inbound,313800,Closed lost,lost,Lost to competitor,Pipeline,,14/01/2025,19/06/2025,27/04/2025,3,,,,19/06/2025,yes
+OP00146,Fjordvelcargo,Liro Nylden,Mid-market,Inbound,136700,Closed won,won,,Commit,,14/01/2025,08/04/2025,04/03/2025,1,,,,08/04/2025,yes
+OP00147,Rivateslines,Tove Lornstead,Mid-market,Event,76600,Closed won,won,,Commit,,15/01/2025,05/03/2025,15/03/2025,0,,,,05/03/2025,yes
+OP00148,Rivamontshipping,Xan Stavley,Enterprise,Partner,1159400,Closed lost,lost,Integration,Best case,,15/01/2025,24/03/2025,23/04/2025,0,,,,24/03/2025,yes
+OP00149,Sandkrooncargo,Hollis Falridge,Enterprise,Inbound,597200,Closed won,won,,Commit,,16/01/2025,02/04/2025,17/04/2025,0,,,,02/04/2025,yes
+OP00150,Kroonlagofreight,Jem Ivelmore,Enterprise,Partner,1283800,Closed won,won,,Commit,,16/01/2025,26/05/2025,30/04/2025,2,,,,26/05/2025,yes
+OP00151,Marwaldtransport,Fia Wyndwick,Mid-market,Partner,91500,Closed won,won,,Commit,,17/01/2025,13/03/2025,03/03/2025,1,,,,13/03/2025,yes
+OP00152,Portorivafreight,Yeso Stavford,Enterprise,Event,535000,Closed lost,lost,No real need,Pipeline,,19/01/2025,15/04/2025,15/04/2025,0,,,,15/04/2025,yes
+OP00153,Tesrivalines,Fenn Mabbhurst,Mid-market,Outbound,62500,Closed lost,lost,Integration,Pipeline,,20/01/2025,19/05/2025,11/03/2025,4,,,,19/05/2025,yes
+OP00154,Lagorijspedition,Fia Wyndwick,Mid-market,Partner,62600,Closed won,won,,Commit,,21/01/2025,12/05/2025,12/03/2025,2,,,,12/05/2025,yes
+OP00155,Rivafjordhaulage,Tove Lornstead,Mid-market,Partner,EUR 140300,Closed lost,lost,Too small,Best case,,22/01/2025,15/04/2025,23/03/2025,1,,,,15/04/2025,yes
+OP00156,Sandoostlines,Yeso Stavford,Enterprise,Outbound,356100,Closed won,won,,Commit,,22/01/2025,26/05/2025,22/04/2025,2,,,,26/05/2025,yes
+OP00157,Rivaportofreight,Tove Lornstead,Mid-market,Outbound,218400,Closed lost,lost,No decision,Pipeline,,23/01/2025,25/02/2025,21/03/2025,0,,,,25/02/2025,yes
+OP00158,Velbrughaulage,Jem Ivelmore,Enterprise,Inbound,1696500,Closed won,won,,Commit,,28/01/2025,01/05/2025,04/05/2025,0,,,,01/05/2025,yes
+OP00159,Dornsandshipping,Vida Orrinwick,Mid-market,Inbound,141400,Closed won,won,,Commit,,28/01/2025,16/04/2025,14/03/2025,2,,,,16/04/2025,yes
+OP00160,Sandfjordfreight,Liro Nylden,Mid-market,Partner,101900,Closed won,won,,Commit,,31/01/2025,11/03/2025,21/03/2025,0,,,,11/03/2025,yes
+OP00161,Montlindfreight,Fenn Mabbhurst,Mid-market,Outbound,28600,Closed lost,lost,Lost to competitor,Best case,,31/01/2025,24/03/2025,17/03/2025,1,,,,24/03/2025,yes
+OP00162,Rivawaldhaulage,Xan Stavley,Enterprise,Partner,281300,Closed lost,lost,No decision,Pipeline,,01/02/2025,06/04/2025,29/04/2025,0,,,,06/04/2025,yes
+OP00163,Rijportoshipping,Yara Ulvford,Mid-market,Outbound,123100,Closed lost,lost,Integration,Pipeline,,05/02/2025,13/04/2025,31/03/2025,1,,,,13/04/2025,yes
+OP00164,Velsandspedition,Ulla Quenridge,Mid-market,Partner,78000,Closed lost,lost,Timing,Best case,,06/02/2025,22/03/2025,11/04/2025,0,,,,22/03/2025,yes
+OP00165,Holmbrugshipping,Ulla Quenridge,Mid-market,Partner,181300,Closed lost,lost,Lost to competitor,Pipeline,,06/02/2025,21/05/2025,29/03/2025,2,,,,21/05/2025,yes
+OP00166,Montrijfreight,Liro Nylden,Mid-market,Partner,51600,Closed lost,lost,No decision,Pipeline,,07/02/2025,14/03/2025,02/04/2025,0,,,,14/03/2025,yes
+OP00167,Brugstadcargo,Yara Ulvford,Mid-market,Outbound,265800,Closed lost,lost,Integration,Pipeline,,09/02/2025,07/04/2025,06/04/2025,1,,,,07/04/2025,yes
+OP00168,Fjordbrughaulage,Hollis Falridge,Enterprise,Event,"586,200 €",Closed won,won,,Commit,,09/02/2025,11/06/2025,05/05/2025,2,,,,11/06/2025,yes
+OP00169,Brugstadhaulage,Fenn Mabbhurst,Mid-market,Outbound,94500,Closed won,won,,Commit,,09/02/2025,11/05/2025,26/03/2025,2,,,,11/05/2025,yes
+OP00170,Montlagofreight,Vida Orrinwick,Mid-market,Event,158500,Closed won,won,,Commit,,10/02/2025,04/03/2025,29/03/2025,0,,,,04/03/2025,yes
+OP00171,Oostholmshipping,Vida Orrinwick,Mid-market,Partner,107900,Closed lost,lost,Too small,Pipeline,,17/02/2025,26/05/2025,05/04/2025,3,,,,26/05/2025,yes
+OP00172,Sandrijlines,Fia Wyndwick,Mid-market,Event,89700,Closed won,won,,Commit,,17/02/2025,11/04/2025,23/04/2025,0,,,,11/04/2025,yes
+OP00173,Stadoosthaulage,Ulla Ivelwick,Enterprise,Event,670400,Closed lost,lost,Lost to competitor,Pipeline,,18/02/2025,08/06/2025,16/06/2025,0,,,,08/06/2025,yes
+OP00174,Lindteslogistik,Yeso Stavford,Enterprise,Outbound,EUR 1571000,Closed won,won,,Commit,,18/02/2025,31/07/2025,06/06/2025,2,,,,31/07/2025,yes
+OP00175,Dornbruglines,Fenn Mabbhurst,Mid-market,Outbound,226800,Closed lost,lost,Timing,Pipeline,,19/02/2025,06/04/2025,25/04/2025,0,,,,06/04/2025,yes
+OP00176,Lindportocargo,Hollis Falridge,Enterprise,Inbound,251900,Closed lost,lost,Price,Best case,,20/02/2025,05/07/2025,14/06/2025,1,,,,05/07/2025,yes
+OP00177,Waldrijfreight,Hollis Falridge,Enterprise,Partner,272600,Closed won,won,,Commit,,20/02/2025,15/07/2025,31/05/2025,2,,,,15/07/2025,yes
+OP00178,Montholmcargo,Fenn Mabbhurst,Mid-market,Partner,51100,Closed lost,lost,No real need,Best case,,21/02/2025,23/04/2025,20/04/2025,1,,,,23/04/2025,yes
+OP00179,Bergbruglogistik,Sefa Ashworth,Mid-market,Inbound,23700,Closed lost,lost,Out of scope,Pipeline,,21/02/2025,18/05/2025,19/04/2025,2,,,,18/05/2025,yes
+OP00180,Rivadorncargo,Fia Wyndwick,Mid-market,Outbound,81800,Closed won,won,,Commit,,22/02/2025,13/05/2025,24/04/2025,1,,,,13/05/2025,yes
+OP00181,Waldsandhaulage,Fenn Mabbhurst,Mid-market,Partner,79300,Closed lost,lost,No decision,Commit,,23/02/2025,27/05/2025,22/04/2025,1,,,,27/05/2025,yes
+OP00182,Bergvelhaulage,Yara Ulvford,Mid-market,Partner,"26,500 €",Closed won,won,,Commit,,23/02/2025,17/04/2025,30/04/2025,0,,,,17/04/2025,yes
+OP00183,Rijvelspedition,Hollis Falridge,Enterprise,Outbound,"€654,500",Closed lost,lost,Lost to competitor,Pipeline,,25/02/2025,10/04/2025,21/05/2025,0,,,,10/04/2025,yes
+OP00184,Rijstadlines,Ulla Quenridge,Mid-market,Partner,52900,Closed lost,lost,Integration,Pipeline,,25/02/2025,16/05/2025,24/04/2025,1,,,,16/05/2025,yes
+OP00185,Lagomarlines,Yeso Stavford,Enterprise,Event,"1,017,000 €",Closed won,won,,Commit,,27/02/2025,12/06/2025,21/05/2025,1,,,,12/06/2025,yes
+OP00186,Kroonrivahaulage,Yara Ulvford,Mid-market,Outbound,91400,Closed lost,lost,Integration,Pipeline,,28/02/2025,07/05/2025,01/05/2025,1,,,,07/05/2025,yes
+OP00187,Rivalagohaulage,Yeso Stavford,Enterprise,Inbound,773300,Closed won,won,,Commit,,28/02/2025,01/08/2025,10/06/2025,2,,,,01/08/2025,yes
+OP00188,Marfjordlines,Fia Wyndwick,Mid-market,Partner,182500,Closed won,won,,Commit,,01/03/2025,26/03/2025,03/05/2025,0,,,,26/03/2025,yes
+OP00189,Montoostlogistik,Ulla Quenridge,Mid-market,Event,132100,Closed won,won,,Commit,,01/03/2025,11/05/2025,06/05/2025,1,,,,11/05/2025,yes
+OP00190,Brugstadcargo,Yara Ulvford,Mid-market,Inbound,201000,Closed lost,lost,No real need,Pipeline,,02/03/2025,16/04/2025,30/04/2025,0,,,,16/04/2025,yes
+OP00191,Velsandspedition,Ulla Quenridge,Mid-market,Partner,42900,Closed lost,lost,Timing,Pipeline,,07/03/2025,29/05/2025,23/04/2025,1,,,,29/05/2025,yes
+OP00192,Teslindspedition,Yara Ulvford,Mid-market,Outbound,148500,Closed lost,lost,Out of scope,Pipeline,,07/03/2025,19/04/2025,26/04/2025,0,,,,19/04/2025,yes
+OP00193,Tesmontcargo,Vida Orrinwick,Mid-market,Inbound,45300,Closed lost,lost,Out of scope,Commit,,08/03/2025,29/04/2025,06/05/2025,0,,,,29/04/2025,yes
+OP00194,Velrijtransport,Liro Nylden,Mid-market,Partner,46500,Closed lost,lost,Too small,Pipeline,,09/03/2025,01/06/2025,04/05/2025,2,,,,01/06/2025,yes
+OP00195,Rivafjordhaulage,Tove Lornstead,Mid-market,Event,279900,Closed lost,lost,Timing,Pipeline,,10/03/2025,15/05/2025,27/04/2025,1,,,,15/05/2025,yes
+OP00196,Holmbrugcargo,Yara Ulvford,Mid-market,Inbound,59600,Closed lost,lost,Price,Pipeline,,10/03/2025,01/06/2025,08/05/2025,2,,,,01/06/2025,yes
+OP00197,Rijbergshipping,Yeso Stavford,Enterprise,Inbound,1635500,Closed lost,lost,Too small,Pipeline,,11/03/2025,15/06/2025,04/06/2025,1,,,,15/06/2025,yes
+OP00198,Maroostfreight,Pell Raskridge,Enterprise,Partner,1031800,Closed lost,lost,Timing,Pipeline,,13/03/2025,15/05/2025,19/06/2025,0,,,,15/05/2025,yes
+OP00199,Kroonwaldhaulage,Pell Raskridge,Enterprise,Inbound,1691300,Closed won,won,,Commit,,14/03/2025,10/08/2025,18/06/2025,2,,,,10/08/2025,yes
+OP00200,Kroonrijlines,Jem Ivelmore,Enterprise,Event,2431100,Closed lost,lost,Integration,Best case,,15/03/2025,05/07/2025,15/06/2025,2,,,,05/07/2025,yes
+OP00201,Lindmartransport,Tove Lornstead,Mid-market,Outbound,135000,Closed lost,lost,Timing,Pipeline,,15/03/2025,02/04/2025,18/05/2025,0,,,,02/04/2025,yes
+OP00202,Rijmarspedition,Jem Ivelmore,Enterprise,Partner,273400,Closed won,won,,Commit,,17/03/2025,25/06/2025,09/07/2025,0,,,,25/06/2025,yes
+OP00203,Lagorijspedition,Fia Wyndwick,Mid-market,Partner,77700,Closed won,won,,Commit,,17/03/2025,18/04/2025,18/05/2025,0,,,,18/04/2025,yes
+OP00204,Brugteslogistik,Tove Lornstead,Mid-market,Partner,51900,Closed lost,lost,No decision,Pipeline,,19/03/2025,27/05/2025,21/05/2025,1,,,,27/05/2025,yes
+OP00205,Kroondorncargo,Sefa Ashworth,Mid-market,Partner,147000,Closed lost,lost,No real need,Pipeline,,19/03/2025,16/05/2025,10/05/2025,1,,,,16/05/2025,yes
+OP00206,Montmarhaulage,Vida Orrinwick,Mid-market,Outbound,31300,Closed lost,lost,Lost to competitor,Pipeline,,19/03/2025,16/06/2025,03/05/2025,2,,,,16/06/2025,yes
+OP00207,Stadmarcargo,Sefa Ashworth,Mid-market,Inbound,159500,Closed won,won,,Commit,,21/03/2025,17/06/2025,06/05/2025,2,,,,17/06/2025,yes
+OP00208,Portomarcargo,Vida Orrinwick,Mid-market,Partner,152900,Closed won,won,,Commit,,25/03/2025,14/05/2025,27/05/2025,0,,,,14/05/2025,yes
+OP00209,Bergkroonfreight,Ulla Ivelwick,Enterprise,Partner,"€2,194,000",Closed lost,lost,No real need,Best case,,30/03/2025,16/09/2025,08/07/2025,3,,,,16/09/2025,yes
+OP00210,Rijportoshipping,Yara Ulvford,Mid-market,Outbound,139600,Closed won,won,,Commit,,30/03/2025,01/07/2025,20/05/2025,2,,,,01/07/2025,yes
+OP00211,Veltesspedition,Xan Stavley,Enterprise,Inbound,305500,Closed won,won,,Commit,,30/03/2025,13/07/2025,27/07/2025,0,,,,13/07/2025,yes
+OP00212,Lagoveltransport,Fia Wyndwick,Mid-market,Inbound,57900,Closed won,won,,Commit,,01/04/2025,24/05/2025,03/06/2025,0,,,,24/05/2025,yes
+OP00213,Oostsandlines,Ulla Ivelwick,Enterprise,Partner,892400,Closed lost,lost,Too small,Pipeline,,10/04/2025,03/08/2025,26/07/2025,1,,,,03/08/2025,yes
+OP00214,Rijholmspedition,Pell Raskridge,Enterprise,Partner,908800,Closed lost,lost,No real need,Pipeline,,12/04/2025,29/07/2025,05/07/2025,1,,,,29/07/2025,yes
+OP00215,Holmkrooncargo,Xan Stavley,Enterprise,Outbound,2726800,Closed won,won,,Commit,,13/04/2025,02/08/2025,04/08/2025,0,,,,02/08/2025,yes
+OP00216,Sandwaldlines,Liro Nylden,Mid-market,Outbound,156300,Closed won,won,,Commit,,18/04/2025,22/06/2025,03/06/2025,1,,,,22/06/2025,yes
+OP00217,Waldrijfreight,Hollis Falridge,Enterprise,Inbound,326200,Closed won,won,,Commit,,18/04/2025,20/08/2025,11/08/2025,1,,,,20/08/2025,yes
+OP00218,Veldornspedition,Sefa Ashworth,Mid-market,Outbound,59200,Closed won,won,,Commit,,18/04/2025,30/05/2025,14/06/2025,0,,,,30/05/2025,yes
+OP00219,Brugteslines,Sefa Ashworth,Mid-market,Outbound,105400,Closed lost,lost,Lost to competitor,Pipeline,,19/04/2025,18/06/2025,06/06/2025,1,,,,18/06/2025,yes
+OP00220,Rivamontlogistik,Sefa Ashworth,Mid-market,Inbound,34900,Closed won,won,,Commit,,20/04/2025,16/06/2025,21/06/2025,0,,,,16/06/2025,yes
+OP00221,Vrachportolines,Tove Lornstead,Mid-market,Inbound,122100,Closed lost,lost,Out of scope,Pipeline,,21/04/2025,24/06/2025,19/06/2025,1,,,,24/06/2025,yes
+OP00222,Rijfjordlines,Pell Raskridge,Enterprise,Partner,553200,Closed lost,lost,No decision,Commit,,22/04/2025,16/06/2025,17/07/2025,0,,,,16/06/2025,yes
+OP00223,Stadfjordlines,Liro Nylden,Mid-market,Partner,156100,Closed lost,lost,Integration,Pipeline,,26/04/2025,07/06/2025,25/06/2025,0,,,,07/06/2025,yes
+OP00224,Brugvellines,Yara Ulvford,Mid-market,Partner,60500,Closed lost,lost,Out of scope,Pipeline,,26/04/2025,15/06/2025,20/06/2025,0,,,,15/06/2025,yes
+OP00225,Velrijlogistik,Jem Ivelmore,Enterprise,Outbound,1296800,Closed lost,lost,Integration,Pipeline,,26/04/2025,05/09/2025,20/08/2025,1,,,,05/09/2025,yes
+OP00226,Lagorijfreight,Yeso Stavford,Enterprise,Outbound,"€753,100",Closed won,won,,Commit,,28/04/2025,23/09/2025,23/08/2025,1,,,,23/09/2025,yes
+OP00227,Marwaldshipping,Xan Stavley,Enterprise,Outbound,990400,Closed lost,lost,Timing,Pipeline,,28/04/2025,01/09/2025,26/07/2025,1,,,,01/09/2025,yes
+OP00228,Velmarshipping,Vida Orrinwick,Mid-market,Event,70400,Closed lost,lost,Timing,Pipeline,,28/04/2025,28/08/2025,21/06/2025,2,,,,28/08/2025,yes
+OP00229,Holmkrooncargo,Xan Stavley,Enterprise,Partner,2484500,Closed lost,lost,No real need,Best case,,29/04/2025,20/07/2025,10/08/2025,0,,,,20/07/2025,yes
+OP00230,Rijrivalines,Sefa Ashworth,Mid-market,Outbound,157800,Closed lost,lost,Lost to competitor,Pipeline,,29/04/2025,07/07/2025,14/06/2025,1,,,,07/07/2025,yes
+OP00231,Lindbrugfreight,Sefa Ashworth,Mid-market,Outbound,39000,Closed lost,lost,Price,Best case,,30/04/2025,29/07/2025,28/06/2025,1,,,,29/07/2025,yes
+OP00232,Bergholmfreight,Vida Orrinwick,Mid-market,Outbound,112700,Closed won,won,,Commit,,01/05/2025,07/07/2025,22/06/2025,1,,,,07/07/2025,yes
+OP00233,Sanddornlogistik,Hollis Falridge,Enterprise,Partner,EUR 527300,Closed lost,lost,Out of scope,Pipeline,,01/05/2025,11/08/2025,24/07/2025,1,,,,11/08/2025,yes
+OP00234,Fjorddornlines,Yara Ulvford,Mid-market,Inbound,163400,Closed lost,lost,Price,Pipeline,,01/05/2025,15/06/2025,27/06/2025,0,,,,15/06/2025,yes
+OP00235,Tesstadshipping,Yara Ulvford,Mid-market,Partner,81300,Closed lost,lost,Too small,Pipeline,,02/05/2025,09/06/2025,24/06/2025,0,,,,09/06/2025,yes
+OP00236,Waldmarspedition,Xan Stavley,Enterprise,Outbound,1028100,Closed lost,lost,No decision,Pipeline,,02/05/2025,16/09/2025,26/07/2025,3,,,,16/09/2025,yes
+OP00237,Kroonoostlines,Hollis Falridge,Enterprise,Partner,262800,Closed lost,lost,No decision,Pipeline,,04/05/2025,09/10/2025,27/07/2025,3,,,,09/10/2025,yes
+OP00238,Lagobergfreight,Yara Ulvford,Mid-market,Inbound,32400,Closed lost,lost,Lost to competitor,Commit,,05/05/2025,04/07/2025,26/06/2025,1,,,,04/07/2025,yes
+OP00239,Marportofreight,Tove Lornstead,Mid-market,Outbound,56300,Closed lost,lost,Timing,Pipeline,,05/05/2025,06/07/2025,09/07/2025,0,,,,06/07/2025,yes
+OP00240,Marstadlogistik,Yeso Stavford,Enterprise,Outbound,1592200,Closed won,won,,Commit,,06/05/2025,14/09/2025,03/08/2025,2,,,,14/09/2025,yes
+OP00241,Kroonrivacargo,Fia Wyndwick,Mid-market,Outbound,70600,Closed won,won,,Commit,,07/05/2025,28/06/2025,25/06/2025,1,,,,28/06/2025,yes
+OP00242,Portoteslines,Liro Nylden,Mid-market,Partner,304800,Closed won,won,,Commit,,07/05/2025,11/06/2025,25/06/2025,0,,,,11/06/2025,yes
+OP00243,Sandoostshipping,Fia Wyndwick,Mid-market,Outbound,"82,800 €",Closed won,won,,Commit,,07/05/2025,29/06/2025,09/07/2025,0,,,,29/06/2025,yes
+OP00244,Rijsandhaulage,Fenn Mabbhurst,Mid-market,Outbound,175500,Closed won,won,,Commit,,08/05/2025,01/07/2025,26/06/2025,1,,,,01/07/2025,yes
+OP00245,Velportoshipping,Tove Lornstead,Mid-market,Outbound,36700,Closed won,won,,Commit,,10/05/2025,12/07/2025,28/06/2025,1,,,,12/07/2025,yes
+OP00246,Dornholmhaulage,Ulla Ivelwick,Enterprise,Inbound,328500,Closed lost,lost,No decision,Best case,,10/05/2025,19/09/2025,29/08/2025,2,,,,19/09/2025,yes
+OP00247,Teslindspedition,Yara Ulvford,Mid-market,Partner,"121,200 €",Closed lost,lost,Timing,Pipeline,,10/05/2025,11/06/2025,07/07/2025,0,,,,11/06/2025,yes
+OP00248,Teslindtransport,Ulla Ivelwick,Enterprise,Inbound,1865600,Closed won,won,,Commit,,11/05/2025,24/10/2025,31/08/2025,2,,,,24/10/2025,yes
+OP00249,Bergmarspedition,Fia Wyndwick,Mid-market,Outbound,135400,Closed won,won,,Commit,,12/05/2025,23/06/2025,26/06/2025,0,,,,23/06/2025,yes
+OP00250,Tesdornspedition,Ulla Quenridge,Mid-market,Inbound,24700,Closed won,won,,Commit,,13/05/2025,18/06/2025,04/07/2025,0,,,,18/06/2025,yes
+OP00251,Rijmontlogistik,Yeso Stavford,Enterprise,Partner,380100,Closed lost,lost,Timing,Pipeline,,14/05/2025,25/08/2025,09/08/2025,1,,,,25/08/2025,yes
+OP00252,Oostrijfreight,Xan Stavley,Enterprise,Event,"€1,418,000",Closed lost,lost,Out of scope,Best case,,14/05/2025,04/09/2025,05/09/2025,0,,,,04/09/2025,yes
+OP00253,Fjordberglines,Tove Lornstead,Mid-market,Outbound,87300,Closed won,won,,Commit,,17/05/2025,21/06/2025,07/07/2025,0,,,,21/06/2025,yes
+OP00254,Brugteslogistik,Tove Lornstead,Mid-market,Partner,70800,Closed won,won,,Commit,,18/05/2025,21/06/2025,06/07/2025,0,,,,21/06/2025,yes
+OP00255,Marportoshipping,Ulla Quenridge,Mid-market,Outbound,"29,400 €",Closed won,won,,Commit,,18/05/2025,21/07/2025,05/07/2025,1,,,,21/07/2025,yes
+OP00256,Fjordmarcargo,Hollis Falridge,Enterprise,Partner,2645900,Closed lost,lost,Out of scope,Pipeline,,19/05/2025,16/08/2025,16/09/2025,0,,,,16/08/2025,yes
+OP00257,Tesstadlogistik,Fenn Mabbhurst,Mid-market,Inbound,54600,Closed lost,lost,No decision,Pipeline,,20/05/2025,03/08/2025,16/07/2025,1,,,,03/08/2025,yes
+OP00258,Velrivahaulage,Ulla Ivelwick,Enterprise,Event,EUR 393000,Closed won,won,,Commit,,20/05/2025,29/08/2025,06/09/2025,0,,,,29/08/2025,yes
+OP00259,Markroonlines,Sefa Ashworth,Mid-market,Inbound,99200,Closed lost,lost,Lost to competitor,Pipeline,,20/05/2025,01/07/2025,12/07/2025,0,,,,01/07/2025,yes
+OP00260,Teslagofreight,Hollis Falridge,Enterprise,Outbound,"€1,413,200",Closed lost,lost,Out of scope,Commit,,21/05/2025,13/12/2025,20/08/2025,4,,,,13/12/2025,yes
+OP00261,Waldbruglogistik,Pell Raskridge,Enterprise,Partner,"2,660,500 €",Closed lost,lost,Out of scope,Best case,,22/05/2025,22/09/2025,16/08/2025,1,,,,22/09/2025,yes
+OP00262,Tesrijhaulage,Xan Stavley,Enterprise,Partner,393500,Closed lost,lost,Lost to competitor,Pipeline,,24/05/2025,29/08/2025,18/09/2025,0,,,,29/08/2025,yes
+OP00263,Teswaldshipping,Fia Wyndwick,Mid-market,Partner,179800,Closed lost,lost,Price,Pipeline,,25/05/2025,27/06/2025,11/07/2025,0,,,,27/06/2025,yes
+OP00264,Lagorijspedition,Fia Wyndwick,Mid-market,Partner,84000,Closed won,won,,Commit,,25/05/2025,24/07/2025,20/07/2025,1,,,,24/07/2025,yes
+OP00265,Montstadlines,Xan Stavley,Enterprise,Outbound,"195,700 €",Closed lost,lost,Price,Pipeline,,26/05/2025,25/08/2025,09/09/2025,0,,,,25/08/2025,yes
+OP00266,Tessandshipping,Fia Wyndwick,Mid-market,Inbound,76800,Closed won,won,,Commit,,27/05/2025,27/07/2025,27/07/2025,0,,,,27/07/2025,yes
+OP00267,Rijholmspedition,Pell Raskridge,Enterprise,Partner,953600,Closed lost,lost,Price,Best case,,28/05/2025,08/08/2025,25/09/2025,0,,,,08/08/2025,yes
+OP00268,Dornkroonhaulage,Yara Ulvford,Mid-market,Event,30600,Closed lost,lost,Price,Pipeline,,29/05/2025,17/08/2025,18/07/2025,2,,,,17/08/2025,yes
+OP00269,Lagorijlogistik,Tove Lornstead,Mid-market,Partner,EUR 208400,Closed won,won,,Commit,,29/05/2025,29/07/2025,13/07/2025,1,,,,29/07/2025,yes
+OP00270,Lagobruglines,Jem Ivelmore,Enterprise,Event,476400,Closed lost,lost,No real need,Best case,,31/05/2025,03/09/2025,26/09/2025,0,,,,03/09/2025,yes
+OP00271,Ooststadlogistik,Sefa Ashworth,Mid-market,Event,33100,Closed lost,lost,No real need,Commit,,31/05/2025,13/07/2025,30/07/2025,0,,,,13/07/2025,yes
+OP00272,Linddornlogistik,Liro Nylden,Mid-market,Outbound,85900,Closed won,won,,Commit,,01/06/2025,19/07/2025,22/07/2025,0,,,,19/07/2025,yes
+OP00273,Portolindhaulage,Fia Wyndwick,Mid-market,Partner,39900,Closed lost,lost,No real need,Best case,,02/06/2025,02/07/2025,24/07/2025,0,,,,02/07/2025,yes
+OP00274,Rijteshaulage,Pell Raskridge,Enterprise,Inbound,2010400,Closed lost,lost,Timing,Pipeline,,04/06/2025,12/10/2025,27/09/2025,1,,,,12/10/2025,yes
+OP00275,Rijportoshipping,Yara Ulvford,Mid-market,Partner,120800,Closed lost,lost,Price,Pipeline,,04/06/2025,29/07/2025,26/07/2025,1,,,,29/07/2025,yes
+OP00276,Kroondornhaulage,Jem Ivelmore,Enterprise,Partner,472100,Closed won,won,,Commit,,05/06/2025,27/07/2025,12/09/2025,0,,,,27/07/2025,yes
+OP00277,Sandmontlogistik,Fenn Mabbhurst,Mid-market,Outbound,"51,500 €",Closed won,won,,Commit,,06/06/2025,26/07/2025,01/08/2025,0,,,,26/07/2025,yes
+OP00278,Waldsandhaulage,Fenn Mabbhurst,Mid-market,Inbound,69000,Closed won,won,,Commit,,07/06/2025,30/07/2025,26/07/2025,1,,,,30/07/2025,yes
+OP00279,Dornlindlines,Jem Ivelmore,Enterprise,Partner,327300,Closed won,won,,Commit,,10/06/2025,20/07/2025,12/09/2025,0,,,,20/07/2025,yes
+OP00280,Rijmontspedition,Sefa Ashworth,Mid-market,Inbound,70000,Closed won,won,,Commit,,12/06/2025,06/08/2025,07/08/2025,0,,,,06/08/2025,yes
+OP00281,Tesfjordlines,Tove Lornstead,Mid-market,Partner,143600,Closed won,won,,Commit,,12/06/2025,02/09/2025,15/08/2025,1,,,,02/09/2025,yes
+OP00282,Sandfjordcargo,Tove Lornstead,Mid-market,Partner,59900,Closed lost,lost,Price,Pipeline,,12/06/2025,09/08/2025,31/07/2025,1,,,,09/08/2025,yes
+OP00283,Velsandhaulage,Sefa Ashworth,Mid-market,Event,214900,Closed lost,lost,No decision,Pipeline,,13/06/2025,09/08/2025,06/08/2025,1,,,,09/08/2025,yes
+OP00284,Rijbruglogistik,Pell Raskridge,Enterprise,Outbound,388800,Closed won,won,,Commit,,13/06/2025,11/01/2026,04/10/2025,4,,,,11/01/2026,yes
+OP00285,Lagostadlogistik,Vida Orrinwick,Mid-market,Event,101000,Closed won,won,,Commit,,14/06/2025,20/09/2025,29/07/2025,3,,,,20/09/2025,yes
+OP00286,Montrijtransport,Ulla Quenridge,Mid-market,Event,83900,Closed lost,lost,Timing,Pipeline,,15/06/2025,07/09/2025,05/08/2025,1,,,,07/09/2025,yes
+OP00287,Fjordholmlines,Liro Nylden,Mid-market,Inbound,161200,Closed lost,lost,Too small,Pipeline,,17/06/2025,12/10/2025,17/08/2025,3,,,,12/10/2025,yes
+OP00288,Berglagologistik,Ulla Quenridge,Mid-market,Inbound,139000,Closed won,won,,Commit,,17/06/2025,21/08/2025,02/08/2025,1,,,,21/08/2025,yes
+OP00289,Velberglogistik,Jem Ivelmore,Enterprise,Outbound,532400,Closed lost,lost,No real need,Pipeline,,18/06/2025,07/09/2025,08/10/2025,0,,,,07/09/2025,yes
+OP00290,Rivasandlines,Tove Lornstead,Mid-market,Partner,85100,Closed lost,lost,No decision,Pipeline,,21/06/2025,02/08/2025,23/08/2025,0,,,,02/08/2025,yes
+OP00291,Waldstadlogistik,Fenn Mabbhurst,Mid-market,Outbound,106600,Closed lost,lost,No real need,Best case,,22/06/2025,31/07/2025,14/08/2025,0,,,,31/07/2025,yes
+OP00292,Velrivacargo,Tove Lornstead,Mid-market,Outbound,116500,Closed won,won,,Commit,,23/06/2025,19/08/2025,16/08/2025,1,,,,19/08/2025,yes
+OP00293,Vrachsandhaulage,Ulla Quenridge,Mid-market,Event,"€218,000",Closed won,won,,Commit,,23/06/2025,17/08/2025,19/08/2025,0,,,,17/08/2025,yes
+OP00294,Lagofjordfreight,Jem Ivelmore,Enterprise,Outbound,3954900,Closed lost,lost,Out of scope,Pipeline,,24/06/2025,27/11/2025,09/10/2025,3,,,,27/11/2025,yes
+OP00295,Oostrijtransport,Pell Raskridge,Enterprise,Event,1443300,Closed lost,lost,No decision,Best case,,26/06/2025,20/11/2025,29/09/2025,2,,,,20/11/2025,yes
+OP00296,Rivamontshipping,Xan Stavley,Enterprise,Outbound,578700,Closed lost,lost,No real need,Best case,,26/06/2025,28/09/2025,19/10/2025,0,,,,28/09/2025,yes
+OP00297,Brugstadlogistik,Xan Stavley,Enterprise,Inbound,"€410,900",Closed won,won,,Commit,,29/06/2025,15/09/2025,19/10/2025,0,,,,15/09/2025,yes
+OP00298,Oostkroonlines,Fia Wyndwick,Mid-market,Outbound,272400,Closed lost,lost,Integration,Pipeline,,30/06/2025,31/08/2025,26/08/2025,1,,,,31/08/2025,yes
+OP00299,Montwaldlogistik,Sefa Ashworth,Mid-market,Partner,"27,700 €",Closed lost,lost,No decision,Pipeline,,30/06/2025,04/10/2025,17/08/2025,3,,,,04/10/2025,yes
+OP00300,Vrachlindfreight,Ulla Quenridge,Mid-market,Outbound,62200,Closed lost,lost,No real need,Pipeline,,01/07/2025,21/08/2025,03/09/2025,0,,,,21/08/2025,yes
+OP00301,Tesfjordlines,Tove Lornstead,Mid-market,Inbound,"88,400 €",Closed won,won,,Commit,,01/07/2025,19/08/2025,28/08/2025,0,,,,19/08/2025,yes
+OP00302,Lagoveltransport,Fia Wyndwick,Mid-market,Outbound,147400,Closed lost,lost,Timing,Pipeline,,03/07/2025,07/08/2025,05/09/2025,0,,,,07/08/2025,yes
+OP00303,Dornmontlogistik,Yara Ulvford,Mid-market,Partner,35500,Closed won,won,,Commit,,04/07/2025,27/08/2025,20/08/2025,1,,,,27/08/2025,yes
+OP00304,Lagostadcargo,Yara Ulvford,Mid-market,Partner,49500,Closed won,won,,Commit,,04/07/2025,01/09/2025,30/08/2025,1,,,,01/09/2025,yes
+OP00305,Dornlindlines,Jem Ivelmore,Enterprise,Inbound,606300,Closed won,won,,Commit,,04/07/2025,25/10/2025,25/09/2025,1,,,,25/10/2025,yes
+OP00306,Lagostadlines,Ulla Ivelwick,Enterprise,Inbound,1237400,Closed lost,lost,Out of scope,Pipeline,,06/07/2025,13/12/2025,25/10/2025,2,,,,13/12/2025,yes
+OP00307,Montstadlogistik,Ulla Ivelwick,Enterprise,Outbound,"€889,900",Closed won,won,,Commit,,07/07/2025,26/09/2025,11/10/2025,0,,,,26/09/2025,yes
+OP00308,Marmontspedition,Xan Stavley,Enterprise,Partner,EUR 2226100,Closed lost,lost,No real need,Pipeline,,07/07/2025,12/09/2025,30/10/2025,0,,,,12/09/2025,yes
+OP00309,Montvrachfreight,Ulla Quenridge,Mid-market,Partner,121800,Closed won,won,,Commit,,07/07/2025,24/08/2025,01/09/2025,0,,,,24/08/2025,yes
+OP00310,Dornsandlogistik,Hollis Falridge,Enterprise,Outbound,EUR 298000,Closed won,won,,Commit,,08/07/2025,09/10/2025,07/10/2025,1,,,,09/10/2025,yes
+OP00311,Marmontspedition,Xan Stavley,Enterprise,Inbound,929500,Closed won,won,,Commit,,08/07/2025,20/11/2025,30/10/2025,1,,,,20/11/2025,yes
+OP00312,Holmkroonfreight,Fia Wyndwick,Mid-market,Partner,53100,Closed lost,lost,No real need,Pipeline,,08/07/2025,12/10/2025,09/09/2025,1,,,,12/10/2025,yes
+OP00313,Marvelhaulage,Yeso Stavford,Enterprise,Outbound,284100,Closed lost,lost,Out of scope,Best case,,09/07/2025,08/11/2025,22/10/2025,1,,,,08/11/2025,yes
+OP00314,Holmwaldshipping,Sefa Ashworth,Mid-market,Partner,27400,Closed lost,lost,Timing,Best case,,10/07/2025,15/09/2025,25/08/2025,2,,,,15/09/2025,yes
+OP00315,Oostsandhaulage,Hollis Falridge,Enterprise,Outbound,212400,Closed lost,lost,Too small,Best case,,11/07/2025,03/10/2025,07/11/2025,0,,,,03/10/2025,yes
+OP00316,Sandveltransport,Fia Wyndwick,Mid-market,Outbound,158700,Closed lost,lost,Too small,Commit,,12/07/2025,20/08/2025,16/09/2025,0,,,,20/08/2025,yes
+OP00317,Lagobergcargo,Ulla Quenridge,Mid-market,Partner,131000,Closed lost,lost,Price,Pipeline,,12/07/2025,09/09/2025,12/09/2025,0,,,,09/09/2025,yes
+OP00318,Rijrivashipping,Xan Stavley,Enterprise,Partner,1534400,Closed lost,lost,Lost to competitor,Pipeline,,13/07/2025,04/11/2025,05/11/2025,0,,,,04/11/2025,yes
+OP00319,Lagostadlines,Ulla Ivelwick,Enterprise,Outbound,1108000,Closed won,won,,Commit,,13/07/2025,22/10/2025,11/10/2025,1,,,,22/10/2025,yes
+OP00320,Oostvellines,Ulla Ivelwick,Enterprise,Partner,746200,Closed won,won,,Commit,,14/07/2025,12/01/2026,09/10/2025,4,,,,12/01/2026,yes
+OP00321,Rijkroonfreight,Yeso Stavford,Enterprise,Event,1076400,Closed lost,lost,No decision,Pipeline,,15/07/2025,10/01/2026,08/11/2025,3,,,,10/01/2026,yes
+OP00322,Marlindhaulage,Tove Lornstead,Mid-market,Event,293200,Closed lost,lost,Out of scope,Pipeline,,15/07/2025,27/09/2025,07/09/2025,1,,,,27/09/2025,yes
+OP00323,Montstadfreight,Vida Orrinwick,Mid-market,Outbound,"80,100 €",Closed lost,lost,Too small,Pipeline,,16/07/2025,28/08/2025,03/09/2025,0,,,,28/08/2025,yes
+OP00324,Dornmartransport,Fia Wyndwick,Mid-market,Outbound,64900,Closed lost,lost,Price,Pipeline,,17/07/2025,22/08/2025,04/09/2025,0,,,,22/08/2025,yes
+OP00325,Kroonoostlines,Hollis Falridge,Enterprise,Inbound,285100,Closed lost,lost,Price,Pipeline,,18/07/2025,02/11/2025,20/10/2025,1,,,,02/11/2025,yes
+OP00326,Velsandhaulage,Sefa Ashworth,Mid-market,Inbound,"111,700 €",Closed won,won,,Commit,,20/07/2025,27/09/2025,08/09/2025,1,,,,27/09/2025,yes
+OP00327,Rivavelfreight,Yeso Stavford,Enterprise,Outbound,1301000,Closed won,won,,Commit,,25/07/2025,02/12/2025,15/11/2025,1,,,,02/12/2025,yes
+OP00328,Velbrugshipping,Sefa Ashworth,Mid-market,Partner,73400,Closed lost,lost,Lost to competitor,Pipeline,,25/07/2025,28/09/2025,22/09/2025,1,,,,28/09/2025,yes
+OP00329,Vellindhaulage,Fenn Mabbhurst,Mid-market,Partner,156600,Closed lost,lost,No real need,Pipeline,,26/07/2025,08/09/2025,27/09/2025,0,,,,08/09/2025,yes
+OP00330,Lagofjordfreight,Jem Ivelmore,Enterprise,Partner,2919600,Closed lost,lost,No real need,Pipeline,,29/07/2025,26/10/2025,08/11/2025,0,,,,26/10/2025,yes
+OP00331,Oostrijfreight,Xan Stavley,Enterprise,Outbound,"3,415,400 €",Closed won,won,,Commit,,29/07/2025,12/10/2025,06/11/2025,0,,,,12/10/2025,yes
+OP00332,Rijfjordfreight,Ulla Ivelwick,Enterprise,Inbound,2027500,Closed won,won,,Commit,,30/07/2025,10/10/2025,27/10/2025,0,,,,10/10/2025,yes
+OP00333,Sandberghaulage,Yeso Stavford,Enterprise,Inbound,2678900,Closed lost,lost,Price,Best case,,31/07/2025,12/10/2025,11/11/2025,0,,,,12/10/2025,yes
+OP00334,Tesbruglogistik,Tove Lornstead,Mid-market,Partner,129600,Closed lost,lost,Too small,Pipeline,,01/08/2025,18/09/2025,25/09/2025,0,,,,18/09/2025,yes
+OP00335,Teskroonlines,Xan Stavley,Enterprise,Event,198800,Closed lost,lost,No decision,Pipeline,,02/08/2025,09/10/2025,19/11/2025,0,,,,09/10/2025,yes
+OP00336,Sandbruglines,Liro Nylden,Mid-market,Outbound,EUR 47600,Closed lost,lost,Integration,Pipeline,,02/08/2025,08/10/2025,19/09/2025,1,,,,08/10/2025,yes
+OP00337,Marlindcargo,Ulla Quenridge,Mid-market,Outbound,41200,Closed lost,lost,Too small,Pipeline,,03/08/2025,19/09/2025,17/09/2025,1,,,,19/09/2025,yes
+OP00338,Dornportofreight,Hollis Falridge,Enterprise,Outbound,1113400,Closed lost,lost,Timing,Pipeline,,04/08/2025,29/11/2025,03/11/2025,1,,,,29/11/2025,yes
+OP00339,Dornvelfreight,Ulla Ivelwick,Enterprise,Partner,1567100,Closed lost,lost,Too small,Pipeline,,06/08/2025,10/12/2025,18/11/2025,1,,,,10/12/2025,yes
+OP00340,Oostteshaulage,Fenn Mabbhurst,Mid-market,Outbound,234400,Closed lost,lost,No real need,Pipeline,,10/08/2025,01/10/2025,03/10/2025,0,,,,01/10/2025,yes
+OP00341,Vrachberglines,Yeso Stavford,Enterprise,Partner,1083000,Closed lost,lost,No real need,Pipeline,,11/08/2025,11/11/2025,01/12/2025,0,,,,11/11/2025,yes
+OP00342,Tesrivalines,Fenn Mabbhurst,Mid-market,Partner,EUR 105300,Closed lost,lost,No decision,Pipeline,,12/08/2025,19/10/2025,15/10/2025,1,,,,19/10/2025,yes
+OP00343,Velrijlogistik,Jem Ivelmore,Enterprise,Partner,1474900,Closed lost,lost,No real need,Pipeline,,13/08/2025,15/02/2026,13/11/2025,4,,,,15/02/2026,yes
+OP00344,Rijdornfreight,Yeso Stavford,Enterprise,Event,"954,400 €",Closed lost,lost,Lost to competitor,Commit,,14/08/2025,03/01/2026,09/11/2025,3,,,,03/01/2026,yes
+OP00345,Vrachmarcargo,Tove Lornstead,Mid-market,Partner,45300,Closed lost,lost,Out of scope,Pipeline,,15/08/2025,20/09/2025,29/09/2025,0,,,,20/09/2025,yes
+OP00346,Bergrijlines,Vida Orrinwick,Mid-market,Partner,221700,Closed lost,lost,Integration,Best case,,15/08/2025,27/09/2025,06/10/2025,0,,,,27/09/2025,yes
+OP00347,Lindwaldlogistik,Hollis Falridge,Enterprise,Outbound,2302000,Closed lost,lost,Timing,Pipeline,,18/08/2025,09/12/2025,17/11/2025,1,,,,09/12/2025,yes
+OP00348,Tesstadcargo,Vida Orrinwick,Mid-market,Partner,77600,Closed won,won,,Commit,,19/08/2025,13/11/2025,04/10/2025,2,,,,13/11/2025,yes
+OP00349,Marholmspedition,Ulla Ivelwick,Enterprise,Outbound,422300,Closed lost,lost,No decision,Pipeline,,21/08/2025,13/12/2025,17/12/2025,0,,,,13/12/2025,yes
+OP00350,Tesportoshipping,Vida Orrinwick,Mid-market,Inbound,EUR 53600,Closed lost,lost,Timing,Best case,,21/08/2025,09/10/2025,23/10/2025,0,,,,09/10/2025,yes
+OP00351,Kroonrijlines,Jem Ivelmore,Enterprise,Event,1051300,Closed lost,lost,Out of scope,Pipeline,,22/08/2025,24/12/2025,29/11/2025,1,,,,24/12/2025,yes
+OP00352,Waldkroonlines,Fenn Mabbhurst,Mid-market,Partner,143200,Closed lost,lost,No real need,Pipeline,,24/08/2025,12/10/2025,27/10/2025,0,,,,12/10/2025,yes
+OP00353,Waldsandhaulage,Fenn Mabbhurst,Mid-market,Partner,100900,Closed won,won,,Commit,,25/08/2025,28/10/2025,13/10/2025,1,,,,28/10/2025,yes
+OP00354,Lagoholmlogistik,Yara Ulvford,Mid-market,Partner,156500,Closed won,won,,Commit,,26/08/2025,02/10/2025,18/10/2025,0,,,,02/10/2025,yes
+OP00355,Portolindhaulage,Fia Wyndwick,Mid-market,Inbound,"54,900 €",Closed lost,lost,Price,Pipeline,,27/08/2025,27/09/2025,23/10/2025,0,,,,27/09/2025,yes
+OP00356,Rivalagofreight,Hollis Falridge,Enterprise,Outbound,"€235,300",Closed lost,lost,Timing,Pipeline,,27/08/2025,09/02/2026,27/11/2025,3,,,,09/02/2026,yes
+OP00357,Velfjordhaulage,Jem Ivelmore,Enterprise,Event,1146300,Closed won,won,,Commit,,05/09/2025,13/02/2026,27/11/2025,3,,,,13/02/2026,yes
+OP00358,Rijlindlines,Xan Stavley,Enterprise,Outbound,2092100,Closed won,won,,Commit,,06/09/2025,17/12/2025,08/12/2025,1,,,,17/12/2025,yes
+OP00359,Rijstadcargo,Liro Nylden,Mid-market,Outbound,28200,Closed lost,lost,Timing,Pipeline,,07/09/2025,15/11/2025,05/11/2025,1,,,,15/11/2025,yes
+OP00360,Tesdornlines,Ulla Quenridge,Mid-market,Partner,73500,Closed lost,lost,No decision,Best case,,07/09/2025,13/10/2025,29/10/2025,0,,,,13/10/2025,yes
+OP00361,Kroonwaldfreight,Xan Stavley,Enterprise,Partner,130800,Closed lost,lost,Price,Pipeline,,08/09/2025,19/12/2025,12/12/2025,1,,,,19/12/2025,yes
+OP00362,Tessandfreight,Xan Stavley,Enterprise,Outbound,562800,Closed won,won,,Commit,,12/09/2025,20/03/2026,04/12/2025,3,,,,20/03/2026,yes
+OP00363,Walddornhaulage,Fia Wyndwick,Mid-market,Outbound,"63,300 €",Closed lost,lost,No real need,Pipeline,,13/09/2025,06/11/2025,12/11/2025,0,,,,06/11/2025,yes
+OP00364,Rivalagocargo,Yara Ulvford,Mid-market,Outbound,EUR 148400,Closed won,won,,Commit,,13/09/2025,16/11/2025,04/11/2025,1,,,,16/11/2025,yes
+OP00365,Rivamontlines,Vida Orrinwick,Mid-market,Outbound,104100,Closed won,won,,Commit,,15/09/2025,22/10/2025,17/11/2025,0,,,,22/10/2025,yes
+OP00366,Bergsandcargo,Yara Ulvford,Mid-market,Outbound,19500,Closed lost,lost,Too small,Commit,,15/09/2025,03/01/2026,12/11/2025,3,,,,03/01/2026,yes
+OP00367,Rivakroonfreight,Fenn Mabbhurst,Mid-market,Outbound,87000,Closed lost,lost,Lost to competitor,Pipeline,,16/09/2025,10/11/2025,18/11/2025,0,,,,10/11/2025,yes
+OP00368,Oostwaldcargo,Liro Nylden,Mid-market,Outbound,59100,Closed won,won,,Commit,,17/09/2025,13/12/2025,08/11/2025,2,,,,13/12/2025,yes
+OP00369,Portomarfreight,Yeso Stavford,Enterprise,Event,880100,Closed won,won,,Commit,,18/09/2025,08/01/2026,11/12/2025,1,,,,08/01/2026,yes
+OP00370,Oosttesfreight,Pell Raskridge,Enterprise,Outbound,224200,Closed lost,lost,No decision,Commit,,19/09/2025,29/12/2025,13/01/2026,0,,,,29/12/2025,yes
+OP00371,Rijteshaulage,Pell Raskridge,Enterprise,Partner,"1,226,300 €",Closed won,won,,Commit,,20/09/2025,09/02/2026,12/01/2026,2,,,,09/02/2026,yes
+OP00372,Brugrijhaulage,Xan Stavley,Enterprise,Outbound,2287100,Closed lost,lost,No decision,Pipeline,,21/09/2025,11/01/2026,19/01/2026,0,,,,11/01/2026,yes
+OP00373,Stadvelhaulage,Vida Orrinwick,Mid-market,Partner,60100,Closed lost,lost,Too small,Pipeline,,21/09/2025,12/12/2025,10/11/2025,2,,,,12/12/2025,yes
+OP00374,Montsandhaulage,Vida Orrinwick,Mid-market,Outbound,38100,Closed lost,lost,No decision,Pipeline,,22/09/2025,29/11/2025,20/11/2025,1,,,,29/11/2025,yes
+OP00375,Montmarcargo,Ulla Quenridge,Mid-market,Partner,"126,300 €",Closed lost,lost,Price,Pipeline,,23/09/2025,17/11/2025,11/11/2025,1,,,,17/11/2025,yes
+OP00376,Marholmspedition,Ulla Ivelwick,Enterprise,Inbound,321700,Closed lost,lost,No decision,Best case,,23/09/2025,24/05/2026,20/12/2025,5,,,,24/05/2026,yes
+OP00377,Oostrivahaulage,Sefa Ashworth,Mid-market,Outbound,72000,Closed won,won,,Commit,,27/09/2025,03/11/2025,16/11/2025,0,,,,03/11/2025,yes
+OP00378,Rijholmhaulage,Xan Stavley,Enterprise,Outbound,EUR 1095500,Closed won,won,,Commit,,27/09/2025,19/02/2026,23/01/2026,2,,,,19/02/2026,yes
+OP00379,Lindwaldlogistik,Hollis Falridge,Enterprise,Partner,"€1,955,900",Closed lost,lost,Timing,Pipeline,,28/09/2025,23/01/2026,23/01/2026,0,,,,23/01/2026,yes
+OP00380,Lagomarhaulage,Tove Lornstead,Mid-market,Partner,41100,Closed lost,lost,Out of scope,Best case,,29/09/2025,08/11/2025,20/11/2025,0,,,,08/11/2025,yes
+OP00381,Sandoosthaulage,Fenn Mabbhurst,Mid-market,Partner,78500,Closed lost,lost,Integration,Pipeline,,29/09/2025,21/11/2025,29/11/2025,0,,,,21/11/2025,yes
+OP00382,Fjordrivafreight,Vida Orrinwick,Mid-market,Outbound,"52,500 €",Closed won,won,,Commit,,29/09/2025,19/11/2025,21/11/2025,0,,,,19/11/2025,yes
+OP00383,Stadlindlogistik,Ulla Ivelwick,Enterprise,Outbound,EUR 1533500,Closed lost,lost,Lost to competitor,Pipeline,,30/09/2025,25/02/2026,08/01/2026,2,,,,25/02/2026,yes
+OP00384,Fjordkrooncargo,Liro Nylden,Mid-market,Outbound,"€130,100",Closed lost,lost,Integration,Commit,,30/09/2025,29/11/2025,28/11/2025,1,,,,29/11/2025,yes
+OP00385,Berglagologistik,Ulla Quenridge,Mid-market,Inbound,199000,Closed lost,lost,Lost to competitor,Pipeline,,30/09/2025,16/01/2026,16/11/2025,4,,,,16/01/2026,yes
+OP00386,Brugdornhaulage,Liro Nylden,Mid-market,Partner,101600,Closed lost,lost,Price,Pipeline,,01/10/2025,07/11/2025,17/11/2025,0,,,,07/11/2025,yes
+OP00387,Dornvelspedition,Fia Wyndwick,Mid-market,Outbound,21000,Closed lost,lost,Too small,Pipeline,,01/10/2025,26/11/2025,27/11/2025,0,,,,26/11/2025,yes
+OP00388,Marberglines,Pell Raskridge,Enterprise,Inbound,3476600,Closed lost,lost,Out of scope,Pipeline,,02/10/2025,07/07/2026,29/12/2025,7,,,,07/07/2026,yes
+OP00389,Oostfjordfreight,Tove Lornstead,Mid-market,Partner,108900,Closed lost,lost,Lost to competitor,Pipeline,,02/10/2025,06/01/2026,02/12/2025,2,,,,06/01/2026,yes
+OP00390,Holmportofreight,Sefa Ashworth,Mid-market,Outbound,142700,Closed won,won,,Commit,,04/10/2025,18/11/2025,03/12/2025,0,,,,18/11/2025,yes
+OP00391,Lindrijhaulage,Xan Stavley,Enterprise,Partner,"€1,121,300",Closed lost,lost,No real need,Best case,,04/10/2025,09/02/2026,30/01/2026,1,,,,09/02/2026,yes
+OP00392,Velberglogistik,Jem Ivelmore,Enterprise,Inbound,374600,Closed lost,lost,Integration,Best case,,05/10/2025,20/01/2026,16/01/2026,1,,,,20/01/2026,yes
+OP00393,Rijmarspedition,Jem Ivelmore,Enterprise,Outbound,"288,100 €",Closed won,won,,Commit,,05/10/2025,10/01/2026,06/01/2026,1,,,,10/01/2026,yes
+OP00394,Portovrachlines,Fenn Mabbhurst,Mid-market,Partner,41000,Closed lost,lost,Too small,Pipeline,,06/10/2025,29/11/2025,06/12/2025,0,,,,29/11/2025,yes
+OP00395,Sandbrugcargo,Yeso Stavford,Enterprise,Inbound,1267200,Closed lost,lost,Too small,Pipeline,,07/10/2025,27/02/2026,20/01/2026,1,,,,27/02/2026,yes
+OP00396,Holmlindcargo,Hollis Falridge,Enterprise,Partner,517100,Closed lost,lost,Lost to competitor,Pipeline,,08/10/2025,02/03/2026,31/01/2026,2,,,,02/03/2026,yes
+OP00397,Tesmarfreight,Fia Wyndwick,Mid-market,Partner,35300,Closed won,won,,Commit,,08/10/2025,17/01/2026,05/12/2025,2,,,,17/01/2026,yes
+OP00398,Rijoostlines,Yeso Stavford,Enterprise,Inbound,"€180,900",Closed lost,lost,Integration,Pipeline,,08/10/2025,19/12/2025,06/01/2026,0,,,,19/12/2025,yes
+OP00399,Dornmarhaulage,Yara Ulvford,Mid-market,Partner,29400,Closed lost,lost,Lost to competitor,Best case,,09/10/2025,19/12/2025,01/12/2025,1,,,,19/12/2025,yes
+OP00400,Fjordsandfreight,Yeso Stavford,Enterprise,Outbound,351100,Closed won,won,,Commit,,10/10/2025,26/11/2025,05/02/2026,0,,,,26/11/2025,yes
+OP00401,Waldrijlines,Yara Ulvford,Mid-market,Outbound,"€121,300",Closed lost,lost,Integration,Best case,,10/10/2025,09/11/2025,08/12/2025,0,,,,09/11/2025,yes
+OP00402,Dornwaldlines,Ulla Ivelwick,Enterprise,Outbound,387400,Closed lost,lost,Timing,Pipeline,,10/10/2025,24/01/2026,04/01/2026,1,,,,24/01/2026,yes
+OP00403,Dornsandhaulage,Vida Orrinwick,Mid-market,Partner,39000,Closed won,won,,Commit,,11/10/2025,01/01/2026,01/12/2025,2,,,,01/01/2026,yes
+OP00404,Sandportolines,Xan Stavley,Enterprise,Partner,401200,Closed lost,lost,Price,Pipeline,,11/10/2025,21/01/2026,21/01/2026,0,,,,21/01/2026,yes
+OP00405,Velmarshipping,Vida Orrinwick,Mid-market,Inbound,62100,Closed lost,lost,Integration,Pipeline,,11/10/2025,27/11/2025,29/11/2025,0,,,,27/11/2025,yes
+OP00406,Tesholmfreight,Pell Raskridge,Enterprise,Partner,254700,Closed lost,lost,Too small,Best case,,12/10/2025,02/02/2026,11/01/2026,2,,,,02/02/2026,yes
+OP00407,Brugholmlogistik,Ulla Quenridge,Mid-market,Inbound,86100,Closed lost,lost,No decision,Pipeline,,12/10/2025,18/12/2025,10/12/2025,1,,,,18/12/2025,yes
+OP00408,Tessandshipping,Fia Wyndwick,Mid-market,Outbound,62400,Closed lost,lost,Price,Pipeline,,13/10/2025,15/12/2025,18/12/2025,0,,,,15/12/2025,yes
+OP00409,Bergmarspedition,Fia Wyndwick,Mid-market,Inbound,EUR 120900,Closed lost,lost,No decision,Pipeline,,13/10/2025,07/12/2025,27/11/2025,1,,,,07/12/2025,yes
+OP00410,Waldmonthaulage,Liro Nylden,Mid-market,Outbound,EUR 288100,Closed lost,lost,Price,Best case,,14/10/2025,12/12/2025,19/12/2025,0,,,,12/12/2025,yes
+OP00411,Marfjordlines,Fia Wyndwick,Mid-market,Outbound,212100,Closed won,won,,Commit,,15/10/2025,14/01/2026,03/12/2025,3,,,,14/01/2026,yes
+OP00412,Kroonholmhaulage,Liro Nylden,Mid-market,Event,"124,400 €",Closed won,won,,Commit,,15/10/2025,29/01/2026,04/12/2025,3,,,,29/01/2026,yes
+OP00413,Montlagocargo,Sefa Ashworth,Mid-market,Partner,52000,Closed won,won,,Commit,,15/10/2025,23/01/2026,30/11/2025,2,,,,23/01/2026,yes
+OP00414,Sandbergshipping,Yara Ulvford,Mid-market,Outbound,93700,Closed won,won,,Commit,,16/10/2025,26/11/2025,04/12/2025,0,,,,26/11/2025,yes
+OP00415,Fjordholmhaulage,Liro Nylden,Mid-market,Outbound,"26,500 €",Closed lost,lost,Price,Pipeline,,17/10/2025,21/12/2025,21/12/2025,0,,,,21/12/2025,yes
+OP00416,Monttescargo,Sefa Ashworth,Mid-market,Event,104400,Closed won,won,,Commit,,18/10/2025,07/12/2025,10/12/2025,0,,,,07/12/2025,yes
+OP00417,Kroonmontcargo,Jem Ivelmore,Enterprise,Partner,934800,Closed won,won,,Commit,,21/10/2025,28/04/2026,31/01/2026,3,,,,28/04/2026,yes
+OP00418,Stadholmlogistik,Hollis Falridge,Enterprise,Outbound,1412300,Closed lost,lost,Lost to competitor,Pipeline,,21/10/2025,02/04/2026,31/01/2026,3,,,,02/04/2026,yes
+OP00419,Waldvelcargo,Xan Stavley,Enterprise,Partner,1525100,Closed won,won,,Commit,,22/10/2025,10/03/2026,13/01/2026,2,,,,10/03/2026,yes
+OP00420,Oostholmshipping,Vida Orrinwick,Mid-market,Event,66500,Closed lost,lost,Out of scope,Pipeline,,23/10/2025,17/12/2025,17/12/2025,0,,,,17/12/2025,yes
+OP00421,Lindvrachhaulage,Tove Lornstead,Mid-market,Partner,33600,Closed lost,lost,Lost to competitor,Best case,,25/10/2025,22/12/2025,24/12/2025,0,,,,22/12/2025,yes
+OP00422,Bergdornfreight,Yeso Stavford,Enterprise,Partner,647800,Closed lost,lost,Integration,Best case,,26/10/2025,12/03/2026,02/02/2026,2,,,,12/03/2026,yes
+OP00423,Rijstadfreight,Fia Wyndwick,Mid-market,Outbound,"€43,200",Closed lost,lost,No decision,Best case,,26/10/2025,13/12/2025,27/12/2025,0,,,,13/12/2025,yes
+OP00424,Oostdornhaulage,Tove Lornstead,Mid-market,Outbound,"48,200 €",Closed won,won,,Commit,,26/10/2025,21/03/2026,13/12/2025,4,,,,21/03/2026,yes
+OP00425,Tesfjordcargo,Yeso Stavford,Enterprise,Inbound,635500,Closed lost,lost,Integration,Pipeline,,26/10/2025,25/03/2026,03/02/2026,2,,,,25/03/2026,yes
+OP00426,Lagosandhaulage,Vida Orrinwick,Mid-market,Event,197300,Closed won,won,,Commit,,27/10/2025,31/12/2025,31/12/2025,0,,,,31/12/2025,yes
+OP00427,Montportofreight,Pell Raskridge,Enterprise,Partner,174800,Closed won,won,,Commit,,28/10/2025,13/01/2026,01/02/2026,0,,,,13/01/2026,yes
+OP00428,Tesvrachshipping,Vida Orrinwick,Mid-market,Outbound,153600,Closed lost,lost,Timing,Pipeline,,28/10/2025,16/12/2025,17/12/2025,0,,,,16/12/2025,yes
+OP00429,Dornmontlogistik,Yara Ulvford,Mid-market,Inbound,"€39,200",Closed lost,lost,No decision,Pipeline,,29/10/2025,20/12/2025,20/12/2025,0,,,,20/12/2025,yes
+OP00430,Velfjordlogistik,Sefa Ashworth,Mid-market,Outbound,EUR 45300,Closed lost,lost,Price,Pipeline,,29/10/2025,20/12/2025,16/12/2025,1,,,,20/12/2025,yes
+OP00431,Montbrugcargo,Jem Ivelmore,Enterprise,Event,1043700,Closed won,won,,Commit,,01/11/2025,25/03/2026,15/02/2026,2,,,,25/03/2026,yes
+OP00432,Sandbrugcargo,Yeso Stavford,Enterprise,Outbound,1145300,Closed lost,lost,Integration,Commit,,01/11/2025,26/01/2026,27/02/2026,0,,,,26/01/2026,yes
+OP00433,Rijbergshipping,Yeso Stavford,Enterprise,Outbound,2066800,Closed lost,lost,No real need,Commit,,02/11/2025,25/01/2026,07/02/2026,0,,,,25/01/2026,yes
+OP00434,Dornvelshipping,Jem Ivelmore,Enterprise,Inbound,2743400,Closed lost,lost,Too small,Commit,,02/11/2025,09/01/2026,09/02/2026,0,,,,09/01/2026,yes
+OP00435,Lagorijhaulage,Ulla Ivelwick,Enterprise,Partner,1555700,Closed lost,lost,Too small,Pipeline,,02/11/2025,13/02/2026,27/01/2026,2,,,,13/02/2026,yes
+OP00436,Kroonmontfreight,Fenn Mabbhurst,Mid-market,Event,25800,Closed lost,lost,No real need,Pipeline,,02/11/2025,14/12/2025,23/12/2025,0,,,,14/12/2025,yes
+OP00437,Dornportolines,Tove Lornstead,Mid-market,Inbound,"€146,800",Closed won,won,,Commit,,02/11/2025,04/12/2025,25/12/2025,0,,,,04/12/2025,yes
+OP00438,Vrachoostlines,Liro Nylden,Mid-market,Partner,165300,Closed won,won,,Commit,,03/11/2025,28/11/2025,02/01/2026,0,,,,28/11/2025,yes
+OP00439,Marportolines,Ulla Ivelwick,Enterprise,Partner,779400,Closed won,won,,Commit,,03/11/2025,15/05/2026,20/02/2026,3,,,,15/05/2026,yes
+OP00440,Waldbergshipping,Ulla Ivelwick,Enterprise,Partner,EUR 1107800,Closed won,won,,Commit,,04/11/2025,07/02/2026,09/02/2026,0,,,,07/02/2026,yes
+OP00441,Montbrugcargo,Jem Ivelmore,Enterprise,Inbound,2928100,Closed won,won,,Commit,,05/11/2025,28/01/2026,25/02/2026,0,,,,28/01/2026,yes
+OP00442,Oostberglines,Vida Orrinwick,Mid-market,Outbound,85800,Closed won,won,,Commit,,06/11/2025,31/12/2025,21/12/2025,1,,,,31/12/2025,yes
+OP00443,Kroonvelcargo,Fenn Mabbhurst,Mid-market,Outbound,39200,Closed won,won,,Commit,,07/11/2025,29/12/2025,27/12/2025,1,,,,29/12/2025,yes
+OP00444,Stadsandlines,Xan Stavley,Enterprise,Inbound,"€1,700,100",Closed won,won,,Commit,,08/11/2025,08/02/2026,12/02/2026,0,,,,08/02/2026,yes
+OP00445,Tesdorntransport,Ulla Quenridge,Mid-market,Outbound,142100,Closed lost,lost,Out of scope,Pipeline,,08/11/2025,11/01/2026,31/12/2025,1,,,,11/01/2026,yes
+OP00446,Rijoostcargo,Jem Ivelmore,Enterprise,Partner,1566600,Closed won,won,,Commit,,08/11/2025,06/04/2026,31/01/2026,2,,,,06/04/2026,yes
+OP00447,Holmvrachlines,Fia Wyndwick,Mid-market,Inbound,136100,Closed won,won,,Commit,,09/11/2025,02/02/2026,30/12/2025,1,,,,02/02/2026,yes
+OP00448,Monttesfreight,Liro Nylden,Mid-market,Partner,63900,Closed lost,lost,Timing,Pipeline,,10/11/2025,22/12/2025,07/01/2026,0,,,,22/12/2025,yes
+OP00449,Montoostlogistik,Ulla Quenridge,Mid-market,Inbound,50600,Closed lost,lost,Lost to competitor,Pipeline,,12/11/2025,22/01/2026,28/12/2025,1,,,,22/01/2026,yes
+OP00450,Holmvrachlines,Fia Wyndwick,Mid-market,Event,79900,Closed won,won,,Commit,,12/11/2025,23/12/2025,07/01/2026,0,,,,23/12/2025,yes
+OP00451,Rijbruglogistik,Pell Raskridge,Enterprise,Partner,614300,Closed lost,lost,Timing,Best case,,13/11/2025,06/03/2026,10/03/2026,0,,,,06/03/2026,yes
+OP00452,Sandrijlines,Fia Wyndwick,Mid-market,Outbound,49500,Closed won,won,,Commit,,14/11/2025,05/01/2026,05/01/2026,0,,,,05/01/2026,yes
+OP00453,Oostholmhaulage,Tove Lornstead,Mid-market,Inbound,50700,Closed won,won,,Commit,,15/11/2025,07/01/2026,14/01/2026,0,,,,07/01/2026,yes
+OP00454,Stadvelspedition,Fenn Mabbhurst,Mid-market,Event,39000,Closed won,won,,Commit,,16/11/2025,04/01/2026,17/01/2026,0,,,,04/01/2026,yes
+OP00455,Marvrachshipping,Fia Wyndwick,Mid-market,Inbound,EUR 175900,Closed won,won,,Commit,,17/11/2025,06/01/2026,02/01/2026,1,,,,06/01/2026,yes
+OP00456,Rivavelfreight,Yeso Stavford,Enterprise,Outbound,2834700,Closed won,won,,Commit,,17/11/2025,15/02/2026,17/03/2026,0,,,,15/02/2026,yes
+OP00457,Rijstadfreight,Fia Wyndwick,Mid-market,Partner,57900,Closed lost,lost,Too small,Best case,,17/11/2025,02/01/2026,05/01/2026,0,,,,02/01/2026,yes
+OP00458,Rivalindfreight,Tove Lornstead,Mid-market,Partner,"€28,500",Closed lost,lost,Price,Pipeline,,18/11/2025,15/01/2026,10/01/2026,1,,,,15/01/2026,yes
+OP00459,Oostdornshipping,Liro Nylden,Mid-market,Event,42400,Closed lost,lost,Too small,Best case,,20/11/2025,07/01/2026,20/01/2026,0,,,,07/01/2026,yes
+OP00460,Berglagocargo,Yara Ulvford,Mid-market,Partner,235300,Closed lost,lost,Timing,Pipeline,,20/11/2025,30/01/2026,17/01/2026,1,,,,30/01/2026,yes
+OP00461,Marvrachhaulage,Sefa Ashworth,Mid-market,Partner,91500,Closed lost,lost,Lost to competitor,Commit,,21/11/2025,25/01/2026,19/01/2026,1,,,,25/01/2026,yes
+OP00462,Rivadornhaulage,Hollis Falridge,Enterprise,Outbound,EUR 436200,Closed lost,lost,Price,Pipeline,,22/11/2025,19/03/2026,01/03/2026,1,,,,19/03/2026,yes
+OP00463,Veloostlogistik,Yara Ulvford,Mid-market,Partner,288300,Closed won,won,,Commit,,22/11/2025,10/02/2026,20/01/2026,1,,,,10/02/2026,yes
+OP00464,Montstadlines,Xan Stavley,Enterprise,Inbound,194600,Closed won,won,,Commit,,22/11/2025,28/02/2026,20/02/2026,1,,,,28/02/2026,yes
+OP00465,Tesrivahaulage,Fia Wyndwick,Mid-market,Inbound,"157,600 €",Closed won,won,,Commit,,23/11/2025,09/01/2026,24/01/2026,0,,,,09/01/2026,yes
+OP00466,Rivasandlines,Tove Lornstead,Mid-market,Partner,51500,Closed lost,lost,Integration,Pipeline,,24/11/2025,28/12/2025,13/01/2026,0,,,,28/12/2025,yes
+OP00467,Sandvrachlines,Jem Ivelmore,Enterprise,Event,"€336,700",Closed lost,lost,Out of scope,Best case,,25/11/2025,20/03/2026,18/03/2026,1,,,,20/03/2026,yes
+OP00468,Maroostspedition,Sefa Ashworth,Mid-market,Partner,21000,Closed won,won,,Commit,,25/11/2025,01/02/2026,10/01/2026,1,,,,01/02/2026,yes
+OP00469,Sandoostcargo,Fia Wyndwick,Mid-market,Inbound,205600,Closed won,won,,Commit,,26/11/2025,27/12/2025,15/01/2026,0,,,,27/12/2025,yes
+OP00470,Dornsandlines,Jem Ivelmore,Enterprise,Inbound,EUR 169800,Closed lost,lost,No decision,Pipeline,,29/11/2025,21/03/2026,16/03/2026,1,,,,21/03/2026,yes
+OP00471,Kroonwaldfreight,Xan Stavley,Enterprise,Partner,221000,Closed won,won,,Commit,,30/11/2025,21/04/2026,28/03/2026,1,,,,21/04/2026,yes
+OP00472,Lagolindshipping,Vida Orrinwick,Mid-market,Outbound,295200,Closed lost,lost,Lost to competitor,Pipeline,,30/11/2025,12/01/2026,01/02/2026,0,,,,12/01/2026,yes
+OP00473,Oostholmlines,Ulla Quenridge,Mid-market,Outbound,143600,Closed won,won,,Commit,,30/11/2025,13/02/2026,02/02/2026,1,,,,13/02/2026,yes
+OP00474,Marberglines,Pell Raskridge,Enterprise,Partner,2332400,Closed won,won,,Commit,,01/12/2025,08/05/2026,23/03/2026,3,,,,08/05/2026,yes
+OP00475,Oostberghaulage,Tove Lornstead,Mid-market,Outbound,54900,Closed lost,lost,Timing,Pipeline,,01/12/2025,29/01/2026,17/01/2026,1,,,,29/01/2026,yes
+OP00476,Waldrijlogistik,Fia Wyndwick,Mid-market,Outbound,155400,Closed won,won,,Commit,,02/12/2025,06/02/2026,06/02/2026,0,,,,06/02/2026,yes
+OP00477,Stadholmlogistik,Hollis Falridge,Enterprise,Partner,1102200,Closed lost,lost,No decision,Commit,,03/12/2025,16/04/2026,12/03/2026,2,,,,16/04/2026,yes
+OP00478,Brugoostcargo,Tove Lornstead,Mid-market,Outbound,210000,Closed won,won,,Commit,,04/12/2025,26/01/2026,06/02/2026,0,,,,26/01/2026,yes
+OP00479,Rijstadlines,Ulla Quenridge,Mid-market,Outbound,65400,Closed lost,lost,Too small,Best case,,05/12/2025,12/02/2026,06/02/2026,1,,,,12/02/2026,yes
+OP00480,Lagokroonlines,Ulla Quenridge,Mid-market,Outbound,56900,Closed won,won,,Commit,,05/12/2025,31/01/2026,20/01/2026,1,,,,31/01/2026,yes
+OP00481,Vrachteslogistik,Tove Lornstead,Mid-market,Partner,"181,700 €",Closed lost,lost,Lost to competitor,Pipeline,,05/12/2025,12/02/2026,07/02/2026,1,,,,12/02/2026,yes
+OP00482,Lagomarlines,Yeso Stavford,Enterprise,Outbound,"640,800 €",Closed won,won,,Commit,,06/12/2025,02/05/2026,30/03/2026,1,,,,02/05/2026,yes
+OP00483,Kroonsandhaulage,Vida Orrinwick,Mid-market,Outbound,28200,Closed won,won,,Commit,,06/12/2025,01/02/2026,21/01/2026,1,,,,01/02/2026,yes
+OP00484,Bergvelhaulage,Yara Ulvford,Mid-market,Outbound,52200,Closed won,won,,Commit,,06/12/2025,20/01/2026,25/01/2026,0,,,,20/01/2026,yes
+OP00485,Rivaportocargo,Sefa Ashworth,Mid-market,Outbound,168300,Closed won,won,,Commit,,07/12/2025,21/02/2026,24/01/2026,2,,,,21/02/2026,yes
+OP00486,Lagovelshipping,Ulla Ivelwick,Enterprise,Partner,249200,Closed lost,lost,Integration,Best case,,07/12/2025,03/07/2026,05/03/2026,6,,,,03/07/2026,yes
+OP00487,Walddorncargo,Ulla Ivelwick,Enterprise,Partner,1210600,Closed lost,lost,Integration,Pipeline,,07/12/2025,11/03/2026,01/03/2026,1,,,,11/03/2026,yes
+OP00488,Fjordoosthaulage,Tove Lornstead,Mid-market,Outbound,80000,Closed lost,lost,No real need,Best case,,11/12/2025,09/02/2026,08/02/2026,1,,,,09/02/2026,yes
+OP00489,Kroonlindcargo,Ulla Ivelwick,Enterprise,Outbound,1053100,Closed lost,lost,Price,Best case,,12/12/2025,12/04/2026,28/03/2026,1,,,,12/04/2026,yes
+OP00490,Vrachtesshipping,Pell Raskridge,Enterprise,Partner,320600,Closed lost,lost,No decision,Pipeline,,13/12/2025,30/05/2026,15/03/2026,4,,,,30/05/2026,yes
+OP00491,Lagodorncargo,Ulla Quenridge,Mid-market,Outbound,"46,500 €",Closed won,won,,Commit,,13/12/2025,22/02/2026,10/02/2026,1,,,,22/02/2026,yes
+OP00492,Holmportohaulage,Pell Raskridge,Enterprise,Partner,EUR 667100,Closed lost,lost,Lost to competitor,Pipeline,,13/12/2025,16/04/2026,26/03/2026,1,,,,16/04/2026,yes
+OP00493,Oostwaldcargo,Liro Nylden,Mid-market,Inbound,82900,Closed won,won,,Commit,,13/12/2025,28/01/2026,01/02/2026,0,,,,28/01/2026,yes
+OP00494,Montmarhaulage,Vida Orrinwick,Mid-market,Partner,30200,Closed lost,lost,No real need,Pipeline,,13/12/2025,18/02/2026,06/02/2026,1,,,,18/02/2026,yes
+OP00495,Kroonsandlines,Jem Ivelmore,Enterprise,Outbound,462300,Closed won,won,,Commit,,14/12/2025,20/06/2026,04/04/2026,3,,,,20/06/2026,yes
+OP00496,Rijtesspedition,Hollis Falridge,Enterprise,Partner,326900,Closed won,won,,Commit,,14/12/2025,23/05/2026,31/03/2026,3,,,,23/05/2026,yes
+OP00497,Lindportolines,Fenn Mabbhurst,Mid-market,Partner,136900,Closed won,won,,Commit,,16/12/2025,30/01/2026,15/02/2026,0,,,,30/01/2026,yes
+OP00498,Tesvrachfreight,Vida Orrinwick,Mid-market,Outbound,"90,800 €",Closed lost,lost,No decision,Pipeline,,16/12/2025,21/03/2026,14/02/2026,3,,,,21/03/2026,yes
+OP00499,Dornkroonlines,Jem Ivelmore,Enterprise,Inbound,450800,Closed won,won,,Commit,,16/12/2025,23/03/2026,31/03/2026,0,,,,23/03/2026,yes
+OP00500,Lindmarcargo,Jem Ivelmore,Enterprise,Inbound,385400,Closed lost,lost,No decision,Pipeline,,16/12/2025,23/04/2026,14/04/2026,1,,,,23/04/2026,yes
+OP00501,Waldrivafreight,Fenn Mabbhurst,Mid-market,Inbound,64900,Closed lost,lost,No real need,Pipeline,,18/12/2025,14/01/2026,09/02/2026,0,,,,14/01/2026,yes
+OP00502,Stadlindlines,Pell Raskridge,Enterprise,Partner,"1,237,000 €",Closed lost,lost,Timing,Pipeline,,18/12/2025,22/03/2026,28/03/2026,0,,,,22/03/2026,yes
+OP00503,Stadvelshipping,Hollis Falridge,Enterprise,Partner,318900,Closed lost,lost,Lost to competitor,Pipeline,,20/12/2025,31/05/2026,11/04/2026,3,,,,31/05/2026,yes
+OP00504,Rivaoostlogistik,Ulla Ivelwick,Enterprise,Partner,1154000,Closed lost,lost,Price,Best case,,21/12/2025,02/06/2026,14/03/2026,3,,,,02/06/2026,yes
+OP00505,Fjordbergfreight,Liro Nylden,Mid-market,Partner,26800,Closed lost,lost,No real need,Pipeline,,22/12/2025,16/02/2026,19/02/2026,0,,,,16/02/2026,yes
+OP00506,Vellagolines,Fia Wyndwick,Mid-market,Outbound,EUR 107900,Closed lost,lost,Timing,Pipeline,,27/12/2025,10/03/2026,14/02/2026,2,,,,10/03/2026,yes
+OP00507,Lagofjordfreight,Jem Ivelmore,Enterprise,Partner,2258600,Closed lost,lost,No decision,Pipeline,,28/12/2025,02/05/2026,03/04/2026,2,,,,02/05/2026,yes
+OP00508,Sandtescargo,Fenn Mabbhurst,Mid-market,Inbound,EUR 168500,Closed lost,lost,Integration,Pipeline,,28/12/2025,04/03/2026,13/02/2026,1,,,,04/03/2026,yes
+OP00509,Marfjordlines,Fia Wyndwick,Mid-market,Event,213300,Closed lost,lost,Timing,Pipeline,,29/12/2025,13/02/2026,12/02/2026,1,,,,13/02/2026,yes
+OP00510,Portorivafreight,Yeso Stavford,Enterprise,Outbound,1176100,Closed lost,lost,Timing,Pipeline,,29/12/2025,20/06/2026,02/04/2026,4,,,,20/06/2026,yes
+OP00511,Waldmontlogistik,Hollis Falridge,Enterprise,Outbound,323600,Closed lost,lost,Integration,Best case,,30/12/2025,06/06/2026,21/04/2026,2,,,,06/06/2026,yes
+OP00512,Bruglagolines,Pell Raskridge,Enterprise,Outbound,734700,Closed lost,lost,Timing,Best case,,31/12/2025,22/04/2026,28/03/2026,1,,,,22/04/2026,yes
+OP00513,Dorntesshipping,Hollis Falridge,Enterprise,Inbound,EUR 1472700,Closed won,won,,Commit,,01/01/2026,01/05/2026,22/04/2026,1,,,,01/05/2026,yes
+OP00514,Rivamarhaulage,Sefa Ashworth,Mid-market,Outbound,104600,Closed won,won,,Commit,,01/01/2026,07/03/2026,20/02/2026,1,,,,07/03/2026,yes
+OP00515,Waldvelspedition,Yara Ulvford,Mid-market,Outbound,73800,Closed won,won,,Commit,,01/01/2026,25/02/2026,19/02/2026,1,,,,25/02/2026,yes
+OP00516,Rivaberghaulage,Jem Ivelmore,Enterprise,Outbound,"866,900 €",Closed lost,lost,No real need,Best case,,03/01/2026,19/04/2026,05/04/2026,1,,,,19/04/2026,yes
+OP00517,Sandvellines,Fia Wyndwick,Mid-market,Outbound,123800,Closed lost,lost,Out of scope,Pipeline,,03/01/2026,21/02/2026,20/02/2026,1,,,,21/02/2026,yes
+OP00518,Ooststadlogistik,Sefa Ashworth,Mid-market,Partner,"40,500 €",Closed lost,lost,No decision,Best case,,03/01/2026,21/01/2026,08/03/2026,0,,,,21/01/2026,yes
+OP00519,Oostsandfreight,Yeso Stavford,Enterprise,Inbound,EUR 1707300,Closed lost,lost,No real need,Pipeline,,04/01/2026,27/03/2026,09/04/2026,0,,,,27/03/2026,yes
+OP00520,Rivaholmfreight,Ulla Quenridge,Mid-market,Inbound,EUR 44500,Closed lost,lost,Price,Pipeline,,04/01/2026,07/02/2026,07/03/2026,0,,,,07/02/2026,yes
+OP00521,Waldstadlogistik,Fenn Mabbhurst,Mid-market,Inbound,95200,Closed won,won,,Commit,,04/01/2026,14/02/2026,20/02/2026,0,,,,14/02/2026,yes
+OP00522,Oostfjordfreight,Tove Lornstead,Mid-market,Partner,51100,Closed won,won,,Commit,,05/01/2026,04/03/2026,06/03/2026,0,,,,04/03/2026,yes
+OP00523,Walddornhaulage,Fia Wyndwick,Mid-market,Inbound,27500,Closed lost,lost,Too small,Pipeline,,05/01/2026,18/03/2026,09/03/2026,1,,,,18/03/2026,yes
+OP00524,Stadmartransport,Sefa Ashworth,Mid-market,Outbound,164100,Closed lost,lost,No decision,Pipeline,,06/01/2026,06/03/2026,20/02/2026,1,,,,06/03/2026,yes
+OP00525,Tessandhaulage,Fenn Mabbhurst,Mid-market,Inbound,65900,Closed won,won,,Commit,,07/01/2026,27/02/2026,10/03/2026,0,,,,27/02/2026,yes
+OP00526,Dorntesshipping,Hollis Falridge,Enterprise,Outbound,2172800,Closed lost,lost,Timing,Pipeline,,08/01/2026,31/03/2026,05/04/2026,0,,,,31/03/2026,yes
+OP00527,Fjordvelcargo,Liro Nylden,Mid-market,Inbound,225500,Closed won,won,,Commit,,08/01/2026,01/03/2026,10/03/2026,0,,,,01/03/2026,yes
+OP00528,Vrachoostfreight,Jem Ivelmore,Enterprise,Event,310000,Closed lost,lost,Out of scope,Best case,,09/01/2026,26/04/2026,05/04/2026,1,,,,26/04/2026,yes
+OP00529,Portomarhaulage,Fenn Mabbhurst,Mid-market,Outbound,129400,Closed lost,lost,Price,Commit,,09/01/2026,09/03/2026,14/03/2026,0,,,,09/03/2026,yes
+OP00530,Marlagospedition,Ulla Ivelwick,Enterprise,Outbound,1952200,Closed won,won,,Commit,,09/01/2026,10/05/2026,18/04/2026,1,,,,10/05/2026,yes
+OP00531,Marbrugspedition,Yara Ulvford,Mid-market,Partner,EUR 102700,Closed won,won,,Commit,,10/01/2026,15/04/2026,03/03/2026,2,,,,15/04/2026,yes
+OP00532,Dornvelspedition,Fia Wyndwick,Mid-market,Outbound,46200,Closed lost,lost,No decision,Pipeline,,11/01/2026,04/05/2026,17/03/2026,2,,,,04/05/2026,yes
+OP00533,Rivarijhaulage,Fia Wyndwick,Mid-market,Inbound,"€50,300",Closed won,won,,Commit,,13/01/2026,11/03/2026,10/03/2026,1,,,,11/03/2026,yes
+OP00534,Staddornfreight,Tove Lornstead,Mid-market,Outbound,26400,Closed lost,lost,Lost to competitor,Pipeline,,14/01/2026,08/02/2026,07/03/2026,0,,,,08/02/2026,yes
+OP00535,Holmberghaulage,Liro Nylden,Mid-market,Partner,167100,Closed lost,lost,Out of scope,Pipeline,,15/01/2026,18/04/2026,11/03/2026,2,,,,18/04/2026,yes
+OP00536,Waldvelcargo,Xan Stavley,Enterprise,Outbound,"€1,406,200",Closed won,won,,Commit,,16/01/2026,25/07/2026,08/05/2026,3,,,,25/07/2026,yes
+OP00537,Lagofjordcargo,Fenn Mabbhurst,Mid-market,Outbound,91000,Closed lost,lost,Too small,Pipeline,,18/01/2026,14/06/2026,18/03/2026,4,,,,14/06/2026,yes
+OP00538,Berglindshipping,Yara Ulvford,Mid-market,Outbound,133000,Closed won,won,,Commit,,18/01/2026,05/05/2026,14/03/2026,2,,,,05/05/2026,yes
+OP00539,Tesbrugtransport,Fenn Mabbhurst,Mid-market,Partner,253700,Closed lost,lost,No decision,Best case,,18/01/2026,19/03/2026,23/03/2026,0,,,,19/03/2026,yes
+OP00540,Fjordtescargo,Jem Ivelmore,Enterprise,Partner,2120400,Closed lost,lost,Price,Best case,,20/01/2026,17/04/2026,19/05/2026,0,,,,17/04/2026,yes
+OP00541,Lagofjordcargo,Fenn Mabbhurst,Mid-market,Event,81800,Closed lost,lost,Integration,Pipeline,,21/01/2026,21/04/2026,25/03/2026,2,,,,21/04/2026,yes
+OP00542,Rivamontlines,Vida Orrinwick,Mid-market,Inbound,101900,Closed lost,lost,Price,Pipeline,,22/01/2026,16/03/2026,18/03/2026,0,,,,16/03/2026,yes
+OP00543,Tesstadshipping,Yara Ulvford,Mid-market,Partner,EUR 147800,Closed lost,lost,Timing,Best case,,23/01/2026,12/03/2026,20/03/2026,0,,,,12/03/2026,yes
+OP00544,Lagoteslines,Liro Nylden,Mid-market,Outbound,50300,Closed lost,lost,Timing,Best case,,23/01/2026,23/03/2026,23/03/2026,0,,,,23/03/2026,yes
+OP00545,Oostrijtransport,Pell Raskridge,Enterprise,Inbound,3092200,Closed lost,lost,Timing,Commit,,24/01/2026,01/07/2026,06/05/2026,3,,,,01/07/2026,yes
+OP00546,Stadrivashipping,Yeso Stavford,Enterprise,Partner,416100,Closed won,won,,Commit,,24/01/2026,09/04/2026,06/05/2026,0,,,,09/04/2026,yes
+OP00547,Kroonwaldfreight,Xan Stavley,Enterprise,Outbound,154500,Closed lost,lost,Integration,Pipeline,,26/01/2026,22/06/2026,14/05/2026,2,,,,22/06/2026,yes
+OP00548,Brugvrachcargo,Tove Lornstead,Mid-market,Inbound,24300,Closed lost,lost,Too small,Pipeline,,26/01/2026,16/04/2026,29/03/2026,1,,,,16/04/2026,yes
+OP00549,Velbrugspedition,Liro Nylden,Mid-market,Partner,151500,Closed won,won,,Commit,,27/01/2026,08/03/2026,01/04/2026,0,,,,08/03/2026,yes
+OP00550,Holmfjordfreight,Vida Orrinwick,Mid-market,Partner,218400,Closed won,won,,Commit,,28/01/2026,26/03/2026,28/03/2026,0,,,,26/03/2026,yes
+OP00551,Sandvrachlines,Jem Ivelmore,Enterprise,Outbound,937600,Closed lost,lost,No decision,Pipeline,,28/01/2026,05/06/2026,07/05/2026,1,,,,05/06/2026,yes
+OP00552,Lagoholmlogistik,Yara Ulvford,Mid-market,Event,115000,Closed won,won,,Commit,,28/01/2026,26/02/2026,22/03/2026,0,,,,26/02/2026,yes
+OP00553,Fjordstadlines,Vida Orrinwick,Mid-market,Outbound,142300,Closed won,won,,Commit,,28/01/2026,09/04/2026,16/03/2026,2,,,,09/04/2026,yes
+OP00554,Holmberghaulage,Liro Nylden,Mid-market,Partner,113700,Closed lost,lost,Integration,Pipeline,,28/01/2026,15/04/2026,22/03/2026,1,,,,15/04/2026,yes
+OP00555,Velholmtransport,Ulla Ivelwick,Enterprise,Outbound,"1,658,100 €",Closed lost,lost,Too small,Pipeline,,29/01/2026,04/05/2026,12/05/2026,0,,,,04/05/2026,yes
+OP00556,Holmbrugshipping,Ulla Quenridge,Mid-market,Inbound,"118,900 €",Closed won,won,,Commit,,29/01/2026,27/03/2026,03/04/2026,0,,,,27/03/2026,yes
+OP00557,Rijstadcargo,Liro Nylden,Mid-market,Inbound,55800,Closed lost,lost,No real need,Pipeline,,30/01/2026,19/03/2026,02/04/2026,0,,,,19/03/2026,yes
+OP00558,Oostsandlines,Ulla Ivelwick,Enterprise,Outbound,1138000,Closed won,won,,Commit,,31/01/2026,15/06/2026,03/05/2026,2,,,,15/06/2026,yes
+OP00559,Sandbruglines,Liro Nylden,Mid-market,Inbound,61400,Closed lost,lost,Lost to competitor,Pipeline,,31/01/2026,07/05/2026,21/03/2026,2,,,,07/05/2026,yes
+OP00560,Rivaberglines,Vida Orrinwick,Mid-market,Partner,97800,Closed lost,lost,Integration,Pipeline,,06/02/2026,28/04/2026,07/04/2026,1,,,,28/04/2026,yes
+OP00561,Sandbruglines,Liro Nylden,Mid-market,Inbound,55500,Closed lost,lost,Lost to competitor,Pipeline,,06/02/2026,10/04/2026,12/04/2026,0,,,,10/04/2026,yes
+OP00562,Holmstadlogistik,Vida Orrinwick,Mid-market,Event,"€103,900",Closed lost,lost,Lost to competitor,Pipeline,,06/02/2026,19/04/2026,23/03/2026,2,,,,19/04/2026,yes
+OP00563,Rijvrachfreight,Ulla Quenridge,Mid-market,Outbound,220400,Closed lost,lost,Price,Pipeline,,14/02/2026,08/05/2026,10/04/2026,2,,,,08/05/2026,yes
+OP00564,Tesbruglines,Hollis Falridge,Enterprise,Outbound,2045900,Closed lost,lost,Too small,Pipeline,,16/02/2026,12/05/2026,16/06/2026,0,,,,12/05/2026,yes
+OP00565,Holmberghaulage,Liro Nylden,Mid-market,Outbound,252500,Closed won,won,,Commit,,16/02/2026,27/03/2026,18/04/2026,0,,,,27/03/2026,yes
+OP00566,Rivalagohaulage,Yeso Stavford,Enterprise,Outbound,625500,Closed won,won,,Commit,,16/02/2026,03/08/2026,27/05/2026,3,,,,03/08/2026,yes
+OP00567,Sandteshaulage,Ulla Ivelwick,Enterprise,Partner,551700,Closed lost,lost,Integration,Pipeline,,17/02/2026,09/05/2026,16/06/2026,0,,,,09/05/2026,yes
+OP00568,Kroonmontcargo,Jem Ivelmore,Enterprise,Inbound,466700,Closed won,won,,Commit,,18/02/2026,08/07/2026,09/06/2026,1,,,,08/07/2026,yes
+OP00569,Velportofreight,Jem Ivelmore,Enterprise,Outbound,672000,Closed lost,lost,Out of scope,Commit,,18/02/2026,16/05/2026,20/05/2026,0,,,,16/05/2026,yes
+OP00570,Kroonrijlines,Jem Ivelmore,Enterprise,Partner,1447600,Closed lost,lost,Integration,Best case,,19/02/2026,27/05/2026,17/05/2026,1,,,,27/05/2026,yes
+OP00571,Lagoteslines,Liro Nylden,Mid-market,Partner,148900,Closed lost,lost,Integration,Pipeline,,19/02/2026,05/04/2026,14/04/2026,0,,,,05/04/2026,yes
+OP00572,Lagolindlogistik,Hollis Falridge,Enterprise,Inbound,1114900,Closed lost,lost,No real need,Pipeline,,19/02/2026,11/07/2026,07/06/2026,2,,,,11/07/2026,yes
+OP00573,Montrivafreight,Hollis Falridge,Enterprise,Event,868900,Closed won,won,,Commit,,19/02/2026,06/06/2026,26/05/2026,1,,,,06/06/2026,yes
+OP00574,Kroonmontfreight,Fenn Mabbhurst,Mid-market,Partner,"34,600 €",Closed lost,lost,Too small,Best case,,21/02/2026,14/04/2026,20/04/2026,0,,,,14/04/2026,yes
+OP00575,Fjordvellogistik,Ulla Quenridge,Mid-market,Inbound,70600,Closed lost,lost,Out of scope,Pipeline,,22/02/2026,17/04/2026,10/04/2026,1,,,,17/04/2026,yes
+OP00576,Lagostadfreight,Ulla Quenridge,Mid-market,Partner,"€35,400",Closed lost,lost,Integration,Commit,,23/02/2026,19/06/2026,23/04/2026,4,,,,19/06/2026,yes
+OP00577,Bruglagohaulage,Yeso Stavford,Enterprise,Partner,1912100,Closed lost,lost,Out of scope,Pipeline,,24/02/2026,30/06/2026,21/06/2026,1,,,,30/06/2026,yes
+OP00578,Velwaldlines,Pell Raskridge,Enterprise,Outbound,741900,Closed won,won,,Commit,,24/02/2026,04/06/2026,15/06/2026,0,,,,04/06/2026,yes
+OP00579,Kroonbergcargo,Sefa Ashworth,Mid-market,Partner,EUR 51500,Closed lost,lost,Integration,Pipeline,,25/02/2026,15/05/2026,11/04/2026,1,,,,15/05/2026,yes
+OP00580,Velmarshipping,Vida Orrinwick,Mid-market,Outbound,EUR 76600,Closed won,won,,Commit,,25/02/2026,28/04/2026,28/04/2026,0,,,,28/04/2026,yes
+OP00581,Tesholmspedition,Vida Orrinwick,Mid-market,Outbound,162900,Closed won,won,,Commit,,26/02/2026,13/04/2026,14/04/2026,0,,,,13/04/2026,yes
+OP00582,Marvrachshipping,Fia Wyndwick,Mid-market,Partner,151900,Closed lost,lost,Timing,Pipeline,,26/02/2026,23/05/2026,02/05/2026,2,,,,23/05/2026,yes
+OP00583,Velportofreight,Jem Ivelmore,Enterprise,Event,642400,Closed won,won,,Commit,,26/02/2026,14/08/2026,26/06/2026,2,,,,14/08/2026,yes
+OP00584,Velsandhaulage,Sefa Ashworth,Mid-market,Outbound,124000,Closed won,won,,Commit,,27/02/2026,23/05/2026,15/04/2026,2,,,,23/05/2026,yes
+OP00585,Velholmcargo,Yara Ulvford,Mid-market,Outbound,55200,Closed won,won,,Commit,,27/02/2026,18/04/2026,30/04/2026,0,,,,18/04/2026,yes
+OP00586,Teswaldcargo,Ulla Quenridge,Mid-market,Outbound,83000,Closed won,won,,Commit,,27/02/2026,24/04/2026,28/04/2026,0,,,,24/04/2026,yes
+OP00587,Holmteslogistik,Tove Lornstead,Mid-market,Outbound,85000,Closed lost,lost,Lost to competitor,Best case,,27/02/2026,26/04/2026,13/04/2026,1,,,,26/04/2026,yes
+OP00588,Dornsandhaulage,Vida Orrinwick,Mid-market,Outbound,18300,Closed lost,lost,Too small,Best case,,02/03/2026,17/04/2026,19/04/2026,0,,,,17/04/2026,yes
+OP00589,Dornwaldlines,Ulla Ivelwick,Enterprise,Event,640600,Closed lost,lost,No decision,Pipeline,,02/03/2026,08/05/2026,24/06/2026,0,,,,08/05/2026,yes
+OP00590,Oostsandlines,Ulla Ivelwick,Enterprise,Outbound,680900,Closed won,won,,Commit,,03/03/2026,20/07/2026,15/06/2026,1,,,,20/07/2026,yes
+OP00591,Rijmonttransport,Jem Ivelmore,Enterprise,Event,290900,Closed lost,lost,Lost to competitor,Pipeline,,03/03/2026,15/06/2026,09/06/2026,1,,,,15/06/2026,yes
+OP00592,Velwaldtransport,Yeso Stavford,Enterprise,Partner,3191500,Closed lost,lost,Out of scope,Pipeline,,04/03/2026,27/06/2026,28/05/2026,1,,,,27/06/2026,yes
+OP00593,Teskroonlines,Xan Stavley,Enterprise,Outbound,153700,Closed lost,lost,Timing,Best case,,04/03/2026,30/04/2026,13/06/2026,0,,,,30/04/2026,yes
+OP00594,Dornholmhaulage,Ulla Ivelwick,Enterprise,Outbound,150200,Closed lost,lost,Too small,Pipeline,,04/03/2026,15/06/2026,05/06/2026,1,,,,15/06/2026,yes
+OP00595,Lagotesfreight,Xan Stavley,Enterprise,Event,477900,Closed lost,lost,Out of scope,Pipeline,,07/03/2026,27/05/2026,30/05/2026,0,,,,27/05/2026,yes
+OP00596,Rijholmlines,Liro Nylden,Mid-market,Partner,141100,Closed lost,lost,Too small,Pipeline,,07/03/2026,11/06/2026,10/05/2026,1,,,,11/06/2026,yes
+OP00597,Lagolindlogistik,Hollis Falridge,Enterprise,Inbound,1212400,Closed lost,lost,Price,Pipeline,,07/03/2026,29/06/2026,04/06/2026,2,,,,29/06/2026,yes
+OP00598,Oostholmshipping,Vida Orrinwick,Mid-market,Inbound,77700,Closed won,won,,Commit,,09/03/2026,28/04/2026,26/04/2026,1,,,,28/04/2026,yes
+OP00599,Dornbrughaulage,Pell Raskridge,Enterprise,Partner,287500,Closed won,won,,Commit,,09/03/2026,25/08/2026,01/06/2026,3,,,,25/08/2026,yes
+OP00600,Rivalindlogistik,Ulla Ivelwick,Enterprise,Outbound,210200,Closed lost,lost,Lost to competitor,Pipeline,,09/03/2026,18/10/2026,10/06/2026,5,,,,18/10/2026,yes
+OP00601,Montberglines,Yara Ulvford,Mid-market,Partner,26500,Closed lost,lost,No real need,Pipeline,,09/03/2026,05/05/2026,10/05/2026,0,,,,05/05/2026,yes
+OP00602,Portolagohaulage,Tove Lornstead,Mid-market,Outbound,86500,Closed lost,lost,Lost to competitor,Pipeline,,10/03/2026,27/04/2026,07/05/2026,0,,,,27/04/2026,yes
+OP00603,Holmstadfreight,Jem Ivelmore,Enterprise,Outbound,1376700,Closed lost,lost,Out of scope,Pipeline,,10/03/2026,04/07/2026,16/06/2026,2,,,,04/07/2026,yes
+OP00604,Vrachteshaulage,Xan Stavley,Enterprise,Event,219000,Closed won,won,,Commit,,10/03/2026,31/08/2026,05/06/2026,4,,,,31/08/2026,yes
+OP00605,Tesrijshipping,Liro Nylden,Mid-market,Outbound,34900,Closed won,won,,Commit,,10/03/2026,12/04/2026,01/05/2026,0,,,,12/04/2026,yes
+OP00606,Montrijtransport,Ulla Quenridge,Mid-market,Partner,36100,Closed lost,lost,Lost to competitor,Commit,,11/03/2026,06/05/2026,12/05/2026,0,,,,06/05/2026,yes
+OP00607,Montbrugfreight,Jem Ivelmore,Enterprise,Outbound,1317400,Closed lost,lost,Price,Best case,,11/03/2026,09/08/2026,10/06/2026,3,,,,09/08/2026,yes
+OP00608,Lagolindhaulage,Fenn Mabbhurst,Mid-market,Inbound,35600,Closed lost,lost,Out of scope,Best case,,12/03/2026,22/05/2026,27/04/2026,2,,,,22/05/2026,yes
+OP00609,Lagomarhaulage,Tove Lornstead,Mid-market,Partner,35900,Closed lost,lost,Out of scope,Best case,,13/03/2026,18/04/2026,15/05/2026,0,,,,18/04/2026,yes
+OP00610,Lindsandhaulage,Ulla Ivelwick,Enterprise,Inbound,402900,Closed lost,lost,Integration,Best case,,13/03/2026,17/06/2026,18/06/2026,0,,,,17/06/2026,yes
+OP00611,Rijlagocargo,Fenn Mabbhurst,Mid-market,Outbound,31300,Closed won,won,,Commit,,14/03/2026,31/05/2026,10/05/2026,1,,,,31/05/2026,yes
+OP00612,Rijmontshipping,Sefa Ashworth,Mid-market,Partner,81500,Closed lost,lost,Out of scope,Best case,,14/03/2026,28/05/2026,19/05/2026,1,,,,28/05/2026,yes
+OP00613,Holmrijlogistik,Yara Ulvford,Mid-market,Outbound,"230,300 €",Closed lost,lost,Timing,Best case,,15/03/2026,15/04/2026,09/05/2026,0,,,,15/04/2026,yes
+OP00614,Rijrivalogistik,Liro Nylden,Mid-market,Inbound,"€105,500",Closed lost,lost,Out of scope,Best case,,16/03/2026,19/05/2026,20/05/2026,0,,,,19/05/2026,yes
+OP00615,Brugvrachfreight,Vida Orrinwick,Mid-market,Partner,67500,Closed lost,lost,No decision,Pipeline,,17/03/2026,05/06/2026,18/05/2026,1,,,,05/06/2026,yes
+OP00616,Staddorncargo,Jem Ivelmore,Enterprise,Inbound,945300,Closed won,won,,Commit,,19/03/2026,05/06/2026,28/06/2026,0,,,,05/06/2026,yes
+OP00617,Dornbrugfreight,Vida Orrinwick,Mid-market,Outbound,18300,Closed lost,lost,Lost to competitor,Best case,,21/03/2026,01/06/2026,15/05/2026,1,,,,01/06/2026,yes
+OP00618,Lindsandfreight,Ulla Quenridge,Mid-market,Inbound,152300,Closed won,won,,Commit,,22/03/2026,30/04/2026,13/05/2026,0,,,,30/04/2026,yes
+OP00619,Holmbruglogistik,Fenn Mabbhurst,Mid-market,Partner,281100,Closed won,won,,Commit,,22/03/2026,12/05/2026,07/05/2026,1,,,,12/05/2026,yes
+OP00620,Dornbrughaulage,Pell Raskridge,Enterprise,Inbound,224400,Closed lost,lost,Integration,Commit,,23/03/2026,29/06/2026,24/06/2026,1,,,,29/06/2026,yes
+OP00621,Stadlagoshipping,Jem Ivelmore,Enterprise,Inbound,341000,Closed lost,lost,Price,Pipeline,,23/03/2026,05/10/2026,04/07/2026,4,,,,05/10/2026,yes
+OP00622,Brugmontshipping,Hollis Falridge,Enterprise,Event,511100,Closed won,won,,Commit,,24/03/2026,16/09/2026,26/06/2026,3,,,,16/09/2026,yes
+OP00623,Tesbruglines,Hollis Falridge,Enterprise,Event,"1,306,200 €",Closed lost,lost,Too small,Pipeline,,24/03/2026,23/06/2026,02/07/2026,0,,,,23/06/2026,yes
+OP00624,Oostholmhaulage,Tove Lornstead,Mid-market,Inbound,138000,Closed lost,lost,No decision,Pipeline,,24/03/2026,07/06/2026,10/05/2026,1,,,,07/06/2026,yes
+OP00625,Waldmarspedition,Xan Stavley,Enterprise,Partner,EUR 878700,Closed lost,lost,No real need,Pipeline,,26/03/2026,13/05/2026,17/07/2026,0,,,,13/05/2026,yes
+OP00626,Brugteslogistik,Tove Lornstead,Mid-market,Outbound,65500,Closed won,won,,Commit,,27/03/2026,02/06/2026,29/05/2026,1,,,,02/06/2026,yes
+OP00627,Lagolindshipping,Vida Orrinwick,Mid-market,Outbound,97000,Closed lost,lost,Timing,Pipeline,,28/03/2026,15/06/2026,19/05/2026,2,,,,15/06/2026,yes
+OP00628,Holmfjordhaulage,Pell Raskridge,Enterprise,Outbound,299000,Closed won,won,,Commit,,29/03/2026,25/06/2026,23/06/2026,1,,,,25/06/2026,yes
+OP00629,Vrachlagofreight,Sefa Ashworth,Mid-market,Event,28600,Closed lost,lost,No real need,Pipeline,,01/04/2026,30/05/2026,05/06/2026,0,,,,30/05/2026,yes
+OP00630,Oostberglines,Vida Orrinwick,Mid-market,Outbound,106100,Closed lost,lost,No decision,Pipeline,,02/04/2026,04/06/2026,24/05/2026,1,,,,04/06/2026,yes
+OP00631,Waldkroonlines,Fenn Mabbhurst,Mid-market,Inbound,251600,Closed won,won,,Commit,,03/04/2026,05/05/2026,02/06/2026,0,,,,05/05/2026,yes
+OP00632,Oostteshaulage,Fenn Mabbhurst,Mid-market,Outbound,96200,Closed won,won,,Commit,,03/04/2026,15/05/2026,19/05/2026,0,,,,15/05/2026,yes
+OP00633,Fjordmarcargo,Hollis Falridge,Enterprise,Inbound,"1,004,900 €",Closed won,won,,Commit,,03/04/2026,06/08/2026,22/07/2026,1,,,,06/08/2026,yes
+OP00634,Marlindhaulage,Tove Lornstead,Mid-market,Outbound,204600,Closed won,won,,Commit,,04/04/2026,27/05/2026,23/05/2026,1,,,,27/05/2026,yes
+OP00635,Tesdorntransport,Ulla Quenridge,Mid-market,Event,66300,Closed lost,lost,No decision,Pipeline,,06/04/2026,18/06/2026,03/06/2026,1,,,,18/06/2026,yes
+OP00636,Holmbrugshipping,Ulla Quenridge,Mid-market,Inbound,270000,Closed lost,lost,Integration,Pipeline,,06/04/2026,01/06/2026,05/06/2026,0,,,,01/06/2026,yes
+OP00637,Martesspedition,Pell Raskridge,Enterprise,Outbound,1528400,Closed won,won,,Commit,,07/04/2026,20/06/2026,28/07/2026,0,,,,20/06/2026,yes
+OP00638,Sandstadhaulage,Yara Ulvford,Mid-market,Partner,55300,Closed lost,lost,Integration,Pipeline,,08/04/2026,14/05/2026,31/05/2026,0,,,,14/05/2026,yes
+OP00639,Rivadornhaulage,Hollis Falridge,Enterprise,Outbound,447100,Closed lost,lost,Timing,Pipeline,,08/04/2026,18/09/2026,05/08/2026,2,,,,18/09/2026,yes
+OP00640,Tesfjordcargo,Yeso Stavford,Enterprise,Inbound,EUR 636000,Closed won,won,,Commit,,09/04/2026,07/10/2026,13/07/2026,3,,,,07/10/2026,yes
+OP00641,Teslagolines,Ulla Quenridge,Mid-market,Partner,81400,Closed lost,lost,Integration,Commit,,11/04/2026,02/06/2026,27/05/2026,1,,,,02/06/2026,yes
+OP00642,Bergstadlogistik,Xan Stavley,Enterprise,Inbound,688900,Closed won,won,,Commit,,13/04/2026,20/07/2026,25/07/2026,0,,,,20/07/2026,yes
+OP00643,Rivaportofreight,Tove Lornstead,Mid-market,Event,137000,Closed lost,lost,No decision,Pipeline,,14/04/2026,22/06/2026,02/06/2026,1,,,,22/06/2026,yes
+OP00644,Sandfjordfreight,Liro Nylden,Mid-market,Outbound,101900,Closed lost,lost,Integration,Pipeline,,14/04/2026,24/07/2026,13/06/2026,1,,,,24/07/2026,yes
+OP00645,Rijholmcargo,Yara Ulvford,Mid-market,Inbound,88100,Closed lost,lost,Price,Pipeline,,14/04/2026,06/05/2026,03/06/2026,0,,,,06/05/2026,yes
+OP00646,Rijbruglines,Vida Orrinwick,Mid-market,Outbound,38100,Closed lost,lost,No decision,Pipeline,,14/04/2026,20/05/2026,16/06/2026,0,,,,20/05/2026,yes
+OP00647,Fjordoostcargo,Hollis Falridge,Enterprise,Inbound,"363,900 €",Closed lost,lost,No decision,Pipeline,,15/04/2026,20/07/2026,12/07/2026,1,,,,20/07/2026,yes
+OP00648,Bergstadlogistik,Xan Stavley,Enterprise,Inbound,630500,Closed won,won,,Commit,,16/04/2026,26/07/2026,14/07/2026,1,,,,26/07/2026,yes
+OP00649,Fjordholmlines,Liro Nylden,Mid-market,Partner,66300,Closed won,won,,Commit,,16/04/2026,04/09/2026,13/06/2026,4,,,,04/09/2026,yes
+OP00650,Tessandfreight,Xan Stavley,Enterprise,Outbound,1136700,Closed lost,lost,Price,Pipeline,,17/04/2026,24/09/2026,13/07/2026,5,,,,24/09/2026,yes
+OP00651,Tesoostfreight,Jem Ivelmore,Enterprise,Outbound,307400,Closed lost,lost,No real need,Best case,,20/04/2026,18/06/2026,18/08/2026,0,,,,18/06/2026,yes
+OP00652,Tesbruglines,Hollis Falridge,Enterprise,Inbound,1121700,Closed lost,lost,No real need,Pipeline,,21/04/2026,13/06/2026,25/07/2026,0,,,,13/06/2026,yes
+OP00653,Kroonsandlines,Jem Ivelmore,Enterprise,Event,"€518,600",Closed won,won,,Commit,,22/04/2026,10/08/2026,16/07/2026,2,,,,10/08/2026,yes
+OP00654,Dornwaldlines,Ulla Ivelwick,Enterprise,Partner,642400,Closed lost,lost,Too small,Best case,,22/04/2026,05/06/2026,19/07/2026,0,,,,05/06/2026,yes
+OP00655,Fjordmarcargo,Hollis Falridge,Enterprise,Inbound,1220400,Closed lost,lost,Integration,Pipeline,,22/04/2026,30/09/2026,16/07/2026,3,,,,30/09/2026,yes
+OP00656,Marlindlogistik,Vida Orrinwick,Mid-market,Partner,50000,Closed won,won,,Commit,,22/04/2026,28/06/2026,09/06/2026,1,,,,28/06/2026,yes
+OP00657,Stadmarcargo,Sefa Ashworth,Mid-market,Inbound,70100,Closed lost,lost,No real need,Pipeline,,23/04/2026,20/06/2026,09/06/2026,1,,,,20/06/2026,yes
+OP00658,Dornvelshipping,Jem Ivelmore,Enterprise,Outbound,1422800,Closed lost,lost,Integration,Best case,,24/04/2026,01/08/2026,18/07/2026,1,,,,01/08/2026,yes
+OP00659,Fjordkrooncargo,Liro Nylden,Mid-market,Partner,EUR 72600,Closed lost,lost,Timing,Pipeline,,25/04/2026,30/06/2026,13/06/2026,1,,,,30/06/2026,yes
+OP00660,Dornrijcargo,Liro Nylden,Mid-market,Outbound,"127,100 €",Closed lost,lost,Lost to competitor,Best case,,25/04/2026,01/07/2026,20/06/2026,1,,,,01/07/2026,yes
+OP00661,Teskroonhaulage,Hollis Falridge,Enterprise,Event,2185500,Closed lost,lost,Too small,Best case,,26/04/2026,02/07/2026,14/08/2026,0,,,,02/07/2026,yes
+OP00662,Sandvrachlines,Jem Ivelmore,Enterprise,Partner,310900,Closed lost,lost,No decision,Best case,,27/04/2026,05/08/2026,04/08/2026,1,,,,05/08/2026,yes
+OP00663,Teslagoshipping,Xan Stavley,Enterprise,Inbound,"433,100 €",Closed lost,lost,Too small,Commit,,27/04/2026,16/09/2026,25/07/2026,3,,,,16/09/2026,yes
+OP00664,Mardornhaulage,Yeso Stavford,Enterprise,Outbound,360000,Closed lost,lost,Lost to competitor,Best case,,28/04/2026,24/06/2026,15/08/2026,0,,,,24/06/2026,yes
+OP00665,Dornfjordfreight,Liro Nylden,Mid-market,Partner,168100,Closed won,won,,Commit,,28/04/2026,19/06/2026,16/06/2026,1,,,,19/06/2026,yes
+OP00666,Oostsandlines,Ulla Ivelwick,Enterprise,Inbound,863300,Closed won,won,,Commit,,28/04/2026,03/08/2026,09/08/2026,0,,,,03/08/2026,yes
+OP00667,Marbergtransport,Vida Orrinwick,Mid-market,Outbound,93600,Closed lost,lost,Lost to competitor,Best case,,28/04/2026,08/07/2026,22/06/2026,1,,,,08/07/2026,yes
+OP00668,Waldbrugfreight,Ulla Quenridge,Mid-market,Partner,28400,Closed lost,lost,No decision,Pipeline,,28/04/2026,16/07/2026,25/06/2026,1,,,,16/07/2026,yes
+OP00669,Sandrivalogistik,Tove Lornstead,Mid-market,Partner,29100,Closed lost,lost,No decision,Pipeline,,28/04/2026,22/09/2026,28/06/2026,4,,,,22/09/2026,yes
+OP00670,Rivabrugfreight,Sefa Ashworth,Mid-market,Partner,"€39,800",Closed lost,lost,Out of scope,Pipeline,,01/05/2026,16/07/2026,27/06/2026,1,,,,16/07/2026,yes
+OP00671,Tesdornhaulage,Sefa Ashworth,Mid-market,Partner,62700,Closed lost,lost,Lost to competitor,Pipeline,,01/05/2026,30/06/2026,17/06/2026,1,,,,30/06/2026,yes
+OP00672,Stadvelshipping,Hollis Falridge,Enterprise,Partner,133000,Closed won,won,,Commit,,02/05/2026,24/07/2026,28/08/2026,0,,,,24/07/2026,yes
+OP00673,Rivalagocargo,Yara Ulvford,Mid-market,Outbound,84000,Closed lost,lost,Timing,Pipeline,,02/05/2026,13/07/2026,06/07/2026,1,,,,13/07/2026,yes
+OP00674,Velteslines,Xan Stavley,Enterprise,Outbound,262300,Closed won,won,,Commit,,05/05/2026,05/07/2026,03/09/2026,0,,,,05/07/2026,yes
+OP00675,Velmontspedition,Fenn Mabbhurst,Mid-market,Inbound,78700,Closed lost,lost,Price,Pipeline,,06/05/2026,08/07/2026,01/07/2026,1,,,,08/07/2026,yes
+OP00676,Lagolindshipping,Vida Orrinwick,Mid-market,Outbound,164400,Closed lost,lost,Lost to competitor,Pipeline,,06/05/2026,22/06/2026,28/06/2026,0,,,,22/06/2026,yes
+OP00677,Rivalagofreight,Hollis Falridge,Enterprise,Inbound,785000,Closed won,won,,Commit,,09/05/2026,15/07/2026,24/08/2026,0,,,,15/07/2026,yes
+OP00678,Bergvrachcargo,Liro Nylden,Mid-market,Event,191600,Closed lost,lost,Price,Pipeline,,09/05/2026,07/07/2026,13/07/2026,0,,,,07/07/2026,yes
+OP00679,Fjordsandhaulage,Yara Ulvford,Mid-market,Inbound,EUR 36800,Closed won,won,,Commit,,09/05/2026,06/07/2026,11/07/2026,0,,,,06/07/2026,yes
+OP00680,Lagotesfreight,Xan Stavley,Enterprise,Partner,723500,Closed won,won,,Commit,,10/05/2026,01/08/2026,04/08/2026,0,,,,01/08/2026,yes
+OP00681,Holmvellogistik,Yeso Stavford,Enterprise,Partner,458300,Closed won,won,,Commit,,11/05/2026,06/09/2026,01/09/2026,1,,,,06/09/2026,yes
+OP00682,Marlagotransport,Fia Wyndwick,Mid-market,Partner,112400,Qualified,open,,Pipeline,20,12/05/2026,06/12/2026,28/06/2026,6,Redlines back to legal,10/12/2026,07/12/2026,28/11/2026,yes
+OP00683,Portomontfreight,Yeso Stavford,Enterprise,Outbound,738700,Closed won,won,,Commit,,12/05/2026,23/08/2026,01/09/2026,0,,,,23/08/2026,yes
+OP00684,Markroonlines,Sefa Ashworth,Mid-market,Outbound,75300,Closed won,won,,Commit,,13/05/2026,04/08/2026,13/07/2026,1,,,,04/08/2026,yes
+OP00685,Dornlindlines,Jem Ivelmore,Enterprise,Event,800900,Closed won,won,,Commit,,14/05/2026,10/10/2026,20/08/2026,2,,,,10/10/2026,yes
+OP00686,Brugvellines,Yara Ulvford,Mid-market,Inbound,63700,Closed won,won,,Commit,,14/05/2026,01/07/2026,07/07/2026,0,,,,01/07/2026,yes
+OP00687,Ooststadlogistik,Sefa Ashworth,Mid-market,Partner,32500,Closed lost,lost,No decision,Pipeline,,15/05/2026,22/07/2026,05/07/2026,1,,,,22/07/2026,yes
+OP00688,Vrachrijcargo,Yeso Stavford,Enterprise,Partner,1257900,Closed won,won,,Commit,,16/05/2026,28/08/2026,18/08/2026,1,,,,28/08/2026,yes
+OP00689,Tesvrachhaulage,Fenn Mabbhurst,Mid-market,Inbound,41900,Closed won,won,,Commit,,17/05/2026,01/08/2026,04/07/2026,1,,,,01/08/2026,yes
+OP00690,Dornvelcargo,Xan Stavley,Enterprise,Partner,705600,Closed won,won,,Commit,,17/05/2026,13/10/2026,25/08/2026,3,,,,13/10/2026,yes
+OP00691,Rijlindfreight,Pell Raskridge,Enterprise,Partner,214000,Closed won,won,,Commit,,17/05/2026,10/08/2026,13/09/2026,0,,,,10/08/2026,yes
+OP00692,Velberglogistik,Jem Ivelmore,Enterprise,Outbound,501100,Qualified,open,,Pipeline,20,24/04/2026,08/02/2027,08/02/2027,0,,,,14/08/2026,yes
+OP00693,Stadrivashipping,Yeso Stavford,Enterprise,Inbound,435400,Closed won,won,,Commit,,19/05/2026,15/08/2026,11/09/2026,0,,,,15/08/2026,yes
+OP00694,Waldholmhaulage,Pell Raskridge,Enterprise,Partner,330600,Closed lost,lost,Price,Pipeline,,20/05/2026,04/08/2026,26/08/2026,0,,,,04/08/2026,yes
+OP00695,Lindwaldcargo,Liro Nylden,Mid-market,Outbound,54900,Closed won,won,,Commit,,21/05/2026,28/07/2026,13/07/2026,2,,,,28/07/2026,yes
+OP00696,Brugholmcargo,Yara Ulvford,Mid-market,Inbound,"€64,200",Closed lost,lost,Price,Pipeline,,21/05/2026,30/07/2026,22/07/2026,1,,,,30/07/2026,yes
+OP00697,Portostadhaulage,Sefa Ashworth,Mid-market,Inbound,36100,Closed won,won,,Commit,,21/05/2026,19/06/2026,12/07/2026,0,,,,19/06/2026,yes
+OP00698,Dornholmhaulage,Ulla Ivelwick,Enterprise,Partner,121400,Closed won,won,,Commit,,22/05/2026,17/07/2026,08/09/2026,0,,,,17/07/2026,yes
+OP00699,Tesoostshipping,Fia Wyndwick,Mid-market,Inbound,86600,Closed won,won,,Commit,,26/05/2026,12/09/2026,27/07/2026,2,,,,12/09/2026,yes
+OP00700,Sandvelspedition,Pell Raskridge,Enterprise,Inbound,"1,351,500 €",Closed won,won,,Commit,,27/05/2026,30/06/2026,02/09/2026,0,,,,30/06/2026,yes
+OP00701,Rivakroonfreight,Fenn Mabbhurst,Mid-market,Outbound,95100,Closed won,won,,Commit,,27/05/2026,18/10/2026,29/07/2026,3,,,,18/10/2026,yes
+OP00702,Stadrivafreight,Pell Raskridge,Enterprise,Event,892400,Closed lost,lost,Integration,Pipeline,,28/05/2026,30/10/2026,26/08/2026,3,,,,30/10/2026,yes
+OP00703,Holmkroonlines,Ulla Quenridge,Mid-market,Outbound,26500,Closed won,won,,Commit,,29/05/2026,26/08/2026,17/07/2026,2,,,,26/08/2026,yes
+OP00704,Lagorijfreight,Yeso Stavford,Enterprise,Outbound,825800,Closed lost,lost,Lost to competitor,Best case,,29/05/2026,27/09/2026,23/09/2026,1,,,,27/09/2026,yes
+OP00705,Montbrughaulage,Fia Wyndwick,Mid-market,Partner,47700,Closed won,won,,Commit,,29/05/2026,30/07/2026,15/07/2026,1,,,,30/07/2026,yes
+OP00706,Bergmarspedition,Fia Wyndwick,Mid-market,Partner,80400,Closed lost,lost,No decision,Pipeline,,31/05/2026,16/08/2026,02/08/2026,1,,,,16/08/2026,yes
+OP00707,Portolagolines,Yeso Stavford,Enterprise,Partner,2358600,Closed lost,lost,No real need,Pipeline,,03/06/2026,03/08/2026,19/09/2026,0,,,,03/08/2026,yes
+OP00708,Stadlagocargo,Liro Nylden,Mid-market,Inbound,43400,Closed won,won,,Commit,,04/06/2026,18/08/2026,02/08/2026,2,,,,18/08/2026,yes
+OP00709,Velrijcargo,Yara Ulvford,Mid-market,Partner,"50,300 €",Closed lost,lost,No real need,Best case,,04/06/2026,28/07/2026,25/07/2026,1,,,,28/07/2026,yes
+OP00710,Fjordoosthaulage,Tove Lornstead,Mid-market,Outbound,54300,Closed won,won,,Commit,,04/06/2026,10/07/2026,06/08/2026,0,,,,10/07/2026,yes
+OP00711,Montoostlogistik,Ulla Quenridge,Mid-market,Inbound,97500,Closed won,won,,Commit,,05/06/2026,09/08/2026,07/08/2026,1,,,,09/08/2026,yes
+OP00712,Rijwaldhaulage,Hollis Falridge,Enterprise,Outbound,341500,Closed won,won,,Commit,,07/06/2026,11/11/2026,18/09/2026,2,,,,11/11/2026,yes
+OP00713,Montwaldlogistik,Sefa Ashworth,Mid-market,Partner,58100,Closed lost,lost,No real need,Commit,,07/06/2026,22/07/2026,11/08/2026,0,,,,22/07/2026,yes
+OP00714,Kroonlindcargo,Ulla Ivelwick,Enterprise,Partner,1201400,Closed won,won,,Commit,,08/06/2026,24/08/2026,13/09/2026,0,,,,24/08/2026,yes
+OP00715,Velholmcargo,Yara Ulvford,Mid-market,Partner,52300,Closed won,won,,Commit,,08/06/2026,19/09/2026,08/08/2026,1,,,,19/09/2026,yes
+OP00716,Lagobrugshipping,Jem Ivelmore,Enterprise,Outbound,381300,Closed lost,lost,Too small,Pipeline,,08/06/2026,23/09/2026,19/09/2026,1,,,,23/09/2026,yes
+OP00717,Sandvelspedition,Pell Raskridge,Enterprise,Partner,519800,Closed won,won,,Commit,,09/06/2026,10/11/2026,30/09/2026,2,,,,10/11/2026,yes
+OP00718,Oosttesshipping,Hollis Falridge,Enterprise,Partner,1631000,Closed lost,lost,No real need,Pipeline,,09/06/2026,14/10/2026,04/09/2026,2,,,,14/10/2026,yes
+OP00719,Oostholmhaulage,Tove Lornstead,Mid-market,Event,152400,Closed lost,lost,No decision,Pipeline,,11/06/2026,12/09/2026,14/08/2026,1,,,,12/09/2026,yes
+OP00720,Stadvelcargo,Xan Stavley,Enterprise,Outbound,363100,Closed lost,lost,Integration,Commit,,12/06/2026,18/09/2026,11/10/2026,0,,,,18/09/2026,yes
+OP00721,Rijrivashipping,Xan Stavley,Enterprise,Partner,1344500,Closed lost,lost,Price,Commit,,12/06/2026,23/11/2026,05/09/2026,3,,,,23/11/2026,yes
+OP00722,Lindmarcargo,Jem Ivelmore,Enterprise,Inbound,175300,Closed won,won,,Commit,,13/06/2026,05/11/2026,21/09/2026,2,,,,05/11/2026,yes
+OP00723,Oostportolines,Yeso Stavford,Enterprise,Partner,638900,Closed lost,lost,Integration,Pipeline,,15/06/2026,05/10/2026,11/10/2026,0,,,,05/10/2026,yes
+OP00724,Lagomontcargo,Fenn Mabbhurst,Mid-market,Outbound,243700,Closed lost,lost,Price,Pipeline,,15/06/2026,22/08/2026,11/08/2026,1,,,,22/08/2026,yes
+OP00725,Velbrugshipping,Sefa Ashworth,Mid-market,Outbound,"€52,100",Closed won,won,,Commit,,15/06/2026,20/08/2026,15/08/2026,1,,,,20/08/2026,yes
+OP00726,Vrachmarcargo,Tove Lornstead,Mid-market,Partner,35800,Closed lost,lost,Integration,Pipeline,,15/06/2026,31/07/2026,11/08/2026,0,,,,31/07/2026,yes
+OP00727,Holmportohaulage,Pell Raskridge,Enterprise,Partner,803300,Closed won,won,,Commit,,16/06/2026,09/10/2026,14/09/2026,1,,,,09/10/2026,yes
+OP00728,Oostsandlines,Ulla Ivelwick,Enterprise,Outbound,1170000,Closed lost,lost,Lost to competitor,Pipeline,,17/06/2026,08/09/2026,16/10/2026,0,,,,08/09/2026,yes
+OP00729,Rijlindfreight,Pell Raskridge,Enterprise,Partner,"€133,200",Pilot,open,,Best case,40,17/06/2026,30/11/2026,22/09/2026,3,Pilot kickoff,06/12/2026,03/12/2026,24/11/2026,yes
+OP00730,Tesbergshipping,Sefa Ashworth,Mid-market,Partner,31000,Closed won,won,,Commit,,18/06/2026,24/08/2026,09/08/2026,1,,,,24/08/2026,yes
+OP00731,Rijrivahaulage,Ulla Ivelwick,Enterprise,Partner,406700,Closed won,won,,Commit,,18/06/2026,08/09/2026,12/09/2026,0,,,,08/09/2026,yes
+OP00732,Tesmontfreight,Liro Nylden,Mid-market,Outbound,"120,900 €",Closed won,won,,Commit,,18/06/2026,02/09/2026,23/08/2026,1,,,,02/09/2026,yes
+OP00733,Marlindlogistik,Vida Orrinwick,Mid-market,Outbound,75700,Closed won,won,,Commit,,21/06/2026,11/10/2026,19/08/2026,3,,,,11/10/2026,yes
+OP00734,Holmsandlines,Fia Wyndwick,Mid-market,Partner,23900,Closed lost,lost,Out of scope,Pipeline,,21/06/2026,13/08/2026,17/08/2026,0,,,,13/08/2026,yes
+OP00735,Rijmontlogistik,Yeso Stavford,Enterprise,Event,902100,Closed won,won,,Commit,,23/06/2026,27/09/2026,17/09/2026,1,,,,27/09/2026,yes
+OP00736,Rijmontspedition,Sefa Ashworth,Mid-market,Inbound,54700,Closed lost,lost,Integration,Pipeline,,24/06/2026,14/08/2026,09/08/2026,1,,,,14/08/2026,yes
+OP00737,Bergdornfreight,Yeso Stavford,Enterprise,Outbound,526100,Closed lost,lost,Too small,Best case,,24/06/2026,15/08/2026,22/10/2026,0,,,,15/08/2026,yes
+OP00738,Lagobergshipping,Fia Wyndwick,Mid-market,Outbound,37000,Closed lost,lost,Out of scope,Pipeline,,24/06/2026,24/08/2026,13/08/2026,1,,,,24/08/2026,yes
+OP00739,Kroonsandlines,Jem Ivelmore,Enterprise,Inbound,285600,Closed lost,lost,Integration,Commit,,25/06/2026,11/09/2026,22/09/2026,0,,,,11/09/2026,yes
+OP00740,Velportohaulage,Jem Ivelmore,Enterprise,Outbound,315800,Qualified,open,,Pipeline,20,25/06/2026,13/12/2026,14/10/2026,2,Security questionnaire,05/12/2026,10/12/2026,28/11/2026,yes
+OP00741,Holmfjordhaulage,Pell Raskridge,Enterprise,Outbound,478400,Proposal,open,,Best case,60,25/06/2026,04/12/2026,23/10/2026,1,Security questionnaire,01/12/2026,01/12/2026,25/11/2026,yes
+OP00742,Rivabruglogistik,Fia Wyndwick,Mid-market,Partner,73100,Closed lost,lost,Out of scope,Best case,,25/06/2026,02/08/2026,10/08/2026,0,,,,02/08/2026,yes
+OP00743,Staddornlines,Vida Orrinwick,Mid-market,Inbound,57900,Closed lost,lost,Out of scope,Pipeline,,28/06/2026,09/10/2026,26/08/2026,2,,,,09/10/2026,yes
+OP00744,Sandmarspedition,Yeso Stavford,Enterprise,Outbound,734700,Closed won,won,,Commit,,29/06/2026,01/09/2026,29/09/2026,0,,,,01/09/2026,yes
+OP00745,Holmportofreight,Sefa Ashworth,Mid-market,Partner,193500,Closed won,won,,Commit,,29/06/2026,08/08/2026,03/09/2026,0,,,,08/08/2026,yes
+OP00746,Montlagolines,Xan Stavley,Enterprise,Outbound,413200,Closed won,won,,Commit,,29/06/2026,21/10/2026,11/10/2026,1,,,,21/10/2026,yes
+OP00747,Bergportofreight,Fia Wyndwick,Mid-market,Outbound,26600,Closed lost,lost,Out of scope,Pipeline,,30/06/2026,30/08/2026,16/08/2026,1,,,,30/08/2026,yes
+OP00748,Tesholmspedition,Vida Orrinwick,Mid-market,Partner,90000,Closed won,won,,Commit,,01/07/2026,16/09/2026,31/08/2026,1,,,,16/09/2026,yes
+OP00749,Rivasandlines,Tove Lornstead,Mid-market,Partner,87300,Closed lost,lost,Lost to competitor,Best case,,01/07/2026,29/08/2026,21/08/2026,1,,,,29/08/2026,yes
+OP00750,Rivaberglines,Vida Orrinwick,Mid-market,Event,208200,Closed lost,lost,Out of scope,Pipeline,,01/07/2026,16/08/2026,16/08/2026,0,,,,16/08/2026,yes
+OP00751,Brugholmfreight,Vida Orrinwick,Mid-market,Partner,202800,Closed lost,lost,Lost to competitor,Pipeline,,01/07/2026,26/08/2026,15/08/2026,1,,,,26/08/2026,yes
+OP00752,Fjordsandfreight,Yeso Stavford,Enterprise,Inbound,283000,Closed lost,lost,Lost to competitor,Best case,,02/07/2026,22/09/2026,23/10/2026,0,,,,22/09/2026,yes
+OP00753,Sandbruglogistik,Fenn Mabbhurst,Mid-market,Partner,35800,Closed lost,lost,Lost to competitor,Pipeline,,03/07/2026,17/08/2026,29/08/2026,0,,,,17/08/2026,yes
+OP00754,Rijlindfreight,Pell Raskridge,Enterprise,Outbound,111000,Closed lost,lost,Lost to competitor,Pipeline,,04/07/2026,16/11/2026,30/09/2026,2,,,,16/11/2026,yes
+OP00755,Tesdornfreight,Tove Lornstead,Mid-market,Outbound,33300,Closed won,won,,Commit,,08/07/2026,05/09/2026,28/08/2026,1,,,,05/09/2026,yes
+OP00756,Dorntesspedition,Tove Lornstead,Mid-market,Outbound,32500,Closed won,won,,Commit,,09/07/2026,17/09/2026,30/08/2026,1,,,,17/09/2026,yes
+OP00757,Velrijcargo,Yara Ulvford,Mid-market,Event,66600,Closed lost,lost,Timing,Pipeline,,10/07/2026,06/09/2026,05/09/2026,1,,,,06/09/2026,yes
+OP00758,Tesfjordlines,Tove Lornstead,Mid-market,Outbound,75700,Closed won,won,,Commit,,10/07/2026,28/08/2026,10/09/2026,0,,,,28/08/2026,yes
+OP00759,Lindrivafreight,Pell Raskridge,Enterprise,Outbound,1295100,Closed lost,lost,Lost to competitor,Pipeline,,11/07/2026,11/08/2026,04/11/2026,0,,,,11/08/2026,yes
+OP00760,Rijlindlines,Xan Stavley,Enterprise,Outbound,"€2,141,300",Closed won,won,,Commit,,11/07/2026,22/11/2026,13/10/2026,3,,,,22/11/2026,yes
+OP00761,Oostholmhaulage,Tove Lornstead,Mid-market,Partner,92400,Closed won,won,,Commit,,14/07/2026,18/08/2026,29/08/2026,0,,,,18/08/2026,yes
+OP00762,Teswaldtransport,Yara Ulvford,Mid-market,Outbound,48500,Closed won,won,,Commit,,15/07/2026,01/09/2026,09/09/2026,0,,,,01/09/2026,yes
+OP00763,Rijmarhaulage,Hollis Falridge,Enterprise,Outbound,1648600,Closed lost,lost,No real need,Pipeline,,15/07/2026,12/09/2026,31/10/2026,0,,,,12/09/2026,yes
+OP00764,Brugmontshipping,Hollis Falridge,Enterprise,Inbound,712400,Closed lost,lost,Too small,Best case,,15/07/2026,22/11/2026,14/10/2026,2,,,,22/11/2026,yes
+OP00765,Montlindfreight,Fenn Mabbhurst,Mid-market,Outbound,45700,Closed won,won,,Commit,,15/07/2026,27/08/2026,12/09/2026,0,,,,27/08/2026,yes
+OP00766,Portoteslines,Liro Nylden,Mid-market,Partner,246900,Closed lost,lost,No real need,Best case,,18/07/2026,02/09/2026,12/09/2026,0,,,,02/09/2026,yes
+OP00767,Brugvrachcargo,Tove Lornstead,Mid-market,Outbound,39600,Closed lost,lost,No real need,Commit,,18/07/2026,24/09/2026,19/09/2026,1,,,,24/09/2026,yes
+OP00768,Dornoostfreight,Xan Stavley,Enterprise,Partner,584900,Closed lost,lost,Lost to competitor,Pipeline,,18/07/2026,29/10/2026,06/11/2026,0,,,,29/10/2026,yes
+OP00769,Waldholmlines,Jem Ivelmore,Enterprise,Event,"677,300 €",Qualified,open,,Pipeline,20,18/07/2026,29/12/2026,25/10/2026,2,Security questionnaire,05/12/2026,04/12/2026,26/11/2026,yes
+OP00770,Rijdornfreight,Yeso Stavford,Enterprise,Partner,581700,Closed lost,lost,Too small,Pipeline,,19/07/2026,20/10/2026,14/11/2026,0,,,,20/10/2026,yes
+OP00771,Tesbrugshipping,Yeso Stavford,Enterprise,Partner,297700,Closed lost,lost,No decision,Pipeline,,20/07/2026,13/11/2026,30/10/2026,1,,,,13/11/2026,yes
+OP00772,Rivakroonfreight,Fenn Mabbhurst,Mid-market,Outbound,102000,Closed won,won,,Commit,,20/07/2026,19/09/2026,03/09/2026,1,,,,19/09/2026,yes
+OP00773,Rijkroonlines,Vida Orrinwick,Mid-market,Partner,85700,Closed won,won,,Commit,,21/07/2026,18/09/2026,09/09/2026,1,,,,18/09/2026,yes
+OP00774,Dornbrugshipping,Pell Raskridge,Enterprise,Partner,1914000,Closed lost,lost,Out of scope,Pipeline,,22/07/2026,27/11/2026,30/10/2026,2,,,,27/11/2026,yes
+OP00775,Sandoosthaulage,Fenn Mabbhurst,Mid-market,Event,50900,Closed lost,lost,Price,Pipeline,,22/07/2026,06/10/2026,22/09/2026,1,,,,06/10/2026,yes
+OP00776,Holmbrughaulage,Liro Nylden,Mid-market,Partner,38400,Closed won,won,,Commit,,23/07/2026,02/09/2026,21/09/2026,0,,,,02/09/2026,yes
+OP00777,Brugtesfreight,Yara Ulvford,Mid-market,Outbound,217600,Closed won,won,,Commit,,24/07/2026,23/09/2026,16/09/2026,1,,,,23/09/2026,yes
+OP00778,Bergoostlines,Ulla Ivelwick,Enterprise,Partner,564000,Closed won,won,,Commit,,24/07/2026,15/10/2026,16/11/2026,0,,,,15/10/2026,yes
+OP00779,Brugrivafreight,Yara Ulvford,Mid-market,Outbound,EUR 128100,Closed won,won,,Commit,,24/07/2026,11/09/2026,19/09/2026,0,,,,11/09/2026,yes
+OP00780,Dornkroonhaulage,Yara Ulvford,Mid-market,Partner,18100,Closed lost,lost,Price,Pipeline,,25/07/2026,21/09/2026,28/09/2026,0,,,,21/09/2026,yes
+OP00781,Stadvrachcargo,Xan Stavley,Enterprise,Partner,591400,Closed lost,lost,Price,Pipeline,,25/07/2026,12/10/2026,18/11/2026,0,,,,12/10/2026,yes
+OP00782,Tesvrachhaulage,Fenn Mabbhurst,Mid-market,Inbound,63300,Closed lost,lost,No real need,Pipeline,,26/07/2026,12/10/2026,28/09/2026,1,,,,12/10/2026,yes
+OP00783,Oostvrachfreight,Sefa Ashworth,Mid-market,Partner,197200,Closed won,won,,Commit,,26/07/2026,26/09/2026,25/09/2026,1,,,,26/09/2026,yes
+OP00784,Oostsandfreight,Yeso Stavford,Enterprise,Outbound,953400,Closed lost,lost,Lost to competitor,Best case,,27/07/2026,26/11/2026,02/11/2026,2,,,,26/11/2026,yes
+OP00785,Oostrijtransport,Pell Raskridge,Enterprise,Inbound,1101800,Qualified,open,,Pipeline,20,27/07/2026,30/11/2026,28/10/2026,1,Redlines back to legal,03/12/2026,01/12/2026,23/11/2026,yes
+OP00786,Rivadornhaulage,Hollis Falridge,Enterprise,Outbound,411600,Closed won,won,,Commit,,28/07/2026,13/11/2026,22/11/2026,0,,,,13/11/2026,yes
+OP00787,Rijrivashipping,Xan Stavley,Enterprise,Event,708900,Pilot,open,,Best case,40,29/07/2026,20/12/2026,16/11/2026,1,Pricing call with finance,06/12/2026,08/12/2026,26/11/2026,yes
+OP00788,Lindwaldfreight,Fenn Mabbhurst,Mid-market,Partner,49700,Closed lost,lost,Out of scope,Pipeline,,31/07/2026,07/09/2026,30/09/2026,0,,,,07/09/2026,yes
+OP00789,Dornbrugshipping,Pell Raskridge,Enterprise,Outbound,1114100,Qualified,open,,Pipeline,20,02/08/2026,13/12/2026,11/11/2026,1,Exec sponsor meeting,10/12/2026,05/12/2026,24/11/2026,yes
+OP00790,Montrijtransport,Ulla Quenridge,Mid-market,Partner,71700,Closed lost,lost,Timing,Best case,,03/08/2026,04/09/2026,18/09/2026,0,,,,04/09/2026,yes
+OP00791,Brugholmfreight,Vida Orrinwick,Mid-market,Inbound,"231,300 €",Closed won,won,,Commit,,03/08/2026,30/10/2026,22/09/2026,2,,,,30/10/2026,yes
+OP00792,Vrachmarcargo,Tove Lornstead,Mid-market,Outbound,57600,Closed lost,lost,Out of scope,Best case,,05/08/2026,03/10/2026,27/09/2026,1,,,,03/10/2026,yes
+OP00793,Velsandspedition,Ulla Quenridge,Mid-market,Outbound,40500,Closed lost,lost,Timing,Pipeline,,06/08/2026,27/10/2026,06/10/2026,2,,,,27/10/2026,yes
+OP00794,Brugdornshipping,Liro Nylden,Mid-market,Partner,27600,Closed lost,lost,Lost to competitor,Pipeline,,08/08/2026,31/10/2026,06/10/2026,2,,,,31/10/2026,yes
+OP00795,Bergvelfreight,Pell Raskridge,Enterprise,Partner,515000,Closed lost,lost,Price,Best case,,09/08/2026,22/10/2026,06/12/2026,0,,,,22/10/2026,yes
+OP00796,Kroonlagofreight,Jem Ivelmore,Enterprise,Event,797200,Closed won,won,,Commit,,10/08/2026,24/10/2026,09/11/2026,0,,,,24/10/2026,yes
+OP00797,Montbrugfreight,Jem Ivelmore,Enterprise,Outbound,2736300,Closed lost,lost,Lost to competitor,Pipeline,,10/08/2026,26/11/2026,06/11/2026,1,,,,26/11/2026,yes
+OP00798,Brugmarspedition,Hollis Falridge,Enterprise,Inbound,"1,882,300 €",Discovery,open,,Pipeline,10,11/08/2026,19/12/2026,05/11/2026,1,Send mutual action plan,01/12/2026,05/12/2026,23/11/2026,yes
+OP00799,Oostportofreight,Yara Ulvford,Mid-market,Partner,53700,Closed won,won,,Commit,,11/08/2026,13/09/2026,05/10/2026,0,,,,13/09/2026,yes
+OP00800,Marveltransport,Fenn Mabbhurst,Mid-market,Outbound,177300,Closed won,won,,Commit,,14/08/2026,21/11/2026,02/10/2026,2,,,,21/11/2026,yes
+OP00801,Rijbruglines,Vida Orrinwick,Mid-market,Partner,48300,Closed lost,lost,Too small,Pipeline,,15/08/2026,06/11/2026,09/10/2026,1,,,,06/11/2026,yes
+OP00802,Holmbruglogistik,Fenn Mabbhurst,Mid-market,Outbound,333300,Closed won,won,,Commit,,18/08/2026,14/10/2026,12/10/2026,1,,,,14/10/2026,yes
+OP00803,Rijberglines,Pell Raskridge,Enterprise,Inbound,242900,Closed won,won,,Commit,,20/08/2026,09/11/2026,10/12/2026,0,,,,09/11/2026,yes
+OP00804,Portovrachlines,Fenn Mabbhurst,Mid-market,Partner,27300,Closed won,won,,Commit,,21/08/2026,27/09/2026,09/10/2026,0,,,,27/09/2026,yes
+OP00805,Monttescargo,Sefa Ashworth,Mid-market,Partner,67800,Closed lost,lost,Too small,Pipeline,,21/08/2026,12/11/2026,26/10/2026,1,,,,12/11/2026,yes
+OP00806,Oostrijfreight,Xan Stavley,Enterprise,Outbound,2424500,Proposal,open,,Best case,60,22/08/2026,18/12/2026,18/12/2026,0,Security questionnaire,02/12/2026,10/12/2026,25/11/2026,yes
+OP00807,Rivabergcargo,Fenn Mabbhurst,Mid-market,Partner,"21,000 €",Closed lost,lost,Too small,Best case,,22/08/2026,23/10/2026,15/10/2026,1,,,,23/10/2026,yes
+OP00808,Rivalindcargo,Yara Ulvford,Mid-market,Outbound,60700,Closed lost,lost,Integration,Best case,,23/08/2026,06/11/2026,15/10/2026,2,,,,06/11/2026,yes
+OP00809,Oostkroonlines,Fia Wyndwick,Mid-market,Partner,210500,Closed lost,lost,Out of scope,Pipeline,,23/08/2026,30/09/2026,24/10/2026,0,,,,30/09/2026,yes
+OP00810,Vrachmontcargo,Yeso Stavford,Enterprise,Partner,374300,Negotiation,open,,Commit,80,24/08/2026,15/12/2026,15/12/2026,0,Pricing call with finance,09/12/2026,09/12/2026,29/11/2026,yes
+OP00811,Velteshaulage,Jem Ivelmore,Enterprise,Outbound,"1,764,700 €",Pilot,open,,Best case,40,24/08/2026,30/11/2026,30/11/2026,0,Pilot kickoff,06/12/2026,02/12/2026,26/11/2026,yes
+OP00812,Tesoostshipping,Fia Wyndwick,Mid-market,Partner,"91,300 €",Closed lost,lost,Timing,Pipeline,,25/08/2026,08/11/2026,25/10/2026,1,,,,08/11/2026,yes
+OP00813,Oostvrachcargo,Vida Orrinwick,Mid-market,Inbound,35700,Closed won,won,,Commit,,26/08/2026,08/11/2026,26/10/2026,1,,,,08/11/2026,yes
+OP00814,Velrijlogistik,Jem Ivelmore,Enterprise,Outbound,615200,Closed lost,lost,Out of scope,Pipeline,,26/08/2026,27/10/2026,21/12/2026,0,,,,27/10/2026,yes
+OP00815,Marvelhaulage,Yeso Stavford,Enterprise,Outbound,148700,Pilot,open,,Best case,40,27/08/2026,24/12/2026,23/11/2026,1,Security questionnaire,02/12/2026,02/12/2026,30/11/2026,yes
+OP00816,Mardornfreight,Pell Raskridge,Enterprise,Partner,2515500,Pilot,open,,Best case,40,29/08/2026,21/12/2026,21/12/2026,0,Pricing call with finance,03/12/2026,01/12/2026,21/11/2026,yes
+OP00817,Marfjordshipping,Tove Lornstead,Mid-market,Outbound,122100,Closed lost,lost,No decision,Best case,,30/08/2026,07/11/2026,02/11/2026,1,,,,07/11/2026,yes
+OP00818,Bergbruglogistik,Sefa Ashworth,Mid-market,Outbound,EUR 32700,Closed won,won,,Commit,,30/08/2026,10/10/2026,15/10/2026,0,,,,10/10/2026,yes
+OP00819,Vrachholmhaulage,Ulla Quenridge,Mid-market,Partner,58100,Closed won,won,,Commit,,30/08/2026,19/11/2026,04/11/2026,1,,,,19/11/2026,yes
+OP00820,Dornvelcargo,Xan Stavley,Enterprise,Outbound,625300,Negotiation,open,,Commit,80,31/08/2026,14/12/2026,14/12/2026,0,Send mutual action plan,13/12/2026,06/12/2026,30/11/2026,yes
+OP00821,Oostrivalogistik,Ulla Quenridge,Mid-market,Outbound,49200,Closed lost,lost,No decision,Pipeline,,31/08/2026,14/10/2026,18/10/2026,0,,,,14/10/2026,yes
+OP00822,Mardornfreight,Pell Raskridge,Enterprise,Outbound,1298500,Qualified,open,,Pipeline,20,31/08/2026,29/12/2026,29/12/2026,0,Technical deep dive,12/12/2026,02/12/2026,27/11/2026,yes
+OP00823,Tesvelspedition,Ulla Ivelwick,Enterprise,Outbound,178000,Negotiation,open,,Commit,80,02/09/2026,09/12/2026,09/12/2026,0,Security questionnaire,09/12/2026,01/12/2026,21/11/2026,yes
+OP00824,Velportohaulage,Jem Ivelmore,Enterprise,Outbound,372300,Qualified,open,,Pipeline,20,02/09/2026,25/12/2026,25/11/2026,1,Security questionnaire,14/12/2026,03/12/2026,22/11/2026,yes
+OP00825,Fjorddornlines,Yara Ulvford,Mid-market,Outbound,118300,Closed lost,lost,Lost to competitor,Pipeline,,02/09/2026,07/10/2026,23/10/2026,0,,,,07/10/2026,yes
+OP00826,Fjordwaldfreight,Pell Raskridge,Enterprise,Partner,478000,Pilot,open,,Best case,40,03/09/2026,31/12/2026,31/12/2026,0,Pilot kickoff,10/12/2026,04/12/2026,28/11/2026,yes
+OP00827,Tesmontlines,Sefa Ashworth,Mid-market,Inbound,147500,Negotiation,open,,Commit,80,04/09/2026,07/12/2026,27/10/2026,2,Redlines back to legal,12/12/2026,02/12/2026,30/11/2026,yes
+OP00828,Tesmontfreight,Liro Nylden,Mid-market,Event,EUR 104100,Closed lost,lost,Integration,Pipeline,,04/09/2026,10/11/2026,01/11/2026,1,,,,10/11/2026,yes
+OP00829,Lagoberghaulage,Fia Wyndwick,Mid-market,Event,36900,Closed lost,lost,Too small,Best case,,04/09/2026,15/10/2026,20/10/2026,0,,,,15/10/2026,yes
+OP00830,Marlagospedition,Ulla Ivelwick,Enterprise,Event,1329000,Discovery,open,,Pipeline,10,04/09/2026,15/12/2026,15/12/2026,0,Pricing call with finance,10/12/2026,02/12/2026,21/11/2026,yes
+OP00831,Oostrivahaulage,Sefa Ashworth,Mid-market,Event,55000,Closed won,won,,Commit,,08/09/2026,02/11/2026,12/11/2026,0,,,,02/11/2026,yes
+OP00832,Staddornlines,Vida Orrinwick,Mid-market,Outbound,20400,Proposal,open,,Best case,60,08/09/2026,27/12/2026,24/10/2026,2,Pricing call with finance,11/12/2026,01/12/2026,25/11/2026,yes
+OP00833,Montfjordhaulage,Hollis Falridge,Enterprise,Inbound,362200,Closed lost,lost,Price,Pipeline,,08/09/2026,24/11/2026,01/12/2026,0,,,,24/11/2026,yes
+OP00834,Tesrijshipping,Liro Nylden,Mid-market,Partner,36200,Closed lost,lost,Out of scope,Pipeline,,08/09/2026,11/10/2026,31/10/2026,0,,,,11/10/2026,yes
+OP00835,Holmmontlogistik,Hollis Falridge,Enterprise,Partner,"684,400 €",Negotiation,open,,Commit,80,11/09/2026,13/12/2026,13/12/2026,0,Technical deep dive,14/12/2026,06/12/2026,30/11/2026,yes
+OP00836,Sandoostcargo,Fia Wyndwick,Mid-market,Event,209900,Closed lost,lost,Too small,Pipeline,,11/09/2026,16/10/2026,05/11/2026,0,,,,16/10/2026,yes
+OP00837,Stadrivafreight,Pell Raskridge,Enterprise,Event,871400,Closed lost,lost,Lost to competitor,Commit,,11/09/2026,23/11/2026,24/12/2026,0,,,,23/11/2026,yes
+OP00838,Vellagolines,Fia Wyndwick,Mid-market,Inbound,71400,Closed won,won,,Commit,,11/09/2026,23/10/2026,31/10/2026,0,,,,23/10/2026,yes
+OP00839,Montteshaulage,Fia Wyndwick,Mid-market,Partner,198600,Closed won,won,,Commit,,12/09/2026,02/11/2026,03/11/2026,0,,,,02/11/2026,yes
+OP00840,Waldvrachhaulage,Sefa Ashworth,Mid-market,Outbound,259200,Closed lost,lost,Out of scope,Pipeline,,12/09/2026,14/11/2026,15/11/2026,0,,,,14/11/2026,yes
+OP00841,Holmteslines,Jem Ivelmore,Enterprise,Partner,244800,Closed won,won,,Commit,,13/09/2026,15/11/2026,28/12/2026,0,,,,15/11/2026,yes
+OP00842,Marbrugcargo,Ulla Quenridge,Mid-market,Inbound,169800,Discovery,open,,Pipeline,10,13/09/2026,31/12/2026,04/11/2026,2,Exec sponsor meeting,09/12/2026,01/12/2026,29/11/2026,yes
+OP00843,Marvellines,Liro Nylden,Mid-market,Outbound,"€41,100",Closed won,won,,Commit,,13/09/2026,29/11/2026,10/11/2026,1,,,,29/11/2026,yes
+OP00844,Fjordvelcargo,Liro Nylden,Mid-market,Event,82700,Closed lost,lost,Lost to competitor,Pipeline,,13/09/2026,15/11/2026,11/11/2026,1,,,,15/11/2026,yes
+OP00845,Velfjordhaulage,Jem Ivelmore,Enterprise,Event,1352700,Proposal,open,,Best case,60,13/09/2026,22/12/2026,22/12/2026,0,Technical deep dive,02/12/2026,06/12/2026,27/11/2026,yes
+OP00846,Holmteslogistik,Tove Lornstead,Mid-market,Inbound,"€92,500",Closed lost,lost,Price,Pipeline,,13/09/2026,24/11/2026,31/10/2026,1,,,,24/11/2026,yes
+OP00847,Dornbergfreight,Tove Lornstead,Mid-market,Outbound,74800,Closed lost,lost,Lost to competitor,Pipeline,,15/09/2026,15/11/2026,09/11/2026,1,,,,15/11/2026,yes
+OP00848,Sandkroonfreight,Pell Raskridge,Enterprise,Outbound,264900,Negotiation,open,,Commit,80,15/09/2026,13/12/2026,13/12/2026,0,Pilot kickoff,07/12/2026,05/12/2026,26/11/2026,yes
+OP00849,Montsandshipping,Xan Stavley,Enterprise,Inbound,1886300,Negotiation,open,,Commit,80,16/09/2026,22/12/2026,22/12/2026,0,Redlines back to legal,14/12/2026,06/12/2026,22/11/2026,yes
+OP00850,Stadbruglines,Yeso Stavford,Enterprise,Partner,1651400,Negotiation,open,,Commit,80,17/09/2026,12/12/2026,12/12/2026,0,Send mutual action plan,12/12/2026,08/12/2026,28/11/2026,yes
+OP00851,Staddornshipping,Ulla Ivelwick,Enterprise,Outbound,1509300,Discovery,open,,Pipeline,10,17/09/2026,13/01/2027,13/01/2027,0,Technical deep dive,12/12/2026,04/12/2026,30/11/2026,yes
+OP00852,Fjordstadcargo,Tove Lornstead,Mid-market,Partner,103400,Qualified,open,,Pipeline,20,17/09/2026,14/12/2026,09/11/2026,1,Send mutual action plan,11/12/2026,05/12/2026,25/11/2026,yes
+OP00853,Holmvrachfreight,Xan Stavley,Enterprise,Inbound,492900,Pilot,open,,Best case,40,16/08/2026,28/01/2027,15/10/2026,5,Security questionnaire,04/12/2026,08/12/2026,26/11/2026,yes
+OP00854,Montdornlines,Ulla Quenridge,Mid-market,Partner,196200,Closed won,won,,Commit,,19/09/2026,27/11/2026,15/11/2026,1,,,,27/11/2026,yes
+OP00855,Montvellogistik,Fia Wyndwick,Mid-market,Partner,93400,Closed won,won,,Commit,,20/09/2026,31/10/2026,14/11/2026,0,,,,31/10/2026,yes
+OP00856,Marveltransport,Fenn Mabbhurst,Mid-market,Inbound,179300,Closed lost,lost,Too small,Pipeline,,20/09/2026,15/11/2026,11/11/2026,1,,,,15/11/2026,yes
+OP00857,Staddorncargo,Jem Ivelmore,Enterprise,Partner,333700,Qualified,open,,Pipeline,20,25/04/2026,24/12/2026,24/12/2026,0,,,,08/08/2026,yes
+OP00858,Rijvrachfreight,Ulla Quenridge,Mid-market,Outbound,177200,Proposal,open,,Best case,60,21/09/2026,09/12/2026,17/11/2026,1,Security questionnaire,07/12/2026,08/12/2026,27/11/2026,yes
+OP00859,Stadfjordlines,Liro Nylden,Mid-market,Partner,114400,Closed won,won,,Commit,,22/09/2026,27/11/2026,10/11/2026,1,,,,27/11/2026,yes
+OP00860,Fjordstadfreight,Ulla Ivelwick,Enterprise,Event,1250600,Closed won,won,,Commit,,22/09/2026,29/11/2026,15/01/2027,0,,,,29/11/2026,yes
+OP00861,Oostteshaulage,Fenn Mabbhurst,Mid-market,Outbound,277500,Discovery,open,,Pipeline,10,23/09/2026,16/12/2026,22/11/2026,1,Redlines back to legal,01/12/2026,07/12/2026,24/11/2026,yes
+OP00862,Rivakroonfreight,Fenn Mabbhurst,Mid-market,Event,186900,Discovery,open,,Pipeline,10,23/09/2026,12/12/2026,18/11/2026,1,Pricing call with finance,09/12/2026,09/12/2026,27/11/2026,yes
+OP00863,Vrachoostlines,Liro Nylden,Mid-market,Inbound,96900,Pilot,open,,Best case,40,23/09/2026,01/12/2026,12/11/2026,1,Security questionnaire,01/12/2026,04/12/2026,27/11/2026,yes
+OP00864,Vrachteslogistik,Tove Lornstead,Mid-market,Outbound,97200,Discovery,open,,Pipeline,10,24/09/2026,30/12/2026,24/11/2026,1,Redlines back to legal,04/12/2026,01/12/2026,22/11/2026,yes
+OP00865,Kroonholmlines,Pell Raskridge,Enterprise,Partner,807500,Discovery,open,,Pipeline,10,25/09/2026,23/12/2026,23/12/2026,0,Technical deep dive,09/12/2026,08/12/2026,21/11/2026,yes
+OP00866,Oostrijhaulage,Ulla Ivelwick,Enterprise,Partner,274300,Negotiation,open,,Commit,80,26/09/2026,12/01/2027,12/01/2027,0,Pricing call with finance,12/12/2026,05/12/2026,29/11/2026,yes
+OP00867,Tesdornfreight,Tove Lornstead,Mid-market,Outbound,21000,Closed won,won,,Commit,,26/09/2026,22/11/2026,26/11/2026,0,,,,22/11/2026,yes
+OP00868,Vrachlagofreight,Sefa Ashworth,Mid-market,Outbound,37200,Pilot,open,,Best case,40,27/09/2026,23/12/2026,21/11/2026,1,Technical deep dive,10/12/2026,03/12/2026,23/11/2026,yes
+OP00869,Montfjordhaulage,Hollis Falridge,Enterprise,Outbound,312800,Discovery,open,,Pipeline,10,27/09/2026,01/01/2027,01/01/2027,0,Pilot kickoff,05/12/2026,06/12/2026,30/11/2026,yes
+OP00870,Holmtestransport,Hollis Falridge,Enterprise,Partner,532800,Pilot,open,,Best case,40,02/10/2026,25/01/2027,25/01/2027,0,Redlines back to legal,12/12/2026,03/12/2026,22/11/2026,yes
+OP00871,Rijmonttransport,Jem Ivelmore,Enterprise,Outbound,"298,500 €",Qualified,open,,Pipeline,20,05/10/2026,10/01/2027,10/01/2027,0,Pricing call with finance,08/12/2026,09/12/2026,29/11/2026,yes
+OP00872,Brugholmcargo,Yara Ulvford,Mid-market,Outbound,"€94,000",Discovery,open,,Pipeline,10,06/10/2026,07/01/2027,29/11/2026,1,Technical deep dive,06/12/2026,03/12/2026,27/11/2026,yes
+OP00873,Holmteslines,Jem Ivelmore,Enterprise,Event,672600,Qualified,open,,Pipeline,20,09/10/2026,12/01/2027,12/01/2027,0,Redlines back to legal,09/12/2026,02/12/2026,28/11/2026,yes
+OP00874,Fjordholmlines,Liro Nylden,Mid-market,Outbound,75300,Negotiation,open,,Commit,80,06/09/2026,02/02/2027,05/11/2026,5,Redlines back to legal,11/12/2026,10/12/2026,25/11/2026,yes
+OP00875,Oostkroonhaulage,Hollis Falridge,Enterprise,Partner,251400,Qualified,open,,Pipeline,20,10/10/2026,27/01/2027,27/01/2027,0,Pilot kickoff,04/12/2026,06/12/2026,30/11/2026,yes
+OP00876,Rijrivahaulage,Ulla Ivelwick,Enterprise,Inbound,505300,Discovery,open,,Pipeline,10,11/10/2026,01/02/2027,01/02/2027,0,Redlines back to legal,13/12/2026,08/12/2026,23/11/2026,yes
+OP00877,Lindmonthaulage,Yeso Stavford,Enterprise,Outbound,661600,Qualified,open,,Pipeline,20,13/10/2026,24/01/2027,24/01/2027,0,Send mutual action plan,07/12/2026,04/12/2026,30/11/2026,yes
+OP00878,Dornveltransport,Hollis Falridge,Enterprise,Outbound,1113500,Pilot,open,,Best case,40,14/10/2026,03/02/2027,03/02/2027,0,Technical deep dive,10/12/2026,10/12/2026,21/11/2026,yes
+OP00879,Montvrachcargo,Ulla Quenridge,Mid-market,Outbound,116400,Discovery,open,,Pipeline,10,14/10/2026,06/12/2026,06/12/2026,0,Send mutual action plan,06/12/2026,06/12/2026,25/11/2026,yes
+OP00880,Vrachmarlogistik,Fia Wyndwick,Mid-market,Partner,43800,Pilot,open,,Best case,40,14/10/2026,16/12/2026,16/12/2026,0,Security questionnaire,12/12/2026,04/12/2026,27/11/2026,yes
+OP00881,Holmlagologistik,Sefa Ashworth,Mid-market,Partner,41100,Negotiation,open,,Commit,80,14/10/2026,19/12/2026,19/12/2026,0,Exec sponsor meeting,09/12/2026,07/12/2026,29/11/2026,yes
+OP00882,Portomontlines,Pell Raskridge,Enterprise,Partner,138500,Pilot,open,,Best case,40,14/10/2026,06/01/2027,06/01/2027,0,Security questionnaire,03/12/2026,01/12/2026,30/11/2026,yes
+OP00883,Rijberglogistik,Yeso Stavford,Enterprise,Event,656000,Qualified,open,,Pipeline,20,15/10/2026,09/01/2027,09/01/2027,0,Pricing call with finance,05/12/2026,09/12/2026,21/11/2026,yes
+OP00884,Oostvelspedition,Vida Orrinwick,Mid-market,Outbound,55600,Negotiation,open,,Commit,80,15/10/2026,30/11/2026,30/11/2026,0,Pricing call with finance,05/12/2026,05/12/2026,28/11/2026,yes
+OP00885,Fjordoostcargo,Hollis Falridge,Enterprise,Outbound,429300,Pilot,open,,Best case,40,16/10/2026,27/01/2027,27/01/2027,0,Technical deep dive,01/12/2026,05/12/2026,30/11/2026,yes
+OP00886,Tesrijhaulage,Xan Stavley,Enterprise,Partner,1131900,Discovery,open,,Pipeline,10,16/10/2026,22/01/2027,22/01/2027,0,Pricing call with finance,04/12/2026,07/12/2026,24/11/2026,yes
+OP00887,Sandrivashipping,Yara Ulvford,Mid-market,Outbound,32100,Closed won,won,,Commit,,17/10/2026,29/11/2026,17/12/2026,0,,,,29/11/2026,yes
+OP00888,Sandportolines,Xan Stavley,Enterprise,Outbound,EUR 204800,Discovery,open,,Pipeline,10,17/10/2026,04/02/2027,04/02/2027,0,Technical deep dive,11/12/2026,03/12/2026,30/11/2026,yes
+OP00889,Montrijtransport,Ulla Quenridge,Mid-market,Partner,86500,Pilot,open,,Best case,40,19/10/2026,07/12/2026,07/12/2026,0,Security questionnaire,10/12/2026,08/12/2026,22/11/2026,yes
+OP00890,Bergmarspedition,Fia Wyndwick,Mid-market,Inbound,196500,Discovery,open,,Pipeline,10,19/10/2026,09/12/2026,09/12/2026,0,Security questionnaire,02/12/2026,10/12/2026,25/11/2026,yes
+OP00891,Fjordbergcargo,Fenn Mabbhurst,Mid-market,Partner,"30,600 €",Pilot,open,,Best case,40,21/10/2026,06/12/2026,06/12/2026,0,Security questionnaire,03/12/2026,04/12/2026,21/11/2026,yes
+OP00892,Holmlindcargo,Hollis Falridge,Enterprise,Outbound,621900,Qualified,open,,Pipeline,20,21/10/2026,26/01/2027,26/01/2027,0,Send mutual action plan,05/12/2026,02/12/2026,23/11/2026,yes
+OP00893,Rivavrachcargo,Ulla Ivelwick,Enterprise,Event,314100,Qualified,open,,Pipeline,20,22/10/2026,02/02/2027,02/02/2027,0,Exec sponsor meeting,14/12/2026,07/12/2026,28/11/2026,yes
+OP00894,Oostportohaulage,Liro Nylden,Mid-market,Outbound,164500,Negotiation,open,,Commit,80,24/10/2026,21/12/2026,21/12/2026,0,Pricing call with finance,10/12/2026,04/12/2026,28/11/2026,yes
+OP00895,Brugstadlogistik,Xan Stavley,Enterprise,Inbound,683000,Discovery,open,,Pipeline,10,24/10/2026,21/01/2027,21/01/2027,0,Redlines back to legal,03/12/2026,08/12/2026,26/11/2026,yes
+OP00896,Sanddornlogistik,Hollis Falridge,Enterprise,Inbound,775100,Discovery,open,,Pipeline,10,24/10/2026,02/02/2027,02/02/2027,0,Pilot kickoff,01/12/2026,07/12/2026,23/11/2026,yes
+OP00897,Dornmartransport,Fia Wyndwick,Mid-market,Outbound,61700,Proposal,open,,Best case,60,25/10/2026,14/12/2026,14/12/2026,0,Security questionnaire,13/12/2026,04/12/2026,22/11/2026,yes
+OP00898,Stadlagolines,Yara Ulvford,Mid-market,Outbound,43000,Qualified,open,,Pipeline,20,25/10/2026,16/12/2026,16/12/2026,0,Send mutual action plan,04/12/2026,03/12/2026,30/11/2026,yes
+OP00899,Lindportolines,Fenn Mabbhurst,Mid-market,Partner,"€96,300",Closed lost,lost,Too small,Pipeline,,26/10/2026,28/11/2026,16/12/2026,0,,,,28/11/2026,yes
+OP00900,Portomarfreight,Yeso Stavford,Enterprise,Partner,1401100,Pilot,open,,Best case,40,27/10/2026,10/02/2027,10/02/2027,0,Redlines back to legal,12/12/2026,03/12/2026,23/11/2026,yes
+OP00901,Rijlagotransport,Ulla Ivelwick,Enterprise,Partner,"309,800 €",Discovery,open,,Pipeline,10,27/10/2026,21/02/2027,21/02/2027,0,Pricing call with finance,01/12/2026,09/12/2026,29/11/2026,yes
+OP00902,Fjordstadcargo,Tove Lornstead,Mid-market,Inbound,51600,Pilot,open,,Best case,40,27/10/2026,20/12/2026,20/12/2026,0,Technical deep dive,08/12/2026,08/12/2026,23/11/2026,yes
+OP00903,Rijmartransport,Hollis Falridge,Enterprise,Inbound,490500,Discovery,open,,Pipeline,10,27/10/2026,02/02/2027,02/02/2027,0,Exec sponsor meeting,11/12/2026,06/12/2026,21/11/2026,yes
+OP00904,Velteslines,Xan Stavley,Enterprise,Partner,524200,Qualified,open,,Pipeline,20,28/10/2026,06/02/2027,06/02/2027,0,Send mutual action plan,08/12/2026,10/12/2026,27/11/2026,yes
+OP00905,Holmwaldlines,Ulla Quenridge,Mid-market,Inbound,151500,Qualified,open,,Pipeline,20,29/10/2026,23/12/2026,23/12/2026,0,Technical deep dive,14/12/2026,06/12/2026,30/11/2026,yes
+OP00906,Velportohaulage,Jem Ivelmore,Enterprise,Outbound,617500,Qualified,open,,Pipeline,20,29/10/2026,30/01/2027,30/01/2027,0,Technical deep dive,04/12/2026,02/12/2026,24/11/2026,yes
+OP00907,Marlagospedition,Ulla Ivelwick,Enterprise,Outbound,816300,Qualified,open,,Pipeline,20,29/10/2026,20/02/2027,20/02/2027,0,Pricing call with finance,13/12/2026,06/12/2026,29/11/2026,yes
+OP00908,Vrachberghaulage,Xan Stavley,Enterprise,Outbound,1407500,Qualified,open,,Pipeline,20,06/04/2026,05/02/2027,05/02/2027,0,,,,28/08/2026,yes
+OP00909,Rijmonttransport,Jem Ivelmore,Enterprise,Outbound,159400,Discovery,open,,Pipeline,10,30/10/2026,29/01/2027,29/01/2027,0,Pilot kickoff,13/12/2026,07/12/2026,23/11/2026,yes
+OP00910,Lagooostlines,Tove Lornstead,Mid-market,Outbound,59100,Discovery,open,,Pipeline,10,30/10/2026,21/12/2026,21/12/2026,0,Exec sponsor meeting,05/12/2026,06/12/2026,28/11/2026,yes
+OP00911,Marrivaspedition,Yara Ulvford,Mid-market,Inbound,164100,Discovery,open,,Pipeline,10,31/10/2026,04/01/2027,04/01/2027,0,Redlines back to legal,06/12/2026,09/12/2026,23/11/2026,yes
+OP00912,Teslagolines,Ulla Quenridge,Mid-market,Inbound,92600,Proposal,open,,Best case,60,31/10/2026,23/12/2026,23/12/2026,0,Send mutual action plan,08/12/2026,01/12/2026,27/11/2026,yes
+OP00913,Montkroonlines,Jem Ivelmore,Enterprise,Partner,866500,Qualified,open,,Pipeline,20,01/11/2026,07/02/2027,07/02/2027,0,Pricing call with finance,01/12/2026,10/12/2026,23/11/2026,yes
+OP00914,Stadbrugfreight,Xan Stavley,Enterprise,Inbound,2601200,Discovery,open,,Pipeline,10,01/11/2026,13/02/2027,13/02/2027,0,Redlines back to legal,01/12/2026,06/12/2026,21/11/2026,yes
+OP00915,Monttesfreight,Liro Nylden,Mid-market,Outbound,45900,Pilot,open,,Best case,40,09/08/2026,03/03/2027,08/10/2026,4,Security questionnaire,01/12/2026,02/12/2026,24/11/2026,yes
+OP00916,Waldbruglines,Yeso Stavford,Enterprise,Partner,"€207,800",Qualified,open,,Pipeline,20,01/11/2026,05/02/2027,05/02/2027,0,Pilot kickoff,11/12/2026,08/12/2026,30/11/2026,yes
+OP00917,Monttesfreight,Liro Nylden,Mid-market,Partner,71100,Qualified,open,,Pipeline,20,02/11/2026,18/12/2026,18/12/2026,0,Send mutual action plan,11/12/2026,04/12/2026,24/11/2026,yes
+OP00918,Sandmontcargo,Ulla Ivelwick,Enterprise,Outbound,676700,Discovery,open,,Pipeline,10,03/11/2026,26/02/2027,26/02/2027,0,Redlines back to legal,13/12/2026,07/12/2026,27/11/2026,yes
+OP00919,Bergportofreight,Fia Wyndwick,Mid-market,Inbound,23800,Discovery,open,,Pipeline,10,03/11/2026,05/01/2027,05/01/2027,0,Technical deep dive,14/12/2026,06/12/2026,26/11/2026,yes
+OP00920,Holmportohaulage,Pell Raskridge,Enterprise,Inbound,812400,Qualified,open,,Pipeline,20,03/11/2026,28/01/2027,28/01/2027,0,Send mutual action plan,05/12/2026,09/12/2026,22/11/2026,yes
+OP00921,Marportolines,Ulla Ivelwick,Enterprise,Inbound,1368900,Qualified,open,,Pipeline,20,16/05/2026,10/01/2027,10/01/2027,0,,,,07/09/2026,yes
+OP00922,Montvrachhaulage,Pell Raskridge,Enterprise,Inbound,"1,014,000 €",Discovery,open,,Pipeline,10,05/11/2026,24/02/2027,24/02/2027,0,Redlines back to legal,02/12/2026,03/12/2026,29/11/2026,yes
+OP00923,Tesportoshipping,Vida Orrinwick,Mid-market,Inbound,"63,900 €",Pilot,open,,Best case,40,05/11/2026,06/01/2027,06/01/2027,0,Exec sponsor meeting,08/12/2026,02/12/2026,26/11/2026,yes
+OP00924,Rijbruglogistik,Pell Raskridge,Enterprise,Partner,519200,Discovery,open,,Pipeline,10,05/11/2026,09/02/2027,09/02/2027,0,Pricing call with finance,07/12/2026,06/12/2026,28/11/2026,yes
+OP00925,Sandbrugcargo,Yeso Stavford,Enterprise,Outbound,1305000,Qualified,open,,Pipeline,20,06/11/2026,20/02/2027,20/02/2027,0,Pricing call with finance,11/12/2026,02/12/2026,28/11/2026,yes
+OP00926,Montvellogistik,Fia Wyndwick,Mid-market,Partner,114900,Qualified,open,,Pipeline,20,07/11/2026,23/12/2026,23/12/2026,0,Pilot kickoff,08/12/2026,03/12/2026,25/11/2026,yes
+OP00927,Brugmontshipping,Hollis Falridge,Enterprise,Outbound,1014100,Discovery,open,,Pipeline,10,07/11/2026,06/02/2027,06/02/2027,0,Send mutual action plan,08/12/2026,05/12/2026,27/11/2026,yes
+OP00928,Lindrijspedition,Tove Lornstead,Mid-market,Inbound,28500,Discovery,open,,Pipeline,10,07/11/2026,08/01/2027,08/01/2027,0,Pilot kickoff,05/12/2026,01/12/2026,26/11/2026,yes
+OP00929,Tesvelspedition,Ulla Ivelwick,Enterprise,Partner,159100,Qualified,open,,Pipeline,20,07/11/2026,21/02/2027,21/02/2027,0,Pricing call with finance,04/12/2026,04/12/2026,28/11/2026,yes
+OP00930,Tesrijcargo,Yara Ulvford,Mid-market,Partner,230400,Qualified,open,,Pipeline,20,10/11/2026,28/12/2026,28/12/2026,0,Redlines back to legal,09/12/2026,08/12/2026,30/11/2026,yes
+OP00931,Lindrivafreight,Pell Raskridge,Enterprise,Outbound,1285500,Discovery,open,,Pipeline,10,11/11/2026,20/02/2027,20/02/2027,0,Exec sponsor meeting,05/12/2026,10/12/2026,27/11/2026,yes
+OP00932,Rivaberghaulage,Jem Ivelmore,Enterprise,Inbound,637300,Discovery,open,,Pipeline,10,11/11/2026,19/02/2027,19/02/2027,0,Security questionnaire,07/12/2026,10/12/2026,23/11/2026,yes
+OP00933,Sandoostcargo,Fia Wyndwick,Mid-market,Outbound,146100,Discovery,open,,Pipeline,10,13/11/2026,08/01/2027,08/01/2027,0,Exec sponsor meeting,14/12/2026,04/12/2026,27/11/2026,yes
+OP00934,Holmmarfreight,Liro Nylden,Mid-market,Outbound,"26,500 €",Pilot,open,,Best case,40,13/11/2026,10/01/2027,10/01/2027,0,Security questionnaire,12/12/2026,03/12/2026,23/11/2026,yes
+OP00935,Portomarcargo,Vida Orrinwick,Mid-market,Inbound,98400,Pilot,open,,Best case,40,30/08/2026,16/02/2027,29/10/2026,4,Redlines back to legal,13/12/2026,02/12/2026,28/11/2026,yes
+OP00936,Rijrivalines,Sefa Ashworth,Mid-market,Outbound,208500,Discovery,open,,Pipeline,10,15/11/2026,15/01/2027,15/01/2027,0,Technical deep dive,11/12/2026,09/12/2026,25/11/2026,yes
+OP00937,Fjordoostcargo,Hollis Falridge,Enterprise,Partner,"417,600 €",Discovery,open,,Pipeline,10,17/11/2026,18/02/2027,18/02/2027,0,Pilot kickoff,09/12/2026,02/12/2026,23/11/2026,yes
+OP00938,Sandkrooncargo,Hollis Falridge,Enterprise,Outbound,621000,Discovery,open,,Pipeline,10,17/11/2026,03/03/2027,03/03/2027,0,Pricing call with finance,09/12/2026,01/12/2026,28/11/2026,yes
+OP00939,Waldstadfreight,Fenn Mabbhurst,Mid-market,Inbound,112500,Qualified,open,,Pipeline,20,17/11/2026,21/01/2027,21/01/2027,0,Redlines back to legal,10/12/2026,07/12/2026,29/11/2026,yes
+OP00940,Velfjordcargo,Tove Lornstead,Mid-market,Outbound,EUR 252900,Discovery,open,,Pipeline,10,18/11/2026,19/01/2027,19/01/2027,0,Pricing call with finance,12/12/2026,09/12/2026,30/11/2026,yes
+OP00941,Rivavrachcargo,Ulla Ivelwick,Enterprise,Outbound,381000,Discovery,open,,Pipeline,10,19/11/2026,02/03/2027,02/03/2027,0,Redlines back to legal,06/12/2026,07/12/2026,25/11/2026,yes
+OP00942,Lagoportofreight,Yeso Stavford,Enterprise,Inbound,1430700,Discovery,open,,Pipeline,10,20/11/2026,24/02/2027,24/02/2027,0,Pricing call with finance,09/12/2026,10/12/2026,30/11/2026,yes
+OP00943,Teslagolines,Ulla Quenridge,Mid-market,Partner,92200,Discovery,open,,Pipeline,10,24/11/2026,17/01/2027,17/01/2027,0,Redlines back to legal,03/12/2026,10/12/2026,27/11/2026,yes
+OP00944,Veloostfreight,Ulla Quenridge,Mid-market,Outbound,27600,Discovery,open,,Pipeline,10,25/11/2026,09/01/2027,09/01/2027,0,Send mutual action plan,06/12/2026,01/12/2026,21/11/2026,yes
+OP00945,Stadbergshipping,Hollis Falridge,Enterprise,Outbound,1122800,Discovery,open,,Pipeline,10,25/11/2026,17/02/2027,17/02/2027,0,Pricing call with finance,11/12/2026,04/12/2026,25/11/2026,yes
+OP00946,Dornoostfreight,Xan Stavley,Enterprise,Partner,775600,Discovery,open,,Pipeline,10,25/11/2026,20/02/2027,20/02/2027,0,Exec sponsor meeting,10/12/2026,06/12/2026,27/11/2026,yes
+OP00947,Dornbergshipping,Hollis Falridge,Enterprise,Event,3060300,Discovery,open,,Pipeline,10,26/11/2026,23/02/2027,23/02/2027,0,Redlines back to legal,01/12/2026,08/12/2026,28/11/2026,yes
+OP00948,Waldmontlogistik,Hollis Falridge,Enterprise,Outbound,192800,Discovery,open,,Pipeline,10,28/11/2026,27/02/2027,27/02/2027,0,Technical deep dive,14/12/2026,07/12/2026,22/11/2026,yes
+OP00949,Stadmartransport,Sefa Ashworth,Mid-market,Partner,183300,Discovery,open,,Pipeline,10,29/11/2026,02/02/2027,02/02/2027,0,Exec sponsor meeting,02/12/2026,09/12/2026,27/11/2026,yes
+OP00950,Oostholmlines,Ulla Quenridge,Mid-market,Outbound,151100,Discovery,open,,Pipeline,10,30/11/2026,02/02/2027,02/02/2027,0,Pilot kickoff,11/12/2026,08/12/2026,22/11/2026,yes

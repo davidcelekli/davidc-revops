@@ -1,0 +1,241 @@
+prospect_id,company,domain,industry,sub_industry,naics,employees,country,state,funding_stage,company_type,use_case,tech_stack,gtm_share_pct,engagement
+P0001,Aldgarlogistics,aldgarlogistics.example,Healthcare,Clinic groups,621111,120,US,IL,PE-backed,Traditional,Bank connectivity,Data warehouse;On-prem ERP,25.1,low
+P0002,Bramgarlogistics,bramgarlogistics.example,Healthcare,Clinic groups,621111,226,US,GA,PE-backed,Legacy-industrial,FX exposure,Cloud ERP;Data warehouse;Entry-level accounting,15.3,high
+P0003,Dalgarindustries,dalgarindustries.example,Fintech,Lending,522291,284,GB,ENG,Public,Legacy-industrial,FX exposure,Cloud ERP,25.3,high
+P0004,Trebramgroup,trebramgroup.example,Energy,Renewables,221118,6297,GB,ENG,PE-backed,Traditional,Bank connectivity,Cloud ERP;Data warehouse;Entry-level accounting,4.6,low
+P0005,Linhalfoundry,linhalfoundry.example,Fintech,Lending,522291,724,US,TX,Series C+,AI-native,Bank connectivity,Entry-level accounting,23.7,high
+P0006,Bramwyntrading,bramwyntrading.example,,,,,,,,,,,,
+P0007,Stergarholdings,stergarholdings.example,Fintech,Lending,522291,11517,CA,QC,Public,Traditional,Intercompany netting,Cloud ERP;Entry-level accounting;Spreadsheet planning,30.7,low
+P0008,Hartmalsystems,hartmalsystems.example,Fintech,Lending,522291,182,US,TX,Series B,Legacy-industrial,Bank connectivity,Cloud ERP,28.9,high
+P0009,Brocktresystems,brocktresystems.example,Manufacturing,Industrial equipment,333249,2507,CA,QC,Public,Traditional,Intercompany netting,On-prem ERP,9.4,high
+P0010,Fendaltrading,fendaltrading.example,Logistics,Freight forwarding,488510,212,US,NY,Family-owned,Traditional,FX exposure,Data warehouse;On-prem ERP;Spreadsheet planning,22.0,low
+P0011,Ravmormills,ravmormills.example,Manufacturing,Industrial equipment,333249,1071,US,NY,Family-owned,Traditional,FX exposure,Data warehouse;On-prem ERP,5.4,low
+P0012,Pelbrockholdings,pelbrockholdings.example,Manufacturing,Food processing,311999,794,US,NY,Series B,Legacy-industrial,FX exposure,Data warehouse;On-prem ERP;Spreadsheet planning,11.8,
+P0013,Morostworks,morostworks.example,Software,B2B SaaS,511210,140,US,GA,Series B,Digital-native,Intercompany netting,Data warehouse,31.4,
+P0014,Dalaldsystems,dalaldsystems.example,Software,B2B SaaS,511210,1393,US,NY,Family-owned,Traditional,Intercompany netting,Spreadsheet planning,7.7,
+P0015,Pelbrockfoundry,pelbrockfoundry.example,Energy,Renewables,221118,7064,GB,ENG,Series C+,Legacy-industrial,Bank connectivity,On-prem ERP;Spreadsheet planning,4.6,low
+P0016,Halbramretail,halbramretail.example,Logistics,Freight forwarding,488510,3063,US,GA,Series C+,Legacy-industrial,Intercompany netting,Cloud ERP;Data warehouse;Entry-level accounting,27.7,low
+P0017,Wyntreretail,wyntreretail.example,Healthcare,Clinic groups,621111,564,US,GA,Family-owned,Traditional,Bank connectivity,Entry-level accounting,26.1,high
+P0018,Corpelsystems,corpelsystems.example,Healthcare,Clinic groups,621111,101,US,GA,PE-backed,Legacy-industrial,Cash forecasting,Entry-level accounting,26.0,high
+P0019,Mormalsystems,mormalsystems.example,Software,B2B SaaS,511210,961,US,IL,Series B,Traditional,Bank connectivity,Bank portals,30.6,high
+P0020,Harttreholdings,harttreholdings.example,Software,B2B SaaS,511210,1203,US,IL,Family-owned,Legacy-industrial,Bank connectivity,Data warehouse;On-prem ERP,19.2,high
+P0021,Garbramfoundry,garbramfoundry.example,Fintech,Lending,522291,147,CA,ON,Series C+,Traditional,Cash forecasting,Cloud ERP;Data warehouse;Spreadsheet planning,19.7,high
+P0022,Tregarretail,tregarretail.example,Energy,Renewables,221118,595,NL,NH,Public,Legacy-industrial,Cash forecasting,Spreadsheet planning,19.0,
+P0023,Garpelmills,garpelmills.example,Manufacturing,Food processing,311999,149,GB,ENG,Series B,Digital-native,Intercompany netting,Cloud ERP;Data warehouse;Spreadsheet planning,14.1,low
+P0024,Ravsterlogistics,ravsterlogistics.example,Retail,Specialty retail,448190,639,US,NY,Public,AI-native,Bank connectivity,Bank portals;Entry-level accounting,32.0,high
+P0025,Stertremills,stertremills.example,Energy,Renewables,221118,2826,US,TX,Public,Digital-native,Intercompany netting,Bank portals;Entry-level accounting;On-prem ERP,4.3,
+P0026,Halpelindustries,halpelindustries.example,,,,,,,,,,,,low
+P0027,Wynbramgroup,wynbramgroup.example,Manufacturing,Food processing,311999,364,US,GA,Family-owned,Legacy-industrial,Intercompany netting,Data warehouse,24.5,
+P0028,Haldalmills,haldalmills.example,Manufacturing,Industrial equipment,333249,2507,NL,NH,PE-backed,Traditional,Intercompany netting,On-prem ERP,14.4,high
+P0029,Pelaldsystems,pelaldsystems.example,Healthcare,Clinic groups,621111,393,DE,BW,Family-owned,Legacy-industrial,Cash forecasting,Data warehouse,28.0,
+P0030,Ostdalworks,ostdalworks.example,Software,B2B SaaS,511210,117,CA,QC,Public,Traditional,Cash forecasting,Bank portals;Data warehouse;Entry-level accounting,4.7,low
+P0031,Garcorindustries,garcorindustries.example,Manufacturing,Industrial equipment,333249,1094,DE,NW,PE-backed,Legacy-industrial,Cash forecasting,Bank portals;Cloud ERP;Data warehouse,14.6,
+P0032,Cordalindustries,cordalindustries.example,Fintech,Lending,522291,277,US,IL,PE-backed,Legacy-industrial,Cash forecasting,Entry-level accounting,31.5,low
+P0033,Dalwynmills,dalwynmills.example,Software,B2B SaaS,511210,161,US,IL,Series B,Traditional,Bank connectivity,Entry-level accounting;On-prem ERP,30.6,
+P0034,Trepelindustries,trepelindustries.example,Retail,Specialty retail,448190,160,US,GA,PE-backed,Traditional,FX exposure,Cloud ERP;Entry-level accounting,21.6,high
+P0035,Halbramgroup,halbramgroup.example,Manufacturing,Industrial equipment,333249,2507,US,IL,Series B,Traditional,Intercompany netting,On-prem ERP,20.2,high
+P0036,Trepelgroup,trepelgroup.example,Software,B2B SaaS,511210,4705,US,IL,Series B,Traditional,Intercompany netting,Entry-level accounting;On-prem ERP,11.0,
+P0037,Aldmorretail,aldmorretail.example,Manufacturing,Industrial equipment,333249,1701,US,IL,Family-owned,Traditional,Intercompany netting,Bank portals;Entry-level accounting;Spreadsheet planning,5.4,
+P0038,Pelmorfoundry,pelmorfoundry.example,Logistics,Freight forwarding,488510,712,CA,ON,Series B,AI-native,Cash forecasting,Data warehouse;On-prem ERP,25.9,high
+P0039,Corbrockworks,corbrockworks.example,Logistics,Freight forwarding,488510,228,CA,ON,Public,Legacy-industrial,Bank connectivity,Entry-level accounting,5.6,low
+P0040,Hartlingroup,hartlingroup.example,Energy,Renewables,221118,3132,US,NY,Public,Traditional,Cash forecasting,Entry-level accounting,21.4,low
+P0041,Venbramholdings,venbramholdings.example,Retail,Specialty retail,448190,364,US,OH,Series C+,Digital-native,Cash forecasting,Bank portals;Cloud ERP;Entry-level accounting,24.8,
+P0042,Malbrockworks,malbrockworks.example,Fintech,Lending,522291,237,DE,BW,Public,Traditional,FX exposure,Bank portals,17.3,low
+P0043,Brockbramfoundry,brockbramfoundry.example,Fintech,Lending,522291,596,GB,ENG,Series C+,Traditional,FX exposure,Data warehouse;Entry-level accounting,10.1,
+P0044,Corcarrretail,corcarrretail.example,Manufacturing,Food processing,311999,152,US,TX,PE-backed,Legacy-industrial,Intercompany netting,Bank portals;Entry-level accounting;On-prem ERP,23.8,low
+P0045,Ostlinretail,ostlinretail.example,,,,,,,,,,,,low
+P0046,Pelaldholdings,pelaldholdings.example,Retail,Specialty retail,448190,5241,GB,ENG,Series B,AI-native,Bank connectivity,On-prem ERP,28.7,low
+P0047,Morhaltrading,morhaltrading.example,Manufacturing,Food processing,311999,388,US,OH,PE-backed,Traditional,Bank connectivity,On-prem ERP,21.4,low
+P0048,Ostwynindustries,ostwynindustries.example,Logistics,Freight forwarding,488510,178,GB,ENG,Public,Legacy-industrial,Intercompany netting,Entry-level accounting;Spreadsheet planning,30.8,high
+P0049,Trelinsystems,trelinsystems.example,Healthcare,Clinic groups,621111,993,DE,NW,Public,Digital-native,Bank connectivity,Spreadsheet planning,17.0,low
+P0050,Ravfenfoundry,ravfenfoundry.example,Fintech,Lending,522291,5365,US,OH,Series B,Traditional,FX exposure,Entry-level accounting,5.6,low
+P0051,Stertreretail,stertreretail.example,Software,B2B SaaS,511210,141,US,NY,Family-owned,Legacy-industrial,FX exposure,Bank portals;Spreadsheet planning,31.0,low
+P0052,Ostaldtrading,ostaldtrading.example,Retail,Specialty retail,448190,9301,US,TX,Public,Traditional,Cash forecasting,Cloud ERP;On-prem ERP;Spreadsheet planning,14.2,low
+P0053,Dalravholdings,dalravholdings.example,Logistics,Freight forwarding,488510,4277,US,NY,Public,Traditional,Intercompany netting,Bank portals;Data warehouse;Entry-level accounting,16.7,high
+P0054,Fencorindustries,fencorindustries.example,Energy,Renewables,221118,742,CA,ON,Series C+,Legacy-industrial,Cash forecasting,Data warehouse;Entry-level accounting;Spreadsheet planning,27.2,
+P0055,Cormalretail,cormalretail.example,Software,B2B SaaS,511210,210,US,IL,Series B,Legacy-industrial,Intercompany netting,On-prem ERP;Spreadsheet planning,25.4,high
+P0056,Cormalholdings,cormalholdings.example,Logistics,Freight forwarding,488510,239,DE,BW,Series B,Legacy-industrial,FX exposure,On-prem ERP,7.9,low
+P0057,Wyncorlogistics,wyncorlogistics.example,Manufacturing,Industrial equipment,333249,440,GB,ENG,Series C+,Digital-native,Intercompany netting,Data warehouse,11.3,high
+P0058,Morstermills,morstermills.example,Fintech,Lending,522291,2067,US,NY,Series B,Traditional,Bank connectivity,Bank portals;Entry-level accounting,11.1,high
+P0059,Morgarlogistics,morgarlogistics.example,Healthcare,Clinic groups,621111,1847,US,IL,Family-owned,Legacy-industrial,Cash forecasting,Bank portals;Data warehouse,4.9,high
+P0060,Ravmalsystems,ravmalsystems.example,Logistics,Freight forwarding,488510,2078,GB,ENG,Series C+,Traditional,Cash forecasting,Cloud ERP,7.7,low
+P0061,Brocklinworks,brocklinworks.example,Retail,Specialty retail,448190,1149,GB,ENG,Public,Traditional,Cash forecasting,Entry-level accounting;On-prem ERP;Spreadsheet planning,6.9,
+P0062,Ravbramsystems,ravbramsystems.example,Logistics,Freight forwarding,488510,169,US,NY,Series B,Traditional,Intercompany netting,Bank portals;Entry-level accounting,19.1,
+P0063,Brockcorholdings,brockcorholdings.example,Fintech,Lending,522291,181,US,TX,Series B,Digital-native,Intercompany netting,Cloud ERP;On-prem ERP,25.7,low
+P0064,Dalstertrading,dalstertrading.example,Retail,Specialty retail,448190,240,US,TX,Series B,Traditional,Bank connectivity,Entry-level accounting;On-prem ERP,16.3,
+P0065,Ravcorretail,ravcorretail.example,Software,B2B SaaS,511210,449,US,NY,Series C+,Digital-native,Cash forecasting,Bank portals;Data warehouse,14.1,low
+P0066,Morhalretail,morhalretail.example,Manufacturing,Food processing,311999,2427,US,OH,Series B,Traditional,Bank connectivity,Cloud ERP;Entry-level accounting;On-prem ERP,21.1,
+P0067,Dalfentrading,dalfentrading.example,Energy,Renewables,221118,101,CA,QC,Public,AI-native,FX exposure,Bank portals;Entry-level accounting,4.2,low
+P0068,Fendalindustries,fendalindustries.example,Logistics,Freight forwarding,488510,2553,US,OH,Family-owned,Legacy-industrial,Cash forecasting,Bank portals;On-prem ERP;Spreadsheet planning,13.2,high
+P0069,Dalostfoundry,dalostfoundry.example,Manufacturing,Industrial equipment,333249,161,US,NY,Series C+,Traditional,Cash forecasting,Data warehouse;Entry-level accounting;On-prem ERP,19.6,low
+P0070,Aldcorlogistics,aldcorlogistics.example,Manufacturing,Industrial equipment,333249,2507,US,IL,PE-backed,Traditional,Intercompany netting,On-prem ERP,31.3,high
+P0071,Brammorsystems,brammorsystems.example,Logistics,Freight forwarding,488510,865,US,NY,Public,Digital-native,Intercompany netting,Bank portals;Spreadsheet planning,9.6,low
+P0072,Ravsterworks,ravsterworks.example,Energy,Renewables,221118,8922,US,OH,Series B,Digital-native,FX exposure,Data warehouse;Entry-level accounting;On-prem ERP,30.8,low
+P0073,Ledgerholm,https://www.ledgerholm.example/pricing,Manufacturing,Food processing,311999,1054,US,NY,Family-owned,Legacy-industrial,Cash forecasting,Entry-level accounting;Spreadsheet planning,14.6,low
+P0074,Carrostretail,carrostretail.example,Fintech,Lending,522291,3544,US,GA,Series C+,Traditional,Intercompany netting,Entry-level accounting,27.4,high
+P0075,Sterostworks,sterostworks.example,Energy,Renewables,221118,3175,US,TX,Series B,Legacy-industrial,Bank connectivity,Spreadsheet planning,22.2,low
+P0076,Wynmorsystems,wynmorsystems.example,Software,B2B SaaS,511210,2423,US,IL,Series B,Traditional,Cash forecasting,Entry-level accounting,7.1,low
+P0077,Carrbramretail,carrbramretail.example,Fintech,Lending,522291,319,CA,ON,Family-owned,Traditional,FX exposure,Cloud ERP,8.7,
+P0078,Dalpelworks,dalpelworks.example,Logistics,Freight forwarding,488510,11038,CA,ON,Series B,Legacy-industrial,Bank connectivity,Cloud ERP;Entry-level accounting;Spreadsheet planning,13.4,
+P0079,Gartrelogistics,gartrelogistics.example,Logistics,Freight forwarding,488510,163,US,TX,Family-owned,Digital-native,Bank connectivity,Cloud ERP,16.7,
+P0080,Dalhalindustries,dalhalindustries.example,Software,B2B SaaS,511210,1556,US,IL,Series B,Traditional,FX exposure,Entry-level accounting,16.0,high
+P0081,Fendalholdings,fendalholdings.example,Manufacturing,Industrial equipment,333249,147,US,GA,Family-owned,Digital-native,FX exposure,Cloud ERP;Data warehouse,24.9,low
+P0082,Dalhartretail,dalhartretail.example,Healthcare,Clinic groups,621111,103,GB,ENG,Family-owned,AI-native,Intercompany netting,Bank portals,5.6,low
+P0083,Aldbrocksystems,aldbrocksystems.example,Energy,Renewables,221118,500,NL,NH,Family-owned,Traditional,FX exposure,Bank portals;On-prem ERP;Spreadsheet planning,16.1,
+P0084,Corravtrading,corravtrading.example,Manufacturing,Industrial equipment,333249,2507,US,NY,Family-owned,Traditional,Intercompany netting,On-prem ERP,25.7,high
+P0085,Dalaldretail,dalaldretail.example,Energy,Renewables,221118,1148,US,TX,Public,Traditional,FX exposure,Bank portals;Cloud ERP;Spreadsheet planning,8.7,low
+P0086,Fenbrocktrading,fenbrocktrading.example,Retail,Specialty retail,448190,1124,GB,ENG,Family-owned,Legacy-industrial,Bank connectivity,Entry-level accounting;On-prem ERP,20.9,low
+P0087,Sterpelsystems,sterpelsystems.example,Energy,Renewables,221118,5027,GB,ENG,Public,Legacy-industrial,FX exposure,Bank portals;Spreadsheet planning,16.5,
+P0088,Hallinholdings,hallinholdings.example,Fintech,Lending,522291,3243,US,IL,PE-backed,Legacy-industrial,Cash forecasting,On-prem ERP;Spreadsheet planning,7.6,high
+P0089,Stercarrworks,stercarrworks.example,Fintech,Lending,522291,3243,US,GA,Series C+,Digital-native,FX exposure,Entry-level accounting,14.3,high
+P0090,Venlinworks,venlinworks.example,Retail,Specialty retail,448190,464,GB,ENG,Series B,Traditional,Intercompany netting,Bank portals;Entry-level accounting;On-prem ERP,19.5,
+P0091,Garravlogistics,garravlogistics.example,Energy,Renewables,221118,1735,GB,ENG,Series B,Traditional,Bank connectivity,Cloud ERP;Data warehouse,17.3,
+P0092,Ravtreholdings,ravtreholdings.example,Energy,Renewables,221118,9647,GB,ENG,PE-backed,Traditional,Intercompany netting,Bank portals;Cloud ERP;On-prem ERP,17.9,high
+P0093,Wynostlogistics,wynostlogistics.example,Manufacturing,Industrial equipment,333249,2507,CA,QC,Public,Traditional,Intercompany netting,On-prem ERP,12.6,high
+P0094,Malpeltrading,malpeltrading.example,Software,B2B SaaS,511210,6736,GB,ENG,Family-owned,Legacy-industrial,Intercompany netting,Bank portals;Data warehouse;Entry-level accounting,11.5,high
+P0095,Ostcarrholdings,ostcarrholdings.example,Fintech,Lending,522291,181,US,GA,PE-backed,Traditional,Intercompany netting,Bank portals;Cloud ERP,12.9,high
+P0096,Brockmorfoundry,brockmorfoundry.example,Manufacturing,Industrial equipment,333249,415,US,NY,Family-owned,Traditional,Bank connectivity,Bank portals;Entry-level accounting,14.1,high
+P0097,Sterhalworks,sterhalworks.example,Healthcare,Clinic groups,621111,9034,US,GA,Public,Traditional,FX exposure,Bank portals;Data warehouse,8.7,low
+P0098,Linhalsystems,linhalsystems.example,Manufacturing,Industrial equipment,333249,2140,US,OH,PE-backed,Legacy-industrial,Intercompany netting,Bank portals;Data warehouse,23.5,high
+P0099,Linbrocksystems,linbrocksystems.example,Logistics,Freight forwarding,488510,7182,US,OH,Public,Traditional,Bank connectivity,Entry-level accounting,18.7,
+P0100,Pelostlogistics,pelostlogistics.example,Manufacturing,Industrial equipment,333249,139,US,NY,Public,Digital-native,Intercompany netting,Data warehouse;Spreadsheet planning,27.9,
+P0101,Ravaldgroup,ravaldgroup.example,Healthcare,Clinic groups,621111,1413,GB,ENG,PE-backed,Traditional,Intercompany netting,Bank portals;Cloud ERP;On-prem ERP,14.7,high
+P0102,Brocksterretail,brocksterretail.example,Manufacturing,Industrial equipment,333249,2563,US,NY,PE-backed,Legacy-industrial,Cash forecasting,Cloud ERP,13.2,low
+P0103,Halstersystems,halstersystems.example,Software,B2B SaaS,511210,2481,US,IL,Family-owned,Traditional,Intercompany netting,Data warehouse;On-prem ERP;Spreadsheet planning,10.9,high
+P0104,Lincarrretail,lincarrretail.example,Retail,Specialty retail,448190,11302,NL,NH,Series B,Traditional,Intercompany netting,Bank portals;Data warehouse;Entry-level accounting,22.5,low
+P0105,Ostgarholdings,ostgarholdings.example,Manufacturing,Industrial equipment,333249,257,US,NY,PE-backed,Traditional,Bank connectivity,Bank portals;Data warehouse;Spreadsheet planning,20.3,high
+P0106,Linhartmills,linhartmills.example,Logistics,Freight forwarding,488510,2368,US,IL,Public,Traditional,Cash forecasting,Spreadsheet planning,19.0,low
+P0107,Venhalindustries,venhalindustries.example,Manufacturing,Food processing,311999,6237,NL,NH,PE-backed,Traditional,Bank connectivity,Bank portals;Cloud ERP,6.1,high
+P0108,Bramdalgroup,bramdalgroup.example,Logistics,Freight forwarding,488510,533,US,TX,Family-owned,Digital-native,Bank connectivity,Spreadsheet planning,29.6,
+P0109,Aldfentrading,aldfentrading.example,Manufacturing,Food processing,311999,258,US,OH,PE-backed,Traditional,Cash forecasting,Data warehouse,31.1,low
+P0110,Dalostgroup,dalostgroup.example,Logistics,Freight forwarding,488510,824,CA,QC,Series B,Traditional,Intercompany netting,Spreadsheet planning,7.7,
+P0111,Aldcorholdings,aldcorholdings.example,Energy,Renewables,221118,175,US,GA,Series C+,Legacy-industrial,FX exposure,Spreadsheet planning,21.8,
+P0112,Aldstersystems,aldstersystems.example,Logistics,Freight forwarding,488510,279,US,IL,Family-owned,Traditional,Cash forecasting,Data warehouse;Entry-level accounting;On-prem ERP,24.7,
+P0113,Malsterworks,malsterworks.example,Retail,Specialty retail,448190,4166,NL,NH,Family-owned,Digital-native,FX exposure,On-prem ERP;Spreadsheet planning,29.4,
+P0114,Pelhalfoundry,pelhalfoundry.example,Logistics,Freight forwarding,488510,204,US,NY,Public,Traditional,Cash forecasting,Cloud ERP,30.6,high
+P0115,Carrbramsystems,carrbramsystems.example,Logistics,Freight forwarding,488510,1075,NL,NH,Series C+,Traditional,Intercompany netting,Entry-level accounting,17.7,low
+P0116,Dallintrading,dallintrading.example,Manufacturing,Industrial equipment,333249,602,GB,ENG,PE-backed,Legacy-industrial,FX exposure,Data warehouse;Spreadsheet planning,4.3,high
+P0117,Garcorsystems,garcorsystems.example,Logistics,Freight forwarding,488510,10957,US,GA,PE-backed,Traditional,Intercompany netting,Cloud ERP,31.7,high
+P0118,Garravindustries,garravindustries.example,Fintech,Lending,522291,1687,US,NY,Public,Legacy-industrial,Bank connectivity,Bank portals;Cloud ERP;On-prem ERP,14.8,
+P0119,Aldravfoundry,aldravfoundry.example,Manufacturing,Food processing,311999,415,US,OH,Series C+,Digital-native,Bank connectivity,Cloud ERP;Entry-level accounting;Spreadsheet planning,25.0,low
+P0120,Dalstermills,dalstermills.example,Energy,Renewables,221118,8168,US,GA,Family-owned,Legacy-industrial,Bank connectivity,Bank portals;Cloud ERP;Spreadsheet planning,24.1,
+P0121,Ostdallogistics,ostdallogistics.example,Manufacturing,Industrial equipment,333249,1003,US,NY,Public,Digital-native,Cash forecasting,Bank portals;Data warehouse,15.2,low
+P0122,Linpeltrading,linpeltrading.example,Software,B2B SaaS,511210,601,US,OH,PE-backed,Legacy-industrial,Cash forecasting,Entry-level accounting,9.3,high
+P0123,Halbrockholdings,halbrockholdings.example,Logistics,Freight forwarding,488510,2701,GB,ENG,Public,Traditional,Intercompany netting,Cloud ERP;Entry-level accounting;On-prem ERP,10.1,low
+P0124,Hartmorfoundry,hartmorfoundry.example,Software,B2B SaaS,511210,699,US,TX,Public,Legacy-industrial,FX exposure,Bank portals;Cloud ERP;Spreadsheet planning,4.3,low
+P0125,Malhalholdings,malhalholdings.example,Software,B2B SaaS,511210,279,GB,ENG,Family-owned,Traditional,FX exposure,On-prem ERP,9.4,low
+P0126,Ravsterretail,ravsterretail.example,Software,B2B SaaS,511210,1148,DE,NW,Public,Legacy-industrial,Bank connectivity,Bank portals;Cloud ERP,16.8,high
+P0127,Treravsystems,treravsystems.example,Software,B2B SaaS,511210,134,CA,ON,Public,AI-native,Bank connectivity,Cloud ERP;Data warehouse;Spreadsheet planning,18.9,high
+P0128,Aldfenretail,aldfenretail.example,Manufacturing,Food processing,311999,722,US,OH,PE-backed,Digital-native,Cash forecasting,Data warehouse,9.4,low
+P0129,Garbramsystems,garbramsystems.example,Fintech,Lending,522291,295,US,TX,Family-owned,Traditional,Bank connectivity,Cloud ERP;Spreadsheet planning,17.0,low
+P0130,Bramtrelogistics,bramtrelogistics.example,Fintech,Lending,522291,11088,US,TX,Family-owned,Traditional,FX exposure,Data warehouse;Entry-level accounting;On-prem ERP,9.5,
+P0131,Carrpelfoundry,carrpelfoundry.example,Manufacturing,Industrial equipment,333249,112,CA,ON,PE-backed,Digital-native,Intercompany netting,Cloud ERP;Data warehouse;Entry-level accounting,27.3,low
+P0132,Halbrocksystems,halbrocksystems.example,Retail,Specialty retail,448190,3010,US,OH,Series C+,Legacy-industrial,Intercompany netting,Bank portals;Cloud ERP;Data warehouse,15.7,
+P0133,Carrravworks,carrravworks.example,Software,B2B SaaS,511210,221,GB,ENG,Series B,Traditional,Intercompany netting,Bank portals,28.7,
+P0134,Trelinindustries,trelinindustries.example,Healthcare,Clinic groups,621111,4833,GB,ENG,Series C+,Digital-native,Intercompany netting,Cloud ERP,22.3,low
+P0135,Wynlintrading,wynlintrading.example,Manufacturing,Industrial equipment,333249,679,US,NY,Series C+,Legacy-industrial,FX exposure,Cloud ERP;Spreadsheet planning,5.9,low
+P0136,Corstermills,corstermills.example,Fintech,Lending,522291,288,US,TX,Public,Legacy-industrial,Bank connectivity,Bank portals;Cloud ERP;Entry-level accounting,19.1,high
+P0137,Ostdalretail,ostdalretail.example,Energy,Renewables,221118,104,US,OH,Series B,Traditional,Bank connectivity,Cloud ERP;Data warehouse;Entry-level accounting,19.9,
+P0138,Venmorworks,venmorworks.example,Software,B2B SaaS,511210,812,US,NY,Family-owned,Traditional,FX exposure,Bank portals;On-prem ERP,29.5,
+P0139,Treostlogistics,treostlogistics.example,Healthcare,Clinic groups,621111,3429,CA,ON,Series C+,Digital-native,Bank connectivity,On-prem ERP,19.7,low
+P0140,Morhalworks,morhalworks.example,Fintech,Lending,522291,215,US,GA,Series B,Legacy-industrial,FX exposure,Cloud ERP;Spreadsheet planning,6.6,low
+P0141,Fenosttrading,fenosttrading.example,Logistics,Freight forwarding,488510,530,NL,NH,Series C+,Traditional,Cash forecasting,Entry-level accounting,8.2,low
+P0142,Halstergroup,halstergroup.example,Fintech,Lending,522291,107,US,TX,Family-owned,Legacy-industrial,Bank connectivity,Cloud ERP;Entry-level accounting,17.5,low
+P0143,Osthartretail,osthartretail.example,Software,B2B SaaS,511210,3822,CA,ON,Family-owned,Traditional,Cash forecasting,Cloud ERP;Data warehouse,10.3,high
+P0144,Carrhaltrading,carrhaltrading.example,Manufacturing,Industrial equipment,333249,6559,US,OH,Series B,Traditional,Cash forecasting,Bank portals,11.2,high
+P0145,Aldmalindustries,aldmalindustries.example,Fintech,Lending,522291,501,GB,ENG,Series C+,Digital-native,Intercompany netting,Data warehouse;Entry-level accounting;On-prem ERP,6.2,
+P0146,Wynmorworks,wynmorworks.example,Software,B2B SaaS,511210,1734,NL,NH,Series C+,Traditional,Bank connectivity,On-prem ERP,20.9,
+P0147,Garbrockretail,garbrockretail.example,Energy,Renewables,221118,1182,DE,BW,Family-owned,Digital-native,Cash forecasting,Bank portals;On-prem ERP,18.4,
+P0148,Fenaldworks,fenaldworks.example,Retail,Specialty retail,448190,549,US,TX,Series B,Legacy-industrial,Cash forecasting,Spreadsheet planning,27.9,
+P0149,Peldalfoundry,peldalfoundry.example,Energy,Renewables,221118,1813,US,IL,Series C+,Traditional,Cash forecasting,Bank portals;Entry-level accounting;On-prem ERP,29.1,
+P0150,Brockcorworks,brockcorworks.example,Software,B2B SaaS,511210,6090,NL,NH,Family-owned,Traditional,Intercompany netting,Bank portals;Entry-level accounting,25.0,low
+P0151,Linbramlogistics,linbramlogistics.example,Logistics,Freight forwarding,488510,591,US,GA,Series C+,Traditional,Intercompany netting,Data warehouse,23.3,low
+P0152,Ostdalindustries,ostdalindustries.example,Logistics,Freight forwarding,488510,3600,US,TX,PE-backed,Traditional,Bank connectivity,Cloud ERP,5.7,
+P0153,Sterravretail,sterravretail.example,Manufacturing,Food processing,311999,1008,GB,ENG,Series B,Traditional,Bank connectivity,Bank portals;Data warehouse;On-prem ERP,10.6,low
+P0154,Ventreretail,ventreretail.example,Logistics,Freight forwarding,488510,292,US,OH,Family-owned,Traditional,Bank connectivity,Entry-level accounting;Spreadsheet planning,10.1,low
+P0155,Trealdindustries,trealdindustries.example,Manufacturing,Food processing,311999,151,US,GA,Family-owned,Traditional,FX exposure,Data warehouse;Entry-level accounting,29.0,low
+P0156,Hartcorsystems,hartcorsystems.example,Fintech,Lending,522291,118,US,OH,Series C+,Legacy-industrial,Intercompany netting,Spreadsheet planning,20.5,low
+P0157,Tregartrading,tregartrading.example,Logistics,Freight forwarding,488510,1308,US,NY,Family-owned,Digital-native,FX exposure,Data warehouse;On-prem ERP,22.8,
+P0158,Ostaldindustries,ostaldindustries.example,Retail,Specialty retail,448190,963,US,GA,Series B,AI-native,Intercompany netting,Bank portals;On-prem ERP,12.4,low
+P0159,Stertreworks,stertreworks.example,Healthcare,Clinic groups,621111,1624,DE,NW,Series B,Traditional,Bank connectivity,Spreadsheet planning,5.9,
+P0160,Hartdalfoundry,hartdalfoundry.example,Energy,Renewables,221118,170,DE,NW,Family-owned,Traditional,Intercompany netting,Data warehouse,17.3,low
+P0161,Garpelworks,garpelworks.example,Energy,Renewables,221118,428,NL,NH,Series B,Traditional,Cash forecasting,Bank portals;Data warehouse;Entry-level accounting,5.8,low
+P0162,Garwynfoundry,garwynfoundry.example,Software,B2B SaaS,511210,9030,NL,NH,Family-owned,Traditional,FX exposure,Entry-level accounting;On-prem ERP,20.6,high
+P0163,Morstersystems,morstersystems.example,Manufacturing,Food processing,311999,121,NL,NH,Series C+,Legacy-industrial,Bank connectivity,Data warehouse;On-prem ERP,6.7,low
+P0164,Aldbramsystems,aldbramsystems.example,Energy,Renewables,221118,778,US,TX,Public,Traditional,Intercompany netting,Data warehouse;Entry-level accounting;Spreadsheet planning,8.9,low
+P0165,Wyndalfoundry,wyndalfoundry.example,Manufacturing,Industrial equipment,333249,7924,US,IL,Series C+,Traditional,FX exposure,Bank portals,13.1,high
+P0166,Cordalfoundry,cordalfoundry.example,Software,B2B SaaS,511210,6102,US,IL,Series C+,Legacy-industrial,FX exposure,Cloud ERP;Entry-level accounting;On-prem ERP,19.1,low
+P0167,Garravworks,garravworks.example,Logistics,Freight forwarding,488510,11195,US,NY,Public,Traditional,FX exposure,Bank portals;Data warehouse;On-prem ERP,8.8,high
+P0168,Morsterholdings,morsterholdings.example,Retail,Specialty retail,448190,677,US,NY,Series B,Traditional,Intercompany netting,Entry-level accounting,7.9,
+P0169,Pelbrockgroup,pelbrockgroup.example,Logistics,Freight forwarding,488510,4603,NL,NH,Series B,AI-native,Cash forecasting,Entry-level accounting,29.5,high
+P0170,Corhaltrading,corhaltrading.example,Retail,Specialty retail,448190,1254,US,GA,Family-owned,Legacy-industrial,Intercompany netting,Data warehouse,18.6,
+P0171,Bramaldholdings,bramaldholdings.example,Manufacturing,Industrial equipment,333249,231,GB,ENG,PE-backed,AI-native,Cash forecasting,On-prem ERP,15.9,low
+P0172,Maltremills,maltremills.example,Manufacturing,Food processing,311999,212,NL,NH,Public,Legacy-industrial,Intercompany netting,Bank portals,6.7,low
+P0173,Trehalsystems,trehalsystems.example,Fintech,Lending,522291,125,CA,QC,Series B,Traditional,FX exposure,Data warehouse;On-prem ERP,24.1,low
+P0174,Hartravworks,hartravworks.example,,,,,,,,,,,,low
+P0175,Venhalworks,venhalworks.example,Software,B2B SaaS,511210,479,US,NY,Public,Legacy-industrial,FX exposure,Bank portals;Spreadsheet planning,27.1,low
+P0176,Brockostfoundry,brockostfoundry.example,,,,,,,,,,,,high
+P0177,Dalhalsystems,dalhalsystems.example,Software,B2B SaaS,511210,938,US,OH,Series B,Digital-native,FX exposure,Bank portals;Cloud ERP;On-prem ERP,16.1,low
+P0178,Venaldindustries,venaldindustries.example,Manufacturing,Food processing,311999,480,DE,NW,Public,Traditional,Intercompany netting,Entry-level accounting,25.0,low
+P0179,Carrtrefoundry,carrtrefoundry.example,Fintech,Lending,522291,1239,US,IL,Series C+,Traditional,Cash forecasting,Entry-level accounting;On-prem ERP;Spreadsheet planning,16.4,
+P0180,Wynlinindustries,wynlinindustries.example,Healthcare,Clinic groups,621111,257,GB,ENG,Public,Legacy-industrial,Intercompany netting,Data warehouse;On-prem ERP,29.6,
+P0181,Dalaldholdings,dalaldholdings.example,Retail,Specialty retail,448190,9711,US,NY,Series C+,Traditional,FX exposure,Cloud ERP;Entry-level accounting;Spreadsheet planning,5.6,
+P0182,Dalhalretail,dalhalretail.example,Manufacturing,Industrial equipment,333249,441,GB,ENG,Series C+,Traditional,FX exposure,Bank portals;Data warehouse;On-prem ERP,17.1,low
+P0183,Bramaldsystems,bramaldsystems.example,Energy,Renewables,221118,8003,US,TX,Family-owned,Legacy-industrial,Bank connectivity,Entry-level accounting;On-prem ERP;Spreadsheet planning,5.2,
+P0184,Sterbrockfoundry,sterbrockfoundry.example,Logistics,Freight forwarding,488510,1093,US,NY,Series B,Traditional,Bank connectivity,Bank portals,12.8,low
+P0185,Hartwynworks,hartwynworks.example,Logistics,Freight forwarding,488510,7918,NL,NH,Series B,Digital-native,Cash forecasting,Bank portals;Cloud ERP,7.9,high
+P0186,Wynostgroup,wynostgroup.example,Manufacturing,Industrial equipment,333249,2271,US,GA,PE-backed,Digital-native,Cash forecasting,Cloud ERP,12.5,low
+P0187,Fenstergroup,fenstergroup.example,Manufacturing,Food processing,311999,924,US,IL,Public,Traditional,FX exposure,Entry-level accounting;On-prem ERP,19.5,
+P0188,Mormaltrading,mormaltrading.example,Fintech,Lending,522291,426,US,GA,Public,Traditional,Intercompany netting,Cloud ERP,21.0,low
+P0189,Trecorworks,trecorworks.example,Logistics,Freight forwarding,488510,327,US,NY,Public,Legacy-industrial,Bank connectivity,Bank portals;Entry-level accounting;Spreadsheet planning,11.7,
+P0190,Ravfensystems,ravfensystems.example,Manufacturing,Food processing,311999,1231,CA,ON,PE-backed,Legacy-industrial,FX exposure,Entry-level accounting;Spreadsheet planning,31.1,
+P0191,Brockbramworks,brockbramworks.example,Healthcare,Clinic groups,621111,1708,NL,NH,Family-owned,Traditional,FX exposure,Cloud ERP,6.1,low
+P0192,Malpelfoundry,malpelfoundry.example,Healthcare,Clinic groups,621111,105,US,OH,Family-owned,Traditional,Bank connectivity,Bank portals;Cloud ERP;Data warehouse,17.9,low
+P0193,Pelcorsystems,pelcorsystems.example,Manufacturing,Industrial equipment,333249,1791,US,NY,Public,Traditional,Cash forecasting,Bank portals;Spreadsheet planning,31.4,high
+P0194,Linmalholdings,linmalholdings.example,Retail,Specialty retail,448190,685,US,OH,Family-owned,Traditional,Intercompany netting,Spreadsheet planning,14.1,low
+P0195,Sterwynmills,sterwynmills.example,Manufacturing,Food processing,311999,1249,US,NY,PE-backed,Legacy-industrial,Intercompany netting,Cloud ERP;Entry-level accounting;On-prem ERP,14.2,
+P0196,Carrravmills,carrravmills.example,Retail,Specialty retail,448190,394,CA,QC,Public,Legacy-industrial,Cash forecasting,Data warehouse;Entry-level accounting,7.3,
+P0197,Carrravtrading,carrravtrading.example,Energy,Renewables,221118,482,US,IL,PE-backed,Traditional,Cash forecasting,Bank portals,4.5,
+P0198,Linhalgroup,linhalgroup.example,Energy,Renewables,221118,106,US,GA,Series B,Digital-native,FX exposure,On-prem ERP,19.0,low
+P0199,Aldvensystems,aldvensystems.example,Manufacturing,Food processing,311999,811,NL,NH,Public,Traditional,Cash forecasting,Bank portals;On-prem ERP,20.9,low
+P0200,Stertregroup,stertregroup.example,Logistics,Freight forwarding,488510,168,US,NY,Family-owned,Traditional,FX exposure,Entry-level accounting;On-prem ERP,14.4,high
+P0201,Ravwynworks,ravwynworks.example,Software,B2B SaaS,511210,9121,CA,ON,PE-backed,Digital-native,Cash forecasting,Entry-level accounting,8.3,high
+P0202,Hartpeltrading,hartpeltrading.example,Fintech,Lending,522291,1017,GB,ENG,PE-backed,Legacy-industrial,Intercompany netting,Cloud ERP;Data warehouse,15.7,
+P0203,Brockgarholdings,brockgarholdings.example,Manufacturing,Food processing,311999,845,GB,ENG,Series C+,Traditional,Intercompany netting,Entry-level accounting;On-prem ERP;Spreadsheet planning,4.6,low
+P0204,Aldmorworks,aldmorworks.example,Manufacturing,Food processing,311999,11134,US,GA,PE-backed,Digital-native,Intercompany netting,Bank portals;Entry-level accounting;Spreadsheet planning,13.3,low
+P0205,Venhartmills,venhartmills.example,Retail,Specialty retail,448190,2723,US,NY,Family-owned,Digital-native,Bank connectivity,Bank portals;Data warehouse;Spreadsheet planning,19.1,low
+P0206,Wynfenretail,wynfenretail.example,Logistics,Freight forwarding,488510,1070,DE,NW,Family-owned,Legacy-industrial,Cash forecasting,Data warehouse;Spreadsheet planning,30.5,low
+P0207,Ravhalworks,ravhalworks.example,Manufacturing,Food processing,311999,10938,CA,QC,PE-backed,Digital-native,FX exposure,Data warehouse,23.1,high
+P0208,Sterlintrading,sterlintrading.example,Manufacturing,Industrial equipment,333249,1062,US,TX,Family-owned,Legacy-industrial,FX exposure,Data warehouse,16.1,high
+P0209,Cortreworks,cortreworks.example,Energy,Renewables,221118,505,US,IL,Series B,Legacy-industrial,Intercompany netting,Spreadsheet planning,23.4,
+P0210,Pelhalmills,pelhalmills.example,Manufacturing,Food processing,311999,656,CA,ON,Public,AI-native,Bank connectivity,Cloud ERP;Entry-level accounting;Spreadsheet planning,13.5,high
+P0211,Malbramworks,malbramworks.example,Software,B2B SaaS,511210,4813,US,IL,PE-backed,Digital-native,FX exposure,On-prem ERP;Spreadsheet planning,23.5,
+P0212,Fencorholdings,fencorholdings.example,Retail,Specialty retail,448190,6576,US,OH,Series B,Legacy-industrial,Cash forecasting,Bank portals;Data warehouse;Spreadsheet planning,9.5,
+P0213,Bramaldworks,bramaldworks.example,Manufacturing,Food processing,311999,7698,US,IL,Public,Digital-native,Bank connectivity,Entry-level accounting;On-prem ERP;Spreadsheet planning,16.8,high
+P0214,Halcarrfoundry,halcarrfoundry.example,Logistics,Freight forwarding,488510,313,US,TX,Series C+,Traditional,Intercompany netting,Bank portals;On-prem ERP,21.1,
+P0215,Linvenfoundry,linvenfoundry.example,Fintech,Lending,522291,151,US,NY,Public,Legacy-industrial,FX exposure,Spreadsheet planning,13.0,low
+P0216,Morcarrsystems,morcarrsystems.example,Logistics,Freight forwarding,488510,1498,US,NY,Series B,Digital-native,Bank connectivity,On-prem ERP;Spreadsheet planning,8.6,high
+P0217,Wyndalretail,wyndalretail.example,Software,B2B SaaS,511210,595,US,OH,Public,Traditional,Cash forecasting,Data warehouse,15.1,low
+P0218,Brampelmills,brampelmills.example,Manufacturing,Industrial equipment,333249,526,DE,BW,Public,Legacy-industrial,FX exposure,Cloud ERP;Data warehouse;On-prem ERP,19.1,
+P0219,Dalmalgroup,dalmalgroup.example,Logistics,Freight forwarding,488510,6691,US,NY,PE-backed,Digital-native,Bank connectivity,Cloud ERP;On-prem ERP,11.5,low
+P0220,Corhalmills,corhalmills.example,Manufacturing,Industrial equipment,333249,460,DE,NW,Series B,Digital-native,FX exposure,Cloud ERP;Data warehouse;On-prem ERP,17.7,low
+P0221,Fentremills,fentremills.example,Retail,Specialty retail,448190,1807,GB,ENG,Family-owned,Digital-native,Intercompany netting,Cloud ERP;Spreadsheet planning,20.0,high
+P0222,Steraldworks,steraldworks.example,Logistics,Freight forwarding,488510,6815,US,GA,PE-backed,Digital-native,FX exposure,Bank portals;On-prem ERP,23.8,high
+P0223,Fenbramretail,fenbramretail.example,Software,B2B SaaS,511210,3116,US,NY,Public,Legacy-industrial,Bank connectivity,Cloud ERP;Entry-level accounting;On-prem ERP,22.4,low
+P0224,Hartcarrsystems,hartcarrsystems.example,Manufacturing,Industrial equipment,333249,293,US,OH,PE-backed,Legacy-industrial,FX exposure,Cloud ERP;Entry-level accounting;Spreadsheet planning,11.3,low
+P0225,Trecarrfoundry,trecarrfoundry.example,Healthcare,Clinic groups,621111,693,US,IL,Public,Traditional,FX exposure,Bank portals;On-prem ERP,19.9,low
+P0226,Ostbrockworks,ostbrockworks.example,Manufacturing,Industrial equipment,333249,159,US,GA,PE-backed,Traditional,Intercompany netting,Data warehouse,30.8,low
+P0227,Linmorindustries,linmorindustries.example,Fintech,Lending,522291,107,US,IL,PE-backed,Legacy-industrial,Cash forecasting,Bank portals;Entry-level accounting;On-prem ERP,20.4,low
+P0228,Hartcorgroup,hartcorgroup.example,Manufacturing,Industrial equipment,333249,5875,US,NY,Series B,Traditional,Bank connectivity,Cloud ERP,30.3,low
+P0229,Fenwynsystems,fenwynsystems.example,Manufacturing,Industrial equipment,333249,390,US,NY,Series B,Legacy-industrial,Bank connectivity,Bank portals;On-prem ERP,6.4,high
+P0230,Morravgroup,morravgroup.example,Manufacturing,Industrial equipment,333249,213,GB,ENG,Series C+,Traditional,Cash forecasting,Spreadsheet planning,28.8,
+P0231,Aldosttrading,aldosttrading.example,Manufacturing,Food processing,311999,233,GB,ENG,Public,Legacy-industrial,Intercompany netting,Cloud ERP,11.9,low
+P0232,Sterbramworks,sterbramworks.example,Logistics,Freight forwarding,488510,158,GB,ENG,Family-owned,Traditional,Intercompany netting,On-prem ERP,21.3,low
+P0233,Fenbramtrading,fenbramtrading.example,Manufacturing,Industrial equipment,333249,150,GB,ENG,PE-backed,Legacy-industrial,FX exposure,Cloud ERP;Entry-level accounting;Spreadsheet planning,22.8,low
+P0234,Halaldindustries,halaldindustries.example,Manufacturing,Food processing,311999,282,US,NY,PE-backed,Legacy-industrial,Bank connectivity,Bank portals;Cloud ERP;Entry-level accounting,12.9,low
+P0235,Aldpelindustries,aldpelindustries.example,Logistics,Freight forwarding,488510,8395,US,OH,Series B,Traditional,Bank connectivity,Cloud ERP;On-prem ERP,30.8,low
+P0236,Linmorlogistics,linmorlogistics.example,Logistics,Freight forwarding,488510,5375,US,TX,Series B,Legacy-industrial,Bank connectivity,Bank portals;Entry-level accounting,8.2,high
+P0237,Hartfenworks,hartfenworks.example,Manufacturing,Industrial equipment,333249,129,DE,BW,Series C+,Digital-native,Bank connectivity,Entry-level accounting,31.5,low
+P0238,Hartaldworks,hartaldworks.example,Retail,Specialty retail,448190,158,US,OH,Family-owned,Legacy-industrial,FX exposure,Entry-level accounting,19.6,
+P0239,Trebrocktrading,trebrocktrading.example,Manufacturing,Food processing,311999,3954,US,IL,Public,Traditional,Cash forecasting,Entry-level accounting,6.4,high
+P0240,Hallintrading,hallintrading.example,Healthcare,Clinic groups,621111,688,US,GA,Series C+,Legacy-industrial,Cash forecasting,Bank portals;Data warehouse;Entry-level accounting,28.5,

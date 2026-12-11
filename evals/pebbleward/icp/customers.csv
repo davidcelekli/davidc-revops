@@ -1,0 +1,387 @@
+account_id,company,domain,industry,sub_industry,naics,employees,country,state,funding_stage,company_type,use_case,tech_stack,gtm_share_pct,status,churn_reason,arr,nrr_pct,start_date,sales_cycle_days
+A0003,Camyewbakery,camyewbakery.example,Professional services,Law firms,541110,14,US,FL,Owner-operated,Traditional,Payroll setup,Paper files;Scheduling app,12.0,active,,1200,122.5,2024-11-01,27
+A0010,Gilkipclinic,gilkipclinic.example,Fitness,Gyms and studios,713940,10-49,US,CA,Franchise,Digital-native,Hiring paperwork,HR suite;Paper files;Spreadsheet rosters,4.1,active,,800,104.8,2024-11-24,35
+A0011,Junkipco,junkipco.example,Fitness,Gyms and studios,713940,407,CA,ON,PE-backed,Traditional,Shift onboarding,Paper files;Payroll bureau;Scheduling app,8.4,churned,Went out of business,24700,,2025-10-26,37
+A0013,Frowobkitchen,frowobkitchen.example,Hospitality,Restaurants,722511,251,US,CO,PE-backed,Digital-native,Payroll setup,HR suite;Scheduling app,5.0,active,,23900,118.8,2026-07-16,74
+A0015,Vimrookbakery,vimrookbakery.example,Agency,Staffing agency,561311,29,AU,VIC,Owner-operated,Digital-native,Payroll setup,HR suite,13.8,active,,1500,85.7,2025-08-30,29
+A0016,Ellasudstudio,ellasudstudio.example,Professional services,Law firms,541110,154,CA,AB,Owner-operated,Traditional,Policy sign-off,Payroll bureau;Spreadsheet rosters,19.9,active,,13700,103.4,2026-08-02,27
+A0017,Junwobfitness,junwobfitness.example,Retail,Independent retail,453998,50-199,CA,AB,Franchise,Traditional,Policy sign-off,Paper files;Payroll bureau;Spreadsheet rosters,21.9,churned,Budget freeze,8600,,2025-02-05,15
+A0027,Rookdunstudio,rookdunstudio.example,Healthcare,Dental practices,621210,22,US,TX,Franchise,Traditional,Policy sign-off,Paper files;Scheduling app,26.7,active,,2300,121.6,2026-04-21,15
+A0028,Dunhapdental,dunhapdental.example,Construction,Specialty trades,238220,1-9,US,FL,Owner-operated,Traditional,Shift onboarding,HR suite,13.4,churned,Too small to use it,800,,2025-05-30,14
+A0029,Hapcambuilders,hapcambuilders.example,Construction,Specialty trades,238220,50-199,US,CO,PE-backed,Traditional,Payroll setup,Paper files;Payroll bureau;Scheduling app,29.2,active,,8300,139.5,2024-08-25,26
+A0030,Zinnestdental,zinnestdental.example,Hospitality,Restaurants,722511,1-9,US,FL,Owner-operated,Digital-native,Hiring paperwork,Payroll bureau;Scheduling app;Spreadsheet rosters,16.7,active,,300,114.6,2026-08-08,11
+A0035,Gillopco,gillopco.example,Hospitality,Restaurants,722511,200-999,US,TX,PE-backed,Traditional,Hiring paperwork,HR suite;Payroll bureau;Scheduling app,5.1,churned,Went out of business,48900,,2025-09-05,34
+A0037,Belpipfitness,belpipfitness.example,Fitness,Gyms and studios,713940,20,US,NC,Owner-operated,Traditional,Shift onboarding,Paper files,23.1,active,,3000,127.8,2026-02-24,24
+A0038,Belwobshop,belwobshop.example,Professional services,Law firms,541110,10-49,US,NC,PE-backed,Traditional,Hiring paperwork,Spreadsheet rosters,23.4,active,,4400,115.6,2026-11-15,25
+A0039,Frocambakery,frocambakery.example,Fitness,Gyms and studios,713940,41,US,CO,PE-backed,Traditional,Shift onboarding,Paper files;Spreadsheet rosters,25.0,active,,3800,119.1,2025-10-24,14
+A0040,Pipnestbuilders,pipnestbuilders.example,Agency,Staffing agency,561311,22,US,CA,PE-backed,Digital-native,Payroll setup,HR suite;Paper files;Scheduling app,22.8,churned,Acquired,1300,,2025-03-02,26
+A0041,Tibwobshop,tibwobshop.example,Construction,Specialty trades,238220,23,US,FL,PE-backed,Traditional,Shift onboarding,HR suite;Payroll bureau;Scheduling app,29.6,active,,2700,109.2,2025-07-13,26
+A0043,Nestyewstudio,nestyewstudio.example,Agency,Staffing agency,561311,50-199,US,TX,PE-backed,Digital-native,Shift onboarding,Scheduling app;Spreadsheet rosters,31.1,active,,6100,119.6,2026-02-12,12
+A0045,Vimcamclinic,vimcamclinic.example,Hospitality,Restaurants,722511,50-199,AU,VIC,PE-backed,Traditional,Hiring paperwork,HR suite;Payroll bureau;Scheduling app,24.7,active,,5000,132.1,2026-10-04,14
+A0048,Hapbelshop,hapbelshop.example,Healthcare,Dental practices,621210,91,US,TX,PE-backed,Traditional,Hiring paperwork,Paper files,5.1,active,,10100,128.3,2026-08-10,16
+A0050,Yewellaco,yewellaco.example,Healthcare,Dental practices,621210,234,CA,AB,Franchise,Traditional,Hiring paperwork,HR suite;Payroll bureau;Spreadsheet rosters,28.9,active,,12500,99.0,2026-11-13,28
+A0051,Rookmunclinic,rookmunclinic.example,Construction,Specialty trades,238220,91,CA,AB,PE-backed,Traditional,Payroll setup,Paper files;Payroll bureau;Spreadsheet rosters,31.6,active,,8500,116.4,2026-04-03,24
+A0056,Wobyewclinic,wobyewclinic.example,Professional services,Law firms,541110,76,US,OH,PE-backed,Traditional,Hiring paperwork,HR suite;Paper files;Payroll bureau,19.5,active,,8000,102.0,2026-01-09,23
+A0058,Wobyewdental,wobyewdental.example,Construction,Specialty trades,238220,50-199,US,OH,Franchise,Traditional,Shift onboarding,Paper files;Spreadsheet rosters,24.4,active,,10100,125.4,2025-03-25,46
+A0059,Lopdunbakery,lopdunbakery.example,Hospitality,Restaurants,722511,184,US,FL,Owner-operated,Traditional,Policy sign-off,HR suite;Payroll bureau,6.7,active,,17000,118.2,2026-02-08,48
+A0061,Rooknestkitchen,rooknestkitchen.example,Agency,Staffing agency,561311,18,US,FL,Franchise,Traditional,Policy sign-off,Paper files;Scheduling app;Spreadsheet rosters,19.7,churned,Acquired,2100,,2026-02-13,15
+A0065,Wobcamfitness,wobcamfitness.example,Fitness,Gyms and studios,713940,74,CA,AB,Owner-operated,Traditional,Shift onboarding,Paper files;Payroll bureau,11.6,active,,6000,126.0,2026-09-09,22
+A0066,Ellakipshop,ellakipshop.example,Healthcare,Dental practices,621210,139,US,OH,Owner-operated,Traditional,Shift onboarding,HR suite;Paper files;Scheduling app,15.9,active,,25400,124.9,2024-08-25,33
+A0067,Junvimclinic,junvimclinic.example,Construction,Specialty trades,238220,23,US,CO,Owner-operated,Traditional,Payroll setup,Paper files;Spreadsheet rosters,15.2,active,,1800,108.7,2025-03-13,18
+A0068,Nestwoblaw,nestwoblaw.example,Hospitality,Restaurants,722511,50-199,CA,ON,Owner-operated,Traditional,Hiring paperwork,HR suite;Paper files;Spreadsheet rosters,17.9,active,,23500,116.0,2026-04-23,36
+A0069,Zinsudfitness,zinsudfitness.example,Construction,Specialty trades,238220,7,US,FL,PE-backed,Traditional,Payroll setup,Payroll bureau,16.7,active,,800,95.7,2026-05-19,20
+A0071,Vimmunlaw,vimmunlaw.example,Hospitality,Restaurants,722511,75,US,NC,PE-backed,Digital-native,Hiring paperwork,HR suite,12.1,active,,8300,129.1,2026-10-28,25
+A0073,Gilpipbuilders,gilpipbuilders.example,Hospitality,Restaurants,722511,33,US,OH,PE-backed,Traditional,Hiring paperwork,Scheduling app,4.5,active,,3600,124.9,2026-08-24,25
+A0077,Wobkiplaw,wobkiplaw.example,Healthcare,Dental practices,621210,803,US,TX,Owner-operated,Traditional,Policy sign-off,Payroll bureau;Scheduling app;Spreadsheet rosters,9.9,active,,70000,108.6,2026-07-08,32
+A0078,Junhapclinic,junhapclinic.example,Professional services,Law firms,541110,51,US,TX,PE-backed,Digital-native,Policy sign-off,Paper files,26.2,active,,4200,110.7,2026-11-04,18
+A0079,Tibmunlaw,tibmunlaw.example,Healthcare,Dental practices,621210,50-199,US,NC,Franchise,Traditional,Payroll setup,Spreadsheet rosters,26.8,active,,16900,118.1,2024-10-10,57
+A0086,Frodunshop,frodunshop.example,Fitness,Gyms and studios,713940,10-49,US,CO,Franchise,Traditional,Hiring paperwork,Payroll bureau,30.6,active,,1400,106.8,2026-08-07,17
+A0087,Rookkipco,rookkipco.example,Construction,Specialty trades,238220,1-9,CA,ON,Franchise,Traditional,Payroll setup,Payroll bureau;Spreadsheet rosters,9.0,churned,Low adoption,300,,2025-02-07,23
+A0088,Dungilco,dungilco.example,Healthcare,Dental practices,621210,90,US,FL,Franchise,Traditional,Shift onboarding,Payroll bureau,16.0,active,,9100,121.8,2024-12-27,21
+A0089,Sudmunbuilders,sudmunbuilders.example,Hospitality,Restaurants,722511,33,CA,AB,PE-backed,Traditional,Shift onboarding,HR suite,24.5,active,,4400,127.5,2026-11-03,12
+A0091,Kipgilshop,kipgilshop.example,Fitness,Gyms and studios,713940,200-999,AU,VIC,Franchise,Digital-native,Payroll setup,HR suite,12.3,active,,84000,99.0,2025-09-05,24
+A0093,Kipellabuilders,kipellabuilders.example,Construction,Specialty trades,238220,2,US,CA,PE-backed,Traditional,Payroll setup,HR suite,9.4,churned,Low adoption,300,,2024-12-17,18
+A0096,Tiblopfitness,tiblopfitness.example,Professional services,Law firms,541110,37,US,CA,Franchise,Traditional,Payroll setup,Paper files;Payroll bureau;Scheduling app,18.3,active,,3700,118.1,2025-10-03,17
+A0099,Junrookkitchen,junrookkitchen.example,Professional services,Law firms,541110,118,US,FL,Franchise,Traditional,Shift onboarding,Payroll bureau;Scheduling app,24.0,active,,9300,133.2,2024-12-27,42
+A0100,Ellazinbuilders,ellazinbuilders.example,Hospitality,Restaurants,722511,50-199,US,CA,Owner-operated,Traditional,Payroll setup,HR suite,30.5,active,,7300,118.1,2026-03-09,21
+A0101,Lopgilkitchen,lopgilkitchen.example,Hospitality,Restaurants,722511,3,US,FL,Owner-operated,Digital-native,Shift onboarding,HR suite,7.7,active,,300,90.1,2026-11-24,21
+A0104,Hapsudstudio,hapsudstudio.example,Professional services,Law firms,541110,38,US,NC,PE-backed,Traditional,Hiring paperwork,HR suite;Paper files,26.0,churned,Low adoption,3400,,2026-02-14,23
+A0105,Junnestkitchen,junnestkitchen.example,Fitness,Gyms and studios,713940,54,CA,ON,Franchise,Traditional,Policy sign-off,Scheduling app,18.8,active,,4600,119.2,2026-06-17,16
+A0109,Gilvimbakery,gilvimbakery.example,Hospitality,Restaurants,722511,5,CA,AB,Franchise,Traditional,Hiring paperwork,Paper files;Scheduling app,5.4,active,,300,98.0,2025-11-15,41
+A0116,Sudellalaw,sudellalaw.example,Agency,Staffing agency,561311,50-199,AU,VIC,PE-backed,Traditional,Policy sign-off,Payroll bureau;Scheduling app,29.4,active,,14000,115.9,2026-08-31,23
+A0119,Gilloplaw,gilloplaw.example,Fitness,Gyms and studios,713940,4,CA,AB,Franchise,Traditional,Policy sign-off,Paper files;Scheduling app;Spreadsheet rosters,11.7,churned,Low adoption,300,,2026-03-29,22
+A0120,Haptibco,haptibco.example,Fitness,Gyms and studios,713940,17,US,OH,Franchise,Traditional,Hiring paperwork,Paper files,9.6,active,,1600,109.4,2025-12-03,19
+A0126,Suddunstudio,suddunstudio.example,Professional services,Law firms,541110,50-199,US,FL,Franchise,Traditional,Hiring paperwork,HR suite;Payroll bureau;Spreadsheet rosters,19.0,active,,6300,105.1,2026-04-17,11
+A0127,Munwobclinic,munwobclinic.example,Hospitality,Restaurants,722511,58,AU,NSW,PE-backed,Traditional,Shift onboarding,Payroll bureau;Spreadsheet rosters,17.4,active,,8300,133.6,2026-09-21,40
+A0130,Loprookstudio,loprookstudio.example,Agency,Staffing agency,561311,2,US,CA,Owner-operated,Traditional,Payroll setup,Spreadsheet rosters,7.4,churned,Low adoption,300,,2026-01-22,18
+A0131,Yewtibco,yewtibco.example,Retail,Independent retail,453998,35,US,OH,Owner-operated,Traditional,Hiring paperwork,Payroll bureau,27.8,active,,3300,107.6,2025-12-18,38
+A0132,Haplopco,haplopco.example,Construction,Specialty trades,238220,50-199,AU,VIC,Owner-operated,Traditional,Policy sign-off,HR suite;Payroll bureau;Spreadsheet rosters,29.8,churned,Budget freeze,6900,,2025-02-16,24
+A0133,Sudhapkitchen,sudhapkitchen.example,Agency,Staffing agency,561311,62,US,NC,Franchise,Traditional,Payroll setup,Payroll bureau;Scheduling app,18.1,active,,6000,110.9,2024-10-03,18
+A0134,Lopsudclinic,lopsudclinic.example,Hospitality,Restaurants,722511,21,US,NC,Owner-operated,Traditional,Hiring paperwork,Payroll bureau,21.3,active,,2100,116.6,2025-01-04,14
+A0139,Belzinstudio,belzinstudio.example,Construction,Specialty trades,238220,410,AU,NSW,Franchise,Digital-native,Hiring paperwork,Payroll bureau;Scheduling app;Spreadsheet rosters,26.0,active,,39600,107.5,2026-11-10,32
+A0140,Pipdunbakery,pipdunbakery.example,Professional services,Law firms,541110,10,US,OH,PE-backed,Traditional,Hiring paperwork,Scheduling app;Spreadsheet rosters,4.5,active,,800,124.2,2025-11-30,42
+A0141,Hapcamstudio,hapcamstudio.example,Fitness,Gyms and studios,713940,50-199,US,CO,Owner-operated,Traditional,Shift onboarding,Paper files,9.6,active,,8400,127.1,2026-07-28,16
+A0146,Yewcamfitness,yewcamfitness.example,Retail,Independent retail,453998,1-9,CA,ON,Franchise,Traditional,Policy sign-off,Payroll bureau;Spreadsheet rosters,15.8,churned,Too small to use it,300,,2025-09-30,31
+A0149,Wobcamclinic,wobcamclinic.example,Construction,Specialty trades,238220,93,US,CO,PE-backed,Traditional,Policy sign-off,Scheduling app,29.6,active,,9000,124.0,2026-08-18,21
+A0151,Duncamshop,duncamshop.example,Agency,Staffing agency,561311,104,US,NC,PE-backed,Traditional,Payroll setup,Payroll bureau;Scheduling app;Spreadsheet rosters,12.7,active,,10800,116.1,2025-05-12,81
+A0161,Ellasudclinic,ellasudclinic.example,Hospitality,Restaurants,722511,10-49,CA,AB,PE-backed,Traditional,Shift onboarding,Payroll bureau;Scheduling app;Spreadsheet rosters,11.4,active,,1800,124.0,2026-07-27,19
+A0164,Yewfroco,yewfroco.example,Construction,Specialty trades,238220,50-199,US,NC,PE-backed,Traditional,Policy sign-off,Paper files;Spreadsheet rosters,7.2,active,,9100,116.3,2025-11-02,15
+A0166,Dunjunbuilders,dunjunbuilders.example,Healthcare,Dental practices,621210,1-9,US,NC,PE-backed,Traditional,Hiring paperwork,Paper files;Scheduling app;Spreadsheet rosters,9.2,active,,900,111.6,2026-09-23,13
+A0168,Vimsudbuilders,vimsudbuilders.example,Healthcare,Dental practices,621210,200-999,CA,ON,Owner-operated,Traditional,Policy sign-off,Paper files;Spreadsheet rosters,13.7,active,,34100,117.8,2025-03-11,38
+A0170,Wobsudstudio,wobsudstudio.example,Fitness,Gyms and studios,713940,92,AU,NSW,Franchise,Traditional,Shift onboarding,HR suite;Payroll bureau,23.5,active,,8700,112.4,2026-06-20,18
+A0175,Haplopdental,haplopdental.example,Retail,Independent retail,453998,1-9,US,TX,Franchise,Traditional,Shift onboarding,HR suite;Paper files;Payroll bureau,12.7,churned,Low adoption,300,,2026-04-12,16
+A0179,Mundunstudio,mundunstudio.example,Fitness,Gyms and studios,713940,50-199,US,NC,Franchise,Traditional,Hiring paperwork,Paper files;Payroll bureau;Scheduling app,24.3,active,,7500,130.7,2026-05-18,13
+A0181,Sudgilclinic,sudgilclinic.example,Retail,Independent retail,453998,367,US,FL,Owner-operated,Traditional,Policy sign-off,Paper files,20.3,active,,32100,120.3,2026-09-17,44
+A0184,Wobpipstudio,wobpipstudio.example,Agency,Staffing agency,561311,57,AU,VIC,Franchise,Traditional,Hiring paperwork,Paper files;Scheduling app;Spreadsheet rosters,14.0,active,,6600,118.5,2025-04-04,14
+A0189,Camdunlaw,camdunlaw.example,Construction,Specialty trades,238220,2,CA,AB,PE-backed,Traditional,Payroll setup,HR suite,23.2,active,,200,83.3,2026-09-21,12
+A0192,Hapwobclinic,hapwobclinic.example,Professional services,Law firms,541110,46,AU,VIC,Owner-operated,Traditional,Shift onboarding,Payroll bureau;Scheduling app;Spreadsheet rosters,22.4,active,,4300,121.9,2025-08-05,10
+A0193,Wobjunstudio,wobjunstudio.example,Fitness,Gyms and studios,713940,15,US,CO,PE-backed,Digital-native,Shift onboarding,Paper files;Spreadsheet rosters,25.4,active,,1200,118.0,2025-11-03,18
+A0195,Yewvimkitchen,yewvimkitchen.example,Healthcare,Dental practices,621210,10-49,US,FL,Franchise,Traditional,Policy sign-off,Scheduling app,5.9,active,,4600,119.2,2026-07-03,22
+A0201,Zinrookclinic,zinrookclinic.example,Fitness,Gyms and studios,713940,66,CA,ON,Owner-operated,Traditional,Policy sign-off,Payroll bureau,6.6,active,,5700,119.6,2025-07-26,10
+A0202,Munfrostudio,munfrostudio.example,Fitness,Gyms and studios,713940,50,AU,VIC,Franchise,Traditional,Hiring paperwork,Scheduling app,18.8,active,,3600,119.8,2024-08-17,17
+A0203,Zinkipbuilders,zinkipbuilders.example,Construction,Specialty trades,238220,60,US,FL,Franchise,Digital-native,Policy sign-off,HR suite,28.2,active,,7600,110.5,2026-04-11,13
+A0205,Ellamunclinic,ellamunclinic.example,Construction,Specialty trades,238220,89,AU,NSW,Franchise,Traditional,Policy sign-off,Paper files;Scheduling app,23.9,active,,7500,138.3,2024-08-10,17
+A0206,Wobpipclinic,wobpipclinic.example,Construction,Specialty trades,238220,140,US,NC,PE-backed,Digital-native,Payroll setup,Spreadsheet rosters,31.1,active,,13200,130.6,2026-02-10,69
+A0211,Nestgillaw,nestgillaw.example,Fitness,Gyms and studios,713940,20,US,CO,PE-backed,Digital-native,Payroll setup,HR suite;Spreadsheet rosters,27.6,active,,1200,96.2,2025-05-04,20
+A0212,Zindunlaw,zindunlaw.example,Construction,Specialty trades,238220,526,US,CO,PE-backed,Traditional,Payroll setup,Paper files,14.1,active,,41500,107.5,2026-01-06,33
+A0215,Belhapbuilders,belhapbuilders.example,Retail,Independent retail,453998,10,US,TX,Franchise,Traditional,Policy sign-off,HR suite,24.2,active,,700,93.3,2026-05-23,23
+A0216,Happipbuilders,happipbuilders.example,Professional services,Law firms,541110,178,US,CA,PE-backed,Digital-native,Hiring paperwork,Spreadsheet rosters,24.2,active,,15400,115.1,2025-11-13,47
+A0218,Vimhapbakery,vimhapbakery.example,Healthcare,Dental practices,621210,19,US,TX,Owner-operated,Traditional,Hiring paperwork,Paper files,11.2,active,,2300,124.4,2025-09-23,13
+A0223,Giljunbuilders,giljunbuilders.example,Retail,Independent retail,453998,371,US,CO,PE-backed,Traditional,Shift onboarding,Payroll bureau,24.4,active,,43100,106.0,2025-12-06,54
+A0224,Woblopco,woblopco.example,Hospitality,Restaurants,722511,12,CA,AB,Franchise,Traditional,Shift onboarding,Spreadsheet rosters,16.7,active,,1200,125.4,2026-08-03,9
+A0229,Rookjunshop,rookjunshop.example,Professional services,Law firms,541110,268,AU,NSW,Owner-operated,Traditional,Shift onboarding,Paper files;Payroll bureau;Spreadsheet rosters,30.1,active,,59700,113.8,2025-03-22,56
+A0236,Pipkipfitness,pipkipfitness.example,Professional services,Law firms,541110,50-199,AU,VIC,Owner-operated,Traditional,Hiring paperwork,Spreadsheet rosters,25.2,active,,19600,115.0,2025-06-15,21
+A0239,Nestkipco,nestkipco.example,Retail,Independent retail,453998,65,CA,ON,Franchise,Traditional,Hiring paperwork,HR suite;Payroll bureau,27.5,active,,5000,110.6,2025-09-10,30
+A0241,Frorookkitchen,frorookkitchen.example,Retail,Independent retail,453998,799,US,NC,Franchise,Digital-native,Policy sign-off,HR suite;Paper files;Payroll bureau,15.7,churned,Acquired,53300,,2026-03-04,70
+A0243,Pipyewclinic,pipyewclinic.example,Healthcare,Dental practices,621210,9,US,OH,Franchise,Traditional,Payroll setup,Spreadsheet rosters,21.3,active,,400,98.0,2026-10-20,51
+A0246,Belellabuilders,belellabuilders.example,Hospitality,Restaurants,722511,7,US,TX,Franchise,Traditional,Hiring paperwork,Scheduling app,21.5,active,,700,117.2,2025-09-08,17
+A0247,Hapdunclinic,hapdunclinic.example,Retail,Independent retail,453998,14,US,FL,Owner-operated,Traditional,Hiring paperwork,Paper files;Scheduling app;Spreadsheet rosters,4.1,active,,1700,113.6,2025-07-07,42
+A0248,Pipnestlaw,pipnestlaw.example,Agency,Staffing agency,561311,75,US,CA,Owner-operated,Traditional,Hiring paperwork,Payroll bureau;Spreadsheet rosters,15.6,active,,8000,117.0,2026-02-08,16
+A0249,Beldunclinic,beldunclinic.example,Professional services,Law firms,541110,10-49,US,OH,Owner-operated,Traditional,Shift onboarding,HR suite;Payroll bureau,16.0,churned,Too small to use it,1100,,2025-07-16,23
+A0251,Sudmunbakery,sudmunbakery.example,Professional services,Law firms,541110,10-49,CA,AB,Owner-operated,Traditional,Shift onboarding,Payroll bureau;Scheduling app;Spreadsheet rosters,22.3,active,,3400,114.8,2026-07-15,30
+A0253,Rooksudkitchen,rooksudkitchen.example,Healthcare,Dental practices,621210,106,AU,VIC,Owner-operated,Traditional,Shift onboarding,Scheduling app,30.1,active,,9200,122.9,2024-12-23,32
+A0256,Camfrostudio,camfrostudio.example,Construction,Specialty trades,238220,546,AU,VIC,Owner-operated,Traditional,Payroll setup,HR suite,28.7,active,,44300,109.1,2025-01-20,20
+A0257,Hapnestco,hapnestco.example,Fitness,Gyms and studios,713940,18,US,CO,Owner-operated,Traditional,Shift onboarding,HR suite;Paper files;Scheduling app,16.0,active,,1600,117.0,2026-02-27,34
+A0260,Camhapbakery,camhapbakery.example,Healthcare,Dental practices,621210,18,CA,ON,PE-backed,Traditional,Payroll setup,HR suite,7.8,active,,900,97.1,2026-08-23,12
+A0262,Zinhapclinic,zinhapclinic.example,Construction,Specialty trades,238220,50-199,US,FL,PE-backed,Digital-native,Policy sign-off,Paper files;Payroll bureau,28.5,active,,9400,116.5,2026-02-01,28
+A0264,Kiprookbakery,kiprookbakery.example,Professional services,Law firms,541110,114,US,CA,PE-backed,Traditional,Policy sign-off,Paper files;Scheduling app,4.7,active,,7900,116.2,2026-08-03,56
+A0266,Yewnestclinic,yewnestclinic.example,Retail,Independent retail,453998,13,AU,VIC,PE-backed,Traditional,Policy sign-off,Payroll bureau;Scheduling app,31.9,active,,1000,112.0,2025-10-25,17
+A0271,Yewsudco,yewsudco.example,Construction,Specialty trades,238220,200-999,AU,NSW,Franchise,Traditional,Shift onboarding,HR suite,13.5,active,,73500,102.0,2026-04-14,23
+A0272,Rookfrobakery,rookfrobakery.example,Hospitality,Restaurants,722511,24,US,FL,Owner-operated,Digital-native,Policy sign-off,HR suite;Scheduling app;Spreadsheet rosters,7.8,active,,1700,103.4,2025-07-12,26
+A0278,Tibwobbuilders,tibwobbuilders.example,Fitness,Gyms and studios,713940,10-49,CA,AB,PE-backed,Traditional,Shift onboarding,Paper files,15.8,active,,1400,109.2,2026-08-12,32
+A0282,Juntibkitchen,juntibkitchen.example,Hospitality,Restaurants,722511,165,US,NC,PE-backed,Traditional,Payroll setup,Paper files,22.0,active,,18000,129.2,2026-06-10,42
+A0283,Nestrookclinic,nestrookclinic.example,Construction,Specialty trades,238220,50-199,AU,NSW,Owner-operated,Traditional,Payroll setup,HR suite,30.6,active,,5200,114.2,2026-05-19,16
+A0284,Pipwobstudio,pipwobstudio.example,Professional services,Law firms,541110,4,AU,NSW,Owner-operated,Traditional,Payroll setup,Paper files;Payroll bureau;Scheduling app,15.0,active,,300,90.8,2026-10-16,21
+A0285,Loptibbakery,loptibbakery.example,Healthcare,Dental practices,621210,20,US,OH,PE-backed,Digital-native,Shift onboarding,Scheduling app,18.5,active,,2700,127.0,2026-08-06,18
+A0291,Kipjunfitness,kipjunfitness.example,Hospitality,Restaurants,722511,23,US,TX,PE-backed,Traditional,Shift onboarding,Paper files;Scheduling app,24.1,active,,3500,134.0,2025-07-09,26
+A0292,Tibgilfitness,tibgilfitness.example,Hospitality,Restaurants,722511,177,CA,ON,Owner-operated,Digital-native,Policy sign-off,Paper files,19.9,active,,27800,125.5,2025-01-02,29
+A0294,Frojunlaw,frojunlaw.example,Healthcare,Dental practices,621210,50-199,US,OH,PE-backed,Digital-native,Hiring paperwork,HR suite;Scheduling app;Spreadsheet rosters,13.1,active,,3900,120.3,2026-03-15,24
+A0296,Belvimco,belvimco.example,Construction,Specialty trades,238220,847,US,OH,PE-backed,Traditional,Payroll setup,HR suite;Payroll bureau,30.1,active,,50400,96.7,2026-11-15,48
+A0298,Lopgilbakery,lopgilbakery.example,Hospitality,Restaurants,722511,8,US,OH,Franchise,Traditional,Shift onboarding,Payroll bureau,25.0,active,,500,97.0,2026-08-05,11
+A0303,Sudnestlaw,sudnestlaw.example,Retail,Independent retail,453998,1-9,US,FL,PE-backed,Traditional,Hiring paperwork,Paper files,21.2,churned,Low adoption,500,,2025-03-11,30
+A0304,Vimbelbuilders,vimbelbuilders.example,Professional services,Law firms,541110,45,US,TX,Owner-operated,Traditional,Payroll setup,Paper files;Scheduling app;Spreadsheet rosters,15.1,active,,4100,123.2,2026-08-01,34
+A0305,Junfroco,junfroco.example,Construction,Specialty trades,238220,50-199,US,NC,Owner-operated,Traditional,Hiring paperwork,HR suite,26.0,active,,18400,106.5,2026-06-13,40
+A0306,Lopsudbakery,lopsudbakery.example,Professional services,Law firms,541110,320,US,CO,Franchise,Traditional,Shift onboarding,HR suite;Scheduling app;Spreadsheet rosters,16.9,active,,52600,110.4,2025-02-16,35
+A0308,Nestrookbakery,nestrookbakery.example,Construction,Specialty trades,238220,6,US,TX,PE-backed,Traditional,Policy sign-off,HR suite;Paper files,27.3,churned,Low adoption,500,,2025-07-13,29
+A0311,Frorookdental,frorookdental.example,Hospitality,Restaurants,722511,1-9,US,FL,PE-backed,Traditional,Payroll setup,Paper files;Spreadsheet rosters,16.8,active,,300,101.4,2025-01-26,15
+A0315,Wobgilbuilders,wobgilbuilders.example,Hospitality,Restaurants,722511,4,US,FL,PE-backed,Traditional,Policy sign-off,Scheduling app,17.9,churned,Too small to use it,300,,2025-12-10,24
+A0318,Juntibbakery,juntibbakery.example,Construction,Specialty trades,238220,50-199,AU,NSW,Franchise,Traditional,Shift onboarding,Paper files;Spreadsheet rosters,28.2,active,,9200,109.4,2025-07-02,12
+A0319,Camlopstudio,camlopstudio.example,Agency,Staffing agency,561311,264,AU,VIC,Franchise,Traditional,Shift onboarding,Payroll bureau;Scheduling app;Spreadsheet rosters,24.3,active,,14700,107.1,2026-04-10,41
+A0323,Nesttiblaw,nesttiblaw.example,Hospitality,Restaurants,722511,168,US,OH,PE-backed,Traditional,Payroll setup,Paper files;Spreadsheet rosters,27.5,active,,22200,122.1,2026-08-27,10
+A0325,Rookcambakery,rookcambakery.example,Agency,Staffing agency,561311,148,CA,AB,Owner-operated,Traditional,Hiring paperwork,Scheduling app;Spreadsheet rosters,4.7,active,,12000,122.6,2026-08-16,43
+A0327,Camtibkitchen,camtibkitchen.example,Retail,Independent retail,453998,61,US,FL,PE-backed,Traditional,Policy sign-off,Scheduling app,18.8,active,,6300,124.0,2025-02-05,22
+A0329,Sudrookco,sudrookco.example,Fitness,Gyms and studios,713940,4,US,OH,Owner-operated,Traditional,Shift onboarding,HR suite;Payroll bureau;Spreadsheet rosters,30.3,churned,Too small to use it,300,,2024-11-18,17
+A0330,Nestfroco,nestfroco.example,Retail,Independent retail,453998,10-49,CA,ON,Owner-operated,Digital-native,Payroll setup,Paper files,10.6,active,,2700,120.3,2026-06-26,33
+A0334,Frojunstudio,frojunstudio.example,Hospitality,Restaurants,722511,11,AU,NSW,Franchise,Traditional,Shift onboarding,Scheduling app;Spreadsheet rosters,6.4,active,,900,132.0,2025-09-20,17
+A0339,Vimfroclinic,vimfroclinic.example,Healthcare,Dental practices,621210,26,US,CO,Owner-operated,Traditional,Hiring paperwork,Paper files;Scheduling app,22.3,active,,3700,126.5,2026-04-21,26
+A0340,Dunbelco,dunbelco.example,Healthcare,Dental practices,621210,1-9,US,FL,Franchise,Traditional,Hiring paperwork,HR suite;Paper files;Scheduling app,31.1,active,,300,93.6,2025-04-19,25
+A0343,Camvimco,camvimco.example,Professional services,Law firms,541110,13,US,CA,Franchise,Digital-native,Shift onboarding,Paper files;Payroll bureau;Spreadsheet rosters,30.3,active,,2300,121.0,2026-04-01,22
+A0344,Junrookclinic,junrookclinic.example,Agency,Staffing agency,561311,88,US,FL,PE-backed,Traditional,Payroll setup,Payroll bureau,4.9,active,,12000,104.2,2026-06-23,22
+A0353,Elladundental,elladundental.example,Agency,Staffing agency,561311,199,US,OH,PE-backed,Traditional,Payroll setup,Paper files,16.0,active,,14700,94.8,2024-11-14,29
+A0361,Pipsudbuilders,pipsudbuilders.example,Agency,Staffing agency,561311,316,CA,AB,Franchise,Digital-native,Hiring paperwork,HR suite;Payroll bureau;Spreadsheet rosters,14.1,churned,Low adoption,25500,,2026-02-19,33
+A0364,Belwobbakery,belwobbakery.example,Healthcare,Dental practices,621210,34,US,OH,Owner-operated,Traditional,Shift onboarding,Paper files,16.6,active,,4600,116.7,2026-05-25,18
+A0365,Munbelstudio,munbelstudio.example,Professional services,Law firms,541110,113,US,FL,Owner-operated,Traditional,Shift onboarding,HR suite;Paper files;Scheduling app,5.3,active,,7700,119.6,2026-09-20,46
+A0366,Vimrookkitchen,vimrookkitchen.example,Retail,Independent retail,453998,92,US,CO,Owner-operated,Traditional,Policy sign-off,Paper files;Payroll bureau,26.2,active,,10600,121.7,2026-03-02,20
+A0369,Nestgilshop,nestgilshop.example,Fitness,Gyms and studios,713940,21,US,TX,Franchise,Digital-native,Hiring paperwork,HR suite;Payroll bureau,24.8,active,,2000,110.7,2026-02-02,17
+A0376,Wobsuddental,wobsuddental.example,Healthcare,Dental practices,621210,6,US,TX,Owner-operated,Traditional,Hiring paperwork,Spreadsheet rosters,16.6,active,,400,82.6,2026-08-17,16
+A0381,Nestrooklaw,nestrooklaw.example,Professional services,Law firms,541110,17,US,TX,Franchise,Traditional,Policy sign-off,Payroll bureau;Scheduling app;Spreadsheet rosters,22.1,active,,2600,100.7,2025-11-17,17
+A0383,Vimfrobuilders,vimfrobuilders.example,Hospitality,Restaurants,722511,434,US,FL,PE-backed,Traditional,Hiring paperwork,Scheduling app;Spreadsheet rosters,4.9,active,,74300,123.5,2026-08-30,32
+A0384,Zincamco,zincamco.example,Fitness,Gyms and studios,713940,883,US,CA,PE-backed,Traditional,Hiring paperwork,Paper files;Scheduling app;Spreadsheet rosters,21.7,active,,83600,120.6,2025-12-02,53
+A0385,Piptibbakery,piptibbakery.example,Professional services,Law firms,541110,10-49,CA,ON,Owner-operated,Digital-native,Shift onboarding,HR suite;Payroll bureau;Scheduling app,23.9,active,,2300,106.7,2024-12-17,17
+A0388,Ellagilco,ellagilco.example,Professional services,Law firms,541110,50-199,US,CO,Owner-operated,Digital-native,Policy sign-off,Paper files;Scheduling app;Spreadsheet rosters,13.9,active,,3700,121.6,2026-07-07,22
+A0391,Ellavimkitchen,ellavimkitchen.example,Professional services,Law firms,541110,10-49,US,CA,Owner-operated,Traditional,Policy sign-off,Paper files;Scheduling app;Spreadsheet rosters,12.0,active,,3800,118.6,2024-12-07,30
+A0393,Zinbelco,zinbelco.example,Fitness,Gyms and studios,713940,11,US,CO,Owner-operated,Traditional,Hiring paperwork,Scheduling app;Spreadsheet rosters,31.1,active,,900,120.2,2026-01-31,12
+A0395,Hapwoblaw,hapwoblaw.example,Construction,Specialty trades,238220,1-9,US,CO,Owner-operated,Traditional,Shift onboarding,Paper files;Payroll bureau;Scheduling app,29.3,churned,No value,300,,2025-12-06,27
+A0400,Gildunbakery,gildunbakery.example,Professional services,Law firms,541110,10-49,US,CA,Owner-operated,Traditional,Payroll setup,HR suite;Paper files;Spreadsheet rosters,15.8,active,,1600,99.3,2026-06-30,12
+A0402,Duncamclinic,duncamclinic.example,Agency,Staffing agency,561311,973,US,NC,Franchise,Traditional,Hiring paperwork,Payroll bureau,28.8,churned,Low adoption,100300,,2025-08-24,56
+A0403,Muncamco,muncamco.example,Construction,Specialty trades,238220,4,US,OH,Owner-operated,Traditional,Hiring paperwork,Spreadsheet rosters,30.7,churned,Low adoption,300,,2025-09-18,17
+A0404,Nestjunbuilders,nestjunbuilders.example,Healthcare,Dental practices,621210,200-999,CA,AB,PE-backed,Traditional,Payroll setup,Paper files;Scheduling app;Spreadsheet rosters,18.7,active,,25700,118.5,2026-10-23,55
+A0405,Wobfrostudio,wobfrostudio.example,Agency,Staffing agency,561311,200-999,US,CO,Franchise,Traditional,Hiring paperwork,HR suite;Scheduling app;Spreadsheet rosters,25.2,active,,22500,88.0,2026-09-17,28
+A0406,Rookmunkitchen,rookmunkitchen.example,Professional services,Law firms,541110,200-999,AU,VIC,PE-backed,Digital-native,Policy sign-off,HR suite;Paper files,28.0,active,,166600,98.4,2025-06-05,33
+A0407,Tiblopstudio,tiblopstudio.example,Agency,Staffing agency,561311,28,US,OH,Franchise,Digital-native,Hiring paperwork,HR suite;Payroll bureau;Spreadsheet rosters,17.1,churned,No value,2200,,2026-01-26,30
+A0410,Belpipbuilders,belpipbuilders.example,Professional services,Law firms,541110,24,AU,VIC,Owner-operated,Digital-native,Hiring paperwork,HR suite;Payroll bureau;Scheduling app,10.3,active,,2400,116.4,2025-09-24,27
+A0415,Vimellaco,vimellaco.example,Construction,Specialty trades,238220,50-199,US,NC,PE-backed,Traditional,Hiring paperwork,Paper files;Spreadsheet rosters,19.2,active,,5200,123.8,2024-10-23,14
+A0419,Suddundental,suddundental.example,Construction,Specialty trades,238220,32,US,CA,Franchise,Traditional,Hiring paperwork,Payroll bureau;Spreadsheet rosters,31.0,active,,3800,116.1,2026-09-16,15
+A0420,Yewkipco,yewkipco.example,Retail,Independent retail,453998,50-199,US,TX,Owner-operated,Traditional,Shift onboarding,HR suite;Paper files;Spreadsheet rosters,31.3,active,,5500,118.6,2026-05-29,14
+A0424,Yewvimlaw,yewvimlaw.example,Construction,Specialty trades,238220,50-199,US,FL,Franchise,Traditional,Hiring paperwork,Spreadsheet rosters,28.7,active,,6100,119.1,2024-08-22,26
+A0425,Zingilclinic,zingilclinic.example,Healthcare,Dental practices,621210,23,US,CO,Franchise,Traditional,Shift onboarding,Payroll bureau;Scheduling app;Spreadsheet rosters,29.0,active,,1900,120.7,2025-12-12,17
+A0428,Junnestbuilders,junnestbuilders.example,Agency,Staffing agency,561311,1-9,US,NC,PE-backed,Traditional,Shift onboarding,Payroll bureau;Spreadsheet rosters,29.3,churned,Went out of business,400,,2025-01-14,20
+A0429,Nesttibkitchen,nesttibkitchen.example,Healthcare,Dental practices,621210,573,US,NC,PE-backed,Traditional,Hiring paperwork,HR suite;Scheduling app,26.3,active,,61600,114.3,2024-10-08,70
+A0433,Froyewbuilders,froyewbuilders.example,Retail,Independent retail,453998,652,US,CO,Franchise,Traditional,Payroll setup,Spreadsheet rosters,13.2,active,,40000,103.3,2024-10-17,32
+A0435,Tibzinbakery,tibzinbakery.example,Construction,Specialty trades,238220,329,US,FL,Franchise,Traditional,Policy sign-off,Paper files;Scheduling app;Spreadsheet rosters,8.0,active,,32300,116.1,2026-06-07,34
+A0438,Pipnestshop,pipnestshop.example,Agency,Staffing agency,561311,10-49,US,TX,Franchise,Traditional,Policy sign-off,Paper files;Scheduling app;Spreadsheet rosters,15.6,active,,800,101.2,2024-10-01,11
+A0439,Piphapco,piphapco.example,Retail,Independent retail,453998,10-49,US,NC,Franchise,Digital-native,Hiring paperwork,Paper files,25.4,active,,1300,106.0,2025-11-07,27
+A0441,Munrookbakery,munrookbakery.example,Agency,Staffing agency,561311,25,AU,NSW,PE-backed,Traditional,Policy sign-off,HR suite;Paper files;Scheduling app,22.2,active,,1900,93.7,2025-11-08,13
+A0443,Rookmunlaw,rookmunlaw.example,Fitness,Gyms and studios,713940,1-9,CA,ON,Owner-operated,Traditional,Shift onboarding,Spreadsheet rosters,18.8,active,,700,103.1,2026-08-04,33
+A0444,Frocamco,frocamco.example,Retail,Independent retail,453998,401,US,CA,Franchise,Traditional,Shift onboarding,HR suite;Payroll bureau;Scheduling app,24.2,active,,39300,123.9,2025-04-16,41
+A0449,Fropipdental,fropipdental.example,Hospitality,Restaurants,722511,10-49,US,CO,Franchise,Traditional,Hiring paperwork,Scheduling app;Spreadsheet rosters,19.6,active,,1300,118.9,2026-05-22,16
+A0452,Munbelbuilders,munbelbuilders.example,Professional services,Law firms,541110,569,US,CA,PE-backed,Digital-native,Hiring paperwork,HR suite;Payroll bureau,28.6,active,,57300,101.8,2026-11-28,55
+A0453,Gillopclinic,gillopclinic.example,Fitness,Gyms and studios,713940,357,CA,ON,Owner-operated,Traditional,Shift onboarding,HR suite;Payroll bureau;Spreadsheet rosters,24.8,active,,89300,116.5,2026-03-24,41
+A0460,Dunpipdental,dunpipdental.example,Healthcare,Dental practices,621210,530,US,TX,Owner-operated,Traditional,Shift onboarding,HR suite,13.9,active,,48900,116.8,2025-10-05,34
+A0462,Belfrostudio,belfrostudio.example,Retail,Independent retail,453998,227,US,CO,Franchise,Digital-native,Payroll setup,Scheduling app;Spreadsheet rosters,21.3,active,,25300,119.8,2025-03-13,78
+A0466,Tibdunkitchen,tibdunkitchen.example,Retail,Independent retail,453998,176,AU,VIC,Franchise,Traditional,Policy sign-off,HR suite;Scheduling app,10.8,active,,11200,100.6,2026-08-22,31
+A0468,Vimjunfitness,vimjunfitness.example,Construction,Specialty trades,238220,170,CA,ON,Owner-operated,Traditional,Shift onboarding,Scheduling app,21.0,active,,15800,139.1,2024-12-24,49
+A0469,Kipellastudio,kipellastudio.example,Healthcare,Dental practices,621210,555,US,FL,Franchise,Traditional,Shift onboarding,Paper files,15.7,active,,34500,107.6,2026-03-27,28
+A0473,Sudvimdental,sudvimdental.example,Fitness,Gyms and studios,713940,3,US,FL,Franchise,Digital-native,Hiring paperwork,HR suite;Scheduling app;Spreadsheet rosters,5.8,churned,Went out of business,300,,2025-04-26,27
+A0476,Campipfitness,campipfitness.example,Retail,Independent retail,453998,10-49,US,TX,Franchise,Traditional,Hiring paperwork,Payroll bureau;Spreadsheet rosters,24.3,active,,5100,114.0,2026-04-14,18
+A0481,Kipvimkitchen,kipvimkitchen.example,Fitness,Gyms and studios,713940,200-999,US,FL,PE-backed,Traditional,Payroll setup,Paper files;Payroll bureau;Spreadsheet rosters,6.3,active,,17800,122.9,2026-04-19,35
+A0483,Rookwobkitchen,rookwobkitchen.example,Fitness,Gyms and studios,713940,580,US,TX,Owner-operated,Traditional,Shift onboarding,HR suite;Paper files;Scheduling app,25.0,active,,50100,126.7,2025-03-29,88
+A0486,Lopwobbuilders,lopwobbuilders.example,Healthcare,Dental practices,621210,158,US,TX,Owner-operated,Digital-native,Policy sign-off,Paper files;Payroll bureau;Spreadsheet rosters,24.3,active,,11900,110.4,2026-01-17,37
+A0487,Fropipco,fropipco.example,Fitness,Gyms and studios,713940,50-199,US,OH,Owner-operated,Traditional,Hiring paperwork,Spreadsheet rosters,13.7,active,,8300,125.8,2025-12-18,21
+A0488,Tibbelbuilders,tibbelbuilders.example,Healthcare,Dental practices,621210,3,US,FL,Franchise,Traditional,Payroll setup,Paper files;Scheduling app,14.1,active,,400,101.5,2025-01-26,16
+A0490,Beltibshop,beltibshop.example,Fitness,Gyms and studios,713940,200-999,CA,AB,Owner-operated,Traditional,Policy sign-off,Paper files,6.4,active,,116600,107.0,2024-12-07,33
+A0491,Camsudco,camsudco.example,Agency,Staffing agency,561311,70,US,FL,Owner-operated,Traditional,Shift onboarding,Payroll bureau,21.8,active,,9100,109.7,2026-09-25,19
+A0496,Belfrofitness,belfrofitness.example,Professional services,Law firms,541110,82,US,CO,Owner-operated,Traditional,Policy sign-off,HR suite,18.9,churned,Acquired,5600,,2025-10-04,12
+A0500,Giljunfitness,giljunfitness.example,Fitness,Gyms and studios,713940,11,US,OH,Owner-operated,Digital-native,Policy sign-off,HR suite;Paper files;Payroll bureau,14.8,active,,800,101.2,2026-06-23,20
+A0502,Campipkitchen,campipkitchen.example,Professional services,Law firms,541110,50-199,US,NC,PE-backed,Traditional,Shift onboarding,HR suite;Paper files;Payroll bureau,30.5,active,,3800,120.4,2026-05-09,28
+A0504,Pipyewlaw,pipyewlaw.example,Retail,Independent retail,453998,50-199,US,TX,Franchise,Traditional,Hiring paperwork,HR suite;Payroll bureau;Spreadsheet rosters,8.3,churned,Budget freeze,4900,,2025-09-16,13
+A0505,Wobgilclinic,wobgilclinic.example,Construction,Specialty trades,238220,67,US,OH,Owner-operated,Traditional,Shift onboarding,Paper files,27.3,active,,10000,120.9,2026-04-20,19
+A0511,Ellalopkitchen,ellalopkitchen.example,Retail,Independent retail,453998,12,US,FL,Franchise,Traditional,Hiring paperwork,Spreadsheet rosters,8.8,active,,1300,125.2,2026-11-26,17
+A0512,Camtibdental,camtibdental.example,Retail,Independent retail,453998,1-9,US,NC,PE-backed,Traditional,Policy sign-off,Scheduling app,22.6,active,,1000,102.2,2026-06-03,31
+A0515,Zinrookdental,zinrookdental.example,Healthcare,Dental practices,621210,49,AU,NSW,Owner-operated,Traditional,Hiring paperwork,Spreadsheet rosters,10.6,active,,6900,119.3,2026-05-11,26
+A0517,Sudyewfitness,sudyewfitness.example,Agency,Staffing agency,561311,57,US,FL,PE-backed,Traditional,Hiring paperwork,Payroll bureau;Scheduling app,7.4,active,,5600,108.9,2025-09-12,27
+A0518,Jundunkitchen,jundunkitchen.example,Construction,Specialty trades,238220,1-9,US,NC,Owner-operated,Traditional,Policy sign-off,Payroll bureau,12.7,churned,Too small to use it,500,,2025-09-17,26
+A0521,Rookgildental,rookgildental.example,Hospitality,Restaurants,722511,206,US,NC,Owner-operated,Traditional,Policy sign-off,Paper files;Payroll bureau;Spreadsheet rosters,5.3,active,,18000,113.3,2026-09-13,45
+A0527,Yewlopfitness,yewlopfitness.example,Healthcare,Dental practices,621210,133,CA,AB,PE-backed,Digital-native,Policy sign-off,HR suite;Paper files;Spreadsheet rosters,15.6,active,,13000,113.8,2024-12-10,38
+A0528,Camwoblaw,camwoblaw.example,Professional services,Law firms,541110,12,US,TX,PE-backed,Traditional,Payroll setup,Payroll bureau;Scheduling app,27.0,active,,1200,121.7,2026-07-13,19
+A0529,Pipbelbakery,pipbelbakery.example,Construction,Specialty trades,238220,154,AU,NSW,Franchise,Traditional,Payroll setup,Paper files;Scheduling app,21.9,active,,10700,137.2,2026-09-29,34
+A0533,Belzinclinic,belzinclinic.example,Agency,Staffing agency,561311,10-49,US,NC,Franchise,Traditional,Hiring paperwork,Spreadsheet rosters,4.2,active,,1900,104.5,2026-11-23,14
+A0534,Camdundental,camdundental.example,Professional services,Law firms,541110,102,US,CO,PE-backed,Digital-native,Shift onboarding,Payroll bureau;Spreadsheet rosters,15.8,active,,11700,128.5,2024-12-27,61
+A0536,Piphapdental,piphapdental.example,Healthcare,Dental practices,621210,918,US,CO,Franchise,Traditional,Hiring paperwork,Paper files;Spreadsheet rosters,4.1,active,,82900,122.1,2024-09-27,36
+A0540,Hapmunstudio,hapmunstudio.example,Retail,Independent retail,453998,22,US,NC,Owner-operated,Traditional,Shift onboarding,HR suite;Paper files,9.0,active,,1700,118.7,2024-08-25,14
+A0549,Tibnestbuilders,tibnestbuilders.example,Professional services,Law firms,541110,13,US,NC,Owner-operated,Traditional,Hiring paperwork,Payroll bureau;Scheduling app;Spreadsheet rosters,19.9,active,,1400,124.8,2024-09-07,24
+A0550,Sudzinbakery,sudzinbakery.example,Hospitality,Restaurants,722511,53,US,TX,PE-backed,Traditional,Shift onboarding,Paper files;Payroll bureau;Scheduling app,6.0,active,,5300,144.4,2024-08-20,17
+A0551,Ellajunlaw,ellajunlaw.example,Hospitality,Restaurants,722511,50-199,CA,ON,Owner-operated,Digital-native,Hiring paperwork,HR suite;Paper files,12.6,active,,12500,120.2,2026-09-21,32
+A0552,Munbelfitness,munbelfitness.example,Fitness,Gyms and studios,713940,10-49,CA,ON,Franchise,Traditional,Policy sign-off,HR suite;Scheduling app;Spreadsheet rosters,14.9,churned,Went out of business,1200,,2025-06-24,12
+A0554,Tibkipkitchen,tibkipkitchen.example,Retail,Independent retail,453998,32,US,FL,Owner-operated,Traditional,Policy sign-off,Payroll bureau;Spreadsheet rosters,25.4,active,,2800,108.8,2026-05-21,26
+A0555,Fropipstudio,fropipstudio.example,Hospitality,Restaurants,722511,15,US,FL,PE-backed,Traditional,Hiring paperwork,Payroll bureau;Scheduling app,17.0,active,,1000,129.6,2026-11-14,11
+A0556,Lophapclinic,lophapclinic.example,Retail,Independent retail,453998,1-9,US,OH,Owner-operated,Traditional,Payroll setup,Paper files,20.8,churned,Low adoption,600,,2025-02-25,24
+A0557,Frowobbuilders,frowobbuilders.example,Professional services,Law firms,541110,17,AU,VIC,Owner-operated,Traditional,Shift onboarding,Paper files;Spreadsheet rosters,19.3,active,,1700,127.5,2026-11-19,28
+A0558,Yewkipstudio,yewkipstudio.example,Professional services,Law firms,541110,11,US,CO,PE-backed,Digital-native,Payroll setup,Payroll bureau,6.1,active,,800,114.0,2026-09-11,18
+A0560,Tibgillaw,tibgillaw.example,Fitness,Gyms and studios,713940,45,US,CO,Owner-operated,Traditional,Payroll setup,Paper files;Spreadsheet rosters,24.7,active,,3400,112.0,2026-06-29,25
+A0561,Gilsudfitness,gilsudfitness.example,Healthcare,Dental practices,621210,200-999,CA,ON,PE-backed,Digital-native,Payroll setup,Payroll bureau;Scheduling app,21.2,active,,213500,132.9,2025-09-09,53
+A0562,Sudellaclinic,sudellaclinic.example,Agency,Staffing agency,561311,5,US,FL,Franchise,Traditional,Payroll setup,Payroll bureau;Scheduling app;Spreadsheet rosters,12.4,active,,300,78.0,2026-11-18,22
+A0563,Pipmundental,pipmundental.example,Hospitality,Restaurants,722511,3,CA,ON,Owner-operated,Traditional,Payroll setup,Scheduling app;Spreadsheet rosters,5.1,active,,400,110.3,2024-10-05,31
+A0566,Wobyewstudio,wobyewstudio.example,Professional services,Law firms,541110,25,US,TX,Owner-operated,Digital-native,Hiring paperwork,HR suite;Payroll bureau,8.7,active,,2200,111.2,2026-01-27,12
+A0568,Rookfrodental,rookfrodental.example,Hospitality,Restaurants,722511,10-49,US,CA,PE-backed,Traditional,Hiring paperwork,HR suite;Paper files;Spreadsheet rosters,13.2,churned,No value,4200,,2026-02-22,19
+A0571,Loppipco,loppipco.example,Agency,Staffing agency,561311,8,US,CO,Franchise,Traditional,Shift onboarding,HR suite,4.1,active,,600,89.7,2026-05-24,25
+A0575,Wobzinbakery,wobzinbakery.example,Retail,Independent retail,453998,13,US,NC,Franchise,Traditional,Shift onboarding,HR suite;Paper files;Spreadsheet rosters,12.8,active,,1600,118.2,2026-09-18,24
+A0576,Zinbeldental,zinbeldental.example,Retail,Independent retail,453998,2,US,TX,Franchise,Traditional,Policy sign-off,Spreadsheet rosters,7.4,churned,Too small to use it,400,,2025-10-27,14
+A0578,Muncambuilders,muncambuilders.example,Hospitality,Restaurants,722511,21,US,CA,Owner-operated,Traditional,Policy sign-off,Payroll bureau;Spreadsheet rosters,12.0,active,,3200,109.9,2026-05-20,21
+A0580,Kipjunstudio,kipjunstudio.example,Professional services,Law firms,541110,18,US,FL,Owner-operated,Traditional,Shift onboarding,Spreadsheet rosters,7.6,active,,2000,110.7,2025-10-29,13
+A0581,Gilhapbakery,gilhapbakery.example,Retail,Independent retail,453998,682,US,FL,Owner-operated,Digital-native,Shift onboarding,Spreadsheet rosters,10.2,active,,78900,114.0,2025-12-05,21
+A0582,Yewcamlaw,yewcamlaw.example,Agency,Staffing agency,561311,18,US,TX,PE-backed,Traditional,Hiring paperwork,HR suite,25.8,active,,900,86.7,2024-12-08,25
+A0583,Tibjunshop,tibjunshop.example,Professional services,Law firms,541110,20,US,OH,Franchise,Traditional,Shift onboarding,Paper files,24.9,active,,1800,112.9,2026-04-06,18
+A0586,Kipmunlaw,kipmunlaw.example,Hospitality,Restaurants,722511,122,US,OH,Franchise,Traditional,Hiring paperwork,Paper files;Spreadsheet rosters,29.5,active,,19800,134.4,2024-10-16,36
+A0587,Gilcamlaw,gilcamlaw.example,Fitness,Gyms and studios,713940,20,US,NC,Owner-operated,Traditional,Payroll setup,Payroll bureau,7.6,active,,1900,111.8,2025-04-05,27
+A0591,Gilbelkitchen,gilbelkitchen.example,Professional services,Law firms,541110,4,AU,NSW,Franchise,Traditional,Policy sign-off,Spreadsheet rosters,5.4,churned,Too small to use it,300,,2025-10-22,25
+A0595,Wobtibstudio,wobtibstudio.example,Retail,Independent retail,453998,200-999,US,CA,Franchise,Traditional,Hiring paperwork,Paper files;Payroll bureau;Scheduling app,26.8,active,,20900,124.6,2025-04-09,28
+A0603,Loppipdental,loppipdental.example,Healthcare,Dental practices,621210,48,US,TX,Owner-operated,Traditional,Shift onboarding,Payroll bureau,29.8,active,,4600,121.8,2026-04-10,19
+A0604,Lopyewdental,lopyewdental.example,Agency,Staffing agency,561311,13,US,OH,Owner-operated,Traditional,Hiring paperwork,Paper files;Scheduling app,17.1,active,,800,117.9,2024-09-30,31
+A0605,Hapcamlaw,hapcamlaw.example,Fitness,Gyms and studios,713940,1-9,US,FL,Owner-operated,Traditional,Shift onboarding,Scheduling app,21.3,churned,Budget freeze,300,,2026-05-02,22
+A0606,Dunlopshop,dunlopshop.example,Hospitality,Restaurants,722511,5,US,CO,PE-backed,Traditional,Policy sign-off,Paper files;Payroll bureau,12.2,active,,300,95.8,2026-08-08,10
+A0608,Nestfrostudio,nestfrostudio.example,Professional services,Law firms,541110,10-49,US,TX,Franchise,Traditional,Policy sign-off,HR suite,15.2,churned,Acquired,600,,2025-03-12,20
+A0610,Gilrooklaw,gilrooklaw.example,Professional services,Law firms,541110,64,US,TX,PE-backed,Traditional,Policy sign-off,HR suite;Paper files,31.9,active,,3900,96.5,2025-07-11,27
+A0611,Vimpipco,vimpipco.example,Professional services,Law firms,541110,10-49,US,CA,Franchise,Traditional,Shift onboarding,Payroll bureau;Scheduling app;Spreadsheet rosters,31.3,active,,2000,123.5,2026-11-19,33
+A0613,Rookjunstudio,rookjunstudio.example,Construction,Specialty trades,238220,244,US,CA,Franchise,Traditional,Hiring paperwork,Paper files;Payroll bureau;Spreadsheet rosters,11.4,active,,25800,121.8,2025-12-23,53
+A0614,Loppipfitness,loppipfitness.example,Professional services,Law firms,541110,50-199,US,NC,Owner-operated,Traditional,Shift onboarding,Paper files;Payroll bureau,10.3,active,,10100,124.3,2024-08-08,22
+A0619,Tibvimco,tibvimco.example,Fitness,Gyms and studios,713940,19,CA,AB,Owner-operated,Traditional,Policy sign-off,Spreadsheet rosters,24.9,active,,1700,99.6,2024-10-20,26
+A0620,Zinwobshop,zinwobshop.example,Retail,Independent retail,453998,1-9,US,FL,Franchise,Traditional,Shift onboarding,Scheduling app;Spreadsheet rosters,22.9,active,,400,104.0,2026-08-01,28
+A0621,Piprookshop,piprookshop.example,Agency,Staffing agency,561311,1-9,US,OH,PE-backed,Traditional,Hiring paperwork,HR suite;Payroll bureau;Scheduling app,30.4,churned,Too small to use it,400,,2025-10-30,31
+A0622,Dunfrobuilders,dunfrobuilders.example,Healthcare,Dental practices,621210,4,US,CA,PE-backed,Traditional,Hiring paperwork,Paper files;Payroll bureau;Spreadsheet rosters,13.1,active,,200,90.0,2025-10-25,32
+A0624,Pipzinfitness,pipzinfitness.example,Agency,Staffing agency,561311,10-49,US,TX,PE-backed,Traditional,Shift onboarding,Paper files,20.2,churned,Went out of business,3000,,2026-01-04,22
+A0625,Wobpipfitness,wobpipfitness.example,Construction,Specialty trades,238220,6,US,CO,PE-backed,Digital-native,Hiring paperwork,Paper files;Payroll bureau;Spreadsheet rosters,20.7,active,,400,73.3,2025-10-15,17
+A0626,Bellopshop,bellopshop.example,Fitness,Gyms and studios,713940,45,US,FL,Franchise,Traditional,Hiring paperwork,Spreadsheet rosters,23.4,active,,4000,113.7,2026-06-26,17
+A0628,Lopmunstudio,lopmunstudio.example,Professional services,Law firms,541110,2,US,TX,Owner-operated,Traditional,Payroll setup,Spreadsheet rosters,21.4,active,,300,92.9,2025-02-07,19
+A0629,Juncamlaw,juncamlaw.example,Agency,Staffing agency,561311,97,CA,ON,Franchise,Digital-native,Payroll setup,Paper files;Scheduling app,23.5,active,,15100,97.9,2025-03-20,25
+A0630,Pipzinbuilders,pipzinbuilders.example,Hospitality,Restaurants,722511,50-199,AU,VIC,PE-backed,Traditional,Payroll setup,Paper files,28.5,active,,9700,129.1,2026-11-25,28
+A0632,Tibcamstudio,tibcamstudio.example,Professional services,Law firms,541110,5,US,CA,Franchise,Digital-native,Shift onboarding,HR suite;Spreadsheet rosters,27.5,churned,No value,500,,2025-05-10,28
+A0636,Yewmunbakery,yewmunbakery.example,Fitness,Gyms and studios,713940,25,US,FL,Owner-operated,Traditional,Payroll setup,Payroll bureau;Scheduling app,21.8,active,,1900,117.2,2025-10-15,31
+A0643,Camsudstudio,camsudstudio.example,Professional services,Law firms,541110,10-49,CA,ON,PE-backed,Traditional,Shift onboarding,HR suite;Paper files;Spreadsheet rosters,6.9,active,,900,120.8,2024-07-29,21
+A0644,Yewbellaw,yewbellaw.example,Hospitality,Restaurants,722511,111,US,CO,PE-backed,Traditional,Policy sign-off,HR suite;Spreadsheet rosters,27.3,active,,7100,104.9,2025-11-06,50
+A0646,Ellarookdental,ellarookdental.example,Professional services,Law firms,541110,454,US,NC,PE-backed,Traditional,Shift onboarding,Payroll bureau;Spreadsheet rosters,9.4,churned,Acquired,26000,,2025-01-06,43
+A0647,Frozinbuilders,frozinbuilders.example,Construction,Specialty trades,238220,51,US,FL,PE-backed,Digital-native,Payroll setup,Payroll bureau,15.0,active,,4500,100.1,2026-04-26,16
+A0651,Nestpipkitchen,nestpipkitchen.example,Construction,Specialty trades,238220,117,US,TX,PE-backed,Traditional,Payroll setup,HR suite;Paper files,28.3,active,,10800,107.1,2025-09-25,62
+A0652,Kipgilfitness,kipgilfitness.example,Construction,Specialty trades,238220,10-49,US,FL,Owner-operated,Digital-native,Policy sign-off,Paper files,31.7,active,,2600,115.9,2026-11-28,27
+A0653,Wobtibfitness,wobtibfitness.example,Construction,Specialty trades,238220,17,US,FL,Owner-operated,Traditional,Policy sign-off,Paper files;Payroll bureau,23.1,active,,1000,106.3,2026-04-25,17
+A0658,Wobyewlaw,wobyewlaw.example,Retail,Independent retail,453998,10,US,FL,Owner-operated,Traditional,Shift onboarding,Spreadsheet rosters,30.5,active,,1400,130.5,2025-12-25,25
+A0662,Pipgilshop,pipgilshop.example,Construction,Specialty trades,238220,10-49,CA,AB,Franchise,Traditional,Shift onboarding,HR suite,12.6,active,,4600,105.1,2024-10-26,26
+A0669,Rookyewshop,rookyewshop.example,Hospitality,Restaurants,722511,313,US,FL,Owner-operated,Digital-native,Shift onboarding,Payroll bureau;Scheduling app,20.3,active,,22200,131.5,2025-09-07,47
+A0671,Zinbelbuilders,zinbelbuilders.example,Retail,Independent retail,453998,200-999,US,TX,Franchise,Traditional,Shift onboarding,Payroll bureau;Spreadsheet rosters,4.3,active,,67900,101.9,2026-08-11,39
+A0676,Rooknestshop,rooknestshop.example,Construction,Specialty trades,238220,12,US,FL,Franchise,Digital-native,Payroll setup,Scheduling app;Spreadsheet rosters,19.6,churned,Went out of business,900,,2026-05-13,20
+A0677,Fropiplaw,fropiplaw.example,Construction,Specialty trades,238220,32,US,OH,Owner-operated,Traditional,Policy sign-off,HR suite;Paper files;Spreadsheet rosters,6.6,active,,4000,107.7,2025-09-07,34
+A0678,Frolopshop,frolopshop.example,Agency,Staffing agency,561311,200-999,US,TX,Owner-operated,Digital-native,Payroll setup,Payroll bureau;Scheduling app,12.3,churned,Acquired,35100,,2026-04-28,26
+A0686,Junlopco,junlopco.example,Fitness,Gyms and studios,713940,763,US,CA,Franchise,Traditional,Shift onboarding,Payroll bureau;Scheduling app;Spreadsheet rosters,7.9,churned,Acquired,42700,,2025-06-06,47
+A0687,Kiptibclinic,kiptibclinic.example,Construction,Specialty trades,238220,467,US,CO,Franchise,Traditional,Hiring paperwork,HR suite;Paper files;Spreadsheet rosters,11.0,active,,56400,106.9,2026-09-28,35
+A0689,Frokipkitchen,frokipkitchen.example,Professional services,Law firms,541110,14,US,FL,Franchise,Traditional,Payroll setup,Scheduling app,31.6,active,,1300,111.0,2026-07-16,17
+A0690,Sudbelbakery,sudbelbakery.example,Fitness,Gyms and studios,713940,543,US,TX,Franchise,Traditional,Policy sign-off,Scheduling app,12.7,active,,49400,119.4,2025-05-10,58
+A0694,Rooktibstudio,rooktibstudio.example,Fitness,Gyms and studios,713940,911,US,NC,Franchise,Digital-native,Shift onboarding,HR suite;Paper files;Payroll bureau,29.3,active,,140400,108.0,2025-06-27,63
+A0696,Vimwobbakery,vimwobbakery.example,Fitness,Gyms and studios,713940,1-9,US,CO,Owner-operated,Traditional,Payroll setup,Scheduling app,22.0,churned,No value,300,,2025-12-09,20
+A0699,Junhapdental,junhapdental.example,Fitness,Gyms and studios,713940,50-199,CA,ON,Franchise,Traditional,Shift onboarding,Payroll bureau,22.2,active,,12200,107.9,2025-12-25,23
+A0700,Munpipclinic,munpipclinic.example,Agency,Staffing agency,561311,38,US,OH,Owner-operated,Traditional,Hiring paperwork,HR suite;Scheduling app,8.6,active,,2700,104.7,2024-12-28,26
+A0701,Tibwobstudio,tibwobstudio.example,Fitness,Gyms and studios,713940,524,AU,NSW,Franchise,Traditional,Policy sign-off,Paper files;Payroll bureau;Spreadsheet rosters,19.5,active,,48400,107.3,2025-01-20,69
+A0703,Kiphapco,kiphapco.example,Fitness,Gyms and studios,713940,593,US,NC,PE-backed,Digital-native,Payroll setup,HR suite;Scheduling app,19.5,churned,Budget freeze,46000,,2025-04-15,30
+A0704,Sudkipbuilders,sudkipbuilders.example,Professional services,Law firms,541110,42,CA,AB,PE-backed,Traditional,Payroll setup,HR suite;Paper files;Spreadsheet rosters,11.9,active,,3300,101.3,2025-01-07,12
+A0705,Zincamdental,zincamdental.example,Professional services,Law firms,541110,265,CA,ON,PE-backed,Traditional,Shift onboarding,HR suite;Paper files,28.9,active,,22800,113.0,2025-11-19,81
+A0706,Camellabakery,camellabakery.example,Professional services,Law firms,541110,419,US,NC,Owner-operated,Traditional,Policy sign-off,Payroll bureau;Scheduling app;Spreadsheet rosters,9.8,active,,37200,112.8,2026-09-16,44
+A0707,Woblopbuilders,woblopbuilders.example,Professional services,Law firms,541110,588,US,FL,Owner-operated,Digital-native,Hiring paperwork,HR suite,23.6,active,,49400,111.3,2026-05-12,34
+A0709,Junpipbuilders,junpipbuilders.example,Retail,Independent retail,453998,50-199,US,FL,PE-backed,Traditional,Hiring paperwork,Paper files;Payroll bureau,28.2,active,,4100,119.1,2026-04-11,18
+A0715,Zinpipbakery,zinpipbakery.example,Fitness,Gyms and studios,713940,50-199,CA,AB,Owner-operated,Digital-native,Hiring paperwork,Scheduling app,27.7,active,,6800,125.6,2025-11-23,27
+A0716,Vimsudclinic,vimsudclinic.example,Retail,Independent retail,453998,3,US,NC,Owner-operated,Digital-native,Policy sign-off,Paper files,27.7,churned,No value,400,,2026-03-09,16
+A0718,Duntibclinic,duntibclinic.example,Hospitality,Restaurants,722511,93,AU,NSW,PE-backed,Traditional,Payroll setup,Scheduling app,25.8,active,,10300,122.2,2026-08-04,21
+A0720,Zinmunfitness,zinmunfitness.example,Agency,Staffing agency,561311,1-9,US,NC,PE-backed,Digital-native,Shift onboarding,HR suite;Paper files;Scheduling app,20.4,churned,Too small to use it,600,,2024-09-29,13
+A0722,Wobcamdental,wobcamdental.example,Fitness,Gyms and studios,713940,1-9,US,CA,PE-backed,Digital-native,Policy sign-off,Payroll bureau;Scheduling app,25.1,churned,Low adoption,700,,2026-04-11,27
+A0725,Belnestfitness,belnestfitness.example,Construction,Specialty trades,238220,168,CA,ON,Owner-operated,Traditional,Payroll setup,HR suite;Spreadsheet rosters,15.3,active,,15500,112.9,2026-01-18,34
+A0726,Vimwobfitness,vimwobfitness.example,Construction,Specialty trades,238220,370,US,CO,PE-backed,Traditional,Policy sign-off,Paper files;Payroll bureau,10.6,churned,Acquired,27600,,2025-01-06,28
+A0728,Tibnestclinic,tibnestclinic.example,Professional services,Law firms,541110,943,US,FL,PE-backed,Digital-native,Hiring paperwork,Payroll bureau;Scheduling app;Spreadsheet rosters,23.4,active,,78300,115.3,2025-08-28,66
+A0732,Zinpipbuilders,zinpipbuilders.example,Retail,Independent retail,453998,6,CA,ON,Owner-operated,Traditional,Hiring paperwork,Paper files;Scheduling app,7.9,churned,Too small to use it,400,,2026-03-01,26
+A0733,Pipvimkitchen,pipvimkitchen.example,Hospitality,Restaurants,722511,10-49,US,CO,Franchise,Traditional,Policy sign-off,Payroll bureau,29.2,active,,1100,109.5,2025-11-27,17
+A0738,Vimgilshop,vimgilshop.example,Hospitality,Restaurants,722511,51,CA,ON,PE-backed,Traditional,Policy sign-off,HR suite;Scheduling app;Spreadsheet rosters,11.9,active,,4100,128.5,2026-07-23,12
+A0739,Junhapbakery,junhapbakery.example,Agency,Staffing agency,561311,62,CA,AB,PE-backed,Traditional,Payroll setup,Paper files,26.8,active,,6100,112.3,2026-01-07,19
+A0741,Pipgilstudio,pipgilstudio.example,Professional services,Law firms,541110,546,US,OH,Owner-operated,Traditional,Policy sign-off,HR suite;Scheduling app,22.3,active,,37500,109.9,2026-03-29,25
+A0744,Tibbelco,tibbelco.example,Healthcare,Dental practices,621210,50-199,US,FL,Franchise,Digital-native,Hiring paperwork,Paper files,25.5,active,,6600,125.9,2026-08-28,17
+A0746,Sudgilshop,sudgilshop.example,Healthcare,Dental practices,621210,10,US,NC,Franchise,Traditional,Hiring paperwork,Paper files;Scheduling app;Spreadsheet rosters,11.7,active,,800,133.1,2026-01-20,20
+A0750,Lopcamshop,lopcamshop.example,Professional services,Law firms,541110,33,AU,NSW,Owner-operated,Traditional,Shift onboarding,Paper files,15.0,active,,4700,121.7,2026-09-29,16
+A0752,Belhapfitness,belhapfitness.example,Construction,Specialty trades,238220,58,US,FL,PE-backed,Traditional,Shift onboarding,HR suite;Scheduling app;Spreadsheet rosters,16.4,active,,4600,123.3,2025-02-14,36
+A0753,Vimcamkitchen,vimcamkitchen.example,Hospitality,Restaurants,722511,19,AU,NSW,Franchise,Traditional,Hiring paperwork,Payroll bureau,29.3,active,,1900,118.8,2026-01-12,28
+A0754,Gilellaco,gilellaco.example,Construction,Specialty trades,238220,200-999,US,CO,Franchise,Traditional,Shift onboarding,Scheduling app,21.3,active,,16600,124.2,2025-10-21,33
+A0757,Sudellashop,sudellashop.example,Fitness,Gyms and studios,713940,933,US,FL,Franchise,Digital-native,Payroll setup,Payroll bureau;Scheduling app,15.5,active,,122900,110.6,2024-11-28,62
+A0758,Vimjundental,vimjundental.example,Agency,Staffing agency,561311,2,US,CO,Owner-operated,Traditional,Shift onboarding,HR suite;Scheduling app;Spreadsheet rosters,5.9,active,,300,75.8,2026-08-07,17
+A0759,Tibkipclinic,tibkipclinic.example,Healthcare,Dental practices,621210,9,US,FL,PE-backed,Traditional,Shift onboarding,Paper files;Scheduling app,11.5,active,,900,112.8,2026-04-18,37
+A0760,Frovimkitchen,frovimkitchen.example,Retail,Independent retail,453998,55,US,OH,PE-backed,Traditional,Shift onboarding,HR suite,23.5,active,,7900,122.5,2024-12-18,23
+A0763,Gilbelshop,gilbelshop.example,Retail,Independent retail,453998,86,US,NC,Franchise,Digital-native,Hiring paperwork,Scheduling app,15.9,active,,8700,122.8,2026-09-10,14
+A0766,Junnestlaw,junnestlaw.example,Professional services,Law firms,541110,10-49,AU,NSW,Franchise,Digital-native,Payroll setup,Payroll bureau,30.4,active,,4400,115.3,2026-06-16,20
+A0767,Wobnestco,wobnestco.example,Retail,Independent retail,453998,60,US,NC,Franchise,Traditional,Shift onboarding,Payroll bureau,23.5,active,,6900,121.7,2026-01-31,27
+A0773,Nestyewdental,nestyewdental.example,Agency,Staffing agency,561311,10-49,US,CO,Owner-operated,Traditional,Policy sign-off,Scheduling app,27.9,active,,3500,89.5,2026-08-25,50
+A0779,Munsudclinic,munsudclinic.example,Hospitality,Restaurants,722511,5,US,OH,Franchise,Traditional,Hiring paperwork,HR suite;Paper files;Scheduling app,20.3,active,,300,104.6,2026-08-02,23
+A0780,Camrooklaw,camrooklaw.example,Agency,Staffing agency,561311,10-49,CA,AB,Owner-operated,Digital-native,Policy sign-off,Paper files;Spreadsheet rosters,24.9,active,,1000,88.8,2026-06-04,14
+A0783,Camelladental,camelladental.example,Agency,Staffing agency,561311,87,US,OH,PE-backed,Traditional,Hiring paperwork,Spreadsheet rosters,8.9,active,,7800,112.1,2025-12-20,32
+A0785,Junlopstudio,junlopstudio.example,Hospitality,Restaurants,722511,200-999,US,FL,Franchise,Traditional,Shift onboarding,HR suite;Paper files;Payroll bureau,25.2,active,,38800,121.7,2026-04-15,23
+A0792,Ellawobkitchen,ellawobkitchen.example,Fitness,Gyms and studios,713940,54,AU,VIC,Owner-operated,Digital-native,Payroll setup,HR suite;Paper files,32.0,churned,Budget freeze,4400,,2024-12-19,17
+A0793,Dunmunfitness,dunmunfitness.example,Construction,Specialty trades,238220,4,US,NC,Owner-operated,Traditional,Policy sign-off,HR suite;Scheduling app,25.9,churned,Low adoption,300,,2026-04-29,20
+A0795,Mungilfitness,mungilfitness.example,Fitness,Gyms and studios,713940,23,US,CO,Franchise,Traditional,Payroll setup,Paper files;Scheduling app;Spreadsheet rosters,7.1,active,,2200,133.3,2026-07-04,21
+A0799,Nestlopshop,nestlopshop.example,Retail,Independent retail,453998,200-999,US,NC,PE-backed,Digital-native,Hiring paperwork,HR suite;Paper files;Scheduling app,31.7,active,,33600,119.1,2025-12-18,30
+A0800,Frohapdental,frohapdental.example,Hospitality,Restaurants,722511,1-9,US,CA,Franchise,Traditional,Payroll setup,Paper files,22.1,churned,Low adoption,300,,2025-07-10,25
+A0802,Hapcamclinic,hapcamclinic.example,Agency,Staffing agency,561311,16,US,NC,Owner-operated,Digital-native,Shift onboarding,Paper files;Payroll bureau;Spreadsheet rosters,28.2,active,,1300,118.7,2025-11-06,17
+A0804,Belgilbuilders,belgilbuilders.example,Professional services,Law firms,541110,2,US,CO,Owner-operated,Traditional,Payroll setup,Spreadsheet rosters,5.2,active,,200,82.4,2026-11-18,26
+A0806,Munneststudio,munneststudio.example,Professional services,Law firms,541110,31,US,FL,PE-backed,Traditional,Policy sign-off,HR suite;Scheduling app;Spreadsheet rosters,16.3,active,,2600,103.2,2025-11-20,29
+A0807,Sudlopdental,sudlopdental.example,Construction,Specialty trades,238220,2,US,CO,Owner-operated,Traditional,Payroll setup,Paper files,27.6,churned,No value,400,,2026-01-06,13
+A0809,Sudnestbakery,sudnestbakery.example,Fitness,Gyms and studios,713940,17,US,TX,PE-backed,Traditional,Shift onboarding,Scheduling app,29.9,active,,1700,117.8,2026-10-30,27
+A0810,Pipyewdental,pipyewdental.example,Professional services,Law firms,541110,504,US,FL,PE-backed,Traditional,Policy sign-off,HR suite;Paper files;Scheduling app,25.7,active,,25800,100.5,2026-10-15,34
+A0818,Gilvimdental,gilvimdental.example,Hospitality,Restaurants,722511,2,AU,VIC,Owner-operated,Traditional,Shift onboarding,Paper files;Scheduling app,7.7,active,,500,131.2,2026-07-19,53
+A0819,Nestwobclinic,nestwobclinic.example,Construction,Specialty trades,238220,88,US,TX,Owner-operated,Traditional,Hiring paperwork,HR suite;Paper files;Payroll bureau,27.1,active,,6900,102.6,2026-10-03,16
+A0820,Junwobshop,junwobshop.example,Construction,Specialty trades,238220,363,US,CA,Franchise,Traditional,Shift onboarding,HR suite;Scheduling app,4.6,active,,46900,113.4,2024-09-26,33
+A0822,Nestzinco,nestzinco.example,Fitness,Gyms and studios,713940,16,CA,ON,Owner-operated,Traditional,Policy sign-off,HR suite;Payroll bureau,19.6,active,,900,99.4,2026-07-13,22
+A0826,Gilnestshop,gilnestshop.example,Construction,Specialty trades,238220,2,US,OH,Franchise,Digital-native,Policy sign-off,Paper files;Payroll bureau;Spreadsheet rosters,29.4,active,,400,90.8,2026-09-18,15
+A0827,Nestsudshop,nestsudshop.example,Construction,Specialty trades,238220,10,US,OH,Franchise,Digital-native,Hiring paperwork,HR suite;Payroll bureau;Spreadsheet rosters,12.1,active,,1200,106.5,2026-04-05,21
+A0828,Kipgilclinic,kipgilclinic.example,Construction,Specialty trades,238220,34,AU,VIC,PE-backed,Traditional,Payroll setup,Spreadsheet rosters,29.5,active,,4400,122.1,2026-08-19,22
+A0829,Muncamdental,muncamdental.example,Hospitality,Restaurants,722511,840,US,CO,Franchise,Traditional,Hiring paperwork,Paper files,30.4,active,,74100,115.8,2026-10-25,27
+A0834,Munbelbakery,munbelbakery.example,Professional services,Law firms,541110,593,AU,NSW,PE-backed,Traditional,Payroll setup,Paper files;Scheduling app,5.3,active,,48500,117.3,2026-10-20,31
+A0841,Wobzindental,wobzindental.example,Hospitality,Restaurants,722511,14,US,OH,Franchise,Traditional,Hiring paperwork,Paper files;Payroll bureau;Scheduling app,8.5,active,,1600,138.0,2026-03-29,29
+A0842,Gilfrobakery,gilfrobakery.example,Retail,Independent retail,453998,15,CA,AB,PE-backed,Traditional,Payroll setup,Scheduling app;Spreadsheet rosters,25.0,active,,1800,120.9,2025-03-31,28
+A0845,Ellanestshop,ellanestshop.example,Healthcare,Dental practices,621210,200-999,AU,NSW,PE-backed,Traditional,Hiring paperwork,HR suite;Scheduling app;Spreadsheet rosters,10.5,churned,Acquired,81600,,2024-09-27,60
+A0846,Kipsudbuilders,kipsudbuilders.example,Hospitality,Restaurants,722511,10-49,AU,VIC,Franchise,Traditional,Policy sign-off,Paper files;Payroll bureau,17.3,active,,2500,108.0,2026-01-23,14
+A0848,Ellayewfitness,ellayewfitness.example,Hospitality,Restaurants,722511,232,US,FL,Franchise,Traditional,Hiring paperwork,HR suite;Spreadsheet rosters,17.3,active,,20300,107.0,2025-07-27,63
+A0849,Junzinshop,junzinshop.example,Retail,Independent retail,453998,12,US,FL,Owner-operated,Traditional,Shift onboarding,Paper files;Payroll bureau,17.6,active,,1900,132.6,2026-07-19,9
+A0850,Nestvimco,nestvimco.example,Fitness,Gyms and studios,713940,50-199,US,NC,PE-backed,Traditional,Policy sign-off,Paper files;Payroll bureau;Spreadsheet rosters,12.2,active,,10600,118.2,2025-02-14,20
+A0853,Gildunclinic,gildunclinic.example,Construction,Specialty trades,238220,1-9,AU,NSW,Owner-operated,Traditional,Hiring paperwork,HR suite,12.2,active,,200,84.1,2026-11-24,20
+A0857,Zinbellaw,zinbellaw.example,Healthcare,Dental practices,621210,24,AU,VIC,Owner-operated,Traditional,Policy sign-off,Payroll bureau;Spreadsheet rosters,25.4,active,,1500,101.6,2026-11-27,39
+A0858,Dunpipshop,dunpipshop.example,Fitness,Gyms and studios,713940,711,AU,NSW,Owner-operated,Digital-native,Hiring paperwork,HR suite;Paper files;Spreadsheet rosters,26.3,churned,Too small to use it,64900,,2025-09-07,66
+A0861,Pipyewkitchen,pipyewkitchen.example,Retail,Independent retail,453998,54,US,NC,PE-backed,Traditional,Hiring paperwork,HR suite;Payroll bureau;Spreadsheet rosters,10.2,active,,4500,106.8,2026-01-12,24
+A0863,Piphapclinic,piphapclinic.example,Healthcare,Dental practices,621210,1-9,CA,AB,Owner-operated,Traditional,Payroll setup,Payroll bureau;Scheduling app;Spreadsheet rosters,5.7,active,,600,92.9,2026-07-23,18
+A0864,Froellabuilders,froellabuilders.example,Retail,Independent retail,453998,200-999,US,NC,Franchise,Traditional,Shift onboarding,Paper files,6.4,active,,67800,107.1,2025-12-03,36
+A0866,Tibrookfitness,tibrookfitness.example,Fitness,Gyms and studios,713940,219,US,CO,PE-backed,Digital-native,Shift onboarding,Paper files;Payroll bureau,22.5,active,,25700,127.6,2026-03-29,49
+A0868,Munhaplaw,munhaplaw.example,Fitness,Gyms and studios,713940,165,US,TX,Franchise,Traditional,Shift onboarding,Payroll bureau,26.3,active,,19900,115.6,2026-03-21,36
+A0869,Wobyewshop,wobyewshop.example,Hospitality,Restaurants,722511,15,US,OH,Owner-operated,Traditional,Hiring paperwork,HR suite,16.8,active,,3300,130.3,2025-09-17,24
+A0871,Pipellabakery,pipellabakery.example,Retail,Independent retail,453998,794,AU,NSW,Franchise,Traditional,Policy sign-off,Paper files,20.9,active,,66000,113.9,2025-08-23,24
+A0872,Nestbelfitness,nestbelfitness.example,Construction,Specialty trades,238220,91,US,TX,Franchise,Traditional,Payroll setup,Payroll bureau,19.9,active,,6100,103.3,2025-06-17,17
+A0873,Vimlopstudio,vimlopstudio.example,Professional services,Law firms,541110,200-999,US,CO,Owner-operated,Digital-native,Hiring paperwork,HR suite;Paper files;Spreadsheet rosters,30.5,churned,Too small to use it,29100,,2025-08-20,21
+A0874,Muntiblaw,muntiblaw.example,Retail,Independent retail,453998,10-49,US,TX,Franchise,Traditional,Hiring paperwork,Scheduling app,9.2,active,,900,125.2,2025-07-19,22
+A0879,Sudmunclinic,sudmunclinic.example,Retail,Independent retail,453998,475,AU,VIC,Franchise,Traditional,Payroll setup,Paper files;Spreadsheet rosters,10.7,active,,46600,115.2,2025-08-18,36
+A0880,Munlopbakery,munlopbakery.example,Professional services,Law firms,541110,2,US,CO,PE-backed,Traditional,Hiring paperwork,Paper files;Scheduling app;Spreadsheet rosters,17.1,active,,400,96.9,2026-01-29,12
+A0883,Vimpipfitness,vimpipfitness.example,Healthcare,Dental practices,621210,39,US,OH,Franchise,Traditional,Hiring paperwork,Paper files;Payroll bureau,23.7,active,,4800,130.6,2026-05-26,21
+A0884,Wobmunkitchen,wobmunkitchen.example,Healthcare,Dental practices,621210,91,CA,ON,Owner-operated,Traditional,Hiring paperwork,HR suite;Spreadsheet rosters,27.0,active,,9200,113.3,2025-08-22,36
+A0886,Rookzinfitness,rookzinfitness.example,Healthcare,Dental practices,621210,10-49,US,OH,PE-backed,Traditional,Policy sign-off,HR suite;Payroll bureau;Spreadsheet rosters,13.5,active,,3200,93.6,2026-08-11,13
+A0888,Zinvimkitchen,zinvimkitchen.example,Healthcare,Dental practices,621210,235,CA,ON,Owner-operated,Traditional,Payroll setup,Spreadsheet rosters,18.2,active,,25500,125.1,2025-08-10,25
+A0889,Kipjunbuilders,kipjunbuilders.example,Healthcare,Dental practices,621210,1-9,AU,NSW,PE-backed,Traditional,Payroll setup,Paper files;Scheduling app,20.0,active,,900,115.4,2024-09-24,32
+A0893,Camgilstudio,camgilstudio.example,Construction,Specialty trades,238220,50-199,AU,NSW,Franchise,Traditional,Shift onboarding,Scheduling app,18.8,active,,17400,132.6,2025-12-05,31
+A0896,Sudzinkitchen,sudzinkitchen.example,Hospitality,Restaurants,722511,10-49,US,TX,PE-backed,Traditional,Hiring paperwork,Payroll bureau;Scheduling app;Spreadsheet rosters,22.1,active,,2800,141.3,2026-02-01,21
+A0897,Sudhapfitness,sudhapfitness.example,Retail,Independent retail,453998,109,US,TX,PE-backed,Traditional,Payroll setup,Payroll bureau;Scheduling app,27.8,churned,Went out of business,11600,,2025-12-25,34
+A0902,Sudlopkitchen,sudlopkitchen.example,Construction,Specialty trades,238220,16,CA,AB,Owner-operated,Traditional,Policy sign-off,HR suite;Paper files,6.1,active,,900,98.3,2026-02-14,20
+A0905,Zinbelkitchen,zinbelkitchen.example,Construction,Specialty trades,238220,5,US,TX,PE-backed,Traditional,Policy sign-off,Payroll bureau,20.5,active,,300,73.6,2026-05-22,26
+A0907,Ellagilclinic,ellagilclinic.example,Retail,Independent retail,453998,10-49,US,TX,PE-backed,Digital-native,Hiring paperwork,Paper files;Payroll bureau;Scheduling app,8.5,active,,3600,119.0,2025-06-05,22
+A0908,Zinnestkitchen,zinnestkitchen.example,Construction,Specialty trades,238220,32,US,OH,Owner-operated,Traditional,Shift onboarding,Paper files,17.8,active,,5100,129.2,2025-07-29,30
+A0909,Hapnestfitness,hapnestfitness.example,Agency,Staffing agency,561311,156,US,CA,Owner-operated,Traditional,Shift onboarding,Payroll bureau;Scheduling app;Spreadsheet rosters,7.8,active,,16400,119.7,2026-07-20,82
+A0910,Hapyewstudio,hapyewstudio.example,Healthcare,Dental practices,621210,1-9,CA,ON,PE-backed,Digital-native,Shift onboarding,Paper files,19.2,active,,600,110.4,2025-05-04,21
+A0912,Lopzinlaw,lopzinlaw.example,Construction,Specialty trades,238220,10,US,OH,Owner-operated,Traditional,Hiring paperwork,Payroll bureau,23.2,active,,1300,110.6,2024-07-24,17
+A0913,Munnestfitness,munnestfitness.example,Professional services,Law firms,541110,90,US,FL,Franchise,Traditional,Shift onboarding,Payroll bureau;Scheduling app;Spreadsheet rosters,26.6,active,,7000,132.4,2026-04-17,16
+A0914,Yewcambakery,yewcambakery.example,Professional services,Law firms,541110,50-199,US,NC,Owner-operated,Traditional,Hiring paperwork,HR suite,8.4,active,,6100,122.2,2026-09-17,25
+A0923,Gilhapstudio,gilhapstudio.example,Retail,Independent retail,453998,52,US,CO,PE-backed,Traditional,Shift onboarding,Scheduling app,10.0,active,,7200,117.0,2026-04-11,12
+A0924,Gilhapkitchen,gilhapkitchen.example,Healthcare,Dental practices,621210,56,AU,VIC,Franchise,Digital-native,Payroll setup,Paper files;Payroll bureau;Scheduling app,19.2,active,,5400,134.1,2026-05-30,30
+A0926,Belpipclinic,belpipclinic.example,Agency,Staffing agency,561311,898,US,CO,Owner-operated,Traditional,Payroll setup,Paper files;Spreadsheet rosters,8.1,churned,No value,72800,,2025-01-30,31
+A0927,Kipjunbakery,kipjunbakery.example,Retail,Independent retail,453998,1-9,US,NC,Owner-operated,Traditional,Hiring paperwork,Payroll bureau,20.0,churned,Budget freeze,800,,2025-10-05,16
+A0931,Sudnestclinic,sudnestclinic.example,Construction,Specialty trades,238220,18,US,FL,PE-backed,Traditional,Payroll setup,Paper files;Scheduling app;Spreadsheet rosters,31.2,active,,1900,130.0,2025-03-10,22
+A0932,Kipnestkitchen,kipnestkitchen.example,Hospitality,Restaurants,722511,6,US,OH,Franchise,Traditional,Shift onboarding,Paper files;Payroll bureau;Scheduling app,26.7,active,,800,127.5,2025-01-14,12
+A0933,Camvimstudio,camvimstudio.example,Agency,Staffing agency,561311,85,US,FL,Owner-operated,Traditional,Hiring paperwork,Paper files;Scheduling app;Spreadsheet rosters,11.3,active,,8700,116.6,2024-09-05,20
+A0934,Nestlopbuilders,nestlopbuilders.example,Healthcare,Dental practices,621210,410,US,NC,Owner-operated,Traditional,Payroll setup,HR suite;Paper files;Spreadsheet rosters,31.9,active,,38300,120.4,2025-07-01,40
+A0935,Lopgildental,lopgildental.example,Healthcare,Dental practices,621210,10-49,US,CA,PE-backed,Traditional,Policy sign-off,Paper files;Spreadsheet rosters,6.3,active,,800,117.5,2025-10-25,16

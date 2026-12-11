@@ -1,0 +1,1093 @@
+{
+ "company": "Pebbleward",
+ "slug": "pebbleward",
+ "as_of": "2026-11-30",
+ "seed": 2531,
+ "what_it_sells": "onboarding and HR workflow software for small and mid-sized employers, with a free plan",
+ "industry": "HR tech",
+ "motion": "PLG (freemium, with inside sales for larger teams)",
+ "revenue_model": "per-seat subscription, monthly or annual",
+ "size": "about 180 staff, 12 inside-sales reps",
+ "currency": "USD",
+ "facts": {
+  "opportunities": 1100,
+  "open": 40,
+  "won": 410,
+  "lost": 650,
+  "accounts": 935,
+  "customers": 386,
+  "churned": 61,
+  "prospects": 240,
+  "reps": 12
+ },
+ "true_fit": {
+  "fit_size": {
+   "1-9": -1.3,
+   "10-49": 0.3,
+   "50-199": 0.7,
+   "200-999": 0.1
+  },
+  "fit_tech": {
+   "Scheduling app": 0.6,
+   "Paper files": 0.3,
+   "HR suite": -0.7
+  },
+  "fit_use_case": {
+   "Shift onboarding": 0.6,
+   "Hiring paperwork": 0.3,
+   "Policy sign-off": -0.4
+  },
+  "fit_industry": {
+   "Hospitality": 0.6,
+   "Healthcare": 0.4,
+   "Agency": -1.0,
+   "Professional services": -0.3
+  }
+ },
+ "reps": [
+  {
+   "id": "U01",
+   "name": "Yeso Elmridge",
+   "segment": "SMB",
+   "start": "2023-05-15",
+   "active": true
+  },
+  {
+   "id": "U02",
+   "name": "Fenn Stavworth",
+   "segment": "SMB",
+   "start": "2023-11-09",
+   "active": true
+  },
+  {
+   "id": "U03",
+   "name": "Oro Caldridge",
+   "segment": "SMB",
+   "start": "2023-11-15",
+   "active": true
+  },
+  {
+   "id": "U04",
+   "name": "Nim Paskmore",
+   "segment": "SMB",
+   "start": "2023-08-13",
+   "active": true
+  },
+  {
+   "id": "U05",
+   "name": "Jem Paskworth",
+   "segment": "SMB",
+   "start": "2023-12-20",
+   "active": true
+  },
+  {
+   "id": "U06",
+   "name": "Cato Brinwick",
+   "segment": "SMB",
+   "start": "2023-05-04",
+   "active": true
+  },
+  {
+   "id": "U07",
+   "name": "Bex Ashwick",
+   "segment": "SMB",
+   "start": "2023-09-24",
+   "active": true
+  },
+  {
+   "id": "U08",
+   "name": "Tove Kellworth",
+   "segment": "SMB",
+   "start": "2023-11-24",
+   "active": true
+  },
+  {
+   "id": "U09",
+   "name": "Tove Quenden",
+   "segment": "Mid-market",
+   "start": "2026-10-01",
+   "active": true
+  },
+  {
+   "id": "U10",
+   "name": "Hollis Stavworth",
+   "segment": "Mid-market",
+   "start": "2023-04-15",
+   "active": true
+  },
+  {
+   "id": "U11",
+   "name": "Rue Yarlworth",
+   "segment": "Mid-market",
+   "start": "2023-01-17",
+   "active": true
+  },
+  {
+   "id": "U12",
+   "name": "Yara Yarlholt",
+   "segment": "Mid-market",
+   "start": "2023-12-18",
+   "active": true
+  }
+ ],
+ "commands": {
+  "revops-pipeline-forecast": "python3 skills/revops-pipeline-forecast/scripts/pipeline_forecast.py --opportunities evals/pebbleward/pipeline/opportunities.csv --targets evals/pebbleward/pipeline/targets.csv --stage-history evals/pebbleward/pipeline/stage_history.csv --snapshots evals/pebbleward/pipeline/snapshots.csv --close-date-history evals/pebbleward/pipeline/close_date_history.csv --forecast-calls evals/pebbleward/pipeline/forecast_calls.csv --as-of 2026-11-30 --out out/evals/pebbleward/pipeline",
+  "revops-data-audit": "python3 skills/revops-data-audit/scripts/data_audit.py --opportunities evals/pebbleward/data-audit/opportunities.csv --accounts evals/pebbleward/data-audit/accounts.csv --contacts evals/pebbleward/data-audit/contacts.csv --fields evals/pebbleward/data-audit/fields.csv --users evals/pebbleward/data-audit/users.csv --stages evals/pebbleward/data-audit/stages.csv --contact-roles evals/pebbleward/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/pebbleward/data-audit",
+  "revops-icp-scoring": "python3 skills/revops-icp-scoring/scripts/icp_score.py --customers evals/pebbleward/icp/customers.csv --prospects evals/pebbleward/icp/prospects.csv --lost evals/pebbleward/icp/lost_deals.csv --config evals/pebbleward/icp/icp_config.json --out out/evals/pebbleward/icp",
+  "revops-deal-desk": "python3 skills/revops-deal-desk/scripts/deal_check.py --deals evals/pebbleward/deal-desk/deals.csv --price-book evals/pebbleward/deal-desk/price_book.csv --invoices evals/pebbleward/deal-desk/invoices.csv --policy evals/pebbleward/deal-desk/policy.json --as-of 2026-11-30 --out out/evals/pebbleward/deal-desk",
+  "revops-territories": "python3 skills/revops-territories/scripts/territories.py --accounts evals/pebbleward/territories/accounts.csv --reps evals/pebbleward/territories/reps.csv --history evals/pebbleward/territories/history.csv --locks evals/pebbleward/territories/locks.csv --as-of 2026-11-30 --out out/evals/pebbleward/territories",
+  "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/pebbleward/pipeline --out out/evals/pebbleward/dashboard"
+ },
+ "planted": [
+  {
+   "id": "pebbleward-PF-stalled",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "stalled deals",
+   "what": "5 open deals have sat in 'Qualified' for 150-220 days with no activity for 65-120 days and no next step. Each should be in deal_risks.csv with a 2x-stage-median reason and a no-next-step reason.",
+   "records": [
+    "OP01035",
+    "OP01052",
+    "OP01054",
+    "OP01074",
+    "OP01089"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP01035",
+      "OP01052",
+      "OP01054",
+      "OP01074",
+      "OP01089"
+     ],
+     "contains": {
+      "reasons": "x the median"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP01035",
+      "OP01052",
+      "OP01054",
+      "OP01074",
+      "OP01089"
+     ],
+     "contains": {
+      "reasons": "no next step"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-DA-stale",
+   "skill": "revops-data-audit",
+   "pattern": "stalled deals",
+   "what": "The same stalled deals have no activity for 65+ days: stale_deal issues in the CRM audit.",
+   "records": [
+    "OP01035",
+    "OP01052",
+    "OP01054",
+    "OP01074",
+    "OP01089"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "OP01035",
+      "OP01052",
+      "OP01054",
+      "OP01074",
+      "OP01089"
+     ],
+     "where": {
+      "check": "stale_deal"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-PF-pushed",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "repeatedly pushed deals",
+   "what": "3 open deals had their close date pushed 3-5 times, the last push out of 2026-Q4. Each should be in deal_risks.csv as pushed out of the quarter and pushed 3+ times.",
+   "records": [
+    "OP01009",
+    "OP01031",
+    "OP01071"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP01009",
+      "OP01031",
+      "OP01071"
+     ],
+     "contains": {
+      "reasons": "pushed out of the quarter"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP01009",
+      "OP01031",
+      "OP01071"
+     ],
+     "contains": {
+      "reasons": "times"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-DA-pushes",
+   "skill": "revops-data-audit",
+   "pattern": "repeatedly pushed deals",
+   "what": "The same deals carry push_count 3+ in the CRM export: repeat_pushes issues.",
+   "records": [
+    "OP01009",
+    "OP01031",
+    "OP01071"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "OP01009",
+      "OP01031",
+      "OP01071"
+     ],
+     "where": {
+      "check": "repeat_pushes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-PF-source",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "one source carries the pipeline",
+   "what": "'Product signup' (product sign-ups) carries well over 60% of open pipeline.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "pipeline/pipeline_summary.json",
+     "path": "by_source.concentrated",
+     "op": "truthy"
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-DA-dupdomain",
+   "skill": "revops-data-audit",
+   "pattern": "duplicate accounts (same domain)",
+   "what": "5 accounts were created a second time with the same domain (as www.), country and the name plus 'Ltd'. The originals hold open pipeline, so each pair should be a merge proposal with the original as survivor.",
+   "records": [
+    "A0014",
+    "A9936",
+    "A0020",
+    "A9937",
+    "A0306",
+    "A9938",
+    "A0384",
+    "A9939",
+    "A0567",
+    "A9940"
+   ],
+   "checks": [
+    {
+     "type": "merge_pairs",
+     "file": "data-audit/merge_proposals.csv",
+     "pairs": [
+      [
+       "A0014",
+       "A9936"
+      ],
+      [
+       "A0020",
+       "A9937"
+      ],
+      [
+       "A0306",
+       "A9938"
+      ],
+      [
+       "A0384",
+       "A9939"
+      ],
+      [
+       "A0567",
+       "A9940"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-DA-invalid_email",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: invalid email",
+   "what": "Contact K90003 was planted to trip the invalid_email check.",
+   "records": [
+    "K90003"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90003"
+     ],
+     "where": {
+      "check": "invalid_email"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-DA-role_mailbox",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: role mailbox",
+   "what": "Contact K90004 was planted to trip the role_mailbox check.",
+   "records": [
+    "K90004"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90004"
+     ],
+     "where": {
+      "check": "role_mailbox"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-DA-junk_record",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: junk record",
+   "what": "Contact K90005 was planted to trip the junk_record check.",
+   "records": [
+    "K90005"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90005"
+     ],
+     "where": {
+      "check": "junk_record"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-DA-email_domain_mismatch",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: email domain mismatch",
+   "what": "Contact K90006 was planted to trip the email_domain_mismatch check.",
+   "records": [
+    "K90006"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90006"
+     ],
+     "where": {
+      "check": "email_domain_mismatch"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-DA-bounced_email",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: bounced email",
+   "what": "Contact K90007 was planted to trip the bounced_email check.",
+   "records": [
+    "K90007"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90007"
+     ],
+     "where": {
+      "check": "bounced_email"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-DA-orphan",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: orphan",
+   "what": "Contact K90009 was planted to trip the orphan check.",
+   "records": [
+    "K90009"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90009"
+     ],
+     "where": {
+      "check": "orphan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-DA-inactivecontact",
+   "skill": "revops-data-audit",
+   "pattern": "inactive contact",
+   "what": "Contact K90008 has had no activity for 520 days: an archive proposal.",
+   "records": [
+    "K90008"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/archive_proposals.csv",
+     "key": "contact_id",
+     "ids": [
+      "K90008"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-DA-dupcontact",
+   "skill": "revops-data-audit",
+   "pattern": "duplicate contacts by email",
+   "what": "Two contacts were entered twice: once with the email in capitals (and an opt-out on the copy), once with a +crm tag. Each pair should be a contact merge group, and the opt-out should be kept.",
+   "records": [
+    "K00393",
+    "K90001",
+    "K01406",
+    "K90002"
+   ],
+   "checks": [
+    {
+     "type": "merge_pairs",
+     "file": "data-audit/merge_proposals.csv",
+     "pairs": [
+      [
+       "K00393",
+       "K90001"
+      ],
+      [
+       "K01406",
+       "K90002"
+      ]
+     ],
+     "object": "contact"
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-DA-picklist",
+   "skill": "revops-data-audit",
+   "pattern": "picklist sprawl on lead source",
+   "what": "lead_source carries case and spelling variants of the allowed values ('inbound', 'Out-bound', 'Partners') and a large 'Other' share.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "data-audit/audit_summary.json",
+     "path": "issue_counts.picklist_sprawl",
+     "op": "gte",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-ICP-pql",
+   "skill": "revops-icp-scoring",
+   "pattern": "users who qualify as sales leads",
+   "what": "10 product-qualified leads: free-plan workspaces with heavy recent usage (engagement 88-99 from product_usage.csv) at companies that match the best customers on every model attribute. Each should land in Tier 1 with routing 'AE now'.",
+   "records": [
+    "P0004",
+    "P0042",
+    "P0096",
+    "P0115",
+    "P0169",
+    "P0187",
+    "P0199",
+    "P0207",
+    "P0209",
+    "P0232"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0004",
+      "P0042",
+      "P0096",
+      "P0115",
+      "P0169",
+      "P0187",
+      "P0199",
+      "P0207",
+      "P0209",
+      "P0232"
+     ],
+     "where": {
+      "tier": "Tier 1"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0004",
+      "P0042",
+      "P0096",
+      "P0115",
+      "P0169",
+      "P0187",
+      "P0199",
+      "P0207",
+      "P0209",
+      "P0232"
+     ],
+     "contains": {
+      "suggested_routing": "AE now"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-ICP-busypoorfit",
+   "skill": "revops-icp-scoring",
+   "pattern": "heavy users who are a poor fit",
+   "what": "6 prospects use the product heavily but match the worst-fit profile. They should be Tier 3 with routing 'qualification check', not sent to an AE.",
+   "records": [
+    "P0034",
+    "P0073",
+    "P0085",
+    "P0136",
+    "P0148",
+    "P0154"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0034",
+      "P0073",
+      "P0085",
+      "P0136",
+      "P0148",
+      "P0154"
+     ],
+     "where": {
+      "tier": "Tier 3"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0034",
+      "P0073",
+      "P0085",
+      "P0136",
+      "P0148",
+      "P0154"
+     ],
+     "contains": {
+      "suggested_routing": "qualification check"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-ICP-freemail",
+   "skill": "revops-icp-scoring",
+   "pattern": "sign-ups on personal email",
+   "what": "8 prospects signed up with a personal address, so the domain column holds the mail provider's domain. They should be 'Check record'.",
+   "records": [
+    "P0012",
+    "P0014",
+    "P0031",
+    "P0088",
+    "P0102",
+    "P0106",
+    "P0150",
+    "P0162"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0012",
+      "P0014",
+      "P0031",
+      "P0088",
+      "P0102",
+      "P0106",
+      "P0150",
+      "P0162"
+     ],
+     "where": {
+      "tier": "Check record"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-ICP-thin",
+   "skill": "revops-icp-scoring",
+   "pattern": "prospects with too little data",
+   "what": "8 prospects have only a name and domain. They should be 'Enrich first'.",
+   "records": [
+    "P0047",
+    "P0072",
+    "P0078",
+    "P0084",
+    "P0094",
+    "P0185",
+    "P0188",
+    "P0222"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0047",
+      "P0072",
+      "P0078",
+      "P0084",
+      "P0094",
+      "P0185",
+      "P0188",
+      "P0222"
+     ],
+     "where": {
+      "tier": "Enrich first"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-ICP-dupprospect",
+   "skill": "revops-icp-scoring",
+   "pattern": "the same prospect twice",
+   "what": "P0108 appears twice: once as a bare domain, once as https://www.<domain>/. The data check should count a duplicate domain.",
+   "records": [
+    "P0108"
+   ],
+   "checks": [
+    {
+     "type": "report_contains",
+     "file": "icp/report.md",
+     "text": "uplicate"
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-ICP-model",
+   "skill": "revops-icp-scoring",
+   "pattern": "the ICP the data was built on",
+   "what": "Retention was generated from a known fit function (see README), with 61 churned customers. The backtest should pass.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "icp/icp_model.json",
+     "path": "backtest.passed",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-DD-underapproved",
+   "skill": "revops-deal-desk",
+   "pattern": "deals approved below the required level",
+   "what": "3 won deals at 23-28% discount were approved by a Manager; VP Sales is required.",
+   "records": [
+    "OP00461",
+    "OP00958",
+    "OP01029"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/deal_checks.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00461",
+      "OP00958",
+      "OP01029"
+     ],
+     "contains": {
+      "issues": "needed VP Sales"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-DD-recon-noinvoice",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: noinvoice",
+   "what": "A won deal that started months ago has no invoice at all.",
+   "records": [
+    "OP00398"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00398"
+     ],
+     "contains": {
+      "label": "possible leakage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-DD-recon-latestart",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: latestart",
+   "what": "Billing started 75 days after the contract start.",
+   "records": [
+    "OP00437"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00437"
+     ],
+     "contains": {
+      "label": "possible timing difference"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-DD-recon-overbill",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: overbill",
+   "what": "A deal was invoiced twice for one period (a duplicate invoice).",
+   "records": [
+    "OP00172"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00172"
+     ],
+     "contains": {
+      "label": "possible overbilling"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-TR-overloaded",
+   "skill": "revops-territories",
+   "pattern": "an overloaded book",
+   "what": "Fenn Stavworth was handed 148 extra SMB accounts. Their book should be outside the +15% band and give accounts away in moves.csv.",
+   "records": [
+    "Fenn Stavworth"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "territories/balance_scorecard.csv",
+     "key": "rep",
+     "ids": [
+      "Fenn Stavworth"
+     ],
+     "where": {
+      "in_band": "no"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "territories/moves.csv",
+     "key": "from_rep",
+     "ids": [
+      "Fenn Stavworth"
+     ],
+     "where": {
+      "type": "balance"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-TR-ramping",
+   "skill": "revops-territories",
+   "pattern": "a ramping rep",
+   "what": "Tove Quenden started on 2026-10-01; the scorecard should show a ramp below 100%.",
+   "records": [
+    "Tove Quenden"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "territories/balance_scorecard.csv",
+     "key": "rep",
+     "ids": [
+      "Tove Quenden"
+     ],
+     "where_not": {
+      "ramp_pct": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-TR-locks",
+   "skill": "revops-territories",
+   "pattern": "locked accounts stay put",
+   "what": "A0629, A0446, A0149 are in territory_locks.csv. None of them may appear as a balance move.",
+   "records": [
+    "A0629",
+    "A0446",
+    "A0149"
+   ],
+   "checks": [
+    {
+     "type": "csv_absent",
+     "file": "territories/moves.csv",
+     "key": "account_id",
+     "ids": [
+      "A0629",
+      "A0446",
+      "A0149"
+     ],
+     "where": {
+      "type": "balance",
+      "action": "move"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-PF-overcall",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "over-optimistic forecaster",
+   "what": "Jem Paskworth calls every quarter about 30-37% above what they close.",
+   "records": [
+    "Jem Paskworth"
+   ],
+   "checks": [
+    {
+     "type": "json_list",
+     "file": "pipeline/pipeline_summary.json",
+     "path": "accuracy.reps",
+     "match": {
+      "owner": "Jem Paskworth"
+     },
+     "field": "verdict",
+     "op": "eq",
+     "value": "over-optimistic"
+    }
+   ]
+  },
+  {
+   "id": "pebbleward-DB-pipeline",
+   "skill": "revops-dashboards",
+   "pattern": "the pipeline report drawn as a dashboard",
+   "what": "build_dashboard.py --from-skill on the pipeline output should finish and write dashboard.html; its deal-risk table is drawn from the same deal_risks.csv the planted risks are checked in.",
+   "records": [],
+   "checks": [
+    {
+     "type": "run_ok",
+     "skill": "revops-dashboards"
+    },
+    {
+     "type": "exists",
+     "file": "dashboard/dashboard.html"
+    }
+   ]
+  }
+ ],
+ "messy_data": [
+  {
+   "kind": "employee counts as bands",
+   "files": [
+    "icp/customers.csv",
+    "icp/lost_deals.csv",
+    "icp/prospects.csv"
+   ],
+   "records": [],
+   "expected_handling": {
+    "revops-icp-scoring": "About 30% of rows give a band ('50-199', '11-50', '1,000+'); bands are read as their midpoint or lower bound, so no employee value should be unreadable."
+   }
+  },
+  {
+   "kind": "potential left blank",
+   "files": [
+    "territories/accounts.csv"
+   ],
+   "records": [
+    "A0008",
+    "A0032",
+    "A0036",
+    "A0054",
+    "A0092",
+    "A0109",
+    "A0123",
+    "A0128",
+    "A0136",
+    "A0140",
+    "A0152",
+    "A0160",
+    "A0169",
+    "A0173",
+    "A0217",
+    "A0239",
+    "A0244",
+    "A0286",
+    "A0294",
+    "A0301",
+    "A0338",
+    "A0354",
+    "A0367",
+    "A0374",
+    "A0397",
+    "A0422",
+    "A0443",
+    "A0452",
+    "A0457",
+    "A0459",
+    "A0460",
+    "A0467",
+    "A0469",
+    "A0489",
+    "A0494",
+    "A0510",
+    "A0516",
+    "A0536",
+    "A0550",
+    "A0552",
+    "A0565",
+    "A0573",
+    "A0589",
+    "A0601",
+    "A0605",
+    "A0608",
+    "A0615",
+    "A0623",
+    "A0631",
+    "A0637",
+    "A0643",
+    "A0664",
+    "A0665",
+    "A0669",
+    "A0677",
+    "A0698",
+    "A0700",
+    "A0709",
+    "A0715",
+    "A0720",
+    "A0735",
+    "A0736",
+    "A0774",
+    "A0779",
+    "A0780",
+    "A0790",
+    "A0802",
+    "A0814",
+    "A0821",
+    "A0824",
+    "A0884",
+    "A0915",
+    "A0926",
+    "A0927",
+    "A0931"
+   ],
+   "expected_handling": {
+    "revops-territories": "75 accounts have no potential; the script estimates it from headcount and fit score and counts them as 'proxy' (data.potential_proxy_accounts)."
+   }
+  },
+  {
+   "kind": "country names instead of codes",
+   "files": [
+    "territories/accounts.csv"
+   ],
+   "records": [],
+   "expected_handling": {
+    "revops-territories": "About 30% of rows say 'USA', 'United Kingdom', 'Germany' and so on; they are normalised to codes, so geography is not split by spelling."
+   }
+  },
+  {
+   "kind": "US ZIP codes with the leading zero stripped",
+   "files": [
+    "territories/accounts.csv"
+   ],
+   "records": [],
+   "expected_handling": {
+    "revops-territories": "Numeric US ZIPs like 2134 are left-padded back to 02134."
+   }
+  }
+ ],
+ "no_reader": [
+  {
+   "pattern": "product usage",
+   "file": "product_usage.csv",
+   "what": "Weekly usage for every free workspace (prospects) and paid workspace (customers). The prospects' engagement column (0-100) is each free workspace's usage level.",
+   "expected": "No skill script reads this file; it is the evidence behind the engagement score and the usage spikes."
+  }
+ ]
+}

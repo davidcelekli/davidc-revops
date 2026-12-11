@@ -1,0 +1,180 @@
+opportunity_id,company,domain,industry,sub_industry,naics,employees,country,state,funding_stage,company_type,use_case,tech_stack,gtm_share_pct,lost_reason,competitor,amount
+OP00001,Cytneuresearch,cytneuresearch.example,Healthtech,Digital health,621999,6104,US,NJ,Series C+,Traditional,Trial data capture,Cloud data lake;LIMS;Legacy EDC,12.7,Missing feature,,511700
+OP00002,Remnovabio,remnovabio.example,Life sciences,Rare disease biotech,325414,10906,CH,ZH,Private equity,Digital-native,Real-world evidence,Cloud data lake;In-house database;Paper CRFs,18.1,Out of scope,,1444600
+OP00003,Plexbiopharma,plexbiopharma.example,Life sciences,Oncology biotech,325414,228,DK,84,Series B,Traditional,Real-world evidence,Cloud data lake,22.6,Budget freeze,,105700
+OP00004,Biosolsciences,biosolsciences.example,Life sciences,Contract research,541714,637,DK,84,Series C+,Traditional,Trial data capture,Cloud data lake;Paper CRFs,5.9,Budget freeze,,91900
+OP00006,Genlyrclinical,genlyrclinical.example,Life sciences,Large pharma,325412,786,CH,ZH,Private equity,Traditional,Real-world evidence,In-house database;Legacy EDC;Paper CRFs,20.2,Price,,74300
+OP00008,Dyngenpharma,dyngenpharma.example,Life sciences,Large pharma,325412,4769,US,MA,Public,Traditional,Real-world evidence,In-house database;LIMS,28.3,No decision,,390600
+OP00009,Celneuclinical,celneuclinical.example,Life sciences,Large pharma,325412,4865,GB,ENG,Series C+,Traditional,Safety reporting,Cloud data lake;Paper CRFs,7.1,No real need,,418800
+OP00010,Celthersciences,celthersciences.example,Medical devices,Diagnostics,334510,647,US,CA,Series B,Legacy-industrial,Safety reporting,In-house database;LIMS;Paper CRFs,23.9,Price,,107400
+OP00011,Biocytclinical,biocytclinical.example,Medical devices,Diagnostics,334510,256,GB,ENG,Public,Traditional,Real-world evidence,In-house database,26.3,Price,,70100
+OP00013,Kindynbio,kindynbio.example,Medical devices,Diagnostics,334510,2510,US,NC,Series C+,AI-native,Trial data capture,Paper CRFs,5.9,No decision,,340400
+OP00014,Plexnovaclinical,plexnovaclinical.example,Life sciences,Large pharma,325412,241,CH,ZH,Grant-funded,Digital-native,Site management,LIMS,18.5,Budget freeze,,100300
+OP00015,Neuvaxlabs,neuvaxlabs.example,Life sciences,Oncology biotech,325414,1464,DE,BY,Public,Traditional,Site management,Paper CRFs,31.4,Wrong buyer,,181000
+OP00017,Biosolsciences,biosolsciences.example,Life sciences,Contract research,541714,637,DK,84,Series C+,Traditional,Trial data capture,Cloud data lake;Paper CRFs,5.9,Went with Grenmoor Analytics,Grenmoor Analytics,88500
+OP00018,Plexlyrbio,plexlyrbio.example,Healthtech,Digital health,621999,8648,US,NC,Public,Traditional,Real-world evidence,Paper CRFs,31.2,No decision,,1364600
+OP00020,Lyrcytresearch,lyrcytresearch.example,Healthtech,Digital health,621999,10955,US,PA,Series B,AI-native,Site management,In-house database;LIMS,29.6,No real need,,1680100
+OP00022,Solplexsciences,solplexsciences.example,Life sciences,Large pharma,325412,1243,US,MA,Grant-funded,Traditional,Trial data capture,Cloud data lake;LIMS;Legacy EDC,18.7,Compliance,,130500
+OP00023,Mabvaxlabs,mabvaxlabs.example,Life sciences,Large pharma,325412,263,DK,84,Series B,Traditional,Trial data capture,Cloud data lake,10.4,Price,,97600
+OP00024,Arasollabs,arasollabs.example,Life sciences,Rare disease biotech,325414,4727,US,PA,Series B,Traditional,Site management,Cloud data lake;Paper CRFs,17.0,Price,,627300
+OP00026,Plexnovasciences,plexnovasciences.example,Medical devices,Diagnostics,334510,294,US,NC,Series B,Traditional,Trial data capture,Cloud data lake;Legacy EDC;Paper CRFs,26.9,Missing feature,,116900
+OP00028,Genarapharma,genarapharma.example,Healthtech,Digital health,621999,104,US,PA,Public,Digital-native,Real-world evidence,In-house database;LIMS,19.0,No real need,,89600
+OP00030,Mabgenresearch,mabgenresearch.example,Life sciences,Rare disease biotech,325414,124,US,NC,Private equity,Traditional,Trial data capture,LIMS,27.3,Missing feature,,77400
+OP00031,Lyraraclinical,lyraraclinical.example,Life sciences,Oncology biotech,325414,3856,US,PA,Series C+,AI-native,Safety reporting,Cloud data lake;Paper CRFs,20.7,Budget freeze,,326100
+OP00035,Pathremmedical,pathremmedical.example,Life sciences,Large pharma,325412,1986,GB,ENG,Series C+,AI-native,Real-world evidence,In-house database,19.4,Out of scope,,260500
+OP00037,Vaxararesearch,vaxararesearch.example,Medical devices,Diagnostics,334510,318,DE,BY,Series C+,Digital-native,Site management,Legacy EDC,9.7,Timing,,86300
+OP00039,Oncorresearch,oncorresearch.example,Life sciences,Oncology biotech,325414,213,US,PA,Series B,AI-native,Site management,LIMS,18.3,No decision,,79000
+OP00042,Neugenmedical,neugenmedical.example,Healthtech,Digital health,621999,820,US,NC,Private equity,AI-native,Safety reporting,In-house database;Legacy EDC;Paper CRFs,15.6,Out of scope,,98800
+OP00043,Aramabresearch,aramabresearch.example,Life sciences,Large pharma,325412,235,DK,84,Series B,AI-native,Site management,LIMS,6.3,No real need,,93200
+OP00044,Novacellabs,novacellabs.example,Healthtech,Digital health,621999,765,US,NC,Public,Legacy-industrial,Real-world evidence,LIMS;Legacy EDC,19.2,Missing feature,,82200
+OP00046,Neuremmedical,neuremmedical.example,Life sciences,Contract research,541714,3177,DK,84,Public,Traditional,Site management,Cloud data lake,27.6,Went with Grenmoor Analytics,Grenmoor Analytics,503300
+OP00052,Novabiomedical,novabiomedical.example,Life sciences,Rare disease biotech,325414,11821,CH,ZH,Public,Traditional,Trial data capture,In-house database,23.0,Price,,1533400
+OP00055,Kindynbio,kindynbio.example,Medical devices,Diagnostics,334510,2510,US,NC,Series C+,AI-native,Trial data capture,Paper CRFs,5.9,No decision,,244400
+OP00057,Lyrplexresearch,lyrplexresearch.example,Life sciences,Rare disease biotech,325414,478,US,NC,Series B,Traditional,Safety reporting,Cloud data lake;LIMS,20.0,Price,,73400
+OP00058,Plexnovaclinical,plexnovaclinical.example,Life sciences,Large pharma,325412,241,CH,ZH,Grant-funded,Digital-native,Site management,LIMS,18.5,Budget freeze,,116300
+OP00059,Mabarabio,mabarabio.example,Life sciences,Contract research,541714,10018,US,PA,Grant-funded,Traditional,Site management,In-house database;LIMS,9.4,Went with Grenmoor Analytics,Grenmoor Analytics,1015200
+OP00060,Mabnovamedical,mabnovamedical.example,Life sciences,Contract research,541714,1465,US,MA,Series C+,Traditional,Site management,Cloud data lake;In-house database,18.7,No decision,,125900
+OP00061,Dynrempharma,dynrempharma.example,Healthtech,Digital health,621999,143,DE,BY,Series B,AI-native,Site management,In-house database,17.3,Wrong buyer,,81200
+OP00062,Celgensciences,celgensciences.example,Life sciences,Contract research,541714,200,US,MA,Private equity,AI-native,Site management,Cloud data lake,22.7,Budget freeze,,97600
+OP00063,Remgenbio,remgenbio.example,Life sciences,Oncology biotech,325414,9322,US,NJ,Series B,AI-native,Site management,Legacy EDC,5.9,Missing feature,,1354400
+OP00066,Lyrbioclinical,lyrbioclinical.example,Medical devices,Diagnostics,334510,319,DK,84,Private equity,Digital-native,Real-world evidence,Legacy EDC,26.6,Budget freeze,,66500
+OP00070,Genkinlabs,genkinlabs.example,Life sciences,Large pharma,325412,118,US,PA,Private equity,AI-native,Safety reporting,Cloud data lake,29.0,No real need,,94600
+OP00071,Celonclabs,celonclabs.example,Life sciences,Large pharma,325412,865,US,CA,Series B,Digital-native,Safety reporting,LIMS,8.6,Compliance,,81300
+OP00072,Aravaxpharma,aravaxpharma.example,Medical devices,Diagnostics,334510,7160,DE,BY,Series C+,Digital-native,Trial data capture,Cloud data lake;In-house database;Legacy EDC,29.1,Wrong buyer,,1195100
+OP00073,Therorbio,therorbio.example,Medical devices,Diagnostics,334510,102,DE,BY,Series C+,Traditional,Site management,Legacy EDC,12.2,Out of scope,,86500
+OP00074,Kinplexsciences,kinplexsciences.example,Life sciences,Large pharma,325412,338,US,PA,Grant-funded,AI-native,Site management,In-house database;Paper CRFs,30.7,Timing,,115900
+OP00077,Soloncclinical,soloncclinical.example,Life sciences,Contract research,541714,360,GB,ENG,Private equity,Traditional,Safety reporting,Cloud data lake,12.8,Went with Grenmoor Analytics,Grenmoor Analytics,75600
+OP00078,Theroncresearch,theroncresearch.example,Life sciences,Large pharma,325412,7309,US,MA,Public,Traditional,Trial data capture,In-house database;LIMS;Paper CRFs,4.6,Out of scope,,1368800
+OP00079,Kincelresearch,kincelresearch.example,Healthtech,Digital health,621999,1915,GB,ENG,Series B,Digital-native,Trial data capture,Legacy EDC,31.4,Missing feature,,230000
+OP00083,Therplexbio,therplexbio.example,Life sciences,Contract research,541714,697,DE,BY,Series B,Traditional,Site management,Cloud data lake;In-house database;Legacy EDC,26.6,Budget freeze,,96900
+OP00084,Bioorpharma,bioorpharma.example,Medical devices,Diagnostics,334510,345,US,MA,Private equity,Digital-native,Trial data capture,In-house database;Legacy EDC,22.5,Missing feature,,96500
+OP00086,Genthersciences,genthersciences.example,Life sciences,Contract research,541714,1186,US,NJ,Grant-funded,Traditional,Real-world evidence,Cloud data lake;LIMS,31.7,Went with Grenmoor Analytics,Grenmoor Analytics,243800
+OP00088,Mabkinclinical,mabkinclinical.example,Life sciences,Oncology biotech,325414,6127,US,CA,Grant-funded,Traditional,Site management,Cloud data lake;LIMS;Paper CRFs,8.4,Missing feature,,450600
+OP00089,Oncorresearch,oncorresearch.example,Life sciences,Oncology biotech,325414,213,US,PA,Series B,AI-native,Site management,LIMS,18.3,Missing feature,,94600
+OP00090,Mabkinpharma,mabkinpharma.example,Life sciences,Large pharma,325412,7205,GB,ENG,Series C+,AI-native,Real-world evidence,Legacy EDC,31.5,No real need,,692000
+OP00092,Biotherlabs,biotherlabs.example,Life sciences,Oncology biotech,325414,195,DE,BY,Grant-funded,Legacy-industrial,Trial data capture,In-house database;LIMS,29.6,Budget freeze,,86100
+OP00095,Orbiomedical,orbiomedical.example,Life sciences,Oncology biotech,325414,254,DK,84,Series B,AI-native,Safety reporting,Cloud data lake,8.3,Price,,91800
+OP00098,Mabcelmedical,mabcelmedical.example,Life sciences,Contract research,541714,100,US,CA,Series B,Digital-native,Site management,Cloud data lake;In-house database;LIMS,18.8,Went with Grenmoor Analytics,Grenmoor Analytics,91900
+OP00100,Pathkinclinical,pathkinclinical.example,Life sciences,Oncology biotech,325414,6313,US,MA,Grant-funded,Traditional,Trial data capture,In-house database;Legacy EDC;Paper CRFs,14.2,Price,,306400
+OP00102,Solserclinical,solserclinical.example,Life sciences,Contract research,541714,409,US,MA,Private equity,Legacy-industrial,Site management,Cloud data lake;In-house database,23.6,Went with Grenmoor Analytics,Grenmoor Analytics,89400
+OP00104,Mabkinclinical,mabkinclinical.example,Life sciences,Oncology biotech,325414,6127,US,CA,Grant-funded,Traditional,Site management,Cloud data lake;LIMS;Paper CRFs,8.4,Timing,,679200
+OP00107,Araserbio,araserbio.example,Medical devices,Diagnostics,334510,385,GB,ENG,Private equity,Traditional,Site management,Cloud data lake;Legacy EDC,12.9,Wrong buyer,,71600
+OP00110,Lyrcytbio,lyrcytbio.example,Life sciences,Oncology biotech,325414,1312,US,NJ,Series C+,Traditional,Site management,In-house database;LIMS;Paper CRFs,21.5,Budget freeze,,231700
+OP00115,Bioorresearch,bioorresearch.example,Life sciences,Contract research,541714,1247,DE,BY,Series C+,Digital-native,Real-world evidence,Cloud data lake;In-house database,8.1,Timing,,78500
+OP00117,Pathonclabs,pathonclabs.example,Life sciences,Oncology biotech,325414,8877,US,CA,Series B,Traditional,Real-world evidence,LIMS;Legacy EDC;Paper CRFs,26.0,Timing,,852900
+OP00118,Oncorresearch,oncorresearch.example,Life sciences,Oncology biotech,325414,213,US,PA,Series B,AI-native,Site management,LIMS,18.3,Timing,,94900
+OP00123,Araremmedical,araremmedical.example,Life sciences,Rare disease biotech,325414,4621,CH,BS,Private equity,Digital-native,Safety reporting,In-house database;Paper CRFs,28.2,Timing,,389200
+OP00126,Plexorresearch,plexorresearch.example,Life sciences,Rare disease biotech,325414,766,GB,ENG,Series B,Traditional,Safety reporting,LIMS,16.9,Missing feature,,71400
+OP00129,Plexgensciences,plexgensciences.example,Life sciences,Rare disease biotech,325414,134,DK,84,Public,Digital-native,Site management,In-house database,9.4,Timing,,106000
+OP00130,Celbiobio,celbiobio.example,Life sciences,Large pharma,325412,2253,US,NC,Series B,AI-native,Real-world evidence,Legacy EDC,24.7,Out of scope,,245600
+OP00132,Remgenbio,remgenbio.example,Life sciences,Oncology biotech,325414,9322,US,NJ,Series B,AI-native,Site management,Legacy EDC,5.9,Missing feature,,795000
+OP00134,Solnovapharma,solnovapharma.example,Healthtech,Digital health,621999,124,US,MA,Private equity,Traditional,Real-world evidence,In-house database,22.3,Wrong buyer,,78000
+OP00137,Vaxorlabs,vaxorlabs.example,Life sciences,Contract research,541714,523,US,PA,Grant-funded,Traditional,Real-world evidence,Legacy EDC,16.4,Timing,,98000
+OP00140,Genvaxmedical,genvaxmedical.example,Life sciences,Oncology biotech,325414,112,US,MA,Public,Digital-native,Safety reporting,In-house database;Legacy EDC,5.9,Budget freeze,,98900
+OP00141,Solmabmedical,solmabmedical.example,Life sciences,Oncology biotech,325414,2097,US,MA,Series C+,Traditional,Real-world evidence,Cloud data lake,13.0,Budget freeze,,146200
+OP00150,Novadynclinical,novadynclinical.example,Life sciences,Contract research,541714,1568,US,CA,Private equity,AI-native,Real-world evidence,Legacy EDC,7.4,Went with Grenmoor Analytics,Grenmoor Analytics,111500
+OP00154,Thercelbio,thercelbio.example,Life sciences,Rare disease biotech,325414,2134,US,MA,Public,Traditional,Trial data capture,Cloud data lake;Legacy EDC,12.7,Budget freeze,,189300
+OP00158,Kinpathbio,kinpathbio.example,Healthtech,Digital health,621999,100,DE,BY,Series B,Digital-native,Safety reporting,Legacy EDC,18.8,No real need,,76200
+OP00159,Kinpathbio,kinpathbio.example,Healthtech,Digital health,621999,100,DE,BY,Series B,Digital-native,Safety reporting,Legacy EDC,18.8,Price,,73800
+OP00160,Sermabsciences,sermabsciences.example,Healthtech,Digital health,621999,4654,US,PA,Grant-funded,Legacy-industrial,Site management,In-house database;LIMS;Legacy EDC,27.5,Budget freeze,,513100
+OP00161,Orvaxclinical,orvaxclinical.example,Healthtech,Digital health,621999,1561,CH,BS,Public,Traditional,Safety reporting,In-house database;LIMS;Legacy EDC,28.7,No decision,,85700
+OP00162,Oncremsciences,oncremsciences.example,Life sciences,Contract research,541714,4661,US,CA,Series B,Traditional,Safety reporting,In-house database;LIMS,15.7,Went with Grenmoor Analytics,Grenmoor Analytics,416200
+OP00166,Dynmablabs,dynmablabs.example,Life sciences,Rare disease biotech,325414,5185,DE,BY,Public,Digital-native,Real-world evidence,Paper CRFs,18.4,Timing,,923200
+OP00167,Genplexmedical,genplexmedical.example,Life sciences,Rare disease biotech,325414,101,GB,ENG,Series B,Traditional,Site management,Cloud data lake;LIMS;Legacy EDC,29.1,Out of scope,,99000
+OP00168,Thergenmedical,thergenmedical.example,Life sciences,Contract research,541714,298,CH,ZH,Series B,Digital-native,Safety reporting,In-house database;Legacy EDC;Paper CRFs,4.2,Went with Grenmoor Analytics,Grenmoor Analytics,89600
+OP00169,Solgenlabs,solgenlabs.example,Life sciences,Oncology biotech,325414,8250,DE,BY,Public,Traditional,Safety reporting,LIMS;Legacy EDC,4.9,Missing feature,,838400
+OP00170,Orvaxclinical,orvaxclinical.example,Healthtech,Digital health,621999,1561,CH,BS,Public,Traditional,Safety reporting,In-house database;LIMS;Legacy EDC,28.7,Missing feature,,130200
+OP00173,Aravaxpharma,aravaxpharma.example,Medical devices,Diagnostics,334510,7160,DE,BY,Series C+,Digital-native,Trial data capture,Cloud data lake;In-house database;Legacy EDC,29.1,Timing,,1092900
+OP00175,Kingenclinical,kingenclinical.example,Life sciences,Large pharma,325412,153,CH,BS,Series C+,Legacy-industrial,Site management,Cloud data lake;Legacy EDC;Paper CRFs,25.9,No real need,,108700
+OP00179,Solcelsciences,solcelsciences.example,Life sciences,Oncology biotech,325414,197,US,CA,Series C+,Traditional,Site management,LIMS,25.4,No decision,,96900
+OP00180,Thergenresearch,thergenresearch.example,Medical devices,Diagnostics,334510,8773,US,MA,Public,Traditional,Real-world evidence,LIMS;Paper CRFs,31.9,No real need,,584700
+OP00185,Kinneupharma,kinneupharma.example,Life sciences,Rare disease biotech,325414,7116,US,CA,Public,Traditional,Safety reporting,In-house database,30.5,No real need,,512000
+OP00186,Thergenmedical,thergenmedical.example,Life sciences,Contract research,541714,298,CH,ZH,Series B,Digital-native,Safety reporting,In-house database;Legacy EDC;Paper CRFs,4.2,Went with Grenmoor Analytics,Grenmoor Analytics,108500
+OP00189,Therarapharma,therarapharma.example,Life sciences,Oncology biotech,325414,380,US,NJ,Series C+,Traditional,Trial data capture,Cloud data lake;In-house database;Paper CRFs,9.6,Budget freeze,,86700
+OP00194,Cyttherpharma,cyttherpharma.example,Healthtech,Digital health,621999,260,CH,ZH,Public,Traditional,Safety reporting,Cloud data lake;Paper CRFs,4.2,Budget freeze,,74600
+OP00195,Biopathlabs,biopathlabs.example,Medical devices,Diagnostics,334510,4531,GB,ENG,Grant-funded,Digital-native,Site management,Cloud data lake;LIMS,26.2,Timing,,655500
+OP00196,Vaxkinmedical,vaxkinmedical.example,Healthtech,Digital health,621999,937,GB,ENG,Series C+,Digital-native,Real-world evidence,Cloud data lake,25.4,Wrong buyer,,143500
+OP00197,Solkinpharma,solkinpharma.example,Life sciences,Oncology biotech,325414,953,US,NJ,Public,Legacy-industrial,Safety reporting,Paper CRFs,4.9,Timing,,92500
+OP00198,Lyrcytbio,lyrcytbio.example,Life sciences,Oncology biotech,325414,1312,US,NJ,Series C+,Traditional,Site management,In-house database;LIMS;Paper CRFs,21.5,Price,,150000
+OP00199,Plexgensciences,plexgensciences.example,Life sciences,Rare disease biotech,325414,134,DK,84,Public,Digital-native,Site management,In-house database,9.4,No real need,,95700
+OP00202,Neucytbio,neucytbio.example,Life sciences,Contract research,541714,586,GB,ENG,Public,Digital-native,Trial data capture,LIMS;Legacy EDC,15.2,No decision,,99700
+OP00203,Cyttherpharma,cyttherpharma.example,Healthtech,Digital health,621999,260,CH,ZH,Public,Traditional,Safety reporting,Cloud data lake;Paper CRFs,4.2,Missing feature,,73200
+OP00205,Lyrkinsciences,lyrkinsciences.example,Life sciences,Contract research,541714,2351,GB,ENG,Series C+,Digital-native,Site management,Cloud data lake;In-house database;Paper CRFs,28.4,Price,,239300
+OP00206,Solcytmedical,solcytmedical.example,Healthtech,Digital health,621999,3031,US,MA,Series C+,Traditional,Site management,Legacy EDC;Paper CRFs,19.0,Timing,,512400
+OP00208,Orkinresearch,orkinresearch.example,Healthtech,Digital health,621999,102,DK,84,Private equity,Traditional,Safety reporting,In-house database;LIMS,19.2,Wrong buyer,,84900
+OP00211,Biogenpharma,biogenpharma.example,Life sciences,Large pharma,325412,2862,GB,ENG,Private equity,Traditional,Real-world evidence,Cloud data lake;LIMS,12.0,Timing,,164800
+OP00212,Lyrsolresearch,lyrsolresearch.example,Medical devices,Diagnostics,334510,4936,US,PA,Series C+,Traditional,Real-world evidence,In-house database;Paper CRFs,31.7,Compliance,,354100
+OP00213,Cellyrlabs,cellyrlabs.example,Life sciences,Large pharma,325412,330,US,NC,Series C+,AI-native,Site management,Cloud data lake;Paper CRFs,9.8,Out of scope,,77900
+OP00216,Thermabclinical,thermabclinical.example,Life sciences,Large pharma,325412,365,US,NC,Grant-funded,Traditional,Real-world evidence,LIMS,18.3,No decision,,76700
+OP00219,Dynnovamedical,dynnovamedical.example,Life sciences,Oncology biotech,325414,5023,US,PA,Private equity,AI-native,Real-world evidence,Cloud data lake;Paper CRFs,18.4,No real need,,464100
+OP00222,Theroncresearch,theroncresearch.example,Life sciences,Large pharma,325412,7309,US,MA,Public,Traditional,Trial data capture,In-house database;LIMS;Paper CRFs,4.6,No real need,,605000
+OP00223,Sersollabs,sersollabs.example,Life sciences,Large pharma,325412,997,GB,ENG,Private equity,Traditional,Site management,In-house database;Paper CRFs,12.7,Budget freeze,,164200
+OP00225,Solpathbio,solpathbio.example,Healthtech,Digital health,621999,6990,US,NJ,Grant-funded,Digital-native,Site management,Cloud data lake;LIMS;Paper CRFs,17.8,No decision,,445800
+OP00229,Cytsolpharma,cytsolpharma.example,Life sciences,Oncology biotech,325414,585,US,NC,Public,Traditional,Site management,In-house database;LIMS;Paper CRFs,31.5,Budget freeze,,78700
+OP00231,Kinlyrbio,kinlyrbio.example,Life sciences,Rare disease biotech,325414,3112,US,NJ,Private equity,Digital-native,Safety reporting,Cloud data lake;In-house database;Paper CRFs,30.7,Price,,368000
+OP00234,Dynmabclinical,dynmabclinical.example,Life sciences,Rare disease biotech,325414,8362,DE,BY,Series C+,Traditional,Real-world evidence,Cloud data lake,20.5,No real need,,728600
+OP00235,Lyrbioclinical,lyrbioclinical.example,Medical devices,Diagnostics,334510,319,DK,84,Private equity,Digital-native,Real-world evidence,Legacy EDC,26.6,Budget freeze,,110900
+OP00237,Remgenmedical,remgenmedical.example,Life sciences,Contract research,541714,1162,GB,ENG,Grant-funded,Traditional,Real-world evidence,Cloud data lake;LIMS,13.1,Went with Grenmoor Analytics,Grenmoor Analytics,125800
+OP00238,Dynlyrbio,dynlyrbio.example,Healthtech,Digital health,621999,9263,GB,ENG,Private equity,Traditional,Site management,Cloud data lake;Paper CRFs,17.5,Budget freeze,,721600
+OP00239,Mabsersciences,mabsersciences.example,Healthtech,Digital health,621999,1544,US,MA,Series C+,Traditional,Site management,In-house database,15.3,No decision,,232900
+OP00240,Pathonclabs,pathonclabs.example,Life sciences,Oncology biotech,325414,8877,US,CA,Series B,Traditional,Real-world evidence,LIMS;Legacy EDC;Paper CRFs,26.0,Compliance,,653400
+OP00241,Bioorpharma,bioorpharma.example,Medical devices,Diagnostics,334510,345,US,MA,Private equity,Digital-native,Trial data capture,In-house database;Legacy EDC,22.5,Timing,,91500
+OP00243,Sernovasciences,sernovasciences.example,Life sciences,Oncology biotech,325414,6988,GB,ENG,Public,Traditional,Real-world evidence,LIMS;Legacy EDC,25.8,Compliance,,1038000
+OP00244,Plexbiomedical,plexbiomedical.example,Life sciences,Contract research,541714,10393,US,MA,Grant-funded,AI-native,Trial data capture,Cloud data lake;Legacy EDC;Paper CRFs,17.6,Went with Grenmoor Analytics,Grenmoor Analytics,719100
+OP00246,Plexaraclinical,plexaraclinical.example,Healthtech,Digital health,621999,128,US,CA,Public,Traditional,Site management,Cloud data lake,4.2,Wrong buyer,,117800
+OP00247,Dynoncsciences,dynoncsciences.example,Life sciences,Rare disease biotech,325414,118,US,NJ,Grant-funded,AI-native,Safety reporting,Cloud data lake;Paper CRFs,26.8,Compliance,,99100
+OP00248,Neuormedical,neuormedical.example,Life sciences,Oncology biotech,325414,106,US,PA,Public,Digital-native,Safety reporting,Cloud data lake,19.4,Out of scope,,96500
+OP00249,Vaxdynmedical,vaxdynmedical.example,Life sciences,Oncology biotech,325414,2757,US,PA,Grant-funded,AI-native,Safety reporting,Cloud data lake;In-house database;Paper CRFs,29.2,Missing feature,,248500
+OP00251,Soltherpharma,soltherpharma.example,Life sciences,Oncology biotech,325414,628,US,MA,Series C+,Traditional,Safety reporting,Cloud data lake,29.1,Missing feature,,91500
+OP00252,Neugenmedical,neugenmedical.example,Healthtech,Digital health,621999,820,US,NC,Private equity,AI-native,Safety reporting,In-house database;Legacy EDC;Paper CRFs,15.6,Wrong buyer,,89800
+OP00253,Lyrcytresearch,lyrcytresearch.example,Healthtech,Digital health,621999,10955,US,PA,Series B,AI-native,Site management,In-house database;LIMS,29.6,Wrong buyer,,1319900
+OP00254,Pathcytlabs,pathcytlabs.example,Healthtech,Digital health,621999,565,DE,BY,Private equity,AI-native,Real-world evidence,In-house database;LIMS,26.8,No real need,,102200
+OP00255,Lyrplexresearch,lyrplexresearch.example,Life sciences,Rare disease biotech,325414,478,US,NC,Series B,Traditional,Safety reporting,Cloud data lake;LIMS,20.0,Price,,90100
+OP00257,Sollyrsciences,sollyrsciences.example,Life sciences,Large pharma,325412,3979,US,PA,Private equity,Traditional,Trial data capture,Cloud data lake;Paper CRFs,27.3,Compliance,,296100
+OP00263,Biokinclinical,biokinclinical.example,Healthtech,Digital health,621999,159,US,MA,Grant-funded,Traditional,Site management,In-house database,13.4,Out of scope,,78100
+OP00264,Vaxkinpharma,vaxkinpharma.example,Life sciences,Rare disease biotech,325414,115,CH,ZH,Public,Traditional,Trial data capture,Cloud data lake;LIMS;Paper CRFs,26.3,Budget freeze,,77800
+OP00265,Vaxcytlabs,vaxcytlabs.example,Life sciences,Oncology biotech,325414,266,US,PA,Private equity,Digital-native,Safety reporting,In-house database;Legacy EDC;Paper CRFs,24.1,Price,,74900
+OP00267,Orkinlabs,orkinlabs.example,Medical devices,Diagnostics,334510,5329,US,PA,Grant-funded,Legacy-industrial,Trial data capture,Cloud data lake;Legacy EDC;Paper CRFs,10.2,No decision,,488500
+OP00268,Plextherpharma,plextherpharma.example,Life sciences,Oncology biotech,325414,635,US,PA,Grant-funded,Traditional,Trial data capture,LIMS;Legacy EDC,8.8,Timing,,95100
+OP00275,Orsollabs,orsollabs.example,Life sciences,Oncology biotech,325414,7636,US,NC,Series C+,Digital-native,Real-world evidence,In-house database;LIMS,29.0,Timing,,1138300
+OP00277,Kinvaxsciences,kinvaxsciences.example,Medical devices,Diagnostics,334510,369,CH,ZH,Private equity,Traditional,Safety reporting,Cloud data lake,14.7,Out of scope,,83200
+OP00279,Solgenmedical,solgenmedical.example,Life sciences,Large pharma,325412,266,US,CA,Series B,Digital-native,Safety reporting,Cloud data lake;LIMS,10.1,Missing feature,,91500
+OP00281,Theroncresearch,theroncresearch.example,Life sciences,Large pharma,325412,7309,US,MA,Public,Traditional,Trial data capture,In-house database;LIMS;Paper CRFs,4.6,Wrong buyer,,1221800
+OP00282,Dynserclinical,dynserclinical.example,Life sciences,Rare disease biotech,325414,1204,US,MA,Grant-funded,Traditional,Site management,LIMS,24.3,Budget freeze,,80000
+OP00284,Mabsollabs,mabsollabs.example,Life sciences,Rare disease biotech,325414,1178,GB,ENG,Grant-funded,AI-native,Safety reporting,Cloud data lake;Paper CRFs,20.2,Price,,133000
+OP00288,Neuvaxlabs,neuvaxlabs.example,Life sciences,Oncology biotech,325414,1464,DE,BY,Public,Traditional,Site management,Paper CRFs,31.4,Missing feature,,100400
+OP00289,Araremmedical,araremmedical.example,Life sciences,Rare disease biotech,325414,4621,CH,BS,Private equity,Digital-native,Safety reporting,In-house database;Paper CRFs,28.2,No decision,,711500
+OP00290,Therarapharma,therarapharma.example,Life sciences,Oncology biotech,325414,380,US,NJ,Series C+,Traditional,Trial data capture,Cloud data lake;In-house database;Paper CRFs,9.6,Missing feature,,90100
+OP00293,Neucytbio,neucytbio.example,Life sciences,Contract research,541714,586,GB,ENG,Public,Digital-native,Trial data capture,LIMS;Legacy EDC,15.2,Compliance,,118200
+OP00294,Serneupharma,serneupharma.example,Life sciences,Oncology biotech,325414,2492,CH,BS,Private equity,Traditional,Trial data capture,Cloud data lake,19.0,Budget freeze,,217400
+OP00300,Celaraclinical,celaraclinical.example,Medical devices,Diagnostics,334510,3800,CH,BS,Series B,Traditional,Trial data capture,In-house database;LIMS;Paper CRFs,15.2,Compliance,,700100
+OP00302,Bioarasciences,bioarasciences.example,Healthtech,Digital health,621999,6023,DE,BY,Private equity,Traditional,Real-world evidence,Legacy EDC,6.0,Out of scope,,466000
+OP00303,Oncthersciences,oncthersciences.example,Life sciences,Oncology biotech,325414,399,CH,BS,Grant-funded,Digital-native,Real-world evidence,Cloud data lake;In-house database;Legacy EDC,13.9,Price,,101900
+OP00304,Lyraraclinical,lyraraclinical.example,Life sciences,Oncology biotech,325414,3856,US,PA,Series C+,AI-native,Safety reporting,Cloud data lake;Paper CRFs,20.7,No decision,,349100
+OP00305,Solcytmedical,solcytmedical.example,Healthtech,Digital health,621999,3031,US,MA,Series C+,Traditional,Site management,Legacy EDC;Paper CRFs,19.0,Wrong buyer,,244600
+OP00306,Neusollabs,neusollabs.example,Life sciences,Large pharma,325412,732,DK,84,Series B,AI-native,Site management,LIMS,18.1,No real need,,101800
+OP00307,Genkinlabs,genkinlabs.example,Life sciences,Large pharma,325412,118,US,PA,Private equity,AI-native,Safety reporting,Cloud data lake,29.0,Out of scope,,107800
+OP00308,Araneupharma,araneupharma.example,Life sciences,Rare disease biotech,325414,800,US,NJ,Grant-funded,Digital-native,Safety reporting,Cloud data lake;LIMS,15.6,Missing feature,,65400
+OP00310,Celthersciences,celthersciences.example,Medical devices,Diagnostics,334510,647,US,CA,Series B,Legacy-industrial,Safety reporting,In-house database;LIMS;Paper CRFs,23.9,Missing feature,,93500
+OP00311,Genvaxmedical,genvaxmedical.example,Life sciences,Oncology biotech,325414,112,US,MA,Public,Digital-native,Safety reporting,In-house database;Legacy EDC,5.9,Budget freeze,,114900
+OP00315,Plexlyrpharma,plexlyrpharma.example,Healthtech,Digital health,621999,4361,DE,BY,Private equity,Traditional,Site management,LIMS;Paper CRFs,18.6,Out of scope,,526800
+OP00317,Sercytlabs,sercytlabs.example,Life sciences,Contract research,541714,4808,GB,ENG,Series B,Digital-native,Safety reporting,In-house database;LIMS;Legacy EDC,25.7,Went with Grenmoor Analytics,Grenmoor Analytics,680700
+OP00318,Kindynmedical,kindynmedical.example,Life sciences,Large pharma,325412,700,US,NJ,Series B,Traditional,Safety reporting,Cloud data lake,14.7,Missing feature,,84300
+OP00320,Biocytresearch,biocytresearch.example,Life sciences,Rare disease biotech,325414,3006,GB,ENG,Grant-funded,Traditional,Trial data capture,Cloud data lake;Paper CRFs,31.6,Budget freeze,,242800
+OP00325,Mabtherbio,mabtherbio.example,Life sciences,Large pharma,325412,3181,US,MA,Series C+,Digital-native,Real-world evidence,Cloud data lake;LIMS,9.7,Budget freeze,,503600
+OP00328,Cytlyrresearch,cytlyrresearch.example,Healthtech,Digital health,621999,2097,US,NC,Private equity,Legacy-industrial,Site management,Cloud data lake,12.3,Timing,,131000
+OP00329,Mabkinpharma,mabkinpharma.example,Life sciences,Large pharma,325412,7205,GB,ENG,Series C+,AI-native,Real-world evidence,Legacy EDC,31.5,Out of scope,,381400
+OP00333,Neuorpharma,neuorpharma.example,Life sciences,Rare disease biotech,325414,11849,DK,84,Grant-funded,Traditional,Site management,LIMS;Legacy EDC;Paper CRFs,6.3,Missing feature,,1382800
+OP00334,Orremmedical,orremmedical.example,Medical devices,Diagnostics,334510,146,US,NC,Grant-funded,Traditional,Trial data capture,Cloud data lake;In-house database;Legacy EDC,25.1,No decision,,83200
+OP00336,Solarabio,solarabio.example,Life sciences,Contract research,541714,7092,CH,BS,Grant-funded,Traditional,Site management,Paper CRFs,21.1,Went with Grenmoor Analytics,Grenmoor Analytics,579800
+OP00338,Celkinsciences,celkinsciences.example,Life sciences,Contract research,541714,100,US,NJ,Private equity,Digital-native,Trial data capture,Cloud data lake;LIMS,20.4,Timing,,70800
+OP00339,Celpathlabs,celpathlabs.example,Life sciences,Large pharma,325412,8601,GB,ENG,Series C+,Digital-native,Trial data capture,Cloud data lake;In-house database;LIMS,31.6,Compliance,,1424500
+OP00340,Biosolsciences,biosolsciences.example,Life sciences,Contract research,541714,637,DK,84,Series C+,Traditional,Trial data capture,Cloud data lake;Paper CRFs,5.9,Went with Grenmoor Analytics,Grenmoor Analytics,86600
+OP00348,Vaxremresearch,vaxremresearch.example,Medical devices,Diagnostics,334510,283,DE,BY,Public,Traditional,Real-world evidence,Cloud data lake,6.6,Out of scope,,88200
+OP00351,Mabcytbio,mabcytbio.example,Life sciences,Large pharma,325412,359,US,MA,Grant-funded,Traditional,Site management,LIMS;Legacy EDC;Paper CRFs,22.0,Timing,,88700
+OP00356,Mabcelmedical,mabcelmedical.example,Life sciences,Contract research,541714,100,US,CA,Series B,Digital-native,Site management,Cloud data lake;In-house database;LIMS,18.8,Went with Grenmoor Analytics,Grenmoor Analytics,102400
+OP00357,Therorpharma,therorpharma.example,Medical devices,Diagnostics,334510,1018,US,NC,Grant-funded,Traditional,Real-world evidence,Legacy EDC,29.6,No decision,,95900
+OP00360,Plexbioresearch,plexbioresearch.example,Life sciences,Oncology biotech,325414,300,US,PA,Grant-funded,Traditional,Site management,Cloud data lake;In-house database;Paper CRFs,8.1,Compliance,,81500
+OP00362,Vaxkinmedical,vaxkinmedical.example,Healthtech,Digital health,621999,937,GB,ENG,Series C+,Digital-native,Real-world evidence,Cloud data lake,25.4,Wrong buyer,,97100
+OP00363,Onccytmedical,onccytmedical.example,Life sciences,Contract research,541714,119,DE,BY,Series C+,Digital-native,Trial data capture,LIMS,10.5,Went with Grenmoor Analytics,Grenmoor Analytics,81500
+OP00373,Mabvaxlabs,mabvaxlabs.example,Life sciences,Large pharma,325412,263,DK,84,Series B,Traditional,Trial data capture,Cloud data lake,10.4,Price,,98400

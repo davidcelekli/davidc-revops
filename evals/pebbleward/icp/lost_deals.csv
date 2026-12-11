@@ -1,0 +1,573 @@
+opportunity_id,company,domain,industry,sub_industry,naics,employees,country,state,funding_stage,company_type,use_case,tech_stack,gtm_share_pct,lost_reason,competitor,amount
+OP00001,Yewvimshop,yewvimshop.example,Professional services,Law firms,541110,3,US,TX,PE-backed,Digital-native,Shift onboarding,Paper files;Payroll bureau,12.7,No real need,,300
+OP00002,Junrookbakery,junrookbakery.example,Fitness,Gyms and studios,713940,781,US,NC,Franchise,Traditional,Payroll setup,HR suite;Scheduling app;Spreadsheet rosters,4.6,No real need,,56900
+OP00003,Pipjunshop,pipjunshop.example,Healthcare,Dental practices,621210,495,US,FL,Owner-operated,Traditional,Payroll setup,Scheduling app;Spreadsheet rosters,23.0,Price,,37800
+OP00004,Rookloplaw,rookloplaw.example,Hospitality,Restaurants,722511,61,CA,ON,PE-backed,Traditional,Payroll setup,HR suite;Payroll bureau;Spreadsheet rosters,23.4,Went with Hirewren,Hirewren,5400
+OP00008,Vimwobbuilders,vimwobbuilders.example,Fitness,Gyms and studios,713940,126,AU,NSW,Franchise,Traditional,Hiring paperwork,Scheduling app;Spreadsheet rosters,20.7,Price,,13200
+OP00010,Gilnestbakery,gilnestbakery.example,Professional services,Law firms,541110,1-9,AU,NSW,Franchise,Traditional,Payroll setup,Paper files;Scheduling app,15.3,Status quo,,300
+OP00012,Ellayewkitchen,ellayewkitchen.example,Retail,Independent retail,453998,90,CA,ON,Owner-operated,Traditional,Payroll setup,HR suite;Scheduling app,19.2,Timing,,9800
+OP00013,Hapnestkitchen,hapnestkitchen.example,Professional services,Law firms,541110,4,US,TX,PE-backed,Traditional,Policy sign-off,HR suite,10.5,No real need,,400
+OP00014,Mungilbuilders,mungilbuilders.example,Healthcare,Dental practices,621210,37,US,NC,PE-backed,Digital-native,Payroll setup,HR suite,18.7,Low adoption,,2400
+OP00015,Nestpipstudio,nestpipstudio.example,Fitness,Gyms and studios,713940,3,CA,AB,Owner-operated,Traditional,Policy sign-off,Paper files,24.4,No real need,,300
+OP00018,Dunsudshop,dunsudshop.example,Fitness,Gyms and studios,713940,200-999,US,OH,PE-backed,Digital-native,Policy sign-off,Paper files;Payroll bureau,5.5,Too small to use it,,42200
+OP00022,Sudlopco,sudlopco.example,Agency,Staffing agency,561311,832,AU,NSW,Franchise,Traditional,Shift onboarding,Paper files;Payroll bureau,30.9,Price,,52800
+OP00024,Belmunfitness,belmunfitness.example,Hospitality,Restaurants,722511,502,US,FL,Owner-operated,Traditional,Payroll setup,Scheduling app,23.1,Timing,,30900
+OP00025,Rooksudlaw,rooksudlaw.example,Hospitality,Restaurants,722511,1-9,US,CO,Franchise,Traditional,Payroll setup,Paper files;Payroll bureau;Spreadsheet rosters,14.2,Price,,400
+OP00027,Pipsuddental,pipsuddental.example,Fitness,Gyms and studios,713940,11,US,FL,PE-backed,Traditional,Policy sign-off,Paper files;Payroll bureau;Scheduling app,21.8,Low adoption,,600
+OP00029,Munjunstudio,munjunstudio.example,Fitness,Gyms and studios,713940,60,US,OH,PE-backed,Traditional,Shift onboarding,Payroll bureau;Scheduling app;Spreadsheet rosters,28.0,Low adoption,,4900
+OP00030,Munbeldental,munbeldental.example,Healthcare,Dental practices,621210,2,US,NC,Franchise,Traditional,Policy sign-off,Paper files,25.0,Too small to use it,,400
+OP00033,Pipbellaw,pipbellaw.example,Hospitality,Restaurants,722511,7,US,CA,Owner-operated,Traditional,Policy sign-off,Payroll bureau,20.1,No real need,,800
+OP00034,Ellapipbakery,ellapipbakery.example,Hospitality,Restaurants,722511,845,AU,VIC,Owner-operated,Digital-native,Policy sign-off,HR suite;Spreadsheet rosters,30.2,No real need,,55600
+OP00035,Wobpipkitchen,wobpipkitchen.example,Construction,Specialty trades,238220,50-199,CA,AB,Owner-operated,Traditional,Shift onboarding,Paper files;Scheduling app;Spreadsheet rosters,24.7,Price,,8900
+OP00037,Vimkipshop,vimkipshop.example,Agency,Staffing agency,561311,50-199,AU,VIC,Franchise,Traditional,Shift onboarding,Scheduling app,24.4,No real need,,6200
+OP00038,Nestjunkitchen,nestjunkitchen.example,Hospitality,Restaurants,722511,4,US,NC,PE-backed,Traditional,Policy sign-off,Paper files,14.5,Low adoption,,200
+OP00039,Vimnestdental,vimnestdental.example,Professional services,Law firms,541110,51,AU,VIC,PE-backed,Traditional,Hiring paperwork,Paper files;Payroll bureau;Spreadsheet rosters,29.4,Status quo,,4900
+OP00043,Hapkiplaw,hapkiplaw.example,Hospitality,Restaurants,722511,32,US,FL,Owner-operated,Digital-native,Hiring paperwork,HR suite,28.7,No real need,,1700
+OP00044,Wobmunco,wobmunco.example,Construction,Specialty trades,238220,6,CA,AB,Owner-operated,Traditional,Shift onboarding,Paper files;Payroll bureau;Spreadsheet rosters,26.0,Timing,,300
+OP00045,Munyewdental,munyewdental.example,Retail,Independent retail,453998,10-49,CA,AB,Owner-operated,Traditional,Hiring paperwork,Payroll bureau;Spreadsheet rosters,11.7,Price,,1000
+OP00048,Frobelclinic,frobelclinic.example,Fitness,Gyms and studios,713940,388,US,CO,PE-backed,Traditional,Shift onboarding,HR suite;Paper files;Payroll bureau,7.3,No real need,,31700
+OP00051,Yewdunshop,yewdunshop.example,Construction,Specialty trades,238220,200-999,US,CA,Franchise,Digital-native,Policy sign-off,HR suite;Scheduling app,4.1,No real need,,19700
+OP00052,Suddunkitchen,suddunkitchen.example,Professional services,Law firms,541110,3,US,CA,Franchise,Traditional,Hiring paperwork,Paper files,22.9,Price,,400
+OP00055,Lopsudfitness,lopsudfitness.example,Agency,Staffing agency,561311,4,US,TX,Franchise,Traditional,Policy sign-off,Spreadsheet rosters,30.9,Too small to use it,,300
+OP00056,Zinkipdental,zinkipdental.example,Agency,Staffing agency,561311,5,US,FL,Owner-operated,Traditional,Policy sign-off,Paper files,10.6,No decision,,400
+OP00057,Junellashop,junellashop.example,Agency,Staffing agency,561311,26,AU,NSW,PE-backed,Traditional,Policy sign-off,Scheduling app,13.3,No real need,,2600
+OP00060,Zintibbakery,zintibbakery.example,Retail,Independent retail,453998,5,US,TX,Owner-operated,Traditional,Hiring paperwork,Scheduling app;Spreadsheet rosters,6.5,Too small to use it,,500
+OP00061,Camyewco,camyewco.example,Fitness,Gyms and studios,713940,636,US,CO,PE-backed,Traditional,Hiring paperwork,HR suite;Payroll bureau,10.6,No decision,,47800
+OP00063,Duncamdental,duncamdental.example,Hospitality,Restaurants,722511,10-49,US,TX,PE-backed,Traditional,Policy sign-off,Scheduling app;Spreadsheet rosters,19.9,Went with Hirewren,Hirewren,1600
+OP00064,Sudrookbuilders,sudrookbuilders.example,Fitness,Gyms and studios,713940,34,US,OH,Franchise,Traditional,Shift onboarding,Payroll bureau;Scheduling app;Spreadsheet rosters,27.3,Price,,2300
+OP00067,Sudgilco,sudgilco.example,Retail,Independent retail,453998,262,US,FL,PE-backed,Traditional,Payroll setup,Paper files;Scheduling app,30.0,No decision,,21100
+OP00068,Belellaclinic,belellaclinic.example,Agency,Staffing agency,561311,1-9,US,OH,PE-backed,Traditional,Hiring paperwork,HR suite,10.9,Low adoption,,400
+OP00070,Junpipdental,junpipdental.example,Hospitality,Restaurants,722511,10-49,US,TX,PE-backed,Digital-native,Hiring paperwork,Paper files;Payroll bureau;Scheduling app,6.6,No decision,,1200
+OP00071,Piprookkitchen,piprookkitchen.example,Construction,Specialty trades,238220,15,US,FL,Owner-operated,Traditional,Policy sign-off,HR suite,9.5,Timing,,1200
+OP00072,Vimhapbuilders,vimhapbuilders.example,Agency,Staffing agency,561311,63,US,CO,PE-backed,Traditional,Policy sign-off,Paper files,14.3,Too small to use it,,5700
+OP00073,Tibrookkitchen,tibrookkitchen.example,Hospitality,Restaurants,722511,10,US,CO,PE-backed,Traditional,Shift onboarding,HR suite;Payroll bureau;Spreadsheet rosters,11.3,Went with Hirewren,Hirewren,800
+OP00075,Juntibfitness,juntibfitness.example,Construction,Specialty trades,238220,2,US,CO,Owner-operated,Traditional,Payroll setup,HR suite,5.6,Too small to use it,,300
+OP00076,Yewgildental,yewgildental.example,Agency,Staffing agency,561311,2,US,NC,Franchise,Traditional,Policy sign-off,Paper files;Payroll bureau,22.8,Too small to use it,,400
+OP00078,Kiplopbuilders,kiplopbuilders.example,Hospitality,Restaurants,722511,3,CA,AB,Owner-operated,Traditional,Policy sign-off,Paper files;Payroll bureau,15.2,No real need,,300
+OP00079,Camsudfitness,camsudfitness.example,Hospitality,Restaurants,722511,23,US,OH,PE-backed,Traditional,Payroll setup,Payroll bureau;Scheduling app,9.2,Timing,,1600
+OP00080,Tiblopbakery,tiblopbakery.example,Retail,Independent retail,453998,5,US,TX,Franchise,Traditional,Shift onboarding,Payroll bureau,10.4,Low adoption,,400
+OP00081,Dungilfitness,dungilfitness.example,Hospitality,Restaurants,722511,118,US,CO,Franchise,Digital-native,Policy sign-off,HR suite;Payroll bureau;Scheduling app,27.1,No real need,,11700
+OP00083,Sudkipstudio,sudkipstudio.example,Hospitality,Restaurants,722511,50-199,AU,NSW,Franchise,Traditional,Policy sign-off,HR suite,6.6,No decision,,7500
+OP00085,Zinnestbuilders,zinnestbuilders.example,Agency,Staffing agency,561311,29,US,OH,Franchise,Digital-native,Policy sign-off,Paper files;Payroll bureau,14.8,No real need,,2500
+OP00086,Belnestco,belnestco.example,Construction,Specialty trades,238220,69,US,NC,PE-backed,Digital-native,Payroll setup,HR suite;Payroll bureau;Scheduling app,15.7,Low adoption,,5700
+OP00087,Munellakitchen,munellakitchen.example,Professional services,Law firms,541110,10-49,AU,VIC,Owner-operated,Traditional,Shift onboarding,Payroll bureau,19.9,Price,,2200
+OP00089,Kipyewbuilders,kipyewbuilders.example,Construction,Specialty trades,238220,98,US,CA,PE-backed,Traditional,Policy sign-off,Paper files;Payroll bureau,8.4,Price,,8300
+OP00090,Wobsudshop,wobsudshop.example,Fitness,Gyms and studios,713940,43,US,CA,Franchise,Traditional,Hiring paperwork,Paper files;Spreadsheet rosters,14.7,Price,,2700
+OP00091,Dunellabakery,dunellabakery.example,Construction,Specialty trades,238220,14,US,FL,Franchise,Digital-native,Hiring paperwork,Paper files;Payroll bureau;Scheduling app,22.6,Timing,,1200
+OP00093,Jundunbakery,jundunbakery.example,Construction,Specialty trades,238220,1-9,US,CA,Owner-operated,Traditional,Shift onboarding,Spreadsheet rosters,30.9,Low adoption,,400
+OP00095,Yewfrolaw,yewfrolaw.example,Hospitality,Restaurants,722511,34,US,NC,Franchise,Traditional,Payroll setup,HR suite,31.5,No real need,,4000
+OP00098,Nesthapbuilders,nesthapbuilders.example,Professional services,Law firms,541110,16,US,CA,PE-backed,Digital-native,Hiring paperwork,HR suite;Paper files;Payroll bureau,17.8,Too small to use it,,1100
+OP00099,Hapvimbakery,hapvimbakery.example,Hospitality,Restaurants,722511,1-9,CA,AB,Franchise,Traditional,Shift onboarding,HR suite;Paper files;Payroll bureau,14.9,No real need,,400
+OP00100,Rookpipshop,rookpipshop.example,Hospitality,Restaurants,722511,10-49,AU,NSW,Franchise,Traditional,Policy sign-off,HR suite;Paper files,11.2,No decision,,4100
+OP00103,Rooksudshop,rooksudshop.example,Hospitality,Restaurants,722511,53,US,FL,Owner-operated,Digital-native,Hiring paperwork,Payroll bureau;Spreadsheet rosters,9.5,Went with Hirewren,Hirewren,6600
+OP00105,Belmunclinic,belmunclinic.example,Agency,Staffing agency,561311,259,US,NC,Owner-operated,Traditional,Policy sign-off,HR suite,10.6,Too small to use it,,21600
+OP00107,Tibelladental,tibelladental.example,Retail,Independent retail,453998,78,US,CO,PE-backed,Traditional,Payroll setup,Payroll bureau;Spreadsheet rosters,25.2,Low adoption,,6200
+OP00108,Froyewbakery,froyewbakery.example,Hospitality,Restaurants,722511,1-9,AU,NSW,Owner-operated,Traditional,Shift onboarding,HR suite;Payroll bureau,10.8,Too small to use it,,900
+OP00111,Rookvimstudio,rookvimstudio.example,Hospitality,Restaurants,722511,4,US,CO,Owner-operated,Digital-native,Payroll setup,Spreadsheet rosters,13.7,Too small to use it,,300
+OP00113,Junzinbuilders,junzinbuilders.example,Fitness,Gyms and studios,713940,4,US,TX,PE-backed,Traditional,Payroll setup,HR suite,25.3,No real need,,300
+OP00114,Gildunlaw,gildunlaw.example,Healthcare,Dental practices,621210,5,US,NC,PE-backed,Traditional,Payroll setup,HR suite;Payroll bureau;Scheduling app,11.8,Too small to use it,,300
+OP00115,Rookcamdental,rookcamdental.example,Construction,Specialty trades,238220,311,US,CA,Owner-operated,Traditional,Hiring paperwork,Paper files;Spreadsheet rosters,30.6,Went with Hirewren,Hirewren,23500
+OP00117,Munzinfitness,munzinfitness.example,Healthcare,Dental practices,621210,50-199,US,CA,Owner-operated,Traditional,Policy sign-off,HR suite;Spreadsheet rosters,8.7,Too small to use it,,11900
+OP00118,Pipjunfitness,pipjunfitness.example,Retail,Independent retail,453998,11,US,NC,Franchise,Digital-native,Payroll setup,HR suite;Paper files;Payroll bureau,25.5,Timing,,800
+OP00119,Frolopclinic,frolopclinic.example,Healthcare,Dental practices,621210,50-199,US,CA,PE-backed,Traditional,Policy sign-off,Spreadsheet rosters,14.9,Price,,5400
+OP00120,Pipzinco,pipzinco.example,Retail,Independent retail,453998,7,US,FL,Owner-operated,Traditional,Policy sign-off,Payroll bureau,8.8,Low adoption,,800
+OP00123,Frotibshop,frotibshop.example,Retail,Independent retail,453998,1-9,US,FL,Owner-operated,Traditional,Payroll setup,Payroll bureau;Scheduling app;Spreadsheet rosters,27.8,Price,,400
+OP00126,Ellanestlaw,ellanestlaw.example,Retail,Independent retail,453998,12,CA,AB,PE-backed,Digital-native,Policy sign-off,Payroll bureau,4.2,Too small to use it,,1100
+OP00127,Nestjundental,nestjundental.example,Fitness,Gyms and studios,713940,18,CA,ON,PE-backed,Traditional,Shift onboarding,Spreadsheet rosters,12.5,Timing,,1200
+OP00128,Rookhapclinic,rookhapclinic.example,Agency,Staffing agency,561311,6,US,CO,Franchise,Traditional,Shift onboarding,Paper files;Scheduling app,31.9,Status quo,,700
+OP00131,Lopyewshop,lopyewshop.example,Retail,Independent retail,453998,1-9,US,TX,Owner-operated,Traditional,Policy sign-off,Scheduling app;Spreadsheet rosters,19.0,Status quo,,500
+OP00136,Kipmunshop,kipmunshop.example,Construction,Specialty trades,238220,332,US,CA,PE-backed,Traditional,Shift onboarding,Payroll bureau,23.9,Too small to use it,,21600
+OP00138,Tibzinbuilders,tibzinbuilders.example,Professional services,Law firms,541110,10,US,FL,Owner-operated,Digital-native,Hiring paperwork,HR suite;Payroll bureau;Spreadsheet rosters,20.6,No real need,,700
+OP00139,Kipmunstudio,kipmunstudio.example,Agency,Staffing agency,561311,1-9,US,CA,Franchise,Traditional,Shift onboarding,Paper files;Scheduling app;Spreadsheet rosters,26.5,Low adoption,,700
+OP00140,Tibdunstudio,tibdunstudio.example,Hospitality,Restaurants,722511,227,US,CO,Franchise,Traditional,Payroll setup,Paper files,23.7,Status quo,,13100
+OP00141,Ellamunfitness,ellamunfitness.example,Agency,Staffing agency,561311,200-999,CA,ON,Franchise,Traditional,Hiring paperwork,HR suite;Paper files,15.7,No real need,,17500
+OP00142,Dunjunfitness,dunjunfitness.example,Construction,Specialty trades,238220,50-199,US,CO,PE-backed,Traditional,Policy sign-off,Paper files;Scheduling app;Spreadsheet rosters,9.9,Price,,8200
+OP00143,Nestjunshop,nestjunshop.example,Agency,Staffing agency,561311,55,US,OH,Franchise,Digital-native,Payroll setup,Payroll bureau,25.3,Went with Hirewren,Hirewren,3300
+OP00145,Vimyewbuilders,vimyewbuilders.example,Healthcare,Dental practices,621210,610,AU,VIC,PE-backed,Traditional,Hiring paperwork,Paper files;Payroll bureau;Spreadsheet rosters,20.3,Went with Hirewren,Hirewren,55100
+OP00146,Junkipkitchen,junkipkitchen.example,Agency,Staffing agency,561311,11,US,CO,Owner-operated,Traditional,Policy sign-off,Spreadsheet rosters,15.8,Timing,,1300
+OP00149,Camdunfitness,camdunfitness.example,Healthcare,Dental practices,621210,87,US,CA,PE-backed,Traditional,Policy sign-off,Paper files;Spreadsheet rosters,13.6,Timing,,5300
+OP00151,Ellavimfitness,ellavimfitness.example,Professional services,Law firms,541110,1-9,CA,ON,PE-backed,Traditional,Payroll setup,Paper files;Spreadsheet rosters,8.2,Too small to use it,,400
+OP00152,Dunfrodental,dunfrodental.example,Professional services,Law firms,541110,2,AU,NSW,Owner-operated,Traditional,Payroll setup,HR suite;Scheduling app,10.6,No real need,,400
+OP00156,Dunwobfitness,dunwobfitness.example,Agency,Staffing agency,561311,10-49,US,NC,Franchise,Traditional,Hiring paperwork,HR suite;Spreadsheet rosters,13.6,Low adoption,,900
+OP00158,Dunlopstudio,dunlopstudio.example,Agency,Staffing agency,561311,62,US,CA,Franchise,Traditional,Policy sign-off,HR suite;Spreadsheet rosters,28.2,Low adoption,,7200
+OP00160,Junellabuilders,junellabuilders.example,Agency,Staffing agency,561311,4,AU,VIC,PE-backed,Traditional,Policy sign-off,Paper files;Payroll bureau;Spreadsheet rosters,4.5,No decision,,300
+OP00161,Yewgilbuilders,yewgilbuilders.example,Agency,Staffing agency,561311,106,US,CO,Owner-operated,Traditional,Shift onboarding,HR suite,14.4,Too small to use it,,9300
+OP00167,Zinlopclinic,zinlopclinic.example,Professional services,Law firms,541110,6,US,CO,Owner-operated,Digital-native,Hiring paperwork,HR suite,25.1,No real need,,700
+OP00171,Camjundental,camjundental.example,Professional services,Law firms,541110,1-9,US,CO,Franchise,Traditional,Policy sign-off,HR suite;Paper files,10.8,No real need,,300
+OP00173,Junbelstudio,junbelstudio.example,Professional services,Law firms,541110,200-999,CA,ON,PE-backed,Traditional,Policy sign-off,HR suite,7.1,No real need,,14900
+OP00174,Zinnestshop,zinnestshop.example,Agency,Staffing agency,561311,10-49,AU,NSW,Franchise,Digital-native,Payroll setup,HR suite;Payroll bureau,16.8,Low adoption,,2100
+OP00176,Sudcamlaw,sudcamlaw.example,Professional services,Law firms,541110,17,AU,VIC,Owner-operated,Traditional,Policy sign-off,Paper files;Payroll bureau;Scheduling app,16.6,No decision,,1200
+OP00179,Frodunkitchen,frodunkitchen.example,Healthcare,Dental practices,621210,200-999,AU,NSW,PE-backed,Traditional,Hiring paperwork,HR suite;Scheduling app;Spreadsheet rosters,14.1,Price,,41100
+OP00180,Ellamunstudio,ellamunstudio.example,Agency,Staffing agency,561311,2,AU,NSW,Franchise,Traditional,Policy sign-off,Paper files;Payroll bureau;Spreadsheet rosters,9.8,Too small to use it,,300
+OP00181,Dunpipfitness,dunpipfitness.example,Fitness,Gyms and studios,713940,483,US,OH,Owner-operated,Traditional,Shift onboarding,Paper files;Payroll bureau;Spreadsheet rosters,18.5,No decision,,33400
+OP00184,Camgildental,camgildental.example,Fitness,Gyms and studios,713940,50-199,US,FL,Owner-operated,Traditional,Hiring paperwork,HR suite;Paper files;Spreadsheet rosters,10.8,Low adoption,,5300
+OP00186,Nestjunkitchen,nestjunkitchen.example,Hospitality,Restaurants,722511,1-9,US,NC,PE-backed,Traditional,Policy sign-off,Paper files,14.5,No real need,,300
+OP00189,Dunfrolaw,dunfrolaw.example,Retail,Independent retail,453998,106,US,FL,Franchise,Traditional,Hiring paperwork,HR suite;Payroll bureau,12.7,No decision,,8400
+OP00190,Wobhapbakery,wobhapbakery.example,Agency,Staffing agency,561311,43,US,NC,Franchise,Traditional,Policy sign-off,Scheduling app,7.6,Status quo,,5500
+OP00192,Vimtibdental,vimtibdental.example,Fitness,Gyms and studios,713940,37,US,FL,Owner-operated,Traditional,Policy sign-off,Paper files;Spreadsheet rosters,6.1,Status quo,,2300
+OP00193,Vimmunshop,vimmunshop.example,Construction,Specialty trades,238220,10-49,US,OH,PE-backed,Digital-native,Policy sign-off,Paper files;Payroll bureau,17.7,Status quo,,700
+OP00194,Ellavimfitness,ellavimfitness.example,Professional services,Law firms,541110,1-9,CA,ON,PE-backed,Traditional,Payroll setup,Paper files;Spreadsheet rosters,8.2,Status quo,,500
+OP00195,Jungilshop,jungilshop.example,Construction,Specialty trades,238220,16,US,CO,Owner-operated,Traditional,Hiring paperwork,Payroll bureau;Spreadsheet rosters,6.5,Timing,,1200
+OP00197,Tibdunshop,tibdunshop.example,Retail,Independent retail,453998,23,US,CO,Owner-operated,Traditional,Policy sign-off,HR suite;Scheduling app,14.4,No real need,,2000
+OP00198,Sudlopbakery,sudlopbakery.example,Construction,Specialty trades,238220,8,CA,AB,Owner-operated,Digital-native,Shift onboarding,Scheduling app;Spreadsheet rosters,15.0,Went with Hirewren,Hirewren,600
+OP00199,Mungilbuilders,mungilbuilders.example,Healthcare,Dental practices,621210,37,US,NC,PE-backed,Digital-native,Payroll setup,HR suite,18.7,No real need,,2700
+OP00202,Nestyewshop,nestyewshop.example,Agency,Staffing agency,561311,1-9,US,FL,Franchise,Traditional,Policy sign-off,Spreadsheet rosters,18.7,No real need,,400
+OP00203,Munvimbakery,munvimbakery.example,Retail,Independent retail,453998,200-999,US,CA,Franchise,Digital-native,Hiring paperwork,HR suite;Scheduling app,11.3,No real need,,15100
+OP00205,Piplopfitness,piplopfitness.example,Agency,Staffing agency,561311,22,US,NC,Owner-operated,Traditional,Hiring paperwork,Paper files,16.2,No real need,,1400
+OP00207,Rookkipshop,rookkipshop.example,Agency,Staffing agency,561311,2,US,TX,PE-backed,Traditional,Policy sign-off,Paper files;Payroll bureau,7.7,No real need,,400
+OP00210,Belfroco,belfroco.example,Healthcare,Dental practices,621210,111,US,CA,Franchise,Traditional,Payroll setup,HR suite,10.4,Too small to use it,,10500
+OP00212,Loprookbakery,loprookbakery.example,Agency,Staffing agency,561311,1-9,US,NC,Owner-operated,Traditional,Policy sign-off,Payroll bureau,18.2,Too small to use it,,500
+OP00214,Belhapstudio,belhapstudio.example,Fitness,Gyms and studios,713940,244,AU,VIC,Franchise,Traditional,Payroll setup,Payroll bureau,29.7,No decision,,27000
+OP00215,Camgildental,camgildental.example,Fitness,Gyms and studios,713940,64,US,FL,Owner-operated,Traditional,Hiring paperwork,HR suite;Paper files;Spreadsheet rosters,10.8,Status quo,,3900
+OP00216,Rooknestfitness,rooknestfitness.example,Hospitality,Restaurants,722511,267,AU,VIC,Owner-operated,Traditional,Shift onboarding,HR suite;Spreadsheet rosters,20.0,Went with Hirewren,Hirewren,27900
+OP00219,Yewfrokitchen,yewfrokitchen.example,Construction,Specialty trades,238220,344,US,OH,Franchise,Traditional,Policy sign-off,HR suite;Payroll bureau;Scheduling app,8.9,Went with Hirewren,Hirewren,26300
+OP00220,Hapzinbakery,hapzinbakery.example,Agency,Staffing agency,561311,562,US,CO,Franchise,Traditional,Policy sign-off,HR suite;Spreadsheet rosters,12.0,No real need,,31600
+OP00221,Belyewbakery,belyewbakery.example,Agency,Staffing agency,561311,41,US,CA,PE-backed,Traditional,Hiring paperwork,Payroll bureau,29.4,Too small to use it,,3500
+OP00223,Hapjunstudio,hapjunstudio.example,Hospitality,Restaurants,722511,2,AU,VIC,PE-backed,Traditional,Shift onboarding,Payroll bureau;Scheduling app;Spreadsheet rosters,13.3,Went with Hirewren,Hirewren,400
+OP00226,Munyewbuilders,munyewbuilders.example,Construction,Specialty trades,238220,1-9,US,TX,PE-backed,Traditional,Hiring paperwork,Paper files;Payroll bureau,21.3,Low adoption,,400
+OP00227,Rookkipshop,rookkipshop.example,Agency,Staffing agency,561311,1-9,US,TX,PE-backed,Traditional,Policy sign-off,Paper files;Payroll bureau,7.7,Low adoption,,400
+OP00228,Dunvimdental,dunvimdental.example,Hospitality,Restaurants,722511,1-9,US,FL,Franchise,Traditional,Payroll setup,Scheduling app;Spreadsheet rosters,25.0,Too small to use it,,500
+OP00230,Junsudstudio,junsudstudio.example,Retail,Independent retail,453998,805,AU,VIC,PE-backed,Traditional,Policy sign-off,HR suite;Payroll bureau;Scheduling app,12.7,Low adoption,,92500
+OP00231,Vimwoblaw,vimwoblaw.example,Healthcare,Dental practices,621210,8,US,NC,PE-backed,Traditional,Hiring paperwork,HR suite;Paper files,23.2,No real need,,900
+OP00233,Nestpipbakery,nestpipbakery.example,Fitness,Gyms and studios,713940,42,US,FL,PE-backed,Traditional,Policy sign-off,Paper files,8.8,No decision,,3100
+OP00236,Cammunkitchen,cammunkitchen.example,Retail,Independent retail,453998,1-9,US,CO,Franchise,Traditional,Policy sign-off,Paper files;Scheduling app;Spreadsheet rosters,20.3,Low adoption,,400
+OP00238,Wobzinclinic,wobzinclinic.example,Agency,Staffing agency,561311,31,CA,ON,Owner-operated,Traditional,Hiring paperwork,Spreadsheet rosters,9.0,Went with Hirewren,Hirewren,4000
+OP00239,Munzinfitness,munzinfitness.example,Healthcare,Dental practices,621210,152,US,CA,Owner-operated,Traditional,Policy sign-off,HR suite;Spreadsheet rosters,8.7,Low adoption,,12700
+OP00240,Camtibbakery,camtibbakery.example,Hospitality,Restaurants,722511,200-999,AU,VIC,Franchise,Digital-native,Shift onboarding,Scheduling app;Spreadsheet rosters,19.8,Price,,31200
+OP00241,Rookjunkitchen,rookjunkitchen.example,Retail,Independent retail,453998,200-999,CA,AB,PE-backed,Digital-native,Shift onboarding,HR suite;Paper files,6.9,Went with Hirewren,Hirewren,83100
+OP00243,Nestsudstudio,nestsudstudio.example,Professional services,Law firms,541110,55,US,CA,PE-backed,Traditional,Payroll setup,Paper files;Payroll bureau,23.0,Status quo,,3600
+OP00244,Juntibshop,juntibshop.example,Healthcare,Dental practices,621210,10-49,US,CO,Franchise,Traditional,Policy sign-off,Payroll bureau,26.6,Price,,1200
+OP00245,Campipbuilders,campipbuilders.example,Agency,Staffing agency,561311,6,CA,ON,Franchise,Traditional,Hiring paperwork,Payroll bureau,14.4,Low adoption,,400
+OP00246,Nestelladental,nestelladental.example,Professional services,Law firms,541110,642,US,NC,PE-backed,Traditional,Policy sign-off,Payroll bureau,31.0,Too small to use it,,52800
+OP00247,Pipzinstudio,pipzinstudio.example,Hospitality,Restaurants,722511,1-9,US,CA,Owner-operated,Traditional,Shift onboarding,HR suite;Scheduling app,30.6,Low adoption,,500
+OP00248,Campipbakery,campipbakery.example,Agency,Staffing agency,561311,15,US,CO,PE-backed,Traditional,Policy sign-off,Paper files,7.9,No real need,,1200
+OP00252,Camvimbakery,camvimbakery.example,Retail,Independent retail,453998,428,AU,VIC,Franchise,Digital-native,Policy sign-off,HR suite;Spreadsheet rosters,12.5,Price,,44600
+OP00253,Zinpipfitness,zinpipfitness.example,Agency,Staffing agency,561311,1-9,US,TX,Franchise,Traditional,Hiring paperwork,HR suite;Paper files;Scheduling app,11.1,Low adoption,,300
+OP00256,Kipzinfitness,kipzinfitness.example,Agency,Staffing agency,561311,3,US,TX,PE-backed,Traditional,Payroll setup,Spreadsheet rosters,19.3,Too small to use it,,300
+OP00257,Belvimkitchen,belvimkitchen.example,Retail,Independent retail,453998,57,AU,VIC,PE-backed,Traditional,Shift onboarding,Paper files;Payroll bureau,26.3,Price,,5500
+OP00258,Wobkipbakery,wobkipbakery.example,Hospitality,Restaurants,722511,4,US,CA,Owner-operated,Traditional,Hiring paperwork,HR suite;Scheduling app;Spreadsheet rosters,23.3,Too small to use it,,400
+OP00259,Yewdunlaw,yewdunlaw.example,Construction,Specialty trades,238220,11,US,CA,PE-backed,Traditional,Shift onboarding,HR suite;Payroll bureau;Spreadsheet rosters,16.1,Too small to use it,,1200
+OP00260,Muncamshop,muncamshop.example,Agency,Staffing agency,561311,141,US,FL,Franchise,Traditional,Payroll setup,Payroll bureau;Spreadsheet rosters,17.2,Low adoption,,12000
+OP00261,Junpipfitness,junpipfitness.example,Construction,Specialty trades,238220,50-199,CA,ON,PE-backed,Digital-native,Shift onboarding,HR suite;Spreadsheet rosters,4.4,Timing,,7700
+OP00264,Ellayewlaw,ellayewlaw.example,Hospitality,Restaurants,722511,2,US,OH,PE-backed,Traditional,Payroll setup,HR suite;Spreadsheet rosters,13.7,Went with Hirewren,Hirewren,300
+OP00266,Junmunclinic,junmunclinic.example,Construction,Specialty trades,238220,22,CA,ON,Owner-operated,Traditional,Policy sign-off,Paper files;Scheduling app,31.0,No decision,,1400
+OP00267,Giltibclinic,giltibclinic.example,Retail,Independent retail,453998,200-999,US,TX,Owner-operated,Traditional,Payroll setup,HR suite;Paper files;Payroll bureau,15.3,Low adoption,,44500
+OP00270,Munjunco,munjunco.example,Retail,Independent retail,453998,1-9,CA,AB,PE-backed,Traditional,Payroll setup,HR suite;Paper files,19.0,No decision,,300
+OP00271,Kiphapbakery,kiphapbakery.example,Construction,Specialty trades,238220,74,AU,NSW,PE-backed,Digital-native,Hiring paperwork,HR suite;Paper files;Payroll bureau,31.4,Status quo,,6800
+OP00272,Ellazinclinic,ellazinclinic.example,Construction,Specialty trades,238220,13,US,CA,PE-backed,Traditional,Hiring paperwork,Spreadsheet rosters,19.2,No decision,,800
+OP00273,Nestjunco,nestjunco.example,Professional services,Law firms,541110,42,US,CA,Franchise,Digital-native,Policy sign-off,HR suite;Paper files;Spreadsheet rosters,6.6,Went with Hirewren,Hirewren,2500
+OP00274,Vimkipbakery,vimkipbakery.example,Construction,Specialty trades,238220,50-199,US,CA,Owner-operated,Traditional,Shift onboarding,Paper files;Payroll bureau,7.4,No real need,,6700
+OP00276,Junmunlaw,junmunlaw.example,Healthcare,Dental practices,621210,35,US,OH,PE-backed,Traditional,Shift onboarding,Paper files;Payroll bureau;Scheduling app,15.6,Timing,,1900
+OP00278,Belvimbuilders,belvimbuilders.example,Agency,Staffing agency,561311,136,US,CO,Franchise,Traditional,Policy sign-off,Paper files;Payroll bureau;Spreadsheet rosters,27.2,Went with Hirewren,Hirewren,10600
+OP00281,Lopkipbuilders,lopkipbuilders.example,Professional services,Law firms,541110,23,CA,ON,Franchise,Traditional,Payroll setup,Paper files;Scheduling app;Spreadsheet rosters,8.8,No real need,,2100
+OP00286,Nestfrofitness,nestfrofitness.example,Healthcare,Dental practices,621210,11,US,CA,Franchise,Digital-native,Hiring paperwork,Payroll bureau,23.8,Went with Hirewren,Hirewren,1100
+OP00288,Junsudstudio,junsudstudio.example,Retail,Independent retail,453998,805,AU,VIC,PE-backed,Traditional,Policy sign-off,HR suite;Payroll bureau;Scheduling app,12.7,Too small to use it,,77400
+OP00290,Yewellafitness,yewellafitness.example,Hospitality,Restaurants,722511,10-49,AU,NSW,Owner-operated,Traditional,Payroll setup,Spreadsheet rosters,12.7,Price,,2300
+OP00295,Yewsudbuilders,yewsudbuilders.example,Agency,Staffing agency,561311,2,US,NC,PE-backed,Traditional,Policy sign-off,HR suite;Paper files;Scheduling app,11.0,Low adoption,,400
+OP00298,Lopbelco,lopbelco.example,Healthcare,Dental practices,621210,10-49,AU,NSW,PE-backed,Traditional,Shift onboarding,HR suite,16.5,Timing,,1300
+OP00303,Ellazinkitchen,ellazinkitchen.example,Retail,Independent retail,453998,2,US,CA,Franchise,Traditional,Policy sign-off,Paper files;Payroll bureau,23.8,Status quo,,300
+OP00304,Duntibdental,duntibdental.example,Hospitality,Restaurants,722511,9,US,CO,Owner-operated,Traditional,Policy sign-off,HR suite;Paper files;Scheduling app,30.6,Low adoption,,1100
+OP00309,Vimzinbuilders,vimzinbuilders.example,Construction,Specialty trades,238220,200-999,AU,VIC,Owner-operated,Traditional,Policy sign-off,HR suite;Spreadsheet rosters,4.6,Price,,29500
+OP00310,Yewdunbuilders,yewdunbuilders.example,Professional services,Law firms,541110,1-9,US,CO,Owner-operated,Digital-native,Shift onboarding,Payroll bureau;Scheduling app,30.9,Timing,,400
+OP00312,Kipelladental,kipelladental.example,Agency,Staffing agency,561311,20,US,CO,Franchise,Digital-native,Shift onboarding,Payroll bureau;Scheduling app;Spreadsheet rosters,30.1,Price,,1300
+OP00313,Munbelshop,munbelshop.example,Agency,Staffing agency,561311,794,CA,AB,PE-backed,Traditional,Shift onboarding,Paper files;Payroll bureau,16.0,Low adoption,,61400
+OP00316,Gilpiplaw,gilpiplaw.example,Professional services,Law firms,541110,15,CA,AB,Franchise,Traditional,Payroll setup,Paper files,14.3,No real need,,1200
+OP00317,Nestsudkitchen,nestsudkitchen.example,Hospitality,Restaurants,722511,85,CA,ON,PE-backed,Traditional,Payroll setup,HR suite;Spreadsheet rosters,7.7,Status quo,,8000
+OP00318,Yewwoblaw,yewwoblaw.example,Fitness,Gyms and studios,713940,6,US,FL,PE-backed,Digital-native,Policy sign-off,HR suite;Paper files;Payroll bureau,15.9,Too small to use it,,400
+OP00321,Sudneststudio,sudneststudio.example,Agency,Staffing agency,561311,196,US,TX,Franchise,Traditional,Shift onboarding,HR suite;Payroll bureau,7.8,Low adoption,,16100
+OP00322,Dunpipclinic,dunpipclinic.example,Healthcare,Dental practices,621210,670,US,FL,Owner-operated,Digital-native,Payroll setup,Spreadsheet rosters,16.6,Went with Hirewren,Hirewren,50700
+OP00324,Vimellastudio,vimellastudio.example,Agency,Staffing agency,561311,1-9,US,CO,Franchise,Traditional,Hiring paperwork,HR suite;Paper files,4.0,Too small to use it,,500
+OP00328,Rookmunco,rookmunco.example,Construction,Specialty trades,238220,2,CA,AB,PE-backed,Traditional,Payroll setup,Paper files;Scheduling app;Spreadsheet rosters,7.5,Timing,,300
+OP00329,Junhapfitness,junhapfitness.example,Construction,Specialty trades,238220,10-49,AU,VIC,Owner-operated,Traditional,Payroll setup,HR suite;Payroll bureau,15.1,Too small to use it,,2500
+OP00331,Camfroshop,camfroshop.example,Agency,Staffing agency,561311,75,US,TX,Owner-operated,Traditional,Policy sign-off,HR suite;Payroll bureau;Spreadsheet rosters,16.7,Low adoption,,6000
+OP00332,Ellatibshop,ellatibshop.example,Healthcare,Dental practices,621210,18,US,FL,Franchise,Digital-native,Policy sign-off,HR suite;Spreadsheet rosters,31.0,Too small to use it,,1300
+OP00335,Kipyewbuilders,kipyewbuilders.example,Construction,Specialty trades,238220,98,US,CA,PE-backed,Traditional,Policy sign-off,Paper files;Payroll bureau,8.4,No decision,,6400
+OP00336,Junnestclinic,junnestclinic.example,Agency,Staffing agency,561311,473,AU,VIC,Owner-operated,Traditional,Hiring paperwork,Scheduling app;Spreadsheet rosters,16.9,Went with Hirewren,Hirewren,33500
+OP00340,Frojunbuilders,frojunbuilders.example,Professional services,Law firms,541110,200-999,US,FL,Owner-operated,Traditional,Policy sign-off,Scheduling app;Spreadsheet rosters,31.8,No real need,,42800
+OP00343,Camdunbuilders,camdunbuilders.example,Retail,Independent retail,453998,1-9,US,NC,Owner-operated,Traditional,Policy sign-off,HR suite;Paper files;Spreadsheet rosters,29.7,No real need,,300
+OP00345,Zinhapshop,zinhapshop.example,Professional services,Law firms,541110,11,US,OH,Franchise,Traditional,Shift onboarding,Paper files;Scheduling app,14.0,No decision,,1300
+OP00346,Gilellafitness,gilellafitness.example,Construction,Specialty trades,238220,3,US,NC,PE-backed,Digital-native,Shift onboarding,Paper files;Scheduling app;Spreadsheet rosters,24.6,No real need,,300
+OP00347,Piptibshop,piptibshop.example,Hospitality,Restaurants,722511,50-199,US,NC,Owner-operated,Traditional,Hiring paperwork,Payroll bureau;Scheduling app;Spreadsheet rosters,25.0,Status quo,,4500
+OP00349,Happipfitness,happipfitness.example,Retail,Independent retail,453998,40,AU,NSW,Owner-operated,Traditional,Policy sign-off,Paper files;Scheduling app,25.5,No decision,,3600
+OP00352,Dunkipkitchen,dunkipkitchen.example,Professional services,Law firms,541110,20,CA,ON,Franchise,Traditional,Hiring paperwork,HR suite;Payroll bureau,29.0,Went with Hirewren,Hirewren,1400
+OP00353,Rookvimshop,rookvimshop.example,Retail,Independent retail,453998,116,US,CA,Owner-operated,Traditional,Policy sign-off,Paper files;Spreadsheet rosters,17.9,No decision,,7800
+OP00354,Vimhapfitness,vimhapfitness.example,Professional services,Law firms,541110,200-999,US,CA,Owner-operated,Traditional,Hiring paperwork,Paper files,17.1,Status quo,,29200
+OP00356,Junkipshop,junkipshop.example,Agency,Staffing agency,561311,177,US,FL,Franchise,Digital-native,Hiring paperwork,Scheduling app,13.2,Timing,,11200
+OP00360,Munrooklaw,munrooklaw.example,Agency,Staffing agency,561311,10-49,AU,NSW,PE-backed,Digital-native,Shift onboarding,Scheduling app;Spreadsheet rosters,16.2,Timing,,1100
+OP00362,Yewnestkitchen,yewnestkitchen.example,Construction,Specialty trades,238220,2,AU,NSW,PE-backed,Traditional,Shift onboarding,Paper files;Payroll bureau;Spreadsheet rosters,9.8,Too small to use it,,300
+OP00363,Nestjunco,nestjunco.example,Professional services,Law firms,541110,10-49,US,CA,Franchise,Digital-native,Policy sign-off,HR suite;Paper files;Spreadsheet rosters,6.6,Too small to use it,,3000
+OP00366,Belyewbakery,belyewbakery.example,Agency,Staffing agency,561311,41,US,CA,PE-backed,Traditional,Hiring paperwork,Payroll bureau,29.4,Low adoption,,3200
+OP00375,Piphapbuilders,piphapbuilders.example,Agency,Staffing agency,561311,1-9,US,CO,Franchise,Traditional,Payroll setup,HR suite;Paper files,25.1,No real need,,400
+OP00378,Yewjunco,yewjunco.example,Retail,Independent retail,453998,8,US,FL,PE-backed,Traditional,Policy sign-off,HR suite,11.6,Too small to use it,,800
+OP00379,Lopzindental,lopzindental.example,Retail,Independent retail,453998,15,US,CA,PE-backed,Digital-native,Shift onboarding,HR suite;Payroll bureau;Spreadsheet rosters,20.4,Too small to use it,,1300
+OP00380,Bellopco,bellopco.example,Professional services,Law firms,541110,8,US,OH,Owner-operated,Traditional,Hiring paperwork,Spreadsheet rosters,5.5,Too small to use it,,500
+OP00381,Sudvimbuilders,sudvimbuilders.example,Agency,Staffing agency,561311,1-9,US,TX,PE-backed,Traditional,Payroll setup,HR suite;Scheduling app;Spreadsheet rosters,19.9,Too small to use it,,500
+OP00385,Junrookco,junrookco.example,Retail,Independent retail,453998,425,US,CA,PE-backed,Traditional,Shift onboarding,HR suite;Payroll bureau;Spreadsheet rosters,31.5,Timing,,23600
+OP00386,Gilrookco,gilrookco.example,Professional services,Law firms,541110,1-9,US,TX,Franchise,Digital-native,Shift onboarding,Paper files;Payroll bureau;Scheduling app,22.0,Timing,,500
+OP00388,Ellahapdental,ellahapdental.example,Hospitality,Restaurants,722511,17,US,CA,Owner-operated,Traditional,Policy sign-off,HR suite;Payroll bureau;Scheduling app,15.9,Price,,1500
+OP00390,Duntibkitchen,duntibkitchen.example,Construction,Specialty trades,238220,7,US,FL,Franchise,Traditional,Policy sign-off,Payroll bureau,20.1,Too small to use it,,500
+OP00392,Dunrookco,dunrookco.example,Hospitality,Restaurants,722511,1-9,US,OH,Owner-operated,Traditional,Hiring paperwork,Paper files,16.2,No real need,,300
+OP00393,Ellazinstudio,ellazinstudio.example,Hospitality,Restaurants,722511,2,US,FL,Owner-operated,Traditional,Hiring paperwork,Payroll bureau;Scheduling app;Spreadsheet rosters,11.5,Timing,,300
+OP00394,Yewkipbuilders,yewkipbuilders.example,Retail,Independent retail,453998,200-999,US,CO,Franchise,Digital-native,Policy sign-off,Spreadsheet rosters,12.0,No real need,,29900
+OP00395,Yewzindental,yewzindental.example,Professional services,Law firms,541110,76,CA,ON,Owner-operated,Traditional,Payroll setup,Paper files;Scheduling app,8.0,No decision,,5200
+OP00396,Dunbelstudio,dunbelstudio.example,Agency,Staffing agency,561311,5,US,TX,Franchise,Traditional,Hiring paperwork,Paper files,17.1,Low adoption,,300
+OP00399,Sudkipco,sudkipco.example,Construction,Specialty trades,238220,3,US,NC,PE-backed,Traditional,Policy sign-off,Paper files;Scheduling app;Spreadsheet rosters,7.9,Status quo,,300
+OP00400,Belwobco,belwobco.example,Agency,Staffing agency,561311,79,US,CA,PE-backed,Digital-native,Payroll setup,HR suite;Scheduling app,24.0,Status quo,,4900
+OP00401,Wobvimlaw,wobvimlaw.example,Professional services,Law firms,541110,1-9,US,CO,Franchise,Traditional,Payroll setup,HR suite;Paper files;Scheduling app,8.6,Price,,600
+OP00402,Kipwobdental,kipwobdental.example,Professional services,Law firms,541110,1-9,US,OH,PE-backed,Digital-native,Shift onboarding,Payroll bureau;Spreadsheet rosters,23.0,No real need,,300
+OP00405,Camjunlaw,camjunlaw.example,Professional services,Law firms,541110,1-9,US,CA,Owner-operated,Traditional,Payroll setup,Paper files;Scheduling app,12.8,No real need,,400
+OP00407,Nestwobfitness,nestwobfitness.example,Retail,Independent retail,453998,2,US,FL,PE-backed,Traditional,Hiring paperwork,HR suite;Scheduling app,22.1,Too small to use it,,300
+OP00410,Camjunbuilders,camjunbuilders.example,Hospitality,Restaurants,722511,9,US,OH,Owner-operated,Traditional,Hiring paperwork,Payroll bureau,25.7,Low adoption,,800
+OP00411,Tibrookstudio,tibrookstudio.example,Agency,Staffing agency,561311,242,CA,AB,Owner-operated,Traditional,Hiring paperwork,HR suite;Spreadsheet rosters,31.9,Too small to use it,,25500
+OP00412,Wobmunco,wobmunco.example,Construction,Specialty trades,238220,6,CA,AB,Owner-operated,Traditional,Shift onboarding,Paper files;Payroll bureau;Spreadsheet rosters,26.0,No real need,,500
+OP00414,Yewdunbuilders,yewdunbuilders.example,Professional services,Law firms,541110,1-9,US,CO,Owner-operated,Digital-native,Shift onboarding,Payroll bureau;Scheduling app,30.9,Timing,,500
+OP00415,Gilfrolaw,gilfrolaw.example,Professional services,Law firms,541110,1-9,US,CA,PE-backed,Digital-native,Policy sign-off,Paper files;Scheduling app,22.2,Too small to use it,,1100
+OP00416,Nestcambuilders,nestcambuilders.example,Construction,Specialty trades,238220,7,AU,VIC,Franchise,Traditional,Policy sign-off,HR suite;Paper files,25.6,Price,,600
+OP00418,Belwoblaw,belwoblaw.example,Retail,Independent retail,453998,3,CA,AB,Owner-operated,Traditional,Policy sign-off,HR suite;Scheduling app;Spreadsheet rosters,19.1,Low adoption,,300
+OP00419,Rookyewkitchen,rookyewkitchen.example,Healthcare,Dental practices,621210,10-49,US,TX,Owner-operated,Traditional,Hiring paperwork,HR suite;Spreadsheet rosters,18.4,Status quo,,3700
+OP00420,Tibdunlaw,tibdunlaw.example,Hospitality,Restaurants,722511,2,AU,VIC,PE-backed,Traditional,Payroll setup,Paper files;Scheduling app,27.1,Timing,,400
+OP00422,Piploplaw,piploplaw.example,Fitness,Gyms and studios,713940,10-49,US,CA,Owner-operated,Traditional,Shift onboarding,Paper files;Payroll bureau,30.7,Timing,,3200
+OP00426,Junwobbakery,junwobbakery.example,Fitness,Gyms and studios,713940,8,US,CA,Owner-operated,Traditional,Shift onboarding,HR suite;Paper files;Spreadsheet rosters,4.6,Too small to use it,,500
+OP00427,Elladunfitness,elladunfitness.example,Agency,Staffing agency,561311,1-9,US,NC,PE-backed,Traditional,Policy sign-off,Payroll bureau;Scheduling app,10.8,Low adoption,,400
+OP00432,Froellafitness,froellafitness.example,Hospitality,Restaurants,722511,1-9,AU,VIC,Franchise,Traditional,Hiring paperwork,Paper files,31.8,No real need,,400
+OP00434,Camrookfitness,camrookfitness.example,Professional services,Law firms,541110,50-199,US,CA,Franchise,Traditional,Shift onboarding,Spreadsheet rosters,10.2,No decision,,3000
+OP00438,Hapbelclinic,hapbelclinic.example,Agency,Staffing agency,561311,65,US,CA,Franchise,Traditional,Policy sign-off,Payroll bureau;Spreadsheet rosters,23.2,No real need,,5000
+OP00440,Pipyewstudio,pipyewstudio.example,Hospitality,Restaurants,722511,282,US,FL,Owner-operated,Traditional,Policy sign-off,Payroll bureau;Scheduling app,18.7,Timing,,14600
+OP00441,Junyewco,junyewco.example,Healthcare,Dental practices,621210,156,US,OH,Owner-operated,Traditional,Payroll setup,HR suite;Paper files,21.5,No real need,,10100
+OP00444,Belmundental,belmundental.example,Healthcare,Dental practices,621210,10-49,US,TX,Owner-operated,Digital-native,Policy sign-off,Paper files;Payroll bureau;Spreadsheet rosters,7.4,No decision,,3800
+OP00445,Froellashop,froellashop.example,Healthcare,Dental practices,621210,1-9,CA,AB,PE-backed,Traditional,Hiring paperwork,Paper files;Payroll bureau,16.9,Went with Hirewren,Hirewren,400
+OP00446,Tibmundental,tibmundental.example,Construction,Specialty trades,238220,8,US,FL,Franchise,Traditional,Payroll setup,Paper files;Scheduling app;Spreadsheet rosters,9.8,Too small to use it,,600
+OP00447,Vimsudkitchen,vimsudkitchen.example,Agency,Staffing agency,561311,1-9,US,CO,Owner-operated,Digital-native,Payroll setup,Paper files,30.9,No real need,,700
+OP00448,Loptibstudio,loptibstudio.example,Fitness,Gyms and studios,713940,4,US,FL,Franchise,Traditional,Payroll setup,Scheduling app,31.5,Low adoption,,300
+OP00452,Lopkiplaw,lopkiplaw.example,Retail,Independent retail,453998,1-9,CA,ON,Franchise,Traditional,Payroll setup,HR suite;Paper files;Spreadsheet rosters,6.6,No real need,,300
+OP00454,Lophapco,lophapco.example,Hospitality,Restaurants,722511,11,US,CA,Owner-operated,Traditional,Payroll setup,HR suite,12.4,No real need,,800
+OP00455,Munkiplaw,munkiplaw.example,Fitness,Gyms and studios,713940,8,US,CO,Owner-operated,Traditional,Shift onboarding,Paper files,11.5,Status quo,,800
+OP00456,Camnestbakery,camnestbakery.example,Fitness,Gyms and studios,713940,17,US,CO,Owner-operated,Traditional,Policy sign-off,HR suite;Paper files,6.8,No decision,,1000
+OP00458,Camyewdental,camyewdental.example,Construction,Specialty trades,238220,43,US,TX,PE-backed,Traditional,Policy sign-off,Paper files;Spreadsheet rosters,9.4,Too small to use it,,4200
+OP00459,Camwobbakery,camwobbakery.example,Agency,Staffing agency,561311,4,CA,AB,PE-backed,Traditional,Shift onboarding,HR suite;Scheduling app;Spreadsheet rosters,25.8,Went with Hirewren,Hirewren,400
+OP00460,Juncamshop,juncamshop.example,Construction,Specialty trades,238220,338,US,NC,Franchise,Traditional,Shift onboarding,HR suite;Scheduling app,24.4,No decision,,22500
+OP00466,Piphapstudio,piphapstudio.example,Retail,Independent retail,453998,41,AU,NSW,Franchise,Digital-native,Shift onboarding,Payroll bureau;Scheduling app,5.3,Low adoption,,4800
+OP00467,Juntiblaw,juntiblaw.example,Construction,Specialty trades,238220,10-49,AU,VIC,Franchise,Digital-native,Hiring paperwork,Scheduling app,15.0,Price,,2300
+OP00468,Cambelco,cambelco.example,Professional services,Law firms,541110,310,AU,VIC,Owner-operated,Traditional,Payroll setup,Paper files;Spreadsheet rosters,24.9,Timing,,27500
+OP00469,Froyewbakery,froyewbakery.example,Hospitality,Restaurants,722511,8,AU,NSW,Owner-operated,Traditional,Shift onboarding,HR suite;Payroll bureau,10.8,No real need,,700
+OP00470,Vimsudstudio,vimsudstudio.example,Agency,Staffing agency,561311,303,US,CA,Franchise,Traditional,Payroll setup,Scheduling app;Spreadsheet rosters,31.1,Price,,19300
+OP00475,Tibmundental,tibmundental.example,Construction,Specialty trades,238220,8,US,FL,Franchise,Traditional,Payroll setup,Paper files;Scheduling app;Spreadsheet rosters,9.8,Price,,700
+OP00476,Hapnestlaw,hapnestlaw.example,Retail,Independent retail,453998,48,US,CO,Owner-operated,Traditional,Policy sign-off,Payroll bureau;Scheduling app,14.1,Low adoption,,5500
+OP00477,Rookgilkitchen,rookgilkitchen.example,Agency,Staffing agency,561311,3,US,NC,Owner-operated,Traditional,Policy sign-off,HR suite;Spreadsheet rosters,24.1,Low adoption,,300
+OP00481,Hapcamshop,hapcamshop.example,Healthcare,Dental practices,621210,10-49,US,CA,PE-backed,Traditional,Policy sign-off,Payroll bureau,7.8,Low adoption,,1200
+OP00482,Kipjunclinic,kipjunclinic.example,Construction,Specialty trades,238220,194,US,TX,PE-backed,Traditional,Policy sign-off,HR suite;Paper files;Spreadsheet rosters,24.4,No real need,,21100
+OP00484,Camjundental,camjundental.example,Professional services,Law firms,541110,5,US,CO,Franchise,Traditional,Policy sign-off,HR suite;Paper files,10.8,No decision,,300
+OP00485,Woblopdental,woblopdental.example,Construction,Specialty trades,238220,11,US,CO,Owner-operated,Digital-native,Hiring paperwork,HR suite;Paper files;Scheduling app,27.9,Low adoption,,900
+OP00486,Tibcamlaw,tibcamlaw.example,Professional services,Law firms,541110,50-199,US,CA,Franchise,Traditional,Shift onboarding,HR suite,19.7,Price,,3600
+OP00490,Yewcamstudio,yewcamstudio.example,Retail,Independent retail,453998,46,US,NC,Franchise,Traditional,Payroll setup,Paper files;Spreadsheet rosters,28.7,Low adoption,,3100
+OP00491,Rookjunbuilders,rookjunbuilders.example,Healthcare,Dental practices,621210,9,US,NC,Owner-operated,Traditional,Hiring paperwork,HR suite,19.9,Low adoption,,1000
+OP00493,Kipfrodental,kipfrodental.example,Healthcare,Dental practices,621210,200-999,US,TX,PE-backed,Traditional,Shift onboarding,Spreadsheet rosters,30.7,No decision,,46600
+OP00494,Yewzinstudio,yewzinstudio.example,Professional services,Law firms,541110,96,AU,NSW,Owner-operated,Traditional,Shift onboarding,Paper files,9.0,Timing,,8600
+OP00496,Sudellafitness,sudellafitness.example,Retail,Independent retail,453998,28,US,TX,Franchise,Traditional,Policy sign-off,HR suite,20.8,Too small to use it,,3000
+OP00497,Wobmundental,wobmundental.example,Professional services,Law firms,541110,3,CA,AB,Owner-operated,Traditional,Shift onboarding,Paper files;Payroll bureau;Scheduling app,9.9,Too small to use it,,300
+OP00498,Dunrookstudio,dunrookstudio.example,Agency,Staffing agency,561311,50-199,CA,AB,Owner-operated,Traditional,Policy sign-off,Paper files;Payroll bureau;Spreadsheet rosters,9.8,Went with Hirewren,Hirewren,5700
+OP00499,Nestjunfitness,nestjunfitness.example,Agency,Staffing agency,561311,34,US,OH,Owner-operated,Traditional,Policy sign-off,Scheduling app,14.9,No real need,,2300
+OP00501,Loptibdental,loptibdental.example,Construction,Specialty trades,238220,7,US,TX,PE-backed,Traditional,Payroll setup,HR suite;Spreadsheet rosters,11.1,Too small to use it,,700
+OP00502,Rookcamdental,rookcamdental.example,Construction,Specialty trades,238220,311,US,CA,Owner-operated,Traditional,Hiring paperwork,Paper files;Spreadsheet rosters,30.6,Went with Hirewren,Hirewren,26300
+OP00503,Beljunfitness,beljunfitness.example,Fitness,Gyms and studios,713940,10-49,US,TX,PE-backed,Traditional,Payroll setup,Spreadsheet rosters,7.1,Went with Hirewren,Hirewren,1400
+OP00504,Belcambuilders,belcambuilders.example,Agency,Staffing agency,561311,1-9,AU,NSW,Franchise,Traditional,Hiring paperwork,HR suite;Payroll bureau;Scheduling app,10.7,Low adoption,,400
+OP00506,Munfrobuilders,munfrobuilders.example,Hospitality,Restaurants,722511,229,AU,NSW,Franchise,Traditional,Payroll setup,HR suite;Payroll bureau;Spreadsheet rosters,8.8,No decision,,14200
+OP00508,Pipcamclinic,pipcamclinic.example,Fitness,Gyms and studios,713940,1-9,US,CA,Franchise,Digital-native,Shift onboarding,HR suite;Payroll bureau;Spreadsheet rosters,7.4,Status quo,,300
+OP00510,Vimwoblaw,vimwoblaw.example,Healthcare,Dental practices,621210,8,US,NC,PE-backed,Traditional,Hiring paperwork,HR suite;Paper files,23.2,No real need,,600
+OP00513,Kipcamfitness,kipcamfitness.example,Hospitality,Restaurants,722511,260,US,CA,PE-backed,Traditional,Hiring paperwork,HR suite;Paper files,26.1,Status quo,,27900
+OP00514,Lopcamdental,lopcamdental.example,Professional services,Law firms,541110,10-49,US,OH,PE-backed,Traditional,Hiring paperwork,Paper files;Payroll bureau,12.5,Went with Hirewren,Hirewren,2100
+OP00515,Piprookco,piprookco.example,Hospitality,Restaurants,722511,10-49,US,FL,PE-backed,Traditional,Hiring paperwork,Scheduling app,17.5,Timing,,1200
+OP00516,Yewfrobuilders,yewfrobuilders.example,Fitness,Gyms and studios,713940,50-199,US,TX,Owner-operated,Traditional,Shift onboarding,Payroll bureau,25.9,Too small to use it,,5300
+OP00517,Zinellaco,zinellaco.example,Healthcare,Dental practices,621210,2,US,OH,PE-backed,Digital-native,Payroll setup,Scheduling app,31.5,Low adoption,,300
+OP00518,Sudcambakery,sudcambakery.example,Professional services,Law firms,541110,1-9,US,TX,Owner-operated,Traditional,Shift onboarding,Scheduling app;Spreadsheet rosters,23.2,Price,,300
+OP00519,Vimhapco,vimhapco.example,Construction,Specialty trades,238220,58,CA,ON,Owner-operated,Digital-native,Hiring paperwork,HR suite,30.0,Price,,3400
+OP00521,Dunhapstudio,dunhapstudio.example,Healthcare,Dental practices,621210,3,US,OH,Franchise,Traditional,Shift onboarding,Spreadsheet rosters,17.5,No decision,,400
+OP00522,Gilnestco,gilnestco.example,Agency,Staffing agency,561311,2,US,NC,Owner-operated,Traditional,Shift onboarding,Spreadsheet rosters,29.7,Low adoption,,300
+OP00524,Munfrolaw,munfrolaw.example,Retail,Independent retail,453998,52,AU,VIC,PE-backed,Traditional,Shift onboarding,Payroll bureau;Spreadsheet rosters,30.0,Status quo,,3000
+OP00525,Rookhapshop,rookhapshop.example,Retail,Independent retail,453998,67,AU,VIC,Franchise,Traditional,Policy sign-off,Spreadsheet rosters,23.3,No real need,,4700
+OP00528,Rooknestco,rooknestco.example,Fitness,Gyms and studios,713940,198,AU,NSW,Owner-operated,Digital-native,Payroll setup,Scheduling app,15.5,No decision,,17100
+OP00530,Rookloplaw,rookloplaw.example,Hospitality,Restaurants,722511,61,CA,ON,PE-backed,Traditional,Payroll setup,HR suite;Payroll bureau;Spreadsheet rosters,23.4,No decision,,6600
+OP00531,Hapgilclinic,hapgilclinic.example,Professional services,Law firms,541110,50-199,US,OH,Franchise,Traditional,Hiring paperwork,HR suite;Paper files;Scheduling app,15.5,Price,,5500
+OP00533,Kiplopbakery,kiplopbakery.example,Professional services,Law firms,541110,6,US,FL,Owner-operated,Traditional,Policy sign-off,Payroll bureau;Spreadsheet rosters,22.4,Low adoption,,400
+OP00534,Junmundental,junmundental.example,Retail,Independent retail,453998,2,AU,NSW,PE-backed,Digital-native,Hiring paperwork,HR suite;Spreadsheet rosters,9.9,Low adoption,,300
+OP00535,Junellastudio,junellastudio.example,Hospitality,Restaurants,722511,11,US,CO,PE-backed,Traditional,Policy sign-off,HR suite;Payroll bureau,5.7,Low adoption,,900
+OP00541,Vimlopfitness,vimlopfitness.example,Retail,Independent retail,453998,1-9,US,OH,PE-backed,Traditional,Policy sign-off,Paper files;Payroll bureau;Spreadsheet rosters,5.5,Low adoption,,400
+OP00543,Yewrooklaw,yewrooklaw.example,Fitness,Gyms and studios,713940,10-49,US,FL,Owner-operated,Traditional,Payroll setup,Scheduling app;Spreadsheet rosters,6.2,Too small to use it,,1200
+OP00545,Munbelclinic,munbelclinic.example,Agency,Staffing agency,561311,50-199,US,NC,Owner-operated,Traditional,Shift onboarding,Payroll bureau,7.7,Low adoption,,3300
+OP00547,Muntibfitness,muntibfitness.example,Fitness,Gyms and studios,713940,10,AU,NSW,Franchise,Traditional,Shift onboarding,Paper files;Payroll bureau;Spreadsheet rosters,29.5,No real need,,600
+OP00549,Pipsudshop,pipsudshop.example,Healthcare,Dental practices,621210,5,US,OH,Franchise,Traditional,Policy sign-off,Spreadsheet rosters,11.2,Status quo,,400
+OP00553,Munfrodental,munfrodental.example,Construction,Specialty trades,238220,644,CA,AB,Franchise,Traditional,Payroll setup,Payroll bureau,30.1,Timing,,39000
+OP00554,Beldunshop,beldunshop.example,Construction,Specialty trades,238220,1-9,CA,ON,Franchise,Traditional,Hiring paperwork,Spreadsheet rosters,9.2,No real need,,400
+OP00555,Kipcamclinic,kipcamclinic.example,Fitness,Gyms and studios,713940,1-9,US,CO,PE-backed,Traditional,Shift onboarding,Payroll bureau;Scheduling app,26.6,Too small to use it,,300
+OP00556,Wobrookbuilders,wobrookbuilders.example,Agency,Staffing agency,561311,2,US,CO,Owner-operated,Traditional,Payroll setup,Scheduling app;Spreadsheet rosters,23.4,Too small to use it,,300
+OP00557,Sudbellaw,sudbellaw.example,Retail,Independent retail,453998,50-199,AU,VIC,Franchise,Traditional,Policy sign-off,HR suite;Paper files;Spreadsheet rosters,23.1,Timing,,9900
+OP00558,Ellarookclinic,ellarookclinic.example,Fitness,Gyms and studios,713940,12,US,OH,Owner-operated,Traditional,Hiring paperwork,Paper files;Payroll bureau;Spreadsheet rosters,28.0,Price,,800
+OP00562,Munjunkitchen,munjunkitchen.example,Hospitality,Restaurants,722511,50-199,US,OH,Owner-operated,Digital-native,Payroll setup,HR suite,16.3,No real need,,7100
+OP00563,Munpipfitness,munpipfitness.example,Hospitality,Restaurants,722511,11,AU,VIC,Owner-operated,Traditional,Payroll setup,Paper files,20.4,Timing,,700
+OP00564,Frozinstudio,frozinstudio.example,Fitness,Gyms and studios,713940,516,US,OH,Franchise,Traditional,Hiring paperwork,Spreadsheet rosters,21.1,No decision,,51900
+OP00568,Mundunkitchen,mundunkitchen.example,Retail,Independent retail,453998,352,US,TX,Owner-operated,Digital-native,Shift onboarding,HR suite;Payroll bureau;Spreadsheet rosters,15.2,Low adoption,,36700
+OP00569,Fronestfitness,fronestfitness.example,Hospitality,Restaurants,722511,10,CA,AB,Owner-operated,Traditional,Payroll setup,HR suite;Scheduling app,6.9,Price,,700
+OP00571,Fronestlaw,fronestlaw.example,Healthcare,Dental practices,621210,1-9,US,FL,Owner-operated,Traditional,Hiring paperwork,HR suite;Paper files,24.8,No real need,,600
+OP00572,Nesthapbakery,nesthapbakery.example,Fitness,Gyms and studios,713940,38,US,FL,Owner-operated,Traditional,Policy sign-off,Paper files;Spreadsheet rosters,10.1,Went with Hirewren,Hirewren,3000
+OP00574,Tibvimfitness,tibvimfitness.example,Professional services,Law firms,541110,200-999,US,CO,Owner-operated,Traditional,Policy sign-off,Scheduling app,10.2,Went with Hirewren,Hirewren,69800
+OP00576,Rookhapbuilders,rookhapbuilders.example,Construction,Specialty trades,238220,22,US,CA,Owner-operated,Traditional,Hiring paperwork,Payroll bureau;Scheduling app;Spreadsheet rosters,16.4,Status quo,,1400
+OP00579,Froneststudio,froneststudio.example,Professional services,Law firms,541110,426,US,FL,PE-backed,Traditional,Policy sign-off,Paper files;Scheduling app;Spreadsheet rosters,6.5,No real need,,27000
+OP00580,Camkipshop,camkipshop.example,Retail,Independent retail,453998,3,US,CA,Franchise,Digital-native,Hiring paperwork,Spreadsheet rosters,25.7,Went with Hirewren,Hirewren,300
+OP00581,Munyewdental,munyewdental.example,Retail,Independent retail,453998,10-49,CA,AB,Owner-operated,Traditional,Hiring paperwork,Payroll bureau;Spreadsheet rosters,11.7,Went with Hirewren,Hirewren,1300
+OP00582,Dungilstudio,dungilstudio.example,Retail,Independent retail,453998,11,US,TX,Franchise,Traditional,Policy sign-off,HR suite;Payroll bureau,20.0,No real need,,900
+OP00587,Nestyewco,nestyewco.example,Healthcare,Dental practices,621210,64,AU,NSW,Franchise,Traditional,Shift onboarding,Paper files;Scheduling app;Spreadsheet rosters,27.8,Status quo,,5400
+OP00589,Tibellastudio,tibellastudio.example,Construction,Specialty trades,238220,46,US,CO,PE-backed,Traditional,Hiring paperwork,HR suite;Payroll bureau,12.9,Status quo,,4900
+OP00590,Camtibbakery,camtibbakery.example,Hospitality,Restaurants,722511,200-999,AU,VIC,Franchise,Digital-native,Shift onboarding,Scheduling app;Spreadsheet rosters,19.8,No decision,,35000
+OP00592,Gilbelstudio,gilbelstudio.example,Retail,Independent retail,453998,20,US,OH,Owner-operated,Traditional,Policy sign-off,Payroll bureau,30.8,Price,,1800
+OP00594,Ellarooklaw,ellarooklaw.example,Agency,Staffing agency,561311,50-199,AU,VIC,Owner-operated,Traditional,Payroll setup,HR suite;Payroll bureau;Scheduling app,17.9,Low adoption,,7500
+OP00595,Rookmunbakery,rookmunbakery.example,Agency,Staffing agency,561311,311,US,OH,PE-backed,Traditional,Hiring paperwork,Paper files;Payroll bureau,14.1,No real need,,21400
+OP00596,Tibwobclinic,tibwobclinic.example,Retail,Independent retail,453998,2,US,CA,Franchise,Traditional,Payroll setup,Paper files,15.4,Low adoption,,300
+OP00597,Pipmunshop,pipmunshop.example,Retail,Independent retail,453998,166,US,TX,Franchise,Traditional,Shift onboarding,HR suite;Payroll bureau,25.8,No real need,,12100
+OP00601,Loppiplaw,loppiplaw.example,Professional services,Law firms,541110,7,US,OH,Owner-operated,Traditional,Hiring paperwork,HR suite;Payroll bureau;Spreadsheet rosters,6.9,Too small to use it,,600
+OP00602,Vimgilbuilders,vimgilbuilders.example,Healthcare,Dental practices,621210,10-49,US,TX,Franchise,Traditional,Policy sign-off,Spreadsheet rosters,28.3,Price,,4200
+OP00604,Yewhapstudio,yewhapstudio.example,Hospitality,Restaurants,722511,10-49,US,NC,PE-backed,Traditional,Shift onboarding,Spreadsheet rosters,8.0,Went with Hirewren,Hirewren,1700
+OP00606,Belnestdental,belnestdental.example,Agency,Staffing agency,561311,227,AU,NSW,PE-backed,Traditional,Shift onboarding,Payroll bureau;Scheduling app;Spreadsheet rosters,7.6,Timing,,17800
+OP00609,Wobcamlaw,wobcamlaw.example,Fitness,Gyms and studios,713940,27,AU,VIC,PE-backed,Traditional,Hiring paperwork,Paper files,12.3,No real need,,2300
+OP00610,Camyewclinic,camyewclinic.example,Healthcare,Dental practices,621210,288,US,OH,Franchise,Traditional,Shift onboarding,Scheduling app;Spreadsheet rosters,24.8,No decision,,30500
+OP00612,Wobhapdental,wobhapdental.example,Fitness,Gyms and studios,713940,18,AU,NSW,Franchise,Traditional,Payroll setup,HR suite;Payroll bureau,17.4,Low adoption,,1000
+OP00613,Dunzinstudio,dunzinstudio.example,Professional services,Law firms,541110,2,US,FL,Franchise,Digital-native,Shift onboarding,Payroll bureau,6.5,No real need,,400
+OP00614,Camkipbakery,camkipbakery.example,Professional services,Law firms,541110,24,US,CA,PE-backed,Traditional,Payroll setup,HR suite,10.2,No decision,,2200
+OP00616,Wobmundental,wobmundental.example,Professional services,Law firms,541110,3,CA,AB,Owner-operated,Traditional,Shift onboarding,Paper files;Payroll bureau;Scheduling app,9.9,Too small to use it,,300
+OP00617,Junvimfitness,junvimfitness.example,Fitness,Gyms and studios,713940,10-49,US,CA,Owner-operated,Traditional,Hiring paperwork,Scheduling app,15.2,No decision,,900
+OP00618,Lophapco,lophapco.example,Hospitality,Restaurants,722511,10-49,US,CA,Owner-operated,Traditional,Payroll setup,HR suite,12.4,No decision,,1000
+OP00621,Vimelladental,vimelladental.example,Retail,Independent retail,453998,7,CA,AB,Owner-operated,Traditional,Policy sign-off,HR suite;Payroll bureau,27.7,Too small to use it,,500
+OP00622,Belyewlaw,belyewlaw.example,Retail,Independent retail,453998,16,AU,VIC,PE-backed,Digital-native,Payroll setup,HR suite;Scheduling app;Spreadsheet rosters,23.3,Low adoption,,1000
+OP00623,Wobcamco,wobcamco.example,Hospitality,Restaurants,722511,50-199,US,OH,Owner-operated,Traditional,Policy sign-off,Payroll bureau,30.0,Timing,,18600
+OP00625,Munvimfitness,munvimfitness.example,Hospitality,Restaurants,722511,6,US,CO,Franchise,Traditional,Hiring paperwork,HR suite;Scheduling app;Spreadsheet rosters,14.3,No decision,,500
+OP00627,Pipdunbuilders,pipdunbuilders.example,Professional services,Law firms,541110,7,US,CA,Owner-operated,Traditional,Hiring paperwork,HR suite;Payroll bureau;Scheduling app,21.1,No real need,,400
+OP00628,Junelladental,junelladental.example,Professional services,Law firms,541110,25,US,OH,PE-backed,Digital-native,Shift onboarding,Paper files;Payroll bureau;Spreadsheet rosters,4.2,Went with Hirewren,Hirewren,1800
+OP00629,Suddunco,suddunco.example,Hospitality,Restaurants,722511,50-199,US,FL,PE-backed,Digital-native,Payroll setup,HR suite,9.7,No real need,,8300
+OP00631,Nestsudbuilders,nestsudbuilders.example,Professional services,Law firms,541110,217,AU,VIC,PE-backed,Traditional,Shift onboarding,HR suite;Payroll bureau,28.7,Low adoption,,12000
+OP00632,Lopfrokitchen,lopfrokitchen.example,Retail,Independent retail,453998,138,US,TX,PE-backed,Digital-native,Policy sign-off,HR suite,17.4,Low adoption,,15600
+OP00633,Gilnestbakery,gilnestbakery.example,Professional services,Law firms,541110,1-9,AU,NSW,Franchise,Traditional,Payroll setup,Paper files;Scheduling app,15.3,Low adoption,,300
+OP00634,Rooknestbuilders,rooknestbuilders.example,Fitness,Gyms and studios,713940,1-9,AU,NSW,Owner-operated,Traditional,Policy sign-off,HR suite;Scheduling app,31.7,Too small to use it,,300
+OP00635,Vimcamlaw,vimcamlaw.example,Professional services,Law firms,541110,41,US,OH,Franchise,Digital-native,Payroll setup,Payroll bureau,31.2,No real need,,3200
+OP00636,Zinhapshop,zinhapshop.example,Professional services,Law firms,541110,11,US,OH,Franchise,Traditional,Shift onboarding,Paper files;Scheduling app,14.0,Price,,700
+OP00637,Sudwobco,sudwobco.example,Retail,Independent retail,453998,312,US,NC,Owner-operated,Traditional,Policy sign-off,Paper files;Payroll bureau;Spreadsheet rosters,24.7,No decision,,30100
+OP00638,Hapkipstudio,hapkipstudio.example,Hospitality,Restaurants,722511,12,US,CA,Franchise,Traditional,Payroll setup,Spreadsheet rosters,7.1,No decision,,900
+OP00643,Nestzinlaw,nestzinlaw.example,Fitness,Gyms and studios,713940,13,US,FL,Franchise,Traditional,Payroll setup,Payroll bureau;Scheduling app,24.4,Price,,1000
+OP00644,Tibgilkitchen,tibgilkitchen.example,Healthcare,Dental practices,621210,10-49,AU,VIC,Franchise,Digital-native,Hiring paperwork,Payroll bureau,12.4,Went with Hirewren,Hirewren,800
+OP00645,Muncamfitness,muncamfitness.example,Construction,Specialty trades,238220,9,CA,AB,Owner-operated,Traditional,Hiring paperwork,Paper files;Payroll bureau;Scheduling app,21.4,No real need,,1100
+OP00647,Tibhaplaw,tibhaplaw.example,Retail,Independent retail,453998,4,CA,ON,Franchise,Traditional,Policy sign-off,Paper files;Scheduling app,31.5,Too small to use it,,300
+OP00648,Belwoblaw,belwoblaw.example,Retail,Independent retail,453998,1-9,CA,AB,Owner-operated,Traditional,Policy sign-off,HR suite;Scheduling app;Spreadsheet rosters,19.1,No real need,,300
+OP00649,Belwobstudio,belwobstudio.example,Fitness,Gyms and studios,713940,52,US,NC,Franchise,Traditional,Payroll setup,Paper files;Spreadsheet rosters,14.9,Price,,3200
+OP00652,Belzinkitchen,belzinkitchen.example,Healthcare,Dental practices,621210,16,US,TX,Franchise,Traditional,Hiring paperwork,HR suite,20.3,No decision,,1300
+OP00653,Yewpipstudio,yewpipstudio.example,Retail,Independent retail,453998,28,US,NC,Franchise,Digital-native,Hiring paperwork,Paper files,5.5,Price,,2500
+OP00654,Rookfrolaw,rookfrolaw.example,Construction,Specialty trades,238220,74,US,FL,PE-backed,Digital-native,Hiring paperwork,Payroll bureau;Spreadsheet rosters,22.2,Status quo,,5500
+OP00656,Rooksudshop,rooksudshop.example,Hospitality,Restaurants,722511,50-199,US,FL,Owner-operated,Digital-native,Hiring paperwork,Payroll bureau;Spreadsheet rosters,9.5,No decision,,4300
+OP00658,Kipzinlaw,kipzinlaw.example,Hospitality,Restaurants,722511,742,US,NC,Owner-operated,Digital-native,Policy sign-off,HR suite;Paper files;Scheduling app,30.3,Went with Hirewren,Hirewren,39800
+OP00662,Yewmunshop,yewmunshop.example,Hospitality,Restaurants,722511,146,US,TX,Franchise,Traditional,Shift onboarding,Payroll bureau,22.2,No decision,,11300
+OP00665,Kiprookdental,kiprookdental.example,Agency,Staffing agency,561311,10-49,CA,ON,Franchise,Traditional,Payroll setup,Paper files;Scheduling app;Spreadsheet rosters,26.4,Status quo,,700
+OP00666,Yewrookfitness,yewrookfitness.example,Professional services,Law firms,541110,58,AU,NSW,PE-backed,Traditional,Hiring paperwork,HR suite;Scheduling app,17.8,No real need,,3600
+OP00667,Camsuddental,camsuddental.example,Fitness,Gyms and studios,713940,50-199,AU,VIC,PE-backed,Traditional,Policy sign-off,Payroll bureau;Scheduling app;Spreadsheet rosters,21.1,Price,,10000
+OP00668,Wobcambakery,wobcambakery.example,Healthcare,Dental practices,621210,1-9,US,TX,Franchise,Traditional,Hiring paperwork,HR suite;Payroll bureau,6.1,Status quo,,400
+OP00670,Dunwobbakery,dunwobbakery.example,Fitness,Gyms and studios,713940,725,US,OH,Owner-operated,Traditional,Hiring paperwork,HR suite;Scheduling app,18.6,No real need,,89400
+OP00672,Juncamco,juncamco.example,Fitness,Gyms and studios,713940,200-999,US,FL,Franchise,Digital-native,Payroll setup,Payroll bureau,4.4,Too small to use it,,45600
+OP00673,Vimtibstudio,vimtibstudio.example,Agency,Staffing agency,561311,270,CA,AB,Franchise,Traditional,Shift onboarding,HR suite;Payroll bureau;Scheduling app,13.6,No real need,,22600
+OP00674,Wobpipdental,wobpipdental.example,Retail,Independent retail,453998,6,US,NC,Owner-operated,Digital-native,Payroll setup,Paper files;Scheduling app;Spreadsheet rosters,12.3,Low adoption,,400
+OP00678,Dunjundental,dunjundental.example,Professional services,Law firms,541110,2,US,CO,PE-backed,Traditional,Policy sign-off,Payroll bureau,10.1,No real need,,400
+OP00679,Nestwobkitchen,nestwobkitchen.example,Healthcare,Dental practices,621210,14,CA,AB,Franchise,Digital-native,Hiring paperwork,HR suite,15.5,Timing,,900
+OP00682,Ellacamco,ellacamco.example,Healthcare,Dental practices,621210,4,US,CO,PE-backed,Traditional,Policy sign-off,HR suite;Payroll bureau;Scheduling app,21.7,Status quo,,300
+OP00687,Wobcamco,wobcamco.example,Hospitality,Restaurants,722511,163,US,OH,Owner-operated,Traditional,Policy sign-off,Payroll bureau,30.0,Low adoption,,14300
+OP00688,Nestellaclinic,nestellaclinic.example,Construction,Specialty trades,238220,8,US,FL,Owner-operated,Traditional,Payroll setup,HR suite;Payroll bureau;Scheduling app,28.9,No real need,,600
+OP00689,Kipfrolaw,kipfrolaw.example,Construction,Specialty trades,238220,1-9,US,FL,PE-backed,Digital-native,Policy sign-off,Scheduling app,20.9,Price,,700
+OP00693,Vimmunstudio,vimmunstudio.example,Fitness,Gyms and studios,713940,10-49,US,FL,Owner-operated,Traditional,Policy sign-off,Paper files;Payroll bureau,23.1,Status quo,,1000
+OP00695,Zinjunshop,zinjunshop.example,Fitness,Gyms and studios,713940,7,US,CA,Franchise,Traditional,Payroll setup,Scheduling app,6.6,Price,,700
+OP00699,Lopmunlaw,lopmunlaw.example,Professional services,Law firms,541110,336,US,TX,Franchise,Traditional,Hiring paperwork,Paper files;Payroll bureau,26.9,No decision,,18200
+OP00700,Dunjunfitness,dunjunfitness.example,Construction,Specialty trades,238220,91,US,CO,PE-backed,Traditional,Policy sign-off,Paper files;Scheduling app;Spreadsheet rosters,9.9,Went with Hirewren,Hirewren,5900
+OP00701,Vimellashop,vimellashop.example,Professional services,Law firms,541110,58,AU,NSW,PE-backed,Traditional,Policy sign-off,HR suite;Scheduling app,7.7,Too small to use it,,5100
+OP00702,Dunkiplaw,dunkiplaw.example,Retail,Independent retail,453998,451,US,CO,Owner-operated,Traditional,Shift onboarding,Spreadsheet rosters,26.5,Timing,,27700
+OP00705,Frogilfitness,frogilfitness.example,Fitness,Gyms and studios,713940,1-9,US,CO,Franchise,Digital-native,Policy sign-off,Scheduling app,8.5,No real need,,300
+OP00709,Wobelladental,wobelladental.example,Hospitality,Restaurants,722511,12,US,TX,PE-backed,Traditional,Payroll setup,Paper files;Payroll bureau;Scheduling app,31.6,Price,,1000
+OP00711,Munellashop,munellashop.example,Professional services,Law firms,541110,165,AU,VIC,Franchise,Traditional,Payroll setup,Paper files;Payroll bureau;Spreadsheet rosters,5.2,Status quo,,13400
+OP00716,Frorooklaw,frorooklaw.example,Hospitality,Restaurants,722511,50-199,US,CO,Owner-operated,Traditional,Shift onboarding,HR suite;Spreadsheet rosters,6.8,No decision,,5700
+OP00718,Vimzinshop,vimzinshop.example,Agency,Staffing agency,561311,58,AU,VIC,Franchise,Traditional,Hiring paperwork,Payroll bureau,15.4,Price,,4900
+OP00719,Vimtiblaw,vimtiblaw.example,Healthcare,Dental practices,621210,7,US,FL,Owner-operated,Traditional,Shift onboarding,Paper files,21.1,No decision,,600
+OP00720,Hapfrostudio,hapfrostudio.example,Retail,Independent retail,453998,95,CA,ON,PE-backed,Traditional,Shift onboarding,HR suite;Payroll bureau;Scheduling app,7.8,Status quo,,5500
+OP00721,Vimjunco,vimjunco.example,Construction,Specialty trades,238220,5,US,OH,Owner-operated,Digital-native,Shift onboarding,Spreadsheet rosters,31.6,No real need,,400
+OP00722,Pipjunco,pipjunco.example,Agency,Staffing agency,561311,77,US,OH,Owner-operated,Traditional,Payroll setup,Payroll bureau;Spreadsheet rosters,23.7,Too small to use it,,7000
+OP00725,Wobkipfitness,wobkipfitness.example,Fitness,Gyms and studios,713940,200-999,US,CA,PE-backed,Traditional,Payroll setup,HR suite;Paper files;Scheduling app,8.0,Price,,52600
+OP00726,Ellazinlaw,ellazinlaw.example,Agency,Staffing agency,561311,50-199,US,TX,Franchise,Traditional,Payroll setup,Spreadsheet rosters,10.9,No real need,,6500
+OP00727,Belgillaw,belgillaw.example,Construction,Specialty trades,238220,1-9,US,TX,PE-backed,Traditional,Shift onboarding,Paper files;Payroll bureau,21.6,No decision,,300
+OP00728,Ellagildental,ellagildental.example,Construction,Specialty trades,238220,13,CA,AB,Owner-operated,Traditional,Payroll setup,HR suite,23.1,Too small to use it,,1100
+OP00729,Zingilbakery,zingilbakery.example,Retail,Independent retail,453998,93,US,CA,Owner-operated,Traditional,Policy sign-off,Paper files;Scheduling app,26.3,Too small to use it,,7500
+OP00730,Tibvimfitness,tibvimfitness.example,Professional services,Law firms,541110,547,US,CO,Owner-operated,Traditional,Policy sign-off,Scheduling app,10.2,Too small to use it,,55200
+OP00731,Wobbelbakery,wobbelbakery.example,Healthcare,Dental practices,621210,6,US,TX,PE-backed,Traditional,Policy sign-off,Scheduling app,16.6,No real need,,500
+OP00732,Munjunclinic,munjunclinic.example,Fitness,Gyms and studios,713940,10-49,US,OH,PE-backed,Digital-native,Policy sign-off,HR suite;Paper files;Payroll bureau,6.7,Low adoption,,600
+OP00735,Lopbelco,lopbelco.example,Healthcare,Dental practices,621210,16,AU,NSW,PE-backed,Traditional,Shift onboarding,HR suite,16.5,Status quo,,1400
+OP00736,Tibgilclinic,tibgilclinic.example,Construction,Specialty trades,238220,241,US,TX,PE-backed,Traditional,Hiring paperwork,HR suite,27.2,Went with Hirewren,Hirewren,18400
+OP00738,Gillopkitchen,gillopkitchen.example,Hospitality,Restaurants,722511,22,US,OH,PE-backed,Traditional,Policy sign-off,Payroll bureau,29.1,Too small to use it,,1400
+OP00739,Pipdunkitchen,pipdunkitchen.example,Professional services,Law firms,541110,17,US,OH,Franchise,Traditional,Payroll setup,Spreadsheet rosters,15.0,Low adoption,,1200
+OP00741,Ellapipkitchen,ellapipkitchen.example,Fitness,Gyms and studios,713940,18,US,NC,PE-backed,Traditional,Policy sign-off,Payroll bureau,12.3,Went with Hirewren,Hirewren,1500
+OP00742,Belvimdental,belvimdental.example,Retail,Independent retail,453998,1-9,CA,ON,Franchise,Digital-native,Payroll setup,Paper files,6.4,Price,,500
+OP00743,Ellavimbuilders,ellavimbuilders.example,Agency,Staffing agency,561311,50-199,CA,AB,Franchise,Traditional,Policy sign-off,Paper files,15.0,No real need,,3600
+OP00744,Tibgildental,tibgildental.example,Retail,Independent retail,453998,10-49,US,CA,Owner-operated,Traditional,Payroll setup,Spreadsheet rosters,13.3,No real need,,1300
+OP00751,Dunjunkitchen,dunjunkitchen.example,Healthcare,Dental practices,621210,200-999,US,CO,Franchise,Traditional,Policy sign-off,HR suite;Scheduling app;Spreadsheet rosters,19.9,Status quo,,25000
+OP00752,Yewfrodental,yewfrodental.example,Healthcare,Dental practices,621210,309,US,FL,Owner-operated,Traditional,Shift onboarding,Payroll bureau,24.0,Status quo,,17700
+OP00753,Camvimshop,camvimshop.example,Construction,Specialty trades,238220,1-9,US,CA,Owner-operated,Digital-native,Policy sign-off,HR suite,20.2,No real need,,700
+OP00754,Nestyewkitchen,nestyewkitchen.example,Professional services,Law firms,541110,27,US,CO,Franchise,Traditional,Shift onboarding,HR suite,31.9,Timing,,2300
+OP00755,Tibwobkitchen,tibwobkitchen.example,Hospitality,Restaurants,722511,3,US,CO,Owner-operated,Digital-native,Hiring paperwork,HR suite,26.7,No real need,,300
+OP00759,Cambelbuilders,cambelbuilders.example,Professional services,Law firms,541110,2,AU,NSW,Franchise,Traditional,Shift onboarding,Spreadsheet rosters,29.3,Status quo,,400
+OP00761,Tibrooklaw,tibrooklaw.example,Professional services,Law firms,541110,265,US,CO,PE-backed,Digital-native,Hiring paperwork,HR suite;Paper files;Payroll bureau,4.1,Went with Hirewren,Hirewren,22900
+OP00766,Tibwobclinic,tibwobclinic.example,Retail,Independent retail,453998,1-9,US,CA,Franchise,Traditional,Payroll setup,Paper files,15.4,No real need,,300
+OP00768,Junyewshop,junyewshop.example,Construction,Specialty trades,238220,394,CA,AB,PE-backed,Traditional,Hiring paperwork,HR suite;Payroll bureau,19.8,Timing,,26700
+OP00771,Ellalopco,ellalopco.example,Agency,Staffing agency,561311,35,AU,VIC,Franchise,Digital-native,Payroll setup,Scheduling app;Spreadsheet rosters,13.3,No real need,,2800
+OP00772,Dunneststudio,dunneststudio.example,Agency,Staffing agency,561311,38,US,TX,Owner-operated,Traditional,Payroll setup,HR suite;Paper files,9.0,No real need,,3700
+OP00773,Ellabelco,ellabelco.example,Healthcare,Dental practices,621210,15,US,TX,PE-backed,Traditional,Policy sign-off,Paper files;Payroll bureau,30.7,Status quo,,1200
+OP00776,Munsudkitchen,munsudkitchen.example,Professional services,Law firms,541110,91,US,CA,Owner-operated,Traditional,Payroll setup,HR suite;Payroll bureau,13.9,Price,,10800
+OP00778,Lophapco,lophapco.example,Hospitality,Restaurants,722511,11,US,CA,Owner-operated,Traditional,Payroll setup,HR suite,12.4,Went with Hirewren,Hirewren,800
+OP00779,Ellahapco,ellahapco.example,Agency,Staffing agency,561311,69,CA,AB,PE-backed,Traditional,Hiring paperwork,Payroll bureau;Scheduling app,9.1,Too small to use it,,4000
+OP00781,Zinmunshop,zinmunshop.example,Retail,Independent retail,453998,1-9,US,FL,PE-backed,Traditional,Hiring paperwork,Payroll bureau;Scheduling app,22.4,Low adoption,,400
+OP00782,Sudkipco,sudkipco.example,Construction,Specialty trades,238220,3,US,NC,PE-backed,Traditional,Policy sign-off,Paper files;Scheduling app;Spreadsheet rosters,7.9,No real need,,400
+OP00784,Nestlopco,nestlopco.example,Agency,Staffing agency,561311,6,AU,VIC,Franchise,Digital-native,Payroll setup,Paper files;Payroll bureau;Spreadsheet rosters,28.8,No real need,,700
+OP00785,Munpipstudio,munpipstudio.example,Retail,Independent retail,453998,33,AU,NSW,PE-backed,Digital-native,Payroll setup,Payroll bureau,16.4,No real need,,3300
+OP00786,Nestyewbuilders,nestyewbuilders.example,Agency,Staffing agency,561311,22,CA,ON,Owner-operated,Traditional,Payroll setup,HR suite;Payroll bureau;Scheduling app,11.2,No decision,,2600
+OP00788,Sudvimstudio,sudvimstudio.example,Agency,Staffing agency,561311,688,AU,NSW,Franchise,Traditional,Shift onboarding,HR suite;Payroll bureau,27.2,Low adoption,,45000
+OP00789,Sudwobdental,sudwobdental.example,Retail,Independent retail,453998,200-999,US,CA,Franchise,Traditional,Policy sign-off,Spreadsheet rosters,12.3,Too small to use it,,45700
+OP00790,Lopmunbakery,lopmunbakery.example,Healthcare,Dental practices,621210,921,AU,VIC,Owner-operated,Traditional,Payroll setup,HR suite;Scheduling app;Spreadsheet rosters,10.5,Went with Hirewren,Hirewren,46100
+OP00791,Hapellastudio,hapellastudio.example,Retail,Independent retail,453998,60,US,TX,Franchise,Traditional,Payroll setup,Paper files;Scheduling app;Spreadsheet rosters,31.3,Timing,,6600
+OP00795,Wobyewkitchen,wobyewkitchen.example,Agency,Staffing agency,561311,431,CA,ON,Franchise,Traditional,Policy sign-off,Payroll bureau,13.0,Low adoption,,26900
+OP00798,Frogilbuilders,frogilbuilders.example,Healthcare,Dental practices,621210,50-199,US,FL,Owner-operated,Traditional,Policy sign-off,HR suite;Payroll bureau;Spreadsheet rosters,25.6,Status quo,,5500
+OP00799,Lopdunshop,lopdunshop.example,Retail,Independent retail,453998,35,CA,ON,Owner-operated,Traditional,Shift onboarding,HR suite;Scheduling app,13.0,Timing,,2400
+OP00800,Nestsudclinic,nestsudclinic.example,Retail,Independent retail,453998,1-9,US,CO,Owner-operated,Traditional,Shift onboarding,Paper files,31.0,Status quo,,300
+OP00801,Lopfrolaw,lopfrolaw.example,Construction,Specialty trades,238220,8,US,NC,Franchise,Traditional,Policy sign-off,HR suite,23.9,Low adoption,,800
+OP00802,Cambeldental,cambeldental.example,Professional services,Law firms,541110,8,CA,AB,Owner-operated,Digital-native,Payroll setup,HR suite;Payroll bureau,9.9,Low adoption,,900
+OP00804,Sudjundental,sudjundental.example,Construction,Specialty trades,238220,10-49,US,FL,Owner-operated,Traditional,Payroll setup,HR suite;Scheduling app;Spreadsheet rosters,31.1,No decision,,1400
+OP00805,Sudrookstudio,sudrookstudio.example,Professional services,Law firms,541110,10,US,OH,Franchise,Traditional,Hiring paperwork,Spreadsheet rosters,27.9,Too small to use it,,500
+OP00806,Tibgilco,tibgilco.example,Fitness,Gyms and studios,713940,14,CA,ON,Owner-operated,Traditional,Payroll setup,Spreadsheet rosters,11.5,Went with Hirewren,Hirewren,700
+OP00810,Junpipshop,junpipshop.example,Professional services,Law firms,541110,3,US,NC,Owner-operated,Traditional,Payroll setup,HR suite,23.2,No real need,,400
+OP00811,Rookpipkitchen,rookpipkitchen.example,Hospitality,Restaurants,722511,1-9,US,NC,Franchise,Traditional,Shift onboarding,HR suite;Scheduling app;Spreadsheet rosters,5.8,Price,,400
+OP00812,Tibbelclinic,tibbelclinic.example,Construction,Specialty trades,238220,2,AU,NSW,Franchise,Digital-native,Hiring paperwork,HR suite;Payroll bureau,7.7,No real need,,400
+OP00814,Munyewco,munyewco.example,Fitness,Gyms and studios,713940,10-49,US,FL,Owner-operated,Traditional,Policy sign-off,HR suite;Paper files;Scheduling app,8.6,Went with Hirewren,Hirewren,3500
+OP00816,Frorookshop,frorookshop.example,Fitness,Gyms and studios,713940,3,CA,ON,Owner-operated,Traditional,Shift onboarding,HR suite;Spreadsheet rosters,14.4,Low adoption,,400
+OP00817,Ellayewkitchen,ellayewkitchen.example,Retail,Independent retail,453998,50-199,CA,ON,Owner-operated,Traditional,Payroll setup,HR suite;Scheduling app,19.2,No real need,,7200
+OP00819,Frowobclinic,frowobclinic.example,Agency,Staffing agency,561311,2,US,TX,Owner-operated,Digital-native,Shift onboarding,Payroll bureau,8.4,Too small to use it,,300
+OP00820,Lopneststudio,lopneststudio.example,Hospitality,Restaurants,722511,44,US,CA,Franchise,Traditional,Policy sign-off,HR suite;Payroll bureau;Spreadsheet rosters,17.3,Too small to use it,,4100
+OP00821,Belsudbuilders,belsudbuilders.example,Hospitality,Restaurants,722511,29,CA,AB,PE-backed,Traditional,Policy sign-off,HR suite;Paper files;Spreadsheet rosters,8.9,Low adoption,,1900
+OP00823,Hapyewkitchen,hapyewkitchen.example,Retail,Independent retail,453998,16,US,FL,PE-backed,Traditional,Hiring paperwork,Payroll bureau,20.6,Went with Hirewren,Hirewren,1000
+OP00826,Belgildental,belgildental.example,Professional services,Law firms,541110,92,US,OH,PE-backed,Digital-native,Hiring paperwork,HR suite;Payroll bureau,17.0,Price,,7500
+OP00828,Wobvimstudio,wobvimstudio.example,Construction,Specialty trades,238220,3,US,FL,Franchise,Traditional,Hiring paperwork,Paper files;Payroll bureau;Spreadsheet rosters,28.1,Too small to use it,,400
+OP00832,Hapjunkitchen,hapjunkitchen.example,Hospitality,Restaurants,722511,5,AU,VIC,Franchise,Digital-native,Policy sign-off,Scheduling app;Spreadsheet rosters,16.8,Status quo,,400
+OP00835,Dunbelstudio,dunbelstudio.example,Agency,Staffing agency,561311,5,US,TX,Franchise,Traditional,Hiring paperwork,Paper files,17.1,No real need,,400
+OP00837,Nestdunclinic,nestdunclinic.example,Construction,Specialty trades,238220,472,US,CA,Franchise,Traditional,Shift onboarding,HR suite;Paper files;Spreadsheet rosters,12.1,Too small to use it,,25200
+OP00838,Zinjunclinic,zinjunclinic.example,Professional services,Law firms,541110,5,US,TX,Owner-operated,Traditional,Payroll setup,Payroll bureau;Scheduling app;Spreadsheet rosters,30.3,No real need,,300
+OP00839,Ellapipdental,ellapipdental.example,Professional services,Law firms,541110,275,US,CA,Owner-operated,Traditional,Payroll setup,Payroll bureau,12.4,No real need,,17400
+OP00841,Ellamundental,ellamundental.example,Professional services,Law firms,541110,59,AU,VIC,PE-backed,Traditional,Shift onboarding,Spreadsheet rosters,19.0,Timing,,4800
+OP00843,Junnestfitness,junnestfitness.example,Hospitality,Restaurants,722511,8,US,FL,Franchise,Digital-native,Policy sign-off,HR suite;Payroll bureau,19.8,Status quo,,600
+OP00845,Rookhapbakery,rookhapbakery.example,Healthcare,Dental practices,621210,50-199,US,NC,Franchise,Traditional,Hiring paperwork,Paper files,10.8,Price,,7500
+OP00847,Vimkipfitness,vimkipfitness.example,Fitness,Gyms and studios,713940,661,CA,AB,Owner-operated,Traditional,Policy sign-off,Paper files,8.0,Low adoption,,42100
+OP00849,Hapgilbakery,hapgilbakery.example,Healthcare,Dental practices,621210,5,US,NC,Owner-operated,Digital-native,Payroll setup,Payroll bureau,10.9,Low adoption,,300
+OP00854,Loppipbakery,loppipbakery.example,Agency,Staffing agency,561311,27,CA,ON,Franchise,Traditional,Shift onboarding,Payroll bureau;Scheduling app;Spreadsheet rosters,28.3,No decision,,1600
+OP00858,Rookdundental,rookdundental.example,Construction,Specialty trades,238220,12,US,TX,PE-backed,Traditional,Policy sign-off,Paper files;Payroll bureau;Spreadsheet rosters,29.5,No real need,,900
+OP00861,Yewsudclinic,yewsudclinic.example,Agency,Staffing agency,561311,2,CA,AB,PE-backed,Traditional,Shift onboarding,Scheduling app;Spreadsheet rosters,24.3,Too small to use it,,300
+OP00867,Junfroshop,junfroshop.example,Construction,Specialty trades,238220,1-9,CA,AB,PE-backed,Traditional,Payroll setup,HR suite;Payroll bureau;Scheduling app,8.0,Low adoption,,500
+OP00868,Wobmundental,wobmundental.example,Professional services,Law firms,541110,3,CA,AB,Owner-operated,Traditional,Shift onboarding,Paper files;Payroll bureau;Scheduling app,9.9,No decision,,300
+OP00870,Nestgilbuilders,nestgilbuilders.example,Fitness,Gyms and studios,713940,826,US,CA,PE-backed,Traditional,Policy sign-off,Payroll bureau,12.9,No decision,,66900
+OP00871,Sudkipfitness,sudkipfitness.example,Agency,Staffing agency,561311,10-49,US,FL,Owner-operated,Digital-native,Hiring paperwork,Paper files;Payroll bureau;Scheduling app,6.8,Too small to use it,,1800
+OP00872,Tibgilbakery,tibgilbakery.example,Retail,Independent retail,453998,2,AU,VIC,Franchise,Traditional,Payroll setup,Spreadsheet rosters,6.7,Low adoption,,300
+OP00874,Belkipbakery,belkipbakery.example,Healthcare,Dental practices,621210,956,AU,VIC,Franchise,Digital-native,Policy sign-off,HR suite;Payroll bureau;Spreadsheet rosters,9.0,Price,,79600
+OP00875,Munfroco,munfroco.example,Hospitality,Restaurants,722511,1-9,CA,ON,Franchise,Traditional,Shift onboarding,Paper files;Spreadsheet rosters,15.0,Low adoption,,400
+OP00878,Kipfrokitchen,kipfrokitchen.example,Healthcare,Dental practices,621210,5,US,CO,Owner-operated,Traditional,Payroll setup,Paper files;Payroll bureau;Spreadsheet rosters,7.9,Low adoption,,300
+OP00880,Hapmunlaw,hapmunlaw.example,Construction,Specialty trades,238220,10-49,US,TX,Franchise,Traditional,Payroll setup,HR suite;Paper files,14.4,Went with Hirewren,Hirewren,1700
+OP00881,Tibfrofitness,tibfrofitness.example,Agency,Staffing agency,561311,546,US,FL,PE-backed,Traditional,Hiring paperwork,HR suite,29.2,No real need,,44300
+OP00882,Dunwobbakery,dunwobbakery.example,Fitness,Gyms and studios,713940,200-999,US,OH,Owner-operated,Traditional,Hiring paperwork,HR suite;Scheduling app,18.6,No decision,,62500
+OP00886,Dunhapbuilders,dunhapbuilders.example,Fitness,Gyms and studios,713940,2,US,NC,Franchise,Traditional,Shift onboarding,HR suite;Paper files;Scheduling app,29.5,No real need,,400
+OP00887,Zinrookbakery,zinrookbakery.example,Agency,Staffing agency,561311,77,US,CO,Owner-operated,Traditional,Policy sign-off,HR suite;Scheduling app,14.2,Timing,,6600
+OP00892,Pipsudclinic,pipsudclinic.example,Healthcare,Dental practices,621210,6,CA,ON,Franchise,Traditional,Payroll setup,Scheduling app,22.1,No decision,,400
+OP00896,Lopvimco,lopvimco.example,Hospitality,Restaurants,722511,4,US,FL,Owner-operated,Traditional,Payroll setup,Paper files;Payroll bureau;Spreadsheet rosters,8.3,No real need,,300
+OP00898,Yewkiplaw,yewkiplaw.example,Construction,Specialty trades,238220,19,US,CA,Franchise,Digital-native,Hiring paperwork,Scheduling app;Spreadsheet rosters,27.3,Timing,,1800
+OP00899,Belcamco,belcamco.example,Agency,Staffing agency,561311,10-49,US,CO,PE-backed,Digital-native,Shift onboarding,HR suite;Paper files;Spreadsheet rosters,12.1,Went with Hirewren,Hirewren,4200
+OP00900,Giltiblaw,giltiblaw.example,Agency,Staffing agency,561311,12,US,TX,Owner-operated,Traditional,Payroll setup,Payroll bureau,30.8,Low adoption,,900
+OP00901,Lopbelbuilders,lopbelbuilders.example,Retail,Independent retail,453998,97,CA,ON,PE-backed,Traditional,Policy sign-off,Scheduling app;Spreadsheet rosters,4.9,Status quo,,8300
+OP00902,Hapsudco,hapsudco.example,Construction,Specialty trades,238220,20,US,OH,PE-backed,Traditional,Shift onboarding,Payroll bureau;Spreadsheet rosters,22.3,No decision,,1500
+OP00904,Rookcamlaw,rookcamlaw.example,Retail,Independent retail,453998,1-9,US,FL,Owner-operated,Traditional,Shift onboarding,HR suite;Scheduling app;Spreadsheet rosters,6.0,No real need,,300
+OP00905,Belpipbakery,belpipbakery.example,Agency,Staffing agency,561311,5,AU,VIC,Franchise,Traditional,Payroll setup,Paper files;Scheduling app;Spreadsheet rosters,12.9,No real need,,400
+OP00906,Vimdunshop,vimdunshop.example,Retail,Independent retail,453998,2,US,CA,Owner-operated,Traditional,Shift onboarding,Payroll bureau;Spreadsheet rosters,8.9,Low adoption,,400
+OP00910,Kipcamshop,kipcamshop.example,Fitness,Gyms and studios,713940,10-49,US,CO,Owner-operated,Traditional,Policy sign-off,Paper files,22.7,No decision,,5300
+OP00911,Dunhaplaw,dunhaplaw.example,Professional services,Law firms,541110,1-9,US,FL,PE-backed,Traditional,Payroll setup,Scheduling app,20.6,No real need,,300
+OP00913,Kipvimbakery,kipvimbakery.example,Healthcare,Dental practices,621210,50-199,AU,NSW,Owner-operated,Traditional,Policy sign-off,Payroll bureau;Scheduling app;Spreadsheet rosters,31.1,No decision,,7100
+OP00915,Nestmunclinic,nestmunclinic.example,Professional services,Law firms,541110,5,US,CA,Owner-operated,Traditional,Hiring paperwork,Paper files;Payroll bureau,31.2,No decision,,400
+OP00916,Kipzinco,kipzinco.example,Hospitality,Restaurants,722511,3,US,OH,Owner-operated,Traditional,Shift onboarding,Payroll bureau,17.1,Went with Hirewren,Hirewren,300
+OP00918,Ellagilkitchen,ellagilkitchen.example,Agency,Staffing agency,561311,12,US,TX,Owner-operated,Traditional,Policy sign-off,Spreadsheet rosters,26.3,No real need,,800
+OP00919,Lopellastudio,lopellastudio.example,Agency,Staffing agency,561311,10-49,AU,NSW,Franchise,Traditional,Payroll setup,HR suite,4.9,No real need,,1800
+OP00920,Nestsudbuilders,nestsudbuilders.example,Professional services,Law firms,541110,200-999,AU,VIC,PE-backed,Traditional,Shift onboarding,HR suite;Payroll bureau,28.7,No real need,,16200
+OP00921,Munlopclinic,munlopclinic.example,Professional services,Law firms,541110,5,US,OH,Franchise,Traditional,Hiring paperwork,Paper files;Spreadsheet rosters,25.9,No real need,,500
+OP00922,Lopmundental,lopmundental.example,Retail,Independent retail,453998,2,AU,VIC,PE-backed,Traditional,Shift onboarding,HR suite,4.6,No real need,,300
+OP00924,Lopvimkitchen,lopvimkitchen.example,Construction,Specialty trades,238220,2,US,CO,Franchise,Traditional,Payroll setup,HR suite;Scheduling app;Spreadsheet rosters,20.6,No real need,,300
+OP00927,Gilvimshop,gilvimshop.example,Agency,Staffing agency,561311,158,CA,AB,Franchise,Digital-native,Shift onboarding,HR suite;Scheduling app,12.7,Price,,13600
+OP00928,Gilwobbuilders,gilwobbuilders.example,Agency,Staffing agency,561311,2,US,FL,Owner-operated,Traditional,Shift onboarding,HR suite;Paper files;Payroll bureau,6.9,No real need,,300
+OP00929,Rooknestco,rooknestco.example,Fitness,Gyms and studios,713940,198,AU,NSW,Owner-operated,Digital-native,Payroll setup,Scheduling app,15.5,Went with Hirewren,Hirewren,19300
+OP00930,Vimbelbakery,vimbelbakery.example,Professional services,Law firms,541110,18,AU,VIC,PE-backed,Traditional,Shift onboarding,HR suite,22.7,No real need,,1200
+OP00931,Kipzinfitness,kipzinfitness.example,Agency,Staffing agency,561311,3,US,TX,PE-backed,Traditional,Payroll setup,Spreadsheet rosters,19.3,Status quo,,400
+OP00933,Loppipclinic,loppipclinic.example,Retail,Independent retail,453998,1-9,US,CA,Owner-operated,Traditional,Payroll setup,Paper files;Scheduling app,21.0,Price,,400
+OP00934,Sudlopbakery,sudlopbakery.example,Construction,Specialty trades,238220,8,CA,AB,Owner-operated,Digital-native,Shift onboarding,Scheduling app;Spreadsheet rosters,15.0,Low adoption,,800
+OP00935,Frotibbuilders,frotibbuilders.example,Healthcare,Dental practices,621210,1-9,US,NC,PE-backed,Traditional,Payroll setup,Scheduling app;Spreadsheet rosters,10.7,Low adoption,,400
+OP00936,Vimcamfitness,vimcamfitness.example,Professional services,Law firms,541110,2,US,CO,Owner-operated,Traditional,Payroll setup,Payroll bureau;Scheduling app,23.6,Price,,300
+OP00938,Belfroclinic,belfroclinic.example,Professional services,Law firms,541110,56,AU,NSW,PE-backed,Traditional,Payroll setup,HR suite,14.6,Price,,4500
+OP00942,Zinfrokitchen,zinfrokitchen.example,Construction,Specialty trades,238220,2,US,OH,PE-backed,Digital-native,Shift onboarding,Scheduling app,17.7,No decision,,300
+OP00943,Zincamstudio,zincamstudio.example,Retail,Independent retail,453998,239,US,CO,Franchise,Digital-native,Hiring paperwork,Payroll bureau,30.6,Status quo,,17300
+OP00944,Dunjunshop,dunjunshop.example,Fitness,Gyms and studios,713940,3,US,CO,PE-backed,Traditional,Payroll setup,HR suite;Scheduling app,28.8,Too small to use it,,400
+OP00946,Yewtibkitchen,yewtibkitchen.example,Hospitality,Restaurants,722511,6,US,CO,Owner-operated,Traditional,Hiring paperwork,HR suite;Paper files,27.0,Low adoption,,300
+OP00949,Fronestclinic,fronestclinic.example,Agency,Staffing agency,561311,1-9,US,FL,Owner-operated,Traditional,Hiring paperwork,HR suite;Scheduling app,26.4,Too small to use it,,400
+OP00951,Ellahapkitchen,ellahapkitchen.example,Agency,Staffing agency,561311,1-9,US,FL,Owner-operated,Digital-native,Payroll setup,HR suite;Payroll bureau;Spreadsheet rosters,20.5,Timing,,600
+OP00956,Tibgilbakery,tibgilbakery.example,Retail,Independent retail,453998,2,AU,VIC,Franchise,Traditional,Payroll setup,Spreadsheet rosters,6.7,Low adoption,,400
+OP00959,Hapsudco,hapsudco.example,Construction,Specialty trades,238220,20,US,OH,PE-backed,Traditional,Shift onboarding,Payroll bureau;Spreadsheet rosters,22.3,No decision,,1400
+OP00962,Pipbelkitchen,pipbelkitchen.example,Professional services,Law firms,541110,36,US,FL,Owner-operated,Digital-native,Shift onboarding,Payroll bureau;Scheduling app;Spreadsheet rosters,22.9,No decision,,3100
+OP00964,Fromunco,fromunco.example,Construction,Specialty trades,238220,505,US,OH,Owner-operated,Traditional,Policy sign-off,Payroll bureau;Spreadsheet rosters,9.1,Price,,53200
+OP00965,Dunjunbakery,dunjunbakery.example,Agency,Staffing agency,561311,49,AU,NSW,Owner-operated,Digital-native,Policy sign-off,Spreadsheet rosters,30.6,Too small to use it,,3600
+OP00966,Piptibclinic,piptibclinic.example,Construction,Specialty trades,238220,345,AU,NSW,Franchise,Traditional,Shift onboarding,HR suite;Paper files;Payroll bureau,20.5,Too small to use it,,31400
+OP00968,Rookfrostudio,rookfrostudio.example,Agency,Staffing agency,561311,514,US,OH,PE-backed,Traditional,Hiring paperwork,Scheduling app;Spreadsheet rosters,17.0,Status quo,,51600
+OP00969,Wobsudlaw,wobsudlaw.example,Construction,Specialty trades,238220,5,AU,VIC,Owner-operated,Traditional,Payroll setup,Paper files;Payroll bureau;Scheduling app,11.9,Too small to use it,,400
+OP00970,Piptibbuilders,piptibbuilders.example,Professional services,Law firms,541110,49,US,TX,Franchise,Digital-native,Policy sign-off,HR suite;Paper files,17.4,No real need,,4200
+OP00971,Ellacambuilders,ellacambuilders.example,Agency,Staffing agency,561311,318,US,CO,PE-backed,Digital-native,Shift onboarding,HR suite,19.4,Low adoption,,21800
+OP00974,Fromunclinic,fromunclinic.example,Professional services,Law firms,541110,158,AU,VIC,PE-backed,Traditional,Shift onboarding,HR suite,26.1,Status quo,,9100
+OP00976,Belhapkitchen,belhapkitchen.example,Retail,Independent retail,453998,50-199,US,CA,Owner-operated,Traditional,Shift onboarding,Paper files;Payroll bureau,16.6,Went with Hirewren,Hirewren,4000
+OP00977,Vimzinbuilders,vimzinbuilders.example,Construction,Specialty trades,238220,442,AU,VIC,Owner-operated,Traditional,Policy sign-off,HR suite;Spreadsheet rosters,4.6,No real need,,53200
+OP00980,Cammundental,cammundental.example,Retail,Independent retail,453998,50-199,US,FL,Franchise,Traditional,Payroll setup,HR suite;Payroll bureau;Spreadsheet rosters,8.6,Too small to use it,,7600
+OP00982,Junkipbuilders,junkipbuilders.example,Professional services,Law firms,541110,6,CA,AB,PE-backed,Digital-native,Hiring paperwork,Paper files;Scheduling app;Spreadsheet rosters,13.0,No real need,,500
+OP00983,Tibzinbuilders,tibzinbuilders.example,Professional services,Law firms,541110,10,US,FL,Owner-operated,Digital-native,Hiring paperwork,HR suite;Payroll bureau;Spreadsheet rosters,20.6,No real need,,900
+OP00988,Ellasudfitness,ellasudfitness.example,Retail,Independent retail,453998,219,US,CA,Franchise,Traditional,Policy sign-off,HR suite;Payroll bureau;Scheduling app,22.9,Too small to use it,,17300
+OP00990,Belcambakery,belcambakery.example,Healthcare,Dental practices,621210,434,US,NC,Franchise,Digital-native,Payroll setup,Paper files;Payroll bureau,29.6,Price,,38700
+OP00991,Camgilclinic,camgilclinic.example,Agency,Staffing agency,561311,10-49,US,NC,Owner-operated,Traditional,Payroll setup,HR suite;Paper files;Payroll bureau,14.8,Too small to use it,,1100
+OP00992,Ellazinstudio,ellazinstudio.example,Hospitality,Restaurants,722511,2,US,FL,Owner-operated,Traditional,Hiring paperwork,Payroll bureau;Scheduling app;Spreadsheet rosters,11.5,Timing,,300
+OP00993,Pipmunbuilders,pipmunbuilders.example,Construction,Specialty trades,238220,725,US,CO,Franchise,Traditional,Payroll setup,HR suite;Payroll bureau;Spreadsheet rosters,4.3,Timing,,62300
+OP00994,Vimkipstudio,vimkipstudio.example,Professional services,Law firms,541110,4,US,OH,Owner-operated,Traditional,Shift onboarding,Paper files;Spreadsheet rosters,22.1,No real need,,400
+OP00995,Kiprookshop,kiprookshop.example,Professional services,Law firms,541110,1-9,US,OH,Franchise,Traditional,Hiring paperwork,HR suite;Paper files;Spreadsheet rosters,18.9,No real need,,700
+OP00997,Yewgillaw,yewgillaw.example,Hospitality,Restaurants,722511,200-999,US,NC,Franchise,Traditional,Policy sign-off,Paper files;Payroll bureau;Scheduling app,18.9,Price,,21200
+OP00999,Junrookdental,junrookdental.example,Healthcare,Dental practices,621210,3,US,NC,PE-backed,Digital-native,Policy sign-off,Payroll bureau;Spreadsheet rosters,15.7,No decision,,300
+OP01001,Yewtiblaw,yewtiblaw.example,Retail,Independent retail,453998,18,US,NC,Franchise,Traditional,Policy sign-off,Spreadsheet rosters,6.2,Price,,1200
+OP01003,Dunyewkitchen,dunyewkitchen.example,Healthcare,Dental practices,621210,10-49,US,CO,Owner-operated,Traditional,Shift onboarding,HR suite,27.3,Too small to use it,,1200
+OP01004,Sudfrobakery,sudfrobakery.example,Fitness,Gyms and studios,713940,2,US,FL,Franchise,Traditional,Payroll setup,HR suite;Scheduling app;Spreadsheet rosters,7.0,Timing,,300
+OP01005,Hapkipstudio,hapkipstudio.example,Hospitality,Restaurants,722511,10-49,US,CA,Franchise,Traditional,Payroll setup,Spreadsheet rosters,7.1,Price,,900
+OP01007,Vimellaclinic,vimellaclinic.example,Construction,Specialty trades,238220,19,AU,NSW,PE-backed,Traditional,Hiring paperwork,HR suite;Scheduling app,16.8,Too small to use it,,1500
+OP01013,Ellawobbuilders,ellawobbuilders.example,Retail,Independent retail,453998,1-9,AU,VIC,PE-backed,Traditional,Shift onboarding,Paper files,24.9,Low adoption,,400
+OP01015,Froellabakery,froellabakery.example,Healthcare,Dental practices,621210,42,US,TX,Franchise,Traditional,Payroll setup,Scheduling app;Spreadsheet rosters,13.4,Went with Hirewren,Hirewren,4400
+OP01016,Ellarookbakery,ellarookbakery.example,Professional services,Law firms,541110,7,AU,NSW,Franchise,Traditional,Shift onboarding,Paper files;Payroll bureau,4.7,Too small to use it,,400
+OP01017,Tibsuddental,tibsuddental.example,Professional services,Law firms,541110,5,US,FL,Owner-operated,Traditional,Hiring paperwork,HR suite;Paper files;Scheduling app,9.8,No real need,,400
+OP01018,Nestdunco,nestdunco.example,Agency,Staffing agency,561311,18,CA,AB,Owner-operated,Traditional,Hiring paperwork,HR suite;Paper files;Scheduling app,30.6,Went with Hirewren,Hirewren,1800
+OP01019,Yewzinco,yewzinco.example,Retail,Independent retail,453998,200-999,AU,NSW,PE-backed,Digital-native,Policy sign-off,Payroll bureau,16.0,Too small to use it,,69700
+OP01022,Sudellakitchen,sudellakitchen.example,Hospitality,Restaurants,722511,6,AU,NSW,PE-backed,Digital-native,Payroll setup,HR suite;Paper files;Spreadsheet rosters,21.9,Timing,,400
+OP01023,Dunlopbakery,dunlopbakery.example,Healthcare,Dental practices,621210,817,US,CO,Owner-operated,Traditional,Payroll setup,HR suite;Payroll bureau;Scheduling app,18.0,No decision,,56900
+OP01027,Rookzinclinic,rookzinclinic.example,Healthcare,Dental practices,621210,2,US,TX,PE-backed,Traditional,Payroll setup,Paper files,9.7,Went with Hirewren,Hirewren,400
+OP01028,Zinfrolaw,zinfrolaw.example,Retail,Independent retail,453998,10-49,US,NC,Owner-operated,Traditional,Payroll setup,HR suite;Payroll bureau;Scheduling app,24.1,No real need,,2700
+OP01033,Junzinclinic,junzinclinic.example,Professional services,Law firms,541110,6,US,CO,Franchise,Traditional,Payroll setup,Paper files;Payroll bureau;Scheduling app,12.1,Low adoption,,400
+OP01034,Frovimdental,frovimdental.example,Healthcare,Dental practices,621210,13,US,CO,Owner-operated,Traditional,Shift onboarding,HR suite;Payroll bureau;Spreadsheet rosters,20.1,Timing,,800
+OP01037,Camhapfitness,camhapfitness.example,Agency,Staffing agency,561311,50-199,AU,VIC,Franchise,Traditional,Shift onboarding,HR suite,22.4,No real need,,7500
+OP01038,Sudcambuilders,sudcambuilders.example,Professional services,Law firms,541110,872,US,CA,Franchise,Traditional,Hiring paperwork,HR suite,20.6,Low adoption,,87500
+OP01045,Sudtibco,sudtibco.example,Fitness,Gyms and studios,713940,5,US,TX,Owner-operated,Traditional,Policy sign-off,Paper files;Scheduling app;Spreadsheet rosters,21.5,No real need,,400
+OP01046,Wobrookkitchen,wobrookkitchen.example,Healthcare,Dental practices,621210,2,US,CA,Franchise,Traditional,Payroll setup,HR suite;Scheduling app,10.1,No decision,,400
+OP01048,Wobgilshop,wobgilshop.example,Professional services,Law firms,541110,53,CA,ON,Franchise,Traditional,Policy sign-off,HR suite;Paper files;Spreadsheet rosters,25.3,No real need,,5400
+OP01049,Vimgilkitchen,vimgilkitchen.example,Fitness,Gyms and studios,713940,7,US,CO,Owner-operated,Traditional,Shift onboarding,HR suite;Paper files;Spreadsheet rosters,24.0,Status quo,,500
+OP01050,Vimtibdental,vimtibdental.example,Fitness,Gyms and studios,713940,37,US,FL,Owner-operated,Traditional,Policy sign-off,Paper files;Spreadsheet rosters,6.1,No real need,,2200
+OP01055,Dunnestbakery,dunnestbakery.example,Healthcare,Dental practices,621210,10-49,US,OH,PE-backed,Traditional,Hiring paperwork,HR suite,13.7,Price,,1100
+OP01056,Munvimshop,munvimshop.example,Fitness,Gyms and studios,713940,277,US,TX,Franchise,Traditional,Hiring paperwork,Paper files;Payroll bureau;Scheduling app,18.8,No decision,,20400
+OP01063,Vimrookfitness,vimrookfitness.example,Fitness,Gyms and studios,713940,29,CA,ON,Franchise,Traditional,Shift onboarding,Scheduling app,5.5,Status quo,,1700
+OP01066,Lopellakitchen,lopellakitchen.example,Professional services,Law firms,541110,4,US,OH,Owner-operated,Digital-native,Payroll setup,Spreadsheet rosters,8.3,Low adoption,,300
+OP01068,Belfroshop,belfroshop.example,Fitness,Gyms and studios,713940,7,US,CO,Franchise,Digital-native,Policy sign-off,HR suite;Paper files;Scheduling app,28.8,Low adoption,,700
+OP01069,Belmundental,belmundental.example,Healthcare,Dental practices,621210,10-49,US,TX,Owner-operated,Digital-native,Policy sign-off,Paper files;Payroll bureau;Spreadsheet rosters,7.4,No decision,,3300
+OP01073,Yewwobkitchen,yewwobkitchen.example,Agency,Staffing agency,561311,23,US,FL,Franchise,Traditional,Payroll setup,Payroll bureau;Spreadsheet rosters,22.0,No real need,,1400

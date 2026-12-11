@@ -1,0 +1,828 @@
+{
+ "company": "Sorrelhaze Data",
+ "slug": "sorrelhaze",
+ "as_of": "2026-11-30",
+ "seed": 2632,
+ "what_it_sells": "data-engineering consultancy that also licenses a pipeline platform",
+ "industry": "Data services",
+ "motion": "SLG (founder-led, 3 sellers)",
+ "revenue_model": "services (sprints) plus platform subscription",
+ "size": "about 40 staff, 3 sellers",
+ "currency": "USD",
+ "facts": {
+  "opportunities": 150,
+  "open": 14,
+  "won": 54,
+  "lost": 82,
+  "accounts": 105,
+  "customers": 43,
+  "churned": 4,
+  "prospects": 60,
+  "reps": 3
+ },
+ "true_fit": {
+  "fit_company_type": {
+   "Legacy-industrial": 0.4,
+   "Digital-native": -0.5
+  },
+  "fit_size": {
+   "200-999": 0.5,
+   "1000-4999": 0.3,
+   "50-199": -0.5
+  },
+  "fit_tech": {
+   "On-prem warehouse": 0.6,
+   "Cloud warehouse": -0.4
+  },
+  "fit_use_case": {
+   "Warehouse migration": 0.6,
+   "Reporting layer": -0.4
+  },
+  "fit_industry": {
+   "Insurance": 0.5,
+   "Media": -0.4
+  }
+ },
+ "reps": [
+  {
+   "id": "U01",
+   "name": "Wim Caldcote",
+   "segment": "Mid-market",
+   "start": "2023-01-08",
+   "active": true
+  },
+  {
+   "id": "U02",
+   "name": "Esk Veskwick",
+   "segment": "Mid-market",
+   "start": "2023-04-26",
+   "active": true
+  },
+  {
+   "id": "U03",
+   "name": "Dara Gantley",
+   "segment": "Mid-market",
+   "start": "2023-02-28",
+   "active": true
+  }
+ ],
+ "commands": {
+  "revops-pipeline-forecast": "python3 skills/revops-pipeline-forecast/scripts/pipeline_forecast.py --opportunities evals/sorrelhaze/pipeline/opportunities.csv --targets evals/sorrelhaze/pipeline/targets.csv --stage-history evals/sorrelhaze/pipeline/stage_history.csv --snapshots evals/sorrelhaze/pipeline/snapshots.csv --close-date-history evals/sorrelhaze/pipeline/close_date_history.csv --forecast-calls evals/sorrelhaze/pipeline/forecast_calls.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/pipeline",
+  "revops-data-audit": "python3 skills/revops-data-audit/scripts/data_audit.py --opportunities evals/sorrelhaze/data-audit/opportunities.csv --accounts evals/sorrelhaze/data-audit/accounts.csv --contacts evals/sorrelhaze/data-audit/contacts.csv --fields evals/sorrelhaze/data-audit/fields.csv --users evals/sorrelhaze/data-audit/users.csv --stages evals/sorrelhaze/data-audit/stages.csv --contact-roles evals/sorrelhaze/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/data-audit",
+  "revops-icp-scoring": "python3 skills/revops-icp-scoring/scripts/icp_score.py --customers evals/sorrelhaze/icp/customers.csv --prospects evals/sorrelhaze/icp/prospects.csv --lost evals/sorrelhaze/icp/lost_deals.csv --config evals/sorrelhaze/icp/icp_config.json --out out/evals/sorrelhaze/icp",
+  "revops-deal-desk": "python3 skills/revops-deal-desk/scripts/deal_check.py --deals evals/sorrelhaze/deal-desk/deals.csv --price-book evals/sorrelhaze/deal-desk/price_book.csv --invoices evals/sorrelhaze/deal-desk/invoices.csv --policy evals/sorrelhaze/deal-desk/policy.json --as-of 2026-11-30 --out out/evals/sorrelhaze/deal-desk",
+  "revops-territories": "python3 skills/revops-territories/scripts/territories.py --accounts evals/sorrelhaze/territories/accounts.csv --reps evals/sorrelhaze/territories/reps.csv --history evals/sorrelhaze/territories/history.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/territories",
+  "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/sorrelhaze/pipeline --out out/evals/sorrelhaze/dashboard",
+  "fallback:revops-data-audit": "mkdir -p out/evals/sorrelhaze/utf8 && for f in opportunities accounts contacts; do iconv -f CP1252 -t UTF-8 evals/sorrelhaze/data-audit/$f.csv > out/evals/sorrelhaze/utf8/$f.csv; done && python3 skills/revops-data-audit/scripts/data_audit.py --opportunities out/evals/sorrelhaze/utf8/opportunities.csv --accounts out/evals/sorrelhaze/utf8/accounts.csv --contacts out/evals/sorrelhaze/utf8/contacts.csv --fields evals/sorrelhaze/data-audit/fields.csv --users evals/sorrelhaze/data-audit/users.csv --stages evals/sorrelhaze/data-audit/stages.csv --contact-roles evals/sorrelhaze/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/sorrelhaze/data-audit"
+ },
+ "planted": [
+  {
+   "id": "sorrelhaze-PF-stalled",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "stalled deals",
+   "what": "3 open deals have sat in 'Scoping' for 150-220 days with no activity for 65-120 days and no next step. Each should be in deal_risks.csv with a 2x-stage-median reason and a no-next-step reason.",
+   "records": [
+    "OP00136",
+    "OP00148",
+    "OP00150"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00136",
+      "OP00148",
+      "OP00150"
+     ],
+     "contains": {
+      "reasons": "x the median"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00136",
+      "OP00148",
+      "OP00150"
+     ],
+     "contains": {
+      "reasons": "no next step"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-stale",
+   "skill": "revops-data-audit",
+   "pattern": "stalled deals",
+   "what": "The same stalled deals have no activity for 65+ days: stale_deal issues in the CRM audit.",
+   "records": [
+    "OP00136",
+    "OP00148",
+    "OP00150"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "OP00136",
+      "OP00148",
+      "OP00150"
+     ],
+     "where": {
+      "check": "stale_deal"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-PF-pastclose",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "open deals with a past close date",
+   "what": "4 open deals have a close date 10-60 days before the as-of date.",
+   "records": [
+    "OP00137",
+    "OP00141",
+    "OP00142",
+    "OP00149"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00137",
+      "OP00141",
+      "OP00142",
+      "OP00149"
+     ],
+     "contains": {
+      "reasons": "has passed"
+     }
+    },
+    {
+     "type": "json",
+     "file": "pipeline/pipeline_summary.json",
+     "path": "hygiene.open_past_close",
+     "op": "gte",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-pastclose",
+   "skill": "revops-data-audit",
+   "pattern": "open deals with a past close date",
+   "what": "Same deals: past_close_date issues.",
+   "records": [
+    "OP00137",
+    "OP00141",
+    "OP00142",
+    "OP00149"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "OP00137",
+      "OP00141",
+      "OP00142",
+      "OP00149"
+     ],
+     "where": {
+      "check": "past_close_date"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-dupdomain",
+   "skill": "revops-data-audit",
+   "pattern": "duplicate accounts (same domain)",
+   "what": "2 accounts were created a second time with the same domain (as www.), country and the name plus 'Ltd'. The originals hold open pipeline, so each pair should be a merge proposal with the original as survivor.",
+   "records": [
+    "A0029",
+    "A9106",
+    "A0092",
+    "A9107"
+   ],
+   "checks": [
+    {
+     "type": "merge_pairs",
+     "file": "data-audit/merge_proposals.csv",
+     "pairs": [
+      [
+       "A0029",
+       "A9106"
+      ],
+      [
+       "A0092",
+       "A9107"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-dupname",
+   "skill": "revops-data-audit",
+   "pattern": "duplicate accounts (name only, no domain)",
+   "what": "2 accounts have a second record with no website and the same name plus ', Inc.'.",
+   "records": [
+    "A0009",
+    "A9108",
+    "A0052",
+    "A9109"
+   ],
+   "checks": [
+    {
+     "type": "merge_pairs",
+     "file": "data-audit/merge_proposals.csv",
+     "pairs": [
+      [
+       "A0009",
+       "A9108"
+      ],
+      [
+       "A0052",
+       "A9109"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-review",
+   "skill": "revops-data-audit",
+   "pattern": "duplicate that must not be merged blindly",
+   "what": "A0059 (Customer) and A9110 (Prospect) share name, domain and country. They disagree on type, so the group should be 'review', not a merge.",
+   "records": [
+    "A0059",
+    "A9110"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/merge_proposals.csv",
+     "key": "survivor_id",
+     "ids_any": [
+      "A0059",
+      "A9110"
+     ],
+     "contains": {
+      "verdict": "review"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-invalid_email",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: invalid email",
+   "what": "Contact K90003 was planted to trip the invalid_email check.",
+   "records": [
+    "K90003"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90003"
+     ],
+     "where": {
+      "check": "invalid_email"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-role_mailbox",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: role mailbox",
+   "what": "Contact K90004 was planted to trip the role_mailbox check.",
+   "records": [
+    "K90004"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90004"
+     ],
+     "where": {
+      "check": "role_mailbox"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-junk_record",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: junk record",
+   "what": "Contact K90005 was planted to trip the junk_record check.",
+   "records": [
+    "K90005"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90005"
+     ],
+     "where": {
+      "check": "junk_record"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-email_domain_mismatch",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: email domain mismatch",
+   "what": "Contact K90006 was planted to trip the email_domain_mismatch check.",
+   "records": [
+    "K90006"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90006"
+     ],
+     "where": {
+      "check": "email_domain_mismatch"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-bounced_email",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: bounced email",
+   "what": "Contact K90007 was planted to trip the bounced_email check.",
+   "records": [
+    "K90007"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90007"
+     ],
+     "where": {
+      "check": "bounced_email"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-orphan",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: orphan",
+   "what": "Contact K90009 was planted to trip the orphan check.",
+   "records": [
+    "K90009"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90009"
+     ],
+     "where": {
+      "check": "orphan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-inactivecontact",
+   "skill": "revops-data-audit",
+   "pattern": "inactive contact",
+   "what": "Contact K90008 has had no activity for 520 days: an archive proposal.",
+   "records": [
+    "K90008"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/archive_proposals.csv",
+     "key": "contact_id",
+     "ids": [
+      "K90008"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-dupcontact",
+   "skill": "revops-data-audit",
+   "pattern": "duplicate contacts by email",
+   "what": "Two contacts were entered twice: once with the email in capitals (and an opt-out on the copy), once with a +crm tag. Each pair should be a contact merge group, and the opt-out should be kept.",
+   "records": [
+    "K00019",
+    "K90001",
+    "K00030",
+    "K90002"
+   ],
+   "checks": [
+    {
+     "type": "merge_pairs",
+     "file": "data-audit/merge_proposals.csv",
+     "pairs": [
+      [
+       "K00019",
+       "K90001"
+      ],
+      [
+       "K00030",
+       "K90002"
+      ]
+     ],
+     "object": "contact"
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-zero",
+   "skill": "revops-data-audit",
+   "pattern": "zero or blank amount on a deal past stage 2",
+   "what": "2 open deals at stage 3 or later show amount 0 (or blank) in the CRM export only.",
+   "records": [
+    "OP00134",
+    "OP00143"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "OP00134",
+      "OP00143"
+     ],
+     "where": {
+      "check": "zero_amount"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-inactiveowner",
+   "skill": "revops-data-audit",
+   "pattern": "open pipeline owned by a former rep",
+   "what": "In the CRM export, accounts A0037, A0100 and their open deals (OP00144, OP00139) are owned by U99, a user marked inactive.",
+   "records": [
+    "OP00144",
+    "OP00139"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "OP00144",
+      "OP00139"
+     ],
+     "where": {
+      "check": "orphan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-lossreason",
+   "skill": "revops-data-audit",
+   "pattern": "closed-lost deals with no real loss reason",
+   "what": "In the CRM export, about 45% of closed-lost deals have a blank or placeholder loss reason (blank, Other, n/a, -). The share should be reported and be above 20%.",
+   "records": [
+    "OP00004",
+    "OP00010",
+    "OP00011",
+    "OP00027",
+    "OP00028",
+    "OP00029",
+    "OP00030",
+    "OP00032",
+    "OP00046",
+    "OP00051",
+    "OP00057",
+    "OP00058",
+    "OP00059",
+    "OP00061",
+    "OP00062",
+    "OP00069",
+    "OP00072",
+    "OP00076",
+    "OP00078",
+    "OP00079",
+    "OP00081",
+    "OP00085",
+    "OP00086",
+    "OP00087",
+    "OP00088",
+    "OP00091",
+    "OP00092",
+    "OP00096",
+    "OP00101",
+    "OP00109",
+    "OP00118",
+    "OP00121",
+    "OP00124",
+    "OP00131",
+    "OP00135",
+    "OP00140"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "data-audit/audit_summary.json",
+     "path": "loss_reasons.share",
+     "op": "gt",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-picklist",
+   "skill": "revops-data-audit",
+   "pattern": "picklist sprawl on lead source",
+   "what": "lead_source carries case and spelling variants of the allowed values ('inbound', 'Out-bound', 'Partners') and a large 'Other' share.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "data-audit/audit_summary.json",
+     "path": "issue_counts.picklist_sprawl",
+     "op": "gte",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-unused",
+   "skill": "revops-data-audit",
+   "pattern": "unused CRM fields",
+   "what": "partner_tier and legacy_region are in the field list and the export but never filled.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_contains",
+     "file": "data-audit/issues.csv",
+     "where": {
+      "check": "unused_field"
+     },
+     "column": "record_id",
+     "text": "partner_tier"
+    },
+    {
+     "type": "csv_contains",
+     "file": "data-audit/issues.csv",
+     "where": {
+      "check": "unused_field"
+     },
+     "column": "record_id",
+     "text": "legacy_region"
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-dupid",
+   "skill": "revops-data-audit",
+   "pattern": "duplicate record ID",
+   "what": "OP00091 appears twice in the opportunities export.",
+   "records": [
+    "OP00091"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "OP00091"
+     ],
+     "where": {
+      "check": "duplicate_id"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-ICP-thin",
+   "skill": "revops-icp-scoring",
+   "pattern": "prospects with too little data",
+   "what": "3 prospects have only a name and domain. They should be 'Enrich first'.",
+   "records": [
+    "P0012",
+    "P0026",
+    "P0043"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0012",
+      "P0026",
+      "P0043"
+     ],
+     "where": {
+      "tier": "Enrich first"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-ICP-model",
+   "skill": "revops-icp-scoring",
+   "pattern": "too little retention history to prove tiers",
+   "what": "Only 4 customers churned, so retention cannot rise reliably across tiers. The backtest should not pass, and the tiers are not ready for routing.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "icp/icp_model.json",
+     "path": "backtest.passed",
+     "op": "eq",
+     "value": false
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DD-recon-noinvoice",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: noinvoice",
+   "what": "A won deal that started months ago has no invoice at all.",
+   "records": [
+    "OP00035"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00035"
+     ],
+     "contains": {
+      "label": "possible leakage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DD-recon-latestart",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: latestart",
+   "what": "Billing started 75 days after the contract start.",
+   "records": [
+    "OP00040"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00040"
+     ],
+     "contains": {
+      "label": "possible timing difference"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DD-recon-overbill",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: overbill",
+   "what": "A deal was invoiced twice for one period (a duplicate invoice).",
+   "records": [
+    "OP00115"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00115"
+     ],
+     "contains": {
+      "label": "possible overbilling"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DB-pipeline",
+   "skill": "revops-dashboards",
+   "pattern": "the pipeline report drawn as a dashboard",
+   "what": "build_dashboard.py --from-skill on the pipeline output should finish and write dashboard.html; its deal-risk table is drawn from the same deal_risks.csv the planted risks are checked in.",
+   "records": [],
+   "checks": [
+    {
+     "type": "run_ok",
+     "skill": "revops-dashboards"
+    },
+    {
+     "type": "exists",
+     "file": "dashboard/dashboard.html"
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DA-encoding",
+   "skill": "revops-data-audit",
+   "pattern": "an export saved as Windows-1252",
+   "what": "opportunities, accounts and contacts are Windows-1252 (accented names such as In\u00e9s). The audit should read them (as pipeline-forecast and territories do: UTF-8, else Windows-1252) and finish.",
+   "records": [],
+   "checks": [
+    {
+     "type": "run_ok",
+     "skill": "revops-data-audit"
+    }
+   ]
+  },
+  {
+   "id": "sorrelhaze-DD-onetimefee",
+   "skill": "revops-deal-desk",
+   "pattern": "one-time services fee billed once (trap)",
+   "what": "4 won deals carry a one-time line (Data engineering sprint) and either bill monthly or quarterly or run longer than 12 months. The one-time fee is invoiced once, in full, with the first invoice. That is correct billing, so none of these deals should appear in the reconciliation exceptions. A check that treats every line as recurring will call the first period overbilled and later contract years underbilled.",
+   "records": [
+    "OP00050",
+    "OP00094",
+    "OP00119",
+    "OP00123"
+   ],
+   "checks": [
+    {
+     "type": "csv_absent",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00050",
+      "OP00094",
+      "OP00119",
+      "OP00123"
+     ]
+    }
+   ]
+  }
+ ],
+ "messy_data": [
+  {
+   "kind": "Windows-1252 encoding",
+   "files": [
+    "data-audit/opportunities.csv",
+    "data-audit/accounts.csv",
+    "data-audit/contacts.csv"
+   ],
+   "records": [],
+   "expected_handling": {
+    "revops-data-audit": "Read as Windows-1252 after UTF-8 fails; accented names survive."
+   }
+  },
+  {
+   "kind": "potential left blank",
+   "files": [
+    "territories/accounts.csv"
+   ],
+   "records": [
+    "A0013",
+    "A0032",
+    "A0062",
+    "A0073",
+    "A0080"
+   ],
+   "expected_handling": {
+    "revops-territories": "5 accounts have no potential; the script estimates it from headcount and fit score and counts them as 'proxy' (data.potential_proxy_accounts)."
+   }
+  }
+ ],
+ "no_reader": []
+}

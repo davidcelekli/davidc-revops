@@ -1,0 +1,7 @@
+stage,order,probability,is_closed,is_won,required_fields
+Lead,1,10,false,false,
+Scoping,2,30,false,false,amount
+Proposal sent,3,50,false,false,next_step
+Negotiation,4,75,false,false,
+Closed Won,5,100,true,true,
+Closed Lost,6,0,true,false,

@@ -1,0 +1,941 @@
+account_id,account_name,website,parent_id,owner,country,type,industry,employees,annual_revenue,created_date
+A0001,Belkipbakery,belkipbakery.example,,U11,AU,Prospect,Healthcare,956,162616230,2023-12-10
+A0002,Lophapco,lophapco.example,,U01,US,Prospect,Hospitality,11,2394066,2023-08-19
+A0003,Camyewbakery,camyewbakery.example,,U02,US,Customer,Professional services,14,2759567,2024-02-02
+A0004,Camyewclinic,camyewclinic.example,,U09,US,Prospect,Healthcare,288,67932404,2023-12-12
+A0005,Hapjunkitchen,hapjunkitchen.example,,U02,AU,Prospect,Hospitality,5,687959,2024-04-26
+A0006,Nestsudbuilders,nestsudbuilders.example,,U11,AU,Prospect,Professional services,217,25603571,2024-03-04
+A0007,Dunneststudio,dunneststudio.example,,U02,US,Prospect,Agency,38,5866091,2024-01-26
+A0008,Hapmunlaw,hapmunlaw.example,,U04,US,Prospect,Construction,16,3758985,2024-02-03
+A0009,Rookhapbakery,rookhapbakery.example,,U12,US,Prospect,Healthcare,113,29095496,2023-07-10
+A0010,Gilkipclinic,gilkipclinic.example,,U04,US,Customer,Fitness,10,1010769,2024-03-23
+A0011,Junkipco,junkipco.example,,U09,CA,Former customer,Fitness,407,99901892,2023-07-08
+A0012,Piptibshop,piptibshop.example,,U02,US,Prospect,Hospitality,57,11450842,2023-06-07
+A0013,Frowobkitchen,frowobkitchen.example,,U12,US,Customer,Hospitality,251,56306480,2024-04-02
+A0014,Nestvimdental,nestvimdental.example,,U02,US,Prospect,Healthcare,61,15508143,2023-09-16
+A0015,Vimrookbakery,vimrookbakery.example,,U02,AU,Customer,Agency,29,6214091,2024-06-01
+A0016,Ellasudstudio,ellasudstudio.example,,U12,CA,Customer,Professional services,154,34308483,2024-02-21
+A0017,Junwobfitness,junwobfitness.example,,U01,CA,Former customer,Retail,75,14229243,2024-05-11
+A0018,Hapbelclinic,hapbelclinic.example,,U06,US,Prospect,Agency,65,9669498,2023-07-18
+A0019,Ellacambuilders,ellacambuilders.example,,U11,US,Prospect,Agency,318,57539859,2023-06-04
+A0020,Lopzinkitchen,lopzinkitchen.example,,U03,AU,Prospect,Retail,2,183382,2024-04-30
+A0021,Zinmunshop,zinmunshop.example,,U04,US,Prospect,Retail,4,882997,2023-08-09
+A0022,Ellabelco,ellabelco.example,,U02,US,Prospect,Healthcare,15,3613443,2023-10-21
+A0023,Frojunbuilders,frojunbuilders.example,,U12,US,Prospect,Professional services,538,78879543,2023-08-05
+A0024,Pipsudshop,pipsudshop.example,,U01,US,Prospect,Healthcare,5,1021899,2024-01-19
+A0025,Cambeldental,cambeldental.example,,U02,CA,Prospect,Professional services,8,1799020,2023-08-14
+A0026,Rookwobfitness,rookwobfitness.example,,U12,US,Prospect,Fitness,120,22893797,2023-07-28
+A0027,Rookdunstudio,rookdunstudio.example,,U02,US,Customer,Healthcare,22,3003722,2023-10-14
+A0028,Dunhapdental,dunhapdental.example,,U05,US,Former customer,Construction,4,444039,2024-05-13
+A0029,Hapcambuilders,hapcambuilders.example,,U02,US,Customer,Construction,50,8889697,2023-07-11
+A0030,Zinnestdental,zinnestdental.example,,U06,US,Customer,Hospitality,4,948482,2023-06-09
+A0031,Wobjundental,wobjundental.example,,U08,AU,Prospect,Agency,3,275493,2023-10-30
+A0032,Froneststudio,froneststudio.example,,U12,US,Prospect,Professional services,426,106684799,2024-03-22
+A0033,Munsudkitchen,munsudkitchen.example,,U08,US,Prospect,Professional services,91,21919200,2024-02-19
+A0034,Loprookbakery,loprookbakery.example,,U08,US,Prospect,Agency,8,1030546,2023-11-05
+A0035,Gillopco,gillopco.example,,U10,US,Former customer,Hospitality,846,197949219,2024-05-12
+A0036,Kiphapbuilders,kiphapbuilders.example,,U09,US,Prospect,Retail,212,43627431,2023-06-19
+A0037,Belpipfitness,belpipfitness.example,,U02,US,Customer,Fitness,20,5195433,2024-02-27
+A0038,Belwobshop,belwobshop.example,,U03,US,Customer,Professional services,44,5175233,2024-01-07
+A0039,Frocambakery,frocambakery.example,,U07,US,Customer,Fitness,41,5780264,2023-10-30
+A0040,Pipnestbuilders,pipnestbuilders.example,,U05,US,Former customer,Agency,22,2312815,2024-01-02
+A0041,Tibwobshop,tibwobshop.example,,U01,US,Customer,Construction,23,2158629,2023-07-10
+A0042,Wobsudshop,wobsudshop.example,,U06,US,Prospect,Fitness,43,3974566,2024-05-07
+A0043,Nestyewstudio,nestyewstudio.example,,U05,US,Customer,Agency,55,11655311,2024-04-17
+A0044,Yewrooklaw,yewrooklaw.example,,U03,US,Prospect,Fitness,15,2576951,2024-03-04
+A0045,Vimcamclinic,vimcamclinic.example,,U01,AU,Customer,Hospitality,56,10828866,2023-06-11
+A0046,Nesthapbakery,nesthapbakery.example,,U02,US,Prospect,Fitness,38,5155262,2023-12-23
+A0047,Yewzinstudio,yewzinstudio.example,,U04,AU,Prospect,Professional services,96,22587581,2024-04-28
+A0048,Hapbelshop,hapbelshop.example,,U02,US,Customer,Healthcare,91,8605907,2023-07-02
+A0049,Muntibfitness,muntibfitness.example,,U05,AU,Prospect,Fitness,10,2439786,2024-03-12
+A0050,Yewellaco,yewellaco.example,,U09,CA,Customer,Healthcare,234,33659572,2023-06-03
+A0051,Rookmunclinic,rookmunclinic.example,,U02,CA,Customer,Construction,91,20786390,2024-02-28
+A0052,Pipbelkitchen,pipbelkitchen.example,,U06,US,Prospect,Professional services,36,9315356,2024-04-07
+A0053,Vimwoblaw,vimwoblaw.example,,U01,US,Prospect,Healthcare,8,1966886,2023-10-30
+A0054,Yewsudbuilders,yewsudbuilders.example,,U04,US,Prospect,Agency,2,412389,2023-08-12
+A0055,Dunhapbuilders,dunhapbuilders.example,,U05,US,Prospect,Fitness,2,264937,2023-10-24
+A0056,Wobyewclinic,wobyewclinic.example,,U07,US,Customer,Professional services,76,13341032,2023-12-17
+A0057,Dunjunkitchen,dunjunkitchen.example,,U09,US,Prospect,Healthcare,368,48030510,2023-11-25
+A0058,Wobyewdental,wobyewdental.example,,U12,US,Customer,Construction,140,28890286,2024-03-30
+A0059,Lopdunbakery,lopdunbakery.example,,U11,US,Customer,Hospitality,184,16842404,2023-08-01
+A0060,Wobmunco,wobmunco.example,,U03,CA,Prospect,Construction,6,1287208,2023-06-24
+A0061,Rooknestkitchen,rooknestkitchen.example,,U01,US,Former customer,Agency,18,3035026,2024-06-27
+A0062,Rookjunbuilders,rookjunbuilders.example,,U01,US,Prospect,Healthcare,9,2289798,2024-01-04
+A0063,Munbelshop,munbelshop.example,,U10,CA,Prospect,Agency,794,187734470,2024-04-18
+A0064,Rookmunbakery,rookmunbakery.example,,U12,US,Prospect,Agency,311,32001752,2023-06-14
+A0065,Wobcamfitness,wobcamfitness.example,,U05,CA,Customer,Fitness,74,18309429,2024-06-14
+A0066,Ellakipshop,ellakipshop.example,,U10,US,Customer,Healthcare,139,21629851,2023-09-02
+A0067,Junvimclinic,junvimclinic.example,,U02,US,Customer,Construction,23,4614601,2024-03-24
+A0068,Nestwoblaw,nestwoblaw.example,,U11,CA,Customer,Hospitality,130,18250673,2024-02-24
+A0069,Zinsudfitness,zinsudfitness.example,,U02,US,Customer,Construction,7,1124672,2024-04-14
+A0070,Lopmunlaw,lopmunlaw.example,,U11,US,Prospect,Professional services,336,47004718,2023-09-06
+A0071,Vimmunlaw,vimmunlaw.example,,U02,US,Customer,Hospitality,75,11867574,2023-09-26
+A0072,Pipsuddental,pipsuddental.example,,U02,US,Prospect,Fitness,11,1162302,2023-06-06
+A0073,Gilpipbuilders,gilpipbuilders.example,,U03,US,Customer,Hospitality,33,5135631,2023-10-19
+A0074,Gilpiplaw,gilpiplaw.example,,U02,CA,Prospect,Professional services,15,1477224,2023-09-27
+A0075,Yewdunlaw,yewdunlaw.example,,U02,US,Prospect,Construction,11,1230865,2024-05-03
+A0076,Munpipfitness,munpipfitness.example,,U02,AU,Prospect,Hospitality,11,1988099,2023-10-07
+A0077,Wobkiplaw,wobkiplaw.example,,U11,US,Customer,Healthcare,803,166840154,2023-12-09
+A0078,Junhapclinic,junhapclinic.example,,U02,US,Customer,Professional services,51,5058440,2023-10-24
+A0079,Tibmunlaw,tibmunlaw.example,,U09,US,Customer,Healthcare,166,21036783,2023-06-04
+A0080,Sudfrobakery,sudfrobakery.example,,U06,US,Prospect,Fitness,2,291082,2024-02-12
+A0081,Tibgilbakery,tibgilbakery.example,,U07,AU,Prospect,Retail,2,202622,2023-07-14
+A0082,Dunkipkitchen,dunkipkitchen.example,,U02,CA,Prospect,Professional services,20,4861989,2023-11-07
+A0083,Loptibstudio,loptibstudio.example,,U07,US,Prospect,Fitness,4,521063,2023-10-27
+A0084,Dunjunfitness,dunjunfitness.example,,U03,US,Prospect,Construction,91,9359051,2024-05-05
+A0085,Loppipclinic,loppipclinic.example,,U02,US,Prospect,Retail,3,495791,2024-06-11
+A0086,Frodunshop,frodunshop.example,,U02,US,Customer,Fitness,16,1942534,2024-02-08
+A0087,Rookkipco,rookkipco.example,,U02,CA,Former customer,Construction,3,591731,2024-05-01
+A0088,Dungilco,dungilco.example,,U02,US,Customer,Healthcare,90,8399782,2024-03-23
+A0089,Sudmunbuilders,sudmunbuilders.example,,U02,CA,Customer,Hospitality,33,7241380,2023-07-17
+A0090,Wobrookbuilders,wobrookbuilders.example,,U08,US,Prospect,Agency,2,261778,2023-07-26
+A0091,Kipgilshop,kipgilshop.example,,U12,AU,Customer,Fitness,760,180192365,2024-04-29
+A0092,Kipwobdental,kipwobdental.example,,U01,US,Prospect,Professional services,2,422720,2023-08-29
+A0093,Kipellabuilders,kipellabuilders.example,,U02,US,Former customer,Construction,2,432335,2024-02-18
+A0094,Mungilbuilders,mungilbuilders.example,,U08,US,Prospect,Healthcare,37,3687352,2024-04-23
+A0095,Frotibshop,frotibshop.example,,U02,US,Prospect,Retail,5,972164,2024-05-16
+A0096,Tiblopfitness,tiblopfitness.example,,U01,US,Customer,Professional services,37,9079608,2024-02-22
+A0097,Rookcamdental,rookcamdental.example,,U09,US,Prospect,Construction,311,61891798,2023-10-24
+A0098,Vimellaclinic,vimellaclinic.example,,U02,AU,Prospect,Construction,19,1808292,2023-10-11
+A0099,Junrookkitchen,junrookkitchen.example,,U10,US,Customer,Professional services,118,21105357,2023-11-01
+A0100,Ellazinbuilders,ellazinbuilders.example,,U04,US,Customer,Hospitality,57,13448715,2023-07-08
+A0101,Lopgilkitchen,lopgilkitchen.example,,U02,US,Customer,Hospitality,3,296182,2023-08-20
+A0102,Lopsudfitness,lopsudfitness.example,,U02,US,Prospect,Agency,4,558220,2023-09-09
+A0103,Dunlopstudio,dunlopstudio.example,,U06,US,Prospect,Agency,62,8288119,2024-04-25
+A0104,Hapsudstudio,hapsudstudio.example,,U04,US,Former customer,Professional services,38,7457329,2023-07-27
+A0105,Junnestkitchen,junnestkitchen.example,,U02,CA,Customer,Fitness,54,11046659,2023-09-23
+A0106,Belhapkitchen,belhapkitchen.example,,U08,US,Prospect,Retail,64,11029782,2024-05-08
+A0107,Munellakitchen,munellakitchen.example,,U06,AU,Prospect,Professional services,20,1882220,2024-06-30
+A0108,Yewpipstudio,yewpipstudio.example,,U06,US,Prospect,Retail,28,6096756,2024-06-25
+A0109,Gilvimbakery,gilvimbakery.example,,U02,CA,Customer,Hospitality,5,919343,2024-02-08
+A0110,Piploplaw,piploplaw.example,,U07,US,Prospect,Fitness,43,8729220,2023-11-13
+A0111,Lopkipbuilders,lopkipbuilders.example,,U03,CA,Prospect,Professional services,23,3185937,2023-12-11
+A0112,Beljunfitness,beljunfitness.example,,U08,US,Prospect,Fitness,14,2204927,2023-10-19
+A0113,Sudtibco,sudtibco.example,,U02,US,Prospect,Fitness,5,957119,2023-07-27
+A0114,Rooknestfitness,rooknestfitness.example,,U10,AU,Prospect,Hospitality,267,35201553,2023-11-27
+A0115,Belnestco,belnestco.example,,U06,US,Prospect,Construction,69,8658527,2023-09-06
+A0116,Sudellalaw,sudellalaw.example,,U02,AU,Customer,Agency,71,11731241,2024-05-06
+A0117,Yewzindental,yewzindental.example,,U08,CA,Prospect,Professional services,76,15258104,2024-03-03
+A0118,Vimpipstudio,vimpipstudio.example,,U03,US,Prospect,Fitness,2,511252,2023-12-16
+A0119,Gilloplaw,gilloplaw.example,,U01,CA,Former customer,Fitness,4,418490,2023-07-19
+A0120,Haptibco,haptibco.example,,U08,US,Customer,Fitness,17,3066948,2023-08-09
+A0121,Zinkipdental,zinkipdental.example,,U05,US,Prospect,Agency,5,1090034,2023-11-28
+A0122,Kipjunclinic,kipjunclinic.example,,U10,US,Prospect,Construction,194,19814226,2023-07-21
+A0123,Suddunkitchen,suddunkitchen.example,,U04,US,Prospect,Professional services,3,476553,2024-01-07
+A0124,Pipzinstudio,pipzinstudio.example,,U02,US,Prospect,Hospitality,9,1094298,2024-02-29
+A0125,Tiblopbakery,tiblopbakery.example,,U06,US,Prospect,Retail,5,1187000,2024-02-13
+A0126,Suddunstudio,suddunstudio.example,,U06,US,Customer,Professional services,79,17556194,2023-12-12
+A0127,Munwobclinic,munwobclinic.example,,U02,AU,Customer,Hospitality,58,12082095,2023-09-23
+A0128,Rookvimstudio,rookvimstudio.example,,U02,US,Prospect,Hospitality,4,1028016,2023-08-19
+A0129,Froellashop,froellashop.example,,U03,CA,Prospect,Healthcare,4,839102,2023-12-08
+A0130,Loprookstudio,loprookstudio.example,,U04,US,Former customer,Agency,2,210730,2024-04-07
+A0131,Yewtibco,yewtibco.example,,U07,US,Customer,Retail,35,3994256,2024-02-29
+A0132,Haplopco,haplopco.example,,U05,AU,Former customer,Construction,85,15920084,2023-07-20
+A0133,Sudhapkitchen,sudhapkitchen.example,,U02,US,Customer,Agency,62,12760103,2023-12-26
+A0134,Lopsudclinic,lopsudclinic.example,,U08,US,Customer,Hospitality,21,4739008,2023-12-04
+A0135,Junsudstudio,junsudstudio.example,,U10,AU,Prospect,Retail,805,108592716,2023-12-29
+A0136,Munlopclinic,munlopclinic.example,,U07,US,Prospect,Professional services,5,968184,2023-09-18
+A0137,Tibellastudio,tibellastudio.example,,U04,US,Prospect,Construction,46,11523174,2023-08-25
+A0138,Kiprookdental,kiprookdental.example,,U05,CA,Prospect,Agency,12,1991128,2024-04-14
+A0139,Belzinstudio,belzinstudio.example,,U11,AU,Customer,Construction,410,42778867,2024-06-27
+A0140,Pipdunbakery,pipdunbakery.example,,U06,US,Customer,Professional services,10,997223,2024-05-17
+A0141,Hapcamstudio,hapcamstudio.example,,U01,US,Customer,Fitness,73,12300530,2023-12-21
+A0142,Hapsudco,hapsudco.example,,U02,US,Prospect,Construction,20,1939734,2024-05-01
+A0143,Vimtibstudio,vimtibstudio.example,,U12,CA,Prospect,Agency,270,35797011,2023-11-29
+A0144,Dunrookco,dunrookco.example,,U02,US,Prospect,Hospitality,3,313211,2024-05-08
+A0145,Belellaclinic,belellaclinic.example,,U06,US,Prospect,Agency,3,542199,2023-12-15
+A0146,Yewcamfitness,yewcamfitness.example,,U05,CA,Former customer,Retail,2,448184,2023-07-19
+A0147,Hapjunstudio,hapjunstudio.example,,U02,AU,Prospect,Hospitality,2,350221,2024-01-17
+A0148,Wobyewkitchen,wobyewkitchen.example,,U10,CA,Prospect,Agency,431,78036821,2023-08-02
+A0149,Wobcamclinic,wobcamclinic.example,,U02,US,Customer,Construction,93,18559706,2023-09-05
+A0150,Sudjundental,sudjundental.example,,U02,US,Prospect,Construction,16,1725929,2023-12-08
+A0151,Duncamshop,duncamshop.example,,U09,US,Customer,Agency,104,13696098,2023-09-20
+A0152,Kipfrolaw,kipfrolaw.example,,U03,US,Prospect,Construction,9,2019415,2024-02-06
+A0153,Vimbelbakery,vimbelbakery.example,,U02,AU,Prospect,Professional services,18,3827716,2024-03-04
+A0154,Frodunkitchen,frodunkitchen.example,,U10,AU,Prospect,Healthcare,484,115223045,2024-06-03
+A0155,Munellashop,munellashop.example,,U11,AU,Prospect,Professional services,165,26384291,2023-10-14
+A0156,Yewnestkitchen,yewnestkitchen.example,,U07,AU,Prospect,Construction,2,285902,2024-07-01
+A0157,Ellarooklaw,ellarooklaw.example,,U01,AU,Prospect,Agency,93,18405646,2023-05-30
+A0158,Ellapipkitchen,ellapipkitchen.example,,U03,US,Prospect,Fitness,18,2517365,2024-03-28
+A0159,Muncamshop,muncamshop.example,,U11,US,Prospect,Agency,141,29681211,2024-05-22
+A0160,Vimkipfitness,vimkipfitness.example,,U10,CA,Prospect,Fitness,661,85472205,2024-02-10
+A0161,Ellasudclinic,ellasudclinic.example,,U01,CA,Customer,Hospitality,17,1584385,2024-05-20
+A0162,Sudlopbakery,sudlopbakery.example,,U02,CA,Prospect,Construction,8,1608979,2024-01-03
+A0163,Yewfrolaw,yewfrolaw.example,,U04,US,Prospect,Hospitality,34,8432989,2024-06-24
+A0164,Yewfroco,yewfroco.example,,U06,US,Customer,Construction,85,11437937,2023-11-23
+A0165,Rookhapclinic,rookhapclinic.example,,U04,US,Prospect,Agency,6,652110,2023-09-29
+A0166,Dunjunbuilders,dunjunbuilders.example,,U04,US,Customer,Healthcare,9,2223353,2023-06-01
+A0167,Gilnestbakery,gilnestbakery.example,,U07,AU,Prospect,Professional services,3,502848,2024-01-24
+A0168,Vimsudbuilders,vimsudbuilders.example,,U11,CA,Customer,Healthcare,274,29812934,2024-06-22
+A0169,Camdunbuilders,camdunbuilders.example,,U08,US,Prospect,Retail,3,769801,2023-09-28
+A0170,Wobsudstudio,wobsudstudio.example,,U04,AU,Customer,Fitness,92,11637745,2023-06-28
+A0171,Camvimshop,camvimshop.example,,U07,US,Prospect,Construction,7,1162675,2024-01-02
+A0172,Junzinclinic,junzinclinic.example,,U05,US,Prospect,Professional services,6,1184073,2024-06-22
+A0173,Yewrookfitness,yewrookfitness.example,,U02,AU,Prospect,Professional services,58,11949669,2024-04-17
+A0174,Rookpipkitchen,rookpipkitchen.example,,U01,US,Prospect,Hospitality,3,433752,2024-02-13
+A0175,Haplopdental,haplopdental.example,,U02,US,Former customer,Retail,2,357032,2024-05-15
+A0176,Pipmunshop,pipmunshop.example,,U10,US,Prospect,Retail,166,37061483,2024-02-29
+A0177,Campipbuilders,campipbuilders.example,,U06,CA,Prospect,Agency,6,1281816,2023-09-15
+A0178,Nestgilbuilders,nestgilbuilders.example,,U11,US,Prospect,Fitness,826,207201439,2024-02-02
+A0179,Mundunstudio,mundunstudio.example,,U03,US,Customer,Fitness,52,11703159,2024-05-31
+A0180,Rookzinclinic,rookzinclinic.example,,U01,US,Prospect,Healthcare,2,444577,2024-03-28
+A0181,Sudgilclinic,sudgilclinic.example,,U10,US,Customer,Retail,367,38415643,2024-03-25
+A0182,Belcamco,belcamco.example,,U02,US,Prospect,Agency,35,7802763,2023-09-20
+A0183,Woblopdental,woblopdental.example,,U05,US,Prospect,Construction,11,1928204,2023-07-11
+A0184,Wobpipstudio,wobpipstudio.example,,U05,AU,Customer,Agency,57,5701149,2024-01-12
+A0185,Fromunco,fromunco.example,,U09,US,Prospect,Construction,505,84262372,2024-03-06
+A0186,Kiplopbakery,kiplopbakery.example,,U07,US,Prospect,Professional services,6,1370885,2023-08-10
+A0187,Munzinfitness,munzinfitness.example,,U10,US,Prospect,Healthcare,152,21420348,2023-06-16
+A0188,Hapzinbakery,hapzinbakery.example,,U09,US,Prospect,Agency,562,58854456,2023-06-21
+A0189,Camdunlaw,camdunlaw.example,,U02,CA,Customer,Construction,2,382965,2024-01-11
+A0190,Tibfrofitness,tibfrofitness.example,,U12,US,Prospect,Agency,546,102969212,2024-03-14
+A0191,Piprookkitchen,piprookkitchen.example,,U02,US,Prospect,Construction,15,2507417,2023-08-27
+A0192,Hapwobclinic,hapwobclinic.example,,U02,AU,Customer,Professional services,46,7995828,2024-04-27
+A0193,Wobjunstudio,wobjunstudio.example,,U02,US,Customer,Fitness,15,3329000,2024-03-01
+A0194,Mundunkitchen,mundunkitchen.example,,U09,US,Prospect,Retail,352,43621704,2023-12-15
+A0195,Yewvimkitchen,yewvimkitchen.example,,U02,US,Customer,Healthcare,37,8696542,2024-01-14
+A0196,Dungilfitness,dungilfitness.example,,U11,US,Prospect,Hospitality,118,29921925,2024-03-02
+A0197,Junrookdental,junrookdental.example,,U02,US,Prospect,Healthcare,3,655490,2024-02-09
+A0198,Tibdunstudio,tibdunstudio.example,,U12,US,Prospect,Hospitality,227,43256771,2024-03-25
+A0199,Dunwobfitness,dunwobfitness.example,,U07,US,Prospect,Agency,15,2873365,2023-10-19
+A0200,Hapnestkitchen,hapnestkitchen.example,,U02,US,Prospect,Professional services,4,733641,2023-10-22
+A0201,Zinrookclinic,zinrookclinic.example,,U04,CA,Customer,Fitness,66,8569926,2023-09-06
+A0202,Munfrostudio,munfrostudio.example,,U06,AU,Customer,Fitness,50,7861280,2023-09-13
+A0203,Zinkipbuilders,zinkipbuilders.example,,U05,US,Customer,Construction,60,12048193,2023-11-07
+A0204,Camwobbakery,camwobbakery.example,,U05,CA,Prospect,Agency,4,609288,2023-09-22
+A0205,Ellamunclinic,ellamunclinic.example,,U03,AU,Customer,Construction,89,15066085,2023-07-21
+A0206,Wobpipclinic,wobpipclinic.example,,U09,US,Customer,Construction,140,32255388,2023-11-11
+A0207,Nestyewbuilders,nestyewbuilders.example,,U06,CA,Prospect,Agency,22,5345953,2023-10-23
+A0208,Frozinstudio,frozinstudio.example,,U10,US,Prospect,Fitness,516,89101936,2024-01-08
+A0209,Sudrookstudio,sudrookstudio.example,,U02,US,Prospect,Professional services,10,1958299,2024-04-16
+A0210,Belgillaw,belgillaw.example,,U06,US,Prospect,Construction,4,673878,2023-07-29
+A0211,Nestgillaw,nestgillaw.example,,U02,US,Customer,Fitness,20,3991387,2023-09-20
+A0212,Zindunlaw,zindunlaw.example,,U11,US,Customer,Construction,526,126641413,2024-02-18
+A0213,Nestjunkitchen,nestjunkitchen.example,,U07,US,Prospect,Hospitality,4,427685,2023-09-25
+A0214,Junellabuilders,junellabuilders.example,,U08,AU,Prospect,Agency,4,712942,2023-11-17
+A0215,Belhapbuilders,belhapbuilders.example,,U08,US,Customer,Retail,10,2304546,2023-07-18
+A0216,Happipbuilders,happipbuilders.example,,U12,US,Customer,Professional services,178,16142945,2023-05-30
+A0217,Dunhaplaw,dunhaplaw.example,,U03,US,Prospect,Professional services,2,255584,2024-01-04
+A0218,Vimhapbakery,vimhapbakery.example,,U03,US,Customer,Healthcare,19,3194595,2024-06-23
+A0219,Gilvimshop,gilvimshop.example,,U11,CA,Prospect,Agency,158,27648076,2024-04-07
+A0220,Rookcamlaw,rookcamlaw.example,,U08,US,Prospect,Retail,5,827376,2024-05-21
+A0221,Dunsudshop,dunsudshop.example,,U09,US,Prospect,Fitness,379,61161032,2024-06-01
+A0222,Kiprookshop,kiprookshop.example,,U03,US,Prospect,Professional services,8,1860618,2023-06-20
+A0223,Giljunbuilders,giljunbuilders.example,,U10,US,Customer,Retail,371,47403888,2024-04-28
+A0224,Woblopco,woblopco.example,,U02,CA,Customer,Hospitality,12,2108947,2023-11-23
+A0225,Piplopfitness,piplopfitness.example,,U02,US,Prospect,Agency,22,2755870,2023-05-29
+A0226,Tibgilco,tibgilco.example,,U01,CA,Prospect,Fitness,14,1406074,2023-12-23
+A0227,Kipfrokitchen,kipfrokitchen.example,,U01,US,Prospect,Healthcare,5,1108446,2024-05-10
+A0228,Camvimbakery,camvimbakery.example,,U11,AU,Prospect,Retail,428,106753794,2023-08-06
+A0229,Rookjunshop,rookjunshop.example,,U09,AU,Customer,Professional services,268,37452310,2023-10-06
+A0230,Rookhapbuilders,rookhapbuilders.example,,U08,US,Prospect,Construction,22,4850815,2024-05-12
+A0231,Zingilbakery,zingilbakery.example,,U02,US,Prospect,Retail,93,18040337,2023-11-22
+A0232,Cammundental,cammundental.example,,U04,US,Prospect,Retail,89,17431088,2024-05-05
+A0233,Yewvimshop,yewvimshop.example,,U03,US,Prospect,Professional services,3,640003,2023-11-16
+A0234,Yewtibkitchen,yewtibkitchen.example,,U02,US,Prospect,Hospitality,6,652491,2023-06-03
+A0235,Lopmundental,lopmundental.example,,U02,AU,Prospect,Retail,2,435265,2024-05-12
+A0236,Pipkipfitness,pipkipfitness.example,,U04,AU,Customer,Professional services,83,17733739,2024-02-11
+A0237,Yewgildental,yewgildental.example,,U05,US,Prospect,Agency,2,419454,2024-02-18
+A0238,Nestdunclinic,nestdunclinic.example,,U10,US,Prospect,Construction,472,89791003,2023-11-02
+A0239,Nestkipco,nestkipco.example,,U07,CA,Customer,Retail,65,13076262,2023-07-09
+A0240,Munkiplaw,munkiplaw.example,,U02,US,Prospect,Fitness,8,1930836,2023-06-15
+A0241,Frorookkitchen,frorookkitchen.example,,U12,US,Former customer,Retail,799,117012758,2023-08-18
+A0242,Ellayewkitchen,ellayewkitchen.example,,U01,CA,Prospect,Retail,90,18240242,2023-07-21
+A0243,Pipyewclinic,pipyewclinic.example,,U02,US,Customer,Healthcare,9,1439005,2023-12-22
+A0244,Fronestfitness,fronestfitness.example,,U01,CA,Prospect,Hospitality,10,2269046,2024-04-18
+A0245,Hapkiplaw,hapkiplaw.example,,U01,US,Prospect,Hospitality,32,4946147,2023-05-31
+A0246,Belellabuilders,belellabuilders.example,,U02,US,Customer,Hospitality,7,1695563,2024-03-21
+A0247,Hapdunclinic,hapdunclinic.example,,U02,US,Customer,Retail,14,2766631,2024-06-18
+A0248,Pipnestlaw,pipnestlaw.example,,U03,US,Customer,Agency,75,14394039,2023-10-13
+A0249,Beldunclinic,beldunclinic.example,,U02,US,Former customer,Professional services,12,2371953,2023-06-06
+A0250,Junmundental,junmundental.example,,U02,AU,Prospect,Retail,2,233591,2024-03-01
+A0251,Sudmunbakery,sudmunbakery.example,,U07,CA,Customer,Professional services,39,6942416,2023-11-18
+A0252,Munjunstudio,munjunstudio.example,,U02,US,Prospect,Fitness,60,11387197,2024-04-28
+A0253,Rooksudkitchen,rooksudkitchen.example,,U10,AU,Customer,Healthcare,106,24489897,2023-07-07
+A0254,Junmunlaw,junmunlaw.example,,U01,US,Prospect,Healthcare,35,5033264,2023-06-05
+A0255,Rookfrolaw,rookfrolaw.example,,U06,US,Prospect,Construction,74,17962193,2023-07-17
+A0256,Camfrostudio,camfrostudio.example,,U09,AU,Customer,Construction,546,104525302,2024-02-29
+A0257,Hapnestco,hapnestco.example,,U04,US,Customer,Fitness,18,2747864,2023-07-02
+A0258,Belyewlaw,belyewlaw.example,,U07,AU,Prospect,Retail,16,2397281,2023-07-16
+A0259,Junzinbuilders,junzinbuilders.example,,U02,US,Prospect,Fitness,4,663202,2023-10-02
+A0260,Camhapbakery,camhapbakery.example,,U05,CA,Customer,Healthcare,18,2628528,2023-12-11
+A0261,Vimgilbuilders,vimgilbuilders.example,,U05,US,Prospect,Healthcare,34,3159478,2023-07-06
+A0262,Zinhapclinic,zinhapclinic.example,,U01,US,Customer,Construction,87,11676331,2023-05-31
+A0263,Frowobclinic,frowobclinic.example,,U07,US,Prospect,Agency,2,446688,2023-12-28
+A0264,Kiprookbakery,kiprookbakery.example,,U11,US,Customer,Professional services,114,11838841,2023-09-19
+A0265,Wobhapbakery,wobhapbakery.example,,U08,US,Prospect,Agency,43,8793519,2023-06-08
+A0266,Yewnestclinic,yewnestclinic.example,,U02,AU,Customer,Retail,13,1398726,2024-04-23
+A0267,Camkipbakery,camkipbakery.example,,U05,US,Prospect,Professional services,24,4885599,2024-01-18
+A0268,Vimtibdental,vimtibdental.example,,U03,US,Prospect,Fitness,37,9111402,2023-06-15
+A0269,Ellazinclinic,ellazinclinic.example,,U03,US,Prospect,Construction,13,3006234,2024-03-24
+A0270,Yewfrokitchen,yewfrokitchen.example,,U09,US,Prospect,Construction,344,58828206,2023-07-23
+A0271,Yewsudco,yewsudco.example,,U12,AU,Customer,Construction,826,89198278,2024-05-04
+A0272,Rookfrobakery,rookfrobakery.example,,U06,US,Customer,Hospitality,24,2174124,2024-05-06
+A0273,Nestjunco,nestjunco.example,,U02,US,Prospect,Professional services,42,9425902,2023-12-02
+A0274,Camtibbakery,camtibbakery.example,,U09,AU,Prospect,Hospitality,453,80008316,2023-07-22
+A0275,Dunfrodental,dunfrodental.example,,U08,AU,Prospect,Professional services,2,188494,2023-11-30
+A0276,Wobrookkitchen,wobrookkitchen.example,,U01,US,Prospect,Healthcare,2,259824,2023-09-28
+A0277,Sudwobco,sudwobco.example,,U11,US,Prospect,Retail,312,28129499,2023-12-06
+A0278,Tibwobbuilders,tibwobbuilders.example,,U02,CA,Customer,Fitness,17,3320446,2024-06-06
+A0279,Sudcambuilders,sudcambuilders.example,,U12,US,Prospect,Professional services,872,128792528,2024-02-07
+A0280,Juncamshop,juncamshop.example,,U10,US,Prospect,Construction,338,58941597,2023-08-23
+A0281,Rooklopfitness,rooklopfitness.example,,U10,US,Prospect,Hospitality,349,88113485,2024-05-22
+A0282,Juntibkitchen,juntibkitchen.example,,U12,US,Customer,Hospitality,165,21895094,2024-06-02
+A0283,Nestrookclinic,nestrookclinic.example,,U01,AU,Customer,Construction,67,14778855,2023-10-19
+A0284,Pipwobstudio,pipwobstudio.example,,U02,AU,Customer,Professional services,4,377509,2023-08-29
+A0285,Loptibbakery,loptibbakery.example,,U02,US,Customer,Healthcare,20,1815826,2024-05-17
+A0286,Sudwobdental,sudwobdental.example,,U12,US,Prospect,Retail,525,93896626,2024-03-02
+A0287,Wobkipfitness,wobkipfitness.example,,U12,US,Prospect,Fitness,913,116033575,2023-06-27
+A0288,Tibdunlaw,tibdunlaw.example,,U02,AU,Prospect,Hospitality,2,312561,2023-06-14
+A0289,Sudcamlaw,sudcamlaw.example,,U03,AU,Prospect,Professional services,17,2859411,2024-01-26
+A0290,Vimdunshop,vimdunshop.example,,U02,US,Prospect,Retail,2,494448,2023-10-03
+A0291,Kipjunfitness,kipjunfitness.example,,U04,US,Customer,Hospitality,23,2073407,2023-06-13
+A0292,Tibgilfitness,tibgilfitness.example,,U09,CA,Customer,Hospitality,177,44348719,2023-08-26
+A0293,Hapvimbakery,hapvimbakery.example,,U02,CA,Prospect,Hospitality,3,765974,2023-10-30
+A0294,Frojunlaw,frojunlaw.example,,U04,US,Customer,Healthcare,58,14112495,2023-08-20
+A0295,Camrookfitness,camrookfitness.example,,U02,US,Prospect,Professional services,50,5557805,2024-04-16
+A0296,Belvimco,belvimco.example,,U09,US,Customer,Construction,847,159512833,2023-09-14
+A0297,Nestzinlaw,nestzinlaw.example,,U04,US,Prospect,Fitness,13,2820771,2023-07-29
+A0298,Lopgilbakery,lopgilbakery.example,,U02,US,Customer,Hospitality,8,1832603,2023-11-10
+A0299,Giltibclinic,giltibclinic.example,,U12,US,Prospect,Retail,564,146492784,2024-02-11
+A0300,Jungilshop,jungilshop.example,,U02,US,Prospect,Construction,16,3382751,2023-12-05
+A0301,Cambelbuilders,cambelbuilders.example,,U04,AU,Prospect,Professional services,2,208564,2024-01-09
+A0302,Vimmunstudio,vimmunstudio.example,,U01,US,Prospect,Fitness,16,4087363,2023-08-05
+A0303,Sudnestlaw,sudnestlaw.example,,U06,US,Former customer,Retail,9,2271325,2023-12-01
+A0304,Vimbelbuilders,vimbelbuilders.example,,U08,US,Customer,Professional services,45,9078302,2024-01-22
+A0305,Junfroco,junfroco.example,,U10,US,Customer,Construction,169,18225061,2023-11-07
+A0306,Lopsudbakery,lopsudbakery.example,,U10,US,Customer,Professional services,320,73697270,2024-05-28
+A0307,Lopellakitchen,lopellakitchen.example,,U03,US,Prospect,Professional services,4,361744,2023-06-05
+A0308,Nestrookbakery,nestrookbakery.example,,U01,US,Former customer,Construction,6,1418828,2023-11-01
+A0309,Gillopkitchen,gillopkitchen.example,,U02,US,Prospect,Hospitality,22,5472789,2023-06-17
+A0310,Lopneststudio,lopneststudio.example,,U02,US,Prospect,Hospitality,44,7185731,2024-02-27
+A0311,Frorookdental,frorookdental.example,,U05,US,Customer,Hospitality,2,346588,2023-08-18
+A0312,Dunjundental,dunjundental.example,,U02,US,Prospect,Professional services,2,433446,2024-01-23
+A0313,Rookpipshop,rookpipshop.example,,U05,AU,Prospect,Hospitality,38,4885128,2023-11-02
+A0314,Belfroshop,belfroshop.example,,U01,US,Prospect,Fitness,7,740837,2024-05-13
+A0315,Wobgilbuilders,wobgilbuilders.example,,U02,US,Former customer,Hospitality,4,905242,2023-07-07
+A0316,Kipzinfitness,kipzinfitness.example,,U05,US,Prospect,Agency,3,590475,2023-06-05
+A0317,Tibmundental,tibmundental.example,,U06,US,Prospect,Construction,8,1527570,2023-10-20
+A0318,Juntibbakery,juntibbakery.example,,U02,AU,Customer,Construction,79,15844664,2023-11-01
+A0319,Camlopstudio,camlopstudio.example,,U11,AU,Customer,Agency,264,49376177,2024-01-03
+A0320,Belwobstudio,belwobstudio.example,,U04,US,Prospect,Fitness,52,5145590,2023-09-07
+A0321,Nestjunfitness,nestjunfitness.example,,U06,US,Prospect,Agency,34,6376394,2023-06-01
+A0322,Nestpipstudio,nestpipstudio.example,,U06,CA,Prospect,Fitness,3,716175,2024-01-09
+A0323,Nesttiblaw,nesttiblaw.example,,U11,US,Customer,Hospitality,168,43296405,2024-04-29
+A0324,Belnestdental,belnestdental.example,,U09,AU,Prospect,Agency,227,43763947,2023-09-15
+A0325,Rookcambakery,rookcambakery.example,,U11,CA,Customer,Agency,148,31603005,2024-05-29
+A0326,Rookloplaw,rookloplaw.example,,U03,CA,Prospect,Hospitality,61,14051920,2023-09-23
+A0327,Camtibkitchen,camtibkitchen.example,,U04,US,Customer,Retail,61,8832905,2023-10-09
+A0328,Junrookbakery,junrookbakery.example,,U12,US,Prospect,Fitness,781,72992972,2023-09-12
+A0329,Sudrookco,sudrookco.example,,U02,US,Former customer,Fitness,4,664522,2024-05-28
+A0330,Nestfroco,nestfroco.example,,U06,CA,Customer,Retail,18,4058866,2023-06-11
+A0331,Camkipshop,camkipshop.example,,U07,US,Prospect,Retail,3,364810,2024-06-02
+A0332,Vimyewbuilders,vimyewbuilders.example,,U09,AU,Prospect,Healthcare,610,103866638,2023-12-23
+A0333,Zinfrolaw,zinfrolaw.example,,U08,US,Prospect,Retail,39,6028056,2023-06-11
+A0334,Frojunstudio,frojunstudio.example,,U06,AU,Customer,Hospitality,11,1824213,2023-10-13
+A0335,Duntibdental,duntibdental.example,,U07,US,Prospect,Hospitality,9,1534935,2024-03-20
+A0336,Kipcamclinic,kipcamclinic.example,,U08,US,Prospect,Fitness,3,533992,2023-10-26
+A0337,Nestyewshop,nestyewshop.example,,U06,US,Prospect,Agency,4,689392,2023-06-12
+A0338,Camgilclinic,camgilclinic.example,,U04,US,Prospect,Agency,17,4403007,2024-05-29
+A0339,Vimfroclinic,vimfroclinic.example,,U02,US,Customer,Healthcare,26,3310432,2024-02-28
+A0340,Dunbelco,dunbelco.example,,U02,US,Customer,Healthcare,5,926807,2023-11-23
+A0341,Zinpipdental,zinpipdental.example,,U01,US,Prospect,Professional services,3,342527,2023-06-29
+A0342,Wobcamco,wobcamco.example,,U10,US,Prospect,Hospitality,163,27521010,2024-05-06
+A0343,Camvimco,camvimco.example,,U02,US,Customer,Professional services,13,2407876,2024-06-28
+A0344,Junrookclinic,junrookclinic.example,,U06,US,Customer,Agency,88,22754097,2024-02-04
+A0345,Munbelclinic,munbelclinic.example,,U08,US,Prospect,Agency,50,5186375,2023-07-03
+A0346,Lopkiplaw,lopkiplaw.example,,U07,CA,Prospect,Retail,4,879387,2023-09-30
+A0347,Belvimdental,belvimdental.example,,U02,CA,Prospect,Retail,6,1286034,2024-06-11
+A0348,Ellarookclinic,ellarookclinic.example,,U02,US,Prospect,Fitness,12,1975046,2024-01-24
+A0349,Frovimdental,frovimdental.example,,U06,US,Prospect,Healthcare,13,2757675,2024-02-20
+A0350,Juntiblaw,juntiblaw.example,,U08,AU,Prospect,Construction,41,6671233,2023-07-09
+A0351,Lopyewshop,lopyewshop.example,,U03,US,Prospect,Retail,6,1442960,2023-10-29
+A0352,Cammunkitchen,cammunkitchen.example,,U02,US,Prospect,Retail,3,376587,2023-07-27
+A0353,Elladundental,elladundental.example,,U11,US,Customer,Agency,199,22965243,2024-05-16
+A0354,Vimhapbuilders,vimhapbuilders.example,,U05,US,Prospect,Agency,63,8941130,2023-10-20
+A0355,Munvimfitness,munvimfitness.example,,U04,US,Prospect,Hospitality,6,1318428,2023-06-25
+A0356,Zinlopclinic,zinlopclinic.example,,U05,US,Prospect,Professional services,6,1489939,2023-07-16
+A0357,Lopvimkitchen,lopvimkitchen.example,,U07,US,Prospect,Construction,2,242570,2023-08-12
+A0358,Rookbelbakery,rookbelbakery.example,,U11,US,Prospect,Agency,266,24667987,2024-02-08
+A0359,Bellopco,bellopco.example,,U07,US,Prospect,Professional services,8,1401876,2023-08-16
+A0360,Belmunclinic,belmunclinic.example,,U11,US,Prospect,Agency,259,66611196,2023-07-12
+A0361,Pipsudbuilders,pipsudbuilders.example,,U09,CA,Former customer,Agency,316,75307801,2024-04-18
+A0362,Yewfrodental,yewfrodental.example,,U11,US,Prospect,Healthcare,309,35117133,2023-07-27
+A0363,Hapkipstudio,hapkipstudio.example,,U01,US,Prospect,Hospitality,12,1292972,2023-07-17
+A0364,Belwobbakery,belwobbakery.example,,U02,US,Customer,Healthcare,34,5034265,2024-06-21
+A0365,Munbelstudio,munbelstudio.example,,U09,US,Customer,Professional services,113,23643772,2024-03-14
+A0366,Vimrookkitchen,vimrookkitchen.example,,U05,US,Customer,Retail,92,18484934,2023-07-26
+A0367,Ellazinstudio,ellazinstudio.example,,U08,US,Prospect,Hospitality,2,351687,2023-09-05
+A0368,Gilellafitness,gilellafitness.example,,U03,US,Prospect,Construction,3,368773,2023-11-26
+A0369,Nestgilshop,nestgilshop.example,,U01,US,Customer,Fitness,21,2213810,2023-09-04
+A0370,Zincamstudio,zincamstudio.example,,U10,US,Prospect,Retail,239,57212585,2024-01-17
+A0371,Juntibfitness,juntibfitness.example,,U01,US,Prospect,Construction,2,434773,2024-04-30
+A0372,Kipyewbuilders,kipyewbuilders.example,,U01,US,Prospect,Construction,98,24605330,2024-04-30
+A0373,Kipmunstudio,kipmunstudio.example,,U02,US,Prospect,Agency,6,895206,2024-02-08
+A0374,Duncamdental,duncamdental.example,,U02,US,Prospect,Hospitality,22,2592969,2023-07-09
+A0375,Camnestbakery,camnestbakery.example,,U05,US,Prospect,Fitness,17,4333168,2024-01-17
+A0376,Wobsuddental,wobsuddental.example,,U07,US,Customer,Healthcare,6,710755,2023-10-07
+A0377,Nestwobfitness,nestwobfitness.example,,U02,US,Prospect,Retail,2,356850,2023-11-14
+A0378,Dunwobbakery,dunwobbakery.example,,U11,US,Prospect,Fitness,725,126868307,2023-08-18
+A0379,Wobrooklaw,wobrooklaw.example,,U09,US,Prospect,Construction,692,163671503,2024-02-06
+A0380,Nestsudclinic,nestsudclinic.example,,U03,US,Prospect,Retail,2,268117,2024-03-18
+A0381,Nestrooklaw,nestrooklaw.example,,U06,US,Customer,Professional services,17,3138705,2023-07-22
+A0382,Junwobbakery,junwobbakery.example,,U08,US,Prospect,Fitness,8,1148485,2023-06-08
+A0383,Vimfrobuilders,vimfrobuilders.example,,U12,US,Customer,Hospitality,434,86083693,2024-06-03
+A0384,Zincamco,zincamco.example,,U11,US,Customer,Fitness,883,123800427,2023-08-01
+A0385,Piptibbakery,piptibbakery.example,,U02,CA,Customer,Professional services,21,4468001,2024-06-15
+A0386,Duntibfitness,duntibfitness.example,,U09,US,Prospect,Construction,780,201772104,2024-01-07
+A0387,Munjunco,munjunco.example,,U04,CA,Prospect,Retail,3,284778,2024-02-04
+A0388,Ellagilco,ellagilco.example,,U04,US,Customer,Professional services,53,11117066,2023-09-25
+A0389,Tibgilkitchen,tibgilkitchen.example,,U02,AU,Prospect,Healthcare,12,1868693,2024-06-15
+A0390,Wobhapdental,wobhapdental.example,,U07,AU,Prospect,Fitness,18,2111103,2024-02-26
+A0391,Ellavimkitchen,ellavimkitchen.example,,U02,US,Customer,Professional services,38,3909162,2024-06-13
+A0392,Rookfrostudio,rookfrostudio.example,,U11,US,Prospect,Agency,514,120314578,2024-06-28
+A0393,Zinbelco,zinbelco.example,,U07,US,Customer,Fitness,11,1304383,2023-12-15
+A0394,Camfroshop,camfroshop.example,,U04,US,Prospect,Agency,75,18089552,2023-06-26
+A0395,Hapwoblaw,hapwoblaw.example,,U02,US,Former customer,Construction,4,993916,2023-12-19
+A0396,Ellayewlaw,ellayewlaw.example,,U04,US,Prospect,Hospitality,2,225966,2023-08-01
+A0397,Sudwobshop,sudwobshop.example,,U12,US,Prospect,Agency,220,32984875,2023-12-08
+A0398,Sudkipfitness,sudkipfitness.example,,U03,US,Prospect,Agency,22,5610857,2024-06-17
+A0399,Vimellastudio,vimellastudio.example,,U02,US,Prospect,Agency,7,1334687,2023-08-01
+A0400,Gildunbakery,gildunbakery.example,,U05,US,Customer,Professional services,23,2616567,2023-06-28
+A0401,Wobbelbakery,wobbelbakery.example,,U08,US,Prospect,Healthcare,6,1480341,2023-06-21
+A0402,Duncamclinic,duncamclinic.example,,U09,US,Former customer,Agency,973,129414403,2024-05-29
+A0403,Muncamco,muncamco.example,,U01,US,Former customer,Construction,4,716614,2023-08-11
+A0404,Nestjunbuilders,nestjunbuilders.example,,U09,CA,Customer,Healthcare,321,57066226,2023-12-23
+A0405,Wobfrostudio,wobfrostudio.example,,U11,US,Customer,Agency,348,80295802,2023-12-14
+A0406,Rookmunkitchen,rookmunkitchen.example,,U10,AU,Customer,Professional services,968,157039548,2024-03-27
+A0407,Tiblopstudio,tiblopstudio.example,,U07,US,Former customer,Agency,28,5829705,2023-12-29
+A0408,Dunfrolaw,dunfrolaw.example,,U11,US,Prospect,Retail,106,18722446,2024-07-01
+A0409,Kipfrodental,kipfrodental.example,,U09,US,Prospect,Healthcare,753,160112991,2024-01-10
+A0410,Belpipbuilders,belpipbuilders.example,,U07,AU,Customer,Professional services,24,4917429,2023-06-16
+A0411,Tibrooklaw,tibrooklaw.example,,U12,US,Prospect,Professional services,265,32940165,2024-01-17
+A0412,Nestdunco,nestdunco.example,,U08,CA,Prospect,Agency,18,2006141,2023-11-21
+A0413,Munfrodental,munfrodental.example,,U09,CA,Prospect,Construction,644,125048182,2024-03-12
+A0414,Hapyewkitchen,hapyewkitchen.example,,U02,US,Prospect,Retail,16,1901440,2024-04-14
+A0415,Vimellaco,vimellaco.example,,U08,US,Customer,Construction,62,12877800,2024-01-02
+A0416,Nestfrofitness,nestfrofitness.example,,U02,US,Prospect,Healthcare,11,1438303,2024-05-03
+A0417,Tibbelclinic,tibbelclinic.example,,U05,AU,Prospect,Construction,2,497485,2023-06-13
+A0418,Nestmunkitchen,nestmunkitchen.example,,U11,CA,Prospect,Retail,682,150655481,2023-09-08
+A0419,Suddundental,suddundental.example,,U02,US,Customer,Construction,32,6144025,2023-09-19
+A0420,Yewkipco,yewkipco.example,,U06,US,Customer,Retail,57,6321804,2024-01-14
+A0421,Dunpipclinic,dunpipclinic.example,,U09,US,Prospect,Healthcare,670,64023204,2024-06-07
+A0422,Zinpipfitness,zinpipfitness.example,,U02,US,Prospect,Agency,3,669796,2023-12-11
+A0423,Gildunlaw,gildunlaw.example,,U03,US,Prospect,Healthcare,5,1012712,2024-06-08
+A0424,Yewvimlaw,yewvimlaw.example,,U02,US,Customer,Construction,84,18744813,2024-01-26
+A0425,Zingilclinic,zingilclinic.example,,U06,US,Customer,Healthcare,23,3633800,2023-11-07
+A0426,Elladunfitness,elladunfitness.example,,U02,US,Prospect,Agency,2,445560,2023-10-24
+A0427,Munyewdental,munyewdental.example,,U03,CA,Prospect,Retail,12,3048667,2024-03-08
+A0428,Junnestbuilders,junnestbuilders.example,,U07,US,Former customer,Agency,2,519150,2024-05-10
+A0429,Nesttibkitchen,nesttibkitchen.example,,U10,US,Customer,Healthcare,573,115260686,2024-05-10
+A0430,Tibhaplaw,tibhaplaw.example,,U02,CA,Prospect,Retail,4,648582,2023-11-10
+A0431,Rookmunco,rookmunco.example,,U08,CA,Prospect,Construction,2,438542,2024-02-01
+A0432,Vimzinbuilders,vimzinbuilders.example,,U11,AU,Prospect,Construction,442,108604430,2024-01-05
+A0433,Froyewbuilders,froyewbuilders.example,,U12,US,Customer,Retail,652,117299790,2023-11-19
+A0434,Zintibbakery,zintibbakery.example,,U04,US,Prospect,Retail,5,548754,2024-02-18
+A0435,Tibzinbakery,tibzinbakery.example,,U11,US,Customer,Construction,329,33682458,2023-09-18
+A0436,Dunzinstudio,dunzinstudio.example,,U02,US,Prospect,Professional services,2,196988,2023-09-23
+A0437,Yewzinco,yewzinco.example,,U09,AU,Prospect,Retail,796,124341803,2023-07-15
+A0438,Pipnestshop,pipnestshop.example,,U04,US,Customer,Agency,12,2059882,2024-06-27
+A0439,Piphapco,piphapco.example,,U04,US,Customer,Retail,19,3210546,2023-06-09
+A0440,Junpipfitness,junpipfitness.example,,U08,CA,Prospect,Construction,79,8152596,2023-10-05
+A0441,Munrookbakery,munrookbakery.example,,U01,AU,Customer,Agency,25,3034681,2024-05-14
+A0442,Ellawobbuilders,ellawobbuilders.example,,U02,AU,Prospect,Retail,4,930111,2023-06-28
+A0443,Rookmunlaw,rookmunlaw.example,,U01,CA,Customer,Fitness,8,1898007,2024-06-24
+A0444,Frocamco,frocamco.example,,U10,US,Customer,Retail,401,66553415,2023-09-14
+A0445,Vimhapfitness,vimhapfitness.example,,U09,US,Prospect,Professional services,535,104947860,2024-06-30
+A0446,Hapfrostudio,hapfrostudio.example,,U02,CA,Prospect,Retail,95,23574238,2023-07-10
+A0447,Kipcamfitness,kipcamfitness.example,,U10,US,Prospect,Hospitality,260,57812205,2023-06-25
+A0448,Munyewbuilders,munyewbuilders.example,,U05,US,Prospect,Construction,5,886126,2024-02-15
+A0449,Fropipdental,fropipdental.example,,U07,US,Customer,Hospitality,13,1350261,2023-06-22
+A0450,Wobvimlaw,wobvimlaw.example,,U02,US,Prospect,Professional services,6,837698,2023-07-20
+A0451,Sudvimstudio,sudvimstudio.example,,U10,AU,Prospect,Agency,688,153394011,2023-09-01
+A0452,Munbelbuilders,munbelbuilders.example,,U11,US,Customer,Professional services,569,142915815,2023-12-26
+A0453,Gillopclinic,gillopclinic.example,,U12,CA,Customer,Fitness,357,42090156,2024-06-20
+A0454,Happipfitness,happipfitness.example,,U02,AU,Prospect,Retail,40,9819579,2023-11-29
+A0455,Tibgilclinic,tibgilclinic.example,,U09,US,Prospect,Construction,241,58369879,2023-08-24
+A0456,Dunnestbakery,dunnestbakery.example,,U05,US,Prospect,Healthcare,12,1913237,2024-06-23
+A0457,Camjunbuilders,camjunbuilders.example,,U08,US,Prospect,Hospitality,9,1202702,2023-08-22
+A0458,Junvimfitness,junvimfitness.example,,U02,US,Prospect,Fitness,15,1573287,2023-05-30
+A0459,Nestmunclinic,nestmunclinic.example,,U06,US,Prospect,Professional services,5,829222,2024-04-20
+A0460,Dunpipdental,dunpipdental.example,,U10,US,Customer,Healthcare,530,57987840,2023-09-24
+A0461,Sudcambakery,sudcambakery.example,,U02,US,Prospect,Professional services,6,1055759,2024-02-21
+A0462,Belfrostudio,belfrostudio.example,,U10,US,Customer,Retail,227,25834377,2023-07-14
+A0463,Sudneststudio,sudneststudio.example,,U09,US,Prospect,Agency,196,23161626,2024-03-05
+A0464,Yewtiblaw,yewtiblaw.example,,U02,US,Prospect,Retail,18,4262256,2024-06-15
+A0465,Sudellafitness,sudellafitness.example,,U08,US,Prospect,Retail,28,4237290,2023-12-13
+A0466,Tibdunkitchen,tibdunkitchen.example,,U11,AU,Customer,Retail,176,35469608,2023-12-21
+A0467,Gilrookco,gilrookco.example,,U03,US,Prospect,Professional services,6,847828,2023-08-14
+A0468,Vimjunfitness,vimjunfitness.example,,U09,CA,Customer,Construction,170,41854950,2024-03-06
+A0469,Kipellastudio,kipellastudio.example,,U10,US,Customer,Healthcare,555,58118903,2023-10-19
+A0470,Dunbelstudio,dunbelstudio.example,,U07,US,Prospect,Agency,5,1109828,2023-05-29
+A0471,Giltiblaw,giltiblaw.example,,U06,US,Prospect,Agency,12,1190292,2024-02-10
+A0472,Hapsudbuilders,hapsudbuilders.example,,U02,AU,Prospect,Agency,2,444788,2024-05-11
+A0473,Sudvimdental,sudvimdental.example,,U02,US,Former customer,Fitness,3,392071,2023-07-09
+A0474,Belfroco,belfroco.example,,U10,US,Prospect,Healthcare,111,10585802,2024-06-21
+A0475,Munjunclinic,munjunclinic.example,,U02,US,Prospect,Fitness,12,1678063,2024-03-10
+A0476,Campipfitness,campipfitness.example,,U01,US,Customer,Retail,47,5165998,2024-06-17
+A0477,Kiplopbuilders,kiplopbuilders.example,,U02,CA,Prospect,Hospitality,3,645627,2023-06-20
+A0478,Wobsudlaw,wobsudlaw.example,,U08,AU,Prospect,Construction,5,1083190,2023-11-08
+A0479,Kipvimbakery,kipvimbakery.example,,U03,AU,Prospect,Healthcare,84,15836784,2023-08-06
+A0480,Wobpipdental,wobpipdental.example,,U04,US,Prospect,Retail,6,700969,2024-03-27
+A0481,Kipvimkitchen,kipvimkitchen.example,,U11,US,Customer,Fitness,235,26780257,2024-06-23
+A0482,Ellazinlaw,ellazinlaw.example,,U05,US,Prospect,Agency,52,7752775,2023-08-06
+A0483,Rookwobkitchen,rookwobkitchen.example,,U09,US,Customer,Fitness,580,76854580,2023-12-19
+A0484,Pipjunco,pipjunco.example,,U05,US,Prospect,Agency,77,8924127,2023-10-08
+A0485,Pipyewstudio,pipyewstudio.example,,U12,US,Prospect,Hospitality,282,46654868,2023-08-07
+A0486,Lopwobbuilders,lopwobbuilders.example,,U12,US,Customer,Healthcare,158,31529826,2024-04-17
+A0487,Fropipco,fropipco.example,,U02,US,Customer,Fitness,73,10849854,2024-05-25
+A0488,Tibbelbuilders,tibbelbuilders.example,,U08,US,Customer,Healthcare,3,720643,2023-06-24
+A0489,Yewcamstudio,yewcamstudio.example,,U02,US,Prospect,Retail,46,9512675,2023-11-14
+A0490,Beltibshop,beltibshop.example,,U11,CA,Customer,Fitness,846,148875779,2024-03-28
+A0491,Camsudco,camsudco.example,,U04,US,Customer,Agency,70,15211121,2023-10-25
+A0492,Zinfrokitchen,zinfrokitchen.example,,U03,US,Prospect,Construction,2,307866,2023-10-28
+A0493,Ellapipdental,ellapipdental.example,,U10,US,Prospect,Professional services,275,31769418,2024-01-15
+A0494,Sudgilco,sudgilco.example,,U09,US,Prospect,Retail,262,51581356,2023-07-17
+A0495,Yewsudclinic,yewsudclinic.example,,U04,CA,Prospect,Agency,2,341629,2023-09-21
+A0496,Belfrofitness,belfrofitness.example,,U05,US,Former customer,Professional services,82,8312471,2024-06-10
+A0497,Yewmunshop,yewmunshop.example,,U12,US,Prospect,Hospitality,146,14027656,2023-05-29
+A0498,Vimmunshop,vimmunshop.example,,U02,US,Prospect,Construction,10,2087009,2024-04-09
+A0499,Wobvimstudio,wobvimstudio.example,,U01,US,Prospect,Construction,3,401806,2023-10-24
+A0500,Giljunfitness,giljunfitness.example,,U02,US,Customer,Fitness,11,1965520,2023-07-09
+A0501,Fronestclinic,fronestclinic.example,,U05,US,Prospect,Agency,2,303298,2023-06-26
+A0502,Campipkitchen,campipkitchen.example,,U02,US,Customer,Professional services,52,13372816,2023-05-28
+A0503,Kipzinlaw,kipzinlaw.example,,U10,US,Prospect,Hospitality,742,168108694,2024-01-14
+A0504,Pipyewlaw,pipyewlaw.example,,U04,US,Former customer,Retail,91,16750787,2023-05-29
+A0505,Wobgilclinic,wobgilclinic.example,,U02,US,Customer,Construction,67,12298252,2023-10-12
+A0506,Piphapbuilders,piphapbuilders.example,,U01,US,Prospect,Agency,5,545251,2023-07-21
+A0507,Sudvimbuilders,sudvimbuilders.example,,U02,US,Prospect,Agency,8,2072372,2023-06-04
+A0508,Munjunkitchen,munjunkitchen.example,,U09,US,Prospect,Hospitality,143,22563740,2023-12-22
+A0509,Fromunclinic,fromunclinic.example,,U09,AU,Prospect,Professional services,158,18795531,2023-12-25
+A0510,Lopcamdental,lopcamdental.example,,U02,US,Prospect,Professional services,23,4206380,2024-04-01
+A0511,Ellalopkitchen,ellalopkitchen.example,,U08,US,Customer,Retail,12,2867618,2024-06-12
+A0512,Camtibdental,camtibdental.example,,U02,US,Customer,Retail,7,1779501,2023-06-15
+A0513,Nestwobkitchen,nestwobkitchen.example,,U03,CA,Prospect,Healthcare,14,3243825,2023-10-17
+A0514,Dunrookstudio,dunrookstudio.example,,U01,CA,Prospect,Agency,79,15274821,2023-06-06
+A0515,Zinrookdental,zinrookdental.example,,U03,AU,Customer,Healthcare,49,9886807,2024-05-11
+A0516,Frogilfitness,frogilfitness.example,,U06,US,Prospect,Fitness,2,335624,2023-06-29
+A0517,Sudyewfitness,sudyewfitness.example,,U02,US,Customer,Agency,57,8189433,2024-06-19
+A0518,Jundunkitchen,jundunkitchen.example,,U02,US,Former customer,Construction,5,1271798,2024-03-30
+A0519,Lopvimco,lopvimco.example,,U04,US,Prospect,Hospitality,4,606181,2023-07-13
+A0520,Gilbelstudio,gilbelstudio.example,,U02,US,Prospect,Retail,20,3628497,2024-01-15
+A0521,Rookgildental,rookgildental.example,,U10,US,Customer,Hospitality,206,23105441,2023-08-13
+A0522,Lopzindental,lopzindental.example,,U01,US,Prospect,Retail,15,2110849,2024-06-05
+A0523,Camyewdental,camyewdental.example,,U01,US,Prospect,Construction,43,9792713,2023-11-27
+A0524,Junyewco,junyewco.example,,U10,US,Prospect,Healthcare,156,14309203,2024-01-20
+A0525,Ellavimbuilders,ellavimbuilders.example,,U01,CA,Prospect,Agency,50,4540550,2024-01-05
+A0526,Vimkipbakery,vimkipbakery.example,,U02,US,Prospect,Construction,64,6755245,2024-05-03
+A0527,Yewlopfitness,yewlopfitness.example,,U10,CA,Customer,Healthcare,133,12478438,2024-03-12
+A0528,Camwoblaw,camwoblaw.example,,U01,US,Customer,Professional services,12,2290049,2023-11-01
+A0529,Pipbelbakery,pipbelbakery.example,,U09,AU,Customer,Construction,154,34903862,2023-07-20
+A0530,Frogilbuilders,frogilbuilders.example,,U02,US,Prospect,Healthcare,53,9276332,2023-10-05
+A0531,Sudlopco,sudlopco.example,,U10,AU,Prospect,Agency,832,207238526,2023-08-29
+A0532,Camdunfitness,camdunfitness.example,,U02,US,Prospect,Healthcare,87,10925699,2023-07-04
+A0533,Belzinclinic,belzinclinic.example,,U04,US,Customer,Agency,22,2508513,2024-05-31
+A0534,Camdundental,camdundental.example,,U10,US,Customer,Professional services,102,16045253,2024-04-09
+A0535,Munfrolaw,munfrolaw.example,,U07,AU,Prospect,Retail,52,4854571,2023-06-30
+A0536,Piphapdental,piphapdental.example,,U11,US,Customer,Healthcare,918,153682438,2024-06-29
+A0537,Beldunshop,beldunshop.example,,U04,CA,Prospect,Construction,7,1256225,2024-01-15
+A0538,Frotibbuilders,frotibbuilders.example,,U02,US,Prospect,Healthcare,2,383565,2023-06-07
+A0539,Dunfrofitness,dunfrofitness.example,,U03,US,Prospect,Healthcare,5,1229089,2024-04-14
+A0540,Hapmunstudio,hapmunstudio.example,,U02,US,Customer,Retail,22,4433839,2023-12-18
+A0541,Wobmundental,wobmundental.example,,U02,CA,Prospect,Professional services,3,736527,2024-03-04
+A0542,Loppipbakery,loppipbakery.example,,U02,CA,Prospect,Agency,27,2606743,2023-10-12
+A0543,Nesttibfitness,nesttibfitness.example,,U09,US,Prospect,Fitness,491,84258328,2024-03-01
+A0544,Vimgilkitchen,vimgilkitchen.example,,U02,US,Prospect,Fitness,7,1069261,2023-07-10
+A0545,Pipcambuilders,pipcambuilders.example,,U06,US,Prospect,Hospitality,22,5122445,2024-01-04
+A0546,Belwobco,belwobco.example,,U02,US,Prospect,Agency,79,15441337,2023-10-09
+A0547,Fronestlaw,fronestlaw.example,,U02,US,Prospect,Healthcare,9,1794005,2023-12-29
+A0548,Tibvimfitness,tibvimfitness.example,,U11,US,Prospect,Professional services,547,119194966,2023-12-11
+A0549,Tibnestbuilders,tibnestbuilders.example,,U08,US,Customer,Professional services,13,1588367,2024-06-30
+A0550,Sudzinbakery,sudzinbakery.example,,U02,US,Customer,Hospitality,53,12299034,2023-08-05
+A0551,Ellajunlaw,ellajunlaw.example,,U12,CA,Customer,Hospitality,118,26006072,2023-10-01
+A0552,Munbelfitness,munbelfitness.example,,U04,CA,Former customer,Fitness,14,3457401,2024-03-08
+A0553,Munvimshop,munvimshop.example,,U09,US,Prospect,Fitness,277,40008989,2023-05-29
+A0554,Tibkipkitchen,tibkipkitchen.example,,U02,US,Customer,Retail,32,5141273,2023-09-27
+A0555,Fropipstudio,fropipstudio.example,,U02,US,Customer,Hospitality,15,3835977,2024-02-18
+A0556,Lophapclinic,lophapclinic.example,,U05,US,Former customer,Retail,6,881586,2024-03-10
+A0557,Frowobbuilders,frowobbuilders.example,,U07,AU,Customer,Professional services,17,2940777,2024-01-14
+A0558,Yewkipstudio,yewkipstudio.example,,U02,US,Customer,Professional services,11,1110940,2023-07-31
+A0559,Pipbellaw,pipbellaw.example,,U06,US,Prospect,Hospitality,7,1532611,2023-11-20
+A0560,Tibgillaw,tibgillaw.example,,U01,US,Customer,Fitness,45,5079206,2023-10-05
+A0561,Gilsudfitness,gilsudfitness.example,,U11,CA,Customer,Healthcare,638,135724040,2023-11-23
+A0562,Sudellaclinic,sudellaclinic.example,,U02,US,Customer,Agency,5,940337,2023-10-25
+A0563,Pipmundental,pipmundental.example,,U02,CA,Customer,Hospitality,3,527444,2024-03-24
+A0564,Ellamundental,ellamundental.example,,U01,AU,Prospect,Professional services,59,5559048,2023-11-27
+A0565,Froyewbakery,froyewbakery.example,,U02,AU,Prospect,Hospitality,8,1738359,2024-06-09
+A0566,Wobyewstudio,wobyewstudio.example,,U02,US,Customer,Professional services,25,5988634,2024-01-05
+A0567,Kipzinclinic,kipzinclinic.example,,U06,US,Prospect,Hospitality,95,22520139,2024-05-15
+A0568,Rookfrodental,rookfrodental.example,,U04,US,Former customer,Hospitality,49,12562560,2023-07-25
+A0569,Wobgilshop,wobgilshop.example,,U07,CA,Prospect,Professional services,53,10589961,2024-03-08
+A0570,Belcambuilders,belcambuilders.example,,U08,AU,Prospect,Agency,2,308047,2023-06-11
+A0571,Loppipco,loppipco.example,,U04,US,Customer,Agency,8,910974,2023-08-14
+A0572,Sudmunstudio,sudmunstudio.example,,U05,US,Prospect,Hospitality,5,905616,2024-03-04
+A0573,Belyewbakery,belyewbakery.example,,U01,US,Prospect,Agency,41,8673867,2024-04-24
+A0574,Dunjunbakery,dunjunbakery.example,,U05,AU,Prospect,Agency,49,7107466,2024-01-28
+A0575,Wobzinbakery,wobzinbakery.example,,U01,US,Customer,Retail,13,3075071,2024-04-19
+A0576,Zinbeldental,zinbeldental.example,,U01,US,Former customer,Retail,2,284521,2024-04-02
+A0577,Loppiplaw,loppiplaw.example,,U07,US,Prospect,Professional services,7,729076,2024-04-09
+A0578,Muncambuilders,muncambuilders.example,,U02,US,Customer,Hospitality,21,2842815,2023-06-11
+A0579,Vimhapco,vimhapco.example,,U05,CA,Prospect,Construction,58,12879197,2023-07-12
+A0580,Kipjunstudio,kipjunstudio.example,,U02,US,Customer,Professional services,18,3745799,2023-07-26
+A0581,Gilhapbakery,gilhapbakery.example,,U12,US,Customer,Retail,682,77283106,2023-06-30
+A0582,Yewcamlaw,yewcamlaw.example,,U03,US,Customer,Agency,18,1915412,2023-09-26
+A0583,Tibjunshop,tibjunshop.example,,U03,US,Customer,Professional services,20,4436748,2024-05-23
+A0584,Junbelstudio,junbelstudio.example,,U09,CA,Prospect,Professional services,249,60994854,2024-03-25
+A0585,Vimelladental,vimelladental.example,,U02,CA,Prospect,Retail,7,769594,2024-06-04
+A0586,Kipmunlaw,kipmunlaw.example,,U11,US,Customer,Hospitality,122,19862600,2023-08-30
+A0587,Gilcamlaw,gilcamlaw.example,,U04,US,Customer,Fitness,20,2023276,2024-04-02
+A0588,Sudrookbuilders,sudrookbuilders.example,,U08,US,Prospect,Fitness,34,4419671,2023-06-12
+A0589,Pipwobbakery,pipwobbakery.example,,U05,US,Prospect,Retail,20,4380695,2023-06-11
+A0590,Ellahapkitchen,ellahapkitchen.example,,U01,US,Prospect,Agency,7,1103461,2023-07-26
+A0591,Gilbelkitchen,gilbelkitchen.example,,U02,AU,Former customer,Professional services,4,777841,2023-06-11
+A0592,Pipcamclinic,pipcamclinic.example,,U02,US,Prospect,Fitness,2,492317,2023-09-13
+A0593,Ellasudfitness,ellasudfitness.example,,U09,US,Prospect,Retail,219,26708814,2024-06-09
+A0594,Pipjunshop,pipjunshop.example,,U12,US,Prospect,Healthcare,495,97728248,2023-08-17
+A0595,Wobtibstudio,wobtibstudio.example,,U09,US,Customer,Retail,265,24845941,2023-11-25
+A0596,Nestsudstudio,nestsudstudio.example,,U06,US,Prospect,Professional services,55,7188806,2023-10-29
+A0597,Junfroshop,junfroshop.example,,U02,CA,Prospect,Construction,7,1003518,2023-06-02
+A0598,Froellabakery,froellabakery.example,,U03,US,Prospect,Healthcare,42,5748223,2023-09-29
+A0599,Camyewco,camyewco.example,,U12,US,Prospect,Fitness,636,91665698,2023-09-19
+A0600,Nestyewkitchen,nestyewkitchen.example,,U03,US,Prospect,Professional services,27,5422396,2023-08-02
+A0601,Kiphapbakery,kiphapbakery.example,,U07,AU,Prospect,Construction,74,16116052,2024-01-10
+A0602,Juncamco,juncamco.example,,U11,US,Prospect,Fitness,706,93995498,2024-06-18
+A0603,Loppipdental,loppipdental.example,,U02,US,Customer,Healthcare,48,6401125,2024-02-10
+A0604,Lopyewdental,lopyewdental.example,,U02,US,Customer,Agency,13,2178890,2023-08-13
+A0605,Hapcamlaw,hapcamlaw.example,,U04,US,Former customer,Fitness,3,674887,2023-07-18
+A0606,Dunlopshop,dunlopshop.example,,U06,US,Customer,Hospitality,5,485726,2024-02-01
+A0607,Vimellashop,vimellashop.example,,U06,AU,Prospect,Professional services,58,7370739,2024-06-13
+A0608,Nestfrostudio,nestfrostudio.example,,U03,US,Former customer,Professional services,11,1406268,2023-07-27
+A0609,Lopmunbakery,lopmunbakery.example,,U10,AU,Prospect,Healthcare,921,212290883,2023-07-23
+A0610,Gilrooklaw,gilrooklaw.example,,U02,US,Customer,Professional services,64,15920995,2023-11-26
+A0611,Vimpipco,vimpipco.example,,U06,US,Customer,Professional services,20,2445923,2024-06-11
+A0612,Junkipkitchen,junkipkitchen.example,,U04,US,Prospect,Agency,11,1340406,2024-01-09
+A0613,Rookjunstudio,rookjunstudio.example,,U10,US,Customer,Construction,244,61772632,2024-01-22
+A0614,Loppipfitness,loppipfitness.example,,U05,US,Customer,Professional services,89,9052602,2024-05-03
+A0615,Yewwoblaw,yewwoblaw.example,,U06,US,Prospect,Fitness,6,560443,2024-01-08
+A0616,Piphapstudio,piphapstudio.example,,U02,AU,Prospect,Retail,41,3834077,2023-09-22
+A0617,Vimcamlaw,vimcamlaw.example,,U03,US,Prospect,Professional services,41,6412091,2023-11-10
+A0618,Ellapipbakery,ellapipbakery.example,,U12,AU,Prospect,Hospitality,845,215190593,2024-06-07
+A0619,Tibvimco,tibvimco.example,,U05,CA,Customer,Fitness,19,2914615,2023-10-22
+A0620,Zinwobshop,zinwobshop.example,,U07,US,Customer,Retail,5,1267687,2024-02-11
+A0621,Piprookshop,piprookshop.example,,U02,US,Former customer,Agency,3,294718,2024-04-07
+A0622,Dunfrobuilders,dunfrobuilders.example,,U02,US,Customer,Healthcare,4,548704,2024-02-01
+A0623,Tibwobkitchen,tibwobkitchen.example,,U06,US,Prospect,Hospitality,3,664375,2024-02-20
+A0624,Pipzinfitness,pipzinfitness.example,,U02,US,Former customer,Agency,31,7418372,2023-11-16
+A0625,Wobpipfitness,wobpipfitness.example,,U02,US,Customer,Construction,6,1255921,2023-08-04
+A0626,Bellopshop,bellopshop.example,,U02,US,Customer,Fitness,45,8310348,2024-01-10
+A0627,Froellafitness,froellafitness.example,,U02,AU,Prospect,Hospitality,2,279241,2024-01-27
+A0628,Lopmunstudio,lopmunstudio.example,,U04,US,Customer,Professional services,2,484756,2023-09-22
+A0629,Juncamlaw,juncamlaw.example,,U02,CA,Customer,Agency,97,14947876,2023-08-14
+A0630,Pipzinbuilders,pipzinbuilders.example,,U07,AU,Customer,Hospitality,88,18291592,2023-08-13
+A0631,Rooksudlaw,rooksudlaw.example,,U07,US,Prospect,Hospitality,4,729487,2024-07-01
+A0632,Tibcamstudio,tibcamstudio.example,,U08,US,Former customer,Professional services,5,464256,2024-01-05
+A0633,Ellacamco,ellacamco.example,,U02,US,Prospect,Healthcare,4,561985,2024-06-30
+A0634,Nestlopco,nestlopco.example,,U08,AU,Prospect,Agency,6,1177163,2023-06-17
+A0635,Suddunco,suddunco.example,,U12,US,Prospect,Hospitality,110,23390484,2024-02-18
+A0636,Yewmunbakery,yewmunbakery.example,,U03,US,Customer,Fitness,25,5637973,2023-07-03
+A0637,Ellamunstudio,ellamunstudio.example,,U05,AU,Prospect,Agency,2,282498,2023-12-14
+A0638,Munyewco,munyewco.example,,U07,US,Prospect,Fitness,46,8726308,2024-01-30
+A0639,Kipzinco,kipzinco.example,,U07,US,Prospect,Hospitality,3,773931,2023-05-31
+A0640,Yewkipbuilders,yewkipbuilders.example,,U12,US,Prospect,Retail,512,102310342,2023-07-07
+A0641,Belvimbuilders,belvimbuilders.example,,U09,US,Prospect,Agency,136,31257883,2024-03-19
+A0642,Sudkipstudio,sudkipstudio.example,,U10,AU,Prospect,Hospitality,124,29557387,2024-06-02
+A0643,Camsudstudio,camsudstudio.example,,U03,CA,Customer,Professional services,13,1560387,2024-06-24
+A0644,Yewbellaw,yewbellaw.example,,U11,US,Customer,Hospitality,111,27316949,2024-06-29
+A0645,Ellatibshop,ellatibshop.example,,U04,US,Prospect,Healthcare,18,4416253,2023-11-24
+A0646,Ellarookdental,ellarookdental.example,,U12,US,Former customer,Professional services,454,104430695,2023-09-17
+A0647,Frozinbuilders,frozinbuilders.example,,U02,US,Customer,Construction,51,5926872,2023-09-10
+A0648,Rookhapshop,rookhapshop.example,,U03,AU,Prospect,Retail,67,6579309,2024-04-03
+A0649,Nestcambuilders,nestcambuilders.example,,U03,AU,Prospect,Construction,7,1169963,2023-07-03
+A0650,Vimrookfitness,vimrookfitness.example,,U02,CA,Prospect,Fitness,29,4724458,2023-11-11
+A0651,Nestpipkitchen,nestpipkitchen.example,,U09,US,Customer,Construction,117,26460052,2023-10-23
+A0652,Kipgilfitness,kipgilfitness.example,,U02,US,Customer,Construction,40,3607857,2023-08-23
+A0653,Wobtibfitness,wobtibfitness.example,,U02,US,Customer,Construction,17,3309499,2023-07-17
+A0654,Yewgilbuilders,yewgilbuilders.example,,U12,US,Prospect,Agency,106,19622015,2024-04-03
+A0655,Rookkipshop,rookkipshop.example,,U06,US,Prospect,Agency,2,253650,2023-08-07
+A0656,Hapellastudio,hapellastudio.example,,U02,US,Prospect,Retail,60,7561084,2023-08-17
+A0657,Tibgildental,tibgildental.example,,U05,US,Prospect,Retail,11,2618167,2023-06-02
+A0658,Wobyewlaw,wobyewlaw.example,,U03,US,Customer,Retail,10,2155295,2023-06-18
+A0659,Yewwobkitchen,yewwobkitchen.example,,U08,US,Prospect,Agency,23,2315655,2023-10-17
+A0660,Belcambakery,belcambakery.example,,U09,US,Prospect,Healthcare,434,76444818,2023-08-21
+A0661,Yewgillaw,yewgillaw.example,,U12,US,Prospect,Hospitality,369,41704217,2023-12-15
+A0662,Pipgilshop,pipgilshop.example,,U06,CA,Customer,Construction,40,6237490,2023-12-19
+A0663,Dunhapstudio,dunhapstudio.example,,U08,US,Prospect,Healthcare,3,528824,2023-06-23
+A0664,Dunjunshop,dunjunshop.example,,U02,US,Prospect,Fitness,3,349644,2023-10-31
+A0665,Lopfrokitchen,lopfrokitchen.example,,U12,US,Prospect,Retail,138,17593067,2023-07-11
+A0666,Vimzinshop,vimzinshop.example,,U07,AU,Prospect,Agency,58,8868800,2024-04-24
+A0667,Nestjunshop,nestjunshop.example,,U07,US,Prospect,Agency,55,5808841,2024-02-14
+A0668,Zinnestbuilders,zinnestbuilders.example,,U04,US,Prospect,Agency,29,6059496,2024-02-22
+A0669,Rookyewshop,rookyewshop.example,,U10,US,Customer,Hospitality,313,39676137,2024-04-04
+A0670,Yewdunshop,yewdunshop.example,,U10,US,Prospect,Construction,285,57263362,2024-04-18
+A0671,Zinbelbuilders,zinbelbuilders.example,,U11,US,Customer,Retail,657,132031771,2023-06-23
+A0672,Zinjunshop,zinjunshop.example,,U04,US,Prospect,Fitness,7,1488399,2024-02-06
+A0673,Piprookco,piprookco.example,,U05,US,Prospect,Hospitality,14,2346705,2024-02-09
+A0674,Junkipshop,junkipshop.example,,U10,US,Prospect,Agency,177,22961546,2024-02-04
+A0675,Vimtiblaw,vimtiblaw.example,,U05,US,Prospect,Healthcare,7,1328930,2024-02-05
+A0676,Rooknestshop,rooknestshop.example,,U02,US,Former customer,Construction,12,1848223,2024-06-24
+A0677,Fropiplaw,fropiplaw.example,,U04,US,Customer,Construction,32,4910252,2023-08-21
+A0678,Frolopshop,frolopshop.example,,U11,US,Former customer,Agency,283,43223717,2023-08-14
+A0679,Munrooklaw,munrooklaw.example,,U06,AU,Prospect,Agency,19,3508327,2023-12-06
+A0680,Nestellaclinic,nestellaclinic.example,,U02,US,Prospect,Construction,8,1497433,2023-12-27
+A0681,Rooksudshop,rooksudshop.example,,U08,US,Prospect,Hospitality,53,6208468,2023-10-04
+A0682,Tibrookkitchen,tibrookkitchen.example,,U04,US,Prospect,Hospitality,10,1771709,2023-09-14
+A0683,Gilwobbuilders,gilwobbuilders.example,,U07,US,Prospect,Agency,2,400584,2023-10-03
+A0684,Vimwobbuilders,vimwobbuilders.example,,U09,AU,Prospect,Fitness,126,26797884,2024-02-13
+A0685,Nestpipbakery,nestpipbakery.example,,U04,US,Prospect,Fitness,42,6536076,2024-03-27
+A0686,Junlopco,junlopco.example,,U10,US,Former customer,Fitness,763,144458026,2023-06-29
+A0687,Kiptibclinic,kiptibclinic.example,,U11,US,Customer,Construction,467,89923011,2024-03-18
+A0688,Dunvimdental,dunvimdental.example,,U01,US,Prospect,Hospitality,5,1101179,2023-12-14
+A0689,Frokipkitchen,frokipkitchen.example,,U06,US,Customer,Professional services,14,2923360,2024-05-20
+A0690,Sudbelbakery,sudbelbakery.example,,U11,US,Customer,Fitness,543,80155541,2024-01-05
+A0691,Yewhapstudio,yewhapstudio.example,,U01,US,Prospect,Hospitality,30,6568539,2023-08-28
+A0692,Vimsudkitchen,vimsudkitchen.example,,U06,US,Prospect,Agency,8,1002263,2024-04-22
+A0693,Wobcamlaw,wobcamlaw.example,,U04,AU,Prospect,Fitness,27,3016254,2024-03-25
+A0694,Rooktibstudio,rooktibstudio.example,,U09,US,Customer,Fitness,911,90592282,2024-05-18
+A0695,Zinjunclinic,zinjunclinic.example,,U02,US,Prospect,Professional services,5,888983,2023-10-18
+A0696,Vimwobbakery,vimwobbakery.example,,U08,US,Former customer,Fitness,2,398275,2024-02-21
+A0697,Tibdunshop,tibdunshop.example,,U02,US,Prospect,Retail,23,2161165,2023-08-27
+A0698,Munpipstudio,munpipstudio.example,,U02,AU,Prospect,Retail,33,6986414,2023-06-08
+A0699,Junhapdental,junhapdental.example,,U07,CA,Customer,Fitness,69,17625177,2024-01-23
+A0700,Munpipclinic,munpipclinic.example,,U07,US,Customer,Agency,38,7106530,2023-12-10
+A0701,Tibwobstudio,tibwobstudio.example,,U09,AU,Customer,Fitness,524,85292093,2023-10-02
+A0702,Piptibclinic,piptibclinic.example,,U12,AU,Prospect,Construction,345,42504723,2023-12-17
+A0703,Kiphapco,kiphapco.example,,U10,US,Former customer,Fitness,593,147953717,2024-06-20
+A0704,Sudkipbuilders,sudkipbuilders.example,,U05,CA,Customer,Professional services,42,9918281,2023-11-20
+A0705,Zincamdental,zincamdental.example,,U10,CA,Customer,Professional services,265,26797570,2024-01-01
+A0706,Camellabakery,camellabakery.example,,U10,US,Customer,Professional services,419,91420588,2024-02-23
+A0707,Woblopbuilders,woblopbuilders.example,,U12,US,Customer,Professional services,588,111742508,2023-09-05
+A0708,Ellanestlaw,ellanestlaw.example,,U02,CA,Prospect,Retail,12,1255326,2023-09-25
+A0709,Junpipbuilders,junpipbuilders.example,,U02,US,Customer,Retail,53,8925573,2023-10-28
+A0710,Lopdunshop,lopdunshop.example,,U02,CA,Prospect,Retail,35,3153901,2023-11-25
+A0711,Hapgilclinic,hapgilclinic.example,,U05,US,Prospect,Professional services,91,12816147,2024-01-21
+A0712,Juntibshop,juntibshop.example,,U03,US,Prospect,Healthcare,15,1576072,2023-12-29
+A0713,Hapnestlaw,hapnestlaw.example,,U08,US,Prospect,Retail,48,5665741,2024-06-02
+A0714,Junellastudio,junellastudio.example,,U06,US,Prospect,Hospitality,11,1335180,2024-06-12
+A0715,Zinpipbakery,zinpipbakery.example,,U05,CA,Customer,Fitness,66,7837020,2023-10-31
+A0716,Vimsudclinic,vimsudclinic.example,,U02,US,Former customer,Retail,3,765590,2024-06-27
+A0717,Ellagilkitchen,ellagilkitchen.example,,U02,US,Prospect,Agency,12,1775038,2023-12-24
+A0718,Duntibclinic,duntibclinic.example,,U03,AU,Customer,Hospitality,93,22353851,2023-06-20
+A0719,Junellashop,junellashop.example,,U07,AU,Prospect,Agency,26,2741581,2023-10-14
+A0720,Zinmunfitness,zinmunfitness.example,,U02,US,Former customer,Agency,9,1844842,2023-08-13
+A0721,Pipdunbuilders,pipdunbuilders.example,,U06,US,Prospect,Professional services,7,1209242,2023-12-17
+A0722,Wobcamdental,wobcamdental.example,,U07,US,Former customer,Fitness,8,1639180,2024-02-15
+A0723,Vimkipshop,vimkipshop.example,,U05,AU,Prospect,Agency,70,9691473,2024-07-01
+A0724,Belsudbuilders,belsudbuilders.example,,U05,CA,Prospect,Hospitality,29,6087244,2024-03-16
+A0725,Belnestfitness,belnestfitness.example,,U12,CA,Customer,Construction,168,28312089,2023-12-19
+A0726,Vimwobfitness,vimwobfitness.example,,U11,US,Former customer,Construction,370,90697072,2024-01-19
+A0727,Wobkipbakery,wobkipbakery.example,,U01,US,Prospect,Hospitality,4,966593,2024-05-31
+A0728,Tibnestclinic,tibnestclinic.example,,U12,US,Customer,Professional services,943,196790535,2024-02-16
+A0729,Vimsudstudio,vimsudstudio.example,,U12,US,Prospect,Agency,303,60386702,2024-03-06
+A0730,Zinkiplaw,zinkiplaw.example,,U12,US,Prospect,Hospitality,127,18838559,2023-09-13
+A0731,Sudkipco,sudkipco.example,,U02,US,Prospect,Construction,3,684251,2023-10-02
+A0732,Zinpipbuilders,zinpipbuilders.example,,U01,CA,Former customer,Retail,6,1158172,2024-03-29
+A0733,Pipvimkitchen,pipvimkitchen.example,,U07,US,Customer,Hospitality,11,1303227,2024-04-02
+A0734,Frobelclinic,frobelclinic.example,,U12,US,Prospect,Fitness,388,87212711,2023-11-29
+A0735,Dunnestclinic,dunnestclinic.example,,U02,US,Prospect,Construction,4,587280,2023-10-28
+A0736,Belhapstudio,belhapstudio.example,,U11,AU,Prospect,Fitness,244,63086707,2024-04-24
+A0737,Pipsudclinic,pipsudclinic.example,,U02,CA,Prospect,Healthcare,6,1295875,2023-10-18
+A0738,Vimgilshop,vimgilshop.example,,U03,CA,Customer,Hospitality,51,8153529,2024-01-25
+A0739,Junhapbakery,junhapbakery.example,,U01,CA,Customer,Agency,62,9142588,2024-06-14
+A0740,Rookvimshop,rookvimshop.example,,U10,US,Prospect,Retail,116,24028472,2024-02-17
+A0741,Pipgilstudio,pipgilstudio.example,,U10,US,Customer,Professional services,546,128272901,2024-04-24
+A0742,Lopfrolaw,lopfrolaw.example,,U08,US,Prospect,Construction,8,1582358,2023-06-25
+A0743,Yewkiplaw,yewkiplaw.example,,U07,US,Prospect,Construction,19,3566518,2023-06-10
+A0744,Tibbelco,tibbelco.example,,U02,US,Customer,Healthcare,53,10845574,2023-06-28
+A0745,Belfroclinic,belfroclinic.example,,U02,AU,Prospect,Professional services,56,8355943,2024-01-18
+A0746,Sudgilshop,sudgilshop.example,,U05,US,Customer,Healthcare,10,1355823,2024-06-30
+A0747,Dunkiplaw,dunkiplaw.example,,U10,US,Prospect,Retail,451,91114939,2023-12-18
+A0748,Yewdunbuilders,yewdunbuilders.example,,U03,US,Prospect,Professional services,6,870714,2024-02-25
+A0749,Zinhapshop,zinhapshop.example,,U08,US,Prospect,Professional services,11,2154873,2024-03-21
+A0750,Lopcamshop,lopcamshop.example,,U06,AU,Customer,Professional services,33,3509544,2024-02-12
+A0751,Rookellaco,rookellaco.example,,U10,US,Prospect,Retail,143,33397851,2024-04-19
+A0752,Belhapfitness,belhapfitness.example,,U08,US,Customer,Construction,58,9363087,2023-08-02
+A0753,Vimcamkitchen,vimcamkitchen.example,,U08,AU,Customer,Hospitality,19,4518221,2023-11-11
+A0754,Gilellaco,gilellaco.example,,U11,US,Customer,Construction,222,49502191,2023-06-03
+A0755,Belpipbakery,belpipbakery.example,,U03,AU,Prospect,Agency,5,791714,2024-06-08
+A0756,Tibcamlaw,tibcamlaw.example,,U02,US,Prospect,Professional services,50,4844501,2023-11-30
+A0757,Sudellashop,sudellashop.example,,U09,US,Customer,Fitness,933,127160225,2023-08-18
+A0758,Vimjundental,vimjundental.example,,U01,US,Customer,Agency,2,437384,2023-09-16
+A0759,Tibkipclinic,tibkipclinic.example,,U03,US,Customer,Healthcare,9,1817691,2024-02-24
+A0760,Frovimkitchen,frovimkitchen.example,,U08,US,Customer,Retail,55,10035108,2023-08-07
+A0761,Rookgilkitchen,rookgilkitchen.example,,U04,US,Prospect,Agency,3,405506,2023-12-01
+A0762,Kipcamshop,kipcamshop.example,,U06,US,Prospect,Fitness,42,9896479,2024-05-01
+A0763,Gilbelshop,gilbelshop.example,,U04,US,Customer,Retail,86,20954441,2023-08-01
+A0764,Zinrookbakery,zinrookbakery.example,,U06,US,Prospect,Agency,77,15229538,2024-05-25
+A0765,Vimnestdental,vimnestdental.example,,U02,AU,Prospect,Professional services,51,10750150,2023-08-14
+A0766,Junnestlaw,junnestlaw.example,,U02,AU,Customer,Professional services,47,5696778,2023-11-28
+A0767,Wobnestco,wobnestco.example,,U02,US,Customer,Retail,60,12553515,2024-05-03
+A0768,Jundunbakery,jundunbakery.example,,U05,US,Prospect,Construction,3,690291,2023-06-10
+A0769,Kipelladental,kipelladental.example,,U07,US,Prospect,Agency,20,4916382,2023-08-28
+A0770,Kipellabakery,kipellabakery.example,,U09,US,Prospect,Construction,119,20807711,2023-09-28
+A0771,Dunellabakery,dunellabakery.example,,U02,US,Prospect,Construction,14,1635325,2024-02-11
+A0772,Zinnestshop,zinnestshop.example,,U01,AU,Prospect,Agency,34,3472395,2023-09-10
+A0773,Nestyewdental,nestyewdental.example,,U03,US,Customer,Agency,47,7384231,2023-05-30
+A0774,Rooknestbuilders,rooknestbuilders.example,,U02,AU,Prospect,Fitness,3,701159,2023-09-06
+A0775,Camsuddental,camsuddental.example,,U12,AU,Prospect,Fitness,171,31554254,2023-11-19
+A0776,Muncamfitness,muncamfitness.example,,U04,CA,Prospect,Construction,9,1787471,2024-03-16
+A0777,Gilfrolaw,gilfrolaw.example,,U05,US,Prospect,Professional services,9,1141571,2023-10-12
+A0778,Vimlopfitness,vimlopfitness.example,,U03,US,Prospect,Retail,4,487983,2023-08-17
+A0779,Munsudclinic,munsudclinic.example,,U04,US,Customer,Hospitality,5,1171984,2024-06-29
+A0780,Camrooklaw,camrooklaw.example,,U08,CA,Customer,Agency,20,3223136,2024-05-05
+A0781,Ellarookbakery,ellarookbakery.example,,U02,AU,Prospect,Professional services,7,644175,2024-02-19
+A0782,Belmunfitness,belmunfitness.example,,U11,US,Prospect,Hospitality,502,63091607,2023-09-07
+A0783,Camelladental,camelladental.example,,U03,US,Customer,Agency,87,11866680,2023-07-06
+A0784,Frorookshop,frorookshop.example,,U07,CA,Prospect,Fitness,3,527853,2023-06-30
+A0785,Junlopstudio,junlopstudio.example,,U12,US,Customer,Hospitality,317,80284447,2023-06-28
+A0786,Loptibdental,loptibdental.example,,U08,US,Prospect,Construction,7,922604,2023-09-06
+A0787,Junrookco,junrookco.example,,U09,US,Prospect,Retail,425,84723094,2024-06-15
+A0788,Dungilstudio,dungilstudio.example,,U02,US,Prospect,Retail,11,2099494,2023-08-10
+A0789,Pipjunfitness,pipjunfitness.example,,U02,US,Prospect,Retail,11,2709362,2023-10-01
+A0790,Sudellakitchen,sudellakitchen.example,,U04,AU,Prospect,Hospitality,6,1391808,2023-11-29
+A0791,Belvimkitchen,belvimkitchen.example,,U02,AU,Prospect,Retail,57,11536464,2024-05-26
+A0792,Ellawobkitchen,ellawobkitchen.example,,U02,AU,Former customer,Fitness,54,8977053,2024-06-16
+A0793,Dunmunfitness,dunmunfitness.example,,U04,US,Former customer,Construction,4,581449,2023-06-03
+A0794,Wobelladental,wobelladental.example,,U05,US,Prospect,Hospitality,12,2044348,2023-11-24
+A0795,Mungilfitness,mungilfitness.example,,U02,US,Customer,Fitness,23,2941487,2023-11-13
+A0796,Yewjunco,yewjunco.example,,U01,US,Prospect,Retail,8,1995402,2023-09-29
+A0797,Dunpipfitness,dunpipfitness.example,,U11,US,Prospect,Fitness,483,56148705,2024-05-02
+A0798,Tibzinbuilders,tibzinbuilders.example,,U06,US,Prospect,Professional services,10,2495016,2023-06-27
+A0799,Nestlopshop,nestlopshop.example,,U09,US,Customer,Retail,332,47325177,2024-01-11
+A0800,Frohapdental,frohapdental.example,,U08,US,Former customer,Hospitality,3,519786,2023-09-10
+A0801,Ellalopco,ellalopco.example,,U02,AU,Prospect,Agency,35,7791559,2023-11-02
+A0802,Hapcamclinic,hapcamclinic.example,,U03,US,Customer,Agency,16,2146967,2024-02-11
+A0803,Munbeldental,munbeldental.example,,U02,US,Prospect,Healthcare,2,305775,2023-10-23
+A0804,Belgilbuilders,belgilbuilders.example,,U03,US,Customer,Professional services,2,319986,2024-05-28
+A0805,Frolopclinic,frolopclinic.example,,U08,US,Prospect,Healthcare,74,16094945,2023-12-22
+A0806,Munneststudio,munneststudio.example,,U07,US,Customer,Professional services,31,4730108,2023-10-22
+A0807,Sudlopdental,sudlopdental.example,,U02,US,Former customer,Construction,2,283396,2023-08-29
+A0808,Mungilco,mungilco.example,,U05,US,Prospect,Healthcare,5,485022,2023-10-17
+A0809,Sudnestbakery,sudnestbakery.example,,U01,US,Customer,Fitness,17,3679383,2023-05-31
+A0810,Pipyewdental,pipyewdental.example,,U10,US,Customer,Professional services,504,72266608,2024-03-15
+A0811,Ellamunfitness,ellamunfitness.example,,U12,CA,Prospect,Agency,213,54084513,2024-06-28
+A0812,Belwoblaw,belwoblaw.example,,U01,CA,Prospect,Retail,3,703746,2023-11-02
+A0813,Belzinkitchen,belzinkitchen.example,,U04,US,Prospect,Healthcare,16,3213969,2023-08-04
+A0814,Junkipbuilders,junkipbuilders.example,,U05,CA,Prospect,Professional services,6,1102510,2024-03-15
+A0815,Ellahapdental,ellahapdental.example,,U02,US,Prospect,Hospitality,17,3565134,2024-03-03
+A0816,Junpipshop,junpipshop.example,,U02,US,Prospect,Professional services,3,605693,2024-06-13
+A0817,Munfrobuilders,munfrobuilders.example,,U11,AU,Prospect,Hospitality,229,58588010,2023-09-22
+A0818,Gilvimdental,gilvimdental.example,,U05,AU,Customer,Hospitality,2,442532,2024-05-04
+A0819,Nestwobclinic,nestwobclinic.example,,U08,US,Customer,Construction,88,13402467,2024-01-19
+A0820,Junwobshop,junwobshop.example,,U11,US,Customer,Construction,363,54784159,2023-10-15
+A0821,Nestelladental,nestelladental.example,,U10,US,Prospect,Professional services,642,138306466,2023-06-18
+A0822,Nestzinco,nestzinco.example,,U05,CA,Customer,Fitness,16,1798867,2024-01-22
+A0823,Munfroco,munfroco.example,,U06,CA,Prospect,Hospitality,2,183342,2023-11-14
+A0824,Ellagildental,ellagildental.example,,U04,CA,Prospect,Construction,13,3151096,2023-12-12
+A0825,Kipmunshop,kipmunshop.example,,U10,US,Prospect,Construction,332,50426309,2024-06-25
+A0826,Gilnestshop,gilnestshop.example,,U02,US,Customer,Construction,2,483033,2023-12-20
+A0827,Nestsudshop,nestsudshop.example,,U07,US,Customer,Construction,10,1589626,2023-10-07
+A0828,Kipgilclinic,kipgilclinic.example,,U02,AU,Customer,Construction,34,7070915,2023-06-17
+A0829,Muncamdental,muncamdental.example,,U09,US,Customer,Hospitality,840,116107836,2024-03-19
+A0830,Hapcamshop,hapcamshop.example,,U08,US,Prospect,Healthcare,14,1312080,2023-10-20
+A0831,Wobpipkitchen,wobpipkitchen.example,,U07,CA,Prospect,Construction,95,11237911,2024-03-24
+A0832,Piptibbuilders,piptibbuilders.example,,U06,US,Prospect,Professional services,49,11525924,2023-07-27
+A0833,Pipmunbuilders,pipmunbuilders.example,,U12,US,Prospect,Construction,725,96305936,2024-03-14
+A0834,Munbelbakery,munbelbakery.example,,U11,AU,Customer,Professional services,593,81462398,2023-12-26
+A0835,Tibelladental,tibelladental.example,,U03,US,Prospect,Retail,78,13856992,2023-10-07
+A0836,Gilnestco,gilnestco.example,,U02,US,Prospect,Agency,2,216196,2023-12-08
+A0837,Junmunclinic,junmunclinic.example,,U07,CA,Prospect,Construction,22,2802802,2023-06-18
+A0838,Dunyewkitchen,dunyewkitchen.example,,U01,US,Prospect,Healthcare,20,3692609,2023-10-19
+A0839,Tibrookstudio,tibrookstudio.example,,U12,CA,Prospect,Agency,242,43674060,2024-05-24
+A0840,Junyewshop,junyewshop.example,,U11,CA,Prospect,Construction,394,96914237,2023-09-13
+A0841,Wobzindental,wobzindental.example,,U01,US,Customer,Hospitality,14,1453372,2024-06-15
+A0842,Gilfrobakery,gilfrobakery.example,,U02,CA,Customer,Retail,15,3728551,2024-01-07
+A0843,Lopbelco,lopbelco.example,,U06,AU,Prospect,Healthcare,16,3955391,2024-01-31
+A0844,Ellahapco,ellahapco.example,,U08,CA,Prospect,Agency,69,15968292,2023-12-29
+A0845,Ellanestshop,ellanestshop.example,,U12,AU,Former customer,Healthcare,698,69368178,2023-09-16
+A0846,Kipsudbuilders,kipsudbuilders.example,,U04,AU,Customer,Hospitality,37,3810741,2023-10-07
+A0847,Camsudfitness,camsudfitness.example,,U03,US,Prospect,Hospitality,23,3289714,2024-06-20
+A0848,Ellayewfitness,ellayewfitness.example,,U10,US,Customer,Hospitality,232,25499501,2024-02-16
+A0849,Junzinshop,junzinshop.example,,U06,US,Customer,Retail,12,3043326,2023-07-12
+A0850,Nestvimco,nestvimco.example,,U07,US,Customer,Fitness,85,20564218,2023-10-09
+A0851,Nestsudkitchen,nestsudkitchen.example,,U08,CA,Prospect,Hospitality,85,14156833,2024-02-26
+A0852,Dunlopbakery,dunlopbakery.example,,U09,US,Prospect,Healthcare,817,143005975,2023-06-07
+A0853,Gildunclinic,gildunclinic.example,,U05,AU,Customer,Construction,4,725286,2023-10-20
+A0854,Yewfrobuilders,yewfrobuilders.example,,U03,US,Prospect,Fitness,56,13347163,2023-06-02
+A0855,Duntibkitchen,duntibkitchen.example,,U01,US,Prospect,Construction,7,1060230,2024-05-05
+A0856,Munvimbakery,munvimbakery.example,,U12,US,Prospect,Retail,264,61314259,2023-07-25
+A0857,Zinbellaw,zinbellaw.example,,U08,AU,Customer,Healthcare,24,4009956,2024-04-24
+A0858,Dunpipshop,dunpipshop.example,,U10,AU,Former customer,Fitness,711,102512631,2023-08-06
+A0859,Ellazinkitchen,ellazinkitchen.example,,U01,US,Prospect,Retail,2,378937,2024-06-05
+A0860,Camgildental,camgildental.example,,U03,US,Prospect,Fitness,64,15154259,2023-10-29
+A0861,Pipyewkitchen,pipyewkitchen.example,,U03,US,Customer,Retail,54,13037480,2024-04-15
+A0862,Junhapfitness,junhapfitness.example,,U02,AU,Prospect,Construction,33,6087331,2024-03-04
+A0863,Piphapclinic,piphapclinic.example,,U02,CA,Customer,Healthcare,8,1387848,2024-06-26
+A0864,Froellabuilders,froellabuilders.example,,U11,US,Customer,Retail,761,91960250,2023-08-01
+A0865,Pipdunkitchen,pipdunkitchen.example,,U03,US,Prospect,Professional services,17,3462288,2024-04-04
+A0866,Tibrookfitness,tibrookfitness.example,,U10,US,Customer,Fitness,219,54025169,2024-01-12
+A0867,Belgildental,belgildental.example,,U02,US,Prospect,Professional services,92,22139694,2024-04-05
+A0868,Munhaplaw,munhaplaw.example,,U09,US,Customer,Fitness,165,29122084,2024-04-24
+A0869,Wobyewshop,wobyewshop.example,,U02,US,Customer,Hospitality,15,1449086,2024-05-30
+A0870,Wobcambakery,wobcambakery.example,,U06,US,Prospect,Healthcare,4,375380,2023-06-01
+A0871,Pipellabakery,pipellabakery.example,,U11,AU,Customer,Retail,794,72238185,2024-05-30
+A0872,Nestbelfitness,nestbelfitness.example,,U06,US,Customer,Construction,91,13432767,2023-06-15
+A0873,Vimlopstudio,vimlopstudio.example,,U12,US,Former customer,Professional services,327,38414071,2024-02-18
+A0874,Muntiblaw,muntiblaw.example,,U07,US,Customer,Retail,12,1326858,2024-02-20
+A0875,Vimjunco,vimjunco.example,,U06,US,Prospect,Construction,5,1061435,2024-05-29
+A0876,Camjunlaw,camjunlaw.example,,U07,US,Prospect,Professional services,5,1202553,2023-08-04
+A0877,Hapgilbakery,hapgilbakery.example,,U08,US,Prospect,Healthcare,5,828823,2023-06-05
+A0878,Frorooklaw,frorooklaw.example,,U07,US,Prospect,Hospitality,92,10635153,2024-01-26
+A0879,Sudmunclinic,sudmunclinic.example,,U12,AU,Customer,Retail,475,51377161,2024-01-17
+A0880,Munlopbakery,munlopbakery.example,,U02,US,Customer,Professional services,2,384228,2023-05-31
+A0881,Junnestfitness,junnestfitness.example,,U03,US,Prospect,Hospitality,8,1941791,2024-06-23
+A0882,Yewellafitness,yewellafitness.example,,U02,AU,Prospect,Hospitality,28,5015929,2023-12-12
+A0883,Vimpipfitness,vimpipfitness.example,,U01,US,Customer,Healthcare,39,4740258,2023-08-25
+A0884,Wobmunkitchen,wobmunkitchen.example,,U07,CA,Customer,Healthcare,91,22715623,2023-06-13
+A0885,Camhapfitness,camhapfitness.example,,U01,AU,Prospect,Agency,58,7012240,2023-10-19
+A0886,Rookzinfitness,rookzinfitness.example,,U02,US,Customer,Healthcare,37,5196473,2024-04-13
+A0887,Ellavimfitness,ellavimfitness.example,,U06,CA,Prospect,Professional services,6,791937,2023-07-21
+A0888,Zinvimkitchen,zinvimkitchen.example,,U12,CA,Customer,Healthcare,235,39108402,2023-09-16
+A0889,Kipjunbuilders,kipjunbuilders.example,,U06,AU,Customer,Healthcare,9,2143714,2023-05-29
+A0890,Rookjunkitchen,rookjunkitchen.example,,U09,CA,Prospect,Retail,723,168099620,2023-11-09
+A0891,Rookyewkitchen,rookyewkitchen.example,,U08,US,Prospect,Healthcare,33,4401354,2024-04-01
+A0892,Belzindental,belzindental.example,,U12,CA,Prospect,Construction,336,32193848,2024-06-02
+A0893,Camgilstudio,camgilstudio.example,,U11,AU,Customer,Construction,139,19708624,2024-01-24
+A0894,Belmundental,belmundental.example,,U05,US,Prospect,Healthcare,44,9878611,2023-07-22
+A0895,Wobzinclinic,wobzinclinic.example,,U08,CA,Prospect,Agency,31,5756898,2023-07-16
+A0896,Sudzinkitchen,sudzinkitchen.example,,U02,US,Customer,Hospitality,27,2654092,2023-07-30
+A0897,Sudhapfitness,sudhapfitness.example,,U09,US,Former customer,Retail,109,26292730,2024-06-09
+A0898,Nesthapbuilders,nesthapbuilders.example,,U02,US,Prospect,Professional services,16,3909396,2024-01-23
+A0899,Vimcamfitness,vimcamfitness.example,,U02,US,Prospect,Professional services,2,335629,2024-03-09
+A0900,Campipbakery,campipbakery.example,,U02,US,Prospect,Agency,15,3164257,2024-02-03
+A0901,Nestyewco,nestyewco.example,,U04,AU,Prospect,Healthcare,64,9172845,2024-01-03
+A0902,Sudlopkitchen,sudlopkitchen.example,,U08,CA,Customer,Construction,16,4034206,2023-07-29
+A0903,Vimkipstudio,vimkipstudio.example,,U02,US,Prospect,Professional services,4,613085,2024-02-28
+A0904,Nestjundental,nestjundental.example,,U02,CA,Prospect,Fitness,18,1636132,2024-03-01
+A0905,Zinbelkitchen,zinbelkitchen.example,,U01,US,Customer,Construction,5,748601,2024-06-22
+A0906,Pipzinco,pipzinco.example,,U02,US,Prospect,Retail,7,920324,2023-07-19
+A0907,Ellagilclinic,ellagilclinic.example,,U06,US,Customer,Retail,18,3837880,2023-06-09
+A0908,Zinnestkitchen,zinnestkitchen.example,,U05,US,Customer,Construction,32,6417385,2023-08-06
+A0909,Hapnestfitness,hapnestfitness.example,,U11,US,Customer,Agency,156,35926276,2023-12-15
+A0910,Hapyewstudio,hapyewstudio.example,,U04,CA,Customer,Healthcare,8,1327469,2024-04-28
+A0911,Rookdundental,rookdundental.example,,U08,US,Prospect,Construction,12,1147248,2024-05-09
+A0912,Lopzinlaw,lopzinlaw.example,,U08,US,Customer,Construction,10,1059659,2023-11-02
+A0913,Munnestfitness,munnestfitness.example,,U02,US,Customer,Professional services,90,20928571,2024-01-15
+A0914,Yewcambakery,yewcambakery.example,,U02,US,Customer,Professional services,58,9680280,2023-12-16
+A0915,Tibwobclinic,tibwobclinic.example,,U04,US,Prospect,Retail,2,212291,2024-06-15
+A0916,Camjundental,camjundental.example,,U02,US,Prospect,Professional services,5,643312,2023-08-02
+A0917,Junnestclinic,junnestclinic.example,,U09,AU,Prospect,Agency,473,48077558,2023-07-28
+A0918,Cambelco,cambelco.example,,U10,AU,Prospect,Professional services,310,40105634,2024-06-02
+A0919,Rooknestco,rooknestco.example,,U12,AU,Prospect,Fitness,198,26006691,2024-04-30
+A0920,Junelladental,junelladental.example,,U04,US,Prospect,Professional services,25,5438484,2023-06-27
+A0921,Lopellastudio,lopellastudio.example,,U08,AU,Prospect,Agency,26,5089509,2024-06-21
+A0922,Zinellaco,zinellaco.example,,U05,US,Prospect,Healthcare,2,443087,2023-09-15
+A0923,Gilhapstudio,gilhapstudio.example,,U02,US,Customer,Retail,52,4971385,2023-11-13
+A0924,Gilhapkitchen,gilhapkitchen.example,,U04,AU,Customer,Healthcare,56,10588314,2023-12-27
+A0925,Sudbellaw,sudbellaw.example,,U04,AU,Prospect,Retail,78,17888403,2023-11-02
+A0926,Belpipclinic,belpipclinic.example,,U10,US,Former customer,Agency,898,176169296,2024-03-03
+A0927,Kipjunbakery,kipjunbakery.example,,U02,US,Former customer,Retail,8,1059060,2024-01-26
+A0928,Junpipdental,junpipdental.example,,U02,US,Prospect,Hospitality,16,3520145,2024-06-14
+A0929,Tibsuddental,tibsuddental.example,,U03,US,Prospect,Professional services,5,722983,2024-05-12
+A0930,Lopbelbuilders,lopbelbuilders.example,,U03,CA,Prospect,Retail,97,9743586,2024-06-08
+A0931,Sudnestclinic,sudnestclinic.example,,U07,US,Customer,Construction,18,2556985,2023-08-28
+A0932,Kipnestkitchen,kipnestkitchen.example,,U07,US,Customer,Hospitality,6,1474491,2024-01-10
+A0933,Camvimstudio,camvimstudio.example,,U01,US,Customer,Agency,85,9809517,2023-07-15
+A0934,Nestlopbuilders,nestlopbuilders.example,,U12,US,Customer,Healthcare,410,46742087,2024-06-22
+A0935,Lopgildental,lopgildental.example,,U03,US,Customer,Healthcare,11,1137677,2024-03-09
+A9936,Nestvimdental Ltd,www.nestvimdental.example,,U02,US,Prospect,Healthcare,61,15508143,2026-04-06
+A9937,Lopzinkitchen Ltd,www.lopzinkitchen.example,,U03,AU,Prospect,Retail,2,183382,2026-06-11
+A9938,Lopsudbakery Ltd,www.lopsudbakery.example,,U10,US,Customer,Professional services,320,73697270,2026-06-05
+A9939,Zincamco Ltd,www.zincamco.example,,U11,US,Customer,Fitness,883,123800427,2026-02-28
+A9940,Kipzinclinic Ltd,www.kipzinclinic.example,,U06,US,Prospect,Hospitality,95,22520139,2026-05-16

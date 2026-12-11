@@ -214,6 +214,11 @@ amendment billing and others) or, where a plant was ambiguous under a skill's do
 the bench. `bench/README.md` explains the companies, the checks and how to add more, and
 [`bench/RESULTS.md`](bench/RESULTS.md) has the full test, eval and benchmark results.
 
+For a check you can run with no other tools, [`evals/`](evals/README.md) has the pack's first test set:
+six fictional companies with answer keys. `python3 tools/make_eval_data.py` regenerates them and
+`python3 tools/check_eval_data.py` runs the skills against the keys (231 of 232 findings pass; the one
+failure is explained there).
+
 ```bash
 python3 bench/gen/world.py --all       # generate the 50 worlds (deterministic)
 python3 bench/gen/export_all.py        # each skill's inputs and the answer keys

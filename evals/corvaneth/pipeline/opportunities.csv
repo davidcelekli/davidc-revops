@@ -1,0 +1,431 @@
+opportunity_id,account,owner,segment,source,amount,stage,status,loss_reason,forecast_category,probability,created_date,close_date,original_close_date,push_count,next_step,next_step_date,next_meeting_date,last_activity_date,decision_maker
+OP00001,Cytneuresearch,Mio Heskley,Enterprise,Event,511700,Closed lost,lost,Missing feature,Pipeline,,2024-07-01,2024-10-15,2024-11-01,0,,,,2024-10-15,yes
+OP00002,Remnovabio,Zuri Quenstead,Enterprise,Outbound,1444600,Closed lost,lost,Out of scope,Pipeline,,2024-07-03,2024-09-20,2024-11-16,0,,,,2024-09-20,yes
+OP00003,Plexbiopharma,Aster Jarrden,Mid-market,Outbound,105700,Closed lost,lost,Budget freeze,Pipeline,,2024-07-05,2024-10-01,2024-09-28,1,,,,2024-10-01,yes
+OP00004,Biosolsciences,Zuri Orrinden,Mid-market,Event,91900,Closed lost,lost,Budget freeze,Pipeline,,2024-07-07,2024-10-13,2024-10-01,1,,,,2024-10-13,yes
+OP00005,Vaxkinbio,Zuri Orrinden,Mid-market,Event,87500,Closed won,won,,Commit,,2024-07-08,2024-09-23,2024-10-17,0,,,,2024-09-23,yes
+OP00006,Genlyrclinical,Zuri Orrinden,Mid-market,Outbound,74300,Closed lost,lost,Price,Pipeline,,2024-07-14,2024-11-08,2024-10-09,1,,,,2024-11-08,yes
+OP00007,Sercytclinical,Aster Jarrden,Mid-market,Partner,89000,Closed won,won,,Commit,,2024-07-15,2024-11-27,2024-10-17,2,,,,2024-11-27,yes
+OP00008,Dyngenpharma,Dov Kellden,Enterprise,Partner,390600,Closed lost,lost,No decision,Best case,,2024-07-16,2025-03-02,2024-11-14,4,,,,2025-03-02,yes
+OP00009,Celneuclinical,Maro Heskridge,Enterprise,Outbound,418800,Closed lost,lost,No real need,Pipeline,,2024-07-22,2025-01-07,2024-12-13,1,,,,2025-01-07,yes
+OP00010,Celthersciences,Aster Jarrden,Mid-market,Event,107400,Closed lost,lost,Price,Pipeline,,2024-07-23,2024-11-14,2024-11-05,1,,,,2024-11-14,yes
+OP00011,Biocytclinical,Aster Jarrden,Mid-market,Outbound,70100,Closed lost,lost,Price,Pipeline,,2024-07-24,2024-11-22,2024-10-24,2,,,,2024-11-22,yes
+OP00012,Mabrempharma,Zuri Orrinden,Mid-market,Outbound,102000,Closed lost,lost,Wrong buyer,Best case,,2024-07-26,2024-11-27,2024-11-10,1,,,,2024-11-27,yes
+OP00013,Kindynbio,Zuri Quenstead,Enterprise,Inbound,340400,Closed lost,lost,No decision,Pipeline,,2024-07-28,2025-01-09,2024-11-27,3,,,,2025-01-09,yes
+OP00014,Plexnovaclinical,Zuri Orrinden,Mid-market,Outbound,100300,Closed lost,lost,Budget freeze,Pipeline,,2024-08-07,2024-11-13,2024-11-15,0,,,,2024-11-13,yes
+OP00015,Neuvaxlabs,Zuri Quenstead,Enterprise,Outbound,181000,Closed lost,lost,Wrong buyer,Pipeline,,2024-08-12,2024-11-06,2025-01-01,0,,,,2024-11-06,yes
+OP00016,Solsersciences,Mio Heskley,Enterprise,Event,1163400,Closed won,won,,Commit,,2024-08-12,2024-12-18,2025-01-31,0,,,,2024-12-18,yes
+OP00017,Biosolsciences,Zuri Orrinden,Mid-market,Outbound,88500,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2024-08-20,2024-12-24,2024-12-01,1,,,,2024-12-24,yes
+OP00018,Plexlyrbio,Zuri Quenstead,Enterprise,Inbound,1364600,Closed lost,lost,No decision,Best case,,2024-08-22,2025-05-30,2024-12-25,6,,,,2025-05-30,yes
+OP00019,Lyrvaxpharma,Zuri Quenstead,Enterprise,Event,166600,Closed won,won,,Commit,,2024-08-23,2024-12-10,2025-01-29,0,,,,2024-12-10,yes
+OP00020,Lyrcytresearch,Maro Heskridge,Enterprise,Inbound,1680100,Closed lost,lost,No real need,Pipeline,,2024-08-23,2024-11-13,2025-01-27,0,,,,2024-11-13,yes
+OP00021,Oncbiosciences,Mio Heskley,Enterprise,Event,453800,Closed won,won,,Commit,,2024-08-26,2025-01-29,2025-01-14,1,,,,2025-01-29,yes
+OP00022,Solplexsciences,Maro Heskridge,Enterprise,Inbound,130500,Closed lost,lost,Compliance,Pipeline,,2024-08-28,2024-12-25,2025-01-16,0,,,,2024-12-25,yes
+OP00023,Mabvaxlabs,Zuri Orrinden,Mid-market,Event,97600,Closed lost,lost,Price,Pipeline,,2024-08-29,2025-01-07,2024-11-13,3,,,,2025-01-07,yes
+OP00024,Arasollabs,Mio Heskley,Enterprise,Outbound,627300,Closed lost,lost,Price,Best case,,2024-08-29,2025-01-05,2024-12-31,1,,,,2025-01-05,yes
+OP00025,Therrempharma,Dov Kellden,Enterprise,Partner,1984000,Closed lost,lost,No real need,Pipeline,,2024-08-30,2025-02-22,2025-01-29,1,,,,2025-02-22,yes
+OP00026,Plexnovasciences,Zuri Orrinden,Mid-market,Inbound,116900,Closed lost,lost,Missing feature,Pipeline,,2024-09-04,2024-12-17,2024-12-18,0,,,,2024-12-17,yes
+OP00027,Solneupharma,Zuri Quenstead,Enterprise,Outbound,1170200,Closed won,won,,Commit,,2024-09-05,2025-02-06,2025-01-12,1,,,,2025-02-06,yes
+OP00028,Genarapharma,Aster Jarrden,Mid-market,Outbound,89600,Closed lost,lost,No real need,Best case,,2024-09-07,2025-01-02,2024-11-29,3,,,,2025-01-02,yes
+OP00029,Kinlyrlabs,Maro Heskridge,Enterprise,Event,818300,Closed lost,lost,Budget freeze,Best case,,2024-09-10,2025-01-08,2025-02-03,0,,,,2025-01-08,yes
+OP00030,Mabgenresearch,Aster Jarrden,Mid-market,Inbound,77400,Closed lost,lost,Missing feature,Pipeline,,2024-09-11,2024-11-30,2024-11-29,1,,,,2024-11-30,yes
+OP00031,Lyraraclinical,Dov Kellden,Enterprise,Inbound,326100,Closed lost,lost,Budget freeze,Pipeline,,2024-09-12,2025-01-04,2025-02-26,0,,,,2025-01-04,yes
+OP00032,Cytbiosciences,Zuri Orrinden,Mid-market,Outbound,73200,Closed won,won,,Commit,,2024-09-13,2024-12-12,2024-12-02,1,,,,2024-12-12,yes
+OP00033,Solonclabs,Maro Heskridge,Enterprise,Outbound,178900,Closed won,won,,Commit,,2024-09-15,2025-03-14,2025-01-21,2,,,,2025-03-14,yes
+OP00034,Lyrsolbio,Mio Heskley,Enterprise,Partner,663100,Closed lost,lost,Compliance,Pipeline,,2024-09-17,2025-04-06,2025-03-10,1,,,,2025-04-06,yes
+OP00035,Pathremmedical,Maro Heskridge,Enterprise,Outbound,260500,Closed lost,lost,Out of scope,Pipeline,,2024-09-17,2025-03-14,2025-02-03,2,,,,2025-03-14,yes
+OP00036,Solonclabs,Maro Heskridge,Enterprise,Outbound,167100,Closed won,won,,Commit,,2024-09-18,2025-02-13,2025-02-09,1,,,,2025-02-13,yes
+OP00037,Vaxararesearch,Zuri Orrinden,Mid-market,Inbound,86300,Closed lost,lost,Timing,Best case,,2024-09-18,2024-12-26,2024-12-11,1,,,,2024-12-26,yes
+OP00038,Therremlabs,Aster Jarrden,Mid-market,Outbound,95200,Closed won,won,,Commit,,2024-09-21,2024-11-07,2024-12-23,0,,,,2024-11-07,yes
+OP00039,Oncorresearch,Zuri Orrinden,Mid-market,Outbound,79000,Closed lost,lost,No decision,Commit,,2024-09-23,2025-01-19,2024-12-09,2,,,,2025-01-19,yes
+OP00040,Thervaxmedical,Zuri Orrinden,Mid-market,Partner,110200,Closed lost,lost,Price,Pipeline,,2024-09-24,2025-04-15,2024-12-15,6,,,,2025-04-15,yes
+OP00041,Solneusciences,Zuri Quenstead,Enterprise,Inbound,141300,Closed won,won,,Commit,,2024-09-26,2025-04-02,2025-01-28,3,,,,2025-04-02,yes
+OP00042,Neugenmedical,Aster Jarrden,Mid-market,Outbound,98800,Closed lost,lost,Out of scope,Best case,,2024-09-28,2025-02-27,2025-01-15,2,,,,2025-02-27,yes
+OP00043,Aramabresearch,Aster Jarrden,Mid-market,Event,93200,Closed lost,lost,No real need,Pipeline,,2024-10-02,2025-03-30,2025-01-04,3,,,,2025-03-30,yes
+OP00044,Novacellabs,Aster Jarrden,Mid-market,Inbound,82200,Closed lost,lost,Missing feature,Pipeline,,2024-10-05,2025-01-01,2025-01-09,0,,,,2025-01-01,yes
+OP00045,Remararesearch,Dov Kellden,Enterprise,Event,749500,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2024-10-07,2025-04-22,2025-04-01,2,,,,2025-04-22,yes
+OP00046,Neuremmedical,Maro Heskridge,Enterprise,Outbound,503300,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2024-10-14,2025-06-23,2025-03-06,5,,,,2025-06-23,yes
+OP00047,Plexdynbio,Zuri Orrinden,Mid-market,Partner,79600,Closed lost,lost,Price,Pipeline,,2024-10-17,2025-03-12,2025-01-18,2,,,,2025-03-12,yes
+OP00048,Araorresearch,Aster Jarrden,Mid-market,Outbound,93400,Closed won,won,,Commit,,2024-10-17,2025-01-13,2025-01-05,1,,,,2025-01-13,yes
+OP00049,Cytpathsciences,Zuri Orrinden,Mid-market,Outbound,87100,Closed won,won,,Commit,,2024-10-20,2025-02-13,2025-01-05,2,,,,2025-02-13,yes
+OP00050,Lyrsolbio,Mio Heskley,Enterprise,Outbound,778700,Closed won,won,,Commit,,2024-10-21,2025-03-28,2025-04-13,0,,,,2025-03-28,yes
+OP00051,Novalyrclinical,Maro Heskridge,Enterprise,Outbound,995400,Closed won,won,,Commit,,2024-10-24,2025-04-01,2025-02-26,1,,,,2025-04-01,yes
+OP00052,Novabiomedical,Mio Heskley,Enterprise,Event,1533400,Closed lost,lost,Price,Best case,,2024-10-24,2025-06-03,2025-04-09,3,,,,2025-06-03,yes
+OP00053,Genbiopharma,Mio Heskley,Enterprise,Event,177600,Closed won,won,,Commit,,2024-10-25,2025-04-23,2025-03-17,2,,,,2025-04-23,yes
+OP00054,Celaralabs,Aster Jarrden,Mid-market,Event,97600,Closed won,won,,Commit,,2024-10-25,2025-01-02,2025-01-12,0,,,,2025-01-02,yes
+OP00055,Kindynbio,Zuri Quenstead,Enterprise,Outbound,244400,Closed lost,lost,No decision,Best case,,2024-11-01,2025-04-27,2025-03-03,3,,,,2025-04-27,yes
+OP00056,Plexvaxclinical,Zuri Orrinden,Mid-market,Outbound,168400,Closed won,won,,Commit,,2024-11-03,2025-01-16,2025-02-07,0,,,,2025-01-16,yes
+OP00057,Lyrplexresearch,Aster Jarrden,Mid-market,Partner,73400,Closed lost,lost,Price,Pipeline,,2024-11-03,2025-04-05,2025-01-20,3,,,,2025-04-05,yes
+OP00058,Plexnovaclinical,Zuri Orrinden,Mid-market,Event,116300,Closed lost,lost,Budget freeze,Pipeline,,2024-11-06,2025-04-11,2025-01-30,4,,,,2025-04-11,yes
+OP00059,Mabarabio,Maro Heskridge,Enterprise,Inbound,1015200,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2024-11-07,2025-03-22,2025-03-09,1,,,,2025-03-22,yes
+OP00060,Mabnovamedical,Maro Heskridge,Enterprise,Event,125900,Closed lost,lost,No decision,Pipeline,,2024-11-12,2025-05-22,2025-05-02,2,,,,2025-05-22,yes
+OP00061,Dynrempharma,Aster Jarrden,Mid-market,Event,81200,Closed lost,lost,Wrong buyer,Pipeline,,2024-11-13,2025-02-07,2025-02-10,0,,,,2025-02-07,yes
+OP00062,Celgensciences,Aster Jarrden,Mid-market,Event,97600,Closed lost,lost,Budget freeze,Best case,,2024-11-14,2025-01-11,2025-02-28,0,,,,2025-01-11,yes
+OP00063,Remgenbio,Maro Heskridge,Enterprise,Outbound,1354400,Closed lost,lost,Missing feature,Pipeline,,2024-11-15,2025-03-13,2025-04-18,0,,,,2025-03-13,yes
+OP00064,Therplexpharma,Aster Jarrden,Mid-market,Outbound,72300,Closed won,won,,Commit,,2024-11-24,2025-01-27,2025-02-27,0,,,,2025-01-27,yes
+OP00065,Therrempharma,Dov Kellden,Enterprise,Outbound,1520000,Closed won,won,,Commit,,2024-11-26,2025-03-19,2025-04-14,0,,,,2025-03-19,yes
+OP00066,Lyrbioclinical,Aster Jarrden,Mid-market,Inbound,66500,Closed lost,lost,Budget freeze,Pipeline,,2024-11-27,2025-03-14,2025-02-28,1,,,,2025-03-14,yes
+OP00067,Mabbioclinical,Maro Heskridge,Enterprise,Outbound,392700,Closed won,won,,Commit,,2024-11-29,2025-03-13,2025-04-25,0,,,,2025-03-13,yes
+OP00068,Solbioresearch,Dov Kellden,Enterprise,Outbound,493500,Closed won,won,,Commit,,2024-12-03,2025-03-23,2025-04-25,0,,,,2025-03-23,yes
+OP00069,Aramabpharma,Mio Heskley,Enterprise,Partner,173700,Closed won,won,,Commit,,2024-12-04,2025-10-11,2025-04-10,6,,,,2025-10-11,yes
+OP00070,Genkinlabs,Aster Jarrden,Mid-market,Inbound,94600,Closed lost,lost,No real need,Pipeline,,2024-12-07,2025-04-18,2025-03-11,2,,,,2025-04-18,yes
+OP00071,Celonclabs,Aster Jarrden,Mid-market,Event,81300,Closed lost,lost,Compliance,Pipeline,,2024-12-08,2025-04-15,2025-02-25,2,,,,2025-04-15,yes
+OP00072,Aravaxpharma,Dov Kellden,Enterprise,Inbound,1195100,Closed lost,lost,Wrong buyer,Pipeline,,2024-12-09,2025-04-20,2025-04-22,0,,,,2025-04-20,yes
+OP00073,Therorbio,Zuri Orrinden,Mid-market,Outbound,86500,Closed lost,lost,Out of scope,Pipeline,,2024-12-11,2025-02-23,2025-03-13,0,,,,2025-02-23,yes
+OP00074,Kinplexsciences,Aster Jarrden,Mid-market,Outbound,115900,Closed lost,lost,Timing,Pipeline,,2024-12-16,2025-03-25,2025-03-02,1,,,,2025-03-25,yes
+OP00075,Neuserbio,Zuri Orrinden,Mid-market,Outbound,100600,Closed won,won,,Commit,,2024-12-21,2025-06-09,2025-03-07,4,,,,2025-06-09,yes
+OP00076,Gennovasciences,Zuri Orrinden,Mid-market,Outbound,99600,Closed lost,lost,No decision,Best case,,2024-12-23,2025-06-23,2025-03-30,3,,,,2025-06-23,yes
+OP00077,Soloncclinical,Aster Jarrden,Mid-market,Inbound,75600,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2024-12-23,2025-03-07,2025-03-30,0,,,,2025-03-07,yes
+OP00078,Theroncresearch,Maro Heskridge,Enterprise,Inbound,1368800,Closed lost,lost,Out of scope,Best case,,2024-12-28,2025-07-31,2025-05-25,2,,,,2025-07-31,yes
+OP00079,Kincelresearch,Dov Kellden,Enterprise,Event,230000,Closed lost,lost,Missing feature,Best case,,2024-12-29,2025-07-07,2025-06-22,1,,,,2025-07-07,yes
+OP00080,Pathmabmedical,Zuri Orrinden,Mid-market,Inbound,88900,Closed won,won,,Commit,,2025-01-02,2025-03-29,2025-04-14,0,,,,2025-03-29,yes
+OP00081,Aracytresearch,Dov Kellden,Enterprise,Inbound,339800,Closed won,won,,Commit,,2025-01-03,2025-07-05,2025-05-30,2,,,,2025-07-05,yes
+OP00082,Oncarabio,Mio Heskley,Enterprise,Inbound,742600,Closed won,won,,Commit,,2025-01-05,2025-07-23,2025-06-09,2,,,,2025-07-23,yes
+OP00083,Therplexbio,Aster Jarrden,Mid-market,Outbound,96900,Closed lost,lost,Budget freeze,Pipeline,,2025-01-08,2025-05-30,2025-04-03,3,,,,2025-05-30,yes
+OP00084,Bioorpharma,Zuri Orrinden,Mid-market,Outbound,96500,Closed lost,lost,Missing feature,Commit,,2025-01-10,2025-06-02,2025-04-27,2,,,,2025-06-02,yes
+OP00085,Novagensciences,Zuri Orrinden,Mid-market,Inbound,77200,Closed won,won,,Commit,,2025-01-10,2025-03-03,2025-04-26,0,,,,2025-03-03,yes
+OP00086,Genthersciences,Mio Heskley,Enterprise,Event,243800,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2025-01-15,2025-07-12,2025-06-28,1,,,,2025-07-12,yes
+OP00087,Solbioresearch,Dov Kellden,Enterprise,Inbound,341400,Closed lost,lost,Price,Best case,,2025-01-16,2025-06-17,2025-06-21,0,,,,2025-06-17,yes
+OP00088,Mabkinclinical,Zuri Quenstead,Enterprise,Outbound,450600,Closed lost,lost,Missing feature,Best case,,2025-01-18,2025-06-12,2025-07-06,0,,,,2025-06-12,yes
+OP00089,Oncorresearch,Zuri Orrinden,Mid-market,Event,94600,Closed lost,lost,Missing feature,Pipeline,,2025-01-18,2025-05-10,2025-04-17,1,,,,2025-05-10,yes
+OP00090,Mabkinpharma,Zuri Quenstead,Enterprise,Outbound,692000,Closed lost,lost,No real need,Pipeline,,2025-01-27,2025-09-05,2025-07-18,2,,,,2025-09-05,yes
+OP00091,Biocelresearch,Mio Heskley,Enterprise,Event,77000,Closed won,won,,Commit,,2025-01-30,2025-05-10,2025-06-26,0,,,,2025-05-10,yes
+OP00092,Biotherlabs,Aster Jarrden,Mid-market,Outbound,86100,Closed lost,lost,Budget freeze,Pipeline,,2025-02-02,2025-06-09,2025-05-21,1,,,,2025-06-09,yes
+OP00093,Aradynclinical,Zuri Quenstead,Enterprise,Inbound,174800,Closed won,won,,Commit,,2025-02-08,2025-05-28,2025-07-22,0,,,,2025-05-28,yes
+OP00094,Lyrsollabs,Dov Kellden,Enterprise,Outbound,190900,Closed lost,lost,Price,Best case,,2025-02-09,2025-07-01,2025-06-18,1,,,,2025-07-01,yes
+OP00095,Orbiomedical,Zuri Orrinden,Mid-market,Event,91800,Closed lost,lost,Price,Pipeline,,2025-02-11,2025-04-08,2025-05-28,0,,,,2025-04-08,yes
+OP00096,Gennovasciences,Zuri Orrinden,Mid-market,Event,124000,Closed won,won,,Commit,,2025-02-12,2025-05-12,2025-05-22,0,,,,2025-05-12,yes
+OP00097,Pathorpharma,Aster Jarrden,Mid-market,Inbound,105100,Closed won,won,,Commit,,2025-02-14,2025-04-24,2025-05-21,0,,,,2025-04-24,yes
+OP00098,Mabcelmedical,Zuri Orrinden,Mid-market,Outbound,91900,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2025-02-15,2025-05-14,2025-05-19,0,,,,2025-05-14,yes
+OP00099,Dyncelclinical,Dov Kellden,Enterprise,Event,696400,Closed won,won,,Commit,,2025-02-16,2025-12-28,2025-08-02,6,,,,2025-12-28,yes
+OP00100,Pathkinclinical,Mio Heskley,Enterprise,Outbound,306400,Closed lost,lost,Price,Best case,,2025-02-21,2025-06-05,2025-08-09,0,,,,2025-06-05,yes
+OP00101,Therrempharma,Dov Kellden,Enterprise,Outbound,1767400,Closed lost,lost,Compliance,Pipeline,,2025-02-22,2025-07-03,2025-08-13,0,,,,2025-07-03,yes
+OP00102,Solserclinical,Aster Jarrden,Mid-market,Partner,89400,Closed lost,lost,Went with Grenmoor Analytics,Commit,,2025-03-03,2025-04-14,2025-05-30,0,,,,2025-04-14,yes
+OP00103,Genmabsciences,Mio Heskley,Enterprise,Outbound,1097500,Closed won,won,,Commit,,2025-03-12,2025-10-29,2025-07-25,3,,,,2025-10-29,yes
+OP00104,Mabkinclinical,Zuri Quenstead,Enterprise,Event,679200,Closed lost,lost,Timing,Pipeline,,2025-03-12,2025-06-28,2025-08-07,0,,,,2025-06-28,yes
+OP00105,Neusolsciences,Mio Heskley,Enterprise,Outbound,1689900,Closed won,won,,Commit,,2025-03-13,2026-01-08,2025-07-22,6,,,,2026-01-08,yes
+OP00106,Solgenbio,Mio Heskley,Enterprise,Outbound,859800,Closed won,won,,Commit,,2025-03-15,2025-07-28,2025-08-26,0,,,,2025-07-28,yes
+OP00107,Araserbio,Aster Jarrden,Mid-market,Partner,71600,Closed lost,lost,Wrong buyer,Pipeline,,2025-03-17,2025-07-28,2025-06-05,2,,,,2025-07-28,yes
+OP00108,Sercelsciences,Aster Jarrden,Mid-market,Event,93400,Closed won,won,,Commit,,2025-03-18,2025-07-21,2025-06-07,2,,,,2025-07-21,yes
+OP00109,Paththersciences,Zuri Orrinden,Mid-market,Event,91000,Closed won,won,,Commit,,2025-03-20,2025-07-12,2025-06-21,1,,,,2025-07-12,yes
+OP00110,Lyrcytbio,Dov Kellden,Enterprise,Outbound,231700,Closed lost,lost,Budget freeze,Pipeline,,2025-03-24,2025-08-22,2025-09-05,0,,,,2025-08-22,yes
+OP00111,Dyncelbio,Mio Heskley,Enterprise,Outbound,931700,Closed won,won,,Commit,,2025-03-30,2025-06-27,2025-08-03,0,,,,2025-06-27,yes
+OP00112,Novalyrclinical,Maro Heskridge,Enterprise,Inbound,1047700,Closed lost,lost,Out of scope,Pipeline,,2025-03-31,2025-12-18,2025-08-23,4,,,,2025-12-18,yes
+OP00113,Plexlyrmedical,Maro Heskridge,Enterprise,Inbound,1146400,Closed won,won,,Commit,,2025-04-02,2026-01-10,2025-08-21,5,,,,2026-01-10,yes
+OP00114,Kincytsciences,Dov Kellden,Enterprise,Partner,226400,Closed won,won,,Commit,,2025-04-04,2025-10-16,2025-08-20,2,,,,2025-10-16,yes
+OP00115,Bioorresearch,Mio Heskley,Enterprise,Partner,78500,Closed lost,lost,Timing,Pipeline,,2025-04-06,2025-09-08,2025-09-17,0,,,,2025-09-08,yes
+OP00116,Dynplexpharma,Aster Jarrden,Mid-market,Event,78700,Closed won,won,,Commit,,2025-04-10,2025-07-20,2025-07-26,0,,,,2025-07-20,yes
+OP00117,Pathonclabs,Mio Heskley,Enterprise,Event,852900,Closed lost,lost,Timing,Best case,,2025-04-14,2025-11-29,2025-09-23,3,,,,2025-11-29,yes
+OP00118,Oncorresearch,Zuri Orrinden,Mid-market,Outbound,94900,Closed lost,lost,Timing,Pipeline,,2025-04-14,2025-07-25,2025-07-29,0,,,,2025-07-25,yes
+OP00119,Serarapharma,Zuri Quenstead,Enterprise,Outbound,390500,Closed won,won,,Commit,,2025-04-20,2025-09-17,2025-09-27,0,,,,2025-09-17,yes
+OP00120,Novadynlabs,Zuri Orrinden,Mid-market,Inbound,92300,Closed won,won,,Commit,,2025-04-25,2025-07-06,2025-07-27,0,,,,2025-07-06,yes
+OP00121,Mabrempharma,Zuri Orrinden,Mid-market,Event,105400,Closed won,won,,Commit,,2025-04-27,2025-08-29,2025-07-25,2,,,,2025-08-29,yes
+OP00122,Plexvaxclinical,Zuri Orrinden,Mid-market,Inbound,197100,Closed won,won,,Commit,,2025-05-06,2025-08-04,2025-07-22,1,,,,2025-08-04,yes
+OP00123,Araremmedical,Dov Kellden,Enterprise,Inbound,389200,Closed lost,lost,Timing,Pipeline,,2025-05-16,2026-01-17,2025-10-06,4,,,,2026-01-17,yes
+OP00124,Lyrvaxclinical,Mio Heskley,Enterprise,Inbound,575100,Closed won,won,,Commit,,2025-05-20,2025-11-29,2025-10-04,3,,,,2025-11-29,yes
+OP00125,Plexoncresearch,Dov Kellden,Enterprise,Inbound,414800,Closed won,won,,Commit,,2025-05-20,2025-10-24,2025-10-03,1,,,,2025-10-24,yes
+OP00126,Plexorresearch,Zuri Orrinden,Mid-market,Partner,71400,Closed lost,lost,Missing feature,Pipeline,,2025-05-20,2025-08-11,2025-09-05,0,,,,2025-08-11,yes
+OP00127,Pathmablabs,Zuri Quenstead,Enterprise,Inbound,155300,Closed won,won,,Commit,,2025-05-26,2025-10-18,2025-10-15,1,,,,2025-10-18,yes
+OP00128,Kinorlabs,Aster Jarrden,Mid-market,Outbound,83800,Closed won,won,,Commit,,2025-06-01,2025-09-22,2025-08-17,2,,,,2025-09-22,yes
+OP00129,Plexgensciences,Zuri Orrinden,Mid-market,Outbound,106000,Closed lost,lost,Timing,Pipeline,,2025-06-05,2025-10-02,2025-09-04,1,,,,2025-10-02,yes
+OP00130,Celbiobio,Maro Heskridge,Enterprise,Event,245600,Closed lost,lost,Out of scope,Best case,,2025-06-05,2025-11-29,2025-11-12,1,,,,2025-11-29,yes
+OP00131,Therrempharma,Dov Kellden,Enterprise,Event,2061400,Closed lost,lost,Missing feature,Pipeline,,2025-06-08,2025-08-31,2025-10-10,0,,,,2025-08-31,yes
+OP00132,Remgenbio,Maro Heskridge,Enterprise,Partner,795000,Closed lost,lost,Missing feature,Pipeline,,2025-06-12,2025-11-15,2025-10-18,2,,,,2025-11-15,yes
+OP00133,Onctherpharma,Zuri Quenstead,Enterprise,Inbound,265100,Closed won,won,,Commit,,2025-06-15,2025-10-28,2025-10-14,1,,,,2025-10-28,yes
+OP00134,Solnovapharma,Zuri Orrinden,Mid-market,Partner,78000,Closed lost,lost,Wrong buyer,Pipeline,,2025-06-18,2025-10-14,2025-09-08,2,,,,2025-10-14,yes
+OP00135,Pathsersciences,Aster Jarrden,Mid-market,Outbound,96700,Closed won,won,,Commit,,2025-06-19,2025-11-01,2025-10-07,1,,,,2025-11-01,yes
+OP00136,Genmabmedical,Maro Heskridge,Enterprise,Event,391200,Closed won,won,,Commit,,2025-06-26,2025-09-29,2025-11-15,0,,,,2025-09-29,yes
+OP00137,Vaxorlabs,Zuri Orrinden,Mid-market,Partner,98000,Closed lost,lost,Timing,Pipeline,,2025-06-27,2025-10-08,2025-09-13,2,,,,2025-10-08,yes
+OP00138,Kinlyrlabs,Maro Heskridge,Enterprise,Partner,347600,Closed won,won,,Commit,,2025-06-28,2025-11-14,2025-11-27,0,,,,2025-11-14,yes
+OP00139,Novaplexmedical,Zuri Orrinden,Mid-market,Inbound,99500,Closed lost,lost,Price,Commit,,2025-06-28,2025-10-05,2025-10-09,0,,,,2025-10-05,yes
+OP00140,Genvaxmedical,Zuri Orrinden,Mid-market,Partner,98900,Closed lost,lost,Budget freeze,Pipeline,,2025-06-30,2025-09-30,2025-09-13,1,,,,2025-09-30,yes
+OP00141,Solmabmedical,Maro Heskridge,Enterprise,Partner,146200,Closed lost,lost,Budget freeze,Pipeline,,2025-06-30,2025-12-02,2025-11-30,1,,,,2025-12-02,yes
+OP00142,Therplexpharma,Aster Jarrden,Mid-market,Partner,101200,Closed won,won,,Commit,,2025-07-01,2025-08-04,2025-10-15,0,,,,2025-08-04,yes
+OP00143,Remcelbio,Zuri Quenstead,Enterprise,Event,209800,Closed won,won,,Commit,,2025-07-01,2025-11-27,2025-11-07,1,,,,2025-11-27,yes
+OP00144,Cytarasciences,Aster Jarrden,Mid-market,Partner,96800,Closed lost,lost,Budget freeze,Pipeline,,2025-07-04,2025-10-07,2025-10-14,0,,,,2025-10-07,yes
+OP00145,Cytplexbio,Aster Jarrden,Mid-market,Event,87800,Closed lost,lost,Budget freeze,Pipeline,,2025-07-06,2025-09-04,2025-10-17,0,,,,2025-09-04,yes
+OP00146,Biosersciences,Maro Heskridge,Enterprise,Inbound,209300,Closed won,won,,Commit,,2025-07-09,2025-12-12,2025-12-01,1,,,,2025-12-12,yes
+OP00147,Vaxoncclinical,Zuri Orrinden,Mid-market,Outbound,103800,Closed won,won,,Commit,,2025-07-13,2025-09-02,2025-10-03,0,,,,2025-09-02,yes
+OP00148,Dynvaxpharma,Aster Jarrden,Mid-market,Inbound,87000,Closed lost,lost,No decision,Pipeline,,2025-07-17,2025-09-18,2025-10-17,0,,,,2025-09-18,yes
+OP00149,Plexvaxclinical,Zuri Orrinden,Mid-market,Event,81700,Closed lost,lost,Went with Grenmoor Analytics,Best case,,2025-07-18,2025-10-07,2025-10-13,0,,,,2025-10-07,yes
+OP00150,Novadynclinical,Dov Kellden,Enterprise,Inbound,111500,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2025-07-20,2025-10-03,2025-12-11,0,,,,2025-10-03,yes
+OP00151,Neuserbio,Zuri Orrinden,Mid-market,Outbound,89900,Closed lost,lost,No real need,Commit,,2025-07-20,2025-10-13,2025-10-14,0,,,,2025-10-13,yes
+OP00152,Cellyrmedical,Zuri Orrinden,Mid-market,Inbound,87600,Closed won,won,,Commit,,2025-07-23,2025-12-01,2025-10-25,2,,,,2025-12-01,yes
+OP00153,Vaxtherpharma,Mio Heskley,Enterprise,Event,802600,Closed won,won,,Commit,,2025-07-23,2025-10-31,2026-01-01,0,,,,2025-10-31,yes
+OP00154,Thercelbio,Zuri Quenstead,Enterprise,Event,189300,Closed lost,lost,Budget freeze,Pipeline,,2025-07-25,2026-02-02,2025-12-26,2,,,,2026-02-02,yes
+OP00155,Aracytresearch,Dov Kellden,Enterprise,Event,276200,Closed lost,lost,Out of scope,Pipeline,,2025-07-27,2026-09-01,2025-12-04,10,,,,2026-09-01,yes
+OP00156,Paththersciences,Zuri Orrinden,Mid-market,Event,87400,Closed lost,lost,Wrong buyer,Pipeline,,2025-07-31,2025-12-04,2025-11-10,1,,,,2025-12-04,yes
+OP00157,Vaxrempharma,Aster Jarrden,Mid-market,Outbound,106700,Closed won,won,,Commit,,2025-08-02,2025-10-24,2025-10-27,0,,,,2025-10-24,yes
+OP00158,Kinpathbio,Aster Jarrden,Mid-market,Outbound,76200,Closed lost,lost,No real need,Pipeline,,2025-08-07,2025-12-08,2025-11-13,1,,,,2025-12-08,yes
+OP00159,Kinpathbio,Aster Jarrden,Mid-market,Event,73800,Closed lost,lost,Price,Pipeline,,2025-08-08,2025-12-19,2025-11-01,2,,,,2025-12-19,yes
+OP00160,Sermabsciences,Zuri Quenstead,Enterprise,Inbound,513100,Closed lost,lost,Budget freeze,Commit,,2025-08-09,2026-02-25,2026-01-16,2,,,,2026-02-25,yes
+OP00161,Orvaxclinical,Mio Heskley,Enterprise,Outbound,85700,Closed lost,lost,No decision,Pipeline,,2025-08-12,2026-02-06,2025-12-25,2,,,,2026-02-06,yes
+OP00162,Oncremsciences,Maro Heskridge,Enterprise,Inbound,416200,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2025-08-13,2026-02-16,2026-01-29,1,,,,2026-02-16,yes
+OP00163,Sercytclinical,Aster Jarrden,Mid-market,Inbound,71300,Closed lost,lost,Wrong buyer,Best case,,2025-08-16,2025-11-17,2025-11-19,0,,,,2025-11-17,yes
+OP00164,Solpathclinical,Zuri Orrinden,Mid-market,Partner,96500,Closed won,won,,Commit,,2025-08-17,2026-03-01,2025-11-19,5,,,,2026-03-01,yes
+OP00165,Vaxneuclinical,Maro Heskridge,Enterprise,Partner,80100,Closed won,won,,Commit,,2025-08-19,2026-01-14,2025-12-24,1,,,,2026-01-14,yes
+OP00166,Dynmablabs,Dov Kellden,Enterprise,Outbound,923200,Closed lost,lost,Timing,Pipeline,,2025-08-24,2026-02-14,2026-02-16,0,,,,2026-02-14,yes
+OP00167,Genplexmedical,Zuri Orrinden,Mid-market,Outbound,99000,Closed lost,lost,Out of scope,Pipeline,,2025-08-24,2025-10-05,2025-11-27,0,,,,2025-10-05,yes
+OP00168,Thergenmedical,Zuri Orrinden,Mid-market,Inbound,89600,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2025-08-25,2025-11-25,2025-12-01,0,,,,2025-11-25,yes
+OP00169,Solgenlabs,Zuri Quenstead,Enterprise,Inbound,838400,Closed lost,lost,Missing feature,Pipeline,,2025-08-27,2026-03-02,2026-01-05,2,,,,2026-03-02,yes
+OP00170,Orvaxclinical,Mio Heskley,Enterprise,Outbound,130200,Closed lost,lost,Missing feature,Pipeline,,2025-08-27,2025-12-07,2026-02-11,0,,,,2025-12-07,yes
+OP00171,Therremlabs,Aster Jarrden,Mid-market,Event,77600,Closed lost,lost,Compliance,Pipeline,,2025-08-30,2025-12-20,2025-11-26,1,,,,2025-12-20,yes
+OP00172,Orbiolabs,Dov Kellden,Enterprise,Event,229800,Closed lost,lost,No decision,Pipeline,,2025-08-30,2026-02-27,2026-01-03,3,,,,2026-02-27,yes
+OP00173,Aravaxpharma,Dov Kellden,Enterprise,Outbound,1092900,Closed lost,lost,Timing,Pipeline,,2025-08-30,2026-01-16,2026-02-08,0,,,,2026-01-16,yes
+OP00174,Oncorclinical,Aster Jarrden,Mid-market,Event,92700,Closed lost,lost,Price,Pipeline,,2025-09-15,2026-01-13,2025-12-28,1,,,,2026-01-13,yes
+OP00175,Kingenclinical,Zuri Orrinden,Mid-market,Inbound,108700,Closed lost,lost,No real need,Pipeline,,2025-09-18,2026-01-19,2025-12-04,2,,,,2026-01-19,yes
+OP00176,Remlyrlabs,Zuri Orrinden,Mid-market,Event,84200,Closed won,won,,Commit,,2025-09-23,2026-01-13,2025-12-23,1,,,,2026-01-13,yes
+OP00177,Vaxrempharma,Aster Jarrden,Mid-market,Event,91500,Closed won,won,,Commit,,2025-09-25,2025-12-13,2025-12-22,0,,,,2025-12-13,yes
+OP00178,Thervaxmedical,Zuri Orrinden,Mid-market,Outbound,70800,Closed won,won,,Commit,,2025-09-26,2026-02-04,2025-12-30,1,,,,2026-02-04,yes
+OP00179,Solcelsciences,Zuri Orrinden,Mid-market,Partner,96900,Closed lost,lost,No decision,Best case,,2025-09-26,2025-12-04,2025-12-18,0,,,,2025-12-04,yes
+OP00180,Thergenresearch,Maro Heskridge,Enterprise,Outbound,584700,Closed lost,lost,No real need,Pipeline,,2025-09-28,2026-03-08,2026-03-18,0,,,,2026-03-08,yes
+OP00181,Serkinresearch,Zuri Orrinden,Mid-market,Outbound,107200,Closed won,won,,Commit,,2025-09-30,2026-01-16,2025-12-29,1,,,,2026-01-16,yes
+OP00182,Neupathmedical,Zuri Orrinden,Mid-market,Partner,103300,Closed won,won,,Commit,,2025-10-01,2026-01-06,2025-12-22,1,,,,2026-01-06,yes
+OP00183,Orbiobio,Zuri Orrinden,Mid-market,Partner,74800,Closed won,won,,Commit,,2025-10-04,2025-12-14,2025-12-24,0,,,,2025-12-14,yes
+OP00184,Thercytpharma,Zuri Orrinden,Mid-market,Event,83200,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2025-10-04,2025-12-10,2026-01-06,0,,,,2025-12-10,yes
+OP00185,Kinneupharma,Maro Heskridge,Enterprise,Event,512000,Closed lost,lost,No real need,Pipeline,,2025-10-05,2026-02-01,2026-02-11,0,,,,2026-02-01,yes
+OP00186,Thergenmedical,Zuri Orrinden,Mid-market,Outbound,108500,Closed lost,lost,Went with Grenmoor Analytics,Best case,,2025-10-08,2026-03-22,2026-01-17,3,,,,2026-03-22,yes
+OP00187,Novaplexmedical,Zuri Orrinden,Mid-market,Inbound,108800,Closed won,won,,Commit,,2025-10-08,2026-01-25,2026-01-12,1,,,,2026-01-25,yes
+OP00188,Novamabbio,Zuri Quenstead,Enterprise,Outbound,1344200,Closed won,won,,Commit,,2025-10-12,2026-05-20,2026-04-05,2,,,,2026-05-20,yes
+OP00189,Therarapharma,Aster Jarrden,Mid-market,Event,86700,Closed lost,lost,Budget freeze,Best case,,2025-10-13,2026-04-10,2026-01-16,4,,,,2026-04-10,yes
+OP00190,Thermabsciences,Aster Jarrden,Mid-market,Partner,94700,Closed won,won,,Commit,,2025-10-13,2025-12-19,2026-01-23,0,,,,2025-12-19,yes
+OP00191,Orbiobio,Zuri Orrinden,Mid-market,Partner,77700,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2025-10-15,2026-03-10,2026-01-07,3,,,,2026-03-10,yes
+OP00192,Kinmabresearch,Aster Jarrden,Mid-market,Inbound,72600,Closed won,won,,Commit,,2025-10-15,2026-01-16,2026-01-04,1,,,,2026-01-16,yes
+OP00193,Vaxneuclinical,Maro Heskridge,Enterprise,Outbound,133600,Closed won,won,,Commit,,2025-10-18,2026-01-28,2026-03-23,0,,,,2026-01-28,yes
+OP00194,Cyttherpharma,Zuri Orrinden,Mid-market,Event,74600,Closed lost,lost,Budget freeze,Pipeline,,2025-10-18,2026-03-06,2026-01-17,3,,,,2026-03-06,yes
+OP00195,Biopathlabs,Mio Heskley,Enterprise,Outbound,655500,Closed lost,lost,Timing,Pipeline,,2025-10-19,2026-03-11,2026-03-20,0,,,,2026-03-11,yes
+OP00196,Vaxkinmedical,Aster Jarrden,Mid-market,Outbound,143500,Closed lost,lost,Wrong buyer,Best case,,2025-10-20,2026-01-31,2026-01-12,1,,,,2026-01-31,yes
+OP00197,Solkinpharma,Zuri Orrinden,Mid-market,Outbound,92500,Closed lost,lost,Timing,Pipeline,,2025-10-22,2025-12-19,2026-02-05,0,,,,2025-12-19,yes
+OP00198,Lyrcytbio,Dov Kellden,Enterprise,Inbound,150000,Closed lost,lost,Price,Pipeline,,2025-10-22,2026-01-26,2026-03-20,0,,,,2026-01-26,yes
+OP00199,Plexgensciences,Zuri Orrinden,Mid-market,Event,95700,Closed lost,lost,No real need,Pipeline,,2025-10-23,2026-04-06,2026-01-27,2,,,,2026-04-06,yes
+OP00200,Plexkinmedical,Zuri Orrinden,Mid-market,Event,74400,Closed lost,lost,Price,Pipeline,,2025-10-25,2026-01-19,2026-01-29,0,,,,2026-01-19,yes
+OP00201,Lyrsollabs,Dov Kellden,Enterprise,Inbound,296500,Closed won,won,,Commit,,2025-10-25,2026-05-15,2026-04-09,1,,,,2026-05-15,yes
+OP00202,Neucytbio,Zuri Orrinden,Mid-market,Event,99700,Closed lost,lost,No decision,Pipeline,,2025-10-26,2026-02-05,2026-02-09,0,,,,2026-02-05,yes
+OP00203,Cyttherpharma,Zuri Orrinden,Mid-market,Outbound,73200,Closed lost,lost,Missing feature,Pipeline,,2025-10-27,2026-01-14,2026-01-22,0,,,,2026-01-14,yes
+OP00204,Plexdynbio,Zuri Orrinden,Mid-market,Outbound,71200,Closed won,won,,Commit,,2025-10-28,2025-12-27,2026-02-08,0,,,,2025-12-27,yes
+OP00205,Lyrkinsciences,Mio Heskley,Enterprise,Inbound,239300,Closed lost,lost,Price,Commit,,2025-11-01,2026-03-15,2026-03-20,0,,,,2026-03-15,yes
+OP00206,Solcytmedical,Dov Kellden,Enterprise,Partner,512400,Closed lost,lost,Timing,Best case,,2025-11-03,2026-03-24,2026-04-13,0,,,,2026-03-24,yes
+OP00207,Oncbiolabs,Maro Heskridge,Enterprise,Inbound,449300,Closed won,won,,Commit,,2025-11-04,2026-02-12,2026-04-26,0,,,,2026-02-12,yes
+OP00208,Orkinresearch,Aster Jarrden,Mid-market,Outbound,84900,Closed lost,lost,Wrong buyer,Pipeline,,2025-11-04,2026-02-28,2026-02-01,1,,,,2026-02-28,yes
+OP00209,Orserclinical,Aster Jarrden,Mid-market,Outbound,72900,Closed won,won,,Commit,,2025-11-10,2026-03-27,2026-02-15,1,,,,2026-03-27,yes
+OP00210,Bioplexresearch,Zuri Quenstead,Enterprise,Event,581500,Closed won,won,,Commit,,2025-11-12,2026-05-19,2026-04-08,2,,,,2026-05-19,yes
+OP00211,Biogenpharma,Maro Heskridge,Enterprise,Partner,164800,Closed lost,lost,Timing,Best case,,2025-11-14,2026-07-16,2026-03-24,4,,,,2026-07-16,yes
+OP00212,Lyrsolresearch,Mio Heskley,Enterprise,Partner,354100,Closed lost,lost,Compliance,Commit,,2025-11-14,2026-03-01,2026-04-20,0,,,,2026-03-01,yes
+OP00213,Cellyrlabs,Zuri Orrinden,Mid-market,Outbound,77900,Closed lost,lost,Out of scope,Best case,,2025-11-15,2026-04-05,2026-02-22,2,,,,2026-04-05,yes
+OP00214,Soldynbio,Mio Heskley,Enterprise,Inbound,320100,Closed lost,lost,Price,Pipeline,,2025-11-24,2026-05-21,2026-04-26,1,,,,2026-05-21,yes
+OP00215,Arapathmedical,Zuri Quenstead,Enterprise,Partner,70400,Closed won,won,,Commit,,2025-11-28,2026-06-21,2026-05-13,2,,,,2026-06-21,yes
+OP00216,Thermabclinical,Aster Jarrden,Mid-market,Event,76700,Closed lost,lost,No decision,Pipeline,,2025-12-04,2026-01-31,2026-03-06,0,,,,2026-01-31,yes
+OP00217,Orbiolabs,Dov Kellden,Enterprise,Outbound,235300,Closed won,won,,Commit,,2025-12-05,2026-05-17,2026-04-25,2,,,,2026-05-17,yes
+OP00218,Thermabsciences,Aster Jarrden,Mid-market,Event,76500,Closed lost,lost,No decision,Best case,,2025-12-05,2026-05-07,2026-03-11,3,,,,2026-05-07,yes
+OP00219,Dynnovamedical,Zuri Quenstead,Enterprise,Event,464100,Closed lost,lost,No real need,Pipeline,,2025-12-06,2026-07-27,2026-05-27,3,,,,2026-07-27,yes
+OP00220,Arasolbio,Zuri Orrinden,Mid-market,Inbound,97600,Closed won,won,,Commit,,2025-12-06,2026-03-25,2026-03-22,1,,,,2026-03-25,yes
+OP00221,Cytmabresearch,Zuri Orrinden,Mid-market,Event,98700,Closed won,won,,Commit,,2025-12-10,2026-04-27,2026-03-10,3,,,,2026-04-27,yes
+OP00222,Theroncresearch,Maro Heskridge,Enterprise,Event,605000,Closed lost,lost,No real need,Pipeline,,2025-12-13,2026-08-04,2026-05-22,3,,,,2026-08-04,yes
+OP00223,Sersollabs,Zuri Orrinden,Mid-market,Outbound,164200,Closed lost,lost,Budget freeze,Pipeline,,2025-12-18,2026-04-29,2026-03-04,3,,,,2026-04-29,yes
+OP00224,Oncdynresearch,Zuri Quenstead,Enterprise,Event,500800,Closed won,won,,Commit,,2025-12-20,2026-06-25,2026-06-08,1,,,,2026-06-25,yes
+OP00225,Solpathbio,Maro Heskridge,Enterprise,Outbound,445800,Closed lost,lost,No decision,Pipeline,,2025-12-22,2026-08-15,2026-05-22,4,,,,2026-08-15,yes
+OP00226,Novakinsciences,Zuri Orrinden,Mid-market,Event,79800,Closed won,won,,Commit,,2025-12-24,2026-03-26,2026-03-15,1,,,,2026-03-26,yes
+OP00227,Araneusciences,Maro Heskridge,Enterprise,Event,80800,Closed won,won,,Commit,,2025-12-24,2026-05-13,2026-05-17,0,,,,2026-05-13,yes
+OP00228,Genremmedical,Zuri Orrinden,Mid-market,Event,98200,Closed lost,lost,Timing,Pipeline,,2025-12-27,2026-03-11,2026-03-20,0,,,,2026-03-11,yes
+OP00229,Cytsolpharma,Aster Jarrden,Mid-market,Inbound,78700,Closed lost,lost,Budget freeze,Pipeline,,2025-12-29,2026-05-01,2026-04-06,2,,,,2026-05-01,yes
+OP00230,Thercytbio,Dov Kellden,Enterprise,Event,536300,Closed won,won,,Commit,,2026-01-01,2026-07-13,2026-05-03,3,,,,2026-07-13,yes
+OP00231,Kinlyrbio,Zuri Quenstead,Enterprise,Partner,368000,Closed lost,lost,Price,Pipeline,,2026-01-02,2026-07-09,2026-06-20,2,,,,2026-07-09,yes
+OP00232,Remararesearch,Dov Kellden,Enterprise,Outbound,1247800,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2026-01-03,2026-07-29,2026-05-18,3,,,,2026-07-29,yes
+OP00233,Kinsolbio,Dov Kellden,Enterprise,Event,949500,Closed won,won,,Commit,,2026-01-06,2026-08-14,2026-06-16,3,,,,2026-08-14,yes
+OP00234,Dynmabclinical,Mio Heskley,Enterprise,Partner,728600,Closed lost,lost,No real need,Best case,,2026-01-09,2026-07-18,2026-06-26,1,,,,2026-07-18,yes
+OP00235,Lyrbioclinical,Aster Jarrden,Mid-market,Outbound,110900,Closed lost,lost,Budget freeze,Pipeline,,2026-01-09,2026-07-15,2026-03-27,5,,,,2026-07-15,yes
+OP00236,Oncbiolabs,Maro Heskridge,Enterprise,Inbound,675100,Closed lost,lost,Wrong buyer,Pipeline,,2026-01-12,2026-05-12,2026-06-06,0,,,,2026-05-12,yes
+OP00237,Remgenmedical,Zuri Quenstead,Enterprise,Outbound,125800,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2026-01-12,2026-05-31,2026-05-28,1,,,,2026-05-31,yes
+OP00238,Dynlyrbio,Zuri Quenstead,Enterprise,Outbound,721600,Closed lost,lost,Budget freeze,Pipeline,,2026-01-17,2026-09-05,2026-07-02,3,,,,2026-09-05,yes
+OP00239,Mabsersciences,Maro Heskridge,Enterprise,Event,232900,Closed lost,lost,No decision,Pipeline,,2026-01-17,2026-09-07,2026-06-04,3,,,,2026-09-07,yes
+OP00240,Pathonclabs,Mio Heskley,Enterprise,Partner,653400,Closed lost,lost,Compliance,Pipeline,,2026-01-20,2026-06-04,2026-06-21,0,,,,2026-06-04,yes
+OP00241,Bioorpharma,Zuri Orrinden,Mid-market,Partner,91500,Closed lost,lost,Timing,Pipeline,,2026-01-23,2026-05-02,2026-04-10,1,,,,2026-05-02,yes
+OP00242,Plexkinmedical,Zuri Orrinden,Mid-market,Outbound,102600,Closed won,won,,Commit,,2026-01-25,2026-04-19,2026-05-02,0,,,,2026-04-19,yes
+OP00243,Sernovasciences,Zuri Quenstead,Enterprise,Inbound,1038000,Closed lost,lost,Compliance,Pipeline,,2026-01-26,2026-04-15,2026-07-01,0,,,,2026-04-15,yes
+OP00244,Plexbiomedical,Mio Heskley,Enterprise,Inbound,719100,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2026-01-26,2026-06-04,2026-06-22,0,,,,2026-06-04,yes
+OP00245,Dyngenbio,Aster Jarrden,Mid-market,Inbound,71700,Closed lost,lost,Missing feature,Pipeline,,2026-01-29,2026-06-02,2026-05-10,1,,,,2026-06-02,yes
+OP00246,Plexaraclinical,Aster Jarrden,Mid-market,Outbound,117800,Closed lost,lost,Wrong buyer,Pipeline,,2026-01-30,2026-03-19,2026-04-21,0,,,,2026-03-19,yes
+OP00247,Dynoncsciences,Zuri Orrinden,Mid-market,Partner,99100,Closed lost,lost,Compliance,Pipeline,,2026-01-30,2026-04-09,2026-05-15,0,,,,2026-04-09,yes
+OP00248,Neuormedical,Zuri Orrinden,Mid-market,Event,96500,Closed lost,lost,Out of scope,Pipeline,,2026-02-02,2026-07-19,2026-05-02,4,,,,2026-07-19,yes
+OP00249,Vaxdynmedical,Maro Heskridge,Enterprise,Inbound,248500,Closed lost,lost,Missing feature,Pipeline,,2026-02-03,2026-07-22,2026-07-24,0,,,,2026-07-22,yes
+OP00250,Remararesearch,Dov Kellden,Enterprise,Inbound,592100,Closed won,won,,Commit,,2026-02-04,2026-07-17,2026-07-30,0,,,,2026-07-17,yes
+OP00251,Soltherpharma,Zuri Orrinden,Mid-market,Partner,91500,Closed lost,lost,Missing feature,Best case,,2026-02-07,2026-04-29,2026-05-04,0,,,,2026-04-29,yes
+OP00252,Neugenmedical,Aster Jarrden,Mid-market,Outbound,89800,Closed lost,lost,Wrong buyer,Pipeline,,2026-02-09,2026-04-23,2026-05-18,0,,,,2026-04-23,yes
+OP00253,Lyrcytresearch,Maro Heskridge,Enterprise,Inbound,1319900,Closed lost,lost,Wrong buyer,Best case,,2026-02-10,2026-05-21,2026-07-01,0,,,,2026-05-21,yes
+OP00254,Pathcytlabs,Zuri Orrinden,Mid-market,Inbound,102200,Closed lost,lost,No real need,Pipeline,,2026-02-11,2026-04-07,2026-05-08,0,,,,2026-04-07,yes
+OP00255,Lyrplexresearch,Aster Jarrden,Mid-market,Event,90100,Closed lost,lost,Price,Pipeline,,2026-02-12,2026-05-12,2026-05-07,1,,,,2026-05-12,yes
+OP00256,Orserresearch,Maro Heskridge,Enterprise,Outbound,918700,Closed won,won,,Commit,,2026-02-15,2026-06-16,2026-08-05,0,,,,2026-06-16,yes
+OP00257,Sollyrsciences,Zuri Quenstead,Enterprise,Event,296100,Closed lost,lost,Compliance,Pipeline,,2026-02-15,2026-06-26,2026-07-17,0,,,,2026-06-26,yes
+OP00258,Dyngenbio,Aster Jarrden,Mid-market,Outbound,73100,Closed won,won,,Commit,,2026-02-15,2026-06-23,2026-05-06,3,,,,2026-06-23,yes
+OP00259,Cytbioresearch,Maro Heskridge,Enterprise,Inbound,311100,Contract sent,open,,Commit,90,2026-02-15,2026-12-26,2026-06-26,6,Technical deep dive,2026-12-02,2026-12-02,2026-11-25,yes
+OP00260,Dynvaxpharma,Aster Jarrden,Mid-market,Outbound,92200,Closed won,won,,Commit,,2026-02-17,2026-06-01,2026-05-16,1,,,,2026-06-01,yes
+OP00261,Lyrcelmedical,Zuri Orrinden,Mid-market,Outbound,136100,Closed won,won,,Commit,,2026-02-17,2026-06-20,2026-05-09,2,,,,2026-06-20,yes
+OP00262,Lyrsolbio,Mio Heskley,Enterprise,Inbound,440600,Closed lost,lost,Budget freeze,Best case,,2026-02-20,2026-06-19,2026-07-13,0,,,,2026-06-19,yes
+OP00263,Biokinclinical,Aster Jarrden,Mid-market,Inbound,78100,Closed lost,lost,Out of scope,Best case,,2026-02-22,2026-06-07,2026-05-29,1,,,,2026-06-07,yes
+OP00264,Vaxkinpharma,Aster Jarrden,Mid-market,Outbound,77800,Closed lost,lost,Budget freeze,Pipeline,,2026-02-22,2026-06-01,2026-06-08,0,,,,2026-06-01,yes
+OP00265,Vaxcytlabs,Aster Jarrden,Mid-market,Event,74900,Closed lost,lost,Price,Commit,,2026-02-22,2026-06-29,2026-05-24,2,,,,2026-06-29,yes
+OP00266,Dyncelsciences,Mio Heskley,Enterprise,Outbound,213700,Closed won,won,,Commit,,2026-02-23,2026-09-01,2026-06-30,2,,,,2026-09-01,yes
+OP00267,Orkinlabs,Zuri Quenstead,Enterprise,Event,488500,Closed lost,lost,No decision,Pipeline,,2026-02-24,2026-08-17,2026-07-09,2,,,,2026-08-17,yes
+OP00268,Plextherpharma,Aster Jarrden,Mid-market,Inbound,95100,Closed lost,lost,Timing,Pipeline,,2026-02-24,2026-10-18,2026-06-02,5,,,,2026-10-18,yes
+OP00269,Novaremmedical,Aster Jarrden,Mid-market,Outbound,111500,Closed won,won,,Commit,,2026-02-26,2026-05-11,2026-05-24,0,,,,2026-05-11,yes
+OP00270,Cytpathsciences,Zuri Orrinden,Mid-market,Outbound,75100,Closed won,won,,Commit,,2026-03-01,2026-09-23,2026-06-05,4,,,,2026-09-23,yes
+OP00271,Mabrempharma,Zuri Orrinden,Mid-market,Event,78300,Closed won,won,,Commit,,2026-03-01,2026-04-18,2026-06-10,0,,,,2026-04-18,yes
+OP00272,Pathcelclinical,Zuri Orrinden,Mid-market,Outbound,118200,Closed won,won,,Commit,,2026-03-06,2026-08-24,2026-05-29,3,,,,2026-08-24,yes
+OP00273,Mabgenpharma,Dov Kellden,Enterprise,Inbound,567600,Legal review,open,,Commit,60,2026-03-06,2026-12-07,2026-08-04,5,Security questionnaire,2026-12-09,2026-12-09,2026-11-23,yes
+OP00274,Soldynpharma,Aster Jarrden,Mid-market,Outbound,96400,Closed won,won,,Commit,,2026-03-07,2026-06-09,2026-05-26,1,,,,2026-06-09,yes
+OP00275,Orsollabs,Zuri Quenstead,Enterprise,Event,1138300,Closed lost,lost,Timing,Best case,,2026-03-08,2026-07-13,2026-07-10,1,,,,2026-07-13,yes
+OP00276,Pathneulabs,Dov Kellden,Enterprise,Partner,232000,Closed won,won,,Commit,,2026-03-09,2026-05-06,2026-07-09,0,,,,2026-05-06,yes
+OP00277,Kinvaxsciences,Aster Jarrden,Mid-market,Event,83200,Closed lost,lost,Out of scope,Best case,,2026-03-15,2026-05-21,2026-05-31,0,,,,2026-05-21,yes
+OP00278,Lyrvaxpharma,Zuri Quenstead,Enterprise,Partner,113800,Closed lost,lost,Missing feature,Pipeline,,2026-03-15,2026-09-18,2026-08-05,2,,,,2026-09-18,yes
+OP00279,Solgenmedical,Zuri Orrinden,Mid-market,Event,91500,Closed lost,lost,Missing feature,Pipeline,,2026-03-17,2026-05-14,2026-07-03,0,,,,2026-05-14,yes
+OP00280,Onccytbio,Zuri Orrinden,Mid-market,Partner,104300,Closed lost,lost,Price,Pipeline,,2026-03-17,2026-06-01,2026-06-06,0,,,,2026-06-01,yes
+OP00281,Theroncresearch,Maro Heskridge,Enterprise,Event,1221800,Closed lost,lost,Wrong buyer,Pipeline,,2026-03-22,2026-07-31,2026-08-07,0,,,,2026-07-31,yes
+OP00282,Dynserclinical,Zuri Quenstead,Enterprise,Partner,80000,Closed lost,lost,Budget freeze,Pipeline,,2026-03-25,2026-07-29,2026-08-29,0,,,,2026-07-29,yes
+OP00283,Aracytsciences,Dov Kellden,Enterprise,Inbound,133700,Demo held,open,,Pipeline,25,2026-03-25,2026-12-11,2026-08-16,4,Technical deep dive,2026-12-11,2026-12-05,2026-11-23,yes
+OP00284,Mabsollabs,Maro Heskridge,Enterprise,Event,133000,Closed lost,lost,Price,Pipeline,,2026-03-25,2026-09-24,2026-08-16,2,,,,2026-09-24,yes
+OP00285,Onccytbio,Zuri Orrinden,Mid-market,Event,74100,Closed won,won,,Commit,,2026-03-25,2026-07-19,2026-06-15,1,,,,2026-07-19,yes
+OP00286,Cytplexbio,Aster Jarrden,Mid-market,Inbound,81000,Closed lost,lost,Compliance,Pipeline,,2026-03-30,2026-06-05,2026-07-18,0,,,,2026-06-05,yes
+OP00287,Oncmabpharma,Dov Kellden,Enterprise,Inbound,219300,Closed won,won,,Commit,,2026-03-31,2026-07-30,2026-09-20,0,,,,2026-07-30,yes
+OP00288,Neuvaxlabs,Zuri Quenstead,Enterprise,Inbound,100400,Closed lost,lost,Missing feature,Commit,,2026-04-01,2026-10-17,2026-09-11,2,,,,2026-10-17,yes
+OP00289,Araremmedical,Dov Kellden,Enterprise,Outbound,711500,Closed lost,lost,No decision,Pipeline,,2026-04-02,2026-07-21,2026-09-12,0,,,,2026-07-21,yes
+OP00290,Therarapharma,Aster Jarrden,Mid-market,Partner,90100,Closed lost,lost,Missing feature,Pipeline,,2026-04-02,2026-07-04,2026-06-17,1,,,,2026-07-04,yes
+OP00291,Remcelbio,Zuri Quenstead,Enterprise,Outbound,409000,Closed lost,lost,Out of scope,Pipeline,,2026-04-02,2026-08-24,2026-08-18,1,,,,2026-08-24,yes
+OP00292,Oncarabio,Mio Heskley,Enterprise,Inbound,834100,Closed won,won,,Commit,,2026-04-04,2026-08-24,2026-08-04,1,,,,2026-08-24,yes
+OP00293,Neucytbio,Zuri Orrinden,Mid-market,Event,118200,Closed lost,lost,Compliance,Best case,,2026-04-06,2026-08-05,2026-06-28,1,,,,2026-08-05,yes
+OP00294,Serneupharma,Dov Kellden,Enterprise,Event,217400,Closed lost,lost,Budget freeze,Pipeline,,2026-04-10,2026-08-21,2026-09-11,0,,,,2026-08-21,yes
+OP00295,Celvaxpharma,Zuri Orrinden,Mid-market,Inbound,83400,Closed won,won,,Commit,,2026-04-11,2026-07-07,2026-07-25,0,,,,2026-07-07,yes
+OP00296,Lyrnovalabs,Aster Jarrden,Mid-market,Outbound,101400,Closed won,won,,Commit,,2026-04-12,2026-06-19,2026-06-26,0,,,,2026-06-19,yes
+OP00297,Aracytresearch,Dov Kellden,Enterprise,Inbound,298100,Closed lost,lost,Budget freeze,Pipeline,,2026-04-12,2026-11-04,2026-09-22,2,,,,2026-11-04,yes
+OP00298,Oncarabio,Mio Heskley,Enterprise,Partner,1291900,Closed won,won,,Commit,,2026-04-12,2026-08-17,2026-09-06,0,,,,2026-08-17,yes
+OP00299,Celvaxpharma,Zuri Orrinden,Mid-market,Partner,108500,Closed lost,lost,Timing,Pipeline,,2026-04-16,2026-06-28,2026-07-13,0,,,,2026-06-28,yes
+OP00300,Celaraclinical,Mio Heskley,Enterprise,Outbound,700100,Closed lost,lost,Compliance,Best case,,2026-04-16,2026-07-21,2026-08-30,0,,,,2026-07-21,yes
+OP00301,Lyrvaxpharma,Zuri Quenstead,Enterprise,Inbound,176100,Closed won,won,,Commit,,2026-04-17,2026-07-01,2026-08-24,0,,,,2026-07-01,yes
+OP00302,Bioarasciences,Maro Heskridge,Enterprise,Inbound,466000,Closed lost,lost,Out of scope,Pipeline,,2026-04-18,2026-07-02,2026-09-17,0,,,,2026-07-02,yes
+OP00303,Oncthersciences,Zuri Orrinden,Mid-market,Outbound,101900,Closed lost,lost,Price,Pipeline,,2026-04-18,2026-09-12,2026-07-08,3,,,,2026-09-12,yes
+OP00304,Lyraraclinical,Dov Kellden,Enterprise,Inbound,349100,Closed lost,lost,No decision,Pipeline,,2026-04-19,2026-10-07,2026-09-24,1,,,,2026-10-07,yes
+OP00305,Solcytmedical,Dov Kellden,Enterprise,Partner,244600,Closed lost,lost,Wrong buyer,Pipeline,,2026-04-19,2026-08-07,2026-09-26,0,,,,2026-08-07,yes
+OP00306,Neusollabs,Aster Jarrden,Mid-market,Partner,101800,Closed lost,lost,No real need,Pipeline,,2026-04-19,2026-07-31,2026-07-04,1,,,,2026-07-31,yes
+OP00307,Genkinlabs,Aster Jarrden,Mid-market,Outbound,107800,Closed lost,lost,Out of scope,Pipeline,,2026-04-20,2026-07-09,2026-07-18,0,,,,2026-07-09,yes
+OP00308,Araneupharma,Aster Jarrden,Mid-market,Inbound,65400,Closed lost,lost,Missing feature,Pipeline,,2026-04-21,2026-07-18,2026-07-06,1,,,,2026-07-18,yes
+OP00309,Araorresearch,Aster Jarrden,Mid-market,Event,79600,Closed won,won,,Commit,,2026-04-21,2026-09-01,2026-07-21,2,,,,2026-09-01,yes
+OP00310,Celthersciences,Aster Jarrden,Mid-market,Outbound,93500,Closed lost,lost,Missing feature,Pipeline,,2026-04-25,2026-08-07,2026-07-23,1,,,,2026-08-07,yes
+OP00311,Genvaxmedical,Zuri Orrinden,Mid-market,Partner,114900,Closed lost,lost,Budget freeze,Pipeline,,2026-04-29,2026-07-10,2026-08-10,0,,,,2026-07-10,yes
+OP00312,Orbiolabs,Dov Kellden,Enterprise,Event,207500,Closed lost,lost,Out of scope,Pipeline,,2026-05-01,2026-10-12,2026-09-21,1,,,,2026-10-12,yes
+OP00313,Genremmedical,Zuri Orrinden,Mid-market,Event,87400,Closed won,won,,Commit,,2026-05-08,2026-08-24,2026-08-21,1,,,,2026-08-24,yes
+OP00314,Vaxoncresearch,Dov Kellden,Enterprise,Outbound,1022400,Closed won,won,,Commit,,2026-05-08,2026-10-22,2026-09-25,1,,,,2026-10-22,yes
+OP00315,Plexlyrpharma,Zuri Quenstead,Enterprise,Outbound,526800,Closed lost,lost,Out of scope,Pipeline,,2026-05-10,2026-09-19,2026-10-10,0,,,,2026-09-19,yes
+OP00316,Soldynpharma,Aster Jarrden,Mid-market,Outbound,90400,Closed won,won,,Commit,,2026-05-10,2026-07-13,2026-08-26,0,,,,2026-07-13,yes
+OP00317,Sercytlabs,Zuri Quenstead,Enterprise,Outbound,680700,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2026-05-11,2026-10-09,2026-10-15,0,,,,2026-10-09,yes
+OP00318,Kindynmedical,Aster Jarrden,Mid-market,Event,84300,Closed lost,lost,Missing feature,Pipeline,,2026-05-12,2026-09-02,2026-07-30,1,,,,2026-09-02,yes
+OP00319,Lyrvaxpharma,Zuri Quenstead,Enterprise,Event,174700,Closed won,won,,Commit,,2026-05-12,2026-09-23,2026-10-10,0,,,,2026-09-23,yes
+OP00320,Biocytresearch,Mio Heskley,Enterprise,Inbound,242800,Closed lost,lost,Budget freeze,Best case,,2026-05-12,2026-11-09,2026-10-02,2,,,,2026-11-09,yes
+OP00321,Vaxrempharma,Aster Jarrden,Mid-market,Outbound,73400,Closed lost,lost,Went with Grenmoor Analytics,Best case,,2026-05-13,2026-08-30,2026-08-25,1,,,,2026-08-30,yes
+OP00322,Oroncresearch,Zuri Quenstead,Enterprise,Event,760300,Closed won,won,,Commit,,2026-05-15,2026-08-10,2026-09-13,0,,,,2026-08-10,yes
+OP00323,Gennovasciences,Zuri Orrinden,Mid-market,Outbound,82800,Closed lost,lost,No decision,Commit,,2026-05-19,2026-10-13,2026-09-03,1,,,,2026-10-13,yes
+OP00324,Cytsermedical,Mio Heskley,Enterprise,Inbound,132000,Proposal,open,,Best case,40,2026-05-22,2026-12-16,2026-11-04,2,Pricing call with finance,2026-12-06,2026-12-03,2026-11-26,yes
+OP00325,Mabtherbio,Mio Heskley,Enterprise,Inbound,503600,Closed lost,lost,Budget freeze,Pipeline,,2026-05-23,2026-11-05,2026-09-30,2,,,,2026-11-05,yes
+OP00326,Solgenbio,Mio Heskley,Enterprise,Event,915400,Proposal,open,,Best case,40,2026-05-25,2026-12-05,2026-11-08,1,Exec sponsor meeting,2026-12-11,2026-12-02,2026-11-26,yes
+OP00327,Orserresearch,Maro Heskridge,Enterprise,Event,325900,Closed lost,lost,Price,Pipeline,,2026-05-29,2026-11-08,2026-11-14,0,,,,2026-11-08,yes
+OP00328,Cytlyrresearch,Mio Heskley,Enterprise,Partner,131000,Closed lost,lost,Timing,Pipeline,,2026-05-29,2026-09-17,2026-11-19,0,,,,2026-09-17,yes
+OP00329,Mabkinpharma,Zuri Quenstead,Enterprise,Inbound,381400,Closed lost,lost,Out of scope,Pipeline,,2026-06-02,2026-11-24,2026-11-18,1,,,,2026-11-24,yes
+OP00330,Thercytpharma,Zuri Orrinden,Mid-market,Inbound,95600,Closed won,won,,Commit,,2026-06-02,2026-10-05,2026-08-20,2,,,,2026-10-05,yes
+OP00331,Dynplexpharma,Aster Jarrden,Mid-market,Outbound,86300,Closed won,won,,Commit,,2026-06-04,2026-09-20,2026-09-03,1,,,,2026-09-20,yes
+OP00332,Therremlabs,Aster Jarrden,Mid-market,Event,77700,Closed lost,lost,Budget freeze,Best case,,2026-06-07,2026-08-27,2026-08-31,0,,,,2026-08-27,yes
+OP00333,Neuorpharma,Dov Kellden,Enterprise,Outbound,1382800,Closed lost,lost,Missing feature,Pipeline,,2026-06-07,2026-11-21,2026-10-18,1,,,,2026-11-21,yes
+OP00334,Orremmedical,Zuri Orrinden,Mid-market,Inbound,83200,Closed lost,lost,No decision,Pipeline,,2026-06-07,2026-08-31,2026-09-21,0,,,,2026-08-31,yes
+OP00335,Kincelresearch,Dov Kellden,Enterprise,Partner,314100,Contract sent,open,,Commit,90,2026-06-08,2026-10-14,2026-10-14,0,Pricing call with finance,2026-12-06,2026-12-08,2026-11-26,yes
+OP00336,Solarabio,Zuri Quenstead,Enterprise,Outbound,579800,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2026-06-12,2026-10-13,2026-12-03,0,,,,2026-10-13,yes
+OP00337,Cytneuresearch,Mio Heskley,Enterprise,Inbound,575000,Qualified,open,,Pipeline,15,2026-06-18,2027-01-01,2027-01-01,0,,,,2026-08-09,yes
+OP00338,Celkinsciences,Aster Jarrden,Mid-market,Event,70800,Closed lost,lost,Timing,Pipeline,,2026-06-21,2026-09-25,2026-09-04,1,,,,2026-09-25,yes
+OP00339,Celpathlabs,Dov Kellden,Enterprise,Inbound,1424500,Closed lost,lost,Compliance,Pipeline,,2026-06-25,2026-09-21,2026-10-28,0,,,,2026-09-21,yes
+OP00340,Biosolsciences,Zuri Orrinden,Mid-market,Event,86600,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2026-06-25,2026-11-18,2026-10-10,1,,,,2026-11-18,yes
+OP00341,Dynnovamedical,Zuri Quenstead,Enterprise,Outbound,787000,Discovery,open,,Pipeline,5,2026-06-26,2026-12-24,2026-11-29,1,Security questionnaire,2026-12-09,2026-12-07,2026-11-25,yes
+OP00342,Plexoncbio,Aster Jarrden,Mid-market,Outbound,83200,Closed won,won,,Commit,,2026-07-01,2026-09-22,2026-10-01,0,,,,2026-09-22,yes
+OP00343,Mabbioclinical,Maro Heskridge,Enterprise,Partner,408900,Discovery,open,,Pipeline,5,2026-07-11,2027-01-03,2027-01-03,0,Security questionnaire,2026-12-11,2026-12-09,2026-11-26,yes
+OP00344,Aradynclinical,Zuri Quenstead,Enterprise,Inbound,256800,Legal review,open,,Commit,60,2026-07-11,2026-12-23,2026-11-12,1,Send mutual action plan,2026-12-01,2026-12-08,2026-11-23,yes
+OP00345,Oncorclinical,Aster Jarrden,Mid-market,Outbound,79300,Closed won,won,,Commit,,2026-07-11,2026-10-01,2026-10-06,0,,,,2026-10-01,yes
+OP00346,Plexbiomedical,Mio Heskley,Enterprise,Inbound,738900,Legal review,open,,Commit,60,2026-07-12,2027-01-03,2026-11-22,1,Send mutual action plan,2026-12-05,2026-12-07,2026-11-25,yes
+OP00347,Plexbiopharma,Aster Jarrden,Mid-market,Event,75800,Proposal,open,,Best case,40,2026-07-13,2027-02-14,2026-11-04,5,Redlines back to legal,2026-12-03,2026-12-02,2026-11-22,yes
+OP00348,Vaxremresearch,Zuri Orrinden,Mid-market,Outbound,88200,Closed lost,lost,Out of scope,Pipeline,,2026-07-14,2026-10-06,2026-10-02,1,,,,2026-10-06,yes
+OP00349,Celvaxpharma,Zuri Orrinden,Mid-market,Outbound,105500,Closed won,won,,Commit,,2026-07-15,2026-10-07,2026-10-14,0,,,,2026-10-07,yes
+OP00350,Kinsermedical,Aster Jarrden,Mid-market,Inbound,97900,Discovery,open,,Pipeline,5,2026-07-16,2026-12-19,2026-11-02,2,Security questionnaire,2026-12-09,2026-12-01,2026-11-26,yes
+OP00351,Mabcytbio,Aster Jarrden,Mid-market,Inbound,88700,Closed lost,lost,Timing,Pipeline,,2026-07-20,2026-10-12,2026-11-06,0,,,,2026-10-12,yes
+OP00352,Dynvaxpharma,Aster Jarrden,Mid-market,Inbound,95800,Closed won,won,,Commit,,2026-07-21,2026-11-16,2026-10-14,2,,,,2026-11-16,yes
+OP00353,Dynarabio,Zuri Quenstead,Enterprise,Outbound,643700,Proposal,open,,Best case,40,2026-07-23,2026-12-29,2026-12-29,0,,,2026-12-05,2026-11-25,yes
+OP00354,Neuthermedical,Dov Kellden,Enterprise,Event,752600,Demo held,open,,Pipeline,25,2026-07-24,2026-12-21,2026-12-21,0,Exec sponsor meeting,2026-12-05,2026-12-01,2026-11-28,yes
+OP00355,Celdynbio,Dov Kellden,Enterprise,Outbound,588700,Qualified,open,,Pipeline,15,2026-07-29,2027-01-09,2027-01-09,0,Send mutual action plan,2026-12-05,2026-12-04,2026-11-28,yes
+OP00356,Mabcelmedical,Zuri Orrinden,Mid-market,Event,102400,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2026-07-30,2026-10-03,2026-10-13,0,,,,2026-10-03,yes
+OP00357,Therorpharma,Mio Heskley,Enterprise,Partner,95900,Closed lost,lost,No decision,Pipeline,,2026-07-31,2026-11-05,2027-01-06,0,,,,2026-11-05,yes
+OP00358,Cytplexbio,Aster Jarrden,Mid-market,Inbound,86900,Closed won,won,,Commit,,2026-07-31,2026-09-20,2026-11-11,0,,,,2026-09-20,yes
+OP00359,Mabarabio,Maro Heskridge,Enterprise,Partner,1163800,Proposal,open,,Best case,40,2026-07-31,2027-01-01,2027-01-01,0,Redlines back to legal,2026-12-13,2026-12-09,2026-11-30,yes
+OP00360,Plexbioresearch,Aster Jarrden,Mid-market,Partner,81500,Closed lost,lost,Compliance,Best case,,2026-08-02,2026-10-14,2026-10-22,0,,,,2026-10-14,yes
+OP00361,Mabbioclinical,Maro Heskridge,Enterprise,Partner,389100,Discovery,open,,Pipeline,5,2026-08-02,2026-12-19,2026-12-19,0,Security questionnaire,2026-12-06,2026-12-06,2026-11-21,yes
+OP00362,Vaxkinmedical,Aster Jarrden,Mid-market,Inbound,97100,Closed lost,lost,Wrong buyer,Commit,,2026-08-03,2026-11-15,2026-10-31,1,,,,2026-11-15,yes
+OP00363,Onccytmedical,Zuri Orrinden,Mid-market,Event,81500,Closed lost,lost,Went with Grenmoor Analytics,Pipeline,,2026-08-09,2026-11-13,2026-10-28,1,,,,2026-11-13,yes
+OP00364,Plexbiomedical,Mio Heskley,Enterprise,Inbound,1239400,Negotiation,open,,Best case,65,2026-08-11,2027-01-10,2027-01-10,0,Pilot kickoff,2026-12-04,2026-12-05,2026-11-21,yes
+OP00365,Oncorclinical,Aster Jarrden,Mid-market,Event,167800,Closed won,won,,Commit,,2026-08-13,2026-11-03,2026-11-03,0,,,,2026-11-03,yes
+OP00366,Pathcelsciences,Zuri Orrinden,Mid-market,Inbound,99900,Qualified,open,,Pipeline,15,2026-08-15,2026-12-23,2026-11-14,1,Send mutual action plan,2026-12-11,2026-12-01,2026-11-26,yes
+OP00367,Orarapharma,Maro Heskridge,Enterprise,Outbound,840800,Discovery,open,,Pipeline,5,2026-08-23,2027-02-02,2027-02-02,0,Security questionnaire,2026-12-10,2026-12-10,2026-11-29,yes
+OP00368,Cytarasciences,Aster Jarrden,Mid-market,Outbound,91600,Closed won,won,,Commit,,2026-08-25,2026-11-23,2026-11-21,1,,,,2026-11-23,yes
+OP00369,Araremmedical,Dov Kellden,Enterprise,Event,673200,Demo held,open,,Pipeline,25,2026-08-26,2027-02-12,2026-11-05,4,Security questionnaire,2026-12-14,2026-12-07,2026-11-21,yes
+OP00370,Thervaxmedical,Zuri Orrinden,Mid-market,Outbound,91600,Closed lost,lost,Budget freeze,Best case,,2026-08-26,2026-11-24,2026-12-08,0,,,,2026-11-24,yes
+OP00371,Kincytsciences,Dov Kellden,Enterprise,Outbound,276600,Negotiation,open,,Best case,65,2026-08-26,2026-12-26,2026-12-26,0,Technical deep dive,2026-12-07,2026-12-07,2026-11-27,yes
+OP00372,Kinorlabs,Aster Jarrden,Mid-market,Event,83900,Qualified,open,,Pipeline,15,2026-08-27,2026-12-04,2026-12-04,0,Technical deep dive,2026-12-03,2026-12-05,2026-11-29,yes
+OP00373,Mabvaxlabs,Zuri Orrinden,Mid-market,Partner,98400,Closed lost,lost,Price,Best case,,2026-08-30,2026-11-23,2026-11-15,1,,,,2026-11-23,yes
+OP00374,Solsersciences,Mio Heskley,Enterprise,Inbound,536700,Qualified,open,,Pipeline,15,2026-05-10,2026-12-28,2026-12-28,0,,,,2026-09-03,yes
+OP00375,Remnovabio,Zuri Quenstead,Enterprise,Event,838800,Negotiation,open,,Best case,65,2026-09-07,2027-02-24,2027-02-24,0,Security questionnaire,2026-12-09,2026-12-10,2026-11-29,yes
+OP00376,Oncdynresearch,Zuri Quenstead,Enterprise,Event,419100,Legal review,open,,Commit,60,2026-09-07,2027-02-08,2027-02-08,0,,,2026-12-06,2026-11-27,yes
+OP00377,Kinaramedical,Zuri Orrinden,Mid-market,Inbound,98900,Discovery,open,,Pipeline,5,2026-09-09,2026-12-24,2026-12-24,0,Exec sponsor meeting,2026-12-14,2026-12-04,2026-11-28,yes
+OP00378,Solgenlabs,Zuri Quenstead,Enterprise,Outbound,843100,Proposal,open,,Best case,40,2026-09-10,2027-02-13,2027-02-13,0,Pricing call with finance,2026-12-14,2026-12-03,2026-11-28,yes
+OP00379,Mabplexclinical,Aster Jarrden,Mid-market,Event,116700,Proposal,open,,Best case,40,2026-09-12,2026-12-01,2026-12-01,0,Redlines back to legal,2026-12-14,2026-12-07,2026-11-21,yes
+OP00380,Soldynbio,Mio Heskley,Enterprise,Event,205000,Closed won,won,,Commit,,2026-09-13,2026-11-10,2027-02-16,0,,,,2026-11-10,yes
+OP00381,Lyrkinmedical,Dov Kellden,Enterprise,Partner,84900,Legal review,open,,Commit,60,2026-09-14,2027-01-19,2027-01-19,0,Security questionnaire,2026-12-09,2026-12-07,2026-11-24,yes
+OP00382,Lyrkinmedical,Dov Kellden,Enterprise,Inbound,174400,Proposal,open,,Best case,40,2026-09-15,2027-02-12,2027-02-12,0,Pilot kickoff,2026-12-05,2026-12-02,2026-11-21,yes
+OP00383,Vaxkinpharma,Aster Jarrden,Mid-market,Partner,101300,Qualified,open,,Pipeline,15,2026-09-16,2026-12-07,2026-12-07,0,Redlines back to legal,2026-12-05,2026-12-04,2026-11-25,yes
+OP00384,Pathmablabs,Zuri Quenstead,Enterprise,Outbound,159000,Qualified,open,,Pipeline,15,2026-04-12,2027-01-18,2027-01-18,0,,,,2026-08-24,yes
+OP00385,Celneuresearch,Dov Kellden,Enterprise,Inbound,150800,Discovery,open,,Pipeline,5,2026-09-22,2027-02-23,2027-02-23,0,Technical deep dive,2026-12-10,2026-12-10,2026-11-21,yes
+OP00386,Solsersciences,Mio Heskley,Enterprise,Inbound,667600,Discovery,open,,Pipeline,5,2026-09-26,2027-02-08,2027-02-08,0,Pilot kickoff,2026-12-06,2026-12-01,2026-11-21,yes
+OP00387,Neucellabs,Maro Heskridge,Enterprise,Event,770900,Qualified,open,,Pipeline,15,2026-09-27,2027-03-03,2027-03-03,0,Send mutual action plan,2026-12-06,2026-12-06,2026-11-23,yes
+OP00388,Kinplexsciences,Aster Jarrden,Mid-market,Event,114700,Security review,open,,Best case,50,2026-09-07,2027-02-11,2026-11-06,5,Send mutual action plan,2026-12-11,2026-12-04,2026-11-23,yes
+OP00389,Solmabclinical,Zuri Orrinden,Mid-market,Outbound,88100,Discovery,open,,Pipeline,5,2026-10-05,2027-01-14,2027-01-14,0,Technical deep dive,2026-12-09,2026-12-01,2026-11-26,yes
+OP00390,Bioneumedical,Aster Jarrden,Mid-market,Event,100000,Closed won,won,,Commit,,2026-10-08,2026-11-26,2026-12-24,0,,,,2026-11-26,yes
+OP00391,Plexorbio,Aster Jarrden,Mid-market,Event,78400,Discovery,open,,Pipeline,5,2026-10-08,2026-12-30,2026-12-30,0,Pricing call with finance,2026-12-04,2026-12-06,2026-11-30,yes
+OP00392,Vaxdynlabs,Aster Jarrden,Mid-market,Inbound,107400,Discovery,open,,Pipeline,5,2026-10-10,2027-01-14,2027-01-14,0,Pilot kickoff,2026-12-06,2026-12-08,2026-11-21,yes
+OP00393,Paththersciences,Zuri Orrinden,Mid-market,Inbound,105000,Contract sent,open,,Commit,90,2026-10-11,2027-01-26,2027-01-26,0,Technical deep dive,2026-12-08,2026-12-05,2026-11-27,yes
+OP00394,Paththersciences,Zuri Orrinden,Mid-market,Event,94500,Discovery,open,,Pipeline,5,2026-10-11,2027-01-04,2027-01-04,0,Pilot kickoff,2026-12-03,2026-12-05,2026-11-28,yes
+OP00395,Dynnovamedical,Zuri Quenstead,Enterprise,Outbound,447700,Proposal,open,,Best case,40,2026-10-12,2027-03-09,2027-03-09,0,Exec sponsor meeting,2026-12-10,2026-12-03,2026-11-23,yes
+OP00396,Pathmabmedical,Zuri Orrinden,Mid-market,Partner,87100,Discovery,open,,Pipeline,5,2026-10-13,2027-01-18,2027-01-18,0,Exec sponsor meeting,2026-12-07,2026-12-09,2026-11-26,yes
+OP00397,Remoncclinical,Maro Heskridge,Enterprise,Outbound,1166200,Discovery,open,,Pipeline,5,2026-10-13,2027-03-23,2027-03-23,0,Send mutual action plan,2026-12-08,2026-12-06,2026-11-24,yes
+OP00398,Celpathlabs,Dov Kellden,Enterprise,Outbound,1011500,Qualified,open,,Pipeline,15,2026-10-14,2027-03-29,2027-03-29,0,Exec sponsor meeting,2026-12-02,2026-12-09,2026-11-29,yes
+OP00399,Lyrnovalabs,Aster Jarrden,Mid-market,Outbound,92400,Discovery,open,,Pipeline,5,2026-10-15,2027-01-03,2027-01-03,0,Technical deep dive,2026-12-08,2026-12-09,2026-11-25,yes
+OP00400,Lyrvaxresearch,Dov Kellden,Enterprise,Outbound,889300,Qualified,open,,Pipeline,15,2026-10-15,2027-03-14,2027-03-14,0,Pricing call with finance,2026-12-06,2026-12-09,2026-11-27,yes
+OP00401,Plexbioresearch,Aster Jarrden,Mid-market,Event,93800,Demo held,open,,Pipeline,25,2026-08-14,2027-02-11,2026-10-13,5,Security questionnaire,2026-12-02,2026-12-04,2026-11-21,yes
+OP00402,Celthersciences,Aster Jarrden,Mid-market,Event,99000,Discovery,open,,Pipeline,5,2026-09-05,2026-10-15,2026-10-15,0,Redlines back to legal,2026-12-03,2026-12-06,2026-11-21,yes
+OP00403,Sercytlabs,Zuri Quenstead,Enterprise,Outbound,734200,Discovery,open,,Pipeline,5,2026-10-18,2027-04-01,2027-04-01,0,Send mutual action plan,2026-12-11,2026-12-02,2026-11-28,yes
+OP00404,Novaorpharma,Zuri Orrinden,Mid-market,Inbound,85000,Discovery,open,,Pipeline,5,2026-10-21,2027-02-02,2027-02-02,0,Pilot kickoff,2026-12-06,2026-12-02,2026-11-30,yes
+OP00405,Vaxneuclinical,Maro Heskridge,Enterprise,Event,127900,Demo held,open,,Pipeline,25,2026-10-27,2027-04-11,2027-04-11,0,,,2026-12-06,2026-11-25,yes
+OP00406,Plexlyrpharma,Zuri Quenstead,Enterprise,Outbound,343600,Discovery,open,,Pipeline,5,2026-10-27,2027-03-12,2027-03-12,0,Pilot kickoff,2026-12-01,2026-12-06,2026-11-27,yes
+OP00407,Kinaramedical,Zuri Orrinden,Mid-market,Outbound,117000,Qualified,open,,Pipeline,15,2026-05-26,2027-01-25,2027-01-25,0,,,,2026-09-01,yes
+OP00408,Serneupharma,Dov Kellden,Enterprise,Event,442600,Discovery,open,,Pipeline,5,2026-10-31,2027-03-10,2027-03-10,0,Send mutual action plan,2026-12-11,2026-12-08,2026-11-23,yes
+OP00409,Oncpathmedical,Zuri Orrinden,Mid-market,Event,99700,Discovery,open,,Pipeline,5,2026-11-01,2027-01-25,2027-01-25,0,Pricing call with finance,2026-12-11,2026-12-07,2026-11-28,yes
+OP00410,Genoncclinical,Dov Kellden,Enterprise,Event,730000,Qualified,open,,Pipeline,15,2026-11-02,2027-03-19,2027-03-19,0,Technical deep dive,2026-12-02,2026-12-03,2026-11-23,yes
+OP00411,Lyrvaxpharma,Zuri Quenstead,Enterprise,Outbound,165900,Qualified,open,,Pipeline,15,2026-06-07,2027-02-09,2027-02-09,0,,,,2026-08-10,yes
+OP00412,Mabrempharma,Zuri Orrinden,Mid-market,Event,84900,Qualified,open,,Pipeline,15,2026-11-06,2027-01-21,2027-01-21,0,Exec sponsor meeting,2026-12-03,2026-12-08,2026-11-26,yes
+OP00413,Aramabpharma,Mio Heskley,Enterprise,Inbound,176300,Discovery,open,,Pipeline,5,2026-11-10,2027-04-14,2027-04-14,0,Technical deep dive,2026-12-04,2026-12-09,2026-11-29,yes
+OP00414,Cytneubio,Aster Jarrden,Mid-market,Partner,70400,Discovery,open,,Pipeline,5,2026-11-11,2027-01-31,2027-01-31,0,Security questionnaire,2026-12-06,2026-12-01,2026-11-26,yes
+OP00415,Oncpathmedical,Zuri Orrinden,Mid-market,Outbound,83400,Discovery,open,,Pipeline,5,2026-11-12,2027-02-18,2027-02-18,0,Security questionnaire,2026-12-05,2026-12-01,2026-11-24,yes
+OP00416,Thergenmedical,Zuri Orrinden,Mid-market,Inbound,70300,Discovery,open,,Pipeline,5,2026-11-13,2027-02-28,2027-02-28,0,Exec sponsor meeting,2026-12-05,2026-12-07,2026-11-25,yes
+OP00417,Oroncresearch,Zuri Quenstead,Enterprise,Outbound,737100,Qualified,open,,Pipeline,15,2026-11-13,2027-04-20,2027-04-20,0,Redlines back to legal,2026-12-09,2026-12-08,2026-11-29,yes
+OP00418,Cytarasciences,Aster Jarrden,Mid-market,Event,73100,Qualified,open,,Pipeline,15,2026-09-21,2026-10-31,2026-10-31,0,Pilot kickoff,2026-12-07,2026-12-09,2026-11-29,yes
+OP00419,Remlyrlabs,Zuri Orrinden,Mid-market,Outbound,97500,Qualified,open,,Pipeline,15,2026-11-15,2027-03-02,2027-03-02,0,Exec sponsor meeting,2026-12-01,2026-12-02,2026-11-27,yes
+OP00420,Solgenbio,Mio Heskley,Enterprise,Outbound,377300,Discovery,open,,Pipeline,5,2026-11-16,2027-03-25,2027-03-25,0,Technical deep dive,2026-12-01,2026-12-02,2026-11-30,yes
+OP00421,Thersermedical,Aster Jarrden,Mid-market,Partner,116800,Discovery,open,,Pipeline,5,2026-11-18,2027-02-21,2027-02-21,0,Pricing call with finance,2026-12-14,2026-12-07,2026-11-24,yes
+OP00422,Solplexsciences,Maro Heskridge,Enterprise,Outbound,71500,Discovery,open,,Pipeline,5,2026-11-21,2027-03-23,2027-03-23,0,Send mutual action plan,2026-12-04,2026-12-03,2026-11-21,yes
+OP00423,Dynmablabs,Dov Kellden,Enterprise,Partner,654400,Discovery,open,,Pipeline,5,2026-11-23,2027-05-10,2027-05-10,0,Send mutual action plan,2026-12-13,2026-12-10,2026-11-25,yes
+OP00424,Oncdynresearch,Zuri Quenstead,Enterprise,Inbound,450300,Discovery,open,,Pipeline,5,2026-11-24,2027-04-25,2027-04-25,0,Exec sponsor meeting,2026-12-14,2026-12-07,2026-11-26,yes
+OP00425,Serarabio,Aster Jarrden,Mid-market,Outbound,97400,Discovery,open,,Pipeline,5,2026-11-25,2027-03-02,2027-03-02,0,Redlines back to legal,2026-12-11,2026-12-08,2026-11-27,yes
+OP00426,Vaxdynmedical,Maro Heskridge,Enterprise,Inbound,216200,Discovery,open,,Pipeline,5,2026-11-26,2027-04-11,2027-04-11,0,Redlines back to legal,2026-12-11,2026-12-09,2026-11-30,yes
+OP00427,Dyncelmedical,Mio Heskley,Enterprise,Partner,667400,Discovery,open,,Pipeline,5,2026-11-26,2027-04-02,2027-04-02,0,Redlines back to legal,2026-12-13,2026-12-01,2026-11-24,yes
+OP00428,Solorclinical,Dov Kellden,Enterprise,Outbound,561000,Discovery,open,,Pipeline,5,2026-11-28,2027-04-21,2027-04-21,0,Pricing call with finance,2026-12-02,2026-12-02,2026-11-21,yes
+OP00429,Sermabsciences,Zuri Quenstead,Enterprise,Outbound,636700,Qualified,open,,Pipeline,15,2026-04-12,2027-01-03,2027-01-03,0,,,,2026-08-29,yes
+OP00430,Remlyrlabs,Zuri Orrinden,Mid-market,Outbound,75100,Discovery,open,,Pipeline,5,2026-11-29,2027-02-17,2027-02-17,0,Pricing call with finance,2026-12-10,2026-12-01,2026-11-28,yes

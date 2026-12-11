@@ -1,0 +1,65 @@
+{
+  "name": "Order form: Corhallogistics",
+  "template": "order_form",
+  "currency": "USD",
+  "term_months": 12,
+  "start_on": "2027-01-01",
+  "lines": [
+    {
+      "sku": "TP-1",
+      "quantity": "4",
+      "discount_percent": "6.0"
+    },
+    {
+      "sku": "BC-3",
+      "quantity": "8",
+      "discount_percent": "6.0"
+    },
+    {
+      "sku": "I-4",
+      "quantity": "1",
+      "discount_percent": "6.0"
+    }
+  ],
+  "customer": {
+    "name": "Corhallogistics",
+    "billing_address": "15 Harbour Row, NH",
+    "company_number": "A0294-REG",
+    "registered_address": "15 Harbour Row, NH",
+    "tax_id": "TX-A0294",
+    "phone": "555-0100",
+    "billing_contact": "Vey Heskford",
+    "billing_email": "ap@corhallogistics.example",
+    "po_number": "PO-OP00638"
+  },
+  "values": {
+    "seller_name": "Tallowfin",
+    "seller_address": "4 Lantern Yard, Exampleton",
+    "order_number": "Q-OP00638",
+    "offer_expires": "2026-12-31",
+    "billing_frequency": "Annually in advance",
+    "payment_terms": "Net 30",
+    "agreement_date": "2026-12-01",
+    "use_case": "FX exposure",
+    "permitted_users": "As listed above",
+    "entities_covered": "Corhallogistics only",
+    "data_region": "United States",
+    "payment_method": "Bank transfer",
+    "seller_legal_name": "Tallowfin Ltd",
+    "remittance_details": "Bank details are printed on each invoice"
+  },
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Vey Heskford",
+      "email": "vey.heskford@corhallogistics.example",
+      "title": "Procurement Lead"
+    },
+    {
+      "role": "provider",
+      "name": "Tam Orrinhurst",
+      "email": "tam.orrinhurst@tallowfin.example",
+      "title": "Account Executive"
+    }
+  ]
+}

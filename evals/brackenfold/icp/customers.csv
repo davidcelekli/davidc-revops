@@ -1,0 +1,267 @@
+account_id,company,domain,industry,sub_industry,naics,employees,country,state,funding_stage,company_type,use_case,tech_stack,gtm_share_pct,status,churn_reason,arr,nrr_pct,start_date,sales_cycle_days
+A0001,Sandmarspedition,sandmarspedition.example,Retail,Grocery distribution,424410,2200,ES,MD,Public,Traditional,Load consolidation,EDI hub;Telematics,25.5,active,,923500,125.7,2026-09-02,64
+A0003,Rijberglines,rijberglines.example,Retail,Grocery distribution,424410,2010,PL,MZ,Family-owned,Legacy-industrial,Route planning,Cloud TMS,14.4,active,,296700,125.5,2026-11-10,81
+A0004,Fjordsandfreight,fjordsandfreight.example,Manufacturing,Building materials,327390,1901,DE,HH,PE-backed,Legacy-industrial,Load consolidation,Cloud TMS;EDI hub;Telematics,9.9,active,,463900,134.8,2025-11-27,47
+A0005,Kroonmontcargo,kroonmontcargo.example,Logistics,Cold chain,493120,3852,DE,BY,Family-owned,Traditional,Route planning,EDI hub;Spreadsheet planning;Telematics,25.7,active,,1808100,129.6,2026-04-29,164
+A0011,Dornfjordfreight,dornfjordfreight.example,Logistics,Cold chain,493120,587,FR,IDF,PE-backed,Traditional,Load consolidation,Spreadsheet planning,8.0,active,,222900,138.4,2026-06-20,52
+A0012,Tesstadcargo,tesstadcargo.example,Logistics,Cold chain,493120,436,FR,IDF,Public,Legacy-industrial,Emissions reporting,EDI hub,5.1,active,,264700,132.5,2025-01-29,73
+A0014,Staddorncargo,staddorncargo.example,Logistics,Road haulage,484121,3414,ES,CT,PE-backed,Traditional,Emissions reporting,EDI hub;Legacy TMS;Telematics,16.3,active,,1034400,110.3,2026-06-06,78
+A0015,Tesvrachhaulage,tesvrachhaulage.example,Logistics,Freight forwarding,488510,204,GB,ENG,Series B,Traditional,Route planning,Spreadsheet planning,23.7,active,,46900,111.7,2026-08-02,76
+A0016,Montdornlines,montdornlines.example,Logistics,Cold chain,493120,607,PL,MZ,Series B,Digital-native,Emissions reporting,Cloud TMS;EDI hub;Spreadsheet planning,19.6,active,,198800,104.8,2026-11-28,69
+A0018,Rijlagocargo,rijlagocargo.example,Logistics,Cold chain,493120,149,DE,NW,Public,Legacy-industrial,Route planning,Telematics,25.5,active,,30700,123.0,2026-06-01,78
+A0020,Tessandfreight,tessandfreight.example,Retail,Grocery distribution,424410,4605,FR,ARA,Series B,Traditional,Carrier tendering,Cloud TMS;Spreadsheet planning;Telematics,30.0,active,,730800,131.4,2026-03-21,189
+A0022,Holmwaldlines,holmwaldlines.example,Logistics,Cold chain,493120,479,FR,IDF,Series B,Legacy-industrial,Route planning,Cloud TMS;EDI hub;Spreadsheet planning,25.4,active,,108500,128.0,2024-09-07,64
+A0025,Waldkroonlines,waldkroonlines.example,Logistics,Road haulage,484121,775,FR,IDF,Series B,Digital-native,Emissions reporting,Cloud TMS;Legacy TMS;Spreadsheet planning,31.2,churned,Low adoption,244300,,2026-05-06,32
+A0026,Stadbergshipping,stadbergshipping.example,Retail,Grocery distribution,424410,9046,ES,CT,Family-owned,Digital-native,Route planning,Cloud TMS,31.2,churned,Champion left,2550100,,2024-11-02,118
+A0028,Dornbergcargo,dornbergcargo.example,Logistics,Cold chain,493120,1635,DE,HH,Public,Legacy-industrial,Load consolidation,Cloud TMS;Telematics,27.5,churned,Went out of business,317100,,2025-04-06,127
+A0029,Brugoostcargo,brugoostcargo.example,Logistics,Parcel delivery,492110,706,NL,ZH,Public,Traditional,Load consolidation,Spreadsheet planning,9.8,active,,236000,112.4,2026-01-27,53
+A0031,Marfjordlines,marfjordlines.example,Logistics,Freight forwarding,488510,647,DE,BY,Public,Legacy-industrial,Emissions reporting,EDI hub;Telematics,15.3,churned,Acquired,387400,,2025-03-27,58
+A0032,Oostvrachfreight,oostvrachfreight.example,Retail,Grocery distribution,424410,713,FR,ARA,Public,Traditional,Load consolidation,EDI hub;Legacy TMS;Telematics,27.4,active,,237800,125.1,2026-09-27,62
+A0033,Dornlindcargo,dornlindcargo.example,Logistics,Parcel delivery,492110,902,DE,NW,Family-owned,Digital-native,Emissions reporting,Legacy TMS,8.1,active,,314000,101.5,2024-11-25,94
+A0034,Holmkroonlines,holmkroonlines.example,Logistics,Parcel delivery,492110,203,NL,NH,Public,Digital-native,Carrier tendering,Cloud TMS;EDI hub;Legacy TMS,26.6,active,,23600,120.9,2026-08-27,89
+A0037,Stadmarcargo,stadmarcargo.example,Logistics,Freight forwarding,488510,579,DE,HH,Series B,Digital-native,Emissions reporting,EDI hub;Spreadsheet planning,16.6,active,,166500,104.4,2025-06-18,88
+A0038,Lindsandfreight,lindsandfreight.example,Logistics,Parcel delivery,492110,430,DE,HH,PE-backed,Digital-native,Carrier tendering,Cloud TMS;Legacy TMS;Spreadsheet planning,13.8,active,,168100,115.7,2026-05-01,39
+A0040,Sandbergshipping,sandbergshipping.example,Logistics,Freight forwarding,488510,369,FR,ARA,Family-owned,Traditional,Emissions reporting,Legacy TMS;Telematics,28.0,active,,202700,116.4,2025-02-01,51
+A0042,Lagorivashipping,lagorivashipping.example,Logistics,Parcel delivery,492110,4959,NL,ZH,Series B,Digital-native,Route planning,Cloud TMS;EDI hub;Spreadsheet planning,22.8,active,,1400400,118.1,2025-01-06,94
+A0044,Lindwaldcargo,lindwaldcargo.example,Logistics,Cold chain,493120,159,DE,HH,Public,Traditional,Route planning,Spreadsheet planning,7.0,active,,54800,115.7,2026-07-29,68
+A0048,Marberglines,marberglines.example,Logistics,Road haulage,484121,10646,NL,ZH,Public,Legacy-industrial,Route planning,EDI hub;Legacy TMS;Spreadsheet planning,30.5,active,,2804500,120.6,2026-05-09,158
+A0049,Dornvelcargo,dornvelcargo.example,Logistics,Freight forwarding,488510,6151,NL,NH,Series B,Traditional,Emissions reporting,Cloud TMS;Spreadsheet planning,18.6,active,,675600,96.7,2026-10-14,149
+A0053,Stadvelshipping,stadvelshipping.example,Retail,Grocery distribution,424410,1023,DE,HH,Family-owned,Legacy-industrial,Load consolidation,Cloud TMS;EDI hub;Telematics,16.8,active,,167500,132.5,2026-07-25,83
+A0054,Tessandshipping,tessandshipping.example,Logistics,Freight forwarding,488510,201,DE,BY,Series B,Traditional,Route planning,Cloud TMS;Legacy TMS;Telematics,25.6,active,,90500,117.8,2025-07-28,61
+A0055,Oostrivahaulage,oostrivahaulage.example,Logistics,Parcel delivery,492110,310,NL,NH,Family-owned,Traditional,Load consolidation,Spreadsheet planning;Telematics,6.0,active,,153700,121.0,2025-11-04,46
+A0063,Holmfjordfreight,holmfjordfreight.example,Manufacturing,Building materials,327390,943,DE,HH,Family-owned,Traditional,Load consolidation,EDI hub;Spreadsheet planning,12.0,active,,243700,111.6,2026-03-27,57
+A0065,Dornsandhaulage,dornsandhaulage.example,Logistics,Parcel delivery,492110,116,DE,HH,Public,Digital-native,Load consolidation,EDI hub;Legacy TMS,27.7,active,,36800,94.3,2026-01-02,82
+A0069,Lagomarlines,lagomarlines.example,Logistics,Cold chain,493120,4162,NL,ZH,Family-owned,Legacy-industrial,Route planning,EDI hub;Legacy TMS,11.3,active,,2080200,126.0,2025-06-13,126
+A0075,Montportofreight,montportofreight.example,Logistics,Freight forwarding,488510,1491,GB,ENG,PE-backed,Traditional,Carrier tendering,Legacy TMS;Telematics,13.5,active,,186100,106.5,2026-01-14,77
+A0076,Oostvrachcargo,oostvrachcargo.example,Logistics,Cold chain,493120,140,DE,BY,PE-backed,Legacy-industrial,Load consolidation,Cloud TMS,16.3,active,,35700,124.3,2026-11-09,74
+A0077,Rivasandlogistik,rivasandlogistik.example,Retail,Grocery distribution,424410,581,DE,NW,PE-backed,Traditional,Load consolidation,Cloud TMS;Telematics,16.6,active,,136600,130.5,2025-03-11,56
+A0078,Portomarcargo,portomarcargo.example,Logistics,Cold chain,493120,558,DE,BY,Series B,Traditional,Load consolidation,Telematics,17.9,active,,508300,131.5,2024-09-12,57
+A0082,Rijmontlogistik,rijmontlogistik.example,Logistics,Freight forwarding,488510,3583,FR,ARA,Family-owned,Legacy-industrial,Route planning,Cloud TMS;Telematics,26.6,active,,1124500,125.7,2026-09-28,96
+A0083,Holmteslines,holmteslines.example,Logistics,Cold chain,493120,2067,ES,CT,Series B,Legacy-industrial,Carrier tendering,Cloud TMS;Legacy TMS;Spreadsheet planning,26.1,active,,898700,107.5,2024-10-15,87
+A0085,Waldmontlogistik,waldmontlogistik.example,Logistics,Freight forwarding,488510,1369,DE,BY,PE-backed,Traditional,Carrier tendering,Cloud TMS;Legacy TMS,9.9,active,,215100,125.4,2025-04-11,100
+A0088,Oostvellines,oostvellines.example,Logistics,Road haulage,484121,2705,PL,MZ,Public,Legacy-industrial,Emissions reporting,EDI hub;Legacy TMS;Telematics,25.0,churned,Went out of business,739900,,2026-01-13,182
+A0089,Dornsandlogistik,dornsandlogistik.example,Logistics,Parcel delivery,492110,2015,NL,NH,Public,Legacy-industrial,Route planning,Cloud TMS;Legacy TMS;Spreadsheet planning,6.8,churned,Acquired,291100,,2025-10-10,93
+A0091,Kroonrivalines,kroonrivalines.example,Manufacturing,Building materials,327390,228,PL,MZ,Public,AI-native,Load consolidation,Cloud TMS;EDI hub;Telematics,9.4,active,,52800,134.2,2024-12-30,65
+A0092,Oostfjordfreight,oostfjordfreight.example,Manufacturing,Building materials,327390,570,DE,BY,Public,Traditional,Route planning,Telematics,16.5,churned,Acquired,248500,,2024-09-01,58
+A0093,Montbrugcargo,montbrugcargo.example,Logistics,Freight forwarding,488510,8436,FR,ARA,Family-owned,Legacy-industrial,Load consolidation,Cloud TMS;EDI hub;Legacy TMS,16.4,active,,4503700,113.6,2026-01-29,114
+A0096,Rivamontlines,rivamontlines.example,Logistics,Cold chain,493120,493,DE,HH,PE-backed,Traditional,Emissions reporting,Legacy TMS,16.0,active,,122900,127.2,2025-10-23,37
+A0098,Lagoveltransport,lagoveltransport.example,Retail,Grocery distribution,424410,495,DE,BY,Family-owned,Traditional,Load consolidation,EDI hub;Legacy TMS;Spreadsheet planning,30.1,active,,60900,120.9,2025-05-25,53
+A0100,Tesholmspedition,tesholmspedition.example,Logistics,Cold chain,493120,815,ES,CT,Public,Traditional,Carrier tendering,Legacy TMS,28.1,active,,309900,129.7,2026-04-14,61
+A0103,Dorntesspedition,dorntesspedition.example,Retail,Grocery distribution,424410,142,ES,MD,Public,Traditional,Load consolidation,EDI hub;Legacy TMS,10.1,active,,37000,114.0,2026-09-18,70
+A0106,Fjordbrughaulage,fjordbrughaulage.example,Logistics,Cold chain,493120,3422,PL,MZ,PE-backed,Traditional,Route planning,Cloud TMS,28.0,active,,771600,133.1,2025-06-12,122
+A0107,Velmarlogistik,velmarlogistik.example,Logistics,Cold chain,493120,619,GB,ENG,PE-backed,Traditional,Emissions reporting,EDI hub,10.3,active,,232700,126.3,2024-12-05,83
+A0108,Montoostlogistik,montoostlogistik.example,Logistics,Cold chain,493120,531,DE,BY,Series B,Traditional,Carrier tendering,EDI hub,23.6,active,,273700,127.0,2025-05-12,68
+A0109,Holmbrughaulage,holmbrughaulage.example,Logistics,Road haulage,484121,325,PL,MZ,Public,Digital-native,Route planning,Legacy TMS,21.7,active,,39400,125.5,2026-09-03,41
+A0111,Kroonmarshipping,kroonmarshipping.example,Logistics,Cold chain,493120,1863,DE,BY,Public,Traditional,Load consolidation,EDI hub,5.7,active,,344100,117.2,2025-01-31,147
+A0113,Velsandhaulage,velsandhaulage.example,Manufacturing,Building materials,327390,625,PL,MZ,Public,Digital-native,Load consolidation,Legacy TMS;Telematics,21.4,active,,284500,127.7,2025-09-28,77
+A0115,Oostberglines,oostberglines.example,Logistics,Freight forwarding,488510,390,FR,IDF,PE-backed,AI-native,Carrier tendering,Cloud TMS;Telematics,24.8,active,,81200,103.4,2026-01-01,55
+A0117,Lagodorncargo,lagodorncargo.example,Logistics,Cold chain,493120,119,ES,CT,PE-backed,Legacy-industrial,Emissions reporting,Legacy TMS;Spreadsheet planning;Telematics,5.5,active,,44600,113.0,2026-02-23,71
+A0120,Lindportolines,lindportolines.example,Logistics,Road haulage,484121,360,DE,HH,Series B,Traditional,Carrier tendering,Spreadsheet planning,21.7,active,,134800,103.9,2026-01-31,45
+A0121,Oostrijfreight,oostrijfreight.example,Logistics,Parcel delivery,492110,11243,DE,NW,Public,Legacy-industrial,Route planning,Cloud TMS;Legacy TMS;Spreadsheet planning,20.6,churned,Champion left,3408800,,2025-10-13,75
+A0124,Rijteshaulage,rijteshaulage.example,Logistics,Cold chain,493120,11387,NL,NH,PE-backed,AI-native,Emissions reporting,Spreadsheet planning,6.8,churned,No value,1226300,,2026-02-10,142
+A0127,Kroonwaldfreight,kroonwaldfreight.example,Logistics,Parcel delivery,492110,1035,NL,ZH,Public,AI-native,Route planning,EDI hub;Spreadsheet planning;Telematics,25.8,active,,269100,125.7,2026-04-22,142
+A0128,Stadvelcargo,stadvelcargo.example,Logistics,Freight forwarding,488510,3240,DE,BY,Family-owned,Traditional,Route planning,Legacy TMS;Spreadsheet planning;Telematics,12.8,active,,470700,120.6,2025-02-22,137
+A0129,Sandoostcargo,sandoostcargo.example,Manufacturing,Building materials,327390,568,ES,MD,Public,Digital-native,Load consolidation,EDI hub;Spreadsheet planning,21.8,active,,210000,105.8,2025-12-28,31
+A0135,Portovrachlines,portovrachlines.example,Manufacturing,Building materials,327390,174,NL,NH,PE-backed,Legacy-industrial,Load consolidation,Telematics,11.0,active,,28300,103.4,2026-09-28,37
+A0137,Kroonrivacargo,kroonrivacargo.example,Retail,Grocery distribution,424410,192,DE,BY,Series B,Digital-native,Carrier tendering,Telematics,10.9,churned,No value,63500,,2025-06-29,52
+A0138,Lagotesfreight,lagotesfreight.example,Logistics,Road haulage,484121,2870,NL,NH,Public,Traditional,Carrier tendering,EDI hub;Telematics,12.5,active,,860200,118.9,2026-08-02,83
+A0140,Velrivacargo,velrivacargo.example,Logistics,Freight forwarding,488510,595,GB,ENG,Family-owned,Traditional,Carrier tendering,Legacy TMS,24.0,active,,134500,115.4,2025-08-20,57
+A0141,Bergstadlogistik,bergstadlogistik.example,Manufacturing,Building materials,327390,2376,ES,MD,PE-backed,Traditional,Carrier tendering,Cloud TMS;Legacy TMS,18.8,active,,1603700,122.8,2026-07-21,99
+A0142,Holmkrooncargo,holmkrooncargo.example,Retail,Grocery distribution,424410,7866,NL,NH,Family-owned,Traditional,Carrier tendering,Telematics,8.0,active,,5195400,122.4,2024-10-31,113
+A0147,Lagorijfreight,lagorijfreight.example,Logistics,Parcel delivery,492110,2494,GB,ENG,PE-backed,Legacy-industrial,Load consolidation,Spreadsheet planning;Telematics,19.5,active,,943700,125.3,2025-09-24,148
+A0150,Dornwaldlogistik,dornwaldlogistik.example,Retail,Grocery distribution,424410,331,GB,ENG,Family-owned,Legacy-industrial,Route planning,EDI hub,8.6,active,,67900,119.8,2024-10-29,83
+A0153,Lindmarfreight,lindmarfreight.example,Logistics,Parcel delivery,492110,9168,NL,NH,Family-owned,AI-native,Emissions reporting,Cloud TMS;Legacy TMS,30.9,churned,No value,2517600,,2025-01-10,133
+A0154,Velteslines,velteslines.example,Logistics,Parcel delivery,492110,1806,NL,NH,Series B,Legacy-industrial,Route planning,Legacy TMS,19.2,active,,313100,119.4,2026-07-06,61
+A0160,Tesrivahaulage,tesrivahaulage.example,Logistics,Cold chain,493120,852,FR,IDF,Series B,Traditional,Emissions reporting,Cloud TMS;Spreadsheet planning,5.5,active,,176700,117.0,2026-01-10,47
+A0164,Portomarfreight,portomarfreight.example,Retail,Grocery distribution,424410,4591,DE,NW,Public,Digital-native,Emissions reporting,Cloud TMS;EDI hub,27.9,active,,975100,110.8,2026-01-09,112
+A0165,Velrivahaulage,velrivahaulage.example,Logistics,Freight forwarding,488510,1851,DE,NW,Public,Traditional,Route planning,EDI hub;Legacy TMS;Spreadsheet planning,5.6,active,,490600,126.9,2025-08-30,101
+A0168,Rijwaldhaulage,rijwaldhaulage.example,Retail,Grocery distribution,424410,1267,PL,MZ,Series B,Traditional,Carrier tendering,Telematics,10.0,active,,453900,132.9,2026-11-12,157
+A0169,Vrachrijcargo,vrachrijcargo.example,Logistics,Cold chain,493120,4376,GB,ENG,Series B,Digital-native,Load consolidation,Legacy TMS;Spreadsheet planning,20.3,churned,Went out of business,2136900,,2025-02-01,133
+A0172,Brugteslogistik,brugteslogistik.example,Logistics,Parcel delivery,492110,427,NL,ZH,Series B,Traditional,Load consolidation,Telematics,6.7,active,,169500,124.4,2025-06-22,50
+A0173,Velbrughaulage,velbrughaulage.example,Logistics,Freight forwarding,488510,6251,DE,NW,Series B,Traditional,Emissions reporting,Cloud TMS;Legacy TMS;Telematics,4.5,active,,1961200,115.6,2025-05-02,93
+A0174,Rivadornhaulage,rivadornhaulage.example,Logistics,Road haulage,484121,1605,DE,HH,Public,Traditional,Emissions reporting,Cloud TMS;Legacy TMS;Telematics,5.9,active,,492700,119.7,2026-11-14,108
+A0175,Kroonvelcargo,kroonvelcargo.example,Logistics,Cold chain,493120,125,DE,BY,PE-backed,Traditional,Carrier tendering,Cloud TMS,25.3,active,,40400,126.1,2025-12-30,52
+A0176,Marvrachshipping,marvrachshipping.example,Logistics,Parcel delivery,492110,890,PL,MZ,Public,Traditional,Route planning,EDI hub;Legacy TMS;Telematics,18.7,active,,198400,117.2,2026-01-07,50
+A0185,Oostsandlines,oostsandlines.example,Retail,Grocery distribution,424410,4645,NL,ZH,PE-backed,Traditional,Load consolidation,EDI hub,14.1,active,,3468900,130.3,2026-06-16,123
+A0188,Kroonlindcargo,kroonlindcargo.example,Logistics,Road haulage,484121,5318,GB,ENG,Public,Legacy-industrial,Emissions reporting,Cloud TMS;Legacy TMS,27.5,active,,1319200,110.4,2026-08-25,77
+A0189,Holmportofreight,holmportofreight.example,Manufacturing,Building materials,327390,500,DE,HH,PE-backed,Traditional,Carrier tendering,EDI hub,10.7,churned,No value,322400,,2025-11-19,42
+A0191,Brugtesfreight,brugtesfreight.example,Logistics,Road haulage,484121,846,PL,MZ,PE-backed,Traditional,Route planning,Cloud TMS;EDI hub;Legacy TMS,20.3,active,,254900,120.8,2026-09-24,61
+A0192,Dornsandshipping,dornsandshipping.example,Logistics,Cold chain,493120,508,ES,MD,PE-backed,Traditional,Route planning,EDI hub,14.1,active,,183100,129.5,2025-04-17,78
+A0193,Tesdornspedition,tesdornspedition.example,Logistics,Parcel delivery,492110,144,DE,HH,PE-backed,Digital-native,Carrier tendering,Spreadsheet planning,8.1,churned,No value,18200,,2025-06-19,36
+A0194,Portoteslines,portoteslines.example,Logistics,Cold chain,493120,865,ES,MD,Series B,Digital-native,Load consolidation,Legacy TMS,13.3,active,,361200,121.3,2025-06-12,35
+A0195,Dornkroonlines,dornkroonlines.example,Retail,Grocery distribution,424410,2794,DE,HH,PE-backed,Traditional,Carrier tendering,Cloud TMS;Legacy TMS;Telematics,18.3,active,,637700,143.7,2026-03-24,97
+A0197,Tessandhaulage,tessandhaulage.example,Logistics,Parcel delivery,492110,230,NL,ZH,Public,AI-native,Emissions reporting,Legacy TMS,21.6,active,,75900,115.2,2026-02-28,51
+A0202,Velportoshipping,velportoshipping.example,Retail,Grocery distribution,424410,209,GB,ENG,Family-owned,Digital-native,Emissions reporting,Telematics,28.2,churned,Low adoption,30200,,2025-07-13,63
+A0206,Lagoholmlogistik,lagoholmlogistik.example,Logistics,Road haulage,484121,949,NL,NH,Series B,Legacy-industrial,Route planning,EDI hub,17.1,active,,303200,114.3,2025-10-03,33
+A0207,Monttescargo,monttescargo.example,Logistics,Parcel delivery,492110,478,DE,HH,Public,Traditional,Load consolidation,Legacy TMS;Spreadsheet planning,8.0,active,,131800,126.2,2025-12-08,50
+A0208,Rijfjordlines,rijfjordlines.example,Logistics,Cold chain,493120,2066,DE,NW,Public,Legacy-industrial,Load consolidation,Spreadsheet planning,4.0,active,,426700,131.0,2025-01-16,121
+A0209,Dornsandlines,dornsandlines.example,Logistics,Road haulage,484121,1517,DE,NW,Series B,Traditional,Emissions reporting,EDI hub;Legacy TMS,8.0,active,,376700,126.5,2025-03-27,107
+A0213,Teswaldtransport,teswaldtransport.example,Retail,Grocery distribution,424410,147,DE,NW,Public,Legacy-industrial,Carrier tendering,Cloud TMS;EDI hub;Telematics,12.2,active,,54800,112.9,2026-09-02,48
+A0216,Montteshaulage,montteshaulage.example,Logistics,Cold chain,493120,595,DE,NW,Public,Legacy-industrial,Emissions reporting,Cloud TMS;Legacy TMS,24.3,active,,231900,121.0,2026-11-03,51
+A0218,Holmbruglogistik,holmbruglogistik.example,Logistics,Cold chain,493120,924,DE,BY,PE-backed,Legacy-industrial,Route planning,EDI hub;Spreadsheet planning,15.3,active,,788600,131.4,2026-05-13,54
+A0219,Velbrugspedition,velbrugspedition.example,Logistics,Road haulage,484121,461,ES,MD,Family-owned,Traditional,Carrier tendering,EDI hub;Legacy TMS;Telematics,28.5,active,,175500,121.9,2026-03-09,40
+A0220,Rijmontspedition,rijmontspedition.example,Manufacturing,Building materials,327390,334,PL,MZ,Public,Digital-native,Carrier tendering,Cloud TMS;EDI hub;Legacy TMS,9.7,active,,70900,101.3,2025-08-07,55
+A0223,Sandoostlines,sandoostlines.example,Logistics,Freight forwarding,488510,1162,FR,IDF,Public,Legacy-industrial,Load consolidation,Cloud TMS;Legacy TMS;Spreadsheet planning,16.0,active,,346700,99.3,2025-05-27,124
+A0226,Sandvelspedition,sandvelspedition.example,Manufacturing,Building materials,327390,4487,DE,HH,PE-backed,Traditional,Load consolidation,Telematics,12.5,active,,2135200,115.0,2026-07-01,94
+A0228,Velholmcargo,velholmcargo.example,Logistics,Cold chain,493120,277,DE,BY,Series B,Traditional,Carrier tendering,Cloud TMS;Legacy TMS;Telematics,13.0,active,,152200,124.7,2024-11-09,70
+A0230,Kroonsandlines,kroonsandlines.example,Logistics,Freight forwarding,488510,1590,DE,BY,PE-backed,Traditional,Carrier tendering,Cloud TMS;EDI hub,12.5,active,,1087800,112.4,2026-06-21,149
+A0239,Brugstadlogistik,brugstadlogistik.example,Manufacturing,Building materials,327390,2554,DE,HH,Family-owned,Legacy-industrial,Route planning,Legacy TMS,4.3,active,,434700,107.5,2025-09-16,78
+A0240,Dornmontlogistik,dornmontlogistik.example,Retail,Grocery distribution,424410,162,PL,MZ,PE-backed,Legacy-industrial,Carrier tendering,Cloud TMS;Legacy TMS;Telematics,15.4,active,,43400,122.2,2025-08-28,54
+A0241,Sandoostshipping,sandoostshipping.example,Manufacturing,Building materials,327390,232,FR,ARA,Family-owned,Legacy-industrial,Route planning,Legacy TMS;Telematics,12.6,active,,85400,111.9,2025-06-30,53
+A0246,Oostrijhaulage,oostrijhaulage.example,Logistics,Freight forwarding,488510,1125,NL,NH,Series B,Traditional,Carrier tendering,EDI hub;Legacy TMS;Telematics,27.0,active,,256000,129.3,2025-05-04,139
+A0250,Velportofreight,velportofreight.example,Retail,Grocery distribution,424410,5026,DE,HH,PE-backed,Legacy-industrial,Route planning,EDI hub,15.1,active,,696400,109.5,2026-08-15,169
+A0251,Lagokroonlines,lagokroonlines.example,Logistics,Cold chain,493120,125,DE,NW,Public,Traditional,Carrier tendering,Telematics,20.8,active,,60500,121.8,2026-02-01,57
+A0253,Velwaldlines,velwaldlines.example,Manufacturing,Building materials,327390,3638,DE,BY,PE-backed,Digital-native,Emissions reporting,Spreadsheet planning,7.7,active,,682600,92.8,2026-06-05,100
+A0254,Holmvrachlines,holmvrachlines.example,Logistics,Freight forwarding,488510,625,FR,ARA,PE-backed,Traditional,Route planning,Cloud TMS;EDI hub;Telematics,12.4,active,,249000,119.2,2025-12-24,63
+A0255,Montvellogistik,montvellogistik.example,Logistics,Road haulage,484121,549,DE,NW,Public,Traditional,Carrier tendering,EDI hub,17.9,active,,245200,125.6,2025-01-11,47
+A0261,Rivaportocargo,rivaportocargo.example,Retail,Grocery distribution,424410,854,DE,HH,Series B,Legacy-industrial,Emissions reporting,EDI hub;Legacy TMS;Telematics,26.4,active,,205400,127.5,2026-02-22,76
+A0262,Dornbruglines,dornbruglines.example,Logistics,Freight forwarding,488510,680,GB,ENG,PE-backed,Traditional,Carrier tendering,Cloud TMS;EDI hub;Legacy TMS,30.5,active,,177600,121.2,2024-12-16,57
+A0263,Vrachteshaulage,vrachteshaulage.example,Logistics,Cold chain,493120,1435,DE,HH,PE-backed,Digital-native,Carrier tendering,EDI hub,28.2,active,,466600,133.3,2024-12-24,136
+A0265,Kroonholmhaulage,kroonholmhaulage.example,Retail,Grocery distribution,424410,508,FR,IDF,Public,Digital-native,Load consolidation,EDI hub;Spreadsheet planning,11.5,active,,138700,111.5,2026-01-30,106
+A0267,Bergbruglogistik,bergbruglogistik.example,Logistics,Freight forwarding,488510,100,PL,MZ,Family-owned,Traditional,Route planning,Cloud TMS,30.1,active,,27500,104.9,2026-10-11,41
+A0268,Martesspedition,martesspedition.example,Logistics,Cold chain,493120,6405,DE,BY,Series B,Traditional,Emissions reporting,Spreadsheet planning;Telematics,16.0,active,,1708800,111.8,2026-06-21,74
+A0269,Teslindtransport,teslindtransport.example,Retail,Grocery distribution,424410,9151,NL,NH,Series B,Legacy-industrial,Load consolidation,Cloud TMS;Legacy TMS;Spreadsheet planning,16.0,active,,2385400,128.3,2025-10-25,166
+A0270,Rivavelfreight,rivavelfreight.example,Logistics,Cold chain,493120,7853,NL,NH,Family-owned,Digital-native,Load consolidation,Cloud TMS;EDI hub,22.9,active,,4776700,115.7,2025-12-03,110
+A0273,Rijkroonlines,rijkroonlines.example,Retail,Grocery distribution,424410,546,GB,ENG,Series B,Traditional,Load consolidation,Spreadsheet planning;Telematics,15.3,active,,103100,131.0,2026-09-19,59
+A0275,Oostholmlines,oostholmlines.example,Logistics,Freight forwarding,488510,774,FR,IDF,PE-backed,Traditional,Load consolidation,Spreadsheet planning,14.2,churned,Acquired,143600,,2026-02-14,75
+A0276,Dornholmhaulage,dornholmhaulage.example,Logistics,Freight forwarding,488510,1053,PL,MZ,PE-backed,Traditional,Load consolidation,EDI hub;Legacy TMS;Spreadsheet planning,27.2,active,,141700,123.9,2026-07-18,56
+A0277,Lagostadlines,lagostadlines.example,Logistics,Parcel delivery,492110,4958,DE,HH,Family-owned,AI-native,Route planning,Legacy TMS,28.1,active,,1146900,104.1,2025-10-23,101
+A0281,Fjordberglines,fjordberglines.example,Logistics,Parcel delivery,492110,371,PL,MZ,Series B,AI-native,Route planning,EDI hub;Spreadsheet planning,8.5,active,,93600,115.9,2025-06-22,35
+A0288,Bergholmfreight,bergholmfreight.example,Retail,Grocery distribution,424410,369,DE,BY,PE-backed,Traditional,Emissions reporting,EDI hub,12.4,active,,116100,109.3,2025-07-08,67
+A0289,Rivaoosthaulage,rivaoosthaulage.example,Logistics,Cold chain,493120,10837,FR,IDF,Family-owned,Traditional,Carrier tendering,EDI hub,16.1,active,,2218100,120.9,2024-11-29,123
+A0291,Stadfjordlines,stadfjordlines.example,Logistics,Parcel delivery,492110,763,FR,IDF,Public,Legacy-industrial,Load consolidation,Cloud TMS;Legacy TMS;Spreadsheet planning,11.7,active,,133800,124.0,2026-11-28,66
+A0294,Oostteshaulage,oostteshaulage.example,Manufacturing,Building materials,327390,810,FR,ARA,PE-backed,Traditional,Load consolidation,EDI hub;Spreadsheet planning,21.4,active,,92500,103.6,2026-05-16,42
+A0295,Rijholmhaulage,rijholmhaulage.example,Logistics,Road haulage,484121,3097,DE,BY,PE-backed,Traditional,Emissions reporting,Cloud TMS;EDI hub,18.9,churned,Went out of business,1095500,,2026-02-20,145
+A0297,Brugmontshipping,brugmontshipping.example,Logistics,Parcel delivery,492110,3648,DE,NW,PE-backed,Legacy-industrial,Carrier tendering,Cloud TMS;Spreadsheet planning,20.4,active,,1562900,116.4,2025-02-25,167
+A0298,Rivalagocargo,rivalagocargo.example,Manufacturing,Building materials,327390,494,NL,NH,Family-owned,AI-native,Route planning,Cloud TMS;Legacy TMS,31.5,active,,162200,114.7,2025-11-17,64
+A0300,Kroonwaldhaulage,kroonwaldhaulage.example,Logistics,Cold chain,493120,8049,FR,IDF,Series B,Legacy-industrial,Emissions reporting,EDI hub;Legacy TMS;Telematics,16.3,active,,2123900,126.1,2025-08-11,149
+A0308,Holmvellogistik,holmvellogistik.example,Logistics,Road haulage,484121,1544,NL,NH,Family-owned,Digital-native,Carrier tendering,EDI hub;Telematics,7.3,active,,547200,121.3,2026-09-07,118
+A0311,Velbrugshipping,velbrugshipping.example,Logistics,Freight forwarding,488510,253,GB,ENG,Public,Legacy-industrial,Load consolidation,Cloud TMS,31.1,active,,63100,121.0,2026-08-21,66
+A0312,Waldvelcargo,waldvelcargo.example,Logistics,Cold chain,493120,5302,FR,IDF,Family-owned,Legacy-industrial,Route planning,EDI hub;Telematics,14.5,active,,3475100,119.1,2026-03-11,164
+A0315,Montstadlogistik,montstadlogistik.example,Logistics,Cold chain,493120,2558,NL,NH,Family-owned,Traditional,Carrier tendering,Telematics,19.3,active,,1093700,123.9,2025-09-27,81
+A0316,Stadsandlines,stadsandlines.example,Logistics,Cold chain,493120,9421,NL,ZH,Series B,Traditional,Emissions reporting,EDI hub;Legacy TMS;Telematics,29.1,active,,2062100,121.8,2026-02-09,92
+A0323,Marvellines,marvellines.example,Retail,Grocery distribution,424410,116,GB,ENG,Family-owned,Legacy-industrial,Route planning,EDI hub;Legacy TMS,24.2,active,,47500,115.5,2026-11-30,77
+A0324,Sandkrooncargo,sandkrooncargo.example,Logistics,Cold chain,493120,2586,PL,MZ,Public,Digital-native,Emissions reporting,EDI hub,18.7,active,,637900,108.0,2025-04-03,76
+A0326,Rijbruglogistik,rijbruglogistik.example,Logistics,Parcel delivery,492110,1956,DE,NW,Public,Traditional,Emissions reporting,Telematics,31.7,churned,No value,382300,,2026-01-12,212
+A0329,Portostadhaulage,portostadhaulage.example,Logistics,Parcel delivery,492110,125,PL,MZ,Public,Traditional,Load consolidation,Legacy TMS;Telematics,18.1,active,,30300,104.5,2026-06-20,29
+A0334,Marmontspedition,marmontspedition.example,Logistics,Freight forwarding,488510,8603,NL,ZH,Series B,AI-native,Carrier tendering,EDI hub;Legacy TMS;Spreadsheet planning,26.1,active,,995900,107.9,2025-11-21,135
+A0336,Brugstadhaulage,brugstadhaulage.example,Manufacturing,Building materials,327390,415,DE,NW,Family-owned,Traditional,Load consolidation,Cloud TMS;Spreadsheet planning,11.2,active,,104800,111.0,2025-05-12,91
+A0338,Tesoostshipping,tesoostshipping.example,Logistics,Freight forwarding,488510,438,DE,NW,Public,Traditional,Carrier tendering,Cloud TMS;Spreadsheet planning,11.1,active,,94000,117.3,2026-09-13,109
+A0340,Marportoshipping,marportoshipping.example,Logistics,Parcel delivery,492110,109,NL,ZH,Family-owned,Legacy-industrial,Carrier tendering,Legacy TMS,22.0,active,,27400,93.2,2025-07-22,64
+A0343,Markroonlines,markroonlines.example,Retail,Grocery distribution,424410,270,ES,CT,Series B,Traditional,Carrier tendering,Cloud TMS;EDI hub,4.7,active,,84600,122.8,2026-08-05,83
+A0344,Bergmarspedition,bergmarspedition.example,Logistics,Parcel delivery,492110,510,GB,ENG,PE-backed,Traditional,Route planning,Legacy TMS;Spreadsheet planning;Telematics,10.7,active,,272800,110.0,2024-12-04,54
+A0345,Sandrivashipping,sandrivashipping.example,Retail,Grocery distribution,424410,141,FR,ARA,Series B,Legacy-industrial,Route planning,EDI hub;Telematics,11.3,active,,36800,114.6,2026-11-30,43
+A0347,Stadvelspedition,stadvelspedition.example,Logistics,Cold chain,493120,101,NL,ZH,Series B,Traditional,Emissions reporting,Cloud TMS;EDI hub,8.1,churned,Champion left,31900,,2026-01-05,49
+A0349,Tesbergshipping,tesbergshipping.example,Logistics,Parcel delivery,492110,235,DE,NW,PE-backed,Legacy-industrial,Route planning,EDI hub;Spreadsheet planning;Telematics,4.0,active,,37400,120.6,2026-08-25,67
+A0351,Dorntesshipping,dorntesshipping.example,Logistics,Freight forwarding,488510,11706,PL,MZ,PE-backed,Traditional,Emissions reporting,EDI hub;Telematics,8.8,active,,1742200,118.3,2026-05-02,120
+A0356,Montlagocargo,montlagocargo.example,Logistics,Parcel delivery,492110,351,GB,ENG,Family-owned,Traditional,Load consolidation,Telematics,26.8,active,,165900,118.5,2024-10-23,103
+A0358,Stadlagocargo,stadlagocargo.example,Logistics,Cold chain,493120,231,DE,HH,Public,Legacy-industrial,Emissions reporting,Legacy TMS,11.5,active,,52400,144.9,2026-08-19,75
+A0359,Sandfjordfreight,sandfjordfreight.example,Retail,Grocery distribution,424410,275,ES,CT,Series B,Traditional,Carrier tendering,Legacy TMS,6.1,active,,119500,126.2,2025-03-12,39
+A0363,Lagostadcargo,lagostadcargo.example,Logistics,Cold chain,493120,232,ES,CT,Series B,Legacy-industrial,Load consolidation,Cloud TMS;Legacy TMS,17.7,active,,48800,116.2,2025-09-02,59
+A0365,Montbrughaulage,montbrughaulage.example,Manufacturing,Building materials,327390,100,DE,HH,Family-owned,Traditional,Carrier tendering,Cloud TMS;Legacy TMS;Spreadsheet planning,6.0,active,,38400,94.4,2026-07-31,62
+A0366,Rivateslines,rivateslines.example,Logistics,Freight forwarding,488510,233,ES,MD,Series B,Legacy-industrial,Route planning,Cloud TMS;Legacy TMS;Spreadsheet planning,28.3,churned,Acquired,106300,,2024-12-29,43
+A0367,Tesdornfreight,tesdornfreight.example,Logistics,Road haulage,484121,134,DE,BY,Series B,Traditional,Route planning,EDI hub,24.2,active,,51600,108.1,2026-09-06,58
+A0370,Maroostspedition,maroostspedition.example,Logistics,Road haulage,484121,184,DE,BY,Public,Traditional,Route planning,Cloud TMS;Legacy TMS;Telematics,5.9,active,,24400,116.2,2026-02-02,68
+A0371,Lindrijhaulage,lindrijhaulage.example,Logistics,Freight forwarding,488510,6509,PL,MZ,Series B,Digital-native,Emissions reporting,EDI hub;Spreadsheet planning;Telematics,26.1,churned,No value,1972200,,2025-07-27,239
+A0373,Marstadlogistik,marstadlogistik.example,Retail,Grocery distribution,424410,5418,DE,NW,Public,Traditional,Carrier tendering,Telematics,17.5,active,,2056100,129.7,2025-09-15,131
+A0376,Kroonlagofreight,kroonlagofreight.example,Logistics,Cold chain,493120,3643,GB,ENG,Series B,Digital-native,Emissions reporting,EDI hub;Telematics,24.7,active,,2430400,117.2,2025-05-27,102
+A0379,Fjordmarcargo,fjordmarcargo.example,Logistics,Freight forwarding,488510,8489,GB,ENG,Series B,AI-native,Carrier tendering,Cloud TMS;Legacy TMS;Spreadsheet planning,14.4,active,,1255200,124.9,2026-08-07,125
+A0380,Oostholmshipping,oostholmshipping.example,Retail,Grocery distribution,424410,326,FR,IDF,Family-owned,Traditional,Load consolidation,Cloud TMS;Spreadsheet planning,27.5,churned,Champion left,77700,,2026-04-29,50
+A0383,Marbrugspedition,marbrugspedition.example,Logistics,Freight forwarding,488510,329,DE,NW,Public,Traditional,Carrier tendering,Legacy TMS;Spreadsheet planning;Telematics,14.0,active,,114800,120.0,2026-04-16,95
+A0384,Bergoostlines,bergoostlines.example,Logistics,Freight forwarding,488510,3254,NL,ZH,Family-owned,Digital-native,Carrier tendering,Spreadsheet planning,13.2,active,,641300,113.7,2026-10-16,83
+A0387,Rijportoshipping,rijportoshipping.example,Logistics,Parcel delivery,492110,732,GB,ENG,Series B,Digital-native,Route planning,Cloud TMS,30.3,active,,172500,123.5,2025-07-02,93
+A0388,Rijlindfreight,rijlindfreight.example,Retail,Grocery distribution,424410,1001,ES,CT,PE-backed,Traditional,Carrier tendering,EDI hub;Telematics,6.0,active,,249700,116.7,2026-08-11,85
+A0389,Dornbrughaulage,dornbrughaulage.example,Manufacturing,Building materials,327390,1135,GB,ENG,PE-backed,Legacy-industrial,Route planning,Cloud TMS;Legacy TMS;Telematics,28.1,active,,380100,132.2,2026-08-26,169
+A0390,Fjordstadfreight,fjordstadfreight.example,Logistics,Freight forwarding,488510,8648,FR,IDF,Series B,Traditional,Load consolidation,Telematics,28.4,active,,1304500,104.9,2026-11-30,68
+A0391,Tesmarfreight,tesmarfreight.example,Manufacturing,Building materials,327390,106,FR,ARA,Family-owned,Digital-native,Carrier tendering,Legacy TMS;Telematics,18.7,churned,No value,28400,,2026-01-18,101
+A0392,Fjordholmlines,fjordholmlines.example,Logistics,Parcel delivery,492110,546,ES,MD,Public,Digital-native,Load consolidation,Cloud TMS;Legacy TMS,26.3,active,,70300,119.6,2026-09-05,141
+A0393,Kroondornhaulage,kroondornhaulage.example,Logistics,Parcel delivery,492110,1738,DE,BY,PE-backed,Traditional,Load consolidation,Legacy TMS;Spreadsheet planning,20.1,active,,571000,122.8,2025-07-28,52
+A0396,Marvrachhaulage,marvrachhaulage.example,Manufacturing,Building materials,327390,553,DE,HH,Series B,Legacy-industrial,Load consolidation,Cloud TMS;Telematics,8.7,active,,157500,124.8,2025-02-28,73
+A0398,Tesdornlines,tesdornlines.example,Manufacturing,Building materials,327390,554,DE,BY,PE-backed,Traditional,Route planning,Cloud TMS;EDI hub;Legacy TMS,23.7,active,,68900,122.0,2024-12-04,47
+A0399,Waldrijlogistik,waldrijlogistik.example,Logistics,Cold chain,493120,757,DE,BY,Series B,Traditional,Route planning,Cloud TMS;Legacy TMS,11.0,active,,199400,128.3,2026-02-07,66
+A0401,Rijrivahaulage,rijrivahaulage.example,Logistics,Road haulage,484121,2136,DE,HH,PE-backed,Traditional,Load consolidation,EDI hub;Legacy TMS,19.0,active,,498300,124.5,2026-09-09,82
+A0403,Holmportohaulage,holmportohaulage.example,Manufacturing,Building materials,327390,3496,DE,HH,Series B,Digital-native,Load consolidation,EDI hub;Spreadsheet planning;Telematics,22.7,active,,891700,111.0,2026-10-10,115
+A0404,Berglagologistik,berglagologistik.example,Logistics,Road haulage,484121,632,FR,IDF,Series B,Traditional,Carrier tendering,Legacy TMS,27.8,active,,162400,116.9,2025-08-22,65
+A0405,Veltescargo,veltescargo.example,Logistics,Freight forwarding,488510,429,ES,CT,Family-owned,Legacy-industrial,Load consolidation,EDI hub;Legacy TMS,21.7,active,,183400,129.2,2024-12-24,60
+A0406,Montvrachfreight,montvrachfreight.example,Logistics,Cold chain,493120,717,FR,IDF,Series B,Traditional,Carrier tendering,Spreadsheet planning,26.0,active,,388100,123.5,2024-11-07,54
+A0407,Sandwaldlines,sandwaldlines.example,Retail,Grocery distribution,424410,725,GB,ENG,Family-owned,Traditional,Carrier tendering,Cloud TMS;EDI hub;Telematics,18.2,active,,171400,114.4,2025-06-23,65
+A0409,Brugholmfreight,brugholmfreight.example,Logistics,Cold chain,493120,645,FR,ARA,Family-owned,Traditional,Emissions reporting,Legacy TMS;Spreadsheet planning,11.3,active,,384000,124.0,2024-11-18,58
+A0411,Tesfjordlines,tesfjordlines.example,Logistics,Cold chain,493120,520,ES,MD,Public,Digital-native,Route planning,Telematics,14.0,active,,369000,125.6,2025-08-20,60
+A0412,Rijsandlines,rijsandlines.example,Logistics,Road haulage,484121,6538,NL,ZH,Public,Traditional,Emissions reporting,Cloud TMS;EDI hub;Spreadsheet planning,12.3,churned,Low adoption,2067900,,2025-02-05,109
+A0415,Marwaldtransport,marwaldtransport.example,Retail,Grocery distribution,424410,784,DE,NW,Public,Digital-native,Emissions reporting,Spreadsheet planning,18.8,active,,82900,98.7,2025-03-14,55
+A0416,Waldbergshipping,waldbergshipping.example,Logistics,Parcel delivery,492110,3461,DE,HH,Series B,Traditional,Load consolidation,Cloud TMS;Legacy TMS;Telematics,8.7,active,,1364800,123.2,2026-02-08,95
+A0417,Rivakroonfreight,rivakroonfreight.example,Logistics,Road haulage,484121,556,DE,BY,Family-owned,Traditional,Load consolidation,Legacy TMS,14.0,active,,247800,130.0,2026-09-20,102
+A0420,Sandrijlines,sandrijlines.example,Logistics,Parcel delivery,492110,264,PL,MZ,Series B,AI-native,Carrier tendering,EDI hub;Legacy TMS;Telematics,24.8,active,,171400,130.1,2025-04-12,52
+A0421,Sandmontlogistik,sandmontlogistik.example,Logistics,Cold chain,493120,157,NL,ZH,Family-owned,Legacy-industrial,Emissions reporting,EDI hub;Legacy TMS;Spreadsheet planning,13.7,active,,41000,92.2,2025-07-27,50
+A0428,Kroonsandhaulage,kroonsandhaulage.example,Logistics,Freight forwarding,488510,129,DE,BY,Family-owned,Traditional,Load consolidation,Cloud TMS;Legacy TMS;Spreadsheet planning,8.9,churned,No value,28200,,2026-02-02,57
+A0429,Rivalagofreight,rivalagofreight.example,Logistics,Parcel delivery,492110,2279,DE,BY,Public,Traditional,Route planning,EDI hub;Legacy TMS;Telematics,12.7,active,,976800,125.6,2026-07-16,67
+A0431,Rijtesspedition,rijtesspedition.example,Logistics,Road haulage,484121,2800,GB,ENG,Series B,Traditional,Emissions reporting,Legacy TMS;Spreadsheet planning,10.4,active,,337100,103.1,2026-05-24,160
+A0434,Waldrijfreight,waldrijfreight.example,Retail,Grocery distribution,424410,1739,NL,NH,PE-backed,Digital-native,Load consolidation,Spreadsheet planning,12.6,active,,704200,118.9,2025-07-16,134
+A0435,Oostwaldcargo,oostwaldcargo.example,Logistics,Cold chain,493120,257,DE,BY,Family-owned,Traditional,Carrier tendering,Legacy TMS;Telematics,29.1,active,,169400,132.9,2025-12-14,66
+A0436,Rijmarspedition,rijmarspedition.example,Manufacturing,Building materials,327390,1017,DE,BY,PE-backed,Legacy-industrial,Emissions reporting,Cloud TMS,11.9,churned,Champion left,554500,,2025-06-26,98
+A0438,Fjordstadlines,fjordstadlines.example,Logistics,Freight forwarding,488510,593,NL,ZH,Public,Traditional,Load consolidation,Legacy TMS;Telematics,7.3,active,,173700,128.3,2026-04-10,71
+A0439,Waldstadlogistik,waldstadlogistik.example,Manufacturing,Building materials,327390,325,NL,ZH,Series B,Traditional,Emissions reporting,EDI hub;Legacy TMS;Telematics,25.5,active,,118500,124.5,2026-02-15,41
+A0442,Lindteslogistik,lindteslogistik.example,Logistics,Cold chain,493120,10174,GB,ENG,PE-backed,Traditional,Route planning,Cloud TMS;Spreadsheet planning,7.1,active,,1934700,123.7,2025-08-01,163
+A0443,Rivamontlogistik,rivamontlogistik.example,Logistics,Road haulage,484121,109,ES,CT,Family-owned,Traditional,Load consolidation,Legacy TMS,7.7,active,,29000,104.2,2025-06-17,57
+A0447,Veldornspedition,veldornspedition.example,Retail,Grocery distribution,424410,215,GB,ENG,Public,Digital-native,Route planning,Spreadsheet planning,5.8,active,,65200,123.9,2025-05-31,42
+A0448,Tesrijshipping,tesrijshipping.example,Logistics,Road haulage,484121,185,DE,HH,Family-owned,Legacy-industrial,Load consolidation,Cloud TMS;EDI hub;Telematics,29.8,active,,38800,111.2,2026-04-13,33
+A0449,Lagostadlogistik,lagostadlogistik.example,Logistics,Cold chain,493120,299,NL,NH,Series B,Legacy-industrial,Emissions reporting,Legacy TMS;Telematics,5.7,active,,117300,124.7,2025-09-21,98
+A0452,Montlindfreight,montlindfreight.example,Manufacturing,Building materials,327390,116,DE,HH,Public,Legacy-industrial,Load consolidation,Cloud TMS;EDI hub,24.1,active,,35400,91.2,2026-08-28,43
+A0453,Stadrivashipping,stadrivashipping.example,Logistics,Freight forwarding,488510,1979,ES,MD,Public,Traditional,Route planning,EDI hub;Spreadsheet planning;Telematics,24.6,active,,1107500,132.1,2026-04-10,81
+A0454,Vrachoostlines,vrachoostlines.example,Logistics,Cold chain,493120,557,NL,ZH,Public,Digital-native,Load consolidation,Telematics,17.9,active,,351800,129.7,2025-02-05,56
+A0455,Dornlindlines,dornlindlines.example,Logistics,Cold chain,493120,2276,DE,NW,Series B,Traditional,Load consolidation,Telematics,11.3,active,,2178500,126.6,2025-07-21,100
+A0456,Lagorijlogistik,lagorijlogistik.example,Retail,Grocery distribution,424410,758,FR,ARA,Series B,Traditional,Route planning,EDI hub,29.5,active,,264800,127.1,2025-07-30,61
+A0458,Fjordvelcargo,fjordvelcargo.example,Logistics,Freight forwarding,488510,644,FR,ARA,PE-backed,AI-native,Route planning,Legacy TMS;Telematics,4.7,active,,750500,138.0,2025-04-09,90
+A0460,Rivamarhaulage,rivamarhaulage.example,Logistics,Road haulage,484121,600,DE,BY,Series B,Traditional,Emissions reporting,EDI hub;Spreadsheet planning;Telematics,23.8,active,,109500,104.7,2026-03-08,65
+A0462,Marlindlogistik,marlindlogistik.example,Retail,Grocery distribution,424410,208,DE,HH,Series B,Legacy-industrial,Load consolidation,Spreadsheet planning;Telematics,15.3,active,,138300,124.0,2026-06-29,89
+A0463,Marportolines,marportolines.example,Logistics,Freight forwarding,488510,6154,DE,NW,PE-backed,Traditional,Route planning,Legacy TMS,10.7,active,,855000,109.7,2026-05-16,193
+A0464,Oostdornhaulage,oostdornhaulage.example,Logistics,Cold chain,493120,148,FR,ARA,Family-owned,Traditional,Emissions reporting,Legacy TMS;Spreadsheet planning,23.2,active,,51200,106.2,2026-03-22,146
+A0467,Waldstadlines,waldstadlines.example,Logistics,Cold chain,493120,207,FR,IDF,Public,Legacy-industrial,Emissions reporting,EDI hub;Spreadsheet planning,29.3,active,,44300,120.5,2024-10-12,47
+A0469,Rijoostcargo,rijoostcargo.example,Retail,Grocery distribution,424410,6457,DE,NW,Public,AI-native,Emissions reporting,EDI hub;Legacy TMS;Telematics,19.5,active,,1790400,114.8,2026-04-07,149
+A0470,Waldvelspedition,waldvelspedition.example,Logistics,Cold chain,493120,263,FR,IDF,Series B,Traditional,Load consolidation,Legacy TMS,30.6,active,,214100,124.9,2025-02-24,54
+A0471,Teswaldcargo,teswaldcargo.example,Retail,Grocery distribution,424410,197,PL,MZ,Family-owned,Traditional,Route planning,EDI hub;Spreadsheet planning;Telematics,27.8,active,,89800,118.2,2026-04-25,56
+A0472,Montlagolines,montlagolines.example,Logistics,Road haulage,484121,1277,DE,BY,Family-owned,AI-native,Route planning,Cloud TMS;Spreadsheet planning;Telematics,12.6,active,,530600,128.4,2026-10-22,114
+A0475,Vrachsandhaulage,vrachsandhaulage.example,Manufacturing,Building materials,327390,920,ES,MD,Series B,Traditional,Emissions reporting,Legacy TMS,10.3,churned,Went out of business,218000,,2025-08-18,55
+A0477,Berglindshipping,berglindshipping.example,Logistics,Parcel delivery,492110,782,ES,CT,Public,Traditional,Emissions reporting,Cloud TMS,5.1,active,,129600,102.3,2026-05-06,107
+A0478,Marlindhaulage,marlindhaulage.example,Manufacturing,Building materials,327390,977,GB,ENG,PE-backed,Traditional,Route planning,Cloud TMS;EDI hub;Telematics,30.8,active,,264100,133.3,2026-05-28,53
+A0479,Holmfjordhaulage,holmfjordhaulage.example,Logistics,Cold chain,493120,2255,PL,MZ,PE-backed,Digital-native,Carrier tendering,Cloud TMS,8.4,active,,337300,115.5,2026-06-26,88
+A0484,Tesmontfreight,tesmontfreight.example,Logistics,Road haulage,484121,382,NL,ZH,Series B,Legacy-industrial,Route planning,Cloud TMS;Legacy TMS;Telematics,30.0,active,,142900,126.0,2026-09-03,76
+A0485,Velfjordhaulage,velfjordhaulage.example,Logistics,Parcel delivery,492110,4327,NL,NH,Public,Digital-native,Load consolidation,Spreadsheet planning,20.4,active,,1343500,117.2,2026-02-14,161
+A0488,Rijlindlines,rijlindlines.example,Logistics,Cold chain,493120,8321,ES,MD,Public,Digital-native,Route planning,Spreadsheet planning;Telematics,18.9,active,,5279500,125.1,2025-12-18,118
+A0489,Montberglines,montberglines.example,Logistics,Freight forwarding,488510,117,DE,NW,PE-backed,Legacy-industrial,Route planning,Cloud TMS;Legacy TMS;Telematics,14.6,active,,20700,113.5,2025-01-12,61
+A0491,Oostportofreight,oostportofreight.example,Retail,Grocery distribution,424410,350,FR,IDF,Public,Legacy-industrial,Route planning,Legacy TMS;Telematics,27.3,active,,57600,123.1,2026-09-14,33
+A0492,Veltesspedition,veltesspedition.example,Logistics,Cold chain,493120,1981,NL,ZH,Series B,Traditional,Route planning,Cloud TMS;EDI hub;Spreadsheet planning,6.6,active,,391600,131.2,2025-07-14,105
+A0494,Dornportolines,dornportolines.example,Logistics,Cold chain,493120,768,GB,ENG,Series B,Legacy-industrial,Load consolidation,Legacy TMS;Spreadsheet planning;Telematics,11.5,active,,182700,130.6,2025-12-05,32
+A0499,Waldsandhaulage,waldsandhaulage.example,Retail,Grocery distribution,424410,431,FR,IDF,PE-backed,Traditional,Route planning,EDI hub;Legacy TMS;Telematics,6.7,active,,193600,123.8,2025-07-31,58
+A0501,Portomontfreight,portomontfreight.example,Logistics,Parcel delivery,492110,2361,PL,MZ,PE-backed,Traditional,Route planning,Spreadsheet planning;Telematics,31.1,active,,896200,122.4,2026-08-24,103
+A0503,Montlagofreight,montlagofreight.example,Manufacturing,Building materials,327390,417,FR,IDF,PE-backed,Traditional,Route planning,Cloud TMS;EDI hub;Legacy TMS,17.9,active,,178000,117.5,2025-03-05,22
+A0504,Lindmarcargo,lindmarcargo.example,Logistics,Parcel delivery,492110,1329,NL,ZH,Series B,Traditional,Route planning,Cloud TMS,26.5,active,,185900,110.4,2026-11-06,145
+A0506,Brugrivafreight,brugrivafreight.example,Logistics,Cold chain,493120,548,DE,NW,Public,Traditional,Route planning,Legacy TMS;Spreadsheet planning;Telematics,25.7,active,,154200,126.5,2026-09-12,49
+A0507,Rijsandhaulage,rijsandhaulage.example,Logistics,Freight forwarding,488510,725,ES,CT,Series B,Digital-native,Carrier tendering,Cloud TMS,27.4,active,,207100,122.9,2025-07-02,54
+A0508,Bergvelhaulage,bergvelhaulage.example,Logistics,Cold chain,493120,111,GB,ENG,Public,Legacy-industrial,Route planning,Telematics,19.0,active,,75200,116.5,2025-04-18,49
+A0511,Veloostlogistik,veloostlogistik.example,Logistics,Freight forwarding,488510,817,GB,ENG,Public,Legacy-industrial,Carrier tendering,EDI hub,14.5,active,,336700,116.8,2026-02-11,80
+A0512,Oostholmhaulage,oostholmhaulage.example,Logistics,Freight forwarding,488510,404,ES,MD,Family-owned,Legacy-industrial,Route planning,Telematics,23.2,active,,161200,118.5,2026-01-08,44
+A0513,Velkroonshipping,velkroonshipping.example,Retail,Grocery distribution,424410,279,GB,ENG,Family-owned,AI-native,Carrier tendering,Cloud TMS;Legacy TMS,31.1,active,,73300,131.4,2024-08-23,42
+A0516,Fjordsandhaulage,fjordsandhaulage.example,Retail,Grocery distribution,424410,124,DE,HH,PE-backed,Digital-native,Route planning,Cloud TMS;Telematics,24.6,active,,32200,109.2,2026-07-07,58
+A0517,Montrivafreight,montrivafreight.example,Logistics,Cold chain,493120,4898,FR,ARA,Series B,Traditional,Load consolidation,Cloud TMS;Legacy TMS;Spreadsheet planning,26.2,active,,1072400,124.3,2026-06-07,107
+A0525,Lagorijspedition,lagorijspedition.example,Retail,Grocery distribution,424410,247,PL,MZ,Public,Legacy-industrial,Carrier tendering,Cloud TMS;EDI hub;Spreadsheet planning,11.1,active,,265900,122.5,2025-04-19,67
+A0526,Rijfjordfreight,rijfjordfreight.example,Logistics,Parcel delivery,492110,10296,DE,BY,Public,Legacy-industrial,Carrier tendering,Cloud TMS;Legacy TMS;Telematics,20.6,active,,2220100,109.5,2025-10-11,72
+A0528,Brugvellines,brugvellines.example,Logistics,Freight forwarding,488510,438,ES,MD,Family-owned,Traditional,Emissions reporting,Cloud TMS;EDI hub;Telematics,9.3,active,,67100,118.5,2026-07-02,48
+A0529,Holmberghaulage,holmberghaulage.example,Logistics,Road haulage,484121,776,NL,ZH,Series B,Digital-native,Route planning,EDI hub;Legacy TMS;Spreadsheet planning,17.4,churned,Champion left,252500,,2026-03-28,39
+A0532,Marveltransport,marveltransport.example,Manufacturing,Building materials,327390,584,NL,NH,Family-owned,Traditional,Route planning,Telematics,10.3,active,,195900,114.8,2026-11-22,99
+A0533,Vellagolines,vellagolines.example,Retail,Grocery distribution,424410,351,DE,NW,Family-owned,Traditional,Carrier tendering,EDI hub,13.4,active,,96500,135.1,2026-10-24,42
+A0534,Fjordrivafreight,fjordrivafreight.example,Logistics,Parcel delivery,492110,111,FR,ARA,Series B,Traditional,Route planning,EDI hub;Legacy TMS;Spreadsheet planning,13.6,active,,49000,108.2,2025-11-20,51
+A0539,Montstadlines,montstadlines.example,Logistics,Freight forwarding,488510,1167,PL,MZ,Series B,Traditional,Route planning,Legacy TMS;Spreadsheet planning,6.9,active,,218300,116.1,2026-03-01,98
+A0540,Rivavrachcargo,rivavrachcargo.example,Retail,Grocery distribution,424410,1937,FR,IDF,Public,Legacy-industrial,Load consolidation,Telematics,6.5,churned,Champion left,282400,,2025-01-23,139
+A0544,Rivadorncargo,rivadorncargo.example,Manufacturing,Building materials,327390,303,PL,MZ,Public,Traditional,Carrier tendering,Legacy TMS;Spreadsheet planning,25.4,active,,78400,105.3,2025-05-14,80
+A0548,Vrachholmhaulage,vrachholmhaulage.example,Logistics,Parcel delivery,492110,274,ES,CT,Public,Legacy-industrial,Emissions reporting,Telematics,12.5,active,,58000,113.7,2026-11-20,81
+A0549,Velmarshipping,velmarshipping.example,Logistics,Road haulage,484121,201,DE,NW,Family-owned,Traditional,Carrier tendering,Legacy TMS,25.0,active,,83700,120.7,2026-04-29,62
+A0550,Fjordoosthaulage,fjordoosthaulage.example,Logistics,Freight forwarding,488510,266,FR,ARA,Public,AI-native,Load consolidation,Legacy TMS,24.8,active,,67100,123.5,2026-07-11,36
+A0553,Rivarijhaulage,rivarijhaulage.example,Logistics,Cold chain,493120,426,DE,HH,Series B,Traditional,Emissions reporting,Legacy TMS,23.2,active,,53500,122.2,2026-03-12,57
+A0557,Rivalagohaulage,rivalagohaulage.example,Logistics,Cold chain,493120,2869,FR,IDF,Series B,Digital-native,Load consolidation,Cloud TMS;Spreadsheet planning,12.3,active,,1733200,125.1,2025-08-02,161
+A0561,Tesfjordcargo,tesfjordcargo.example,Logistics,Freight forwarding,488510,6083,NL,NH,Public,Legacy-industrial,Emissions reporting,Cloud TMS;EDI hub;Telematics,14.7,active,,717200,114.0,2026-10-08,181
+A0563,Sandfjordcargo,sandfjordcargo.example,Retail,Grocery distribution,424410,164,DE,NW,Public,Traditional,Emissions reporting,Cloud TMS;Legacy TMS,24.8,active,,35300,107.9,2024-12-06,42
+A0564,Lagosandhaulage,lagosandhaulage.example,Logistics,Road haulage,484121,729,DE,HH,PE-backed,Traditional,Load consolidation,Spreadsheet planning,28.6,active,,241800,127.2,2026-01-01,65
+A0566,Marlagospedition,marlagospedition.example,Logistics,Road haulage,484121,9620,GB,ENG,PE-backed,Traditional,Route planning,EDI hub;Spreadsheet planning;Telematics,13.9,active,,2348500,120.3,2026-05-11,121
+A0568,Linddornlogistik,linddornlogistik.example,Logistics,Freight forwarding,488510,492,PL,MZ,Family-owned,Traditional,Load consolidation,EDI hub;Legacy TMS;Telematics,30.4,active,,99500,125.2,2025-07-20,48
+A0569,Holmbrugshipping,holmbrugshipping.example,Logistics,Parcel delivery,492110,806,NL,NH,PE-backed,Traditional,Load consolidation,Telematics,20.6,active,,154000,129.5,2026-03-28,57

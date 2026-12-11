@@ -1,0 +1,181 @@
+prospect_id,company,domain,industry,sub_industry,naics,employees,country,state,funding_stage,company_type,use_case,tech_stack,gtm_share_pct,engagement
+P0001,Stadteshaulage,stadteshaulage.example,Logistics,Road haulage,484121,399,PL,MZ,Series B,Traditional,Route planning,Cloud TMS;Legacy TMS;Telematics,24.3,low
+P0002,Waldlindhaulage,waldlindhaulage.example,Logistics,Parcel delivery,492110,426,DE,NW,Family-owned,Digital-native,Emissions reporting,Spreadsheet planning,15.3,low
+P0003,Holmmarhaulage,holmmarhaulage.example,Retail,Grocery distribution,424410,2816,PL,MZ,Series B,Legacy-industrial,Route planning,Spreadsheet planning,28.2,
+P0004,Sandkroonlines,sandkroonlines.example,Retail,Grocery distribution,424410,188,PL,MZ,Public,Traditional,Route planning,Cloud TMS;Legacy TMS,5.4,
+P0005,Bergkrooncargo,bergkrooncargo.example,Logistics,Cold chain,493120,457,ES,MD,Series B,Traditional,Route planning,Telematics,10.6,high
+P0006,Lindbruglogistik,lindbruglogistik.example,Manufacturing,Building materials,327390,3801,NL,ZH,Family-owned,Traditional,Load consolidation,EDI hub;Spreadsheet planning,23.4,low
+P0007,Marteslogistik,marteslogistik.example,Logistics,Road haulage,484121,110,NL,ZH,Public,Digital-native,Load consolidation,EDI hub;Legacy TMS;Spreadsheet planning,26.3,low
+P0008,Vrachvellogistik,vrachvellogistik.example,Logistics,Road haulage,484121,163,DE,NW,Series B,Traditional,Emissions reporting,Cloud TMS;EDI hub,22.0,
+P0009,Tesholmhaulage,tesholmhaulage.example,Logistics,Cold chain,493120,602,DE,BY,Family-owned,Legacy-industrial,Carrier tendering,EDI hub;Legacy TMS,28.2,low
+P0010,Vrachlindhaulage,vrachlindhaulage.example,Logistics,Cold chain,493120,533,NL,NH,Public,Digital-native,Route planning,EDI hub;Legacy TMS;Spreadsheet planning,4.7,high
+P0011,Brugsandhaulage,brugsandhaulage.example,Retail,Grocery distribution,424410,126,ES,CT,Public,Legacy-industrial,Carrier tendering,EDI hub;Legacy TMS;Telematics,24.1,low
+P0012,Rijmonthaulage,rijmonthaulage.example,Logistics,Cold chain,493120,5861,FR,ARA,Family-owned,Digital-native,Route planning,EDI hub;Legacy TMS;Spreadsheet planning,20.7,low
+P0013,Lagokroonfreight,lagokroonfreight.example,Logistics,Freight forwarding,488510,165,PL,MZ,Series B,Digital-native,Route planning,Legacy TMS;Spreadsheet planning;Telematics,21.0,low
+P0014,Stadsandfreight,stadsandfreight.example,Logistics,Cold chain,493120,496,DE,BY,Series B,Traditional,Load consolidation,Cloud TMS;EDI hub;Spreadsheet planning,19.5,
+P0015,Sandvrachhaulage,sandvrachhaulage.example,Manufacturing,Building materials,327390,102,GB,ENG,PE-backed,Digital-native,Emissions reporting,EDI hub;Spreadsheet planning,12.2,high
+P0016,Sanddornfreight,sanddornfreight.example,Manufacturing,Building materials,327390,6195,FR,ARA,Family-owned,Digital-native,Emissions reporting,Cloud TMS;Legacy TMS;Spreadsheet planning,21.2,
+P0017,Oosttescargo,oosttescargo.example,Retail,Grocery distribution,424410,163,NL,NH,PE-backed,Legacy-industrial,Carrier tendering,Cloud TMS,6.8,
+P0018,Martesfreight,martesfreight.example,Logistics,Freight forwarding,488510,4431,ES,MD,Series B,Digital-native,Route planning,Cloud TMS;Spreadsheet planning;Telematics,24.1,
+P0019,Holmmontfreight,holmmontfreight.example,Retail,Grocery distribution,424410,155,FR,ARA,Public,Legacy-industrial,Route planning,Telematics,21.4,high
+P0020,Holmdornlogistik,holmdornlogistik.example,Logistics,Freight forwarding,488510,2634,DE,HH,Family-owned,AI-native,Carrier tendering,Cloud TMS;Legacy TMS;Spreadsheet planning,8.7,low
+P0021,Rijstadspedition,rijstadspedition.example,Logistics,Freight forwarding,488510,1227,GB,ENG,Series B,Traditional,Route planning,Cloud TMS;Spreadsheet planning,11.9,low
+P0022,Rivasandshipping,rivasandshipping.example,Logistics,Freight forwarding,488510,1274,DE,BY,Public,Traditional,Carrier tendering,Cloud TMS;Legacy TMS,8.2,low
+P0023,Holmtesspedition,holmtesspedition.example,Retail,Grocery distribution,424410,3740,DE,BY,Series B,Digital-native,Load consolidation,Legacy TMS,13.9,high
+P0024,Marmonttransport,marmonttransport.example,Logistics,Parcel delivery,492110,2697,DE,NW,Family-owned,Traditional,Emissions reporting,Spreadsheet planning,31.4,
+P0025,Waldstadshipping,waldstadshipping.example,Logistics,Road haulage,484121,5380,NL,ZH,PE-backed,Traditional,Carrier tendering,EDI hub;Spreadsheet planning;Telematics,29.2,
+P0026,Rijlindtransport,rijlindtransport.example,Logistics,Freight forwarding,488510,144,FR,ARA,PE-backed,Legacy-industrial,Load consolidation,Cloud TMS;Legacy TMS;Spreadsheet planning,23.5,high
+P0027,Brugveltransport,brugveltransport.example,Logistics,Cold chain,493120,360,DE,BY,Public,Legacy-industrial,Route planning,Spreadsheet planning;Telematics,18.6,low
+P0028,Portorivalines,portorivalines.example,Logistics,Freight forwarding,488510,679,DE,HH,Series B,Traditional,Route planning,Cloud TMS;EDI hub;Spreadsheet planning,10.4,high
+P0029,Portorijhaulage,portorijhaulage.example,Logistics,Road haulage,484121,249,DE,HH,Public,Legacy-industrial,Emissions reporting,EDI hub;Telematics,4.2,high
+P0030,Lindtesshipping,lindtesshipping.example,Logistics,Road haulage,484121,359,DE,HH,Series B,Traditional,Load consolidation,Cloud TMS;EDI hub,21.4,low
+P0031,Dornmontshipping,dornmontshipping.example,Logistics,Freight forwarding,488510,324,PL,MZ,Public,Legacy-industrial,Load consolidation,EDI hub,4.3,high
+P0032,Berglindlogistik,berglindlogistik.example,Retail,Grocery distribution,424410,130,NL,ZH,Family-owned,Traditional,Load consolidation,Cloud TMS,25.3,low
+P0033,Tesvrachlines,tesvrachlines.example,Retail,Grocery distribution,424410,759,DE,NW,Family-owned,Legacy-industrial,Route planning,Cloud TMS;Spreadsheet planning,18.0,high
+P0034,Rivarijlogistik,rivarijlogistik.example,Logistics,Cold chain,493120,967,FR,ARA,PE-backed,Digital-native,Load consolidation,Legacy TMS;Spreadsheet planning,19.1,high
+P0035,Vellindlines,vellindlines.example,Logistics,Freight forwarding,488510,1577,PL,MZ,Series B,Traditional,Route planning,Cloud TMS;Legacy TMS,21.8,
+P0036,Brugfjordfreight,brugfjordfreight.example,Retail,Grocery distribution,424410,4929,FR,IDF,Series B,Traditional,Route planning,Spreadsheet planning,26.7,low
+P0037,Marsandtransport,marsandtransport.example,Logistics,Parcel delivery,492110,327,ES,CT,Series B,Legacy-industrial,Load consolidation,Cloud TMS;EDI hub;Telematics,9.7,high
+P0038,Vrachsandcargo,vrachsandcargo.example,Logistics,Road haulage,484121,201,DE,NW,Series B,Digital-native,Route planning,EDI hub;Telematics,28.8,
+P0039,Tesrijlogistik,tesrijlogistik.example,Retail,Grocery distribution,424410,1765,ES,CT,Family-owned,Traditional,Emissions reporting,Legacy TMS;Spreadsheet planning;Telematics,26.5,low
+P0040,Teslindfreight,teslindfreight.example,Logistics,Cold chain,493120,457,DE,NW,PE-backed,Traditional,Route planning,Telematics,9.0,high
+P0041,Teslagospedition,teslagospedition.example,Logistics,Parcel delivery,492110,461,DE,NW,Family-owned,Traditional,Carrier tendering,Cloud TMS;Legacy TMS;Telematics,5.6,
+P0042,Velholmfreight,velholmfreight.example,Logistics,Road haulage,484121,11314,NL,NH,Series B,Traditional,Route planning,Legacy TMS,17.7,low
+P0043,Marsandcargo,marsandcargo.example,Retail,Grocery distribution,424410,9958,DE,NW,Public,Legacy-industrial,Emissions reporting,Cloud TMS,14.0,low
+P0044,Rivavelcargo,rivavelcargo.example,Logistics,Parcel delivery,492110,290,FR,IDF,PE-backed,Legacy-industrial,Carrier tendering,Legacy TMS;Spreadsheet planning;Telematics,8.5,low
+P0045,Stadholmlines,stadholmlines.example,Manufacturing,Building materials,327390,114,NL,NH,Public,Legacy-industrial,Load consolidation,Spreadsheet planning,8.6,high
+P0046,Waldportofreight,waldportofreight.example,Logistics,Road haulage,484121,2819,DE,NW,Public,Digital-native,Carrier tendering,Cloud TMS,12.4,
+P0047,Tesfjordshipping,tesfjordshipping.example,Logistics,Freight forwarding,488510,623,DE,BY,Series B,Traditional,Route planning,Legacy TMS,19.5,high
+P0048,Rivamarlogistik,rivamarlogistik.example,Logistics,Parcel delivery,492110,1481,DE,HH,PE-backed,Traditional,Route planning,Cloud TMS;EDI hub;Spreadsheet planning,28.3,low
+P0049,Rijlindhaulage,rijlindhaulage.example,Logistics,Freight forwarding,488510,564,DE,NW,PE-backed,Legacy-industrial,Emissions reporting,Cloud TMS;EDI hub;Spreadsheet planning,25.7,low
+P0050,Rivarijlines,rivarijlines.example,Retail,Grocery distribution,424410,1043,NL,NH,Series B,Legacy-industrial,Carrier tendering,Legacy TMS;Spreadsheet planning;Telematics,19.7,low
+P0051,Lindbruglines,lindbruglines.example,Logistics,Freight forwarding,488510,1181,NL,NH,PE-backed,Legacy-industrial,Route planning,EDI hub;Telematics,24.8,high
+P0052,Stadtescargo,stadtescargo.example,Logistics,Road haulage,484121,134,ES,CT,PE-backed,Traditional,Load consolidation,Cloud TMS,9.8,low
+P0053,Waldlindfreight,waldlindfreight.example,Logistics,Road haulage,484121,454,PL,MZ,PE-backed,Traditional,Load consolidation,EDI hub;Legacy TMS;Spreadsheet planning,18.2,low
+P0054,Montrivahaulage,montrivahaulage.example,Logistics,Cold chain,493120,457,FR,IDF,Series B,Traditional,Route planning,Telematics,24.2,high
+P0055,Marbergcargo,marbergcargo.example,,,,,,,,,,,,low
+P0056,Marvrachcargo,marvrachcargo.example,Logistics,Parcel delivery,492110,665,ES,CT,Series B,Traditional,Emissions reporting,Cloud TMS;Legacy TMS,31.5,
+P0057,Kroonmonthaulage,kroonmonthaulage.example,Logistics,Freight forwarding,488510,4049,PL,MZ,PE-backed,Traditional,Load consolidation,Legacy TMS;Telematics,16.1,low
+P0058,Sandwaldshipping,sandwaldshipping.example,Logistics,Cold chain,493120,1710,PL,MZ,Family-owned,Legacy-industrial,Load consolidation,Cloud TMS;EDI hub,23.4,high
+P0059,Brugstadfreight,brugstadfreight.example,Logistics,Freight forwarding,488510,176,GB,ENG,Public,Digital-native,Route planning,EDI hub;Legacy TMS;Spreadsheet planning,10.2,
+P0060,Bergvellogistik,bergvellogistik.example,Retail,Grocery distribution,424410,6536,DE,BY,Public,Traditional,Load consolidation,Cloud TMS;Legacy TMS,7.2,high
+P0061,Rijoostfreight,rijoostfreight.example,Retail,Grocery distribution,424410,287,DE,NW,PE-backed,AI-native,Route planning,Spreadsheet planning,8.1,low
+P0062,Tesberglogistik,tesberglogistik.example,Logistics,Road haulage,484121,606,DE,HH,Family-owned,Traditional,Carrier tendering,Spreadsheet planning,22.3,
+P0063,Rijmarcargo,rijmarcargo.example,Retail,Grocery distribution,424410,387,DE,BY,Series B,Legacy-industrial,Carrier tendering,Legacy TMS,5.1,low
+P0064,Kroonvrachcargo,kroonvrachcargo.example,Logistics,Cold chain,493120,7499,NL,ZH,Public,Digital-native,Emissions reporting,EDI hub;Telematics,10.3,low
+P0065,Holmrijcargo,holmrijcargo.example,Logistics,Freight forwarding,488510,190,DE,NW,PE-backed,Legacy-industrial,Emissions reporting,Cloud TMS;EDI hub;Spreadsheet planning,31.0,
+P0066,Sandlindlines,sandlindlines.example,Logistics,Cold chain,493120,2213,GB,ENG,PE-backed,Digital-native,Carrier tendering,EDI hub,19.9,low
+P0067,Stadoostcargo,stadoostcargo.example,Logistics,Road haulage,484121,202,GB,ENG,PE-backed,Traditional,Load consolidation,Cloud TMS;EDI hub,21.7,
+P0068,Marwaldhaulage,marwaldhaulage.example,Logistics,Freight forwarding,488510,581,NL,NH,Series B,Legacy-industrial,Route planning,Legacy TMS;Spreadsheet planning,27.1,low
+P0069,Brugportohaulage,brugportohaulage.example,Logistics,Cold chain,493120,457,ES,CT,Series B,Traditional,Route planning,Telematics,6.5,high
+P0070,Brugmontlines,brugmontlines.example,Manufacturing,Building materials,327390,258,FR,ARA,PE-backed,Traditional,Carrier tendering,Legacy TMS;Spreadsheet planning,18.2,low
+P0071,Oostbruglogistik,oostbruglogistik.example,Logistics,Road haulage,484121,430,NL,NH,PE-backed,Legacy-industrial,Route planning,Cloud TMS;EDI hub;Legacy TMS,24.8,low
+P0072,Vrachstadlines,vrachstadlines.example,Logistics,Cold chain,493120,244,NL,NH,Public,Traditional,Carrier tendering,EDI hub;Spreadsheet planning;Telematics,7.5,
+P0073,Rivasandfreight,rivasandfreight.example,Manufacturing,Building materials,327390,1378,FR,IDF,Family-owned,Digital-native,Load consolidation,Cloud TMS;Telematics,22.0,low
+P0074,Rijoosttransport,rijoosttransport.example,Logistics,Road haulage,484121,7422,DE,HH,Public,Traditional,Carrier tendering,EDI hub;Legacy TMS;Spreadsheet planning,25.0,low
+P0075,Rijkrooncargo,rijkrooncargo.example,Logistics,Road haulage,484121,11770,GB,ENG,Series B,Traditional,Load consolidation,EDI hub;Legacy TMS;Telematics,27.3,high
+P0076,Oostvellogistik,oostvellogistik.example,Logistics,Road haulage,484121,408,ES,CT,Series B,Traditional,Route planning,Spreadsheet planning;Telematics,22.5,
+P0077,Lindholmfreight,lindholmfreight.example,Logistics,Road haulage,484121,140,NL,NH,Family-owned,Traditional,Carrier tendering,EDI hub;Telematics,7.6,
+P0078,Lindwaldlines,lindwaldlines.example,Logistics,Road haulage,484121,942,FR,ARA,Series B,Legacy-industrial,Load consolidation,EDI hub;Telematics,11.5,high
+P0079,Portovrachcargo,portovrachcargo.example,Logistics,Parcel delivery,492110,429,ES,MD,Public,Traditional,Load consolidation,Legacy TMS;Spreadsheet planning,13.4,high
+P0080,Tesberglines,tesberglines.example,Logistics,Parcel delivery,492110,737,PL,MZ,PE-backed,Traditional,Carrier tendering,Cloud TMS,6.3,low
+P0081,Lagoportohaulage,lagoportohaulage.example,Logistics,Cold chain,493120,457,NL,ZH,Public,Traditional,Route planning,Telematics,19.7,high
+P0082,Stadlagologistik,stadlagologistik.example,Retail,Grocery distribution,424410,358,DE,BY,Series B,Digital-native,Route planning,Cloud TMS;Telematics,22.7,low
+P0083,Teslagotransport,teslagotransport.example,Logistics,Cold chain,493120,1059,ES,CT,Series B,Traditional,Carrier tendering,Telematics,13.4,low
+P0084,Rijtesfreight,rijtesfreight.example,Logistics,Cold chain,493120,3091,ES,MD,PE-backed,Digital-native,Carrier tendering,EDI hub;Legacy TMS;Spreadsheet planning,26.5,low
+P0085,Sandlindshipping,sandlindshipping.example,Logistics,Parcel delivery,492110,1078,NL,ZH,Public,Traditional,Carrier tendering,Cloud TMS;Legacy TMS;Spreadsheet planning,25.0,low
+P0086,Lagovelspedition,lagovelspedition.example,Logistics,Cold chain,493120,9764,DE,HH,PE-backed,Digital-native,Load consolidation,Cloud TMS,12.0,
+P0087,Teslindhaulage,teslindhaulage.example,Logistics,Parcel delivery,492110,305,DE,HH,PE-backed,Legacy-industrial,Emissions reporting,Cloud TMS,28.7,
+P0088,Rivastadcargo,rivastadcargo.example,Logistics,Freight forwarding,488510,3197,NL,ZH,Series B,Digital-native,Route planning,EDI hub;Spreadsheet planning,4.4,high
+P0089,Rijteslines,rijteslines.example,Manufacturing,Building materials,327390,378,PL,MZ,Series B,AI-native,Route planning,Cloud TMS;EDI hub;Spreadsheet planning,18.7,high
+P0090,Bergtesspedition,bergtesspedition.example,Logistics,Cold chain,493120,10968,FR,ARA,Series B,Traditional,Load consolidation,Cloud TMS;EDI hub,19.1,
+P0091,Lindtesspedition,lindtesspedition.example,Logistics,Road haulage,484121,523,PL,MZ,Family-owned,Traditional,Load consolidation,EDI hub;Spreadsheet planning,28.1,low
+P0092,Sandstadlines,sandstadlines.example,Logistics,Freight forwarding,488510,289,ES,MD,Public,Traditional,Route planning,EDI hub;Spreadsheet planning,30.6,high
+P0093,Rivateslogistik,rivateslogistik.example,Logistics,Cold chain,493120,126,DE,BY,PE-backed,Legacy-industrial,Emissions reporting,Cloud TMS,21.2,low
+P0094,Lagovellogistik,lagovellogistik.example,Logistics,Road haulage,484121,2286,GB,ENG,Family-owned,Legacy-industrial,Emissions reporting,Cloud TMS;Legacy TMS,12.2,
+P0095,Montrijcargo,montrijcargo.example,Logistics,Parcel delivery,492110,4127,ES,MD,Family-owned,Legacy-industrial,Load consolidation,Spreadsheet planning;Telematics,11.4,high
+P0096,Marstadtransport,marstadtransport.example,Logistics,Parcel delivery,492110,306,NL,ZH,Series B,Digital-native,Emissions reporting,Cloud TMS;Telematics,29.9,high
+P0097,Fjordwaldhaulage,fjordwaldhaulage.example,Logistics,Parcel delivery,492110,150,DE,NW,Series B,Traditional,Carrier tendering,Cloud TMS;Legacy TMS;Telematics,16.5,high
+P0098,Lagokroonhaulage,lagokroonhaulage.example,Logistics,Freight forwarding,488510,1382,NL,ZH,PE-backed,Traditional,Emissions reporting,Spreadsheet planning,26.8,high
+P0099,Brugmontlogistik,brugmontlogistik.example,Logistics,Road haulage,484121,1016,DE,NW,PE-backed,Traditional,Load consolidation,Spreadsheet planning,18.8,low
+P0100,Marmonthaulage,marmonthaulage.example,Logistics,Freight forwarding,488510,1262,NL,ZH,Family-owned,Legacy-industrial,Emissions reporting,Cloud TMS;Telematics,6.0,
+P0101,Sandmontfreight,sandmontfreight.example,Manufacturing,Building materials,327390,169,NL,ZH,PE-backed,Traditional,Route planning,Cloud TMS;Legacy TMS;Telematics,11.5,low
+P0102,Kroonoosthaulage,kroonoosthaulage.example,Retail,Grocery distribution,424410,1115,DE,HH,PE-backed,Traditional,Load consolidation,EDI hub,28.7,high
+P0103,Bergdorncargo,bergdorncargo.example,Logistics,Freight forwarding,488510,2983,DE,HH,Series B,Traditional,Emissions reporting,Cloud TMS;EDI hub;Legacy TMS,13.5,low
+P0104,Portofjordcargo,portofjordcargo.example,Logistics,Cold chain,493120,155,ES,MD,PE-backed,Legacy-industrial,Emissions reporting,EDI hub;Telematics,16.1,
+P0105,Bergmonthaulage,bergmonthaulage.example,Manufacturing,Building materials,327390,217,NL,ZH,Public,Traditional,Carrier tendering,Cloud TMS;Spreadsheet planning;Telematics,11.0,low
+P0106,Kroonbrughaulage,kroonbrughaulage.example,Manufacturing,Building materials,327390,136,DE,NW,Family-owned,Legacy-industrial,Route planning,Spreadsheet planning,31.1,
+P0107,Kroonstadcargo,kroonstadcargo.example,Logistics,Cold chain,493120,212,DE,NW,Family-owned,Traditional,Load consolidation,Legacy TMS,29.9,low
+P0108,Kroonportocargo,kroonportocargo.example,Retail,Grocery distribution,424410,8070,DE,NW,Family-owned,Legacy-industrial,Route planning,Cloud TMS;Legacy TMS;Spreadsheet planning,25.0,high
+P0109,Bergwaldlogistik,bergwaldlogistik.example,Retail,Grocery distribution,424410,6135,DE,HH,Public,Digital-native,Route planning,EDI hub,25.5,low
+P0110,Sandwaldfreight,sandwaldfreight.example,Logistics,Parcel delivery,492110,404,FR,IDF,PE-backed,Legacy-industrial,Carrier tendering,EDI hub,16.5,
+P0111,Lindkroonhaulage,lindkroonhaulage.example,Manufacturing,Building materials,327390,254,DE,NW,Series B,Traditional,Emissions reporting,EDI hub;Telematics,11.0,
+P0112,Montkrooncargo,montkrooncargo.example,Logistics,Cold chain,493120,8726,PL,MZ,Public,Traditional,Carrier tendering,Cloud TMS,9.5,
+P0113,Dornrijlogistik,dornrijlogistik.example,Logistics,Road haulage,484121,3018,DE,NW,PE-backed,Traditional,Emissions reporting,Cloud TMS;EDI hub;Spreadsheet planning,32.0,low
+P0114,Rivasandhaulage,rivasandhaulage.example,Retail,Grocery distribution,424410,153,DE,HH,Public,Digital-native,Carrier tendering,EDI hub;Legacy TMS;Spreadsheet planning,9.4,low
+P0115,Kroonteslogistik,kroonteslogistik.example,Manufacturing,Building materials,327390,207,NL,NH,PE-backed,Legacy-industrial,Emissions reporting,Cloud TMS;Legacy TMS;Telematics,26.3,
+P0116,Montportohaulage,montportohaulage.example,Manufacturing,Building materials,327390,106,PL,MZ,PE-backed,Traditional,Emissions reporting,Legacy TMS,24.8,high
+P0117,Vrachfjordcargo,vrachfjordcargo.example,,,,,,,,,,,,
+P0118,Bergoostlogistik,bergoostlogistik.example,Retail,Grocery distribution,424410,760,DE,BY,Public,Digital-native,Load consolidation,Telematics,7.9,high
+P0119,Portorivacargo,portorivacargo.example,Logistics,Parcel delivery,492110,102,NL,NH,Family-owned,Digital-native,Route planning,EDI hub;Telematics,25.4,high
+P0120,Teslagohaulage,teslagohaulage.example,Manufacturing,Building materials,327390,419,DE,HH,Public,Traditional,Carrier tendering,Telematics,30.1,
+P0121,Oostholmlogistik,oostholmlogistik.example,Logistics,Parcel delivery,492110,167,PL,MZ,PE-backed,Traditional,Emissions reporting,Legacy TMS,7.8,high
+P0122,Montwaldfreight,montwaldfreight.example,Logistics,Road haulage,484121,4683,ES,MD,Public,Traditional,Route planning,Cloud TMS;EDI hub;Spreadsheet planning,14.7,high
+P0123,Bergrijspedition,bergrijspedition.example,Logistics,Parcel delivery,492110,546,DE,BY,PE-backed,Traditional,Emissions reporting,EDI hub;Legacy TMS;Telematics,13.3,
+P0124,Lindsandshipping,lindsandshipping.example,Retail,Grocery distribution,424410,345,DE,NW,Series B,Digital-native,Carrier tendering,Legacy TMS;Telematics,9.4,low
+P0125,Velstadhaulage,velstadhaulage.example,Manufacturing,Building materials,327390,10352,FR,IDF,Series B,Traditional,Emissions reporting,Legacy TMS;Spreadsheet planning;Telematics,5.6,
+P0126,Waldsandlines,waldsandlines.example,Logistics,Road haulage,484121,117,DE,NW,Family-owned,Legacy-industrial,Carrier tendering,EDI hub;Spreadsheet planning,17.3,
+P0127,Waldoostshipping,waldoostshipping.example,,,,,,,,,,,,high
+P0128,Lagomontfreight,lagomontfreight.example,Logistics,Cold chain,493120,2281,NL,ZH,PE-backed,Traditional,Load consolidation,Cloud TMS;EDI hub;Telematics,27.4,low
+P0129,Lindrijshipping,lindrijshipping.example,Retail,Grocery distribution,424410,282,PL,MZ,Family-owned,Traditional,Carrier tendering,Cloud TMS;Legacy TMS,14.1,high
+P0130,Martesshipping,martesshipping.example,Manufacturing,Building materials,327390,4849,NL,ZH,Family-owned,Traditional,Emissions reporting,Legacy TMS;Spreadsheet planning,27.6,
+P0131,Montlindlines,montlindlines.example,Logistics,Freight forwarding,488510,1412,FR,ARA,Family-owned,Traditional,Emissions reporting,Legacy TMS,31.4,high
+P0132,Waldrivalogistik,waldrivalogistik.example,Retail,Grocery distribution,424410,230,NL,NH,Public,Legacy-industrial,Carrier tendering,Spreadsheet planning,17.6,high
+P0133,Kroonrijlogistik,kroonrijlogistik.example,Logistics,Freight forwarding,488510,8791,DE,NW,Public,Legacy-industrial,Emissions reporting,EDI hub;Telematics,12.0,high
+P0134,Waldvellines,waldvellines.example,Logistics,Cold chain,493120,7581,ES,CT,Public,Legacy-industrial,Carrier tendering,Legacy TMS,18.0,low
+P0135,Portoteslogistik,portoteslogistik.example,Manufacturing,Building materials,327390,209,GB,ENG,Family-owned,Legacy-industrial,Carrier tendering,EDI hub;Spreadsheet planning;Telematics,17.6,high
+P0136,Teswaldlogistik,teswaldlogistik.example,Logistics,Freight forwarding,488510,1394,DE,BY,Family-owned,Traditional,Carrier tendering,Cloud TMS;Spreadsheet planning,23.5,low
+P0137,Tesdorncargo,tesdorncargo.example,Manufacturing,Building materials,327390,201,NL,ZH,PE-backed,Digital-native,Carrier tendering,EDI hub;Spreadsheet planning;Telematics,31.2,low
+P0138,Rijlagospedition,rijlagospedition.example,Logistics,Freight forwarding,488510,5348,FR,ARA,Series B,Traditional,Emissions reporting,Spreadsheet planning;Telematics,19.5,low
+P0139,Waldholmshipping,waldholmshipping.example,Logistics,Cold chain,493120,145,NL,NH,Public,Digital-native,Route planning,EDI hub;Spreadsheet planning,25.0,high
+P0140,Veltesfreight,veltesfreight.example,Logistics,Parcel delivery,492110,1007,FR,IDF,Public,Digital-native,Route planning,Cloud TMS,18.6,low
+P0141,Tesbergcargo,tesbergcargo.example,Logistics,Freight forwarding,488510,645,DE,BY,Public,Traditional,Route planning,Legacy TMS;Telematics,20.0,low
+P0142,Stadwaldlines,stadwaldlines.example,Logistics,Parcel delivery,492110,480,PL,MZ,PE-backed,Traditional,Emissions reporting,Cloud TMS,16.3,low
+P0143,Bergmarfreight,bergmarfreight.example,Logistics,Parcel delivery,492110,502,GB,ENG,Family-owned,Legacy-industrial,Carrier tendering,Legacy TMS,6.4,low
+P0144,Waldtescargo,waldtescargo.example,Logistics,Parcel delivery,492110,842,DE,BY,PE-backed,Traditional,Route planning,EDI hub,26.4,low
+P0145,Lindmontlogistik,lindmontlogistik.example,Logistics,Parcel delivery,492110,2133,DE,HH,Family-owned,Legacy-industrial,Route planning,EDI hub;Legacy TMS,23.4,high
+P0146,Marlindspedition,marlindspedition.example,Logistics,Cold chain,493120,1604,DE,NW,Family-owned,Legacy-industrial,Emissions reporting,Legacy TMS;Spreadsheet planning;Telematics,13.8,low
+P0147,Waldlagohaulage,waldlagohaulage.example,Logistics,Cold chain,493120,234,FR,ARA,PE-backed,Legacy-industrial,Carrier tendering,EDI hub;Legacy TMS;Spreadsheet planning,20.9,low
+P0148,Ooststadshipping,ooststadshipping.example,Logistics,Parcel delivery,492110,177,DE,NW,Family-owned,Traditional,Carrier tendering,Spreadsheet planning,15.7,
+P0149,Dornrivacargo,dornrivacargo.example,Manufacturing,Building materials,327390,3707,FR,ARA,Public,Traditional,Route planning,Cloud TMS;Legacy TMS,8.2,low
+P0150,Bergsandshipping,bergsandshipping.example,Retail,Grocery distribution,424410,706,GB,ENG,Series B,Traditional,Route planning,Cloud TMS,25.7,low
+P0151,Rijoostspedition,rijoostspedition.example,Logistics,Cold chain,493120,3447,GB,ENG,PE-backed,Traditional,Route planning,Cloud TMS,21.9,high
+P0152,Rivavellines,rivavellines.example,Logistics,Freight forwarding,488510,145,FR,ARA,Series B,Traditional,Route planning,Cloud TMS;Telematics,10.5,low
+P0153,Oostportocargo,oostportocargo.example,Logistics,Cold chain,493120,1070,NL,ZH,Series B,Traditional,Carrier tendering,EDI hub,20.3,
+P0154,Lagobrughaulage,lagobrughaulage.example,Logistics,Parcel delivery,492110,265,PL,MZ,Public,Traditional,Route planning,Spreadsheet planning,26.9,low
+P0155,Tesoostlogistik,tesoostlogistik.example,Logistics,Parcel delivery,492110,222,GB,ENG,PE-backed,Traditional,Carrier tendering,Spreadsheet planning,16.6,high
+P0156,Lindsandlines,lindsandlines.example,Logistics,Freight forwarding,488510,11667,FR,ARA,PE-backed,Traditional,Load consolidation,EDI hub;Legacy TMS,16.5,high
+P0157,Marvellogistik,marvellogistik.example,Logistics,Cold chain,493120,4976,DE,BY,Series B,Digital-native,Emissions reporting,Cloud TMS;EDI hub;Spreadsheet planning,6.6,
+P0158,Vellagologistik,vellagologistik.example,Logistics,Cold chain,493120,4079,DE,HH,Public,Legacy-industrial,Route planning,Cloud TMS;EDI hub;Telematics,31.7,
+P0159,Brugmonthaulage,brugmonthaulage.example,Manufacturing,Building materials,327390,771,DE,BY,Public,Traditional,Route planning,Cloud TMS;EDI hub;Spreadsheet planning,8.5,high
+P0160,Bergrijhaulage,bergrijhaulage.example,Retail,Grocery distribution,424410,209,NL,NH,Family-owned,Digital-native,Route planning,EDI hub;Legacy TMS;Telematics,11.6,high
+P0161,Marrijhaulage,marrijhaulage.example,Logistics,Cold chain,493120,375,DE,NW,Family-owned,Traditional,Emissions reporting,Cloud TMS;Telematics,23.7,
+P0162,Holmrijhaulage,holmrijhaulage.example,Logistics,Road haulage,484121,124,DE,NW,Family-owned,Traditional,Emissions reporting,Legacy TMS,6.6,low
+P0163,Waldlindcargo,waldlindcargo.example,Retail,Grocery distribution,424410,451,NL,ZH,PE-backed,Traditional,Emissions reporting,Legacy TMS,25.5,high
+P0164,Veldornhaulage,veldornhaulage.example,Logistics,Freight forwarding,488510,1714,PL,MZ,PE-backed,Digital-native,Route planning,Legacy TMS;Spreadsheet planning,17.5,low
+P0165,Dornlagolines,dornlagolines.example,Logistics,Cold chain,493120,385,FR,ARA,PE-backed,Traditional,Route planning,Spreadsheet planning,15.0,high
+P0166,Rijbrughaulage,rijbrughaulage.example,Manufacturing,Building materials,327390,135,DE,NW,Public,Traditional,Route planning,EDI hub,30.3,high
+P0167,Rijmarlogistik,rijmarlogistik.example,Logistics,Road haulage,484121,408,NL,ZH,Series B,Legacy-industrial,Carrier tendering,Legacy TMS,21.0,high
+P0168,Fjordlagolines,fjordlagolines.example,Logistics,Cold chain,493120,2380,ES,CT,Public,Traditional,Load consolidation,EDI hub;Spreadsheet planning,26.9,low
+P0169,Kroonteslines,kroonteslines.example,Logistics,Road haulage,484121,359,ES,MD,PE-backed,Digital-native,Emissions reporting,EDI hub;Telematics,7.3,low
+P0170,Tesmarshipping,tesmarshipping.example,Logistics,Freight forwarding,488510,193,DE,NW,Public,Legacy-industrial,Emissions reporting,Legacy TMS;Spreadsheet planning,11.0,low
+P0171,Rijbergfreight,rijbergfreight.example,Retail,Grocery distribution,424410,6322,DE,NW,Family-owned,Traditional,Load consolidation,Cloud TMS;Spreadsheet planning,5.4,low
+P0172,Fjordoostfreight,fjordoostfreight.example,Logistics,Cold chain,493120,305,ES,MD,Public,Traditional,Emissions reporting,Telematics,25.8,low
+P0173,Holmkroonhaulage,holmkroonhaulage.example,Logistics,Freight forwarding,488510,1748,NL,NH,Family-owned,Legacy-industrial,Route planning,Legacy TMS,7.1,
+P0174,Marsandlines,marsandlines.example,Retail,Grocery distribution,424410,9858,DE,HH,Public,Legacy-industrial,Carrier tendering,EDI hub,22.8,
+P0175,Velmonttransport,velmonttransport.example,Retail,Grocery distribution,424410,944,FR,IDF,Series B,Traditional,Carrier tendering,Legacy TMS,23.5,high
+P0176,Lindbergfreight,lindbergfreight.example,Logistics,Cold chain,493120,230,PL,MZ,Public,Legacy-industrial,Load consolidation,EDI hub,5.9,low
+P0177,Rijkroonlogistik,rijkroonlogistik.example,Logistics,Parcel delivery,492110,896,PL,MZ,PE-backed,Traditional,Load consolidation,Spreadsheet planning,4.2,high
+P0178,Dornvrachcargo,dornvrachcargo.example,,,,,,,,,,,,low
+P0179,Oostteslogistik,oostteslogistik.example,Logistics,Cold chain,493120,140,DE,NW,Public,Legacy-industrial,Route planning,Cloud TMS;Legacy TMS,25.6,low
+P0180,Stadfjordhaulage,stadfjordhaulage.example,Logistics,Freight forwarding,488510,506,NL,NH,Public,AI-native,Carrier tendering,EDI hub;Legacy TMS;Spreadsheet planning,6.8,high

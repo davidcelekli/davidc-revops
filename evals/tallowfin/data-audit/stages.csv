@@ -1,0 +1,10 @@
+stage,order,probability,is_closed,is_won,required_fields
+Discovery,1,5,false,false,
+Qualified,2,15,false,false,amount
+Solution validation,3,25,false,false,next_step
+Business case,4,40,false,false,
+Proposal,5,55,false,false,
+Negotiation,6,70,false,false,
+Contract sent,7,90,false,false,
+Closed Won,8,100,true,true,
+Closed Lost,9,0,true,false,

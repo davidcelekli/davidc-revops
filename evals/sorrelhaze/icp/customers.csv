@@ -1,0 +1,44 @@
+account_id,company,domain,industry,sub_industry,naics,employees,country,state,funding_stage,company_type,use_case,tech_stack,gtm_share_pct,status,churn_reason,arr,nrr_pct,start_date,sales_cycle_days
+A0002,Scohonhealth,scohonhealth.example,Energy,Utilities,221122,1191,CA,ON,Public,Traditional,Warehouse migration,ETL scripts;On-prem warehouse,9.0,active,,89100,123.0,2026-04-04,135
+A0003,Laktanmedia,laktanmedia.example,Media,Publishing,511110,376,US,IL,Private,Traditional,Reporting layer,ETL scripts;On-prem warehouse,29.5,active,,0,117.3,2024-12-31,28
+A0010,Venrilhealth,venrilhealth.example,Media,Publishing,511110,937,US,MN,Mutual,Traditional,Pipeline rebuild,On-prem warehouse,13.2,active,,37800,121.2,2025-06-07,64
+A0016,Casdowbank,casdowbank.example,Insurance,Specialty insurance,524126,9721,US,IL,Public,Traditional,Pipeline rebuild,ETL scripts;On-prem warehouse,29.6,active,,0,123.4,2025-08-14,61
+A0017,Honlakmutual,honlakmutual.example,Insurance,Specialty insurance,524126,260,CA,ON,Private,Traditional,Pipeline rebuild,Cloud warehouse,4.3,active,,0,126.0,2024-10-03,89
+A0020,Hontulhealth,hontulhealth.example,Energy,Utilities,221122,6783,US,NY,Mutual,Traditional,Warehouse migration,On-prem warehouse,25.9,active,,28800,129.3,2025-01-19,101
+A0024,Pemcasmutual,pemcasmutual.example,Retail,Omnichannel retail,452210,7761,US,IL,Private,Traditional,Pipeline rebuild,Cloud warehouse;On-prem warehouse,13.5,active,,44000,109.9,2025-05-16,103
+A0025,Caslakenergy,caslakenergy.example,Media,Publishing,511110,7,CA,ON,Private,Legacy-industrial,Pipeline rebuild,Cloud warehouse;ETL scripts;On-prem warehouse,26.3,active,,51600,101.3,2026-06-07,15
+A0026,Hondowmutual,hondowmutual.example,Media,Publishing,511110,318,US,IL,Mutual,Traditional,Pipeline rebuild,On-prem warehouse;Spreadsheet reporting,9.9,active,,81600,126.1,2024-08-21,61
+A0027,Briscohealth,briscohealth.example,Retail,Omnichannel retail,452210,596,US,IL,Mutual,Traditional,Warehouse migration,ETL scripts;Spreadsheet reporting,19.1,active,,108600,137.1,2025-05-06,38
+A0030,Venrilmedia,venrilmedia.example,Energy,Utilities,221122,25,CA,ON,Mutual,Traditional,Reporting layer,Cloud warehouse,12.7,active,,21400,93.8,2026-07-04,14
+A0034,Rilvengroup,rilvengroup.example,Insurance,Specialty insurance,524126,150,US,NY,Private,Traditional,Warehouse migration,ETL scripts,21.4,active,,29900,128.4,2025-10-25,60
+A0035,Venrilgroup,venrilgroup.example,Energy,Utilities,221122,311,US,MN,Private,Traditional,Reporting layer,On-prem warehouse,30.3,active,,0,106.9,2024-10-05,40
+A0037,Scomermutual,scomermutual.example,Media,Publishing,511110,931,US,MN,Mutual,Legacy-industrial,Pipeline rebuild,On-prem warehouse,29.4,active,,26700,119.0,2026-05-23,72
+A0039,Caspemgroup,caspemgroup.example,Financial services,Regional banking,522110,42,US,MN,Public,Traditional,Pipeline rebuild,Cloud warehouse;On-prem warehouse,17.3,active,,0,107.6,2025-04-07,32
+A0041,Tandowenergy,tandowenergy.example,Energy,Utilities,221122,1941,US,MN,Mutual,Digital-native,Pipeline rebuild,Cloud warehouse;On-prem warehouse;Spreadsheet reporting,31.5,active,,21200,119.2,2026-11-01,146
+A0042,Castanenergy,castanenergy.example,Financial services,Regional banking,522110,974,US,NY,Public,Legacy-industrial,Pipeline rebuild,Cloud warehouse;ETL scripts;Spreadsheet reporting,12.2,active,,37300,111.9,2025-12-12,71
+A0043,Merbrihealth,merbrihealth.example,Retail,Omnichannel retail,452210,203,CA,ON,Private,Traditional,Warehouse migration,On-prem warehouse,24.9,active,,0,124.7,2026-06-20,49
+A0044,Rilpemhealth,rilpemhealth.example,Insurance,Specialty insurance,524126,145,CA,ON,Mutual,Traditional,Reporting layer,ETL scripts;Spreadsheet reporting,4.4,active,,49200,94.6,2026-07-05,53
+A0046,Pemcasretail,pemcasretail.example,Media,Publishing,511110,385,US,IL,Private,Traditional,Warehouse migration,Cloud warehouse;ETL scripts;On-prem warehouse,22.3,churned,Reorg,48900,,2026-03-08,55
+A0047,Dowscoinsurance,dowscoinsurance.example,Energy,Utilities,221122,7442,US,IL,Mutual,Digital-native,Warehouse migration,On-prem warehouse,22.8,active,,25500,114.5,2026-07-26,99
+A0052,Dowscoenergy,dowscoenergy.example,Financial services,Regional banking,522110,955,US,NY,Public,Traditional,Warehouse migration,Cloud warehouse,8.3,active,,24700,103.0,2026-07-19,82
+A0053,Bripembank,bripembank.example,Energy,Utilities,221122,267,CA,ON,Public,Traditional,Reporting layer,Cloud warehouse;On-prem warehouse;Spreadsheet reporting,28.4,active,,70600,117.3,2025-03-15,73
+A0054,Scotaninsurance,scotaninsurance.example,Retail,Omnichannel retail,452210,230,US,IL,Mutual,Legacy-industrial,Reporting layer,Cloud warehouse;ETL scripts;On-prem warehouse,4.3,active,,51000,121.7,2026-05-08,59
+A0057,Briscoretail,briscoretail.example,Retail,Omnichannel retail,452210,26,US,IL,Private,Traditional,Reporting layer,ETL scripts;On-prem warehouse,6.7,active,,40900,122.5,2025-04-24,51
+A0059,Tulbriinsurance,tulbriinsurance.example,Insurance,Specialty insurance,524126,40,US,IL,Public,Legacy-industrial,Pipeline rebuild,Cloud warehouse;On-prem warehouse,31.5,active,,160000,122.4,2025-04-27,21
+A0060,Honbribank,honbribank.example,Retail,Omnichannel retail,452210,1121,CA,ON,Private,Legacy-industrial,Pipeline rebuild,Cloud warehouse;On-prem warehouse,22.9,active,,24900,138.1,2024-10-31,80
+A0064,Merpemenergy,merpemenergy.example,Financial services,Regional banking,522110,3628,CA,ON,Mutual,Digital-native,Reporting layer,Spreadsheet reporting,22.3,churned,No value,39300,,2026-03-19,66
+A0066,Lakpemhealth,lakpemhealth.example,Energy,Utilities,221122,1862,CA,ON,Private,Traditional,Warehouse migration,On-prem warehouse,21.2,active,,85900,114.4,2026-09-16,87
+A0069,Honrilenergy,honrilenergy.example,Insurance,Specialty insurance,524126,649,US,MN,Mutual,Traditional,Warehouse migration,Spreadsheet reporting,20.4,active,,26500,117.0,2026-02-01,47
+A0071,Brimermutual,brimermutual.example,Insurance,Specialty insurance,524126,808,CA,ON,Private,Traditional,Reporting layer,On-prem warehouse,14.8,active,,28600,119.1,2026-01-20,66
+A0073,Lakrilbank,lakrilbank.example,Media,Publishing,511110,1624,CA,ON,Mutual,Traditional,Reporting layer,Cloud warehouse;ETL scripts;On-prem warehouse,17.2,active,,49100,94.9,2024-12-12,61
+A0074,Dowmergroup,dowmergroup.example,Insurance,Specialty insurance,524126,2883,US,IL,Private,Digital-native,Pipeline rebuild,On-prem warehouse;Spreadsheet reporting,22.6,active,,56500,120.5,2026-05-21,75
+A0077,Casmerbank,casmerbank.example,Insurance,Specialty insurance,524126,404,US,IL,Public,Traditional,Reporting layer,On-prem warehouse;Spreadsheet reporting,24.9,active,,28500,127.4,2025-11-24,55
+A0080,Laktulretail,laktulretail.example,Insurance,Specialty insurance,524126,154,CA,ON,Mutual,Traditional,Reporting layer,ETL scripts;On-prem warehouse;Spreadsheet reporting,15.0,active,,23700,114.2,2024-10-16,34
+A0085,Lakbrienergy,lakbrienergy.example,Financial services,Regional banking,522110,5655,US,MN,Private,Traditional,Pipeline rebuild,Cloud warehouse;ETL scripts;On-prem warehouse,12.9,active,,0,106.4,2026-07-03,113
+A0086,Casdowinsurance,casdowinsurance.example,Energy,Utilities,221122,454,US,NY,Mutual,Digital-native,Reporting layer,On-prem warehouse,13.0,active,,61100,102.4,2024-11-17,64
+A0089,Tultanbank,tultanbank.example,Energy,Utilities,221122,442,US,NY,Mutual,Digital-native,Reporting layer,Cloud warehouse,15.4,churned,Reorg,33000,,2026-03-13,69
+A0091,Scohoninsurance,scohoninsurance.example,Retail,Omnichannel retail,452210,192,CA,ON,Mutual,Traditional,Pipeline rebuild,Cloud warehouse;ETL scripts,20.1,active,,72000,98.7,2025-03-27,47
+A0092,Honpeminsurance,honpeminsurance.example,Energy,Utilities,221122,304,CA,ON,Public,Legacy-industrial,Reporting layer,Cloud warehouse;On-prem warehouse;Spreadsheet reporting,30.4,churned,Reorg,65700,,2025-08-10,50
+A0093,Merdowhealth,merdowhealth.example,Insurance,Specialty insurance,524126,91,CA,ON,Public,Traditional,Pipeline rebuild,ETL scripts;On-prem warehouse,19.2,active,,58200,114.1,2026-04-11,28
+A0094,Venlakbank,venlakbank.example,Financial services,Regional banking,522110,416,CA,ON,Mutual,Traditional,Warehouse migration,Cloud warehouse,16.2,active,,133900,113.6,2024-12-17,75
+A0095,Tanmermutual,tanmermutual.example,Financial services,Regional banking,522110,264,US,MN,Private,Traditional,Warehouse migration,Cloud warehouse;Spreadsheet reporting,11.7,active,,28700,119.6,2025-07-21,41

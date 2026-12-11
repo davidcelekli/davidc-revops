@@ -1,0 +1,11 @@
+stage,order,probability,is_closed,is_won,required_fields
+Discovery,1,5,false,false,
+Qualified,2,15,false,false,amount
+Demo held,3,25,false,false,next_step
+Proposal,4,40,false,false,
+Security review,5,50,false,false,
+Negotiation,6,65,false,false,
+Legal review,7,60,false,false,
+Contract sent,8,90,false,false,
+Closed Won,9,100,true,true,
+Closed Lost,10,0,true,false,

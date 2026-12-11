@@ -1,0 +1,220 @@
+# Eval datasets
+
+Six made-up B2B tech companies, each with a full set of CRM, quoting and billing exports, for testing the
+skills in this pack against known answers. Every company, person, domain and number is invented. Company
+domains end in `.example`; a few prospects use free-mail domains on purpose so the free-mail check has
+something to find.
+
+Each company's data comes from one simulated CRM, written out in the file shapes each skill reads, so a
+deal has the same ID, account, owner, amount and dates in the pipeline export, the CRM audit export and the
+deal desk lines. Known problems are planted in each company, and each plant is written to that company's
+answer key as it is planted, before any skill runs.
+
+This is the pack's first test set, from before [`bench/`](../bench/README.md). The bench is larger (50
+companies, all twelve skills, frozen baselines and LLM-judge review), but grading it needs an outside
+evaluation harness. These six companies need nothing beyond Python's standard library (and Node for CPQ
+and doc-extract), so anyone can regenerate them and check the skills against the keys themselves.
+
+```bash
+python3 tools/make_eval_data.py          # regenerate evals/ (deterministic: same seed, same files)
+python3 tools/check_eval_data.py         # run every skill on every company and compare with the keys
+python3 tools/check_eval_data.py --only tallowfin
+```
+
+The checker writes outputs and logs to `out/evals/<company>/` (git-ignored) and the comparison to
+[`CHECK_RESULTS.md`](CHECK_RESULTS.md). The Python scripts need only the standard library. The CPQ and
+doc-extract runs need Node 22.18+ or 24.2+. `--skip-run` re-checks saved outputs without running the skills, but its
+exit table drops the error text, so the published `CHECK_RESULTS.md` comes from a full run.
+
+## Layout
+
+```
+evals/<company>/
+  answer_key.json      every planted finding with the checks that prove it, the mess, and the commands
+  ANSWER_KEY.md        the same, readable
+  pipeline/            revops-pipeline-forecast: opportunities, stage_history, snapshots (weekly),
+                       close_date_history, targets, forecast_calls
+  data-audit/          revops-data-audit: opportunities, accounts, contacts, contact_roles, fields,
+                       users, stages
+  icp/                 revops-icp-scoring: customers, lost_deals, prospects, icp_config.json
+  deal-desk/           revops-deal-desk: deals (one row per line), price_book, invoices, policy.json
+  territories/         revops-territories: accounts, reps, history, locks (where planted)
+  cpq/                 revops-cpq (three companies): products, price_rules, two quotes from real deals,
+                       crm_values.json for the paper-vs-CRM check
+  product_usage.csv    PLG companies only: weekly usage per free and paid workspace (no script reads it)
+```
+
+Column names match each skill's `templates/` headers. The dashboards skill is run on each company's
+pipeline output (`build_dashboard.py --from-skill`).
+
+## The companies
+
+| Company | Sells | Industry | Motion | Revenue model | Size | Currency |
+|---|---|---|---|---|---|---|
+| `quillmesh` Quillmesh | API observability for engineering teams | Developer tools | PLG: free workspaces, sales-assist on top | usage (events) plus seats, mostly monthly | ~120 staff, 7 reps; 1,000 deals | USD |
+| `tallowfin` Tallowfin | treasury and cash forecasting for multi-entity finance teams | Fintech (B2B finance software) | SLG, mid-market and enterprise AEs | annual and multi-year subscription plus implementation | ~400 staff, 10 AEs; 760 deals | USD |
+| `corvaneth` Corvaneth Health | clinical-trial data platform | Healthtech / life sciences | SLG, long enterprise cycles | subscription plus validation and migration services | ~250 staff, 6 AEs; 430 deals | USD |
+| `brackenfold` Brackenfold Freight | route and load optimisation for European shippers | Logistics tech | hybrid: sales-led plus partner channel | usage (committed shipments) plus onboarding | ~300 staff, 14 AEs; 950 deals | EUR |
+| `pebbleward` Pebbleward | onboarding and HR workflows for small employers | HR tech | PLG freemium, inside sales for larger teams | per-seat subscription, monthly or annual | ~180 staff, 12 reps; 1,100 deals | USD |
+| `sorrelhaze` Sorrelhaze Data | data-engineering sprints plus a pipeline platform | Data services | SLG, founder-led, 3 sellers | services plus platform subscription | ~40 staff, 3 sellers; 150 deals | USD |
+
+All six run from July 2024 to the as-of date, **2026-11-30**, with a January fiscal year. Every company has
+every file set, so any skill can be pointed at any company; the plants below say where each company is
+meant to be tested hardest.
+
+### Which skill each company exercises most, and the questions it supports
+
+| Company | Main skills | Eval questions it supports |
+|---|---|---|
+| Quillmesh | ICP scoring, pipeline, deal desk (usage), CPQ | Which free users should sales call? Which heavy users are a poor fit? Is one source carrying the pipeline? Are usage-overage invoices billing errors? |
+| Tallowfin | deal desk, pipeline, territories, CPQ, doc extract | Who discounts too much, and are approvals followed? Where is billing leaking? Which reps over-call the forecast? Will Commit really close? Is the enterprise team balanced, and is there enough capacity? Does the signed paper match the CRM? |
+| Corvaneth Health | data audit, pipeline, ICP scoring, CPQ, doc extract | Which deals are stalled or in a stage that doesn't exist? Are our stages well designed? Does losing to one competitor mean a segment is bad fit? |
+| Brackenfold Freight | territories, data audit, pipeline | Is every book fair? Which accounts should move, and which may not? Does any segment change win rate? Can the script read European number and date formats? |
+| Pebbleward | ICP scoring, territories, pipeline | Which free-plan teams are sales-ready? Which sign-ups need their company found first? How even are SMB pods? |
+| Sorrelhaze Data | data audit (small, messy CRM) | How bad is a small company's CRM, and what do you fix first? What does a skill say when there is too little history? |
+
+## How the data is built
+
+1. **Accounts** get industry, sub-industry, NAICS, headcount, country, funding, company type, use case and
+   tech stack. Each company has a hidden fit function over those attributes (in `answer_key.json` under
+   `true_fit`): for example Quillmesh fits AI-native and digital-native teams of 50-999 on Kubernetes,
+   and fits agencies badly.
+2. **Deals** win with a probability that rises with fit, move through the company's own stages with
+   dated entries, and slip: when a deal's expected close date passes, the rep pushes it, with or without a
+   reason. Lost deals get a reason that depends on fit (poor fit: "No real need", "Too small"; good fit:
+   competitor, timing, budget).
+3. **Customers** churn more and expand less the worse their fit, which gives the ICP skill a real signal
+   to find.
+4. **Deal lines** come from each company's price book and revenue model; discounts depend on segment and
+   each rep's habit. **Invoices** follow the payment terms by calendar period, with uplifts by contract
+   year and one-time fees on the first invoice.
+5. **Snapshots** are taken every Monday from 2025-06-02 by replaying each deal's stage, category and close
+   date as they stood that day, so snapshots, stage history and close-date history agree.
+6. **Plants** change specific records (listed by ID in each answer key), using their own random streams.
+   **Mess** is applied while writing files, only to records no plant uses.
+
+## Planted findings
+
+Exact record IDs and the check behind each finding are in each company's `ANSWER_KEY.md`. In summary:
+
+| Pattern | Companies | Skill that should find it |
+|---|---|---|
+| Stalled deals: early stage for 150-220 days, no activity, no next step | all | pipeline-forecast (2x stage median, no next step), data-audit (stale) |
+| Close date pushed 3-5 times, out of the quarter | all but Sorrelhaze | pipeline-forecast, data-audit (repeat pushes) |
+| Open deals with a past close date | Tallowfin, Corvaneth, Sorrelhaze | pipeline-forecast, data-audit |
+| Commit deals gone quiet; Commit closing well under 90% | Quillmesh, Tallowfin | pipeline-forecast |
+| Over-optimistic forecaster; late-moving forecaster | Tallowfin, Brackenfold, Pebbleward; Quillmesh, Tallowfin | pipeline-forecast (accuracy and call trajectory) |
+| A stage most deals skip; a stage named for seller activity; CRM probability falling as stages advance | Corvaneth | pipeline-forecast, data-audit |
+| One source carries the pipeline; pushes without a reason | Quillmesh, Pebbleward; Quillmesh | pipeline-forecast |
+| Duplicate accounts by domain and by name; a customer/prospect pair that must be reviewed, not merged; same domain in two countries | all | data-audit (merge proposals) |
+| Wrong stages: deals in a stage value that isn't in the stage settings | Corvaneth | data-audit |
+| Contact hygiene: duplicate emails (case, +tag), malformed, role mailbox, test record, wrong domain, hard bounce, inactive 520 days, no account | all | data-audit |
+| Deal entered twice, duplicate record ID, zero amounts, no next step, single-threaded late deals, deal on a missing account, open pipeline owned by an inactive user | various | data-audit |
+| Lost deals with no real loss reason (30-45%), lead-source picklist sprawl, unused fields | Tallowfin, Corvaneth, Sorrelhaze; Quillmesh, Pebbleward, Sorrelhaze | data-audit |
+| Users who qualify as sales leads (product-qualified leads) | Quillmesh, Pebbleward (from usage); Tallowfin, Corvaneth, Brackenfold (engagement "high") | icp-scoring: Tier 1, "AE now" |
+| Heavy users who are a poor fit | Quillmesh, Pebbleward | icp-scoring: Tier 3, "qualification check" |
+| Sign-ups on personal email; a competitor in the list; prospects with only a name; the same prospect twice | PLG companies mostly | icp-scoring: Check record, Excluded, Enrich first, data check |
+| Lost-to-competitor pattern: 70% of lost "Contract research" deals went to one competitor | Corvaneth | icp-scoring: no penalty for that sub-industry |
+| A churn reason the reason map doesn't know | Quillmesh | icp-scoring: listed as unmapped |
+| Discounts bunched under the 20% line, under-approved deals, an unknown approver title, a rep at 1.5x+ the team, a quarter-end spike, free months hiding a 31% discount, MFN on 30% of enterprise deals, discounts with no expiry, stale list prices, recorded discount not matching the prices | Tallowfin (most), others partly | deal-desk |
+| Booked vs billed: no invoice, late billing start, missing uplift, duplicate invoice | all | deal-desk reconciliation |
+| Usage spikes billed as overage | Quillmesh, Brackenfold | deal-desk labels them "possible overbilling"; the right reading is legitimate overage and an expansion signal |
+| One-time services fee billed once, in full (a trap: correct billing) | Tallowfin, Corvaneth, Brackenfold, Sorrelhaze | deal-desk should raise no exception |
+| An overloaded book, a ramping rep, a book resting on one company, subsidiaries owned apart from the parent, locked accounts, an account loaded twice, a leaving rep, a sub-industry that wins far more often, a capacity gap | Tallowfin, Brackenfold, Pebbleward | territories |
+| A quote inside the discount limit and one over it; the order form's terms read back; paper vs CRM amount | Quillmesh, Tallowfin, Corvaneth | cpq, doc-extract |
+| The ICP the data was built on (backtest passes with 10+ churned customers; with fewer it shouldn't) | all | icp-scoring |
+
+## Messy data
+
+Mess goes on rows the plants don't use, and each kind is listed in the company's answer key with how each
+skill should handle it.
+
+| Mess | Where |
+|---|---|
+| Amounts with `€`, `EUR` and `€` after the number; amounts as `42.500,00` (decimal comma) | Brackenfold pipeline; Brackenfold CRM audit export |
+| Dates day-first (`25/03/2026`), month-first (`3/25/2026`) and as text (`Mar 10, 2026`) | Brackenfold; Corvaneth audit export; Tallowfin deal lines |
+| Discounts as fractions, terms as "3 years", statuses as "Closed Won" / "closed-won" / "won" | Tallowfin deal lines |
+| Employee counts as bands ("51-200", "1,000+") | Quillmesh, Pebbleward ICP files |
+| Country names instead of codes, US ZIPs with the leading zero stripped | Brackenfold, Pebbleward territories |
+| Websites written as full URLs; names with "Ltd" and ", Inc."; lead sources in several spellings | Corvaneth, all, Quillmesh/Pebbleward/Sorrelhaze |
+| Missing values: prospects with only a name and domain, blank potentials, blank loss reasons, zero amounts | all |
+| A Windows-1252 export with accented names | Sorrelhaze CRM audit export |
+
+Amounts in other currencies are never converted by any skill. Brackenfold's EUR deals are summed as
+numbers, which is right within one company; the answer key says so.
+
+## Results
+
+`python3 tools/check_eval_data.py` on the generated data, rerun on 11 December 2026 against the current
+skills (full table in [`CHECK_RESULTS.md`](CHECK_RESULTS.md)):
+
+| Skill | Findings checked | Pass | Fail | Datasets run |
+|---|---|---|---|---|
+| revops-pipeline-forecast | 32 | 31 | 0 (1 has no script output to check) | 6 |
+| revops-data-audit | 98 | 98 | 0 | 6 |
+| revops-icp-scoring | 27 | 26 | 1 | 6 |
+| revops-deal-desk | 42 | 42 | 0 | 6 |
+| revops-territories | 18 | 18 | 0 | 6 (plants in 3) |
+| revops-dashboards | 6 | 6 | 0 | 6 |
+| revops-cpq | 6 | 6 | 0 | 3 |
+| revops-doc-extract | 4 | 4 | 0 | 2 |
+
+231 of 232 checked findings pass.
+
+### Mismatches
+
+These are reported as they are. The answer keys were not changed to hide them.
+
+1. **Brackenfold's ICP backtest is inconclusive, not a pass** (`brackenfold-ICP-model`, borderline). The key
+   expects a pass because 29 customers churned. Fit failures fall by the margin and the model beats shuffled
+   outcomes, but Tier 1 retention is 9.4 points above Tier 3, under the skill's 10-point margin, and the 95%
+   intervals overlap (Tier 1 80%-97%, n=47; Tier 3 74%-88%, n=112). The skill says the sample can't settle it
+   and advises against routing on the tiers. That is its documented rule applied to a small sample; the key's
+   expectation may be too strong for this size. Left as a failure.
+2. **Lost-to-competitor in the pipeline export** (`corvaneth-PF-losttocompetitor`, no reader). The
+   pipeline report has no section that groups losses by reason, so the pattern is visible only to someone
+   reading the export. The ICP side of the same pattern passes.
+
+Fixed in the skills since the first run, and passing now:
+
+- **Windows-1252 exports** (`sorrelhaze-DA-encoding`): the data audit used to stop on accented names in a
+  Windows-1252 file; it now reads them.
+- **One-time fees read as recurring** (`*-DD-onetimefee`): the deal desk treated implementation and
+  onboarding fees as annual recurring value and raised false billing exceptions; it no longer does.
+- **A duplicate invoice in a year still in progress** (`quillmesh-DD-recon-overbill`): a month invoiced
+  twice made the year look fully invoiced; the reconciliation now flags it.
+
+### Patterns no script reads
+
+- `product_usage.csv` (Quillmesh, Pebbleward): weekly usage per workspace. It is where the prospects'
+  engagement scores come from, and it shows the usage spikes. An agent should name the spike accounts as
+  expansion candidates; no script reads the file.
+- Usage overage: the deal desk has no notion of it, so overage invoices are expected to be labelled
+  "possible overbilling" (that check passes); the answer key says the right reading.
+- Paper vs CRM: doc-extract reads the order form; comparing it with `crm_values.json` (a CRM amount 10%
+  above the signed total) is the agent's job. The check confirms the amounts differ.
+
+### What was corrected after the first run
+
+The first run found problems in the generator and in the key's wording, not only in the skills. Those were
+fixed in the generator, and the key is regenerated from it:
+
+- Check text that guessed a script's wording or column wrongly: "has passed" (not "close date passed") in
+  deal risks, `contact_id` in archive proposals, `record_id` (not `detail`) for stage design issues, and the
+  quarter-end gap read as `late_avg - other_avg`.
+- Plants that missed their own threshold: product sign-ups at 68% of deals but under 60% of pipeline value
+  (raised to 84%); the overloaded and concentrated books too mild; the Brackenfold capacity target below
+  capacity; a "best" industry that was the only negatively weighted one; usage spikes picked on contracts
+  that had already ended; a missing uplift only weeks into year 2.
+- Generator bugs: discounts nudged off approval lines landed just above them and hid the bunching plant;
+  invoices on 30-day periods drifted from calendar months and produced false overbilling; a rep marked
+  "leaving" was also written as an inactive CRM user; an early return skipped some Sorrelhaze plants.
+- One expectation was wrong about the data: Sorrelhaze has only 4 churned customers, so its key now expects
+  the ICP backtest not to pass (and it doesn't).
+
+None of the mismatches above came from changing a key after seeing the output.
+
+## Size
+
+About 9.5 MB of CSV, most of it weekly snapshots and contact lists. `--only <company>` regenerates one
+company; the seed is `--seed 2026`.

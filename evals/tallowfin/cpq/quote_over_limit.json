@@ -1,0 +1,65 @@
+{
+  "name": "Order form: Wynravfoundry",
+  "template": "order_form",
+  "currency": "USD",
+  "term_months": 12,
+  "start_on": "2027-01-01",
+  "lines": [
+    {
+      "sku": "TP-1",
+      "quantity": "3",
+      "discount_percent": "24.0"
+    },
+    {
+      "sku": "CFM-2",
+      "quantity": "3",
+      "discount_percent": "24.0"
+    },
+    {
+      "sku": "BC-3",
+      "quantity": "9",
+      "discount_percent": "24.0"
+    }
+  ],
+  "customer": {
+    "name": "Wynravfoundry",
+    "billing_address": "11 Harbour Row, OH",
+    "company_number": "A0393-REG",
+    "registered_address": "11 Harbour Row, OH",
+    "tax_id": "TX-A0393",
+    "phone": "555-0100",
+    "billing_contact": "Liro Wyndby",
+    "billing_email": "ap@wynravfoundry.example",
+    "po_number": "PO-OP00654"
+  },
+  "values": {
+    "seller_name": "Tallowfin",
+    "seller_address": "4 Lantern Yard, Exampleton",
+    "order_number": "Q-OP00654",
+    "offer_expires": "2026-12-31",
+    "billing_frequency": "Annually in advance",
+    "payment_terms": "Net 30",
+    "agreement_date": "2026-12-01",
+    "use_case": "Cash forecasting",
+    "permitted_users": "As listed above",
+    "entities_covered": "Wynravfoundry only",
+    "data_region": "United States",
+    "payment_method": "Bank transfer",
+    "seller_legal_name": "Tallowfin Ltd",
+    "remittance_details": "Bank details are printed on each invoice"
+  },
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Liro Wyndby",
+      "email": "liro.wyndby@wynravfoundry.example",
+      "title": "COO"
+    },
+    {
+      "role": "provider",
+      "name": "Tam Gantholt",
+      "email": "tam.gantholt@tallowfin.example",
+      "title": "Account Executive"
+    }
+  ]
+}

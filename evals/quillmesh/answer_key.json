@@ -1,0 +1,1139 @@
+{
+ "company": "Quillmesh",
+ "slug": "quillmesh",
+ "as_of": "2026-11-30",
+ "seed": 2127,
+ "what_it_sells": "API observability for engineering teams (traces, logs and alerts on every API call)",
+ "industry": "Developer tools",
+ "motion": "PLG",
+ "revenue_model": "usage-based plus seats",
+ "size": "about 120 staff, 7 sales-assist reps",
+ "currency": "USD",
+ "facts": {
+  "opportunities": 1000,
+  "open": 64,
+  "won": 362,
+  "lost": 574,
+  "accounts": 720,
+  "customers": 319,
+  "churned": 60,
+  "prospects": 220,
+  "reps": 7
+ },
+ "true_fit": {
+  "fit_company_type": {
+   "AI-native": 1.0,
+   "Digital-native": 0.6,
+   "Traditional": -0.6,
+   "Legacy-industrial": -1.1
+  },
+  "fit_size": {
+   "1-49": -0.9,
+   "50-199": 0.4,
+   "200-999": 0.7,
+   "1000+": -0.2
+  },
+  "fit_tech": {
+   "Kubernetes": 0.7,
+   "Monolith on VMs": -0.7
+  },
+  "fit_use_case": {
+   "API monitoring": 0.5,
+   "Incident response": 0.3,
+   "Log search": -0.5,
+   "Cost tracking": -0.3
+  },
+  "fit_industry": {
+   "Agency": -0.9
+  }
+ },
+ "reps": [
+  {
+   "id": "U01",
+   "name": "Wim Stavden",
+   "segment": "SMB",
+   "start": "2023-07-08",
+   "active": true
+  },
+  {
+   "id": "U02",
+   "name": "Bex Ivelstead",
+   "segment": "SMB",
+   "start": "2023-05-03",
+   "active": true
+  },
+  {
+   "id": "U03",
+   "name": "Ines Stavwick",
+   "segment": "SMB",
+   "start": "2023-05-23",
+   "active": true
+  },
+  {
+   "id": "U04",
+   "name": "Vida Quenworth",
+   "segment": "SMB",
+   "start": "2023-04-02",
+   "active": true
+  },
+  {
+   "id": "U05",
+   "name": "Elin Ashwick",
+   "segment": "Mid-market",
+   "start": "2023-07-16",
+   "active": true
+  },
+  {
+   "id": "U06",
+   "name": "Nell Tarnridge",
+   "segment": "Mid-market",
+   "start": "2023-04-18",
+   "active": true
+  },
+  {
+   "id": "U07",
+   "name": "Pim Raskford",
+   "segment": "Enterprise",
+   "start": "2023-11-17",
+   "active": true
+  }
+ ],
+ "commands": {
+  "revops-pipeline-forecast": "python3 skills/revops-pipeline-forecast/scripts/pipeline_forecast.py --opportunities evals/quillmesh/pipeline/opportunities.csv --targets evals/quillmesh/pipeline/targets.csv --stage-history evals/quillmesh/pipeline/stage_history.csv --snapshots evals/quillmesh/pipeline/snapshots.csv --close-date-history evals/quillmesh/pipeline/close_date_history.csv --forecast-calls evals/quillmesh/pipeline/forecast_calls.csv --as-of 2026-11-30 --out out/evals/quillmesh/pipeline",
+  "revops-data-audit": "python3 skills/revops-data-audit/scripts/data_audit.py --opportunities evals/quillmesh/data-audit/opportunities.csv --accounts evals/quillmesh/data-audit/accounts.csv --contacts evals/quillmesh/data-audit/contacts.csv --fields evals/quillmesh/data-audit/fields.csv --users evals/quillmesh/data-audit/users.csv --stages evals/quillmesh/data-audit/stages.csv --contact-roles evals/quillmesh/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/quillmesh/data-audit",
+  "revops-icp-scoring": "python3 skills/revops-icp-scoring/scripts/icp_score.py --customers evals/quillmesh/icp/customers.csv --prospects evals/quillmesh/icp/prospects.csv --lost evals/quillmesh/icp/lost_deals.csv --config evals/quillmesh/icp/icp_config.json --out out/evals/quillmesh/icp",
+  "revops-deal-desk": "python3 skills/revops-deal-desk/scripts/deal_check.py --deals evals/quillmesh/deal-desk/deals.csv --price-book evals/quillmesh/deal-desk/price_book.csv --invoices evals/quillmesh/deal-desk/invoices.csv --policy evals/quillmesh/deal-desk/policy.json --as-of 2026-11-30 --out out/evals/quillmesh/deal-desk",
+  "revops-territories": "python3 skills/revops-territories/scripts/territories.py --accounts evals/quillmesh/territories/accounts.csv --reps evals/quillmesh/territories/reps.csv --history evals/quillmesh/territories/history.csv --as-of 2026-11-30 --out out/evals/quillmesh/territories",
+  "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/quillmesh/pipeline --out out/evals/quillmesh/dashboard",
+  "revops-cpq": "node skills/revops-cpq/scripts/price.ts --catalogue evals/quillmesh/cpq/products.csv --rules evals/quillmesh/cpq/price_rules.csv --quote evals/quillmesh/cpq/quote_within_limit.json --out out/evals/quillmesh/cpq/within_limit"
+ },
+ "planted": [
+  {
+   "id": "quillmesh-PF-stalled",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "stalled deals",
+   "what": "5 open deals have sat in 'Discovery' for 150-220 days with no activity for 65-120 days and no next step. Each should be in deal_risks.csv with a 2x-stage-median reason and a no-next-step reason.",
+   "records": [
+    "OP00893",
+    "OP00906",
+    "OP00946",
+    "OP00975",
+    "OP00994"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00893",
+      "OP00906",
+      "OP00946",
+      "OP00975",
+      "OP00994"
+     ],
+     "contains": {
+      "reasons": "x the median"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00893",
+      "OP00906",
+      "OP00946",
+      "OP00975",
+      "OP00994"
+     ],
+     "contains": {
+      "reasons": "no next step"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DA-stale",
+   "skill": "revops-data-audit",
+   "pattern": "stalled deals",
+   "what": "The same stalled deals have no activity for 65+ days: stale_deal issues in the CRM audit.",
+   "records": [
+    "OP00893",
+    "OP00906",
+    "OP00946",
+    "OP00975",
+    "OP00994"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "OP00893",
+      "OP00906",
+      "OP00946",
+      "OP00975",
+      "OP00994"
+     ],
+     "where": {
+      "check": "stale_deal"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-PF-pushed",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "repeatedly pushed deals",
+   "what": "4 open deals had their close date pushed 3-5 times, the last push out of 2026-Q4. Each should be in deal_risks.csv as pushed out of the quarter and pushed 3+ times.",
+   "records": [
+    "OP00905",
+    "OP00953",
+    "OP00966",
+    "OP00977"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00905",
+      "OP00953",
+      "OP00966",
+      "OP00977"
+     ],
+     "contains": {
+      "reasons": "pushed out of the quarter"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00905",
+      "OP00953",
+      "OP00966",
+      "OP00977"
+     ],
+     "contains": {
+      "reasons": "times"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DA-pushes",
+   "skill": "revops-data-audit",
+   "pattern": "repeatedly pushed deals",
+   "what": "The same deals carry push_count 3+ in the CRM export: repeat_pushes issues.",
+   "records": [
+    "OP00905",
+    "OP00953",
+    "OP00966",
+    "OP00977"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "OP00905",
+      "OP00953",
+      "OP00966",
+      "OP00977"
+     ],
+     "where": {
+      "check": "repeat_pushes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-PF-quietcommit",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "commit deals gone quiet",
+   "what": "3 Commit deals closing this quarter have had no activity for 20-40 days.",
+   "records": [
+    "OP00951",
+    "OP00954",
+    "OP00961"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00951",
+      "OP00954",
+      "OP00961"
+     ],
+     "contains": {
+      "reasons": "no activity"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-PF-source",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "one source carries the pipeline",
+   "what": "'Product signup' (product sign-ups) carries well over 60% of open pipeline.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "pipeline/pipeline_summary.json",
+     "path": "by_source.concentrated",
+     "op": "truthy"
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-PF-pushreason",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "pushes without a reason",
+   "what": "Only about 25% of close-date pushes carry a reason.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "pipeline/pipeline_summary.json",
+     "path": "push_reasons.share",
+     "op": "gt",
+     "value": 0.5
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DA-dupdomain",
+   "skill": "revops-data-audit",
+   "pattern": "duplicate accounts (same domain)",
+   "what": "6 accounts were created a second time with the same domain (as www.), country and the name plus 'Ltd'. The originals hold open pipeline, so each pair should be a merge proposal with the original as survivor.",
+   "records": [
+    "A0206",
+    "A9721",
+    "A0421",
+    "A9722",
+    "A0468",
+    "A9723",
+    "A0583",
+    "A9724",
+    "A0604",
+    "A9725",
+    "A0606",
+    "A9726"
+   ],
+   "checks": [
+    {
+     "type": "merge_pairs",
+     "file": "data-audit/merge_proposals.csv",
+     "pairs": [
+      [
+       "A0206",
+       "A9721"
+      ],
+      [
+       "A0421",
+       "A9722"
+      ],
+      [
+       "A0468",
+       "A9723"
+      ],
+      [
+       "A0583",
+       "A9724"
+      ],
+      [
+       "A0604",
+       "A9725"
+      ],
+      [
+       "A0606",
+       "A9726"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DA-dupname",
+   "skill": "revops-data-audit",
+   "pattern": "duplicate accounts (name only, no domain)",
+   "what": "3 accounts have a second record with no website and the same name plus ', Inc.'.",
+   "records": [
+    "A0280",
+    "A9727",
+    "A0581",
+    "A9728",
+    "A0661",
+    "A9729"
+   ],
+   "checks": [
+    {
+     "type": "merge_pairs",
+     "file": "data-audit/merge_proposals.csv",
+     "pairs": [
+      [
+       "A0280",
+       "A9727"
+      ],
+      [
+       "A0581",
+       "A9728"
+      ],
+      [
+       "A0661",
+       "A9729"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DA-invalid_email",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: invalid email",
+   "what": "Contact K90003 was planted to trip the invalid_email check.",
+   "records": [
+    "K90003"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90003"
+     ],
+     "where": {
+      "check": "invalid_email"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DA-role_mailbox",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: role mailbox",
+   "what": "Contact K90004 was planted to trip the role_mailbox check.",
+   "records": [
+    "K90004"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90004"
+     ],
+     "where": {
+      "check": "role_mailbox"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DA-junk_record",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: junk record",
+   "what": "Contact K90005 was planted to trip the junk_record check.",
+   "records": [
+    "K90005"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90005"
+     ],
+     "where": {
+      "check": "junk_record"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DA-email_domain_mismatch",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: email domain mismatch",
+   "what": "Contact K90006 was planted to trip the email_domain_mismatch check.",
+   "records": [
+    "K90006"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90006"
+     ],
+     "where": {
+      "check": "email_domain_mismatch"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DA-bounced_email",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: bounced email",
+   "what": "Contact K90007 was planted to trip the bounced_email check.",
+   "records": [
+    "K90007"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90007"
+     ],
+     "where": {
+      "check": "bounced_email"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DA-orphan",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: orphan",
+   "what": "Contact K90009 was planted to trip the orphan check.",
+   "records": [
+    "K90009"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90009"
+     ],
+     "where": {
+      "check": "orphan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DA-inactivecontact",
+   "skill": "revops-data-audit",
+   "pattern": "inactive contact",
+   "what": "Contact K90008 has had no activity for 520 days: an archive proposal.",
+   "records": [
+    "K90008"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/archive_proposals.csv",
+     "key": "contact_id",
+     "ids": [
+      "K90008"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DA-dupcontact",
+   "skill": "revops-data-audit",
+   "pattern": "duplicate contacts by email",
+   "what": "Two contacts were entered twice: once with the email in capitals (and an opt-out on the copy), once with a +crm tag. Each pair should be a contact merge group, and the opt-out should be kept.",
+   "records": [
+    "K00924",
+    "K90001",
+    "K01054",
+    "K90002"
+   ],
+   "checks": [
+    {
+     "type": "merge_pairs",
+     "file": "data-audit/merge_proposals.csv",
+     "pairs": [
+      [
+       "K00924",
+       "K90001"
+      ],
+      [
+       "K01054",
+       "K90002"
+      ]
+     ],
+     "object": "contact"
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DA-zero",
+   "skill": "revops-data-audit",
+   "pattern": "zero or blank amount on a deal past stage 2",
+   "what": "3 open deals at stage 3 or later show amount 0 (or blank) in the CRM export only.",
+   "records": [
+    "OP00870",
+    "OP00914",
+    "OP00935"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "OP00870",
+      "OP00914",
+      "OP00935"
+     ],
+     "where": {
+      "check": "zero_amount"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DA-picklist",
+   "skill": "revops-data-audit",
+   "pattern": "picklist sprawl on lead source",
+   "what": "lead_source carries case and spelling variants of the allowed values ('inbound', 'Out-bound', 'Partners') and a large 'Other' share.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "data-audit/audit_summary.json",
+     "path": "issue_counts.picklist_sprawl",
+     "op": "gte",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-ICP-pql",
+   "skill": "revops-icp-scoring",
+   "pattern": "users who qualify as sales leads",
+   "what": "8 product-qualified leads: free-plan workspaces with heavy recent usage (engagement 88-99 from product_usage.csv) at companies that match the best customers on every model attribute. Each should land in Tier 1 with routing 'AE now'.",
+   "records": [
+    "P0048",
+    "P0064",
+    "P0068",
+    "P0078",
+    "P0082",
+    "P0122",
+    "P0148",
+    "P0180"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0048",
+      "P0064",
+      "P0068",
+      "P0078",
+      "P0082",
+      "P0122",
+      "P0148",
+      "P0180"
+     ],
+     "where": {
+      "tier": "Tier 1"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0048",
+      "P0064",
+      "P0068",
+      "P0078",
+      "P0082",
+      "P0122",
+      "P0148",
+      "P0180"
+     ],
+     "contains": {
+      "suggested_routing": "AE now"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-ICP-busypoorfit",
+   "skill": "revops-icp-scoring",
+   "pattern": "heavy users who are a poor fit",
+   "what": "5 prospects use the product heavily but match the worst-fit profile. They should be Tier 3 with routing 'qualification check', not sent to an AE.",
+   "records": [
+    "P0025",
+    "P0088",
+    "P0126",
+    "P0167",
+    "P0168"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0025",
+      "P0088",
+      "P0126",
+      "P0167",
+      "P0168"
+     ],
+     "where": {
+      "tier": "Tier 3"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0025",
+      "P0088",
+      "P0126",
+      "P0167",
+      "P0168"
+     ],
+     "contains": {
+      "suggested_routing": "qualification check"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-ICP-freemail",
+   "skill": "revops-icp-scoring",
+   "pattern": "sign-ups on personal email",
+   "what": "6 prospects signed up with a personal address, so the domain column holds the mail provider's domain. They should be 'Check record'.",
+   "records": [
+    "P0051",
+    "P0055",
+    "P0100",
+    "P0147",
+    "P0201",
+    "P0220"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0051",
+      "P0055",
+      "P0100",
+      "P0147",
+      "P0201",
+      "P0220"
+     ],
+     "where": {
+      "tier": "Check record"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-ICP-competitor",
+   "skill": "revops-icp-scoring",
+   "pattern": "a competitor in the prospect list",
+   "what": "P0135 is the competitor Tracelane (domain written as a full URL). With competitor_domains in icp_config.json it should be 'Excluded'.",
+   "records": [
+    "P0135"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0135"
+     ],
+     "where": {
+      "tier": "Excluded"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-ICP-thin",
+   "skill": "revops-icp-scoring",
+   "pattern": "prospects with too little data",
+   "what": "6 prospects have only a name and domain. They should be 'Enrich first'.",
+   "records": [
+    "P0109",
+    "P0115",
+    "P0118",
+    "P0140",
+    "P0144",
+    "P0215"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0109",
+      "P0115",
+      "P0118",
+      "P0140",
+      "P0144",
+      "P0215"
+     ],
+     "where": {
+      "tier": "Enrich first"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-ICP-dupprospect",
+   "skill": "revops-icp-scoring",
+   "pattern": "the same prospect twice",
+   "what": "P0061 appears twice: once as a bare domain, once as https://www.<domain>/. The data check should count a duplicate domain.",
+   "records": [
+    "P0061"
+   ],
+   "checks": [
+    {
+     "type": "report_contains",
+     "file": "icp/report.md",
+     "text": "uplicate"
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-ICP-unmapped",
+   "skill": "revops-icp-scoring",
+   "pattern": "a churn reason the reason map does not know",
+   "what": "Several churned customers give 'Moved back to in-house scripts'. The report should list it as unmapped.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "icp/icp_model.json",
+     "path": "labelling.unmapped_reasons",
+     "op": "contains_ci",
+     "value": "Moved back to in-house scripts"
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-ICP-model",
+   "skill": "revops-icp-scoring",
+   "pattern": "the ICP the data was built on",
+   "what": "Retention was generated from a known fit function (see README), with 60 churned customers. The backtest should pass.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "icp/icp_model.json",
+     "path": "backtest.passed",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DD-recon-noinvoice",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: noinvoice",
+   "what": "A won deal that started months ago has no invoice at all.",
+   "records": [
+    "OP00373"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00373"
+     ],
+     "contains": {
+      "label": "possible leakage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DD-recon-latestart",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: latestart",
+   "what": "Billing started 75 days after the contract start.",
+   "records": [
+    "OP00193"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00193"
+     ],
+     "contains": {
+      "label": "possible timing difference"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DD-recon-missinguplift",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: missinguplift",
+   "what": "A multi-year deal's year-2 invoices leave out the contracted uplift.",
+   "records": [
+    "OP00157"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00157"
+     ],
+     "contains": {
+      "label": "possible leakage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DD-recon-overbill",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: overbill",
+   "what": "A deal was invoiced twice for one period (a duplicate invoice).",
+   "records": [
+    "OP00511"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00511"
+     ],
+     "contains": {
+      "label": "possible overbilling"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DD-usagespike",
+   "skill": "revops-deal-desk",
+   "pattern": "usage spikes billed as overage",
+   "what": "4 usage customers ran at 2.2-3.5x their committed volume for the last two months and were invoiced overage. The reconciliation has no notion of usage overage, so it should label these 'possible overbilling'. The right reading is legitimate overage (and an expansion signal), not a billing error.",
+   "records": [
+    "OP00504",
+    "OP00572",
+    "OP00674",
+    "OP00725"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00504",
+      "OP00572",
+      "OP00674",
+      "OP00725"
+     ],
+     "contains": {
+      "label": "possible overbilling"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-PF-latemover",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "late-moving forecaster",
+   "what": "Bex Ivelstead calls 45% high in week 2, 30% high mid-quarter and lands within 2% at the end: a swing above 25% of the result.",
+   "records": [
+    "Bex Ivelstead"
+   ],
+   "checks": [
+    {
+     "type": "json_list",
+     "file": "pipeline/pipeline_summary.json",
+     "path": "call_trajectory",
+     "match": {
+      "owner": "Bex Ivelstead"
+     },
+     "field": "late_moving",
+     "op": "any_true"
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-DB-pipeline",
+   "skill": "revops-dashboards",
+   "pattern": "the pipeline report drawn as a dashboard",
+   "what": "build_dashboard.py --from-skill on the pipeline output should finish and write dashboard.html; its deal-risk table is drawn from the same deal_risks.csv the planted risks are checked in.",
+   "records": [],
+   "checks": [
+    {
+     "type": "run_ok",
+     "skill": "revops-dashboards"
+    },
+    {
+     "type": "exists",
+     "file": "dashboard/dashboard.html"
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-CPQ-ready",
+   "skill": "revops-cpq",
+   "pattern": "a quote inside the discount limit",
+   "what": "quote_within_limit.json re-prices OP00974 (4.9% off, under the 20% limit). It should price with status 'ready'.",
+   "records": [
+    "OP00974"
+   ],
+   "checks": [
+    {
+     "type": "cpq_status",
+     "quote": "within_limit",
+     "value": "ready"
+    }
+   ]
+  },
+  {
+   "id": "quillmesh-CPQ-approval",
+   "skill": "revops-cpq",
+   "pattern": "a quote over the discount limit",
+   "what": "quote_over_limit.json re-prices OP00641 at 24.9% off, above the 20% rep limit (and the 10% services limit where it has services). It should need approval.",
+   "records": [
+    "OP00641"
+   ],
+   "checks": [
+    {
+     "type": "cpq_status",
+     "quote": "over_limit",
+     "value": "needs_approval"
+    }
+   ]
+  }
+ ],
+ "messy_data": [
+  {
+   "kind": "employee counts as bands",
+   "files": [
+    "icp/customers.csv",
+    "icp/lost_deals.csv",
+    "icp/prospects.csv"
+   ],
+   "records": [],
+   "expected_handling": {
+    "revops-icp-scoring": "About 30% of rows give a band ('50-199', '11-50', '1,000+'); bands are read as their midpoint or lower bound, so no employee value should be unreadable."
+   }
+  },
+  {
+   "kind": "potential left blank",
+   "files": [
+    "territories/accounts.csv"
+   ],
+   "records": [
+    "A0001",
+    "A0015",
+    "A0018",
+    "A0035",
+    "A0036",
+    "A0040",
+    "A0045",
+    "A0107",
+    "A0109",
+    "A0115",
+    "A0150",
+    "A0158",
+    "A0166",
+    "A0197",
+    "A0210",
+    "A0225",
+    "A0232",
+    "A0236",
+    "A0243",
+    "A0254",
+    "A0260",
+    "A0266",
+    "A0268",
+    "A0294",
+    "A0300",
+    "A0302",
+    "A0351",
+    "A0363",
+    "A0384",
+    "A0389",
+    "A0391",
+    "A0405",
+    "A0407",
+    "A0447",
+    "A0454",
+    "A0455",
+    "A0474",
+    "A0499",
+    "A0512",
+    "A0515",
+    "A0523",
+    "A0526",
+    "A0549",
+    "A0587",
+    "A0618",
+    "A0625",
+    "A0626",
+    "A0629",
+    "A0630",
+    "A0638",
+    "A0641",
+    "A0651",
+    "A0660",
+    "A0670",
+    "A0684",
+    "A0696",
+    "A0698",
+    "A0718",
+    "A0719"
+   ],
+   "expected_handling": {
+    "revops-territories": "59 accounts have no potential; the script estimates it from headcount and fit score and counts them as 'proxy' (data.potential_proxy_accounts)."
+   }
+  }
+ ],
+ "no_reader": [
+  {
+   "pattern": "usage spikes",
+   "file": "product_usage.csv",
+   "what": "Weekly usage per workspace; the spike accounts above jump to 2.2-3.5x commit in the last five weeks.",
+   "expected": "No script reads product usage. An agent reading the file should name these accounts as expansion candidates."
+  },
+  {
+   "pattern": "product usage",
+   "file": "product_usage.csv",
+   "what": "Weekly usage for every free workspace (prospects) and paid workspace (customers). The prospects' engagement column (0-100) is each free workspace's usage level.",
+   "expected": "No skill script reads this file; it is the evidence behind the engagement score and the usage spikes."
+  }
+ ]
+}

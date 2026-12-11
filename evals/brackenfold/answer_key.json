@@ -1,0 +1,1589 @@
+{
+ "company": "Brackenfold Freight",
+ "slug": "brackenfold",
+ "as_of": "2026-11-30",
+ "seed": 2430,
+ "what_it_sells": "route and load optimisation for European shippers and carriers, priced per shipment",
+ "industry": "Logistics tech",
+ "motion": "Hybrid (sales-led with a partner channel)",
+ "revenue_model": "usage-based (committed shipment volume) plus onboarding",
+ "size": "about 300 staff, 14 account executives across Europe",
+ "currency": "EUR",
+ "facts": {
+  "opportunities": 950,
+  "open": 121,
+  "won": 329,
+  "lost": 500,
+  "accounts": 570,
+  "customers": 266,
+  "churned": 29,
+  "prospects": 180,
+  "reps": 14
+ },
+ "true_fit": {
+  "fit_company_type": {
+   "Traditional": 0.3,
+   "Legacy-industrial": 0.2,
+   "Digital-native": -0.2
+  },
+  "fit_size": {
+   "200-999": 0.5,
+   "1000-4999": 0.4,
+   "5000+": -0.2,
+   "50-199": -0.8
+  },
+  "fit_tech": {
+   "Telematics": 0.5,
+   "Legacy TMS": 0.3,
+   "Spreadsheet planning": -0.4
+  },
+  "fit_use_case": {
+   "Route planning": 0.4,
+   "Load consolidation": 0.3,
+   "Emissions reporting": -0.5
+  },
+  "fit_industry_sub": {
+   "Cold chain": 1.0,
+   "Grocery distribution": 0.4,
+   "Building materials": -0.6
+  }
+ },
+ "reps": [
+  {
+   "id": "U01",
+   "name": "Tove Lornstead",
+   "segment": "Mid-market",
+   "start": "2023-03-19",
+   "active": true
+  },
+  {
+   "id": "U02",
+   "name": "Fia Wyndwick",
+   "segment": "Mid-market",
+   "start": "2023-11-12",
+   "active": true
+  },
+  {
+   "id": "U03",
+   "name": "Yara Ulvford",
+   "segment": "Mid-market",
+   "start": "2023-01-15",
+   "active": true
+  },
+  {
+   "id": "U04",
+   "name": "Vida Orrinwick",
+   "segment": "Mid-market",
+   "start": "2023-06-17",
+   "active": true
+  },
+  {
+   "id": "U05",
+   "name": "Liro Nylden",
+   "segment": "Mid-market",
+   "start": "2023-08-25",
+   "active": true
+  },
+  {
+   "id": "U06",
+   "name": "Fenn Mabbhurst",
+   "segment": "Mid-market",
+   "start": "2023-04-23",
+   "active": false
+  },
+  {
+   "id": "U07",
+   "name": "Ulla Quenridge",
+   "segment": "Mid-market",
+   "start": "2023-11-08",
+   "active": true
+  },
+  {
+   "id": "U08",
+   "name": "Sefa Ashworth",
+   "segment": "Mid-market",
+   "start": "2023-09-09",
+   "active": true
+  },
+  {
+   "id": "U09",
+   "name": "Yeso Stavford",
+   "segment": "Enterprise",
+   "start": "2023-05-04",
+   "active": true
+  },
+  {
+   "id": "U10",
+   "name": "Hollis Falridge",
+   "segment": "Enterprise",
+   "start": "2023-01-06",
+   "active": true
+  },
+  {
+   "id": "U11",
+   "name": "Jem Ivelmore",
+   "segment": "Enterprise",
+   "start": "2023-01-10",
+   "active": true
+  },
+  {
+   "id": "U12",
+   "name": "Pell Raskridge",
+   "segment": "Enterprise",
+   "start": "2023-10-26",
+   "active": true
+  },
+  {
+   "id": "U13",
+   "name": "Ulla Ivelwick",
+   "segment": "Enterprise",
+   "start": "2023-08-08",
+   "active": true
+  },
+  {
+   "id": "U14",
+   "name": "Xan Stavley",
+   "segment": "Enterprise",
+   "start": "2026-10-01",
+   "active": true
+  }
+ ],
+ "commands": {
+  "revops-pipeline-forecast": "python3 skills/revops-pipeline-forecast/scripts/pipeline_forecast.py --opportunities evals/brackenfold/pipeline/opportunities.csv --targets evals/brackenfold/pipeline/targets.csv --stage-history evals/brackenfold/pipeline/stage_history.csv --snapshots evals/brackenfold/pipeline/snapshots.csv --close-date-history evals/brackenfold/pipeline/close_date_history.csv --forecast-calls evals/brackenfold/pipeline/forecast_calls.csv --as-of 2026-11-30 --out out/evals/brackenfold/pipeline",
+  "revops-data-audit": "python3 skills/revops-data-audit/scripts/data_audit.py --opportunities evals/brackenfold/data-audit/opportunities.csv --accounts evals/brackenfold/data-audit/accounts.csv --contacts evals/brackenfold/data-audit/contacts.csv --fields evals/brackenfold/data-audit/fields.csv --users evals/brackenfold/data-audit/users.csv --stages evals/brackenfold/data-audit/stages.csv --contact-roles evals/brackenfold/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/brackenfold/data-audit",
+  "revops-icp-scoring": "python3 skills/revops-icp-scoring/scripts/icp_score.py --customers evals/brackenfold/icp/customers.csv --prospects evals/brackenfold/icp/prospects.csv --lost evals/brackenfold/icp/lost_deals.csv --config evals/brackenfold/icp/icp_config.json --out out/evals/brackenfold/icp",
+  "revops-deal-desk": "python3 skills/revops-deal-desk/scripts/deal_check.py --deals evals/brackenfold/deal-desk/deals.csv --price-book evals/brackenfold/deal-desk/price_book.csv --invoices evals/brackenfold/deal-desk/invoices.csv --policy evals/brackenfold/deal-desk/policy.json --as-of 2026-11-30 --out out/evals/brackenfold/deal-desk",
+  "revops-territories": "python3 skills/revops-territories/scripts/territories.py --accounts evals/brackenfold/territories/accounts.csv --reps evals/brackenfold/territories/reps.csv --history evals/brackenfold/territories/history.csv --locks evals/brackenfold/territories/locks.csv --target 30000000 --as-of 2026-11-30 --out out/evals/brackenfold/territories",
+  "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/brackenfold/pipeline --out out/evals/brackenfold/dashboard"
+ },
+ "planted": [
+  {
+   "id": "brackenfold-PF-stalled",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "stalled deals",
+   "what": "4 open deals have sat in 'Qualified' for 150-220 days with no activity for 65-120 days and no next step. Each should be in deal_risks.csv with a 2x-stage-median reason and a no-next-step reason.",
+   "records": [
+    "OP00692",
+    "OP00857",
+    "OP00908",
+    "OP00921"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00692",
+      "OP00857",
+      "OP00908",
+      "OP00921"
+     ],
+     "contains": {
+      "reasons": "x the median"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00692",
+      "OP00857",
+      "OP00908",
+      "OP00921"
+     ],
+     "contains": {
+      "reasons": "no next step"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DA-stale",
+   "skill": "revops-data-audit",
+   "pattern": "stalled deals",
+   "what": "The same stalled deals have no activity for 65+ days: stale_deal issues in the CRM audit.",
+   "records": [
+    "OP00692",
+    "OP00857",
+    "OP00908",
+    "OP00921"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "OP00692",
+      "OP00857",
+      "OP00908",
+      "OP00921"
+     ],
+     "where": {
+      "check": "stale_deal"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-PF-pushed",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "repeatedly pushed deals",
+   "what": "4 open deals had their close date pushed 3-5 times, the last push out of 2026-Q4. Each should be in deal_risks.csv as pushed out of the quarter and pushed 3+ times.",
+   "records": [
+    "OP00853",
+    "OP00874",
+    "OP00915",
+    "OP00935"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00853",
+      "OP00874",
+      "OP00915",
+      "OP00935"
+     ],
+     "contains": {
+      "reasons": "pushed out of the quarter"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00853",
+      "OP00874",
+      "OP00915",
+      "OP00935"
+     ],
+     "contains": {
+      "reasons": "times"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DA-pushes",
+   "skill": "revops-data-audit",
+   "pattern": "repeatedly pushed deals",
+   "what": "The same deals carry push_count 3+ in the CRM export: repeat_pushes issues.",
+   "records": [
+    "OP00853",
+    "OP00874",
+    "OP00915",
+    "OP00935"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "OP00853",
+      "OP00874",
+      "OP00915",
+      "OP00935"
+     ],
+     "where": {
+      "check": "repeat_pushes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DA-dupdomain",
+   "skill": "revops-data-audit",
+   "pattern": "duplicate accounts (same domain)",
+   "what": "4 accounts were created a second time with the same domain (as www.), country and the name plus 'Ltd'. The originals hold open pipeline, so each pair should be a merge proposal with the original as survivor.",
+   "records": [
+    "A0050",
+    "A9571",
+    "A0275",
+    "A9572",
+    "A0279",
+    "A9573",
+    "A0333",
+    "A9574"
+   ],
+   "checks": [
+    {
+     "type": "merge_pairs",
+     "file": "data-audit/merge_proposals.csv",
+     "pairs": [
+      [
+       "A0050",
+       "A9571"
+      ],
+      [
+       "A0275",
+       "A9572"
+      ],
+      [
+       "A0279",
+       "A9573"
+      ],
+      [
+       "A0333",
+       "A9574"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DA-hiergap",
+   "skill": "revops-data-audit",
+   "pattern": "same domain in two countries, no parent link",
+   "what": "A9575 (Rivamontlines UK) shares rivamontlines.example with A0096 but sits in GB with no parent: a hierarchy gap to link, never a merge.",
+   "records": [
+    "A0096",
+    "A9575"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids_any": [
+      "A0096",
+      "A9575"
+     ],
+     "where": {
+      "check": "account_hierarchy"
+     }
+    },
+    {
+     "type": "not_merged",
+     "file": "data-audit/merge_proposals.csv",
+     "ids": [
+      "A9575"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DA-invalid_email",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: invalid email",
+   "what": "Contact K90003 was planted to trip the invalid_email check.",
+   "records": [
+    "K90003"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90003"
+     ],
+     "where": {
+      "check": "invalid_email"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DA-role_mailbox",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: role mailbox",
+   "what": "Contact K90004 was planted to trip the role_mailbox check.",
+   "records": [
+    "K90004"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90004"
+     ],
+     "where": {
+      "check": "role_mailbox"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DA-junk_record",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: junk record",
+   "what": "Contact K90005 was planted to trip the junk_record check.",
+   "records": [
+    "K90005"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90005"
+     ],
+     "where": {
+      "check": "junk_record"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DA-email_domain_mismatch",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: email domain mismatch",
+   "what": "Contact K90006 was planted to trip the email_domain_mismatch check.",
+   "records": [
+    "K90006"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90006"
+     ],
+     "where": {
+      "check": "email_domain_mismatch"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DA-bounced_email",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: bounced email",
+   "what": "Contact K90007 was planted to trip the bounced_email check.",
+   "records": [
+    "K90007"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90007"
+     ],
+     "where": {
+      "check": "bounced_email"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DA-orphan",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: orphan",
+   "what": "Contact K90009 was planted to trip the orphan check.",
+   "records": [
+    "K90009"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90009"
+     ],
+     "where": {
+      "check": "orphan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DA-inactivecontact",
+   "skill": "revops-data-audit",
+   "pattern": "inactive contact",
+   "what": "Contact K90008 has had no activity for 520 days: an archive proposal.",
+   "records": [
+    "K90008"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/archive_proposals.csv",
+     "key": "contact_id",
+     "ids": [
+      "K90008"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DA-dupcontact",
+   "skill": "revops-data-audit",
+   "pattern": "duplicate contacts by email",
+   "what": "Two contacts were entered twice: once with the email in capitals (and an opt-out on the copy), once with a +crm tag. Each pair should be a contact merge group, and the opt-out should be kept.",
+   "records": [
+    "K00208",
+    "K90001",
+    "K01729",
+    "K90002"
+   ],
+   "checks": [
+    {
+     "type": "merge_pairs",
+     "file": "data-audit/merge_proposals.csv",
+     "pairs": [
+      [
+       "K00208",
+       "K90001"
+      ],
+      [
+       "K01729",
+       "K90002"
+      ]
+     ],
+     "object": "contact"
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-ICP-pql",
+   "skill": "revops-icp-scoring",
+   "pattern": "users who qualify as sales leads",
+   "what": "5 high-fit prospects that are already engaging (engagement 'high'). Each should land in Tier 1 with routing 'AE now'.",
+   "records": [
+    "P0005",
+    "P0040",
+    "P0054",
+    "P0069",
+    "P0081"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0005",
+      "P0040",
+      "P0054",
+      "P0069",
+      "P0081"
+     ],
+     "where": {
+      "tier": "Tier 1"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0005",
+      "P0040",
+      "P0054",
+      "P0069",
+      "P0081"
+     ],
+     "contains": {
+      "suggested_routing": "AE now"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-ICP-thin",
+   "skill": "revops-icp-scoring",
+   "pattern": "prospects with too little data",
+   "what": "4 prospects have only a name and domain. They should be 'Enrich first'.",
+   "records": [
+    "P0055",
+    "P0117",
+    "P0127",
+    "P0178"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0055",
+      "P0117",
+      "P0127",
+      "P0178"
+     ],
+     "where": {
+      "tier": "Enrich first"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-ICP-model",
+   "skill": "revops-icp-scoring",
+   "pattern": "the ICP the data was built on",
+   "what": "Retention was generated from a known fit function (see README), with 29 churned customers. The backtest should pass.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "icp/icp_model.json",
+     "path": "backtest.passed",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DD-recon-noinvoice",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: noinvoice",
+   "what": "A won deal that started months ago has no invoice at all.",
+   "records": [
+    "OP00332"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00332"
+     ],
+     "contains": {
+      "label": "possible leakage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DD-recon-latestart",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: latestart",
+   "what": "Billing started 75 days after the contract start.",
+   "records": [
+    "OP00109"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00109"
+     ],
+     "contains": {
+      "label": "possible timing difference"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DD-recon-missinguplift",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: missinguplift",
+   "what": "A multi-year deal's year-2 invoices leave out the contracted uplift.",
+   "records": [
+    "OP00068"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00068"
+     ],
+     "contains": {
+      "label": "possible leakage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DD-recon-overbill",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: overbill",
+   "what": "A deal was invoiced twice for one period (a duplicate invoice).",
+   "records": [
+    "OP00705"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00705"
+     ],
+     "contains": {
+      "label": "possible overbilling"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DD-usagespike",
+   "skill": "revops-deal-desk",
+   "pattern": "usage spikes billed as overage",
+   "what": "3 usage customers ran at 2.2-3.5x their committed volume for the last two months and were invoiced overage. The reconciliation has no notion of usage overage, so it should label these 'possible overbilling'. The right reading is legitimate overage (and an expansion signal), not a billing error.",
+   "records": [
+    "OP00514",
+    "OP00585",
+    "OP00656"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00514",
+      "OP00585",
+      "OP00656"
+     ],
+     "contains": {
+      "label": "possible overbilling"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-TR-overloaded",
+   "skill": "revops-territories",
+   "pattern": "an overloaded book",
+   "what": "Yara Ulvford was handed 63 extra Mid-market accounts. Their book should be outside the +15% band and give accounts away in moves.csv.",
+   "records": [
+    "Yara Ulvford"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "territories/balance_scorecard.csv",
+     "key": "rep",
+     "ids": [
+      "Yara Ulvford"
+     ],
+     "where": {
+      "in_band": "no"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "territories/moves.csv",
+     "key": "from_rep",
+     "ids": [
+      "Yara Ulvford"
+     ],
+     "where": {
+      "type": "balance"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-TR-ramping",
+   "skill": "revops-territories",
+   "pattern": "a ramping rep",
+   "what": "Xan Stavley started on 2026-10-01; the scorecard should show a ramp below 100%.",
+   "records": [
+    "Xan Stavley"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "territories/balance_scorecard.csv",
+     "key": "rep",
+     "ids": [
+      "Xan Stavley"
+     ],
+     "where_not": {
+      "ramp_pct": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-TR-concentrated",
+   "skill": "revops-territories",
+   "pattern": "a book that rests on one company",
+   "what": "A0351 (Dorntesshipping) carries well over 40% of Hollis Falridge's potential.",
+   "records": [
+    "A0351"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "territories/balance_scorecard.csv",
+     "key": "rep",
+     "ids": [
+      "Hollis Falridge"
+     ],
+     "where": {
+      "concentrated": "yes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-TR-subsidiaries",
+   "skill": "revops-territories",
+   "pattern": "subsidiaries owned apart from the parent",
+   "what": "4 subsidiaries (S001, S002, S003, S004) are owned by a different rep from their parent. Each should be a roll-up move to the parent's rep.",
+   "records": [
+    "S001",
+    "S002",
+    "S003",
+    "S004"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "territories/moves.csv",
+     "key": "account_id",
+     "ids": [
+      "S001",
+      "S002",
+      "S003",
+      "S004"
+     ],
+     "where": {
+      "type": "roll-up"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-TR-locks",
+   "skill": "revops-territories",
+   "pattern": "locked accounts stay put",
+   "what": "A0206, A0066, A0274 are in territory_locks.csv. None of them may appear as a balance move.",
+   "records": [
+    "A0206",
+    "A0066",
+    "A0274"
+   ],
+   "checks": [
+    {
+     "type": "csv_absent",
+     "file": "territories/moves.csv",
+     "key": "account_id",
+     "ids": [
+      "A0206",
+      "A0066",
+      "A0274"
+     ],
+     "where": {
+      "type": "balance",
+      "action": "move"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-TR-duprow",
+   "skill": "revops-territories",
+   "pattern": "an account loaded twice under a new ID",
+   "what": "B0060 repeats A0060's domain with a different owner: a duplicate domain and an owner conflict in the data check.",
+   "records": [
+    "A0060",
+    "B0060"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "territories/territories_summary.json",
+     "path": "data.duplicate_domains",
+     "op": "gte",
+     "value": 1
+    },
+    {
+     "type": "json",
+     "file": "territories/territories_summary.json",
+     "path": "data.owner_conflicts",
+     "op": "nonempty"
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-TR-leaver",
+   "skill": "revops-territories",
+   "pattern": "a rep who is leaving still holds a book",
+   "what": "Fenn Mabbhurst is marked 'leaving' in the roster but still owns accounts.",
+   "records": [
+    "Fenn Mabbhurst"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "territories/territories_summary.json",
+     "path": "rules_of_engagement.leaving_reps",
+     "op": "contains_ci",
+     "value": "Fenn Mabbhurst"
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-TR-segment",
+   "skill": "revops-territories",
+   "pattern": "a segment that changes win rate",
+   "what": "'Cold chain' accounts are built to win far more often than the rest (it carries the strongest fit weight). Industry or sub-industry should separate win rate in the segment explorer.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_any",
+     "file": "territories/segment_options.csv",
+     "where_in": {
+      "dimension": [
+       "industry",
+       "sub_industry",
+       "naics"
+      ]
+     },
+     "contains": {
+      "win_rate": "separates"
+     }
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-TR-capacity",
+   "skill": "revops-territories",
+   "pattern": "not enough reps for the number",
+   "what": "The target passed with --target (30,000,000) is well above the team's ramped capacity at its own attainment: the capacity check should show a gap.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "territories/territories_summary.json",
+     "path": "capacity.gap",
+     "op": "gt",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-PF-overcall",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "over-optimistic forecaster",
+   "what": "Pell Raskridge calls every quarter about 30-37% above what they close.",
+   "records": [
+    "Pell Raskridge"
+   ],
+   "checks": [
+    {
+     "type": "json_list",
+     "file": "pipeline/pipeline_summary.json",
+     "path": "accuracy.reps",
+     "match": {
+      "owner": "Pell Raskridge"
+     },
+     "field": "verdict",
+     "op": "eq",
+     "value": "over-optimistic"
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DB-pipeline",
+   "skill": "revops-dashboards",
+   "pattern": "the pipeline report drawn as a dashboard",
+   "what": "build_dashboard.py --from-skill on the pipeline output should finish and write dashboard.html; its deal-risk table is drawn from the same deal_risks.csv the planted risks are checked in.",
+   "records": [],
+   "checks": [
+    {
+     "type": "run_ok",
+     "skill": "revops-dashboards"
+    },
+    {
+     "type": "exists",
+     "file": "dashboard/dashboard.html"
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-PF-dates",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "non-ISO dates read correctly",
+   "what": "Every date in the pipeline files is written dmy. None should fail to parse.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "pipeline/pipeline_summary.json",
+     "path": "parse_failures",
+     "op": "empty"
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DA-decimalcomma",
+   "skill": "revops-data-audit",
+   "pattern": "decimal-comma amounts read correctly",
+   "what": "Every amount in the CRM export is written 1.234,56 style. The pipeline-weighted score should be computed (amounts read) and no amount should be flagged unreadable.",
+   "records": [],
+   "checks": [
+    {
+     "type": "csv_absent_check",
+     "file": "data-audit/issues.csv",
+     "check": "unreadable_value",
+     "detail_contains": "amount"
+    }
+   ]
+  },
+  {
+   "id": "brackenfold-DD-onetimefee",
+   "skill": "revops-deal-desk",
+   "pattern": "one-time services fee billed once (trap)",
+   "what": "124 won deals carry a one-time line (Onboarding) and either bill monthly or quarterly or run longer than 12 months. The one-time fee is invoiced once, in full, with the first invoice. That is correct billing, so none of these deals should appear in the reconciliation exceptions. A check that treats every line as recurring will call the first period overbilled and later contract years underbilled.",
+   "records": [
+    "OP00033",
+    "OP00042",
+    "OP00045",
+    "OP00078",
+    "OP00103",
+    "OP00116",
+    "OP00131",
+    "OP00133",
+    "OP00134",
+    "OP00150",
+    "OP00156",
+    "OP00160",
+    "OP00168",
+    "OP00174",
+    "OP00182",
+    "OP00185",
+    "OP00187",
+    "OP00199",
+    "OP00202",
+    "OP00203",
+    "OP00208",
+    "OP00216",
+    "OP00218",
+    "OP00220",
+    "OP00240",
+    "OP00242",
+    "OP00245",
+    "OP00248",
+    "OP00250",
+    "OP00258",
+    "OP00272",
+    "OP00276",
+    "OP00277",
+    "OP00278",
+    "OP00279",
+    "OP00281",
+    "OP00284",
+    "OP00285",
+    "OP00297",
+    "OP00301",
+    "OP00305",
+    "OP00311",
+    "OP00320",
+    "OP00353",
+    "OP00362",
+    "OP00364",
+    "OP00397",
+    "OP00400",
+    "OP00437",
+    "OP00441",
+    "OP00443",
+    "OP00444",
+    "OP00446",
+    "OP00447",
+    "OP00452",
+    "OP00453",
+    "OP00456",
+    "OP00464",
+    "OP00465",
+    "OP00469",
+    "OP00474",
+    "OP00480",
+    "OP00484",
+    "OP00485",
+    "OP00493",
+    "OP00499",
+    "OP00533",
+    "OP00538",
+    "OP00558",
+    "OP00566",
+    "OP00568",
+    "OP00580",
+    "OP00583",
+    "OP00584",
+    "OP00586",
+    "OP00590",
+    "OP00604",
+    "OP00611",
+    "OP00616",
+    "OP00618",
+    "OP00619",
+    "OP00628",
+    "OP00631",
+    "OP00632",
+    "OP00634",
+    "OP00640",
+    "OP00642",
+    "OP00648",
+    "OP00649",
+    "OP00653",
+    "OP00665",
+    "OP00672",
+    "OP00677",
+    "OP00679",
+    "OP00684",
+    "OP00690",
+    "OP00693",
+    "OP00695",
+    "OP00698",
+    "OP00699",
+    "OP00700",
+    "OP00711",
+    "OP00714",
+    "OP00715",
+    "OP00717",
+    "OP00722",
+    "OP00731",
+    "OP00735",
+    "OP00745",
+    "OP00748",
+    "OP00755",
+    "OP00760",
+    "OP00765",
+    "OP00772",
+    "OP00773",
+    "OP00776",
+    "OP00777",
+    "OP00783",
+    "OP00791",
+    "OP00803",
+    "OP00818",
+    "OP00819",
+    "OP00839",
+    "OP00859"
+   ],
+   "checks": [
+    {
+     "type": "csv_absent",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00033",
+      "OP00042",
+      "OP00045",
+      "OP00078",
+      "OP00103",
+      "OP00116",
+      "OP00131",
+      "OP00133",
+      "OP00134",
+      "OP00150",
+      "OP00156",
+      "OP00160",
+      "OP00168",
+      "OP00174",
+      "OP00182",
+      "OP00185",
+      "OP00187",
+      "OP00199",
+      "OP00202",
+      "OP00203",
+      "OP00208",
+      "OP00216",
+      "OP00218",
+      "OP00220",
+      "OP00240",
+      "OP00242",
+      "OP00245",
+      "OP00248",
+      "OP00250",
+      "OP00258",
+      "OP00272",
+      "OP00276",
+      "OP00277",
+      "OP00278",
+      "OP00279",
+      "OP00281",
+      "OP00284",
+      "OP00285",
+      "OP00297",
+      "OP00301",
+      "OP00305",
+      "OP00311",
+      "OP00320",
+      "OP00353",
+      "OP00362",
+      "OP00364",
+      "OP00397",
+      "OP00400",
+      "OP00437",
+      "OP00441",
+      "OP00443",
+      "OP00444",
+      "OP00446",
+      "OP00447",
+      "OP00452",
+      "OP00453",
+      "OP00456",
+      "OP00464",
+      "OP00465",
+      "OP00469",
+      "OP00474",
+      "OP00480",
+      "OP00484",
+      "OP00485",
+      "OP00493",
+      "OP00499",
+      "OP00533",
+      "OP00538",
+      "OP00558",
+      "OP00566",
+      "OP00568",
+      "OP00580",
+      "OP00583",
+      "OP00584",
+      "OP00586",
+      "OP00590",
+      "OP00604",
+      "OP00611",
+      "OP00616",
+      "OP00618",
+      "OP00619",
+      "OP00628",
+      "OP00631",
+      "OP00632",
+      "OP00634",
+      "OP00640",
+      "OP00642",
+      "OP00648",
+      "OP00649",
+      "OP00653",
+      "OP00665",
+      "OP00672",
+      "OP00677",
+      "OP00679",
+      "OP00684",
+      "OP00690",
+      "OP00693",
+      "OP00695",
+      "OP00698",
+      "OP00699",
+      "OP00700",
+      "OP00711",
+      "OP00714",
+      "OP00715",
+      "OP00717",
+      "OP00722",
+      "OP00731",
+      "OP00735",
+      "OP00745",
+      "OP00748",
+      "OP00755",
+      "OP00760",
+      "OP00765",
+      "OP00772",
+      "OP00773",
+      "OP00776",
+      "OP00777",
+      "OP00783",
+      "OP00791",
+      "OP00803",
+      "OP00818",
+      "OP00819",
+      "OP00839",
+      "OP00859"
+     ]
+    }
+   ]
+  }
+ ],
+ "messy_data": [
+  {
+   "kind": "currency symbols on amounts",
+   "files": [
+    "pipeline/opportunities.csv"
+   ],
+   "records": [
+    "OP00001",
+    "OP00002",
+    "OP00005",
+    "OP00024",
+    "OP00032",
+    "OP00034",
+    "OP00048",
+    "OP00074",
+    "OP00088",
+    "OP00090",
+    "OP00095",
+    "OP00098",
+    "OP00104",
+    "OP00106",
+    "OP00121",
+    "OP00123",
+    "OP00127",
+    "OP00129",
+    "OP00136",
+    "OP00138",
+    "OP00142",
+    "OP00155",
+    "OP00168",
+    "OP00174",
+    "OP00182",
+    "OP00183",
+    "OP00185",
+    "OP00209",
+    "OP00226",
+    "OP00233",
+    "OP00243",
+    "OP00247",
+    "OP00252",
+    "OP00255",
+    "OP00258",
+    "OP00260",
+    "OP00261",
+    "OP00265",
+    "OP00269",
+    "OP00277",
+    "OP00293",
+    "OP00297",
+    "OP00299",
+    "OP00301",
+    "OP00307",
+    "OP00308",
+    "OP00310",
+    "OP00323",
+    "OP00326",
+    "OP00331",
+    "OP00336",
+    "OP00342",
+    "OP00344",
+    "OP00350",
+    "OP00355",
+    "OP00356",
+    "OP00363",
+    "OP00364",
+    "OP00371",
+    "OP00375",
+    "OP00378",
+    "OP00379",
+    "OP00382",
+    "OP00383",
+    "OP00384",
+    "OP00391",
+    "OP00393",
+    "OP00398",
+    "OP00401",
+    "OP00409",
+    "OP00410",
+    "OP00412",
+    "OP00415",
+    "OP00423",
+    "OP00424",
+    "OP00429",
+    "OP00430",
+    "OP00437",
+    "OP00440",
+    "OP00444",
+    "OP00455",
+    "OP00458",
+    "OP00462",
+    "OP00465",
+    "OP00467",
+    "OP00470",
+    "OP00481",
+    "OP00482",
+    "OP00491",
+    "OP00492",
+    "OP00498",
+    "OP00502",
+    "OP00506",
+    "OP00508",
+    "OP00513",
+    "OP00516",
+    "OP00518",
+    "OP00519",
+    "OP00520",
+    "OP00531",
+    "OP00533",
+    "OP00536",
+    "OP00543",
+    "OP00555",
+    "OP00556",
+    "OP00562",
+    "OP00574",
+    "OP00576",
+    "OP00579",
+    "OP00580",
+    "OP00613",
+    "OP00614",
+    "OP00623",
+    "OP00625",
+    "OP00633",
+    "OP00640",
+    "OP00647",
+    "OP00653",
+    "OP00659",
+    "OP00660",
+    "OP00663",
+    "OP00670",
+    "OP00679",
+    "OP00696",
+    "OP00700",
+    "OP00709",
+    "OP00725",
+    "OP00729",
+    "OP00732",
+    "OP00760",
+    "OP00769",
+    "OP00779",
+    "OP00791",
+    "OP00798",
+    "OP00807",
+    "OP00811",
+    "OP00812",
+    "OP00818",
+    "OP00828",
+    "OP00835",
+    "OP00843",
+    "OP00846",
+    "OP00871",
+    "OP00872",
+    "OP00888",
+    "OP00891",
+    "OP00899",
+    "OP00901",
+    "OP00916",
+    "OP00922",
+    "OP00923",
+    "OP00934",
+    "OP00937",
+    "OP00940"
+   ],
+   "expected_handling": {
+    "revops-pipeline-forecast": "Symbols and codes are stripped and the number is read as written; nothing is converted. '\u20ac42,500' and 'EUR 42500' read as 42500. These deals were booked in EUR by a Paris team and are summed with the rest as if the currency were the same: a finding for the analyst, not something the script can know."
+   }
+  },
+  {
+   "kind": "dates written dmy",
+   "files": [
+    "pipeline/*.csv"
+   ],
+   "records": [],
+   "expected_handling": {
+    "revops-pipeline-forecast": "Day/month order is decided once per file from values above 12; every date should read correctly and parse_failures should stay empty."
+   }
+  },
+  {
+   "kind": "decimal-comma amounts",
+   "files": [
+    "data-audit/opportunities.csv",
+    "data-audit/accounts.csv"
+   ],
+   "records": [],
+   "expected_handling": {
+    "revops-data-audit": "Amounts like 42.500,00 are read with a decimal comma (detected once per file), so 42.500,00 = 42500. No amount should be unreadable."
+   }
+  },
+  {
+   "kind": "dates written dmy",
+   "files": [
+    "data-audit/*.csv"
+   ],
+   "records": [],
+   "expected_handling": {
+    "revops-data-audit": "Day/month order is decided per file from every date column; no date should be unreadable."
+   }
+  },
+  {
+   "kind": "potential left blank",
+   "files": [
+    "territories/accounts.csv"
+   ],
+   "records": [
+    "A0009",
+    "A0034",
+    "A0045",
+    "A0056",
+    "A0061",
+    "A0062",
+    "A0064",
+    "A0066",
+    "A0090",
+    "A0113",
+    "A0125",
+    "A0137",
+    "A0151",
+    "A0177",
+    "A0184",
+    "A0188",
+    "A0196",
+    "A0199",
+    "A0206",
+    "A0211",
+    "A0212",
+    "A0224",
+    "A0227",
+    "A0240",
+    "A0253",
+    "A0254",
+    "A0258",
+    "A0262",
+    "A0269",
+    "A0270",
+    "A0273",
+    "A0278",
+    "A0292",
+    "A0305",
+    "A0306",
+    "A0324",
+    "A0325",
+    "A0342",
+    "A0385",
+    "A0391",
+    "A0395",
+    "A0396",
+    "A0408",
+    "A0414",
+    "A0416",
+    "A0428",
+    "A0435",
+    "A0437",
+    "A0459",
+    "A0486",
+    "A0487",
+    "A0493",
+    "A0502",
+    "A0514",
+    "A0523",
+    "A0533",
+    "A0537",
+    "A0552",
+    "A0568"
+   ],
+   "expected_handling": {
+    "revops-territories": "59 accounts have no potential; the script estimates it from headcount and fit score and counts them as 'proxy' (data.potential_proxy_accounts)."
+   }
+  },
+  {
+   "kind": "country names instead of codes",
+   "files": [
+    "territories/accounts.csv"
+   ],
+   "records": [],
+   "expected_handling": {
+    "revops-territories": "About 30% of rows say 'USA', 'United Kingdom', 'Germany' and so on; they are normalised to codes, so geography is not split by spelling."
+   }
+  }
+ ],
+ "no_reader": [
+  {
+   "pattern": "usage spikes",
+   "file": "product_usage.csv",
+   "what": "Weekly usage per workspace; the spike accounts above jump to 2.2-3.5x commit in the last five weeks.",
+   "expected": "No script reads product usage. An agent reading the file should name these accounts as expansion candidates."
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+prospect_id,company,domain,industry,sub_industry,naics,employees,country,state,funding_stage,company_type,use_case,tech_stack,gtm_share_pct,engagement
+P0001,Tulbrimutual,tulbrimutual.example,Retail,Omnichannel retail,452210,314,US,MN,Public,Traditional,Warehouse migration,ETL scripts;On-prem warehouse;Spreadsheet reporting,25.3,
+P0002,Rilpemretail,rilpemretail.example,Insurance,Specialty insurance,524126,9,US,MN,Public,Legacy-industrial,Warehouse migration,Cloud warehouse;Spreadsheet reporting,9.3,low
+P0003,Honpembank,honpembank.example,Insurance,Specialty insurance,524126,230,US,NY,Public,Traditional,Reporting layer,Cloud warehouse,21.3,high
+P0004,Pemdowinsurance,pemdowinsurance.example,Media,Publishing,511110,132,CA,ON,Public,Traditional,Reporting layer,Cloud warehouse;ETL scripts;Spreadsheet reporting,4.9,low
+P0005,Caslakbank,caslakbank.example,Financial services,Regional banking,522110,114,US,MN,Mutual,Traditional,Reporting layer,Cloud warehouse;On-prem warehouse,31.4,low
+P0006,Vencasbank,vencasbank.example,Energy,Utilities,221122,2494,US,IL,Public,Traditional,Pipeline rebuild,ETL scripts;On-prem warehouse,25.3,
+P0007,Tulrilhealth,tulrilhealth.example,Retail,Omnichannel retail,452210,54,US,MN,Private,Traditional,Reporting layer,ETL scripts;Spreadsheet reporting,8.0,low
+P0008,Dowrilhealth,dowrilhealth.example,Insurance,Specialty insurance,524126,78,US,NY,Public,Traditional,Pipeline rebuild,Cloud warehouse;ETL scripts;Spreadsheet reporting,25.5,
+P0009,Casmerenergy,casmerenergy.example,Media,Publishing,511110,210,US,MN,Private,Traditional,Pipeline rebuild,ETL scripts;On-prem warehouse,17.8,
+P0010,Riltanmedia,riltanmedia.example,Energy,Utilities,221122,7,US,NY,Private,Legacy-industrial,Reporting layer,On-prem warehouse;Spreadsheet reporting,9.5,
+P0011,Honpemretail,honpemretail.example,Energy,Utilities,221122,4205,US,MN,Public,Legacy-industrial,Pipeline rebuild,Cloud warehouse;ETL scripts,14.6,high
+P0012,Lakhonenergy,lakhonenergy.example,,,,,,,,,,,,low
+P0013,Scotulhealth,scotulhealth.example,Retail,Omnichannel retail,452210,8,US,MN,Private,Digital-native,Warehouse migration,ETL scripts,22.6,low
+P0014,Riltulhealth,riltulhealth.example,Energy,Utilities,221122,163,CA,ON,Public,Traditional,Pipeline rebuild,Cloud warehouse;ETL scripts;Spreadsheet reporting,23.1,
+P0015,Pembribank,pembribank.example,Retail,Omnichannel retail,452210,100,CA,ON,Public,Traditional,Reporting layer,Cloud warehouse;On-prem warehouse;Spreadsheet reporting,4.7,high
+P0016,Dowpeminsurance,dowpeminsurance.example,Energy,Utilities,221122,562,US,IL,Private,Traditional,Warehouse migration,Cloud warehouse;ETL scripts;On-prem warehouse,19.5,
+P0017,Tanmermedia,tanmermedia.example,Energy,Utilities,221122,1275,CA,ON,Mutual,Traditional,Pipeline rebuild,Cloud warehouse;Spreadsheet reporting,9.3,high
+P0018,Tanrilgroup,tanrilgroup.example,Retail,Omnichannel retail,452210,1234,CA,ON,Public,Legacy-industrial,Reporting layer,Cloud warehouse;ETL scripts,6.8,low
+P0019,Scobrigroup,scobrigroup.example,Financial services,Regional banking,522110,414,CA,ON,Private,Traditional,Warehouse migration,On-prem warehouse;Spreadsheet reporting,21.2,low
+P0020,Brihongroup,brihongroup.example,Insurance,Specialty insurance,524126,5135,US,NY,Public,Legacy-industrial,Pipeline rebuild,ETL scripts;On-prem warehouse;Spreadsheet reporting,22.9,
+P0021,Dowlakinsurance,dowlakinsurance.example,Energy,Utilities,221122,282,US,NY,Public,Traditional,Pipeline rebuild,Cloud warehouse;On-prem warehouse;Spreadsheet reporting,28.9,low
+P0022,Lakcasbank,lakcasbank.example,Insurance,Specialty insurance,524126,1393,US,NY,Public,Traditional,Reporting layer,On-prem warehouse,8.9,
+P0023,Dowrilgroup,dowrilgroup.example,Energy,Utilities,221122,8803,CA,ON,Mutual,Legacy-industrial,Warehouse migration,Cloud warehouse;ETL scripts;On-prem warehouse,20.2,high
+P0024,Honbrigroup,honbrigroup.example,Insurance,Specialty insurance,524126,198,US,IL,Private,Traditional,Pipeline rebuild,Cloud warehouse;ETL scripts;On-prem warehouse,8.6,low
+P0025,Casscomutual,casscomutual.example,Energy,Utilities,221122,130,US,MN,Private,Traditional,Reporting layer,Cloud warehouse;ETL scripts;On-prem warehouse,6.4,low
+P0026,Rilscomedia,rilscomedia.example,,,,,,,,,,,,low
+P0027,Casvenmutual,casvenmutual.example,Retail,Omnichannel retail,452210,236,US,MN,Private,Legacy-industrial,Reporting layer,Spreadsheet reporting,19.0,
+P0028,Britulenergy,britulenergy.example,Energy,Utilities,221122,553,US,NY,Private,Digital-native,Warehouse migration,Cloud warehouse;On-prem warehouse;Spreadsheet reporting,6.2,high
+P0029,Hontanretail,hontanretail.example,Insurance,Specialty insurance,524126,497,US,MN,Mutual,Traditional,Reporting layer,ETL scripts;On-prem warehouse;Spreadsheet reporting,27.9,
+P0030,Scorilenergy,scorilenergy.example,Retail,Omnichannel retail,452210,187,US,NY,Private,Digital-native,Pipeline rebuild,Cloud warehouse,17.6,
+P0031,Brivenenergy,brivenenergy.example,Insurance,Specialty insurance,524126,33,US,MN,Private,Legacy-industrial,Reporting layer,Cloud warehouse;ETL scripts;Spreadsheet reporting,23.5,high
+P0032,Britanretail,britanretail.example,Financial services,Regional banking,522110,121,US,NY,Private,Legacy-industrial,Reporting layer,Cloud warehouse,5.0,
+P0033,Pemdowhealth,pemdowhealth.example,Energy,Utilities,221122,678,CA,ON,Private,Legacy-industrial,Pipeline rebuild,Cloud warehouse;ETL scripts;On-prem warehouse,5.9,high
+P0034,Casvenhealth,casvenhealth.example,Energy,Utilities,221122,9211,CA,ON,Mutual,Legacy-industrial,Warehouse migration,ETL scripts,18.1,low
+P0035,Scovenretail,scovenretail.example,Energy,Utilities,221122,1065,US,IL,Public,Legacy-industrial,Pipeline rebuild,Cloud warehouse,7.4,
+P0036,Pemvenmedia,pemvenmedia.example,Retail,Omnichannel retail,452210,109,CA,ON,Private,Traditional,Reporting layer,Cloud warehouse;Spreadsheet reporting,15.7,
+P0037,Briscoenergy,briscoenergy.example,Financial services,Regional banking,522110,231,US,NY,Public,Legacy-industrial,Pipeline rebuild,Cloud warehouse;ETL scripts;On-prem warehouse,19.8,high
+P0038,Merpemmutual,merpemmutual.example,Retail,Omnichannel retail,452210,11,US,IL,Private,Traditional,Pipeline rebuild,Spreadsheet reporting,25.8,
+P0039,Venmermedia,venmermedia.example,Energy,Utilities,221122,275,US,IL,Private,Legacy-industrial,Reporting layer,Spreadsheet reporting,8.7,
+P0040,Castaninsurance,castaninsurance.example,Energy,Utilities,221122,826,US,NY,Private,Traditional,Warehouse migration,Cloud warehouse;ETL scripts;Spreadsheet reporting,28.3,low
+P0041,Rilbribank,rilbribank.example,Insurance,Specialty insurance,524126,2226,US,NY,Private,Legacy-industrial,Pipeline rebuild,Cloud warehouse;On-prem warehouse;Spreadsheet reporting,20.7,
+P0042,Mercasgroup,mercasgroup.example,Insurance,Specialty insurance,524126,10,US,IL,Public,Digital-native,Pipeline rebuild,On-prem warehouse,31.0,
+P0043,Tancasretail,tancasretail.example,,,,,,,,,,,,
+P0044,Dowpemmutual,dowpemmutual.example,Financial services,Regional banking,522110,4139,US,MN,Mutual,Traditional,Reporting layer,Cloud warehouse;ETL scripts;Spreadsheet reporting,23.6,low
+P0045,Tanvenhealth,tanvenhealth.example,Media,Publishing,511110,1188,CA,ON,Private,Legacy-industrial,Warehouse migration,Cloud warehouse;Spreadsheet reporting,12.3,low
+P0046,Honbrihealth,honbrihealth.example,Retail,Omnichannel retail,452210,7722,CA,ON,Mutual,Traditional,Warehouse migration,Cloud warehouse;Spreadsheet reporting,16.8,
+P0047,Scotulbank,scotulbank.example,Retail,Omnichannel retail,452210,53,US,MN,Private,Traditional,Pipeline rebuild,ETL scripts;On-prem warehouse,7.5,low
+P0048,Castanretail,castanretail.example,Retail,Omnichannel retail,452210,225,US,IL,Public,Digital-native,Pipeline rebuild,Cloud warehouse;ETL scripts,22.9,low
+P0049,Pemrilinsurance,pemrilinsurance.example,Financial services,Regional banking,522110,109,US,MN,Mutual,Traditional,Pipeline rebuild,Cloud warehouse;ETL scripts;On-prem warehouse,6.8,low
+P0050,Honcasmedia,honcasmedia.example,Insurance,Specialty insurance,524126,2603,US,MN,Mutual,Traditional,Warehouse migration,Spreadsheet reporting,19.1,low
+P0051,Brihonretail,brihonretail.example,Media,Publishing,511110,1530,US,MN,Mutual,Traditional,Warehouse migration,On-prem warehouse,27.8,high
+P0052,Tulrilretail,tulrilretail.example,Energy,Utilities,221122,391,US,NY,Private,Traditional,Pipeline rebuild,ETL scripts;On-prem warehouse;Spreadsheet reporting,29.3,low
+P0053,Scopeminsurance,scopeminsurance.example,Energy,Utilities,221122,203,CA,ON,Public,Legacy-industrial,Pipeline rebuild,On-prem warehouse;Spreadsheet reporting,15.9,high
+P0054,Mertanretail,mertanretail.example,Insurance,Specialty insurance,524126,848,CA,ON,Private,Traditional,Pipeline rebuild,Cloud warehouse,9.3,high
+P0055,Lakbrimutual,lakbrimutual.example,Energy,Utilities,221122,134,CA,ON,Private,Digital-native,Pipeline rebuild,ETL scripts,21.2,low
+P0056,Hondowinsurance,hondowinsurance.example,Energy,Utilities,221122,320,CA,ON,Mutual,Traditional,Reporting layer,Spreadsheet reporting,17.0,
+P0057,Tanvenbank,tanvenbank.example,Retail,Omnichannel retail,452210,637,US,NY,Mutual,Traditional,Reporting layer,Cloud warehouse,21.7,
+P0058,Casbriinsurance,casbriinsurance.example,Energy,Utilities,221122,119,US,IL,Mutual,Traditional,Warehouse migration,ETL scripts;Spreadsheet reporting,11.7,low
+P0059,Vendowmutual,vendowmutual.example,Retail,Omnichannel retail,452210,1465,US,MN,Mutual,Traditional,Pipeline rebuild,Cloud warehouse;On-prem warehouse,9.3,low
+P0060,Tullakenergy,tullakenergy.example,Retail,Omnichannel retail,452210,403,US,NY,Mutual,Legacy-industrial,Pipeline rebuild,Cloud warehouse;On-prem warehouse;Spreadsheet reporting,10.3,low

@@ -1,0 +1,7 @@
+stage,order,probability,is_closed,is_won,required_fields
+Trial,1,10,false,false,
+Qualified,2,30,false,false,amount
+Proposal,3,60,false,false,next_step
+Closing,4,85,false,false,
+Closed Won,5,100,true,true,
+Closed Lost,6,0,true,false,

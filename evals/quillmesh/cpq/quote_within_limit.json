@@ -1,0 +1,60 @@
+{
+  "name": "Order form: Kainabcloud",
+  "template": "order_form",
+  "currency": "USD",
+  "term_months": 12,
+  "start_on": "2027-01-01",
+  "lines": [
+    {
+      "sku": "TS-1",
+      "quantity": "5",
+      "discount_percent": "4.9"
+    },
+    {
+      "sku": "EVM-2",
+      "quantity": "10",
+      "discount_percent": "4.9"
+    }
+  ],
+  "customer": {
+    "name": "Kainabcloud",
+    "billing_address": "52 Harbour Row, TX",
+    "company_number": "A0703-REG",
+    "registered_address": "52 Harbour Row, TX",
+    "tax_id": "TX-A0703",
+    "phone": "555-0100",
+    "billing_contact": "Hollis Lornworth",
+    "billing_email": "ap@kainabcloud.example",
+    "po_number": "PO-OP00974"
+  },
+  "values": {
+    "seller_name": "Quillmesh",
+    "seller_address": "4 Lantern Yard, Exampleton",
+    "order_number": "Q-OP00974",
+    "offer_expires": "2026-12-31",
+    "billing_frequency": "Annually in advance",
+    "payment_terms": "Net 30",
+    "agreement_date": "2026-12-01",
+    "use_case": "Incident response",
+    "permitted_users": "As listed above",
+    "entities_covered": "Kainabcloud only",
+    "data_region": "United States",
+    "payment_method": "Bank transfer",
+    "seller_legal_name": "Quillmesh Ltd",
+    "remittance_details": "Bank details are printed on each invoice"
+  },
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hollis Lornworth",
+      "email": "hollis.lornworth@kainabcloud.example",
+      "title": "Head of Engineering"
+    },
+    {
+      "role": "provider",
+      "name": "Vida Quenworth",
+      "email": "vida.quenworth@quillmesh.example",
+      "title": "Account Executive"
+    }
+  ]
+}

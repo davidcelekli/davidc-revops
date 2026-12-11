@@ -1,0 +1,363 @@
+opportunity_id,company,domain,industry,sub_industry,naics,employees,country,state,funding_stage,company_type,use_case,tech_stack,gtm_share_pct,lost_reason,competitor,amount
+OP00002,Velsandspedition,velsandspedition.example,Logistics,Road haulage,484121,241,NL,ZH,Family-owned,Traditional,Route planning,EDI hub,28.0,No real need,,45700
+OP00009,Waldtesshipping,waldtesshipping.example,Logistics,Cold chain,493120,819,NL,NH,Public,Traditional,Carrier tendering,Legacy TMS,5.5,Integration,,117600
+OP00010,Lagoportofreight,lagoportofreight.example,Retail,Grocery distribution,424410,8141,GB,ENG,Family-owned,Digital-native,Carrier tendering,EDI hub,31.4,Lost to competitor,Lastmijl,1200600
+OP00011,Oostdornshipping,oostdornshipping.example,Logistics,Freight forwarding,488510,176,NL,ZH,Public,Traditional,Carrier tendering,Legacy TMS;Spreadsheet planning;Telematics,17.0,Integration,,39700
+OP00014,Montvrachhaulage,montvrachhaulage.example,Logistics,Road haulage,484121,3385,DE,BY,Family-owned,Traditional,Emissions reporting,EDI hub;Legacy TMS;Spreadsheet planning,29.0,Too small,,640500
+OP00015,Rivabruglines,rivabruglines.example,Logistics,Road haulage,484121,9263,DE,BY,Series B,Traditional,Carrier tendering,Spreadsheet planning;Telematics,8.5,Timing,,2653200
+OP00016,Montvelfreight,montvelfreight.example,Logistics,Parcel delivery,492110,676,GB,ENG,Series B,Digital-native,Load consolidation,Cloud TMS,6.9,Timing,,104400
+OP00017,Rivaportofreight,rivaportofreight.example,Logistics,Parcel delivery,492110,852,FR,IDF,PE-backed,Traditional,Carrier tendering,EDI hub;Legacy TMS,5.0,Lost to competitor,Lastmijl,195300
+OP00018,Rijvrachfreight,rijvrachfreight.example,Logistics,Road haulage,484121,855,DE,NW,PE-backed,Digital-native,Route planning,Cloud TMS;EDI hub;Telematics,23.7,Integration,,293700
+OP00019,Fjordbergcargo,fjordbergcargo.example,Logistics,Road haulage,484121,166,DE,HH,Public,Digital-native,Route planning,Cloud TMS;Spreadsheet planning;Telematics,30.1,Lost to competitor,Lastmijl,28600
+OP00020,Oostrivalogistik,oostrivalogistik.example,Logistics,Road haulage,484121,100,DE,HH,Public,Traditional,Route planning,EDI hub;Legacy TMS;Telematics,12.0,Lost to competitor,Routebarrow,33600
+OP00022,Velstadtransport,velstadtransport.example,Retail,Grocery distribution,424410,243,GB,ENG,Family-owned,Digital-native,Carrier tendering,Cloud TMS,11.2,No decision,,41100
+OP00024,Waldlagolines,waldlagolines.example,Manufacturing,Building materials,327390,154,GB,ENG,Series B,Traditional,Carrier tendering,EDI hub,14.1,Timing,,43500
+OP00025,Walddornlogistik,walddornlogistik.example,Retail,Grocery distribution,424410,861,GB,ENG,Public,Digital-native,Load consolidation,EDI hub;Spreadsheet planning,4.8,Lost to competitor,Lastmijl,221300
+OP00027,Veloostshipping,veloostshipping.example,Logistics,Parcel delivery,492110,146,FR,IDF,Public,Legacy-industrial,Carrier tendering,Cloud TMS;Telematics,22.1,Lost to competitor,Lastmijl,18300
+OP00028,Rijrivalines,rijrivalines.example,Manufacturing,Building materials,327390,669,FR,IDF,Public,Legacy-industrial,Carrier tendering,Cloud TMS;Telematics,12.7,No real need,,144200
+OP00031,Rijholmlines,rijholmlines.example,Retail,Grocery distribution,424410,612,GB,ENG,Family-owned,Traditional,Emissions reporting,Cloud TMS;Telematics,5.1,Price,,149800
+OP00035,Berglagocargo,berglagocargo.example,Logistics,Freight forwarding,488510,647,DE,BY,Family-owned,Legacy-industrial,Route planning,EDI hub,26.9,Lost to competitor,Lastmijl,65300
+OP00036,Vrachvellines,vrachvellines.example,Manufacturing,Building materials,327390,3068,DE,BY,Series B,Traditional,Emissions reporting,EDI hub,20.4,Lost to competitor,Routebarrow,570500
+OP00043,Fjordwaldlines,fjordwaldlines.example,Retail,Grocery distribution,424410,1639,DE,BY,PE-backed,Digital-native,Emissions reporting,Cloud TMS;Spreadsheet planning;Telematics,23.1,Too small,,341200
+OP00044,Vrachmarcargo,vrachmarcargo.example,Logistics,Road haulage,484121,153,DE,NW,Family-owned,Traditional,Route planning,Cloud TMS;EDI hub;Telematics,10.8,Timing,,23400
+OP00047,Rivaoostlines,rivaoostlines.example,Logistics,Freight forwarding,488510,2150,FR,IDF,Family-owned,Traditional,Carrier tendering,Legacy TMS,10.6,Lost to competitor,Routebarrow,225500
+OP00053,Sandbrugcargo,sandbrugcargo.example,Logistics,Freight forwarding,488510,4900,GB,ENG,Family-owned,Digital-native,Route planning,Cloud TMS,27.8,Integration,,1144500
+OP00056,Portovellogistik,portovellogistik.example,Retail,Grocery distribution,424410,1478,DE,BY,PE-backed,Traditional,Route planning,EDI hub;Legacy TMS,26.9,Lost to competitor,Lastmijl,276900
+OP00060,Stadlindlines,stadlindlines.example,Retail,Grocery distribution,424410,3806,DE,HH,PE-backed,Digital-native,Carrier tendering,Legacy TMS;Telematics,5.1,Lost to competitor,Lastmijl,545400
+OP00061,Tesvrachshipping,tesvrachshipping.example,Logistics,Road haulage,484121,869,ES,CT,Public,Traditional,Load consolidation,Cloud TMS;Legacy TMS;Telematics,28.1,No decision,,180400
+OP00062,Lindrijtransport,lindrijtransport.example,Logistics,Freight forwarding,488510,2126,NL,NH,Series B,Legacy-industrial,Load consolidation,Cloud TMS;EDI hub;Telematics,26.2,Too small,,483000
+OP00063,Dornportofreight,dornportofreight.example,Retail,Grocery distribution,424410,9353,DE,BY,PE-backed,Traditional,Route planning,Cloud TMS;Legacy TMS,12.5,Price,,2385900
+OP00065,Stadlagolines,stadlagolines.example,Manufacturing,Building materials,327390,183,DE,BY,Public,Traditional,Load consolidation,Cloud TMS;EDI hub;Legacy TMS,10.1,Integration,,19400
+OP00071,Tesbrugshipping,tesbrugshipping.example,Logistics,Freight forwarding,488510,1404,DE,NW,Public,Traditional,Route planning,Cloud TMS;EDI hub;Legacy TMS,18.0,Lost to competitor,Routebarrow,429000
+OP00074,Rivaportofreight,rivaportofreight.example,Logistics,Parcel delivery,492110,852,FR,IDF,PE-backed,Traditional,Carrier tendering,EDI hub;Legacy TMS,5.0,No decision,,96100
+OP00076,Oostrijspedition,oostrijspedition.example,Logistics,Road haulage,484121,903,DE,HH,PE-backed,Digital-native,Carrier tendering,Cloud TMS;Telematics,26.2,Out of scope,,237800
+OP00080,Rivalindlogistik,rivalindlogistik.example,Logistics,Road haulage,484121,2226,DE,NW,Series B,Digital-native,Carrier tendering,Spreadsheet planning,4.1,Too small,,689800
+OP00082,Velbergshipping,velbergshipping.example,Logistics,Freight forwarding,488510,773,DE,HH,PE-backed,Digital-native,Load consolidation,EDI hub;Legacy TMS,19.6,Integration,,274700
+OP00086,Waldmontcargo,waldmontcargo.example,Logistics,Freight forwarding,488510,842,PL,MZ,PE-backed,Traditional,Load consolidation,Cloud TMS;EDI hub;Legacy TMS,20.1,No decision,,154500
+OP00087,Waldvrachcargo,waldvrachcargo.example,Logistics,Road haulage,484121,1993,FR,IDF,Family-owned,Traditional,Route planning,EDI hub;Legacy TMS;Telematics,16.1,Price,,484200
+OP00090,Vrachportolines,vrachportolines.example,Manufacturing,Building materials,327390,498,DE,NW,Public,Traditional,Emissions reporting,Cloud TMS,4.3,Timing,,106400
+OP00091,Brugstadcargo,brugstadcargo.example,Retail,Grocery distribution,424410,763,PL,MZ,PE-backed,AI-native,Load consolidation,Cloud TMS;EDI hub,6.2,No decision,,152400
+OP00095,Portostadcargo,portostadcargo.example,Manufacturing,Building materials,327390,358,ES,CT,Public,Traditional,Load consolidation,Cloud TMS;Telematics,29.7,Too small,,73500
+OP00096,Portorijfreight,portorijfreight.example,Logistics,Parcel delivery,492110,761,GB,ENG,Series B,Digital-native,Emissions reporting,Cloud TMS;Legacy TMS;Telematics,21.1,No decision,,132000
+OP00098,Holmwaldlogistik,holmwaldlogistik.example,Logistics,Road haulage,484121,121,NL,NH,Family-owned,Traditional,Emissions reporting,Cloud TMS;Legacy TMS;Spreadsheet planning,4.5,No real need,,21000
+OP00100,Dornmarhaulage,dornmarhaulage.example,Logistics,Road haulage,484121,105,NL,NH,PE-backed,Traditional,Route planning,Spreadsheet planning;Telematics,9.4,No real need,,40100
+OP00102,Brugstadcargo,brugstadcargo.example,Retail,Grocery distribution,424410,763,PL,MZ,PE-backed,AI-native,Load consolidation,Cloud TMS;EDI hub,6.2,Price,,110200
+OP00105,Montrijshipping,montrijshipping.example,Retail,Grocery distribution,424410,243,ES,MD,Series B,Legacy-industrial,Emissions reporting,Cloud TMS;Spreadsheet planning;Telematics,16.7,No real need,,32700
+OP00108,Rivamontshipping,rivamontshipping.example,Logistics,Road haulage,484121,3782,ES,CT,PE-backed,Traditional,Load consolidation,Cloud TMS,4.5,Price,,1131200
+OP00113,Rivabruglines,rivabruglines.example,Logistics,Road haulage,484121,9263,DE,BY,Series B,Traditional,Carrier tendering,Spreadsheet planning;Telematics,8.5,Too small,,2010200
+OP00114,Holmrijtransport,holmrijtransport.example,Logistics,Freight forwarding,488510,5699,DE,HH,Series B,Traditional,Route planning,EDI hub;Spreadsheet planning,7.4,No real need,,942200
+OP00119,Velstadtransport,velstadtransport.example,Retail,Grocery distribution,424410,243,GB,ENG,Family-owned,Digital-native,Carrier tendering,Cloud TMS,11.2,Lost to competitor,Lastmijl,60000
+OP00120,Vrachlindlines,vrachlindlines.example,Manufacturing,Building materials,327390,483,FR,IDF,Public,Traditional,Route planning,Spreadsheet planning,23.6,Lost to competitor,Routebarrow,132700
+OP00121,Stadvrachcargo,stadvrachcargo.example,Logistics,Freight forwarding,488510,1919,DE,NW,PE-backed,Traditional,Load consolidation,Legacy TMS;Spreadsheet planning,15.6,No decision,,655800
+OP00123,Rijlagotransport,rijlagotransport.example,Manufacturing,Building materials,327390,2886,DE,NW,Series B,Traditional,Carrier tendering,Cloud TMS;EDI hub;Spreadsheet planning,27.4,Out of scope,,775300
+OP00124,Portorivafreight,portorivafreight.example,Logistics,Road haulage,484121,5224,DE,HH,Series B,Traditional,Emissions reporting,Cloud TMS;EDI hub,8.9,Price,,1588700
+OP00126,Velbrugcargo,velbrugcargo.example,Manufacturing,Building materials,327390,3114,PL,MZ,Public,Legacy-industrial,Load consolidation,EDI hub;Telematics,17.0,Timing,,948700
+OP00128,Stadlagoshipping,stadlagoshipping.example,Retail,Grocery distribution,424410,2012,PL,MZ,PE-backed,Legacy-industrial,Route planning,Cloud TMS;EDI hub;Telematics,28.6,Price,,225800
+OP00132,Bergstadhaulage,bergstadhaulage.example,Logistics,Road haulage,484121,4219,DE,HH,Series B,Traditional,Load consolidation,Cloud TMS,25.6,Timing,,1263500
+OP00137,Portovelfreight,portovelfreight.example,Logistics,Freight forwarding,488510,373,DE,NW,Public,Legacy-industrial,Emissions reporting,Cloud TMS,13.1,Too small,,114400
+OP00138,Tesrijhaulage,tesrijhaulage.example,Logistics,Road haulage,484121,3592,NL,NH,Series B,AI-native,Route planning,Cloud TMS;EDI hub;Telematics,19.3,Lost to competitor,Routebarrow,961800
+OP00140,Rivatesspedition,rivatesspedition.example,Logistics,Freight forwarding,488510,2662,NL,NH,Family-owned,Legacy-industrial,Load consolidation,Cloud TMS,5.6,Timing,,793800
+OP00141,Holmrijshipping,holmrijshipping.example,Logistics,Freight forwarding,488510,1859,NL,NH,Series B,Traditional,Carrier tendering,EDI hub;Telematics,4.5,Lost to competitor,Lastmijl,547200
+OP00142,Montholmlines,montholmlines.example,Retail,Grocery distribution,424410,609,FR,IDF,Public,AI-native,Route planning,EDI hub,12.9,Lost to competitor,Routebarrow,213200
+OP00145,Lagomonthaulage,lagomonthaulage.example,Logistics,Freight forwarding,488510,3131,PL,MZ,PE-backed,Legacy-industrial,Carrier tendering,Legacy TMS;Telematics,20.5,Lost to competitor,Routebarrow,313800
+OP00148,Rivamontshipping,rivamontshipping.example,Logistics,Road haulage,484121,3782,ES,CT,PE-backed,Traditional,Load consolidation,Cloud TMS,4.5,Integration,,1159400
+OP00152,Portorivafreight,portorivafreight.example,Logistics,Road haulage,484121,5224,DE,HH,Series B,Traditional,Emissions reporting,Cloud TMS;EDI hub,8.9,No real need,,535000
+OP00153,Tesrivalines,tesrivalines.example,Logistics,Parcel delivery,492110,274,DE,NW,PE-backed,Traditional,Load consolidation,Cloud TMS;Legacy TMS;Telematics,11.4,Integration,,62500
+OP00155,Rivafjordhaulage,rivafjordhaulage.example,Logistics,Freight forwarding,488510,825,NL,NH,Series B,Traditional,Route planning,EDI hub;Spreadsheet planning,30.9,Too small,,140300
+OP00157,Rivaportofreight,rivaportofreight.example,Logistics,Parcel delivery,492110,852,FR,IDF,PE-backed,Traditional,Carrier tendering,EDI hub;Legacy TMS,5.0,No decision,,218400
+OP00162,Rivawaldhaulage,rivawaldhaulage.example,Logistics,Freight forwarding,488510,2025,FR,ARA,Family-owned,Traditional,Load consolidation,Cloud TMS;Spreadsheet planning;Telematics,25.6,No decision,,281300
+OP00164,Velsandspedition,velsandspedition.example,Logistics,Road haulage,484121,241,NL,ZH,Family-owned,Traditional,Route planning,EDI hub,28.0,Timing,,78000
+OP00166,Montrijfreight,montrijfreight.example,Retail,Grocery distribution,424410,150,ES,CT,Public,Legacy-industrial,Route planning,Legacy TMS;Telematics,26.9,No decision,,51600
+OP00167,Brugstadcargo,brugstadcargo.example,Retail,Grocery distribution,424410,763,PL,MZ,PE-backed,AI-native,Load consolidation,Cloud TMS;EDI hub,6.2,Integration,,265800
+OP00173,Stadoosthaulage,stadoosthaulage.example,Retail,Grocery distribution,424410,2379,DE,HH,Public,Traditional,Carrier tendering,Cloud TMS;Legacy TMS;Spreadsheet planning,18.3,Lost to competitor,Routebarrow,670400
+OP00176,Lindportocargo,lindportocargo.example,Logistics,Parcel delivery,492110,1973,NL,ZH,Public,Traditional,Carrier tendering,EDI hub;Legacy TMS;Spreadsheet planning,6.5,Price,,251900
+OP00178,Montholmcargo,montholmcargo.example,Logistics,Freight forwarding,488510,288,GB,ENG,Series B,Legacy-industrial,Carrier tendering,Cloud TMS,16.4,No real need,,51100
+OP00183,Rijvelspedition,rijvelspedition.example,Logistics,Freight forwarding,488510,6300,NL,NH,Family-owned,Traditional,Load consolidation,Spreadsheet planning,17.8,Lost to competitor,Lastmijl,654500
+OP00184,Rijstadlines,rijstadlines.example,Logistics,Cold chain,493120,184,PL,MZ,Family-owned,Digital-native,Emissions reporting,EDI hub;Legacy TMS,22.3,Integration,,52900
+OP00186,Kroonrivahaulage,kroonrivahaulage.example,Manufacturing,Building materials,327390,301,NL,NH,Public,Traditional,Route planning,Spreadsheet planning;Telematics,28.7,Integration,,91400
+OP00190,Brugstadcargo,brugstadcargo.example,Retail,Grocery distribution,424410,763,PL,MZ,PE-backed,AI-native,Load consolidation,Cloud TMS;EDI hub,6.2,No real need,,201000
+OP00191,Velsandspedition,velsandspedition.example,Logistics,Road haulage,484121,241,NL,ZH,Family-owned,Traditional,Route planning,EDI hub,28.0,Timing,,42900
+OP00192,Teslindspedition,teslindspedition.example,Logistics,Road haulage,484121,560,ES,MD,Series B,Legacy-industrial,Carrier tendering,Cloud TMS;EDI hub;Spreadsheet planning,21.5,Out of scope,,148500
+OP00193,Tesmontcargo,tesmontcargo.example,Retail,Grocery distribution,424410,103,DE,NW,Family-owned,Traditional,Emissions reporting,EDI hub;Spreadsheet planning,4.8,Out of scope,,45300
+OP00194,Velrijtransport,velrijtransport.example,Logistics,Parcel delivery,492110,140,NL,ZH,Family-owned,Traditional,Load consolidation,Cloud TMS;Spreadsheet planning,26.3,Too small,,46500
+OP00195,Rivafjordhaulage,rivafjordhaulage.example,Logistics,Freight forwarding,488510,825,NL,NH,Series B,Traditional,Route planning,EDI hub;Spreadsheet planning,30.9,Timing,,279900
+OP00196,Holmbrugcargo,holmbrugcargo.example,Logistics,Road haulage,484121,201,DE,BY,Public,Traditional,Emissions reporting,EDI hub;Legacy TMS,12.0,Price,,59600
+OP00197,Rijbergshipping,rijbergshipping.example,Logistics,Parcel delivery,492110,8524,NL,ZH,PE-backed,Digital-native,Carrier tendering,EDI hub;Spreadsheet planning,27.4,Too small,,1635500
+OP00198,Maroostfreight,maroostfreight.example,Logistics,Parcel delivery,492110,6639,NL,ZH,Family-owned,Traditional,Carrier tendering,Cloud TMS;Legacy TMS,13.2,Timing,,1031800
+OP00200,Kroonrijlines,kroonrijlines.example,Logistics,Parcel delivery,492110,7640,FR,IDF,Series B,Digital-native,Emissions reporting,EDI hub;Telematics,30.0,Integration,,2431100
+OP00201,Lindmartransport,lindmartransport.example,Logistics,Freight forwarding,488510,625,ES,CT,PE-backed,Traditional,Load consolidation,EDI hub;Spreadsheet planning;Telematics,15.9,Timing,,135000
+OP00205,Kroondorncargo,kroondorncargo.example,Logistics,Parcel delivery,492110,758,DE,HH,Series B,Traditional,Carrier tendering,Cloud TMS,9.4,No real need,,147000
+OP00206,Montmarhaulage,montmarhaulage.example,Retail,Grocery distribution,424410,100,DE,NW,Family-owned,Traditional,Emissions reporting,EDI hub;Telematics,10.3,Lost to competitor,Lastmijl,31300
+OP00209,Bergkroonfreight,bergkroonfreight.example,Manufacturing,Building materials,327390,8341,ES,CT,Public,Traditional,Route planning,EDI hub;Spreadsheet planning;Telematics,5.1,No real need,,2194000
+OP00214,Rijholmspedition,rijholmspedition.example,Retail,Grocery distribution,424410,7156,FR,ARA,Family-owned,Legacy-industrial,Emissions reporting,Spreadsheet planning,8.5,No real need,,908800
+OP00219,Brugteslines,brugteslines.example,Manufacturing,Building materials,327390,828,PL,MZ,PE-backed,AI-native,Emissions reporting,EDI hub,14.4,Lost to competitor,Routebarrow,105400
+OP00221,Vrachportolines,vrachportolines.example,Manufacturing,Building materials,327390,498,DE,NW,Public,Traditional,Emissions reporting,Cloud TMS,4.3,Out of scope,,122100
+OP00225,Velrijlogistik,velrijlogistik.example,Logistics,Freight forwarding,488510,5356,GB,ENG,Family-owned,Traditional,Load consolidation,EDI hub,13.6,Integration,,1296800
+OP00227,Marwaldshipping,marwaldshipping.example,Logistics,Road haulage,484121,7068,DE,HH,Series B,Legacy-industrial,Carrier tendering,Telematics,13.2,Timing,,990400
+OP00230,Rijrivalines,rijrivalines.example,Manufacturing,Building materials,327390,669,FR,IDF,Public,Legacy-industrial,Carrier tendering,Cloud TMS;Telematics,12.7,Lost to competitor,Lastmijl,157800
+OP00231,Lindbrugfreight,lindbrugfreight.example,Logistics,Parcel delivery,492110,287,FR,ARA,Public,Digital-native,Route planning,EDI hub;Spreadsheet planning,17.2,Price,,39000
+OP00233,Sanddornlogistik,sanddornlogistik.example,Manufacturing,Building materials,327390,3162,ES,CT,PE-backed,Digital-native,Carrier tendering,Spreadsheet planning,31.1,Out of scope,,527300
+OP00234,Fjorddornlines,fjorddornlines.example,Logistics,Road haulage,484121,473,FR,ARA,PE-backed,Legacy-industrial,Emissions reporting,Legacy TMS,14.7,Price,,163400
+OP00235,Tesstadshipping,tesstadshipping.example,Logistics,Freight forwarding,488510,419,ES,MD,PE-backed,Legacy-industrial,Emissions reporting,EDI hub,30.5,Too small,,81300
+OP00236,Waldmarspedition,waldmarspedition.example,Retail,Grocery distribution,424410,5432,ES,CT,Public,Traditional,Load consolidation,EDI hub;Spreadsheet planning;Telematics,30.7,No decision,,1028100
+OP00237,Kroonoostlines,kroonoostlines.example,Logistics,Parcel delivery,492110,1156,NL,NH,Family-owned,Traditional,Route planning,Cloud TMS,26.6,No decision,,262800
+OP00238,Lagobergfreight,lagobergfreight.example,Logistics,Freight forwarding,488510,185,GB,ENG,PE-backed,Traditional,Emissions reporting,Cloud TMS;Legacy TMS,30.0,Lost to competitor,Lastmijl,32400
+OP00239,Marportofreight,marportofreight.example,Manufacturing,Building materials,327390,193,DE,BY,PE-backed,Traditional,Route planning,Cloud TMS;EDI hub;Telematics,29.3,Timing,,56300
+OP00247,Teslindspedition,teslindspedition.example,Logistics,Road haulage,484121,560,ES,MD,Series B,Legacy-industrial,Carrier tendering,Cloud TMS;EDI hub;Spreadsheet planning,21.5,Timing,,121200
+OP00257,Tesstadlogistik,tesstadlogistik.example,Manufacturing,Building materials,327390,255,NL,NH,Series B,Traditional,Carrier tendering,EDI hub;Legacy TMS,28.9,No decision,,54600
+OP00260,Teslagofreight,teslagofreight.example,Manufacturing,Building materials,327390,7664,DE,HH,Public,Digital-native,Load consolidation,EDI hub,6.3,Out of scope,,1413200
+OP00261,Waldbruglogistik,waldbruglogistik.example,Manufacturing,Building materials,327390,9631,PL,MZ,Family-owned,Traditional,Carrier tendering,Cloud TMS;Legacy TMS;Telematics,30.1,Out of scope,,2660500
+OP00262,Tesrijhaulage,tesrijhaulage.example,Logistics,Road haulage,484121,3592,NL,NH,Series B,AI-native,Route planning,Cloud TMS;EDI hub;Telematics,19.3,Lost to competitor,Lastmijl,393500
+OP00263,Teswaldshipping,teswaldshipping.example,Retail,Grocery distribution,424410,763,DE,HH,Series B,Traditional,Carrier tendering,Cloud TMS,8.2,Price,,179800
+OP00267,Rijholmspedition,rijholmspedition.example,Retail,Grocery distribution,424410,7156,FR,ARA,Family-owned,Legacy-industrial,Emissions reporting,Spreadsheet planning,8.5,Price,,953600
+OP00268,Dornkroonhaulage,dornkroonhaulage.example,Logistics,Road haulage,484121,100,ES,MD,Public,Legacy-industrial,Route planning,Spreadsheet planning,19.3,Price,,30600
+OP00270,Lagobruglines,lagobruglines.example,Logistics,Freight forwarding,488510,2569,ES,CT,Series B,Traditional,Carrier tendering,EDI hub;Spreadsheet planning;Telematics,26.1,No real need,,476400
+OP00271,Ooststadlogistik,ooststadlogistik.example,Logistics,Parcel delivery,492110,194,ES,CT,Series B,Traditional,Load consolidation,Telematics,13.5,No real need,,33100
+OP00273,Portolindhaulage,portolindhaulage.example,Retail,Grocery distribution,424410,111,GB,ENG,Series B,Traditional,Carrier tendering,Legacy TMS,25.1,No real need,,39900
+OP00286,Montrijtransport,montrijtransport.example,Logistics,Parcel delivery,492110,253,GB,ENG,Series B,Traditional,Carrier tendering,Cloud TMS;Legacy TMS,7.1,Timing,,83900
+OP00289,Velberglogistik,velberglogistik.example,Retail,Grocery distribution,424410,1960,FR,ARA,PE-backed,Digital-native,Emissions reporting,Cloud TMS;EDI hub;Telematics,10.8,No real need,,532400
+OP00290,Rivasandlines,rivasandlines.example,Logistics,Road haulage,484121,333,NL,NH,PE-backed,Legacy-industrial,Route planning,Legacy TMS,9.1,No decision,,85100
+OP00294,Lagofjordfreight,lagofjordfreight.example,Manufacturing,Building materials,327390,11535,DE,BY,Series B,Legacy-industrial,Carrier tendering,EDI hub;Legacy TMS;Spreadsheet planning,14.9,Out of scope,,3954900
+OP00295,Oostrijtransport,oostrijtransport.example,Retail,Grocery distribution,424410,8887,FR,ARA,Family-owned,Traditional,Load consolidation,Legacy TMS;Spreadsheet planning,29.9,No decision,,1443300
+OP00296,Rivamontshipping,rivamontshipping.example,Logistics,Road haulage,484121,3782,ES,CT,PE-backed,Traditional,Load consolidation,Cloud TMS,4.5,No real need,,578700
+OP00298,Oostkroonlines,oostkroonlines.example,Logistics,Parcel delivery,492110,964,FR,IDF,Series B,Traditional,Route planning,Spreadsheet planning,15.9,Integration,,272400
+OP00299,Montwaldlogistik,montwaldlogistik.example,Logistics,Parcel delivery,492110,164,DE,NW,PE-backed,Traditional,Route planning,Cloud TMS;Telematics,11.8,No decision,,27700
+OP00300,Vrachlindfreight,vrachlindfreight.example,Manufacturing,Building materials,327390,165,DE,HH,PE-backed,Legacy-industrial,Load consolidation,Cloud TMS;Spreadsheet planning;Telematics,24.3,No real need,,62200
+OP00312,Holmkroonfreight,holmkroonfreight.example,Manufacturing,Building materials,327390,124,ES,CT,PE-backed,Digital-native,Route planning,EDI hub;Spreadsheet planning;Telematics,30.7,No real need,,53100
+OP00313,Marvelhaulage,marvelhaulage.example,Manufacturing,Building materials,327390,1097,FR,ARA,PE-backed,Digital-native,Load consolidation,Cloud TMS;EDI hub;Telematics,9.4,Out of scope,,284100
+OP00314,Holmwaldshipping,holmwaldshipping.example,Logistics,Parcel delivery,492110,114,NL,ZH,Series B,Digital-native,Carrier tendering,EDI hub;Legacy TMS;Telematics,20.2,Timing,,27400
+OP00315,Oostsandhaulage,oostsandhaulage.example,Logistics,Parcel delivery,492110,2104,DE,HH,PE-backed,Traditional,Load consolidation,EDI hub;Legacy TMS;Spreadsheet planning,11.5,Too small,,212400
+OP00316,Sandveltransport,sandveltransport.example,Logistics,Parcel delivery,492110,474,NL,ZH,Series B,Traditional,Carrier tendering,Cloud TMS;EDI hub;Spreadsheet planning,19.5,Too small,,158700
+OP00317,Lagobergcargo,lagobergcargo.example,Logistics,Road haulage,484121,377,NL,NH,Public,Traditional,Route planning,EDI hub;Spreadsheet planning;Telematics,14.2,Price,,131000
+OP00318,Rijrivashipping,rijrivashipping.example,Logistics,Road haulage,484121,4920,FR,ARA,Series B,Traditional,Load consolidation,EDI hub,5.9,Lost to competitor,Lastmijl,1534400
+OP00321,Rijkroonfreight,rijkroonfreight.example,Logistics,Road haulage,484121,3428,ES,CT,PE-backed,Traditional,Load consolidation,Cloud TMS;Legacy TMS;Telematics,19.0,No decision,,1076400
+OP00323,Montstadfreight,montstadfreight.example,Logistics,Parcel delivery,492110,185,DE,BY,Family-owned,Traditional,Emissions reporting,EDI hub;Spreadsheet planning,24.2,Too small,,80100
+OP00324,Dornmartransport,dornmartransport.example,Logistics,Cold chain,493120,151,DE,BY,Family-owned,Traditional,Emissions reporting,Legacy TMS,22.8,Price,,64900
+OP00325,Kroonoostlines,kroonoostlines.example,Logistics,Parcel delivery,492110,1156,NL,NH,Family-owned,Traditional,Route planning,Cloud TMS,26.6,Price,,285100
+OP00329,Vellindhaulage,vellindhaulage.example,Retail,Grocery distribution,424410,543,DE,BY,PE-backed,Traditional,Carrier tendering,Cloud TMS;Telematics,10.2,No real need,,156600
+OP00330,Lagofjordfreight,lagofjordfreight.example,Manufacturing,Building materials,327390,11535,DE,BY,Series B,Legacy-industrial,Carrier tendering,EDI hub;Legacy TMS;Spreadsheet planning,14.9,No real need,,2919600
+OP00333,Sandberghaulage,sandberghaulage.example,Logistics,Parcel delivery,492110,11098,DE,BY,Public,Legacy-industrial,Load consolidation,Legacy TMS;Spreadsheet planning,30.9,Price,,2678900
+OP00334,Tesbruglogistik,tesbruglogistik.example,Logistics,Freight forwarding,488510,786,FR,ARA,Public,Digital-native,Emissions reporting,Cloud TMS;Legacy TMS;Telematics,20.8,Too small,,129600
+OP00335,Teskroonlines,teskroonlines.example,Logistics,Parcel delivery,492110,1106,DE,BY,PE-backed,Legacy-industrial,Carrier tendering,Cloud TMS;Legacy TMS;Telematics,7.2,No decision,,198800
+OP00336,Sandbruglines,sandbruglines.example,Logistics,Freight forwarding,488510,200,DE,NW,Family-owned,Digital-native,Route planning,EDI hub;Spreadsheet planning;Telematics,23.0,Integration,,47600
+OP00337,Marlindcargo,marlindcargo.example,Logistics,Freight forwarding,488510,148,DE,HH,PE-backed,Legacy-industrial,Carrier tendering,Cloud TMS;Spreadsheet planning,28.5,Too small,,41200
+OP00338,Dornportofreight,dornportofreight.example,Retail,Grocery distribution,424410,9353,DE,BY,PE-backed,Traditional,Route planning,Cloud TMS;Legacy TMS,12.5,Timing,,1113400
+OP00339,Dornvelfreight,dornvelfreight.example,Logistics,Road haulage,484121,11332,NL,NH,Public,Traditional,Route planning,Cloud TMS;Spreadsheet planning,9.6,Too small,,1567100
+OP00341,Vrachberglines,vrachberglines.example,Retail,Grocery distribution,424410,6306,DE,BY,Family-owned,Digital-native,Route planning,EDI hub,4.8,No real need,,1083000
+OP00342,Tesrivalines,tesrivalines.example,Logistics,Parcel delivery,492110,274,DE,NW,PE-backed,Traditional,Load consolidation,Cloud TMS;Legacy TMS;Telematics,11.4,No decision,,105300
+OP00343,Velrijlogistik,velrijlogistik.example,Logistics,Freight forwarding,488510,5356,GB,ENG,Family-owned,Traditional,Load consolidation,EDI hub,13.6,No real need,,1474900
+OP00344,Rijdornfreight,rijdornfreight.example,Manufacturing,Building materials,327390,3219,ES,MD,PE-backed,Traditional,Emissions reporting,Cloud TMS,14.6,Lost to competitor,Lastmijl,954400
+OP00345,Vrachmarcargo,vrachmarcargo.example,Logistics,Road haulage,484121,153,DE,NW,Family-owned,Traditional,Route planning,Cloud TMS;EDI hub;Telematics,10.8,Out of scope,,45300
+OP00346,Bergrijlines,bergrijlines.example,Logistics,Cold chain,493120,779,DE,BY,PE-backed,Digital-native,Route planning,Cloud TMS;Spreadsheet planning;Telematics,28.7,Integration,,221700
+OP00347,Lindwaldlogistik,lindwaldlogistik.example,Retail,Grocery distribution,424410,10907,DE,HH,Series B,Legacy-industrial,Route planning,Legacy TMS;Telematics,9.6,Timing,,2302000
+OP00349,Marholmspedition,marholmspedition.example,Logistics,Freight forwarding,488510,1563,DE,HH,PE-backed,Traditional,Load consolidation,EDI hub,13.8,No decision,,422300
+OP00350,Tesportoshipping,tesportoshipping.example,Logistics,Freight forwarding,488510,262,FR,IDF,Public,Legacy-industrial,Emissions reporting,Cloud TMS,23.4,Timing,,53600
+OP00351,Kroonrijlines,kroonrijlines.example,Logistics,Parcel delivery,492110,7640,FR,IDF,Series B,Digital-native,Emissions reporting,EDI hub;Telematics,30.0,Out of scope,,1051300
+OP00355,Portolindhaulage,portolindhaulage.example,Retail,Grocery distribution,424410,111,GB,ENG,Series B,Traditional,Carrier tendering,Legacy TMS,25.1,Price,,54900
+OP00359,Rijstadcargo,rijstadcargo.example,Retail,Grocery distribution,424410,168,FR,IDF,Public,Legacy-industrial,Route planning,EDI hub,28.8,Timing,,28200
+OP00363,Walddornhaulage,walddornhaulage.example,Retail,Grocery distribution,424410,147,DE,BY,Family-owned,Legacy-industrial,Load consolidation,Cloud TMS;Legacy TMS;Spreadsheet planning,19.3,No real need,,63300
+OP00366,Bergsandcargo,bergsandcargo.example,Retail,Grocery distribution,424410,129,DE,HH,PE-backed,AI-native,Route planning,Spreadsheet planning,14.5,Too small,,19500
+OP00370,Oosttesfreight,oosttesfreight.example,Manufacturing,Building materials,327390,1568,PL,MZ,Public,Legacy-industrial,Load consolidation,Cloud TMS,27.5,No decision,,224200
+OP00372,Brugrijhaulage,brugrijhaulage.example,Logistics,Road haulage,484121,10279,DE,HH,Family-owned,Digital-native,Route planning,Legacy TMS;Telematics,25.0,No decision,,2287100
+OP00373,Stadvelhaulage,stadvelhaulage.example,Retail,Grocery distribution,424410,231,NL,NH,Public,Legacy-industrial,Route planning,Cloud TMS;EDI hub;Legacy TMS,8.8,Too small,,60100
+OP00374,Montsandhaulage,montsandhaulage.example,Logistics,Parcel delivery,492110,150,ES,MD,Family-owned,Traditional,Route planning,Cloud TMS;Legacy TMS,19.1,No decision,,38100
+OP00375,Montmarcargo,montmarcargo.example,Logistics,Freight forwarding,488510,408,DE,HH,Family-owned,Digital-native,Route planning,EDI hub,31.0,Price,,126300
+OP00376,Marholmspedition,marholmspedition.example,Logistics,Freight forwarding,488510,1563,DE,HH,PE-backed,Traditional,Load consolidation,EDI hub,13.8,No decision,,321700
+OP00379,Lindwaldlogistik,lindwaldlogistik.example,Retail,Grocery distribution,424410,10907,DE,HH,Series B,Legacy-industrial,Route planning,Legacy TMS;Telematics,9.6,Timing,,1955900
+OP00380,Lagomarhaulage,lagomarhaulage.example,Manufacturing,Building materials,327390,183,NL,NH,Family-owned,Legacy-industrial,Carrier tendering,Cloud TMS;Legacy TMS,4.9,Out of scope,,41100
+OP00381,Sandoosthaulage,sandoosthaulage.example,Logistics,Freight forwarding,488510,242,GB,ENG,Series B,Traditional,Load consolidation,Cloud TMS;Spreadsheet planning,30.3,Integration,,78500
+OP00383,Stadlindlogistik,stadlindlogistik.example,Manufacturing,Building materials,327390,5487,DE,HH,PE-backed,Traditional,Route planning,EDI hub;Telematics,22.3,Lost to competitor,Routebarrow,1533500
+OP00384,Fjordkrooncargo,fjordkrooncargo.example,Retail,Grocery distribution,424410,416,PL,MZ,Series B,Traditional,Carrier tendering,Cloud TMS;EDI hub;Telematics,29.5,Integration,,130100
+OP00386,Brugdornhaulage,brugdornhaulage.example,Retail,Grocery distribution,424410,292,PL,MZ,Series B,Traditional,Carrier tendering,Cloud TMS;EDI hub;Spreadsheet planning,14.6,Price,,101600
+OP00387,Dornvelspedition,dornvelspedition.example,Logistics,Freight forwarding,488510,163,PL,MZ,PE-backed,Traditional,Emissions reporting,Spreadsheet planning,8.4,Too small,,21000
+OP00392,Velberglogistik,velberglogistik.example,Retail,Grocery distribution,424410,1960,FR,ARA,PE-backed,Digital-native,Emissions reporting,Cloud TMS;EDI hub;Telematics,10.8,Integration,,374600
+OP00395,Sandbrugcargo,sandbrugcargo.example,Logistics,Freight forwarding,488510,4900,GB,ENG,Family-owned,Digital-native,Route planning,Cloud TMS,27.8,Too small,,1267200
+OP00396,Holmlindcargo,holmlindcargo.example,Manufacturing,Building materials,327390,2180,GB,ENG,Series B,Traditional,Load consolidation,Legacy TMS,15.0,Lost to competitor,Routebarrow,517100
+OP00398,Rijoostlines,rijoostlines.example,Manufacturing,Building materials,327390,1277,ES,MD,Series B,Traditional,Load consolidation,Legacy TMS;Spreadsheet planning;Telematics,16.5,Integration,,180900
+OP00399,Dornmarhaulage,dornmarhaulage.example,Logistics,Road haulage,484121,105,NL,NH,PE-backed,Traditional,Route planning,Spreadsheet planning;Telematics,9.4,Lost to competitor,Lastmijl,29400
+OP00401,Waldrijlines,waldrijlines.example,Logistics,Cold chain,493120,595,DE,HH,Family-owned,Digital-native,Route planning,Telematics,21.7,Integration,,121300
+OP00402,Dornwaldlines,dornwaldlines.example,Logistics,Parcel delivery,492110,3798,DE,BY,PE-backed,Traditional,Emissions reporting,Legacy TMS,8.9,Timing,,387400
+OP00404,Sandportolines,sandportolines.example,Logistics,Road haulage,484121,1558,PL,MZ,Public,Legacy-industrial,Carrier tendering,EDI hub;Legacy TMS,11.3,Price,,401200
+OP00406,Tesholmfreight,tesholmfreight.example,Logistics,Freight forwarding,488510,2439,GB,ENG,Series B,Legacy-industrial,Load consolidation,Legacy TMS,21.0,Too small,,254700
+OP00407,Brugholmlogistik,brugholmlogistik.example,Manufacturing,Building materials,327390,339,ES,CT,Series B,Digital-native,Emissions reporting,Cloud TMS;Telematics,24.4,No decision,,86100
+OP00410,Waldmonthaulage,waldmonthaulage.example,Logistics,Freight forwarding,488510,940,NL,NH,Series B,Traditional,Emissions reporting,EDI hub,6.2,Price,,288100
+OP00415,Fjordholmhaulage,fjordholmhaulage.example,Retail,Grocery distribution,424410,103,PL,MZ,Series B,Legacy-industrial,Load consolidation,EDI hub,26.4,Price,,26500
+OP00418,Stadholmlogistik,stadholmlogistik.example,Logistics,Parcel delivery,492110,4355,PL,MZ,Public,Traditional,Carrier tendering,EDI hub;Legacy TMS;Telematics,15.8,Lost to competitor,Lastmijl,1412300
+OP00421,Lindvrachhaulage,lindvrachhaulage.example,Logistics,Road haulage,484121,107,GB,ENG,Public,Traditional,Load consolidation,Legacy TMS;Spreadsheet planning;Telematics,5.0,Lost to competitor,Lastmijl,33600
+OP00422,Bergdornfreight,bergdornfreight.example,Manufacturing,Building materials,327390,2120,DE,HH,Series B,AI-native,Emissions reporting,Cloud TMS;Spreadsheet planning;Telematics,28.2,Integration,,647800
+OP00423,Rijstadfreight,rijstadfreight.example,Logistics,Parcel delivery,492110,183,DE,HH,Family-owned,Legacy-industrial,Route planning,Cloud TMS;EDI hub;Telematics,22.4,No decision,,43200
+OP00428,Tesvrachshipping,tesvrachshipping.example,Logistics,Road haulage,484121,869,ES,CT,Public,Traditional,Load consolidation,Cloud TMS;Legacy TMS;Telematics,28.1,Timing,,153600
+OP00430,Velfjordlogistik,velfjordlogistik.example,Retail,Grocery distribution,424410,134,DE,BY,PE-backed,Traditional,Load consolidation,Cloud TMS;EDI hub,28.6,Price,,45300
+OP00432,Sandbrugcargo,sandbrugcargo.example,Logistics,Freight forwarding,488510,4900,GB,ENG,Family-owned,Digital-native,Route planning,Cloud TMS,27.8,Integration,,1145300
+OP00433,Rijbergshipping,rijbergshipping.example,Logistics,Parcel delivery,492110,8524,NL,ZH,PE-backed,Digital-native,Carrier tendering,EDI hub;Spreadsheet planning,27.4,No real need,,2066800
+OP00434,Dornvelshipping,dornvelshipping.example,Manufacturing,Building materials,327390,9766,FR,ARA,Family-owned,Traditional,Route planning,Cloud TMS;EDI hub;Legacy TMS,25.7,Too small,,2743400
+OP00435,Lagorijhaulage,lagorijhaulage.example,Logistics,Road haulage,484121,7881,ES,CT,Series B,Traditional,Route planning,Cloud TMS;Telematics,25.1,Too small,,1555700
+OP00436,Kroonmontfreight,kroonmontfreight.example,Logistics,Road haulage,484121,109,GB,ENG,Family-owned,Legacy-industrial,Route planning,Legacy TMS,16.1,No real need,,25800
+OP00445,Tesdorntransport,tesdorntransport.example,Manufacturing,Building materials,327390,460,DE,NW,Public,Digital-native,Route planning,Spreadsheet planning,31.6,Out of scope,,142100
+OP00448,Monttesfreight,monttesfreight.example,Retail,Grocery distribution,424410,348,ES,MD,Family-owned,Traditional,Emissions reporting,EDI hub;Spreadsheet planning,5.7,Timing,,63900
+OP00457,Rijstadfreight,rijstadfreight.example,Logistics,Parcel delivery,492110,183,DE,HH,Family-owned,Legacy-industrial,Route planning,Cloud TMS;EDI hub;Telematics,22.4,Too small,,57900
+OP00458,Rivalindfreight,rivalindfreight.example,Manufacturing,Building materials,327390,117,NL,NH,PE-backed,Traditional,Load consolidation,EDI hub;Legacy TMS;Telematics,23.7,Price,,28500
+OP00459,Oostdornshipping,oostdornshipping.example,Logistics,Freight forwarding,488510,176,NL,ZH,Public,Traditional,Carrier tendering,Legacy TMS;Spreadsheet planning;Telematics,17.0,Too small,,42400
+OP00460,Berglagocargo,berglagocargo.example,Logistics,Freight forwarding,488510,647,DE,BY,Family-owned,Legacy-industrial,Route planning,EDI hub,26.9,Timing,,235300
+OP00466,Rivasandlines,rivasandlines.example,Logistics,Road haulage,484121,333,NL,NH,PE-backed,Legacy-industrial,Route planning,Legacy TMS,9.1,Integration,,51500
+OP00467,Sandvrachlines,sandvrachlines.example,Logistics,Parcel delivery,492110,2949,DE,NW,Family-owned,Traditional,Load consolidation,EDI hub,14.0,Out of scope,,336700
+OP00472,Lagolindshipping,lagolindshipping.example,Logistics,Road haulage,484121,763,DE,HH,Public,Traditional,Load consolidation,Cloud TMS,4.8,Lost to competitor,Lastmijl,295200
+OP00475,Oostberghaulage,oostberghaulage.example,Manufacturing,Building materials,327390,477,PL,MZ,PE-backed,Traditional,Load consolidation,EDI hub,17.6,Timing,,54900
+OP00477,Stadholmlogistik,stadholmlogistik.example,Logistics,Parcel delivery,492110,4355,PL,MZ,Public,Traditional,Carrier tendering,EDI hub;Legacy TMS;Telematics,15.8,No decision,,1102200
+OP00479,Rijstadlines,rijstadlines.example,Logistics,Cold chain,493120,184,PL,MZ,Family-owned,Digital-native,Emissions reporting,EDI hub;Legacy TMS,22.3,Too small,,65400
+OP00481,Vrachteslogistik,vrachteslogistik.example,Logistics,Parcel delivery,492110,553,DE,BY,Family-owned,Legacy-industrial,Load consolidation,Telematics,4.0,Lost to competitor,Lastmijl,181700
+OP00486,Lagovelshipping,lagovelshipping.example,Logistics,Parcel delivery,492110,1173,DE,NW,Public,Legacy-industrial,Route planning,EDI hub,13.0,Integration,,249200
+OP00487,Walddorncargo,walddorncargo.example,Logistics,Cold chain,493120,4180,DE,BY,Series B,AI-native,Route planning,Cloud TMS;Legacy TMS;Telematics,11.6,Integration,,1210600
+OP00490,Vrachtesshipping,vrachtesshipping.example,Logistics,Freight forwarding,488510,2709,FR,IDF,Series B,Traditional,Route planning,Cloud TMS;Legacy TMS;Telematics,27.1,No decision,,320600
+OP00494,Montmarhaulage,montmarhaulage.example,Retail,Grocery distribution,424410,100,DE,NW,Family-owned,Traditional,Emissions reporting,EDI hub;Telematics,10.3,No real need,,30200
+OP00498,Tesvrachfreight,tesvrachfreight.example,Logistics,Road haulage,484121,461,NL,ZH,Series B,Legacy-industrial,Route planning,Legacy TMS,9.7,No decision,,90800
+OP00501,Waldrivafreight,waldrivafreight.example,Retail,Grocery distribution,424410,144,DE,BY,Public,Legacy-industrial,Load consolidation,Legacy TMS,18.1,No real need,,64900
+OP00502,Stadlindlines,stadlindlines.example,Retail,Grocery distribution,424410,3806,DE,HH,PE-backed,Digital-native,Carrier tendering,Legacy TMS;Telematics,5.1,Timing,,1237000
+OP00504,Rivaoostlogistik,rivaoostlogistik.example,Logistics,Road haulage,484121,3593,FR,ARA,Series B,Digital-native,Load consolidation,Cloud TMS;Legacy TMS,14.8,Price,,1154000
+OP00505,Fjordbergfreight,fjordbergfreight.example,Logistics,Road haulage,484121,145,FR,IDF,Series B,Traditional,Emissions reporting,Legacy TMS;Spreadsheet planning;Telematics,22.0,No real need,,26800
+OP00507,Lagofjordfreight,lagofjordfreight.example,Manufacturing,Building materials,327390,11535,DE,BY,Series B,Legacy-industrial,Carrier tendering,EDI hub;Legacy TMS;Spreadsheet planning,14.9,No decision,,2258600
+OP00508,Sandtescargo,sandtescargo.example,Logistics,Freight forwarding,488510,506,DE,NW,Family-owned,Traditional,Load consolidation,Cloud TMS,26.7,Integration,,168500
+OP00510,Portorivafreight,portorivafreight.example,Logistics,Road haulage,484121,5224,DE,HH,Series B,Traditional,Emissions reporting,Cloud TMS;EDI hub,8.9,Timing,,1176100
+OP00512,Bruglagolines,bruglagolines.example,Logistics,Freight forwarding,488510,4760,DE,HH,PE-backed,Traditional,Load consolidation,Cloud TMS;Telematics,13.7,Timing,,734700
+OP00516,Rivaberghaulage,rivaberghaulage.example,Manufacturing,Building materials,327390,2442,DE,NW,Series B,Traditional,Carrier tendering,Cloud TMS;EDI hub;Spreadsheet planning,21.7,No real need,,866900
+OP00517,Sandvellines,sandvellines.example,Logistics,Freight forwarding,488510,371,GB,ENG,PE-backed,Digital-native,Route planning,Cloud TMS;Telematics,27.3,Out of scope,,123800
+OP00518,Ooststadlogistik,ooststadlogistik.example,Logistics,Parcel delivery,492110,194,ES,CT,Series B,Traditional,Load consolidation,Telematics,13.5,No decision,,40500
+OP00519,Oostsandfreight,oostsandfreight.example,Logistics,Parcel delivery,492110,6931,NL,NH,Public,Traditional,Carrier tendering,EDI hub;Legacy TMS;Spreadsheet planning,9.6,No real need,,1707300
+OP00520,Rivaholmfreight,rivaholmfreight.example,Manufacturing,Building materials,327390,171,DE,NW,Public,Digital-native,Emissions reporting,EDI hub;Legacy TMS;Telematics,24.5,Price,,44500
+OP00523,Walddornhaulage,walddornhaulage.example,Retail,Grocery distribution,424410,147,DE,BY,Family-owned,Legacy-industrial,Load consolidation,Cloud TMS;Legacy TMS;Spreadsheet planning,19.3,Too small,,27500
+OP00524,Stadmartransport,stadmartransport.example,Logistics,Freight forwarding,488510,528,DE,NW,Series B,Legacy-industrial,Route planning,Spreadsheet planning,10.7,No decision,,164100
+OP00528,Vrachoostfreight,vrachoostfreight.example,Logistics,Cold chain,493120,1068,FR,IDF,PE-backed,Traditional,Emissions reporting,Cloud TMS,11.3,Out of scope,,310000
+OP00529,Portomarhaulage,portomarhaulage.example,Retail,Grocery distribution,424410,380,FR,ARA,Series B,Traditional,Load consolidation,Telematics,16.9,Price,,129400
+OP00532,Dornvelspedition,dornvelspedition.example,Logistics,Freight forwarding,488510,163,PL,MZ,PE-backed,Traditional,Emissions reporting,Spreadsheet planning,8.4,No decision,,46200
+OP00534,Staddornfreight,staddornfreight.example,Logistics,Parcel delivery,492110,124,ES,MD,Family-owned,Legacy-industrial,Route planning,Cloud TMS;Legacy TMS;Spreadsheet planning,19.6,Lost to competitor,Lastmijl,26400
+OP00537,Lagofjordcargo,lagofjordcargo.example,Manufacturing,Building materials,327390,460,FR,IDF,PE-backed,Traditional,Carrier tendering,Cloud TMS;EDI hub,30.0,Too small,,91000
+OP00539,Tesbrugtransport,tesbrugtransport.example,Manufacturing,Building materials,327390,829,PL,MZ,PE-backed,Legacy-industrial,Emissions reporting,Spreadsheet planning;Telematics,4.5,No decision,,253700
+OP00540,Fjordtescargo,fjordtescargo.example,Manufacturing,Building materials,327390,8094,DE,NW,Public,Traditional,Load consolidation,Cloud TMS;Legacy TMS;Spreadsheet planning,30.4,Price,,2120400
+OP00541,Lagofjordcargo,lagofjordcargo.example,Manufacturing,Building materials,327390,460,FR,IDF,PE-backed,Traditional,Carrier tendering,Cloud TMS;EDI hub,30.0,Integration,,81800
+OP00543,Tesstadshipping,tesstadshipping.example,Logistics,Freight forwarding,488510,419,ES,MD,PE-backed,Legacy-industrial,Emissions reporting,EDI hub,30.5,Timing,,147800
+OP00544,Lagoteslines,lagoteslines.example,Logistics,Parcel delivery,492110,433,DE,HH,PE-backed,Legacy-industrial,Route planning,Cloud TMS;Legacy TMS,17.9,Timing,,50300
+OP00545,Oostrijtransport,oostrijtransport.example,Retail,Grocery distribution,424410,8887,FR,ARA,Family-owned,Traditional,Load consolidation,Legacy TMS;Spreadsheet planning,29.9,Timing,,3092200
+OP00548,Brugvrachcargo,brugvrachcargo.example,Logistics,Road haulage,484121,170,DE,HH,Public,Traditional,Load consolidation,Spreadsheet planning,29.1,Too small,,24300
+OP00551,Sandvrachlines,sandvrachlines.example,Logistics,Parcel delivery,492110,2949,DE,NW,Family-owned,Traditional,Load consolidation,EDI hub,14.0,No decision,,937600
+OP00555,Velholmtransport,velholmtransport.example,Logistics,Freight forwarding,488510,7089,NL,NH,Series B,Traditional,Emissions reporting,Spreadsheet planning,12.7,Too small,,1658100
+OP00557,Rijstadcargo,rijstadcargo.example,Retail,Grocery distribution,424410,168,FR,IDF,Public,Legacy-industrial,Route planning,EDI hub,28.8,No real need,,55800
+OP00559,Sandbruglines,sandbruglines.example,Logistics,Freight forwarding,488510,200,DE,NW,Family-owned,Digital-native,Route planning,EDI hub;Spreadsheet planning;Telematics,23.0,Lost to competitor,Lastmijl,61400
+OP00560,Rivaberglines,rivaberglines.example,Manufacturing,Building materials,327390,616,NL,NH,Series B,Legacy-industrial,Load consolidation,EDI hub,6.7,Integration,,97800
+OP00561,Sandbruglines,sandbruglines.example,Logistics,Freight forwarding,488510,200,DE,NW,Family-owned,Digital-native,Route planning,EDI hub;Spreadsheet planning;Telematics,23.0,Lost to competitor,Routebarrow,55500
+OP00562,Holmstadlogistik,holmstadlogistik.example,Manufacturing,Building materials,327390,349,PL,MZ,Family-owned,Legacy-industrial,Emissions reporting,EDI hub;Legacy TMS;Telematics,29.0,Lost to competitor,Lastmijl,103900
+OP00563,Rijvrachfreight,rijvrachfreight.example,Logistics,Road haulage,484121,855,DE,NW,PE-backed,Digital-native,Route planning,Cloud TMS;EDI hub;Telematics,23.7,Price,,220400
+OP00564,Tesbruglines,tesbruglines.example,Manufacturing,Building materials,327390,6463,DE,NW,Family-owned,Traditional,Emissions reporting,Cloud TMS;EDI hub;Telematics,14.9,Too small,,2045900
+OP00567,Sandteshaulage,sandteshaulage.example,Manufacturing,Building materials,327390,2036,ES,CT,Public,Traditional,Load consolidation,Cloud TMS,5.8,Integration,,551700
+OP00570,Kroonrijlines,kroonrijlines.example,Logistics,Parcel delivery,492110,7640,FR,IDF,Series B,Digital-native,Emissions reporting,EDI hub;Telematics,30.0,Integration,,1447600
+OP00571,Lagoteslines,lagoteslines.example,Logistics,Parcel delivery,492110,433,DE,HH,PE-backed,Legacy-industrial,Route planning,Cloud TMS;Legacy TMS,17.9,Integration,,148900
+OP00572,Lagolindlogistik,lagolindlogistik.example,Manufacturing,Building materials,327390,5082,ES,MD,Family-owned,Traditional,Emissions reporting,Legacy TMS;Telematics,27.9,No real need,,1114900
+OP00574,Kroonmontfreight,kroonmontfreight.example,Logistics,Road haulage,484121,109,GB,ENG,Family-owned,Legacy-industrial,Route planning,Legacy TMS,16.1,Too small,,34600
+OP00575,Fjordvellogistik,fjordvellogistik.example,Logistics,Road haulage,484121,287,DE,NW,Family-owned,Digital-native,Carrier tendering,EDI hub;Legacy TMS,18.1,Out of scope,,70600
+OP00576,Lagostadfreight,lagostadfreight.example,Logistics,Freight forwarding,488510,115,GB,ENG,Family-owned,Traditional,Route planning,Cloud TMS;EDI hub;Telematics,25.5,Integration,,35400
+OP00577,Bruglagohaulage,bruglagohaulage.example,Manufacturing,Building materials,327390,9132,NL,NH,Series B,Digital-native,Route planning,Legacy TMS;Telematics,19.0,Out of scope,,1912100
+OP00579,Kroonbergcargo,kroonbergcargo.example,Logistics,Road haulage,484121,203,DE,BY,Public,Traditional,Carrier tendering,Cloud TMS,15.8,Integration,,51500
+OP00587,Holmteslogistik,holmteslogistik.example,Retail,Grocery distribution,424410,310,PL,MZ,Family-owned,Legacy-industrial,Emissions reporting,EDI hub;Legacy TMS,14.8,Lost to competitor,Lastmijl,85000
+OP00589,Dornwaldlines,dornwaldlines.example,Logistics,Parcel delivery,492110,3798,DE,BY,PE-backed,Traditional,Emissions reporting,Legacy TMS,8.9,No decision,,640600
+OP00591,Rijmonttransport,rijmonttransport.example,Retail,Grocery distribution,424410,1244,NL,NH,Public,Traditional,Emissions reporting,EDI hub,22.5,Lost to competitor,Routebarrow,290900
+OP00592,Velwaldtransport,velwaldtransport.example,Manufacturing,Building materials,327390,9358,DE,NW,Public,Traditional,Emissions reporting,Cloud TMS;Legacy TMS;Telematics,10.4,Out of scope,,3191500
+OP00593,Teskroonlines,teskroonlines.example,Logistics,Parcel delivery,492110,1106,DE,BY,PE-backed,Legacy-industrial,Carrier tendering,Cloud TMS;Legacy TMS;Telematics,7.2,Timing,,153700
+OP00596,Rijholmlines,rijholmlines.example,Retail,Grocery distribution,424410,612,GB,ENG,Family-owned,Traditional,Emissions reporting,Cloud TMS;Telematics,5.1,Too small,,141100
+OP00597,Lagolindlogistik,lagolindlogistik.example,Manufacturing,Building materials,327390,5082,ES,MD,Family-owned,Traditional,Emissions reporting,Legacy TMS;Telematics,27.9,Price,,1212400
+OP00600,Rivalindlogistik,rivalindlogistik.example,Logistics,Road haulage,484121,2226,DE,NW,Series B,Digital-native,Carrier tendering,Spreadsheet planning,4.1,Lost to competitor,Routebarrow,210200
+OP00602,Portolagohaulage,portolagohaulage.example,Logistics,Freight forwarding,488510,442,DE,BY,Family-owned,Traditional,Load consolidation,EDI hub;Spreadsheet planning;Telematics,25.4,Lost to competitor,Routebarrow,86500
+OP00603,Holmstadfreight,holmstadfreight.example,Manufacturing,Building materials,327390,4501,ES,MD,Series B,Legacy-industrial,Load consolidation,Cloud TMS,13.5,Out of scope,,1376700
+OP00606,Montrijtransport,montrijtransport.example,Logistics,Parcel delivery,492110,253,GB,ENG,Series B,Traditional,Carrier tendering,Cloud TMS;Legacy TMS,7.1,Lost to competitor,Lastmijl,36100
+OP00607,Montbrugfreight,montbrugfreight.example,Logistics,Parcel delivery,492110,9021,DE,BY,Public,Legacy-industrial,Route planning,Cloud TMS;Legacy TMS,20.2,Price,,1317400
+OP00608,Lagolindhaulage,lagolindhaulage.example,Manufacturing,Building materials,327390,185,GB,ENG,Public,Traditional,Route planning,Legacy TMS;Spreadsheet planning;Telematics,26.5,Out of scope,,35600
+OP00609,Lagomarhaulage,lagomarhaulage.example,Manufacturing,Building materials,327390,183,NL,NH,Family-owned,Legacy-industrial,Carrier tendering,Cloud TMS;Legacy TMS,4.9,Out of scope,,35900
+OP00610,Lindsandhaulage,lindsandhaulage.example,Logistics,Freight forwarding,488510,1306,PL,MZ,PE-backed,AI-native,Load consolidation,Legacy TMS;Telematics,5.3,Integration,,402900
+OP00612,Rijmontshipping,rijmontshipping.example,Logistics,Parcel delivery,492110,405,ES,CT,Public,Legacy-industrial,Load consolidation,Cloud TMS;EDI hub;Spreadsheet planning,27.8,Out of scope,,81500
+OP00613,Holmrijlogistik,holmrijlogistik.example,Logistics,Road haulage,484121,690,DE,NW,Public,Digital-native,Load consolidation,Cloud TMS;Legacy TMS,11.5,Timing,,230300
+OP00614,Rijrivalogistik,rijrivalogistik.example,Logistics,Freight forwarding,488510,366,NL,NH,Public,Legacy-industrial,Emissions reporting,Cloud TMS,5.5,Out of scope,,105500
+OP00615,Brugvrachfreight,brugvrachfreight.example,Manufacturing,Building materials,327390,276,ES,CT,Family-owned,Legacy-industrial,Emissions reporting,Cloud TMS;EDI hub;Telematics,13.2,No decision,,67500
+OP00617,Dornbrugfreight,dornbrugfreight.example,Logistics,Cold chain,493120,124,GB,ENG,Family-owned,Traditional,Emissions reporting,Cloud TMS;Telematics,26.9,Lost to competitor,Routebarrow,18300
+OP00621,Stadlagoshipping,stadlagoshipping.example,Retail,Grocery distribution,424410,2012,PL,MZ,PE-backed,Legacy-industrial,Route planning,Cloud TMS;EDI hub;Telematics,28.6,Price,,341000
+OP00623,Tesbruglines,tesbruglines.example,Manufacturing,Building materials,327390,6463,DE,NW,Family-owned,Traditional,Emissions reporting,Cloud TMS;EDI hub;Telematics,14.9,Too small,,1306200
+OP00625,Waldmarspedition,waldmarspedition.example,Retail,Grocery distribution,424410,5432,ES,CT,Public,Traditional,Load consolidation,EDI hub;Spreadsheet planning;Telematics,30.7,No real need,,878700
+OP00627,Lagolindshipping,lagolindshipping.example,Logistics,Road haulage,484121,763,DE,HH,Public,Traditional,Load consolidation,Cloud TMS,4.8,Timing,,97000
+OP00629,Vrachlagofreight,vrachlagofreight.example,Logistics,Freight forwarding,488510,119,FR,ARA,PE-backed,Traditional,Carrier tendering,EDI hub;Legacy TMS,6.7,No real need,,28600
+OP00635,Tesdorntransport,tesdorntransport.example,Manufacturing,Building materials,327390,460,DE,NW,Public,Digital-native,Route planning,Spreadsheet planning,31.6,No decision,,66300
+OP00638,Sandstadhaulage,sandstadhaulage.example,Manufacturing,Building materials,327390,169,ES,CT,Public,Legacy-industrial,Load consolidation,Cloud TMS;EDI hub;Legacy TMS,12.1,Integration,,55300
+OP00641,Teslagolines,teslagolines.example,Logistics,Road haulage,484121,322,DE,BY,Family-owned,Legacy-industrial,Route planning,Cloud TMS;EDI hub,7.1,Integration,,81400
+OP00643,Rivaportofreight,rivaportofreight.example,Logistics,Parcel delivery,492110,852,FR,IDF,PE-backed,Traditional,Carrier tendering,EDI hub;Legacy TMS,5.0,No decision,,137000
+OP00645,Rijholmcargo,rijholmcargo.example,Manufacturing,Building materials,327390,399,NL,NH,Family-owned,Digital-native,Carrier tendering,Cloud TMS;EDI hub;Legacy TMS,15.3,Price,,88100
+OP00646,Rijbruglines,rijbruglines.example,Logistics,Parcel delivery,492110,161,GB,ENG,PE-backed,Traditional,Carrier tendering,Cloud TMS;EDI hub;Spreadsheet planning,25.8,No decision,,38100
+OP00647,Fjordoostcargo,fjordoostcargo.example,Logistics,Parcel delivery,492110,1540,NL,ZH,PE-backed,Legacy-industrial,Load consolidation,Legacy TMS;Spreadsheet planning;Telematics,15.0,No decision,,363900
+OP00651,Tesoostfreight,tesoostfreight.example,Manufacturing,Building materials,327390,2166,NL,ZH,Family-owned,Digital-native,Emissions reporting,Cloud TMS;Spreadsheet planning;Telematics,11.1,No real need,,307400
+OP00652,Tesbruglines,tesbruglines.example,Manufacturing,Building materials,327390,6463,DE,NW,Family-owned,Traditional,Emissions reporting,Cloud TMS;EDI hub;Telematics,14.9,No real need,,1121700
+OP00654,Dornwaldlines,dornwaldlines.example,Logistics,Parcel delivery,492110,3798,DE,BY,PE-backed,Traditional,Emissions reporting,Legacy TMS,8.9,Too small,,642400
+OP00658,Dornvelshipping,dornvelshipping.example,Manufacturing,Building materials,327390,9766,FR,ARA,Family-owned,Traditional,Route planning,Cloud TMS;EDI hub;Legacy TMS,25.7,Integration,,1422800
+OP00659,Fjordkrooncargo,fjordkrooncargo.example,Retail,Grocery distribution,424410,416,PL,MZ,Series B,Traditional,Carrier tendering,Cloud TMS;EDI hub;Telematics,29.5,Timing,,72600
+OP00660,Dornrijcargo,dornrijcargo.example,Logistics,Road haulage,484121,680,FR,ARA,PE-backed,Traditional,Route planning,Legacy TMS;Telematics,14.6,Lost to competitor,Routebarrow,127100
+OP00661,Teskroonhaulage,teskroonhaulage.example,Logistics,Parcel delivery,492110,8125,GB,ENG,Family-owned,Legacy-industrial,Route planning,Legacy TMS,18.7,Too small,,2185500
+OP00662,Sandvrachlines,sandvrachlines.example,Logistics,Parcel delivery,492110,2949,DE,NW,Family-owned,Traditional,Load consolidation,EDI hub,14.0,No decision,,310900
+OP00663,Teslagoshipping,teslagoshipping.example,Logistics,Road haulage,484121,2213,FR,ARA,Public,Traditional,Load consolidation,EDI hub;Legacy TMS;Telematics,15.6,Too small,,433100
+OP00664,Mardornhaulage,mardornhaulage.example,Manufacturing,Building materials,327390,1744,FR,ARA,Family-owned,Traditional,Load consolidation,EDI hub;Legacy TMS;Telematics,19.8,Lost to competitor,Lastmijl,360000
+OP00667,Marbergtransport,marbergtransport.example,Logistics,Road haulage,484121,685,GB,ENG,Public,Traditional,Route planning,Spreadsheet planning;Telematics,5.6,Lost to competitor,Lastmijl,93600
+OP00668,Waldbrugfreight,waldbrugfreight.example,Logistics,Freight forwarding,488510,156,FR,ARA,PE-backed,Traditional,Carrier tendering,EDI hub;Legacy TMS;Spreadsheet planning,29.7,No decision,,28400
+OP00669,Sandrivalogistik,sandrivalogistik.example,Retail,Grocery distribution,424410,114,DE,HH,Series B,Legacy-industrial,Load consolidation,EDI hub;Legacy TMS,30.5,No decision,,29100
+OP00670,Rivabrugfreight,rivabrugfreight.example,Manufacturing,Building materials,327390,143,ES,CT,PE-backed,Legacy-industrial,Route planning,Legacy TMS;Spreadsheet planning;Telematics,24.0,Out of scope,,39800
+OP00671,Tesdornhaulage,tesdornhaulage.example,Logistics,Cold chain,493120,171,NL,NH,Family-owned,Traditional,Emissions reporting,EDI hub,31.6,Lost to competitor,Lastmijl,62700
+OP00675,Velmontspedition,velmontspedition.example,Logistics,Parcel delivery,492110,341,FR,IDF,PE-backed,Legacy-industrial,Route planning,EDI hub,29.2,Price,,78700
+OP00676,Lagolindshipping,lagolindshipping.example,Logistics,Road haulage,484121,763,DE,HH,Public,Traditional,Load consolidation,Cloud TMS,4.8,Lost to competitor,Lastmijl,164400
+OP00678,Bergvrachcargo,bergvrachcargo.example,Logistics,Parcel delivery,492110,841,ES,CT,Public,Legacy-industrial,Route planning,Cloud TMS,16.2,Price,,191600
+OP00687,Ooststadlogistik,ooststadlogistik.example,Logistics,Parcel delivery,492110,194,ES,CT,Series B,Traditional,Load consolidation,Telematics,13.5,No decision,,32500
+OP00694,Waldholmhaulage,waldholmhaulage.example,Logistics,Freight forwarding,488510,1326,FR,ARA,Public,Legacy-industrial,Load consolidation,EDI hub;Spreadsheet planning,21.8,Price,,330600
+OP00696,Brugholmcargo,brugholmcargo.example,Logistics,Freight forwarding,488510,245,FR,IDF,Public,Legacy-industrial,Carrier tendering,Cloud TMS;EDI hub;Legacy TMS,10.1,Price,,64200
+OP00702,Stadrivafreight,stadrivafreight.example,Logistics,Freight forwarding,488510,2897,FR,ARA,Public,Traditional,Load consolidation,Spreadsheet planning,19.0,Integration,,892400
+OP00707,Portolagolines,portolagolines.example,Manufacturing,Building materials,327390,11871,FR,IDF,PE-backed,Traditional,Load consolidation,Legacy TMS;Spreadsheet planning;Telematics,10.3,No real need,,2358600
+OP00709,Velrijcargo,velrijcargo.example,Retail,Grocery distribution,424410,208,FR,ARA,Family-owned,Traditional,Emissions reporting,EDI hub;Legacy TMS;Spreadsheet planning,7.4,No real need,,50300
+OP00713,Montwaldlogistik,montwaldlogistik.example,Logistics,Parcel delivery,492110,164,DE,NW,PE-backed,Traditional,Route planning,Cloud TMS;Telematics,11.8,No real need,,58100
+OP00716,Lagobrugshipping,lagobrugshipping.example,Manufacturing,Building materials,327390,1147,NL,ZH,Series B,Traditional,Carrier tendering,EDI hub,18.7,Too small,,381300
+OP00718,Oosttesshipping,oosttesshipping.example,Logistics,Road haulage,484121,6720,FR,IDF,Family-owned,Digital-native,Load consolidation,Spreadsheet planning,9.4,No real need,,1631000
+OP00721,Rijrivashipping,rijrivashipping.example,Logistics,Road haulage,484121,4920,FR,ARA,Series B,Traditional,Load consolidation,EDI hub,5.9,Price,,1344500
+OP00723,Oostportolines,oostportolines.example,Logistics,Parcel delivery,492110,2649,NL,NH,Public,Traditional,Load consolidation,EDI hub,27.6,Integration,,638900
+OP00724,Lagomontcargo,lagomontcargo.example,Manufacturing,Building materials,327390,762,NL,NH,Public,Traditional,Emissions reporting,EDI hub;Legacy TMS;Telematics,30.9,Price,,243700
+OP00726,Vrachmarcargo,vrachmarcargo.example,Logistics,Road haulage,484121,153,DE,NW,Family-owned,Traditional,Route planning,Cloud TMS;EDI hub;Telematics,10.8,Integration,,35800
+OP00734,Holmsandlines,holmsandlines.example,Logistics,Road haulage,484121,170,NL,NH,Series B,Traditional,Emissions reporting,EDI hub;Telematics,17.1,Out of scope,,23900
+OP00737,Bergdornfreight,bergdornfreight.example,Manufacturing,Building materials,327390,2120,DE,HH,Series B,AI-native,Emissions reporting,Cloud TMS;Spreadsheet planning;Telematics,28.2,Too small,,526100
+OP00738,Lagobergshipping,lagobergshipping.example,Logistics,Road haulage,484121,133,FR,ARA,PE-backed,Legacy-industrial,Route planning,Telematics,22.2,Out of scope,,37000
+OP00742,Rivabruglogistik,rivabruglogistik.example,Manufacturing,Building materials,327390,403,DE,BY,Family-owned,Traditional,Route planning,Spreadsheet planning,24.8,Out of scope,,73100
+OP00743,Staddornlines,staddornlines.example,Logistics,Cold chain,493120,169,NL,ZH,Series B,Traditional,Route planning,Cloud TMS;Legacy TMS,11.0,Out of scope,,57900
+OP00747,Bergportofreight,bergportofreight.example,Manufacturing,Building materials,327390,117,DE,HH,Public,Legacy-industrial,Emissions reporting,EDI hub;Legacy TMS,11.8,Out of scope,,26600
+OP00749,Rivasandlines,rivasandlines.example,Logistics,Road haulage,484121,333,NL,NH,PE-backed,Legacy-industrial,Route planning,Legacy TMS,9.1,Lost to competitor,Routebarrow,87300
+OP00750,Rivaberglines,rivaberglines.example,Manufacturing,Building materials,327390,616,NL,NH,Series B,Legacy-industrial,Load consolidation,EDI hub,6.7,Out of scope,,208200
+OP00753,Sandbruglogistik,sandbruglogistik.example,Retail,Grocery distribution,424410,139,NL,NH,Series B,Legacy-industrial,Emissions reporting,EDI hub;Telematics,23.4,Lost to competitor,Lastmijl,35800
+OP00757,Velrijcargo,velrijcargo.example,Retail,Grocery distribution,424410,208,FR,ARA,Family-owned,Traditional,Emissions reporting,EDI hub;Legacy TMS;Spreadsheet planning,7.4,Timing,,66600
+OP00759,Lindrivafreight,lindrivafreight.example,Logistics,Road haulage,484121,5354,FR,IDF,Series B,Traditional,Route planning,Telematics,20.8,Lost to competitor,Routebarrow,1295100
+OP00763,Rijmarhaulage,rijmarhaulage.example,Logistics,Parcel delivery,492110,5360,DE,NW,Family-owned,Legacy-industrial,Load consolidation,EDI hub;Spreadsheet planning,21.0,No real need,,1648600
+OP00767,Brugvrachcargo,brugvrachcargo.example,Logistics,Road haulage,484121,170,DE,HH,Public,Traditional,Load consolidation,Spreadsheet planning,29.1,No real need,,39600
+OP00768,Dornoostfreight,dornoostfreight.example,Logistics,Freight forwarding,488510,3449,FR,ARA,Family-owned,Legacy-industrial,Emissions reporting,Legacy TMS,8.4,Lost to competitor,Lastmijl,584900
+OP00770,Rijdornfreight,rijdornfreight.example,Manufacturing,Building materials,327390,3219,ES,MD,PE-backed,Traditional,Emissions reporting,Cloud TMS,14.6,Too small,,581700
+OP00771,Tesbrugshipping,tesbrugshipping.example,Logistics,Freight forwarding,488510,1404,DE,NW,Public,Traditional,Route planning,Cloud TMS;EDI hub;Legacy TMS,18.0,No decision,,297700
+OP00774,Dornbrugshipping,dornbrugshipping.example,Retail,Grocery distribution,424410,6171,DE,NW,Family-owned,Legacy-industrial,Carrier tendering,Legacy TMS,29.6,Out of scope,,1914000
+OP00775,Sandoosthaulage,sandoosthaulage.example,Logistics,Freight forwarding,488510,242,GB,ENG,Series B,Traditional,Load consolidation,Cloud TMS;Spreadsheet planning,30.3,Price,,50900
+OP00780,Dornkroonhaulage,dornkroonhaulage.example,Logistics,Road haulage,484121,100,ES,MD,Public,Legacy-industrial,Route planning,Spreadsheet planning,19.3,Price,,18100
+OP00781,Stadvrachcargo,stadvrachcargo.example,Logistics,Freight forwarding,488510,1919,DE,NW,PE-backed,Traditional,Load consolidation,Legacy TMS;Spreadsheet planning,15.6,Price,,591400
+OP00784,Oostsandfreight,oostsandfreight.example,Logistics,Parcel delivery,492110,6931,NL,NH,Public,Traditional,Carrier tendering,EDI hub;Legacy TMS;Spreadsheet planning,9.6,Lost to competitor,Routebarrow,953400
+OP00788,Lindwaldfreight,lindwaldfreight.example,Manufacturing,Building materials,327390,197,ES,CT,Family-owned,Digital-native,Carrier tendering,Telematics,28.2,Out of scope,,49700
+OP00790,Montrijtransport,montrijtransport.example,Logistics,Parcel delivery,492110,253,GB,ENG,Series B,Traditional,Carrier tendering,Cloud TMS;Legacy TMS,7.1,Timing,,71700
+OP00792,Vrachmarcargo,vrachmarcargo.example,Logistics,Road haulage,484121,153,DE,NW,Family-owned,Traditional,Route planning,Cloud TMS;EDI hub;Telematics,10.8,Out of scope,,57600
+OP00793,Velsandspedition,velsandspedition.example,Logistics,Road haulage,484121,241,NL,ZH,Family-owned,Traditional,Route planning,EDI hub,28.0,Timing,,40500
+OP00794,Brugdornshipping,brugdornshipping.example,Manufacturing,Building materials,327390,128,PL,MZ,Series B,Legacy-industrial,Carrier tendering,Cloud TMS;EDI hub;Telematics,11.8,Lost to competitor,Routebarrow,27600
+OP00795,Bergvelfreight,bergvelfreight.example,Manufacturing,Building materials,327390,2568,DE,BY,Public,Digital-native,Load consolidation,EDI hub;Spreadsheet planning,6.4,Price,,515000
+OP00797,Montbrugfreight,montbrugfreight.example,Logistics,Parcel delivery,492110,9021,DE,BY,Public,Legacy-industrial,Route planning,Cloud TMS;Legacy TMS,20.2,Lost to competitor,Routebarrow,2736300
+OP00801,Rijbruglines,rijbruglines.example,Logistics,Parcel delivery,492110,161,GB,ENG,PE-backed,Traditional,Carrier tendering,Cloud TMS;EDI hub;Spreadsheet planning,25.8,Too small,,48300
+OP00807,Rivabergcargo,rivabergcargo.example,Logistics,Road haulage,484121,120,ES,CT,PE-backed,Legacy-industrial,Emissions reporting,Cloud TMS;Spreadsheet planning;Telematics,14.1,Too small,,21000
+OP00808,Rivalindcargo,rivalindcargo.example,Logistics,Road haulage,484121,150,FR,IDF,Series B,Digital-native,Emissions reporting,Legacy TMS,14.3,Integration,,60700
+OP00809,Oostkroonlines,oostkroonlines.example,Logistics,Parcel delivery,492110,964,FR,IDF,Series B,Traditional,Route planning,Spreadsheet planning,15.9,Out of scope,,210500
+OP00814,Velrijlogistik,velrijlogistik.example,Logistics,Freight forwarding,488510,5356,GB,ENG,Family-owned,Traditional,Load consolidation,EDI hub,13.6,Out of scope,,615200
+OP00817,Marfjordshipping,marfjordshipping.example,Logistics,Freight forwarding,488510,286,NL,NH,Public,Traditional,Route planning,EDI hub;Legacy TMS,22.2,No decision,,122100
+OP00821,Oostrivalogistik,oostrivalogistik.example,Logistics,Road haulage,484121,100,DE,HH,Public,Traditional,Route planning,EDI hub;Legacy TMS;Telematics,12.0,No decision,,49200
+OP00825,Fjorddornlines,fjorddornlines.example,Logistics,Road haulage,484121,473,FR,ARA,PE-backed,Legacy-industrial,Emissions reporting,Legacy TMS,14.7,Lost to competitor,Routebarrow,118300
+OP00829,Lagoberghaulage,lagoberghaulage.example,Logistics,Cold chain,493120,209,FR,ARA,PE-backed,Legacy-industrial,Emissions reporting,Cloud TMS;EDI hub;Telematics,29.9,Too small,,36900
+OP00833,Montfjordhaulage,montfjordhaulage.example,Retail,Grocery distribution,424410,1881,NL,ZH,PE-backed,Traditional,Carrier tendering,Spreadsheet planning,31.8,Price,,362200
+OP00837,Stadrivafreight,stadrivafreight.example,Logistics,Freight forwarding,488510,2897,FR,ARA,Public,Traditional,Load consolidation,Spreadsheet planning,19.0,Lost to competitor,Lastmijl,871400
+OP00840,Waldvrachhaulage,waldvrachhaulage.example,Logistics,Freight forwarding,488510,789,DE,BY,Public,Traditional,Route planning,Cloud TMS;Legacy TMS;Spreadsheet planning,14.6,Out of scope,,259200
+OP00846,Holmteslogistik,holmteslogistik.example,Retail,Grocery distribution,424410,310,PL,MZ,Family-owned,Legacy-industrial,Emissions reporting,EDI hub;Legacy TMS,14.8,Price,,92500
+OP00847,Dornbergfreight,dornbergfreight.example,Logistics,Parcel delivery,492110,248,DE,NW,Series B,Traditional,Emissions reporting,Cloud TMS,17.6,Lost to competitor,Routebarrow,74800

@@ -1,0 +1,36 @@
+object,field,label,type,required,created_date,picklist_values,owner,source_system,used_in_reports
+Opportunity,opportunity_id,Opportunity Id,text,true,2023-02-01,,RevOps,CRM,2
+Opportunity,opportunity_name,Opportunity Name,text,false,2023-02-01,,RevOps,CRM,2
+Opportunity,account_id,Account Id,text,true,2023-02-01,,RevOps,CRM,2
+Opportunity,owner,Owner,text,false,2023-02-01,,RevOps,CRM,2
+Opportunity,stage,Stage,picklist,true,2023-02-01,Discovery;Qualified;Demo held;Proposal;Security review;Negotiation;Legal review;Contract sent;Closed Won;Closed Lost,RevOps,CRM,2
+Opportunity,amount,Amount,text,false,2023-02-01,,RevOps,CRM,2
+Opportunity,close_date,Close Date,date,true,2023-02-01,,RevOps,CRM,2
+Opportunity,created_date,Created Date,date,false,2023-02-01,,RevOps,CRM,2
+Opportunity,last_activity_date,Last Activity Date,date,false,2023-02-01,,RevOps,CRM,2
+Opportunity,last_modified_date,Last Modified Date,date,false,2023-02-01,,RevOps,CRM,2
+Opportunity,stage_entered_date,Stage Entered Date,date,false,2023-02-01,,RevOps,CRM,2
+Opportunity,next_step,Next Step,text,false,2023-02-01,,RevOps,CRM,2
+Opportunity,next_step_date,Next Step Date,date,false,2023-02-01,,RevOps,CRM,2
+Opportunity,is_closed,Is Closed,text,false,2023-02-01,,RevOps,CRM,2
+Opportunity,is_won,Is Won,text,false,2023-02-01,,RevOps,CRM,2
+Opportunity,probability,Probability,text,false,2023-02-01,,RevOps,CRM,2
+Opportunity,push_count,Push Count,text,false,2023-02-01,,RevOps,CRM,2
+Opportunity,loss_reason,Loss Reason,text,false,2023-02-01,,RevOps,CRM,2
+Opportunity,lead_source,Lead Source,picklist,false,2023-02-01,Outbound;Event;Inbound;Partner;Other,RevOps,CRM,2
+Opportunity,type,Type,picklist,false,2023-02-01,New business;Expansion;Renewal,RevOps,CRM,2
+Opportunity,forecast_category,Forecast Category,picklist,false,2023-02-01,Pipeline;Best case;Commit;Closed,RevOps,CRM,2
+Opportunity,competitor,Competitor,text,false,2023-02-01,,,CRM,2
+Opportunity,partner_tier,Partner Tier,text,false,2024-03-15,,RevOps,CRM,0
+Opportunity,legacy_region,Legacy Region,text,false,2024-03-15,,RevOps,CRM,0
+Account,account_id,Account Id,text,true,2023-02-01,,RevOps,CRM,1
+Account,account_name,Account Name,text,true,2023-02-01,,RevOps,CRM,1
+Account,website,Website,text,false,2023-02-01,,RevOps,CRM,1
+Account,parent_id,Parent Id,text,false,2023-02-01,,RevOps,CRM,1
+Account,owner,Owner,text,false,2023-02-01,,RevOps,CRM,1
+Account,country,Country,text,false,2023-02-01,,RevOps,CRM,1
+Account,type,Type,text,false,2023-02-01,,RevOps,CRM,1
+Account,industry,Industry,text,false,2023-02-01,,RevOps,CRM,1
+Account,employees,Employees,text,false,2023-02-01,,RevOps,CRM,1
+Account,annual_revenue,Annual Revenue,text,false,2023-02-01,,RevOps,CRM,1
+Account,created_date,Created Date,text,false,2023-02-01,,RevOps,CRM,1

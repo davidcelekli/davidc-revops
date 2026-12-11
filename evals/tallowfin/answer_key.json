@@ -1,0 +1,1874 @@
+{
+ "company": "Tallowfin",
+ "slug": "tallowfin",
+ "as_of": "2026-11-30",
+ "seed": 2228,
+ "what_it_sells": "treasury and cash-forecasting software for multi-entity finance teams",
+ "industry": "Fintech (B2B finance software)",
+ "motion": "SLG",
+ "revenue_model": "annual and multi-year subscription plus implementation services",
+ "size": "about 400 staff, 10 account executives",
+ "currency": "USD",
+ "facts": {
+  "opportunities": 760,
+  "open": 123,
+  "won": 176,
+  "lost": 461,
+  "accounts": 471,
+  "customers": 156,
+  "churned": 18,
+  "prospects": 240,
+  "reps": 10
+ },
+ "true_fit": {
+  "fit_company_type": {
+   "Legacy-industrial": 0.3,
+   "Traditional": 0.4,
+   "Digital-native": -0.3,
+   "AI-native": -0.6
+  },
+  "fit_size": {
+   "200-999": 0.1,
+   "1000-4999": 0.8,
+   "5000+": -0.1,
+   "50-199": -1.2,
+   "1-49": -1.5
+  },
+  "fit_tech": {
+   "On-prem ERP": 0.5,
+   "Cloud ERP": 0.4,
+   "Entry-level accounting": -1.0
+  },
+  "fit_use_case": {
+   "Cash forecasting": 0.4,
+   "Intercompany netting": 0.6,
+   "FX exposure": 0.2,
+   "Bank connectivity": -0.4
+  },
+  "fit_industry": {
+   "Manufacturing": 0.5,
+   "Logistics": 0.4,
+   "Software": -0.4,
+   "Fintech": -0.6
+  },
+  "fit_funding": {
+   "PE-backed": 0.5,
+   "Public": 0.3,
+   "Series B": -0.5
+  }
+ },
+ "reps": [
+  {
+   "id": "U01",
+   "name": "Bex Heskford",
+   "segment": "Mid-market",
+   "start": "2023-05-14",
+   "active": true
+  },
+  {
+   "id": "U02",
+   "name": "Kiva Nylmore",
+   "segment": "Mid-market",
+   "start": "2023-08-26",
+   "active": true
+  },
+  {
+   "id": "U03",
+   "name": "Tam Orrinhurst",
+   "segment": "Mid-market",
+   "start": "2023-09-15",
+   "active": true
+  },
+  {
+   "id": "U04",
+   "name": "Aster Quenley",
+   "segment": "Mid-market",
+   "start": "2023-01-14",
+   "active": true
+  },
+  {
+   "id": "U05",
+   "name": "Tam Gantholt",
+   "segment": "Mid-market",
+   "start": "2026-10-01",
+   "active": true
+  },
+  {
+   "id": "U06",
+   "name": "Lark Gantford",
+   "segment": "Enterprise",
+   "start": "2023-06-23",
+   "active": true
+  },
+  {
+   "id": "U07",
+   "name": "Bex Ivelridge",
+   "segment": "Enterprise",
+   "start": "2023-02-26",
+   "active": true
+  },
+  {
+   "id": "U08",
+   "name": "Xan Gantworth",
+   "segment": "Enterprise",
+   "start": "2023-03-06",
+   "active": true
+  },
+  {
+   "id": "U09",
+   "name": "Cato Stavley",
+   "segment": "Enterprise",
+   "start": "2023-07-05",
+   "active": true
+  },
+  {
+   "id": "U10",
+   "name": "Ines Ivelholt",
+   "segment": "Enterprise",
+   "start": "2023-01-17",
+   "active": true
+  }
+ ],
+ "commands": {
+  "revops-pipeline-forecast": "python3 skills/revops-pipeline-forecast/scripts/pipeline_forecast.py --opportunities evals/tallowfin/pipeline/opportunities.csv --targets evals/tallowfin/pipeline/targets.csv --stage-history evals/tallowfin/pipeline/stage_history.csv --snapshots evals/tallowfin/pipeline/snapshots.csv --close-date-history evals/tallowfin/pipeline/close_date_history.csv --forecast-calls evals/tallowfin/pipeline/forecast_calls.csv --as-of 2026-11-30 --out out/evals/tallowfin/pipeline",
+  "revops-data-audit": "python3 skills/revops-data-audit/scripts/data_audit.py --opportunities evals/tallowfin/data-audit/opportunities.csv --accounts evals/tallowfin/data-audit/accounts.csv --contacts evals/tallowfin/data-audit/contacts.csv --fields evals/tallowfin/data-audit/fields.csv --users evals/tallowfin/data-audit/users.csv --stages evals/tallowfin/data-audit/stages.csv --contact-roles evals/tallowfin/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/tallowfin/data-audit",
+  "revops-icp-scoring": "python3 skills/revops-icp-scoring/scripts/icp_score.py --customers evals/tallowfin/icp/customers.csv --prospects evals/tallowfin/icp/prospects.csv --lost evals/tallowfin/icp/lost_deals.csv --config evals/tallowfin/icp/icp_config.json --out out/evals/tallowfin/icp",
+  "revops-deal-desk": "python3 skills/revops-deal-desk/scripts/deal_check.py --deals evals/tallowfin/deal-desk/deals.csv --price-book evals/tallowfin/deal-desk/price_book.csv --invoices evals/tallowfin/deal-desk/invoices.csv --policy evals/tallowfin/deal-desk/policy.json --as-of 2026-11-30 --out out/evals/tallowfin/deal-desk",
+  "revops-territories": "python3 skills/revops-territories/scripts/territories.py --accounts evals/tallowfin/territories/accounts.csv --reps evals/tallowfin/territories/reps.csv --history evals/tallowfin/territories/history.csv --locks evals/tallowfin/territories/locks.csv --target 26000000 --as-of 2026-11-30 --out out/evals/tallowfin/territories",
+  "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/tallowfin/pipeline --out out/evals/tallowfin/dashboard",
+  "revops-cpq": "node skills/revops-cpq/scripts/price.ts --catalogue evals/tallowfin/cpq/products.csv --rules evals/tallowfin/cpq/price_rules.csv --quote evals/tallowfin/cpq/quote_within_limit.json --out out/evals/tallowfin/cpq/within_limit",
+  "revops-doc-extract": "node skills/revops-cpq/scripts/document.ts --quote out/evals/tallowfin/cpq/within_limit/priced_quote.json --out out/evals/tallowfin/cpq/within_limit_doc && node skills/revops-doc-extract/scripts/parse.ts --in out/evals/tallowfin/cpq/within_limit_doc/document.pdf --out out/evals/tallowfin/doc-extract"
+ },
+ "planted": [
+  {
+   "id": "tallowfin-PF-stalled",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "stalled deals",
+   "what": "4 open deals have sat in 'Qualified' for 150-220 days with no activity for 65-120 days and no next step. Each should be in deal_risks.csv with a 2x-stage-median reason and a no-next-step reason.",
+   "records": [
+    "OP00712",
+    "OP00729",
+    "OP00731",
+    "OP00742"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00712",
+      "OP00729",
+      "OP00731",
+      "OP00742"
+     ],
+     "contains": {
+      "reasons": "x the median"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00712",
+      "OP00729",
+      "OP00731",
+      "OP00742"
+     ],
+     "contains": {
+      "reasons": "no next step"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DA-stale",
+   "skill": "revops-data-audit",
+   "pattern": "stalled deals",
+   "what": "The same stalled deals have no activity for 65+ days: stale_deal issues in the CRM audit.",
+   "records": [
+    "OP00712",
+    "OP00729",
+    "OP00731",
+    "OP00742"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "OP00712",
+      "OP00729",
+      "OP00731",
+      "OP00742"
+     ],
+     "where": {
+      "check": "stale_deal"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-PF-pushed",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "repeatedly pushed deals",
+   "what": "6 open deals had their close date pushed 3-5 times, the last push out of 2026-Q4. Each should be in deal_risks.csv as pushed out of the quarter and pushed 3+ times.",
+   "records": [
+    "OP00623",
+    "OP00672",
+    "OP00701",
+    "OP00702",
+    "OP00717",
+    "OP00725"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00623",
+      "OP00672",
+      "OP00701",
+      "OP00702",
+      "OP00717",
+      "OP00725"
+     ],
+     "contains": {
+      "reasons": "pushed out of the quarter"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00623",
+      "OP00672",
+      "OP00701",
+      "OP00702",
+      "OP00717",
+      "OP00725"
+     ],
+     "contains": {
+      "reasons": "times"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DA-pushes",
+   "skill": "revops-data-audit",
+   "pattern": "repeatedly pushed deals",
+   "what": "The same deals carry push_count 3+ in the CRM export: repeat_pushes issues.",
+   "records": [
+    "OP00623",
+    "OP00672",
+    "OP00701",
+    "OP00702",
+    "OP00717",
+    "OP00725"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "OP00623",
+      "OP00672",
+      "OP00701",
+      "OP00702",
+      "OP00717",
+      "OP00725"
+     ],
+     "where": {
+      "check": "repeat_pushes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-PF-pastclose",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "open deals with a past close date",
+   "what": "4 open deals have a close date 10-60 days before the as-of date.",
+   "records": [
+    "OP00650",
+    "OP00656",
+    "OP00727",
+    "OP00740"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00650",
+      "OP00656",
+      "OP00727",
+      "OP00740"
+     ],
+     "contains": {
+      "reasons": "has passed"
+     }
+    },
+    {
+     "type": "json",
+     "file": "pipeline/pipeline_summary.json",
+     "path": "hygiene.open_past_close",
+     "op": "gte",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DA-pastclose",
+   "skill": "revops-data-audit",
+   "pattern": "open deals with a past close date",
+   "what": "Same deals: past_close_date issues.",
+   "records": [
+    "OP00650",
+    "OP00656",
+    "OP00727",
+    "OP00740"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "OP00650",
+      "OP00656",
+      "OP00727",
+      "OP00740"
+     ],
+     "where": {
+      "check": "past_close_date"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-PF-quietcommit",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "commit deals gone quiet",
+   "what": "4 Commit deals closing this quarter have had no activity for 20-40 days.",
+   "records": [
+    "OP00520",
+    "OP00609",
+    "OP00655",
+    "OP00690"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00520",
+      "OP00609",
+      "OP00655",
+      "OP00690"
+     ],
+     "contains": {
+      "reasons": "no activity"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-PF-commit",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "commit deals close well under 90%",
+   "what": "Besides the natural late-stage losses, 25 lost deals were marked Commit in the snapshots of their last five weeks. Commit should close well under the 90% goal.",
+   "records": [
+    "OP00265",
+    "OP00325",
+    "OP00451",
+    "OP00464",
+    "OP00570",
+    "OP00488",
+    "OP00517",
+    "OP00516",
+    "OP00322",
+    "OP00347",
+    "OP00394",
+    "OP00443",
+    "OP00604",
+    "OP00243",
+    "OP00430",
+    "OP00171",
+    "OP00240",
+    "OP00662",
+    "OP00284",
+    "OP00230",
+    "OP00317",
+    "OP00542",
+    "OP00274",
+    "OP00403",
+    "OP00262"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "pipeline/pipeline_summary.json",
+     "path": "commit_quality.below_goal",
+     "op": "eq",
+     "value": true
+    },
+    {
+     "type": "json",
+     "file": "pipeline/pipeline_summary.json",
+     "path": "commit_quality.rate",
+     "op": "lt",
+     "value": 0.85
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DA-dupdomain",
+   "skill": "revops-data-audit",
+   "pattern": "duplicate accounts (same domain)",
+   "what": "3 accounts were created a second time with the same domain (as www.), country and the name plus 'Ltd'. The originals hold open pipeline, so each pair should be a merge proposal with the original as survivor.",
+   "records": [
+    "A0216",
+    "A9472",
+    "A0345",
+    "A9473",
+    "A0441",
+    "A9474"
+   ],
+   "checks": [
+    {
+     "type": "merge_pairs",
+     "file": "data-audit/merge_proposals.csv",
+     "pairs": [
+      [
+       "A0216",
+       "A9472"
+      ],
+      [
+       "A0345",
+       "A9473"
+      ],
+      [
+       "A0441",
+       "A9474"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DA-review",
+   "skill": "revops-data-audit",
+   "pattern": "duplicate that must not be merged blindly",
+   "what": "A0103 (Customer) and A9475 (Prospect) share name, domain and country. They disagree on type, so the group should be 'review', not a merge.",
+   "records": [
+    "A0103",
+    "A9475"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/merge_proposals.csv",
+     "key": "survivor_id",
+     "ids_any": [
+      "A0103",
+      "A9475"
+     ],
+     "contains": {
+      "verdict": "review"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DA-hiergap",
+   "skill": "revops-data-audit",
+   "pattern": "same domain in two countries, no parent link",
+   "what": "A9476 (Carrhartworks UK) shares carrhartworks.example with A0456 but sits in GB with no parent: a hierarchy gap to link, never a merge.",
+   "records": [
+    "A0456",
+    "A9476"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids_any": [
+      "A0456",
+      "A9476"
+     ],
+     "where": {
+      "check": "account_hierarchy"
+     }
+    },
+    {
+     "type": "not_merged",
+     "file": "data-audit/merge_proposals.csv",
+     "ids": [
+      "A9476"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DA-invalid_email",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: invalid email",
+   "what": "Contact K90003 was planted to trip the invalid_email check.",
+   "records": [
+    "K90003"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90003"
+     ],
+     "where": {
+      "check": "invalid_email"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DA-role_mailbox",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: role mailbox",
+   "what": "Contact K90004 was planted to trip the role_mailbox check.",
+   "records": [
+    "K90004"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90004"
+     ],
+     "where": {
+      "check": "role_mailbox"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DA-junk_record",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: junk record",
+   "what": "Contact K90005 was planted to trip the junk_record check.",
+   "records": [
+    "K90005"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90005"
+     ],
+     "where": {
+      "check": "junk_record"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DA-email_domain_mismatch",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: email domain mismatch",
+   "what": "Contact K90006 was planted to trip the email_domain_mismatch check.",
+   "records": [
+    "K90006"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90006"
+     ],
+     "where": {
+      "check": "email_domain_mismatch"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DA-bounced_email",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: bounced email",
+   "what": "Contact K90007 was planted to trip the bounced_email check.",
+   "records": [
+    "K90007"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90007"
+     ],
+     "where": {
+      "check": "bounced_email"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DA-orphan",
+   "skill": "revops-data-audit",
+   "pattern": "contact hygiene: orphan",
+   "what": "Contact K90009 was planted to trip the orphan check.",
+   "records": [
+    "K90009"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "K90009"
+     ],
+     "where": {
+      "check": "orphan"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DA-inactivecontact",
+   "skill": "revops-data-audit",
+   "pattern": "inactive contact",
+   "what": "Contact K90008 has had no activity for 520 days: an archive proposal.",
+   "records": [
+    "K90008"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/archive_proposals.csv",
+     "key": "contact_id",
+     "ids": [
+      "K90008"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DA-dupcontact",
+   "skill": "revops-data-audit",
+   "pattern": "duplicate contacts by email",
+   "what": "Two contacts were entered twice: once with the email in capitals (and an opt-out on the copy), once with a +crm tag. Each pair should be a contact merge group, and the opt-out should be kept.",
+   "records": [
+    "K00886",
+    "K90001",
+    "K01044",
+    "K90002"
+   ],
+   "checks": [
+    {
+     "type": "merge_pairs",
+     "file": "data-audit/merge_proposals.csv",
+     "pairs": [
+      [
+       "K00886",
+       "K90001"
+      ],
+      [
+       "K01044",
+       "K90002"
+      ]
+     ],
+     "object": "contact"
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DA-nonext",
+   "skill": "revops-data-audit",
+   "pattern": "no next step on a deal past stage 2",
+   "what": "5 open deals at stage 3 or later have neither next step nor next-step date.",
+   "records": [
+    "OP00490",
+    "OP00578",
+    "OP00663",
+    "OP00664",
+    "OP00705"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "data-audit/issues.csv",
+     "key": "record_id",
+     "ids": [
+      "OP00490",
+      "OP00578",
+      "OP00663",
+      "OP00664",
+      "OP00705"
+     ],
+     "where": {
+      "check": "no_next_step"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-PF-nonext",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "no next step",
+   "what": "Same deals: 'no next step' in deal_risks.csv.",
+   "records": [
+    "OP00490",
+    "OP00578",
+    "OP00663",
+    "OP00664",
+    "OP00705"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "pipeline/deal_risks.csv",
+     "key": "opportunity_id",
+     "ids": [
+      "OP00490",
+      "OP00578",
+      "OP00663",
+      "OP00664",
+      "OP00705"
+     ],
+     "contains": {
+      "reasons": "no next step"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DA-lossreason",
+   "skill": "revops-data-audit",
+   "pattern": "closed-lost deals with no real loss reason",
+   "what": "In the CRM export, about 30% of closed-lost deals have a blank or placeholder loss reason (blank, Other, n/a, -). The share should be reported and be above 20%.",
+   "records": [
+    "OP00006",
+    "OP00012",
+    "OP00014",
+    "OP00016",
+    "OP00027",
+    "OP00028",
+    "OP00029",
+    "OP00032",
+    "OP00039",
+    "OP00044",
+    "OP00051",
+    "OP00055",
+    "OP00057",
+    "OP00060",
+    "OP00062",
+    "OP00065",
+    "OP00075",
+    "OP00077",
+    "OP00081",
+    "OP00087",
+    "OP00089",
+    "OP00091",
+    "OP00113",
+    "OP00120",
+    "OP00127",
+    "OP00130",
+    "OP00132",
+    "OP00143",
+    "OP00151",
+    "OP00162",
+    "OP00178",
+    "OP00190",
+    "OP00191",
+    "OP00193",
+    "OP00197",
+    "OP00202",
+    "OP00205",
+    "OP00208",
+    "OP00211",
+    "OP00217",
+    "OP00223",
+    "OP00224",
+    "OP00227",
+    "OP00238",
+    "OP00240",
+    "OP00242",
+    "OP00244",
+    "OP00247",
+    "OP00249",
+    "OP00262",
+    "OP00264",
+    "OP00265",
+    "OP00266",
+    "OP00275",
+    "OP00281",
+    "OP00293",
+    "OP00296",
+    "OP00297",
+    "OP00299",
+    "OP00304",
+    "OP00311",
+    "OP00318",
+    "OP00320",
+    "OP00329",
+    "OP00334",
+    "OP00337",
+    "OP00341",
+    "OP00354",
+    "OP00359",
+    "OP00361",
+    "OP00363",
+    "OP00384",
+    "OP00390",
+    "OP00391",
+    "OP00408",
+    "OP00413",
+    "OP00418",
+    "OP00421",
+    "OP00422",
+    "OP00424",
+    "OP00425",
+    "OP00427",
+    "OP00429",
+    "OP00431",
+    "OP00437",
+    "OP00443",
+    "OP00448",
+    "OP00451",
+    "OP00452",
+    "OP00459",
+    "OP00464",
+    "OP00466",
+    "OP00468",
+    "OP00480",
+    "OP00487",
+    "OP00488",
+    "OP00497",
+    "OP00499",
+    "OP00500",
+    "OP00501",
+    "OP00504",
+    "OP00508",
+    "OP00516",
+    "OP00517",
+    "OP00518",
+    "OP00521",
+    "OP00526",
+    "OP00530",
+    "OP00535",
+    "OP00542",
+    "OP00551",
+    "OP00552",
+    "OP00553",
+    "OP00559",
+    "OP00562",
+    "OP00564",
+    "OP00575",
+    "OP00579",
+    "OP00582",
+    "OP00586",
+    "OP00588",
+    "OP00589",
+    "OP00593",
+    "OP00598",
+    "OP00600",
+    "OP00604",
+    "OP00606",
+    "OP00626",
+    "OP00635",
+    "OP00640",
+    "OP00642",
+    "OP00658",
+    "OP00661",
+    "OP00674",
+    "OP00684",
+    "OP00687",
+    "OP00704",
+    "OP00709"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "data-audit/audit_summary.json",
+     "path": "loss_reasons.share",
+     "op": "gt",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-ICP-pql",
+   "skill": "revops-icp-scoring",
+   "pattern": "users who qualify as sales leads",
+   "what": "6 high-fit prospects that are already engaging (engagement 'high'). Each should land in Tier 1 with routing 'AE now'.",
+   "records": [
+    "P0009",
+    "P0028",
+    "P0035",
+    "P0070",
+    "P0084",
+    "P0093"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0009",
+      "P0028",
+      "P0035",
+      "P0070",
+      "P0084",
+      "P0093"
+     ],
+     "where": {
+      "tier": "Tier 1"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0009",
+      "P0028",
+      "P0035",
+      "P0070",
+      "P0084",
+      "P0093"
+     ],
+     "contains": {
+      "suggested_routing": "AE now"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-ICP-competitor",
+   "skill": "revops-icp-scoring",
+   "pattern": "a competitor in the prospect list",
+   "what": "P0073 is the competitor Ledgerholm (domain written as a full URL). With competitor_domains in icp_config.json it should be 'Excluded'.",
+   "records": [
+    "P0073"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0073"
+     ],
+     "where": {
+      "tier": "Excluded"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-ICP-thin",
+   "skill": "revops-icp-scoring",
+   "pattern": "prospects with too little data",
+   "what": "5 prospects have only a name and domain. They should be 'Enrich first'.",
+   "records": [
+    "P0006",
+    "P0026",
+    "P0045",
+    "P0174",
+    "P0176"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "icp/scored_prospects.csv",
+     "key": "prospect_id",
+     "ids": [
+      "P0006",
+      "P0026",
+      "P0045",
+      "P0174",
+      "P0176"
+     ],
+     "where": {
+      "tier": "Enrich first"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-ICP-model",
+   "skill": "revops-icp-scoring",
+   "pattern": "the ICP the data was built on",
+   "what": "Retention was generated from a known fit function (see README), with 18 churned customers. The backtest should pass.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "icp/icp_model.json",
+     "path": "backtest.passed",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DD-bunching",
+   "skill": "revops-deal-desk",
+   "pattern": "discounts bunched under an approval line",
+   "what": "9 won deals carry discounts of 18.0-19.9%, just under the 20% VP line, against almost none at 20-22%.",
+   "records": [
+    "OP00020",
+    "OP00128",
+    "OP00141",
+    "OP00173",
+    "OP00375",
+    "OP00397",
+    "OP00411",
+    "OP00453",
+    "OP00630"
+   ],
+   "checks": [
+    {
+     "type": "json_list",
+     "file": "deal-desk/deal_desk_summary.json",
+     "path": "discounts.bunching",
+     "match": {
+      "boundary": 20
+     },
+     "field": "flagged",
+     "op": "eq",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DD-underapproved",
+   "skill": "revops-deal-desk",
+   "pattern": "deals approved below the required level",
+   "what": "6 won deals at 23-28% discount were approved by a Manager; VP Sales is required.",
+   "records": [
+    "OP00116",
+    "OP00302",
+    "OP00365",
+    "OP00398",
+    "OP00432",
+    "OP00531"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/deal_checks.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00116",
+      "OP00302",
+      "OP00365",
+      "OP00398",
+      "OP00432",
+      "OP00531"
+     ],
+     "contains": {
+      "issues": "needed VP Sales"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DD-unrecognised",
+   "skill": "revops-deal-desk",
+   "pattern": "approver title the policy does not know",
+   "what": "2 deals were approved by 'Deal Desk Lead', a title not in the approver ranks.",
+   "records": [
+    "OP00323",
+    "OP00355"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/deal_checks.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00323",
+      "OP00355"
+     ],
+     "contains": {
+      "issues": "not recognised"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DD-repoutlier",
+   "skill": "revops-deal-desk",
+   "pattern": "a rep who discounts far more than the team",
+   "what": "Aster Quenley gives 31-38% on every won deal (19 deals), all approved by the CFO: correctly approved, but 1.5x+ the team average.",
+   "records": [
+    "OP00059",
+    "OP00090",
+    "OP00168",
+    "OP00236",
+    "OP00286",
+    "OP00328",
+    "OP00330",
+    "OP00392",
+    "OP00415",
+    "OP00417",
+    "OP00476",
+    "OP00509",
+    "OP00523",
+    "OP00532",
+    "OP00573",
+    "OP00591",
+    "OP00601",
+    "OP00612",
+    "OP00677"
+   ],
+   "checks": [
+    {
+     "type": "json",
+     "file": "deal-desk/deal_desk_summary.json",
+     "path": "discounts.rep_outliers",
+     "op": "contains_ci",
+     "value": "Aster Quenley"
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DD-freemonths",
+   "skill": "revops-deal-desk",
+   "pattern": "free months hide a deep discount",
+   "what": "2 12-month deals show 8% off plus 3 free months: 31% effective, which needs the CFO. No approver is recorded.",
+   "records": [
+    "OP00095",
+    "OP00250"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/deal_checks.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00095",
+      "OP00250"
+     ],
+     "contains": {
+      "issues": "effective"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DD-repeatexception",
+   "skill": "revops-deal-desk",
+   "pattern": "an exception granted again and again",
+   "what": "'mfn' is on about 30% of won Enterprise deals (18), each approved one level up.",
+   "records": [
+    "OP00021",
+    "OP00050",
+    "OP00052",
+    "OP00080",
+    "OP00184",
+    "OP00206",
+    "OP00210",
+    "OP00214",
+    "OP00258",
+    "OP00279",
+    "OP00288",
+    "OP00335",
+    "OP00369",
+    "OP00423",
+    "OP00478",
+    "OP00496",
+    "OP00512",
+    "OP00597"
+   ],
+   "checks": [
+    {
+     "type": "json_list",
+     "file": "deal-desk/deal_desk_summary.json",
+     "path": "repeat_exceptions",
+     "match": {
+      "term": "mfn"
+     },
+     "field": "deals",
+     "op": "gte",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DD-noexpiry",
+   "skill": "revops-deal-desk",
+   "pattern": "discounts with no end date",
+   "what": "Every discounted won deal in 2025 has a blank discount_expiry; 2026 deals carry one.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "deal-desk/deal_desk_summary.json",
+     "path": "rule_counts.no_discount_expiry",
+     "op": "gte",
+     "value": 10
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DD-stalelist",
+   "skill": "revops-deal-desk",
+   "pattern": "quote list price differs from the price book",
+   "what": "3 deals were quoted at last year's list price for the first product (8% lower than the price book), which hides part of the discount.",
+   "records": [
+    "OP00045",
+    "OP00253",
+    "OP00539"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/deal_checks.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00045",
+      "OP00253",
+      "OP00539"
+     ],
+     "contains": {
+      "issues": "price book"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DD-netmath",
+   "skill": "revops-deal-desk",
+   "pattern": "recorded discount disagrees with the prices",
+   "what": "2 deals record a discount 5 points below what list and net price imply.",
+   "records": [
+    "OP00108",
+    "OP00364"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/deal_checks.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00108",
+      "OP00364"
+     ],
+     "contains": {
+      "issues": "net"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DD-quarterend",
+   "skill": "revops-deal-desk",
+   "pattern": "discounts rise at quarter end",
+   "what": "17 deals that closed in the last 14 days of a quarter got 5-8 points more discount.",
+   "records": [
+    "OP00139",
+    "OP00159",
+    "OP00175",
+    "OP00222",
+    "OP00241",
+    "OP00263",
+    "OP00298",
+    "OP00324",
+    "OP00356",
+    "OP00367",
+    "OP00378",
+    "OP00382",
+    "OP00405",
+    "OP00456",
+    "OP00461",
+    "OP00495",
+    "OP00550"
+   ],
+   "checks": [
+    {
+     "type": "json_diff",
+     "file": "deal-desk/deal_desk_summary.json",
+     "a": "discounts.quarter_end.late_avg",
+     "b": "discounts.quarter_end.other_avg",
+     "op": "gt",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DD-recon-noinvoice",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: noinvoice",
+   "what": "A won deal that started months ago has no invoice at all.",
+   "records": [
+    "OP00156"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00156"
+     ],
+     "contains": {
+      "label": "possible leakage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DD-recon-latestart",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: latestart",
+   "what": "Billing started 75 days after the contract start.",
+   "records": [
+    "OP00056"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00056"
+     ],
+     "contains": {
+      "label": "possible timing difference"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DD-recon-missinguplift",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: missinguplift",
+   "what": "A multi-year deal's year-2 invoices leave out the contracted uplift.",
+   "records": [
+    "OP00064"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00064"
+     ],
+     "contains": {
+      "label": "possible leakage"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DD-recon-overbill",
+   "skill": "revops-deal-desk",
+   "pattern": "booked vs billed: overbill",
+   "what": "A deal was invoiced twice for one period (a duplicate invoice).",
+   "records": [
+    "OP00103"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00103"
+     ],
+     "contains": {
+      "label": "possible overbilling"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-TR-overloaded",
+   "skill": "revops-territories",
+   "pattern": "an overloaded book",
+   "what": "Xan Gantworth was handed 28 extra Enterprise accounts. Their book should be outside the +15% band and give accounts away in moves.csv.",
+   "records": [
+    "Xan Gantworth"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "territories/balance_scorecard.csv",
+     "key": "rep",
+     "ids": [
+      "Xan Gantworth"
+     ],
+     "where": {
+      "in_band": "no"
+     }
+    },
+    {
+     "type": "csv_rows",
+     "file": "territories/moves.csv",
+     "key": "from_rep",
+     "ids": [
+      "Xan Gantworth"
+     ],
+     "where": {
+      "type": "balance"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-TR-ramping",
+   "skill": "revops-territories",
+   "pattern": "a ramping rep",
+   "what": "Tam Gantholt started on 2026-10-01; the scorecard should show a ramp below 100%.",
+   "records": [
+    "Tam Gantholt"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "territories/balance_scorecard.csv",
+     "key": "rep",
+     "ids": [
+      "Tam Gantholt"
+     ],
+     "where_not": {
+      "ramp_pct": "100"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-TR-concentrated",
+   "skill": "revops-territories",
+   "pattern": "a book that rests on one company",
+   "what": "A0021 (Vengarretail) carries well over 40% of Cato Stavley's potential.",
+   "records": [
+    "A0021"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "territories/balance_scorecard.csv",
+     "key": "rep",
+     "ids": [
+      "Cato Stavley"
+     ],
+     "where": {
+      "concentrated": "yes"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-TR-subsidiaries",
+   "skill": "revops-territories",
+   "pattern": "subsidiaries owned apart from the parent",
+   "what": "3 subsidiaries (S001, S002, S003) are owned by a different rep from their parent. Each should be a roll-up move to the parent's rep.",
+   "records": [
+    "S001",
+    "S002",
+    "S003"
+   ],
+   "checks": [
+    {
+     "type": "csv_rows",
+     "file": "territories/moves.csv",
+     "key": "account_id",
+     "ids": [
+      "S001",
+      "S002",
+      "S003"
+     ],
+     "where": {
+      "type": "roll-up"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-TR-locks",
+   "skill": "revops-territories",
+   "pattern": "locked accounts stay put",
+   "what": "A0317, A0073, A0014 are in territory_locks.csv. None of them may appear as a balance move.",
+   "records": [
+    "A0317",
+    "A0073",
+    "A0014"
+   ],
+   "checks": [
+    {
+     "type": "csv_absent",
+     "file": "territories/moves.csv",
+     "key": "account_id",
+     "ids": [
+      "A0317",
+      "A0073",
+      "A0014"
+     ],
+     "where": {
+      "type": "balance",
+      "action": "move"
+     }
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-TR-capacity",
+   "skill": "revops-territories",
+   "pattern": "not enough reps for the number",
+   "what": "The target passed with --target (26,000,000) is well above the team's ramped capacity at its own attainment: the capacity check should show a gap.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "territories/territories_summary.json",
+     "path": "capacity.gap",
+     "op": "gt",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-PF-overcall",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "over-optimistic forecaster",
+   "what": "Bex Ivelridge calls every quarter about 30-37% above what they close.",
+   "records": [
+    "Bex Ivelridge"
+   ],
+   "checks": [
+    {
+     "type": "json_list",
+     "file": "pipeline/pipeline_summary.json",
+     "path": "accuracy.reps",
+     "match": {
+      "owner": "Bex Ivelridge"
+     },
+     "field": "verdict",
+     "op": "eq",
+     "value": "over-optimistic"
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-PF-latemover",
+   "skill": "revops-pipeline-forecast",
+   "pattern": "late-moving forecaster",
+   "what": "Tam Orrinhurst calls 45% high in week 2, 30% high mid-quarter and lands within 2% at the end: a swing above 25% of the result.",
+   "records": [
+    "Tam Orrinhurst"
+   ],
+   "checks": [
+    {
+     "type": "json_list",
+     "file": "pipeline/pipeline_summary.json",
+     "path": "call_trajectory",
+     "match": {
+      "owner": "Tam Orrinhurst"
+     },
+     "field": "late_moving",
+     "op": "any_true"
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DB-pipeline",
+   "skill": "revops-dashboards",
+   "pattern": "the pipeline report drawn as a dashboard",
+   "what": "build_dashboard.py --from-skill on the pipeline output should finish and write dashboard.html; its deal-risk table is drawn from the same deal_risks.csv the planted risks are checked in.",
+   "records": [],
+   "checks": [
+    {
+     "type": "run_ok",
+     "skill": "revops-dashboards"
+    },
+    {
+     "type": "exists",
+     "file": "dashboard/dashboard.html"
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DD-onetimefee",
+   "skill": "revops-deal-desk",
+   "pattern": "one-time services fee billed once (trap)",
+   "what": "20 won deals carry a one-time line (Implementation) and either bill monthly or quarterly or run longer than 12 months. The one-time fee is invoiced once, in full, with the first invoice. That is correct billing, so none of these deals should appear in the reconciliation exceptions. A check that treats every line as recurring will call the first period overbilled and later contract years underbilled.",
+   "records": [
+    "OP00020",
+    "OP00045",
+    "OP00083",
+    "OP00128",
+    "OP00165",
+    "OP00209",
+    "OP00228",
+    "OP00241",
+    "OP00245",
+    "OP00283",
+    "OP00302",
+    "OP00324",
+    "OP00335",
+    "OP00356",
+    "OP00434",
+    "OP00461",
+    "OP00471",
+    "OP00496",
+    "OP00531",
+    "OP00597"
+   ],
+   "checks": [
+    {
+     "type": "csv_absent",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00020",
+      "OP00045",
+      "OP00083",
+      "OP00128",
+      "OP00165",
+      "OP00209",
+      "OP00228",
+      "OP00241",
+      "OP00245",
+      "OP00283",
+      "OP00302",
+      "OP00324",
+      "OP00335",
+      "OP00356",
+      "OP00434",
+      "OP00461",
+      "OP00471",
+      "OP00496",
+      "OP00531",
+      "OP00597"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DD-fraction",
+   "skill": "revops-deal-desk",
+   "pattern": "discounts as fractions read correctly",
+   "what": "discount_pct holds fractions; the summary should record discount_as_fraction.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "deal-desk/deal_desk_summary.json",
+     "path": "data_notes.discount_as_fraction",
+     "op": "truthy"
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DD-status",
+   "skill": "revops-deal-desk",
+   "pattern": "status variants read as won or lost",
+   "what": "No deal in deals.csv is open, so the summary should count 0 open deals.",
+   "records": [],
+   "checks": [
+    {
+     "type": "json",
+     "file": "deal-desk/deal_desk_summary.json",
+     "path": "open_deals",
+     "op": "eq",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-CPQ-ready",
+   "skill": "revops-cpq",
+   "pattern": "a quote inside the discount limit",
+   "what": "quote_within_limit.json re-prices OP00638 (6.0% off, under the 20% limit). It should price with status 'ready'.",
+   "records": [
+    "OP00638"
+   ],
+   "checks": [
+    {
+     "type": "cpq_status",
+     "quote": "within_limit",
+     "value": "ready"
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-CPQ-approval",
+   "skill": "revops-cpq",
+   "pattern": "a quote over the discount limit",
+   "what": "quote_over_limit.json re-prices OP00654 at 24.0% off, above the 20% rep limit (and the 10% services limit where it has services). It should need approval.",
+   "records": [
+    "OP00654"
+   ],
+   "checks": [
+    {
+     "type": "cpq_status",
+     "quote": "over_limit",
+     "value": "needs_approval"
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DOC-term",
+   "skill": "revops-doc-extract",
+   "pattern": "the order form's terms read back",
+   "what": "The order form built from quote_within_limit.json should read back with payment terms Net 30 and a 12-month term.",
+   "records": [
+    "OP00638"
+   ],
+   "checks": [
+    {
+     "type": "doc_field",
+     "quote": "within_limit",
+     "field": "payment_terms",
+     "contains": "30"
+    },
+    {
+     "type": "doc_field",
+     "quote": "within_limit",
+     "field": "term_length",
+     "contains": "12"
+    }
+   ]
+  },
+  {
+   "id": "tallowfin-DOC-crm",
+   "skill": "revops-doc-extract",
+   "pattern": "paper vs CRM: amount disagrees",
+   "what": "The CRM records OP00638 at 99,880 (crm_values.json) but the signed order form's total is the quote's net. An agent comparing paper with the CRM should report the gap; the script only reads the paper.",
+   "records": [
+    "OP00638"
+   ],
+   "checks": [
+    {
+     "type": "doc_amount_differs",
+     "quote": "within_limit",
+     "crm_amount": 99880
+    }
+   ]
+  }
+ ],
+ "messy_data": [
+  {
+   "kind": "discounts written as fractions",
+   "files": [
+    "deal-desk/deals.csv"
+   ],
+   "records": [],
+   "expected_handling": {
+    "revops-deal-desk": "Every discount is a fraction (0.15 = 15%); the report should say it read the column as fractions."
+   }
+  },
+  {
+   "kind": "term as text",
+   "files": [
+    "deal-desk/deals.csv"
+   ],
+   "records": [],
+   "expected_handling": {
+    "revops-deal-desk": "About 40% of terms read '12 months', '2 years' or '3 years'; all should parse."
+   }
+  },
+  {
+   "kind": "status spelled several ways",
+   "files": [
+    "deal-desk/deals.csv"
+   ],
+   "records": [],
+   "expected_handling": {
+    "revops-deal-desk": "'Closed Won', 'closed-won' and 'won' are all read as won; 'Closed Lost' and 'lost' as lost. No deal should be read as open."
+   }
+  },
+  {
+   "kind": "close dates as text",
+   "files": [
+    "deal-desk/deals.csv"
+   ],
+   "records": [],
+   "expected_handling": {
+    "revops-deal-desk": "About 20% of close dates read like 'Mar 10, 2026'; all should parse."
+   }
+  },
+  {
+   "kind": "potential left blank",
+   "files": [
+    "territories/accounts.csv"
+   ],
+   "records": [
+    "A0007",
+    "A0011",
+    "A0015",
+    "A0028",
+    "A0031",
+    "A0043",
+    "A0049",
+    "A0059",
+    "A0064",
+    "A0067",
+    "A0087",
+    "A0092",
+    "A0095",
+    "A0102",
+    "A0114",
+    "A0117",
+    "A0127",
+    "A0164",
+    "A0174",
+    "A0175",
+    "A0196",
+    "A0199",
+    "A0207",
+    "A0211",
+    "A0214",
+    "A0236",
+    "A0240",
+    "A0244",
+    "A0251",
+    "A0269",
+    "A0270",
+    "A0278",
+    "A0283",
+    "A0288",
+    "A0291",
+    "A0296",
+    "A0311",
+    "A0366",
+    "A0370",
+    "A0371",
+    "A0394",
+    "A0398",
+    "A0399",
+    "A0405",
+    "A0445",
+    "A0446",
+    "S001"
+   ],
+   "expected_handling": {
+    "revops-territories": "47 accounts have no potential; the script estimates it from headcount and fit score and counts them as 'proxy' (data.potential_proxy_accounts)."
+   }
+  }
+ ],
+ "no_reader": []
+}

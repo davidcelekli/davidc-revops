@@ -1,0 +1,8 @@
+stage,order,probability,is_closed,is_won,required_fields
+Product qualified,1,10,false,false,
+Discovery,2,25,false,false,amount
+Technical validation,3,45,false,false,next_step
+Proposal,4,65,false,false,
+Procurement,5,85,false,false,
+Closed Won,6,100,true,true,
+Closed Lost,7,0,true,false,

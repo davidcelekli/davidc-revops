@@ -1,0 +1,8 @@
+stage,order,probability,is_closed,is_won,required_fields
+Discovery,1,10,false,false,
+Qualified,2,20,false,false,amount
+Pilot,3,40,false,false,next_step
+Proposal,4,60,false,false,
+Negotiation,5,80,false,false,
+Closed Won,6,100,true,true,
+Closed Lost,7,0,true,false,

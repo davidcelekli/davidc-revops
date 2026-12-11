@@ -1,0 +1,65 @@
+{
+  "name": "Order form: Plexoncbio",
+  "template": "order_form",
+  "currency": "USD",
+  "term_months": 12,
+  "start_on": "2027-01-01",
+  "lines": [
+    {
+      "sku": "TDP-1",
+      "quantity": "1",
+      "discount_percent": "6.1"
+    },
+    {
+      "sku": "SL-2",
+      "quantity": "12",
+      "discount_percent": "6.1"
+    },
+    {
+      "sku": "VS-3",
+      "quantity": "1",
+      "discount_percent": "6.1"
+    }
+  ],
+  "customer": {
+    "name": "Plexoncbio",
+    "billing_address": "43 Harbour Row, ENG",
+    "company_number": "A0046-REG",
+    "registered_address": "43 Harbour Row, ENG",
+    "tax_id": "TX-A0046",
+    "phone": "555-0100",
+    "billing_contact": "Rue Lornmore",
+    "billing_email": "ap@plexoncbio.example",
+    "po_number": "PO-OP00342"
+  },
+  "values": {
+    "seller_name": "Corvaneth Health",
+    "seller_address": "4 Lantern Yard, Exampleton",
+    "order_number": "Q-OP00342",
+    "offer_expires": "2026-12-31",
+    "billing_frequency": "Annually in advance",
+    "payment_terms": "Net 30",
+    "agreement_date": "2026-12-01",
+    "use_case": "Safety reporting",
+    "permitted_users": "As listed above",
+    "entities_covered": "Plexoncbio only",
+    "data_region": "United States",
+    "payment_method": "Bank transfer",
+    "seller_legal_name": "Corvaneth Health Ltd",
+    "remittance_details": "Bank details are printed on each invoice"
+  },
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Rue Lornmore",
+      "email": "rue.lornmore@plexoncbio.example",
+      "title": "Head of Engineering"
+    },
+    {
+      "role": "provider",
+      "name": "Aster Jarrden",
+      "email": "aster.jarrden@corvanethhealth.example",
+      "title": "Account Executive"
+    }
+  ]
+}

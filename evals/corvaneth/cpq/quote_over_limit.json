@@ -1,0 +1,65 @@
+{
+  "name": "Order form: Bioplexresearch",
+  "template": "order_form",
+  "currency": "USD",
+  "term_months": 12,
+  "start_on": "2027-01-01",
+  "lines": [
+    {
+      "sku": "TDP-1",
+      "quantity": "13",
+      "discount_percent": "24.0"
+    },
+    {
+      "sku": "SL-2",
+      "quantity": "104",
+      "discount_percent": "24.0"
+    },
+    {
+      "sku": "VS-3",
+      "quantity": "1",
+      "discount_percent": "24.0"
+    }
+  ],
+  "customer": {
+    "name": "Bioplexresearch",
+    "billing_address": "7 Harbour Row, CA",
+    "company_number": "A0129-REG",
+    "registered_address": "7 Harbour Row, CA",
+    "tax_id": "TX-A0129",
+    "phone": "555-0100",
+    "billing_contact": "Hollis Ivelworth",
+    "billing_email": "ap@bioplexresearch.example",
+    "po_number": "PO-OP00210"
+  },
+  "values": {
+    "seller_name": "Corvaneth Health",
+    "seller_address": "4 Lantern Yard, Exampleton",
+    "order_number": "Q-OP00210",
+    "offer_expires": "2026-12-31",
+    "billing_frequency": "Annually in advance",
+    "payment_terms": "Net 30",
+    "agreement_date": "2026-12-01",
+    "use_case": "Safety reporting",
+    "permitted_users": "As listed above",
+    "entities_covered": "Bioplexresearch only",
+    "data_region": "United States",
+    "payment_method": "Bank transfer",
+    "seller_legal_name": "Corvaneth Health Ltd",
+    "remittance_details": "Bank details are printed on each invoice"
+  },
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hollis Ivelworth",
+      "email": "hollis.ivelworth@bioplexresearch.example",
+      "title": "VP Finance"
+    },
+    {
+      "role": "provider",
+      "name": "Zuri Quenstead",
+      "email": "zuri.quenstead@corvanethhealth.example",
+      "title": "Account Executive"
+    }
+  ]
+}

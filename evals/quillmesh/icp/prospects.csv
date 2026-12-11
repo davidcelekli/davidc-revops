@@ -1,0 +1,222 @@
+prospect_id,company,domain,industry,sub_industry,naics,employees,country,state,funding_stage,company_type,use_case,tech_stack,gtm_share_pct,engagement
+P0001,Lummurstack,lummurstack.example,Media,Streaming,516210,50-199,CA,ON,Bootstrapped,Traditional,Incident response,Kafka;Monolith on VMs;Postgres,21.6,49
+P0002,Brysenlabs,brysenlabs.example,Agency,Digital agency,541810,11-50,US,NY,Bootstrapped,Traditional,Cost tracking,Serverless,5.4,73
+P0003,Wexorbstack,wexorbstack.example,E-commerce,Marketplaces,454110,9,US,TX,Bootstrapped,AI-native,Incident response,GraphQL;Kafka;Serverless,24.0,22
+P0004,Murdroai,murdroai.example,Media,Streaming,516210,9,CA,ON,Series B,Digital-native,Log search,Serverless,28.7,47
+P0005,Murorbio,murorbio.example,Healthtech,Digital health,621999,656,DE,BY,Seed,Digital-native,Log search,Serverless,13.8,17
+P0006,Zetrhocloud,zetrhocloud.example,Agency,Digital agency,541810,50-199,US,WA,Seed,Digital-native,Incident response,GraphQL;Monolith on VMs;Serverless,10.6,33
+P0007,Torjaxdev,torjaxdev.example,Healthtech,Digital health,621999,976,GB,SCT,Series B,Digital-native,API monitoring,GraphQL;Postgres,7.8,33
+P0008,Jaxbrydev,jaxbrydev.example,Logistics,Freight tech,488510,58,US,MA,Series B,Digital-native,Incident response,Kafka;Kubernetes;Serverless,9.5,33
+P0009,Sennabops,sennabops.example,Software,Vertical SaaS,511210,21,US,NY,Bootstrapped,Traditional,Incident response,GraphQL;Kubernetes,13.6,40
+P0010,Bryorbcloud,bryorbcloud.example,Media,Streaming,516210,41,US,TX,Bootstrapped,Digital-native,API monitoring,Kubernetes;Monolith on VMs,17.1,36
+P0011,Lumdroai,lumdroai.example,Fintech,Payments,522320,"1,000+",US,WA,Series C+,Digital-native,API monitoring,Serverless,21.3,46
+P0012,Talzetops,talzetops.example,Agency,Digital agency,541810,200-999,US,WA,Series C+,Traditional,Log search,Kafka;Kubernetes,30.6,47
+P0013,Senixly,senixly.example,Software,Developer platforms,511210,449,DE,BY,Seed,AI-native,Incident response,Kubernetes;Monolith on VMs,29.0,44
+P0014,Murzetdev,murzetdev.example,Software,Vertical SaaS,511210,10,DE,BE,Series C+,AI-native,API monitoring,GraphQL;Kafka;Serverless,23.2,0
+P0015,Cynwexio,cynwexio.example,Media,Streaming,516210,8,US,NY,Seed,AI-native,Log search,Monolith on VMs,8.6,57
+P0016,Ixvelstack,ixvelstack.example,Software,Developer platforms,511210,1191,US,CA,Series A,Digital-native,Cost tracking,Monolith on VMs,21.8,24
+P0017,Ixbrystack,ixbrystack.example,Software,Vertical SaaS,511210,11-50,US,WA,Series B,Digital-native,API monitoring,Kubernetes;Postgres,24.4,0
+P0018,Nabfenbase,nabfenbase.example,Fintech,Payments,522320,9,US,TX,Series A,Traditional,Log search,Kafka;Postgres,25.1,9
+P0019,Nabkaily,nabkaily.example,Fintech,Payments,522320,"1,000+",US,WA,Series C+,Traditional,Log search,GraphQL;Kubernetes;Serverless,9.7,3
+P0020,Velquabase,velquabase.example,Healthtech,Digital health,621999,11-50,US,TX,Seed,AI-native,API monitoring,Kafka;Kubernetes;Monolith on VMs,13.7,53
+P0021,Fenpixlabs,fenpixlabs.example,Agency,Digital agency,541810,360,US,CA,Series C+,Traditional,API monitoring,Serverless,8.2,42
+P0022,Vellumio,vellumio.example,Software,Vertical SaaS,511210,15,CA,BC,Bootstrapped,Digital-native,Incident response,GraphQL;Kafka;Kubernetes,8.6,29
+P0023,Jaxixbase,jaxixbase.example,Software,Vertical SaaS,511210,48,US,CA,Series A,AI-native,Log search,GraphQL;Kafka;Serverless,6.5,45
+P0024,Vellumbase,vellumbase.example,Media,Streaming,516210,187,CA,ON,Series B,Traditional,Incident response,GraphQL;Monolith on VMs;Serverless,17.5,55
+P0025,Murwexcloud,murwexcloud.example,Agency,Digital agency,541810,31,US,CA,Bootstrapped,Legacy-industrial,Log search,Monolith on VMs,12.7,91
+P0026,Rhovelhq,rhovelhq.example,Logistics,Freight tech,488510,20,IN,MH,Series A,Digital-native,Cost tracking,Kafka;Kubernetes;Postgres,4.4,44
+P0027,Lumtorstack,lumtorstack.example,Healthtech,Digital health,621999,471,GB,ENG,Bootstrapped,Traditional,Log search,GraphQL;Kafka;Postgres,11.7,17
+P0028,Cynsenops,cynsenops.example,Healthtech,Digital health,621999,381,US,WA,Series B,Digital-native,API monitoring,Kafka;Kubernetes;Postgres,20.5,70
+P0029,Drowexdev,drowexdev.example,Logistics,Freight tech,488510,11-50,US,MA,Series A,AI-native,API monitoring,Kafka;Kubernetes;Serverless,28.4,59
+P0030,Rhosenlabs,rhosenlabs.example,Fintech,Payments,522320,65,US,TX,Seed,Digital-native,Cost tracking,Kubernetes,14.7,27
+P0031,Pixnabcloud,pixnabcloud.example,Fintech,Payments,522320,50-199,CA,BC,Series B,Traditional,Incident response,GraphQL;Serverless,22.1,34
+P0032,Murrholy,murrholy.example,Software,Developer platforms,511210,780,GB,SCT,Series A,Traditional,API monitoring,Kafka,25.3,51
+P0033,Rholumhq,rholumhq.example,Software,Developer platforms,511210,12,DE,BE,Bootstrapped,Digital-native,API monitoring,GraphQL;Kafka;Kubernetes,26.4,10
+P0034,Wexnabcloud,wexnabcloud.example,Fintech,Payments,522320,182,GB,SCT,Seed,Digital-native,API monitoring,Kafka;Serverless,8.7,26
+P0035,Torquaio,torquaio.example,Fintech,Payments,522320,29,US,TX,Bootstrapped,Digital-native,API monitoring,GraphQL;Monolith on VMs;Serverless,14.3,40
+P0036,Ixsenops,ixsenops.example,Software,Vertical SaaS,511210,25,US,MA,Series A,Digital-native,Cost tracking,Kubernetes;Monolith on VMs,22.0,0
+P0037,Rhozetio,rhozetio.example,Software,Developer platforms,511210,22,US,NY,Series A,Digital-native,Log search,Kafka;Postgres;Serverless,4.9,15
+P0038,Dropixstack,dropixstack.example,Media,Streaming,516210,26,US,WA,Series B,Digital-native,Log search,GraphQL,30.5,32
+P0039,Ixwexdev,ixwexdev.example,Fintech,Payments,522320,46,US,MA,Series A,Digital-native,Incident response,Monolith on VMs,24.4,38
+P0040,Nabvelly,nabvelly.example,Software,Developer platforms,511210,30,US,CA,Seed,Digital-native,Log search,Monolith on VMs,31.9,30
+P0041,Pixjaxbase,pixjaxbase.example,Software,Developer platforms,511210,65,US,WA,Series B,Traditional,API monitoring,Kubernetes;Monolith on VMs,9.8,39
+P0042,Fenbrystack,fenbrystack.example,Agency,Digital agency,541810,11,US,CA,Series C+,AI-native,Cost tracking,Postgres,23.3,46
+P0043,Orbzetdev,orbzetdev.example,Media,Streaming,516210,28,US,CA,Series C+,Digital-native,Cost tracking,GraphQL;Kafka;Serverless,25.2,53
+P0044,Zetnabops,zetnabops.example,Agency,Digital agency,541810,18,US,WA,Series C+,Digital-native,Log search,GraphQL;Kubernetes;Monolith on VMs,18.1,30
+P0045,Wextorhq,wextorhq.example,Fintech,Payments,522320,13,IN,MH,Series C+,Digital-native,Log search,Kubernetes;Monolith on VMs;Serverless,8.2,49
+P0046,Cynzetstack,cynzetstack.example,Software,Vertical SaaS,511210,110,DE,BY,Seed,Legacy-industrial,Incident response,Monolith on VMs;Serverless,19.8,10
+P0047,Talorblabs,talorblabs.example,Agency,Digital agency,541810,304,GB,ENG,Series C+,Traditional,Log search,Monolith on VMs;Serverless,16.9,8
+P0048,Kairholy,kairholy.example,Software,Developer platforms,511210,457,DE,BE,Series A,AI-native,API monitoring,Kubernetes,28.6,93
+P0049,Fenrhostack,fenrhostack.example,E-commerce,Marketplaces,454110,57,DE,BE,Series B,Legacy-industrial,Log search,Kubernetes,15.7,32
+P0050,Jaxlumstack,jaxlumstack.example,Software,Vertical SaaS,511210,200-999,US,WA,Series C+,Traditional,Incident response,GraphQL,15.7,22
+P0051,Tortally,gmail.com,Software,Developer platforms,511210,17,US,TX,Series B,Digital-native,Incident response,Kafka;Kubernetes;Monolith on VMs,24.6,40
+P0052,Rhotalhq,rhotalhq.example,Agency,Digital agency,541810,898,US,MA,Series B,Digital-native,Incident response,Kafka;Monolith on VMs;Serverless,26.1,37
+P0053,Rhofendev,rhofendev.example,Logistics,Freight tech,488510,30,US,NY,Bootstrapped,Digital-native,Log search,Serverless,21.4,41
+P0054,Sentorstack,sentorstack.example,Fintech,Payments,522320,439,US,CA,Series C+,Digital-native,Log search,GraphQL;Kafka;Monolith on VMs,23.7,94
+P0055,Sentorio,outlook.com,E-commerce,Marketplaces,454110,634,US,WA,Series C+,Digital-native,Cost tracking,Kafka,18.5,33
+P0056,Lumcyndev,lumcyndev.example,Healthtech,Digital health,621999,15,DE,BE,Series B,Traditional,Cost tracking,Kubernetes;Monolith on VMs;Postgres,9.4,28
+P0057,Veljaxai,veljaxai.example,Software,Developer platforms,511210,11-50,US,TX,Bootstrapped,Digital-native,Incident response,Kafka;Kubernetes;Monolith on VMs,10.9,13
+P0058,Pixvelai,pixvelai.example,Software,Developer platforms,511210,700,US,MA,Bootstrapped,Digital-native,Log search,GraphQL,13.5,38
+P0059,Quakaibase,quakaibase.example,E-commerce,Marketplaces,454110,715,US,MA,Series A,Digital-native,API monitoring,Kafka;Monolith on VMs;Serverless,17.2,30
+P0060,Velquahq,velquahq.example,Software,Vertical SaaS,511210,1381,US,TX,Bootstrapped,Traditional,Incident response,GraphQL,20.2,37
+P0061,Nabixstack,nabixstack.example,Agency,Digital agency,541810,127,US,WA,Series C+,Digital-native,Cost tracking,Kafka;Postgres;Serverless,25.6,25
+P0061-B,Nabixstack,https://www.nabixstack.example/,Agency,Digital agency,541810,127,US,WA,Series C+,Digital-native,Cost tracking,Kafka;Postgres;Serverless,25.6,25
+P0062,Talrhobase,talrhobase.example,Fintech,Payments,522320,4399,US,TX,Bootstrapped,Traditional,Incident response,GraphQL;Kubernetes;Serverless,15.7,45
+P0063,Kaizetly,kaizetly.example,Software,Developer platforms,511210,537,US,NY,Series B,AI-native,Cost tracking,Kafka;Postgres,6.3,43
+P0064,Taldrohq,taldrohq.example,Software,Developer platforms,511210,457,GB,ENG,Series A,AI-native,API monitoring,Kubernetes,29.0,99
+P0065,Lumquaops,lumquaops.example,Fintech,Payments,522320,5,DE,BE,Bootstrapped,Digital-native,Cost tracking,Postgres,6.8,38
+P0066,Torrhoops,torrhoops.example,Media,Streaming,516210,50-199,IN,KA,Series C+,Digital-native,Cost tracking,Monolith on VMs,4.6,32
+P0067,Zetdrohq,zetdrohq.example,Media,Streaming,516210,41,US,WA,Seed,Digital-native,Log search,Kafka;Monolith on VMs,19.8,75
+P0068,Pixlumio,pixlumio.example,Software,Developer platforms,511210,457,US,MA,Series B,AI-native,API monitoring,Kubernetes,14.1,89
+P0069,Veltalbase,veltalbase.example,Fintech,Payments,522320,203,US,MA,Bootstrapped,Digital-native,Incident response,Monolith on VMs;Postgres;Serverless,29.8,42
+P0070,Jaxnabbase,jaxnabbase.example,Software,Vertical SaaS,511210,200-999,US,CA,Seed,Digital-native,Cost tracking,Kubernetes;Postgres,17.0,27
+P0071,Velrhocloud,velrhocloud.example,Fintech,Payments,522320,311,CA,BC,Seed,Digital-native,Incident response,GraphQL;Kafka,26.0,55
+P0072,Jaxnably,jaxnably.example,Healthtech,Digital health,621999,41,US,NY,Bootstrapped,Digital-native,API monitoring,GraphQL;Kafka,26.0,21
+P0073,Talmurbase,talmurbase.example,E-commerce,Marketplaces,454110,11-50,CA,BC,Series A,Digital-native,API monitoring,GraphQL;Monolith on VMs;Postgres,26.3,29
+P0074,Senlumdev,senlumdev.example,Software,Developer platforms,511210,9,DE,BE,Series C+,Digital-native,Cost tracking,Kafka;Monolith on VMs,28.2,11
+P0075,Torrhoio,torrhoio.example,E-commerce,Marketplaces,454110,50-199,US,TX,Bootstrapped,Digital-native,Cost tracking,Monolith on VMs;Postgres,29.9,15
+P0076,Veljaxio,veljaxio.example,Media,Streaming,516210,63,US,CA,Bootstrapped,Legacy-industrial,Incident response,Kafka;Kubernetes,28.2,58
+P0077,Nabquaops,nabquaops.example,Logistics,Freight tech,488510,101,US,TX,Series C+,Digital-native,API monitoring,GraphQL;Kubernetes;Monolith on VMs,20.8,20
+P0078,Kaiquaops,kaiquaops.example,Software,Developer platforms,511210,457,US,CA,Series C+,AI-native,API monitoring,Kubernetes,5.0,98
+P0079,Rhojaxstack,rhojaxstack.example,Media,Streaming,516210,11-50,US,MA,Series B,Traditional,API monitoring,Kafka,23.9,0
+P0080,Ixsenstack,ixsenstack.example,E-commerce,Marketplaces,454110,50-199,IN,KA,Series A,Legacy-industrial,API monitoring,Kafka;Kubernetes;Serverless,14.4,34
+P0081,Wexpixstack,wexpixstack.example,Software,Developer platforms,511210,34,DE,BE,Seed,Digital-native,API monitoring,GraphQL,22.7,34
+P0082,Droorbstack,droorbstack.example,Software,Developer platforms,511210,457,US,NY,Seed,AI-native,API monitoring,Kubernetes,29.5,99
+P0083,Bryvellabs,bryvellabs.example,Fintech,Payments,522320,125,CA,ON,Series C+,Legacy-industrial,Incident response,Monolith on VMs;Postgres;Serverless,31.9,47
+P0084,Ixzetio,ixzetio.example,Software,Vertical SaaS,511210,59,CA,BC,Bootstrapped,Legacy-industrial,Incident response,Kubernetes,16.1,54
+P0085,Brycynstack,brycynstack.example,Agency,Digital agency,541810,5,IN,KA,Bootstrapped,Digital-native,Cost tracking,Kubernetes,11.2,61
+P0086,Jaxbryops,jaxbryops.example,Logistics,Freight tech,488510,98,IN,MH,Bootstrapped,Traditional,API monitoring,Kubernetes,19.7,22
+P0087,Torwexstack,torwexstack.example,Healthtech,Digital health,621999,5,US,CA,Series C+,Legacy-industrial,Incident response,GraphQL,12.1,59
+P0088,Rhowexops,rhowexops.example,Agency,Digital agency,541810,31,US,MA,Series A,Legacy-industrial,Log search,Monolith on VMs,5.3,90
+P0089,Quafenly,quafenly.example,Fintech,Payments,522320,309,US,TX,Seed,AI-native,API monitoring,Kubernetes;Postgres;Serverless,31.7,22
+P0090,Murcynly,murcynly.example,Media,Streaming,516210,50-199,US,NY,Series A,Traditional,API monitoring,Postgres,21.3,18
+P0091,Fenbryio,fenbryio.example,Fintech,Payments,522320,584,US,NY,Series A,Digital-native,Log search,GraphQL,23.4,44
+P0092,Tormurbase,tormurbase.example,Fintech,Payments,522320,"1,000+",US,WA,Bootstrapped,AI-native,Incident response,Kafka;Monolith on VMs;Postgres,22.3,49
+P0093,Fenixai,fenixai.example,Agency,Digital agency,541810,11,GB,ENG,Series C+,AI-native,API monitoring,Kafka;Kubernetes,9.7,28
+P0094,Taltorcloud,taltorcloud.example,Media,Streaming,516210,200-999,DE,BE,Series A,Digital-native,Incident response,GraphQL;Kafka;Postgres,16.9,12
+P0095,Dromurio,dromurio.example,Healthtech,Digital health,621999,"1,000+",CA,BC,Series B,Digital-native,Log search,GraphQL;Kafka;Postgres,7.3,0
+P0096,Senzetai,senzetai.example,Logistics,Freight tech,488510,11-50,DE,BY,Series C+,AI-native,Log search,GraphQL;Kafka;Serverless,17.3,38
+P0097,Torquahq,torquahq.example,Healthtech,Digital health,621999,11-50,US,WA,Series B,Traditional,Log search,Monolith on VMs,22.0,37
+P0098,Brynabstack,brynabstack.example,Agency,Digital agency,541810,8923,US,MA,Series B,Traditional,API monitoring,GraphQL;Serverless,13.5,39
+P0099,Pixvelops,pixvelops.example,Fintech,Payments,522320,13,CA,ON,Series B,Digital-native,Cost tracking,Monolith on VMs;Postgres,31.9,25
+P0100,Lummurlabs,proton.me,Agency,Digital agency,541810,143,US,WA,Series A,Traditional,Cost tracking,GraphQL;Kubernetes;Postgres,7.2,41
+P0101,Kaivelhq,kaivelhq.example,Agency,Digital agency,541810,368,US,WA,Series C+,Digital-native,API monitoring,GraphQL;Monolith on VMs,17.6,17
+P0102,Jaxrhoio,jaxrhoio.example,Healthtech,Digital health,621999,7,US,WA,Series B,AI-native,Log search,Monolith on VMs;Serverless,6.6,21
+P0103,Ixsendev,ixsendev.example,Software,Vertical SaaS,511210,785,GB,SCT,Series B,Digital-native,Log search,Kafka;Monolith on VMs,16.6,22
+P0104,Talkaistack,talkaistack.example,Media,Streaming,516210,90,GB,SCT,Bootstrapped,AI-native,Incident response,GraphQL;Kubernetes;Monolith on VMs,12.9,27
+P0105,Veltallabs,veltallabs.example,E-commerce,Marketplaces,454110,10,US,NY,Series B,AI-native,Log search,Kafka,11.0,51
+P0106,Ixnablabs,ixnablabs.example,Logistics,Freight tech,488510,75,DE,BY,Series B,Digital-native,Incident response,Serverless,21.7,0
+P0107,Murpixops,murpixops.example,Agency,Digital agency,541810,2184,US,WA,Seed,AI-native,Log search,Kafka;Kubernetes;Serverless,10.0,28
+P0108,Lumbryai,lumbryai.example,Fintech,Payments,522320,70,US,MA,Series A,Digital-native,Incident response,GraphQL;Kubernetes,18.9,0
+P0109,Jaxkaiai,jaxkaiai.example,,,,,,,,,,,,27
+P0110,Zetfenly,zetfenly.example,Agency,Digital agency,541810,"1,000+",US,NY,Bootstrapped,Digital-native,API monitoring,Kafka;Kubernetes;Monolith on VMs,6.6,60
+P0111,Ixquaai,ixquaai.example,Fintech,Payments,522320,50-199,US,WA,Bootstrapped,Digital-native,Log search,Postgres;Serverless,16.4,42
+P0112,Talwexops,talwexops.example,Agency,Digital agency,541810,39,DE,BE,Seed,Digital-native,Cost tracking,GraphQL;Monolith on VMs;Serverless,7.2,44
+P0113,Wextorstack,wextorstack.example,Logistics,Freight tech,488510,894,DE,BE,Series C+,Digital-native,Cost tracking,GraphQL,31.7,45
+P0114,Brypixops,brypixops.example,Logistics,Freight tech,488510,439,GB,SCT,Bootstrapped,Digital-native,Cost tracking,Kafka;Monolith on VMs;Postgres,22.4,64
+P0115,Pixqualabs,pixqualabs.example,,,,,,,,,,,,14
+P0116,Kaiwexdev,kaiwexdev.example,Logistics,Freight tech,488510,358,US,CA,Series B,Traditional,API monitoring,Kafka;Monolith on VMs,22.4,29
+P0117,Rhosenbase,rhosenbase.example,Software,Vertical SaaS,511210,200-999,IN,MH,Series B,Traditional,API monitoring,Monolith on VMs;Postgres;Serverless,29.3,51
+P0118,Cynwexstack,cynwexstack.example,,,,,,,,,,,,20
+P0119,Talsenstack,talsenstack.example,Media,Streaming,516210,37,CA,BC,Series B,Legacy-industrial,Incident response,Kafka;Postgres,30.8,56
+P0120,Drocynbase,drocynbase.example,Software,Developer platforms,511210,11-50,DE,BY,Seed,Digital-native,Cost tracking,Monolith on VMs;Postgres;Serverless,25.3,52
+P0121,Taljaxio,taljaxio.example,Software,Developer platforms,511210,786,US,TX,Series B,Digital-native,Cost tracking,Kubernetes;Monolith on VMs;Serverless,25.3,37
+P0122,Orbzetbase,orbzetbase.example,Software,Developer platforms,511210,457,US,MA,Series C+,AI-native,API monitoring,Kubernetes,29.7,94
+P0123,Murlumops,murlumops.example,Logistics,Freight tech,488510,47,DE,BE,Series A,Digital-native,Log search,GraphQL;Kafka,5.6,66
+P0124,Rhowexdev,rhowexdev.example,Logistics,Freight tech,488510,50-199,GB,SCT,Seed,Digital-native,Cost tracking,Kubernetes,12.6,35
+P0125,Kaitalcloud,kaitalcloud.example,Media,Streaming,516210,257,DE,BY,Bootstrapped,Digital-native,Incident response,GraphQL;Kubernetes;Monolith on VMs,4.2,20
+P0126,Qualumlabs,qualumlabs.example,Agency,Digital agency,541810,31,US,NY,Series C+,Legacy-industrial,Log search,Monolith on VMs,25.6,97
+P0127,Zetcynly,zetcynly.example,Agency,Digital agency,541810,7,US,WA,Bootstrapped,Legacy-industrial,API monitoring,Kafka;Kubernetes;Monolith on VMs,30.0,33
+P0128,Murdroio,murdroio.example,E-commerce,Marketplaces,454110,18,US,TX,Series B,Legacy-industrial,API monitoring,Kafka;Kubernetes,25.1,0
+P0129,Jaxbryhq,jaxbryhq.example,Software,Vertical SaaS,511210,74,US,WA,Series C+,Digital-native,Incident response,Monolith on VMs;Postgres,4.5,26
+P0130,Velfenlabs,velfenlabs.example,Software,Developer platforms,511210,101,US,NY,Series B,Traditional,Incident response,GraphQL;Kubernetes;Serverless,24.1,31
+P0131,Jaxveldev,jaxveldev.example,Media,Streaming,516210,7,US,CA,Series C+,Digital-native,API monitoring,GraphQL;Monolith on VMs;Postgres,27.5,6
+P0132,Zettalops,zettalops.example,Fintech,Payments,522320,17,CA,BC,Seed,Traditional,API monitoring,Kafka,10.6,48
+P0133,Quarholy,quarholy.example,Fintech,Payments,522320,145,US,CA,Series C+,Traditional,Log search,Kubernetes;Monolith on VMs,8.3,0
+P0134,Wexpixdev,wexpixdev.example,Healthtech,Digital health,621999,1418,US,NY,Bootstrapped,Digital-native,API monitoring,GraphQL;Kafka;Postgres,7.0,22
+P0135,Tracelane,https://www.tracelane.example/pricing,Software,Vertical SaaS,511210,194,US,NY,Seed,Digital-native,Log search,Kubernetes;Serverless,27.0,44
+P0136,Bryorbdev,bryorbdev.example,Media,Streaming,516210,50-199,CA,ON,Series B,Digital-native,Log search,Kubernetes,25.7,0
+P0137,Senpixcloud,senpixcloud.example,Fintech,Payments,522320,68,GB,ENG,Series B,Digital-native,Cost tracking,Monolith on VMs;Serverless,14.7,42
+P0138,Zetnabhq,zetnabhq.example,Healthtech,Digital health,621999,37,DE,BY,Series B,Digital-native,Log search,Kafka;Monolith on VMs;Serverless,17.5,40
+P0139,Pixwexdev,pixwexdev.example,E-commerce,Marketplaces,454110,50-199,US,CA,Series C+,Digital-native,Incident response,Kafka;Kubernetes;Postgres,7.6,19
+P0140,Kaidrohq,kaidrohq.example,,,,,,,,,,,,47
+P0141,Talsenops,talsenops.example,Healthtech,Digital health,621999,41,US,MA,Bootstrapped,AI-native,Cost tracking,Kubernetes;Postgres,10.6,45
+P0142,Ixdrostack,ixdrostack.example,Software,Developer platforms,511210,200-999,US,WA,Bootstrapped,Digital-native,Log search,Kafka;Monolith on VMs;Postgres,5.1,80
+P0143,Ixmurops,ixmurops.example,Software,Developer platforms,511210,13,GB,ENG,Series B,AI-native,Cost tracking,GraphQL;Monolith on VMs;Serverless,18.9,40
+P0144,Senrhoai,senrhoai.example,,,,,,,,,,,,44
+P0145,Ixvelbase,ixvelbase.example,Logistics,Freight tech,488510,884,US,TX,Series B,AI-native,API monitoring,GraphQL;Postgres;Serverless,26.4,61
+P0146,Orbkailabs,orbkailabs.example,Healthtech,Digital health,621999,1900,GB,SCT,Series C+,Digital-native,API monitoring,Kafka,21.8,75
+P0147,Velpixstack,yahoo.co.uk,Agency,Digital agency,541810,98,US,NY,Seed,Digital-native,Cost tracking,Kubernetes;Postgres,14.8,43
+P0148,Orbkaiai,orbkaiai.example,Software,Developer platforms,511210,457,US,NY,Seed,AI-native,API monitoring,Kubernetes,7.1,99
+P0149,Nabbrycloud,nabbrycloud.example,Healthtech,Digital health,621999,30,US,CA,Seed,Digital-native,Incident response,Kubernetes;Postgres,20.4,28
+P0150,Drowexio,drowexio.example,Logistics,Freight tech,488510,103,US,WA,Seed,Traditional,API monitoring,Kubernetes;Serverless,11.4,37
+P0151,Senorbio,senorbio.example,Logistics,Freight tech,488510,50-199,GB,SCT,Bootstrapped,Traditional,Cost tracking,Monolith on VMs,6.9,7
+P0152,Fenvelhq,fenvelhq.example,Agency,Digital agency,541810,6,DE,BY,Series A,Digital-native,API monitoring,Monolith on VMs,6.8,3
+P0153,Rhojaxdev,rhojaxdev.example,Agency,Digital agency,541810,11-50,US,CA,Bootstrapped,AI-native,Log search,Monolith on VMs;Serverless,15.4,72
+P0154,Senmurcloud,senmurcloud.example,Logistics,Freight tech,488510,3830,US,CA,Bootstrapped,Legacy-industrial,API monitoring,Postgres;Serverless,16.2,29
+P0155,Orbcynops,orbcynops.example,Logistics,Freight tech,488510,"1,000+",US,WA,Series A,Traditional,Log search,Kafka;Kubernetes,31.0,4
+P0156,Quasenops,quasenops.example,Software,Vertical SaaS,511210,"1,000+",CA,BC,Series B,Digital-native,API monitoring,GraphQL;Kubernetes,24.8,11
+P0157,Kailumlabs,kailumlabs.example,Agency,Digital agency,541810,15,CA,BC,Series B,Traditional,API monitoring,GraphQL;Kubernetes;Postgres,27.6,22
+P0158,Wextalbase,wextalbase.example,Media,Streaming,516210,570,US,MA,Bootstrapped,Digital-native,Cost tracking,Kafka;Serverless,6.1,52
+P0159,Lumquadev,lumquadev.example,Healthtech,Digital health,621999,11-50,GB,SCT,Bootstrapped,Digital-native,Cost tracking,Serverless,8.3,16
+P0160,Orbmurlabs,orbmurlabs.example,Fintech,Payments,522320,47,US,WA,Series A,Digital-native,Incident response,Kafka;Kubernetes;Monolith on VMs,6.4,34
+P0161,Rhosenstack,rhosenstack.example,Agency,Digital agency,541810,200-999,US,CA,Series B,Digital-native,API monitoring,Kafka,11.0,81
+P0162,Ixmurio,ixmurio.example,Media,Streaming,516210,141,US,MA,Series A,AI-native,Incident response,Kafka;Monolith on VMs;Serverless,12.4,36
+P0163,Talcynai,talcynai.example,Agency,Digital agency,541810,50-199,US,CA,Series B,Legacy-industrial,API monitoring,Kafka;Kubernetes,22.3,25
+P0164,Cynrhoops,cynrhoops.example,Agency,Digital agency,541810,9,US,WA,Series B,AI-native,Log search,GraphQL,23.9,14
+P0165,Murtordev,murtordev.example,Fintech,Payments,522320,80,US,WA,Series B,Traditional,API monitoring,Monolith on VMs;Postgres;Serverless,26.7,52
+P0166,Ixjaxai,ixjaxai.example,E-commerce,Marketplaces,454110,200-999,US,CA,Series C+,Legacy-industrial,Log search,Kafka;Kubernetes;Monolith on VMs,4.2,17
+P0167,Bryvelai,bryvelai.example,Agency,Digital agency,541810,31,GB,SCT,Bootstrapped,Legacy-industrial,Log search,Monolith on VMs,9.0,88
+P0168,Bryorbio,bryorbio.example,Agency,Digital agency,541810,31,US,MA,Series A,Legacy-industrial,Log search,Monolith on VMs,13.8,89
+P0169,Wexlumcloud,wexlumcloud.example,Healthtech,Digital health,621999,5,CA,ON,Series C+,Digital-native,Incident response,Kubernetes;Postgres;Serverless,32.0,47
+P0170,Torbryai,torbryai.example,Logistics,Freight tech,488510,35,CA,BC,Bootstrapped,Traditional,Incident response,GraphQL;Postgres,17.3,19
+P0171,Senfenbase,senfenbase.example,Healthtech,Digital health,621999,468,US,NY,Series C+,Legacy-industrial,API monitoring,Kafka,24.9,28
+P0172,Pixwexly,pixwexly.example,Logistics,Freight tech,488510,6405,GB,SCT,Seed,Digital-native,Incident response,Kafka;Serverless,28.7,4
+P0173,Ixcynhq,ixcynhq.example,Logistics,Freight tech,488510,13,US,TX,Series B,Digital-native,Log search,GraphQL,5.7,46
+P0174,Rhoixops,rhoixops.example,Media,Streaming,516210,"1,000+",US,NY,Seed,Digital-native,Incident response,Kubernetes;Monolith on VMs,17.1,31
+P0175,Talpixai,talpixai.example,Software,Developer platforms,511210,5,IN,MH,Seed,Digital-native,API monitoring,Kubernetes;Monolith on VMs;Serverless,18.3,21
+P0176,Droorbcloud,droorbcloud.example,E-commerce,Marketplaces,454110,"1,000+",IN,KA,Series C+,Digital-native,API monitoring,Kafka;Serverless,27.4,62
+P0177,Nabtorhq,nabtorhq.example,Fintech,Payments,522320,11-50,DE,BY,Seed,Digital-native,Incident response,Postgres,7.7,18
+P0178,Fenorbops,fenorbops.example,Logistics,Freight tech,488510,11-50,GB,ENG,Series A,AI-native,API monitoring,Kafka,14.6,12
+P0179,Jaxquadev,jaxquadev.example,Software,Developer platforms,511210,15,US,MA,Series C+,Digital-native,Log search,Monolith on VMs,16.5,34
+P0180,Lumzetlabs,lumzetlabs.example,Software,Developer platforms,511210,457,US,NY,Series C+,AI-native,API monitoring,Kubernetes,13.4,90
+P0181,Cynquabase,cynquabase.example,E-commerce,Marketplaces,454110,50-199,CA,BC,Bootstrapped,AI-native,Cost tracking,Kubernetes;Serverless,5.5,52
+P0182,Murwexai,murwexai.example,Software,Developer platforms,511210,9,US,CA,Bootstrapped,AI-native,Cost tracking,Kubernetes,6.7,34
+P0183,Brywexhq,brywexhq.example,Fintech,Payments,522320,185,US,WA,Series C+,Traditional,API monitoring,Monolith on VMs;Serverless,5.1,36
+P0184,Senrhoops,senrhoops.example,Media,Streaming,516210,302,GB,SCT,Bootstrapped,Digital-native,Cost tracking,Kafka;Monolith on VMs;Postgres,25.3,24
+P0185,Senquadev,senquadev.example,Media,Streaming,516210,11-50,CA,BC,Series A,AI-native,API monitoring,GraphQL;Serverless,27.8,42
+P0186,Zetixops,zetixops.example,Logistics,Freight tech,488510,1053,US,CA,Series B,Traditional,Cost tracking,GraphQL;Kafka;Kubernetes,8.7,25
+P0187,Quamurlabs,quamurlabs.example,Healthtech,Digital health,621999,50-199,US,CA,Bootstrapped,AI-native,Incident response,Postgres,19.8,47
+P0188,Quasenly,quasenly.example,Software,Developer platforms,511210,11-50,US,MA,Bootstrapped,Traditional,API monitoring,GraphQL;Kafka,21.8,48
+P0189,Nabwexstack,nabwexstack.example,Software,Developer platforms,511210,19,IN,KA,Bootstrapped,Digital-native,Log search,Kafka,28.1,27
+P0190,Cynqualy,cynqualy.example,Agency,Digital agency,541810,11-50,IN,KA,Bootstrapped,Legacy-industrial,Log search,GraphQL,28.0,37
+P0191,Bryfenlabs,bryfenlabs.example,Media,Streaming,516210,509,US,WA,Series B,Digital-native,Log search,Kubernetes;Monolith on VMs,17.8,31
+P0192,Ixzetcloud,ixzetcloud.example,Media,Streaming,516210,309,US,NY,Series B,AI-native,API monitoring,GraphQL;Kubernetes;Postgres,12.1,48
+P0193,Quabrystack,quabrystack.example,E-commerce,Marketplaces,454110,10,US,WA,Bootstrapped,Digital-native,Cost tracking,Postgres;Serverless,12.8,60
+P0194,Nabixly,nabixly.example,Software,Developer platforms,511210,"1,000+",DE,BY,Bootstrapped,Digital-native,API monitoring,Kubernetes;Monolith on VMs;Postgres,24.1,62
+P0195,Jaxsenops,jaxsenops.example,Software,Vertical SaaS,511210,67,US,NY,Series C+,Digital-native,Incident response,Monolith on VMs;Serverless,26.1,56
+P0196,Lumjaxlabs,lumjaxlabs.example,Media,Streaming,516210,218,US,NY,Series A,AI-native,Cost tracking,GraphQL;Monolith on VMs,26.2,35
+P0197,Quamurhq,quamurhq.example,Software,Developer platforms,511210,94,IN,MH,Series A,Digital-native,Cost tracking,Kafka,4.4,28
+P0198,Velorbhq,velorbhq.example,Media,Streaming,516210,8,US,NY,Bootstrapped,Digital-native,API monitoring,Kubernetes;Monolith on VMs,22.3,66
+P0199,Mursenlabs,mursenlabs.example,Agency,Digital agency,541810,940,US,MA,Seed,AI-native,API monitoring,GraphQL;Kubernetes;Monolith on VMs,19.3,44
+P0200,Orbdrohq,orbdrohq.example,Logistics,Freight tech,488510,7303,US,NY,Series A,Digital-native,Cost tracking,Monolith on VMs,12.3,48
+P0201,Pixsenbase,hotmail.com,E-commerce,Marketplaces,454110,9,US,WA,Seed,AI-native,Cost tracking,Kafka;Kubernetes;Monolith on VMs,7.4,57
+P0202,Kaiwexhq,kaiwexhq.example,Software,Vertical SaaS,511210,44,US,WA,Series C+,Traditional,Cost tracking,Monolith on VMs;Postgres;Serverless,10.5,50
+P0203,Kairhobase,kairhobase.example,E-commerce,Marketplaces,454110,50-199,US,MA,Seed,Digital-native,Cost tracking,Kafka;Kubernetes;Monolith on VMs,19.1,47
+P0204,Torfenstack,torfenstack.example,Software,Vertical SaaS,511210,1379,US,MA,Series C+,AI-native,Incident response,GraphQL,7.1,20
+P0205,Naborbai,naborbai.example,Fintech,Payments,522320,10,US,NY,Seed,Digital-native,Log search,GraphQL,18.8,6
+P0206,Ixrholabs,ixrholabs.example,Fintech,Payments,522320,796,US,TX,Bootstrapped,Digital-native,Cost tracking,Kafka;Monolith on VMs;Postgres,13.8,29
+P0207,Brycyndev,brycyndev.example,E-commerce,Marketplaces,454110,3339,US,TX,Series A,Digital-native,Log search,Kafka;Kubernetes;Postgres,7.7,36
+P0208,Drolumdev,drolumdev.example,E-commerce,Marketplaces,454110,11-50,US,WA,Bootstrapped,Digital-native,Incident response,GraphQL;Serverless,5.2,5
+P0209,Bryzetbase,bryzetbase.example,Healthtech,Digital health,621999,135,GB,SCT,Series B,Traditional,Incident response,GraphQL,6.9,1
+P0210,Nabpixcloud,nabpixcloud.example,Logistics,Freight tech,488510,597,US,TX,Series B,Digital-native,API monitoring,Postgres;Serverless,11.8,50
+P0211,Nabixbase,nabixbase.example,Media,Streaming,516210,10,US,CA,Bootstrapped,AI-native,Log search,Kubernetes,10.2,23
+P0212,Nabvelcloud,nabvelcloud.example,Logistics,Freight tech,488510,5,DE,BY,Seed,AI-native,Cost tracking,GraphQL;Postgres;Serverless,30.8,48
+P0213,Senkailabs,senkailabs.example,Logistics,Freight tech,488510,11-50,US,MA,Series A,Digital-native,Incident response,Serverless,23.6,34
+P0214,Velsenbase,velsenbase.example,Software,Vertical SaaS,511210,5655,GB,SCT,Bootstrapped,Digital-native,Cost tracking,GraphQL,12.9,32
+P0215,Drojaxops,drojaxops.example,,,,,,,,,,,,60
+P0216,Fencynly,fencynly.example,Media,Streaming,516210,18,US,NY,Seed,Digital-native,Cost tracking,GraphQL;Monolith on VMs,10.6,43
+P0217,Lumjaxbase,lumjaxbase.example,E-commerce,Marketplaces,454110,11,US,CA,Seed,AI-native,Cost tracking,Kubernetes;Monolith on VMs;Serverless,5.4,30
+P0218,Wexdroops,wexdroops.example,Software,Developer platforms,511210,7,US,WA,Series C+,Digital-native,Cost tracking,Kubernetes;Postgres,26.2,0
+P0219,Wexdroio,wexdroio.example,Software,Developer platforms,511210,89,US,MA,Seed,Traditional,Cost tracking,Monolith on VMs,22.0,52
+P0220,Quamurstack,icloud.com,Healthtech,Digital health,621999,19,GB,SCT,Series B,Traditional,API monitoring,Kafka;Kubernetes;Postgres,4.3,15

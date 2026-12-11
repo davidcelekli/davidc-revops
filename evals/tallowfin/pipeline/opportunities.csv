@@ -1,0 +1,761 @@
+opportunity_id,account,owner,segment,source,amount,stage,status,loss_reason,forecast_category,probability,created_date,close_date,original_close_date,push_count,next_step,next_step_date,next_meeting_date,last_activity_date,decision_maker
+OP00001,Wyncarrtrading,Xan Gantworth,Enterprise,Inbound,125700,Closed lost,lost,Timing,Pipeline,,2024-07-01,2025-02-06,2024-11-02,4,,,,2025-02-06,yes
+OP00002,Brockhartgroup,Tam Orrinhurst,Mid-market,Outbound,64900,Closed won,won,,Commit,,2024-07-03,2024-11-10,2024-08-28,3,,,,2024-11-10,yes
+OP00003,Halcorretail,Cato Stavley,Enterprise,Inbound,84000,Closed lost,lost,Integration,Commit,,2024-07-09,2024-09-23,2024-11-19,0,,,,2024-09-23,yes
+OP00004,Carrdalretail,Bex Ivelridge,Enterprise,Inbound,180600,Closed lost,lost,Too small,Commit,,2024-07-11,2024-11-15,2024-10-24,1,,,,2024-11-15,yes
+OP00005,Aldcorretail,Bex Ivelridge,Enterprise,Outbound,137300,Closed lost,lost,Too small,Pipeline,,2024-07-12,2024-10-01,2024-11-24,0,,,,2024-10-01,yes
+OP00006,Trehartgroup,Tam Orrinhurst,Mid-market,Partner,120200,Closed lost,lost,Security review,Commit,,2024-07-12,2024-08-31,2024-09-28,0,,,,2024-08-31,yes
+OP00007,Sterbrockmills,Xan Gantworth,Enterprise,Inbound,186500,Closed lost,lost,Integration,Pipeline,,2024-07-14,2024-12-13,2024-11-12,1,,,,2024-12-13,yes
+OP00008,Carrwynsystems,Cato Stavley,Enterprise,Outbound,152900,Closed lost,lost,No real need,Pipeline,,2024-07-15,2025-02-05,2024-11-14,3,,,,2025-02-05,yes
+OP00009,Sterbrockmills,Xan Gantworth,Enterprise,Outbound,67800,Closed won,won,,Commit,,2024-07-17,2024-10-05,2024-11-17,0,,,,2024-10-05,yes
+OP00010,Linvenretail,Cato Stavley,Enterprise,Event,86700,Closed won,won,,Commit,,2024-07-20,2024-11-29,2024-12-14,0,,,,2024-11-29,yes
+OP00011,Garfensystems,Ines Ivelholt,Enterprise,Outbound,70300,Closed lost,lost,No decision,Commit,,2024-07-20,2024-11-26,2024-12-12,0,,,,2024-11-26,yes
+OP00012,Pelhallogistics,Bex Heskford,Mid-market,Event,33800,Closed lost,lost,No real need,Pipeline,,2024-07-20,2024-11-20,2024-10-08,2,,,,2024-11-20,yes
+OP00013,Vencorindustries,Xan Gantworth,Enterprise,Inbound,95800,Closed lost,lost,Budget freeze,Pipeline,,2024-07-22,2025-01-25,2024-12-12,2,,,,2025-01-25,yes
+OP00014,Ostwynmills,Lark Gantford,Enterprise,Inbound,173100,Closed lost,lost,Integration,Pipeline,,2024-07-23,2025-02-01,2024-11-23,3,,,,2025-02-01,yes
+OP00015,Maldalretail,Tam Orrinhurst,Mid-market,Inbound,18600,Closed lost,lost,No real need,Commit,,2024-07-26,2024-09-15,2024-09-22,0,,,,2024-09-15,yes
+OP00016,Haldallogistics,Aster Quenley,Mid-market,Inbound,103200,Closed lost,lost,Out of scope,Pipeline,,2024-07-27,2024-10-22,2024-10-08,1,,,,2024-10-22,yes
+OP00017,Brocklinholdings,Bex Ivelridge,Enterprise,Outbound,137500,Closed lost,lost,Out of scope,Best case,,2024-07-30,2024-12-14,2024-12-15,0,,,,2024-12-14,yes
+OP00018,Corostholdings,Tam Orrinhurst,Mid-market,Inbound,116400,Closed won,won,,Commit,,2024-07-31,2024-09-21,2024-10-19,0,,,,2024-09-21,yes
+OP00019,Wyncarrworks,Tam Orrinhurst,Mid-market,Outbound,122900,Closed won,won,,Commit,,2024-08-04,2024-11-07,2024-09-30,2,,,,2024-11-07,yes
+OP00020,Malostsystems,Xan Gantworth,Enterprise,Outbound,88500,Closed won,won,,Commit,,2024-08-04,2025-03-07,2024-12-12,3,,,,2025-03-07,yes
+OP00021,Hartpellogistics,Bex Ivelridge,Enterprise,Inbound,56700,Closed won,won,,Commit,,2024-08-04,2025-02-13,2024-12-30,2,,,,2025-02-13,yes
+OP00022,Bramvenlogistics,Cato Stavley,Enterprise,Outbound,164900,Closed won,won,,Commit,,2024-08-05,2024-12-06,2024-12-23,0,,,,2024-12-06,yes
+OP00023,Dalwynsystems,Tam Gantholt,Mid-market,Outbound,114000,Closed lost,lost,Out of scope,Commit,,2024-08-07,2024-11-13,2024-10-23,2,,,,2024-11-13,yes
+OP00024,Malcarrlogistics,Tam Gantholt,Mid-market,Outbound,39800,Closed lost,lost,Security review,Commit,,2024-08-08,2024-12-21,2024-10-23,3,,,,2024-12-21,yes
+OP00025,Dalpelmills,Lark Gantford,Enterprise,Partner,220600,Closed won,won,,Commit,,2024-08-08,2025-04-04,2024-12-02,5,,,,2025-04-04,yes
+OP00026,Aldbrockworks,Tam Gantholt,Mid-market,Outbound,31200,Closed lost,lost,Too small,Commit,,2024-08-09,2024-10-21,2024-10-29,0,,,,2024-10-21,yes
+OP00027,Dalravretail,Bex Heskford,Mid-market,Outbound,35400,Closed lost,lost,Price,Commit,,2024-08-09,2024-09-27,2024-10-21,0,,,,2024-09-27,yes
+OP00028,Carrcorholdings,Bex Heskford,Mid-market,Inbound,81900,Closed lost,lost,Budget freeze,Commit,,2024-08-10,2025-01-17,2024-10-19,3,,,,2025-01-17,yes
+OP00029,Halcorfoundry,Bex Ivelridge,Enterprise,Outbound,48700,Closed lost,lost,Out of scope,Pipeline,,2024-08-10,2025-01-05,2024-11-26,2,,,,2025-01-05,yes
+OP00030,Trewynlogistics,Aster Quenley,Mid-market,Outbound,31000,Closed won,won,,Commit,,2024-08-11,2024-12-05,2024-10-23,2,,,,2024-12-05,yes
+OP00031,Venlinfoundry,Aster Quenley,Mid-market,Outbound,46800,Closed lost,lost,Timing,Pipeline,,2024-08-12,2024-09-17,2024-10-15,0,,,,2024-09-17,yes
+OP00032,Brocklinmills,Aster Quenley,Mid-market,Event,66100,Closed lost,lost,Lost to competitor,Pipeline,,2024-08-13,2024-10-16,2024-10-10,1,,,,2024-10-16,yes
+OP00033,Pelsterholdings,Tam Gantholt,Mid-market,Inbound,85300,Closed lost,lost,Lost to competitor,Pipeline,,2024-08-14,2024-10-06,2024-10-17,0,,,,2024-10-06,yes
+OP00034,Pelmalretail,Bex Ivelridge,Enterprise,Outbound,167400,Closed won,won,,Commit,,2024-08-16,2025-01-28,2024-12-27,1,,,,2025-01-28,yes
+OP00035,Aldsterholdings,Xan Gantworth,Enterprise,Outbound,138700,Closed lost,lost,Budget freeze,Commit,,2024-08-16,2025-01-06,2024-12-25,1,,,,2025-01-06,yes
+OP00036,Halcarrholdings,Tam Orrinhurst,Mid-market,Inbound,43400,Closed won,won,,Commit,,2024-08-17,2024-11-13,2024-10-31,1,,,,2024-11-13,yes
+OP00037,Bramhalworks,Kiva Nylmore,Mid-market,Partner,140800,Closed won,won,,Commit,,2024-08-18,2024-10-10,2024-10-20,0,,,,2024-10-10,yes
+OP00038,Garcarrretail,Aster Quenley,Mid-market,Event,114200,Closed won,won,,Commit,,2024-08-20,2024-10-24,2024-11-09,0,,,,2024-10-24,yes
+OP00039,Linostindustries,Ines Ivelholt,Enterprise,Partner,42100,Closed lost,lost,No decision,Commit,,2024-08-20,2025-02-18,2025-01-11,2,,,,2025-02-18,yes
+OP00040,Malpelmills,Bex Ivelridge,Enterprise,Partner,37000,Closed lost,lost,Timing,Commit,,2024-08-22,2025-01-16,2024-12-19,1,,,,2025-01-16,yes
+OP00041,Venmalholdings,Kiva Nylmore,Mid-market,Outbound,89700,Closed won,won,,Commit,,2024-08-27,2024-12-19,2024-11-03,2,,,,2024-12-19,yes
+OP00042,Bramwynholdings,Bex Heskford,Mid-market,Outbound,39300,Closed won,won,,Commit,,2024-08-28,2024-10-03,2024-11-03,0,,,,2024-10-03,yes
+OP00043,Ostravholdings,Tam Orrinhurst,Mid-market,Inbound,63700,Closed lost,lost,Too small,Commit,,2024-08-29,2024-12-19,2024-11-12,2,,,,2024-12-19,yes
+OP00044,Pelaldretail,Aster Quenley,Mid-market,Outbound,40000,Closed lost,lost,No real need,Pipeline,,2024-08-30,2024-11-26,2024-10-30,2,,,,2024-11-26,yes
+OP00045,Peldalretail,Cato Stavley,Enterprise,Outbound,41600,Closed won,won,,Commit,,2024-08-30,2025-02-09,2025-01-11,1,,,,2025-02-09,yes
+OP00046,Pelbrockworks,Ines Ivelholt,Enterprise,Outbound,138800,Closed won,won,,Commit,,2024-09-04,2024-12-04,2024-12-27,0,,,,2024-12-04,yes
+OP00047,Morcarrretail,Aster Quenley,Mid-market,Inbound,42100,Closed lost,lost,Security review,Pipeline,,2024-09-07,2024-11-01,2024-11-12,0,,,,2024-11-01,yes
+OP00048,Ostwynmills,Lark Gantford,Enterprise,Inbound,149300,Closed lost,lost,Integration,Pipeline,,2024-09-11,2025-01-13,2025-01-29,0,,,,2025-01-13,yes
+OP00049,Linpelindustries,Xan Gantworth,Enterprise,Inbound,94400,Closed lost,lost,Security review,Pipeline,,2024-09-15,2024-12-29,2025-01-23,0,,,,2024-12-29,yes
+OP00050,Morbrockworks,Bex Ivelridge,Enterprise,Event,136700,Closed won,won,,Commit,,2024-09-17,2025-02-28,2025-02-09,1,,,,2025-02-28,yes
+OP00051,Trebrockretail,Lark Gantford,Enterprise,Partner,167600,Closed lost,lost,Out of scope,Commit,,2024-09-17,2025-03-03,2025-01-22,1,,,,2025-03-03,yes
+OP00052,Ravharttrading,Ines Ivelholt,Enterprise,Event,130900,Closed won,won,,Commit,,2024-09-17,2025-03-07,2025-02-09,1,,,,2025-03-07,yes
+OP00053,Halostsystems,Tam Gantholt,Mid-market,Outbound,102100,Closed lost,lost,No decision,Commit,,2024-09-18,2024-12-15,2024-11-20,2,,,,2024-12-15,yes
+OP00054,Sterwynretail,Kiva Nylmore,Mid-market,Event,19200,Closed lost,lost,Out of scope,Pipeline,,2024-09-20,2024-11-28,2024-12-09,0,,,,2024-11-28,yes
+OP00055,Harttresystems,Aster Quenley,Mid-market,Inbound,33000,Closed lost,lost,No real need,Pipeline,,2024-09-22,2024-11-23,2024-12-11,0,,,,2024-11-23,yes
+OP00056,Bramdalsystems,Lark Gantford,Enterprise,Partner,205300,Closed won,won,,Commit,,2024-09-23,2025-01-01,2025-01-25,0,,,,2025-01-01,yes
+OP00057,Bramdalworks,Bex Ivelridge,Enterprise,Inbound,53700,Closed lost,lost,No real need,Pipeline,,2024-09-23,2024-12-22,2025-02-06,0,,,,2024-12-22,yes
+OP00058,Fenravfoundry,Bex Heskford,Mid-market,Partner,113400,Closed lost,lost,Budget freeze,Commit,,2024-09-23,2025-01-14,2024-11-30,2,,,,2025-01-14,yes
+OP00059,Dalaldmills,Aster Quenley,Mid-market,Outbound,40300,Closed won,won,,Commit,,2024-09-25,2025-01-12,2024-12-12,2,,,,2025-01-12,yes
+OP00060,Brockosttrading,Bex Heskford,Mid-market,Outbound,103800,Closed lost,lost,No real need,Best case,,2024-09-25,2024-11-17,2024-12-10,0,,,,2024-11-17,yes
+OP00061,Garmalgroup,Cato Stavley,Enterprise,Inbound,77500,Closed lost,lost,Price,Commit,,2024-09-28,2025-02-20,2025-02-06,1,,,,2025-02-20,yes
+OP00062,Halravindustries,Bex Heskford,Mid-market,Inbound,43200,Closed lost,lost,Out of scope,Pipeline,,2024-09-29,2024-11-17,2024-12-07,0,,,,2024-11-17,yes
+OP00063,Malravindustries,Aster Quenley,Mid-market,Outbound,51300,Closed lost,lost,Timing,Pipeline,,2024-10-02,2024-12-04,2024-12-09,0,,,,2024-12-04,yes
+OP00064,Ravharttrading,Ines Ivelholt,Enterprise,Inbound,106200,Closed won,won,,Commit,,2024-10-05,2025-04-12,2025-02-04,4,,,,2025-04-12,yes
+OP00065,Pelbramtrading,Bex Heskford,Mid-market,Inbound,42100,Closed lost,lost,Too small,Commit,,2024-10-07,2024-12-22,2024-12-07,1,,,,2024-12-22,yes
+OP00066,Halcarrtrading,Bex Heskford,Mid-market,Event,20700,Closed lost,lost,Timing,Pipeline,,2024-10-09,2024-12-09,2024-12-12,0,,,,2024-12-09,yes
+OP00067,Linwyngroup,Cato Stavley,Enterprise,Outbound,121800,Closed lost,lost,Price,Pipeline,,2024-10-10,2025-02-12,2025-03-02,0,,,,2025-02-12,yes
+OP00068,Pelbrammills,Tam Gantholt,Mid-market,Inbound,89900,Closed lost,lost,Out of scope,Pipeline,,2024-10-10,2025-01-23,2024-12-31,2,,,,2025-01-23,yes
+OP00069,Corhartgroup,Lark Gantford,Enterprise,Outbound,154300,Closed lost,lost,Lost to competitor,Commit,,2024-10-13,2024-12-02,2025-02-27,0,,,,2024-12-02,yes
+OP00070,Carrwynholdings,Tam Gantholt,Mid-market,Outbound,82500,Closed lost,lost,Security review,Commit,,2024-10-13,2024-12-12,2024-12-31,0,,,,2024-12-12,yes
+OP00071,Bramfenfoundry,Aster Quenley,Mid-market,Inbound,141700,Closed lost,lost,Lost to competitor,Commit,,2024-10-16,2024-12-02,2024-12-26,0,,,,2024-12-02,yes
+OP00072,Garcorholdings,Bex Heskford,Mid-market,Inbound,39900,Closed lost,lost,Timing,Best case,,2024-10-20,2025-04-29,2024-12-28,5,,,,2025-04-29,yes
+OP00073,Fenostgroup,Tam Gantholt,Mid-market,Inbound,147000,Closed lost,lost,Lost to competitor,Commit,,2024-10-20,2025-01-01,2025-01-07,0,,,,2025-01-01,yes
+OP00074,Halfenindustries,Ines Ivelholt,Enterprise,Outbound,129400,Closed lost,lost,Integration,Pipeline,,2024-10-24,2025-04-14,2025-02-23,2,,,,2025-04-14,yes
+OP00075,Ostmorretail,Tam Orrinhurst,Mid-market,Event,44700,Closed lost,lost,No real need,Commit,,2024-10-25,2024-12-24,2024-12-28,0,,,,2024-12-24,yes
+OP00076,Ravcortrading,Tam Orrinhurst,Mid-market,Partner,72800,Closed lost,lost,Timing,Commit,,2024-10-25,2024-12-25,2025-01-04,0,,,,2024-12-25,yes
+OP00077,Malostsystems,Xan Gantworth,Enterprise,Event,145500,Closed lost,lost,Integration,Best case,,2024-10-27,2025-03-17,2025-02-17,1,,,,2025-03-17,yes
+OP00078,Wynostretail,Aster Quenley,Mid-market,Event,83400,Closed lost,lost,Out of scope,Best case,,2024-10-28,2025-01-06,2025-01-05,1,,,,2025-01-06,yes
+OP00079,Carrlintrading,Tam Orrinhurst,Mid-market,Partner,53300,Closed lost,lost,Lost to competitor,Pipeline,,2024-10-30,2024-12-27,2025-01-19,0,,,,2024-12-27,yes
+OP00080,Linbramgroup,Xan Gantworth,Enterprise,Outbound,119600,Closed won,won,,Commit,,2024-10-30,2025-02-08,2025-02-12,0,,,,2025-02-08,yes
+OP00081,Aldwynmills,Tam Gantholt,Mid-market,Outbound,28500,Closed lost,lost,Timing,Commit,,2024-11-01,2025-01-07,2025-01-22,0,,,,2025-01-07,yes
+OP00082,Dalravindustries,Aster Quenley,Mid-market,Partner,69800,Closed lost,lost,Too small,Best case,,2024-11-06,2025-02-15,2025-01-12,2,,,,2025-02-15,yes
+OP00083,Venlintrading,Lark Gantford,Enterprise,Partner,92600,Closed won,won,,Commit,,2024-11-07,2025-01-16,2025-03-26,0,,,,2025-01-16,yes
+OP00084,Pelbramworks,Bex Heskford,Mid-market,Inbound,19100,Closed lost,lost,Out of scope,Commit,,2024-11-09,2025-01-13,2025-01-22,0,,,,2025-01-13,yes
+OP00085,Morbrockworks,Bex Ivelridge,Enterprise,Outbound,197300,Closed lost,lost,No decision,Pipeline,,2024-11-10,2025-06-19,2025-03-01,3,,,,2025-06-19,yes
+OP00086,Hartdalgroup,Kiva Nylmore,Mid-market,Outbound,99100,Closed lost,lost,Price,Best case,,2024-11-10,2025-02-08,2025-01-21,1,,,,2025-02-08,yes
+OP00087,Brockstermills,Kiva Nylmore,Mid-market,Outbound,72500,Closed lost,lost,Timing,Best case,,2024-11-10,2025-01-08,2025-01-22,0,,,,2025-01-08,yes
+OP00088,Corosttrading,Tam Gantholt,Mid-market,Partner,48000,Closed lost,lost,Too small,Commit,,2024-11-11,2025-01-12,2025-01-07,1,,,,2025-01-12,yes
+OP00089,Dalvengroup,Xan Gantworth,Enterprise,Outbound,71000,Closed lost,lost,Lost to competitor,Pipeline,,2024-11-12,2025-03-22,2025-04-02,0,,,,2025-03-22,yes
+OP00090,Trewynlogistics,Aster Quenley,Mid-market,Inbound,86100,Closed won,won,,Commit,,2024-11-14,2025-01-13,2025-01-12,1,,,,2025-01-13,yes
+OP00091,Malgargroup,Kiva Nylmore,Mid-market,Event,45200,Closed lost,lost,Security review,Pipeline,,2024-11-14,2025-03-02,2025-01-19,3,,,,2025-03-02,yes
+OP00092,Morfenworks,Xan Gantworth,Enterprise,Partner,153300,Closed lost,lost,Too small,Pipeline,,2024-11-15,2025-03-18,2025-04-11,0,,,,2025-03-18,yes
+OP00093,Ravlinlogistics,Aster Quenley,Mid-market,Inbound,48000,Closed lost,lost,Lost to competitor,Commit,,2024-11-17,2024-12-28,2025-01-25,0,,,,2024-12-28,yes
+OP00094,Morpelsystems,Tam Gantholt,Mid-market,Inbound,134900,Closed lost,lost,Too small,Commit,,2024-11-18,2025-03-06,2025-01-14,2,,,,2025-03-06,yes
+OP00095,Trealdtrading,Bex Heskford,Mid-market,Partner,38700,Closed won,won,,Commit,,2024-11-21,2025-03-12,2025-01-22,3,,,,2025-03-12,yes
+OP00096,Hartpelholdings,Tam Gantholt,Mid-market,Inbound,97000,Closed lost,lost,Price,Commit,,2024-11-23,2025-02-05,2025-01-22,1,,,,2025-02-05,yes
+OP00097,Aldcarrholdings,Cato Stavley,Enterprise,Partner,136000,Closed lost,lost,Lost to competitor,Commit,,2024-11-23,2025-07-23,2025-03-16,4,,,,2025-07-23,yes
+OP00098,Alddalindustries,Aster Quenley,Mid-market,Outbound,26500,Closed lost,lost,Out of scope,Commit,,2024-11-24,2025-02-09,2025-02-09,0,,,,2025-02-09,yes
+OP00099,Moraldworks,Bex Heskford,Mid-market,Partner,33900,Closed lost,lost,Integration,Best case,,2024-11-25,2025-02-09,2025-02-10,0,,,,2025-02-09,yes
+OP00100,Linmallogistics,Kiva Nylmore,Mid-market,Inbound,27300,Closed lost,lost,No real need,Commit,,2024-11-28,2025-02-22,2025-02-01,1,,,,2025-02-22,yes
+OP00101,Corfensystems,Tam Orrinhurst,Mid-market,Event,43300,Closed lost,lost,Timing,Best case,,2024-11-28,2025-03-08,2025-01-26,2,,,,2025-03-08,yes
+OP00102,Ravwyntrading,Bex Heskford,Mid-market,Outbound,75800,Closed lost,lost,Out of scope,Commit,,2024-12-01,2025-02-27,2025-02-08,2,,,,2025-02-27,yes
+OP00103,Fenaldsystems,Kiva Nylmore,Mid-market,Inbound,106800,Closed won,won,,Commit,,2024-12-02,2025-03-17,2025-02-03,2,,,,2025-03-17,yes
+OP00104,Ostgarlogistics,Aster Quenley,Mid-market,Partner,75600,Closed lost,lost,No real need,Commit,,2024-12-02,2025-04-17,2025-02-17,4,,,,2025-04-17,yes
+OP00105,Carrtregroup,Cato Stavley,Enterprise,Inbound,223700,Closed lost,lost,No real need,Pipeline,,2024-12-02,2025-01-23,2025-03-22,0,,,,2025-01-23,yes
+OP00106,Hartbramsystems,Ines Ivelholt,Enterprise,Event,53900,Closed won,won,,Commit,,2024-12-06,2025-06-16,2025-03-30,4,,,,2025-06-16,yes
+OP00107,Corfenlogistics,Lark Gantford,Enterprise,Outbound,197900,Closed lost,lost,Out of scope,Pipeline,,2024-12-07,2025-06-23,2025-03-27,3,,,,2025-06-23,yes
+OP00108,Linravlogistics,Lark Gantford,Enterprise,Inbound,103700,Closed won,won,,Commit,,2024-12-08,2025-03-03,2025-03-20,0,,,,2025-03-03,yes
+OP00109,Pelbrammills,Tam Gantholt,Mid-market,Outbound,27300,Closed lost,lost,Too small,Pipeline,,2024-12-13,2025-03-01,2025-02-22,1,,,,2025-03-01,yes
+OP00110,Wyndallogistics,Aster Quenley,Mid-market,Outbound,22000,Closed lost,lost,No real need,Best case,,2024-12-16,2025-02-23,2025-02-23,0,,,,2025-02-23,yes
+OP00111,Linstergroup,Tam Orrinhurst,Mid-market,Outbound,87200,Closed lost,lost,Too small,Commit,,2024-12-17,2025-03-26,2025-02-12,3,,,,2025-03-26,yes
+OP00112,Ostvengroup,Kiva Nylmore,Mid-market,Inbound,60600,Closed lost,lost,No real need,Commit,,2024-12-17,2025-03-18,2025-02-27,1,,,,2025-03-18,yes
+OP00113,Garaldindustries,Kiva Nylmore,Mid-market,Event,52400,Closed lost,lost,Too small,Pipeline,,2024-12-18,2025-02-09,2025-02-15,0,,,,2025-02-09,yes
+OP00114,Carrhartworks,Lark Gantford,Enterprise,Outbound,189900,Closed lost,lost,Security review,Commit,,2024-12-21,2025-04-02,2025-05-14,0,,,,2025-04-02,yes
+OP00115,Garmorretail,Bex Heskford,Mid-market,Partner,95900,Closed lost,lost,Integration,Commit,,2024-12-23,2025-01-22,2025-03-11,0,,,,2025-01-22,yes
+OP00116,Morgarsystems,Tam Orrinhurst,Mid-market,Outbound,33300,Closed won,won,,Commit,,2024-12-23,2025-03-13,2025-03-01,1,,,,2025-03-13,yes
+OP00117,Linostindustries,Ines Ivelholt,Enterprise,Inbound,172300,Closed lost,lost,Too small,Pipeline,,2024-12-24,2025-05-29,2025-05-09,2,,,,2025-05-29,yes
+OP00118,Hartbramretail,Ines Ivelholt,Enterprise,Outbound,231800,Closed lost,lost,Integration,Pipeline,,2024-12-27,2025-04-20,2025-04-20,0,,,,2025-04-20,yes
+OP00119,Sterhartfoundry,Bex Heskford,Mid-market,Partner,51100,Closed lost,lost,Out of scope,Commit,,2025-01-01,2025-03-30,2025-03-12,1,,,,2025-03-30,yes
+OP00120,Venostsystems,Bex Ivelridge,Enterprise,Event,174200,Closed lost,lost,No real need,Commit,,2025-01-01,2025-04-23,2025-05-04,0,,,,2025-04-23,yes
+OP00121,Corpelgroup,Tam Gantholt,Mid-market,Outbound,31400,Closed lost,lost,Out of scope,Commit,,2025-01-02,2025-05-22,2025-03-19,2,,,,2025-05-22,yes
+OP00122,Carrcortrading,Lark Gantford,Enterprise,Inbound,75300,Closed lost,lost,Timing,Commit,,2025-01-04,2025-06-27,2025-05-11,2,,,,2025-06-27,yes
+OP00123,Peltregroup,Bex Ivelridge,Enterprise,Outbound,58400,Closed lost,lost,Security review,Pipeline,,2025-01-07,2025-05-27,2025-04-28,2,,,,2025-05-27,yes
+OP00124,Fenventrading,Kiva Nylmore,Mid-market,Outbound,72800,Closed lost,lost,Budget freeze,Commit,,2025-01-07,2025-03-12,2025-03-22,0,,,,2025-03-12,yes
+OP00125,Fenravgroup,Bex Heskford,Mid-market,Partner,169100,Closed lost,lost,Budget freeze,Commit,,2025-01-08,2025-02-28,2025-03-23,0,,,,2025-02-28,yes
+OP00126,Fenlinlogistics,Bex Heskford,Mid-market,Event,56700,Closed lost,lost,Price,Pipeline,,2025-01-14,2025-03-15,2025-03-17,0,,,,2025-03-15,yes
+OP00127,Brockhartgroup,Tam Orrinhurst,Mid-market,Partner,78100,Closed lost,lost,Timing,Best case,,2025-01-14,2025-03-06,2025-03-11,0,,,,2025-03-06,yes
+OP00128,Vengarretail,Cato Stavley,Enterprise,Outbound,292700,Closed won,won,,Commit,,2025-01-15,2025-07-02,2025-06-01,1,,,,2025-07-02,yes
+OP00129,Hartravfoundry,Kiva Nylmore,Mid-market,Inbound,42500,Closed lost,lost,Price,Commit,,2025-01-15,2025-04-13,2025-03-31,1,,,,2025-04-13,yes
+OP00130,Ravhartretail,Aster Quenley,Mid-market,Outbound,43800,Closed lost,lost,Budget freeze,Pipeline,,2025-01-20,2025-03-17,2025-04-10,0,,,,2025-03-17,yes
+OP00131,Stermalgroup,Aster Quenley,Mid-market,Inbound,97300,Closed lost,lost,Budget freeze,Pipeline,,2025-01-20,2025-05-10,2025-04-04,2,,,,2025-05-10,yes
+OP00132,Brambrockmills,Bex Ivelridge,Enterprise,Partner,167000,Closed lost,lost,Lost to competitor,Commit,,2025-01-22,2025-09-26,2025-05-12,4,,,,2025-09-26,yes
+OP00133,Halcarrmills,Lark Gantford,Enterprise,Partner,93300,Closed lost,lost,No decision,Pipeline,,2025-01-24,2025-06-07,2025-05-26,1,,,,2025-06-07,yes
+OP00134,Dalravfoundry,Xan Gantworth,Enterprise,Outbound,197100,Closed lost,lost,Too small,Commit,,2025-01-24,2025-05-14,2025-06-05,0,,,,2025-05-14,yes
+OP00135,Dalgargroup,Bex Ivelridge,Enterprise,Outbound,145700,Closed lost,lost,Price,Pipeline,,2025-01-26,2025-05-30,2025-05-22,1,,,,2025-05-30,yes
+OP00136,Bramostholdings,Bex Heskford,Mid-market,Inbound,30600,Closed won,won,,Commit,,2025-01-26,2025-03-10,2025-04-10,0,,,,2025-03-10,yes
+OP00137,Corcarrtrading,Cato Stavley,Enterprise,Inbound,104400,Closed won,won,,Commit,,2025-01-29,2025-07-16,2025-05-29,2,,,,2025-07-16,yes
+OP00138,Dallinworks,Cato Stavley,Enterprise,Outbound,17800,Closed lost,lost,Timing,Commit,,2025-01-30,2025-05-15,2025-05-23,0,,,,2025-05-15,yes
+OP00139,Carrcorholdings,Bex Heskford,Mid-market,Partner,60000,Closed won,won,,Commit,,2025-01-31,2025-03-28,2025-04-12,0,,,,2025-03-28,yes
+OP00140,Corgarholdings,Tam Gantholt,Mid-market,Outbound,45400,Closed lost,lost,Too small,Commit,,2025-02-01,2025-04-05,2025-04-11,0,,,,2025-04-05,yes
+OP00141,Bramtrefoundry,Aster Quenley,Mid-market,Inbound,144600,Closed won,won,,Commit,,2025-02-03,2025-05-02,2025-04-22,1,,,,2025-05-02,yes
+OP00142,Venmalindustries,Aster Quenley,Mid-market,Outbound,31500,Closed lost,lost,No real need,Pipeline,,2025-02-05,2025-05-28,2025-04-20,2,,,,2025-05-28,yes
+OP00143,Trebramtrading,Cato Stavley,Enterprise,Outbound,102800,Closed lost,lost,Price,Pipeline,,2025-02-05,2025-04-22,2025-05-23,0,,,,2025-04-22,yes
+OP00144,Dalfenretail,Xan Gantworth,Enterprise,Outbound,148800,Closed won,won,,Commit,,2025-02-11,2025-06-07,2025-05-31,1,,,,2025-06-07,yes
+OP00145,Osthalgroup,Bex Ivelridge,Enterprise,Inbound,138600,Closed lost,lost,Timing,Pipeline,,2025-02-11,2025-06-09,2025-06-26,0,,,,2025-06-09,yes
+OP00146,Fenmormills,Bex Ivelridge,Enterprise,Inbound,61800,Closed lost,lost,Timing,Commit,,2025-02-13,2025-06-27,2025-06-08,1,,,,2025-06-27,yes
+OP00147,Morcorgroup,Bex Ivelridge,Enterprise,Outbound,223700,Closed lost,lost,Lost to competitor,Commit,,2025-02-17,2025-05-23,2025-06-12,0,,,,2025-05-23,yes
+OP00148,Maltreworks,Lark Gantford,Enterprise,Outbound,60600,Closed lost,lost,Lost to competitor,Commit,,2025-02-21,2025-07-12,2025-07-08,1,,,,2025-07-12,yes
+OP00149,Garhartretail,Tam Orrinhurst,Mid-market,Inbound,57600,Closed lost,lost,Too small,Best case,,2025-02-23,2025-06-30,2025-05-03,3,,,,2025-06-30,yes
+OP00150,Linostmills,Ines Ivelholt,Enterprise,Partner,83600,Closed lost,lost,Security review,Pipeline,,2025-02-23,2025-05-22,2025-06-19,0,,,,2025-05-22,yes
+OP00151,Hartdaltrading,Tam Gantholt,Mid-market,Inbound,24000,Closed lost,lost,No decision,Commit,,2025-02-25,2025-05-24,2025-04-24,1,,,,2025-05-24,yes
+OP00152,Dalbrockworks,Tam Gantholt,Mid-market,Inbound,143500,Closed lost,lost,Too small,Pipeline,,2025-02-28,2025-04-07,2025-05-12,0,,,,2025-04-07,yes
+OP00153,Ravwynlogistics,Tam Orrinhurst,Mid-market,Partner,58100,Closed won,won,,Commit,,2025-03-02,2025-04-25,2025-05-07,0,,,,2025-04-25,yes
+OP00154,Fendalfoundry,Tam Gantholt,Mid-market,Inbound,31700,Closed lost,lost,Out of scope,Pipeline,,2025-03-03,2025-05-02,2025-05-02,0,,,,2025-05-02,yes
+OP00155,Trealdworks,Ines Ivelholt,Enterprise,Outbound,143300,Closed lost,lost,Security review,Commit,,2025-03-05,2025-07-25,2025-07-25,0,,,,2025-07-25,yes
+OP00156,Morwynretail,Bex Heskford,Mid-market,Inbound,20500,Closed won,won,,Commit,,2025-03-05,2025-05-22,2025-05-24,0,,,,2025-05-22,yes
+OP00157,Hartbramsystems,Ines Ivelholt,Enterprise,Inbound,61300,Closed lost,lost,Security review,Best case,,2025-03-09,2026-02-07,2025-07-10,8,,,,2026-02-07,yes
+OP00158,Dalostretail,Tam Orrinhurst,Mid-market,Inbound,71000,Closed won,won,,Commit,,2025-03-12,2025-05-13,2025-05-26,0,,,,2025-05-13,yes
+OP00159,Malmorworks,Kiva Nylmore,Mid-market,Partner,111700,Closed won,won,,Commit,,2025-03-12,2025-06-24,2025-05-28,1,,,,2025-06-24,yes
+OP00160,Fenhalgroup,Bex Ivelridge,Enterprise,Outbound,193200,Closed won,won,,Commit,,2025-03-16,2025-07-25,2025-07-25,0,,,,2025-07-25,yes
+OP00161,Fenlinindustries,Tam Gantholt,Mid-market,Partner,98900,Closed won,won,,Commit,,2025-03-18,2025-06-08,2025-06-03,1,,,,2025-06-08,yes
+OP00162,Halvensystems,Cato Stavley,Enterprise,Inbound,151700,Closed lost,lost,No real need,Pipeline,,2025-03-19,2025-07-27,2025-08-06,0,,,,2025-07-27,yes
+OP00163,Morlintrading,Tam Gantholt,Mid-market,Event,32500,Closed won,won,,Commit,,2025-03-19,2025-06-14,2025-05-29,1,,,,2025-06-14,yes
+OP00164,Sterbrockworks,Aster Quenley,Mid-market,Outbound,131700,Closed lost,lost,Too small,Commit,,2025-03-19,2025-05-17,2025-06-05,0,,,,2025-05-17,yes
+OP00165,Ravharttrading,Ines Ivelholt,Enterprise,Outbound,208600,Closed won,won,,Commit,,2025-03-20,2025-08-07,2025-07-24,1,,,,2025-08-07,yes
+OP00166,Stermorfoundry,Kiva Nylmore,Mid-market,Outbound,88200,Closed lost,lost,Timing,Best case,,2025-03-23,2025-06-22,2025-06-04,1,,,,2025-06-22,yes
+OP00167,Aldvenworks,Lark Gantford,Enterprise,Outbound,127200,Closed lost,lost,Timing,Commit,,2025-03-24,2025-10-08,2025-08-07,2,,,,2025-10-08,yes
+OP00168,Carrvenmills,Aster Quenley,Mid-market,Outbound,29800,Closed won,won,,Commit,,2025-03-26,2025-08-11,2025-06-12,2,,,,2025-08-11,yes
+OP00169,Wynlinworks,Kiva Nylmore,Mid-market,Partner,198000,Closed lost,lost,Price,Commit,,2025-03-30,2025-05-24,2025-06-11,0,,,,2025-05-24,yes
+OP00170,Corgarworks,Xan Gantworth,Enterprise,Inbound,186800,Closed lost,lost,Lost to competitor,Commit,,2025-03-31,2025-06-24,2025-08-12,0,,,,2025-06-24,yes
+OP00171,Pelbrockworks,Ines Ivelholt,Enterprise,Partner,139300,Closed lost,lost,Price,Commit,,2025-04-03,2025-07-18,2025-07-22,0,,,,2025-07-18,yes
+OP00172,Trealdworks,Ines Ivelholt,Enterprise,Partner,47000,Closed lost,lost,Security review,Pipeline,,2025-04-05,2025-10-24,2025-07-23,5,,,,2025-10-24,yes
+OP00173,Dalcorworks,Lark Gantford,Enterprise,Outbound,201000,Closed won,won,,Commit,,2025-04-11,2025-07-31,2025-08-16,0,,,,2025-07-31,yes
+OP00174,Ventreworks,Cato Stavley,Enterprise,Inbound,57600,Closed lost,lost,Security review,Pipeline,,2025-04-12,2025-07-11,2025-08-12,0,,,,2025-07-11,yes
+OP00175,Osttretrading,Tam Gantholt,Mid-market,Event,25300,Closed won,won,,Commit,,2025-04-12,2025-06-30,2025-06-14,1,,,,2025-06-30,yes
+OP00176,Lindallogistics,Aster Quenley,Mid-market,Outbound,45400,Closed lost,lost,No real need,Commit,,2025-04-13,2025-07-01,2025-06-18,1,,,,2025-07-01,yes
+OP00177,Ravbrockgroup,Tam Gantholt,Mid-market,Outbound,28900,Closed lost,lost,Too small,Commit,,2025-04-13,2025-06-14,2025-06-15,0,,,,2025-06-14,yes
+OP00178,Venbrammills,Bex Heskford,Mid-market,Inbound,32500,Closed lost,lost,Too small,Pipeline,,2025-04-14,2025-06-14,2025-06-22,0,,,,2025-06-14,yes
+OP00179,Dalstergroup,Tam Gantholt,Mid-market,Inbound,48600,Closed won,won,,Commit,,2025-04-17,2025-05-27,2025-07-01,0,,,,2025-05-27,yes
+OP00180,Linwynsystems,Tam Gantholt,Mid-market,Outbound,61800,Closed lost,lost,Timing,Commit,,2025-04-19,2025-08-15,2025-06-18,3,,,,2025-08-15,yes
+OP00181,Dalmorfoundry,Tam Gantholt,Mid-market,Event,40800,Closed lost,lost,Budget freeze,Pipeline,,2025-04-20,2025-07-30,2025-07-09,1,,,,2025-07-30,yes
+OP00182,Linpelholdings,Aster Quenley,Mid-market,Event,31600,Closed lost,lost,Too small,Commit,,2025-04-21,2025-06-04,2025-06-21,0,,,,2025-06-04,yes
+OP00183,Hartgarworks,Tam Gantholt,Mid-market,Partner,88900,Closed won,won,,Commit,,2025-04-22,2025-08-11,2025-07-01,2,,,,2025-08-11,yes
+OP00184,Brockcorretail,Ines Ivelholt,Enterprise,Outbound,187900,Closed won,won,,Commit,,2025-04-26,2025-09-21,2025-08-24,1,,,,2025-09-21,yes
+OP00185,Aldhartholdings,Tam Orrinhurst,Mid-market,Partner,17600,Closed lost,lost,Budget freeze,Commit,,2025-04-26,2025-06-13,2025-06-30,0,,,,2025-06-13,yes
+OP00186,Hartvenmills,Aster Quenley,Mid-market,Inbound,79100,Closed lost,lost,Budget freeze,Pipeline,,2025-04-30,2025-07-22,2025-07-16,1,,,,2025-07-22,yes
+OP00187,Hartdalgroup,Kiva Nylmore,Mid-market,Outbound,56100,Closed lost,lost,No decision,Pipeline,,2025-05-01,2025-06-23,2025-06-29,0,,,,2025-06-23,yes
+OP00188,Fenostholdings,Cato Stavley,Enterprise,Inbound,141800,Closed lost,lost,Security review,Pipeline,,2025-05-02,2025-08-02,2025-08-23,0,,,,2025-08-02,yes
+OP00189,Ostcorfoundry,Kiva Nylmore,Mid-market,Inbound,82200,Closed lost,lost,Security review,Commit,,2025-05-04,2025-07-10,2025-07-02,1,,,,2025-07-10,yes
+OP00190,Moraldlogistics,Lark Gantford,Enterprise,Outbound,176400,Closed lost,lost,No decision,Commit,,2025-05-04,2025-09-10,2025-09-28,0,,,,2025-09-10,yes
+OP00191,Hartmorsystems,Bex Heskford,Mid-market,Inbound,162100,Closed lost,lost,No decision,Best case,,2025-05-09,2025-08-10,2025-07-06,2,,,,2025-08-10,yes
+OP00192,Bramaldfoundry,Ines Ivelholt,Enterprise,Outbound,229900,Closed lost,lost,Lost to competitor,Commit,,2025-05-13,2025-10-29,2025-09-04,2,,,,2025-10-29,yes
+OP00193,Brampeltrading,Bex Heskford,Mid-market,Outbound,39400,Closed lost,lost,Price,Pipeline,,2025-05-19,2025-07-16,2025-07-24,0,,,,2025-07-16,yes
+OP00194,Linravmills,Lark Gantford,Enterprise,Outbound,184300,Closed lost,lost,Timing,Commit,,2025-06-01,2025-11-17,2025-10-06,3,,,,2025-11-17,yes
+OP00195,Bramhalworks,Kiva Nylmore,Mid-market,Inbound,70400,Closed won,won,,Commit,,2025-06-01,2025-08-23,2025-08-15,1,,,,2025-08-23,yes
+OP00196,Morbramtrading,Xan Gantworth,Enterprise,Outbound,74800,Closed won,won,,Commit,,2025-06-02,2025-11-12,2025-10-05,1,,,,2025-11-12,yes
+OP00197,Brockbramgroup,Bex Ivelridge,Enterprise,Partner,98700,Closed lost,lost,No decision,Commit,,2025-06-04,2025-09-17,2025-10-17,0,,,,2025-09-17,yes
+OP00198,Morlintrading,Tam Gantholt,Mid-market,Outbound,99300,Closed lost,lost,Budget freeze,Pipeline,,2025-06-05,2025-09-21,2025-08-12,2,,,,2025-09-21,yes
+OP00199,Pelbrammills,Tam Gantholt,Mid-market,Partner,32200,Closed lost,lost,Price,Commit,,2025-06-06,2025-07-31,2025-08-22,0,,,,2025-07-31,yes
+OP00200,Trebramtrading,Cato Stavley,Enterprise,Partner,221200,Closed lost,lost,Out of scope,Commit,,2025-06-08,2025-09-22,2025-09-18,1,,,,2025-09-22,yes
+OP00201,Ravgartrading,Tam Gantholt,Mid-market,Partner,33700,Closed won,won,,Commit,,2025-06-09,2025-08-21,2025-08-06,1,,,,2025-08-21,yes
+OP00202,Morbramretail,Tam Gantholt,Mid-market,Outbound,40700,Closed lost,lost,Out of scope,Pipeline,,2025-06-09,2025-11-15,2025-08-07,4,,,,2025-11-15,yes
+OP00203,Brockfenretail,Cato Stavley,Enterprise,Partner,92200,Closed lost,lost,No decision,Commit,,2025-06-11,2026-04-18,2025-11-01,5,,,,2026-04-18,yes
+OP00204,Linmalretail,Tam Gantholt,Mid-market,Outbound,20200,Closed won,won,,Commit,,2025-06-11,2025-10-07,2025-08-30,1,,,,2025-10-07,yes
+OP00205,Aldmorindustries,Cato Stavley,Enterprise,Inbound,239100,Closed lost,lost,Price,Commit,,2025-06-12,2025-11-12,2025-10-19,1,,,,2025-11-12,yes
+OP00206,Hartfenmills,Xan Gantworth,Enterprise,Outbound,68900,Closed won,won,,Commit,,2025-06-13,2025-09-09,2025-10-24,0,,,,2025-09-09,yes
+OP00207,Gartremills,Bex Heskford,Mid-market,Inbound,40000,Closed lost,lost,Out of scope,Pipeline,,2025-06-14,2025-09-28,2025-08-28,2,,,,2025-09-28,yes
+OP00208,Treosttrading,Lark Gantford,Enterprise,Outbound,141800,Closed lost,lost,Timing,Pipeline,,2025-06-15,2025-11-23,2025-09-29,2,,,,2025-11-23,yes
+OP00209,Trebramsystems,Bex Ivelridge,Enterprise,Outbound,68600,Closed won,won,,Commit,,2025-06-16,2025-11-05,2025-10-18,1,,,,2025-11-05,yes
+OP00210,Tredalindustries,Lark Gantford,Enterprise,Outbound,62100,Closed won,won,,Commit,,2025-06-20,2025-09-18,2025-11-10,0,,,,2025-09-18,yes
+OP00211,Tremalmills,Cato Stavley,Enterprise,Outbound,108900,Closed lost,lost,Price,Best case,,2025-06-28,2025-12-12,2025-10-22,2,,,,2025-12-12,yes
+OP00212,Linmalworks,Bex Ivelridge,Enterprise,Inbound,188900,Closed lost,lost,Too small,Commit,,2025-06-28,2025-10-08,2025-10-31,0,,,,2025-10-08,yes
+OP00213,Brocktretrading,Bex Heskford,Mid-market,Event,58200,Closed won,won,,Commit,,2025-06-29,2025-09-06,2025-09-12,0,,,,2025-09-06,yes
+OP00214,Venhaltrading,Cato Stavley,Enterprise,Event,77800,Closed won,won,,Commit,,2025-06-30,2025-09-23,2025-11-02,0,,,,2025-09-23,yes
+OP00215,Pelhartsystems,Bex Heskford,Mid-market,Inbound,34200,Closed lost,lost,Security review,Pipeline,,2025-07-03,2025-10-03,2025-09-20,1,,,,2025-10-03,yes
+OP00216,Hartcarrretail,Lark Gantford,Enterprise,Partner,192800,Closed lost,lost,Too small,Commit,,2025-07-03,2025-12-25,2025-11-26,2,,,,2025-12-25,yes
+OP00217,Halostlogistics,Cato Stavley,Enterprise,Inbound,130100,Closed lost,lost,Out of scope,Pipeline,,2025-07-03,2025-10-18,2025-10-17,1,,,,2025-10-18,yes
+OP00218,Lintrelogistics,Tam Orrinhurst,Mid-market,Inbound,51600,Closed lost,lost,Out of scope,Pipeline,,2025-07-09,2025-08-23,2025-09-04,0,,,,2025-08-23,yes
+OP00219,Lindalholdings,Ines Ivelholt,Enterprise,Outbound,169200,Closed won,won,,Commit,,2025-07-11,2025-11-05,2025-11-01,1,,,,2025-11-05,yes
+OP00220,Carrmalholdings,Xan Gantworth,Enterprise,Inbound,71600,Closed lost,lost,Integration,Pipeline,,2025-07-11,2025-11-16,2025-11-02,1,,,,2025-11-16,yes
+OP00221,Sterhartsystems,Kiva Nylmore,Mid-market,Event,21100,Closed lost,lost,Too small,Commit,,2025-07-15,2025-09-17,2025-09-12,1,,,,2025-09-17,yes
+OP00222,Fenostgroup,Tam Gantholt,Mid-market,Outbound,96400,Closed won,won,,Commit,,2025-07-18,2025-09-18,2025-10-05,0,,,,2025-09-18,yes
+OP00223,Stervenholdings,Xan Gantworth,Enterprise,Inbound,140600,Closed lost,lost,Price,Commit,,2025-07-20,2025-10-19,2025-11-23,0,,,,2025-10-19,yes
+OP00224,Carrvenmills,Aster Quenley,Mid-market,Inbound,103200,Closed lost,lost,Out of scope,Pipeline,,2025-07-21,2025-09-13,2025-09-23,0,,,,2025-09-13,yes
+OP00225,Venhartretail,Aster Quenley,Mid-market,Inbound,20300,Closed lost,lost,Out of scope,Commit,,2025-07-21,2025-09-28,2025-09-19,1,,,,2025-09-28,yes
+OP00226,Ostpelindustries,Bex Ivelridge,Enterprise,Outbound,136400,Closed lost,lost,Price,Commit,,2025-07-22,2025-11-29,2025-12-17,0,,,,2025-11-29,yes
+OP00227,Sterwynsystems,Aster Quenley,Mid-market,Event,48000,Closed lost,lost,Integration,Pipeline,,2025-07-23,2025-10-25,2025-09-29,1,,,,2025-10-25,yes
+OP00228,Pelbrockworks,Ines Ivelholt,Enterprise,Outbound,122100,Closed won,won,,Commit,,2025-07-24,2026-01-23,2025-11-23,3,,,,2026-01-23,yes
+OP00229,Pelhallogistics,Bex Heskford,Mid-market,Partner,102300,Closed won,won,,Commit,,2025-07-25,2025-09-12,2025-10-08,0,,,,2025-09-12,yes
+OP00230,Bramdalfoundry,Ines Ivelholt,Enterprise,Outbound,98800,Closed lost,lost,Security review,Commit,,2025-07-28,2025-12-17,2025-12-05,1,,,,2025-12-17,yes
+OP00231,Peldalsystems,Tam Gantholt,Mid-market,Partner,19000,Closed lost,lost,Lost to competitor,Commit,,2025-07-30,2025-09-29,2025-10-05,0,,,,2025-09-29,yes
+OP00232,Ravwyngroup,Bex Ivelridge,Enterprise,Partner,184100,Closed lost,lost,Budget freeze,Pipeline,,2025-08-01,2026-01-25,2025-12-12,2,,,,2026-01-25,yes
+OP00233,Garbrammills,Lark Gantford,Enterprise,Partner,231500,Closed lost,lost,Too small,Pipeline,,2025-08-03,2026-04-22,2025-11-26,5,,,,2026-04-22,yes
+OP00234,Carrdalretail,Bex Ivelridge,Enterprise,Outbound,127900,Closed lost,lost,Security review,Commit,,2025-08-04,2025-11-22,2025-11-15,1,,,,2025-11-22,yes
+OP00235,Ostwynworks,Xan Gantworth,Enterprise,Outbound,116900,Closed lost,lost,Too small,Pipeline,,2025-08-07,2025-12-14,2025-12-24,0,,,,2025-12-14,yes
+OP00236,Carrdalworks,Aster Quenley,Mid-market,Partner,87900,Closed won,won,,Commit,,2025-08-08,2025-10-17,2025-10-16,1,,,,2025-10-17,yes
+OP00237,Hartsterretail,Tam Gantholt,Mid-market,Event,72400,Closed lost,lost,Too small,Pipeline,,2025-08-10,2025-10-14,2025-10-09,1,,,,2025-10-14,yes
+OP00238,Garmorretail,Bex Heskford,Mid-market,Outbound,58600,Closed lost,lost,Security review,Pipeline,,2025-08-10,2025-10-07,2025-10-22,0,,,,2025-10-07,yes
+OP00239,Aldbrockworks,Tam Gantholt,Mid-market,Outbound,33500,Closed lost,lost,Security review,Commit,,2025-08-11,2025-09-18,2025-10-08,0,,,,2025-09-18,yes
+OP00240,Brammalretail,Aster Quenley,Mid-market,Outbound,148600,Closed lost,lost,Lost to competitor,Commit,,2025-08-12,2025-09-30,2025-10-29,0,,,,2025-09-30,yes
+OP00241,Halostworks,Ines Ivelholt,Enterprise,Outbound,162700,Closed won,won,,Commit,,2025-08-12,2025-12-29,2025-12-20,1,,,,2025-12-29,yes
+OP00242,Halravlogistics,Cato Stavley,Enterprise,Outbound,61000,Closed lost,lost,Timing,Commit,,2025-08-12,2025-12-27,2025-12-03,1,,,,2025-12-27,yes
+OP00243,Fentreworks,Bex Ivelridge,Enterprise,Partner,150800,Closed lost,lost,Integration,Commit,,2025-08-12,2025-11-25,2025-12-01,0,,,,2025-11-25,yes
+OP00244,Carrvensystems,Lark Gantford,Enterprise,Inbound,99500,Closed lost,lost,Lost to competitor,Pipeline,,2025-08-13,2025-12-22,2025-12-01,1,,,,2025-12-22,yes
+OP00245,Morwynsystems,Xan Gantworth,Enterprise,Inbound,82800,Closed won,won,,Commit,,2025-08-15,2026-01-10,2026-01-09,1,,,,2026-01-10,yes
+OP00246,Pelhartsystems,Bex Heskford,Mid-market,Outbound,55600,Closed won,won,,Commit,,2025-08-19,2025-10-14,2025-11-08,0,,,,2025-10-14,yes
+OP00247,Malravholdings,Tam Gantholt,Mid-market,Event,42100,Closed lost,lost,No decision,Best case,,2025-08-20,2025-10-16,2025-11-07,0,,,,2025-10-16,yes
+OP00248,Wynravindustries,Tam Gantholt,Mid-market,Inbound,53000,Closed lost,lost,Too small,Best case,,2025-08-21,2025-11-22,2025-10-21,2,,,,2025-11-22,yes
+OP00249,Ostravholdings,Tam Orrinhurst,Mid-market,Inbound,103100,Closed lost,lost,Integration,Best case,,2025-08-21,2025-12-01,2025-11-08,1,,,,2025-12-01,yes
+OP00250,Ravpeltrading,Tam Orrinhurst,Mid-market,Outbound,44400,Closed won,won,,Commit,,2025-08-24,2025-10-25,2025-10-23,1,,,,2025-10-25,yes
+OP00251,Garostretail,Bex Heskford,Mid-market,Outbound,87100,Closed lost,lost,Out of scope,Pipeline,,2025-08-26,2025-12-15,2025-11-09,2,,,,2025-12-15,yes
+OP00252,Fenmormills,Bex Ivelridge,Enterprise,Inbound,193200,Closed lost,lost,Too small,Commit,,2025-09-01,2026-03-23,2026-01-22,2,,,,2026-03-23,yes
+OP00253,Fenwynlogistics,Ines Ivelholt,Enterprise,Outbound,105300,Closed won,won,,Commit,,2025-09-05,2025-12-16,2025-12-22,0,,,,2025-12-16,yes
+OP00254,Halcorholdings,Kiva Nylmore,Mid-market,Outbound,79800,Closed lost,lost,No real need,Pipeline,,2025-09-06,2025-12-03,2025-11-24,1,,,,2025-12-03,yes
+OP00255,Aldmalgroup,Tam Orrinhurst,Mid-market,Inbound,93100,Closed lost,lost,Lost to competitor,Commit,,2025-09-06,2025-11-30,2025-11-20,1,,,,2025-11-30,yes
+OP00256,Morcarrretail,Aster Quenley,Mid-market,Inbound,41700,Closed lost,lost,Budget freeze,Pipeline,,2025-09-08,2025-10-24,2025-11-24,0,,,,2025-10-24,yes
+OP00257,Dalbramtrading,Cato Stavley,Enterprise,Inbound,90100,Closed lost,lost,Security review,Commit,,2025-09-10,2026-01-07,2026-02-03,0,,,,2026-01-07,yes
+OP00258,Brambrockmills,Bex Ivelridge,Enterprise,Outbound,229800,Closed won,won,,Commit,,2025-09-13,2026-02-27,2025-12-25,3,,,,2026-02-27,yes
+OP00259,Pelravworks,Ines Ivelholt,Enterprise,Outbound,89300,Closed lost,lost,Security review,Commit,,2025-09-16,2025-11-21,2026-01-01,0,,,,2025-11-21,yes
+OP00260,Malgarlogistics,Bex Heskford,Mid-market,Event,37700,Closed lost,lost,Budget freeze,Commit,,2025-09-17,2026-01-07,2025-11-14,3,,,,2026-01-07,yes
+OP00261,Stervenretail,Bex Ivelridge,Enterprise,Partner,172000,Closed lost,lost,Timing,Pipeline,,2025-09-17,2026-03-30,2025-12-28,4,,,,2026-03-30,yes
+OP00262,Morlingroup,Ines Ivelholt,Enterprise,Inbound,123400,Closed lost,lost,No real need,Commit,,2025-09-19,2026-01-12,2026-01-03,1,,,,2026-01-12,yes
+OP00263,Halfenindustries,Ines Ivelholt,Enterprise,Inbound,75000,Closed won,won,,Commit,,2025-09-19,2026-06-22,2026-01-25,5,,,,2026-06-22,yes
+OP00264,Garlinretail,Ines Ivelholt,Enterprise,Partner,134500,Closed lost,lost,No decision,Pipeline,,2025-09-20,2026-05-06,2026-02-12,3,,,,2026-05-06,yes
+OP00265,Garaldtrading,Bex Heskford,Mid-market,Outbound,36100,Closed lost,lost,Out of scope,Commit,,2025-09-22,2025-11-05,2025-12-05,0,,,,2025-11-05,yes
+OP00266,Dalcarrholdings,Aster Quenley,Mid-market,Event,100700,Closed lost,lost,Security review,Pipeline,,2025-09-22,2025-12-29,2025-12-11,1,,,,2025-12-29,yes
+OP00267,Dalhartlogistics,Aster Quenley,Mid-market,Outbound,58700,Closed lost,lost,No decision,Pipeline,,2025-09-25,2025-12-10,2025-12-12,0,,,,2025-12-10,yes
+OP00268,Wynbramsystems,Kiva Nylmore,Mid-market,Outbound,82500,Closed lost,lost,Price,Commit,,2025-09-25,2025-12-01,2025-12-12,0,,,,2025-12-01,yes
+OP00269,Wynravindustries,Tam Gantholt,Mid-market,Inbound,77600,Closed won,won,,Commit,,2025-09-26,2025-11-29,2025-12-01,0,,,,2025-11-29,yes
+OP00270,Aldvenmills,Kiva Nylmore,Mid-market,Inbound,24900,Closed lost,lost,No real need,Commit,,2025-09-26,2025-12-17,2025-12-17,0,,,,2025-12-17,yes
+OP00271,Ostmalmills,Lark Gantford,Enterprise,Outbound,232400,Closed lost,lost,Lost to competitor,Pipeline,,2025-09-27,2026-03-11,2026-02-08,1,,,,2026-03-11,yes
+OP00272,Wynravtrading,Lark Gantford,Enterprise,Inbound,55700,Closed lost,lost,Price,Best case,,2025-09-27,2026-02-22,2026-01-21,1,,,,2026-02-22,yes
+OP00273,Morsterlogistics,Cato Stavley,Enterprise,Event,178800,Closed lost,lost,Price,Commit,,2025-09-27,2026-01-11,2026-02-03,0,,,,2026-01-11,yes
+OP00274,Carraldlogistics,Cato Stavley,Enterprise,Inbound,96600,Closed lost,lost,Security review,Commit,,2025-09-27,2026-01-07,2026-01-30,0,,,,2026-01-07,yes
+OP00275,Halwynfoundry,Tam Orrinhurst,Mid-market,Partner,107700,Closed lost,lost,Budget freeze,Commit,,2025-09-29,2025-12-31,2025-12-10,1,,,,2025-12-31,yes
+OP00276,Brockcortrading,Lark Gantford,Enterprise,Inbound,105700,Closed lost,lost,Security review,Pipeline,,2025-10-02,2026-01-21,2026-01-16,1,,,,2026-01-21,yes
+OP00277,Dalfenretail,Xan Gantworth,Enterprise,Outbound,122800,Closed lost,lost,Security review,Commit,,2025-10-04,2026-03-10,2026-02-11,1,,,,2026-03-10,yes
+OP00278,Malcarrlogistics,Tam Gantholt,Mid-market,Outbound,64400,Closed lost,lost,Security review,Commit,,2025-10-04,2026-01-27,2025-12-09,2,,,,2026-01-27,yes
+OP00279,Garcorretail,Ines Ivelholt,Enterprise,Outbound,81800,Closed won,won,,Commit,,2025-10-06,2026-02-22,2026-01-20,2,,,,2026-02-22,yes
+OP00280,Ostbramworks,Bex Heskford,Mid-market,Outbound,88200,Closed lost,lost,Security review,Commit,,2025-10-06,2025-11-29,2025-12-10,0,,,,2025-11-29,yes
+OP00281,Morravsystems,Xan Gantworth,Enterprise,Inbound,70100,Closed lost,lost,No real need,Pipeline,,2025-10-07,2026-01-31,2026-02-14,0,,,,2026-01-31,yes
+OP00282,Malgarlogistics,Bex Heskford,Mid-market,Event,19100,Closed won,won,,Commit,,2025-10-08,2025-12-04,2025-12-16,0,,,,2025-12-04,yes
+OP00283,Bramcarrmills,Cato Stavley,Enterprise,Event,106300,Closed won,won,,Commit,,2025-10-09,2026-05-30,2026-02-11,4,,,,2026-05-30,yes
+OP00284,Linbramfoundry,Ines Ivelholt,Enterprise,Outbound,180500,Closed lost,lost,Timing,Commit,,2025-10-09,2026-01-07,2026-03-04,0,,,,2026-01-07,yes
+OP00285,Dalstergroup,Tam Gantholt,Mid-market,Inbound,52900,Closed lost,lost,Price,Pipeline,,2025-10-10,2026-01-22,2025-12-23,2,,,,2026-01-22,yes
+OP00286,Ravtremills,Aster Quenley,Mid-market,Partner,100100,Closed won,won,,Commit,,2025-10-11,2025-12-27,2025-12-10,1,,,,2025-12-27,yes
+OP00287,Garwynholdings,Aster Quenley,Mid-market,Outbound,103300,Closed lost,lost,Lost to competitor,Commit,,2025-10-12,2025-12-13,2025-12-28,0,,,,2025-12-13,yes
+OP00288,Bramwynmills,Bex Ivelridge,Enterprise,Outbound,30500,Closed won,won,,Commit,,2025-10-13,2026-02-04,2026-01-24,1,,,,2026-02-04,yes
+OP00289,Carrmorretail,Kiva Nylmore,Mid-market,Outbound,102500,Closed won,won,,Commit,,2025-10-13,2025-11-16,2026-01-03,0,,,,2025-11-16,yes
+OP00290,Linwynsystems,Tam Gantholt,Mid-market,Outbound,43500,Closed lost,lost,Price,Commit,,2025-10-14,2025-11-28,2025-12-19,0,,,,2025-11-28,yes
+OP00291,Pelbramworks,Bex Heskford,Mid-market,Outbound,36200,Closed lost,lost,Out of scope,Pipeline,,2025-10-15,2025-12-07,2025-12-27,0,,,,2025-12-07,yes
+OP00292,Linostfoundry,Kiva Nylmore,Mid-market,Outbound,73200,Closed won,won,,Commit,,2025-10-16,2025-12-12,2025-12-31,0,,,,2025-12-12,yes
+OP00293,Linostfoundry,Kiva Nylmore,Mid-market,Partner,178800,Closed lost,lost,No decision,Commit,,2025-10-16,2025-12-24,2025-12-17,1,,,,2025-12-24,yes
+OP00294,Fenventrading,Kiva Nylmore,Mid-market,Inbound,134000,Closed won,won,,Commit,,2025-10-18,2025-11-25,2025-12-24,0,,,,2025-11-25,yes
+OP00295,Aldpelgroup,Tam Gantholt,Mid-market,Outbound,98900,Closed lost,lost,Lost to competitor,Pipeline,,2025-10-18,2026-01-04,2026-01-08,0,,,,2026-01-04,yes
+OP00296,Fenostgroup,Tam Gantholt,Mid-market,Outbound,76400,Closed lost,lost,Budget freeze,Pipeline,,2025-10-19,2026-01-04,2026-01-08,0,,,,2026-01-04,yes
+OP00297,Daltrefoundry,Tam Gantholt,Mid-market,Partner,44400,Closed lost,lost,Budget freeze,Pipeline,,2025-10-20,2025-12-22,2025-12-20,1,,,,2025-12-22,yes
+OP00298,Brockcortrading,Lark Gantford,Enterprise,Inbound,114700,Closed won,won,,Commit,,2025-10-20,2026-03-24,2026-02-24,2,,,,2026-03-24,yes
+OP00299,Hartfentrading,Xan Gantworth,Enterprise,Inbound,163800,Closed lost,lost,Too small,Commit,,2025-10-21,2026-03-31,2026-02-21,1,,,,2026-03-31,yes
+OP00300,Dalgargroup,Bex Ivelridge,Enterprise,Inbound,182700,Closed lost,lost,Lost to competitor,Pipeline,,2025-10-22,2026-01-31,2026-02-13,0,,,,2026-01-31,yes
+OP00301,Pelwynmills,Tam Gantholt,Mid-market,Inbound,34400,Closed won,won,,Commit,,2025-10-23,2025-11-28,2026-01-10,0,,,,2025-11-28,yes
+OP00302,Morharttrading,Ines Ivelholt,Enterprise,Outbound,155000,Closed won,won,,Commit,,2025-10-24,2026-04-08,2026-02-06,3,,,,2026-04-08,yes
+OP00303,Ostfenfoundry,Kiva Nylmore,Mid-market,Outbound,45600,Closed lost,lost,No real need,Commit,,2025-10-24,2026-01-12,2025-12-23,1,,,,2026-01-12,yes
+OP00304,Venaldretail,Bex Heskford,Mid-market,Event,127300,Closed lost,lost,No real need,Pipeline,,2025-10-26,2026-02-06,2026-01-09,1,,,,2026-02-06,yes
+OP00305,Ravcortrading,Tam Orrinhurst,Mid-market,Event,33900,Closed lost,lost,Budget freeze,Pipeline,,2025-10-26,2025-12-13,2026-01-05,0,,,,2025-12-13,yes
+OP00306,Bramwynlogistics,Ines Ivelholt,Enterprise,Partner,26100,Closed lost,lost,Price,Pipeline,,2025-10-26,2026-03-13,2026-02-15,2,,,,2026-03-13,yes
+OP00307,Peltretrading,Kiva Nylmore,Mid-market,Outbound,37700,Closed lost,lost,No real need,Best case,,2025-10-27,2026-01-02,2025-12-29,1,,,,2026-01-02,yes
+OP00308,Sterravsystems,Bex Ivelridge,Enterprise,Inbound,67500,Closed lost,lost,Budget freeze,Best case,,2025-10-29,2026-04-19,2026-03-08,2,,,,2026-04-19,yes
+OP00309,Stermaltrading,Lark Gantford,Enterprise,Event,128700,Closed lost,lost,Budget freeze,Commit,,2025-10-29,2026-01-28,2026-02-10,0,,,,2026-01-28,yes
+OP00310,Vencorindustries,Xan Gantworth,Enterprise,Outbound,100100,Closed lost,lost,Security review,Pipeline,,2025-10-30,2026-02-02,2026-03-01,0,,,,2026-02-02,yes
+OP00311,Garwynmills,Kiva Nylmore,Mid-market,Outbound,76200,Closed lost,lost,No real need,Pipeline,,2025-10-31,2026-01-05,2026-01-20,0,,,,2026-01-05,yes
+OP00312,Mordalholdings,Kiva Nylmore,Mid-market,Outbound,40700,Closed lost,lost,Out of scope,Best case,,2025-10-31,2025-12-16,2026-01-02,0,,,,2025-12-16,yes
+OP00313,Trewynlogistics,Aster Quenley,Mid-market,Outbound,53700,Closed lost,lost,Too small,Commit,,2025-10-31,2026-01-24,2025-12-29,1,,,,2026-01-24,yes
+OP00314,Corpelgroup,Tam Gantholt,Mid-market,Inbound,66000,Closed lost,lost,Too small,Best case,,2025-11-02,2026-01-06,2026-01-02,1,,,,2026-01-06,yes
+OP00315,Harthalmills,Aster Quenley,Mid-market,Inbound,161300,Closed lost,lost,No decision,Pipeline,,2025-11-02,2025-12-19,2026-01-01,0,,,,2025-12-19,yes
+OP00316,Wyngarmills,Cato Stavley,Enterprise,Partner,155100,Closed lost,lost,No decision,Commit,,2025-11-02,2026-03-08,2026-02-16,1,,,,2026-03-08,yes
+OP00317,Linwyntrading,Bex Heskford,Mid-market,Outbound,89600,Closed lost,lost,No real need,Commit,,2025-11-05,2026-02-27,2026-01-05,2,,,,2026-02-27,yes
+OP00318,Linpelholdings,Aster Quenley,Mid-market,Outbound,63400,Closed lost,lost,No decision,Pipeline,,2025-11-05,2026-02-15,2026-01-23,2,,,,2026-02-15,yes
+OP00319,Stermorsystems,Xan Gantworth,Enterprise,Inbound,101500,Closed lost,lost,Integration,Pipeline,,2025-11-05,2026-01-02,2026-03-13,0,,,,2026-01-02,yes
+OP00320,Carrmalholdings,Xan Gantworth,Enterprise,Partner,234400,Closed lost,lost,Price,Best case,,2025-11-05,2026-01-26,2026-03-04,0,,,,2026-01-26,yes
+OP00321,Malmortrading,Bex Heskford,Mid-market,Outbound,57000,Closed lost,lost,Out of scope,Commit,,2025-11-06,2025-12-30,2026-01-05,0,,,,2025-12-30,yes
+OP00322,Hartstermills,Bex Ivelridge,Enterprise,Inbound,61900,Closed lost,lost,No real need,Commit,,2025-11-06,2026-01-07,2026-03-01,0,,,,2026-01-07,yes
+OP00323,Trehalholdings,Lark Gantford,Enterprise,Inbound,88600,Closed won,won,,Commit,,2025-11-10,2026-03-15,2026-03-04,1,,,,2026-03-15,yes
+OP00324,Bramtreworks,Cato Stavley,Enterprise,Outbound,163000,Closed won,won,,Commit,,2025-11-10,2026-03-24,2026-04-02,0,,,,2026-03-24,yes
+OP00325,Garhartmills,Lark Gantford,Enterprise,Partner,88700,Closed lost,lost,Price,Commit,,2025-11-13,2026-03-13,2026-04-08,0,,,,2026-03-13,yes
+OP00326,Linmalretail,Tam Gantholt,Mid-market,Inbound,123900,Closed won,won,,Commit,,2025-11-15,2026-03-04,2026-02-01,1,,,,2026-03-04,yes
+OP00327,Morbrocktrading,Cato Stavley,Enterprise,Outbound,204400,Closed lost,lost,Integration,Commit,,2025-11-16,2026-05-13,2026-04-02,2,,,,2026-05-13,yes
+OP00328,Venbrockgroup,Aster Quenley,Mid-market,Partner,43500,Closed won,won,,Commit,,2025-11-17,2026-05-09,2026-02-04,3,,,,2026-05-09,yes
+OP00329,Stermorholdings,Bex Ivelridge,Enterprise,Outbound,89000,Closed lost,lost,No decision,Commit,,2025-11-17,2026-09-18,2026-03-13,7,,,,2026-09-18,yes
+OP00330,Venhalretail,Aster Quenley,Mid-market,Outbound,106900,Closed won,won,,Commit,,2025-11-17,2026-01-31,2026-01-20,1,,,,2026-01-31,yes
+OP00331,Pelmalholdings,Tam Gantholt,Mid-market,Outbound,86200,Closed won,won,,Commit,,2025-11-17,2026-01-07,2026-01-25,0,,,,2026-01-07,yes
+OP00332,Aldmalgroup,Tam Orrinhurst,Mid-market,Event,30700,Closed lost,lost,Price,Commit,,2025-11-18,2026-02-02,2026-02-01,1,,,,2026-02-02,yes
+OP00333,Aldhalmills,Ines Ivelholt,Enterprise,Partner,136900,Closed lost,lost,Integration,Commit,,2025-11-18,2026-01-17,2026-03-20,0,,,,2026-01-17,yes
+OP00334,Halmortrading,Bex Ivelridge,Enterprise,Outbound,144100,Closed lost,lost,Price,Pipeline,,2025-11-18,2026-07-07,2026-04-07,3,,,,2026-07-07,yes
+OP00335,Halvensystems,Cato Stavley,Enterprise,Partner,151800,Closed won,won,,Commit,,2025-11-19,2026-05-19,2026-04-04,2,,,,2026-05-19,yes
+OP00336,Carraldretail,Ines Ivelholt,Enterprise,Partner,110300,Closed lost,lost,Out of scope,Best case,,2025-11-19,2026-03-11,2026-03-20,0,,,,2026-03-11,yes
+OP00337,Sterravsystems,Bex Ivelridge,Enterprise,Outbound,95300,Closed lost,lost,Lost to competitor,Pipeline,,2025-11-20,2026-06-11,2026-03-06,5,,,,2026-06-11,yes
+OP00338,Halgarworks,Bex Heskford,Mid-market,Inbound,41400,Closed lost,lost,No real need,Pipeline,,2025-11-21,2026-03-08,2026-02-11,1,,,,2026-03-08,yes
+OP00339,Ostravholdings,Tam Orrinhurst,Mid-market,Outbound,90400,Closed lost,lost,Out of scope,Commit,,2025-11-21,2026-02-04,2026-01-20,1,,,,2026-02-04,yes
+OP00340,Lindalholdings,Ines Ivelholt,Enterprise,Outbound,109800,Closed lost,lost,Timing,Commit,,2025-11-22,2026-03-31,2026-03-27,1,,,,2026-03-31,yes
+OP00341,Bramdalsystems,Lark Gantford,Enterprise,Outbound,185700,Closed lost,lost,Integration,Commit,,2025-11-23,2026-02-21,2026-03-23,0,,,,2026-02-21,yes
+OP00342,Garhallogistics,Bex Heskford,Mid-market,Event,68300,Closed lost,lost,Out of scope,Commit,,2025-11-24,2026-01-22,2026-01-29,0,,,,2026-01-22,yes
+OP00343,Dalgarsystems,Tam Orrinhurst,Mid-market,Outbound,68800,Closed lost,lost,Budget freeze,Pipeline,,2025-11-24,2026-02-10,2026-01-24,1,,,,2026-02-10,yes
+OP00344,Morgarsystems,Tam Orrinhurst,Mid-market,Partner,76400,Closed lost,lost,Integration,Commit,,2025-11-25,2026-01-16,2026-02-11,0,,,,2026-01-16,yes
+OP00345,Dalravretail,Bex Heskford,Mid-market,Inbound,78800,Closed lost,lost,Too small,Commit,,2025-11-26,2026-02-28,2026-02-09,1,,,,2026-02-28,yes
+OP00346,Trealdtrading,Bex Heskford,Mid-market,Outbound,51900,Closed lost,lost,Timing,Best case,,2025-11-26,2026-02-03,2026-02-09,0,,,,2026-02-03,yes
+OP00347,Stermorholdings,Bex Ivelridge,Enterprise,Outbound,64000,Closed lost,lost,Integration,Commit,,2025-11-27,2026-04-15,2026-03-09,1,,,,2026-04-15,yes
+OP00348,Aldcarrholdings,Cato Stavley,Enterprise,Outbound,91400,Closed lost,lost,No decision,Pipeline,,2025-11-28,2026-04-24,2026-03-26,1,,,,2026-04-24,yes
+OP00349,Morfenmills,Kiva Nylmore,Mid-market,Event,43000,Closed won,won,,Commit,,2025-11-30,2026-02-01,2026-02-04,0,,,,2026-02-01,yes
+OP00350,Lincorsystems,Kiva Nylmore,Mid-market,Inbound,32900,Closed lost,lost,Budget freeze,Pipeline,,2025-12-01,2026-03-05,2026-02-13,2,,,,2026-03-05,yes
+OP00351,Bramtreworks,Cato Stavley,Enterprise,Partner,165000,Closed lost,lost,Security review,Best case,,2025-12-01,2026-04-09,2026-04-27,0,,,,2026-04-09,yes
+OP00352,Malostsystems,Xan Gantworth,Enterprise,Outbound,204300,Closed won,won,,Commit,,2025-12-03,2026-04-23,2026-04-15,1,,,,2026-04-23,yes
+OP00353,Dalhalworks,Tam Gantholt,Mid-market,Event,84200,Closed won,won,,Commit,,2025-12-03,2026-02-06,2026-02-16,0,,,,2026-02-06,yes
+OP00354,Morsterlogistics,Cato Stavley,Enterprise,Inbound,137400,Closed lost,lost,Price,Commit,,2025-12-05,2026-05-13,2026-03-25,3,,,,2026-05-13,yes
+OP00355,Mordalfoundry,Kiva Nylmore,Mid-market,Inbound,98700,Closed won,won,,Commit,,2025-12-07,2026-02-24,2026-02-15,1,,,,2026-02-24,yes
+OP00356,Pellintrading,Cato Stavley,Enterprise,Partner,48000,Closed won,won,,Commit,,2025-12-07,2026-03-20,2026-03-24,0,,,,2026-03-20,yes
+OP00357,Linostfoundry,Kiva Nylmore,Mid-market,Outbound,122400,Closed lost,lost,Timing,Commit,,2025-12-10,2026-03-22,2026-02-21,2,,,,2026-03-22,yes
+OP00358,Hartdaltrading,Tam Gantholt,Mid-market,Outbound,149600,Closed lost,lost,Timing,Best case,,2025-12-10,2026-03-20,2026-02-24,1,,,,2026-03-20,yes
+OP00359,Bramostholdings,Bex Heskford,Mid-market,Partner,29900,Closed lost,lost,Too small,Commit,,2025-12-11,2026-02-10,2026-02-14,0,,,,2026-02-10,yes
+OP00360,Stermorfoundry,Kiva Nylmore,Mid-market,Event,117500,Closed lost,lost,No real need,Commit,,2025-12-11,2026-04-09,2026-03-03,2,,,,2026-04-09,yes
+OP00361,Dalbramtrading,Cato Stavley,Enterprise,Inbound,127000,Closed lost,lost,Price,Pipeline,,2025-12-12,2026-04-02,2026-04-12,0,,,,2026-04-02,yes
+OP00362,Linfenworks,Kiva Nylmore,Mid-market,Outbound,26500,Closed lost,lost,Out of scope,Best case,,2025-12-12,2026-03-03,2026-02-14,2,,,,2026-03-03,yes
+OP00363,Pelsterworks,Cato Stavley,Enterprise,Partner,99300,Closed lost,lost,Security review,Pipeline,,2025-12-12,2026-09-29,2026-05-05,6,,,,2026-09-29,yes
+OP00364,Wyncarrmills,Ines Ivelholt,Enterprise,Outbound,150900,Closed won,won,,Commit,,2025-12-12,2026-04-24,2026-04-21,1,,,,2026-04-24,yes
+OP00365,Pelhartsystems,Bex Heskford,Mid-market,Inbound,95800,Closed won,won,,Commit,,2025-12-13,2026-03-17,2026-03-05,1,,,,2026-03-17,yes
+OP00366,Garbramtrading,Ines Ivelholt,Enterprise,Event,143000,Closed lost,lost,Timing,Commit,,2025-12-13,2026-04-01,2026-04-20,0,,,,2026-04-01,yes
+OP00367,Venhartsystems,Tam Orrinhurst,Mid-market,Event,52500,Closed won,won,,Commit,,2025-12-14,2026-03-28,2026-02-09,2,,,,2026-03-28,yes
+OP00368,Bramwynfoundry,Tam Gantholt,Mid-market,Inbound,41100,Closed lost,lost,Out of scope,Commit,,2025-12-15,2026-01-24,2026-02-21,0,,,,2026-01-24,yes
+OP00369,Corhartfoundry,Ines Ivelholt,Enterprise,Outbound,55600,Closed won,won,,Commit,,2025-12-16,2026-06-14,2026-04-04,3,,,,2026-06-14,yes
+OP00370,Sterfengroup,Bex Ivelridge,Enterprise,Outbound,89500,Closed lost,lost,Timing,Commit,,2025-12-17,2026-06-02,2026-05-13,2,,,,2026-06-02,yes
+OP00371,Garcorretail,Ines Ivelholt,Enterprise,Outbound,66500,Closed lost,lost,No real need,Commit,,2025-12-17,2026-05-16,2026-05-03,1,,,,2026-05-16,yes
+OP00372,Pelbrockworks,Ines Ivelholt,Enterprise,Outbound,37400,Closed won,won,,Commit,,2025-12-17,2026-06-10,2026-04-23,2,,,,2026-06-10,yes
+OP00373,Lincorlogistics,Kiva Nylmore,Mid-market,Event,41500,Closed lost,lost,Security review,Commit,,2025-12-19,2026-02-15,2026-03-04,0,,,,2026-02-15,yes
+OP00374,Aldcarrlogistics,Bex Heskford,Mid-market,Inbound,62100,Closed lost,lost,Timing,Commit,,2025-12-20,2026-03-25,2026-02-21,1,,,,2026-03-25,yes
+OP00375,Aldtregroup,Tam Orrinhurst,Mid-market,Outbound,20700,Closed won,won,,Commit,,2025-12-21,2026-04-15,2026-02-28,2,,,,2026-04-15,yes
+OP00376,Halcorindustries,Bex Ivelridge,Enterprise,Inbound,180700,Closed lost,lost,Timing,Commit,,2025-12-22,2026-03-27,2026-05-15,0,,,,2026-03-27,yes
+OP00377,Malgargroup,Kiva Nylmore,Mid-market,Partner,111000,Closed lost,lost,Lost to competitor,Pipeline,,2025-12-23,2026-02-28,2026-02-18,1,,,,2026-02-28,yes
+OP00378,Malpelretail,Tam Gantholt,Mid-market,Inbound,76900,Closed won,won,,Commit,,2025-12-24,2026-03-21,2026-03-09,1,,,,2026-03-21,yes
+OP00379,Lintrelogistics,Tam Orrinhurst,Mid-market,Inbound,36400,Closed lost,lost,Out of scope,Pipeline,,2025-12-24,2026-02-13,2026-03-11,0,,,,2026-02-13,yes
+OP00380,Dalbrockworks,Tam Gantholt,Mid-market,Outbound,54700,Closed won,won,,Commit,,2025-12-24,2026-07-21,2026-03-08,5,,,,2026-07-21,yes
+OP00381,Trealdworks,Ines Ivelholt,Enterprise,Outbound,93300,Closed lost,lost,Price,Commit,,2025-12-25,2026-08-05,2026-04-07,4,,,,2026-08-05,yes
+OP00382,Venmalholdings,Kiva Nylmore,Mid-market,Event,74200,Closed won,won,,Commit,,2025-12-27,2026-03-27,2026-03-19,1,,,,2026-03-27,yes
+OP00383,Morsterworks,Kiva Nylmore,Mid-market,Inbound,79800,Closed lost,lost,Price,Commit,,2025-12-29,2026-02-14,2026-03-13,0,,,,2026-02-14,yes
+OP00384,Ravpeltrading,Tam Orrinhurst,Mid-market,Partner,27100,Closed lost,lost,Out of scope,Pipeline,,2025-12-30,2026-03-31,2026-03-11,1,,,,2026-03-31,yes
+OP00385,Corwynretail,Tam Orrinhurst,Mid-market,Outbound,119700,Closed lost,lost,Integration,Pipeline,,2025-12-30,2026-03-18,2026-02-28,1,,,,2026-03-18,yes
+OP00386,Hartstermills,Bex Ivelridge,Enterprise,Outbound,138300,Closed lost,lost,Integration,Pipeline,,2025-12-30,2026-07-31,2026-05-12,4,,,,2026-07-31,yes
+OP00387,Brammalsystems,Cato Stavley,Enterprise,Outbound,85200,Closed lost,lost,Price,Pipeline,,2026-01-02,2026-09-16,2026-04-23,5,,,,2026-09-16,yes
+OP00388,Corfensystems,Tam Orrinhurst,Mid-market,Inbound,19000,Closed won,won,,Commit,,2026-01-02,2026-03-13,2026-03-21,0,,,,2026-03-13,yes
+OP00389,Linwyngroup,Cato Stavley,Enterprise,Partner,123300,Closed lost,lost,Budget freeze,Commit,,2026-01-03,2026-04-12,2026-04-22,0,,,,2026-04-12,yes
+OP00390,Fenmalmills,Ines Ivelholt,Enterprise,Event,244400,Closed lost,lost,Budget freeze,Pipeline,,2026-01-05,2026-05-10,2026-05-03,1,,,,2026-05-10,yes
+OP00391,Fenwynlogistics,Ines Ivelholt,Enterprise,Inbound,153400,Closed lost,lost,Price,Pipeline,,2026-01-05,2026-04-23,2026-05-01,0,,,,2026-04-23,yes
+OP00392,Lingarholdings,Aster Quenley,Mid-market,Partner,87600,Closed won,won,,Commit,,2026-01-06,2026-04-24,2026-03-12,3,,,,2026-04-24,yes
+OP00393,Garhalholdings,Tam Gantholt,Mid-market,Partner,33700,Closed lost,lost,Lost to competitor,Commit,,2026-01-07,2026-03-10,2026-03-28,0,,,,2026-03-10,yes
+OP00394,Stermorretail,Bex Heskford,Mid-market,Outbound,91200,Closed lost,lost,No real need,Commit,,2026-01-07,2026-05-06,2026-03-25,1,,,,2026-05-06,yes
+OP00395,Brampeltrading,Bex Heskford,Mid-market,Partner,64400,Closed lost,lost,Price,Pipeline,,2026-01-08,2026-04-14,2026-03-16,2,,,,2026-04-14,yes
+OP00396,Corhallogistics,Tam Orrinhurst,Mid-market,Inbound,33200,Closed lost,lost,Price,Pipeline,,2026-01-08,2026-06-07,2026-03-26,4,,,,2026-06-07,yes
+OP00397,Bramhalmills,Lark Gantford,Enterprise,Outbound,194100,Closed won,won,,Commit,,2026-01-10,2026-05-05,2026-05-10,0,,,,2026-05-05,yes
+OP00398,Cordalgroup,Aster Quenley,Mid-market,Outbound,45000,Closed won,won,,Commit,,2026-01-11,2026-04-11,2026-03-09,1,,,,2026-04-11,yes
+OP00399,Garlinretail,Ines Ivelholt,Enterprise,Outbound,157100,Closed lost,lost,Out of scope,Pipeline,,2026-01-12,2026-06-18,2026-04-24,3,,,,2026-06-18,yes
+OP00400,Linmallogistics,Kiva Nylmore,Mid-market,Inbound,63000,Closed won,won,,Commit,,2026-01-14,2026-04-30,2026-04-02,2,,,,2026-04-30,yes
+OP00401,Aldstermills,Tam Gantholt,Mid-market,Outbound,158800,Closed lost,lost,Price,Commit,,2026-01-14,2026-03-10,2026-03-20,0,,,,2026-03-10,yes
+OP00402,Brockmalretail,Tam Gantholt,Mid-market,Event,46500,Closed lost,lost,No real need,Commit,,2026-01-15,2026-03-06,2026-03-20,0,,,,2026-03-06,yes
+OP00403,Pelhartsystems,Bex Heskford,Mid-market,Inbound,70400,Closed lost,lost,Integration,Commit,,2026-01-15,2026-04-10,2026-03-30,1,,,,2026-04-10,yes
+OP00404,Halmorlogistics,Ines Ivelholt,Enterprise,Inbound,111700,Closed lost,lost,Integration,Pipeline,,2026-01-15,2026-06-08,2026-05-23,1,,,,2026-06-08,yes
+OP00405,Aldcarrtrading,Lark Gantford,Enterprise,Inbound,80500,Closed won,won,,Commit,,2026-01-16,2026-06-19,2026-05-06,2,,,,2026-06-19,yes
+OP00406,Halostworks,Ines Ivelholt,Enterprise,Event,121300,Closed won,won,,Commit,,2026-01-21,2026-04-09,2026-05-22,0,,,,2026-04-09,yes
+OP00407,Pelmalholdings,Tam Gantholt,Mid-market,Event,46800,Closed lost,lost,Timing,Commit,,2026-01-21,2026-03-27,2026-03-23,1,,,,2026-03-27,yes
+OP00408,Hartcorfoundry,Xan Gantworth,Enterprise,Event,145500,Closed lost,lost,Integration,Commit,,2026-01-23,2026-06-06,2026-05-08,1,,,,2026-06-06,yes
+OP00409,Bramaldgroup,Lark Gantford,Enterprise,Event,136700,Closed won,won,,Commit,,2026-01-24,2026-05-06,2026-05-07,0,,,,2026-05-06,yes
+OP00410,Venpelretail,Ines Ivelholt,Enterprise,Inbound,66400,Closed lost,lost,No real need,Commit,,2026-01-24,2026-05-23,2026-06-02,0,,,,2026-05-23,yes
+OP00411,Venbrockmills,Lark Gantford,Enterprise,Inbound,90800,Closed won,won,,Commit,,2026-01-26,2026-09-01,2026-05-14,4,,,,2026-09-01,yes
+OP00412,Bramtreholdings,Kiva Nylmore,Mid-market,Inbound,40700,Closed lost,lost,No real need,Commit,,2026-01-26,2026-04-06,2026-04-05,1,,,,2026-04-06,yes
+OP00413,Wynharttrading,Xan Gantworth,Enterprise,Inbound,145600,Closed lost,lost,Price,Best case,,2026-01-26,2026-08-09,2026-05-23,2,,,,2026-08-09,yes
+OP00414,Morcarrretail,Aster Quenley,Mid-market,Event,33800,Closed lost,lost,Too small,Commit,,2026-01-27,2026-03-09,2026-04-05,0,,,,2026-03-09,yes
+OP00415,Carrvenmills,Aster Quenley,Mid-market,Inbound,73100,Closed won,won,,Commit,,2026-01-29,2026-04-16,2026-04-15,1,,,,2026-04-16,yes
+OP00416,Venaldlogistics,Bex Ivelridge,Enterprise,Outbound,139000,Closed lost,lost,Lost to competitor,Pipeline,,2026-01-29,2026-04-26,2026-06-11,0,,,,2026-04-26,yes
+OP00417,Corvenworks,Aster Quenley,Mid-market,Inbound,106800,Closed won,won,,Commit,,2026-01-31,2026-05-01,2026-04-05,1,,,,2026-05-01,yes
+OP00418,Aldlinsystems,Tam Orrinhurst,Mid-market,Outbound,54400,Closed lost,lost,Out of scope,Best case,,2026-01-31,2026-04-28,2026-04-13,2,,,,2026-04-28,yes
+OP00419,Bramtreworks,Cato Stavley,Enterprise,Inbound,100100,Closed lost,lost,Security review,Pipeline,,2026-02-02,2026-06-21,2026-05-20,2,,,,2026-06-21,yes
+OP00420,Ventreworks,Cato Stavley,Enterprise,Event,52300,Closed lost,lost,Out of scope,Commit,,2026-02-04,2026-07-02,2026-06-21,1,,,,2026-07-02,yes
+OP00421,Peltrefoundry,Tam Orrinhurst,Mid-market,Outbound,133100,Closed lost,lost,Lost to competitor,Pipeline,,2026-02-06,2026-06-01,2026-04-21,1,,,,2026-06-01,yes
+OP00422,Wynpellogistics,Tam Orrinhurst,Mid-market,Partner,82700,Closed lost,lost,Too small,Pipeline,,2026-02-07,2026-04-23,2026-04-16,1,,,,2026-04-23,yes
+OP00423,Morbrockholdings,Lark Gantford,Enterprise,Partner,64700,Closed won,won,,Commit,,2026-02-08,2026-07-06,2026-06-07,1,,,,2026-07-06,yes
+OP00424,Lincorlogistics,Kiva Nylmore,Mid-market,Partner,53800,Closed lost,lost,Security review,Commit,,2026-02-08,2026-04-03,2026-04-15,0,,,,2026-04-03,yes
+OP00425,Garhartmills,Lark Gantford,Enterprise,Partner,130700,Closed lost,lost,Integration,Pipeline,,2026-02-09,2026-09-07,2026-06-27,3,,,,2026-09-07,yes
+OP00426,Linvenretail,Cato Stavley,Enterprise,Inbound,127800,Closed lost,lost,Lost to competitor,Commit,,2026-02-10,2026-09-27,2026-07-04,4,,,,2026-09-27,yes
+OP00427,Wyncorgroup,Bex Ivelridge,Enterprise,Outbound,112500,Closed lost,lost,Price,Pipeline,,2026-02-12,2026-05-19,2026-07-08,0,,,,2026-05-19,yes
+OP00428,Ravmorlogistics,Cato Stavley,Enterprise,Event,208400,Negotiation,open,,Commit,70,2026-02-12,2026-12-20,2026-06-04,7,Send mutual action plan,2026-12-14,2026-12-06,2026-11-28,yes
+OP00429,Ravaldsystems,Tam Orrinhurst,Mid-market,Inbound,44200,Closed lost,lost,Lost to competitor,Commit,,2026-02-14,2026-04-09,2026-04-25,0,,,,2026-04-09,yes
+OP00430,Venlintrading,Lark Gantford,Enterprise,Outbound,90300,Closed lost,lost,Out of scope,Commit,,2026-02-14,2026-06-21,2026-06-18,1,,,,2026-06-21,yes
+OP00431,Ravpeltrading,Tam Orrinhurst,Mid-market,Inbound,62900,Closed lost,lost,No real need,Pipeline,,2026-02-15,2026-05-10,2026-04-14,2,,,,2026-05-10,yes
+OP00432,Linpelgroup,Tam Orrinhurst,Mid-market,Partner,36500,Closed won,won,,Commit,,2026-02-17,2026-05-21,2026-04-26,2,,,,2026-05-21,yes
+OP00433,Venaldlogistics,Bex Ivelridge,Enterprise,Inbound,95500,Closed lost,lost,Price,Pipeline,,2026-02-17,2026-09-03,2026-06-05,4,,,,2026-09-03,yes
+OP00434,Ostmalworks,Cato Stavley,Enterprise,Partner,101400,Closed won,won,,Commit,,2026-02-18,2026-05-22,2026-07-14,0,,,,2026-05-22,yes
+OP00435,Wynsterlogistics,Cato Stavley,Enterprise,Inbound,71300,Closed lost,lost,Timing,Pipeline,,2026-02-19,2026-08-09,2026-07-08,1,,,,2026-08-09,yes
+OP00436,Halharttrading,Tam Orrinhurst,Mid-market,Inbound,19800,Closed lost,lost,Timing,Commit,,2026-02-21,2026-04-12,2026-05-08,0,,,,2026-04-12,yes
+OP00437,Trestersystems,Bex Ivelridge,Enterprise,Inbound,65900,Closed lost,lost,Integration,Pipeline,,2026-02-21,2026-07-22,2026-06-24,1,,,,2026-07-22,yes
+OP00438,Hartravtrading,Kiva Nylmore,Mid-market,Event,100200,Closed won,won,,Commit,,2026-02-24,2026-05-18,2026-05-11,1,,,,2026-05-18,yes
+OP00439,Morhartholdings,Bex Heskford,Mid-market,Outbound,30600,Closed won,won,,Commit,,2026-02-24,2026-07-23,2026-05-09,3,,,,2026-07-23,yes
+OP00440,Morhalholdings,Bex Heskford,Mid-market,Partner,69900,Closed won,won,,Commit,,2026-02-25,2026-05-20,2026-05-07,1,,,,2026-05-20,yes
+OP00441,Sterwynsystems,Aster Quenley,Mid-market,Partner,103300,Closed lost,lost,Out of scope,Commit,,2026-02-25,2026-04-26,2026-04-29,0,,,,2026-04-26,yes
+OP00442,Wyngarmills,Cato Stavley,Enterprise,Outbound,140800,Closed lost,lost,No real need,Best case,,2026-02-26,2026-06-09,2026-07-17,0,,,,2026-06-09,yes
+OP00443,Dalmalmills,Tam Orrinhurst,Mid-market,Outbound,54000,Closed lost,lost,Budget freeze,Commit,,2026-02-26,2026-04-22,2026-05-05,0,,,,2026-04-22,yes
+OP00444,Linwynretail,Bex Heskford,Mid-market,Partner,105700,Closed won,won,,Commit,,2026-02-27,2026-06-07,2026-05-20,1,,,,2026-06-07,yes
+OP00445,Linwynsystems,Tam Gantholt,Mid-market,Outbound,98700,Closed won,won,,Commit,,2026-03-01,2026-05-12,2026-05-07,1,,,,2026-05-12,yes
+OP00446,Halvenlogistics,Bex Heskford,Mid-market,Outbound,55200,Closed won,won,,Commit,,2026-03-02,2026-05-03,2026-05-01,1,,,,2026-05-03,yes
+OP00447,Hartdalgroup,Kiva Nylmore,Mid-market,Outbound,106300,Closed won,won,,Commit,,2026-03-04,2026-06-01,2026-05-10,1,,,,2026-06-01,yes
+OP00448,Malcorindustries,Cato Stavley,Enterprise,Inbound,60600,Closed lost,lost,Lost to competitor,Pipeline,,2026-03-04,2026-08-02,2026-06-24,2,,,,2026-08-02,yes
+OP00449,Halvenworks,Cato Stavley,Enterprise,Partner,127400,Closed lost,lost,No real need,Commit,,2026-03-07,2026-05-27,2026-07-20,0,,,,2026-05-27,yes
+OP00450,Alddalsystems,Tam Orrinhurst,Mid-market,Inbound,122900,Closed won,won,,Commit,,2026-03-10,2026-05-16,2026-05-30,0,,,,2026-05-16,yes
+OP00451,Malpelretail,Tam Gantholt,Mid-market,Event,30200,Closed lost,lost,No real need,Commit,,2026-03-11,2026-05-17,2026-05-20,0,,,,2026-05-17,yes
+OP00452,Dalcarrholdings,Aster Quenley,Mid-market,Outbound,40900,Closed lost,lost,No decision,Pipeline,,2026-03-12,2026-05-02,2026-05-19,0,,,,2026-05-02,yes
+OP00453,Bramwynlogistics,Ines Ivelholt,Enterprise,Inbound,71000,Closed won,won,,Commit,,2026-03-13,2026-08-23,2026-07-12,2,,,,2026-08-23,yes
+OP00454,Fengarsystems,Kiva Nylmore,Mid-market,Inbound,132600,Closed lost,lost,Lost to competitor,Pipeline,,2026-03-13,2026-05-26,2026-05-15,1,,,,2026-05-26,yes
+OP00455,Halwynworks,Lark Gantford,Enterprise,Partner,88800,Closed lost,lost,Budget freeze,Commit,,2026-03-16,2026-07-31,2026-06-29,2,,,,2026-07-31,yes
+OP00456,Brockgarworks,Kiva Nylmore,Mid-market,Partner,37400,Closed won,won,,Commit,,2026-03-18,2026-06-24,2026-06-08,1,,,,2026-06-24,yes
+OP00457,Corbrocktrading,Ines Ivelholt,Enterprise,Event,118400,Closed lost,lost,No real need,Pipeline,,2026-03-18,2026-09-09,2026-07-12,2,,,,2026-09-09,yes
+OP00458,Wyndalholdings,Xan Gantworth,Enterprise,Outbound,127900,Closed won,won,,Commit,,2026-03-19,2026-07-02,2026-07-19,0,,,,2026-07-02,yes
+OP00459,Pelstersystems,Ines Ivelholt,Enterprise,Outbound,89700,Closed lost,lost,Security review,Pipeline,,2026-03-19,2026-05-29,2026-07-21,0,,,,2026-05-29,yes
+OP00460,Garbrocktrading,Lark Gantford,Enterprise,Inbound,160400,Closed lost,lost,Timing,Pipeline,,2026-03-22,2026-11-29,2026-07-26,4,,,,2026-11-29,yes
+OP00461,Fenwyntrading,Xan Gantworth,Enterprise,Event,77800,Closed won,won,,Commit,,2026-03-22,2026-06-21,2026-07-07,0,,,,2026-06-21,yes
+OP00462,Malcorindustries,Cato Stavley,Enterprise,Outbound,89400,Closed lost,lost,No real need,Pipeline,,2026-03-23,2026-08-12,2026-07-26,1,,,,2026-08-12,yes
+OP00463,Venostindustries,Xan Gantworth,Enterprise,Outbound,93000,Closed lost,lost,Price,Pipeline,,2026-03-24,2026-09-12,2026-08-09,1,,,,2026-09-12,yes
+OP00464,Fenmorgroup,Lark Gantford,Enterprise,Outbound,204100,Closed lost,lost,Security review,Commit,,2026-03-26,2026-08-23,2026-07-17,2,,,,2026-08-23,yes
+OP00465,Oststermills,Bex Ivelridge,Enterprise,Event,170200,Closed lost,lost,No real need,Commit,,2026-03-26,2026-08-03,2026-07-11,2,,,,2026-08-03,yes
+OP00466,Hartbrockfoundry,Tam Orrinhurst,Mid-market,Inbound,102300,Closed lost,lost,No decision,Commit,,2026-03-26,2026-05-04,2026-06-06,0,,,,2026-05-04,yes
+OP00467,Aldhartworks,Lark Gantford,Enterprise,Inbound,182200,Closed lost,lost,No real need,Commit,,2026-03-27,2026-09-16,2026-08-15,1,,,,2026-09-16,yes
+OP00468,Brocktretrading,Bex Heskford,Mid-market,Outbound,56900,Closed lost,lost,Timing,Pipeline,,2026-03-28,2026-06-25,2026-06-15,1,,,,2026-06-25,yes
+OP00469,Mallinindustries,Xan Gantworth,Enterprise,Outbound,35400,Closed won,won,,Commit,,2026-03-28,2026-07-21,2026-08-06,0,,,,2026-07-21,yes
+OP00470,Halfenindustries,Ines Ivelholt,Enterprise,Outbound,57800,Closed lost,lost,Budget freeze,Best case,,2026-03-28,2026-10-06,2026-08-19,2,,,,2026-10-06,yes
+OP00471,Pellinmills,Ines Ivelholt,Enterprise,Event,116100,Closed won,won,,Commit,,2026-03-29,2026-08-23,2026-07-20,1,,,,2026-08-23,yes
+OP00472,Gartresystems,Cato Stavley,Enterprise,Event,65200,Closed lost,lost,Timing,Pipeline,,2026-03-30,2026-09-21,2026-07-18,3,,,,2026-09-21,yes
+OP00473,Dalhallogistics,Ines Ivelholt,Enterprise,Inbound,58700,Closed won,won,,Commit,,2026-03-30,2026-07-08,2026-08-21,0,,,,2026-07-08,yes
+OP00474,Bramdalfoundry,Ines Ivelholt,Enterprise,Outbound,112500,Closed lost,lost,Budget freeze,Pipeline,,2026-04-03,2026-09-11,2026-07-21,2,,,,2026-09-11,yes
+OP00475,Morlintrading,Tam Gantholt,Mid-market,Outbound,57000,Closed lost,lost,Lost to competitor,Pipeline,,2026-04-04,2026-08-24,2026-05-31,3,,,,2026-08-24,yes
+OP00476,Corcarrworks,Aster Quenley,Mid-market,Event,98600,Closed won,won,,Commit,,2026-04-05,2026-07-21,2026-06-20,2,,,,2026-07-21,yes
+OP00477,Ostgartrading,Tam Orrinhurst,Mid-market,Outbound,95500,Closed won,won,,Commit,,2026-04-06,2026-07-18,2026-06-18,1,,,,2026-07-18,yes
+OP00478,Dalvengroup,Xan Gantworth,Enterprise,Outbound,98000,Closed won,won,,Commit,,2026-04-06,2026-09-02,2026-08-16,2,,,,2026-09-02,yes
+OP00479,Ravhartretail,Aster Quenley,Mid-market,Partner,122400,Closed lost,lost,Price,Pipeline,,2026-04-07,2026-07-26,2026-06-13,2,,,,2026-07-26,yes
+OP00480,Aldtreretail,Cato Stavley,Enterprise,Outbound,79200,Closed lost,lost,Timing,Commit,,2026-04-08,2026-08-29,2026-08-23,1,,,,2026-08-29,yes
+OP00481,Aldravindustries,Xan Gantworth,Enterprise,Inbound,166800,Closed won,won,,Commit,,2026-04-10,2026-08-05,2026-08-27,0,,,,2026-08-05,yes
+OP00482,Venostsystems,Bex Ivelridge,Enterprise,Outbound,193000,Closed lost,lost,Timing,Commit,,2026-04-11,2026-09-11,2026-08-07,2,,,,2026-09-11,yes
+OP00483,Fenlingroup,Xan Gantworth,Enterprise,Outbound,55100,Closed won,won,,Commit,,2026-04-11,2026-07-19,2026-08-12,0,,,,2026-07-19,yes
+OP00484,Fenaldfoundry,Lark Gantford,Enterprise,Inbound,139400,Closed lost,lost,No real need,Pipeline,,2026-04-12,2026-08-17,2026-08-10,1,,,,2026-08-17,yes
+OP00485,Brocklinholdings,Bex Ivelridge,Enterprise,Inbound,142300,Closed won,won,,Commit,,2026-04-12,2026-09-01,2026-07-31,2,,,,2026-09-01,yes
+OP00486,Bramaldfoundry,Ines Ivelholt,Enterprise,Outbound,69900,Closed lost,lost,Too small,Commit,,2026-04-12,2026-10-27,2026-07-23,3,,,,2026-10-27,yes
+OP00487,Carrvengroup,Bex Heskford,Mid-market,Inbound,38000,Closed lost,lost,Price,Commit,,2026-04-14,2026-05-27,2026-06-26,0,,,,2026-05-27,yes
+OP00488,Aldstermills,Tam Gantholt,Mid-market,Outbound,44400,Closed lost,lost,Too small,Commit,,2026-04-14,2026-07-03,2026-06-12,1,,,,2026-07-03,yes
+OP00489,Osthalmills,Tam Orrinhurst,Mid-market,Event,45600,Closed lost,lost,No real need,Commit,,2026-04-18,2026-08-31,2026-06-16,3,,,,2026-08-31,yes
+OP00490,Peldaltrading,Xan Gantworth,Enterprise,Partner,80500,Proposal,open,,Best case,55,2026-04-21,2026-12-13,2026-08-29,5,,,2026-12-08,2026-11-28,yes
+OP00491,Aldsterretail,Xan Gantworth,Enterprise,Partner,199100,Closed lost,lost,Budget freeze,Commit,,2026-04-22,2026-08-21,2026-08-13,1,,,,2026-08-21,yes
+OP00492,Ostaldretail,Tam Gantholt,Mid-market,Inbound,77500,Closed lost,lost,No real need,Pipeline,,2026-04-22,2026-06-22,2026-06-30,0,,,,2026-06-22,yes
+OP00493,Wynmorfoundry,Bex Ivelridge,Enterprise,Outbound,96300,Closed lost,lost,Out of scope,Pipeline,,2026-04-22,2026-08-13,2026-09-10,0,,,,2026-08-13,yes
+OP00494,Linbramgroup,Xan Gantworth,Enterprise,Event,84800,Closed lost,lost,Security review,Commit,,2026-04-22,2026-10-13,2026-08-13,2,,,,2026-10-13,yes
+OP00495,Linravmills,Lark Gantford,Enterprise,Outbound,167700,Closed won,won,,Commit,,2026-04-22,2026-06-29,2026-08-11,0,,,,2026-06-29,yes
+OP00496,Wynvenfoundry,Bex Ivelridge,Enterprise,Outbound,121500,Closed won,won,,Commit,,2026-04-26,2026-08-12,2026-08-30,0,,,,2026-08-12,yes
+OP00497,Vencorretail,Kiva Nylmore,Mid-market,Event,92500,Closed lost,lost,Price,Commit,,2026-04-27,2026-07-29,2026-07-03,1,,,,2026-07-29,yes
+OP00498,Garcarrretail,Aster Quenley,Mid-market,Partner,106300,Closed lost,lost,Too small,Commit,,2026-04-30,2026-07-19,2026-07-12,1,,,,2026-07-19,yes
+OP00499,Linwyntrading,Bex Heskford,Mid-market,Partner,44100,Closed lost,lost,No real need,Best case,,2026-05-03,2026-06-29,2026-07-18,0,,,,2026-06-29,yes
+OP00500,Fenmormills,Bex Ivelridge,Enterprise,Inbound,191400,Closed lost,lost,Budget freeze,Commit,,2026-05-03,2026-11-27,2026-09-16,2,,,,2026-11-27,yes
+OP00501,Maldalworks,Tam Orrinhurst,Mid-market,Outbound,66800,Closed lost,lost,Budget freeze,Pipeline,,2026-05-04,2026-07-14,2026-07-18,0,,,,2026-07-14,yes
+OP00502,Pelaldfoundry,Tam Orrinhurst,Mid-market,Outbound,67100,Closed lost,lost,Too small,Commit,,2026-05-05,2026-06-12,2026-07-18,0,,,,2026-06-12,yes
+OP00503,Halpelgroup,Xan Gantworth,Enterprise,Outbound,99200,Closed lost,lost,Too small,Commit,,2026-05-05,2026-09-19,2026-09-10,1,,,,2026-09-19,yes
+OP00504,Aldtretrading,Kiva Nylmore,Mid-market,Inbound,53100,Closed lost,lost,Lost to competitor,Commit,,2026-05-08,2026-07-07,2026-07-27,0,,,,2026-07-07,yes
+OP00505,Hartdaltrading,Tam Gantholt,Mid-market,Outbound,30000,Closed won,won,,Commit,,2026-05-09,2026-07-26,2026-07-23,1,,,,2026-07-26,yes
+OP00506,Wynbrockfoundry,Bex Heskford,Mid-market,Outbound,81700,Closed won,won,,Commit,,2026-05-11,2026-07-17,2026-07-12,1,,,,2026-07-17,yes
+OP00507,Ravaldfoundry,Tam Orrinhurst,Mid-market,Inbound,100200,Closed lost,lost,Lost to competitor,Commit,,2026-05-12,2026-07-17,2026-07-29,0,,,,2026-07-17,yes
+OP00508,Halvensystems,Cato Stavley,Enterprise,Outbound,104200,Closed lost,lost,No decision,Pipeline,,2026-05-13,2026-09-17,2026-08-29,1,,,,2026-09-17,yes
+OP00509,Harthalmills,Aster Quenley,Mid-market,Event,99000,Closed won,won,,Commit,,2026-05-13,2026-07-10,2026-07-31,0,,,,2026-07-10,yes
+OP00510,Ravmorindustries,Tam Gantholt,Mid-market,Inbound,95600,Closed won,won,,Commit,,2026-05-13,2026-07-21,2026-07-10,1,,,,2026-07-21,yes
+OP00511,Fenventrading,Kiva Nylmore,Mid-market,Outbound,44400,Closed lost,lost,Integration,Pipeline,,2026-05-13,2026-08-23,2026-07-08,2,,,,2026-08-23,yes
+OP00512,Hartcarrretail,Lark Gantford,Enterprise,Inbound,99000,Closed won,won,,Commit,,2026-05-14,2026-11-07,2026-08-27,2,,,,2026-11-07,yes
+OP00513,Morgarmills,Bex Heskford,Mid-market,Outbound,64500,Closed lost,lost,Out of scope,Pipeline,,2026-05-14,2026-08-14,2026-08-01,1,,,,2026-08-14,yes
+OP00514,Carraldlogistics,Cato Stavley,Enterprise,Inbound,137800,Closed lost,lost,Budget freeze,Commit,,2026-05-14,2026-10-21,2026-10-04,1,,,,2026-10-21,yes
+OP00515,Garwynholdings,Aster Quenley,Mid-market,Outbound,76300,Closed lost,lost,Budget freeze,Pipeline,,2026-05-16,2026-08-29,2026-07-31,1,,,,2026-08-29,yes
+OP00516,Ravaldretail,Tam Gantholt,Mid-market,Outbound,133000,Closed lost,lost,Out of scope,Commit,,2026-05-16,2026-09-18,2026-07-27,2,,,,2026-09-18,yes
+OP00517,Brocktretrading,Bex Heskford,Mid-market,Event,41600,Closed lost,lost,Price,Commit,,2026-05-17,2026-08-01,2026-08-03,0,,,,2026-08-01,yes
+OP00518,Ostbramtrading,Aster Quenley,Mid-market,Event,56500,Closed lost,lost,Lost to competitor,Pipeline,,2026-05-17,2026-07-26,2026-07-17,1,,,,2026-07-26,yes
+OP00519,Morfengroup,Aster Quenley,Mid-market,Partner,19400,Closed lost,lost,Timing,Pipeline,,2026-05-18,2026-07-19,2026-08-01,0,,,,2026-07-19,yes
+OP00520,Pelbrockworks,Ines Ivelholt,Enterprise,Outbound,68100,Contract sent,open,,Commit,90,2026-05-18,2026-11-30,2026-09-29,2,Redlines back to legal,2026-12-08,2026-12-09,2026-11-04,yes
+OP00521,Wynaldworks,Bex Ivelridge,Enterprise,Outbound,69700,Closed lost,lost,Lost to competitor,Commit,,2026-05-18,2026-10-29,2026-09-24,1,,,,2026-10-29,yes
+OP00522,Bramlinfoundry,Tam Gantholt,Mid-market,Outbound,77000,Closed lost,lost,No real need,Pipeline,,2026-05-18,2026-08-04,2026-08-05,0,,,,2026-08-04,yes
+OP00523,Dalbrocktrading,Aster Quenley,Mid-market,Inbound,40400,Closed won,won,,Commit,,2026-05-19,2026-09-03,2026-08-08,2,,,,2026-09-03,yes
+OP00524,Aldsterlogistics,Bex Heskford,Mid-market,Partner,183900,Closed lost,lost,Integration,Commit,,2026-05-19,2026-08-11,2026-08-08,1,,,,2026-08-11,yes
+OP00525,Haldallogistics,Aster Quenley,Mid-market,Inbound,138000,Closed lost,lost,Out of scope,Commit,,2026-05-20,2026-09-05,2026-07-24,2,,,,2026-09-05,yes
+OP00526,Venpelretail,Ines Ivelholt,Enterprise,Event,126100,Closed lost,lost,Timing,Pipeline,,2026-05-20,2026-10-01,2026-09-20,1,,,,2026-10-01,yes
+OP00527,Pellintrading,Cato Stavley,Enterprise,Inbound,51600,Closed lost,lost,Integration,Pipeline,,2026-05-21,2026-09-25,2026-09-16,1,,,,2026-09-25,yes
+OP00528,Vensterretail,Aster Quenley,Mid-market,Outbound,42100,Closed lost,lost,No real need,Best case,,2026-05-22,2026-08-21,2026-08-07,1,,,,2026-08-21,yes
+OP00529,Hartdalgroup,Kiva Nylmore,Mid-market,Inbound,43900,Closed won,won,,Commit,,2026-05-23,2026-08-18,2026-07-30,1,,,,2026-08-18,yes
+OP00530,Tregarfoundry,Kiva Nylmore,Mid-market,Inbound,180000,Closed lost,lost,Integration,Commit,,2026-05-23,2026-09-21,2026-07-23,2,,,,2026-09-21,yes
+OP00531,Pelmalworks,Bex Ivelridge,Enterprise,Event,37600,Closed won,won,,Commit,,2026-05-23,2026-08-25,2026-09-17,0,,,,2026-08-25,yes
+OP00532,Brammalretail,Aster Quenley,Mid-market,Outbound,131900,Closed won,won,,Commit,,2026-05-25,2026-07-23,2026-08-09,0,,,,2026-07-23,yes
+OP00533,Morsterworks,Kiva Nylmore,Mid-market,Inbound,76300,Closed lost,lost,No real need,Pipeline,,2026-05-25,2026-07-31,2026-07-30,1,,,,2026-07-31,yes
+OP00534,Bramhalworks,Kiva Nylmore,Mid-market,Inbound,79800,Closed won,won,,Commit,,2026-05-25,2026-07-27,2026-08-14,0,,,,2026-07-27,yes
+OP00535,Fenpellogistics,Kiva Nylmore,Mid-market,Inbound,44100,Closed lost,lost,Budget freeze,Best case,,2026-05-25,2026-10-25,2026-08-09,3,,,,2026-10-25,yes
+OP00536,Aldtretrading,Kiva Nylmore,Mid-market,Inbound,103800,Closed lost,lost,Lost to competitor,Commit,,2026-05-25,2026-09-21,2026-08-09,2,,,,2026-09-21,yes
+OP00537,Morgarsystems,Tam Orrinhurst,Mid-market,Partner,75100,Closed lost,lost,Price,Pipeline,,2026-05-26,2026-09-10,2026-07-26,3,,,,2026-09-10,yes
+OP00538,Sterhartsystems,Kiva Nylmore,Mid-market,Outbound,28900,Closed lost,lost,Integration,Pipeline,,2026-05-28,2026-07-29,2026-07-29,0,,,,2026-07-29,yes
+OP00539,Hartravtrading,Kiva Nylmore,Mid-market,Outbound,21500,Closed won,won,,Commit,,2026-05-29,2026-08-28,2026-08-08,1,,,,2026-08-28,yes
+OP00540,Tresterholdings,Bex Heskford,Mid-market,Outbound,56400,Closed lost,lost,Security review,Commit,,2026-05-29,2026-09-16,2026-07-27,3,,,,2026-09-16,yes
+OP00541,Stermorholdings,Bex Ivelridge,Enterprise,Outbound,103300,Closed lost,lost,No real need,Pipeline,,2026-05-29,2026-11-09,2026-09-08,3,,,,2026-11-09,yes
+OP00542,Garlinsystems,Tam Orrinhurst,Mid-market,Inbound,84300,Closed lost,lost,Lost to competitor,Commit,,2026-05-30,2026-09-09,2026-08-15,1,,,,2026-09-09,yes
+OP00543,Halostlogistics,Cato Stavley,Enterprise,Partner,221900,Closed lost,lost,Budget freeze,Pipeline,,2026-05-30,2026-10-09,2026-09-24,1,,,,2026-10-09,yes
+OP00544,Dalravsystems,Kiva Nylmore,Mid-market,Partner,77000,Closed lost,lost,No decision,Commit,,2026-05-31,2026-08-14,2026-08-17,0,,,,2026-08-14,yes
+OP00545,Morfenmills,Kiva Nylmore,Mid-market,Inbound,184500,Closed lost,lost,Budget freeze,Commit,,2026-06-01,2026-07-30,2026-08-18,0,,,,2026-07-30,yes
+OP00546,Venaldmills,Xan Gantworth,Enterprise,Partner,186500,Closed lost,lost,Out of scope,Pipeline,,2026-06-01,2026-10-31,2026-10-26,1,,,,2026-10-31,yes
+OP00547,Aldravindustries,Xan Gantworth,Enterprise,Partner,57200,Closed lost,lost,Budget freeze,Pipeline,,2026-06-02,2026-11-01,2026-10-07,1,,,,2026-11-01,yes
+OP00548,Fenlinindustries,Tam Gantholt,Mid-market,Outbound,109000,Closed won,won,,Commit,,2026-06-02,2026-07-23,2026-08-01,0,,,,2026-07-23,yes
+OP00549,Alddalindustries,Aster Quenley,Mid-market,Outbound,60400,Closed lost,lost,Lost to competitor,Commit,,2026-06-02,2026-08-03,2026-07-30,1,,,,2026-08-03,yes
+OP00550,Mordalmills,Lark Gantford,Enterprise,Partner,183200,Closed won,won,,Commit,,2026-06-03,2026-09-21,2026-10-16,0,,,,2026-09-21,yes
+OP00551,Maldalretail,Tam Orrinhurst,Mid-market,Inbound,27500,Closed lost,lost,Out of scope,Pipeline,,2026-06-04,2026-09-14,2026-08-19,2,,,,2026-09-14,yes
+OP00552,Lindallogistics,Aster Quenley,Mid-market,Event,30900,Closed lost,lost,Out of scope,Pipeline,,2026-06-08,2026-08-17,2026-08-13,1,,,,2026-08-17,yes
+OP00553,Fencorretail,Aster Quenley,Mid-market,Outbound,95900,Closed lost,lost,Too small,Pipeline,,2026-06-08,2026-09-07,2026-08-25,1,,,,2026-09-07,yes
+OP00554,Carrtregroup,Cato Stavley,Enterprise,Outbound,143800,Closed lost,lost,Security review,Pipeline,,2026-06-09,2026-10-04,2026-09-30,1,,,,2026-10-04,yes
+OP00555,Garhalmills,Tam Gantholt,Mid-market,Inbound,137400,Closed lost,lost,Out of scope,Pipeline,,2026-06-09,2026-08-08,2026-08-21,0,,,,2026-08-08,yes
+OP00556,Venlinsystems,Ines Ivelholt,Enterprise,Inbound,261100,Closed lost,lost,Timing,Pipeline,,2026-06-09,2026-08-25,2026-10-23,0,,,,2026-08-25,yes
+OP00557,Brockostworks,Bex Heskford,Mid-market,Outbound,76700,Closed lost,lost,Timing,Commit,,2026-06-09,2026-09-03,2026-08-10,1,,,,2026-09-03,yes
+OP00558,Oststermills,Bex Ivelridge,Enterprise,Partner,125200,Closed lost,lost,Timing,Pipeline,,2026-06-10,2026-11-23,2026-10-15,3,,,,2026-11-23,yes
+OP00559,Malcorfoundry,Xan Gantworth,Enterprise,Outbound,63000,Closed lost,lost,Timing,Pipeline,,2026-06-11,2026-09-04,2026-10-27,0,,,,2026-09-04,yes
+OP00560,Trecorholdings,Tam Orrinhurst,Mid-market,Event,89400,Closed won,won,,Commit,,2026-06-11,2026-08-20,2026-08-09,1,,,,2026-08-20,yes
+OP00561,Venlinsystems,Ines Ivelholt,Enterprise,Outbound,211200,Closed lost,lost,Too small,Pipeline,,2026-06-11,2026-11-14,2026-11-06,1,,,,2026-11-14,yes
+OP00562,Carrlingroup,Tam Orrinhurst,Mid-market,Outbound,40900,Closed lost,lost,Out of scope,Pipeline,,2026-06-11,2026-08-30,2026-08-17,1,,,,2026-08-30,yes
+OP00563,Garmorlogistics,Ines Ivelholt,Enterprise,Outbound,117500,Closed lost,lost,Out of scope,Commit,,2026-06-13,2026-09-27,2026-10-06,0,,,,2026-09-27,yes
+OP00564,Ostcorfoundry,Kiva Nylmore,Mid-market,Event,63000,Closed lost,lost,Timing,Pipeline,,2026-06-13,2026-08-17,2026-08-21,0,,,,2026-08-17,yes
+OP00565,Brockpelfoundry,Tam Gantholt,Mid-market,Outbound,44300,Closed lost,lost,Out of scope,Commit,,2026-06-13,2026-10-28,2026-08-17,2,,,,2026-10-28,yes
+OP00566,Brockbramgroup,Bex Ivelridge,Enterprise,Inbound,92500,Closed won,won,,Commit,,2026-06-14,2026-10-14,2026-10-12,1,,,,2026-10-14,yes
+OP00567,Aldsterholdings,Xan Gantworth,Enterprise,Inbound,173700,Closed lost,lost,Too small,Commit,,2026-06-15,2026-11-11,2026-10-24,1,,,,2026-11-11,yes
+OP00568,Malravholdings,Tam Gantholt,Mid-market,Outbound,45000,Closed lost,lost,Price,Commit,,2026-06-16,2026-09-06,2026-08-20,1,,,,2026-09-06,yes
+OP00569,Aldtretrading,Kiva Nylmore,Mid-market,Partner,81000,Closed lost,lost,Security review,Pipeline,,2026-06-17,2026-08-09,2026-09-07,0,,,,2026-08-09,yes
+OP00570,Fenaldtrading,Tam Orrinhurst,Mid-market,Event,28100,Closed lost,lost,Too small,Commit,,2026-06-18,2026-09-13,2026-08-30,1,,,,2026-09-13,yes
+OP00571,Dalravfoundry,Xan Gantworth,Enterprise,Outbound,74900,Closed won,won,,Commit,,2026-06-18,2026-11-06,2026-10-09,1,,,,2026-11-06,yes
+OP00572,Carrlintrading,Tam Orrinhurst,Mid-market,Outbound,89600,Closed won,won,,Commit,,2026-06-19,2026-08-11,2026-08-24,0,,,,2026-08-11,yes
+OP00573,Brocklinmills,Aster Quenley,Mid-market,Outbound,122500,Closed won,won,,Commit,,2026-06-19,2026-08-17,2026-08-15,1,,,,2026-08-17,yes
+OP00574,Aldmalgroup,Tam Orrinhurst,Mid-market,Partner,43200,Closed lost,lost,Timing,Pipeline,,2026-06-19,2026-09-25,2026-08-14,2,,,,2026-09-25,yes
+OP00575,Dalravindustries,Aster Quenley,Mid-market,Partner,44600,Closed lost,lost,Too small,Commit,,2026-06-20,2026-10-25,2026-09-04,2,,,,2026-10-25,yes
+OP00576,Morwynsystems,Xan Gantworth,Enterprise,Outbound,18400,Closed lost,lost,Security review,Pipeline,,2026-06-20,2026-09-07,2026-11-10,0,,,,2026-09-07,yes
+OP00577,Garhartmills,Lark Gantford,Enterprise,Partner,99900,Discovery,open,,Pipeline,5,2026-06-21,2026-12-06,2026-10-29,1,Technical deep dive,2026-12-04,2026-12-05,2026-11-23,yes
+OP00578,Maltreworks,Lark Gantford,Enterprise,Event,58600,Negotiation,open,,Commit,70,2026-06-22,2026-12-08,2026-10-18,2,,,2026-12-03,2026-11-30,yes
+OP00579,Garmorretail,Bex Heskford,Mid-market,Event,43900,Closed lost,lost,Integration,Commit,,2026-06-22,2026-09-09,2026-09-01,1,,,,2026-09-09,yes
+OP00580,Fendalworks,Bex Heskford,Mid-market,Outbound,128500,Closed lost,lost,No real need,Pipeline,,2026-06-24,2026-10-04,2026-08-28,2,,,,2026-10-04,yes
+OP00581,Garbramtrading,Ines Ivelholt,Enterprise,Event,129000,Closed lost,lost,No decision,Pipeline,,2026-06-24,2026-09-16,2026-11-03,0,,,,2026-09-16,yes
+OP00582,Hartcarrretail,Lark Gantford,Enterprise,Outbound,108500,Closed lost,lost,Out of scope,Pipeline,,2026-06-26,2026-09-05,2026-11-05,0,,,,2026-09-05,yes
+OP00583,Fenaldretail,Tam Gantholt,Mid-market,Partner,115400,Closed lost,lost,Lost to competitor,Pipeline,,2026-06-28,2026-10-02,2026-09-15,1,,,,2026-10-02,yes
+OP00584,Bramwynfoundry,Tam Gantholt,Mid-market,Inbound,103400,Proposal,open,,Best case,55,2026-06-30,2026-12-21,2026-09-12,3,Redlines back to legal,2026-12-09,2026-12-03,2026-11-21,yes
+OP00585,Halostsystems,Tam Gantholt,Mid-market,Outbound,137600,Closed lost,lost,No decision,Commit,,2026-07-03,2026-09-12,2026-09-06,1,,,,2026-09-12,yes
+OP00586,Malwyngroup,Ines Ivelholt,Enterprise,Outbound,125700,Closed lost,lost,Security review,Commit,,2026-07-03,2026-10-29,2026-11-15,0,,,,2026-10-29,yes
+OP00587,Halgarindustries,Tam Orrinhurst,Mid-market,Partner,100400,Closed lost,lost,Lost to competitor,Commit,,2026-07-04,2026-09-24,2026-09-10,1,,,,2026-09-24,yes
+OP00588,Malmorworks,Kiva Nylmore,Mid-market,Outbound,58800,Closed lost,lost,No decision,Pipeline,,2026-07-04,2026-09-12,2026-09-22,0,,,,2026-09-12,yes
+OP00589,Morhalholdings,Bex Heskford,Mid-market,Inbound,102500,Closed lost,lost,No real need,Commit,,2026-07-05,2026-10-22,2026-09-07,3,,,,2026-10-22,yes
+OP00590,Morsterworks,Kiva Nylmore,Mid-market,Inbound,55800,Closed lost,lost,No decision,Pipeline,,2026-07-05,2026-08-22,2026-09-24,0,,,,2026-08-22,yes
+OP00591,Brocklinmills,Aster Quenley,Mid-market,Outbound,75700,Closed won,won,,Commit,,2026-07-06,2026-09-17,2026-09-04,1,,,,2026-09-17,yes
+OP00592,Brocktrefoundry,Ines Ivelholt,Enterprise,Outbound,130900,Closed lost,lost,Integration,Pipeline,,2026-07-08,2026-10-28,2026-11-04,0,,,,2026-10-28,yes
+OP00593,Daltrefoundry,Tam Gantholt,Mid-market,Event,67900,Closed lost,lost,Price,Best case,,2026-07-09,2026-10-18,2026-09-14,1,,,,2026-10-18,yes
+OP00594,Linhallogistics,Lark Gantford,Enterprise,Partner,152400,Contract sent,open,,Commit,90,2026-07-10,2027-01-01,2026-11-23,1,Pricing call with finance,2026-12-05,2026-12-07,2026-11-21,yes
+OP00595,Venbrocktrading,Tam Gantholt,Mid-market,Inbound,68900,Closed won,won,,Commit,,2026-07-10,2026-10-12,2026-09-17,1,,,,2026-10-12,yes
+OP00596,Sterwynretail,Kiva Nylmore,Mid-market,Partner,39200,Closed lost,lost,Out of scope,Pipeline,,2026-07-10,2026-09-24,2026-09-13,1,,,,2026-09-24,yes
+OP00597,Fenmorsystems,Xan Gantworth,Enterprise,Outbound,113400,Closed won,won,,Commit,,2026-07-12,2026-11-25,2026-12-07,0,,,,2026-11-25,yes
+OP00598,Stermalmills,Kiva Nylmore,Mid-market,Outbound,76100,Closed lost,lost,Price,Commit,,2026-07-12,2026-11-04,2026-09-22,2,,,,2026-11-04,yes
+OP00599,Bramwynmills,Bex Ivelridge,Enterprise,Outbound,93200,Closed lost,lost,Integration,Pipeline,,2026-07-13,2026-11-15,2026-11-07,1,,,,2026-11-15,yes
+OP00600,Vensterretail,Aster Quenley,Mid-market,Outbound,120400,Closed lost,lost,Out of scope,Pipeline,,2026-07-14,2026-10-14,2026-09-20,1,,,,2026-10-14,yes
+OP00601,Malravindustries,Aster Quenley,Mid-market,Outbound,90000,Closed won,won,,Commit,,2026-07-14,2026-09-30,2026-09-25,1,,,,2026-09-30,yes
+OP00602,Brammalgroup,Aster Quenley,Mid-market,Outbound,58500,Closed lost,lost,No real need,Best case,,2026-07-14,2026-09-17,2026-09-13,1,,,,2026-09-17,yes
+OP00603,Trebramretail,Bex Ivelridge,Enterprise,Event,64200,Business case,open,,Best case,40,2026-07-14,2026-12-19,2026-11-10,1,Pilot kickoff,2026-12-07,2026-12-02,2026-11-26,yes
+OP00604,Moraldworks,Bex Heskford,Mid-market,Event,79300,Closed lost,lost,No decision,Commit,,2026-07-17,2026-10-30,2026-10-04,1,,,,2026-10-30,yes
+OP00605,Tremalmills,Cato Stavley,Enterprise,Partner,180100,Negotiation,open,,Commit,70,2026-07-18,2026-12-08,2026-10-29,1,Pricing call with finance,2026-12-08,2026-12-04,2026-11-27,yes
+OP00606,Ostcarrtrading,Bex Heskford,Mid-market,Event,100500,Closed lost,lost,Integration,Pipeline,,2026-07-20,2026-09-15,2026-10-05,0,,,,2026-09-15,yes
+OP00607,Halostworks,Ines Ivelholt,Enterprise,Partner,128400,Negotiation,open,,Commit,70,2026-07-22,2026-12-12,2026-12-12,0,Send mutual action plan,2026-12-11,2026-12-08,2026-11-21,yes
+OP00608,Dalvenmills,Bex Heskford,Mid-market,Inbound,20000,Contract sent,open,,Commit,90,2026-07-22,2026-12-01,2026-09-23,3,Send mutual action plan,2026-12-05,2026-12-05,2026-11-23,yes
+OP00609,Wynmorfoundry,Bex Ivelridge,Enterprise,Partner,56500,Negotiation,open,,Commit,70,2026-07-25,2026-12-10,2026-11-04,1,Pricing call with finance,2026-12-12,2026-12-07,2026-10-27,yes
+OP00610,Linmalretail,Tam Gantholt,Mid-market,Partner,24400,Closed lost,lost,Out of scope,Commit,,2026-07-25,2026-10-10,2026-10-08,1,,,,2026-10-10,yes
+OP00611,Trebramretail,Bex Ivelridge,Enterprise,Partner,202500,Contract sent,open,,Commit,90,2026-07-25,2026-12-06,2026-12-06,0,Redlines back to legal,2026-12-11,2026-12-03,2026-11-30,yes
+OP00612,Venhalretail,Aster Quenley,Mid-market,Inbound,88400,Closed won,won,,Commit,,2026-07-26,2026-10-09,2026-10-12,0,,,,2026-10-09,yes
+OP00613,Aldpelmills,Bex Ivelridge,Enterprise,Partner,101800,Solution validation,open,,Pipeline,25,2026-07-27,2026-12-19,2026-12-19,0,Pilot kickoff,2026-12-09,2026-12-03,2026-11-23,yes
+OP00614,Pelcarrtrading,Aster Quenley,Mid-market,Partner,56700,Closed lost,lost,Too small,Best case,,2026-07-27,2026-10-17,2026-10-15,1,,,,2026-10-17,yes
+OP00615,Linfenworks,Kiva Nylmore,Mid-market,Outbound,133000,Closed won,won,,Commit,,2026-07-28,2026-11-21,2026-10-09,2,,,,2026-11-21,yes
+OP00616,Pelgarsystems,Kiva Nylmore,Mid-market,Outbound,53300,Closed lost,lost,No real need,Pipeline,,2026-07-28,2026-09-24,2026-10-16,0,,,,2026-09-24,yes
+OP00617,Ostaldlogistics,Kiva Nylmore,Mid-market,Partner,37700,Closed won,won,,Commit,,2026-07-28,2026-10-31,2026-09-23,3,,,,2026-10-31,yes
+OP00618,Ravhalgroup,Tam Orrinhurst,Mid-market,Outbound,101300,Closed won,won,,Commit,,2026-07-29,2026-11-25,2026-10-14,2,,,,2026-11-25,yes
+OP00619,Pelostmills,Lark Gantford,Enterprise,Inbound,117800,Contract sent,open,,Commit,90,2026-07-29,2026-12-10,2026-12-10,0,Pricing call with finance,2026-12-13,2026-12-06,2026-11-24,yes
+OP00620,Dalfenholdings,Lark Gantford,Enterprise,Outbound,49600,Proposal,open,,Best case,55,2026-07-31,2026-12-21,2026-11-22,1,Send mutual action plan,2026-12-13,2026-12-06,2026-11-26,yes
+OP00621,Ravtremills,Aster Quenley,Mid-market,Inbound,116000,Closed lost,lost,No decision,Commit,,2026-07-31,2026-10-16,2026-10-08,1,,,,2026-10-16,yes
+OP00622,Linravmills,Lark Gantford,Enterprise,Outbound,222600,Closed won,won,,Commit,,2026-07-31,2026-11-26,2026-11-28,0,,,,2026-11-26,yes
+OP00623,Morbramtrading,Xan Gantworth,Enterprise,Inbound,127300,Business case,open,,Best case,40,2026-08-01,2027-02-15,2026-10-31,4,Pilot kickoff,2026-12-11,2026-12-04,2026-11-21,yes
+OP00624,Morravholdings,Tam Orrinhurst,Mid-market,Partner,34100,Closed won,won,,Commit,,2026-08-01,2026-10-16,2026-10-15,1,,,,2026-10-16,yes
+OP00625,Venhaltrading,Cato Stavley,Enterprise,Outbound,73000,Closed lost,lost,Price,Best case,,2026-08-02,2026-10-10,2026-12-12,0,,,,2026-10-10,yes
+OP00626,Bramfensystems,Xan Gantworth,Enterprise,Inbound,128100,Closed lost,lost,Timing,Pipeline,,2026-08-02,2026-11-09,2026-12-04,0,,,,2026-11-09,yes
+OP00627,Venaldmills,Xan Gantworth,Enterprise,Outbound,91500,Business case,open,,Best case,40,2026-08-03,2026-12-15,2026-11-23,1,Pricing call with finance,2026-12-06,2026-12-03,2026-11-21,yes
+OP00628,Pelbrocktrading,Cato Stavley,Enterprise,Inbound,63500,Closed lost,lost,Timing,Pipeline,,2026-08-03,2026-11-08,2026-12-27,0,,,,2026-11-08,yes
+OP00629,Morfenworks,Xan Gantworth,Enterprise,Partner,112000,Contract sent,open,,Commit,90,2026-08-03,2027-01-02,2026-11-29,1,Redlines back to legal,2026-12-04,2026-12-09,2026-11-25,yes
+OP00630,Pelhallogistics,Bex Heskford,Mid-market,Partner,44700,Closed won,won,,Commit,,2026-08-03,2026-11-04,2026-10-10,2,,,,2026-11-04,yes
+OP00631,Bramhartfoundry,Xan Gantworth,Enterprise,Partner,156700,Negotiation,open,,Commit,70,2026-08-04,2026-12-14,2026-12-14,0,Exec sponsor meeting,2026-12-12,2026-12-05,2026-11-25,yes
+OP00632,Morravsystems,Xan Gantworth,Enterprise,Partner,157200,Proposal,open,,Best case,55,2026-08-05,2026-12-07,2026-12-07,0,Pricing call with finance,2026-12-14,2026-12-05,2026-11-29,yes
+OP00633,Carrvensystems,Lark Gantford,Enterprise,Event,43800,Closed lost,lost,Security review,Commit,,2026-08-06,2026-11-11,2026-12-02,0,,,,2026-11-11,yes
+OP00634,Bramcarrmills,Cato Stavley,Enterprise,Inbound,96200,Business case,open,,Best case,40,2026-08-07,2026-12-16,2026-12-16,0,Redlines back to legal,2026-12-06,2026-12-08,2026-11-27,yes
+OP00635,Pelwyntrading,Bex Heskford,Mid-market,Event,60200,Closed lost,lost,Integration,Pipeline,,2026-08-08,2026-11-08,2026-10-21,1,,,,2026-11-08,yes
+OP00636,Trefenmills,Kiva Nylmore,Mid-market,Outbound,21400,Closed lost,lost,No real need,Commit,,2026-08-11,2026-10-15,2026-10-17,0,,,,2026-10-15,yes
+OP00637,Linwyngroup,Cato Stavley,Enterprise,Outbound,54700,Proposal,open,,Best case,55,2026-08-12,2026-12-22,2026-12-22,0,Technical deep dive,2026-12-01,2026-12-05,2026-11-26,yes
+OP00638,Corhallogistics,Tam Orrinhurst,Mid-market,Partner,90800,Closed won,won,,Commit,,2026-08-12,2026-10-03,2026-10-19,0,,,,2026-10-03,yes
+OP00639,Ostgarsystems,Xan Gantworth,Enterprise,Partner,105400,Discovery,open,,Pipeline,5,2026-08-12,2026-12-30,2026-12-30,0,Pricing call with finance,2026-12-14,2026-12-09,2026-11-26,yes
+OP00640,Garcorholdings,Bex Heskford,Mid-market,Outbound,64300,Closed lost,lost,Timing,Commit,,2026-08-13,2026-10-21,2026-10-30,0,,,,2026-10-21,yes
+OP00641,Cortreretail,Aster Quenley,Mid-market,Inbound,46500,Closed lost,lost,Security review,Commit,,2026-08-13,2026-10-26,2026-10-11,1,,,,2026-10-26,yes
+OP00642,Pelbrockworks,Ines Ivelholt,Enterprise,Inbound,54800,Closed lost,lost,Price,Pipeline,,2026-08-13,2026-10-09,2027-01-07,0,,,,2026-10-09,yes
+OP00643,Lintreworks,Cato Stavley,Enterprise,Outbound,161900,Business case,open,,Best case,40,2026-08-13,2026-12-31,2026-12-31,0,Send mutual action plan,2026-12-11,2026-12-01,2026-11-25,yes
+OP00644,Venhaltrading,Cato Stavley,Enterprise,Inbound,114000,Proposal,open,,Best case,55,2026-08-14,2026-12-20,2026-11-24,1,Pilot kickoff,2026-12-07,2026-12-03,2026-11-21,yes
+OP00645,Linfenworks,Kiva Nylmore,Mid-market,Outbound,121900,Negotiation,open,,Commit,70,2026-08-14,2027-01-01,2026-10-23,2,Security questionnaire,2026-12-03,2026-12-04,2026-11-28,yes
+OP00646,Aldcarrholdings,Cato Stavley,Enterprise,Partner,38100,Business case,open,,Best case,40,2026-08-14,2027-01-08,2027-01-08,0,Send mutual action plan,2026-12-08,2026-12-09,2026-11-23,yes
+OP00647,Hartmorsystems,Bex Heskford,Mid-market,Outbound,74700,Closed won,won,,Commit,,2026-08-14,2026-11-18,2026-11-01,1,,,,2026-11-18,yes
+OP00648,Brockfenretail,Cato Stavley,Enterprise,Outbound,147500,Closed lost,lost,Security review,Best case,,2026-08-15,2026-11-18,2027-01-10,0,,,,2026-11-18,yes
+OP00649,Halcorretail,Cato Stavley,Enterprise,Inbound,172200,Proposal,open,,Best case,55,2026-08-16,2026-12-14,2026-12-14,0,Technical deep dive,2026-12-14,2026-12-08,2026-11-22,yes
+OP00650,Morfenworks,Xan Gantworth,Enterprise,Outbound,56100,Solution validation,open,,Pipeline,25,2026-08-16,2026-10-16,2026-10-16,0,Exec sponsor meeting,2026-12-05,2026-12-02,2026-11-27,yes
+OP00651,Venaldsystems,Kiva Nylmore,Mid-market,Outbound,168000,Contract sent,open,,Commit,90,2026-08-22,2026-12-31,2026-10-27,2,Send mutual action plan,2026-12-11,2026-12-08,2026-11-24,yes
+OP00652,Sterhartsystems,Kiva Nylmore,Mid-market,Inbound,41400,Closed lost,lost,Too small,Commit,,2026-08-22,2026-10-17,2026-10-25,0,,,,2026-10-17,yes
+OP00653,Venaldsystems,Kiva Nylmore,Mid-market,Outbound,88500,Closed won,won,,Commit,,2026-08-23,2026-10-31,2026-11-10,0,,,,2026-10-31,yes
+OP00654,Wynravfoundry,Tam Gantholt,Mid-market,Outbound,80300,Closed won,won,,Commit,,2026-08-24,2026-10-18,2026-10-30,0,,,,2026-10-18,yes
+OP00655,Pelbrockworks,Ines Ivelholt,Enterprise,Outbound,57000,Negotiation,open,,Commit,70,2026-08-26,2026-12-17,2026-12-17,0,Technical deep dive,2026-12-05,2026-12-04,2026-10-29,yes
+OP00656,Wynhalindustries,Kiva Nylmore,Mid-market,Inbound,22400,Discovery,open,,Pipeline,5,2026-08-27,2026-10-06,2026-10-06,0,Exec sponsor meeting,2026-12-04,2026-12-09,2026-11-28,yes
+OP00657,Ravwyntrading,Bex Heskford,Mid-market,Inbound,173200,Closed lost,lost,Out of scope,Pipeline,,2026-08-28,2026-10-23,2026-10-28,0,,,,2026-10-23,yes
+OP00658,Wynostmills,Kiva Nylmore,Mid-market,Outbound,66800,Closed lost,lost,Too small,Pipeline,,2026-08-28,2026-11-05,2026-11-18,0,,,,2026-11-05,yes
+OP00659,Venhalretail,Aster Quenley,Mid-market,Inbound,36400,Closed lost,lost,Lost to competitor,Commit,,2026-08-29,2026-10-25,2026-10-31,0,,,,2026-10-25,yes
+OP00660,Fenbramholdings,Aster Quenley,Mid-market,Inbound,18800,Closed lost,lost,Price,Pipeline,,2026-09-02,2026-11-19,2026-11-02,1,,,,2026-11-19,yes
+OP00661,Trewynlogistics,Aster Quenley,Mid-market,Event,25500,Closed lost,lost,Out of scope,Commit,,2026-09-03,2026-10-08,2026-11-03,0,,,,2026-10-08,yes
+OP00662,Bramlinholdings,Tam Orrinhurst,Mid-market,Event,76600,Closed lost,lost,No real need,Commit,,2026-09-05,2026-10-27,2026-11-24,0,,,,2026-10-27,yes
+OP00663,Bramlinholdings,Tam Orrinhurst,Mid-market,Outbound,76500,Contract sent,open,,Commit,90,2026-09-08,2026-12-08,2026-11-13,1,,,2026-12-01,2026-11-30,yes
+OP00664,Venaldmills,Xan Gantworth,Enterprise,Outbound,157400,Business case,open,,Best case,40,2026-09-08,2027-01-05,2027-01-05,0,,,2026-12-10,2026-11-28,yes
+OP00665,Morhartfoundry,Ines Ivelholt,Enterprise,Outbound,106400,Business case,open,,Best case,40,2026-09-09,2027-01-27,2027-01-27,0,Redlines back to legal,2026-12-11,2026-12-03,2026-11-29,yes
+OP00666,Linostfoundry,Kiva Nylmore,Mid-market,Outbound,109300,Negotiation,open,,Commit,70,2026-09-11,2026-12-15,2026-11-25,1,Security questionnaire,2026-12-01,2026-12-05,2026-11-26,yes
+OP00667,Haltresystems,Ines Ivelholt,Enterprise,Inbound,107100,Business case,open,,Best case,40,2026-09-13,2027-01-31,2027-01-31,0,Pricing call with finance,2026-12-07,2026-12-05,2026-11-28,yes
+OP00668,Trebramsystems,Bex Ivelridge,Enterprise,Outbound,60000,Business case,open,,Best case,40,2026-09-13,2026-12-26,2026-12-26,0,Redlines back to legal,2026-12-14,2026-12-04,2026-11-30,yes
+OP00669,Venlintrading,Lark Gantford,Enterprise,Outbound,146200,Contract sent,open,,Commit,90,2026-09-14,2027-01-24,2027-01-24,0,Security questionnaire,2026-12-07,2026-12-04,2026-11-21,yes
+OP00670,Bramtreworks,Cato Stavley,Enterprise,Outbound,207100,Proposal,open,,Best case,55,2026-09-16,2027-01-07,2027-01-07,0,Pricing call with finance,2026-12-09,2026-12-06,2026-11-28,yes
+OP00671,Dalcarrsystems,Kiva Nylmore,Mid-market,Event,33900,Contract sent,open,,Commit,90,2026-09-17,2026-12-15,2026-11-18,1,Send mutual action plan,2026-12-14,2026-12-10,2026-11-26,yes
+OP00672,Ostwynlogistics,Cato Stavley,Enterprise,Partner,211000,Solution validation,open,,Pipeline,25,2026-09-08,2027-02-02,2026-11-07,5,Technical deep dive,2026-12-04,2026-12-08,2026-11-24,yes
+OP00673,Garmalgroup,Cato Stavley,Enterprise,Partner,190800,Discovery,open,,Pipeline,5,2026-09-19,2027-02-05,2027-02-05,0,Redlines back to legal,2026-12-14,2026-12-07,2026-11-24,yes
+OP00674,Halostworks,Ines Ivelholt,Enterprise,Event,88600,Closed lost,lost,Price,Best case,,2026-09-21,2026-11-22,2027-02-09,0,,,,2026-11-22,yes
+OP00675,Trebramtrading,Cato Stavley,Enterprise,Inbound,87800,Business case,open,,Best case,40,2026-09-21,2027-01-23,2027-01-23,0,Security questionnaire,2026-12-08,2026-12-10,2026-11-21,yes
+OP00676,Halhartlogistics,Kiva Nylmore,Mid-market,Outbound,30300,Negotiation,open,,Commit,70,2026-09-21,2026-12-02,2026-12-02,0,Technical deep dive,2026-12-10,2026-12-02,2026-11-26,yes
+OP00677,Mormalindustries,Aster Quenley,Mid-market,Partner,92100,Closed won,won,,Commit,,2026-09-21,2026-11-13,2026-11-24,0,,,,2026-11-13,yes
+OP00678,Halostlogistics,Cato Stavley,Enterprise,Partner,229000,Discovery,open,,Pipeline,5,2026-09-21,2027-01-10,2027-01-10,0,Security questionnaire,2026-12-02,2026-12-10,2026-11-26,yes
+OP00679,Lintreworks,Cato Stavley,Enterprise,Outbound,81300,Discovery,open,,Pipeline,5,2026-09-22,2027-02-07,2027-02-07,0,Technical deep dive,2026-12-03,2026-12-04,2026-11-30,yes
+OP00680,Halmalfoundry,Xan Gantworth,Enterprise,Event,70600,Qualified,open,,Pipeline,15,2026-09-23,2027-01-27,2027-01-27,0,Exec sponsor meeting,2026-12-03,2026-12-06,2026-11-29,yes
+OP00681,Garhalmills,Tam Gantholt,Mid-market,Partner,44200,Discovery,open,,Pipeline,5,2026-09-24,2027-01-06,2026-11-29,1,Pricing call with finance,2026-12-03,2026-12-05,2026-11-24,yes
+OP00682,Hartmorholdings,Tam Orrinhurst,Mid-market,Partner,32200,Proposal,open,,Best case,55,2026-09-26,2026-12-11,2026-12-11,0,Exec sponsor meeting,2026-12-09,2026-12-04,2026-11-25,yes
+OP00683,Wynsterlogistics,Cato Stavley,Enterprise,Outbound,146800,Discovery,open,,Pipeline,5,2026-09-27,2027-01-11,2027-01-11,0,Pricing call with finance,2026-12-14,2026-12-09,2026-11-28,yes
+OP00684,Lincortrading,Bex Heskford,Mid-market,Outbound,95200,Closed lost,lost,No real need,Commit,,2026-09-27,2026-11-20,2026-12-13,0,,,,2026-11-20,yes
+OP00685,Brocktrefoundry,Ines Ivelholt,Enterprise,Partner,198100,Proposal,open,,Best case,55,2026-09-27,2027-02-01,2027-02-01,0,Security questionnaire,2026-12-09,2026-12-04,2026-11-30,yes
+OP00686,Dalpelmills,Lark Gantford,Enterprise,Inbound,268300,Discovery,open,,Pipeline,5,2026-09-27,2027-01-18,2027-01-18,0,Technical deep dive,2026-12-11,2026-12-09,2026-11-22,yes
+OP00687,Hartpelholdings,Tam Gantholt,Mid-market,Inbound,38700,Closed lost,lost,Out of scope,Pipeline,,2026-09-28,2026-11-24,2026-12-05,0,,,,2026-11-24,yes
+OP00688,Ostbramworks,Bex Heskford,Mid-market,Outbound,42800,Proposal,open,,Best case,55,2026-09-28,2026-12-09,2026-12-09,0,Exec sponsor meeting,2026-12-12,2026-12-05,2026-11-21,yes
+OP00689,Trepellogistics,Tam Orrinhurst,Mid-market,Outbound,65200,Discovery,open,,Pipeline,5,2026-09-29,2026-11-30,2026-11-30,0,Redlines back to legal,2026-12-06,2026-12-02,2026-11-26,yes
+OP00690,Ravgartrading,Tam Gantholt,Mid-market,Outbound,35800,Contract sent,open,,Commit,90,2026-09-30,2026-12-01,2026-12-01,0,Security questionnaire,2026-12-01,2026-12-07,2026-10-27,yes
+OP00691,Linvenretail,Cato Stavley,Enterprise,Inbound,91000,Business case,open,,Best case,40,2026-09-30,2027-01-19,2027-01-19,0,Send mutual action plan,2026-12-08,2026-12-07,2026-11-22,yes
+OP00692,Bramvenlogistics,Cato Stavley,Enterprise,Outbound,186300,Solution validation,open,,Pipeline,25,2026-10-01,2027-01-29,2027-01-29,0,Redlines back to legal,2026-12-03,2026-12-01,2026-11-23,yes
+OP00693,Stermaltrading,Lark Gantford,Enterprise,Partner,56900,Qualified,open,,Pipeline,15,2026-10-01,2027-02-02,2027-02-02,0,Security questionnaire,2026-12-11,2026-12-03,2026-11-26,yes
+OP00694,Osttresystems,Ines Ivelholt,Enterprise,Outbound,56300,Proposal,open,,Best case,55,2026-10-01,2027-02-20,2027-02-20,0,Pricing call with finance,2026-12-08,2026-12-03,2026-11-30,yes
+OP00695,Hartdaltrading,Tam Gantholt,Mid-market,Outbound,69600,Discovery,open,,Pipeline,5,2026-10-03,2026-12-17,2026-12-17,0,Redlines back to legal,2026-12-08,2026-12-01,2026-11-30,yes
+OP00696,Ostmalmills,Lark Gantford,Enterprise,Inbound,70900,Solution validation,open,,Pipeline,25,2026-10-04,2027-02-19,2027-02-19,0,Security questionnaire,2026-12-09,2026-12-08,2026-11-29,yes
+OP00697,Venpelretail,Ines Ivelholt,Enterprise,Partner,43600,Solution validation,open,,Pipeline,25,2026-10-05,2027-01-18,2027-01-18,0,Exec sponsor meeting,2026-12-04,2026-12-08,2026-11-29,yes
+OP00698,Morbrockworks,Bex Ivelridge,Enterprise,Outbound,148900,Qualified,open,,Pipeline,15,2026-10-06,2027-02-05,2027-02-05,0,Pricing call with finance,2026-12-03,2026-12-03,2026-11-28,yes
+OP00699,Wynvenfoundry,Bex Ivelridge,Enterprise,Outbound,118700,Solution validation,open,,Pipeline,25,2026-10-07,2027-02-16,2027-02-16,0,Security questionnaire,2026-12-07,2026-12-01,2026-11-30,yes
+OP00700,Fenbramlogistics,Kiva Nylmore,Mid-market,Outbound,28800,Qualified,open,,Pipeline,15,2026-10-08,2026-12-13,2026-12-13,0,Technical deep dive,2026-12-02,2026-12-10,2026-11-28,yes
+OP00701,Corbrocktrading,Ines Ivelholt,Enterprise,Outbound,154400,Solution validation,open,,Pipeline,25,2026-08-24,2027-02-11,2026-10-23,3,Pilot kickoff,2026-12-14,2026-12-05,2026-11-21,yes
+OP00702,Hartbramretail,Ines Ivelholt,Enterprise,Partner,241300,Solution validation,open,,Pipeline,25,2026-08-23,2027-01-30,2026-10-22,3,Pricing call with finance,2026-12-14,2026-12-07,2026-11-28,yes
+OP00703,Lincorlogistics,Kiva Nylmore,Mid-market,Inbound,43400,Business case,open,,Best case,40,2026-10-10,2026-12-22,2026-12-22,0,Technical deep dive,2026-12-08,2026-12-03,2026-11-27,yes
+OP00704,Ravhartretail,Aster Quenley,Mid-market,Inbound,78200,Closed lost,lost,Lost to competitor,Pipeline,,2026-10-11,2026-11-12,2026-12-14,0,,,,2026-11-12,yes
+OP00705,Trefenmills,Kiva Nylmore,Mid-market,Inbound,55400,Negotiation,open,,Commit,70,2026-10-12,2027-01-01,2027-01-01,0,,,2026-12-03,2026-11-24,yes
+OP00706,Garlinmills,Xan Gantworth,Enterprise,Event,149300,Discovery,open,,Pipeline,5,2026-10-13,2027-02-08,2027-02-08,0,Pilot kickoff,2026-12-10,2026-12-05,2026-11-21,yes
+OP00707,Brockpelworks,Tam Orrinhurst,Mid-market,Partner,27600,Discovery,open,,Pipeline,5,2026-10-13,2026-12-10,2026-12-10,0,Redlines back to legal,2026-12-05,2026-12-07,2026-11-28,yes
+OP00708,Carrsterholdings,Tam Gantholt,Mid-market,Outbound,42100,Closed lost,lost,Too small,Commit,,2026-10-14,2026-11-28,2026-12-15,0,,,,2026-11-28,yes
+OP00709,Hartravfoundry,Kiva Nylmore,Mid-market,Inbound,35100,Closed lost,lost,Out of scope,Commit,,2026-10-15,2026-11-23,2027-01-04,0,,,,2026-11-23,yes
+OP00710,Fenmorsystems,Xan Gantworth,Enterprise,Partner,121100,Business case,open,,Best case,40,2026-10-16,2027-02-18,2027-02-18,0,Redlines back to legal,2026-12-05,2026-12-09,2026-11-23,yes
+OP00711,Garwynholdings,Aster Quenley,Mid-market,Outbound,81000,Closed lost,lost,Price,Pipeline,,2026-10-19,2026-11-20,2027-01-08,0,,,,2026-11-20,yes
+OP00712,Brammalretail,Aster Quenley,Mid-market,Inbound,35400,Qualified,open,,Pipeline,15,2026-05-30,2027-01-05,2027-01-05,0,,,,2026-08-10,yes
+OP00713,Trecorholdings,Tam Orrinhurst,Mid-market,Outbound,34200,Proposal,open,,Best case,55,2026-10-19,2026-12-30,2026-12-30,0,Technical deep dive,2026-12-05,2026-12-10,2026-11-24,yes
+OP00714,Brocklinholdings,Bex Ivelridge,Enterprise,Inbound,84300,Discovery,open,,Pipeline,5,2026-10-23,2027-02-09,2027-02-09,0,Exec sponsor meeting,2026-12-03,2026-12-01,2026-11-22,yes
+OP00715,Dalbrockworks,Tam Gantholt,Mid-market,Partner,115100,Discovery,open,,Pipeline,5,2026-10-23,2027-01-06,2027-01-06,0,Pilot kickoff,2026-12-07,2026-12-01,2026-11-28,yes
+OP00716,Fenaldsystems,Kiva Nylmore,Mid-market,Outbound,162000,Discovery,open,,Pipeline,5,2026-10-25,2027-01-10,2027-01-10,0,Technical deep dive,2026-12-10,2026-12-03,2026-11-22,yes
+OP00717,Dalaldmills,Aster Quenley,Mid-market,Event,28000,Proposal,open,,Best case,55,2026-09-08,2027-03-11,2026-11-07,4,Technical deep dive,2026-12-13,2026-12-01,2026-11-25,yes
+OP00718,Hartsterretail,Tam Gantholt,Mid-market,Event,95200,Proposal,open,,Best case,55,2026-10-27,2026-12-28,2026-12-28,0,Pricing call with finance,2026-12-02,2026-12-06,2026-11-28,yes
+OP00719,Carrostmills,Xan Gantworth,Enterprise,Partner,137000,Qualified,open,,Pipeline,15,2026-10-27,2027-03-10,2027-03-10,0,Pricing call with finance,2026-12-06,2026-12-06,2026-11-22,yes
+OP00720,Morhalgroup,Aster Quenley,Mid-market,Outbound,135100,Qualified,open,,Pipeline,15,2026-10-27,2027-01-01,2027-01-01,0,Exec sponsor meeting,2026-12-04,2026-12-05,2026-11-30,yes
+OP00721,Garsterworks,Kiva Nylmore,Mid-market,Outbound,43100,Qualified,open,,Pipeline,15,2026-10-31,2027-01-16,2027-01-16,0,Exec sponsor meeting,2026-12-02,2026-12-02,2026-11-29,yes
+OP00722,Morbramtrading,Xan Gantworth,Enterprise,Inbound,165800,Qualified,open,,Pipeline,15,2026-11-01,2027-03-23,2027-03-23,0,Pricing call with finance,2026-12-09,2026-12-07,2026-11-21,yes
+OP00723,Linostfoundry,Kiva Nylmore,Mid-market,Outbound,124800,Business case,open,,Best case,40,2026-11-01,2026-12-30,2026-12-30,0,Technical deep dive,2026-12-14,2026-12-02,2026-11-27,yes
+OP00724,Peldaltrading,Xan Gantworth,Enterprise,Partner,64100,Solution validation,open,,Pipeline,25,2026-11-01,2027-03-16,2027-03-16,0,Security questionnaire,2026-12-10,2026-12-05,2026-11-30,yes
+OP00725,Aldtregroup,Tam Orrinhurst,Mid-market,Inbound,73800,Solution validation,open,,Pipeline,25,2026-08-08,2027-02-26,2026-10-07,5,Security questionnaire,2026-12-12,2026-12-04,2026-11-24,yes
+OP00726,Hartcorfoundry,Xan Gantworth,Enterprise,Partner,103200,Discovery,open,,Pipeline,5,2026-11-04,2027-03-17,2027-03-17,0,Technical deep dive,2026-12-08,2026-12-01,2026-11-24,yes
+OP00727,Aldtregroup,Tam Orrinhurst,Mid-market,Outbound,59300,Proposal,open,,Best case,55,2026-09-03,2026-10-13,2026-10-13,0,Pricing call with finance,2026-12-08,2026-12-09,2026-11-22,yes
+OP00728,Sterbrockmills,Xan Gantworth,Enterprise,Outbound,82500,Qualified,open,,Pipeline,15,2026-11-05,2027-03-06,2027-03-06,0,Send mutual action plan,2026-12-01,2026-12-02,2026-11-25,yes
+OP00729,Ravmorsystems,Bex Ivelridge,Enterprise,Outbound,46100,Qualified,open,,Pipeline,15,2026-06-07,2027-01-08,2027-01-08,0,,,,2026-08-05,yes
+OP00730,Venostsystems,Bex Ivelridge,Enterprise,Outbound,81500,Qualified,open,,Pipeline,15,2026-11-08,2027-04-02,2027-04-02,0,Technical deep dive,2026-12-10,2026-12-05,2026-11-26,yes
+OP00731,Corgarworks,Xan Gantworth,Enterprise,Inbound,157700,Qualified,open,,Pipeline,15,2026-06-10,2027-01-20,2027-01-20,0,,,,2026-08-15,yes
+OP00732,Trehalholdings,Lark Gantford,Enterprise,Partner,128900,Qualified,open,,Pipeline,15,2026-11-11,2027-03-01,2027-03-01,0,Exec sponsor meeting,2026-12-10,2026-12-05,2026-11-30,yes
+OP00733,Maltreworks,Lark Gantford,Enterprise,Outbound,101200,Qualified,open,,Pipeline,15,2026-11-11,2027-03-27,2027-03-27,0,Send mutual action plan,2026-12-10,2026-12-09,2026-11-28,yes
+OP00734,Fenhartretail,Kiva Nylmore,Mid-market,Outbound,137400,Qualified,open,,Pipeline,15,2026-11-13,2027-01-18,2027-01-18,0,Redlines back to legal,2026-12-09,2026-12-08,2026-11-23,yes
+OP00735,Corfenlogistics,Lark Gantford,Enterprise,Inbound,102800,Discovery,open,,Pipeline,5,2026-11-14,2027-03-31,2027-03-31,0,Exec sponsor meeting,2026-12-04,2026-12-01,2026-11-26,yes
+OP00736,Fenpellogistics,Kiva Nylmore,Mid-market,Outbound,43200,Discovery,open,,Pipeline,5,2026-11-14,2027-01-26,2027-01-26,0,Exec sponsor meeting,2026-12-11,2026-12-04,2026-11-23,yes
+OP00737,Trebrockholdings,Tam Orrinhurst,Mid-market,Inbound,25600,Discovery,open,,Pipeline,5,2026-11-14,2027-01-17,2027-01-17,0,Pilot kickoff,2026-12-01,2026-12-02,2026-11-29,yes
+OP00738,Pelmalworks,Bex Ivelridge,Enterprise,Event,69400,Qualified,open,,Pipeline,15,2026-11-15,2027-04-02,2027-04-02,0,Send mutual action plan,2026-12-09,2026-12-04,2026-11-24,yes
+OP00739,Wynlinworks,Kiva Nylmore,Mid-market,Inbound,66500,Discovery,open,,Pipeline,5,2026-11-17,2027-01-26,2027-01-26,0,Exec sponsor meeting,2026-12-03,2026-12-08,2026-11-26,yes
+OP00740,Pelbrammills,Tam Gantholt,Mid-market,Partner,37100,Discovery,open,,Pipeline,5,2026-10-07,2026-11-16,2026-11-16,0,Pricing call with finance,2026-12-13,2026-12-05,2026-11-28,yes
+OP00741,Sterbrockmills,Xan Gantworth,Enterprise,Inbound,39300,Discovery,open,,Pipeline,5,2026-11-17,2027-04-09,2027-04-09,0,Redlines back to legal,2026-12-14,2026-12-01,2026-11-24,yes
+OP00742,Peltretrading,Kiva Nylmore,Mid-market,Partner,122800,Qualified,open,,Pipeline,15,2026-04-25,2027-02-03,2027-02-03,0,,,,2026-09-12,yes
+OP00743,Fenwynlogistics,Ines Ivelholt,Enterprise,Outbound,205100,Discovery,open,,Pipeline,5,2026-11-21,2027-04-09,2027-04-09,0,Technical deep dive,2026-12-07,2026-12-06,2026-11-29,yes
+OP00744,Morwynsystems,Xan Gantworth,Enterprise,Partner,113500,Discovery,open,,Pipeline,5,2026-11-21,2027-03-20,2027-03-20,0,Send mutual action plan,2026-12-13,2026-12-08,2026-11-27,yes
+OP00745,Venlintrading,Lark Gantford,Enterprise,Outbound,152100,Discovery,open,,Pipeline,5,2026-11-22,2027-03-22,2027-03-22,0,Send mutual action plan,2026-12-08,2026-12-01,2026-11-26,yes
+OP00746,Halravindustries,Bex Heskford,Mid-market,Outbound,46800,Discovery,open,,Pipeline,5,2026-11-23,2027-02-09,2027-02-09,0,Pilot kickoff,2026-12-12,2026-12-03,2026-11-25,yes
+OP00747,Fenravgroup,Bex Heskford,Mid-market,Inbound,166900,Discovery,open,,Pipeline,5,2026-11-23,2027-01-30,2027-01-30,0,Send mutual action plan,2026-12-02,2026-12-10,2026-11-26,yes
+OP00748,Morlintrading,Tam Gantholt,Mid-market,Event,100300,Discovery,open,,Pipeline,5,2026-11-23,2027-02-07,2027-02-07,0,Send mutual action plan,2026-12-11,2026-12-03,2026-11-25,yes
+OP00749,Venlinsystems,Ines Ivelholt,Enterprise,Outbound,191100,Discovery,open,,Pipeline,5,2026-11-23,2027-04-20,2027-04-20,0,Pricing call with finance,2026-12-07,2026-12-04,2026-11-29,yes
+OP00750,Garbrockgroup,Xan Gantworth,Enterprise,Inbound,102000,Discovery,open,,Pipeline,5,2026-11-23,2027-03-20,2027-03-20,0,Pilot kickoff,2026-12-07,2026-12-09,2026-11-25,yes
+OP00751,Halravlogistics,Cato Stavley,Enterprise,Outbound,94800,Discovery,open,,Pipeline,5,2026-11-25,2027-03-11,2027-03-11,0,Technical deep dive,2026-12-14,2026-12-05,2026-11-30,yes
+OP00752,Hartbramsystems,Ines Ivelholt,Enterprise,Outbound,33600,Discovery,open,,Pipeline,5,2026-11-26,2027-03-25,2027-03-25,0,Pilot kickoff,2026-12-10,2026-12-08,2026-11-25,yes
+OP00753,Carrtregroup,Cato Stavley,Enterprise,Outbound,158800,Discovery,open,,Pipeline,5,2026-11-27,2027-04-22,2027-04-22,0,Security questionnaire,2026-12-11,2026-12-01,2026-11-22,yes
+OP00754,Tredalindustries,Lark Gantford,Enterprise,Outbound,221800,Discovery,open,,Pipeline,5,2026-11-27,2027-04-07,2027-04-07,0,Pricing call with finance,2026-12-06,2026-12-08,2026-11-24,yes
+OP00755,Linsterfoundry,Bex Heskford,Mid-market,Event,38100,Discovery,open,,Pipeline,5,2026-11-27,2027-02-03,2027-02-03,0,Exec sponsor meeting,2026-12-01,2026-12-01,2026-11-30,yes
+OP00756,Hartstermills,Bex Ivelridge,Enterprise,Inbound,72500,Discovery,open,,Pipeline,5,2026-11-27,2027-03-13,2027-03-13,0,Exec sponsor meeting,2026-12-07,2026-12-08,2026-11-23,yes
+OP00757,Bramcorlogistics,Lark Gantford,Enterprise,Outbound,215700,Discovery,open,,Pipeline,5,2026-11-28,2027-04-18,2027-04-18,0,Technical deep dive,2026-12-03,2026-12-04,2026-11-24,yes
+OP00758,Harttresystems,Aster Quenley,Mid-market,Outbound,81500,Discovery,open,,Pipeline,5,2026-11-28,2027-02-11,2027-02-11,0,Technical deep dive,2026-12-14,2026-12-09,2026-11-27,yes
+OP00759,Osttretrading,Tam Gantholt,Mid-market,Outbound,64600,Discovery,open,,Pipeline,5,2026-11-29,2027-01-24,2027-01-24,0,Security questionnaire,2026-12-12,2026-12-05,2026-11-28,yes
+OP00760,Pelhartsystems,Bex Heskford,Mid-market,Inbound,48700,Discovery,open,,Pipeline,5,2026-11-30,2027-02-05,2027-02-05,0,Send mutual action plan,2026-12-11,2026-12-03,2026-11-27,yes
