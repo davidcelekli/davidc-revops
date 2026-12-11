@@ -36,3 +36,21 @@ https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-comple
 | Net new ARR = new + expansion − contraction − churn = ending − starting ARR | Net new ARR definition [practitioner] | Kellogg, "The first three slides of a SaaS board deck", Kellblog, 2020: https://www.kellblog.com/the-first-three-slides-of-a-saas-board-deck-with-company-key-metrics/ |
 | Magic number (ARR version); burn multiple, undefined at or below zero | Magic number and burn multiple definitions [practitioner] | Sacks, "The SaaS Metrics That Matter", 2021: https://sacks.substack.com/p/the-saas-metrics-that-matter ; Sacks, "The Burn Multiple", 2020: https://sacks.substack.com/p/the-burn-multiple-51a7e43cb200 |
 | CAC payback (public-company version); Rule of 40 on FCF margin, same window | CAC payback and Rule of 40 definitions [practitioner] | Ball, "Clouded Judgement 10.30.26", 2026-10-30: https://cloudedjudgement.substack.com/p/clouded-judgement-103026-dispelling ; Feld, "The Rule of 40% For a Healthy SaaS Company", 2015-02: https://feld.com/archives/2015/02/rule-40-healthy-saas-company/ |
+
+### Board metrics (added 2026-12-11)
+
+Wiki pages: [reporting and dashboards](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/reporting-dashboards.md) (runway first on the board deck),
+[runway](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/runway.md), [ARR per employee](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/arr-per-employee.md),
+[customer lifetime value](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/customer-lifetime-value.md), [LTV to CAC ratio](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/ltv-to-cac-ratio.md),
+[logo churn rate](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/logo-churn-rate.md).
+
+| Topic | What it supports | Source |
+|---|---|---|
+| Runway = cash ÷ average monthly net burn; runway first in the board deck | runway definition and caveat [practitioner] | Sacks, "The SaaS board meeting", 2021-03-04: https://sacks.substack.com/p/the-saas-board-meeting ; First Round Review, "The case for startups to make radical transparency the top priority" (the $8M / $400K = 20 months example), 2015-06-29: https://review.firstround.com/the-case-for-startups-to-make-radical-transparency-the-top-priority/ ; Graham, "Default alive or default dead?", 2015-10: http://paulgraham.com/aord.html |
+| ARR per employee = ARR ÷ employees at period end | ARR per employee definition [survey] | SaaS Capital, "2026 revenue per employee benchmarks for private SaaS companies", 2026-07-30: https://www.saas-capital.com/blog-posts/revenue-per-employee-benchmarks-for-private-saas-companies/ |
+| LTV is profit over a lifetime set by churn; 12- and 24-month LTV for young companies; revenue LTV is a mistake | LTV definition and the churn-basis gate [practitioner] | a16z, "16 startup metrics", 2015-08-21: https://a16z.com/16-startup-metrics/ ; Cohen, "Why I don't like the LTV metric", 2013-10-07: https://longform.asmartbear.com/ltv/ |
+| LTV:CAC = LTV ÷ CAC, same group and period; the 3:1 guideline; untrustworthy LTV makes the ratio untrustworthy | LTV:CAC definition and caveat [practitioner] | Skok, "SaaS metrics 2.0", For Entrepreneurs: https://www.forentrepreneurs.com/saas-metrics-2/ ; Tunguz, "The false confidence of the LTV/CAC ratio", 2017-11-09: https://tomtunguz.com/challenge-of-cac-ltv/ |
+| Logo churn: accounts at the start that churned; joiners left out; count at contract end, not notice | logo churn definition and caveat [practitioner] | Kellogg, "A fresh look at how to measure SaaS churn rates", Kellblog, 2016-12-27: https://kellblog.com/2016/12/27/a-fresh-look-at-how-to-measure-saas-churn-rates |
+
+The churn-basis gate (LTV and LTV:CAC are PARTIAL without one) is this pack's reading of the sources'
+point that LTV moves with every input and can't be read without its churn assumption [pack default].

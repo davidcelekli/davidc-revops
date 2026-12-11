@@ -1,0 +1,29 @@
+contract_id,account,owner,renewal_date,currency,pricing,commitment,consumed,consumed_pct,term_elapsed_pct,burn_ratio,daily_rate,projected_run_out,flag,what
+HM-2027,Orleton,Chloe Park,2027-06-01,USD,usage commitment,34000,26718.53,78.6,75.1,1.05,50.08,2027-04-25,Early renewal,"burn ratio 1.05; at the last 3 months' pace the commitment runs out 2027-04-25, 37 days before the renewal: open an early renewal with a bigger commitment before it runs out"
+HM-2001,Halloway,Ana Ruiz,2027-03-01,USD,usage commitment,24000,4500.0,18.8,85.9,0.22,8.24,2033-05-24,Slow burn,"burn ratio 0.22: about 78% of the commitment may go unused; plan adoption now, the renewal may shrink (check rollover terms)"
+HM-2002,Marchetti,Ben Okoro,2027-03-01,USD,usage commitment,26000,4874.94,18.7,85.9,0.22,8.93,2033-05-24,Slow burn,"burn ratio 0.22: about 78% of the commitment may go unused; plan adoption now, the renewal may shrink (check rollover terms)"
+HM-2003,Pellow,Chloe Park,2027-03-01,USD,usage commitment,28000,5250.06,18.8,85.9,0.22,9.62,2033-05-23,Slow burn,"burn ratio 0.22: about 78% of the commitment may go unused; plan adoption now, the renewal may shrink (check rollover terms)"
+HM-2038,Alnmouth,Ben Okoro,2027-06-01,USD,usage commitment,28000,21412.77,76.5,75.1,1.02,39.61,2027-05-16,On pace,burn ratio 1.02
+HM-2039,Bewdley,Chloe Park,2027-06-01,USD,usage commitment,30000,22876.53,76.3,75.1,1.02,41.06,2027-05-23,On pace,burn ratio 1.02
+HM-2040,Cromer,Dev Mehta,2027-06-01,USD,usage commitment,32000,24602.21,76.9,75.1,1.02,44.9,2027-05-14,On pace,burn ratio 1.02
+HM-2017,Eskdale,Ana Ruiz,2027-06-01,USD,usage commitment,28000,21466.92,76.7,75.1,1.02,40.46,2027-05-11,On pace,burn ratio 1.02
+HM-2018,Felsham,Ben Okoro,2027-06-01,USD,usage commitment,30000,23279.75,77.6,75.1,1.03,43.82,2027-05-03,On pace,burn ratio 1.03
+HM-2019,Gisburn,Chloe Park,2027-06-01,USD,usage commitment,32000,24775.49,77.4,75.1,1.03,44.44,2027-05-12,On pace,burn ratio 1.03
+HM-2020,Hexby,Dev Mehta,2027-06-01,USD,usage commitment,34000,25964.65,76.4,75.1,1.02,47.16,2027-05-20,On pace,burn ratio 1.02
+HM-2021,Ilsington,Ana Ruiz,2027-06-01,USD,usage commitment,36000,28028.19,77.9,75.1,1.04,48.51,2027-05-14,On pace,burn ratio 1.04
+HM-2022,Jevington,Ben Okoro,2027-06-01,USD,usage commitment,24000,18411.87,76.7,75.1,1.02,33.67,2027-05-15,On pace,burn ratio 1.02
+HM-2023,Kirkham,Chloe Park,2027-06-01,USD,usage commitment,26000,19966.9,76.8,75.1,1.02,36.08,2027-05-17,On pace,burn ratio 1.02
+HM-2024,Langtoft,Dev Mehta,2027-06-01,USD,usage commitment,28000,21366.5,76.3,75.1,1.02,39.6,2027-05-17,On pace,burn ratio 1.02
+HM-2025,Mawgan,Ana Ruiz,2027-06-01,USD,usage commitment,30000,22921.42,76.4,75.1,1.02,42.5,2027-05-16,On pace,burn ratio 1.02
+HM-2026,Nettleham,Ben Okoro,2027-06-01,USD,usage commitment,32000,24951.21,78.0,75.1,1.04,44.8,2027-05-07,On pace,burn ratio 1.04
+HM-2028,Pentney,Dev Mehta,2027-06-01,USD,usage commitment,36000,27519.07,76.4,75.1,1.02,52.82,2027-05-10,On pace,burn ratio 1.02
+HM-2004,Quarrel Digital,Dev Mehta,2027-06-01,USD,usage commitment,30000,22978.08,76.6,75.1,1.02,43.23,2027-05-12,On pace,burn ratio 1.02
+HM-2029,Quidhampton,Ana Ruiz,2027-06-01,USD,usage commitment,24000,18400.1,76.7,75.1,1.02,32.89,2027-05-20,On pace,burn ratio 1.02
+HM-2030,Rillaton,Ben Okoro,2027-06-01,USD,usage commitment,26000,20090.89,77.3,75.1,1.03,36.95,2027-05-09,On pace,burn ratio 1.03
+HM-2031,Stalham,Chloe Park,2027-06-01,USD,usage commitment,28000,21459.81,76.6,75.1,1.02,39.47,2027-05-15,On pace,burn ratio 1.02
+HM-2032,Tibberton,Dev Mehta,2027-06-01,USD,usage commitment,30000,23003.2,76.7,75.1,1.02,42.75,2027-05-13,On pace,burn ratio 1.02
+HM-2033,Ugthorpe,Ana Ruiz,2027-06-01,USD,usage commitment,32000,24669.5,77.1,75.1,1.03,45.31,2027-05-11,On pace,burn ratio 1.03
+HM-2034,Vowchurch,Ben Okoro,2027-06-01,USD,usage commitment,34000,26202.77,77.1,75.1,1.03,48.6,2027-05-10,On pace,burn ratio 1.03
+HM-2035,Wetwang,Chloe Park,2027-06-01,USD,usage commitment,36000,27516.15,76.4,75.1,1.02,50.95,2027-05-16,On pace,burn ratio 1.02
+HM-2036,Yarpole,Dev Mehta,2027-06-01,USD,usage commitment,24000,18345.86,76.4,75.1,1.02,33.54,2027-05-18,On pace,burn ratio 1.02
+HM-2037,Zeals,Ana Ruiz,2027-06-01,USD,usage commitment,26000,20215.2,77.8,75.1,1.04,37.05,2027-05-06,On pace,burn ratio 1.04

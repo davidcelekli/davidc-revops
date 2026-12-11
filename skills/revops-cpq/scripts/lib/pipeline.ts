@@ -7,6 +7,8 @@ import type { Refused } from "./approvals.ts";
 import { bindingProblem, checkApprovals } from "./approvals.ts";
 import type { LintConfig, LintScope } from "./lint.ts";
 import { DEFAULT_LINT, lintText, partiesOf, readLintConfig, scopeOf } from "./lint.ts";
+import type { Turnaround } from "./policy.ts";
+import { approvalTurnaround, earlyDiscountWarnings, NO_POLICY, opportunityProblems, readPolicy } from "./policy.ts";
 import { array, date, InputError, object, text } from "./check.ts";
 import { checkCatalogue, hygieneReport } from "./hygiene.ts";
 import type { Catalogue, RuleSet } from "./inputs.ts";
@@ -164,6 +166,11 @@ export interface PricedFile {
   lint_warnings: string[];
   /** What quote lint covered (lint.ts): all, no_essentials (the template is not on require_for) or not_run. */
   lint_scope: LintScope;
+  /** The CRM opportunity and its stage, only when the quote names them. */
+  opportunity_id?: string;
+  opportunity_stage?: string;
+  /** Business hours from request to decision for each approval with a time on it (policy.ts); absent when none has. */
+  approval_turnaround?: Turnaround[];
 }
 
 const statusOf = (pending: readonly unknown[], missing: readonly unknown[], problems: readonly unknown[]): PricedFile["status"] =>
@@ -214,8 +221,9 @@ function lintBody(body: string, quote: Quote, template: string, config: LintConf
   return lintText(body, { template, parties: partiesOf(quote), config });
 }
 
-export function price(options: { catalogue: string; rules: string; quote: string; changes?: string; lint?: string; out: string }): Record<string, unknown> {
+export function price(options: { catalogue: string; rules: string; quote: string; changes?: string; lint?: string; policy?: string; out: string }): Record<string, unknown> {
   const lintConfig = options.lint === undefined ? DEFAULT_LINT : readLintConfig(options.lint);
+  const policy = options.policy === undefined ? NO_POLICY : readPolicy(options.policy);
   const catalogue = readCatalogue(options.catalogue);
   const ruleSet = readRules(options.rules);
   let quote = readQuote(readJsonFile(options.quote, "quote"));
@@ -226,6 +234,7 @@ export function price(options: { catalogue: string; rules: string; quote: string
   const engine = priceWith(quote, catalogue, ruleSet);
   quote = engine.quote;
   const { priced, pending } = engine;
+  priced.warnings.push(...earlyDiscountWarnings(quote, priced, catalogue.products, policy));
   const services = servicesOf(priced, catalogue.products);
   const checked = documentCheck(quote, quote.sections ?? template.sections, priced, services);
   // Lint once the body is whole: an unfilled variable is already listed as missing.
@@ -233,11 +242,19 @@ export function price(options: { catalogue: string; rules: string; quote: string
   const lint = linted ?? { errors: [], warnings: [], required_checked: false };
   checked.problems.push(...lint.errors);
   checked.problems.unshift(...priced.blockers);
+  checked.problems.push(...opportunityProblems(quote, policy));
+  const turnaround = approvalTurnaround(quote, policy);
+  // Only what the quote gives: without an opportunity or approval times these keys are absent, so the file is as before.
+  const dealProcess = {
+    ...(quote.opportunity_id === undefined ? {} : { opportunity_id: quote.opportunity_id }),
+    ...(quote.opportunity_stage === undefined ? {} : { opportunity_stage: quote.opportunity_stage }),
+    ...(turnaround.length === 0 ? {} : { approval_turnaround: turnaround }),
+  };
   const file: PricedFile = {
     format: PRICED_FORMAT, status: statusOf(pending, checked.missing, checked.problems), quote,
     template: { slug: template.slug, name: template.name, roles: template.roles, ...templateSource(quote.template) }, priced, services, approvals_pending: pending,
     missing_values: checked.missing, problems: checked.problems, rules_not_read: ruleSet.problems.map((one) => ({ row: one.row, name: one.name, reason: one.reason })), changes_applied: changes.length,
-    quote_hash: engine.quote_hash, approvals_refused: engine.refused, lint_warnings: lint.warnings, lint_scope: scopeOf(linted),
+    quote_hash: engine.quote_hash, approvals_refused: engine.refused, lint_warnings: lint.warnings, lint_scope: scopeOf(linted), ...dealProcess,
   };
   const dir = outDir(options.out);
   write(dir, "priced_quote.json", `${JSON.stringify(file, null, 2)}\n`);
@@ -248,7 +265,7 @@ export function price(options: { catalogue: string; rules: string; quote: string
     currency: quote.currency, years: priced.years.map((year) => ({ label: year.label, net: year.net })),
     tcv: priced.totals.tcv, acv: priced.totals.acv, effective_discount_percent: priced.totals.effective_discount_percent,
     warnings: priced.warnings.length, problems: checked.problems, rules_skipped: priced.skipped_rules.length, approvals_pending: pending, missing_values: checked.missing, changes_applied: changes.length,
-    quote_hash: engine.quote_hash, approvals_refused: engine.refused, lint_warnings: lint.warnings, lint_scope: file.lint_scope,
+    quote_hash: engine.quote_hash, approvals_refused: engine.refused, lint_warnings: lint.warnings, lint_scope: file.lint_scope, ...dealProcess,
   };
 }
 
@@ -271,8 +288,9 @@ function readPriced(path: string): PricedFile {
   return { ...raw, quote: readQuote(raw.quote, "priced_quote.quote"), services: readServices(raw.services, `${path}: services`) };
 }
 
-export function makeDocument(options: { quote: string; template?: string; lint?: string; out: string }): Record<string, unknown> {
+export function makeDocument(options: { quote: string; template?: string; lint?: string; policy?: string; out: string }): Record<string, unknown> {
   const lintConfig = options.lint === undefined ? DEFAULT_LINT : readLintConfig(options.lint);
+  const policy = options.policy === undefined ? NO_POLICY : readPolicy(options.policy);
   const file = readPriced(options.quote);
   const quote = file.quote;
   // With no --template, the template price.ts recorded (found from any folder), else the quote's own name or path.
@@ -297,6 +315,7 @@ export function makeDocument(options: { quote: string; template?: string; lint?:
     ...undeclared.map((role) => `a signature block names the role ${role}, which the template ${template.slug} does not declare`),
     ...signers.filter((role) => !quote.signatories.some((one) => one.role === role.slug)).map((role) => `the quote names no signatory for the signer role ${role.slug}`),
     ...signers.filter((role) => !checked.body.includes(`[[signature:${role.slug}]]`)).map((role) => `the document has no signature field for the signer role ${role.slug}`),
+    ...opportunityProblems(quote, policy),
   ])];
   const linted = checked.missing.length === 0 && checked.problems.length === 0 ? lintBody(checked.body, quote, template.slug, lintConfig) : null;
   const lint = linted ?? { errors: [], warnings: [], required_checked: false };
@@ -324,6 +343,8 @@ export function makeDocument(options: { quote: string; template?: string; lint?:
     signatories: quote.signatories.filter((one) => template.roles.some((role) => role.slug === one.role)),
     files: { "document.md": sha256(markdown), "document.html": sha256(html), "document.pdf": sha256(pdf.bytes) },
     replaced_characters: pdf.replaced,
+    ...(quote.opportunity_id === undefined ? {} : { opportunity_id: quote.opportunity_id }),
+    ...(quote.opportunity_stage === undefined ? {} : { opportunity_stage: quote.opportunity_stage }),
   };
   const manifestText = serialiseManifest(manifest);
   const dir = outDir(options.out);

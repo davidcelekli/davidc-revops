@@ -1,0 +1,1234 @@
+{
+ "skill": "revops-renewals",
+ "as_of": "2026-12-01",
+ "mode": "pack default",
+ "weights_used": "start",
+ "profile": {
+  "pricing": {
+   "value": "hybrid",
+   "how": "detected: commitments and seat columns"
+  },
+  "motion": {
+   "value": null,
+   "how": "not stated"
+  },
+  "segment": {
+   "value": null,
+   "how": "not stated"
+  },
+  "product": {
+   "value": null,
+   "how": "not stated"
+  }
+ },
+ "business_specifics": {
+  "key_integrations": [],
+  "success_milestones": []
+ },
+ "definition": {
+  "unit": "account",
+  "scale": "0-100",
+  "bands": {
+   "Green": "80-100",
+   "Yellow": "60-80",
+   "Red": "0-60"
+  },
+  "refresh": "each run; keep monthly snapshots so the score can be tested",
+  "not_scored": "accounts paying for fewer than 4 months (left out of the calibration)",
+  "min_coverage": 0.5,
+  "outcome": "churn, or a month's contraction of 20% or more of the account's ARR, read 120 days ahead",
+  "owner_of_definition": "CS operations",
+  "owner_of_actions": "the account's CSM"
+ },
+ "inputs": [
+  {
+   "signal": "usage",
+   "label": "Usage trend (logins this 30 days vs the last)",
+   "group": "Product use",
+   "weight": 30,
+   "fits_profile": true,
+   "in_score": true,
+   "source": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/customer-success.md",
+   "evidence": "operator",
+   "note": "logins are not adoption: count actions tied to the use case where you have them",
+   "scale": "built-in",
+   "direction": "higher is healthier",
+   "share_pct": 25.0
+  },
+  {
+   "signal": "seat_utilisation",
+   "label": "Seat utilisation (seats used / bought)",
+   "group": "Adoption depth",
+   "weight": 25,
+   "fits_profile": true,
+   "in_score": true,
+   "source": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/product-adoption-depth.md",
+   "evidence": "company",
+   "note": "the seat-subscription depth measure; one company counts first value at 10% of licences in use",
+   "scale": "built-in",
+   "direction": "higher is healthier",
+   "share_pct": 20.8
+  },
+  {
+   "signal": "support",
+   "label": "Support load (open tickets)",
+   "group": "Support",
+   "weight": 20,
+   "fits_profile": true,
+   "in_score": true,
+   "source": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/cases/operator-support-tiering-and-health-score.md",
+   "evidence": "operator",
+   "note": "test the direction: engaged customers often file more tickets, and small customers file most of them, so read it by tier (ticket count pointed the wrong way in one simulation)",
+   "scale": "built-in",
+   "direction": "test the direction",
+   "share_pct": 16.7
+  },
+  {
+   "signal": "nps",
+   "label": "Willingness to recommend (NPS answer)",
+   "group": "Sentiment",
+   "weight": 15,
+   "fits_profile": true,
+   "in_score": true,
+   "source": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/customer-success.md",
+   "evidence": "operator",
+   "note": "contested: one investor says NPS is of little use for CS",
+   "scale": "built-in",
+   "direction": "higher is healthier",
+   "share_pct": 12.5
+  },
+  {
+   "signal": "late_payment",
+   "label": "Payment behaviour (days late)",
+   "group": "Commercial",
+   "weight": 10,
+   "fits_profile": true,
+   "in_score": true,
+   "source": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/customer-health-score-spec.md",
+   "evidence": "pack default",
+   "note": "payment overdue; test the direction",
+   "scale": "built-in",
+   "direction": "test the direction",
+   "share_pct": 8.3
+  },
+  {
+   "signal": "champion",
+   "label": "Champion or sponsor still there and active",
+   "group": "Relationship",
+   "weight": 20,
+   "fits_profile": true,
+   "in_score": true,
+   "source": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/customer-success.md",
+   "evidence": "practitioner",
+   "note": "losing the champion is a top churn cause in one investor's view; status is current only, so not tested",
+   "scale": "built-in",
+   "direction": "higher is healthier",
+   "share_pct": 16.7
+  },
+  {
+   "signal": "commitment_burn",
+   "label": "Consumption vs commitment (burn ratio, capped at 1)",
+   "group": "Commercial",
+   "weight": 0,
+   "fits_profile": true,
+   "in_score": false,
+   "source": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/commitment-burn-rate.md",
+   "evidence": "operator",
+   "note": "slow burn is the renewal risk; fast burn is an early-renewal signal, not extra health",
+   "scale": "built-in",
+   "direction": "higher is healthier",
+   "share_pct": 0.0
+  },
+  {
+   "signal": "support_by_tier",
+   "label": "Support load within the account's value tier (open tickets ranked in its third)",
+   "group": "Support",
+   "weight": 0,
+   "fits_profile": true,
+   "in_score": false,
+   "source": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/cases/operator-support-tiering-and-health-score.md",
+   "evidence": "operator",
+   "note": "small customers filed most tickets in the operator case, so tickets are ranked against accounts of similar value; offered beside the plain count with weight 0 until the calibration supports it",
+   "scale": "percentile within tier (annual value thirds)",
+   "direction": "lower",
+   "share_pct": 0.0
+  }
+ ],
+ "flags": [
+  {
+   "kind": "note",
+   "signal": "usage",
+   "text": "logins are not adoption: count actions tied to the use case where you have them"
+  },
+  {
+   "kind": "note",
+   "signal": "commitment_burn",
+   "text": "commitment burn is available and calibrated below, but not in the score: state pricing usage or hybrid in a profile to score it"
+  }
+ ],
+ "bands": [
+  {
+   "band": "Green",
+   "trigger": "none",
+   "action": "normal cadence; look for expansion",
+   "owner": "CSM",
+   "within_days": ""
+  },
+  {
+   "band": "Yellow",
+   "trigger": "entered yellow, or fell 10+ points in 30 days",
+   "action": "extra check-in; review the success plan",
+   "owner": "CSM",
+   "within_days": 14
+  },
+  {
+   "band": "Red",
+   "trigger": "entered red",
+   "action": "risk plan with the manager; executive sponsor call",
+   "owner": "CSM and CS manager",
+   "within_days": 7
+  },
+  {
+   "band": "Any",
+   "trigger": "renewal within 120 days and not green",
+   "action": "add to the renewal risk review",
+   "owner": "renewal owner",
+   "within_days": "weekly"
+  },
+  {
+   "band": "Any (usage)",
+   "trigger": "burn ratio 1.2+ or run-out before renewal",
+   "action": "open the early-renewal talk with a bigger commitment",
+   "owner": "account owner",
+   "within_days": 14
+  }
+ ],
+ "calibration": {
+  "lead_days": 120,
+  "outcome": "churn, or a month's contraction of 20% or more of the account's ARR",
+  "contraction_share": 0.2,
+  "rows": [
+   {
+    "signal": "usage",
+    "accounts": 58,
+    "events": 11,
+    "auc": 0.92,
+    "lift_lowest_third": 2.64,
+    "coin_toss_band": [
+     0.31,
+     0.69
+    ],
+    "verdict": "predicts"
+   },
+   {
+    "signal": "seat_utilisation",
+    "accounts": 58,
+    "events": 11,
+    "auc": 0.9,
+    "lift_lowest_third": 2.64,
+    "coin_toss_band": [
+     0.31,
+     0.69
+    ],
+    "verdict": "predicts"
+   },
+   {
+    "signal": "support",
+    "accounts": 58,
+    "events": 11,
+    "auc": 0.9,
+    "lift_lowest_third": 2.64,
+    "coin_toss_band": [
+     0.31,
+     0.69
+    ],
+    "verdict": "predicts"
+   },
+   {
+    "signal": "nps",
+    "accounts": 58,
+    "events": 11,
+    "auc": 0.92,
+    "lift_lowest_third": 2.64,
+    "coin_toss_band": [
+     0.31,
+     0.69
+    ],
+    "verdict": "predicts"
+   },
+   {
+    "signal": "late_payment",
+    "accounts": 58,
+    "events": 11,
+    "auc": 0.9,
+    "lift_lowest_third": 2.64,
+    "coin_toss_band": [
+     0.31,
+     0.69
+    ],
+    "verdict": "predicts"
+   },
+   {
+    "signal": "champion",
+    "accounts": 0,
+    "events": 0,
+    "auc": null,
+    "lift_lowest_third": null,
+    "verdict": "not tested",
+    "why": "current status only; no dated history"
+   },
+   {
+    "signal": "commitment_burn",
+    "accounts": 2,
+    "events": 0,
+    "auc": null,
+    "lift_lowest_third": null,
+    "coin_toss_band": null,
+    "verdict": "not tested"
+   },
+   {
+    "signal": "support_by_tier",
+    "accounts": 47,
+    "events": 0,
+    "auc": null,
+    "lift_lowest_third": null,
+    "coin_toss_band": null,
+    "verdict": "not tested"
+   }
+  ],
+  "score": {
+   "signal": "whole score",
+   "accounts": 58,
+   "events": 11,
+   "auc": 0.92,
+   "lift_lowest_third": 2.64,
+   "coin_toss_band": [
+    0.31,
+    0.69
+   ],
+   "verdict": "predicts"
+  },
+  "recommended_weights": {
+   "usage": 21,
+   "seat_utilisation": 20,
+   "support": 20,
+   "nps": 21,
+   "late_payment": 20
+  },
+  "small_sample": false,
+  "status": "tested",
+  "events": {
+   "churn": 11
+  },
+  "excluded_unavoidable": 1,
+  "excluded_new": 0,
+  "file_months": [
+   "2025-01",
+   "2026-11"
+  ],
+  "recommendation_note": "Weights in proportion to each signal's AUC above a coin toss (0.5), only for signals that predict; signals that predict nothing, point the wrong way or do not fit the stated profile get 0; current-only signals (champion) and signals with too small a sample of their own keep their start weight. These are in-sample: check them on a later period before trusting them. usage alone (AUC 0.92) does as well as the whole score (AUC 0.92): the simpler rule is the better tool"
+ },
+ "accounts": [
+  {
+   "account": "Pinecrest",
+   "score": 17.0,
+   "coverage": 0.833,
+   "band": "Red",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 11.5,
+    "seat_utilisation": 20.0,
+    "support": 30.0,
+    "nps": 10.0,
+    "late_payment": 10.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Wrenfield",
+   "score": 17.6,
+   "coverage": 0.833,
+   "band": "Red",
+   "as_of": "2025-09-30",
+   "signals": {
+    "usage": 12.4,
+    "seat_utilisation": 21.7,
+    "support": 30.0,
+    "nps": 10.0,
+    "late_payment": 10.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Dunlin Freight",
+   "score": 17.7,
+   "coverage": 0.833,
+   "band": "Red",
+   "as_of": "2026-07-31",
+   "signals": {
+    "usage": 14.7,
+    "seat_utilisation": 19.0,
+    "support": 30.0,
+    "nps": 10.0,
+    "late_payment": 10.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Ambergate",
+   "score": 18.4,
+   "coverage": 0.833,
+   "band": "Red",
+   "as_of": "2026-03-31",
+   "signals": {
+    "usage": 10.9,
+    "seat_utilisation": 26.7,
+    "support": 30.0,
+    "nps": 10.0,
+    "late_payment": 10.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Corrigan Mills",
+   "score": 18.9,
+   "coverage": 0.833,
+   "band": "Red",
+   "as_of": "2026-06-30",
+   "signals": {
+    "usage": 16.5,
+    "seat_utilisation": 22.0,
+    "support": 30.0,
+    "nps": 10.0,
+    "late_payment": 10.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Yarrowby",
+   "score": 20.3,
+   "coverage": 0.833,
+   "band": "Red",
+   "as_of": "2025-10-31",
+   "signals": {
+    "usage": 20.7,
+    "seat_utilisation": 22.5,
+    "support": 30.0,
+    "nps": 10.0,
+    "late_payment": 10.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Vexmoor",
+   "score": 21.2,
+   "coverage": 0.833,
+   "band": "Red",
+   "as_of": "2025-07-31",
+   "signals": {
+    "usage": 22.9,
+    "seat_utilisation": 23.3,
+    "support": 30.0,
+    "nps": 10.0,
+    "late_payment": 10.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Fernhollow",
+   "score": 21.8,
+   "coverage": 0.833,
+   "band": "Red",
+   "as_of": "2026-08-31",
+   "signals": {
+    "usage": 27.6,
+    "seat_utilisation": 20.0,
+    "support": 30.0,
+    "nps": 10.0,
+    "late_payment": 10.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Blythe & Co",
+   "score": 22.4,
+   "coverage": 0.833,
+   "band": "Red",
+   "as_of": "2026-05-31",
+   "signals": {
+    "usage": 21.4,
+    "seat_utilisation": 30.0,
+    "support": 30.0,
+    "nps": 10.0,
+    "late_payment": 10.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Zephyr Lane",
+   "score": 23.7,
+   "coverage": 0.833,
+   "band": "Red",
+   "as_of": "2026-01-31",
+   "signals": {
+    "usage": 23.0,
+    "seat_utilisation": 33.3,
+    "support": 30.0,
+    "nps": 10.0,
+    "late_payment": 10.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Lakemont",
+   "score": 73.0,
+   "coverage": 1.0,
+   "band": "Yellow",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 93.8,
+    "seat_utilisation": 82.0,
+    "support": 100.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": 0.0
+   }
+  },
+  {
+   "account": "Cindermoor",
+   "score": 83.4,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2025-08-31",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 81.7,
+    "support": 70.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Brookvale Data",
+   "score": 83.8,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 83.3,
+    "support": 70.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Quayside",
+   "score": 85.1,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 88.3,
+    "support": 70.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Torwick",
+   "score": 85.5,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 90.0,
+    "support": 70.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Venworth",
+   "score": 85.5,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 90.0,
+    "support": 70.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Tarnby Labs",
+   "score": 85.9,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 91.7,
+    "support": 70.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Belfield",
+   "score": 86.8,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 95.0,
+    "support": 70.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Westmere",
+   "score": 86.8,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 95.0,
+    "support": 70.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Ashlowe Works",
+   "score": 87.2,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 97.0,
+    "support": 70.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Marlow",
+   "score": 89.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 95.0,
+    "support": 100.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": 40.0
+   }
+  },
+  {
+   "account": "Tormere",
+   "score": 89.3,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 99.0,
+    "seat_utilisation": 82.5,
+    "support": 70.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Belley",
+   "score": 89.6,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 82.5,
+    "support": 70.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Fenstone",
+   "score": 89.8,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 83.3,
+    "support": 70.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Gilholm",
+   "score": 90.2,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 85.0,
+    "support": 70.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Tidewell",
+   "score": 90.2,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 85.0,
+    "support": 70.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Umberlane",
+   "score": 90.2,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 85.0,
+    "support": 100.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Glenrock",
+   "score": 91.1,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 88.3,
+    "support": 100.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Jarholm",
+   "score": 91.1,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 88.3,
+    "support": 100.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Ashholm",
+   "score": 91.5,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 90.0,
+    "support": 100.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Dellowmere Metering",
+   "score": 91.5,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 90.0,
+    "support": 70.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Elmstead",
+   "score": 91.5,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 90.0,
+    "support": 70.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Harborview",
+   "score": 91.5,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 90.0,
+    "support": 70.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Merley",
+   "score": 91.5,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 90.0,
+    "support": 70.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Ashgate",
+   "score": 91.8,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 98.9,
+    "seat_utilisation": 92.5,
+    "support": 70.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Drakeshaw",
+   "score": 91.8,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-02-28",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 91.0,
+    "support": 100.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Juniper",
+   "score": 91.8,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 91.0,
+    "support": 100.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Grisedale",
+   "score": 91.9,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-04-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 91.7,
+    "support": 70.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Northgate",
+   "score": 91.9,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 85.0,
+    "support": 100.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": 100.0
+   }
+  },
+  {
+   "account": "Copperfield",
+   "score": 92.3,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 93.3,
+    "support": 70.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Fenbrook",
+   "score": 92.8,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 95.0,
+    "support": 70.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Rowan",
+   "score": 93.2,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 96.7,
+    "support": 70.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Venholm",
+   "score": 93.2,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 96.7,
+    "support": 100.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Kestrel",
+   "score": 93.5,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 98.0,
+    "support": 100.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Fairhaven",
+   "score": 93.9,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 88.0,
+    "seat_utilisation": 90.0,
+    "support": 100.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Dunmore",
+   "score": 94.7,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 98.3,
+    "support": 100.0,
+    "nps": 60.0,
+    "late_payment": 100.0,
+    "champion": 100.0
+   }
+  },
+  {
+   "account": "Dunmere",
+   "score": 96.2,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 85.0,
+    "support": 100.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Kelbrook",
+   "score": 96.2,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 85.0,
+    "support": 100.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Ostfield",
+   "score": 96.2,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 85.0,
+    "support": 100.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Vantage Row",
+   "score": 96.8,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 87.0,
+    "support": 100.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Brisklane",
+   "score": 97.2,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 89.0,
+    "support": 100.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Ostbrook",
+   "score": 97.5,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 90.0,
+    "support": 100.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Ralgate",
+   "score": 97.5,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 90.0,
+    "support": 100.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Torworth",
+   "score": 97.5,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 90.0,
+    "support": 100.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Oakridge",
+   "score": 97.9,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 90.0,
+    "support": 100.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": 100.0
+   }
+  },
+  {
+   "account": "Sundial GmbH",
+   "score": 97.9,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 91.7,
+    "support": 100.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Ivydale",
+   "score": 98.0,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 92.0,
+    "support": 100.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Ivofield",
+   "score": 98.8,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 95.0,
+    "support": 100.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Eastcote",
+   "score": 99.8,
+   "coverage": 0.833,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 99.0,
+    "support": 100.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": null
+   }
+  },
+  {
+   "account": "Alderbank",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "usage": 100.0,
+    "seat_utilisation": 100.0,
+    "support": 100.0,
+    "nps": 100.0,
+    "late_payment": 100.0,
+    "champion": 100.0
+   }
+  }
+ ],
+ "inputs_read": {}
+}

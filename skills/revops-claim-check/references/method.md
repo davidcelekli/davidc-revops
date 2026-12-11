@@ -88,6 +88,10 @@ Checked in this order; the first that applies decides.
      the rows the claim reads (all must agree), a `window` key in a JSON output, or `"window"` in the
      source. Windows are compared after normalising ("TTM", "LTM", "trailing twelve months", "annual"
      are one; "quarterly" and "quarter" are one).
+   - but the metric needs a stated basis (LTV and LTV:CAC: the churn basis behind the lifetime) and neither
+     the data nor the source states one: **PARTIAL** ("no churn basis is stated"). The basis is read from a
+     `basis`, `churn_basis` or `ltv_basis` column (one value across the rows read), the same key in a JSON
+     output, or `"basis"` in the source.
 7. No match: a JSON source for another period is **UNVERIFIED** ("supply data for 2027-Q1"). A file source
    is recomputed for the previous and next period and the same period a year earlier (previous/next
    year for a year claim); a match there is **PARTIAL** naming that period. Otherwise **FALSE**, with the
@@ -105,6 +109,15 @@ Checked in this order; the first that applies decides.
 | CAC payback | prior-period S&M ÷ (net new ARR × gross margin) × 12 months | any |
 | Rule of 40 | ARR growth % + FCF margin %, same trailing 12 months | any |
 | SaaS quick ratio | (new + expansion) ÷ (contraction + churn) | any |
+| runway (cash runway, months of runway) | cash ÷ average monthly net burn, in months | any; caveat: state the burn window and whether undrawn financing is left out; not defined when not burning |
+| ARR per employee (ARR per FTE) | ARR ÷ employees at period end | any; caveat: say whether contractors count |
+| customer lifetime value (LTV, CLV) | gross profit per customer × expected lifetime from churn, or a cohort's gross profit over a fixed 12 or 24 months | any; **needs a stated churn basis**; caveat: profit, not revenue; unstable |
+| LTV to CAC ratio (LTV:CAC, LTV/CAC) | LTV ÷ CAC, same customers, segment and period | any; **needs a stated churn basis**; caveat: say which LTV and which CAC |
+| logo churn rate (logo churn, customer churn) | accounts at the start that churned ÷ accounts at the start; joiners left out | any; caveat: monthly and annual aren't comparable; count at contract end, not on notice |
+
+A metric with a caveat gets a line in `claim_check.md` under "Metric definitions" (formula and caveat), and
+`definition_coverage.caveats` in the summary, only when a claim names it. "Churn" alone is no metric here:
+logo churn and revenue churn differ.
 
 `--definitions definitions.json` adds metrics or overrides these (matched by name or alias). Conflicts
 are grouped by the definition's name, so "NRR 105%" and "net revenue retention 102.5%" for one quarter

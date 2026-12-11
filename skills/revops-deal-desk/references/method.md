@@ -374,7 +374,120 @@ invoice file with no deal ID column means reconciliation is "not assessed".
 `recon_tolerance_pct`, `timing_window_days`, `anniversary_snap_days`, `bunching_window_points` (2),
 `bunching_min_under` (5), `bunching_ratio` (3), `repeat_exception_share` (0.2),
 `repeat_exception_min_deals` (10), `one_time_units` (see One-time fees), `small_sample_n` (30), `double_billing_overlap` (0.5), `credit_match_days` (60),
-`date_order` ("auto"), `fx_rates` ({}; see Currencies).
+`date_order` ("auto"), `fx_rates` ({}; see Currencies). For the optional deal-process inputs (see Deal
+process): `late_stages`, `security_review_late_days` (30), `early_stages`, `quote_order_tolerance_pct`
+(0.5), `business_hours` ([9, 17]), `approval_sla_hours`, `redline_floor` (off), `size_bands`
+([25000, 100000]).
+
+## Deal process (optional inputs)
+
+Five optional inputs, in `scripts/deal_process.py`. Each runs only when given. Without them every
+existing file, summary key and report line is exactly what it was, and none of the keys below enter
+the policy printed in `deal_desk_summary.json` unless your policy sets them. Header-only templates:
+`templates/deal_events.csv`, `templates/quotes.csv`, `templates/signed_orders.csv`,
+`templates/approval_requests.csv`.
+
+### Procurement and security review (`--deal-events`)
+
+One row per event: `deal_id`, `event`, `date`, optional `stage` (the deal's stage when it happened)
+and `segment` (else the deals file's). Event names are read loosely: security review requested and
+completed (words like security, questionnaire, vendor risk, with requested or completed); contract or
+legal sent; a redline round (redline or markup); a returned contract; signed (whole words: signed,
+signature, executed). A returned contract counts as a redline round only when the file has no redline
+events at all, so a team that logs both is not counted twice; `redline_source` says which was used.
+Unrecognised names, undated rows and deals missing from the deals file are counted, not used.
+
+- **Contract cycle time:** signature minus the first contract sent, in calendar days; median and
+  80th percentile, overall and by segment. A signature before the first send is "not assessed". The
+  definition and the percentile follow the wiki's contract cycle time page, whose formula is its own
+  reasoning [pack default]. For scale only: Common Paper's 2024 benchmark of standard templates gives
+  a median of about 3 days for small businesses and 4 for enterprises [vendor]; negotiated contracts
+  take longer.
+- **Security review cycle time:** the first request to the first completion after it, calendar
+  days; median and 80th percentile by segment; open reviews counted apart.
+- **Found late:** a review first asked for at a late stage or `security_review_late_days` (30) days
+  or less before close (the deals file's close date, else the signature; a lost deal's date is not a
+  close, so lost deals are judged by stage only). Late stages: `late_stages`
+  if set, else stage names with commit, contract, legal, closing, signature, procurement or closed
+  in them, after the wiki's late-find rate ("after the deal entered commit or the contract stage").
+  The 30 days are a pack default from GitLab's own buying process: a supplier often takes one to two
+  weeks to complete the questionnaire, then each security, compliance or privacy review takes 4-14
+  days [company]. A stage the words don't match is not called late; only the window applies to it.
+  The late-find rate carries n and a 95% interval.
+- **Redlines:** rounds per contract, the share of contracts with any round, and both by segment.
+  `redline_floor` (off by default): deals with redlines below this annual net value are listed.
+  Published floors: PostHog considers redlines above $20,000 a year and the customer's paper above
+  about $200,000; GitLab makes no changes to standard terms below $25,000 [company].
+
+### Early discounting (`--quotes`)
+
+Quote history: `deal_id`, `stage`, `created`, `discount_pct` (percent or fraction, read as the deals
+file does), optional `quote_id`, `quote_total`, `currency`, `primary`. Per deal, the first quote
+with a discount above 0.05% sets the stage of the first discount. It is an early discount when that
+stage comes before negotiation, the cut Ebsta and Pavilion's 2024 benchmark uses (discount discussed
+before the negotiation stage went with 39% lower win rates; correlational) [vendor]. Stages:
+`early_stages` if set (every other stage is then "negotiation or later"); else words like discovery,
+qualification, demo, evaluation, proof of concept or proposal read as early, and negotiation, commit,
+contract, legal, closing or closed as negotiation or later. Any other name is "not ranked" and listed,
+never guessed. The report gives discount by stage (average, median, maximum) and the win rate and
+average final discount for closed deals with and without an early discount, with intervals and the
+confounding caveat: hard deals can draw both an early discount and a loss.
+
+### Quotes outside the CRM and quote vs order (`--quotes` with `quote_id`, `--orders`)
+
+- **Won deals with no CRM quote:** won deals with no quote row carrying a `quote_id`, with n and an
+  interval. **Quotes with no opportunity:** quote rows with a blank `deal_id`. Both are the signals
+  on the wiki's quotes-outside-the-CRM page [operator].
+- **Quote vs signed order:** the primary quote (marked `primary`, else the latest by `created`, else
+  the last row) against the signed order total. `--orders` is the file `revops-doc-extract`'s
+  `order_row.ts` writes from the order form (`deal_id, order_total, currency, page, source_field,
+  confidence, flags, document`); any CSV with `deal_id` and `order_total` works. A difference above
+  `quote_order_tolerance_pct` (0.5% of the quote total, the same tolerance as the price book check)
+  [pack default], compared in cents so exactly 0.5% is a match, is a possible mismatch, with the
+  document, page and `source_field`. Different currencies, a blank
+  order total (doc-extract's `not_found` or `not_assessed`) or a deal with no CRM quote are "not
+  assessed" with the reason. Compare like with like: a one-year net on the order form against a
+  multi-year quote total is not a mismatch; read `source_field`.
+
+### Deal desk turnaround (`--approval-requests`)
+
+`request_id`, `deal_id`, `level` (the approver or level), `requested_at` (when the request was
+complete), `decided_at`, optional `decision`, `request_type`. Turnaround is business hours between
+them, Monday to Friday, `business_hours` ([9, 17]) [pack default; public holidays are not known].
+Two stamps with offsets are read in the requester's offset; one with an offset and one without is
+"not assessed: mixed time zones"; a decision before the request is "not assessed". Per level: n,
+median, 90th percentile and the share within the service level; the last two weeks of the quarter
+are reported apart. Service level, `approval_sla_hours`: by approver title or rank, default 8
+business hours for rank 1 and 16 for ranks 2 and 3 (one and two business days, the pack's existing
+service levels). GitLab's deal desk targets resolution within 8 hours for a basic quote request up to
+48 for complex ones and a first response within 6 business hours; Sourcegraph's deal desk service
+level is one business day [company]. `revops-cpq` times a single quote's approvals against a flat 8
+hours unless its policy maps roles; give it `{"default": 8, "VP Sales": 16, "CFO": 16}` to judge as this
+skill does. Speed alone rewards rubber-stamping: read it with finance's
+first-pass acceptance (GitLab targets 95%).
+
+### Average discount by band (`--discount-bands`)
+
+Won deals, value-weighted (1 - sum of net / sum of list on each deal's first-year value, one-time fees
+included, the same base as the report's weighted discount) with the median
+deal discount beside it, by deal size (`size_bands` edges on annual list value, [25000, 100000]
+[pack default; PostHog's published discount ladder starts at $25k a year]), segment, the approval
+level the discount needs under the policy, and week of quarter. 100% discounts (trials, credits)
+are left out and counted. With more than one currency, each band is per currency. Written to
+`discount_by_band.csv`. The wiki's average discount by band page sets the cuts; no independent
+benchmark exists for the level.
+
+Wiki pages: [procurement and security review](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/procurement-security-review.md),
+[contract cycle time](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/contract-cycle-time.md),
+[security review cycle time](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/security-review-cycle-time.md),
+[security review found late](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/security-review-found-late.md),
+[redlines on every deal](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/redlines-on-every-deal.md),
+[early discounting](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/early-discounting.md),
+[quotes outside the CRM](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/quotes-outside-the-crm.md),
+[quote-order mismatch](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/quote-order-mismatch.md),
+[deal desk turnaround time](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/deal-desk-turnaround-time.md),
+[quote turnaround time](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/quote-turnaround-time.md),
+[average discount by band](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/average-discount-by-band.md).
 
 ## Shared definitions (identical in revops-deal-desk and revops-cpq)
 
@@ -415,7 +528,8 @@ executive officer.
 
 ## Output safety
 
-`deal_checks.csv`, `reconciliation_exceptions.csv` and `realization.csv` are for review. A text
+`deal_checks.csv`, `reconciliation_exceptions.csv`, `realization.csv` and the optional deal-process
+CSVs are for review. A text
 cell starting with =, +, -, @, a tab or a carriage return gets a leading `'`, so a spreadsheet
 shows it instead of running it as a formula. Numbers, and text that is just a number ("-12.5"),
 are left alone.

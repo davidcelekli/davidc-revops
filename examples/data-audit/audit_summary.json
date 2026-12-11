@@ -273,7 +273,8 @@
       "pending",
       "not specified"
     ],
-    "won_age_percentile": 75,
+    "won_cycle_multiple": 2.0,
+    "won_stage_percentile": 75,
     "min_won_for_age": 5,
     "duplicate_new_days": 30,
     "unmatched_contacts_expected": false,
@@ -571,6 +572,7 @@
   "not_assessed": {},
   "notes": [
     "27 of 78 closed-lost deals (35%) have no real loss reason (blank or a placeholder such as Other or N/A). Win/loss analysis and ICP scoring depend on these.",
+    "No stage history export, so time in stage wasn't compared with the 75th percentile of won deals' time in that stage (RevOps wiki, stale pipeline). Add a stage history export to check it; whole-deal age is not used as a stand-in.",
     "Stage use is measured from each deal's current stage. Stage history would show stages deals skip, which current stage can't."
   ],
   "motion": {
@@ -714,9 +716,14 @@
     }
   ],
   "won_deal_age": {
-    "percentile": 75,
-    "days": 468.25,
-    "won_deals": 52
+    "basis": "median won cycle (created to close)",
+    "multiple": 2.0,
+    "median_days": 329.5,
+    "days": 659.0,
+    "won_deals": 52,
+    "stage_percentile": 75,
+    "stage_history": false,
+    "stage_days": {}
   },
   "merge_groups": {
     "account": 4,

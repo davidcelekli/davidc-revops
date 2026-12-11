@@ -1,0 +1,42 @@
+object,field,label,type,required,created_date,picklist_values,owner,source_system,used_in_reports,description,last_used
+Opportunity,opportunity_id,Opportunity ID,id,true,2022-03-01,,RevOps,CRM,3,Unique opportunity ID,2026-11-27
+Opportunity,opportunity_name,Opportunity Name,text,true,2022-03-01,,RevOps,CRM,3,Account name and deal type,2026-11-27
+Opportunity,account_id,Account,lookup,true,2022-03-01,,RevOps,CRM,3,The account the deal is with,2026-11-27
+Opportunity,owner,Owner,lookup,true,2022-03-01,,Sales Ops,CRM,3,Rep who owns the deal,2026-11-27
+Opportunity,stage,Stage,stage,true,2022-03-01,,Sales Ops,CRM,3,Buyer milestone reached,2026-11-27
+Opportunity,amount,Amount,currency,false,2022-03-01,,Finance,CRM,3,Annual recurring value of the deal,2026-11-27
+Opportunity,close_date,Close Date,date,true,2022-03-01,,Sales Ops,CRM,3,Expected signature date,2026-11-27
+Opportunity,created_date,Created Date,date,true,2022-03-01,,RevOps,CRM system,3,Date the deal was created,2026-11-27
+Opportunity,last_activity_date,Last Activity,date,false,2022-03-01,,RevOps,Email and calendar sync,3,"Last logged email, call or meeting",2026-11-27
+Opportunity,next_step,Next Step,text,false,2022-03-01,,Sales Ops,CRM,3,Next agreed action with the buyer,2026-11-27
+Opportunity,next_step_date,Next Step Date,date,false,2022-03-01,,Sales Ops,CRM,3,Date of the next step,2026-11-27
+Opportunity,push_count,Close Date Push Count,number,false,2022-03-01,,RevOps,Scheduled flow,3,Times the close date moved out,2026-11-27
+Opportunity,lead_source,Lead Source,picklist,false,2022-03-01,Inbound;Outbound;Partner;Event;Webinar;Other,Marketing Ops,CRM,3,First-touch channel,2026-11-27
+Opportunity,type,Type,picklist,false,2022-03-01,New business;Expansion;Renewal,RevOps,CRM,3,"New business, expansion or renewal",2025-06-30
+Opportunity,forecast_category,Forecast Category,picklist,false,2022-03-01,Pipeline;Best case;Commit;Omitted,Sales Ops,CRM,3,,2026-11-27
+Opportunity,economic_buyer,Economic Buyer,text,false,2022-03-01,,,CRM,3,,2026-11-27
+Opportunity,partner_region,Partner Region,text,false,2023-02-01,,,CRM,0,,2023-03-10
+Opportunity,competitor_notes,Competitor Notes,long text,false,2022-06-01,,RevOps,,0,Free-text notes on competitors in the deal,2026-11-27
+Opportunity,renewal_owner,Renewal Owner,lookup,false,2026-10-01,,CS Ops,CRM,0,Who owns the renewal,
+Account,account_id,Account ID,id,true,2022-03-01,,RevOps,CRM,3,The account the deal is with,2026-11-27
+Account,account_name,Account Name,text,true,2022-03-01,,RevOps,CRM,3,Legal or trading name,2026-11-27
+Account,website,Website,url,false,2022-03-01,,RevOps,Enrichment provider,3,"Primary web domain, used to match leads",2026-11-27
+Account,parent_id,Parent Account,lookup,false,2022-03-01,,RevOps,CRM,3,The next account up in the hierarchy,2026-11-27
+Account,owner,Account Owner,lookup,true,2022-03-01,,Sales Ops,CRM,3,Rep who owns the deal,2026-11-27
+Account,country,Billing Country,text,false,2022-03-01,,RevOps,Enrichment provider,3,Country of the billing address,2026-11-27
+Account,industry,Industry,picklist,false,2022-03-01,Fintech;Healthtech;SaaS;Logistics;Manufacturing;E-commerce,RevOps,Enrichment provider,3,Industry from the enrichment provider,2026-11-27
+Account,employees,Employees,number,false,2022-03-01,,RevOps,Enrichment provider,3,Employee count from the enrichment provider,2026-11-27
+Account,legacy_segment,Legacy Segment,picklist,false,2021-01-15,Startups;MM;ENT,,,0,Size band before 2023,2024-05-02
+Contact,contact_id,Contact ID,id,true,2022-03-01,,RevOps,CRM,3,Unique contact ID,2026-11-27
+Contact,email,Email,email,true,2022-03-01,,Marketing Ops,CRM,3,Work email; unique key for the person,2026-11-27
+Contact,first_name,First Name,text,false,2022-03-01,,RevOps,CRM,3,First name,2026-11-27
+Contact,last_name,Last Name,text,true,2022-03-01,,RevOps,CRM,3,Last name,2026-11-27
+Contact,phone,Phone,phone,false,2022-03-01,,RevOps,CRM,3,Direct phone,2026-11-27
+Contact,account_id,Account,lookup,false,2022-03-01,,RevOps,CRM,3,The account the deal is with,2026-11-27
+Contact,owner,Contact Owner,lookup,false,2022-03-01,,RevOps,CRM,3,Rep who owns the deal,2026-11-27
+Contact,title,Title,text,false,2022-03-01,,RevOps,Enrichment provider,3,Job title,2026-01-15
+Account,segment,Segment,picklist,false,2023-04-01,SMB;Mid-market;Enterprise,RevOps,CRM,1,Size band from the ultimate parent,2026-11-20
+Account,shipping_country,Shipping Country,text,false,2023-04-01,,RevOps,CRM,1,Country of the shipping address,2026-11-20
+Account,tier,Partner Tier,picklist,false,2023-04-01,Gold;Silver;Other Partner,RevOps,CRM,1,Partner programme tier,2026-11-20
+Opportunity,competitor,Competitor,text,false,2023-04-01,,RevOps,CRM,1,Main competitor named by the buyer,2026-11-20
+Opportunity,competitor_2,Competitor 2,text,false,2023-04-01,,RevOps,CRM,1,Second competitor named by the buyer,2026-11-20

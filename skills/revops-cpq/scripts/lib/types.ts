@@ -57,7 +57,11 @@ export interface SpecialTerm { heading?: string; text: string }
  * `role` is the approver's title, checked against a limit's approver tiers (else `by` is read for a title). `at` is when it was given; `expires_on` the last quote start date it holds for;
  * `quote_hash` the content hash (price.ts prints it) of the priced quote it saw. Without `quote_hash` it is not bound.
  */
-export interface Approved { year: string; sku: string; discount_percent: string; by: string; role?: string; at?: string; expires_on?: string; quote_hash?: string }
+export interface Approved {
+  year: string; sku: string; discount_percent: string; by: string; role?: string; at?: string; expires_on?: string; quote_hash?: string;
+  /** When approval was asked for and when it was given (ISO date and time): for turnaround only, never hashed or bound. */
+  requested_at?: string; decided_at?: string;
+}
 export interface Signatory { role: string; name: string; email: string; title?: string; label?: string }
 
 export interface Quote {
@@ -79,6 +83,9 @@ export interface Quote {
   sections: Section[] | null;
   approved: Approved[];
   signatories: Signatory[];
+  /** The CRM opportunity this quote belongs to, and its stage when priced (optional; not part of quote_hash). */
+  opportunity_id?: string;
+  opportunity_stage?: string;
 }
 
 /** One line as a pricing table shows it: decimal strings, never floats. */

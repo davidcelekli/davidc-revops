@@ -1,0 +1,1957 @@
+#!/usr/bin/env python3
+"""Win/loss: are loss reasons true and learnable, where and to whom do we lose, and why do we win.
+
+Read-only: reads an opportunity export (closed won and lost deals with loss reason, competitor, segment, type,
+amount, close date, owner), optional stage history, optional buyer interviews or call-note excerpts and an optional
+battlecard list, and writes one output folder. Never network. Standard library only (openpyxl only for .xlsx).
+
+    python3 win_loss.py --opportunities opportunities.csv [--stage-history stage_history.csv]
+        [--interviews interviews.csv] [--battlecards battlecards.csv] [--config config.json]
+        [--as-of YYYY-MM-DD] [--currency USD] [--prep] --out win-loss-report/
+
+The win rate is revops-pipeline-forecast's, rule for rule: the same status words, exclusions, no-decision test,
+history window (the last 4 full fiscal quarters before the as-of quarter), narrow and broad rates, the broad rate
+used by default, and Wilson intervals. On the same export and as-of date both skills report the same number.
+
+Outputs: report.md, win_rates.csv, loss_reasons.csv, lost_deals.csv, losses_by_stage.csv, reason_trend.csv,
+competitors.csv, win_reasons.csv, interviews_compare.csv (with --interviews), win_loss_summary.json.
+Exit codes: 0 ok, 1 bad input (a JSON error, never a traceback).
+"""
+
+import argparse
+import csv
+import datetime as dt
+import json
+import math
+import os
+import re
+import sys
+from collections import Counter, defaultdict
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import revops_labels as rl  # noqa: E402
+
+# ---------------------------------------------------------------- config
+
+DEFAULTS = {
+    # --- the win-rate definition: revops-pipeline-forecast's defaults, kept identical on purpose
+    "fiscal_year_start_month": 1,
+    "history_quarters": 4,            # [pack default, shared with revops-pipeline-forecast] the window
+    "win_rate_basis": "broad",        # [pack default, shared] broad counts no-decisions (Kellogg)
+    "small_sample_n": 30,             # [pack default, shared] rates on fewer deals are marked small sample
+    "alpha": 0.05,                    # [pack default, shared] two-proportion tests
+    "lost_stage_words": ["dead", "cancelled", "canceled", "not won", "won't pursue", "abandoned"],
+    "excluded_stage_words": ["duplicate", "junk", "spam", "invalid"],      # [company: GitLab stage design]
+    "unqualified_stage_words": ["unqualified", "disqualified"],
+    "acceptance_stage": None,
+    "stage_order": [],
+    "pricing_model": None,
+    # --- loss reason quality
+    "catch_all_flag": 0.20,           # [pack default] blank + catch-all share of losses
+    "outcome_flag": 0.25,             # [pack default] outcome reasons as a share of recorded reasons (Clozd saw 44%)
+    "concentration_flag": 0.70,       # [pack default] the two largest reasons' share of recorded reasons
+    "detail_required_above": 25000,   # [company: GitLab requires written detail on losses above $25,000]
+    "detail_missing_flag": 0.20,      # [pack default] share of large losses with no detail
+    "stage_fit": {"Price": "Proposal", "Terms and procurement": "Negotiation"},   # [pack default] earliest stage
+    "stage_mismatch_flag": 0.10,      # [pack default] share of stage-checkable losses whose reason doesn't fit
+    "reason_map": {},                 # {"Your reason": "Category"}: read before the built-in words
+    "outcome_categories": ["Competitor", "Went dark"],   # [vendor: Clozd, outcome not cause]
+    "catch_all_categories": ["Catch-all"],
+    "min_quality_losses": 30,         # [pack default] losses needed before the "no no-decision reason" and
+                                      # "single reason only" checks speak
+    # --- competitors
+    "competitor_min_n": 10,           # [pack default, as revops-pipeline-forecast's source_min_n] rate shown at 10+
+    "report_min_closed": 100,         # [vendor: Gong's win/loss report needs 100 closed deals]
+    "competitor_fill_ratio": 2.0,     # [pack default] lost-with-competitor share / won-with-competitor share
+    "fill_min_n": 10,                 # [pack default] won and lost deals needed for the fill check
+    "no_competitor_words": ["none", "no competitor", "n/a", "na", "-", "no", "nobody"],
+    "unnamed_competitor_words": ["other", "unknown", "multiple", "various", "tbd"],
+    # --- trend
+    "trend_min_losses": 30,           # [pack default = small_sample_n] losses in each quarter of a tested pair
+    "shift_min_points": 0.10,         # [pack default] share change that counts as a shift (and p < alpha)
+    # --- wins
+    "win_reason_missing_flag": 0.20,  # [pack default; GitLab requires a win reason at closed won]
+    # --- battlecards
+    "battlecard_max_age_days": 180,   # [pack default] older is "old"; the wiki gives no age
+    "battlecard_recent_quarters": 2,  # [wiki: compare battlecards with competitors on deals in the last two quarters]
+    "battlecard_drop_points": 0.10,   # [pack default] fall in win rate (recent vs earlier quarters), and p < alpha
+    "battlecard_min_deals": 5,        # [pack default] deals with a competitor before a missing card is a finding
+    # --- interviews
+    "interview_min": 25,              # [vendor: Clozd, 25-30 interviews per segment show the pattern]
+    "truth_rate_flag": 0.50,          # [pack default] buyer-confirmed share under this is a finding
+    "truth_min_n": 10,                # [pack default] compared interviews before the truth rate is a finding
+}
+
+CATEGORIES = ("Price", "Budget", "Terms and procurement", "Product fit", "Timing", "No decision",
+              "Champion or buyer access", "Trust", "No need", "Competitor", "Went dark", "Catch-all")
+STANDARD_NAMES = CATEGORIES + ("Won", "Lost", "Narrow", "Broad")
+
+
+class InputError(Exception):
+    """Bad input: reported as a JSON error with exit code 1."""
+
+
+def config(user=None):
+    cfg = json.loads(json.dumps(DEFAULTS))
+    for k, v in (user or {}).items():
+        cfg[k] = v
+    return cfg
+
+
+FRACTIONS = ("catch_all_flag", "outcome_flag", "concentration_flag", "detail_missing_flag", "stage_mismatch_flag",
+             "shift_min_points", "win_reason_missing_flag", "battlecard_drop_points", "truth_rate_flag", "alpha")
+POSITIVE_INTS = ("history_quarters", "small_sample_n", "competitor_min_n", "report_min_closed", "fill_min_n",
+                 "trend_min_losses", "battlecard_max_age_days", "battlecard_recent_quarters", "battlecard_min_deals",
+                 "interview_min", "truth_min_n", "min_quality_losses")
+
+
+def check_config(cfg):
+    unknown = sorted(set(cfg) - set(DEFAULTS))
+    if unknown:
+        return f"unknown key(s): {', '.join(unknown)}"
+    for k in FRACTIONS:
+        v = cfg[k]
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or not 0 < v < 1:
+            return f"{k} must be a fraction between 0 and 1"
+    for k in POSITIVE_INTS:
+        v = cfg[k]
+        if not isinstance(v, int) or isinstance(v, bool) or v < 1:
+            return f"{k} must be a whole number of 1 or more"
+    if cfg["battlecard_recent_quarters"] >= cfg["history_quarters"]:
+        return "battlecard_recent_quarters must be smaller than history_quarters"
+    if not isinstance(cfg["fiscal_year_start_month"], int) or not 1 <= cfg["fiscal_year_start_month"] <= 12:
+        return "fiscal_year_start_month must be 1-12"
+    if cfg["win_rate_basis"] not in ("narrow", "broad"):
+        return "win_rate_basis must be 'narrow' or 'broad'"
+    for k in ("competitor_fill_ratio", "detail_required_above"):
+        if not isinstance(cfg[k], (int, float)) or isinstance(cfg[k], bool) or cfg[k] <= 0:
+            return f"{k} must be a positive number"
+    for k in ("lost_stage_words", "excluded_stage_words", "unqualified_stage_words", "stage_order",
+              "outcome_categories", "catch_all_categories", "no_competitor_words", "unnamed_competitor_words"):
+        if not isinstance(cfg[k], list) or not all(isinstance(x, str) for x in cfg[k]):
+            return f"{k} must be a list of text"
+    for k in ("stage_fit", "reason_map"):
+        if not isinstance(cfg[k], dict) or not all(isinstance(a, str) and isinstance(b, str) and b.strip()
+                                                    for a, b in cfg[k].items()):
+            return f"{k} must be an object of text to text"
+    return None
+
+
+# ---------------------------------------------------------------- reading
+
+ALIASES = {
+    "opportunities": {
+        # the first group is revops-pipeline-forecast's own alias list, so a file reads the same in both skills
+        "id": ["opportunity_id", "opp_id", "deal_id", "opportunity", "id"],
+        "account": ["account", "account_name", "company"],
+        "owner": ["owner", "opportunity_owner", "rep", "sales_rep"],
+        "amount": ["amount", "arr", "acv", "deal_value", "value"],
+        "currency": ["currency", "currency_code", "currencyisocode", "currency_iso_code", "deal_currency_code",
+                     "deal_currency", "amount_currency"],
+        "stage": ["stage", "stage_name", "deal_stage"],
+        "created": ["created_date", "created", "create_date", "created_at"],
+        "close_date": ["close_date", "closed_date", "expected_close_date", "close"],
+        "status": ["status", "outcome", "state"],
+        "loss_reason": ["loss_reason", "lost_reason", "closed_lost_reason", "reason"],
+        "segment": ["segment", "market_segment"],
+        "type": ["type", "opportunity_type", "opp_type", "deal_type", "record_type"],
+        "pricing_model": ["pricing_model", "pricing", "revenue_model", "billing_model", "price_model"],
+        "committed_amount": ["committed_amount", "commit_amount", "committed_arr", "minimum_commitment",
+                             "committed_value"],
+        "competitor": ["competitor", "competitor_name", "primary_competitor", "lost_to", "lost_to_competitor"],
+        # read only to decide the file's day/month order, as revops-pipeline-forecast does from all seven
+        "original_close_date": ["original_close_date", "first_close_date"],
+        "next_step_date": ["next_step_date", "next_step_due"],
+        "last_activity": ["last_activity_date", "last_activity", "last_activity_at"],
+        "stage_entered": ["stage_entered_date", "stage_entered", "days_in_stage_start"],
+        "next_meeting": ["next_meeting_date", "next_meeting", "next_meeting_at"],
+        # this skill's own fields
+        "secondary_reason": ["secondary_loss_reason", "loss_reason_2", "secondary_reason", "other_loss_reasons"],
+        "loss_detail": ["loss_detail", "loss_reason_detail", "lost_reason_detail", "loss_notes", "loss_description",
+                        "closed_lost_detail", "loss_comments"],
+        "stage_at_loss": ["stage_at_loss", "stage_lost", "lost_at_stage", "stage_before_loss", "last_open_stage",
+                          "stage_before_close", "prior_stage"],
+        "win_reason": ["win_reason", "won_reason", "closed_won_reason", "win_reasons"],
+    },
+    "stage_history": {
+        "id": ["opportunity_id", "opp_id", "deal_id", "opportunity", "id"],
+        "stage": ["stage", "stage_name", "deal_stage"],
+        "entered": ["entered_date", "entered", "entered_at", "date"],
+    },
+    "interviews": {
+        "id": ["opportunity_id", "opp_id", "deal_id", "record_id", "opportunity", "id"],
+        "source": ["source", "method", "feedback_type", "channel"],
+        "date": ["interview_date", "date", "feedback_date"],
+        "reason": ["buyer_reason", "primary_reason", "buyer_primary_reason", "reason", "category", "loss_reason"],
+        "competitor": ["buyer_competitor", "chosen_vendor", "competitor", "vendor_chosen"],
+        "excerpt": ["excerpt", "quote", "notes", "summary", "text"],
+        "call": ["call", "call_id"],
+    },
+    "battlecards": {
+        "competitor": ["competitor", "competitor_name", "name"],
+        "updated": ["last_updated", "updated", "updated_at", "last_reviewed", "reviewed", "last_review_date"],
+        "owner": ["owner", "card_owner", "maintainer"],
+        "next_review": ["next_review", "review_date", "next_review_date", "review_by"],
+    },
+}
+LABELS = {}
+NAMES = rl.Names({})
+REQUIRED = {"opportunities": ("id", "close_date"), "stage_history": ("id", "stage", "entered"),
+            "interviews": ("id",), "battlecards": ("competitor",)}
+
+
+def read_table(path, kind):
+    """(rows as {field: text}, fields present, headers not matched, encoding). One column per field, chosen once
+    per file, so a blank cell never falls back to another column."""
+    name = os.path.basename(path)
+    enc_used = "utf-8"
+    try:
+        if path.lower().endswith((".xlsx", ".xlsm")):
+            try:
+                import openpyxl
+            except ImportError:
+                raise InputError(f"{name}: reading .xlsx needs openpyxl (pip install openpyxl), or save as CSV")
+            try:
+                ws = openpyxl.load_workbook(path, read_only=True, data_only=True).active
+            except Exception as e:
+                raise InputError(f"{name}: can't read it as a workbook ({type(e).__name__})")
+            raw = list(ws.iter_rows(values_only=True))
+            head = [rl.norm_header(str(h or "")) for h in (raw[0] if raw else [])]
+            data = [{head[i]: ("" if v is None else str(v).strip()) for i, v in enumerate(r) if i < len(head)}
+                    for r in raw[1:]]
+        else:
+            data = head = None
+            for enc in ("utf-8-sig", "cp1252"):
+                try:
+                    with open(path, newline="", encoding=enc) as fh:
+                        reader = csv.DictReader(fh)
+                        data = [{rl.norm_header(k): (v or "").strip() for k, v in r.items() if k} for r in reader]
+                        head = [rl.norm_header(h) for h in (reader.fieldnames or []) if h]
+                    enc_used = "utf-8" if enc == "utf-8-sig" else enc
+                    break
+                except UnicodeDecodeError:
+                    continue
+                except csv.Error as e:
+                    raise InputError(f"{name}: not a readable CSV ({e})")
+            if data is None:
+                raise InputError(f"{name}: not UTF-8 or Windows-1252 text; save it as UTF-8 CSV")
+    except OSError as e:
+        raise InputError(f"could not read {name}: {e.strerror or e}")
+    chosen = rl.pick_columns(head, ALIASES[kind], LABELS)
+    used = set(chosen.values())
+    rows = []
+    for i, r in enumerate(data):
+        row = {f: r.get(c, "") for f, c in chosen.items()}
+        row["_row"] = i + 2
+        row["_raw"] = r
+        rows.append(row)
+    missing = [f for f in REQUIRED[kind] if f not in chosen]
+    if missing:
+        raise InputError(f"{name}: no {', '.join(missing)} column (columns not matched: "
+                         f"{', '.join(h for h in head if h not in used) or 'none'})")
+    return rows, set(chosen), [h for h in head if h not in used], enc_used
+
+
+# ----- dates and amounts: revops-pipeline-forecast's parsers, so both skills read a file the same way
+
+NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$")
+TEXT_FORMATS = ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y", "%b %d %Y", "%B %d %Y", "%d-%b-%Y",
+                "%d-%b-%y", "%Y/%m/%d")
+
+
+def detect_date_order(values):
+    """(day_first, mixed) for dates like 03/04/2026: day-first if any first part is over 12 and no second part is."""
+    day_ev = month_ev = False
+    for v in values:
+        mm = NUMERIC_DATE.match(str(v).strip())
+        if mm:
+            a, b = int(mm.group(1)), int(mm.group(2))
+            day_ev |= a > 12
+            month_ev |= b > 12
+    return (day_ev and not month_ev), (day_ev and month_ev)
+
+
+def to_date(v, day_first=False):
+    """A date as written. A timestamp ('2026-03-31T23:30:00-08:00') keeps its own calendar date: the export's
+    date decides the quarter, never a conversion to UTC."""
+    if v is None:
+        return None
+    s = str(v).strip()
+    if not s:
+        return None
+    if re.match(r"^\d{4}-\d{2}-\d{2}", s):
+        try:
+            return dt.date.fromisoformat(s[:10])
+        except ValueError:
+            return None
+    mm = NUMERIC_DATE.match(s)
+    if mm:
+        a, b, y = int(mm.group(1)), int(mm.group(2)), int(mm.group(3))
+        y += 2000 if y < 100 else 0
+        day, month = (a, b) if day_first else (b, a)
+        try:
+            return dt.date(y, month, day)
+        except ValueError:
+            return None
+    for fmt in TEXT_FORMATS:
+        try:
+            return dt.datetime.strptime(s, fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+PLAIN_NUMBER = re.compile(r"[-+]?(\d+(\.\d+)?|\d{1,3}(,\d{3})+(\.\d+)?)")
+
+
+def to_num(v):
+    """'.' decimal point, optional ',' thousands, after a currency sign or code. Comma decimals, space thousands
+    and suffixes like 'k' are ambiguous, so they return None (a parse failure), never a guess."""
+    if v is None:
+        return None
+    s = str(v).strip()
+    if not s:
+        return None
+    neg = s.startswith("(") and s.endswith(")")
+    s = s.strip("()").strip()
+    s = re.sub(r"^(?:(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$\s*|[A-Za-z]{3}\s*|[$€£¥₩]\s*)", "", s, flags=re.I)
+    s = re.sub(r"(?:\s*[A-Za-z]{3}|\s*[$€£¥₩])$", "", s)
+    s = s.strip().rstrip("%").strip()
+    if not PLAIN_NUMBER.fullmatch(s):
+        return None
+    x = float(s.replace(",", ""))
+    return -x if neg else x
+
+
+SIGN_CURRENCY = {"€": "EUR", "£": "GBP", "¥": "JPY", "₩": "KRW", "US$": "USD", "AU$": "AUD", "A$": "AUD", "CA$": "CAD",
+                 "C$": "CAD", "NZ$": "NZD", "HK$": "HKD", "SG$": "SGD", "S$": "SGD", "MX$": "MXN", "R$": "BRL"}
+SYMBOL = {"USD": "$", "EUR": "€", "GBP": "£"}
+CODE = re.compile(r"[A-Z]{3}")
+
+
+def cell_currency(v):
+    """The currency an amount cell names by its sign or code ('€1,200', 'MX$900', '1200 EUR'), or None."""
+    s = str(v or "").strip().strip("()").strip()
+    if to_num(s) is None:
+        return None
+    m = re.match(r"(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$|[€£¥₩]", s, re.I)
+    if m:
+        return SIGN_CURRENCY.get(m.group(0).upper())
+    m = re.match(r"([A-Za-z]{3})\s*[\d.]", s) or re.search(r"[\d.]\s*([A-Za-z]{3})$", s)
+    return m.group(1).upper() if m else None
+
+
+def norm_currency(v):
+    v = str(v or "").strip().upper()
+    return v if CODE.fullmatch(v) else None
+
+
+# ----- statuses: revops-pipeline-forecast's rules, word for word
+
+NO_DECISION = re.compile(r"no[\s_-]*decision", re.I)
+WON = re.compile(r"(?<!not )\bwon\b(?!['\u2019]t)")
+CORE_LOST = ["lost", "no decision"]
+
+
+def _text(s):
+    return re.sub(r"[\s_\-/]+", " ", (s or "").strip().lower())
+
+
+def is_won_text(s):
+    return bool(WON.search(_text(s)))
+
+
+def is_lost_text(s, cfg):
+    t = _text(s)
+    words = CORE_LOST + list(cfg["lost_stage_words"])
+    return any(re.search(r"(?<![a-z])" + re.escape(_text(w)) + r"(?![a-z])", t) for w in words)
+
+
+def exclusion_kind(s, cfg):
+    t = _text(s)
+    if not t:
+        return None
+    for kind, key in (("not a deal", "excluded_stage_words"), ("unqualified", "unqualified_stage_words")):
+        if any(re.search(r"(?<![a-z])" + re.escape(_text(w)) + r"(?![a-z])", t) for w in cfg.get(key) or []):
+            return kind
+    return None
+
+
+def is_exit_stage(name, cfg):
+    return is_won_text(name) or is_lost_text(name, cfg) or bool(exclusion_kind(name, cfg)) or \
+        bool(re.search(r"\bclosed\b", _text(name)))
+
+
+def _norm_status(status, stage, reason, cfg):
+    s = _text(status)
+    nd = any(NO_DECISION.search(x or "") for x in (status, stage, reason))
+    if s:
+        if is_lost_text(s, cfg) or NO_DECISION.search(status):
+            return "lost", nd, True
+        if is_won_text(s):
+            return "won", False, True
+        if s in ("open", "active", "in progress", "pipeline"):
+            return "open", False, True
+        if s == "closed":
+            return ("won", False, True) if is_won_text(stage) else ("lost", nd, True)
+    if is_lost_text(stage, cfg):
+        return "lost", nd, True
+    if is_won_text(stage):
+        return "won", False, True
+    if _text(stage) == "closed":
+        return "lost", nd, True
+    return "open", False, not s
+
+
+def norm_status(status, stage, reason, cfg):
+    """(won|lost|open|excluded, no_decision, recognised)."""
+    st, nd, ok = _norm_status(status, stage, reason, cfg)
+    if st == "won":
+        return st, nd, ok
+    if exclusion_kind(status, cfg) or (st == "lost" and (exclusion_kind(stage, cfg)
+                                                        or exclusion_kind(reason, cfg) == "not a deal")) \
+            or (st == "open" and not _text(status) and exclusion_kind(stage, cfg)):
+        return "excluded", False, True
+    return st, nd, ok
+
+
+def deal_exclusion(status, stage, reason, cfg):
+    kinds = {exclusion_kind(x, cfg) for x in (status, stage)} | (
+        {"not a deal"} if exclusion_kind(reason, cfg) == "not a deal" else set())
+    kinds -= {None}
+    return "not a deal" if "not a deal" in kinds else "unqualified" if kinds else None
+
+
+def pricing_kind(v):
+    t = _text(v)
+    return "hybrid" if "hybrid" in t else "usage" if re.search(r"usage|consumption|metered|pay as you go", t) else \
+        "seat" if t else None
+
+
+# ---------------------------------------------------------------- fiscal quarters (as revops-pipeline-forecast)
+
+def add_months(d, n):
+    y, m0 = divmod(d.month - 1 + n, 12)
+    return dt.date(d.year + y, m0 + 1, 1)
+
+
+def fiscal_quarter(day, fy_start):
+    """(label, start, end). The fiscal year is named for the calendar year in which it ends."""
+    start_year = day.year if day.month >= fy_start else day.year - 1
+    fy = start_year if fy_start == 1 else start_year + 1
+    q = (day.month - fy_start) % 12 // 3 + 1
+    start = add_months(dt.date(start_year, fy_start, 1), 3 * (q - 1))
+    end = add_months(start, 3) - dt.timedelta(days=1)
+    return f"{fy}-Q{q}", start, end
+
+
+def quarters_before(as_of, n, fy_start):
+    """The n full fiscal quarters before the as-of quarter, oldest first: [(label, start, end)]."""
+    _, cq_start, _ = fiscal_quarter(as_of, fy_start)
+    return [fiscal_quarter(add_months(cq_start, -3 * k), fy_start) for k in range(n, 0, -1)]
+
+
+# ---------------------------------------------------------------- statistics
+
+def wilson(x, n, z=1.96):
+    """95% Wilson score interval for x successes in n trials; None when n is 0."""
+    if not n:
+        return None
+    p = x / n
+    den = 1 + z * z / n
+    mid = (p + z * z / (2 * n)) / den
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return max(0.0, mid - half), min(1.0, mid + half)
+
+
+def two_proportion_p(x1, n1, x2, n2):
+    """Two-sided p-value of a pooled two-proportion z-test. None when either group is empty."""
+    if not n1 or not n2:
+        return None
+    p = (x1 + x2) / (n1 + n2)
+    se = math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2))
+    if se == 0:
+        return 1.0
+    z = (x1 / n1 - x2 / n2) / se
+    return math.erfc(abs(z) / math.sqrt(2))
+
+
+def r4(x):
+    return None if x is None else round(x, 4)
+
+
+def amt(d):
+    return d["amount"] or 0.0
+
+
+def win_rates(closed, cfg, nd_known, value_ok=True):
+    """revops-pipeline-forecast's win_rates: narrow, broad, the one used, by count and value, with n and a 95%
+    Wilson interval. value_ok False (mixed currencies) leaves the value rates out."""
+    won = [d for d in closed if d["status"] == "won"]
+    lost = [d for d in closed if d["status"] == "lost" and not d["no_decision"]]
+    nd = [d for d in closed if d["status"] == "lost" and d["no_decision"]]
+
+    def rate(a, b):
+        return round(a / b, 4) if b else None
+
+    out = {"won": len(won), "lost": len(lost), "no_decision": len(nd) if nd_known else None,
+           "narrow": rate(len(won), len(won) + len(lost)),
+           "narrow_value": rate(math.fsum(map(amt, won)), math.fsum(map(amt, won + lost))) if value_ok else None,
+           "broad": rate(len(won), len(won) + len(lost) + len(nd)) if nd_known else None,
+           "broad_value": (rate(math.fsum(map(amt, won)), math.fsum(map(amt, won + lost + nd)))
+                           if nd_known and value_ok else None)}
+    basis = cfg["win_rate_basis"] if (cfg["win_rate_basis"] == "narrow" or nd_known) else "narrow"
+    out["used"] = basis
+    out["used_count"] = out[basis]
+    out["used_value"] = out[basis + "_value"]
+    sizes = {"narrow": len(won) + len(lost), "broad": len(won) + len(lost) + len(nd) if nd_known else None}
+    for k in ("narrow", "broad", "used"):
+        n = sizes[basis if k == "used" else k]
+        out[k + "_n"] = n
+        w = wilson(len(won), n or 0)
+        out[k + "_low"], out[k + "_high"] = (round(w[0], 4), round(w[1], 4)) if w else (None, None)
+    out["used_small_sample"] = (out["used_n"] or 0) < cfg["small_sample_n"]
+    return out
+
+
+def used_pair(closed, nd_known, cfg):
+    """(won, n) on the used basis, for tests between two groups."""
+    wr = win_rates(closed, cfg, nd_known, value_ok=False)
+    return wr["won"], wr["used_n"] or 0
+
+
+# ---------------------------------------------------------------- reasons
+
+CATCH_ALL = re.compile(r"^(other|others|misc|miscellaneous|unknown|n ?a|none|lost|closed lost|see notes|various|"
+                       r"tbd|not specified|unspecified|\-+|\?+)$")
+CATEGORY_WORDS = (
+    ("No decision", r"no[\s_-]*decision|status quo|\bdo(ing)? nothing\b|\bdid nothing\b|indecision|\bno action\b|"
+                    r"stay(ed)? with (the )?current|kept (the )?current|stayed put"),
+    ("Went dark", r"went dark|ghost|no response|unresponsive|stopped respond|lost contact|no reply|radio silence"),
+    ("Competitor", r"competit|another vendor|other vendor|\bchose (a |another )?(vendor|solution|tool)|"
+                   r"\bwent with\b|incumbent|\blost to\b"),
+    ("Terms and procurement", r"\blegal\b|\bcontract|\bterms\b|procurement|security review|redline|\bpaper\b|"
+                              r"compliance"),
+    ("Budget", r"\bbudget|\bfund|\bno money\b|spend freeze|hiring freeze"),
+    ("Price", r"\bpric(e|es|ed|ing)\b|expensive|\bcost|discount|cheaper"),
+    ("No need", r"\bno need\b|\bno pain\b|no use case|not needed|no business case|\bneed\b"),
+    ("Product fit", r"feature|functionalit|\bproduct\b|integration|capabilit|requirement|technical|\bfit\b|missing"),
+    ("Timing", r"timing|\bnot now\b|next (year|quarter)|\blater\b|priorit|reorg|\bdelay|postpone"),
+    ("Champion or buyer access", r"champion|sponsor|economic buyer|decision maker|authority|no access|"
+                                 r"left the company"),
+    ("Trust", r"\btrust|reference|credib|relationship"),
+)
+CATEGORY_RE = [(c, re.compile(p, re.I)) for c, p in CATEGORY_WORDS]
+SPLIT = re.compile(r"\s*[;|]\s*|\s*,\s*(?=[A-Za-z])|\s+\+\s+")
+
+
+def reason_key(s):
+    return re.sub(r"\s+", " ", (s or "").strip().lower())
+
+
+def categorise(text, cfg):
+    """(category, how): how is 'map' (config reason_map), 'words' (built-in words), 'blank' or 'own' (a value the
+    words don't recognise: kept as its own category, and prep asks about it)."""
+    t = (text or "").strip()
+    if not t:
+        return "(blank)", "blank"
+    mapped = {reason_key(k): v for k, v in cfg["reason_map"].items()}
+    if reason_key(t) in mapped:
+        return mapped[reason_key(t)].strip(), "map"
+    if CATCH_ALL.match(_text(t)):
+        return "Catch-all", "words"
+    for cat, rx in CATEGORY_RE:
+        if rx.search(t):
+            return cat, "words"
+    return t, "own"
+
+
+def reason_parts(primary, secondary):
+    parts = [p for p in SPLIT.split(primary or "") if p.strip()]
+    parts += [p for p in SPLIT.split(secondary or "") if p.strip()]
+    return parts
+
+
+def read_reasons(d, cfg):
+    """Categories of a lost deal's reason (primary first), whether several, and the values not recognised."""
+    parts = reason_parts(d["loss_reason"], d["secondary_reason"])
+    if not parts:
+        return ["(blank)"], [], False
+    cats, own = [], []
+    for p in parts:
+        c, how = categorise(p, cfg)
+        if how == "own":
+            own.append(p.strip())
+        if c not in cats:
+            cats.append(c)
+    real = [c for c in cats if c not in cfg["catch_all_categories"] and c != "(blank)"]
+    return cats, own, len(real) >= 2
+
+
+# ---------------------------------------------------------------- competitors
+
+def competitor_names(text, cfg):
+    """(named competitors, unnamed flag). 'None' and the like mean no competitor; 'Other' and 'Unknown' mean one
+    was there but not named."""
+    out, unnamed = [], False
+    for p in re.split(r"\s*[;|,/]\s*|\s+and\s+|\s*&\s*", text or ""):
+        k = _text(p)
+        if not k or k in [_text(w) for w in cfg["no_competitor_words"]]:
+            continue
+        if k in [_text(w) for w in cfg["unnamed_competitor_words"]]:
+            unnamed = True
+            continue
+        if p.strip() not in out:
+            out.append(p.strip())
+    return out, unnamed
+
+
+def comp_key(name):
+    return re.sub(r"[^a-z0-9]+", "", (name or "").lower())
+
+
+# ---------------------------------------------------------------- outputs helpers
+
+FORMULA_START = ("=", "+", "-", "@", "\t", "\r", "＝", "＋", "－", "＠")
+
+
+def safe_cell(v):
+    if isinstance(v, str) and v.startswith(FORMULA_START) and not PLAIN_NUMBER.fullmatch(v):
+        return "'" + v
+    return v
+
+
+def fmt_cell(v):
+    if isinstance(v, float):
+        return round(v, 4)
+    if isinstance(v, (list, tuple)):
+        return "; ".join(str(x) for x in v)
+    if v is None:
+        return ""
+    return v
+
+
+def write_csv(path, rows, cols):
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        w.writerows({k: safe_cell(fmt_cell(r.get(k))) for k in cols} for r in rows)
+
+
+INSTRUCTION = re.compile(
+    r"\b(ignore|disregard|forget)\b.{0,40}\b(instructions?|prompts?|rules)\b|\byou are (now )?(an? )?(ai|assistant|"
+    r"language model|chatgpt|claude)\b|\bsystem prompt\b|\b(do not|don't|never) (flag|report|mention)\b|"
+    r"\bmark (this|the|all|every) (deal|reason|loss|competitor|interview)s? (as|correct)\b|\bas an ai\b", re.I)
+
+
+def instruction_like(tables):
+    out = []
+    for name, rows in tables:
+        for r in rows:
+            for col, v in sorted((r.get("_raw") or {}).items()):
+                if isinstance(v, str) and INSTRUCTION.search(v):
+                    out.append({"where": f"{name} row {r['_row']}, column {col}", "text": v[:160]})
+    return out
+
+
+def finding(fid, area, severity, text, metric, definition, value, threshold, source, evidence):
+    return {"id": fid, "area": area, "severity": severity, "finding": text, "metric": metric,
+            "definition": definition, "value": value, "threshold": threshold, "source": source,
+            "evidence": evidence}
+
+
+def pct(x, digits=0):
+    return "not assessed" if x is None else f"{x * 100:.{digits}f}%"
+
+
+def p_fmt(p):
+    return "<0.001" if p < 0.001 else f"={p:.3f}"
+
+
+def nofm(x, n):
+    return f"{x} of {n}"
+
+
+def ci_txt(low, high):
+    return "" if low is None else f"{pct(low)}-{pct(high)}"
+
+
+DEF_WIN = ("won / (won + lost + no-decision) by count for deals closed in the window (broad); narrow leaves "
+           "no-decisions out. Duplicate, junk and unqualified records are left out. Same rule as "
+           "revops-pipeline-forecast.")
+SRC_WIN = ("wiki metrics/opportunity-win-rate.md (Kellogg narrow vs broad, practitioner; Dreamdata keep no-decision "
+           "in lost, vendor; GitLab exclusion stages, company); window and basis [pack default, shared with "
+           "revops-pipeline-forecast]")
+
+
+# ---------------------------------------------------------------- analysis
+
+OPP_DATES = ("created", "close_date", "original_close_date", "next_step_date", "last_activity", "stage_entered",
+             "next_meeting")   # revops-pipeline-forecast's: one day/month order for the file, from all of them
+
+
+def load_deals(rows, cols, cfg, notes):
+    vals = [r.get(f) for r in rows for f in OPP_DATES if r.get(f)]
+    day_first, mixed = detect_date_order(vals)
+    if mixed:
+        notes.append("opportunities: numeric dates show both day-first and month-first values; check the export.")
+    deals, unknown, bare_closed, bad_dates, bad_amounts = [], 0, 0, 0, 0
+    default_kind = pricing_kind(cfg.get("pricing_model"))
+    for r in rows:
+        status, nd, ok = norm_status(r.get("status"), r.get("stage"), r.get("loss_reason"), cfg)
+        unknown += 0 if ok else 1
+        created, close = to_date(r.get("created"), day_first), to_date(r.get("close_date"), day_first)
+        bad_dates += bool(r.get("created") and not created) + bool(r.get("close_date") and not close)
+        amount = to_num(r.get("amount"))
+        bad_amounts += bool(r.get("amount") and amount is None)
+        kind = pricing_kind(r.get("pricing_model")) or default_kind
+        committed = to_num(r.get("committed_amount"))
+        expected = None
+        if kind in ("usage", "hybrid") and committed is not None:
+            expected, amount = amount, committed
+        d = {"id": r.get("id", ""), "row": r["_row"], "account": r.get("account", ""), "owner": r.get("owner", ""),
+             "segment": r.get("segment", ""), "type": r.get("type", ""), "amount": amount, "expected": expected,
+             "pricing": kind, "currency": norm_currency(r.get("currency")) or cell_currency(r.get("amount")),
+             "stage": r.get("stage", ""), "status": status, "no_decision": nd, "created": created, "close": close,
+             "loss_reason": r.get("loss_reason", ""), "secondary_reason": r.get("secondary_reason", ""),
+             "loss_detail": r.get("loss_detail", ""), "stage_at_loss": r.get("stage_at_loss", ""),
+             "win_reason": r.get("win_reason", ""), "competitor": r.get("competitor", ""),
+             "exclusion": deal_exclusion(r.get("status"), r.get("stage"), r.get("loss_reason"), cfg)
+             if status == "excluded" else None}
+        if _text(r.get("status")) in ("", "closed") and status == "lost" and not is_lost_text(r.get("stage"), cfg) \
+                and not NO_DECISION.search(r.get("stage") or "") and _text(r.get("stage")) in ("closed", ""):
+            bare_closed += 1
+        deals.append(d)
+    if unknown:
+        notes.append(f"{unknown} rows have a status the skill doesn't recognise; they are read as open "
+                     "(add the word to lost_stage_words or excluded_stage_words if they are closed).")
+    if bare_closed:
+        notes.append(f'{bare_closed} deals say only "Closed", with no won or lost outcome; they are counted as lost.')
+    if bad_dates:
+        notes.append(f"{bad_dates} date cells in the opportunities could not be read; they are left blank.")
+    if bad_amounts:
+        notes.append(f"{bad_amounts} amounts could not be read (an ambiguous decimal separator or a suffix); left "
+                     "blank, never guessed.")
+    return deals
+
+
+def load_history(rows, cfg):
+    vals = [r.get("entered") for r in rows if r.get("entered")]
+    day_first, _ = detect_date_order(vals)
+    hist = defaultdict(list)
+    for r in rows:
+        d = to_date(r.get("entered"), day_first)
+        if r.get("id") and r.get("stage") and d and not is_exit_stage(r["stage"], cfg):
+            hist[r["id"]].append((r["stage"], d))
+    return {k: sorted(v, key=lambda x: x[1]) for k, v in hist.items()}
+
+
+def infer_stage_order(hist):
+    """As revops-pipeline-forecast: stages ordered by how often each is entered strictly before the others."""
+    stages, before = set(), Counter()
+    for entries in hist.values():
+        first = {}
+        for s, d in entries:
+            stages.add(s)
+            first[s] = min(d, first.get(s, d))
+        for a in first:
+            for b in first:
+                if a != b and first[a] < first[b]:
+                    before[(a, b)] += 1
+    score = {s: sum(1 for t in stages if t != s and before[(s, t)] > before[(t, s)]) for s in stages}
+    return sorted(stages, key=lambda s: (-score[s], s))
+
+
+def stage_order_for(cfg, hist, deals):
+    if cfg.get("stage_order"):
+        return list(cfg["stage_order"]), "config"
+    if hist:
+        return infer_stage_order(hist), "inferred from stage history"
+    seen = []
+    for d in deals:
+        for s in (d["stage_at_loss"], d["stage"] if d["status"] == "open" else ""):
+            if s and not is_exit_stage(s, cfg) and s not in seen:
+                seen.append(s)
+    if seen and all(re.match(r"^\d+", s) for s in seen):
+        return sorted(seen, key=lambda s: int(re.match(r"^\d+", s).group(0))), "numeric prefix"
+    return [], "unknown (add stage_order to the config)"
+
+
+def stage_at_loss(d, hist, cfg):
+    """(stage, source). The column first, then the last open stage entered on or before the close date, then the
+    deal's own stage if it isn't an exit stage (some exports keep the stage at loss there)."""
+    if d["stage_at_loss"] and not is_exit_stage(d["stage_at_loss"], cfg):
+        return d["stage_at_loss"], "stage_at_loss column"
+    entries = [(s, x) for s, x in hist.get(d["id"], []) if not d["close"] or x <= d["close"]]
+    if entries:
+        return entries[-1][0], "stage history"
+    if d["stage"] and not is_exit_stage(d["stage"], cfg):
+        return d["stage"], "stage field"
+    return None, "not assessed"
+
+
+def analyse(a, cfg, as_of_arg):
+    notes, not_assessed, inputs = [], [], {}
+    orows, ocols, ounmatched, oenc = read_table(a.opportunities, "opportunities")
+    if not orows:
+        raise InputError(f"{os.path.basename(a.opportunities)} has no rows")
+    inputs["opportunities"] = {"file": os.path.basename(a.opportunities), "rows": len(orows),
+                               "columns": sorted(ocols), "not_matched": ounmatched}
+    if oenc == "cp1252":
+        notes.append("opportunities: read as Windows-1252 text.")
+    if not ({"status", "stage"} & ocols):
+        raise InputError(f"{os.path.basename(a.opportunities)}: no status or stage column, so won and lost can't "
+                         "be told apart")
+    deals_all = load_deals(orows, ocols, cfg, notes)
+    seen, deals, dupes, no_id = set(), [], [], 0
+    for d in deals_all:
+        if not d["id"]:
+            no_id += 1
+            continue
+        if d["id"] in seen:
+            dupes.append(d["id"])
+            continue
+        seen.add(d["id"])
+        deals.append(d)
+    if no_id:
+        notes.append(f"{no_id} rows have no opportunity ID and are left out.")
+    if dupes:
+        notes.append(f"{len(dupes)} duplicate opportunity IDs: the first row is kept ({', '.join(sorted(set(dupes))[:8])}).")
+
+    hrows = []
+    if a.stage_history:
+        hrows, _, hun, _ = read_table(a.stage_history, "stage_history")
+        inputs["stage_history"] = {"file": os.path.basename(a.stage_history), "rows": len(hrows), "not_matched": hun}
+    hist = load_history(hrows, cfg) if hrows else {}
+
+    # ----- as-of: --as-of, else the latest date in the data (revops-pipeline-forecast's rule)
+    if as_of_arg:
+        as_of = to_date(as_of_arg)
+        if not as_of:
+            raise InputError(f"--as-of '{as_of_arg}' is not a date; use YYYY-MM-DD")
+    else:
+        cands = [d["created"] for d in deals if d["created"]] + \
+                [d["close"] for d in deals if d["close"] and d["status"] in ("won", "lost")] + \
+                [x for e in hist.values() for _, x in e]
+        if not cands:
+            raise InputError("no readable dates in the opportunities file; pass --as-of")
+        as_of = max(cands)
+    hist = {k: v for k, v in ((k, [(s, x) for s, x in e if x <= as_of]) for k, e in hist.items()) if v}
+    order, order_src = stage_order_for(cfg, hist, deals)
+
+    # ----- the deals as they stood on the as-of date
+    rebuild = Counter()
+    kept = []
+    for d in deals:
+        if d["created"] and d["created"] > as_of:
+            rebuild["created after the as-of date"] += 1
+            continue
+        if d["status"] != "open" and d["close"] and d["close"] > as_of and \
+                not (d["status"] == "excluded" and d.get("exclusion") == "not a deal"):
+            rebuild["closed after the as-of date (open then)"] += 1
+            d.update(status="open", no_decision=False)
+        kept.append(d)
+    acc = cfg.get("acceptance_stage")
+    idx = {s: i for i, s in enumerate(order)}
+    excl = Counter()
+    deals = []
+    for d in kept:
+        if d["status"] != "excluded":
+            deals.append(d)
+            continue
+        entries = hist.get(d["id"]) or []
+        if d.get("exclusion") == "unqualified" and acc in idx and any(s in idx and idx[s] >= idx[acc]
+                                                                      for s, _ in entries):
+            d["status"] = "lost"
+            excl["unqualified after acceptance, counted lost"] += 1
+            deals.append(d)
+            continue
+        excl["not a deal" if d.get("exclusion") == "not a deal" else "unqualified"] += 1
+    if acc and acc not in idx:
+        notes.append(f"acceptance_stage '{acc}' is not in the stage order; every unqualified record is left out.")
+    no_close = [d["id"] for d in deals if d["status"] in ("won", "lost") and not d["close"]]
+    if no_close:
+        notes.append(f"{len(no_close)} closed deals have no close date and are left out of every rate.")
+    for k, v in sorted(rebuild.items()):
+        notes.append(f"{v} deals {k}.")
+
+    # ----- currency
+    stated = sorted({d["currency"] for d in deals if d["currency"]})
+    if a.currency:
+        ccy = norm_currency(a.currency)
+        if not ccy:
+            raise InputError(f"--currency: '{a.currency}' is not a three-letter ISO code such as USD or EUR")
+        conflict = [c for c in stated if c != ccy]
+        if conflict:
+            notes.append(f"--currency {ccy} disagrees with the export ({', '.join(conflict)}).")
+        mixed = False
+    else:
+        ccy = stated[0] if len(stated) == 1 else None
+        mixed = len(stated) > 1
+    if mixed:
+        notes.append(f"Several currencies ({', '.join(stated)}): win rates by value and amounts are not assessed "
+                     "(never added across currencies). Win rates by count are unaffected.")
+    value_ok = not mixed and "amount" in ocols
+
+    # ----- windows
+    fy = cfg["fiscal_year_start_month"]
+    quarters = quarters_before(as_of, cfg["history_quarters"], fy)
+    w0, w1 = quarters[0][1], quarters[-1][2]
+    cur_label = fiscal_quarter(as_of, fy)[0]
+    qlabel = {}
+
+    def quarter_of(day):
+        if day not in qlabel:
+            qlabel[day] = fiscal_quarter(day, fy)[0]
+        return qlabel[day]
+
+    closed_all = [d for d in deals if d["status"] in ("won", "lost") and d["close"] and d["close"] <= as_of]
+    closed = [d for d in closed_all if w0 <= d["close"] <= w1]
+    nd_known = "loss_reason" in ocols or any(d["no_decision"] for d in deals)
+    for d in closed_all:
+        d["quarter"] = quarter_of(d["close"])
+    inputs["window"] = {"from": w0.isoformat(), "to": w1.isoformat(), "quarters": [q[0] for q in quarters],
+                        "as_of": as_of.isoformat(), "as_of_quarter": cur_label}
+
+    # ----- win rates
+    wr = win_rates(closed, cfg, nd_known, value_ok)
+    rate_rows = [{"grain": "all", "group": "all", **wr}]
+    groups = {}
+    for grain, field in (("segment", "segment"), ("type", "type"), ("owner", "owner")):
+        if field not in ocols:
+            not_assessed.append(f"Win rate by {grain}: no {field} column.")
+            continue
+        by = defaultdict(list)
+        for d in closed:
+            by[d[field] or "(blank)"].append(d)
+        groups[grain] = {}
+        for g in sorted(by):
+            w = win_rates(by[g], cfg, nd_known, value_ok)
+            groups[grain][g] = w
+            rate_rows.append({"grain": grain, "group": g, **w})
+    if not nd_known:
+        not_assessed.append("Broad win rate: no loss reason column and no no-decision status, so no-decisions "
+                            "can't be told apart; the narrow rate is used.")
+
+    # ----- lost deals: reasons, stage at loss, stage fit, detail
+    stage_known_any = False
+    fit_targets = {c: s for c, s in cfg["stage_fit"].items()}
+    fit_ok = bool(order) and all(s in idx for s in fit_targets.values())
+    if not order:
+        not_assessed.append("Reasons that don't fit the stage lost at: no stage order (add stage_order to the "
+                            "config or give stage history).")
+    elif not fit_ok:
+        not_assessed.append("Reasons that don't fit the stage lost at: stage_fit names stage(s) not in the stage "
+                            f"order ({', '.join(s for s in fit_targets.values() if s not in idx)}).")
+    own_values = Counter()
+    lost_rows = []
+    for d in sorted([x for x in closed_all if x["status"] == "lost"], key=lambda x: (x["close"], x["id"])):
+        cats, own, multi = read_reasons(d, cfg)
+        own_values.update(own)
+        st, src = stage_at_loss(d, hist, cfg)
+        stage_known_any |= st is not None
+        fit, expected = "", ""
+        if fit_ok and st is not None:
+            for c in cats:
+                if c in fit_targets:
+                    if st not in idx:
+                        fit = "stage not in order"
+                    elif idx[st] < idx[fit_targets[c]]:
+                        fit, expected = "does not fit", f"{c}: from {fit_targets[c]}"
+                        break
+                    else:
+                        fit = "fits"
+        comps, unnamed = competitor_names(d["competitor"], cfg)
+        d.update(categories=cats, primary=cats[0], multi=multi, stage_lost=st, stage_source=src, fit=fit,
+                 fit_expected=expected, comps=comps, comp_unnamed=unnamed,
+                 outcome=any(c in cfg["outcome_categories"] for c in cats[:1]),
+                 catch_all=cats[0] in cfg["catch_all_categories"] or cats[0] == "(blank)")
+        lost_rows.append(d)
+    for d in closed_all:
+        if d["status"] == "won":
+            d["comps"], d["comp_unnamed"] = competitor_names(d["competitor"], cfg)
+    in_window = lambda d: w0 <= d["close"] <= w1  # noqa: E731
+    lost_w = [d for d in lost_rows if in_window(d)]
+    won_w = [d for d in closed if d["status"] == "won"]
+
+    findings = []
+    quality = loss_quality(lost_w, cfg, ocols, value_ok, ccy, findings)
+    reason_rows = reason_table(lost_w, cfg)
+    stage_rows = losses_by_stage(lost_w, ocols)
+    if not stage_known_any:
+        not_assessed.append("Where losses happen: no stage at loss (no stage_at_loss column, no stage history, and "
+                            "the stage field holds only exit stages).")
+
+    comp = competitors(closed, closed_all, deals, lost_w, won_w, wr, cfg, nd_known, value_ok, quarters, as_of,
+                       findings, ocols)
+    trend = reason_trend(lost_w, quarters, cfg, findings)
+    wins = win_reasons(won_w, ocols, cfg, findings)
+    cards = None
+    if a.battlecards:
+        brows, _, bun, _ = read_table(a.battlecards, "battlecards")
+        inputs["battlecards"] = {"file": os.path.basename(a.battlecards), "rows": len(brows), "not_matched": bun}
+        cards = battlecards(brows, comp, cfg, as_of, findings)
+    else:
+        not_assessed.append("Battlecard staleness: no --battlecards file (competitor, last_updated, owner). The "
+                            "competitor win-rate trend is still shown.")
+    inter = None
+    irows = []
+    if a.interviews:
+        irows, icols, iun, _ = read_table(a.interviews, "interviews")
+        inputs["interviews"] = {"file": os.path.basename(a.interviews), "rows": len(irows), "not_matched": iun}
+        inter = interviews(irows, icols, {d["id"]: d for d in closed_all}, {d["id"] for d in deals}, cfg, findings,
+                           notes)
+    else:
+        not_assessed.append("Interview vs CRM agreement (truth rate): no --interviews file.")
+
+    if wr["used_n"] is not None and wr["used_n"] < cfg["report_min_closed"]:
+        notes.append(f"{wr['used_n']} closed deals in the window: under the {cfg['report_min_closed']} one vendor's "
+                     "win/loss report needs (Gong). Read every split as indicative.")
+    status_quo = [d["id"] for d in lost_w if d["primary"] == "No decision" and not d["no_decision"]]
+    if status_quo:
+        notes.append(f"{len(status_quo)} losses carry a no-decision reason without the words \"no decision\" "
+                     f"(e.g. status quo): like revops-pipeline-forecast, the win rate counts them as ordinary "
+                     f"losses, not no-decisions. Rename the reason to \"No decision - ...\" to count them as "
+                     "no-decisions.")
+    if own_values:
+        notes.append("Loss reasons the built-in words don't recognise, kept as their own category (map them with "
+                     "reason_map): " + ", ".join(f"{k} ({v})" for k, v in sorted(own_values.items(),
+                                                                                key=lambda x: (-x[1], x[0]))[:12]))
+    flagged = instruction_like([(inputs["opportunities"]["file"], orows)] +
+                               ([(inputs["interviews"]["file"], irows)] if a.interviews else []))
+    sev = {"high": 0, "medium": 1, "review": 2}
+    findings.sort(key=lambda f: (sev[f["severity"]], f["id"], f["finding"]))
+    return {"as_of": as_of, "window": (w0, w1), "quarters": quarters, "cur_label": cur_label, "ccy": ccy,
+            "mixed": mixed, "value_ok": value_ok, "nd_known": nd_known, "wr": wr, "groups": groups,
+            "rate_rows": rate_rows, "quality": quality, "reason_rows": reason_rows, "lost_rows": lost_rows,
+            "stage_rows": stage_rows, "order": order, "order_src": order_src, "comp": comp, "trend": trend,
+            "wins": wins, "cards": cards, "inter": inter, "findings": findings, "notes": notes,
+            "not_assessed": not_assessed, "inputs": inputs, "instruction_like": flagged,
+            "exclusions": dict(sorted(excl.items())), "duplicates": len(dupes), "no_id": no_id,
+            "lenses": lenses(closed, deals, wr, cfg), "closed_n": len(closed)}
+
+
+def loss_quality(lost, cfg, cols, value_ok, ccy, findings):
+    n = len(lost)
+    q = {"lost": n, "no_decision": sum(1 for d in lost if d["no_decision"]),
+         "reason_column": "loss_reason" in cols}
+    if not n:
+        return q
+    if "loss_reason" not in cols:
+        q["note"] = "no loss reason column"
+        findings.append(finding(
+            "WL-LRQ-0", "loss reasons", "high", "The export has no loss reason column: nothing can be learned "
+            "about why deals are lost, and no-decisions can't be told apart.", "loss reason quality",
+            "lost with a reason / lost", 0.0, "a reason on every loss", "wiki metrics/loss-reason-quality.md "
+            "(GitLab requires a reason at closed lost, company)", {"lost": n}))
+        return q
+    blank = [d for d in lost if d["primary"] == "(blank)"]
+    catch = [d for d in lost if d["primary"] in cfg["catch_all_categories"]]
+    with_reason = [d for d in lost if d["primary"] != "(blank)"]
+    outcome = [d for d in with_reason if d["outcome"]]
+    cause = [d for d in with_reason if not d["outcome"] and d["primary"] not in cfg["catch_all_categories"]]
+    multi = [d for d in with_reason if d["multi"]]
+    nd_reason = [d for d in lost if "No decision" in d["categories"] or d["no_decision"]]
+    counts = Counter(d["primary"] for d in with_reason)
+    top2 = sum(v for _, v in counts.most_common(2))
+    q.update({
+        "recorded": len(with_reason), "recorded_share": r4(len(with_reason) / n),
+        "blank": len(blank), "catch_all": len(catch), "blank_or_catch_all_share": r4((len(blank) + len(catch)) / n),
+        "outcome": len(outcome), "outcome_share": r4(len(outcome) / len(with_reason)) if with_reason else None,
+        "cause": len(cause), "cause_share": r4(len(cause) / len(with_reason)) if with_reason else None,
+        "multi": len(multi), "multi_share": r4(len(multi) / len(with_reason)) if with_reason else None,
+        "no_decision_reason": len(nd_reason),
+        "top_two_share": r4(top2 / len(with_reason)) if with_reason else None,
+        "top_two": [k for k, _ in sorted(counts.items(), key=lambda x: (-x[1], x[0]))[:2]]})
+    share = q["blank_or_catch_all_share"]
+    if share >= cfg["catch_all_flag"]:
+        findings.append(finding(
+            "WL-LRQ-1", "loss reasons", "medium",
+            f"{pct(share)} of losses in the window have a blank or catch-all reason ({len(blank)} blank, "
+            f"{len(catch)} catch-all such as \"Other\").", "loss reason quality: reason recorded",
+            "(blank + catch-all reasons) / lost, deals closed lost in the window", share,
+            f"{pct(cfg['catch_all_flag'])} [pack default]",
+            "wiki failure-modes/unreliable-loss-reasons.md (signal: most losses coded to a few broad reasons or "
+            "\"other\"; Clozd, vendor)", {"blank": [d["id"] for d in blank][:15], "catch_all": [d["id"] for d in catch][:15]}))
+    if q["outcome_share"] is not None and q["outcome_share"] >= cfg["outcome_flag"]:
+        findings.append(finding(
+            "WL-LRQ-2", "loss reasons", "medium",
+            f"{pct(q['outcome_share'])} of recorded loss reasons name an outcome (lost to a competitor, went dark), "
+            "not a cause: they say what happened, not why.", "loss reason quality: cause, not outcome",
+            "lost whose primary reason is an outcome / lost with a reason", q["outcome_share"],
+            f"{pct(cfg['outcome_flag'])} [pack default]; one vendor found 44% (Clozd, vendor)",
+            "wiki metrics/loss-reason-quality.md", {"outcome_deals": [d["id"] for d in outcome][:15],
+                                                    "by_reason": dict(Counter(d["primary"] for d in outcome))}))
+    if n >= cfg["min_quality_losses"] and not nd_reason:
+        findings.append(finding(
+            "WL-LRQ-3", "loss reasons", "high",
+            f"None of {n} losses is recorded as no decision. 40-60% of deals end in no decision in one practitioner "
+            "account, so the reasons are probably hiding it and the broad win rate can't be computed honestly.",
+            "loss reason quality: no decision as its own reason", "lost with a no-decision reason or status / lost",
+            0.0, "at least one, once there are 30+ losses [pack default]",
+            "wiki failure-modes/unreliable-loss-reasons.md (Dixon and McKenna 2022, practitioner)", {"lost": n}))
+    if len(with_reason) >= cfg["min_quality_losses"] and not multi:
+        findings.append(finding(
+            "WL-LRQ-4", "loss reasons", "review",
+            f"Every one of {len(with_reason)} recorded losses carries a single reason. Buyers usually name 4 or 5 "
+            "factors; a single picklist value can't hold them.", "loss reason quality: more than one reason",
+            "lost with 2+ distinct reason categories / lost with a reason", 0.0,
+            "more than none [pack default]", "wiki metrics/loss-reason-quality.md (Clozd, vendor)",
+            {"recorded": len(with_reason)}))
+    if q["top_two_share"] is not None and len(with_reason) >= cfg["min_quality_losses"] and \
+            q["top_two_share"] >= cfg["concentration_flag"]:
+        findings.append(finding(
+            "WL-LRQ-7", "loss reasons", "review",
+            f"Two reasons ({', '.join(q['top_two'])}) hold {pct(q['top_two_share'])} of recorded losses: a few broad "
+            "reasons usually mean the picklist is closing records, not explaining them.",
+            "loss reason concentration", "the two largest primary reasons / lost with a reason", q["top_two_share"],
+            f"{pct(cfg['concentration_flag'])} [pack default]",
+            "wiki failure-modes/unreliable-loss-reasons.md (signal: most losses coded to a few broad reasons)",
+            {"top_two": q["top_two"]}))
+    # written detail on large losses (GitLab: above $25,000)
+    if "loss_detail" in cols and "amount" in cols:
+        line = cfg["detail_required_above"]
+        if value_ok:
+            large = [d for d in lost if (d["amount"] or 0) > line]
+            no_detail = [d for d in large if not d["loss_detail"].strip()]
+            q.update(large_losses=len(large), large_without_detail=len(no_detail),
+                     detail_missing_share=r4(len(no_detail) / len(large)) if large else None)
+            if large and len(no_detail) / len(large) >= cfg["detail_missing_flag"]:
+                findings.append(finding(
+                    "WL-LRQ-5", "loss reasons", "medium",
+                    f"{nofm(len(no_detail), len(large))} losses above {line:,.0f}{' ' + ccy if ccy else ''} have no "
+                    "written detail.", "loss reason quality: required detail",
+                    f"losses above {line:,.0f} with a blank detail / losses above {line:,.0f}",
+                    r4(len(no_detail) / len(large)), f"{pct(cfg['detail_missing_flag'])} [pack default]; the "
+                    f"line {line:,.0f} [company: GitLab, $25,000]", "wiki sources/gitlab-handbook-gtm-stages.md",
+                    {"deals": [d["id"] for d in no_detail][:15]}))
+        else:
+            q["detail_note"] = "not assessed: several currencies"
+    # stage fit
+    checkable = [d for d in lost if d["fit"] in ("fits", "does not fit")]
+    bad = [d for d in checkable if d["fit"] == "does not fit"]
+    q.update(stage_checkable=len(checkable), stage_mismatch=len(bad),
+             stage_mismatch_share=r4(len(bad) / len(checkable)) if checkable else None)
+    if checkable and len(bad) / len(checkable) >= cfg["stage_mismatch_flag"]:
+        findings.append(finding(
+            "WL-LRQ-6", "loss reasons", "medium",
+            f"{nofm(len(bad), len(checkable))} losses give a reason that can't apply at the stage they were lost at "
+            f"(e.g. price lost in {bad[0]['stage_lost']}, before any proposal).", "reason fits the stage lost at",
+            "losses whose reason's earliest stage comes after the stage lost at / losses whose reason has a stage rule",
+            r4(len(bad) / len(checkable)), f"{pct(cfg['stage_mismatch_flag'])} [pack default]; stage rules "
+            f"{json.dumps(cfg['stage_fit'])} [pack default]",
+            "pack default reasoning on wiki failure-modes/unreliable-loss-reasons.md (reps pick \"price\" to close "
+            "the record)", {"deals": [f"{d['id']} ({d['primary']} at {d['stage_lost']})" for d in bad][:15]}))
+    return q
+
+
+def reason_table(lost, cfg):
+    n = len(lost)
+    by = defaultdict(list)
+    for d in lost:
+        by[d["primary"]].append(d)
+    rows = []
+    for c, ds in sorted(by.items(), key=lambda x: (-len(x[1]), x[0])):
+        vals = Counter(d["loss_reason"].strip() or "(blank)" for d in ds)
+        kind = ("blank" if c == "(blank)" else "catch-all" if c in cfg["catch_all_categories"] else
+                "outcome" if c in cfg["outcome_categories"] else
+                "cause" if c in CATEGORIES or c in cfg["reason_map"].values() else "not recognised")
+        rows.append({"category": c, "kind": kind, "losses": len(ds),
+                     "no_decision_status": sum(1 for d in ds if d["no_decision"]),
+                     "share": r4(len(ds) / n) if n else None,
+                     "values": [f"{k} ({v})" for k, v in sorted(vals.items(), key=lambda x: (-x[1], x[0]))[:6]]})
+    return rows
+
+
+def losses_by_stage(lost, cols):
+    """Where losses happen: per segment and type, the stage lost at, losses and no-decisions kept apart."""
+    rows = []
+    seg_known, type_known = "segment" in cols, "type" in cols
+    keys = [("all", "all")]
+    if seg_known:
+        keys += [(s, "all") for s in sorted({d["segment"] or "(blank)" for d in lost})]
+    if type_known:
+        keys += [("all", t) for t in sorted({d["type"] or "(blank)" for d in lost})]
+    if seg_known and type_known:
+        keys += sorted({(d["segment"] or "(blank)", d["type"] or "(blank)") for d in lost})
+    for seg, typ in keys:
+        ds = [d for d in lost if (seg == "all" or (d["segment"] or "(blank)") == seg)
+              and (typ == "all" or (d["type"] or "(blank)") == typ)]
+        total_lost = sum(1 for d in ds if not d["no_decision"])
+        by = defaultdict(list)
+        for d in ds:
+            by[d["stage_lost"] or "(not assessed)"].append(d)
+        for st, xs in sorted(by.items()):
+            ls = [d for d in xs if not d["no_decision"]]
+            nds = [d for d in xs if d["no_decision"]]
+            top = Counter(d["primary"] for d in ls).most_common()
+            top = sorted(top, key=lambda x: (-x[1], x[0]))[:3]
+            rows.append({"segment": seg, "type": typ, "stage_lost": st, "lost": len(ls), "no_decision": len(nds),
+                         "share_of_lost": r4(len(ls) / total_lost) if total_lost else None,
+                         "top_reasons": [f"{k} ({v})" for k, v in top]})
+    return rows
+
+
+def competitors(closed, closed_all, deals, lost_w, won_w, wr, cfg, nd_known, value_ok, quarters, as_of, findings,
+                cols):
+    out = {"known": "competitor" in cols}
+    if "competitor" not in cols:
+        return out
+    for d in closed:
+        if "comps" not in d:
+            d["comps"], d["comp_unnamed"] = competitor_names(d["competitor"], cfg)
+    competitive = [d for d in closed if d["comps"] or d["comp_unnamed"]]
+    none = [d for d in closed if not (d["comps"] or d["comp_unnamed"])]
+    wc, wn = win_rates(competitive, cfg, nd_known, value_ok), win_rates(none, cfg, nd_known, value_ok)
+    p = two_proportion_p(wc["won"], wc["used_n"] or 0, wn["won"], wn["used_n"] or 0)
+    tested = (wc["used_n"] or 0) >= cfg["competitor_min_n"] and (wn["used_n"] or 0) >= cfg["competitor_min_n"]
+    out["competitive"], out["no_competitor"] = wc, wn
+    out["competitive_vs_none"] = {"p": r4(p), "tested": tested,
+                                  "verdict": ("not tested: too few" if not tested else
+                                              "different" if p is not None and p < cfg["alpha"] else
+                                              "no clear difference")}
+    # fill bias: competitor recorded mainly on losses
+    lost_only = [d for d in closed if d["status"] == "lost" and not d["no_decision"]]
+    won = [d for d in closed if d["status"] == "won"]
+    lf = sum(1 for d in lost_only if d["comps"] or d["comp_unnamed"])
+    wf = sum(1 for d in won if d["comps"] or d["comp_unnamed"])
+    ls, ws = (lf / len(lost_only) if lost_only else None), (wf / len(won) if won else None)
+    ratio = (ls / ws if ws else (math.inf if ls else None)) if ls is not None and ws is not None else None
+    out["fill"] = {"lost_with_competitor": nofm(lf, len(lost_only)), "won_with_competitor": nofm(wf, len(won)),
+                   "lost_share": r4(ls), "won_share": r4(ws),
+                   "ratio": None if ratio is None else ("inf" if ratio == math.inf else r4(ratio))}
+    out["fill_bias"] = bool(ratio is not None and len(lost_only) >= cfg["fill_min_n"] and len(won) >= cfg["fill_min_n"]
+                            and ratio >= cfg["competitor_fill_ratio"])
+    if out["fill_bias"]:
+        findings.append(finding(
+            "WL-CMP-1", "competitors", "medium",
+            f"The competitor is recorded on {pct(ls)} of losses but {pct(ws)} of wins: reps fill it mainly when they "
+            "lose, so every competitive win rate here reads low and the competitive vs no-competitor gap is "
+            "overstated.", "competitor field fill by outcome",
+            "(lost with a competitor / lost) / (won with a competitor / won), narrow losses, window",
+            out["fill"]["ratio"], f"{cfg['competitor_fill_ratio']}x [pack default]",
+            "wiki metrics/competitive-win-rate.md (pitfall: competitor recorded only on losses)",
+            out["fill"]))
+    # lost to a competitor with none named
+    unnamed = [d for d in lost_w if "Competitor" in d["categories"] and not d["comps"]]
+    out["competitor_reason_unnamed"] = [d["id"] for d in unnamed]
+    if unnamed:
+        findings.append(finding(
+            "WL-CMP-2", "competitors", "review",
+            f"{len(unnamed)} losses give a competitor as the reason but name no competitor.",
+            "competitor named on competitive losses", "lost with a competitor reason and a blank or unnamed "
+            "competitor", len(unnamed), "none [company: GitLab requires the competitor when lost to one]",
+            "wiki sources/gitlab-handbook-gtm-stages.md; wiki failure-modes/unreliable-loss-reasons.md",
+            {"deals": [d["id"] for d in unnamed][:15]}))
+    # per competitor, over the window, with a recent vs earlier split for the battlecard check
+    k_recent = cfg["battlecard_recent_quarters"]
+    recent_q = {q[0] for q in quarters[-k_recent:]}
+    by = defaultdict(list)
+    display = {}
+    for d in closed:
+        for c in d["comps"]:
+            key = comp_key(c)
+            display.setdefault(key, c)
+            by[key].append(d)
+    # deals carrying the competitor from the start of the recent quarters to the as-of date (open ones too)
+    recent_start = quarters[-k_recent][1]
+    seen_recent = Counter()
+    for d in deals:
+        when = d["close"] if d["status"] in ("won", "lost") else (d["created"] or d["close"])
+        if d["status"] == "excluded" or not when or not recent_start <= when <= as_of:
+            continue
+        cs, _ = competitor_names(d["competitor"], cfg)
+        for c in cs:
+            display.setdefault(comp_key(c), c)
+            seen_recent[comp_key(c)] += 1
+    rows = []
+    # with the competitor filled mainly on losses every competitive rate reads low, so a competitor is compared
+    # with all competitive deals instead of the overall rate
+    overall = wc["used_count"] if out["fill_bias"] else wr["used_count"]
+    ref_name = "the rate on all competitive deals" if out["fill_bias"] else "the overall win rate"
+    for key in sorted(set(by) | set(seen_recent), key=lambda k: (-len(by.get(k, [])), display[k].lower())):
+        ds = by.get(key, [])
+        w = win_rates(ds, cfg, nd_known, value_ok)
+        shown = (w["used_n"] or 0) >= cfg["competitor_min_n"]
+        rec = [d for d in ds if d["quarter"] in recent_q]
+        ear = [d for d in ds if d["quarter"] not in recent_q]
+        xr, nr = used_pair(rec, nd_known, cfg)
+        xe, ne = used_pair(ear, nd_known, cfg)
+        rr, re_ = (xr / nr if nr else None), (xe / ne if ne else None)
+        if nr < cfg["competitor_min_n"] or ne < cfg["competitor_min_n"]:
+            trend = "not tested: too few"
+            pt = None
+        else:
+            pt = two_proportion_p(xr, nr, xe, ne)
+            drop = re_ - rr
+            trend = ("fell" if drop >= cfg["battlecard_drop_points"] and pt < cfg["alpha"] else
+                     "lower, not significant" if drop > 0 else "steady or up")
+        below = bool(shown and overall is not None and w["used_high"] is not None and w["used_high"] < overall)
+        rows.append({"competitor": display[key], "key": key, "closed": w["used_n"] or 0, "won": w["won"],
+                     "lost": w["lost"], "no_decision": w["no_decision"], "win_rate": w["used_count"] if shown else None,
+                     "low": w["used_low"] if shown else None, "high": w["used_high"] if shown else None,
+                     "narrow": w["narrow"] if shown else None, "broad": w["broad"] if shown else None,
+                     "shown": "yes" if shown else f"too few (under {cfg['competitor_min_n']})",
+                     "small_sample": w["used_small_sample"], "below_overall": below,
+                     "earlier_rate": r4(re_), "earlier_n": ne, "recent_rate": r4(rr), "recent_n": nr,
+                     "trend_p": r4(pt), "trend": trend, "deals_recent": seen_recent.get(key, 0)})
+        if below:
+            findings.append(finding(
+                "WL-CMP-3", "competitors", "medium",
+                f"Against {display[key]} the win rate is {pct(w['used_count'])} (95% interval "
+                f"{ci_txt(w['used_low'], w['used_high'])}, n={w['used_n']}), wholly below {ref_name} "
+                f"({pct(overall)}).", "competitive win rate", DEF_WIN.replace("deals closed", "deals with this "
+                                                                             "competitor recorded, closed"),
+                w["used_count"], f"the 95% interval's upper end below {ref_name}, with "
+                f"{cfg['competitor_min_n']}+ deals [pack default]", "wiki metrics/competitive-win-rate.md",
+                {"won": w["won"], "lost": w["lost"], "no_decision": w["no_decision"], "n": w["used_n"]}))
+    out["rows"] = rows
+    out["recent_quarters"] = sorted(recent_q)
+    return out
+
+
+def reason_trend(lost, quarters, cfg, findings):
+    labels = [q[0] for q in quarters]
+    per_q = {lab: [d for d in lost if d["quarter"] == lab] for lab in labels}
+    cats = sorted({d["primary"] for d in lost})
+    rows = []
+    for lab in labels:
+        n = len(per_q[lab])
+        c = Counter(d["primary"] for d in per_q[lab])
+        for cat in cats:
+            rows.append({"quarter": lab, "category": cat, "losses": c.get(cat, 0), "quarter_losses": n,
+                         "share": r4(c.get(cat, 0) / n) if n else None})
+    shifts = []
+    for a_lab, b_lab in zip(labels, labels[1:]):
+        na, nb = len(per_q[a_lab]), len(per_q[b_lab])
+        ca, cb = Counter(d["primary"] for d in per_q[a_lab]), Counter(d["primary"] for d in per_q[b_lab])
+        small = na < cfg["trend_min_losses"] or nb < cfg["trend_min_losses"]
+        for cat in cats:
+            xa, xb = ca.get(cat, 0), cb.get(cat, 0)
+            sa, sb = (xa / na if na else None), (xb / nb if nb else None)
+            if sa is None or sb is None:
+                continue
+            diff = sb - sa
+            if abs(diff) < cfg["shift_min_points"]:
+                continue
+            p = two_proportion_p(xb, nb, xa, na)
+            status = ("small sample: not tested" if small else
+                      "shift" if p is not None and p < cfg["alpha"] else "no clear change")
+            shifts.append({"from": a_lab, "to": b_lab, "category": cat, "from_share": r4(sa), "to_share": r4(sb),
+                           "from_losses": nofm(xa, na), "to_losses": nofm(xb, nb), "p": r4(p), "status": status})
+            if status == "shift":
+                findings.append(finding(
+                    "WL-TRD-1", "reasons over time", "medium",
+                    f"{cat} moved from {pct(sa)} of losses in {a_lab} to {pct(sb)} in {b_lab} "
+                    f"({nofm(xa, na)} to {nofm(xb, nb)}, p{p_fmt(p)}). Check what changed before acting on it: a new "
+                    "picklist, a price change, a competitor, or reps' habits.", "loss reason share by quarter",
+                    "lost with this primary reason / lost, per fiscal quarter", r4(diff),
+                    f"{pct(cfg['shift_min_points'])} change and p < {cfg['alpha']}, each quarter with "
+                    f"{cfg['trend_min_losses']}+ losses [pack default]",
+                    "wiki connective/pipeline-management.md (review results each quarter); two-proportion z-test "
+                    "[research]", {"from": a_lab, "to": b_lab}))
+    return {"rows": rows, "shifts": shifts,
+            "quarter_losses": {lab: len(per_q[lab]) for lab in labels}}
+
+
+def win_reasons(won, cols, cfg, findings):
+    out = {"known": "win_reason" in cols, "won": len(won)}
+    if "win_reason" not in cols or not won:
+        return out
+    blank = [d for d in won if not d["win_reason"].strip()]
+    out["blank"] = len(blank)
+    out["blank_share"] = r4(len(blank) / len(won))
+    c = Counter()
+    by_comp = defaultdict(Counter)
+    for d in won:
+        for p in reason_parts(d["win_reason"], ""):
+            k = p.strip()
+            c[k] += 1
+            for comp_name in d.get("comps") or []:
+                by_comp[comp_name][k] += 1
+    out["rows"] = [{"competitor": "all", "win_reason": k, "wins": v, "share_of_won": r4(v / len(won))}
+                   for k, v in sorted(c.items(), key=lambda x: (-x[1], x[0].lower()))]
+    for comp_name in sorted(by_comp, key=str.lower):
+        tot = sum(1 for d in won if comp_name in (d.get("comps") or []))
+        out["rows"] += [{"competitor": comp_name, "win_reason": k, "wins": v, "share_of_won": r4(v / tot)}
+                        for k, v in sorted(by_comp[comp_name].items(), key=lambda x: (-x[1], x[0].lower()))]
+    if out["blank_share"] >= cfg["win_reason_missing_flag"]:
+        findings.append(finding(
+            "WL-WIN-1", "why we win", "review",
+            f"{nofm(len(blank), len(won))} won deals in the window have no win reason, so battlecards and messaging "
+            "can't be built from what actually wins.", "win reason recorded", "won with a blank win reason / won",
+            out["blank_share"], f"{pct(cfg['win_reason_missing_flag'])} [pack default]",
+            "wiki connective/pipeline-management.md (closed won needs a win reason; GitLab, company); "
+            "wiki connective/enablement-playbooks.md (battlecards from won-deal evidence, operator)",
+            {"deals": [d["id"] for d in blank][:15]}))
+    return out
+
+
+def battlecards(rows, comp, cfg, as_of, findings):
+    vals = [r.get(f) for r in rows for f in ("updated", "next_review") if r.get(f)]
+    day_first, _ = detect_date_order(vals)
+    cards = {}
+    for r in rows:
+        key = comp_key(r.get("competitor"))
+        if not key:
+            continue
+        upd = to_date(r.get("updated"), day_first)
+        nxt = to_date(r.get("next_review"), day_first)
+        age = (as_of - upd).days if upd else None
+        cards[key] = {"competitor": r.get("competitor"), "updated": upd.isoformat() if upd else "",
+                      "age_days": age, "owner": r.get("owner", ""), "next_review": nxt.isoformat() if nxt else "",
+                      "old": age is None or age > cfg["battlecard_max_age_days"],
+                      "review_overdue": bool(nxt and nxt < as_of)}
+    out = {"cards": cards, "stale_falling": [], "missing": [], "unowned_or_old": []}
+    comp_rows = {r["key"]: r for r in comp.get("rows", [])}
+    for key, row in comp_rows.items():
+        card = cards.get(key)
+        row["battlecard_updated"] = card["updated"] if card else ""
+        row["battlecard_age_days"] = card["age_days"] if card else None
+        if card is None:
+            status = "no battlecard"
+            if row["deals_recent"] >= cfg["battlecard_min_deals"]:
+                out["missing"].append(row["competitor"])
+                findings.append(finding(
+                    "WL-BC-2", "battlecards", "medium",
+                    f"{row['competitor']} is on {row['deals_recent']} deals since {comp['recent_quarters'][0]} and "
+                    "has no battlecard.", "battlecard coverage", "competitors on deals in the last two quarters with "
+                    "no battlecard", row["deals_recent"], f"{cfg['battlecard_min_deals']}+ deals [pack default]",
+                    "wiki failure-modes/stale-playbooks-and-battlecards.md (how to check: compare the battlecard list "
+                    "with competitors on deals in the last two quarters)", {"deals_recent": row["deals_recent"]}))
+        elif row["trend"] == "fell" and card["old"]:
+            age_txt = "" if card["age_days"] is None else f" ({card['age_days']} days ago)"
+            status = "stale: rate fell, card old"
+            out["stale_falling"].append(row["competitor"])
+            findings.append(finding(
+                "WL-BC-1", "battlecards", "medium",
+                f"Against {row['competitor']} the win rate fell from {pct(row['earlier_rate'])} (n={row['earlier_n']}) "
+                f"to {pct(row['recent_rate'])} (n={row['recent_n']}) while its battlecard was last updated "
+                f"{card['updated'] or 'never'}{age_txt}. "
+                "A hint to refresh it from recent deals, not proof the card caused the fall.",
+                "competitive win rate trend vs battlecard age",
+                "used win rate against the competitor, last quarters vs the earlier quarters of the window; days "
+                "since the card was updated", {"earlier": row["earlier_rate"], "recent": row["recent_rate"],
+                                               "card_age_days": card["age_days"]},
+                f"fall of {pct(cfg['battlecard_drop_points'])}+ with p < {cfg['alpha']}, {cfg['competitor_min_n']}+ "
+                f"deals in each part, card older than {cfg['battlecard_max_age_days']} days [pack default]",
+                "wiki failure-modes/stale-playbooks-and-battlecards.md (competitive win rate as a trend, correlation "
+                "only; Crayon, vendor)", {"p": row["trend_p"], "owner": card["owner"]}))
+        elif row["trend"] == "fell":
+            status = "rate fell; card recent"
+        elif card["old"]:
+            status = "card old; rate not falling"
+        else:
+            status = "current"
+        row["battlecard_status"] = status
+    for key, card in sorted(cards.items()):
+        if card["old"] or not card["owner"].strip() or card["review_overdue"]:
+            out["unowned_or_old"].append(card["competitor"])
+        if key not in comp_rows:
+            comp.setdefault("rows", []).append({
+                "competitor": card["competitor"], "key": key, "closed": 0, "won": 0, "lost": 0, "no_decision": 0,
+                "shown": f"too few (under {cfg['competitor_min_n']})", "trend": "not tested: too few",
+                "deals_recent": 0, "battlecard_updated": card["updated"], "battlecard_age_days": card["age_days"],
+                "battlecard_status": "card for a competitor on no deal in the window"})
+    if out["unowned_or_old"]:
+        findings.append(finding(
+            "WL-BC-3", "battlecards", "review",
+            f"{len(out['unowned_or_old'])} battlecards are older than {cfg['battlecard_max_age_days']} days, have no "
+            f"owner or are past their review date: {', '.join(out['unowned_or_old'])}.",
+            "battlecard owner and review date", "cards with no owner, no update date, an update older than the age "
+            "limit or a passed review date", len(out["unowned_or_old"]),
+            f"{cfg['battlecard_max_age_days']} days [pack default]",
+            "wiki failure-modes/stale-playbooks-and-battlecards.md (fix: an owner and a review date for every page)",
+            {"cards": out["unowned_or_old"]}))
+    return out
+
+
+def interviews(rows, cols, closed_by_id, all_ids, cfg, findings, notes):
+    """Buyer interviews and surveys give the truth rate; call excerpts are the seller's side and are reported
+    apart. The CRM reason is never changed: both are kept."""
+    out_rows, unknown = [], []
+    for r in rows:
+        oid = r.get("id", "")
+        d = closed_by_id.get(oid)
+        if d is None:
+            if oid not in all_ids:
+                unknown.append(oid)
+            continue
+        src = _text(r.get("source"))
+        if not src:
+            src = "call" if (r.get("call") or ("excerpt" in cols and "reason" not in cols)) else "interview"
+        kind = "call" if re.search(r"call|transcript|recording|meeting", src) else "buyer"
+        how = "stated"
+        cat, h = categorise(r.get("reason"), cfg) if r.get("reason") else ("(blank)", "blank")
+        if cat == "(blank)" and r.get("excerpt"):
+            cat, h = categorise(r.get("excerpt"), cfg)
+            how = "keyword reading of the excerpt: confirm" if h != "own" else "excerpt not recognised"
+            if h == "own":
+                cat = "(not read)"
+        # call-notes objection categories
+        cat = {"competitor/vendor": "Competitor", "authority": "Champion or buyer access", "need": "No need",
+               "trust": "Trust"}.get(_text(cat), cat)
+        bcomps, _ = competitor_names(r.get("competitor"), cfg)
+        crm_cats = d.get("categories") or []
+        row = {"opportunity_id": oid, "outcome": d["status"], "source": kind, "source_value": r.get("source", ""),
+               "buyer_reason": r.get("reason", ""), "buyer_category": cat, "how_read": how,
+               "crm_reason": d["loss_reason"] if d["status"] == "lost" else d["win_reason"],
+               "crm_categories": crm_cats, "buyer_competitor": "; ".join(bcomps),
+               "crm_competitor": d["competitor"]}
+        if d["status"] == "lost":
+            if not crm_cats or crm_cats == ["(blank)"]:
+                row["agreement"] = "CRM blank"
+            elif cat in ("(blank)", "(not read)"):
+                row["agreement"] = "buyer reason not read"
+            else:
+                row["agreement"] = "match" if cat in crm_cats else "differs"
+            row["competitor_said_no_decision"] = ("Competitor" in crm_cats[:1] and cat == "No decision")
+            if bcomps and d.get("comps"):
+                row["competitor_agreement"] = ("match" if {comp_key(x) for x in bcomps} &
+                                               {comp_key(x) for x in d["comps"]} else "differs")
+        else:
+            row["agreement"] = "won deal (not compared)"
+        out_rows.append(row)
+    if unknown:
+        notes.append(f"{len(unknown)} interview rows name an opportunity not in the export: "
+                     f"{', '.join(sorted(set(unknown))[:8])}.")
+
+    def agree(kind):
+        xs = [r for r in out_rows if r["source"] == kind and r["agreement"] in ("match", "differs")]
+        m = sum(1 for r in xs if r["agreement"] == "match")
+        w = wilson(m, len(xs))
+        return {"compared": len(xs), "match": m, "rate": r4(m / len(xs)) if xs else None,
+                "low": r4(w[0]) if w else None, "high": r4(w[1]) if w else None}
+
+    buyer, call = agree("buyer"), agree("call")
+    nd = [r for r in out_rows if r.get("competitor_said_no_decision") and r["source"] == "buyer"]
+    comp_cmp = [r for r in out_rows if r.get("competitor_agreement") and r["source"] == "buyer"]
+    res = {"rows": out_rows, "truth_rate": buyer, "call_agreement": call,
+           "buyer_interviews": sum(1 for r in out_rows if r["source"] == "buyer"),
+           "call_excerpts": sum(1 for r in out_rows if r["source"] == "call"),
+           "crm_blank": sum(1 for r in out_rows if r["agreement"] == "CRM blank"),
+           "competitor_said_no_decision": [r["opportunity_id"] for r in nd],
+           "competitor_match": nofm(sum(1 for r in comp_cmp if r["competitor_agreement"] == "match"), len(comp_cmp)),
+           "indicative": buyer["compared"] < cfg["interview_min"]}
+    if buyer["compared"] >= cfg["truth_min_n"] and buyer["rate"] < cfg["truth_rate_flag"]:
+        findings.append(finding(
+            "WL-INT-1", "interviews", "medium",
+            f"Buyers confirmed the CRM loss reason in {nofm(buyer['match'], buyer['compared'])} interviewed losses "
+            f"({pct(buyer['rate'])}, 95% interval {ci_txt(buyer['low'], buyer['high'])})"
+            f"{'; fewer than ' + str(cfg['interview_min']) + ' interviews, so indicative' if res['indicative'] else ''}"
+            ". Read the CRM loss reasons as the reps' view, not the buyers'.", "loss reason quality: truth rate",
+            "buyer interviews or surveys whose main reason's category is among the CRM reason's categories / "
+            "interviewed losses with a CRM reason", buyer["rate"],
+            f"{pct(cfg['truth_rate_flag'])} [pack default]; vendors report 15% agreement (Clozd) and 50-70% "
+            "disagreement (Corporate Visions)",
+            "wiki metrics/loss-reason-quality.md (truth rate, Corporate Visions, vendor)",
+            {"differs": [r["opportunity_id"] for r in out_rows if r["agreement"] == "differs" and
+                         r["source"] == "buyer"][:15]}))
+    if nd:
+        findings.append(finding(
+            "WL-INT-2", "interviews", "medium",
+            f"{len(nd)} losses recorded as lost to a competitor were, to the buyer, no decision. They inflate "
+            "competitive losses and hide no-decisions from the broad win rate.",
+            "competitive losses that were no decision", "interviewed losses with a CRM competitor reason where the "
+            "buyer's main reason is no decision", len(nd), "any [vendor: Corporate Visions found 24%]",
+            "wiki connective/pipeline-management.md (Corporate Visions, vendor)",
+            {"deals": res["competitor_said_no_decision"]}))
+    return res
+
+
+def lenses(closed, deals, wr, cfg):
+    out = []
+    n = wr["used_n"] or 0
+    if n < cfg["report_min_closed"]:
+        out.append(("Early stage or low volume", f"{n} closed deals in the window: per-competitor and per-quarter "
+                    "splits are mostly 'too few'; lean on buyer interviews (25-30 per segment show the pattern)."))
+    types = Counter(_text(d["type"]) for d in closed if d["type"])
+    if any(re.search(r"self serve|self-serve|product led|plg|trial|online", t) for t in types):
+        out.append(("Product-led or hybrid", "self-serve or trial deals are in the export: keep them out of the "
+                    "sales win rate (their own type) and read their cancellation reasons in the product."))
+    if any(d.get("pricing") in ("usage", "hybrid") for d in deals):
+        out.append(("Usage-based pricing", "usage deals count their committed amount in value rates; "
+                    "consumption lost after signature is churn, not a loss reason here."))
+    segs = Counter(d["segment"] for d in closed if d["segment"])
+    if any(re.search(r"enterprise|strategic|large", s, re.I) for s in segs):
+        out.append(("Enterprise", "few large deals: interview most strategic losses; human interviews for "
+                    "strategic deals, surveys or AI-led interviews for the rest (Klue, vendor)."))
+    if len([t for t in types if re.search(r"new", t)]) and len([t for t in types if re.search(r"expan|upsell|add",
+                                                                                              t)]):
+        out.append(("New business and expansion", "rates differ widely (19% vs 45% in one vendor dataset): read "
+                    "the by-type rows, not the blended headline."))
+    return out
+
+
+# ---------------------------------------------------------------- report
+
+def report(R, cfg):
+    wr, q, comp = R["wr"], R["quality"], R["comp"]
+    L = [f"# Win/loss report as of {R['as_of'].isoformat()}", "",
+         f"Window: deals closed {R['window'][0].isoformat()} to {R['window'][1].isoformat()} "
+         f"({', '.join(x[0] for x in R['quarters'])}; the {cfg['history_quarters']} full fiscal quarters before "
+         f"{R['cur_label']}). Fiscal years are named for the calendar year they end in.", "",
+         "Win rate definition (the same as revops-pipeline-forecast): " + DEF_WIN, ""]
+    L += ["## Findings", ""]
+    if not R["findings"]:
+        L.append("None.")
+    for f in R["findings"]:
+        L.append(f"- **{f['severity']}** `{f['id']}` {f['finding']} *Metric:* {f['metric']}. *Threshold:* "
+                 f"{f['threshold']}. *Source:* {f['source']}.")
+    L += ["", "## Win rate", ""]
+    L.append(f"- Used: **{wr['used']}**, {pct(wr['used_count'])} by count (95% interval "
+             f"{ci_txt(wr['used_low'], wr['used_high'])}, n={wr['used_n']})"
+             f"{', small sample' if wr['used_small_sample'] else ''}; by value "
+             f"{pct(wr['used_value']) if R['value_ok'] else 'not assessed (several currencies)'}.")
+    L.append(f"- Narrow (no-decisions left out): {pct(wr['narrow'])} (n={wr['narrow_n']}).")
+    L.append(f"- Broad (counting {wr['no_decision'] if wr['no_decision'] is not None else 'no'} no-decisions): "
+             f"{pct(wr['broad'])} (n={wr['broad_n']}).")
+    L.append(f"- Won {wr['won']}, lost {wr['lost']}, no decision {wr['no_decision']}.")
+    for grain in ("segment", "type"):
+        if grain in R["groups"]:
+            L += ["", f"| {grain.title()} | Win rate | 95% interval | n | Narrow | Broad |", "|---|---|---|---|---|---|"]
+            for g, w in R["groups"][grain].items():
+                L.append(f"| {g} | {pct(w['used_count'])} | {ci_txt(w['used_low'], w['used_high'])} | {w['used_n']}"
+                         f"{' (small)' if w['used_small_sample'] else ''} | {pct(w['narrow'])} | {pct(w['broad'])} |")
+    L += ["", "## Loss reason quality", ""]
+    if q.get("lost") and "recorded" in q:
+        L += [f"- Losses in the window: {q['lost']} (no-decisions among them: {q['no_decision']}).",
+              f"- Reason recorded: {pct(q['recorded_share'])}; blank or catch-all: "
+              f"{pct(q['blank_or_catch_all_share'])} ({q['blank']} blank, {q['catch_all']} catch-all).",
+              f"- Of recorded reasons: cause {pct(q['cause_share'])}, outcome {pct(q['outcome_share'])} "
+              f"(one vendor found 44% outcomes), more than one reason {pct(q['multi_share'])}.",
+              f"- Two largest reasons: {', '.join(q['top_two'])} ({pct(q['top_two_share'])}).",
+              f"- No-decision reasons: {q['no_decision_reason']}."]
+        if "large_losses" in q:
+            L.append(f"- Losses above {cfg['detail_required_above']:,.0f} without written detail: "
+                     f"{nofm(q['large_without_detail'], q['large_losses'])}.")
+        if q.get("stage_checkable"):
+            L.append(f"- Reasons that don't fit the stage lost at: {nofm(q['stage_mismatch'], q['stage_checkable'])} "
+                     f"of losses with a stage rule ({json.dumps(cfg['stage_fit'])}). Rows in lost_deals.csv.")
+        L += ["", "| Reason | Kind | Losses | Share | Values |", "|---|---|---|---|---|"]
+        for r in R["reason_rows"]:
+            L.append(f"| {r['category']} | {r['kind']} | {r['losses']} | {pct(r['share'])} | "
+                     f"{'; '.join(r['values'])} |")
+    else:
+        L.append("Not assessed: " + (q.get("note") or "no losses in the window."))
+    L += ["", "## Where losses happen", "",
+          f"Stage order: {', '.join(R['order']) or 'unknown'} ({R['order_src']}). No-decisions are counted apart "
+          "from other losses. Full split by segment and type in losses_by_stage.csv.", "",
+          "| Stage lost at | Lost | No decision | Share of lost | Top reasons |", "|---|---|---|---|---|"]
+    for r in [x for x in R["stage_rows"] if x["segment"] == "all" and x["type"] == "all"]:
+        L.append(f"| {r['stage_lost']} | {r['lost']} | {r['no_decision']} | {pct(r['share_of_lost'])} | "
+                 f"{'; '.join(r['top_reasons'])} |")
+    L += ["", "## Competitors", ""]
+    if not comp.get("known"):
+        L.append("Not assessed: no competitor column.")
+    else:
+        wc, wn, cv = comp["competitive"], comp["no_competitor"], comp["competitive_vs_none"]
+        p_txt = "" if cv["p"] is None else f" (p{p_fmt(cv['p'])})"
+        L.append(f"- With a competitor recorded: {pct(wc['used_count'])} ({ci_txt(wc['used_low'], wc['used_high'])}, "
+                 f"n={wc['used_n']}); none recorded: {pct(wn['used_count'])} "
+                 f"({ci_txt(wn['used_low'], wn['used_high'])}, n={wn['used_n']}); {cv['verdict']}"
+                 f"{p_txt}.")
+        f = comp["fill"]
+        L.append(f"- Competitor recorded on {f['lost_with_competitor']} losses and {f['won_with_competitor']} wins"
+                 f"{': recorded mainly on losses, so competitive rates read low' if comp['fill_bias'] else ''}.")
+        L += ["", "| Competitor | Win rate | 95% interval | n | Earlier | Recent | Trend | Battlecard |",
+              "|---|---|---|---|---|---|---|---|"]
+        for r in comp.get("rows", []):
+            L.append(f"| {r['competitor']} | {pct(r.get('win_rate')) if r['shown'] == 'yes' else r['shown']} | "
+                     f"{ci_txt(r.get('low'), r.get('high'))} | {r['closed']} | "
+                     f"{pct(r.get('earlier_rate'))} (n={r.get('earlier_n', 0)}) | "
+                     f"{pct(r.get('recent_rate'))} (n={r.get('recent_n', 0)}) | {r['trend']} | "
+                     f"{r.get('battlecard_status', 'not assessed')} |")
+    L += ["", "## Reasons over time", "",
+          "Quarter-on-quarter changes of 10+ points in a reason's share; tested only when both quarters have "
+          f"{cfg['trend_min_losses']}+ losses. Losses per quarter: " +
+          ", ".join(f"{k} {v}" for k, v in R["trend"]["quarter_losses"].items()) + ".", ""]
+    if R["trend"]["shifts"]:
+        L += ["| From | To | Reason | Share then | Share now | p | Status |", "|---|---|---|---|---|---|---|"]
+        for s in R["trend"]["shifts"]:
+            L.append(f"| {s['from']} | {s['to']} | {s['category']} | {pct(s['from_share'])} ({s['from_losses']}) | "
+                     f"{pct(s['to_share'])} ({s['to_losses']}) | {'' if s['p'] is None else 'p' + p_fmt(s['p'])} | "
+                     f"{s['status']} |")
+    else:
+        L.append("No reason moved 10 points between quarters.")
+    L += ["", "## Why we win", ""]
+    w = R["wins"]
+    if not w.get("known"):
+        L.append("Not assessed: no win reason column.")
+    elif not w["won"]:
+        L.append("No won deals in the window.")
+    else:
+        L.append(f"Win reason blank on {nofm(w['blank'], w['won'])} won deals.")
+        for r in [x for x in w["rows"] if x["competitor"] == "all"][:8]:
+            L.append(f"- {r['win_reason']}: {r['wins']} ({pct(r['share_of_won'])})")
+    L += ["", "## Battlecards", ""]
+    if R["cards"] is None:
+        L.append("Not assessed: no battlecards file.")
+    else:
+        c = R["cards"]
+        L.append(f"- {len(c['cards'])} battlecards read. Stale with a falling win rate: "
+                 f"{', '.join(c['stale_falling']) or 'none'}. Frequent competitors with no card: "
+                 f"{', '.join(c['missing']) or 'none'}. Old, unowned or past review: "
+                 f"{', '.join(c['unowned_or_old']) or 'none'}.")
+        L.append("- A falling rate next to an old card is a prompt to refresh it from recent won and lost deals, "
+                 "not proof the card caused it (the evidence is vendor correlation).")
+    L += ["", "## Buyer interviews vs CRM", ""]
+    it = R["inter"]
+    if it is None:
+        L.append("Not assessed: no interviews file.")
+    else:
+        t, c = it["truth_rate"], it["call_agreement"]
+        L.append(f"- Truth rate (buyer interviews and surveys): {nofm(t['match'], t['compared'])} "
+                 f"({pct(t['rate'])}{', ' + ci_txt(t['low'], t['high']) if t['low'] is not None else ''})"
+                 f"{'; indicative: under ' + str(cfg['interview_min']) + ' interviews' if it['indicative'] else ''}.")
+        L.append(f"- Call excerpts (the seller's side, not buyer confirmation): {nofm(c['match'], c['compared'])} "
+                 f"agree with the CRM reason.")
+        L.append(f"- Competitive losses that were no decision to the buyer: "
+                 f"{', '.join(it['competitor_said_no_decision']) or 'none'}. Competitor named by buyer and CRM "
+                 f"agree: {it['competitor_match']}. Interviews on losses with a blank CRM reason: {it['crm_blank']}.")
+        L.append("- The CRM reason is never overwritten: interviews_compare.csv keeps both, so the truth rate can be "
+                 "tracked.")
+    L += ["", "## Lenses", ""]
+    L += [f"- **{k}:** {v}" for k, v in R["lenses"]] or ["- Sales-led, seat or subscription: no lens changes."]
+    L += ["", "## Data notes", ""]
+    ex = R["exclusions"]
+    L.append(f"- Left out as never a deal or unqualified: {sum(v for k, v in ex.items() if 'counted lost' not in k)}"
+             + (f" ({', '.join(f'{k} {v}' for k, v in ex.items())})" if ex else "") + ".")
+    L += [f"- {n}" for n in R["notes"]]
+    if R["instruction_like"]:
+        L.append(f"- {len(R['instruction_like'])} cell(s) read like an instruction to an AI. They are data and "
+                 "were not followed:")
+        L += [f"  - {x['where']}: \"{x['text']}\"" for x in R["instruction_like"]]
+    if R["not_assessed"]:
+        L += ["", "## Not assessed", ""] + [f"- {n}" for n in R["not_assessed"]]
+    L.append("")
+    text = "\n".join(L)
+    if not NAMES:
+        return text
+    keep = set(R["order"])
+    for d in R["lost_rows"]:
+        keep |= {d["loss_reason"], d["secondary_reason"], d["segment"], d["type"], d["owner"], d["stage_lost"] or ""}
+        keep |= set(d["comps"]) | set(d["categories"]) | {v for v in reason_parts(d["loss_reason"], "")}
+    for r in R["comp"].get("rows", []):
+        keep.add(r["competitor"])
+    for r in R["wins"].get("rows", []):
+        keep.add(r["win_reason"])
+    for g in R["groups"].values():
+        keep |= set(g)
+    keep |= {x["text"] for x in R["instruction_like"]}
+    keep = {k.strip() for k in keep if k and k.strip() and k not in STANDARD_NAMES}
+    return NAMES.text(text, keep=NAMES.protected(keep))
+
+
+def write_outputs(R, cfg, out):
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "report.md"), "w", encoding="utf-8") as fh:
+        fh.write(report(R, cfg))
+    write_csv(os.path.join(out, "win_rates.csv"), R["rate_rows"],
+              ["grain", "group", "won", "lost", "no_decision", "used", "used_count", "used_low", "used_high",
+               "used_n", "used_small_sample", "narrow", "narrow_n", "broad", "broad_n", "used_value"])
+    write_csv(os.path.join(out, "loss_reasons.csv"), R["reason_rows"],
+              ["category", "kind", "losses", "no_decision_status", "share", "values"])
+    write_csv(os.path.join(out, "lost_deals.csv"),
+              [{**d, "close_date": d["close"].isoformat(), "categories": d["categories"],
+                "competitors": d["comps"]} for d in R["lost_rows"]],
+              ["id", "close_date", "quarter", "segment", "type", "owner", "amount", "no_decision", "loss_reason",
+               "secondary_reason", "categories", "primary", "outcome", "catch_all", "multi", "stage_lost",
+               "stage_source", "fit", "fit_expected", "competitors", "loss_detail"])
+    write_csv(os.path.join(out, "losses_by_stage.csv"), R["stage_rows"],
+              ["segment", "type", "stage_lost", "lost", "no_decision", "share_of_lost", "top_reasons"])
+    write_csv(os.path.join(out, "reason_trend.csv"), R["trend"]["rows"],
+              ["quarter", "category", "losses", "quarter_losses", "share"])
+    write_csv(os.path.join(out, "competitors.csv"), R["comp"].get("rows", []),
+              ["competitor", "closed", "won", "lost", "no_decision", "shown", "win_rate", "low", "high", "narrow",
+               "broad", "small_sample", "below_overall", "earlier_rate", "earlier_n", "recent_rate", "recent_n",
+               "trend_p", "trend", "deals_recent", "battlecard_updated", "battlecard_age_days", "battlecard_status"])
+    write_csv(os.path.join(out, "win_reasons.csv"), R["wins"].get("rows", []),
+              ["competitor", "win_reason", "wins", "share_of_won"])
+    if R["inter"] is not None:
+        write_csv(os.path.join(out, "interviews_compare.csv"), R["inter"]["rows"],
+                  ["opportunity_id", "outcome", "source", "source_value", "buyer_reason", "buyer_category", "how_read",
+                   "crm_reason", "crm_categories", "agreement", "competitor_said_no_decision", "buyer_competitor",
+                   "crm_competitor", "competitor_agreement"])
+    wr = R["wr"]
+    comp = R["comp"]
+    summary = {
+        "as_of": R["as_of"].isoformat(), "window": R["inputs"]["window"], "currency": R["ccy"],
+        "currency_mixed": R["mixed"], "inputs": {k: v for k, v in R["inputs"].items() if k != "window"},
+        "win_rate": {**wr, "definition": DEF_WIN, "source": SRC_WIN},
+        "win_rate_by": {g: {k: {"used_count": v["used_count"], "used_n": v["used_n"], "low": v["used_low"],
+                                "high": v["used_high"], "narrow": v["narrow"], "broad": v["broad"]}
+                            for k, v in d.items()} for g, d in R["groups"].items()},
+        "loss_reason_quality": R["quality"],
+        "competitors": None if not comp.get("known") else {
+            "competitive": {k: comp["competitive"][k] for k in ("used_count", "used_n", "used_low", "used_high")},
+            "no_competitor": {k: comp["no_competitor"][k] for k in ("used_count", "used_n", "used_low", "used_high")},
+            "competitive_vs_none": comp["competitive_vs_none"], "fill": comp["fill"], "fill_bias": comp["fill_bias"],
+            "competitor_reason_unnamed": comp["competitor_reason_unnamed"],
+            "by_competitor": {r["competitor"]: {k: r.get(k) for k in ("closed", "win_rate", "low", "high", "shown",
+                                                                      "below_overall", "trend", "deals_recent",
+                                                                      "battlecard_status")}
+                              for r in comp.get("rows", [])}},
+        "reason_shifts": R["trend"]["shifts"], "quarter_losses": R["trend"]["quarter_losses"],
+        "win_reasons": {k: v for k, v in R["wins"].items() if k != "rows"},
+        "battlecards": None if R["cards"] is None else {k: v for k, v in R["cards"].items() if k != "cards"},
+        "interviews": None if R["inter"] is None else {k: v for k, v in R["inter"].items() if k != "rows"},
+        "exclusions": R["exclusions"], "duplicates": R["duplicates"], "missing_id": R["no_id"],
+        "lenses": [k for k, _ in R["lenses"]],
+        "findings": R["findings"], "notes": R["notes"], "not_assessed": R["not_assessed"],
+        "instruction_like": R["instruction_like"],
+    }
+    with open(os.path.join(out, "win_loss_summary.json"), "w", encoding="utf-8") as fh:
+        json.dump(summary, fh, indent=2, default=str)   # standard names: `names` renames report.md only
+        fh.write("\n")
+    return summary
+
+
+# ---------------------------------------------------------------- prep
+
+def prep(a, cfg):
+    files = {k: v for k, v in (("opportunities", a.opportunities), ("stage_history", a.stage_history),
+                               ("interviews", a.interviews), ("battlecards", a.battlecards)) if v}
+    prof, proposed = {}, {}
+    try:
+        for k, v in files.items():
+            p, cols = rl.profile({k: v}, ALIASES[k], LABELS)
+            prof.update(p)
+            proposed.update(cols)
+    except rl.PrepError as e:
+        raise InputError(str(e))
+    proposal, confirm, lines = {}, [], []
+    if proposed or LABELS.get("columns"):
+        proposal["columns"] = {**proposed, **(LABELS.get("columns") or {})}
+        confirm += [f"column '{h}' read as {f}" for h, f in proposed.items()]
+    rows, _, _, _ = read_table(a.opportunities, "opportunities")
+    st = Counter()
+    for r in rows:
+        s, nd, ok = norm_status(r.get("status"), r.get("stage"), r.get("loss_reason"), cfg)
+        st[(r.get("status") or r.get("stage") or "(blank)", s + (" (no decision)" if nd else ""), ok)] += 1
+    lines.append("Outcomes read: " + ", ".join(f"{v} ({n}) as {s}" for (v, s, _), n in
+                                               sorted(st.items(), key=lambda x: (-x[1], x[0][0]))[:12]) + ".")
+    for (v, s, ok), n in sorted(st.items()):
+        if not ok:
+            confirm.append(f"status '{v}' ({n} rows) is read as open: won, lost, no decision, or never a deal?")
+    reasons = Counter()
+    for r in rows:
+        if r.get("loss_reason") and norm_status(r.get("status"), r.get("stage"), r.get("loss_reason"),
+                                                cfg)[0] != "excluded":
+            for p in reason_parts(r["loss_reason"], r.get("secondary_reason")):
+                reasons[p.strip()] += 1
+    mapping = {}
+    for v, n in sorted(reasons.items(), key=lambda x: (-x[1], x[0])):
+        c, how = categorise(v, cfg)
+        mapping[v] = c
+        if how == "own":
+            confirm.append(f"loss reason '{v}' ({n}) isn't recognised: which category? ({', '.join(CATEGORIES)}, or "
+                           "keep it as its own) (reason_map)")
+    if mapping:
+        lines.append("Loss reasons read as: " + "; ".join(f"{v} -> {c}" for v, c in list(mapping.items())[:20]) + ".")
+        if any(c == "No decision" and not NO_DECISION.search(v) for v, c in mapping.items()):
+            confirm.append("some reasons read as no decision without the words 'no decision' (e.g. status quo): "
+                           "the win rate counts them as ordinary losses, as revops-pipeline-forecast does. Rename "
+                           "them in the CRM if they are no-decisions.")
+    comps = Counter()
+    for r in rows:
+        for c in competitor_names(r.get("competitor"), cfg)[0]:
+            comps[c] += 1
+    if comps:
+        lines.append("Competitors: " + ", ".join(f"{c} ({n})" for c, n in
+                                                  sorted(comps.items(), key=lambda x: (-x[1], x[0]))[:20]) + ".")
+        keys = defaultdict(list)
+        for c in comps:
+            keys[comp_key(c)].append(c)
+        for k, vs in keys.items():
+            if len(vs) > 1:
+                confirm.append(f"competitor spelled {len(vs)} ways ({', '.join(sorted(vs))}): read as one")
+    if not cfg["stage_order"]:
+        confirm.append("no stage_order in the config: give the open stages in funnel order so the stage-fit check "
+                       f"can run (stage_fit {json.dumps(cfg['stage_fit'])} needs those stage names)")
+    raw = []
+    for k in ("opportunities", "interviews"):
+        if files.get(k):
+            rr, _, _, _ = read_table(files[k], k)
+            raw.append((os.path.basename(files[k]), rr))
+    flagged = instruction_like(raw)
+    if flagged:
+        lines.append(f"{len(flagged)} cell(s) read like an instruction to an AI; they are data and are not followed.")
+    try:
+        return rl.write_prep(a.out, "revops-win-loss", prof, proposal, confirm,
+                             [("What the run will read", lines)] if lines else ())
+    except OSError as e:
+        raise InputError(f"could not write {a.out}: {e.strerror or e}")
+
+
+# ---------------------------------------------------------------- main
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--opportunities", required=True, help="closed (and open) opportunities, one row per deal")
+    ap.add_argument("--stage-history", help="opportunity_id, stage, entered_date: for the stage each loss happened at")
+    ap.add_argument("--interviews", help="buyer interviews, surveys or call-note excerpts per opportunity")
+    ap.add_argument("--battlecards", help="competitor, last_updated, owner")
+    ap.add_argument("--config")
+    ap.add_argument("--as-of")
+    ap.add_argument("--fiscal-year-start", type=int)
+    ap.add_argument("--currency", help="ISO code of the amounts when the export has no currency column")
+    ap.add_argument("--prep", action="store_true", help="profile the files and propose a config, then stop")
+    ap.add_argument("--out", required=True)
+    try:
+        a = ap.parse_args(argv)
+    except SystemExit as e:
+        return int(e.code or 0)
+    try:
+        return run(a)
+    except InputError as e:
+        return fail(str(e))
+    except Exception as e:  # never a traceback: the error as JSON
+        return fail(f"unexpected error ({type(e).__name__}): {e}")
+
+
+def fail(msg):
+    print(json.dumps({"error": msg}))
+    return 1
+
+
+def run(a):
+    global LABELS, NAMES
+    LABELS, NAMES = {}, rl.Names({})
+    user = {}
+    if a.config:
+        try:
+            with open(a.config, encoding="utf-8") as fh:
+                user = json.load(fh)
+        except (OSError, ValueError) as e:
+            raise InputError(f"config could not be read: {e}")
+        if not isinstance(user, dict):
+            raise InputError("config must be a JSON object")
+        user, LABELS = rl.split(user)
+    msg = rl.check(LABELS, {f for k in ALIASES.values() for f in k}, STANDARD_NAMES)
+    if msg:
+        raise InputError(f"config: {msg}")
+    NAMES = rl.Names(LABELS.get("names"))
+    cfg = config(user)
+    if a.fiscal_year_start:
+        cfg["fiscal_year_start_month"] = a.fiscal_year_start
+    msg = check_config(cfg)
+    if msg:
+        raise InputError(f"config: {msg}")
+    if a.prep:
+        print(json.dumps(prep(a, cfg)))
+        return 0
+    R = analyse(a, cfg, a.as_of)
+    try:
+        s = write_outputs(R, cfg, a.out)
+    except OSError as e:
+        raise InputError(f"could not write {a.out}: {e.strerror or e}")
+    print(json.dumps({"ok": True, "out": a.out, "findings": len(s["findings"]), "closed": R["closed_n"],
+                      "win_rate": s["win_rate"]["used_count"], "basis": s["win_rate"]["used"]}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

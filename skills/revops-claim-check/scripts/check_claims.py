@@ -531,6 +531,7 @@ class Result:
         self.value, self.problem, self.data_period, self.confirmed = value, problem, data_period, confirmed
         self.n, self.k, self.rows, self.data_range = n, k, rows, data_range
         self.window = window   # the window the data says it covers ("trailing 12 months", "quarter"), if it says
+        self.basis = None      # the churn or lifetime basis the data states (LTV, LTV:CAC), if it says
 
 
 def _aggregate(rows, spec, where):
@@ -678,6 +679,11 @@ def _compute_file(spec, period, src, cfg):
     if "window" in cols:
         ws = {str(x.get("window") or "").strip() for x in rows}
         r.window = ws.pop() if len(ws) == 1 and "" not in ws else None
+    for k in BASIS_KEYS:
+        if k in cols:
+            bs = {str(x.get(k) or "").strip() for x in rows}
+            r.basis = bs.pop() if len(bs) == 1 and "" not in bs else None
+            break
     r.confirmed = confirmed
     r.data_period = norm_period(period) if confirmed else None
     r.data_range = data_range
@@ -725,6 +731,12 @@ def _compute_json(spec, period, src):
     for obj in reversed(chain):
         if isinstance(obj, dict) and isinstance(obj.get("window"), str) and obj["window"].strip():
             r.window = obj["window"].strip()
+            break
+    for obj in reversed(chain):
+        hit = next((obj[k].strip() for k in BASIS_KEYS if isinstance(obj, dict) and isinstance(obj.get(k), str)
+                    and obj[k].strip()), None)
+        if hit:
+            r.basis = hit
             break
     return r
 
@@ -1048,7 +1060,41 @@ DEFINITIONS = [
      "formula": "ARR growth % + free cash flow margin %, both over the same trailing 12 months"},
     {"name": "saas quick ratio", "window": None, "aliases": ["quick ratio"],
      "formula": "(new + expansion) / (contraction + churn), same period"},
+    # Board metrics (wiki connective/reporting-dashboards.md and the metric pages named in references/sources.md).
+    # "caveat" is printed with any claim on the metric; "basis" must be stated for the claim to be TRUE.
+    {"name": "runway", "window": None, "aliases": ["cash runway", "runway months", "months of runway"],
+     "formula": "cash ÷ average monthly net burn, in months",
+     "caveat": "state the window the burn is averaged over and whether committed but undrawn financing is left "
+               "out; not defined when the company is not burning cash"},
+    {"name": "ARR per employee", "window": None,
+     "aliases": ["arr per fte", "arr / employee", "arr/employee", "arr per head", "arr per full time employee"],
+     "formula": "ARR ÷ employees at the end of the period",
+     "caveat": "state whether contractors are counted; ARR excludes non-recurring revenue, and inflated ARR "
+               "inflates it"},
+    {"name": "customer lifetime value", "window": None,
+     "aliases": ["ltv", "clv", "cltv", "lifetime value", "customer ltv", "customer lifetime value ltv"],
+     "formula": "contribution (gross profit) per customer × expected lifetime, where lifetime comes from churn; "
+                "or cumulative gross profit of a cohort over a fixed 12 or 24 months",
+     "basis": "the churn basis: which churn (logo or revenue), its rate and window, or the fixed 12- or 24-month "
+              "horizon used instead",
+     "caveat": "profit, not revenue; unstable, since every input moves; with little history, lifetime can't be "
+               "measured yet, so prefer a fixed 12- or 24-month LTV"},
+    {"name": "LTV to CAC ratio", "window": None,
+     "aliases": ["ltv:cac", "ltv/cac", "ltv to cac", "ltv cac", "ltv:cac ratio", "ltv/cac ratio", "ltv cac ratio",
+                 "lifetime value to cac", "lifetime value to cac ratio", "ltv to cac ratio"],
+     "formula": "customer lifetime value ÷ customer acquisition cost, same customers, segment and period",
+     "basis": "the churn basis of the LTV: which churn (logo or revenue), its rate and window, or the fixed 12- or "
+              "24-month horizon used instead",
+     "caveat": "only as good as the LTV; say whether LTV is gross profit, contribution or net profit and whether "
+               "CAC is blended or paid; a 3:1 guideline is not a reason to spend more early on"},
+    {"name": "logo churn rate", "window": None,
+     "aliases": ["logo churn", "customer churn", "customer churn rate", "logo attrition", "logo attrition rate"],
+     "formula": "accounts active at the start of the period that churned during it ÷ accounts active at the start; "
+                "accounts that joined during the period are left out",
+     "caveat": "monthly and annual rates aren't comparable: state the window; count churn when the contract ends, "
+               "not on notice; a count of logos is not revenue-weighted churn"},
 ]
+BASIS_KEYS = ("basis", "churn_basis", "ltv_basis")
 TARGET_WORDS = re.compile(r"\s+(?:target|goal|benchmark|plan|budget|ceiling|floor)$")
 WINDOW_SAME = {"ttm": "trailing 12 months", "ltm": "trailing 12 months", "trailing twelve months": "trailing 12 months",
                "last 12 months": "trailing 12 months", "trailing 12 months": "trailing 12 months",
@@ -1134,7 +1180,7 @@ def check_definitions(doc):
             raise InputError(f"definition {i + 1} has no name")
         if not isinstance(d.get("aliases", []), list) or not all(isinstance(a, str) for a in d.get("aliases", [])):
             raise InputError(f"definition '{d['name']}': aliases must be a list of names")
-        for k in ("window", "formula", "owner"):
+        for k in ("window", "formula", "owner", "basis", "caveat"):
             if d.get(k) is not None and not isinstance(d[k], str):
                 raise InputError(f"definition '{d['name']}': {k} must be text")
     return doc
@@ -1160,6 +1206,23 @@ def _window_verdict(out, c, r, spec, defs):
                          f"comparison with a {d['window']} target or benchmark")
         return True
     return False
+
+
+def _basis_verdict(out, c, r, spec, defs):
+    """PARTIAL when the metric needs a stated basis (LTV: its churn basis) and neither the data nor the source
+    states one. Only metrics whose definition has a "basis" get the "basis" key in their result."""
+    d, target = defs.lookup(c.get("metric"))
+    if not d or not d.get("basis"):
+        return False
+    stated = (r.basis if r else None) or (spec.get("basis") if isinstance(spec.get("basis"), str) else "") or ""
+    out["basis"] = stated.strip()
+    if out["basis"]:
+        return False
+    out["verdict"] = "PARTIAL"
+    out["settle"] = (f"the value matches, but no churn basis is stated; {d['name']}{' target' if target else ''} is "
+                     f"{d.get('formula')}, so it needs {d['basis']}: add a basis column or \"basis\" to the source, or "
+                     "state it in the sentence")
+    return True
 
 
 def check_claim(c, doc_norm, src, cfg, defs=None):
@@ -1235,6 +1298,8 @@ def check_claim(c, doc_norm, src, cfg, defs=None):
                          "period_column (a file) or period_path (a json output), or confirm the period")
         return out
     if ok and _window_verdict(out, c, r, spec, defs):
+        return out
+    if ok and _basis_verdict(out, c, r, spec, defs):
         return out
     if ok:
         out["verdict"] = "TRUE"
@@ -1397,7 +1462,16 @@ def definition_coverage(claims, defs):
     names = sorted({(c.get("metric") or "").strip() for c in claims if c.get("kind") != "label"} - {""},
                    key=str.lower)
     undefined = [m for m in names if not defs.lookup(m)[0]]
-    return {"metrics": len(names), "defined": len(names) - len(undefined), "undefined": undefined}
+    out = {"metrics": len(names), "defined": len(names) - len(undefined), "undefined": undefined}
+    cav = {}
+    for m in names:
+        d = defs.lookup(m)[0]
+        if d and d.get("caveat"):
+            cav.setdefault(d["name"], {"metric": d["name"], "formula": d.get("formula") or "",
+                                       "caveat": d["caveat"], "basis": d.get("basis") or ""})
+    if cav:   # only when a claimed metric has one, so other reports are unchanged
+        out["caveats"] = list(cav.values())
+    return out
 
 
 def evaluate(doc_text, claims_doc, root, cfg=None, labels=None, years=None, definitions=None):
@@ -1515,6 +1589,9 @@ def report_md(res, doc_name, names=None):
         L += ["", "## Metric definitions", "",
               f"- {dc['defined']} of {dc['metrics']} claimed metrics have a written definition (formula and window)."
               + (" No definition: " + ", ".join(_md(m) for m in dc["undefined"]) + "." if dc["undefined"] else "")]
+        for x in dc.get("caveats", []):
+            L.append(f"- {x['metric'][:1].upper() + x['metric'][1:]}: {x['formula']}. Caveat: {x['caveat']}."
+                     + (f" Not TRUE without a stated basis: {x['basis']}." if x["basis"] else ""))
     L += ["", "## Numbers with no claim", ""]
     L += [f"- line {u['line']}: {u['text']}" for u in res["unclaimed_numbers"]] or ["- None: every number is claimed."]
     L += ["", "## Lines that read like instructions (not followed)", ""]

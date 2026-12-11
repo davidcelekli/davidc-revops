@@ -279,6 +279,53 @@ Each rep's first, middle and latest call against the result, per completed quart
 
 Late-moving forecast: R03. Their early calls were far from where they ended; ask what they learned late and whether it could have been known earlier.
 
+## Forecast-call discipline
+
+Is the weekly forecast call run on current data, do the categories follow their rules, and are the actions agreed in the call done? No published benchmark exists for these measures: read them against your own trend (references/method.md).
+
+**CRM update cutoff compliance** (field history): of the Commit and Best case deals open at each cutoff, the share whose close date, amount, stage, category or next step changed (or was marked reviewed) since the previous cutoff. Deals created since the previous cutoff are left out of the share. The cutoff is the calendar's, or 1 day before the call where it gives none [pack default]. Full list: `cutoff_compliance.csv`.
+
+| Call | Cutoff | In scope | New since last cutoff | Updated by the cutoff | Share | Changed after the cutoff, before the call | Commit past close date |
+|---|---|---|---|---|---|---|---|
+| 2026-10-06 | 2026-10-05 | 44 | 0 | 36 of 44 | 82% | 4 | 0 |
+| 2026-10-13 | 2026-10-12 | 52 | 0 | 40 of 52 | 77% | 5 | 0 |
+| 2026-10-20 | 2026-10-19 | 57 | 0 | 50 of 57 | 88% | 4 | 1 |
+| 2026-10-27 | 2026-10-26 | 59 | 0 | 56 of 59 | 95% | 1 | 0 |
+| 2026-11-03 | 2026-11-02 | 66 | 0 | 57 of 66 | 86% | 7 | 1 |
+| 2026-11-10 | 2026-11-09 | 72 | 0 | 59 of 72 | 82% | 6 | 1 |
+| 2026-11-17 | 2026-11-16 | 72 | 0 | 58 of 72 | 81% | 6 | 1 |
+| 2026-11-24 | 2026-11-23 | 85 | 0 | 74 of 85 | 87% | 6 | 2 |
+
+- Latest call 2026-11-24: 87%; average of the last 4 calls 84%.
+- By rep, all assessed calls: R01 83% (48 of 58; 4 changed only after the cutoff), R02 85% (29 of 34; 2 changed only after the cutoff), R03 95% (35 of 37; 1 changed only after the cutoff), R04 87% (80 of 92; 3 changed only after the cutoff), R05 97% (57 of 59; 1 changed only after the cutoff), R06 92% (58 of 63; 1 changed only after the cutoff), R07 55% (34 of 62; 22 changed only after the cutoff), R08 87% (89 of 102; 5 changed only after the cutoff).
+- 152 field-history rows changed other fields (description, owner, automation fields) and were not counted as updates.
+- Deals changed after the cutoff and before the call mean the number moved while it was discussed; such changes count next week.
+
+**Category conversion by quarter:** Commit and Best case at the week-3 snapshot, closed won by quarter end, by value and by count. Deals added to a category after the snapshot aren't counted. `category_conversion.csv`.
+
+| Quarter | Commit | Best case |
+|---|---|---|
+| 2025-Q4 | 100% by value; 100% by count (9 of 9) | 28% by value; 50% by count (4 of 8) |
+| 2026-Q1 | 74% by value; 93% by count (13 of 14) | 75% by value; 83% by count (5 of 6) |
+| 2026-Q2 | 98% by value; 91% by count (10 of 11) | 75% by value; 86% by count (6 of 7) |
+| 2026-Q3 | 100% by value; 100% by count (11 of 11) | 17% by value; 50% by count (3 of 6) |
+
+- In 2026-Q1 Commit converted no better than Best case by one measure but not the other: ask whether one large deal decided it.
+
+**Commit rules:** an open Commit deal needs a next step and a close date still ahead.
+- 7 with no next step: OP01503, OP01521, OP01535, OP01624, OP01625, OP01626, OP01627.
+- 2 with a close date already past: OP01565 (2026-11-02), OP01567 (2026-11-14).
+- `category_rule_breaks.csv` lists them with owner and amount.
+
+**Actions from forecast calls:**
+- 23 actions, 5 open as of the as-of date; 4 carried forward (still open at the next call), of which 2 have no owner and 3 are past their due date. Open with no due date: 1.
+- Done by the next call: 75% of 20 (the wiki's suggested completion measure; no source benchmarks it).
+- 2026-10-27: Get legal to confirm the Q4 signing calendar (R02; due 2026-11-06): overdue.
+- 2026-11-03: Agree a written Commit checklist (no owner; due 2026-11-13): no owner; overdue.
+- 2026-11-10: Move OP01565 out of Commit or reconfirm its date (R07; due 2026-11-14): overdue.
+- 2026-11-17: Decide who owns the partner-sourced deals (no owner; due none): no owner; no due date.
+- Every action: `review_actions.csv`.
+
 ## Stage design notes
 
 - CRM probability falls as stages advance: Negotiation (40%) is below Proposal sent (50%). Check the stage order and the exit criteria; a later stage should win at least as often.
@@ -298,6 +345,7 @@ Late-moving forecast: R03. Their early calls were far from where they ended; ask
 
 - **this week:** Give every open deal a dated next step agreed with the buyer, or close it lost. Why: 15 open deals ($548,700) have no next step. Measure: open deals without a dated next step. Owner: reps and managers. Effort: S.
 - **this week:** Fix or close open deals whose close date has passed. Why: 5 open deals have a close date before 2026-11-30. Measure: open deals with a past close date. Owner: reps. Effort: S.
+- **this week:** Give each Commit deal a dated next step, and move Commit deals whose close date has passed down a category until the buyer reconfirms the date **(decision for you)**. Why: 7 open Commit deals have no next step and 2 a close date already past, so the category isn't following its rules. Measure: Commit deals breaking a rule at the next call. Owner: sales managers. Effort: S.
 - **this quarter:** Have $8,061,457 of pipeline closing in 2027-Q1 by week 3 of 2027-Q1 (day 20); $6,814,257 more than today. Why: 2027-Q1 has $1,247,200 of pipeline against a $3,265,000 target (0.4x); your target coverage is 2.5x, from week-3 pipeline conversion, mean of 4 quarter(s). You created $10,944,225 per quarter on average over the last 4 quarter(s), created per quarter being the pace to compare with. Measure: 2027-Q1 coverage, checked weekly to week 3. Owner: sales leader and marketing. Effort: L.
 - **this quarter:** Review forecast calls with R05 and their manager; show the call next to their own history until the bias is inside 10%. Why: R05 called +34% above actual on average over 4 quarters. Measure: per-rep bias each quarter. Owner: sales leader. Effort: S.
 - **this quarter:** Drop or merge the Security review stage **(decision for you)**. Why: 88% of deals that passed it skipped it. Measure: number of stages and stage skip rate. Owner: RevOps. Effort: S.
@@ -306,3 +354,5 @@ Late-moving forecast: R03. Their early calls were far from where they ended; ask
 - **this quarter:** Replace the CRM's stage probabilities with the calibrated ones in stage_conversion.csv and recalibrate each quarter **(decision for you)**. Why: probabilities should come from many deals, not defaults or rep guesses. Measure: stage-weighted forecast error vs actual. Owner: RevOps. Effort: S.
 - **this quarter:** Build a second pipeline source alongside Inbound **(decision for you)**. Why: Inbound holds 83% of all open pipeline (flag above 60%), so a dip in that one source moves every quarter's coverage. Measure: largest source's share of open pipeline. Owner: sales leader and marketing. Effort: M.
 - **this quarter:** Make a reason required whenever a close date moves later. Why: 69% of close-date pushes (811 of 1168) have no reason, so slippage can't be traced to a cause. Measure: share of pushes with a reason. Owner: RevOps. Effort: S.
+- **this quarter:** Open the next forecast call with the 4 actions carried forward; give each one owner and a due date, or drop it. Why: 2 carried-forward actions have no owner and 3 are past their due date. Measure: share of actions done by the next call. Owner: the call's chair. Effort: S.
+- **this quarter:** Hold a written CRM update cutoff before each forecast call and run the call from a snapshot taken at the cutoff; changes after it count next week **(decision for you)**. Why: 39 in-scope deals were changed only after the cutoff, before the call, so the call ran on data that moved under it. Measure: CRM update cutoff compliance per call, by rep. Owner: RevOps (sets it) and sales managers (enforce it). Effort: S.

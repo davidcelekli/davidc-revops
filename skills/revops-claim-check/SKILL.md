@@ -39,18 +39,22 @@ network or download runs inside the scripts. They read files and write an output
 | Skill outputs | To build | Any of: `revops-pipeline-forecast`, `revops-deal-desk`, `revops-data-audit`, `revops-icp-scoring`, `revops-territories` and `revops-renewals` output folders, and a folder with the revenue CSVs (`revenue_retention.csv`, `revenue_arr_bridge.csv`, `revenue_targets.csv`, `revenue_at_risk.csv`). |
 | `commentary.json` | Optional, to build | The narrative, written with the user: situation, findings, resolution, recommendations, asks. Numbers only as `{{placeholders}}`. |
 | Config | Optional | Tolerance, fiscal year start, your column and section names (below). |
-| `definitions.json` | Optional | `--definitions` on either script: `{"definitions": [{"name", "aliases", "formula", "window", "owner"}]}`. Adds metrics or overrides the built-in ones (below). |
+| `definitions.json` | Optional | `--definitions` on either script: `{"definitions": [{"name", "aliases", "formula", "window", "owner", "basis", "caveat"}]}`. Adds metrics or overrides the built-in ones (below). |
 
 **Definitions and windows.** A number can follow from its file and still not mean what the sentence
 says. The checker knows the agreed formula and window of the board metrics (NRR and GRR: cohort,
 trailing 12 months; net new ARR, magic number, burn multiple, CAC payback, Rule of 40, quick ratio:
-formula stated, any window) and their aliases ("NRR", "net dollar retention", "NDR" are one metric).
+formula stated, any window; runway, ARR per employee, LTV, LTV:CAC and logo churn rate: formula and a
+caveat printed with the claim) and their aliases ("NRR", "net dollar retention", "NDR" are one metric).
 The window comes from a `window` column in the data rows the claim reads, a `window` key in a JSON
 output, or `"window"` in the claim's source. A retention number on another window, or with no
 window anywhere, is PARTIAL however exactly it matches, and so is a retention target. Aliases share
 one conflict group, and `claim_check.md` reports how many claimed metrics have a written definition.
 If your company really reports NRR on a quarter, say so in `definitions.json`; the pack then says
-"for 2026-Q4 alone".
+"for 2026-Q4 alone". LTV and LTV:CAC also need their churn basis stated (a `basis` column or JSON key, or
+`"basis"` in the claim's source: "logo churn 1.5% a month, trailing 12 months", or "24-month LTV"); without
+one they are PARTIAL however exactly they match. A board metric whose input isn't in the data (no cash
+file for runway) is UNVERIFIED, never estimated.
 
 Header-only templates: `templates/claims.json`, `templates/commentary.json`. Pack layouts:
 `templates/qbr.json`, `templates/board_pack.json`, `templates/board_deck.json`.
@@ -214,6 +218,7 @@ Write to the user:
 - [Conflicting metric definitions](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/conflicting-metric-definitions.md)
 - [Metric definition coverage](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/metric-definition-coverage.md)
 - [Decks built by hand](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/decks-built-by-hand.md)
+- [Runway](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/runway.md) and [LTV to CAC ratio](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/ltv-to-cac-ratio.md) (board metrics, from [reporting and dashboards](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/reporting-dashboards.md))
 - [Net new ARR](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/net-new-arr.md) (other board metrics: `references/sources.md`)
 
 ## Lenses

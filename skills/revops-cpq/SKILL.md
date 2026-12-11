@@ -52,6 +52,7 @@ run directly by Node's type stripping. No npm install is needed: they use Node b
 | Quote (`--quote`, JSON) | Required | Template, currency, term, start date, one year of lines per 12 months of the term (or `lines`, copied to each year), customer values, other values, special terms, `approved`, signatories. No negative quantity or price. A line may give `total` (its agreed net) in place of a discount. A usage line also gives `overage_unit_price` and `unused_commitment`. |
 | Who approves what | For approvals | Without `approvers` on a discount limit, anyone recorded approves. Ask for the approval matrix (who may approve up to which discount) and put it on the limit as `approvers`; ask whether small and enterprise deals use different bands (one limit rule per family or SKU set). |
 | Changes (`--changes`, JSON) | Optional | Typed changes applied in order, all or nothing: to a quote, a template or the catalogue (`references/method.md`). |
+| CRM opportunity, approval times, deal-process policy (`--policy`, JSON) | Optional | `opportunity_id` and `opportunity_stage` on the quote; `requested_at` and `decided_at` on an approval; a policy can require an opportunity, name early stages and set the approval SLA. Without them nothing changes (`references/method.md`, "Deal process"). |
 | Who signs, their emails, the seller's name and address | For the document | Every signer role needs a signatory, and every template variable a value. |
 
 Header-only files to fill: `templates/products.csv` and `templates/price_rules.csv`. Starter
@@ -71,7 +72,7 @@ and exits 1.
 ```bash
 # 1. Price: priced_quote.json, quote_report.md, quote.json (the quote after changes); prints quote_hash
 node scripts/price.ts --catalogue examples-input/products.csv --rules examples-input/price_rules.csv \
-  --quote examples-input/quote_annual.json [--changes changes.json] [--lint lint.json] --out out/quote
+  --quote examples-input/quote_annual.json [--changes changes.json] [--lint lint.json] [--policy policy.json] --out out/quote
 
 # 2. Catalogue and rule hygiene: catalogue_report.md, catalogue_check.json
 node scripts/catalogue_check.ts --catalogue examples-input/products.csv --rules examples-input/price_rules.csv \
@@ -81,7 +82,7 @@ node scripts/catalogue_check.ts --catalogue examples-input/products.csv --rules 
 #    Refused (exit 1, listed) unless the quote's status is ready. The quote's own sections (with its section
 #    changes) are used unless --template names a different template; sections_from says which.
 #    Quote lint runs first: a placeholder or a missing essential refuses it; claim phrases come back as lint_warnings.
-node scripts/document.ts --quote out/quote/priced_quote.json [--template order_form|path.json] [--lint lint.json] --out out/doc
+node scripts/document.ts --quote out/quote/priced_quote.json [--template order_form|path.json] [--lint lint.json] [--policy policy.json] --out out/doc
 
 # Quote lint on any rendered document (a document folder or a .md); writes nothing, exit 1 on an error
 node scripts/lint.ts --document out/doc [--template order_form] [--party "Harbor Lane Analytics"] [--lint lint.json]
@@ -171,6 +172,13 @@ discount. Never compute a price or a discount yourself; every amount comes from 
   form under a new slug needs adding), `not_run` means fix Document readiness first. The lists
   change with `--lint`; pass the same file to `price.ts` and `document.ts`
   (`references/method.md`, "Quote lint").
+- **Deal process (optional).** With `opportunity_id` on the quote, `priced_quote.json` and
+  `document.json` carry it. A policy with `require_opportunity_id` makes a quote without one a
+  problem, so the document is refused ("no quote, no deal"). With `early_stages`, a discount the
+  rep gave at one of those stages adds an `early_discount` warning (Ebsta, correlational). With
+  `requested_at` and `decided_at` on approvals, `approval_turnaround` gives each one's business
+  hours (Monday to Friday, 09:00 to 17:00, no holidays) against the SLA, 8 hours by default
+  (GitLab's basic quote target). None of these moves `quote_hash`.
 - **The effective discount** is the recurring lines' net against the same lines at catalogue
   list price (not uplifted). It is lower than the line discounts suggest when uplifts apply;
   the approval check does not net uplifts this way.
@@ -228,7 +236,8 @@ threshold with its source (`references/sources.md`). For a single quote, say pla
 - **Renewal uplift** goes in `renewal_uplift_percent`, which prints its own clause; never put it in a
   special term (that waits for approval).
 - **Not covered yet:** structured payment and billing terms (payment terms are only checked as
-  present), a CRM `opportunity_id` and quote timestamps.
+  present). The `opportunity_id` is carried as given, never looked up or written to a CRM.
+  Approval turnaround skips no public holidays, and times only approvals, not the whole quote.
 - **Trusted input.** `document.ts` trusts `priced_quote.json` as `price.ts` wrote it. It checks
   again what it can (status, problems, the years against the term, signers and their fields),
   but re-run `price.ts` after any hand edit.
@@ -263,7 +272,7 @@ overage billed as used are not the commitment and not recurring overbilling.
 - Side terms agreed outside the deal desk: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/side-terms-outside-deal-desk.md
 - Custom deal sold without a feasibility check: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/custom-deal-without-feasibility-check.md
 - Unclear discount authority: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/unclear-discount-authority.md
-- Usage delivered but not billed: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/unbilled-usage.md
+- Quotes built outside the CRM: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/quotes-outside-the-crm.md
 
 ## References
 

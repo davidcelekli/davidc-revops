@@ -8,7 +8,7 @@
       "seq": 1,
       "type": "created",
       "quote_id": "Q-KETT-Q009",
-      "quote_sha256": "012d3832e049dc9bec59494e9643bc38a38ea9b350105a494a66a2cc27d00ae7",
+      "quote_sha256": "c50b75d9eece509f56f797265ac45654caa6fff5a3c4a41978c026b51e0fbd82",
       "roster": [
         {
           "role": "client",
@@ -25,10 +25,10 @@
           "email": "yuki.neiliark@ketterow.example"
         }
       ],
-      "document_sha256": "9b352afe1a5fbcf2844be5d8328bfd884feeb52d6082b3c9669a51803400d5d4",
-      "manifest_sha256": "a6b0295e3c572c95aecba32bcf287769180dd7c42d7c7800e65aee592e4bf37b",
+      "document_sha256": "b2b2b246b160e99c8af451415f3e9393046c24ff6287a3a0e6c44ce9498407c3",
+      "manifest_sha256": "2faf91270f75b792cfd208339243e860cc154deee1681d79dd38f1fcffe03b78",
       "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-      "hash": "699b1eb05a3c7132ca53983df66553dd6b5ed5da108aea0c239c052bebecc687"
+      "hash": "6db7edd496da990dfd9131b6610c674196c13c9d0a03515ef80a4b2cda97773e"
     },
     {
       "seq": 2,
@@ -39,10 +39,10 @@
       "signature_text": "Ilse Neithaex",
       "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
       "at": "2026-12-16T10:00:00Z",
-      "document_sha256": "9b352afe1a5fbcf2844be5d8328bfd884feeb52d6082b3c9669a51803400d5d4",
-      "manifest_sha256": "a6b0295e3c572c95aecba32bcf287769180dd7c42d7c7800e65aee592e4bf37b",
-      "prev_hash": "699b1eb05a3c7132ca53983df66553dd6b5ed5da108aea0c239c052bebecc687",
-      "hash": "6eca26d2321238be026ed942b5b69c4322f1c3ed0b2d8f9cfb5dcad3aa6bca9a"
+      "document_sha256": "b2b2b246b160e99c8af451415f3e9393046c24ff6287a3a0e6c44ce9498407c3",
+      "manifest_sha256": "2faf91270f75b792cfd208339243e860cc154deee1681d79dd38f1fcffe03b78",
+      "prev_hash": "6db7edd496da990dfd9131b6610c674196c13c9d0a03515ef80a4b2cda97773e",
+      "hash": "d812e0146293bd084997a0cbccf4a0c23b5f955ad7ea6448d4d6acb2042d95d5"
     },
     {
       "seq": 3,
@@ -53,29 +53,29 @@
       "signature_text": "Yuki Neiliark",
       "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
       "at": "2026-12-17T15:30:00Z",
-      "document_sha256": "9b352afe1a5fbcf2844be5d8328bfd884feeb52d6082b3c9669a51803400d5d4",
-      "manifest_sha256": "a6b0295e3c572c95aecba32bcf287769180dd7c42d7c7800e65aee592e4bf37b",
-      "prev_hash": "6eca26d2321238be026ed942b5b69c4322f1c3ed0b2d8f9cfb5dcad3aa6bca9a",
-      "hash": "53291111d1122c47b0688e2fd039e2a2891ce69325bab6ff4bf93ef0ff447a35"
+      "document_sha256": "b2b2b246b160e99c8af451415f3e9393046c24ff6287a3a0e6c44ce9498407c3",
+      "manifest_sha256": "2faf91270f75b792cfd208339243e860cc154deee1681d79dd38f1fcffe03b78",
+      "prev_hash": "d812e0146293bd084997a0cbccf4a0c23b5f955ad7ea6448d4d6acb2042d95d5",
+      "hash": "ef0fdbf669a50b58fe40e8f36240e231bae8e0af4659ac89cf7410505eaefec8"
     },
     {
       "seq": 4,
       "type": "completed",
       "at": "2026-12-17T15:30:00Z",
-      "document_sha256": "9b352afe1a5fbcf2844be5d8328bfd884feeb52d6082b3c9669a51803400d5d4",
-      "manifest_sha256": "a6b0295e3c572c95aecba32bcf287769180dd7c42d7c7800e65aee592e4bf37b",
-      "prev_hash": "53291111d1122c47b0688e2fd039e2a2891ce69325bab6ff4bf93ef0ff447a35",
-      "hash": "9b4bb0814445927579d5ffcfe41328e3bf234f2c4e934cb2894ed10ec96bdb2c"
+      "document_sha256": "b2b2b246b160e99c8af451415f3e9393046c24ff6287a3a0e6c44ce9498407c3",
+      "manifest_sha256": "2faf91270f75b792cfd208339243e860cc154deee1681d79dd38f1fcffe03b78",
+      "prev_hash": "ef0fdbf669a50b58fe40e8f36240e231bae8e0af4659ac89cf7410505eaefec8",
+      "hash": "aaa9f6e6e65d5dea988e40dd7de8f12cf8cab108d6f09d04f46b36862a218096"
     },
     {
       "seq": 5,
       "type": "sealed",
-      "signed_pdf_sha256": "b1bd151ae09d6b784a0c46f11922e748baa68a0b138d4ff5021460627e03df1e",
+      "signed_pdf_sha256": "a431aeb1744dfda651d8cc0dfeff6034fef3673c242fc6bfb59a63ee7ab2d9ef",
       "at": "2026-12-17T15:30:00Z",
-      "document_sha256": "9b352afe1a5fbcf2844be5d8328bfd884feeb52d6082b3c9669a51803400d5d4",
-      "manifest_sha256": "a6b0295e3c572c95aecba32bcf287769180dd7c42d7c7800e65aee592e4bf37b",
-      "prev_hash": "9b4bb0814445927579d5ffcfe41328e3bf234f2c4e934cb2894ed10ec96bdb2c",
-      "hash": "fd9ac34240e55b505fe774a7c0061a3bf2ceec7f921a5f17559b37b120eecd10"
+      "document_sha256": "b2b2b246b160e99c8af451415f3e9393046c24ff6287a3a0e6c44ce9498407c3",
+      "manifest_sha256": "2faf91270f75b792cfd208339243e860cc154deee1681d79dd38f1fcffe03b78",
+      "prev_hash": "aaa9f6e6e65d5dea988e40dd7de8f12cf8cab108d6f09d04f46b36862a218096",
+      "hash": "77b9a1cb2c84b78165c4430119ec9205e984f853cdce5d2309e93bc985585f10"
     }
   ]
 }

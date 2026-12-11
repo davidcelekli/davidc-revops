@@ -181,6 +181,9 @@ overage are separate fields because usage revenue is recognised as it is consume
 nobody wrote down is never billed (wiki: CPQ and quoting, usage delivered but not billed). One
 operator priced overage 40-50% above the committed price [operator]; the engine sets no premium.
 
+Optional `opportunity_id` and `opportunity_stage` on the quote, and `requested_at` and
+`decided_at` on an approval, are described under "Deal process" below.
+
 `lines` in place of `years` makes one year per 12 months of the term (rounded up), each with
 the same lines. Unknown keys anywhere are refused with the path to them. A line's `total` (its
 agreed net for the year, for example `"12000"`) and its `discount_percent` are never both given.
@@ -414,6 +417,65 @@ hash from the quote and its prices as read, never from a stored field. An entry 
 When the quote has approvals, `document.ts` writes them into the audit's `created` event
 (`approvals`), and the signing certificate lists each one: the discount, who approved it, when,
 its expiry and the quote hash. A quote with none keeps the created event as before.
+
+## Deal process (optional): opportunity, early discount, approval turnaround
+
+Everything in this section is optional. Without an opportunity on the quote, times on the
+approvals and a `--policy` file, every output is exactly as before (no new keys, same bytes).
+
+**Opportunity.** The quote may carry `opportunity_id` and `opportunity_stage` (text, 1-200
+characters). They are copied to the top level of `priced_quote.json`, to `price.ts` stdout, to the
+report's first lines and to the document manifest (`document.json`). They are not part of the
+quote hash: linking a quote to its opportunity does not invalidate an approval. The skill never
+looks the id up in a CRM; it carries what it is given.
+
+**Approval times.** An `approved` entry may carry `requested_at` and `decided_at`, ISO date and
+times (`2026-12-07T09:30:00`, with `Z` or an offset such as `+01:00`, or without either). They are
+not part of the quote hash and do not change which approval holds. When any kept approval has one,
+`priced_quote.json` (and stdout) gets `approval_turnaround`: one entry per such approval with
+`business_hours`, `sla_business_hours`, `sla_source` and `within_sla` (true at or under the SLA),
+and the report gets an "Approval turnaround" section. Approvals that cover no discount on the
+quote are dropped before this, as they are for the audit.
+- Business hours are Monday to Friday, 09:00 to 17:00, counted on the requester's clock, to two
+  decimals. [pack default] Public holidays are not taken out: a request over a holiday counts it
+  as a working day.
+- Time zones: with an offset on both, `decided_at` is moved to `requested_at`'s offset; with
+  neither, both are read as written; with only one, the entry says "not assessed: mixed time
+  zones". A decision before its request, or a missing time, is "not assessed" too
+  (`business_hours` and `within_sla` null).
+- The SLA defaults to 8 business hours: GitLab's deal desk resolution target for a basic quote
+  request (8 hours for basic to 48 for complex, assuming a complete request); Sourcegraph's deal
+  desk service level is one business day, the same 8 hours. [company] Set it with the policy.
+  `revops-deal-desk` audits closed deals with 8 hours for managers and 16 (two business days) for
+  VP and CFO approvals; to judge a quote the same way, map the roles:
+  `{"default": 8, "VP Sales": 16, "CFO": 16}`.
+
+**The policy file (`--policy policy.json`, on `price.ts` and `document.ts`).** A separate file
+from `--lint`: lint reads the rendered document's text, while these are deal-process rules over
+quote fields and approval records. Unknown keys are refused; every key is optional, and an empty
+file `{}` changes nothing. Pass the same file to both scripts.
+
+```json
+{ "require_opportunity_id": true, "early_stages": ["Discovery", "Qualification"],
+  "approval_sla_business_hours": { "cfo": 16, "default": 8 } }
+```
+
+- `require_opportunity_id` (true or false, default false): a quote with no `opportunity_id` is a
+  problem (status `problems`), and `document.ts` refuses it, also when it is given the policy for
+  a quote priced without it. A blocking problem, not a warning, because the fix the wiki names is
+  "no quote, no deal": every quote linked to one opportunity. It is opt-in because many teams
+  quote outside a CRM today. [pack default: the wiki marks "no quote, no deal" as reasoning, unsourced] ([quotes built outside the CRM](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/quotes-outside-the-crm.md))
+- `early_stages` (stage names, any case): when the quote's `opportunity_stage` is one of them and
+  a line carries a discount the rep gave (a `discount_percent` above 0, a `total` the engine turned
+  into a discount, or a `unit_price` below catalogue list), `priced.warnings` gets one
+  `early_discount:` warning naming the lines. Automatic tier, term, bundle and package discounts
+  from the rules are the price book, not a negotiation, and do not count. No stage on the quote,
+  or no `early_stages`, says nothing. The warning cites Ebsta and Pavilion's 2024 benchmarks:
+  deals where discount was discussed before the negotiation stage had 39% lower win rates. That
+  is a correlation in one vendor's data, not a cause. ([discounting before value is agreed](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/early-discounting.md))
+- `approval_sla_business_hours`: a number for every approval, or a map from approver role (the
+  approval's `role`, else its `by`, in any case) to hours, with `default` for the rest. Without
+  it, 8.
 
 ## Quote lint
 

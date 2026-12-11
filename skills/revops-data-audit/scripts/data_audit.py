@@ -8,7 +8,12 @@ merges come out as proposals with a rollback file.
     python3 data_audit.py --opportunities opps.csv [--accounts accounts.csv] \
         [--contacts contacts.csv] [--fields fields.csv] [--users users.csv] [--stages stages.csv] \
         [--contact-roles roles.csv] [--field-owners owners.csv] [--trusted trusted_accounts.csv] \
-        [--config config.json] [--previous earlier-audit/] [--as-of 2026-11-30] --out data-audit/
+        [--config config.json] [--previous earlier-audit/] [--as-of 2026-11-30] \
+        [--automations automations.csv] [--automation-runs runs.csv] [--stage-requirements stage_reqs.csv] \
+        --out data-audit/
+
+The last three, and description / last_used columns on the field list and parent_name on accounts, are
+optional governance inputs; without them every output is exactly what it was before they existed.
 
 Writes to --out:
   report.md                 scorecard, top issues, fix plan, prevention rules, recommendation candidates
@@ -85,6 +90,10 @@ ALIASES = {
         "size_band": ["size_band", "employee_band", "company_size", "employee_range", "size"],
         "employees": ["employees", "numberofemployees", "number_of_employees", "employee_count", "headcount"],
         "revenue": ["annual_revenue", "annualrevenue", "revenue"],
+        # a parent named in text with no parent link (governance; only checked when the column exists)
+        "parent_name": ["parent_name", "parent_account_name", "parent_account", "ultimate_parent",
+                        "ultimate_parent_name", "ultimate_parent_account", "parent_company_name",
+                        "global_ultimate_parent"],
     },
     "contact": {
         "id": ["contact_id", "lead_id", "id", "record_id", "contactid"],
@@ -119,6 +128,8 @@ ALIASES = {
         "source_system": ["source_system", "source", "system_of_record"],
         "used_in": ["used_in_reports", "report_count", "usage_count", "used_in"],
         "definition": ["definition", "description", "help_text"],
+        "last_used": ["last_used", "last_used_date", "last_populated", "last_populated_date", "last_value_change",
+                      "last_written"],
     },
     "user": {
         "id": ["user_id", "id", "owner_id", "ownerid"],
@@ -144,6 +155,41 @@ ALIASES = {
         "field": ["field", "field_name", "api_name"],
         "owner": ["owner", "field_owner"],
         "source_system": ["source_system", "source", "system_of_record"],
+    },
+    # governance inputs (optional): validation rules and automations, their run log, stage requirements
+    "automation": {
+        "name": ["name", "automation", "automation_name", "rule_name", "flow_name", "workflow_name", "api_name",
+                 "developer_name", "label"],
+        "object": ["object", "sobject", "entity", "object_name", "trigger_object"],
+        "type": ["type", "automation_type", "kind", "process_type"],
+        "active": ["active", "is_active", "isactive", "status", "enabled"],
+        "last_modified": ["last_modified", "last_modified_date", "lastmodifieddate", "modified_at", "updated_at",
+                          "changed_at"],
+        "modified_by": ["modified_by", "last_modified_by", "lastmodifiedby", "lastmodifiedbyid", "updated_by",
+                        "changed_by"],
+        "owner": ["owner", "automation_owner", "business_owner"],
+        "tested": ["tested", "is_tested", "test_passed", "sandbox_tested", "tested_in_sandbox"],
+        "change_record": ["change_record", "change_record_id", "change_id", "change_ticket", "ticket", "ticket_id",
+                          "change_request"],
+    },
+    "automation_run": {
+        "automation": ["automation", "automation_name", "name", "flow", "flow_name", "workflow", "rule"],
+        "run_at": ["run_at", "ran_at", "started_at", "start_time", "timestamp", "run_date", "date", "created_date"],
+        "status": ["status", "result", "outcome", "run_status"],
+    },
+    "stage_req": {
+        "stage": ["stage", "stage_name", "name"],
+        "required_fields": ["required_fields", "fields_required", "required"],
+        "exit_criteria": ["exit_criteria", "exit_criterion", "criteria_to_exit", "exit_rule"],
+        "control": ["control", "control_level", "enforcement", "enforced", "tier"],
+    },
+    # optional: one row per deal per stage visit, for won deals' time in each stage
+    "stage_history": {
+        "opportunity_id": ["opportunity_id", "opp_id", "deal_id", "opportunityid"],
+        "stage": ["stage", "stage_name", "to_stage", "new_stage", "stagename"],
+        "entered": ["entered_date", "entered", "entered_at", "stage_entered", "start_date", "from_date",
+                    "created_date"],
+        "exited": ["exited_date", "exited", "exited_at", "exit_date", "left_date", "end_date", "to_date"],
     },
     "trusted": {
         "account_id": ["account_id", "id"],
@@ -232,9 +278,15 @@ DEFAULTS = {
     # after Kellogg [practitioner]); a required field holding one counts as blank.
     "required_placeholders": ["tbd", "tba", "n/a", "na", "-", "--", "?", ".", "x", "unknown", "none", "todo",
                               "pending", "not specified"],
-    # Open deals older than this percentile of won deals' cycle (created to close) are aged (RevOps wiki,
-    # failure-modes/stale-pipeline.md, after Revspire [vendor]); needs min_won_for_age won deals with dates.
-    "won_age_percentile": 75,
+    # Open deals older (as-of minus created) than this multiple of the median won cycle (created to close) are
+    # aged: "older than twice the usual sales cycle" (RevOps wiki, failure-modes/stale-pipeline.md, after
+    # Salesloft [vendor]; templates/validation-rule-catalogue.md OPP-R02 "times the median cycle"; median per
+    # metrics/sales-cycle-length.md). Needs min_won_for_age won deals with both dates.
+    "won_cycle_multiple": 2.0,
+    # Days in the current stage past this percentile of won deals' time in that stage are aged (wiki
+    # stale-pipeline.md, after Revspire [vendor]). A time-in-stage rule: runs only with a stage-history export
+    # (--stage-history) and min_won_for_age won deals per stage; never applied to whole-deal age.
+    "won_stage_percentile": 75,
     "min_won_for_age": 5,
     "duplicate_new_days": 30,          # window for the new-record duplicate rate (wiki duplicate-record-rate.md)
     # Product-led: sign-up contacts not yet matched to a company stay unlinked and aren't orphans
@@ -283,7 +335,56 @@ CHECKS = {
     "email_domain_mismatch": ("Contact email domain differs from the account's", "integrity", "S", "RevOps"),
     "bounced_email": ("Hard-bounced contact emails", "validity", "S", "marketing ops"),
     "inactive_contact": ("Contacts with no activity in a year or more", "timeliness", "S", "RevOps"),
+    # governance checks: field, automation and stage set-up; each runs only on its own optional file or column
+    "undocumented_field": ("Fields with no description", None, "M", "RevOps lead"),
+    "duplicate_meaning_field": ("Fields that repeat another field's meaning", None, "M", "CRM admin"),
+    "catch_all_picklist": ("Picklists that offer a catch-all value", None, "S", "CRM admin"),
+    "untested_automation_change": ("Automation changes with no change record or test", None, "M", "RevOps"),
+    "automation_departed_owner": ("Automations owned by departed or unknown users", None, "S", "RevOps"),
+    "automation_failure": ("Automations failing or idle", None, "M", "RevOps"),
+    "stage_requirements": ("Stages with no requirements or exit criteria, unenforced, or named as a status",
+                           None, "L", "RevOps and sales leader"),
 }
+# Checks that need governance metadata. When their input is absent they are silent: not "not assessed", so a run
+# without the new files writes exactly what it wrote before.
+GOVERNANCE_CHECKS = ("undocumented_field", "duplicate_meaning_field", "catch_all_picklist", "untested_automation_change",
+                     "automation_departed_owner", "automation_failure", "stage_requirements")
+# Their thresholds. Kept out of DEFAULTS so the summary's config is unchanged; set any of them in the config.
+GOV_DEFAULTS = {
+    "field_governance": False,        # run the label-based field checks on a field list without new columns
+    "stage_governance": False,        # check stage names for statuses without a stage-requirements file
+    "field_unused_days": 365,         # a field not written for this long is unused [pack default]
+    "automation_change_days": 90,     # changes in the last quarter (RevOps wiki: "pull the change history for the
+                                      # last quarter", untested-automation-changes.md)
+    "automation_error_days": 7,       # HubSpot's "errors in the last 7 days" filter [vendor product window]
+    "automation_idle_days": 90,       # HubSpot's "idle for 90 days" filter [vendor product window]
+    "catch_all_values": ["other", "others", "misc", "miscellaneous", "unknown", "n/a", "na", "none", "tbd",
+                         "general", "not specified", "various", "-"],
+}
+# A stage value that is a working state, not buyer progress (RevOps wiki, stage-and-status-mixed.md, after HubSpot's
+# lead status values) [pack default list]
+STATUS_STAGE = re.compile(r"\b(on[\s_-]?hold|hold|paused?|stalled|parked|dormant|nurtur\w*|recycl\w*|"
+                          r"attempt\w*|connected|no[\s_-]?response|unresponsive|bad[\s_-]?timing|waiting|"
+                          r"inactive|cold|re-?engage\w*)\b", re.I)
+# automation run status: an error, a run stopped on purpose (a condition or rule working as designed), or success
+FAILED_RUN = re.compile(r"\b(error\w*|fail\w*|fault\w*|exception|abort\w*|crash\w*)", re.I)
+SKIPPED_RUN = re.compile(r"\b(skip\w*|stopped|filtered|condition\w*|not met|cancel\w*|blocked|no action)", re.I)
+OK_RUN = re.compile(r"\b(success\w*|succeeded|complete\w*|ok|done|finished|passed|ran)\b", re.I)
+
+
+def enforced(control):
+    """A stage requirement's control level that the CRM enforces: a hard block or a warning (validation rule,
+    pipeline rule). 'Shown', 'guidance', 'report', 'none' or blank only display it."""
+    c = (control or "").strip().lower()
+    if not c or re.search(r"\b(not|no|none|shown|show|display\w*|guid\w*|optional|report\w*|path|false)\b", c):
+        return False
+    return bool(re.search(r"hard|block|required|validation|warn|rule|enforc|^(yes|y|true)$", c))
+
+
+# seller activities the older stage-name rule misses (Kellogg: demo is not a stage) [pack default list]
+MORE_ACTIVITY = re.compile(r"\b(demo|demos|presentation|meeting|call|trial started)\b", re.I)
+# a field label with these words removed names the same thing ("Segment", "Segment 2", "Legacy Segment")
+FIELD_QUALIFIERS = re.compile(r"\b(old|new|legacy|deprecated|copy|backup|temp|tmp|dnu|do not use|v\d+|\d+|c)\b")
 DIMENSIONS = ["completeness", "uniqueness", "validity", "timeliness", "integrity"]
 # deal checks that examine open deals only (scores use open deals as their denominator)
 OPEN_ONLY = {"required_field_blank", "no_next_step", "zero_amount", "past_close_date", "stale_deal",
@@ -528,7 +629,9 @@ TEXT_DATE_FORMATS = ("%b %d, %Y", "%B %d, %Y", "%b %d %Y", "%B %d %Y", "%d %b %Y
 NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2}|\d{4})$")
 DATE_COLUMNS = {"opportunity": ["close_date", "created_date", "last_activity", "last_modified", "stage_entered",
                                 "next_step_date"],
-                "account": ["created_date"], "contact": ["created_date", "last_activity"], "field": ["created_date"]}
+                "account": ["created_date"], "contact": ["created_date", "last_activity"],
+                "field": ["created_date", "last_used"], "automation": ["last_modified"], "automation_run": ["run_at"],
+                "stage_history": ["entered", "exited"]}
 
 
 def parse_date(v, order="mdy"):
@@ -914,6 +1017,10 @@ class Audit:
     def has(self, kind, col):
         return col in self.cols.get(kind, set())
 
+    def g(self, key):
+        """A governance setting: the config's value, else its default (kept out of the recorded config)."""
+        return self.cfg.get(key, GOV_DEFAULTS[key])
+
     def blank_kind(self, v):
         """'' when the value answers the field; 'blank', or "a placeholder ('TBD')" when it doesn't."""
         t = str(v or "").strip()
@@ -989,6 +1096,13 @@ class Audit:
         from_settings = {}
         for name, s in self.stage_settings.items():
             r = self.rank.get(name)
+            for f in re.split(r"[;,|]", s.get("required_fields") or ""):
+                f = norm_header(f)
+                if f and r:
+                    from_settings[f] = min(from_settings.get(f, r), r)
+        # a stage-requirements file (--stage-requirements) adds its required fields the same way
+        for s in self.d.get("stage_req") or []:
+            r = self.rank.get((s.get("stage") or "").strip().lower())
             for f in re.split(r"[;,|]", s.get("required_fields") or ""):
                 f = norm_header(f)
                 if f and r:
@@ -1525,6 +1639,24 @@ class Audit:
                              f"amount is {'blank' if not o.get('amount') else 'zero'} at stage {o.get('stage')}")
 
     # ----- timeliness -----
+    def won_stage_times(self):
+        """{stage (lowercase): (percentile days, won deals)} of won deals' time in each stage, from the stage-history
+        export; stages with fewer than min_won_for_age won deals are left out."""
+        won = {o.get("id") for o in self.opps if o["_outcome"] == "won" and o.get("id")}
+        days = defaultdict(list)
+        for r in self.d.get("stage_history") or []:
+            en, ex = date(r.get("entered")), date(r.get("exited"))
+            if r.get("opportunity_id") in won and r.get("stage") and en and ex and ex >= en:
+                days[r["stage"].strip().lower()].append((ex - en).days)
+        out = {}
+        for st, v in days.items():
+            if len(v) >= self.cfg["min_won_for_age"]:
+                v.sort()
+                q = self.cfg["won_stage_percentile"] / 100 * (len(v) - 1)   # linear interpolation between ranks
+                lo = int(q)
+                out[st] = (v[lo] + (v[min(lo + 1, len(v) - 1)] - v[lo]) * (q - lo), len(v))
+        return out
+
     def check_timeliness(self):
         if self.has("opportunity", "close_date"):
             self.ran("past_close_date", ["opportunity"])
@@ -1549,21 +1681,36 @@ class Audit:
                     o["_dis"] = (self.as_of - se).days
                     days[(o.get("stage") or "").lower()].append(o["_dis"])
             med = {s: statistics.median(v) for s, v in days.items() if len(v) >= self.cfg["min_deals_for_stage_median"]}
-        won_p, won_n = None, 0
+        won_med, won_n, won_lim = None, 0, None
         if self.has("opportunity", "created_date") and self.has("opportunity", "close_date"):
             cyc = sorted((date(o.get("close_date")) - date(o.get("created_date"))).days for o in self.opps
                          if o["_outcome"] == "won" and date(o.get("close_date")) and date(o.get("created_date"))
                          and date(o.get("close_date")) >= date(o.get("created_date")))
             won_n = len(cyc)
             if won_n >= self.cfg["min_won_for_age"]:
-                q = self.cfg["won_age_percentile"] / 100 * (won_n - 1)   # linear interpolation between ranks
-                lo = int(q)
-                won_p = cyc[lo] + (cyc[min(lo + 1, won_n - 1)] - cyc[lo]) * (q - lo)
+                won_med = statistics.median(cyc)
+                won_lim = self.cfg["won_cycle_multiple"] * won_med
             elif won_n:
                 self.notes.append(f"Only {won_n} won deals have created and close dates (under "
                                   f"{self.cfg['min_won_for_age']}), so open deals weren't aged against won deals.")
-        self.won_age = {"percentile": self.cfg["won_age_percentile"], "days": won_p, "won_deals": won_n}
-        if act_col or med or won_p is not None:
+        stage_p = self.won_stage_times()
+        hist = self.d.get("stage_history") is not None
+        if not hist and med is not None and any(o.get("_dis") is not None for o in self.open_opps):
+            self.notes.append(f"No stage history export, so time in stage wasn't compared with the "
+                              f"{self.cfg['won_stage_percentile']:g}th percentile of won deals' time in that stage "
+                              "(RevOps wiki, stale pipeline). Add a stage history export to check it; whole-deal age "
+                              "is not used as a stand-in.")
+        if hist:
+            short = sorted({o.get("stage") for o in self.open_opps if o.get("stage")
+                            and o["stage"].lower() not in stage_p})
+            if short:
+                self.notes.append(f"Fewer than {self.cfg['min_won_for_age']} won deals in the stage history for "
+                                  f"{', '.join(short)}, so time in those stages wasn't compared with won deals.")
+        self.won_age = {"basis": "median won cycle (created to close)", "multiple": self.cfg["won_cycle_multiple"],
+                        "median_days": won_med, "days": won_lim, "won_deals": won_n,
+                        "stage_percentile": self.cfg["won_stage_percentile"], "stage_history": hist,
+                        "stage_days": {s: v[0] for s, v in sorted(stage_p.items())}}
+        if act_col or med or won_lim is not None or stage_p:
             self.ran("stale_deal", ["opportunity"])
             for o in self.open_opps:
                 why = []
@@ -1571,14 +1718,19 @@ class Audit:
                 unreadable = act_col and o.get(act_col) and last is None   # reported as a format problem
                 if act_col and not unreadable and (last is None or (self.as_of - last).days >= self.cfg["stale_days"]):
                     why.append(f"no activity for {(self.as_of - last).days} days" if last else "no activity recorded")
-                m = med.get((o.get("stage") or "").lower())
+                st = (o.get("stage") or "").lower()
+                m = med.get(st)
                 if m and o.get("_dis") is not None and o["_dis"] >= self.cfg["stage_median_multiple"] * m:
                     why.append(f"aged: {o['_dis']} days in stage, at or over {self.cfg['stage_median_multiple']:g}x "
                                f"the stage median of {m:g} days")
+                sp = stage_p.get(st)
+                if sp and o.get("_dis") is not None and o["_dis"] > sp[0]:
+                    why.append(f"aged: {o['_dis']} days in stage, past the {self.cfg['won_stage_percentile']:g}th "
+                               f"percentile of won deals' time in {o.get('stage')} ({sp[0]:g} days, {sp[1]} won deals)")
                 cr = date(o.get("created_date"))
-                if won_p is not None and cr and (self.as_of - cr).days > won_p:
-                    why.append(f"aged: open {(self.as_of - cr).days} days, past the "
-                               f"{self.cfg['won_age_percentile']:g}th percentile of won deals' cycle ({won_p:g} days, "
+                if won_lim is not None and cr and (self.as_of - cr).days > won_lim:
+                    why.append(f"aged: open {(self.as_of - cr).days} days, over "
+                               f"{self.cfg['won_cycle_multiple']:g}x the median won cycle ({won_med:g} days, "
                                f"{won_n} won deals)")
                 if why:
                     self.add(o.get("id"), "opportunity", "stale_deal", "medium", self.amt(o), o.get("owner"),
@@ -1736,6 +1888,8 @@ class Audit:
                          f"catch-all account: {n} contacts, deals and child accounts under it, over {limit}; one "
                          "parent with that many children causes record-lock and sharing problems (data skew). Leave "
                          "unmatched records unlinked until they are matched", key="catch_all")
+        if self.has("account", "parent_name"):
+            self.check_parent_signals()
         if not self.has("account", "parent_id"):
             if "account_hierarchy" not in self.assessed:
                 self.skip("account_hierarchy", "no parent ID column on accounts")
@@ -1754,6 +1908,38 @@ class Audit:
                 self.add(a.get("id"), "account", "account_hierarchy", "medium", self.acc_pipeline.get(a.get("id"), 0),
                          a.get("owner"), f"owner differs from parent {p}'s owner ({parent['owner']}); "
                          "reparenting doesn't update child owners", key="parent_owner")
+
+    def check_parent_signals(self):
+        """An account that names its parent in text (parent name, ultimate parent) but has no parent link
+        (RevOps wiki, account-hierarchy-missing.md). Only with a parent-name column."""
+        self.ran("account_hierarchy", ["account"])
+        sfx = self.cfg["legal_suffixes"]
+        by_name, by_dom = defaultdict(set), defaultdict(set)
+        for a in self.accounts:
+            if a.get("id"):
+                n = norm_name(a.get("name"), sfx)
+                if n:
+                    by_name[n].add(a["id"])
+                d = company_domain(a.get("domain"), self.cfg)
+                if d:
+                    by_dom[d].add(a["id"])
+        for a in self.accounts:
+            pn = (a.get("parent_name") or "").strip()
+            if not pn or a.get("parent_id") or not a.get("id"):
+                continue
+            key = norm_name(pn, sfx)
+            dom = company_domain(pn, self.cfg) if "." in pn else ""
+            if key and key == norm_name(a.get("name"), sfx) or dom and dom == company_domain(a.get("domain"), self.cfg):
+                continue    # names itself: the top of its own tree
+            hits = sorted((by_name.get(key, set()) | (by_dom.get(dom, set()) if dom else set())) - {a["id"]})
+            if hits:
+                self.add(a["id"], "account", "account_hierarchy", "medium", self.acc_pipeline.get(a["id"], 0),
+                         a.get("owner"), f"names its parent '{pn}' ({', '.join(hits[:3])}) but has no parent link; "
+                         "set the parent so pipeline, renewals and customer counts roll up", key="parent_signal")
+            else:
+                self.add(a["id"], "account", "account_hierarchy", "low", self.acc_pipeline.get(a["id"], 0),
+                         a.get("owner"), f"names a parent ('{pn}') that isn't in the account export, and has no "
+                         "parent link; add the parent account and link it", key="parent_signal")
 
     # ----- validity: picklists and stages -----
     def check_picklists(self):
@@ -1926,6 +2112,12 @@ class Audit:
                 "underused" if fill < self.cfg["underused_fill"] else "in use"
             if truthy(f.get("required")) and status in ("unused", "underused"):
                 status = "required but never filled" if fill == 0 else "required but rarely filled"
+            # last written (a governance column): a field nobody has written for field_unused_days is unused too
+            last_used = date(f.get("last_used")) if f.get("last_used") else None
+            idle_days = (self.as_of - last_used).days if last_used else None
+            if (idle_days is not None and idle_days > self.g("field_unused_days") and not new
+                    and not truthy(f.get("required")) and status in ("in use", "not measured")):
+                status = "not used lately"
             note = notes.get((obj, key)) or {}
             owner = note.get("owner") or f.get("owner") or ""
             source = note.get("source_system") or f.get("source_system") or ""
@@ -1938,11 +2130,15 @@ class Audit:
                                     "required_at_stage": self.required_label(key, f), "source_system": source,
                                     "update_rule": "", "fill_rate": "" if fill is None else round(fill, 3),
                                     "status": status, "_important": important, "_used": f.get("used_in")})
-            if fill is None and not new and not f.get("_notes_only"):
+            if fill is None and not new and not f.get("_notes_only") and last_used is None:
                 unmeasured.append(name)
             if status in ("unused", "underused"):
                 self.add(f"{obj}.{name}", "field", "unused_field", "low", 0, owner,
                          f"{fill:.0%} filled ({status}); created {created or 'date unknown'}")
+            elif status == "not used lately":
+                self.add(f"{obj}.{name}", "field", "unused_field", "low", 0, owner,
+                         f"last used {last_used} ({idle_days} days ago; flag after {self.g('field_unused_days')} "
+                         f"days without a write); created {created or 'date unknown'}", key="last_used")
             elif status.startswith("required but"):
                 self.ran("required_field_blank", ["field"])
                 self.add(f"{obj}.{name}", "field", "required_field_blank", "medium", 0, owner,
@@ -1972,6 +2168,294 @@ class Audit:
             return "every open stage"
         st = self.open_stages[r - 1] if self.rank and r - 1 < len(self.open_stages) else f"stage {r}"
         return f"from {st}"
+
+    # ----- governance: fields, automations, stage requirements (each only with its own input) -----
+    def check_field_governance(self):
+        """Fields with no description, fields that repeat another's meaning, picklists offering a catch-all value.
+        Runs when the field list carries a description or last-used column, or with field_governance set."""
+        meta = [f for f in (self.d.get("field") or []) if f.get("field")]
+        has_def, has_used = self.has("field", "definition"), self.has("field", "last_used")
+        if not meta or not (has_def or has_used or self.g("field_governance")):
+            return
+        rows = {(r["object"], r["field"]): r for r in getattr(self, "field_rows", [])}
+        listed = [f for f in meta if (f.get("type") or "").strip().lower() != "id"]
+        stats = {"fields": len(listed)}
+        if has_def:
+            self.ran("undocumented_field", ["field"])
+            missing = 0
+            for f in listed:
+                obj, name = obj_of(f.get("object")), f["field"]
+                if self.blank_kind(f.get("definition")):
+                    missing += 1
+                    r = rows.get((obj, name)) or {}
+                    self.add(f"{obj}.{name}", "field", "undocumented_field", "medium" if r.get("_important") else "low",
+                             0, r.get("owner") or f.get("owner"), "no description: write what it means, its allowed "
+                             "values, who fills it in and which reports and automations use it")
+            stats["with_description"] = len(listed) - missing
+            stats["description_coverage"] = round((len(listed) - missing) / len(listed), 3) if listed else None
+        else:
+            self.skip("undocumented_field", "the field list has no description column")
+        # the same meaning twice: labels equal once qualifiers (old, legacy, 2, copy...) are removed, or one description
+        self.ran("duplicate_meaning_field", ["field"])
+        groups = defaultdict(set)
+        bare = set()   # (object, label) where one field carries the plain label
+        for f in listed:
+            obj = obj_of(f.get("object"))
+            label = re.sub(r"[^a-z0-9]+", " ", (f.get("label") or f["field"]).lower())
+            key = " ".join(FIELD_QUALIFIERS.sub(" ", label).split())
+            if key:
+                groups[(obj, "label", key)].add(f["field"])
+                if " ".join(label.split()) == key:
+                    bare.add((obj, key))
+            d = " ".join(re.sub(r"[^a-z0-9]+", " ", (f.get("definition") or "").lower()).split())
+            if len(d.split()) >= 3:
+                groups[(obj, "description", d)].add(f["field"])
+        pairs = defaultdict(set)   # (object, field) -> the fields it repeats
+        for (obj, how, key), names in groups.items():
+            # a label group needs the plain label itself ("Segment" with "Segment 2"), so numbered siblings such as
+            # "Address Line 1" and "Address Line 2" aren't read as copies
+            if len(names) > 1 and (how == "description" or (obj, key) in bare):
+                for n in names:
+                    pairs[(obj, n)].update(names - {n})
+        for (obj, n), others in sorted(pairs.items()):
+            r = rows.get((obj, n)) or {}
+            self.add(f"{obj}.{n}", "field", "duplicate_meaning_field", "medium", 0, r.get("owner"),
+                     "repeats the meaning of " + ", ".join(sorted(others)[:4]) + " (same name once 'old', 'legacy', "
+                     "numbers and the like are removed, or the same description); keep one, map the other's values "
+                     "into it and retire it")
+        stats["duplicate_meaning_fields"] = len(pairs)
+        self.ran("catch_all_picklist", ["field"])
+        catch = {str(v).lower() for v in self.g("catch_all_values")}
+        n_catch = 0
+        for f in listed:
+            vals = [v.strip() for v in re.split(r"[;|]", f.get("picklist_values") or "") if v.strip()]
+            hit = [v for v in vals if v.lower() in catch]
+            if hit:
+                n_catch += 1
+                obj = obj_of(f.get("object"))
+                r = rows.get((obj, f["field"])) or {}
+                self.add(f"{obj}.{f['field']}", "field", "catch_all_picklist", "low", 0, r.get("owner"),
+                         f"the picklist offers {', '.join(repr(v) for v in hit)}: a value that answers nothing. Replace "
+                         "it with specific values, or require a short reason when it is picked")
+        stats["catch_all_picklists"] = n_catch
+        if has_used:
+            stats["not_used_days"] = self.g("field_unused_days")
+            stats["not_used_lately"] = sum(1 for r in getattr(self, "field_rows", []) if r["status"] == "not used lately")
+        self.field_governance = stats
+
+    def _user_status(self):
+        users = self.d.get("user")
+        if users is None or not {"id", "name"} & self.cols.get("user", set()):
+            return None
+        status = {}
+        for u in users:
+            for k in (u.get("id"), u.get("name")):
+                if k:
+                    status[k.strip().lower()] = user_active(u.get("active"))
+        return status
+
+    def check_automations(self):
+        """Automation changes with no change record or test, automations owned by departed users, and the run
+        failure rate with failing and idle automations (RevOps wiki, untested-automation-changes.md and
+        metrics/automation-failure-rate.md)."""
+        autos = [a for a in (self.d.get("automation") or []) if a.get("name")]
+        runs = [r for r in (self.d.get("automation_run") or []) if r.get("automation")]
+        if not autos and not runs:
+            return
+        self.automation_count = len(autos)
+        by_name = {a["name"].strip().lower(): a for a in autos}
+        if not autos:
+            self.skip("untested_automation_change", "no automation list (--automations)")
+            self.skip("automation_departed_owner", "no automation list (--automations)")
+        else:
+            self._automation_changes(autos)
+            self._automation_owners(autos)
+        if not runs:
+            self.skip("automation_failure", "no automation run log (--automation-runs)")
+        else:
+            self._automation_runs(runs, autos, by_name)
+
+    def _automation_changes(self, autos):
+        if not (self.has("automation", "tested") or self.has("automation", "change_record")):
+            return self.skip("untested_automation_change", "the automation list has no tested or change-record column")
+        self.ran("untested_automation_change", ["automation"])
+        window = self.g("automation_change_days")
+        dated = self.has("automation", "last_modified")
+        undated = 0
+        for a in autos:
+            changed = date(a.get("last_modified")) if a.get("last_modified") else None
+            if dated:
+                if changed is None:
+                    undated += 1
+                    continue
+                if not 0 <= (self.as_of - changed).days <= window:
+                    continue
+            if truthy(a.get("tested")) or not self.blank_kind(a.get("change_record")):
+                continue
+            active = user_active(a.get("active"))
+            who = a.get("modified_by") or ""
+            self.add(a["name"], "automation", "untested_automation_change", "medium" if active else "low", 0,
+                     a.get("owner") or who,
+                     (f"changed {changed}" if changed else "changed") + (f" by {who}" if who else "")
+                     + " with no change record and no test recorded" + ("" if active else " (switched off)")
+                     + "; every change needs a ticket, a sandbox test and the business owner's sign-off")
+        if not dated:
+            self.notes.append("The automation list has no last-modified date, so every automation was checked for a "
+                              f"change record or test, not only changes in the last {window} days.")
+        if undated:
+            self.notes.append(f"{undated} automations have no readable last-modified date, so their latest change "
+                              "wasn't checked for a change record or test.")
+
+    def _automation_owners(self, autos):
+        status = self._user_status()
+        if status is None:
+            return self.skip("automation_departed_owner", "no user list (--users) to tell who has left")
+        col = "owner" if self.has("automation", "owner") else "modified_by" if self.has("automation", "modified_by") \
+            else None
+        if col is None:
+            return self.skip("automation_departed_owner", "the automation list has no owner or modified-by column")
+        self.ran("automation_departed_owner", ["automation"])
+        for a in autos:
+            who = (a.get(col) or "").strip()
+            active = user_active(a.get("active"))
+            role = "owned" if col == "owner" else "last changed"
+            if not who:
+                if col == "owner":
+                    self.add(a["name"], "automation", "automation_departed_owner", "low", 0, "",
+                             "no owner named: every automation needs a purpose and an owner")
+            elif who.lower() not in status:
+                self.add(a["name"], "automation", "automation_departed_owner", "low", 0, who,
+                         f"{role} by {who}, who isn't in the user list (left, or a system user to add)")
+            elif not status[who.lower()]:
+                self.add(a["name"], "automation", "automation_departed_owner", "medium" if active else "low", 0, who,
+                         f"{role} by {who}, an inactive user; name a current owner before the next change"
+                         + ("" if active else " (switched off)"))
+
+    def _automation_runs(self, runs, autos, by_name):
+        self.ran("automation_failure", ["automation"])
+        win, idle = self.g("automation_error_days"), self.g("automation_idle_days")
+        per = {}
+        unread = other = 0
+        first = last = None
+        for r in runs:
+            d = date(r.get("run_at"))
+            if d is None:
+                unread += 1
+                continue
+            first, last = min(first or d, d), max(last or d, d)
+            key = r["automation"].strip().lower()
+            p = per.setdefault(key, {"automation": (by_name.get(key) or {}).get("name") or r["automation"].strip(),
+                                     "runs": 0, "errors": 0, "skipped": 0, "runs_7d": 0, "errors_7d": 0,
+                                     "skipped_7d": 0, "last_run": None, "last_error": None})
+            st = r.get("status") or ""
+            kind = "error" if FAILED_RUN.search(st) else "skipped" if SKIPPED_RUN.search(st) else "ok"
+            if kind == "ok" and not OK_RUN.search(st):
+                other += 1
+            recent = 0 <= (self.as_of - d).days < win
+            if kind == "skipped":
+                p["skipped"] += 1
+                p["skipped_7d"] += recent
+            else:
+                p["runs"] += 1
+                p["runs_7d"] += recent
+                if kind == "error":
+                    p["errors"] += 1
+                    p["errors_7d"] += recent
+                    p["last_error"] = max(p["last_error"] or d, d)
+            if d <= self.as_of:
+                p["last_run"] = max(p["last_run"] or d, d)
+        rows = []
+        for key, p in sorted(per.items(), key=lambda kv: kv[1]["automation"].lower()):
+            p["failure_rate"] = round(p["errors"] / p["runs"], 4) if p["runs"] else None
+            p["failure_rate_7d"] = round(p["errors_7d"] / p["runs_7d"], 4) if p["runs_7d"] else None
+            rows.append(p)
+            if p["errors_7d"]:
+                a = by_name.get(key) or {}
+                self.add(p["automation"], "automation", "automation_failure", "medium", 0,
+                         a.get("owner") or a.get("modified_by"),
+                         f"{p['errors_7d']} of {p['runs_7d']} runs failed in the last {win} days "
+                         f"({p['failure_rate_7d']:.0%}); last error {p['last_error']}. Find the cause and give the "
+                         "automation a fault path to one shared error handler", key="errors")
+        idle_list = []
+        if autos:
+            if first is not None and (self.as_of - first).days >= idle:
+                for a in autos:
+                    if not user_active(a.get("active")):
+                        continue
+                    p = per.get(a["name"].strip().lower())
+                    lr = p["last_run"] if p else None
+                    if lr is None or (self.as_of - lr).days > idle:
+                        idle_list.append(a["name"])
+                        self.add(a["name"], "automation", "automation_failure", "low", 0,
+                                 a.get("owner") or a.get("modified_by"),
+                                 f"idle: switched on but no run in the last {idle} days "
+                                 + (f"(last run {lr})" if lr else "(no run in the log)")
+                                 + "; switch it off or write down why it stays on", key="idle")
+            else:
+                self.notes.append(f"Idle automations weren't checked: the run log starts "
+                                  f"{first or 'on no readable date'}, less than {idle} days before the as-of date.")
+        else:
+            self.notes.append("No automation list, so idle automations (switched on, no runs) weren't checked.")
+        if unread:
+            self.notes.append(f"{unread} automation runs have no readable run date and were left out.")
+        if other:
+            self.notes.append(f"{other} automation runs have a status the audit doesn't recognise as success, error "
+                              "or skipped; they were counted as runs without an error.")
+        tot = {k: sum(p[k] for p in rows) for k in ("runs", "errors", "skipped", "runs_7d", "errors_7d", "skipped_7d")}
+        self.automation_health = {
+            "window_days": win, "idle_days": idle, "log_from": first, "log_to": last, **tot,
+            "failure_rate": round(tot["errors"] / tot["runs"], 4) if tot["runs"] else None,
+            "failure_rate_7d": round(tot["errors_7d"] / tot["runs_7d"], 4) if tot["runs_7d"] else None,
+            "with_errors_7d": sum(1 for p in rows if p["errors_7d"]), "idle": idle_list, "automations": rows}
+
+    def check_stage_requirements(self):
+        """Stages with no required fields or exit criteria, requirements listed but not enforced, and stage values
+        that are statuses or seller activities. Needs a stage-requirements file, or stage_governance for names."""
+        reqs = [r for r in (self.d.get("stage_req") or []) if r.get("stage")]
+        if not reqs and not self.g("stage_governance"):
+            return
+        stages = list(self.open_stages) or sorted({(o.get("stage") or "").strip() for o in self.open_opps} - {""})
+        seen = {s.lower() for s in stages}
+        for r in reqs:
+            name = r["stage"].strip()
+            if name.lower() not in seen and outcome({"stage": name}, self.stage_settings)[0] == "open":
+                stages.append(name)
+                seen.add(name.lower())
+        if not stages:
+            return self.skip("stage_requirements", "no open stages found")
+        self.ran("stage_requirements", ["stage"])
+        by = {r["stage"].strip().lower(): r for r in reqs}
+        has_control = self.has("stage_req", "control")
+        stats = {"stages": len(stages), "with_requirements": 0, "status_named": 0}
+        for s in stages:
+            low = s.lower()
+            if reqs:
+                r = by.get(low) or {}
+                fields = [f.strip() for src in (r.get("required_fields"), (self.stage_settings.get(low) or {})
+                                                .get("required_fields")) for f in re.split(r"[;,|]", src or "")
+                          if f.strip()]
+                exit_ = "" if self.blank_kind(r.get("exit_criteria")) else r.get("exit_criteria")
+                if not fields and not exit_:
+                    self.add(s, "stage", "stage_requirements", "medium", 0, "",
+                             "no required fields or exit criteria" + ("" if r else " (not in the stage-requirements "
+                             "file)") + "; write what the buyer has confirmed to leave it and the fields that prove it",
+                             key="no_requirements")
+                else:
+                    stats["with_requirements"] += 1
+                    ctl = (r.get("control") or "").strip()
+                    if has_control and r and fields and not enforced(ctl):
+                        self.add(s, "stage", "stage_requirements", "medium", 0, "",
+                                 f"requires {', '.join(fields)} but the control is '{ctl or 'blank'}': listed, not "
+                                 "enforced. Make it a hard block at stage exit, or a warning", key="unenforced")
+            if STATUS_STAGE.search(s):
+                stats["status_named"] += 1
+                self.add(s, "stage", "stage_requirements", "medium", 0, "",
+                         "named as a status, not buyer progress; keep working states (on hold, nurture, recycled) "
+                         "in a status field with a reason, and the stage forward-only", key="status")
+            elif MORE_ACTIVITY.search(s) and not SELLER_ACTIVITY.search(s):
+                self.add(s, "stage", "stage_requirements", "low", 0, "",
+                         "named for a seller activity; name it for what the buyer has confirmed", key="activity")
+        self.stage_requirements = stats
 
     # ----- accuracy and usage -----
     def accuracy(self):
@@ -2073,6 +2557,9 @@ class Audit:
         self.check_picklists()
         self.check_stage_design()
         self.check_fields()
+        self.check_field_governance()
+        self.check_automations()
+        self.check_stage_requirements()
         n_dup = sum(len(v) for v in self.dup_ids.values())
         if n_dup:
             self.notes.append(f"{n_dup} record IDs appear more than once, so those records were left out of duplicate "
@@ -2086,7 +2573,7 @@ class Audit:
         for c in CHECKS:
             if c in self.assessed:
                 self.not_assessed.pop(c, None)
-            elif c not in self.not_assessed:
+            elif c not in self.not_assessed and c not in GOVERNANCE_CHECKS:
                 self.not_assessed[c] = "input missing"
         self.fingerprint_all()
         return self
@@ -2310,6 +2797,13 @@ FIX_TEXT = {
     "inactive_contact": "Review the archive list of contacts with no activity in a year, then archive (see archive_proposals.csv)",
     "field_ownership": "Name one owner and a source system for every field, important fields first",
     "unreadable_value": "Fix dates and amounts that can't be read, then restrict the fields to one format",
+    "undocumented_field": "Write a data dictionary entry (meaning, allowed values, owner, users) for each field, key fields first",
+    "duplicate_meaning_field": "Keep one field per meaning: map the copy's values into it, then hide and retire the copy",
+    "catch_all_picklist": "Replace catch-all picklist values (Other, Misc) with specific ones, or require a reason when picked",
+    "untested_automation_change": "Put every automation change through one path: ticket, sandbox test, owner sign-off, release",
+    "automation_departed_owner": "Name a current owner for each automation owned or last changed by someone who has left",
+    "automation_failure": "Fix failing automations (fault path to one error handler) and switch off or document idle ones",
+    "stage_requirements": "Write exit criteria and required fields for each stage, enforce them, and move statuses out of stage",
 }
 
 
@@ -2446,6 +2940,32 @@ def recommendations(audit, plan, sc):
     rec("duplicate_contact", "this quarter", "Turn on a duplicate rule that matches contacts on exact email",
         f"{n('duplicate_contact')} contacts share an email with another contact", "contacts sharing an email: 0",
         "CRM admin", "S")
+    rec("untested_automation_change", "this quarter", "Route every automation and validation-rule change through a "
+        "ticket, a sandbox test and the business owner's sign-off",
+        f"{n('untested_automation_change')} automations changed in the last {audit.g('automation_change_days')} days "
+        "with no change record or test", "changes with a change record and a test: all", "RevOps", "M", True)
+    rec("automation_failure", "this week" if any(i["check"] == "automation_failure" and i["_key"] == "errors"
+                                                  for i in audit.issues) else "this quarter",
+        "Fix the failing automations and review the idle ones",
+        f"{n('automation_failure')} automations failed in the last {audit.g('automation_error_days')} days or ran "
+        f"nothing in {audit.g('automation_idle_days')}", "automations with errors in the last week: 0", "RevOps", "M")
+    rec("automation_departed_owner", "this quarter", "Name a current owner for every automation",
+        f"{n('automation_departed_owner')} automations are owned or last changed by someone who has left or isn't "
+        "listed", "automations with a current owner: all", "RevOps", "S")
+    rec("stage_requirements", "this quarter", "Write exit criteria and required fields for every stage and enforce "
+        "them; move statuses such as on hold out of the stage field",
+        f"{n('stage_requirements')} stage findings: no requirements, requirements not enforced, or stage values "
+        "that are statuses or seller activities", "stages with written, enforced exit criteria: all",
+        "RevOps and sales leader", "L", True)
+    rec("undocumented_field", "this quarter", "Write a data dictionary entry for every field used in reports or "
+        "automations, key fields first", f"{n('undocumented_field')} fields have no description",
+        "fields with a description: all key fields", "RevOps lead", "M")
+    rec("duplicate_meaning_field", "this quarter", "Keep one field per meaning and retire the copies",
+        f"{n('duplicate_meaning_field')} fields repeat another field's meaning, so reports built on them disagree",
+        "fields that repeat another's meaning: 0", "CRM admin", "M", True)
+    rec("catch_all_picklist", "this quarter", "Replace catch-all picklist values with specific ones",
+        f"{n('catch_all_picklist')} picklists offer a value such as Other that answers nothing",
+        "picklists offering a catch-all value: 0", "CRM admin", "S")
     # at most 3 "this week"; the rest move to this quarter
     out.sort(key=lambda r: (r["when"] != "this week", -r["_p"]))
     k = 0
@@ -2705,17 +3225,25 @@ def change_since(prev, now):
     return out
 
 
+# governance columns on existing inputs: optional, so not listed as missing when absent
+GOV_COLUMNS = {"account": {"parent_name"}, "field": {"last_used"}}
+# governance inputs: listed in the readiness table only when supplied
+GOV_INPUTS = (("automation", "Automations and validation rules"), ("automation_run", "Automation run log"),
+              ("stage_req", "Stage requirements"), ("stage_history", "Stage history"))
+
+
 def readiness(data, as_of=None, as_of_source=None):
     out = []
     for kind, label in (("opportunity", "Opportunities"), ("account", "Accounts"), ("contact", "Contacts"),
                         ("field", "Field list"), ("user", "Users"), ("stage", "Stage settings"),
-                        ("role", "Contact roles"), ("owner_note", "Field-owner notes"), ("trusted", "Trusted source")):
+                        ("role", "Contact roles"), ("owner_note", "Field-owner notes"),
+                        ("trusted", "Trusted source")) + tuple(g for g in GOV_INPUTS if data.get(g[0]) is not None):
         rows = data.get(kind)
         if rows is None:
             out.append({"input": label, "rows": None})
             continue
         cols = columns(rows, kind)
-        missing = sorted(set(ALIASES[kind]) - cols)
+        missing = sorted(set(ALIASES[kind]) - cols - GOV_COLUMNS.get(kind, set()))
         head = set()
         for r in rows:
             head.update(r["_raw"])
@@ -2728,6 +3256,70 @@ def readiness(data, as_of=None, as_of_source=None):
                     "duplicate_ids": sum(1 for n in ids.values() if n > 1),
                     "date_range": f"{min(dates)} to {max(dates)}" if dates else ""})
     return out
+
+
+def governance_summary(audit):
+    """Summary keys for the governance inputs; empty when none was given, so the summary is unchanged."""
+    out = {}
+    if getattr(audit, "field_governance", None) is not None:
+        out["field_governance"] = audit.field_governance
+    if getattr(audit, "automation_health", None) is not None:
+        out["automation_health"] = audit.automation_health
+    if getattr(audit, "stage_requirements", None) is not None:
+        out["stage_requirements"] = audit.stage_requirements
+    return out
+
+
+def governance_section(audit):
+    """Report lines for the governance checks; none when no governance input was given."""
+    fg, ah, sr = (getattr(audit, k, None) for k in ("field_governance", "automation_health", "stage_requirements"))
+    autos = getattr(audit, "automation_count", None)
+    if fg is None and ah is None and sr is None and autos is None:
+        return []
+    by = Counter(i["check"] for i in audit.issues)
+    L = ["", "## CRM governance", "",
+         "Field, automation and stage set-up, from the optional metadata exports. These findings are about the set-up, "
+         "not records, so they don't change the scores.", "", "| Area | Measure | Value |", "|---|---|---|"]
+    if fg is not None:
+        if fg.get("description_coverage") is not None:
+            L.append(f"| Fields | with a description | {fg['with_description']} of {fg['fields']} "
+                     f"({fg['description_coverage']:.0%}) |")
+        L.append(f"| Fields | repeating another field's meaning | {fg['duplicate_meaning_fields']} |")
+        L.append(f"| Fields | picklists offering a catch-all value | {fg['catch_all_picklists']} |")
+        if "not_used_lately" in fg:
+            L.append(f"| Fields | not written in {fg['not_used_days']}+ days | {fg['not_used_lately']} |")
+    if autos is not None:
+        L.append(f"| Automations | listed | {autos} |")
+        L.append(f"| Automations | changed in the last {audit.g('automation_change_days')} days with no change record "
+                 f"or test | {by['untested_automation_change']} |")
+        L.append(f"| Automations | owned or last changed by a departed or unknown user | "
+                 f"{by['automation_departed_owner']} |")
+    if ah is not None:
+        def rate(e, r):
+            return f"{e} of {r} runs ({e / r:.1%})" if r else "no runs"
+        L.append(f"| Automations | Automation failure rate, last {ah['window_days']} days | "
+                 f"{rate(ah['errors_7d'], ah['runs_7d'])} |")
+        L.append(f"| Automations | failure rate, whole log ({ah['log_from']} to {ah['log_to']}) | "
+                 f"{rate(ah['errors'], ah['runs'])} |")
+        L.append(f"| Automations | with an error in the last {ah['window_days']} days | {ah['with_errors_7d']} |")
+        L.append(f"| Automations | idle (on, no run in {ah['idle_days']} days) | {len(ah['idle'])} |")
+    if sr is not None:
+        L.append(f"| Stages | open stages with required fields or exit criteria | {sr['with_requirements']} of "
+                 f"{sr['stages']} |")
+        L.append(f"| Stages | named as a status | {sr['status_named']} |")
+    if ah is not None:
+        L += ["", "Runs stopped on purpose (a condition or a rule working as designed) are left out of the failure rate. "
+              "No published benchmark exists for this rate, so read it over time and next to the change record. The "
+              f"{ah['window_days']}-day and {ah['idle_days']}-day windows are one CRM vendor's product filters "
+              "(HubSpot [vendor]), not targets.", "",
+              f"| Automation | Runs (last {ah['window_days']} days) | Errors | Rate | Runs (log) | Errors | Last run | "
+              "Last error |",
+              "|---|---|---|---|---|---|---|---|"]
+        for p in sorted(ah["automations"], key=lambda p: (-p["errors_7d"], -p["errors"], p["automation"].lower()))[:15]:
+            r7 = "-" if p["failure_rate_7d"] is None else f"{p['failure_rate_7d']:.0%}"
+            L.append(f"| {p['automation']} | {p['runs_7d']} | {p['errors_7d']} | {r7} | {p['runs']} | {p['errors']} | "
+                     f"{p['last_run'] or '-'} | {p['last_error'] or '-'} |")
+    return L
 
 
 def write_prevention(path, audit, plan):
@@ -2765,6 +3357,24 @@ def write_prevention(path, audit, plan):
         rules.append(("account_hierarchy", "Warn when a customer account has no ultimate parent set (ACC-001); a "
                                            "child account may keep its own owner, contract and renewal date."))
     for c, text in rules:
+        L.append(f"- {text}" + ("" if c in found else " *(no issues found; still worth having)*"))
+    gov = []
+    if getattr(audit, "automation_count", None) is not None or getattr(audit, "automation_health", None) is not None:
+        gov += [("untested_automation_change", "Every automation and validation-rule change has a change record "
+                 "(ticket), a sandbox test as each type of user and the business owner's sign-off before release; "
+                 "emergency fixes are labelled and reviewed afterwards (GitLab [company])."),
+                ("automation_failure", "Every automation has a fault path to one shared error handler, and a weekly "
+                 f"review of automations with errors in the last {audit.g('automation_error_days')} days and idle for "
+                 f"{audit.g('automation_idle_days')} (Salesforce, HubSpot [vendor])."),
+                ("automation_departed_owner", "Deactivating a user requires naming a new owner for their automations.")]
+    if getattr(audit, "stage_requirements", None) is not None:
+        gov.append(("stage_requirements", "Each stage has written exit criteria and the few required fields that prove "
+                    "them, enforced as a hard block at exit or a warning (HubSpot, Salesforce [vendor]); working "
+                    "states such as on hold live in a status field, and the stage moves forward only."))
+    if getattr(audit, "field_governance", None) is not None:
+        gov.append(("undocumented_field", "No new field without a data dictionary entry (meaning, allowed values, "
+                    "owner, control level) in the same change."))
+    for c, text in gov:
         L.append(f"- {text}" + ("" if c in found else " *(no issues found; still worth having)*"))
     L += ["", "## Fields required at each stage", "", "| Stage | Order | Fields required from here |", "|---|---|---|"]
     if audit.rank:
@@ -3029,6 +3639,7 @@ def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
         for s, v in audit.stage_stats.items():
             p = "-" if v["probability"] is None else f"{v['probability']:g}%"
             L.append(f"| {s} | {v['rank'] or '-'} | {p} | {v['open_deals']} | {v['share']:.1%} |")
+    L += governance_section(audit)
     L += ["", "## Fix plan", "",
           "Ranked by open amount affected × stage weight ÷ effort (S=1, M=2, L=3). Fixes with no open amount "
           "follow, worst severity first. Full list: `fix_plan.csv`.", "",
@@ -3148,7 +3759,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--opportunities", required=True)
     for f in ("accounts", "contacts", "fields", "users", "stages", "contact-roles", "field-owners", "trusted",
-              "config", "as-of", "previous", "decisions"):
+              "config", "as-of", "previous", "decisions", "automations", "automation-runs", "stage-requirements",
+              "stage-history"):
         ap.add_argument("--" + f)
     ap.add_argument("--prep", action="store_true",
                     help="profile the files and propose a config in the team's own words, then stop")
@@ -3178,6 +3790,10 @@ def main(argv=None):
     kinds = {"opportunity": a.opportunities, "account": a.accounts, "contact": a.contacts, "field": a.fields,
              "user": a.users, "stage": a.stages, "role": a.contact_roles, "owner_note": a.field_owners,
              "trusted": a.trusted}
+    for k, p in (("automation", a.automations), ("automation_run", a.automation_runs),
+                 ("stage_req", a.stage_requirements), ("stage_history", a.stage_history)):
+        if p:   # governance inputs: added only when given, so prep and the readiness table are unchanged without them
+            kinds[k] = p
     if a.prep:
         return prep(a, kinds)
     data, empty = {}, []
@@ -3281,6 +3897,7 @@ def main(argv=None):
                "loss_reasons": audit.loss_reason_stats,
                "duplicate_rates": duplicate_rates(audit), "stage_completeness": stage_completeness(audit),
                "won_deal_age": getattr(audit, "won_age", None),
+               **governance_summary(audit),
                "merge_groups": {k: sum(1 for m in audit.merges if m["object"] == k)
                                 for k in ("account", "contact", "opportunity")},
                "merge_verdicts": {k: {v: sum(1 for m in audit.merges if m["object"] == k

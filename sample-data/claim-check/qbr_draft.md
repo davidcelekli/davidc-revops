@@ -37,3 +37,7 @@ Open pipeline closing in Q4 is $3.9M. 6 deals slipped from Q4 into 2027-Q1.
 
 Net revenue retention was 105% in Q4 and gross revenue retention 91%. On Q4 alone, net retention was 101.3%.
 Customer NPS rose to 52.
+
+## Efficiency
+
+Cash runway is 20 months on $8.0M of cash. LTV:CAC is 3.4x, and LTV per customer is $102k.

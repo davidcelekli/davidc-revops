@@ -1,0 +1,4 @@
+contract_id,account,renewal_date,days_to_renewal,opportunity_id,created_date,lead_days,flag,what
+HM-2001,Halloway,2027-03-01,90,R-1,2026-11-20,101,Created late,"created 101 days before the renewal date, under the 120-day lead: create renewals when the deal is won"
+HM-2002,Marchetti,2027-03-01,90,R-2,2025-05-30,640,On time,
+HM-2003,Pellow,2027-03-01,90,,,,No renewal opportunity,"renews in 90 days with no renewal opportunity: create it, linked to the contract, with the due date and renewable amount"

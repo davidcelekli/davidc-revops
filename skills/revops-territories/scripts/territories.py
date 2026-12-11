@@ -1304,7 +1304,10 @@ def capacity(reps, history, p, cfg, as_of, target):
     if att is None and trailing:
         att, att_src = statistics.median(trailing.values()), "trailing 12 months, median of reps ramped for the whole window"
     if att is None:
-        res["status"] = ("not assessed: no expected attainment in the config and no dated, rep-level wins with a readable "
+        res["status"] = ("not assessed: no expected attainment in the config, and no rep with a quota was fully ramped "
+                         "for the whole 12-month window, so there is no steady-state attainment to measure"
+                         if readable else
+                         "not assessed: no expected attainment in the config and no dated, rep-level wins with a readable "
                          "amount in the last 12 months of history")
         return res
     res["attainment"], res["attainment_source"] = round(att, 3), att_src

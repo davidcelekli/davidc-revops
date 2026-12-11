@@ -7,6 +7,7 @@ Standard library only (openpyxl for .xlsx if installed). No network.
     python3 pipeline_forecast.py --opportunities opps.csv --targets targets.csv \
         [--stage-history stage_history.csv] [--close-date-history close_dates.csv] \
         [--snapshots snapshots.csv] [--forecast-calls calls.csv] \
+        [--call-calendar calendar.csv] [--field-history field_history.csv] [--actions-log actions.csv] \
         [--as-of 2026-11-30] [--fiscal-year-start 1] [--config config.json] --out pipeline-report/
 
 Writes to --out:
@@ -19,6 +20,8 @@ Writes to --out:
   stage_path_diff.csv     won vs lost deals' stage moves over the same early window
   call_trajectory.csv     each rep's first, middle and latest call per completed quarter vs the result
   pipeline_summary.json   the numbers behind the report
+  cutoff_compliance.csv, category_conversion.csv, category_rule_breaks.csv, review_actions.csv
+                          forecast-call discipline, only with --call-calendar, --field-history or --actions-log
 
 Missing inputs make the checks that need them "not assessed"; nothing is guessed.
 Exit codes: 0 ok, 1 bad input.
@@ -35,6 +38,15 @@ import re
 import statistics
 import sys
 from collections import Counter, defaultdict
+
+try:
+    import forecast_discipline as fdisc
+except ImportError:   # loaded by file path from elsewhere: read the module beside this file
+    import importlib.util
+    _spec = importlib.util.spec_from_file_location(
+        "forecast_discipline", os.path.join(os.path.dirname(os.path.abspath(__file__)), "forecast_discipline.py"))
+    fdisc = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(fdisc)
 
 ALIASES = {
     "id": ["opportunity_id", "opp_id", "deal_id", "opportunity", "id"],
@@ -1778,6 +1790,251 @@ def prep(a):
     return 0
 
 
+# ---------- forecast-call discipline (only with --call-calendar, --field-history or --actions-log) ----------
+CUTOFF_DAYS_BEFORE_CALL = 1   # [pack default]: no source sets the cutoff time; the wiki says only "before the call"
+
+
+def discipline(a, cfg, stats, raw, found, deals, by_id, open_deals, snaps, snap_dates, hist_labels, fy, as_of):
+    """Cutoff compliance per call, category conversion per quarter, Commit rule breaks and carried-forward actions.
+    Definitions: references/method.md, "Forecast-call discipline"."""
+    days_before = cfg.get("cutoff_days_before_call", CUTOFF_DAYS_BEFORE_CALL)
+    if not isinstance(days_before, int) or days_before < 0:
+        raise InputError("config: cutoff_days_before_call must be a whole number of 0 or more")
+    notes = []
+    cal_raw = read_table(a.call_calendar, "call_calendar", stats) if a.call_calendar else []
+    if cal_raw and "call_date" not in columns(cal_raw):
+        raise InputError("call calendar needs a call_date column (one row per forecast call; optional cutoff)")
+    df = file_date_order(cal_raw, ["call_date", "cutoff"], "call_calendar", stats)
+    calls = list(zip(parse_dates(cal_raw, "call_date", "call_calendar.call_date", stats, df),
+                     parse_dates(cal_raw, "cutoff", "call_calendar.cutoff", stats, df)))
+    bad_cut = sum(1 for c, k in calls if c and k and k > c)
+    if bad_cut:
+        raise InputError(f"call calendar: {bad_cut} cutoff(s) fall after their call date")
+    schedule = fdisc.call_schedule(calls, as_of, days_before)
+
+    # what changed, and when: field history first, else the opportunities file's last-modified date
+    fh_raw = read_table(a.field_history, "field_history", stats) if a.field_history else []
+    changes, other_fields, after = None, 0, 0
+    if fh_raw:
+        fcols = columns(fh_raw)
+        when = "changed_at" if "changed_at" in fcols else "created" if "created" in fcols else None
+        if "id" not in fcols or not when:
+            raise InputError("field history needs opportunity_id and changed_at columns (and ideally field)")
+        dates_ = parse_dates(fh_raw, when, "field_history." + when, stats)
+        changes = defaultdict(list)
+        for r, d0 in zip(fh_raw, dates_):
+            if not d0 or not r.get("id"):
+                continue
+            if d0 > as_of:
+                after += 1
+            elif "field" in fcols and not fdisc.field_kind(r.get("field")):
+                other_fields += 1
+            else:
+                changes[r["id"]].append(d0)
+        if "field" not in fcols:
+            notes.append("The field history has no field column, so every change counts, including automations'.")
+    last_mod = None
+    if changes is None and "last_modified" in found:
+        lm = parse_dates(raw, "last_modified", "opportunities.last_modified", stats)
+        last_mod = {r.get("id"): d0 for r, d0 in zip(raw, lm) if r.get("id") and d0}
+    comp = None
+    if not cal_raw:
+        notes.append("CRM update cutoff compliance: not assessed: no call calendar (--call-calendar).")
+    elif not schedule:
+        notes.append(f"CRM update cutoff compliance: not assessed: no call on or before {as_of}.")
+    elif changes is None and last_mod is None:
+        notes.append("CRM update cutoff compliance: Not assessed: no field history (--field-history) and no "
+                     "last-modified column in the opportunities file.")
+    else:
+        comp = fdisc.cutoff_compliance(schedule, by_id, snaps, snap_dates, changes, last_mod)
+
+    conv = None
+    if snap_dates:
+        conv = fdisc.category_conversion(snaps, snap_dates, hist_labels, lambda lab: quarter_from_label(lab, fy)[1:],
+                                         cfg["week3_days"], by_id)
+        if not conv["rows"]:
+            conv = None
+    if conv is None:
+        notes.append("Category conversion by quarter: not assessed: needs weekly snapshots (--snapshots) covering "
+                     "week 3 of past quarters.")
+
+    ns_known = "next_step" in found
+    breaks = fdisc.category_rule_breaks(open_deals, as_of, ns_known)
+    for r in breaks:
+        r["amount"] = amt(by_id[r["opportunity_id"]])
+
+    act = None
+    act_raw = read_table(a.actions_log, "actions_log", stats) if a.actions_log else []
+    if act_raw:
+        acols = columns(act_raw)
+        if "call_date" not in acols or "action" not in acols:
+            raise InputError("actions log needs call_date and action columns (plus owner, due, done)")
+        da = file_date_order(act_raw, ["call_date", "due"], "actions_log", stats)
+        cds = parse_dates(act_raw, "call_date", "actions_log.call_date", stats, da)
+        dues = parse_dates(act_raw, "due", "actions_log.due", stats, da)
+        items = []
+        for r, c, due in zip(act_raw, cds, dues):
+            done, done_on = fdisc.read_done(r.get("done"), lambda v: to_date(v, da))
+            items.append({"call_date": c, "action": r.get("action", ""), "owner": r.get("owner", ""), "due": due,
+                          "done": done, "done_on": done_on})
+        call_dates = [c for c, _ in calls] if cal_raw else [i["call_date"] for i in items]
+        act = fdisc.review_actions(items, call_dates, as_of)
+    elif a.actions_log:
+        notes.append("Review actions: the actions log has no rows.")
+
+    recs = []
+    if breaks:
+        ns = sum(r["rule"] == "no next step" for r in breaks)
+        past = sum(r["rule"] == "close date past" for r in breaks)
+        why = (f"{ns} open {nm('commit', 'Commit')} deals have no next step and {past} a close date already past"
+               if ns_known else f"{past} open {nm('commit', 'Commit')} deals have a close date already past (no next "
+                                "step column, so that rule was not assessed)")
+        recs.append({"when": "this week", "discipline": True, "decision": True,
+                     "what": f"Give each {nm('commit', 'Commit')} deal a dated next step, and move {nm('commit', 'Commit')} "
+                             "deals whose close date has passed down a category until the buyer reconfirms the date",
+                     "why": why + ", so the category isn't following its rules",
+                     "measure": f"{nm('commit', 'Commit')} deals breaking a rule at the next call", "owner": "sales managers",
+                     "effort": "S"})
+    if act and (act["carried_unowned"] or act["carried_overdue"]):
+        recs.append({"when": "this week", "discipline": True,
+                     "what": f"Open the next forecast call with the {act['carried_forward_open']} actions carried forward; "
+                             "give each one owner and a due date, or drop it",
+                     "why": f"{act['carried_unowned']} carried-forward actions have no owner and {act['carried_overdue']} "
+                            "are past their due date",
+                     "measure": "share of actions done by the next call", "owner": "the call's chair", "effort": "S"})
+    if comp and any(r["changed_after_cutoff"] for r in comp["calls"]):
+        late = sum(r["changed_after_cutoff"] for r in comp["calls"])
+        recs.append({"when": "this quarter", "discipline": True, "decision": True,
+                     "what": "Hold a written CRM update cutoff before each forecast call and run the call from a snapshot "
+                             "taken at the cutoff; changes after it count next week",
+                     "why": f"{late} in-scope deals were changed only after the cutoff, before the call, so the call ran "
+                            "on data that moved under it",
+                     "measure": "CRM update cutoff compliance per call, by rep", "owner": "RevOps (sets it) and sales "
+                     "managers (enforce it)", "effort": "S"})
+
+    files = [("cutoff_compliance.csv",
+              ([dict(r, owner="all") for r in comp["calls"]] +
+               [{"call_date": "all assessed calls", "owner": o["owner"], "assessed": o["assessed"],
+                 "updated": o["updated"], "share": o["share"], "changed_after_cutoff": o["changed_after_cutoff"],
+                 "basis": comp["basis"]} for o in comp["by_owner"]])
+              if comp else [],
+              ["call_date", "cutoff", "previous_cutoff", "owner", "basis", "scope_basis", "in_scope",
+               "new_since_last_cutoff", "assessed", "updated", "not_updated", "share", "changed_after_cutoff", "unknown",
+               "commit_past_close", "not_updated_ids"]),
+             ("category_conversion.csv", conv["rows"] if conv else [],
+              ["quarter", "snapshot", "category", "deals", "won", "count_rate", "value", "won_value", "value_rate"]),
+             ("category_rule_breaks.csv", breaks, ["opportunity_id", "owner", "amount", "close_date", "rule"]),
+             ("review_actions.csv", act["rows"] if act else [],
+              ["call_date", "action", "owner", "due", "done", "status", "carried_forward", "flags"])]
+    return {"settings": {"cutoff_days_before_call": days_before, "scope": "Commit and Best case deals open at the cutoff",
+                         "forecast_fields": "close date, amount, stage, forecast category, next step, last reviewed"},
+            "calls_on_calendar": len(cal_raw), "calls_assessed_window": [c.isoformat() for c, _, _ in schedule],
+            "field_history": {"rows": len(fh_raw), "other_fields": other_fields, "after_as_of": after} if fh_raw else None,
+            "cutoff_compliance": comp, "category_conversion": conv,
+            "category_rules": {"next_step_known": ns_known, "breaks": breaks}, "actions": act, "notes": notes,
+            "recs": recs, "files": files,
+            "rows": {"call_calendar": len(cal_raw), "field_history": len(fh_raw), "actions_log": len(act_raw)}}
+
+
+def discipline_lines(disc, cfg):
+    C, B = nm("commit", "Commit"), nm("best case", "Best case")
+    L = ["## Forecast-call discipline", "",
+         "Is the weekly forecast call run on current data, do the categories follow their rules, and are the actions "
+         "agreed in the call done? No published benchmark exists for these measures: read them against your own "
+         "trend (references/method.md).", ""]
+    comp = disc["cutoff_compliance"]
+    if comp:
+        L += [f"**CRM update cutoff compliance** ({comp['basis']}): of the {C} and {B} deals open at each cutoff, the "
+              "share whose close date, amount, stage, category or next step changed (or was marked reviewed) since the "
+              "previous cutoff. Deals created since the previous cutoff are left out of the share. The cutoff is "
+              + (f"the calendar's, or {plural(disc['settings']['cutoff_days_before_call'], 'day')} before the call where "
+                 "it gives none [pack default].") + " Full list: `cutoff_compliance.csv`.", "",
+              f"| Call | Cutoff | In scope | New since last cutoff | Updated by the cutoff | Share | Changed after the "
+              f"cutoff, before the call | {C} past close date |",
+              "|---|---|---|---|---|---|---|---|"]
+        for r in comp["calls"]:
+            L.append(f"| {r['call_date']} | {r['cutoff']} | {r['in_scope']} | {r['new_since_last_cutoff']} | "
+                     f"{r['updated']} of {r['assessed']} | {pct(r['share'])} | {r['changed_after_cutoff']} | "
+                     f"{r['commit_past_close']} |")
+        lt = comp["latest"]
+        L += ["", f"- Latest call {lt['call_date']}: {pct(lt['share'])}; average of the last "
+                  f"{min(4, len(comp['calls']))} calls {pct(comp['four_call_average'])}."]
+        if comp["by_owner"]:
+            L.append("- By rep, all assessed calls: " + ", ".join(
+                f"{o['owner']} {pct(o['share'])} ({o['updated']} of {o['assessed']}"
+                + (f"; {o['changed_after_cutoff']} changed only after the cutoff" if o["changed_after_cutoff"] else "")
+                + ")" for o in comp["by_owner"]) + ".")
+        if comp["basis"] == "last-modified date":
+            L.append("- Approximate: a record's last-modified date also changes when automations run, so this runs high, "
+                     "and it holds one date per deal, so only the latest call can be assessed"
+                     + (f" ({', '.join(comp['skipped_calls'])} not assessed)" if comp["skipped_calls"] else "")
+                     + f". {lt['unknown']} deals changed after the cutoff can't be told apart. Export field history "
+                       "for the forecast fields instead.")
+        fh = disc["field_history"]
+        if fh and fh["other_fields"]:
+            L.append(f"- {fh['other_fields']} field-history rows changed other fields (description, owner, automation "
+                     "fields) and were not counted as updates.")
+        if any(r["scope_basis"].startswith("current") for r in comp["calls"]):
+            L.append("- Without a snapshot at the cutoff, scope uses each deal's current category: approximate.")
+        if any(r["changed_after_cutoff"] for r in comp["calls"]):
+            L.append("- Deals changed after the cutoff and before the call mean the number moved while it was "
+                     "discussed; such changes count next week.")
+    L += [f"- {n}" for n in disc["notes"] if n.startswith("CRM update")]
+    conv = disc["category_conversion"]
+    L += [""]
+    if conv:
+        L += [f"**Category conversion by quarter:** {C} and {B} at the week-3 snapshot, closed won by quarter end, by "
+              "value and by count. Deals added to a category after the snapshot aren't counted. "
+              "`category_conversion.csv`.", "", f"| Quarter | {C} | {B} |", "|---|---|---|"]
+        for q in dict.fromkeys(r["quarter"] for r in conv["rows"]):
+            cell = {}
+            for r in conv["rows"]:
+                if r["quarter"] == q:
+                    cell[r["category"]] = (f"{pct(r['value_rate'])} by value; {pct(r['count_rate'])} by count "
+                                           f"({r['won']} of {r['deals']})" if r["deals"] else "-")
+            L.append(f"| {q} | {cell['commit']} | {cell['best case']} |")
+        if conv["out_of_order"]:
+            L += ["", f"- {C} converted no better than {B} in {', '.join(conv['out_of_order'])}, by value and by count: "
+                      "the categories aren't separating deals as their rules say."]
+        if conv["mixed"]:
+            L += ["", f"- In {', '.join(conv['mixed'])} {C} converted no better than {B} by one measure but not the "
+                      "other: ask whether one large deal decided it."]
+    else:
+        L += [f"- {n}" for n in disc["notes"] if n.startswith("Category conversion")]
+    rb = disc["category_rules"]
+    L += ["", f"**{C} rules:** an open {C} deal needs a next step and a close date still ahead."]
+    ns = [r for r in rb["breaks"] if r["rule"] == "no next step"]
+    past = [r for r in rb["breaks"] if r["rule"] == "close date past"]
+    if rb["next_step_known"]:
+        L.append(f"- {len(ns)} with no next step" + (": " + ", ".join(r["opportunity_id"] for r in ns) if ns else "") + ".")
+    else:
+        L.append("- No next step: not assessed: no next step column in the opportunities file.")
+    L.append(f"- {len(past)} with a close date already past" +
+             (": " + ", ".join(f"{r['opportunity_id']} ({r['close_date']})" for r in past) if past else "") + ".")
+    if rb["breaks"]:
+        L.append("- `category_rule_breaks.csv` lists them with owner and amount.")
+    act = disc["actions"]
+    L += ["", "**Actions from forecast calls:**"]
+    if act:
+        L.append(f"- {act['actions']} actions, {act['open']} open as of the as-of date; {act['carried_forward_open']} "
+                 f"carried forward (still open at the next call), of which {act['carried_unowned']} have no owner and "
+                 f"{act['carried_overdue']} are past their due date. Open with no due date: {act['no_due_date']}.")
+        if act["done_by_next_call"] is not None:
+            L.append(f"- Done by the next call: {pct(act['done_by_next_call'])} of {act['measured']} (the wiki's "
+                     "suggested completion measure; no source benchmarks it).")
+        flagged = [r for r in act["rows"] if r["carried_forward"] == "yes" and r["status"] in ("open", "overdue")
+                   and r["flags"]]
+        for r in flagged[:10]:
+            L.append(f"- {r['call_date']}: {r['action']} ({r['owner'] or 'no owner'}; due {r['due'] or 'none'}): "
+                     f"{r['flags']}.")
+        L.append("- Every action: `review_actions.csv`.")
+    else:
+        L.append("- Not assessed: no actions log (--actions-log: call_date, action, owner, due, done)."
+                 if not any(n.startswith("Review actions") for n in disc["notes"]) else
+                 "- Not assessed: the actions log has no rows.")
+    return L
+
+
 def main():
     try:
         return run()
@@ -1795,6 +2052,9 @@ def run():
     ap.add_argument("--close-date-history")
     ap.add_argument("--snapshots")
     ap.add_argument("--forecast-calls")
+    ap.add_argument("--call-calendar", help="forecast-call calendar: call_date and optional cutoff per call")
+    ap.add_argument("--field-history", help="opportunity field history: opportunity_id, field, changed_at")
+    ap.add_argument("--actions-log", help="actions from forecast calls: call_date, action, owner, due, done")
     ap.add_argument("--as-of")
     ap.add_argument("--fiscal-year-start", type=int)
     ap.add_argument("--currency", help="ISO code of the amounts (e.g. EUR) when the export has no currency column")
@@ -1827,6 +2087,11 @@ def run():
         return err("--targets is required (only --prep runs without it)")
     fy = int(cfg["fiscal_year_start_month"])
 
+    # forecast-call discipline: only with its inputs (or the config key), so other runs are unchanged
+    disc_on = bool(a.call_calendar or a.field_history or a.actions_log or cfg.get("forecast_discipline"))
+    if disc_on:
+        for k, v in fdisc.ALIASES.items():
+            ALIASES[k] = ALIASES.get(k, []) + [x for x in v if x not in ALIASES.get(k, [])]
     stats = new_stats()
     raw = read_table(a.opportunities, "opportunities", stats)
     if not raw:
@@ -2678,6 +2943,12 @@ def run():
         recs.append({"when": "this quarter", "what": "Save a weekly pipeline snapshot (ID, amount, stage, close date, category)",
                      "why": "without snapshots, close-date pushes can't be dated and the waterfall and week-3 conversion can't be measured",
                      "measure": "weeks of snapshots on file", "owner": "RevOps", "effort": "S"})
+    disc = None
+    if disc_on:
+        disc = discipline(a, cfg, stats, raw, found, deals, by_id, open_deals, snaps, snap_dates, hist_labels, fy, as_of)
+        recs += disc.pop("recs")
+        for name, rows_, fields in disc.pop("files"):
+            write_csv(os.path.join(a.out, name), rows_, fields)
     week = 0
     for r in recs:
         if r["when"] == "this week":
@@ -2718,6 +2989,9 @@ def run():
         "time_to_win": ttw, "losses_by_reason": loss_rows, "loss_reason_tests": loss_meta, "stage_path_diff": {"meta": pmeta, "rows": len(pdiff)} if pmeta else None,
         "data_checks": {"dropped": {"stage entry after the deal closed": hist_after_close}},
     }
+    if disc is not None:
+        summary["rows"].update(disc.pop("rows"))
+        summary["forecast_discipline"] = disc
     with open(os.path.join(a.out, "pipeline_summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2, default=str)
 
@@ -3209,6 +3483,8 @@ def run():
             L += ["", "Late-moving forecast: " + ", ".join(late) + ". Their early calls were far from where they ended; "
                   "ask what they learned late and whether it could have been known earlier."]
 
+    if disc is not None:
+        L += [""] + discipline_lines(disc, cfg)
     L += ["", "## Stage design notes", ""]
     for kind, nr, probs in (("Historical win probability", hist_not_rising, hist_probs),
                             ("CRM probability", crm_not_rising, crm_prob)):

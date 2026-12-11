@@ -17,6 +17,16 @@ Weekly snapshots (every Monday back to mid-2025) and the close-date change log l
 date each push, measure week-3 conversion and draw the current quarter's waterfall. The later
 additions use their own random streams, so earlier patterns keep their exact values.
 
+Forecast-call discipline (a weekly Tuesday call, CRM cutoff the Monday before; own random stream):
+  - rep R07 updates Commit and Best case deals on the call day, after the cutoff (stale data at the call);
+    their deals still get automation and description edits before the cutoff (a decoy: those don't count);
+  - some actions from earlier calls are still open at later calls with no owner or past their due date;
+    decoys: actions done on time, done late, marked "yes" without a date, and the latest call's actions,
+    which have no later call yet;
+  - a call on 2026-12-01 is after the as-of date (not assessed); one call has no cutoff (the day before).
+  The opportunities file already holds open Commit deals with no next step or a past close date; Best
+  case deals with no next step and closed Commit deals are decoys.
+
 Writes only these files (standard library only; deterministic: same seed, same files):
   sample-data/pipeline_opportunities.csv
   sample-data/pipeline_stage_history.csv
@@ -24,6 +34,9 @@ Writes only these files (standard library only; deterministic: same seed, same f
   sample-data/pipeline_forecast_calls.csv
   sample-data/pipeline_snapshots.csv
   sample-data/pipeline_close_date_history.csv
+  sample-data/pipeline_call_calendar.csv
+  sample-data/pipeline_field_history.csv
+  sample-data/pipeline_review_actions.csv
 
     python3 tools/make_pipeline_data.py [--out sample-data] [--seed 11]
 """
@@ -352,6 +365,70 @@ def snapshots_and_close_history(opps, hist, seed):
     return snaps, cdh
 
 
+CALLS = [dt.date(2026, 10, 6) + dt.timedelta(days=7 * k) for k in range(9)]   # Tuesdays; the last is after AS_OF
+FORECAST_FIELDS = ["CloseDate", "Amount", "StageName", "ForecastCategoryName", "NextStep"]
+
+
+def discipline_files(opps, snaps, seed):
+    """Call calendar, forecast-field history and the actions log, from their own random stream."""
+    rng = random.Random(seed + 5)
+    owner = {o["opportunity_id"]: o["owner"] for o in opps}
+    by_date = defaultdict(list)
+    for r in snaps:
+        if r["forecast_category"] in ("Commit", "Best case") and r["status"] == "open":
+            by_date[r["snapshot_date"]].append(r["opportunity_id"])
+    cal, fh = [], []
+    for k, call in enumerate(CALLS):
+        cut = call - dt.timedelta(days=1)
+        cal.append({"call_date": call.isoformat(), "cutoff": "" if k == 6 else cut.isoformat()})
+        if call > AS_OF:
+            continue
+        prev = cut - dt.timedelta(days=7)
+        for oid in sorted(by_date.get(cut.isoformat(), [])):
+            late_rep = owner[oid] == "R07"
+            p_before = 0.15 if late_rep else 0.88
+            if rng.random() < p_before:
+                when = prev + dt.timedelta(days=rng.randint(1, 7))      # up to and including the cutoff day
+                fh.append({"opportunity_id": oid, "field": rng.choice(FORECAST_FIELDS), "changed_at": when.isoformat()})
+            elif rng.random() < (0.8 if late_rep else 0.3):
+                fh.append({"opportunity_id": oid, "field": rng.choice(FORECAST_FIELDS), "changed_at": call.isoformat()})
+            if late_rep or rng.random() < 0.2:   # decoy: edits that are not forecast fields
+                when = prev + dt.timedelta(days=rng.randint(1, 7))
+                fh.append({"opportunity_id": oid, "field": rng.choice(["Description", "LastModifiedBy"]),
+                           "changed_at": when.isoformat()})
+    fh.sort(key=lambda r: (r["changed_at"], r["opportunity_id"], r["field"]))
+    d = lambda c, n: (c + dt.timedelta(days=n)).isoformat()
+    acts = []
+    for k, call in enumerate(CALLS[:8]):
+        acts += [
+            {"call_date": call.isoformat(), "action": f"Reconfirm close dates on pushed Commit deals (week {k + 1})",
+             "owner": "R0%d" % (k % 6 + 1), "due": d(call, 3), "done": d(call, rng.randint(1, 3))},
+            {"call_date": call.isoformat(), "action": f"Add next steps to Best case deals (week {k + 1})",
+             "owner": "R0%d" % ((k + 2) % 6 + 1), "due": d(call, 4), "done": d(call, rng.randint(2, 4))},
+        ]
+    acts += [
+        # planted: carried forward, no owner
+        {"call_date": "2026-11-03", "action": "Agree a written Commit checklist", "owner": "", "due": "2026-11-13",
+         "done": ""},
+        {"call_date": "2026-11-17", "action": "Decide who owns the partner-sourced deals", "owner": "", "due": "",
+         "done": ""},
+        # planted: carried forward, past due
+        {"call_date": "2026-10-27", "action": "Get legal to confirm the Q4 signing calendar", "owner": "R02",
+         "due": "2026-11-06", "done": ""},
+        {"call_date": "2026-11-10", "action": "Move OP01565 out of Commit or reconfirm its date", "owner": "R07",
+         "due": "2026-11-14", "done": ""},
+        # decoys
+        {"call_date": "2026-11-03", "action": "Send the renewal list to finance", "owner": "R04", "due": "2026-11-06",
+         "done": "2026-11-12"},                      # done late: not open now
+        {"call_date": "2026-11-10", "action": "Share the win-loss notes", "owner": "R06", "due": "2026-11-13",
+         "done": "yes"},                             # done, no date
+        {"call_date": "2026-11-24", "action": "Book the year-end commit review", "owner": "R01", "due": "2026-12-04",
+         "done": ""},                                # latest call: nothing to carry it to yet
+    ]
+    acts.sort(key=lambda r: (r["call_date"], r["action"]))
+    return cal, fh, acts
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "sample-data"))
@@ -368,8 +445,13 @@ def main():
     snaps, cdh = snapshots_and_close_history(opps, hist, a.seed)
     write(os.path.join(a.out, "pipeline_snapshots.csv"), snaps)
     write(os.path.join(a.out, "pipeline_close_date_history.csv"), cdh)
+    cal, fh, acts = discipline_files(opps, snaps, a.seed)
+    write(os.path.join(a.out, "pipeline_call_calendar.csv"), cal)
+    write(os.path.join(a.out, "pipeline_field_history.csv"), fh)
+    write(os.path.join(a.out, "pipeline_review_actions.csv"), acts)
     print(json.dumps({"opportunities": len(opps), "stage_history_rows": len(hist), "targets": len(targets),
-                      "forecast_calls": len(calls), "snapshot_rows": len(snaps), "close_date_changes": len(cdh)}))
+                      "forecast_calls": len(calls), "snapshot_rows": len(snaps), "close_date_changes": len(cdh), "calls": len(cal), "field_history_rows": len(fh),
+                      "actions": len(acts)}))
 
 
 if __name__ == "__main__":

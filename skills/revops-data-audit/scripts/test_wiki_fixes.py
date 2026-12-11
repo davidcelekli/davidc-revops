@@ -104,17 +104,75 @@ class SurplusDuplicateRate(unittest.TestCase):
 
 
 class AgedAgainstWonDeals(unittest.TestCase):
-    """Wiki failure-modes/stale-pipeline.md: past the 75th percentile for won deals (Revspire)."""
+    """Wiki failure-modes/stale-pipeline.md: a whole deal is aged when older than twice the usual cycle
+    (Salesloft; templates/validation-rule-catalogue.md OPP-R02 "times the median cycle"); the 75th percentile
+    for won deals is a time-in-stage rule (Revspire), so it needs won deals' stage history."""
+
+    # won cycles 30, 40, 50, 60, 70, 80 days: median 55, 75th percentile 67.5
+    WON = [opp(10 + i, stage="Closed Won", created_date="2026-01-01", close_date=d)
+           for i, d in enumerate(("2026-01-31", "2026-02-10", "2026-02-20", "2026-03-02", "2026-03-12", "2026-03-22"))]
+
+    def detail(self, a, rid):
+        return next(i["detail"] for i in a.issues if i["record_id"] == rid and i["check"] == "stale_deal")
 
     def test_open_deal_older_than_won_p75_is_aged(self):
         won = [opp(10 + i, stage="Closed Won", created_date="2026-01-01", close_date=f"2026-0{2 + i % 3}-01")
-               for i in range(6)]   # cycles 31, 59, 90 days
+               for i in range(6)]   # cycles 31, 59, 90 days: median 59, twice is 118
         old = opp(1, created_date="2026-06-01")   # 182 days open, recent activity
         young = opp(2, created_date="2026-10-15")
         a = run(won + [old, young], stage=STAGES)
         self.assertEqual(flagged(a, "stale_deal"), ["O1"])
-        self.assertIn("75th percentile", next(i["detail"] for i in a.issues
-                                                 if i["record_id"] == "O1" and i["check"] == "stale_deal"))
+        self.assertIn("2x the median won cycle", self.detail(a, "O1"))
+
+    def test_won_cycles_fixture(self):
+        cyc = sorted((m.date(o["close_date"]) - m.date(o["created_date"])).days for o in self.WON)
+        self.assertEqual(cyc, [30, 40, 50, 60, 70, 80])
+
+    def test_active_deal_between_won_p75_and_2x_cycle_is_not_aged(self):
+        # 90 days open: past the won P75 (67.5) but under twice the median (110); active, young in its stage
+        o = opp(1, created_date="2026-09-01", last_activity_date="2026-11-20", stage_entered_date="2026-11-25")
+        a = run(self.WON + [o], stage=STAGES)
+        self.assertEqual(flagged(a, "stale_deal"), [])
+
+    def test_deal_over_twice_median_won_cycle_is_aged(self):
+        o = opp(1, created_date="2026-08-02", last_activity_date="2026-11-20", stage_entered_date="2026-11-25")   # 120
+        a = run(self.WON + [o], stage=STAGES)
+        self.assertEqual(flagged(a, "stale_deal"), ["O1"])
+        d = self.detail(a, "O1")
+        self.assertIn("2x the median won cycle", d)
+        self.assertIn("55 days, 6 won deals", d)
+        self.assertEqual((a.won_age["median_days"], a.won_age["days"], a.won_age["won_deals"]), (55, 110, 6))
+
+    def test_won_cycle_multiple_is_configurable(self):
+        o = opp(1, created_date="2026-09-01", last_activity_date="2026-11-20", stage_entered_date="2026-11-25")   # 90
+        a = run(self.WON + [o], cfg(won_cycle_multiple=1.5), stage=STAGES)
+        self.assertEqual(flagged(a, "stale_deal"), ["O1"])
+
+    def test_won_p75_time_in_stage_needs_stage_history(self):
+        o = opp(1, created_date="2026-10-01", last_activity_date="2026-11-20", stage_entered_date="2026-11-10")  # 20 in stage
+        a = run(self.WON + [o], stage=STAGES)
+        self.assertEqual(flagged(a, "stale_deal"), [])
+        self.assertTrue(any("stage history" in n and "75th percentile" in n for n in a.notes))
+        self.assertFalse(a.won_age["stage_history"])
+        # won deals spent 5, 8, 10, 12, 15, 18 days in Proposal: P75 is 14.25, so 20 days is past it
+        hist = rows("stage_history", *({"opportunity_id": f"O{10 + i}", "stage": "Proposal",
+                                        "entered_date": "2026-01-10", "exited_date": f"2026-01-{10 + d:02d}"}
+                                       for i, d in enumerate((5, 8, 10, 12, 15, 18))))
+        a = run(self.WON + [o], stage=STAGES, stage_history=hist)
+        self.assertEqual(flagged(a, "stale_deal"), ["O1"])
+        self.assertIn("75th percentile of won deals' time in Proposal", self.detail(a, "O1"))
+        self.assertFalse(any("stage history" in n and "75th percentile" in n for n in a.notes))
+        # under the won P75 for its stage: not aged
+        young = opp(1, created_date="2026-10-01", last_activity_date="2026-11-20", stage_entered_date="2026-11-20")
+        self.assertEqual(flagged(run(self.WON + [young], stage=STAGES, stage_history=hist), "stale_deal"), [])
+
+    def test_stage_history_open_deals_rows_do_not_count_as_won(self):
+        o = opp(1, created_date="2026-10-01", last_activity_date="2026-11-20", stage_entered_date="2026-11-10")
+        hist = rows("stage_history", *({"opportunity_id": "O1", "stage": "Proposal", "entered_date": "2026-01-10",
+                                        "exited_date": "2026-01-12"} for _ in range(6)))
+        a = run(self.WON + [o], stage=STAGES, stage_history=hist)
+        self.assertEqual(flagged(a, "stale_deal"), [])
+        self.assertTrue(any("Fewer than 5 won deals in the stage history for Proposal" in n for n in a.notes))
 
     def test_too_few_won_deals_no_won_base(self):
         won = [opp(10, stage="Closed Won", created_date="2026-01-01", close_date="2026-02-01")]

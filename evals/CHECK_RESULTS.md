@@ -54,7 +54,7 @@ Written by `tools/check_eval_data.py`. Each planted finding from the answer keys
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
-- data audit issue counts: account_hierarchy 2, bounced_email 1, duplicate_account 8, duplicate_contact 4, duplicate_deal 2, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, orphan 1, repeat_pushes 6, role_mailbox 1, stale_deal 33, unused_field 1
+- data audit issue counts: account_hierarchy 2, bounced_email 1, duplicate_account 8, duplicate_contact 4, duplicate_deal 2, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, orphan 1, repeat_pushes 6, role_mailbox 1, stale_deal 32, unused_field 1
 - pipeline deal risks: 39 deals, 8 of them planted
 - deal desk rule counts: non_standard_terms 2
 - reconciliation exceptions: 7, 7 on planted deals
@@ -126,7 +126,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
-- data audit issue counts: bounced_email 1, duplicate_account 8, duplicate_contact 4, duplicate_deal 2, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, lost_without_reason 79, no_next_step 3, orphan 8, past_close_date 3, picklist_sprawl 7, repeat_pushes 7, required_field_blank 2, role_mailbox 1, stage_design 4, stale_deal 20, unused_field 3
+- data audit issue counts: bounced_email 1, duplicate_account 8, duplicate_contact 4, duplicate_deal 2, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, lost_without_reason 79, no_next_step 3, orphan 8, past_close_date 3, picklist_sprawl 7, repeat_pushes 7, required_field_blank 2, role_mailbox 1, stage_design 4, stale_deal 18, unused_field 3
 - pipeline deal risks: 40 deals, 16 of them planted
 - deal desk rule counts: non_standard_terms 1, under_approved 3
 - reconciliation exceptions: 4, 4 on planted deals
@@ -179,7 +179,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
-- data audit issue counts: bounced_email 1, duplicate_account 10, duplicate_contact 4, duplicate_deal 2, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, orphan 1, picklist_sprawl 129, repeat_pushes 3, role_mailbox 1, stale_deal 17, unused_field 3
+- data audit issue counts: bounced_email 1, duplicate_account 10, duplicate_contact 4, duplicate_deal 2, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, orphan 1, picklist_sprawl 129, repeat_pushes 3, role_mailbox 1, stale_deal 16, unused_field 3
 - pipeline deal risks: 13 deals, 8 of them planted
 - deal desk rule counts: non_standard_terms 3, under_approved 3
 - reconciliation exceptions: 4, 4 on planted deals
@@ -240,7 +240,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
-- data audit issue counts: bounced_email 1, duplicate_account 18, duplicate_contact 4, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, orphan 1, picklist_sprawl 112, repeat_pushes 4, required_field_blank 3, role_mailbox 1, stale_deal 23, unused_field 2, zero_amount 3
+- data audit issue counts: bounced_email 1, duplicate_account 18, duplicate_contact 4, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, orphan 1, picklist_sprawl 112, repeat_pushes 4, required_field_blank 3, role_mailbox 1, stale_deal 22, unused_field 2, zero_amount 3
 - pipeline deal risks: 24 deals, 12 of them planted
 - deal desk rule counts: non_standard_terms 3
 - reconciliation exceptions: 9, 9 on planted deals
@@ -292,7 +292,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
-- data audit issue counts: bounced_email 1, duplicate_account 10, duplicate_contact 4, duplicate_id 1, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, lost_without_reason 37, orphan 5, past_close_date 4, picklist_sprawl 9, required_field_blank 2, role_mailbox 1, stage_design 1, stale_deal 8, unused_field 3, zero_amount 2
+- data audit issue counts: bounced_email 1, duplicate_account 10, duplicate_contact 4, duplicate_id 1, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, lost_without_reason 37, orphan 5, past_close_date 4, picklist_sprawl 9, required_field_blank 2, role_mailbox 1, stage_design 1, stale_deal 3, unused_field 3, zero_amount 2
 - pipeline deal risks: 9 deals, 7 of them planted
 - deal desk rule counts: non_standard_terms 2
 - reconciliation exceptions: 3, 3 on planted deals
@@ -374,7 +374,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
-- data audit issue counts: account_hierarchy 2, bounced_email 1, duplicate_account 8, duplicate_contact 4, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, lost_without_reason 138, no_next_step 5, orphan 1, past_close_date 4, repeat_pushes 10, role_mailbox 1, stage_design 1, stale_deal 41, unused_field 1
+- data audit issue counts: account_hierarchy 2, bounced_email 1, duplicate_account 8, duplicate_contact 4, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, lost_without_reason 138, no_next_step 5, orphan 1, past_close_date 4, repeat_pushes 10, role_mailbox 1, stage_design 1, stale_deal 39, unused_field 1
 - pipeline deal risks: 61 deals, 23 of them planted
 - deal desk rule counts: approver_unrecognised 2, effective_discount_tier 2, no_discount_expiry 61, non_standard_terms 22, price_errors 5, under_approved 8
 - reconciliation exceptions: 4, 4 on planted deals

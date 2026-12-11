@@ -184,6 +184,40 @@ A claim is `{id, field?, type?, value, page, quote}`. Checks, in order:
 Results go to stdout and `verification.json`. `all_pass` is false if any claim failed. Known gap: in a table row
 quote such as `Total | $68,000.00 | $56,000.00`, verify cannot tell which column an amount belongs to.
 
+## Order row for the deal desk (`order_row.ts`)
+
+`node scripts/order_row.ts --doc extract/ --deal-id D-1 [--csv orders.csv] [--quote priced_quote.json | --quote-total 168000 --quote-currency USD] [--tolerance-pct 0.5]`
+reads `fields.json` from a parse output folder and writes nothing there.
+
+- **The order total** is the extracted `total_contract_value` when found, else the extracted
+  `net_price` (a table's Total row or only row), else blank with flag `not_found` (or
+  `not_assessed` when those pages were not read: a scan, an encrypted file). It is never computed
+  or summed. `source_field` says which field it came from. A `net_price` total may be one year of
+  a multi-year order, so compare it with care.
+- **Carried from the field:** its currency, page (`page`, else its first match's page),
+  confidence and weak flags (`ambiguous`, `per_unit`, `running_text`, `superseded_section`,
+  `suspicious_context`, `ocr_source`, `tracked_insertion`), plus `conflict` when the field has
+  another value in the document. The CSV joins flags with `;`.
+- **Compared with the quote** (optional). `--quote` reads a revops-cpq `priced_quote.json`:
+  `priced.totals.tcv` (TCV: every line, every year, the amount the order form states as its total)
+  and `quote.currency`; the printed TCV is checked against `tcv_minor`. Or give `--quote-total`
+  and `--quote-currency`. The output adds `quote_total`, `quote_currency`, `difference` (order
+  minus quote) and `match`: true when the currencies are the same and the difference is at most
+  `--tolerance-pct` of the quote total (default 0.5%, a pack default for rounding and cents; at the
+  tolerance counts as a match). Different currencies give `match: null` and "not assessed:
+  currency mismatch"; no order total gives `match: null` too. Amounts are compared as exact
+  decimals, never floats.
+- **CSV contract** (`--csv`): exactly the columns
+  `deal_id,order_total,currency,page,source_field,confidence,flags,document`, one row per run. A
+  new or empty file gets the header; an existing file is appended to only when its header is the
+  same, else refused. Text cells starting with `=`, `+`, `-`, `@`, a tab or a CR get a leading
+  `'` so a spreadsheet shows them as text; cells with a comma, quote or line break are quoted.
+  `order_total` and `page` are written as plain numbers. revops-deal-desk reads this file with
+  `--orders` (it needs `deal_id`, `order_total` and `currency` at least).
+
+Why: a signed order whose total differs from the approved quote is how revenue leaks between
+quote, order and invoice ([quote, order and invoice don't match](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/quote-order-mismatch.md)).
+
 ## Output files
 
 | File | Content |

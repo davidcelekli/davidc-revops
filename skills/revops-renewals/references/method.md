@@ -293,6 +293,109 @@ health-score-churn-lift working definition and the calibration steps of its cust
 - Champion status is current only, so it is left out of the back-test score. Saved accounts make a score look worse
   (the wiki's pitfall): record saves separately. The verdict is about ordering, not a calibrated churn probability.
 
+## Health matrix
+
+The score fitted to the business, laid out as the wiki's customer health score spec. Written as
+`health_matrix.json` and `health_matrix.md` whenever there are signals or contacts.
+
+- **Profile** (`--profile`, JSON): `pricing` seat / usage / hybrid / services-heavy / marketplace, `motion` plg /
+  sales-led / hybrid, `segment` smb / mid-market / enterprise, `product` application / api / data / infrastructure;
+  `key_integrations` and `success_milestones` (lists of long-signal names); `signals` ({name: {weight, direction
+  higher or lower, scale share / trend / percentile / score, label}}); `weights` "start" (default) or "recommended";
+  `contraction_share` (0.2); `expansion_owner`. Anything else stops the run with a JSON error naming the key.
+- **Detection** when a dimension is not stated: pricing from the contracts' `pricing_model` words (seat, usage,
+  hybrid, services, marketplace; seat and usage together read as hybrid), else commitments or a usage file (hybrid
+  when the signals also carry seat columns, else usage), else seat columns (seat); product api from an api_keys
+  signal. Motion and segment are never guessed: the wiki's segment definitions carry no sourced size bands.
+  Detected values only raise flags; they never change weights.
+- **Modes.** *Pack default*: no profile and no long signals. The score is the health score above, unchanged, and
+  `renewals_summary.json`, `report.md` and `at_risk.csv` are byte-for-byte what they were before the matrix existed
+  (a test holds this). *Fitted*: a profile or a long signals file. The at-risk list, the report's `## Health matrix`
+  section and the summary's `health_matrix` key then use the matrix score.
+- **Catalogue** (every entry cites its wiki page and evidence in `health_matrix.md`):
+
+| Signal | Fits | Start weight [pack default] | Scale | Wiki page (evidence) |
+|---|---|---|---|---|
+| usage (logins trend) | all | 30 | built-in | customer-success (operator); logins are not adoption |
+| seat_utilisation | pricing seat or hybrid | 25 | built-in | product-adoption-depth (company: first value at 10% of licences) |
+| support (open tickets) | all | 20 | built-in; test the direction | operator case on support tiering; health score spec |
+| nps | all | 15 | built-in | customer-success (operator; contested by one investor) |
+| late_payment | all | 10 | built-in | health score spec ("payment overdue") |
+| champion | all | 20 | contacts, current only | customer-success (practitioner: losing the champion) |
+| commitment_burn | pricing usage or hybrid | 25 | burn ratio x 100, capped at 1 | commitment-burn-rate (operator) |
+| api_keys_active | product api, data, infrastructure | 20 | trend | product-adoption-depth (operator) |
+| products_used | product api, data, infrastructure | 20 | percentile | product-adoption-depth (filing: Datadog multi-product) |
+| integrations_live | product api, data, infrastructure, or key_integrations listed | 15 | percentile, or the share of the listed integrations live | operator case (integrations as an input) |
+| milestone_progress | pricing services-heavy, or success_milestones listed | 25 | share | services-heavy (company: named production milestone) |
+| active_users_trend | motion plg or hybrid | 25 | trend | plg (company: engagement and stickiness) |
+| plan_limit_used (expansion-ready usage) | motion plg or hybrid | 10 | share | plg (survey: product-qualified accounts) |
+| transaction_volume | pricing marketplace | 25 | trend | marketplace (filing: volume reported beside revenue) |
+| support_by_tier | all | 0 (offered beside support) | open tickets ranked among accounts in the same third of annual value on the same date, fewer is healthier | operator case (small customers filed most tickets) |
+| contacts_engaged | all | 10 | percentile | customer-success (operator: several relationships) |
+| csm_sentiment | all | 10 | score (0-100 or green/yellow/red) | health score spec (company: GitLab); circular, test with and without |
+
+  A dimension that is not stated never rules a signal out. A signal the catalogue doesn't know gets weight 10
+  [pack default] and is scaled by percentile among accounts on the same date. Scales: *share* reads 0-1 or 0-100;
+  *trend* is this value against the one 20-45 days earlier, capped at 100; *percentile* ranks accounts on the same
+  date; *score* reads 0-100 or green/yellow/red. "Lower is healthier" flips the scale.
+- **Flags:** *mismatch* (a scored signal that doesn't fit the profile: left out when a stated dimension rules it out,
+  unless the profile weights it; only flagged when the dimension was detected); *missing* (a signal the profile
+  calls for is not in the data); *predicts nothing* and *wrong direction* (from the calibration); *notes* (logins
+  are not adoption; CSM sentiment is circular; few renewals a year: review each churn).
+- **Bands and actions:** the spec's rows (Green: normal cadence, look for expansion; Yellow within 14 days: extra
+  check-in; Red within 7 days: risk plan, sponsor call; any band not green with renewal within 120 days: renewal
+  risk review), plus a row by segment (SMB pooled and automated; enterprise sponsor and relationships), usage
+  (early-renewal talk on fast burn) and PLG (route to a person). Day counts are [pack default].
+- **Calibration:** outcomes are avoidable churn and any month whose contraction is at least `contraction_share`
+  (0.2) of the account's ARR [pack default; the wiki: "downgraded below a set share of its value"], plus accounts
+  still holding ARR at the end with neither; one outcome per account, its first churn or contraction (as the
+  back-test counts one per churn). Each signal's value is read `backtest_lead_days` (120) before the
+  outcome, from the snapshots in the 92 days up to that point; new accounts and unavoidable churn are left out, as
+  in the back-test. Per signal and for the whole score: accounts, events, AUC, the event rate of the lowest-scoring
+  third over the rate of all, and a verdict:
+  - *not tested*: no dated history (the champion; burn without a usage file);
+  - *small sample*: under `backtest_min_churns` (10) events or `small_sample` (30) accounts;
+  - *predicts nothing*: AUC within 0.5 +/- 1.96 x sqrt((events + others + 1) / (12 x events x others)), the
+    no-signal standard error of the AUC for these group sizes [research: Hanley and McNeil 1982] (about +/-0.2 for
+    12 churns among 40 accounts);
+  - *points the wrong way*: below that band; *predicts*: above it.
+  The whole-score row uses the start weights (champion left out, as in the back-test). With recommended weights in
+  use, a "score in use" row scores them on the same history and is labelled in-sample.
+  Value tiers for `support_by_tier` are thirds of the accounts' total annual value [pack default]; with fewer than 6
+  accounts carrying a value there is no tier signal.
+- **Recommended weights:** each predicting signal's AUC minus 0.5, normalised to 100; everything else 0, including a
+  signal a stated profile rules out; current-only signals keep their start weight. Withheld ("history too small")
+  when the whole-score row is a small sample. They are in-sample: check them on a later period. They are applied
+  only when the profile says `"weights": "recommended"`; otherwise they are a recommendation. A signal whose own row
+  is a small sample gets no recommendation and keeps its start weight. When one signal alone
+  does as well as the whole score, the note says the simpler rule is the better tool [the spec's step 6].
+- **Support by tier:** the operator case found the smallest customers filed most tickets, so the support signal's
+  direction is tested, never assumed, and `support_by_tier` ranks tickets only against accounts of similar value.
+- **Report:** in fitted mode the `## Accounts at risk` paragraph describes the matrix score and its calibration, and
+  names the pack back-test's status (still in `health.backtest`).
+
+## Renewal opportunities and expansion ownership
+
+With `--opportunities` (opportunity_id, account, type, stage, created_date, close_date, owner, owner_role, segment,
+contract_id). Types are read loosely: renewal; new business / new logo; expansion / upsell / cross-sell / add-on.
+
+- **Renewal opportunity lead time** (wiki metric: due date minus created date): every open contract renewing in the
+  next 180 days (the wiki: renewals due in the next two quarters have an open renewal opportunity) is matched to a
+  renewal opportunity by contract_id, else by account. *No renewal opportunity*, or *Created late* when created fewer
+  than 120 days before the renewal date [pack default from the operator's T-120; the wiki has no lead-time
+  benchmark]. Contracts with no renewal date and pay-as-you-go or self-serve contracts renew in billing and are
+  skipped (the wiki: self-serve monthly plans need no opportunity).
+- **Not created at close** (failure mode renewal-not-created-at-close): new-business deals won in the last 12
+  months with no linked renewal opportunity created within 1 day of the close date [operator, via the wiki's
+  how-to-check].
+- **Expansion ownership** (failure mode unclear-expansion-ownership): open expansion opportunities. *No owner role*
+  always. With no rule, *Mixed owners* when roles differ within a segment (the minority are named; a tie names
+  all): the wiki finds no single right owner, so only the lack of one lane is flagged. With `expansion_owner` in the
+  profile (a role, or {segment: role, "default": role}), *Off rule* for any owned by another role. Roles are read as
+  CSM, AM, AE or Renewals.
+- Outputs: `renewal_opportunities.csv`, `expansion_ownership.csv`, `opportunities` in the summary and a report
+  section. Without `--opportunities` nothing changes.
+
 ## Usage commitments
 
 For open contracts with a `commitment` (contracts file) or `usage_commitment` (doc-extract), and usage rows from
@@ -388,5 +491,7 @@ like an instruction are named in its own section.
 - `.xlsx` input goes through openpyxl when it is installed; it is not covered by the tests.
 - No currency conversion: retention is computed only for a movements file in one currency.
 - The back-test checks the score's ordering on past churn; it is not a calibrated churn probability.
+- The matrix's recommended weights are fitted on the same history they are tested on; the calibration is not a
+  held-out test. Burn history needs the usage file; a burn given only as today's value can't be calibrated.
 - Business-day deadlines and contract notice mechanics (address, form, who may send) are for a
   person reading the contract.

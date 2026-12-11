@@ -35,6 +35,7 @@ from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # its sibling, also under python -I
 import revops_labels as rl  # noqa: E402
+import deal_process as dp  # noqa: E402
 
 ALIASES = {
     "deals": {
@@ -88,6 +89,8 @@ ALIASES = {
                            "expansion_opportunity_id", "upsell_deal_id"],
     },
 }
+ALIASES.update(dp.ALIASES)   # the optional deal-process inputs (deal_process.py)
+EXT_DEFAULTS = dp.EXT_DEFAULTS
 DATE_COLUMNS = {"deals": ["close_date", "contract_start", "billing_start"],
                 "invoices": ["period_start", "period_end", "invoice_date"],
                 "amendments": ["effective_date"]}
@@ -683,9 +686,10 @@ def load_policy(path):
         if not isinstance(sv, dict) or any(str(v).lower() not in ("won", "lost", "open") for v in sv.values()):
             raise InputError("policy: stage_values maps each of your stage values to won, lost or open")
         STATUS_VALUES = {str(k).strip().lower(): str(v).lower() for k, v in sv.items()}
-        unknown = sorted(k for k in user if k not in DEFAULT_POLICY)
+        unknown = sorted(k for k in user if k not in DEFAULT_POLICY and k not in EXT_DEFAULTS)
         if unknown:
-            raise InputError(f"unknown policy keys: {', '.join(unknown)} (allowed: {', '.join(sorted(DEFAULT_POLICY))})")
+            raise InputError(f"unknown policy keys: {', '.join(unknown)} "
+                             f"(allowed: {', '.join(sorted(set(DEFAULT_POLICY) | set(EXT_DEFAULTS)))})")
         for k, v in user.items():
             if k == "approver_rank":
                 # your ranks replace the default titles, so two rank scales never mix
@@ -694,6 +698,7 @@ def load_policy(path):
                 policy[k].update(v)
             else:
                 policy[k] = v
+    dp.check_policy(policy, InputError)
     if not isinstance(policy.get("infer_usage_from_dates"), bool):
         raise InputError("policy: infer_usage_from_dates is true or false")
     if not isinstance(policy.get("tiers_by_segment"), dict):
@@ -1957,12 +1962,16 @@ def run(a):
                                               and len(alls) == 1},
                                **({"by_currency": {r["currency"]: r["realization_pct"] for r in alls}}
                                   if len(alls) > 1 else {})}}
+    # optional deal-process inputs: new keys, files and report sections only when given (deal_process.py)
+    extra_keys, extra_lines = dp.run_extras(sys.modules[__name__], a, policy, deals, won, forced, a.out)
+    summary.update(extra_keys)
     with open(os.path.join(a.out, "deal_desk_summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2, default=str)
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
         fh.write(render_report(policy, policy_source, as_of, lines, deals, won, lost, opened, dcols, notes, counts,
                                my_base, analysis, recon_reason, exceptions, leak, timing, over, unmatched, rstats,
-                               small, recs, a, repeats, real))
+                               small, recs, a, repeats, real)
+                 + ("\n".join(extra_lines) + "\n" if extra_lines else ""))
     return {"out": os.path.abspath(a.out), "won": len(won), "lost": len(lost), "open": len(opened),
             "rule_counts": counts, "reconciliation": summary["reconciliation"]}
 
@@ -2447,6 +2456,15 @@ def main(argv=None):
                     help="day-first or month-first dates in every file; overrides the policy's date_order")
     ap.add_argument("--prep", action="store_true",
                     help="profile the files and propose policy entries in the team's own words, then stop")
+    ap.add_argument("--deal-events", help="CSV/XLSX with deal_id, event, date (optional stage, segment): procurement, "
+                    "security review and redlines")
+    ap.add_argument("--quotes", help="CSV/XLSX quote history: quote_id, deal_id, stage, created, discount_pct, "
+                    "quote_total, currency, primary")
+    ap.add_argument("--orders", help="signed order totals: deal_id, order_total, currency (revops-doc-extract "
+                    "order_row.ts writes this file)")
+    ap.add_argument("--approval-requests", help="CSV/XLSX with request_id, deal_id, level, requested_at, decided_at")
+    ap.add_argument("--discount-bands", action="store_true",
+                    help="also write average discount by deal size, segment, approval level and week of quarter")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     try:

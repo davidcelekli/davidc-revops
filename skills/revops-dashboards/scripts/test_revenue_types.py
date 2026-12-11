@@ -602,7 +602,14 @@ class RevenueTemplate(unittest.TestCase):
         self.assertIn("trailing 12 months", bridge["so_what"])
         self.assertNotIn("105%", json.dumps(spec))
         eff = [m for m in page["widgets"] if m["id"] == "efficiency"][0]
-        self.assertEqual(len(bd.unpack(eff["data"])), 6)
+        rows = {r["metric"]: r for r in bd.unpack(eff["data"])}
+        # the six efficiency metrics, plus the board rows the sample's finance file has inputs for
+        self.assertEqual(len(rows), 11)
+        self.assertTrue(rows["Runway"]["value"].endswith("months"))
+        self.assertIn("61 of 92 days", rows["Runway"]["inputs"])   # Q4 has run to 2026-11-30
+        # planted: LTV and CAC with no churn basis are not shown as numbers
+        self.assertEqual(rows["LTV:CAC"]["value"], "not assessed")
+        self.assertEqual(rows["Customer lifetime value"]["value"], "not assessed")
 
 
 if __name__ == "__main__":

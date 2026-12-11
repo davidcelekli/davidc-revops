@@ -621,7 +621,9 @@ class EndToEnd(unittest.TestCase):
                            capture_output=True, text=True)
         assert p.returncode == 0, p.stderr
         assert sorted(os.listdir(data)) == sorted(f"crm_{n}.csv" for n in (
-            "opportunities", "accounts", "contacts", "fields", "users", "stages", "contact_roles"))
+            "opportunities", "accounts", "contacts", "fields", "users", "stages", "contact_roles",
+            # optional governance exports (test_governance.SampleData checks their plants)
+            "fields_governance", "accounts_governance", "automations", "automation_runs", "stage_requirements"))
         args = [sys.executable, os.path.join(HERE, "data_audit.py"), "--as-of", "2026-11-30", "--out", cls.out]
         for flag, name in (("--opportunities", "opportunities"), ("--accounts", "accounts"), ("--contacts", "contacts"),
                            ("--fields", "fields"), ("--users", "users"), ("--stages", "stages"),

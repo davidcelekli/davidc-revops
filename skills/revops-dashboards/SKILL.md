@@ -61,7 +61,11 @@ if usage is annualised into ARR, say over how many days in the `definition` (pub
 Board metrics: a `board_metrics` widget (`data`: the bridge CSV; `finance`: period, `sm_expense`,
 `net_burn`, `gross_margin_pct`, `revenue`, `free_cash_flow`, any of which may be missing) is drawn
 as a table of net new ARR, SaaS quick ratio, magic number, CAC payback, burn multiple and Rule of
-40 for the last period (or `selected`). Each row states the formula variant and window it uses:
+40 for the last period (or `selected`). When the finance file also has `cash`, `headcount`,
+`customers_start` and `customers_churned`, `ltv` or `cac`, the table adds runway (cash ÷
+monthly net burn; a period still running counts only the days it has run), ARR per employee, logo churn rate, LTV and
+LTV:CAC; a missing input says "not assessed", and LTV and LTV:CAC need a `churn_basis` column or stay "not
+assessed". Nothing is estimated. Without those columns the table is unchanged. Each row states the formula variant and window it uses:
 magic number is the ARR version with S&M lagged one period; CAC payback is prior-period S&M ÷ (net
 new ARR × gross margin) × 12; burn multiple is "not defined" when net new ARR is zero or negative;
 Rule of 40 is ARR growth plus free-cash-flow margin over the same trailing 12 months. A metric
@@ -213,6 +217,7 @@ stage durations are HTML only and export as text widgets that say so.
 - [ARR bridge](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/arr-bridge.md)
 - [Burn multiple](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/burn-multiple.md) (with magic number, CAC payback and Rule of 40, cited in `references/sources.md`)
 - [Conflicting metric definitions](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/conflicting-metric-definitions.md)
+- [Runway](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/runway.md) and [LTV to CAC ratio](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/ltv-to-cac-ratio.md) (board rows)
 - [Reporting and dashboards](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/reporting-dashboards.md)
 
 ## Lenses

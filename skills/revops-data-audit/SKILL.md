@@ -1,6 +1,6 @@
 ---
 name: revops-data-audit
-description: "Scores CRM data quality from exports: duplicates, blanks, stale and past-due deals, picklist and stage sprawl, orphans. Ranks fixes, proposes merges with rollback, and drafts prevention rules. Read-only. Use for CRM audits or data cleanup."
+description: "Scores CRM data quality from exports: duplicates, blanks, stale and past-due deals, picklist and stage sprawl, orphans; optionally field, automation and stage governance. Ranks fixes, proposes merges with rollback, drafts prevention rules. Read-only. Use for CRM audits or data cleanup."
 ---
 
 # RevOps data audit
@@ -23,6 +23,7 @@ the user applies, or doesn't.
 | Discount, approval and billing checks | `revops-deal-desk` |
 | Enriching records from outside data | not this skill; it only reads your files |
 | Before letting AI agents read the CRM | this skill first: duplicates and conflicting records mislead agents |
+| "Are our fields documented?", "which automations are failing or were changed untested?", "do our stages have exit criteria?" | this skill, with the governance exports below |
 | Lead routing, lead status or queue checks | not covered yet (needs a lead export with status and queues) |
 
 ## Inputs
@@ -41,6 +42,16 @@ the user applies, or doesn't.
 | `--as-of` date, config JSON | Optional | Thresholds in `references/method.md`. |
 | `--previous` earlier audit folder | Optional | Adds a "Change since last run" table. Without it the report says "first run". |
 | `--decisions` decisions CSV | Optional | Earlier review verdicts by finding fingerprint, so settled findings stop coming back. Template: `templates/decisions.csv` (below). |
+| Field list with `description` and `last_used` | Optional (governance) | Turns on fields with no description, fields that repeat another's meaning ("Segment", "Legacy Segment"), picklists offering a catch-all value (Other, Misc) and fields not written for 365 days. Columns: `templates/fields.csv`. |
+| `parent_name` on accounts | Optional (governance) | A parent named in text (parent name, ultimate parent) with no parent link. |
+| `--automations` | Optional (governance) | Validation rules, flows and workflows: name, object, type, active, last modified, modified by, owner, tested flag, change record ID. Turns on changes with no change record or test (last 90 days) and automations owned by departed or unknown users (needs `--users`). Template: `templates/automations.csv`. |
+| `--automation-runs` | Optional (governance) | Run log: automation, run time, status. Turns on the automation failure rate (last 7 days and whole log), automations with errors this week, and idle automations (on, no run in 90 days; needs `--automations` and a log covering 90 days). Template: `templates/automation_runs.csv`. |
+| `--stage-requirements` | Optional (governance) | Stage, required fields, exit criteria, control (hard block, warning, shown...). Turns on stages with no required fields or exit criteria, requirements listed but not enforced, and stage values that are statuses ("On hold") or seller activities ("Demo"). Its required fields are checked on deals like the stage settings'. Template: `templates/stage_requirements.csv`. |
+| `--stage-history` | Optional | One row per deal per stage visit: opportunity ID, stage, entered date, exited date. Turns on the time-in-stage "aged" signal: days in the current stage past the 75th percentile of won deals' time in that stage (needs 5+ won deals in the stage). Without it that signal is skipped with a note. |
+
+Each governance input is optional and switches on only its own checks. Without them every output is
+byte-for-byte what it was before (a test pins this). Config `field_governance: true` runs the label and
+picklist checks on a plain field list; `stage_governance: true` checks stage names without a requirements file.
 
 Column names are matched loosely per object, including Salesforce and HubSpot export names
 (`StageName`, `OwnerId`, `IsActive`, `Deal Stage`, `Deal owner` all work). `templates/` has a
@@ -106,15 +117,18 @@ when it is given.
    python3 scripts/data_audit.py --opportunities opps.csv [--accounts accounts.csv] \
      [--contacts contacts.csv] [--fields fields.csv] [--users users.csv] [--stages stages.csv] \
      [--contact-roles roles.csv] [--field-owners owners.csv] [--trusted trusted.csv] \
-     [--config config.json] [--previous last-audit/] [--decisions decisions.csv] --as-of YYYY-MM-DD --out data-audit/
+     [--config config.json] [--previous last-audit/] [--decisions decisions.csv] \
+     [--automations automations.csv] [--automation-runs runs.csv] [--stage-requirements stage_reqs.csv] \
+     [--stage-history stage_history.csv] --as-of YYYY-MM-DD --out data-audit/
    ```
 4. **Read the output critically before writing anything:**
    - Merge proposals: open a few groups, low `confidence` first; `match_evidence` says which fields
      matched and how. Same-domain accounts in different countries are flagged as hierarchy gaps, not
      duplicates; check the survivor choice and the reason in each group.
    - Stale deals: if staleness came from last modified, automation edits can hide stale deals.
-     Say so. "Aged" compares each open deal's age with the 75th percentile of won deals' cycle
-     (`won_deal_age` in the summary), so stale deals can't inflate their own threshold.
+     Say so. "Aged" compares each open deal's age with twice the median won cycle
+     (`won_deal_age` in the summary), so stale deals can't inflate their own threshold. The 75th
+     percentile of won deals is a time-in-stage rule: it runs only with a stage history export.
    - Required fields: a placeholder such as TBD, n/a or "unknown" counts as blank. Read the
      "Required fields by stage" table to find the stage where fields are skipped.
    - Unused fields: a field filled by an integration or used only in reports may still matter.
@@ -135,6 +149,11 @@ when it is given.
      `keep_fields` value (opt-outs, consent) into a merge.
    - Contact archive list (`archive_proposals.csv`): a proposal only. Check for open deals and
      legal holds before archiving.
+   - Governance: a field that "repeats another's meaning" matched on its name or description; ask
+     which one reports use before retiring either. An automation "not in the user list" may be a system
+     or integration user: add it to the users file rather than reassigning it. The automation failure
+     rate has no benchmark; read it over time and next to the change record. Validation-rule blocks and
+     condition skips are not failures.
 5. **Write the fix plan and prevention rules** from `fix_plan.csv` and `prevention_rules.md`.
    Require a field only at the stage where the rep can know the answer.
 6. **Write the recommendations** (format below) from the report's candidates plus what you found
@@ -170,6 +189,11 @@ Hand back the `data-audit/` folder and a summary in chat:
 7. **Archive proposals** (`archive_proposals.csv`): contacts with no activity for a year, masked.
 8. **Summary** (`audit_summary.json`): the numbers behind the report, and the change since the
    previous run when `--previous` is given.
+   With governance inputs, the report adds a **CRM governance** section (description coverage, fields that
+   repeat a meaning, catch-all picklists, automation failure rate per automation, failing and idle
+   automations, untested changes, departed owners, stages with requirements) and the summary adds
+   `field_governance`, `automation_health` and `stage_requirements`. These findings are about set-up, not
+   records, so they don't change the scores.
 9. **Reviewed earlier** (`reviewed_earlier.csv` and a report section, only with `--decisions`): findings
    the user already settled.
 10. **Recommendations**: at most 3 "this week", the rest "this quarter". Each has what, why (the
@@ -220,11 +244,14 @@ and is listed as back.
 
 ## Grounded in
 
-- RevOps wiki, data model (account hierarchies, catch-all accounts, duplicates): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/data-model.md
+- RevOps wiki, data model (account hierarchies, catch-all accounts, data dictionary): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/data-model.md
+- Systems (automations, change control, failing and idle automations): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/systems.md
 - Duplicate record rate: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/duplicate-record-rate.md
 - Stage field completeness: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/stage-field-completeness.md
-- Stale pipeline: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-pipeline.md
-- Validation rule catalogue (OPP-001): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/validation-rule-catalogue.md
+- Automation failure rate: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/automation-failure-rate.md
+- Validation rule catalogue (OPP-001, stage gates): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/validation-rule-catalogue.md
+
+Failure-mode pages behind each check are listed in `references/sources.md`.
 
 ## References
 
@@ -233,4 +260,5 @@ and is listed as back.
 - `references/sources.md`: the research behind each default, with links.
 - `references/data-dictionary-template.csv`: the data dictionary columns with an example row.
 - `templates/`: header-only CSVs for each input (opportunities, accounts, contacts, fields, users,
-  stages, contact roles, field owners, trusted accounts, decisions).
+  stages, contact roles, field owners, trusted accounts, decisions, automations, automation runs,
+  stage requirements).

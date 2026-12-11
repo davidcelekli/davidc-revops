@@ -13,6 +13,7 @@ export function quoteReport(file: PricedFile): string {
   const L: string[] = [];
   L.push(`# Quote: ${say(quote.name ?? file.template.name)}`, "");
   L.push(`Status: **${file.status.replace(/_/g, " ")}**. Template ${say(file.template.slug)}, ${say(quote.currency)}, ${quote.term_months} months${quote.start_on === null ? "" : ` from ${quote.start_on}`}.`, "");
+  if (file.opportunity_id !== undefined || file.opportunity_stage !== undefined) L.push(`CRM opportunity: ${file.opportunity_id === undefined ? "not given" : say(file.opportunity_id)}${file.opportunity_stage === undefined ? "" : `, stage ${say(file.opportunity_stage)}`}.`, "");
   if (file.status === "needs_approval") L.push("The document is refused until the discounts below are approved (add them to the quote's `approved` list) or lowered.", "");
   if (file.status === "missing_values") L.push("The document is refused until every template variable below has a value.", "");
   if (file.status === "problems") L.push("The document is refused until the problems under Document readiness are fixed.", "");
@@ -57,6 +58,14 @@ export function quoteReport(file: PricedFile): string {
   if (priced.approvals.some((need) => need.basis === "net_vs_list")) L.push("", "A limit measures each line's net against its catalogue list price, so a discount written as an agreed price or reached through tier prices needs the same approval as a percentage. Approve it with the exact percentage in brackets: an approval holds for exactly the discount it saw. In a later year the list is the uplifted list: uplift never absorbs a discount.");
   if (priced.approvals.some((need) => need.approver !== undefined && need.basis !== "special_term" && need.basis !== "custom_line")) L.push("", "Where a limit names approvers, give the approver's title as `role` on the approval (or in `by`). A title ranked below the one named releases nothing. Ranks: 1 manager, sales manager, director; 2 VP, head of sales, CRO; 3 CFO, CEO.");
   L.push("");
+  if (file.approval_turnaround !== undefined) {
+    L.push("## Approval turnaround", "", "Business hours from request to decision, Monday to Friday 09:00 to 17:00 on the requester's clock; public holidays are not taken out.", "");
+    for (const one of file.approval_turnaround) {
+      const measured = one.business_hours === null ? say(one.note ?? "not assessed") : `${one.business_hours} business hours, ${one.within_sla === true ? "within" : "over"} the ${one.sla_business_hours}-hour service level (${say(one.sla_source)})`;
+      L.push(`- ${say(one.year)}, ${say(one.sku)}, approved by ${say(one.by)}: ${measured}.`);
+    }
+    L.push("");
+  }
   L.push("## Warnings", "");
   if (priced.warnings.length === 0) L.push("None.");
   for (const warning of priced.warnings) L.push(`- ${say(warning)}`);

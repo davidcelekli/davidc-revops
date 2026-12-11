@@ -29,7 +29,7 @@ Keys left out keep their defaults. Other keys: `segment_min_n`, `median_min_n`,
 `decision_maker_words`, `risk_points`, `source_min_n`, `source_concentration`,
 `push_reason_missing_flag`, `call_swing_flag`, `call_swing_min_calls`, `small_sample_n`,
 `path_window`, `simulation_runs`, `simulation_seed`, `tracking_signal_flag`, `loss_reason_min_count`,
-`excluded_stage_words`, `unqualified_stage_words`. A value out of
+`excluded_stage_words`, `unqualified_stage_words`, `cutoff_days_before_call`, `forecast_discipline`. A value out of
 range (for example `history_quarters` of 0, or a fraction above 1) stops the run with a JSON
 error naming the key.
 
@@ -473,6 +473,46 @@ Every rep-quarter is in `call_trajectory.csv` (owner, period, calls, first, mid,
 first_vs_actual, mid_vs_actual, latest_vs_actual, swing, late_moving) and in the summary's
 `call_trajectory`. The report gives it its own section, "Forecast calls through the quarter", leaves
 out rep-quarters where every call and the result are 0 (and counts them), and shows at most 40 rows.
+
+## Forecast-call discipline
+
+Only with `--call-calendar`, `--field-history` or `--actions-log` (or `"forecast_discipline": true` in the
+config); a run without them is unchanged. Writes a report section and `cutoff_compliance.csv`,
+`category_conversion.csv`, `category_rule_breaks.csv` and `review_actions.csv`, and `forecast_discipline` in
+the summary. No published benchmark exists for any of these measures, so none has a pass mark; read the trend
+and the spread between reps.
+
+- **CRM update cutoff compliance** (wiki [crm-update-cutoff-compliance](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/crm-update-cutoff-compliance.md);
+  its formula is the wiki's working definition, part (a) only): at each call's cutoff, the share of Commit and
+  Best case deals open at the cutoff whose close date, amount, stage, forecast category or next step changed, or
+  which were marked reviewed, after the previous cutoff and on or before this one. Scope comes from the latest
+  snapshot within a week before the cutoff, else from each deal's current category (approximate). Deals created
+  since the previous cutoff are left out of the share, as the wiki leaves them out of part (a). The first call's
+  previous cutoff is a week earlier (the weekly cadence). The cutoff is the calendar's `cutoff`, else
+  `cutoff_days_before_call` (1) day before the call [pack default: the sources say only "before the call"].
+  Changes after the cutoff and on or before the call day are counted as "changed after the cutoff": the number
+  moved under the call (wiki [forecast call on stale data](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/forecast-call-on-stale-data.md)); they
+  count for the following week. Field history is read for those fields only, because automations also touch a
+  record (the wiki's pitfall); rows for other fields are counted and left out. With only a last-modified column,
+  just the latest call is assessed (the column holds one date per deal), deals modified after its cutoff are
+  "can't tell", and the report says the figure runs high. Reported per call, the latest, the mean of the last
+  four calls, and per rep over all assessed calls.
+- **Category conversion by quarter** (wiki [forecast category conversion](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/forecast-category-conversion.md)):
+  per completed quarter, Commit and Best case deals at the week-3 snapshot with a close date in the quarter, and
+  the share of their snapshot value that closed won by quarter end; the count rate beside it, since one large
+  deal can swing a category. A quarter where Commit converts no better than Best case is listed: the categories
+  should stay in order [practitioner: Kellogg]. Needs snapshots.
+- **Commit rules** (wiki [forecast without category rules](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/forecast-without-category-rules.md)):
+  open Commit deals with no next step, and open Commit deals whose close date is before the as-of date. The
+  next-step rule needs a next step column; without it, only the close-date rule runs. Best case deals and closed
+  deals are not checked. Per call, the compliance table also counts Commit deals whose close date had passed
+  at the call (from the snapshot).
+- **Actions from forecast calls** (wiki [reviews without actions](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/reviews-without-actions.md)):
+  each action (call date, action, owner, due, done) is open, overdue, done or done late as of the as-of date.
+  `done` is a date, or yes/true/done when the date isn't known (then it counts as done in time). An action
+  still open at the next call (the calendar's, else the next call date in the log) is carried forward; the
+  report lists carried-forward actions with no owner or past their due date. Actions from the latest call have
+  no later call yet. "Done by the next call" is the wiki's suggested completion measure; no source measures it.
 
 ## Spreadsheet safety
 

@@ -23,6 +23,8 @@ T = {  # skill thresholds; the source is quoted in every margin
                            "bias_min_periods 3"),
     "pf_bias_periods": (3, "skills/revops-pipeline-forecast/scripts/pipeline_forecast.py: bias_min_periods 3"),
     "da_stale_days": (30, "skills/revops-data-audit/scripts/data_audit.py: stale_days 30"),
+    "da_won_cycle": (2.0, "skills/revops-data-audit/scripts/data_audit.py: won_cycle_multiple 2.0 x the median won "
+                          "cycle (created to close), min_won_for_age 5"),
     "dd_bunching_min_under": (5, "skills/revops-deal-desk/scripts/deal_check.py: bunching_min_under 5, ratio 3"),
     "dd_overlap": (0.5, "skills/revops-deal-desk/scripts/deal_check.py: double_billing_overlap 0.5"),
     "dd_recon_tol": (2.0, "skills/revops-deal-desk/scripts/deal_check.py: recon_tolerance_pct 2.0"),
@@ -715,19 +717,36 @@ def _da_open_stage_median(c, stage):
     return median(ages) if len(ages) >= 5 else None
 
 
-def _da_not_aged(c, o):
-    """Days in stage clear of data-audit's aged flag (2x the open-deal stage median) with the 0.8 margin."""
+def _da_age_cap(c):
+    """Whole-deal age under data-audit's aged flag (won_cycle_multiple x the median won cycle, needing 5+ won
+    deals) with the 0.8 margin; None when the skill has no won base. The wiki calls a deal past it aged
+    (failure-modes/stale-pipeline.md: older than twice the usual sales cycle)."""
+    cyc = [day(o["close_date"]) - day(o["created_date"]) for o in c.w["opportunities"]
+           if o["status"] == "won" and o.get("close_date") and o.get("created_date")
+           and day(o["close_date"]) >= day(o["created_date"])]
+    return 0.8 * T["da_won_cycle"][0] * median(cyc) if len(cyc) >= 5 else None
+
+
+def _da_not_aged(c, o, age=None):
+    """Clear of data-audit's aged flags with the 0.8 margin: days in stage under 2x the open-deal stage median,
+    and whole-deal age (age, or the deal's current age) under _da_age_cap."""
     med = _da_open_stage_median(c, o["stage"])
-    age = c.asof - day(events_of(c, o["id"])[-1]["entered_date"])
-    return med is None or age < 0.8 * 2 * med
+    dis = c.asof - day(events_of(c, o["id"])[-1]["entered_date"])
+    cap = _da_age_cap(c)
+    age = c.asof - day(o["created_date"]) if age is None else age
+    return (med is None or dis < 0.8 * 2 * med) and (cap is None or age < cap)
 
 
 def da_stale_decoy(c, rng, entry):
     th, src = T["da_stale_days"]
-    for o in open_opps(c, rng, min_age=60):
-        if not _da_not_aged(c, o):
+    cap = _da_age_cap(c)
+    # 60 days old, unless the age cap leaves no room above it (short cycles): then half the cap
+    floor = 60 if cap is None or cap > 66 else int(0.5 * cap)
+    for o in open_opps(c, rng, min_age=floor):
+        age = c.asof - day(o["created_date"])
+        if not _da_not_aged(c, o, age if age >= floor else floor + 3):   # the age after ensure_age
             continue
-        ensure_age(c, o, 60)
+        ensure_age(c, o, floor)
         add_activity(c, o, c.asof - 10, "call", "outbound")
         c.w["activities"] = [a for a in c.w["activities"] if not (a["opportunity_id"] == o["id"] and
                                                                   day(a["date"]) > c.asof - 10)]
@@ -1446,11 +1465,19 @@ def tr_capacity_gap(c, rng, entry):
     reps = [r for r in c.reps if not r["departure_date"]]
     att = []
     for r in reps:
-        if c.asof - day(r["hire_date"]) > 400 and r["quota_annual"]:
+        # steady-state attainment counts only sellers fully ramped and in seat for the whole 12-month window
+        # (RevOps wiki metrics/quota-attainment.md, after Kellogg's ramped rep equivalents): hired at least
+        # 365 days plus the 189-day (6.2-month) ramp before as-of. Changed 2026-12-11 from "tenure > 400 days",
+        # which let a rep still ramping inside the window into the median.
+        if c.asof - day(r["hire_date"]) >= 365 + 189 and r["quota_annual"]:
             won = sum(c.to_home(o["amount"], o["currency"]) for o in c.w["opportunities"]
                       if o["owner_id"] == r["id"] and o["status"] == "won" and day(o["close_date"]) > c.asof - 365)
             att.append(won / r["quota_annual"])
-    a_med = median(att) if att else 1.0
+    if not att:
+        # no steady-state productivity to measure (wiki metrics/capacity-coverage.md builds capacity on ramped
+        # sellers' median attainment and gives no fallback), so there is no gap to plant
+        raise Skip("no rep fully ramped for the whole trailing year: capacity cannot be measured")
+    a_med = median(att)
     cap = sum(r["quota_annual"] * a_med * min(1.0, (c.asof + 182 - day(r["hire_date"])) / 189.0)
               for r in reps if r["quota_annual"])
     target = float(round_amount(max(cap, 1.0) * 1.7))

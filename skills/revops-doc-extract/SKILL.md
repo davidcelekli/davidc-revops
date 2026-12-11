@@ -16,8 +16,8 @@ from, so the other skills can use them:
 - data audit: does the CRM's amount and close date match the signed paper?
 
 The scripts do what must be exact (parsing, positions, search, typed values, quote checking). You do the reading.
-No model, network or embeddings run inside the scripts. The skill is read-only: it never edits a CRM or a file
-you give it. **It isn't legal advice.** It reports what the document says. Whether a clause is enforceable, or
+No model, network or embeddings run inside the scripts. The skill is read-only: it never edits a CRM or a document
+you give it (`order_row.ts --csv` writes only the CSV you name). **It isn't legal advice.** It reports what the document says. Whether a clause is enforceable, or
 how a notice period is counted, is for the client's lawyer.
 
 ## When to use / when not
@@ -26,6 +26,7 @@ how a notice period is counted, is for the client's lawyer.
 |---|---|
 | "What are the renewal terms in this order form?", "when is the notice deadline?" | this skill |
 | "Does the signed amount match the CRM?", "which contracts have uplift caps?" | this skill, then `revops-data-audit` or `revops-deal-desk` |
+| "Does the signed order match the quote?", "give the deal desk the signed totals" | this skill (`order_row.ts`), then `revops-deal-desk --orders` |
 | Scanned paper with no text layer | this skill reports "not assessed: needs OCR". With the user's consent, OCR it (see "Scanned PDFs" below) and parse the result. |
 | Pricing a new quote or writing an order form | the CPQ skill in this pack |
 | Is the clause fair, or enforceable? | a lawyer |
@@ -92,6 +93,25 @@ Needs Node 22.18 or later (TypeScript runs directly) and nothing else: no npm in
 7. **Report only verified values** (format below). Optional: add fields with
    `node scripts/extract.ts --doc extract/ --schema my_fields.json`. This reruns extraction and rewrites
    `fields.json` and `report.md`.
+
+## Compare with the quote / feed the deal desk
+
+After step 1, one signed-order row per deal:
+
+```bash
+node scripts/order_row.ts --doc extract/ --deal-id D-1042 --csv orders.csv \
+  [--quote out/quote/priced_quote.json | --quote-total 168000 --quote-currency USD] [--tolerance-pct 0.5]
+```
+
+- The total is the stated `total_contract_value`, else the `net_price` table total, else blank and
+  flagged `not_found` (`not_assessed` for a scan or encrypted file not read). It is never computed. `source_field` says which; a `net_price` total may be
+  one year only.
+- With a quote it adds `quote_total`, `difference` and `match` (same currency and within 0.5% of
+  the quote total, a pack default). Another currency is "not assessed: currency mismatch".
+  `--quote` reads the CPQ quote's TCV (`priced.totals.tcv`).
+- `orders.csv` has exactly `deal_id,order_total,currency,page,source_field,confidence,flags,document`;
+  each run appends a row. The deal desk reads it with `--orders`. Say "possible mismatch" until the
+  user confirms which record is right, and verify the total with a claim before reporting it.
 
 ## Before trusting the output
 
@@ -181,10 +201,11 @@ The scripts make no network calls and do no OCR. When a scan is "not assessed: n
 - Commitment burn rate (commitment and rollover on the contract): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/commitment-burn-rate.md
 - Booked deal differs from contract (paper vs CRM): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/booked-deal-differs-from-contract.md
 - Side terms outside deal desk: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/side-terms-outside-deal-desk.md
+- Quote, order and invoice don't match: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/quote-order-mismatch.md
 
 ## References
 
-- `references/method.md`: pipeline, defaults with sources, schema format, confidence and rule ids, output files.
+- `references/method.md`: pipeline, defaults with sources, schema format, confidence and rule ids, the order row, output files.
 - `references/sources.md`: where each method and default comes from.
 - `templates/fields.json`: the default fields and their label synonyms.
 - `third_party/README.md`: the vendored pdf.js, its hashes and how it is loaded.
