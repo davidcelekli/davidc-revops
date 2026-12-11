@@ -1,6 +1,6 @@
 # Wiki correctness evals: results
 
-Run 2026-12-11 against this repo's uncommitted working tree (HEAD `584846b`, the round-2 fixes not yet committed).
+Run 2026-12-11 against `davidc-revops` at commit `3554bfa`.
 
 | Skill | Cases | Pass | Pass rate | Clean controls passed | Never-flag baseline | Always-flag baseline |
 |---|---|---|---|---|---|---|
