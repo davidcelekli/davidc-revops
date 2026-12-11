@@ -857,8 +857,10 @@ def main(argv=None):
 
     block, skill_plan, runs, user_answers = None, None, None, answers
     if use_skills:
+        base_plan = plan_questions(kit, segs, axes, profile, user_answers, scope)
+        asked_ids = {p["id"] for p in base_plan if p["status"] == "ask"}
         if skills_root or a.data:
-            skill_plan = se.plan_skills(registry, skills_root, a.data, scope)
+            skill_plan = se.plan_skills(registry, skills_root, a.data, scope, asked=asked_ids)
         collected = None
         if a.run_skills:
             runs = se.run_skills(registry, skill_plan, a.out, a.as_of, a.skill_timeout)
@@ -870,7 +872,7 @@ def main(argv=None):
         elif a.evidence:
             collected = se.collect(registry, a.evidence)
         if collected is not None:
-            auto, coverage = se.answers_from_evidence(kit.q, collected)
+            auto, coverage = se.answers_from_evidence(kit.q, collected, asked_ids)
             answers, merge_warn = merge_answers(kit, user_answers, auto)
             block = evidence_block(kit, registry, collected, auto, coverage, user_answers, skill_plan
                                    and se.public_plan(skill_plan), runs)

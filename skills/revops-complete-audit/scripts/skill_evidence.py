@@ -119,8 +119,11 @@ def build_argv(template, values):
 
 # ---------------------------------------------------------------- plan
 
-def plan_skills(registry, skills_root, data_dir, scope=None, has_runtime=None):
-    """One entry per registry skill: status run / skip and why, inputs found and missing."""
+def plan_skills(registry, skills_root, data_dir, scope=None, has_runtime=None, asked=None):
+    """One entry per registry skill: status run / skip and why, inputs found and missing.
+
+    asked: optional set of question IDs the profile's plan asks; a skill none of whose crosswalk
+    questions is asked is not needed for this profile."""
     has_runtime = has_runtime or (lambda r: r == "python3" or shutil.which(r) is not None)
     out = []
     for s in registry["skills"]:
@@ -129,6 +132,10 @@ def plan_skills(registry, skills_root, data_dir, scope=None, has_runtime=None):
         if scope and not set(s.get("stages", [])) & set(scope):
             e["status"] = "skip"
             e["reasons"].append("outside the audit scope")
+        mapped = {q for c in s.get("crosswalk", []) for q in c.get("questions", [])}
+        if asked is not None and mapped and not mapped & set(asked):
+            e["status"] = "skip"
+            e["reasons"].append("not needed: none of its questions is asked for this profile")
         d, note = resolve_skill_dir(skills_root, s) if skills_root else (None, "no --skills-root given")
         e["location_note"] = note
         if d is None:
@@ -178,7 +185,9 @@ def run_skills(registry, plan, out_dir, as_of=None, timeout=DEFAULT_TIMEOUT):
             continue
         s = by_name[e["skill"]]
         dest = os.path.join(out_dir, RUNS_DIR, s["name"])
-        os.makedirs(dest, exist_ok=True)
+        if os.path.isdir(dest):
+            shutil.rmtree(dest)  # never cite files left by an earlier run
+        os.makedirs(dest)
         values = dict(e["_inputs"], skill_dir=e["_dir"], out=os.path.abspath(dest), as_of=as_of or "")
         r = {"skill": s["name"], "output_dir": "%s/%s" % (RUNS_DIR, s["name"])}
         try:
@@ -195,14 +204,22 @@ def run_skills(registry, plan, out_dir, as_of=None, timeout=DEFAULT_TIMEOUT):
             ok = p.returncode == 0
             r.update(ok=ok, exit_code=p.returncode)
             if not ok:
-                tail = (p.stderr or p.stdout).decode("utf-8", "replace").strip().splitlines()[-3:]
-                r["error"] = " | ".join(tail)
+                tail = (p.stderr or p.stdout).decode("utf-8", "replace").strip().splitlines()[-1:]
+                r["error"] = _scrub(tail[0] if tail else "", values)
         except subprocess.TimeoutExpired:
             r.update(ok=False, error="timed out after %d s" % timeout)
         except OSError as ex:
             r.update(ok=False, error="could not start: %s" % ex.strerror)
         results.append(r)
     return results
+
+
+def _scrub(text, values):
+    """Keep machine paths out of the report: replace input, skill and output paths by their names."""
+    for v in sorted({str(x) for x in values.values() if x}, key=len, reverse=True):
+        if os.sep in v:
+            text = text.replace(v, os.path.basename(v.rstrip(os.sep)))
+    return re.sub(r"(/[^\s/'\"]+){2,}/([^\s/'\"]+)", r"\2", text)[:300]
 
 
 # ---------------------------------------------------------------- collect
@@ -293,8 +310,11 @@ def check_ran(folder, entry, cache):
     if not os.path.isfile(path):
         return False
     if ran["kind"] == "csv":
+        # ran = at least one row was judged, and no row of the file says "not assessed"
         hits, ok = locate(folder, ran, cache)
-        return ok and (bool(hits) or not ran.get("match"))
+        rows = cache.get((path, True)) or []
+        partial = any(str(v).strip().lower().startswith("not assessed") for r in rows for v in r.values())
+        return ok and bool(hits) and not partial
     try:
         data = cache.get((path, False))
         if data is None:
@@ -335,7 +355,7 @@ def collect(registry, evidence_dir, folder_for=None):
 
 # ---------------------------------------------------------------- answers
 
-def answers_from_evidence(kit_questions, collected):
+def answers_from_evidence(kit_questions, collected, asked=None):
     """Return (answers, coverage).
 
     answers: question ID -> answer dict in run_audit's format plus 'from_data': True, for questions
@@ -343,7 +363,7 @@ def answers_from_evidence(kit_questions, collected):
     by_q = {}
     for e in collected["entries"]:
         for q in e["questions"]:
-            if q in kit_questions:
+            if q in kit_questions and (asked is None or q in asked):
                 by_q.setdefault(q, []).append(e)
     answers, coverage = {}, {}
     for qid in sorted(by_q):
@@ -365,6 +385,10 @@ def answers_from_evidence(kit_questions, collected):
                 more = len(e["hits"]) - MAX_CITED_ROWS
                 parts.append("%s check %s found %d (%s%s)" % (
                     e["skill"], e["check"], len(e["hits"]), cites, ", and %d more" % more if more > 0 else ""))
+            checked = {f for e in es if e["hits"] or e["ran"] for f in e["failure_modes"]}
+            unchecked = sorted(set(listen) - checked)
+            if unchecked:
+                parts.append("not checked by the data: %s (confirm in the interview)" % ", ".join(unchecked))
             answers[qid] = {"answer": "From the data: " + "; ".join(parts) + ".",
                             "heard": heard, "skip_condition_met": False,
                             "evidence": "skill output: " + "; ".join(parts), "from_data": True}

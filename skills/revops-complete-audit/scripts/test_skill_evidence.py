@@ -104,6 +104,42 @@ class Locate(unittest.TestCase):
         e = [x for x in c["entries"] if x["check"] == "no_handoff_record"][0]
         self.assertFalse(e["ran"])
 
+    def _clean_registry(self):
+        return {"skills": [{
+            "name": "revops-billing-collections", "outputs": ["findings.csv", "first_invoice.csv"],
+            "crosswalk": [{"check": "Won, not invoiced",
+                           "locate": {"file": "findings.csv", "kind": "csv", "match": {"kind": "Won, not invoiced"}},
+                           "ran": {"file": "first_invoice.csv", "kind": "csv"},
+                           "failure_modes": ["overdue-invoices-not-chased"], "questions": ["BIL-Q02"]}]}],
+            "interview_only": []}
+
+    def _billing(self, first_invoice_rows):
+        d = os.path.join(self.tmp, "revops-billing-collections")
+        write(os.path.join(d, "findings.csv"), "id,kind,subject\n")
+        write(os.path.join(d, "first_invoice.csv"), "deal_id,flag\n" + first_invoice_rows)
+
+    def test_clean_answer_when_every_row_was_judged(self):
+        self._billing("D-1,On time\nD-2,On time\n")
+        ans, _ = se.answers_from_evidence(KIT.q, se.collect(self._clean_registry(), self.tmp))
+        self.assertEqual(ans["BIL-Q02"]["heard"], [])
+        self.assertIn("found nothing", ans["BIL-Q02"]["answer"])
+
+    def test_not_clean_when_a_row_was_not_assessed(self):
+        self._billing("D-1,On time\nD-3,not assessed: no deal or contract id links this deal to invoices\n")
+        ans, _ = se.answers_from_evidence(KIT.q, se.collect(self._clean_registry(), self.tmp))
+        self.assertNotIn("BIL-Q02", ans)
+
+    def test_not_clean_when_nothing_was_judged(self):
+        self._billing("")
+        ans, _ = se.answers_from_evidence(KIT.q, se.collect(self._clean_registry(), self.tmp))
+        self.assertNotIn("BIL-Q02", ans)
+
+    def test_only_questions_the_profile_asks(self):
+        self._billing("D-1,On time\n")
+        c = se.collect(self._clean_registry(), self.tmp)
+        ans, _ = se.answers_from_evidence(KIT.q, c, asked={"CWH-Q05"})
+        self.assertNotIn("BIL-Q02", ans)
+
     def test_missing_skill_output(self):
         c = se.collect(TINY_REGISTRY, os.path.join(self.tmp, "nowhere"))
         self.assertFalse(c["skills"][0]["present"])
@@ -141,6 +177,31 @@ class Commands(unittest.TestCase):
             plan = se.plan_skills(reg, os.path.join(tmp, "no-skills"), tmp)
             self.assertTrue(all(e["status"] == "skip" for e in plan))
             self.assertTrue(any("skill missing" in r and "interview" in r for r in plan[0]["reasons"]))
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_skill_not_needed_when_profile_asks_none_of_its_questions(self):
+        reg = {"skills": [dict(TINY_REGISTRY["skills"][0], crosswalk=[{
+            "check": "x", "locate": {"file": "findings.csv", "kind": "csv"},
+            "failure_modes": ["comp-pays-wrong-behaviour"], "questions": ["SAL-Q11"]}])], "interview_only": []}
+        plan = se.plan_skills(reg, None, None, asked={"CWH-Q05"})
+        self.assertTrue(any("not needed" in r for r in plan[0]["reasons"]))
+
+    def test_evidence_for_a_question_the_profile_skips_is_not_an_answer(self):
+        # the example profile (mid-market, simple deals) skips PSC-Q02, which a pipeline check maps to
+        tmp = tempfile.mkdtemp()
+        try:
+            ev = os.path.join(tmp, "ev")
+            write(os.path.join(ev, "revops-pipeline-health-forecast", "category_rule_breaks.csv"),
+                  "opportunity_id,rule\nO-1,no next step\n")
+            code, res = run(["--profile", os.path.join(EX, "profile.json"), "--plan", "--evidence", ev,
+                             "--out", os.path.join(tmp, "out")])
+            self.assertEqual(code, 0)
+            plan = json.loads(read(os.path.join(tmp, "out", "plan.json")))
+            q = {x["id"]: x for x in plan["questions"]}
+            self.assertEqual(q["PSC-Q02"]["status"], "skip")
+            self.assertNotIn("answered_from_data", q["PSC-Q02"])
+            self.assertNotIn("PSC-Q02", plan["skills"]["coverage"])
         finally:
             shutil.rmtree(tmp)
 
@@ -200,7 +261,8 @@ TINY_DATA = {
         "C-2,Bramble Tea,D-2,2026-10-01,2027-09-30,12,24000,quarterly,Net 30,USD\n",
     "revops-billing-collections/deals.csv":
         "deal_id,account,close_date,amount,currency,stage\n"
-        "D-1,Acme Kites,2026-06-25,12000,USD,Closed Won\nD-2,Bramble Tea,2026-09-25,24000,USD,Closed Won\n",
+        "D-1,Acme Kites,2026-06-25,12000,USD,Closed Won\nD-2,Bramble Tea,2026-09-25,24000,USD,Closed Won\n"
+        "D-3,Cinder Labs,2026-09-01,9000,USD,Closed Won\n",
     "revops-onboarding-support/deals.csv":
         "deal_id,account,close_date,start_date,product,tier,arr,currency,status,owner\n"
         "D-1,Acme Kites,2026-06-25,2026-07-01,Seats,Standard,12000,USD,Closed Won,Rep A\n"
@@ -249,6 +311,8 @@ class EndToEnd(unittest.TestCase):
                                 and e["file"] == "skill-runs/revops-onboarding-support/findings.csv" for e in ev))
             self.assertIn("booked-deal-differs-from-contract", found)
             self.assertIn("CWH-Q05", rep["skill_evidence"]["answered_from_data"])
+            # D-3 has no contract link, so the skill marks it "not assessed": BIL-Q02 is not settled clean
+            self.assertNotIn("BIL-Q02", rep["skill_evidence"]["answered_from_data"])
             heard = [h for h in found["manual-provisioning-after-close"]["heard_in"] if h["id"] == "CWH-Q05"]
             self.assertTrue(heard and heard[0]["answer"].startswith("From the data:"))
             md = read(os.path.join(out, "report.md"))
