@@ -1021,7 +1021,7 @@ def deal_desk(c):
     under = g(s, "rule_counts", "under_approved")
     if under is not None:   # deal-desk counts unapproved non-standard terms separately; both are below policy
         under += g(s, "rule_counts", "nonstandard_unapproved") or 0
-    c.kpi("right_level", "Approved at the right level", (won - under) / won * 100 if won and under is not None else None,
+    c.kpi("right_level", "Discount and terms approved at the right level", (won - under) / won * 100 if won and under is not None else None,
           100, "[pack default] every discount signed at its policy level", "0.0%", explains="risk",
           period=f"{won} won deals" if won else None, missing="no approver column or approval policy")
     recon_k = g(s, "reconciliation")
@@ -1111,15 +1111,18 @@ def deal_desk(c):
         pdata = c.write("approval_gaps.csv", ["gap", "deals"], sorted(pairs.items(), key=lambda kv: -kv[1]))
         topgap = max(pairs, key=pairs.get) if pairs else None
         facts["viol"] = len(viol)
+        n_disc, n_terms = g(s, "rule_counts", "under_approved"), g(s, "rule_counts", "nonstandard_unapproved")
+        split_note = (f" ({n_disc} on discount, {n_terms} on non-standard terms)"
+                      if n_disc is not None and n_terms and n_disc + n_terms == len(viol) else "")
         c.add(type="hbar", id="approval-gaps",
               title=(f"{pairs[topgap]} deals: {topgap[:1].lower() + topgap[1:]}, the commonest gap" if topgap
-                     else "0 deals approved below policy"),
+                     else "0 deals missing a required approval"),
               data=pdata, x="gap", y="deals", format="0,0", highlight=[topgap] if topgap else None, y_label="Won deals",
-              subtitle="Won deals whose discount needed a more senior approver than the one recorded",
+              subtitle="Won deals whose discount or non-standard terms needed a more senior approver than the one recorded",
               so_what="Make the quoting tool require the approver before a quote goes out; then check billing →",
               position={"sizeX": 6, "sizeY": 7})
         c.add(type="table", id="approvals-below",
-              title=f"{len(viol)} deals were approved below policy: fix the largest first"
+              title=f"{len(viol)} won deals lacked the approval their discount or terms needed{split_note}: fix the largest first"
                     + (" in each currency" if cur.multi else ""), data=data,
               columns=["deal_id", "account", "rep", {"field": "net_annual", "label": "Net annual", "format": cur.fmt(None, "0,0")},
                        {"field": "discount_pct", "label": "Discount", "format": "0.0%"},
@@ -1129,7 +1132,7 @@ def deal_desk(c):
                                              "and the rep a reminder of the policy.",
               position={"sizeX": 12, "sizeY": 9})
         take.insert(0, f"{len(viol)} of {won or len(checks['rows'])} won deals ({pct(len(viol) / (won or len(checks['rows'])))}) "
-                       f"were approved below the level their terms needed.")
+                       f"lacked the approval their discount or terms needed{split_note}.")
     else:
         c.missing("Approval violations: deal_checks.csv or the approval policy is not in the folder.")
 
@@ -1210,8 +1213,8 @@ def deal_desk(c):
         risk.append(f"{cur.listing(leak_by)} may be billed short (per currency, not added)")
     c.section("risk", "What's at risk", ("; ".join(risk) + ".")[:1].upper() + ("; ".join(risk) + ".")[1:] if risk
               else "0 risks could be measured.", ["approval-gaps", "billing-exceptions"])
-    c.section("act", "What to do", (f"Get retro sign-off on the {f['viol']} under-approved deals, largest first."
-                                    if f.get("viol") else "1 list to work: deals approved below policy."), ["approvals-below"])
+    c.section("act", "What to do", (f"Get retro sign-off on the {f['viol']} deals missing an approval, largest first."
+                                    if f.get("viol") else "1 list to work: deals missing a required approval."), ["approvals-below"])
     return c.spec("deal_desk", "Deal desk: discounts, approvals and billing", take[:3],
                   [{"column": "rep", "label": "Rep"}, {"column": "close_date", "label": "Close date", "type": "date"}],
                   question="Are discounts within policy, signed at the right level and billed as booked?")
