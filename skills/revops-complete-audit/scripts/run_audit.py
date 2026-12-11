@@ -8,6 +8,17 @@ Two steps, both read-only and offline:
   # 2. Score the answers: maturity, ranked failure modes, fixes, metrics, owners, 30/60/90 plan
   python3 run_audit.py --profile profile.json --answers answers.json --out audit/ [--as-of 2026-12-11]
 
+Using the other RevOps skills (both optional; without them the outputs are unchanged):
+
+  # read output folders the sibling skills already wrote: <evidence>/<skill-name>/...
+  python3 run_audit.py --profile profile.json --evidence runs/ --out audit/ [--answers answers.json]
+  # list which skills the data supports (--plan), or run them and score (--run-skills)
+  python3 run_audit.py --profile profile.json --plan --skills-root ../ --data data/ --out audit/
+  python3 run_audit.py --profile profile.json --run-skills --skills-root ../ --data data/ --out audit/
+
+Skill findings go through references/skill-registry.json to wiki failure modes and question IDs;
+questions the data settles are answered from it (user answers win), the rest stay for interview.
+
 --plan writes plan.md and plan.json (pass --answers too, to apply "Skip if: XXX-Qnn found ..."
 conditions already settled). Scoring writes report.md and report.json. Invalid input prints every
 error and exits 2 without writing anything. The kit comes from build_audit_kit.py; this script never
@@ -22,7 +33,11 @@ import os
 import re
 import sys
 
+sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import skill_evidence as se  # noqa: E402
+
 SKILL_ROOT = os.path.normpath(os.path.join(HERE, ".."))
 DEFAULT_KIT = os.path.join(SKILL_ROOT, "references", "audit-kit.json")
 DEFAULT_WIKI = os.path.join(SKILL_ROOT, "references", "wiki")
@@ -608,6 +623,166 @@ def render_report_md(r):
     return "".join(out)
 
 
+# ---------------------------------------------------------------- skill evidence
+
+def merge_answers(kit, user, auto):
+    """User answers win; answers from data fill the rest. Returns (answers, warnings)."""
+    merged, warnings = dict(auto), []
+    for qid, a in user.items():
+        if qid in auto:
+            missed = [p for p in auto[qid]["heard"] if p not in a["heard"]]
+            if missed:
+                warnings.append("%s: your answer is used, but the skill evidence also shows %s (%s)" % (
+                    qid, ", ".join(os.path.basename(p)[:-3] for p in missed), auto[qid]["evidence"][:300]))
+        merged[qid] = a
+    return merged, warnings
+
+
+def evidence_block(kit, registry, collected, auto, coverage, user, skill_plan=None, runs=None):
+    """The skill-evidence part of plan.json / report.json."""
+    reg = {s["name"]: s for s in registry["skills"]}
+    plan_by = {e["skill"]: e for e in (skill_plan or [])}
+    run_by = {r["skill"]: r for r in (runs or [])}
+    skills = []
+    for c in collected["skills"]:
+        name = c["skill"]
+        entry = {"skill": name, "output_dir": c["output_dir"], "present": c["present"],
+                 "findings": c["findings"],
+                 "questions_answered": sorted(q for q in auto if any(
+                     x["skill"] == name and (x["hits"] or (x["ran"] and not auto[q]["heard"]))
+                     for x in coverage.get(q, [])))}
+        if name in plan_by:
+            entry["status"] = plan_by[name]["status"]
+            entry["reasons"] = plan_by[name]["reasons"]
+            entry["inputs_found"] = plan_by[name]["inputs_found"]
+        if name in run_by:
+            entry["run"] = {k: v for k, v in run_by[name].items() if k != "skill"}
+        if not c["present"]:
+            mapped = sorted({q for x in reg[name].get("crosswalk", []) for q in x.get("questions", [])})
+            entry["fallback"] = "no output from this skill; %s" % (
+                "its questions (%s) stay in the interview" % ", ".join(mapped) if mapped
+                else "it maps to no audit question")
+        skills.append(entry)
+    return {
+        "registry": "references/skill-registry.json",
+        "skills": skills,
+        "answered_from_data": sorted(q for q in auto if q not in user),
+        "overridden_by_answers": sorted(q for q in auto if q in user),
+        "coverage": coverage,
+        "interview_only": [{"failure_mode": "%s/failure-modes/%s.md" % (WIKI_PREFIX, x["failure_mode"]),
+                            "reason": x["reason"]} for x in registry.get("interview_only", [])],
+    }
+
+
+def attach_skill_evidence(report, collected):
+    by_fm = se.hits_by_failure_mode(collected)
+    for fd in report["findings"]:
+        fd["skill_evidence"] = by_fm.get(os.path.basename(fd["path"])[:-3], [])
+
+
+def render_skills_md(block, heading="## Evidence from the other RevOps skills"):
+    out = ["\n%s\n\nRegistry: `%s`. Findings from each skill are mapped to wiki failure modes and "
+           "audit questions there; a question is answered from data only when a mapped check found "
+           "something, or when every failure mode it listens for was checked and the check shows it ran. "
+           "Everything else stays in the interview.\n\n| Skill | Status | Findings | Questions answered from data | Notes |\n"
+           "|---|---|---|---|---|\n" % (heading, block["registry"])]
+    for s in block["skills"]:
+        status = s.get("status") or ("output read" if s["present"] else "no output")
+        if s.get("run"):
+            status = "ran" if s["run"].get("ok") else "run failed"
+        notes = "; ".join(s.get("reasons", []))
+        if s.get("run") and not s["run"].get("ok"):
+            notes = (notes + "; " if notes else "") + s["run"].get("error", "")
+        if s.get("fallback") and not notes:
+            notes = s["fallback"]
+        out.append("| %s | %s | %d | %s | %s |\n" % (
+            s["skill"], status, s["findings"], ", ".join(s["questions_answered"]) or "-", md_cell(notes) or "-"))
+    if block["interview_only"]:
+        out.append("\nNo skill can evidence these failure modes; ask about them in the interview:\n\n")
+        for x in block["interview_only"]:
+            out.append("- `%s`: %s\n" % (x["failure_mode"], x["reason"]))
+    return "".join(out)
+
+
+def cite_hits(hits, limit=se.MAX_CITED_ROWS):
+    """Group hits by skill, file and check: 'skill `file` rows 3, 13 (check x)'."""
+    groups = []
+    for h in hits:
+        key = (h["skill"], h["file"], h["check"])
+        if not groups or groups[-1][0] != key:
+            groups.append((key, []))
+        groups[-1][1].append(h)
+    out = []
+    for (skill, f, check), hs in groups:
+        rows = ["%s%s" % (h["row"], " (%s)" % h["ref"] if h.get("ref") else "") for h in hs[:limit]]
+        more = " and %d more" % (len(hs) - limit) if len(hs) > limit else ""
+        out.append("%s `%s` row%s %s%s (check %s)" % (skill, f, "s" if len(hs) > 1 else "",
+                                                       ", ".join(rows), more, check))
+    return "; ".join(out)
+
+
+def add_evidence_to_report_md(text, report, block):
+    """Insert skill evidence lines under each finding and the skills table before the 30/60/90 plan."""
+    for fd in report["findings"]:
+        if not fd.get("skill_evidence"):
+            continue
+        marker = "### %d. %s\n\n" % (fd["rank"], fd["title"])
+        i = text.find(marker)
+        j = text.find("- Fix:", i) if i >= 0 else -1
+        if j < 0:
+            continue
+        text = text[:j] + "- Skill evidence: %s\n" % cite_hits(fd["skill_evidence"]) + text[j:]
+    k = text.find("\n## 30/60/90-day plan")
+    return text[:k] + render_skills_md(block) + text[k:] if k >= 0 else text + render_skills_md(block)
+
+
+def render_skill_plan_md(skill_plan):
+    out = ["\n## Skills to run\n\nFrom `references/skill-registry.json`. A skill runs when it is installed under "
+           "the skills root and the data folder holds its required files (looked up in `<data>/<skill>/` first, "
+           "then `<data>/`). When a skill can't run, its questions stay in the interview.\n\n"
+           "| Skill | Status | Files found | Why not / missing optional files |\n|---|---|---|---|\n"]
+    for e in skill_plan:
+        why = "; ".join(e["reasons"]) or ("optional: " + ", ".join(e["optional_missing"]) if e["optional_missing"] else "-")
+        out.append("| %s | %s | %s | %s |\n" % (e["skill"], e["status"], ", ".join(
+            x["file"] for x in e["inputs_found"]) or "-", md_cell(why)))
+    return "".join(out)
+
+
+def render_plan_evidence_md(kit, md, plan, answers, from_data, block, skill_plan):
+    """Move questions answered from data out of the interview list into their own section."""
+    lines = md.split("\n")
+    drop = set(from_data)
+    out, skipping = [], False
+    for ln in lines:
+        m = re.match(r"^- \*\*([A-Z]{3}-Q\d{2})\*\* ", ln)
+        if m:
+            skipping = m.group(1) in drop
+        elif not ln.startswith("  - "):
+            skipping = False
+        if not skipping:
+            out.append(ln)
+    md = "\n".join(out)
+    asked = sum(1 for p in plan if p["status"] == "ask")
+    md = re.sub(r"^\d+ questions to ask, ", "%d questions to ask (%d more answered from data, below), " % (
+        asked - len(drop), len(drop)), md, count=1, flags=re.M)
+    extra = []
+    if skill_plan is not None:
+        extra.append(render_skill_plan_md(se.public_plan(skill_plan)))
+    if from_data:
+        extra.append("\n## Answered from data\n\nConfirm these with the owner instead of asking them cold. "
+                     "Each answer cites the skill output it comes from.\n\n")
+        for q in from_data:
+            a = answers[q]
+            extra.append("- **%s** %s\n  - %s\n  - Heard: %s\n" % (
+                q, kit.q[q]["text"], a["answer"],
+                ", ".join(os.path.basename(h)[:-3] for h in a["heard"]) or "nothing (checked, clean)"))
+    if "skills" in block:
+        extra.append(render_skills_md(block, "## Skill evidence"))
+    i = md.find("\n## Skipped\n")
+    tail = "".join(extra)
+    return md[:i] + tail + md[i:] if i >= 0 else md + tail
+
+
 # ---------------------------------------------------------------- CLI
 
 def write(path, text):
@@ -623,11 +798,23 @@ def main(argv=None):
     ap.add_argument("--out", required=True, help="output folder")
     ap.add_argument("--kit", default=DEFAULT_KIT)
     ap.add_argument("--wiki", default=DEFAULT_WIKI, help="wiki folder, used only to check cited pages exist")
-    ap.add_argument("--as-of", help="audit date shown in the report (YYYY-MM-DD)")
+    ap.add_argument("--as-of", help="audit date shown in the report (YYYY-MM-DD); passed to the skills it runs")
     ap.add_argument("--stages", help="audit only these stage numbers, e.g. 1,2 (default: all six)")
+    ap.add_argument("--evidence", help="folder of sibling-skill output folders, one per skill name")
+    ap.add_argument("--run-skills", action="store_true",
+                    help="run the sibling skills the data supports, then use their findings")
+    ap.add_argument("--skills-root", help="folder holding the sibling skills (default: $%s)" % se.SKILLS_ROOT_ENV)
+    ap.add_argument("--data", help="folder of the company's export files for the sibling skills")
+    ap.add_argument("--registry", default=se.DEFAULT_REGISTRY)
+    ap.add_argument("--skill-timeout", type=int, default=se.DEFAULT_TIMEOUT, help="seconds per skill run")
     a = ap.parse_args(argv)
-    if not a.plan and not a.answers:
-        ap.error("give --plan, or --answers to score an audit")
+    skills_root = a.skills_root or os.environ.get(se.SKILLS_ROOT_ENV)
+    if not a.plan and not a.answers and not a.evidence and not a.run_skills:
+        ap.error("give --plan, or --answers, --evidence or --run-skills to score an audit")
+    if a.evidence and a.run_skills:
+        ap.error("give --evidence or --run-skills, not both")
+    if a.run_skills and (not skills_root or not a.data):
+        ap.error("--run-skills needs --skills-root (or $%s) and --data" % se.SKILLS_ROOT_ENV)
     if a.as_of and not re.match(r"^\d{4}-\d{2}-\d{2}$", a.as_of):
         ap.error("--as-of must be YYYY-MM-DD")
     scope = None
@@ -639,6 +826,7 @@ def main(argv=None):
         if not scope or not scope <= {1, 2, 3, 4, 5, 6}:
             ap.error("--stages takes numbers 1-6, e.g. 1,2")
     WIKI_ROOT_FOR_CHECK[0] = os.path.abspath(a.wiki)
+    use_skills = bool(a.evidence or a.run_skills or (a.plan and (skills_root and a.data)))
     try:
         kit = Kit(load_json(a.kit, "kit"))
         errors = []
@@ -653,32 +841,94 @@ def main(argv=None):
                 answers, maturity = read_answers(kit, load_json(a.answers, "answers"))
             except InputError as e:
                 errors += e.errors
+        registry = None
+        if use_skills:
+            registry = load_json(a.registry, "registry")
+        if a.evidence and not os.path.isdir(a.evidence):
+            errors.append("evidence: %s is not a folder" % a.evidence)
+        if a.data and use_skills and not os.path.isdir(a.data):
+            errors.append("data: %s is not a folder" % a.data)
         if errors:
             raise InputError(errors)
     except InputError as e:
         print(json.dumps({"ok": False, "errors": e.errors}, indent=2))
         return 2
     os.makedirs(a.out, exist_ok=True)
+
+    block, skill_plan, runs, user_answers = None, None, None, answers
+    if use_skills:
+        if skills_root or a.data:
+            skill_plan = se.plan_skills(registry, skills_root, a.data, scope)
+        collected = None
+        if a.run_skills:
+            runs = se.run_skills(registry, skill_plan, a.out, a.as_of, a.skill_timeout)
+            ran = {r["skill"] for r in runs if r.get("ok")}
+            collected = se.collect(registry, a.out, folder_for=lambda n: os.path.join(
+                a.out, se.RUNS_DIR, n if n in ran else "__not_run__/" + n))
+            for c in collected["skills"]:
+                c["output_dir"] = "%s/%s" % (se.RUNS_DIR, c["skill"])
+        elif a.evidence:
+            collected = se.collect(registry, a.evidence)
+        if collected is not None:
+            auto, coverage = se.answers_from_evidence(kit.q, collected)
+            answers, merge_warn = merge_answers(kit, user_answers, auto)
+            block = evidence_block(kit, registry, collected, auto, coverage, user_answers, skill_plan
+                                   and se.public_plan(skill_plan), runs)
+            block["warnings"] = merge_warn
+        else:
+            block = {"registry": "references/skill-registry.json", "skills_plan": se.public_plan(skill_plan)}
+
     if a.plan:
         plan = plan_questions(kit, segs, axes, profile, answers, scope)
-        write(os.path.join(a.out, "plan.json"), json.dumps(
-            {"company": profile.get("company") or "the company",
-             "profile": sorted(kit.title(s) for s in segs),
-             "questions": [dict(p, page=wiki_ref(p["page"]), stage=wiki_ref(p["stage"]) if p["stage"] else None,
-                                text=kit.q[p["id"]]["text"],
-                                listen_for=[os.path.basename(f)[:-3] for f in kit.q[p["id"]]["listen_for"]])
-                           for p in plan]}, indent=1, ensure_ascii=False) + "\n")
-        write(os.path.join(a.out, "plan.md"), render_plan_md(kit, profile, segs, plan))
+        doc = {"company": profile.get("company") or "the company",
+               "profile": sorted(kit.title(s) for s in segs),
+               "questions": [dict(p, page=wiki_ref(p["page"]), stage=wiki_ref(p["stage"]) if p["stage"] else None,
+                                  text=kit.q[p["id"]]["text"],
+                                  listen_for=[os.path.basename(f)[:-3] for f in kit.q[p["id"]]["listen_for"]])
+                             for p in plan]}
+        md = render_plan_md(kit, profile, segs, plan)
+        from_data = []
+        if block is not None:
+            from_data = [p["id"] for p in plan if p["status"] == "ask" and answers.get(p["id"], {}).get("from_data")]
+            for q in doc["questions"]:
+                if q["id"] in from_data:
+                    q["answered_from_data"] = {"answer": answers[q["id"]]["answer"],
+                                               "heard": [os.path.basename(h)[:-3] for h in answers[q["id"]]["heard"]]}
+            if skill_plan is not None:
+                block.setdefault("skills_plan", se.public_plan(skill_plan))
+            doc["skills"] = block
+            md = render_plan_evidence_md(kit, md, plan, answers, from_data, block, skill_plan)
+        write(os.path.join(a.out, "plan.json"), json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+        write(os.path.join(a.out, "plan.md"), md)
         asked = sum(1 for p in plan if p["status"] == "ask")
-        print(json.dumps({"ok": True, "ask": asked, "skip": len(plan) - asked,
-                          "files": ["plan.md", "plan.json"]}))
+        res = {"ok": True, "ask": asked - len(from_data), "skip": len(plan) - asked}
+        if block is not None:
+            res["answered_from_data"] = len(from_data)
+            if skill_plan is not None:
+                res["skills_to_run"] = [e["skill"] for e in skill_plan if e["status"] == "run"]
+            if runs is not None:
+                res["skills_ran"] = [r["skill"] for r in runs if r.get("ok")]
+        res["files"] = ["plan.md", "plan.json"]
+        print(json.dumps(res))
         return 0
     report = build_report(kit, segs, axes, profile, answers, maturity, a.as_of, scope)
+    md = None
+    if block is not None and "skills" in block:
+        attach_skill_evidence(report, collected)
+        report["skill_evidence"] = block
+        report["warnings"] += block.get("warnings", [])
+        md = add_evidence_to_report_md(render_report_md(report), report, block)
+        report["missing_pages"] = missing_pages(report)
     write(os.path.join(a.out, "report.json"), json.dumps(report, indent=1, ensure_ascii=False) + "\n")
-    write(os.path.join(a.out, "report.md"), render_report_md(report))
-    print(json.dumps({"ok": True, "findings": len(report["findings"]),
-                      "missing_pages": len(report["missing_pages"]),
-                      "files": ["report.md", "report.json"]}))
+    write(os.path.join(a.out, "report.md"), md if md is not None else render_report_md(report))
+    res = {"ok": True, "findings": len(report["findings"]), "missing_pages": len(report["missing_pages"])}
+    if block is not None and "skills" in block:
+        res["answered_from_data"] = len(block["answered_from_data"])
+        if runs is not None:
+            res["skills_ran"] = [r["skill"] for r in runs if r.get("ok")]
+            res["skills_failed"] = [r["skill"] for r in runs if not r.get("ok")]
+    res["files"] = ["report.md", "report.json"]
+    print(json.dumps(res))
     return 0
 
 

@@ -21,26 +21,65 @@ page. The skill reads files and interview answers. It never writes to a CRM or a
 | "Audit our RevOps", "where is our revenue engine weakest?", a health check across teams | this skill |
 | Designing or staffing a RevOps team, deciding what RevOps should own | this skill (stage 6, `connective/revops-team-design.md`) |
 | Prioritising a RevOps roadmap from evidence | this skill |
-| Discount, approval and booked-vs-billed checks on deal data | `revops-deal-desk` |
-| Pricing a quote, producing an order form | `revops-cpq` |
-| Coverage, deal risk and a forecast from CRM history | `revops-pipeline-forecast` |
-| Renewal calendar, notice deadlines, uplift, retention by cohort | `revops-renewals` |
-| Segmentation and territory balance | `revops-territories` |
-| ICP and prospect fit scoring | `revops-icp-scoring` |
-| CRM data quality, duplicates, stale records | `revops-data-audit` |
-| Building the dashboard or board pages | `revops-dashboards` |
-| How deals move between stages, where they stall | `revops-deal-journeys` |
-| CRM updates from call or email notes | `revops-call-notes` |
-| Checking every number in a QBR or board deck | `revops-claim-check` |
-| Reading terms out of signed contracts | `revops-doc-extract` |
+| ICP and prospect fit scoring, expansion lists | `revops-icp-scoring` |
 | Lead stages, routing rules, speed to lead, SDR-to-AE handoff | `revops-lead-lifecycle` |
-| Capacity plan, quota setting, ramp, attainment, comp credit rules | `revops-quota-capacity` |
+| Sourced vs influenced pipeline, CAC payback by channel, PQL/PQA conversion | `revops-marketing-performance` |
+| How deals move between stages, stage conversion, where they stall | `revops-stage-conversion` |
+| Coverage, deal risk, stale pipeline, forecast categories and accuracy | `revops-pipeline-health-forecast` |
+| Why deals are won and lost, loss-reason quality, competitors | `revops-win-loss` |
+| Discount, approval and booked-vs-billed checks on deal data | `revops-deal-desk` |
+| Pricing a quote, producing an order form, checking the catalogue and price rules | `revops-cpq` |
+| Reading terms out of signed contracts and order forms | `revops-contract-extract` |
 | AR ageing, DSO, dunning, unbilled usage, bookings vs billings vs revenue | `revops-billing-collections` |
 | Closed-won handoff, provisioning, time to value, support SLAs by tier | `revops-onboarding-support` |
-| Sourced vs influenced pipeline, CAC payback by channel, PQL/PQA conversion | `revops-marketing-performance` |
+| Renewal calendar, notice deadlines, uplift, retention by cohort, health scores | `revops-renewals` |
+| Segmentation, territory balance, idle owned accounts | `revops-territories` |
+| Capacity plan, quota setting, ramp, attainment, comp credit rules | `revops-quota-capacity` |
+| CRM data quality, duplicates, stale records, fields and automations | `revops-crm-data-audit` |
+| CRM updates from call or email notes | `revops-call-notes-to-crm` |
+| Checking every number in a QBR or board deck | `revops-board-deck-check` |
+| Building the dashboard or board pages | `revops-dashboards` |
 
 This skill finds where to look. When a finding needs proof from data, hand the deep dive to the
-sibling skill and bring its result back as evidence for the answer.
+sibling skill and bring its result back as evidence for the answer (next section).
+
+## How this skill uses the others
+
+`references/skill-registry.json` holds, for each of the 18 sibling skills: the questions it answers,
+the input files it needs (required and optional, by the names its own SKILL.md uses), the command
+to run it relative to a skills root, its output files, and a crosswalk from each finding type it
+writes to wiki failure modes, metrics and the audit question IDs the finding answers. Wiki failure
+modes no skill can show from data are listed there as `interview_only`, with the reason.
+
+**End-to-end audit: run what the data supports, interview the rest.**
+
+1. Put the company's exports in one data folder. When two skills want a file of the same name with
+   different columns (`deals.csv`, `accounts.csv`, `contracts.csv`, `usage.csv`), put each in
+   `<data>/<skill-name>/`; that folder is read first. Config files are read only from there.
+2. Plan: `run_audit.py --profile profile.json --plan --skills-root <skills> --data <data> --out audit/`.
+   `plan.md` gains "Skills to run": each skill, whether it runs, the files found, and why not
+   (skill not installed, required file missing, runtime missing, or a skill that needs a person
+   first, such as the board-deck check or call notes). Ask the user for the missing files that
+   unlock the most questions.
+3. Run: `run_audit.py --profile profile.json --run-skills --skills-root <skills> --data <data>
+   --out audit/ --as-of YYYY-MM-DD [--answers answers.json]`. Each skill writes only into
+   `audit/skill-runs/<skill>/` (read-only on the data, list arguments, no shell, a timeout per
+   skill, `--skill-timeout`). Add `--plan` to the same command to get the interview plan with the
+   questions the data settled moved to "Answered from data".
+   Skills you ran yourself: `--evidence <folder>` reads `<folder>/<skill-name>/` instead.
+4. A question is answered from data when a mapped check found something (its failure modes are
+   marked heard, with the skill, output file and row), or when every failure mode it listens for
+   was checked and the output shows the check ran. "No rows" alone is not "healthy": it stays in
+   the interview. Your answers in `answers.json` win over the data; the report warns when the data
+   shows a failure your answer didn't mark. Maturity is never scored from data.
+5. The report cites the wiki page for every finding and adds "Skill evidence" lines (skill, file,
+   rows, check) plus a table of what each skill ran, found and answered. A missing skill is named
+   there and its questions fall back to the interview.
+
+**Single questions: route, don't run everything.** For "why do our renewals slip?" or "is our
+discounting under control?", read the `## Summary` of the matching wiki page (`CONTEXT.md` routes
+it), pick the one skill from the table above whose registry `questions` match, run only that skill
+on the files that answer it, and cite both the wiki page and the skill's output rows.
 
 ## Inputs
 
@@ -49,6 +88,7 @@ sibling skill and bring its result back as evidence for the answer.
 | Company profile (JSON) | Required | Segments on seven axes (below), the company's name, optional `skip_questions` (`{"SAL-Q13": "reason"}`). |
 | Answers (JSON) | Required for the report | Question ID → answer text, the failure modes heard, and optional evidence; optional maturity level per area. |
 | Evidence files | Recommended | CRM exports, stage settings, price book, contracts, invoices, ticket exports, org charts. Read them to answer questions; don't guess. |
+| `--data` and `--skills-root` | Optional | A folder of exports and the folder holding the sibling skills, to run them (`--run-skills`); or `--evidence` with their output folders. See "How this skill uses the others". |
 | `--as-of` date | Optional | Printed in the report. The scripts never read the clock. |
 | `--stages 1,2` | Optional | Audit only some stages (1 marketing … 6 operating system). |
 
@@ -177,7 +217,8 @@ Read the report critically before sending it:
 
 ## Rules
 
-- Read-only. The skill writes only its output folder. No CRM, billing or ticketing writes.
+- Read-only. The skill writes only its output folder. No CRM, billing or ticketing writes. Sibling
+  skills run in analysis mode only, into `<out>/skill-runs/`; never their apply, push or merge modes.
 - Offline and deterministic: standard library only, no network, no clock; the same inputs give the
   same report.
 - Every recommendation cites a wiki page path. If the wiki has no page for something, say it is
@@ -242,6 +283,13 @@ What came out (`examples/report.md`):
 - `references/question-bank.md`: the same, readable.
 - `references/sources.md`: where the wiki's method comes from.
 - `scripts/build_audit_kit.py`: regenerates the kit; `--check` fails when it is stale.
-- `scripts/run_audit.py`: `--plan` and the report.
+- `references/skill-registry.json`: the 18 sibling skills, their inputs, commands, outputs and
+  the crosswalk from their findings to wiki failure modes, metrics and question IDs; plus the
+  failure modes only an interview can settle.
+- `scripts/run_audit.py`: `--plan` and the report; `--evidence`, `--run-skills`, `--skills-root`
+  (or `$REVOPS_SKILLS_ROOT`) and `--data` for the sibling skills.
+- `scripts/skill_evidence.py`: plans, runs and reads the sibling skills.
 - `scripts/wiki_graph.py`: wiki lint and build.
-- Tests: `python3 -m pytest -q scripts` or `python3 -m unittest discover -s scripts`.
+- Tests: `python3 -m pytest -q scripts` or `python3 -m unittest discover -s scripts`. Set
+  `REVOPS_SKILLS_ROOT` to the skills folder to also check that every registry skill and check ID
+  exists and to run the end-to-end test on real skills.
