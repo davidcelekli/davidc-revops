@@ -1,6 +1,6 @@
 ---
 name: revops-territories
-description: "Tests which segmentation separates B2B sales outcomes, checks each rep's book against peers, proposes the fewest account moves, and checks capacity against target. Read-only. Use for territory balance, segmentation or rep capacity."
+description: "Tests which segmentation separates B2B sales outcomes, balances each rep's book against peers with the fewest moves, and checks role-aware capacity and pipeline coverage against target. Read-only. Use for territory balance, segmentation or rep capacity."
 ---
 
 # RevOps territories
@@ -18,7 +18,8 @@ contacts a rep or customer: every move comes out as a proposal file the user app
 |---|---|
 | "Are our territories fair?", "rebalance the books", "how should we segment?", "do we have enough reps?" | this skill |
 | Scoring accounts by fit first | `revops-icp-scoring` (its scores can feed the potential column here) |
-| Pipeline coverage, deal risk, forecast | a pipeline and forecast skill |
+| Deal risk, forecast, coverage by deal and close date | a pipeline and forecast skill (this skill checks coverage per rep book only) |
+| Five or fewer quota-carrying reps | this skill still runs, but expect "stay on round robin": fixed territories usually wait until ownership matters |
 | CRM data too messy to trust (duplicates, missing owners everywhere) | a CRM data audit first |
 | Comp plan design or quota-setting per rep | out of scope: this skill checks capacity, not pay |
 
@@ -26,11 +27,11 @@ contacts a rep or customer: every move comes out as a proposal file the user app
 
 | Input | Needed? | Notes |
 |---|---|---|
-| Accounts (CSV/XLSX) | Required | Account ID and **current owner**. Strongly recommended: name, domain, parent ID, employees, revenue, country, state, ZIP, metro, time zone, industry, sub-industry, NAICS, open pipeline, ARR, potential or fit score, engagement. Optional: use case, company type (AI-native / digital-native / traditional / legacy-industrial), funding stage, `locked`. |
-| Rep roster (CSV/XLSX) | Recommended | Rep, role, segment, start date, quota, OTE, location, active. Without it: no ramp, quota or capacity. |
+| Accounts (CSV/XLSX) | Required | Account ID and **current owner**. Strongly recommended: name, domain, parent ID, employees, revenue, country, state, ZIP, metro, time zone, industry, sub-industry, NAICS, open pipeline, ARR, potential or fit score, engagement. Optional: use case, company type (AI-native / digital-native / traditional / legacy-industrial), funding stage, `locked`, `last_activity_date` (for the idle owned account rate). A column named `intent` is not read as engagement. |
+| Rep roster (CSV/XLSX) | Recommended | Rep, role, segment, start date, quota, OTE, location, active. Without it: no ramp, quota or capacity. Role decides who counts toward bookings capacity (`quota_roles`, default AE and AM); SDR, BDR, SE and CSM quotas are left out and listed; blank or unknown roles count and are listed. |
 | History (CSV/XLSX) | Optional | One row per closed deal or churn: account ID, outcome (won/lost/churned), amount, cycle days, close date, rep. Without it, the explorer can't test outcomes. |
 | Locks (CSV) | Optional | Account IDs not to move (house, partner-owned, holdouts), in a column named `account_id`, `account` or `id`. A file with no ID column stops the run; IDs that match no account are listed. |
-| Config (JSON) | Optional | Size bands, band width, disruption budget, thresholds, `expected_attainment`, `target`, `rep_attrition_pct` (their own yearly rep attrition; default 0), `currency`, `exclude_house_owners`. See `references/method.md` and `templates/config.json`. |
+| Config (JSON) | Optional | Size bands, band width, disruption budget, thresholds, `expected_attainment`, `target`, `rep_attrition_pct` (their own yearly rep attrition; default 0), `currency`, `exclude_house_owners`, `period_start` (fiscal period start for coverage), `quota_roles`, `ramp_months_by_role`, `hire_lead_months` and `backfill_lead_months` (default 3), `pricing_model` (`usage` or `hybrid` changes how coverage is read), `idle_days`, `round_robin_max_reps`. See `references/method.md` and `templates/config.json`. |
 | Currency | When the files don't say | `--currency CAD` (ISO code) when no currency column, sign or code on the amounts states it. Ask the user if you can't tell; never assume dollars for a non-US company. |
 
 Column names are matched loosely (`account_owner`, `owner` and `rep` all work). If the account ID
@@ -134,7 +135,10 @@ Hand back the `territories-report/` folder and a summary in chat:
    rate with its n and 95% interval ("small sample" under 30 deals); quote them with any rate you
    report, so a 68% on 20 deals isn't read like one on 200.
 2. **Balance scorecard** (`balance_scorecard.csv`): per rep, the territory name, peer group,
-   companies, tier-weighted count, potential, pipeline, pipeline ÷ quota, ramp, trailing 12-month
+   companies, tier-weighted count, potential, pipeline, pipeline ÷ quota, pipeline coverage (pipeline ÷
+   remaining ramp-adjusted target, `low`/`ok` against the multiple the team's own win rate needs: the count rate, or the value rate
+   only when lost deals carry real amounts, whichever is lower; or `not assessed` without 20 closed
+   deals in the last year), ramp, trailing 12-month
    bookings and attainment, customers (ARR above 0), the largest company's share of the book
    (above 40% flags a concentrated book), % vs the peer mean and the ±15% band. Per group: CV,
    max/min and the verdict.
@@ -142,9 +146,13 @@ Hand back the `territories-report/` folder and a summary in chat:
    holds are listed too, plus `review` rows: off-segment companies with a suggested rep, and
    companies missing the segment value.
 4. **Before/after** (`before_after.csv`): each rep's book before and after.
-5. **Capacity check**: capacity vs target, the gap, quota assigned vs target, and hires by start
-   quarter including backfills for the attrition rate the user gives ("no attrition assumed" at
-   0). Ask for their trailing rep attrition; never supply a rate. Bridge Group reference numbers
+5. **Capacity check**: capacity vs target for quota-carrying roles, the gap, quota assigned vs
+   target, and hires by the quarter the role opens (each starts `hire_lead_months` later) including
+   backfills for the attrition rate the user gives ("no attrition assumed" at 0, with what one
+   departure would cost). Attainment counts only reps ramped for the whole trailing year. Quota-to-OTE
+   is checked per rep against an SMB band (about 3x) or a mid-market/enterprise band (4-5x). Also the
+   idle owned account rate (with `last_activity_date`) and a "territories may be premature" note for
+   five or fewer quota reps. Ask for their trailing rep attrition; never supply a rate. Bridge Group reference numbers
    are shown as reference only. When quotas cover under 0.8x of the target the report leads with
    "set or raise quotas before hiring" and shows hire counts only as conditional on quotas staying
    as they are; counts above 3x the current team are marked "not a plan". Lead with the quota
@@ -183,6 +191,18 @@ Hand back the `territories-report/` folder and a summary in chat:
   Size bands with nothing separating are a convention; present them as one.
 - Mid-quarter moves, or moves announced without a handover for large customers.
 - Treating Bridge Group's 48% at quota as this company's attainment.
+- A fixed pipeline-coverage multiple (3x for everyone). The multiple comes from the team's own win
+  rate; without that history coverage is "not assessed".
+- Counting SDR meeting quotas, or reps still ramping, as if they carried full bookings quota.
+
+## Grounded in
+
+- [Pipeline coverage](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/pipeline-coverage.md) and [Fixed coverage rule](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/fixed-coverage-rule.md)
+- [Quota attainment](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/quota-attainment.md)
+- [Capacity coverage](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/capacity-coverage.md) and [Rep ramp time](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/rep-ramp-time.md)
+- [Quota-to-OTE ratio](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/quota-to-ote-ratio.md)
+- [Idle owned account rate](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/idle-owned-account-rate.md)
+- [ICP, segmentation and territories](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/icp-segmentation-territories.md)
 
 ## References
 

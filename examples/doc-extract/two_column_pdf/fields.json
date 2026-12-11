@@ -179,19 +179,16 @@
    {
     "name": "price_uplift_cap",
     "type": "percent",
-    "description": "Most the price may rise at renewal or per year",
+    "description": "Most the price may rise at renewal or per year (a ceiling, not a required increase)",
     "labels": [
      "uplift",
      "price increase",
      "fee increase",
      "renewal pricing",
      "price cap",
-     "escalator",
      "fees may increase",
      "prices may increase",
-     "pricing may increase",
-     "fees will increase",
-     "prices will increase"
+     "pricing may increase"
     ],
     "exclude_context": [
      "late",
@@ -200,6 +197,143 @@
      "interest",
      "unpaid",
      "late payment"
+    ],
+    "exclude_unless": {
+     "words": [
+      "will increase",
+      "shall increase",
+      "will be increased",
+      "shall be increased",
+      "automatically increase",
+      "automatic increase",
+      "escalator",
+      "escalation"
+     ],
+     "unless": [
+      "no more than",
+      "not exceed",
+      "not to exceed",
+      "up to",
+      "at most",
+      "capped",
+      "maximum",
+      "may increase"
+     ]
+    },
+    "weak_without": {
+     "words": [
+      "cap",
+      "capped",
+      "ceiling",
+      "limited to",
+      "more than",
+      "no more than",
+      "not exceed",
+      "not to exceed",
+      "up to",
+      "at most",
+      "maximum",
+      "may increase",
+      "may rise",
+      "may be increased"
+     ],
+     "flag": "no_ceiling_wording: nothing says this is a maximum; it may be a required increase (an escalator): read the clause"
+    }
+   },
+   {
+    "name": "price_escalator",
+    "type": "percent",
+    "description": "Increase the contract requires at renewal or per year (an obligation, not a ceiling)",
+    "labels": [
+     "annual escalator",
+     "price escalator",
+     "escalator",
+     "price escalation",
+     "fees will increase",
+     "prices will increase",
+     "pricing will increase",
+     "fees shall increase",
+     "prices shall increase",
+     "will automatically increase",
+     "shall automatically increase",
+     "automatic increase",
+     "automatic price increase",
+     "will be increased",
+     "shall be increased"
+    ],
+    "exclude_context": [
+     "late",
+     "overdue",
+     "past due",
+     "interest",
+     "unpaid",
+     "late payment",
+     "no more than",
+     "not exceed",
+     "not to exceed",
+     "up to",
+     "at most",
+     "capped",
+     "maximum"
+    ]
+   },
+   {
+    "name": "usage_commitment",
+    "type": "money",
+    "description": "Usage or credit commitment for the term or year (usage-based and hybrid pricing)",
+    "labels": [
+     "minimum annual commitment",
+     "annual commitment",
+     "minimum commitment",
+     "committed spend",
+     "commitment amount",
+     "capacity commitment",
+     "prepaid credits",
+     "credit commitment",
+     "committed amount",
+     "commitment"
+    ],
+    "total": true
+   },
+   {
+    "name": "overage_rate",
+    "type": "money",
+    "description": "Price for usage above the commitment, usually per unit",
+    "labels": [
+     "overage rate",
+     "overage fee",
+     "overage fees",
+     "overage price",
+     "overage",
+     "excess usage"
+    ]
+   },
+   {
+    "name": "unused_commitment_rollover",
+    "type": "boolean",
+    "description": "Whether unused commitment or credits carry into the next term",
+    "true_phrases": [
+     "roll over",
+     "rolls over",
+     "rollover",
+     "carry over",
+     "carries over",
+     "carried forward",
+     "carry forward"
+    ],
+    "false_phrases": [
+     "do not roll over",
+     "does not roll over",
+     "will not roll over",
+     "shall not roll over",
+     "no rollover",
+     "not carried forward",
+     "do not carry over",
+     "does not carry over",
+     "expire at the end",
+     "expires at the end",
+     "are forfeited",
+     "is forfeited"
     ]
    },
    {
@@ -232,7 +366,11 @@
      "ramp",
      "free months",
      "service credits",
-     "source code escrow"
+     "source code escrow",
+     "special terms",
+     "additional terms",
+     "side letter",
+     "notwithstanding anything"
     ]
    }
   ]
@@ -369,6 +507,30 @@
    "label": "prices may increase"
   },
   {
+   "name": "price_escalator",
+   "type": "percent",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "usage_commitment",
+   "type": "money",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "overage_rate",
+   "type": "money",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "unused_commitment_rollover",
+   "type": "boolean",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
    "name": "free_months",
    "type": "duration",
    "status": "not found",
@@ -388,7 +550,7 @@
  "deleted_values": [],
  "summary": {
   "found": 4,
-  "not_found": 13,
+  "not_found": 17,
   "not_assessed": 0,
   "weak": 0,
   "with_conflicts": 0

@@ -1,0 +1,50 @@
+{
+ "id": "PF-02-no-decision-stays-lost",
+ "skill": "revops-pipeline-forecast",
+ "kind": "lens",
+ "polarity": "value",
+ "expected": "Narrow win rate 50% (6/12); broad win rate counting the 3 no-decisions as lost 40% (6/15). No-decisions are kept (not excluded like duplicates).",
+ "derivation": "opportunity-win-rate: narrow = won / (won + lost); broad = won / (won + lost + no decision); 'Keep pursued deals that ended in no decision in lost: dropping them moved one example from 30% to 37.5%' (kderail: Kellogg, Win rates, close rates...; dream: Dreamdata, Win rate). 6/12 = 0.50; 6/15 = 0.40. Lens pair with PF-01: duplicates are excluded, no-decisions are not.",
+ "wiki": [
+  {
+   "page": "metrics/opportunity-win-rate.md",
+   "sources": [
+    "gitlab",
+    "operator",
+    "dream",
+    "kderail"
+   ]
+  },
+  {
+   "page": "templates/opportunity-stage-definitions.md",
+   "sources": [
+    "gitlab"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "json",
+   "file": "pipeline_summary.json",
+   "path": "win_rate.narrow",
+   "op": "approx",
+   "value": 0.5,
+   "tol": 0.005
+  },
+  {
+   "type": "json",
+   "file": "pipeline_summary.json",
+   "path": "win_rate.broad",
+   "op": "approx",
+   "value": 0.4,
+   "tol": 0.005,
+   "why": "no-decision counted as lost in the broad rate"
+  }
+ ]
+}

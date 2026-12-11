@@ -1,0 +1,6 @@
+{
+ "id": "CN-06-closed-won-held-back",
+ "skill": "revops-call-notes",
+ "title": "Call about a record already Closed Won",
+ "command": "{py} {skill}/scripts/call_notes.py --calls {input}/calls --crm csv --records {input}/records.csv --config {input}/config.json --out {out}"
+}

@@ -1,0 +1,7 @@
+stage,order,probability,is_closed,is_won,required_fields
+Discovery,1,10,false,false,
+Evaluation,2,30,false,false,
+Proposal,3,60,false,false,
+Negotiation,4,80,false,false,
+Closed Won,5,100,true,true,
+Closed Lost,6,0,true,false,

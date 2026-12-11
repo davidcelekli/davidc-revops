@@ -1,0 +1,47 @@
+{
+ "id": "DD-03-one-time-fee-out-of-arr",
+ "skill": "revops-deal-desk",
+ "kind": "target",
+ "polarity": "noflag",
+ "expected": "No reconciliation exception for F1, and the deal's annual (recurring) value is 48,000: the 15,000 implementation fee is a one-off amount, billed once, and is not annual recurring value.",
+ "derivation": "net-revenue-retention Formula, Excluded: 'one-off and bookings-based amounts' (kellogg). bookings-billings-revenue: services-heavy companies keep services bookings out of ARR (sacksm). Recurring = 40 x 1,200 = 48,000; fee 15,000 billed once matches the booked fee, so nothing is over- or under-billed.",
+ "wiki": [
+  {
+   "page": "metrics/net-revenue-retention.md",
+   "sources": [
+    "kellogg"
+   ]
+  },
+  {
+   "page": "metrics/bookings-billings-revenue.md",
+   "sources": [
+    "sacksm"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "weak": "The second check reads deal_checks.csv net_annual, which the skill uses for discount maths; a fix could keep that column and expose recurring value elsewhere. The reconciliation half was already fixed in an earlier round.",
+ "checks": [
+  {
+   "type": "csv",
+   "file": "reconciliation_exceptions.csv",
+   "where": {
+    "deal_id": "F1"
+   },
+   "op": "absent"
+  },
+  {
+   "type": "csv_value",
+   "file": "deal_checks.csv",
+   "where": {
+    "deal_id": "F1"
+   },
+   "column": "net_annual",
+   "op": "approx",
+   "value": 48000,
+   "tol": 1,
+   "missing_ok": true,
+   "why": "if F1 is listed, its annual value excludes the one-time fee"
+  }
+ ]
+}

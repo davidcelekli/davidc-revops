@@ -1,0 +1,20 @@
+[
+ {
+  "id": "IC-m1",
+  "skill": "revops-icp-scoring",
+  "case": "IC-05-free-mail-review-queue",
+  "file": "scripts/icp_score.py",
+  "find": "    if is_free_mail(p.get(\"domain\")):\n        return \"Check record\", \"\"",
+  "replace": "    if False:\n        return \"Check record\", \"\"",
+  "note": "free-mail domain check removed from tiering (personal-email sign-ups are tiered and routed like companies)"
+ },
+ {
+  "id": "IC-m2",
+  "skill": "revops-icp-scoring",
+  "case": "IC-03-plg-usage-fit-to-sales",
+  "file": "scripts/icp_score.py",
+  "find": "(\"Tier 1\", \"high\"): \"AE now\"",
+  "replace": "(\"Tier 1\", \"high\"): \"nurture\"",
+  "note": "high fit x high engagement no longer routed to a seller"
+ }
+]

@@ -319,6 +319,20 @@ export function quoteSections(quote: Quote, sections: readonly Section[], priced
     const literal = (value: string) => value.replace(/\r\n/g, "\n").trim().split(/\n{2,}/).map(neutralise).join("\n\n");
     out.splice(at < 0 ? out.length : at, 0, { kind: "terms", title: "Special terms", numbered: true, clauses: quote.special_terms.map((term) => ({ ...(term.heading === undefined ? {} : { heading: neutralise(term.heading) }), text: literal(term.text) })) });
   }
+  // Usage terms from the lines that carry them: the overage rate and what happens to unused commitment, on the document.
+  const usageClauses = quote.years.flatMap((year) => year.lines.filter((line) => line.overage_unit_price !== undefined || line.unused_commitment !== undefined)
+    .map((line) => ({ heading: neutralise(`${year.label}: ${line.description ?? line.sku}`), text: neutralise([
+      line.overage_unit_price === undefined ? "" : `Use above the committed quantity of ${line.quantity} is billed at ${line.overage_unit_price} ${quote.currency} per unit, as used.`,
+      line.unused_commitment === undefined ? "" : `Unused commitment: ${line.unused_commitment}.`,
+    ].filter(Boolean).join(" ")) })));
+  // The renewal uplift is a structured field with its own clause, so it reaches billing and needs no special term.
+  if (quote.renewal_uplift_percent !== undefined) {
+    usageClauses.unshift({ heading: "Renewal uplift", text: neutralise(`At each renewal, prices may increase by up to ${quote.renewal_uplift_percent}% over the prices of the term that ends.`) });
+  }
+  if (usageClauses.length > 0) {
+    const at = out.findIndex((section) => section.kind === "terms" || section.kind === "signatures");
+    out.splice(at < 0 ? out.length : at, 0, { kind: "terms", title: quote.renewal_uplift_percent !== undefined && usageClauses.length === 1 ? "Renewal terms" : quote.renewal_uplift_percent !== undefined ? "Renewal and usage terms" : "Usage terms", numbered: true, clauses: usageClauses });
+  }
   const line_items = Object.fromEntries(priced.years.filter((year) => yearKeys.has(year.key)).map((year) => [year.key, year.lines.map((one) => one.line)]));
   return { sections: out, line_items };
 }

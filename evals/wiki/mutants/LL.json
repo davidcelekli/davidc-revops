@@ -1,0 +1,11 @@
+[
+ {
+  "id": "LL-m1",
+  "skill": "revops-lead-lifecycle",
+  "case": "LL-01-automated-send-not-a-touch",
+  "file": "scripts/lead_lifecycle.py",
+  "find": "if ft is not None and not automated and L[\"has_time\"][\"first_touch_at\"]:",
+  "replace": "if ft is not None and L[\"has_time\"][\"first_touch_at\"]:",
+  "note": "an automated send counts as a first touch"
+ }
+]

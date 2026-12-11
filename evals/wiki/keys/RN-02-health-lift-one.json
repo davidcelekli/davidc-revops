@@ -1,0 +1,52 @@
+{
+ "id": "RN-02-health-lift-one",
+ "skill": "revops-renewals",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "Back-test is not reported as 'validated': red accounts churned 2 of 5 (40%), all accounts 4 of 10 (40%), lift 1.0, so the score does not separate churners.",
+ "derivation": "Churn lift = churn rate of red accounts / churn rate of all accounts in the window (health-score-churn-lift, wiki working definition). 40% / 40% = 1.0; 'A lift of 1 means the score tells you nothing.' health-score-not-validated: weights change only after a test that shows lift [operator][hackernoon]. Half the churners were green (missed churn 2/4).",
+ "wiki": [
+  {
+   "page": "metrics/health-score-churn-lift.md",
+   "sources": [
+    "unsourced",
+    "hackernoon",
+    "operator"
+   ]
+  },
+  {
+   "page": "failure-modes/health-score-not-validated.md",
+   "sources": [
+    "hackernoon",
+    "operator",
+    "gainsight"
+   ]
+  }
+ ],
+ "gap_p0": "renewals P0 2: back-test labelled 'validated' whatever it finds",
+ "notes": "plumbing fix after first run: the report regex matched 'uplift'; tightened to a whole-word 'lift'. Expected value unchanged.",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "json",
+   "file": "renewals_summary.json",
+   "path": "health.backtest.status",
+   "op": "nin",
+   "value": [
+    "validated"
+   ],
+   "why": "lift 1.0 must not read as validated"
+  },
+  {
+   "type": "text",
+   "file": "report.md",
+   "regex": "\\blift\\b|no better than|does not separate|doesn't separate|not separat|tells (you )?nothing",
+   "op": "present",
+   "why": "the report says the score does not separate churners"
+  }
+ ]
+}

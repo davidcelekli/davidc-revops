@@ -1,0 +1,39 @@
+{
+ "id": "LL-04-lens-plg-signups-to-reps",
+ "skill": "revops-lead-lifecycle",
+ "kind": "lens",
+ "polarity": "flag",
+ "expected": "The four 'Product signup' leads (LD-P01..P04) have no MQL or PQL time but are owned by SDRs: they are listed as sign-ups sent to reps without passing the product-qualification tests.",
+ "derivation": "connective/lead-lifecycle.md, Variants (product-led): a PQL passes three tests (fit, value, intent) [^pql: ProductLed, 'How to define PQLs']; common issue 'Every signup sent to a rep. Fix: only leads that pass the three tests' [^pql]; route accounts (PQAs), not signups [^poyar]. In a sales-led book (the other cases) every lead here has an MQL time.",
+ "notes": "Plumbing fix after the first run: the skill lists these sign-ups in report.md, not in findings.csv; the check now reads report.md.",
+ "wiki": [
+  {
+   "page": "connective/lead-lifecycle.md",
+   "sources": [
+    "pql",
+    "poyar"
+   ]
+  },
+  {
+   "page": "failure-modes/marketing-measured-on-lead-volume.md",
+   "sources": [
+    "pql"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "report.md",
+   "regex": "(?m)^(?=[^\\n]*LD-P01)(?=[^\\n]*LD-P04)[^\\n]*$",
+   "op": "present",
+   "why": "the four sign-ups are listed"
+  }
+ ]
+}

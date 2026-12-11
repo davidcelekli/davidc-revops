@@ -51,7 +51,7 @@ SQL you edited here unless you pass `--force`.
 - Forecast, 2026-Q4 (kpi): HTML only. KPI tiles (value, target, gap, pace) are drawn by the skill; in Redash use a counter with a target column.
 - Slipped deals (kpi): HTML only. KPI tiles (value, target, gap, pace) are drawn by the skill; in Redash use a counter with a target column.
 - 2026-Q4 bookings against the usual pace: $1.2m so far (pacing): HTML only. Revenue pacing (history-based expected pace, projection and tier lines) has no Redash chart; it is computed by the skill. Redash's closest is a line chart of cumulative bookings by day.
-- The model expects $4.0m for 2026-Q4, below the reps' $4.3m commit (range): Redash has no range chart: low, point and high are drawn as three column series.
+- The model expects $4.7m for 2026-Q4, inside the reps' range (range): Redash has no range chart: low, point and high are drawn as three column series.
 - Open pipeline fell from $7.6m to $5.0m since 2026-10-05 (waterfall): Redash has no waterfall chart: this shows each step as a column. Return step, amount.
 - Open pipeline covers 1.7x of 2026-Q4's target; 2027-Q1 has 0.4x (bullet): Redash has no bullet chart: value and target are drawn as two column series.
 - Number formats are numeral.js patterns; the pack's `x` multiple suffix is dropped.

@@ -22,6 +22,8 @@ the user applies, or doesn't.
 | Coverage, forecast, deal risk on data you trust | `revops-pipeline-forecast` |
 | Discount, approval and billing checks | `revops-deal-desk` |
 | Enriching records from outside data | not this skill; it only reads your files |
+| Before letting AI agents read the CRM | this skill first: duplicates and conflicting records mislead agents |
+| Lead routing, lead status or queue checks | not covered yet (needs a lead export with status and queues) |
 
 ## Inputs
 
@@ -75,6 +77,19 @@ Every key is optional, and without them each output is exactly what it was befor
 | `columns` | `{"Opp Stage": "stage"}`: read your header as that field. The data dictionary shows your header in its label column. |
 | `stage_values` | `{"Signed": "won", "Dead - No Decision": "lost"}`: what each stage means when the export has no closed or won flag. Without it, an unrecognised stage is assumed open and gets the open-deal checks (next step, past close date, stale). |
 
+## Lenses: set these for the company you audit
+
+Defaults suit a sales-led B2B company. Set these in the config when the company differs:
+
+| Key | Default | When to change it |
+|---|---|---|
+| `segment` | `""` | `smb` or `early-stage` flag more than 5 open stages; `mid-market` or `enterprise` more than 8 (an explicit `max_open_stages` wins). |
+| `unmatched_contacts_expected` | `false` | Product-led companies: sign-ups create contacts before they are matched to a company. Set `true` and contacts with no account are left unlinked and counted in a note, not flagged as orphans. |
+| `motion` | blank (detected) | `plg`, `hybrid` or `sales-led`. Blank: detected from the contacts' source column (sign-up, free trial, self-serve, in-app). `plg` when at least `plg_signup_share` (50% [pack default]) of contacts are self-serve sign-ups. In a product-led motion, contacts with no account are a matching backlog: one note, no orphan issue, never a catch-all account. In any motion a contact whose source is a self-serve sign-up is backlog, not an orphan. The summary's `motion` block says which applied and why. |
+| `child_owner_follows_parent` | `false` | A child account may have its own owner, contract and renewal date. Set `true` only if your policy is that children follow the parent's owner; then a differing owner is flagged and the prevention rule tells admins to update child owners. |
+
+Usage-based and hybrid pricing (commit and top-up records, overage lines) aren't checked yet.
+
 A stages export (`--stages`) with closed and won flags settles the same question per stage; prep reads it
 when it is given.
 
@@ -98,7 +113,10 @@ when it is given.
      matched and how. Same-domain accounts in different countries are flagged as hierarchy gaps, not
      duplicates; check the survivor choice and the reason in each group.
    - Stale deals: if staleness came from last modified, automation edits can hide stale deals.
-     Say so.
+     Say so. "Aged" compares each open deal's age with the 75th percentile of won deals' cycle
+     (`won_deal_age` in the summary), so stale deals can't inflate their own threshold.
+   - Required fields: a placeholder such as TBD, n/a or "unknown" counts as blank. Read the
+     "Required fields by stage" table to find the stage where fields are skipped.
    - Unused fields: a field filled by an integration or used only in reports may still matter.
      Ask before proposing to retire it.
    - Stage share comes from each deal's current stage. A stage deals pass through quickly can
@@ -108,6 +126,10 @@ when it is given.
    - Likely duplicate deals: same account, similar amount and close date can also be a genuine
      second deal (a renewal and an expansion). Check with the owner.
    - If the scorecard says "indicative only", say so in the summary and name the missing inputs.
+   - Account hierarchy: a child with a different owner from its parent is normal and isn't flagged
+     unless `child_owner_follows_parent` is set. Don't tell the user to reassign child accounts.
+     A "catch-all" account holds more than 10,000 contacts, deals and child accounts: unmatched
+     records parked in one place.
    - Groups marked "review, don't merge" disagree on customer status or size; "possible subsidiary"
      accounts share a domain but not a name. Ask before treating either as a duplicate. Carry every
      `keep_fields` value (opt-outs, consent) into a merge.
@@ -126,13 +148,18 @@ Hand back the `data-audit/` folder and a summary in chat:
    score, the five measured dimensions (completeness, uniqueness, validity, timeliness,
    integrity), accuracy and usage when their inputs exist, the share of checks that ran per
    object, and every check not assessed with why. Scores are "indicative only" when under half the
-   checks ran or fewer than 30 records were scored.
+   checks ran or fewer than 30 records were scored. It also has the duplicate record rate per object
+   (surplus copies: records in a group minus one survivor, over all records; and the same rate for
+   records created in the last 30 days) and the share of open deals in each stage with every
+   required field filled.
 2. **Issues** (`issues.csv`): record ID, object, check, dimension, severity, amount at risk,
    owner, detail. Emails show only the domain.
 3. **Fix plan** (`fix_plan.csv`): ranked by open amount × stage weight ÷ effort, each with an
    owner and a success measure ("duplicate accounts: 84 → under 10").
 4. **Prevention rules** (`prevention_rules.md`): validation and duplicate rules, fields required
-   at each stage, scheduled sweeps (push counter, auto-close with manager override), field owners.
+   at each stage, scheduled sweeps (push counter, auto-close of early-stage deals with a manager
+   override and a warning first on later stages), field owners. The past-close-date rule (OPP-001)
+   fires only on a new deal or a changed close date, so old records stay editable.
 5. **Data dictionary draft** (`data_dictionary_draft.csv`): one row per field, to finish by hand.
    Template: `references/data-dictionary-template.csv`.
 6. **Merge proposals** (`merge_proposals.csv`) and **rollback** (`merge_rollback.csv`): survivor,
@@ -190,6 +217,14 @@ and is listed as back.
 - Deleting unused fields straight away instead of hiding, deprecating and waiting first.
 - Reporting a single "data quality score" without the records and pipeline behind it.
 - Quoting "30% of CRM data decays every year" or similar figures. They have no traceable source.
+
+## Grounded in
+
+- RevOps wiki, data model (account hierarchies, catch-all accounts, duplicates): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/data-model.md
+- Duplicate record rate: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/duplicate-record-rate.md
+- Stage field completeness: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/stage-field-completeness.md
+- Stale pipeline: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-pipeline.md
+- Validation rule catalogue (OPP-001): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/validation-rule-catalogue.md
 
 ## References
 

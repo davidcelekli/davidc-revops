@@ -79,7 +79,9 @@ Why each price is what it is:
 
 ## Approvals
 
-No discount is above a discount limit.
+- all, special\_term:14f28305e505: special term "Price hold for added seats" is non-standard (approve as year all, sku special\_term:14f28305e505, discount_percent 0; needs deal desk and finance (legal for a legal clause)): approved by Deal desk (Deal desk) on 2026-10-21 (approval not bound to this quote: it names no quote_hash).
+
+Quote hash: `7ce833d9d206d57714e0943019d9d11eeeb757eae75833232964e2b1acfabba8`. Bind an approval to this exact quote by giving it as `quote_hash`, with `at` (the day it was given) and, if it lapses, `expires_on`. Any change to a priced line, the term, the dates, the customer or the special terms changes the hash, and a bound approval then releases nothing.
 
 ## Warnings
 

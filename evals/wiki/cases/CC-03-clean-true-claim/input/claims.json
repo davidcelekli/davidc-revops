@@ -1,0 +1,23 @@
+{
+ "claims": [
+  {
+   "id": "bookings",
+   "text": "New recurring bookings were $1.2M in 2026-Q3.",
+   "metric": "new recurring bookings",
+   "value": "$1.2M",
+   "unit": "currency",
+   "period": "2026-Q3",
+   "segment": "",
+   "source": {
+    "file": "deals.csv",
+    "filter": {
+     "status": "won",
+     "charge": "recurring"
+    },
+    "period_column": "close_date",
+    "measure": "amount",
+    "agg": "sum"
+   }
+  }
+ ]
+}

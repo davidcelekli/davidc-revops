@@ -8,7 +8,7 @@ Every rate shows n and a 95% Wilson interval; under 30 deals it says "small samp
 
 - Type Expansion converts 83% (77%-88%, n=184) at Proposal vs 53% (48%-57%, n=512) for all others; higher than the rest (p=0, Bonferroni over 26 comparisons).
 - Type New business converts 49% (43%-54%, n=356) at Proposal vs 73% (68%-78%, n=340) for all others; lower than the rest (p=0, Bonferroni over 26 comparisons).
-- In the first 30 days, deals with 4+ contacts engaged won 45% (39%-52%, n=240) vs 27% (21%-34%, n=188) with 1. Association, not cause.
+- In the first 30 days, deals with 4+ contacts engaged won 45% (39%-52%, n=240) vs 27% (21%-34%, n=188) with 1. It holds inside each deal type too. Association, not cause.
 - 7 open deals look stalled: 4 past the won-deal P75 in their stage, 3 in a long silence.
 - Not a finding: win rates by communications differ over the full life and per week, but not in the first 30 days (no clear difference). Those numbers move with how long a deal stays open; on an equal window the gap disappears.
 - Not a finding: win rates by meetings differ over the full life, but not in the first 30 days (no clear difference). Those numbers move with how long a deal stays open; on an equal window the gap disappears.
@@ -165,6 +165,13 @@ Won vs lost medians:
 | contacts with roles | whole deal (roles carry no dates) | 2 (n=355) | 2 (n=944) |
 
 Timing, closed deals (medians, won / lost): longest silence 13 / 9 days; days between stage changes 11.5 / 11.5; last communication to stage change 2.5 / 2. Per deal: `deal_engagement.csv`.
+
+## Decision-makers and single-threaded deals
+
+Scope: open deals at a late stage at the as-of date; the decision-maker rate over deals in scope that reached stage 2. Engaged = any logged activity with the contact, so it can run high.
+
+- 36 of 59 open late-stage deals are single-threaded (one engaged contact or fewer, or no engaged decision-maker): OPP-0102, OPP-0245, OPP-0254, OPP-0295, OPP-0327, OPP-0359, OPP-0383, OPP-0432, OPP-0503, OPP-0528 and more (see the deal engagement file). Ask who signs and when the rep last spoke to them.
+- A decision-maker was engaged by the end of stage 2 on 36% of 999 deals that reached it. Closed deals won 41% (36%-46%, n=326) with one and 33% (29%-36%, n=606) without. Association, not cause.
 
 ## Won vs lost paths, same early window
 

@@ -1,0 +1,38 @@
+{
+ "id": "DJ-04-single-threaded-late",
+ "skill": "revops-deal-journeys",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "OPP-ST1 is flagged as single-threaded: it is in the late stage (Negotiation) with one engaged contact, who is an evaluator, and no decision-maker engaged.",
+ "derivation": "failure-modes/single-threaded-deals.md, Signal: 'Late-stage opportunities with one engaged buyer contact, or none with authority to sign' [^ebsta25: Ebsta and Pavilion, GTM Benchmarks 2025]; Fix: 'Every deal past the value stage has an engaged decision-maker and champion' [^operator]. OPP-ST1 fails both.",
+ "wiki": [
+  {
+   "page": "failure-modes/single-threaded-deals.md",
+   "sources": [
+    "ebsta25",
+    "operator"
+   ]
+  },
+  {
+   "page": "metrics/stakeholders-per-opportunity.md",
+   "sources": [
+    "ebsta25"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "report.md",
+   "regex": "OPP-ST1.{0,400}(single[- ]thread|one (engaged )?contact|no decision[- ]maker)|(single[- ]thread|no decision[- ]maker).{0,400}OPP-ST1",
+   "flags": "is",
+   "op": "present"
+  }
+ ]
+}

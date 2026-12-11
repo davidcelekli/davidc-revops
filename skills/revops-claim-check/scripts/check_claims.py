@@ -4,10 +4,12 @@
 You (the agent) read the document and write claims.json: each number, the sentence it sits in (copied
 exactly), and how to recompute it from a file or a sibling skill's output. This script recomputes each one
 and gives it TRUE, PARTIAL, FALSE or UNVERIFIED, with the recomputed value, the difference and what would
-settle it. It also checks that totals foot, that one metric isn't stated with two values, and that every
-quote is in the document. Read-only: it reads files and writes an output folder. Standard library only.
+settle it. It also checks that totals foot, that one metric isn't stated with two values (aliases such as
+"NRR" and "net revenue retention" count as one), that every quote is in the document, and that a number is
+on its metric's agreed window: a quarter's NRR, or one whose window no source states, is never TRUE. Read-only: it reads files and writes an output folder. Standard library only.
 
     python3 check_claims.py --doc qbr.md --claims claims.json --data data/ --out claim-check/
+                            [--definitions definitions.json]
     python3 check_claims.py --prep --data data/ --out prep/
 """
 
@@ -525,9 +527,10 @@ def _cell_match(cell, want):
 
 class Result:
     def __init__(self, value=None, problem=None, data_period=None, confirmed=False, n=None, k=None, rows=None,
-                 data_range=None):
+                 data_range=None, window=None):
         self.value, self.problem, self.data_period, self.confirmed = value, problem, data_period, confirmed
         self.n, self.k, self.rows, self.data_range = n, k, rows, data_range
+        self.window = window   # the window the data says it covers ("trailing 12 months", "quarter"), if it says
 
 
 def _aggregate(rows, spec, where):
@@ -672,6 +675,9 @@ def _compute_file(spec, period, src, cfg):
     rows = [r for r in rows if all(_cell_match(r.get(c), v) for c, v in filt.items())]
     sub = dict(spec, measure=rl.norm_header(spec["measure"]) if spec.get("measure") else None)
     r = _aggregate(rows, sub, rel)
+    if "window" in cols:
+        ws = {str(x.get("window") or "").strip() for x in rows}
+        r.window = ws.pop() if len(ws) == 1 and "" not in ws else None
     r.confirmed = confirmed
     r.data_period = norm_period(period) if confirmed else None
     r.data_range = data_range
@@ -716,6 +722,10 @@ def _compute_json(spec, period, src):
         r = Result(value=x)
     r.data_period = data_period
     r.confirmed = bool(data_period) and (period is None or norm_period(period) == data_period)
+    for obj in reversed(chain):
+        if isinstance(obj, dict) and isinstance(obj.get("window"), str) and obj["window"].strip():
+            r.window = obj["window"].strip()
+            break
     return r
 
 
@@ -1013,7 +1023,146 @@ def _num(x):
     return None if x is None else round(float(x), 6)
 
 
-def check_claim(c, doc_norm, src, cfg):
+# ---------- metric definitions ----------
+# The window and formula each metric is agreed on, copied from the RevOps wiki's metric pages (see
+# references/sources.md). A claim on a metric with a window is TRUE only when its data is on that window.
+DEFINITIONS = [
+    {"name": "net revenue retention", "window": "trailing 12 months",
+     "aliases": ["nrr", "net retention", "net dollar retention", "ndr", "net revenue retention rate",
+                 "dollar-based net retention", "dollar based net retention", "net dollar retention rate"],
+     "formula": "recurring revenue now from the customers paying 12 months ago / their recurring revenue then "
+                "(cohort; customers who joined in the window are left out)"},
+    {"name": "gross revenue retention", "window": "trailing 12 months",
+     "aliases": ["grr", "gross retention", "gross dollar retention", "gdr", "gross revenue retention rate"],
+     "formula": "the same cohort's recurring revenue now, each customer capped at its starting amount / their "
+                "recurring revenue then"},
+    {"name": "net new arr", "window": None, "aliases": ["net-new arr", "net arr", "net new annual recurring revenue"],
+     "formula": "new + expansion - contraction - churned ARR = ending ARR - starting ARR, for the period"},
+    {"name": "magic number", "window": None, "aliases": ["sales efficiency magic number"],
+     "formula": "net new ARR in the period / S&M expense in the prior period (ARR version)"},
+    {"name": "burn multiple", "window": None, "aliases": [],
+     "formula": "net burn / net new ARR, same period; not defined when net new ARR is zero or negative"},
+    {"name": "cac payback", "window": None, "aliases": ["cac payback period", "cac payback months"],
+     "formula": "prior-period S&M / (net new ARR in the period x gross margin) x 12, in months"},
+    {"name": "rule of 40", "window": None, "aliases": ["rule of 40 score", "rule-of-40"],
+     "formula": "ARR growth % + free cash flow margin %, both over the same trailing 12 months"},
+    {"name": "saas quick ratio", "window": None, "aliases": ["quick ratio"],
+     "formula": "(new + expansion) / (contraction + churn), same period"},
+]
+TARGET_WORDS = re.compile(r"\s+(?:target|goal|benchmark|plan|budget|ceiling|floor)$")
+WINDOW_SAME = {"ttm": "trailing 12 months", "ltm": "trailing 12 months", "trailing twelve months": "trailing 12 months",
+               "last 12 months": "trailing 12 months", "trailing 12 months": "trailing 12 months",
+               "trailing_12_months": "trailing 12 months", "trailing 4 quarters": "trailing 12 months",
+               "12 months": "trailing 12 months", "annual": "trailing 12 months", "trailing year": "trailing 12 months",
+               "quarterly": "quarter", "quarter": "quarter", "one quarter": "quarter", "monthly": "month",
+               "month": "month"}
+
+
+WINDOW_WORDS = re.compile(r"^(?:quarterly|monthly|annual|annualised|annualized|ttm|ltm|trailing(?: 12 months| "
+                          r"twelve months| year)?|q[1-4])\s+")
+
+
+def metric_key(name):
+    """A metric name as written in a file, deck or claim ("nrr_pct", "NRR %", "Net Revenue Retention (NRR)"),
+    reduced to the form the definitions use."""
+    m = str(name or "").strip().lower()
+    m = re.sub(r"\([^)]*\)", " ", m)
+    m = re.sub(r"[-_%]", " ", m)
+    m = re.sub(r"\b(?:pct|percent|rate)\b", " ", m)
+    return re.sub(r"\s+", " ", m).strip()
+
+
+def window_key(text):
+    """A window written any of the usual ways, reduced to one key ('trailing 12 months', 'quarter', ...)."""
+    t = re.sub(r"\s+", " ", str(text or "").strip().lower())
+    t = re.sub(r"\s*\(.*\)$", "", t)
+    return WINDOW_SAME.get(t, t) if t else ""
+
+
+class Definitions:
+    """Metric name or alias -> its definition. A user's definitions file adds metrics or overrides built-in ones
+    (matched by name or alias)."""
+
+    def __init__(self, user=None):
+        self.by = {}
+        self.defs = []
+        for d in DEFINITIONS:
+            self._add(dict(d))
+        for d in (user or {}).get("definitions") or []:
+            known = self.find(d["name"]) or next((self.find(a) for a in d.get("aliases") or [] if self.find(a)), None)
+            if known:
+                known.update({k: v for k, v in d.items() if k not in ("name", "aliases")})
+                for a in [d["name"]] + list(d.get("aliases") or []):
+                    self.by[metric_key(a)] = known
+            else:
+                self._add(dict(d))
+
+    def _add(self, d):
+        self.defs.append(d)
+        for a in [d["name"]] + list(d.get("aliases") or []):
+            self.by[metric_key(a)] = d
+
+    def find(self, metric):
+        return self.by.get(metric_key(metric))
+
+    def lookup(self, metric):
+        """(definition, is_target) for a claim's metric: 'NRR target' is the target of NRR."""
+        m = metric_key(metric)
+        target = bool(TARGET_WORDS.search(m))
+        base = TARGET_WORDS.sub("", m)
+        for k in (m, base, WINDOW_WORDS.sub("", base)):
+            if k in self.by:
+                return self.by[k], (target and k != m)
+        whole = metric_key(re.sub(r"\s*\(.*\)\s*$", "", str(metric or "")))
+        paren = re.search(r"\(([^)]*)\)", str(metric or ""))
+        for k in (whole, metric_key(paren.group(1)) if paren else ""):
+            if k and k in self.by:
+                return self.by[k], target
+        return None, False
+
+    def group(self, metric):
+        """The conflict-group key: one name for every alias."""
+        d, target = self.lookup(metric)
+        return (d["name"] + (" target" if target else "")) if d else metric_key(metric)
+
+
+def check_definitions(doc):
+    if not isinstance(doc, dict) or not isinstance(doc.get("definitions"), list):
+        raise InputError('definitions file must be {"definitions": [{"name", "aliases", "formula", "window"}]}')
+    for i, d in enumerate(doc["definitions"]):
+        if not isinstance(d, dict) or not isinstance(d.get("name"), str) or not d["name"].strip():
+            raise InputError(f"definition {i + 1} has no name")
+        if not isinstance(d.get("aliases", []), list) or not all(isinstance(a, str) for a in d.get("aliases", [])):
+            raise InputError(f"definition '{d['name']}': aliases must be a list of names")
+        for k in ("window", "formula", "owner"):
+            if d.get(k) is not None and not isinstance(d[k], str):
+                raise InputError(f"definition '{d['name']}': {k} must be text")
+    return doc
+
+
+def _window_verdict(out, c, r, spec, defs):
+    """PARTIAL (with what would settle it) when the metric has an agreed window the data isn't shown to be on."""
+    d, target = defs.lookup(c.get("metric"))
+    if not d or not d.get("window"):
+        return False
+    w = out["window"]
+    what = f"{d['name']}{' target' if target else ''}"
+    if not w:
+        out["verdict"] = "PARTIAL"
+        out["settle"] = (f"the value matches, but neither the data nor the source says its window; {what} is defined "
+                         f"over the {d['window']} ({d.get('formula') or 'see the definitions'}): add a window column "
+                         "or \"window\" to the source, or restate the number")
+        return True
+    if window_key(w) != window_key(d["window"]):
+        out["verdict"] = "PARTIAL"
+        out["settle"] = (f"the value matches, but it is a {w} figure and {what} is defined over the {d['window']}: "
+                         f"restate it on the {d['window']}, or name the window in the sentence and drop any "
+                         f"comparison with a {d['window']} target or benchmark")
+        return True
+    return False
+
+
+def check_claim(c, doc_norm, src, cfg, defs=None):
     spec = c.get("source") if isinstance(c.get("source"), dict) else None
     period = norm_period(c.get("period"))
     out = {"id": c["id"], "metric": c.get("metric", ""), "period": period or "", "segment": c.get("segment", ""),
@@ -1021,7 +1170,8 @@ def check_claim(c, doc_norm, src, cfg):
            "source": describe(spec) if spec else "no source given", "verdict": "UNVERIFIED",
            "recomputed": None, "difference": None, "difference_pct": None, "matched_period": "",
            "data_period": "", "n": None, "low": None, "high": None, "small_sample": None,
-           "quote_found": bool(find_quote(doc_norm, c["text"])), "reasons": [], "settle": ""}
+           "quote_found": bool(find_quote(doc_norm, c["text"])), "reasons": [], "settle": "", "window": ""}
+    defs = defs or Definitions()
     if c.get("kind") == "label":
         return _check_label(c, out, spec, src)
     stated = parse_stated(c.get("value"))
@@ -1038,6 +1188,7 @@ def check_claim(c, doc_norm, src, cfg):
     if spec:
         r = compute(spec, period, src, cfg)
         out["data_period"] = r.data_period or ""
+        out["window"] = r.window or (spec.get("window") if isinstance(spec.get("window"), str) else "") or ""
         if r.value is not None:
             out["recomputed"] = _num(_scaled(r, spec, unit))
             if r.n is not None and r.k is not None:
@@ -1082,6 +1233,8 @@ def check_claim(c, doc_norm, src, cfg):
         out["verdict"] = "PARTIAL"
         out["settle"] = ("the value matches, but the source doesn't say which period it covers: add "
                          "period_column (a file) or period_path (a json output), or confirm the period")
+        return out
+    if ok and _window_verdict(out, c, r, spec, defs):
         return out
     if ok:
         out["verdict"] = "TRUE"
@@ -1168,10 +1321,11 @@ def footing_from_parts(claims):
     return out
 
 
-def conflicts(claims):
+def conflicts(claims, defs=None):
+    defs = defs or Definitions()
     groups = {}
     for c in claims:
-        metric = (c.get("metric") or "").strip().lower()
+        metric = defs.group(c.get("metric")) if (c.get("metric") or "").strip() else ""
         s = parse_stated(c.get("value"))
         if not metric or not readable(s) or c.get("kind") == "label":
             continue
@@ -1238,15 +1392,25 @@ def unclaimed(doc, claims, years=None):
     return out
 
 
-def evaluate(doc_text, claims_doc, root, cfg=None, labels=None, years=None):
-    """Every check on one document. claims_doc: {"claims": [...]}; root: the data folder."""
+def definition_coverage(claims, defs):
+    """Which claimed metrics have a written definition (wiki metric-definition-coverage: one name per metric)."""
+    names = sorted({(c.get("metric") or "").strip() for c in claims if c.get("kind") != "label"} - {""},
+                   key=str.lower)
+    undefined = [m for m in names if not defs.lookup(m)[0]]
+    return {"metrics": len(names), "defined": len(names) - len(undefined), "undefined": undefined}
+
+
+def evaluate(doc_text, claims_doc, root, cfg=None, labels=None, years=None, definitions=None):
+    """Every check on one document. claims_doc: {"claims": [...]}; root: the data folder; definitions: an
+    optional {"definitions": [...]} that adds to or overrides the built-in metric definitions."""
+    defs = Definitions(check_definitions(definitions) if definitions is not None else None)
     cfg, labels2 = rl.split(dict(cfg or {}))
     labels = labels or labels2
     cfg = merge_config({k: v for k, v in cfg.items() if k in DEFAULTS})
     claims = validate_claims(claims_doc)
     src = Sources(root, labels)
     doc_norm, _ = normalise(doc_text)
-    results = [check_claim(c, doc_norm, src, cfg) for c in claims]
+    results = [check_claim(c, doc_norm, src, cfg, defs) for c in claims]
     counts = {v: sum(1 for r in results if r["verdict"] == v) for v in VERDICTS}
     tfoot, tskipped = table_footing(doc_text)
     foot = footing_from_parts(claims) + tfoot
@@ -1255,7 +1419,8 @@ def evaluate(doc_text, claims_doc, root, cfg=None, labels=None, years=None):
                       "small_sample_n": cfg["small_sample_n"],
                       "rounding": "half up, at the precision the number is written with"},
             "counts": counts, "all_true": bool(results) and counts["TRUE"] == len(results),
-            "claims": results, "footing": foot, "footing_skipped": tskipped, "conflicts": conflicts(claims),
+            "claims": results, "footing": foot, "footing_skipped": tskipped, "conflicts": conflicts(claims, defs),
+            "definition_coverage": definition_coverage(claims, defs),
             "unclaimed_numbers": unclaimed(doc_text, claims, years), "instruction_lines": instruction_lines(doc_text)}
 
 
@@ -1272,7 +1437,7 @@ def safe_cell(v):
 
 CSV_FIELDS = ["id", "verdict", "metric", "period", "segment", "stated", "recomputed", "difference", "difference_pct",
               "unit", "matched_period", "data_period", "n", "low", "high", "small_sample", "quote_found", "source",
-              "settle", "text"]
+              "settle", "text", "window"]
 
 
 def _md(s):
@@ -1345,6 +1510,11 @@ def report_md(res, doc_name, names=None):
     L += ["", "## Same metric, different values", ""]
     L += [f"- {cf['metric']} ({cf['period'] or 'no period'}{', ' + cf['segment'] if cf['segment'] else ''}): "
           + ", ".join(f"{i} says {v}" for i, v in zip(cf["ids"], cf["values"])) for cf in res["conflicts"]] or ["- None."]
+    dc = res.get("definition_coverage")
+    if dc:
+        L += ["", "## Metric definitions", "",
+              f"- {dc['defined']} of {dc['metrics']} claimed metrics have a written definition (formula and window)."
+              + (" No definition: " + ", ".join(_md(m) for m in dc["undefined"]) + "." if dc["undefined"] else "")]
     L += ["", "## Numbers with no claim", ""]
     L += [f"- line {u['line']}: {u['text']}" for u in res["unclaimed_numbers"]] or ["- None: every number is claimed."]
     L += ["", "## Lines that read like instructions (not followed)", ""]
@@ -1434,6 +1604,8 @@ def run():
     ap.add_argument("--claims", help="claims.json written from the document")
     ap.add_argument("--data", default=".", help="folder the claims' file paths are relative to")
     ap.add_argument("--config")
+    ap.add_argument("--definitions", help="definitions.json: {\"definitions\": [{name, aliases, formula, window, "
+                                          "owner}]}, added to the built-in metric definitions")
     ap.add_argument("--prep", action="store_true", help="profile the data folder and propose a config, then stop")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -1453,7 +1625,13 @@ def run():
         claims_doc = json.loads(read_text(a.claims, "claims file"))
     except ValueError as e:
         return err(f"claims file is not valid JSON: {e}")
-    res = evaluate(doc, claims_doc, a.data, {**cfg, **labels})
+    defs = None
+    if a.definitions:
+        try:
+            defs = json.loads(read_text(a.definitions, "definitions file"))
+        except ValueError as e:
+            return err(f"definitions file is not valid JSON: {e}")
+    res = evaluate(doc, claims_doc, a.data, {**cfg, **labels}, definitions=defs)
     write_outputs(a.out, res, os.path.basename(a.doc), rl.Names(labels.get("names")))
     print(json.dumps({"ok": True, "out": os.path.abspath(a.out), "claims": len(res["claims"]),
                       "counts": res["counts"], "all_true": res["all_true"],

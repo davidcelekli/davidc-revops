@@ -16,7 +16,7 @@ the size of any number.
 | Velocity by segment | split by segment, measure over at least a quarter [vendor] | HubSpot: https://blog.hubspot.com/sales/sales-velocity |
 | Net new pipeline | created minus removed as a leading indicator [practitioner] | a16z: https://a16z.com/11-key-gtm-metrics-for-b2b-startups/ |
 | Stale deals | the practice of flagging deals at a multiple of normal time in stage [vendor page]; the 1.5x and 2x multiples are [pack default], as no named practitioner or study was found | Outreach: https://www.outreach.ai/resources/blog/sales-pipeline-ageing |
-| Slippage | pushes of 3+ weeks or out of the month/quarter win less (13,439 opportunities) [vendor] | Gong: https://www.gong.io/blog/your-crm-close-date-isnt-giving-you-the-full-picture-heres-what-youre-missing |
+| Slippage | pushes win less, more so out of the month or quarter (13,439 opportunities) [vendor]; threshold now 30 days, see below | Gong: https://www.gong.io/blog/your-crm-close-date-isnt-giving-you-the-full-picture-heres-what-youre-missing |
 | Waterfall | start, new, won, increased, moved in, moved out, decreased, lost [vendor] | Salesforce Trailhead: https://trailhead.salesforce.com/content/learn/modules/sell-smarter-with-pipeline-inspection/understand-pipeline-health-with-metrics-and-charts |
 | Same-period deals | created and closed in one period need explicit handling [vendor] | Fullcast: https://support.fullcast.com/performance/docs/pipeline-change |
 | Forecast categories | Pipeline, Best Case, Commit, Closed, Omitted; cumulative roll-ups [company docs] | Salesforce Trailhead: https://trailhead.salesforce.com/content/learn/modules/sales-forecasting/configure-sales-forecasting-in-salesforce |
@@ -40,6 +40,24 @@ the size of any number.
 | CSV injection | neutralise cells starting with = + - @ tab or CR with a leading quote [practitioner] | OWASP: https://owasp.org/www-community/attacks/CSV_Injection |
 | Public stage example | stages, exit criteria, MEDDPPICC [company handbook] | GitLab: https://handbook.gitlab.com/handbook/sales/commercial/comm-sales-opp-stages/ |
 
+## Added from the RevOps wiki (2026-12-11)
+
+Each row names the source behind a changed default or definition and the wiki page that reads it. The skill
+copies the rule; it never reads the wiki at run time.
+
+| Topic | What it supports | Source | Wiki page |
+|---|---|---|---|
+| Exclusions, not losses | Unqualified and Duplicate are closed outcomes that are not losses; Unqualified only before acceptance [company] | GitLab Handbook, "Go to market" (opportunity types and stages), modified 2026-12-01: https://handbook.gitlab.com/handbook/sales/field-operations/gtm-resources/ | [opportunity stage definitions](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/opportunity-stage-definitions.md), [win rate without a definition](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/undefined-win-rate.md) |
+| Accuracy on the early call | judge accuracy on the week-3 forecast; the last call flatters it [practitioner] | Kellogg and Lavner, "Founder's guide to B2B sales", Balderton Capital, 2023: https://relayto.com/relayto/balderton-the-founders-guide-to-b2b-sales-laer5djjmwt3u/bB3MXCHA28 | [forecast accuracy](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/forecast-accuracy.md) |
+| Commit from a fixed snapshot | slip rate = commit at a fixed point not closed won by period end [vendor] | Salesloft, "What is deal slippage", 2020-01-09: https://www.salesloft.com/resources/blog/deal-slippage | [commit slip rate](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/commit-slip-rate.md) |
+| Week-3 snapshot | snapshot on a fixed day and store it; late views hide slips and pull-ins [practitioner] | Kellogg, "Using triangulation forecasts ...", Kellblog, 2021-04-29: https://www.kellblog.com/use-triangulation-forecasts-for-better-conversations-about-the-forecast/ · Kellogg, "Using pipeline conversion rates as triangulation forecasts", 2017-11-14: https://www.kellblog.com/using-pipeline-conversion-rates-as-triangulation-forecasts/ | [commit slip rate](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/commit-slip-rate.md) |
+| Push threshold | win rates fall once close dates move 30+ days, and further into the next month or quarter (13,439 opportunities) [vendor]. The pack read the same chart as 21 days before; this follows the wiki's reading | Gong Labs, "Your CRM close date isn't giving you the full picture", 2021-06-24: https://www.gong.io/resources/labs/your-crm-close-date-isnt-giving-you-the-full-picture-heres-what-youre-missing/ | [close-date push rate](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/close-date-push-rate.md) |
+| Repeated pushes | close date moved more than three times: win rates 77% lower (4.2 million opportunities) [vendor; direction, not size] | Ebsta and Pavilion, "B2B sales benchmarks 2024", 2024-02: https://www.ebsta.com/wp-content/uploads/2024/02/B2B-Sales-Benchmarks-2024_.pdf | [close-date push rate](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/close-date-push-rate.md) |
+| Commit pushed twice | a date pushed twice is a warning; no deal pushed more than twice without a manager review; lower the category [vendor] | Revspire, "Pipeline hygiene: rules, weekly checklist and metrics", updated 2026-10-27: https://www.revspire.io/resources/blogs/the-complete-2026-guide-to-pipeline-hygiene-for-revenue-leaders | [stale pipeline](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-pipeline.md) |
+| Stale after 30 days | no recent activity on any deal; 14-30 days [operator interviews, generalised] | operator interviews, 2026-12-10 and 2026-12-11 (no public source) | [stale pipeline](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-pipeline.md) |
+| Deal type apart | new business, expansion and renewal win at very different rates (19% vs 45% in one dataset) [vendor; direction, not size] | Ebsta and Pavilion, "2025 GTM benchmarks", 2025: https://benchmarks.ebsta.com/hubfs/V3%202025%20Benchmark%20Report/gtm_benchmarks_digital_report.pdf | [pipeline management](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/pipeline-management.md), [win rate without a definition](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/undefined-win-rate.md) |
+| Usage: committed only | pipeline coverage only for new committed business; consumption forecast as ranges [practitioner] | Ignacio, "Forecasting in a usage based world", RevOps Impact, 2026-01-31: https://revengine.substack.com/p/forecasting-in-a-usage-based-world | [usage revenue forecast like bookings](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/usage-forecast-as-bookings.md) |
+
 Ideas borrowed (ideas only, no code copied; thresholds are [pack default] unless a row above sources them):
 
 | Project | Licence | Idea used here |
@@ -52,5 +70,5 @@ Ideas borrowed (ideas only, no code copied; thresholds are [pack default] unless
 Check ideas prompted by B2B-revops-skills (MIT, Rutger Katz / Neon Triforce), revopsskills (MIT, Stan Rymkiewicz / DefaultHQ) and coreyhaines31/marketingskills; no thresholds adopted.
 
 Not used as benchmarks: Clari's "98% by week 2" and 96-98% accuracy claims, Gong's "80% less
-likely without a decision-maker", and the Pavilion and Ebsta coverage and win-rate medians (seen
-only second-hand).
+likely without a decision-maker", and the Pavilion and Ebsta coverage and win-rate medians. The
+Ebsta figures above back a direction only (types differ; repeated pushes win less), never a threshold.

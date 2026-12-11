@@ -31,6 +31,8 @@ DEFAULTS = {
     "buckets": [30, 60, 90],            # [pack default] T-30 / T-60 / T-90 days before renewal
     "trap_window_days": 30,             # [pack default] notice deadline within this many days is a trap
     "notice_soon_days": 14,             # [pack default] "Notices due soon": deadlines within this many days
+    "notice_horizon_days": 180,         # [wiki: renewal work starts T-120, T-180 for large renewals] a missing notice
+                                        # period is listed by hand when the renewal is this close (or the last bucket)
     "successor_gap_days": 45,           # [pack default] a later contract starting this close to the end renews it
     "successor_min_share": 0.5,         # [pack default] ... if it is at least this share of the old annual value
     "uplift_tolerance_pct": 0.05,       # [pack default] percentage points of rounding allowed over the cap
@@ -44,11 +46,21 @@ DEFAULTS = {
     "support_tickets": [0, 2],          # [pack default] 0 open = 100, 1-2 = 70, 3+ = 30
     "late_days": [0, 30],               # [pack default] 0 days late = 100, 1-30 = 50, 31+ = 10
     "champion_left_is_risk": True,      # [pack default] a champion or sponsor who left puts the account at risk
-    "backtest_horizon_months": 6,       # [pack default] a low score counts if churn follows within this many months
+    "backtest_lead_days": 120,          # [operator, via the wiki's health-score-churn-lift] the band is read this
+                                        # many days before each outcome (renewal work starts at T-120)
+    "backtest_min_churns": 10,          # [pack default; the wiki: tens of churns give a wide margin] fewer churns
+                                        # tested is a "small sample" verdict
+    "backtest_auc_bar": 0.7,            # [practitioner, simulated: Hackernoon 2026] AUC of about 0.7 or more is useful
+    "backtest_min_tenure_months": 4,    # [company: PostHog scores only after 4 months of paying] newer accounts left out
+    "burn_fast": 1.2,                   # [pack default; the wiki: "well above 1"] burn ratio that opens an early renewal
+    "burn_slow": 0.8,                   # [pack default] burn ratio under which the renewal is at risk of shrinking
+    "burn_window_months": 3,            # [filing: MongoDB annualises 90 days for direct customers] run-out rate window
+    "burn_runout_margin_days": 30,      # [pack default] a run-out this many days or fewer before renewal is on pace
     "small_sample": 30,                 # [pack default] rates under this n are marked "small sample"
 }
 STANDARD_NAMES = ("T-30", "T-60", "T-90", "Later", "Past renewal", "Missed window", "Deadline close", "At risk if business days", "Over cap",
-                  "Uplift not applied", "Within cap", "Green", "Yellow", "Red", "Champion", "Executive sponsor")
+                  "Uplift not applied", "Within cap", "Below escalator", "Early renewal", "Slow burn", "On pace",
+                  "Commitment used up", "Pay as you go", "Green", "Yellow", "Red", "Champion", "Executive sponsor")
 
 
 class InputError(Exception):
@@ -65,15 +77,21 @@ def config(user=None):
     return cfg
 
 
+# Keys an older version read: accepted and ignored, with a note in the back-test paragraph.
+RETIRED = {"backtest_horizon_months": "backtest_horizon_months is no longer used: the back-test reads each band "
+                                      "backtest_lead_days before the outcome"}
+
+
 def check_config(cfg):
-    unknown = sorted(set(cfg) - set(DEFAULTS))
+    unknown = sorted(set(cfg) - set(DEFAULTS) - set(RETIRED))
     if unknown:
         return f"unknown key(s): {', '.join(unknown)} (keys: {', '.join(sorted(DEFAULTS))}, columns, names)"
     b = cfg["buckets"]
     if not (isinstance(b, list) and b and all(isinstance(x, int) and x > 0 for x in b) and b == sorted(set(b))):
         return "buckets must be a rising list of whole days, such as [30, 60, 90]"
-    for k in ("trap_window_days", "notice_soon_days", "successor_gap_days", "champion_inactive_days",
-              "backtest_horizon_months", "small_sample"):
+    for k in ("trap_window_days", "notice_soon_days", "notice_horizon_days", "successor_gap_days",
+              "champion_inactive_days", "backtest_lead_days", "backtest_min_churns", "backtest_min_tenure_months",
+              "burn_window_months", "burn_runout_margin_days", "small_sample"):
         if not isinstance(cfg[k], int) or cfg[k] < 0:
             return f"{k} must be a whole number of 0 or more"
     w = cfg["health_weights"]
@@ -83,9 +101,14 @@ def check_config(cfg):
         return "health_weights must be numbers of 0 or more, not all 0"
     if not isinstance(cfg["champion_roles"], list) or not all(isinstance(x, str) for x in cfg["champion_roles"]):
         return "champion_roles must be a list of role names"
-    for k in ("health_green", "health_red", "health_min_coverage", "uplift_tolerance_pct"):
+    if cfg["burn_window_months"] < 1:
+        return "burn_window_months must be 1 or more"
+    for k in ("health_green", "health_red", "health_min_coverage", "uplift_tolerance_pct", "backtest_auc_bar",
+              "burn_fast", "burn_slow"):
         if isinstance(cfg[k], bool) or not isinstance(cfg[k], (int, float)) or cfg[k] < 0:
             return f"{k} must be a number of 0 or more"
+    if cfg["burn_slow"] > cfg["burn_fast"] or cfg["backtest_auc_bar"] > 1:
+        return "burn_slow must not exceed burn_fast, and backtest_auc_bar is from 0 to 1"
     if cfg["health_red"] > cfg["health_green"] or cfg["health_min_coverage"] > 1:
         return "health_red must not exceed health_green, and health_min_coverage is a share from 0 to 1"
     for k in ("support_tickets", "late_days"):
@@ -117,6 +140,11 @@ ALIASES = {
         "notice_basis": ["notice_basis", "notice_day_type", "notice_unit"],
         "annual_value": ["annual_value", "arr", "acv", "annual_amount", "annual_contract_value", "annual_fee"],
         "uplift_cap_pct": ["uplift_cap_pct", "uplift_cap", "price_uplift_cap", "price_increase_cap", "escalator_cap"],
+        "escalator_pct": ["escalator_pct", "escalator", "price_escalator", "annual_escalator", "annual_increase_pct",
+                          "contracted_increase_pct"],
+        "commitment": ["commitment", "committed_amount", "usage_commitment", "commit_amount", "prepaid_credits",
+                       "credit_commitment", "minimum_commitment"],
+        "pricing_model": ["pricing_model", "pricing", "billing_model", "price_model"],
         "renewal_price": ["renewal_quote", "renewal_price", "planned_renewal_price", "renewal_plan", "planned_arr",
                           "renewal_amount"],
         "currency": ["currency", "currency_code"],
@@ -136,6 +164,14 @@ ALIASES = {
         "contraction": ["contraction", "contraction_arr", "downsell"],
         "churn": ["churn", "churn_arr", "churned_arr"],
         "currency": ["currency", "currency_code"],
+        "churn_reason": ["churn_reason", "churn_code", "churn_type", "reason_code", "loss_reason"],
+    },
+    "usage": {
+        "account": ["account", "account_name", "customer", "account_id", "customer_id"],
+        "contract_id": ["contract_id", "contract", "agreement_id"],
+        "month": ["month", "period", "date", "usage_date", "usage_month"],
+        "consumed": ["consumed", "usage", "usage_amount", "consumption", "credits_used", "spend", "usage_spend",
+                     "amount"],
     },
     "signals": {
         "account": ["account", "account_name", "customer", "account_id"],
@@ -421,9 +457,10 @@ def check_note(v, field):
 # ---------------------------------------------------------------- contracts
 
 CSV_FIELDS = ("start_date", "end_date", "renewal_date", "term_months", "auto_renew", "notice_days", "notice_basis",
-              "annual_value", "uplift_cap_pct", "renewal_price", "currency")
+              "annual_value", "uplift_cap_pct", "renewal_price", "currency", "escalator_pct", "commitment")
 DATE_FIELDS = ("start_date", "end_date", "renewal_date")
-NUM_FIELDS = ("term_months", "notice_days", "annual_value", "uplift_cap_pct", "renewal_price")
+NUM_FIELDS = ("term_months", "notice_days", "annual_value", "uplift_cap_pct", "renewal_price", "escalator_pct",
+              "commitment")
 RENEWED = {"renewed", "renewal signed", "renewal closed", "renewal won", "auto renewed", "renewed early"}
 ENDED = {"cancelled", "canceled", "terminated", "churned", "non renewed", "not renewing", "lost", "closed lost",
          "ended", "expired"}
@@ -470,7 +507,7 @@ def load_contracts(path, labels=None):
                     continue
             elif f in NUM_FIELDS:
                 v = to_num(text)
-                if f in ("annual_value", "renewal_price") and money_currency(text):
+                if f in ("annual_value", "renewal_price", "commitment") and money_currency(text):
                     extra = {"currency": money_currency(text)}
             elif f == "auto_renew":
                 v = to_bool(text)
@@ -484,6 +521,7 @@ def load_contracts(path, labels=None):
                 c["fields"][f] = found(v, src, **extra)
         c["renews"] = r.get("renews_contract", "")
         c["product"] = r.get("product", "")
+        c["pricing_model"] = r.get("pricing_model", "")
         out.append(c)
     return out, {"file": name, "rows": len(rows), "columns": sorted(cols), "not_matched": unmatched,
                  "raw": rows}
@@ -522,7 +560,9 @@ def notice_value(n, unit, text):
 
 DOC_FIELDS = {"renewal_date": "renewal_date", "end_date": "end_date", "start_date": "start_date",
               "term_length": "term_months", "auto_renewal": "auto_renew", "notice_period": "notice_days",
-              "price_uplift_cap": "uplift_cap_pct", "arr": "annual_value"}
+              "price_uplift_cap": "uplift_cap_pct", "arr": "annual_value", "price_escalator": "escalator_pct",
+              "usage_commitment": "commitment"}
+DOC_OPTIONAL = {"price_escalator", "usage_commitment"}   # newer doc-extract fields: an older fields.json lacks them
 RANK = {"exact-label": 0, "": 0, "pattern": 1, "weak": 2}
 
 
@@ -579,6 +619,8 @@ def load_doc_extract(path):
                 out["texts"].append((f.get("name", ""), f["text"]))
         for dname, field in DOC_FIELDS.items():
             f = by.get(dname)
+            if f is None and dname in DOC_OPTIONAL:
+                continue
             if f is None:
                 out["fields"][field] = missing("not assessed", doc, f"{dname} not in {doc}'s fields.json")
                 continue
@@ -587,7 +629,7 @@ def load_doc_extract(path):
                 out["fields"][field] = missing(st, doc, f.get("note") or f"{dname} {st} in {doc}")
                 continue
             flags = [x for x in (f.get("flags") or []) if isinstance(x, str)]
-            if field == "annual_value" and any(x.startswith("per_unit") for x in flags):
+            if field in ("annual_value", "commitment") and any(x.startswith("per_unit") for x in flags):
                 out["fields"][field] = missing("not assessed", doc, f"a per-unit price in {doc} p.{f.get('page', '?')}, "
                                                "not an annual amount")
                 continue
@@ -1013,9 +1055,16 @@ def traps(rows, cfg):
                                            + ("" if r["auto_renew"] == "yes" else f"; auto-renew: {r['auto_renew']}")})
         if r["auto_renew"] == "no":
             continue
+        horizon = max(cfg["buckets"][-1], cfg["notice_horizon_days"])
+        no_notice = "notice period" in r["deadline_status"] and r["days_to_renewal"] != "" \
+            and r["days_to_renewal"] <= horizon
         if r["auto_renew"] != "yes":   # auto-renew not found, not assessed or in conflict
             d = r["days_to_deadline"]
-            if r["deadline_status"].startswith("computed") and d <= win:
+            if no_notice:
+                by_hand.append({**base, "why": "notice period " + r["deadline_status"].split(":")[0] +
+                                               f" and auto-renew {r['auto_renew'].split(' (')[0]}: if it renews on its "
+                                               "own, any notice may already be due; read the contract's renewal clause"})
+            elif r["deadline_status"].startswith("computed") and d <= win:
                 by_hand.append({**base, "why": f"auto-renew {r['auto_renew'].split(' (')[0]}: if it renews on its own, "
                                                f"the notice deadline {'passed' if d < 0 else 'is'} {r['notice_deadline']}"})
             continue
@@ -1041,8 +1090,7 @@ def traps(rows, cfg):
                                     f"{biz.isoformat()} ({when}; notice days x 7/5, rounded up, holidays ignored)"})
         elif r["deadline_status"] == "not assessed: conflicting values":
             by_hand.append({**base, "why": "conflicting values for the renewal date or notice period"})
-        elif "notice period" in r["deadline_status"] and r["days_to_renewal"] != "" \
-                and r["days_to_renewal"] <= cfg["buckets"][-1]:
+        elif no_notice:
             by_hand.append({**base, "why": "notice period " + r["deadline_status"].split(":")[0] +
                                            ": read the contract's renewal clause"})
     for x in out:
@@ -1077,13 +1125,17 @@ def uplift(rows, cfg):
             continue
         f = r["_c"]["fields"]
         cur, plan, cap = f.get("annual_value"), f.get("renewal_price"), f.get("uplift_cap_pct")
+        esc = f.get("escalator_pct")
         cur_ccy = r["currency"] or ""
         row = {"contract_id": r["contract_id"], "account": r["account"], "owner": r["owner"],
                "renewal_date": r["renewal_date"], "bucket": r["bucket"], "currency": cur_ccy,
                "annual_value": show(cur), "renewal_price": show(plan), "uplift_pct": "", "uplift_cap_pct": show(cap),
-               "flag": "", "over_cap_amount": "", "allowed_uplift_amount": "",
-               "cap_source": cap["source"] if usable(cap) else "", "checks": ""}
-        checks = check_note(cap, "uplift_cap_pct") + check_note(plan, "renewal_price")
+               "escalator_pct": esc["value"] if usable(esc) else "",
+               "flag": "", "over_cap_amount": "", "allowed_uplift_amount": "", "short_of_escalator_amount": "",
+               "cap_source": "; ".join(x["source"] for x in (cap, esc) if usable(x)), "checks": ""}
+        checks = check_note(cap, "uplift_cap_pct") + check_note(plan, "renewal_price") + check_note(esc, "escalator_pct")
+        if esc is not None and esc["status"] == "conflict":
+            checks.append("conflicting values for the escalator: not used")
         if usable(cur) and usable(cap):
             row["allowed_uplift_amount"] = round(cur["value"] * cap["value"] / 100, 2)
         col = f.get("currency")
@@ -1101,6 +1153,10 @@ def uplift(rows, cfg):
             row["uplift_pct"] = round(pct, 2) if pct is not None else ""
             if pct is None:
                 row["flag"] = "not assessed: annual value is 0"
+            elif usable(esc) and pct < esc["value"] - tol:
+                # an escalator is a required increase: a quote below it leaves money the contract already gives
+                row["flag"] = "Below escalator"
+                row["short_of_escalator_amount"] = round(cur["value"] * (1 + esc["value"] / 100) - plan["value"], 2)
             elif not usable(cap):
                 row["flag"] = why_not(cap, "uplift cap")
             elif pct > cap["value"] + tol:
@@ -1140,8 +1196,143 @@ def why_not(v, what):
 
 
 UPLIFT_COLS = ["contract_id", "account", "owner", "renewal_date", "bucket", "currency", "annual_value", "renewal_price",
-               "uplift_pct", "uplift_cap_pct", "flag", "over_cap_amount", "allowed_uplift_amount", "cap_source",
-               "checks"]
+               "uplift_pct", "uplift_cap_pct", "escalator_pct", "flag", "over_cap_amount", "allowed_uplift_amount",
+               "short_of_escalator_amount", "cap_source", "checks"]
+
+
+# ---------------------------------------------------------------- usage commitments
+
+def load_usage(path):
+    """Metered usage per account (or contract) and month, in the commitment's unit (money or credits). Daily rows add
+    up into their month."""
+    rows, cols, unmatched = read_table(path, "usage")
+    name = os.path.basename(path)
+    for need in ("month", "consumed"):
+        if rows and need not in cols:
+            raise InputError(f"{name}: no {need} column (looked for: {', '.join(ALIASES['usage'][need])})")
+    if rows and not ({"account", "contract_id"} & cols):
+        raise InputError(f"{name}: no account or contract_id column")
+    out, bad = defaultdict(float), 0
+    for r in rows:
+        m, v = to_date(r.get("month", "")), to_num(r.get("consumed", ""))
+        if m is None or v is None or v < 0:
+            bad += 1
+            continue
+        key = ("contract", r["contract_id"]) if r.get("contract_id") else ("account", norm_key(r.get("account", "")))
+        out[(key, dt.date(m.year, m.month, 1))] += v
+    return out, {"file": name, "rows": len(rows), "unreadable_rows": bad, "columns": sorted(cols),
+                 "not_matched": unmatched, "raw": rows}
+
+
+USAGE_COLS = ["contract_id", "account", "owner", "renewal_date", "currency", "pricing", "commitment", "consumed",
+              "consumed_pct", "term_elapsed_pct", "burn_ratio", "daily_rate", "projected_run_out", "flag", "what"]
+
+
+def usage_burn(rows, usage, as_of, cfg):
+    """Commitment burn per open contract: (consumed / committed) / (days elapsed / days in term), with the run-out date
+    projected from the last burn_window_months of usage. Fast burn or a run-out before the renewal opens an early
+    renewal; slow burn puts the renewal's size at risk; pay-as-you-go has no commitment to burn."""
+    if usage is None:
+        return {"status": "not assessed: no usage file (give --usage to check commitment burn)", "rows": []}
+    out = []
+    win = cfg["burn_window_months"]
+    for r in rows:
+        if not is_open(r):
+            continue
+        c, f = r["_c"], r["_c"]["fields"]
+        model = norm_key(c.get("pricing_model", ""))
+        months = {m: v for (k, m), v in usage.items() if k == ("contract", r["contract_id"])} or \
+            {m: v for (k, m), v in usage.items() if k == ("account", norm_key(r["account"]))}
+        com = f.get("commitment")
+        by_account = not any(k == ("contract", r["contract_id"]) for (k, _m) in usage)
+        if not months and not usable(com):
+            continue
+        if model in ("seat", "seats", "per seat", "subscription", "flat"):
+            continue
+        row = {"contract_id": r["contract_id"], "account": r["account"], "owner": r["owner"],
+               "renewal_date": r["renewal_date"], "currency": r["currency"] or "", "pricing": "",
+               "commitment": show(com) if com is not None else "", "consumed": "", "consumed_pct": "",
+               "term_elapsed_pct": "", "burn_ratio": "", "daily_rate": "", "projected_run_out": "", "flag": "",
+               "what": ""}
+        through = max(months) if months else None
+        if through is not None and through >= dt.date(as_of.year, as_of.month, 1):
+            through = add_months(dt.date(as_of.year, as_of.month, 1), -1)   # whole months only
+        recent = [m for m in sorted(months) if through and add_months(through, -win) < m <= through]
+        days = sum(cal_mod.monthrange(m.year, m.month)[1] for m in recent)
+        rate_d = sum(months[m] for m in recent) / days if days else None
+        if not usable(com) and not (com and com["status"] == "not found") and "pay" not in model:
+            row["flag"] = why_not(com, "commitment") + " (a blank commitment cell reads as pay as you go)"
+            out.append(row)
+            continue
+        if not usable(com):
+            row["pricing"] = "pay as you go"
+            row["flag"] = "Pay as you go"
+            prev = [m for m in sorted(months) if through and add_months(through, -2 * win) < m <= add_months(through, -win)]
+            trend = ""
+            if prev and recent and sum(months[m] for m in prev):
+                ch = (sum(months[m] for m in recent) / sum(months[m] for m in prev) - 1) * 100
+                trend = f"; the last {win} months are {ch:+.0f}% on the {win} before"
+            row["what"] = f"no commitment to burn: watch the consumption trend{trend}"
+            out.append(row)
+            continue
+        row["pricing"] = "usage commitment"
+        start = f.get("start_date")
+        twins = [x for x in rows if is_open(x) and norm_key(x["account"]) == norm_key(r["account"])
+                 and usable(x["_c"]["fields"].get("commitment"))]
+        if months and by_account and len(twins) > 1:
+            row["flag"] = (f"not assessed: the usage file gives this account's usage, and it has {len(twins)} open "
+                           "contracts with a commitment; add a contract_id column so usage is not counted twice")
+            out.append(row)
+            continue
+        ren = dt.date.fromisoformat(r["renewal_date"]) if r["renewal_date"] else None
+        if not months:
+            row["flag"] = "not assessed: no usage rows for this account"
+        elif not usable(start) or ren is None:
+            row["flag"] = "not assessed: no " + ("start date" if not usable(start) else "renewal date") + \
+                " to place the term"
+        else:
+            st = start["value"]
+            end_through = min(add_months(through, 1) - dt.timedelta(days=1), as_of)
+            used = sum(v for m, v in months.items() if dt.date(st.year, st.month, 1) <= m <= through)
+            term_days, elapsed = (ren - st).days, (end_through - st).days + 1
+            if term_days <= 0 or elapsed <= 0:
+                row["flag"] = "not assessed: the usage does not fall inside the term"
+            else:
+                share_used, share_time = used / com["value"], elapsed / term_days
+                ratio = round(share_used / share_time, 2)
+                row.update({"consumed": round(used, 2), "consumed_pct": round(100 * share_used, 1),
+                            "term_elapsed_pct": round(100 * share_time, 1), "burn_ratio": ratio,
+                            "daily_rate": round(rate_d, 2) if rate_d else ""})
+                run_out = None
+                if used >= com["value"]:
+                    row["flag"] = "Commitment used up"
+                    row["what"] = (f"{round(100 * share_used)}% of the commitment used with "
+                                   f"{round(100 * (1 - share_time))}% of the term left: overage now; open the early "
+                                   "renewal with a bigger commitment")
+                else:
+                    if rate_d:
+                        run_out = end_through + dt.timedelta(days=math.ceil((com["value"] - used) / rate_d))
+                        row["projected_run_out"] = run_out.isoformat()
+                    margin = cfg["burn_runout_margin_days"]
+                    if ratio >= cfg["burn_fast"] or (run_out is not None and (ren - run_out).days > margin):
+                        row["flag"] = "Early renewal"
+                        row["what"] = (f"burn ratio {ratio}" + (f"; at the last {win} months' pace the commitment "
+                                       f"runs out {run_out.isoformat()}, {(ren - run_out).days} days before the "
+                                       "renewal" if run_out is not None and (ren - run_out).days > margin else "") +
+                                       ": open an early renewal with a bigger commitment before it runs out")
+                    elif ratio <= cfg["burn_slow"]:
+                        row["flag"] = "Slow burn"
+                        row["what"] = (f"burn ratio {ratio}: about {round(100 * (1 - min(1, ratio)))}% of the "
+                                       "commitment may go unused; plan adoption now, the renewal may shrink"
+                                       " (check rollover terms)")
+                    else:
+                        row["flag"] = "On pace"
+                        row["what"] = f"burn ratio {ratio}"
+        out.append(row)
+    order = ["Commitment used up", "Early renewal", "Slow burn", "On pace", "Pay as you go"]
+    out.sort(key=lambda x: (order.index(x["flag"]) if x["flag"] in order else len(order), x["renewal_date"] or "9",
+                            x["account"]))
+    return {"status": "assessed" if out else "no open contract has a commitment or usage rows", "rows": out}
 
 
 # ---------------------------------------------------------------- contacts and champions
@@ -1344,14 +1535,23 @@ def at_risk(rows, hl, champ, cfg):
                                      "; ".join(f"{round(v, 2)} {c}" for c, v in sorted(vals.items()))),
                     "currency": next(iter(vals)) if len(vals) == 1 else "",
                     "signals": "; ".join(f"{s} {v}" for s, v in (h["signals"].items() if h else []) if v is not None),
-                    "signals_date": h["as_of"] if h else ""})
+                    "signals_date": h["as_of"] if h else "",
+                    "notice_window": notice_window(first)})
     out.sort(key=lambda x: (x["tier"] != "action", x["days_to_renewal"] == "",
                             x["days_to_renewal"] if x["days_to_renewal"] != "" else 0, x["account"]))
     return out
 
 
 AT_RISK_COLS = ["account", "health_score", "band", "coverage", "reasons", "renewal_date", "days_to_renewal", "bucket",
-                "owner", "annual_value", "currency", "signals", "signals_date", "tier"]
+                "owner", "annual_value", "currency", "signals", "signals_date", "tier", "notice_window"]
+
+
+def notice_window(r):
+    """Whether the customer can still give notice on the soonest renewal (the vendor's save work matters most there)."""
+    if r is None or r["days_to_deadline"] == "":
+        return "not computed" + (f" ({r['deadline_status'].split(':')[0]})" if r and r["deadline_status"] else "")
+    d = r["days_to_deadline"]
+    return f"passed {r['notice_deadline']}" if d < 0 else f"open until {r['notice_deadline']} ({plural(d, 'day')})"
 
 
 # ---------------------------------------------------------------- wilson
@@ -1407,7 +1607,8 @@ def load_movements(path):
                 signs[k].add(amounts[k] > 0)
         out.append({"account": r.get("account", ""), "key": norm_key(r.get("account", "")),
                     "currencies": row_currencies(r), "month": dt.date(m.year, m.month, 1), "starting": start,
-                    **{k: abs(v or 0.0) for k, v in amounts.items()}, "_raw": r["_raw"], "_row": r["_row"]})
+                    **{k: abs(v or 0.0) for k, v in amounts.items()}, "churn_reason": r.get("churn_reason", ""),
+                    "_raw": r["_raw"], "_row": r["_row"]})
     if negative:
         out.notes.append(f"{len(negative)} movement row(s) left out: a negative new, expansion or starting value "
                          "(write decreases as contraction or churn): " + "; ".join(negative[:5]) +
@@ -1687,96 +1888,181 @@ RETENTION_COLS = ["grain", "period", "cohort", "quarters_since", "start", "new",
 
 # ---------------------------------------------------------------- back-test
 
+UNAVOIDABLE = re.compile(r"^\s*U\d\b|\bunavoidable\b|\bacquired\b|\bmerged\b|\bmerger\b|\bbankrupt|"
+                         r"\bclosed down\b|\bout of business\b|\bwent under\b", re.I)
+
+
+def is_unavoidable(reason):
+    """Unavoidable churn: a U-code from the renewal playbook (U1 acquired ... U5 regulatory) or those words."""
+    return bool(reason) and not re.match(r"^\s*A\d\b", reason) and bool(UNAVOIDABLE.search(reason))
+
+
+def auc(pos, neg):
+    """Area under the ROC curve for a risk score where LOWER means riskier: the chance a churned account scored below a
+    renewed one (ties count half). 0.5 is a coin toss, 1.0 is perfect. None without both groups."""
+    if not pos or not neg:
+        return None
+    wins = sum(1.0 if p < n else 0.5 if p == n else 0.0 for p in pos for n in neg)
+    return round(wins / (len(pos) * len(neg)), 2)
+
+
 def backtest(signal_rows, signal_info, moves, cfg, as_of):
-    """Does a red score come before churn in the user's own history? Champion status is current only, so the
-    back-test scores the other signals."""
+    """Does the score separate churned from renewed accounts? The health-score-churn-lift method: for each outcome
+    (a churn, or an account still holding ARR at the end of the movements file) read the band the account held a fixed
+    lead (backtest_lead_days, 120) before it, then compare each band's churn rate with the base rate (lift), count
+    missed churn (green, then churned) and false alarms (red, then stayed), and rank with AUC. The label comes from the
+    result: separates, does not separate, or small sample. Champion status is current only, so it is left out."""
     no = "not tested on your data: "
     if not moves:
         return {"status": no + "no arr_movements file, so there is no churn history to test against"}
     if not signal_info.get("dated"):
         return {"status": no + "the signals have no dates, so no score can be placed before a churn"}
     months, table, names, _ = balances(moves)
-    events = []
+    reasons = defaultdict(dict)
+    for m in moves:
+        if m.get("churn_reason"):
+            reasons[m["key"]][m["month"]] = m["churn_reason"]
+    lead = cfg["backtest_lead_days"]
+    last_end = add_months(months[-1], 1) - dt.timedelta(days=1)
+    first_arr = {}
     for k, row in table.items():
+        for m in months:
+            b, mv, e = row[m]
+            if (b or 0) > 0.005 or (e or 0) > 0.005:
+                first_arr[k] = None if m == months[0] and (b or 0) > 0.005 else m   # None: held ARR at the file start
+                break
+    outcomes, unavoidable = [], 0
+    for k, row in table.items():
+        churned = False
         for m in months:
             b, _, e = row[m]
             if b is not None and b > 0.005 and e is not None and e <= 0.005:
-                events.append((k, m))
-    if not events:
+                churned = True
+                if is_unavoidable(reasons[k].get(m, "")):
+                    unavoidable += 1
+                else:
+                    outcomes.append((k, m, True))
+        _, _, e = row[months[-1]]
+        if not churned and e is not None and e > 0.005:
+            outcomes.append((k, last_end, False))
+    events = sum(1 for o in outcomes if o[2])
+    if not events and not unavoidable:
         return {"status": no + "no churn in arr_movements"}
-    h = cfg["backtest_horizon_months"]
     snaps = defaultdict(list)
     for r in signal_rows:
         if r["_date"] is None or r["_date"] > as_of:
             continue
         sc = signal_scores(r, cfg)
         score, cov, band = combine(sc, cfg)
-        snaps[norm_key(r.get("account", ""))].append((r["_date"], band, score))
+        snaps[norm_key(r.get("account", ""))].append((r["_date"], band, score, sc.get("usage")))
     for v in snaps.values():
-        v.sort()
+        v.sort(key=lambda x: x[0])
     small = cfg["small_sample"]
-    hits = evaluated = unscored = earlier = 0
-    for k, m in events:
-        before = [s for s in snaps.get(k, []) if add_months(m, -h) <= s[0] < m]
-        if not before:
-            unscored += 1
+    tested, unscored_churn, unscored_stay, too_new = [], 0, 0, 0
+    for k, when, churned in outcomes:
+        point = when - dt.timedelta(days=lead)
+        start = first_arr.get(k)
+        if start is not None and add_months(start, cfg["backtest_min_tenure_months"]) > point:
+            too_new += 1
             continue
-        evaluated += 1
-        hits += before[-1][1] == "Red"
-        earlier += before[-1][1] != "Red" and any(s[1] == "Red" for s in before)
-    if not evaluated:
-        return {"status": f"not confirmed on your data: none of the {len(events)} churns has a score dated in the {h} "
-                          "months before it", "horizon_months": h, "churn_events": len(events), "churns_scored": 0,
-                "unscored_churns": unscored}
-    last_end = add_months(months[-1], 1) - dt.timedelta(days=1)
-    churn_month = defaultdict(list)
-    for k, m in events:
-        churn_month[k].append(m)
-
-    def churned_after(k, d):
-        return any(d < m <= add_months(d, h) for m in churn_month.get(k, []))
-
-    red_x = red_n = recent = recent_churned = 0
-    for k, ss in snaps.items():
-        reds = [s for s in ss if s[1] == "Red"]
-        if k not in table or not reds:
+        near = [x for x in snaps.get(k, []) if point - dt.timedelta(days=92) < x[0] <= point]
+        if not near:
+            unscored_churn += churned
+            unscored_stay += not churned
             continue
-        if add_months(reds[0][0], h) > last_end:   # not h months observed after it yet
-            recent += 1
-            recent_churned += churned_after(k, reds[0][0])
-            continue
-        red_n += 1
-        red_x += churned_after(k, reds[0][0])
-    status = "validated" if 2 * evaluated >= len(events) else (
-        f"partly tested: only {evaluated} of {len(events)} churns could be scored (fewer than half), so the score is "
-        "not confirmed on your data")
-    return {"status": status, "horizon_months": h, "churn_events": len(events), "churns_scored": evaluated,
-            "unscored_churns": unscored, "hit_rate": rate(hits, evaluated, small), "precision": rate(red_x, red_n, small),
-            "red_earlier_not_last": earlier, "red_too_recent": recent, "red_too_recent_churned": recent_churned}
+        tested.append({"account": names[k], "churned": churned, "band": near[-1][1], "score": near[-1][2],
+                       "usage": near[-1][3], "snapshot": near[-1][0].isoformat()})
+    base = {"retired": [RETIRED[k] for k in RETIRED if k in cfg],
+            "file_months": [months[0].strftime("%Y-%m"), months[-1].strftime("%Y-%m")],
+            "lead_days": lead, "churn_events": events, "unscored_churns": unscored_churn,
+            "unscored_renewed": unscored_stay, "excluded_new": too_new, "excluded_unavoidable": unavoidable,
+            "auc_bar": cfg["backtest_auc_bar"], "min_churns": cfg["backtest_min_churns"], "min_accounts": small}
+    churned_tested = sum(t["churned"] for t in tested)
+    base["churns_scored"] = churned_tested
+    if not churned_tested:
+        return {**base, "status": f"not confirmed on your data: none of the {events} churns has a score dated about "
+                                  f"{lead} days before it", "accounts_tested": len(tested), "churned_tested": 0}
+    banded = [t for t in tested if t["band"] in ("Green", "Yellow", "Red")]
+    n, c = len(banded), sum(t["churned"] for t in banded)
+    overall = c / n if n else None
+    lift = {}
+    for band in ("Green", "Yellow", "Red"):
+        g = [t for t in banded if t["band"] == band]
+        x = sum(t["churned"] for t in g)
+        r = x / len(g) if g else None
+        lift[band] = {"accounts": len(g), "churned": x, "churn_rate": rate(x, len(g), small),
+                      "lift": round(r / overall, 2) if g and overall else None,
+                      "share_of_churn": round(100 * x / c, 1) if c else None}
+    score_auc = auc([t["score"] for t in banded if t["churned"]], [t["score"] for t in banded if not t["churned"]])
+    usage = [t for t in tested if t["usage"] is not None]
+    usage_auc = auc([t["usage"] for t in usage if t["churned"]], [t["usage"] for t in usage if not t["churned"]])
+    red, green = lift["Red"]["lift"], lift["Green"]["lift"]
+    if c < cfg["backtest_min_churns"] or n < small:
+        verdict = "small sample"
+    elif red is not None and red > 1 and green is not None and green < 1 and score_auc is not None \
+            and score_auc >= cfg["backtest_auc_bar"]:
+        verdict = "separates"
+    else:
+        verdict = "does not separate"
+    if 2 * churned_tested < events:
+        status = (f"partly tested: only {churned_tested} of {events} churns could be scored (fewer than half), so the "
+                  f"score is not confirmed on your data; {verdict}")
+    else:
+        status = f"tested: {verdict}"
+    return {**base, "status": status, "verdict": verdict, "accounts_tested": n, "churned_tested": c,
+            "base_rate": rate(c, n, small), "lift": lift, "auc": score_auc, "usage_auc": usage_auc,
+            "missed_churn": sum(1 for t in banded if t["churned"] and t["band"] == "Green"),
+            "false_alarms": sum(1 for t in banded if not t["churned"] and t["band"] == "Red"),
+            "no_band": len(tested) - n}
 
 
 def backtest_text(bt):
-    """The back-test line. Each rate names where it starts, since the two read the history from opposite ends."""
-    h = bt["horizon_months"]
-    t = (f"Back-test on your history ({h}-month horizon): {bt['churn_events']} churns: {bt['churns_scored']} scored, "
-         f"{bt['unscored_churns']} could not be scored (no score dated in the {h} months before the churn). "
-         f"Churns whose latest score before the churn was red: {rate_text(bt['hit_rate'])}; accounts that turned red, "
-         f"with {h} months observed after their first red score, and churned within those {h} months: "
-         f"{rate_text(bt['precision'])}.")
-    r, rc = bt.get("red_too_recent") or 0, bt.get("red_too_recent_churned") or 0
-    if r:
-        t += (f" {plural(r, 'account')} turned red too recently to count there" +
-              (f" ({rc} of them {'has' if rc == 1 else 'have'} churned since)." if rc else "."))
-    n = bt.get("red_earlier_not_last") or 0
-    if n:
-        t += (f" The first rate leaves out {plural(n, 'churned account')} that {'was' if n == 1 else 'were'} red "
-              f"earlier in the {h} months but no longer red at {'its' if n == 1 else 'their'} last score before the "
-              "churn.")
+    """The back-test paragraph: counts, the lift table in words, AUC against the bar, the usage-only baseline, and the
+    verdict the numbers give."""
+    note = "".join(f" Note: {r}." for r in bt.get("retired", []))
+    if "lift" not in bt:
+        return f"Back-test: {bt['status']}." + note
+    lead = bt["lead_days"]
+    t = (f"Back-test on your history (each account's band {lead} days before its outcome: a churn, or still holding "
+         f"ARR at the end of the movements file): {bt['accounts_tested']} accounts tested, {bt['churned_tested']} "
+         f"churned; base rate {rate_text(bt['base_rate'])}, counting churns from {bt['file_months'][0]} to "
+         f"{bt['file_months'][1]} (a longer file gives a higher base rate).")
+    for band in ("Red", "Yellow", "Green"):
+        x = bt["lift"][band]
+        if x["accounts"] and x["lift"] is not None:
+            t += (f" {band}: {x['churned']} of {x['accounts']} churned ({x['churn_rate']['pct']}%, lift "
+                  f"{x['lift']:.2f}, {x['share_of_churn']}% of all churn).")
+    t += (f" Missed churn (green at that snapshot, then churned): {bt['missed_churn']}; false alarms (red at that "
+          f"snapshot, then stayed; not every account that was ever red): {bt['false_alarms']}.")
+    if bt["auc"] is not None:
+        t += (f" AUC {bt['auc']:.2f} (0.5 is a coin toss; about {bt['auc_bar']} or more is useful, a practitioner "
+              "bar from simulated data).")
+    if bt.get("usage_auc") is not None:
+        t += f" The usage trend alone (logins this 30 days vs the last) scores AUC {bt['usage_auc']:.2f}"
+        t += (": it does as well as the score, so use the simpler rule or rework the weights."
+              if bt["auc"] is not None and bt["usage_auc"] >= bt["auc"] else ".")
+    skipped = []
+    if bt["excluded_unavoidable"]:
+        skipped.append(f"{plural(bt['excluded_unavoidable'], 'unavoidable churn')} (U-codes, acquired, closed down)")
+    if bt["excluded_new"]:
+        skipped.append(f"{plural(bt['excluded_new'], 'account')} too new to score")
+    if bt["unscored_churns"] or bt["unscored_renewed"]:
+        skipped.append(f"{bt['unscored_churns'] + bt['unscored_renewed']} with no score dated about {lead} days "
+                       f"before the outcome ({bt['unscored_churns']} of them churned)")
+    if skipped:
+        t += " Left out: " + "; ".join(skipped) + "."
+    verdict = {"separates": "separates: red accounts churned more often than the base rate, green less, and the "
+                            "ranking clears the AUC bar",
+               "does not separate": "does not separate: treat the weights as a starting point and recalibrate them on "
+                                    "this history before acting on the bands",
+               "small sample": f"small sample: fewer than {bt['min_churns']} churns or {bt['min_accounts']} accounts tested, so the "
+                               "figures are too uncertain to call; review each churned account against its score "
+                               "history instead"}[bt["verdict"]]
+    t += f" Verdict: {verdict}."
+    if bt["status"].startswith("partly"):
+        t += f" Only {bt['churns_scored']} of {bt['churn_events']} churns could be scored, so this is partly tested."
     t += " Champion status is current only, so the back-test leaves it out."
-    if bt["status"] != "validated":
-        t += (" Fewer than half the churns could be scored, so the score is not confirmed on your data: treat it as "
-              "a starting point.")
-    return t
+    return t + note
 
 
 # ---------------------------------------------------------------- output helpers
@@ -1907,6 +2193,7 @@ def main(argv=None):
     ap.add_argument("--arr-movements")
     ap.add_argument("--signals", help="usage and health signals per account, optionally dated")
     ap.add_argument("--contacts", help="champion and sponsor contacts with last activity and whether they left")
+    ap.add_argument("--usage", help="metered usage per account (or contract) and month, for commitment burn")
     ap.add_argument("--as-of")
     ap.add_argument("--config")
     ap.add_argument("--prep", action="store_true", help="profile the files and propose a config, then stop")
@@ -1948,7 +2235,7 @@ def run(a):
     problem = check_config(cfg)
     if problem:
         raise InputError(f"config: {problem}")
-    for p in (a.contracts, a.arr_movements, a.signals, a.contacts):
+    for p in (a.contracts, a.arr_movements, a.signals, a.contacts, getattr(a, "usage", None)):
         if p and not os.path.isfile(p):
             raise InputError(f"{os.path.basename(p)}: file not found")
     if a.prep:
@@ -2024,6 +2311,14 @@ def run(a):
         bt = backtest(sig, sig_info, moves, cfg, as_of)
     else:
         bt = {"status": "not tested on your data: no signals file, so there is no score to test"}
+    usage = None
+    if getattr(a, "usage", None):
+        usage, info = load_usage(a.usage)
+        inputs["usage"] = {k: v for k, v in info.items() if k != "raw"}
+        raw.append((info["file"], info["raw"]))
+    ub = usage_burn(rows, usage, as_of, cfg)
+    if usage is None and any(usable(r["_c"]["fields"].get("commitment")) for r in rows if is_open(r)):
+        ub["status"] = "not assessed: contracts carry a commitment but no usage file was given (--usage)"
     conf = conflicts(contracts)
     flagged = instruction_like(raw, docs)
     os.makedirs(a.out, exist_ok=True)
@@ -2031,10 +2326,18 @@ def run(a):
     write_csv(os.path.join(a.out, "at_risk.csv"), risk, AT_RISK_COLS)
     write_csv(os.path.join(a.out, "uplift.csv"), up["rows"], UPLIFT_COLS)
     write_csv(os.path.join(a.out, "retention.csv"), ret["rows"], RETENTION_COLS)
+    if ub["rows"]:
+        write_csv(os.path.join(a.out, "usage_burn.csv"), ub["rows"], USAGE_COLS)
     summary = build_summary(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged, cfg)
+    summary["usage"] = {"status": ub["status"],
+                        **{k: ids([x for x in ub["rows"] if x["flag"] == f]) for k, f in (
+                            ("used_up", "Commitment used up"), ("early_renewal", "Early renewal"),
+                            ("slow_burn", "Slow burn"), ("on_pace", "On pace"), ("pay_as_you_go", "Pay as you go"))},
+                        "burn_fast": cfg["burn_fast"], "burn_slow": cfg["burn_slow"],
+                        "window_months": cfg["burn_window_months"]}
     with open(os.path.join(a.out, "renewals_summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=1, default=str)
-    text = report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged, contracts, cfg)
+    text = report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged, contracts, cfg, ub)
     keep = {x for r in rows for x in (r["account"], r["contract_id"], r["owner"]) if x}
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(line if line.startswith("#") else NAMES.text(line, keep) for line in text) + "\n")
@@ -2079,12 +2382,15 @@ def build_summary(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, f
                       "not_found": sum(r["deadline_status"].startswith("not found") for r in rows),
                       "not_assessed": sum(r["deadline_status"].startswith("not assessed") for r in rows)},
         "uplift": {"over_cap": by_flag.get("Over cap", []), "not_applied": by_flag.get("Uplift not applied", []),
+                   "below_escalator": by_flag.get("Below escalator", []),
                    "within_cap": by_flag.get("Within cap", []),
                    "not_assessed": sum(1 for u in up["rows"] if u["flag"] not in ("Over cap", "Uplift not applied",
-                                                                                  "Within cap"))},
+                                                                                  "Within cap", "Below escalator"))},
         "at_risk": ids(risk, "account"),
         "at_risk_action": ids([r for r in risk if r["tier"] == "action"], "account"),
         "watch_list": ids([r for r in risk if r["tier"] == "watch"], "account"),
+        "at_risk_notice_open": ids([r for r in risk if r["tier"] == "action" and
+                                    r["notice_window"].startswith("open")], "account"),
         "champion_flags": [{"account": f["account"], "contact": f["contact"], "flag": f["flag"]}
                            for f in (champ or {}).get("flags", [])],
         "health": {"accounts_scored": sum(1 for h in hl.values() if h["score"] is not None),
@@ -2105,7 +2411,7 @@ def plural(n, word, many=None):
     return f"{n} {word if n == 1 else (many or word + 's')}"
 
 
-def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged, contracts, cfg):
+def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged, contracts, cfg, ub=None):
     L = ["# Renewals", "",
          f"As of {as_of.isoformat()}. Read-only: nothing was changed in any system and no one was contacted.", ""]
     srcs = ", ".join(f"{k} ({v.get('file') or v.get('folder')}, {v.get('rows', v.get('documents'))} "
@@ -2180,19 +2486,19 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
            if w.get("champion") and tot - w["champion"] == 100 else "") +
           " Green 80+, Yellow 60-79, Red under 60 [pack default]. Listed: red, or a champion or sponsor who left or went "
           f"quiet for more than {cfg['champion_inactive_days']} days [pack default].", ""]
-    if "hit_rate" in bt:
-        L.append(backtest_text(bt))
-    else:
-        L.append(f"Back-test: {bt['status']}.")
+    L.append(backtest_text(bt))
     L.append("")
     if action:
         L.append(f"Needing action ({len(action)}): of the listed accounts, those that are red or yellow, lost a champion "
                  "or sponsor, or show two kinds of signal (a quiet champion plus a single signal scoring under "
-                 f"{fmt_value(cfg['health_red'])}); soonest renewal first.")
+                 f"{fmt_value(cfg['health_red'])}); soonest renewal first. Notice window, read as the vendor: while it "
+                 "is open the customer can still give notice, so the save work is most urgent there; once it has "
+                 "passed, an auto-renewing contract renews unless its own terms say otherwise.")
         L.append("")
-        L += table(["Account", "Score", "Band", "Reasons", "Renewal", "Bucket", "Annual value"],
+        L += table(["Account", "Score", "Band", "Reasons", "Renewal", "Bucket", "Notice window", "Annual value"],
                    [[r["account"], r["health_score"] if r["health_score"] != "" else "-", r["band"], r["reasons"],
-                     r["renewal_date"] or "-", r["bucket"] or "-", money(r["annual_value"], r["currency"])]
+                     r["renewal_date"] or "-", r["bucket"] or "-", r["notice_window"],
+                     money(r["annual_value"], r["currency"])]
                     for r in action])
     elif watch:
         L.append("No account needs action now.")
@@ -2259,18 +2565,23 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
     L.append("")
     # 6. uplift
     L += ["## Uplift", ""]
-    flagged_up = [u for u in up["rows"] if u["flag"] in ("Over cap", "Uplift not applied", "Within cap")]
+    order = ["Over cap", "Below escalator", "Uplift not applied", "Within cap"]
+    flagged_up = [u for u in up["rows"] if u["flag"] in order]
     if flagged_up:
-        L += table(["Flag", "Account", "Contract", "Annual value", "Planned", "Uplift", "Cap", "Over cap by",
-                    "Cap allows"],
+        L += ["A cap is a ceiling (the most the price may rise); an escalator is a required increase. Below escalator: "
+              "the planned price is under what the contract already requires.", ""]
+        L += table(["Flag", "Account", "Contract", "Annual value", "Planned", "Uplift", "Cap", "Escalator",
+                    "Over cap by", "Short of escalator by", "Cap allows"],
                    [[u["flag"], u["account"], u["contract_id"], money(u["annual_value"], u["currency"]),
-                     money(u["renewal_price"], u["currency"]), f"{u['uplift_pct']}%", f"{u['uplift_cap_pct']}%",
+                     money(u["renewal_price"], u["currency"]), f"{u['uplift_pct']}%",
+                     f"{u['uplift_cap_pct']}%" if isinstance(u["uplift_cap_pct"], (int, float)) else "-",
+                     f"{fmt_value(u['escalator_pct'])}%" if u["escalator_pct"] != "" else "-",
                      money(u["over_cap_amount"], u["currency"]) if u["over_cap_amount"] != "" else "-",
+                     money(u["short_of_escalator_amount"], u["currency"]) if u["short_of_escalator_amount"] != "" else "-",
                      money(u["allowed_uplift_amount"], u["currency"]) if u["allowed_uplift_amount"] != "" else "-"]
-                    for u in sorted(flagged_up, key=lambda u: (["Over cap", "Uplift not applied", "Within cap"]
-                                                              .index(u["flag"]), u["account"]))])
+                    for u in sorted(flagged_up, key=lambda u: (order.index(u["flag"]), u["account"]))])
     else:
-        L.append("No contract has both a planned renewal price and an uplift cap to compare.")
+        L.append("No contract has both a planned renewal price and an uplift cap or escalator to compare.")
     rest = Counter(u["flag"].split(" (")[0] for u in up["rows"] if u not in flagged_up)
     if rest:
         L += ["", "Not compared: " + "; ".join(f"{k} ({n})" for k, n in sorted(rest.items())) + "."]
@@ -2289,6 +2600,26 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
     else:
         L.append("No open contract has both a renewal date and an annual value.")
     L.append("")
+    # 6b. usage commitments
+    if ub and (ub["rows"] or ub["status"].startswith("not assessed: contracts")):
+        L += ["## Usage commitments", "",
+              "Burn ratio = (consumed / committed) / (days elapsed / days in term); above 1 the commitment runs out "
+              f"before the term ends. Early renewal: ratio {fmt_value(cfg['burn_fast'])} or more, or a run-out date "
+              f"(at the last {cfg['burn_window_months']} months' pace) before the renewal; Slow burn: "
+              f"{fmt_value(cfg['burn_slow'])} or less [pack default thresholds; formula from the commitment-burn-rate "
+              "working definition]. Pay-as-you-go accounts have no commitment to burn.", ""]
+        if ub["rows"]:
+            L += table(["Flag", "Account", "Contract", "Renewal", "Commitment", "Used", "Term elapsed", "Burn ratio",
+                        "Runs out", "What"],
+                       [[u["flag"], u["account"], u["contract_id"], u["renewal_date"] or "-",
+                         money(u["commitment"], u["currency"]) if isinstance(u["commitment"], (int, float)) else "-",
+                         f"{u['consumed_pct']}%" if u["consumed_pct"] != "" else "-",
+                         f"{u['term_elapsed_pct']}%" if u["term_elapsed_pct"] != "" else "-",
+                         u["burn_ratio"] if u["burn_ratio"] != "" else "-", u["projected_run_out"] or "-", u["what"]]
+                        for u in ub["rows"]])
+        else:
+            L.append(ub["status"].capitalize() + ".")
+        L.append("")
     # 7. watch list
     if watch:
         L += ["## Watch list", "",

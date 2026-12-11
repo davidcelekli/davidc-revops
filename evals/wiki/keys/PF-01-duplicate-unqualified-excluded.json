@@ -1,0 +1,59 @@
+{
+ "id": "PF-01-duplicate-unqualified-excluded",
+ "skill": "revops-pipeline-forecast",
+ "kind": "target",
+ "polarity": "value",
+ "expected": "Win rate 50% (6 won of 12 won+lost). The 6 Duplicate/Unqualified records are left out of the win rate (not counted as losses) and are not open pipeline.",
+ "derivation": "opportunity-win-rate, Formula: common form won / (won + lost); 'Exclusions: leave out only records that were never real deals (duplicates, vendors pitching you, junk), through end stages such as \"unqualified\" or \"duplicate\" rather than a loss reason' (gitlab: GitLab Handbook, Go to market; operator: operator interviews). 6 / (6 + 6) = 0.50. Counting them as losses would give 6/18 = 0.33.",
+ "wiki": [
+  {
+   "page": "metrics/opportunity-win-rate.md",
+   "sources": [
+    "gitlab",
+    "operator",
+    "dream",
+    "kderail"
+   ]
+  },
+  {
+   "page": "templates/opportunity-stage-definitions.md",
+   "sources": [
+    "gitlab"
+   ]
+  }
+ ],
+ "gap_p0": "pipeline-forecast P0 3: treat Duplicate/Unqualified as exclusions, not losses",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "json",
+   "file": "pipeline_summary.json",
+   "path": "win_rate.narrow",
+   "op": "approx",
+   "value": 0.5,
+   "tol": 0.005,
+   "why": "6/(6+6)"
+  },
+  {
+   "type": "json",
+   "file": "pipeline_summary.json",
+   "path": "win_rate.lost",
+   "op": "eq",
+   "value": 6,
+   "why": "duplicates and unqualified are not losses"
+  },
+  {
+   "type": "json",
+   "file": "pipeline_summary.json",
+   "path": "coverage.current.open_pipeline",
+   "op": "approx",
+   "value": 200000,
+   "tol": 1,
+   "why": "excluded records are not open pipeline either"
+  }
+ ]
+}

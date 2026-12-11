@@ -1,0 +1,6 @@
+{
+ "id": "MP-04-channels-on-quality-not-volume",
+ "skill": "revops-marketing-performance",
+ "title": "Paid social brings 300 leads, partner referral 20; partner wins twice as often at three times the value",
+ "command": "{py} {skill}/scripts/marketing_performance.py --opportunities {input}/opportunities.csv --leads {input}/leads.csv --config {input}/config.json --as-of 2026-12-01 --out {out}"
+}

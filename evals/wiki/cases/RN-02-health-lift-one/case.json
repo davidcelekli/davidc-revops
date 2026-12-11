@@ -1,0 +1,6 @@
+{
+ "id": "RN-02-health-lift-one",
+ "skill": "revops-renewals",
+ "title": "Health back-test where red accounts churn at the base rate",
+ "command": "{py} {skill}/scripts/renewals.py --contracts {input}/contracts.csv --arr-movements {input}/arr_movements.csv --signals {input}/signals.csv --as-of 2026-10-31 --out {out}"
+}

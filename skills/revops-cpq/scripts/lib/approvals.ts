@@ -2,6 +2,7 @@ import type { Approved, Quote } from "./types.ts";
 import type { Approval, Priced } from "./engine.ts";
 import { approvalCovers } from "./engine.ts";
 import { canonicalJson, sha256 } from "./esign.ts";
+import { approverRank } from "./ranks.ts";
 
 /**
  * Approvals bound to what they saw. A quote's content hash is the SHA-256 of the canonical JSON of what sets its money
@@ -11,9 +12,15 @@ import { canonicalJson, sha256 } from "./esign.ts";
  * the same; one with `expires_on` holds only for a quote starting on or before that day. A stale approval releases nothing.
  */
 
+const usageTerms = (quote: Quote) => quote.years.flatMap((year) => year.lines.filter((line) => line.overage_unit_price !== undefined || line.unused_commitment !== undefined)
+  .map((line) => ({ year: year.key, sku: line.sku, overage_unit_price: line.overage_unit_price ?? null, unused_commitment: line.unused_commitment ?? null })));
+
 export function quoteHash(quote: Quote, priced: Priced): string {
   return sha256(canonicalJson({
     currency: quote.currency, term_months: quote.term_months, start_on: quote.start_on, customer: quote.customer, special_terms: quote.special_terms,
+    // usage terms bind too, only when a quote has any, so the hash of every other quote is unchanged
+    ...(usageTerms(quote).length === 0 ? {} : { usage_terms: usageTerms(quote) }),
+    ...(quote.renewal_uplift_percent === undefined ? {} : { renewal_uplift_percent: quote.renewal_uplift_percent }),
     years: priced.years.map((year) => ({ key: year.key, label: year.label, period: year.period, months: year.months, net_minor: year.net_minor, lines: year.lines.map((one) => ({ line: one.line, list_minor: one.list_minor, discount_minor: one.discount_minor, total_minor: one.total_minor })) })),
     totals: priced.totals,
   }));
@@ -29,6 +36,19 @@ export function bindingProblem(given: Approved, hash: string, startOn: string | 
   return null;
 }
 
+/** Why an approval that matches cannot release this need: its approver ranks below the one the limit names. */
+export function rankProblem(given: Approved, need: Approval): string | null {
+  if (need.approver === undefined || need.basis === "special_term" || need.basis === "custom_line") return null;
+  // A limit naming a title with no rank releases nothing: fail closed, and say why.
+  const needed = approverRank(need.approver);
+  if (needed === null) return `the limit names "${need.approver}", which has no rank; name a title such as Manager, Director, VP Sales, CRO, CFO or CEO in the rule`;
+  const title = given.role ?? given.by;
+  const got = approverRank(title);
+  if (got === null) return `approver not recognised: "${title}" has no rank; give the approver's title as role (this discount needs ${need.approver})`;
+  if (got < needed) return `"${title}" ranks below the approver this discount needs: it needs ${need.approver}`;
+  return null;
+}
+
 export interface Refused { year: string; sku: string; discount_percent: string; by: string; reason: string }
 export interface ApprovalCheck { quote_hash: string; pending: Approval[]; refused: Refused[] }
 
@@ -37,19 +57,21 @@ export function checkApprovals(quote: Quote, priced: Priced): ApprovalCheck {
   const hash = quoteHash(quote, priced);
   const refused: Refused[] = [];
   for (const given of quote.approved) {
-    if (!priced.approvals.some((need) => approvalCovers(given, need))) continue;
-    const reason = bindingProblem(given, hash, quote.start_on);
+    const need = priced.approvals.find((one) => approvalCovers(given, one));
+    if (need === undefined) continue;
+    const reason = bindingProblem(given, hash, quote.start_on) ?? rankProblem(given, need);
     if (reason !== null) refused.push({ year: given.year, sku: given.sku, discount_percent: given.discount_percent, by: given.by, reason });
   }
-  const holds = (given: Approved, need: Approval) => approvalCovers(given, need) && bindingProblem(given, hash, quote.start_on) === null;
+  const holds = (given: Approved, need: Approval) => approvalCovers(given, need) && bindingProblem(given, hash, quote.start_on) === null && rankProblem(given, need) === null;
   return { quote_hash: hash, pending: priced.approvals.filter((need) => !quote.approved.some((given) => holds(given, need))), refused };
 }
 
 /** The approval that holds for a discount, if any, and one that matches it but was refused. */
 export function approvalFor(quote: Quote, need: Approval, hash: string): { held?: Approved; refused?: { given: Approved; reason: string } } {
   const matching = quote.approved.filter((given) => approvalCovers(given, need));
-  const held = matching.find((given) => bindingProblem(given, hash, quote.start_on) === null);
+  const problem = (given: Approved) => bindingProblem(given, hash, quote.start_on) ?? rankProblem(given, need);
+  const held = matching.find((given) => problem(given) === null);
   if (held !== undefined) return { held };
   const first = matching[0];
-  return first === undefined ? {} : { refused: { given: first, reason: bindingProblem(first, hash, quote.start_on)! } };
+  return first === undefined ? {} : { refused: { given: first, reason: problem(first)! } };
 }

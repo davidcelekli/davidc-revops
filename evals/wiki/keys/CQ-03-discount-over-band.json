@@ -1,0 +1,43 @@
+{
+ "id": "CQ-03-discount-over-band",
+ "skill": "revops-cpq",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "Status 'needs_approval' with two pending approvals (LP-1 and FM-2 at 25% over 20%).",
+ "derivation": "discount-approval-matrix band A: 0 to the rep's limit needs no approval; above it needs the next approver. The stated rep limit is 20% (the case's own policy edge), so 25% on each line needs approval; per-line bands are allowed ('per line or blended, say which').",
+ "wiki": [
+  {
+   "page": "templates/discount-approval-matrix.md",
+   "sources": [
+    "gitorder",
+    "gitdd"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "json",
+   "file": "priced_quote.json",
+   "path": "status",
+   "op": "eq",
+   "value": "needs_approval"
+  },
+  {
+   "type": "json",
+   "file": "priced_quote.json",
+   "path": "approvals_pending[sku=LP-1].max_percent",
+   "op": "approx",
+   "value": 20,
+   "tol": 0.01
+  },
+  {
+   "type": "json",
+   "file": "priced_quote.json",
+   "path": "approvals_pending[sku=FM-2].max_percent",
+   "op": "approx",
+   "value": 20,
+   "tol": 0.01
+  }
+ ]
+}

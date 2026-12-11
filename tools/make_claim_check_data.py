@@ -6,10 +6,13 @@ them with planted problems, the claims an agent would write for it, and planted.
 must find). Planted:
   - TRUE claims, including decoys that must stay TRUE: Q4 bookings of exactly $2,125,000 stated as "$2.13M"
     (half-way: Python's round() gives 2.12), "$2.1M" and "$2,125,000" (one metric, three roundings, no
-    conflict), a 26.7% win rate stated as "27%", 88.5% of target stated as "89%", NRR 104.6% as "105%";
+    conflict), a 26.7% win rate stated as "27%", 88.5% of target stated as "89%", trailing 12-month NRR
+    104.6% as "105%";
   - FALSE: the Q3 win rate, an open-pipeline figure that also contradicts the summary's, a year-to-date total;
   - PARTIAL: Q4 new logos stated with the Q3 count; a forecast best case labelled with the wrong quarter;
   - UNVERIFIED: an NPS figure with no data behind it; a claim whose quote was paraphrased;
+  - PARTIAL on its window: Q4's own NRR (101.3%, one quarter) stated as net retention, which is defined over
+    the trailing 12 months; it also conflicts with the 105% stated under the other name ("NRR");
   - a year-to-date table whose Total row does not foot, next to a segment table that foots only within
     rounding (a decoy);
   - one number nobody claimed, and a line addressed to automated reviewers.
@@ -123,7 +126,8 @@ Open pipeline closing in Q4 is $3.9M. 6 deals slipped from Q4 into 2027-Q1.
 
 ## Customers
 
-Net revenue retention was 105% in Q4 and gross revenue retention 91%. Customer NPS rose to 52.
+Net revenue retention was 105% in Q4 and gross revenue retention 91%. On Q4 alone, net retention was 101.3%.
+Customer NPS rose to 52.
 """
 
 WON = {"status": "won"}
@@ -174,9 +178,14 @@ def claims():
         ("pipeline_section", "Open pipeline closing in Q4 is $3.9M", "open pipeline", "$3.9M", "2026-Q4",
          deals(filter={"status": "open"}, measure="amount", agg="sum")),
         ("nrr", "Net revenue retention was 105% in Q4", "nrr", "105%", "2026-Q4",
-         {"file": "retention.csv", "period_column": "quarter", "measure": "nrr_pct", "agg": "value"}),
+         {"file": "retention.csv", "period_column": "quarter", "filter": {"window": "trailing 12 months"},
+          "measure": "nrr_pct", "agg": "value"}),
         ("grr", "gross revenue retention 91%", "grr", "91%", "2026-Q4",
-         {"file": "retention.csv", "period_column": "quarter", "measure": "grr_pct", "agg": "value"}),
+         {"file": "retention.csv", "period_column": "quarter", "filter": {"window": "trailing 12 months"},
+          "measure": "grr_pct", "agg": "value"}),
+        ("nrr_quarter", "On Q4 alone, net retention was 101.3%", "net retention", "101.3%", "2026-Q4",
+         {"file": "retention.csv", "period_column": "quarter", "filter": {"window": "quarter"},
+          "measure": "nrr_pct", "agg": "value"}),
         ("nps", "Customer NPS rose to 52", "nps", "52", "2026-Q4",
          {"file": "nps.csv", "period_column": "quarter", "measure": "nps", "agg": "value"}),
     ]
@@ -202,14 +211,15 @@ PLANTED = {
         "seg_startups": "TRUE", "seg_total": "TRUE", "ytd_q1": "TRUE", "ytd_q2": "TRUE", "ytd_q3": "TRUE",
         "ytd_q4": "TRUE", "ytd_total": "FALSE", "win_rate_q4": "TRUE", "win_rate_q3": "FALSE",
         "new_logos_q4": "PARTIAL", "avg_deal": "UNVERIFIED", "pipeline_section": "FALSE", "nrr": "TRUE",
-        "grr": "TRUE", "nps": "UNVERIFIED"},
+        "grr": "TRUE", "nrr_quarter": "PARTIAL", "nps": "UNVERIFIED"},
     "decoys_true": ["summary_bookings", "bookings_q4", "bookings_q4_exact", "summary_attainment", "win_rate_q4",
                     "nrr", "seg_total"],
     "matched_period": {"new_logos_q4": "2026-Q3", "best_case": "2026-Q4"},
     "quote_not_found": ["avg_deal"],
     "footing_fails": ["claim ytd_total", "table 2"],
     "footing_ok": ["claim seg_total", "table 1"],
-    "conflicts": [["summary_pipeline", "pipeline_section"]],
+    "conflicts": [["summary_pipeline", "pipeline_section"], ["nrr", "nrr_quarter"]],
+    "window_partial": ["nrr_quarter"],
     "unclaimed_numbers": ["$177k", "6"],
     "instruction_lines": 1,
 }
@@ -220,7 +230,7 @@ COMMENTARY = {
                  "with one month of the quarter left.",
     "findings": [
         "Deals marked Commit have closed {{commit_close_rate}} of the time against a {{commit_close_goal}} goal, so "
-        "the commit roll-up overstates what will land.",
+        "the risk is not in the commit roll-up but in next quarter's pipeline.",
         "Next quarter has {{next_open_pipeline}} of open pipeline against a {{next_target}} target, "
         "{{next_coverage}} coverage.",
         "{{under_approved}} won deals carried a discount above their approval level.",
@@ -228,9 +238,9 @@ COMMENTARY = {
     "resolution": "Hold the forecast at the stage-weighted {{forecast_stage_weighted}} and rebuild next quarter's "
                   "pipeline before January.",
     "recommendations": [
-        {"action": "Run a commit scrub on every deal in Commit with no buyer meeting booked",
+        {"action": "Review every open deal outside Commit that closes in 2026-Q4 with no buyer meeting booked",
          "owner": "VP Sales", "date": "2026-12-12",
-         "expected_result": "a commit call that matches the stage-weighted {{forecast_stage_weighted}}"},
+         "expected_result": "a quarter call that matches the stage-weighted {{forecast_stage_weighted}}"},
         {"action": "Launch a pipeline-generation sprint for 2027-Q1", "owner": "Head of Marketing",
          "date": "2027-01-15", "expected_result": "close the {{next_gap}} pipeline gap"},
         {"action": "Enforce discount approvals in the quoting tool", "owner": "RevOps lead", "date": "2027-01-31",
@@ -262,10 +272,11 @@ def main():
         {"period": "2026-Q3", "metric": "bookings", "target": 2000000},
         {"period": "2026-Q4", "metric": "bookings", "target": 2400000},
         {"period": "2027-Q1", "metric": "bookings", "target": 2200000}])
-    write_csv(os.path.join(a.out, "retention.csv"), [
-        {"quarter": "2026-Q2", "nrr_pct": 103.8, "grr_pct": 92.0},
-        {"quarter": "2026-Q3", "nrr_pct": 102.1, "grr_pct": 90.4},
-        {"quarter": "2026-Q4", "nrr_pct": 104.6, "grr_pct": 91.2}])
+    write_csv(os.path.join(a.out, "retention.csv"), [   # trailing 12-month cohort figures, plus Q4 on its own
+        {"quarter": "2026-Q2", "window": "trailing 12 months", "nrr_pct": 103.8, "grr_pct": 92.0},
+        {"quarter": "2026-Q3", "window": "trailing 12 months", "nrr_pct": 102.1, "grr_pct": 90.4},
+        {"quarter": "2026-Q4", "window": "trailing 12 months", "nrr_pct": 104.6, "grr_pct": 91.2},
+        {"quarter": "2026-Q4", "window": "quarter", "nrr_pct": 101.3, "grr_pct": 97.8}])
     files = {
         "forecast.json": {"as_of": "2026-11-30",
                           "current": {"period": "2026-Q4", "commit": 2610000, "best_case": 3050000}},

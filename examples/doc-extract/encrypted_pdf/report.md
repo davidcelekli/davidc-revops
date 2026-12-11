@@ -30,6 +30,10 @@ None.
 - auto_renewal: not assessed (encrypted (needs a password; decrypt it with the owner's permission and run again))
 - notice_period: not assessed (encrypted (needs a password; decrypt it with the owner's permission and run again))
 - price_uplift_cap: not assessed (encrypted (needs a password; decrypt it with the owner's permission and run again))
+- price_escalator: not assessed (encrypted (needs a password; decrypt it with the owner's permission and run again))
+- usage_commitment: not assessed (encrypted (needs a password; decrypt it with the owner's permission and run again))
+- overage_rate: not assessed (encrypted (needs a password; decrypt it with the owner's permission and run again))
+- unused_commitment_rollover: not assessed (encrypted (needs a password; decrypt it with the owner's permission and run again))
 - free_months: not assessed (encrypted (needs a password; decrypt it with the owner's permission and run again))
 - non_standard_clauses: not assessed (encrypted (needs a password; decrypt it with the owner's permission and run again))
 

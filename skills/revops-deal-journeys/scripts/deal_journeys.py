@@ -53,6 +53,7 @@ ALIASES = {
         "close": ["close_date", "closed_date", "close", "closed_at"],
         "stage": ["stage", "deal_stage", "opportunity_stage", "stage_name"],
         "status": ["status", "outcome", "result", "deal_status"],
+        "loss_reason": ["loss_reason", "lost_reason", "closed_lost_reason", "reason"],
     },
     "stage_history": {
         "id": ID,
@@ -103,8 +104,15 @@ DEFAULTS = {
     "silence_days": None,
     "silence_min_won": 10,
     "silence_fallback_days": 30,
-    "lost_words": ["lost", "no decision", "disqualified", "dead", "cancelled", "canceled", "not won",
-                   "won't pursue", "unqualified", "abandoned"],
+    # single-threaded deals: decision-maker roles (the same words as revops-pipeline-forecast) and the first late stage
+    "decision_maker_words": ["economic buyer", "decision maker", "ceo", "cfo", "coo", "cro", "cto", "cio", "chief",
+                             "president", "vp", "vice president", "head", "director", "owner", "founder"],
+    "late_stage": None,
+    "lost_words": ["lost", "no decision", "dead", "cancelled", "canceled", "not won", "won't pursue", "abandoned"],
+    # exclusions, not losses (GitLab's stage design), the same as revops-pipeline-forecast
+    "excluded_words": ["duplicate", "junk", "spam", "invalid"],
+    "unqualified_words": ["unqualified", "disqualified"],
+    "acceptance_stage": None,
 }
 OPEN_WORDS = ("open", "active", "in progress", "pipeline")
 # A cell a spreadsheet would run as a formula; plain numbers such as "-12" or "+15%" are left alone.
@@ -359,8 +367,14 @@ def load_config(path):
     b = cfg["contact_bands"]
     if not (isinstance(b, list) and b and all(isinstance(x, int) and x >= 0 for x in b) and b == sorted(set(b))):
         raise BadInput("config: contact_bands must be increasing whole numbers (the lower bound of each band)")
-    if not isinstance(cfg["stage_values"], dict) or any(v not in ("won", "lost", "open") for v in cfg["stage_values"].values()):
-        raise BadInput("config: stage_values maps a value to won, lost or open")
+    if not isinstance(cfg["stage_values"], dict) or \
+            any(v not in ("won", "lost", "open", "excluded") for v in cfg["stage_values"].values()):
+        raise BadInput("config: stage_values maps a value to won, lost, open or excluded")
+    for k in ("excluded_words", "unqualified_words"):
+        if not isinstance(cfg[k], list) or not all(isinstance(w, str) for w in cfg[k]):
+            raise BadInput(f"config: {k} must be a list of words")
+    if cfg["acceptance_stage"] is not None and not isinstance(cfg["acceptance_stage"], str):
+        raise BadInput("config: acceptance_stage must be a stage name")
     if cfg["stage_order"] is not None and (not isinstance(cfg["stage_order"], list) or not cfg["stage_order"]):
         raise BadInput("config: stage_order must be a list of stage names")
     if not isinstance(cfg["comm_types"], dict) or set(cfg["comm_types"]) - {"email", "call", "meeting"}:
@@ -397,7 +411,32 @@ def mapped(value, cfg):
     return sv.get(_text(value))
 
 
-def norm_status(status, stage, cfg):
+def exclusion_kind(s, cfg):
+    """'not a deal' (duplicate, junk ...), 'unqualified' (unqualified, disqualified) or None."""
+    t = _text(s)
+    if not t:
+        return None
+    for kind, key in (("not a deal", "excluded_words"), ("unqualified", "unqualified_words")):
+        if any(re.search(r"(?<![a-z])" + re.escape(_text(w)) + r"(?![a-z])", t) for w in cfg.get(key) or []):
+            return kind
+    return None
+
+
+def norm_status(status, stage, cfg, reason=""):
+    """(won|lost|open|excluded, recognised). Duplicate, junk and unqualified records are 'excluded': not deals,
+    so neither wins nor losses (revops-pipeline-forecast reads them the same way). A loss reason excludes only
+    with a never-a-deal word: "Unqualified - no budget" on a lost deal is a real loss."""
+    st, ok = _norm_status(status, stage, cfg)
+    if st in ("won", "excluded") or any(mapped(v, cfg) for v in (status, stage) if v):
+        return st, ok
+    if exclusion_kind(status, cfg) or (st == "lost" and (exclusion_kind(stage, cfg)
+                                                        or exclusion_kind(reason, cfg) == "not a deal")) or \
+            (st == "open" and not _text(status) and exclusion_kind(stage, cfg)):
+        return "excluded", True
+    return st, ok
+
+
+def _norm_status(status, stage, cfg):
     """(won|lost|open, recognised). stage_values first, then the status column, then the stage name."""
     for v in (status, stage):
         m = mapped(v, cfg) if v else None
@@ -426,8 +465,9 @@ def is_exit_stage(name, cfg):
     """A stage that ends a deal (won, lost, disqualified, closed ...): never part of the funnel."""
     m = mapped(name, cfg)
     if m:
-        return m in ("won", "lost")
-    return is_won_text(name) or is_lost_text(name, cfg) or bool(re.search(r"\bclosed\b", _text(name)))
+        return m in ("won", "lost", "excluded")
+    return is_won_text(name) or is_lost_text(name, cfg) or bool(exclusion_kind(name, cfg)) or \
+        bool(re.search(r"\bclosed\b", _text(name)))
 
 
 def infer_stage_order(hist):
@@ -486,18 +526,23 @@ def load(args, cfg, labels):
             checks["dropped"]["duplicate opportunity ID (first row kept)"] += 1
             continue
         seen.add(oid)
-        status, ok = norm_status(r.get("status", ""), r.get("stage", ""), cfg)
+        status, ok = norm_status(r.get("status", ""), r.get("stage", ""), cfg, r.get("loss_reason", ""))
         if not ok:
             checks["unrecognised_status"][r.get("status", "")] += 1
         created = parse_date(r.get("created"), orders["created"])
         if not created:
             checks["dropped"]["opportunity without a readable created date"] += 1
             continue
+        kinds = {exclusion_kind(x, cfg) for x in (r.get("status", ""), r.get("stage", ""))} - {None}
+        if exclusion_kind(r.get("loss_reason", ""), cfg) == "not a deal":
+            kinds.add("not a deal")
         deals.append({"id": oid, "account": r.get("account", ""), "type": r.get("type", "").strip(),
                       "segment": r.get("segment", "").strip(), "owner": r.get("owner", ""),
                       "amount": parse_amount(r.get("amount")), "created": created,
                       "close": parse_date(r.get("close"), orders["close"]), "stage": r.get("stage", "").strip(),
-                      "status": status})
+                      "status": status,
+                      "exclusion": ("not a deal" if "not a deal" in kinds or not kinds else "unqualified")
+                      if status == "excluded" else None})
     if not deals:
         raise BadInput("opportunities: no deal with an ID and a readable created date")
     as_of = args.as_of_date
@@ -525,7 +570,10 @@ def load(args, cfg, labels):
         if d["created"] > as_of:
             checks["dropped"]["created after the as-of date"] += 1
             continue
-        if d["status"] != "open" and (not d["close"] or d["close"] > as_of):
+        # a never-a-deal record (duplicate, junk) is never reopened: it was never pipeline. Unqualified ones are,
+        # like lost deals (the same as revops-pipeline-forecast)
+        if d["status"] != "open" and (not d["close"] or d["close"] > as_of) and \
+                not (d["status"] == "excluded" and (not d["close"] or d["exclusion"] == "not a deal")):
             if d["close"] and d["close"] > as_of:
                 checks["dropped"]["closed after the as-of date (treated as open)"] += 1
                 d["status"] = "open"
@@ -570,6 +618,8 @@ def load(args, cfg, labels):
     # same day: by time of day when the export has one, else in funnel order (a move without a time goes first)
     hist = {k: sorted(v, key=lambda x: (x[1], secs.get((k, x[0], x[1]), -1), idx.get(x[0], len(idx)), x[0]))
             for k, v in sorted(hist.items())}
+    deals, hist, excl = apply_exclusions(deals, hist, order, cfg)
+    by_id = {d["id"]: d for d in deals}
     for d in deals:   # an open deal's stage as at as-of comes from its history when there is one
         if d["status"] == "open" and d["id"] in hist:
             d["stage"] = hist[d["id"]][-1][0]
@@ -628,9 +678,37 @@ def load(args, cfg, labels):
         if oid in by_id and c:
             roles[oid][c] = r.get("role", "")
     return {"deals": deals, "by_id": by_id, "hist": hist, "order": order, "order_src": order_src, "acts": acts,
+            "exclusions": excl,
             "roles": roles, "as_of": as_of, "checks": checks, "timeline_acts": timeline_acts, "usage": usage, "type_known": "type" in chosen,
             "segment_known": "segment" in chosen, "has_hist": bool(args.stage_history),
             "has_acts": bool(args.activities), "has_roles": bool(args.contact_roles)}
+
+
+def apply_exclusions(deals, hist, order, cfg):
+    """Take excluded records out of everything. With acceptance_stage set, an Unqualified/Disqualified deal whose
+    history reached that stage (or a later one) is a loss, as GitLab allows Unqualified only before acceptance.
+    The same rule as revops-pipeline-forecast. Returns (deals, history, summary)."""
+    acc = cfg.get("acceptance_stage")
+    idx = {s: i for i, s in enumerate(order)}
+    kept, out = [], Counter()
+    for d in deals:
+        if d["status"] != "excluded":
+            kept.append(d)
+            continue
+        if d["exclusion"] == "unqualified" and acc in idx and \
+                any(s in idx and idx[s] >= idx[acc] for s, _ in hist.get(d["id"], [])):
+            d["status"] = "lost"
+            out["after_acceptance_counted_lost"] += 1
+            kept.append(d)
+            continue
+        out["not_a_deal" if d["exclusion"] == "not a deal" else "unqualified"] += 1
+    ids = {d["id"] for d in kept}
+    hist = {k: v for k, v in hist.items() if k in ids}
+    return kept, hist, {"excluded": out["not_a_deal"] + out["unqualified"], "not_a_deal": out["not_a_deal"],
+                        "unqualified": out["unqualified"],
+                        "after_acceptance_counted_lost": out["after_acceptance_counted_lost"],
+                        "acceptance_stage": acc if acc in idx else None,
+                        "acceptance_stage_unknown": bool(acc) and acc not in idx}
 
 
 def add_months(day, n):
@@ -918,6 +996,7 @@ def deal_metrics(d, entries, acts, roles, order, cfg, as_of):
               "median_days_between_stage_changes": median(changes),
               "median_days_last_comm_to_stage_change": median(to_change),
               "max_days_last_comm_to_stage_change": max(to_change) if to_change else None})
+    v.update(decision_makers(d, path, acts, roles, order, cfg, end, len(contacts), seq[-1] if seq else d["stage"]))
     n = cfg["early_window_days"]
     v["in_early_window"] = life >= n
     if life >= n:
@@ -930,6 +1009,79 @@ def deal_metrics(d, entries, acts, roles, order, cfg, as_of):
         v.update({"window_contacts_engaged": None, "window_communications": None, "window_meetings": None,
                   "window_touchpoints": None})
     return v
+
+
+def is_decision_maker(role, cfg):
+    t = _text(role)
+    return any(re.search(r"(?<![a-z])" + re.escape(_text(w)) + r"(?![a-z])", t) for w in cfg["decision_maker_words"])
+
+
+def late_index(order, cfg):
+    """Index of the first late stage: late_stage when set, else the second half of the stage order."""
+    if cfg.get("late_stage") in order:
+        return order.index(cfg["late_stage"])
+    return len(order) // 2 if order else None
+
+
+def decision_makers(d, path, acts, roles, order, cfg, end, n_contacts, current):
+    """dm_engaged: a contact whose role reads as a decision-maker had an activity; dm_engaged_by_stage2: before the
+    deal entered its third stage (end of stage 2, the cut in the wiki's early decision-maker rate);
+    single_threaded: at or past the first late stage with one engaged contact or fewer, or no engaged
+    decision-maker. None when it can't be told (no contact roles, or not at a late stage yet)."""
+    out = {"dm_engaged": None, "dm_engaged_by_stage2": None, "single_threaded": None}
+    idx = {s: i for i, s in enumerate(order)}
+    if roles:
+        dms = {c for c, r in roles.items() if is_decision_maker(r, cfg)}
+        dm_days = [a["date"] for a in acts if a["contact"] in dms]
+        out["dm_engaged"] = bool(dm_days)
+        if any(s in idx and idx[s] >= 1 for s, _ in path):   # reached stage 2: the rate's denominator
+            stage3 = next((day for s, day in path if s in idx and idx[s] >= 2), None)
+            cut = stage3 or end
+            out["dm_engaged_by_stage2"] = any(x < cut if stage3 else x <= cut for x in dm_days)
+    li = late_index(order, cfg)
+    if li is not None and current in idx and idx[current] >= li:
+        out["single_threaded"] = n_contacts <= 1 or out["dm_engaged"] is False
+    return out
+
+
+def single_threading(recs):
+    """Open deals at a late stage, and those that are single-threaded; plus the early decision-maker rate and
+    win rates with and without one (closed deals that reached stage 2)."""
+    late = [r for r in recs if r["outcome"] == "open" and r.get("single_threaded") is not None]
+    st = sorted(r["opportunity_id"] for r in late if r["single_threaded"])
+    reached = [r for r in recs if r.get("dm_engaged_by_stage2") is not None]
+    closed = [r for r in reached if r["outcome"] in ("won", "lost")]
+    with_dm = [r for r in closed if r["dm_engaged_by_stage2"]]
+    without = [r for r in closed if not r["dm_engaged_by_stage2"]]
+    return {"late_open": len(late), "single_threaded": len(st), "ids": st,
+            "early_dm_rate": round(sum(1 for r in reached if r["dm_engaged_by_stage2"]) / len(reached), 3)
+            if reached else None, "early_dm_n": len(reached),
+            "won_with_early_dm": [sum(r["outcome"] == "won" for r in with_dm), len(with_dm)],
+            "won_without_early_dm": [sum(r["outcome"] == "won" for r in without), len(without)]}
+
+
+def cycle_lengths(closed, hist, cfg, type_known):
+    """Median days to close for won and for lost deals, overall and by deal type. The clock starts at the entry to
+    the acceptance stage when it is set and the deal has one, else at the created date."""
+    acc = cfg.get("acceptance_stage")
+
+    def start(d):
+        if acc:
+            got = [day for s, day in hist.get(d["id"], []) if s == acc]
+            if got:
+                return got[0]
+        return d["created"]
+
+    def block(ds):
+        w = [(d["close"] - start(d)).days for d in ds if d["status"] == "won" and d["close"]]
+        lo = [(d["close"] - start(d)).days for d in ds if d["status"] == "lost" and d["close"]]
+        return {"won_median": median(w), "won_n": len(w), "lost_median": median(lo), "lost_n": len(lo)}
+
+    out = {"start": f"entry to {acc}" if acc else "created date", "all": block(closed), "by_type": {}}
+    if type_known:
+        for t in sorted({d["type"] or "(blank)" for d in closed}):
+            out["by_type"][t] = block([d for d in closed if (d["type"] or "(blank)") == t])
+    return out
 
 
 # ---------- engagement vs outcome ----------
@@ -975,6 +1127,41 @@ def value_key(var, basis):
     return var
 
 
+def cmh_p(tables):
+    """Mantel-Haenszel test (with continuity correction) across 2x2 tables (a, b, c, d) = (high band won, high
+    band lost, low band won, low band lost), one per deal type: is there an association inside the types?
+    None when no table has both bands and both outcomes."""
+    diff = var = 0.0
+    for a, b, c, d in tables:
+        n = a + b + c + d
+        if n < 2:
+            continue
+        v = (a + b) * (c + d) * (a + c) * (b + d) / (n * n * (n - 1))
+        if v <= 0:
+            continue
+        diff += a - (a + b) * (a + c) / n
+        var += v
+    if not var:
+        return None
+    stat = max(0.0, abs(diff) - 0.5) ** 2 / var
+    return math.erfc(math.sqrt(stat / 2))
+
+
+def within_types(pop, key, bounds, scale, low_band, high_band):
+    """2x2 tables per deal type for the low and high band of one variable."""
+    t = defaultdict(lambda: [0, 0, 0, 0])
+    for r in pop:
+        x = r.get(key)
+        if x is None:
+            continue
+        band = band_of(int(round(x * scale)), bounds, scale)
+        if band not in (low_band, high_band):
+            continue
+        won = r["outcome"] == "won"
+        t[r.get("type") or "(blank)"][(0 if band == high_band else 2) + (0 if won else 1)] += 1
+    return {k: tuple(v) for k, v in sorted(t.items())}
+
+
 def engagement_vs_outcome(recs, cfg):
     """Win rate by band of each variable on three bases. Only the early window (first N days, deals still open
     at day N, nothing after close) can give a finding; full life and per week are shown for contrast, because
@@ -1014,7 +1201,8 @@ def engagement_vs_outcome(recs, cfg):
                               "small_sample": n_ < small})
             rows += brows
             ok = [b for b in brows if not b["small_sample"]]
-            v = {"variable": var, "label": label, "basis": basis, "bands": len(brows)}
+            v = {"variable": var, "label": label, "basis": basis, "bands": len(brows), "_bounds": bounds,
+                 "_scale": scale, "_key": key, "_pop": pop}
             if len(brows) < 2:
                 v["verdict"] = "one band only"
             elif len(ok) < 2:
@@ -1030,31 +1218,51 @@ def engagement_vs_outcome(recs, cfg):
         for v in tested:
             v["tests"] = len(tested)
             v["verdict"] = "differs" if v["p_value"] < cfg["alpha"] / len(tested) else "no clear difference"
+            v["within_types"], v["stratified_p_value"], v["_tables"] = "not checked: no pooled gap", None, {}
+            if v["verdict"] != "differs":
+                continue
+            # a pooled gap counts only when it also holds inside the deal types (new business, expansion, renewal):
+            # expansion deals have fewer contacts and win more often, so type mix alone can make a gap
+            tables = within_types(v["_pop"], v["_key"], v["_bounds"], v["_scale"], v["low_band"], v["high_band"])
+            v["within_types"] = ("not checked: no deal type values" if set(tables) <= {"(blank)"}
+                                 else "one deal type")
+            if len(tables) > 1:
+                sp = cmh_p(tables.values())
+                v.update(stratified_p_value=sp, _tables=tables)
+                if sp is not None and sp < cfg["alpha"] / len(tested):
+                    v["within_types"] = "holds within deal types"
+                else:
+                    v["within_types"] = "explained by deal-type mix"
+                    v["verdict"] = "explained by deal-type mix"
     by = {(v["variable"], v["basis"]): v for v in verdicts}
-    findings, exposure_only = [], []
+    findings, exposure_only, type_mix = [], [], []
     for var, label in VARIABLES:
         w = by.get((var, "early window"))
-        if w and w["verdict"] == "differs":
-            findings.append({"variable": var, "label": label, "low_band": w["low_band"], "high_band": w["high_band"],
-                             "low_rate": w["low"]["win_rate"], "low_n": w["low"]["deals"], "low_won": w["low"]["won"],
-                             "high_rate": w["high"]["win_rate"], "high_n": w["high"]["deals"],
-                             "high_won": w["high"]["won"],
-                             "direction": "higher" if w["high"]["win_rate"] > w["low"]["win_rate"] else "lower",
-                             "p_value": w["p_value"], "tests": w["tests"]})
+        if w and w["verdict"] in ("differs", "explained by deal-type mix"):
+            f = {"variable": var, "label": label, "low_band": w["low_band"], "high_band": w["high_band"],
+                 "low_rate": w["low"]["win_rate"], "low_n": w["low"]["deals"], "low_won": w["low"]["won"],
+                 "high_rate": w["high"]["win_rate"], "high_n": w["high"]["deals"],
+                 "high_won": w["high"]["won"],
+                 "direction": "higher" if w["high"]["win_rate"] > w["low"]["win_rate"] else "lower",
+                 "p_value": w["p_value"], "tests": w["tests"], "within_types": w["within_types"],
+                 "stratified_p_value": w["stratified_p_value"]}
+            if w["_tables"]:
+                f["types"] = {k: {"high": [t[0], t[0] + t[1]], "low": [t[2], t[2] + t[3]]} for k, t in w["_tables"].items()}
+            (type_mix if w["verdict"] == "explained by deal-type mix" else findings).append(f)
         elif any((by.get((var, b)) or {}).get("verdict") == "differs" for b in ("full life", "per week")):
             exposure_only.append({"variable": var, "label": label,
                                   "bases": [b for b in ("full life", "per week")
                                             if (by.get((var, b)) or {}).get("verdict") == "differs"],
                                   "early_window": w["verdict"] if w else "not assessed"})
     for v in verdicts:
-        v.pop("low", None)
-        v.pop("high", None)
+        for k in ("low", "high", "_bounds", "_scale", "_key", "_pop", "_tables"):
+            v.pop(k, None)
     verdict_of = {(v["variable"], v["basis"]): v for v in verdicts}
     for r in rows:
         r["verdict"], r["p_value"] = band_verdict(r, verdict_of[(r["variable"], r["basis"])]), \
             verdict_of[(r["variable"], r["basis"])].get("p_value")
     return {"rows": rows, "verdicts": verdicts, "medians": medians, "findings": findings,
-            "exposure_only": exposure_only}
+            "exposure_only": exposure_only, "type_mix": type_mix}
 
 
 def band_verdict(row, variable_verdict):
@@ -1234,7 +1442,8 @@ ENG_BASE = ["opportunity_id", "account", "type", "segment", "owner", "amount", "
             "max_gap_days", "longest_silence_days", "days_since_last_comm", "median_days_between_stage_changes",
             "median_days_last_comm_to_stage_change", "max_days_last_comm_to_stage_change", "in_early_window",
             "window_contacts_engaged", "window_communications", "window_meetings", "window_touchpoints",
-            "communications_per_week", "touchpoints_per_week"]
+            "communications_per_week", "touchpoints_per_week", "dm_engaged", "dm_engaged_by_stage2",
+            "single_threaded"]
 ACTIVITY_KEYS = ["contacts_engaged", "contacts_engaged_with_role", "touchpoints", "emails", "calls", "meetings",
                  "communications", "inbound", "outbound", "median_gap_days", "max_gap_days", "longest_silence_days",
                  "days_since_last_comm", "median_days_last_comm_to_stage_change", "max_days_last_comm_to_stage_change",
@@ -1275,7 +1484,7 @@ def run(args, cfg, labels):
         v = deal_metrics(d, hist.get(d["id"], []), data["acts"].get(d["id"], []), data["roles"].get(d["id"], {}),
                          order, cfg, as_of)
         if not data["has_acts"]:
-            v.update({k: None for k in ACTIVITY_KEYS})
+            v.update({k: None for k in ACTIVITY_KEYS + ["dm_engaged", "dm_engaged_by_stage2", "single_threaded"]})
         if not data["has_roles"]:
             v["contacts_with_roles"] = v["contacts_engaged_with_role"] = None
         v.update({"opportunity_id": d["id"], "account": d["account"], "type": d["type"], "segment": d["segment"],
@@ -1286,7 +1495,7 @@ def run(args, cfg, labels):
         recs.append(v)
     eng_head = ENG_BASE + ["days_in_" + rl.norm_header(s_) for s_ in order]
     evo = engagement_vs_outcome(recs, cfg) if data["has_acts"] else \
-        {"rows": [], "verdicts": [], "medians": [], "findings": [], "exposure_only": []}
+        {"rows": [], "verdicts": [], "medians": [], "findings": [], "exposure_only": [], "type_mix": []}
     role_medians = None
     if data["has_roles"]:
         w_ = [r["contacts_with_roles"] for r in recs if r["outcome"] == "won"]
@@ -1359,6 +1568,10 @@ def run(args, cfg, labels):
         "closed_window": {"from": cfg["closed_from"].isoformat() if cfg["closed_from"] else None,
                           "to": cfg["closed_to"].isoformat() if cfg["closed_to"] else None,
                           "mode": cfg["closed_window_mode"], "text": cfg["closed_window_text"]},
+        "exclusions": data["exclusions"],
+        "single_threading": single_threading(recs) if data["has_acts"] else None,
+        # from acceptance only: from the created date it is the Deal journeys table already
+        "cycle_length": cycle_lengths(closed, hist, cfg, data["type_known"]) if cfg["acceptance_stage"] else None,
         "stage_order": order, "stage_order_source": data["order_src"],
         "transitions": {"rows": len(trans["matrix"]), "where_deals_die": trans["deaths"], "loops": trans["loops"],
                         "skipped_stages": trans["skips"]},
@@ -1377,7 +1590,8 @@ def run(args, cfg, labels):
                        "window_deals": sum(1 for r in recs if r["outcome"] in ("won", "lost") and r["in_early_window"]),
                        "closed_before_day_n": sum(1 for r in recs if r["outcome"] in ("won", "lost") and not r["in_early_window"]),
                        "verdicts": evo["verdicts"], "medians": evo["medians"], "findings": evo["findings"],
-                       "exposure_only": evo["exposure_only"], "contacts_with_roles": role_medians},
+                       "exposure_only": evo["exposure_only"], "type_mix": evo["type_mix"],
+                       "contacts_with_roles": role_medians},
         "path_diff": pmeta,
         "stalls": {"open_deals": len(opened), "flagged": len(stalled), "silence_threshold_days": silence,
                    "silence_basis": silence_basis, "percentile": cfg["stall_percentile"],
@@ -1496,7 +1710,9 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
         elif f["kind"] == "engagement":
             L.append(f"- In the first {n_days} days, deals with {f['high_band']} {f['label']} won "
                      f"{rate_txt(f['high_won'], f['high_n'], small)} vs {rate_txt(f['low_won'], f['low_n'], small)} "
-                     f"with {f['low_band']}. Association, not cause.")
+                     f"with {f['low_band']}."
+                     + (" It holds inside each deal type too." if f.get("within_types") == "holds within deal types" else "")
+                     + " Association, not cause.")
         elif f["kind"] == "stalls":
             L.append(f"- {f['open_deals']} open deals look stalled: {f['stage_stall']} past the won-deal "
                      f"P{cfg['stall_percentile']:g} in their stage, {f['long_silence']} in a long silence.")
@@ -1504,6 +1720,11 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
         L.append(f"- Not a finding: win rates by {x['label']} differ over the {' and '.join(x['bases'])}, but not in "
                  f"the first {n_days} days ({x['early_window']}). Those numbers move with how long a deal stays open; "
                  "on an equal window the gap disappears.")
+    for x in S["engagement"]["type_mix"]:
+        L.append(f"- Not a finding: in the first {n_days} days, deals with {x['high_band']} {x['label']} won "
+                 f"{rate_txt(x['high_won'], x['high_n'], small)} vs {rate_txt(x['low_won'], x['low_n'], small)} with "
+                 f"{x['low_band']}, but the gap does not hold inside each deal type: it is explained by deal-type mix "
+                 "(for example expansion deals have fewer contacts and win more often). Read it by type before acting.")
     for g in S["conversion"]["mostly_skipped"]:
         L.append(f"- Not a finding: {g} looks like high conversion only because most of those deals skip the stage, "
                  "and a skipped stage counts as passed (see skipped stages).")
@@ -1521,6 +1742,16 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
              "order changes every stage number.")
     for k, n in ch["dropped"].items():
         L.append(f"- {k}: {n}")
+    ex = S["exclusions"]
+    if ex["excluded"] or ex["after_acceptance_counted_lost"]:
+        L.append(f"- Left out as not deals: {ex['excluded']} ({ex['not_a_deal']} duplicate or junk, {ex['unqualified']} "
+                 "unqualified or disqualified). They are neither wins nor losses."
+                 + (f" {ex['after_acceptance_counted_lost']} marked unqualified after reaching {ex['acceptance_stage']} "
+                    "count as lost." if ex["after_acceptance_counted_lost"] else "" if ex["acceptance_stage"] else
+                    " To count a disqualification after acceptance as a loss, name the acceptance stage in the config."))
+    if ex["acceptance_stage_unknown"]:
+        L.append("- The acceptance stage in the config is not in the stage order, so every unqualified record was "
+                 "left out.")
     for k, n in ch["unrecognised_status"].items():
         L.append(f"- Status '{k}' not recognised ({n} deals): read as open. Map it with stage_values.")
     for k, v in ch["date_order"].items():
@@ -1597,6 +1828,24 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
               f"{num(median([r['median_days_last_comm_to_stage_change'] for r in gap if r['outcome'] == 'lost']))}. "
               "Per deal: `deal_engagement.csv`.", ""]
 
+    st = S["single_threading"]
+    if st and (st["late_open"] or st["early_dm_rate"] is not None):
+        L += ["## Decision-makers and single-threaded deals", "",
+              "Scope: open deals at a late stage at the as-of date; the decision-maker rate over deals in scope that "
+              "reached stage 2. Engaged = any logged activity with the contact, so it can run high.", ""]
+        if st["late_open"]:
+            L.append(f"- {st['single_threaded']} of {st['late_open']} open late-stage deals are single-threaded (one "
+                     "engaged contact or fewer, or no engaged decision-maker)"
+                     + (": " + ", ".join(st["ids"][:10]) + (" and more (see the deal engagement file)"
+                                                             if len(st["ids"]) > 10 else "")
+                        + ". Ask who signs and when the rep last spoke to them." if st["ids"] else "."))
+        if st["early_dm_rate"] is not None:
+            w, wo = st["won_with_early_dm"], st["won_without_early_dm"]
+            L.append(f"- A decision-maker was engaged by the end of stage 2 on {st['early_dm_rate']:.0%} of "
+                     f"{st['early_dm_n']} deals that reached it. Closed deals won {rate_txt(w[0], w[1], small)} with "
+                     f"one and {rate_txt(wo[0], wo[1], small)} without. Association, not cause.")
+        L.append("")
+
     if pmeta:
         L += ["## Won vs lost paths, same early window", "", "Scope: " + S["scopes"]["paths"], ""]
         missing = [g for g in ("won", "lost") if not pmeta[g]]
@@ -1660,6 +1909,13 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
                 cyc = num(g_["median_days"])
                 ft = f"{num(g_['median_first_touch_days'])} (n={g_['first_touch_n']})" if g_["first_touch_n"] else "-"
             L.append((f"| {g_['type']} " if data["type_known"] else "") + f"| {g_['outcome']} | {g_['deals']} | {cyc} | {ft} |")
+        cl = S["cycle_length"]
+        if cl and (cl["all"]["won_n"] or cl["all"]["lost_n"]):
+            def cyc_txt(b):
+                return (f"won {num(b['won_median'])} days (n={b['won_n']}), lost {num(b['lost_median'])} days "
+                        f"(n={b['lost_n']})")
+            L += ["", f"From the {cl['start']} (the acceptance stage) to close, closed deals only: {cyc_txt(cl['all'])}."
+                  + ("".join(f" {t}: {cyc_txt(b)}." for t, b in cl["by_type"].items()) if len(cl["by_type"]) > 1 else "")]
     tls = S.get("timelines")
     if tls:
         lanes = ", ".join(f"{n:,} {k.lower()}" for k, n in tls["by_lane"].items())

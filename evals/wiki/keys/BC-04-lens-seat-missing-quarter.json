@@ -1,0 +1,44 @@
+{
+ "id": "BC-04-lens-seat-missing-quarter",
+ "skill": "revops-billing-collections",
+ "kind": "lens",
+ "polarity": "flag",
+ "expected": "C-400 (24,000 a year, quarterly in advance from 2026-01-01) has invoices for Q1, Q2 and Q4 only: the Q3 period (July-September, 6,000) is reported as not billed against the schedule. No usage checks apply to a seat contract.",
+ "derivation": "areas/billing-collections.md, Billing models: subscriptions are invoiced in advance [^salesforce][^okta]; 'Every customer's schedule is generated from the booked deal' [^operator]; metrics/unbilled-usage-rate.md: 'Fixed-fee seat subscriptions don't meter billable usage.'",
+ "notes": "Plumbing fix after the first run: the no-usage check now reads the findings kind column; a regex over the whole row matched the definition text ('Usage invoices are never counted here').",
+ "wiki": [
+  {
+   "page": "areas/billing-collections.md",
+   "sources": [
+    "datadog",
+    "salesforce",
+    "okta",
+    "operator"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "weak": "The wiki describes schedules from the booked deal but has no metric page for a missed scheduled invoice.",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "findings.csv",
+   "regex": "(?m)^(?=[^\\n]*C-400)(?=[^\\n]*(schedule|underbill|missing))[^\\n]*$",
+   "op": "present"
+  },
+  {
+   "type": "csv",
+   "file": "findings.csv",
+   "contains": {
+    "kind": "usage"
+   },
+   "op": "absent",
+   "why": "no usage finding on a seat contract"
+  }
+ ]
+}

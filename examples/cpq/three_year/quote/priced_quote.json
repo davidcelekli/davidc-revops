@@ -26,7 +26,9 @@
           },
           {
             "sku": "API-CALLS",
-            "quantity": "2500000"
+            "quantity": "2500000",
+            "overage_unit_price": "0.0025",
+            "unused_commitment": "expires at the end of each contract year"
           }
         ]
       },
@@ -48,7 +50,9 @@
           },
           {
             "sku": "API-CALLS",
-            "quantity": "2500000"
+            "quantity": "2500000",
+            "overage_unit_price": "0.0025",
+            "unused_commitment": "expires at the end of each contract year"
           }
         ]
       },
@@ -70,7 +74,9 @@
           },
           {
             "sku": "API-CALLS",
-            "quantity": "2500000"
+            "quantity": "2500000",
+            "overage_unit_price": "0.0025",
+            "unused_commitment": "expires at the end of each contract year"
           }
         ]
       }
@@ -320,7 +326,7 @@
           },
           {
             "heading": "Renewal",
-            "text": "At the end of the subscription term, this order form renews for a term of the same length unless either party gives written notice of non-renewal at least thirty days before the term ends. Renewal pricing may increase by the uplift stated in the special terms, if any."
+            "text": "At the end of the subscription term, this order form renews for a term of the same length unless either party gives written notice of non-renewal at least thirty days before the term ends. Renewal pricing may increase by the renewal uplift stated in this order form, if any."
           },
           {
             "heading": "Additional purchases",
@@ -398,7 +404,16 @@
         ]
       }
     ],
-    "approved": [],
+    "approved": [
+      {
+        "year": "all",
+        "sku": "special_term:14f28305e505",
+        "discount_percent": "0",
+        "by": "Deal desk",
+        "role": "Deal desk",
+        "at": "2026-10-21"
+      }
+    ],
     "signatories": [
       {
         "role": "client",
@@ -434,7 +449,7 @@
     ],
     "starter": "order_form",
     "file": null,
-    "sha256": "c8475f4147017896df66548a16aa2f884bb9d504fb6e286481973c307f334dd7"
+    "sha256": "59570eaf34ec7706f221fa9424475082e84b04fd72692dcca36ff47934c26739"
   },
   "priced": {
     "years": [
@@ -724,7 +739,19 @@
     ],
     "warnings": [],
     "blockers": [],
-    "approvals": [],
+    "approvals": [
+      {
+        "year": "all",
+        "sku": "special_term:14f28305e505",
+        "discount_percent": "0",
+        "shown_percent": "0.00",
+        "max_percent": "0",
+        "rule": "special terms need approval",
+        "basis": "special_term",
+        "approver": "deal desk and finance (legal for a legal clause)",
+        "note": "Price hold for added seats"
+      }
+    ],
     "skipped_rules": [
       {
         "name": "Autumn promotion",
@@ -792,7 +819,7 @@
   "problems": [],
   "rules_not_read": [],
   "changes_applied": 3,
-  "quote_hash": "dd1691948b688d343acfdbc819d40c744761281684c25f9a3e5a781b2001c6ea",
+  "quote_hash": "7ce833d9d206d57714e0943019d9d11eeeb757eae75833232964e2b1acfabba8",
   "approvals_refused": [],
   "lint_warnings": [],
   "lint_scope": "all"

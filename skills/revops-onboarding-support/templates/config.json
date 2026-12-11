@@ -1,0 +1,45 @@
+{
+  "timezone": "UTC",
+  "business_hours": [
+    "09:00",
+    "17:00"
+  ],
+  "weekend": [
+    5,
+    6
+  ],
+  "holidays": [],
+  "window_days": 90,
+  "cohort_days": 180,
+  "wwp_window_days": 90,
+  "provision_sla_business_days": {
+    "standard": 0,
+    "custom": 10
+  },
+  "kickoff_target_days": 14,
+  "first_value_target_days": {
+    "default": 30
+  },
+  "onboarding_target_days": {
+    "default": 45
+  },
+  "support_targets": {
+    "Enterprise": 8,
+    "Premium": 24,
+    "Standard": 48,
+    "Self-serve": 72
+  },
+  "support_clock": "weekdays",
+  "sla_goal": 0.95,
+  "escalate_after_hours": 1,
+  "ai_reply_counts_as_first_response": false,
+  "repeat_contact_days": 7,
+  "ticket_share_ratio": 1.5,
+  "ticket_share_min": 0.2,
+  "unlinked_ticket_max": 0.05,
+  "min_tickets_for_rate": 20,
+  "csm_before_close_tiers": [
+    "Enterprise"
+  ],
+  "csat_satisfied_min": 4
+}

@@ -1,0 +1,6 @@
+{
+ "id": "BC-02-unbilled-overage-month",
+ "skill": "revops-billing-collections",
+ "title": "Commit plus overage: September's overage is never invoiced",
+ "command": "{py} {skill}/scripts/billing_collections.py --invoices {input}/invoices.csv --payments {input}/payments.csv --contracts {input}/contracts.csv --usage {input}/usage.csv --as-of 2026-12-01 --out {out}"
+}

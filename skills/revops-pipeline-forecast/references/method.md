@@ -14,7 +14,9 @@ sits between [research] and [practitioner]. Every threshold can be changed in th
   "win_rate_basis": "broad",
   "stage_order": ["Discovery", "Qualified", "Proposal", "Negotiation"],
   "aging_warn": 1.5, "aging_flag": 2.0,
-  "push_days": 21, "repeat_push_count": 3,
+  "push_days": 30, "repeat_push_count": 3, "commit_push_count": 2,
+  "stale_activity_days": 30, "accuracy_snapshot_day": 21,
+  "acceptance_stage": null, "pricing_model": null,
   "commit_activity_days": 14, "commit_close_goal": 0.9,
   "accuracy_goal": 0.1, "bias_flag": 0.1
 }
@@ -26,7 +28,8 @@ Keys left out keep their defaults. Other keys: `segment_min_n`, `median_min_n`,
 `audit_missing_share`, `scrub_trigger`, `seller_activity_words`, `lost_stage_words`,
 `decision_maker_words`, `risk_points`, `source_min_n`, `source_concentration`,
 `push_reason_missing_flag`, `call_swing_flag`, `call_swing_min_calls`, `small_sample_n`,
-`path_window`, `simulation_runs`, `simulation_seed`, `tracking_signal_flag`, `loss_reason_min_count`. A value out of
+`path_window`, `simulation_runs`, `simulation_seed`, `tracking_signal_flag`, `loss_reason_min_count`,
+`excluded_stage_words`, `unqualified_stage_words`. A value out of
 range (for example `history_quarters` of 0, or a fraction above 1) stops the run with a JSON
 error naming the key.
 
@@ -37,12 +40,37 @@ error naming the key.
   this convention on its first line. Target periods can be quarter labels (`2026-Q4`, `Q4 2026`,
   `FY27 Q4`), a `period_start` date, or calendar months (`2026-10`), which are summed into quarters.
 - **Statuses:** the status column is read first, then the stage name. "lost", "no decision" and
-  the exit-stage words count as lost: by default disqualified, dead, cancelled, not won, won't
-  pursue, unqualified, abandoned (`lost_stage_words` [pack default], extendable). "won" counts only
+  the exit-stage words count as lost: by default dead, cancelled, not won, won't pursue, abandoned
+  (`lost_stage_words` [pack default], extendable). "won" counts only
   as a whole word, so "Not won" and "Won't pursue" are lost, not won. A status of just "Closed"
   takes its outcome from the stage; a deal marked only "Closed" (status or stage) with no won or
   lost outcome is counted as lost, and the report says how many. Anything else is treated as open
-  and counted in the report.
+  and counted in the report, which lists every stage value read as open.
+- **Exclusions, not losses** [company: GitLab's stage design, via the RevOps wiki's
+  [opportunity stage definitions](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/opportunity-stage-definitions.md)
+  and [win rate without a definition](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/undefined-win-rate.md)]:
+  a status or stage with an `excluded_stage_words` word (duplicate, junk, spam, invalid) or an
+  `unqualified_stage_words` word (unqualified, disqualified), or a loss reason with an `excluded_stage_words`
+  word, marks a record that was never a deal. "Unqualified - no budget" as the reason on a lost deal stays a loss. It is
+  left out of win rates, stage conversion, cycle times and open pipeline, after the as-of rebuild. A duplicate
+  or junk record is never reopened as open pipeline, whatever its close date; an unqualified or disqualified one closed after the as-of date was open then, like a lost deal. A won outcome always wins. With `acceptance_stage`
+  set and stage history, an unqualified or disqualified deal that had reached that stage or a later one is
+  a loss instead, because GitLab allows Unqualified only before acceptance; duplicates never are. Without
+  `acceptance_stage` every unqualified record is left out [pack default], and the report suggests setting it.
+  The counts are in `exclusions` in the summary. revops-deal-journeys applies the same words and rule.
+- **Deal type** (`type`, `opportunity_type`, `deal_type`): read as new business, expansion, renewal or
+  other from its words. Win rate and current and next-quarter coverage are given per type in `by_type`;
+  a target row with a `type` column (and no owner) is that type's target. The headline numbers are blended
+  across types and the report says so; without the column it says the split was not assessed
+  [wiki: [pipeline management](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/pipeline-management.md) PIP-Q09; Ebsta and Pavilion
+  2025, new business 19% vs renewal 45% win rates, vendor].
+- **Usage-based and hybrid pricing** (`pricing_model` column, or the `pricing_model` config key for deals
+  without one: `usage` or `hybrid`): such a deal counts only its `committed_amount` toward coverage, won
+  value and the forecast; the amount column is read as expected value and the difference is reported as
+  consumption left out. Snapshot amounts of such a deal are scaled by the same committed / expected ratio, so
+week-3 conversion compares like with like. A usage deal with no committed amount keeps its amount and is counted
+  [practitioner: RevOps Impact, forecasting in a usage-based world, via the wiki's
+  [usage revenue forecast like bookings](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/usage-forecast-as-bookings.md)].
 - **Exit stages** (won, lost or any of the words above) are left out of the stage funnel, stage
   order and days in stage, with or without a status column.
 - **Stage entries after a deal closed** (a won or lost deal's entries dated later than its close
@@ -275,8 +303,10 @@ indicator: a16z [practitioner]. Wins are conversion, not removal, so they aren't
 | Aged (warn) | days in stage at 1.5x the stage (and segment) median | [pack default]. No published standard or named practitioner found; a vendor blog describes the same practice (`sources.md`) |
 | Aged (flag) | 2x the median | [pack default], as above. The data-audit skill uses the same label |
 | Aging without stage history | deal age since created vs the median won cycle, labelled approximate | [pack default] |
-| Pushed | close date moved 21+ days, or into a later quarter | Gong, 13,439 opportunities [vendor] |
-| Repeatedly pushed | 3+ pushes | [pack default] |
+| Pushed | close date moved 30+ days, or into a later month or quarter | Gong, 13,439 opportunities [vendor], read as the RevOps wiki reads it ([close-date push rate](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/close-date-push-rate.md)): win rates fall once dates move 30 days or more, and further into the next month or quarter |
+| Repeatedly pushed | 3+ pushes | Ebsta and Pavilion 2024: close date moved more than three times, win rates 77% lower [vendor] |
+| Commit pushed | a commit deal with 2+ pushes (`commit_push_count`) or pushed out of the quarter | Revspire: no deal pushed more than twice without a manager review; lower the category until the buyer confirms [vendor] |
+| Stale | any open deal with no activity in 30 days (`stale_activity_days`); commit keeps its own 14-day check | [operator] 14-30 days, via the wiki's [stale pipeline](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-pipeline.md); coverage is also given without stale deals (`open_pipeline_not_stale`, `total_not_stale`) |
 | Historical check | win rate of pushed vs other closed deals, each with 10+ deals; two-proportion z-test, a difference only at p < 0.05 (`alpha`), else "no clear difference"; n and p shown | [research] standard test; threshold [pack default] |
 
 **Pushes without a reason:** with a reason column in the close-date history (`reason`,
@@ -356,8 +386,17 @@ same-period rule follows Fullcast's documentation [vendor].
 ## Commit quality
 
 Commit should close at 90% or better historically: Clari/Salesloft [vendor] and SaaStr
-[practitioner]. The rate comes from the category in the last snapshot before close, or, without
-snapshots, the category still on the closed deal (approximate). The company rate needs 20+
+[practitioner]. With snapshots, the rate is measured from a fixed point: the deals in commit at the
+week-3 snapshot (`week3_days`) of each past quarter with a close date in that quarter, and the share that
+closed won by quarter end. A deal pushed past the quarter is a slip, like a lost one; the summary gives won,
+lost, pushed and the rate by value [vendor: Salesloft's slip rate; practitioner: Kellogg's week-3 snapshot;
+the pushed/lost split is pack reasoning, see the wiki's
+[commit slip rate](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/commit-slip-rate.md)]. Best case and pipeline are measured the same way,
+and these rates weight the category forecast and the simulation, but only for a category with `commit_min_n`
+(20) or more deals at week 3; a thinner one keeps its closed-deal rate as the weight (`category_weight_basis`
+in the summary, and the report says which) [pack default]. Without snapshots, the rate falls back
+to closed deals by the category they still carry; that never sees a pushed deal, so it runs high, and the
+report says so. The company rate needs 20+
 closed commit deals before it flags deals or triggers a recommendation; below that it is shown as
 indicative. Per-rep rates need 10+ closed commit deals [pack default]. The commit test in the recommendations is Salesloft's five questions
 [vendor]: authority to buy, confirmed timeline, mutual action plan started, purchase process
@@ -368,8 +407,10 @@ understood, reason to buy now.
 | Reason | Points | Source |
 |---|---|---|
 | Pushed out of the quarter | 3 | Gong [vendor] |
-| Pushed 21+ days | 2 | Gong [vendor] |
-| Pushed 3+ times | 2 | [pack default] |
+| Pushed 30+ days or into a later month | 2 | Gong [vendor], as the wiki reads it |
+| Pushed 3+ times | 2 | Ebsta and Pavilion 2024 [vendor]; points [pack default] |
+| Commit pushed twice or out of the quarter | 2 | Revspire [vendor]; points [pack default] |
+| No activity in 30 days (not commit) | 1 | [operator]; points [pack default] |
 | 2x stage median | 3 | [pack default] |
 | 1.5x stage median | 1 | [pack default] |
 | Close date passed | 2 | [pack default] |
@@ -393,7 +434,12 @@ bias     = (forecast - actual) / actual
 WAPE     = sum |actual - forecast| / sum actual
 ```
 
-Per rep, over completed quarters only, using each rep's latest call per quarter; undefined when
+Per rep, over completed quarters only, using each rep's call standing on day 21 of the quarter
+(`accuracy_snapshot_day`: the latest call dated on or before it). A rep with no call by then is scored
+on their first later call (`late_first_calls`); a rep with only undated calls on the undated one
+(`undated_calls`). The last call of a quarter, made when most deals have closed, flatters accuracy, so it
+is kept only as `accuracy.latest_call` for comparison [practitioner: Kellogg and Lavner, Balderton
+founder's guide, via the wiki's [forecast accuracy](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/forecast-accuracy.md)]. Undefined when
 actual is zero (those calls are left out and counted). Needs an owner column on the deals. Method sources: Umbrex and a tracking-signal write-up [practitioner]. Goal: within
 10% of actual; a Forrester Consulting survey cited by Clari/Salesloft found over half miss the
 monthly forecast by more than 10% [vendor-cited]. A rep is flagged over-optimistic or
@@ -422,7 +468,7 @@ verdict says so, so the two never disagree: "within the bias limit; calls run pe
 With dated forecast calls, for each rep and completed quarter: the first, middle and latest call,
 each as (call - result) / result, and the swing = (largest call - smallest call) / result. A rep
 with 3+ calls in a quarter (`call_swing_min_calls`) and a swing above 25% (`call_swing_flag`) is
-flagged "late-moving forecast" [pack default]. Accuracy and bias still use only the latest call.
+flagged "late-moving forecast" [pack default]. Accuracy and bias use the week-3 call (above).
 Every rep-quarter is in `call_trajectory.csv` (owner, period, calls, first, mid, latest, actual,
 first_vs_actual, mid_vs_actual, latest_vs_actual, swing, late_moving) and in the summary's
 `call_trajectory`. The report gives it its own section, "Forecast calls through the quarter", leaves

@@ -1,0 +1,11 @@
+[
+ {
+  "id": "BC-m1",
+  "skill": "revops-billing-collections",
+  "case": "BC-01-overdue-not-chased-no-owner",
+  "file": "scripts/billing_collections.py",
+  "find": "        if can_chase and dpd > cfg[\"chase_after_days\"] and (last is None",
+  "replace": "        if False and can_chase and dpd > cfg[\"chase_after_days\"] and (last is None",
+  "note": "overdue invoices with no chase are no longer reported"
+ }
+]

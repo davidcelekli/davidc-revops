@@ -1,11 +1,11 @@
 call,record_id,account,field,crm_field,current,recommended,status,quote,reason,by
-northgate-1,OPP-2001,Northgate Analytics,stage,Stage,Discovery,Proposal,Update,We agreed to move to proposal.,,rule
+northgate-1,OPP-2001,Northgate Analytics,stage,Stage,Discovery,Proposal,Check,We agreed to move to proposal.,"OPP-004: the move from Discovery to Proposal skips Demo. OPP-004/005; API writes bypass pipeline rules, so a person confirms this move before it is written.",rule
 northgate-1,OPP-2001,Northgate Analytics,next_step,Next Step,,We send pricing and the security pack,Update,"Next step: we send pricing and the security pack by Friday, Nov 20.",,rule
 northgate-1,OPP-2001,Northgate Analytics,next_step_date,Next Step Date,,2026-11-20,Update,"Next step: we send pricing and the security pack by Friday, Nov 20.",,rule
 northgate-2,OPP-2001,Northgate Analytics,amount,Amount (ARR),40000,48000,Update,"The team is happy with the plan at $48,000 a year.",,rule
 northgate-2,OPP-2001,Northgate Analytics,competitor,Competitor (main),,Forecastly,Update,"We’re also looking at Forecastly, mostly on price.",,rule
 northgate-3,OPP-2001,Northgate Analytics,economic_buyer,Economic Buyer Name,,Victor Hale,Update,"Our COO, Victor Hale, has final sign-off.",,rule
-lumen-1,OPP-2002,Lumen Dental,stage,Stage,Demo,Negotiation,Update,"We signed off internally, so please move this to negotiation.",,rule
+lumen-1,OPP-2002,Lumen Dental,stage,Stage,Demo,Negotiation,Check,"We signed off internally, so please move this to negotiation.","OPP-004: the move from Demo to Negotiation skips Proposal. OPP-004/005; API writes bypass pipeline rules, so a person confirms this move before it is written.",rule
 lumen-1,OPP-2002,Lumen Dental,amount,Amount (ARR),30000,36000,Update,"Our budget was $80,000, but the annual price we agreed is $36,000 a year.",,rule
 lumen-2,OPP-2002,Lumen Dental,next_step,Next Step,,I'll send the redlines,Update,"I'll send the redlines on Friday, Nov 27.",,rule
 lumen-2,OPP-2002,Lumen Dental,next_step_date,Next Step Date,,2026-11-27,Update,"I'll send the redlines on Friday, Nov 27.",,rule

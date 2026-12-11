@@ -1,0 +1,11 @@
+[
+ {
+  "id": "MP-m1",
+  "skill": "revops-marketing-performance",
+  "case": "MP-01-sourced-by-changed-after-creation",
+  "file": "scripts/marketing_performance.py",
+  "find": "    changed = [c for c in R[\"credit\"].values() if any(e[\"kind\"] == \"changed after creation\" for e in c[\"events\"])]",
+  "replace": "    changed = []",
+  "note": "sourced-by changes after creation are no longer reported"
+ }
+]

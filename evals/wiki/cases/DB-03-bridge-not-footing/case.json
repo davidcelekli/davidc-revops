@@ -1,0 +1,6 @@
+{
+ "id": "DB-03-bridge-not-footing",
+ "skill": "revops-dashboards",
+ "title": "ARR bridge whose 2026-Q3 lines don't add up",
+ "command": "{py} {skill}/scripts/build_dashboard.py --spec {input}/spec.json --out {out}"
+}

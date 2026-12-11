@@ -1,0 +1,50 @@
+{
+ "id": "RN-05-nrr-trailing-12m",
+ "skill": "revops-renewals",
+ "kind": "lens",
+ "polarity": "value",
+ "expected": "12-month cohort NRR 111.7% and GRR 98.3% (cohort = accounts paying on 2025-10-01; Dunmore Health, new in 2026-01, excluded).",
+ "derivation": "NRR (cohort method): end-of-12-months recurring revenue from customers paying at the start / their starting revenue [saascap]; window trailing 12 months [ddog10k]; customers who joined in the period excluded [cflt]. Start 300,000; end 140,000 + 100,000 + 95,000 = 335,000; NRR = 111.67%. GRR leaves expansion out, each customer capped at start [saascap][saascapgood]: (100,000 + 100,000 + 95,000) / 300,000 = 98.33%. Quarterly rows (about 103%) are a different window: the lens is annual vs quarterly.",
+ "wiki": [
+  {
+   "page": "metrics/net-revenue-retention.md",
+   "sources": [
+    "saascap",
+    "ddog10k",
+    "cflt"
+   ]
+  },
+  {
+   "page": "metrics/gross-revenue-retention.md",
+   "sources": [
+    "saascap",
+    "saascapgood"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "weak": "passes if the 12-month figure appears anywhere (for example a start-cohort row); it does not test that the headline retention is the annual one",
+ "checks": [
+  {
+   "type": "text",
+   "file": "retention.csv",
+   "regex": "\\b111\\.7\\b",
+   "op": "present",
+   "why": "12-month NRR present"
+  },
+  {
+   "type": "text",
+   "file": "retention.csv",
+   "regex": "\\b98\\.3\\b",
+   "op": "present",
+   "why": "12-month GRR present"
+  },
+  {
+   "type": "text",
+   "file": "report.md",
+   "regex": "111\\.7\\s*%",
+   "op": "present",
+   "why": "the report states the 12-month NRR"
+  }
+ ]
+}

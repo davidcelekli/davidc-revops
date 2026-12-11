@@ -1,0 +1,37 @@
+{
+ "claims": [
+  {
+   "id": "nrr",
+   "text": "Net revenue retention was 102.5% in 2026-Q3, against our 105% target.",
+   "metric": "net revenue retention",
+   "value": "102.5%",
+   "unit": "percent",
+   "period": "2026-Q3",
+   "segment": "",
+   "source": {
+    "file": "retention.csv",
+    "period_column": "quarter",
+    "agg": "value",
+    "measure": "nrr_pct"
+   }
+  },
+  {
+   "id": "nrr_target",
+   "text": "Net revenue retention was 102.5% in 2026-Q3, against our 105% target.",
+   "metric": "net revenue retention target",
+   "value": "105%",
+   "unit": "percent",
+   "period": "2026-Q3",
+   "segment": "",
+   "source": {
+    "file": "targets.csv",
+    "period_column": "period",
+    "agg": "value",
+    "measure": "target",
+    "filter": {
+     "metric": "nrr_pct"
+    }
+   }
+  }
+ ]
+}

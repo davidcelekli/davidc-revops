@@ -1,0 +1,43 @@
+{
+ "id": "OS-04-onboarding-without-success-criteria",
+ "skill": "revops-onboarding-support",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "D-611 (Ivers Clinic) is flagged: no success plan, baseline or dated success measure, and no first value 70 days after start (past the 30-day target). D-610 has all of them and reached first value on day 20.",
+ "derivation": "failure-modes/onboarding-without-success-criteria.md, Signal: 'Success plans missing, or without a baseline or a dated target' [^operator]; What good looks like: 'a written success plan with a baseline, a dated success measure and a first-value milestone' [^operator]; 'first value within 30 days and onboarding complete within 45' [^glonb].",
+ "wiki": [
+  {
+   "page": "failure-modes/onboarding-without-success-criteria.md",
+   "sources": [
+    "operator",
+    "glonb"
+   ]
+  },
+  {
+   "page": "metrics/time-to-value.md",
+   "sources": [
+    "glonb"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "findings.csv",
+   "regex": "(?m)^(?=[^\\n]*D-611)[^\\n]*$",
+   "op": "present"
+  },
+  {
+   "type": "text",
+   "file": "findings.csv",
+   "regex": "(?m)^(?=[^\\n]*D-610)[^\\n]*$",
+   "op": "absent"
+  }
+ ]
+}

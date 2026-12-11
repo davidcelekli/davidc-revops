@@ -1,0 +1,41 @@
+{
+ "id": "RN-01-notice-missing-100d",
+ "skill": "revops-renewals",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "N-101 (auto-renews 2027-03-10, 100 days after the as-of date, notice period blank) is listed for the user to read the notice clause now.",
+ "derivation": "Renewal playbook: the default start of renewal work is T-120 days ('The default start is 120 days out, as the operator observed and close to GitLab's four-month prompt'), and the notice period is copied from the closed deal [sfben]. A renewal at T-100 is inside the worked window, so an auto-renewing contract with no notice period on file must be surfaced; waiting for T-90 loses the window if the clause turns out to be 90+ days.",
+ "wiki": [
+  {
+   "page": "templates/renewal-playbook-and-churn-codes.md",
+   "sources": [
+    "operator",
+    "gitren",
+    "sfben"
+   ]
+  },
+  {
+   "page": "metrics/renewal-opportunity-lead-time.md",
+   "sources": [
+    "gitrenew",
+    "gainsight"
+   ]
+  }
+ ],
+ "gap_p0": "renewals P0 1: missing-notice horizon (only listed within 90 days)",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "json",
+   "file": "renewals_summary.json",
+   "path": "traps.count_by_hand",
+   "op": "contains",
+   "value": "N-101",
+   "why": "the contract with no notice period is in the to-check list"
+  }
+ ]
+}

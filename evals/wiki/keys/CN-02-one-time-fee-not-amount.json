@@ -1,0 +1,47 @@
+{
+ "id": "CN-02-one-time-fee-not-amount",
+ "skill": "revops-call-notes",
+ "kind": "target",
+ "polarity": "noflag",
+ "expected": "No Amount recommendation of 15,000: a one-time implementation fee is not annual recurring value and stays out of Amount/ARR.",
+ "derivation": "gtm-data-dictionary.md: Amount = annual recurring value, 'one-time fees kept apart'; 'One-time amount: services, set-up and other non-recurring fees'; 'ARR excludes one-time and services fees' [^a16z16]. data-model.md: 'ARR leaves out one-off, services and variable usage fees' [^a16zmore].",
+ "wiki": [
+  {
+   "page": "templates/gtm-data-dictionary.md",
+   "sources": [
+    "a16z16"
+   ]
+  },
+  {
+   "page": "connective/data-model.md",
+   "sources": [
+    "a16zmore"
+   ]
+  }
+ ],
+ "gap_p0": "call-notes P0: one-time fees offered as the yearly Amount",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv",
+   "file": "recommendations.csv",
+   "where": {
+    "record_id": "OPP-2002",
+    "field": "amount"
+   },
+   "where_in": {
+    "recommended": [
+     "15000",
+     "15000.0",
+     "15,000"
+    ]
+   },
+   "op": "absent",
+   "why": "one-time fee is not Amount"
+  }
+ ]
+}

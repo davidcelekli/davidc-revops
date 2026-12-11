@@ -1,0 +1,31 @@
+{
+ "id": "DB-04-clean-bridge",
+ "skill": "revops-dashboards",
+ "kind": "control",
+ "polarity": "noflag",
+ "expected": "No reconciliation warning; the page builds.",
+ "derivation": "Every quarter satisfies start + new + expansion - contraction - churn = end [kboard][sacksm].",
+ "wiki": [
+  {
+   "page": "metrics/arr-bridge.md",
+   "sources": [
+    "kboard",
+    "sacksm"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "dashboard.html",
+   "regex": "(reconcile|doesn.t add up|does not add up)",
+   "op": "absent"
+  }
+ ]
+}

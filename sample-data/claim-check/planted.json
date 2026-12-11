@@ -25,6 +25,7 @@
     "pipeline_section": "FALSE",
     "nrr": "TRUE",
     "grr": "TRUE",
+    "nrr_quarter": "PARTIAL",
     "nps": "UNVERIFIED"
   },
   "decoys_true": [
@@ -55,7 +56,14 @@
     [
       "summary_pipeline",
       "pipeline_section"
+    ],
+    [
+      "nrr",
+      "nrr_quarter"
     ]
+  ],
+  "window_partial": [
+    "nrr_quarter"
   ],
   "unclaimed_numbers": [
     "$177k",

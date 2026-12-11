@@ -1,0 +1,30 @@
+{
+  "ageing_buckets": [
+    30,
+    60,
+    90
+  ],
+  "over_days_share": 60,
+  "dso_months": 12,
+  "dso_trailing_months": 3,
+  "dso_benchmark_median": 59,
+  "dso_benchmark_top_quartile": 38,
+  "dso_min_invoices": 10,
+  "default_terms_days": 30,
+  "standard_terms_days": 30,
+  "chase_after_days": 30,
+  "chase_recency_days": 14,
+  "owner_after_days": 60,
+  "usage_billing_lag_days": 15,
+  "usage_in_arrears": true,
+  "first_invoice_days": 30,
+  "burn_fast": 1.2,
+  "burn_slow": 0.8,
+  "burn_window_months": 3,
+  "burn_runout_margin_days": 30,
+  "amount_tolerance_pct": 0.5,
+  "amount_tolerance_abs": 1.0,
+  "reconcile_tolerance_pct": 2.0,
+  "timezone": "UTC",
+  "bookings_basis": "as in the deals file"
+}

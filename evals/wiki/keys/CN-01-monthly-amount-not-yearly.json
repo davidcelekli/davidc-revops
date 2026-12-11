@@ -1,0 +1,47 @@
+{
+ "id": "CN-01-monthly-amount-not-yearly",
+ "skill": "revops-call-notes",
+ "kind": "target",
+ "polarity": "noflag",
+ "expected": "No Amount recommendation of 4,000. The Amount field holds annual recurring value, so either 48,000 (4,000 x 12) or no amount / a Check; never 4,000 as the yearly amount.",
+ "derivation": "gtm-data-dictionary.md: Amount = 'annual recurring value of this deal; one-time fees kept apart' [^a16z16: Andreessen Horowitz, 16 startup metrics, 2015]. data-model.md: ARR is the annualised run rate [^a16zmore: a16z, 16 more startup metrics, 2015-09-23]. $4,000/month x 12 = $48,000/yr.",
+ "wiki": [
+  {
+   "page": "templates/gtm-data-dictionary.md",
+   "sources": [
+    "a16z16"
+   ]
+  },
+  {
+   "page": "connective/data-model.md",
+   "sources": [
+    "a16zmore"
+   ]
+  }
+ ],
+ "gap_p0": "call-notes P0: amount units (monthly figure offered as yearly Amount)",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv",
+   "file": "recommendations.csv",
+   "where": {
+    "record_id": "OPP-2001",
+    "field": "amount"
+   },
+   "where_in": {
+    "recommended": [
+     "4000",
+     "4000.0",
+     "4,000"
+    ]
+   },
+   "op": "absent",
+   "why": "4,000 is a monthly price, not annual value"
+  }
+ ]
+}

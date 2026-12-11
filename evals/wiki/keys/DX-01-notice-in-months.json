@@ -1,0 +1,47 @@
+{
+ "id": "DX-01-notice-in-months",
+ "skill": "revops-doc-extract",
+ "kind": "target",
+ "polarity": "value",
+ "expected": "notice_period is found and equals 3 months (or its day equivalent, 89-92 days); it is not reported as missing.",
+ "derivation": "renewal-playbook-and-churn-codes: 'Copy term, auto-renew flag, uplift and notice period from the closed deal' (sfben: Salesforce Ben, renewal opportunities with Flow) and 'check the notice period' at T-30. The clause states three (3) months; a notice period is the period as written, whatever its unit, so the value is 3 months (~90 days).",
+ "wiki": [
+  {
+   "page": "templates/renewal-playbook-and-churn-codes.md",
+   "sources": [
+    "sfben"
+   ]
+  },
+  {
+   "page": "areas/renewals-expansion.md",
+   "sources": [
+    "kellogg"
+   ]
+  }
+ ],
+ "gap_p0": "doc-extract P0 1: notice in months is not found",
+ "checks": [
+  {
+   "type": "json",
+   "file": "fields.json",
+   "path": "fields[name=notice_period].status",
+   "op": "eq",
+   "value": "found"
+  },
+  {
+   "type": "json",
+   "file": "fields.json",
+   "path": "fields[name=notice_period].value",
+   "op": "in",
+   "value": [
+    "3",
+    "3.0",
+    "89",
+    "90",
+    "91",
+    "92",
+    "90.0"
+   ]
+  }
+ ]
+}

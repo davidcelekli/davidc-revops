@@ -1,0 +1,6 @@
+{
+ "id": "BC-03-lens-hybrid-arrears-overage",
+ "skill": "revops-billing-collections",
+ "title": "Commit billed monthly in advance, every overage month billed in arrears",
+ "command": "{py} {skill}/scripts/billing_collections.py --invoices {input}/invoices.csv --payments {input}/payments.csv --contracts {input}/contracts.csv --usage {input}/usage.csv --as-of 2026-12-01 --out {out}"
+}

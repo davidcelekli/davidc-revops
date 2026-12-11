@@ -393,6 +393,9 @@ def revenue_spec(world, tables, cur_q, pack_root):
         if any(f.startswith("data/") and not tables.get(f[5:], (None, []))[1] for f in files if f):
             continue
         wd.pop("elapsed", None)
+        fin = wd.get("finance") or ""
+        if fin.startswith("data/") and not tables.get(fin[5:], (None, []))[1]:
+            wd.pop("finance")   # no finance export: board metrics from the bridge alone, the rest "needs a finance file"
         keep.append(wd)
     ids = {wd.get("id") for wd in keep}
     spec["widgets"] = keep

@@ -1,0 +1,35 @@
+{
+ "id": "DB-02-nrr-window-monthly",
+ "skill": "revops-dashboards",
+ "kind": "lens",
+ "polarity": "value",
+ "expected": "NRR over the trailing 12 months is 109.6% (monthly NRR is about 100.8%); the page states the 12-month figure.",
+ "derivation": "Same definition as DB-01 at monthly grain: NRR window is trailing 12 months, reported monthly or quarterly [ddog10k]. Start 2,000,000; +12 x 20,000 - 12 x 4,000 = 2,192,000 -> 109.6%. A monthly ratio is a different window. ARR bridge window may be a month or a quarter [kboard], but the retention rate's window is 12 months.",
+ "wiki": [
+  {
+   "page": "metrics/net-revenue-retention.md",
+   "sources": [
+    "saascap",
+    "ddog10k",
+    "kellogg2"
+   ]
+  },
+  {
+   "page": "metrics/arr-bridge.md",
+   "sources": [
+    "kboard",
+    "sacksm"
+   ]
+  }
+ ],
+ "gap_p0": "dashboards P0: retention window (monthly grain variant)",
+ "checks": [
+  {
+   "type": "text",
+   "file": "dashboard.html",
+   "regex": "NRR[^%<]{0,80}109\\.6\\s*%",
+   "op": "present",
+   "why": "trailing-12-month NRR from monthly bridge"
+  }
+ ]
+}

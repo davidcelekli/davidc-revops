@@ -1,0 +1,6 @@
+{
+ "id": "DX-02-escalator-is-not-a-cap",
+ "skill": "revops-doc-extract",
+ "title": "A fixed annual price escalator, with no cap language",
+ "command": "{node} {skill}/scripts/parse.ts --in {input}/order_form.md --out {out}"
+}

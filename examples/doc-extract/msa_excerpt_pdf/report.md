@@ -33,11 +33,15 @@ Status: **ok**.
 - total_contract_value: not found
 - auto_renewal: not found
 - notice_period: not found
+- price_escalator: not found
+- usage_commitment: not found
+- overage_rate: not found
+- unused_commitment_rollover: not found
 - free_months: not found
 
 ## Derived (computed from found fields, not stated in the document)
 
-- end_date: 2028-01-31, from start_date and term_length: start date + term months - 1 day (no end date was stated)
+- end_date: 2028-01-31, from start_date and term_length: start date + term months - 1 day, kept at month end (no end date was stated)
 
 ## Document map
 

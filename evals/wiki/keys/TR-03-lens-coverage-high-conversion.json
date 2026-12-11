@@ -1,0 +1,47 @@
+{
+ "id": "TR-03-lens-coverage-high-conversion",
+ "skill": "revops-territories",
+ "kind": "lens",
+ "polarity": "noflag",
+ "expected": "No rep is flagged for low pipeline and there is no 'review pipeline generation' recommendation: history converts 16 of 24 deals (67%), so required coverage is about 1 / 0.67 = 1.5x and every rep holds 2.2x.",
+ "derivation": "metrics/pipeline-coverage.md: 'Required coverage comes from history, not a rule: 1 / the share of pipeline ... that closed won' [^kcov: Kellogg, 'Target pipeline coverage is not the inverse of win rate']; failure-modes/fixed-coverage-rule.md: set it separately by segment and type, 'expansion can convert close to or above 100%' [^k3x]. A fixed 3x floor is the failure mode.",
+ "wiki": [
+  {
+   "page": "metrics/pipeline-coverage.md",
+   "sources": [
+    "kcov",
+    "ktogo"
+   ]
+  },
+  {
+   "page": "failure-modes/fixed-coverage-rule.md",
+   "sources": [
+    "kcov",
+    "k3x"
+   ]
+  }
+ ],
+ "gap_p0": "territories P0: replace the fixed 3-5x pipeline / annual quota coverage check",
+ "weak": "History gives a closed-deal win rate, not week-3 pipeline conversion (no snapshots exist in this input); the wiki's preferred base is fixed-point conversion.",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv",
+   "file": "balance_scorecard.csv",
+   "where": {
+    "pipeline_coverage": "low"
+   },
+   "op": "absent"
+  },
+  {
+   "type": "text",
+   "file": "report.md",
+   "regex": "review pipeline generation",
+   "op": "absent"
+  }
+ ]
+}

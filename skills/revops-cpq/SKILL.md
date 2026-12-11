@@ -1,6 +1,6 @@
 ---
 name: revops-cpq
-description: "Prices quotes from a CSV catalogue and pricing rules with exact money, edits templates, catalogues and discounts, builds order forms as Markdown, HTML and PDF, and keeps a local e-signature record. Use for CPQ, quotes, templates or signing."
+description: "Prices quotes from a CSV catalogue and rules with exact money, routes discounts, special terms and custom lines to tiered approvers, builds order forms (Markdown, HTML, PDF) and keeps a local e-signature record. Use for CPQ, quotes, approvals, templates or signing."
 ---
 
 # RevOps CPQ
@@ -49,7 +49,8 @@ run directly by Node's type stripping. No npm install is needed: they use Node b
 |---|---|---|
 | Catalogue (`--catalogue`, CSV or JSON) | Required | `sku, name, family, description, list_price, unit, billing (recurring, one_time, usage), active, currency`. One list price per product, zero or more; a different `currency` is warned about, never converted. |
 | Pricing rules (`--rules`, CSV or JSON) | Required (may be header only) | `name, kind, skus, families, priority, active, starts_on, ends_on, config` (config is JSON). Kinds and settings: `references/method.md`. |
-| Quote (`--quote`, JSON) | Required | Template, currency, term, start date, one year of lines per 12 months of the term (or `lines`, copied to each year), customer values, other values, special terms, `approved`, signatories. No negative quantity or price. A line may give `total` (its agreed net) in place of a discount. |
+| Quote (`--quote`, JSON) | Required | Template, currency, term, start date, one year of lines per 12 months of the term (or `lines`, copied to each year), customer values, other values, special terms, `approved`, signatories. No negative quantity or price. A line may give `total` (its agreed net) in place of a discount. A usage line also gives `overage_unit_price` and `unused_commitment`. |
+| Who approves what | For approvals | Without `approvers` on a discount limit, anyone recorded approves. Ask for the approval matrix (who may approve up to which discount) and put it on the limit as `approvers`; ask whether small and enterprise deals use different bands (one limit rule per family or SKU set). |
 | Changes (`--changes`, JSON) | Optional | Typed changes applied in order, all or nothing: to a quote, a template or the catalogue (`references/method.md`). |
 | Who signs, their emails, the seller's name and address | For the document | Every signer role needs a signatory, and every template variable a value. |
 
@@ -140,10 +141,22 @@ discount. Never compute a price or a discount yourself; every amount comes from 
   uplift, or an agreed price or discount. An agreed price on a line switches off its tiers and
   uplift; confirm it was meant.
 - **Approvals.** A discount limit measures each line's net against its catalogue list price, for
-  the months the year covers. So a discount written as an agreed price, reached through tier
-  prices or stacked from rules needs approval like a percentage does. An approval holds for
-  exactly the percentage it names. Run `catalogue_check.ts`: `tier_over_limit` lists tier prices
-  that send every quote at that volume for approval.
+  the months the year covers, and in later years against the uplifted list (uplift never hides a
+  discount). So a discount written as an agreed price, reached through tier prices or stacked
+  from rules needs approval like a percentage does. A discount exactly at the limit needs none.
+  An approval holds for exactly the percentage it names. When the limit names `approvers`, the
+  pending entry says who must approve, and an approval whose `role` (or title in `by`) ranks
+  lower is refused. Run `catalogue_check.ts`: `tier_over_limit` lists tier prices that send every
+  quote at that volume for approval.
+- **Special terms and custom lines.** Every special term waits for approval of its exact text
+  (`special_term:<id>`), and a line not in the catalogue waits for approval after a product or
+  engineering feasibility check, whenever any discount limit exists. Approve by copying the
+  pending entry's `year`, `sku` and `discount_percent`. Prefer a catalogue product or a
+  structured field to a special term where one exists.
+- **Usage lines.** A usage product's line is priced at the committed quantity. It needs
+  `overage_unit_price` and `unused_commitment` (listed in `missing_values` until given); both are
+  printed under "Usage terms" on the document. Ask what overage costs and whether unused units
+  expire or roll over; never invent a premium.
 - **Approval binding.** Bind each approval to the quote it saw: copy the `quote_hash` that
   `price.ts` prints into the entry, with `at` (the day given) and, if it lapses, `expires_on`.
   Any later change to a priced line, the term, the dates, the customer or the special terms
@@ -159,7 +172,8 @@ discount. Never compute a price or a discount yourself; every amount comes from 
   change with `--lint`; pass the same file to `price.ts` and `document.ts`
   (`references/method.md`, "Quote lint").
 - **The effective discount** is the recurring lines' net against the same lines at catalogue
-  list price. It is lower than the line discounts suggest when uplifts apply.
+  list price (not uplifted). It is lower than the line discounts suggest when uplifts apply;
+  the approval check does not net uplifts this way.
 - **Characters.** The PDF draws WinAnsi only (Latin-1 plus a few). `replaced_characters` in
   `document.json` lists anything drawn as `?`. Fix names in other scripts before sending.
 - **A template before you use it.** Run `template.ts show` and fix every problem it lists (a
@@ -210,7 +224,11 @@ threshold with its source (`references/sources.md`). For a single quote, say pla
   `references/esignature.md`.
 - **Pricing scope.** One list price per product and no FX conversion. No proration by day: a
   part year needs an agreed price on the line, as `examples-input/quote_upgrade.json` does. No
-  taxes. Usage lines price the committed quantity given.
+  taxes. Usage lines price the committed quantity given; overage is stated, not priced.
+- **Renewal uplift** goes in `renewal_uplift_percent`, which prints its own clause; never put it in a
+  special term (that waits for approval).
+- **Not covered yet:** structured payment and billing terms (payment terms are only checked as
+  present), a CRM `opportunity_id` and quote timestamps.
 - **Trusted input.** `document.ts` trusts `priced_quote.json` as `price.ts` wrote it. It checks
   again what it can (status, problems, the years against the term, signers and their fields),
   but re-run `price.ts` after any hand edit.
@@ -220,6 +238,32 @@ threshold with its source (`references/sources.md`). For a single quote, say pla
   file with a rule that does not read, rather than drop them; fix those rows by hand first. It
   also refuses to write any cell a spreadsheet would run as a formula (one starting `=`, `+`,
   `@`, tab, CR, or `-` on a non-number), from the inputs or the changes.
+
+## Lenses: pricing model and segment
+
+- **Seat or subscription:** the default; term, uplift and billing frequency carry the deal.
+- **Usage or hybrid:** set `billing` to `usage` in the catalogue. Usage lines are the commitment;
+  the quote must also state the overage rate and what happens to unused commitment, so billing can
+  invoice overage from day one.
+- **Segment:** limits apply per SKU or family; for different SMB and enterprise bands, use separate
+  limit rules (or catalogue families) per segment, each with its own `approvers`. A spend ladder or
+  "no discount on monthly plans" can't be expressed yet.
+
+## Shared definitions with revops-deal-desk
+
+Both skills read four things the same way (full text in `references/method.md`, "Shared
+definitions"): a discount exactly at a tier limit stays in that tier; uplift never absorbs
+discount; every special (non-standard) term and custom line needs a recorded approval; usage and
+overage billed as used are not the commitment and not recurring overbilling.
+
+## Grounded in
+
+- CPQ and quoting: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/cpq-quoting.md
+- Discount approval matrix: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/discount-approval-matrix.md
+- Side terms agreed outside the deal desk: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/side-terms-outside-deal-desk.md
+- Custom deal sold without a feasibility check: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/custom-deal-without-feasibility-check.md
+- Unclear discount authority: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/unclear-discount-authority.md
+- Usage delivered but not billed: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/unbilled-usage.md
 
 ## References
 

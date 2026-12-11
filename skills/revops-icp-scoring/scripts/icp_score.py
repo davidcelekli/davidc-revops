@@ -24,6 +24,7 @@ Exit codes: 0 ok, 1 bad input (a JSON error on stdout).
 
 import argparse
 import csv
+import datetime
 import json
 import math
 import os
@@ -58,7 +59,15 @@ ALIASES = {
     "lost_reason": ["lost_reason", "closed_lost_reason", "loss_reason", "reason_lost"],
     "competitor": ["competitor", "lost_to", "competitor_name"],
     "amount": ["amount", "opportunity_amount", "deal_size"],
-    "engagement": ["engagement", "intent", "engagement_level", "engagement_score"],
+    "engagement": ["engagement", "engagement_level", "engagement_score"],
+    # third-party intent is its own field: it breaks ties, it never sends an account to a person alone
+    "intent": ["intent", "intent_level", "intent_score", "third_party_intent"],
+    "owner": ["owner", "owner_name"],
+    "owner_role": ["owner_role"],
+    "open_opportunity": ["open_opportunity", "open_opp", "open_opportunity_id", "has_open_opportunity"],
+    "expansion_type": ["expansion_type", "expansion_lane"],
+    "pqa": ["pqa", "product_qualified", "product_qualified_account", "pqa_score"],
+    "won_date": ["won_date", "closed_won_date", "start_date", "customer_since", "close_date"],
     "sales_cycle_days": ["sales_cycle_days", "sales_cycle", "days_to_close"],
     "aliases": ["aliases", "domain_aliases", "other_domains", "alt_domains"],
     "relationship_stage": ["relationship_stage", "relationship"],
@@ -77,6 +86,8 @@ CANDIDATES = {
     "company_type": ("company_type", "company_type"), "use_case": ("use_case", "use_case"),
     "gtm_share_band": ("gtm_share_pct", "gtm"),
 }
+BASE_CANDIDATES = dict(CANDIDATES)
+EXTRA_BANDS = {}   # extra attribute -> quartile cut points, when its values are numbers
 FAMILY_LIMIT = {"tech": 2}
 SIZE_BANDS = [(1, 49, "1-49"), (50, 199, "50-199"), (200, 999, "200-999"), (1000, 4999, "1,000-4,999"),
               (5000, 10**9, "5,000+")]
@@ -95,6 +106,11 @@ DEFAULTS = {
     "competitor_domains": [],
     "small_sample": 30, "win_chance_prior": 10, "lost_reason_min_share": 0.05,
     "currency": None,                  # ISO code of the amounts when the files don't state one (e.g. "EUR")
+    "extra_attributes": [],            # your own columns to test as fit attributes, e.g. a domain measure
+    "out_of_time": {"days": 90, "min_wins": 10, "margin": 0.15},   # stale-model check on the latest wins
+    "retest_days": 90,                 # retest the model against new wins every quarter [operator]
+    "company_stage": None,             # "early": a failed or untestable backtest gives a beachhead hypothesis
+    "pqa_threshold": 50,               # a 0-100 PQA score at or above this is a product-qualified account
 }
 EXISTING = "Existing customer: expansion"
 WORKABLE = ("Tier 1", "Tier 2", "Tier 3", "Enrich first")
@@ -447,10 +463,47 @@ def size_band(v):
     return None
 
 
+def setup_extra_attributes(cfg, rows):
+    """Add the config's `extra_attributes` (a domain measure such as clients managed, or a pre-sale spend
+    line) as candidate attributes, each in its own family. Numbers are cut at the quartiles of the
+    training rows; text is used as it is."""
+    CANDIDATES.clear()
+    CANDIDATES.update(BASE_CANDIDATES)
+    EXTRA_BANDS.clear()
+    for name in cfg.get("extra_attributes") or []:
+        key = norm_header(str(name))
+        if not key:
+            continue
+        attr = "extra:" + key
+        CANDIDATES[attr] = (key, attr)
+        vals = [r["_raw"].get(key, "") for r in rows if r["_raw"].get(key, "") != ""]
+        nums = sorted(n for n in (num(v) for v in vals) if n is not None)
+        if nums and len(nums) >= 0.8 * len(vals):
+            cuts = sorted({nums[int(q * (len(nums) - 1))] for q in (0.25, 0.5, 0.75)})
+            EXTRA_BANDS[attr] = cuts
+
+
+def extra_band(attr, v):
+    n = num(v)
+    if n is None:
+        return None
+    cuts = EXTRA_BANDS[attr]
+    if n < cuts[0]:
+        return f"under {cuts[0]:g}"
+    for lo, hi in zip(cuts, cuts[1:]):
+        if n < hi:
+            return f"{lo:g} to under {hi:g}"
+    return f"{cuts[-1]:g} or more"
+
+
 def features(rec):
     f = {}
     for name, (src, _fam) in CANDIDATES.items():
         v = rec.get(src)
+        if name.startswith("extra:"):
+            v = rec.get("_raw", {}).get(src)
+            if v not in (None, "") and name in EXTRA_BANDS:
+                v = extra_band(name, v)
         if v in (None, ""):
             continue
         if name == "size_band":
@@ -662,7 +715,8 @@ def yn(v):
 def attr_label(a):
     return {"size_band": "employees", "gtm_share_band": "GTM share of headcount", "naics_3": "NAICS (3-digit)",
             "sub_industry": "sub-industry", "funding_stage": "funding stage", "company_type": "company type",
-            "use_case": "use case"}.get(a, ("uses " + a[5:]) if a.startswith("tech:") else a)
+            "use_case": "use case"}.get(a, ("uses " + a[5:]) if a.startswith("tech:") else
+                                        a[6:].replace("_", " ") if a.startswith("extra:") else a)
 
 
 def explain(contribs, n=3):
@@ -871,6 +925,63 @@ def backtest(recs, cfg, folds=5, seed=11):
     return out
 
 
+def parse_day(v):
+    s = str(v or "").strip()[:10]
+    for fmt in ("%Y-%m-%d", "%Y/%m/%d", "%d/%m/%Y", "%m/%d/%Y"):
+        try:
+            return datetime.datetime.strptime(s, fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def out_of_time(recs, cfg):
+    """Stale-model check: fit the model on everything except the latest wins (and any dated losses in the same
+    window), score those recent records, and compare the share of recent wins landing in Tier 1-2 with the
+    share of earlier wins (cross-validated). The window is `out_of_time.days` before the latest date."""
+    oc = cfg["out_of_time"]
+    dated = [(r, parse_day(r["rec"].get("won_date"))) for r in recs if r.get("rec") is not None]
+    days = [d for _r, d in dated if d is not None]
+    res = {"days": oc["days"], "min_wins": oc["min_wins"], "margin": oc["margin"], "latest_date": None,
+           "recent_wins": 0, "recent_wins_tier12": None, "earlier_wins_tier12": None, "recent_by_tier": {},
+           "verdict": "not assessed", "why": ""}
+    if not days:
+        res["why"] = "no won date (won_date, start_date or close_date) in the customer file"
+        return res
+    latest = max(days)
+    cutoff = latest - datetime.timedelta(days=oc["days"])
+    res["latest_date"] = latest.isoformat()
+    recent_ids = {id(r) for r, d in dated if d is not None and d > cutoff}
+    recent = [r for r in recs if id(r) in recent_ids]
+    older = sorted((r for r in recs if id(r) not in recent_ids),
+                   key=lambda r: json.dumps(r.get("rec"), sort_keys=True, default=str))
+    recent_wins = [r for r in recent if r["won"]]
+    res["recent_wins"] = len(recent_wins)
+    if len(recent_wins) < oc["min_wins"]:
+        res["why"] = (f"{len(recent_wins)} wins in the last {oc['days']} days; at least {oc['min_wins']} are needed")
+        return res
+    model, _, _ = select_attributes(older, cfg)
+    if not model:
+        res["why"] = "no attribute separates good from poor fits in the earlier records"
+        return res
+    by_tier = defaultdict(lambda: {"records": 0, "wins": 0})
+    for r in recent:
+        t = tier_of(score_features(r["f"], model)[0], cfg)
+        by_tier[t]["records"] += 1
+        by_tier[t]["wins"] += r["won"]
+    res["recent_by_tier"] = {t: by_tier[t] for t in ("Tier 1", "Tier 2", "Tier 3") if by_tier[t]["records"]}
+    res["recent_wins_tier12"] = round((by_tier["Tier 1"]["wins"] + by_tier["Tier 2"]["wins"]) / len(recent_wins), 3)
+    scores = cv_scores(older, cfg, 5, 11)
+    early = [tier_of(sc, cfg) for i, sc in scores.items() if older[i]["won"]]
+    if not early:
+        res["why"] = "no earlier wins to compare with"
+        return res
+    res["earlier_wins_tier12"] = round(sum(t in ("Tier 1", "Tier 2") for t in early) / len(early), 3)
+    drift = res["recent_wins_tier12"] < res["earlier_wins_tier12"] - oc["margin"]
+    res["verdict"] = "drifting" if drift else "holds"
+    return res
+
+
 # ---------- lost reasons, expected value, rank comparison ----------
 
 def lost_reason_differential(lost, min_share):
@@ -1022,29 +1133,78 @@ def compare_ranking(out_rows, rep_recs):
 
 # ---------- prospects ----------
 
-def engagement_level(v):
+ENGAGEMENT_WORDS = {"high": "high", "hot": "high", "active": "high", "yes": "high",
+                    "medium": "medium", "warm": "medium", "med": "medium",
+                    "low": "low", "cold": "low", "no": "low", "none": "low"}
+
+
+def engagement_scale(values):
+    """100 when every numeric value is at most 1 (a 0-1 score), else 1. Same rule as revops-territories."""
+    nums = [n for n in (num(v) for v in values if str(v or "").strip().lower() not in ENGAGEMENT_WORDS)
+            if n is not None]
+    return 100.0 if nums and max(nums) <= 1 else 1.0
+
+
+def engagement_level(v, scale=1.0):
+    """The pack's shared engagement scale (also used by revops-territories): on 0-100, high from 67, medium
+    from 34, low below 34; words high/hot/active/yes, medium/warm, low/cold/no. A pack convention: no
+    published source sets these cut points."""
     if v in (None, ""):
         return None
+    s = str(v).strip().lower()
+    if s in ENGAGEMENT_WORDS:
+        return ENGAGEMENT_WORDS[s]
     n = num(v)
-    if n is not None:
-        return "high" if n >= 50 else "low"
-    return "high" if str(v).strip().lower() in ("high", "hot", "yes", "active") else "low"
+    if n is None:
+        return None
+    n *= scale
+    return "high" if n >= 67 else "medium" if n >= 34 else "low"
 
 
-def route(tier, eng, excluded, reason=""):
-    if tier == EXISTING:
-        return "account owner: expansion"
-    if excluded:
-        return "none: competitor" if reason.startswith("Competitor") else "none: excluded by your rule"
+NO_WORDS = ("", "no", "n", "false", "0", "none", "-", "n/a", "na")
+
+
+def is_yes(v):
+    return str(v or "").strip().lower() not in NO_WORDS
+
+
+def route_rule(tier, eng, excluded, reason="", intent=None, owner="", owner_role="", open_opp=False,
+               expansion="", pqa=False):
+    """(suggested route, rule that fired). Rules run in the routing spec's order and the first match wins:
+    R01 open opportunity, R02/R03 existing customer, R04 owned account, R06 low fit (no person), then
+    R07/R08 fit. Third-party intent is not read here: it only breaks ties in the work order."""
+    owner = (owner or "").strip()
+    if excluded and tier != EXISTING:
+        return ("none: competitor" if reason.startswith("Competitor") else "none: excluded by your rule"), "excluded"
     if tier == "Check record":
-        return "check the record: free-mail domain, find the company's own domain"
+        return "check the record: free-mail domain, find the company's own domain", "matching: free-mail domain"
+    if open_opp:
+        return ("opportunity owner: " + owner) if owner else "opportunity owner", "R01 open opportunity"
+    if tier == EXISTING:
+        lane = (expansion or "").strip().lower()
+        if "same" in lane or "current" in lane or "upsell" in lane or "renewal" in lane:
+            return "CSM: expansion of the current agreement", "R02 existing customer, same team"
+        if "new" in lane or "cross" in lane:
+            return "account executive: new team or product", "R03 existing customer, new team or product"
+        return "account owner: expansion", "R02/R03 existing customer"
+    if owner:
+        role = (owner_role or "").strip()
+        return f"account owner: {owner}" + (f" ({role})" if role else ""), "R04 owned account"
     if tier == "Enrich first":
-        return "enrich before routing"
-    table = {("Tier 1", "high"): "AE now", ("Tier 1", None): "SDR outbound", ("Tier 1", "low"): "SDR outbound",
-             ("Tier 2", "high"): "SDR follow-up", ("Tier 2", None): "nurture", ("Tier 2", "low"): "nurture",
-             ("Tier 3", "high"): "qualification check", ("Tier 3", None): "self-serve or deprioritise",
-             ("Tier 3", "low"): "self-serve or deprioritise"}
-    return table[(tier, eng)]
+        return "enrich before routing", "enrich first"
+    if tier == "Tier 3":
+        return ("self-serve or nurture" if eng == "high" or pqa else "self-serve or deprioritise"), "R06 low fit"
+    if pqa:
+        return "sales assist: product-qualified account", "R07 product-qualified account"
+    table = {("Tier 1", "high"): "AE now", ("Tier 1", "medium"): "SDR follow-up", ("Tier 1", "low"): "SDR outbound",
+             ("Tier 1", None): "SDR outbound",
+             ("Tier 2", "high"): "SDR follow-up", ("Tier 2", "medium"): "nurture", ("Tier 2", "low"): "nurture",
+             ("Tier 2", None): "nurture"}
+    return table[(tier, eng)], ("R07 fit, engaged" if eng == "high" else "R08 fit, unowned")
+
+
+def route(tier, eng, excluded, reason="", **kw):
+    return route_rule(tier, eng, excluded, reason, **kw)[0]
 
 
 def quadrant(tier, eng):
@@ -1171,6 +1331,7 @@ def run(a):
     cur_check = resolve_currency(customers + lost + prospects, stated, src)
     CURRENCY.update(code=cur_check["code"], mixed=cur_check["mixed"])
     has_status = "status" in ccols
+    setup_extra_attributes(cfg, customers + lost)
     recs, notes = label_training(customers, lost, rules, cfg, has_status=has_status)
     fails = parse_failures(customers, "customers") + parse_failures(prospects, "prospects") + parse_failures(lost, "lost")
     checks = [data_check("customers", customers, ccols), data_check("prospects", prospects, pcols)]
@@ -1180,6 +1341,7 @@ def run(a):
     if not chosen:
         raise InputError("no attribute separates good from poor fits; add lost/churn data or fields")
     bt = backtest(recs, cfg)
+    oot = out_of_time(recs, cfg)
     has_lost = bool(lost)
 
     best = [r for r in recs if r["kind"] == "best"]
@@ -1190,12 +1352,24 @@ def run(a):
     has_ev = "potential_arr" in pcols
     stages, p_all = stage_win_chances(customers, lost, cfg["win_chance_prior"]) if has_ev and lost else ({}, None)
     out_rows, missing_counts, n_workable, expansion = [], Counter(), 0, []
+    eng_scale = engagement_scale([p.get("engagement") for p in prospects])
+    int_scale = engagement_scale([p.get("intent") for p in prospects])
+    pqa_scale = engagement_scale([p.get("pqa") for p in prospects])
+    has_intent = "intent" in pcols
+    intent_rank = {}
     for p in prospects:
         f = features(p)
         score, contribs, conf = score_features(f, chosen)
         match = match_customer(p.get("domain"), cust_idx)
         tier, excl = prospect_tier(p, score, conf, cfg, customer=match)
-        eng = engagement_level(p.get("engagement"))
+        eng = engagement_level(p.get("engagement"), eng_scale)
+        intent = engagement_level(p.get("intent"), int_scale)
+        pqa_level = engagement_level(p.get("pqa"), pqa_scale) if num(p.get("pqa")) is None else None
+        pqa_n = num(p.get("pqa"))
+        pqa = (pqa_n * pqa_scale >= cfg["pqa_threshold"]) if pqa_n is not None else pqa_level == "high"
+        sugg, rule = route_rule(tier, eng, bool(excl), excl, intent=intent, owner=p.get("owner", ""),
+                                owner_role=p.get("owner_role", ""), open_opp=is_yes(p.get("open_opportunity")),
+                                expansion=p.get("expansion_type", ""), pqa=pqa)
         twins, band = [], ""
         top_sim = max((similarity(f, r["f"], chosen) for r in active), default=0.0)
         if top_sim > 0:
@@ -1227,9 +1401,12 @@ def run(a):
             "reasons": " | ".join(explain(contribs)), "excluded_because": excl, "fit_flag": flag,
             "look_alike_customers": "; ".join(twins), "value_band": band,
             "engagement": eng or "", "fit_x_engagement": quadrant(tier, eng),
-            "suggested_routing": route(tier, eng, bool(excl), excl),
-            "missing_data": "; ".join(gaps),
+            "suggested_routing": sugg,
+            "missing_data": "; ".join(gaps), "routing_rule": rule,
         })
+        if has_intent:
+            out_rows[-1]["intent"] = intent or ""
+        intent_rank[id(out_rows[-1])] = {"high": 2, "medium": 1}.get(intent, 0)
         if has_ev:
             out_rows[-1].update(expected_value(p, tier, match, stages, p_all, bt, recs, bool(lost)))
         if match:
@@ -1242,7 +1419,8 @@ def run(a):
             if has_ev:
                 expansion[-1]["headroom"] = out_rows[-1]["headroom"]
     order = {"Tier 1": 0, "Tier 2": 1, "Tier 3": 2, "Enrich first": 3, "Check record": 4, EXISTING: 5, "Excluded": 6}
-    out_rows.sort(key=lambda r: (order[r["tier"]], -r["fit_score"], r["prospect_id"]))
+    # third-party intent breaks ties between equal fit scores; it never moves a prospect across tiers
+    out_rows.sort(key=lambda r: (order[r["tier"]], -r["fit_score"], -intent_rank[id(r)], r["prospect_id"]))
     ev_order = []
     if has_ev:
         ev_order = sorted((r for r in out_rows if r["expected_arr"] != ""),
@@ -1277,9 +1455,13 @@ def run(a):
         miss = missing_counts[s["attr"]] / n_workable if n_workable else 0.0
         enrich.append({"attribute": attr_label(s["attr"]), "prospect_coverage": round(1 - miss, 2),
                        "priority": round(s["iv"] * miss, 3),
-                       "where_to_get_it": ENRICH_SOURCES["tech" if s["attr"].startswith("tech:") else s["attr"]]})
+                       "where_to_get_it": ENRICH_SOURCES.get("tech" if s["attr"].startswith("tech:") else s["attr"],
+                                                             "your own records (a column you added)")})
     enrich.sort(key=lambda e: -e["priority"])
-    not_in_data = [(attr_label(n), ENRICH_SOURCES[n]) for n, (src, _f) in CANDIDATES.items() if src not in pcols]
+    raw_heads = set(prospects[0]["_raw"]) if prospects else set()
+    not_in_data = [(attr_label(n), ENRICH_SOURCES.get(n, "your own records (a column you added)"))
+                   for n, (src, _f) in CANDIDATES.items()
+                   if (src not in raw_heads if n.startswith("extra:") else src not in pcols)]
     if "tech_stack" not in pcols:
         not_in_data.append(("tech stack", ENRICH_SOURCES["tech"]))
 
@@ -1331,9 +1513,25 @@ def run(a):
                          "why": f"only {wins} won deals; below {cfg['min_wins']} [vendor: Clay] the weights are unstable",
                          "measure": "won deals available for the next run", "owner": "RevOps", "effort": "S"})
     if not bt["passed"]:
-        recs_out.append({"when": "this week", "what": "Do not route on these tiers yet",
-                         "why": not_passed_why(bt),
-                         "measure": "backtest after adding fields or history", "owner": "RevOps", "effort": "S"})
+        if str(cfg.get("company_stage") or "").lower() == "early":
+            # early-stage teams run one written beachhead ICP with A/B/C tiers before the data can validate it
+            recs_out.append({"when": "this week",
+                             "what": "Use the tiers as a written beachhead hypothesis (A/B/C), not a validated model",
+                             "why": not_passed_why(bt) + "; at an early stage that is expected, so write the ICP down, "
+                                    "work Tier 1 by hand and keep leads in one pool or round robin",
+                             "measure": "win and retention rate of Tier 1 against the rest once 30 or more deals have "
+                                        "closed", "owner": "founder or sales leader", "effort": "S", "decision": True})
+        else:
+            recs_out.append({"when": "this week", "what": "Do not route on these tiers yet",
+                             "why": not_passed_why(bt),
+                             "measure": "backtest after adding fields or history", "owner": "RevOps", "effort": "S"})
+    if oot["verdict"] == "drifting":
+        recs_out.append({"when": "this week", "what": "Recalibrate the model on recent wins before routing on it",
+                         "why": f"only {oot['recent_wins_tier12']:.0%} of the {oot['recent_wins']} wins in the last "
+                                f"{oot['days']} days land in Tier 1-2 under a model fitted on earlier records, against "
+                                f"{oot['earlier_wins_tier12']:.0%} of earlier wins: the profile of who buys is moving",
+                         "measure": "share of new wins landing in Tier 1-2 at the next quarterly retest",
+                         "owner": "RevOps", "effort": "M"})
     if cut:
         recs_out.append({"when": "this week", "what": f"Set tier cutoffs to Tier 1 >= {cut['tier1']:g} and Tier 2 >= {cut['tier2']:g}",
                          "why": f"with the current cutoffs {t12:.0%} of scored prospects are Tier 1-2; a useful list is "
@@ -1347,7 +1545,8 @@ def run(a):
                          "measure": "expansion pipeline opened on these accounts", "owner": "account management",
                          "effort": "S"})
     extra = {"expansion": expansion, "has_ev": has_ev, "has_lost": bool(lost), "stages": stages, "p_all": p_all,
-             "ev_order": ev_order, "lost_diff": lost_diff, "comparison": comparison}
+             "ev_order": ev_order, "lost_diff": lost_diff, "comparison": comparison, "out_of_time": oot,
+             "routing": Counter(r["routing_rule"] for r in out_rows), "has_intent": has_intent}
     model = {"config": cfg, "labelling": notes, "data_check": checks, "parse_failures": dict(fails),
              "attributes": [{"attr": s["attr"], "label": attr_label(s["attr"]), "iv": s["iv"],
                              "coverage": s["coverage"], "values": s["table"]} for s in chosen],
@@ -1356,7 +1555,11 @@ def run(a):
              "attributes_below_iv_keep": sum(1 for s in chosen if s["iv"] < cfg["iv_keep"]),
              "currency": cur_check["code"], "currency_check": cur_check,
              "backtest": bt, "prospect_tiers": dict(tiers), "suggested_cutoffs": cut, "enrichment": enrich,
-             "recommendations": recs_out}
+             "recommendations": recs_out, "out_of_time": oot,
+             "model_tested_on": oot["latest_date"],
+             "retest_by": (None if oot["latest_date"] is None else
+                           (datetime.date.fromisoformat(oot["latest_date"])
+                            + datetime.timedelta(days=cfg["retest_days"])).isoformat())}
     if expansion:
         model["expansion"] = {"count": len(expansion), "file": "expansion_list.csv"}
     if has_ev:
@@ -1496,6 +1699,7 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
         tg = cfg["cutoff_targets"]
         L.append(f"- Suggested cutoffs: Tier 1 >= {cut['tier1']:g}, Tier 2 >= {cut['tier2']:g} (aimed at Tier 1 near "
                  f"{tg['tier1']:.0%} and Tier 1-2 near {tg['tier12']:.0%} [pack default]).")
+    L += routing_lines(extra or {})
     L += ["", f"## Backtest ({bt['folds']}-fold: attributes were chosen and weighted inside each fold, so each record "
           "is scored by a model that never saw it)", "",
           "| Tier | Records | Win rate (all) | Win rate (excl. situational losses) | Retention | Lost or churned for fit |",
@@ -1541,8 +1745,9 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
              + ". Descriptive only, not part of the pass test.")
     L += interval_lines(bt, cfg)
     L += ["- Check for look-ahead: firmographics should be as they were when each deal was signed. Today's values "
-          "(e.g. headcount after years of growth) make the backtest look better than the model is.", "",
-          "## Enrichment plan", "", "| Datapoint | Prospects that have it | Priority | Where to get it |", "|---|---|---|---|"]
+          "(e.g. headcount after years of growth) make the backtest look better than the model is."]
+    L += oot_lines((extra or {}).get("out_of_time"), cfg)
+    L += ["", "## Enrichment plan", "", "| Datapoint | Prospects that have it | Priority | Where to get it |", "|---|---|---|---|"]
     for e in enrich:
         L.append(f"| {e['attribute']} | {e['prospect_coverage']:.0%} | {e['priority']:.3f} | {e['where_to_get_it']} |")
     low_conf = sum(1 for r in out_rows if r["tier"] == "Enrich first")
@@ -1559,6 +1764,47 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
         L.append(f"- **{r['when']}:** {r['what']}{dec}. Why: {r['why']}. Measure: {r['measure']}. "
                  f"Owner: {r['owner']}. Effort: {r['effort']}.")
     return "\n".join(L) + "\n"
+
+
+def oot_lines(oot, cfg):
+    if not oot:
+        return []
+    L = ["", f"## Out-of-time check (is the model going stale?)", "",
+         f"The model is refitted without the wins of the last {oot['days']} days [pack default: a quarter] and scores "
+         "them as if they were new prospects. If recent wins land in Tier 1-2 much less often than earlier wins did, "
+         "the buyers are changing and the model needs recalibrating [operator practice, via the RevOps wiki's "
+         "stale-scoring-model page].", ""]
+    if oot["verdict"] == "not assessed":
+        L.append(f"- Not assessed: {oot['why']}. Add each customer's won date to test the model against recent wins.")
+        return L
+    L.append(f"- Recent wins in Tier 1-2: {oot['recent_wins_tier12']:.0%} of {oot['recent_wins']} (wins after "
+             f"{oot['latest_date']} minus {oot['days']} days). Earlier wins, cross-validated: "
+             f"{oot['earlier_wins_tier12']:.0%}. Flag when recent is more than {oot['margin'] * 100:.0f} points lower "
+             "[pack default].")
+    if oot["verdict"] == "drifting":
+        L.append("- **Drifting.** Recalibrate against recent wins before routing on these tiers.")
+    else:
+        L.append("- Holds: recent wins land in the top tiers about as often as earlier wins.")
+    retest = (datetime.date.fromisoformat(oot["latest_date"]) + datetime.timedelta(days=cfg["retest_days"])).isoformat()
+    L.append(f"- Model tested on data to {oot['latest_date']}; retest by {retest} [operator practice: quarterly].")
+    return L
+
+
+def routing_lines(extra):
+    counts = extra.get("routing")
+    if not counts:
+        return []
+    L = ["", "## Routing (first rule that matches wins)", "",
+         "Rules run in this order, after the lead and account routing spec in the RevOps wiki: R01 open opportunity "
+         "goes to its owner; R02/R03 existing customer (CSM for the same team, account executive for a new team or "
+         "product); R04 an owned account goes to its owner; R06 low fit (Tier 3) goes to nurture or self-serve, never "
+         "to a person, however engaged; R07/R08 fit and unowned goes to sales by engagement. Only unowned accounts "
+         "get SDR outbound. Third-party intent only breaks ties between equal fit scores in the work order "
+         + ("(an intent column was read)." if extra.get("has_intent") else "(no intent column in this file)."), "",
+         "| Rule | Prospects |", "|---|---|"]
+    for k, v in sorted(counts.items()):
+        L.append(f"| {k} | {v} |")
+    return L
 
 
 def cell_md(v):

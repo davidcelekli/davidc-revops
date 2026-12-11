@@ -26,7 +26,7 @@ GENERATOR = os.path.join(ROOT, "tools", "make_renewals_data.py")
 ARGS = ["--contracts", os.path.join(SAMPLE, "contracts.csv"), "--doc-extract", os.path.join(SAMPLE, "doc_extract"),
         "--arr-movements", os.path.join(SAMPLE, "arr_movements.csv"),
         "--signals", os.path.join(SAMPLE, "health_signals.csv"), "--contacts", os.path.join(SAMPLE, "contacts.csv"),
-        "--as-of", "2026-12-01"]
+        "--usage", os.path.join(SAMPLE, "usage.csv"), "--as-of", "2026-12-01"]
 OUTPUTS = ("report.md", "renewal_calendar.csv", "at_risk.csv", "uplift.csv", "retention.csv", "renewals_summary.json")
 
 
@@ -67,7 +67,22 @@ class Sample(unittest.TestCase):
         self.assertEqual(self.s["traps"]["missed_window"], ["R-1001"])
 
     def test_deadline_close(self):
-        self.assertEqual(sorted(self.s["traps"]["deadline_close"]), ["R-1002", "R-1019"])
+        self.assertEqual(sorted(self.s["traps"]["deadline_close"]), ["R-1002", "R-1019", "R-1024"])
+        # R-1024's three (3) months' notice counts back whole months from 2027-03-31
+        self.assertEqual(self.cal["R-1024"]["notice_deadline"], "2026-12-31")
+
+    def test_missing_notice_within_the_horizon_is_counted_by_hand(self):
+        self.assertIn("R-1028", self.s["traps"]["count_by_hand"])   # renews in 110 days: past T-90, inside 180
+
+    def test_below_escalator(self):
+        self.assertEqual(self.s["uplift"]["below_escalator"], ["R-1024"])
+        self.assertEqual(self.up["R-1024"]["short_of_escalator_amount"], "3200.0")
+        self.assertIn("ashlowe_order_form.pdf p.2", self.up["R-1024"]["cap_source"])
+
+    def test_usage_commitments(self):
+        u = self.s["usage"]
+        self.assertEqual((u["early_renewal"], u["slow_burn"], u["pay_as_you_go"]), (["R-1025"], ["R-1026"], ["R-1027"]))
+        self.assertIn("## Usage commitments", self.report)
 
     def test_blank_basis_business_reading_is_at_risk(self):
         # R-1022: no basis stated; R-1003: 30 business days, roughly 42 calendar days back (passed)
@@ -103,9 +118,13 @@ class Sample(unittest.TestCase):
 
     def test_backtest_on_own_churn(self):
         bt = self.s["health"]["backtest"]
-        self.assertEqual(bt["status"], "validated")
-        self.assertEqual((bt["hit_rate"]["x"], bt["hit_rate"]["n"]), (6, 8))
-        self.assertIn("95% CI", self.report)
+        self.assertEqual(bt["status"], "tested: separates")
+        self.assertEqual((bt["churned_tested"], bt["excluded_unavoidable"]), (11, 1))
+        self.assertEqual((bt["lift"]["Red"]["churned"], bt["lift"]["Red"]["accounts"]), (9, 10))
+        self.assertEqual((bt["missed_churn"], bt["false_alarms"]), (2, 1))
+        self.assertGreaterEqual(bt["auc"], 0.7)
+        self.assertIn("Verdict: separates", self.report)
+        self.assertNotIn("validated", self.report)
 
     def test_retention_by_quarter_month_and_cohort(self):
         ret = rows(os.path.join(self.out, "retention.csv"))

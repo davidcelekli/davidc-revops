@@ -1,0 +1,47 @@
+{
+ "id": "TR-01-ramping-rep-attainment",
+ "skill": "revops-territories",
+ "kind": "target",
+ "polarity": "value",
+ "expected": "R04 (hired 2025-10-15, ramp about 6 months, so ramping until about April 2026) is left out of the trailing-12-month attainment base (window 2025-11-30 to 2026-11-30). Median attainment of the fully ramped reps R01-R03 = median(1.00, 0.90, 1.10) = 1.00, not median of four = 0.95.",
+ "derivation": "metrics/quota-attainment.md, Formula: 'Include only sellers fully ramped and in seat for the whole period; report ramping reps separately, against their ramp quota' [^rre: Kellogg, 'The use of ramped rep equivalents (RREs) in sales analytics and modeling']; 'Counting ramping reps against full quota makes attainment look worse than performance is.' Median per [^tunmed: Tunguz, 'Sales planning using median, not mean'].",
+ "wiki": [
+  {
+   "page": "metrics/quota-attainment.md",
+   "sources": [
+    "rre",
+    "tunmed"
+   ]
+  },
+  {
+   "page": "metrics/capacity-coverage.md",
+   "sources": [
+    "rre",
+    "operator"
+   ]
+  }
+ ],
+ "gap_p0": "territories P0: attainment window (rep hired 13 months ago included; start <= window_start - ramp)",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "json",
+   "file": "territories_summary.json",
+   "path": "capacity.trailing_attainment.R04",
+   "op": "absent",
+   "why": "ramping rep not in the attainment base"
+  },
+  {
+   "type": "json",
+   "file": "territories_summary.json",
+   "path": "capacity.attainment",
+   "op": "approx",
+   "value": 1.0,
+   "tol": 0.005
+  }
+ ]
+}

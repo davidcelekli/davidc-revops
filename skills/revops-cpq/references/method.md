@@ -40,8 +40,12 @@ a year of 12 and a year of 6. The quote must have exactly ⌈term ÷ 12⌉ years
    line's net (every band, after its discount) against the same quantity at catalogue list
    price, prorated to the months the year covers for a recurring line. [pack default] So an
    agreed price, a tier price, a stack of rules and a percentage are all measured the same way.
-   A line with no catalogue list price (a custom line) is measured by its percentage. A
-   discount exactly at the limit needs no approval. One above it needs approval:
+   In a later year the list is the uplifted list (the `year_uplift` rule applied, rounded the
+   way the line's own price is), whether or not the line's price was uplifted: uplift never
+   absorbs a discount, and a year-1 price carried into year 2 shows as a discount (see Shared
+   definitions). A line with no catalogue list price (a custom line) is measured by its
+   percentage, and also waits for its own approval (step 5a). A discount exactly at the limit
+   needs no approval. One above it needs approval:
    - `discount_percent` is the line's own percentage when that is exactly what is off list
      (`basis: discount`);
    - otherwise it is the measured percentage, to millionths of a percent
@@ -52,7 +56,22 @@ a year of 12 and a year of 6. The quote must have exactly ⌈term ÷ 12⌉ years
    `25.0` are the same), so approving 25.004167 does not cover a lower total that also shows
    as 25.00%. Copy `year`, `sku` and `discount_percent` from `approvals_pending` into
    `approved`, never the rounded `shown_percent`. Binding and expiry: see "Approvals bound to
-   the quote" below.
+   the quote" below. When the limit has `approvers`, the entry also names `approver`: the band
+   the measured discount falls in (an `up_to` is inclusive), and an approval by a lower-ranked
+   title releases nothing (see "Approver tiers"). The uplifted list applies to usage and one-time
+   lines too, wherever the year's band prices are uplifted.
+5a. **Special terms and custom lines.** Every special term is non-standard: it waits for
+   approval as `{"year": "all", "sku": "special_term:<id>", "discount_percent": "0"}`, where the
+   id is the first 12 hex characters of the SHA-256 of its heading and text, so a changed term
+   waits again (`basis: special_term`, approver "deal desk and finance (legal for a legal
+   clause)"). A custom line (a SKU the catalogue does not hold, priced from its `description`
+   and `unit_price`) waits for approval as `{"year": <year>, "sku": <its sku>,
+   "discount_percent": "0"}` whenever the rules hold any `discount_limit` (`basis:
+   custom_line`, approver "deal desk, after a product or engineering feasibility check"). With
+   no discount limit at all the rules set no approval policy, and `catalogue_check.ts` already
+   reports that (`no_discount_limit`). Sources: GitLab approves every non-standard element on
+   the quote [company]; reps can't add a product or change a list price on a quote [operator,
+   wiki].
 6. **Upgrade credit.** A line with `upgrade_from {sku, quantity?, remaining_months}` adds a
    one-time credit, truncated to millionths:
 
@@ -113,7 +132,7 @@ reason. A dated rule on a quote with no `start_on` is skipped too.
 | `bundle` | `skus` (2-20, all on the year), `discount_percent`, `includes` [{`sku`, `quantity`}] | discount 0, includes none, quantity 1 |
 | `package` | `items` [{`sku`, `quantity`}] 1-30, `discount_percent` | quantity 1 |
 | `upgrade` | `from_sku`, `to_sku`, `credit_percent` | credit 100 |
-| `discount_limit` | `max_percent` | |
+| `discount_limit` | `max_percent`; optional `approvers` [{`up_to`, `approver`}], ascending, each `up_to` inclusive and above the one before, the last at 100 | no approvers: anyone recorded in `by` approves |
 | `minimum` | `min_quantity` (a smaller quantity is warned about) | |
 | `year_uplift` | `percent` (-100 to 100) | |
 
@@ -133,16 +152,34 @@ separated by commas (quote the cell), semicolons or pipes.
   "years": [{ "key": "year_1", "label": "Year 1", "period": "optional text", "lines": [
     { "sku": "SEAT", "quantity": "120", "unit_price": "300", "discount_percent": "10",
       "description": "...", "one_time": false, "package": "Starter pack",
-      "upgrade_from": { "sku": "PLAT-CORE", "quantity": "1", "remaining_months": 8 } }
+      "upgrade_from": { "sku": "PLAT-CORE", "quantity": "1", "remaining_months": 8 } },
+    { "sku": "API-CALLS", "quantity": "2500000", "overage_unit_price": "0.0025",
+      "unused_commitment": "expires at the end of each contract year" }
   ] }],
   "customer": { "name": "Example Co", "billing_address": "..." },
   "values": { "seller_name": "...", "order_number": "..." },
   "special_terms": [{ "heading": "Price hold", "text": "..." }],
-  "approved": [{ "year": "Year 1", "sku": "SEAT", "discount_percent": "25", "by": "CFO",
+  "renewal_uplift_percent": "5",
+  "approved": [{ "year": "Year 1", "sku": "SEAT", "discount_percent": "25", "by": "Ana Ruiz", "role": "CFO",
     "at": "2026-12-01", "expires_on": "2027-01-31", "quote_hash": "<64 hex characters>" }],
   "signatories": [{ "role": "client", "name": "...", "email": "...", "title": "..." }]
 }
 ```
+
+**Renewal uplift.** `renewal_uplift_percent` (0-100, optional) is the cap on the price increase at
+renewal. It prints as its own "Renewal uplift" clause and is part of the quote hash. It is a standard
+field, not a special term, so it needs no special-term approval; the starter order form's renewal
+clause points at it. A missing or lower uplift than your standard is a concession for the deal desk
+to approve (revops-deal-desk `standard_uplift_pct`).
+
+**Usage lines.** A line whose catalogue `billing` is `usage` is priced at the committed quantity
+given. It must also state `overage_unit_price` (the price per unit used above the commitment,
+billed as used) and `unused_commitment` (what happens to committed units not used, in words);
+until it does, each missing field is listed in `missing_values` and the document is refused.
+Both appear on the document as "Usage terms" and are part of the quote hash. Committed and
+overage are separate fields because usage revenue is recognised as it is consumed and overage
+nobody wrote down is never billed (wiki: CPQ and quoting, usage delivered but not billed). One
+operator priced overage 40-50% above the committed price [operator]; the engine sets no premium.
 
 `lines` in place of `years` makes one year per 12 months of the term (rounded up), each with
 the same lines. Unknown keys anywhere are refused with the path to them. A line's `total` (its
@@ -332,9 +369,29 @@ an existing `products.csv` or `price_rules.csv` in `--out`, the inputs' own fold
 unless `--force` is given. It also refuses inputs it would lose rows of (a SKU listed twice, a
 rule that does not read).
 
+## Approver tiers
+
+A `discount_limit` may name who approves above it, band by band:
+
+```json
+{"max_percent": "20", "approvers": [{"up_to": "30", "approver": "VP Sales"}, {"up_to": "100", "approver": "CFO"}]}
+```
+
+A line at 25% names "VP Sales"; at exactly 30% still "VP Sales"; above 30% "CFO". The approval
+entry gives the approver's title as `role` (else the title is read from `by`, e.g. "Ana Ruiz
+(CFO)"). Titles are ranked on the scale shared with revops-deal-desk (Shared definitions). A
+title ranked below the one named, or one with no rank, refuses the approval, listed in
+`approvals_refused` with the reason. A limit whose `approvers` names a title with no rank (for
+example "RVP") stays in force and refuses every approval, saying so: it never falls back to "anyone
+approves". `set_discount_limit` keeps a limit's `approvers` when it changes the percentage. Without
+`approvers` any `by` approves, as before.
+Published chains run rep, manager, VP, finance; one vendor example sends discounts above 25% to
+the sales manager and above 50% to a senior leader [vendor]. The bands are yours to set.
+
 ## Approvals bound to the quote
 
-An approval entry needs `year`, `sku`, `discount_percent` and `by`. Three optional keys bind it:
+An approval entry needs `year`, `sku`, `discount_percent` and `by` (and `role` where the limit
+names approvers). Three optional keys bind it:
 - `at`: the day it was given (YYYY-MM-DD). Shown in the report and the audit.
 - `expires_on`: the last quote start date it holds for. It is checked against `start_on`, the
   date the rules are checked against too: an approval holds on that day and is refused after
@@ -343,7 +400,7 @@ An approval entry needs `year`, `sku`, `discount_percent` and `by`. Three option
 - `quote_hash`: the content hash of the priced quote it approved. `price.ts` prints it as
   `quote_hash` (stdout, `priced_quote.json` and the report's Approvals section). It is the
   SHA-256 of the canonical JSON of the currency, term, start date, customer values, special
-  terms, and each year's priced lines and nets with the totals. Approvals, signatories, the
+  terms, the usage terms (only when a line has them), and each year's priced lines and nets with the totals. Approvals, signatories, the
   other values and the sections are left out, so adding an approval or a signer does not move
   it; any change to a priced line does. [pack default]
 
@@ -404,12 +461,51 @@ including those carried over from the inputs, is checked before anything is writ
 starts with `=`, `+`, `@`, a tab, a CR, or `-` on anything but a number is refused, not
 rewritten. Edge spaces, tabs and CRs are trimmed when changes are read, so they cannot hide one.
 
+## Shared definitions (identical in revops-deal-desk and revops-cpq)
+
+The two skills apply these four rules the same way, so a quote that passes CPQ is not flagged by
+the deal desk audit for the same reason, and the other way round.
+
+1. **A discount exactly at a tier limit stays in that tier.** A limit reads "up to": a 20% limit
+   allows 20.00%, and the next approver is needed only above it. Published matrices are written this
+   way: reps "up to 20%" (Larkin, HBS working paper, 2013 [research]); "above 25%" to the sales
+   manager (Salesforce Trailhead [vendor]). Deal desk: `max_discount` in `tiers` is inclusive. CPQ:
+   `max_percent` and each `approvers[].up_to` in a `discount_limit` rule are inclusive.
+2. **Uplift never absorbs discount.** A discount is measured against list for the same period. Deal
+   desk: the deal discount is year-1 net against list, and uplifts are left out of both sides. CPQ:
+   each year's net is measured against that year's list after the yearly uplift rule, so a year-1
+   price carried into year 2 shows as a discount. Waiving or cutting the standard uplift is a
+   concession that needs approval (deal desk: `standard_uplift_pct`; CPQ: it shows as a discount
+   against the uplifted list). Source: the wiki's discount approval matrix lists "renewal uplift
+   waived or capped" as needing approval; "treat removing an uplift as a discount" is the wiki's own
+   reasoning, not a sourced fact.
+3. **Every non-standard term and every custom (non-catalogue) line needs a recorded approval,
+   whatever the discount.** It passes only with an approval recorded on the deal or quote before it
+   is sent; a custom line also needs a product or engineering feasibility check. GitLab approves every
+   non-standard element on the quote and re-approves a changed quote [company]; Evolv's 10-K fix
+   sends all financially significant terms to finance before signature [filing]. Deal desk: at least
+   the first approval tier ("nonstandard_unapproved", "custom_line"); review terms go one tier
+   higher. CPQ: each special term and each custom line is a pending approval until approved.
+4. **Commitments are recurring; usage, overage and one-time charges are not.** A commitment
+   (committed usage, prepaid credits, a minimum) is billed in advance and is recurring. Usage and
+   overage above it are billed as consumed, usually monthly in arrears (Datadog and Snowflake 10-Ks
+   [filing]): never "recurring overbilling". One-time fees are billed once and compared with one-time
+   billing, not with each contract year. Deal desk: usage invoices are listed "not assessed: usage
+   billed in arrears (needs usage export)". CPQ: usage lines are priced at the committed quantity and
+   need the overage rate and what happens to unused commitment.
+
+Approver ranks, shared: 0 none; 1 manager, sales manager, director; 2 VP, vice president, head of
+sales, CRO, chief revenue officer, chief sales officer; 3 CFO, chief financial officer, CEO, chief
+executive officer.
+
 ## Statuses
 
 `price.ts` gives each quote one of four statuses:
 - `ready`;
-- `needs_approval` (a line is further below list than its limit allows);
-- `missing_values` (a template variable has no value);
+- `needs_approval` (a line is further below list than its limit allows, or a special term or
+  custom line has no approval);
+- `missing_values` (a template variable has no value, or a usage line has no
+  `overage_unit_price` or `unused_commitment`);
 - `problems`: the engine's problems, a pricing table that does not read, or a quote lint
   error. The engine's
   problems are:

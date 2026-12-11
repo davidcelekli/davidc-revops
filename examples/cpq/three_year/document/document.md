@@ -124,6 +124,14 @@ Each service below is provided as described in the provider's service documentat
 
 :::
 
+## Usage terms
+
+**1. Year 1: API-CALLS** Use above the committed quantity of 2500000 is billed at 0.0025 USD per unit, as used. Unused commitment: expires at the end of each contract year.
+
+**2. Year 2: API-CALLS** Use above the committed quantity of 2500000 is billed at 0.0025 USD per unit, as used. Unused commitment: expires at the end of each contract year.
+
+**3. Year 3: API-CALLS** Use above the committed quantity of 2500000 is billed at 0.0025 USD per unit, as used. Unused commitment: expires at the end of each contract year.
+
 ## Special terms
 
 **1. Price hold for added seats** Seats added during the term are priced at the seat unit price of the year they are added in.
@@ -138,7 +146,7 @@ Each service below is provided as described in the provider's service documentat
 
 **4. Payment details** The provider's bank details are printed on each invoice. The customer confirms any change to them by phone with a known contact at the provider before paying, and the provider never asks for a change by email alone.
 
-**5. Renewal** At the end of the subscription term, this order form renews for a term of the same length unless either party gives written notice of non-renewal at least thirty days before the term ends. Renewal pricing may increase by the uplift stated in the special terms, if any.
+**5. Renewal** At the end of the subscription term, this order form renews for a term of the same length unless either party gives written notice of non-renewal at least thirty days before the term ends. Renewal pricing may increase by the renewal uplift stated in this order form, if any.
 
 **6. Additional purchases** The customer may buy more of any listed service during the term at the unit prices above, prorated to the end of the term, by signing a further order form.
 

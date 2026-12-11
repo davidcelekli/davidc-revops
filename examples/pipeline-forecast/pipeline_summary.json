@@ -24,13 +24,17 @@
     ],
     "aging_warn": 1.5,
     "aging_flag": 2.0,
-    "push_days": 21,
+    "push_days": 30,
     "repeat_push_count": 3,
+    "commit_push_count": 2,
     "commit_activity_days": 14,
+    "stale_activity_days": 30,
     "commit_close_goal": 0.9,
     "commit_stage_min": 0.5,
     "rep_commit_min_n": 10,
     "accuracy_goal": 0.1,
+    "accuracy_snapshot_day": 21,
+    "pricing_model": null,
     "bias_flag": 0.1,
     "bias_min_periods": 3,
     "max_stages": 8,
@@ -55,15 +59,24 @@
     "loss_reason_min_count": 5,
     "stage_order": [],
     "lost_stage_words": [
-      "disqualified",
       "dead",
       "cancelled",
       "canceled",
       "not won",
       "won't pursue",
-      "unqualified",
       "abandoned"
     ],
+    "excluded_stage_words": [
+      "duplicate",
+      "junk",
+      "spam",
+      "invalid"
+    ],
+    "unqualified_stage_words": [
+      "unqualified",
+      "disqualified"
+    ],
+    "acceptance_stage": null,
     "decision_maker_words": [
       "economic buyer",
       "decision maker",
@@ -106,7 +119,9 @@
       "commit_weak_rate": 1,
       "commit_early_stage": 2,
       "no_decision_maker": 2,
-      "commit_no_meeting": 2
+      "commit_no_meeting": 2,
+      "commit_pushed": 2,
+      "stale_activity": 1
     }
   },
   "rows": {
@@ -185,6 +200,24 @@
     "used_high": 0.2344,
     "used_small_sample": false
   },
+  "exclusions": {
+    "excluded": 0,
+    "not_a_deal": 0,
+    "unqualified": 0,
+    "after_acceptance_counted_lost": 0,
+    "acceptance_stage": null,
+    "acceptance_stage_unknown": false,
+    "open_stage_values": {
+      "Contract sent": 33,
+      "Demo scheduled": 22,
+      "Discovery": 18,
+      "Negotiation": 25,
+      "Proposal sent": 22,
+      "Qualified": 17
+    }
+  },
+  "by_type": null,
+  "usage": null,
   "median_won_cycle_days": 57.0,
   "stage_probability_source": "own history (stage history file)",
   "probability_conflicts": [],
@@ -235,6 +268,9 @@
       "gap": null,
       "won_plus_open": 2.0942048517520218,
       "period": "2026-Q4",
+      "stale_pipeline": 577100.0,
+      "open_pipeline_not_stale": 4419400.0,
+      "total_not_stale": 1.4890161725067386,
       "late": true,
       "reps": [
         {
@@ -355,6 +391,9 @@
       "gap": 6814256.636832217,
       "won_plus_open": 0.3819908116385911,
       "period": "2027-Q1",
+      "stale_pipeline": 0.0,
+      "open_pipeline_not_stale": 1247200.0,
+      "total_not_stale": 0.3819908116385911,
       "late": false,
       "reps": [
         {
@@ -561,18 +600,18 @@
     "out_of_quarter": 8,
     "repeated": 8,
     "historical": {
-      "pushed_n": 154,
-      "pushed_win": 0.2012987012987013,
-      "other_n": 582,
-      "other_win": 0.20446735395189003,
-      "p_value": 0.9308271144729386,
+      "pushed_n": 219,
+      "pushed_win": 0.2009132420091324,
+      "other_n": 517,
+      "other_win": 0.20502901353965183,
+      "p_value": 0.8991578832788798,
       "pushed_interval": [
-        0.1456,
-        0.2715
+        0.1532,
+        0.2589
       ],
       "other_interval": [
-        0.1737,
-        0.2391
+        0.1725,
+        0.2419
       ],
       "verdict": "no clear difference"
     },
@@ -592,86 +631,59 @@
     "to": "2026-11-30"
   },
   "commit_quality": {
-    "rate": 0.7172413793103448,
-    "n": 145,
-    "low": 0.6391,
-    "high": 0.7842,
+    "rate": 0.9555555555555556,
+    "n": 45,
+    "low": 0.8517,
+    "high": 0.9877,
     "enough": true,
-    "below_goal": true,
-    "source": "category at last snapshot before close",
-    "reps": {
-      "R01": {
-        "rate": 0.455,
-        "n": 11,
-        "low": 0.2127,
-        "high": 0.7199
-      },
-      "R02": {
-        "rate": 0.7,
-        "n": 20,
-        "low": 0.481,
-        "high": 0.8545
-      },
-      "R03": {
-        "rate": 0.714,
-        "n": 21,
-        "low": 0.5004,
-        "high": 0.8619
-      },
-      "R04": {
-        "rate": 0.6,
-        "n": 10,
-        "low": 0.3127,
-        "high": 0.8318
-      },
-      "R05": {
-        "rate": 0.708,
-        "n": 24,
-        "low": 0.5083,
-        "high": 0.8509
-      },
-      "R06": {
-        "rate": 0.737,
-        "n": 19,
-        "low": 0.5121,
-        "high": 0.8819
-      },
-      "R07": {
-        "rate": 0.8,
-        "n": 20,
-        "low": 0.584,
-        "high": 0.9193
-      },
-      "R08": {
-        "rate": 0.85,
-        "n": 20,
-        "low": 0.6396,
-        "high": 0.9476
-      }
-    }
+    "below_goal": false,
+    "basis": "snapshot",
+    "won": 43,
+    "lost": 2,
+    "pushed": 0,
+    "value_rate": 0.9319,
+    "source": "commit at the week-3 snapshot of 4 past quarter(s), won by quarter end; 0 pushed past the quarter and 2 lost count as slips",
+    "reps": {}
   },
   "category_rates": {
-    "commit": {
-      "rate": 0.7172413793103448,
-      "n": 145,
-      "won": 104,
-      "low": 0.6391,
-      "high": 0.7842
+    "best case": {
+      "rate": 0.6666666666666666,
+      "n": 27,
+      "won": 18,
+      "lost": 9,
+      "pushed": 0,
+      "value_rate": 0.4758,
+      "quarters": 4,
+      "low": 0.4782,
+      "high": 0.8136
     },
     "pipeline": {
-      "rate": 0.0,
-      "n": 475,
-      "won": 0,
-      "low": 0.0,
-      "high": 0.008
+      "rate": 0.1875,
+      "n": 208,
+      "won": 39,
+      "lost": 163,
+      "pushed": 6,
+      "value_rate": 0.1143,
+      "quarters": 4,
+      "low": 0.1403,
+      "high": 0.246
     },
-    "best case": {
-      "rate": 0.39655172413793105,
-      "n": 116,
-      "won": 46,
-      "low": 0.3122,
-      "high": 0.4875
+    "commit": {
+      "rate": 0.9555555555555556,
+      "n": 45,
+      "won": 43,
+      "lost": 2,
+      "pushed": 0,
+      "value_rate": 0.9319,
+      "quarters": 4,
+      "low": 0.8517,
+      "high": 0.9877
     }
+  },
+  "category_weight_basis": {
+    "best case": "snapshot",
+    "pipeline": "snapshot",
+    "commit": "snapshot"
   },
   "forecast": {
     "current": {
@@ -708,7 +720,7 @@
         },
         {
           "method": "category-weighted",
-          "amount": 3956154.14,
+          "amount": 5161378.75,
           "basis": "closed won + each open deal x its forecast category's historical close rate",
           "open_deals": 92
         },
@@ -729,15 +741,15 @@
       ],
       "low": 4280000.0,
       "high": 5645900.0,
-      "point": 3956154.1379310344,
+      "point": 4652746.0,
       "spread": [
         2313646.523748653,
-        4652746.0
+        5161378.75
       ],
       "n_models": 3,
       "excluded": [],
-      "outside_range": "below",
-      "call_vs_model": 235545.86206896557,
+      "outside_range": null,
+      "call_vs_model": -461046.0,
       "call_basis": "rep call",
       "open_pipeline": 4996500.0,
       "unrated": {
@@ -846,7 +858,7 @@
         },
         {
           "method": "category-weighted",
-          "amount": 265450.69,
+          "amount": 541250.97,
           "basis": "closed won + each open deal x its forecast category's historical close rate",
           "open_deals": 20
         },
@@ -867,15 +879,15 @@
       ],
       "low": 135400.0,
       "high": 559900.0,
-      "point": 273214.9353386011,
+      "point": 533812.0,
       "spread": [
-        265450.6896551724,
-        533812.0
+        273214.9353386011,
+        541250.9722222222
       ],
       "n_models": 3,
       "excluded": [],
       "outside_range": null,
-      "call_vs_model": -137814.93533860112,
+      "call_vs_model": -398412.0,
       "call_basis": "commit roll-up",
       "open_pipeline": 1247200.0,
       "unrated": {
@@ -1042,6 +1054,48 @@
     "team_bias": 0.0238,
     "team_accuracy": 0.9762,
     "skipped_zero_actual": 0,
+    "basis": "call standing on day 21 of the quarter",
+    "late_first_calls": 0,
+    "undated_calls": 0,
+    "latest_call": {
+      "team_bias": 0.0238,
+      "team_accuracy": 0.9762,
+      "reps": {
+        "R01": {
+          "accuracy": 0.9424,
+          "bias": -0.0028
+        },
+        "R02": {
+          "accuracy": 0.9303,
+          "bias": -0.0574
+        },
+        "R03": {
+          "accuracy": 0.9589,
+          "bias": 0.0192
+        },
+        "R04": {
+          "accuracy": 0.9745,
+          "bias": -0.0212
+        },
+        "R05": {
+          "accuracy": 0.6644,
+          "bias": 0.3356
+        },
+        "R06": {
+          "accuracy": 0.9459,
+          "bias": -0.0025
+        },
+        "R07": {
+          "accuracy": 0.9478,
+          "bias": -0.0171
+        },
+        "R08": {
+          "accuracy": 0.9321,
+          "bias": -0.042
+        }
+      },
+      "note": "the last call of the quarter flatters accuracy; shown for comparison only"
+    },
     "periods": [
       "2025-Q4",
       "2026-Q1",
@@ -1681,8 +1735,8 @@
     }
   },
   "risks": {
-    "count": 89,
-    "amount": 4781000.0
+    "count": 54,
+    "amount": 2584000.0
   },
   "stage_design": {
     "notes": [
@@ -1704,15 +1758,6 @@
     "Commit with no next meeting: no next meeting date column."
   ],
   "recommendations": [
-    {
-      "when": "this week",
-      "what": "Apply a written commit test (authority to buy, confirmed timeline, mutual action plan started, purchase process understood, reason to buy now) and move commit deals that fail it to best case",
-      "why": "commit deals have closed at 72% over 145 deals, against a 90%+ expectation",
-      "measure": "commit close rate per quarter",
-      "owner": "sales leader",
-      "effort": "S",
-      "decision": true
-    },
     {
       "when": "this week",
       "what": "Give every open deal a dated next step agreed with the buyer, or close it lost",
@@ -1766,7 +1811,7 @@
     {
       "when": "this quarter",
       "what": "Scrub aged and pushed deals in weeks 2, 5 and 8 of each quarter",
-      "why": "23 deals are at 2x their stage median or more and 8 were pushed 21+ days or out of the quarter",
+      "why": "23 deals are at 2x their stage median or more and 8 were pushed 30+ days, into a later month or out of the quarter",
       "measure": "aged and pushed deal count at each scrub",
       "owner": "RevOps",
       "effort": "S"

@@ -1,13 +1,13 @@
 ---
 name: revops-renewals
-description: "Reads contracts (CSV/XLSX or revops-doc-extract output) and builds a renewal calendar with notice deadlines, auto-renew traps, uplift-cap checks, at-risk accounts from health signals and champion departures, and GRR/NRR by month and cohort. Read-only. Use for renewal reviews."
+description: "Reads contracts (CSV/XLSX or revops-doc-extract output) and builds a renewal calendar with notice deadlines, auto-renew traps, uplift cap and escalator checks, commitment burn for usage contracts, at-risk accounts with a churn back-test, and GRR/NRR. Read-only. Use for renewal reviews."
 ---
 
 # RevOps renewals
 
-Answer five questions from a company's own contracts and history: which renewals are coming, which
-notice deadlines are close, where uplift is owed or capped, which accounts are at risk, and how
-retention is trending. Every value says where it came from (a file row, or a document page), and a
+Answer six questions from a company's own contracts and history: which renewals are coming, which
+notice deadlines are close, where uplift is owed or capped, which usage commitments are burning fast or slow,
+which accounts are at risk (and whether the health score predicts churn at all), and how retention is trending. Every value says where it came from (a file row, or a document page), and a
 value the script can't establish says "not found" or "not assessed", never a guess.
 
 The skill reads files only. It never sends a notice, never changes a CRM or billing record, and never
@@ -19,18 +19,20 @@ contacts anyone. It doesn't settle conflicting contract values either: it lists 
 |---|---|
 | "What renews next quarter?", "which notice deadlines are close?", "did we miss an auto-renew window?" | this skill |
 | "Is the renewal quote within the contract's price cap?" | this skill |
-| "Which renewing accounts are at risk?", "what are our GRR and NRR?" | this skill |
+| "Which renewing accounts are at risk?", "does our health score predict churn?", "what are our GRR and NRR?" | this skill |
+| "Which usage customers will run out of commitment before renewal?" | this skill, with `--usage` |
 | Reading the contract itself (term, notice, cap with page citations) | `revops-doc-extract` first, then this skill on its output |
-| A dashboard of the ARR bridge or retention | `revops-dashboards` (its period-total GRR/NRR is retention.csv's bridge_* columns) |
+| A dashboard of the ARR bridge or retention | `revops-dashboards` (its one-period window, `"window": "period"`, matches retention.csv's bridge_* columns; its default is trailing 12 months) |
 | Writing the renewal email or running the save play | not this skill (see `customer-success`) |
 
 ## Inputs
 
 | Input | Needed? | Notes |
 |---|---|---|
-| Contracts (CSV/XLSX) | Required, or doc-extract output | account, contract_id, start, end_date and/or renewal_date, term_months, auto_renew, notice_days, notice_basis (calendar or business), annual_value, uplift_cap_pct, currency, owner. Optional: renewal_quote (the planned renewal price), status (Renewed, Renewal signed, Cancelled...; "Signed" alone isn't read as renewed), documents (the doc-extract folders for this contract), renews_contract (the contract_id this one renews), product. |
-| revops-doc-extract output | Optional | `--doc-extract` a folder holding one `fields.json` per document (or one file). Reads renewal_date, end_date, start_date, term_length, auto_renewal, notice_period, price_uplift_cap and arr, with the page, confidence and flags. |
-| ARR movements | Optional | account, month, starting, new, expansion, contraction, churn; optional currency (else the code or sign in the amounts, else the contracts' currency). Needed for retention and the back-test. Give a starting value for every account in the first month. |
+| Contracts (CSV/XLSX) | Required, or doc-extract output | account, contract_id, start, end_date and/or renewal_date, term_months, auto_renew, notice_days (days, weeks, months, years or business days), notice_basis (calendar or business), annual_value, uplift_cap_pct, currency, owner. Optional: renewal_quote (the planned renewal price), escalator_pct (an increase the contract requires; a cap is only a ceiling), commitment (a usage or credit commitment for the term), pricing_model, status (Renewed, Renewal signed, Cancelled...; "Signed" alone isn't read as renewed), documents (the doc-extract folders for this contract), renews_contract (the contract_id this one renews), product. |
+| revops-doc-extract output | Optional | `--doc-extract` a folder holding one `fields.json` per document (or one file). Reads renewal_date, end_date, start_date, term_length, auto_renewal, notice_period (days, business days or months), price_uplift_cap, price_escalator, usage_commitment and arr, with the page, confidence and flags. |
+| ARR movements | Optional | account, month, starting, new, expansion, contraction, churn; optional currency (else the code or sign in the amounts, else the contracts' currency) and churn_reason (U1-U5 codes or words like "acquired" mark unavoidable churn, left out of the back-test). Needed for retention and the back-test. Give a starting value for every account in the first month. |
+| Usage | Optional | `--usage`: account (or contract_id), month, consumed (in the commitment's unit). For commitment burn and the early-renewal list. |
 | Health signals | Optional | account, date, logins_30d, logins_prev_30d, seats_used, seats_purchased, open_tickets, nps, days_late. Dated monthly snapshots let the score be back-tested. |
 | Contacts | Optional | account, contact, role, last_activity, left. For champion and sponsor flags. |
 | Config (JSON) | Optional | Windows, weights and thresholds. See `references/method.md`. |
@@ -70,14 +72,14 @@ listed in the report and never followed.
    ```bash
    python3 scripts/renewals.py --contracts contracts.csv [--doc-extract doc-extract-out/] \
      [--arr-movements arr_movements.csv] [--signals health_signals.csv] [--contacts contacts.csv] \
-     [--as-of YYYY-MM-DD] [--config config.json] --out renewals-report/
+     [--usage usage.csv] [--as-of YYYY-MM-DD] [--config config.json] --out renewals-report/
    ```
    On the pack's sample data (from the pack root):
    ```bash
    python3 skills/revops-renewals/scripts/renewals.py --contracts sample-data/renewals/contracts.csv \
      --doc-extract sample-data/renewals/doc_extract --arr-movements sample-data/renewals/arr_movements.csv \
      --signals sample-data/renewals/health_signals.csv --contacts sample-data/renewals/contacts.csv \
-     --as-of 2026-12-01 --out examples/renewals
+     --usage sample-data/renewals/usage.csv --as-of 2026-12-01 --out examples/renewals
    ```
    The same command (and `--prep ... --out examples/renewals/prep`) regenerates `examples/renewals/`;
    a test fails when the examples are stale. `tools/make_renewals_data.py` rebuilds the sample data.
@@ -116,22 +118,35 @@ listed in the report and never followed.
      rounded up, holidays ignored) that has passed or falls in the window makes it "At risk if business
      days"; every such contract is also listed to count by hand. A notice only works if it follows the contract's notice terms
      (who sends it, how, to which address). Business-day notice, missing notice periods and contracts
-     whose auto-renew status is unknown are listed to count by hand.
-   - **Uplift:** planned renewal price vs the contract's cap: Over cap, Uplift not applied (the cap
-     allows an increase, the quote is flat), Within cap. ARR at stake per bucket, each currency on
-     its own.
+     whose auto-renew status is unknown are listed to count by hand. A missing notice period is listed when the
+     renewal is within 180 days (`notice_horizon_days`): renewal work starts about 120 days out, and a notice of
+     three months or more is already due by then. A notice in months counts back whole calendar months.
+   - **Uplift:** planned renewal price vs the contract's cap and escalator. A cap is a ceiling; an escalator is a
+     required increase. Over cap, Below escalator (the quote is under what the contract already requires, with the
+     amount short), Uplift not applied (the cap allows an increase, the quote is flat), Within cap. ARR at stake per
+     bucket, each currency on its own.
+   - **Usage commitments** (`--usage`, contracts with a commitment): burn ratio = (consumed / committed) /
+     (days elapsed / days in term) and the run-out date at the last 3 months' pace. Early renewal (ratio 1.2+ or a
+     run-out more than 30 days before the renewal), Slow burn (0.8 or less: the renewal may shrink), Commitment used up (overage
+     now), On pace, Pay as you go (a blank commitment: nothing to burn, the trend is shown). Usage given by account,
+     for an account with two commitment contracts, is "not assessed": add contract_id so it is not counted twice. The thresholds are
+     [pack default]; the formula is the wiki's working definition, not a published standard.
    - **Health:** six signals on 0-100, weighted 30/25/20/15/10 plus 20 for the champion [pack default,
      unsourced: say so]. The weights sum to 120 on purpose (relative weights; the report prints each
      share). Red under 60. Listed: red, or a champion or sponsor who left or went quiet. **Needing
      action:** of those, Red, Yellow, a champion or sponsor who left, or two kinds of signal (a quiet
      champion plus one signal scoring under 60, named "weak signal"); Green or unscored accounts whose
-     only signal is a quiet champion are the **watch list** (`tier` column in at_risk.csv). Quote the back-test line: it says how many churns were
-     scored and how many could not be, then the hit rate (churned accounts that were red before) and
-     the share of red accounts that churned, each with n and a 95% interval. It is "validated" only
-     when at least half the churns were scored; otherwise "partly tested", "not confirmed" or "not
-     tested on your data". Under 30 it says "small sample".
+     only signal is a quiet champion are the **watch list** (`tier` column in at_risk.csv).
+   - **Back-test (does the score predict churn?):** each account's band 120 days before its outcome (a churn, or
+     still holding ARR at the end of the movements file), then each band's churn rate against the base rate
+     (lift), missed churn (green, then churned), false alarms (red, then stayed), AUC, and the usage trend alone as
+     a baseline. Accounts under 4 months old and unavoidable churn are left out and counted. The status is the
+     result: "tested: separates" (red lift above 1, green below 1, AUC 0.7 or more), "tested: does not separate",
+     "tested: small sample" (under 10 churns or 30 accounts), "partly tested" (fewer than half the churns had a
+     score), "not confirmed" or "not tested on your data". Quote the verdict; never call the score proven. If the
+     usage trend alone does as well, say so: the simpler rule is the better tool.
    - **Retention:** GRR and NRR by month, quarter and start cohort, counting only accounts that held
-     ARR at the period start. `revops-dashboards`' period-total figure is in the bridge_* columns; say
+     ARR at the period start. `revops-dashboards`' one-period figure is in the bridge_* columns; quarterly figures are not annual: say
      which one you quote. Amounts carry their currency ($, €, £, else the ISO code: "CAD 1,234"); a
      book whose movements (or, with none stated, contracts) mix currencies is "not assessed", never
      added. Partial quarters get no quarter or cohort row. Negative new/expansion rows are left out and named. Logo churn (with its interval) and revenue churn are separate. Notes
@@ -141,16 +156,28 @@ listed in the report and never followed.
 ## Outputs
 
 `renewals-report/`: `report.md` (missed notice windows, notices due soon, accounts needing action,
-open renewal calendar, traps, uplift, watch list, retention, past renewals, data notes),
-`renewal_calendar.csv`, `at_risk.csv` (a `tier` column: action or watch), `uplift.csv`,
+open renewal calendar, traps, uplift, usage commitments, watch list, retention, past renewals, data notes),
+`renewal_calendar.csv`, `at_risk.csv` (a `tier` column: action or watch), `uplift.csv` (with `escalator_pct` and
+`short_of_escalator_amount`), `usage_burn.csv` (when there is usage or a commitment),
 `retention.csv` (a `grain` column: month, quarter or cohort; a `currency` column) and
 `renewals_summary.json` (also `missed_notice_windows`, `notices_due_soon`, `at_risk_action`,
-`watch_list`). In the CSVs, a text cell starting with `=`, `+`, `-`,
+`watch_list`, `uplift.below_escalator`, `usage` and `health.backtest` with its verdict). In the CSVs, a text cell starting with `=`, `+`, `-`,
 `@` (or their full-width forms), a tab or a carriage return gets a leading `'`; numbers, negative
 ones too, are unchanged.
 
-Summarise in chat: the missed notice windows first, then notices due soon and the other traps, uplift over cap or not
-applied, at-risk accounts renewing soonest, the retention trend, then conflicts the user must settle.
+Summarise in chat: the missed notice windows first, then notices due soon and the other traps, uplift over cap, below
+escalator or not applied, usage commitments that need an early renewal or are burning slowly, at-risk accounts renewing
+soonest with the back-test verdict, the retention trend, then conflicts the user must settle.
+
+## Lenses (detected from the data, or set in the config)
+
+| Lens | How it is detected | What changes |
+|---|---|---|
+| Usage-based or hybrid pricing | a `commitment` on the contract (or `usage_commitment` in a document), or rows in `--usage` | burn ratio, run-out date, early-renewal and slow-burn lists |
+| Pay as you go | usage rows with a blank commitment, or `pricing_model` "pay as you go" | no burn; the consumption trend is shown |
+| Seat or flat subscription | `pricing_model` seat, subscription or flat | no burn check |
+| Enterprise or complex renewals | none: set `notice_horizon_days` (180 by default, the T-180 step) and `buckets` | how early missing notice periods surface |
+| Self-serve (renews in billing) | a contract row with no renewal date | counted by hand (no date to place it); retention and the back-test still read its movements |
 
 ## Rules
 
@@ -160,7 +187,8 @@ applied, at-risk accounts renewing soonest, the retention trend, then conflicts 
 - Never resolve a conflict between contract values; list it.
 - ARR is never summed across currencies.
 - Label every threshold with its source (`references/method.md`). The health weights are a starting
-  point, not a validated model, until the back-test says otherwise on the user's data.
+  point, not a proven model. Report the back-test verdict as it comes out; only "separates" supports acting on the
+  bands, and even then the score is an ordering, not a churn probability.
 - Keep contract data inside the report folder; no uploads without the user's go-ahead.
 - Read-only: no notices sent, no records changed.
 
@@ -170,7 +198,18 @@ applied, at-risk accounts renewing soonest, the retention trend, then conflicts 
   notice clause.
 - Counting business days with a calendar-day formula.
 - Calling an account healthy because the score is green while its champion just left.
+- Reading an escalator ("fees will increase by 7%") as a cap: a 3% quote is then short, not "within cap".
+- Testing today's score against past churn, or a score taken the month before churn: use the fixed lead.
 - Quoting NRR without saying the period and how starting ARR was established.
+
+## Grounded in
+
+- Renewals and expansion (timeline, usage renewals): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/renewals-expansion.md
+- Health score churn lift (the back-test method): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/health-score-churn-lift.md
+- Customer health score spec (calibration, lift table, AUC): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/customer-health-score-spec.md
+- Commitment burn rate: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/commitment-burn-rate.md
+- Renewal playbook and churn codes (T-120/T-180, U1-U5): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/renewal-playbook-and-churn-codes.md
+- Health score not validated (failure mode): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/health-score-not-validated.md
 
 ## References
 

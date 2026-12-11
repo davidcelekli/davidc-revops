@@ -13,15 +13,18 @@ Not legal, tax or accounting advice. Every exception below is *possible* and nee
 
 ## Rule checks
 
-Approval tiers: none under 10%, Manager under 20%, VP Sales under 30%, CFO above (synthesis of HubSpot [company], Resonate [vendor] and T2D3 [practitioner]; 30% line: McKinsey [practitioner]).
-- Approved below the level the discount needed: **36** (33% of won deals; 95% interval 25-42%).
+Approval tiers: none up to 10%, Manager up to 20%, VP Sales up to 30%, CFO above; a discount exactly at a limit stays in the lower tier ("reps up to 20%", Larkin [research]; the same rule as revops-cpq). Bands [pack default], shaped like HubSpot [company] and Resonate [vendor] examples; 30% line: McKinsey [practitioner].
+- Approved below the level the discount needed: **32** (29% of won deals; 95% interval 21-38%).
+- Non-standard terms or custom lines with no approval recorded (every one needs one, whatever the discount): **5**.
 - Discount of 10% [pack default] or more with no reason code (Ibbaka [practitioner]: a reason on every discount): **34**
 - List price more than 0.5% [pack default] off the price book, or net more than 1.0% [pack default] off list x (1 - discount): **15**
 - Non-standard terms needing review: **19**
+- Products not in the price book, read as custom (non-catalogue) lines that need a recorded approval and a feasibility check: **0**
+- Approved after the deal closed (`approved_at` later than the close date): **0**
 - A line discounted into a higher approval tier than the deal (lines of 10% [pack default] or more of deal value set the level): **1**
 - Payment terms other than annual_upfront or net_30 [pack default]: **44**; terms outside 12-36 months [pack default]: **13**
 - Multi-year deals discounted more than 20 points beyond the 12-month median of 16.8% (SaaStr [practitioner]: an extra 10-20% is typical for multi-year): **1**
-- Effective discount (free months count as no revenue) reaching a higher approval tier than the headline discount, so the effective rate sets the level [pack default]: **9**
+- Effective discount (free months count as no revenue) reaching a higher approval tier than the headline discount, so the effective rate sets the level [pack default]: **11**
 - Discounted deals with no discount expiry date (a renewal inherits the discount): **20**
 
 Full list: `deal_checks.csv` (worst first).
@@ -34,7 +37,7 @@ Full list: `deal_checks.csv` (worst first).
 - By product (weighted): Platform seat 14.5% (110 deals), Premium support 12.3% (23 deals), Reconciliation add-on 13.5% (38 deals).
 - Last 14 days [pack default] of the quarter: 18 deals averaging 22.4% vs 13.9% for the rest of the quarter. InsideSales Labs found lower win rates at quarter end (2017, general B2B [vendor]); it gives no day window.
 - Week of quarter (fiscal year starts in month 1): wk 1 23.1% (6), wk 2 12.8% (8), wk 3 9.5% (9), wk 4 9.3% (6), wk 5 14.5% (10), wk 6 9.5% (8), wk 7 16.4% (11), wk 8 17.2% (6), wk 9 7.6% (3), wk 10 16.1% (13), wk 11 13.6% (11), wk 12 19.7% (8), wk 13 22.9% (11).
-- Discounts near an approval line (within 2 points [pack default]; flagged at 5+ deals under and 3x as many under as over [pack default]): 10% line: 4 just under, 10 just over; 20% line: 10 just under, 15 just over; 30% line: 6 just under, 1 just over (**discounts cluster just under the 30% approval line**).
+- Discounts near an approval line (within 2 points [pack default]; flagged at 5+ deals under and 3x as many under as over [pack default]): 10% line: 10 just under, 5 just over; 20% line: 19 just under, 6 just over (**discounts cluster just under the 20% approval line**); 30% line: 6 just under, 1 just over (**discounts cluster just under the 30% approval line**).
 - Exceptions granted again and again (on 20% [pack default] or more of won deals, overall or in a segment with 10+ won deals [pack default]): price_lock on 14 of 44 (32%, 95% interval 20-47%) Enterprise deals; payment terms: monthly on 10 of 44 (23%, 95% interval 13-37%) Enterprise deals; payment terms: net_60 on 10 of 46 (22%, 95% interval 12-36%) Mid-market deals.
 - Round-number discounts (multiples of 5%): 33% of discounted deals (flag above 40% [pack default]; Winning by Design [practitioner]).
 - Deal size and term explain **5%** of the variation in discount (flag under 30% [pack default]; Ibbaka's dispersion test [practitioner]).
@@ -87,7 +90,7 @@ Net as a share of price-book list, weighted by deal value (won deals, annual val
 | 20-30% | VP Sales |
 | 30%+ | CFO |
 
-Non-standard terms (opt_out, mfn, uncapped_liability, free_months, ramp, termination_for_convenience) go one level up [pack default] and to finance or legal, whatever the discount. Payment terms other than annual_upfront or net_30, terms outside 12-36 months and multi-year discounts more than 20 points above 12-month deals are flagged for review.
+Non-standard terms (opt_out, mfn, uncapped_liability, free_months, ramp, termination_for_convenience, roadmap, custom_product, custom_delivery) go one level up [pack default] and to finance or legal, whatever the discount. Payment terms other than annual_upfront or net_30, terms outside 12-36 months and multi-year discounts more than 20 points above 12-month deals are flagged for review.
 
 ## Booked vs billed
 
@@ -108,15 +111,17 @@ Non-standard terms (opt_out, mfn, uncapped_liability, free_months, ramp, termina
 
 ## Recommendation candidates
 
-- **this week:** Enforce discount approval in the quoting tool so a quote can't be sent without the required approver. Why: 36 of 110 won deals (33%) were approved below the level their discount needed. Measure: share of deals approved at the right level. Owner: RevOps. Effort: M.
+- **this week:** Enforce discount approval in the quoting tool so a quote can't be sent without the required approver. Why: 32 of 110 won deals (29%) were approved below the level their discount needed. Measure: share of deals approved at the right level. Owner: RevOps. Effort: M.
+- **this quarter:** Route every non-standard term and custom line through the deal desk before the quote is sent, as structured fields with a recorded approval; custom lines also get a product or engineering feasibility sign-off. Why: 5 deals carry non-standard terms or custom lines with no approval. Measure: share of non-standard deals with every approval recorded before close. Owner: deal desk and finance. Effort: M.
 - **this week:** Finance to review the reconciliation exceptions, largest first **(decision for you)**. Why: $468,270 of possible leakage across 9 exceptions. Measure: amount confirmed and invoiced; exceptions closed. Owner: finance. Effort: M.
 - **this quarter:** Require a discount reason code from 10% (multi-year, volume, competitive, reference, strategic). Why: 34 discounted deals (31% of won deals, flag above 20% [pack default]) have no reason, so discounts can't be tied to anything received in return. Measure: share of discounted deals with a reason code. Owner: RevOps. Effort: S.
 - **this quarter:** Review R07's discounting with their manager; consider one approval level higher for a quarter **(decision for you)**. Why: average discount 25.5% across 17 deals, 1.67x the team average (flag at 1.5x with 5+ deals [pack default]). Measure: R07's average discount and win rate next quarter. Owner: sales leader. Effort: S.
 - **this quarter:** Add an end-of-quarter guardrail: no new discount bands in the last two weeks without the next approver up **(decision for you)**. Why: deals closed in the last 14 days of a quarter averaged 22.4% off vs 13.9% otherwise (flag at 3+ points [pack default]). Measure: gap between late-quarter and other discounts. Owner: sales leader. Effort: S.
 - **this quarter:** Publish discount bands tied to deal size and term, with a give-get list (longer term, prepayment, case study, volume commitment) **(decision for you)**. Why: deal size and term explain only 5% of discount variation (flag under 30% [pack default]). Measure: share of discount variation explained by size and term. Owner: RevOps and finance. Effort: M.
 - **this week:** Lock list prices to the price book in the quoting tool. Why: 15 deals have a list or net price that doesn't match the price book or the discount. Measure: price mismatches per month. Owner: RevOps. Effort: S.
+- **this quarter:** Review the 19 deals discounted just under the 20% approval line and consider approval by deal-level margin, not the discount line alone **(decision for you)**. Why: discounts cluster just under the 20% approval line: 19 won deals at 18-20% vs 6 at 20-22% (window 2 points [pack default]; flag at 5+ under and 3x as many under as over [pack default]). Measure: won deals just under vs just over the 20% line. Owner: RevOps and finance. Effort: S.
 - **this quarter:** Review the 6 deals discounted just under the 30% approval line and consider approval by deal-level margin, not the discount line alone **(decision for you)**. Why: discounts cluster just under the 30% approval line: 6 won deals at 28-30% vs 1 at 30-32% (window 2 points [pack default]; flag at 5+ under and 3x as many under as over [pack default]). Measure: won deals just under vs just over the 30% line. Owner: RevOps and finance. Effort: S.
 - **this quarter:** price_lock: make it a standard option with set rules, or stop granting it **(decision for you)**. Why: granted on 14 of 44 (32%) won deals in the Enterprise segment (flag at 20% of won deals, overall or in a segment with 10+ won deals [pack default]). Measure: share of won deals carrying price_lock as an exception. Owner: RevOps and finance. Effort: S.
 - **this quarter:** payment terms: monthly: make it a standard option with set rules, or stop granting it **(decision for you)**. Why: granted on 10 of 44 (23%) won deals in the Enterprise segment (flag at 20% of won deals, overall or in a segment with 10+ won deals [pack default]). Measure: share of won deals carrying payment terms: monthly as an exception. Owner: RevOps and finance. Effort: S.
 - **this quarter:** payment terms: net_60: make it a standard option with set rules, or stop granting it **(decision for you)**. Why: granted on 10 of 46 (22%) won deals in the Mid-market segment (flag at 20% of won deals, overall or in a segment with 10+ won deals [pack default]). Measure: share of won deals carrying payment terms: net_60 as an exception. Owner: RevOps and finance. Effort: S.
-- **this quarter:** Make billing start a required field at close and complete the deal record within 24 hours of signature. Why: some contracts started billing more than 30 days [pack default] after their start date. Measure: days from contract start to first invoice. Owner: RevOps and finance. Effort: S.
+- **this quarter:** Make billing start a required field at close and pass the booked terms to billing before the first invoice. Why: some contracts started billing more than 30 days [pack default] after their start date. Measure: days from contract start to first invoice. Owner: RevOps and finance. Effort: S.

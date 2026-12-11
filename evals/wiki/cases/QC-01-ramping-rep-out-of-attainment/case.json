@@ -1,0 +1,6 @@
+{
+ "id": "QC-01-ramping-rep-out-of-attainment",
+ "skill": "revops-quota-capacity",
+ "title": "A rep hired 2025-12-01 is still ramping for half of the 2026 window",
+ "command": "{py} {skill}/scripts/quota_capacity.py --roster {input}/roster.csv --bookings {input}/bookings.csv --config {input}/config.json --as-of 2026-12-31 --out {out}"
+}

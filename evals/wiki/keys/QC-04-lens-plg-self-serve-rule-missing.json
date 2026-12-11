@@ -1,0 +1,37 @@
+{
+ "id": "QC-04-lens-plg-self-serve-rule-missing",
+ "skill": "revops-quota-capacity",
+ "kind": "lens",
+ "polarity": "flag",
+ "expected": "Self-serve bookings exist (12 sign-ups, no seller involved) and the AE plan credits self-serve at 1.0 with an empty self-serve rule: flagged or sent to review. A sales-led book (QC-05) has no self-serve bookings and needs no rule.",
+ "derivation": "failure-modes/comp-pays-wrong-behaviour.md: 'Self-serve revenue is credited only where a seller played a part, within a stated window, and a sample is audited' [^echai]; By company type: 'Product-led and hybrid companies need a clear self-serve credit rule' [^echai]. Signal: commission 'on self-serve revenue with no seller involvement' [^operator][^echai].",
+ "wiki": [
+  {
+   "page": "failure-modes/comp-pays-wrong-behaviour.md",
+   "sources": [
+    "operator",
+    "echai"
+   ]
+  },
+  {
+   "page": "segments/plg.md",
+   "sources": [
+    "echai"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "comp_audit.csv",
+   "regex": "(?m)^(?=[^\\n]*self)(?=[^\\n]*(flag|review))[^\\n]*$",
+   "op": "present"
+  }
+ ]
+}

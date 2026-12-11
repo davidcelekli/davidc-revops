@@ -1,0 +1,6 @@
+{
+ "id": "CQ-03-discount-over-band",
+ "skill": "revops-cpq",
+ "title": "25% on both subscription lines against a 20% rep limit",
+ "command": "{node} {skill}/scripts/price.ts --catalogue {input}/products.csv --rules {input}/price_rules.csv --quote {input}/quote.json --out {out}"
+}

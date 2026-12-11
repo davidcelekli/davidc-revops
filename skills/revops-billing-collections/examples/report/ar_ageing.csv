@@ -1,0 +1,12 @@
+invoice_id,account,contract_id,currency,invoice_date,due_date,due_date_source,amount,open_balance,days_past_due,bucket,status,payment_method,owner,last_chase,days_since_chase,flags,what
+INV-6005,Elmstead,C-3005,USD,2026-08-18,2026-09-17,file,30000.0,30000.0,75,61-90,open,bank transfer,Ana Ruiz,,,Not chased,"75 days past due, never chased"
+INV-6006,Fairhaven,C-3006,USD,2026-08-18,2026-09-17,file,26000.0,26000.0,75,61-90,open,bank transfer,Ben Okoro,2026-11-26,5,,
+INV-6004,Dunmore,C-3004,USD,2026-09-01,2026-10-01,file,36000.0,36000.0,61,61-90,open,bank transfer,,2026-11-25,6,No owner,61 days past due with no named owner
+INV-6013,Northgate,C-3013,USD,2026-10-01,2026-10-31,file,15000.0,15000.0,31,31-60,open,bank transfer,Chloe Park,2026-11-20,11,Disputed,disputed (uplift not in the order form): route to the account's CS owner
+INV-6020,Marlow,,USD,2026-11-05,2026-11-05,file,400.0,400.0,26,1-30,failed,card,,,,Failed payment,card or debit payment failed: retry or update the payment method
+INV-6167,Saltmarsh,C-3101,USD,2026-11-01,2026-12-01,file,3000.0,3000.0,0,Current,open,bank transfer,Ben Okoro,,,,
+INV-6179,Thornby,C-3102,USD,2026-11-01,2026-12-01,file,4500.0,4500.0,0,Current,open,bank transfer,Ben Okoro,,,,
+INV-6203,Varden,C-3104,USD,2026-11-01,2026-12-01,file,5200.0,5200.0,0,Current,open,bank transfer,Ben Okoro,,,,
+INV-6215,Wexcombe,C-3105,USD,2026-11-01,2026-12-01,file,3800.0,3800.0,0,Current,open,bank transfer,Ben Okoro,,,,
+INV-6227,Yarrowby,C-3106,USD,2026-11-01,2026-12-01,file,2600.0,2600.0,0,Current,open,bank transfer,Ben Okoro,,,,
+INV-6155,Rowan Freight,C-3017,EUR,2026-12-01,2026-12-31,file,3500.0,3500.0,-30,Current,open,bank transfer,Dev Mehta,,,,

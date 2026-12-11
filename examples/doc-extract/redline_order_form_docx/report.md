@@ -33,6 +33,10 @@ Page numbers are approximate: they come from the page breaks saved in the file, 
 - total_contract_value: not found
 - auto_renewal: not found
 - notice_period: not found
+- price_escalator: not found
+- usage_commitment: not found
+- overage_rate: not found
+- unused_commitment_rollover: not found
 - free_months: not found
 - non_standard_clauses: not found (a tracked deletion struck terminate for convenience (page 2, by Sam Okafor); see the revisions)
 

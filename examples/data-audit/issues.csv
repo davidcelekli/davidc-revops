@@ -54,7 +54,6 @@ O0034,opportunity,stale_deal,timeliness,medium,23500.0,U04,no activity for 49 da
 O0042,opportunity,repeat_pushes,timeliness,medium,14000.0,U03,close date pushed 3 times,fe72db08dec4
 O0035,opportunity,stale_deal,timeliness,medium,6000.0,U07,no activity for 91 days,f2739c525859
 O0040,opportunity,repeat_pushes,timeliness,medium,5000.0,U06,close date pushed 3 times,f46a483e2c63
-A0125,account,account_hierarchy,integrity,medium,0.0,U02,owner differs from parent A0030's owner (U07); reparenting doesn't update child owners,f8273304f278
 A0126,account,account_hierarchy,integrity,medium,0.0,U04,shares domain calrosware.example with A0040 (US) but neither is the other's parent; link them rather than merge,fd538dedd216
 K0965,contact,bounced_email,validity,medium,0.0,U01,email hard-bounced; find a current address or archive the contact,fce94dc71744
 K0004,contact,duplicate_contact,uniqueness,medium,0.0,U06,group C001: same email address (***@ethbelhq.example); proposed survivor K0004,f311829d05c8

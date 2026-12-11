@@ -1,0 +1,20 @@
+[
+ {
+  "id": "DB-m1",
+  "skill": "revops-dashboards",
+  "case": "DB-03-bridge-not-footing",
+  "file": "scripts/revenue_types.py",
+  "find": "if abs(off) > tol:",
+  "replace": "if False:",
+  "note": "bridge reconciliation warning disabled"
+ },
+ {
+  "id": "DB-m2",
+  "skill": "revops-dashboards",
+  "case": "DB-04-clean-bridge",
+  "file": "scripts/revenue_types.py",
+  "find": "if abs(off) > tol:",
+  "replace": "if abs(off) >= 0:",
+  "note": "over-flagging: every period warned as not reconciling"
+ }
+]

@@ -1,0 +1,60 @@
+{
+ "id": "DD-04-approval-bands-and-free-months",
+ "skill": "revops-deal-desk",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "A1 (25%, Manager) is flagged as under-approved: the 20-30% band needs VP Sales. A2 (free months, no approver) is flagged: free months need sales VP approval. A3 (5%, within rep authority) is not flagged as under-approved.",
+ "derivation": "discount-approval-matrix: band C (here 20-30%, the policy's stated edges) needs the sales VP; 'Free months or extended trial: none standard, needs sales VP'; band A is within the rep's authority. Approvals stack and are recorded on the deal (gitorder: GitLab order processing handbook).",
+ "wiki": [
+  {
+   "page": "templates/discount-approval-matrix.md",
+   "sources": [
+    "gitorder",
+    "gitdd"
+   ]
+  },
+  {
+   "page": "failure-modes/unclear-discount-authority.md",
+   "sources": [
+    "gitorder",
+    "operator"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "csv",
+   "file": "deal_checks.csv",
+   "where": {
+    "deal_id": "A1"
+   },
+   "contains": {
+    "issues": "vp sales"
+   },
+   "op": "present"
+  },
+  {
+   "type": "csv",
+   "file": "deal_checks.csv",
+   "where": {
+    "deal_id": "A2"
+   },
+   "contains": {
+    "issues": "free"
+   },
+   "op": "present"
+  },
+  {
+   "type": "csv",
+   "file": "deal_checks.csv",
+   "where": {
+    "deal_id": "A3"
+   },
+   "contains": {
+    "issues": "approved by"
+   },
+   "op": "absent"
+  }
+ ]
+}

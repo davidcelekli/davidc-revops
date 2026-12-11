@@ -1,0 +1,41 @@
+{
+ "id": "RN-03-missed-notice-window",
+ "skill": "revops-renewals",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "M-301 is a missed notice window: 60 calendar days before 2026-12-20 is 2026-10-21, 40 days before the as-of date, and it auto-renews.",
+ "derivation": "The renewal playbook timeline puts 'check the notice period' in the T-30 step and copies the notice period and auto-renew flag onto the renewal [sfben][operator]. 2026-12-20 minus 60 days = 2026-10-21 < 2026-11-30, so the window has passed.",
+ "wiki": [
+  {
+   "page": "templates/renewal-playbook-and-churn-codes.md",
+   "sources": [
+    "operator",
+    "gitren",
+    "sfben"
+   ]
+  },
+  {
+   "page": "templates/closed-won-handoff-package.md",
+   "sources": [
+    "operator"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "json",
+   "file": "renewals_summary.json",
+   "path": "missed_notice_windows",
+   "op": "contains",
+   "value": "M-301"
+  },
+  {
+   "type": "json",
+   "file": "renewals_summary.json",
+   "path": "traps.missed_window",
+   "op": "contains",
+   "value": "M-301"
+  }
+ ]
+}

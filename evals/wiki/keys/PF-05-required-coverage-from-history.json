@@ -1,0 +1,39 @@
+{
+ "id": "PF-05-required-coverage-from-history",
+ "skill": "revops-pipeline-forecast",
+ "kind": "target",
+ "polarity": "value",
+ "expected": "Required coverage = 1 / 0.5 = 2.0x, from week-3 conversion in 2026-Q2 and 2026-Q3 (400k open at week 3, 200k of it won, each quarter); not a fixed 3x rule.",
+ "derivation": "pipeline-coverage, Formula: 'Required coverage comes from history, not a rule: 1 / the share of pipeline open at a fixed point in past periods (for example week 3) that closed won in them' (kcov: Kellogg, Target pipeline coverage is not the inverse of win rate). 200k / 400k = 0.5 in both quarters; 1 / 0.5 = 2.0. fixed-coverage-rule says the same.",
+ "wiki": [
+  {
+   "page": "metrics/pipeline-coverage.md",
+   "sources": [
+    "kcov"
+   ]
+  },
+  {
+   "page": "failure-modes/fixed-coverage-rule.md",
+   "sources": [
+    "kcov",
+    "k3x"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "json",
+   "file": "pipeline_summary.json",
+   "path": "coverage.target_coverage",
+   "op": "approx",
+   "value": 2.0,
+   "tol": 0.05
+  }
+ ]
+}

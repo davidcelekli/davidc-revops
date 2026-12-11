@@ -45,6 +45,9 @@ HTML_ONLY = {
     "stage_durations": "Median days between milestones is computed by the skill; in Redash, compute it in SQL and "
                        "use a bar chart.",
     "kpi": "KPI tiles (value, target, gap, pace) are drawn by the skill; in Redash use a counter with a target column.",
+    "board_metrics": "Board efficiency metrics (net new ARR, quick ratio, magic number, CAC payback, burn multiple, "
+                     "Rule of 40) are computed by the skill with their formula variants; in Redash compute each in "
+                     "SQL and show a table.",
 }
 MARKER = "-- revops-dashboards placeholder"
 NOOP_SQL = "SELECT 1 AS placeholder WHERE 1 = 0;"

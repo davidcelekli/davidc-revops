@@ -1,0 +1,42 @@
+{
+ "id": "OS-01-won-without-provisioning",
+ "skill": "revops-onboarding-support",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "D-501 (won and starting 2026-10-15, standard product, no provisioning record 47 days later) is listed as won without provisioning, with its owner. D-502 (provisioned automatically the same day) is not.",
+ "derivation": "metrics/won-without-provisioning.md, Definition: closed-won deals 'with no record that the customer was provisioned ... once the provisioning service level has passed', watched by the operator as a handoff check [^operator]; report 'lists each unprovisioned deal with its owner' [^operator]. metrics/time-to-provision.md: 'Standard products are provisioned automatically, the same day' [^operator].",
+ "wiki": [
+  {
+   "page": "metrics/won-without-provisioning.md",
+   "sources": [
+    "operator"
+   ]
+  },
+  {
+   "page": "metrics/time-to-provision.md",
+   "sources": [
+    "operator"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "findings.csv",
+   "regex": "(?m)^(?=[^\\n]*D-501)(?=[^\\n]*provision)[^\\n]*$",
+   "op": "present"
+  },
+  {
+   "type": "text",
+   "file": "findings.csv",
+   "regex": "(?m)^(?=[^\\n]*D-502)(?=[^\\n]*provision)[^\\n]*$",
+   "op": "absent"
+  }
+ ]
+}

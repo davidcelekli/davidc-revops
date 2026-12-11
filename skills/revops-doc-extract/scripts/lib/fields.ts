@@ -25,6 +25,13 @@ export interface FieldSpec {
   total?: boolean;
   /** Drop a match whose sentence contains one of these words (e.g. "late", "interest" for a price cap). */
   exclude_context?: string[];
+  /**
+   * Drop a match whose sentence contains one of `words`, unless it also contains one of `unless`: a price cap drops
+   * "fees will increase by 7%" (a required increase) but keeps "fees will increase by no more than 7%".
+   */
+  exclude_unless?: { words: string[]; unless: string[] };
+  /** Lower a match to weak, with `flag`, when its sentence (label included) has none of `words`. */
+  weak_without?: { words: string[]; flag: string };
 }
 
 export interface Schema {
@@ -117,7 +124,7 @@ export interface FieldsJson {
 // ---------------------------------------------------------------- schema
 
 const TYPES: ValueType[] = ["money", "percent", "duration", "days", "date", "payment_terms", "text", "boolean", "clause", "count"];
-const KEYS = new Set(["name", "type", "description", "labels", "true_phrases", "false_phrases", "phrases", "match_without_label", "total", "exclude_context"]);
+const KEYS = new Set(["name", "type", "description", "labels", "true_phrases", "false_phrases", "phrases", "match_without_label", "total", "exclude_context", "exclude_unless", "weak_without"]);
 
 function stringList(value: unknown, where: string): string[] {
   if (!Array.isArray(value) || value.some((v) => typeof v !== "string" || v.trim() === "" || v.length > 80)) {
@@ -168,6 +175,19 @@ export function validateSchema(raw: unknown, where: string): Schema {
       spec.total = o["total"];
     }
     if (o["exclude_context"] !== undefined) spec.exclude_context = stringList(o["exclude_context"], `${at}.exclude_context`);
+    if (o["exclude_unless"] !== undefined) {
+      const x = o["exclude_unless"];
+      if (typeof x !== "object" || x === null || Array.isArray(x) || Object.keys(x).some((k) => k !== "words" && k !== "unless")) throw new Error(`${at}.exclude_unless must be {"words": [...], "unless": [...]}`);
+      const xo = x as Record<string, unknown>;
+      spec.exclude_unless = { words: stringList(xo["words"], `${at}.exclude_unless.words`), unless: stringList(xo["unless"] ?? [], `${at}.exclude_unless.unless`) };
+    }
+    if (o["weak_without"] !== undefined) {
+      const x = o["weak_without"];
+      if (typeof x !== "object" || x === null || Array.isArray(x) || Object.keys(x).some((k) => k !== "words" && k !== "flag")) throw new Error(`${at}.weak_without must be {"words": [...], "flag": "..."}`);
+      const xo = x as Record<string, unknown>;
+      if (typeof xo["flag"] !== "string" || !/^[a-z_]{1,40}:/.test(xo["flag"])) throw new Error(`${at}.weak_without.flag must read "snake_case_name: why"`);
+      spec.weak_without = { words: stringList(xo["words"], `${at}.weak_without.words`), flag: xo["flag"] };
+    }
     return spec;
   });
   return { fields };
@@ -406,9 +426,12 @@ function totalOrUnit(page: Page, spec: FieldSpec, c: Candidate, find: (t: string
 }
 
 function excludedByContext(page: Page, spec: FieldSpec, c: Candidate): boolean {
-  if (spec.exclude_context === undefined) return false;
+  if (spec.exclude_context === undefined && spec.exclude_unless === undefined) return false;
   const sentence = page.text.slice(sentenceStart(page.text, c.start), sentenceEnd(page.text, c.end));
-  return spec.exclude_context.some((w) => phraseRegex(w)?.test(sentence) === true);
+  const has = (words: string[]): boolean => words.some((w) => phraseRegex(w)?.test(sentence) === true);
+  if (has(spec.exclude_context ?? [])) return true;
+  const soft = spec.exclude_unless;
+  return soft !== undefined && has(soft.words) && !has(soft.unless);
 }
 
 function labelCandidates(page: Page, spec: FieldSpec, ctx: Context): Candidate[] {
@@ -478,9 +501,16 @@ function labelCandidates(page: Page, spec: FieldSpec, ctx: Context): Candidate[]
   }
   const kept = out.filter((c) => {
     if (!excludedByContext(page, spec, c)) return true;
-    ctx.notes.add(`a match on page ${page.n} was dropped: its sentence mentions ${spec.exclude_context?.join(", ")}`);
+    ctx.notes.add(`a match on page ${page.n} was dropped: its sentence mentions ${[...(spec.exclude_context ?? []), ...(spec.exclude_unless?.words ?? [])].join(", ")}`);
     return false;
   });
+  const ww = spec.weak_without;
+  if (ww !== undefined) {
+    for (const c of kept) {
+      const sentence = page.text.slice(sentenceStart(page.text, c.start), sentenceEnd(page.text, c.end));
+      if (!ww.words.some((w) => phraseRegex(w)?.test(sentence) === true)) lower(c, ww.flag);
+    }
+  }
   return kept.map((c) => totalOrUnit(page, spec, c, find));
 }
 
@@ -575,7 +605,10 @@ function clauseCandidates(page: Page, spec: FieldSpec, ctx: Context): Candidate[
   return out;
 }
 
-const sameValue = (a: Candidate, b: Candidate): boolean => String(a.value).toLowerCase() === String(b.value).toLowerCase() && (a.currency ?? "") === (b.currency ?? "");
+/** A period's unit is part of its value: 3 months and 3 days differ. */
+const PERIOD_UNITS = new Set(["days", "business_days", "months"]);
+const periodUnit = (c: Candidate): string => (c.unit !== undefined && PERIOD_UNITS.has(c.unit) ? c.unit : "");
+const sameValue = (a: Candidate, b: Candidate): boolean => String(a.value).toLowerCase() === String(b.value).toLowerCase() && (a.currency ?? "") === (b.currency ?? "") && periodUnit(a) === periodUnit(b);
 
 function labelOrder(spec: FieldSpec, c: Candidate): number {
   const list = spec.labels ?? spec.true_phrases ?? spec.phrases ?? [];
@@ -653,11 +686,31 @@ function addDays(iso: string, days: number): string | null {
   return isoDate(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate());
 }
 
+const daysIn = (y: number, m: number): number => new Date(Date.UTC(y, m, 0)).getUTCDate();
+
+/** iso moved by whole months, the day clamped to the month's length (Jan 31 + 1 month = Feb 28 or 29; Mar 31 - 1 = Feb 28). */
 function addMonths(iso: string, months: number): string | null {
   const [y, m, d] = iso.split("-").map(Number);
-  if (y === undefined || m === undefined || d === undefined) return null;
-  const date = new Date(Date.UTC(y, m - 1 + months, d));
-  return isoDate(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate());
+  if (y === undefined || m === undefined || d === undefined || !Number.isInteger(months)) return null;
+  const idx = y * 12 + (m - 1) + months;
+  const ty = Math.floor(idx / 12);
+  const tm = idx - ty * 12 + 1;
+  return isoDate(ty, tm, Math.min(d, daysIn(ty, tm)));
+}
+
+/**
+ * Last day of a term of whole months: the day before start + months, kept at month end when it falls there (Mar 1 +
+ * 1 month ends Mar 31; Jan 31 + 1 month ends Feb 28; Feb 29 2024 + 12 ends Feb 28 2025). Same rule as revops-renewals.
+ */
+function termEnd(start: string, months: number): string | null {
+  const before = addDays(start, -1);
+  if (before === null) return null;
+  const t = addMonths(before, months);
+  if (t === null) return null;
+  const [by, bm, bd] = before.split("-").map(Number) as [number, number, number];
+  if (bd !== daysIn(by, bm)) return t;
+  const [ty, tm] = t.split("-").map(Number) as [number, number];
+  return isoDate(ty, tm, daysIn(ty, tm));
 }
 
 /** Derived values that were not computed, and why. */
@@ -685,18 +738,20 @@ export function deriveFields(fields: FieldResult[]): Derived[] {
   let end = get("end_date")?.value;
   const endFrom = ["end_date"];
   if (end === undefined && start !== undefined && term !== undefined && typeof term.value === "number") {
-    const computed = addMonths(String(start.value), term.value);
-    const last = computed === null ? null : addDays(computed, -1);
+    const last = termEnd(String(start.value), term.value);
     if (last !== null) {
-      out.push({ name: "end_date", value: last, from: ["start_date", "term_length"], method: "start date + term months - 1 day (no end date was stated)" });
+      out.push({ name: "end_date", value: last, from: ["start_date", "term_length"], method: "start date + term months - 1 day, kept at month end (no end date was stated)" });
       end = last;
       endFrom.splice(0, 1, "start_date", "term_length");
     }
   }
   const notice = get("notice_period");
   if (end !== undefined && notice !== undefined && typeof notice.value === "number" && notice.unit !== "business_days") {
-    const deadline = addDays(String(end), -notice.value);
-    if (deadline !== null) out.push({ name: "notice_deadline", value: deadline, from: [...endFrom, "notice_period"], method: "end date - notice period days (check how the contract counts days)" });
+    const months = notice.unit === "months";
+    const deadline = months ? addMonths(String(end), -notice.value) : addDays(String(end), -notice.value);
+    if (deadline !== null) {
+      out.push({ name: "notice_deadline", value: deadline, from: [...endFrom, "notice_period"], method: months ? "end date - notice period in whole calendar months, day kept within the month (check how the contract counts months)" : "end date - notice period days (check how the contract counts days)" });
+    }
   }
   return out;
 }

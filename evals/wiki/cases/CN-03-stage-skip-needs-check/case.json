@@ -1,0 +1,6 @@
+{
+ "id": "CN-03-stage-skip-needs-check",
+ "skill": "revops-call-notes",
+ "title": "Stage jumps two steps forward",
+ "command": "{py} {skill}/scripts/call_notes.py --calls {input}/calls --crm csv --records {input}/records.csv --config {input}/config.json --out {out}"
+}

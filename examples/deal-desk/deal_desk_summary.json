@@ -44,12 +44,18 @@
       "uncapped_liability",
       "free_months",
       "ramp",
-      "termination_for_convenience"
+      "termination_for_convenience",
+      "roadmap",
+      "custom_product",
+      "custom_delivery"
     ],
     "standard_payment_terms": [
       "annual_upfront",
       "net_30"
     ],
+    "tiers_by_segment": {},
+    "standard_uplift_pct": null,
+    "infer_usage_from_dates": true,
     "term_min": 12,
     "term_max": 36,
     "multi_year_discount_flag": 20,
@@ -101,6 +107,11 @@
   "status_column": true,
   "approver_column": true,
   "indicative_only": false,
+  "one_time_fees": {
+    "deals": 0,
+    "total": 0,
+    "note": "one-time fees (implementation, setup) are left out of net_annual, the annual recurring value"
+  },
   "data_notes": {
     "parse_failures": {},
     "date_orders": {},
@@ -114,7 +125,7 @@
     "lines_without_price": 0
   },
   "rule_counts": {
-    "under_approved": 36,
+    "under_approved": 32,
     "approver_unrecognised": 0,
     "no_reason_code": 34,
     "price_errors": 15,
@@ -123,9 +134,13 @@
     "multi_year": 1,
     "payment_terms": 44,
     "term_range": 13,
-    "effective_discount_tier": 9,
+    "effective_discount_tier": 11,
     "effective_discount_no_term": 0,
-    "no_discount_expiry": 20
+    "no_discount_expiry": 20,
+    "nonstandard_unapproved": 5,
+    "custom_lines": 0,
+    "approved_after_close": 0,
+    "uplift_below_standard": null
   },
   "multi_year_12_month_median": 16.8,
   "discounts": {
@@ -365,19 +380,19 @@
     "bunching": [
       {
         "boundary": 10,
-        "under": 4,
-        "over": 10,
-        "under_share": 0.036,
-        "over_share": 0.091,
+        "under": 10,
+        "over": 5,
+        "under_share": 0.091,
+        "over_share": 0.045,
         "flagged": false
       },
       {
         "boundary": 20,
-        "under": 10,
-        "over": 15,
-        "under_share": 0.091,
-        "over_share": 0.136,
-        "flagged": false
+        "under": 19,
+        "over": 6,
+        "under_share": 0.173,
+        "over_share": 0.055,
+        "flagged": true
       },
       {
         "boundary": 30,
@@ -440,9 +455,17 @@
     {
       "when": "this week",
       "what": "Enforce discount approval in the quoting tool so a quote can't be sent without the required approver",
-      "why": "36 of 110 won deals (33%) were approved below the level their discount needed",
+      "why": "32 of 110 won deals (29%) were approved below the level their discount needed",
       "measure": "share of deals approved at the right level",
       "owner": "RevOps",
+      "effort": "M"
+    },
+    {
+      "when": "this quarter",
+      "what": "Route every non-standard term and custom line through the deal desk before the quote is sent, as structured fields with a recorded approval; custom lines also get a product or engineering feasibility sign-off",
+      "why": "5 deals carry non-standard terms or custom lines with no approval",
+      "measure": "share of non-standard deals with every approval recorded before close",
+      "owner": "deal desk and finance",
       "effort": "M"
     },
     {
@@ -499,6 +522,15 @@
     },
     {
       "when": "this quarter",
+      "what": "Review the 19 deals discounted just under the 20% approval line and consider approval by deal-level margin, not the discount line alone",
+      "why": "discounts cluster just under the 20% approval line: 19 won deals at 18-20% vs 6 at 20-22% (window 2 points [pack default]; flag at 5+ under and 3x as many under as over [pack default])",
+      "measure": "won deals just under vs just over the 20% line",
+      "owner": "RevOps and finance",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
       "what": "Review the 6 deals discounted just under the 30% approval line and consider approval by deal-level margin, not the discount line alone",
       "why": "discounts cluster just under the 30% approval line: 6 won deals at 28-30% vs 1 at 30-32% (window 2 points [pack default]; flag at 5+ under and 3x as many under as over [pack default])",
       "measure": "won deals just under vs just over the 30% line",
@@ -535,7 +567,7 @@
     },
     {
       "when": "this quarter",
-      "what": "Make billing start a required field at close and complete the deal record within 24 hours of signature",
+      "what": "Make billing start a required field at close and pass the booked terms to billing before the first invoice",
       "why": "some contracts started billing more than 30 days [pack default] after their start date",
       "measure": "days from contract start to first invoice",
       "owner": "RevOps and finance",
@@ -563,8 +595,8 @@
     },
     "under_approved": {
       "n": 110,
-      "ci_low": 0.247,
-      "ci_high": 0.419,
+      "ci_low": 0.214,
+      "ci_high": 0.382,
       "small_sample": false
     }
   },

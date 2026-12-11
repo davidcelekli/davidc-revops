@@ -1,0 +1,6 @@
+{
+ "id": "CQ-02-custom-line-needs-approval",
+ "skill": "revops-cpq",
+ "title": "Catalogue lines within limit plus a custom, non-catalogue connector build",
+ "command": "{node} {skill}/scripts/price.ts --catalogue {input}/products.csv --rules {input}/price_rules.csv --quote {input}/quote.json --out {out}"
+}

@@ -1,0 +1,2032 @@
+#!/usr/bin/env python3
+"""Sales capacity, quotas and compensation: can the team hit the target, are quotas set from capacity, and does
+the comp plan pay for the right behaviour.
+
+Read-only: reads a roster, dated bookings, an optional comp plan JSON and optional territory potential, writes one
+output folder. Never network. Standard library only (openpyxl only if an .xlsx is given).
+
+    python3 quota_capacity.py --roster roster.csv --bookings bookings.csv [--comp-plan comp_plan.json]
+        [--potential potential.csv] [--config config.json] [--as-of YYYY-MM-DD] [--prep] --out quota-report/
+"""
+
+import argparse
+import calendar as cal_mod
+import csv
+import datetime as dt
+import json
+import math
+import os
+import re
+import statistics
+import sys
+from collections import Counter, defaultdict
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import revops_labels as rl  # noqa: E402
+
+# ---------------------------------------------------------------- config
+
+DAYS_PER_MONTH = 30.44   # the same month length revops-territories uses, so both skills read a ramp the same way
+
+DEFAULTS = {
+    "plan_start": None,                 # first day of the plan year; default: the first of the month after --as-of
+    "target": None,                     # the bookings target for the plan year, in the plan currency
+    "currency": None,                   # the plan currency; default: the most common one in the roster or bookings
+    "quota_roles": ["AE", "AM"],        # [revops-territories default] roles that carry a bookings quota
+    "quota_types": ["new", "expansion"],  # [operator: new business and upsell pay in full] booking types that count
+                                        # toward quota, attainment and productivity
+    "ramp_months": 6.2,                 # [survey: Bridge Group 2026 AE average] used when no ramp is measured
+    "ramp_months_by_role": {"SDR": 3.0, "BDR": 3.0},   # [survey: Bridge Group 2025 SDR average]
+    "expected_attainment": None,        # only used when no ramped rep's productivity can be measured
+    "attrition_by_role": {},            # {"AE": 0.25}: overrides the measured rate for a role
+    "hire_lead_months": 3,              # [practitioner: allow about three months to hire]
+    "backfill_lead_months": 3,          # [practitioner: same three months for a backfill]
+    "planned_hires": [],                # [{"role": "AE", "segment": "Mid-market", "approved": "2027-01-01", "count": 2}]
+    "hire_role": "AE",                  # the role the hiring line is sized for
+    "win_rate": None,                   # for the top-down plan; never a fixed coverage multiple
+    "avg_deal_size": None,              # for the top-down plan; default: mean new-business deal in the last year
+    "over_assignment_band": [0.0, 0.25],  # [pack default edges] sum of quotas / target - 1: below 0 is a shortfall;
+                                        # above 0.25 is past the 11-25% band 44% of companies sat in (one 2017 slide)
+    "quota_ote_bands": {"SMB": [2.5, 3.5], "Mid-market": [4.0, 5.0], "Enterprise": [4.0, 5.0]},
+                                        # [practitioner: Lemkin, about 3x SMB, 4-5x mid-market and enterprise;
+                                        # +-0.5 around "about 3x" is a pack default]
+    "review_triggers": [0.30, 0.80],    # [practitioner: Cichelli] under 30% at quota or over 80% above it
+    "ramp_min_reps": 3,                 # [pack default] reps needed in a tenure quarter to measure the curve there
+    "ramp_reached": 0.9,                # [pack default] the curve share read as "ramped" (the wiki: about 100%)
+    "ramp_quarters": 6,                 # [pack default] tenure quarters measured
+    "min_reps_segment": 3,              # [pack default] ramped reps needed for a segment's own productivity
+    "seasonality_weights": [0.5, 0.3, 0.2],   # [pack default sizes; operator: latest year weighted most]
+    "seasonality_tolerance_pts": 5,     # [pack default] quarter split vs weighted history, in percentage points
+    "quota_quarter_split": None,        # the plan's quarterly split, e.g. [25, 25, 25, 25]
+    "bunching_days": 14,                # [pack default] the last days of each quarter read as "the last weeks"
+    "bunching_ratio": 2.0,              # [pack default] flag when that share is this many times an even spread
+    "discount_gap_pts": 5,              # [pack default] average discount in the last weeks vs the rest
+    "spiff_max_weeks": 4,               # [vendor: Forma.ai, typically 2-4 weeks]
+    "spiffs_per_year": 3,               # [vendor: Forma.ai, about 2-3 a year]
+    "spiff_budget_share": 0.10,         # [vendor: Forma.ai, 5-10% of the commission budget]
+    "clawback_days": [60, 120],         # [vendor: QuotaPath, most common window 60-120 days]
+    "double_credit_max": 0.10,          # [practitioner: Alexander Group, 10% or less as a starting point]
+    "accelerator_max": 2.0,             # [pack default; practitioner tiers 1.25/1.35/1.5x, Battery] steeper is flagged
+    "potential_band": 0.15,             # [practitioner: +-15%, as revops-territories] quota share vs potential share
+    "early_stage_reps": 5,              # [pack default] fewer quota-carrying reps reads as early stage
+    "small_sample": 10,                 # [pack default] fewer reps marks a distribution "small sample"
+}
+STANDARD_NAMES = ("AE", "AM", "SDR", "BDR", "SE", "CSM", "SMB", "Mid-market", "Enterprise")
+BOOKING_TYPES = ("new", "expansion", "renewal", "auto_renewal", "step_up", "self_serve", "consumption", "commit")
+
+
+class InputError(Exception):
+    """Bad input: reported as a JSON error with exit code 1."""
+
+
+def config(user=None):
+    cfg = json.loads(json.dumps(DEFAULTS))
+    for k, v in (user or {}).items():
+        if k in ("ramp_months_by_role", "quota_ote_bands", "attrition_by_role") and isinstance(v, dict):
+            cfg[k].update(v)
+        else:
+            cfg[k] = v
+    return cfg
+
+
+def _num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def check_config(cfg):
+    unknown = sorted(set(cfg) - set(DEFAULTS))
+    if unknown:
+        return f"unknown key(s): {', '.join(unknown)} (keys: {', '.join(sorted(DEFAULTS))}, columns, names)"
+    if cfg["plan_start"] is not None and to_date(cfg["plan_start"]) is None:
+        return "plan_start must be a date (YYYY-MM-DD)"
+    for k in ("target", "expected_attainment", "win_rate", "avg_deal_size"):
+        if cfg[k] is not None and (not _num(cfg[k]) or cfg[k] <= 0):
+            return f"{k} must be a number above 0, or null"
+    if cfg["win_rate"] is not None and cfg["win_rate"] > 1:
+        return "win_rate is a share from 0 to 1"
+    for k in ("quota_roles", "quota_types"):
+        if not isinstance(cfg[k], list) or not all(isinstance(x, str) for x in cfg[k]) or not cfg[k]:
+            return f"{k} must be a non-empty list of names"
+    bad = [t for t in cfg["quota_types"] if t not in BOOKING_TYPES]
+    if bad:
+        return f"quota_types: {', '.join(bad)} not a booking type ({', '.join(BOOKING_TYPES)})"
+    if not _num(cfg["ramp_months"]) or cfg["ramp_months"] < 0:
+        return "ramp_months must be a number of 0 or more"
+    for k in ("ramp_months_by_role", "attrition_by_role"):
+        v = cfg[k]
+        if not isinstance(v, dict) or not all(_num(x) and x >= 0 for x in v.values()):
+            return f"{k} must map role names to numbers of 0 or more"
+    if any(x >= 1 for x in cfg["attrition_by_role"].values()):
+        return "attrition_by_role values are yearly shares under 1 (0.25 = 25%)"
+    for k in ("hire_lead_months", "backfill_lead_months", "ramp_min_reps", "ramp_quarters", "min_reps_segment",
+              "bunching_days", "spiffs_per_year", "early_stage_reps", "small_sample"):
+        if not isinstance(cfg[k], int) or isinstance(cfg[k], bool) or cfg[k] < 0:
+            return f"{k} must be a whole number of 0 or more"
+    if cfg["ramp_quarters"] < 1:
+        return "ramp_quarters must be 1 or more"
+    for k in ("ramp_reached", "seasonality_tolerance_pts", "bunching_ratio", "discount_gap_pts", "spiff_max_weeks",
+              "spiff_budget_share", "double_credit_max", "accelerator_max", "potential_band"):
+        if not _num(cfg[k]) or cfg[k] < 0:
+            return f"{k} must be a number of 0 or more"
+    for k in ("over_assignment_band", "review_triggers", "clawback_days"):
+        v = cfg[k]
+        if not (isinstance(v, list) and len(v) == 2 and all(_num(x) for x in v) and v[0] <= v[1]):
+            return f"{k} must be two rising numbers, such as {DEFAULTS[k]}"
+    b = cfg["quota_ote_bands"]
+    if not isinstance(b, dict) or not all(isinstance(v, list) and len(v) == 2 and all(_num(x) for x in v)
+                                          and v[0] <= v[1] for v in b.values()):
+        return "quota_ote_bands must map segments to two rising numbers"
+    w = cfg["seasonality_weights"]
+    if not (isinstance(w, list) and w and all(_num(x) and x >= 0 for x in w) and sum(w) > 0):
+        return "seasonality_weights must be a list of numbers of 0 or more, latest year first"
+    s = cfg["quota_quarter_split"]
+    if s is not None and not (isinstance(s, list) and len(s) == 4 and all(_num(x) and x >= 0 for x in s)
+                              and sum(s) > 0):
+        return "quota_quarter_split must be four numbers, such as [25, 25, 25, 25], or null"
+    if not isinstance(cfg["planned_hires"], list):
+        return "planned_hires must be a list"
+    for h in cfg["planned_hires"]:
+        if not isinstance(h, dict) or to_date(h.get("approved")) is None or not isinstance(h.get("role"), str):
+            return "each planned hire needs role (text) and approved (a date); count and segment are optional"
+        if "count" in h and (not isinstance(h["count"], int) or isinstance(h["count"], bool) or h["count"] < 0):
+            return "planned_hires count must be a whole number"
+    if cfg["currency"] is not None and not (isinstance(cfg["currency"], str) and re.fullmatch(r"[A-Za-z]{3}",
+                                                                                             cfg["currency"])):
+        return "currency must be a three-letter code such as USD"
+    return None
+
+
+# ---------------------------------------------------------------- reading
+
+ALIASES = {
+    "roster": {
+        "rep": ["rep", "rep_name", "name", "seller", "owner", "employee", "employee_name", "rep_id"],
+        "role": ["role", "title", "job_title", "position", "rep_type"],
+        "segment": ["segment", "team", "market_segment", "sales_segment"],
+        "start_date": ["start_date", "start", "hire_date", "hired", "started"],
+        "end_date": ["end_date", "end", "left", "left_on", "termination_date", "leave_date", "exit_date"],
+        "leave_type": ["leave_type", "leaver_type", "exit_type", "termination_type", "reason"],
+        "quota": ["quota", "annual_quota", "quota_annual", "plan_quota"],
+        "prior_quota": ["prior_quota", "quota_last_period", "last_year_quota", "previous_quota"],
+        "ote": ["ote", "on_target_earnings", "annual_ote"],
+        "currency": ["currency", "ccy"],
+    },
+    "bookings": {
+        "deal_id": ["deal_id", "opportunity_id", "opp_id", "id", "booking_id"],
+        "rep": ["rep", "owner", "rep_name", "seller", "credited_rep", "opportunity_owner"],
+        "close_date": ["close_date", "closed", "date", "booked_date", "booking_date", "closed_date"],
+        "amount": ["amount", "arr", "acv", "value", "bookings", "credited_amount"],
+        "type": ["type", "booking_type", "deal_type", "revenue_type", "opportunity_type"],
+        "prior_amount": ["prior_amount", "previous_amount", "prior_arr", "renewed_from"],
+        "currency": ["currency", "ccy"],
+        "discount_pct": ["discount_pct", "discount", "discount_percent"],
+        "seller_involved": ["seller_involved", "rep_involved", "sales_assisted", "assisted"],
+        "account": ["account", "account_name", "company", "customer"],
+    },
+    "potential": {
+        "rep": ["rep", "owner", "rep_name", "seller"],
+        "potential": ["potential", "territory_potential", "tam", "addressable"],
+    },
+}
+LABELS = {}
+NAMES = rl.Names({})
+
+
+def norm_key(s):
+    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+
+def read_table(path, kind):
+    """(rows as {field: text}, columns present, headers not matched). One column per field, chosen once per file."""
+    name = os.path.basename(path)
+    try:
+        if path.lower().endswith((".xlsx", ".xlsm")):
+            try:
+                import openpyxl
+            except ImportError:
+                raise InputError(f"{name}: reading .xlsx needs openpyxl (pip install openpyxl), or save as CSV")
+            try:
+                ws = openpyxl.load_workbook(path, read_only=True, data_only=True).active
+            except Exception as e:
+                raise InputError(f"{name}: can't read it as a workbook ({type(e).__name__})")
+            raw = list(ws.iter_rows(values_only=True))
+            head = [rl.norm_header(str(h or "")) for h in (raw[0] if raw else [])]
+            data = [{head[i]: ("" if v is None else str(v).strip()) for i, v in enumerate(r) if i < len(head)}
+                    for r in raw[1:]]
+        else:
+            data = head = None
+            for enc in ("utf-8-sig", "cp1252"):
+                try:
+                    with open(path, newline="", encoding=enc) as fh:
+                        reader = csv.DictReader(fh)
+                        data = [{rl.norm_header(k): (v or "").strip() for k, v in r.items() if k} for r in reader]
+                        head = [rl.norm_header(h) for h in (reader.fieldnames or []) if h]
+                    break
+                except UnicodeDecodeError:
+                    continue
+            if data is None:
+                raise InputError(f"{name}: not UTF-8 or Windows-1252 text; save it as UTF-8 CSV")
+    except OSError as e:
+        raise InputError(f"could not read {name}: {e.strerror or e}")
+    chosen = rl.pick_columns(head, ALIASES[kind], LABELS)
+    used = set(chosen.values())
+    rows = [{f: r.get(c, "") for f, c in chosen.items()} for r in data]
+    for i, r in enumerate(rows):
+        r["_row"] = i + 2
+        r["_raw"] = data[i]
+    return rows, set(chosen), [h for h in head if h not in used]
+
+
+NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$")
+TEXT_FORMATS = ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y", "%b %d %Y", "%B %d %Y", "%d-%b-%Y", "%Y/%m/%d")
+
+
+def day_first_for(values):
+    day_ev = month_ev = False
+    for v in values:
+        m = NUMERIC_DATE.match(str(v).strip())
+        if m:
+            day_ev |= int(m.group(1)) > 12
+            month_ev |= int(m.group(2)) > 12
+    return day_ev and not month_ev
+
+
+def to_date(v, day_first=False):
+    """A date as written. A timestamp ('2026-12-31T23:30:00-08:00') keeps its own calendar date: the export's
+    local date decides the period, never a conversion to UTC."""
+    s = str(v or "").strip()
+    if not s:
+        return None
+    if re.match(r"^\d{4}-\d{2}-\d{2}", s):
+        try:
+            return dt.date.fromisoformat(s[:10])
+        except ValueError:
+            return None
+    if re.fullmatch(r"\d{4}-\d{2}", s):
+        return dt.date(int(s[:4]), int(s[5:]), 1) if 1 <= int(s[5:]) <= 12 else None
+    m = NUMERIC_DATE.match(s.split(" ")[0])
+    if m:
+        a, b, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        y += 2000 if y < 100 else 0
+        day, month = (a, b) if day_first else (b, a)
+        try:
+            return dt.date(y, month, day)
+        except ValueError:
+            return None
+    for fmt in TEXT_FORMATS:
+        try:
+            return dt.datetime.strptime(s, fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+PLAIN_NUMBER = re.compile(r"[-+]?(\d+(\.\d+)?|\d{1,3}(,\d{3})+(\.\d+)?)")
+PREFIXED_DOLLARS = {"A": "AUD", "AU": "AUD", "C": "CAD", "CA": "CAD", "US": "USD", "NZ": "NZD", "HK": "HKD",
+                    "S": "SGD", "SG": "SGD", "MX": "MXN", "R": "BRL"}
+
+
+def to_num(v):
+    """'.' decimal point, optional ',' thousands, optional currency sign or code and %, a trailing k or m.
+    Anything else is None."""
+    s = str(v if v is not None else "").strip()
+    if not s:
+        return None
+    neg = s.startswith("(") and s.endswith(")")
+    s = s.strip("()").strip()
+    s = re.sub(r"^(?:(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$\s*|[A-Za-z]{3}\s+|[A-Za-z]{3}(?=\d)|[$€£¥]\s*)", "", s,
+               flags=re.I)
+    s = re.sub(r"(?:\s+[A-Za-z]{3}|\s*[$€£¥])$", "", s)
+    mult = 1
+    m = re.fullmatch(r"(.*\d)\s*([kKmM])", s)
+    if m:
+        s, mult = m.group(1), 1000 if m.group(2) in "kK" else 1000000
+    s = s.strip().rstrip("%").strip()
+    if not PLAIN_NUMBER.fullmatch(s):
+        return None
+    x = float(s.replace(",", "")) * mult
+    return -x if neg else x
+
+
+def money_currency(text):
+    """The currency written in an amount cell ('EUR 100000', 'A$5,000', '100 USD', '€5,000'), or None."""
+    t = str(text or "").strip().strip("()")
+    m = re.match(r"^([A-Za-z]{1,2})\$", t)
+    if m and m.group(1).upper() in PREFIXED_DOLLARS:
+        return PREFIXED_DOLLARS[m.group(1).upper()]
+    m = re.match(r"^([A-Za-z]{3})\s*\d", t) or re.search(r"\d\s*([A-Za-z]{3})$", t)
+    if m:
+        return m.group(1).upper()
+    sym = {"€": "EUR", "£": "GBP"}   # $ and ¥ name several currencies: left to the currency column
+    return next((v for k, v in sym.items() if t.startswith(k) or t.endswith(k)), None)
+
+
+def add_months(d, n):
+    m = d.month - 1 + n
+    y, m = d.year + m // 12, m % 12 + 1
+    return dt.date(y, m, min(d.day, cal_mod.monthrange(y, m)[1]))
+
+
+# Role words -> a short code, as revops-territories reads them.
+ROLE_WORDS = [("account executive", "AE"), ("account manager", "AM"), ("sales development", "SDR"),
+              ("business development", "BDR"), ("sales engineer", "SE"), ("solutions engineer", "SE"),
+              ("solution engineer", "SE"), ("solutions consultant", "SE"), ("customer success", "CSM")]
+ROLE_CODES = {"ae": "AE", "am": "AM", "sdr": "SDR", "bdr": "BDR", "se": "SE", "csm": "CSM", "adr": "SDR"}
+
+
+def role_code(role):
+    s = re.sub(r"[^a-z ]", " ", str(role or "").lower())
+    for words, code in ROLE_WORDS:
+        if words in " ".join(s.split()):
+            return code
+    hits = [ROLE_CODES[t] for t in s.split() if t in ROLE_CODES]
+    return hits[-1] if hits else None
+
+
+def carries_quota(role, cfg):
+    """True (a quota role), False (a recognised role with no bookings quota) or None (blank or unknown)."""
+    allowed = {str(x).strip().lower() for x in cfg["quota_roles"]}
+    if str(role or "").strip().lower() in allowed:
+        return True
+    code = role_code(role)
+    return None if code is None else code.lower() in allowed
+
+
+def role_key(role):
+    return role_code(role) or (str(role or "").strip() or "(no role)")
+
+
+def ramp_months_for(role, cfg):
+    by_role = {str(k).upper(): v for k, v in (cfg.get("ramp_months_by_role") or {}).items()}
+    raw = str(role or "").strip().upper()
+    return by_role.get(raw, by_role.get(role_code(role) or "", cfg["ramp_months"]))
+
+
+# Only unambiguous words: "Commercial", "Velocity" or "Large" mean different sizes at different companies, so prep
+# asks, and the config's quota_ote_bands can name them.
+SEGMENT_WORDS = [("mid", "Mid-market"), ("mm", "Mid-market"), ("smb", "SMB"), ("small", "SMB"),
+                 ("enterprise", "Enterprise"), ("ent", "Enterprise"), ("strategic", "Enterprise"),
+                 ("major", "Enterprise")]
+
+
+def segment_band(seg, cfg):
+    """The segment's quota-to-OTE band name: one the config names exactly, else a recognised word."""
+    s = str(seg or "").strip()
+    if not s:
+        return None
+    for k in cfg["quota_ote_bands"]:
+        if k.lower() == s.lower():
+            return k
+    words = norm_key(s).split()
+    joined = " ".join(words)
+    for w, band in SEGMENT_WORDS:
+        if w in words or (len(w) > 3 and w in joined):
+            return band
+    return None
+
+
+TYPE_WORDS = [("auto renewal", "auto_renewal"), ("autorenewal", "auto_renewal"), ("auto renew", "auto_renewal"),
+              ("automatic renewal", "auto_renewal"), ("evergreen", "auto_renewal"), ("step up", "step_up"),
+              ("stepup", "step_up"), ("escalator", "step_up"), ("contracted increase", "step_up"),
+              ("self serve", "self_serve"), ("selfserve", "self_serve"), ("plg", "self_serve"), ("online", "self_serve"),
+              ("product led", "self_serve"), ("renewal", "renewal"), ("renew", "renewal"), ("new", "new"),
+              ("new logo", "new"), ("new business", "new"), ("expansion", "expansion"), ("upsell", "expansion"),
+              ("cross sell", "expansion"), ("add on", "expansion"), ("consumption", "consumption"),
+              ("usage", "consumption"), ("overage", "consumption"), ("commit", "commit"), ("commitment", "commit")]
+
+
+def booking_type(text):
+    k = norm_key(text).replace("_", " ")
+    if not k:
+        return None
+    for words, t in TYPE_WORDS:
+        if k == words or k.startswith(words + " ") or (" " in words and words in k):
+            return t
+    return None
+
+
+YES = {"yes", "y", "true", "1", "involved", "assisted"}
+NO = {"no", "n", "false", "0", "none", "unassisted"}
+
+
+def to_bool(v):
+    k = norm_key(v)
+    return True if k in YES else False if k in NO else None
+
+
+LEAVE_WORDS = [("promot", "promotion"), ("involunt", "involuntary"), ("fired", "involuntary"),
+               ("terminat", "involuntary"), ("laid off", "involuntary"), ("layoff", "involuntary"),
+               ("resign", "voluntary"), ("volunt", "voluntary"), ("quit", "voluntary")]
+
+
+def leave_kind(text):
+    k = norm_key(text)
+    return next((v for w, v in LEAVE_WORDS if w in k), "not stated" if not k else "other")
+
+
+# ---------------------------------------------------------------- loading
+
+
+def load_roster(path, notes):
+    rows, cols, unmatched = read_table(path, "roster")
+    if "rep" not in cols:
+        raise InputError(f"{os.path.basename(path)}: no rep column (rep, name, seller...)")
+    df = day_first_for([r.get(k, "") for r in rows for k in ("start_date", "end_date")])
+    reps, dupes = {}, []
+    for r in rows:
+        rid = r.get("rep", "").strip()
+        if not rid:
+            notes.append(f"roster row {r['_row']}: no rep name, skipped")
+            continue
+        if rid in reps:
+            dupes.append(rid)
+            notes.append(f"roster row {r['_row']}: {rid} appears again; the first row is used")
+            continue
+        start, end = to_date(r.get("start_date"), df), to_date(r.get("end_date"), df)
+        rep = {"rep": rid, "role": r.get("role", "").strip(), "segment": r.get("segment", "").strip(),
+               "start": start, "end": end, "leave_type": leave_kind(r.get("leave_type", "")) if end else "",
+               "quota": to_num(r.get("quota")), "prior_quota": to_num(r.get("prior_quota")),
+               "ote": to_num(r.get("ote")), "row": r["_row"], "problems": []}
+        rep["currency"] = (r.get("currency", "").strip().upper() or money_currency(r.get("quota"))
+                           or money_currency(r.get("ote")) or "")
+        oc = money_currency(r.get("ote"))
+        rep["ote_currency"] = oc or rep["currency"]
+        if r.get("start_date") and start is None:
+            rep["problems"].append(f"unreadable start date '{r.get('start_date')}'")
+        if r.get("end_date") and end is None:
+            rep["problems"].append(f"unreadable end date '{r.get('end_date')}'")
+        if start and end and end < start:
+            rep["problems"].append("end date before start date")
+            rep["end"] = None
+            rep["bad_dates"] = True
+        for k in ("quota", "ote", "prior_quota"):
+            if r.get(k) and rep[k] is None:
+                rep["problems"].append(f"unreadable {k} '{r.get(k)}'")
+            elif rep[k] is not None and rep[k] < 0:
+                rep["problems"].append(f"negative {k}")
+                rep[k] = None
+        rep["role_key"] = role_key(rep["role"])
+        rep["counts"] = carries_quota(rep["role"], CFG)
+        rep["ramp_months"] = ramp_months_for(rep["role"], CFG)
+        reps[rid] = rep
+        for p in rep["problems"]:
+            notes.append(f"roster row {r['_row']} ({rid}): {p}")
+    info = {"file": os.path.basename(path), "rows": len(rows), "columns": sorted(cols), "not_read": unmatched,
+            "duplicates": sorted(set(dupes))}
+    return reps, info, rows
+
+
+def load_bookings(path, reps, notes):
+    rows, cols, unmatched = read_table(path, "bookings")
+    need = {"rep", "close_date", "amount"} - cols
+    if need:
+        raise InputError(f"{os.path.basename(path)}: no {', '.join(sorted(need))} column")
+    df = day_first_for([r.get("close_date", "") for r in rows])
+    out, seen = [], {}
+    skipped = Counter()
+    unknown_types, unknown_reps = Counter(), Counter()
+    exact_dupes, negatives = [], []
+    for r in rows:
+        d = to_date(r.get("close_date"), df)
+        amt = to_num(r.get("amount"))
+        rep = r.get("rep", "").strip()
+        if d is None or amt is None or not rep:
+            skipped["unreadable date, amount or rep"] += 1
+            notes.append(f"bookings row {r['_row']}: unreadable date, amount or rep, skipped")
+            continue
+        t_raw = r.get("type", "")
+        t = booking_type(t_raw) if t_raw else "new"
+        if t is None:
+            unknown_types[t_raw] += 1
+            t = "unknown"
+        b = {"deal_id": r.get("deal_id", "").strip(), "rep": rep, "date": d, "amount": amt, "type": t,
+             "type_raw": t_raw, "prior": to_num(r.get("prior_amount")), "discount": to_num(r.get("discount_pct")),
+             "involved": to_bool(r.get("seller_involved")), "account": r.get("account", ""), "row": r["_row"],
+             "currency": (r.get("currency", "").strip().upper() or money_currency(r.get("amount")) or "")}
+        key = (b["deal_id"], rep, d, amt, t) if b["deal_id"] else None
+        if key and key in seen:
+            exact_dupes.append(b["deal_id"])
+            notes.append(f"bookings row {r['_row']}: {b['deal_id']} repeats row {seen[key]} exactly; counted once")
+            continue
+        if key:
+            seen[key] = r["_row"]
+        if amt < 0:
+            negatives.append(r["_row"])
+        if rep not in reps:
+            unknown_reps[rep] += 1
+        out.append(b)
+    if unknown_types:
+        notes.append("booking types not recognised (counted toward nothing): " +
+                     ", ".join(f"'{k}' ({n})" for k, n in sorted(unknown_types.items())))
+    if negatives:
+        notes.append(f"{len(negatives)} negative booking(s) (rows {', '.join(map(str, negatives[:8]))}) are netted "
+                     "into the rep's total as reversals")
+    if unknown_reps:
+        notes.append("bookings credited to people not on the roster (kept out of rep figures): " +
+                     ", ".join(f"{k} ({n})" for k, n in sorted(unknown_reps.items())))
+    info = {"file": os.path.basename(path), "rows": len(rows), "columns": sorted(cols), "not_read": unmatched,
+            "duplicates_dropped": len(exact_dupes), "unknown_reps": sorted(unknown_reps),
+            "unknown_types": dict(sorted(unknown_types.items())), "skipped": sum(skipped.values())}
+    return out, info, rows
+
+
+def load_potential(path, notes):
+    rows, cols, _ = read_table(path, "potential")
+    if not {"rep", "potential"} <= cols:
+        raise InputError(f"{os.path.basename(path)}: needs rep and potential columns")
+    pot = {}
+    for r in rows:
+        v = to_num(r.get("potential"))
+        if r.get("rep") and v is not None and v >= 0:
+            pot[r["rep"].strip()] = pot.get(r["rep"].strip(), 0.0) + v
+        else:
+            notes.append(f"potential row {r['_row']}: unreadable, skipped")
+    return pot, rows
+
+
+def load_json(path, what):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            x = json.load(fh)
+    except (OSError, ValueError) as e:
+        raise InputError(f"{what}: {e}")
+    if not isinstance(x, dict):
+        raise InputError(f"{what}: must be a JSON object")
+    return x
+
+
+# ---------------------------------------------------------------- small helpers
+
+
+def median(xs):
+    return statistics.median(xs) if xs else None
+
+
+def pct(xs, q):
+    """Linear-interpolated percentile (q from 0 to 1) of a list; None when empty."""
+    if not xs:
+        return None
+    s = sorted(xs)
+    if len(s) == 1:
+        return s[0]
+    pos = (len(s) - 1) * q
+    lo = math.floor(pos)
+    hi = min(lo + 1, len(s) - 1)
+    return s[lo] + (s[hi] - s[lo]) * (pos - lo)
+
+
+def r2(x, n=2):
+    return None if x is None else round(x, n)
+
+
+def money(x, ccy):
+    if x is None:
+        return "not assessed"
+    sym = {"USD": "$", "EUR": "€", "GBP": "£"}.get(ccy or "")
+    v = f"{abs(x):,.0f}"
+    sign = "-" if x < 0 else ""
+    return f"{sign}{sym}{v}" if sym else f"{sign}{ccy + ' ' if ccy else ''}{v}"
+
+
+def share(x):
+    return "not assessed" if x is None else f"{x * 100:.0f}%"
+
+
+def ramped_by(rep):
+    """The date a rep finished ramping on the configured ramp (start + ramp months x 30.44 days)."""
+    return rep["start"] + dt.timedelta(days=DAYS_PER_MONTH * rep["ramp_months"])
+
+
+def in_seat(rep, d):
+    return rep["start"] is not None and rep["start"] <= d and (rep["end"] is None or rep["end"] >= d)
+
+
+def finding(fid, area, severity, text, metric, definition, value, threshold, source, evidence):
+    return {"id": fid, "area": area, "severity": severity, "finding": text, "metric": metric,
+            "definition": definition, "value": value, "threshold": threshold, "source": source,
+            "evidence": evidence}
+
+
+# ---------------------------------------------------------------- credited bookings
+
+
+def plan_bookings(bookings, ccy):
+    """Bookings in the plan currency, and the others (never converted, never added)."""
+    keep = [b for b in bookings if not b["currency"] or b["currency"] == ccy]
+    other = [b for b in bookings if b["currency"] and b["currency"] != ccy]
+    return keep, other
+
+
+def credited(bookings, rep, a, b, types):
+    """Sum credited to rep with a <= date < b, for the given booking types."""
+    return sum((x["amount"] for x in bookings if x["rep"] == rep and a <= x["date"] < b and x["type"] in types), 0.0)
+
+
+def double_credit(bookings, types):
+    """Deals credited to more than one rep: (extra amount / total amount, deal ids)."""
+    by = defaultdict(list)
+    for b in bookings:
+        if b["deal_id"] and b["type"] in types:
+            by[b["deal_id"]].append(b)
+    total = sum(b["amount"] for b in bookings if b["type"] in types)
+    extra, ids = 0.0, []
+    for k, xs in by.items():
+        if len({x["rep"] for x in xs}) > 1:
+            amounts = sorted((x["amount"] for x in xs), reverse=True)
+            extra += sum(amounts[1:])
+            ids.append(k)
+    return (extra / total if total > 0 else None), sorted(ids)
+
+
+# ---------------------------------------------------------------- attainment
+
+
+def attainment(reps, bookings, cfg, w0, w1):
+    """Per-rep attainment over the window [w0, w1). Included: quota roles, ramped before the window opened
+    (start + ramp months <= w0) and in seat to its end. Everyone else is listed with the reason."""
+    types = set(cfg["quota_types"])
+    rows = []
+    for rep in sorted(reps.values(), key=lambda r: r["rep"]):
+        q = rep["prior_quota"] if rep["prior_quota"] is not None else rep["quota"]
+        q_src = "prior_quota" if rep["prior_quota"] is not None else "quota"
+        got = credited(bookings, rep["rep"], w0, w1, types)
+        reason = ""
+        if rep["counts"] is False:
+            reason = f"not a quota role ({rep['role_key']}: its quota is not bookings)"
+        elif rep.get("bad_dates") or rep["start"] is None:
+            reason = "no usable start date"
+        elif rep["start"] >= w1 or (rep["end"] is not None and rep["end"] < w0):
+            reason = "not in seat during the window"
+        elif rep["start"] > w0:
+            reason = "joined during the window"
+        elif ramped_by(rep) > w0:
+            reason = f"ramping in the window (ramped {ramped_by(rep).isoformat()})"
+        elif rep["end"] is not None and rep["end"] < w1 - dt.timedelta(days=1):
+            reason = "left during the window"
+        elif not q:
+            reason = "no quota"
+        row = {"rep": rep["rep"], "role": rep["role_key"], "segment": rep["segment"], "quota": q, "quota_source": q_src,
+               "credited": got, "attainment": (got / q) if q else None, "included": not reason, "reason": reason}
+        rows.append(row)
+    if not bookings:   # nothing booked in the plan currency: attainment is not assessed, never 0%
+        for r in rows:
+            if r["included"]:
+                r["included"], r["reason"], r["attainment"] = False, "not assessed: no bookings", None
+    inc = [r for r in rows if r["included"]]
+    att = [r["attainment"] for r in inc]
+    total = sum(r["credited"] for r in inc)
+    top = sorted((r["credited"] for r in inc), reverse=True)
+    k = max(1, math.ceil(len(top) * 0.2)) if top else 0
+    stats = {"reps": len(inc), "at_or_above_quota": sum(1 for a in att if a >= 1.0),
+             "share_at_quota": (sum(1 for a in att if a >= 1.0) / len(att)) if att else None,
+             "median": median(att), "p25": pct(att, 0.25), "p75": pct(att, 0.75),
+             "mean": (sum(att) / len(att)) if att else None,
+             "top_20pct_share": (sum(top[:k]) / total) if total > 0 else None,
+             "small_sample": len(inc) < cfg["small_sample"],
+             "uses_roster_quota": sorted(r["rep"] for r in inc if r["quota_source"] == "quota"),
+             "excluded": {r["rep"]: r["reason"] for r in rows if not r["included"]}}
+    return rows, stats
+
+
+def productivity(att_rows, reps, cfg, have_bookings=True):
+    """Steady-state yearly productivity: the median credited bookings of the reps in the attainment base (fully
+    ramped, whole window), by role, and by role and segment where a segment has min_reps_segment of them."""
+    by_role, by_seg = defaultdict(list), defaultdict(list)
+    if not have_bookings:   # nothing booked in the plan currency: productivity is not measured, never 0
+        return {}
+    for r in att_rows:
+        if r["included"]:
+            by_role[r["role"]].append(r["credited"])
+            by_seg[(r["role"], r["segment"])].append(r["credited"])
+    out = {}
+    for role, xs in by_role.items():
+        out[(role, None)] = {"value": median(xs), "reps": len(xs), "source": f"median of {len(xs)} ramped {role}s"}
+    for (role, seg), xs in by_seg.items():
+        if len(xs) >= cfg["min_reps_segment"]:
+            out[(role, seg)] = {"value": median(xs), "reps": len(xs),
+                                "source": f"median of {len(xs)} ramped {role}s in {seg}"}
+    return out
+
+
+def prod_for(prod, reps, role, seg, cfg):
+    """(yearly productivity, source) for a role and segment: measured, else quota x expected attainment."""
+    if (role, seg) in prod:
+        return prod[(role, seg)]["value"], prod[(role, seg)]["source"]
+    if (role, None) in prod:
+        return prod[(role, None)]["value"], prod[(role, None)]["source"]
+    if cfg["expected_attainment"]:
+        qs = [r["quota"] for r in reps.values() if r["role_key"] == role and r["quota"]]
+        if qs:
+            return median(qs) * cfg["expected_attainment"], (f"median {role} quota x expected_attainment "
+                                                             f"{cfg['expected_attainment']}")
+    return None, "not assessed: no ramped rep to measure and no expected_attainment"
+
+
+# ---------------------------------------------------------------- ramp and attrition
+
+
+def peer_quarter(reps, bookings, rep, a, b, types, cfg):
+    """What ramped peers booked over the same calendar months [a, b): the median credited bookings of reps in the
+    same role (and segment, where min_reps_segment such peers exist) who were ramped by a and in seat to b. Reading
+    each tenure quarter against the same calendar months keeps a heavy fourth quarter out of the ramp curve.
+    None when there are no such peers, or they booked nothing."""
+    def peers(same_segment):
+        return [r for r in reps.values() if r is not rep and r["role_key"] == rep["role_key"] and r["start"]
+                and not r.get("bad_dates") and ramped_by(r) <= a and (r["end"] is None or r["end"] >= b)
+                and (not same_segment or r["segment"] == rep["segment"])]
+    group = peers(True)
+    if len(group) < cfg["min_reps_segment"]:
+        group = peers(False)
+    m = median([credited(bookings, r["rep"], a, b, types) for r in group])
+    return m or None
+
+
+def ramp_curve(reps, bookings, prod, cfg, data_start, plan_start):
+    """Productivity by tenure quarter, from hiring cohorts: for each tenure quarter, the median over reps observed
+    for that whole quarter of (credited bookings in the quarter / what ramped peers booked over the same calendar
+    months), falling back to a quarter of steady-state productivity when there are no such peers."""
+    types = set(cfg["quota_types"])
+    out = {}
+    for role in sorted({r["role_key"] for r in reps.values() if r["counts"] is not False}):
+        quarters = []
+        for q in range(1, cfg["ramp_quarters"] + 1):
+            vals, shares = [], []
+            for rep in reps.values():
+                if rep["role_key"] != role or rep["start"] is None or rep.get("bad_dates") or rep["start"] < data_start:
+                    continue
+                a, b = add_months(rep["start"], 3 * (q - 1)), add_months(rep["start"], 3 * q)
+                if b > plan_start or (rep["end"] is not None and rep["end"] < b - dt.timedelta(days=1)):
+                    continue
+                got = credited(bookings, rep["rep"], a, b, types)
+                vals.append(got)
+                base = peer_quarter(reps, bookings, rep, a, b, types, cfg) or \
+                    ((prod_for(prod, reps, role, rep["segment"], cfg)[0] or 0) / 4)
+                if base:
+                    shares.append(got / base)
+            quarters.append({"role": role, "tenure_quarter": q, "reps": len(vals), "median_bookings": median(vals),
+                             "share": median(shares), "enough": len(shares) >= cfg["ramp_min_reps"]})
+        reached = None
+        for x in quarters:
+            if not x["enough"] or x["share"] is None:
+                break
+            if x["share"] >= cfg["ramp_reached"]:
+                reached = x["tenure_quarter"]
+                break
+        out[role] = {"quarters": quarters, "measured": reached is not None,
+                     "ramp_months": reached * 3 if reached else None,
+                     "default_months": next((r["ramp_months"] for r in reps.values() if r["role_key"] == role),
+                                            cfg["ramp_months"])}
+    return out
+
+
+def ramp_share(curve, role, months_in, default_months):
+    """The share of steady-state productivity a seller delivers months_in months after starting."""
+    if months_in < 0:
+        return 0.0
+    c = curve.get(role)
+    if c and c["measured"]:
+        q = int(months_in // 3) + 1
+        if q * 3 > c["ramp_months"]:
+            return 1.0
+        return max(0.0, min(1.0, c["quarters"][q - 1]["share"]))
+    return min(1.0, months_in / default_months) if default_months > 0 else 1.0
+
+
+def attrition(reps, cfg, w0, w1):
+    """Leavers in [w0, w1) / average headcount over the window's month starts, by role, split by kind."""
+    out = {}
+    roles = sorted({r["role_key"] for r in reps.values()})
+    months = [add_months(w0, i) for i in range(12)]
+    for role in roles:
+        rs = [r for r in reps.values() if r["role_key"] == role and r["start"] and not r.get("bad_dates")]
+        heads = [sum(1 for r in rs if in_seat(r, d)) for d in months]
+        avg = sum(heads) / len(heads)
+        leavers = [r for r in rs if r["end"] is not None and w0 <= r["end"] < w1]
+        kinds = Counter(r["leave_type"] for r in leavers)
+        rate = (len(leavers) / avg) if avg else None
+        override = {str(k).upper(): v for k, v in cfg["attrition_by_role"].items()}.get(role.upper())
+        out[role] = {"role": role, "avg_headcount": round(avg, 2), "leavers": len(leavers),
+                     "voluntary": kinds.get("voluntary", 0), "involuntary": kinds.get("involuntary", 0),
+                     "promotion": kinds.get("promotion", 0),
+                     "not_stated": kinds.get("not stated", 0) + kinds.get("other", 0),
+                     "measured_rate": rate, "rate_used": override if override is not None else (rate or 0.0),
+                     "rate_source": "config attrition_by_role" if override is not None else
+                     ("measured, last 12 months" if rate is not None else "no headcount: 0 assumed"),
+                     "small_sample": avg < cfg["small_sample"]}
+    return out
+
+
+# ---------------------------------------------------------------- capacity
+
+
+def month_points(start):
+    """Mid-points of the 12 plan months: the date the model reads each month at."""
+    return [add_months(start, m) + dt.timedelta(days=14) for m in range(12)]
+
+
+def seat_capacity(start, end, role, prod_month, curve, default_months, points, rate, backfill, lead):
+    """Expected bookings from one seat over the plan months: the person in it ramps from start, survives the
+    yearly attrition rate month by month, leaves at a known end date; each departure is backfilled after lead
+    months by a new hire who ramps from zero (the backfill's own attrition is not modelled)."""
+    total = 0.0
+    h = 1 - (1 - rate) ** (1 / 12) if rate else 0.0
+    alive = 1.0
+    leaves = []   # (month index the seat is empty from, probability of that departure)
+    for i, p in enumerate(points):
+        if p < start:
+            continue
+        if end is not None and p > end:
+            if alive > 0:
+                leaves.append((i, alive))   # a known departure: whoever is still in the seat leaves here
+            alive = 0.0
+            break
+        t = (p - start).days / DAYS_PER_MONTH
+        total += alive * ramp_share(curve, role, t, default_months) * prod_month
+        if h:
+            leaves.append((i + 1, alive * h))
+            alive *= (1 - h)
+    if backfill:
+        year_start = points[0] - dt.timedelta(days=14)
+        for i, prob in leaves:
+            bstart = add_months(year_start, i + lead)
+            for p in points:
+                if p >= bstart:
+                    total += prob * ramp_share(curve, role, (p - bstart).days / DAYS_PER_MONTH, default_months) \
+                        * prod_month
+    return total
+
+
+def capacity(reps, prod, curve, attr, cfg, plan_start):
+    """Bottom-up capacity for the plan year by role and segment, gross (heads as they are, known departures
+    kept) and net (yearly attrition as a rate, with backfill after backfill_lead_months)."""
+    points = month_points(plan_start)
+    plan_end = add_months(plan_start, 12)
+    groups = defaultdict(lambda: {"heads": 0, "ramping": 0, "gross": 0.0, "net": 0.0, "rre": 0.0, "quota": 0.0,
+                                  "prod": None, "prod_source": "", "reps": [], "planned_hires": 0})
+    excluded, unknown, no_prod = [], [], []
+    for rep in sorted(reps.values(), key=lambda r: r["rep"]):
+        if rep["counts"] is False:
+            excluded.append({"rep": rep["rep"], "role": rep["role_key"], "quota": rep["quota"]})
+            continue
+        if rep["start"] is None or rep.get("bad_dates") or rep["start"] >= plan_end or \
+                (rep["end"] is not None and rep["end"] < plan_start):
+            continue
+        if rep["counts"] is None:
+            unknown.append(rep["rep"])
+        role, seg = rep["role_key"], rep["segment"]
+        p, src = prod_for(prod, reps, role, seg, cfg)
+        g = groups[(role, seg)]
+        g["heads"] += 1
+        g["quota"] += rep["quota"] or 0.0
+        g["ramping"] += 1 if ramped_by(rep) > plan_start else 0
+        g["prod"], g["prod_source"] = p, src
+        g["reps"].append(rep["rep"])
+        if p is None:
+            no_prod.append(rep["rep"])
+            continue
+        dm = rep["ramp_months"]
+        rate = attr.get(role, {}).get("rate_used", 0.0)
+        gross = seat_capacity(rep["start"], rep["end"], role, p / 12, curve, dm, points, 0.0, False, 0)
+        net = seat_capacity(rep["start"], rep["end"], role, p / 12, curve, dm, points, rate, True,
+                            cfg["backfill_lead_months"])
+        g["gross"] += gross
+        g["net"] += net
+        g["rre"] += net / p if p else 0.0
+    hires = []
+    for h in cfg["planned_hires"]:
+        role, seg, n = role_key(h["role"]), h.get("segment", ""), h.get("count", 1)
+        start = add_months(to_date(h["approved"]), cfg["hire_lead_months"])
+        p, src = prod_for(prod, reps, role, seg, cfg)
+        g = groups[(role, seg)]
+        g["planned_hires"] += n
+        if g["prod"] is None:
+            g["prod"], g["prod_source"] = p, src
+        dm = ramp_months_for(h["role"], cfg)
+        rate = attr.get(role, {}).get("rate_used", 0.0)
+        each_g = seat_capacity(start, None, role, (p or 0) / 12, curve, dm, points, 0.0, False, 0)
+        each_n = seat_capacity(start, None, role, (p or 0) / 12, curve, dm, points, rate, True,
+                               cfg["backfill_lead_months"])
+        g["gross"] += n * each_g
+        g["net"] += n * each_n
+        g["rre"] += n * each_n / p if p else 0.0
+        hires.append({"role": role, "segment": seg, "count": n, "approved": h["approved"],
+                      "starts": start.isoformat(), "capacity_each": each_n})
+    rows = []
+    for (role, seg), g in sorted(groups.items()):
+        rows.append({"role": role, "segment": seg, "heads_at_start": g["heads"], "ramping_at_start": g["ramping"],
+                     "planned_hires": g["planned_hires"], "rre": g["rre"], "productivity": g["prod"],
+                     "productivity_source": g["prod_source"], "capacity_gross": g["gross"], "capacity_net": g["net"],
+                     "quota_sum": g["quota"]})
+    return rows, {"excluded_roles": excluded, "unknown_roles_counted": unknown, "no_productivity": no_prod,
+                  "planned_hires": hires}
+
+
+def hire_capacity(prod, reps, curve, attr, cfg, plan_start):
+    """Expected plan-year bookings from one hire_role hire approved at plan start."""
+    role = role_key(cfg["hire_role"])
+    vals = [v["value"] for (r, s), v in prod.items() if r == role and s is None]
+    p = vals[0] if vals else prod_for(prod, reps, role, "", cfg)[0]
+    if not p:
+        return None, role
+    start = add_months(plan_start, cfg["hire_lead_months"])
+    rate = attr.get(role, {}).get("rate_used", 0.0)
+    return seat_capacity(start, None, role, p / 12, curve, ramp_months_for(cfg["hire_role"], cfg),
+                         month_points(plan_start), rate, True, cfg["backfill_lead_months"]), role
+
+
+def utilisation(reps, bookings, prod, curve, cfg, w0, w1):
+    """Actual credited bookings in the last year / capacity re-run on the actual roster for that year (known
+    starts and departures, no assumed attrition)."""
+    types = set(cfg["quota_types"])
+    points = month_points(w0)
+    cap = actual = 0.0
+    for rep in reps.values():
+        if rep["counts"] is False or rep["start"] is None or rep.get("bad_dates"):
+            continue
+        if rep["start"] >= w1 or (rep["end"] is not None and rep["end"] < w0):
+            continue
+        p, _ = prod_for(prod, reps, rep["role_key"], rep["segment"], cfg)
+        if p is None:
+            continue
+        cap += seat_capacity(rep["start"], rep["end"], rep["role_key"], p / 12, curve, rep["ramp_months"], points,
+                             0.0, False, 0)
+        actual += credited(bookings, rep["rep"], w0, w1, types)
+    return {"actual": actual, "capacity": cap, "utilisation": (actual / cap) if cap else None}
+
+
+# ---------------------------------------------------------------- quotas and pay
+
+
+def full_quota_ramping(reps, cfg, plan_start):
+    """Quota-role reps still ramping at plan start whose quota is at or above the median full quota of ramped
+    peers in the same role and segment: no ramp relief."""
+    out = []
+    for rep in sorted(reps.values(), key=lambda r: r["rep"]):
+        if rep["counts"] is False or not rep["quota"] or rep["start"] is None or rep.get("bad_dates"):
+            continue
+        if rep["end"] is not None and rep["end"] < plan_start:
+            continue
+        if ramped_by(rep) <= plan_start:
+            continue
+        peers = [r["quota"] for r in reps.values() if r is not rep and r["role_key"] == rep["role_key"]
+                 and r["segment"] == rep["segment"] and r["quota"] and r["start"] and ramped_by(r) <= plan_start
+                 and (r["end"] is None or r["end"] >= plan_start)]
+        if peers and rep["quota"] >= median(peers):
+            out.append({"rep": rep["rep"], "role": rep["role_key"], "segment": rep["segment"], "quota": rep["quota"],
+                        "peer_median_quota": median(peers), "ramped_by": ramped_by(rep).isoformat()})
+    return out
+
+
+def quota_ote(reps, cfg, ccy, plan_start):
+    rows = []
+    for rep in sorted(reps.values(), key=lambda r: r["rep"]):
+        if rep["counts"] is False or (rep["end"] is not None and rep["end"] < plan_start):
+            continue
+        if rep["start"] is not None and not rep.get("bad_dates") and ramped_by(rep) > plan_start:
+            rows.append({"rep": rep["rep"], "role": rep["role_key"], "segment": rep["segment"],
+                         "band": segment_band(rep["segment"], cfg) or "", "quota": rep["quota"], "ote": rep["ote"],
+                         "ratio": None, "band_low": None, "band_high": None,
+                         "flag": "not compared: ramping at plan start (a ramp quota is lower on purpose)"})
+            continue
+        band = segment_band(rep["segment"], cfg)
+        lo_hi = cfg["quota_ote_bands"].get(band) if band else None
+        row = {"rep": rep["rep"], "role": rep["role_key"], "segment": rep["segment"], "band": band or "",
+               "quota": rep["quota"], "ote": rep["ote"], "ratio": None, "band_low": lo_hi[0] if lo_hi else None,
+               "band_high": lo_hi[1] if lo_hi else None, "flag": ""}
+        if not rep["quota"] or not rep["ote"]:
+            row["flag"] = "not assessed: quota or OTE missing"
+        elif rep["ote_currency"] and rep["currency"] and rep["ote_currency"] != rep["currency"]:
+            row["flag"] = "not assessed: quota and OTE in different currencies"
+        else:
+            row["ratio"] = rep["quota"] / rep["ote"]
+            if lo_hi is None:
+                row["flag"] = "no band for this segment: compare with the 4.6 survey median"
+            elif row["ratio"] < lo_hi[0] - 1e-9:
+                row["flag"] = "below band"
+            elif row["ratio"] > lo_hi[1] + 1e-9:
+                row["flag"] = "above band"
+            else:
+                row["flag"] = "within band"
+        rows.append(row)
+    return rows
+
+
+def fiscal_quarter(d, plan_start):
+    """(fiscal year label, quarter 1-4) with fiscal years starting on plan_start's month and day."""
+    months = (d.year - plan_start.year) * 12 + d.month - plan_start.month - (1 if d.day < plan_start.day else 0)
+    fy = math.floor(months / 12)
+    q = (months - fy * 12) // 3 + 1
+    return fy, q
+
+
+def seasonality(bookings, cfg, plan_start, data_start):
+    """Credited bookings by fiscal quarter for each complete past fiscal year (latest first), and the
+    weighted split (seasonality_weights, latest year first)."""
+    types = set(cfg["quota_types"])
+    years = []
+    for k in range(1, len(cfg["seasonality_weights"]) + 1):
+        a = add_months(plan_start, -12 * k)
+        if a < data_start:
+            break
+        qs = [0.0] * 4
+        for b in bookings:
+            if b["type"] in types and a <= b["date"] < add_months(a, 12):
+                qs[fiscal_quarter(b["date"], plan_start)[1] - 1] += b["amount"]
+        tot = sum(qs)
+        if tot > 0:
+            years.append({"year_start": a.isoformat(), "bookings": qs, "shares": [x / tot for x in qs],
+                          "weight": cfg["seasonality_weights"][k - 1]})
+    if not years:
+        return {"years": [], "weighted": None}
+    wsum = sum(y["weight"] for y in years)
+    weighted = [sum(y["shares"][i] * y["weight"] for y in years) / wsum for i in range(4)] if wsum else None
+    return {"years": years, "weighted": weighted}
+
+
+def bunching(bookings, cfg, plan_start, w0, w1):
+    """Share of credited bookings closed in the last bunching_days of each fiscal quarter, against an even
+    spread, and the average discount there against the rest."""
+    types = set(cfg["quota_types"])
+    tail, total, disc_tail, disc_rest, days_tail, days_all = 0.0, 0.0, [], [], 0, 0
+    for i in range(4):
+        qa, qb = add_months(w0, 3 * i), add_months(w0, 3 * (i + 1))
+        cut = qb - dt.timedelta(days=cfg["bunching_days"])
+        days_tail += (qb - cut).days
+        days_all += (qb - qa).days
+        for b in bookings:
+            if b["type"] in types and qa <= b["date"] < qb:
+                total += b["amount"]
+                late = b["date"] >= cut
+                tail += b["amount"] if late else 0.0
+                if b["discount"] is not None:
+                    (disc_tail if late else disc_rest).append(b["discount"])
+    even = days_tail / days_all if days_all else None
+    return {"tail_share": (tail / total) if total > 0 else None, "even_share": even,
+            "ratio": (tail / total) / even if total > 0 and even else None,
+            "discount_tail": (sum(disc_tail) / len(disc_tail)) if disc_tail else None,
+            "discount_rest": (sum(disc_rest) / len(disc_rest)) if disc_rest else None,
+            "discount_rows": len(disc_tail) + len(disc_rest)}
+
+
+# ---------------------------------------------------------------- comp plan audit
+
+COMP_TYPES = ("new", "expansion", "renewal", "auto_renewal", "step_up", "self_serve", "consumption", "commit")
+
+
+def check_comp(plan):
+    """None if the comp plan is usable, else a message naming the problem."""
+    roles = plan.get("roles")
+    if not isinstance(roles, dict) or not roles:
+        return "comp plan: roles must be an object naming each role's plan"
+    for name, r in roles.items():
+        if not isinstance(r, dict):
+            return f"comp plan: roles.{name} must be an object"
+        cr = r.get("credit", {})
+        if not isinstance(cr, dict) or not all(k in COMP_TYPES and _num(v) and v >= 0 for k, v in cr.items()):
+            return f"comp plan: roles.{name}.credit maps booking types ({', '.join(COMP_TYPES)}) to rates of 0 or more"
+        acc = r.get("accelerators", [])
+        if not isinstance(acc, list) or not all(isinstance(a, dict) and _num(a.get("above_pct"))
+                                                and _num(a.get("multiplier")) for a in acc):
+            return f"comp plan: roles.{name}.accelerators is a list of {{above_pct, multiplier}}"
+        if r.get("renewal_basis") not in (None, "full", "increase"):
+            return f"comp plan: roles.{name}.renewal_basis is 'full' or 'increase'"
+        if r.get("clawback_days") is not None and (not _num(r["clawback_days"]) or r["clawback_days"] < 0):
+            return f"comp plan: roles.{name}.clawback_days must be a number of days"
+    for s in plan.get("spiffs", []) or []:
+        if not isinstance(s, dict) or not s.get("name") or to_date(s.get("start")) is None:
+            return "comp plan: each SPIFF needs name and start (a date); end and cost are optional"
+        if s.get("end") and to_date(s["end"]) is None:
+            return f"comp plan: SPIFF {s['name']}: end is not a date"
+    for k in ("commission_budget", "double_credit_pct"):
+        if plan.get(k) is not None and (not _num(plan[k]) or plan[k] < 0):
+            return f"comp plan: {k} must be a number of 0 or more"
+    if plan.get("effective_date") and to_date(plan["effective_date"]) is None:
+        return "comp plan: effective_date is not a date"
+    return None
+
+
+COMP_RULES = {
+    "credit:auto_renewal": ("credit rate on automatic renewals", "0"),
+    "credit:step_up": ("credit rate on contracted step-ups", "0"),
+    "credit:renewal_basis": ("renewal credit basis", "the increase only"),
+    "credit:self_serve": ("self-serve credit rule", "a written seller-involvement rule"),
+    "accelerators": ("top accelerator", "{accelerator_max}x the base rate or less [pack default edge]"),
+    "deal_cap": ("single-deal credit cap", "a cap when accelerators exist"),
+    "clawback": ("clawback window", "a stated window; most often {claw_lo}-{claw_hi} days"),
+    "quota_measure": ("quota measure", "committed or consumed revenue, stated"),
+    "retention_measure": ("renewal or expansion credit", "at least one role"),
+    "double_credit": ("double credit allowed", "{dc_max}% or less"),
+    "double_credit_measured": ("double credit share", "{dc_max}% or less"),
+    "mid_year_change": ("plan effective date", "the plan start"),
+}
+
+
+def cfg_fmt(cfg):
+    return {"accelerator_max": f"{cfg['accelerator_max']:g}", "claw_lo": f"{cfg['clawback_days'][0]:g}",
+            "claw_hi": f"{cfg['clawback_days'][1]:g}", "dc_max": f"{cfg['double_credit_max'] * 100:g}"}
+
+
+def comp_audit(plan, bookings, cfg, plan_start, w0, w1, lens, measured_double):
+    """Credit-table, accelerator, clawback, SPIFF and plan-change checks. Each row: check, role, status, finding,
+    evidence, source."""
+    rows = []
+
+    def add(check, role, status, text, evidence, source):
+        rows.append({"check": check, "role": role, "status": status, "finding": text, "evidence": evidence,
+                     "source": source})
+    last = [b for b in bookings if w0 <= b["date"] < w1]
+    by_type = Counter()
+    for b in last:
+        by_type[b["type"]] += b["amount"]
+    any_retention = False
+    for name, r in sorted(plan["roles"].items()):
+        cr = r.get("credit", {})
+        base = r.get("base_rate_pct")
+        if cr.get("renewal", 0) > 0 or cr.get("expansion", 0) > 0:
+            any_retention = True
+        for t, label in (("auto_renewal", "automatic renewals"), ("step_up", "contracted step-ups")):
+            if cr.get(t, 0) > 0:
+                paid = by_type.get(t, 0.0)
+                cost = paid * cr[t] * base / 100 if _num(base) else None
+                ev = f"credit rate {cr[t]:g} on {label}; {money(paid, CCY)} of {label} last year"
+                if cost is not None:
+                    ev += f", about {money(cost, CCY)} in commission at the {base:g}% base rate"
+                add(f"credit:{t}", name, "flag", f"{name} plan pays on {label}, which need no seller work", ev,
+                    "operator credit table (pay nothing on automatic renewals and contracted step-ups)")
+            elif t in cr:
+                add(f"credit:{t}", name, "ok", f"{label} earn no credit", f"credit rate 0 on {label}",
+                    "operator credit table")
+        if cr.get("renewal", 0) > 0:
+            basis = r.get("renewal_basis")
+            ren = [b for b in last if b["type"] == "renewal"]
+            full = sum(b["amount"] for b in ren)
+            inc = sum(max(0.0, b["amount"] - b["prior"]) for b in ren if b["prior"] is not None)
+            ev = f"renewals last year {money(full, CCY)}; the increase on them {money(inc, CCY)}" if ren else \
+                "no renewal bookings last year"
+            if basis == "full":
+                add("credit:renewal_basis", name, "flag", f"{name} plan credits renewals on the full amount, not "
+                    "the increase", ev, "operator credit table (renewal with more spend: the increase only)")
+            elif basis is None:
+                add("credit:renewal_basis", name, "flag", f"{name} plan credits renewals but does not say whether on "
+                    "the full amount or the increase", ev, "operator credit table; comp one-pager 'what gets credit'")
+            else:
+                add("credit:renewal_basis", name, "ok", "renewals credited on the increase only", ev,
+                    "operator credit table")
+        if cr.get("self_serve", 0) > 0:
+            rule = str(r.get("self_serve_rule") or "").strip()
+            ss = [b for b in last if b["type"] == "self_serve"]
+            no_hand = [b for b in ss if b["involved"] is False]
+            ev = f"{len(ss)} self-serve bookings last year, {len(no_hand)} marked with no seller involvement"
+            if not rule:
+                add("credit:self_serve", name, "flag", f"{name} plan credits self-serve revenue with no written "
+                    "seller-involvement rule", ev, "eChai: credit self-serve only where the seller took part, "
+                    "within a window, with a sampled audit")
+            else:
+                add("credit:self_serve", name, "ok", f"self-serve credit rule: {rule}", ev, "eChai")
+        acc = r.get("accelerators") or []
+        steep = max((a["multiplier"] for a in acc), default=None)
+        if steep is not None and steep > cfg["accelerator_max"]:
+            add("accelerators", name, "flag", f"{name} accelerator reaches {steep:g}x the base rate",
+                f"tiers: " + ", ".join(f"{a['multiplier']:g}x above {a['above_pct']:g}%" for a in acc),
+                "Larkin (steep accelerators led reps to time deals and discount); Battery tiers 1.25/1.35/1.5x; "
+                f"the {cfg['accelerator_max']:g}x edge is a pack default")
+        elif steep is not None:
+            add("accelerators", name, "ok", f"accelerators up to {steep:g}x", ", ".join(
+                f"{a['multiplier']:g}x above {a['above_pct']:g}%" for a in acc), "Battery tiers 1.25/1.35/1.5x")
+        if acc and r.get("single_deal_cap") in (None, "", 0):
+            add("deal_cap", name, "review", f"{name} has accelerators and no cap on credit from one large deal",
+                "single_deal_cap not set", "comp one-pager pitfall: accelerators with no cap on single large deals")
+        cb = r.get("clawback_days")
+        lo, hi = cfg["clawback_days"]
+        if cb is None:
+            add("clawback", name, "flag", f"{name} plan has no clawback for cancellation or non-payment",
+                "clawback_days not set", "CaptivateIQ and QuotaPath (vendor): clawback on cancellation, "
+                "non-payment or churn within a stated window")
+        elif not lo <= cb <= hi:
+            add("clawback", name, "review", f"{name} clawback window is {cb:g} days, outside the most common "
+                f"{lo}-{hi} days", f"clawback_days {cb:g}", "QuotaPath (vendor): most often 60-120 days; "
+                "CaptivateIQ (vendor): 6-12 months for subscriptions")
+        else:
+            add("clawback", name, "ok", f"clawback window {cb:g} days", f"clawback_days {cb:g}", "QuotaPath (vendor)")
+        if lens["pricing"] == "usage":
+            qm = norm_key(r.get("quota_measure", ""))
+            if not any(w in qm for w in ("commit", "consum", "usage", "run rate")):
+                add("quota_measure", name, "flag", f"{name} plan does not say whether quota is on committed or "
+                    "consumed revenue", f"quota_measure '{r.get('quota_measure', '')}'; usage bookings present",
+                    "wiki PLN-Q15; MongoDB case: every usage crediting rule has a side effect")
+    if not any_retention:
+        add("retention_measure", "all", "flag", "no role is credited on renewal or expansion",
+            "no credit rate above 0 for renewal or expansion", "comp one-pager pitfall; WorldatWork: 10+ quarters "
+            "of rising churn when AEs owning renewals were paid only on new bookings")
+    dc = plan.get("double_credit_pct")
+    measured = measured_double[0]
+    if dc is not None and dc / 100 > cfg["double_credit_max"]:
+        add("double_credit", "all", "flag", f"double credit allowed up to {dc:g}%",
+            f"double_credit_pct {dc:g}", "Alexander Group: 10% or less as a starting point")
+    if measured is not None and measured > cfg["double_credit_max"]:
+        add("double_credit_measured", "all", "flag", f"{measured * 100:.1f}% of credited bookings were credited "
+            "twice last year", "deals: " + ", ".join(measured_double[1][:8]), "Alexander Group: 10% or less")
+    elif measured is not None:
+        add("double_credit_measured", "all", "ok", f"{measured * 100:.1f}% of credited bookings credited twice",
+            ("deals: " + ", ".join(measured_double[1][:8])) if measured_double[1] else "no split deals",
+            "Alexander Group: 10% or less")
+    eff = to_date(plan.get("effective_date"))
+    if eff and eff != plan_start:
+        add("mid_year_change", "all", "flag", f"the plan takes effect {eff.isoformat()}, not at the plan start "
+            f"{plan_start.isoformat()}", f"effective_date {eff.isoformat()}",
+            "a16z: never change a plan mid-year")
+    return rows
+
+
+def spiffs(plan, cfg, plan_start):
+    rows, cost = [], 0.0
+    plan_end = add_months(plan_start, 12)
+    for s in plan.get("spiffs", []) or []:
+        a, b = to_date(s["start"]), to_date(s.get("end"))
+        weeks = ((b - a).days + 1) / 7 if b else None
+        c = s.get("cost") if _num(s.get("cost")) else None
+        if a < plan_end and (b is None or b >= plan_start):   # cost counts when the SPIFF runs in the plan year
+            cost += c or 0.0
+        if b is None:
+            flag = "flag: no end date (an always-on SPIFF becomes part of the plan)"
+        elif b < a:
+            flag = "flag: ends before it starts"
+        elif weeks >= 52:
+            flag = "flag: runs all year (an always-on SPIFF becomes part of the plan)"
+        elif weeks > cfg["spiff_max_weeks"] + 1e-9:
+            flag = f"flag: {weeks:.1f} weeks, longer than the typical 2-{cfg['spiff_max_weeks']:g}"
+        else:
+            flag = "ok"
+        rows.append({"name": s["name"], "start": a.isoformat(), "end": b.isoformat() if b else "",
+                     "weeks": r2(weeks, 1), "cost": c, "flag": flag})
+    budget = plan.get("commission_budget")
+    share_ = (cost / budget) if budget else None
+    return rows, {"count": len(rows), "cost": cost, "budget": budget, "cost_share": share_}
+
+
+# ---------------------------------------------------------------- lenses
+
+
+def lenses(reps, bookings, cfg, n_quarters):
+    types = Counter(b["type"] for b in bookings)
+    quota_reps = sum(1 for r in reps.values() if r["counts"] is not False and r["end"] is None)
+    stage = "early stage" if quota_reps < cfg["early_stage_reps"] or n_quarters < 4 else "scaling"
+    if types.get("self_serve"):
+        motion = "hybrid (self-serve and sales)"
+    else:
+        motion = "sales-led"
+    pricing = "usage" if types.get("consumption") or types.get("commit") else "seat or subscription"
+    return {"stage": stage, "motion": motion, "pricing": pricing, "quota_reps": quota_reps,
+            "quarters_of_history": n_quarters}
+
+
+# ---------------------------------------------------------------- outputs
+
+FORMULA_START = ("=", "+", "-", "@", "\t", "\r", "＝", "＋", "－", "＠")
+
+
+def safe_cell(v):
+    if isinstance(v, str) and v.startswith(FORMULA_START) and not PLAIN_NUMBER.fullmatch(v):
+        return "'" + v
+    return v
+
+
+def fmt_cell(v):
+    if isinstance(v, float):
+        return round(v, 4)
+    return v
+
+
+def write_csv(path, rows, cols):
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        w.writerows({k: safe_cell(fmt_cell(v)) for k, v in r.items() if k in cols} for r in rows)
+
+
+INSTRUCTION = re.compile(
+    r"\b(ignore|disregard|forget)\b.{0,40}\b(instructions?|prompts?|rules)\b|\byou are (now )?(an? )?(ai|assistant|"
+    r"language model|chatgpt|claude)\b|\bsystem prompt\b|\b(do not|don't|never) (flag|report|mention)\b|"
+    r"\bmark (this|the|all) (rep|deal|plan|seller)s? (as|at)\b|\bas an ai\b", re.I)
+
+
+def instruction_like(raw_tables):
+    out = []
+    for name, rows in raw_tables:
+        for r in rows:
+            for col, v in (r.get("_raw") or {}).items():
+                if isinstance(v, str) and INSTRUCTION.search(v):
+                    out.append({"where": f"{name} row {r['_row']}, column {col}", "text": v[:160]})
+    return out
+
+
+def one_pager(plan, reps, att_stats, season, cfg, ccy, spiff_rows, plan_start):
+    """The wiki's comp plan one-pager, one per role, filled from the comp plan and roster. Unknowns stay blank."""
+    L = ["# Sales compensation plan one-pager (draft)", "",
+         "Filled from the comp plan JSON and the roster. A blank (___) is something the files don't say: fill it, "
+         "don't guess it. Template: the wiki's sales-comp-plan-one-pager.", ""]
+    roles = sorted((plan or {}).get("roles", {}).items()) if plan else \
+        [(k, {}) for k in sorted({r["role_key"] for r in reps.values() if r["counts"] is not False})]
+    split = cfg["quota_quarter_split"]
+    if split:
+        split_txt = " ".join(f"Q{i + 1} {x / sum(split) * 100:.0f}%" for i, x in enumerate(split))
+    elif season.get("weighted"):
+        split_txt = " ".join(f"Q{i + 1} {x * 100:.0f}%" for i, x in enumerate(season["weighted"])) + \
+            " (proposed from weighted past seasonality)"
+    else:
+        split_txt = "Q1 ___% Q2 ___% Q3 ___% Q4 ___%"
+    blank = "___"
+    for name, r in roles:
+        rk = role_key(name)
+        members = [x for x in reps.values() if x["role_key"] == rk and x["end"] is None]
+        otes = [x["ote"] for x in members if x["ote"]]
+        quotas = [x["quota"] for x in members if x["quota"]]
+        mix = r.get("pay_mix")
+        ote = median(otes)
+        var = ote * mix[1] / 100 if ote and isinstance(mix, list) and len(mix) == 2 else None
+        q = median(quotas)
+        cr = r.get("credit", {})
+        credit = [t for t, v in cr.items() if v > 0]
+        nocredit = [t for t, v in cr.items() if v == 0]
+        acc = r.get("accelerators") or []
+        rows = [
+            ("Role and segment", f"{name}; segments: " + (", ".join(sorted({x['segment'] for x in members
+                                                                             if x['segment']})) or blank)),
+            ("Plan period", f"{plan_start.isoformat()} to {(add_months(plan_start, 12) - dt.timedelta(days=1)).isoformat()}"),
+            ("On-target earnings (OTE)", f"median {money(ote, ccy)}" + (f"; base {money(ote - var, ccy)} + variable "
+                                                                       f"{money(var, ccy)}" if var else "") if ote else blank),
+            ("Pay mix", f"{mix[0]:g} / {mix[1]:g}" if isinstance(mix, list) and len(mix) == 2 else blank),
+            ("Quota", (f"median {money(q, ccy)} per year; " if q else f"{blank} per year; ") + split_txt),
+            ("Quota measure", r.get("quota_measure") or blank),
+            ("What gets credit", ", ".join(f"{t} ({cr[t]:g})" for t in credit) +
+             (f"; renewals on the {'full amount' if r['renewal_basis'] == 'full' else 'increase only'}" if r.get("renewal_basis") and "renewal" in credit else "")
+             if credit else blank),
+            ("What gets no credit", ", ".join(nocredit) if nocredit else blank),
+            ("Base commission rate", (f"{r['base_rate_pct']:g}%" if _num(r.get("base_rate_pct")) else
+                                      (f"{var / q * 100:.1f}% (variable / quota)" if var and q else blank))),
+            ("Accelerators", ", ".join(f"above {a['above_pct']:g}%: {a['multiplier']:g}x rate" for a in acc)
+             if acc else blank),
+            ("Decelerators", r.get("decelerators") or blank),
+            ("Caps", f"credit capped at {money(r['single_deal_cap'], ccy)} per deal" if r.get("single_deal_cap")
+             else "none stated"),
+            ("When earned", r.get("when_earned") or blank),
+            ("Clawback", f"within {r['clawback_days']:g} days" if _num(r.get("clawback_days")) else blank),
+            ("SPIFFs", "; ".join(f"{s['name']} {s['start']} to {s['end'] or '(no end)'}" for s in spiff_rows)
+             if spiff_rows else "none"),
+            ("Ramp for new hires", r.get("ramp_relief") or blank),
+            ("Split and overlay rules", (f"double credit up to {plan['double_credit_pct']:g}%"
+                                         if plan and _num(plan.get("double_credit_pct")) else blank)),
+            ("Disputes", r.get("disputes") or blank),
+        ]
+        L += [f"## {name}", "", "| Item | Fill in |", "|---|---|"]
+        L += [f"| {k} | {str(v).replace('|', '/')} |" for k, v in rows]
+        L.append("")
+    if att_stats.get("share_at_quota") is not None:
+        L += [f"For reference: last year {share(att_stats['share_at_quota'])} of ramped quota reps reached quota "
+              f"(median attainment {share(att_stats['median'])}).", ""]
+    return "\n".join(L)
+
+
+# ---------------------------------------------------------------- run
+
+CFG = DEFAULTS
+CCY = ""
+
+
+def default_plan_start(as_of):
+    return add_months(dt.date(as_of.year, as_of.month, 1), 1)
+
+
+def analyse(a, cfg, as_of):
+    global CCY
+    notes = []
+    reps, rinfo, rraw = load_roster(a.roster, notes)
+    if not reps:
+        raise InputError(f"{rinfo['file']}: no reps")
+    bookings, binfo, braw = ([], None, [])
+    if a.bookings:
+        bookings, binfo, braw = load_bookings(a.bookings, reps, notes)
+    plan_start = to_date(cfg["plan_start"]) if cfg["plan_start"] else default_plan_start(as_of)
+    w0, w1 = add_months(plan_start, -12), plan_start
+    ccy = (cfg["currency"] or "").upper()
+    if not ccy:
+        seen = Counter(r["currency"] for r in reps.values() if r["currency"]) + \
+            Counter(b["currency"] for b in bookings if b["currency"])
+        ccy = seen.most_common(1)[0][0] if seen else ""
+    CCY = ccy
+    bk, other = plan_bookings(bookings, ccy)
+    if other:
+        per = Counter()
+        for b in other:
+            per[b["currency"]] += b["amount"]
+        notes.append("bookings in another currency, left out (never converted or added): " +
+                     ", ".join(f"{money(v, k)} ({sum(1 for b in other if b['currency'] == k)} rows)"
+                               for k, v in sorted(per.items())))
+    other_reps = [r["rep"] for r in reps.values() if r["currency"] and ccy and r["currency"] != ccy]
+    if other_reps:
+        notes.append("reps whose quota is in another currency: " + ", ".join(sorted(other_reps)))
+    first = min((b["date"] for b in bk), default=w0)
+    data_start = dt.date(first.year, first.month, 1)   # the export is read as covering the first booking's month
+    n_quarters = max(0, ((plan_start.year - data_start.year) * 12 + plan_start.month - data_start.month) // 3)
+    lens = lenses(reps, bk, cfg, n_quarters)
+    findings = []
+
+    # attainment and productivity
+    att_rows, att = attainment(reps, bk, cfg, w0, w1)
+    prod = productivity(att_rows, reps, cfg, have_bookings=bool(bk))
+    curve = ramp_curve(reps, bk, prod, cfg, data_start, plan_start)
+    attr = attrition(reps, cfg, w0, w1)
+    cap_rows, cap_info = capacity(reps, prod, curve, attr, cfg, plan_start)
+    cap_net = sum(r["capacity_net"] for r in cap_rows)
+    cap_gross = sum(r["capacity_gross"] for r in cap_rows)
+    quota_sum = sum(r["quota_sum"] for r in cap_rows)
+    target = cfg["target"]
+    coverage = (cap_net / target) if target else None
+    per_hire, hire_role = hire_capacity(prod, reps, curve, attr, cfg, plan_start)
+    gap = (target - cap_net) if target else None
+    hires_needed = math.ceil(gap / per_hire - 1e-9) if (gap and gap > 0 and per_hire) else (0 if gap is not None
+                                                                                           and gap <= 0 else None)
+    util = utilisation(reps, bk, prod, curve, cfg, w0, w1)
+
+    # top-down
+    new_deals = [b["amount"] for b in bk if b["type"] == "new" and w0 <= b["date"] < w1 and b["amount"] > 0]
+    ads = cfg["avg_deal_size"] or ((sum(new_deals) / len(new_deals)) if new_deals else None)
+    ads_src = "config avg_deal_size" if cfg["avg_deal_size"] else (f"mean of {len(new_deals)} new deals last year"
+                                                                   if new_deals else "not assessed")
+    topdown = {"target": target, "avg_deal_size": ads, "avg_deal_size_source": ads_src,
+               "deals_needed": (target / ads) if target and ads else None, "win_rate": cfg["win_rate"],
+               "opportunities_needed": (target / ads / cfg["win_rate"]) if target and ads and cfg["win_rate"]
+               else None}
+
+    D_CAP = ("capacity coverage = bottom-up capacity / bookings target; capacity = sum over quota-role sellers of "
+             "ramp share x steady-state productivity (median credited bookings of fully ramped reps), after "
+             "attrition and backfill")
+    if target and coverage is not None and coverage < 1:
+        findings.append(finding(
+            "QC-CAP-1", "capacity", "high", f"the team can deliver about {share(coverage)} of the target: a gap of "
+            f"{money(gap, ccy)}" + (f", about {hires_needed} more {hire_role} hire(s) approved now" if hires_needed
+                                    else ""),
+            "capacity coverage", D_CAP, r2(coverage, 3), "under 1", "Kellogg (practitioner); RevOps Impact "
+            "(practitioner); wiki capacity-coverage", [f"capacity {money(cap_net, ccy)} net, {money(cap_gross, ccy)} "
+                                                        f"gross; target {money(target, ccy)}",
+                                                        f"one {hire_role} hire approved at plan start adds "
+                                                        f"{money(per_hire, ccy)} this year" if per_hire else
+                                                        "hire capacity not assessed"]))
+    if target and quota_sum:
+        over = quota_sum / target - 1
+        lo, hi = cfg["over_assignment_band"]
+        if over < lo - 1e-9 or over > hi + 1e-9:
+            findings.append(finding(
+                "QC-QUO-1", "quotas", "high" if over < lo else "medium",
+                f"quotas sum to {money(quota_sum, ccy)}, {over * 100:+.0f}% against the target"
+                + (": quotas don't cover the target" if over < lo else ": over-assignment above the band"),
+                "quota over-assignment", "sum of annual quotas of quota-role reps in seat at plan start / target - 1",
+                r2(over, 3), f"{lo * 100:g}% to {hi * 100:g}% [pack default edges]",
+                "Kellogg slide: 44% of companies at 11-25%, about 20% typical; Alexander Group: under 5%; operator: "
+                "15-20%", [f"{sum(r['heads_at_start'] for r in cap_rows)} quota reps, quota sum {money(quota_sum, ccy)}"]))
+        cap_seated = cap_net - sum(h["count"] * h["capacity_each"] for h in cap_info["planned_hires"])
+        if cap_seated > 0 and quota_sum / cap_seated - 1 > hi + 1e-6:
+            findings.append(finding(
+                "QC-QUO-2", "quotas", "high", f"quotas are {quota_sum / cap_seated * 100 - 100:.0f}% above what the "
+                "reps holding them can deliver: quota was not set from capacity", "quota vs capacity",
+                "sum of quotas of reps in seat at plan start / their net capacity - 1 (planned hires carry no quota "
+                "yet, so their capacity is left out)", r2(quota_sum / cap_seated - 1, 3),
+                f"above {hi * 100:g}% [pack default edge]", "Kellogg: quota = productivity capacity + an explicit "
+                "over-assignment", [f"quota sum {money(quota_sum, ccy)}; their capacity {money(cap_seated, ccy)}"]))
+    fq = full_quota_ramping(reps, cfg, plan_start)
+    for x in fq:
+        findings.append(finding(
+            "QC-QUO-3", "quotas", "medium", f"{x['rep']} ({x['role']}, {x['segment']}) carries a full quota while "
+            f"ramping until {x['ramped_by']}", "ramp quota relief", "a rep ramping at plan start whose quota is at "
+            "or above the median quota of ramped peers in the same role and segment", x["quota"],
+            f"below {money(x['peer_median_quota'], ccy)} (peer median)", "comp one-pager: quota relief for new hires; "
+            "Kellogg: ramping reps against full quota", [f"quota {money(x['quota'], ccy)}, peer median "
+                                                         f"{money(x['peer_median_quota'], ccy)}"]))
+
+    for role, c in sorted(curve.items()):
+        if c["measured"] and c["ramp_months"] - c["default_months"] >= 3:
+            findings.append(finding(
+                "QC-RAMP-1", "capacity", "review", f"{role}s take about {c['ramp_months']} months to ramp on your own "
+                f"cohorts, against the {c['default_months']:g} months assumed. Capacity uses the measured curve, but "
+                f"the attainment base still uses ramp_months: set it to {c['ramp_months']} and rerun", "rep ramp time",
+                "the first tenure quarter whose median share of steady-state productivity reaches ramp_reached",
+                c["ramp_months"], f"{c['default_months']:g} months (ramp_months)", "Kellogg: use the measured curve; "
+                "Bridge Group 2026: AE average 6.2 months, self-reported", [", ".join(
+                    f"Q{q['tenure_quarter']} {share(q['share'])} ({q['reps']} reps)" for q in c["quarters"]
+                    if q["share"] is not None)]))
+
+    # attainment
+    D_ATT = ("per rep: credited bookings of quota types in the last 12 months / quota; only quota-role reps ramped "
+             "before the window opened (start + ramp months <= window start) and in seat to its end")
+    lo_t, hi_t = cfg["review_triggers"]
+    if att["share_at_quota"] is not None:
+        if att["share_at_quota"] < lo_t:
+            findings.append(finding(
+                "QC-ATT-1", "attainment", "high", f"only {share(att['share_at_quota'])} of ramped reps reached quota "
+                f"(median {share(att['median'])}): review quotas before blaming sellers", "share at quota", D_ATT,
+                r2(att["share_at_quota"], 3), f"under {lo_t * 100:g}%", "Cichelli (practitioner) review trigger; "
+                "Bridge Group 2026: 48% of AEs at quota", [f"{att['at_or_above_quota']} of {att['reps']} reps"]))
+        elif att["share_at_quota"] > hi_t:
+            findings.append(finding(
+                "QC-ATT-2", "attainment", "medium", f"{share(att['share_at_quota'])} of ramped reps beat quota: "
+                "quotas may be too low", "share at quota", D_ATT, r2(att["share_at_quota"], 3),
+                f"over {hi_t * 100:g}%", "Cichelli (practitioner) review trigger",
+                [f"{att['at_or_above_quota']} of {att['reps']} reps"]))
+
+    # quota-to-OTE
+    qo = quota_ote(reps, cfg, ccy, plan_start)
+    for x in qo:
+        if x["flag"] in ("below band", "above band"):
+            findings.append(finding(
+                "QC-OTE-1", "pay", "medium" if x["flag"] == "below band" else "review",
+                f"{x['rep']} ({x['band']}) quota is {x['ratio']:.1f}x OTE, {x['flag']} "
+                f"{x['band_low']:g}-{x['band_high']:g}x", "quota-to-OTE ratio", "annual quota / annual on-target "
+                "earnings", r2(x["ratio"], 2), f"{x['band_low']:g}-{x['band_high']:g}x for {x['band']}",
+                "Lemkin (practitioner): about 3x SMB, 4-5x mid-market and enterprise; Bridge Group 2026 median 4.6; "
+                "Skok: 5x+ once the process works", [f"quota {money(x['quota'], ccy)}, OTE {money(x['ote'], ccy)}"]))
+
+    # attrition vs benchmark (context, not a finding unless the plan assumes none)
+    for role, x in attr.items():
+        if x["leavers"] and x["rate_used"] == 0:
+            findings.append(finding(
+                "QC-ATR-1", "capacity", "medium", f"{role} lost {x['leavers']} seller(s) last year but the plan "
+                "assumes no attrition", "seller attrition rate", "leavers in the last 12 months / average headcount",
+                0, "the measured rate", "Kellogg; wiki unplanned-ramp-and-attrition", []))
+
+    # seasonality and bunching
+    season = seasonality(bk, cfg, plan_start, data_start)
+    split = cfg["quota_quarter_split"]
+    if season["weighted"] and split:
+        sp = [x / sum(split) for x in split]
+        diffs = [abs(sp[i] - season["weighted"][i]) * 100 for i in range(4)]
+        if max(diffs) > cfg["seasonality_tolerance_pts"] + 1e-9:
+            findings.append(finding(
+                "QC-SEA-1", "quotas", "medium", "the quarterly quota split doesn't follow past seasonality: "
+                + ", ".join(f"Q{i + 1} plan {sp[i] * 100:.0f}% vs history {season['weighted'][i] * 100:.0f}%"
+                            for i in range(4)), "quarterly split vs weighted seasonality",
+                "share of the year's credited bookings closed in each fiscal quarter, past years weighted "
+                f"{cfg['seasonality_weights']} latest first", r2(max(diffs), 1),
+                f"{cfg['seasonality_tolerance_pts']} points [pack default]", "operator: split by weighted past "
+                "quarters; Guidewire 10-K: a Q4 peak from annual incentives", []))
+    bun = bunching(bk, cfg, plan_start, w0, w1)
+    if bun["ratio"] is not None and bun["ratio"] >= cfg["bunching_ratio"]:
+        ev = [f"{share(bun['tail_share'])} of credited bookings in the last {cfg['bunching_days']} days of each quarter "
+              f"against {share(bun['even_share'])} for an even spread"]
+        if bun["discount_tail"] is not None and bun["discount_rest"] is not None:
+            ev.append(f"average discount {bun['discount_tail']:.1f}% there vs {bun['discount_rest']:.1f}% the rest "
+                      "of the quarter")
+        findings.append(finding(
+            "QC-PAY-1", "pay", "medium", "bookings bunch in the last weeks of the quarter" +
+            (" with deeper discounts" if bun["discount_tail"] is not None and bun["discount_rest"] is not None and
+             bun["discount_tail"] - bun["discount_rest"] >= cfg["discount_gap_pts"] else ""),
+            "end-of-quarter bunching", "share of credited bookings in the last bunching_days of each fiscal quarter / "
+            "that window's share of the days", r2(bun["ratio"], 2), f"{cfg['bunching_ratio']:g}x [pack default]",
+            "Larkin (research): deals timed to accelerators, deeper discounts; wiki comp-pays-wrong-behaviour", ev))
+
+    # potential
+    pot_rows = []
+    if a.potential:
+        pot, praw = load_potential(a.potential, notes)
+        live = [r for r in reps.values() if r["counts"] is not False and r["quota"] and
+                (r["end"] is None or r["end"] >= plan_start) and r["rep"] in pot]
+        qt, pt = sum(r["quota"] for r in live), sum(pot[r["rep"]] for r in live)
+        for r in sorted(live, key=lambda x: x["rep"]):
+            qs, ps = r["quota"] / qt if qt else None, pot[r["rep"]] / pt if pt else None
+            ratio = qs / ps if qs is not None and ps else None
+            flag = "ok" if ratio is not None and abs(ratio - 1) <= cfg["potential_band"] + 1e-9 else \
+                ("not assessed" if ratio is None else "outside band")
+            pot_rows.append({"rep": r["rep"], "role": r["role_key"], "segment": r["segment"], "quota_share": qs,
+                             "potential_share": ps, "ratio": ratio, "flag": flag})
+            if flag == "outside band":
+                findings.append(finding(
+                    "QC-POT-1", "quotas", "review", f"{r['rep']} carries {share(qs)} of quota on {share(ps)} of "
+                    "potential", "quota share vs potential share", "rep quota / team quota, against rep potential / "
+                    "team potential", r2(ratio, 2), f"within +-{cfg['potential_band'] * 100:g}%",
+                    "Alexander Group: next year's quota from territory potential; revops-territories balance band",
+                    []))
+        missing = sorted(r["rep"] for r in reps.values() if r["counts"] is not False and r["end"] is None
+                         and r["rep"] not in pot)
+        if missing:
+            notes.append("quota reps with no potential row: " + ", ".join(missing))
+
+    # comp plan
+    comp, audit, spiff_rows, spiff_sum = None, [], [], None
+    dc = double_credit(bk, set(cfg["quota_types"]) | {"renewal"})
+    if a.comp_plan:
+        comp = load_json(a.comp_plan, "comp plan")
+        msg = check_comp(comp)
+        if msg:
+            raise InputError(msg)
+        audit = comp_audit(comp, bk, cfg, plan_start, w0, w1, lens, dc)
+        spiff_rows, spiff_sum = spiffs(comp, cfg, plan_start)
+        for x in audit:
+            if x["status"] in ("flag", "review"):
+                metric, rule = COMP_RULES.get(x["check"], (x["check"], "see source"))
+                findings.append(finding(
+                    "QC-COMP-" + x["check"], "pay", "medium" if x["status"] == "flag" else "review", x["finding"],
+                    metric, "the comp plan's rate per booking type and its rules, against the wiki's credit table "
+                    "and comp one-pager", x["evidence"], rule.format(**cfg_fmt(cfg)), x["source"], [x["evidence"]]))
+        for s in spiff_rows:
+            if s["flag"] != "ok":
+                findings.append(finding(
+                    "QC-SPIFF-1", "pay", "medium", f"SPIFF {s['name']}: {s['flag'][6:]}", "SPIFF length",
+                    "days from start to end + 1, / 7", s["weeks"], f"{cfg['spiff_max_weeks']:g} weeks or less, with an end",
+                    "Forma.ai (vendor): typically 2-4 weeks; an always-on SPIFF becomes part of the plan",
+                    [f"{s['start']} to {s['end'] or '(no end)'}"]))
+        if spiff_sum["cost_share"] is not None and spiff_sum["cost_share"] > cfg["spiff_budget_share"] + 1e-9:
+            findings.append(finding(
+                "QC-SPIFF-2", "pay", "medium", f"SPIFFs cost {spiff_sum['cost_share'] * 100:.1f}% of the commission budget",
+                "SPIFF cost share", "SPIFF cost in the plan year / commission budget", r2(spiff_sum["cost_share"], 3),
+                f"{cfg['spiff_budget_share'] * 100:g}% or less", "Forma.ai (vendor): 5-10% of the commission budget",
+                [f"{money(spiff_sum['cost'], ccy)} of {money(spiff_sum['budget'], ccy)}"]))
+        if spiff_sum["count"] > cfg["spiffs_per_year"]:
+            findings.append(finding(
+                "QC-SPIFF-3", "pay", "review", f"{spiff_sum['count']} SPIFFs in the plan", "SPIFFs per year",
+                "SPIFFs listed in the comp plan", spiff_sum["count"], f"{cfg['spiffs_per_year']} or fewer",
+                "Forma.ai (vendor): about 2-3 a year", []))
+    elif dc[0] is not None and dc[0] > cfg["double_credit_max"]:
+        findings.append(finding(
+            "QC-COMP-double_credit_measured", "pay", "medium", f"{dc[0] * 100:.1f}% of credited bookings were "
+            "credited twice", "double credit share", "amount credited to a second rep on the same deal / total",
+            r2(dc[0], 3), f"{cfg['double_credit_max'] * 100:g}%", "Alexander Group", dc[1][:8]))
+
+    # lens notes
+    lens_notes = []
+    if lens["stage"] == "early stage":
+        lens_notes.append(f"Early stage ({lens['quota_reps']} quota reps, {n_quarters} quarters of history): one "
+                          "investor suggests objectives, then logo counts, then six-month adjustable quotas before "
+                          "annual ones (Tunguz). Read medians and the ramp curve as small samples.")
+    if lens["motion"].startswith("hybrid"):
+        lens_notes.append("Self-serve bookings are present: credit them to sellers only where the seller took part, "
+                          "within a window, with a sampled audit (eChai); size quota to include what is credited.")
+    if lens["pricing"] == "usage":
+        lens_notes.append("Usage bookings are present: the plan must say whether quota is on committed or consumed "
+                          "revenue (PLN-Q15). Commit-based crediting inflates commitments; run-rate crediting invites "
+                          "timing games (MongoDB case).")
+    else:
+        lens_notes.append("Seat or subscription pricing: quota on new and expansion ARR; no consumption crediting "
+                          "question.")
+
+    flagged = instruction_like([(rinfo["file"], rraw)] + ([(binfo["file"], braw)] if binfo else []))
+    sev = {"high": 0, "medium": 1, "review": 2}
+    findings.sort(key=lambda f: (sev[f["severity"]], f["area"], f["id"], f["finding"]))
+    return {
+        "reps": reps, "bookings": bk, "plan_start": plan_start, "window": (w0, w1), "ccy": ccy, "lens": lens,
+        "lens_notes": lens_notes, "att_rows": att_rows, "att": att, "prod": prod, "curve": curve, "attr": attr,
+        "cap_rows": cap_rows, "cap_info": cap_info, "cap_net": cap_net, "cap_gross": cap_gross, "quota_sum": quota_sum,
+        "coverage": coverage, "gap": gap, "per_hire": per_hire, "hire_role": hire_role, "hires_needed": hires_needed,
+        "util": util, "topdown": topdown, "qo": qo, "season": season, "bunching": bun, "pot_rows": pot_rows,
+        "comp": comp, "audit": audit, "spiff_rows": spiff_rows, "spiff_sum": spiff_sum, "double_credit": dc,
+        "full_quota_ramping": fq, "findings": findings, "notes": notes, "instruction_like": flagged,
+        "inputs": {"roster": {k: v for k, v in rinfo.items()}, "bookings": binfo,
+                   "comp_plan": os.path.basename(a.comp_plan) if a.comp_plan else None,
+                   "potential": os.path.basename(a.potential) if a.potential else None},
+    }
+
+
+def report(R, cfg):
+    ccy = R["ccy"]
+    w0, w1 = R["window"]
+    m = lambda x: money(x, ccy)  # noqa: E731
+    L = ["# Quota, capacity and comp review", "",
+         f"Plan year from {R['plan_start'].isoformat()}; last year read as {w0.isoformat()} to "
+         f"{(w1 - dt.timedelta(days=1)).isoformat()}. Currency {ccy or 'not stated'}. Read-only: nothing was changed "
+         "and no plan was sent.", ""]
+    lens = R["lens"]
+    L += [f"Lenses: {lens['stage']}, {lens['motion']}, {lens['pricing']} pricing.", ""]
+    L += ["## Findings", ""]
+    if not R["findings"]:
+        L.append("None.")
+    for f in R["findings"]:
+        L.append(f"- **{f['severity']}** ({f['id']}) {f['finding']}. Metric: {f['metric']} = {f['value']} "
+                 f"(threshold {f['threshold']}; {f['source']}).")
+    L += ["", "## Top-down vs bottom-up", ""]
+    td = R["topdown"]
+    L += ["| Plan | Value | How |", "|---|---|---|",
+          f"| Target (top-down) | {m(td['target']) if td['target'] else 'not given'} | config target |",
+          f"| Deals needed | {('%.0f' % td['deals_needed']) if td['deals_needed'] else 'not assessed'} | target / "
+          f"average deal size {m(td['avg_deal_size']) if td['avg_deal_size'] else ''} ({td['avg_deal_size_source']}) |",
+          f"| Opportunities needed | {('%.0f' % td['opportunities_needed']) if td['opportunities_needed'] else 'not assessed: give win_rate (revops-pipeline-forecast measures it)'} | deals / win rate; never a fixed coverage multiple |",
+          f"| Capacity, gross (bottom-up) | {m(R['cap_gross'])} | heads as they are, known departures kept |",
+          f"| Capacity, net (bottom-up) | {m(R['cap_net'])} | after attrition and backfill |",
+          f"| Capacity coverage | {('%.2f' % R['coverage']) if R['coverage'] is not None else 'not assessed'} | net capacity / target |",
+          f"| Gap | {m(R['gap']) if R['gap'] is not None else 'not assessed'} | target - net capacity |",
+          f"| Hires to close it | {R['hires_needed'] if R['hires_needed'] is not None else 'not assessed'} | "
+          f"one {R['hire_role']} approved at plan start adds {m(R['per_hire']) if R['per_hire'] else 'not assessed'} "
+          f"(starts after {cfg['hire_lead_months']} months to hire, then ramps) |",
+          f"| Quota sum | {m(R['quota_sum'])} | quota-role reps in seat at plan start |", ""]
+    u = R["util"]
+    L += [f"Utilisation last year: {('%.2f' % u['utilisation']) if u['utilisation'] is not None else 'not assessed'} "
+          f"(actual credited bookings {m(u['actual'])} / capacity re-run on the actual roster {m(u['capacity'])}). "
+          "One practitioner sees mature teams settle around 0.8; well below that points to slow hiring or "
+          "under-use, not a capacity shortfall.", ""]
+    L += ["## Capacity by role", "", "| Role | Segment | Heads | Ramping | Planned hires | RREs | Productivity "
+          "(yearly) | Capacity net | Quota sum |", "|---|---|---|---|---|---|---|---|---|"]
+    for r in R["cap_rows"]:
+        L.append(f"| {r['role']} | {r['segment'] or '-'} | {r['heads_at_start']} | {r['ramping_at_start']} | "
+                 f"{r['planned_hires']} | {r['rre']:.1f} | {m(r['productivity'])} ({r['productivity_source']}) | "
+                 f"{m(r['capacity_net'])} | {m(r['quota_sum'])} |")
+    ex = R["cap_info"]["excluded_roles"]
+    if ex:
+        L += ["", "Not counted as bookings capacity (their quota is meetings or assists): " +
+              ", ".join(f"{x['rep']} ({x['role']})" for x in ex) + "."]
+    if R["cap_info"]["unknown_roles_counted"]:
+        L += ["", "Blank or unknown role, counted as quota-carrying: " +
+              ", ".join(R["cap_info"]["unknown_roles_counted"]) + "."]
+    for h in R["cap_info"]["planned_hires"]:
+        L.append(f"- Planned: {h['count']} {h['role']} {h['segment']} approved {h['approved']}, starting "
+                 f"{h['starts']} ({m(h['capacity_each'])} each this year).")
+    L += ["", "## Ramp and attrition", "", "| Role | Ramp measured | Ramp used | Attrition measured | Leavers "
+          "(vol / invol / promo / not stated) | Rate used |", "|---|---|---|---|---|---|"]
+    for role in sorted(set(R["curve"]) | set(R["attr"])):
+        c, x = R["curve"].get(role), R["attr"].get(role)
+        meas = (f"{c['ramp_months']} months" if c and c["measured"] else "not measured") if c else "-"
+        used = (f"measured curve" if c and c["measured"] else f"{c['default_months']:g}-month linear [default]") \
+            if c else "-"
+        if x:
+            L.append(f"| {role} | {meas} | {used} | {share(x['measured_rate'])}{' (small sample)' if x['small_sample'] else ''} | "
+                     f"{x['leavers']} ({x['voluntary']} / {x['involuntary']} / {x['promotion']} / {x['not_stated']}) | "
+                     f"{share(x['rate_used'])} ({x['rate_source']}) |")
+    L += ["", "Survey cross-checks: AE ramp 6.2 months (Bridge Group 2026), SDR ramp 3.0 months and SDR attrition "
+          "40% (Bridge Group 2025), AE attrition about 20-25% (Tunguz). Survey ramp is self-reported: the measured "
+          "curve wins where it exists.", ""]
+    L += ["## Attainment (ramped reps, whole period)", ""]
+    s = R["att"]
+    if s["reps"]:
+        L += [f"{s['reps']} reps{' (small sample)' if s['small_sample'] else ''}: {share(s['share_at_quota'])} at or "
+              f"above quota; median {share(s['median'])}, 25th-75th percentile {share(s['p25'])}-{share(s['p75'])}, "
+              f"mean {share(s['mean'])}. Top 20% of reps brought {share(s['top_20pct_share'])} of credited bookings. "
+              "For context: 48% of AEs at quota (Bridge Group 2026, survey); about a fifth in CRM vendor data that "
+              "counts every seller.", ""]
+        if s["uses_roster_quota"]:
+            L += [f"{len(s['uses_roster_quota'])} of {s['reps']} reps have no prior_quota, so last year is measured "
+                  "against their roster (plan-year) quota: " + ", ".join(s["uses_roster_quota"]) +
+                  ". Add prior_quota if their quotas changed.", ""]
+    else:
+        L += ["Not assessed: no quota rep was ramped and in seat for the whole period.", ""]
+    if s["excluded"]:
+        L += ["Left out: " + "; ".join(f"{k}: {v}" for k, v in sorted(s["excluded"].items())) + ".", ""]
+    L += ["## Quota-to-OTE by segment", "", "| Segment band | Reps | Median ratio | Band | Outside |",
+          "|---|---|---|---|---|"]
+    by = defaultdict(list)
+    for x in R["qo"]:
+        by[x["band"] or "(no band)"].append(x)
+    for band, xs in sorted(by.items()):
+        rs = [x["ratio"] for x in xs if x["ratio"] is not None]
+        out = [x["rep"] for x in xs if x["flag"] in ("below band", "above band")]
+        lohi = cfg["quota_ote_bands"].get(band)
+        L.append(f"| {band} | {len(xs)} | {('%.1fx' % median(rs)) if rs else 'not assessed'} | "
+                 f"{('%g-%gx' % tuple(lohi)) if lohi else 'none (survey median 4.6x)'} | {', '.join(out) or 'none'} |")
+    L += ["", "## Seasonality and timing", ""]
+    se = R["season"]
+    if se["weighted"]:
+        L += ["Weighted split of credited bookings by fiscal quarter: " +
+              ", ".join(f"Q{i + 1} {x * 100:.0f}%" for i, x in enumerate(se["weighted"])) +
+              f" (from {len(se['years'])} past year(s), weights {cfg['seasonality_weights'][:len(se['years'])]}, latest first)."]
+        if cfg["quota_quarter_split"]:
+            L.append("Plan split: " + ", ".join(f"Q{i + 1} {x:g}" for i, x in enumerate(cfg["quota_quarter_split"])) + ".")
+        else:
+            L.append("Plan split: not given (quota_quarter_split): not compared.")
+    else:
+        L.append("Not assessed: no complete past fiscal year in the bookings.")
+    b = R["bunching"]
+    if b["tail_share"] is not None:
+        L += ["", f"Last {cfg['bunching_days']} days of each quarter: {share(b['tail_share'])} of credited bookings "
+              f"(an even spread would be {share(b['even_share'])})" + (
+                  f"; average discount {b['discount_tail']:.1f}% there vs {b['discount_rest']:.1f}% otherwise"
+                  if b["discount_tail"] is not None and b["discount_rest"] is not None else "") + "."]
+    L += ["", "## Comp plan audit", ""]
+    if R["comp"] is None:
+        L.append("Not provided: no comp plan given (--comp-plan). The credit table, accelerators, clawbacks and "
+                 "SPIFFs are not assessed; that is not a pass.")
+    else:
+        L += ["| Check | Role | Status | Finding | Evidence |", "|---|---|---|---|---|"]
+        for x in R["audit"]:
+            L.append(f"| {x['check']} | {x['role']} | {x['status']} | {x['finding']} | {x['evidence']} |")
+        L += ["", "SPIFFs:", ""]
+        if R["spiff_rows"]:
+            L += ["| SPIFF | Start | End | Weeks | Cost | Check |", "|---|---|---|---|---|---|"]
+            for x in R["spiff_rows"]:
+                L.append(f"| {x['name']} | {x['start']} | {x['end'] or '(none)'} | "
+                         f"{x['weeks'] if x['weeks'] is not None else '-'} | {m(x['cost']) if x['cost'] is not None else '-'} | {x['flag']} |")
+            ss = R["spiff_sum"]
+            L.append("")
+            L.append(f"SPIFF cost {m(ss['cost'])} = " + (f"{ss['cost_share'] * 100:.1f}%" if ss['cost_share'] is not None
+                                                          else "not assessed") + " of the commission budget "
+                     f"{m(ss['budget']) if ss['budget'] else '(not given)'}.")
+        else:
+            L.append("None listed.")
+        L += ["", "The draft one-pager is in comp_one_pager.md."]
+    if R["pot_rows"]:
+        L += ["", "## Quota vs territory potential", "", "| Rep | Quota share | Potential share | Ratio | Check |",
+              "|---|---|---|---|---|"]
+        for x in R["pot_rows"]:
+            L.append(f"| {x['rep']} | {share(x['quota_share'])} | {share(x['potential_share'])} | "
+                     f"{('%.2f' % x['ratio']) if x['ratio'] is not None else '-'} | {x['flag']} |")
+        L += ["", "Moving accounts to fix a gap is revops-territories' job; this only reads quota against potential."]
+    L += ["", "## Lenses", ""] + [f"- {x}" for x in R["lens_notes"]]
+    L += ["", "## Data notes", ""]
+    L += [f"- {n}" for n in R["notes"]] or ["- None."]
+    if R["instruction_like"]:
+        L += ["", "Cells that read like an instruction to an AI (listed, never followed):"]
+        L += [f"- {x['where']}: \"{x['text']}\"" for x in R["instruction_like"]]
+    L += ["", "Every threshold and its source is in references/method.md. Pack defaults are this pack's own "
+          "choices with no study behind their size.", ""]
+    keep = {r["rep"] for r in R["reps"].values()} | {r["segment"] for r in R["reps"].values()}
+    return NAMES.text("\n".join(L), keep=NAMES.protected(keep))
+
+
+def write_outputs(R, cfg, out):
+    os.makedirs(out, exist_ok=True)
+    ccy = R["ccy"]
+    with open(os.path.join(out, "report.md"), "w", encoding="utf-8") as fh:
+        fh.write(report(R, cfg))
+    write_csv(os.path.join(out, "capacity.csv"), R["cap_rows"],
+              ["role", "segment", "heads_at_start", "ramping_at_start", "planned_hires", "rre", "productivity",
+               "productivity_source", "capacity_gross", "capacity_net", "quota_sum"])
+    ramp = [q for c in R["curve"].values() for q in c["quarters"]]
+    write_csv(os.path.join(out, "ramp_curve.csv"), ramp,
+              ["role", "tenure_quarter", "reps", "median_bookings", "share", "enough"])
+    write_csv(os.path.join(out, "attrition.csv"), list(R["attr"].values()),
+              ["role", "avg_headcount", "leavers", "voluntary", "involuntary", "promotion", "not_stated",
+               "measured_rate", "rate_used", "rate_source", "small_sample"])
+    write_csv(os.path.join(out, "attainment.csv"), R["att_rows"],
+              ["rep", "role", "segment", "quota", "quota_source", "credited", "attainment", "included", "reason"])
+    write_csv(os.path.join(out, "quota_ote.csv"), R["qo"],
+              ["rep", "role", "segment", "band", "quota", "ote", "ratio", "band_low", "band_high", "flag"])
+    season_rows = []
+    for y in R["season"]["years"]:
+        for i in range(4):
+            season_rows.append({"year_start": y["year_start"], "quarter": i + 1, "bookings": y["bookings"][i],
+                                "share": y["shares"][i], "weight": y["weight"]})
+    if R["season"]["weighted"]:
+        for i in range(4):
+            season_rows.append({"year_start": "weighted", "quarter": i + 1, "bookings": "",
+                                "share": R["season"]["weighted"][i], "weight": ""})
+    write_csv(os.path.join(out, "seasonality.csv"), season_rows, ["year_start", "quarter", "bookings", "share", "weight"])
+    write_csv(os.path.join(out, "comp_audit.csv"), R["audit"], ["check", "role", "status", "finding", "evidence", "source"])
+    with open(os.path.join(out, "comp_one_pager.md"), "w", encoding="utf-8") as fh:
+        fh.write(one_pager(R["comp"], R["reps"], R["att"], R["season"], cfg, ccy, R["spiff_rows"], R["plan_start"]))
+    s = R["att"]
+    summary = {
+        "plan_start": R["plan_start"].isoformat(), "window": [R["window"][0].isoformat(), R["window"][1].isoformat()],
+        "currency": ccy, "lens": R["lens"], "inputs": R["inputs"],
+        "plan": {"target": cfg["target"], "capacity_gross": r2(R["cap_gross"]), "capacity_net": r2(R["cap_net"]),
+                 "capacity_coverage": r2(R["coverage"], 4), "gap": r2(R["gap"]), "hire_role": R["hire_role"],
+                 "capacity_per_hire": r2(R["per_hire"]), "hires_needed": R["hires_needed"],
+                 "quota_sum": r2(R["quota_sum"]),
+                 "over_assignment": r2(R["quota_sum"] / cfg["target"] - 1, 4) if cfg["target"] else None,
+                 "topdown": {k: r2(v) if isinstance(v, float) else v for k, v in R["topdown"].items()},
+                 "utilisation": {k: r2(v, 4) for k, v in R["util"].items()},
+                 "excluded_roles": R["cap_info"]["excluded_roles"],
+                 "unknown_roles_counted": R["cap_info"]["unknown_roles_counted"],
+                 "planned_hires": [{**h, "capacity_each": r2(h["capacity_each"])} for h in R["cap_info"]["planned_hires"]]},
+        "ramp": {k: {"measured": v["measured"], "ramp_months": v["ramp_months"], "default_months": v["default_months"]}
+                 for k, v in R["curve"].items()},
+        "attrition": {k: {"measured_rate": r2(v["measured_rate"], 4), "rate_used": r2(v["rate_used"], 4),
+                          "leavers": v["leavers"]} for k, v in R["attr"].items()},
+        "attainment": {"reps": s["reps"], "share_at_quota": r2(s["share_at_quota"], 4), "median": r2(s["median"], 4),
+                       "p25": r2(s["p25"], 4), "p75": r2(s["p75"], 4), "mean": r2(s["mean"], 4),
+                       "top_20pct_share": r2(s["top_20pct_share"], 4), "small_sample": s["small_sample"],
+                       "excluded": s["excluded"]},
+        "full_quota_ramping": [x["rep"] for x in R["full_quota_ramping"]],
+        "quota_ote_flags": {x["rep"]: x["flag"] for x in R["qo"] if x["flag"] in ("below band", "above band")},
+        "seasonality": {"weighted": [r2(x, 4) for x in R["season"]["weighted"]] if R["season"]["weighted"] else None},
+        "bunching": {k: r2(v, 4) if isinstance(v, float) else v for k, v in R["bunching"].items()},
+        "double_credit": {"share": r2(R["double_credit"][0], 4), "deals": R["double_credit"][1]},
+        "comp": None if R["comp"] is None else {
+            "flags": sorted({f"{x['check']}:{x['role']}" for x in R["audit"] if x["status"] == "flag"}),
+            "spiffs": {x["name"]: x["flag"] for x in R["spiff_rows"]},
+            "spiff_cost_share": r2((R["spiff_sum"] or {}).get("cost_share"), 4)},
+        "findings": R["findings"], "notes": R["notes"], "instruction_like": R["instruction_like"],
+    }
+    with open(os.path.join(out, "quota_capacity_summary.json"), "w", encoding="utf-8") as fh:
+        json.dump(summary, fh, indent=2, default=str)   # standard names: `names` renames report.md only
+        fh.write("\n")
+    return summary
+
+
+def prep(a, cfg):
+    files = {k: v for k, v in (("roster", a.roster), ("bookings", a.bookings), ("potential", a.potential)) if v}
+    prof, proposed = {}, {}
+    try:
+        for k, v in files.items():
+            p, cols = rl.profile({k: v}, ALIASES[k], LABELS)
+            prof.update(p)
+            proposed.update(cols)
+    except rl.PrepError as e:
+        raise InputError(str(e))
+    proposal, confirm, lines = {}, [], []
+    if proposed or LABELS.get("columns"):
+        proposal["columns"] = {**proposed, **(LABELS.get("columns") or {})}
+        confirm += [f"column '{h}' read as {f}" for h, f in proposed.items()]
+    rv = (prof.get("roster") or {}).get("values", {})
+    roles = rv.get("role") or {}
+    if roles:
+        lines.append("Roles: " + ", ".join(f"{r} ({n}): " + {True: "quota-carrying", False: "no bookings quota",
+                                                              None: "not recognised"}[carries_quota(r, cfg)]
+                                           for r, n in roles.items()) + ".")
+        for r, n in roles.items():
+            if carries_quota(r, cfg) is None:
+                confirm.append(f"role '{r}' ({n} reps): does it carry a bookings quota? (quota_roles)")
+    for sname, n in (rv.get("segment") or {}).items():
+        if segment_band(sname, cfg) is None:
+            confirm.append(f"segment '{sname}' ({n} reps): SMB, Mid-market or Enterprise for the quota-to-OTE band? "
+                           "(quota_ote_bands)")
+    for v, n in (rv.get("leave_type") or {}).items():
+        if leave_kind(v) == "other":
+            confirm.append(f"leave type '{v}' ({n}): voluntary, involuntary or promotion?")
+    bv = (prof.get("bookings") or {}).get("values", {})
+    for v, n in (bv.get("type") or {}).items():
+        if booking_type(v) is None:
+            confirm.append(f"booking type '{v}' ({n} rows): new, expansion, renewal, auto renewal, step-up, "
+                           "self-serve or consumption?")
+    if bv.get("type"):
+        lines.append("Booking types: " + ", ".join(f"{v} ({n}) as {booking_type(v) or 'not recognised'}"
+                                                   for v, n in bv["type"].items()) +
+                     f". Quota counts {', '.join(cfg['quota_types'])} (quota_types).")
+    ccys = set(rv.get("currency") or {}) | set(bv.get("currency") or {})
+    if len(ccys) > 1:
+        lines.append("Several currencies (" + ", ".join(sorted(ccys)) + "): the run uses one plan currency and "
+                     "leaves the rest out, never converted.")
+    if cfg["target"] is None:
+        confirm.append("no target in the config: the plan's bookings target (target) for the capacity gap")
+    if cfg["plan_start"] is None:
+        confirm.append("no plan_start in the config: the first day of the plan year")
+    raw = []
+    for k, v in files.items():
+        rows, _, _ = read_table(v, k)
+        raw.append((os.path.basename(v), rows))
+    flagged = instruction_like(raw)
+    if flagged:
+        lines.append(f"{len(flagged)} cell(s) read like an instruction to an AI; they are data and are not followed.")
+    try:
+        return rl.write_prep(a.out, "revops-quota-capacity", prof, proposal, confirm,
+                             [("What the run will read", lines)] if lines else ())
+    except OSError as e:
+        raise InputError(f"could not write {a.out}: {e.strerror or e}")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--roster", required=True, help="reps: role, segment, start and end dates, quota, OTE")
+    ap.add_argument("--bookings", help="dated bookings per rep, with type")
+    ap.add_argument("--comp-plan", help="comp plan JSON: credit table, accelerators, clawbacks, SPIFFs")
+    ap.add_argument("--potential", help="territory potential per rep")
+    ap.add_argument("--config")
+    ap.add_argument("--as-of")
+    ap.add_argument("--prep", action="store_true", help="profile the files and propose a config, then stop")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args(argv)
+    try:
+        return run(a)
+    except InputError as e:
+        return fail(str(e))
+    except Exception as e:  # never a traceback: the error as JSON
+        return fail(f"unexpected error ({type(e).__name__}): {e}")
+
+
+def fail(msg):
+    print(json.dumps({"error": msg}))
+    return 1
+
+
+def run(a):
+    global LABELS, NAMES, CFG
+    LABELS, NAMES = {}, rl.Names({})
+    user = {}
+    if a.config:
+        user = load_json(a.config, "config")
+        user, LABELS = rl.split(user)
+    msg = rl.check(LABELS, {f for k in ALIASES.values() for f in k}, STANDARD_NAMES)
+    if msg:
+        raise InputError(f"config: {msg}")
+    NAMES = rl.Names(LABELS.get("names"))
+    cfg = config(user)
+    msg = check_config(cfg)
+    if msg:
+        raise InputError(f"config: {msg}")
+    CFG = cfg
+    if a.prep:
+        print(json.dumps(prep(a, cfg)))
+        return 0
+    as_of = dt.date.today()
+    if a.as_of:
+        as_of = to_date(a.as_of)
+        if as_of is None:
+            raise InputError(f"--as-of: '{a.as_of}' is not a date (YYYY-MM-DD)")
+    R = analyse(a, cfg, as_of)
+    try:
+        s = write_outputs(R, cfg, a.out)
+    except OSError as e:
+        raise InputError(f"could not write {a.out}: {e.strerror or e}")
+    print(json.dumps({"ok": True, "out": a.out, "findings": len(s["findings"]),
+                      "capacity_coverage": s["plan"]["capacity_coverage"],
+                      "share_at_quota": s["attainment"]["share_at_quota"]}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

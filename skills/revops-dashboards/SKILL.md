@@ -20,7 +20,8 @@ Use it to:
 - chart the output folder of `revops-pipeline-forecast`, `revops-deal-desk`, `revops-territories`,
   `revops-icp-scoring`, `revops-data-audit`, `revops-call-notes` or `revops-deal-journeys` (`--from-skill`, no spec needed);
 - build a dashboard from any CSV/XLSX exports with a short JSON spec, including a revenue page:
-  ARR bridge, NRR and GRR, bookings pacing against commit, base, best case and target, and one
+  ARR bridge, NRR and GRR (trailing 12 months by default, with the window printed), board
+  efficiency metrics, bookings pacing against commit, base, best case and target, and one
   account's customer journey (`templates/revenue_overview.json`);
 - move a dashboard into Redash without redrawing the layout.
 
@@ -42,9 +43,29 @@ itself (the five sibling skills do that; this one draws it).
 
 `templates/dashboard.json` is a complete example using the 16 standard chart types on made-up
 data (6 in the story, the rest under More detail); `templates/revenue_overview.json` adds the KPI
-row and the four revenue types. Top level: `title`, `subtitle` (the page's question), `as_of`,
+row and the five revenue types. Top level: `title`, `subtitle` (the page's question), `as_of`,
 `source`, `takeaways` (three), `filters`, `widgets`, `sections`, `notes`, and optionally `targets`
 (named targets with their source), `fiscal_year_start_month` and `alerts`.
+
+Windows: NRR and GRR are trailing-12-month cohort figures unless you say otherwise. The `arr_bridge`
+takes `window` (`trailing_12_months`, the default, or `period`, printed as "not annualised") and an
+optional `retention` CSV (period, `nrr_pct`, `grr_pct`, `window`) with cohort figures, which then
+replace the estimate from bridge totals so the page shows one NRR. With fewer than 12 months of
+history it shows no trailing figure and no comparison, never the quarter's number in its place. A
+`kpi` takes `window` and `definition` (both printed on the tile); a `window` column in an NRR/GRR
+tile's data or in its target file is read too. A value and a target on different windows fail
+validation; an NRR/GRR tile with no window gets a visible warning. Usage-based and hybrid pricing:
+if usage is annualised into ARR, say over how many days in the `definition` (public companies use
+30 to 90 days, and shorter windows swing more).
+
+Board metrics: a `board_metrics` widget (`data`: the bridge CSV; `finance`: period, `sm_expense`,
+`net_burn`, `gross_margin_pct`, `revenue`, `free_cash_flow`, any of which may be missing) is drawn
+as a table of net new ARR, SaaS quick ratio, magic number, CAC payback, burn multiple and Rule of
+40 for the last period (or `selected`). Each row states the formula variant and window it uses:
+magic number is the ARR version with S&M lagged one period; CAC payback is prior-period S&M ÷ (net
+new ARR × gross margin) × 12; burn multiple is "not defined" when net new ARR is zero or negative;
+Rule of 40 is ARR growth plus free-cash-flow margin over the same trailing 12 months. A metric
+whose inputs are missing says which.
 
 Rates: give an hbar or column `low`, `high` and `n` columns and each bar gets its 95% interval
 whisker, the tooltip reads "62% (95% CI 51–72%, n=48)" and under 30 it says "small sample". When
@@ -85,7 +106,8 @@ bad formats and impossible positions all come back as one JSON error, exit 1.
 | One number against a target | `counter`, `bullet` | value, target |
 | The headline numbers, each against its target | `kpi` (up to 5 tiles in the top row) | value, target, explains |
 | Will we hit the number this quarter? | `pacing` | x (date), y, tiers, target |
-| Where did ARR come from and go? | `arr_bridge` | start, new, expansion, contraction, churn, end |
+| Where did ARR come from and go? | `arr_bridge` | start, new, expansion, contraction, churn, end, window, retention |
+| Is growth efficient? | `board_metrics` | bridge data, finance |
 | How did one account become a customer? | `journey` | touchpoints file, milestones |
 | Which stage of the cycle is slowest? | `stage_durations` | touchpoints file, milestones |
 | A forecast with low and high | `range` | low, point, high, target |
@@ -170,6 +192,8 @@ stage durations are HTML only and export as text widgets that say so.
 - Brand colours go through `scripts/palette_check.py`; a failing theme is refused with the
   failing pair named.
 - Label every default with its source tag, as in `references/method.md`.
+- Every rate shown against a target or a benchmark says its window, and the two share it. A
+  quarter's NRR is not read against an annual benchmark.
 
 ## Anti-patterns
 
@@ -181,6 +205,26 @@ stage durations are HTML only and export as text widgets that say so.
 - A takeaway that restates the chart title.
 - Summing rates or scores into "Other".
 - Shipping without opening the page at phone width.
+
+## Grounded in
+
+- [Net revenue retention](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/net-revenue-retention.md)
+- [Gross revenue retention](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/gross-revenue-retention.md)
+- [ARR bridge](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/arr-bridge.md)
+- [Burn multiple](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/burn-multiple.md) (with magic number, CAC payback and Rule of 40, cited in `references/sources.md`)
+- [Conflicting metric definitions](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/conflicting-metric-definitions.md)
+- [Reporting and dashboards](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/reporting-dashboards.md)
+
+## Lenses
+
+- **Usage-based or hybrid pricing:** if usage is annualised into ARR, say over how many days in the
+  tile's `definition` (public companies use 30 to 90 days, and short windows swing more). The bridge
+  has no usage line yet: put usage in expansion and contraction and say so in a note.
+- **PLG or monthly plans:** give the bridge monthly periods (`2026-11`); the trailing window is then
+  the last 12 months.
+- **A team that watches one quarter:** `window: period` on the bridge and `window: quarter` on the
+  tile and its target; the page labels it "not annualised" and never compares it with an annual
+  benchmark.
 
 ## References
 

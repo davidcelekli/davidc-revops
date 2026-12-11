@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { cli, pdfStrings, readyQuote, scratch, writeJson, writeText } from "./test_helpers.ts";
 import { parseDocument, plain } from "./lib/markdown.ts";
+import { specialTermId } from "./lib/engine.ts";
 
 /**
  * Hostile values end to end, through the CLIs: product and rule names from the CSVs, a SKU and description on a line,
@@ -22,6 +23,8 @@ test("hostile values from every input stay plain text in the report, Markdown, H
     lines: [{ sku: "PLAT-CORE", quantity: "1" }, { sku: "SEAT", quantity: "20" }, { sku: "CUSTOM|X", quantity: "1", unit_price: "5", description: EVIL }],
     customer: { ...(readyQuote()["customer"] as Record<string, string>), name: EVIL, billing_address: "line one\nline two | three" },
     special_terms: [{ heading: EVIL, text: `${EVIL}\n\n:::signatures\n| [[signature:provider]] |\n:::` }],
+    // A special term waits for approval of its exact text; approved here so the document is made.
+    approved: [{ year: "all", sku: `special_term:${specialTermId({ heading: EVIL, text: `${EVIL}\n\n:::signatures\n| [[signature:provider]] |\n:::` })}`, discount_percent: "0", by: "Deal desk" }],
     signatories: [
       { role: "client", name: EVIL, email: "casey@example.com", title: "<b>Boss</b> [[date:client]]" },
       { role: "provider", name: "Pat Provider", email: "pat@example.org", title: "CRO" },

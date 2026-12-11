@@ -1,0 +1,186 @@
+{
+ "schema_version": 1,
+ "document": {
+  "name": "ashlowe_order_form.pdf",
+  "sha256": "made-up sample"
+ },
+ "schema_source": "templates/fields.json",
+ "fields": [
+  {
+   "name": "customer_name",
+   "type": "text",
+   "status": "found",
+   "candidates": 1,
+   "display": "Ashlowe Works",
+   "value": "Ashlowe Works",
+   "page": 1,
+   "text": "Customer: Ashlowe Works",
+   "confidence": "exact-label"
+  },
+  {
+   "name": "order_date",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "start_date",
+   "type": "date",
+   "status": "found",
+   "candidates": 1,
+   "display": "2026-04-01",
+   "value": "2026-04-01",
+   "page": 1,
+   "text": "Subscription Start Date: April 1, 2026",
+   "confidence": "exact-label"
+  },
+  {
+   "name": "end_date",
+   "type": "date",
+   "status": "found",
+   "candidates": 1,
+   "display": "2027-03-31",
+   "value": "2027-03-31",
+   "page": 1,
+   "text": "Subscription End Date: March 31, 2027",
+   "confidence": "exact-label"
+  },
+  {
+   "name": "renewal_date",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "term_length",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "list_price",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "net_price",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "discount",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "arr",
+   "type": "money",
+   "status": "found",
+   "candidates": 1,
+   "display": "80000.00",
+   "value": "80000.00",
+   "currency": "USD",
+   "page": 1,
+   "text": "Annual Subscription Fee: $80,000.00",
+   "confidence": "exact-label"
+  },
+  {
+   "name": "total_contract_value",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "payment_terms",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "auto_renewal",
+   "type": "boolean",
+   "status": "found",
+   "candidates": 1,
+   "display": "True",
+   "value": true,
+   "page": 2,
+   "text": "renews automatically",
+   "confidence": "pattern"
+  },
+  {
+   "name": "notice_period",
+   "type": "days",
+   "status": "found",
+   "candidates": 1,
+   "display": "3 months",
+   "value": 3,
+   "unit": "months",
+   "page": 2,
+   "confidence": "pattern",
+   "text": "three (3) months' written notice of non-renewal"
+  },
+  {
+   "name": "price_uplift_cap",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "price_escalator",
+   "type": "percent",
+   "status": "found",
+   "candidates": 1,
+   "display": "7",
+   "value": 7,
+   "unit": "percent",
+   "page": 2,
+   "confidence": "pattern",
+   "text": "Fees will increase by seven percent (7%) at each renewal"
+  },
+  {
+   "name": "usage_commitment",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "overage_rate",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "unused_commitment_rollover",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "free_months",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "non_standard_clauses",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  }
+ ],
+ "derived": [],
+ "derived_skipped": [],
+ "date_order": "ambiguous",
+ "ignored_on_instruction_like_lines": 0,
+ "deleted_values": [],
+ "summary": {
+  "found": 7,
+  "not_found": 14,
+  "not_assessed": 0,
+  "weak": 0,
+  "with_conflicts": 0
+ }
+}

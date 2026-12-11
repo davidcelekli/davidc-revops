@@ -1,7 +1,8 @@
 # Method: checks, rules, defaults and limits
 
 Source labels: [research], [practitioner], [company], [vendor] or [pack default], as defined in
-`../../revops-icp-scoring/references/method.md`. Every threshold can be changed in the config JSON.
+`../../revops-icp-scoring/references/method.md`, plus [survey] (a published survey), [filing] (a public
+company's filing) and [standard] (a published standard or reference spec). Every threshold can be changed in the config JSON.
 
 ## Config file
 
@@ -80,11 +81,34 @@ Checked in this order; the first that applies decides.
 6. The value **matches** (rule below):
    - and the source holds the claim's period, or the claim names none: **TRUE**;
    - but a JSON source holds another period: **PARTIAL** ("true for 2026-Q4, not 2027-Q1");
-   - but the source can't say which period it covers (no `period_column` or `period_path`): **PARTIAL**.
+   - but the source can't say which period it covers (no `period_column` or `period_path`): **PARTIAL**;
+   - but the metric (or its target: "NRR target", "NRR goal", "NRR benchmark") has an agreed window and
+     the data is on another one, or states none: **PARTIAL** ("it is a quarter figure and net revenue
+     retention is defined over the trailing 12 months"). The window is read from a `window` column in
+     the rows the claim reads (all must agree), a `window` key in a JSON output, or `"window"` in the
+     source. Windows are compared after normalising ("TTM", "LTM", "trailing twelve months", "annual"
+     are one; "quarterly" and "quarter" are one).
 7. No match: a JSON source for another period is **UNVERIFIED** ("supply data for 2027-Q1"). A file source
    is recomputed for the previous and next period and the same period a year earlier (previous/next
    year for a year claim); a match there is **PARTIAL** naming that period. Otherwise **FALSE**, with the
    recomputed value written at the document's precision.
+
+### Definitions [wiki metric pages; see sources.md]
+
+| Metric (aliases) | Formula | Window |
+|---|---|---|
+| net revenue retention (NRR, net retention, net dollar retention, NDR) | recurring revenue now from the customers paying 12 months ago ÷ their recurring revenue then; customers who joined in the window left out | trailing 12 months |
+| gross revenue retention (GRR, gross retention, GDR) | the same cohort, each customer capped at its starting amount | trailing 12 months |
+| net new ARR | new + expansion − contraction − churned = ending − starting ARR | any (stated) |
+| magic number | net new ARR ÷ prior-period S&M (ARR version) | any |
+| burn multiple | net burn ÷ net new ARR, same period; undefined at or below zero | any |
+| CAC payback | prior-period S&M ÷ (net new ARR × gross margin) × 12 months | any |
+| Rule of 40 | ARR growth % + FCF margin %, same trailing 12 months | any |
+| SaaS quick ratio | (new + expansion) ÷ (contraction + churn) | any |
+
+`--definitions definitions.json` adds metrics or overrides these (matched by name or alias). Conflicts
+are grouped by the definition's name, so "NRR 105%" and "net revenue retention 102.5%" for one quarter
+are one metric stated twice. `claim_check.md` lists claimed metrics with no definition.
 
 ### Matching: rounding and tolerance
 
@@ -146,7 +170,7 @@ same source specs as above, with the claim's period taken from the source (never
 | Headline numbers vs target | bookings won to date vs target and share (pipeline `coverage.current`); stage-weighted forecast vs target; ARR end, net new ARR and NRR vs `revenue_targets.csv` |
 | Bookings and pipeline | open pipeline and to-go coverage vs own-conversion coverage; next quarter's pipeline, target, coverage and gap; win rate with its 95% interval and n; ICP top-tier count; the ARR bridge for the quarter as a footing table |
 | Forecast range | the commit to best case scenario range; stage-weighted and rep call; category-weighted and historical conversion (not in the board deck); simulated P10 to P90 with the number of runs; commit close rate with interval and n vs the goal |
-| Retention and renewals | NRR and GRR vs targets, logos churned as a count of logos at the start (no rate: the file gives no interval), ARR lost or contracting this quarter (`revenue_at_risk.csv`); with `--renewals`, open renewal contracts, renewals past their notice window and accounts at risk (`renewals_summary.json`: `open`, `traps.missed_window`, `at_risk`), else "not supplied" and a data gap |
+| Retention and renewals | NRR and GRR vs targets, named with their window ("over the trailing year to 2026-Q4", "for 2026-Q4 alone"; no digits, so the window words are not a number), and only when `revenue_retention.csv` has a `window` column (else left out with a data gap); logos churned as a count of logos at the start (no rate: the file gives no interval), ARR lost or contracting this quarter (`revenue_at_risk.csv`); with `--renewals`, open renewal contracts, renewals past their notice window and accounts at risk (`renewals_summary.json`: `open`, `traps.missed_window`, `at_risk`), else "not supplied" and a data gap |
 | Risks | aged and pushed deals, pipeline source concentration, deal desk approvals, price errors and weighted discount, data audit issues, territory segments to rebalance |
 | Asks and decisions | commentary asks (decision, owner, date) |
 

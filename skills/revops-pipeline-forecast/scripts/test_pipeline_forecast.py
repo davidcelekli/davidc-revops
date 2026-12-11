@@ -194,10 +194,11 @@ class Aging(unittest.TestCase):
 
 
 class Slippage(unittest.TestCase):
-    def test_three_weeks(self):
+    def test_three_weeks_in_the_same_month_is_not_a_push(self):
+        # the threshold is 30 days or a later month (Gong, as the wiki reads it); see test_wiki_fixes.Pushes
         s = m.slip(D(2026, 12, 1), D(2026, 12, 22), 1, CFG, 1)
         self.assertEqual(s["days"], 21)
-        self.assertTrue(s["flagged"])
+        self.assertFalse(s["flagged"])
         self.assertFalse(s["out_of_quarter"])
 
     def test_out_of_quarter(self):
@@ -486,7 +487,9 @@ class EdgeCases(unittest.TestCase):
         self.assertTrue(s["slippage"]["basis"].startswith("dated"))
         self.assertEqual(s["slippage"]["dated_deals"], 3)           # C1, C2 from snapshots, C4 from history
         self.assertEqual(s["slippage"]["out_of_quarter"], 2)        # C2 (first set 2026-11-15) and C4
-        self.assertIn("category at last snapshot", s["commit_quality"]["source"])
+        # commit at the week-3 snapshot of each past quarter, won by quarter end (test_wiki_fixes.CommitFromSnapshot)
+        self.assertIn("week-3 snapshot", s["commit_quality"]["source"])
+        self.assertEqual(s["commit_quality"]["basis"], "snapshot")
 
     def test_bad_config_value_exits_1(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -605,9 +608,10 @@ class ReviewExitStages(unittest.TestCase):
     """Finding 2: lost-type stage names are closed, never mid-funnel or open pipeline."""
 
     def test_status_words(self):
-        for st in ("Dead", "Cancelled", "Not won", "Won't pursue", "Disqualified"):
+        for st in ("Dead", "Cancelled", "Not won", "Won't pursue"):
             self.assertEqual(m.norm_status(st, "", "")[0], "lost", st)
-        self.assertEqual(m.norm_status("", "Disqualified", ""), ("lost", False, True))
+        # an exclusion, not a loss (GitLab's stage design; see test_wiki_fixes.Exclusions)
+        self.assertEqual(m.norm_status("", "Disqualified", ""), ("excluded", False, True))
         self.assertEqual(m.norm_status("", "Closed - No Decision", ""), ("lost", True, True))
         self.assertEqual(m.norm_status("", "Dead", ""), ("lost", False, True))
         self.assertEqual(m.norm_status("Closed Won", "", ""), ("won", False, True))
@@ -627,12 +631,12 @@ class ReviewExitStages(unittest.TestCase):
         self.assertEqual(rc, 0, out)
         self.assertEqual(s["coverage"]["current"]["open_pipeline"], 500)
 
-    def test_disqualified_is_not_a_funnel_stage(self):
+    def test_dead_is_not_a_funnel_stage(self):
         deals, hist = [], []
         for i in range(20):
-            deals.append(opp(f"L{i}", 100, "Disqualified", "2026-01-01", "2026-03-01", status="lost"))
+            deals.append(opp(f"L{i}", 100, "Dead", "2026-01-01", "2026-03-01", status="lost"))
             hist += [{"opportunity_id": f"L{i}", "stage": "Discovery", "entered_date": "2026-01-01"},
-                     {"opportunity_id": f"L{i}", "stage": "Disqualified", "entered_date": "2026-02-01"}]
+                     {"opportunity_id": f"L{i}", "stage": "Dead", "entered_date": "2026-02-01"}]
         for i in range(10):
             deals.append(opp(f"W{i}", 100, "Closed Won", "2026-01-01", "2026-03-01", status="won"))
             hist += [{"opportunity_id": f"W{i}", "stage": st, "entered_date": d}
@@ -1139,14 +1143,16 @@ class AddCallTrajectory(unittest.TestCase):
         self.assertTrue(r1["late_moving"])
         self.assertFalse(rows["R2"]["late_moving"])        # only two calls
 
-    def test_accuracy_still_uses_latest(self):
+    def test_accuracy_uses_the_week_3_call(self):
+        """Accuracy is judged on the early call, not the last one (Balderton; see test_wiki_fixes.EarlyCallAccuracy)."""
         calls = [{"owner": "R1", "period": "2026-Q3", "call_date": c, "forecast": f}
                  for c, f in (("2026-07-03", 1500), ("2026-08-10", 1300), ("2026-09-20", 1000))]
         deals = [opp("W", 1000, "Closed Won", "2026-01-01", "2026-08-10", status="won", owner="R1")]
         with tempfile.TemporaryDirectory() as tmp:
             rc, s, report, out = run_case(tmp, deals, extra={"--forecast-calls": calls})
         self.assertEqual(rc, 0, out)
-        self.assertEqual(s["accuracy"]["reps"][0]["bias"], 0)
+        self.assertEqual(s["accuracy"]["reps"][0]["bias"], 0.5)
+        self.assertEqual(s["accuracy"]["latest_call"]["team_bias"], 0)
         self.assertTrue(s["call_trajectory"][0]["late_moving"])
         self.assertIn("late-moving forecast", report)
 
@@ -1513,10 +1519,26 @@ class EndToEnd(unittest.TestCase):
         self.assertEqual(len(self.s["stage_design"]["skipped_stages"]), 1)
 
     def test_commit_close_rate_under_goal(self):
+        """With snapshots, commit is measured from the week-3 snapshot: the sample's week-3 commit deals mostly
+        close that quarter. Without snapshots, the closed-only rate is the planted weak one and is labelled as
+        running high, because it never sees a pushed deal."""
         cq = self.s["commit_quality"]
-        self.assertLess(cq["rate"], 0.8)
-        self.assertGreaterEqual(cq["n"], 100)
-        self.assertTrue(any("commit deals" in r["reasons"].lower() for r in self.risks))
+        self.assertEqual(cq["basis"], "snapshot")
+        self.assertEqual((cq["n"], cq["won"], cq["lost"], cq["pushed"]), (45, 43, 2, 0))
+        self.assertFalse(cq["below_goal"])
+        with tempfile.TemporaryDirectory() as out:
+            p = run_cli("--opportunities", os.path.join(SAMPLE, "pipeline_opportunities.csv"),
+                        "--targets", os.path.join(SAMPLE, "pipeline_targets.csv"), "--as-of", "2026-11-30", "--out", out)
+            self.assertEqual(p.returncode, 0, p.stderr + p.stdout)
+            with open(os.path.join(out, "pipeline_summary.json")) as fh:
+                closed_only = json.load(fh)["commit_quality"]
+            with open(os.path.join(out, "deal_risks.csv"), newline="") as fh:
+                risks = list(csv.DictReader(fh))
+        self.assertEqual(closed_only["basis"], "closed deals")
+        self.assertIn("runs high", closed_only["source"])
+        self.assertLess(closed_only["rate"], 0.8)
+        self.assertGreaterEqual(closed_only["n"], 100)
+        self.assertTrue(any("commit deals" in r["reasons"].lower() for r in risks))
 
     def test_next_quarter_gap(self):
         nq = self.s["coverage"]["next"]

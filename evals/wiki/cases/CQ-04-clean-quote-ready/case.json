@@ -1,0 +1,6 @@
+{
+ "id": "CQ-04-clean-quote-ready",
+ "skill": "revops-cpq",
+ "title": "Catalogue lines at 10% (inside the rep's limit), standard terms, every value filled",
+ "command": "{node} {skill}/scripts/price.ts --catalogue {input}/products.csv --rules {input}/price_rules.csv --quote {input}/quote.json --out {out}"
+}

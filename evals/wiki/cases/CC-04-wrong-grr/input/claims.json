@@ -1,0 +1,19 @@
+{
+ "claims": [
+  {
+   "id": "grr",
+   "text": "Gross revenue retention held at 97% over the trailing 12 months to 2026-Q3.",
+   "metric": "gross revenue retention",
+   "value": "97%",
+   "unit": "percent",
+   "period": "2026-Q3",
+   "segment": "",
+   "source": {
+    "file": "retention.csv",
+    "period_column": "quarter",
+    "agg": "value",
+    "measure": "grr_pct"
+   }
+  }
+ ]
+}

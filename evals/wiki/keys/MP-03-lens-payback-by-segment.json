@@ -1,0 +1,45 @@
+{
+ "id": "MP-03-lens-payback-by-segment",
+ "skill": "revops-marketing-performance",
+ "kind": "lens",
+ "polarity": "flag",
+ "expected": "SMB payback = 255,000 S&M (previous quarter) / (225,000 new ARR x 0.8) x 12 = 17.0 months, over the 12-month SMB target: flagged. Enterprise = 300,000 / 180,000 x 12 = 20.0 months, inside the 24-month enterprise target: not flagged.",
+ "derivation": "metrics/cac-payback-period.md, Formula: 'previous-quarter S&M / (net new ARR in the quarter x gross margin) x 12' [^cjcomps]; survey version on new-customer ARR [^bmkr]; 'Payback is computed on gross profit' [^sacksm]; Benchmarks: 'under 12 months SMB, 18 mid-market, 24 enterprise' [^bvp100: Bessemer, 'Scaling to $100 Million']; 'reported by segment against the segment's target' [^bvp100].",
+ "wiki": [
+  {
+   "page": "metrics/cac-payback-period.md",
+   "sources": [
+    "bvp100",
+    "sacksm",
+    "bmkr"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "cac_payback.csv",
+   "regex": "(?m)^(?=[^\\n]*smb)(?=[^\\n]*\\b17(\\.0+)?\\b)[^\\n]*$",
+   "op": "present"
+  },
+  {
+   "type": "text",
+   "file": "cac_payback.csv",
+   "regex": "(?m)^(?=[^\\n]*enterprise)(?=[^\\n]*\\b20(\\.0+)?\\b)[^\\n]*$",
+   "op": "present"
+  },
+  {
+   "type": "json",
+   "file": "marketing_summary.json",
+   "path": "findings",
+   "op": "contains",
+   "value": "smb"
+  }
+ ]
+}

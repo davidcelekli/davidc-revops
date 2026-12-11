@@ -36,7 +36,7 @@ Written by `tools/check_eval_data.py`. Each planted finding from the answer keys
 | `brackenfold-DD-recon-latestart` | revops-deal-desk | PASS | 1/1 found in deal-desk/reconciliation_exceptions.csv |
 | `brackenfold-DD-recon-missinguplift` | revops-deal-desk | PASS | 1/1 found in deal-desk/reconciliation_exceptions.csv |
 | `brackenfold-DD-recon-overbill` | revops-deal-desk | PASS | 1/1 found in deal-desk/reconciliation_exceptions.csv |
-| `brackenfold-DD-usagespike` | revops-deal-desk | PASS | 3/3 found in deal-desk/reconciliation_exceptions.csv |
+| `brackenfold-DD-usagespike` | revops-deal-desk | PASS | 3/3 found in deal-desk/reconciliation_exceptions.csv / none present |
 | `brackenfold-TR-overloaded` | revops-territories | PASS | 1/1 found in territories/balance_scorecard.csv / 1/1 found in territories/moves.csv |
 | `brackenfold-TR-ramping` | revops-territories | PASS | 1/1 found in territories/balance_scorecard.csv |
 | `brackenfold-TR-concentrated` | revops-territories | PASS | 1/1 found in territories/balance_scorecard.csv |
@@ -54,8 +54,8 @@ Written by `tools/check_eval_data.py`. Each planted finding from the answer keys
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
-- data audit issue counts: account_hierarchy 2, bounced_email 1, duplicate_account 8, duplicate_contact 4, duplicate_deal 2, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, orphan 1, repeat_pushes 6, role_mailbox 1, stale_deal 32, unused_field 1
-- pipeline deal risks: 46 deals, 8 of them planted
+- data audit issue counts: account_hierarchy 2, bounced_email 1, duplicate_account 8, duplicate_contact 4, duplicate_deal 2, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, orphan 1, repeat_pushes 6, role_mailbox 1, stale_deal 33, unused_field 1
+- pipeline deal risks: 39 deals, 8 of them planted
 - deal desk rule counts: non_standard_terms 2
 - reconciliation exceptions: 7, 7 on planted deals
 - ICP prospect tiers: {"Tier 1": 31, "Tier 2": 66, "Tier 3": 79, "Enrich first": 4}
@@ -90,7 +90,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `corvaneth-DA-probdip` | revops-data-audit | PASS | 1 matching rows in data-audit/issues.csv |
 | `corvaneth-DA-dupdomain` | revops-data-audit | PASS | 2/2 pairs grouped |
 | `corvaneth-DA-dupname` | revops-data-audit | PASS | 2/2 pairs grouped |
-| `corvaneth-DA-childowner` | revops-data-audit | PASS | 1/1 found in data-audit/issues.csv |
+| `corvaneth-DA-childowner` | revops-data-audit | PASS | none present |
 | `corvaneth-DA-invalid_email` | revops-data-audit | PASS | 1/1 found in data-audit/issues.csv |
 | `corvaneth-DA-role_mailbox` | revops-data-audit | PASS | 1/1 found in data-audit/issues.csv |
 | `corvaneth-DA-junk_record` | revops-data-audit | PASS | 1/1 found in data-audit/issues.csv |
@@ -126,7 +126,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
-- data audit issue counts: account_hierarchy 1, bounced_email 1, duplicate_account 8, duplicate_contact 4, duplicate_deal 2, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, lost_without_reason 79, no_next_step 3, orphan 8, past_close_date 3, picklist_sprawl 7, repeat_pushes 7, required_field_blank 2, role_mailbox 1, stage_design 4, stale_deal 18, unused_field 3
+- data audit issue counts: bounced_email 1, duplicate_account 8, duplicate_contact 4, duplicate_deal 2, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, lost_without_reason 79, no_next_step 3, orphan 8, past_close_date 3, picklist_sprawl 7, repeat_pushes 7, required_field_blank 2, role_mailbox 1, stage_design 4, stale_deal 20, unused_field 3
 - pipeline deal risks: 40 deals, 16 of them planted
 - deal desk rule counts: non_standard_terms 1, under_approved 3
 - reconciliation exceptions: 4, 4 on planted deals
@@ -179,7 +179,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
-- data audit issue counts: bounced_email 1, duplicate_account 10, duplicate_contact 4, duplicate_deal 2, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, orphan 1, picklist_sprawl 129, repeat_pushes 3, role_mailbox 1, stale_deal 12, unused_field 3
+- data audit issue counts: bounced_email 1, duplicate_account 10, duplicate_contact 4, duplicate_deal 2, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, orphan 1, picklist_sprawl 129, repeat_pushes 3, role_mailbox 1, stale_deal 17, unused_field 3
 - pipeline deal risks: 13 deals, 8 of them planted
 - deal desk rule counts: non_standard_terms 3, under_approved 3
 - reconciliation exceptions: 4, 4 on planted deals
@@ -232,7 +232,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `quillmesh-DD-recon-latestart` | revops-deal-desk | PASS | 1/1 found in deal-desk/reconciliation_exceptions.csv |
 | `quillmesh-DD-recon-missinguplift` | revops-deal-desk | PASS | 1/1 found in deal-desk/reconciliation_exceptions.csv |
 | `quillmesh-DD-recon-overbill` | revops-deal-desk | PASS | 1/1 found in deal-desk/reconciliation_exceptions.csv |
-| `quillmesh-DD-usagespike` | revops-deal-desk | PASS | 4/4 found in deal-desk/reconciliation_exceptions.csv |
+| `quillmesh-DD-usagespike` | revops-deal-desk | PASS | 4/4 found in deal-desk/reconciliation_exceptions.csv / none present |
 | `quillmesh-PF-latemover` | revops-pipeline-forecast | PASS | late_moving = [true, true, true, true, true, true] |
 | `quillmesh-DB-pipeline` | revops-dashboards | PASS | revops-dashboards exit code 0 / dashboard/dashboard.html written |
 | `quillmesh-CPQ-ready` | revops-cpq | PASS | status = ready; approvals pending: 0; problems: [] |
@@ -240,8 +240,8 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
-- data audit issue counts: bounced_email 1, duplicate_account 18, duplicate_contact 4, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, orphan 1, picklist_sprawl 112, repeat_pushes 4, required_field_blank 3, role_mailbox 1, stale_deal 17, unused_field 2, zero_amount 3
-- pipeline deal risks: 23 deals, 12 of them planted
+- data audit issue counts: bounced_email 1, duplicate_account 18, duplicate_contact 4, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, orphan 1, picklist_sprawl 112, repeat_pushes 4, required_field_blank 3, role_mailbox 1, stale_deal 23, unused_field 2, zero_amount 3
+- pipeline deal risks: 24 deals, 12 of them planted
 - deal desk rule counts: non_standard_terms 3
 - reconciliation exceptions: 9, 9 on planted deals
 - ICP prospect tiers: {"Tier 1": 40, "Tier 2": 33, "Tier 3": 135, "Enrich first": 6, "Check record": 6, "Excluded": 1}
@@ -292,7 +292,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
-- data audit issue counts: bounced_email 1, duplicate_account 10, duplicate_contact 4, duplicate_id 1, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, lost_without_reason 37, orphan 5, past_close_date 4, picklist_sprawl 9, required_field_blank 2, role_mailbox 1, stage_design 1, stale_deal 3, unused_field 3, zero_amount 2
+- data audit issue counts: bounced_email 1, duplicate_account 10, duplicate_contact 4, duplicate_id 1, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, lost_without_reason 37, orphan 5, past_close_date 4, picklist_sprawl 9, required_field_blank 2, role_mailbox 1, stage_design 1, stale_deal 8, unused_field 3, zero_amount 2
 - pipeline deal risks: 9 deals, 7 of them planted
 - deal desk rule counts: non_standard_terms 2
 - reconciliation exceptions: 3, 3 on planted deals
@@ -322,7 +322,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | `tallowfin-PF-pastclose` | revops-pipeline-forecast | PASS | 4/4 found in pipeline/deal_risks.csv / hygiene.open_past_close = 4 |
 | `tallowfin-DA-pastclose` | revops-data-audit | PASS | 4/4 found in data-audit/issues.csv |
 | `tallowfin-PF-quietcommit` | revops-pipeline-forecast | PASS | 4/4 found in pipeline/deal_risks.csv |
-| `tallowfin-PF-commit` | revops-pipeline-forecast | PASS | commit_quality.below_goal = true / commit_quality.rate = 0.45248868778280543 |
+| `tallowfin-PF-commit` | revops-pipeline-forecast | PASS | commit_quality.below_goal = true / commit_quality.rate = 0.5671641791044776 |
 | `tallowfin-DA-dupdomain` | revops-data-audit | PASS | 3/3 pairs grouped |
 | `tallowfin-DA-review` | revops-data-audit | PASS | 1/2 found in data-audit/merge_proposals.csv; missing A9475 (not in file) |
 | `tallowfin-DA-hiergap` | revops-data-audit | PASS | 2/2 found in data-audit/issues.csv / not in any merge group |
@@ -374,7 +374,7 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 
 Unplanted findings the skills also reported (natural noise in the simulated CRM, not errors):
 
-- data audit issue counts: account_hierarchy 2, bounced_email 1, duplicate_account 8, duplicate_contact 4, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, lost_without_reason 138, no_next_step 5, orphan 1, past_close_date 4, repeat_pushes 10, role_mailbox 1, stage_design 1, stale_deal 38, unused_field 1
+- data audit issue counts: account_hierarchy 2, bounced_email 1, duplicate_account 8, duplicate_contact 4, email_domain_mismatch 1, field_ownership 1, inactive_contact 1, invalid_email 1, junk_record 1, lost_without_reason 138, no_next_step 5, orphan 1, past_close_date 4, repeat_pushes 10, role_mailbox 1, stage_design 1, stale_deal 41, unused_field 1
 - pipeline deal risks: 61 deals, 23 of them planted
 - deal desk rule counts: approver_unrecognised 2, effective_discount_tier 2, no_discount_expiry 61, non_standard_terms 22, price_errors 5, under_approved 8
 - reconciliation exceptions: 4, 4 on planted deals

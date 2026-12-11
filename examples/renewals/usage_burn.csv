@@ -1,0 +1,4 @@
+contract_id,account,owner,renewal_date,currency,pricing,commitment,consumed,consumed_pct,term_elapsed_pct,burn_ratio,daily_rate,projected_run_out,flag,what
+R-1025,Brookvale Data,Chloe Park,2027-03-31,USD,usage commitment,120000,96000.0,80.0,67.0,1.19,395.6,2027-01-30,Early renewal,"burn ratio 1.19; at the last 3 months' pace the commitment runs out 2027-01-30, 60 days before the renewal: open an early renewal with a bigger commitment before it runs out"
+R-1026,Tarnby Labs,Dev Mehta,2027-01-31,USD,usage commitment,90000,30000.0,33.3,83.2,0.4,98.9,2028-07-29,Slow burn,"burn ratio 0.4: about 60% of the commitment may go unused; plan adoption now, the renewal may shrink (check rollover terms)"
+R-1027,Dellowmere Metering,Ana Ruiz,2027-04-30,USD,pay as you go,not found (blank in contracts.csv),,,,,,,Pay as you go,no commitment to burn: watch the consumption trend; the last 3 months are +0% on the 3 before

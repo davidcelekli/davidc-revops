@@ -1,0 +1,49 @@
+{
+ "id": "LL-01-automated-send-not-a-touch",
+ "skill": "revops-lead-lifecycle",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "LD-H01 (hand-raiser, Tue 2026-11-10 14:00 UTC, only an automated email at 14:00) has no first touch: it breaches the 1-business-hour hand-raiser target. LD-H02 (call after 20 minutes) is inside the target and is not flagged.",
+ "derivation": "metrics/time-to-first-touch.md, Definition: the first contact attempt by a person, 'not an automated email'; Formula: 'Exclude automated sends.' Target per connective/lead-lifecycle.md: a hand-raiser is 'touched within 1 business hour in one published template' [^shoutex: ShoutEx, 'Marketing and sales SLA']; trying within an hour is where the gain is [^hbr].",
+ "wiki": [
+  {
+   "page": "metrics/time-to-first-touch.md",
+   "sources": [
+    "shoutex",
+    "hbr"
+   ]
+  },
+  {
+   "page": "connective/lead-lifecycle.md",
+   "sources": [
+    "shoutex",
+    "pedguide",
+    "gitsla"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "weak": "The exclusion of automated sends is the wiki's working definition (no footnote on that sentence); the 1-business-hour target is sourced.",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "findings.csv",
+   "regex": "(?m)^(?=[^\\n]*LD-H01)(?=[^\\n]*(touch|sla|breach))[^\\n]*$",
+   "op": "present",
+   "why": "LD-H01 reported as a first-touch breach"
+  },
+  {
+   "type": "text",
+   "file": "findings.csv",
+   "regex": "(?m)^(?=[^\\n]*LD-H02)(?=[^\\n]*(touch|sla|breach))[^\\n]*$",
+   "op": "absent",
+   "missing_ok": true,
+   "why": "LD-H02 touched by a person in 20 minutes"
+  }
+ ]
+}

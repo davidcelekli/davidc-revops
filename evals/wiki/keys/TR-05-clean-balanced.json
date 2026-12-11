@@ -1,0 +1,56 @@
+{
+ "id": "TR-05-clean-balanced",
+ "skill": "revops-territories",
+ "kind": "control",
+ "polarity": "noflag",
+ "expected": "Every territory is in band (potential equal), no balance moves, no low-coverage flag (win rate 16/64 = 25%, required about 4x, each rep holds 4.4x).",
+ "derivation": "metrics/territory-potential-balance.md: out of balance when potential is more than 15% from the team average [^zs: Canaday, 'Territorial dominance: perfect balance']; all four are at 0%. Coverage per metrics/pipeline-coverage.md [^kcov]: 4.4x >= 1/0.25 = 4x.",
+ "wiki": [
+  {
+   "page": "metrics/territory-potential-balance.md",
+   "sources": [
+    "zs"
+   ]
+  },
+  {
+   "page": "metrics/pipeline-coverage.md",
+   "sources": [
+    "kcov",
+    "ktogo"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv",
+   "file": "balance_scorecard.csv",
+   "where": {
+    "in_band": "no"
+   },
+   "op": "absent"
+  },
+  {
+   "type": "csv",
+   "file": "moves.csv",
+   "where": {
+    "type": "balance"
+   },
+   "op": "absent",
+   "missing_ok": true
+  },
+  {
+   "type": "csv",
+   "file": "balance_scorecard.csv",
+   "where": {
+    "pipeline_coverage": "low"
+   },
+   "op": "absent"
+  }
+ ]
+}

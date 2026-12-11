@@ -1,0 +1,205 @@
+# Method: formulas, defaults and sources
+
+Source labels as in the wiki: [research], [survey], [practitioner], [vendor], [filing], [operator] (the
+maintainer's anonymised interviews, via the wiki) and [pack default] (this pack's own choice, with no study behind
+its size). Where the wiki marks a claim `unsourced`, it is used here only as reasoning and is labelled so.
+Publisher, title, date and URL for each source are in `sources.md`. Every threshold can be changed in the config.
+
+## Config keys
+
+| Key | Default | What it does | Label and source |
+|---|---|---|---|
+| `plan_start` | first of the month after `--as-of` | first day of the plan year; "last year" is the 12 months before it | input |
+| `target` | null | bookings target for the plan year | input |
+| `currency` | most common in roster and bookings | the plan currency; other currencies are left out | input |
+| `quota_roles` | `["AE", "AM"]` | roles that carry a bookings quota | [pack default], the same as `revops-territories`; capacity by role: Kellogg [practitioner] |
+| `quota_types` | `["new", "expansion"]` | booking types counted toward quota, attainment and productivity | [operator] credit table: new business and upsell pay in full |
+| `ramp_months` | 6.2 | default linear ramp when none is measured | [survey] Bridge Group 2026, AE average |
+| `ramp_months_by_role` | `{"SDR": 3.0, "BDR": 3.0}` | default ramp per role | [survey] Bridge Group 2025, SDR average |
+| `expected_attainment` | null | only when no ramped rep's productivity can be measured: quota × this | input |
+| `attrition_by_role` | `{}` | overrides the measured yearly rate for a role | input |
+| `hire_lead_months` | 3 | months from approval to start for a planned hire | [practitioner] Kellogg, RevOps Impact: allow about three months to hire |
+| `backfill_lead_months` | 3 | months from a departure to the backfill's start | [practitioner] same three months; Kellogg: backfill time |
+| `planned_hires` | `[]` | approved hires: role, segment, approved date, count | input |
+| `hire_role` | `"AE"` | the role the hiring line is sized for | input |
+| `win_rate` | null | top-down opportunities needed = deals needed / win rate | input; never a fixed coverage multiple (wiki fixed-coverage-rule) |
+| `avg_deal_size` | null (mean new deal last year) | top-down deals needed = target / this | input |
+| `over_assignment_band` | `[0.0, 0.25]` | sum of quotas / target - 1 outside this is a finding | [pack default] edges. Below 0 quotas don't cover the target. 0.25 is the top of the 11-25% band 44% of companies sat in (Kellogg, one 2017 slide [practitioner]); about 20% typical (Kellogg [practitioner]); 15-20% [operator]; under 5% (Alexander Group [research]). The sources disagree; the report quotes all of them |
+| `quota_ote_bands` | SMB `[2.5, 3.5]`, Mid-market `[4, 5]`, Enterprise `[4, 5]` | quota / OTE outside the segment's band is a finding | [practitioner] Lemkin: about 3x SMB, 4-5x mid-market and enterprise; ±0.5 around "about 3x" is a [pack default]. Context: [survey] Bridge Group 2026 median 4.6; [practitioner] Skok: 5x+ |
+| `review_triggers` | `[0.30, 0.80]` | share of ramped reps at quota under 0.30 or over 0.80 is a finding | [practitioner] Cichelli: review under 30% on track or over 80% above quota |
+| `ramp_min_reps` | 3 | reps needed in a tenure quarter to measure the curve there | [pack default] |
+| `ramp_reached` | 0.9 | the curve share read as ramped | [pack default]; the wiki: the first quarter at about 100% (Kellogg [practitioner]) |
+| `ramp_quarters` | 6 | tenure quarters measured | [pack default] |
+| `min_reps_segment` | 3 | ramped reps a segment needs for its own productivity | [pack default] |
+| `seasonality_weights` | `[0.5, 0.3, 0.2]` | weights of past years, latest first | [operator] latest year weighted most; the sizes are a [pack default] |
+| `seasonality_tolerance_pts` | 5 | the plan's quarterly split vs weighted history, in points | [pack default] |
+| `quota_quarter_split` | null | the plan's split, e.g. `[25, 25, 25, 25]` | input |
+| `bunching_days` | 14 | "the last weeks" of each quarter | [pack default] |
+| `bunching_ratio` | 2.0 | flag when the last-weeks share is this many times an even spread | [pack default]; the signal is Larkin [research] and Guidewire [filing] |
+| `discount_gap_pts` | 5 | the finding adds "with deeper discounts" at this gap | [pack default]; Larkin [research] |
+| `spiff_max_weeks` | 4 | a SPIFF longer than this is a finding | [vendor] Forma.ai: typically 2-4 weeks |
+| `spiffs_per_year` | 3 | more SPIFFs than this is a review finding | [vendor] Forma.ai: about 2-3 a year |
+| `spiff_budget_share` | 0.10 | SPIFF cost above this share of the commission budget is a finding | [vendor] Forma.ai: 5-10% |
+| `clawback_days` | `[60, 120]` | a clawback window outside this is a review finding; none is a flag | [vendor] QuotaPath: most often 60-120 days; CaptivateIQ [vendor]: 6-12 months for subscriptions |
+| `double_credit_max` | 0.10 | double credit allowed or measured above this is a finding | [practitioner] Alexander Group: 10% or less as a starting point |
+| `accelerator_max` | 2.0 | a top accelerator above this multiple of the base rate is a finding | [pack default] edge. Battery [practitioner] gives 1.25/1.35/1.5x tiers; Larkin [research]: steep accelerators led to deal timing and discounting |
+| `potential_band` | 0.15 | quota share / potential share outside ±this is a review finding | [practitioner] ±15%, the same band as `revops-territories` uses for territory potential |
+| `early_stage_reps` | 5 | fewer quota reps in seat reads as early stage | [pack default] |
+| `small_sample` | 10 | fewer reps marks a distribution or an attrition rate as a small sample | [pack default] |
+
+Keys left out keep their defaults. `ramp_months_by_role`, `quota_ote_bands` and `attrition_by_role` merge with
+the defaults. An unknown key or a value of the wrong kind stops the run with a JSON error naming it (exit 1).
+
+## Reading the data
+
+- **Columns:** one column per field, chosen once per file: the config's `columns` first, then built-in names.
+- **Dates:** ISO, `YYYY-MM`, US, day-first and text dates; day/month order is decided once per file. A timestamp
+  keeps the calendar date written in it (`2026-12-31T23:30:00-08:00` is 2026-12-31): the export's local date
+  decides the period, never a UTC conversion.
+- **Numbers:** `.` decimal point, optional `,` thousands, a currency sign or code, a trailing `k` or `m`,
+  `(5,000)` as negative. A code or `€`/`£` in the cell names its currency. A bare `$` leaves it to the currency
+  column.
+- **Currency:** one plan currency. Bookings in another are left out and named with their total; reps whose quota
+  is in another currency are named. A quota and OTE in different currencies give no ratio.
+- **Segments:** SMB/small, mid/MM, enterprise/ent/strategic/major map to a quota-to-OTE band. Ambiguous words
+  ("Commercial", "Velocity", "Large") are not guessed: prep asks, and `quota_ote_bands` can name them.
+- **Roles:** role words map to AE, AM, SDR, BDR, SE or CSM, as in `revops-territories`. A blank or unknown role
+  is counted as quota-carrying and listed.
+- **Booking types:** new (new business, new logo), expansion (upsell, cross-sell, add-on), renewal, auto_renewal
+  (auto-renewal, evergreen), step_up (contracted step-up, escalator), self_serve (self-serve, PLG, online),
+  consumption (usage, overage), commit. A blank type is new. Others are counted toward nothing and listed.
+- **Duplicates:** a booking row identical in deal_id, rep, date, amount and type is counted once. A deal_id
+  credited to two reps is kept for both and measured as double credit. A repeated roster rep keeps the first row.
+- **Bad rows:** an end date before the start date drops the rep from every rep-level figure (listed). A booking
+  for someone not on the roster is kept out of rep figures (listed). A negative booking is netted as a reversal.
+
+## Formulas
+
+**Windows.** Plan year P = [plan_start, plan_start + 12 months). Last year W = [plan_start - 12 months,
+plan_start).
+
+**Ramped by.** start + ramp months × 30.44 days (whole days), the same as `revops-territories`.
+
+**Attainment** [wiki quota-attainment: Kellogg, Tunguz, Alexander Group]. Per rep: credited bookings of
+`quota_types` in W / quota (`prior_quota` if given, else `quota`). Included only if the role carries a bookings
+quota, ramped by ≤ start of W, and in seat to the end of W. Reported: count, share at 100%+, median, 25th and
+75th percentile (linear interpolation), mean (for contrast), and the share of credited bookings from the top 20%
+of reps (Ebsta and Pavilion: 14% of sellers produced 80% of revenue [vendor]).
+
+**Steady-state productivity** [Kellogg; Tunguz: median, not mean]. The median credited bookings in W of the
+reps in the attainment base, per role, and per role and segment where `min_reps_segment` such reps exist. With
+no bookings at all it is not measured (never 0). Fallback: median quota of the role × `expected_attainment`.
+
+**Ramp curve** [wiki rep-ramp-time; Kellogg].
+
+- **Who counts for tenure quarter q:** every rep of the role who started on or after the data start and was in
+  seat for that whole quarter, which ended before the plan start. The data start is the first of the month of
+  the first booking.
+- **share_q** = the median over them of (credited bookings in the quarter / the peer base for the same calendar
+  months).
+- **Peer base:** the median credited bookings, over those months, of reps in the same role who were ramped by
+  the quarter's start and in seat to its end. Segment peers are used where `min_reps_segment` exist. With no
+  such peers, or peers who booked nothing, it falls back to a quarter of the role-and-segment productivity.
+- **Measured ramp** = 3 × the first q with share ≥ `ramp_reached`, if every quarter up to it has `ramp_min_reps`.
+- **Capacity** uses the measured curve (the quarter's share, and 1 from the ramped quarter on), else the linear
+  default: min(1, months / ramp months).
+
+Reading each tenure quarter against peers over the same months is the pack's refinement [pack default], so a
+seasonal quarter or another segment's steady state doesn't distort the curve.
+
+The attainment base keeps the configured `ramp_months`, which avoids a loop: the curve's base depends on the
+attainment base. When the measured ramp is 3+ months longer, a review finding (QC-RAMP-1) tells the user to set
+`ramp_months` to it and rerun.
+
+**Attrition** [wiki seller-attrition-rate; Bridge Group]. Leavers in W / mean headcount at W's 12 month starts,
+per role; voluntary, involuntary and promotion counted apart (from `leave_type`).
+
+**Capacity** [wiki capacity-coverage; Kellogg RREs]. For each quota-role seat in seat at any point in P, at each
+month's mid-point m (the 15th):
+
+```
+contribution(m) = alive(m) × ramp_share(tenure at m) × productivity / 12
+alive           = (1 - a)^(1/12) per month (a = the role's yearly attrition), 0 after a known end date
+backfill        = each departure's probability × ramp_share from (departure month + backfill_lead_months)
+gross           = the same with a = 0 and no backfill (known end dates kept)
+RREs            = net capacity / productivity
+```
+
+The backfill's own attrition is not modelled (a small overstatement, said here). Planned hires start at approved
++ `hire_lead_months` and follow the same formula.
+
+**Capacity coverage** = net capacity / target. Under 1 is a high finding.
+
+**Hires** = ceil((target - net capacity) / capacity of one `hire_role` hire approved at plan start), using the
+role's median productivity across segments.
+
+**Utilisation** [Kellogg; Polychrome: bookings-to-capacity around 0.8 in mature teams, practitioner] = actual
+credited bookings in W / capacity re-run over W on the actual roster (known starts and ends, no assumed
+attrition).
+
+**Top-down** [operator: plan from both ends; wiki fixed-coverage-rule]. Deals needed = target / average deal size
+(config, else the mean new-business deal in W). Opportunities needed = deals needed / `win_rate`, or "not
+assessed".
+
+**Over-assignment** = sum of annual quotas of quota-role reps in seat at plan start / target - 1.
+**Quota vs capacity** = sum of quotas / net capacity of the reps holding them - 1. Planned hires' capacity is left
+out, since they carry no quota yet. Above the band's top edge is a high finding: quota wasn't set from capacity
+(Kellogg: quota = productivity capacity + an explicit over-assignment).
+
+**Ramp relief** [comp one-pager: quota relief for new hires]. A rep still ramping at plan start whose quota is at
+or above the median quota of ramped peers in the same role and segment.
+
+**Quota-to-OTE** [wiki quota-to-ote-ratio] = quota / OTE per quota-role rep in seat at plan start, against the
+band for the segment. Reps still ramping at plan start are not compared. Segments with no band get no verdict;
+the report gives the 4.6 survey median as context.
+
+**Seasonality** [operator; Guidewire]. Credited bookings by fiscal quarter for each complete past fiscal year the
+data covers (from the data start, the first of the first booking's month) (up to as many years as weights), shares per year, then the weighted mean, latest year first.
+Compared with `quota_quarter_split` when given.
+
+**End-of-quarter bunching** [Larkin; wiki comp-pays-wrong-behaviour]. Over W's four fiscal quarters: credited
+bookings in each quarter's last `bunching_days` / all credited bookings, divided by those days' share of the
+quarter's days. Average `discount_pct` in those days against the rest.
+
+**Credit-table audit** [operator credit table; eChai; WorldatWork; the comp one-pager]:
+
+| Check | Flag when |
+|---|---|
+| credit:auto_renewal | a role's credit rate on automatic renewals is above 0. The evidence gives last year's auto-renewal bookings and the commission at `base_rate_pct` |
+| credit:step_up | a credit rate on contracted step-ups is above 0 |
+| credit:renewal_basis | renewals earn credit and `renewal_basis` is "full" or not stated. The evidence gives renewals and the increase on them (amount - prior_amount) |
+| credit:self_serve | self-serve earns credit and `self_serve_rule` is empty |
+| retention_measure | no role earns credit on renewal or expansion |
+| accelerators | the top multiplier is above `accelerator_max` (review: accelerators with no `single_deal_cap`) |
+| clawback | no `clawback_days` (review: outside `clawback_days` band) |
+| quota_measure | usage lens and the role's `quota_measure` doesn't say committed or consumed |
+| double_credit / double_credit_measured | `double_credit_pct` or the measured share above `double_credit_max` |
+| mid_year_change | `effective_date` is not the plan start (a16z: never change a plan mid-year [practitioner]) |
+
+**SPIFFs** [Forma.ai, vendor]. Weeks = (end - start + 1 day) / 7. Flag: no end date, ending before it starts, a
+run of 52+ weeks, or more than `spiff_max_weeks`. Cost share = cost of SPIFFs running in the plan year /
+`commission_budget`.
+
+**Potential** [Alexander Group: quota from territory potential]. Per quota rep in seat at plan start with a
+potential row: (quota / team quota) / (potential / team potential).
+
+## Lenses
+
+| Lens | Detected | Source |
+|---|---|---|
+| Early stage | fewer than `early_stage_reps` quota reps in seat, or under 4 quarters of bookings | Tunguz [practitioner]: objectives, logo counts, six-month adjustable quotas |
+| Hybrid / product-led | any self-serve booking | eChai [practitioner] |
+| Usage-based | any consumption or commit booking | a16z [practitioner]; Gill on MongoDB [practitioner]; MongoDB 10-K [filing] |
+| Segment | roster segment mapped to SMB, Mid-market or Enterprise | Lemkin [practitioner] |
+
+## Limits
+
+- Productivity is last year's median. A team whose product, price or market changed needs `expected_attainment`
+  or a judgement on top.
+- The ramp curve needs hires who started after the bookings begin. With few hires it falls back to the survey
+  default, and the report says which one it used.
+- The model is an expected value. It gives no range, and it doesn't model the backfill's own attrition.
+- Quota-to-OTE bands are one practitioner's rule. The survey median and another practitioner (5x+) disagree; the
+  report shows all three.
+- No source compares quotas on committed and consumed revenue. The usage lens asks the question; it doesn't
+  answer it.

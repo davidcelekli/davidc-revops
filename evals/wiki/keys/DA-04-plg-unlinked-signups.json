@@ -1,0 +1,53 @@
+{
+ "id": "DA-04-plg-unlinked-signups",
+ "skill": "revops-data-audit",
+ "kind": "lens",
+ "polarity": "noflag",
+ "expected": "The four sign-up contacts with no account are not reported as medium- or high-severity orphan defects; in a product-led motion they are left unlinked until matched (a matching backlog, at most a low note). No catch-all account should be proposed for them.",
+ "derivation": "connective/data-model.md: 'product-led companies have sign-ups create contacts automatically' [^posthog: PostHog CRM handbook] and, on catch-all accounts, 'Fix: leave them unlinked until matched' [^ldv]. Under a sales-led lens a contact with no account is a defect; under PLG it is expected.",
+ "wiki": [
+  {
+   "page": "connective/data-model.md",
+   "sources": [
+    "posthog",
+    "ldv"
+   ]
+  },
+  {
+   "page": "segments/plg.md",
+   "sources": [
+    "posthog"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "weak": "The export carries no field saying the company is product-led; a fix may need a config switch, so a skill could reasonably keep flagging these without one. Contacts are also unowned, which a sales-led reading would flag.",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv",
+   "file": "issues.csv",
+   "where": {
+    "object": "contact"
+   },
+   "where_in": {
+    "record_id": [
+     "S001",
+     "S002",
+     "S003",
+     "S004"
+    ],
+    "severity": [
+     "medium",
+     "high"
+    ]
+   },
+   "op": "absent",
+   "why": "unmatched sign-ups are not medium/high defects"
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+  "skill": "revops-onboarding-support",
+  "files": {
+    "deals": {
+      "file": "deals.csv",
+      "rows": 46,
+      "fields": {
+        "account": "account",
+        "arr": "arr",
+        "close_date": "close_date",
+        "currency": "currency",
+        "custom": "custom",
+        "deal_id": "deal_id",
+        "deal_type": "deal_type",
+        "motion": "motion",
+        "owner": "owner",
+        "pricing_model": "pricing_model",
+        "product": "product",
+        "product_type": "product_type",
+        "start_date": "start_date",
+        "status": "status",
+        "tier": "tier"
+      },
+      "not_matched": [],
+      "suggested": {},
+      "values": {
+        "product": {
+          "Seats": 29,
+          "Workflow Suite": 12,
+          "Data API": 3,
+          "Custom Data Feed": 2
+        },
+        "product_type": {
+          "seat": 29,
+          "workflow": 12,
+          "api": 3,
+          "data": 2
+        },
+        "tier": {
+          "Self-serve": 16,
+          "Standard": 11,
+          "Premium": 10,
+          "Enterprise": 9
+        },
+        "motion": {
+          "sales-assisted": 30,
+          "self-serve": 16
+        },
+        "pricing_model": {
+          "subscription": 45,
+          "usage": 1
+        },
+        "deal_type": {
+          "new": 45,
+          "renewal": 1
+        },
+        "status": {
+          "Closed Won": 45,
+          "Booking reversed": 1
+        },
+        "owner": {
+          "Rep A": 28,
+          "Rep B": 2
+        }
+      }
+    },
+    "tickets": {
+      "file": "tickets.csv",
+      "rows": 440,
+      "fields": {
+        "account": "account",
+        "ai_involved": "ai_involved",
+        "ai_resolved": "ai_resolved",
+        "channel": "channel",
+        "created_at": "created_at",
+        "csat": "csat",
+        "first_human_response_at": "first_human_response_at",
+        "first_response_at": "first_response_at",
+        "first_response_by": "first_response_by",
+        "requester_type": "requester_type",
+        "resolved_at": "resolved_at",
+        "status": "status",
+        "ticket_id": "ticket_id",
+        "tier": "tier",
+        "type": "type"
+      },
+      "not_matched": [],
+      "suggested": {},
+      "values": {
+        "tier": {
+          "Self-serve": 200,
+          "Premium": 81,
+          "Enterprise": 76,
+          "Standard": 52
+        },
+        "first_response_by": {
+          "human": 393,
+          "ai": 42,
+          "auto": 1
+        },
+        "channel": {
+          "chat": 221,
+          "email": 200,
+          "phone": 19
+        },
+        "ai_involved": {
+          "no": 341,
+          "yes": 99
+        },
+        "ai_resolved": {
+          "no": 398,
+          "yes": 42
+        },
+        "status": {
+          "solved": 437,
+          "open": 2,
+          "closed": 1
+        },
+        "type": {
+          "question": 439,
+          "spam": 1
+        },
+        "requester_type": {
+          "customer": 439,
+          "staff": 1
+        }
+      }
+    },
+    "accounts": {
+      "file": "accounts.csv",
+      "rows": 45,
+      "fields": {
+        "account": "account",
+        "active": "active",
+        "arr": "arr",
+        "currency": "currency",
+        "tier": "tier"
+      },
+      "not_matched": [
+        "domain"
+      ],
+      "suggested": {},
+      "values": {
+        "tier": {
+          "Self-serve": 16,
+          "Standard": 11,
+          "Premium": 10,
+          "Enterprise": 8
+        },
+        "active": {
+          "yes": 44,
+          "no": 1
+        }
+      }
+    }
+  },
+  "proposed_config": {},
+  "to_confirm": [
+    "onboarding and first-value targets per product type (seat, workflow, api, data); one target for every product makes integration products look late",
+    "the support clock: weekdays in UTC (calendar, weekdays or business hours 09:00-17:00); write it as the contract does"
+  ]
+}

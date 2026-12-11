@@ -1,0 +1,65 @@
+{
+ "id": "DA-03-duplicate-domain",
+ "skill": "revops-data-audit",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "A002 and A009 (same domain quorvex.example, same country, same name apart from 'Inc.') are reported as duplicate accounts.",
+ "derivation": "metrics/duplicate-record-rate.md: matching key is 'domain for accounts' [^hsobj: HubSpot Knowledge Base], plus name and country where subsidiaries share a domain; two prospect accounts on one domain and country with the same name are one company. Expected surplus = group of 2 minus one survivor = 1.",
+ "wiki": [
+  {
+   "page": "metrics/duplicate-record-rate.md",
+   "sources": [
+    "hsobj",
+    "unsourced"
+   ]
+  },
+  {
+   "page": "connective/data-model.md",
+   "sources": [
+    "operator"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv",
+   "file": "issues.csv",
+   "where": {
+    "check": "duplicate_account"
+   },
+   "where_in": {
+    "record_id": [
+     "A002",
+     "A009"
+    ]
+   },
+   "op": "count_ge",
+   "value": 1,
+   "why": "the duplicate pair is found"
+  },
+  {
+   "type": "csv",
+   "file": "issues.csv",
+   "where": {
+    "check": "duplicate_account"
+   },
+   "where_in": {
+    "record_id": [
+     "A001",
+     "A003",
+     "A004",
+     "A005",
+     "A006"
+    ]
+   },
+   "op": "absent",
+   "why": "no other account is caught up in it"
+  }
+ ]
+}

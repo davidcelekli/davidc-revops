@@ -80,10 +80,10 @@ class Rules(unittest.TestCase):
         d = deal(net_price="850", discount_pct="15", approver_role="Manager", discount_reason="volume")
         self.assertEqual(d["issues"], [])
 
-    def test_boundary_goes_to_higher_tier(self):
-        # exactly 20% needs the 20-30% approver
+    def test_boundary_stays_in_the_lower_tier(self):
+        # exactly 20% is "up to 20%": the 10-20% approver (the shared rule with revops-cpq)
         self.assertEqual(deal(net_price="800", discount_pct="20", approver_role="VP Sales",
-                              discount_reason="volume")["required_approver"], "VP Sales")
+                              discount_reason="volume")["required_approver"], "Manager")
 
     def test_nonstandard_terms_escalate_one_level(self):
         d = deal(net_price="950", discount_pct="5", nonstandard_terms="opt_out")
@@ -560,15 +560,15 @@ class Bunching(unittest.TestCase):
     def test_needs_five_under_and_three_times_over(self):
         rows = m.find_bunching(self.won(29, 29, 29, 29), POLICY)
         self.assertFalse(next(r for r in rows if r["boundary"] == 30)["flagged"])
-        rows = m.find_bunching(self.won(29, 29, 29, 29, 29, 30, 31), POLICY)
+        rows = m.find_bunching(self.won(29, 29, 29, 29, 29, 30.5, 31), POLICY)
         self.assertFalse(next(r for r in rows if r["boundary"] == 30)["flagged"])
         rows = m.find_bunching(self.won(29, 29, 29, 29, 29, 29, 30, 31), POLICY)
         self.assertTrue(next(r for r in rows if r["boundary"] == 30)["flagged"])
 
     def test_window_edges(self):
-        # 28 is inside [28, 30); 32 is outside [30, 32)
-        row = next(r for r in m.find_bunching(self.won(27.9, 28, 30, 31.9, 32), POLICY) if r["boundary"] == 30)
-        self.assertEqual((row["under"], row["over"]), (1, 2))
+        # 28 and 30 are inside [28, 30] (a discount at the line stays under it); 32 is inside (30, 32]
+        row = next(r for r in m.find_bunching(self.won(27.9, 28, 30, 31.9, 32, 32.1), POLICY) if r["boundary"] == 30)
+        self.assertEqual((row["under"], row["over"]), (2, 2))
 
 
 class RepeatExceptions(unittest.TestCase):
@@ -654,7 +654,8 @@ class OneTimeFees(unittest.TestCase):
     def test_project_unit_is_one_time_and_billed_once_is_clean(self):
         d = self.won()
         self.assertEqual((d["recurring_annual"], d["one_time"]), (10000, 5000))
-        self.assertEqual(d["net_annual"], 15000)   # discount figures still see the whole deal
+        self.assertEqual(d["net_annual"], 10000)   # round 2: annual recurring value leaves the one-time fee out
+        self.assertEqual(d["net_total"], 15000)    # discount figures still see the whole deal
         ex = m.reconcile([d], self.inv(("2025-01-01", 15000), ("2026-01-01", 10000)), POLICY, D(2026, 11, 30))
         self.assertEqual(ex, [])
 
@@ -690,7 +691,10 @@ class OneTimeFees(unittest.TestCase):
 
     def test_charge_type_column_on_the_deal_line(self):
         book = [{"product": "Seat", "list_price": "1000"}, {"product": "Implementation", "list_price": "5000"}]
-        self.assertEqual(self.won(book=book)["one_time"], 0)   # no unit, no charge type: recurring as before
+        # round 2: no unit and no charge type, but a product named only in one-time words is one-time
+        self.assertEqual(self.won(book=book)["one_time"], 5000)
+        self.assertFalse(m.is_one_time(None, None, POLICY, "Seat"))
+        self.assertFalse(m.is_one_time(None, "seat/year", POLICY, "Implementation"))   # a recurring unit wins
         d = self.won(book=book, extra={"charge_type": "One-time"})
         self.assertEqual((d["recurring_annual"], d["one_time"]), (10000, 5000))
 
@@ -729,9 +733,11 @@ class OneTimeFees(unittest.TestCase):
                 {"product": "Implementation", "unit": "project/year", "list_price": "5000"}]
         self.assertEqual(self.won(book=book)["one_time"], 0)
         book[1]["unit"] = "kickoff"
-        self.assertEqual(self.won(book=book)["one_time"], 0)
+        # round 2: a unit that names no period leaves it to the product name, and "Implementation" is one-time
+        self.assertEqual(self.won(book=book)["one_time"], 5000)
+        self.assertFalse(m.is_one_time(None, "kickoff", POLICY, "Kickoff pack"))
         policy = dict(POLICY, one_time_units=["kickoff"])
-        self.assertEqual(self.won(book=book, policy=policy)["one_time"], 5000)
+        self.assertTrue(m.is_one_time(None, "kickoff", policy, "Kickoff pack"))
 
     def test_invoice_rows_marked_one_time_are_compared_with_the_fee(self):
         d = self.won()
@@ -1218,6 +1224,71 @@ class ExpansionsBilledOnParent(unittest.TestCase):
             rows, cols = m.read_table(p, "amendments")
             self.assertEqual(rows[0]["source_deal_id"], "E1")
             self.assertIn("source_deal_id", cols)
+
+
+class OneTimeFeesAreNotAnnualValue(unittest.TestCase):
+    """Round 2: a one-time fee (implementation, setup) was still counted in net_annual, the deal's annual recurring
+    value. Wiki metrics/bookings-billings-revenue.md and net-revenue-retention.md: one-time fees are not recurring
+    revenue; they are kept apart and reported on their own."""
+
+    def run_deal(self, fee_line, book_rows):
+        with tempfile.TemporaryDirectory() as d:
+            f, b = os.path.join(d, "d.csv"), os.path.join(d, "b.csv")
+            write_csv(b, book_rows)
+            base = {"deal_id": "D1", "status": "won", "close_date": "2026-03-01", "contract_start": "2026-03-01",
+                    "term_months": 12, "payment_terms": "annual_upfront"}
+            write_csv(f, [dict(base, product="Seat", quantity=10, list_price=1000, net_price=1000),
+                          dict(base, quantity=1, list_price=5000, net_price=5000, **fee_line)])
+            p, out = run(d, f, book=b)
+            self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+            with open(os.path.join(out, "deal_checks.csv"), newline="") as fh:
+                row = next(csv.DictReader(fh))
+            with open(os.path.join(out, "realization.csv"), newline="") as fh:
+                real = next(csv.DictReader(fh))
+            return row, real, summary(out), report(out)
+
+    SEAT = {"product": "Seat", "unit": "seat/year", "list_price": 1000}
+
+    def check(self, row, real):
+        self.assertEqual(float(row["net_annual"]), 10000.0)       # the seats only
+        self.assertEqual(float(row["list_annual"]), 10000.0)
+        self.assertEqual(float(row["one_time_fees"]), 5000.0)     # reported on its own
+        self.assertEqual((float(real["list_value"]), float(real["net_value"])), (15000.0, 15000.0))   # whole deal
+
+    def test_charge_type_one_time_on_the_line(self):
+        row, real, s, rep = self.run_deal({"product": "Implementation", "charge_type": "One-time"},
+                                          [self.SEAT, {"product": "Implementation", "list_price": 5000}])
+        self.check(row, real)
+        self.assertEqual(s["one_time_fees"]["total"], 5000.0)
+        self.assertIn("left out of net_annual", rep)
+
+    def test_one_time_unit_in_the_price_book(self):
+        row, real, _, _ = self.run_deal({"product": "Setup"},
+                                        [self.SEAT, {"product": "Setup", "unit": "one-time", "list_price": 5000}])
+        self.check(row, real)
+
+    def test_implementation_named_product_with_no_unit_or_charge_type(self):
+        row, real, _, _ = self.run_deal({"product": "Implementation"},
+                                        [self.SEAT, {"product": "Implementation", "list_price": 5000}])
+        self.check(row, real)
+
+    def test_implementation_with_a_unit_that_names_no_period(self):
+        for unit in ("flat", "each", "fee"):
+            with self.subTest(unit=unit):
+                row, real, _, _ = self.run_deal({"product": "Implementation"},
+                                                [self.SEAT, {"product": "Implementation", "unit": unit, "list_price": 5000}])
+                self.check(row, real)
+
+    def test_unit_on_the_deal_line_and_a_line_missing_from_the_book(self):
+        row, _, _, _ = self.run_deal({"product": "Kickoff package", "unit": "one-time"}, [self.SEAT, {"product": "Kickoff package", "list_price": 5000}])
+        self.assertEqual((float(row["net_annual"]), float(row["one_time_fees"])), (10000.0, 5000.0))
+        row, _, _, _ = self.run_deal({"product": "Data migration", "charge_type": "One-time"}, [self.SEAT])   # custom line
+        self.assertEqual((float(row["net_annual"]), float(row["one_time_fees"])), (10000.0, 5000.0))
+
+    def test_charge_type_that_names_implementation(self):
+        row, real, _, _ = self.run_deal({"product": "Onboarding package", "charge_type": "Implementation"},
+                                        [self.SEAT, {"product": "Onboarding package", "list_price": 5000}])
+        self.check(row, real)
 
 
 class EndToEnd(unittest.TestCase):

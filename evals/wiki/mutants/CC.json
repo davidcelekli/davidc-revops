@@ -1,0 +1,11 @@
+[
+ {
+  "id": "CC-m1",
+  "skill": "revops-claim-check",
+  "case": "CC-04-wrong-grr",
+  "file": "scripts/check_claims.py",
+  "find": "    out[\"verdict\"] = \"FALSE\"\n    out[\"settle\"] = (f\"the data gives",
+  "replace": "    out[\"verdict\"] = \"TRUE\"\n    out[\"settle\"] = (f\"the data gives",
+  "note": "a recomputed value that differs is reported TRUE instead of FALSE"
+ }
+]

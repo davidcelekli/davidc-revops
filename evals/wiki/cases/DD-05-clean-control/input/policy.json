@@ -1,0 +1,24 @@
+{
+ "tiers": [
+  {
+   "max_discount": 10,
+   "approver": "none"
+  },
+  {
+   "max_discount": 20,
+   "approver": "Manager"
+  },
+  {
+   "max_discount": 30,
+   "approver": "VP Sales"
+  },
+  {
+   "max_discount": 100,
+   "approver": "CFO"
+  }
+ ],
+ "standard_payment_terms": [
+  "annual_upfront",
+  "net_30"
+ ]
+}

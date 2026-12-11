@@ -1,4 +1,5 @@
-import type { PriceLine, Product, Quote, QuoteLine, Rule, RuleKind } from "./types.ts";
+import { createHash } from "node:crypto";
+import type { PriceLine, Product, Quote, QuoteLine, Rule, RuleKind, SpecialTerm } from "./types.ts";
 import { decimalText, divideRounded, formatMoney, formatQuantity, HUNDRED, lineAmount, minorDigits, ONE, parseDecimal, percentOf, priceLines, roundTo, TOTAL_DIGITS, times, WHOLE_DIGITS } from "./money.ts";
 
 /**
@@ -25,7 +26,25 @@ export interface PricedYear { key: string; label: string; period: string | undef
  * the measured one to millionths of a percent, so an approval holds for exactly what it saw. `shown_percent` is the
  * same to two decimals, for people to read.
  */
-export interface Approval { year: string; sku: string; discount_percent: string; shown_percent: string; max_percent: string; rule: string; basis: "discount" | "net_vs_list" }
+export interface Approval {
+  year: string; sku: string; discount_percent: string; shown_percent: string; max_percent: string; rule: string;
+  basis: "discount" | "net_vs_list" | "special_term" | "custom_line";
+  /** Who must approve: the limit's approver band for a discount (ranked, see approvals.ts), or the desk for a term or custom line. */
+  approver?: string;
+  /** For a special term: its heading or the start of its text, for people to read. */
+  note?: string;
+}
+
+/** The id an approval of a special term names: the first 12 hex characters of the SHA-256 of its heading and text. */
+export const specialTermId = (term: SpecialTerm): string => createHash("sha256").update(`${term.heading ?? ""}\n${term.text}`).digest("hex").slice(0, 12);
+export const SPECIAL_TERM_APPROVER = "deal desk and finance (legal for a legal clause)";
+export const CUSTOM_LINE_APPROVER = "deal desk, after a product or engineering feasibility check";
+
+/** The approver band a measured discount falls in: the first whose up_to it does not pass (an up_to is inclusive). */
+function approverFor(rule: Rule, measured: bigint): string | undefined {
+  const bands = rule.config["approvers"] as { up_to: string; approver: string }[] | undefined;
+  return bands?.find((band) => measured <= (parseDecimal(band.up_to) ?? HUNDRED))?.approver;
+}
 export interface SkippedRule { name: string; kind: string; reason: string }
 export interface Totals {
   list: string; list_minor: string; discount: string; discount_minor: string; one_time: string; one_time_minor: string;
@@ -301,21 +320,38 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
       // The strictest limit covering the line decides. What it measures is the line's net against its catalogue list
       // for the months the year covers, so a discount written as an agreed price, a tier price or a stack of rules is
       // measured the same way as a percentage. A line with no catalogue list price is measured by its percentage.
+      // Uplift never absorbs discount: in a later year the list is the uplifted list, so a year-1 price carried into
+      // year 2 (the uplift waived) shows as a discount (shared with revops-deal-desk).
       const limit = of("discount_limit").filter((rule) => appliesTo(rule, product, line.sku))
         .map((rule) => ({ rule, max: dec(rule.config["max_percent"] as string) ?? HUNDRED }))
         .sort((a, b) => (a.max < b.max ? -1 : a.max > b.max ? 1 : 0))[0];
+      // A custom line (no catalogue product) needs a recorded approval and a feasibility check whenever the rules set
+      // an approval policy (any discount limit); its price can't be measured against a list.
+      if (custom && of("discount_limit").length > 0) {
+        approvals.push({ year: year.label, sku: line.sku, discount_percent: "0", shown_percent: "0.00", max_percent: "0", rule: "custom lines need approval", basis: "custom_line", approver: CUSTOM_LINE_APPROVER, note: description });
+      }
       if (limit !== undefined) {
-        const listTotal = listPrice === null ? 0n : listPrice * quantity * HUNDRED * BigInt(recurring ? months : 12);
+        const upliftRule = index > 0 ? of("year_uplift").find((rule) => appliesTo(rule, product, line.sku)) : undefined;
+        const upliftPct = dec(upliftRule?.config["percent"] as string | undefined);
+        let listForYear = listPrice;
+        if (listForYear !== null && upliftPct !== null) {
+          // rounded at each step exactly as an uplifted band price is, so a line at list stays at 0% off
+          const digits = priceDigits(listPrice!);
+          for (let step = 0; step < index; step += 1) listForYear = roundTo(times(listForYear, ONE + upliftPct / 100n), digits);
+        }
+        const listTotal = listForYear === null ? 0n : listForYear * quantity * HUNDRED * BigInt(recurring ? months : 12);
         if (listTotal > 0n) {
           const netTotal = bands.reduce((sum, band) => sum + band.price * band.quantity * (HUNDRED - discount), 0n) * 12n;
           const off = listTotal - netTotal;
           if (off * HUNDRED > limit.max * listTotal) {
             const exact = off * HUNDRED === discount * listTotal;
             const measured = exact ? discount : divideRounded(off * HUNDRED, listTotal);
-            approvals.push({ year: year.label, sku: line.sku, discount_percent: decimalText(measured), shown_percent: percentOf(measured, HUNDRED)!, max_percent: decimalText(limit.max), rule: limit.rule.name, basis: exact ? "discount" : "net_vs_list" });
+            const approver = approverFor(limit.rule, measured);
+            approvals.push({ year: year.label, sku: line.sku, discount_percent: decimalText(measured), shown_percent: percentOf(measured, HUNDRED)!, max_percent: decimalText(limit.max), rule: limit.rule.name, basis: exact ? "discount" : "net_vs_list", ...(approver === undefined ? {} : { approver }) });
           }
         } else if (discount > limit.max) {
-          approvals.push({ year: year.label, sku: line.sku, discount_percent: decimalText(discount), shown_percent: percentOf(discount, HUNDRED)!, max_percent: decimalText(limit.max), rule: limit.rule.name, basis: "discount" });
+          const approver = approverFor(limit.rule, discount);
+          approvals.push({ year: year.label, sku: line.sku, discount_percent: decimalText(discount), shown_percent: percentOf(discount, HUNDRED)!, max_percent: decimalText(limit.max), rule: limit.rule.name, basis: "discount", ...(approver === undefined ? {} : { approver }) });
         }
       }
       let lineNet = 0n;
@@ -381,6 +417,11 @@ export function priceQuote(quote: Quote, catalogue: ReadonlyMap<string, Product>
     };
   });
   if (grand.net < 0n) blockers.push(`the quote's total is ${formatMoney(grand.net, currency)}: credits are larger than what is sold`);
+  // Every special term is non-standard: it waits for an approval of that exact text (shared with revops-deal-desk).
+  for (const term of quote.special_terms) {
+    const shown = term.heading ?? (term.text.length > 60 ? `${term.text.slice(0, 57)}...` : term.text);
+    approvals.push({ year: "all", sku: `special_term:${specialTermId(term)}`, discount_percent: "0", shown_percent: "0.00", max_percent: "0", rule: "special terms need approval", basis: "special_term", approver: SPECIAL_TERM_APPROVER, note: shown });
+  }
   // ACV: the recurring net per year of the term (× 12 ÷ term months); TCV: everything, one-time items and credits included.
   const acv = divideRounded(recurringNet * 12n, BigInt(Math.max(1, quote.term_months)));
   const money = (minor: bigint) => formatMoney(minor, currency);

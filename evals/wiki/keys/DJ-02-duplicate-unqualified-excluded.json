@@ -1,0 +1,59 @@
+{
+ "id": "DJ-02-duplicate-unqualified-excluded",
+ "skill": "revops-deal-journeys",
+ "kind": "target",
+ "polarity": "value",
+ "expected": "The 6 Duplicate/Unqualified records are excluded. Discovery -> Proposal conversion = 10/14 = 71.4% (not 10/20 = 50%); win rate = 6/14 = 42.9% (not 6/20 = 30%).",
+ "derivation": "metrics/opportunity-win-rate.md, Exclusions: 'leave out only records that were never real deals (duplicates, ...) through end stages such as \"unqualified\" or \"duplicate\" rather than a loss reason' [^gitlab: GitLab Handbook, Go to market; ^operator]. templates/opportunity-stage-definitions.md: 'Add \"Unqualified\" and \"Duplicate\" as closed outcomes that don't count as losses' [^gitlab]. Real deals: 10 reached Proposal, 4 lost at Discovery, so reached = 14, advanced = 10, won = 6.",
+ "wiki": [
+  {
+   "page": "metrics/opportunity-win-rate.md",
+   "sources": [
+    "gitlab",
+    "operator",
+    "dream",
+    "ebsta"
+   ]
+  },
+  {
+   "page": "templates/opportunity-stage-definitions.md",
+   "sources": [
+    "gitlab"
+   ]
+  }
+ ],
+ "gap_p0": "pipeline-forecast P0 3 (exclusion stages); deal-journeys contradiction: lost_words include unqualified/disqualified",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv_value",
+   "file": "conversion_by_type.csv",
+   "where": {
+    "group_by": "overall",
+    "stage": "Discovery"
+   },
+   "column": "conversion",
+   "op": "approx",
+   "value": 0.714,
+   "tol": 0.01,
+   "why": "10 of 14 real deals advanced"
+  },
+  {
+   "type": "csv_value",
+   "file": "conversion_by_type.csv",
+   "where": {
+    "group_by": "overall",
+    "stage": "Discovery"
+   },
+   "column": "win_rate",
+   "op": "approx",
+   "value": 0.429,
+   "tol": 0.01,
+   "why": "6 won of 14 real deals"
+  }
+ ]
+}

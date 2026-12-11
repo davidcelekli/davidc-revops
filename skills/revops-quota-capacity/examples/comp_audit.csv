@@ -1,0 +1,14 @@
+check,role,status,finding,evidence,source
+credit:auto_renewal,AE,flag,"AE plan pays on automatic renewals, which need no seller work","credit rate 1 on automatic renewals; $440,000 of automatic renewals last year, about $44,000 in commission at the 10% base rate",operator credit table (pay nothing on automatic renewals and contracted step-ups)
+credit:step_up,AE,ok,contracted step-ups earn no credit,credit rate 0 on contracted step-ups,operator credit table
+credit:renewal_basis,AE,flag,"AE plan credits renewals on the full amount, not the increase","renewals last year $1,040,000; the increase on them $90,000",operator credit table (renewal with more spend: the increase only)
+credit:self_serve,AE,flag,AE plan credits self-serve revenue with no written seller-involvement rule,"12 self-serve bookings last year, 9 marked with no seller involvement","eChai: credit self-serve only where the seller took part, within a window, with a sampled audit"
+accelerators,AE,flag,AE accelerator reaches 2.5x the base rate,"tiers: 1.5x above 100%, 2.5x above 150%",Larkin (steep accelerators led reps to time deals and discount); Battery tiers 1.25/1.35/1.5x; the 2x edge is a pack default
+deal_cap,AE,review,AE has accelerators and no cap on credit from one large deal,single_deal_cap not set,comp one-pager pitfall: accelerators with no cap on single large deals
+clawback,AE,ok,clawback window 90 days,clawback_days 90,QuotaPath (vendor)
+credit:auto_renewal,AM,ok,automatic renewals earn no credit,credit rate 0 on automatic renewals,operator credit table
+credit:step_up,AM,ok,contracted step-ups earn no credit,credit rate 0 on contracted step-ups,operator credit table
+credit:renewal_basis,AM,ok,renewals credited on the increase only,"renewals last year $1,040,000; the increase on them $90,000",operator credit table
+accelerators,AM,ok,accelerators up to 1.5x,"1.25x above 100%, 1.5x above 125%",Battery tiers 1.25/1.35/1.5x
+clawback,AM,ok,clawback window 120 days,clawback_days 120,QuotaPath (vendor)
+double_credit_measured,all,ok,0.1% of credited bookings credited twice,deals: D-10546,Alexander Group: 10% or less

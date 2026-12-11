@@ -44,15 +44,20 @@ export interface QuoteLine {
   package?: string;
   /** This line replaces a product the customer has: credit what is left of it. */
   upgrade_from?: UpgradeFrom;
+  /** A usage line: the price per unit used above the committed quantity (billed as used, usually monthly in arrears). */
+  overage_unit_price?: string;
+  /** A usage line: what happens to committed units not used (e.g. "expires at the end of each year", "rolls over once"). */
+  unused_commitment?: string;
 }
 
 export interface QuoteYear { key: string; label: string; period?: string; lines: QuoteLine[] }
 export interface SpecialTerm { heading?: string; text: string }
 /**
- * An approval of one discount. `at` is when it was given; `expires_on` the last quote start date it holds for;
+ * An approval of one discount, special term or custom line (the `year`, `sku` and `discount_percent` the report names).
+ * `role` is the approver's title, checked against a limit's approver tiers (else `by` is read for a title). `at` is when it was given; `expires_on` the last quote start date it holds for;
  * `quote_hash` the content hash (price.ts prints it) of the priced quote it saw. Without `quote_hash` it is not bound.
  */
-export interface Approved { year: string; sku: string; discount_percent: string; by: string; at?: string; expires_on?: string; quote_hash?: string }
+export interface Approved { year: string; sku: string; discount_percent: string; by: string; role?: string; at?: string; expires_on?: string; quote_hash?: string }
 export interface Signatory { role: string; name: string; email: string; title?: string; label?: string }
 
 export interface Quote {
@@ -68,6 +73,8 @@ export interface Quote {
   /** Other values, read as {{<key>}}. */
   values: Record<string, string>;
   special_terms: SpecialTerm[];
+  /** The renewal uplift as a structured field (percent a year at renewal), printed as its own clause; not a special term. */
+  renewal_uplift_percent?: string;
   /** The quote's own copy of its template's sections, once taken (price.ts takes it). */
   sections: Section[] | null;
   approved: Approved[];

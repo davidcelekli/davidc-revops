@@ -1,0 +1,6 @@
+{
+ "id": "DD-05-clean-control",
+ "skill": "revops-deal-desk",
+ "title": "Three list-price seat deals on standard terms, each billed once for its first year",
+ "command": "{py} {skill}/scripts/deal_check.py --deals {input}/deals.csv --price-book {input}/price_book.csv --invoices {input}/invoices.csv --policy {input}/policy.json --as-of 2026-11-30 --out {out}"
+}

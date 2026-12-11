@@ -80,7 +80,11 @@ test("an upgrade credits what is left, and a discount above the limit waits for 
   ] }]), CATALOGUE, RULES);
   const credit = priced.years[0]!.lines.find((one) => one.line.unit_price.startsWith("-"))!.line;
   assert.deepEqual(credit, { sku: "PLAT", description: "Credit for 6 unused months of Platform", quantity: "1", unit_price: "-6000", one_time: true });
-  assert.deepEqual(priced.approvals, [{ year: "Year 1", sku: "PLAT-PRO", discount_percent: "25", shown_percent: "25.00", max_percent: "20", rule: "Rep limit", basis: "discount" }]);
+  // The custom line waits for approval too (no catalogue product, and the rules set a discount limit).
+  assert.deepEqual(priced.approvals, [
+    { year: "Year 1", sku: "PLAT-PRO", discount_percent: "25", shown_percent: "25.00", max_percent: "20", rule: "Rep limit", basis: "discount" },
+    { year: "Year 1", sku: "CUSTOM", discount_percent: "0", shown_percent: "0.00", max_percent: "0", rule: "custom lines need approval", basis: "custom_line", approver: "deal desk, after a product or engineering feasibility check", note: "Custom report" },
+  ]);
   assert.deepEqual(priced.blockers, ["Year 1: there is no product with the SKU NOPE, so the line is not priced; give a description and unit price to quote it as a custom line"]);
   // 18,000 - 6,000 + 500.
   assert.equal(priced.totals.net, "$12,500.00");
@@ -142,9 +146,10 @@ test("boundaries: a discount exactly at the limit needs no approval; a hundredth
   assert.deepEqual(at.approvals, []);
   const over = priceQuote(quote([{ key: "year_1", label: "Year 1", lines: [{ sku: "PLAT", quantity: "1", discount_percent: "20.01" }] }]), CATALOGUE, limit);
   assert.equal(over.approvals.length, 1);
-  // A custom line has no catalogue list, so its percentage is what the limit measures; the same boundary holds.
+  // A custom line has no catalogue list, so its percentage is what the limit measures; the same boundary holds. It
+  // always waits for its own approval as a custom line as well.
   const custom = (pct: string) => priceQuote(quote([{ key: "year_1", label: "Year 1", lines: [{ sku: "CUSTOM", quantity: "1", unit_price: "500", description: "Custom report", discount_percent: pct }] }]), CATALOGUE, limit).approvals.map((one) => one.basis);
-  assert.deepEqual([custom("20"), custom("20.01")], [[], ["discount"]]);
+  assert.deepEqual([custom("20"), custom("20.01")], [["custom_line"], ["custom_line", "discount"]]);
 });
 
 test("boundaries: the yearly uplift compounds (315 at 7% is 337.05, then 360.6435)", () => {

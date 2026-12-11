@@ -1,0 +1,43 @@
+{
+ "id": "OS-02-auto-ack-not-first-response",
+ "skill": "revops-onboarding-support",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "T-101 breaches the 8-hour enterprise first-response target: the automatic acknowledgement at 09:01 does not count, the first human reply came 30 weekday hours later. T-102 (2 hours) is inside.",
+ "derivation": "areas/customer-support.md: 'A first response is the first human reply, not an automatic acknowledgement' [^phsupport: PostHog Handbook, 'Customer support']; metrics/first-response-time.md: enterprise target 8 hours, working days [^phsupport].",
+ "wiki": [
+  {
+   "page": "areas/customer-support.md",
+   "sources": [
+    "phsupport",
+    "finmetrics"
+   ]
+  },
+  {
+   "page": "metrics/first-response-time.md",
+   "sources": [
+    "phsupport"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "sla_breaches.csv",
+   "regex": "(?m)^(?=[^\\n]*T-101)[^\\n]*$",
+   "op": "present"
+  },
+  {
+   "type": "text",
+   "file": "sla_breaches.csv",
+   "regex": "(?m)^(?=[^\\n]*T-102)[^\\n]*$",
+   "op": "absent"
+  }
+ ]
+}

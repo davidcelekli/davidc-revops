@@ -1,6 +1,6 @@
 ---
 name: revops-pipeline-forecast
-description: "Checks B2B pipeline health from CRM exports: win rates, own stage conversion, coverage three ways, aging, slippage, deal risks with review questions, a forecast range from five methods, rep bias. Read-only. Use for pipeline reviews, coverage or forecasts."
+description: "Checks B2B pipeline health from CRM exports: win rates by deal type, own stage conversion, coverage, aging, slippage, deal risks with review questions, a forecast range from five methods, week-3 rep accuracy. Read-only. Use for pipeline reviews, coverage or forecasts."
 ---
 
 # RevOps pipeline forecast
@@ -23,23 +23,40 @@ never contacts anyone. Changes come out as recommendations the user decides on.
 | Discounting, approvals, booked vs billed | `revops-deal-desk` |
 | Which prospects to work first | `revops-icp-scoring` |
 | Rep capacity and territory balance | `revops-territories` |
+| Forecasting consumption revenue (usage-based) | not this skill: it forecasts committed bookings only and says how much consumption it left out |
+| Free-to-paid or self-serve conversion | not this skill: keep self-serve sign-ups out of the opportunity export, or give them their own type |
 
 ## Inputs
 
 | Input | Needed? | Notes |
 |---|---|---|
-| Opportunity export (CSV/XLSX) | Required | Open **and** closed deals: ID, amount, stage, created date, close date; plus owner, account, status (open/won/lost), loss reason, forecast category, next step, next step date, next meeting date, last activity date, contact role or title, segment, source, currency. At least 4 quarters of closed history. Without a currency column or signs on the amounts, pass `--currency EUR` so the report and dashboard print the right currency. |
-| Targets (CSV/XLSX) | Required | Target by period (`2026-Q4`, `Q4 2026` or a `period_start` date); add an `owner` column for rep targets. |
+| Opportunity export (CSV/XLSX) | Required | Open **and** closed deals: ID, amount, stage, created date, close date; plus owner, account, status (open/won/lost), loss reason, forecast category, next step, next step date, next meeting date, last activity date, contact role or title, segment, source, currency, deal type (new business, expansion, renewal), pricing model (seat, usage, hybrid) and committed amount. At least 4 quarters of closed history. Without a currency column or signs on the amounts, pass `--currency EUR` so the report and dashboard print the right currency. |
+| Targets (CSV/XLSX) | Required | Target by period (`2026-Q4`, `Q4 2026` or a `period_start` date); add an `owner` column for rep targets, or a `type` column for a target per deal type. |
 | Stage history | Recommended | One row per stage entry: opportunity ID, stage, entered date. Enables true conversion, skipped stages and days in stage. |
 | Weekly snapshots or close-date history | Recommended | Snapshots: snapshot date, ID, amount, stage, close date, category, status. Close-date history: ID, close date, changed at, optional reason. Enable dated slippage, the waterfall and week-3 conversion. Without them, slippage comes from `push_count` and `original_close_date` (approximate) and the waterfall is "not assessed". |
 | Past forecast calls | Optional | Owner, period, forecast amount, call date; optional actual. Enables accuracy and bias per rep and, with several calls per quarter, the call trajectory. |
-| Config (JSON) | Optional | Thresholds, stage order, win-rate basis. See `references/method.md`. |
+| Config (JSON) | Optional | Thresholds, stage order, win-rate basis, `acceptance_stage`, `pricing_model`. See `references/method.md`. |
 
 Header-only templates for every input are in `templates/`. Column names are matched loosely
 (`opp_id`, `deal_id`, `Opportunity ID` all work); unmatched headers are listed in the report. If a required
 column can't be found the script stops and names it; ask the user for it. Statuses like
 "Closed Won", "closed-won" and "closed_won" are normalised; anything unrecognised is treated as open
-and counted in the report.
+and counted in the report, which also lists every stage value it read as open.
+
+**Exclusions, not losses.** Duplicate, junk, spam and invalid records, and Unqualified or Disqualified ones,
+are left out of win rates, conversion and open pipeline: they were never deals. The status, the stage or the
+loss reason can say so. Set `acceptance_stage` (for example `"Discovery"`) and a deal disqualified after it
+reached that stage counts as lost instead, as GitLab allows Unqualified only before acceptance. The report
+counts both. revops-deal-journeys reads these words the same way.
+
+**Lenses.**
+- *Deal type* (`type` column): win rate and coverage per type in "By deal type". The headline numbers say
+  they are blended. Without the column the report says so.
+- *Usage-based or hybrid pricing* (`pricing_model` column, or `pricing_model` in the config for every deal):
+  a usage deal counts only its `committed_amount` toward coverage, win value and the forecast. The report
+  shows how much expected consumption it left out. Forecast that consumption as a range from usage history,
+  not from pipeline.
+- *Product-led*: give self-serve deals their own type, or leave them out, so they don't dilute the sales win rate.
 
 ## Your names: the prep run
 
@@ -128,9 +145,19 @@ names in `forecast.csv` keep their standard spelling, because the dashboards loo
    - Time to win and time in stage: the report gives the usual won-only median and a Kaplan-Meier one
      that also counts open deals. The first runs short, the second runs long; the truth is between.
      Aging flags still use the completed-visit medians.
-   - Commit close rate: read from each closed deal's category in the last snapshot before it
-     closed. Without snapshots it uses the category the closed deal still carries (approximate);
-     some CRMs overwrite it at close, and if every closed deal says "Closed" it is "not assessed".
+   - Commit close rate: with snapshots, the deals in each category at the week-3 snapshot of each past
+     quarter, and how many closed won by quarter end. Deals pushed past the quarter count as slips, as do
+     lost ones, so the report gives won, lost and pushed. Best case and pipeline get the same treatment, and
+     these rates weight the category forecast. Without snapshots it uses the category each closed deal
+     still carries. That never sees a pushed deal, so it runs high and the report says so.
+   - Pushes: a close date moved 30+ days, into a later month or out of the quarter. A commit deal pushed
+     twice or out of the quarter is its own risk: reconfirm the date with the buyer or move it down a category.
+   - Stale deals: any open deal with no activity in 30 days is a risk, and coverage is also shown without
+     stale deals.
+   - Accuracy is scored on each rep's call standing on day 21 of the quarter (`accuracy_snapshot_day`),
+     not the last call, which is made when most deals have closed and flatters accuracy. A rep with no call
+     by then is scored on their first later call, and the report counts those. The latest-call numbers are in
+     the summary for comparison only.
    - Rep bias: needs three completed quarters per rep and a consistent direction; otherwise "no
      clear bias yet". Team bias near zero can hide two reps far off in opposite directions. The
      tracking signal (cumulative error / mean absolute error) is flagged beyond ±4, which needs 5+
@@ -191,3 +218,14 @@ Hand back the `pipeline-report/` folder and a summary in chat:
 
 - `references/method.md`: formulas, default thresholds with source labels, config keys.
 - `references/sources.md`: the research behind each default, with links.
+
+## Grounded in
+
+Pages of the RevOps wiki behind the exclusion, accuracy, commit, push and lens rules:
+
+- [Opportunity stage definitions](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/opportunity-stage-definitions.md)
+- [Forecast accuracy](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/forecast-accuracy.md)
+- [Commit slip rate](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/commit-slip-rate.md)
+- [Close-date push rate](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/close-date-push-rate.md)
+- [Stale pipeline](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-pipeline.md)
+- [Usage revenue forecast like bookings](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/usage-forecast-as-bookings.md)

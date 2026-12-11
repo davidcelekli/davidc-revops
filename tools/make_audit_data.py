@@ -23,8 +23,9 @@ contact_roles. Planted issues, so the audit has something real to find (record I
   - unused fields (partner_region, legacy_segment), an underused one (competitor_notes) and a new
     empty field that must be skipped (renewal_owner);
   - 10 open stages, one barely used (Security Review), one named for a seller activity;
-  - account hierarchy: a child with a different owner (A0125), a same-domain regional entity with
-    no parent (A0126), and a clean child (A0127).
+  - account hierarchy: a child with its own owner (A0125, a decoy: a child account may have its own
+    owner, so it is flagged only when the config sets child_owner_follows_parent), a same-domain
+    regional entity with no parent (A0126), and a clean child (A0127).
 
 Standard library only. Deterministic: same seed, same files.
 

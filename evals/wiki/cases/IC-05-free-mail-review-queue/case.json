@@ -1,0 +1,6 @@
+{
+ "id": "IC-05-free-mail-review-queue",
+ "skill": "revops-icp-scoring",
+ "title": "Sign-up on a personal email domain",
+ "command": "{py} {skill}/scripts/icp_score.py --customers {input}/customers.csv --prospects {input}/prospects.csv --lost {input}/lost_deals.csv --out {out}"
+}

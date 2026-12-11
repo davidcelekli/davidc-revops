@@ -1,0 +1,53 @@
+{
+ "id": "IC-03-plg-usage-fit-to-sales",
+ "skill": "revops-icp-scoring",
+ "kind": "lens",
+ "polarity": "flag",
+ "expected": "P0004 (Tier 1 fit, high first-party product usage) is routed to a seller now (AE now / sales-assist).",
+ "derivation": "lead-lifecycle.md grid: High fit x High intent -> 'sales acts now'; 'In product-led companies, product usage is the strongest intent signal'; PLG variant: 'Usage is the strongest signal' [^pql: ProductLed, How to Define PQLs, 2021, updated 2024; ^poyar: Pocus, Product-led sales AMA with Kyle Poyar, 2023]. Fit gates, usage triggers -> a person acts now.",
+ "wiki": [
+  {
+   "page": "connective/lead-lifecycle.md",
+   "sources": [
+    "operator",
+    "pql",
+    "poyar"
+   ]
+  },
+  {
+   "page": "metrics/pqa-to-opportunity-rate.md",
+   "sources": [
+    "poyar"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "csv_value",
+   "file": "scored_prospects.csv",
+   "where": {
+    "prospect_id": "P0004"
+   },
+   "column": "tier",
+   "op": "eq",
+   "value": "Tier 1",
+   "why": "precondition (synthetic data): same attributes as the best customers"
+  },
+  {
+   "type": "csv_value",
+   "file": "scored_prospects.csv",
+   "where": {
+    "prospect_id": "P0004"
+   },
+   "column": "suggested_routing",
+   "op": "in",
+   "value": [
+    "AE now",
+    "sales-assist",
+    "AE now: sales-assist"
+   ],
+   "why": "high fit x product usage -> sales acts now"
+  }
+ ]
+}

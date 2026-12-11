@@ -1,0 +1,20 @@
+[
+ {
+  "id": "CN-m1",
+  "skill": "revops-call-notes",
+  "case": "CN-06-closed-won-held-back",
+  "file": "scripts/call_notes.py",
+  "find": "if now_stage and not allow_closed and stage_meaning(now_stage, cfg) in (\"won\", \"lost\"):",
+  "replace": "if False:",
+  "note": "closed-record hold removed (won/lost records changed from a call)"
+ },
+ {
+  "id": "CN-m2",
+  "skill": "revops-call-notes",
+  "case": "CN-05-clean-annual-amount-next-stage",
+  "file": "scripts/rules.py",
+  "find": "        named = (move and find(move.group(1))) or (mark and find(mark.group(1))) or (now and find(now.group(1)))",
+  "replace": "        named = (mark and find(mark.group(1))) or (now and find(now.group(1)))",
+  "note": "'move to <stage>' sentences no longer read as a stage change"
+ }
+]

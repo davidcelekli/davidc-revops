@@ -1,0 +1,6 @@
+{
+ "id": "IC-06-clean-unowned-fit",
+ "skill": "revops-icp-scoring",
+ "title": "Clean control: unowned well-fit prospect, own domain, no signal",
+ "command": "{py} {skill}/scripts/icp_score.py --customers {input}/customers.csv --prospects {input}/prospects.csv --lost {input}/lost_deals.csv --out {out}"
+}

@@ -1,0 +1,29 @@
+{
+ "id": "CC-04-wrong-grr",
+ "skill": "revops-claim-check",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "FALSE: the data gives 94.0% for 2026-Q3, three points under the 97% stated.",
+ "derivation": "GRR as defined (trailing-12-month cohort, expansion excluded) [saascap] is 94.0% in the source; 97% is outside half a point of it.",
+ "wiki": [
+  {
+   "page": "metrics/gross-revenue-retention.md",
+   "sources": [
+    "saascap"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "csv_value",
+   "file": "claim_results.csv",
+   "where": {
+    "id": "grr"
+   },
+   "column": "verdict",
+   "op": "eq",
+   "value": "FALSE"
+  }
+ ]
+}

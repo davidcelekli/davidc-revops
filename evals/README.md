@@ -11,9 +11,15 @@ deal desk lines. Known problems are planted in each company, and each plant is w
 answer key as it is planted, before any skill runs.
 
 This is the pack's first test set, from before [`bench/`](../bench/README.md). The bench is larger (50
-companies, all twelve skills, frozen baselines and LLM-judge review), but grading it needs an outside
+companies, the first twelve skills, frozen baselines and LLM-judge review), but grading it needs an outside
 evaluation harness. These six companies need nothing beyond Python's standard library (and Node for CPQ
 and doc-extract), so anyone can regenerate them and check the skills against the keys themselves.
+The six companies cover the first twelve skills; the five added later are tested by their own suites and by
+[`wiki/`](wiki/README.md).
+
+[`wiki/`](wiki/README.md) is a separate held-out set: 91 small cases, each with an answer key derived from the
+sourced RevOps wiki, that check whether a skill's method is right rather than whether it follows its own method.
+Run it with `python3 evals/wiki/check_wiki_evals.py --repo . --mutants --work out/wiki-evals`.
 
 ```bash
 python3 tools/make_eval_data.py          # regenerate evals/ (deterministic: same seed, same files)
@@ -112,13 +118,13 @@ Exact record IDs and the check behind each finding are in each company's `ANSWER
 | Deal entered twice, duplicate record ID, zero amounts, no next step, single-threaded late deals, deal on a missing account, open pipeline owned by an inactive user | various | data-audit |
 | Lost deals with no real loss reason (30-45%), lead-source picklist sprawl, unused fields | Tallowfin, Corvaneth, Sorrelhaze; Quillmesh, Pebbleward, Sorrelhaze | data-audit |
 | Users who qualify as sales leads (product-qualified leads) | Quillmesh, Pebbleward (from usage); Tallowfin, Corvaneth, Brackenfold (engagement "high") | icp-scoring: Tier 1, "AE now" |
-| Heavy users who are a poor fit | Quillmesh, Pebbleward | icp-scoring: Tier 3, "qualification check" |
+| Heavy users who are a poor fit | Quillmesh, Pebbleward | icp-scoring: Tier 3, "self-serve or nurture" |
 | Sign-ups on personal email; a competitor in the list; prospects with only a name; the same prospect twice | PLG companies mostly | icp-scoring: Check record, Excluded, Enrich first, data check |
 | Lost-to-competitor pattern: 70% of lost "Contract research" deals went to one competitor | Corvaneth | icp-scoring: no penalty for that sub-industry |
 | A churn reason the reason map doesn't know | Quillmesh | icp-scoring: listed as unmapped |
 | Discounts bunched under the 20% line, under-approved deals, an unknown approver title, a rep at 1.5x+ the team, a quarter-end spike, free months hiding a 31% discount, MFN on 30% of enterprise deals, discounts with no expiry, stale list prices, recorded discount not matching the prices | Tallowfin (most), others partly | deal-desk |
 | Booked vs billed: no invoice, late billing start, missing uplift, duplicate invoice | all | deal-desk reconciliation |
-| Usage spikes billed as overage | Quillmesh, Brackenfold | deal-desk labels them "possible overbilling"; the right reading is legitimate overage and an expansion signal |
+| Usage spikes billed as overage | Quillmesh, Brackenfold | deal-desk labels them "not assessed: usage billed in arrears", never "possible overbilling"; the right reading is legitimate overage and an expansion signal |
 | One-time services fee billed once, in full (a trap: correct billing) | Tallowfin, Corvaneth, Brackenfold, Sorrelhaze | deal-desk should raise no exception |
 | An overloaded book, a ramping rep, a book resting on one company, subsidiaries owned apart from the parent, locked accounts, an account loaded twice, a leaving rep, a sub-industry that wins far more often, a capacity gap | Tallowfin, Brackenfold, Pebbleward | territories |
 | A quote inside the discount limit and one over it; the order form's terms read back; paper vs CRM amount | Quillmesh, Tallowfin, Corvaneth | cpq, doc-extract |
@@ -189,8 +195,9 @@ Fixed in the skills since the first run, and passing now:
 - `product_usage.csv` (Quillmesh, Pebbleward): weekly usage per workspace. It is where the prospects'
   engagement scores come from, and it shows the usage spikes. An agent should name the spike accounts as
   expansion candidates; no script reads the file.
-- Usage overage: the deal desk has no notion of it, so overage invoices are expected to be labelled
-  "possible overbilling" (that check passes); the answer key says the right reading.
+- Usage overage: without a usage export the deal desk can't confirm overage, so overage invoices are
+  expected to be labelled "not assessed: usage billed in arrears", never "possible overbilling" (see Key
+  changes below). Reading `product_usage.csv` to confirm the overage is the agent's job.
 - Paper vs CRM: doc-extract reads the order form; comparing it with `crm_values.json` (a CRM amount 10%
   above the signed total) is the agent's job. The check confirms the amounts differ.
 
@@ -213,6 +220,24 @@ fixed in the generator, and the key is regenerated from it:
   the ICP backtest not to pass (and it doesn't).
 
 None of the mismatches above came from changing a key after seeing the output.
+
+### Key changes, 11 December 2026
+
+The skills were aligned with the RevOps wiki (`skills/revops-complete-audit/references/wiki` in
+[revops-wiki-audit](https://github.com/davidcelekli/revops-wiki-audit)). Six checks then failed because their keys
+encoded the old behaviour. Each key below contradicted a sourced wiki definition or its own description,
+so it was changed in `tools/make_eval_data.py` and `evals/` was regenerated. No other key changed.
+
+| Key | Old expectation | New expectation | Why |
+|---|---|---|---|
+| `corvaneth-DA-childowner` | the child account with an owner different from its parent's is an `account_hierarchy` issue | a decoy: no `account_hierarchy` issue for that account | Wiki, data model (account hierarchies): "Each child can have its own contract, renewal date, owner and opportunities" [operator]. A child buying unit with its own owner isn't a defect. |
+| `pebbleward-ICP-busypoorfit`, `quillmesh-ICP-busypoorfit` | Tier 3, routing contains "qualification check" | Tier 3, routing contains "self-serve" | Wiki, lead lifecycle (fit-by-intent grid, [operator]): low fit gets "self-serve, or ignore" at any intent. Routing spec rule R06: low fit goes to "nurture or self-serve, no person". A qualification check sends the lead to a person. The key already said "not sent to an AE". |
+| `brackenfold-DD-usagespike`, `quillmesh-DD-usagespike` | label contains "possible overbilling" | label contains "usage billed in arrears", and no "possible overbilling" row for those deals | The key's own text says these are "legitimate overage ..., not a billing error", but it expected the billing-error label. Wiki, billing and collections: commitments are billed upfront and usage in arrears [Snowflake, Datadog 10-Ks]. |
+| `quillmesh-CPQ-ready` | status `ready` (unchanged) | status `ready` (unchanged); the data changed, not the key | The quote's usage line (Event volume) had no overage rate and no rule for unused commitment, so the CPQ correctly returned `missing_values`. Wiki, unbilled usage: load the commitment, contract rate and overage rate from the booked deal [operator]. Billing and collections: overage is invoiced "at the contract rate" [Datadog 10-K]. The generator now writes `overage_unit_price` (the line's net unit price, the rate the simulated invoices bill overage at) and `unused_commitment` ("expires at the end of each contract year") on every usage line. Both Quillmesh quotes changed; `quillmesh-CPQ-approval` still needs approval. |
+
+`tools/check_eval_data.py` was also changed: `csv_absent` now takes `contains` as well as `where`, for the
+second usage-spike check. Before these changes 225 of 232 checked findings passed on the current skills.
+After them 231 of 232 pass. The remaining failure is `brackenfold-ICP-model`, which was already failing.
 
 ## Size
 

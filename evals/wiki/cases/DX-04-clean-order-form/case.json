@@ -1,0 +1,6 @@
+{
+ "id": "DX-04-clean-order-form",
+ "skill": "revops-doc-extract",
+ "title": "A standard order form: 60 days' notice, a 5% cap, standard payment terms, no special clauses",
+ "command": "{node} {skill}/scripts/parse.ts --in {input}/order_form.md --out {out}"
+}

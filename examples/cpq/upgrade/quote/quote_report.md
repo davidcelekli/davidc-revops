@@ -32,7 +32,7 @@ Why each price is what it is:
 
 ## Approvals
 
-No discount is above a discount limit.
+No discount is above a discount limit, and there is no special term or custom line.
 
 ## Warnings
 

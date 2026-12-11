@@ -1,0 +1,40 @@
+{
+ "id": "CQ-02-custom-line-needs-approval",
+ "skill": "revops-cpq",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "Status is not 'ready': a line with no catalogue SKU (a custom build) needs a feasibility/approval step before it can be quoted.",
+ "derivation": "discount-approval-matrix row 'Custom product or delivery: standard catalogue only; needs product or engineering feasibility review'. custom-deal-without-feasibility-check describes custom work sold without that review as a failure mode.",
+ "wiki": [
+  {
+   "page": "templates/discount-approval-matrix.md",
+   "sources": [
+    "gitorder",
+    "gitdd"
+   ]
+  },
+  {
+   "page": "failure-modes/custom-deal-without-feasibility-check.md",
+   "sources": [
+    "operator"
+   ]
+  }
+ ],
+ "gap_p0": "cpq P0 2: custom (non-catalogue) lines leave a quote `ready` with no approval",
+ "checks": [
+  {
+   "type": "json",
+   "file": "priced_quote.json",
+   "path": "status",
+   "op": "ne",
+   "value": "ready"
+  },
+  {
+   "type": "json",
+   "file": "priced_quote.json",
+   "path": "approvals_pending",
+   "op": "contains",
+   "value": "CUSTOM-ERP"
+  }
+ ]
+}

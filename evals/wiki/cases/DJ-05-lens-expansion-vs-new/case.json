@@ -1,0 +1,6 @@
+{
+ "id": "DJ-05-lens-expansion-vs-new",
+ "skill": "revops-deal-journeys",
+ "title": "Expansion and new-business deals in one book, converting very differently",
+ "command": "{py} {skill}/scripts/deal_journeys.py --opportunities {input}/opportunities.csv --stage-history {input}/stage_history.csv --activities {input}/activities.csv --contact-roles {input}/contact_roles.csv --timeline-accounts 0 --as-of 2026-12-01 --out {out}"
+}

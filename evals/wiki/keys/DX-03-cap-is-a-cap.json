@@ -1,0 +1,34 @@
+{
+ "id": "DX-03-cap-is-a-cap",
+ "skill": "revops-doc-extract",
+ "kind": "lens",
+ "polarity": "value",
+ "expected": "price_uplift_cap is found and equals 4 (percent): 'no more than 4%' is a cap.",
+ "derivation": "Mirror of DX-02. discount-approval-matrix row 'Renewal uplift waived or capped': a ceiling on the renewal increase is a cap. 'no more than four percent (4%)' -> 4.",
+ "wiki": [
+  {
+   "page": "templates/discount-approval-matrix.md",
+   "sources": [
+    "gitdd",
+    "gitorder"
+   ]
+  },
+  {
+   "page": "templates/renewal-playbook-and-churn-codes.md",
+   "sources": [
+    "sfben"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "json",
+   "file": "fields.json",
+   "path": "fields[name=price_uplift_cap].value",
+   "op": "approx",
+   "value": 4,
+   "tol": 0.001
+  }
+ ]
+}

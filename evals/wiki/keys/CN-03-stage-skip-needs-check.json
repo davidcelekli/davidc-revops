@@ -1,0 +1,53 @@
+{
+ "id": "CN-03-stage-skip-needs-check",
+ "skill": "revops-call-notes",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "The Discovery -> Negotiation move (skips Demo and Proposal) is not offered as a plain Update; it is a Check (or held back) for a person, because a skipped stage breaks the stage rules and an API write would bypass them.",
+ "derivation": "validation-rule-catalogue.md OPP-004: 'stage moves more than one step forward' -> hard block 'stages can't be skipped'; 'HubSpot can ... stop deals skipping stages or moving back, but super admins, workflows and the API can bypass most of those rules' [^hsrules: HubSpot, set up pipeline rules and conditional stage properties]. Stage order Discovery(1) -> Negotiation(4) is a 3-step jump.",
+ "wiki": [
+  {
+   "page": "templates/validation-rule-catalogue.md",
+   "sources": [
+    "hsrules",
+    "sfval"
+   ]
+  },
+  {
+   "page": "connective/systems.md",
+   "sources": [
+    "hsrules"
+   ]
+  }
+ ],
+ "gap_p0": "call-notes P0: backward or skipped stage moves offered as Update",
+ "checks": [
+  {
+   "type": "csv",
+   "file": "recommendations.csv",
+   "where": {
+    "record_id": "OPP-2003",
+    "field": "stage",
+    "status": "Update"
+   },
+   "op": "absent",
+   "why": "skipped stage is not a plain update"
+  },
+  {
+   "type": "csv",
+   "file": "recommendations.csv",
+   "where": {
+    "record_id": "OPP-2003",
+    "field": "stage"
+   },
+   "where_in": {
+    "status": [
+     "Check",
+     "Held back"
+    ]
+   },
+   "op": "present",
+   "why": "a person must confirm"
+  }
+ ]
+}

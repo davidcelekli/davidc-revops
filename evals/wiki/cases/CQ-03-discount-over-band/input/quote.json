@@ -1,0 +1,60 @@
+{
+ "name": "Order form: Halvorsen Grain",
+ "template": "order_form",
+ "currency": "USD",
+ "term_months": 12,
+ "start_on": "2027-01-01",
+ "lines": [
+  {
+   "sku": "LP-1",
+   "quantity": "2",
+   "discount_percent": "25"
+  },
+  {
+   "sku": "FM-2",
+   "quantity": "2",
+   "discount_percent": "25"
+  }
+ ],
+ "customer": {
+  "name": "Halvorsen Grain",
+  "billing_address": "7 Mill Lane, Exampleton",
+  "company_number": "HG-0042",
+  "registered_address": "7 Mill Lane, Exampleton",
+  "tax_id": "TX-HG0042",
+  "phone": "555-0142",
+  "billing_contact": "Ines Varga",
+  "billing_email": "ap@halvorsen-grain.example",
+  "po_number": "PO-7781"
+ },
+ "values": {
+  "seller_name": "Ledgerline",
+  "seller_address": "2 Quay Street, Exampleton",
+  "order_number": "Q-1001",
+  "offer_expires": "2026-12-31",
+  "billing_frequency": "Annually in advance",
+  "payment_terms": "Net 30",
+  "agreement_date": "2026-12-01",
+  "use_case": "Cash forecasting",
+  "permitted_users": "As listed above",
+  "entities_covered": "Halvorsen Grain only",
+  "data_region": "United States",
+  "payment_method": "Bank transfer",
+  "seller_legal_name": "Ledgerline Ltd",
+  "remittance_details": "Bank details are printed on each invoice"
+ },
+ "signatories": [
+  {
+   "role": "client",
+   "name": "Ines Varga",
+   "email": "ines.varga@halvorsen-grain.example",
+   "title": "CFO"
+  },
+  {
+   "role": "provider",
+   "name": "Oren Black",
+   "email": "oren.black@ledgerline.example",
+   "title": "Account Executive"
+  }
+ ]
+}

@@ -411,8 +411,15 @@
     return { since: since, dealGap: mm.deal_gap || null, deal: mm.deal || null };
   }
 
+  // The ARR bridge's line for one period: the text Python wrote (it carries the NRR/GRR window), else built here.
+  function periodSummary(mt, v, format) {
+    if (mt.text) return mt.text;
+    return v + ": NRR " + fmt(mt.nrr, "0[.]0%") + ", GRR " + fmt(mt.grr, "0[.]0%") + "; ARR went from " +
+      fmt(mt.start, format || "$0,0") + " to " + fmt(mt.end, format || "$0,0") + ".";
+  }
+
   var api = {
-    entityOf: entityOf, narrowRows: narrowRows, milestoneSince: milestoneSince,
+    entityOf: entityOf, narrowRows: narrowRows, milestoneSince: milestoneSince, periodSummary: periodSummary,
     fmt: fmt, parseFormat: parseFormat, axisFormat: axisFormat, regroup: regroup, aggregate: aggregate,
     finalValue: finalValue, applyFilters: applyFilters, tableRows: tableRows, cellText: cellText, unpack: unpack,
     binIndex: binIndex, wrapLabel: wrapLabel, keepLabels: keepLabels, seriesFill: seriesFill,
@@ -1756,8 +1763,7 @@
       return (a ? a.name : v) + ": " + (o.summaries[v] || "");
     }
     if (o.local === "period" && o.metrics[v]) {
-      var mt = o.metrics[v];
-      return v + ": NRR " + fmt(mt.nrr, "0[.]0%") + ", GRR " + fmt(mt.grr, "0[.]0%") + "; ARR went from " + fmt(mt.start, w.format || "$0,0") + " to " + fmt(mt.end, w.format || "$0,0") + ".";
+      return periodSummary(o.metrics[v], v, w.format);
     }
     return "";
   }

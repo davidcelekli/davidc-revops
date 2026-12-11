@@ -135,6 +135,30 @@
    "text": "Renewal pricing may increase by no more than five percent (5%)"
   },
   {
+   "name": "price_escalator",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "usage_commitment",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "overage_rate",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "unused_commitment_rollover",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
    "name": "free_months",
    "type": "text",
    "status": "not found",
@@ -154,7 +178,7 @@
  "deleted_values": [],
  "summary": {
   "found": 7,
-  "not_found": 10,
+  "not_found": 14,
   "not_assessed": 0,
   "weak": 0,
   "with_conflicts": 0

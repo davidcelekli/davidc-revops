@@ -1,0 +1,49 @@
+{
+  "rules": [
+    {
+      "id": "R01",
+      "if": {
+        "open_opportunity": true
+      },
+      "assign": "opportunity_owner"
+    },
+    {
+      "id": "R02",
+      "if": {
+        "customer": true,
+        "intent": "Expansion"
+      },
+      "assign": "csm"
+    },
+    {
+      "id": "R03",
+      "if": {
+        "owned_account": true
+      },
+      "assign": "account_owner"
+    },
+    {
+      "id": "R04",
+      "if": {
+        "region": "East"
+      },
+      "assign": "team:SDR East"
+    },
+    {
+      "id": "R05",
+      "if": {
+        "region": "West"
+      },
+      "assign": "team:SDR West"
+    },
+    {
+      "id": "R06",
+      "if": {
+        "region": "West",
+        "hand_raiser": true
+      },
+      "assign": "owner:Devon Price"
+    }
+  ],
+  "fallback": "queue:Lead review queue"
+}

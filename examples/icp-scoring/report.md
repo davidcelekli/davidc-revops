@@ -49,6 +49,18 @@ Cutoffs: Tier 1 at 70 [pack default], Tier 2 at 50 [pack default]. A score of 50
 - Tier 1-2 share of tiered prospects: 39% (expected 15-35% [vendor: MadKudu] for a useful list).
 - Suggested cutoffs: Tier 1 >= 76.2, Tier 2 >= 65.4 (aimed at Tier 1 near 12% and Tier 1-2 near 30% [pack default]).
 
+## Routing (first rule that matches wins)
+
+Rules run in this order, after the lead and account routing spec in the RevOps wiki: R01 open opportunity goes to its owner; R02/R03 existing customer (CSM for the same team, account executive for a new team or product); R04 an owned account goes to its owner; R06 low fit (Tier 3) goes to nurture or self-serve, never to a person, however engaged; R07/R08 fit and unowned goes to sales by engagement. Only unowned accounts get SDR outbound. Third-party intent only breaks ties between equal fit scores in the work order (no intent column in this file).
+
+| Rule | Prospects |
+|---|---|
+| R06 low fit | 91 |
+| R07 fit, engaged | 13 |
+| R08 fit, unowned | 44 |
+| enrich first | 46 |
+| matching: free-mail domain | 6 |
+
 ## Backtest (5-fold: attributes were chosen and weighted inside each fold, so each record is scored by a model that never saw it)
 
 | Tier | Records | Win rate (all) | Win rate (excl. situational losses) | Retention | Lost or churned for fit |
@@ -77,6 +89,14 @@ Tests [pack default]: Tier 1 and Tier 3 each need at least 20 records; retention
 
 - **Backtest: passed.**
 - Check for look-ahead: firmographics should be as they were when each deal was signed. Today's values (e.g. headcount after years of growth) make the backtest look better than the model is.
+
+## Out-of-time check (is the model going stale?)
+
+The model is refitted without the wins of the last 90 days [pack default: a quarter] and scores them as if they were new prospects. If recent wins land in Tier 1-2 much less often than earlier wins did, the buyers are changing and the model needs recalibrating [operator practice, via the RevOps wiki's stale-scoring-model page].
+
+- Recent wins in Tier 1-2: 38% of 13 (wins after 2025-06-15 minus 90 days). Earlier wins, cross-validated: 46%. Flag when recent is more than 15 points lower [pack default].
+- Holds: recent wins land in the top tiers about as often as earlier wins.
+- Model tested on data to 2025-06-15; retest by 2025-09-13 [operator practice: quarterly].
 
 ## Enrichment plan
 

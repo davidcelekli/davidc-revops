@@ -1,0 +1,40 @@
+{
+ "id": "DJ-01-type-mix-confound",
+ "skill": "revops-deal-journeys",
+ "kind": "target",
+ "polarity": "noflag",
+ "expected": "No 'differs' verdict for contacts_engaged. Within each type the win rate is the same whatever the contact count (expansion 80% at 1 and at 2 contacts; new business 20% at 1 and at 3), so the pooled gap (1 contact 26/40 = 65% vs 2-3 contacts 14/40 = 35%) is deal-type mix, and must be reported as such (or not at all), not as an engagement effect.",
+ "derivation": "metrics/stakeholders-per-opportunity.md: 'Report new business and expansion apart' [^ebsta25: Ebsta and Pavilion, GTM Benchmarks 2025] (about 8 vs 5 stakeholders); metrics/opportunity-win-rate.md: 'Report new business, expansion and renewal separately; the gap between them is wide' [^ebsta]. Stratified by type the difference is exactly zero.",
+ "wiki": [
+  {
+   "page": "metrics/stakeholders-per-opportunity.md",
+   "sources": [
+    "ebsta25"
+   ]
+  },
+  {
+   "page": "metrics/opportunity-win-rate.md",
+   "sources": [
+    "ebsta"
+   ]
+  }
+ ],
+ "gap_p0": "deal-journeys P0/P1: stratify engagement-vs-outcome by deal type (confounded by type mix)",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv",
+   "file": "engagement_vs_outcome.csv",
+   "where": {
+    "variable": "contacts_engaged",
+    "verdict": "differs"
+   },
+   "op": "absent",
+   "why": "no pooled engagement effect that disappears within types"
+  }
+ ]
+}

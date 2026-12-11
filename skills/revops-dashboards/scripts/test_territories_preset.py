@@ -105,14 +105,23 @@ class Currency(TerritoriesBase):
         self.assertNotIn("notes", spec)
 
 
+def with_gap(s):
+    """The example's capacity set to a plain gap (the territories example itself may be covered)."""
+    s["capacity"].update(status="gap", gap=570350.0, quota_shortfall=False, max_plausible_hires=66,
+                         hires=[{"start": "beginning of the plan year", "contribution_each": 834190.0,
+                                 "hires_for_gap": 1, "backfills": 0, "hires_needed": 1,
+                                 "exceeds_team_multiple": False}])
+
+
 @unittest.skipUnless(have("territories"), "examples/territories missing")
 class CapacityTile(TerritoriesBase):
     def test_plain_gap_still_shows_the_hire_count(self):
-        spec, _ = self.build(os.path.join(EXAMPLES, FOLDERS["territories"]))
+        spec, _ = self.build(self.copy(os.path.join(EXAMPLES, FOLDERS["territories"]), with_gap))
         self.assertEqual(self.tile(spec)["detail"], "1 hire(s) close the gap")
 
     def test_older_output_without_the_new_fields_keeps_the_hire_count(self):
         def edit(s):
+            with_gap(s)
             for k in ("quota_shortfall", "max_plausible_hires"):
                 s["capacity"].pop(k, None)
             for h in s["capacity"]["hires"]:
@@ -128,6 +137,7 @@ class CapacityTile(TerritoriesBase):
 
     def test_a_count_beyond_the_team_multiple_is_never_the_headline(self):
         def edit(s):
+            with_gap(s)
             for h in s["capacity"]["hires"]:
                 h["hires_needed"], h["exceeds_team_multiple"] = 90, True
             s["capacity"]["max_plausible_hires"] = 66

@@ -182,7 +182,9 @@ class HiringRun(Run):
         self.assertEqual(cap["status"], "gap")                     # the fields the benchmark reads are unchanged
         self.assertTrue(cap["quota_shortfall"])
         self.assertEqual(cap["max_plausible_hires"], 9)
-        self.assertTrue(all(h["exceeds_team_multiple"] for h in cap["hires"] if h["hires_needed"] > 9))
+        # a role opened at Q4 starts after the 3-month hiring lead, so it adds nothing this year (None)
+        self.assertTrue(all(h["exceeds_team_multiple"] for h in cap["hires"]
+                            if h["hires_needed"] is not None and h["hires_needed"] > 9))
         self.assertIsInstance(cap["hires"][0]["hires_needed"], int)
         rep = self.out("report.md")
         section = rep.split("## Capacity", 1)[1].split("\n## ", 1)[0]

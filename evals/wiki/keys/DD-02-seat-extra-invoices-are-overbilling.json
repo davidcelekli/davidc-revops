@@ -1,0 +1,36 @@
+{
+ "id": "DD-02-seat-extra-invoices-are-overbilling",
+ "skill": "revops-deal-desk",
+ "kind": "lens",
+ "polarity": "flag",
+ "expected": "S1 gets a 'possible overbilling' exception: a fixed-fee seat subscription has no metered usage, so 23,000 billed on top of the 60,000 year is billing above the booking.",
+ "derivation": "unbilled-usage, Varies by segment: 'Fixed-fee seat subscriptions don't meter billable usage.' Booked year 1 = 50 x 1,200 = 60,000; billed = 60,000 + 23,000 = 83,000, 38% above the booking, well past any rounding tolerance. Mirror of DD-01: same invoices, the lens (seat vs hybrid) flips the expected verdict.",
+ "wiki": [
+  {
+   "page": "failure-modes/unbilled-usage.md",
+   "sources": [
+    "datadog"
+   ]
+  },
+  {
+   "page": "segments/seat-subscription.md",
+   "sources": [
+    "unsourced"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "csv",
+   "file": "reconciliation_exceptions.csv",
+   "where": {
+    "deal_id": "S1"
+   },
+   "contains": {
+    "label": "overbilling"
+   },
+   "op": "present"
+  }
+ ]
+}

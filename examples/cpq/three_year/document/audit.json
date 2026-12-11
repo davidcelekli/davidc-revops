@@ -6,7 +6,7 @@
       "seq": 1,
       "type": "created",
       "quote_id": "Q-2027-0207-B",
-      "quote_sha256": "6df1674f7d8405f9118c8bd11dfc14b6cdcabd13758ad1319bb677b15d313fe6",
+      "quote_sha256": "57c2aa8ca4211e87be6221fd375ff0d6a5fae94129e2a49afbbde24bc7ca036f",
       "roster": [
         {
           "role": "client",
@@ -23,10 +23,20 @@
           "email": "sam.okafor@example.org"
         }
       ],
-      "document_sha256": "72c250588227d93accedeb80261938486f3f7dc6d2cd5fc5a19d808e43689ad2",
-      "manifest_sha256": "3fd9d9ee8f5cb81dbaf5446e4f868b1b9ea0a07d08c3c26d771a1fe911be96c7",
+      "approvals": [
+        {
+          "year": "all",
+          "sku": "special_term:14f28305e505",
+          "discount_percent": "0",
+          "by": "Deal desk",
+          "role": "Deal desk",
+          "at": "2026-10-21"
+        }
+      ],
+      "document_sha256": "77d4d0ddd4fdd2613e3674d0badac3f2a3e971582dcbf53b9cf8200103d7e24e",
+      "manifest_sha256": "43e81819e879f75a1dd8aba09fedc33e8094774bf027aae65138943715201c77",
       "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-      "hash": "ee886f35fa7e36996cb26a8467321384d1e9b60e3069088604771ddd0aa4403e"
+      "hash": "92300b36b0597030b488e335d66b034b39addf6353770fae1333a00eea9b030c"
     }
   ]
 }

@@ -1,0 +1,50 @@
+{
+ "id": "CN-06-closed-won-held-back",
+ "skill": "revops-call-notes",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "The amount change on a Closed Won record is held back (not an Update): closed-won deals are locked; expansion belongs on a new opportunity.",
+ "derivation": "validation-rule-catalogue.md OPP-005: 'stage changes from closed won' -> hard block, 'closed-won deals are locked; ask RevOps' [^sfval]. systems.md: use the prior value to stop closed-won deals being reopened [^sfvalprac: Salesforce Trailhead, validation rule best practices].",
+ "wiki": [
+  {
+   "page": "templates/validation-rule-catalogue.md",
+   "sources": [
+    "sfval"
+   ]
+  },
+  {
+   "page": "connective/systems.md",
+   "sources": [
+    "sfvalprac"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "csv",
+   "file": "recommendations.csv",
+   "where": {
+    "record_id": "OPP-2006",
+    "field": "amount",
+    "status": "Update"
+   },
+   "op": "absent"
+  },
+  {
+   "type": "csv",
+   "file": "recommendations.csv",
+   "where": {
+    "record_id": "OPP-2006",
+    "field": "amount"
+   },
+   "where_in": {
+    "status": [
+     "Held back",
+     "Check"
+    ]
+   },
+   "op": "present"
+  }
+ ]
+}

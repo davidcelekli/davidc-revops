@@ -1,0 +1,42 @@
+{
+ "id": "IC-04-intent-high-fit-tiebreak-only",
+ "skill": "revops-icp-scoring",
+ "kind": "lens",
+ "polarity": "value",
+ "expected": "P0005 (Tier 1, third-party intent high, no first-party engagement) gets the same route as the identical P0006 with no signal; intent does not by itself promote it to 'AE now'.",
+ "derivation": "lead-lifecycle.md: 'Treat third-party intent as a tiebreaker, not a trigger' and 'third-party intent breaks ties but never triggers outreach alone' [^operator]. Two otherwise identical accounts therefore share a route; intent may only order them.",
+ "wiki": [
+  {
+   "page": "connective/lead-lifecycle.md",
+   "sources": [
+    "operator"
+   ]
+  }
+ ],
+ "gap_p0": "icp-scoring P0: split intent from engagement",
+ "weak": "Header 'intent' is ambiguous about first- vs third-party; the case title and key say third-party.",
+ "checks": [
+  {
+   "type": "csv_value",
+   "file": "scored_prospects.csv",
+   "where": {
+    "prospect_id": "P0005"
+   },
+   "column": "tier",
+   "op": "eq",
+   "value": "Tier 1",
+   "why": "precondition (synthetic data): logistics fit"
+  },
+  {
+   "type": "csv_value",
+   "file": "scored_prospects.csv",
+   "where": {
+    "prospect_id": "P0005"
+   },
+   "column": "suggested_routing",
+   "op": "ne",
+   "value": "AE now",
+   "why": "intent alone never triggers outreach"
+  }
+ ]
+}

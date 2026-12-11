@@ -48,7 +48,7 @@ blank line (`pages[].offset`). Quotes copied from `reading_order.md` therefore v
 | money | `$56,000.00`, `USD 1,200`, `3,500.50 GBP`, `EUR 1.200,50`, `EUR 10 000`, `CHF 1'250.00`, `PLN 91,489.01`, `CA$29,440.80`, `₩2,000`, `$24k`, `$1.2M`, `USD 3bn`, `$2 million`; `per user per month` or `/seat` after it is kept as `unit`. Codes: USD EUR GBP CAD AUD NZD JPY CHF SEK NOK DKK ISK PLN CZK HUF RON BGN ILS AED SAR INR SGD HKD CNY TWD KRW THB MYR IDR BRL MXN ZAR (codes that are also words or product names before a number, such as ALL, TOP, TRY, PEN, CUP, PHP, are left out); symbols `$ US$ CA$ C$ AU$ A$ NZ$ HK$ S$ SG$ MX$ R$ € £ ¥ ₩ ₹`; JPY, KRW and ISK have no minor units | decimal string, `currency`, `unit` |
 | percent | `5%`, `1,5%`, `17.6 percent`, `five percent` | number (0-100) |
 | duration | `thirty-six (36) months`, `36-month`, `3 years` (36), `2.5 years` (30), `one hundred twenty months` | months |
-| days | `sixty (60) days`, `30 calendar days`, `2 weeks` (14), `10 business days` (unit `business_days`) | days, `unit` |
+| days | a notice period: `sixty (60) days`, `30 calendar days`, `2 weeks` (14), `10 business days` (unit `business_days`), `three (3) months` (3, unit `months`, never turned into days). A month count followed by term, period, renewal, subscription, contract or commitment (`12-month terms`) is a term length, not a notice | the number, `unit` (`days`, `business_days` or `months`) |
 | date | ISO, `March 3, 2026`, `1 April 2026`, `the 1st day of July 2026`, `13/04/2026`; `03/04/2026` is ambiguous unless `--date-order mdy` or `dmy` is given | ISO date |
 | payment_terms | `Net 45`, `net-30`, `due upon receipt`; right after a `Payment terms:` label (a `:` or `-` is required), a worded term of at most 8 words with no digits that names a schedule (`Annual upfront`, `quarterly in advance`, `monthly in arrears`, `due on signature`), kept as written | `Net 45`, `days`; or the worded term |
 | count | a whole number that is not money, a percent, a duration or a date (`Seats: 250 named users`) | number |
@@ -109,7 +109,24 @@ Bare "agent", "model" and "parser" do not count as an automated reader, because 
 
 A field with `exclude_context` drops a match whose sentence contains one of those words: `price_uplift_cap` ignores
 sentences about late payment, overdue amounts and interest. Its labels all name a price or fee; bare "increase" is
-not a label.
+not a label. `exclude_unless` drops a match whose sentence has one of its `words` unless it also has one of its
+`unless` words.
+
+**Cap or escalator.** `price_uplift_cap` is a ceiling ("may increase by no more than 5%", "up to 7%");
+`price_escalator` is an increase the contract requires ("fees will increase by 7% at each renewal", "Annual
+escalator: 5%"). The cap drops sentences that say will/shall increase, automatic increase or escalator, unless they
+also say no more than, up to, not exceed, at most, capped, maximum or may increase; the escalator drops sentences with
+those ceiling words. "The escalator shall not exceed 5%" is therefore neither: read it. A cap match with no ceiling
+wording at all ("Annual uplift: 7%", "Price increase: 7% per year") is kept but weak, flagged `no_ceiling_wording`: it
+may be a required increase, so read the clause before treating it as a maximum. An index-linked rate (CPI +
+2%) is weak on both. Why it matters: about 29% of signed agreements carry an automatic increase, most often 5-8%
+(Common Paper's 2024 benchmark), and a renewals check that reads 7% as a ceiling calls a 3% quote "within cap" when
+the paper requires 7%.
+
+**Usage terms** (usage-based and hybrid pricing): `usage_commitment` (a money total: the committed spend or credits),
+`overage_rate` (money, usually per unit, kept with its `unit`), `unused_commitment_rollover` (yes when unused credits
+roll or carry over, no when they expire or are forfeited). The wiki places commitment, overage and rollover on the
+order form so they can be joined to metered usage.
 
 Ties are broken by confidence, then label order (more specific labels first), then page and position. Other values
 for the same field are listed as `conflicts`, except plain weak `next_line` matches; flagged weak matches (a footer
@@ -118,9 +135,12 @@ flags, plus `fields_weak` and `fields_with_conflicts`; `report.md` says how many
 counted in `ignored_on_instruction_like_lines`. A field with no match is "not found". If no page has text, every
 field is "not assessed".
 
-Derived (`fields.json` `derived`, never mixed with found values): `end_date` = start + term months - 1 day, only when
-no end date is stated; `notice_deadline` = end date - notice days. A notice period in business days gives no
-deadline: counting business days back needs the contract's holiday calendar. `derived_skipped` says so.
+Derived (`fields.json` `derived`, never mixed with found values): `end_date` = start + term months - 1 day, kept at
+month end, only when no end date is stated (Mar 1 + 1 month ends Mar 31; Jan 31 + 1 month ends Feb 28, or 29 in a
+leap year; Feb 29 2024 + 12 ends Feb 28 2025; Mar 31 + 3 ends Jun 30: the same rule as revops-renewals);
+`notice_deadline` = end date - notice days, or for a notice in months the end date moved back that many calendar
+months with the day clamped to the month's length (Mar 31 - 1 month = Feb 28). A notice period in business days gives
+no deadline: counting business days back needs the contract's holiday calendar. `derived_skipped` says so.
 
 ### Schema for extra fields
 
@@ -135,7 +155,9 @@ deadline: counting business days back needs the contract's holiday calendar. `de
 
 With this schema, `Seats: 250 named users` gives `seats` = 250. Names are snake_case. Unknown keys stop the run with
 an error. Optional keys: `total` (money fields that mean a total), `exclude_context` (words that disqualify a match
-in the same sentence), `match_without_label`. Labels are tried in order. A field with a default's
+in the same sentence), `exclude_unless` (`{"words": [...], "unless": [...]}`: words that disqualify a match unless
+the sentence also has one of `unless`), `weak_without` (`{"words": [...], "flag": "name: why"}`: a match whose
+sentence has none of `words` is weak, with that flag), `match_without_label`. Labels are tried in order. A field with a default's
 name replaces it (`--replace-schema` uses only your file). A text field needs `Label:` in the document, or a label
 that ends in `:`, `.` or `#`.
 

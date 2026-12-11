@@ -31,6 +31,10 @@ Status: **ok**.
 - total_contract_value: not found
 - auto_renewal: not found
 - notice_period: not found
+- price_escalator: not found
+- usage_commitment: not found
+- overage_rate: not found
+- unused_commitment_rollover: not found
 - free_months: not found
 - non_standard_clauses: not found
 

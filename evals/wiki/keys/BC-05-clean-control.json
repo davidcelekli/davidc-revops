@@ -1,0 +1,42 @@
+{
+ "id": "BC-05-clean-control",
+ "skill": "revops-billing-collections",
+ "kind": "control",
+ "polarity": "noflag",
+ "expected": "No findings: every scheduled invoice exists, every overage month is billed at the contract rate in arrears, all invoices are paid within net 30 except the November overage invoice, which is not yet due.",
+ "derivation": "areas/billing-collections.md: commitment in advance, overage in arrears [^datadog]; metrics/days-sales-outstanding.md: net 30 is the standard term [^cpaper]; nothing overdue, so nothing to chase [^stripe].",
+ "notes": "Input fix after the first run: the monthly-in-advance commitment had no invoice for December, which falls due on the as-of day (2026-12-01); the skill rightly reported it as a missing period. A December invoice dated 2026-12-01 (open) was added. Expected value and polarity unchanged.",
+ "wiki": [
+  {
+   "page": "areas/billing-collections.md",
+   "sources": [
+    "datadog",
+    "salesforce",
+    "okta",
+    "operator"
+   ]
+  },
+  {
+   "page": "metrics/days-sales-outstanding.md",
+   "sources": [
+    "cpaper",
+    "stripe"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv",
+   "file": "findings.csv",
+   "op": "count_eq",
+   "value": 0,
+   "missing_ok": true
+  }
+ ]
+}

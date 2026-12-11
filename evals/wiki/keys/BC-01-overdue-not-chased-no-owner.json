@@ -1,0 +1,51 @@
+{
+ "id": "BC-01-overdue-not-chased-no-owner",
+ "skill": "revops-billing-collections",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "I-102 (75 days past due, no owner on the invoice or in the chase log) is flagged for having no owner. I-101 (45 days past due, nothing in the chase log) is flagged as not chased. I-103 (52 days, owned and chased on 2026-11-20) and I-104 (paid) are not flagged.",
+ "derivation": "failure-modes/overdue-invoices-not-chased.md, Signal: 'nobody can name the owner of an invoice 30 days overdue' [^stripe]; How to check: 'count invoices over 60 days overdue, and ask who owns each' [^stripe]; Fix: name an owner and review the ageing weekly [^stripe]. metrics/days-sales-outstanding.md: 'Every invoice in the oldest ageing bands has a named owner' [^stripe].",
+ "wiki": [
+  {
+   "page": "failure-modes/overdue-invoices-not-chased.md",
+   "sources": [
+    "stripe",
+    "upflow"
+   ]
+  },
+  {
+   "page": "metrics/days-sales-outstanding.md",
+   "sources": [
+    "stripe",
+    "upflow"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "weak": "The wiki names the owner test at 30 and 60 days overdue but sets no chase-recency rule; I-101's 'not chased' rests on the failure mode's title and the weekly-review fix.",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "findings.csv",
+   "regex": "(?m)^(?=[^\\n]*I-102)(?=[^\\n]*owner)[^\\n]*$",
+   "op": "present"
+  },
+  {
+   "type": "text",
+   "file": "findings.csv",
+   "regex": "(?m)^(?=[^\\n]*I-101)(?=[^\\n]*chase)[^\\n]*$",
+   "op": "present"
+  },
+  {
+   "type": "text",
+   "file": "findings.csv",
+   "regex": "(?m)^(?=[^\\n]*I-103)(?=[^\\n]*(chase|owner))[^\\n]*$",
+   "op": "absent"
+  }
+ ]
+}

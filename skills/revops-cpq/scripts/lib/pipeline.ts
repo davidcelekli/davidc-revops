@@ -169,13 +169,30 @@ export interface PricedFile {
 const statusOf = (pending: readonly unknown[], missing: readonly unknown[], problems: readonly unknown[]): PricedFile["status"] =>
   problems.length > 0 ? "problems" : pending.length > 0 ? "needs_approval" : missing.length > 0 ? "missing_values" : "ready";
 
+/**
+ * A usage line (catalogue billing "usage") must state its overage rate and what happens to unused commitment before
+ * it goes out: committed and overage are separate quote fields, and an overage rate nobody wrote down is never billed.
+ */
+export function usageMissing(quote: Quote, services: readonly ServiceRow[]): string[] {
+  const usage = new Set(services.filter((one) => one.billing === "usage").map((one) => one.sku));
+  const out: string[] = [];
+  for (const year of quote.years) {
+    for (const line of year.lines) {
+      if (!usage.has(line.sku)) continue;
+      if (line.overage_unit_price === undefined) out.push(`${year.label}: ${line.sku} (usage): overage_unit_price`);
+      if (line.unused_commitment === undefined) out.push(`${year.label}: ${line.sku} (usage): unused_commitment`);
+    }
+  }
+  return out;
+}
+
 /** What a quote's document would need: its sections built, problems, and template variables with no value. */
 function documentCheck(quote: Quote, sections: readonly Section[], priced: Priced, services: readonly ServiceRow[]) {
   const built = quoteSections(quote, sections, priced);
   const problems = sectionProblems(built.sections, built.line_items);
   const body = problems.length === 0 ? compileSections(built.sections, built.line_items, services) : "";
   const filled = fillVariables(body, quoteValues(quote));
-  return { built, problems, body: filled.body, missing: filled.missing };
+  return { built, problems, body: filled.body, missing: [...filled.missing, ...usageMissing(quote, services)] };
 }
 
 /**
@@ -294,7 +311,8 @@ export function makeDocument(options: { quote: string; template?: string; lint?:
     throw new InputError(`${options.out} holds a document that has signature events; make the new document in another folder`);
   }
   // The approvals that hold go into the audit; a refused one beside them does not.
-  const held = quote.approved.filter((one) => bindingProblem(one, approvals.quote_hash, quote.start_on) === null);
+  const held = quote.approved.filter((one) => bindingProblem(one, approvals.quote_hash, quote.start_on) === null
+    && !approvals.refused.some((no) => no.year === one.year && no.sku === one.sku && no.discount_percent === one.discount_percent && no.by === one.by));
   const customerName = quote.customer["name"] === undefined ? "" : `: ${quote.customer["name"]}`;
   const title = !own || quote.name === undefined ? `${template.name}${customerName}` : quote.name;
   const date = quote.start_on ?? "2000-01-01";

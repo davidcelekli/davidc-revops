@@ -36,18 +36,26 @@ export function quoteReport(file: PricedFile): string {
     }
   }
   L.push("## Approvals", "");
-  if (priced.approvals.length === 0) L.push("No discount is above a discount limit.");
+  if (priced.approvals.length === 0) L.push("No discount is above a discount limit, and there is no special term or custom line.");
   for (const need of priced.approvals) {
     const found = approvalFor(quote, need, file.quote_hash);
-    const what = need.basis === "net_vs_list" ? `the net is ${need.shown_percent}% below catalogue list (approve as ${need.discount_percent})` : `${need.discount_percent}% off`;
-    const held = found.held;
-    const state = held !== undefined
-      ? `approved by ${say(held.by)}${held.at === undefined ? "" : ` on ${held.at}`}${held.expires_on === undefined ? "" : `, until ${held.expires_on}`}${held.quote_hash === undefined ? " (approval not bound to this quote: it names no quote_hash)" : ", bound to this quote"}`
+    const who = need.approver === undefined ? "" : `; needs ${say(need.approver)}`;
+    const state = (held: typeof found.held) => held !== undefined
+      ? `approved by ${say(held.by)}${held.role === undefined ? "" : ` (${say(held.role)})`}${held.at === undefined ? "" : ` on ${held.at}`}${held.expires_on === undefined ? "" : `, until ${held.expires_on}`}${held.quote_hash === undefined ? " (approval not bound to this quote: it names no quote_hash)" : ", bound to this quote"}`
       : found.refused !== undefined ? `**waiting for approval**; the approval by ${say(found.refused.given.by)} was refused: ${say(found.refused.reason)}` : "**waiting for approval**";
-    L.push(`- ${say(need.year)}, ${say(need.sku)}: ${what}, above the ${need.max_percent}% limit (${say(need.rule)}): ${state}.`);
+    if (need.basis === "special_term" || need.basis === "custom_line") {
+      const what = need.basis === "special_term"
+        ? `special term "${say(need.note ?? "")}" is non-standard`
+        : `custom line "${say(need.note ?? need.sku)}" is not in the catalogue: approve it after a product or engineering feasibility check`;
+      L.push(`- ${say(need.year)}, ${say(need.sku)}: ${what} (approve as year ${say(need.year)}, sku ${say(need.sku)}, discount_percent 0${who}): ${state(found.held)}.`);
+      continue;
+    }
+    const what = need.basis === "net_vs_list" ? `the net is ${need.shown_percent}% below catalogue list (approve as ${need.discount_percent})` : `${need.discount_percent}% off`;
+    L.push(`- ${say(need.year)}, ${say(need.sku)}: ${what}, above the ${need.max_percent}% limit (${say(need.rule)}${who}): ${state(found.held)}.`);
   }
   if (priced.approvals.length > 0) L.push("", `Quote hash: \`${file.quote_hash}\`. Bind an approval to this exact quote by giving it as \`quote_hash\`, with \`at\` (the day it was given) and, if it lapses, \`expires_on\`. Any change to a priced line, the term, the dates, the customer or the special terms changes the hash, and a bound approval then releases nothing.`);
-  if (priced.approvals.some((need) => need.basis === "net_vs_list")) L.push("", "A limit measures each line's net against its catalogue list price, so a discount written as an agreed price or reached through tier prices needs the same approval as a percentage. Approve it with the exact percentage in brackets: an approval holds for exactly the discount it saw.");
+  if (priced.approvals.some((need) => need.basis === "net_vs_list")) L.push("", "A limit measures each line's net against its catalogue list price, so a discount written as an agreed price or reached through tier prices needs the same approval as a percentage. Approve it with the exact percentage in brackets: an approval holds for exactly the discount it saw. In a later year the list is the uplifted list: uplift never absorbs a discount.");
+  if (priced.approvals.some((need) => need.approver !== undefined && need.basis !== "special_term" && need.basis !== "custom_line")) L.push("", "Where a limit names approvers, give the approver's title as `role` on the approval (or in `by`). A title ranked below the one named releases nothing. Ranks: 1 manager, sales manager, director; 2 VP, head of sales, CRO; 3 CFO, CEO.");
   L.push("");
   L.push("## Warnings", "");
   if (priced.warnings.length === 0) L.push("None.");

@@ -2,17 +2,17 @@
   "title": "Quarterly business review: 2026-Q4",
   "situation": "Q4 bookings stand at {{bookings_qtd}}, {{bookings_attainment}} of the {{bookings_target}} target, with one month of the quarter left.",
   "findings": [
-    "Deals marked Commit have closed {{commit_close_rate}} of the time against a {{commit_close_goal}} goal, so the commit roll-up overstates what will land.",
+    "Deals marked Commit have closed {{commit_close_rate}} of the time against a {{commit_close_goal}} goal, so the risk is not in the commit roll-up but in next quarter's pipeline.",
     "Next quarter has {{next_open_pipeline}} of open pipeline against a {{next_target}} target, {{next_coverage}} coverage.",
     "{{under_approved}} won deals carried a discount above their approval level."
   ],
   "resolution": "Hold the forecast at the stage-weighted {{forecast_stage_weighted}} and rebuild next quarter's pipeline before January.",
   "recommendations": [
     {
-      "action": "Run a commit scrub on every deal in Commit with no buyer meeting booked",
+      "action": "Review every open deal outside Commit that closes in 2026-Q4 with no buyer meeting booked",
       "owner": "VP Sales",
       "date": "2026-12-12",
-      "expected_result": "a commit call that matches the stage-weighted {{forecast_stage_weighted}}"
+      "expected_result": "a quarter call that matches the stage-weighted {{forecast_stage_weighted}}"
     },
     {
       "action": "Launch a pipeline-generation sprint for 2027-Q1",

@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""Regression tests for the fixes grounded in the RevOps wiki (2026-12). Run: python3 -m unittest -q"""
+
+import os
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import data_audit as m  # noqa: E402
+from test_data_audit import STAGES, opp, rows, run, flagged  # noqa: E402
+
+
+def cfg(**kw):
+    c = m.load_config(None)
+    c.update(kw)
+    return c
+
+
+def prevention_text(audit):
+    with tempfile.TemporaryDirectory() as d:
+        p = os.path.join(d, "prevention_rules.md")
+        m.write_prevention(p, audit, m.fix_plan(audit))
+        with open(p, encoding="utf-8") as fh:
+            return fh.read()
+
+
+class ChildOwnerIsNotADefect(unittest.TestCase):
+    """Wiki connective/data-model.md: each child account can have its own owner."""
+
+    ACCS = rows("account", {"account_id": "A1", "owner": "U1"},
+                {"account_id": "A2", "parent_id": "A1", "owner": "U2"},
+                {"account_id": "A3", "parent_id": "A1", "owner": "U1"})
+
+    def test_child_with_own_owner_not_flagged_by_default(self):
+        a = run([opp(1)], account=self.ACCS)
+        self.assertEqual(flagged(a, "account_hierarchy"), [])
+        self.assertNotIn("update child owners", prevention_text(a))
+
+    def test_fix_text_does_not_tell_users_to_align_owners_by_default(self):
+        a = run([opp(1)], account=self.ACCS)
+        self.assertNotIn("align child owners", m.fix_text(a, "account_hierarchy"))
+
+    def test_recommendation_does_not_ask_to_align_owners_by_default(self):
+        accs = rows("account", {"account_id": "A1", "owner": "U1"}, {"account_id": "A4", "parent_id": "A99"})
+        a = run([opp(1)], account=accs)
+        recs = m.recommendations(a, m.fix_plan(a), m.score(a))
+        text = " ".join(r["what"] + " " + r["why"] for r in recs if r["check"] == "account_hierarchy")
+        self.assertIn("parent", text)
+        self.assertNotIn("owner", text)
+
+    def test_opt_in_flags_and_keeps_the_prevention_rule(self):
+        a = run([opp(1)], cfg(child_owner_follows_parent=True), account=self.ACCS)
+        self.assertEqual(flagged(a, "account_hierarchy"), ["A2"])
+        self.assertIn("update child owners", prevention_text(a))
+        self.assertIn("align child owners", m.fix_text(a, "account_hierarchy"))
+
+
+class PlaceholdersAreBlank(unittest.TestCase):
+    """Wiki metrics/stage-field-completeness.md: placeholder values pass a filled check (Kellogg)."""
+
+    def test_tbd_next_step_and_required_field_count_as_blank(self):
+        a = run([opp(1, next_step="TBD", next_step_date=""), opp(2, next_step="n/a", next_step_date=""), opp(3)],
+                stage=STAGES)
+        self.assertEqual(flagged(a, "no_next_step"), ["O1", "O2"])
+
+    def test_placeholder_in_account_required_field(self):
+        accs = rows("account", {"account_id": "A1", "account_name": "Acme", "website": "unknown", "owner": "U1"},
+                    {"account_id": "A2", "account_name": "Beta", "website": "beta.example", "owner": "U1"})
+        a = run([opp(1)], account=accs)
+        self.assertEqual(flagged(a, "required_field_blank"), ["A1"])
+        self.assertTrue(any("placeholder" in i["detail"] for i in a.issues if i["record_id"] == "A1"))
+
+
+class PreventionText(unittest.TestCase):
+    def test_opp001_scope_new_or_changed_close_date(self):
+        text = prevention_text(run([opp(1, close_date="2026-01-01")]))
+        self.assertIn("OPP-001", text)
+        self.assertIn("new deal or a changed close date", text)
+
+    def test_auto_close_only_early_stages(self):
+        text = prevention_text(run([opp(1)], account=rows("account", {"account_id": "A1", "owner": "U1"}),
+                                   stage=STAGES))
+        sweep = next(l for l in text.splitlines() if "Auto-close" in l)
+        self.assertIn("early-stage", sweep)
+        self.assertIn("warn", sweep)
+
+
+class SurplusDuplicateRate(unittest.TestCase):
+    """Wiki metrics/duplicate-record-rate.md: surplus copies (group minus one survivor) over active records."""
+
+    def test_rate_counts_surplus_copies_by_object(self):
+        cons = rows("contact",
+                    {"contact_id": "K1", "email": "a@x.example", "account_id": "A1", "created_date": "2025-01-01"},
+                    {"contact_id": "K2", "email": "A@x.example", "account_id": "A1", "created_date": "2026-11-20"},
+                    {"contact_id": "K3", "email": "a@x.example", "account_id": "A1", "created_date": "2026-11-21"},
+                    {"contact_id": "K4", "email": "b@x.example", "account_id": "A1", "created_date": "2026-11-22"})
+        a = run([opp(1)], contact=cons, account=rows("account", {"account_id": "A1", "owner": "U1"}))
+        r = m.duplicate_rates(a)["contact"]
+        self.assertEqual((r["records"], r["groups"], r["surplus"]), (4, 1, 2))
+        self.assertAlmostEqual(r["rate"], 0.5)
+        self.assertEqual((r["new_records"], r["new_surplus"]), (3, 2))
+
+
+class AgedAgainstWonDeals(unittest.TestCase):
+    """Wiki failure-modes/stale-pipeline.md: past the 75th percentile for won deals (Revspire)."""
+
+    def test_open_deal_older_than_won_p75_is_aged(self):
+        won = [opp(10 + i, stage="Closed Won", created_date="2026-01-01", close_date=f"2026-0{2 + i % 3}-01")
+               for i in range(6)]   # cycles 31, 59, 90 days
+        old = opp(1, created_date="2026-06-01")   # 182 days open, recent activity
+        young = opp(2, created_date="2026-10-15")
+        a = run(won + [old, young], stage=STAGES)
+        self.assertEqual(flagged(a, "stale_deal"), ["O1"])
+        self.assertIn("75th percentile", next(i["detail"] for i in a.issues
+                                                 if i["record_id"] == "O1" and i["check"] == "stale_deal"))
+
+    def test_too_few_won_deals_no_won_base(self):
+        won = [opp(10, stage="Closed Won", created_date="2026-01-01", close_date="2026-02-01")]
+        a = run(won + [opp(1, created_date="2026-06-01")], stage=STAGES)
+        self.assertEqual(flagged(a, "stale_deal"), [])
+
+
+class StageCompleteness(unittest.TestCase):
+    """Wiki metrics/stage-field-completeness.md: per stage, deals with all required fields filled / deals."""
+
+    def test_per_stage_share(self):
+        a = run([opp(1, stage="Proposal", next_step="", next_step_date=""), opp(2, stage="Proposal"),
+                 opp(3, stage="Discovery")], stage=STAGES)
+        t = {r["stage"]: r for r in m.stage_completeness(a)}
+        self.assertEqual((t["Proposal"]["deals"], t["Proposal"]["complete"]), (2, 1))
+        self.assertAlmostEqual(t["Proposal"]["share"], 0.5)
+        self.assertEqual(t["Discovery"]["complete"], 1)
+
+
+class ProductLedAndCatchAll(unittest.TestCase):
+    """Wiki connective/data-model.md: leave unmatched sign-ups unlinked; no parent over 10,000 child records."""
+
+    CONS = rows("contact", {"contact_id": "K1", "email": "a@x.example", "account_id": ""},
+                {"contact_id": "K2", "email": "b@y.example", "account_id": "A1"})
+
+    def test_unmatched_contacts_expected_are_not_orphans(self):
+        accs = rows("account", {"account_id": "A1", "owner": "U1"})
+        self.assertEqual(flagged(run([opp(1)], account=accs, contact=self.CONS), "orphan"), ["K1"])
+        a = run([opp(1)], cfg(unmatched_contacts_expected=True), account=accs, contact=self.CONS)
+        self.assertEqual(flagged(a, "orphan"), [])
+        self.assertTrue(any("left unlinked" in n for n in a.notes))
+
+    def test_catch_all_account_flagged(self):
+        accs = rows("account", {"account_id": "A1", "owner": "U1"}, {"account_id": "A2", "owner": "U1"})
+        cons = rows("contact", *({"contact_id": f"K{i}", "email": f"p{i}@x.example", "account_id": "A1"}
+                                 for i in range(12)))
+        a = run([opp(1)], cfg(catch_all_children=10), account=accs, contact=cons)
+        self.assertEqual(flagged(a, "account_hierarchy"), ["A1"])
+        self.assertIn("catch-all", next(i["detail"] for i in a.issues if i["record_id"] == "A1"))
+
+
+class ProductLedSignupsAreABacklog(unittest.TestCase):
+    """Round 2: in a product-led motion, sign-up contacts with no company yet were medium-severity orphans and the
+    fix said to link every contact to an account (read as: park them under a catch-all). Wiki
+    connective/data-model.md (sign-ups create contacts and are matched automatically; leave unmatched records
+    unlinked, no catch-all "Unassigned" account) and segments/plg.md: a matching backlog, a note at most."""
+
+    ACCS = rows("account", {"account_id": "A1", "owner": "U1"})
+
+    def signups(self, n=8, source="Product sign-up"):
+        return [{"contact_id": f"S{i}", "email": f"u{i}@s{i}.example", "account_id": "", "lead_source": source}
+                for i in range(n)]
+
+    def test_detected_from_signup_sources(self):
+        cons = rows("contact", *self.signups(),
+                    {"contact_id": "K1", "email": "a@x.example", "account_id": "A1", "lead_source": "Outbound"})
+        a = run([opp(1)], account=self.ACCS, contact=cons)
+        self.assertEqual(flagged(a, "orphan"), [])
+        self.assertFalse([i for i in a.issues if i["object"] == "contact" and i["severity"] in ("medium", "high")])
+        self.assertEqual(a.motion, ("plg", "detected: 8 of 9 contacts come from self-serve sign-ups"))
+        note = next(n for n in a.notes if "matching backlog" in n.lower())
+        self.assertIn("8 sign-up contacts", note)
+        self.assertIn("catch-all", note)                       # says not to use one
+        self.assertNotIn("catch-all", m.fix_text(a, "orphan").replace("never a catch-all", ""))
+        self.assertNotIn("contacts must have an account", prevention_text(a))
+
+    def test_motion_flag_without_a_source_column(self):
+        cons = rows("contact", {"contact_id": "K1", "email": "a@x.example", "account_id": ""})
+        self.assertEqual(flagged(run([opp(1)], account=self.ACCS, contact=cons), "orphan"), ["K1"])   # sales-led
+        a = run([opp(1)], cfg(motion="plg"), account=self.ACCS, contact=cons)
+        self.assertEqual(flagged(a, "orphan"), [])
+        self.assertEqual(a.motion, ("plg", "set in the config"))
+
+    def test_sales_led_contact_without_account_is_still_an_orphan(self):
+        cons = rows("contact", *self.signups(1),
+                    {"contact_id": "K1", "email": "a@x.example", "account_id": "", "lead_source": "Outbound"},
+                    *({"contact_id": f"K{i}", "email": f"p{i}@x.example", "account_id": "A1", "lead_source": "Event"}
+                      for i in range(2, 12)))
+        a = run([opp(1)], account=self.ACCS, contact=cons)
+        self.assertEqual(a.motion[0], "hybrid")         # some sign-ups, mostly sales-led
+        self.assertEqual(flagged(a, "orphan"), ["K1"])         # the one sign-up is backlog, not an orphan
+        self.assertTrue(any("1 sign-up contact" in n for n in a.notes))
+
+    def test_blank_owner_other_source_words_and_signup_dates(self):
+        users = rows("user", {"user_id": "U1", "name": "Ann", "active": "true"})
+        for source in ("Self-service", "PLG", "Product", "Free trial"):
+            cons = rows("contact", *({"contact_id": f"S{i}", "email": f"u{i}@s{i}.example", "account_id": "",
+                                      "owner": "", "lead_source": source} for i in range(5)))
+            with self.subTest(source=source):
+                a = run([opp(1)], account=self.ACCS, contact=cons, user=users)
+                self.assertEqual(a.motion[0], "plg")
+                self.assertEqual([i for i in a.issues if i["object"] == "contact"], [])   # no orphan, no "no owner"
+        cons = rows("contact", *({"contact_id": f"S{i}", "email": f"u{i}@s{i}.example", "account_id": "",
+                                  "signup_date": "2026-10-01"} for i in range(3)))
+        self.assertEqual(flagged(run([opp(1)], account=self.ACCS, contact=cons), "orphan"), [])
+        for v in ("product_led", "Product led", "PLG", "sales led"):
+            with tempfile.TemporaryDirectory() as d:
+                p = os.path.join(d, "c.json")
+                with open(p, "w") as fh:
+                    fh.write('{"motion": "%s"}' % v)
+                self.assertIn(m.load_config(p)["motion"], ("plg", "sales-led"))
+
+    def test_bad_motion_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "c.json")
+            with open(p, "w") as fh:
+                fh.write('{"motion": "viral"}')
+            with self.assertRaises(ValueError):
+                m.load_config(p)
+
+
+class SegmentDefaults(unittest.TestCase):
+    """Wiki segments/early-stage.md (about five stages), segments/enterprise.md (6-8)."""
+
+    def test_segment_sets_max_open_stages(self):
+        c = m.load_config(None)
+        self.assertEqual(c["max_open_stages"], 8)
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "c.json")
+            with open(p, "w") as fh:
+                fh.write('{"segment": "smb"}')
+            self.assertEqual(m.load_config(p)["max_open_stages"], 5)
+            with open(p, "w") as fh:
+                fh.write('{"segment": "smb", "max_open_stages": 7}')
+            self.assertEqual(m.load_config(p)["max_open_stages"], 7)   # an explicit value wins
+
+
+class ShippedExample(unittest.TestCase):
+    """examples/data-audit is regenerated from sample-data and shows the wiki-backed behaviour."""
+    EX = os.path.join(HERE, "..", "..", "..", "examples", "data-audit")
+
+    def test_example_has_no_child_owner_defect_and_reports_new_metrics(self):
+        import csv
+        import json
+        with open(os.path.join(self.EX, "issues.csv"), newline="", encoding="utf-8") as fh:
+            ids = {r["record_id"] for r in csv.DictReader(fh) if r["check"] == "account_hierarchy"}
+        self.assertNotIn("A0125", ids)
+        with open(os.path.join(self.EX, "audit_summary.json"), encoding="utf-8") as fh:
+            summary = json.load(fh)
+        self.assertEqual(summary["duplicate_rates"]["account"]["surplus"], 4)
+        self.assertTrue(summary["stage_completeness"])
+        with open(os.path.join(self.EX, "prevention_rules.md"), encoding="utf-8") as fh:
+            self.assertNotIn("update child owners", fh.read())
+
+
+if __name__ == "__main__":
+    unittest.main()

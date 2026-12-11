@@ -1,0 +1,67 @@
+{
+ "id": "DJ-03-clean-control",
+ "skill": "revops-deal-journeys",
+ "kind": "control",
+ "polarity": "noflag",
+ "expected": "No stalled or silent open deals (open deals are about 2 weeks old with contact in the last week), and no engagement variable 'differs' (every deal has the same contacts and touches).",
+ "derivation": "failure-modes/stale-pipeline.md flags time in stage past 1.5x the stage average or the won P75 with no recent activity [^weflow][^revspire]; won deals spent 20 days in Discovery, open ones at most 20, all touched within 3-6 days. Identical engagement cannot predict outcome.",
+ "wiki": [
+  {
+   "page": "failure-modes/stale-pipeline.md",
+   "sources": [
+    "weflow",
+    "revspire"
+   ]
+  },
+  {
+   "page": "metrics/stakeholders-per-opportunity.md",
+   "sources": [
+    "ebsta25"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv",
+   "file": "stalled_open_deals.csv",
+   "where_in": {
+    "stage_stall": [
+     "yes"
+    ]
+   },
+   "op": "absent"
+  },
+  {
+   "type": "csv",
+   "file": "stalled_open_deals.csv",
+   "where_in": {
+    "long_silence": [
+     "yes"
+    ]
+   },
+   "op": "absent"
+  },
+  {
+   "type": "csv",
+   "file": "engagement_vs_outcome.csv",
+   "where": {
+    "verdict": "differs"
+   },
+   "op": "absent"
+  },
+  {
+   "type": "text",
+   "file": "report.md",
+   "regex": "single[- ]thread\\w*.{0,80}OPP-01[3-6]",
+   "flags": "is",
+   "op": "absent",
+   "why": "open deals have a decision-maker and champion engaged"
+  }
+ ]
+}
