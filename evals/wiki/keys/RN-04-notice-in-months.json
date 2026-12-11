@@ -1,0 +1,38 @@
+{
+ "id": "RN-04-notice-in-months",
+ "skill": "revops-renewals",
+ "kind": "target",
+ "polarity": "value",
+ "expected": "K-401 notice deadline 2026-12-31 (three calendar months before 2027-03-31).",
+ "derivation": "Notice period is a renewal term carried onto the renewal record [sfben]; the deadline is the renewal date minus the notice period: 2027-03-31 minus 3 months = 2026-12-31.",
+ "wiki": [
+  {
+   "page": "templates/renewal-playbook-and-churn-codes.md",
+   "sources": [
+    "operator",
+    "gitren",
+    "sfben"
+   ]
+  },
+  {
+   "page": "templates/closed-won-handoff-package.md",
+   "sources": [
+    "operator"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "weak": "calendar arithmetic; the wiki only requires the notice period to be carried and checked, it says nothing about month units",
+ "checks": [
+  {
+   "type": "csv_value",
+   "file": "renewal_calendar.csv",
+   "where": {
+    "contract_id": "K-401"
+   },
+   "column": "notice_deadline",
+   "op": "eq",
+   "value": "2026-12-31"
+  }
+ ]
+}

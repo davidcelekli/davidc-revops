@@ -1,0 +1,69 @@
+{
+ "id": "DJ-05-lens-expansion-vs-new",
+ "skill": "revops-deal-journeys",
+ "kind": "lens",
+ "polarity": "flag",
+ "expected": "Conversion is reported by type: expansion win rate 21/30 = 70%, new business 6/30 = 20%; at Discovery expansion advances 30/30 vs new business 18/30, reported as higher than the rest.",
+ "derivation": "metrics/opportunity-win-rate.md: 'Report new business, expansion and renewal separately; the gap between them is wide' [^ebsta: Ebsta and Pavilion, 2025 GTM benchmarks]. Win rate = won / (won + lost) per type.",
+ "wiki": [
+  {
+   "page": "metrics/opportunity-win-rate.md",
+   "sources": [
+    "ebsta"
+   ]
+  },
+  {
+   "page": "metrics/stakeholders-per-opportunity.md",
+   "sources": [
+    "ebsta25"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv_value",
+   "file": "conversion_by_type.csv",
+   "where": {
+    "group_by": "type",
+    "group": "Expansion",
+    "stage": "Discovery"
+   },
+   "column": "win_rate",
+   "op": "approx",
+   "value": 0.7,
+   "tol": 0.01
+  },
+  {
+   "type": "csv_value",
+   "file": "conversion_by_type.csv",
+   "where": {
+    "group_by": "type",
+    "group": "New business",
+    "stage": "Discovery"
+   },
+   "column": "win_rate",
+   "op": "approx",
+   "value": 0.2,
+   "tol": 0.01
+  },
+  {
+   "type": "csv",
+   "file": "conversion_by_type.csv",
+   "where": {
+    "group_by": "type",
+    "group": "Expansion",
+    "stage": "Discovery"
+   },
+   "contains": {
+    "verdict": "higher"
+   },
+   "op": "present"
+  }
+ ]
+}

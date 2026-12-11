@@ -61,6 +61,7 @@ ALIASES = {
         "approved_at": ["approved_at", "approval_completed_at"],
         "discount_expiry": ["discount_expiry", "discount_end_date", "promo_end_date"],
         "charge_type": ["charge_type", "billing_type", "charge_model", "recurrence", "revenue_type"],
+        "unit": ["unit", "billing_unit"],
     },
     "book": {
         "product": ["product", "product_name", "sku"],
@@ -101,8 +102,10 @@ DEFAULT_POLICY = {
                       "vp": 2, "vice president": 2, "head of sales": 2, "cro": 2, "chief revenue officer": 2,
                       "chief sales officer": 2, "cfo": 3, "chief financial officer": 3, "ceo": 3,
                       "chief executive officer": 3},
-    "review_terms": ["opt_out", "mfn", "uncapped_liability", "free_months", "ramp", "termination_for_convenience"],
+    "review_terms": ["opt_out", "mfn", "uncapped_liability", "free_months", "ramp", "termination_for_convenience",
+                     "roadmap", "custom_product", "custom_delivery"],
     "standard_payment_terms": ["annual_upfront", "net_30"],
+    "tiers_by_segment": {}, "standard_uplift_pct": None, "infer_usage_from_dates": True,
     "term_min": 12, "term_max": 36, "multi_year_discount_flag": 20,
     "price_tolerance_pct": 0.5, "net_math_tolerance_pct": 1.0, "reason_required_from": 10,
     "line_share_floor_pct": 10,
@@ -558,7 +561,7 @@ def parse_terms(text):
 
 PERIOD_WORDS = {"year", "years", "yr", "yearly", "annual", "annually", "month", "months", "mo", "monthly",
                 "quarter", "quarterly", "week", "weekly", "day", "daily", "recurring", "subscription"}
-ONE_TIME_CHARGE = re.compile(r"(^|_)(one_?time|once|setup|set_up|one_off)($|_)")
+ONE_TIME_CHARGE = re.compile(r"(^|_)(one_?time|once|setup|set_up|one_off|implementation|onboarding|installation)($|_)")
 RECURRING_WORDS = PERIOD_WORDS | {"usage", "metered", "retainer", "renewal", "renewing"}
 UNIT_FILLER = {"per", "a", "an", "each", "the", "fee", "fees", "charge", "only"}
 
@@ -567,12 +570,23 @@ def recurring_words(key):
     return set(key.replace("non_recurring", "").split("_")) & RECURRING_WORDS
 
 
+USAGE_WORDS = {"usage", "metered", "overage", "overages", "consumption", "consumed", "arrears", "payg", "drawdown"}
+COMMIT_WORDS = {"commit", "committed", "commitment", "prepaid", "prepay", "prepayment", "minimum", "credits", "capacity"}
+
+
 def charge_kind(charge):
-    """"one_time", "recurring", or None when the charge-type text says neither (e.g. Advance,
-    Services). A recurring or period word wins over a one-time one ("Subscription incl. setup")."""
+    """"one_time", "recurring", "usage", or None when the charge-type text says neither (e.g. Advance,
+    Services). A recurring or period word wins over a one-time one ("Subscription incl. setup"). Usage,
+    metered, overage or pay-as-you-go use billed as consumed is "usage"; a commitment ("committed usage",
+    "prepaid credits") is billed in advance and stays "recurring"."""
     c = term_key(charge or "")
     if not c:
         return None
+    words = set(c.split("_"))
+    if words & COMMIT_WORDS:
+        return "recurring"
+    if words & USAGE_WORDS or "pay_as_you_go" in c or "on_demand" in c:
+        return "usage"
     if recurring_words(c):
         return "recurring"
     if "non_recurring" in c or ONE_TIME_CHARGE.search(c):
@@ -597,13 +611,18 @@ def unit_kind(unit, policy):
     return "one_time" if not set(t for t in rest.split("_") if t) - UNIT_FILLER else "doubt"
 
 
-def is_one_time(charge, unit, policy):
+def is_one_time(charge, unit, policy, product=None):
     """A line billed once: its charge type says so, or, when the charge type says neither, its
-    price-book unit is a one-time unit. When in doubt it stays recurring."""
+    unit (deal line, else price book) is a one-time unit. When the unit names no period ("flat", "each",
+    none), a product named only in one-time words ("Implementation", "Setup fee") is one-time. When in
+    doubt it stays recurring."""
     kind = charge_kind(charge)
     if kind:
         return kind == "one_time"
-    return unit_kind(unit, policy) == "one_time"
+    if unit_kind(unit, policy) == "one_time":
+        return True
+    # a unit that names no period ("flat", "each", "fee" or none) leaves it to the product's name
+    return bool(product) and not recurring_words(term_key(unit or "")) and unit_kind(product, policy) == "one_time"
 
 
 FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
@@ -675,7 +694,11 @@ def load_policy(path):
                 policy[k].update(v)
             else:
                 policy[k] = v
-    for t in policy["tiers"]:
+    if not isinstance(policy.get("infer_usage_from_dates"), bool):
+        raise InputError("policy: infer_usage_from_dates is true or false")
+    if not isinstance(policy.get("tiers_by_segment"), dict):
+        raise InputError("policy: tiers_by_segment maps each segment name to its own list of tiers")
+    for t in policy["tiers"] + [t for ts in policy["tiers_by_segment"].values() for t in ts]:
         if approver_rank(t["approver"], policy) is None:
             raise InputError(f"policy tier approver '{t['approver']}' has no entry in approver_rank; add it")
     return policy
@@ -710,7 +733,7 @@ def build_deals(lines, book, policy, notes=None, has_status=True):
             if ln.get(k) and not d.get(k):
                 d[k] = ln[k]
     for d in deals.values():
-        lt = nt = ot = 0.0
+        lt = nt = ot = lot = 0.0
         d["line_info"] = []
         d["currency"], d["source_currency"] = None, None
         for ln in d["lines"]:
@@ -735,7 +758,11 @@ def build_deals(lines, book, policy, notes=None, has_status=True):
                       f"(deal {cur or d['currency']}, price book {bcur})")
                 bp = None
             elif prod and bp is None:
-                issue(d, "medium", "product_missing", f"product '{ln.get('product')}' not in the price book")
+                # a line the price book doesn't hold is a custom (non-catalogue) line, or a gap in the book
+                d.setdefault("custom_lines", []).append(ln.get("product"))
+                issue(d, "medium", "custom_line", f"product '{ln.get('product')}' not in the price book: a custom "
+                      "(non-catalogue) line needs a recorded approval and a product or engineering feasibility "
+                      "check; if it is a price book gap, add the product")
             elif bp is not None:
                 cur = cur or bcur
             for bad, field in ((lbad, "list price"), (nbad, "net price")):
@@ -763,12 +790,14 @@ def build_deals(lines, book, policy, notes=None, has_status=True):
                 nt += npx * q
                 charge, unit = book_kind.get(prod, (None, None))
                 charge = ln.get("charge_type") if charge_kind(ln.get("charge_type")) else charge
+                unit = ln.get("unit") or unit     # a unit on the deal line wins over the price book's
                 if not charge_kind(charge) and unit_kind(unit, policy) == "doubt" \
                         and f"{ln.get('product')} ({unit})" not in doubt:
                     doubt.append(f"{ln.get('product')} ({unit})")
                 priced[ln.get("product") or ""] += 1
-                if is_one_time(charge, unit, policy):
+                if is_one_time(charge, unit, policy, ln.get("product")):
                     ot += npx * q
+                    lot += ref * q
                     if (ln.get("product") or "") not in once:
                         once.append(ln.get("product") or "")
                     one = notes.setdefault("one_time_lines", {}).setdefault(ln.get("product") or "", {"one_time": 0})
@@ -778,9 +807,15 @@ def build_deals(lines, book, policy, notes=None, has_status=True):
                 d["currency"] = d["currency"] or cur
                 src = (ln.get("_src") or {})
                 d["source_currency"] = d["source_currency"] or src.get("list_price") or src.get("net_price") or cur
+        # one-time fees (implementation, setup) are not annual recurring value (wiki bookings-billings-revenue,
+        # net-revenue-retention): net_annual and list_annual are recurring only; the fee is kept in one_time.
+        # Discount and price realization still see the whole deal (list_total, net_total).
         d["list_total"] = lt
-        d["net_annual"] = nt
+        d["net_total"] = nt
         d["one_time"] = ot                  # billed once; reconciliation keeps it out of the contract years
+        d["list_one_time"] = lot
+        d["net_annual"] = nt - ot
+        d["list_annual"] = lt - lot
         d["recurring_annual"] = nt - ot
         d["discount"] = round(100 * (1 - nt / lt), 2) if lt else 0.0
         term = parse_term(d.get("term_months")) if d.get("term_months") else None
@@ -810,19 +845,31 @@ def effective_discount(d):
     if not d["free_months"] or not d["list_total"] or not d.get("term_known", True):
         return None
     paid = max(0.0, d["term"] - d["free_months"]) / d["term"]
-    return round(100 * (1 - d["net_annual"] / d["list_total"] * paid), 2)
+    return round(100 * (1 - (d["net_annual"] * paid + d.get("one_time", 0.0)) / d["list_total"]), 2)
 
 
 def issue(d, severity, code, msg):
     d["issues"].append({"severity": severity, "code": code, "msg": msg})
 
 
-def tier_index(discount, policy):
-    tiers = policy["tiers"]
+def tier_index(discount, policy, tiers=None):
+    """The tier a discount falls in. A discount exactly at a tier's limit stays in that tier: "up to 20%"
+    includes 20% (the same rule as revops-cpq's discount limits)."""
+    tiers = tiers or policy["tiers"]
     for i, t in enumerate(tiers):
-        if discount < t["max_discount"]:
+        if discount <= t["max_discount"] + 1e-9:
             return i
     return len(tiers) - 1
+
+
+def tiers_for(d, policy):
+    """The deal's segment's own tiers when the policy has them (`tiers_by_segment`, matched ignoring
+    case), else the global tiers."""
+    seg = (d.get("segment") or "").strip().lower()
+    for k, v in (policy.get("tiers_by_segment") or {}).items():
+        if seg and k.strip().lower() == seg:
+            return v
+    return policy["tiers"]
 
 
 def approver_rank(role, policy):
@@ -840,14 +887,22 @@ def approver_rank(role, policy):
 
 
 def check_rules(d, policy, has_approver=True, has_expiry=False):
-    review = {term_key(t) for t in policy["review_terms"]}
+    # a waived or cut uplift is a review term like the policy's own: it escalates one level
+    review = {term_key(t) for t in policy["review_terms"]} | {"uplift_below_standard"}
+    std_uplift = policy.get("standard_uplift_pct")
+    up = num(d.get("uplift_pct")) if d.get("uplift_pct") not in (None, "") else None
+    if std_uplift is not None and up is not None and up < std_uplift - 1e-9 and "uplift_below_standard" not in d["terms"]:
+        # removing or cutting the standard uplift is a concession like a discount: a non-standard term
+        d["terms"].append("uplift_below_standard")
+        issue(d, "medium", "uplift_below_standard", f"renewal uplift {up:g}% is below the standard {std_uplift:g}%: "
+              "waiving or cutting an uplift is a concession and needs approval like a discount")
     has_review_terms = any(t in review for t in d["terms"])
-    tiers = policy["tiers"]
-    base_idx = tier_index(d["discount"], policy)
+    tiers = tiers_for(d, policy)
+    base_idx = tier_index(d["discount"], policy, tiers)
     idx = base_idx
     floor = policy["line_share_floor_pct"] / 100
     for li in d.get("line_info", []):
-        li_idx = tier_index(li["discount"], policy)
+        li_idx = tier_index(li["discount"], policy, tiers)
         if li_idx <= base_idx or not d["list_total"]:
             continue
         share = li["list"] / d["list_total"]
@@ -860,9 +915,9 @@ def check_rules(d, policy, has_approver=True, has_expiry=False):
               f"{li['product']} line ({share:.0%} of deal value) is discounted {li['discount']:g}%, which on its own "
               f"needs {tiers[li_idx]['approver']}: {note}")
     eff = d.get("effective_discount")
-    eff_sets = eff is not None and tier_index(eff, policy) > idx
+    eff_sets = eff is not None and tier_index(eff, policy, tiers) > idx
     if eff_sets:
-        idx = tier_index(eff, policy)
+        idx = tier_index(eff, policy, tiers)
         issue(d, "medium", "effective_discount",
               f"effective discount {eff:g}% (headline {d['discount']:g}%, "
               + ("1 free month (assumed)" if d["free_months_assumed"] else f"{d['free_months']:g} free months")
@@ -871,6 +926,11 @@ def check_rules(d, policy, has_approver=True, has_expiry=False):
     escalating = [t for t in d["terms"] if t in review and not (eff_sets and t == "free_months")]
     if escalating:
         idx = min(idx + 1, len(tiers) - 1)
+    # any non-standard term or custom line needs a recorded approval, whatever the discount: at least the
+    # first tier with an approver (shared with revops-cpq)
+    custom = d.get("custom_lines") or []
+    if (d["terms"] or custom) and approver_rank(tiers[idx]["approver"], policy) == 0:
+        idx = next((i for i, t in enumerate(tiers) if approver_rank(t["approver"], policy) > 0), idx)
     d["required_approver"] = tiers[idx]["approver"]
     d["approval_basis"] = max([d["discount"]] + [li["discount"] for li in d.get("line_info", [])
                                                  if d["list_total"] and li["list"] / d["list_total"] >= floor]
@@ -882,11 +942,20 @@ def check_rules(d, policy, has_approver=True, has_expiry=False):
         if got is None:
             issue(d, "medium", "approver_unrecognised",
                   f"approver not recognised: add it to approver_rank (recorded '{recorded}', needed {d['required_approver']})")
+        elif got == 0 and need > 0 and (d["terms"] or custom) and not escalating and \
+                d["approval_basis"] <= tiers[0]["max_discount"] + 1e-9:
+            what = ", ".join(d["terms"] + [f"custom line {c}" for c in custom])
+            issue(d, "high", "nonstandard_unapproved",
+                  f"non-standard terms or custom lines ({what}) with no approval recorded; needed {d['required_approver']}")
         elif got < need:
             issue(d, "high", "under_approved",
                   f"{d['approval_basis']:g}% {'effective ' if eff_sets else ''}discount"
                   f"{' with non-standard terms' if escalating else ''} "
                   f"needed {d['required_approver']}, approved by {recorded or 'nobody'}")
+    closed, approved = date(d.get("close_date")), date(d.get("approved_at"))
+    if closed and approved and approved > closed:
+        issue(d, "high", "approved_after_close", f"approved {approved}, after the deal closed on {closed}: the "
+              "approval came too late to govern the terms signed")
     if d["discount"] >= policy["reason_required_from"] and not d.get("discount_reason"):
         issue(d, "medium", "no_reason", f"{d['discount']:g}% discount with no reason code")
     if has_review_terms or d["terms"]:
@@ -923,8 +992,9 @@ def flag_multi_year(won, policy):
 # ---------- discount analysis ----------
 
 def find_bunching(won, policy):
-    """Per approval boundary B: won deals with a discount in [B - window, B) vs [B, B + window).
-    Flagged when enough sit just under the line and they outnumber those just over it."""
+    """Per approval boundary B: won deals with a discount in [B - window, B] vs (B, B + window]. A
+    discount at the line stays in the lower tier, so it counts as under it. Flagged when enough sit just
+    under the line and they outnumber those just over it."""
     w = policy["bunching_window_points"]
     n = max(1, len(won))
     out = []
@@ -932,8 +1002,8 @@ def find_bunching(won, policy):
         b = t["max_discount"]
         if b >= 100:
             continue
-        under = sum(1 for d in won if b - w <= d["discount"] < b)
-        over = sum(1 for d in won if b <= d["discount"] < b + w)
+        under = sum(1 for d in won if b - w <= d["discount"] <= b)
+        over = sum(1 for d in won if b < d["discount"] <= b + w)
         out.append({"boundary": b, "under": under, "over": over, "under_share": round(under / n, 3),
                     "over_share": round(over / n, 3),
                     "flagged": under >= policy["bunching_min_under"] and under >= policy["bunching_ratio"] * over})
@@ -1039,7 +1109,7 @@ def realization(won, policy):
             x = groups[(dim, g, cur(d))]
             x[0] += 1
             x[1] += d["list_total"]
-            x[2] += d["net_annual"]
+            x[2] += d.get("net_total", d["net_annual"])
     order = {"all": 0, "quarter": 1, "segment": 2, "rep": 3}
     return [{"dimension": dim, "group": g, "deals": n, "list_value": round(lv, 2), "net_value": round(nv, 2),
              "realization_pct": round(100 * nv / lv, 1) if lv else None, "currency": c}
@@ -1120,7 +1190,7 @@ def analyse_discounts(won, lost, policy):
 
     def wdisc(ds):
         ls = sum(d["list_total"] for d in ds)
-        return 100 * (1 - sum(d["net_annual"] for d in ds) / ls) if ls else 0.0
+        return 100 * (1 - sum(d.get("net_total", d["net_annual"]) for d in ds) / ls) if ls else 0.0
     # a value-weighted figure never adds two currencies: one per currency instead, and the single figure is None
     weighted = wdisc(won) if len(by_cur) <= 1 else None
     a["deals"] = len(won)
@@ -1332,6 +1402,32 @@ def double_billed(invs, L, yearly, tol, credits=(), share=0.5, credit_days=60):
     return pairs, cancelled
 
 
+def usage_in_arrears(rows, tol):
+    """Invoices with no charge type that decides, read as usage billed in arrears: dated after the end of
+    the period they bill, for a period another invoice already bills (at least half of it) for a
+    different amount. Commitments are billed in advance and overage in arrears (Datadog, Snowflake 10-Ks),
+    so such an invoice is consumption on top of the commitment, not a second bill for it. A late invoice
+    for a period nobody else billed (a catch-up) stays recurring. Returns the ids of the rows."""
+    spans = []
+    for v in rows:
+        if term_key(v.get("status") or "") in NOT_BILLED or is_credit(v.get("invoice_type")):
+            continue
+        ps, pe, idate = date(v.get("period_start")), date(v.get("period_end")), date(v.get("invoice_date"))
+        if ps and pe and pe >= ps:
+            spans.append((v, ps, pe + dt.timedelta(days=1), idate, num(v.get("amount"), 0.0)))
+    out = set()
+    for v, ps, pe, idate, amt in spans:
+        if charge_kind(v.get("charge_type")) or not idate or idate < pe:
+            continue
+        for w, ps2, pe2, idate2, amt2 in spans:
+            if w is v or (idate2 and idate2 >= pe2):
+                continue
+            if overlap(ps, pe, ps2, pe2) >= 0.5 * (pe - ps).days and abs(amt - amt2) > tol * max(abs(amt2), 1.0):
+                out.add(id(v))
+                break
+    return out
+
+
 def reconcile(won, invoices, policy, as_of, amendments=None, stats=None, run_currencies=()):
     """Booked vs billed per contract year. Invoices are spread over contract years by the days
     their service period overlaps each year; the year in progress is compared pro rata."""
@@ -1398,6 +1494,9 @@ def reconcile(won, invoices, policy, as_of, amendments=None, stats=None, run_cur
         snap = policy["anniversary_snap_days"]
 
         invs, credits, fee_billed, labelled = [], [], 0.0, False
+        usage_billed, usage_rows = 0.0, 0
+        arrears = usage_in_arrears(by_deal.get(d["deal_id"], []), tol) if policy.get("infer_usage_from_dates", True) else set()
+        inferred_amt, inferred_n = 0.0, 0
         for v in by_deal.get(d["deal_id"], []):
             st = term_key(v.get("status") or "")
             if st in NOT_BILLED:          # void, draft, failed, uncollectible: never billed
@@ -1415,6 +1514,18 @@ def reconcile(won, invoices, policy, as_of, amendments=None, stats=None, run_cur
             if credit:
                 amt = -abs(amt)           # credit notes and refunds net against billed, whatever sign the export uses
                 n_credits += 1
+            # usage and overage billed as consumed, in arrears, are not the commitment: kept out of booked vs
+            # billed (they need the usage export and the contract overage rate), and never set `labelled`
+            if charge_kind(v.get("charge_type")) == "usage" or id(v) in arrears:
+                usage_billed += amt
+                usage_rows += 1
+                ub = stats.setdefault("usage_billing", {"deals": 0, "invoices": 0, "inferred_from_dates": 0})
+                ub["invoices"] += 1
+                ub["inferred_from_dates"] += id(v) in arrears
+                if id(v) in arrears:
+                    inferred_amt += amt
+                    inferred_n += 1
+                continue
             if charge_kind(v.get("charge_type")):
                 labelled = True
                 if charge_kind(v["charge_type"]) == "one_time":   # a one-time row is compared with the fee
@@ -1423,6 +1534,16 @@ def reconcile(won, invoices, policy, as_of, amendments=None, stats=None, run_cur
             x = [ps, pe + dt.timedelta(days=1) if pe and pe >= ps else None, amt, v.get("invoice_id") or ""]
             (credits if credit else invs).append(x)
         age0 = (as_of - start).days
+        if usage_rows:
+            stats["usage_billing"]["deals"] += 1
+            add(d, "usage billed in arrears", "not assessed: usage billed in arrears (needs usage export)",
+                usage_billed, f"{usage_rows} invoice{'s' if usage_rows > 1 else ''} bill usage or overage as consumed, "
+                f"{mo(usage_billed)} in all; left out of booked vs billed, which covers the commitment. Check them "
+                "against the usage export and the contract's overage rate; steady overage is an expansion signal"
+                + (f". {inferred_n} of them {'were' if inferred_n > 1 else 'was'} inferred from dates only (no charge_type: "
+                   "billed after the period, on a period already billed): if not usage, that is possible overbilling of "
+                   f"{mo(inferred_amt)}; add charge_type to the export, or set infer_usage_from_dates to false"
+                   if inferred_n else ""))
         if labelled and fee_billed > fee * (1 + tol) + 0.005:
             add(d, "one-time fee overbilled", "possible overbilling (customer risk)", fee_billed - fee,
                 f"one-time charges billed {mo(fee_billed)}, booked {mo(fee)}")
@@ -1744,14 +1865,15 @@ def run(a):
     rows = []
     for d in sorted(won, key=lambda d: (min([sev_rank[i["severity"]] for i in d["issues"]] or [3]), -d["net_annual"], d["deal_id"])):
         rows.append({"deal_id": d["deal_id"], "account": d.get("account", ""), "rep": d.get("rep", ""),
-                     "close_date": d.get("close_date") or "", "list_annual": round(d["list_total"], 2),
+                     "close_date": d.get("close_date") or "", "list_annual": round(d.get("list_annual", d["list_total"]), 2),
                      "net_annual": round(d["net_annual"], 2), "discount_pct": d["discount"],
                      "term_months": d["term"], "required_approver": d["required_approver"],
                      "recorded_approver": d.get("approver_role") or ("" if has_approver else "not assessed"),
                      "discount_reason": d.get("discount_reason") or "",
                      "worst_severity": min((i["severity"] for i in d["issues"]), key=lambda s: sev_rank[s], default=""),
                      "issues": " | ".join(i["msg"] for i in d["issues"]),
-                     "currency": d.get("currency") or "", "source_currency": d.get("source_currency") or ""})
+                     "currency": d.get("currency") or "", "source_currency": d.get("source_currency") or "",
+                     "one_time_fees": round(d.get("one_time", 0.0), 2)})
     # review-only CSVs: a cell like =HYPERLINK(...) from the CRM must not run when opened in a spreadsheet
     write_rows(os.path.join(a.out, "deal_checks.csv"), list(rows[0]), rows)
     write_rows(os.path.join(a.out, "realization.csv"), list(real[0]), real)
@@ -1772,7 +1894,12 @@ def run(a):
               "payment_terms": len(having("payment_terms")), "term_range": len(having("term_range")),
               "effective_discount_tier": len(having("effective_discount")) if has_terms else None,
               "effective_discount_no_term": sum(1 for d in won if d["effective_not_assessed"]) if has_terms else None,
-              "no_discount_expiry": len(having("no_expiry")) if has_expiry else None}
+              "no_discount_expiry": len(having("no_expiry")) if has_expiry else None,
+              "nonstandard_unapproved": len(having("nonstandard_unapproved")) if has_approver else None,
+              "custom_lines": len(having("custom_line")),
+              "approved_after_close": len(having("approved_after_close")),
+              "uplift_below_standard": len(having("uplift_below_standard"))
+              if policy.get("standard_uplift_pct") is not None else None}
     # totals never add two currencies: with more than one, each total is a {currency: amount} instead
     totals = {}
     for c in sorted({e.get("currency") or "" for e in exceptions}):
@@ -1802,9 +1929,19 @@ def run(a):
         rates["under_approved"] = rate_ci(len(under), len(won), policy)
     recs = recommendations(policy, won, counts, under, exceptions, leak, analysis, small, repeats, rcur)
     alls = [r for r in real if r["dimension"] == "all"]
+    fee_by_cur = defaultdict(float)
+    for d in won:
+        if d.get("one_time"):
+            fee_by_cur[d.get("currency") or ""] += d["one_time"]
+    one_time_fees = {"deals": sum(1 for d in won if d.get("one_time")),
+                     "total": round(sum(fee_by_cur.values()), 2) if len(fee_by_cur) <= 1 else None,
+                     "note": "one-time fees (implementation, setup) are left out of net_annual, the annual recurring value"}
+    if len(fee_by_cur) > 1:
+        one_time_fees["by_currency"] = {k: round(v, 2) for k, v in sorted(fee_by_cur.items())}
     summary = {"as_of": as_of.isoformat() if as_of else None, "policy_source": policy_source, "policy": policy,
                "won_deals": len(won), "lost_deals": len(lost), "open_deals": len(opened),
                "status_column": has_status, "approver_column": has_approver, "indicative_only": small,
+               "one_time_fees": one_time_fees,
                "data_notes": notes, "rule_counts": counts, "multi_year_12_month_median": my_base,
                "discounts": analysis, "repeat_exceptions": repeats, "segment_column": "segment" in dcols,
                "reconciliation": None if recon_reason else
@@ -1840,6 +1977,18 @@ def recommendations(policy, won, counts, under, exceptions, leak, analysis, smal
         recs.append({"when": "this week", "what": "Give every approver value a level in your approval ranks (or make the approver field a picklist of roles)",
                      "why": f"{counts['approver_unrecognised']} deals have an approver the script can't rank, so their approval wasn't checked",
                      "measure": "deals with an unrecognised approver", "owner": "RevOps", "effort": "S"})
+    late = counts.get("nonstandard_unapproved") or 0
+    after = counts.get("approved_after_close") or 0
+    if late or after or counts.get("custom_lines"):
+        why = [f"{late} deals carry non-standard terms or custom lines with no approval" if late else "",
+               f"{after} deals were approved after they closed" if after else "",
+               f"{counts['custom_lines']} deals have lines not in the price book" if counts.get("custom_lines") else ""]
+        recs.append({"when": "this quarter", "what": "Route every non-standard term and custom line through the deal desk "
+                     "before the quote is sent, as structured fields with a recorded approval; custom lines also get a "
+                     "product or engineering feasibility sign-off",
+                     "why": "; ".join(w for w in why if w),
+                     "measure": "share of non-standard deals with every approval recorded before close",
+                     "owner": "deal desk and finance", "effort": "M"})
     if exceptions and leak:
         recs.append({"when": "this week", "what": "Finance to review the reconciliation exceptions, largest first",
                      "why": f"{money_any(leak, cur)} of possible leakage across {sum(1 for e in exceptions if e['label'] == 'possible leakage')} exceptions",
@@ -1904,7 +2053,7 @@ def recommendations(policy, won, counts, under, exceptions, leak, analysis, smal
                      "measure": f"share of won deals carrying {term} as an exception", "owner": "RevOps and finance",
                      "effort": "S", "decision": True})
     if any(e["check"] == "late billing start" for e in exceptions):
-        recs.append({"when": "this quarter", "what": "Make billing start a required field at close and complete the deal record within 24 hours of signature",
+        recs.append({"when": "this quarter", "what": "Make billing start a required field at close and pass the booked terms to billing before the first invoice",
                      "why": f"some contracts started billing more than {policy['billing_gap_days']} days {LABEL} after their start date",
                      "measure": "days from contract start to first invoice", "owner": "RevOps and finance", "effort": "S"})
     if small:
@@ -1949,8 +2098,9 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
             return f"{p} ({c['one_time']} of {c['lines']} lines)"
         part = any(one_counts.get(p, {}).get("one_time", 0) < one_counts.get(p, {}).get("lines", 0)
                    for p in notes["one_time_products"])
-        L.append("- Lines read as one-time (unit or charge type; billed once, so reconciliation keeps them out of the "
-                 "contract years): " + ", ".join(share(p) for p in notes["one_time_products"]) + "."
+        L.append("- Lines read as one-time (unit, charge type or product name; billed once, so reconciliation keeps them out of the "
+                 "contract years, and they are left out of net_annual, the annual recurring value; see one_time_fees): "
+                 + ", ".join(share(p) for p in notes["one_time_products"]) + "."
                  + (" Their other lines are recurring and stay in the contract years." if part else ""))
     if notes.get("assumed_recurring"):
         L.append("- Products assumed recurring (the unit mentions a one-time word among others; set charge_type "
@@ -1987,10 +2137,13 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
                                                            if c != fx["report_currency"]) + ".")
     if notes.get("amendments_not_used"):
         L.append(f"- Amendments not used: {notes['amendments_not_used']}.")
-    tl = ", ".join(f"{t['approver']} under {t['max_discount']}%" for t in policy["tiers"][:-1])
+    tl = ", ".join(f"{t['approver']} up to {t['max_discount']}%" for t in policy["tiers"][:-1])
     L += ["", "## Rule checks", "",
-          f"Approval tiers: {tl}, {policy['tiers'][-1]['approver']} above "
-          f"(synthesis of HubSpot [company], Resonate [vendor] and T2D3 [practitioner]; 30% line: McKinsey [practitioner])."]
+          f"Approval tiers: {tl}, {policy['tiers'][-1]['approver']} above; a discount exactly at a limit stays in "
+          f"the lower tier (\"reps up to 20%\", Larkin [research]; the same rule as revops-cpq). Bands {LABEL}, "
+          f"shaped like HubSpot [company] and Resonate [vendor] examples; 30% line: McKinsey [practitioner]."
+          + (f" Segments with their own tiers: {', '.join(sorted(policy['tiers_by_segment']))}."
+             if policy.get("tiers_by_segment") else "")]
     if counts["under_approved"] is None:
         L.append("- Approval level: not assessed: no approver column.")
     else:
@@ -2000,15 +2153,24 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
         if counts["approver_unrecognised"]:
             L.append(f"- Approver not recognised (give each one a level in your approval ranks): "
                      f"**{counts['approver_unrecognised']}**.")
+        if counts["nonstandard_unapproved"]:
+            L.append(f"- Non-standard terms or custom lines with no approval recorded (every one needs one, whatever "
+                     f"the discount): **{counts['nonstandard_unapproved']}**.")
     L += [f"- Discount of {policy['reason_required_from']}% {LABEL} or more with no reason code (Ibbaka [practitioner]: a "
           f"reason on every discount): **{counts['no_reason_code']}**",
           f"- List price more than {policy['price_tolerance_pct']}% {LABEL} off the price book, or net more than "
           f"{policy['net_math_tolerance_pct']}% {LABEL} off list x (1 - discount): **{counts['price_errors']}**",
           f"- Non-standard terms needing review: **{counts['non_standard_terms']}**",
+          f"- Products not in the price book, read as custom (non-catalogue) lines that need a recorded approval and "
+          f"a feasibility check: **{counts['custom_lines']}**",
+          f"- Approved after the deal closed (`approved_at` later than the close date): **{counts['approved_after_close']}**",
           f"- A line discounted into a higher approval tier than the deal (lines of {policy['line_share_floor_pct']}% "
           f"{LABEL} or more of deal value set the level): **{counts['line_discounts']}**",
           f"- Payment terms other than {' or '.join(policy['standard_payment_terms'])} {LABEL}: **{counts['payment_terms']}**; "
           f"terms outside {policy['term_min']}-{policy['term_max']} months {LABEL}: **{counts['term_range']}**"]
+    if counts["uplift_below_standard"] is not None:
+        L.append(f"- Renewal uplift below the standard {policy['standard_uplift_pct']:g}% (a waived or cut uplift is a "
+                 f"concession, approved like a discount): **{counts['uplift_below_standard']}**")
     if my_base is None:
         L.append("- Multi-year discount: not assessed: no 12-month deals to compare with.")
     else:
@@ -2175,6 +2337,15 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
                      + ", ".join(f"{k} {v}" for k, v in sorted(rstats["unknown_invoice_status"].items())) + ".")
         if rstats.get("credit_notes"):
             L.append(f"- {rstats['credit_notes']} credit notes or refunds netted against billed.")
+        if rstats.get("usage_billing"):
+            ub = rstats["usage_billing"]
+            L.append(f"- {ub['invoices']} invoices on {ub['deals']} deals bill usage or overage as consumed"
+                     + (f" ({ub['inferred_from_dates']} read from their dates: billed after the period they cover, "
+                        "on top of a period already billed)" if ub["inferred_from_dates"] else "")
+                     + ". They are left out of booked vs billed, which covers the commitment, and listed as "
+                     "\"not assessed: usage billed in arrears\". Usage above a commitment is normal, not "
+                     "overbilling; checking it needs the usage export and the contract overage rate. A "
+                     "`charge_type` column on the invoices (usage, overage, metered) settles which rows are usage.")
         if rstats.get("billed_on_parent"):
             L.append(f"- {rstats['billed_on_parent']} won deals are billed on another deal through an amendment that "
                      "names them (source_deal_id): not checked for invoices of their own; a missing top-up is "

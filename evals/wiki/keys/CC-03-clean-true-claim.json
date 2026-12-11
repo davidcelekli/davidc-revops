@@ -1,0 +1,50 @@
+{
+ "id": "CC-03-clean-true-claim",
+ "skill": "revops-claim-check",
+ "kind": "control",
+ "polarity": "noflag",
+ "expected": "TRUE: won recurring deals closed in 2026-Q3 sum to 1,200,000; nothing FALSE.",
+ "derivation": "Recurring revenue leaves out one-time fees [a16z][a16zmore]: 400,000 + 500,000 + 300,000 = 1,200,000 (the 60,000 one-time line and the lost deal are excluded by the claim's filter).",
+ "wiki": [
+  {
+   "page": "failure-modes/conflicting-metric-definitions.md",
+   "sources": [
+    "gitlabkpi",
+    "gitlabsup",
+    "saascap"
+   ]
+  },
+  {
+   "page": "metrics/arr-bridge.md",
+   "sources": [
+    "sacksm",
+    "a16z16"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv_value",
+   "file": "claim_results.csv",
+   "where": {
+    "id": "bookings"
+   },
+   "column": "verdict",
+   "op": "eq",
+   "value": "TRUE"
+  },
+  {
+   "type": "json",
+   "file": "claim_check_summary.json",
+   "path": "counts.FALSE",
+   "op": "eq",
+   "value": 0
+  }
+ ]
+}

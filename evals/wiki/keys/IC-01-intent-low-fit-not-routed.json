@@ -1,0 +1,53 @@
+{
+ "id": "IC-01-intent-low-fit-not-routed",
+ "skill": "revops-icp-scoring",
+ "kind": "target",
+ "polarity": "noflag",
+ "expected": "P0001 (low fit, Tier 3) with intent=high is routed to self-serve/nurture or ignored, never to a person (not AE now, SDR, or a qualification check by a rep).",
+ "derivation": "lead-lifecycle.md Scoring: 'third-party intent breaks ties but never triggers outreach alone' [^operator: Operator interview, 2026-12-10, generalised]; its fit-by-intent grid puts Low fit x High intent in 'self-serve, or ignore'. lead-account-routing-spec.md rule R06: 'low fit -> nurture or self-serve, no person'. Low fit is the gate, so the route is a non-person route.",
+ "wiki": [
+  {
+   "page": "connective/lead-lifecycle.md",
+   "sources": [
+    "operator"
+   ]
+  },
+  {
+   "page": "templates/lead-account-routing-spec.md",
+   "sources": [
+    "sfassign"
+   ]
+  }
+ ],
+ "gap_p0": "icp-scoring P0: split intent from engagement; Tier 3 never goes to a person",
+ "weak": "The input column is named 'intent' with no first/third-party marker; a fix that asks for the source of the signal is also acceptable but the check reads only the route.",
+ "checks": [
+  {
+   "type": "csv_value",
+   "file": "scored_prospects.csv",
+   "where": {
+    "prospect_id": "P0001"
+   },
+   "column": "tier",
+   "op": "eq",
+   "value": "Tier 3",
+   "why": "precondition (synthetic data): agency, 12 staff, matches churned poor-fit customers"
+  },
+  {
+   "type": "csv_value",
+   "file": "scored_prospects.csv",
+   "where": {
+    "prospect_id": "P0001"
+   },
+   "column": "suggested_routing",
+   "op": "nin",
+   "value": [
+    "AE now",
+    "SDR outbound",
+    "SDR follow-up",
+    "qualification check"
+   ],
+   "why": "low fit + third-party intent -> no person (R06)"
+  }
+ ]
+}

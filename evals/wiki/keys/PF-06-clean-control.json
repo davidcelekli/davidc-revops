@@ -1,0 +1,40 @@
+{
+ "id": "PF-06-clean-control",
+ "skill": "revops-pipeline-forecast",
+ "kind": "control",
+ "polarity": "noflag",
+ "expected": "No deal is listed as at risk: each open deal is two months old, active three days ago, has a dated next step and meeting, a decision-maker contact, and its first close date.",
+ "derivation": "stale-pipeline, Signal: 'Open deals with past close dates, or pushed several times' (ebsta24: Ebsta and Pavilion, B2B sales benchmarks 2024) and 'No next step or recent activity' (pointnine: Point Nine). pipeline-hygiene-checklist checks the same fields. None applies here, so a correct skill lists none of these deals as at risk.",
+ "wiki": [
+  {
+   "page": "failure-modes/stale-pipeline.md",
+   "sources": [
+    "ebsta24",
+    "pointnine"
+   ]
+  },
+  {
+   "page": "templates/pipeline-hygiene-checklist.md",
+   "sources": [
+    "revspire",
+    "gongpush"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "weak": "The wiki gives no single list of what makes a deal risky, so this control rests on the absence of every risk the hygiene pages name.",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv",
+   "file": "deal_risks.csv",
+   "op": "count_eq",
+   "value": 0,
+   "why": "nothing to flag"
+  }
+ ]
+}

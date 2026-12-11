@@ -1,0 +1,6 @@
+{
+ "id": "OS-01-won-without-provisioning",
+ "skill": "revops-onboarding-support",
+ "title": "A standard seat deal won 2026-10-15 has no provisioning record",
+ "command": "{py} {skill}/scripts/onboarding_support.py --deals {input}/deals.csv --provisioning {input}/provisioning.csv --accounts {input}/accounts.csv --as-of 2026-12-01 --out {out}"
+}

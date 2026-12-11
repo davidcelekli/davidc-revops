@@ -11,6 +11,7 @@ named study behind its size. Every threshold can be changed in the config JSON.
   "buckets": [30, 60, 90],
   "trap_window_days": 30,
   "notice_soon_days": 14,
+  "notice_horizon_days": 180,
   "successor_gap_days": 45,
   "successor_min_share": 0.5,
   "uplift_tolerance_pct": 0.05,
@@ -20,7 +21,9 @@ named study behind its size. Every threshold can be changed in the config JSON.
   "health_green": 80, "health_red": 60, "health_min_coverage": 0.5,
   "support_tickets": [0, 2], "late_days": [0, 30],
   "champion_left_is_risk": true,
-  "backtest_horizon_months": 6,
+  "backtest_lead_days": 120, "backtest_min_churns": 10, "backtest_auc_bar": 0.7,
+  "backtest_min_tenure_months": 4,
+  "burn_fast": 1.2, "burn_slow": 0.8, "burn_window_months": 3, "burn_runout_margin_days": 30,
   "small_sample": 30
 }
 ```
@@ -74,7 +77,9 @@ Every field carries its source. Two kinds of missing, kept apart in every table:
 - `--doc-extract` takes one `fields.json`, a folder with one, or a folder of folders (searched in
   sorted order; folders without `fields.json`, like doc-extract's `input/`, are skipped).
 - Fields read: renewal_date, end_date, start_date, term_length (months), auto_renewal,
-  notice_period (unit `days` is calendar, `business_days` is business), price_uplift_cap and arr
+  notice_period (unit `days` is calendar, `business_days` is business, `months` counts back whole months),
+  price_uplift_cap, price_escalator and usage_commitment (both optional: an older fields.json without them is read as
+  before) and arr
   (with its currency). Each value keeps "document p.N" and its confidence (exact-label, pattern, weak)
   and flags (an unaccepted tracked change, OCR text, running text). Weak readings and flags show in
   the Check column; they are used, but a person should confirm them on the page.
@@ -117,8 +122,8 @@ Urgent items come first. After the title, the inputs and a one-line run summary:
 3. `## Accounts at risk`: the accounts needing action, the health method, the back-test line and a
    pointer to the watch list.
 4. `## Renewal calendar`: open renewals only (open, or "past renewal: confirm status").
-5. Auto-renew traps, Uplift, `## Watch list`, Retention, `## Past renewals` (renewed and ended
-   contracts), Data notes.
+5. Auto-renew traps, Uplift, `## Usage commitments` (when there is usage or a commitment), `## Watch list`,
+   Retention, `## Past renewals` (renewed and ended contracts), Data notes.
 
 Headings are never renamed by `names`.
 
@@ -177,15 +182,24 @@ Contracts whose auto-renew value is not found, not assessed or in conflict are n
 when their computed deadline has passed or falls in the window they are listed to count by hand, since
 they may renew on their own.
 
-Also listed to count by hand, with no date: conflicting renewal or notice values; and a notice period not found or not assessed when the renewal
-is within the last bucket (90 days). A notice works only within the contract's own notice terms
+Also listed to count by hand, with no date: conflicting renewal or notice values; and a notice period not found or
+not assessed when the renewal is within `notice_horizon_days` (180) or the last bucket, whichever is later, for an
+auto-renewing contract or one whose auto-renew value is unknown. Why 180: the wiki's renewal playbook starts renewal
+work at T-120 (operator; GitLab plans four months out) and adds a T-180 step for large or complex renewals (marked
+unsourced there); a missing notice period could be three months or more, already due at T-120, so the wider point is
+used [pack default from the wiki]. A notice works only within the contract's own notice terms
 (who, how, to which address); the report says so.
 
 ## Uplift
 
-For open contracts with an annual value and a planned renewal price (`renewal_quote`):
+For open contracts with an annual value and a planned renewal price (`renewal_quote`). A **cap** is a ceiling (the
+most the price may rise); an **escalator** (`escalator_pct`, or doc-extract's `price_escalator`) is an increase the
+contract requires. Reading one as the other is the error the wiki's contract-paper benchmark makes common: 29% of
+agreements carry an automatic increase, most often 5-8% [vendor: Common Paper 2024].
 
 - uplift % = (planned / annual value - 1) x 100.
+- **Below escalator** (checked first, with or without a cap): uplift < escalator - tolerance. Short by = annual value
+  x (1 + escalator) - planned.
 - **Over cap:** uplift > cap + `uplift_tolerance_pct` (0.05 points) [pack default, for rounding].
   Over by = planned - annual value x (1 + cap).
 - **Uplift not applied:** the cap is above 0 and the uplift is at most the tolerance (flat or down).
@@ -242,31 +256,66 @@ assessed. Other roles (end users) are never flagged.
 
 ## Back-test
 
-Does a red score come before churn in the user's own history?
+Does the score separate accounts that churned from accounts that stayed? The method is the wiki's
+health-score-churn-lift working definition and the calibration steps of its customer health score spec
+(see `sources.md`).
 
 - Needs dated signals and an arr_movements file with full churn (an account going to zero).
-  Otherwise "not tested on your data", with the reason; churns with no score dated in the horizon give
-  "not confirmed on your data".
-- **Scored and unscored:** the report and JSON give the churns (`churn_events`), how many could be
-  scored (`churns_scored`) and how many not (`unscored_churns`). The status is "validated" only when
-  at least half the churns were scored; with fewer it is "partly tested: only X of N churns could be
-  scored (fewer than half)", the rates are still shown, and the report says the score is not
-  confirmed on the user's data.
-- **Hit rate:** of the churns with a snapshot in the `backtest_horizon_months` (6) [pack default]
-  before the churn month, the share whose latest such snapshot was red.
-- **Red then churned:** of the accounts that went red (first red snapshot, with the full horizon
-  observed before the last movement month), the share that churned within the horizon. No figure is
-  given for accounts never red: they have no comparable starting point, and a rate over a different
-  window would mislead.
-- Each with n and a 95% Wilson interval; under 30, "small sample" [pack default]. Champion status is
-  current only, so it is left out of the back-test score. One snapshot per account per question, so
-  repeated months don't inflate n.
-- The report names each rate's starting point ("churns whose latest score before the churn was red";
-  "accounts that turned red, with 6 months observed after their first red score, and churned within
-  those 6 months"). They can differ widely, and the report says by how much: JSON
-  `red_earlier_not_last` counts churns red earlier in the horizon but not at their last score (left out
-  of the first rate); `red_too_recent` counts accounts whose first red score has under 6 months
-  observed after it (left out of the second), and `red_too_recent_churned` how many of those churned.
+  Otherwise "not tested on your data", with the reason.
+- **Outcomes:** every churn (the month the account's ARR goes to zero), and every account still holding ARR at the
+  end of the movements file (stayed). One outcome per churn and one per staying account, so repeated months don't
+  inflate n. Limit: without renewal opportunities, accounts that stayed are placed at the file's end rather than at
+  their own renewal dates.
+- **Fixed lead:** the band is the account's latest snapshot dated within 92 days up to `backtest_lead_days` (120)
+  before the outcome [operator: renewal work starts at T-120, via the wiki]. A score taken just before churn, or
+  today's score against past churn, would flatter the score.
+- **Left out and counted:** accounts first holding ARR fewer than `backtest_min_tenure_months` (4) months before the
+  snapshot [company: PostHog scores accounts only after 4 months of paying]; unavoidable churn, read from a
+  `churn_reason` cell that starts with a U-code (U1-U5 in the wiki's renewal playbook) or says unavoidable, acquired,
+  merged, bankrupt, closed down or out of business (an A-code is avoidable); outcomes with no score at the lead.
+- **Lift table:** for Green, Yellow and Red: accounts, churned, churn rate (with a 95% Wilson interval), lift = band
+  churn rate / base churn rate of all banded accounts tested, and the band's share of all churn. The report names the
+  months the movements file covers: the base rate counts churn over that span, so a longer file gives a higher rate.
+  Plus **missed churn** (green at the lead snapshot, then churned) and **false alarms** (red at the lead snapshot,
+  then stayed; an account red at some other time is not counted).
+- **AUC:** the chance a churned account scored below one that stayed (ties half); 0.5 is a coin toss. A usage-only
+  baseline (the logins ratio alone) is scored the same way; when it does as well as the score, the report says to use
+  the simpler rule [the spec's step 6].
+- **Verdict** (the status says it; never "validated"):
+  - `small sample`: fewer than `backtest_min_churns` (10) churns or fewer than `small_sample` (30) accounts tested
+    [pack default; the wiki notes tens of churns give a wide margin of error];
+  - `separates`: red lift above 1, green lift below 1 and AUC at least `backtest_auc_bar` (0.7) [practitioner, from
+    simulated data: Hackernoon 2026; no published lift benchmark exists];
+  - `does not separate`: anything else.
+  The status is "tested: <verdict>", or "partly tested: only X of N churns could be scored ...; <verdict>" when
+  fewer than half the churns had a score at the lead, or "not confirmed on your data" when none had.
+- `backtest_horizon_months`, read by an older version, is accepted and ignored; the paragraph says so.
+- Champion status is current only, so it is left out of the back-test score. Saved accounts make a score look worse
+  (the wiki's pitfall): record saves separately. The verdict is about ordering, not a calibrated churn probability.
+
+## Usage commitments
+
+For open contracts with a `commitment` (contracts file) or `usage_commitment` (doc-extract), and usage rows from
+`--usage` (account or contract_id, month, consumed; daily rows add up into their month; a row with a contract_id is
+matched to that contract, else by account):
+
+- **Burn ratio** = (consumed / committed) / (days elapsed / days in term), with the term from the start date to the
+  renewal date and usage counted over whole months up to the last full month before the as-of date. The formula is
+  the wiki's commitment-burn-rate working definition (it marks it unsourced: no source defines the metric).
+- **Projected run-out** = the last usage day + (committed - consumed) / the average daily usage over the last
+  `burn_window_months` (3) months [filing: MongoDB annualises 90 days of usage for direct customers].
+- **Flags:** Commitment used up (consumed at or above the commitment: overage now); Early renewal (ratio at least
+  `burn_fast` 1.2, or a run-out date more than `burn_runout_margin_days` (30) before the renewal date, so a ratio
+  just over 1 that runs out days before renewal stays On pace); Slow burn (ratio at most `burn_slow` 0.8: unused
+  commitment, the renewal may shrink; check rollover terms); On pace. Both thresholds are [pack default]: the wiki
+  says only "well above 1" opens an early renewal [operator].
+- **Pay as you go:** usage rows and a blank commitment cell (or `pricing_model` saying pay as you go): no commitment
+  to burn; the last 3 months against the 3 before are shown [company: PostHog]. With no commitment column at all the
+  row is "not assessed": a missing column is not read as pay as you go. `pricing_model` seat, subscription or flat
+  skips the check.
+- A commitment with no usage file: the report says burn is not assessed and asks for `--usage`.
+- Usage rows keyed by account only, for an account with more than one open contract with a commitment: "not
+  assessed" (the same usage would count against each); add a contract_id column.
 
 ## Retention
 

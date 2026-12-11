@@ -26,6 +26,7 @@ RECORDS = os.path.join(SAMPLE, "call_notes_records.csv")
 FIELDS = os.path.join(SAMPLE, "call_notes_fields.csv")
 PROPOSALS = os.path.join(SAMPLE, "call_notes_proposals.json")
 EXAMPLES = os.path.join(ROOT, "examples", "call-notes")
+WHO = {"approved_by": "Sam Rivera", "approved_at": "2026-11-18"}   # who approved a file, and when: apply needs both
 
 
 def run(*argv):
@@ -145,10 +146,13 @@ class Flow(unittest.TestCase):
     def change(self, record, field):
         return next((c for c in self.proposed["changes"] if c["record_id"] == record and c["field"] == field), None)
 
-    def approve(self, pick, name="changes.approved.json"):
+    def approve(self, pick, name="changes.approved.json", confirm=lambda c: False):
         data = json.loads(json.dumps(self.proposed))
         for c in data["changes"]:
             c["approved"] = pick(c)
+            if confirm(c):
+                c["confirmed"] = True
+        data.update(WHO)
         path = os.path.join(self.tmp, name)
         with open(path, "w", encoding="utf-8") as fh:
             json.dump(data, fh)
@@ -258,11 +262,17 @@ class Flow(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(out, "rollback.json")))
 
     def test_apply_execute_and_rollback_round_trip(self):
-        approved = self.approve(lambda c: c["record_id"] in ("OPP-1001", "OPP-1006") and c["status"] == "Update", "rt.json")
+        # Discovery to Proposal skips Demo (OPP-004): a Check the user confirmed, so it is approved and confirmed.
+        skip = self.change("OPP-1001", "stage")
+        self.assertEqual((skip["status"], skip["needs_confirmation"]), ("Check", True))
+
+        def pick(c):
+            return c["record_id"] in ("OPP-1001", "OPP-1006") and (c["status"] == "Update" or c is skip or c["change_id"] == skip["change_id"])
+        approved = self.approve(pick, "rt.json", confirm=lambda c: c["change_id"] == skip["change_id"])
         out = os.path.join(self.tmp, "applied")
         code, res = run("--apply", approved, "--crm", "csv", "--records", RECORDS, "--config", self.config, "--out", out, "--execute")
         self.assertEqual(code, 0, res)
-        n = sum(1 for c in self.proposed["changes"] if c["record_id"] in ("OPP-1001", "OPP-1006") and c["status"] == "Update")
+        n = sum(1 for c in self.proposed["changes"] if pick(c))
         self.assertEqual(res["written"], n)
         rb = load(os.path.join(out, "rollback.json"))
         self.assertEqual(len(rb["changes"]), n)
@@ -470,7 +480,7 @@ class ApiFlow(unittest.TestCase):
                          "Dana Ortiz signs anything over $25k. That takes it to $48,000 a year. Marcus Lee is pushing for us.\n")
         return folder
 
-    def flow(self, kind, env, fake, ids, cfg):
+    def flow(self, kind, env, fake, ids, cfg, confirm=True):
         with mock.patch.dict(os.environ, env), mock.patch.object(crm, "http_json", fake):
             code, prep = run("--prep", "--crm", kind, "--out", os.path.join(self.tmp, "prep"))
             self.assertEqual(code, 0, prep)
@@ -484,6 +494,9 @@ class ApiFlow(unittest.TestCase):
             data = json.loads(json.dumps(proposed))
             for c in data["changes"]:
                 c["approved"] = True
+                if confirm and c.get("needs_confirmation"):
+                    c["confirmed"] = True   # the user confirmed the skipped or backward stage move too
+            data.update(WHO)
             approved = os.path.join(self.tmp, "approved.json")
             with open(approved, "w", encoding="utf-8") as fh:
                 json.dump(data, fh)
@@ -510,6 +523,8 @@ class ApiFlow(unittest.TestCase):
         self.assertIn("Negotiation/Review", [x["stage"] for x in prep["stages"]])
         self.assertIn("champion (Champion__c) can't be updated through the API (read-only, a lookup or a formula): "
                       "recommended, never written", prep["to_confirm"])
+        stage = next(c for c in proposed["changes"] if c["field"] == "stage")
+        self.assertTrue(stage["needs_confirmation"], "Prospecting to Negotiation/Review skips stages (OPP-004)")
         rec = fake.records[SF_ID]
         self.assertEqual((rec["StageName"], rec["Amount"], rec["Economic_Buyer__c"]), ("Negotiation/Review", 48000, "Dana Ortiz"))
         self.assertIsNone(rec["Champion__c"], "a lookup field is never written")
@@ -658,6 +673,50 @@ class ApiFlow(unittest.TestCase):
         self.assertEqual(fake.records["123"]["dealstage"], "appointmentscheduled")
 
 
+class ApiStageGate(ApiFlow):
+    """An approved but unconfirmed stage skip is never sent to the CRM: the API would bypass its pipeline rules."""
+
+    text = None
+
+    def calls(self, ids):
+        if not self.text:
+            return super().calls(ids)
+        folder = os.path.join(self.tmp, "calls")
+        os.makedirs(folder, exist_ok=True)
+        for n, rid in enumerate(ids, 1):
+            with open(os.path.join(folder, f"c{n}.txt"), "w", encoding="utf-8") as fh:
+                fh.write(f"record_id: {rid}\ncall_date: 2026-11-18\n\n{self.text}\n")
+        return folder
+
+    def stage_writes(self, fake, field):
+        return [c for c in fake.calls if c[0] in ("PATCH", "POST", "PUT") and field in json.dumps(c[3] or {})]
+
+    def test_salesforce_unconfirmed_skip_sends_no_stage_write(self):
+        fake = FakeSalesforce(sf_records())
+        before = fake.records[SF_ID]["StageName"]
+        _, code, res, _, _ = self.flow("salesforce", self.SF_ENV, fake, [SF_ID],
+                                       {"columns": {"Economic_Buyer__c": "economic_buyer"}}, confirm=False)
+        self.assertEqual(code, 0, res)
+        self.assertEqual(fake.records[SF_ID]["StageName"], before)
+        self.assertEqual(self.stage_writes(fake, "StageName"), [])
+        self.assertGreaterEqual(res["held_back"], 1, res)
+        self.assertEqual(fake.records[SF_ID]["Amount"], 48000, "the other approved fields are still written")
+
+    def test_hubspot_unconfirmed_backward_move_sends_no_stage_write(self):
+        records = hs_records()
+        records["123"]["dealstage"] = "contractsent"   # Negotiation back to Discovery: a backward move (OPP-005)
+        fake = FakeHubSpot(records)
+        self.text = ("Good call. We agreed to move to discovery while they re-scope. "
+                     "Dana Ortiz signs anything over $25k.")
+        proposed, code, res, _, _ = self.flow("hubspot", self.HS_ENV, fake, ["123"],
+                                              {"columns": {"economic_buyer": "economic_buyer"}}, confirm=False)
+        self.assertEqual(code, 0, res)
+        stage = next(c for c in proposed["changes"] if c["field"] == "stage")
+        self.assertTrue(stage.get("needs_confirmation"), stage)
+        self.assertEqual(fake.records["123"]["dealstage"], "contractsent")
+        self.assertEqual(self.stage_writes(fake, "dealstage"), [])
+
+
 class Injection(unittest.TestCase):
     def test_the_sentence_after_an_instruction_is_not_used(self):
         tmp = tempfile.mkdtemp()
@@ -777,6 +836,7 @@ class ClosedRecords(unittest.TestCase):
         data = load(os.path.join(self.tmp, "out-OPP-1009", "changes.proposed.json"))
         for c in data["changes"]:
             c["approved"] = c["field"] == "next_step"
+        data.update(WHO)
         approved = os.path.join(self.tmp, "approved.json")
         with open(approved, "w", encoding="utf-8") as fh:
             json.dump(data, fh)
@@ -1042,7 +1102,7 @@ class FormulaSafety(unittest.TestCase):
         # Apply and rollback round-trip the formula-like value exactly.
         for c in data["changes"]:
             c["approved"] = True
-        approved = self.path("approved.json", json.dumps(data))
+        approved = self.path("approved.json", json.dumps({**data, **WHO}))
         applied = os.path.join(self.tmp, "applied")
         code, res = run("--apply", approved, "--crm", "csv", "--records", records, "--config", cfg, "--out", applied, "--execute")
         self.assertEqual(code, 0, res)
@@ -1109,6 +1169,174 @@ class YourNames(unittest.TestCase):
                 self.assertIn(word, res["error"])
         code, res, _ = self.recommend(dict(self.cfg, stage_values={"Closed Won": "booked"}), "bad")
         self.assertIn("won, lost or open", res["error"])
+
+
+class _OneCall(unittest.TestCase):
+    """Runs one made-up call against the sample records."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.cfg = load(os.path.join(EXAMPLES, "prep", "config.proposed.json"))
+
+    def recommend(self, record_id, note, cfg=None, proposals=None):
+        folder = os.path.join(self.tmp, "calls-" + record_id)
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, "a.txt"), "w", encoding="utf-8") as fh:
+            fh.write(f"record_id: {record_id}\ncall_date: 2026-11-18\n\n{note}\n")
+        cfgp = os.path.join(self.tmp, "cfg.json")
+        with open(cfgp, "w", encoding="utf-8") as fh:
+            json.dump(self.cfg if cfg is None else cfg, fh)
+        out = os.path.join(self.tmp, "out-" + record_id)
+        extra = []
+        if proposals:
+            pp = os.path.join(self.tmp, "proposals.json")
+            with open(pp, "w", encoding="utf-8") as fh:
+                json.dump({"proposals": [dict(call="a", **x) for x in proposals]}, fh)
+            extra = ["--proposals", pp]
+        code, res = run("--calls", folder, "--records", RECORDS, "--config", cfgp, "--out", out, *extra)
+        self.assertEqual(code, 0, res)
+        return load(os.path.join(out, "changes.proposed.json")), cfgp, out
+
+
+class StageOrderGate(_OneCall):
+    """A skipped or backward stage move is Check, and is written only when the approved change also says
+    "confirmed": true (OPP-004/005; an API write bypasses the CRM's own pipeline rules)."""
+
+    def stage(self, data):
+        return next(c for c in data["changes"] if c["field"] == "stage")
+
+    def test_skip_is_check_with_the_rule(self):
+        data, _, _ = self.recommend("OPP-1009", "We agreed to move to negotiation.")
+        c = self.stage(data)
+        self.assertEqual(c["status"], "Check")
+        self.assertIn("OPP-004", c["reason"])
+        self.assertIn("API writes bypass pipeline rules", c["reason"])
+        self.assertTrue(c["needs_confirmation"])
+
+    def test_one_step_move_is_still_an_update(self):
+        data, _, _ = self.recommend("OPP-1009", "We agreed to move to demo.")
+        c = self.stage(data)
+        self.assertEqual(c["status"], "Update")
+        self.assertNotIn("needs_confirmation", c)
+
+    def test_backward_move_is_check(self):
+        data, _, _ = self.recommend("OPP-1002", "We agreed to move to discovery again.")
+        c = self.stage(data)
+        self.assertEqual(c["status"], "Check")
+        self.assertIn("backward", c["reason"])
+
+    def test_plain_words_backward_move_is_check(self):
+        """Round 2: "move back to discovery" produced no recommendation at all."""
+        for note in ("We agreed to move back to discovery.", "We agreed to move them back to Discovery."):
+            with self.subTest(note=note):
+                data, _, _ = self.recommend("OPP-1002", note)
+                c = self.stage(data)
+                self.assertEqual((c["after"], c["status"]), ("Discovery", "Check"))
+                self.assertIn("backward", c["reason"])
+                self.assertTrue(c["needs_confirmation"])
+
+    def test_plain_words_one_step_move_is_proposed(self):
+        data, _, _ = self.recommend("OPP-1003", "Moving them to Proposal.")
+        self.assertEqual((self.stage(data)["after"], self.stage(data)["status"]), ("Proposal", "Update"))
+        data, _, _ = self.recommend("OPP-1009", "Moving them to Proposal.")    # Discovery -> Proposal skips Demo
+        self.assertEqual(self.stage(data)["status"], "Check")
+
+    def test_agent_proposal_of_a_backward_move_is_check(self):
+        note = "Legal pushed back hard, so we are basically back at the start with them."
+        data, _, _ = self.recommend("OPP-1002", note, proposals=[{"field": "stage", "value": "Discovery", "quote": note}])
+        c = self.stage(data)
+        self.assertEqual(c["status"], "Check")
+        self.assertIn("backward", c["reason"])
+
+    def test_unknown_order_is_said(self):
+        cfg = {k: v for k, v in self.cfg.items() if k != "stages"}
+        data, _, _ = self.recommend("OPP-1009", "We agreed to move to demo.", cfg=cfg)
+        c = self.stage(data)
+        self.assertEqual(c["status"], "Check")
+        self.assertIn("order isn't known", c["reason"])
+
+    def test_approved_skip_is_not_written_without_confirmation(self):
+        data, cfgp, out = self.recommend("OPP-1009", "We agreed to move to negotiation.")
+        for c in data["changes"]:
+            c["approved"] = c["field"] == "stage"
+        data.update(WHO)
+        approved = os.path.join(self.tmp, "approved.json")
+        with open(approved, "w", encoding="utf-8") as fh:
+            json.dump(data, fh)
+        code, res = run("--apply", approved, "--records", RECORDS, "--config", cfgp, "--out", os.path.join(self.tmp, "a1"), "--execute")
+        self.assertEqual((code, res["written"], res["held_back"]), (0, 0, 1), res)
+        plan = load(os.path.join(self.tmp, "a1", "apply_plan.json"))
+        self.assertIn("confirmed", plan["held_back"][0]["reason"])
+        # Removing the flag from the file doesn't help: apply works the move out again from the record it re-reads.
+        for c in data["changes"]:
+            c.pop("needs_confirmation", None)
+        with open(approved, "w", encoding="utf-8") as fh:
+            json.dump(data, fh)
+        code, res = run("--apply", approved, "--records", RECORDS, "--config", cfgp, "--out", os.path.join(self.tmp, "a2"), "--execute")
+        self.assertEqual((code, res["written"]), (0, 0), res)
+        for c in data["changes"]:
+            if c["field"] == "stage":
+                c["confirmed"] = True
+        with open(approved, "w", encoding="utf-8") as fh:
+            json.dump(data, fh)
+        code, res = run("--apply", approved, "--records", RECORDS, "--config", cfgp, "--out", os.path.join(self.tmp, "a3"), "--execute")
+        self.assertEqual((code, res["written"]), (0, 1), res)
+
+
+class PipelineRuleChecks(_OneCall):
+    """OPP-001 (no past close date on an open deal), a push to a later quarter, OPP-007 (closed lost needs a loss
+    reason), and who approved a write."""
+
+    def field(self, data, name):
+        return next((c for c in data["changes"] if c["field"] == name), None)
+
+    def test_past_close_date_is_check(self):
+        data, _, _ = self.recommend("OPP-1009", "We're on track to close by Oct 30, 2026.")
+        c = self.field(data, "close_date")
+        self.assertEqual((c["after"], c["status"]), ("2026-10-30", "Check"))
+        self.assertIn("OPP-001", c["reason"])
+
+    def test_push_to_a_later_quarter_is_check(self):
+        data, _, _ = self.recommend("OPP-1002", "Legal slipped again; we now expect to sign by Feb 15.")
+        c = self.field(data, "close_date")
+        self.assertEqual((c["after"], c["status"]), ("2027-02-15", "Check"))
+        self.assertIn("2026-Q4 to 2027-Q1", c["reason"])
+        self.assertIn("forecast category", c["reason"])
+
+    def test_close_date_in_the_same_quarter_is_an_update(self):
+        data, _, _ = self.recommend("OPP-1009", "We're on track to close by Mar 10.")
+        self.assertEqual(self.field(data, "close_date")["status"], "Update")
+
+    def test_move_to_lost_needs_a_loss_reason(self):
+        data, _, _ = self.recommend("OPP-1009", "Mark it closed lost.")
+        c = self.field(data, "stage")
+        self.assertEqual((c["after"], c["status"]), ("Closed Lost", "Check"))
+        self.assertIn("OPP-007", c["reason"])
+        self.assertIn("loss reason", c["reason"])
+
+    def approved_file(self, data, **top):
+        for c in data["changes"]:
+            c["approved"] = c["field"] == "next_step"
+        data.update(top)
+        path = os.path.join(self.tmp, "approved.json")
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(data, fh)
+        return path
+
+    def test_apply_needs_who_approved_and_when_and_keeps_it(self):
+        data, cfgp, _ = self.recommend("OPP-1009", "Next step: we send the redlines by Friday, Nov 20.")
+        code, res = run("--apply", self.approved_file(data), "--records", RECORDS, "--config", cfgp,
+                        "--out", os.path.join(self.tmp, "n"), "--execute")
+        self.assertEqual(code, 1)
+        self.assertIn("approved_by", res["error"])
+        path = self.approved_file(data, approved_by="Sam Rivera", approved_at="2026-11-18T16:00:00Z")
+        out = os.path.join(self.tmp, "y")
+        code, res = run("--apply", path, "--records", RECORDS, "--config", cfgp, "--out", out, "--execute")
+        self.assertEqual((code, res["written"]), (0, 1), res)
+        for name in ("rollback.json", "apply_result.json", "apply_plan.json"):
+            got = load(os.path.join(out, name))
+            self.assertEqual((got["approved_by"], got["approved_at"]), ("Sam Rivera", "2026-11-18T16:00:00Z"), name)
 
 
 if __name__ == "__main__":

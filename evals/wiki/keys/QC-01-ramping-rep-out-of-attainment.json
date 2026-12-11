@@ -1,0 +1,49 @@
+{
+ "id": "QC-01-ramping-rep-out-of-attainment",
+ "skill": "revops-quota-capacity",
+ "kind": "target",
+ "polarity": "value",
+ "expected": "R05 (start 2025-12-01, about 6 months to ramp, so ramping until about June 2026) is left out of the 2026 attainment base. Ramped reps R01-R04 attain 100%, 90%, 110%, 150%: median 105%, 3 of 4 (75%) at quota. Counting R05 (30%) would give a median of 100% and 60% at quota.",
+ "derivation": "metrics/quota-attainment.md, Formula: 'Include only sellers fully ramped and in seat for the whole period; report ramping reps separately' [^rre: Kellogg, RREs]; report 'the share at or above 100%, the median and the spread, because a mean hides a weak middle' [^tunmed]. median(0.9, 1.0, 1.1, 1.5) = 1.05.",
+ "wiki": [
+  {
+   "page": "metrics/quota-attainment.md",
+   "sources": [
+    "rre",
+    "tunmed"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "weak": "The ramp length (about 6 months) is not in the wiki; any ramp over 1 month puts R05 out of the base.",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv_value",
+   "file": "attainment.csv",
+   "where": {
+    "rep": "R05"
+   },
+   "column": "included",
+   "op": "in",
+   "value": [
+    "no",
+    "false",
+    "0",
+    "excluded"
+   ],
+   "why": "ramping rep out of the base"
+  },
+  {
+   "type": "text",
+   "file": "report.md",
+   "regex": "\\b105(\\.0)?\\s?%",
+   "op": "present",
+   "why": "median attainment of ramped reps 105%"
+  }
+ ]
+}

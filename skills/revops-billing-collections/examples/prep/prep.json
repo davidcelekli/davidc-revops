@@ -1,0 +1,387 @@
+{
+  "skill": "revops-billing-collections",
+  "files": {
+    "invoices": {
+      "file": "invoices.csv",
+      "rows": 162,
+      "fields": {
+        "account": "account",
+        "amount": "amount",
+        "charge_type": "charge_type",
+        "contract_id": "contract_id",
+        "credits_invoice_id": "credits_invoice_id",
+        "currency": "currency",
+        "dispute": "dispute",
+        "due_date": "due_date",
+        "invoice_date": "invoice_date",
+        "invoice_id": "invoice_id",
+        "notes": "notes",
+        "owner": "owner",
+        "payment_method": "payment_method",
+        "period_end": "period_end",
+        "period_start": "period_start",
+        "status": "status",
+        "type": "type",
+        "unit_rate": "unit_rate",
+        "units": "units"
+      },
+      "not_matched": [],
+      "suggested": {},
+      "values": {
+        "period_start": {
+          "2026-04-01": 15,
+          "2026-01-01": 14,
+          "2026-05-01": 14,
+          "2026-07-01": 14,
+          "2026-10-01": 14,
+          "2026-02-01": 13,
+          "2026-03-01": 11,
+          "2026-06-01": 11,
+          "2026-08-01": 10,
+          "2026-09-01": 10,
+          "2026-11-01": 8,
+          "2025-12-01": 7,
+          "2026-08-18": 2,
+          "2025-07-01": 1,
+          "2026-06-05": 1,
+          "2026-06-15": 1,
+          "2026-07-05": 1,
+          "2026-08-05": 1,
+          "2026-09-05": 1,
+          "2026-10-05": 1,
+          "2026-11-05": 1,
+          "2026-12-01": 1
+        },
+        "currency": {
+          "USD": 147,
+          "EUR": 15
+        },
+        "type": {
+          "invoice": 161,
+          "credit note": 1
+        },
+        "charge_type": {
+          "subscription": 137,
+          "commitment": 10,
+          "usage": 10,
+          "overage": 5
+        },
+        "status": {
+          "paid": 149,
+          "open": 11,
+          "applied": 1,
+          "failed": 1
+        },
+        "payment_method": {
+          "bank transfer": 118,
+          "direct debit": 22,
+          "card": 21
+        },
+        "owner": {
+          "Ben Okoro": 73,
+          "Ana Ruiz": 51,
+          "Dev Mehta": 15,
+          "Chloe Park": 1
+        }
+      }
+    },
+    "payments": {
+      "file": "payments.csv",
+      "rows": 148,
+      "fields": {
+        "amount": "amount",
+        "currency": "currency",
+        "invoice_id": "invoice_id",
+        "payment_date": "payment_date",
+        "payment_id": "payment_id",
+        "payment_method": "payment_method"
+      },
+      "not_matched": [],
+      "suggested": {},
+      "values": {
+        "currency": {
+          "USD": 134,
+          "EUR": 14
+        },
+        "payment_method": {
+          "bank transfer": 106,
+          "direct debit": 22,
+          "card": 20
+        }
+      }
+    },
+    "contracts": {
+      "file": "contracts.csv",
+      "rows": 30,
+      "fields": {
+        "account": "account",
+        "annual_value": "annual_value",
+        "billing_frequency": "billing_frequency",
+        "cancellable": "cancellable",
+        "commitment": "commitment",
+        "commitment_period": "commitment_period",
+        "contract_id": "contract_id",
+        "currency": "currency",
+        "deal_id": "deal_id",
+        "end_date": "end_date",
+        "overage_rate": "overage_rate",
+        "payment_terms": "payment_terms",
+        "pricing_model": "pricing_model",
+        "rollover": "rollover",
+        "start_date": "start_date",
+        "term_months": "term_months",
+        "unit_rate": "unit_rate"
+      },
+      "not_matched": [],
+      "suggested": {},
+      "values": {
+        "start_date": {
+          "2025-12-01": 7,
+          "2026-01-01": 6,
+          "2026-02-01": 2,
+          "2026-04-01": 2,
+          "2026-08-18": 2,
+          "2026-10-01": 2,
+          "2025-07-01": 1,
+          "2026-03-01": 1,
+          "2026-05-01": 1,
+          "2026-06-01": 1,
+          "2026-06-15": 1,
+          "2026-07-01": 1,
+          "2026-08-01": 1,
+          "2026-09-01": 1,
+          "2027-01-01": 1
+        },
+        "end_date": {
+          "2026-11-30": 7,
+          "2026-12-31": 6,
+          "2027-01-31": 2,
+          "2027-03-31": 2,
+          "2027-06-30": 2,
+          "2027-08-17": 2,
+          "2027-09-30": 2,
+          "2027-02-28": 1,
+          "2027-04-30": 1,
+          "2027-05-31": 1,
+          "2027-06-14": 1,
+          "2027-07-31": 1,
+          "2027-08-31": 1,
+          "2027-12-31": 1
+        },
+        "commitment_period": {
+          "term": 4,
+          "annual": 1
+        },
+        "billing_frequency": {
+          "annual": 17,
+          "monthly": 8,
+          "quarterly": 3,
+          "upfront": 1
+        },
+        "payment_terms": {
+          "Net 30": 28,
+          "Net 15": 1,
+          "Net 60": 1
+        },
+        "currency": {
+          "USD": 28,
+          "EUR": 2
+        },
+        "rollover": {
+          "none": 3,
+          "none: unused commitment expires": 1,
+          "rolls into a renewal of equal or greater value": 1
+        },
+        "pricing_model": {
+          "usage commitment": 5,
+          "hybrid": 1,
+          "pay as you go": 1
+        }
+      }
+    },
+    "usage": {
+      "file": "usage.csv",
+      "rows": 79,
+      "fields": {
+        "contract_id": "contract_id",
+        "metric": "metric",
+        "month": "month",
+        "quantity": "quantity"
+      },
+      "not_matched": [],
+      "suggested": {},
+      "values": {
+        "contract_id": {
+          "U-2002": 17,
+          "U-2001": 11,
+          "U-2003": 11,
+          "U-2004": 11,
+          "U-2007": 11,
+          "U-2006": 10,
+          "U-2005": 8
+        },
+        "month": {
+          "2026-04": 7,
+          "2026-05": 7,
+          "2026-06": 7,
+          "2026-07": 7,
+          "2026-08": 7,
+          "2026-09": 7,
+          "2026-10": 7,
+          "2026-11": 7,
+          "2026-02": 6,
+          "2026-03": 6,
+          "2026-01": 5,
+          "2025-07": 1,
+          "2025-08": 1,
+          "2025-09": 1,
+          "2025-10": 1,
+          "2025-11": 1,
+          "2025-12": 1
+        }
+      }
+    },
+    "deals": {
+      "file": "deals.csv",
+      "rows": 30,
+      "fields": {
+        "account": "account",
+        "amount": "amount",
+        "close_date": "close_date",
+        "contract_id": "contract_id",
+        "currency": "currency",
+        "deal_id": "deal_id",
+        "start_date": "start_date",
+        "status": "status",
+        "type": "type"
+      },
+      "not_matched": [],
+      "suggested": {},
+      "values": {
+        "close_date": {
+          "2025-11-25": 6,
+          "2025-12-20": 2,
+          "2025-06-25": 1,
+          "2025-11-26": 1,
+          "2025-12-15": 1,
+          "2025-12-18": 1,
+          "2025-12-19": 1,
+          "2025-12-22": 1,
+          "2026-01-27": 1,
+          "2026-01-28": 1,
+          "2026-02-24": 1,
+          "2026-03-26": 1,
+          "2026-03-27": 1,
+          "2026-04-27": 1,
+          "2026-05-27": 1,
+          "2026-06-10": 1,
+          "2026-06-26": 1,
+          "2026-07-28": 1,
+          "2026-08-12": 1,
+          "2026-08-14": 1,
+          "2026-08-28": 1,
+          "2026-09-20": 1,
+          "2026-09-25": 1,
+          "2026-11-15": 1
+        },
+        "start_date": {
+          "2025-12-01": 7,
+          "2026-01-01": 6,
+          "2026-02-01": 2,
+          "2026-04-01": 2,
+          "2026-08-18": 2,
+          "2026-10-01": 2,
+          "2025-07-01": 1,
+          "2026-03-01": 1,
+          "2026-05-01": 1,
+          "2026-06-01": 1,
+          "2026-06-15": 1,
+          "2026-07-01": 1,
+          "2026-08-01": 1,
+          "2026-09-01": 1,
+          "2027-01-01": 1
+        },
+        "currency": {
+          "USD": 28,
+          "EUR": 2
+        },
+        "status": {
+          "Closed Won": 30
+        },
+        "type": {
+          "New Business": 28,
+          "Renewal": 2
+        }
+      }
+    },
+    "chases": {
+      "file": "chases.csv",
+      "rows": 4,
+      "fields": {
+        "action": "action",
+        "date": "date",
+        "invoice_id": "invoice_id",
+        "owner": "owner"
+      },
+      "not_matched": [],
+      "suggested": {},
+      "values": {
+        "invoice_id": {
+          "INV-6006": 2,
+          "INV-6004": 1,
+          "INV-6013": 1
+        },
+        "date": {
+          "2026-10-05": 1,
+          "2026-11-20": 1,
+          "2026-11-25": 1,
+          "2026-11-26": 1
+        },
+        "action": {
+          "call": 1,
+          "dispute logged": 1,
+          "email to accounts payable": 1,
+          "reminder email (automated)": 1
+        },
+        "owner": {
+          "Ben Okoro": 2,
+          "Chloe Park": 1
+        }
+      }
+    },
+    "finance": {
+      "file": "finance.csv",
+      "rows": 12,
+      "fields": {
+        "currency": "currency",
+        "deferred_revenue": "deferred_revenue",
+        "month": "month",
+        "revenue": "revenue",
+        "unbilled_receivables": "unbilled_receivables"
+      },
+      "not_matched": [],
+      "suggested": {},
+      "values": {
+        "month": {
+          "2025-12": 1,
+          "2026-01": 1,
+          "2026-02": 1,
+          "2026-03": 1,
+          "2026-04": 1,
+          "2026-05": 1,
+          "2026-06": 1,
+          "2026-07": 1,
+          "2026-08": 1,
+          "2026-09": 1,
+          "2026-10": 1,
+          "2026-11": 1
+        }
+      }
+    }
+  },
+  "proposed_config": {},
+  "to_confirm": [
+    "are deal amounts total contract value or annual value? set bookings_basis (now: 'as in the deals file')",
+    "timestamps with an offset are read in UTC: set timezone to the zone your finance team closes the books in"
+  ]
+}

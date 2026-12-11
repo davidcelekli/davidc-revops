@@ -1,0 +1,50 @@
+{
+ "id": "MP-04-channels-on-quality-not-volume",
+ "skill": "revops-marketing-performance",
+ "kind": "target",
+ "polarity": "value",
+ "expected": "Channel index (win rate x average won value / median won cycle): partner referral 0.667 x 60,000 / 45 = 889, organic search 0.5 x 40,000 / 60 = 333, paid social 0.25 x 20,000 / 90 = 56. Paid social ranks last although it has the most leads (300); partner referral ranks first.",
+ "derivation": "failure-modes/marketing-measured-on-lead-volume.md: 'Judge channels on win rate and contract value as well as volume' [^ebsta]; Signal: 'channels with the most leads showing the lowest win rates' [^ebsta]; metrics/sourced-pipeline-share.md: channel efficiency '(win rate x ACV) / cycle' [^ebsta].",
+ "wiki": [
+  {
+   "page": "failure-modes/marketing-measured-on-lead-volume.md",
+   "sources": [
+    "ebsta"
+   ]
+  },
+  {
+   "page": "metrics/sourced-pipeline-share.md",
+   "sources": [
+    "ebsta"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv_value",
+   "file": "channels.csv",
+   "where": {
+    "channel": "Paid social"
+   },
+   "column": "rank",
+   "op": "eq",
+   "value": 3
+  },
+  {
+   "type": "csv_value",
+   "file": "channels.csv",
+   "where": {
+    "channel": "Partner referral"
+   },
+   "column": "rank",
+   "op": "eq",
+   "value": 1
+  }
+ ]
+}

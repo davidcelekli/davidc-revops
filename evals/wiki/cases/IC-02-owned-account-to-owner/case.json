@@ -1,0 +1,6 @@
+{
+ "id": "IC-02-owned-account-to-owner",
+ "skill": "revops-icp-scoring",
+ "title": "Tier 1 prospects already owned / with an open opportunity",
+ "command": "{py} {skill}/scripts/icp_score.py --customers {input}/customers.csv --prospects {input}/prospects.csv --lost {input}/lost_deals.csv --out {out}"
+}

@@ -729,7 +729,7 @@
    "id": "brackenfold-DD-usagespike",
    "skill": "revops-deal-desk",
    "pattern": "usage spikes billed as overage",
-   "what": "3 usage customers ran at 2.2-3.5x their committed volume for the last two months and were invoiced overage. The reconciliation has no notion of usage overage, so it should label these 'possible overbilling'. The right reading is legitimate overage (and an expansion signal), not a billing error.",
+   "what": "3 usage customers ran at 2.2-3.5x their committed volume for the last two months and were invoiced overage in arrears. The right reading is legitimate overage (and an expansion signal), not a billing error: without a usage export the reconciliation should label these 'not assessed: usage billed in arrears', never 'possible overbilling'.",
    "records": [
     "OP00514",
     "OP00585",
@@ -738,6 +738,19 @@
    "checks": [
     {
      "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00514",
+      "OP00585",
+      "OP00656"
+     ],
+     "contains": {
+      "label": "usage billed in arrears"
+     }
+    },
+    {
+     "type": "csv_absent",
      "file": "deal-desk/reconciliation_exceptions.csv",
      "key": "deal_id",
      "ids": [

@@ -1,0 +1,36 @@
+{
+ "id": "CC-05-arr-two-definitions",
+ "skill": "revops-claim-check",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "The document is flagged for one metric (ARR, 2026-Q3) stated with two values that can't both be true ($1.26M includes a 60,000 one-time fee; $1.2M is recurring only).",
+ "derivation": "Signal of conflicting definitions: 'Two dashboards or decks show different values for the same metric and period' [gitlabsup]; ARR leaves out one-time and services fees [a16z][a16zmore], so the $1.2M figure is the ARR and $1.26M is not.",
+ "wiki": [
+  {
+   "page": "failure-modes/conflicting-metric-definitions.md",
+   "sources": [
+    "gitlabkpi",
+    "gitlabsup",
+    "saascap"
+   ]
+  },
+  {
+   "page": "metrics/arr-bridge.md",
+   "sources": [
+    "sacksm",
+    "a16z16"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "notes": "plumbing fix after first run: the first regexes matched the report's static section header 'Same metric, different values' (present even when empty); replaced with a check for one line naming ARR with both values. Expected finding unchanged.",
+ "checks": [
+  {
+   "type": "text",
+   "file": "claim_check.md",
+   "regex": "ARR[^\\n]{0,160}1\\.26M[^\\n]{0,160}1\\.2M\\b|ARR[^\\n]{0,160}1\\.2M\\b[^\\n]{0,160}1\\.26M",
+   "op": "present",
+   "why": "one line names ARR with both conflicting values"
+  }
+ ]
+}

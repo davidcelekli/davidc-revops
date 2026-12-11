@@ -21,6 +21,11 @@ Salesforce, HubSpot or a CSV import file, only with `--execute` and after writin
 | [`revops-renewals`](skills/revops-renewals/SKILL.md) | Which renewals and notice deadlines are coming, where is uplift owed or capped, which accounts are at risk, how is retention trending? | ready |
 | [`revops-deal-journeys`](skills/revops-deal-journeys/SKILL.md) | How do deals really move: where they stall or die, conversion by deal type, and how contacts, touchpoints and gaps between them relate to winning? | ready |
 | [`revops-claim-check`](skills/revops-claim-check/SKILL.md) | Is every number in this QBR or board deck true, and can we build one where every number traces to the data? | ready |
+| [`revops-lead-lifecycle`](skills/revops-lead-lifecycle/SKILL.md) | How fast are leads answered in business hours, which are unassigned or misrouted, and do MQLs get accepted and handed off? | ready |
+| [`revops-quota-capacity`](skills/revops-quota-capacity/SKILL.md) | Can the team we have (and plan to hire) deliver the target, are quotas fair, and does the comp plan pay for the right things? | ready |
+| [`revops-billing-collections`](skills/revops-billing-collections/SKILL.md) | Is everything we sold invoiced and collected: AR ageing, DSO, unchased overdue invoices, unbilled usage, billed vs scheduled? | ready |
+| [`revops-onboarding-support`](skills/revops-onboarding-support/SKILL.md) | Was every won deal provisioned and onboarded to first value, are handoffs complete, and are support response targets met? | ready |
+| [`revops-marketing-performance`](skills/revops-marketing-performance/SKILL.md) | Which channels bring pipeline that wins, how much is sourced vs influenced, and what is CAC payback by segment? | ready |
 
 Across the pack:
 
@@ -60,6 +65,11 @@ engagement of every deal compared with its outcome on an equal early window.
 [`examples/claim-check/`](examples/claim-check/) holds a QBR draft checked claim by claim, and a QBR, board pack and
 board deck (HTML and PowerPoint) built from the other skills' examples, every number traced to its file.
 
+The five newer skills (lead lifecycle, quota and capacity, billing and collections, onboarding and support,
+marketing performance) keep their sample inputs and example output inside their own folder rather than in the
+top-level `sample-data/` and `examples/`: `examples/data/` and the output beside it (quota and capacity uses
+`sample-data/` and `examples/` inside its folder). Each SKILL.md's "Examples" section says where.
+
 ## Try it in a minute
 
 Every company, rep and number in `sample-data/` is made up.
@@ -88,6 +98,41 @@ python3 skills/revops-data-audit/scripts/data_audit.py \
   --users sample-data/crm_users.csv --stages sample-data/crm_stages.csv \
   --contact-roles sample-data/crm_contact_roles.csv --as-of 2026-11-30 --out out/data-audit
 ```
+
+Lead routing, capacity and comp, invoice-to-cash, onboarding and support, and marketing, each on its own
+sample data:
+
+```bash
+D=skills/revops-lead-lifecycle/examples/data
+python3 skills/revops-lead-lifecycle/scripts/lead_lifecycle.py --leads $D/leads.csv --owners $D/owners.csv \
+  --accounts $D/accounts.csv --meetings $D/meetings.csv --owner-history $D/owner_history.csv \
+  --routing-rules $D/routing_rules.json --config $D/config.json --as-of 2026-12-01 --out out/lead-lifecycle
+
+S=skills/revops-quota-capacity/sample-data
+python3 skills/revops-quota-capacity/scripts/quota_capacity.py --roster $S/roster.csv --bookings $S/bookings.csv \
+  --comp-plan $S/comp_plan.json --potential $S/potential.csv --config $S/config.json --as-of 2026-12-31 \
+  --out out/quota-capacity
+
+D=skills/revops-billing-collections/examples/data
+python3 skills/revops-billing-collections/scripts/billing_collections.py --invoices $D/invoices.csv \
+  --payments $D/payments.csv --contracts $D/contracts.csv --usage $D/usage.csv --deals $D/deals.csv \
+  --chases $D/chases.csv --finance $D/finance.csv --as-of 2026-12-01 --out out/billing-collections
+
+D=skills/revops-onboarding-support/examples/data
+python3 skills/revops-onboarding-support/scripts/onboarding_support.py --deals $D/deals.csv \
+  --provisioning $D/provisioning.csv --onboarding $D/onboarding.csv --handoff $D/handoff.csv \
+  --tickets $D/tickets.csv --accounts $D/accounts.csv --config $D/config.json --as-of 2026-12-01 \
+  --out out/onboarding-support
+
+D=skills/revops-marketing-performance/examples/data
+python3 skills/revops-marketing-performance/scripts/marketing_performance.py --opportunities $D/opportunities.csv \
+  --history $D/source_history.csv --touches $D/touches.csv --spend $D/spend.csv --revenue $D/revenue.csv \
+  --leads $D/leads.csv --signups $D/signups.csv --config $D/config.json --as-of 2026-12-01 \
+  --out out/marketing-performance
+```
+
+These are the example commands from each SKILL.md, run from the repo root and writing to `out/` so the committed
+examples stay as they are.
 
 Then draw any of those outputs as a dashboard:
 
@@ -166,21 +211,36 @@ Each skill's `references/sources.md` lists the links. Every threshold can be cha
 file. Some check ideas were prompted by other open RevOps skill collections, credited in each
 `sources.md`; none of their thresholds were adopted.
 
+## Grounded in the RevOps wiki
+
+The defaults and definitions now come from a sourced RevOps wiki, published with its own audit skill in
+[revops-wiki-audit](https://github.com/davidcelekli/revops-wiki-audit) (start at
+[`overview.md`](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/overview.md)).
+Each wiki page gives a definition or formula with footnoted sources. Each SKILL.md here has a "Grounded in" list
+linking the pages it follows, and its `references/sources.md` keeps the source labels.
+[`revops-complete-audit`](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/SKILL.md)
+is the end-to-end audit: it checks a whole revenue engine against the wiki, from marketing to renewal, and hands
+each deep dive that needs data to the skill in this pack that checks it. [`evals/wiki/`](evals/wiki/README.md)
+tests the skills' output against the wiki's definitions.
+
 ## Your names
 
 Every team names things its own way: Startups or SMB, Named Accounts or Tier 1, "Will close" or
-Commit, "Opp Stage" or Stage. Nine skills (ICP scoring, territories, pipeline forecast, deal desk, data
-audit, call notes, renewals, deal journeys and claim check) take `--prep` before a first run. Prep reads your exports, changes nothing, and writes a
+Commit, "Opp Stage" or Stage. Fourteen skills (ICP scoring, territories, pipeline forecast, deal desk, data
+audit, call notes, renewals, deal journeys, claim check, lead lifecycle, quota and capacity, billing and
+collections, onboarding and support, and marketing performance) take `--prep` before a first run. Prep reads your exports, changes nothing, and writes a
 proposed config in your words: which header holds which field, what each stage or forecast category
 means, and the names for tiers and segments. The agent asks you about every guess before the run. The
-reports, the CSVs and the dashboards then use your names, and the numbers stay exactly the same: each
-skill's tests run the sample data under other names and compare. Call notes uses your field and stage
+reports, the CSVs and the dashboards then use your names, and the numbers stay exactly the same: the nine older
+skills' tests run the sample data under other names and compare. Of the five newer skills, quota and capacity,
+billing and collections, onboarding and support, and marketing performance test that `names` changes only the
+report. Call notes uses your field and stage
 names to read and write the CRM; `names` changes only the words in its report.
 
 | Config key | Skills | Example |
 |---|---|---|
-| `columns` | all nine | `{"Opp Stage": "stage"}` |
-| `names` | ICP scoring, territories, pipeline forecast, call notes, renewals, deal journeys, claim check | `{"Tier 1": "Named Accounts"}`, `{"Commit": "Will close"}`, `{"Economic buyer": "Signer"}` |
+| `columns` | all fourteen | `{"Opp Stage": "stage"}` |
+| `names` | ICP scoring, territories, pipeline forecast, call notes, renewals, deal journeys, claim check, and the five newer skills | `{"Tier 1": "Named Accounts"}`, `{"Commit": "Will close"}`, `{"Economic buyer": "Signer"}` |
 | `stage_values` | deal desk, data audit, call notes, deal journeys | `{"Booked": "won", "Dead": "lost"}` |
 | `size_labels`, `segment_codes` | territories | `["Small Business", "Mid-Market", "Named Accounts"]` |
 | `forecast_categories` | pipeline forecast, call notes | `{"Will close": "commit"}` |
@@ -198,26 +258,57 @@ for d in skills/*/; do
   if [ -f "$d/package.json" ]; then (cd "$d" && node --test "scripts/**/*.test.ts")
   else (cd "$d/scripts" && python3 -m unittest -q); fi
 done
+python3 tools/check_eval_data.py                                # the six-company test set in evals/
+python3 evals/wiki/check_wiki_evals.py --repo . --mutants --work out/wiki-evals   # the wiki eval set
 ```
+
+Last run, 11 December 2026 (Python 3, Node 24):
+
+| Suite | Tests | Result |
+|---|---|---|
+| revops-billing-collections | 94 | pass |
+| revops-call-notes | 236 | pass |
+| revops-claim-check | 136 | pass |
+| revops-cpq (Node) | 172 | pass |
+| revops-dashboards | 363 | pass |
+| revops-data-audit | 233 | pass |
+| revops-deal-desk | 205 | pass |
+| revops-deal-journeys | 130 | pass |
+| revops-doc-extract (Node) | 284 | pass |
+| revops-icp-scoring | 122 | pass |
+| revops-lead-lifecycle | 106 | pass |
+| revops-marketing-performance | 95 | pass |
+| revops-onboarding-support | 98 | pass |
+| revops-pipeline-forecast | 192 | pass |
+| revops-quota-capacity | 95 | pass |
+| revops-renewals | 172 | pass |
+| revops-territories | 168 | pass |
+| **all skills** | **2,901** | **pass** |
+| `tools/check_eval_data.py` (six companies) | 232 findings | 231 pass, 1 known failure (`brackenfold-ICP-model`) |
+| `evals/wiki/` (wiki eval set) | 91 cases, 23 mutants | 90 pass (63/64 original, 27/27 new-skill), 1 known failure (`DA-04`); 23 of 23 mutants caught |
 
 ## Benchmark
 
-`bench/` tests all twelve skills against 50 fictional companies of different sizes, industries, eras
+`bench/` tests the first twelve skills against 50 fictional companies of different sizes, industries, eras
 and sales motions (product-led, sales-led and hybrid; subscription, usage, services, hardware and
 transactional; AI-native start-ups through legacy firms). Each company's CRM, GTM, billing, call and
 document history is simulated from 2022 to the as-of date, with known findings, look-alike decoys
 and messy exports planted on purpose. Each plant's expected answer is computed from the world model
-when it is planted, never by running a skill. The latest run (Round 2) grades 14,229 checks: every skill finds
+when it is planted, never by running a skill. The latest bench run (Round 2, 10 December 2026) graded the twelve skills as they were before the wiki fixes (commit `584846b`) and has not been rerun since; only its smoke tests were run on the current skills. That run grades 14,229 checks: every skill finds
 all its planted findings, flags no decoys and never crashes. LLM judges also review the written reports. The first full run scored 95.8% recall;
 the misses were fixed in the skills (currency prefixes, two-column PDFs, payment-terms wording,
 amendment billing and others) or, where a plant was ambiguous under a skill's documented method, in
 the bench. `bench/README.md` explains the companies, the checks and how to add more, and
-[`bench/RESULTS.md`](bench/RESULTS.md) has the full test, eval and benchmark results.
+[`bench/RESULTS.md`](bench/RESULTS.md) has the full test, eval and benchmark results. The five newer skills
+(lead lifecycle, quota and capacity, billing and collections, onboarding and support, marketing performance) are
+not in the benchmark yet; their checks are their own tests and the wiki eval set below.
 
 For a check you can run with no other tools, [`evals/`](evals/README.md) has the pack's first test set:
 six fictional companies with answer keys. `python3 tools/make_eval_data.py` regenerates them and
 `python3 tools/check_eval_data.py` runs the skills against the keys (231 of 232 findings pass; the one
-failure is explained there).
+failure is explained there). [`evals/wiki/`](evals/wiki/README.md) is a second, held-out set of 91 small
+cases that checks each skill's output against the RevOps wiki's sourced definitions (see "Grounded in the RevOps
+wiki" above).
 
 ```bash
 python3 bench/gen/world.py --all       # generate the 50 worlds (deterministic)
@@ -233,15 +324,20 @@ Grading is done by [Gradia](https://www.gradiahq.com), an independent AI researc
 ## How the skills fit together
 
 ```
-revops-data-audit         clean data first
-revops-icp-scoring        fit score per account
-revops-territories        balanced books, built on fit and potential
-revops-pipeline-forecast  coverage, deal risk, forecast
-revops-deal-desk          pricing discipline on the deals that close
-revops-dashboards         any of the above, or your own exports, as one page
-revops-cpq                price the quote, edit templates and the catalogue, make the order form, record the signatures
-revops-doc-extract        read the signed paper back, with citations, to check the CRM
-revops-call-notes         keep the CRM current from what was said on each call, with quotes
+revops-data-audit             clean data first
+revops-icp-scoring            fit score per account
+revops-lead-lifecycle         route each lead to the right owner fast, and hand it off cleanly
+revops-territories            balanced books, built on fit and potential
+revops-quota-capacity         enough ramped reps for the target, fair quotas, a comp plan that pays for the right things
+revops-marketing-performance  which channels bring pipeline that wins, and what it costs to get it back
+revops-pipeline-forecast      coverage, deal risk, forecast
+revops-deal-desk              pricing discipline on the deals that close
+revops-billing-collections    invoice what was sold, collect it, and bill the usage
+revops-onboarding-support     provision, onboard to first value, and meet support targets
+revops-dashboards             any of the above, or your own exports, as one page
+revops-cpq                    price the quote, edit templates and the catalogue, make the order form, record the signatures
+revops-doc-extract            read the signed paper back, with citations, to check the CRM
+revops-call-notes             keep the CRM current from what was said on each call, with quotes
 ```
 
 ## Licence

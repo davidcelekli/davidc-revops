@@ -101,6 +101,18 @@ process.stdin.on("end", () => { const c = JSON.parse(buf);
         self.assertEqual(got, [axis_format(p, m, t) for p, m, t in cases])
 
 
+    def test_bridge_period_line_keeps_the_window_python_wrote(self):
+        script = """
+const api = require(%s); let buf=""; process.stdin.on("data", d => buf += d);
+process.stdin.on("end", () => { const j = JSON.parse(buf);
+  process.stdout.write(JSON.stringify(j.map(x => api.periodSummary(x.mt, x.p, "$0,0")))); });""" % json.dumps(JS)
+        text = "2026-Q4: NRR 111.2%, GRR 94.6% (trailing 12 months (2026-Q1 to 2026-Q4))."
+        got = node(script, [{"p": "2026-Q4", "mt": {"nrr": 1.025, "grr": 0.97, "start": 1, "end": 2, "text": text}},
+                            {"p": "2026-Q4", "mt": {"nrr": 1.025, "grr": 0.97, "start": 1000, "end": 2000}}])
+        self.assertEqual(got[0], text)
+        self.assertTrue(got[1].endswith("ARR went from $1,000 to $2,000."), got[1])
+
+
 @unittest.skipUnless(NODE, "node not installed")
 class LabelLayout(unittest.TestCase):
     """Category labels wrap to two lines before they truncate; crowded value labels drop out."""

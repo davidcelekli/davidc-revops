@@ -600,7 +600,7 @@
    "id": "pebbleward-ICP-busypoorfit",
    "skill": "revops-icp-scoring",
    "pattern": "heavy users who are a poor fit",
-   "what": "6 prospects use the product heavily but match the worst-fit profile. They should be Tier 3 with routing 'qualification check', not sent to an AE.",
+   "what": "6 prospects use the product heavily but match the worst-fit profile. They should be Tier 3 with routing 'self-serve or nurture' (low fit goes to no person, whatever the intent), not sent to an AE.",
    "records": [
     "P0034",
     "P0073",
@@ -639,7 +639,7 @@
       "P0154"
      ],
      "contains": {
-      "suggested_routing": "qualification check"
+      "suggested_routing": "self-serve"
      }
     }
    ]

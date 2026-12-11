@@ -1,0 +1,332 @@
+{
+  "skill": "revops-lead-lifecycle",
+  "files": {
+    "leads": {
+      "file": "leads.csv",
+      "rows": 299,
+      "fields": {
+        "accepted_at": "accepted_at",
+        "assigned_at": "assigned_at",
+        "company": "company",
+        "created_at": "created_at",
+        "disposition": "disposition",
+        "disposition_at": "disposition_at",
+        "disposition_reason": "disposition_reason",
+        "domain": "domain",
+        "email": "email",
+        "first_touch_at": "first_touch_at",
+        "first_touch_type": "first_touch_type",
+        "hand_raise": "hand_raise",
+        "intent": "intent",
+        "lead_id": "lead_id",
+        "notes": "notes",
+        "owner": "owner",
+        "reject_reason": "reject_reason",
+        "rejected_at": "rejected_at",
+        "requalified_at": "requalified_at",
+        "return_date": "return_date",
+        "routable_at": "mql_at",
+        "routing_rule": "routing_rule",
+        "source": "source",
+        "sql_at": "sql_at",
+        "stage": "lifecycle_stage",
+        "status": "lead_status"
+      },
+      "not_matched": [
+        "region"
+      ],
+      "suggested": {},
+      "values": {
+        "region": {
+          "East": 156,
+          "West": 143
+        },
+        "hand_raise": {
+          "no": 231,
+          "yes": 68
+        },
+        "source": {
+          "Webinar": 86,
+          "Demo request": 68,
+          "Paid search": 63,
+          "Partner referral": 63,
+          "Product signup": 13,
+          "Ebook": 6
+        },
+        "intent": {
+          "Expansion": 2,
+          "New product": 1,
+          "New team": 1
+        },
+        "stage": {
+          "SAL": 149,
+          "SQL": 74,
+          "MQL": 61,
+          "Lead": 13,
+          "Attempting contact": 1,
+          "Hot prospect": 1
+        },
+        "status": {
+          "Nurture": 75,
+          "Meeting booked": 74,
+          "Disqualified": 59,
+          "Unqualified": 57,
+          "New": 16,
+          "Working": 15,
+          "Attempting contact": 1,
+          "SQL": 1
+        },
+        "owner": {
+          "Devon Price": 63,
+          "Emery Shah": 63,
+          "Avery Lane": 58,
+          "Blake Moreno": 49,
+          "Casey Ortiz": 35,
+          "Finley Ruiz": 11,
+          "Morgan Vale": 2,
+          "Riley Stone": 2,
+          "Sasha Kim": 2,
+          "Integration User": 1,
+          "Jordan Pike": 1
+        },
+        "routing_rule": {
+          "R04": 142,
+          "R05": 137,
+          "R01": 2,
+          "R02": 2,
+          "R03": 2
+        },
+        "first_touch_type": {
+          "Call": 151,
+          "Email": 131,
+          "Automated email": 1
+        },
+        "reject_reason": {
+          "Competitor": 14,
+          "No budget": 14,
+          "Student or job seeker": 14,
+          "Too small": 14
+        },
+        "disposition": {
+          "SQL": 81,
+          "Nurture": 75,
+          "Disqualified": 60
+        },
+        "disposition_reason": {
+          "Bad timing": 74,
+          "Not a fit": 31,
+          "Chose a competitor": 26,
+          "No budget": 1,
+          "Personal project": 1,
+          "Too small": 1
+        },
+        "requalified_at": {
+          "2026-08-08 10:00": 1,
+          "2026-08-12 10:00": 1
+        }
+      }
+    },
+    "owners": {
+      "file": "owners.csv",
+      "rows": 14,
+      "fields": {
+        "active": "active",
+        "away": "away",
+        "end_date": "end_date",
+        "owner": "owner",
+        "role": "role",
+        "start_date": "start_date",
+        "team": "team",
+        "weight": "weight"
+      },
+      "not_matched": [],
+      "suggested": {},
+      "values": {
+        "owner": {
+          "Avery Lane": 1,
+          "Blake Moreno": 1,
+          "Casey Ortiz": 1,
+          "Devon Price": 1,
+          "Emery Shah": 1,
+          "Finley Ruiz": 1,
+          "Harper Quinn": 1,
+          "Inbound agent": 1,
+          "Integration User": 1,
+          "Jordan Pike": 1,
+          "Lead review queue": 1,
+          "Morgan Vale": 1,
+          "Riley Stone": 1,
+          "Sasha Kim": 1
+        },
+        "role": {
+          "SDR": 7,
+          "Account Executive": 3,
+          "CSM": 1,
+          "Integration": 1,
+          "Queue": 1,
+          "SDR (AI agent)": 1
+        },
+        "team": {
+          "SDR East": 4,
+          "SDR West": 3
+        },
+        "active": {
+          "yes": 13,
+          "no": 1
+        },
+        "start_date": {
+          "2026-10-01": 2,
+          "2022-09-01": 1,
+          "2023-03-01": 1,
+          "2023-05-01": 1,
+          "2024-01-15": 1,
+          "2024-02-01": 1,
+          "2024-06-01": 1,
+          "2024-11-01": 1,
+          "2025-01-10": 1,
+          "2025-03-01": 1,
+          "2026-11-01": 1
+        }
+      }
+    },
+    "accounts": {
+      "file": "accounts.csv",
+      "rows": 10,
+      "fields": {
+        "account": "account",
+        "account_id": "account_id",
+        "csm": "csm",
+        "customer": "customer",
+        "domain": "domain",
+        "opportunity_owner": "opportunity_owner",
+        "owner": "owner"
+      },
+      "not_matched": [],
+      "suggested": {},
+      "values": {
+        "account_id": {
+          "A-001": 1,
+          "A-002": 1,
+          "A-003": 1,
+          "A-004": 1,
+          "A-005": 1,
+          "A-006": 1,
+          "A-007": 1,
+          "A-008": 1,
+          "A-009": 1,
+          "A-010": 1
+        },
+        "account": {
+          "Bluefin Freight": 1,
+          "Copperleaf Health": 1,
+          "Ironbark Tools": 1,
+          "Lumen Grove": 1,
+          "Northwind Labs": 1,
+          "Pebble Street Bank": 1,
+          "Quarry Robotics": 1,
+          "Saltmarsh Analytics": 1,
+          "Tidewater Media": 1,
+          "Vantage Kitchens": 1
+        },
+        "domain": {
+          "bluefin.example": 1,
+          "copperleaf.example": 1,
+          "ironbark.example": 1,
+          "lumengrove.example": 1,
+          "northwind.example": 1,
+          "pebblestreet.example": 1,
+          "quarry.example": 1,
+          "saltmarsh.example": 1,
+          "tidewater.example": 1,
+          "vantagekitchens.example": 1
+        },
+        "owner": {
+          "Harper Quinn": 1,
+          "Morgan Vale": 1,
+          "Riley Stone": 1
+        },
+        "customer": {
+          "no": 8,
+          "yes": 2
+        }
+      }
+    },
+    "meetings": {
+      "file": "meetings.csv",
+      "rows": 77,
+      "fields": {
+        "accepted_at": "accepted_at",
+        "ae": "ae",
+        "amount": "amount",
+        "booked_by": "booked_by",
+        "currency": "currency",
+        "held_at": "held_at",
+        "lead_id": "lead_id",
+        "meeting_id": "meeting_id",
+        "outcome": "outcome",
+        "reject_reason": "reject_reason",
+        "rejected_at": "rejected_at",
+        "sdr": "sdr"
+      },
+      "not_matched": [],
+      "suggested": {},
+      "values": {
+        "sdr": {
+          "Avery Lane": 34,
+          "Emery Shah": 13,
+          "Devon Price": 10,
+          "Blake Moreno": 8,
+          "Inbound agent": 6,
+          "Finley Ruiz": 4,
+          "Casey Ortiz": 2
+        },
+        "ae": {
+          "Riley Stone": 47,
+          "Morgan Vale": 30
+        },
+        "outcome": {
+          "Held": 70,
+          "No-show": 7
+        },
+        "rejected_at": {
+          "2026-09-08 14:00": 1,
+          "2026-09-15 14:00": 1,
+          "2026-09-21 14:00": 1,
+          "2026-09-28 14:00": 1,
+          "2026-10-02 14:00": 1,
+          "2026-10-09 14:00": 1,
+          "2026-10-15 14:00": 1,
+          "2026-10-22 14:00": 1,
+          "2026-10-28 14:00": 1,
+          "2026-11-04 14:00": 1,
+          "2026-11-04 18:00": 1,
+          "2026-11-10 14:00": 1,
+          "2026-11-10 18:00": 1,
+          "2026-11-16 18:00": 1,
+          "2026-11-17 14:00": 1,
+          "2026-11-18 15:00": 1,
+          "2026-11-23 14:00": 1
+        },
+        "reject_reason": {
+          "Wrong persona": 13,
+          "Not qualified": 3
+        },
+        "currency": {
+          "USD": 73,
+          "EUR": 4
+        },
+        "booked_by": {
+          "SDR": 71,
+          "AI agent": 6
+        }
+      }
+    }
+  },
+  "proposed_config": {},
+  "to_confirm": [
+    "stage values not in the stage list: Attempting contact, Hot prospect. Which stage is each (or is it a status)? Add them to config `stages`.",
+    "Which sources are hand-raisers (a demo or contact-sales request)? Found: Demo request",
+    "Timestamps without an offset are read in UTC: is that the zone of the export? Set `timezone`, `business_hours` and `holidays`.",
+    "Are the SLA numbers in the config the ones your teams agreed (hand-raiser 5 min routing, 60 business minutes to touch; MQL 120 business minutes)?"
+  ]
+}

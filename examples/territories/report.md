@@ -13,6 +13,7 @@ Data as of 2026-12-01. 538 companies (563 accounts) across 22 active reps. Balan
 - Locks applied: 1 accounts (locks file and `locked` column).
 - History: 1517 closed deals, 29 churned companies; 0 rows match no account.
 - Field coverage: parent_id 4%, employees 100%, revenue 100%, country 100%, state 100%, zip 59%, industry 100%, sub_industry 100%, naics 100%, use_case 71%, company_type 66%, funding_stage 100%, pipeline 100%, arr 100%, fit_score 100%, potential 87%, engagement 100%.
+- **Not assessed:** idle owned accounts (no last activity date column).
 
 ## Segment explorer
 
@@ -61,7 +62,7 @@ Customers (companies with ARR above 0) and the largest company's share of potent
 Concentrated books (one company holds more than 40% of the book's potential [pack default]): R15 (T0313 Ashyarpoint, 50%). Consider a named-account owner or a co-owner for that company.
 Ramping reps (ramp-adjusted fair share in `balance_scorecard.csv`): R10 32% ramped, +164% vs a ramp-adjusted share.
 Companies per rep: Enterprise 20, Mid-market 22, Startups 32. For context only, not a test: published loads differ (Clay: 60 / 50 / 45 by size band [company]; Umbrex: SMB 150-300, mid-market 50-150, enterprise 15-40 [practitioner, no source cited]).
-Pipeline / quota outside 3-5x [practitioner]: R12 5.39x, R01 1.46x, R06 2.82x, R07 1.68x, R08 2.4x, R09 2.92x, R17 2.33x, R18 1.62x, R19 1.87x, R20 2.5x, R21 2.16x, R22 2.23x.
+Pipeline coverage: open pipeline ÷ what each rep still has to close this period (quota, ramp-adjusted, less won deals in the period: the next 12 months from the as-of date). Needed: 4.1x = 1 ÷ your 24.5% value win rate (won amount / closed amount, 800 closed deals), deals closed in the last 12 months [practitioner: Kellogg; a floor, since it leaves out slipped deals]. Below it: R13 3.28x, R14 3.15x, R15 3.14x, R16 3.38x, R01 1.46x, R02 3.02x, R03 3.8x, R04 3.1x, R05 3.07x, R06 2.82x, R07 1.68x, R08 2.4x, R09 2.92x, R10 3.47x, R17 2.33x, R18 1.62x, R19 1.87x, R20 2.5x, R21 2.16x, R22 2.23x. Open pipeline has no close date here, so deals beyond the period count too; clean stale deals first.
 
 ## Proposed moves
 
@@ -87,16 +88,12 @@ Per rep before and after: `before_after.csv`. Apply moves at the start of a quar
 
 ## Capacity
 
-- Capacity for the next 12 months: **$29,429,650** = quota × attainment (94%, trailing 12 months, median of ramped reps) × ramp (6.2-month linear ramp [research firm: Bridge Group average; linear is a pack default]), for 22 active reps with a quota.
-- Attrition: no attrition assumed. Supply your own trailing rep attrition rate to add backfills (the pack sets no default rate).
-- Target $30,000,000: **gap of $570,350**.
-  - Hires starting at the beginning of the plan year: 1 (each adds about $834,190 this year).
-  - Hires starting at the beginning of Q2: 2 (each adds about $553,112 this year).
-  - Hires starting at the beginning of Q3: 3 (each adds about $273,029 this year).
-  - Hires starting at the beginning of Q4: 9 (each adds about $69,128 this year).
-  - Hires after Q2 add little this year: plan them for next year's number [practitioner].
+- Capacity for the next 12 months: **$30,093,339** = quota × attainment (96%, trailing 12 months, median of reps ramped for the whole window) × ramp (6.2-month linear ramp [research firm: Bridge Group average; linear is a pack default]), for 22 active reps with a quota in a quota-carrying role (AE, AM; capacity is counted by role [practitioner: Kellogg]).
+- Attainment counts only reps fully ramped for the whole 12-month window (start at least the ramp period before the window opens) [practitioner: Kellogg, ramped rep equivalents]; still ramping in the window and left out: R07, R09, R10, R12, R16, R21.
+- Attrition: no attrition assumed. Supply your own trailing rep attrition rate to add backfills (the pack sets no default rate). For scale: each rep who leaves costs about $447,487 of capacity this year, with a 3-month gap before the backfill starts and its ramp.
+- Target $30,000,000: covered with $93,339 to spare.
 - Quota assigned vs target: 1.05x (sum of active reps' quotas ÷ target; under 0.8x it leads this section [pack default]).
-- Median quota-to-OTE: 4.62x.
+- Median quota-to-OTE: 4.62x. Bands by segment: 2.5-3.5x for SMB and startup reps, 4-5x otherwise [practitioner: Lemkin, about 3x SMB and 4-5x mid-market and enterprise; Bridge Group's 2026 median is 4.6x]. Outside their band: R17 4.09x (Startups), R18 4.09x (Startups), R19 4.09x (Startups), R20 4.09x (Startups), R21 4.09x (Startups), R22 4.09x (Startups).
 - Median quota $1,200,000. Reference only (Bridge Group 2026): 48% of reps reach quota; median SaaS quota $875K; average ramp 6.2 months.
 - Trailing 12-month bookings and attainment per rep (also in `balance_scorecard.csv`): R01 $1,439,600 (120%), R02 $731,100 (61%), R03 $1,714,100 (143%), R04 $1,126,300 (94%), R05 $1,737,900 (145%), R06 $1,177,100 (98%), R07 $1,023,400 (85%), R08 $1,959,400 (163%), R09 $549,900 (46%), R10 $1,097,300 (91%), R11 $4,390,200 (157%), R12 $2,901,600 (104%), R13 $3,502,700 (125%), R14 $2,280,000 (81%), R15 $2,028,600 (72%), R16 $4,225,500 (151%), R17 $462,200 (103%), R18 $257,800 (57%), R19 $379,300 (84%), R20 $413,100 (92%), R21 $202,900 (45%), R22 $252,200 (56%).
 
@@ -121,6 +118,5 @@ Proposed actions, each with why, how to measure it and an owner. Items marked **
 - **this quarter:** Within size_band = Enterprise, specialise by industry **(decision for you)**. Why: it separates outcomes there: win rate 68% in Fintech vs 19% in SaaS, and each group can carry a full book. Measure: win rate by group two quarters after the change. Owner: sales leader. Effort: L.
 - **this quarter:** Consider a named-account owner or a co-owner for T0313 (Ashyarpoint) in R15's book **(decision for you)**. Why: it holds 50% of R15's potential, so one account decides the book. Measure: largest company's share of the book. Owner: sales leader. Effort: S.
 - **this quarter:** Carve out a named-account tier for the top 27 companies by potential **(decision for you)**. Why: they hold 33% of all potential. Measure: coverage and pipeline on named accounts. Owner: sales leader. Effort: M.
-- **this quarter:** Hire 1 rep starting at the beginning of the plan year (or 2 if they start at the beginning of Q2) **(decision for you)**. Why: capacity $29,429,650 vs target $30,000,000: a gap of $570,350. Measure: capacity vs target each quarter. Owner: sales leader and finance. Effort: L.
 - **this quarter:** Fill use_case and company_type from each company's website (labelled inferred). Why: these dimensions can't be judged at their current coverage. Measure: field coverage. Owner: RevOps. Effort: M.
-- **this quarter:** Review pipeline generation for the 11 reps under 3x pipeline to quota. Why: R01, R06, R07, R08, R09, R17... are below 3x. Measure: pipeline / quota per rep. Owner: sales leader. Effort: M.
+- **this quarter:** Review pipeline generation for the 20 reps under 4.1x pipeline to remaining target. Why: R13, R14, R15, R16, R01, R02... hold less open pipeline than 4.1x what they still have to close; 4.1x is 1 / your 24.5% win rate over the last 12 months (value win rate (won amount / closed amount, 800 closed deals)). Clean stale deals first, then check. Measure: pipeline / remaining target per rep. Owner: sales leader. Effort: M.

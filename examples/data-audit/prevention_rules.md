@@ -6,7 +6,7 @@ Require a field only at the stage where the rep can know the answer. Required to
 
 ## Validation and duplicate rules
 
-- Open deals can't be saved with a close date in the past.
+- OPP-001: an open deal can't be saved with a close date in the past, checked only on a new deal or a changed close date, so old records stay editable (Salesforce [company]).
 - Amount must be above zero from Qualification.
 - Next step and next-step date are required from Needs Analysis.
 - Duplicate rule on accounts: same company domain (lowercase, no www. or path; free-mail and platform domains such as social profiles ignored) in the same country, or the exact same name after removing legal suffixes when a record has no domain. Alert first, then block once the backlog is merged. Report on bypassed alerts.
@@ -15,7 +15,7 @@ Require a field only at the stage where the rep can know the answer. Required to
 - Restrict picklists to their value lists, so free text and case variants can't be saved.
 - A deal can't enter a late stage with fewer than 2 contact roles.
 - Deals and contacts must have an account; deactivating a user requires reassigning their records.
-- When a parent's owner changes, update child owners too (reparenting doesn't).
+- Warn when a customer account has no ultimate parent set (ACC-001); a child account may keep its own owner, contract and renewal date.
 
 ## Fields required at each stage
 
@@ -39,7 +39,7 @@ Fields required at a stage stay required at every later stage.
 | When | Sweep |
 |---|---|
 | Weekly | Push past-due close dates out 30 days and add one to a push counter; send deals with 3+ pushes to the manager (RevOps Co-op [practitioner]). |
-| Weekly | Auto-close deals with no activity for 90 days [pack default], unless a manager ticks an override box (the override: RevOps Co-op [practitioner]). |
+| Weekly | Auto-close early-stage deals (Discovery, Qualification, Needs Analysis, Technical Evaluation) with no activity for 90 days [pack default], unless a manager ticks an override box; for later stages, warn the owner and manager first instead of closing (RevOps Co-op [practitioner]). |
 | Weekly | List open deals with no activity for 30+ days for each manager. |
 | Weekly | List records owned by inactive users and reassign them. |
 | Monthly | Duplicate report: new account and contact duplicates, and bypassed duplicate alerts. |

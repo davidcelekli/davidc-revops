@@ -1,0 +1,6 @@
+{
+ "id": "QC-03-comp-pays-automatic-renewals",
+ "skill": "revops-quota-capacity",
+ "title": "The AE credit table pays full rate on automatic renewals",
+ "command": "{py} {skill}/scripts/quota_capacity.py --roster {input}/roster.csv --bookings {input}/bookings.csv --comp-plan {input}/comp_plan.json --config {input}/config.json --as-of 2026-12-31 --out {out}"
+}

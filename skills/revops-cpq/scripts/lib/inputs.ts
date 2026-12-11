@@ -129,8 +129,23 @@ export function readRuleConfig(kind: RuleKind, value: unknown, path: string): Re
       return { from_sku: sku(raw["from_sku"], `${path}.from_sku`), to_sku: sku(raw["to_sku"], `${path}.to_sku`), credit_percent: raw["credit_percent"] === undefined ? "100" : pct(raw["credit_percent"], `${path}.credit_percent`) };
     }
     case "discount_limit": {
-      const raw = object(value, path, ["max_percent"]);
-      return { max_percent: pct(raw["max_percent"], `${path}.max_percent`) };
+      const raw = object(value, path, ["max_percent", "approvers"]);
+      const max_percent = pct(raw["max_percent"], `${path}.max_percent`);
+      if (raw["approvers"] === undefined) return { max_percent };
+      // Who approves above the limit, band by band: each up_to is inclusive ("up to 30%"), ascending, the last at 100.
+      let floor = parseDecimal(max_percent)!;
+      const approvers = array(raw["approvers"], `${path}.approvers`, 1, 10).map((one, index) => {
+        const where = `${path}.approvers[${index + 1}]`;
+        const band = object(one, where, ["up_to", "approver"]);
+        const upTo = pct(band["up_to"], `${where}.up_to`);
+        if (parseDecimal(upTo)! <= floor) fail(`${where}.up_to`, `must be above ${decimalText(floor)} (the limit, or the band before)`);
+        floor = parseDecimal(upTo)!;
+        // An approver title the rank scale can't read keeps the limit in force (a skipped limit would fail open);
+        // every approval against it is then refused, with the reason (approvals.ts).
+        return { up_to: upTo, approver: text(band["approver"], `${where}.approver`, { min: 1, max: 100 }) };
+      });
+      if (floor !== 100n * 1_000_000n) fail(`${path}.approvers`, "the last band must go up to 100");
+      return { max_percent, approvers };
     }
     case "minimum": {
       const raw = object(value, path, ["min_quantity"]);
@@ -197,7 +212,7 @@ export function readRules(path: string): RuleSet {
 
 // ------------------------------------------------------------------- the quote
 
-const LINE_KEYS = ["sku", "quantity", "unit_price", "discount_percent", "total", "description", "one_time", "package", "upgrade_from"] as const;
+const LINE_KEYS = ["sku", "quantity", "unit_price", "discount_percent", "total", "description", "one_time", "package", "upgrade_from", "overage_unit_price", "unused_commitment"] as const;
 export function readLine(value: unknown, path: string, partial = false): Partial<QuoteLine> {
   const raw = object(value, path, LINE_KEYS);
   const out: Partial<QuoteLine> = {};
@@ -217,6 +232,10 @@ export function readLine(value: unknown, path: string, partial = false): Partial
   if (raw["one_time"] !== undefined) out.one_time = bool(raw["one_time"], `${path}.one_time`, false);
   const pack = optionalText(raw["package"], `${path}.package`, { max: 200 });
   if (pack !== undefined) out.package = pack;
+  const overage = optionalDecimal(raw["overage_unit_price"], `${path}.overage_unit_price`, { min: 0n });
+  if (overage !== undefined) out.overage_unit_price = overage;
+  const unused = optionalText(raw["unused_commitment"], `${path}.unused_commitment`, { max: 500 });
+  if (unused !== undefined) out.unused_commitment = unused;
   if (raw["upgrade_from"] !== undefined) {
     const up = object(raw["upgrade_from"], `${path}.upgrade_from`, ["sku", "quantity", "remaining_months"]);
     const quantity = optionalDecimal(up["quantity"], `${path}.upgrade_from.quantity`, { min: 0n });
@@ -242,7 +261,7 @@ export const SIGNATORY = (value: unknown, path: string): Signatory => {
   };
 };
 
-const QUOTE_KEYS = ["template", "currency", "term_months", "start_on", "years", "lines", "customer", "values", "special_terms", "sections", "approved", "signatories", "name"] as const;
+const QUOTE_KEYS = ["template", "currency", "term_months", "start_on", "years", "lines", "customer", "values", "special_terms", "sections", "approved", "signatories", "name", "renewal_uplift_percent"] as const;
 
 /** A quote from its JSON: years of lines, or `lines` for one year per twelve months of the term. */
 export function readQuote(value: unknown, path = "quote"): Quote {
@@ -274,14 +293,15 @@ export function readQuote(value: unknown, path = "quote"): Quote {
   }
   const approved: Approved[] = raw["approved"] === undefined ? [] : array(raw["approved"], `${path}.approved`, 0, 200).map((one, index) => {
     const where = `${path}.approved[${index + 1}]`;
-    const entry = object(one, where, ["year", "sku", "discount_percent", "by", "at", "expires_on", "quote_hash"]);
+    const entry = object(one, where, ["year", "sku", "discount_percent", "by", "role", "at", "expires_on", "quote_hash"]);
+    const role = optionalText(entry["role"], `${where}.role`, { max: 200 });
     const at = entry["at"] === undefined ? undefined : date(entry["at"], `${where}.at`);
     const expires_on = entry["expires_on"] === undefined ? undefined : date(entry["expires_on"], `${where}.expires_on`);
     if (at !== undefined && expires_on !== undefined && expires_on < at) fail(`${where}.expires_on`, `${expires_on} is before the approval's date (at ${at})`);
     const quote_hash = entry["quote_hash"] === undefined ? undefined : text(entry["quote_hash"], `${where}.quote_hash`, { pattern: /^[0-9a-fA-F]{64}$/, hint: "must be the 64-character quote_hash price.ts prints" }).toLowerCase();
     return {
       year: text(entry["year"], `${where}.year`, { min: 1 }), sku: text(entry["sku"], `${where}.sku`, { min: 1 }), discount_percent: decimalText(parseDecimal(decimal(entry["discount_percent"], `${where}.discount_percent`, { min: 0n, max: 100n }))!), by: text(entry["by"], `${where}.by`, { min: 1, max: 200 }),
-      ...(at === undefined ? {} : { at }), ...(expires_on === undefined ? {} : { expires_on }), ...(quote_hash === undefined ? {} : { quote_hash }),
+      ...(role === undefined ? {} : { role }), ...(at === undefined ? {} : { at }), ...(expires_on === undefined ? {} : { expires_on }), ...(quote_hash === undefined ? {} : { quote_hash }),
     };
   });
   const signatories = raw["signatories"] === undefined ? [] : array(raw["signatories"], `${path}.signatories`, 0, 10).map((one, index) => SIGNATORY(one, `${path}.signatories[${index + 1}]`));
@@ -301,6 +321,7 @@ export function readQuote(value: unknown, path = "quote"): Quote {
     special_terms: raw["special_terms"] === undefined ? [] : array(raw["special_terms"], `${path}.special_terms`, 0, 30).map((one, index) => SPECIAL_TERM(one, `${path}.special_terms[${index + 1}]`)),
     sections: raw["sections"] === undefined || raw["sections"] === null ? null : readSections(raw["sections"], `${path}.sections`),
     approved, signatories,
+    ...(raw["renewal_uplift_percent"] === undefined ? {} : { renewal_uplift_percent: decimal(raw["renewal_uplift_percent"], `${path}.renewal_uplift_percent`, { min: 0n, max: 100n }) }),
     ...(raw["name"] === undefined ? {} : { name: text(raw["name"], `${path}.name`, { min: 1, max: 300 }) }),
   };
 }

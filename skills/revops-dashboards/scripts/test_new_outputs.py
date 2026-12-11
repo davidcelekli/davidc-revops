@@ -350,12 +350,13 @@ class CallNotes(Base):
         self.assertLessEqual(b["charts"], 6)
         self.assertLessEqual(b["tables"], 1)
         st = {r["status"]: float(r["changes"]) for r in self.data(out, self.widget(spec, "updates-by-status"))}
-        self.assertEqual(st, {"Update": 25.0, "Check": 4.0, "No change": 3.0, "Held back": 0.0})
+        # call-notes now sends stage skips, backward moves, past close dates and pushes to Check (wiki OPP-001/004/005)
+        self.assertEqual(st, {"Update": 22.0, "Check": 7.0, "No change": 3.0, "Held back": 0.0})
         obj = {r["category"]: float(r["quotes"]) for r in self.data(out, self.widget(spec, "objections"))}
         self.assertEqual(obj, {"Competitor/vendor": 3.0, "Price": 1.0})
         act = self.widget(spec, "to-check")
-        self.assertEqual(len(self.data(out, act)), 5)
-        self.assertIn("4 change a field", act["title"])
+        self.assertEqual(len(self.data(out, act)), 8)
+        self.assertIn("7 change a field", act["title"])
         self.assertIn("call_outcomes", self.widget(spec, "not-assessed")["text"])
         self.assertEqual(len(spec["takeaways"]), 3)
         self.assertIn("1 line", self.widget(spec, "flagged-lines")["title"])

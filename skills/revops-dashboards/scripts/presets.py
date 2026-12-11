@@ -1019,6 +1019,8 @@ def deal_desk(c):
           if len(wd_by) > 1 else None,
           missing=split if cur.multi and wd is None else "no won deals with list and net price")
     under = g(s, "rule_counts", "under_approved")
+    if under is not None:   # deal-desk counts unapproved non-standard terms separately; both are below policy
+        under += g(s, "rule_counts", "nonstandard_unapproved") or 0
     c.kpi("right_level", "Approved at the right level", (won - under) / won * 100 if won and under is not None else None,
           100, "[pack default] every discount signed at its policy level", "0.0%", explains="risk",
           period=f"{won} won deals" if won else None, missing="no approver column or approval policy")

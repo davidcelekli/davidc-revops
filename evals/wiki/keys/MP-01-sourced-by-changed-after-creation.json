@@ -1,0 +1,55 @@
+{
+ "id": "MP-01-sourced-by-changed-after-creation",
+ "skill": "revops-marketing-performance",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "OPP-1001 (won; sourced-by SDR at creation 2026-03-02, changed to Marketing on 2026-04-11) is flagged as a credit change after creation, and its credit stays with SDR. OPP-1002 (set on the creation day) and OPP-1003 (only the channel changed) are not flagged.",
+ "derivation": "metrics/sourced-pipeline-share.md: 'The sourced-by value is set when the record is created' [^gitmops]; numerator by sourced-by value; channel is 'a separate field and a separate cut'. failure-modes/pipeline-credit-disputed.md, How to check: count opportunities whose source was 'changed after creation'; fix: sourced-by 'locked at creation'.",
+ "notes": "Plumbing fix after the first run: the command pointed --history at history.csv; the input file is source_history.csv.",
+ "wiki": [
+  {
+   "page": "metrics/sourced-pipeline-share.md",
+   "sources": [
+    "gitmops",
+    "hsattr"
+   ]
+  },
+  {
+   "page": "failure-modes/pipeline-credit-disputed.md",
+   "sources": [
+    "gitmops",
+    "hsattr"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "weak": "The lock-at-creation rule is footnoted unsourced on the failure-mode page; the set-at-creation practice is sourced (gitmops).",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "json",
+   "file": "marketing_summary.json",
+   "path": "findings",
+   "op": "contains",
+   "value": "OPP-1001"
+  },
+  {
+   "type": "json",
+   "file": "marketing_summary.json",
+   "path": "findings",
+   "op": "not_contains",
+   "value": "OPP-1002"
+  },
+  {
+   "type": "json",
+   "file": "marketing_summary.json",
+   "path": "findings",
+   "op": "not_contains",
+   "value": "OPP-1003"
+  }
+ ]
+}

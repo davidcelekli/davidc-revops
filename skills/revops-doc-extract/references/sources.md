@@ -1,6 +1,6 @@
 # Sources behind the methods and defaults
 
-Read on 2026-12-06.
+Read on 2026-12-06; wiki-backed rows added 2026-12-11.
 
 | Topic | What it supports | Source |
 |---|---|---|
@@ -9,6 +9,10 @@ Read on 2026-12-06.
 | PDF structure | page tree, outline (bookmarks), encryption dictionary [convention] | ISO 32000-1 (PDF 1.7), sections 7.6, 7.7 and 12.3: https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf |
 | Payment terms "Net N" | invoice due N days after the invoice date [convention] | common trade usage |
 | Notice and renewal fields | auto-renewal, non-renewal notice and uplift caps are the terms renewals and deal desk track; they match the pack's deal-desk checks [practitioner] | see `../../revops-deal-desk/references/sources.md` |
+| Escalator kept apart from the uplift cap | 29% of agreements include an automatic price increase, most often 5-8%: an obligation, not a ceiling [vendor] | Common Paper, "Contract benchmark", second edition, 2024: https://commonpaper.com/resources/contract-benchmark-2024-q1/ · wiki: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/procurement-security-review.md |
+| Notice periods in months; month-end dates | the renewal record carries the notice period as written; notice in months counts back calendar months, and term ends keep month ends (same rule as revops-renewals) [convention] | wiki: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/renewal-playbook-and-churn-codes.md · `../../revops-renewals/references/method.md` |
+| Usage terms on the order form | committed amount, overage and rollover belong on the contract so they can be joined to metered usage; rollover of unused commitment changes renewal size [filing, operator] | Snowflake 10-K, fiscal 2026: https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm · wiki: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/commitment-burn-rate.md and https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/segments/usage-based.md |
+| Side terms and special terms | terms agreed outside the standard paper (side letters, terms written by hand on the order form) never reach finance, billing or revenue recognition [operator; filing] | Evolv Technologies, 10-K for fiscal 2025, 2026-03: https://www.sec.gov/Archives/edgar/data/1805385/000180538526000012/evlv-20251231.htm · wiki: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/side-terms-outside-deal-desk.md |
 | Thresholds in the layout and extraction steps | row and gap tolerances, column test, 60% header rule, heading size ratio, 400-token chunks, 0.2 abstention ratio, 240-character summaries [pack default] | set by the pack, checked on the samples in `examples-input/`, not tuned on real contracts |
 
 ## Ideas taken from other open-source projects

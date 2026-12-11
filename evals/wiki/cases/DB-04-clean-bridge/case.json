@@ -1,0 +1,6 @@
+{
+ "id": "DB-04-clean-bridge",
+ "skill": "revops-dashboards",
+ "title": "Four-quarter ARR bridge that adds up",
+ "command": "{py} {skill}/scripts/build_dashboard.py --spec {input}/spec.json --out {out}"
+}

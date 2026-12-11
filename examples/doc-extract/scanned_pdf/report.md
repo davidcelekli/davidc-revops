@@ -30,6 +30,10 @@ None.
 - auto_renewal: not assessed (needs OCR: no text layer on any page)
 - notice_period: not assessed (needs OCR: no text layer on any page)
 - price_uplift_cap: not assessed (needs OCR: no text layer on any page)
+- price_escalator: not assessed (needs OCR: no text layer on any page)
+- usage_commitment: not assessed (needs OCR: no text layer on any page)
+- overage_rate: not assessed (needs OCR: no text layer on any page)
+- unused_commitment_rollover: not assessed (needs OCR: no text layer on any page)
 - free_months: not assessed (needs OCR: no text layer on any page)
 - non_standard_clauses: not assessed (needs OCR: no text layer on any page)
 

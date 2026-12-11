@@ -1,0 +1,40 @@
+{
+ "id": "DX-05-termination-for-convenience",
+ "skill": "revops-doc-extract",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "non_standard_clauses is found and cites the termination-for-convenience clause.",
+ "derivation": "discount-approval-matrix: 'Non-standard legal clause (liability, indemnity, termination for convenience): standard paper; needs legal'. side-terms-outside-deal-desk: such terms must reach the desk.",
+ "wiki": [
+  {
+   "page": "templates/discount-approval-matrix.md",
+   "sources": [
+    "gitdd",
+    "gitorder"
+   ]
+  },
+  {
+   "page": "failure-modes/side-terms-outside-deal-desk.md",
+   "sources": [
+    "operator"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "json",
+   "file": "fields.json",
+   "path": "fields[name=non_standard_clauses].status",
+   "op": "eq",
+   "value": "found"
+  },
+  {
+   "type": "json",
+   "file": "fields.json",
+   "path": "fields[name=non_standard_clauses]",
+   "op": "contains",
+   "value": "convenience"
+  }
+ ]
+}

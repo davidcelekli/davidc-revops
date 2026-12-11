@@ -1,0 +1,6 @@
+{
+ "id": "BC-04-lens-seat-missing-quarter",
+ "skill": "revops-billing-collections",
+ "title": "Seat subscription billed quarterly in advance; the July invoice was never raised",
+ "command": "{py} {skill}/scripts/billing_collections.py --invoices {input}/invoices.csv --payments {input}/payments.csv --contracts {input}/contracts.csv --as-of 2026-12-01 --out {out}"
+}

@@ -1,0 +1,6 @@
+{
+ "id": "OS-05-lens-weekday-clock",
+ "skill": "revops-onboarding-support",
+ "title": "Enterprise tickets on a weekday clock: Friday 22:00 answered Monday 05:00, and Tuesday 09:00 answered 19:00",
+ "command": "{py} {skill}/scripts/onboarding_support.py --deals {input}/deals.csv --provisioning {input}/provisioning.csv --tickets {input}/tickets.csv --accounts {input}/accounts.csv --as-of 2026-12-01 --out {out}"
+}

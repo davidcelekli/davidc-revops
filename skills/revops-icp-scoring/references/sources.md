@@ -29,6 +29,24 @@ Read on 2026-12-05. Labels as in `method.md`. Vendor figures are starting points
 | Shrinking small-sample rates | Pull a rate toward the overall rate by m pseudo-deals; m = 10 is the pack's own [pack default] | Standard empirical-Bayes / additive smoothing [convention] |
 | CSV formula safety | Prefix cells starting = + - @ tab CR with ' | OWASP, "CSV Injection": https://owasp.org/www-community/attacks/CSV_Injection |
 
+## Wiki-backed defaults (added 2026-12-11)
+
+These come from the RevOps wiki. The skill copies each rule here; it never reads the wiki at run time.
+Claims the wiki labels as operator practice come from an anonymised operator interview (2026-12-10),
+generalised; they are practice, not measured benchmarks.
+
+| Topic | What it supports | Source | Wiki page |
+|---|---|---|---|
+| Intent is a tiebreaker | Fit, intent and lead score are separate layers; third-party intent breaks ties but never triggers outreach alone; recalibrate every quarter [operator] | Operator interview, anonymised (2026-12-10) | [lead lifecycle](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/lead-lifecycle.md) |
+| Routing order, R01-R09 | Open opportunity, then customer (CSM same team, AE new team or product), then owned account, then low fit to nurture or self-serve with no person, then fit by segment [operator] | Operator interview, anonymised (2026-12-10) | [lead and account routing spec](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/lead-account-routing-spec.md) |
+| First match wins | Assignment rule entries are checked in order and the first match assigns the record [vendor] | Salesforce Help, "Set up assignment rules", undated, read 2026-12-10: https://help.salesforce.com/s/articleView?language=en_US&id=service.creating_assignment_rules.htm&type=5 | [lead and account routing spec](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/lead-account-routing-spec.md) |
+| Owned accounts skip the pool | Routing tools can skip records already owned by an active member [vendor] | LeanData, "Reassigning records owned by inactive users", undated, read 2026-12-10: https://leandata.com/resources/reassigning-inactive-owned-records | [owned-account leads misrouted](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/owned-account-leads-misrouted.md) |
+| BDRs work only unowned accounts; domain measure | BDRs prospect only accounts no AE owns; a domain measure (clients managed) can beat headcount [operator]; vertical companies segment on customer type and volume [filing] | Operator interview (2026-12-10); Toast, Form 10-K for 2025, filed 2026-02-18: https://www.sec.gov/Archives/edgar/data/1650164/000165016426000057/tost-20251231.htm | [ICP, segmentation and territories](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/icp-segmentation-territories.md) |
+| Stale model check | Compare score bands with recent quarters' wins; record the date of the last test; retest quarterly [operator]. Product-led companies score fit, value and intent [vendor] | Operator interview (2026-12-10); ProductLed, "How to define PQLs", 2021-09-02: https://productled.com/blog/how-to-define-pqls | [stale scoring model](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-scoring-model.md) |
+| PQA route and threshold | A PQA groups an account's connected users; thresholds such as 50% or 80% of users need testing; PQA signals from customers go to success [vendor] | Pocus, "Definitive PQL guide, part 3", 2021-11-04: https://www.pocus.com/post/pql-guide-part-3-advanced-product-qualified-lead-scoring-concepts ; Pocus, "Product-led sales AMA with Kyle Poyar", 2023-02-20: https://www.pocus.com/blog/product-led-sales-pls-ama-kyle-poyar-openview-pls-benchmarks | [PQA to opportunity rate](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/pqa-to-opportunity-rate.md) |
+| Early-stage beachhead | One written beachhead ICP with A/B/C tiers and a lead pool or round robin, no predictive model until there are enough wins [operator] | Operator interview (2026-12-10) | [early-stage](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/segments/early-stage.md) |
+| Engagement cut points 67 / 34 | Shared with `revops-territories` so the two skills agree [pack default]; no published source | none | - |
+
 Not used: Snowflake's reported 2x conversion (a vendor case study), and HubSpot's ICP impact
 figures (no stated method).
 

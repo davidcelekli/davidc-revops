@@ -1,0 +1,6 @@
+{
+ "id": "DB-02-nrr-window-monthly",
+ "skill": "revops-dashboards",
+ "title": "Twelve-month monthly ARR bridge",
+ "command": "{py} {skill}/scripts/build_dashboard.py --spec {input}/spec.json --out {out}"
+}

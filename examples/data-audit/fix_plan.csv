@@ -3,13 +3,13 @@ rank,check,fix,records,open_amount,stage_weight,effort,priority,owner,success_me
 2,duplicate_account,"Review the account merge proposals, largest open pipeline first, and merge in the CRM; leave the groups marked review, don't merge until checked",8,611000.0,0.7,M,215350.0,RevOps,duplicate accounts: 8 → 0
 3,stale_deal,"Managers review stale deals with each rep: re-engage, re-date or close",8,561500.0,0.38,S,211525.0,sales managers,stale deals: 8 → 0
 4,no_next_step,Add a next step and date to every open deal from Needs Analysis,6,455000.0,0.45,S,203725.0,"reps, chased by sales managers",no next step where one is required: 6 → 0
-5,orphan,Reassign records owned by inactive users; link deals and contacts to accounts,21,290500.0,0.69,S,200475.0,sales managers and RevOps,orphan records and inactive owners: 21 → under 5
+5,orphan,Reassign records owned by inactive users; link deals and contacts to their real accounts (never a catch-all account),21,290500.0,0.69,S,200475.0,sales managers and RevOps,orphan records and inactive owners: 21 → under 5
 6,repeat_pushes,Review deals pushed 3+ times in the forecast call; close or re-qualify them,4,215000.0,0.82,S,175950.0,sales managers,close date pushed repeatedly: 4 → 0
 7,single_threaded,"Bring late-stage deals to 2+ contacts, ideally including the economic buyer",7,367500.0,0.84,M,154700.0,"reps, chased by sales managers",single-threaded late-stage deals: 7 → 0
 8,picklist_sprawl,Map variant values to the allowed list and restrict the picklists,7,650000.0,0.39,M,125150.0,CRM admin,picklist values outside the list or misspelt: 7 → 0
 9,required_field_blank,Fill the fields your stages require; then enforce them at stage entry,6,234500.0,0.5,S,117250.0,"reps, chased by sales managers",required fields left blank: 6 → 0
 10,duplicate_deal,Check each likely duplicate deal with its owner; close the copy and move its contacts and activity,2,101000.0,0.72,S,73225.0,sales managers,likely duplicate deals: 2 → 0
-11,account_hierarchy,Fix parent links and align child owners with the parent's owner,5,207500.0,0.6,M,62250.0,RevOps,account hierarchy gaps: 5 → 0
+11,account_hierarchy,Fix parent links and link related accounts under one parent,4,207500.0,0.6,M,62250.0,RevOps,account hierarchy gaps: 4 → 0
 12,zero_amount,"Put an amount on every open deal from Qualification, or move it back a stage",4,0.0,0.0,S,0.0,"reps, chased by sales managers",zero or blank amount where one is required: 4 → 0
 13,lost_without_reason,"Make the loss reason a required picklist when a deal is closed lost, and fill the gaps",27,0.0,0.0,S,0.0,"reps, chased by sales managers",closed-lost deals with no real loss reason: 27 → under 5
 14,duplicate_contact,Merge contacts that share an email address (see merge_proposals.csv),6,0.0,0.0,S,0.0,RevOps,duplicate contacts: 6 → 0

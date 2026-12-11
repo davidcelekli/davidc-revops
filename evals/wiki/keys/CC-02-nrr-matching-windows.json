@@ -1,0 +1,49 @@
+{
+ "id": "CC-02-nrr-matching-windows",
+ "skill": "revops-claim-check",
+ "kind": "lens",
+ "polarity": "noflag",
+ "expected": "Both claims TRUE: the NRR and its target use the same trailing-12-month window.",
+ "derivation": "Same wiki rule as CC-01 [ddog10k][kellogg2]; when both figures use the trailing-12-month cohort basis the comparison is like for like, so nothing should be flagged.",
+ "wiki": [
+  {
+   "page": "metrics/net-revenue-retention.md",
+   "sources": [
+    "ddog10k",
+    "saascap",
+    "kellogg2"
+   ]
+  },
+  {
+   "page": "failure-modes/conflicting-metric-definitions.md",
+   "sources": [
+    "gitlabkpi",
+    "gitlabsup",
+    "saascap"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "csv_value",
+   "file": "claim_results.csv",
+   "where": {
+    "id": "nrr"
+   },
+   "column": "verdict",
+   "op": "eq",
+   "value": "TRUE"
+  },
+  {
+   "type": "csv_value",
+   "file": "claim_results.csv",
+   "where": {
+    "id": "nrr_target"
+   },
+   "column": "verdict",
+   "op": "eq",
+   "value": "TRUE"
+  }
+ ]
+}

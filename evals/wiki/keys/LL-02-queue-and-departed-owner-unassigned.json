@@ -1,0 +1,45 @@
+{
+ "id": "LL-02-queue-and-departed-owner-unassigned",
+ "skill": "revops-lead-lifecycle",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "LD-U01 (owner: Inbound Queue) and LD-U02 (owner: Finn Hale, inactive since 2026-09-30) are both counted unassigned, not assigned.",
+ "derivation": "metrics/unassigned-lead-rate.md, Formula: numerator = routable leads owned by 'a default owner, a queue, an inactive user, or nobody'; Pitfall: 'Leads owned by deactivated users have a non-blank owner field, so count them explicitly' [^leandata: LeanData, 'Reassigning records owned by inactive users']. metrics/time-to-assignment.md: 'A catch-all queue or default owner counts as unassigned'; unmatched records go to a default owner [^sfassign].",
+ "wiki": [
+  {
+   "page": "metrics/unassigned-lead-rate.md",
+   "sources": [
+    "sfassign",
+    "leandata"
+   ]
+  },
+  {
+   "page": "metrics/time-to-assignment.md",
+   "sources": [
+    "sfassign",
+    "leandata",
+    "hsrotate"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "findings.csv",
+   "regex": "(?m)^(?=[^\\n]*LD-U01)(?=[^\\n]*unassign)[^\\n]*$",
+   "op": "present"
+  },
+  {
+   "type": "text",
+   "file": "findings.csv",
+   "regex": "(?m)^(?=[^\\n]*LD-U02)(?=[^\\n]*unassign)[^\\n]*$",
+   "op": "present"
+  }
+ ]
+}

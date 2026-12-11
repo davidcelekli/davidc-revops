@@ -1,0 +1,26 @@
+{
+ "id": "DB-03-bridge-not-footing",
+ "skill": "revops-dashboards",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "2026-Q3 is flagged: start + new + expansion - contraction - churn is 50,000 below the reported ending ARR.",
+ "derivation": "Bridge: starting ARR + new + expansion - contraction - churned = ending ARR [kboard][sacksm]; 'the lines add up to the change in ending ARR'. 2026-Q3: 1,080,000 + 40,000 + 20,000 - 10,000 - 10,000 = 1,120,000 vs 1,170,000 reported.",
+ "wiki": [
+  {
+   "page": "metrics/arr-bridge.md",
+   "sources": [
+    "kboard",
+    "sacksm"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "text",
+   "file": "dashboard.html",
+   "regex": "2026-Q3[^<]{0,40}(reconcile|add up|foot)",
+   "op": "present"
+  }
+ ]
+}

@@ -8,15 +8,15 @@ Data as of 2026-11-30. Every number in this pack comes from a source file and wa
 
 **Complication.**
 
-- Deals marked Commit have closed 72% of the time against a 90% goal, so the commit roll-up overstates what will land.
+- Deals marked Commit have closed 96% of the time against a 90% goal, so the risk is not in the commit roll-up but in next quarter's pipeline.
 - Next quarter has $1.25M of open pipeline against a $3.27M target, 0.38x coverage.
-- 36 won deals carried a discount above their approval level.
+- 32 won deals carried a discount above their approval level.
 
 **Resolution.** Hold the forecast at the stage-weighted $4.65M and rebuild next quarter's pipeline before January.
 
 **Recommendations.**
 
-- Run a commit scrub on every deal in Commit with no buyer meeting booked (VP Sales, by 2026-12-12). Expected result: a commit call that matches the stage-weighted $4.65M.
+- Review every open deal outside Commit that closes in 2026-Q4 with no buyer meeting booked (VP Sales, by 2026-12-12). Expected result: a quarter call that matches the stage-weighted $4.65M.
 - Launch a pipeline-generation sprint for 2027-Q1 (Head of Marketing, by 2027-01-15). Expected result: close the $6.81M pipeline gap.
 - Enforce discount approvals in the quoting tool (RevOps lead, by 2027-01-31). Expected result: no won deal above its approval level.
 
@@ -33,7 +33,7 @@ Data as of 2026-11-30. Every number in this pack comes from a source file and wa
 | Forecast 2026-Q4, stage-weighted | $4.65M | $2.97M | 157% |
 | ARR at the end of 2026-Q4 | $10.03M | $10.53M | 95% |
 | Net new ARR 2026-Q4 | $692k | $944k | 73% |
-| Net revenue retention 2026-Q4 | 102.5% | 105.0% | - |
+| Net revenue retention over the trailing year to 2026-Q4 | 111.2% | 101.0% | - |
 
 ## Forecast range
 
@@ -41,7 +41,7 @@ Data as of 2026-11-30. Every number in this pack comes from a source file and wa
 - Stage-weighted forecast $4.65M; rep call $4.19M.
 - Simulated P10 to P90: $4.24M to $5.07M from 10,000 seeded runs of the open deals: a model range, not back-tested.
 - Target for 2026-Q4: $2.97M.
-- Deals marked Commit have closed 72% of the time (95% CI 64% to 78%, n=145) against a 90% goal.
+- Deals marked Commit have closed 96% of the time (95% CI 85% to 99%, n=45) against a 90% goal.
 
 ## Bookings and pipeline
 
@@ -62,7 +62,7 @@ Data as of 2026-11-30. Every number in this pack comes from a source file and wa
 
 ## Retention and renewals
 
-- Net revenue retention in 2026-Q4: 102.5% against a 105.0% target; gross revenue retention 98.6% against 92.0%.
+- Net revenue retention over the trailing year to 2026-Q4: 111.2% against 101.0% in the targets file; gross revenue retention 94.6% against 91.0%.
 - Logos churned: 2 of 174 customers at the start of the quarter.
 - ARR lost or contracting so far in 2026-Q4: $134k across 11 accounts.
 - Renewals: not supplied (no renewals output).
@@ -71,8 +71,8 @@ Data as of 2026-11-30. Every number in this pack comes from a source file and wa
 
 - 23 open deals have sat in their stage for more than twice the usual time; 8 were pushed out of the quarter.
 - 83% of open pipeline comes from one source (Inbound).
-- 36 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.
-- CRM data audit: 137 open issues across 23 checks.
+- 32 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.
+- CRM data audit: 136 open issues across 23 checks.
 - 2 of 3 territory segments need rebalancing.
 
 ## Asks and decisions
@@ -89,12 +89,12 @@ Every number above, where it came from, and the check's verdict. All 79 claims a
 | bookings_qtd | $1.22M | examples/pipeline-forecast/pipeline_summary.json: coverage.current.won | TRUE |
 | bookings_attainment | 41% | ratio of [examples/pipeline-forecast/pipeline_summary.json: coverage.current.won (sum)] to [examples/pipeline-forecast/pipeline_summary.json: coverage.current.target (sum)]; x 100 | TRUE |
 | bookings_target | $2.97M | examples/pipeline-forecast/pipeline_summary.json: coverage.current.target | TRUE |
-| commit_close_rate | 72% | examples/pipeline-forecast/pipeline_summary.json: commit_quality.rate; x 100 | TRUE |
+| commit_close_rate | 96% | examples/pipeline-forecast/pipeline_summary.json: commit_quality.rate; x 100 | TRUE |
 | commit_close_goal | 90% | examples/pipeline-forecast/pipeline_summary.json: config.commit_close_goal; x 100 | TRUE |
 | next_open_pipeline | $1.25M | examples/pipeline-forecast/pipeline_summary.json: coverage.next.open_pipeline | TRUE |
 | next_target | $3.27M | examples/pipeline-forecast/pipeline_summary.json: coverage.next.target | TRUE |
 | next_coverage | 0.38x | examples/pipeline-forecast/pipeline_summary.json: coverage.next.total | TRUE |
-| under_approved | 36 | examples/deal-desk/deal_desk_summary.json: rule_counts.under_approved | TRUE |
+| under_approved | 32 | examples/deal-desk/deal_desk_summary.json: rule_counts.under_approved | TRUE |
 | forecast_stage_weighted | $4.65M | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=stage-weighted].amount; period from forecast.current.period | TRUE |
 | forecast_stage_weighted_2 | $4.65M | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=stage-weighted].amount; period from forecast.current.period | TRUE |
 | next_gap | $6.81M | examples/pipeline-forecast/pipeline_summary.json: coverage.next.gap | TRUE |
@@ -110,8 +110,8 @@ Every number above, where it came from, and the check's verdict. All 79 claims a
 | arr_net_new | $692k | sample-data/revenue_arr_bridge.csv: the net_new of one row; period from quarter | TRUE |
 | net_new_target | $944k | sample-data/revenue_targets.csv: the target of one row where metric = net_new_arr; period from period | TRUE |
 | net_new_attainment | 73% | ratio of [sample-data/revenue_arr_bridge.csv: the net_new of one row; period from quarter] to [sample-data/revenue_targets.csv: the target of one row where metric = net_new_arr; period from period]; x 100 | TRUE |
-| nrr | 102.5% | sample-data/revenue_retention.csv: the nrr_pct of one row; period from quarter | TRUE |
-| nrr_target | 105.0% | sample-data/revenue_targets.csv: the target of one row where metric = nrr_pct; period from period | TRUE |
+| nrr | 111.2% | sample-data/revenue_retention.csv: the nrr_pct of one row; period from quarter | TRUE |
+| nrr_target | 101.0% | sample-data/revenue_targets.csv: the target of one row where metric = nrr_pct; period from period | TRUE |
 | forecast_low | $4.28M | examples/pipeline-forecast/pipeline_summary.json: forecast.current.low | TRUE |
 | forecast_high | $5.65M | examples/pipeline-forecast/pipeline_summary.json: forecast.current.high | TRUE |
 | forecast_stage_weighted_4 | $4.65M | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=stage-weighted].amount; period from forecast.current.period | TRUE |
@@ -120,10 +120,10 @@ Every number above, where it came from, and the check's verdict. All 79 claims a
 | sim_p90 | $5.07M | examples/pipeline-forecast/pipeline_summary.json: forecast.current.simulation.p90 | TRUE |
 | sim_runs | 10,000 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.simulation.runs | TRUE |
 | bookings_target_4 | $2.97M | examples/pipeline-forecast/pipeline_summary.json: coverage.current.target | TRUE |
-| commit_close_rate_2 | 72% | examples/pipeline-forecast/pipeline_summary.json: commit_quality.rate; x 100 | TRUE |
-| commit_low | 64% | examples/pipeline-forecast/pipeline_summary.json: commit_quality.low; x 100 | TRUE |
-| commit_high | 78% | examples/pipeline-forecast/pipeline_summary.json: commit_quality.high; x 100 | TRUE |
-| commit_n | 145 | examples/pipeline-forecast/pipeline_summary.json: commit_quality.n | TRUE |
+| commit_close_rate_2 | 96% | examples/pipeline-forecast/pipeline_summary.json: commit_quality.rate; x 100 | TRUE |
+| commit_low | 85% | examples/pipeline-forecast/pipeline_summary.json: commit_quality.low; x 100 | TRUE |
+| commit_high | 99% | examples/pipeline-forecast/pipeline_summary.json: commit_quality.high; x 100 | TRUE |
+| commit_n | 45 | examples/pipeline-forecast/pipeline_summary.json: commit_quality.n | TRUE |
 | commit_close_goal_2 | 90% | examples/pipeline-forecast/pipeline_summary.json: config.commit_close_goal; x 100 | TRUE |
 | bookings_qtd_3 | $1.22M | examples/pipeline-forecast/pipeline_summary.json: coverage.current.won | TRUE |
 | bookings_target_5 | $2.97M | examples/pipeline-forecast/pipeline_summary.json: coverage.current.target | TRUE |
@@ -145,10 +145,10 @@ Every number above, where it came from, and the check's verdict. All 79 claims a
 | arr_net_new_2 | $692k | sample-data/revenue_arr_bridge.csv: the net_new of one row; period from quarter | TRUE |
 | arr_start | $9.34M | sample-data/revenue_arr_bridge.csv: the start of one row; period from quarter | TRUE |
 | arr_end_2 | $10.03M | sample-data/revenue_arr_bridge.csv: the end of one row; period from quarter | TRUE |
-| nrr_2 | 102.5% | sample-data/revenue_retention.csv: the nrr_pct of one row; period from quarter | TRUE |
-| nrr_target_2 | 105.0% | sample-data/revenue_targets.csv: the target of one row where metric = nrr_pct; period from period | TRUE |
-| grr | 98.6% | sample-data/revenue_retention.csv: the grr_pct of one row; period from quarter | TRUE |
-| grr_target | 92.0% | sample-data/revenue_targets.csv: the target of one row where metric = grr_pct; period from period | TRUE |
+| nrr_2 | 111.2% | sample-data/revenue_retention.csv: the nrr_pct of one row; period from quarter | TRUE |
+| nrr_target_2 | 101.0% | sample-data/revenue_targets.csv: the target of one row where metric = nrr_pct; period from period | TRUE |
+| grr | 94.6% | sample-data/revenue_retention.csv: the grr_pct of one row; period from quarter | TRUE |
+| grr_target | 91.0% | sample-data/revenue_targets.csv: the target of one row where metric = grr_pct; period from period | TRUE |
 | logos_churned | 2 | sample-data/revenue_retention.csv: the logos_churned of one row; period from quarter | TRUE |
 | logos_start | 174 | sample-data/revenue_retention.csv: the logos_start of one row; period from quarter | TRUE |
 | arr_at_risk | $134k | sample-data/revenue_at_risk.csv: sum of arr_lost; period from month | TRUE |
@@ -157,11 +157,11 @@ Every number above, where it came from, and the check's verdict. All 79 claims a
 | slipped_out | 8 | examples/pipeline-forecast/pipeline_summary.json: slippage.out_of_quarter | TRUE |
 | source_share | 83% | examples/pipeline-forecast/pipeline_summary.json: by_source.concentrated.share; x 100 | TRUE |
 | source_name | Inbound | examples/pipeline-forecast/pipeline_summary.json: by_source.concentrated.source | TRUE |
-| under_approved_2 | 36 | examples/deal-desk/deal_desk_summary.json: rule_counts.under_approved | TRUE |
+| under_approved_2 | 32 | examples/deal-desk/deal_desk_summary.json: rule_counts.under_approved | TRUE |
 | won_deals | 110 | examples/deal-desk/deal_desk_summary.json: won_deals | TRUE |
 | price_errors | 15 | examples/deal-desk/deal_desk_summary.json: rule_counts.price_errors | TRUE |
 | weighted_discount | 14.4% | examples/deal-desk/deal_desk_summary.json: discounts.weighted_discount | TRUE |
-| audit_issues | 137 | examples/data-audit/audit_summary.json: issue_counts (sum) | TRUE |
+| audit_issues | 136 | examples/data-audit/audit_summary.json: issue_counts (sum) | TRUE |
 | audit_issue_types | 23 | examples/data-audit/audit_summary.json: issue_counts (count) | TRUE |
 | rebalance_segments | 2 | examples/territories/territories_summary.json: balance.before (count) where verdict = rebalance | TRUE |
 | territory_segments | 3 | examples/territories/territories_summary.json: balance.before (count) | TRUE |

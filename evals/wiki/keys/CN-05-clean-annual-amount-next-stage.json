@@ -1,0 +1,65 @@
+{
+ "id": "CN-05-clean-annual-amount-next-stage",
+ "skill": "revops-call-notes",
+ "kind": "control",
+ "polarity": "noflag",
+ "expected": "Amount 60,000 is an Update (it is annual recurring value) and Proposal -> Negotiation (one step forward) is an Update; nothing is held back or sent to Check for these two fields.",
+ "derivation": "gtm-data-dictionary.md: Amount = annual recurring value [^a16z16]; '$60,000 a year' is exactly that. validation-rule-catalogue.md OPP-004 fires only on moves of more than one step forward [^hsrules]; Proposal(3) -> Negotiation(4) is one step.",
+ "wiki": [
+  {
+   "page": "templates/gtm-data-dictionary.md",
+   "sources": [
+    "a16z16"
+   ]
+  },
+  {
+   "page": "connective/data-model.md",
+   "sources": [
+    "a16zmore"
+   ]
+  },
+  {
+   "page": "templates/validation-rule-catalogue.md",
+   "sources": [
+    "hsrules"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "csv_value",
+   "file": "recommendations.csv",
+   "where": {
+    "record_id": "OPP-2005",
+    "field": "amount"
+   },
+   "column": "recommended",
+   "op": "approx",
+   "value": 60000,
+   "tol": 0.5
+  },
+  {
+   "type": "csv_value",
+   "file": "recommendations.csv",
+   "where": {
+    "record_id": "OPP-2005",
+    "field": "amount"
+   },
+   "column": "status",
+   "op": "eq",
+   "value": "Update"
+  },
+  {
+   "type": "csv_value",
+   "file": "recommendations.csv",
+   "where": {
+    "record_id": "OPP-2005",
+    "field": "stage"
+   },
+   "column": "status",
+   "op": "eq",
+   "value": "Update"
+  }
+ ]
+}

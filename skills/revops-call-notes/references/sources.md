@@ -28,5 +28,21 @@ them, says so, and tests them (see `method.md`, section 9).
 | CSV formula cells | cells starting with `=`, `+`, `-`, `@`, tab, carriage return or line feed (and full-width `＝ ＋ － ＠`) can run as formulas; prepend a single quote [practitioner] | OWASP, CSV Injection: https://community.owasp.org/attacks/CSV_Injection |
 | Economic buyer and champion | the MEDDPICC roles the fields are named after [practitioner] | MEDDICC: https://meddicc.com/meddpicc-sales-methodology-and-process |
 
+## Rules taken from the RevOps wiki (added 2026-12-11)
+
+These defaults come from the RevOps wiki and the sources it cites. The skill keeps its own copy of each rule (in
+`scripts/rules.py` and `scripts/call_notes.py`); it never reads the wiki at run time. Wiki pages:
+https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/<path>
+
+| Rule in this skill | Wiki page | Source behind it |
+|---|---|---|
+| Amount is the yearly recurring value: a figure per month, quarter, seat or user, a one-time fee (setup, implementation, services) or expected usage is never offered as Amount | `templates/gtm-data-dictionary.md` ("annual recurring value of this deal; one-time fees kept apart"); `connective/data-model.md` | a16z, "16 more startup metrics", 2015-09-23 [practitioner]: ARR leaves out one-off, services and variable usage fees. https://a16z.com/16-more-startup-metrics/ |
+| A stage move that skips a stage is Check and needs `"confirmed": true` to be written (OPP-004); a move out of closed won is Check (OPP-005); closed lost can be entered from any stage | `templates/validation-rule-catalogue.md`; `templates/opportunity-stage-definitions.md` | Salesforce Help, "Sample opportunity management validation rules", undated [company docs]: no moving backwards, no past close date. https://help.salesforce.com/s/articleView?id=platform.fields_useful_validation_formulas_oppty_mgmt.htm&type=5 |
+| A backward move is Check, and the skill applies these rules itself because API writes get past the CRM's own pipeline rules | `templates/validation-rule-catalogue.md`; `connective/systems.md` | HubSpot Knowledge Base, "Set up pipeline rules and conditional stage properties", 2026-09-09 [company docs]: pipeline rules can stop skipping or moving back, but super admins, workflows and the API bypass most of them. https://knowledge.hubspot.com/object-settings/set-up-pipeline-rules |
+| A close date before the call date on an open deal is Check (OPP-001) | `templates/validation-rule-catalogue.md` | Salesforce Help, as above |
+| A move to closed lost is Check: it needs a loss reason, and the competitor when lost to one (OPP-007) | `templates/validation-rule-catalogue.md`; `failure-modes/unreliable-loss-reasons.md` | GitLab Handbook, "Go-to-market resources (opportunity types and stages)", 2026-12-01 [company]: loss reason and competitor enforced by validation rules. https://handbook.gitlab.com/handbook/sales/field-operations/gtm-resources/ |
+| A close date pushed into a later quarter is Check, with a prompt to review the forecast category and count the push | `failure-modes/stale-pipeline.md`; `templates/validation-rule-catalogue.md` (OPP-009, commit on a deal pushed more than twice) | The wiki's operator interviews (generalised) and its catalogue; calendar quarters are [pack default] |
+| An approved file must say who approved it and when (`approved_by`, `approved_at`); both are copied into the plan, the rollback and the result | `templates/automation-change-control-checklist.md`; `failure-modes/agent-workflows-without-an-owner.md` | The wiki's change-control checklist; the field names are [pack default] |
+
 The extraction rules and the demo notes they were tested on come from the author's own browser demo, "Call notes
 to CRM", on the projects page that goes with this pack. Every company, person and amount in them is made up.

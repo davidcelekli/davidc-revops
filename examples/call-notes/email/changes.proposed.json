@@ -9,12 +9,13 @@
       "crm_field": "Stage",
       "before": "Discovery",
       "after": "Proposal",
-      "status": "Update",
+      "status": "Check",
       "kind": "replace",
       "quote": "We agreed to move to proposal.",
-      "reason": "",
+      "reason": "OPP-004: the move from Discovery to Proposal skips Demo. OPP-004/005; API writes bypass pipeline rules, so a person confirms this move before it is written.",
       "by": "rule",
       "call": "northgate-1",
+      "needs_confirmation": true,
       "change_id": "C001",
       "approved": false
     },
@@ -105,12 +106,13 @@
       "crm_field": "Stage",
       "before": "Demo",
       "after": "Negotiation",
-      "status": "Update",
+      "status": "Check",
       "kind": "replace",
       "quote": "We signed off internally, so please move this to negotiation.",
-      "reason": "",
+      "reason": "OPP-004: the move from Demo to Negotiation skips Proposal. OPP-004/005; API writes bypass pipeline rules, so a person confirms this move before it is written.",
       "by": "rule",
       "call": "lumen-1",
+      "needs_confirmation": true,
       "change_id": "C007",
       "approved": false
     },
@@ -212,5 +214,5 @@
     }
   ],
   "digest": "f67c2547357390be6faf99038148818bfe97d5efa78743c6f50ca642b8955d92",
-  "how_to_approve": "Copy this file to changes.approved.json and set approved to true on each change the user agreed to. Don't edit values: to change one, add a proposal with its quote and run again."
+  "how_to_approve": "Copy this file to changes.approved.json and set approved to true on each change the user agreed to. Add approved_by (who approved, or the ticket) and approved_at (when) at the top. A change with needs_confirmation is a skipped or backward stage move: it is written only if it also has confirmed: true, after the user confirms that move. Don't edit values: to change one, add a proposal with its quote and run again."
 }

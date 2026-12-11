@@ -1,0 +1,47 @@
+{
+ "id": "LL-05-mql-acceptance-open-window-excluded",
+ "skill": "revops-lead-lifecycle",
+ "kind": "target",
+ "polarity": "value",
+ "expected": "MQL acceptance = 6 / (6 + 4) = 60%, below the 70% target. The two MQLs from 2026-11-30 06:00 and 07:00 UTC (17-18 hours before the as-of time) are still inside the 24-hour window and are left out (not 6 / 12 = 50%).",
+ "derivation": "metrics/mql-acceptance-rate.md, Formula: denominator = MQLs accepted or rejected, 'exclude those still inside the acceptance window'; window 24 hours [^pedguide]; target about 70% or more [^operator][^pedguide].",
+ "wiki": [
+  {
+   "page": "metrics/mql-acceptance-rate.md",
+   "sources": [
+    "operator",
+    "pedguide",
+    "rework"
+   ]
+  },
+  {
+   "page": "connective/lead-lifecycle.md",
+   "sources": [
+    "pedguide",
+    "operator"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "report.md",
+   "regex": "\\b60(\\.0)?\\s?%",
+   "op": "present",
+   "why": "acceptance 60%"
+  },
+  {
+   "type": "text",
+   "file": "findings.csv",
+   "regex": "(?m)^(?=[^\\n]*accept)[^\\n]*$",
+   "op": "present",
+   "why": "below the 70% target"
+  }
+ ]
+}

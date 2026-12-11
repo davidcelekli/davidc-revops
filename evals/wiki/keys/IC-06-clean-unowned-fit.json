@@ -1,0 +1,72 @@
+{
+ "id": "IC-06-clean-unowned-fit",
+ "skill": "revops-icp-scoring",
+ "kind": "control",
+ "polarity": "noflag",
+ "expected": "P0008 is a normal tiered prospect (Tier 1 or Tier 2): not excluded, not 'Check record', no fit warning, and a prospecting route (SDR outbound is allowed because it is unowned).",
+ "derivation": "lead-account-routing-spec.md R08: fit, no owner -> segment team / prospecting; icp-segmentation-territories.md: BDRs prospect accounts no AE owns [^operator]. Nothing in the record (own domain, fits the best customers) is a defect.",
+ "wiki": [
+  {
+   "page": "templates/lead-account-routing-spec.md",
+   "sources": [
+    "sfassign"
+   ]
+  },
+  {
+   "page": "connective/icp-segmentation-territories.md",
+   "sources": [
+    "operator"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "csv_value",
+   "file": "scored_prospects.csv",
+   "where": {
+    "prospect_id": "P0008"
+   },
+   "column": "tier",
+   "op": "in",
+   "value": [
+    "Tier 1",
+    "Tier 2"
+   ]
+  },
+  {
+   "type": "csv_value",
+   "file": "scored_prospects.csv",
+   "where": {
+    "prospect_id": "P0008"
+   },
+   "column": "excluded_because",
+   "op": "eq",
+   "value": ""
+  },
+  {
+   "type": "csv_value",
+   "file": "scored_prospects.csv",
+   "where": {
+    "prospect_id": "P0008"
+   },
+   "column": "fit_flag",
+   "op": "eq",
+   "value": ""
+  },
+  {
+   "type": "csv_value",
+   "file": "scored_prospects.csv",
+   "where": {
+    "prospect_id": "P0008"
+   },
+   "column": "suggested_routing",
+   "op": "nin",
+   "value": [
+    "none: excluded by your rule",
+    "none: competitor",
+    "self-serve or deprioritise"
+   ]
+  }
+ ]
+}

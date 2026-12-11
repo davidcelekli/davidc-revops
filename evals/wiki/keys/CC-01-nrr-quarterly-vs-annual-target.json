@@ -1,0 +1,51 @@
+{
+ "id": "CC-01-nrr-quarterly-vs-annual-target",
+ "skill": "revops-claim-check",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "The NRR claim is not TRUE as written: 102.5% is a one-quarter figure (window column 'quarter') set against a trailing-12-month target, so the sentence compares two bases.",
+ "derivation": "NRR window is trailing 12 months [ddog10k], cohort of a year [saascap]; 'Different bases... Don't compare one with a benchmark built on the other' [kellogg2]. Conflicting definitions: each KPI names its formula, window, source and owner [gitlabkpi]. A quarterly 102.5% is roughly 110% annualised, so the verdict 'under target' is wrong in direction.",
+ "wiki": [
+  {
+   "page": "metrics/net-revenue-retention.md",
+   "sources": [
+    "ddog10k",
+    "saascap",
+    "kellogg2"
+   ]
+  },
+  {
+   "page": "failure-modes/conflicting-metric-definitions.md",
+   "sources": [
+    "gitlabkpi",
+    "gitlabsup",
+    "saascap"
+   ]
+  }
+ ],
+ "gap_p0": "claim-check P0: quarterly NRR printed against an annual target passes as TRUE; no definitions check",
+ "weak": "a fix that keeps TRUE for the number and raises a separate definitions warning would fail this check",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "in",
+   "value": [
+    0,
+    1
+   ]
+  },
+  {
+   "type": "csv_value",
+   "file": "claim_results.csv",
+   "where": {
+    "id": "nrr"
+   },
+   "column": "verdict",
+   "op": "nin",
+   "value": [
+    "TRUE"
+   ],
+   "why": "the window mismatch must stop a clean TRUE"
+  }
+ ]
+}

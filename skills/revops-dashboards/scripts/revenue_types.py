@@ -7,11 +7,15 @@ numbers already say and the table view and no-JavaScript view show the same figu
                    projection from today along that pace, and labelled lines for the forecast tiers
                    and the target
   arr_bridge       starting ARR, new, expansion, contraction, churn, ending ARR per period; checks that
-                   the bridge adds up and states NRR and GRR
+                   the bridge adds up and states NRR and GRR with their window (trailing 12 months by
+                   default, or one period, or a cohort retention file)
   journey          one account's touchpoints on channel lanes over time, with milestone lines and
                    shaded stages; an in-card selector picks the account
   stage_durations  median days between milestones across accounts (a horizontal bar)
-  kpi              one tile: value, target, gap, pace, a sparkline or bullet, period and source
+  kpi              one tile: value, target, gap, pace, a sparkline or bullet, period, window and source
+  board_metrics    net new ARR, SaaS quick ratio, magic number, CAC payback, burn multiple and Rule of 40
+                   from the ARR bridge plus an optional finance CSV, each with the formula variant and window
+                   it uses (drawn as a table)
 
 Standard library only.
 """
@@ -26,22 +30,25 @@ import fmt
 import tables
 from tables import InputError
 
-TYPES = ("pacing", "arr_bridge", "journey", "stage_durations", "kpi")
+TYPES = ("pacing", "arr_bridge", "journey", "stage_durations", "kpi", "board_metrics")
 TYPE_KEYS = {
     "pacing": {"x", "y", "period", "current", "tiers", "tier_labels", "target", "target_label", "period_label", "x_label",
                "y_label"},
-    "arr_bridge": {"period", "start", "new", "expansion", "contraction", "churn", "end", "tolerance"},
+    "arr_bridge": {"period", "start", "new", "expansion", "contraction", "churn", "end", "tolerance", "window",
+                   "retention"},
     "journey": {"account", "time", "channel", "direction", "subject", "person", "milestones", "accounts", "channels",
                 "default_account", "deals"},
     "stage_durations": {"account", "time", "milestones", "accounts"},
     "kpi": {"value", "target", "agg", "x", "where", "spark", "explains", "period", "source", "target_source",
             "target_label", "elapsed", "period_label", "delta_good", "target_range", "value_labels", "missing", "detail",
-            "neutral"},
+            "neutral", "window", "definition", "target_window"},
+    "board_metrics": {"period", "finance", "selected"},
 }
-REQUIRED = {"pacing": ("x", "y"), "arr_bridge": (), "journey": (), "stage_durations": (), "kpi": ("value",)}
+REQUIRED = {"pacing": ("x", "y"), "arr_bridge": (), "journey": (), "stage_durations": (), "kpi": ("value",),
+            "board_metrics": ()}
 # BI export visualization (None: HTML only), default size, minimum size: as build_dashboard.TYPE_SIZE
 TYPE_SIZE = {"pacing": (None, 6, 8, 3, 6), "arr_bridge": ("CHART", 6, 8, 3, 6), "journey": (None, 12, 9, 6, 7),
-             "stage_durations": (None, 6, 6, 3, 5), "kpi": (None, 2, 5, 2, 4)}
+             "stage_durations": (None, 6, 6, 3, 5), "kpi": (None, 2, 5, 2, 4), "board_metrics": (None, 12, 6, 6, 4)}
 
 BRIDGE_COLS = ("start", "new", "expansion", "contraction", "churn", "end")
 BRIDGE_STEPS = ("Starting ARR", "New", "Expansion", "Contraction", "Churn", "Ending ARR")
@@ -227,10 +234,25 @@ def validate(w, name, base, cache, spec):
                 if w.get("x"):
                     _col(tbl, w["x"], "x", w["data"])
             _target(w, base, cache, spec, check_only=True)
+            for k in ("window", "definition", "target_window"):
+                if w.get(k) is not None and not isinstance(w[k], str):
+                    errors.append(f"{name}: '{k}' must be text")
+            if not errors:
+                errors += window_errors(w, name, base, cache, spec)
             return errors
         if not isinstance(w.get("data"), str) or not w.get("data"):
             return [f"{name}: needs 'data', a CSV or XLSX path relative to the spec"]
         tbl = _read(base, w["data"], cache)
+        if t == "board_metrics":
+            for k in BRIDGE_COLS:
+                _col(tbl, k, k, w["data"])
+            if w.get("finance") is not None:
+                if not isinstance(w["finance"], str):
+                    errors.append(f"{name}: 'finance' is a CSV path with period, sm_expense, net_burn, "
+                                  "gross_margin_pct, revenue and free_cash_flow columns (any may be missing)")
+                else:
+                    _read(base, w["finance"], cache)
+            return errors
         if t == "pacing":
             for k in ("x", "y"):
                 _col(tbl, w[k], k, w["data"])
@@ -257,6 +279,16 @@ def validate(w, name, base, cache, spec):
                 _first_col(tbl, ("period", "quarter", "month")) or _col(tbl, "period", "period", w["data"])
             for k in BRIDGE_COLS:
                 _col(tbl, w.get(k) or k, k, w["data"])
+            if w.get("window") is not None and w["window"] not in WINDOWS:
+                errors.append(f"{name}: window is one of {', '.join(sorted(WINDOWS))} (NRR and GRR are trailing "
+                              "12 months by default)")
+            if w.get("retention") is not None:
+                if not isinstance(w["retention"], str):
+                    errors.append(f"{name}: 'retention' is a CSV path with period, nrr_pct and grr_pct columns")
+                else:
+                    rt_ = _read(base, w["retention"], cache)
+                    for c in ("nrr_pct", "grr_pct"):
+                        _col(rt_, c, "retention", w["retention"])
         elif t in ("journey", "stage_durations"):
             acct = w.get("account") or _first_col(tbl, ACCOUNT_COLS)
             if not acct:
@@ -407,6 +439,55 @@ def _r(v):
 
 # ---------------------------------------------------------------- ARR bridge
 
+# NRR and GRR windows. The wiki's cohort NRR and GRR are trailing 12 months (net-revenue-retention.md,
+# gross-revenue-retention.md: SaaS Capital 2025, Datadog 10-K 2025); one period alone is allowed but labelled.
+WINDOWS = {"trailing_12_months": "trailing", "trailing_4": "trailing", "period": "period"}
+PER_YEAR = {"quarter": 4, "month": 12}
+
+
+def _retention_file(w, base, cache):
+    """{period: (nrr, grr, window text)} from a cohort retention CSV (the figures replace the bridge estimate)."""
+    rel = w["retention"]
+    tbl = _read(base, rel, cache)
+    pc = _first_col(tbl, ("period", "quarter", "month"))
+    nc, gc = _col(tbl, "nrr_pct", "retention", rel), _col(tbl, "grr_pct", "retention", rel)
+    wc = _first_col(tbl, ("window",))
+    out = {}
+    for r in tbl["rows"]:
+        out[str(r.get(pc))] = (tables.to_num(r.get(nc)), tables.to_num(r.get(gc)),
+                               str(r.get(wc) or "").strip() if wc else "")
+    return out
+
+
+def _bridge_retention(periods, vals, i, mode, as_of):
+    """(nrr, grr, window text, why None) for period i from bridge totals."""
+    p = periods[i]
+    st = vals[i]["start"]
+    if mode == "period":
+        if not st:
+            return None, None, f"{p} only", "no starting ARR"
+        v = vals[i]
+        return (round((st + v["expansion"] - v["contraction"] - v["churn"]) / st * 100, 1),
+                round((st - v["contraction"] - v["churn"]) / st * 100, 1), f"{p} only, not annualised", None)
+    word = period_word(p)
+    n = PER_YEAR.get(word)
+    if n is None:
+        return None, None, "", "the period length is unknown, so a 12-month window can't be built (set window: period)"
+    if i + 1 < n:
+        return None, None, "", f"needs {n} {word}s of history for a trailing 12-month figure (has {i + 1})"
+    first = periods[i - n + 1]
+    st = vals[i - n + 1]["start"]
+    if not st:
+        return None, None, "", f"no starting ARR in {first}"
+    exp, con, chu = (sum(vals[j][k] for j in range(i - n + 1, i + 1)) for k in ("expansion", "contraction", "churn"))
+    b = period_bounds(p)
+    if as_of and b and b[0] <= as_of < b[1]:
+        window = f"trailing {n} {word}s ({first} to {p}, {p} to {as_of.isoformat()} only)"
+    else:
+        window = f"trailing 12 months ({first} to {p})"
+    return round((st + exp - con - chu) / st * 100, 1), round((st - con - chu) / st * 100, 1), window, None
+
+
 def prepare_bridge(w, model, base, cache, spec):
     tbl = _read(base, w["data"], cache)
     pc = (_col(tbl, w["period"], "period", w["data"]) if w.get("period")
@@ -414,7 +495,9 @@ def prepare_bridge(w, model, base, cache, spec):
     cols = {k: _col(tbl, w.get(k) or k, k, w["data"]) for k in BRIDGE_COLS}
     pattern = w.get("format") or "$0,0"
     tol = float(w.get("tolerance") if w.get("tolerance") is not None else 1.0)
-    rows, metrics, periods, warnings = [], {}, [], []
+    mode = WINDOWS.get(w.get("window") or "trailing_12_months", "trailing")
+    as_of = _date(spec.get("as_of"))
+    rows, metrics, periods, warnings, vals = [], {}, [], [], []
     for r in tbl["rows"]:
         p = str(r.get(pc))
         v = {k: tables.to_num(r.get(c)) for k, c in cols.items()}
@@ -429,19 +512,32 @@ def prepare_bridge(w, model, base, cache, spec):
             warnings.append(f"{p} doesn't reconcile by {fv(abs(off), pattern)}: start + new + expansion − contraction − "
                             f"churn is {fv(calc, pattern)}, the reported ending ARR is {fv(v['end'], pattern)}.")
         periods.append(p)
+        vals.append(dict(v, contraction=con, churn=chu))
         for step, val, kind in zip(BRIDGE_STEPS, (v["start"], v["new"], v["expansion"], -con, -chu, v["end"]),
                                    ("total", "up", "up", "down", "down", "total")):
             rows.append([p, step, _num(val), kind])
-        st = v["start"]
-        metrics[p] = {"nrr": round((st + v["expansion"] - con - chu) / st * 100, 1) if st else None,
-                      "grr": round((st - con - chu) / st * 100, 1) if st else None,
-                      "start": v["start"], "end": v["end"], "off": off if abs(off) > tol else 0}
+        metrics[p] = {"start": v["start"], "end": v["end"], "off": off if abs(off) > tol else 0}
     if not periods:
         raise InputError(f"{w['data']}: no period has all six bridge figures")
+    cohort = _retention_file(w, base, cache) if w.get("retention") else None
+    for i, p in enumerate(periods):
+        mt = metrics[p]
+        if cohort is not None:
+            nrr, grr, wtxt = cohort.get(p, (None, None, ""))
+            window = f"{wtxt or 'window not stated'}, from {w['retention']}"
+            why = None if nrr is not None else f"no figure in {w['retention']}"
+        else:
+            nrr, grr, window, why = _bridge_retention(periods, vals, i, mode, as_of)
+        lead = f"{p}: " + (f"NRR {rate_text(nrr)}, GRR {rate_text(grr)} ({window})" if nrr is not None
+                           else f"NRR and GRR not shown: {why}")
+        mt.update({"nrr": nrr, "grr": grr, "window": window,
+                   "text": f"{lead}; ARR went from {fv(mt['start'], pattern)} to {fv(mt['end'], pattern)}."})
+    if cohort is None and mode == "trailing":
+        model["notes"].append("NRR and GRR here come from bridge totals: movements of customers who joined inside the "
+                              "window count too, and GRR is netted on totals rather than capped per customer. Give "
+                              "'retention' (a cohort file) for the exact figures.")
     sel = periods[-1]
-    mt = metrics[sel]
-    line = (f"{sel}: NRR {rate_text(mt['nrr'])}, GRR {rate_text(mt['grr'])}; ARR went from "
-            f"{fv(mt['start'], pattern)} to {fv(mt['end'], pattern)}.") if mt["nrr"] is not None else ""
+    line = metrics[sel]["text"]
     model["so_what"] = (model["so_what"] + " " + line).strip() if model["so_what"] else line
     model["warnings"] = warnings
     model["opts"].update({"periods": periods, "selected": sel, "metrics": metrics, "local": "period",
@@ -449,6 +545,126 @@ def prepare_bridge(w, model, base, cache, spec):
     model["data"] = {"cols": ["period", "step", "value", "kind"], "rows": rows}
     model["table"] = [{"key": "period", "label": "Period"}, {"key": "step", "label": "Step"},
                       {"key": "value", "label": "Amount", "num": True, "format": pattern}]
+    return model
+
+
+# ---------------------------------------------------------------- board metrics
+# Formulas and variants copied from the RevOps wiki's metric pages (see references/sources.md). Each row says
+# which variant it uses, because the sources disagree on the revenue term and the window.
+FINANCE_COLS = {"sm": ("sm_expense", "sales_marketing", "s_m", "sm", "sales_and_marketing"),
+                "burn": ("net_burn", "burn"), "gm": ("gross_margin_pct", "gross_margin", "gm_pct"),
+                "revenue": ("revenue", "total_revenue"), "fcf": ("free_cash_flow", "fcf")}
+BOARD_FORMULAS = {
+    "Net new ARR": ("new + expansion − contraction − churn = ending − starting ARR", "the period"),
+    "SaaS quick ratio": ("(new + expansion) ÷ (contraction + churn)", "the period"),
+    "Magic number": ("net new ARR ÷ S&M expense of the prior period (ARR version; S&M lagged one period)",
+                     "the period, S&M from the one before"),
+    "CAC payback": ("prior-period S&M ÷ (net new ARR × gross margin) × 12, in months (public-company version, "
+                    "on net new ARR)", "the period, S&M from the one before"),
+    "Burn multiple": ("net burn ÷ net new ARR, same period; not defined when net new ARR is zero or negative",
+                      "the period"),
+    "Rule of 40": ("ARR growth % + free cash flow margin %, both over the same trailing 12 months (FCF variant; "
+                   "some boards use EBITDA margin)", "trailing 12 months"),
+}
+
+
+def prepare_board(w, model, base, cache, spec):
+    tbl = _read(base, w["data"], cache)
+    pc = (_col(tbl, w["period"], "period", w["data"]) if w.get("period")
+          else _first_col(tbl, ("period", "quarter", "month")))
+    cols = {k: _col(tbl, k, k, w["data"]) for k in BRIDGE_COLS}
+    periods, bridge = [], {}
+    for r in tbl["rows"]:
+        v = {k: tables.to_num(r.get(c)) for k, c in cols.items()}
+        if all(x is not None for x in v.values()):
+            p = str(r.get(pc))
+            periods.append(p)
+            bridge[p] = dict(v, contraction=abs(v["contraction"]), churn=abs(v["churn"]))
+    if not periods:
+        raise InputError(f"{w['data']}: no period has all six bridge figures")
+    fin = {}
+    if w.get("finance"):
+        ft = _read(base, w["finance"], cache)
+        fpc = _first_col(ft, ("period", "quarter", "month"))
+        fcols = {k: _first_col(ft, names) for k, names in FINANCE_COLS.items()}
+        for r in ft["rows"]:
+            fin[str(r.get(fpc))] = {k: (tables.to_num(r.get(c)) if c else None) for k, c in fcols.items()}
+    sel = str(w.get("selected") or periods[-1])
+    if sel not in bridge:
+        raise InputError(f"{w['data']}: no bridge row for {sel}")
+    i = periods.index(sel)
+    prev = periods[i - 1] if i else None
+    b = bridge[sel]
+    f, fp = fin.get(sel, {}), fin.get(prev, {}) if prev else {}
+    pattern = w.get("format") or "$0,0"
+    nn = b["end"] - b["start"]
+    rows = []
+
+    def add(name, value, inputs):
+        formula, window = BOARD_FORMULAS[name]
+        rows.append([name, value, formula, window.replace("the period", sel), inputs])
+
+    def need(what, *vals):
+        return None if all(v is not None for v in vals) else f"needs {what} in the finance file"
+
+    add("Net new ARR", fv(nn, pattern), f"ARR bridge {sel}")
+    losses = b["contraction"] + b["churn"]
+    add("SaaS quick ratio", fmt.format_value((b["new"] + b["expansion"]) / losses, "0.0[0]") if losses
+        else "not defined (no contraction or churn)", f"ARR bridge {sel}")
+    sm_prev = fp.get("sm")
+    miss = need(f"S&M for {prev}", sm_prev) if prev else f"needs the period before {sel}"
+    add("Magic number", "not computed" if miss or not w.get("finance") else
+        (fmt.format_value(nn / sm_prev, "0.00") if sm_prev else "not defined (no S&M)"),
+        (miss or f"net new ARR {sel}; S&M {prev}") if w.get("finance") else "needs a finance file (S&M by period)")
+    gm = f.get("gm")
+    miss = (need(f"S&M for {prev} and gross margin for {sel}", sm_prev, gm) if prev
+            else f"needs the period before {sel}")
+    if not w.get("finance") or miss:
+        val = "not computed"
+    elif nn <= 0:
+        val = "not defined (net new ARR is zero or negative)"
+    else:
+        val = fmt.format_value(sm_prev / (nn * gm / 100) * 12, "0.0") + " months"
+    add("CAC payback", val, (miss or f"S&M {prev}; gross margin {sel}") if w.get("finance")
+        else "needs a finance file (S&M and gross margin)")
+    burn = f.get("burn")
+    miss = need(f"net burn for {sel}", burn)
+    if not w.get("finance") or miss:
+        val = "not computed"
+    elif nn <= 0:
+        val = "not defined (net new ARR is zero or negative)"
+    elif burn <= 0:
+        val = "not burning (net burn is zero or negative)"
+    else:
+        val = fmt.format_value(burn / nn, "0.00") + "x"
+    add("Burn multiple", val, (miss or f"net burn {sel}") if w.get("finance") else "needs a finance file (net burn)")
+    n = PER_YEAR.get(period_word(sel))
+    win = periods[i - n + 1:i + 1] if n and i + 1 >= n else None
+    if not w.get("finance"):
+        val, inputs = "not computed", "needs a finance file (revenue and free cash flow)"
+    elif not win:
+        val, inputs = "not computed", f"needs 12 months of bridge and finance rows to {sel}"
+    else:
+        rev = [fin.get(p, {}).get("revenue") for p in win]
+        fcf = [fin.get(p, {}).get("fcf") for p in win]
+        start = bridge[win[0]]["start"]
+        if any(x is None for x in rev + fcf) or not sum(rev) or not start:
+            val, inputs = "not computed", f"needs revenue and free cash flow for {win[0]} to {sel}"
+        else:
+            score = (b["end"] / start - 1) * 100 + sum(fcf) / sum(rev) * 100
+            val, inputs = fmt.format_value(score, "0.0") + "%", f"ARR {win[0]} start to {sel} end; FCF and revenue " \
+                                                                  f"{win[0]} to {sel}"
+    add("Rule of 40", val, inputs)
+    model["type"] = "table"   # drawn by the table machinery; the numbers are computed here
+    keys = ["metric", "value", "formula", "window", "inputs"]
+    model["data"] = {"cols": keys, "rows": rows}
+    model["table"] = [{"key": "metric", "label": "Metric"}, {"key": "value", "label": "Value"},
+                      {"key": "formula", "label": "Formula (variant used)", "wide": True},
+                      {"key": "window", "label": "Window"}, {"key": "inputs", "label": "Inputs", "wide": True}]
+    shown = [f"{r[0]} {r[1]}" for r in rows
+             if not r[1].startswith(("not computed", "not defined", "not burning"))]
+    line = f"{sel}: " + "; ".join(shown) + "." if shown else ""
+    model["so_what"] = (model["so_what"] + " " + line).strip() if model["so_what"] else line
     return model
 
 
@@ -805,6 +1021,72 @@ def _where(rows, where):
     return [r for r in rows if all(str(r.get(k)) == str(v) for k, v in (where or {}).items())]
 
 
+# ---------------------------------------------------------------- metric windows
+
+WINDOW_SAME = {"ttm": "trailing 12 months", "ltm": "trailing 12 months", "trailing twelve months": "trailing 12 months",
+               "last 12 months": "trailing 12 months", "trailing 12 months": "trailing 12 months",
+               "trailing_12_months": "trailing 12 months", "trailing 4 quarters": "trailing 12 months",
+               "trailing_4": "trailing 12 months", "12 months": "trailing 12 months", "annual": "trailing 12 months",
+               "year": "trailing 12 months", "quarterly": "quarter", "quarter": "quarter", "one quarter": "quarter",
+               "monthly": "month", "month": "month", "point in time": "point in time"}
+RETENTION = re.compile(r"\b(nrr|grr|ndr|net (?:revenue|dollar) retention|gross (?:revenue|dollar) retention|"
+                       r"net (?:revenue|dollar) expansion)\b", re.I)
+
+
+def is_retention(w):
+    return bool(RETENTION.search(" ".join(str(x) for x in (w.get("title"), w.get("value")) if x)
+                                 .replace("_pct", "").replace("_", " ")))
+
+
+def window_key(text):
+    """A window written any of the usual ways, reduced to one key ('trailing 12 months', 'quarter', ...)."""
+    t = re.sub(r"\s+", " ", str(text or "").strip().lower())
+    t = re.sub(r"\s*\(.*\)$", "", t)
+    return WINDOW_SAME.get(t, t) if t else ""
+
+
+def _last_window(base, rel, cache, where, xcol=None):
+    tbl = _read(base, rel, cache)
+    wc = _first_col(tbl, ("window",))
+    if not wc:
+        return ""
+    rows = _where(tbl["rows"], where)
+    if xcol:
+        xc = _first_col(tbl, (xcol,))
+        rows = sorted(rows, key=lambda r: str(r.get(xc))) if xc else rows
+    vals = [str(r.get(wc) or "").strip() for r in rows if str(r.get(wc) or "").strip()]
+    return vals[-1] if vals else ""
+
+
+def kpi_windows(w, base, cache, spec):
+    """(tile window, window in its data, target window): text as written, '' when not stated. A 'window' column in
+    the tile's data is read for NRR/GRR tiles only: in a retention file it describes the retention columns, not
+    the logo counts next to them."""
+    data_w = (_last_window(base, w["data"], cache, w.get("where"), w.get("x"))
+              if w.get("data") and is_retention(w) else "")
+    tg, tgt_w = w.get("target"), w.get("target_window") or ""
+    if not tgt_w and isinstance(tg, dict) and isinstance(tg.get("data"), str):
+        tgt_w = _last_window(base, tg["data"], cache, tg.get("where"))
+    elif not tgt_w and isinstance(tg, str) and tg.startswith("targets."):
+        block = (spec.get("targets") or {}).get(tg[8:])
+        tgt_w = str(block.get("window") or "") if isinstance(block, dict) else ""
+    elif not tgt_w and isinstance(tg, str) and w.get("data"):
+        tgt_w = data_w
+    return str(w.get("window") or ""), data_w, tgt_w
+
+
+def window_errors(w, name, base, cache, spec):
+    tile, data_w, tgt_w = kpi_windows(w, base, cache, spec)
+    errors = []
+    if tile and data_w and window_key(tile) != window_key(data_w):
+        errors.append(f"{name}: the tile says its window is '{tile}' but its data says '{data_w}'")
+    value_w = tile or data_w
+    if w.get("target") is not None and value_w and tgt_w and window_key(value_w) != window_key(tgt_w):
+        errors.append(f"{name}: the value is over '{value_w}' but the target is over '{tgt_w}': compare like with "
+                      "like (restate the value or the target on one window)")
+    return errors
+
+
 def _target(w, base, cache, spec, check_only=False):
     """(target, source) for a KPI: a number, a column of the tile's data, 'targets.<name>' from the spec, or
     {data, where, column, source_column}."""
@@ -891,6 +1173,15 @@ def prepare_kpi(w, model, base, cache, spec):
         share = value / target
         pace = f"{pct_text(w['elapsed'] * 100)} of {word} gone, {pct_text(share * 100)} of target"
         status = "ahead" if share >= w["elapsed"] else "behind"
+    tile_w, data_w, tgt_w = kpi_windows(w, base, cache, spec)
+    window = tile_w or data_w
+    model.setdefault("warnings", [])
+    if not window and is_retention(w):
+        model["warnings"].append(
+            "Window not stated: say whether this is one quarter or trailing 12 months (the usual NRR/GRR window) "
+            "before reading it against a target or a benchmark.")
+    model["opts"].update({"window": window or None, "target_window": tgt_w or None,
+                          "definition": w.get("definition")})
     model["opts"].update({"value": value, "target": target, "gap": gap, "gap_pct": gap_pct, "pace_text": pace,
                           "status": status, "elapsed": w.get("elapsed"), "spark": spark,
                           "target_source": source, "period": w.get("period"), "source": w.get("source"),
@@ -911,7 +1202,7 @@ def _clean(v):
 
 
 PREPARE = {"pacing": prepare_pacing, "arr_bridge": prepare_bridge, "journey": prepare_journey,
-           "stage_durations": prepare_durations, "kpi": prepare_kpi}
+           "stage_durations": prepare_durations, "kpi": prepare_kpi, "board_metrics": prepare_board}
 
 
 def prepare(w, model, base, cache, spec):
@@ -974,8 +1265,11 @@ def kpi_html(m):
         h.append(f'<p class="kpi-pace">{esc(o["pace_text"])}</p>')
     if o.get("detail"):
         h.append(f'<p class="kpi-pace">{esc(o["detail"])}</p>')
+    if o.get("definition"):
+        h.append(f'<p class="kpi-pace">Definition: {esc(o["definition"])}</p>')
     h.append('<div class="kpi-spark" aria-hidden="true"></div>')
-    foot = " · ".join(x for x in (o.get("period"), ("Source: " + o["source"]) if o.get("source") else None) if x)
+    foot = " · ".join(x for x in (o.get("period"), o.get("window"), ("Source: " + o["source"]) if o.get("source")
+                                  else None) if x)
     if foot:
         h.append(f'<p class="kpi-foot">{esc(foot)}</p>')
     if o.get("explains"):

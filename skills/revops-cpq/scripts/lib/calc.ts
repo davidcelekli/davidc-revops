@@ -78,7 +78,7 @@ export function calculate(options: CalcOptions): Record<string, unknown> {
     notes: priced.years[year - 1]!.notes, warnings: priced.warnings,
     rules_skipped: priced.skipped_rules.map((one) => ({ name: one.name, reason: one.reason })),
     approval: options.rules === undefined ? null
-      : approval !== undefined ? { needed: true, discount_percent: approval.discount_percent, shown_percent: approval.shown_percent, max_percent: approval.max_percent, rule: approval.rule, basis: approval.basis }
+      : approval !== undefined ? { needed: true, discount_percent: approval.discount_percent, shown_percent: approval.shown_percent, max_percent: approval.max_percent, rule: approval.rule, basis: approval.basis, ...(approval.approver === undefined ? {} : { approver: approval.approver }) }
       : unchecked.length > 0 ? { needed: null, not_assessed: `the discount limit${unchecked.length === 1 ? "" : "s"} ${unchecked.join(", ")} ${unchecked.length === 1 ? "is" : "are"} dated and was not checked; give --start-on to check ${unchecked.length === 1 ? "it" : "them"}` }
       : { needed: false },
   };

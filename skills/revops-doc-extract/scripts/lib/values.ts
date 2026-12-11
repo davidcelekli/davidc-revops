@@ -270,10 +270,32 @@ export function findDuration(text: string): ValueMatch[] {
     });
 }
 
+/** A month count followed by a term word ("12-month terms", "twelve (12) month renewal periods") is a term, not a notice. */
+const TERM_AFTER = /^[\s'’-]*(?:(?:renewal|subscription|initial|contract|service)\s+)?(?:terms?|periods?|subscriptions?|contracts?|renewals?|agreements?|commitments?)\b/i;
+
+/** A month count is a notice only next to notice wording: right after a notice label, or followed by notice/prior/before. */
+const MONTHS_NOTICE_BEFORE = /(?:^|notice(?:\s+period)?|non-?renewal)\s*(?:[:=\-–]|\bis\b|\bof\b|\bshall be\b|\bwill be\b)?\s*(?:(?:at least|not less than|no less than|a minimum of|minimum of|minimum)\s+)?$/i;
+const MONTHS_NOTICE_AFTER = /^['’]?s?['’]?\s*(?:prior\b|in advance\b|advance\b|before\b|ahead\b|written\b|notice\b|notification\b)/i;
+
+function monthsNotice(text: string, d: Span): boolean {
+  if (d.business || TERM_AFTER.test(text.slice(d.end))) return false;
+  return MONTHS_NOTICE_AFTER.test(text.slice(d.end)) || MONTHS_NOTICE_BEFORE.test(text.slice(Math.max(0, d.start - 60), d.start));
+}
+
+/**
+ * Notice periods: days and weeks (in days, calendar or business), and whole months (unit "months"; notice in months
+ * counts back calendar months, so it is never turned into days). A month count must sit next to notice wording, so a
+ * term length in the same sentence ("the initial term is twelve (12) months") is never read as the notice.
+ */
 export function findDays(text: string): ValueMatch[] {
   return durationMatches(text)
-    .filter((d) => /^(day|week)/.test(d.unit))
+    .filter((d) => /^(day|week)/.test(d.unit) || (/^month/.test(d.unit) && monthsNotice(text, d)))
     .map((d) => {
+      if (d.unit.startsWith("month")) {
+        const mo: ValueMatch = { start: d.start, end: d.end, value: d.n, display: `${d.n} ${d.n === 1 ? "month" : "months"}`, unit: "months" };
+        if (d.ambiguous !== undefined) mo.ambiguous = d.ambiguous;
+        return mo;
+      }
       const days = d.unit.startsWith("week") ? d.n * 7 : d.n;
       const m: ValueMatch = d.business
         ? { start: d.start, end: d.end, value: days, display: `${days} business days`, unit: "business_days" }

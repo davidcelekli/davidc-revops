@@ -16,11 +16,13 @@ Source labels as in `../../revops-icp-scoring/references/method.md`: [research],
   "comm_types": {"email": ["email", "e-mail", "mail"], "call": ["call", "phone", "dial"],
                  "meeting": ["meeting", "demo", "visit", "onsite", "video", "zoom"]},
   "stall_percentile": 75, "stall_min_visits": 10,
-  "silence_days": null, "silence_min_won": 10, "silence_fallback_days": 30
+  "silence_days": null, "silence_min_won": 10, "silence_fallback_days": 30,
+  "acceptance_stage": null, "late_stage": null
 }
 ```
 
-Keys left out keep their defaults. Also `lost_words` (status and stage words read as lost), and the
+Keys left out keep their defaults. Also `lost_words` (status and stage words read as lost),
+`excluded_words` and `unqualified_words` (see Exclusions), `decision_maker_words`, and the
 label keys `columns` and `names` (shared with the pack, `revops_labels.py`). An unknown key or a value
 out of range stops the run with a JSON error naming the key.
 
@@ -28,9 +30,19 @@ out of range stops the run with a JSON error naming the key.
 
 - **Status:** `stage_values` first (exact value, case and spacing ignored), then the status column, then
   the stage name. "won" counts as a whole word (not "not won" or "won't"); lost words: lost, no decision,
-  disqualified, dead, cancelled, not won, won't pursue, unqualified, abandoned; "open", "active", "in
-  progress", "pipeline" are open. "Closed" alone is lost unless the stage says won. Anything else is read
-  as open and counted in the report.
+  dead, cancelled, not won, won't pursue, abandoned; "open", "active", "in progress", "pipeline" are open.
+  "Closed" alone is lost unless the stage says won. Anything else is read as open and counted in the report.
+- **Exclusions, not losses** [company: GitLab's stage design, via the wiki's
+  [opportunity stage definitions](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/opportunity-stage-definitions.md)]: a status or
+  stage with an `excluded_words` word (duplicate, junk, spam, invalid) or an `unqualified_words` word
+  (unqualified, disqualified), or a `stage_values` value mapped to `excluded`, or a loss reason (`loss_reason`,
+  `lost_reason`, `reason`) with an `excluded_words` word, marks a record that was never a deal ("Unqualified -
+  no budget" as a reason stays a loss). It is dropped from every number after the as-of rebuild. A duplicate
+  or junk record is never reopened as open; an unqualified one closed after the as-of date was open then. A won outcome always wins. With `acceptance_stage` set, an unqualified or disqualified deal whose
+  history reached that stage or a later one is a loss instead (GitLab allows Unqualified only before
+  acceptance); a duplicate never is. Without it, every unqualified record is left out [pack default]. The
+  same words and rule as `revops-pipeline-forecast`; `test_conversion.py` pins that both give the same
+  conversion on an export with exclusions. Counts are in `exclusions` in the summary.
 - **Exit stages** (won, lost, closed words, or a `stage_values` won/lost value) are dropped from the stage
   history: they are outcomes, not funnel stages.
 - **Stage order:** `stage_order`, else inferred from the history: each stage scores one point for every
@@ -182,7 +194,42 @@ with enough deals` when the variable could not be tested. A band with n=98 never
   "association, not cause".
 - "Not a finding": `differs` on full life or per week but not on the early window. The report says so, so
   the gap isn't repeated as a result.
+- **Within deal types.** With more than one deal type among the deals, a pooled `differs` on any basis
+  (early window, full life, per week) is tested inside the types; when it doesn't hold there, the verdict
+  itself becomes `explained by deal-type mix` (summary `verdicts`, the `verdict` column of
+  `engagement_vs_outcome.csv` and the report table), never `differs`. An early-window
+  `differs` is a finding only if it also holds inside the types: a Mantel-Haenszel test (continuity
+  corrected) over one 2x2 table per type (high band vs low band, won vs lost), at the same Bonferroni level
+  [research: Mantel and Haenszel 1959]. Otherwise it goes to `type_mix` and the report says "Not a finding:
+  explained by deal-type mix". Expansion deals involve fewer stakeholders (about 5 vs 8) and win far more
+  often than new business, so a pooled contacts gap can be type mix [vendor: Ebsta and Pavilion 2025, via
+  the wiki's [stakeholders per opportunity](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/stakeholders-per-opportunity.md)]. Each
+  finding carries `within_types` and `stratified_p_value`.
 - Contacts with roles: won vs lost medians only. Roles carry no dates, so they can't be put on the window.
+
+## Decision-makers and single-threaded deals
+
+From contact roles and activities [wiki: [single-threaded deals](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/single-threaded-deals.md)]:
+
+- `dm_engaged`: a contact whose role matches `decision_maker_words` (the same list as
+  `revops-pipeline-forecast`) had an activity on the deal. Blank when the deal has no contact roles.
+- `dm_engaged_by_stage2`: that happened before the deal entered its third stage (the end of stage 2), for
+  deals that reached stage 2. The early decision-maker rate is the share of those deals; win rates are
+  given with and without one. Ebsta's data put decision-makers engaged in the first two stages with about
+  55% higher win rates; that is a correlation [vendor], not a threshold here.
+- `single_threaded`: at or past the first late stage (`late_stage`, default the second half of the stage
+  order [pack default]) with one engaged contact or fewer, or no engaged decision-maker. Blank before the
+  late stage. Open single-threaded deals are listed in the findings with a question for the review.
+- "Engaged" is any logged activity with the contact, outbound included. The wiki asks for attended or
+  replied; with direction data that is stricter, and this count can run high [pack default].
+
+## Cycle length (`cycle_length` in the summary)
+
+Only with `acceptance_stage` set: median days from entry to that stage (the created date for a deal with no
+such entry) to close, for won and lost deals apart, overall and by deal type, over the closed deals in the
+window, printed under "Deal journeys". Without it, the Deal journeys table already gives days from created to
+close, so no second number is printed
+[wiki: [sales cycle length](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/sales-cycle-length.md)].
 
 Ideas from retentioneering-tools' gotchas (exposure confound, target leakage, small cells,
 correlation discipline; Apache-2.0) and agency-agents' sales-pipeline-analyst (engagement breadth and

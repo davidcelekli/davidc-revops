@@ -154,8 +154,10 @@ export function valueInText(value: Claim["value"], text: string, type: ValueType
       return { ok: false, why: `no payment term equal to "${asString}" in the quote` };
     }
     const n = typeof value === "number" ? value : Number(asString.replace(/[^\d.+-]/g, ""));
-    const match = found.find((m) => m.value === n);
-    if (match === undefined) return { ok: false, why: `no ${kind} value equal to ${n} in the quote` };
+    // A notice claim written with its unit ("3 months", "30 business days") must match that unit too.
+    const unit = kind !== "days" || typeof value === "number" ? undefined : /\bbusiness|working\b/i.test(asString) ? "business_days" : /\bmonths?\b/i.test(asString) ? "months" : /\b(?:days?|weeks?)\b/i.test(asString) ? "days" : undefined;
+    const match = found.find((m) => m.value === n && (unit === undefined || m.unit === unit));
+    if (match === undefined) return { ok: false, why: `no ${kind} value equal to ${unit === undefined ? n : asString} in the quote` };
     if (match.ambiguous !== undefined) return { ok: false, why: `the value is ambiguous: ${match.ambiguous}` };
     return { ok: true, why: "" };
   }

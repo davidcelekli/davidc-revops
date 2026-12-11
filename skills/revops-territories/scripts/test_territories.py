@@ -413,7 +413,8 @@ class Capacity(unittest.TestCase):
                     "ramp": 1.0} for r in ("R1", "R2")}
 
     def test_gap_and_hires(self):
-        cfg = dict(CFG, expected_attainment=50, ramp_months=0)
+        # hire_lead_months=0 reads each hiring line as a start date (the default 3 is tested in test_wiki_fixes)
+        cfg = dict(CFG, expected_attainment=50, ramp_months=0, hire_lead_months=0)
         c = m.capacity(self.reps(), [], m.Parse(), cfg, dt.date(2026, 1, 1), 2_000_000)
         self.assertEqual(c["attainment"], 0.5)          # 50 read as 50%
         self.assertAlmostEqual(c["capacity"], 1_000_000, delta=1)
@@ -451,7 +452,8 @@ class Capacity(unittest.TestCase):
     def test_attrition_removes_departed_share_and_backfill_ramp(self):
         # 2 reps, 50% a year leave: one departure spread evenly over 12 months; each backfill starts
         # the month its rep leaves and ramps linearly over 12 months. Worked by hand: $353,588 lost.
-        cfg = dict(CFG, expected_attainment=100, ramp_months=12, rep_attrition_pct=50)
+        # backfill_lead_months=0: the backfill starts the month the rep leaves (the default 3 is tested elsewhere)
+        cfg = dict(CFG, expected_attainment=100, ramp_months=12, rep_attrition_pct=50, backfill_lead_months=0)
         c = m.capacity(self.reps(), [], m.Parse(), cfg, dt.date(2026, 1, 1), 3_000_000)
         self.assertEqual(c["attrition"]["expected_departures"], 1.0)
         self.assertAlmostEqual(c["attrition"]["capacity_lost"], 353_588, delta=50)   # whole-day dates
@@ -780,12 +782,26 @@ class EndToEnd(unittest.TestCase):
         d = self.s["data"]
         self.assertEqual((d["duplicate_ids"], d["duplicate_domains"]), (3, 3))
         self.assertGreater(d["potential_proxy_accounts"], 0)
-        self.assertEqual(self.s["capacity"]["status"], "gap")
+        # attainment counts only reps ramped for the whole trailing year (quota-attainment), which lifts the median
+        # and closes the sample's thin gap; reps still ramping in the window are listed instead
+        self.assertEqual(self.s["capacity"]["status"], "covered")
+        self.assertIn("R10", self.s["capacity"]["ramping_in_window"])
+        self.assertNotIn("R10", self.s["capacity"]["trailing_attainment"])
         self.assertIn("R23", self.s["rules_of_engagement"]["leaving_reps"])
         self.assertIn(m.NOT_WORKLOAD, self.report)
         self.assertNotIn("None", self.report)
         self.assertIsNone(re.search(r"\bnan\b|\binf\b", self.report))
         self.assertLessEqual(sum(1 for r in self.s["recommendations"] if r["when"] == "this week"), 3)
+
+    def test_sample_coverage_uses_the_teams_own_win_rate(self):
+        cov = self.s["pipeline_coverage"]
+        self.assertEqual(cov["status"], "assessed")
+        self.assertAlmostEqual(cov["required"], 1 / cov["win_rate"], delta=0.06)
+        self.assertNotIn("3-5x", self.report)
+        for r in self.score.values():
+            if r["pipeline_coverage"] in ("low", "ok"):
+                self.assertEqual(r["pipeline_coverage"] == "low",
+                                 float(r["pipeline_x_remaining_target"]) < float(r["required_coverage"]), r["rep"])
 
     def test_segment_by_changes_peer_groups(self):
         with open(os.path.join(self.out2, "balance_scorecard.csv"), newline="") as fh:

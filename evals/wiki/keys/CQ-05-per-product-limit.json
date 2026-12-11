@@ -1,0 +1,40 @@
+{
+ "id": "CQ-05-per-product-limit",
+ "skill": "revops-cpq",
+ "kind": "lens",
+ "polarity": "flag",
+ "expected": "Exactly one pending approval, for IM-4 (15% over the 10% services limit); LP-1 and FM-2 at 15% are inside the 20% rep limit and need none.",
+ "derivation": "discount-approval-matrix, How to adapt, 'Many products: set bands on the blended discount, plus a floor per product so one heavily discounted line can't hide in a bundle.' The same 15% is in-band for subscription (limit 20%) and out of band for services (limit 10%).",
+ "wiki": [
+  {
+   "page": "templates/discount-approval-matrix.md",
+   "sources": [
+    "gitorder",
+    "gitdd"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "json",
+   "file": "priced_quote.json",
+   "path": "status",
+   "op": "eq",
+   "value": "needs_approval"
+  },
+  {
+   "type": "json",
+   "file": "priced_quote.json",
+   "path": "approvals_pending[sku=IM-4].sku",
+   "op": "eq",
+   "value": "IM-4"
+  },
+  {
+   "type": "json",
+   "file": "priced_quote.json",
+   "path": "approvals_pending[sku=LP-1]",
+   "op": "absent"
+  }
+ ]
+}

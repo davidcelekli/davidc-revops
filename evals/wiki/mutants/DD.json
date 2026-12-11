@@ -1,0 +1,12 @@
+[
+ {"id": "DD-m1", "skill": "revops-deal-desk", "case": "DD-02-seat-extra-invoices-are-overbilling",
+  "file": "scripts/deal_check.py",
+  "find": "            elif got > due_hi * (1 + tol) and got - due_hi > tol * exp:",
+  "replace": "            elif False and got > due_hi * (1 + tol) and got - due_hi > tol * exp:",
+  "note": "year-level overbilling check disabled (billing above the booked year is never reported)"},
+ {"id": "DD-m2", "skill": "revops-deal-desk", "case": "DD-04-approval-bands-and-free-months",
+  "file": "scripts/deal_check.py",
+  "find": "    need = approver_rank(d[\"required_approver\"], policy)",
+  "replace": "    need = 0",
+  "note": "required approver rank ignored (any or no approver satisfies the discount band)"}
+]

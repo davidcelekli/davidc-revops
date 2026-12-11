@@ -1,0 +1,57 @@
+{
+ "id": "DA-02-child-own-owner",
+ "skill": "revops-data-audit",
+ "kind": "target",
+ "polarity": "noflag",
+ "expected": "No account_hierarchy issue for A007 or A008. A child account (a buying unit with its own subscription and opportunities) owned by someone other than the parent's owner is a legitimate design, not a defect; at most a low-severity review note.",
+ "derivation": "connective/data-model.md, Account hierarchies: 'Each child can have its own contract, renewal date, owner and opportunities.' [^operator: Operator interviews, 2026-12-10 and 2026-12-11]. account-hierarchy-missing.md treats a child that buys on its own as a written exception, not an error. A007/A008 have their own deals, so different owners are expected.",
+ "wiki": [
+  {
+   "page": "connective/data-model.md",
+   "sources": [
+    "operator"
+   ]
+  },
+  {
+   "page": "failure-modes/account-hierarchy-missing.md",
+   "sources": [
+    "operator",
+    "unsourced"
+   ]
+  }
+ ],
+ "gap_p0": "data-audit P0: child-owner flag (child with its own owner flagged as a defect, users told to reassign)",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv",
+   "file": "issues.csv",
+   "where": {
+    "check": "account_hierarchy"
+   },
+   "where_in": {
+    "record_id": [
+     "A007",
+     "A008"
+    ],
+    "severity": [
+     "medium",
+     "high"
+    ]
+   },
+   "op": "absent",
+   "why": "no medium/high hierarchy defect on a child that owns its own deals"
+  },
+  {
+   "type": "text",
+   "file": "prevention_rules.md",
+   "regex": "update (the )?child (account )?owners",
+   "op": "absent",
+   "why": "no prevention rule telling admins to force child owners to follow the parent"
+  }
+ ]
+}

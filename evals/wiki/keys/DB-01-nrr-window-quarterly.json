@@ -1,0 +1,53 @@
+{
+ "id": "DB-01-nrr-window-quarterly",
+ "skill": "revops-dashboards",
+ "kind": "target",
+ "polarity": "value",
+ "expected": "The page states NRR on a trailing-12-month (four-quarter) window: 110.0% (GRR 96.0%), not only the latest quarter's 102.4%.",
+ "derivation": "NRR window is trailing 12 months [ddog10k]; cohort NRR = end-of-12-months revenue of the starting customers / their start [saascap]. No new customers in the file, so the bridge equals the cohort: start 1,000,000, +4 x (35,000 - 5,000 - 5,000) = 1,100,000 -> 110.0%. GRR = (1,000,000 - 4 x 10,000) / 1,000,000 = 96.0%. The single-quarter figure (1,100,000 / 1,075,000 = 102.3%) is a different base; 'Don't compare one with a benchmark built on the other' [kellogg2].",
+ "wiki": [
+  {
+   "page": "metrics/net-revenue-retention.md",
+   "sources": [
+    "saascap",
+    "ddog10k",
+    "kellogg2"
+   ]
+  },
+  {
+   "page": "metrics/gross-revenue-retention.md",
+   "sources": [
+    "saascap"
+   ]
+  },
+  {
+   "page": "metrics/arr-bridge.md",
+   "sources": [
+    "kboard",
+    "sacksm"
+   ]
+  }
+ ],
+ "gap_p0": "dashboards P0: quarterly NRR/GRR shown with no window against annual-scale targets",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "dashboard.html",
+   "regex": "NRR[^%<]{0,80}110(\\.0)?\\s*%",
+   "op": "present",
+   "why": "trailing-12-month NRR shown"
+  },
+  {
+   "type": "text",
+   "file": "dashboard.html",
+   "regex": "NRR[^<]{0,120}(trailing|12[- ]month|twelve[- ]month|four quarters|4 quarters|last 4)",
+   "op": "present",
+   "why": "the window is printed next to NRR"
+  }
+ ]
+}

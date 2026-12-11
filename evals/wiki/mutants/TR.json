@@ -1,0 +1,5 @@
+[
+ {"id": "TR-m1", "skill": "revops-territories", "case": "TR-06-overloaded-book", "file": "scripts/territories.py",
+  "find": "\"balance_on\": \"potential\", \"band_pct\": 15,", "replace": "\"balance_on\": \"potential\", \"band_pct\": 1000,",
+  "note": "the +/-15% potential balance band is widened to +/-1000%, so no book is ever out of balance"}
+]

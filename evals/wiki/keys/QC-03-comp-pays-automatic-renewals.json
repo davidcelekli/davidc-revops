@@ -1,0 +1,31 @@
+{
+ "id": "QC-03-comp-pays-automatic-renewals",
+ "skill": "revops-quota-capacity",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "The credit table's automatic-renewal rate (1.0) is flagged: last year 8 automatic renewals worth 480,000 would have paid commission with no seller involvement.",
+ "derivation": "failure-modes/comp-pays-wrong-behaviour.md, What good looks like: 'A written table lists each revenue type ... who is credited and at what rate. Automatic renewals and contracted step-ups pay nothing' [^operator]; Signal: 'Commission is paid on renewals that renew automatically' [^operator][^echai].",
+ "wiki": [
+  {
+   "page": "failure-modes/comp-pays-wrong-behaviour.md",
+   "sources": [
+    "operator",
+    "echai"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "comp_audit.csv",
+   "regex": "(?m)^(?=[^\\n]*auto)(?=[^\\n]*flag)[^\\n]*$",
+   "op": "present"
+  }
+ ]
+}

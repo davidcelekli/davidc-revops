@@ -97,7 +97,7 @@ class Build(unittest.TestCase):
         md = read(self.out, "pack.md")
         self.assertIn("$1.22M", md)          # won so far, coverage.current.won 1,219,100
         self.assertIn("$4.28M", md)          # commit roll-up 4,280,000
-        self.assertIn("102.5%", md)          # NRR 2026-Q4
+        self.assertIn("111.2%", md)          # NRR, trailing 12 months to 2026-11 (cohort)
         self.assertIn("-$102k", md)          # contraction, shown negative so the bridge foots
 
     def test_forecast_range_is_labelled_a_scenario(self):
@@ -335,7 +335,79 @@ class FailClosed(unittest.TestCase):
         out = os.path.join(self.tmp, "o")
         code, _, p = run("--kind", "qbr", "--revenue", rev, "--config", cfg, "--out", out)
         self.assertEqual(code, 0, p.stdout)
-        self.assertIn("Net revenue retention in 2026-Q4: 102.5%", read(out, "pack.md"))
+        self.assertIn("Net revenue retention over the trailing year to 2026-Q4: 111.2%", read(out, "pack.md"))
+
+    # NRR and GRR are trailing 12 months (wiki metrics/net-revenue-retention.md); a quarter's figure printed
+    # against an annual target passed the gate before.
+    def revenue_copy(self, name, edit):
+        rev = os.path.join(self.tmp, name)
+        os.makedirs(rev)
+        for f in os.listdir(SAMPLE):
+            if f.startswith("revenue_"):
+                shutil.copy(os.path.join(SAMPLE, f), os.path.join(rev, f))
+        path = os.path.join(rev, "revenue_retention.csv")
+        with open(path, encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        rows = edit(rows)
+        with open(path, "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+        return rev
+
+    def test_a_quarters_retention_against_a_trailing_target_fails_the_build(self):
+        rev = self.revenue_copy("rev_q", lambda rows: [dict(r, window="quarter") for r in rows])
+        out = os.path.join(self.tmp, "o_q")
+        code, res, p = run("--kind", "board_deck", "--revenue", rev, "--out", out)
+        self.assertEqual(code, 1, p.stdout)
+        self.assertTrue(any(f.startswith("nrr: PARTIAL") and "trailing 12 months" in f for f in res["failures"]),
+                        res["failures"])
+        self.assertFalse(os.path.exists(os.path.join(out, "pack.md")))
+
+    def test_retention_with_no_window_is_left_out_not_compared(self):
+        rev = self.revenue_copy("rev_none", lambda rows: [{k: v for k, v in r.items() if k not in ("window", "window_end")}
+                                                          for r in rows])
+        out = os.path.join(self.tmp, "o_none")
+        code, _, p = run("--kind", "board_deck", "--revenue", rev, "--out", out)
+        self.assertEqual(code, 0, p.stdout)
+        pack = read(out, "pack.md")
+        self.assertNotIn("Net revenue retention", pack.split("<!-- claim-check: stop -->")[0])
+        gaps = json.loads(read(out, "pack_summary.json"))["data_gaps"]
+        self.assertTrue(any("window" in g for g in gaps), gaps)
+
+    def test_definitions_can_agree_a_quarterly_window(self):
+        rev = self.revenue_copy("rev_qq", lambda rows: [dict(r, window="quarter") for r in rows])
+        tp = os.path.join(rev, "revenue_targets.csv")
+        with open(tp, encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        with open(tp, "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows([dict(r, window="quarter") if r["metric"] in ("nrr_pct", "grr_pct") else r for r in rows])
+        defs = os.path.join(self.tmp, "defs.json")
+        with open(defs, "w", encoding="utf-8") as fh:
+            json.dump({"definitions": [{"name": "nrr", "window": "quarter"}, {"name": "grr", "window": "quarter"}]}, fh)
+        out = os.path.join(self.tmp, "o_qq")
+        code, _, p = run("--kind", "board_deck", "--revenue", rev, "--definitions", defs, "--out", out)
+        self.assertEqual(code, 0, p.stdout)
+        self.assertIn("Net revenue retention for 2026-Q4 alone", read(out, "pack.md"))
+        code, _, _ = run("--kind", "board_deck", "--revenue", rev, "--out", os.path.join(self.tmp, "o_qq2"))
+        self.assertEqual(code, 1)
+
+    def test_retention_period_labels_are_read_like_the_checker_reads_them(self):
+        rev = self.revenue_copy("rev_lbl", lambda rows: [dict(r, quarter=f"Q{r['quarter'][-1]} {r['quarter'][:4]}")
+                                                         for r in rows])
+        out = os.path.join(self.tmp, "o_lbl")   # the period comes from the pipeline as 2026-Q4
+        code, _, p = run("--kind", "board_deck", "--pipeline", os.path.join(EX, "pipeline-forecast"), "--revenue", rev,
+                         "--out", out)
+        self.assertEqual(code, 0, p.stdout)
+        self.assertIn("Net revenue retention over the trailing year to", read(out, "pack.md"))
+
+    def test_matching_windows_print_the_window(self):
+        out = os.path.join(self.tmp, "o_ok")
+        code, _, p = run("--kind", "board_deck", "--revenue", SAMPLE, "--out", out)
+        self.assertEqual(code, 0, p.stdout)
+        self.assertIn("Net revenue retention over the trailing year to 2026-Q4", read(out, "pack.md"))
 
     def test_root_must_contain_every_input(self):
         code, res, _ = run("--kind", "qbr", "--pipeline", os.path.join(EX, "pipeline-forecast"),

@@ -1,0 +1,41 @@
+{
+ "id": "QC-02-lens-quota-to-ote-by-segment",
+ "skill": "revops-quota-capacity",
+ "kind": "lens",
+ "polarity": "flag",
+ "expected": "E01 and E02 (enterprise, 600,000 / 200,000 = 3.0x) are flagged below the 4-5x enterprise band; S01 and S02 (SMB, 3.0x) are inside the about-3x SMB band and are not flagged; M01 (4.5x) is fine.",
+ "derivation": "metrics/quota-to-ote-ratio.md, What good looks like: 'The ratio rises with deal size: about 3x for SMB and 4-5x for mid-market and enterprise in one practitioner's rule' [^lemkin: Lemkin, '8 top tips to building your very first sales comp plan']; survey median 4.6 [^bridgeae].",
+ "wiki": [
+  {
+   "page": "metrics/quota-to-ote-ratio.md",
+   "sources": [
+    "lemkin",
+    "bridgeae"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "json",
+   "file": "quota_capacity_summary.json",
+   "path": "findings",
+   "op": "contains",
+   "value": "E01",
+   "why": "enterprise rep at 3x flagged"
+  },
+  {
+   "type": "json",
+   "file": "quota_capacity_summary.json",
+   "path": "findings",
+   "op": "not_contains",
+   "value": "S01",
+   "why": "SMB rep at 3x not flagged"
+  }
+ ]
+}

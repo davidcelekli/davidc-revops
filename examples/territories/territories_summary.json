@@ -26,10 +26,9 @@
     "cv_rebalance": 0.3,
     "max_min": 1.5,
     "min_peer_reps": 10,
-    "pipeline_coverage": [
-      3,
-      5
-    ],
+    "coverage_min_deals": 20,
+    "coverage_value_min_share": 90,
+    "period_start": null,
     "disruption_accounts_pct": 10,
     "disruption_potential_pct": 10,
     "large_arr": 50000,
@@ -58,6 +57,19 @@
     "seed": 1,
     "named_min_companies": 20,
     "ramp_months": 6.2,
+    "ramp_months_by_role": {
+      "SDR": 3.0,
+      "BDR": 3.0
+    },
+    "quota_roles": [
+      "AE",
+      "AM"
+    ],
+    "hire_lead_months": 3,
+    "backfill_lead_months": 3,
+    "idle_days": null,
+    "round_robin_max_reps": 5,
+    "pricing_model": null,
     "expected_attainment": null,
     "target": null,
     "rep_attrition_pct": 0,
@@ -65,6 +77,10 @@
     "quota_ote_range": [
       4,
       5
+    ],
+    "quota_ote_range_smb": [
+      2.5,
+      3.5
     ],
     "small_sample": 30,
     "currency": null,
@@ -129,7 +145,9 @@
     "history_rows_unmatched": 0,
     "closed_deals": 1517,
     "churned_companies": 29,
-    "not_assessed": []
+    "not_assessed": [
+      "idle owned accounts (no last activity date column)"
+    ]
   },
   "segments": {
     "primary": "size_band",
@@ -5260,6 +5278,12 @@
     "target": 30000000.0,
     "reps_active": 22,
     "reps_with_quota": 22,
+    "quota_roles": [
+      "AE",
+      "AM"
+    ],
+    "roles_excluded": [],
+    "roles_unknown_counted": [],
     "reference": {
       "reps_at_quota": "48% (Bridge Group 2026)",
       "median_saas_quota": 875000,
@@ -5363,74 +5387,129 @@
       "R04": 0.939,
       "R05": 1.448,
       "R06": 0.981,
-      "R07": 0.853,
       "R08": 1.633,
-      "R09": 0.458,
       "R11": 1.568,
-      "R12": 1.036,
       "R13": 1.251,
       "R14": 0.814,
       "R15": 0.725,
-      "R16": 1.509,
       "R17": 1.027,
       "R18": 0.573,
       "R19": 0.843,
       "R20": 0.918,
-      "R21": 0.451,
       "R22": 0.56
     },
-    "attainment": 0.939,
-    "attainment_source": "trailing 12 months, median of ramped reps",
+    "ramping_in_window": [
+      "R07",
+      "R09",
+      "R10",
+      "R12",
+      "R16",
+      "R21"
+    ],
+    "attainment": 0.96,
+    "attainment_source": "trailing 12 months, median of reps ramped for the whole window",
     "attrition": {
       "rate": 0,
       "source": "none assumed (user input, default 0)",
       "expected_departures": 0,
       "backfills": 0,
-      "capacity_lost": 0.0
+      "capacity_lost": 0.0,
+      "loss_per_departure": 447487.0,
+      "backfill_lead_months": 3
     },
-    "gross_capacity": 29429650.0,
-    "capacity": 29429650.0,
+    "gross_capacity": 30093339.0,
+    "capacity": 30093339.0,
     "quota_to_ote": 4.62,
+    "quota_to_ote_outside": [
+      {
+        "rep": "R17",
+        "segment": "Startups",
+        "ratio": 4.09,
+        "band": [
+          2.5,
+          3.5
+        ]
+      },
+      {
+        "rep": "R18",
+        "segment": "Startups",
+        "ratio": 4.09,
+        "band": [
+          2.5,
+          3.5
+        ]
+      },
+      {
+        "rep": "R19",
+        "segment": "Startups",
+        "ratio": 4.09,
+        "band": [
+          2.5,
+          3.5
+        ]
+      },
+      {
+        "rep": "R20",
+        "segment": "Startups",
+        "ratio": 4.09,
+        "band": [
+          2.5,
+          3.5
+        ]
+      },
+      {
+        "rep": "R21",
+        "segment": "Startups",
+        "ratio": 4.09,
+        "band": [
+          2.5,
+          3.5
+        ]
+      },
+      {
+        "rep": "R22",
+        "segment": "Startups",
+        "ratio": 4.09,
+        "band": [
+          2.5,
+          3.5
+        ]
+      }
+    ],
     "median_quota": 1200000.0,
     "quota_to_target": 1.05,
     "quota_shortfall": false,
-    "gap": 570350.0,
+    "gap": -93339.0,
+    "hire_lead_months": 3,
     "max_plausible_hires": 66,
-    "hires": [
-      {
-        "start": "beginning of the plan year",
-        "contribution_each": 834190.0,
-        "hires_for_gap": 1,
-        "backfills": 0,
-        "hires_needed": 1,
-        "exceeds_team_multiple": false
-      },
-      {
-        "start": "beginning of Q2",
-        "contribution_each": 553112.0,
-        "hires_for_gap": 2,
-        "backfills": 0,
-        "hires_needed": 2,
-        "exceeds_team_multiple": false
-      },
-      {
-        "start": "beginning of Q3",
-        "contribution_each": 273029.0,
-        "hires_for_gap": 3,
-        "backfills": 0,
-        "hires_needed": 3,
-        "exceeds_team_multiple": false
-      },
-      {
-        "start": "beginning of Q4",
-        "contribution_each": 69128.0,
-        "hires_for_gap": 9,
-        "backfills": 0,
-        "hires_needed": 9,
-        "exceeds_team_multiple": false
-      }
+    "hires": [],
+    "status": "covered"
+  },
+  "pipeline_coverage": {
+    "closed_deals": 800,
+    "won_deals": 197,
+    "min_deals": 20,
+    "required": 4.1,
+    "win_rate": 0.245,
+    "basis": "value win rate (won amount / closed amount, 800 closed deals)",
+    "count_win_rate": 0.246,
+    "value_win_rate": 0.245,
+    "median_won_cycle_days": 74.0,
+    "notes": [],
+    "status": "assessed",
+    "period": [
+      "2026-12-01",
+      "2027-12-01"
     ],
-    "status": "gap"
+    "period_source": "the next 12 months from the as-of date"
+  },
+  "idle_owned_accounts": {
+    "status": "not assessed (no last activity date column)"
+  },
+  "early_stage": {
+    "quota_reps": 22,
+    "territories_may_be_premature": false,
+    "round_robin_max_reps": 5
   },
   "rules_of_engagement": {
     "multinational_companies": 14,
@@ -5513,15 +5592,6 @@
     },
     {
       "when": "this quarter",
-      "what": "Hire 1 rep starting at the beginning of the plan year (or 2 if they start at the beginning of Q2)",
-      "why": "capacity $29,429,650 vs target $30,000,000: a gap of $570,350",
-      "measure": "capacity vs target each quarter",
-      "owner": "sales leader and finance",
-      "effort": "L",
-      "decision": true
-    },
-    {
-      "when": "this quarter",
       "what": "Fill use_case and company_type from each company's website (labelled inferred)",
       "why": "these dimensions can't be judged at their current coverage",
       "measure": "field coverage",
@@ -5530,9 +5600,9 @@
     },
     {
       "when": "this quarter",
-      "what": "Review pipeline generation for the 11 reps under 3x pipeline to quota",
-      "why": "R01, R06, R07, R08, R09, R17... are below 3x",
-      "measure": "pipeline / quota per rep",
+      "what": "Review pipeline generation for the 20 reps under 4.1x pipeline to remaining target",
+      "why": "R13, R14, R15, R16, R01, R02... hold less open pipeline than 4.1x what they still have to close; 4.1x is 1 / your 24.5% win rate over the last 12 months (value win rate (won amount / closed amount, 800 closed deals)). Clean stale deals first, then check",
+      "measure": "pipeline / remaining target per rep",
       "owner": "sales leader",
       "effort": "M"
     }

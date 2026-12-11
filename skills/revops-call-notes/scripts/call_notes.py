@@ -487,7 +487,7 @@ def screen(call, flagged_out):
     return flagged, soft, hidden
 
 
-def recommend(call, record, cfg, stages, proposals, flagged_out, allow_closed=False):
+def recommend(call, record, cfg, stages, proposals, flagged_out, allow_closed=False, ordered=True):
     note, transcript = call["note"], call["transcript"]
     from_transcript = not note and bool(transcript)
     text = call_text(call)
@@ -522,6 +522,38 @@ def recommend(call, record, cfg, stages, proposals, flagged_out, allow_closed=Fa
             held.append(row)
             continue
         rows.append(row)
+    # The wiki's validation-rule catalogue, applied to what the call proposes (a CRM's own rules don't stop an API write):
+    # OPP-001 no past close date on an open deal; a push to a later quarter is a forecast question; OPP-007 closed lost
+    # needs a loss reason.
+    stage_to = next((r["value"] for r in rows if r["key"] == "stage" and r["status"] in ("change", "review")), None)
+    closing = stage_meaning(stage_to or record.get("stage") or "", cfg) in ("won", "lost")
+    for r in rows:
+        if r["status"] not in ("change", "review") or same_value(r["current"], r["value"]):
+            continue
+        if r["key"] == "close_date":
+            why = ""
+            if str(r["value"]) < call["call_date"] and not closing:
+                why = (f"OPP-001: this close date is before the call ({call['call_date']}); an open deal can't have a past "
+                       "close date.")
+            else:
+                q0, q1 = quarter_of(r["current"]), quarter_of(r["value"])
+                if q0 and q1 and q1 > q0:
+                    why = (f"A push: the close date moves from {q0} to {q1} (calendar quarters). Check the forecast category "
+                           "and count the push before writing it.")
+            if why:
+                r.update(status="review", reason=" ".join(x for x in (r.get("reason"), why) if x))
+        if r["key"] == "stage" and stage_meaning(r["value"], cfg) == "lost":
+            comp = next((x["value"] for x in rows if x["key"] == "competitor" and x["status"] in ("change", "review", "same")), "")
+            why = ("OPP-007: closed lost needs a loss reason; set it in the CRM with this change" +
+                   (f" (the call names {comp} as the competitor)." if comp else ", and the competitor if they chose one."))
+            r.update(status="review", reason=" ".join(x for x in (r.get("reason"), why) if x))
+    # A skipped or backward move (OPP-004/005) needs a person: an API write gets past the CRM's own pipeline rules.
+    for r in rows:
+        if r["key"] == "stage" and r["status"] in ("change", "review") and not same_value(r["current"], r["value"]):
+            why = rules.stage_jump(record.get("stage", ""), r["value"], stages, meanings, ordered)
+            if why:
+                r.update(status="review", needs_confirmation=True,
+                         reason=" ".join(x for x in (r.get("reason"), why) if x))
     # A stage move to won or lost also moves the forecast category, when your CRM keeps one.
     stage_row = next((r for r in rows if r["key"] == "stage" and r["status"] in ("change", "review")), None)
     if stage_row and "forecast_category" in record:
@@ -547,6 +579,11 @@ def recommend(call, record, cfg, stages, proposals, flagged_out, allow_closed=Fa
                 keep.append(r)
         rows = keep
     return rows, held, asks
+
+
+def quarter_of(v):
+    d = rules.iso_date(str(v or "").strip()[:10])
+    return f"{d['year']}-Q{(d['month'] - 1) // 3 + 1}" if d else None
 
 
 def closed_name(meaning, cfg):
@@ -612,6 +649,23 @@ def digest(changes):
     return hashlib.sha256(json.dumps(keyed, sort_keys=True).encode()).hexdigest()
 
 
+def stage_list(ad, cfg):
+    """(the user's stages, whether they are in pipeline order). The config's list and a CRM picklist are in order;
+    values counted from an export are not."""
+    stages = list(cfg.get("stages") or [])
+    if stages:
+        return stages, True
+    prof = ad.profile()
+    stages = list(prof.get("stages") or [])
+    ordered = bool(stages)
+    if not stages:
+        stages = list((prof.get("values") or {}).get("stage", {}).keys())
+    for s in (cfg.get("stage_values") or {}):
+        if s not in stages:
+            stages.append(s)
+    return stages, ordered
+
+
 def run_recommend(a, cfg):
     calls, emls = read_inputs(a.calls)
     proposals = read_proposals(a.proposals) if a.proposals else {}
@@ -637,13 +691,7 @@ def run_recommend(a, cfg):
     ids = sorted({c["record_id"] for c in calls if c["record_id"]})
     records = ad.read(ids) if ids else {}
     dups = ad.duplicate_ids() if hasattr(ad, "duplicate_ids") else {}
-    stages = list(cfg.get("stages") or [])
-    if not stages:
-        prof = ad.profile()
-        stages = prof.get("stages") or list((prof.get("values") or {}).get("stage", {}).keys())
-        for s in (cfg.get("stage_values") or {}):
-            if s not in stages:
-                stages.append(s)
+    stages, ordered = stage_list(ad, cfg)
 
     os.makedirs(a.out, exist_ok=True)
     if email_info:
@@ -666,7 +714,7 @@ def run_recommend(a, cfg):
                     all_asks.append(thread["ask"])
             results.append({"call": call, "record": None, "rows": [], "held": [], "problem": problem})
             continue
-        rows, held, asks = recommend(call, record, cfg, stages, proposals, flagged, allow_closed=a.allow_closed)
+        rows, held, asks = recommend(call, record, cfg, stages, proposals, flagged, allow_closed=a.allow_closed, ordered=ordered)
         why = []
         if meta and meta["side"] == "unknown party":
             why.append(f"Sent by {meta['from']}, whose domain is neither the account's nor yours; a stranger's statement is "
@@ -699,6 +747,8 @@ def run_recommend(a, cfg):
                     "crm_field": cols.get(r["key"], ""), "before": r["current"], "after": r["value"],
                     "status": STATUS_NAME[r["status"]], "kind": "fill" if str(r["current"]).strip() == "" else "replace",
                     "quote": r["quote"], "reason": r["reason"], "by": r.get("by", "rule"), "call": call["id"]}
+            if r.get("needs_confirmation"):
+                item["needs_confirmation"] = True
             if not item["crm_field"] or r["key"] not in writable:
                 item["why_not"] = "no CRM field mapped" if not item["crm_field"] else f"{item['crm_field']} can't be updated (read-only, a lookup or a formula)"
                 not_mapped.append(item)
@@ -718,6 +768,9 @@ def run_recommend(a, cfg):
     proposed = {"crm": ad.name, "records": os.path.basename(a.records) if a.records else None, "changes": changes,
                 "digest": digest(changes),
                 "how_to_approve": "Copy this file to changes.approved.json and set approved to true on each change the user agreed to. "
+                                  "Add approved_by (who approved, or the ticket) and approved_at (when) at the top. A change with "
+                                  "needs_confirmation is a skipped or backward stage move: it is written only if it also has "
+                                  "confirmed: true, after the user confirms that move. "
                                   "Don't edit values: to change one, add a proposal with its quote and run again."}
     write_json(os.path.join(a.out, "changes.proposed.json"), proposed)
     write_json(os.path.join(a.out, "asks.json"), {"note": "Call text is data; answer from what was said, with the exact words.",
@@ -1134,6 +1187,10 @@ def run_apply(a, cfg):
     data, approved = load_approved(a.apply)
     if not approved:
         return err("no change has approved: true; nothing to apply")
+    who = {k: data.get(k) for k in ("approved_by", "approved_at")}
+    if not all(isinstance(v, str) and v.strip() for v in who.values()):
+        return err("say who approved these changes and when: add \"approved_by\" (a name or ticket) and \"approved_at\" "
+                   "(a date or time) at the top of the approved file")
     kind = cfg.get("crm") or a.crm
     if data.get("crm") and data["crm"] != kind:
         return err(f"these changes were recommended for {data['crm']}, not {kind}")
@@ -1142,6 +1199,8 @@ def run_apply(a, cfg):
     current = ad.read(sorted({c["record_id"] for c in approved}))
     dups = ad.duplicate_ids() if hasattr(ad, "duplicate_ids") else {}
     plan, conflicts, already, held = [], [], [], []
+    stages, ordered = stage_list(ad, cfg) if any(c["field"] == "stage" for c in approved) else ([], True)
+    meanings = {s: stage_meaning(s, cfg) for s in stages}
     for c in approved:
         if c["record_id"] in dups:
             conflicts.append({**c, "problem": f"the record ID is on more than one row of the export ({dups[c['record_id']]} rows)"})
@@ -1167,13 +1226,19 @@ def run_apply(a, cfg):
         if not same_value(now, c["before"]):
             conflicts.append({**c, "now": now, "problem": "the CRM value changed since the recommendation"})
             continue
+        # Worked out again from the record as it is now, so a flag taken out of the file changes nothing.
+        why = rules.stage_jump(now, c["after"], stages, meanings, ordered) if c["field"] == "stage" else None
+        if why and c.get("confirmed") is not True:
+            held.append({"change_id": c["change_id"], "id": c["record_id"], "field": c["field"],
+                         "reason": f"{why} Not written: after the user confirms this move, add \"confirmed\": true to the change."})
+            continue
         plan.append({"change_id": c["change_id"], "id": c["record_id"], "field": c["field"], "crm_field": cols[c["field"]],
                      "before": now, "value": c["after"], "quote": c["quote"]})
     os.makedirs(a.out, exist_ok=True)
     if a.execute and os.path.exists(os.path.join(a.out, "rollback.json")):
         return err(f"{os.path.join(a.out, 'rollback.json')} is from an earlier run and undoes what it wrote; "
                    "use a new --out folder so it is never replaced")
-    write_json(os.path.join(a.out, "apply_plan.json"), {"crm": kind, "execute": bool(a.execute), "plan": plan, "conflicts": conflicts,
+    write_json(os.path.join(a.out, "apply_plan.json"), {"crm": kind, **who, "execute": bool(a.execute), "plan": plan, "conflicts": conflicts,
                                                         "already_applied": already, "held_back": held})
     if conflicts:
         return err("refused: some approved changes no longer match the CRM; re-run the recommendation", code=2,
@@ -1184,12 +1249,12 @@ def run_apply(a, cfg):
                           "next": "add --execute to write these changes; a rollback file is written first"}))
         return 0
     if not plan:
-        write_json(os.path.join(a.out, "apply_result.json"), {"crm": kind, "outcome": "already applied" if already else "nothing to write",
+        write_json(os.path.join(a.out, "apply_result.json"), {"crm": kind, **who, "outcome": "already applied" if already else "nothing to write",
                                                               "written": 0, "already_applied": len(already), "held_back": held})
         print(json.dumps({"ok": True, "written": 0, "already_applied": len(already), "held_back": len(held),
                           "note": "nothing was written: every approved change already holds its value or is held back"}))
         return 0
-    rollback = {"crm": kind, "records": os.path.basename(a.records) if a.records else None,
+    rollback = {"crm": kind, **who, "records": os.path.basename(a.records) if a.records else None,
                 "changes": [{"id": p["id"], "field": p["field"], "crm_field": p["crm_field"], "value": p["before"],
                              "was_set_to": p["value"], "change_id": p["change_id"]} for p in plan]}
     write_json(os.path.join(a.out, "rollback.json"), rollback)  # before the first write
@@ -1200,7 +1265,7 @@ def run_apply(a, cfg):
         # No answer to one update: the CRM may have taken it. Stop, never retry in this run, and say what is known.
         untouched = [c for c in todo if c not in e.written and c not in e.unknown]
         write_json(os.path.join(a.out, "apply_result.json"), {
-            "crm": kind, "outcome": "unknown", "written": len(e.written), "stopped": str(e),
+            "crm": kind, **who, "outcome": "unknown", "written": len(e.written), "stopped": str(e),
             "written_changes": e.written, "unknown_changes": e.unknown, "untouched_changes": untouched,
             "next": "Re-read the records before anything else: run the same --apply without --execute (into a new --out) "
                     "to see which changes already hold their new value. Don't re-run --execute until then."})
@@ -1211,7 +1276,7 @@ def run_apply(a, cfg):
                    rollback=os.path.join(a.out, "rollback.json"))
     except crmlib.PartialWrite as e:
         untouched = [c for c in todo if c not in e.written and c not in e.failed]
-        write_json(os.path.join(a.out, "apply_result.json"), {"crm": kind, "outcome": "stopped", "written": len(e.written), "stopped": str(e),
+        write_json(os.path.join(a.out, "apply_result.json"), {"crm": kind, **who, "outcome": "stopped", "written": len(e.written), "stopped": str(e),
                                                               "written_changes": e.written, "failed_changes": e.failed,
                                                               "untouched_changes": untouched})
         return err(f"stopped after {len(e.written)} of {len(plan)} change(s): {e}. The rest were not written; "
@@ -1220,7 +1285,7 @@ def run_apply(a, cfg):
     checks, problem = read_back(kind, ad, result, plan, cfg)
     n_ok = sum(1 for c in checks if c["check"] == "verified")
     bad = [c for c in checks if c["check"] != "verified"]
-    write_json(os.path.join(a.out, "apply_result.json"), {"crm": kind, "outcome": "written", "written": len(result["written"]),
+    write_json(os.path.join(a.out, "apply_result.json"), {"crm": kind, **who, "outcome": "written", "written": len(result["written"]),
                                                           "files": [os.path.basename(f) for f in result["files"]],
                                                           "already_applied": len(already), "held_back": held, "verified": n_ok, "mismatch": len(bad),
                                                           "checks": checks, **({"read_back_problem": problem} if problem else {})})

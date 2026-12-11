@@ -10,6 +10,8 @@ Data as of 2026-11-30. Fiscal year starts in month 1. Current quarter 2026-Q4 (2
 - No currency stated (no currency column, sign or --currency): amounts are shown with $.
 - Dates run from 2024-10-01 to 2027-08-28.
 - Closed history: 8 quarter(s) with closed deals before 2026-Q4; 736 deals closed in the 4-quarter window (2025-Q4 to 2026-Q3).
+- Deal type: not assessed (no deal type column). Win rate, coverage and the forecast blend new business, expansion and renewal, which close at very different rates; add a type column to split them.
+- Stage values read as open: Contract sent (33), Demo scheduled (22), Discovery (18), Negotiation (25), Proposal sent (22), Qualified (17). If any of these is really closed, add it to lost_stage_words or excluded_stage_words.
 - 97 same-day stage changes were put in funnel order (the file can't say which came first).
 - CRM probability column read as percentages.
 - Stage order: Discovery, Qualified, Demo scheduled, Proposal sent, Security review, Negotiation, Contract sent (inferred from stage history).
@@ -83,6 +85,8 @@ Open coverage = open pipeline / target. Won + open coverage = (won so far + open
 
 Target coverage applies to the pipeline at week 3 of a quarter, so the gap is shown for the current quarter only up to day 20. Pipeline created in the first weeks of 2027-Q1 still counts toward its week-3 coverage.
 
+2026-Q4: $577,100 of the open pipeline has had no activity in 30 days. Without it, open coverage is 1.5x.
+
 By rep, open coverage, 2026-Q4: R01 0.3x (met); R02 1.5x; R03 0.7x; R04 2.8x; R05 2.9x; R06 2.7x; R07 0.7x; R08 1.8x.
 
 By rep, open coverage, 2027-Q1: R01 0.6x; R02 0.0x; R03 0.1x; R04 0.3x; R05 0.6x; R06 0.1x; R07 1.3x; R08 0.1x.
@@ -143,8 +147,8 @@ Net new pipeline (created minus lost in the quarter; wins are conversion, not re
 
 - Aging (days in current stage vs the stage median from 10+ completed visits, by segment where it has 10+): 23 open deals at 2x the median or more, 9 more at 1.5x.
 - Time to win (Kaplan-Meier: 150 won deals closed in the window, plus 137 open deals counted as not won yet at their age today; lost deals left out): median 89 days, P75 136 days (n=287). The won-only median is 57 days. The won-only median runs short, because deals that have waited a long time are not in it; this one runs long to the extent today's open deals will be lost. The aging cutoffs still use completed visits; the stage table shows both.
-- Slippage (dated: snapshots and close-date history; push count and first close date for deals without history (approximate)): 8 open deals pushed 3+ weeks or out of the quarter (8 out of the quarter); 8 pushed 3+ times.
-- In your closed history, pushed deals won 20% (95% CI 15%-27%, n=154) vs 20% for the rest (95% CI 17%-24%, n=582): no clear difference in your data (two-proportion test, p=0.93; a difference counts at p<0.05).
+- Slippage (dated: snapshots and close-date history; push count and first close date for deals without history (approximate)): 8 open deals pushed 30+ days, into a later month or out of the quarter (8 out of the quarter); 8 pushed 3+ times.
+- In your closed history, pushed deals won 20% (95% CI 15%-26%, n=219) vs 21% for the rest (95% CI 17%-24%, n=517): no clear difference in your data (two-proportion test, p=0.90; a difference counts at p<0.05).
 - 69% of close-date pushes (811 of 1168) have no reason in the close-date history.
 
 Waterfall for 2026-Q4, 2026-10-05 to 2026-11-30 (deals created and closed inside the period count in New and in Won or Lost):
@@ -164,15 +168,14 @@ Waterfall for 2026-Q4, 2026-10-05 to 2026-11-30 (deals created and closed inside
 | rep roll-up: best case | $5,645,900 | 81 | closed won + Commit + Best case (cumulative) |
 | rep call | $4,191,700 | - | sum of each rep's latest call for the period |
 | stage-weighted | $4,652,746 | 92 | closed won + each open deal x its stage's historical win probability (from your stage history) |
-| category-weighted | $3,956,154 | 92 | closed won + each open deal x its forecast category's historical close rate |
+| category-weighted | $5,161,379 | 92 | closed won + each open deal x its forecast category's historical close rate |
 | historical conversion | $2,313,647 | 92 | closed won + open pipeline x the share of open pipeline at the same point in 4 past quarter(s) that closed won that quarter |
 | simulated (P50) | $4,661,900 | 92 | closed won + 10,000 seeded runs (seed 7) in which each open deal wins with its stage's historical win probability; P10 $4,237,900, P90 $5,067,000; not back-tested; not in the point estimate |
 
 - Range: **$4,280,000** (commit) to **$5,645,900** (best case).
-- Point estimate: **$3,956,154**, the median of 3 model method(s); they span $2,313,647 to $4,652,746. Rates come from 736 deals closed in 2025-Q4 to 2026-Q3.
-- The model point is **below the commit roll-up**. The models and the reps disagree; that gap is the forecast conversation for this quarter, deal by deal, before either number is sent up.
+- Point estimate: **$4,652,746**, the median of 3 model method(s); they span $2,313,647 to $5,161,379. Rates come from 736 deals closed in 2025-Q4 to 2026-Q3.
 - Simulated range: P10 **$4,237,900**, P50 $4,661,900, P90 **$5,067,000** (10,000 runs, seed 7; each open deal wins with its stage's historical win probability). It assumes every open deal either wins in the period or not at all, so it ignores slippage and runs high late in a quarter. Not back-tested: the skill has no back-test yet, so treat P10-P90 as the spread the rates imply, not a calibrated interval. It is not part of the point estimate.
-- The rep call is $235,546 above the model point.
+- The rep call is $461,046 below the model point.
 - Commit deals driving the gap (expected shortfall = amount x (1 - stage win probability)): OP01555 Account 630 $100,788 of $227,000 at Proposal sent (56%); OP01619 Account 396 $46,494 of $212,300 at Negotiation (78%); OP01567 Account 119 $41,273 of $69,600 at Demo scheduled (41%); OP01559 Account 399 $41,019 of $187,300 at Negotiation (78%); OP01540 Account 563 $39,464 of $180,200 at Negotiation (78%).
 
 ### 2027-Q1 (next)
@@ -184,38 +187,39 @@ Waterfall for 2026-Q4, 2026-10-05 to 2026-11-30 (deals created and closed inside
 | rep roll-up: best case | $559,900 | 10 | closed won + Commit + Best case (cumulative) |
 | rep call | not assessed | - | - |
 | stage-weighted | $533,812 | 20 | closed won + each open deal x its stage's historical win probability (from your stage history) |
-| category-weighted | $265,451 | 20 | closed won + each open deal x its forecast category's historical close rate |
+| category-weighted | $541,251 | 20 | closed won + each open deal x its forecast category's historical close rate |
 | historical conversion | $273,215 | 20 | closed won + open pipeline x the share of open pipeline at the same point in 4 past quarter(s) that closed won that quarter |
 | simulated (P50) | $532,600 | 20 | closed won + 10,000 seeded runs (seed 7) in which each open deal wins with its stage's historical win probability; P10 $273,100, P90 $783,400; not back-tested; not in the point estimate |
 
 - Range: **$135,400** (commit) to **$559,900** (best case).
-- Point estimate: **$273,215**, the median of 3 model method(s); they span $265,451 to $533,812. Rates come from 736 deals closed in 2025-Q4 to 2026-Q3.
+- Point estimate: **$533,812**, the median of 3 model method(s); they span $273,215 to $541,251. Rates come from 736 deals closed in 2025-Q4 to 2026-Q3.
 - Simulated range: P10 **$273,100**, P50 $532,600, P90 **$783,400** (10,000 runs, seed 7; each open deal wins with its stage's historical win probability). It assumes every open deal either wins in the period or not at all, so it ignores slippage and runs high late in a quarter. Not back-tested: the skill has no back-test yet, so treat P10-P90 as the spread the rates imply, not a calibrated interval. It is not part of the point estimate.
 
 ## Commit quality
 
-- Commit deals closed at **72%** (95% CI 64%-78%, n=145; category at last snapshot before close). Below the 90% a commit should close at.
-- By rep (10+ closed commit deals): R01 46% (95% CI 21%-72%, n=11; small sample), R02 70% (95% CI 48%-85%, n=20; small sample), R03 71% (95% CI 50%-86%, n=21; small sample), R04 60% (95% CI 31%-83%, n=10; small sample), R05 71% (95% CI 51%-85%, n=24; small sample), R06 74% (95% CI 51%-88%, n=19; small sample), R07 80% (95% CI 58%-92%, n=20; small sample), R08 85% (95% CI 64%-95%, n=20; small sample).
-- Close rate by category: best case 40% (95% CI 31%-49%, n=116), commit 72% (95% CI 64%-78%, n=145), pipeline 0% (95% CI 0%-1%, n=475).
+- Commit deals closed at **96%** (95% CI 85%-99%, n=45; commit at the week-3 snapshot of 4 past quarter(s), won by quarter end; 0 pushed past the quarter and 2 lost count as slips). At or above the 90% goal.
+- Close rate by category: best case 67% (95% CI 48%-81%, n=27; small sample), commit 96% (95% CI 85%-99%, n=45), pipeline 19% (95% CI 14%-25%, n=208).
 
 ## Deal risks
 
-89 open deals ($4,781,000) have at least one risk reason. Full list with a review question per deal: `deal_risks.csv`, ranked by amount x risk points.
+54 open deals ($2,584,000) have at least one risk reason. Full list with a review question per deal: `deal_risks.csv`, ranked by amount x risk points.
 
+- OP01619 (Account 396, R04, Negotiation, $212,300): pushed out of the quarter (124 days later than first set); close date pushed 4 times; 66 days in stage, 6.3x the median of 10.5; commit pushed 4 times and out of the quarter; reconfirm the date with the buyer or move it down a category. Ask: What changed on the buyer's side when the date moved out of the quarter, and who agreed the new date?
 - OP01623 (Account 402, R07, Proposal sent, $252,100): pushed out of the quarter (180 days later than first set); close date pushed 4 times; 36 days in stage, 2.1x the median of 17. Ask: What changed on the buyer's side when the date moved out of the quarter, and who agreed the new date?
-- OP01619 (Account 396, R04, Negotiation, $212,300): pushed out of the quarter (124 days later than first set); close date pushed 4 times; 66 days in stage, 6.3x the median of 10.5; commit, but R04's commit deals have closed at 60% (goal 90%+). Ask: What changed on the buyer's side when the date moved out of the quarter, and who agreed the new date?
-- OP01612 (Account 683, R05, Demo scheduled, $250,100): 157 days in stage, 11.2x the median of 14. Ask: What does the buyer need to do to move this to the next stage, and by when?
-- OP01621 (Account 748, R05, Negotiation, $60,600): pushed out of the quarter (175 days later than first set); close date pushed 5 times; 49 days in stage, 4.9x the median of 10; commit, but R05's commit deals have closed at 71% (goal 90%+). Ask: What changed on the buyer's side when the date moved out of the quarter, and who agreed the new date?
-- OP01618 (Account 877, R06, Negotiation, $46,100): pushed out of the quarter (134 days later than first set); close date pushed 4 times; 37 days in stage, 3.7x the median of 10; commit, but R06's commit deals have closed at 74% (goal 90%+). Ask: What changed on the buyer's side when the date moved out of the quarter, and who agreed the new date?
+- OP01612 (Account 683, R05, Demo scheduled, $250,100): 157 days in stage, 11.2x the median of 14; no activity in 88 days. Ask: What does the buyer need to do to move this to the next stage, and by when?
+- OP01621 (Account 748, R05, Negotiation, $60,600): pushed out of the quarter (175 days later than first set); close date pushed 5 times; 49 days in stage, 4.9x the median of 10; commit pushed 5 times and out of the quarter; reconfirm the date with the buyer or move it down a category. Ask: What changed on the buyer's side when the date moved out of the quarter, and who agreed the new date?
+- OP01618 (Account 877, R06, Negotiation, $46,100): pushed out of the quarter (134 days later than first set); close date pushed 4 times; 37 days in stage, 3.7x the median of 10; commit pushed 4 times and out of the quarter; reconfirm the date with the buyer or move it down a category. Ask: What changed on the buyer's side when the date moved out of the quarter, and who agreed the new date?
+- OP01620 (Account 581, R04, Negotiation, $43,100): pushed out of the quarter (145 days later than first set); close date pushed 4 times; 62 days in stage, 6.2x the median of 10; commit pushed 4 times and out of the quarter; reconfirm the date with the buyer or move it down a category. Ask: What changed on the buyer's side when the date moved out of the quarter, and who agreed the new date?
 - OP01622 (Account 725, R08, Proposal sent, $49,800): pushed out of the quarter (181 days later than first set); close date pushed 5 times; 42 days in stage, 4.7x the median of 9. Ask: What changed on the buyer's side when the date moved out of the quarter, and who agreed the new date?
-- OP01620 (Account 581, R04, Negotiation, $43,100): pushed out of the quarter (145 days later than first set); close date pushed 4 times; 62 days in stage, 6.2x the median of 10; commit, but R04's commit deals have closed at 60% (goal 90%+). Ask: What changed on the buyer's side when the date moved out of the quarter, and who agreed the new date?
-- OP01567 (Account 119, R05, Demo scheduled, $69,600): close date 2026-11-14 has passed; commit, but R05's commit deals have closed at 71% (goal 90%+); commit at a stage that has won 41% of the time. Ask: Is this deal still alive? If so, what is the real close date, and who on the buyer side confirmed it?
 - OP01566 (Account 417, R04, Proposal sent, $165,700): close date 2026-11-24 has passed. Ask: Is this deal still alive? If so, what is the real close date, and who on the buyer side confirmed it?
-- OP01629 (Account 604, R04, Contract sent, $76,500): commit with no activity in 37 days; commit, but R04's commit deals have closed at 60% (goal 90%+). Ask: When did we last speak to the buyer, and what did they commit to on that call?
+- OP01613 (Account 391, R05, Demo scheduled, $70,500): 159 days in stage, 17.7x the median of 9; no activity in 48 days. Ask: What does the buyer need to do to move this to the next stage, and by when?
+- OP01567 (Account 119, R05, Demo scheduled, $69,600): close date 2026-11-14 has passed; commit at a stage that has won 41% of the time. Ask: Is this deal still alive? If so, what is the real close date, and who on the buyer side confirmed it?
 
 ## Forecast accuracy and bias
 
 Accuracy = 1 - |actual - forecast| / actual; bias = (forecast - actual) / actual. Completed quarters only (2025-Q4, 2026-Q1, 2026-Q2, 2026-Q3). Goal: within 10% of actual.
+
+Each rep is scored on the call standing on day 21 of the quarter (the week-3 call), not the last call: the last call, made when most deals have closed, flatters accuracy. Scored on the last call instead, team bias would be +2%.
 
 A rep is flagged only with 3+ quarters, a mean bias beyond 10%, and the same direction every quarter or a 95% interval that excludes zero.
 
@@ -236,7 +240,7 @@ Team bias +2%, team accuracy 98%. Team numbers can look fine while individual re
 
 ## Forecast calls through the quarter
 
-Each rep's first, middle and latest call against the result, per completed quarter. Swing = largest minus smallest call, over the result; with 3+ calls, a swing above 25% is a late-moving forecast. Accuracy above uses the latest call. All 32 rep-quarters are in `call_trajectory.csv`.
+Each rep's first, middle and latest call against the result, per completed quarter. Swing = largest minus smallest call, over the result; with 3+ calls, a swing above 25% is a late-moving forecast. Accuracy above uses the week-3 call. All 32 rep-quarters are in `call_trajectory.csv`.
 
 | Rep | Quarter | Calls | First | Middle | Latest | Actual | First vs actual | Middle vs actual | Latest vs actual | Swing | Flag |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -285,21 +289,20 @@ Late-moving forecast: R03. Their early calls were far from where they ended; ask
 
 1. **What changed since 2026-11-23:** 2 deals created ($284,600), 52 stage moves, 1 won and 0 lost.
 2. **Swing deals:** OP01612 Account 683 $250,100 (Demo scheduled, best case); OP01509 Account 394 $228,500 (Contract sent, commit); OP01555 Account 630 $227,000 (Proposal sent, commit); OP01619 Account 396 $212,300 (Negotiation, commit); OP01552 Account 297 $189,900 (Proposal sent, best case).
-3. **Call vs model:** rep call $4,191,700 vs model $3,956,154. Go through the commit deals listed under Forecast.
+3. **Call vs model:** rep call $4,191,700 vs model $4,652,746. Go through the commit deals listed under Forecast.
 4. **Aged and pushed deals:** aged 23; pushed 8. Take the top of `deal_risks.csv` and ask each deal's review question.
 5. **Next quarter's pipeline:** $1,247,200 closing in 2027-Q1, 0.4x of its target vs your 2.5x; $6,814,257 more needed in 2027-Q1 by week 3.
 6. **No next step, no deal:** any deal without a dated next step with the buyer gets one this week or is closed lost.
 
 ## Recommendation candidates
 
-- **this week:** Apply a written commit test (authority to buy, confirmed timeline, mutual action plan started, purchase process understood, reason to buy now) and move commit deals that fail it to best case **(decision for you)**. Why: commit deals have closed at 72% over 145 deals, against a 90%+ expectation. Measure: commit close rate per quarter. Owner: sales leader. Effort: S.
 - **this week:** Give every open deal a dated next step agreed with the buyer, or close it lost. Why: 15 open deals ($548,700) have no next step. Measure: open deals without a dated next step. Owner: reps and managers. Effort: S.
 - **this week:** Fix or close open deals whose close date has passed. Why: 5 open deals have a close date before 2026-11-30. Measure: open deals with a past close date. Owner: reps. Effort: S.
 - **this quarter:** Have $8,061,457 of pipeline closing in 2027-Q1 by week 3 of 2027-Q1 (day 20); $6,814,257 more than today. Why: 2027-Q1 has $1,247,200 of pipeline against a $3,265,000 target (0.4x); your target coverage is 2.5x, from week-3 pipeline conversion, mean of 4 quarter(s). You created $10,944,225 per quarter on average over the last 4 quarter(s), created per quarter being the pace to compare with. Measure: 2027-Q1 coverage, checked weekly to week 3. Owner: sales leader and marketing. Effort: L.
 - **this quarter:** Review forecast calls with R05 and their manager; show the call next to their own history until the bias is inside 10%. Why: R05 called +34% above actual on average over 4 quarters. Measure: per-rep bias each quarter. Owner: sales leader. Effort: S.
 - **this quarter:** Drop or merge the Security review stage **(decision for you)**. Why: 88% of deals that passed it skipped it. Measure: number of stages and stage skip rate. Owner: RevOps. Effort: S.
 - **this quarter:** Rewrite exit criteria for Demo scheduled, Proposal sent, Contract sent as things the buyer verifies **(decision for you)**. Why: these stages are named for what the seller did, so they move without the buyer moving. Measure: stage-to-stage conversion stability quarter to quarter. Owner: RevOps and sales leader. Effort: M.
-- **this quarter:** Scrub aged and pushed deals in weeks 2, 5 and 8 of each quarter. Why: 23 deals are at 2x their stage median or more and 8 were pushed 21+ days or out of the quarter. Measure: aged and pushed deal count at each scrub. Owner: RevOps. Effort: S.
+- **this quarter:** Scrub aged and pushed deals in weeks 2, 5 and 8 of each quarter. Why: 23 deals are at 2x their stage median or more and 8 were pushed 30+ days, into a later month or out of the quarter. Measure: aged and pushed deal count at each scrub. Owner: RevOps. Effort: S.
 - **this quarter:** Replace the CRM's stage probabilities with the calibrated ones in stage_conversion.csv and recalibrate each quarter **(decision for you)**. Why: probabilities should come from many deals, not defaults or rep guesses. Measure: stage-weighted forecast error vs actual. Owner: RevOps. Effort: S.
 - **this quarter:** Build a second pipeline source alongside Inbound **(decision for you)**. Why: Inbound holds 83% of all open pipeline (flag above 60%), so a dip in that one source moves every quarter's coverage. Measure: largest source's share of open pipeline. Owner: sales leader and marketing. Effort: M.
 - **this quarter:** Make a reason required whenever a close date moves later. Why: 69% of close-date pushes (811 of 1168) have no reason, so slippage can't be traced to a cause. Measure: share of pushes with a reason. Owner: RevOps. Effort: S.

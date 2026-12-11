@@ -315,8 +315,10 @@ class Integrity(unittest.TestCase):
     def test_hierarchy_owner_mismatch(self):
         accs = rows("account", {"account_id": "A1", "owner": "U1"}, {"account_id": "A2", "parent_id": "A1", "owner": "U2"},
                     {"account_id": "A3", "parent_id": "A1", "owner": "U1"}, {"account_id": "A4", "parent_id": "A99"})
-        a = run([opp(1)], account=accs)
-        self.assertEqual(flagged(a, "account_hierarchy"), ["A2", "A4"])
+        self.assertEqual(flagged(run([opp(1)], account=accs), "account_hierarchy"), ["A4"])  # own owner is allowed
+        cfg = m.load_config(None)
+        cfg["child_owner_follows_parent"] = True   # opt in: children must follow the parent's owner
+        self.assertEqual(flagged(run([opp(1)], cfg, account=accs), "account_hierarchy"), ["A2", "A4"])
 
 
 class Fields(unittest.TestCase):
@@ -690,7 +692,8 @@ class EndToEnd(unittest.TestCase):
                                                     "opportunity.competitor_notes"})
 
     def test_hierarchy(self):
-        self.assertEqual(self.ids("account_hierarchy"), {"A0125", "A0126", "A0040", "A0012", "A0122"})
+        # A0125 is a child with its own owner: allowed by default (wiki data-model), so not flagged
+        self.assertEqual(self.ids("account_hierarchy"), {"A0126", "A0040", "A0012", "A0122"})
 
     def test_clean_controls_are_not_flagged(self):
         flagged_ids = {i["record_id"] for i in self.issues}

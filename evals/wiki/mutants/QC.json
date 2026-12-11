@@ -1,0 +1,11 @@
+[
+ {
+  "id": "QC-m1",
+  "skill": "revops-quota-capacity",
+  "case": "QC-01-ramping-rep-out-of-attainment",
+  "file": "scripts/quota_capacity.py",
+  "find": "        elif ramped_by(rep) > w0:",
+  "replace": "        elif False:",
+  "note": "reps still ramping when the window opens are kept in the attainment base"
+ }
+]

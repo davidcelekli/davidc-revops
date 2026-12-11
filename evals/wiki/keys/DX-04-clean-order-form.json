@@ -1,0 +1,49 @@
+{
+ "id": "DX-04-clean-order-form",
+ "skill": "revops-doc-extract",
+ "kind": "control",
+ "polarity": "noflag",
+ "expected": "No non-standard clause found; notice_period 60 days; price_uplift_cap 5.",
+ "derivation": "discount-approval-matrix lists the non-standard elements (termination for convenience, free months, MFN-type terms, custom product); none appear. Notice and cap read as written (sfben: copy notice and uplift to the renewal).",
+ "wiki": [
+  {
+   "page": "templates/discount-approval-matrix.md",
+   "sources": [
+    "gitdd",
+    "gitorder"
+   ]
+  },
+  {
+   "page": "templates/renewal-playbook-and-churn-codes.md",
+   "sources": [
+    "sfben"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "json",
+   "file": "fields.json",
+   "path": "fields[name=non_standard_clauses].status",
+   "op": "ne",
+   "value": "found"
+  },
+  {
+   "type": "json",
+   "file": "fields.json",
+   "path": "fields[name=notice_period].value",
+   "op": "approx",
+   "value": 60,
+   "tol": 0.001
+  },
+  {
+   "type": "json",
+   "file": "fields.json",
+   "path": "fields[name=price_uplift_cap].value",
+   "op": "approx",
+   "value": 5,
+   "tol": 0.001
+  }
+ ]
+}

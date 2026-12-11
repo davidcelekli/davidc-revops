@@ -46,6 +46,7 @@
     },
     "tests": 26
   },
+  "cycle_length": null,
   "data_checks": {
     "columns": {
       "activities": {
@@ -285,8 +286,52 @@
         "low_rate": 0.271,
         "low_won": 51,
         "p_value": 0.000104,
+        "stratified_p_value": 5.779670450297279e-05,
         "tests": 4,
-        "variable": "contacts_engaged"
+        "types": {
+          "Expansion": {
+            "high": [
+              43,
+              57
+            ],
+            "low": [
+              16,
+              45
+            ]
+          },
+          "New business": {
+            "high": [
+              45,
+              146
+            ],
+            "low": [
+              21,
+              111
+            ]
+          },
+          "Partner": {
+            "high": [
+              6,
+              10
+            ],
+            "low": [
+              5,
+              7
+            ]
+          },
+          "Renewal": {
+            "high": [
+              15,
+              27
+            ],
+            "low": [
+              9,
+              25
+            ]
+          }
+        },
+        "variable": "contacts_engaged",
+        "within_types": "holds within deal types"
       }
     ],
     "medians": [
@@ -371,6 +416,7 @@
         "won_n": 355
       }
     ],
+    "type_mix": [],
     "verdicts": [
       {
         "bands": 3,
@@ -379,9 +425,11 @@
         "label": "contacts engaged",
         "low_band": "1",
         "p_value": 0.000104,
+        "stratified_p_value": 5.779670450297279e-05,
         "tests": 4,
         "variable": "contacts_engaged",
-        "verdict": "differs"
+        "verdict": "differs",
+        "within_types": "holds within deal types"
       },
       {
         "bands": 3,
@@ -390,9 +438,11 @@
         "label": "communications",
         "low_band": "4-7",
         "p_value": 0.547674,
+        "stratified_p_value": null,
         "tests": 4,
         "variable": "communications",
-        "verdict": "no clear difference"
+        "verdict": "no clear difference",
+        "within_types": "not checked: no pooled gap"
       },
       {
         "bands": 3,
@@ -401,9 +451,11 @@
         "label": "meetings",
         "low_band": "0-1",
         "p_value": 0.084286,
+        "stratified_p_value": null,
         "tests": 4,
         "variable": "meetings",
-        "verdict": "no clear difference"
+        "verdict": "no clear difference",
+        "within_types": "not checked: no pooled gap"
       },
       {
         "bands": 3,
@@ -412,9 +464,11 @@
         "label": "touchpoints",
         "low_band": "4-8",
         "p_value": 0.298569,
+        "stratified_p_value": null,
         "tests": 4,
         "variable": "touchpoints",
-        "verdict": "no clear difference"
+        "verdict": "no clear difference",
+        "within_types": "not checked: no pooled gap"
       },
       {
         "bands": 3,
@@ -423,9 +477,11 @@
         "label": "contacts engaged",
         "low_band": "1",
         "p_value": 0.0,
+        "stratified_p_value": 8.997770831407453e-15,
         "tests": 4,
         "variable": "contacts_engaged",
-        "verdict": "differs"
+        "verdict": "differs",
+        "within_types": "holds within deal types"
       },
       {
         "bands": 3,
@@ -434,9 +490,11 @@
         "label": "communications",
         "low_band": "1-7",
         "p_value": 0.0,
+        "stratified_p_value": 9.136557487352125e-64,
         "tests": 4,
         "variable": "communications",
-        "verdict": "differs"
+        "verdict": "differs",
+        "within_types": "holds within deal types"
       },
       {
         "bands": 3,
@@ -445,9 +503,11 @@
         "label": "meetings",
         "low_band": "0-1",
         "p_value": 0.0,
+        "stratified_p_value": 1.4413578141231858e-33,
         "tests": 4,
         "variable": "meetings",
-        "verdict": "differs"
+        "verdict": "differs",
+        "within_types": "holds within deal types"
       },
       {
         "bands": 3,
@@ -456,9 +516,11 @@
         "label": "touchpoints",
         "low_band": "1-7",
         "p_value": 0.0,
+        "stratified_p_value": 1.559814740722084e-59,
         "tests": 4,
         "variable": "touchpoints",
-        "verdict": "differs"
+        "verdict": "differs",
+        "within_types": "holds within deal types"
       },
       {
         "bands": 3,
@@ -467,9 +529,11 @@
         "label": "communications",
         "low_band": "0.8-1.5",
         "p_value": 0.0,
+        "stratified_p_value": 3.951696119805242e-09,
         "tests": 2,
         "variable": "communications",
-        "verdict": "differs"
+        "verdict": "differs",
+        "within_types": "holds within deal types"
       },
       {
         "bands": 3,
@@ -478,12 +542,22 @@
         "label": "touchpoints",
         "low_band": "0.8-1.6",
         "p_value": 1e-06,
+        "stratified_p_value": 7.440199264842615e-07,
         "tests": 2,
         "variable": "touchpoints",
-        "verdict": "differs"
+        "verdict": "differs",
+        "within_types": "holds within deal types"
       }
     ],
     "window_deals": 839
+  },
+  "exclusions": {
+    "acceptance_stage": null,
+    "acceptance_stage_unknown": false,
+    "after_acceptance_counted_lost": 0,
+    "excluded": 0,
+    "not_a_deal": 0,
+    "unqualified": 0
   },
   "findings": [
     {
@@ -527,8 +601,52 @@
       "low_rate": 0.271,
       "low_won": 51,
       "p_value": 0.000104,
+      "stratified_p_value": 5.779670450297279e-05,
       "tests": 4,
-      "variable": "contacts_engaged"
+      "types": {
+        "Expansion": {
+          "high": [
+            43,
+            57
+          ],
+          "low": [
+            16,
+            45
+          ]
+        },
+        "New business": {
+          "high": [
+            45,
+            146
+          ],
+          "low": [
+            21,
+            111
+          ]
+        },
+        "Partner": {
+          "high": [
+            6,
+            10
+          ],
+          "low": [
+            5,
+            7
+          ]
+        },
+        "Renewal": {
+          "high": [
+            15,
+            27
+          ],
+          "low": [
+            9,
+            25
+          ]
+        }
+      },
+      "variable": "contacts_engaged",
+      "within_types": "holds within deal types"
     },
     {
       "kind": "stalls",
@@ -552,6 +670,58 @@
     "stalls": "deals open on 2026-12-01; the benchmarks come from won deals among deals closed 2025-10-01 to 2026-09-30.",
     "timelines": "every deal up to the as-of date (2026-12-01), whenever it closed, and every touch up to then. The milestone counts here are not limited to the closed window the other sections use.",
     "transitions": "deals closed 2025-10-01 to 2026-09-30 and deals open on 2026-12-01, with stage history."
+  },
+  "single_threading": {
+    "early_dm_n": 999,
+    "early_dm_rate": 0.355,
+    "ids": [
+      "OPP-0102",
+      "OPP-0245",
+      "OPP-0254",
+      "OPP-0295",
+      "OPP-0327",
+      "OPP-0359",
+      "OPP-0383",
+      "OPP-0432",
+      "OPP-0503",
+      "OPP-0528",
+      "OPP-0569",
+      "OPP-0607",
+      "OPP-0650",
+      "OPP-0658",
+      "OPP-0698",
+      "OPP-0734",
+      "OPP-0789",
+      "OPP-0843",
+      "OPP-0856",
+      "OPP-0895",
+      "OPP-0908",
+      "OPP-0936",
+      "OPP-0939",
+      "OPP-0981",
+      "OPP-1005",
+      "OPP-1046",
+      "OPP-1108",
+      "OPP-1187",
+      "OPP-1212",
+      "OPP-1354",
+      "OPP-1372",
+      "OPP-1402",
+      "OPP-1408",
+      "OPP-1512",
+      "OPP-1524",
+      "OPP-1530"
+    ],
+    "late_open": 59,
+    "single_threaded": 36,
+    "won_with_early_dm": [
+      133,
+      326
+    ],
+    "won_without_early_dm": [
+      197,
+      606
+    ]
   },
   "skill": "revops-deal-journeys",
   "stage_order": [

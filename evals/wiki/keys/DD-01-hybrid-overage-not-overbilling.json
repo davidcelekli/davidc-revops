@@ -1,0 +1,44 @@
+{
+ "id": "DD-01-hybrid-overage-not-overbilling",
+ "skill": "revops-deal-desk",
+ "kind": "target",
+ "polarity": "noflag",
+ "expected": "No 'possible overbilling' or 'double billing' exception for H1: the 60,000 commitment is billed once in advance and the four monthly usage invoices (23,000) are overage billed in arrears, which is the contract working, not a billing error.",
+ "derivation": "hybrid-pricing defines the model as 'a committed subscription plus usage, overage or credits' and gives Datadog's form: commitments billed in advance, usage above the commitment billed monthly in arrears (ddog10k: Datadog 10-K). unbilled-usage says overage is billed on a fixed monthly cycle in arrears from metered data. So the booked commitment (60,000) is fully billed (60,000) and usage rows (4,200+5,100+6,300+7,400 = 23,000) are not recurring billing to compare with the booking.",
+ "wiki": [
+  {
+   "page": "segments/hybrid-pricing.md",
+   "sources": [
+    "ddog10k",
+    "unsourced"
+   ]
+  },
+  {
+   "page": "failure-modes/unbilled-usage.md",
+   "sources": [
+    "datadog",
+    "operator"
+   ]
+  }
+ ],
+ "gap_p0": "deal-desk P0: usage and overage invoices are counted as recurring billing, so hybrid deals show 'possible overbilling'",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv",
+   "file": "reconciliation_exceptions.csv",
+   "where": {
+    "deal_id": "H1"
+   },
+   "contains": {
+    "label": "overbilling"
+   },
+   "op": "absent",
+   "why": "usage overage is not overbilling"
+  }
+ ]
+}

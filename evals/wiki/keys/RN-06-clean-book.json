@@ -1,0 +1,62 @@
+{
+ "id": "RN-06-clean-book",
+ "skill": "revops-renewals",
+ "kind": "control",
+ "polarity": "noflag",
+ "expected": "Nothing flagged: no missed windows, no traps, nothing to count by hand, no at-risk accounts.",
+ "derivation": "All renewals are 197+ days out (outside the T-120/T-180 windows of the renewal playbook), notice periods are stated in calendar days, signals are healthy and champions active.",
+ "wiki": [
+  {
+   "page": "templates/renewal-playbook-and-churn-codes.md",
+   "sources": [
+    "operator",
+    "gitren",
+    "sfben"
+   ]
+  },
+  {
+   "page": "templates/customer-health-score-spec.md",
+   "sources": [
+    "operator"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "json",
+   "file": "renewals_summary.json",
+   "path": "missed_notice_windows",
+   "op": "falsy"
+  },
+  {
+   "type": "json",
+   "file": "renewals_summary.json",
+   "path": "traps.missed_window",
+   "op": "falsy"
+  },
+  {
+   "type": "json",
+   "file": "renewals_summary.json",
+   "path": "traps.deadline_close",
+   "op": "falsy"
+  },
+  {
+   "type": "json",
+   "file": "renewals_summary.json",
+   "path": "traps.count_by_hand",
+   "op": "falsy"
+  },
+  {
+   "type": "json",
+   "file": "renewals_summary.json",
+   "path": "at_risk",
+   "op": "falsy"
+  }
+ ]
+}

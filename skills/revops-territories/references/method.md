@@ -51,7 +51,11 @@ prints how it read `expected_attainment`.
   lost; `churned`, `cancelled` and `not renewed` become churned. Anything else is open and counted
   in the report.
 - **Scales:** a fit or engagement score where every value is 1 or less is read as 0-1 and
-  multiplied by 100; the report says so. Percentages in the config follow the rule at the top.
+  multiplied by 100; the report says so.
+- **Engagement (the pack's shared scale, also used by the ICP skill):** a 0-100 score is high from 67,
+  medium from 34, low below; the words high, hot, active and yes are high, medium and warm are medium,
+  low, cold and no are low; blank is unknown. The cut points are a [pack convention] with no published
+  source. A column named `intent` is **not** read as engagement: third-party intent is a different signal. Percentages in the config follow the rule at the top.
 - **Missing inputs:** a check whose input is missing is "not assessed" and listed in the report.
   Without history there is no outcome test; without a roster there is no ramp, quota or capacity.
   Without a pipeline column there are no open-pipeline locks. History without an outcome, amount,
@@ -169,7 +173,7 @@ rules of engagement).
 | Group verdict | "rebalance" if any rep is outside the band, CV ≥ 0.30 or max/min above 1.5; "watch" if CV is 0.25-0.30; else "fine" | [pack default] combining the three tests |
 | Largest ÷ smallest book | ≤ 1.5 | [pack default]; no source gives a number |
 | Peer group size | under 10 reps → "indicative only" | Umbrex [practitioner] |
-| Pipeline ÷ quota | 3-5x | Mostly Metrics [practitioner] |
+| Pipeline coverage | open pipeline ÷ the rep's remaining ramp-adjusted target, against the multiple the team's own win rate needs (section 6b); "not assessed" without enough history | Kellogg [practitioner]; the wiki's pipeline-coverage metric and fixed-coverage-rule failure mode. Replaces a fixed 3-5x of annual quota. |
 | One rep, one segment | companies outside the rep's primary group are counted and listed in `moves.csv` as `review` rows with a suggested rep (the least-loaded rep of the right group) | Mostly Metrics [practitioner] |
 | Trailing bookings | trailing 12-month won amount and attainment per rep, shown in the scorecard | [pack default] |
 | Customers per book | companies in the book with ARR above 0, shown per rep, not tested | [pack default] |
@@ -252,6 +256,18 @@ With no currency stated, amounts keep the `$` and the report says no currency wa
 
 ## 6. Capacity
 
+**Roles.** Bookings capacity counts only reps in a quota-carrying role: `quota_roles`, default `["AE", "AM"]`
+(capacity is planned by role: Kellogg [practitioner]). Role text is read loosely ("Enterprise Account
+Executive" is AE, "Sales Engineer" is SE). Reps in a recognised other role (SDR, BDR, SE, CSM) are left out of
+capacity, quota vs target and attrition, and listed (`capacity.roles_excluded`); their quotas are meetings or
+assists, not bookings. A blank or unrecognised role still counts and is listed (`capacity.roles_unknown_counted`),
+so a roster without roles keeps working.
+
+**Ramp by role.** `ramp_months` (6.2, Bridge Group's 2026 AE average [research firm]) applies unless
+`ramp_months_by_role` names the role: default `{"SDR": 3.0, "BDR": 3.0}` (Bridge Group's 2025 SDR average
+[research firm]). The wiki's rep-ramp-time page prefers a curve measured from the team's own hiring cohorts;
+the skill doesn't measure it yet.
+
 ```
 rep capacity = quota × attainment × average ramp factor over the next 12 months
 ramp factor  = months since start ÷ ramp months, capped at 1 (linear)
@@ -265,22 +281,34 @@ The formula follows QuotaPath and Lative [vendor]: ramped reps plus ramping reps
 
 **Attainment**, in this order:
 1. `expected_attainment` in the config.
-2. The median trailing-12-month attainment of ramped reps, from history with a rep column. Only
-   won deals with a readable amount, a date and a rep count; with none, attainment is not
-   computed (never 0%).
+2. The median trailing-12-month attainment of reps **fully ramped for the whole window**, from history
+   with a rep column: a rep counts only if they started at least their ramp months before the window
+   opens (start ≤ as-of − 12 months − ramp months). Reps ramped today but still ramping during the window
+   are left out and listed (`capacity.ramping_in_window`): counting them against full quota makes
+   attainment look worse than performance and inflates hires (quota-attainment: Kellogg's ramped rep
+   equivalents [practitioner]). Only won deals with a readable amount, a date and a rep count; with none,
+   attainment is not computed (never 0%).
 3. Otherwise capacity is "not assessed". A hire count that can't be computed is shown as "not
    assessed", never as a blank number.
 
 **Attrition buffer** (`rep_attrition_pct`, default 0; a user input, ideally their own trailing rep
 attrition, never a benchmark):
 - Expected departures = rate × reps with a quota, spread evenly over the 12 months.
-- Each departure loses the departed rep's remaining months. A backfill starts the month the rep
-  leaves and ramps on the same linear ramp, so the loss is quota × attainment × (1 − backfill ramp
-  factor) summed over the months left, using the median quota.
+- Each departure loses the departed rep's remaining months. A backfill starts `backfill_lead_months`
+  (default 3) after the rep leaves and ramps on the same linear ramp, so the loss is quota × attainment ×
+  (1 − backfill ramp factor, 0 before the backfill starts) summed over the months left, using the median
+  quota. Three months follows the wiki's "allow about three months to hire" (Kellogg; RevOps Impact
+  [practitioner]); set it to 0 for the old immediate backfill.
 - Capacity is shown net of that loss, with the gross figure beside it.
 - Backfills = departures rounded up [pack default]. Each hiring line adds them to the hires the
   gap needs; when the target is covered, a separate candidate says to plan the backfills.
-- At 0 the report prints "no attrition assumed".
+- At 0 the report prints "no attrition assumed" and, for scale, what one departure would cost this year
+  (`capacity.attrition.loss_per_departure`), without assuming any rate.
+
+**Hiring lead time** (`hire_lead_months`, default 3 [practitioner: allow about three months to hire]). Each
+hiring line is a role opened at that point (the plan-year start, Q2, Q3, Q4); the hire starts lead months
+later and ramps from there. Hires assumed to start on the planned date are a named pitfall in the wiki's
+capacity-coverage page. Set it to 0 to read the lines as start dates.
 
 **Quota assigned vs target** = sum of active reps' quotas ÷ target.
 - Under `quota_cover_min` (0.8, [pack default]) the capacity section leads with "quotas cover only
@@ -296,9 +324,59 @@ attrition, never a benchmark):
 Bridge Group's 48% of reps at quota is shown as a reference, never used as a default.
 
 **Other checks:**
-- Quota-to-OTE outside 4-5x is flagged. The band is a [pack default] around Bridge Group's 2026
-  figure of 4.6x across B2B [research firm]; Bridge Group gives a median, not a band.
+- Quota-to-OTE is checked per rep against a band for the rep's roster segment: `quota_ote_range_smb`
+  2.5-3.5x for SMB and startup segments (a band around Lemkin's "about 3x" for SMB [practitioner]), and
+  `quota_ote_range` 4-5x otherwise (Lemkin's 4-5x for mid-market and enterprise [practitioner]; Bridge
+  Group's 2026 median is 4.6x [research firm]). The segment is read from its words (startup, SMB, small).
+  Reps outside their band are listed (`capacity.quota_to_ote_outside`).
 - Hires starting after Q2 add little this year: Mostly Metrics [practitioner].
+
+## 6b. Pipeline coverage
+
+```
+coverage  = rep's open pipeline ÷ remaining target
+remaining = quota × (ramp factor averaged over the 12 months of the period) − won in the period so far
+needed    = 1 ÷ the team's win rate on deals closed in the last 12 months
+```
+
+- Every won or lost deal in the history counts, including deals at companies that aren't in the accounts
+  file (they are left out of balancing, not out of the team's win rate); deals with no readable close date
+  can't be placed in the last 12 months and are said so.
+- The win rate by count (won deals ÷ closed deals) is always worked out. The value rate (won amount ÷ closed
+  amount) is read only when at least `coverage_value_min_share` (90% [pack default]) of won deals and of lost
+  deals carry an amount above zero: many CRMs zero or blank a lost deal's amount, and a value rate on those
+  reads close to 100% (1x needed). When both rates can be read, the **lower** one sets the multiple and both
+  are reported: one divided by win rate is already a floor (it leaves out slipped deals), so a few large wins
+  shouldn't lower it further. Example: 16 of 96 deals won is 16.7%, so about 6x is needed, and a rep at 4x is
+  `low` even if the value rate is 37.5%. The basis used is named in the report and summary
+  (`pipeline_coverage.basis`, `count_win_rate`, `value_win_rate`).
+
+- The period is 12 months from `period_start` (config, e.g. the fiscal year start), or the next 12 months
+  from the as-of date when it isn't given (nothing won yet).
+- A rep below the needed multiple is `low`; at or above it `ok`. Reps in non-quota roles, reps with no quota
+  and reps with nothing left to close are blank.
+- **Not assessed**, with no recommendation, when fewer than `coverage_min_deals` (20 [pack default]) deals
+  closed in the last 12 months, when none was won, or when the median won cycle is longer than the days left
+  in the period (most open pipeline can't close in it).
+- Source: Kellogg [practitioner] via the wiki's pipeline-coverage metric and fixed-coverage-rule failure mode:
+  required coverage comes from the team's own history, not a fixed 3x. Kellogg prefers the conversion of
+  pipeline open at a fixed point (week 3) because one divided by win rate leaves out slipped deals; with only
+  closed deals the skill uses the win rate and calls the result a floor.
+- Open pipeline on the accounts file has no close date, so deals beyond the period count too. Clean stale
+  deals first: a need well above 3x usually means unclean pipeline (Kellogg).
+- `pricing_model` (`usage`, `hybrid` or blank): for usage or hybrid pricing the report notes that coverage
+  applies to committed new business only, not consumption expansion (RevOps Impact [practitioner]).
+
+## 6c. Idle owned accounts and team size
+
+- **Idle owned account rate** (needs a `last_activity_date` column): owned accounts with no open pipeline and
+  no activity for `idle_days`, of all owned accounts, overall and per rep. `idle_days` defaults to 60 days or
+  the median won cycle, whichever is longer: set beyond the sales cycle, 60 days in the wiki's operator
+  example [operator]. A blank activity date counts as idle and is counted separately. Accounts owned by
+  inactive reps are counted too (LeanData [vendor]).
+- **Territories may be premature**: with `round_robin_max_reps` (5 [pack default]) or fewer quota-carrying
+  reps, the report suggests round robin or an open pool until ownership matters. "Territories added too
+  early" is a failure mode in the wiki's segmentation page [operator].
 
 ## 7. Recommendation triggers
 
@@ -317,7 +395,9 @@ Bridge Group's 48% of reps at quota is shown as a reference, never used as a def
 | Named-account owner or co-owner | a book where one company holds more than 40% of its potential |
 | Off-segment clean-up | any company listed in `moves.csv` as an off-segment `review` row with a suggested rep |
 | Infer company type / use case | coverage under 80% |
-| Pipeline generation | active reps under 3x pipeline ÷ quota |
+| Pipeline generation | coverage assessed (section 6b) and active reps below the multiple their own win rate needs |
+| Stay on round robin (decision) | `round_robin_max_reps` or fewer quota-carrying reps |
+| Return idle owned accounts (decision) | any owned account idle for longer than `idle_days` |
 
 At most 3 are "this week"; the rest move to "this quarter" [pack rule from the spec].
 
@@ -325,12 +405,13 @@ At most 3 are "this week"; the rest move to "this quarter" [pack rule from the s
 
 `size_bands`, `size_labels`, `enterprise_revenue`, `startup_employees`, `startup_funding`,
 `named_share`, `named_flag_share`, `balance_on`, `band_pct`, `cv_ok`, `cv_rebalance`, `max_min`,
-`min_peer_reps`, `pipeline_coverage`, `disruption_accounts_pct`, `disruption_potential_pct`,
+`min_peer_reps`, `coverage_min_deals`, `coverage_value_min_share`, `period_start`, `disruption_accounts_pct`, `disruption_potential_pct`,
 `large_arr`, `tier_shares`, `tier_weights`, `proxy_employee_cap`, `min_coverage`, `staff_share`,
 `min_group_deals`, `min_group_won`, `winrate_gap`, `retention_gap`, `size_ratio`, `cycle_ratio`,
 `fdr_q`, `permutations`, `permutation_cap`, `stop_hits`, `seed`, `named_min_companies`,
-`ramp_months`, `expected_attainment`, `target`, `rep_attrition_pct`, `concentration_share`,
-`quota_ote_range`, `small_sample`, `currency` (ISO code; `--currency` wins), `quota_cover_min`,
+`ramp_months`, `ramp_months_by_role`, `quota_roles`, `hire_lead_months`, `backfill_lead_months`, `idle_days`,
+`round_robin_max_reps`, `pricing_model`, `expected_attainment`, `target`, `rep_attrition_pct`, `concentration_share`,
+`quota_ote_range`, `quota_ote_range_smb`, `small_sample`, `currency` (ISO code; `--currency` wins), `quota_cover_min`,
 `max_hire_multiple`, `exclude_house_owners`.
 
 ## CSV formula safety
@@ -340,4 +421,5 @@ return gets a leading `'`, so a spreadsheet shows it rather than running it (an 
 `=HYPERLINK("x")` stays text). Numbers, and text that is only a number such as `+15%`, are left as
 they are [convention: OWASP CSV injection guidance].
 
-Engagement given as a 0-100 score counts as high from 67 and medium from 34 [pack default].
+Engagement given as a 0-100 score counts as high from 67 and medium from 34: the pack's shared engagement
+scale (section 1), a [pack convention] the ICP skill uses too.

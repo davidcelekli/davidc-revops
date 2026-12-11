@@ -111,7 +111,8 @@ class Checker:
 
     def c_csv_absent(self, c):
         rows = self.file(c["file"])
-        bad = [r.get(c["key"]) for r in rows if r.get(c["key"]) in c["ids"] and self._match(r, c.get("where"))]
+        bad = [r.get(c["key"]) for r in rows if r.get(c["key"]) in c["ids"]
+               and self._match(r, c.get("where"), contains=c.get("contains"))]
         return not bad, ("none present" if not bad else "present: " + ", ".join(bad))
 
     def c_csv_contains(self, c):

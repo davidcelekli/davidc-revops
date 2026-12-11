@@ -1,0 +1,48 @@
+{
+ "id": "BC-03-lens-hybrid-arrears-overage",
+ "skill": "revops-billing-collections",
+ "kind": "lens",
+ "polarity": "noflag",
+ "expected": "No unbilled or underbilled usage (every overage month billed at 1.50) and no schedule overbilling: the overage invoices land after the period they cover and sit on top of the commitment schedule, as hybrid billing works.",
+ "derivation": "segments/hybrid-pricing.md: 'Datadog bills annual or multi-year commitments in advance and usage above the commitment monthly in arrears' [^ddog10k]. areas/billing-collections.md: in advance for commitments, in arrears for overage, 'or both' [^datadog]. A seat book (BC-04) has no usage to bill.",
+ "notes": "Input fix after the first run: the monthly-in-advance commitment had no invoice for December, which falls due on the as-of day (2026-12-01); the skill rightly reported it as a missing period. A December invoice dated 2026-12-01 (open) was added. Expected value and polarity unchanged.",
+ "wiki": [
+  {
+   "page": "segments/hybrid-pricing.md",
+   "sources": [
+    "ddog10k"
+   ]
+  },
+  {
+   "page": "areas/billing-collections.md",
+   "sources": [
+    "datadog",
+    "salesforce",
+    "okta",
+    "operator"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "findings.csv",
+   "regex": "(?m)^(?=[^\\n]*C-200)(?=[^\\n]*(unbilled|underbill|overbill))[^\\n]*$",
+   "op": "absent",
+   "missing_ok": true
+  },
+  {
+   "type": "text",
+   "file": "findings.csv",
+   "regex": "(?m)^(?=[^\\n]*overbill)[^\\n]*$",
+   "op": "absent",
+   "missing_ok": true
+  }
+ ]
+}

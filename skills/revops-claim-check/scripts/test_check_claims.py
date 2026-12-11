@@ -222,9 +222,108 @@ class Scale(Case):
         self.assertIn("scale", r["settle"])
 
     def test_value_already_in_percent_needs_no_scale(self):
-        r, _ = self.run_one("NRR 102%.", self.claim("NRR 102%", "102%", {"json": "summary.json", "path": "retention.nrr_pct"},
-                                                   metric="nrr"))
+        r, _ = self.run_one("NRR 102%.", self.claim("NRR 102%", "102%", {"json": "summary.json", "path": "retention.nrr_pct",
+                                                                        "window": "trailing 12 months"}, metric="nrr"))
         self.assertEqual(r["verdict"], "TRUE")
+
+
+class Definitions(Case):
+    """A number can follow from its file and still not mean what the sentence says: NRR and GRR are trailing
+    12 months (wiki metrics/net-revenue-retention.md, Formula), so a quarter's figure, or one with no stated
+    window, is never TRUE; neither is a target on another window. Aliases share one conflict group."""
+
+    def retention(self, window="trailing 12 months", target_window="trailing 12 months"):
+        rows = [{"quarter": "2026-Q4", "nrr_pct": "102.5"}]
+        if window is not None:
+            rows = [dict(quarter="2026-Q4", window=window, nrr_pct="102.5")]
+        write_csv(os.path.join(self.root, "retention.csv"), rows)
+        trow = {"metric": "nrr_pct", "period": "2026-Q4", "target": "105"}
+        if target_window is not None:
+            trow = {"metric": "nrr_pct", "period": "2026-Q4", "window": target_window, "target": "105"}
+        write_csv(os.path.join(self.root, "targets.csv"), [trow])
+        doc = "Net revenue retention in 2026-Q4: 102.5% against a 105% target."
+        claims = [self.claim("Net revenue retention in 2026-Q4: 102.5%", "102.5%",
+                             {"file": "retention.csv", "period_column": "quarter", "measure": "nrr_pct", "agg": "value"},
+                             id="nrr", metric="net revenue retention", period="2026-Q4"),
+                  self.claim("against a 105% target", "105%",
+                             {"file": "targets.csv", "period_column": "period", "filter": {"metric": "nrr_pct"},
+                              "measure": "target", "agg": "value"},
+                             id="nrr_target", metric="net revenue retention target", period="2026-Q4")]
+        return doc, claims
+
+    def verdicts(self, res):
+        return {r["id"]: r["verdict"] for r in res["claims"]}
+
+    def test_quarterly_nrr_against_the_trailing_definition_is_not_true(self):
+        doc, claims = self.retention(window="quarter", target_window="trailing 12 months")
+        res = cc.evaluate(doc, {"claims": claims}, self.root)
+        self.assertEqual(self.verdicts(res), {"nrr": "PARTIAL", "nrr_target": "TRUE"})
+        nrr = res["claims"][0]
+        self.assertEqual(nrr["window"], "quarter")
+        self.assertIn("quarter", nrr["settle"])
+        self.assertIn("trailing 12 months", nrr["settle"])
+
+    def test_retention_with_no_window_is_never_true(self):
+        doc, claims = self.retention(window=None, target_window=None)
+        res = cc.evaluate(doc, {"claims": claims}, self.root)
+        self.assertEqual(self.verdicts(res), {"nrr": "PARTIAL", "nrr_target": "PARTIAL"})
+        self.assertIn("window", res["claims"][0]["settle"])
+
+    def test_matching_windows_are_true(self):
+        doc, claims = self.retention()
+        res = cc.evaluate(doc, {"claims": claims}, self.root)
+        self.assertEqual(self.verdicts(res), {"nrr": "TRUE", "nrr_target": "TRUE"})
+        self.assertTrue(res["all_true"])
+
+    def test_target_on_a_quarter_is_not_true(self):
+        doc, claims = self.retention(target_window="quarter")
+        self.assertEqual(self.verdicts(cc.evaluate(doc, {"claims": claims}, self.root))["nrr_target"], "PARTIAL")
+
+    def test_a_definitions_file_can_set_another_window(self):
+        doc, claims = self.retention(window="quarter", target_window="quarterly")
+        defs = {"definitions": [{"name": "net revenue retention", "aliases": ["nrr"], "window": "quarter",
+                                 "formula": "quarter-end ARR from start-of-quarter customers / their ARR then"}]}
+        res = cc.evaluate(doc, {"claims": claims}, self.root, definitions=defs)
+        self.assertEqual(self.verdicts(res), {"nrr": "TRUE", "nrr_target": "TRUE"})
+
+    def test_source_can_state_the_window(self):
+        doc, claims = self.retention(window=None, target_window="trailing 12 months")
+        claims[0]["source"]["window"] = "TTM"
+        self.assertEqual(self.verdicts(cc.evaluate(doc, {"claims": claims}, self.root))["nrr"], "TRUE")
+
+    def test_aliases_share_a_conflict_group(self):
+        doc = "NRR was 105% in Q4. Net revenue retention in Q4 was 102.5%."
+        claims = [self.claim("NRR was 105% in Q4", "105%", None, id="a", metric="NRR", period="2026-Q4"),
+                  self.claim("Net revenue retention in Q4 was 102.5%", "102.5%", None, id="b",
+                             metric="net revenue retention", period="2026-Q4")]
+        res = cc.evaluate(doc, {"claims": claims}, self.root)
+        self.assertEqual([sorted(c["ids"]) for c in res["conflicts"]], [["a", "b"]])
+
+    def test_metric_names_as_written_in_files_and_decks_are_recognised(self):
+        d = cc.Definitions()
+        for name in ("nrr_pct", "NRR %", "Net Revenue Retention (NRR)", "quarterly NRR", "TTM NRR", "NRR rate"):
+            self.assertEqual(d.lookup(name)[0]["name"], "net revenue retention", name)
+        self.assertEqual(d.lookup("grr_pct target"), (d.find("grr"), True))
+        doc, claims = self.retention(window="quarter")
+        claims[0]["metric"] = "quarterly NRR"
+        self.assertEqual(self.verdicts(cc.evaluate(doc, {"claims": claims}, self.root))["nrr"], "PARTIAL")
+
+    def test_other_metrics_are_unaffected(self):
+        r, _ = self.run_one("Q4 bookings were $2.13M", self.claim("Q4 bookings were $2.13M", "$2.13M", WON_Q4,
+                                                                   period="2026-Q4"))
+        self.assertEqual(r["verdict"], "TRUE")
+
+    def test_cli_reads_a_definitions_file(self):
+        doc, claims = self.retention(window="quarter", target_window="quarter")
+        for name, body in (("doc.md", doc), ("claims.json", json.dumps({"claims": claims})),
+                           ("defs.json", json.dumps({"definitions": [{"name": "nrr", "window": "quarter"}]}))):
+            with open(os.path.join(self.root, name), "w", encoding="utf-8") as fh:
+                fh.write(body)
+        out = os.path.join(self.root, "out")
+        p = subprocess.run([sys.executable, SCRIPT, "--doc", os.path.join(self.root, "doc.md"), "--claims",
+                            os.path.join(self.root, "claims.json"), "--data", self.root, "--definitions",
+                            os.path.join(self.root, "defs.json"), "--out", out], capture_output=True, text=True)
+        self.assertTrue(json.loads(p.stdout)["all_true"], p.stdout)
 
 
 class Periods(Case):
@@ -671,6 +770,11 @@ class SampleData(unittest.TestCase):
         for cid in self.planted["decoys_true"]:
             with self.subTest(cid=cid):
                 self.assertEqual(self.by[cid]["verdict"], "TRUE")
+
+    def test_a_quarters_nrr_is_partial_on_its_window(self):
+        for cid in self.planted["window_partial"]:
+            self.assertEqual(self.by[cid]["window"], "quarter")
+            self.assertIn("trailing 12 months", self.by[cid]["settle"])
 
     def test_partials_name_the_period_that_matches(self):
         for cid, p in self.planted["matched_period"].items():

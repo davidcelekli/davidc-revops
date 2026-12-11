@@ -1,0 +1,43 @@
+{
+ "id": "PF-03-accuracy-from-week3-call",
+ "skill": "revops-pipeline-forecast",
+ "kind": "target",
+ "polarity": "value",
+ "expected": "R01's forecast accuracy is scored on the week-3 call: absolute percentage error 50% each quarter (accuracy 1 - 0.5 = 0.5), over-forecast by 50%; not 100% accurate from the last call.",
+ "derivation": "forecast-accuracy, Definition: 'the forecast submitted at a fixed point in a period (for example the end of week 3) and the actual result'; Pitfalls: 'Measuring the last forecast of the period, when most deals are closed, flatters accuracy' (balderton: Kellogg and Lavner, Founder's guide to B2B sales). APE = |100000 - 150000| / 100000 = 0.5 both quarters; mean 0.5. Bias sign: forecast above actual (optimism, fpp3).",
+ "wiki": [
+  {
+   "page": "metrics/forecast-accuracy.md",
+   "sources": [
+    "balderton",
+    "fpp3",
+    "ktri"
+   ]
+  }
+ ],
+ "gap_p0": "pipeline-forecast P0 1: score accuracy from a fixed week-3 call, not the latest",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "json",
+   "file": "pipeline_summary.json",
+   "path": "accuracy.reps[owner=R01].accuracy",
+   "op": "approx",
+   "value": 0.5,
+   "tol": 0.02,
+   "why": "1 - APE of the week-3 call"
+  },
+  {
+   "type": "json",
+   "file": "pipeline_summary.json",
+   "path": "accuracy.reps[owner=R01].bias",
+   "op": "gt",
+   "value": 0.4,
+   "why": "over-forecast by about 50%"
+  }
+ ]
+}

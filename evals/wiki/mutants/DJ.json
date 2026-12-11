@@ -1,0 +1,6 @@
+[
+ {"id": "DJ-m1", "skill": "revops-deal-journeys", "case": "DJ-05-lens-expansion-vs-new", "file": "scripts/deal_journeys.py",
+  "find": "for key, known in ((\"type\", data[\"type_known\"]), (\"segment\", data[\"segment_known\"])):",
+  "replace": "for key, known in ((\"segment\", data[\"segment_known\"]),):",
+  "note": "conversion and win rate are no longer reported by deal type"}
+]

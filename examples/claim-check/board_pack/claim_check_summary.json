@@ -35,7 +35,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "bookings_attainment",
@@ -58,7 +59,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "bookings_target",
@@ -81,21 +83,22 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "commit_close_rate",
       "metric": "commit close rate",
       "period": "",
       "segment": "",
-      "text": "Deals marked Commit have closed 72% of the time against a 90% goal, so the commit roll-up overstates what will land.",
-      "stated": "72%",
+      "text": "Deals marked Commit have closed 96% of the time against a 90% goal, so the risk is not in the commit roll-up but in next quarter's pipeline.",
+      "stated": "96%",
       "unit": "percent",
       "source": "examples/pipeline-forecast/pipeline_summary.json: commit_quality.rate; x 100",
       "verdict": "TRUE",
-      "recomputed": 71.724138,
-      "difference": 0.275862,
-      "difference_pct": 0.384615,
+      "recomputed": 95.555556,
+      "difference": 0.444444,
+      "difference_pct": 0.465116,
       "matched_period": "",
       "data_period": "",
       "n": null,
@@ -104,14 +107,15 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "commit_close_goal",
       "metric": "commit close goal",
       "period": "",
       "segment": "",
-      "text": "Deals marked Commit have closed 72% of the time against a 90% goal, so the commit roll-up overstates what will land.",
+      "text": "Deals marked Commit have closed 96% of the time against a 90% goal, so the risk is not in the commit roll-up but in next quarter's pipeline.",
       "stated": "90%",
       "unit": "percent",
       "source": "examples/pipeline-forecast/pipeline_summary.json: config.commit_close_goal; x 100",
@@ -127,7 +131,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "next_open_pipeline",
@@ -150,7 +155,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "next_target",
@@ -173,7 +179,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "next_coverage",
@@ -196,19 +203,20 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "under_approved",
       "metric": "won deals above their approval level",
       "period": "",
       "segment": "",
-      "text": "36 won deals carried a discount above their approval level.",
-      "stated": "36",
+      "text": "32 won deals carried a discount above their approval level.",
+      "stated": "32",
       "unit": "number",
       "source": "examples/deal-desk/deal_desk_summary.json: rule_counts.under_approved",
       "verdict": "TRUE",
-      "recomputed": 36.0,
+      "recomputed": 32.0,
       "difference": 0.0,
       "difference_pct": 0.0,
       "matched_period": "",
@@ -219,7 +227,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "forecast_stage_weighted",
@@ -242,14 +251,15 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "forecast_stage_weighted_2",
       "metric": "forecast: stage-weighted",
       "period": "2026-Q4",
       "segment": "",
-      "text": "Run a commit scrub on every deal in Commit with no buyer meeting booked (VP Sales, by 2026-12-12). Expected result: a commit call that matches the stage-weighted $4.65M.",
+      "text": "Review every open deal outside Commit that closes in 2026-Q4 with no buyer meeting booked (VP Sales, by 2026-12-12). Expected result: a quarter call that matches the stage-weighted $4.65M.",
       "stated": "$4.65M",
       "unit": "currency",
       "source": "examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=stage-weighted].amount; period from forecast.current.period",
@@ -265,7 +275,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "next_gap",
@@ -288,7 +299,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "bookings_qtd_2",
@@ -311,7 +323,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "bookings_target_2",
@@ -334,7 +347,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "bookings_attainment_2",
@@ -357,7 +371,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "forecast_stage_weighted_3",
@@ -380,7 +395,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "bookings_target_3",
@@ -403,7 +419,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "forecast_vs_target",
@@ -426,7 +443,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "arr_end",
@@ -449,7 +467,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "arr_target",
@@ -472,7 +491,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": "point in time"
     },
     {
       "id": "arr_attainment",
@@ -495,7 +515,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "arr_net_new",
@@ -518,7 +539,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "net_new_target",
@@ -541,7 +563,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": "quarter"
     },
     {
       "id": "net_new_attainment",
@@ -564,19 +587,20 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "nrr",
       "metric": "net revenue retention",
       "period": "2026-Q4",
       "segment": "",
-      "text": "Net revenue retention 2026-Q4 | 102.5% | 105.0% | -",
-      "stated": "102.5%",
+      "text": "Net revenue retention over the trailing year to 2026-Q4 | 111.2% | 101.0% | -",
+      "stated": "111.2%",
       "unit": "percent",
       "source": "sample-data/revenue_retention.csv: the nrr_pct of one row; period from quarter",
       "verdict": "TRUE",
-      "recomputed": 102.5,
+      "recomputed": 111.2,
       "difference": 0.0,
       "difference_pct": 0.0,
       "matched_period": "",
@@ -587,19 +611,20 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": "trailing 12 months"
     },
     {
       "id": "nrr_target",
       "metric": "net revenue retention target",
       "period": "2026-Q4",
       "segment": "",
-      "text": "Net revenue retention 2026-Q4 | 102.5% | 105.0% | -",
-      "stated": "105.0%",
+      "text": "Net revenue retention over the trailing year to 2026-Q4 | 111.2% | 101.0% | -",
+      "stated": "101.0%",
       "unit": "percent",
       "source": "sample-data/revenue_targets.csv: the target of one row where metric = nrr_pct; period from period",
       "verdict": "TRUE",
-      "recomputed": 105.0,
+      "recomputed": 101.0,
       "difference": 0.0,
       "difference_pct": 0.0,
       "matched_period": "",
@@ -610,7 +635,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": "trailing 12 months"
     },
     {
       "id": "forecast_low",
@@ -633,7 +659,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "forecast_high",
@@ -656,7 +683,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "forecast_stage_weighted_4",
@@ -679,7 +707,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "forecast_rep_call",
@@ -702,21 +731,22 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "forecast_category",
       "metric": "forecast: category-weighted",
       "period": "2026-Q4",
       "segment": "",
-      "text": "Category-weighted $3.96M; historical conversion $2.31M.",
-      "stated": "$3.96M",
+      "text": "Category-weighted $5.16M; historical conversion $2.31M.",
+      "stated": "$5.16M",
       "unit": "currency",
       "source": "examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=category-weighted].amount; period from forecast.current.period",
       "verdict": "TRUE",
-      "recomputed": 3956154.14,
-      "difference": 3845.86,
-      "difference_pct": 0.097212,
+      "recomputed": 5161378.75,
+      "difference": -1378.75,
+      "difference_pct": -0.026713,
       "matched_period": "",
       "data_period": "2026-Q4",
       "n": null,
@@ -725,14 +755,15 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "forecast_hist",
       "metric": "forecast: historical conversion",
       "period": "2026-Q4",
       "segment": "",
-      "text": "Category-weighted $3.96M; historical conversion $2.31M.",
+      "text": "Category-weighted $5.16M; historical conversion $2.31M.",
       "stated": "$2.31M",
       "unit": "currency",
       "source": "examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=historical conversion].amount; period from forecast.current.period",
@@ -748,7 +779,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "sim_p10",
@@ -771,7 +803,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "sim_p90",
@@ -794,7 +827,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "sim_runs",
@@ -817,7 +851,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "bookings_target_4",
@@ -840,21 +875,22 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "commit_close_rate_2",
       "metric": "commit close rate",
       "period": "",
       "segment": "",
-      "text": "Deals marked Commit have closed 72% of the time (95% CI 64% to 78%, n=145) against a 90% goal.",
-      "stated": "72%",
+      "text": "Deals marked Commit have closed 96% of the time (95% CI 85% to 99%, n=45) against a 90% goal.",
+      "stated": "96%",
       "unit": "percent",
       "source": "examples/pipeline-forecast/pipeline_summary.json: commit_quality.rate; x 100",
       "verdict": "TRUE",
-      "recomputed": 71.724138,
-      "difference": 0.275862,
-      "difference_pct": 0.384615,
+      "recomputed": 95.555556,
+      "difference": 0.444444,
+      "difference_pct": 0.465116,
       "matched_period": "",
       "data_period": "",
       "n": null,
@@ -863,21 +899,22 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "commit_low",
       "metric": "commit close rate interval low",
       "period": "",
       "segment": "",
-      "text": "Deals marked Commit have closed 72% of the time (95% CI 64% to 78%, n=145) against a 90% goal.",
-      "stated": "64%",
+      "text": "Deals marked Commit have closed 96% of the time (95% CI 85% to 99%, n=45) against a 90% goal.",
+      "stated": "85%",
       "unit": "percent",
       "source": "examples/pipeline-forecast/pipeline_summary.json: commit_quality.low; x 100",
       "verdict": "TRUE",
-      "recomputed": 63.91,
-      "difference": 0.09,
-      "difference_pct": 0.140823,
+      "recomputed": 85.17,
+      "difference": -0.17,
+      "difference_pct": -0.199601,
       "matched_period": "",
       "data_period": "",
       "n": null,
@@ -886,21 +923,22 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "commit_high",
       "metric": "commit close rate interval high",
       "period": "",
       "segment": "",
-      "text": "Deals marked Commit have closed 72% of the time (95% CI 64% to 78%, n=145) against a 90% goal.",
-      "stated": "78%",
+      "text": "Deals marked Commit have closed 96% of the time (95% CI 85% to 99%, n=45) against a 90% goal.",
+      "stated": "99%",
       "unit": "percent",
       "source": "examples/pipeline-forecast/pipeline_summary.json: commit_quality.high; x 100",
       "verdict": "TRUE",
-      "recomputed": 78.42,
-      "difference": -0.42,
-      "difference_pct": -0.535578,
+      "recomputed": 98.77,
+      "difference": 0.23,
+      "difference_pct": 0.232864,
       "matched_period": "",
       "data_period": "",
       "n": null,
@@ -909,19 +947,20 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "commit_n",
       "metric": "commit deals",
       "period": "",
       "segment": "",
-      "text": "Deals marked Commit have closed 72% of the time (95% CI 64% to 78%, n=145) against a 90% goal.",
-      "stated": "145",
+      "text": "Deals marked Commit have closed 96% of the time (95% CI 85% to 99%, n=45) against a 90% goal.",
+      "stated": "45",
       "unit": "number",
       "source": "examples/pipeline-forecast/pipeline_summary.json: commit_quality.n",
       "verdict": "TRUE",
-      "recomputed": 145.0,
+      "recomputed": 45.0,
       "difference": 0.0,
       "difference_pct": 0.0,
       "matched_period": "",
@@ -932,14 +971,15 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "commit_close_goal_2",
       "metric": "commit close goal",
       "period": "",
       "segment": "",
-      "text": "Deals marked Commit have closed 72% of the time (95% CI 64% to 78%, n=145) against a 90% goal.",
+      "text": "Deals marked Commit have closed 96% of the time (95% CI 85% to 99%, n=45) against a 90% goal.",
       "stated": "90%",
       "unit": "percent",
       "source": "examples/pipeline-forecast/pipeline_summary.json: config.commit_close_goal; x 100",
@@ -955,7 +995,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "bookings_qtd_3",
@@ -978,7 +1019,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "bookings_target_5",
@@ -1001,7 +1043,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "open_pipeline",
@@ -1024,7 +1067,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "coverage_to_go",
@@ -1047,7 +1091,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "coverage_needed",
@@ -1070,7 +1115,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "next_open_pipeline_2",
@@ -1093,7 +1139,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "next_target_2",
@@ -1116,7 +1163,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "next_coverage_2",
@@ -1139,7 +1187,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "next_gap_2",
@@ -1162,7 +1211,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "win_rate",
@@ -1185,7 +1235,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "win_rate_low",
@@ -1208,7 +1259,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "win_rate_high",
@@ -1231,7 +1283,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "win_rate_n",
@@ -1254,7 +1307,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "icp_top",
@@ -1277,7 +1331,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "icp_scored",
@@ -1300,7 +1355,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "arr_new",
@@ -1323,7 +1379,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "arr_expansion",
@@ -1346,7 +1403,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "arr_contraction",
@@ -1369,7 +1427,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "arr_churn",
@@ -1392,7 +1451,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "arr_net_new_2",
@@ -1415,7 +1475,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "arr_start",
@@ -1438,7 +1499,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "arr_end_2",
@@ -1461,19 +1523,20 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "nrr_2",
       "metric": "net revenue retention",
       "period": "2026-Q4",
       "segment": "",
-      "text": "Net revenue retention in 2026-Q4: 102.5% against a 105.0% target; gross revenue retention 98.6% against 92.0%.",
-      "stated": "102.5%",
+      "text": "Net revenue retention over the trailing year to 2026-Q4: 111.2% against 101.0% in the targets file; gross revenue retention 94.6% against 91.0%.",
+      "stated": "111.2%",
       "unit": "percent",
       "source": "sample-data/revenue_retention.csv: the nrr_pct of one row; period from quarter",
       "verdict": "TRUE",
-      "recomputed": 102.5,
+      "recomputed": 111.2,
       "difference": 0.0,
       "difference_pct": 0.0,
       "matched_period": "",
@@ -1484,19 +1547,20 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": "trailing 12 months"
     },
     {
       "id": "nrr_target_2",
       "metric": "net revenue retention target",
       "period": "2026-Q4",
       "segment": "",
-      "text": "Net revenue retention in 2026-Q4: 102.5% against a 105.0% target; gross revenue retention 98.6% against 92.0%.",
-      "stated": "105.0%",
+      "text": "Net revenue retention over the trailing year to 2026-Q4: 111.2% against 101.0% in the targets file; gross revenue retention 94.6% against 91.0%.",
+      "stated": "101.0%",
       "unit": "percent",
       "source": "sample-data/revenue_targets.csv: the target of one row where metric = nrr_pct; period from period",
       "verdict": "TRUE",
-      "recomputed": 105.0,
+      "recomputed": 101.0,
       "difference": 0.0,
       "difference_pct": 0.0,
       "matched_period": "",
@@ -1507,19 +1571,20 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": "trailing 12 months"
     },
     {
       "id": "grr",
       "metric": "gross revenue retention",
       "period": "2026-Q4",
       "segment": "",
-      "text": "Net revenue retention in 2026-Q4: 102.5% against a 105.0% target; gross revenue retention 98.6% against 92.0%.",
-      "stated": "98.6%",
+      "text": "Net revenue retention over the trailing year to 2026-Q4: 111.2% against 101.0% in the targets file; gross revenue retention 94.6% against 91.0%.",
+      "stated": "94.6%",
       "unit": "percent",
       "source": "sample-data/revenue_retention.csv: the grr_pct of one row; period from quarter",
       "verdict": "TRUE",
-      "recomputed": 98.6,
+      "recomputed": 94.6,
       "difference": 0.0,
       "difference_pct": 0.0,
       "matched_period": "",
@@ -1530,19 +1595,20 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": "trailing 12 months"
     },
     {
       "id": "grr_target",
       "metric": "gross revenue retention target",
       "period": "2026-Q4",
       "segment": "",
-      "text": "Net revenue retention in 2026-Q4: 102.5% against a 105.0% target; gross revenue retention 98.6% against 92.0%.",
-      "stated": "92.0%",
+      "text": "Net revenue retention over the trailing year to 2026-Q4: 111.2% against 101.0% in the targets file; gross revenue retention 94.6% against 91.0%.",
+      "stated": "91.0%",
       "unit": "percent",
       "source": "sample-data/revenue_targets.csv: the target of one row where metric = grr_pct; period from period",
       "verdict": "TRUE",
-      "recomputed": 92.0,
+      "recomputed": 91.0,
       "difference": 0.0,
       "difference_pct": 0.0,
       "matched_period": "",
@@ -1553,7 +1619,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": "trailing 12 months"
     },
     {
       "id": "logos_churned",
@@ -1576,7 +1643,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": "trailing 12 months"
     },
     {
       "id": "logos_start",
@@ -1599,7 +1667,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": "trailing 12 months"
     },
     {
       "id": "arr_at_risk",
@@ -1622,7 +1691,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "at_risk_accounts",
@@ -1645,7 +1715,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "aged_flagged",
@@ -1668,7 +1739,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "slipped_out",
@@ -1691,7 +1763,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "source_share",
@@ -1714,7 +1787,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "source_name",
@@ -1737,19 +1811,20 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "under_approved_2",
       "metric": "won deals above their approval level",
       "period": "",
       "segment": "",
-      "text": "36 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.",
-      "stated": "36",
+      "text": "32 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.",
+      "stated": "32",
       "unit": "number",
       "source": "examples/deal-desk/deal_desk_summary.json: rule_counts.under_approved",
       "verdict": "TRUE",
-      "recomputed": 36.0,
+      "recomputed": 32.0,
       "difference": 0.0,
       "difference_pct": 0.0,
       "matched_period": "",
@@ -1760,14 +1835,15 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "won_deals",
       "metric": "won deals checked",
       "period": "",
       "segment": "",
-      "text": "36 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.",
+      "text": "32 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.",
       "stated": "110",
       "unit": "number",
       "source": "examples/deal-desk/deal_desk_summary.json: won_deals",
@@ -1783,14 +1859,15 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "price_errors",
       "metric": "deals with price errors",
       "period": "",
       "segment": "",
-      "text": "36 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.",
+      "text": "32 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.",
       "stated": "15",
       "unit": "number",
       "source": "examples/deal-desk/deal_desk_summary.json: rule_counts.price_errors",
@@ -1806,14 +1883,15 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "weighted_discount",
       "metric": "weighted average discount",
       "period": "",
       "segment": "",
-      "text": "36 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.",
+      "text": "32 of 110 won deals carried a discount above their approval level; 15 had price errors; weighted average discount 14.4%.",
       "stated": "14.4%",
       "unit": "percent",
       "source": "examples/deal-desk/deal_desk_summary.json: discounts.weighted_discount",
@@ -1829,19 +1907,20 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "audit_issues",
       "metric": "CRM data issues",
       "period": "",
       "segment": "",
-      "text": "CRM data audit: 137 open issues across 23 checks.",
-      "stated": "137",
+      "text": "CRM data audit: 136 open issues across 23 checks.",
+      "stated": "136",
       "unit": "number",
       "source": "examples/data-audit/audit_summary.json: issue_counts (sum)",
       "verdict": "TRUE",
-      "recomputed": 137.0,
+      "recomputed": 136.0,
       "difference": 0.0,
       "difference_pct": 0.0,
       "matched_period": "",
@@ -1852,14 +1931,15 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "audit_issue_types",
       "metric": "CRM data checks with issues",
       "period": "",
       "segment": "",
-      "text": "CRM data audit: 137 open issues across 23 checks.",
+      "text": "CRM data audit: 136 open issues across 23 checks.",
       "stated": "23",
       "unit": "number",
       "source": "examples/data-audit/audit_summary.json: issue_counts (count)",
@@ -1875,7 +1955,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "rebalance_segments",
@@ -1898,7 +1979,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     },
     {
       "id": "territory_segments",
@@ -1921,7 +2003,8 @@
       "small_sample": null,
       "quote_found": true,
       "reasons": [],
-      "settle": ""
+      "settle": "",
+      "window": ""
     }
   ],
   "footing": [
@@ -1939,6 +2022,65 @@
   ],
   "footing_skipped": [],
   "conflicts": [],
+  "definition_coverage": {
+    "metrics": 59,
+    "defined": 6,
+    "undefined": [
+      "accounts losing or contracting ARR",
+      "ARR",
+      "ARR at quarter start",
+      "ARR lost or contracting",
+      "ARR target",
+      "ARR vs target",
+      "bookings target",
+      "bookings vs target",
+      "bookings won to date",
+      "churned ARR",
+      "commit close goal",
+      "commit close rate",
+      "commit close rate interval high",
+      "commit close rate interval low",
+      "commit deals",
+      "contraction ARR",
+      "coverage",
+      "coverage needed at own conversion",
+      "coverage of what is left to win",
+      "CRM data checks with issues",
+      "CRM data issues",
+      "deals aged past twice the stage median",
+      "deals pushed out of the quarter",
+      "deals with price errors",
+      "expansion ARR",
+      "forecast: best case roll-up",
+      "forecast: category-weighted",
+      "forecast: commit roll-up",
+      "forecast: historical conversion",
+      "forecast: rep call",
+      "forecast: stage-weighted",
+      "logos at quarter start",
+      "logos churned",
+      "net new ARR vs target",
+      "new ARR",
+      "open pipeline",
+      "open pipeline from one source",
+      "pipeline gap",
+      "prospects in the top tier",
+      "prospects scored",
+      "simulated P10",
+      "simulated P90",
+      "simulation runs",
+      "stage-weighted forecast vs target",
+      "territory segments",
+      "territory segments to rebalance",
+      "weighted average discount",
+      "win rate",
+      "win rate deals",
+      "win rate interval high",
+      "win rate interval low",
+      "won deals above their approval level",
+      "won deals checked"
+    ]
+  },
   "unclaimed_numbers": [],
   "instruction_lines": []
 }

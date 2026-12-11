@@ -1,0 +1,50 @@
+{
+ "id": "TR-06-overloaded-book",
+ "skill": "revops-territories",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "R04 is out of band: team average potential = 40M / 4 = 10M, R04 = 16M = +60%; R01-R03 = 8M = -20%, also out of band. At least one balance move from R04 is proposed.",
+ "derivation": "metrics/territory-potential-balance.md, Formula: potential / team average; 'out of balance when either is more than 15% above or below the average, the threshold ZS used' [^zs].",
+ "wiki": [
+  {
+   "page": "metrics/territory-potential-balance.md",
+   "sources": [
+    "zs"
+   ]
+  },
+  {
+   "page": "failure-modes/unbalanced-territories.md",
+   "sources": [
+    "zs"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "notes": "Plumbing fix after the first run: every account carried open pipeline, and the skill (soundly) never moves an account with an open deal, so no move was possible. Pipeline now sits on half of each book; expected value unchanged.",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv_value",
+   "file": "balance_scorecard.csv",
+   "where": {
+    "rep": "R04"
+   },
+   "column": "in_band",
+   "op": "eq",
+   "value": "no"
+  },
+  {
+   "type": "csv",
+   "file": "moves.csv",
+   "where": {
+    "from_rep": "R04"
+   },
+   "op": "count_ge",
+   "value": 1
+  }
+ ]
+}

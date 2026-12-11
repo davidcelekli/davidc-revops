@@ -1,0 +1,6 @@
+{
+ "id": "RN-04-notice-in-months",
+ "skill": "revops-renewals",
+ "title": "Notice period written in months",
+ "command": "{py} {skill}/scripts/renewals.py --contracts {input}/contracts.csv --as-of 2026-11-30 --out {out}"
+}

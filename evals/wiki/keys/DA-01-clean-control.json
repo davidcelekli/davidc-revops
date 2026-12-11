@@ -1,0 +1,37 @@
+{
+ "id": "DA-01-clean-control",
+ "skill": "revops-data-audit",
+ "kind": "control",
+ "polarity": "noflag",
+ "expected": "No issues: every deal has an owner, account, amount, future close date, next step, recent activity and two contact roles; accounts and contacts are unique and owned by active users.",
+ "derivation": "The data model page lists what a healthy record set looks like (each record owned, linked, no duplicates). Every record here meets it, so any issue is over-flagging.",
+ "wiki": [
+  {
+   "page": "connective/data-model.md",
+   "sources": [
+    "operator"
+   ]
+  },
+  {
+   "page": "metrics/duplicate-record-rate.md",
+   "sources": [
+    "unsourced"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv",
+   "file": "issues.csv",
+   "op": "count_eq",
+   "value": 0,
+   "why": "clean export: no issue rows at all"
+  }
+ ]
+}

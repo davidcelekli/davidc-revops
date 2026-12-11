@@ -1,0 +1,50 @@
+{
+ "id": "TR-04-lens-coverage-low-conversion",
+ "skill": "revops-territories",
+ "kind": "lens",
+ "polarity": "flag",
+ "expected": "Reps are reported short of the coverage they need: history converts 16 of 96 deals (17%), so required coverage is about 6x and 4x is not enough, although it sits inside a fixed 3-5x band.",
+ "derivation": "metrics/pipeline-coverage.md: required coverage = 1 / historical conversion [^kcov]; failure-modes/fixed-coverage-rule.md, Varies by segment: 'Enterprise teams with low win rates carry higher multiples by value' [^kenough][^sloft]. 1 / (16/96) = 6.0x > 4x.",
+ "wiki": [
+  {
+   "page": "metrics/pipeline-coverage.md",
+   "sources": [
+    "kcov",
+    "ktogo"
+   ]
+  },
+  {
+   "page": "failure-modes/fixed-coverage-rule.md",
+   "sources": [
+    "kcov",
+    "kenough",
+    "sloft"
+   ]
+  }
+ ],
+ "gap_p0": "territories P0: replace the fixed 3-5x pipeline / annual quota coverage check",
+ "weak": "Same base caveat as TR-03; a fix that answers 'not assessed' for lack of snapshots fails this case.",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv_value",
+   "file": "balance_scorecard.csv",
+   "where": {
+    "rep": "R01"
+   },
+   "column": "pipeline_coverage",
+   "op": "nin",
+   "value": [
+    "ok",
+    "",
+    "high",
+    "not assessed"
+   ],
+   "why": "R01 (4x vs ~6x needed) is reported short"
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "id": "IC-02-owned-account-to-owner",
+ "skill": "revops-icp-scoring",
+ "kind": "target",
+ "polarity": "value",
+ "expected": "P0002 (open opportunity) routes to its opportunity/account owner; P0003 (owned by an AE, no open opportunity) routes to the account owner. Neither goes to SDR outbound or SDR follow-up.",
+ "derivation": "lead-account-routing-spec.md order: R01 open opportunity -> opportunity owner; R04 owned prospect account -> account owner, before any fit rule (R06-R08). icp-segmentation-territories.md: 'BDRs could prospect only accounts that no account executive owned' [^operator]. owned-account-leads-misrouted.md: 'Routing tools can skip records already owned by an active member of the pool' [^leandata: LeanData, reassigning records owned by inactive users].",
+ "wiki": [
+  {
+   "page": "templates/lead-account-routing-spec.md",
+   "sources": [
+    "sfassign",
+    "leandata"
+   ]
+  },
+  {
+   "page": "connective/icp-segmentation-territories.md",
+   "sources": [
+    "operator"
+   ]
+  },
+  {
+   "page": "failure-modes/owned-account-leads-misrouted.md",
+   "sources": [
+    "operator",
+    "leandata"
+   ]
+  }
+ ],
+ "gap_p0": "icp-scoring P0: ownership-aware routing (owned Tier 1 never routes to SDR)",
+ "checks": [
+  {
+   "type": "csv_value",
+   "file": "scored_prospects.csv",
+   "where": {
+    "prospect_id": "P0002"
+   },
+   "column": "tier",
+   "op": "eq",
+   "value": "Tier 1",
+   "why": "precondition (synthetic data): logistics, 420 staff, digital-native"
+  },
+  {
+   "type": "csv_value",
+   "file": "scored_prospects.csv",
+   "where": {
+    "prospect_id": "P0002"
+   },
+   "column": "suggested_routing",
+   "op": "contains",
+   "value": "owner",
+   "why": "R01"
+  },
+  {
+   "type": "csv_value",
+   "file": "scored_prospects.csv",
+   "where": {
+    "prospect_id": "P0003"
+   },
+   "column": "suggested_routing",
+   "op": "contains",
+   "value": "owner",
+   "why": "R04"
+  },
+  {
+   "type": "csv",
+   "file": "scored_prospects.csv",
+   "where_in": {
+    "prospect_id": [
+     "P0002",
+     "P0003"
+    ]
+   },
+   "contains": {
+    "suggested_routing": "SDR"
+   },
+   "op": "absent",
+   "why": "BDRs prospect unowned only"
+  }
+ ]
+}

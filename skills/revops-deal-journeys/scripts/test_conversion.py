@@ -186,6 +186,88 @@ class Agreement(unittest.TestCase):
                 self.assertEqual(mine[s]["conversion"], theirs[s]["conversion_to_next"])
 
 
+# Exclusions, shared with revops-pipeline-forecast: Duplicate and junk are never deals; Unqualified and Disqualified
+# are left out unless acceptance_stage is set and the deal had reached it, when they count as lost.
+EXCL_OPPS = [o + ("",) for o in OPPS] + [
+    ("X1", "New business", "SMB", "duplicate", "2026-02-01", "2026-03-01", "Duplicate", ""),
+    ("X2", "New business", "SMB", "", "2026-02-01", "2026-03-01", "Disqualified", ""),
+    # stage-only, with a close date after the as-of date: still not a deal, never open pipeline
+    ("X3", "New business", "SMB", "", "2026-02-01", "2026-12-20", "Duplicate", ""),
+    ("X4", "New business", "SMB", "lost", "2026-02-01", "2026-03-01", "Closed lost", "Duplicate"),
+    ("X5", "New business", "SMB", "lost", "2026-02-01", "2026-03-01", "Closed lost", "Unqualified - no budget"),
+]
+EXCL_HIST = HIST + [("X1", "Discovery", "2026-02-01"), ("X2", "Discovery", "2026-02-01"),
+                    ("X2", "Qualified", "2026-02-10"), ("X3", "Discovery", "2026-02-01"),
+                    ("X4", "Discovery", "2026-02-01"), ("X5", "Discovery", "2026-02-01")]
+
+
+class Exclusions(unittest.TestCase):
+    def runs(self, extra_cfg):
+        with tempfile.TemporaryDirectory() as d:
+            opps = write_csv(os.path.join(d, "opps.csv"),
+                             ["opportunity_id", "type", "segment", "owner", "amount", "status", "created_date",
+                              "close_date", "stage", "loss_reason"],
+                             [(i, t, s, "R1", 1000, st, c, cl, sg, lr) for i, t, s, st, c, cl, sg, lr in EXCL_OPPS])
+            hist = write_csv(os.path.join(d, "hist.csv"), ["opportunity_id", "stage", "entered_date"], EXCL_HIST)
+            with open(os.path.join(d, "cfg.json"), "w") as fh:
+                json.dump({"stage_order": ORDER, **extra_cfg}, fh)
+            code, out = run("--opportunities", opps, "--stage-history", hist, "--config", os.path.join(d, "cfg.json"),
+                            "--as-of", "2026-11-15", "--out", os.path.join(d, "out"))
+            self.assertEqual(code, 0, out)
+            mine = {r["stage"]: r for r in read_csv(os.path.join(d, "out", "conversion_by_type.csv"))
+                    if r["group_by"] == "overall"}
+            with open(os.path.join(d, "out", "deal_journeys_summary.json"), encoding="utf-8") as fh:
+                summary = json.load(fh)
+            theirs = None
+            if os.path.isfile(FORECAST):
+                targets = write_csv(os.path.join(d, "targets.csv"), ["period", "target"], [("2026-Q4", 100000)])
+                p = subprocess.run([sys.executable, FORECAST, "--opportunities", opps, "--targets", targets,
+                                    "--stage-history", hist, "--config", os.path.join(d, "cfg.json"),
+                                    "--as-of", "2026-11-15", "--out", os.path.join(d, "fc")],
+                                   capture_output=True, text=True)
+                self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+                theirs = {r["stage"]: r for r in read_csv(os.path.join(d, "fc", "stage_conversion.csv"))}
+        return mine, summary, theirs
+
+    def test_excluded_records_leave_conversion_unchanged(self):
+        mine, summary, theirs = self.runs({})
+        for s_, (reached, _, conv) in EXPECTED.items():   # X5 (a real loss) adds one deal at Discovery only
+            self.assertEqual(int(mine[s_]["reached"]), reached + (s_ == "Discovery"), s_)
+        self.assertEqual(summary["exclusions"]["excluded"], 4)
+        self.assertEqual(summary["deals"]["open"], 1)      # D7 only: X3 is not open pipeline
+        if theirs:
+            for s_ in ORDER:
+                self.assertEqual(int(mine[s_]["reached"]), int(theirs[s_]["reached"]), s_)
+                self.assertEqual(mine[s_]["conversion"], theirs[s_]["conversion_to_next"], s_)
+
+    def test_disqualified_after_acceptance_is_lost_in_both_skills(self):
+        mine, summary, theirs = self.runs({"acceptance_stage": "Qualified"})
+        self.assertEqual(int(mine["Discovery"]["reached"]), 9)    # X2 reached Qualified: a loss now; X5 too
+        self.assertEqual(int(mine["Qualified"]["reached"]), 7)
+        self.assertEqual(summary["exclusions"]["after_acceptance_counted_lost"], 1)
+        self.assertEqual(summary["exclusions"]["excluded"], 3)
+        if theirs:
+            for s_ in ORDER:
+                self.assertEqual(int(mine[s_]["reached"]), int(theirs[s_]["reached"]), s_)
+                self.assertEqual(mine[s_]["conversion"], theirs[s_]["conversion_to_next"], s_)
+
+
+class SharedWords(unittest.TestCase):
+    @unittest.skipUnless(os.path.isfile(FORECAST), "needs revops-pipeline-forecast next to this skill")
+    def test_default_word_lists_match_pipeline_forecast(self):
+        import importlib.util
+        sys.path.insert(0, HERE)
+        import deal_journeys as dj
+        spec = importlib.util.spec_from_file_location("pf_for_words", FORECAST)
+        pf = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pf)
+        c = pf.DEFAULT_CONFIG
+        self.assertEqual(dj.DEFAULTS["excluded_words"], c["excluded_stage_words"])
+        self.assertEqual(dj.DEFAULTS["unqualified_words"], c["unqualified_stage_words"])
+        self.assertEqual(set(dj.DEFAULTS["lost_words"]), set(pf.CORE_LOST + c["lost_stage_words"]))
+        self.assertEqual(dj.DEFAULTS["decision_maker_words"], c["decision_maker_words"])
+
+
 class Window(unittest.TestCase):
     def test_four_full_fiscal_quarters_before_the_as_of_quarter(self):
         sys.path.insert(0, HERE)

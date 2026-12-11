@@ -17,3 +17,22 @@ below.
 
 Tolerances (half a unit of the written precision, at most ±0.5 points, for percents; half up at written precision otherwise), the 30-deal small-sample line and
 the 475-word limit as a hard gate are [pack default].
+
+## Metric definitions and windows
+
+Copied into the checker's built-in definitions (never read at run time). Wiki pages, under
+https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/ :
+`metrics/net-revenue-retention.md`, `metrics/gross-revenue-retention.md`, `metrics/net-new-arr.md`,
+`metrics/magic-number.md`, `metrics/burn-multiple.md`, `metrics/cac-payback-period.md`, `metrics/rule-of-40.md`,
+`metrics/saas-quick-ratio.md`, `metrics/metric-definition-coverage.md`, `failure-modes/conflicting-metric-definitions.md`.
+
+| Topic | What it supports | Source |
+|---|---|---|
+| NRR and GRR: cohort, trailing 12 months, GRR capped per customer; annual medians 101% and 91% | The NRR/GRR window in the definitions; the sample's targets [survey] | SaaS Capital, "2025 B2B SaaS retention benchmarks", 2025-09: https://www.saas-capital.com/wp-content/uploads/2025/09/RB32WS1-2025-B2B-SaaS-Retention-Benchmarks.pdf ; SaaS Capital, "What is a good retention rate for a private SaaS company in 2025?", 2025-09-18: https://www.saas-capital.com/blog/good-retention-rate-for-saas-company/ |
+| Trailing 12-month net retention, reported quarterly | A quarter's report still uses a 12-month window [filing] | Datadog, Form 10-K for 2025, filed 2026: https://www.sec.gov/Archives/edgar/data/1561550/000162828026008819/ddog-20251231.htm |
+| Different bases give different numbers; don't compare one with a benchmark built on another | A figure and its target must share a window [practitioner] | Kellogg, "Churn is dead, long live net dollar retention", SaaStr, 2020: https://www.saastr.com/churn-is-dead |
+| One written definition per KPI | The definitions registry and `--definitions` [company] | GitLab Handbook, "Company KPIs": https://handbook.gitlab.com/handbook/company/kpis/ |
+| A metric shown under two names counts twice | Aliases share one conflict group; definition coverage [standard] | dbt Labs, "dbt Semantic Layer": https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl |
+| Net new ARR = new + expansion − contraction − churn = ending − starting ARR | Net new ARR definition [practitioner] | Kellogg, "The first three slides of a SaaS board deck", Kellblog, 2020: https://www.kellblog.com/the-first-three-slides-of-a-saas-board-deck-with-company-key-metrics/ |
+| Magic number (ARR version); burn multiple, undefined at or below zero | Magic number and burn multiple definitions [practitioner] | Sacks, "The SaaS Metrics That Matter", 2021: https://sacks.substack.com/p/the-saas-metrics-that-matter ; Sacks, "The Burn Multiple", 2020: https://sacks.substack.com/p/the-burn-multiple-51a7e43cb200 |
+| CAC payback (public-company version); Rule of 40 on FCF margin, same window | CAC payback and Rule of 40 definitions [practitioner] | Ball, "Clouded Judgement 10.30.26", 2026-10-30: https://cloudedjudgement.substack.com/p/clouded-judgement-103026-dispelling ; Feld, "The Rule of 40% For a Healthy SaaS Company", 2015-02: https://feld.com/archives/2015/02/rule-40-healthy-saas-company/ |

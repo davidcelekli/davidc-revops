@@ -47,7 +47,16 @@
     "small_sample": 30,
     "win_chance_prior": 10,
     "lost_reason_min_share": 0.05,
-    "currency": null
+    "currency": null,
+    "extra_attributes": [],
+    "out_of_time": {
+      "days": 90,
+      "min_wins": 10,
+      "margin": 0.15
+    },
+    "retest_days": 90,
+    "company_stage": null,
+    "pqa_threshold": 50
   },
   "labelling": {
     "outcome_field": "nrr_pct",
@@ -93,7 +102,8 @@
         "status",
         "sub_industry",
         "tech_stack",
-        "use_case"
+        "use_case",
+        "won_date"
       ],
       "missing_expected": [],
       "duplicate_ids": 0,
@@ -595,6 +605,29 @@
       "decision": true
     }
   ],
+  "out_of_time": {
+    "days": 90,
+    "min_wins": 10,
+    "margin": 0.15,
+    "latest_date": "2025-06-15",
+    "recent_wins": 13,
+    "recent_wins_tier12": 0.385,
+    "earlier_wins_tier12": 0.457,
+    "recent_by_tier": {
+      "Tier 1": {
+        "records": 5,
+        "wins": 5
+      },
+      "Tier 3": {
+        "records": 8,
+        "wins": 8
+      }
+    },
+    "verdict": "holds",
+    "why": ""
+  },
+  "model_tested_on": "2025-06-15",
+  "retest_by": "2025-09-13",
   "lost_reasons": {
     "min_share": 0.05,
     "file": "lost_reasons.csv",

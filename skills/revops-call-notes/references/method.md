@@ -18,7 +18,7 @@ sentence saying nothing came up ("No signing date or signer came up yet") is not
 
 | Field | Read when | Never read as this field |
 |---|---|---|
-| Stage | An explicit move ("move to proposal", "mark it closed lost", "we're in negotiation") that names one of the user's stages, or the first word of exactly one of them ("negotiation" for "Negotiation/Review"). A move to a stage the user doesn't have becomes a question for the agent, with their stages as the choices. Wording that only sounds like a win or a loss ("signed the order form this morning", "they went with Plexus") gives the won or lost stage as **Check**. | Any negated or conditional sentence (`not`, `never`, `no longer`, `unless`, `until`, `if`, `once`, `n't`). |
+| Stage | An explicit move ("move to proposal", "mark it closed lost", "we're in negotiation"), including a move back or on in other words ("move back to discovery", "go back to demo", "advance them to negotiation", "reverting the deal to discovery"), that names one of the user's stages, or the first word of exactly one of them ("negotiation" for "Negotiation/Review"). Numbering is ignored ("3 - Proposal" is "Proposal"), and after a move verb a word found in exactly one stage maps to it ("proposal" for "Proposal Sent"), never to a closed stage. A backward or skipped move is then **Check** (below). The other-words forms are read only when they name a stage: "pushed back on the terms" or "get back to them" are not moves. A move to a stage the user doesn't have becomes a question for the agent, with their stages as the choices. Wording that only sounds like a win or a loss ("signed the order form this morning", "they went with Plexus") gives the won or lost stage as **Check**. | Any negated or conditional sentence (`not`, `never`, `no longer`, `unless`, `until`, `if`, `once`, `n't`). |
 | Close date | A sentence about signing, closing or a decision that states a date. The last date in the sentence wins. | A date that marks when something else starts or ends ("their fiscal year starts Feb 1", "frozen until"). A sentence about the next step. Today's date, unless the sentence says it signed or closed. |
 | Amount (yearly) | A dollar figure, or a bare figure followed by a yearly word ("48k annual"). A prefixed dollar (A$, AU$, C$, CA$, US$, NZ$, HK$, S$, SG$, MX$, R$) is a dollar figure, and the cues before it read as they would before `$`; other letters glued to `$` ("ZZ$5") make it no amount. It is scored: "a year", "/yr", "annual", "ARR" or "ACV" after it add points, as do "annual price is" or "contract value is" before it; "from $30k **to $55k**" takes the new figure. The figure with the most points wins, if it has any. | A list price, a budget, an "up to" or "over" threshold, a discount ("off"), what someone pays today, or a rival's quote (each scores -5). A €, £ or ¥ sign right before a bare figure is read as part of the figure, so "quoted us €971,000 a year" is still a rival's quote. A total over the term ("$144,000 over 3 years", "total") scores -4. |
 | Economic buyer | A sentence that says someone signs, approves, decides or owns the budget, and names exactly one person (or one person in the clause with that word). | Names in a sentence with two people where the clause doesn't settle it: that becomes a question for the agent. |
@@ -108,6 +108,35 @@ When the record has no stage to read (no stage column, or a blank stage), the re
 becomes the user's name for *closed*. When it moves to a lost stage, the category becomes their
 name for *omitted*. This is always **Check**, because Salesforce and others set the category from
 the stage on their own.
+
+**The amount is the yearly recurring value.** A figure followed by a unit ("a month", "per quarter", "per seat",
+"per user", "monthly", "MRR", "of usage", "on top of") or named as a one-time fee or expected usage ("implementation
+fee", "setup", "services", "one-time", "usage is expected to run ... on top of the commit") is not read as the
+amount, and an agent proposal that quotes it that way is held back. A sentence that gives a monthly price and then
+the yearly one ("$4,000 a month, so $48,000 a year") still gives the yearly figure. Source: the wiki's data
+dictionary (Amount is annual recurring value, one-time fees kept apart) and a16z on ARR; see `sources.md`.
+
+**Pipeline rules the CRM can't enforce on an API write.** HubSpot's pipeline rules and Salesforce validation rules
+can be bypassed by the API, so the skill applies the wiki's validation-rule catalogue itself:
+
+| Rule | When | Result |
+|---|---|---|
+| OPP-004 | a stage move more than one step forward (a move to won counts from the last open stage) | **Check**, `needs_confirmation` |
+| backward | a move to an earlier open stage | **Check**, `needs_confirmation` |
+| OPP-005 | a move out of a won stage (only reached with `--allow-closed`) | **Check**, `needs_confirmation` |
+| order unknown | no `stages` in the config and no stage picklist from the CRM (values counted from an export have no order) | **Check**, `needs_confirmation` |
+| OPP-001 | a close date before the call date on a deal that stays open | **Check** |
+| push | a close date in a later calendar quarter than the record's | **Check**: review the forecast category and count the push |
+| OPP-007 | a move to a lost stage (allowed from any stage) | **Check**: set the loss reason, and the competitor if any |
+
+`--apply` works the stage rules out again from the record it re-reads and the same stage list. A change that needs
+confirmation is held back (`held_back`, exit 0) unless the approved change also has `"confirmed": true`. Taking
+`needs_confirmation` out of the file changes nothing. The approved file must also carry `approved_by` and
+`approved_at` at the top; both are copied into `apply_plan.json`, `rollback.json` and `apply_result.json`.
+
+**What a rollback restores.** Only the fields this run wrote. A CRM that reacts to a stage change (closed won
+creating a renewal opportunity, an order, a provisioning task, a commission record) does not undo those when the
+stage is set back: check them by hand after a rollback.
 
 ## 4. Lines that try to instruct an AI
 

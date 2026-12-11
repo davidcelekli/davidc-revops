@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { DEFAULT_LINT, lintText, readLintConfig } from "./lib/lint.ts";
 import { makeDocument, price } from "./lib/pipeline.ts";
+import { specialTermId } from "./lib/engine.ts";
 import { cli, readyQuote, SAMPLES, scratch, writeJson, writeText } from "./test_helpers.ts";
 
 /** Quote lint over the rendered document: placeholders and missing essentials fail closed; urgency and unprovable claims warn. */
@@ -86,7 +87,9 @@ test("price.ts and document.ts refuse a quote whose filled document holds a plac
   assert.throws(() => makeDocument({ quote: join(out, "priced_quote.json"), out: join(dir, "doc") }), (error: unknown) => ((error as { details?: { problems?: string[] } }).details?.problems ?? []).some((one) => /TBD/.test(one)));
   assert.ok(!existsSync(join(dir, "doc", "document.pdf")));
   // The clean quote builds, and its warnings come back on stdout.
-  const clean = writeJson(dir, "clean.json", { ...base, special_terms: [{ text: "Act now to keep this price." }] });
+  // (The special term is approved: every special term waits for an approval of its exact text.)
+  const term = { text: "Act now to keep this price." };
+  const clean = writeJson(dir, "clean.json", { ...base, special_terms: [term], approved: [{ year: "all", sku: `special_term:${specialTermId(term)}`, discount_percent: "0", by: "Deal desk" }] });
   price({ catalogue: join(SAMPLES, "products.csv"), rules: join(SAMPLES, "price_rules.csv"), quote: clean, out: join(dir, "c") });
   const doc = makeDocument({ quote: join(dir, "c", "priced_quote.json"), out: join(dir, "cdoc") });
   assert.match(String((doc["lint_warnings"] as string[])[0]), /"act now"/);

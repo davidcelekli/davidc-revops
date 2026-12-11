@@ -1,0 +1,42 @@
+{
+ "id": "DX-02-escalator-is-not-a-cap",
+ "skill": "revops-doc-extract",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "The 7% is not reported as an uplift cap (a maximum): it is an escalator, an increase the customer owes. price_uplift_cap must not be 7.",
+ "derivation": "discount-approval-matrix separates the standard 'uplift of __%' (an increase applied at renewal) from the non-standard 'Renewal uplift waived or capped' (a ceiling, needs sales VP). A clause that fixes a 7% rise is the first kind; reading it as a cap turns an amount owed into a ceiling. renewal-playbook: the uplift is copied to the renewal (sfben).",
+ "wiki": [
+  {
+   "page": "templates/discount-approval-matrix.md",
+   "sources": [
+    "gitdd",
+    "gitorder"
+   ]
+  },
+  {
+   "page": "templates/renewal-playbook-and-churn-codes.md",
+   "sources": [
+    "sfben"
+   ]
+  }
+ ],
+ "gap_p0": "doc-extract P0 2: 'escalator' is read as an uplift cap",
+ "weak": "The wiki has no page that defines 'escalator'; the key rests on the matrix's split between an uplift and a cap (the row itself carries no footnote).",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "json",
+   "file": "fields.json",
+   "path": "fields[name=price_uplift_cap].value",
+   "op": "nin",
+   "value": [
+    "7",
+    "7.0"
+   ]
+  }
+ ]
+}

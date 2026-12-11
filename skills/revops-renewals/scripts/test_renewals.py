@@ -274,6 +274,18 @@ class Traps(Tmp):
         self.assertEqual([x["contract_id"] for x in out["count_by_hand"]], ["SOON"])
         self.assertIn("notice period", out["count_by_hand"][0]["why"])
 
+    def test_missing_notice_is_listed_within_the_notice_horizon(self):
+        # gap report P0: a 3-month notice on a renewal 91-120 days out is already due; at 100 days a missing notice
+        # period must be listed (default horizon 180 days), at 200 days it is not
+        cal = self.contracts(H, [["A", "D100", "2026-03-12", "2027-03-11", "12", "yes", "", "", "1", "USD", "x"],
+                                 ["B", "D170", "2026-05-21", "2027-05-20", "12", "", "", "", "1", "USD", "x"],
+                                 ["C", "D200", "2026-06-20", "2027-06-19", "12", "yes", "", "", "1", "USD", "x"],
+                                 ["D", "NOAUTO", "2026-03-12", "2027-03-11", "12", "no", "", "", "1", "USD", "x"]])
+        out = self.traps(cal)
+        self.assertEqual(sorted(x["contract_id"] for x in out["count_by_hand"]), ["D100", "D170"])
+        self.assertIn("notice period", {x["contract_id"]: x["why"] for x in out["count_by_hand"]}["D170"])
+        self.assertEqual(len(self.traps(cal, {"notice_horizon_days": 90})["count_by_hand"]), 0)
+
     def test_unknown_auto_renew_with_close_deadline_is_checked_by_hand(self):
         cal = self.contracts(H, [["A", "UNK", "2026-01-10", "2027-01-10", "12", "", "60", "calendar", "1", "USD", "x"],
                                  ["B", "FARUNK", "2026-07-01", "2027-06-30", "12", "", "60", "calendar", "1", "USD", "x"]])
@@ -315,6 +327,19 @@ class Uplift(Tmp):
         self.assertEqual(f["WITHIN"]["flag"], "Within cap")
         self.assertEqual(f["EQUAL"]["flag"], "Within cap")
         self.assertTrue(f["NOPLAN"]["flag"].startswith("not found"), f["NOPLAN"]["flag"])
+
+    def test_below_escalator_is_flagged_even_without_a_cap(self):
+        # an escalator is an obligation: a 3% quote on a contract that requires 7% is short, never "within cap"
+        cal = self.contracts(HU + ["escalator_pct"], [
+            ["A", "LOW", "2026-03-01", "2027-03-01", "12", "no", "", "", "100000", "USD", "x", "", "103000", "7"],
+            ["B", "OK", "2026-03-01", "2027-03-01", "12", "no", "", "", "100000", "USD", "x", "10", "107000", "7"],
+            ["C", "CAPLOW", "2026-03-01", "2027-03-01", "12", "no", "", "", "100000", "USD", "x", "10", "103000", "7"],
+        ])
+        up = {r["contract_id"]: r for r in rn.uplift(cal, rn.config())["rows"]}
+        self.assertEqual(up["LOW"]["flag"], "Below escalator")
+        self.assertEqual(up["LOW"]["short_of_escalator_amount"], 4000.0)
+        self.assertEqual(up["OK"]["flag"], "Within cap")
+        self.assertEqual(up["CAPLOW"]["flag"], "Below escalator")
 
     def test_a_bare_dollar_sign_defers_to_the_currency_column(self):
         r = self.up([["A", "U2", "2026-01-01", "2027-01-31", "12", "no", "", "", "$100,000", "CAD", "x", "5", "$104,000"]])["rows"][0]
@@ -464,6 +489,20 @@ class AtRisk(Tmp):
         self.assertIn("champion left", risk["LEFT"]["reasons"])
         self.assertEqual(risk["RED"]["renewal_date"], "2027-01-15")
 
+    def test_notice_window_is_joined_to_the_risk_list(self):
+        # gap report P1: at-risk accounts whose customer can still give notice come first in the vendor's save work
+        cal = self.contracts(H, [
+            ["OPEN", "C1", "2026-05-01", "2027-04-30", "12", "yes", "60", "calendar", "9000", "USD", "x"],
+            ["SHUT", "C2", "2026-01-10", "2027-01-10", "12", "yes", "60", "calendar", "8000", "USD", "x"],
+        ])
+        h = {a: {"score": 20.0, "coverage": 1.0, "band": "Red", "as_of": "2026-11-30", "signals": {}}
+             for a in ("OPEN", "SHUT")}
+        risk = {r["account"]: r for r in rn.at_risk(cal, h, None, rn.config())}
+        self.assertEqual(risk["OPEN"]["notice_window"], "open until 2027-03-01 (90 days)")
+        self.assertEqual(rn.notice_window({"days_to_deadline": 1, "notice_deadline": "2026-12-02",
+                                           "deadline_status": "computed"}), "open until 2026-12-02 (1 day)")
+        self.assertEqual(risk["SHUT"]["notice_window"], "passed 2026-11-11")
+
     def test_open_contract_without_renewal_date_still_at_risk(self):
         p = write_csv(os.path.join(self.d, "c.csv"), ["account", "contract_id", "end_date"], [["RED", "C1", ""]])
         cal = rn.calendar(rn.load_contracts(p)[0], AS_OF, rn.config())
@@ -581,7 +620,11 @@ class Retention(Tmp):
         write_csv(os.path.join(self.d, "bridge.csv"), ["period", "start", "new", "expansion", "contraction", "churn", "end"],
                   [[r["period"], r["start"], r["new"], r["expansion"], -r["contraction"], r["churn"], r["end"]] for r in qs])
         model = {"so_what": "", "notes": [], "opts": {}}
-        revenue_types.prepare_bridge({"data": "bridge.csv", "period": "period"}, model, self.d, {}, {})
+        # bridge_* is the one-period figure: ask the dashboards for that window (their default is trailing 12 months)
+        w = {"data": "bridge.csv", "period": "period"}
+        if "window" in revenue_types.TYPE_KEYS["arr_bridge"]:
+            w["window"] = "period"
+        revenue_types.prepare_bridge(w, model, self.d, {}, {})
         return {p: (m["nrr"], m["grr"]) for p, m in model["opts"]["metrics"].items()}, qs
 
     @unittest.skipUnless(os.path.isfile(os.path.join(DASH, "revenue_types.py")), "revops-dashboards not installed alongside")
@@ -712,6 +755,55 @@ class DocExtract(Tmp):
              if c["contract_id"] == "M1"][0]
         self.assertEqual(m["fields"]["notice_days"]["status"], "conflict")
 
+    def test_escalator_from_a_document_is_an_obligation(self):
+        fields_json(os.path.join(self.docs, "esc"), "esc.pdf", "Esc Ltd", [
+            fx("end_date", "2027-03-31"), fx("price_escalator", 7, 2, "pattern", unit="percent"),
+            fx("arr", "100000.00", currency="USD")])
+        p = write_csv(os.path.join(self.d, "e.csv"), ["account", "contract_id", "renewal_quote", "documents"],
+                      [["Esc Ltd", "E1", "103000", "esc"]])
+        cs = rn.merge_documents(rn.load_contracts(p)[0], rn.load_doc_extract(self.docs))
+        up = {r["contract_id"]: r for r in rn.uplift(rn.calendar(cs, AS_OF, rn.config()), rn.config())["rows"]}
+        self.assertEqual(up["E1"]["flag"], "Below escalator")
+        self.assertEqual(up["E1"]["escalator_pct"], 7.0)
+        self.assertIn("esc.pdf p.2", up["E1"]["cap_source"])
+
+    def test_cap_with_no_ceiling_wording_is_shown_for_checking(self):
+        fields_json(os.path.join(self.docs, "upl"), "upl.pdf", "Upl Ltd", [
+            fx("end_date", "2027-03-31"),
+            fx("price_uplift_cap", 7, 1, "weak", unit="percent",
+               flags=["no_ceiling_wording: nothing says this is a maximum; it may be a required increase"]),
+            fx("arr", "100000.00", currency="USD")])
+        p = write_csv(os.path.join(self.d, "u.csv"), ["account", "contract_id", "renewal_quote", "documents"],
+                      [["Upl Ltd", "U1", "103000", "upl"]])
+        cs = rn.merge_documents(rn.load_contracts(p)[0], rn.load_doc_extract(self.docs))
+        row = {r["contract_id"]: r for r in rn.uplift(rn.calendar(cs, AS_OF, rn.config()), rn.config())["rows"]}["U1"]
+        self.assertEqual(row["flag"], "Within cap")
+        self.assertIn("no_ceiling_wording", row["checks"])
+
+    @unittest.skipUnless(shutil.which("node"), "node is not installed")
+    def test_real_doc_extract_output_months_notice_and_escalator(self):
+        # The hand-written fields.json shapes hid the months-notice bug: run the real parser on a document.
+        doc = os.path.join(self.d, "real_order_form.md")
+        with open(doc, "w", encoding="utf-8") as fh:
+            fh.write("# ORDER FORM\n\nCustomer: Real Ltd\n\nSubscription End Date: June 30, 2027\n\n"
+                     "This order renews automatically for successive 12-month terms unless either party gives three "
+                     "(3) months' written notice of non-renewal.\n\nFees will increase by seven percent (7%) at each "
+                     "renewal.\n\nAnnual Fee: $50,000.00\n")
+        out = os.path.join(self.d, "real")
+        parse = os.path.join(HERE, "..", "..", "revops-doc-extract", "scripts", "parse.ts")
+        import subprocess
+        done = subprocess.run(["node", parse, "--in", doc, "--out", out], capture_output=True, text=True, timeout=120)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        p = write_csv(os.path.join(self.d, "r.csv"), ["account", "contract_id", "renewal_quote", "documents"],
+                      [["Real Ltd", "RL1", "51500", "real"]])
+        cs = rn.merge_documents(rn.load_contracts(p)[0], rn.load_doc_extract(out))
+        cal = rn.calendar(cs, AS_OF, rn.config())
+        r = [x for x in cal if x["contract_id"] == "RL1"][0]
+        self.assertEqual(r["notice_deadline"], "2027-03-30")
+        up = {x["contract_id"]: x for x in rn.uplift(cal, rn.config())["rows"]}
+        self.assertEqual(up["RL1"]["flag"], "Below escalator")
+        self.assertTrue(up["RL1"]["uplift_cap_pct"].startswith("not found"), up["RL1"]["uplift_cap_pct"])
+
     def test_csv_and_document_disagree(self):
         p = write_csv(os.path.join(self.d, "c.csv"), ["account", "contract_id", "annual_value", "uplift_cap_pct", "documents"],
                       [["Acme Ltd", "C1", "100000", "5", "acme_order_form"]])
@@ -740,47 +832,250 @@ RED_ROW = ["20", "100", "10", "50", "5", "3", "45"]
 GREEN_ROW = ["100", "90", "50", "50", "0", "10", "0"]
 
 
+MONTH_ENDS = ["2025-12-31", "2026-01-31", "2026-02-28", "2026-03-31", "2026-04-30", "2026-05-31", "2026-06-30",
+              "2026-07-31", "2026-08-31", "2026-09-30", "2026-10-31"]
+
+
 class Backtest(Tmp):
-    def setup_files(self, dated=True, churn=True):
-        accts = ["X1", "X2", "X3", "Y1", "G1", "G2", "G3"]
-        mv = [[a, "2025-12", "1000", "0", "0", "0", "0"] for a in accts]
-        if churn:
-            mv += [[a, "2026-06", "", "0", "0", "0", "1000"] for a in ("X1", "X2", "X3", "Y1")]
-        mv.append(["G1", "2026-11", "", "0", "10", "0", "0"])
-        sig = []
-        for a in accts:
-            for month in ("2026-01-31", "2026-04-30"):
-                bad = a.startswith("X") and month == "2026-04-30"
-                sig.append([a, month if dated else ""] + (RED_ROW if bad else GREEN_ROW))
-        mp = write_csv(os.path.join(self.d, "m.csv"), MH, mv)
+    """The health-score-churn-lift method: the band each account held a fixed lead (120 days) before its outcome,
+    churn rate by band against the base rate, lift, missed churn, false alarms, AUC, a usage-only baseline, and a
+    verdict from the result (separates / does not separate / small sample), never a fixed "validated"."""
+
+    def build(self, churners, stayers, red=lambda a, d: False, churn_month="2026-06", extra_moves=(), reasons=None,
+              dated=True, new_in=None, usage_low=lambda a, d: None):
+        mv, sig = [], []
+        reasons = reasons or {}
+        new_in = new_in or {}
+        for a in churners + stayers:
+            if a in new_in:
+                mv.append([a, new_in[a], "", "1000", "0", "0", "0", ""])
+            else:
+                mv.append([a, "2025-12", "1000", "0", "0", "0", "0", ""])
+            if a in churners:
+                mv.append([a, churn_month, "", "0", "0", "0", "1000", reasons.get(a, "")])
+            for d in MONTH_ENDS:
+                if a in new_in and d[:7] < new_in[a]:
+                    continue
+                if a in churners and d[:7] >= churn_month:
+                    continue
+                row = list(RED_ROW if red(a, d) else GREEN_ROW)
+                low = usage_low(a, d)
+                if low is not None:
+                    row[0] = low
+                sig.append([a, d if dated else ""] + row)
+        mv += [list(x) for x in extra_moves]
+        mp = write_csv(os.path.join(self.d, "m.csv"), MH + ["churn_reason"], mv)
         sp = write_csv(os.path.join(self.d, "s.csv"), SH, sig)
-        return rn.load_signals(sp), rn.load_movements(mp)[0]
+        sigs, info = rn.load_signals(sp)
+        return sigs, info, rn.load_movements(mp)[0]
 
-    def test_low_score_before_churn_hit_rate_with_interval(self):
-        (sig, info), moves = self.setup_files()
-        bt = rn.backtest(sig, info, moves, rn.config(), AS_OF)
-        self.assertEqual(bt["status"], "validated")
-        self.assertEqual((bt["hit_rate"]["x"], bt["hit_rate"]["n"]), (3, 4))
-        self.assertEqual(bt["hit_rate"]["pct"], 75.0)
-        self.assertTrue(bt["hit_rate"]["small_sample"])
-        self.assertEqual((bt["precision"]["x"], bt["precision"]["n"]), (3, 3))
-        self.assertNotIn("others", bt)
+    def bt(self, *a, cfg=None, **k):
+        sigs, info, moves = self.build(*a, **k)
+        return rn.backtest(sigs, info, moves, rn.config(cfg), AS_OF)
 
-    def test_undated_signals_are_not_validated(self):
-        (sig, info), moves = self.setup_files(dated=False)
-        bt = rn.backtest(sig, info, moves, rn.config(), AS_OF)
-        self.assertTrue(bt["status"].startswith("not confirmed on your data: none of the 4 churns"))
-        self.assertEqual((bt["churns_scored"], bt["unscored_churns"]), (0, 4))
+    CH12 = [f"C{i:02d}" for i in range(12)]
+    ST28 = [f"S{i:02d}" for i in range(28)]
 
-    def test_no_churn_is_not_validated(self):
-        (sig, info), moves = self.setup_files(churn=False)
-        bt = rn.backtest(sig, info, moves, rn.config(), AS_OF)
+    def test_score_that_separates_is_labelled_by_its_result(self):
+        bt = self.bt(self.CH12, self.ST28, red=lambda a, d: a.startswith("C"))
+        self.assertEqual(bt["status"], "tested: separates")
+        self.assertEqual(bt["verdict"], "separates")
+        self.assertEqual(bt["lead_days"], 120)
+        self.assertEqual((bt["accounts_tested"], bt["churned_tested"]), (40, 12))
+        self.assertEqual(bt["base_rate"]["pct"], 30.0)
+        red = bt["lift"]["Red"]
+        self.assertEqual((red["accounts"], red["churned"], red["lift"]), (12, 12, 3.33))
+        self.assertEqual(bt["lift"]["Green"]["lift"], 0.0)
+        self.assertEqual(bt["auc"], 1.0)
+        self.assertEqual((bt["missed_churn"], bt["false_alarms"]), (0, 0))
+
+    def test_score_that_does_not_separate_says_so(self):
+        # the red accounts are the ones that stayed: high lift is impossible, AUC under 0.5
+        bt = self.bt(self.CH12, self.ST28, red=lambda a, d: a in ("S00", "S01", "S02"))
+        self.assertEqual(bt["verdict"], "does not separate")
+        self.assertEqual(bt["status"], "tested: does not separate")
+        self.assertEqual((bt["missed_churn"], bt["false_alarms"]), (12, 3))
+        self.assertLess(bt["auc"], 0.5)
+        self.assertNotIn("validated", json.dumps(bt))
+
+    def test_small_sample_is_the_verdict_with_few_churns(self):
+        bt = self.bt(["C1", "C2", "C3", "C4"], ["S1", "S2", "S3"], red=lambda a, d: a.startswith("C"))
+        self.assertEqual(bt["verdict"], "small sample")
+        self.assertEqual(bt["status"], "tested: small sample")
+        self.assertEqual(bt["lift"]["Red"]["lift"], 1.75)
+
+    def test_a_late_red_score_is_not_counted_the_fixed_lead_is(self):
+        # red only in the 3 months before the churn: at 120 days out the accounts were green, so they are missed
+        late = lambda a, d: a.startswith("C") and "2026-03" <= d[:7] < "2026-06"  # noqa: E731
+        bt = self.bt(self.CH12, self.ST28, red=late)
+        self.assertEqual(bt["missed_churn"], 12)
+        self.assertEqual(bt["verdict"], "does not separate")
+        early = self.bt(self.CH12, self.ST28, red=lambda a, d: a.startswith("C") and d[:7] >= "2026-01",
+                        cfg={"backtest_lead_days": 60})
+        self.assertEqual(early["lead_days"], 60)
+        self.assertEqual(early["verdict"], "separates")
+
+    def test_unavoidable_churn_and_new_accounts_are_left_out(self):
+        reasons = {"C00": "U1 acquired", "C01": "unavoidable: closed down"}
+        bt = self.bt(self.CH12, self.ST28 + ["N1"], red=lambda a, d: a.startswith("C"), reasons=reasons,
+                     new_in={"N1": "2026-05"})
+        self.assertEqual(bt["excluded_unavoidable"], 2)
+        self.assertEqual(bt["excluded_new"], 1)
+        self.assertEqual((bt["accounts_tested"], bt["churned_tested"]), (38, 10))
+
+    def test_usage_only_baseline_is_reported(self):
+        # usage alone (logins ratio) separates as well as the score: the text says to use the simpler rule
+        bt = self.bt(self.CH12, self.ST28, red=lambda a, d: a.startswith("C"),
+                     usage_low=lambda a, d: "10" if a.startswith("C") else None)
+        self.assertEqual(bt["usage_auc"], 1.0)
+        self.assertIn("usage trend alone", rn.backtest_text(bt))
+        self.assertIn("does as well", rn.backtest_text(bt))
+
+    def test_fewer_than_half_scored_is_partly_tested(self):
+        # 5 churns in 2026-06 have a score 120 days before; 7 more in 2026-03 do not (signals start 2025-12-31)
+        early = [f"E{i}" for i in range(7)]
+        bt = self.bt(self.CH12[:5], self.ST28, red=lambda a, d: a.startswith("C"),
+                     extra_moves=[[a, m, s, "0", "0", "0", c, ""] for a in early
+                                  for m, s, c in (("2025-12", "1000", "0"), ("2026-03", "", "1000"))])
+        self.assertEqual((bt["churn_events"], bt["churns_scored"], bt["unscored_churns"]), (12, 5, 7))
+        self.assertTrue(bt["status"].startswith("partly tested: only 5 of 12 churns"), bt["status"])
+        self.assertIn("partly tested", rn.backtest_text(bt))
+
+    def test_none_scored_is_not_confirmed(self):
+        bt = self.bt(self.CH12, self.ST28, red=lambda a, d: a.startswith("C"), churn_month="2026-03")
+        self.assertTrue(bt["status"].startswith("not confirmed on your data"), bt["status"])
+
+    def test_old_horizon_key_is_ignored_with_a_note(self):
+        cfg = rn.config({"backtest_horizon_months": 6})
+        self.assertIsNone(rn.check_config(cfg))
+        bt = self.bt(self.CH12, self.ST28, red=lambda a, d: a.startswith("C"), cfg={"backtest_horizon_months": 6})
+        self.assertIn("backtest_horizon_months is no longer used", rn.backtest_text(bt))
+
+    def test_text_states_counts_lift_auc_and_verdict(self):
+        bt = self.bt(self.CH12, self.ST28, red=lambda a, d: a.startswith("C"))
+        t = rn.backtest_text(bt)
+        self.assertIn("120 days before", t)
+        self.assertIn("40 accounts tested, 12 churned; base rate 30.0%", t)
+        self.assertIn("churns from 2025-12 to 2026-06", t)
+        self.assertIn("red at that snapshot", t)
+        self.assertIn("Red: 12 of 12 churned", t)
+        self.assertIn("lift 3.33", t)
+        self.assertIn("AUC 1.00", t)
+        self.assertIn("Verdict: separates", t)
+        self.assertNotIn("validated", t)
+
+    def test_undated_signals_are_not_tested(self):
+        bt = self.bt(["C1"], ["S1"], dated=False)   # a date column with blank cells: nothing can be placed
+        self.assertTrue(bt["status"].startswith("not confirmed on your data: none of the 1 churns"), bt["status"])
+        self.assertNotIn("verdict", bt)
+
+    def test_no_churn_is_not_tested(self):
+        bt = self.bt([], ["S1", "S2"])
         self.assertTrue(bt["status"].startswith("not tested on your data"))
         self.assertIn("no churn", bt["status"])
 
-    def test_no_movements_is_not_validated(self):
-        (sig, info), _ = self.setup_files()
-        self.assertTrue(rn.backtest(sig, info, None, rn.config(), AS_OF)["status"].startswith("not tested on your data"))
+    def test_no_movements_is_not_tested(self):
+        sigs, info, _ = self.build(["C1"], ["S1"])
+        self.assertTrue(rn.backtest(sigs, info, None, rn.config(), AS_OF)["status"].startswith("not tested on your data"))
+
+
+UH = ["account", "month", "consumed"]
+HB = ["account", "contract_id", "start", "renewal_date", "term_months", "auto_renew", "commitment", "annual_value",
+      "currency"]
+
+
+class UsageBurn(Tmp):
+    """commitment-burn-rate: (consumed / committed) / (days elapsed / days in term), projected run-out from the last
+    3 months, fast burn opens an early renewal, slow burn is a renewal risk, pay-as-you-go has nothing to burn."""
+
+    def burn(self, monthly, cfg=None, contracts=None):
+        cal = self.contracts(HB, contracts or [
+            ["Fast", "F1", "2026-04-01", "2027-04-01", "12", "no", "120000", "120000", "USD"],
+            ["Slow", "S1", "2026-04-01", "2027-04-01", "12", "no", "120000", "120000", "USD"],
+            ["Used", "U1", "2026-04-01", "2027-04-01", "12", "no", "120000", "120000", "USD"],
+            ["Payg", "P1", "2026-04-01", "2027-04-01", "12", "no", "", "30000", "USD"],
+            ["Quiet", "Q1", "2026-04-01", "2027-04-01", "12", "no", "50000", "50000", "USD"],
+        ])
+        rows = []
+        for acct, amount in monthly.items():
+            rows += [[acct, f"2026-{m:02d}", str(amount)] for m in range(4, 12)]
+        usage, _ = rn.load_usage(write_csv(os.path.join(self.d, "u.csv"), UH, rows))
+        return {r["contract_id"]: r for r in rn.usage_burn(cal, usage, AS_OF, rn.config(cfg))["rows"]}
+
+    def test_burn_ratio_run_out_and_flags(self):
+        b = self.burn({"Fast": 12000, "Slow": 4000, "Used": 16000, "Payg": 2500})
+        f = b["F1"]
+        self.assertEqual((f["consumed"], f["consumed_pct"], f["term_elapsed_pct"]), (96000.0, 80.0, 66.8))
+        self.assertEqual(f["burn_ratio"], 1.2)
+        self.assertEqual(f["projected_run_out"], "2027-01-30")
+        self.assertEqual(f["flag"], "Early renewal")
+        self.assertEqual(b["S1"]["burn_ratio"], 0.4)
+        self.assertEqual(b["S1"]["flag"], "Slow burn")
+        self.assertEqual(b["U1"]["flag"], "Commitment used up")
+        self.assertEqual(b["P1"]["flag"], "Pay as you go")
+        self.assertIn("no commitment to burn", b["P1"]["what"])
+        self.assertTrue(b["Q1"]["flag"].startswith("not assessed"))
+
+    def test_slightly_fast_burn_is_on_pace_not_early_renewal(self):
+        # decoy: ratio about 1.05 runs out only days before the renewal; burn_fast (1.2) and the 30-day margin hold
+        b = self.burn({"Fast": 10500})
+        self.assertLess(b["F1"]["burn_ratio"], 1.2)
+        self.assertEqual(b["F1"]["flag"], "On pace")
+
+    def test_account_usage_is_not_split_across_two_commitments(self):
+        cal = self.contracts(HB, [
+            ["Twin", "T1", "2026-04-01", "2027-04-01", "12", "no", "60000", "60000", "USD"],
+            ["Twin", "T2", "2026-04-01", "2027-04-01", "12", "no", "60000", "60000", "USD"],
+        ])
+        usage, _ = rn.load_usage(write_csv(os.path.join(self.d, "u.csv"), UH, [["Twin", "2026-10", "100"]]))
+        rows = rn.usage_burn(cal, usage, AS_OF, rn.config())["rows"]
+        self.assertEqual([r["flag"].startswith("not assessed") and "contract_id" in r["flag"] for r in rows], [True, True])
+
+    def test_pricing_model_seat_skips_and_pay_as_you_go_reads_as_such(self):
+        cal = self.contracts(HB + ["pricing_model"], [
+            ["Seat", "S1", "2026-04-01", "2027-04-01", "12", "no", "", "30000", "USD", "seat"],
+            ["Payg", "P1", "2026-04-01", "2027-04-01", "12", "no", "", "30000", "USD", "pay as you go"],
+        ])
+        usage, _ = rn.load_usage(write_csv(os.path.join(self.d, "u.csv"), UH, [["Seat", "2026-10", "100"],
+                                                                              ["Payg", "2026-10", "100"]]))
+        rows = {r["contract_id"]: r for r in rn.usage_burn(cal, usage, AS_OF, rn.config())["rows"]}
+        self.assertNotIn("S1", rows)
+        self.assertEqual(rows["P1"]["flag"], "Pay as you go")
+
+    def test_no_commitment_column_is_not_read_as_pay_as_you_go(self):
+        cal = self.contracts(H, [["Payg", "P1", "2026-04-01", "2027-04-01", "12", "no", "", "", "30000", "USD", "x"]])
+        usage, _ = rn.load_usage(write_csv(os.path.join(self.d, "u.csv"), UH, [["Payg", "2026-10", "100"]]))
+        row = rn.usage_burn(cal, usage, AS_OF, rn.config())["rows"][0]
+        self.assertTrue(row["flag"].startswith("not assessed: commitment"), row["flag"])
+
+    def test_thresholds_are_configurable(self):
+        b = self.burn({"Fast": 12000}, cfg={"burn_fast": 1.5})
+        self.assertEqual(b["F1"]["flag"], "Early renewal", "the run-out date before renewal still opens it")
+        b = self.burn({"Slow": 4000}, cfg={"burn_slow": 0.3})
+        self.assertEqual(b["S1"]["flag"], "On pace")
+
+    def test_cli_writes_usage_burn_and_report_section(self):
+        c = write_csv(os.path.join(self.d, "c.csv"), HB,
+                      [["Fast", "F1", "2026-04-01", "2027-04-01", "12", "no", "120000", "120000", "USD"]])
+        u = write_csv(os.path.join(self.d, "u.csv"), UH, [["Fast", f"2026-{m:02d}", "12000"] for m in range(4, 12)])
+        out = os.path.join(self.d, "out")
+        code, line = run("--contracts", c, "--usage", u, "--as-of", "2026-12-01", "--out", out)
+        self.assertEqual(code, 0)
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertIn("## Usage commitments", text)
+        self.assertIn("Early renewal", text)
+        with open(os.path.join(out, "renewals_summary.json"), encoding="utf-8") as fh:
+            self.assertEqual(json.load(fh)["usage"]["early_renewal"], ["F1"])
+        self.assertTrue(os.path.exists(os.path.join(out, "usage_burn.csv")))
+
+    def test_no_usage_file_is_not_assessed(self):
+        c = write_csv(os.path.join(self.d, "c.csv"), HB,
+                      [["Fast", "F1", "2026-04-01", "2027-04-01", "12", "no", "120000", "120000", "USD"]])
+        out = os.path.join(self.d, "out")
+        run("--contracts", c, "--as-of", "2026-12-01", "--out", out)
+        with open(os.path.join(out, "renewals_summary.json"), encoding="utf-8") as fh:
+            self.assertTrue(json.load(fh)["usage"]["status"].startswith("not assessed"))
 
 
 def run(*argv):
@@ -1110,34 +1405,6 @@ class AtRiskTiers(Tmp):
         self.assertEqual(rn.at_risk(cal, h, champ, cfg)[0]["tier"], "action")
 
 
-class BacktestHonesty(Tmp):
-    setup_files = Backtest.setup_files
-
-    def test_fewer_than_half_scored_is_not_validated(self):
-        (sig, info), moves = self.setup_files()
-        moves.extend([{**m, "account": a, "key": a.lower()} for a in ("Z1", "Z2", "Z3", "Z4", "Z5")
-                      for m in moves if m["key"] == "x1"])                   # 5 more churns with no score at all
-        bt = rn.backtest(sig, info, moves, rn.config(), AS_OF)
-        self.assertEqual((bt["churn_events"], bt["churns_scored"], bt["unscored_churns"]), (9, 4, 5))
-        self.assertNotIn("validated", bt["status"])
-        self.assertIn("4 of 9", bt["status"])
-        self.assertEqual(bt["hit_rate"]["n"], 4)
-
-    def test_counts_are_given_when_validated(self):
-        (sig, info), moves = self.setup_files()
-        bt = rn.backtest(sig, info, moves, rn.config(), AS_OF)
-        self.assertEqual((bt["status"], bt["churns_scored"], bt["unscored_churns"]), ("validated", 4, 0))
-
-    def test_report_states_scored_and_unscored(self):
-        bt = {"status": "partly tested: only 4 of 9 churns could be scored (fewer than half), so the score is not "
-                        "confirmed on your data", "horizon_months": 6, "churn_events": 9, "churns_scored": 4,
-              "unscored_churns": 5, "hit_rate": rn.rate(3, 4, 30), "precision": rn.rate(3, 3, 30)}
-        text = "\n".join(rn.report(AS_OF, {}, [], {"traps": [], "count_by_hand": []}, {"rows": [], "at_stake": []}, [],
-                                   None, {"A": {}}, bt, {"rows": [], "notes": [], "months": []}, [], [], [], rn.config()))
-        self.assertIn("9 churns: 4 scored, 5 could not be scored", text)
-        self.assertNotIn("validated", text)
-
-
 class WeightsStated(Tmp):
     def report_text(self, cfg):
         return "\n".join(rn.report(AS_OF, {}, [], {"traps": [], "count_by_hand": []}, {"rows": [], "at_stake": []},
@@ -1314,35 +1581,6 @@ class JudgeFindings(Tmp):
         text, _ = self.run_cli([r + [""] for r in URGENT[:2]], "--arr-movements", mv)
         self.assertNotIn("revops-", text)
         self.assertIn("bridge_nrr_pct / bridge_grr_pct", section(text, "## Retention"))
-
-
-class BacktestWording(Tmp):
-    def test_both_rates_name_their_anchor_and_the_gap_is_explained(self):
-        # quenby: "3 of 7 churns were red" next to "6 of 7 red accounts churned" read as a contradiction. Both are
-        # right: one reads each churn's latest score, the other starts from an account's first red score, so an
-        # account red earlier that recovered before churning counts in the second only.
-        # W1 turned red too recently for the second rate (no 6 months observed after) and has churned: without
-        # naming it, "red last" + "red earlier" (3) would not match the second rate's churned count (2)
-        mv = [[a, "2025-12", "1000", "0", "0", "0", "0"] for a in ("Z1", "X1", "W1")]
-        mv += [[a, "2026-06", "", "0", "0", "0", "1000"] for a in ("Z1", "X1")]
-        mv += [["X1", "2026-11", "", "0", "0", "0", "0"], ["W1", "2026-11", "", "0", "0", "0", "1000"]]
-        sig = [["Z1", "2026-01-31"] + RED_ROW, ["Z1", "2026-04-30"] + GREEN_ROW,
-               ["X1", "2026-01-31"] + GREEN_ROW, ["X1", "2026-04-30"] + RED_ROW,
-               ["W1", "2026-04-30"] + GREEN_ROW, ["W1", "2026-10-31"] + RED_ROW]
-        sp = write_csv(os.path.join(self.d, "s.csv"), SH, sig)
-        sigs, info = rn.load_signals(sp)
-        bt = rn.backtest(sigs, info, rn.load_movements(write_csv(os.path.join(self.d, "m.csv"), MH, mv))[0],
-                         rn.config(), AS_OF)
-        self.assertEqual((bt["hit_rate"]["x"], bt["hit_rate"]["n"]), (2, 3))
-        self.assertEqual((bt["precision"]["x"], bt["precision"]["n"]), (2, 2))
-        self.assertEqual((bt["red_earlier_not_last"], bt["red_too_recent"], bt["red_too_recent_churned"]), (1, 1, 1))
-        t = rn.backtest_text(bt)
-        self.assertIn("Churns whose latest score before the churn was red: 66.7% (2 of 3;", t)
-        self.assertIn("accounts that turned red, with 6 months observed after their first red score, and churned "
-                      "within those 6 months: 100.0% (2 of 2;", t)
-        self.assertIn("1 account turned red too recently to count there (1 of them has churned since).", t)
-        self.assertIn("The first rate leaves out 1 churned account that was red earlier in the 6 months but no "
-                      "longer red at its last score before the churn.", t)
 
 
 if __name__ == "__main__":

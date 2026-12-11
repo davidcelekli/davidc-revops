@@ -1,0 +1,11 @@
+[
+ {
+  "id": "OS-m1",
+  "skill": "revops-onboarding-support",
+  "case": "OS-02-auto-ack-not-first-response",
+  "file": "scripts/onboarding_support.py",
+  "find": "        if fh:\n            t[\"first_human\"] = fh[0]\n        elif fr and (by in HUMAN",
+  "replace": "        if fr:\n            t[\"first_human\"] = fr[0]\n        elif fr and (by in HUMAN",
+  "note": "the first reply of any kind (an automatic acknowledgement included) stops the first-response clock"
+ }
+]

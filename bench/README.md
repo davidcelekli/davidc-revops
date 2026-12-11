@@ -1,8 +1,9 @@
-# bench: a synthetic GTM benchmark for the twelve revops skills
+# bench: a synthetic GTM benchmark for twelve of the revops skills
 
-`bench/` tests every skill in this pack against 26 fictional companies. Each company is simulated from
-`max(founding, 2022-01-01)` to the fixed as-of date 2026-11-30: org chart, reps who are hired, ramp and
-leave, accounts, contacts, deals with stage and close-date history, weekly pipeline snapshots, quotes,
+`bench/` tests the first twelve skills in this pack against 26 fictional companies (the five added in
+December 2026, lead lifecycle, quota and capacity, billing and collections, onboarding and support and marketing
+performance, are not in it yet). Each company is simulated from `max(founding, 2022-01-01)` to the fixed as-of
+date 2026-11-30: org chart, reps who are hired, ramp and leave, accounts, contacts, deals with stage and close-date history, weekly pipeline snapshots, quotes,
 contracts, invoices, an ARR bridge, health signals, contract documents, call notes, email threads and a
 QBR draft. Known findings ("plants"), look-alikes that must stay quiet ("decoys"), hard cases and messy
 data are written into each world on purpose. Each plant goes into an answer key when it is planted, so

@@ -103,6 +103,10 @@ class Planted(unittest.TestCase):
         self.assertEqual([(x["variable"], x["low_band"], x["direction"]) for x in f],
                          [("contacts_engaged", "1", "higher")])
         self.assertLess(f[0]["p_value"], 0.001)
+        # the planted gap is inside each deal type, not deal-type mix (Mantel-Haenszel across types)
+        self.assertEqual(f[0]["within_types"], "holds within deal types")
+        self.assertEqual(self.s["engagement"]["type_mix"], [])
+        self.assertIn("It holds inside each deal type too.", self.report)
         self.assertIn("Association, not cause", self.report)
         band = next(r for r in read_csv(os.path.join(self.out, "engagement_vs_outcome.csv"))
                     if r["variable"] == "contacts_engaged" and r["basis"] == "early window" and r["band"] == "1")

@@ -1,0 +1,6 @@
+{
+ "id": "IC-03-plg-usage-fit-to-sales",
+ "skill": "revops-icp-scoring",
+ "title": "PLG lens: fitting free workspace with high product usage",
+ "command": "{py} {skill}/scripts/icp_score.py --customers {input}/customers.csv --prospects {input}/prospects.csv --lost {input}/lost_deals.csv --out {out}"
+}

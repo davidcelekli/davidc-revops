@@ -1,0 +1,6 @@
+{
+ "id": "MP-03-lens-payback-by-segment",
+ "skill": "revops-marketing-performance",
+ "title": "CAC payback 17 months for SMB and 20 months for enterprise",
+ "command": "{py} {skill}/scripts/marketing_performance.py --opportunities {input}/opportunities.csv --spend {input}/spend.csv --config {input}/config.json --as-of 2026-12-01 --out {out}"
+}

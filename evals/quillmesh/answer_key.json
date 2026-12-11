@@ -676,7 +676,7 @@
    "id": "quillmesh-ICP-busypoorfit",
    "skill": "revops-icp-scoring",
    "pattern": "heavy users who are a poor fit",
-   "what": "5 prospects use the product heavily but match the worst-fit profile. They should be Tier 3 with routing 'qualification check', not sent to an AE.",
+   "what": "5 prospects use the product heavily but match the worst-fit profile. They should be Tier 3 with routing 'self-serve or nurture' (low fit goes to no person, whatever the intent), not sent to an AE.",
    "records": [
     "P0025",
     "P0088",
@@ -712,7 +712,7 @@
       "P0168"
      ],
      "contains": {
-      "suggested_routing": "qualification check"
+      "suggested_routing": "self-serve"
      }
     }
    ]
@@ -943,7 +943,7 @@
    "id": "quillmesh-DD-usagespike",
    "skill": "revops-deal-desk",
    "pattern": "usage spikes billed as overage",
-   "what": "4 usage customers ran at 2.2-3.5x their committed volume for the last two months and were invoiced overage. The reconciliation has no notion of usage overage, so it should label these 'possible overbilling'. The right reading is legitimate overage (and an expansion signal), not a billing error.",
+   "what": "4 usage customers ran at 2.2-3.5x their committed volume for the last two months and were invoiced overage in arrears. The right reading is legitimate overage (and an expansion signal), not a billing error: without a usage export the reconciliation should label these 'not assessed: usage billed in arrears', never 'possible overbilling'.",
    "records": [
     "OP00504",
     "OP00572",
@@ -953,6 +953,20 @@
    "checks": [
     {
      "type": "csv_rows",
+     "file": "deal-desk/reconciliation_exceptions.csv",
+     "key": "deal_id",
+     "ids": [
+      "OP00504",
+      "OP00572",
+      "OP00674",
+      "OP00725"
+     ],
+     "contains": {
+      "label": "usage billed in arrears"
+     }
+    },
+    {
+     "type": "csv_absent",
      "file": "deal-desk/reconciliation_exceptions.csv",
      "key": "deal_id",
      "ids": [

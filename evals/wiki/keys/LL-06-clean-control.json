@@ -1,0 +1,52 @@
+{
+ "id": "LL-06-clean-control",
+ "skill": "revops-lead-lifecycle",
+ "kind": "control",
+ "polarity": "noflag",
+ "expected": "Nothing at high or medium severity: nine MQLs spread 3/3/3 over three SDRs, assigned in a minute, touched by a call in 45 minutes, accepted and SQL within days. The Saturday hand-raiser answered Monday 09:40 is 40 business minutes (inside 1 business hour). The customer expansion lead sits with the CSM, which is correct.",
+ "derivation": "metrics/time-to-first-touch.md: count business hours when the SLA is written in business hours; target 1 business hour [^shoutex]. failure-modes/owned-account-leads-misrouted.md: expansion by the same team goes to the CSM [^operator]. Acceptance 100% of decided MQLs is above the 70% floor [^operator].",
+ "wiki": [
+  {
+   "page": "metrics/time-to-first-touch.md",
+   "sources": [
+    "shoutex",
+    "hbr"
+   ]
+  },
+  {
+   "page": "failure-modes/owned-account-leads-misrouted.md",
+   "sources": [
+    "operator",
+    "pocus"
+   ]
+  },
+  {
+   "page": "metrics/mql-acceptance-rate.md",
+   "sources": [
+    "operator",
+    "pedguide",
+    "rework"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv",
+   "file": "findings.csv",
+   "where_in": {
+    "severity": [
+     "high",
+     "medium"
+    ]
+   },
+   "op": "absent",
+   "missing_ok": true
+  }
+ ]
+}

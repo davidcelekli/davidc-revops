@@ -1,0 +1,6 @@
+{
+ "id": "DB-01-nrr-window-quarterly",
+ "skill": "revops-dashboards",
+ "title": "Four-quarter ARR bridge with no new logos",
+ "command": "{py} {skill}/scripts/build_dashboard.py --spec {input}/spec.json --out {out}"
+}

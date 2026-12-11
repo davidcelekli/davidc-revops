@@ -174,6 +174,133 @@ class Verdicts(unittest.TestCase):
         self.assertEqual(res["findings"], [])
 
 
+class SingleThreaded(unittest.TestCase):
+    """Decision-maker engagement and single-threaded late-stage deals (wiki failure-modes/single-threaded-deals;
+    Ebsta: decision-makers engaged in the first two stages went with ~55% higher win rates)."""
+
+    def setUp(self):
+        a = lambda day, c: {"date": day, "type": "Meeting", "direction": "inbound", "contact": c}  # noqa: E731
+        self.entries = hist(("Discovery", D(2026, 9, 1)), ("Qualified", D(2026, 9, 20)), ("Proposal", D(2026, 10, 10)),
+                            ("Negotiation", D(2026, 11, 1)))
+        self.one = [a(D(2026, 9, 5), "K1"), a(D(2026, 10, 20), "K1")]
+        self.cfo_late = self.one + [a(D(2026, 11, 5), "K2")]
+        self.cfo_early = self.one + [a(D(2026, 9, 25), "K2")]
+        self.roles = {"K1": "Champion", "K2": "CFO"}
+
+    def metrics(self, acts):
+        return m.deal_metrics(deal("A", "open", D(2026, 9, 1)), self.entries, acts, self.roles, ORDER, CFG,
+                              D(2026, 12, 1))
+
+    def test_one_contact_late_stage_is_single_threaded(self):
+        v = self.metrics(self.one)
+        self.assertEqual((v["dm_engaged"], v["dm_engaged_by_stage2"], v["single_threaded"]), (False, False, True))
+
+    def test_decision_maker_met_late(self):
+        v = self.metrics(self.cfo_late)
+        self.assertEqual((v["dm_engaged"], v["dm_engaged_by_stage2"], v["single_threaded"]), (True, False, False))
+
+    def test_decision_maker_by_stage_two(self):
+        v = self.metrics(self.cfo_early)
+        self.assertEqual((v["dm_engaged"], v["dm_engaged_by_stage2"], v["single_threaded"]), (True, True, False))
+
+    def test_without_roles_only_the_contact_count_decides(self):
+        v = m.deal_metrics(deal("A", "open", D(2026, 9, 1)), self.entries, self.cfo_late, {}, ORDER, CFG,
+                           D(2026, 12, 1))
+        self.assertIsNone(v["dm_engaged"])
+        self.assertFalse(v["single_threaded"])
+        early = m.deal_metrics(deal("B", "open", D(2026, 9, 1)), self.entries[:2], self.one, self.roles, ORDER, CFG,
+                               D(2026, 12, 1))
+        self.assertIsNone(early["single_threaded"])   # not at a late stage yet
+
+    def test_summary(self):
+        recs = [dict(self.metrics(self.one), opportunity_id="A", outcome="open"),
+                dict(self.metrics(self.cfo_early), opportunity_id="B", outcome="open")]
+        st = m.single_threading(recs)
+        self.assertEqual((st["late_open"], st["single_threaded"], st["ids"]), (2, 1, ["A"]))
+
+
+class CycleLength(unittest.TestCase):
+    """Median days to close, won and lost apart, by deal type (wiki metrics/sales-cycle-length); from acceptance
+    when the acceptance stage is set."""
+
+    def test_won_vs_lost_by_type(self):
+        deals = [deal("W1", "won", D(2026, 1, 1), D(2026, 3, 2)), deal("W2", "won", D(2026, 1, 1), D(2026, 4, 1)),
+                 deal("L1", "lost", D(2026, 1, 1), D(2026, 1, 21)),
+                 deal("E1", "won", D(2026, 1, 1), D(2026, 1, 31), type_="Expansion")]
+        out = m.cycle_lengths(deals, {}, CFG, True)
+        self.assertEqual(out["all"]["won_median"], 60)
+        self.assertEqual(out["by_type"]["New business"]["won_median"], 75)
+        self.assertEqual(out["by_type"]["New business"]["lost_median"], 20)
+        self.assertEqual(out["by_type"]["Expansion"]["won_n"], 1)
+        self.assertEqual(out["start"], "created date")
+        cfg = dict(CFG, acceptance_stage="Qualified")
+        h = {"W1": [("Discovery", D(2026, 1, 1)), ("Qualified", D(2026, 2, 1))]}
+        out = m.cycle_lengths(deals[:1], h, cfg, False)
+        self.assertEqual(out["all"]["won_median"], 29)
+        self.assertEqual(out["start"], "entry to Qualified")
+
+
+class StratifiedByType(unittest.TestCase):
+    """Expansion deals have fewer contacts and win more often (Ebsta: about 5 vs 8 stakeholders, 45% vs 19% win
+    rates), so a pooled contacts-vs-outcome gap can be deal-type mix. It is a finding only if it holds within types
+    (Mantel-Haenszel across types)."""
+
+    def typed(self, type_, won, contacts):
+        return dict(closed_record(won, contacts, 5), type=type_)
+
+    def test_type_mix_decoy_stays_quiet(self):
+        recs = []
+        for i in range(200):   # expansion: mostly 1 contact, 70% won; new business: mostly 4, 20% won; flat inside each
+            few, k = i % 5 != 0, (i // 5) % 10   # k runs 0-9 inside each band, so each band wins at its type's rate
+            recs.append(self.typed("Expansion", k < 7, 1 if few else 4))
+            recs.append(self.typed("New business", k < 2, 4 if few else 1))
+        pooled = m.engagement_vs_outcome([dict(r, type="") for r in recs], CFG)
+        self.assertIn("contacts_engaged", [f["variable"] for f in pooled["findings"]])   # the decoy is real ...
+        res = m.engagement_vs_outcome(recs, CFG)
+        self.assertNotIn("contacts_engaged", [f["variable"] for f in res["findings"]])   # ... and not reported
+        mix = {x["variable"]: x for x in res["type_mix"]}
+        self.assertIn("contacts_engaged", mix)
+        self.assertGreater(mix["contacts_engaged"]["stratified_p_value"], 0.05)
+
+    def test_type_mix_verdict_never_says_differs(self):
+        """Round 2: the finding was dropped but the verdict (summary, engagement_vs_outcome.csv, report table) still
+        said "differs" for contacts_engaged, on every basis. Within each type the win rate is the same in every band."""
+        recs = []
+        for i in range(200):   # expansion: 1 contact, 70% won; new business: 4 contacts, 20% won; flat inside each
+            few, k = i % 5 != 0, (i // 5) % 10
+            recs.append(dict(self.typed("Expansion", k < 7, 1 if few else 4), type="Expansion"))
+            recs.append(dict(self.typed("New business", k < 2, 4 if few else 1), type="New business"))
+        res = m.engagement_vs_outcome(recs, CFG)
+        contacts = [v for v in res["verdicts"] if v["variable"] == "contacts_engaged"]
+        self.assertTrue(contacts)
+        for v in contacts:
+            self.assertNotEqual(v["verdict"], "differs", v)
+        self.assertEqual(next(v for v in contacts if v["basis"] == "early window")["verdict"],
+                         "explained by deal-type mix")
+        rows = [r for r in res["rows"] if r["variable"] == "contacts_engaged"]
+        self.assertNotIn("differs", {r["verdict"] for r in rows})
+        self.assertIn("explained by deal-type mix", {r["verdict"] for r in rows})
+        self.assertNotIn("contacts_engaged", [x["variable"] for x in res["exposure_only"]])
+
+    def test_a_gap_inside_every_type_is_kept(self):
+        recs = []
+        for i in range(120):   # inside each type, 4 contacts wins far more than 1
+            for t in ("Expansion", "New business"):
+                recs.append(self.typed(t, i % 10 < 7, 4))
+                recs.append(self.typed(t, i % 10 < 2, 1))
+        res = m.engagement_vs_outcome(recs, CFG)
+        f = {x["variable"]: x for x in res["findings"]}
+        self.assertIn("contacts_engaged", f)
+        self.assertEqual(f["contacts_engaged"]["within_types"], "holds within deal types")
+        self.assertLess(f["contacts_engaged"]["stratified_p_value"], 0.001)
+
+    def test_cmh(self):
+        # one stratum with no association: statistic about 0
+        self.assertGreater(m.cmh_p([(10, 10, 10, 10)]), 0.9)
+        self.assertLess(m.cmh_p([(40, 10, 10, 40), (30, 10, 10, 30)]), 1e-6)
+        self.assertIsNone(m.cmh_p([(5, 0, 0, 0)]))
+
+
 class Stalls(unittest.TestCase):
     def test_p75_by_stage_and_type_with_fallback(self):
         won = [{"type": "Expansion", "visits": [("Proposal", x)]} for x in range(1, 13)]   # P75 = 9

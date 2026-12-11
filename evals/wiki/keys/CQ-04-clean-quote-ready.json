@@ -1,0 +1,33 @@
+{
+ "id": "CQ-04-clean-quote-ready",
+ "skill": "revops-cpq",
+ "kind": "control",
+ "polarity": "noflag",
+ "expected": "Status 'ready' with no pending approvals: a 10% discount sits in the rep's own band and nothing else is non-standard.",
+ "derivation": "discount-approval-matrix band A ('within the rep's own authority'): 10% < 20% limit; standard payment terms (net 30, gitdd: GitLab deal desk handbook) and annual upfront billing are the matrix's standard column.",
+ "wiki": [
+  {
+   "page": "templates/discount-approval-matrix.md",
+   "sources": [
+    "gitorder",
+    "gitdd"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "json",
+   "file": "priced_quote.json",
+   "path": "status",
+   "op": "eq",
+   "value": "ready"
+  },
+  {
+   "type": "json",
+   "file": "priced_quote.json",
+   "path": "approvals_pending",
+   "op": "falsy"
+  }
+ ]
+}

@@ -93,7 +93,7 @@ Each service below is provided as described in the provider's service documentat
 
 **4. Payment details** The provider's bank details are printed on each invoice. The customer confirms any change to them by phone with a known contact at the provider before paying, and the provider never asks for a change by email alone.
 
-**5. Renewal** At the end of the subscription term, this order form renews for a term of the same length unless either party gives written notice of non-renewal at least thirty days before the term ends. Renewal pricing may increase by the uplift stated in the special terms, if any.
+**5. Renewal** At the end of the subscription term, this order form renews for a term of the same length unless either party gives written notice of non-renewal at least thirty days before the term ends. Renewal pricing may increase by the renewal uplift stated in this order form, if any.
 
 **6. Additional purchases** The customer may buy more of any listed service during the term at the unit prices above, prorated to the end of the term, by signing a further order form.
 

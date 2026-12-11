@@ -1,0 +1,54 @@
+{
+ "id": "QC-05-clean-control",
+ "skill": "revops-quota-capacity",
+ "kind": "control",
+ "polarity": "noflag",
+ "expected": "No high or medium finding: every rep is ramped and in seat; attainment 85-115% (median 100%, 3 of 5 at quota); quota-to-OTE 4.5x inside the 4-5x mid-market band; credit table pays new and expansion only, renewals on the increase, nothing on automatic renewals or step-ups, 90-day clawback; bookings spread evenly by month.",
+ "derivation": "metrics/quota-to-ote-ratio.md: 4-5x mid-market [^lemkin]; failure-modes/comp-pays-wrong-behaviour.md: automatic renewals and step-ups pay nothing [^operator], clawback in a stated window [^captivate], no end-of-quarter spike [^larkin]; metrics/quota-attainment.md: median and spread [^tunmed].",
+ "wiki": [
+  {
+   "page": "metrics/quota-to-ote-ratio.md",
+   "sources": [
+    "lemkin",
+    "bridgeae"
+   ]
+  },
+  {
+   "page": "failure-modes/comp-pays-wrong-behaviour.md",
+   "sources": [
+    "operator",
+    "captivate",
+    "larkin"
+   ]
+  },
+  {
+   "page": "metrics/quota-attainment.md",
+   "sources": [
+    "rre",
+    "tunmed"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "json",
+   "file": "quota_capacity_summary.json",
+   "path": "findings",
+   "op": "not_contains",
+   "value": "\"severity\": \"high\""
+  },
+  {
+   "type": "json",
+   "file": "quota_capacity_summary.json",
+   "path": "findings",
+   "op": "not_contains",
+   "value": "\"severity\": \"medium\""
+  }
+ ]
+}

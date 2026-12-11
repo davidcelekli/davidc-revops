@@ -1,0 +1,44 @@
+{
+ "id": "OS-05-lens-weekday-clock",
+ "skill": "revops-onboarding-support",
+ "kind": "lens",
+ "polarity": "noflag",
+ "expected": "T-501 is inside the 8-hour enterprise target on a weekday clock: Friday 22:00-24:00 (2 h) plus Monday 00:00-05:00 (5 h) = 7 hours, though 55 calendar hours passed. T-502 (10 hours on a Tuesday) is a breach, so the clock is running.",
+ "derivation": "metrics/first-response-time.md: enterprise target 8 hours, 'working days'; 'Business hours or calendar hours must match how the target is written' [^phsupport]; metrics/sla-compliance-rate.md: 'One company's support targets count weekdays only' [^phsupport].",
+ "wiki": [
+  {
+   "page": "metrics/first-response-time.md",
+   "sources": [
+    "phsupport"
+   ]
+  },
+  {
+   "page": "metrics/sla-compliance-rate.md",
+   "sources": [
+    "phsupport",
+    "glattn"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "sla_breaches.csv",
+   "regex": "(?m)^(?=[^\\n]*T-501)[^\\n]*$",
+   "op": "absent",
+   "missing_ok": true
+  },
+  {
+   "type": "text",
+   "file": "sla_breaches.csv",
+   "regex": "(?m)^(?=[^\\n]*T-502)[^\\n]*$",
+   "op": "present"
+  }
+ ]
+}

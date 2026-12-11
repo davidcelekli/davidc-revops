@@ -1,0 +1,6 @@
+{
+ "id": "LL-06-clean-control",
+ "skill": "revops-lead-lifecycle",
+ "title": "Every lead routed, touched, decided and given an outcome; weekend hand-raise answered Monday 09:40",
+ "command": "{py} {skill}/scripts/lead_lifecycle.py --leads {input}/leads.csv --owners {input}/owners.csv --accounts {input}/accounts.csv --config {input}/config.json --as-of 2026-12-01 --out {out}"
+}

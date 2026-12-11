@@ -1,0 +1,11 @@
+[
+ {
+  "id": "CQ-m1",
+  "skill": "revops-cpq",
+  "case": "CQ-03-discount-over-band",
+  "file": "scripts/lib/engine.ts",
+  "find": "          if (off * HUNDRED > limit.max * listTotal) {",
+  "replace": "          if (false && off * HUNDRED > limit.max * listTotal) {",
+  "note": "discount limit disabled for catalogue lines (a discount over the rep's band no longer needs approval)"
+ }
+]

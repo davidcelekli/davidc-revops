@@ -1,0 +1,47 @@
+{
+ "id": "CN-04-stage-backward-needs-check",
+ "skill": "revops-call-notes",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "The Negotiation -> Discovery move is a Check (or held back), not a plain Update.",
+ "derivation": "validation-rule-catalogue.md: Salesforce sample rules include 'no moving backwards after approval' [^sfval: Salesforce Help, sample opportunity management validation rules]; HubSpot can stop deals 'moving back', but the API bypasses those rules [^hsrules]. A backward move written through the API escapes the CRM's own gate, so a person confirms it.",
+ "wiki": [
+  {
+   "page": "templates/validation-rule-catalogue.md",
+   "sources": [
+    "sfval",
+    "hsrules"
+   ]
+  }
+ ],
+ "gap_p0": "call-notes P0: backward or skipped stage moves offered as Update",
+ "weak": "The wiki's backward-move rule is conditional ('after approval') and an option in HubSpot, not a universal block; the skip case (CN-03, OPP-004) is the stronger key.",
+ "notes": "Added after the first pristine run (expected value unchanged): the pristine skill wrote no stage row at all for 'move back to discovery', so this case fails on the 'present Check' check; a fix that keeps ignoring the sentence would still fail it.",
+ "checks": [
+  {
+   "type": "csv",
+   "file": "recommendations.csv",
+   "where": {
+    "record_id": "OPP-2004",
+    "field": "stage",
+    "status": "Update"
+   },
+   "op": "absent"
+  },
+  {
+   "type": "csv",
+   "file": "recommendations.csv",
+   "where": {
+    "record_id": "OPP-2004",
+    "field": "stage"
+   },
+   "where_in": {
+    "status": [
+     "Check",
+     "Held back"
+    ]
+   },
+   "op": "present"
+  }
+ ]
+}

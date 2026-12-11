@@ -6,6 +6,7 @@ Writes ONLY sample-data/renewals/:
   arr_movements.csv      account x month: starting ARR in the first month, then new, expansion, contraction, churn
   health_signals.csv     monthly snapshots per account: logins, seats, open tickets, NPS, days late
   contacts.csv           champions, sponsors and other contacts with last activity and whether they left
+  usage.csv              monthly metered usage (in dollars of commitment) for the usage-priced accounts
   doc_extract/<doc>/fields.json   made-up documents in the shape revops-doc-extract writes
 
 Planted findings (as of 2026-12-01), so the skill has something real to find:
@@ -18,7 +19,14 @@ Planted findings (as of 2026-12-01), so the skill has something real to find:
   - R-1018 Rowan: the end date comes from a weak document reading, flagged;
   - Lakemont: the champion left; Marlow: the executive sponsor has been quiet for 75 days;
   - Pinecrest: red health score (usage down, seats unused, tickets, detractor, paying late);
-  - eight churned accounts, six of them red in the months before they left (the back-test has something to find);
+  - twelve churned accounts: nine red from six months before they left, two never red (missed churn), and one
+    acquired (churn_reason U1, left out of the back-test as unavoidable); Glenrock red in July 2026 and still a
+    customer (a false alarm). With a 120-day lead the score separates: the back-test has something to find;
+  - R-1024 Ashlowe Works (document): three (3) months' notice and a 7% escalator; the renewal quote is +3%: below escalator;
+  - R-1025 Brookvale Data: a usage commitment burning fast: an early renewal before it runs out;
+  - R-1026 Tarnby Labs: a usage commitment burning slowly: slow burn; R-1027 Dellowmere Metering: pay as you go;
+  - R-1028 Eastcote: auto-renews, no notice period, renews in about 110 days: listed to count by hand (the
+    notice horizon is 180 days, beyond the T-90 bucket);
   - a contract note that reads like an instruction to an AI;
   - R-1022 Vantage Row: no notice basis; the calendar-day deadline (2027-01-19) is outside the window, but a
     business-day reading (60 x 7/5 = 84 days, about 2026-12-26) is inside it: at risk if business days.
@@ -64,7 +72,7 @@ def month_end(x):
 
 
 # contract_id, account, start, end, renewal_date ("" = use end), term, auto, notice, basis, value, cap, quote,
-# currency, status, documents, notes
+# currency, status, documents, notes[, escalator, commitment]
 PLANTED = [
     ("R-1001", "Alderbank", "2026-01-11", "2027-01-10", "", 12, "yes", 60, "calendar", 84000, "", "", "USD", "", "", ""),
     ("R-1002", "Brisklane", "2026-02-21", "2027-02-20", "2027-02-20", 12, "yes", 60, "calendar", 52000, 5, 54000,
@@ -105,7 +113,16 @@ PLANTED = [
     ("R-1021", "Umberlane", "", "", "", "", "no", "", "", 18000, "", "", "USD", "", "", "renewal date to be confirmed"),
     ("R-1022", "Vantage Row", "2026-03-21", "2027-03-20", "", 12, "yes", 60, "", 47000, "", "", "USD", "", "", ""),
     ("R-1023", "Westmere", "2026-07-01", "2027-06-30", "", 12, "yes", 30, "", 21000, "", "", "USD", "", "", ""),
+    ("R-1024", "Ashlowe Works", "2026-04-01", "", "", 12, "", "", "", 80000, "", 82400, "USD", "", "ashlowe_order_form", ""),
+    ("R-1025", "Brookvale Data", "2026-04-01", "2027-03-31", "", 12, "no", 60, "calendar", 120000, "", "", "USD", "", "",
+     "", "", 120000),
+    ("R-1026", "Tarnby Labs", "2026-02-01", "2027-01-31", "", 12, "no", 60, "calendar", 90000, "", "", "USD", "", "",
+     "", "", 90000),
+    ("R-1027", "Dellowmere Metering", "2026-05-01", "2027-04-30", "", 12, "no", 30, "calendar", 30000, "", "", "USD", "", "",
+     "", "", ""),
+    ("R-1028", "Eastcote", "2026-03-22", "2027-03-21", "", 12, "yes", "", "", 36000, "", "", "USD", "", "", ""),
 ]
+USAGE = {"Brookvale Data": 12000, "Tarnby Labs": 3000, "Dellowmere Metering": 2500}   # per month, from the start month
 SYL = ["ash", "bel", "cor", "dun", "fen", "gil", "hal", "ivo", "jar", "kel", "lor", "mer", "nor", "ost", "pry", "ral",
        "sel", "tor", "ul", "ven", "wyn"]
 END = ["field", "brook", "wick", "stone", "ford", "mere", "gate", "holm", "worth", "ley"]
@@ -134,10 +151,13 @@ def fillers(rng, used, n):
     return out
 
 
-CHURNED = [("Vexmoor", "2025-05", True), ("Wrenfield", "2025-08", True), ("Yarrowby", "2025-11", True),
+CHURNED = [("Vexmoor", "2025-08", True), ("Wrenfield", "2025-10", True), ("Yarrowby", "2025-11", True),
            ("Zephyr Lane", "2026-02", True), ("Ambergate", "2026-04", True), ("Blythe & Co", "2026-06", True),
-           ("Cindermoor", "2025-09", False), ("Drakeshaw", "2026-03", False)]
-FALSE_ALARMS = {"Ivydale": "2025-09", "Glenrock": "2025-10"}   # red once, never churned
+           ("Corrigan Mills", "2026-07", True), ("Dunlin Freight", "2026-08", True), ("Fernhollow", "2026-09", True),
+           ("Cindermoor", "2025-09", False), ("Drakeshaw", "2026-03", False), ("Grisedale", "2026-05", False)]
+CHURN_REASON = {"Drakeshaw": "U1 acquired"}       # unavoidable: left out of the back-test
+RED_MONTHS_BEFORE = 6                             # churners turn red this many months before they leave
+FALSE_ALARMS = {"Ivydale": "2025-09", "Glenrock": "2026-07"}   # red once, never churned
 NEW_IN = {"Rowan": "2025-06", "Oakridge": "2025-09", "Northgate": "2026-02", "Quayside": "2025-05"}
 
 GOOD = {"logins_30d": (88, 120), "logins_prev_30d": (80, 100), "use": (0.82, 1.0), "tickets": (0, 1), "nps": (8, 10),
@@ -156,7 +176,8 @@ def snapshot(rng, acct, day, prof, seats):
 def fields_doc(doc, customer, fields, derived=()):
     names = ["customer_name", "order_date", "start_date", "end_date", "renewal_date", "term_length", "list_price",
              "net_price", "discount", "arr", "total_contract_value", "payment_terms", "auto_renewal", "notice_period",
-             "price_uplift_cap", "free_months", "non_standard_clauses"]
+             "price_uplift_cap", "price_escalator", "usage_commitment", "overage_rate", "unused_commitment_rollover",
+             "free_months", "non_standard_clauses"]
     given = {"customer_name": {"value": customer, "page": 1, "text": f"Customer: {customer}",
                                "confidence": "exact-label", "type": "text"}}
     given.update(fields)
@@ -192,6 +213,19 @@ DOCS = {
     "quayside_amendment": fields_doc("quayside_amendment.pdf", "Quayside", {
         "price_uplift_cap": {"value": 7, "unit": "percent", "page": 1, "confidence": "exact-label", "type": "percent",
                              "text": "Price cap: renewal fees may increase by up to 7%"}}),
+    "ashlowe_order_form": fields_doc("ashlowe_order_form.pdf", "Ashlowe Works", {
+        "start_date": {"value": "2026-04-01", "page": 1, "text": "Subscription Start Date: April 1, 2026",
+                       "confidence": "exact-label", "type": "date"},
+        "end_date": {"value": "2027-03-31", "page": 1, "text": "Subscription End Date: March 31, 2027",
+                     "confidence": "exact-label", "type": "date"},
+        "auto_renewal": {"value": True, "page": 2, "text": "renews automatically", "confidence": "pattern",
+                         "type": "boolean"},
+        "notice_period": {"value": 3, "unit": "months", "display": "3 months", "page": 2, "confidence": "pattern",
+                          "text": "three (3) months' written notice of non-renewal", "type": "days"},
+        "price_escalator": {"value": 7, "unit": "percent", "page": 2, "confidence": "pattern", "type": "percent",
+                            "text": "Fees will increase by seven percent (7%) at each renewal"},
+        "arr": {"value": "80000.00", "currency": "USD", "page": 1, "text": "Annual Subscription Fee: $80,000.00",
+                "confidence": "exact-label", "type": "money"}}),
     "rowan_order_form": fields_doc("rowan_order_form.pdf", "Rowan", {
         "end_date": {"value": "2027-05-31", "page": 3, "confidence": "weak", "type": "date",
                      "text": "the term runs until May 31, 2027 unless extended",
@@ -205,12 +239,13 @@ def build(rng):
     used = {p[1] for p in PLANTED} | {c[0] for c in CHURNED}
     contracts = list(PLANTED) + fillers(rng, used, 20)
     head = ["account", "contract_id", "start", "end_date", "renewal_date", "term_months", "auto_renew", "notice_days",
-            "notice_basis", "annual_value", "uplift_cap_pct", "renewal_quote", "currency", "owner", "status",
-            "documents", "notes"]
+            "notice_basis", "annual_value", "uplift_cap_pct", "escalator_pct", "commitment", "renewal_quote",
+            "currency", "owner", "status", "documents", "notes"]
     crow = []
     for i, c in enumerate(contracts):
-        cid, acct, start, end, ren, term, auto, notice, basis, value, cap, quote, ccy, status, docs, notes = c
-        crow.append([acct, cid, start, end, ren, term, auto, notice, basis, value, cap, quote, ccy,
+        cid, acct, start, end, ren, term, auto, notice, basis, value, cap, quote, ccy, status, docs, notes = c[:16]
+        esc, commit = (list(c[16:]) + ["", ""])[:2]
+        crow.append([acct, cid, start, end, ren, term, auto, notice, basis, value, cap, esc, commit, quote, ccy,
                      OWNERS[i % len(OWNERS)], status, docs, notes])
     # ARR: one value per account (the latest contract), USD only; the EUR account is kept out of the movements
     arr = {}
@@ -230,31 +265,31 @@ def build(rng):
         start_m = NEW_IN.get(a)
         if start_m:
             nm = dt.date(int(start_m[:4]), int(start_m[5:]), 1)
-            moves.append([a, nm.strftime("%Y-%m"), "", arr[a], 0, 0, 0])
+            moves.append([a, nm.strftime("%Y-%m"), "", arr[a], 0, 0, 0, ""])
             bal = arr[a]
             first = nm
         else:
             base = arr[a] * rng.uniform(0.85, 1.0) if a not in churn else arr[a]
             base = round(base / 100) * 100
-            moves.append([a, FIRST.strftime("%Y-%m"), base, 0, 0, 0, 0])
+            moves.append([a, FIRST.strftime("%Y-%m"), base, 0, 0, 0, 0, ""])
             bal = base
             first = FIRST
         for mo in months:
             if mo <= first:
                 continue
             if a in churn and mo == churn[a]:
-                moves.append([a, mo.strftime("%Y-%m"), "", 0, 0, 0, bal])
+                moves.append([a, mo.strftime("%Y-%m"), "", 0, 0, 0, bal, CHURN_REASON.get(a, "")])
                 break
             if a in churn and mo > churn[a]:
                 break
             x = rng.random()
             if x < 0.05:
                 amt = round(bal * rng.uniform(0.05, 0.15) / 100) * 100
-                moves.append([a, mo.strftime("%Y-%m"), "", 0, amt, 0, 0])
+                moves.append([a, mo.strftime("%Y-%m"), "", 0, amt, 0, 0, ""])
                 bal += amt
             elif x < 0.08:
                 amt = round(bal * rng.uniform(0.05, 0.12) / 100) * 100
-                moves.append([a, mo.strftime("%Y-%m"), "", 0, 0, amt, 0])
+                moves.append([a, mo.strftime("%Y-%m"), "", 0, 0, amt, 0, ""])
                 bal -= amt
     moves.sort(key=lambda r: (r[1], r[0]))
     # health snapshots, month ends
@@ -268,7 +303,7 @@ def build(rng):
             if mo < first or (a in churn and mo >= churn[a]):
                 continue
             day = month_end(mo)
-            bad = (a in bad_before and add_months(bad_before[a], -3) <= mo < bad_before[a]) or \
+            bad = (a in bad_before and add_months(bad_before[a], -RED_MONTHS_BEFORE) <= mo < bad_before[a]) or \
                   (a == "Pinecrest" and mo >= dt.date(2026, 9, 1)) or FALSE_ALARMS.get(a) == mo.strftime("%Y-%m")
             sig.append(snapshot(rng, a, day, BAD if bad else GOOD, seats[a]))
     sig.sort(key=lambda r: (r[1], r[0]))
@@ -281,7 +316,14 @@ def build(rng):
                 ["Alderbank", "Mia Chen", "Champion", "2026-11-18", "no"],
                 ["Dunmore", "Raj Patel", "Executive sponsor", "2026-11-02", "no"],
                 ["Tidewell", "Ola Berg", "Champion", "", "no"]]
-    return head, crow, moves, sig, contacts
+    usage = []
+    for c in contracts:
+        if c[1] in USAGE:
+            mo = d(c[2])
+            while mo < dt.date(AS_OF.year, AS_OF.month, 1):
+                usage.append([c[1], c[0], mo.strftime("%Y-%m"), USAGE[c[1]]])
+                mo = add_months(mo, 1)
+    return head, crow, moves, sig, contacts, usage
 
 
 def write(out, name, head, rows):
@@ -298,11 +340,12 @@ def main():
     ap.add_argument("--seed", type=int, default=23)
     a = ap.parse_args()
     rng = random.Random(a.seed)
-    head, crow, moves, sig, contacts = build(rng)
+    head, crow, moves, sig, contacts, usage = build(rng)
     os.makedirs(a.out, exist_ok=True)
     write(a.out, "contracts.csv", head, crow)
-    write(a.out, "arr_movements.csv", ["account", "month", "starting", "new", "expansion", "contraction", "churn"],
-          moves)
+    write(a.out, "arr_movements.csv", ["account", "month", "starting", "new", "expansion", "contraction", "churn",
+                                       "churn_reason"], moves)
+    write(a.out, "usage.csv", ["account", "contract_id", "month", "consumed"], usage)
     write(a.out, "health_signals.csv", ["account", "date", "logins_30d", "logins_prev_30d", "seats_used",
                                         "seats_purchased", "open_tickets", "nps", "days_late"], sig)
     write(a.out, "contacts.csv", ["account", "contact", "role", "last_activity", "left"], contacts)
@@ -313,7 +356,7 @@ def main():
             json.dump(data, fh, indent=1)
             fh.write("\n")
     print(json.dumps({"out": os.path.basename(os.path.normpath(a.out)), "contracts": len(crow),
-                      "movements": len(moves), "signals": len(sig), "contacts": len(contacts),
+                      "movements": len(moves), "signals": len(sig), "contacts": len(contacts), "usage": len(usage),
                       "documents": len(DOCS)}))
 
 

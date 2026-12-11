@@ -8,7 +8,7 @@
     { "sku": "PLAT-CORE", "quantity": "1" },
     { "sku": "SUP-PREM", "quantity": "1" },
     { "sku": "SEAT", "quantity": "120" },
-    { "sku": "API-CALLS", "quantity": "2500000" }
+    { "sku": "API-CALLS", "quantity": "2500000", "overage_unit_price": "0.0025", "unused_commitment": "expires at the end of each contract year" }
   ],
   "customer": {
     "name": "Meridian Freight", "billing_address": "400 Example Avenue, Port Sample", "company_number": "MF-778120",
@@ -24,6 +24,9 @@
     "payment_method": "Bank transfer", "seller_legal_name": "Example Software Ltd",
     "remittance_details": "Bank details are printed on each invoice"
   },
+  "approved": [
+    { "year": "all", "sku": "special_term:14f28305e505", "discount_percent": "0", "by": "Deal desk", "role": "Deal desk", "at": "2026-10-21" }
+  ],
   "signatories": [
     { "role": "client", "name": "Priya Natarajan", "email": "priya.n@example.com", "title": "CFO" },
     { "role": "provider", "name": "Sam Okafor", "email": "sam.okafor@example.org", "title": "VP Sales" }

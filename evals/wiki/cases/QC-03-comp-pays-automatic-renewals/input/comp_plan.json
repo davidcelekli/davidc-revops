@@ -1,0 +1,40 @@
+{
+ "plan_name": "FY27 AE plan",
+ "effective_date": "2027-01-01",
+ "currency": "USD",
+ "commission_budget": null,
+ "double_credit_pct": null,
+ "roles": {
+  "AE": {
+   "quota_measure": "new ARR",
+   "base_rate_pct": 10,
+   "pay_mix": [
+    50,
+    50
+   ],
+   "credit": {
+    "new": 1,
+    "expansion": 1,
+    "renewal": 0,
+    "auto_renewal": 1,
+    "step_up": 0,
+    "self_serve": 0
+   },
+   "renewal_basis": "increase",
+   "self_serve_rule": "",
+   "accelerators": [
+    {
+     "above_pct": 100,
+     "multiplier": 1.5
+    }
+   ],
+   "single_deal_cap": null,
+   "clawback_days": 90,
+   "when_earned": "at signature",
+   "ramp_relief": "",
+   "decelerators": "",
+   "disputes": ""
+  }
+ },
+ "spiffs": []
+}

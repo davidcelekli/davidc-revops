@@ -95,8 +95,13 @@ numbers stay right (means are re-divided, not averaged twice).
 - **arr_bridge.** Fixed order: starting ARR, new, expansion, contraction, churn, ending ARR.
   Contraction and churn may be given positive or negative. Movements use the diverging pair,
   totals stay neutral grey. A period selector in the card picks the period; the so-what line
-  updates with that period's NRR and GRR. A period whose start plus movements misses its end by
-  more than `tolerance` shows a "doesn't reconcile by $X" warning above the chart.
+  updates with that period's NRR and GRR and their window (`window`: `trailing_12_months`, the
+  default, or `period`; `retention`: a cohort CSV whose figures replace the bridge estimate). A
+  period whose start plus movements misses its end by more than `tolerance` shows a "doesn't
+  reconcile by $X" warning above the chart.
+- **board_metrics.** `data` is the bridge CSV, `finance` an optional CSV (period, sm_expense,
+  net_burn, gross_margin_pct, revenue, free_cash_flow). Drawn as a table: metric, value, formula
+  variant, window, inputs. HTML only in the Redash export.
 - **journey.** One account at a time (selector in the card; default: the account with the most
   milestones). Channels are lanes, time runs left to right; dots take the channel colour,
   filled for inbound and hollow for outbound; a touch with no direction (a deal update, a week of

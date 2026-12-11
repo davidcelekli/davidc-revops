@@ -1,0 +1,6 @@
+{
+ "id": "BC-01-overdue-not-chased-no-owner",
+ "skill": "revops-billing-collections",
+ "title": "Overdue invoices: one 45 days late never chased, one 75 days late with no owner",
+ "command": "{py} {skill}/scripts/billing_collections.py --invoices {input}/invoices.csv --payments {input}/payments.csv --chases {input}/chases.csv --as-of 2026-12-01 --out {out}"
+}

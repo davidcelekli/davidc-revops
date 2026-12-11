@@ -1,0 +1,6 @@
+{
+ "id": "BC-05-clean-control",
+ "skill": "revops-billing-collections",
+ "title": "A hybrid and a seat contract, billed on schedule, overage billed, everything paid in terms",
+ "command": "{py} {skill}/scripts/billing_collections.py --invoices {input}/invoices.csv --payments {input}/payments.csv --contracts {input}/contracts.csv --usage {input}/usage.csv --as-of 2026-12-01 --out {out}"
+}

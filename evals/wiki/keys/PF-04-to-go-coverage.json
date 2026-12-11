@@ -1,0 +1,41 @@
+{
+ "id": "PF-04-to-go-coverage",
+ "skill": "revops-pipeline-forecast",
+ "kind": "target",
+ "polarity": "value",
+ "expected": "To-go coverage for 2026-Q4 = 900,000 / (1,000,000 - 400,000) = 1.5x; the 500k deal closing in 2027-Q1 is not counted.",
+ "derivation": "pipeline-coverage, Formula: 'open pipeline with a close date in the period / (target - already closed won)' (ktogo: Kellogg, Using to-go coverage to understand pipeline). Open in Q4 = 300k+250k+200k+150k = 900k; won in Q4 = 250k+150k = 400k; 900k / 600k = 1.5.",
+ "wiki": [
+  {
+   "page": "metrics/pipeline-coverage.md",
+   "sources": [
+    "ktogo",
+    "kthisnext"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "json",
+   "file": "pipeline_summary.json",
+   "path": "coverage.current.to_go",
+   "op": "approx",
+   "value": 1.5,
+   "tol": 0.01
+  },
+  {
+   "type": "json",
+   "file": "pipeline_summary.json",
+   "path": "coverage.current.open_pipeline",
+   "op": "approx",
+   "value": 900000,
+   "tol": 1
+  }
+ ]
+}

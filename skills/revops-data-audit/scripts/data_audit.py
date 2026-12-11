@@ -101,6 +101,9 @@ ALIASES = {
                          "email_bounced", "hasbounced", "is_email_bounced"],
         "last_activity": ["last_activity_date", "lastactivitydate", "last_activity", "last_engagement_date",
                           "last_contacted", "notes_last_contacted"],
+        "lead_source": ["lead_source", "leadsource", "original_source", "hs_analytics_source", "signup_source",
+                        "acquisition_source", "source"],
+        "signup_date": ["signup_date", "signed_up_at", "sign_up_date", "signup_at", "trial_start_date", "workspace_created_at"],
     },
     "field": {
         "object": ["object", "entity", "sobject", "object_name"],
@@ -222,7 +225,34 @@ DEFAULTS = {
     "never_lose_fields": ["opt_out", "optout", "optedout", "opted_out", "do_not_call", "donotcall",
                           "do_not_email", "donotemail", "consent", "unsubscribed", "unsubscribe", "gdpr"],
     "stage_order": [],
+    # A child account may have its own owner (RevOps wiki, connective/data-model.md). Set true only if your
+    # policy is that children follow the parent's owner; then a differing owner is flagged.
+    "child_owner_follows_parent": False,
+    # Values that fill a required field without answering it (RevOps wiki, metrics/stage-field-completeness.md,
+    # after Kellogg [practitioner]); a required field holding one counts as blank.
+    "required_placeholders": ["tbd", "tba", "n/a", "na", "-", "--", "?", ".", "x", "unknown", "none", "todo",
+                              "pending", "not specified"],
+    # Open deals older than this percentile of won deals' cycle (created to close) are aged (RevOps wiki,
+    # failure-modes/stale-pipeline.md, after Revspire [vendor]); needs min_won_for_age won deals with dates.
+    "won_age_percentile": 75,
+    "min_won_for_age": 5,
+    "duplicate_new_days": 30,          # window for the new-record duplicate rate (wiki duplicate-record-rate.md)
+    # Product-led: sign-up contacts not yet matched to a company stay unlinked and aren't orphans
+    # (RevOps wiki, connective/data-model.md, after Salesforce Trailhead and PostHog).
+    "unmatched_contacts_expected": False,
+    # "" (detect from contact sources), "plg", "hybrid" or "sales-led". Product-led: contacts with no account are a
+    # matching backlog, not orphans (RevOps wiki, connective/data-model.md, segments/plg.md). Detected as plg when
+    # at least plg_signup_share of contacts come from self-serve sign-ups [pack default].
+    "motion": "",
+    "plg_signup_share": 0.5,
+    # One account holding more child records than this is a catch-all (Salesforce data skew; Trailhead [company]).
+    "catch_all_children": 10000,
+    # "" (none), "smb", "early-stage", "mid-market" or "enterprise": sets max_open_stages unless you set it.
+    "segment": "",
 }
+
+# RevOps wiki: early-stage about five stages (First Round), enterprise 6-8 (GitLab, Gong); SMB short cycles.
+SEGMENT_MAX_STAGES = {"smb": 5, "early-stage": 5, "mid-market": 8, "enterprise": 8}
 
 # check -> (label, dimension or None for field/config level, effort S/M/L, fix owner)
 CHECKS = {
@@ -815,6 +845,9 @@ class Audit:
         self.archive = []            # contacts proposed for archiving
         self.loss_reason_stats = None
         self.owner_checked = set()   # objects whose blank owners the orphan check reports
+        self.motion = (cfg.get("motion") or "sales-led", "set in the config" if cfg.get("motion") else "not detected yet")
+        self.matching_backlog = 0    # sign-up contacts with no company yet (product-led), left unlinked
+        self.backlog_ids = set()     # their IDs: no rep owns an unmatched sign-up yet, so no owner isn't flagged
         data = dict(data)
         for kind, label in (("account", "account"), ("contact", "contact")):
             rows = data.get(kind)
@@ -880,6 +913,15 @@ class Audit:
 
     def has(self, kind, col):
         return col in self.cols.get(kind, set())
+
+    def blank_kind(self, v):
+        """'' when the value answers the field; 'blank', or "a placeholder ('TBD')" when it doesn't."""
+        t = str(v or "").strip()
+        if not t:
+            return "blank"
+        if t.lower() in {str(x).lower() for x in self.cfg.get("required_placeholders") or []}:
+            return f"a placeholder ('{t}')"
+        return ""
 
     # ----- stages -----
     def _stage_setup(self):
@@ -966,6 +1008,11 @@ class Audit:
             return max(0.0, min(1.0, self.stage_prob[s] / 100))
         r = self.rank.get(s)
         return r / (len(self.open_stages) + 1) if r else 0.5
+
+    def early_stage_text(self):
+        """' (Discovery, Qualification)': the open stages before the late ones, for sweep text."""
+        early = [s for s in self.open_stages if not self.is_late({"stage": s})] if self.rank else []
+        return f" ({', '.join(early)})" if early else ""
 
     def is_late(self, o):
         s = (o.get("stage") or "").strip().lower()
@@ -1367,12 +1414,12 @@ class Audit:
             for f in present:
                 v = o.get(f) if f in ALIASES["opportunity"] else o["_raw"].get(f)
                 if f == "amount":
-                    blank = not o.get("amount") or (o.get("_amount") == 0)
+                    blank = "zero" if o.get("amount") and o.get("_amount") == 0 else "" if o.get("amount") else "blank"
                 else:
-                    blank = not v
+                    blank = self.blank_kind(v)
                 if blank:
                     self.add(o.get("id"), "opportunity", "required_field_blank", "medium", 0, o.get("owner"),
-                             f"'{f}' is {'zero' if f == 'amount' and o.get('amount') else 'blank'} on a closed-won deal", key=f)
+                             f"'{f}' is {blank} on a closed-won deal", key=f)
 
     def check_object_required(self):
         """Required fields on accounts and contacts: the configured defaults plus any field the field list
@@ -1406,10 +1453,11 @@ class Audit:
             for r in rows:
                 for f in checkable:
                     v = r.get(f) if f in ALIASES[kind] else r["_raw"].get(f)
-                    if not v:
+                    blank = self.blank_kind(v)
+                    if blank:
                         amount = self.acc_pipeline.get(r.get("id"), 0.0) if kind == "account" else 0
                         self.add(r.get("id"), kind, "required_field_blank", "medium" if amount else "low", amount,
-                                 r.get("owner"), f"'{f}' is blank on the {kind}", key=f)
+                                 r.get("owner"), f"'{f}' is {blank} on the {kind}", key=f)
 
     def check_required(self):
         rq = self.required
@@ -1453,16 +1501,19 @@ class Audit:
                 if frm > 1 and (r is None or r < frm):
                     continue
                 v = o.get(canon) if canon else o["_raw"].get(f)
-                if not v:
+                blank = self.blank_kind(v)
+                if blank:
                     self.add(o.get("id"), "opportunity", "required_field_blank", "medium", self.amt(o), o.get("owner"),
-                             f"'{f}' is blank at stage {o.get('stage')}", key=f)
+                             f"'{f}' is {blank} at stage {o.get('stage')}", key=f)
         if self.has("opportunity", "next_step") and (rq.get("next_step", 99) <= 1 or self.rank):
             self.ran("no_next_step", ["opportunity"])
             for o in self.open_opps:
                 r = self.stage_rank(o) or (1 if rq.get("next_step", 99) <= 1 else None)
-                if r and r >= rq.get("next_step", 99) and not o.get("next_step") and not o.get("next_step_date"):
+                ns = self.blank_kind(o.get("next_step"))
+                if r and r >= rq.get("next_step", 99) and ns and not o.get("next_step_date"):
                     self.add(o.get("id"), "opportunity", "no_next_step", "high" if self.is_late(o) else "medium",
-                             self.amt(o), o.get("owner"), f"no next step or next-step date at stage {o.get('stage')}")
+                             self.amt(o), o.get("owner"), f"no next step or next-step date at stage {o.get('stage')}"
+                             + (f" (next step is {ns})" if ns != "blank" else ""))
         if self.has("opportunity", "amount") and (rq.get("amount", 99) <= 1 or self.rank):
             self.ran("zero_amount", ["opportunity"])
             for o in self.open_opps:
@@ -1498,7 +1549,21 @@ class Audit:
                     o["_dis"] = (self.as_of - se).days
                     days[(o.get("stage") or "").lower()].append(o["_dis"])
             med = {s: statistics.median(v) for s, v in days.items() if len(v) >= self.cfg["min_deals_for_stage_median"]}
-        if act_col or med:
+        won_p, won_n = None, 0
+        if self.has("opportunity", "created_date") and self.has("opportunity", "close_date"):
+            cyc = sorted((date(o.get("close_date")) - date(o.get("created_date"))).days for o in self.opps
+                         if o["_outcome"] == "won" and date(o.get("close_date")) and date(o.get("created_date"))
+                         and date(o.get("close_date")) >= date(o.get("created_date")))
+            won_n = len(cyc)
+            if won_n >= self.cfg["min_won_for_age"]:
+                q = self.cfg["won_age_percentile"] / 100 * (won_n - 1)   # linear interpolation between ranks
+                lo = int(q)
+                won_p = cyc[lo] + (cyc[min(lo + 1, won_n - 1)] - cyc[lo]) * (q - lo)
+            elif won_n:
+                self.notes.append(f"Only {won_n} won deals have created and close dates (under "
+                                  f"{self.cfg['min_won_for_age']}), so open deals weren't aged against won deals.")
+        self.won_age = {"percentile": self.cfg["won_age_percentile"], "days": won_p, "won_deals": won_n}
+        if act_col or med or won_p is not None:
             self.ran("stale_deal", ["opportunity"])
             for o in self.open_opps:
                 why = []
@@ -1510,6 +1575,11 @@ class Audit:
                 if m and o.get("_dis") is not None and o["_dis"] >= self.cfg["stage_median_multiple"] * m:
                     why.append(f"aged: {o['_dis']} days in stage, at or over {self.cfg['stage_median_multiple']:g}x "
                                f"the stage median of {m:g} days")
+                cr = date(o.get("created_date"))
+                if won_p is not None and cr and (self.as_of - cr).days > won_p:
+                    why.append(f"aged: open {(self.as_of - cr).days} days, past the "
+                               f"{self.cfg['won_age_percentile']:g}th percentile of won deals' cycle ({won_p:g} days, "
+                               f"{won_n} won deals)")
                 if why:
                     self.add(o.get("id"), "opportunity", "stale_deal", "medium", self.amt(o), o.get("owner"),
                              "; ".join(why))
@@ -1554,6 +1624,27 @@ class Audit:
                 self.add(o.get("id"), "opportunity", "orphan", "medium", self.amt(o), o.get("owner"),
                          "open deal with no contact", key="no_contact")
 
+    def signup_contact(self, c):
+        """A self-serve sign-up: a sign-up source (sign-up, self-service, free trial, in-app, PLG) or a sign-up date."""
+        return bool(SIGNUP_SOURCE.search(str(c.get("lead_source") or "")) or str(c.get("signup_date") or "").strip())
+
+    def detect_motion(self):
+        """(motion, how it was set). A self-serve sign-up source on contacts (sign-up, free trial, self-serve,
+        in-app) marks product-led sign-ups; plg when they are at least plg_signup_share of contacts."""
+        if self.cfg.get("motion"):
+            return self.cfg["motion"], "set in the config"
+        if self.cfg.get("unmatched_contacts_expected"):
+            return "plg", "set in the config (unmatched_contacts_expected)"
+        if not self.contacts or not (self.has("contact", "lead_source") or self.has("contact", "signup_date")):
+            return "sales-led", "assumed: no contact source or sign-up date column to detect sign-ups from"
+        n = sum(1 for c in self.contacts if self.signup_contact(c))
+        share = n / len(self.contacts)
+        why = f"detected: {n} of {len(self.contacts)} contacts come from self-serve sign-ups"
+        cut = float(self.cfg["plg_signup_share"])
+        if share >= (cut / 100 if cut > 1 else cut):
+            return "plg", why
+        return ("hybrid" if n else "sales-led"), why
+
     def check_orphans(self):
         if self.has("opportunity", "account_id"):
             self.ran("orphan", ["opportunity"])
@@ -1569,13 +1660,26 @@ class Audit:
         if self.contacts:
             if self.has("contact", "account_id"):
                 self.ran("orphan", ["contact"])
+                unlinked = 0
+                plg = self.motion[0] == "plg"
                 for c in self.contacts:
                     a = c.get("account_id")
-                    if not a:
+                    if not a and (plg or self.signup_contact(c)):
+                        unlinked += 1
+                        self.backlog_ids.add(c.get("id"))
+                    elif not a:
                         self.add(c.get("id"), "contact", "orphan", "medium", 0, c.get("owner"), "contact with no account", key="no_account")
                     elif self.accounts and a not in self.acc_by_id:
                         self.add(c.get("id"), "contact", "orphan", "medium", 0, c.get("owner"),
                                  f"account {a} isn't in the account export", key="account_missing")
+                if unlinked:
+                    self.matching_backlog = unlinked
+                    self.notes.append(
+                        f"Matching backlog, not a defect: {unlinked} sign-up contact{'' if unlinked == 1 else 's'} "
+                        f"with no company yet ({'product-led motion, ' + self.motion[1] if plg else 'self-serve sign-up source'}). "
+                        "They were left unlinked and not flagged as orphans (left unlinked on purpose). Match them to companies "
+                        "automatically (email domain, workspace) before sales works them; never park them under one "
+                        "catch-all account.")
         users = self.d.get("user")
         if users is None:
             self.notes.append("No user list, so records owned by inactive users weren't checked.")
@@ -1604,6 +1708,8 @@ class Audit:
                 own = (r.get("owner") or "").strip().lower()
                 amount = self.amt(r) if kind == "opportunity" else self.acc_pipeline.get(r.get("id"), 0.0) if kind == "account" else 0
                 if not own:
+                    if kind == "contact" and r.get("id") in self.backlog_ids:
+                        continue    # an unmatched sign-up has no rep yet (product-led: sales works it once matched)
                     self.add(r.get("id"), kind, "orphan", "medium", amount, "", "no owner", key="no_owner")
                 elif own not in status:
                     self.add(r.get("id"), kind, "orphan", "low", amount, r.get("owner"), "owner isn't in the user list",
@@ -1615,6 +1721,21 @@ class Audit:
     def check_hierarchy(self):
         if not self.accounts:
             return self.skip("account_hierarchy", "no account export")
+        children = Counter()
+        for kind, rows, col in (("contact", self.contacts, "account_id"), ("opportunity", self.opps, "account_id"),
+                                ("account", self.accounts, "parent_id")):
+            for r in rows or []:
+                if r.get(col):
+                    children[r[col]] += 1
+        limit = self.cfg["catch_all_children"]
+        for acc_id, n in sorted(children.items()):
+            if n > limit and acc_id in self.acc_by_id:
+                self.ran("account_hierarchy", ["account"])
+                self.add(acc_id, "account", "account_hierarchy", "high", self.acc_pipeline.get(acc_id, 0),
+                         self.acc_by_id[acc_id].get("owner"),
+                         f"catch-all account: {n} contacts, deals and child accounts under it, over {limit}; one "
+                         "parent with that many children causes record-lock and sharing problems (data skew). Leave "
+                         "unmatched records unlinked until they are matched", key="catch_all")
         if not self.has("account", "parent_id"):
             if "account_hierarchy" not in self.assessed:
                 self.skip("account_hierarchy", "no parent ID column on accounts")
@@ -1628,7 +1749,8 @@ class Audit:
             if parent is None:
                 self.add(a.get("id"), "account", "account_hierarchy", "medium", self.acc_pipeline.get(a.get("id"), 0),
                          a.get("owner"), f"parent {p} isn't in the account export", key="parent")
-            elif a.get("owner") and parent.get("owner") and a["owner"] != parent["owner"]:
+            elif (self.cfg.get("child_owner_follows_parent") and a.get("owner") and parent.get("owner")
+                  and a["owner"] != parent["owner"]):
                 self.add(a.get("id"), "account", "account_hierarchy", "medium", self.acc_pipeline.get(a.get("id"), 0),
                          a.get("owner"), f"owner differs from parent {p}'s owner ({parent['owner']}); "
                          "reparenting doesn't update child owners", key="parent_owner")
@@ -1943,6 +2065,7 @@ class Audit:
         self.check_loss_reasons()
         self.check_timeliness()
         self.check_contact_roles()
+        self.motion = self.detect_motion()
         self.check_orphans()
         self.check_object_required()
         self.check_contact_hygiene()
@@ -2080,6 +2203,48 @@ def score(audit):
 
 # ---------- fix plan and recommendations ----------
 
+def duplicate_rates(audit):
+    """Surplus duplicate rate per object: records in a duplicate group minus one survivor per group, over all
+    records of that object (RevOps wiki, metrics/duplicate-record-rate.md). The same rate among records created
+    in the last duplicate_new_days days shows whether matching on entry works."""
+    out = {}
+    window = audit.cfg["duplicate_new_days"]
+    for kind, rows in (("account", audit.accounts), ("contact", audit.contacts), ("opportunity", audit.opps)):
+        if not rows:
+            continue
+        groups = [g for g in audit.merges if g["object"] == kind]
+        surplus = [x for g in groups for x in g["merge"]]
+        r = {"records": len(rows), "groups": len(groups), "surplus": len(surplus),
+             "rate": round(len(surplus) / len(rows), 4), "new_records": None, "new_surplus": None, "new_rate": None,
+             "new_window_days": window}
+        if audit.has(kind, "created_date"):
+            def new(x):
+                d = date(x.get("created_date"))
+                return d is not None and 0 <= (audit.as_of - d).days <= window
+            nr = sum(1 for x in rows if new(x))
+            ns = sum(1 for x in surplus if new(x))
+            r.update(new_records=nr, new_surplus=ns, new_rate=round(ns / nr, 4) if nr else None)
+        out[kind] = r
+    return out
+
+
+def stage_completeness(audit):
+    """Per open stage: deals with every field required at that stage filled (no blank or placeholder required
+    field, next step or amount), over open deals in the stage (RevOps wiki, metrics/stage-field-completeness.md)."""
+    gaps = {i["record_id"] for i in audit.issues
+            if i["object"] == "opportunity" and i["check"] in ("required_field_blank", "no_next_step", "zero_amount")}
+    counts = defaultdict(lambda: [0, 0])
+    for o in audit.open_opps:
+        st = (o.get("stage") or "").strip()
+        if st:
+            counts[st][0] += 1
+            counts[st][1] += o.get("id") not in gaps
+    order = {s.lower(): i for i, s in enumerate(audit.open_stages)}
+    return [{"stage": st, "order": audit.rank.get(st.lower()), "deals": n, "complete": ok,
+             "share": round(ok / n, 4)}
+            for st, (n, ok) in sorted(counts.items(), key=lambda kv: (order.get(kv[0].lower(), 1e9), kv[0]))]
+
+
 def target_for(n):
     return 0 if n < 10 else int(math.ceil(n * 0.1 / 5.0) * 5)
 
@@ -2131,8 +2296,8 @@ FIX_TEXT = {
     "repeat_pushes": "Review deals pushed {push_flag}+ times in the forecast call; close or re-qualify them",
     "picklist_sprawl": "Map variant values to the allowed list and restrict the picklists",
     "single_threaded": "Bring late-stage deals to {min_contact_roles}+ contacts, ideally including the economic buyer",
-    "orphan": "Reassign records owned by inactive users; link deals and contacts to accounts",
-    "account_hierarchy": "Fix parent links and align child owners with the parent's owner",
+    "orphan": "Reassign records owned by inactive users; link deals and contacts to their real accounts (never a catch-all account)",
+    "account_hierarchy": "Fix parent links and link related accounts under one parent{child_owner_fix}",
     "stage_design": "Merge or retire rarely used stages and rename activity-named stages for buyer outcomes",
     "unused_field": "Retire unused fields: hide from layouts, mark deprecated, stop writes, wait, then delete",
     "duplicate_deal": "Check each likely duplicate deal with its owner; close the copy and move its contacts and activity",
@@ -2171,7 +2336,9 @@ def text_vars(audit):
             "placeholder_pct": f"{cfg['placeholder_share']:.0%}", "underused_pct": f"{cfg['underused_fill']:.0%}",
             "window_days": cfg["stage_window_days"],
             "next_from": audit.required_label("next_step", {}) or "where your process requires one",
-            "amount_from": audit.required_label("amount", {}) or "where your process requires one"}
+            "amount_from": audit.required_label("amount", {}) or "where your process requires one",
+            "child_owner_fix": ("; align child owners with the parent's owner (your config says children follow "
+                                "the parent)" if cfg.get("child_owner_follows_parent") else "")}
 
 
 def recommendations(audit, plan, sc):
@@ -2217,8 +2384,8 @@ def recommendations(audit, plan, sc):
         f"{n('no_next_step')} open deals {tv['next_from']} have neither",
         f"share of open deals {tv['next_from']} with a dated next step",
         "RevOps", "S", True)
-    rec("stale_deal", "this quarter", f"Schedule a weekly stale-deal sweep and auto-close deals inactive for "
-        f"{audit.cfg['auto_close_days']} days, with a manager override",
+    rec("stale_deal", "this quarter", f"Schedule a weekly stale-deal sweep: auto-close early-stage deals inactive for "
+        f"{audit.cfg['auto_close_days']} days, with a manager override, and warn on later stages first",
         f"{n('stale_deal')} open deals ({amt('stale_deal')}) show no recent activity or sit far longer than usual in their stage",
         "stale open deals and their share of pipeline", "RevOps", "M", True)
     rec("repeat_pushes", "this quarter", f"Add a push counter that increments on each close-date push; review {tv['push_flag']}+ in the forecast call",
@@ -2248,9 +2415,14 @@ def recommendations(audit, plan, sc):
     rec("field_ownership", "this quarter", "Name an owner and source system for every important field",
         f"{n('field_ownership')} fields have no owner or source system", "important fields with a named owner: all",
         "RevOps lead", "S")
-    rec("account_hierarchy", "this quarter", "Fix parent links and align child account owners",
-        f"{n('account_hierarchy')} accounts have a broken parent link, a different owner from their parent, or a "
-        "matching domain with no parent", "hierarchy issues: 0", "RevOps", "M", True)
+    if audit.cfg.get("child_owner_follows_parent"):
+        rec("account_hierarchy", "this quarter", "Fix parent links and align child account owners",
+            f"{n('account_hierarchy')} accounts have a broken parent link, a different owner from their parent, or "
+            "a matching domain with no parent", "hierarchy issues: 0", "RevOps", "M", True)
+    else:
+        rec("account_hierarchy", "this quarter", "Fix parent links and link related accounts under one parent",
+            f"{n('account_hierarchy')} accounts have a broken parent link, a matching domain with no parent, or "
+            "too many records parked under them", "hierarchy issues: 0", "RevOps", "M", True)
     rec("duplicate_deal", "this quarter", f"Check the {n('duplicate_deal')} likely duplicate deals with their owners",
         f"they hold {amt('duplicate_deal')} of open pipeline that may be counted twice",
         "likely duplicate deals: 0", "sales managers", "S")
@@ -2567,7 +2739,8 @@ def write_prevention(path, audit, plan):
          "Require a field only at the stage where the rep can know the answer. Required too early, it fills with "
          "junk (Rework [practitioner]).", "", "## Validation and duplicate rules", ""]
     rules = [
-        ("past_close_date", "Open deals can't be saved with a close date in the past."),
+        ("past_close_date", "OPP-001: an open deal can't be saved with a close date in the past, checked only on a "
+                            "new deal or a changed close date, so old records stay editable (Salesforce [company])."),
         ("zero_amount", f"Amount must be above zero from {audit.required_label('amount', {})[5:] or 'qualification'}."),
         ("no_next_step", f"Next step and next-step date are required from {audit.required_label('next_step', {})[5:] or 'the stage after discovery'}."),
         ("duplicate_account", "Duplicate rule on accounts: same company domain (lowercase, no www. or path; "
@@ -2580,9 +2753,17 @@ def write_prevention(path, audit, plan):
         ("duplicate_contact", "Duplicate rule on contacts: exact email match, case-insensitive. Never match on name alone."),
         ("picklist_sprawl", "Restrict picklists to their value lists, so free text and case variants can't be saved."),
         ("single_threaded", f"A deal can't enter a late stage with fewer than {cfg['min_contact_roles']} contact roles."),
-        ("orphan", "Deals and contacts must have an account; deactivating a user requires reassigning their records."),
-        ("account_hierarchy", "When a parent's owner changes, update child owners too (reparenting doesn't)."),
+        ("orphan", ("Deals must have an account; sign-up contacts are matched to companies automatically and stay "
+                    "unlinked until matched, never under a catch-all account; deactivating a user requires "
+                    "reassigning their records." if getattr(audit, "matching_backlog", 0) else
+                    "Deals and contacts must have an account; deactivating a user requires reassigning their records.")),
     ]
+    if cfg.get("child_owner_follows_parent"):
+        rules.append(("account_hierarchy", "When a parent's owner changes, update child owners too (reparenting "
+                                           "doesn't); your config says children follow the parent's owner."))
+    else:
+        rules.append(("account_hierarchy", "Warn when a customer account has no ultimate parent set (ACC-001); a "
+                                           "child account may keep its own owner, contract and renewal date."))
     for c, text in rules:
         L.append(f"- {text}" + ("" if c in found else " *(no issues found; still worth having)*"))
     L += ["", "## Fields required at each stage", "", "| Stage | Order | Fields required from here |", "|---|---|---|"]
@@ -2598,8 +2779,9 @@ def write_prevention(path, audit, plan):
           "| When | Sweep |", "|---|---|",
           "| Weekly | Push past-due close dates out 30 days and add one to a push counter; send deals with "
           f"{cfg['push_flag']}+ pushes to the manager (RevOps Co-op [practitioner]). |",
-          f"| Weekly | Auto-close deals with no activity for {cfg['auto_close_days']} days [pack default], unless a "
-          "manager ticks an override box (the override: RevOps Co-op [practitioner]). |",
+          f"| Weekly | Auto-close early-stage deals{audit.early_stage_text()} with no activity for "
+          f"{cfg['auto_close_days']} days [pack default], unless a manager ticks an override box; for later stages, "
+          "warn the owner and manager first instead of closing (RevOps Co-op [practitioner]). |",
           f"| Weekly | List open deals with no activity for {cfg['stale_days']}+ days for each manager. |",
           "| Weekly | List records owned by inactive users and reassign them. |",
           "| Monthly | Duplicate report: new account and contact duplicates, and bypassed duplicate alerts. |",
@@ -2819,8 +3001,29 @@ def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
             else:
                 L.append(f"- {m['group_id']}: keep {m['survivor']['id']} ({m['survivor'].get('name', '')}), merge "
                          f"{others}. {m['reason'].capitalize()}. Open pipeline {money(m['open_pipeline'])}.")
+    rates = duplicate_rates(audit)
+    if rates:
+        L += ["", "## Duplicate record rate", "",
+              "Surplus copies (records in a duplicate group, minus one survivor per group) as a share of records. "
+              "The new-record rate shows whether matching on entry works.", "",
+              "| Object | Records | Groups | Surplus copies | Rate | Created in the last "
+              f"{audit.cfg['duplicate_new_days']} days | Surplus among them | New-record rate |",
+              "|---|---|---|---|---|---|---|---|"]
+        for k, r in rates.items():
+            nr = "-" if r["new_records"] is None else r["new_records"]
+            ns = "-" if r["new_surplus"] is None else r["new_surplus"]
+            L.append(f"| {k} | {r['records']} | {r['groups']} | {r['surplus']} | {r['rate']:.1%} | {nr} | {ns} | "
+                     f"{'-' if r['new_rate'] is None else format(r['new_rate'], '.1%')} |")
     if hasattr(audit, "reviewed"):
         L += reviewed_section(audit)
+    comp = stage_completeness(audit)
+    if comp:
+        L += ["", "## Required fields by stage", "",
+              "Open deals in each stage with every field required at that stage filled (a placeholder such as "
+              "TBD counts as blank), next step and amount included.", "",
+              "| Stage | Order | Open deals | Complete | Share |", "|---|---|---|---|---|"]
+        for r in comp:
+            L.append(f"| {r['stage']} | {r['order'] or '-'} | {r['deals']} | {r['complete']} | {r['share']:.0%} |")
     if getattr(audit, "stage_stats", None):
         L += ["", "## Stages", "", "| Stage | Order | Probability | Open deals | Share |", "|---|---|---|---|---|"]
         for s, v in audit.stage_stats.items():
@@ -2874,7 +3077,25 @@ def load_config(path):
                 cfg[k].update(v)
             else:
                 cfg[k] = v
+        mo = re.sub(r"[\s_-]+", "-", str(cfg.get("motion") or "").strip().lower())
+        mo = {"product-led": "plg", "productled": "plg", "self-serve": "plg", "sales-led": "sales-led",
+              "salesled": "sales-led", "sales": "sales-led"}.get(mo, mo)
+        if mo not in ("", "plg", "hybrid", "sales-led"):
+            raise ValueError("motion must be plg, hybrid, sales-led or blank (detected from contact sources)")
+        cfg["motion"] = mo
+        seg = str(cfg.get("segment") or "").strip().lower()
+        if seg and seg not in SEGMENT_MAX_STAGES:
+            raise ValueError("segment must be one of " + ", ".join(SEGMENT_MAX_STAGES))
+        cfg["segment"] = seg
+        if seg and "max_open_stages" not in user:
+            cfg["max_open_stages"] = SEGMENT_MAX_STAGES[seg]
     return cfg
+
+
+# A contact source that means a self-serve product sign-up (product-led), not a form lead or a list.
+SIGNUP_SOURCE = re.compile(r"\b(?:sign(?:ed)?[\s_-]?ups?|signups?|self[\s_-]?serv(?:e|ice|ed)|free[\s_-]?(?:trial|plan|tier|account)|"
+                           r"trial|freemium|in[\s_-]?app|product[\s_-]?(?:led|sign[\s_-]?up|qualified)|plg|pql|pqa)\b"
+                           r"|^\s*(?:product|app|free)\s*$", re.I)
 
 
 CLOSED_STAGE = re.compile(r"\b(closed|signed|booked|cancel+ed|dead|churned|disqualified|rejected|executed|"
@@ -3054,8 +3275,12 @@ def main(argv=None):
     summary = {"as_of": as_of.isoformat(), "as_of_source": as_of_source, "config": cfg, "readiness": ready,
                "stage_order": audit.open_stages if audit.rank else None, "stage_order_source": audit.order_src,
                "scores": sc, "not_assessed": audit.not_assessed, "notes": audit.notes,
+               "motion": {"value": audit.motion[0], "source": audit.motion[1],
+                          "matching_backlog_contacts": audit.matching_backlog},
                "issue_counts": counts, "change_since_last_run": change or "first run",
                "loss_reasons": audit.loss_reason_stats,
+               "duplicate_rates": duplicate_rates(audit), "stage_completeness": stage_completeness(audit),
+               "won_deal_age": getattr(audit, "won_age", None),
                "merge_groups": {k: sum(1 for m in audit.merges if m["object"] == k)
                                 for k in ("account", "contact", "opportunity")},
                "merge_verdicts": {k: {v: sum(1 for m in audit.merges if m["object"] == k

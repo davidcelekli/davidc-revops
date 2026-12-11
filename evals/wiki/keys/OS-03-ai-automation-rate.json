@@ -1,0 +1,32 @@
+{
+ "id": "OS-03-ai-automation-rate",
+ "skill": "revops-onboarding-support",
+ "kind": "target",
+ "polarity": "value",
+ "expected": "AI automation rate = conversations resolved without a person / all conversations = 15 / 40 = 37.5%. The vendor-style resolution rate (15 / 20 = 75%) is not the headline.",
+ "derivation": "areas/customer-support.md: 'Resolution rate = conversations it resolved / conversations it took part in'; 'Automation rate = involvement rate x resolution rate: the share of all conversations resolved' without a person; 'Compare tools on automation rate' [^finmetrics: Intercom, 'Update to Fin performance metrics']. 0.5 x 0.75 = 0.375.",
+ "wiki": [
+  {
+   "page": "areas/customer-support.md",
+   "sources": [
+    "phsupport",
+    "finmetrics"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "weak": "Checks that 37.5% appears in the report; it doesn't prove 75% is never quoted as the headline.",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "report.md",
+   "regex": "37\\.5\\s?%",
+   "op": "present"
+  }
+ ]
+}

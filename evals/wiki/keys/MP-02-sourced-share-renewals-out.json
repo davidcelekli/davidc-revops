@@ -1,0 +1,32 @@
+{
+ "id": "MP-02-sourced-share-renewals-out",
+ "skill": "revops-marketing-performance",
+ "kind": "target",
+ "polarity": "value",
+ "expected": "Marketing-sourced share = 400,000 / 1,000,000 = 40% by value (4 of 10 by count); SDR 30%, AE 20%, partner 10%; the shares add to 100%. The 500,000 renewal is left out (with it marketing would be 26.7%).",
+ "derivation": "metrics/sourced-pipeline-share.md, Formula: value with that sourced-by value / value of all opportunities created in the period; 'Excluded: renewals'; 'Report value and count'. Pitfall: influence counted as sourcing makes shares add up to more than 100% [^hsattr].",
+ "wiki": [
+  {
+   "page": "metrics/sourced-pipeline-share.md",
+   "sources": [
+    "gitmops",
+    "hsattr"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "weak": "The renewal exclusion and the formula lines carry no footnote on the metric page; checked by regex on the CSV row.",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "sourced_pipeline.csv",
+   "regex": "(?m)^(?=[^\\n]*marketing)(?=[^\\n]*\\b(40(\\.0+)?|0\\.40?)\\b)[^\\n]*$",
+   "op": "present"
+  }
+ ]
+}

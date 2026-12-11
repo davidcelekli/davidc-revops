@@ -1,0 +1,6 @@
+{
+ "id": "CN-05-clean-annual-amount-next-stage",
+ "skill": "revops-call-notes",
+ "title": "Clean control: annual amount and a one-step stage move",
+ "command": "{py} {skill}/scripts/call_notes.py --calls {input}/calls --crm csv --records {input}/records.csv --config {input}/config.json --out {out}"
+}

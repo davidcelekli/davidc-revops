@@ -23,7 +23,9 @@
         },
         {
           "sku": "API-CALLS",
-          "quantity": "2500000"
+          "quantity": "2500000",
+          "overage_unit_price": "0.0025",
+          "unused_commitment": "expires at the end of each contract year"
         }
       ]
     },
@@ -45,7 +47,9 @@
         },
         {
           "sku": "API-CALLS",
-          "quantity": "2500000"
+          "quantity": "2500000",
+          "overage_unit_price": "0.0025",
+          "unused_commitment": "expires at the end of each contract year"
         }
       ]
     },
@@ -67,7 +71,9 @@
         },
         {
           "sku": "API-CALLS",
-          "quantity": "2500000"
+          "quantity": "2500000",
+          "overage_unit_price": "0.0025",
+          "unused_commitment": "expires at the end of each contract year"
         }
       ]
     }
@@ -317,7 +323,7 @@
         },
         {
           "heading": "Renewal",
-          "text": "At the end of the subscription term, this order form renews for a term of the same length unless either party gives written notice of non-renewal at least thirty days before the term ends. Renewal pricing may increase by the uplift stated in the special terms, if any."
+          "text": "At the end of the subscription term, this order form renews for a term of the same length unless either party gives written notice of non-renewal at least thirty days before the term ends. Renewal pricing may increase by the renewal uplift stated in this order form, if any."
         },
         {
           "heading": "Additional purchases",
@@ -395,7 +401,16 @@
       ]
     }
   ],
-  "approved": [],
+  "approved": [
+    {
+      "year": "all",
+      "sku": "special_term:14f28305e505",
+      "discount_percent": "0",
+      "by": "Deal desk",
+      "role": "Deal desk",
+      "at": "2026-10-21"
+    }
+  ],
   "signatories": [
     {
       "role": "client",

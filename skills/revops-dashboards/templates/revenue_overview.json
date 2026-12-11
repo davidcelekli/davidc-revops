@@ -4,7 +4,7 @@
  "as_of": "2026-11-30",
  "source": "templates/data/revenue_*.csv and journey_*.csv (made-up sample data from tools/make_revenue_data.py)",
  "takeaways": [
-  "ARR stands at $10.0m against a $10.5m year-end plan; net revenue retention is 102.5%, under the 105% goal.",
+  "ARR stands at $10.0m against a $10.5m year-end plan; net revenue retention over the trailing 12 months is 111.2%, above the 101% survey median.",
   "At the pace past quarters followed, 2026-Q4 finishes near $1.30m, just under the $1.33m commit.",
   "Open pipeline for 2027-Q1 is 1.6x its quota, short of the 2.5x a quarter needs by week 3."
  ],
@@ -73,8 +73,7 @@
    "x": "quarter",
    "spark": true,
    "format": "0.0%",
-   "period": "2026-Q4",
-   "source": "ARR bridge",
+   "source": "revenue_retention.csv (cohort)",
    "explains": "retention-sec",
    "target": {
     "data": "data/revenue_targets.csv",
@@ -88,7 +87,10 @@
     "sizeX": 2,
     "sizeY": 5
    },
-   "detail": "Gross retention 98.6% against a 92% goal"
+   "detail": "Gross retention 94.6% against a 91% survey median (trailing 12 months)",
+   "target_label": "Survey median",
+   "definition": "ARR now from the customers paying 12 months earlier ÷ their ARR then; customers who joined since are left out",
+   "period": "2026-Q4"
   },
   {
    "type": "kpi",
@@ -157,7 +159,21 @@
     "sizeY": 8
    },
    "subtitle": "Starting ARR, what was added and lost, ending ARR ($); pick a quarter in the card",
-   "so_what": "Expansion added nearly as much as new logos; contraction and churn took back $133.9k, listed at the bottom ↓"
+   "so_what": "Expansion added nearly as much as new logos; contraction and churn took back $133.9k, listed at the bottom ↓",
+   "retention": "data/revenue_retention.csv"
+  },
+  {
+   "type": "board_metrics",
+   "id": "efficiency",
+   "title": "2026-Q4 burned $0.61 for each $1 of net new ARR",
+   "data": "data/revenue_arr_bridge.csv",
+   "finance": "data/revenue_finance.csv",
+   "position": {
+    "sizeX": 12,
+    "sizeY": 6
+   },
+   "subtitle": "Each figure names the formula variant and window it uses; sources differ on both, so compare a company with itself on one variant",
+   "format": "$0.0a"
   },
   {
    "type": "pacing",
@@ -187,7 +203,7 @@
   {
    "type": "line",
    "id": "retention",
-   "title": "Net retention has held between 99.6% and 105.5% for 8 quarters",
+   "title": "Net retention over the trailing 12 months has held between 107.9% and 112.6% for 5 quarters",
    "data": "data/revenue_retention.csv",
    "x": "quarter",
    "y": [
@@ -197,12 +213,12 @@
    "format": "0.0%",
    "y_label": "Retention (%)",
    "x_label": "Quarter",
-   "so_what": "Gross retention has not dipped below 96%: losses are small, and growth from existing customers is what is short of the 105% goal →",
+   "so_what": "Gross retention has stayed between 91.8% and 94.6%, above the 91% survey median; expansion is what lifts net retention →",
    "position": {
     "sizeX": 6,
     "sizeY": 7
    },
-   "subtitle": "NRR: ARR kept and grown from existing customers ÷ starting ARR. GRR: the same without expansion, so never above 100%"
+   "subtitle": "Cohort figures over the trailing 12 months: ARR now from the customers paying a year earlier ÷ their ARR then. GRR caps each customer at its starting ARR, so it is never above 100%. Blank until a year of history exists"
   },
   {
    "type": "column",
@@ -319,7 +335,7 @@
   {
    "id": "retention-sec",
    "title": "Are customers staying",
-   "claim": "Customers stay (gross retention 98.6%), but they grow too little: net retention is 102.5% against 105%.",
+   "claim": "Customers stay and grow: over the trailing 12 months gross retention is 94.6% and net retention 111.2%, both above the survey medians of 91% and 101%.",
    "widgets": [
     "retention",
     "logo-churn"
@@ -348,8 +364,9 @@
   {
    "id": "more-detail",
    "title": "More detail",
-   "claim": "1 more chart, and how to read the page.",
+   "claim": "Board efficiency metrics with their formulas, 1 more chart, and how to read the page.",
    "widgets": [
+    "efficiency",
     "durations",
     "how-to-read"
    ],

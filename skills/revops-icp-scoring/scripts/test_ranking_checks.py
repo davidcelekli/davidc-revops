@@ -23,7 +23,7 @@ def run(out, customers, prospects, lost=None, extra=()):
 
 BASE_COLUMNS = ["prospect_id", "company", "domain", "fit_score", "tier", "data_confidence", "reasons",
                 "excluded_because", "fit_flag", "look_alike_customers", "value_band", "engagement",
-                "fit_x_engagement", "suggested_routing", "missing_data"]
+                "fit_x_engagement", "suggested_routing", "missing_data", "routing_rule"]
 EV_COLUMNS = ["headroom", "win_chance", "win_chance_n", "expected_arr", "expected_rank"]
 
 

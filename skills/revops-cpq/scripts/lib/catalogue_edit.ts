@@ -207,7 +207,9 @@ export function applyCatalogueChanges(start: CatalogueState, changes: readonly C
         const base = current === undefined
           ? { name: change.name, kind: "discount_limit", skus: "", families: "", priority: 0, active: true, starts_on: "", ends_on: "" }
           : rawOf(RULE_COLUMNS, ruleCells(current));
-        const raw = { ...base, ...(change.skus === undefined ? {} : { skus: change.skus }), ...(change.families === undefined ? {} : { families: change.families }), config: { max_percent: change.max_percent } };
+        // A limit's approver bands stay when only its percentage changes (and must still sit above it).
+        const approvers = current?.config["approvers"];
+        const raw = { ...base, ...(change.skus === undefined ? {} : { skus: change.skus }), ...(change.families === undefined ? {} : { families: change.families }), config: { max_percent: change.max_percent, ...(approvers === undefined ? {} : { approvers }) } };
         putRule(found, checked(() => readRuleRow(raw, `rule ${change.name}`)));
         break;
       }

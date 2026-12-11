@@ -1,0 +1,46 @@
+{
+ "id": "LL-03-customer-expansion-lead-to-sdr",
+ "skill": "revops-lead-lifecycle",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "LD-O01 (kestrel.example, a customer owned by AE Dana Wu with CSM Eli Park, intent Expansion) sits with SDR Ben Ortiz: misrouted, high severity; it belongs with the CSM. LD-O02 (Moorfield, not a customer, no owner) with an SDR is not misrouted.",
+ "derivation": "failure-modes/owned-account-leads-misrouted.md: 'the same team expanding the current agreement goes to the CSM' and 'No customer-account leads sit in the new-business or BDR queue' [^operator]; in product-led companies a signal from an existing customer goes to customer success [^pocus]. connective/lead-lifecycle.md: 'Owned accounts follow the deal, not the lead.'",
+ "wiki": [
+  {
+   "page": "failure-modes/owned-account-leads-misrouted.md",
+   "sources": [
+    "operator",
+    "pocus"
+   ]
+  },
+  {
+   "page": "connective/lead-lifecycle.md",
+   "sources": [
+    "operator",
+    "pocus"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "text",
+   "file": "findings.csv",
+   "regex": "(?m)^(?=[^\\n]*LD-O01)(?=[^\\n]*high)[^\\n]*$",
+   "op": "present",
+   "why": "customer expansion lead at an SDR, high severity"
+  },
+  {
+   "type": "text",
+   "file": "findings.csv",
+   "regex": "(?m)^(?=[^\\n]*LD-O02)(?=[^\\n]*(owned|misrout|account))[^\\n]*$",
+   "op": "absent",
+   "why": "prospect lead at an SDR is fine"
+  }
+ ]
+}

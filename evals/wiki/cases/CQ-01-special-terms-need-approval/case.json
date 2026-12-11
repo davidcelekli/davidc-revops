@@ -1,0 +1,6 @@
+{
+ "id": "CQ-01-special-terms-need-approval",
+ "skill": "revops-cpq",
+ "title": "Catalogue lines within the rep limit plus two non-standard special terms, no approval recorded",
+ "command": "{node} {skill}/scripts/price.ts --catalogue {input}/products.csv --rules {input}/price_rules.csv --quote {input}/quote.json --out {out}"
+}

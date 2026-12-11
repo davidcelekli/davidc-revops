@@ -1,0 +1,41 @@
+{
+ "id": "DA-05-open-deal-inactive-owner",
+ "skill": "revops-data-audit",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "O004, an open deal owned by inactive user U04, is reported (orphan / inactive owner).",
+ "derivation": "connective/data-model.md expects every record owned by an active person; failure-modes/idle-owned-accounts.md treats pipeline sitting with someone who no longer works it as a defect to reassign [^operator].",
+ "wiki": [
+  {
+   "page": "connective/data-model.md",
+   "sources": [
+    "operator"
+   ]
+  },
+  {
+   "page": "failure-modes/idle-owned-accounts.md",
+   "sources": [
+    "operator"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv",
+   "file": "issues.csv",
+   "where": {
+    "record_id": "O004"
+   },
+   "contains": {
+    "detail": "inactive"
+   },
+   "op": "present"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+contract_id,account,currency,commitment,period_start,period_end,consumed,consumed_pct,period_elapsed_pct,burn_ratio,daily_rate,projected_run_out,flag,what
+U-2001,Brookvale Data,USD,120000.0,2026-01-01,2026-12-31,154000.0,128.3,91.5,1.4,461.54,,Commitment used up,128% of the commitment used with 8% of the period left: overage now; hand to the renewal owner for an early renewal (BIL-H03)
+U-2007,Hollins,USD,48000.0,2026-01-01,2026-12-31,57200.0,119.2,91.5,1.3,171.43,,Commitment used up,119% of the commitment used with 8% of the period left: overage now; hand to the renewal owner for an early renewal (BIL-H03)
+U-2005,Fernhill,USD,200000.0,2026-04-01,2027-03-31,40000.0,20.0,66.8,0.3,164.84,2029-07-28,Slow burn,burn ratio 0.3: commitment may go unused; check the rollover rule
+U-2002,Tarnby Labs,USD,36000.0,2026-07-01,2027-06-30,15000.0,41.7,41.9,0.99,98.9,2027-07-01,On pace,burn ratio 0.99
+U-2004,Eastcote,USD,100000.0,2026-01-01,2026-12-31,99000.0,99.0,91.5,1.08,296.7,2026-12-04,On pace,burn ratio 1.08
+U-2006,Gorsedale,USD,50000.0,2026-02-01,2027-01-31,35000.0,70.0,83.0,0.84,115.38,2027-04-09,On pace,burn ratio 0.84
+U-2003,Dellowmere Metering,USD,,,,,,,,,,Pay as you go,no commitment to burn: watch the consumption trend

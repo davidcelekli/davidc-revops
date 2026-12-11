@@ -184,6 +184,42 @@ class Rules(unittest.TestCase):
         rows, _ = run("We agreed to move to negotiation.", stages=sf)
         self.assertEqual(rows["stage"]["value"], "Negotiation/Review")
 
+    def test_plain_words_stage_moves_are_read(self):
+        """Round 2: a stage move stated in plain words, including a move back, produced no recommendation."""
+        for note, want in (("We agreed to move back to discovery.", "Discovery"),
+                           ("We agreed to move them back to Discovery.", "Discovery"),
+                           ("They want to go back to demo.", "Demo"),
+                           ("Moving them to Proposal.", "Proposal"),
+                           ("We'll advance them to negotiation.", "Negotiation"),
+                           ("Reverting the deal to discovery.", "Discovery")):
+            with self.subTest(note=note):
+                rows, _ = run(note)
+                self.assertEqual(rows["stage"]["value"], want)
+
+    def test_stage_names_with_numbers_or_other_words_are_mapped(self):
+        numbered = ["1 - Discovery", "2 - Demo", "3 - Proposal", "4 - Negotiation", "Closed Won", "Closed Lost"]
+        rows, _ = run("Moving them to Proposal.", stages=numbered)
+        self.assertEqual(rows["stage"]["value"], "3 - Proposal")
+        rows, _ = run("We agreed to move back to discovery.", stages=numbered)
+        self.assertEqual(rows["stage"]["value"], "1 - Discovery")
+        worded = ["Qualify", "Solution Demo", "Proposal Sent", "Contract Negotiation", "Closed Won", "Closed Lost"]
+        rows, _ = run("We are moving them to proposal.", stages=worded)
+        self.assertEqual((rows["stage"]["value"], rows["stage"]["status"]), ("Proposal Sent", "change"))
+        rows, _ = run("Moving it back to demo.", stages=worded)   # "demo" is not the stage's first word: Check
+        self.assertEqual((rows["stage"]["value"], rows["stage"]["status"]), ("Solution Demo", "review"))
+        sf = ["Prospecting", "Needs Analysis", "Proposal/Price Quote", "Negotiation/Review", "Closed Won", "Closed Lost"]
+        rows, _ = run("We're moving to a review next week.", stages=sf)
+        self.assertEqual(rows["stage"]["status"], "review")      # never a plain Update on a word match
+
+    def test_back_and_get_back_are_not_stage_moves(self):
+        for note in ("Legal pushed back on the terms.", "I'll get back to them on Monday.",
+                     "We're going to demo the reporting module next week.", "They went back to the board for budget.",
+                     "Push it to next week.", "We'll move to closed once legal is done."):
+            with self.subTest(note=note):
+                rows, asks = run(note)
+                self.assertEqual(rows["stage"]["status"], "empty")
+                self.assertEqual([a for a in asks if a["field"] == "stage"], [])
+
     def test_possibility_is_marked_check(self):
         rows, _ = run("If they sign by Dec 20 it could be $40k a year.")
         self.assertEqual(rows["amount"]["status"], "review")
@@ -238,6 +274,65 @@ class AgentAnswers(unittest.TestCase):
     def test_role_needs_its_reason_in_the_quote(self):
         rows = agent("Victor Hale joined the call late.", economic_buyer=("Victor Hale", "Victor Hale joined the call late."))
         self.assertEqual(rows["economic_buyer"]["status"], "review")
+
+
+class AmountUnits(unittest.TestCase):
+    """The Amount field is the yearly recurring value: a monthly price, a one-time fee or expected usage is not it
+    (wiki: gtm-data-dictionary, data-model; ARR leaves out one-off fees)."""
+
+    def test_monthly_one_time_and_usage_figures_are_not_the_yearly_amount(self):
+        for note in ("The price is $4,000 a month.", "The implementation fee is $10,000.",
+                     "Usage is expected to run $200k on top of the commit.", "That's $40 per seat.",
+                     "They pay $12,000 per quarter.", "A one-time setup fee of $5,000 applies.",
+                     "Professional services come to $25,000."):
+            with self.subTest(note=note):
+                rows, _ = run(note)
+                self.assertNotIn(rows["amount"]["status"], ("change", "review"), rows["amount"])
+
+    def test_yearly_figures_still_update(self):
+        for note, want in (("The contract value is $48,000 a year.", 48000),
+                           ("The price is $4,000 a month, so $48,000 a year.", 48000),
+                           ("Pricing lands at $60k ARR, plus a $10,000 implementation fee.", 60000)):
+            with self.subTest(note=note):
+                rows, _ = run(note)
+                self.assertEqual(rows["amount"]["status"], "change", rows["amount"])
+                self.assertEqual(rows["amount"]["value"], want)
+
+    def test_agent_proposal_of_a_monthly_or_one_time_figure_is_held_back(self):
+        for note, value in (("The price is $4,000 a month.", "4000"), ("The implementation fee is $10,000.", "10000"),
+                            ("Usage is expected to run $200k on top of the commit.", "200000")):
+            with self.subTest(note=note):
+                rows = agent(note, amount=(value, note))
+                self.assertEqual(rows["amount"]["status"], "dropped", rows["amount"])
+
+
+class StageOrder(unittest.TestCase):
+    """OPP-004 (no skipped stages), OPP-005 (closed won is locked); closed lost can be entered from any stage.
+    API writes bypass the CRM's own pipeline rules, so the skill applies them itself."""
+
+    MEAN = {"Closed won": "won", "Closed lost": "lost"}
+
+    def jump(self, a, b, ordered=True):
+        return rules.stage_jump(a, b, STAGES, self.MEAN, ordered)
+
+    def test_one_step_forward_and_any_move_to_lost_pass(self):
+        self.assertIsNone(self.jump("Discovery", "Demo"))
+        self.assertIsNone(self.jump("Negotiation", "Closed won"))
+        self.assertIsNone(self.jump("Discovery", "Closed lost"))
+        self.assertIsNone(self.jump("Demo", "Demo"))
+
+    def test_skip_backward_and_reopen_are_flagged(self):
+        self.assertIn("OPP-004", self.jump("Discovery", "Negotiation"))
+        self.assertIn("skips Demo, Proposal", self.jump("Discovery", "Negotiation"))
+        self.assertIn("OPP-004", self.jump("Demo", "Closed won"))
+        self.assertIn("backward", self.jump("Negotiation", "Discovery"))
+        self.assertIn("OPP-005", self.jump("Closed won", "Negotiation"))
+        for r in (self.jump("Discovery", "Negotiation"), self.jump("Negotiation", "Discovery")):
+            self.assertIn("API writes bypass pipeline rules", r)
+
+    def test_unknown_order_or_current_stage_is_said(self):
+        self.assertIn("order", self.jump("Discovery", "Demo", ordered=False))
+        self.assertIn("current stage", self.jump("", "Negotiation"))
 
 
 if __name__ == "__main__":

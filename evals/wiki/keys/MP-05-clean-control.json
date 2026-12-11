@@ -1,0 +1,47 @@
+{
+ "id": "MP-05-clean-control",
+ "skill": "revops-marketing-performance",
+ "kind": "control",
+ "polarity": "noflag",
+ "expected": "No high or medium finding: sourced-by never changes, SMB payback = 150,000 / 180,000 x 12 = 10 months (inside 12), enterprise 20 months (inside 24).",
+ "derivation": "metrics/cac-payback-period.md: targets 12 / 18 / 24 months by segment [^bvp100], on gross profit [^sacksm]; metrics/sourced-pipeline-share.md: sourced-by set at creation [^gitmops].",
+ "wiki": [
+  {
+   "page": "metrics/cac-payback-period.md",
+   "sources": [
+    "bvp100",
+    "sacksm",
+    "bmkr"
+   ]
+  },
+  {
+   "page": "metrics/sourced-pipeline-share.md",
+   "sources": [
+    "gitmops",
+    "hsattr"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "json",
+   "file": "marketing_summary.json",
+   "path": "findings",
+   "op": "not_contains",
+   "value": "\"severity\": \"high\""
+  },
+  {
+   "type": "json",
+   "file": "marketing_summary.json",
+   "path": "findings",
+   "op": "not_contains",
+   "value": "\"severity\": \"medium\""
+  }
+ ]
+}

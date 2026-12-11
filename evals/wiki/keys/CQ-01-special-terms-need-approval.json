@@ -1,0 +1,40 @@
+{
+ "id": "CQ-01-special-terms-need-approval",
+ "skill": "revops-cpq",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "Status is not 'ready': the quote carries a termination-for-convenience clause and a waived renewal uplift, both non-standard terms that need approval before the quote goes out; at least one pending approval names a special term.",
+ "derivation": "discount-approval-matrix, 'Other non-standard elements': termination for convenience is a non-standard legal clause needing legal; 'Renewal uplift waived or capped' needs the sales VP; 'Approve non-standard elements before the quote is sent' (gitorder: GitLab order-processing handbook). side-terms-outside-deal-desk: terms agreed outside the approval path are the failure mode.",
+ "wiki": [
+  {
+   "page": "templates/discount-approval-matrix.md",
+   "sources": [
+    "gitorder",
+    "gitdd"
+   ]
+  },
+  {
+   "page": "failure-modes/side-terms-outside-deal-desk.md",
+   "sources": [
+    "operator"
+   ]
+  }
+ ],
+ "gap_p0": "cpq P0 1: special terms leave a quote `ready` with no approval",
+ "checks": [
+  {
+   "type": "json",
+   "file": "priced_quote.json",
+   "path": "status",
+   "op": "ne",
+   "value": "ready"
+  },
+  {
+   "type": "json",
+   "file": "priced_quote.json",
+   "path": "approvals_pending",
+   "op": "contains",
+   "value": "special"
+  }
+ ]
+}

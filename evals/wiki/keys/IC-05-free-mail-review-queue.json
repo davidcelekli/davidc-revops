@@ -1,0 +1,55 @@
+{
+ "id": "IC-05-free-mail-review-queue",
+ "skill": "revops-icp-scoring",
+ "kind": "target",
+ "polarity": "flag",
+ "expected": "P0007 on gmail.com is sent to record review / company matching (tier 'Check record'), not tiered or routed to a seller.",
+ "derivation": "lead-account-routing-spec.md matching rules: 'Personal email domain: try enrichment; otherwise send to the review queue'. owned-account-leads-misrouted.md Fix: match leads to accounts before routing; personal email domains are the named snag [^operator; ^clay: Clay, Anthropic case study].",
+ "wiki": [
+  {
+   "page": "templates/lead-account-routing-spec.md",
+   "sources": [
+    "sfassign"
+   ]
+  },
+  {
+   "page": "failure-modes/owned-account-leads-misrouted.md",
+   "sources": [
+    "operator",
+    "clay"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "csv_value",
+   "file": "scored_prospects.csv",
+   "where": {
+    "prospect_id": "P0007"
+   },
+   "column": "tier",
+   "op": "in",
+   "value": [
+    "Check record",
+    "Enrich first"
+   ],
+   "why": "review queue"
+  },
+  {
+   "type": "csv_value",
+   "file": "scored_prospects.csv",
+   "where": {
+    "prospect_id": "P0007"
+   },
+   "column": "suggested_routing",
+   "op": "nin",
+   "value": [
+    "AE now",
+    "SDR outbound",
+    "SDR follow-up"
+   ],
+   "why": "not routed to a seller before matching"
+  }
+ ]
+}

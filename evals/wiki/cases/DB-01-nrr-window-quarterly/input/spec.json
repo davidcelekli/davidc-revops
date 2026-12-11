@@ -1,0 +1,22 @@
+{
+ "title": "Retention, four quarters",
+ "subtitle": "Are customers staying and growing?",
+ "as_of": "2026-12-31",
+ "source": "invented sample data",
+ "takeaways": [
+  "See the bridge.",
+  "Retention is on the bridge.",
+  "Targets are annual."
+ ],
+ "widgets": [
+  {
+   "type": "arr_bridge",
+   "id": "bridge",
+   "title": "ARR bridge",
+   "data": "data/bridge.csv",
+   "period": "period",
+   "format": "$0.0a",
+   "subtitle": "Starting ARR, movements, ending ARR ($)"
+  }
+ ]
+}

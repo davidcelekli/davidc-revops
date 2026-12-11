@@ -13,17 +13,17 @@
     {
       "check": "document.md matches its manifest hash",
       "ok": true,
-      "detail": "334a681d930d1bc45c2d0080c6eb9e16cdbe13e50961905068dd77956f36e33d"
+      "detail": "284b9afa52edbb8b4035499336e46fd172afe36903e5ab422d0b5ac0e02e16b5"
     },
     {
       "check": "document.html matches its manifest hash",
       "ok": true,
-      "detail": "f0c31a8a1449088edadd04f5ccbb3b543e91490f3a3042a8703012b3f8b6f905"
+      "detail": "b29d2c82e2f9968c237e4603da5d83045bf366295371740880e182bc38a7e2ad"
     },
     {
       "check": "document.pdf matches its manifest hash",
       "ok": true,
-      "detail": "72c250588227d93accedeb80261938486f3f7dc6d2cd5fc5a19d808e43689ad2"
+      "detail": "77d4d0ddd4fdd2613e3674d0badac3f2a3e971582dcbf53b9cf8200103d7e24e"
     },
     {
       "check": "document.sha256 lists the same hashes",
@@ -61,13 +61,13 @@
     "client",
     "provider"
   ],
-  "chain_head": "35bab689d57c8dd3f532226c303f28c2e01e60d490796f5b4b932a80a84ec31d",
+  "chain_head": "4b6d069e69bab37200a9ae87a9e2986eac048627f02b7f2ce91d534bbf8169c4",
   "anchored": false,
   "events": [
     {
       "seq": 1,
       "type": "created",
-      "hash": "ee886f35fa7e36996cb26a8467321384d1e9b60e3069088604771ddd0aa4403e"
+      "hash": "92300b36b0597030b488e335d66b034b39addf6353770fae1333a00eea9b030c"
     },
     {
       "seq": 2,
@@ -75,7 +75,7 @@
       "role": "client",
       "name": "Priya Natarajan",
       "at": "2027-01-10T11:00:00Z",
-      "hash": "92d8f133ec9d4bc39540a9b7e769d2baf43ff257e2dfaa9c8357c18b79903692"
+      "hash": "d764ea041ed10be2e02d546dd332033c15e110fe0fdbb64f34bf219acd71b0b6"
     },
     {
       "seq": 3,
@@ -83,19 +83,19 @@
       "role": "provider",
       "name": "Sam Okafor",
       "at": "2027-01-11T08:45:00Z",
-      "hash": "cafce59fa308514975859f231608ca9dc4194a113d52508329f06d7b078e45f6"
+      "hash": "1509671544bc52f18f32fad60701f9d70d236d692c65060270b3d25b18ab664b"
     },
     {
       "seq": 4,
       "type": "completed",
       "at": "2027-01-11T08:45:00Z",
-      "hash": "f6ee334b4c900824bb7929e539e07d66e1625c7e5b3e82c3df78f71954f7d219"
+      "hash": "d77f1faab82e50a6eeaa15b5a9ad419bf0bf3a468168f59be8291357e476b05a"
     },
     {
       "seq": 5,
       "type": "sealed",
       "at": "2027-01-11T08:45:00Z",
-      "hash": "35bab689d57c8dd3f532226c303f28c2e01e60d490796f5b4b932a80a84ec31d"
+      "hash": "4b6d069e69bab37200a9ae87a9e2986eac048627f02b7f2ce91d534bbf8169c4"
     }
   ]
 }

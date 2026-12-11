@@ -131,6 +131,14 @@ def parse_money(text):
 # ---------- one rule per field ----------
 
 RE_MOVE = re.compile(r"\b(?:move|moves|moved|moving|update|updating)\b(?:\s+(?:this|it|the deal|the opp(?:ortunity)?|them))?\s+(?:to|into)\s+(?:the\s+|a\s+)?(?:formal\s+)?([a-z]+(?:\s+[a-z]+)?)", I)
+# A stage move in other words: "move back to discovery", "go back to demo", "advance them to negotiation",
+# "reverting the deal to discovery". Read only when the words name one of your stages; never asked about.
+_OBJ = r"(?:\s+(?:this|it|the deal|the opp(?:ortunity)?|them|this one))?"
+RE_RESTAGE = re.compile(r"\b(?:(?:move|moves|moved|moving|put|putting|push|pushed|pushing|take|taking|bring|bringing)" + _OBJ +
+                        r"\s+back|(?:go|goes|going|went|gone|get|gets|getting|got)\s+back|"
+                        r"(?:advance|advances|advanced|advancing|progress|progresses|progressed|progressing|revert|"
+                        r"reverts|reverted|reverting|return|returns|returned|returning|bump|bumps|bumped|bumping)" + _OBJ +
+                        r"(?:\s+back)?)\s+(?:to|into)\s+(?:the\s+|a\s+)?([a-z]+(?:\s+[a-z]+)?)", I)
 RE_MARK = re.compile(r"\bmark(?:s|ed|ing)?\b(?:\s+(?:this|it|the deal|them))?\s+(?:as\s+)?([a-z]+(?:\s+[a-z]+)?)", I)
 RE_NOW = re.compile(r"\b(?:(?:is |are )?now in|we're in|we are in|it's in)(?: the)?\s+([a-z]+(?:\s+[a-z]+)?)", I)
 RE_WON = re.compile(r"\b(?:signed|closed)\s+(?:today|this (?:morning|afternoon)|yesterday)\b|\b(?:contract|deal|order form)\s+(?:was\s+|is\s+|got\s+)?signed\b(?!\s+by\b)|\bsigned the (?:order form|contract|agreement|paperwork|msa)\b(?!\s+by\b)|\bwe(?:'ve| have)? won\b", I)
@@ -153,23 +161,41 @@ NOT_A_STAGE = set("the a an it this that them next our their your his her friday
                   "november december".split())
 
 
+def bare_stage(name):
+    """A stage name without its numbering: "3 - Proposal", "Stage 3: Proposal", "03. Proposal" -> "proposal"."""
+    return re.sub(r"^\s*(?:stage\s*)?\d+\s*[-.:)]*\s*", "", name.lower()).strip() or name.lower()
+
+
 def stage_rule(lst, stages, meanings=None):
-    def find(text):
-        hit = next((one for one in stages if text.lower().startswith(one.lower())), None)
+    def find(text, loose=False):
+        hit = next((one for one in stages if text.lower().startswith(bare_stage(one))), None)
         if hit:
             return hit
         # "move to negotiation" with a stage called "Negotiation/Review": the first word, if only one stage has it.
         first = text.lower().split()[0]
-        same = [one for one in stages if re.split(r"[\s/:-]+", one.lower())[0] == first]
+        same = [one for one in stages if re.split(r"[\s/:-]+", bare_stage(one))[0] == first]
+        if len(same) == 1:
+            return same[0]
+        # "move to proposal" with "Proposal Sent" or "Solution Demo": after an explicit move verb only, any word of
+        # one stage only; never a closed stage this way ("won", "lost", "closed" have their own rules)
+        if not loose or first in NOT_A_STAGE or first in ("closed", "stage", "won", "lost"):
+            return None
+        same = [one for one in stages if first in re.split(r"[\s/:-]+", bare_stage(one))]
         return same[0] if len(same) == 1 else None
 
     won, lost = won_stage(stages, meanings), lost_stage(stages, meanings)
     unknown = None
     for s in lst:
-        move, mark, now = RE_MOVE.search(s), RE_MARK.search(s), RE_NOW.search(s)
-        named = (move and find(move.group(1))) or (mark and find(mark.group(1))) or (now and find(now.group(1)))
+        move, mark, now, re_ = RE_MOVE.search(s), RE_MARK.search(s), RE_NOW.search(s), RE_RESTAGE.search(s)
+        strict = ((move and find(move.group(1))) or (re_ and find(re_.group(1)))
+                  or (mark and find(mark.group(1))) or (now and find(now.group(1))))
+        named = strict or (move and find(move.group(1), True)) or (re_ and find(re_.group(1), True))
         if NEGATED.search(s):
             continue  # "not moving to negotiation until ...", "they haven't signed yet"
+        if named and not strict:
+            word = ((move and find(move.group(1), True)) and move.group(1) or re_.group(1)).split()[0]
+            return {"value": named, "quote": s,
+                    "doubt": f'Read "{word}" as {named}, the only stage with that word; check this is the stage meant.'}
         if named:
             return {"value": named, "quote": s}
         if move and not unknown and move.group(1).lower().split()[0] not in NOT_A_STAGE:
@@ -184,6 +210,43 @@ def stage_rule(lst, stages, meanings=None):
     return unknown
 
 
+API_BYPASS = "OPP-004/005; API writes bypass pipeline rules, so a person confirms this move before it is written."
+
+
+def stage_jump(current, new, stages, meanings=None, ordered=True):
+    """Why a stage move needs a person, else None. `stages` is the user's list in pipeline order. From the wiki's
+    validation-rule catalogue: OPP-004 stages can't be skipped (more than one step forward), OPP-005 closed won is
+    locked; the stage definitions let closed lost be entered from any stage. A move back is checked too (HubSpot and
+    Salesforce sample rules block moving backwards). CRM pipeline rules don't stop an API write, so this does."""
+    meanings = meanings or {}
+
+    def mean(s):
+        return meanings.get(s) or ("won" if s == won_stage(stages, meanings) else "lost" if s == lost_stage(stages, meanings) else "open")
+
+    cur = next((s for s in stages if plain(s) == plain(current)), None)
+    to = next((s for s in stages if plain(s) == plain(new)), None)
+    if to is None or (cur is not None and cur == to):
+        return None
+    if mean(to) == "lost" and mean(cur or "") != "won":
+        return None  # closed lost: from any open stage
+    if not ordered:
+        return f"The stage order isn't known (no stages list in the config), so a skip or a backward move can't be ruled out. {API_BYPASS}"
+    if cur is None:
+        return f"The current stage is blank or not one of your stages, so the move to {to} can't be checked for a skip. {API_BYPASS}"
+    if mean(cur) == "won":
+        return f"OPP-005: {cur} is closed won, and a closed-won deal is locked. {API_BYPASS}"
+    opens = [s for s in stages if mean(s) == "open"]
+    if mean(cur) == "lost":
+        return f"{cur} is closed lost; reopening it moves a lost deal back to an open stage. {API_BYPASS}"
+    i = opens.index(cur)
+    j = len(opens) if mean(to) == "won" else opens.index(to)
+    if j < i:
+        return f"A backward move from {cur} to {to}. {API_BYPASS}"
+    if j - i > 1:
+        return f"OPP-004: the move from {cur} to {to} skips {', '.join(opens[i + 1:j])}. {API_BYPASS}"
+    return None
+
+
 RE_MONEY = re.compile(r"\$\s?\d[\d,]*(?:\.\d+)?\s?[kKmM]?\b|(?<![\d$.,/])\b\d{1,3}(?:,\d{3})+\b|(?<![\d$.,/])\b\d+(?:\.\d+)?[kK]\b")
 RE_YEARLY_AFTER = re.compile(r"^\s*(?:(?:a|per|/)\s*(?:year|yr)\b|annual(?:ly)?\b|arr\b|acv\b)")
 RE_TOTAL_BEFORE = re.compile(r"\btotal\b[^$\d]{0,24}\Z")
@@ -195,6 +258,25 @@ RE_NOT_AMOUNT_BEFORE = re.compile(r"\b(?:over|under|above|below|budget(?: is)?(?
 RE_NOT_AMOUNT_AFTER = re.compile(r"^\s*(?:list|off)\b")
 # "List price is $90,000 a year", "the budget they have is $90k": named as something other than the deal's price.
 RE_NOT_AMOUNT_NAMED = re.compile(r"\b(?:list(?: price)?|budget|rate card|sticker price|msrp)\b[^$\d.;,]{0,20}\Z")
+# Amount is the yearly recurring value: a figure per month, quarter, seat or user, a one-time fee (setup,
+# implementation, services) or expected usage on top of a commitment is never it (wiki gtm-data-dictionary: Amount is
+# annual recurring value, one-time kept apart; data-model: ARR excludes one-off fees).
+RE_NOT_YEARLY_AFTER = re.compile(r"^\s*(?:(?:a|an|per|/|each|every)\s*(?:month|mo|quarter|qtr|week|wk|day|seat|user|licen[cs]e|"
+                                 r"head|unit|transaction|api call|call)s?\b|monthly\b|quarterly\b|weekly\b|mrr\b|"
+                                 r"(?:of|in) (?:usage|overage|consumption)\b|on top of\b)")
+RE_ONE_TIME_BEFORE = re.compile(r"\b(?:one[- ]time|one[- ]off|setup|set-up|implementation|onboarding|(?:professional )?services|"
+                                r"consulting|training|installation|usage|overage|consumption|expected to run|on top of)\b[^$\d.;]{0,40}\Z")
+RE_ONE_TIME_AFTER = re.compile(r"^\s*(?:(?:one[- ]time|one[- ]off|setup|set-up|implementation|onboarding|services|consulting|"
+                               r"training|installation|usage|overage)\b|on top of\b)")
+
+
+def not_yearly(before, after):
+    """Why a figure is not the yearly amount (a unit after it, or a one-time or usage cue around it), else ''."""
+    if RE_NOT_YEARLY_AFTER.search(after):
+        return "unit"
+    if not RE_YEARLY_AFTER.search(after) and (RE_ONE_TIME_BEFORE.search(before) or RE_ONE_TIME_AFTER.search(after)):
+        return "one-time"
+    return ""
 
 
 def amount_points(s, start, end, text):
@@ -204,6 +286,8 @@ def amount_points(s, start, end, text):
     before = re.sub(r"[€£¥]\s?\Z", "", before)
     yearly = bool(RE_YEARLY_AFTER.search(after))
     if not text.startswith("$") and not yearly:
+        return None
+    if not_yearly(before, after):
         return None
     points = 3 if yearly else 0
     # A total over several years is not the yearly value.
@@ -757,6 +841,12 @@ def agent_checks(row, key):
             before, after = q[:m.start()].lower(), q[m.end():].lower()
             if RE_NOT_AMOUNT_BEFORE.search(before) or RE_NOT_AMOUNT_AFTER.search(after) or RE_NOT_AMOUNT_NAMED.search(before):
                 row.update(status="dropped", reason="The quote gives this figure as a list price, budget, threshold or someone else's price, not the yearly amount.")
+                return
+            why = not_yearly(before, after)
+            if why:
+                row.update(status="dropped", reason=("The quote gives this figure per month, quarter, seat or user, not the yearly amount."
+                                                     if why == "unit" else "The quote gives this figure as a one-time fee or expected "
+                                                     "usage, not the yearly recurring amount."))
                 return
             if (RE_TOTAL_BEFORE.search(before) or RE_TOTAL_AFTER.search(after)) and not RE_YEARLY_AFTER.search(after):
                 row.update(status="dropped", reason="The quote gives this figure as a total over the term, not the yearly amount.")

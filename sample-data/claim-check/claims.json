@@ -422,6 +422,9 @@
       "source": {
         "file": "retention.csv",
         "period_column": "quarter",
+        "filter": {
+          "window": "trailing 12 months"
+        },
         "measure": "nrr_pct",
         "agg": "value"
       }
@@ -435,7 +438,26 @@
       "source": {
         "file": "retention.csv",
         "period_column": "quarter",
+        "filter": {
+          "window": "trailing 12 months"
+        },
         "measure": "grr_pct",
+        "agg": "value"
+      }
+    },
+    {
+      "id": "nrr_quarter",
+      "text": "On Q4 alone, net retention was 101.3%",
+      "metric": "net retention",
+      "value": "101.3%",
+      "period": "2026-Q4",
+      "source": {
+        "file": "retention.csv",
+        "period_column": "quarter",
+        "filter": {
+          "window": "quarter"
+        },
+        "measure": "nrr_pct",
         "agg": "value"
       }
     },

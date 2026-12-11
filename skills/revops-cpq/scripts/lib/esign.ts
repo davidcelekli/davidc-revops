@@ -202,7 +202,7 @@ export function certificateMarkdown(manifest: Manifest, audit: Audit, completed:
     return `| ${neutralise(role?.name ?? event.role)} (step ${role?.step ?? "?"}) | ${neutralise(named)} | ${neutralise(event.name)} | ${neutralise(event.email)} | ${event.at} |`;
   });
   const created = audit.events.find((event): event is CreatedEvent => event.type === "created");
-  const approvals = (created?.approvals ?? []).map((one) => `| ${neutralise(`${one.year}, ${one.sku}, ${one.discount_percent}%`)} | ${neutralise(one.by)} | ${neutralise([one.at === undefined ? "" : `given ${one.at}`, one.expires_on === undefined ? "" : `expires ${one.expires_on}`].filter(Boolean).join("; ") || "-")} | ${one.quote_hash === undefined ? "not bound" : neutralise(one.quote_hash)} |`);
+  const approvals = (created?.approvals ?? []).map((one) => `| ${neutralise(one.sku.startsWith("special_term:") ? `special term ${one.sku.slice(13)}` : `${one.year}, ${one.sku}, ${one.discount_percent}%`)} | ${neutralise(one.by)} | ${neutralise([one.at === undefined ? "" : `given ${one.at}`, one.expires_on === undefined ? "" : `expires ${one.expires_on}`].filter(Boolean).join("; ") || "-")} | ${one.quote_hash === undefined ? "not bound" : neutralise(one.quote_hash)} |`);
   const chain = audit.events.filter((event) => event.seq <= completed.seq).map((event) => `| ${event.seq} | ${event.type}${"role" in event ? ` (${neutralise(event.role)})` : ""} | ${timed(event) ? event.at : "-"} | ${event.hash} |`);
   return [
     PAGE_BREAK,

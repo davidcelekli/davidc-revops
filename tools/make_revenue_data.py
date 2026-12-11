@@ -9,14 +9,21 @@ skills/revops-dashboards/templates/data/ so the template spec runs where it stan
                               (monthly by account, 2025-01 to 2026-11: eight quarters, the last to date)
   revenue_arr_bridge.csv      quarter, start, new, expansion, contraction, churn, end, net_new. Summed from
                               the movements, so every quarter reconciles to the cent
-  revenue_retention.csv       quarter, nrr_pct, grr_pct, logos_start, logos_churned, logo_churn_pct
+  revenue_retention.csv       quarter, window, window_end, nrr_pct, grr_pct, logos_start, logos_churned,
+                              logo_churn_pct. NRR and GRR are cohort figures over the trailing 12 months to
+                              window_end (customers paying 12 months earlier; GRR caps each at its starting
+                              ARR), blank until 12 months of history exist; the logo columns are the quarter's
   revenue_closed_won_daily.csv date, quarter, amount: daily closed-won bookings, back-loaded the way
                               most B2B quarters are, for 2025-Q1 to 2026-11-30
   revenue_forecast_tiers.csv  quarter, tier, amount: commit, base and best case per quarter
-  revenue_targets.csv         metric, period, target, source
+  revenue_targets.csv         metric, period, window, target, source (NRR and GRR: the SaaS Capital 2025
+                              survey medians, trailing 12 months, so value and benchmark share a window)
   revenue_at_risk.csv         account, segment, movement, arr_lost, month: every contraction or churn in the
                               current quarter (2026-10 to 2026-11), largest first: the dashboard's action list
   revenue_pipeline_coverage.csv quarter, open_pipeline, target, needed_coverage, coverage
+  revenue_finance.csv         quarter, sm_expense, net_burn, gross_margin_pct, revenue, free_cash_flow: a made-up
+                              P&L summary for the board efficiency metrics (magic number, CAC payback, burn
+                              multiple, Rule of 40). Derived from the bridge, no random draws
   journey_touchpoints.csv     account_id, account, timestamp, channel, direction, subject, person
   journey_milestones.csv      account_id, milestone, date (first touch, MQL, deal created, closed won
                               or closed lost, renewals) for 40 accounts: won, lost, open and renewed
@@ -107,6 +114,7 @@ def arr_data(rng):
             accounts.append(a)
             opening.setdefault(a["id"], 0.0)
             moves.append([m.strftime("%Y-%m"), a["id"], a["name"], a["seg"], a["arr"], 0.0, 0.0, 0.0])
+    ttm = trailing_retention(opening, moves)
     # the bridge: sums of the movements, so each quarter reconciles exactly
     start = sum(v for v in opening.values())
     logos = sum(1 for v in opening.values() if v > 0)
@@ -117,11 +125,45 @@ def arr_data(rng):
         end = round(start + new + exp - con - chu, 2)
         churned = sum(1 for r in rows if r[7] > 0)
         bridge.append([q, round(start, 2), new, exp, con, chu, end, round(end - start, 2)])
-        retention.append([q, round((start + exp - con - chu) / start * 100, 1), round((start - con - chu) / start * 100, 1),
-                          logos, churned, round(churned / logos * 100, 1)])
+        end_month, nrr, grr = ttm[q]
+        retention.append([q, "trailing 12 months", end_month, nrr, grr, logos, churned, round(churned / logos * 100, 1)])
         logos += sum(1 for r in rows if r[4] > 0) - churned
         start = end
     return moves, bridge, retention
+
+
+def trailing_retention(opening, moves):
+    """{quarter: (window end month, NRR %, GRR %)}: cohort retention over the 12 months to the quarter's last month
+    with data. The cohort is every account paying at the window's start; accounts that joined inside the window
+    are left out, and GRR caps each account at its starting ARR (SaaS Capital's definition). Blank (None) until 12
+    months of history exist. No random numbers: the replay is of the movements already drawn."""
+    month_list = sorted({r[0] for r in moves})
+    by_month = {}
+    for r in moves:
+        by_month.setdefault(r[0], []).append(r)
+    arr, after = dict(opening), {}
+    for m in month_list:
+        for r in by_month.get(m, []):
+            arr[r[1]] = arr.get(r[1], 0.0) + r[4] + r[5] - r[6] - r[7]
+        after[m] = dict(arr)
+    out = {}
+    for m in month_list:
+        q = quarter_of(dt.date(int(m[:4]), int(m[5:]), 1))
+        out[q] = m  # the quarter's last month with data
+    res = {}
+    for q, m in out.items():
+        k = month_list.index(m)
+        if k < 11:
+            res[q] = (m, None, None)
+            continue
+        before = after[month_list[k - 12]] if k >= 12 else opening
+        cohort = {a: v for a, v in before.items() if v > 0}
+        base = sum(cohort.values())
+        now = after[m]
+        nrr = sum(now.get(a, 0.0) for a in cohort) / base * 100
+        grr = sum(min(now.get(a, 0.0), v) for a, v in cohort.items()) / base * 100
+        res[q] = (m, round(nrr, 1), round(grr, 1))
+    return res
 
 
 def bookings(rng):
@@ -152,19 +194,36 @@ def tiers_and_targets(totals, bridge, retention):
     for q, mult in ((cur, 1.0), ("2027-Q1", 0.9)):
         base = round(trend * mult, -3)
         tiers += [[q, "commit", round(base * 0.9, -3)], [q, "base", base], [q, "best case", round(base * 1.12, -3)]]
-        targets.append(["bookings", q, round(base * 1.08, -3), "[your targets] quarterly bookings quota set by finance"])
+        targets.append(["bookings", q, "quarter", round(base * 1.08, -3),
+                        "[your targets] quarterly bookings quota set by finance"])
     end_arr = bridge[-1][6]
     targets += [
-        ["arr", cur, round(end_arr * 1.05, -4), "[your plan] board plan for year-end ARR"],
-        ["net_new_arr", cur, round((bridge[-2][6] - bridge[-2][1]) * 1.1, -3), "[your plan] operating plan"],
-        ["nrr_pct", cur, 105.0, "[practitioner] common B2B SaaS goal for net revenue retention"],
-        ["grr_pct", cur, 92.0, "[practitioner] common B2B SaaS goal for gross revenue retention"],
-        ["logo_churn_pct", cur, 2.0, "[pack default] quarterly logo churn ceiling"],
+        ["arr", cur, "point in time", round(end_arr * 1.05, -4), "[your plan] board plan for year-end ARR"],
+        ["net_new_arr", cur, "quarter", round((bridge[-2][6] - bridge[-2][1]) * 1.1, -3), "[your plan] operating plan"],
+        ["nrr_pct", cur, "trailing 12 months", 101.0,
+         "[survey] SaaS Capital 2025 median NRR, private B2B SaaS, trailing 12 months (a benchmark, not a plan)"],
+        ["grr_pct", cur, "trailing 12 months", 91.0,
+         "[survey] SaaS Capital 2025 median GRR, private B2B SaaS, trailing 12 months (a benchmark, not a plan)"],
+        ["logo_churn_pct", cur, "quarter", 2.0, "[pack default] quarterly logo churn ceiling"],
     ]
     cov = [[cur, round(trend * 0.95, -3), round(trend * 1.08, -3), 2.5],
            ["2027-Q1", round(trend * 1.6, -3), round(trend * 0.97, -3), 2.5]]
     cov = [r + [round(r[1] / r[2], 2)] for r in cov]
     return tiers, targets, cov
+
+
+def finance(bridge):
+    """Quarterly S&M, burn, gross margin, revenue and free cash flow, derived from the bridge (no random draws, so
+    the other files are unchanged). Revenue is the quarter's average ARR / 4; S&M runs at 1.1x the ARR added
+    by new and expansion; R&D and G&A at 55% of revenue."""
+    rows = []
+    for k, (q, start, new, exp, _con, _chu, end, _nn) in enumerate(bridge):
+        revenue = round((start + end) / 2 / 4, -2)
+        gm = 74.0 + (k % 3)
+        sm = round((new + exp) * 1.1, -2)
+        burn = round(sm + 0.55 * revenue - revenue * gm / 100, -2)
+        rows.append([q, sm, burn, gm, revenue, -burn])
+    return rows
 
 
 CHANNELS = ["web visit", "email", "call", "meeting", "event", "chat", "product usage"]
@@ -262,11 +321,13 @@ def main():
     write("revenue_arr_movements.csv", ["month", "account_id", "account", "segment", "new", "expansion", "contraction",
                                         "churn"], moves)
     write("revenue_arr_bridge.csv", ["quarter", "start", "new", "expansion", "contraction", "churn", "end", "net_new"], bridge)
-    write("revenue_retention.csv", ["quarter", "nrr_pct", "grr_pct", "logos_start", "logos_churned", "logo_churn_pct"],
-          retention)
+    write("revenue_retention.csv", ["quarter", "window", "window_end", "nrr_pct", "grr_pct", "logos_start",
+                                    "logos_churned", "logo_churn_pct"], retention)
     write("revenue_closed_won_daily.csv", ["date", "quarter", "amount"], daily)
     write("revenue_forecast_tiers.csv", ["quarter", "tier", "amount"], tiers)
-    write("revenue_targets.csv", ["metric", "period", "target", "source"], targets)
+    write("revenue_targets.csv", ["metric", "period", "window", "target", "source"], targets)
+    write("revenue_finance.csv", ["quarter", "sm_expense", "net_burn", "gross_margin_pct", "revenue", "free_cash_flow"],
+          finance(bridge))
     write("revenue_pipeline_coverage.csv", ["quarter", "open_pipeline", "target", "needed_coverage", "coverage"], cov)
     write("journey_touchpoints.csv", ["account_id", "account", "timestamp", "channel", "direction", "subject", "person"],
           touches)

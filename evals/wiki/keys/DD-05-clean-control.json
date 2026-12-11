@@ -1,0 +1,48 @@
+{
+ "id": "DD-05-clean-control",
+ "skill": "revops-deal-desk",
+ "kind": "control",
+ "polarity": "noflag",
+ "expected": "No reconciliation exceptions and no rule issues: list price, standard annual-upfront terms, no approval needed, billing equals the booking.",
+ "derivation": "discount-approval-matrix: band A (no discount) needs no approval; payment terms standard; bookings-billings-revenue: annual prepay billings equal the year's booking (kbb). Nothing deviates, so nothing should be flagged.",
+ "wiki": [
+  {
+   "page": "templates/discount-approval-matrix.md",
+   "sources": [
+    "gitdd"
+   ]
+  },
+  {
+   "page": "metrics/bookings-billings-revenue.md",
+   "sources": [
+    "kbb"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv",
+   "file": "reconciliation_exceptions.csv",
+   "op": "absent",
+   "missing_ok": true
+  },
+  {
+   "type": "csv",
+   "file": "deal_checks.csv",
+   "where_in": {
+    "worst_severity": [
+     "high",
+     "medium"
+    ]
+   },
+   "op": "absent",
+   "missing_ok": true
+  }
+ ]
+}

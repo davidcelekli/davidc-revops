@@ -1,0 +1,40 @@
+{
+ "id": "TR-02-capacity-roles",
+ "skill": "revops-territories",
+ "kind": "target",
+ "polarity": "value",
+ "expected": "Bookings capacity counts the three fully ramped AEs only: 3 x 1,000,000 x 100% = 3,000,000. The SDR's 400,000 pipeline quota is not bookings capacity (it would give 3,400,000), so the plan is about 200,000 short of the 3,200,000 target, not 200,000 over.",
+ "derivation": "metrics/capacity-coverage.md: Capacity = RREs x steady-state productivity, 'Compute by role and segment' [^rre: Kellogg, RREs]; Pitfall: 'Counting every head as fully productive.' An SDR books no revenue, so it contributes no bookings RREs. 3 AEs x 1.0M x 1.0 = 3.0M; coverage = 3.0 / 3.2 = 0.94.",
+ "wiki": [
+  {
+   "page": "metrics/capacity-coverage.md",
+   "sources": [
+    "rre",
+    "operator"
+   ]
+  },
+  {
+   "page": "metrics/rep-ramp-time.md",
+   "sources": [
+    "bridgesdr"
+   ]
+  }
+ ],
+ "gap_p0": "territories P0: role-aware capacity (quota_roles AE/AM; other roles excluded and listed)",
+ "weak": "Assumes the roster's SDR quota is a pipeline quota; a team that gives SDRs a bookings quota would disagree. The wiki says capacity is by role but gives no role list.",
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "json",
+   "file": "territories_summary.json",
+   "path": "capacity.capacity",
+   "op": "approx",
+   "value": 3000000,
+   "tol": 30000
+  }
+ ]
+}

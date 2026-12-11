@@ -1,0 +1,6 @@
+{
+ "id": "DX-01-notice-in-months",
+ "skill": "revops-doc-extract",
+ "title": "Auto-renewal with non-renewal notice stated in months",
+ "command": "{node} {skill}/scripts/parse.ts --in {input}/order_form.md --out {out}"
+}

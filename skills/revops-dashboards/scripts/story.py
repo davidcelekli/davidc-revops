@@ -108,6 +108,7 @@ def budget(spec):
     """Counts outside "More detail": {kpi, charts, tables}."""
     more = {x for s in spec.get("sections") or [] if s.get("more") for x in s["widgets"]}
     ws = [w for w in spec["widgets"] if w.get("id") not in more]
+    tables = ("table", "board_metrics")   # board_metrics is drawn as a table
     return {"kpi": sum(w["type"] == "kpi" for w in ws),
-            "charts": sum(w["type"] not in ("kpi", "table", "text") for w in ws),
-            "tables": sum(w["type"] == "table" for w in ws)}
+            "charts": sum(w["type"] not in ("kpi", "text") + tables for w in ws),
+            "tables": sum(w["type"] in tables for w in ws)}

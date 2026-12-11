@@ -1,0 +1,20 @@
+[
+ {
+  "id": "RN-m1",
+  "skill": "revops-renewals",
+  "case": "RN-03-missed-notice-window",
+  "file": "scripts/renewals.py",
+  "find": "and r[\"days_to_deadline\"] < 0",
+  "replace": "and r[\"days_to_deadline\"] < -100000",
+  "note": "missed notice windows never listed (deadline-passed test disabled)"
+ },
+ {
+  "id": "RN-m2",
+  "skill": "revops-renewals",
+  "case": "RN-06-clean-book",
+  "file": "scripts/renewals.py",
+  "find": "\"trap_window_days\": 30,",
+  "replace": "\"trap_window_days\": 400,",
+  "note": "over-flagging: trap window widened from 30 to 400 days, so far-off renewals read as deadline traps"
+ }
+]

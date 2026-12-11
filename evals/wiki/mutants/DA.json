@@ -1,0 +1,5 @@
+[
+ {"id": "DA-m1", "skill": "revops-data-audit", "case": "DA-05-open-deal-inactive-owner", "file": "scripts/data_audit.py",
+  "find": "                elif not status[own]:", "replace": "                elif False:",
+  "note": "records owned by an inactive user are no longer reported"}
+]

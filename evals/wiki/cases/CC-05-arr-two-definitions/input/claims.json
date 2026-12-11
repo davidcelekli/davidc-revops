@@ -1,0 +1,41 @@
+{
+ "claims": [
+  {
+   "id": "arr_sales",
+   "text": "Sales reports ARR of $1.26M at the end of 2026-Q3.",
+   "metric": "ARR",
+   "value": "$1.26M",
+   "unit": "currency",
+   "period": "2026-Q3",
+   "segment": "",
+   "source": {
+    "file": "deals.csv",
+    "filter": {
+     "status": "won"
+    },
+    "period_column": "close_date",
+    "measure": "amount",
+    "agg": "sum"
+   }
+  },
+  {
+   "id": "arr_finance",
+   "text": "Finance reports ARR of $1.2M at the end of 2026-Q3.",
+   "metric": "ARR",
+   "value": "$1.2M",
+   "unit": "currency",
+   "period": "2026-Q3",
+   "segment": "",
+   "source": {
+    "file": "deals.csv",
+    "filter": {
+     "status": "won",
+     "charge": "recurring"
+    },
+    "period_column": "close_date",
+    "measure": "amount",
+    "agg": "sum"
+   }
+  }
+ ]
+}

@@ -1261,9 +1261,12 @@ def plant_audit(world, key, opts):
             child["parent"] = parent["id"]
             others = [rp["id"] for rp in world["reps"] if rp["id"] != parent["owner"]]
             child["owner"] = sorted(others)[0]
-            key.plant(f"{slug}-DA-childowner", "revops-data-audit", "child account owned by another rep",
-                      f"{child['id']} has parent {parent['id']} but a different owner.",
-                      [{"type": "csv_rows", "file": "data-audit/issues.csv", "key": "record_id",
+            # a decoy since 2026-12-11: a child buying unit may have its own owner (wiki: data model, account
+            # hierarchies), so the audit must not flag it as a hierarchy defect
+            key.plant(f"{slug}-DA-childowner", "revops-data-audit", "child account owned by another rep (decoy)",
+                      f"{child['id']} has parent {parent['id']} but a different owner. A child buying unit can have "
+                      "its own owner, so this is not a hierarchy issue and must not be flagged.",
+                      [{"type": "csv_absent", "file": "data-audit/issues.csv", "key": "record_id",
                         "ids": [child["id"]], "where": {"check": "account_hierarchy"}}], [child["id"]])
 
     if "contacts" in opts:
@@ -1514,11 +1517,12 @@ def plant_icp(world, key, opts):
         ids = [p["id"] for p in got]
         key.plant(f"{slug}-ICP-busypoorfit", "revops-icp-scoring", "heavy users who are a poor fit",
                   f"{len(ids)} prospects use the product heavily but match the worst-fit profile. They should "
-                  "be Tier 3 with routing 'qualification check', not sent to an AE.",
+                  "be Tier 3 with routing 'self-serve or nurture' (low fit goes to no person, whatever the "
+                  "intent), not sent to an AE.",
                   [{"type": "csv_rows", "file": "icp/scored_prospects.csv", "key": "prospect_id", "ids": ids,
                     "where": {"tier": "Tier 3"}},
                    {"type": "csv_rows", "file": "icp/scored_prospects.csv", "key": "prospect_id", "ids": ids,
-                    "contains": {"suggested_routing": "qualification check"}}], ids)
+                    "contains": {"suggested_routing": "self-serve"}}], ids)
 
     if "free_mail" in opts:
         r = rng("freemail")
@@ -1778,10 +1782,12 @@ def plant_dealdesk(world, key, opts):
         world["usage_spikes"] = ids
         key.plant(f"{slug}-DD-usagespike", "revops-deal-desk", "usage spikes billed as overage",
                   f"{len(ids)} usage customers ran at 2.2-3.5x their committed volume for the last two months and "
-                  "were invoiced overage. The reconciliation has no notion of usage overage, so it should label "
-                  "these 'possible overbilling'. The right reading is legitimate overage (and an expansion "
-                  "signal), not a billing error.",
+                  "were invoiced overage in arrears. The right reading is legitimate overage (and an expansion "
+                  "signal), not a billing error: without a usage export the reconciliation should label these "
+                  "'not assessed: usage billed in arrears', never 'possible overbilling'.",
                   [{"type": "csv_rows", "file": "deal-desk/reconciliation_exceptions.csv", "key": "deal_id",
+                    "ids": ids, "contains": {"label": "usage billed in arrears"}},
+                   {"type": "csv_absent", "file": "deal-desk/reconciliation_exceptions.csv", "key": "deal_id",
                     "ids": ids, "contains": {"label": "possible overbilling"}}], ids)
         key.unread("usage spikes", "product_usage.csv",
                    "Weekly usage per workspace; the spike accounts above jump to 2.2-3.5x commit in the last "
@@ -2600,6 +2606,8 @@ def write_cpq(world, out, key):
     fam = {"recurring": "subscription", "usage": "usage", "one_time": "services"}
     prows = []
     skus = {}
+    kinds = {name: kind for name, _, _, kind in spec["products"]}
+    prices = {name: price for name, _, price, _ in spec["products"]}
     for i, (name, unit, price, kind) in enumerate(spec["products"]):
         sku = "".join(w[0] for w in name.replace("(", "").split()[:3]).upper() + f"-{i + 1}"
         skus[name] = sku
@@ -2628,6 +2636,10 @@ def write_cpq(world, out, key):
         a = world["acc_by_id"][o["account"]]
         lines = [{"sku": skus[p], "quantity": str(q), "discount_percent": f"{disc:.1f}"} for p, q in o["lines"]
                  if p in skus]
+        for ln, (p, _) in zip(lines, [(p, q) for p, q in o["lines"] if p in skus]):
+            if kinds[p] == "usage":   # a usage line states its overage rate and unused-commitment rule (wiki: CPQ)
+                ln["overage_unit_price"] = f"{prices[p] * (1 - disc / 100):.2f}"   # the contract rate, as invoiced
+                ln["unused_commitment"] = "expires at the end of each contract year"
         contact = world["contacts_by_acc"][a["id"]][0]
         q = {"name": f"Order form: {a['name']}", "template": "order_form", "currency": spec["currency"],
              "term_months": 12, "start_on": "2027-01-01", "lines": lines,

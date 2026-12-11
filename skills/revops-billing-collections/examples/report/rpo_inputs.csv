@@ -1,0 +1,24 @@
+contract_id,account,currency,contract_end,basis,contracted_total,recurring_billed_to_date,unbilled_contracted,scheduled_next_12m,remaining_months,cancellable,in_rpo_input,exclusions,note
+C-3001,Alderbank,USD,2027-01-31,annual_value,48000.0,48000.0,0.0,0,1,no,yes,,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+C-3002,Brisklane,USD,2026-12-31,annual_value,60000.0,45000.0,15000.0,0,0,no,yes,,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+C-3004,Dunmore,USD,2027-08-31,annual_value,36000.0,36000.0,0.0,0,8,no,yes,,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+C-3005,Elmstead,USD,2027-08-17,annual_value,30000.0,30000.0,0.0,0,8,no,yes,,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+C-3006,Fairhaven,USD,2027-08-17,annual_value,26000.0,26000.0,0.0,0,8,no,yes,,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+C-3007,Glenrock,USD,2027-02-28,annual_value,40000.0,40000.0,0.0,0,2,no,yes,,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+C-3008,Harrowgate,USD,2027-06-14,annual_value,20000.0,20000.0,0.0,0,6,no,yes,,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+C-3009,Ivydale,USD,2027-09-30,annual_value,25000.0,0,25000.0,0,9,no,yes,,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+C-3010,Juniper,USD,2027-12-31,annual_value,32000.0,0,32000.0,32000.0,12,no,yes,,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+C-3011,Kestrel,USD,2027-07-31,annual_value,18000.0,18000.0,0.0,0,7,no,yes,,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+C-3012,Lakemont,USD,2027-05-31,annual_value,12000.0,12000.0,0.0,0,5,no,yes,,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+C-3013,Northgate,USD,2027-09-30,annual_value,15000.0,15000.0,0.0,0,9,no,yes,,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+C-3014,Oakridge,USD,2027-06-30,annual_value,50000.0,50000.0,0.0,0,6,no,yes,,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+C-3015,Pinecrest,USD,2027-04-30,annual_value,22000.0,22000.0,0.0,0,4,no,yes,,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+C-3016,Quayside,EUR,2027-03-31,annual_value,30000.0,22500.0,7500.0,7500.0,3,no,yes,,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+C-3017,Rowan Freight,EUR,2026-12-31,annual_value,42000.0,42000.0,0.0,0,0,no,yes,,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+U-2001,Brookvale Data,USD,2026-12-31,commitment,120000.0,120000.0,0.0,0,0,no,yes,usage above the commitment and pay-as-you-go use are not contracted amounts,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+U-2002,Tarnby Labs,USD,2027-06-30,commitment,72000.0,72000.0,0.0,0,6,no,yes,usage above the commitment and pay-as-you-go use are not contracted amounts,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+U-2003,Dellowmere Metering,USD,2026-12-31,,,0,,,0,no,no,usage above the commitment and pay-as-you-go use are not contracted amounts,not assessed: no readable billing frequency
+U-2004,Eastcote,USD,2026-12-31,commitment,100000.0,100000.0,0.0,0,0,no,yes,usage above the commitment and pay-as-you-go use are not contracted amounts,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+U-2005,Fernhill,USD,2027-03-31,commitment,200000.0,200000.0,0.0,0,3,no,yes,usage above the commitment and pay-as-you-go use are not contracted amounts,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+U-2006,Gorsedale,USD,2027-01-31,commitment,50000.0,50000.0,0.0,0,1,no,yes,usage above the commitment and pay-as-you-go use are not contracted amounts,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides
+U-2007,Hollins,USD,2026-12-31,commitment,48000.0,48000.0,0.0,0,0,no,yes,usage above the commitment and pay-as-you-go use are not contracted amounts,input for finance: RPO = deferred revenue + unbilled non-cancellable value; finance decides

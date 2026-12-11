@@ -135,17 +135,62 @@ optional statistical model for large histories is **not built** in this version.
   the fit tiers. Excluded and "Check record" prospects are left out of tier shares, routing and
   enrichment priority. With no domain column in the prospect file, the free-mail and competitor
   checks are "not assessed".
-- **Fit x engagement.** Fit and engagement stay separate, as Clay, HubSpot and Common Room do
-  [company/vendor]:
+- **Engagement scale (shared with `revops-territories`).** On a 0-100 score: **high** from 67,
+  **medium** from 34, **low** below 34. If every numeric value is at most 1 the column is read as a
+  0-1 score and multiplied by 100. Words: high / hot / active / yes; medium / warm; low / cold / no.
+  These cut points are a pack convention so the two skills agree [pack default]; no published source
+  sets them.
+- **Third-party intent is not engagement.** An `intent` column (words or 0-100, same scale) is read on
+  its own. It only breaks ties between prospects with the same fit score in the work order; it never
+  sends an account to a person and never moves it across tiers ("third-party intent breaks ties but
+  never triggers outreach alone" [operator, via the RevOps wiki's lead-lifecycle page]).
+- **Routing: first rule that matches wins**, in the order of the RevOps wiki's lead and account routing
+  spec [operator; the first-match evaluation is how Salesforce assignment rules work, vendor]. Each
+  row records the rule in `routing_rule`:
 
-  | | High engagement | Low or no engagement |
-  |---|---|---|
-  | **Tier 1** | AE now | SDR outbound |
-  | **Tier 2** | SDR follow-up | nurture |
-  | **Tier 3** | qualification check | self-serve or deprioritise |
-  | **Enrich first** | enrich before routing | enrich before routing |
+  | Order | Rule | Condition | Route |
+  |---|---|---|---|
+  | 1 | R01 | `open_opportunity` is filled (yes, an ID) | opportunity owner (`owner`) |
+  | 2 | R02 | already a customer, `expansion_type` same team / upsell / renewal | CSM: expansion of the current agreement |
+  | 3 | R03 | already a customer, `expansion_type` new team / new product / cross-sell | account executive: new team or product |
+  | - | R02/R03 | already a customer, no `expansion_type` | account owner: expansion |
+  | 4 | R04 | `owner` is filled (with `owner_role` if given) | account owner |
+  | - | | free-mail domain, excluded, "Enrich first" | as before: check the record, none, enrich |
+  | 6 | R06 | low fit (Tier 3) | self-serve or nurture (engaged or product-qualified), else self-serve or deprioritise; **never a person** |
+  | 7 | R07 | Tier 1-2, unowned, product-qualified (`pqa`) | sales assist: product-qualified account |
+  | 7-8 | R07 / R08 | Tier 1-2, unowned | by engagement, table below |
 
+  Only unowned accounts reach SDR outbound: BDRs prospect only accounts no AE owns [operator, via
+  the wiki's ICP, segmentation and territories page]. Excluded competitors are never routed, even
+  with an owner.
+
+  | | High engagement | Medium | Low or none |
+  |---|---|---|---|
+  | **Tier 1** | AE now | SDR follow-up | SDR outbound |
+  | **Tier 2** | SDR follow-up | nurture | nurture |
+  | **Tier 3** | self-serve or nurture | self-serve or deprioritise | self-serve or deprioritise |
+  | **Enrich first** | enrich before routing | enrich before routing | enrich before routing |
+
+  Before December 2026 a Tier 3 prospect with high engagement was routed to a "qualification check"
+  by a person, and an `intent` column was read as engagement. Both contradicted the routing spec's
+  R06 (low fit: nurture or self-serve, no person).
+- **Product-qualified accounts (product-led lens).** A `pqa` column (yes/no, or a 0-100 score such as
+  the share of an account's users who are product-qualified; at or above `pqa_threshold`, default 50)
+  marks an account whose product use qualifies it. A fit, unowned PQA goes to sales assist; a low-fit
+  one stays self-serve. The 50% line is a starting point: the vendor source says thresholds such as
+  50% or 80% need testing [vendor: Pocus].
 - "Qualify harder" recommendations name values with WoE below -0.7 [pack default].
+
+- **Extra attributes (domain measure, spend line).** `extra_attributes` in the config names your own
+  columns to test as fit attributes, for example clients managed or locations for a vertical product
+  (a domain measure often predicts deal size better than headcount [operator, via the wiki's ICP page]),
+  or a pre-sale spend measure for a usage-priced product. Numbers are cut at the quartiles of the
+  customer and lost rows; text is used as it is. Each is its own family and must earn its place by IV
+  like any other attribute. Don't pass anything filled in after the sale (current ARR, usage after
+  signing): that is look-ahead.
+- **Early-stage lens.** With `"company_stage": "early"`, a backtest that fails or can't run gives the
+  recommendation to use the tiers as a written beachhead hypothesis (A/B/C) and to keep leads in one
+  pool or round robin, instead of "do not route yet" [operator, via the wiki's early-stage page].
 
 ## 5. Look-alikes and value band
 
@@ -171,6 +216,15 @@ The backtest passes only when [pack default]:
 - that gap is larger than the largest gap from 5 runs of the same procedure on shuffled outcomes
   (fixed seeds), so noise can't pass;
 - fit failures are at least 5 points lower in the top tier than the bottom tier.
+
+**Out-of-time check (stale model).** Random folds can't tell whether the model is going stale, so
+the run also refits it without the last `out_of_time.days` (default 90) days of wins, dated by
+`won_date` (or `start_date`, `close_date`), scores those recent records, and compares the share of
+recent wins landing in Tier 1-2 with the cross-validated share of earlier wins. More than 15 points
+lower [pack default] is "drifting": recalibrate before routing. Fewer than 10 recent wins, or no
+dates, is "not assessed". `icp_model.json` records `model_tested_on` (the latest date in the data)
+and `retest_by` (90 days later). The wiki's stale-scoring-model page asks for exactly this: compare
+score bands with recent quarters' wins and recalibrate every quarter [operator].
 
 The report also shows, per tier, the median sales cycle and the median deal size of won deals
 (ARR, else amount), when the customer file has them; otherwise "not assessed". They are

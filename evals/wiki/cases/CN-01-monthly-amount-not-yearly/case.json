@@ -1,0 +1,6 @@
+{
+ "id": "CN-01-monthly-amount-not-yearly",
+ "skill": "revops-call-notes",
+ "title": "Price stated per month",
+ "command": "{py} {skill}/scripts/call_notes.py --calls {input}/calls --crm csv --records {input}/records.csv --config {input}/config.json --out {out}"
+}

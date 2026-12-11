@@ -456,14 +456,14 @@
   {
    "id": "corvaneth-DA-childowner",
    "skill": "revops-data-audit",
-   "pattern": "child account owned by another rep",
-   "what": "A0264 has parent A0118 but a different owner.",
+   "pattern": "child account owned by another rep (decoy)",
+   "what": "A0264 has parent A0118 but a different owner. A child buying unit can have its own owner, so this is not a hierarchy issue and must not be flagged.",
    "records": [
     "A0264"
    ],
    "checks": [
     {
-     "type": "csv_rows",
+     "type": "csv_absent",
      "file": "data-audit/issues.csv",
      "key": "record_id",
      "ids": [

@@ -1,0 +1,6 @@
+{
+ "id": "CQ-05-per-product-limit",
+ "skill": "revops-cpq",
+ "title": "15% on subscription lines and 15% on the implementation line; services limit 10%",
+ "command": "{node} {skill}/scripts/price.ts --catalogue {input}/products.csv --rules {input}/price_rules.csv --quote {input}/quote.json --out {out}"
+}

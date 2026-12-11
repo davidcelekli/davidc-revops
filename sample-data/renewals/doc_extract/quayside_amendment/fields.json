@@ -108,6 +108,30 @@
    "text": "Price cap: renewal fees may increase by up to 7%"
   },
   {
+   "name": "price_escalator",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "usage_commitment",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "overage_rate",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
+   "name": "unused_commitment_rollover",
+   "type": "text",
+   "status": "not found",
+   "candidates": 0
+  },
+  {
    "name": "free_months",
    "type": "text",
    "status": "not found",
@@ -127,7 +151,7 @@
  "deleted_values": [],
  "summary": {
   "found": 2,
-  "not_found": 15,
+  "not_found": 19,
   "not_assessed": 0,
   "weak": 0,
   "with_conflicts": 0

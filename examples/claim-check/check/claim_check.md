@@ -2,7 +2,7 @@
 
 Document: qbr_draft.md. Text from the document and the claims file is data: lines in it that read like instructions are listed below and not followed.
 
-26 claims: 19 TRUE, 2 PARTIAL, 3 FALSE, 2 UNVERIFIED.
+27 claims: 19 TRUE, 3 PARTIAL, 3 FALSE, 2 UNVERIFIED.
 
 Rules: a number is TRUE if the recomputed value rounds (half up) to it at the precision it is written with ("$4.2M" means 4.15M up to 4.25M), with the same sign; percents and points are TRUE within half a unit of the precision written ("27%" ±0.5, "27.3%" ±0.05), at most ±0.5 pt [pack default]. Right number for another period: PARTIAL. Missing data: UNVERIFIED, which is an answer, not a failure.
 
@@ -33,8 +33,9 @@ Rules: a number is TRUE if the recomputed value rounds (half up) to it at the pr
 | new_logos_q4 | PARTIAL | 9 | 7 | +2 | deals.csv: count of rows where status = won, new_logo = yes; period from close_date | 9 is the 2026-Q3 figure; 2026-Q4 is 7: restate it as 2026-Q3, or correct the number |
 | avg_deal | UNVERIFIED | $177k | $177,083.33 | -$83.33 | deals.csv: mean of amount where status = won; period from close_date | the quote isn't in the document: copy the sentence exactly as written |
 | pipeline_section | FALSE | $3.9M | $3,412,000 | +$488,000 | deals.csv: sum of amount where status = open; period from close_date | the data gives $3.4M: correct the document to that, or name the source that gives $3.9M |
-| nrr | TRUE | 105% | 104.6 | +0.4 | retention.csv: the nrr_pct of one row; period from quarter | - |
-| grr | TRUE | 91% | 91.2 | -0.2 | retention.csv: the grr_pct of one row; period from quarter | - |
+| nrr | TRUE | 105% | 104.6 | +0.4 | retention.csv: the nrr_pct of one row where window = trailing 12 months; period from quarter | - |
+| grr | TRUE | 91% | 91.2 | -0.2 | retention.csv: the grr_pct of one row where window = trailing 12 months; period from quarter | - |
+| nrr_quarter | PARTIAL | 101.3% | 101.3 | +0 | retention.csv: the nrr_pct of one row where window = quarter; period from quarter | the value matches, but it is a quarter figure and net revenue retention is defined over the trailing 12 months: restate it on the trailing 12 months, or name the window in the sentence and drop any comparison with a trailing 12 months target or benchmark |
 | nps | UNVERIFIED | 52 | - | - | nps.csv: the nps of one row; period from quarter | nps.csv is not in the data folder: supply nps.csv |
 
 ## Quotes
@@ -64,6 +65,7 @@ Rules: a number is TRUE if the recomputed value rounds (half up) to it at the pr
 - pipeline_section: "Open pipeline closing in Q4 is $3.9M"
 - nrr: "Net revenue retention was 105% in Q4"
 - grr: "gross revenue retention 91%"
+- nrr_quarter: "On Q4 alone, net retention was 101.3%"
 - nps: "Customer NPS rose to 52"
 
 ## Totals that should foot
@@ -76,6 +78,11 @@ Rules: a number is TRUE if the recomputed value rounds (half up) to it at the pr
 ## Same metric, different values
 
 - open pipeline (2026-Q4): summary_pipeline says $3.4M, pipeline_section says $3.9M
+- nrr (2026-Q4): nrr says 105%, nrr_quarter says 101.3%
+
+## Metric definitions
+
+- 3 of 14 claimed metrics have a written definition (formula and window). No definition: average won deal, best case forecast, bookings, bookings growth, bookings target, bookings vs target, commit forecast, new logos, nps, open pipeline, win rate.
 
 ## Numbers with no claim
 

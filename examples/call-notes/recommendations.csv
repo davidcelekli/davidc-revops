@@ -1,13 +1,13 @@
 call,record_id,account,field,crm_field,current,recommended,status,quote,reason,by
-01-harbor-pike,OPP-1001,Harbor & Pike Logistics,stage,Stage,Discovery,Proposal,Update,We agreed to move to proposal.,,rule
-01-harbor-pike,OPP-1001,Harbor & Pike Logistics,close_date,Close Date,2026-12-31,2027-01-15,Update,"Legal won't sign anything before mid-January, so close is realistically Jan 15.",,rule
+01-harbor-pike,OPP-1001,Harbor & Pike Logistics,stage,Stage,Discovery,Proposal,Check,We agreed to move to proposal.,"OPP-004: the move from Discovery to Proposal skips Demo. OPP-004/005; API writes bypass pipeline rules, so a person confirms this move before it is written.",rule
+01-harbor-pike,OPP-1001,Harbor & Pike Logistics,close_date,Close Date,2026-12-31,2027-01-15,Check,"Legal won't sign anything before mid-January, so close is realistically Jan 15.",A push: the close date moves from 2026-Q4 to 2027-Q1 (calendar quarters). Check the forecast category and count the push before writing it.,rule
 01-harbor-pike,OPP-1001,Harbor & Pike Logistics,amount,Amount (ARR),40000,48000,Update,"They want the 150-seat plan plus 20 extra seats for the Denver team, which takes it to $48,000 a year.",,rule
 01-harbor-pike,OPP-1001,Harbor & Pike Logistics,economic_buyer,Economic Buyer Name,,Dana Ortiz,Update,"Dana signs anything over $25k, so she's the one to win.",,rule
 01-harbor-pike,OPP-1001,Harbor & Pike Logistics,champion,Champion,Marcus Lee,Marcus,No change,Marcus (RevOps manager) is pushing hard for us internally,,agent
 01-harbor-pike,OPP-1001,Harbor & Pike Logistics,next_step,Next Step,,We send pricing and the security pack,Update,"Next step: we send pricing and the security pack by Friday, Nov 21.",,rule
 01-harbor-pike,OPP-1001,Harbor & Pike Logistics,next_step_date,Next Step Date,,2026-11-21,Update,"Next step: we send pricing and the security pack by Friday, Nov 21.",,rule
 01-harbor-pike,OPP-1001,Harbor & Pike Logistics,competitor,Competitor (main),,Forecastly,Update,"They're also looking at Forecastly, mostly on price.",,rule
-02-tidewater,OPP-1002,Tidewater Bank,close_date,Close Date,2026-12-31,2027-02-28,Update,Close date slips to Feb 28 because Nadia wants to review everything.,,rule
+02-tidewater,OPP-1002,Tidewater Bank,close_date,Close Date,2026-12-31,2027-02-28,Check,Close date slips to Feb 28 because Nadia wants to review everything.,A push: the close date moves from 2026-Q4 to 2027-Q1 (calendar quarters). Check the forecast category and count the push before writing it.,rule
 02-tidewater,OPP-1002,Tidewater Bank,economic_buyer,Economic Buyer Name,Helen Cho,Helen Cho,No change,Helen Cho is still the signer.,,rule
 02-tidewater,OPP-1002,Tidewater Bank,champion,Champion,Rafael Gomes,Rafael Gomes,Check,"Tidewater update, Nov 18: Rafael Gomes, our champion, is leaving the bank at the end of the month.",The note says this person is leaving; check who takes over.,rule
 02-tidewater,OPP-1002,Tidewater Bank,next_step,Next Step,Send final order form,Intro meeting with Nadia,Update,Next step: intro meeting with Nadia on Dec 2.,,rule
@@ -22,7 +22,7 @@ call,record_id,account,field,crm_field,current,recommended,status,quote,reason,b
 04-harbor-dental,OPP-1004,Harbor Dental Group,next_step,Next Step,Get signature,Kickoff call w/ Marcus set for Tues Dec 1 to plan onboarding,Update,Kickoff call w/ Marcus set for Tues Dec 1 to plan onboarding.,,rule
 04-harbor-dental,OPP-1004,Harbor Dental Group,next_step_date,Next Step Date,2026-11-20,2026-12-01,Update,Kickoff call w/ Marcus set for Tues Dec 1 to plan onboarding.,,rule
 04-harbor-dental,OPP-1004,Harbor Dental Group,forecast_category,Forecast Category,Commit,Closed,Check,"Elena signed the order form this morning, 48k annual as agreed.",Follows the stage move to Closed Won. Many CRMs set this from the stage on their own; check before writing it.,follows stage
-05-kestrel,OPP-1005,Kestrel Manufacturing,stage,Stage,Proposal,Closed Lost,Check,closing this one out.,Read as a loss from the wording; check the deal is lost.,rule
+05-kestrel,OPP-1005,Kestrel Manufacturing,stage,Stage,Proposal,Closed Lost,Check,closing this one out.,"Read as a loss from the wording; check the deal is lost. OPP-007: closed lost needs a loss reason; set it in the CRM with this change, and the competitor if they chose one.",rule
 05-kestrel,OPP-1005,Kestrel Manufacturing,forecast_category,Forecast Category,Best Case,Omitted,Check,closing this one out.,Follows the stage move to Closed Lost. Many CRMs set this from the stage on their own; check before writing it.,follows stage
 06-quarry-lane,OPP-1006,Quarry Lane Foods,stage,Stage,Proposal,Negotiation,Update,Then let's move this to negotiation.,,agent+rule
 06-quarry-lane,OPP-1006,Quarry Lane Foods,close_date,Close Date,2026-12-31,2026-12-15,Update,Legal wants to sign by December 15.,,agent+rule

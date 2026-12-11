@@ -1,0 +1,6 @@
+{
+ "id": "IC-04-intent-high-fit-tiebreak-only",
+ "skill": "revops-icp-scoring",
+ "title": "Sales-led lens: Tier 1 prospect whose only signal is third-party intent",
+ "command": "{py} {skill}/scripts/icp_score.py --customers {input}/customers.csv --prospects {input}/prospects.csv --lost {input}/lost_deals.csv --out {out}"
+}

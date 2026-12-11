@@ -143,6 +143,35 @@ def clean_strings(x):
     return x
 
 
+def retention_window(nums, path, period):
+    """(window, problem): the window revenue_retention.csv states for the period's row, or why there is none.
+    Period labels are matched as the checker matches them ('Q4 2026' is 2026-Q4)."""
+    heads, rows, problem = nums.src.table(nums.rel(path))
+    if problem:
+        return "", problem
+    if "window" not in (heads or []):
+        return "", "no_window"
+    want = cc.norm_period(period)
+    ws = {str(r.get("window") or "").strip() for r in rows or []
+          if cc.norm_period(r.get("quarter")) == want}
+    if not ws:
+        return "", "no_row"
+    ws.discard("")
+    if len(ws) != 1:
+        return "", "no_window" if not ws else "several"
+    return ws.pop(), ""
+
+
+def retention_words(ctx, p):
+    """How a sentence names the retention window, in words with no digits (a digit would be an unclaimed number)."""
+    w = cc.window_key(ctx.get("retention_window"))
+    if w == "trailing 12 months":
+        return f"over the trailing year to {p}"
+    if w == "quarter":
+        return f"for {p} alone"
+    return f"in {p} (window as stated in revenue_retention.csv)"
+
+
 def collect(inputs, nums):
     """Fill nums from whichever inputs were given. Returns (context, data gaps)."""
     ctx, gaps, as_of = {}, [], {}
@@ -275,14 +304,28 @@ def collect(inputs, nums):
                 spec["scale"] = scale
             nums.add(key, metric, spec, kind, period=rq)
 
-        csvv("revenue_retention.csv", "nrr_pct", "net revenue retention", "pct1", "nrr")
-        csvv("revenue_retention.csv", "grr_pct", "gross revenue retention", "pct1", "grr")
+        # NRR and GRR are shown only with a stated window, and the checker judges them against the agreed one
+        # (trailing 12 months unless --definitions says otherwise): a quarter's figure never meets an annual goal.
+        window, why = retention_window(nums, ret, rq)
+        if window:
+            ctx["retention_window"] = window
+            csvv("revenue_retention.csv", "nrr_pct", "net revenue retention", "pct1", "nrr")
+            csvv("revenue_retention.csv", "grr_pct", "gross revenue retention", "pct1", "grr")
+            csvv("revenue_targets.csv", "target", "net revenue retention target", "pct1", "nrr_target",
+                 flt={"metric": "nrr_pct"}, pc="period")
+            csvv("revenue_targets.csv", "target", "gross revenue retention target", "pct1", "grr_target",
+                 flt={"metric": "grr_pct"}, pc="period")
+        elif why == "no_row":
+            gaps.append(f"Net and gross revenue retention are not shown: revenue_retention.csv has no row for {rq}.")
+        elif why == "several":
+            gaps.append(f"Net and gross revenue retention are not shown: revenue_retention.csv gives {rq} on more "
+                        "than one window. Keep one row per period, or the one the board agreed.")
+        elif why == "no_window":
+            gaps.append("Net and gross revenue retention are not shown: revenue_retention.csv doesn't say their "
+                        "window. Add a window column (the usual one is the trailing year; a single quarter is not "
+                        "comparable with annual targets or benchmarks).")
         csvv("revenue_retention.csv", "logos_churned", "logos churned", "count", "logos_churned")
         csvv("revenue_retention.csv", "logos_start", "logos at quarter start", "count", "logos_start")
-        csvv("revenue_targets.csv", "target", "net revenue retention target", "pct1", "nrr_target",
-             flt={"metric": "nrr_pct"}, pc="period")
-        csvv("revenue_targets.csv", "target", "gross revenue retention target", "pct1", "grr_target",
-             flt={"metric": "grr_pct"}, pc="period")
         csvv("revenue_targets.csv", "target", "ARR target", "money", "arr_target", flt={"metric": "arr"}, pc="period")
         csvv("revenue_targets.csv", "target", "net new ARR target", "money", "net_new_target",
              flt={"metric": "net_new_arr"}, pc="period")
@@ -371,8 +414,8 @@ def sections(ctx, gaps, commentary, brief, vals):
                        "({{next_coverage}} coverage).", {"finding": True}))
         s.append(("b", "{{under_approved}} of {{won_deals}} won deals carried a discount above their approval level.",
                   {"finding": True}))
-        s.append(("b", f"Net revenue retention was {{{{nrr}}}} in {ctx.get('revenue_period') or p} against a "
-                       "{{nrr_target}} target.", {"finding": True}))
+        s.append(("b", f"Net revenue retention {retention_words(ctx, ctx.get('revenue_period') or p)} was {{{{nrr}}}} "
+                       "against {{nrr_target}} in the targets file.", {"finding": True}))
         resolution = first_filled(vals, [
             f"The scenario range for {p} runs from {{{{forecast_low}}}} (commit) to {{{{forecast_high}}}} (best case); "
             "the stage-weighted forecast is {{forecast_stage_weighted}}.",
@@ -398,7 +441,8 @@ def sections(ctx, gaps, commentary, brief, vals):
         [f"ARR at the end of {ctx.get('revenue_period') or p}", "{{arr_end}}", "{{arr_target}}", "{{arr_attainment}}"],
         [f"Net new ARR {ctx.get('revenue_period') or p}", "{{arr_net_new}}", "{{net_new_target}}",
          "{{net_new_attainment}}"],
-        [f"Net revenue retention {ctx.get('revenue_period') or p}", "{{nrr}}", "{{nrr_target}}", "-"]]), {})]
+        [f"Net revenue retention {retention_words(ctx, ctx.get('revenue_period') or p)}", "{{nrr}}",
+         "{{nrr_target}}", "-"]]), {})]
 
     rp = ctx.get("revenue_period") or p
     S["bookings_pipeline"] = [
@@ -428,8 +472,8 @@ def sections(ctx, gaps, commentary, brief, vals):
               "{{commit_high}}, n={{commit_n}}) against a {{commit_close_goal}} goal.", {}),
     ]
     S["retention"] = [
-        ("b", f"Net revenue retention in {rp}: {{{{nrr}}}} against a {{{{nrr_target}}}} target; gross revenue "
-              "retention {{grr}} against {{grr_target}}.", {}),
+        ("b", f"Net revenue retention {retention_words(ctx, rp)}: {{{{nrr}}}} against {{{{nrr_target}}}} in "
+              "the targets file; gross revenue retention {{grr}} against {{grr_target}}.", {}),
         ("b", "Logos churned: {{logos_churned}} of {{logos_start}} customers at the start of the quarter.", {}),
         ("b", f"ARR lost or contracting so far in {rp}: {{{{arr_at_risk}}}} across {{{{at_risk_accounts}}}} "
               "accounts.", {}),
@@ -625,12 +669,12 @@ def pack_years(md_body):
     return set(re.findall(r"\b((?:19|20)\d\d)-(?:Q[1-4]|\d\d)\b", md_body))
 
 
-def _gate(md_body, deck_html, claims_doc, root, cfg, labels=None):
+def _gate(md_body, deck_html, claims_doc, root, cfg, labels=None, definitions=None):
     ccfg = {k: v for k, v in (cfg or {}).items() if k in cc.DEFAULTS or k == "columns"}
     if labels and labels.get("columns"):
         ccfg["columns"] = labels["columns"]
     years = pack_years(md_body)
-    res = cc.evaluate(md_body, claims_doc, root, ccfg, years=years)
+    res = cc.evaluate(md_body, claims_doc, root, ccfg, years=years, definitions=definitions)
     failures = []
     for r in res["claims"]:
         if r["verdict"] != "TRUE":
@@ -647,7 +691,7 @@ def _gate(md_body, deck_html, claims_doc, root, cfg, labels=None):
     if deck_html is not None:
         # the same rule as pack.md: each number in the deck needs its own TRUE claim at the line it sits on
         dres = cc.evaluate(deck_text(deck_html), {"claims": claims_doc.get("deck_claims") or []}, root, ccfg,
-                           years=years)
+                           years=years, definitions=definitions)
         for r in dres["claims"]:
             if r["verdict"] != "TRUE":
                 failures.append(f"deck.html {r['id']}: {r['verdict']}: {r['settle']}")
@@ -656,9 +700,9 @@ def _gate(md_body, deck_html, claims_doc, root, cfg, labels=None):
     return failures, res
 
 
-def gate(md_body, deck_html, claims_doc, root, cfg, labels=None):
+def gate(md_body, deck_html, claims_doc, root, cfg, labels=None, definitions=None):
     """Every reason the pack must not be written; [] when it may."""
-    return _gate(md_body, deck_html, claims_doc, root, cfg, labels)[0]
+    return _gate(md_body, deck_html, claims_doc, root, cfg, labels, definitions)[0]
 
 
 # ---------- the deck ----------
@@ -939,6 +983,7 @@ def check_root(root, inputs):
 
 def build(a):
     cfg, labels = load_config(a.config)
+    definitions = cc.check_definitions(read_json(a.definitions)) if a.definitions else None
     names = rl.Names(labels.get("names"))
     inputs = gather_inputs(a)
     tpl = load_template(a.kind)
@@ -981,7 +1026,7 @@ def build(a):
         sl["items"] = [(k, (p[0], [[unmark(c, vals) for c in r] for r in p[1]]) if k == "table" else unmark(p, vals))
                        for k, p in sl["items"]]
     claims_doc = {"claims": claims, "deck_claims": deck_claims}
-    gate_failures, res = _gate(md_body, html_text, claims_doc, root, cfg, labels)
+    gate_failures, res = _gate(md_body, html_text, claims_doc, root, cfg, labels, definitions)
     failures += gate_failures
     out = os.path.abspath(a.out)
     os.makedirs(out, exist_ok=True)
@@ -1080,6 +1125,8 @@ def run():
     for key in INPUTS:
         ap.add_argument("--" + key.replace("_", "-"), dest=key)
     ap.add_argument("--commentary", help="commentary.json: situation, findings, resolution, recommendations, asks")
+    ap.add_argument("--definitions", help="definitions.json for the check: metric names, aliases, formula and "
+                                          "window (adds to or overrides the built-in ones, e.g. NRR on a quarter)")
     ap.add_argument("--root", help="folder the claims' source paths are written relative to (default: the inputs' "
                                    "common parent)")
     ap.add_argument("--config")

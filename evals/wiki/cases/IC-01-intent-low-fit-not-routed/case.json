@@ -1,0 +1,6 @@
+{
+ "id": "IC-01-intent-low-fit-not-routed",
+ "skill": "revops-icp-scoring",
+ "title": "Low-fit prospect with third-party intent high",
+ "command": "{py} {skill}/scripts/icp_score.py --customers {input}/customers.csv --prospects {input}/prospects.csv --lost {input}/lost_deals.csv --out {out}"
+}

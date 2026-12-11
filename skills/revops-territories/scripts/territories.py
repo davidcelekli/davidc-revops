@@ -59,8 +59,9 @@ ALIASES = {
     "arr": ["arr", "current_arr", "annual_recurring_revenue"],
     "fit_score": ["fit_score", "fit", "icp_score"],
     "potential": ["potential", "account_potential", "potential_acv", "whitespace"],
-    "engagement": ["engagement", "engagement_level", "engagement_score", "intent"],
+    "engagement": ["engagement", "engagement_level", "engagement_score"],   # third-party intent is not engagement
     "locked": ["locked", "lock", "do_not_move", "holdout"],
+    "last_activity": ["last_activity_date", "last_activity", "last_touch_date", "last_engaged"],
     # reps
     "rep": ["rep", "rep_name", "sales_rep", "owner", "user"],
     "role": ["role", "title"],
@@ -84,7 +85,7 @@ DEFAULTS = {
     "startup_funding": ["pre-seed", "seed", "angel", "series a"],
     "named_share": 0.05, "named_flag_share": 0.25,
     "balance_on": "potential", "band_pct": 15, "cv_ok": 0.25, "cv_rebalance": 0.30, "max_min": 1.5,
-    "min_peer_reps": 10, "pipeline_coverage": [3, 5],
+    "min_peer_reps": 10, "coverage_min_deals": 20, "coverage_value_min_share": 90, "period_start": None,
     "disruption_accounts_pct": 10, "disruption_potential_pct": 10,
     "large_arr": 50_000, "tier_shares": [0.2, 0.3], "tier_weights": [3, 2, 1],
     "proxy_employee_cap": 10_000,
@@ -92,9 +93,11 @@ DEFAULTS = {
     "winrate_gap": 10, "retention_gap": 10, "size_ratio": 1.5, "cycle_ratio": 1.5,
     "fdr_q": 0.05, "permutations": 200, "permutation_cap": 20_000, "stop_hits": 10, "seed": 1,
     "named_min_companies": 20,
-    "ramp_months": 6.2, "expected_attainment": None, "target": None, "rep_attrition_pct": 0,
+    "ramp_months": 6.2, "ramp_months_by_role": {"SDR": 3.0, "BDR": 3.0}, "quota_roles": ["AE", "AM"],
+    "hire_lead_months": 3, "backfill_lead_months": 3, "idle_days": None, "round_robin_max_reps": 5,
+    "pricing_model": None, "expected_attainment": None, "target": None, "rep_attrition_pct": 0,
     "concentration_share": 40,
-    "quota_ote_range": [4, 5],
+    "quota_ote_range": [4, 5], "quota_ote_range_smb": [2.5, 3.5],
     "small_sample": 30,
     "currency": None, "quota_cover_min": 0.8, "max_hire_multiple": 3, "exclude_house_owners": True,
 }
@@ -343,10 +346,16 @@ def is_active(v):
     return re.sub(r"[^a-z0-9]", "", str(v or "yes").lower()) not in INACTIVE
 
 
+# The pack's shared engagement scale (the ICP skill uses the same): 0-100 score, high from 67, medium from 34.
+ENGAGEMENT_WORDS = {"high": "high", "hot": "high", "active": "high", "yes": "high",
+                    "medium": "medium", "warm": "medium", "med": "medium",
+                    "low": "low", "cold": "low", "no": "low", "none": "low"}
+
+
 def engagement(v, p, scale=1.0):
     s = str(v or "").strip().lower()
-    if s in ("high", "medium", "low"):
-        return s
+    if s in ENGAGEMENT_WORDS:
+        return ENGAGEMENT_WORDS[s]
     n = p.num(s, "engagement") if s else None
     if n is None:
         return ""
@@ -436,7 +445,7 @@ def clean_accounts(rows, p, locks):
     by_id = dict(sorted(singles.items()))
     fit_scale = unit_scale([r.get("fit_score") for r in by_id.values()], "fit_score", p)
     eng_scale = unit_scale([r.get("engagement") for r in by_id.values()
-                            if str(r.get("engagement", "")).lower() not in ("high", "medium", "low")], "engagement", p)
+                            if str(r.get("engagement", "")).strip().lower() not in ENGAGEMENT_WORDS], "engagement", p)
     locked_ids = {x for x in locks if x in by_id} | {alias[x] for x in locks if x in alias}
     accts = {}
     for aid, r in by_id.items():
@@ -835,6 +844,42 @@ def best_option(rows, cfg):
 
 UNASSIGNED = "(no segment)"
 
+# Role words -> a short code. Quota-carrying roles (config quota_roles, default AE and AM) count toward bookings
+# capacity; recognised non-quota roles (SDR, BDR, SE, CSM) don't; a blank or unrecognised role counts and is listed.
+ROLE_WORDS = [("account executive", "AE"), ("account manager", "AM"), ("sales development", "SDR"),
+              ("business development", "BDR"), ("sales engineer", "SE"), ("solutions engineer", "SE"),
+              ("solution engineer", "SE"), ("solutions consultant", "SE"), ("customer success", "CSM")]
+ROLE_CODES = {"ae": "AE", "am": "AM", "sdr": "SDR", "bdr": "BDR", "se": "SE", "csm": "CSM", "adr": "SDR"}
+
+
+def role_code(role):
+    s = re.sub(r"[^a-z ]", " ", str(role or "").lower())
+    for words, code in ROLE_WORDS:
+        if words in " ".join(s.split()):
+            return code
+    hits = [ROLE_CODES[t] for t in s.split() if t in ROLE_CODES]
+    return hits[-1] if hits else None
+
+
+def counts_for_capacity(role, cfg):
+    """True (quota role), False (a recognised role that carries no bookings quota) or None (blank or unknown:
+    counted, and listed)."""
+    allowed = {str(x).strip().lower() for x in cfg.get("quota_roles") or []}
+    if str(role or "").strip().lower() in allowed:
+        return True
+    code = role_code(role)
+    if code is None:
+        return None
+    return code.lower() in allowed
+
+
+def ramp_months_for(role, cfg):
+    by_role = {str(k).upper(): v for k, v in (cfg.get("ramp_months_by_role") or {}).items()}
+    code = role_code(role)
+    raw = str(role or "").strip().upper()
+    return by_role.get(raw, by_role.get(code, cfg["ramp_months"])) if (raw or code) else cfg["ramp_months"]
+
+
 def ramp_factor(start, when, months):
     if start is None:
         return 1.0   # no start date: counted as ramped, and the report lists these reps
@@ -865,7 +910,8 @@ def load_reps(rows, p, units, as_of, cfg):
             notes.append(f"{len(missing)} owners are not in the roster and are treated as active with no quota: "
                          + ", ".join(missing[:10]))
     for r in reps.values():
-        r["ramp"] = ramp_factor(r["start"], as_of, cfg["ramp_months"])
+        r["ramp_months"] = ramp_months_for(r["role"], cfg)
+        r["ramp"] = ramp_factor(r["start"], as_of, r["ramp_months"])
     return reps, notes
 
 
@@ -1096,14 +1142,138 @@ def propose_moves(accts, units, reps, owner_before, keys, cfg):
 
 # ---------- capacity ----------
 
+def coverage_need(deals, as_of, cfg):
+    """Pipeline coverage needed, from the team's own closed deals (pipeline-coverage: required coverage comes from
+    history, not a rule). Required = 1 / win rate of deals closed in the last 12 months. That leaves out slipped
+    deals, so it is a floor; a fixed-point conversion from pipeline snapshots is better where kept.
+    The count rate (won deals / closed deals) is always worked out. The value rate (won amount / closed amount) is
+    used only when won and lost deals both carry real amounts: many CRMs zero or blank a lost deal's amount, and a
+    value rate on those reads near 100%. When both can be read, the lower rate sets the multiple, so a few large
+    wins don't set a floor the count history doesn't support; both are reported."""
+    start = as_of - dt.timedelta(days=365)
+    closed = [d for d in deals if d.get("date") and start <= d["date"] <= as_of]
+    undated = sum(1 for d in deals if not d.get("date"))
+    res = {"closed_deals": len(closed), "won_deals": sum(1 for d in closed if d["won"]),
+           "min_deals": cfg["coverage_min_deals"], "required": None, "win_rate": None, "basis": None,
+           "count_win_rate": None, "value_win_rate": None, "median_won_cycle_days": None, "notes": []}
+    cycles = [d["cycle"] for d in closed if d["won"] and d.get("cycle") is not None]
+    if cycles:
+        res["median_won_cycle_days"] = round(statistics.median(cycles), 1)
+    if len(closed) < cfg["coverage_min_deals"]:
+        res["status"] = (f"not assessed: {len(closed)} deals closed in the last 12 months, under the "
+                         f"{cfg['coverage_min_deals']} needed to set a coverage target from history"
+                         + (f"; {undated} closed deals have no readable close date, so they can't be placed in "
+                            "the last 12 months" if undated else ""))
+        return res
+    count_wr = res["won_deals"] / len(closed)
+    res["count_win_rate"] = round(count_wr, 3)
+    won = [d for d in closed if d["won"]]
+    lost = [d for d in closed if not d["won"]]
+    share = frac(cfg["coverage_value_min_share"])
+
+    def valued(ds):
+        return sum(1 for d in ds if d.get("amount") is not None and d["amount"] > 0) / len(ds) if ds else 0.0
+    value_ok = bool(won) and bool(lost) and valued(won) >= share and valued(lost) >= share
+    wr = count_wr
+    res["basis"] = f"win rate by count ({res['won_deals']} of {len(closed)} closed deals won)"
+    if value_ok:
+        pos = [d for d in closed if d.get("amount") is not None and d["amount"] > 0]
+        value_wr = sum(d["amount"] for d in pos if d["won"]) / sum(d["amount"] for d in pos)
+        res["value_win_rate"] = round(value_wr, 3)
+        if value_wr < count_wr:
+            wr = value_wr
+            res["basis"] = f"value win rate (won amount / closed amount, {len(pos)} closed deals)"
+        elif value_wr > count_wr + 0.005:
+            res["notes"].append(f"the value win rate is {value_wr:.1%} (larger deals won more often); the lower "
+                                f"count rate, {count_wr:.1%}, sets the multiple")
+    elif won and lost and valued(lost) < share:
+        res["notes"].append(f"only {valued(lost):.0%} of lost deals carry an amount above zero, so a value win rate "
+                            "would overstate conversion; the count rate is used")
+    elif won and lost:
+        res["notes"].append(f"only {valued(won):.0%} of won deals carry an amount, so the count rate is used")
+    res["win_rate"] = round(wr, 3)
+    if wr <= 0:
+        res["status"] = "not assessed: no won deals in the last 12 months"
+        return res
+    res["required"] = round(1 / wr, 1)
+    res["status"] = "assessed"
+    return res
+
+
+def period_bounds(as_of, cfg):
+    ps = cfg.get("period_start")
+    if ps:
+        p0 = ps if isinstance(ps, dt.date) else Parse().date(str(ps), "period_start")
+        if p0 and p0 <= as_of:
+            return p0, p0 + dt.timedelta(days=365)
+    return as_of, as_of + dt.timedelta(days=365)
+
+
+def remaining_target(r, won_deals, as_of, cfg):
+    """What the rep still has to close this period: quota, ramp-adjusted month by month, less what they have
+    already won in the period (to-go coverage uses target - closed won)."""
+    p0, _ = period_bounds(as_of, cfg)
+    months = r.get("ramp_months", cfg["ramp_months"])
+    adj = sum(ramp_factor(r.get("start"), p0 + dt.timedelta(days=30.44 * (m + 0.5)), months) for m in range(12)) / 12
+    closed = sum(d["amount"] for d in won_deals if d["won"] and d.get("rep") == r["rep"] and d.get("amount") is not None
+                 and d.get("date") and p0 <= d["date"] <= as_of) if p0 < as_of else 0.0
+    return max(0.0, r["quota"] * adj - closed)
+
+
+def idle_owned(accts, acc_cols, as_of, cfg, median_cycle, inactive=()):
+    """Idle owned account rate: owned accounts with no open pipeline and no activity for longer than idle_days.
+    The period is set beyond the sales cycle (60 days in the wiki's operator example)."""
+    if "last_activity" not in acc_cols:
+        return {"status": "not assessed (no last activity date column)"}
+    days = cfg["idle_days"] or max(60, math.ceil(median_cycle or 0))
+    cut = as_of - dt.timedelta(days=days)
+    p = Parse()
+    by_rep = defaultdict(lambda: {"owned": 0, "idle": 0})
+    no_date = 0
+    for x in accts.values():
+        o = x["owner"]
+        if not o:
+            continue
+        by_rep[o]["owned"] += 1
+        d = p.date(x["raw"].get("last_activity"), "last_activity") if x["raw"].get("last_activity") else None
+        if x["pipeline"] > 0:
+            continue
+        if d is None:
+            no_date += 1
+        if d is None or d < cut:
+            by_rep[o]["idle"] += 1
+    owned = sum(v["owned"] for v in by_rep.values())
+    idle = sum(v["idle"] for v in by_rep.values())
+    return {"status": "assessed", "idle_days": days,
+            "idle_days_source": "config" if cfg["idle_days"] else "60 days or the median won cycle, whichever is longer",
+            "owned": owned, "idle": idle, "rate": round(idle / owned, 3) if owned else None,
+            "idle_without_activity_date": no_date,
+            "owned_by_inactive_reps": sum(v["owned"] for k, v in by_rep.items() if k in inactive),
+            "by_rep": {k: {**v, "rate": round(v["idle"] / v["owned"], 3)} for k, v in sorted(by_rep.items())}}
+
+
+def territories_premature(n_quota_reps, cfg):
+    """A few reps are healthy on round robin; territories added too early is a known failure (wiki:
+    icp-segmentation-territories)."""
+    return 0 < n_quota_reps <= cfg["round_robin_max_reps"]
+
+
 def capacity(reps, history, p, cfg, as_of, target):
     act = [r for r in reps.values() if r["active"]]
-    quotas = [r["quota"] for r in act if r["quota"]]
+    # bookings capacity counts quota-carrying roles only (capacity-coverage: by role); SDR, BDR, SE and CSM quotas
+    # are meetings or assists, not bookings. A blank or unrecognised role still counts and is listed.
+    role_ok = {r["rep"]: counts_for_capacity(r.get("role"), cfg) for r in act}
+    excluded_roles = sorted(r["rep"] for r in act if role_ok[r["rep"]] is False and r["quota"])
+    cap_reps = [r for r in act if role_ok[r["rep"]] is not False]
+    quotas = [r["quota"] for r in cap_reps if r["quota"]]
     res = {"target": target, "reps_active": len(act), "reps_with_quota": len(quotas),
+           "quota_roles": list(cfg.get("quota_roles") or []), "roles_excluded": excluded_roles,
+           "roles_unknown_counted": sorted(r["rep"] for r in cap_reps if role_ok[r["rep"]] is None and r["quota"]),
            "reference": {"reps_at_quota": "48% (Bridge Group 2026)", "median_saas_quota": 875_000,
                          "average_ramp_months": 6.2, "quota_to_ote_note": "roughly 4-5x (Bridge Group 2026: 4.6x across B2B)"}}
     if not quotas:
-        res["status"] = "not assessed: no quotas (no rep roster, or no quota column)"
+        res["status"] = ("not assessed: no quotas (no rep roster, or no quota column)" if not excluded_roles else
+                         "not assessed: no rep in a quota-carrying role (quota_roles) has a quota")
         return res
     ea = cfg["expected_attainment"]
     att, att_src = (None if ea is None else frac(ea)), "config"   # 85 is 85%, 0.85 is 85%, 105 is 105%
@@ -1122,11 +1292,17 @@ def capacity(reps, history, p, cfg, as_of, target):
             per_rep[r["rep"]] = {"bookings": round(won.get(r["rep"], 0.0), 0),
                                  "attainment": round(won.get(r["rep"], 0.0) / r["quota"], 3) if r["quota"] else None}
     res["trailing_12m"] = dict(sorted(per_rep.items()))
-    trailing = {r["rep"]: won.get(r["rep"], 0.0) / r["quota"] for r in act
-                if readable and r["quota"] and r["ramp"] >= 1 and r["start"] and r["start"] <= start}
+
+    def ramped_by(r):   # the date a rep finished ramping
+        return r["start"] + dt.timedelta(days=30.44 * r.get("ramp_months", cfg["ramp_months"]))
+    # quota-attainment: only reps fully ramped for the whole window (start <= window start - ramp months)
+    trailing = {r["rep"]: won.get(r["rep"], 0.0) / r["quota"] for r in cap_reps
+                if readable and r["quota"] and r["start"] and ramped_by(r) <= start}
     res["trailing_attainment"] = {k: round(v, 3) for k, v in sorted(trailing.items())}
+    res["ramping_in_window"] = sorted(r["rep"] for r in cap_reps if readable and r["quota"] and r["start"]
+                                      and ramped_by(r) > start and r["start"] <= as_of)
     if att is None and trailing:
-        att, att_src = statistics.median(trailing.values()), "trailing 12 months, median of ramped reps"
+        att, att_src = statistics.median(trailing.values()), "trailing 12 months, median of reps ramped for the whole window"
     if att is None:
         res["status"] = ("not assessed: no expected attainment in the config and no dated, rep-level wins with a readable "
                          "amount in the last 12 months of history")
@@ -1134,39 +1310,53 @@ def capacity(reps, history, p, cfg, as_of, target):
     res["attainment"], res["attainment_source"] = round(att, 3), att_src
     months = cfg["ramp_months"]
 
-    def year_factor(start, offset_months=0):
+    def year_factor(start, offset_months=0, ramp=months):
         tot = 0.0
         for m in range(offset_months, 12):
             when = as_of + dt.timedelta(days=30.44 * (m + 0.5))
-            tot += ramp_factor(start, when, months) / 12
+            tot += ramp_factor(start, when, ramp) / 12
         return tot
 
     cap = 0.0
-    for r in act:
+    for r in cap_reps:
         if r["quota"]:
-            cap += r["quota"] * att * year_factor(r["start"])
+            cap += r["quota"] * att * year_factor(r["start"], 0, r.get("ramp_months", months))
     # attrition (a user input, default 0): departures spread evenly over the year; each departed rep's
-    # remaining months are lost, less what a backfill starting that month delivers while it ramps
+    # remaining months are lost until a backfill starts (backfill_lead_months after the departure), less what
+    # the backfill delivers while it ramps
     rate = frac(cfg["rep_attrition_pct"] or 0)
     departures = rate * len(quotas)
     med_q = statistics.median(quotas)
-    lost = 0.0
-    if departures:
-        for mo in range(12):
-            backfill_start = as_of + dt.timedelta(days=30.44 * mo)
-            for k in range(mo, 12):
-                when = as_of + dt.timedelta(days=30.44 * (k + 0.5))
-                lost += departures / 12 * med_q * att * (1 - ramp_factor(backfill_start, when, months)) / 12
+    bf_lead = cfg["backfill_lead_months"] or 0
+    lost_one = 0.0   # capacity one departure costs this year
+    for mo in range(12):
+        backfill_start = as_of + dt.timedelta(days=30.44 * (mo + bf_lead))
+        for k in range(mo, 12):
+            when = as_of + dt.timedelta(days=30.44 * (k + 0.5))
+            f = ramp_factor(backfill_start, when, months) if when >= backfill_start else 0.0
+            lost_one += med_q * att * (1 - f) / 12 / 12
+    lost = departures * lost_one
     backfills = math.ceil(departures - 1e-9) if departures else 0
     res["attrition"] = {"rate": rate, "source": "user input" if rate else "none assumed (user input, default 0)",
                         "expected_departures": round(departures, 2), "backfills": backfills,
-                        "capacity_lost": round(lost, 0)}
+                        "capacity_lost": round(lost, 0), "loss_per_departure": round(lost_one, 0),
+                        "backfill_lead_months": bf_lead}
     res["gross_capacity"] = round(cap, 0)
     cap -= lost
     res["capacity"] = round(cap, 0)
-    oq = [r["quota"] / r["ote"] for r in act if r["quota"] and r["ote"]]
+    oq = [r["quota"] / r["ote"] for r in cap_reps if r["quota"] and r["ote"]]
     if oq:
         res["quota_to_ote"] = round(statistics.median(oq), 2)
+    # quota-to-OTE by segment: about 3x for SMB, 4-5x for mid-market and enterprise (Lemkin)
+    outside = []
+    for r in sorted(cap_reps, key=lambda x: x["rep"]):
+        if r["quota"] and r["ote"]:
+            smb = size_rank(r.get("segment") or "") in (0, 1)
+            band = list(cfg["quota_ote_range_smb"] if smb else cfg["quota_ote_range"])
+            ratio = r["quota"] / r["ote"]
+            if not band[0] <= ratio <= band[1]:
+                outside.append({"rep": r["rep"], "segment": r.get("segment") or "", "ratio": round(ratio, 2), "band": band})
+    res["quota_to_ote_outside"] = outside
     res["median_quota"] = med_q
     if target:
         res["quota_to_target"] = round(sum(quotas) / target, 2)
@@ -1177,14 +1367,19 @@ def capacity(reps, history, p, cfg, as_of, target):
         res["status"] = "capacity shown; gap not assessed: no target given"
         return res
     res["gap"] = round(target - cap, 0)
+    lead = cfg["hire_lead_months"] or 0
+    res["hire_lead_months"] = lead
     hires = []
     if res["gap"] > 0:
+        # a role opened at each point starts lead months later (capacity-coverage: allow about three months to hire)
         for q, label in enumerate(["beginning of the plan year", "beginning of Q2", "beginning of Q3", "beginning of Q4"]):
-            hire_start = as_of + dt.timedelta(days=30.44 * 3 * q)
-            contrib = res["median_quota"] * att * year_factor(hire_start, 3 * q)
+            first = 3 * q + lead
+            hire_start = as_of + dt.timedelta(days=30.44 * first)
+            contrib = res["median_quota"] * att * year_factor(hire_start, min(12, math.ceil(first - 1e-9)))
             for_gap = math.ceil(res["gap"] / contrib) if contrib > 0 else None
-            hires.append({"start": label, "contribution_each": round(contrib, 0), "hires_for_gap": for_gap,
-                          "backfills": backfills, "hires_needed": None if for_gap is None else for_gap + backfills})
+            hires.append({"start": label, "starts_work_month": round(first, 1), "contribution_each": round(contrib, 0),
+                          "hires_for_gap": for_gap, "backfills": backfills,
+                          "hires_needed": None if for_gap is None else for_gap + backfills})
     # a hire count above max_hire_multiple x the current team is not a plan; it is kept in the list, flagged
     res["max_plausible_hires"] = math.floor(cfg["max_hire_multiple"] * len(act))
     for h in hires:
@@ -1470,10 +1665,17 @@ def main(argv=None):
     acct_unit = {aid: x["root"] for aid, x in accts.items()}
     acct_unit.update({old: acct_unit[new] for old, new in dq["merged_ids"].items() if new in acct_unit})
     deals, churn, unmatched = [], set(), 0
+    team_deals = []   # every closed deal, matched to an account or not: the team's win rate for coverage
     for h in hist_rows:
         uid = acct_unit.get(h.get("account_id", ""))
         if uid is None:
             unmatched += 1
+            o = outcome(h.get("outcome"), Parse())
+            if o in ("won", "lost"):
+                q = Parse()
+                team_deals.append({"won": o == "won", "amount": q.num(h.get("amount"), "amount"),
+                                   "cycle": q.num(h.get("cycle_days"), "cycle_days"), "rep": h.get("rep", ""),
+                                   "date": q.date(h.get("close_date"), "close_date")})
             continue
         o = outcome(h.get("outcome"), p)
         rec = {"unit": uid, "won": o == "won", "amount": p.num(h.get("amount"), "amount"),
@@ -1483,6 +1685,7 @@ def main(argv=None):
             churn.add(uid)
         elif o in ("won", "lost"):
             deals.append(rec)
+            team_deals.append(rec)
 
     hist_dates = sorted(d["date"] for d in deals if d["date"])
     history_range = (hist_dates[0].isoformat(), hist_dates[-1].isoformat()) if hist_dates else None
@@ -1579,7 +1782,20 @@ def main(argv=None):
                 **{k: str(v) for k, v in (cfg.get("segment_codes") or {}).items()}}
     fam_of = {d: f for d, f, _ in DIMENSIONS}
     name_n = Counter()
-    lo_cov, hi_cov = cfg["pipeline_coverage"]
+    # pipeline coverage: open pipeline / remaining ramp-adjusted target, against a multiple from the team's own
+    # win rate; without enough history it is not assessed (no fixed 3x rule)
+    need = coverage_need(team_deals, as_of, cfg)
+    p0, p1 = period_bounds(as_of, cfg)
+    need["period"] = [p0.isoformat(), p1.isoformat()]
+    need["period_source"] = "config period_start" if p0 < as_of else "the next 12 months from the as-of date"
+    days_left = (p1 - as_of).days
+    if need["required"] and need["median_won_cycle_days"] and need["median_won_cycle_days"] > days_left:
+        need["status"] = (f"not assessed: the median won cycle ({need['median_won_cycle_days']:g} days) is longer than "
+                          f"the {days_left} days left in the period, so most open pipeline can't close in it")
+        need["required"] = None
+    if str(cfg.get("pricing_model") or "").lower() in ("usage", "usage-based", "hybrid", "consumption"):
+        need["notes"].append("usage or hybrid pricing: count committed new business only; consumption expansion "
+                             "shouldn't use pipeline coverage")
     score_rows = []
     conc_cut = frac(cfg["concentration_share"])
     concentrated = []
@@ -1605,6 +1821,15 @@ def main(argv=None):
         group_tot = sum(before[x][metric] for x in peer.get(r["peer"], []))
         fair = group_tot * r["ramp"] / group_ramp if r["active"] and group_ramp and rid not in excluded else None
         cov = b["pipeline"] / r["quota"] if r["quota"] else None
+        cov_flag, cov_left = "", None
+        if r["quota"] and r["active"] and counts_for_capacity(r.get("role"), cfg) is not False:
+            if need["required"] is None:
+                cov_flag = "not assessed"
+            else:
+                left = remaining_target(r, deals, as_of, cfg)
+                if left > 0:
+                    cov_left = b["pipeline"] / left
+                    cov_flag = "low" if cov_left < need["required"] else "ok"
         dev = (b[metric] / mean - 1) if mean else None
         score_rows.append({
             "rep": rid, "territory": f"{base}-{name_n[base]:02d}" if r["active"] else "", "peer_group": r["peer"],
@@ -1619,7 +1844,9 @@ def main(argv=None):
             "in_band": "" if dev is None else ("yes" if abs(dev) <= frac(cfg["band_pct"]) else "no"),
             "ramp_adjusted_vs_fair_share": "" if not fair else f"{b[metric] / fair - 1:+.0%}",
             "pipeline_x_quota": "" if cov is None else round(cov, 2),
-            "pipeline_coverage": "" if cov is None else ("low" if cov < lo_cov else "high" if cov > hi_cov else "ok"),
+            "pipeline_coverage": cov_flag,
+            "pipeline_x_remaining_target": "" if cov_left is None else round(cov_left, 2),
+            "required_coverage": need["required"] if cov_flag in ("low", "ok") else "",
             "trailing_12m_bookings": t12[rid]["bookings"] if rid in t12 else "",
             "trailing_12m_attainment": "" if rid not in t12 or t12[rid]["attainment"] is None else f"{t12[rid]['attainment']:.0%}",
             "off_segment_companies": off_seg[rid], "peer_group_indicative": "yes" if gs.get("indicative") else "",
@@ -1739,8 +1966,29 @@ def main(argv=None):
     if cap.get("status", "").startswith("not assessed") and rep_rows:
         not_assessed.append("capacity: " + cap["status"].replace("not assessed: ", ""))
 
+    if need["required"] is None and any(r["quota"] for r in reps.values()):
+        not_assessed.append("pipeline coverage: " + need["status"].replace("not assessed: ", ""))
+    idle = idle_owned(accts, acc_cols, as_of, cfg, need["median_won_cycle_days"], set(leavers))
+    if idle["status"] != "assessed":
+        not_assessed.append("idle owned accounts (no last activity date column)")
+    n_quota_reps = cap.get("reps_with_quota", 0)
+    premature = territories_premature(n_quota_reps, cfg)
+
     # recommendations
     recs = []
+    if premature:
+        recs.append({"when": "this quarter", "what": f"Consider staying on round robin (or an open pool) instead of fixed "
+                     f"territories while the team has {n_quota_reps} quota-carrying reps",
+                     "why": f"with {cfg['round_robin_max_reps']} or fewer reps, ownership rarely matters yet and fixed books "
+                            "lock accounts away from reps; territories added too early is a known failure [operator]",
+                     "measure": "share of accounts worked in the last quarter", "owner": "sales leader", "effort": "S",
+                     "decision": True})
+    if idle["status"] == "assessed" and idle["idle"]:
+        recs.append({"when": "this quarter", "what": f"Return or review the {idle['idle']} owned accounts idle for over "
+                     f"{idle['idle_days']} days (no open pipeline, no activity)",
+                     "why": f"{idle['rate']:.0%} of owned accounts are held but not worked, so nobody else can work them",
+                     "measure": "idle owned account rate", "owner": "RevOps and sales leader", "effort": "M",
+                     "decision": True})
     band_s = f"±{frac(cfg['band_pct']):.0%}"
     for g, s in gstats_before.items():
         gm = sorted({m["company_id"] for m in moves if m["peer_group"] == g and m["type"] == "balance"})
@@ -1797,7 +2045,7 @@ def main(argv=None):
     hires_ok = [h for h in cap.get("hires", []) if h["hires_needed"] is not None]
     plausible = [h for h in hires_ok if not h["exceeds_team_multiple"]]
     if cap.get("status") == "gap" and cap.get("quota_shortfall"):
-        cond = (f"if quotas stay as they are, {plausible[0]['hires_needed']} hire(s) starting at the {plausible[0]['start']} "
+        cond = (f"if quotas stay as they are, {plausible[0]['hires_needed']} hire(s) opened at the {plausible[0]['start']} "
                 "would close the gap" if plausible else
                 f"if quotas stay as they are, every hiring option needs more than {cfg['max_hire_multiple']}x the current "
                 f"team of {cap['reps_active']} active reps, which is not a plan")
@@ -1809,8 +2057,9 @@ def main(argv=None):
     elif cap.get("status") == "gap" and plausible:
         h = plausible[0]
         h2 = plausible[1] if len(plausible) > 1 else None
-        recs.append({"when": "this quarter", "what": f"Hire {h['hires_needed']} rep{'s' if h['hires_needed'] != 1 else ''} starting at the {h['start']}"
-                     + (f" (or {h2['hires_needed']} if they start at the {h2['start']})" if h2 else ""),
+        recs.append({"when": "this quarter", "what": f"Hire {h['hires_needed']} rep{'s' if h['hires_needed'] != 1 else ''}, opening the roles at the {h['start']}"
+                     + (f" (or {h2['hires_needed']} if opened at the {h2['start']})" if h2 else "")
+                     + (f"; they start about {cap['hire_lead_months']:g} months after the role opens" if cap.get("hire_lead_months") else ""),
                      "why": f"capacity {money(cap['capacity'])} vs target {money(target)}: a gap of {money(cap['gap'])}",
                      "measure": "capacity vs target each quarter", "owner": "sales leader and finance", "effort": "L", "decision": True})
     bf = cap.get("attrition", {}).get("backfills", 0)
@@ -1831,10 +2080,13 @@ def main(argv=None):
                      "why": "these dimensions can't be judged at their current coverage", "measure": "field coverage",
                      "owner": "RevOps", "effort": "M"})
     lowpipe = [r["rep"] for r in score_rows if r["pipeline_coverage"] == "low" and r["active"] == "yes"]
-    if lowpipe:
-        recs.append({"when": "this quarter", "what": f"Review pipeline generation for the {len(lowpipe)} reps under {lo_cov}x pipeline to quota",
-                     "why": f"{', '.join(lowpipe[:6])}{'...' if len(lowpipe) > 6 else ''} are below {lo_cov}x",
-                     "measure": "pipeline / quota per rep", "owner": "sales leader", "effort": "M"})
+    if lowpipe and need["required"]:
+        recs.append({"when": "this quarter", "what": f"Review pipeline generation for the {len(lowpipe)} rep{'s' if len(lowpipe) != 1 else ''} "
+                     f"under {need['required']:g}x pipeline to remaining target",
+                     "why": f"{', '.join(lowpipe[:6])}{'...' if len(lowpipe) > 6 else ''} hold less open pipeline than "
+                            f"{need['required']:g}x what they still have to close; {need['required']:g}x is 1 / your "
+                            f"{need['win_rate']:.1%} win rate over the last 12 months ({need['basis']}). Clean stale deals first, then check",
+                     "measure": "pipeline / remaining target per rep", "owner": "sales leader", "effort": "M"})
     week = [r for r in recs if r["when"] == "this week"]
     for r in week[3:]:
         r["when"] = "this quarter"
@@ -1858,7 +2110,10 @@ def main(argv=None):
         "moves": {"balance": len({m["company_id"] for m in moves if m["type"] == "balance"}),
                   "balance_accounts": sum(1 for m in moves if m["type"] == "balance"), "roll_up": len(roll), "held": len(holds),
                   "handover_notes": sum(1 for m in moves if m["handover_note"])},
-        "capacity": cap, "rules_of_engagement": {"multinational_companies": multinational, "unowned_companies": len(unowned),
+        "capacity": cap, "pipeline_coverage": need, "idle_owned_accounts": idle,
+        "early_stage": {"quota_reps": n_quota_reps, "territories_may_be_premature": premature,
+                        "round_robin_max_reps": cfg["round_robin_max_reps"]},
+        "rules_of_engagement": {"multinational_companies": multinational, "unowned_companies": len(unowned),
                                                   "leaving_reps": leavers, "split_companies": len(split_fams)},
         "recommendations": recs,
     }
@@ -2062,9 +2317,18 @@ def main(argv=None):
     if n_missing:
         L.append(f"Accounts with no {applied} value: {n_missing}. They are kept out of balancing and listed in `moves.csv` "
                  "(`action = review`, type `missing segment value`) for a separate assignment step.")
-    if any(r["pipeline_coverage"] for r in score_rows):
-        L.append(f"Pipeline / quota outside {lo_cov}-{hi_cov}x [practitioner]: "
-                 + (", ".join(f"{r['rep']} {r['pipeline_x_quota']}x" for r in score_rows if r["active"] == "yes" and r["pipeline_coverage"] in ("low", "high")) or "none") + ".")
+    if need["required"]:
+        L.append(f"Pipeline coverage: open pipeline ÷ what each rep still has to close this period (quota, ramp-adjusted, "
+                 f"less won deals in the period: {need['period_source']}). Needed: {need['required']:g}x = 1 ÷ your "
+                 f"{need['win_rate']:.1%} {need['basis']}, deals closed in the last 12 months "
+                 "[practitioner: Kellogg; a floor, since it leaves out slipped deals]. Below it: "
+                 + (", ".join(f"{r['rep']} {r['pipeline_x_remaining_target']}x" for r in score_rows
+                              if r["active"] == "yes" and r["pipeline_coverage"] == "low") or "none")
+                 + ". Open pipeline has no close date here, so deals beyond the period count too; clean stale deals first."
+                 + "".join(f" Note: {n}." for n in need["notes"]))
+    elif any(r["quota"] for r in score_rows):
+        L.append(f"Pipeline coverage {need['status']}. No fixed multiple is applied: the multiple a team needs comes "
+                 "from its own win rate [practitioner: Kellogg].")
 
     bal_rows = [m for m in moves if m["type"] == "balance"]
     bal = sorted({m["company_id"] for m in bal_rows})
@@ -2099,7 +2363,14 @@ def main(argv=None):
                else cap["attainment_source"])
         L.append(f"- Capacity for the next 12 months: **{money(cap['capacity'])}** = quota × attainment ({cap['attainment']:.0%}, "
                  f"{src}) × ramp ({cfg['ramp_months']}-month linear ramp [research firm: Bridge Group average; linear is a pack default]), "
-                 f"for {cap['reps_with_quota']} active reps with a quota.")
+                 f"for {cap['reps_with_quota']} active reps with a quota in a quota-carrying role "
+                 f"({', '.join(cap['quota_roles']) or 'none set'}; capacity is counted by role [practitioner: Kellogg])."
+                 + (f" Left out as non-quota roles: {', '.join(cap['roles_excluded'])}." if cap["roles_excluded"] else "")
+                 + (f" Counted, but the role isn't recognised: {', '.join(cap['roles_unknown_counted'][:8])}." if cap["roles_unknown_counted"] else ""))
+        if cap["attainment_source"] != "config":
+            L.append("- Attainment counts only reps fully ramped for the whole 12-month window (start at least the ramp "
+                     "period before the window opens) [practitioner: Kellogg, ramped rep equivalents]"
+                     + (f"; still ramping in the window and left out: {', '.join(cap['ramping_in_window'][:8])}." if cap.get("ramping_in_window") else "."))
         at = cap["attrition"]
         if at["rate"]:
             L.append(f"- Attrition buffer: {at['rate']:.0%} of reps a year (your input, not a benchmark) = "
@@ -2108,12 +2379,16 @@ def main(argv=None):
                      f"Backfills to hire: {at['backfills']}.")
         else:
             L.append("- Attrition: no attrition assumed. Supply your own trailing rep attrition rate to add backfills "
-                     "(the pack sets no default rate).")
+                     f"(the pack sets no default rate). For scale: each rep who leaves costs about {money(at['loss_per_departure'])} "
+                     f"of capacity this year, with a {at['backfill_lead_months']:g}-month gap before the backfill starts and its ramp.")
         if target is not None:
             L.append(f"- Target {money(target)}: " + (f"**gap of {money(cap['gap'])}**." if cap["gap"] > 0 else f"covered with {money(-cap['gap'])} to spare."))
             short = cap.get("quota_shortfall")
+            if cap.get("hires"):
+                L.append(f"  - Hiring lead time: {cap['hire_lead_months']:g} months from opening a role to the start date "
+                         "[practitioner: allow about three months to hire], so each line below is a role opened at that point.")
             for h in cap.get("hires", []):
-                L.append(f"  - {'If quotas stay as they are, hires' if short else 'Hires'} starting at the {h['start']}: " + (
+                L.append(f"  - {'If quotas stay as they are, hires' if short else 'Hires'} opened at the {h['start']}: " + (
                     (f"{h['hires_needed']} ({h['hires_for_gap']} for the gap + {h['backfills']} backfills; " if h["backfills"]
                      else f"{h['hires_needed']} (") + f"each adds about {money(h['contribution_each'])} this year)."
                     if h["hires_needed"] is not None else "not assessed (a hire at this point adds nothing this year).")
@@ -2133,7 +2408,12 @@ def main(argv=None):
             L.append("- Gap not assessed: no bookings target was given for this run.")
         if "quota_to_ote" in cap:
             qlo, qhi = cfg["quota_ote_range"]
-            L.append(f"- Median quota-to-OTE: {cap['quota_to_ote']}x" + ("" if qlo <= cap["quota_to_ote"] <= qhi else f" (outside {qlo}-{qhi}x [pack default], a band around Bridge Group's 4.6x [research firm])") + ".")
+            slo, shi = cfg["quota_ote_range_smb"]
+            out = cap.get("quota_to_ote_outside") or []
+            L.append(f"- Median quota-to-OTE: {cap['quota_to_ote']}x. Bands by segment: {slo:g}-{shi:g}x for SMB and startup "
+                     f"reps, {qlo:g}-{qhi:g}x otherwise [practitioner: Lemkin, about 3x SMB and 4-5x mid-market and enterprise; "
+                     "Bridge Group's 2026 median is 4.6x]. Outside their band: "
+                     + (", ".join(f"{o['rep']} {o['ratio']}x" + (f" ({o['segment']})" if o["segment"] else "") for o in out[:10]) or "none") + ".")
         usd = "$875K" if CURRENCY["code"] in (None, "USD") and not CURRENCY["mixed"] else "USD 875K, a US figure, not converted"
         L.append(f"- Median quota {money(cap['median_quota'])}. Reference only (Bridge Group 2026): 48% of reps reach quota; "
                  f"median SaaS quota {usd}; average ramp 6.2 months.")
@@ -2143,6 +2423,15 @@ def main(argv=None):
         L.append("- Trailing 12-month bookings and attainment per rep (also in `balance_scorecard.csv`): "
                  + ", ".join(f"{k} {money(v['bookings'])}" + (f" ({v['attainment']:.0%})" if v["attainment"] is not None else "")
                              for k, v in cap["trailing_12m"].items()) + ".")
+
+    if idle["status"] == "assessed":
+        L.append(f"- Idle owned accounts: {idle['idle']} of {idle['owned']} owned accounts "
+                 + (f"({idle['rate']:.0%}) " if idle["rate"] is not None else "")
+                 + f"have no open pipeline and no activity in {idle['idle_days']} days ({idle['idle_days_source']} [operator]); "
+                 f"{idle['idle_without_activity_date']} of them have no activity date at all. Per rep in `territories_summary.json`.")
+    if premature:
+        L.append(f"- Team size: {n_quota_reps} quota-carrying reps. With {cfg['round_robin_max_reps']} or fewer [pack default], "
+                 "round robin or an open pool is often enough; fixed territories can wait until ownership matters [operator].")
 
     L += ["", "## Rules of engagement (draft, from your data)", "",
           f"- Multinationals: {multinational} companies have accounts in more than one country. Proposed: the parent's rep owns the "

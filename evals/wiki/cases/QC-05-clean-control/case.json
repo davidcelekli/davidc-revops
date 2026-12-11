@@ -1,0 +1,6 @@
+{
+ "id": "QC-05-clean-control",
+ "skill": "revops-quota-capacity",
+ "title": "Five ramped mid-market AEs at 4.5x, even bookings, a credit table that pays only new and expansion",
+ "command": "{py} {skill}/scripts/quota_capacity.py --roster {input}/roster.csv --bookings {input}/bookings.csv --comp-plan {input}/comp_plan.json --config {input}/config.json --as-of 2026-12-31 --out {out}"
+}

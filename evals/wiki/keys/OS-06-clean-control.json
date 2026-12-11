@@ -1,0 +1,50 @@
+{
+ "id": "OS-06-clean-control",
+ "skill": "revops-onboarding-support",
+ "kind": "control",
+ "polarity": "noflag",
+ "expected": "No high or medium finding: both deals provisioned the day they were won, both onboardings have a baseline, dated success measure and first value on day 20 (inside 30) and exit on day 40 (inside 45), and every ticket got a human reply in 2 hours against a 48-hour target.",
+ "derivation": "metrics/time-to-provision.md: same-day provisioning for standard products [^operator]; failure-modes/onboarding-without-success-criteria.md: baseline, dated measure, first value [^operator]; 30 and 45 days [^glonb]; metrics/first-response-time.md: 48-hour tier target [^phsupport].",
+ "notes": "Input fix after the first run: the accounts file carried an Enterprise account (250,000 ARR) with no deal and no tickets, so the Standard tier held 28% of revenue and 100% of tickets, which the skill rightly flagged (ticket share over revenue share). The control now lists only the two accounts in its deals. Expected outcome unchanged.",
+ "wiki": [
+  {
+   "page": "metrics/time-to-provision.md",
+   "sources": [
+    "operator"
+   ]
+  },
+  {
+   "page": "failure-modes/onboarding-without-success-criteria.md",
+   "sources": [
+    "operator",
+    "glonb"
+   ]
+  },
+  {
+   "page": "metrics/first-response-time.md",
+   "sources": [
+    "phsupport"
+   ]
+  }
+ ],
+ "gap_p0": null,
+ "checks": [
+  {
+   "type": "exit",
+   "op": "eq",
+   "value": 0
+  },
+  {
+   "type": "csv",
+   "file": "findings.csv",
+   "where_in": {
+    "severity": [
+     "high",
+     "medium"
+    ]
+   },
+   "op": "absent",
+   "missing_ok": true
+  }
+ ]
+}
