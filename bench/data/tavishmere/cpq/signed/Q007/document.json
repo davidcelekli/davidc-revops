@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Saline LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fia Gafal",
+      "email": "fia.gafal@saline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Esmé Pougres",
+      "email": "esme.pougres@tavishmere.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "182fd74a0894c399360f03e9a457bef36992c8494156d76eaf413457d3073642",
+    "document.html": "7bd04ef8a8e5909aba69427d1f21ad26d86edbe248f3a117a6ccaa57cb1b3a53",
+    "document.pdf": "c74c08c11d894f5b5adc63ccea0a16ff84141aaff43943329c43ce1adda94c69"
+  },
+  "replaced_characters": []
+}

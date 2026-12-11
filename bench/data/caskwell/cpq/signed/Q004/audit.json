@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CASK-Q004",
+      "quote_sha256": "3c945a4e39ad0c944b66f3b14ae1ea7f4c1fc08300b55c8388a0e746dacdd141",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Sable Cuthzo",
+          "email": "sable.cuthzo@wofield.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Inès Niavdria",
+          "email": "ines.niavdria@caskwell.example"
+        }
+      ],
+      "document_sha256": "d1c97ffdc2d554a1b56dbf2ed58006e1af938e4ab32eea48d13a1aaed40ecdf3",
+      "manifest_sha256": "96d680348ca7f2f06ed89f17b6bd3a481410faf64cc7e20c6098faddf829da6a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "bffdfe17f85e712efc139886cefcca6ed1c375ad7d8a15df8fee5625feadf177"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Sable Cuthzo",
+      "email": "sable.cuthzo@wofield.example",
+      "signature_text": "Sable Cuthzo",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d1c97ffdc2d554a1b56dbf2ed58006e1af938e4ab32eea48d13a1aaed40ecdf3",
+      "manifest_sha256": "96d680348ca7f2f06ed89f17b6bd3a481410faf64cc7e20c6098faddf829da6a",
+      "prev_hash": "bffdfe17f85e712efc139886cefcca6ed1c375ad7d8a15df8fee5625feadf177",
+      "hash": "76d0df4e885caf25e1c889850cbf9fbb8e4d464aa4b9212c350f6acffacf1b59"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Inès Niavdria",
+      "email": "ines.niavdria@caskwell.example",
+      "signature_text": "Inès Niavdria",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d1c97ffdc2d554a1b56dbf2ed58006e1af938e4ab32eea48d13a1aaed40ecdf3",
+      "manifest_sha256": "96d680348ca7f2f06ed89f17b6bd3a481410faf64cc7e20c6098faddf829da6a",
+      "prev_hash": "76d0df4e885caf25e1c889850cbf9fbb8e4d464aa4b9212c350f6acffacf1b59",
+      "hash": "03ac5d7ab67d3a5f8e4bff93ee5f73d9703f0a098d67659367a4d1cc75de477e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d1c97ffdc2d554a1b56dbf2ed58006e1af938e4ab32eea48d13a1aaed40ecdf3",
+      "manifest_sha256": "96d680348ca7f2f06ed89f17b6bd3a481410faf64cc7e20c6098faddf829da6a",
+      "prev_hash": "03ac5d7ab67d3a5f8e4bff93ee5f73d9703f0a098d67659367a4d1cc75de477e",
+      "hash": "a70a07d0a944ae2c1652a4e4214f50a7206d5c7412ecad317bcc7c93b9236de6"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c893d552be0c9e6cfb74a7df1dc4411417861f046e859542eb210cfaf58908df",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d1c97ffdc2d554a1b56dbf2ed58006e1af938e4ab32eea48d13a1aaed40ecdf3",
+      "manifest_sha256": "96d680348ca7f2f06ed89f17b6bd3a481410faf64cc7e20c6098faddf829da6a",
+      "prev_hash": "a70a07d0a944ae2c1652a4e4214f50a7206d5c7412ecad317bcc7c93b9236de6",
+      "hash": "f77417698843b49906dfc0183f2b743abfb9f41038c153564172c322dfccd322"
+    }
+  ]
+}

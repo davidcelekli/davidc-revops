@@ -205,9 +205,9 @@ class Backtest(unittest.TestCase):
         self.assertAlmostEqual(m.top_minus_bottom(rows, "retention", "customers"), 0.7)
 
     def test_raw_win_rate_sentence(self):
-        self.assertNotIn("does not rise", m.raw_win_sentence(True))
-        self.assertNotIn("does not rise", m.raw_win_sentence(None))
-        self.assertIn("does not rise", m.raw_win_sentence(False))
+        self.assertNotIn("does not rise", m.raw_win_sentence(0.12, 0.10))
+        self.assertNotIn("does not rise", m.raw_win_sentence(None, 0.10))
+        self.assertIn("does not rise", m.raw_win_sentence(-0.02, 0.10))
 
     def test_retention_not_assessed_without_churn(self):
         customers, lost = build("No real need")

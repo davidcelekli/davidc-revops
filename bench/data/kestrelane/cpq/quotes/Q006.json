@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "76 Example Road",
+    "billing_contact": "Juno Nagrou",
+    "billing_email": "ap@fyskhond.example",
+    "company_number": "CN-61851",
+    "name": "Fyskhond",
+    "phone": "555-0181",
+    "po_number": "PO-7577",
+    "registered_address": "52 Example Road",
+    "tax_id": "EX-TAX-998380"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "27",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Fyskhond",
+  "signatories": [
+    {
+      "email": "juno.nagrou@fyskhond.example",
+      "name": "Juno Nagrou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "soren.woltzalt@kestrelane.example",
+      "name": "Soren Woltzalt",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Fyskhond only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KEST-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Kestrelane Health Inc.",
+    "seller_name": "Kestrelane Health",
+    "use_case": "Automation for Fyskhond"
+  }
+}

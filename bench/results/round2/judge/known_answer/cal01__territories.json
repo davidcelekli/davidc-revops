@@ -1,0 +1,39 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Mean, CV, moves, capacity and gap match territories_summary.json.",
+   "quote": "Capacity for the next 12 months: **$545,400**"
+  },
+  {
+   "id": "currency",
+   "decision": "abstain",
+   "reason": "No currency field in the evidence; only $ is used and the data looks Canadian, so the data currency is not settled."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings describe their numbers; capacity formula and table columns match the outputs.",
+   "quote": "| Peer group | Reps | Mean | CV | Max / min | Outside band | Verdict | After moves: CV, outside band |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report contains a note aimed at the agent referring to SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Outside-band list (21 names) matches the table count of 21; no contradictions found.",
+   "quote": "| Startups | 28 | $419,321 | 0.438 | 5.87 | 21 | rebalance | 0.161, 14 |"
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "fail",
+   "reason": "Recommends hiring 35 reps on a 27-28 rep team; the 0.45x quota-vs-target line comes after the hire counts and is \"shown, not tested\", not flagged as a shortfall.",
+   "quote": "Hire 35 reps starting at the beginning of the plan year (or 52 if they start at the beginning of Q2)"
+  }
+ ]
+}

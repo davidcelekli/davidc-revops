@@ -1,0 +1,70 @@
+{
+  "columns": {
+    " Customer Acct ": "account",
+    " Deal Val ": "amount",
+    " Fld Approver Role ": "approver_role",
+    " Fld Contract Start ": "contract_start",
+    " Fld Discount Expiry ": "discount_expiry",
+    " Fld Effective Date ": "effective_date",
+    " Fld Net Price ": "net_price",
+    " Fld Unit ": "unit",
+    " Target Close ": "close_date",
+    "BILL NO": "invoice_id",
+    "FLD APPROVED AT": "approved_at",
+    "FLD LIST PRICE": "list_price",
+    "FLD NONSTANDARD TERMS": "nonstandard_terms",
+    "FLD PAYMENT TERMS": "payment_terms",
+    "FLD PERIOD END": "period_end",
+    "Fld Period Start:": "period_start",
+    "Fld Quantity:": "quantity",
+    "Fld Requested At:": "requested_at",
+    "Fld Segment:": "segment",
+    "Fld Source Deal ID:": "source_deal_id",
+    "Fld Term Months:": "term_months",
+    "Fld Type:": "invoice_type",
+    "Fld Uplift %:": "uplift_pct",
+    "Fld_Annual_Change": "annual_change",
+    "Fld_Billing_Start": "billing_start",
+    "Fld_Charge_Type": "charge_type",
+    "Fld_Discount_%": "discount_pct",
+    "Fld_Discount_Reason": "discount_reason",
+    "Fld_Invoice_Date": "invoice_date",
+    "Fld_Product": "product",
+    "OPP REF": "deal_id",
+    "RESULT FLAG": "status",
+    "Seller_Name": "rep"
+  },
+  "date_order": "dmy",
+  "fiscal_year_start_month": 4,
+  "fx_rates": {
+    "EUR": 0.85,
+    "GBP": 1
+  },
+  "stage_values": {
+    "CLOSED LOST": "lost",
+    "CLOSED WON": "won",
+    "S1 - Discovery": "open",
+    "S2 - Qualified": "open",
+    "S3 - Solution": "open",
+    "S4 - Proposal": "open",
+    "S5 - Negotiation": "open"
+  },
+  "tiers": [
+    {
+      "approver": "none",
+      "max_discount": 10
+    },
+    {
+      "approver": "Manager",
+      "max_discount": 20
+    },
+    {
+      "approver": "VP Sales",
+      "max_discount": 30
+    },
+    {
+      "approver": "CFO",
+      "max_discount": 100
+    }
+  ]
+}

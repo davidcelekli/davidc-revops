@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Methmere Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dov Niarkoun",
+      "email": "dov.niarkoun@methmere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dorin Pourkhym",
+      "email": "dorin.pourkhym@brushkettle.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "156fc0825842957be1b9b8404028b46b00e36767ac60e0f0308f12a1f23477c2",
+    "document.html": "7a5ea64290ba7b8c823b296fe9d4bc205e28bfd3a8bb9e7b28f1a99996cf6e90",
+    "document.pdf": "9e0603c645b6a5c845394247d28607aef6d9e51343a409185ce88395c3ef3abe"
+  },
+  "replaced_characters": []
+}

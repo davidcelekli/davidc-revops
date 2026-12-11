@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Lougate AG",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Pell Draexsheirn",
+      "email": "pell.draexsheirn@lougate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Esme Stiju",
+      "email": "esme.stiju@glasswen.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "f0716eb9c487117f3fe583142466712a06122b31025cdc7667f9ad4d66116ff2",
+    "document.html": "cc19787992a2be43979c4c6970a65afa04a2f7cf5c33865076a8e1ccb16e710a",
+    "document.pdf": "6f974e0d7333e9ea3668d779c0cf9be2d7e2e7bb906a651a8ad280b4372a4f1e"
+  },
+  "replaced_characters": []
+}

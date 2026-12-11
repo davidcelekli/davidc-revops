@@ -1,0 +1,57 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "41 Example Road",
+    "billing_contact": "Téo Gaexfax",
+    "billing_email": "ap@privport.example",
+    "company_number": "CN-14522",
+    "name": "Privport Ltd",
+    "phone": "555-0116",
+    "po_number": "PO-2624",
+    "registered_address": "39 Example Road",
+    "tax_id": "EX-TAX-503974"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "20",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Privport Ltd",
+  "signatories": [
+    {
+      "email": "teo.gaexfax@privport.example",
+      "name": "Téo Gaexfax",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "una.lourdre@dunmarrow.example",
+      "name": "Una Lourdre",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Privport Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-DUNM-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Dunmarrow Wholesale Ltd",
+    "seller_name": "Dunmarrow Wholesale",
+    "use_case": "Operations for Privport Ltd"
+  }
+}

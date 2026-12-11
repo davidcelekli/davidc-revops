@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Comsu LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Nell Trixsi",
+      "email": "nell.trixsi@comsu.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Otto Griaszia",
+      "email": "otto.griaszia@kestrelane.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "d0b3f4bf96161c25f81abf87543f45e21a427fbfffe2ac22ec2e7e41aa34d28e",
+    "document.html": "26a356826e8fbc68ad25fa62c6e0b459ce274efb7e1425dbd4c7d666a07531e4",
+    "document.pdf": "e62534b3035a9e3c545fc82f85c5dbde102fba702f2ec95f5528b602a25aeaac"
+  },
+  "replaced_characters": []
+}

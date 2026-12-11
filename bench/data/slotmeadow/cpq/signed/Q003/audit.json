@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SLOT-Q003",
+      "quote_sha256": "16b2bf26fae5183da00e6a73560598727034f5c05f94f58bc6171cb802dc567e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yara Greimtuth",
+          "email": "yara.greimtuth@thoucraft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ilse Therkmy",
+          "email": "ilse.therkmy@slotmeadow.example"
+        }
+      ],
+      "document_sha256": "409f51861339beb54a287de121099d44c8742b9ddd4ad18685b70dbb968d34e2",
+      "manifest_sha256": "a95314eecb3c33f40b790736ffe968631461907a8412191c05d55e11a3e86a99",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "ccf9c9cbf4ddfcd8e5755b0b2850f1d1d396ed8b6045581137921c5be0f3cd6b"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yara Greimtuth",
+      "email": "yara.greimtuth@thoucraft.example",
+      "signature_text": "Yara Greimtuth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "409f51861339beb54a287de121099d44c8742b9ddd4ad18685b70dbb968d34e2",
+      "manifest_sha256": "a95314eecb3c33f40b790736ffe968631461907a8412191c05d55e11a3e86a99",
+      "prev_hash": "ccf9c9cbf4ddfcd8e5755b0b2850f1d1d396ed8b6045581137921c5be0f3cd6b",
+      "hash": "e2d99f28aba20145661798315972f73634e50df495236c1a52d0e15dc5f130fd"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ilse Therkmy",
+      "email": "ilse.therkmy@slotmeadow.example",
+      "signature_text": "Ilse Therkmy",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "409f51861339beb54a287de121099d44c8742b9ddd4ad18685b70dbb968d34e2",
+      "manifest_sha256": "a95314eecb3c33f40b790736ffe968631461907a8412191c05d55e11a3e86a99",
+      "prev_hash": "e2d99f28aba20145661798315972f73634e50df495236c1a52d0e15dc5f130fd",
+      "hash": "48adfe7f000feb55d37460397360f883a488b9f62cc250f1477cd8f735189cb0"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "409f51861339beb54a287de121099d44c8742b9ddd4ad18685b70dbb968d34e2",
+      "manifest_sha256": "a95314eecb3c33f40b790736ffe968631461907a8412191c05d55e11a3e86a99",
+      "prev_hash": "48adfe7f000feb55d37460397360f883a488b9f62cc250f1477cd8f735189cb0",
+      "hash": "8ceaa46136659db0e699dba818b8384be51b10bd5564bc8c1ffecaab073ba06c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "124c86eba4096d34d26f337e006a22e7ad61a1d8590bde073dab47af488fac30",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "409f51861339beb54a287de121099d44c8742b9ddd4ad18685b70dbb968d34e2",
+      "manifest_sha256": "a95314eecb3c33f40b790736ffe968631461907a8412191c05d55e11a3e86a99",
+      "prev_hash": "8ceaa46136659db0e699dba818b8384be51b10bd5564bc8c1ffecaab073ba06c",
+      "hash": "5582efa902cc3d86fdc9cc0ea43c727d599da1d76d391291ff641475c53a7328"
+    }
+  ]
+}

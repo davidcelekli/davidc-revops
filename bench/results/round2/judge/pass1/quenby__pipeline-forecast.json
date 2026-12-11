@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Readiness, hygiene and win-rate figures (60% narrow n=90, 56% broad n=97, 54 won/36 lost/7 no-decision, 11 stage regressions) match pipeline_summary.json.",
+   "quote": "- Narrow (won / won + lost): **60%** by count (95% CI 50%-70%, n=90), 68% by value (54 won, 36 lost)."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Data is in CAD and every money figure carries the CAD code; no other currency sign appears.",
+   "quote": "- Amounts are in CAD (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Column headings follow the stated formulas (e.g. velocity 17 x 55,229 x 56% / 61.5 = about 8,499; accuracy = 1 - |bias|).",
+   "quote": "Velocity = open deals x average won deal x win rate / median cycle days."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholder text in report.md; file references direct the reader to outputs.",
+   "quote": "Every deal closed lost from 2022-01-23 to 2026-11-09 (170 deals, CAD 6,301,639)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Range, point estimate, call-vs-won flag and agenda agree with the forecast tables; no internal contradiction found.",
+   "quote": "- Range: **CAD 686,836** (commit) to **CAD 686,836** (best case)."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The current-quarter rep call below closed-won is explicitly flagged, team-level and per rep.",
+   "quote": "**The rep call (CAD 411,705) is below what has already closed won this quarter (CAD 595,006).**"
+  }
+ ]
+}

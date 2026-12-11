@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "56 Example Road",
+    "billing_contact": "Téo Meimtha",
+    "billing_email": "ap@keiloft.example",
+    "company_number": "CN-15801",
+    "name": "Keiloft",
+    "phone": "555-0161",
+    "po_number": "PO-7785",
+    "registered_address": "50 Example Road",
+    "tax_id": "EX-TAX-292809"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "28",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Keiloft",
+  "signatories": [
+    {
+      "email": "teo.meimtha@keiloft.example",
+      "name": "Téo Meimtha",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ilse.therkmy@slotmeadow.example",
+      "name": "Ilse Therkmy",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Keiloft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SLOT-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Slotmeadow Inc.",
+    "seller_name": "Slotmeadow",
+    "use_case": "Operations for Keiloft"
+  }
+}

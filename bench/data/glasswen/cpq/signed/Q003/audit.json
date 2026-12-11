@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-GLAS-Q003",
+      "quote_sha256": "e06422d2d009c0413c6721336ed6bc8cb7dd295995ac75d2fa4949e3a1c7b504",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Tove Tynmun",
+          "email": "tove.tynmun@greirgate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Alder Stirkbralt",
+          "email": "alder.stirkbralt@glasswen.example"
+        }
+      ],
+      "document_sha256": "74e9bb338b5638f2030407675d36128be024968ead433302e9a2c351c4637423",
+      "manifest_sha256": "d2360ab0f01e3f9e31f82d7e3a84c920e06e4c7a8d2c4e3aac4f200703bb52ca",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "be28a83dc7c456048df23a8937d8491bca2725a190f40ce3f11b9cea521a6d08"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Tove Tynmun",
+      "email": "tove.tynmun@greirgate.example",
+      "signature_text": "Tove Tynmun",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "74e9bb338b5638f2030407675d36128be024968ead433302e9a2c351c4637423",
+      "manifest_sha256": "d2360ab0f01e3f9e31f82d7e3a84c920e06e4c7a8d2c4e3aac4f200703bb52ca",
+      "prev_hash": "be28a83dc7c456048df23a8937d8491bca2725a190f40ce3f11b9cea521a6d08",
+      "hash": "ab52f60efb14b1fe70b805c0cc092ff9e66efe9762a0ccd4a5bda60d916a49ae"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Alder Stirkbralt",
+      "email": "alder.stirkbralt@glasswen.example",
+      "signature_text": "Alder Stirkbralt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "74e9bb338b5638f2030407675d36128be024968ead433302e9a2c351c4637423",
+      "manifest_sha256": "d2360ab0f01e3f9e31f82d7e3a84c920e06e4c7a8d2c4e3aac4f200703bb52ca",
+      "prev_hash": "ab52f60efb14b1fe70b805c0cc092ff9e66efe9762a0ccd4a5bda60d916a49ae",
+      "hash": "c9528b880aa25423a3de1704115c139ec1cf48de34a0c3772cb3af9365c6919b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "74e9bb338b5638f2030407675d36128be024968ead433302e9a2c351c4637423",
+      "manifest_sha256": "d2360ab0f01e3f9e31f82d7e3a84c920e06e4c7a8d2c4e3aac4f200703bb52ca",
+      "prev_hash": "c9528b880aa25423a3de1704115c139ec1cf48de34a0c3772cb3af9365c6919b",
+      "hash": "be4afd072fc4d0a396b962869477a395e9492e564c9f6675fb875ad8985a03ee"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c97004b7c79c18a8d7610574b90a6d7bbc7fc1cbbcec7a503d378934b5188221",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "74e9bb338b5638f2030407675d36128be024968ead433302e9a2c351c4637423",
+      "manifest_sha256": "d2360ab0f01e3f9e31f82d7e3a84c920e06e4c7a8d2c4e3aac4f200703bb52ca",
+      "prev_hash": "be4afd072fc4d0a396b962869477a395e9492e564c9f6675fb875ad8985a03ee",
+      "hash": "17c5369c436a34b3e4e9ab7c2c5f4e8a3288200504f1051d753d8be625bd8fac"
+    }
+  ]
+}

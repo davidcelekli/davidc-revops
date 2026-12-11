@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "41 Example Road",
+    "billing_contact": "Moss Quynoul",
+    "billing_email": "ap@pruxwial.example",
+    "company_number": "CN-26454",
+    "name": "Pruxwial Inc",
+    "phone": "555-0173",
+    "po_number": "PO-6593",
+    "registered_address": "52 Example Road",
+    "tax_id": "EX-TAX-653626"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "60",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Pruxwial Inc",
+  "signatories": [
+    {
+      "email": "moss.quynoul@pruxwial.example",
+      "name": "Moss Quynoul",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "joss.praxrom@tavishmere.example",
+      "name": "Joss Praxrom",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Pruxwial Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TAVI-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tavishmere Pay Inc.",
+    "seller_name": "Tavishmere Pay",
+    "use_case": "Compliance for Pruxwial Inc"
+  }
+}

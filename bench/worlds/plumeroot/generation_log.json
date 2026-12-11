@@ -1,0 +1,104 @@
+{
+ "counts": {
+  "accounts": 154,
+  "activities": 619,
+  "amendments": 3,
+  "approvals": 111,
+  "arr_movements": 657,
+  "calls": 4,
+  "close_date_changes": 191,
+  "contact_roles": 354,
+  "contacts": 522,
+  "contracts": 94,
+  "crm_fields": 12,
+  "departments": 5,
+  "documents": 6,
+  "email_threads": 3,
+  "employees": 8,
+  "events": 1,
+  "forecast_calls": 40,
+  "health_signals": 332,
+  "invoices": 208,
+  "opportunities": 178,
+  "opportunity_changes": 391,
+  "plants": 116,
+  "price_changes": 0,
+  "price_rules": 6,
+  "products": 8,
+  "prospects": 40,
+  "quotes": 9,
+  "snapshot_dates": 79,
+  "snapshots": 929,
+  "stage_events": 858,
+  "stages": 12,
+  "targets": 23,
+  "territories": 3,
+  "usage": 0
+ },
+ "skipped_plants": [
+  {
+   "entry": 8,
+   "finding_type": "new_rep_small_sample",
+   "n": 0,
+   "reason": "no rep with 1-2 completed quarters",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "entry": 31,
+   "finding_type": "overloaded_book",
+   "n": 0,
+   "reason": "no peer group with 2 ramped reps",
+   "skill": "territories"
+  },
+  {
+   "entry": 35,
+   "finding_type": "ramping_decoy",
+   "n": 0,
+   "reason": "no ramping rep",
+   "skill": "territories"
+  },
+  {
+   "entry": 37,
+   "finding_type": "in_band_decoy",
+   "n": 0,
+   "reason": "no peer group of 3 ramped reps without the overloaded rep",
+   "skill": "territories"
+  },
+  {
+   "entry": 42,
+   "finding_type": "departed_champion",
+   "n": 0,
+   "reason": "no renewing account with a champion",
+   "skill": "renewals"
+  },
+  {
+   "entry": 45,
+   "finding_type": "contract_conflict",
+   "n": 0,
+   "reason": "no contract ending in 20-200 days",
+   "skill": "renewals"
+  },
+  {
+   "entry": 46,
+   "finding_type": "stage_stall",
+   "n": 0,
+   "reason": "no stage with 10 won visits in the closed window",
+   "skill": "deal-journeys"
+  },
+  {
+   "entry": 48,
+   "finding_type": "quiet_decoy",
+   "n": 1,
+   "reason": "no open deal",
+   "skill": "deal-journeys"
+  },
+  {
+   "entry": 52,
+   "finding_type": "clean_path_decoy",
+   "n": 0,
+   "reason": "no won deal with a clean full path in the closed window",
+   "skill": "deal-journeys"
+  }
+ ],
+ "slug": "plumeroot"
+}

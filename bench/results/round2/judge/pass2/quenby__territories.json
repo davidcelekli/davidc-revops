@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The peer-group balance figures, reps outside the band and capacity numbers match balance_scorecard.csv and before_after.csv (for example SMB max/min 8,827,400 / 925,100 = 9.54).",
+   "quote": "| SMB (indicative only) | 4 | CAD 4,996,125 | 0.565 | 9.54 | 2 | rebalance | 0.478, 2 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Data amounts are in CAD. The single USD figure is an external benchmark, labelled with its ISO code and as not converted.",
+   "quote": "Amounts are in CAD (from the config currency)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings describe their measures, for example capacity defined as quota x attainment x ramp.",
+   "quote": "= quota × attainment (61%, trailing 12 months, median of ramped reps) × ramp"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "report.md points the reader to a skill-internal reference file that is not an output of this run.",
+   "quote": "Split credit, escalation path and the full template: `references/rules-of-engagement.md`."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Move counts (7 Mid-market + 13 SMB = 20) and the leaving-rep companies (3 + 5 + 0 = 8) agree across sections and CSVs.",
+   "quote": "Balance moves: **20** companies (7.7% of companies, 2.7% of potential)."
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "fail",
+   "reason": "It recommends 14 hires for a team of 8 active reps, although quotas sum to 0.96x of target (not well short). The gap comes from 61% attainment and from leaving the 1.19M-booking rep out of capacity.",
+   "quote": "Hire 14 reps starting at the beginning of the plan year (or 20 if they start at the beginning of Q2)"
+  }
+ ]
+}

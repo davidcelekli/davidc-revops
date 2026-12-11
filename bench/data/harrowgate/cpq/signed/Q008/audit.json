@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HARR-Q008",
+      "quote_sha256": "6e44dc728ea23bef3c1910deecf0b0119dff4e6b2d75c5afc236e5059eaa6c01",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Mael Tifiar",
+          "email": "mael.tifiar@vusworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Vida Zyprouth",
+          "email": "vida.zyprouth@harrowgate.example"
+        }
+      ],
+      "document_sha256": "a1b500f896750294bb672ebe5d1363d83743e1837e453f6f010f7c1a483f5948",
+      "manifest_sha256": "89bf1e91e14ffcbaefb75f1a616bd6bff7598d8dbdcf33356c011cd83ff3f083",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "064ef1cf6feefca7e03731b4d1f30d3ce924b5be8960175b1e03cdcf818d4000"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Mael Tifiar",
+      "email": "mael.tifiar@vusworks.example",
+      "signature_text": "Mael Tifiar",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "a1b500f896750294bb672ebe5d1363d83743e1837e453f6f010f7c1a483f5948",
+      "manifest_sha256": "89bf1e91e14ffcbaefb75f1a616bd6bff7598d8dbdcf33356c011cd83ff3f083",
+      "prev_hash": "064ef1cf6feefca7e03731b4d1f30d3ce924b5be8960175b1e03cdcf818d4000",
+      "hash": "3f5ab6f8f39b7231086680ee5724db06318763018ee7c162a2ae1c6830ee3b4c"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Vida Zyprouth",
+      "email": "vida.zyprouth@harrowgate.example",
+      "signature_text": "Vida Zyprouth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a1b500f896750294bb672ebe5d1363d83743e1837e453f6f010f7c1a483f5948",
+      "manifest_sha256": "89bf1e91e14ffcbaefb75f1a616bd6bff7598d8dbdcf33356c011cd83ff3f083",
+      "prev_hash": "3f5ab6f8f39b7231086680ee5724db06318763018ee7c162a2ae1c6830ee3b4c",
+      "hash": "91b78f587010c7fda7192853d013acd8b5761b84d26ab68dd9aa8e4f65c0f34e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a1b500f896750294bb672ebe5d1363d83743e1837e453f6f010f7c1a483f5948",
+      "manifest_sha256": "89bf1e91e14ffcbaefb75f1a616bd6bff7598d8dbdcf33356c011cd83ff3f083",
+      "prev_hash": "91b78f587010c7fda7192853d013acd8b5761b84d26ab68dd9aa8e4f65c0f34e",
+      "hash": "edba8ed1045f22b584f5ad792ded85190c736f8d3a76276a35b5feaa0e168e96"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "cc4cc6a1d82abd034bf260a7d9df64ec01efdd4512b56948c419e4f53344bf76",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a1b500f896750294bb672ebe5d1363d83743e1837e453f6f010f7c1a483f5948",
+      "manifest_sha256": "89bf1e91e14ffcbaefb75f1a616bd6bff7598d8dbdcf33356c011cd83ff3f083",
+      "prev_hash": "edba8ed1045f22b584f5ad792ded85190c736f8d3a76276a35b5feaa0e168e96",
+      "hash": "c0cbde67bd83845ab1b674e623227e1cf223103055133ed80d4f5d81378f5633"
+    }
+  ]
+}

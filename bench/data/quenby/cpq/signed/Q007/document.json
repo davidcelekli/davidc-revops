@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Dryxhub Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ada Gangrorn",
+      "email": "ada.gangrorn@dryxhub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Gil Bigryrn",
+      "email": "gil.bigryrn@quenby.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "5f5997baeef3f841bba09aeb1763c768a67c8dec584938e6c96860173861c6b8",
+    "document.html": "2e7ea72e0cb040db2f524b39a5f568383eb978c8aaf5139c9516a1452815d4d1",
+    "document.pdf": "3e4d251eade75f0922e4ea12e5f3ecae953c06dd5097f40d533e04791533a176"
+  },
+  "replaced_characters": []
+}

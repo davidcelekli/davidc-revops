@@ -7,6 +7,7 @@ import csv
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -129,14 +130,15 @@ class Sentence(unittest.TestCase):
                 "milestones": [{"milestone": k, "label": tl.LABEL[k], "date": d, "opportunity_id": o} for k, d, o in rows],
                 "gaps_days": [{"between": "x", "days": n} for n in (2, 267)][:len(rows) - 1]}
 
-    def test_names_the_deal_when_milestones_span_several(self):
-        # found by an LLM judge: "deal opened ... closed won 267 days later" read as one deal's cycle,
-        # but the opened deal was lost and a later deal won
+    def test_milestones_are_dated_never_chained_gaps(self):
+        # found by LLM judges: "deal opened ... first reply 1 days later, closed won 267 days later (O2)" read as one
+        # deal's cycle, though the 267 days ran from the first reply to a later deal's win (lindqvarr A00108), and
+        # "closed won 23 days later" was counted from the first reply, not the deal's opening (brindlemoor A00120).
+        # The head line dates each milestone; each deal's own span is on its own line under it.
         s = tl.sentence(self.ms(("deal_created", "2022-07-19", "O1"), ("first_touch", "2022-07-21", "O1"),
                                 ("closed_won", "2023-04-15", "O2")))
-        self.assertIn("deal opened 2022-07-19 (O1)", s)
-        self.assertIn("closed won 267 days later (O2)", s)
-        self.assertNotIn("days later (O1)", s)
+        self.assertIn("deal opened 2022-07-19 (O1), first touch 2022-07-21, closed won 2023-04-15 (O2)", s)
+        self.assertNotIn("days later", s)
 
     def test_one_deal_reads_without_ids(self):
         s = tl.sentence(self.ms(("deal_created", "2022-07-19", "O1"), ("closed_won", "2022-07-21", "O1")))
@@ -168,7 +170,9 @@ class Svg(unittest.TestCase):
         root = ET.fromstring(svg)
         ns = "{http://www.w3.org/2000/svg}"
         marks = root.findall(f".//{ns}circle") + [r for r in root.findall(f".//{ns}rect") if r.find(f"{ns}title") is not None]
-        self.assertEqual(len([m for m in marks if m.find(f"{ns}title") is not None]), len(touches))
+        # one titled mark per touch (bands, milestone lines and the legend carry titles of their own, not dated ones)
+        dated = [m for m in marks if re.match(r"\d{4}-\d{2}-\d{2} · ", m.find(f"{ns}title").text or "")]
+        self.assertEqual(len(dated), len(touches))
         texts = " ".join(t.text or "" for t in root.iter(f"{ns}text"))
         for label in ("First touch", "First reply", "Deal opened", "Closed won", "Expansion"):
             self.assertIn(label, texts)

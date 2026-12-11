@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "30 Example Road",
+    "billing_contact": "Ulla Quihilt",
+    "billing_email": "ap@hyvhub.example",
+    "company_number": "CN-84704",
+    "name": "Hyvhub SA",
+    "phone": "555-0194",
+    "po_number": "PO-2200",
+    "registered_address": "75 Example Road",
+    "tax_id": "EX-TAX-979613"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "57",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Hyvhub SA",
+  "signatories": [
+    {
+      "email": "ulla.quihilt@hyvhub.example",
+      "name": "Ulla Quihilt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hana.gruvtraern@oddfathom.example",
+      "name": "Hana Gruvtraern",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Hyvhub SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ODDF-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Oddfathom Inc.",
+    "seller_name": "Oddfathom",
+    "use_case": "Automation for Hyvhub SA"
+  }
+}

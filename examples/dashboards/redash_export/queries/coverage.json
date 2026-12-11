@@ -1,12 +1,12 @@
 {
   "name": "Pipeline and forecast: coverage.csv",
-  "query": "-- revops-dashboards placeholder for 'coverage.csv'.\n-- The dashboard was drawn from data/coverage.csv. Replace this with SQL against your own\n-- warehouse that returns these columns, with these exact names:\n--   period\n--   total\n--   target_coverage\n--   to_go\n--   open_pipeline\n--   won\n--   target\n-- To use a dashboard filter, alias its column with a ::filter suffix, e.g. segment AS \"segment::filter\".\nSELECT 1 AS placeholder WHERE 1 = 0;",
+  "query": "-- revops-dashboards placeholder for 'coverage.csv'.\n-- The dashboard was drawn from data/coverage.csv. Replace this with SQL against your own\n-- warehouse that returns these columns, with these exact names:\n--   period\n--   total\n--   target_coverage\n--   to_go\n--   open_pipeline\n--   won\n--   target\n--   won_plus_open\n-- To use a dashboard filter, alias its column with a ::filter suffix, e.g. segment AS \"segment::filter\".\nSELECT 1 AS placeholder WHERE 1 = 0;",
   "data_source_id": null,
   "schedule": null,
   "options": {
     "parameters": []
   },
-  "description": "Placeholder from revops-dashboards. Columns: period, total, target_coverage, to_go, open_pipeline, won, target.",
+  "description": "Placeholder from revops-dashboards. Columns: period, total, target_coverage, to_go, open_pipeline, won, target, won_plus_open.",
   "columns": [
     "period",
     "total",
@@ -14,6 +14,7 @@
     "to_go",
     "open_pipeline",
     "won",
-    "target"
+    "target",
+    "won_plus_open"
   ]
 }

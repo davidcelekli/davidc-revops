@@ -1,0 +1,7 @@
+Phase,Fld Order,Fld Probability,Fld Is Closed,Fld Is Won,Fld Required Fields
+S1 - Discovery,1,10,false,false,
+S2 - Qualified,2,33,false,false,
+S3 - Proposal,3,57,false,false,amount;close_date
+S4 - Negotiation,4,80,false,false,amount;close_date
+CLOSED WON,5,100,true,true,amount;close_date
+CLOSED LOST,6,0,true,false,loss_reason

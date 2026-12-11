@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Data check rows, customer/lost counts, reason groups, IV values and tier counts match icp_model.json (labelling, attributes, prospect_tiers).",
+   "quote": "- Customers: 56 active, 39 churned. Lost deals: 105."
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Median won deal sizes are money figures shown bare, with no currency sign or ISO code.",
+   "quote": "Median won deal size by tier: Tier 1 61,540, Tier 2 81,633, Tier 3 26,971."
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "Backtest 'Win rate (fit losses only)' of 71% (17 wins of 30) implies about 7 fit losses, but the 'Lost or churned for fit' column (and fit_failures in icp_model.json) is 0% for every tier, so the fit-loss label does not follow the numbers.",
+   "quote": "| Tier 1 | 30 | 57% | 71% | 71% | 0% |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "report.md contains notes about the agent and SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The backtest table shows fit-loss-only win rate rising Tier 3 65% -> Tier 2 69% -> Tier 1 71%, but the report says it does not rise with each tier.",
+   "quote": "- Win rate, counting only fit-related losses, rises with each tier: NO."
+  }
+ ]
+}

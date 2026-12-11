@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The first five findings match conversion differences in deal_journeys_summary.json (e.g. 76% vs 92%, p=0.0044).",
+   "quote": "Type New business converts 76% (68%-83%, n=106) at S2 - Qualified vs 92% (84%-96%, n=78) for all others"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report contains no money figures, so no currency sign conflicts with the data.",
+   "quote": "334 deals: 77 won, 131 lost, 126 open."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Table headings (Moves, Share, Conversion, Median days created to close) describe their contents.",
+   "quote": "| Type | Outcome | Deals | Median days created to close | Median days first touch to close |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholder text.",
+   "quote": "Read-only: nothing in the CRM was changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Counts reconcile across sections (334 = 822 - 488; 31 stalled = 30 + 1; loss shares match counts).",
+   "quote": "31 open deals look stalled: 30 past the won-deal P75 in their stage, 1 in a long silence."
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "Cycle lengths are measured per deal from opening to close, and each deal is named under accounts that have several.",
+   "quote": "O000077 (New business): opened 2022-09-13, closed won 2023-01-13 after 122 days."
+  }
+ ]
+}

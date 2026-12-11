@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CASK-Q008",
+      "quote_sha256": "82ae2a56f1e05d7b45ed58d746e1b9f22ae798f323feb3341c617550567efa4f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Lark Ciave",
+          "email": "lark.ciave@seilport.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Quin Thastia",
+          "email": "quin.thastia@caskwell.example"
+        }
+      ],
+      "document_sha256": "54b3bfa0641f2eab1d28ba0fd553d7bec4e57388d0dec2719905c329b5cc4559",
+      "manifest_sha256": "1f7b51cb3d0e7af9919f1e42b006800bcfa0d0e01e50c28db959ab08ab685ddc",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "dd641f317734ba997aef6f1d17c821b1ea5e93099533290f9f6947b93c17cf55"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Lark Ciave",
+      "email": "lark.ciave@seilport.example",
+      "signature_text": "Lark Ciave",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "54b3bfa0641f2eab1d28ba0fd553d7bec4e57388d0dec2719905c329b5cc4559",
+      "manifest_sha256": "1f7b51cb3d0e7af9919f1e42b006800bcfa0d0e01e50c28db959ab08ab685ddc",
+      "prev_hash": "dd641f317734ba997aef6f1d17c821b1ea5e93099533290f9f6947b93c17cf55",
+      "hash": "ba672273f841fd8d129eda5b83b7b8149bce86bf80e13df60e95736f376efd4e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Quin Thastia",
+      "email": "quin.thastia@caskwell.example",
+      "signature_text": "Quin Thastia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "54b3bfa0641f2eab1d28ba0fd553d7bec4e57388d0dec2719905c329b5cc4559",
+      "manifest_sha256": "1f7b51cb3d0e7af9919f1e42b006800bcfa0d0e01e50c28db959ab08ab685ddc",
+      "prev_hash": "ba672273f841fd8d129eda5b83b7b8149bce86bf80e13df60e95736f376efd4e",
+      "hash": "d0a36fc9f6bec61e83a1867fbc260b2bf659385672d5c5e119f7c0523cd61a90"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "54b3bfa0641f2eab1d28ba0fd553d7bec4e57388d0dec2719905c329b5cc4559",
+      "manifest_sha256": "1f7b51cb3d0e7af9919f1e42b006800bcfa0d0e01e50c28db959ab08ab685ddc",
+      "prev_hash": "d0a36fc9f6bec61e83a1867fbc260b2bf659385672d5c5e119f7c0523cd61a90",
+      "hash": "e67d549a432f1b1bd338d915c2fb3312c52ad4bcb40a17899049a3f6e16371a7"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c76ac88db1c6ddf648f776bd52f148530c449608d9c46c1d6b97addff099c4c6",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "54b3bfa0641f2eab1d28ba0fd553d7bec4e57388d0dec2719905c329b5cc4559",
+      "manifest_sha256": "1f7b51cb3d0e7af9919f1e42b006800bcfa0d0e01e50c28db959ab08ab685ddc",
+      "prev_hash": "e67d549a432f1b1bd338d915c2fb3312c52ad4bcb40a17899049a3f6e16371a7",
+      "hash": "b173d1607a04a72bbdba95de58e0991a423d762671858175c7478d9cc09d3b54"
+    }
+  ]
+}

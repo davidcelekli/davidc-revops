@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Wiamere",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Nyla Bandcy",
+      "email": "nyla.bandcy@wiamere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Nell Hosgren",
+      "email": "nell.hosgren@stroudline.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "e1b2f1469b6bf4e924c845525561b1136a240d62d84e01cb086301ad93951a7c",
+    "document.html": "11e74a3ca6ffb535ced805305ab7e59f33be3120b313a61554f38ae0923b08a3",
+    "document.pdf": "3aaf0ed873b449c1948f647e2a0f286f44b0f40a8b2731aa293b7b212bd6716b"
+  },
+  "replaced_characters": []
+}

@@ -30,7 +30,7 @@ contacts anyone. It doesn't settle conflicting contract values either: it lists 
 |---|---|---|
 | Contracts (CSV/XLSX) | Required, or doc-extract output | account, contract_id, start, end_date and/or renewal_date, term_months, auto_renew, notice_days, notice_basis (calendar or business), annual_value, uplift_cap_pct, currency, owner. Optional: renewal_quote (the planned renewal price), status (Renewed, Renewal signed, Cancelled...; "Signed" alone isn't read as renewed), documents (the doc-extract folders for this contract), renews_contract (the contract_id this one renews), product. |
 | revops-doc-extract output | Optional | `--doc-extract` a folder holding one `fields.json` per document (or one file). Reads renewal_date, end_date, start_date, term_length, auto_renewal, notice_period, price_uplift_cap and arr, with the page, confidence and flags. |
-| ARR movements | Optional | account, month, starting, new, expansion, contraction, churn. Needed for retention and the back-test. Give a starting value for every account in the first month. |
+| ARR movements | Optional | account, month, starting, new, expansion, contraction, churn; optional currency (else the code or sign in the amounts, else the contracts' currency). Needed for retention and the back-test. Give a starting value for every account in the first month. |
 | Health signals | Optional | account, date, logins_30d, logins_prev_30d, seats_used, seats_purchased, open_tickets, nps, days_late. Dated monthly snapshots let the score be back-tested. |
 | Contacts | Optional | account, contact, role, last_activity, left. For champion and sponsor flags. |
 | Config (JSON) | Optional | Windows, weights and thresholds. See `references/method.md`. |
@@ -81,13 +81,19 @@ listed in the report and never followed.
    ```
    The same command (and `--prep ... --out examples/renewals/prep`) regenerates `examples/renewals/`;
    a test fails when the examples are stale. `tools/make_renewals_data.py` rebuilds the sample data.
-3. **Read the report critically before writing anything:**
+3. **Read the report critically before writing anything.** It opens with the urgent items:
+   `## Missed notice windows` (every open contract whose notice deadline has passed and whose renewal
+   date has not, with days since the deadline, auto-renew and value; "None" in one line if there are
+   none), then `## Notices due soon` (deadlines in the next 14 days [pack default]), then
+   `## Accounts at risk` (needing action, with a pointer to the watch list), then `## Renewal calendar`
+   (open renewals only). Renewed and ended contracts are under `## Past renewals` near the end.
    - **Calendar:** days to renewal and the T-30/T-60/T-90 bucket [pack default]. The notice deadline is
      renewal date minus notice days, for calendar-day notice, and says "computed". With no notice basis
      the calendar-day date is shown as the latest possible ("earlier if business days"): confirm the
      basis with the user.
      Business-day notice gets no date: count it with the contract's own holiday calendar. Without a renewal date the end
      date is used; without either, start + term months - 1 day, kept at month end ("computed").
+     An open contract whose deadline has passed says "notice deadline passed N days ago" in Check.
      Units in notice/term cells (3 mos, 2 yrs, 2 wks, 30 business days) are read; others, negative or
      implausible values are "not assessed" for that row only. Uplift with two currencies is "not
      assessed: currency mismatch".
@@ -115,25 +121,35 @@ listed in the report and never followed.
      allows an increase, the quote is flat), Within cap. ARR at stake per bucket, each currency on
      its own.
    - **Health:** six signals on 0-100, weighted 30/25/20/15/10 plus 20 for the champion [pack default,
-     unsourced: say so]. Red under 60. Quote the back-test line: with dated signals and churn in the
-     movements it gives the hit rate (churned accounts that were red before) and the share of red
-     accounts that churned, each with n and a 95% interval; otherwise "not validated on your data".
-     Under 30 it says "small sample".
+     unsourced: say so]. The weights sum to 120 on purpose (relative weights; the report prints each
+     share). Red under 60. Listed: red, or a champion or sponsor who left or went quiet. **Needing
+     action:** of those, Red, Yellow, a champion or sponsor who left, or two kinds of signal (a quiet
+     champion plus one signal scoring under 60, named "weak signal"); Green or unscored accounts whose
+     only signal is a quiet champion are the **watch list** (`tier` column in at_risk.csv). Quote the back-test line: it says how many churns were
+     scored and how many could not be, then the hit rate (churned accounts that were red before) and
+     the share of red accounts that churned, each with n and a 95% interval. It is "validated" only
+     when at least half the churns were scored; otherwise "partly tested", "not confirmed" or "not
+     tested on your data". Under 30 it says "small sample".
    - **Retention:** GRR and NRR by month, quarter and start cohort, counting only accounts that held
      ARR at the period start. `revops-dashboards`' period-total figure is in the bridge_* columns; say
-     which one you quote. Negative new/expansion rows are left out and named. Logo churn (with its interval) and revenue churn are separate. Notes
+     which one you quote. Amounts carry their currency ($, €, £, else the ISO code: "CAD 1,234"); a
+     book whose movements (or, with none stated, contracts) mix currencies is "not assessed", never
+     added. Partial quarters get no quarter or cohort row. Negative new/expansion rows are left out and named. Logo churn (with its interval) and revenue churn are separate. Notes
      name accounts whose opening ARR is unknown and contracted accounts missing from the movements.
 4. **Write the deliverables** from the report and the CSVs.
 
 ## Outputs
 
-`renewals-report/`: `report.md` (calendar first, then traps, uplift, risk, retention, data notes),
-`renewal_calendar.csv`, `at_risk.csv`, `uplift.csv`, `retention.csv` (a `grain` column: month,
-quarter or cohort) and `renewals_summary.json`. In the CSVs, a text cell starting with `=`, `+`, `-`,
+`renewals-report/`: `report.md` (missed notice windows, notices due soon, accounts needing action,
+open renewal calendar, traps, uplift, watch list, retention, past renewals, data notes),
+`renewal_calendar.csv`, `at_risk.csv` (a `tier` column: action or watch), `uplift.csv`,
+`retention.csv` (a `grain` column: month, quarter or cohort; a `currency` column) and
+`renewals_summary.json` (also `missed_notice_windows`, `notices_due_soon`, `at_risk_action`,
+`watch_list`). In the CSVs, a text cell starting with `=`, `+`, `-`,
 `@` (or their full-width forms), a tab or a carriage return gets a leading `'`; numbers, negative
 ones too, are unchanged.
 
-Summarise in chat: the traps first (missed windows, then deadlines this month), uplift over cap or not
+Summarise in chat: the missed notice windows first, then notices due soon and the other traps, uplift over cap or not
 applied, at-risk accounts renewing soonest, the retention trend, then conflicts the user must settle.
 
 ## Rules

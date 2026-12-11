@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Briaxgrove",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Quin Sheriam",
+      "email": "quin.sheriam@briaxgrove.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bea Wadreind",
+      "email": "bea.wadreind@ashgrove.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "5e7d7aa2d9dc7234e39f290adccad4b513b24e989736d36a14384fe20b2f3fcb",
+    "document.html": "692a294744e1f954a0d26035481a89fb25e793ac2014e1a2ed8f0df6ab7b8c07",
+    "document.pdf": "4377385122d65d7c4bc0af8f14257a5ade5c35934f847148d68f226fd1d5635e"
+  },
+  "replaced_characters": []
+}

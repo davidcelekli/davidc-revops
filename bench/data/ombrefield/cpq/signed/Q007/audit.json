@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-OMBR-Q007",
+      "quote_sha256": "d8692abd5636c493482cefacbfee50fcf6eed4789838e6b4db663467692512bc",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Zara Stiamfae",
+          "email": "zara.stiamfae@proxloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Liv Proultroux",
+          "email": "liv.proultroux@ombrefield.example"
+        }
+      ],
+      "document_sha256": "00f665f0dd9492da1b4d07c8c0d24a1dc3221fbdd8bde79daa4319d350aebc10",
+      "manifest_sha256": "5b4e3be671bcf92a427a116207a444593fde0e4661dc6073bcd00c1066588721",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "157595215b78dc9138a4aa36a853168472535deed86c168cd7e1493cf23e4096"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Zara Stiamfae",
+      "email": "zara.stiamfae@proxloft.example",
+      "signature_text": "Zara Stiamfae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "00f665f0dd9492da1b4d07c8c0d24a1dc3221fbdd8bde79daa4319d350aebc10",
+      "manifest_sha256": "5b4e3be671bcf92a427a116207a444593fde0e4661dc6073bcd00c1066588721",
+      "prev_hash": "157595215b78dc9138a4aa36a853168472535deed86c168cd7e1493cf23e4096",
+      "hash": "2b1dcbd92f5597a7c432e2cb6aa5e7bca8d178e79ee9ec99226309d79c8d9763"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Liv Proultroux",
+      "email": "liv.proultroux@ombrefield.example",
+      "signature_text": "Liv Proultroux",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "00f665f0dd9492da1b4d07c8c0d24a1dc3221fbdd8bde79daa4319d350aebc10",
+      "manifest_sha256": "5b4e3be671bcf92a427a116207a444593fde0e4661dc6073bcd00c1066588721",
+      "prev_hash": "2b1dcbd92f5597a7c432e2cb6aa5e7bca8d178e79ee9ec99226309d79c8d9763",
+      "hash": "9256096fc20ccdd15745df16866d76c956fe2ced3b635c74a9eaf05507e6c852"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "00f665f0dd9492da1b4d07c8c0d24a1dc3221fbdd8bde79daa4319d350aebc10",
+      "manifest_sha256": "5b4e3be671bcf92a427a116207a444593fde0e4661dc6073bcd00c1066588721",
+      "prev_hash": "9256096fc20ccdd15745df16866d76c956fe2ced3b635c74a9eaf05507e6c852",
+      "hash": "12329fea014cf220cd4a16f29d97ae59bae114b4f306c1504e64d62e32ce631e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "75d045a9da79c215230ff15d02cde217a9c5c311b8d9e47eaefe8b7862691356",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "00f665f0dd9492da1b4d07c8c0d24a1dc3221fbdd8bde79daa4319d350aebc10",
+      "manifest_sha256": "5b4e3be671bcf92a427a116207a444593fde0e4661dc6073bcd00c1066588721",
+      "prev_hash": "12329fea014cf220cd4a16f29d97ae59bae114b4f306c1504e64d62e32ce631e",
+      "hash": "9c4d053d7ec8fd60fa50ef964da7236ef391f1ccfb8cfda1bdd3f8378129c280"
+    }
+  ]
+}

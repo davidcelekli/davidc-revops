@@ -753,7 +753,7 @@ class OneTimeFees(unittest.TestCase):
                            "quantity": 1, "net_price": 5000, "contract_start": "2026-01-01"}])
             p, out = run(d, f, book=b)
             self.assertEqual(p.returncode, 0, p.stdout)
-            self.assertIn("one-time: Implementation", report(out))
+            self.assertIn("Implementation (all 1 line)", report(out))
 
 
 class DoubleBilling(unittest.TestCase):

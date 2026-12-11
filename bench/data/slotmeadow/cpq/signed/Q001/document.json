@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tiapiam LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Greer Shetern",
+      "email": "greer.shetern@tiapiam.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bea Sovbun",
+      "email": "bea.sovbun@slotmeadow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "bf0a49f7f305ae3002f998be551d250d3cdc1b0375717a9b390b1d39c030bd29",
+    "document.html": "df2f87188a6ff515c4811975c8b0495a835952a7120c3b7ca65d452ec962bd74",
+    "document.pdf": "5965c2828ca81bcc6cfbae27e1425e314b13d97bbfe8cfbaac52f1714e11b4e5"
+  },
+  "replaced_characters": []
+}

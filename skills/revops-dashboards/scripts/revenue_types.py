@@ -32,7 +32,7 @@ TYPE_KEYS = {
                "y_label"},
     "arr_bridge": {"period", "start", "new", "expansion", "contraction", "churn", "end", "tolerance"},
     "journey": {"account", "time", "channel", "direction", "subject", "person", "milestones", "accounts", "channels",
-                "default_account"},
+                "default_account", "deals"},
     "stage_durations": {"account", "time", "milestones", "accounts"},
     "kpi": {"value", "target", "agg", "x", "where", "spark", "explains", "period", "source", "target_source",
             "target_label", "elapsed", "period_label", "delta_good", "target_range", "value_labels", "missing", "detail",
@@ -269,7 +269,7 @@ def validate(w, name, base, cache, spec):
                 _col(tbl, w.get("channel") or "channel", "channel", w["data"])
             if not w.get("milestones") and not w.get("accounts"):
                 errors.append(f"{name}: needs 'milestones' (account, milestone, date) or 'accounts' (milestone date columns)")
-            for k in ("milestones", "accounts"):
+            for k in ("milestones", "accounts", "deals"):
                 if w.get(k):
                     _read(base, w[k], cache)
             if w.get("channels") is not None and not (isinstance(w["channels"], list)
@@ -561,11 +561,15 @@ def _phase_of(d, ms):
     return None
 
 
-def journey_summary(acct_ms, acct_touches):
+def journey_summary(acct_ms, acct_touches, deal_of=None):
+    """Days between the account's milestones and its touchpoints by phase. With deal_of ({(kind, date): deal ID}),
+    a gap whose two ends are different deals names both, so it never reads as one deal's cycle."""
     when = {}
     for k, d in acct_ms:
         when.setdefault(k, d)
     close = when.get("closed_won") or when.get("closed_lost")
+    close_k = "closed_won" if when.get("closed_won") else "closed_lost"
+    deal_of = deal_of or {}
     gaps = []
     for label, a, b in (("from first touch to first reply", "first_touch", "first_reply"),
                         ("from first touch to MQL", "first_touch", "mql"), ("from MQL to deal", "mql", "deal_created"),
@@ -573,7 +577,8 @@ def journey_summary(acct_ms, acct_touches):
                         ("from won to first renewal", "closed_won", "renewal")):
         end = close if b is None else when.get(b)
         if when.get(a) and end and end >= when[a]:
-            gaps.append(((end - when[a]).days, label))
+            d0, d1 = deal_of.get((a, when[a])), deal_of.get((b or close_k, end))
+            gaps.append(((end - when[a]).days, label + (f" ({d0} to {d1})" if d0 and d1 and d0 != d1 else "")))
     counts = {p[0]: 0 for p in PHASES}
     for t in acct_touches:
         ph = _phase_of(t["date"], acct_ms)
@@ -604,6 +609,85 @@ def journey_title(name, acct_ms):
     if when.get("deal_created"):
         return f"{name}: a deal has been open since {when['deal_created'].isoformat()}"
     return f"{name}: not yet a deal"
+
+
+DEAL_COLS = ("opportunity_id", "deal_id", "deal", "opportunity")
+CLOSING = ("closed_won", "closed_lost", "expansion", "renewal")
+
+
+def _milestone_deals(w, base, cache):
+    """{(account, kind, date): deal ID} from a milestones file with an opportunity column (revops-deal-journeys
+    writes one), else {}."""
+    if not w.get("milestones"):
+        return {}
+    tbl = _read(base, w["milestones"], cache)
+    oc = _first_col(tbl, DEAL_COLS)
+    ac = _first_col(tbl, (w.get("account"),) if w.get("account") else ACCOUNT_COLS)
+    dc = _first_col(tbl, ("date", "timestamp", "milestone_date"))
+    mc = tables.find_column(tbl["columns"], "milestone")
+    if not (oc and ac and dc and mc):
+        return {}
+    kind_of = {a: k for k, names in MILESTONE_ALIASES.items() for a in names}
+    out = {}
+    for r in tbl["rows"]:
+        k, d = kind_of.get(norm(r.get(mc))), _date(r.get(dc))
+        if k and d and str(r.get(oc) or "").strip():
+            out.setdefault((str(r.get(ac)), k, d), str(r.get(oc)).strip())
+    return out
+
+
+def _deal_spans(w, base, cache):
+    """{deal ID: (created, days created to close or None)} from a per-deal file (revops-deal-journeys'
+    timeline_deals.csv), else {}."""
+    if not w.get("deals"):
+        return {}
+    tbl = _read(base, w["deals"], cache)
+    oc = _first_col(tbl, DEAL_COLS)
+    cc = _first_col(tbl, ("created", "created_date", "opened"))
+    if not (oc and cc):
+        raise InputError(f"{w['deals']}: needs an opportunity_id and a created column")
+    dc = tables.find_column(tbl["columns"], "days_created_to_close")
+    out = {}
+    for r in tbl["rows"]:
+        created = _date(r.get(cc))
+        if r.get(oc) and created:
+            days = tables.to_num(r.get(dc)) if dc else None
+            out[str(r.get(oc)).strip()] = (created, int(days) if days is not None else None)
+    return out
+
+
+def milestone_hovers(ms, deal_of, spans):
+    """Each milestone as the journey card shows it, with the hover's 'since' text. When the gap from the previous
+    milestone runs between two different deals, both are named, and the milestone's own deal gets a per-deal gap:
+    its created-to-close days from the deal file for a close, else the days since an earlier milestone of the same
+    deal, else the days since that deal opened."""
+    out = []
+    for i, (k, d) in enumerate(ms):
+        rec = {"kind": k, "date": d.isoformat(), "label": MILESTONE_LABEL[k]}
+        deal = deal_of.get((k, d))
+        if deal:
+            rec["deal"] = deal
+        if i:
+            pk, pd = ms[i - 1]
+            prev, gap = deal_of.get((pk, pd)), (d - pd).days
+            rec["since"] = f"{gap} days after {MILESTONE_LABEL[pk].lower()}"
+            # the last earlier milestone that names a deal: one without a deal in between must not hide the span
+            last = next(((jk, jd) for jk, jd in reversed(ms[:i]) if deal_of.get((jk, jd))), None)
+            other = deal_of.get(last) if last else None
+            if deal and other and deal != other:
+                rec["since"] += (f" ({prev}), a different deal from this one ({deal})" if prev else
+                                 f"; the milestone before it with a deal, {MILESTONE_LABEL[last[0]].lower()} ({other}), "
+                                 f"is a different deal from this one ({deal})")
+                same = next(((jk, jd) for jk, jd in reversed(ms[:i]) if deal_of.get((jk, jd)) == deal), None)
+                created, days = spans.get(deal, (None, None))
+                if k in CLOSING and days is not None:
+                    rec["deal_gap"] = f"{deal} took {days} days from its opening ({created.isoformat()}) to its close"
+                elif same:
+                    rec["deal_gap"] = f"{(d - same[1]).days} days after {MILESTONE_LABEL[same[0]].lower()} of {deal}"
+                elif created and created <= d:
+                    rec["deal_gap"] = f"{(d - created).days} days after {deal} opened"
+        out.append(rec)
+    return out
 
 
 def prepare_journey(w, model, base, cache, spec):
@@ -643,15 +727,19 @@ def prepare_journey(w, model, base, cache, spec):
         return (-len(kinds & {"first_reply", "mql", "deal_created", "closed_won", "expansion", "renewal"}),
                 -len(by_acct[a]), a)
 
+    deal_at, spans = _milestone_deals(w, base, cache), _deal_spans(w, base, cache)
+    deals_of = {a: {} for a in accounts}
+    for (aa, k, d), o in deal_at.items():
+        if aa in deals_of:
+            deals_of[aa][(k, d)] = o
     sel = str(w.get("default_account") or min(accounts, key=richness))
     if sel not in by_acct:
         raise InputError(f"default_account '{sel}' has no touchpoints in {w['data']}")
     model["opts"].update({
         "channels": channels, "selected": sel, "local": "account",
         "accounts": [{"id": a, "name": names.get(a, a)} for a in accounts],
-        "milestones": {a: [{"kind": k, "date": d.isoformat(), "label": MILESTONE_LABEL[k]} for k, d in ms.get(a, [])]
-                       for a in accounts},
-        "summaries": {a: journey_summary(ms.get(a, []), by_acct[a]) for a in accounts},
+        "milestones": {a: milestone_hovers(ms.get(a, []), deals_of[a], spans) for a in accounts},
+        "summaries": {a: journey_summary(ms.get(a, []), by_acct[a], deals_of[a]) for a in accounts},
         "titles": {a: journey_title(names.get(a, a), ms.get(a, [])) for a in accounts}})
     auto = model["opts"]["summaries"][sel]
     model["so_what"] = f"{names.get(sel, sel)}: {auto}" if not model["so_what"] else model["so_what"]

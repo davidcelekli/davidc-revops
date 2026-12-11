@@ -92,7 +92,9 @@ def chart_options(w, cols):
         "globalSeriesType": CHART_TYPES[t],
         "columnMapping": mapping,
         "series": {"stacking": "stack" if t == "stacked_column" else None, "error_y": {"type": "data", "visible": True}},
-        "seriesOptions": {},
+        # a range's low, point and high can be different methods: name each series by what it is
+        "seriesOptions": {real(cols, w[k]): {"name": w[f"{k}_label"]} for k in ("low", "point", "high")
+                          if t == "range" and w.get(f"{k}_label") and real(cols, w[k])},
         "swappedAxes": t == "hbar" or (t == "grouped_bar" and bool(w.get("horizontal"))) or t in ("bullet", "range"),
         "sortX": t not in ("hbar",) and w.get("sort") in (None, "x"),
         "legend": {"enabled": bool(w.get("series")) or t in ("bullet", "range")},

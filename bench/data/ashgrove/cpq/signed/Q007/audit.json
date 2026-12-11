@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ASHG-Q007",
+      "quote_sha256": "e6192cc452f00ea146aff48552ec3b6893e90b29cae270825e80575d7f32ca89",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yara Driasto",
+          "email": "yara.driasto@rusloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Lark Kymtheir",
+          "email": "lark.kymtheir@ashgrove.example"
+        }
+      ],
+      "document_sha256": "f1216aabdea9fa4c6dbd4b126629ce143343a3860f8ca0d25bca6f1f91c589d8",
+      "manifest_sha256": "15c086e8372492e5229f2f8ed58f29bab0952570b44fdd26dd3553c41f469a7e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d5fd41c5a15dccdb5c724291a50d3d1fb293da8c39cbc6b2baa9504cd69bbddb"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yara Driasto",
+      "email": "yara.driasto@rusloft.example",
+      "signature_text": "Yara Driasto",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "f1216aabdea9fa4c6dbd4b126629ce143343a3860f8ca0d25bca6f1f91c589d8",
+      "manifest_sha256": "15c086e8372492e5229f2f8ed58f29bab0952570b44fdd26dd3553c41f469a7e",
+      "prev_hash": "d5fd41c5a15dccdb5c724291a50d3d1fb293da8c39cbc6b2baa9504cd69bbddb",
+      "hash": "1578251c616d98a26f10554527732f8af8d8dc59cf48a300bb0802f806eeba00"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Lark Kymtheir",
+      "email": "lark.kymtheir@ashgrove.example",
+      "signature_text": "Lark Kymtheir",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f1216aabdea9fa4c6dbd4b126629ce143343a3860f8ca0d25bca6f1f91c589d8",
+      "manifest_sha256": "15c086e8372492e5229f2f8ed58f29bab0952570b44fdd26dd3553c41f469a7e",
+      "prev_hash": "1578251c616d98a26f10554527732f8af8d8dc59cf48a300bb0802f806eeba00",
+      "hash": "5dfde369cc15cc065c1902de9d9e2ed382b1d8bfa88c5b2efb7573fb2672353e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f1216aabdea9fa4c6dbd4b126629ce143343a3860f8ca0d25bca6f1f91c589d8",
+      "manifest_sha256": "15c086e8372492e5229f2f8ed58f29bab0952570b44fdd26dd3553c41f469a7e",
+      "prev_hash": "5dfde369cc15cc065c1902de9d9e2ed382b1d8bfa88c5b2efb7573fb2672353e",
+      "hash": "bf4137da9dfcf81b49d2a0ce07151d85d95d73cb575554ddff869cfd9d37c8e7"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "cf094b799bdb6d06934a2a0bd0e951d3422e5489f8d66bc594ae86264202d338",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f1216aabdea9fa4c6dbd4b126629ce143343a3860f8ca0d25bca6f1f91c589d8",
+      "manifest_sha256": "15c086e8372492e5229f2f8ed58f29bab0952570b44fdd26dd3553c41f469a7e",
+      "prev_hash": "bf4137da9dfcf81b49d2a0ce07151d85d95d73cb575554ddff869cfd9d37c8e7",
+      "hash": "f4c9e903da46d04fb398572221c5c16088a7779a51f3f3e72e19e02c2bab41c0"
+    }
+  ]
+}

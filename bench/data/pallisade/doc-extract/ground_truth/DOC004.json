@@ -1,0 +1,74 @@
+{
+  "account_id": "A00289",
+  "contract_id": "K000013",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 314312.68
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Vuport BV"
+    },
+    "discount": {
+      "page": 1,
+      "value": 19.1
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-07-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 388520.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 314312.68
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2026-07-12"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-08-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 314312.68
+    }
+  },
+  "file": "documents/DOC004.docx",
+  "format": "docx",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Vuport BV"
+}

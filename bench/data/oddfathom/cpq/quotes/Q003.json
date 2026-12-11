@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "26 Example Road",
+    "billing_contact": "Wilf Prisstirk",
+    "billing_email": "ap@priastack.example",
+    "company_number": "CN-22868",
+    "name": "Priastack Oy",
+    "phone": "555-0118",
+    "po_number": "PO-5241",
+    "registered_address": "11 Example Road",
+    "tax_id": "EX-TAX-742404"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "43",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Priastack Oy",
+  "signatories": [
+    {
+      "email": "wilf.prisstirk@priastack.example",
+      "name": "Wilf Prisstirk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "lene.miathstiax@oddfathom.example",
+      "name": "Lene Miathstiax",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Priastack Oy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ODDF-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Oddfathom Inc.",
+    "seller_name": "Oddfathom",
+    "use_case": "Reporting for Priastack Oy"
+  }
+}

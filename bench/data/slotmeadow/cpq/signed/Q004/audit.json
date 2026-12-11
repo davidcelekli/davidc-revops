@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SLOT-Q004",
+      "quote_sha256": "128eaa17c64bf2e4cb837cd340c438081b899dfd1999a82fd048831323c48a29",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dorin Rouprusk",
+          "email": "dorin.rouprusk@jaelhub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Tamsin Faeltputh",
+          "email": "tamsin.faeltputh@slotmeadow.example"
+        }
+      ],
+      "document_sha256": "a7b5f0285f1fce7076b9f6b77cf507e489ed529f6507f34baa69afea6a2149f2",
+      "manifest_sha256": "049c33c8775b7ba5faac444419f345091fd4a8b104463ddcc06269e191b0ffd4",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "7366688f5247f5a2de7432032d818817f41f38b1bcac49121e53b8328e4961cd"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dorin Rouprusk",
+      "email": "dorin.rouprusk@jaelhub.example",
+      "signature_text": "Dorin Rouprusk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "a7b5f0285f1fce7076b9f6b77cf507e489ed529f6507f34baa69afea6a2149f2",
+      "manifest_sha256": "049c33c8775b7ba5faac444419f345091fd4a8b104463ddcc06269e191b0ffd4",
+      "prev_hash": "7366688f5247f5a2de7432032d818817f41f38b1bcac49121e53b8328e4961cd",
+      "hash": "6fbdf79e84ecfce3abde395beeead279b4f3cc4efe7403c501f9e177d7de403c"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Tamsin Faeltputh",
+      "email": "tamsin.faeltputh@slotmeadow.example",
+      "signature_text": "Tamsin Faeltputh",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a7b5f0285f1fce7076b9f6b77cf507e489ed529f6507f34baa69afea6a2149f2",
+      "manifest_sha256": "049c33c8775b7ba5faac444419f345091fd4a8b104463ddcc06269e191b0ffd4",
+      "prev_hash": "6fbdf79e84ecfce3abde395beeead279b4f3cc4efe7403c501f9e177d7de403c",
+      "hash": "8e8b09a3a1e6d64821a165577deb85957e3f8d493aa2931c6f4dadcb5d42f529"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a7b5f0285f1fce7076b9f6b77cf507e489ed529f6507f34baa69afea6a2149f2",
+      "manifest_sha256": "049c33c8775b7ba5faac444419f345091fd4a8b104463ddcc06269e191b0ffd4",
+      "prev_hash": "8e8b09a3a1e6d64821a165577deb85957e3f8d493aa2931c6f4dadcb5d42f529",
+      "hash": "43489684c023eb959c4db23d67b9f4c9cb1b96292ca340c80b3bfdc968201f7c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e25c2d3205c0ac375316de9e2e537cb7969b459efcfcaffde05ecedb86b36b5e",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a7b5f0285f1fce7076b9f6b77cf507e489ed529f6507f34baa69afea6a2149f2",
+      "manifest_sha256": "049c33c8775b7ba5faac444419f345091fd4a8b104463ddcc06269e191b0ffd4",
+      "prev_hash": "43489684c023eb959c4db23d67b9f4c9cb1b96292ca340c80b3bfdc968201f7c",
+      "hash": "2166714a04a9b8cbdea5811ba3bfc5b5f41bb8ef79a141305c5b787acf117b83"
+    }
+  ]
+}

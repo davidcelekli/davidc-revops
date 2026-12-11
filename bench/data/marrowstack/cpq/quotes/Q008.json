@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "48 Example Road",
+    "billing_contact": "Kit Piantraesk",
+    "billing_email": "ap@caeltstia.example",
+    "company_number": "CN-42156",
+    "name": "Caeltstia",
+    "phone": "555-0134",
+    "po_number": "PO-4367",
+    "registered_address": "72 Example Road",
+    "tax_id": "EX-TAX-679479"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "5",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Caeltstia",
+  "signatories": [
+    {
+      "email": "kit.piantraesk@caeltstia.example",
+      "name": "Kit Piantraesk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "milo.weingran@marrowstack.example",
+      "name": "Milo Weingran",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Caeltstia only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MARR-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Marrowstack Cloud Inc.",
+    "seller_name": "Marrowstack Cloud",
+    "use_case": "Compliance for Caeltstia"
+  }
+}

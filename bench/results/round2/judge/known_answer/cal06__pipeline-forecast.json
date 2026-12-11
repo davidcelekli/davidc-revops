@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Forecast rows and win rates match forecast.csv and pipeline_summary.json.",
+   "quote": "| rep call | $689,470 | - | sum of each rep's latest call for the period |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Data is USD and $ is used.",
+   "quote": "Amounts are in USD (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Coverage columns are defined and match the numbers.",
+   "quote": "Open coverage = open pipeline / target. Won + open coverage = (won so far + open pipeline) / target."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholders found.",
+   "quote": "## Recommendation candidates"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Verdicts acknowledge tracking-signal flags; no contradictions found.",
+   "quote": "| Soren Bradrern | 6 | 97% | -3% | -5% to 0% | 2% | -6.0 (flag) | within the bias limit; calls run persistently low (tracking signal) |"
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The rep call that is below that rep's closed won is flagged.",
+   "quote": "Rep calls below their own closed won this quarter (stale or wrong calls): Soren Bradrern called $263,613 with $289,442 already won."
+  }
+ ]
+}

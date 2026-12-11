@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quaemark GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dace Zeivurn",
+      "email": "dace.zeivurn@quaemark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ivo Rovwias",
+      "email": "ivo.rovwias@ivorypike.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "46d5b03dc3be380c3fdd5581961d3cc340d8864fe9b0164bfaebd9db06731562",
+    "document.html": "5ff90493e4947d5140153b688f3002e947ac511ada5bd013547dafa40101a20b",
+    "document.pdf": "66e3b8452fb83cba39221cf95fb8911fbc0e145f02025486c638fd77a0d42b1a"
+  },
+  "replaced_characters": []
+}

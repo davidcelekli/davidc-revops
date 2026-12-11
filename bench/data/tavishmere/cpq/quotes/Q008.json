@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "22 Example Road",
+    "billing_contact": "Sable Kossbov",
+    "billing_email": "ap@laeford.example",
+    "company_number": "CN-73921",
+    "name": "Laeford SA",
+    "phone": "555-0146",
+    "po_number": "PO-5808",
+    "registered_address": "24 Example Road",
+    "tax_id": "EX-TAX-674437"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "5",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Laeford SA",
+  "signatories": [
+    {
+      "email": "sable.kossbov@laeford.example",
+      "name": "Sable Kossbov",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ines.preitraess@tavishmere.example",
+      "name": "Inès Preitraess",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "IE",
+    "entities_covered": "Laeford SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TAVI-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tavishmere Pay Inc.",
+    "seller_name": "Tavishmere Pay",
+    "use_case": "Operations for Laeford SA"
+  }
+}

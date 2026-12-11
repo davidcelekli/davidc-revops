@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Caeltstia",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Kit Piantraesk",
+      "email": "kit.piantraesk@caeltstia.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Milo Weingran",
+      "email": "milo.weingran@marrowstack.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "cf274b39745eff727cc0d784b71691b680d39f26fb1801ca4c423dc84d98b377",
+    "document.html": "1fcaf25d55ec3717ac9a0a815c98ee079ff7c2c7537a62b13ce4fb5fccf26d79",
+    "document.pdf": "549c1c2f1496a5af55a0f468e927f2ba737cb50c4f0b91177e1f1168e75188f8"
+  },
+  "replaced_characters": []
+}

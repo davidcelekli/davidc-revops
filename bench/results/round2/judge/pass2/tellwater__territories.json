@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Data checks, balance table and moves match balance_scorecard.csv, before_after.csv and moves.csv.",
+   "quote": "| Enterprise (indicative only) | 2 | $23,658,000 | 0.31 | 1.9 | 2 | rebalance | 0.163, 2 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Money is in $ and the report states USD.",
+   "quote": "- Amounts are in USD (from the config currency)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Labels such as potential vs mean, CV and hires follow the numbers (gap / per-hire add = 16, 24, 47, 185).",
+   "quote": "Target $4,529,000: **gap of $1,869,826**."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholders.",
+   "quote": "Apply moves at the start of a quarter, not mid-cycle."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Move counts (4 Enterprise + 1 SMB = 5, plus 1 roll-up) and band counts agree across sections.",
+   "quote": "Balance moves: **5** companies (2.0% of companies, 4.1% of potential)."
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "The capacity section leads by saying quotas cover only 0.65x of target before giving the hire counts.",
+   "quote": "**Quota check: quotas cover only 0.65x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

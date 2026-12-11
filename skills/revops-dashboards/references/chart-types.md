@@ -21,14 +21,14 @@ numbers stay right (means are re-divided, not averaged twice).
 | `funnel` | **step**, **value** | | 6×10 | FUNNEL |
 | `cohort` | **cohort**, **period**, **value**, total | cohort_label, period_label | 6×8 | COHORT (diagonal, monthly) |
 | `counter` | **value**, target | agg, delta_good (up/down), target_label, elapsed (0-1], period_label | 4×5 | COUNTER |
-| `bullet` | **value**, **target**, category, band_low, band_high | agg, limit, delta_good, target_label | 6×5 | CHART column, two series (approximation) |
-| `range` | **low**, **point**, **high**, category, target | limit, target_label | 6×5 | CHART column, three series (approximation) |
+| `bullet` | **value**, **target**, category, band_low, band_high | agg, limit, delta_good, target_label, value_label (the value column's table header) | 6×5 | CHART column, two series (approximation) |
+| `range` | **low**, **point**, **high**, category, target | limit, target_label, low_label, point_label, high_label (column names when low, point and high are different methods) | 6×5 | CHART column, three series (approximation) |
 | `table` | columns (names or `{field, label, format}`) | sort, limit | 6×14 | TABLE |
 | `text` | **text** (paragraphs, lists, **bold**, *italic*, `code`) | | 6×3 | text widget |
 | `kpi` | **value** (a number, or a column of `data`) | target or target_range [lo, hi], target_label, target_source, where, agg, x + spark, elapsed, period, period_label, source, explains, delta_good, value_labels, detail, missing | 2×5 | HTML only (text widget) |
 | `pacing` | **x** (date), **y** (amount) | period (column), current, tiers (CSV: period, tier, amount), target, x_label, y_label | 6×8 | HTML only (text widget) |
 | `arr_bridge` | period, start, new, expansion, contraction, churn, end (column names default to these) | tolerance (default 1) | 6×8 | CHART column per period (approximation) |
-| `journey` | milestones (CSV: account, milestone, date) or accounts (one row per account, milestone date columns) | account, time, channel, direction, subject, person, channels (lane order), default_account | 12×9 | HTML only (text widget) |
+| `journey` | milestones (CSV: account, milestone, date) or accounts (one row per account, milestone date columns) | account, time, channel, direction, subject, person, channels (lane order), default_account, deals (CSV: one row per deal) | 12×9 | HTML only (text widget) |
 | `stage_durations` | milestones or accounts, as for journey | account, time | 6×6 | HTML only (text widget) |
 
 ## Notes by type
@@ -107,12 +107,21 @@ numbers stay right (means are re-divided, not averaged twice).
   with no MQL), MQL to deal, open deal, customer. Zoom with the + and − buttons, ctrl or ⌘ + scroll or
   a pinch, and drag to pan; Reset shows the whole timeline. Hovering a dot shows its date, channel,
   direction, subject, person, deal, stage and the days since the last milestone; hovering a
-  milestone line shows the days since the previous one and the touchpoints in between. Milestones
+  milestone line shows the days since the previous one and the touchpoints in between. When the
+  milestones file has an `opportunity_id` column and a milestone's deal differs from the deal of the
+  last earlier milestone that has one (an account's first deal lost, a later one won; a milestone
+  with no deal in between doesn't hide it), that gap is not one deal's cycle: the hover names both
+  deals and adds a "this deal" line with the milestone's own deal gap: its created-to-close
+  days from the `deals` file (`opportunity_id`, `created`, `days_created_to_close`) for a close,
+  expansion or renewal, else the days since an earlier milestone of the same deal, else the days
+  since that deal opened. The card's summary line names the two deals of any such gap too ("40 from
+  deal to close (N1 to N2)"). Milestones
   dated after `as_of` are left off with a note. Column names from common CRM exports are recognised:
   HubSpot lifecycle dates (`hs_lifecyclestage_marketingqualifiedlead_date`,
   `hs_lifecyclestage_customer_date`), Salesforce `CreatedDate`, `CloseDate` and `IsWon`; the
   earliest touch stands in for a missing first-touch date. revops-deal-journeys'
-  `timeline_touchpoints.csv` and `timeline_milestones.csv` read as they are.
+  `timeline_touchpoints.csv`, `timeline_milestones.csv` and `timeline_deals.csv` (as `deals`) read
+  as they are; the deal-journeys preset wires all three.
 - **stage_durations.** Median days from first touch to MQL, MQL to deal created and deal created
   to close, across the accounts that reached both milestones (each count is in the note). Drawn
   as a ranked hbar.
@@ -140,7 +149,7 @@ Story order per preset (a section with no data drops out; its claim never invent
 |---|---|---|---|---|---|
 | pipeline | bookings pacing, forecast range (with the simulated P10-P90 rows) | pipeline movement, coverage | stuck deals, rep forecast bias (offending reps highlighted) | the 10 riskiest deals | stage funnel, pipeline by source, where we lose, time to win, win rate by source (with intervals), win rates table, not assessed |
 | deal desk | discount bands, discount by segment | discount by rep, leakage waterfall | approval gaps, billing exceptions (double billing on its own bar) | the 10 largest under-approved deals | all billing exceptions, price realization by quarter, realization by segment and rep |
-| territories | each rep against peer mean (top 12, outside the band highlighted) | what the moves fix: before and after, spread by group | | the moves to approve | scorecard, segment options (with win rate and churn per group, n and interval), win rate on the primary cut |
+| territories | each rep against peer mean (top 12, outside the band highlighted; likely house owners the run left out of balancing are not drawn) | what the moves fix: before and after, spread by group | | the moves to approve | scorecard, segment options (with win rate and churn per group, n and interval), win rate on the primary cut |
 | ICP | prospects by tier, fit scores | strongest attributes (IV), retention by tier (with intervals) | enrichment gaps | the top 10 Tier 1 prospects | back-test, existing customers (expansion), expected-value order, lost reasons that set a segment apart, not assessed |
 | data audit | score by dimension and top issues, one section | | fix plan, duplicate groups | the first 10 fixes | merges, every issue (with fingerprint), reviewed earlier, not assessed |
 | call notes | changes by status, updates by field | | objections, call outcomes | the recommendations to check | held-back reasons, lines that read like instructions, not assessed |

@@ -218,6 +218,14 @@ class Flow(unittest.TestCase):
         asks = load(os.path.join(self.out, "asks.json"))["asks"]
         self.assertFalse(any(a["call"] == "01-harbor-pike" and a["field"] == "champion" for a in asks))
 
+    def test_closing_section_speaks_to_the_reader(self):
+        """The report ends with what the reader does next, not steps addressed to an agent."""
+        tail = self.report.split("## To write these to the CRM", 1)[1]
+        self.assertNotIn("Show the user", tail)
+        self.assertNotIn("--execute", tail)
+        self.assertIn("Review each change", tail)
+        self.assertIn("rollback", tail)
+
     def test_examples_match_a_fresh_run(self):
         """examples/call-notes is this run, so the published output is what the script produces."""
         for name in ("report.md", "recommendations.csv", "changes.proposed.json", "objections.csv", "call_outcomes.json"):
@@ -745,6 +753,8 @@ class ClosedRecords(unittest.TestCase):
         changes, report, summary = self.recommend("OPP-1007")
         self.assertEqual(changes, [])
         self.assertIn("record is Closed Won", report)
+        self.assertNotIn("--allow-closed", report)   # the reader isn't running the script
+        self.assertIn("unless you ask to reopen it", report)
         self.assertGreaterEqual(summary["counts"]["held_back"], 3)
 
     def test_closed_lost_record_is_held_back(self):
@@ -794,6 +804,106 @@ class ClosedRecords(unittest.TestCase):
         changes, report, _ = self.recommend("X1", records=records, cfg=cfg)
         self.assertIn("amount", {c["field"] for c in changes})
         self.assertIn("closed-state check unavailable", report)
+
+    def test_call_with_only_held_back_values_does_not_say_it_states_none(self):
+        """A closed record whose call states a stage: the stage is held back, so the call did state a field."""
+        self.NOTE = "We agreed to move to negotiation.\n"
+        changes, report, _ = self.recommend("OPP-1007")
+        self.assertEqual(changes, [])
+        self.assertIn("record is Closed Won", report)
+        self.assertNotIn("The call states none of the fields.", report)
+        self.assertIn("No change is recommended from this call", report)
+
+    def test_call_that_states_nothing_still_says_so(self):
+        self.NOTE = "We talked about the weather and their offsite.\n"
+        _, report, _ = self.recommend("OPP-1009")
+        self.assertIn("The call states none of the fields.", report)
+
+
+class AmountCurrency(unittest.TestCase):
+    """report.md shows an amount with the currency the call names; the CSV and the changes keep the plain number."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp)
+        self.cfg = os.path.join(EXAMPLES, "prep", "config.proposed.json")
+
+    def recommend(self, note, record_id="OPP-1009", proposals=None):
+        folder = os.path.join(self.tmp, "calls")
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, "a.txt"), "w", encoding="utf-8") as fh:
+            fh.write(f"record_id: {record_id}\ncall_date: 2026-11-18\n\n" + note)
+        out = os.path.join(self.tmp, "out")
+        extra = []
+        if proposals is not None:
+            p = os.path.join(self.tmp, "proposals.json")
+            with open(p, "w", encoding="utf-8") as fh:
+                json.dump(proposals, fh)
+            extra = ["--proposals", p]
+        code, res = run("--calls", folder, "--records", RECORDS, "--config", self.cfg, "--out", out, *extra)
+        self.assertEqual(code, 0, res)
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            report = fh.read()
+        rows = list(csv.DictReader(open(os.path.join(out, "recommendations.csv"), encoding="utf-8")))
+        return report, rows, load(os.path.join(out, "changes.proposed.json"))["changes"]
+
+    def amount_line(self, report):
+        return next(line for line in report.splitlines() if line.startswith("| Amount"))
+
+    def test_prefixed_dollar_from_the_quote_is_shown_on_both_amounts(self):
+        report, rows, changes = self.recommend("That takes it to CA$48,000 a year.\n")
+        line = self.amount_line(report)
+        self.assertIn("| CA$55,000 | CA$48,000 |", line)
+        self.assertIn("currency the call names", report)
+        amount = next(r for r in rows if r["field"] == "amount")
+        self.assertEqual(amount["recommended"], "48000")
+        self.assertEqual(amount["current"], "55000")
+        self.assertEqual(next(c for c in changes if c["field"] == "amount")["after"], 48000)
+
+    def test_sign_before_a_bare_figure_is_shown(self):
+        report, _, _ = self.recommend("They want the wider rollout, which takes it to £48,000 a year.\n")
+        self.assertIn("| £55,000 | £48,000 |", self.amount_line(report))
+
+    def test_agent_proposal_keeps_the_quotes_currency(self):
+        note = "Yearly, we can do ¥48,000 on a two-year term.\n"
+        _, rows, _ = self.recommend(note)
+        self.assertFalse([r for r in rows if r["field"] == "amount"])   # the rules alone don't read it
+        props = {"proposals": [{"call": "a", "field": "amount", "value": 48000,
+                                "quote": "Yearly, we can do ¥48,000 on a two-year term."}]}
+        report, rows, _ = self.recommend(note, proposals=props)
+        self.assertEqual(next(r for r in rows if r["field"] == "amount")["by"], "agent")
+        self.assertIn("| ¥55,000 | ¥48,000 |", self.amount_line(report))
+
+    def test_no_currency_in_the_quote_leaves_the_amount_plain(self):
+        report, _, _ = self.recommend("That takes it to 48k annual.\n")
+        line = self.amount_line(report)
+        self.assertIn("| 55,000 | 48,000 |", line)
+        self.assertNotIn("currency the call names", report)
+
+    def test_held_back_amount_keeps_its_currency(self):
+        report, _, changes = self.recommend("That takes it to CA$48,000 a year.\n", record_id="OPP-1007")
+        self.assertEqual(changes, [])
+        self.assertIn("Amount (yearly) “CA$48,000”", report)
+
+    def test_only_the_figures_own_currency_is_read(self):
+        self.assertEqual(cn.quote_currency("ARR 48,000 a year", 48000), "")
+        self.assertEqual(cn.quote_currency("CAD 3,900 a year", 3900), "CAD ")
+        self.assertEqual(cn.quote_currency("from $30k to €55k", 55000), "€")
+        self.assertEqual(cn.quote_currency("$48k or £48k, not decided", 48000), "")
+
+    def test_crm_decimals_are_grouped(self):
+        records = os.path.join(self.tmp, "records.csv")
+        with open(RECORDS, encoding="utf-8") as fh, open(records, "w", encoding="utf-8") as out:
+            out.write(fh.read().replace("Discovery,2027-03-31,55000,", "Discovery,2027-03-31,3214.84,"))
+        folder = os.path.join(self.tmp, "calls")
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, "a.txt"), "w", encoding="utf-8") as fh:
+            fh.write("record_id: OPP-1009\ncall_date: 2026-11-18\n\nThat takes it to CA$3,900 a year.\n")
+        out = os.path.join(self.tmp, "out-dec")
+        code, res = run("--calls", folder, "--records", records, "--config", self.cfg, "--out", out)
+        self.assertEqual(code, 0, res)
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            self.assertIn("| CA$3,214.84 | CA$3,900 |", self.amount_line(fh.read()))
 
 
 class OutcomesAndObjections(unittest.TestCase):

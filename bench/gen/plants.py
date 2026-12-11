@@ -1552,16 +1552,10 @@ def tr_in_band_decoy(c, rng, entry):
         if rep is None:
             continue
         th, src = T["tr_band"]
-        # the skill's peer mean counts every active rep of the segment, ramping reps included (method.md §4).
-        # The placement against the ramped reps is kept when it is also in band against that group (so worlds
-        # where it already was do not change); otherwise the decoy is placed and measured against that group.
+        # the skill's peer mean counts every active rep of the segment, ramping reps included (method.md §4), so
+        # the decoy is placed and measured against that group
         peers = sorted([r for r in reps if r["segment"] == seg and day(r["hire_date"]) <= c.asof], key=lambda r: r["id"])
-        target = sum(book[r["id"]] for r in g if r["id"] != rep["id"]) / (len(g) - 1) * 1.05
-        full_mean = (sum(book[r["id"]] for r in peers if r["id"] != rep["id"]) + target) / len(peers)
-        if abs(target / full_mean - 1) < th:
-            peers = g
-        else:
-            target = sum(book[r["id"]] for r in peers if r["id"] != rep["id"]) / (len(peers) - 1) * 1.05
+        target = sum(book[r["id"]] for r in peers if r["id"] != rep["id"]) / (len(peers) - 1) * 1.05
         mine = [a for a in c.w["accounts"] if a["owner_id"] == rep["id"] and a["duplicate_of"] is None]
         f = target / book[rep["id"]]
         for a in mine:

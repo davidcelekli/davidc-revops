@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Gaport LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yves Wiskteiv",
+      "email": "yves.wiskteiv@gaport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Calla Mexgrei",
+      "email": "calla.mexgrei@nettlebank.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "1248b6822d08078c21334c9b3e06ab41657828de4e4d03f691d583f6613ee41f",
+    "document.html": "077579c10390eb413b1255d62528f66da07c0d9d0ac4b30f50a55d44ad5f9524",
+    "document.pdf": "92a2a6ff39bcb2df684f784ef425ecc66272b5f7f5d8e930108474c51d11bb0e"
+  },
+  "replaced_characters": []
+}

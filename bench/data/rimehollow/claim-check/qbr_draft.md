@@ -8,7 +8,7 @@
 
 2027-Q1 bookings closed at $47.83M.
 
-The 2027-Q2 bookings target is $25.21M.
+The 2027-Q2 bookings target is $25.19M.
 
 Open pipeline closing in 2027-Q2 stands at $3.98M.
 

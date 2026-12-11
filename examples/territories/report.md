@@ -9,6 +9,7 @@ Data as of 2026-12-01. 538 companies (563 accounts) across 22 active reps. Balan
 - Rows read: 569. Duplicates removed: 3 repeated IDs, 3 repeated domains (T0564 merged into T0393, T0565 merged into T0214, T0566 merged into T0204; history and locks follow the kept ID). Subsidiaries sharing a parent's domain are kept.
 - Companies with subsidiaries: 18. Parent ID not in the file: 0; parent loops: 0.
 - Potential: 488 accounts supplied, 75 from a headcount proxy (labelled per account), 0 not assessed.
+- No currency stated (no currency column, currency sign or currency given for the run): amounts are shown with $.
 - Locks applied: 1 accounts (locks file and `locked` column).
 - History: 1517 closed deals, 29 churned companies; 0 rows match no account.
 - Field coverage: parent_id 4%, employees 100%, revenue 100%, country 100%, state 100%, zip 59%, industry 100%, sub_industry 100%, naics 100%, use_case 71%, company_type 66%, funding_stage 100%, pipeline 100%, arr 100%, fit_score 100%, potential 87%, engagement 100%.
@@ -66,7 +67,7 @@ Pipeline / quota outside 3-5x [practitioner]: R12 5.39x, R01 1.46x, R06 2.82x, R
 
 - Balance moves: **8** companies (1.5% of companies, 1.7% of potential). Budget: 10% of companies or 10% of potential per peer group [pack default]. A company only moves from a rep above the peer mean to one below it, and never to a ramping rep already at or above their ramp-adjusted share.
 - Roll-up moves (subsidiary to parent's rep): 3. Held until an open deal closes: 1.
-- Locked and never moved: open pipeline, accounts locked in the file, and customers with ARR of $50,000+ and high engagement. Moved customers of that size get a handover note [research, adapted: Zoltners and Lorimer found large accounts lost sales after reassignment unless a handover was run].
+- Locked and never moved: open pipeline, accounts locked in the file, and customers with ARR of $50,000 or more and high engagement. Moved customers of that size get a handover note [research, adapted: Zoltners and Lorimer found large accounts lost sales after reassignment unless a handover was run].
 - Where each group stopped: Enterprise: thresholds met; Mid-market: thresholds met; Startups: thresholds met.
 
 - move T0540 (Toryarstack Europe) R02 → R06: subsidiary of T0123; one owner per company, so it goes to the parent's rep.
@@ -87,14 +88,14 @@ Per rep before and after: `before_after.csv`. Apply moves at the start of a quar
 ## Capacity
 
 - Capacity for the next 12 months: **$29,429,650** = quota × attainment (94%, trailing 12 months, median of ramped reps) × ramp (6.2-month linear ramp [research firm: Bridge Group average; linear is a pack default]), for 22 active reps with a quota.
-- Attrition: no attrition assumed. Set `rep_attrition_pct` to your own trailing rep attrition (a user input; the pack sets no default rate).
+- Attrition: no attrition assumed. Supply your own trailing rep attrition rate to add backfills (the pack sets no default rate).
 - Target $30,000,000: **gap of $570,350**.
   - Hires starting at the beginning of the plan year: 1 (each adds about $834,190 this year).
   - Hires starting at the beginning of Q2: 2 (each adds about $553,112 this year).
   - Hires starting at the beginning of Q3: 3 (each adds about $273,029 this year).
   - Hires starting at the beginning of Q4: 9 (each adds about $69,128 this year).
   - Hires after Q2 add little this year: plan them for next year's number [practitioner].
-- Quota assigned vs target: 1.05x (sum of active reps' quotas ÷ target; shown, not tested).
+- Quota assigned vs target: 1.05x (sum of active reps' quotas ÷ target; under 0.8x it leads this section [pack default]).
 - Median quota-to-OTE: 4.62x.
 - Median quota $1,200,000. Reference only (Bridge Group 2026): 48% of reps reach quota; median SaaS quota $875K; average ramp 6.2 months.
 - Trailing 12-month bookings and attainment per rep (also in `balance_scorecard.csv`): R01 $1,439,600 (120%), R02 $731,100 (61%), R03 $1,714,100 (143%), R04 $1,126,300 (94%), R05 $1,737,900 (145%), R06 $1,177,100 (98%), R07 $1,023,400 (85%), R08 $1,959,400 (163%), R09 $549,900 (46%), R10 $1,097,300 (91%), R11 $4,390,200 (157%), R12 $2,901,600 (104%), R13 $3,502,700 (125%), R14 $2,280,000 (81%), R15 $2,028,600 (72%), R16 $4,225,500 (151%), R17 $462,200 (103%), R18 $257,800 (57%), R19 $379,300 (84%), R20 $413,100 (92%), R21 $202,900 (45%), R22 $252,200 (56%).
@@ -105,11 +106,12 @@ Per rep before and after: `before_after.csv`. Apply moves at the start of a quar
 - Leaving reps: R23 with 10 companies. Choose: split now, hold for the backfill, or move strategic accounts now.
 - Unowned: 6 companies have no owner today. Rule: no active account unowned for more than a week.
 - Split companies: 3. Rule: subsidiaries go to the parent's rep.
-- Split credit, escalation path and the full template: `references/rules-of-engagement.md`.
+- Split credit, to agree before the year starts: 80/20 (the owner 80%, the supporting rep 20%), 50/50 for genuinely shared deals, or a set share each for the rep who sourced the deal and the rep who closed it.
+- Escalation: reps talk first; then the manager or RevOps; then the sales leader, whose decision is final, within a set number of business days.
 
 ## Recommendation candidates
 
-The agent turns these into the final recommendations (see SKILL.md).
+Proposed actions, each with why, how to measure it and an owner. Items marked **(decision for you)** need your call before anything changes.
 
 - **this week:** Move 3 subsidiaries to their parent's rep; hold 1 until their open deal closes. Why: 3 companies are split across reps; one company should have one owner. Measure: companies with more than one owner. Owner: RevOps. Effort: S.
 - **this week:** Decide how to cover the books of reps marked inactive (R23): split now, hold for the backfill, or move strategic accounts now **(decision for you)**. Why: 10 companies sit with reps who are leaving. Measure: days any active account goes without an owner. Owner: sales leader. Effort: S.

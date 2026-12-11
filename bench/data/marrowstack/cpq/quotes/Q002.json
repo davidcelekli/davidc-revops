@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "68 Example Road",
+    "billing_contact": "Wren Prathbraen",
+    "billing_email": "ap@tosloft.example",
+    "company_number": "CN-41733",
+    "name": "Tosloft",
+    "phone": "555-0180",
+    "po_number": "PO-8356",
+    "registered_address": "21 Example Road",
+    "tax_id": "EX-TAX-843336"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "14",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Tosloft",
+  "signatories": [
+    {
+      "email": "wren.prathbraen@tosloft.example",
+      "name": "Wren Prathbraen",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "calla.caellial@marrowstack.example",
+      "name": "Calla Caellial",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Tosloft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MARR-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Marrowstack Cloud Inc.",
+    "seller_name": "Marrowstack Cloud",
+    "use_case": "Automation for Tosloft"
+  }
+}

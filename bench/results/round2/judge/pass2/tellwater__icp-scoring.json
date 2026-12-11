@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Data check counts, attribute IVs and tier counts match icp_model.json and scored_prospects.csv.",
+   "quote": "- Tier 1: 9"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are in USD with $ throughout.",
+   "quote": "- Amounts are in USD (from the config)."
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "\"Lost or churned for fit\" shows 0% in every tier (fit_failures 0), but the report lists 27 partial-fit losses and 5 partial-fit churns, and \"Win rate (fit losses only)\" does count fit losses. The two columns use different meanings of a fit loss.",
+   "quote": "| Tier | Records | Win rate (all) | Win rate (fit losses only) | Retention | Lost or churned for fit |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions or SKILL.md notes; config hints are user-facing.",
+   "quote": "*Generated from your files.*"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Tier 1 fit-only win rate 62% vs 31% raw implies about 5 fit-related losses, yet the same row says 0% were lost or churned for fit; the report also lists lost:partial_fit 27.",
+   "quote": "| Tier 1 | 26 | 31% | 62% | 75% | 0% |"
+  }
+ ]
+}

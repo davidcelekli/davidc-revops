@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Data checks and balance figures (270 rows, 262 accounts, 261 companies, peer means/CV/max-min, capacity and gap) match territories_summary.json.",
+   "quote": "| SMB (indicative only) | 4 | CAD 4,996,125 | 0.565 | 9.54 | 2 | rebalance | 0.478, 2 |"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Data is in CAD, but a money figure is given in USD.",
+   "quote": "median SaaS quota USD 875K, a US figure, not converted"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Balance table headings (Mean, CV, Max / min, Outside band) and capacity lines describe the numbers shown; hire counts follow gap / per-hire contribution.",
+   "quote": "| Peer group | Reps | Mean | CV | Max / min | Outside band | Verdict | After moves: CV, outside band |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "report.md contains a note about the agent and SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Move counts (7 Mid-market + 13 SMB = 20), stop reasons and hire arithmetic agree across sections; no contradiction found.",
+   "quote": "- Balance moves: **20** companies (7.7% of companies, 2.7% of potential)."
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "fail",
+   "reason": "Recommends hiring 14 (or 20) reps onto a team of 8 active reps, while the report says quotas sum to 0.96x of target, i.e. not well short of it.",
+   "quote": "Hire 14 reps starting at the beginning of the plan year (or 20 if they start at the beginning of Q2) **(decision for you)**."
+  }
+ ]
+}

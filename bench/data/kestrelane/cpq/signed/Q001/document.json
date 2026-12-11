@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Cyrkhub",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bryn Carkfa",
+      "email": "bryn.carkfa@cyrkhub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Calla Gysbraelt",
+      "email": "calla.gysbraelt@kestrelane.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "fbf335a1ff605596886e45daa86d2d904e622a9e546e4432014d17040cec2df5",
+    "document.html": "096a322d47c0a8f0c4862c5817a7567fd268e2b7bb59514ed5230f3f88883a9f",
+    "document.pdf": "be7e99e3c45328f5bd1b0505c5653d3ffb6f2c14e3ae3e809fc68e70cf547592"
+  },
+  "replaced_characters": []
+}

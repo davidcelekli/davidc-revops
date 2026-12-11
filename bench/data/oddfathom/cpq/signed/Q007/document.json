@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Lenel Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Keld Lumdrult",
+      "email": "keld.lumdrult@lenel.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hana Gruvtraern",
+      "email": "hana.gruvtraern@oddfathom.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "177fedb328763f463c158ad7db7e8180ae87470c46879cb4e756e6af74f05e01",
+    "document.html": "e27ac10c877205dd18aa79b80f7c93496fcd8c0f0f1d456ffd75ec5eb35b0e05",
+    "document.pdf": "22ddb8a530f77629dcdc8f1e7f3fce0995c6b5f9ab8789c65b372db7de221d04"
+  },
+  "replaced_characters": []
+}

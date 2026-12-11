@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Cuvgrove SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yves Zaemoun",
+      "email": "yves.zaemoun@cuvgrove.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sable Rideth",
+      "email": "sable.rideth@marrowstack.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "e4b2c796d272e3ba6bdd54acf0e4354ef781fdbe89f6f2c13dea6eb56ce2a617",
+    "document.html": "b11e08b3d6c980d984a79fa64bff01ad4d5219334031e5255b42719976442f1d",
+    "document.pdf": "f0f69725e81b035971c03694b7f50e77c21be07628300bbc1ee2847c20190c3e"
+  },
+  "replaced_characters": []
+}

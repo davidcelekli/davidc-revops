@@ -1,5 +1,6 @@
 #!/usr/bin/env python3.11
 """Optional, non-gating: write a gradia enterprise-twin.v1 spec from one bench world.
+Credit: Gradia (https://www.gradiahq.com), an independent AI research lab; its evaluation harness is called by path, no code copied.
 
     python3.11 bench/twin_export.py --world bench/worlds/<slug>/world.json --out <fresh>.json
 

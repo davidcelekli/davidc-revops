@@ -1,0 +1,532 @@
+﻿RECORD ID, Deal Name ,Associated_Company_ID,Deal owner:,DEAL STAGE, Amount ,Close_Date,Create Date:,LAST ACTIVITY DATE, Last modified date ,Stage_entered_date,Next step:,NEXT STEP DATE, Is closed ,Is_won,Probability:,PUSH COUNT, Loss reason 
+O000001,Truhub Inc - renewal,A00016,Ulla Ceta,Closed Lost,9679.2,2022-01-21,2022-01-01,2022-01-18,2022-01-21,2022-01-21,,,true,false,0,0,No budget
+O000002,Prandhub Oy - renewal,A00017,Vida Bryrnfa,Closed Lost,11100,2022-02-08,2022-01-01,2022-01-24,2022-02-08,2022-02-08,,,true,false,0,1,Champion left
+O000003,Harnpoint - renewal,A00018,Vida Bryrnfa,Closed Lost,10234.2,2022-03-01,2022-01-01,2022-01-26,2022-03-01,2022-03-01,,,true,false,0,0,Missing feature
+O000004,Tournmark Inc - renewal,A00028,Vida Bryrnfa,Closed Lost,11100,2022-02-12,2022-01-01,2022-01-01,2022-02-12,2022-02-12,,,true,false,0,1,Price
+O000005,Quenbrous LLC - renewal,A00034,Vida Bryrnfa,Closed Lost,22206.06,2022-01-29,2022-01-01,2022-01-06,2022-01-29,2022-01-29,,,true,false,0,1,Timing
+O000006,Wiarkfield - renewal,A00035,Vida Bryrnfa,Closed Won,46752.3,2022-02-06,2022-01-01,2022-01-19,2022-02-06,2022-02-06,,,true,true,100,1,
+O000007,Messgrusk Ltd - renewal,A00040,Vida Bryrnfa,Closed Won,8635.8,2022-02-15,2022-01-01,2022-01-05,2022-02-15,2022-02-15,,,true,true,100,1,
+O000008,Drisford - renewal,A00044,Vida Bryrnfa,Closed Lost,10467.3,2022-01-22,2022-01-01,2022-01-04,2022-01-22,2022-01-22,,,true,false,0,0,Timing
+O000009,Truwell GmbH - renewal,A00046,Vida Bryrnfa,Closed Won,9568.2,2022-04-02,2022-01-01,2022-01-18,2022-04-02,2022-04-02,,,true,true,100,2,
+O000010,Bramark - expansion,A00021,Greer Kuskdour,Closed Won,1920,2022-04-01,2022-01-14,2022-02-11,2022-04-01,2022-04-01,,,true,true,100,0,
+O000011,Zybase Inc - new,A00049,Rafe Privvo,Closed Lost,126168.9,2022-04-29,2022-01-24,2022-03-16,2022-04-29,2022-04-29,,,true,false,0,1,Champion left
+O000012,Drogrouth LLC - new,A00050,Cass Ziskthu,Closed Won,9768,2022-04-06,2022-01-26,2022-02-02,2022-04-06,2022-04-06,,,true,true,100,0,
+O000013,Rigon Pty Ltd - new,A00051,Ulla Ceta,Closed Won,29940,2022-03-30,2022-01-30,2022-03-11,2022-03-30,2022-03-30,,,true,true,100,0,
+O000014,Jiamark - renewal,A00001,Vida Bryrnfa,Closed Won,148020,2022-04-01,2022-01-30,2022-01-31,2022-04-01,2022-04-01,,,true,true,100,0,
+O000015,Gaemmia SA - renewal,A00011,Rafe Privvo,Closed Lost,59220,2022-03-01,2022-01-30,2022-03-01,2022-03-01,2022-03-01,,,true,false,0,1,Champion left
+O000016,Sishem GmbH - renewal,A00023,Wilf Burnquiss,Closed Won,9801.3,2022-07-21,2022-01-30,2022-07-21,2022-07-21,2022-07-21,,,true,true,100,0,
+O000017,Zumtheth GmbH - renewal,A00039,Vida Bryrnfa,Closed Won,8225.1,2022-07-11,2022-01-30,2022-02-03,2022-07-11,2022-07-11,,,true,true,100,0,
+O000018,Bufield Ltd - renewal,A00045,Vida Bryrnfa,Closed Won,52270.92,2022-03-27,2022-01-30,2022-02-04,2022-03-27,2022-03-27,,,true,true,100,1,
+O000019,Jesbase - new,A00052,Jory Tryrntreirn,Closed Lost,45721.5,2022-03-01,2022-02-04,2022-02-09,2022-03-01,2022-03-01,,,true,false,0,1,Missing feature
+O000020,Migrove Inc - new,A00053,Xan Dosthisk,Closed Lost,11100,2022-02-27,2022-02-05,2022-02-23,2022-02-27,2022-02-27,,,true,false,0,1,Missing feature
+O000021,Braskfield - expansion,A00027,Vida Bryrnfa,Closed Lost,42856.32,2022-03-16,2022-02-10,2022-02-12,2022-03-16,2022-03-16,,,true,false,0,1,No budget
+O000022,Feport - new,A00054,Wilf Burnquiss,Closed Lost,11100,2022-03-14,2022-02-24,2022-02-26,2022-03-14,2022-03-14,,,true,false,0,1,Price
+O000023,Quussmoum - renewal,A00007,Jory Tryrntreirn,Closed Won,47074.5,2022-07-07,2022-03-02,2022-06-09,2022-07-07,2022-07-07,,,true,true,100,0,
+O000024,Bramark - renewal,A00021,Greer Kuskdour,Closed Won,11100,2022-07-12,2022-03-02,2022-03-25,2022-07-12,2022-07-12,,,true,true,100,2,
+O000025,Pruvbase - renewal,A00025,Vida Bryrnfa,Closed Won,9435,2022-07-04,2022-03-02,2022-05-22,2022-07-04,2022-07-04,,,true,true,100,2,
+O000026,Tassstack AG - renewal,A00029,Vida Bryrnfa,Closed Won,10189.8,2022-07-07,2022-03-02,2022-04-11,2022-07-07,2022-07-07,,,true,true,100,1,
+O000027,Faerkworks Oy - renewal,A00037,Vida Bryrnfa,Closed Won,21420,2022-07-10,2022-03-02,2022-04-26,2022-07-10,2022-07-10,,,true,true,100,0,
+O000028,Rytei Pty Ltd - renewal,A00038,Hollis Jiassje,Closed Won,47739.78,2022-07-05,2022-03-02,2022-04-09,2022-07-05,2022-07-05,,,true,true,100,2,
+O000029,Tholli - renewal,A00048,Ulla Ceta,Closed Won,42309.9,2022-07-09,2022-03-02,2022-04-01,2022-07-09,2022-07-09,,,true,true,100,0,
+O000030,Vapoint - new,A00055,Jory Tryrntreirn,Closed Lost,48626.28,2022-06-01,2022-03-03,2022-03-05,2022-06-01,2022-06-01,,,true,false,0,1,No budget
+O000031,Tassstack AG - expansion,A00029,Vida Bryrnfa,Closed Won,2420.88,2022-03-22,2022-03-08,2022-03-10,2022-03-22,2022-03-22,,,true,true,100,0,
+O000032,Gaxpoint SA - new,A00056,Hollis Jiassje,Closed Lost,24629.58,2022-04-21,2022-03-09,2022-03-13,2022-04-21,2022-04-21,,,true,false,0,1,Champion left
+O000033,Thebu - new,A00057,Wilf Burnquiss,Closed Lost,11100,2022-03-28,2022-03-17,2022-03-19,2022-03-28,2022-03-28,,,true,false,0,1,Price
+O000034,Troubriv - new,A00058,Cass Ziskthu,Closed Lost,9213,2022-04-23,2022-03-21,2022-04-08,2022-04-23,2022-04-23,,,true,false,0,1,No decision
+O000035,Ziagrove AG - new,A00059,Ulla Ceta,Closed Lost,29220,2022-05-23,2022-03-21,2022-03-22,2022-05-23,2022-05-23,,,true,false,0,0,Timing
+O000036,Troulei - new,A00060,Wilf Burnquiss,Closed Won,11319.12,2022-07-12,2022-03-29,2022-06-20,2022-07-12,2022-07-12,,,true,true,100,0,
+O000037,Messgrusk Ltd - expansion,A00040,Vida Bryrnfa,Closed Lost,3061.8,2022-04-26,2022-03-31,2022-04-04,2022-04-26,2022-04-26,,,true,false,0,0,Champion left
+O000038,Koworks - renewal,A00006,Vida Bryrnfa,Closed Won,111060,2022-07-05,2022-04-01,2022-04-13,2022-07-05,2022-07-05,,,true,true,100,1,
+O000039,Stundcraft - renewal,A00008,Vida Bryrnfa,Closed Lost,10638.54,2022-05-01,2022-04-01,2022-04-11,2022-05-01,2022-05-01,,,true,false,0,1,Price
+O000040,Sendei - renewal,A00009,Vida Bryrnfa,Closed Lost,11100,2022-04-27,2022-04-01,2022-04-25,2022-04-27,2022-04-27,,,true,false,0,0,Competitor
+O000041,Fypoint AG - renewal,A00026,Vida Bryrnfa,Closed Won,33838.02,2022-07-05,2022-04-01,2022-04-26,2022-07-05,2022-07-05,,,true,true,100,0,
+O000042,Semere SA - renewal,A00041,Vida Bryrnfa,Closed Won,36112.2,2022-07-06,2022-04-01,2022-04-11,2022-07-06,2022-07-06,,,true,true,100,1,
+O000043,Hiaskwell Ltd - new,A00061,Xan Dosthisk,Closed Lost,9890.1,2022-05-14,2022-04-08,2022-04-09,2022-05-14,2022-05-14,,,true,false,0,0,Price
+O000044,Stovi LLC - new,A00062,Xan Dosthisk,Closed Lost,9856.8,2022-05-11,2022-04-10,2022-04-26,2022-05-11,2022-05-11,,,true,false,0,0,No budget
+O000045,Wuthbase - new,A00063,Rafe Privvo,Closed Lost,131491.8,2022-06-17,2022-04-13,2022-05-01,2022-06-17,2022-06-17,,,true,false,0,0,Timing
+O000046,Ziaku Pty Ltd - new,A00064,Greer Kuskdour,Closed Lost,10400.7,2022-05-13,2022-04-14,2022-04-28,2022-05-13,2022-05-13,,,true,false,0,1,No decision
+O000047,Quycraft Pty Ltd - expansion,A00033,Vida Bryrnfa,Closed Won,12736.08,2022-07-18,2022-04-16,2022-04-18,2022-07-18,2022-07-18,,,true,true,100,2,
+O000048,Truwell GmbH - expansion,A00046,Vida Bryrnfa,Closed Lost,3240,2022-05-07,2022-04-20,2022-04-28,2022-05-07,2022-05-07,,,true,false,0,0,No budget
+O000049,Laefield - new,A00065,Rafe Privvo,Closed Won,151434,2022-08-20,2022-04-26,2022-05-02,2022-08-20,2022-08-20,,,true,true,100,1,
+O000050,Niandport Pty Ltd - expansion,A00010,Vida Bryrnfa,Closed Won,4026.24,2022-07-21,2022-05-01,2022-05-10,2022-07-21,2022-07-21,,,true,true,100,2,
+O000051,Draeltworks - renewal,A00012,Vida Bryrnfa,Closed Won,182952.9,2022-08-05,2022-05-02,2022-06-05,2022-08-05,2022-08-05,,,true,true,100,1,
+O000052,Thasgrove LLC - renewal,A00013,Wilf Burnquiss,Closed Lost,11100,2022-06-02,2022-05-02,2022-05-04,2022-06-02,2022-06-02,,,true,false,0,1,Champion left
+O000053,Fourngrove LLC - renewal,A00036,Vida Bryrnfa,Closed Won,98580,2022-07-16,2022-05-02,2022-05-05,2022-07-16,2022-07-16,,,true,true,100,1,
+O000054,Dressmere - new,A00066,Cass Ziskthu,Closed Lost,9812.4,2022-05-23,2022-05-05,2022-05-07,2022-05-23,2022-05-23,,,true,false,0,0,Price
+O000055,Purndiam Inc - new,A00067,Cass Ziskthu,Closed Won,9801.3,2022-08-03,2022-05-07,2022-05-18,2022-08-03,2022-08-03,,,true,true,100,0,
+O000056,Treivale AG - new,A00068,Yuki Cinwiass,Closed Lost,45675.24,2022-06-25,2022-05-10,2022-05-12,2022-06-25,2022-06-25,,,true,false,0,1,Competitor
+O000057,Kaese - new,A00069,Jory Tryrntreirn,Closed Lost,34763.58,2022-07-06,2022-05-12,2022-06-10,2022-07-06,2022-07-06,,,true,false,0,1,Missing feature
+O000058,Nexloft - new,A00070,Wilf Burnquiss,Closed Won,11100,2022-07-15,2022-05-15,2022-05-28,2022-07-15,2022-07-15,,,true,true,100,1,
+O000059,Lusstack plc - new,A00071,Greer Kuskdour,Closed Lost,10356.3,2022-06-03,2022-05-15,2022-05-19,2022-06-03,2022-06-03,,,true,false,0,1,Timing
+O000060,Lyltford Ltd - new,A00072,Xan Dosthisk,Closed Lost,11100,2022-05-27,2022-05-16,2022-05-19,2022-05-27,2022-05-27,,,true,false,0,1,No budget
+O000061,Waernbase - new,A00073,Ulla Ceta,Closed Lost,28244.7,2022-08-29,2022-05-20,2022-07-25,2022-08-29,2022-08-29,,,true,false,0,0,Missing feature
+O000062,Dissvale LLC - new,A00074,Cass Ziskthu,Closed Lost,11100,2022-06-24,2022-05-24,2022-05-27,2022-06-24,2022-06-24,,,true,false,0,1,Competitor
+O000063,Rusho - new,A00075,Wilf Burnquiss,Closed Lost,10012.2,2022-06-11,2022-05-25,2022-06-06,2022-06-11,2022-06-11,,,true,false,0,0,Price
+O000064,Fypoint AG - expansion,A00026,Vida Bryrnfa,Closed Won,6668.52,2022-07-07,2022-05-28,2022-06-22,2022-07-07,2022-07-07,,,true,true,100,1,
+O000065,Leivale Ltd - new,A00076,Yuki Cinwiass,Closed Won,41172.3,2022-07-01,2022-05-31,2022-06-19,2022-07-01,2022-07-01,,,true,true,100,0,
+O000066,Quaemark GmbH - new,A00077,Ivo Rovwias,Closed Won,125899.02,2022-12-13,2022-05-31,2022-06-27,2022-12-13,2022-12-13,,,true,true,100,1,
+O000067,Zianmark - renewal,A00005,Vida Bryrnfa,Closed Lost,9879,2022-07-06,2022-06-02,2022-06-09,2022-07-06,2022-07-06,,,true,false,0,0,Competitor
+O000068,Pruvbase - expansion,A00025,Vida Bryrnfa,Closed Won,3351.72,2022-07-21,2022-06-05,2022-06-18,2022-07-21,2022-07-21,,,true,true,100,0,
+O000069,Famvale - new,A00078,Yuki Cinwiass,Closed Lost,58620,2022-07-21,2022-06-09,2022-06-16,2022-07-21,2022-07-21,,,true,false,0,0,Competitor
+O000070,Tercraft Oy - new,A00079,Cass Ziskthu,Closed Lost,9579.3,2022-07-09,2022-06-11,2022-06-16,2022-07-09,2022-07-09,,,true,false,0,1,Competitor
+O000071,Treithport - new,A00080,Ulla Ceta,Closed Lost,12085.92,2022-09-28,2022-06-12,2022-09-10,2022-09-28,2022-09-28,,,true,false,0,1,No budget
+O000072,Kasmere LLC - new,A00081,Xan Dosthisk,Closed Lost,15027.3,2022-09-05,2022-06-30,2022-07-21,2022-09-05,2022-09-05,,,true,false,0,1,No budget
+O000073,Drovloft - new,A00082,Greer Kuskdour,Closed Lost,9879,2022-09-09,2022-07-01,2022-08-04,2022-09-09,2022-09-09,,,true,false,0,0,Missing feature
+O000074,Kaendstack - renewal,A00002,Vida Bryrnfa,Closed Lost,11100,2022-08-12,2022-07-02,2022-07-25,2022-08-12,2022-08-12,,,true,false,0,0,Missing feature
+O000075,Thilzirk - renewal,A00003,Vida Bryrnfa,Closed Lost,9734.7,2022-08-07,2022-07-02,2022-07-04,2022-08-07,2022-08-07,,,true,false,0,1,Missing feature
+O000076,Thaexmere Pty Ltd - renewal,A00030,Wilf Burnquiss,Closed Lost,9978.9,2022-09-13,2022-07-02,2022-07-05,2022-09-13,2022-09-13,,,true,false,0,1,No budget
+O000077,Praxloft - renewal,A00047,Vida Bryrnfa,Closed Lost,8669.1,2022-08-04,2022-07-02,2022-07-10,2022-08-04,2022-08-04,,,true,false,0,1,Price
+O000078,Peport - expansion,A00020,Vida Bryrnfa,Closed Won,7355.4,2022-07-30,2022-07-06,2022-07-07,2022-07-30,2022-07-30,,,true,true,100,1,
+O000079,Couford plc - new,A00083,Rafe Privvo,Closed Lost,117138.78,2022-09-16,2022-07-17,2022-08-23,2022-09-16,2022-09-16,,,true,false,0,1,Price
+O000080,Braskfield - renewal,A00027,Vida Bryrnfa,Closed Won,105051,2022-09-20,2022-08-02,2022-09-14,2022-09-20,2022-09-20,,,true,true,100,1,
+O000081,Vyrworks AG - new,A00084,Ulla Ceta,Closed Lost,61740,2022-10-10,2022-08-06,2022-08-08,2022-10-10,2022-10-10,,,true,false,0,0,Missing feature
+O000082,Nexloft - expansion,A00070,Wilf Burnquiss,Closed Lost,2405.04,2022-09-19,2022-08-10,2022-09-02,2022-09-19,2022-09-19,,,true,false,0,1,Champion left
+O000083,Grandbrar - new,A00085,Yuki Cinwiass,Closed Lost,27972,2022-10-22,2022-08-14,2022-08-27,2022-10-22,2022-10-22,,,true,false,0,2,Missing feature
+O000084,Thaeport - renewal,A00004,Vida Bryrnfa,Closed Lost,34196.58,2022-10-20,2022-09-01,2022-09-02,2022-10-20,2022-10-20,,,true,false,0,1,Missing feature
+O000085,Wuxhub - renewal,A00032,Vida Bryrnfa,Closed Lost,13380,2022-11-10,2022-09-01,2022-09-18,2022-11-10,2022-11-10,,,true,false,0,0,Missing feature
+O000086,Preky - new,A00086,Wilf Burnquiss,Closed Lost,13493.76,2022-11-02,2022-09-15,2022-09-18,2022-11-02,2022-11-02,,,true,false,0,1,Competitor
+O000087,Pouxbase Pty Ltd - new,A00087,Wilf Burnquiss,Closed Won,10012.2,2022-10-20,2022-09-19,2022-09-28,2022-10-20,2022-10-20,,,true,true,100,0,
+O000088,Nialine GmbH - new,A00088,Xan Dosthisk,Closed Lost,10800.3,2022-10-12,2022-09-19,2022-09-21,2022-10-12,2022-10-12,,,true,false,0,1,Timing
+O000089,Wissvale - new,A00089,Ulla Ceta,Closed Lost,35148,2022-11-11,2022-10-02,2022-10-21,2022-11-11,2022-11-11,,,true,false,0,1,Timing
+O000090,Quourkwell Pty Ltd - renewal,A00014,Rafe Privvo,Closed Won,89580,2023-01-24,2022-10-02,2022-12-14,2023-01-24,2023-01-24,,,true,true,100,0,
+O000091,Mandlia - renewal,A00042,Jory Tryrntreirn,Closed Won,28020,2023-01-20,2022-10-02,2022-12-31,2023-01-20,2023-01-20,,,true,true,100,1,
+O000092,Favhub LLC - new,A00090,Hollis Jiassje,Closed Won,17627.22,2023-01-12,2022-10-03,2022-11-04,2023-01-12,2023-01-12,,,true,true,100,0,
+O000093,Shaessport Ltd - new,A00091,Cass Ziskthu,Closed Lost,10123.2,2022-11-02,2022-10-11,2022-10-15,2022-11-02,2022-11-02,,,true,false,0,1,Competitor
+O000094,Geistack AG - new,A00092,Yuki Cinwiass,Closed Won,26253.54,2022-12-14,2022-10-15,2022-10-18,2022-12-14,2022-12-14,,,true,true,100,0,
+O000095,Truwell GmbH - expansion,A00046,Vida Bryrnfa,Closed Won,4930.2,2022-11-02,2022-10-21,2022-10-30,2022-11-02,2022-11-02,,,true,true,100,0,
+O000096,Caernridge - new,A00093,Greer Kuskdour,Closed Won,10323,2022-12-14,2022-10-27,2022-10-28,2022-12-14,2022-12-14,,,true,true,100,0,
+O000097,Gruxni Ltd - new,A00094,Yuki Cinwiass,Closed Lost,26835.48,2022-12-20,2022-10-28,2022-11-10,2022-12-20,2022-12-20,,,true,false,0,0,Missing feature
+O000098,Drigria plc - new,A00095,Xan Dosthisk,Closed Won,10633.8,2022-11-27,2022-10-30,2022-11-01,2022-11-27,2022-11-27,,,true,true,100,1,
+O000099,Breinport Pty Ltd - new,A00096,Rafe Privvo,Closed Lost,61757.22,2022-12-10,2022-10-31,2022-11-30,2022-12-10,2022-12-10,,,true,false,0,0,Champion left
+O000100,Fialtrend - renewal,A00015,Vida Bryrnfa,Closed Won,135571.68,2023-01-17,2022-11-02,2022-12-28,2023-01-17,2023-01-17,,,true,true,100,0,
+O000101,Messgrusk Ltd - renewal,A00040,Vida Bryrnfa,Closed Lost,10367.4,2022-12-11,2022-11-02,2022-11-14,2022-12-11,2022-12-11,,,true,false,0,0,No decision
+O000102,Truwell GmbH - renewal,A00046,Vida Bryrnfa,Closed Lost,11100,2022-12-04,2022-11-02,2022-11-02,2022-12-04,2022-12-04,,,true,false,0,0,No budget
+O000103,Cialmark LLC - new,A00097,Wilf Burnquiss,Closed Lost,11100,2022-12-14,2022-11-25,2022-11-28,2022-12-14,2022-12-14,,,true,false,0,1,Missing feature
+O000104,Niandport Pty Ltd - renewal,A00010,Vida Bryrnfa,Closed Lost,11100,2022-12-27,2022-11-30,2022-12-12,2022-12-27,2022-12-27,,,true,false,0,1,No decision
+O000105,Ruport LLC - renewal,A00022,Vida Bryrnfa,Closed Lost,11100,2023-01-02,2022-11-30,2022-12-14,2023-01-02,2023-01-02,,,true,false,0,0,Champion left
+O000106,Cyskcia Ltd - renewal,A00024,Vida Bryrnfa,Closed Lost,25066.08,2023-01-17,2022-11-30,2022-12-11,2023-01-17,2023-01-17,,,true,false,0,1,Timing
+O000107,Wiarkfield - renewal,A00035,Vida Bryrnfa,Closed Won,46703.58,2023-01-02,2022-11-30,2022-12-28,2023-01-02,2023-01-02,,,true,true,100,1,
+O000108,Holoft - new,A00098,Yuki Cinwiass,Closed Lost,23700,2022-12-28,2022-12-01,2022-12-01,2022-12-28,2022-12-28,,,true,false,0,1,Competitor
+O000109,Voport - new,A00099,Hollis Jiassje,Closed Won,63858.24,2023-02-06,2022-12-14,2022-12-16,2023-02-06,2023-02-06,,,true,true,100,1,
+O000110,Rigon Pty Ltd - renewal,A00051,Ulla Ceta,Closed Lost,31380,2023-02-13,2022-12-31,2023-02-04,2023-02-13,2023-02-13,,,true,false,0,0,No budget
+O000111,Fypoint AG - expansion,A00026,Vida Bryrnfa,Closed Won,24647.28,2023-02-15,2023-01-02,2023-01-14,2023-02-15,2023-02-15,,,true,true,100,1,
+O000112,Soworks - new,A00100,Cass Ziskthu,Closed Lost,13448.7,2023-01-31,2023-01-13,2023-01-16,2023-01-31,2023-01-31,,,true,false,0,1,Timing
+O000113,Wiapoint - new,A00101,Ulla Ceta,Closed Lost,72044.7,2023-02-25,2023-01-28,2023-02-10,2023-02-25,2023-02-25,,,true,false,0,1,Champion left
+O000114,Peport - renewal,A00020,Vida Bryrnfa,Closed Lost,37202.34,2023-02-28,2023-01-30,2023-02-15,2023-02-28,2023-02-28,,,true,false,0,0,Champion left
+O000115,Bufield Ltd - renewal,A00045,Vida Bryrnfa,Closed Won,53820,2023-04-16,2023-01-30,2023-03-11,2023-04-16,2023-04-16,,,true,true,100,0,
+O000116,Bramark - renewal,A00021,Greer Kuskdour,Closed Won,9523.8,2023-04-28,2023-01-30,2023-02-07,2023-04-28,2023-04-28,,,true,true,100,0,
+O000117,Jiamark - renewal,A00001,Vida Bryrnfa,Closed Won,155390.34,2023-04-07,2023-01-30,2023-02-11,2023-04-07,2023-04-07,,,true,true,100,0,
+O000118,Drogrouth LLC - renewal,A00050,Cass Ziskthu,Closed Won,10289.7,2023-04-25,2023-01-30,2023-02-01,2023-04-25,2023-04-25,,,true,true,100,0,
+O000119,Zumtheth GmbH - renewal,A00039,Vida Bryrnfa,Closed Won,9268.74,2023-05-25,2023-01-30,2023-02-20,2023-05-25,2023-05-25,,,true,true,100,0,
+O000120,Sishem GmbH - renewal,A00023,Wilf Burnquiss,Closed Won,10378.5,2023-04-20,2023-01-30,2023-02-02,2023-04-20,2023-04-20,,,true,true,100,2,
+O000121,Giskvale AG - new,A00102,Yuki Cinwiass,Closed Lost,69905.52,2023-02-27,2023-02-08,2023-02-12,2023-02-27,2023-02-27,,,true,false,0,1,Price
+O000122,Bremdraess Pty Ltd - new,A00103,Hollis Jiassje,Closed Lost,51660,2023-04-02,2023-02-09,2023-03-07,2023-04-02,2023-04-02,,,true,false,0,1,Timing
+O000123,Tuloft - new,A00104,Greer Kuskdour,Closed Lost,22726.56,2023-03-09,2023-02-11,2023-02-14,2023-03-09,2023-03-09,,,true,false,0,0,Price
+O000124,Tuvmi Inc - new,A00105,Xan Dosthisk,Closed Lost,11580,2023-03-01,2023-02-17,2023-02-21,2023-03-01,2023-03-01,,,true,false,0,1,No budget
+O000125,Pruvbase - renewal,A00025,Vida Bryrnfa,Closed Lost,12819.96,2023-04-19,2023-03-02,2023-03-03,2023-04-19,2023-04-19,,,true,false,0,1,No budget
+O000126,Rytei Pty Ltd - renewal,A00038,Hollis Jiassje,Closed Won,49195.8,2023-04-11,2023-03-02,2023-03-10,2023-04-11,2023-04-11,,,true,true,100,0,
+O000127,Quussmoum - renewal,A00007,Jory Tryrntreirn,Closed Won,49404,2023-05-12,2023-03-02,2023-03-04,2023-05-12,2023-05-12,,,true,true,100,0,
+O000128,Tassstack AG - renewal,A00029,Vida Bryrnfa,Closed Won,10694.1,2023-04-30,2023-03-02,2023-03-03,2023-04-30,2023-04-30,,,true,true,100,1,
+O000129,Tholli - renewal,A00048,Ulla Ceta,Closed Won,43597.8,2023-05-29,2023-03-02,2023-03-25,2023-05-29,2023-05-29,,,true,true,100,0,
+O000130,Faerkworks Oy - renewal,A00037,Vida Bryrnfa,Closed Won,22080.6,2023-05-15,2023-03-02,2023-03-03,2023-05-15,2023-05-15,,,true,true,100,1,
+O000131,Bramark - renewal,A00021,Greer Kuskdour,Closed Won,11468.1,2023-07-17,2023-03-02,2023-03-12,2023-07-17,2023-07-17,,,true,true,100,0,
+O000132,Tassstack AG - expansion,A00029,Vida Bryrnfa,Closed Won,5661,2023-03-31,2023-03-03,2023-03-21,2023-03-31,2023-03-31,,,true,true,100,0,
+O000133,Preivale - new,A00106,Rafe Privvo,Closed Lost,168007.5,2023-06-27,2023-03-05,2023-04-11,2023-06-27,2023-06-27,,,true,false,0,1,Competitor
+O000134,Triawell - new,A00107,Rafe Privvo,Closed Won,267660,2023-03-29,2023-03-05,2023-03-08,2023-03-29,2023-03-29,,,true,true,100,0,
+O000135,Jiamark - expansion,A00001,Vida Bryrnfa,Closed Lost,74485.44,2023-09-10,2023-03-16,2023-05-23,2023-09-10,2023-09-10,,,true,false,0,0,Missing feature
+O000136,Bramark - expansion,A00021,Greer Kuskdour,Closed Lost,6720,2023-04-03,2023-03-16,2023-03-24,2023-04-03,2023-04-03,,,true,false,0,1,No decision
+O000137,Moundford - new,A00108,Xan Dosthisk,Closed Won,12461.4,2023-04-13,2023-03-19,2023-03-20,2023-04-13,2023-04-13,,,true,true,100,1,
+O000138,Traexgate Pty Ltd - new,A00109,Greer Kuskdour,Closed Won,20090.16,2023-04-07,2023-03-20,2023-03-23,2023-04-07,2023-04-07,,,true,true,100,0,
+O000139,Curnford BV - new,A00110,Ulla Ceta,Closed Won,56973.06,2023-05-07,2023-03-20,2023-03-20,2023-05-07,2023-05-07,,,true,true,100,0,
+O000140,Caehub - renewal,A00019,Vida Bryrnfa,Closed Won,102409.98,2023-07-12,2023-04-01,2023-04-02,2023-07-12,2023-07-12,,,true,true,100,1,
+O000141,Breifis Pty Ltd - renewal,A00031,Ulla Ceta,Closed Lost,39191.04,2023-05-06,2023-04-01,2023-04-21,2023-05-06,2023-05-06,,,true,false,0,0,No decision
+O000142,Koworks - renewal,A00006,Vida Bryrnfa,Closed Won,107916.36,2023-07-20,2023-04-01,2023-06-16,2023-07-20,2023-07-20,,,true,true,100,0,
+O000143,Fypoint AG - renewal,A00026,Vida Bryrnfa,Closed Won,68460,2023-07-02,2023-04-01,2023-04-09,2023-07-02,2023-07-02,,,true,true,100,1,
+O000144,Semere SA - renewal,A00041,Vida Bryrnfa,Closed Won,36090.66,2023-07-18,2023-04-01,2023-04-12,2023-07-18,2023-07-18,,,true,true,100,0,
+O000145,Pruvbase - expansion,A00025,Vida Bryrnfa,Closed Won,5361.12,2023-07-10,2023-04-02,2023-04-07,2023-07-10,2023-07-10,,,true,true,100,1,
+O000146,Teilbase Pty Ltd - new,A00111,Cass Ziskthu,Closed Lost,10850.46,2023-05-03,2023-04-03,2023-04-30,2023-05-03,2023-05-03,,,true,false,0,0,Timing
+O000147,Gaxvale AG - new,A00112,Xan Dosthisk,Closed Lost,28426.38,2023-05-20,2023-04-04,2023-04-27,2023-05-20,2023-05-20,,,true,false,0,1,Price
+O000148,Nexloft - expansion,A00070,Wilf Burnquiss,Closed Lost,3674.88,2023-04-24,2023-04-09,2023-04-19,2023-04-24,2023-04-24,,,true,false,0,1,No decision
+O000149,Zaltford - new,A00113,Rafe Privvo,Closed Won,117012.3,2023-07-06,2023-04-13,2023-05-01,2023-07-06,2023-07-06,,,true,true,100,0,
+O000150,Biagate SA - new,A00114,Rafe Privvo,Closed Lost,265115.1,2023-05-22,2023-04-21,2023-05-07,2023-05-22,2023-05-22,,,true,false,0,1,Timing
+O000151,Drussridge Inc - new,A00115,Greer Kuskdour,Closed Won,16651.32,2023-07-06,2023-04-24,2023-04-30,2023-07-06,2023-07-06,,,true,true,100,0,
+O000152,Nampa - new,A00116,Ulla Ceta,Closed Lost,57093.3,2023-05-18,2023-05-01,2023-05-02,2023-05-18,2023-05-18,,,true,false,0,0,Champion left
+O000153,Driakond Pty Ltd - new,A00117,Wilf Burnquiss,Closed Lost,16500,2023-05-29,2023-05-02,2023-05-04,2023-05-29,2023-05-29,,,true,false,0,0,No decision
+O000154,Nexloft - renewal,A00070,Wilf Burnquiss,Closed Lost,11700,2023-06-08,2023-05-02,2023-06-06,2023-06-08,2023-06-08,,,true,false,0,0,Champion left
+O000155,Fourngrove LLC - renewal,A00036,Vida Bryrnfa,Closed Won,103500,2023-07-04,2023-05-02,2023-05-08,2023-07-04,2023-07-04,,,true,true,100,0,
+O000156,Niandport Pty Ltd - renewal,A00010,Vida Bryrnfa,Closed Lost,11100,2023-05-25,2023-05-02,2023-05-19,2023-05-25,2023-05-25,,,true,false,0,0,No budget
+O000157,Peport - renewal,A00020,Vida Bryrnfa,Closed Won,10678.2,2023-07-02,2023-05-02,2023-05-09,2023-07-02,2023-07-02,,,true,true,100,0,
+O000158,Draeltworks - renewal,A00012,Vida Bryrnfa,Closed Won,182998.62,2023-07-14,2023-05-02,2023-05-29,2023-07-14,2023-07-14,,,true,true,100,0,
+O000159,Quussmoum - expansion,A00007,Jory Tryrntreirn,Closed Won,29164.56,2023-07-08,2023-05-09,2023-05-10,2023-07-08,2023-07-08,,,true,true,100,1,
+O000160,Griaxcraft - new,A00118,Jory Tryrntreirn,Closed Lost,110901.78,2023-07-31,2023-05-21,2023-05-22,2023-07-31,2023-07-31,,,true,false,0,0,Champion left
+O000161,Purndiam Inc - renewal,A00067,Cass Ziskthu,Closed Lost,11100,2023-07-14,2023-06-02,2023-06-03,2023-07-14,2023-07-14,,,true,false,0,0,Timing
+O000162,Laefield - renewal,A00065,Rafe Privvo,Closed Won,155940,2023-08-03,2023-06-02,2023-06-07,2023-08-03,2023-08-03,,,true,true,100,2,
+O000163,Juport Oy - new,A00119,Rafe Privvo,Closed Lost,253555.38,2023-07-28,2023-06-05,2023-06-19,2023-07-28,2023-07-28,,,true,false,0,0,Missing feature
+O000164,Wustol AG - new,A00120,Cass Ziskthu,Closed Lost,10706.22,2023-06-22,2023-06-06,2023-06-17,2023-06-22,2023-06-22,,,true,false,0,0,No decision
+O000165,Vumfield AG - new,A00121,Yuki Cinwiass,Closed Lost,84907.98,2023-07-30,2023-06-11,2023-06-25,2023-07-30,2023-07-30,,,true,false,0,1,No budget
+O000166,Gusline AG - new,A00122,Greer Kuskdour,Closed Lost,16464.9,2023-07-14,2023-06-19,2023-06-22,2023-07-14,2023-07-14,,,true,false,0,1,No decision
+O000167,Geworks SA - new,A00123,Xan Dosthisk,Closed Won,10311.9,2023-07-09,2023-06-20,2023-06-25,2023-07-09,2023-07-09,,,true,true,100,1,
+O000168,Semere SA - expansion,A00041,Vida Bryrnfa,Closed Won,28153.44,2023-08-04,2023-06-23,2023-06-27,2023-08-04,2023-08-04,,,true,true,100,0,
+O000169,Branul Oy - new,A00124,Hollis Jiassje,Closed Lost,34317.78,2023-07-19,2023-06-25,2023-07-05,2023-07-19,2023-07-19,,,true,false,0,0,Champion left
+O000170,Quaegate GmbH - new,A00125,Cass Ziskthu,Closed Lost,10697.22,2023-07-13,2023-06-26,2023-06-26,2023-07-13,2023-07-13,,,true,false,0,0,No decision
+O000171,Quycraft Pty Ltd - renewal,A00033,Vida Bryrnfa,Closed Lost,30676.8,2023-10-03,2023-07-02,2023-07-23,2023-10-03,2023-10-03,,,true,false,0,2,Champion left
+O000172,Kathhub GmbH - new,A00126,Wilf Vounhou,Closed Lost,313926.42,2023-11-12,2023-07-30,2023-08-14,2023-11-12,2023-11-12,,,true,false,0,1,Missing feature
+O000173,Drogate Pty Ltd - new,A00127,Rafe Privvo,Closed Lost,239340,2023-09-29,2023-08-01,2023-08-02,2023-09-29,2023-09-29,,,true,false,0,1,No budget
+O000174,Pryvloft GmbH - renewal,A00043,Vida Bryrnfa,Closed Lost,10952.46,2023-10-27,2023-08-02,2023-08-13,2023-10-27,2023-10-27,,,true,false,0,0,Missing feature
+O000175,Quyline - new,A00128,Jory Tryrntreirn,Closed Lost,90673.14,2023-09-27,2023-08-04,2023-08-05,2023-09-27,2023-09-27,,,true,false,0,1,Timing
+O000176,Vyridge BV - new,A00129,Ulla Ceta,Closed Lost,44314.5,2023-09-22,2023-08-10,2023-08-12,2023-09-22,2023-09-22,,,true,false,0,0,No budget
+O000177,Wequev - new,A00130,Cass Ziskthu,Closed Lost,9768,2023-10-13,2023-08-21,2023-09-05,2023-10-13,2023-10-13,,,true,false,0,1,Price
+O000178,Tassstack AG - expansion,A00029,Vida Bryrnfa,Closed Won,3512.52,2023-10-15,2023-08-25,2023-09-20,2023-10-15,2023-10-15,,,true,true,100,0,
+O000179,Drolridge LLC - new,A00131,Rafe Privvo,Closed Lost,337886.94,2024-01-17,2023-08-27,2023-10-25,2024-01-17,2024-01-17,,,true,false,0,1,No budget
+O000180,Vaeline - new,A00132,Xan Dosthisk,Closed Lost,17460,2023-09-10,2023-08-29,2023-08-30,2023-09-10,2023-09-10,,,true,false,0,1,No budget
+O000181,Drigria plc - renewal,A00095,Xan Dosthisk,Closed Lost,11100,2023-09-30,2023-09-01,2023-09-05,2023-09-30,2023-09-30,,,true,false,0,0,Timing
+O000182,Cabia - new,A00133,Greer Kuskdour,Closed Lost,17142.84,2023-10-02,2023-09-04,2023-09-14,2023-10-02,2023-10-02,,,true,false,0,0,Timing
+O000183,Thiawell GmbH - new,A00134,Hollis Jiassje,Closed Lost,39996.36,2023-10-26,2023-09-07,2023-09-20,2023-10-26,2023-10-26,,,true,false,0,1,Champion left
+O000184,Shicraft - new,A00135,Greer Kuskdour,Closed Won,22380,2023-10-06,2023-09-07,2023-09-18,2023-10-06,2023-10-06,,,true,true,100,1,
+O000185,Quaemark GmbH - renewal,A00077,Ivo Rovwias,Closed Won,125905.74,2023-12-02,2023-10-02,2023-10-10,2023-12-02,2023-12-02,,,true,true,100,0,
+O000186,Geistack AG - renewal,A00092,Yuki Cinwiass,Closed Lost,27057.72,2023-11-04,2023-10-02,2023-10-08,2023-11-04,2023-11-04,,,true,false,0,0,No budget
+O000187,Caernridge - renewal,A00093,Greer Kuskdour,Closed Won,10467.3,2023-12-17,2023-10-02,2023-12-17,2023-12-17,2023-12-17,,,true,true,100,0,
+O000188,Mandlia - renewal,A00042,Jory Tryrntreirn,Closed Won,28023.24,2023-11-14,2023-10-02,2023-10-31,2023-11-14,2023-11-14,,,true,true,100,0,
+O000189,Quourkwell Pty Ltd - renewal,A00014,Rafe Privvo,Closed Won,89580,2023-11-25,2023-10-02,2023-10-05,2023-11-25,2023-11-25,,,true,true,100,1,
+O000190,Leivale Ltd - expansion,A00076,Yuki Cinwiass,Closed Lost,23857.92,2023-10-20,2023-10-05,2023-10-07,2023-10-20,2023-10-20,,,true,false,0,1,No decision
+O000191,Kylgrove - new,A00136,Greer Kuskdour,Closed Lost,24604.02,2023-11-23,2023-10-11,2023-11-09,2023-11-23,2023-11-23,,,true,false,0,1,Champion left
+O000192,Lemark BV - new,A00137,Yuki Cinwiass,Closed Lost,82682.34,2023-11-05,2023-10-13,2023-10-17,2023-11-05,2023-11-05,,,true,false,0,0,No budget
+O000193,Trirkford GmbH - new,A00138,Cass Ziskthu,Closed Lost,33660,2023-12-16,2023-10-13,2023-11-18,2023-12-16,2023-12-16,,,true,false,0,1,Timing
+O000194,Bufield Ltd - expansion,A00045,Vida Bryrnfa,Closed Won,34080,2023-12-07,2023-10-15,2023-11-17,2023-12-07,2023-12-07,,,true,true,100,1,
+O000195,Brethfork - new,A00139,Jory Tryrntreirn,Closed Won,56843.76,2023-12-09,2023-10-26,2023-10-29,2023-12-09,2023-12-09,,,true,true,100,1,
+O000196,Trestack - new,A00140,Wilf Vounhou,Closed Lost,175260,2024-01-20,2023-11-02,2023-11-07,2024-01-20,2024-01-20,,,true,false,0,0,Competitor
+O000197,Favhub LLC - renewal,A00090,Hollis Jiassje,Closed Lost,17580,2024-01-05,2023-11-02,2023-12-31,2024-01-05,2024-01-05,,,true,false,0,0,No budget
+O000198,Fialtrend - renewal,A00015,Vida Bryrnfa,Closed Won,143918.7,2023-12-31,2023-11-02,2023-11-05,2023-12-31,2023-12-31,,,true,true,100,1,
+O000199,Gaethfield - new,A00141,Wilf Burnquiss,Closed Won,12991.44,2023-12-16,2023-11-13,2023-11-18,2023-12-16,2023-12-16,,,true,true,100,0,
+O000200,Steibase LLC - new,A00142,Yuki Cinwiass,Closed Lost,33060,2023-12-20,2023-11-15,2023-12-01,2023-12-20,2023-12-20,,,true,false,0,1,Champion left
+O000201,Dialgrove Oy - new,A00143,Jory Tryrntreirn,Closed Lost,57040.56,2023-12-10,2023-11-24,2023-12-01,2023-12-10,2023-12-10,,,true,false,0,0,Champion left
+O000202,Wiarkfield - renewal,A00035,Vida Bryrnfa,Closed Lost,46675.38,2023-12-26,2023-12-01,2023-12-12,2023-12-26,2023-12-26,,,true,false,0,0,Timing
+O000203,Voport - renewal,A00099,Hollis Jiassje,Closed Won,63856.8,2024-02-19,2023-12-01,2023-12-18,2024-02-19,2024-02-19,,,true,true,100,0,
+O000204,Celcerk plc - new,A00144,Jory Tryrntreirn,Closed Lost,95499.54,2024-01-05,2023-12-05,2023-12-06,2024-01-05,2024-01-05,,,true,false,0,1,Missing feature
+O000205,Grourkgate - new,A00145,Wilf Burnquiss,Closed Lost,15593.46,2024-01-07,2023-12-14,2023-12-17,2024-01-07,2024-01-07,,,true,false,0,1,No budget
+O000206,Steskrei - new,A00146,Hollis Jiassje,Closed Lost,64209,2024-01-17,2023-12-17,2024-01-01,2024-01-17,2024-01-17,,,true,false,0,0,Missing feature
+O000207,Troulei - expansion,A00060,Wilf Burnquiss,Closed Won,6360,2024-02-12,2023-12-26,2024-01-02,2024-02-12,2024-02-12,,,true,true,100,1,
+O000208,Jeilweirk - new,A00147,Greer Kuskdour,Closed Lost,12888.12,2024-01-29,2023-12-31,2024-01-12,2024-01-29,2024-01-29,,,true,false,0,1,Missing feature
+O000209,Tassstack AG - renewal,A00029,Vida Bryrnfa,Closed Lost,8913.3,2024-02-13,2024-01-01,2024-01-15,2024-02-13,2024-02-13,,,true,false,0,0,Timing
+O000210,Triawell - renewal,A00107,Rafe Privvo,Closed Won,267607.2,2024-04-20,2024-01-01,2024-01-11,2024-04-20,2024-04-20,,,true,true,100,1,
+O000211,Giridge plc - new,A00148,Greer Kuskdour,Closed Won,20990.7,2024-02-11,2024-01-06,2024-01-18,2024-02-11,2024-02-11,,,true,true,100,0,
+O000212,Tragate - new,A00149,Xan Dosthisk,Closed Won,21352.86,2024-02-17,2024-01-13,2024-01-22,2024-02-17,2024-02-17,,,true,true,100,1,
+O000213,Miancraft - new,A00150,Xan Dosthisk,Closed Lost,17944.38,2024-02-23,2024-01-25,2024-01-26,2024-02-23,2024-02-23,,,true,false,0,1,Champion left
+O000214,Cegate - new,A00151,Hollis Jiassje,Closed Won,67317.54,2024-04-13,2024-01-27,2024-03-02,2024-04-13,2024-04-13,,,true,true,100,1,
+O000215,Traexgate Pty Ltd - renewal,A00109,Greer Kuskdour,Closed Lost,21090.54,2024-03-17,2024-01-31,2024-02-28,2024-03-17,2024-03-17,,,true,false,0,0,Price
+O000216,Moundford - renewal,A00108,Xan Dosthisk,Closed Lost,12495,2024-03-09,2024-01-31,2024-02-12,2024-03-09,2024-03-09,,,true,false,0,0,Price
+O000217,Sishem GmbH - renewal,A00023,Wilf Burnquiss,Closed Lost,10375.86,2024-03-02,2024-01-31,2024-02-01,2024-03-02,2024-03-02,,,true,false,0,0,Price
+O000218,Drogrouth LLC - renewal,A00050,Cass Ziskthu,Closed Lost,10678.2,2024-03-02,2024-01-31,2024-02-17,2024-03-02,2024-03-02,,,true,false,0,1,Timing
+O000219,Bramark - renewal,A00021,Greer Kuskdour,Closed Lost,11100,2024-02-29,2024-01-31,2024-02-02,2024-02-29,2024-02-29,,,true,false,0,0,Price
+O000220,Zumtheth GmbH - renewal,A00039,Vida Bryrnfa,Closed Won,10001.1,2024-04-02,2024-01-31,2024-02-23,2024-04-02,2024-04-02,,,true,true,100,0,
+O000221,Triridge Pty Ltd - new,A00152,Xan Dosthisk,Closed Lost,24593.94,2024-02-14,2024-02-06,2024-02-10,2024-02-14,2024-02-14,,,true,false,0,1,No budget
+O000222,Zaskworks - new,A00153,Hollis Jiassje,Closed Won,45325.8,2024-05-04,2024-02-25,2024-03-01,2024-05-04,2024-05-04,,,true,true,100,2,
+O000223,Bibase Ltd - new,A00154,Cass Ziskthu,Closed Won,18900,2024-04-08,2024-02-26,2024-03-21,2024-04-08,2024-04-08,,,true,true,100,1,
+O000224,Thougriss - new,A00155,Ulla Ceta,Closed Won,59418.9,2024-07-18,2024-03-01,2024-04-16,2024-07-18,2024-07-18,,,true,true,100,0,
+O000225,Rytei Pty Ltd - renewal,A00038,Hollis Jiassje,Closed Lost,51663.78,2024-04-24,2024-03-02,2024-03-02,2024-04-24,2024-04-24,,,true,false,0,1,Price
+O000226,Curnford BV - renewal,A00110,Ulla Ceta,Closed Won,57028.68,2024-04-28,2024-03-02,2024-03-19,2024-04-28,2024-04-28,,,true,true,100,2,
+O000227,Quussmoum - renewal,A00007,Jory Tryrntreirn,Closed Won,80940,2024-07-19,2024-03-02,2024-03-19,2024-07-19,2024-07-19,,,true,true,100,1,
+O000228,Faerkworks Oy - renewal,A00037,Vida Bryrnfa,Closed Won,22067.64,2024-04-22,2024-03-02,2024-03-19,2024-04-22,2024-04-22,,,true,true,100,1,
+O000229,Bramark - renewal,A00021,Greer Kuskdour,Closed Won,11416.5,2024-07-16,2024-03-02,2024-05-08,2024-07-16,2024-07-16,,,true,true,100,1,
+O000230,Muford - new,A00156,Wilf Vounhou,Closed Lost,601365.24,2024-03-29,2024-03-06,2024-03-09,2024-03-29,2024-03-29,,,true,false,0,1,No budget
+O000231,Bournridge - new,A00157,Wilf Vounhou,Closed Lost,271515.24,2024-03-26,2024-03-06,2024-03-12,2024-03-26,2024-03-26,,,true,false,0,1,No decision
+O000232,Voport - expansion,A00099,Hollis Jiassje,Closed Won,27293.76,2024-07-05,2024-03-08,2024-03-11,2024-07-05,2024-07-05,,,true,true,100,1,
+O000233,Thougrove - new,A00158,Xan Dosthisk,Closed Lost,12058.2,2024-04-07,2024-03-09,2024-03-10,2024-04-07,2024-04-07,,,true,false,0,0,Price
+O000234,Pexhub - new,A00159,Wilf Vounhou,Closed Lost,189275.46,2024-05-28,2024-03-11,2024-05-07,2024-05-28,2024-05-28,,,true,false,0,0,Competitor
+O000235,Pruvbase - expansion,A00025,Vida Bryrnfa,Closed Lost,8075.76,2024-04-03,2024-03-14,2024-03-17,2024-04-03,2024-04-03,,,true,false,0,0,Champion left
+O000236,Peport - expansion,A00020,Vida Bryrnfa,Closed Won,23251.68,2024-07-06,2024-03-20,2024-05-16,2024-07-06,2024-07-06,,,true,true,100,0,
+O000237,Rirkfield Ltd - new,A00160,Cass Ziskthu,Closed Lost,14415.3,2024-04-24,2024-03-23,2024-03-30,2024-04-24,2024-04-24,,,true,false,0,1,Timing
+O000238,Biaskquelt BV - new,A00161,Hollis Jiassje,Closed Lost,110940,2024-05-10,2024-03-26,2024-04-13,2024-05-10,2024-05-10,,,true,false,0,0,Missing feature
+O000239,Fypoint AG - renewal,A00026,Vida Bryrnfa,Closed Won,68468.1,2024-07-01,2024-04-01,2024-05-08,2024-07-01,2024-07-01,,,true,true,100,1,
+O000240,Semere SA - renewal,A00041,Vida Bryrnfa,Closed Won,66138.12,2024-07-08,2024-04-01,2024-04-05,2024-07-08,2024-07-08,,,true,true,100,0,
+O000241,Koworks - renewal,A00006,Vida Bryrnfa,Closed Won,120101.94,2024-07-03,2024-04-01,2024-04-23,2024-07-03,2024-07-03,,,true,true,100,0,
+O000242,Grepia BV - new,A00162,Xan Dosthisk,Closed Lost,19848.18,2024-05-12,2024-04-09,2024-04-13,2024-05-12,2024-05-12,,,true,false,0,0,No decision
+O000243,Quovjou BV - new,A00163,Rafe Privvo,Closed Lost,196140,2024-08-08,2024-04-10,2024-04-12,2024-08-08,2024-08-08,,,true,false,0,1,Champion left
+O000244,Draeltworks - expansion,A00012,Vida Bryrnfa,Closed Lost,111581.4,2024-06-04,2024-04-17,2024-04-20,2024-06-04,2024-06-04,,,true,false,0,0,No decision
+O000245,Givtria Oy - new,A00164,Hollis Jiassje,Closed Lost,104820,2024-06-19,2024-04-19,2024-05-02,2024-06-19,2024-06-19,,,true,false,0,0,Champion left
+O000246,Multmark SA - new,A00165,Ulla Ceta,Closed Won,55860,2024-07-12,2024-04-25,2024-04-25,2024-07-12,2024-07-12,,,true,true,100,1,
+O000247,Kumhub BV - new,A00166,Wilf Burnquiss,Closed Lost,11100,2024-05-08,2024-04-29,2024-05-02,2024-05-08,2024-05-08,,,true,false,0,1,Competitor
+O000248,Leivale Ltd - renewal,A00076,Yuki Cinwiass,Closed Lost,41180.46,2024-06-27,2024-05-02,2024-05-03,2024-06-27,2024-06-27,,,true,false,0,0,No decision
+O000249,Troulei - renewal,A00060,Wilf Burnquiss,Closed Lost,11314.62,2024-06-02,2024-05-02,2024-05-09,2024-06-02,2024-06-02,,,true,false,0,1,Competitor
+O000250,Quycraft Pty Ltd - renewal,A00033,Vida Bryrnfa,Closed Won,13380,2024-07-24,2024-05-02,2024-05-22,2024-07-24,2024-07-24,,,true,true,100,0,
+O000251,Peport - renewal,A00020,Vida Bryrnfa,Closed Won,10971.6,2024-08-14,2024-05-02,2024-05-08,2024-08-14,2024-08-14,,,true,true,100,1,
+O000252,Fourngrove LLC - renewal,A00036,Vida Bryrnfa,Closed Won,108650.46,2024-07-10,2024-05-02,2024-05-08,2024-07-10,2024-07-10,,,true,true,100,0,
+O000253,Zaltford - renewal,A00113,Rafe Privvo,Closed Won,116988.84,2024-07-14,2024-05-02,2024-05-04,2024-07-14,2024-07-14,,,true,true,100,1,
+O000254,Drussridge Inc - renewal,A00115,Greer Kuskdour,Closed Won,17132.7,2024-07-05,2024-05-02,2024-05-20,2024-07-05,2024-07-05,,,true,true,100,1,
+O000255,Geworks SA - renewal,A00123,Xan Dosthisk,Closed Won,10283.04,2024-07-15,2024-05-02,2024-06-16,2024-07-15,2024-07-15,,,true,true,100,1,
+O000256,Draeltworks - renewal,A00012,Vida Bryrnfa,Closed Won,182961.84,2024-07-05,2024-05-02,2024-05-21,2024-07-05,2024-07-05,,,true,true,100,1,
+O000257,Rafield AG - new,A00167,Ulla Ceta,Closed Lost,49523.04,2024-05-28,2024-05-04,2024-05-09,2024-05-28,2024-05-28,,,true,false,0,1,Competitor
+O000258,Truthzir - new,A00168,Xan Dosthisk,Closed Lost,10456.2,2024-05-22,2024-05-07,2024-05-10,2024-05-22,2024-05-22,,,true,false,0,0,Champion left
+O000259,Braskfield - expansion,A00027,Vida Bryrnfa,Closed Won,161453.76,2024-07-07,2024-05-07,2024-05-08,2024-07-07,2024-07-07,,,true,true,100,0,
+O000260,Vurhi - new,A00169,Xan Dosthisk,Closed Won,15657,2024-07-03,2024-05-09,2024-05-21,2024-07-03,2024-07-03,,,true,true,100,2,
+O000261,Haeworks - new,A00170,Wilf Burnquiss,Closed Lost,15660,2024-07-10,2024-05-10,2024-06-24,2024-07-10,2024-07-10,,,true,false,0,0,Competitor
+O000262,Voport - expansion,A00099,Hollis Jiassje,Closed Won,19762.8,2024-08-17,2024-05-10,2024-05-30,2024-08-17,2024-08-17,,,true,true,100,1,
+O000263,Fegreiv - new,A00171,Cass Ziskthu,Closed Lost,13613.04,2024-07-17,2024-05-17,2024-05-22,2024-07-17,2024-07-17,,,true,false,0,0,Price
+O000264,Wessciav SA - new,A00172,Xan Dosthisk,Closed Lost,10539.3,2024-06-25,2024-05-19,2024-06-04,2024-06-25,2024-06-25,,,true,false,0,0,No decision
+O000265,Draeltworks - expansion,A00012,Vida Bryrnfa,Closed Won,93941.04,2024-08-15,2024-05-22,2024-06-12,2024-08-15,2024-08-15,,,true,true,100,1,
+O000266,Zoufield - new,A00173,Rafe Privvo,Closed Lost,254721.3,2024-07-29,2024-05-24,2024-05-27,2024-07-29,2024-07-29,,,true,false,0,0,No decision
+O000267,Laefield - renewal,A00065,Rafe Privvo,Closed Won,155940,2024-08-13,2024-06-02,2024-06-04,2024-08-13,2024-08-13,,,true,true,100,0,
+O000268,Fohub - new,A00174,Wilf Burnquiss,Closed Lost,19358.52,2024-07-11,2024-06-10,2024-06-17,2024-07-11,2024-07-11,,,true,false,0,1,Champion left
+O000269,Brigrove Oy - new,A00175,Wilf Burnquiss,Closed Won,12609.12,2024-07-19,2024-06-25,2024-07-11,2024-07-19,2024-07-19,,,true,true,100,1,
+O000270,Rassruv SA - new,A00176,Jory Tryrntreirn,Closed Won,29121.12,2024-08-26,2024-06-28,2024-07-08,2024-08-26,2024-08-26,,,true,true,100,0,
+O000271,Drapraerk - new,A00177,Wilf Burnquiss,Closed Lost,11100,2024-07-19,2024-07-04,2024-07-08,2024-07-19,2024-07-19,,,true,false,0,1,Price
+O000272,Bufield Ltd - expansion,A00045,Vida Bryrnfa,Closed Won,24355.2,2024-08-28,2024-07-13,2024-07-19,2024-08-28,2024-08-28,,,true,true,100,0,
+O000273,Fyfield - new,A00178,Jory Tryrntreirn,Closed Won,72135.72,2024-08-17,2024-07-21,2024-07-28,2024-08-17,2024-08-17,,,true,true,100,0,
+O000274,Graebiv - new,A00179,Yuki Cinwiass,Closed Won,52980,2024-09-16,2024-07-22,2024-08-11,2024-09-16,2024-09-16,,,true,true,100,1,
+O000275,Braskfield - renewal,A00027,Vida Bryrnfa,Closed Lost,110346.6,2024-10-09,2024-08-02,2024-08-03,2024-10-09,2024-10-09,,,true,false,0,0,No budget
+O000276,Pouxbase Pty Ltd - renewal,A00087,Wilf Burnquiss,Closed Won,11100,2024-09-13,2024-08-02,2024-08-10,2024-09-13,2024-09-13,,,true,true,100,1,
+O000277,Shicraft - renewal,A00135,Greer Kuskdour,Closed Won,22390.68,2024-10-20,2024-08-02,2024-08-18,2024-10-20,2024-10-20,,,true,true,100,1,
+O000278,Nygate Oy - new,A00180,Cass Ziskthu,Closed Won,11100,2024-09-23,2024-08-12,2024-08-24,2024-09-23,2024-09-23,,,true,true,100,0,
+O000279,Nournbase - new,A00181,Hollis Jiassje,Closed Lost,48302.1,2024-10-24,2024-08-14,2024-09-20,2024-10-24,2024-10-24,,,true,false,0,0,No decision
+O000280,Jaeskfield - new,A00182,Jory Tryrntreirn,Closed Won,29057.7,2024-12-27,2024-08-17,2024-08-17,2024-12-27,2024-12-27,,,true,true,100,0,
+O000281,Multmark SA - expansion,A00165,Ulla Ceta,Closed Lost,19825.8,2024-10-05,2024-09-05,2024-09-27,2024-10-05,2024-10-05,,,true,false,0,1,No budget
+O000282,Jeltfield - new,A00183,Ulla Ceta,Closed Lost,49690.8,2024-11-07,2024-09-18,2024-09-22,2024-11-07,2024-11-07,,,true,false,0,0,No budget
+O000283,Tournport - new,A00184,Cass Ziskthu,Closed Won,13860,2024-11-03,2024-09-21,2024-10-06,2024-11-03,2024-11-03,,,true,true,100,1,
+O000284,Gahar - new,A00185,Jory Tryrntreirn,Closed Won,51762.6,2025-01-12,2024-09-24,2024-09-24,2025-01-12,2025-01-12,,,true,true,100,1,
+O000285,Rubase - new,A00186,Wilf Burnquiss,Closed Lost,30125.7,2024-10-18,2024-09-25,2024-09-30,2024-10-18,2024-10-18,,,true,false,0,1,No decision
+O000286,Seirkstiarn Pty Ltd - new,A00187,Rafe Privvo,Closed Lost,290715.9,2024-12-16,2024-09-25,2024-11-26,2024-12-16,2024-12-16,,,true,false,0,0,Timing
+O000287,Stiaskridge - new,A00188,Hollis Jiassje,Closed Lost,54112.5,2024-11-05,2024-09-26,2024-09-29,2024-11-05,2024-11-05,,,true,false,0,1,No budget
+O000288,Mandlia - renewal,A00042,Jory Tryrntreirn,Closed Lost,29397.06,2024-11-14,2024-10-02,2024-10-03,2024-11-14,2024-11-14,,,true,false,0,0,Price
+O000289,Quaemark GmbH - renewal,A00077,Ivo Rovwias,Closed Won,125905.74,2024-11-29,2024-10-02,2024-10-07,2024-11-29,2024-11-29,,,true,true,100,2,
+O000290,Bufield Ltd - renewal,A00045,Vida Bryrnfa,Closed Won,61380,2024-12-02,2024-10-02,2024-10-11,2024-12-02,2024-12-02,,,true,true,100,1,
+O000291,Brethfork - renewal,A00139,Jory Tryrntreirn,Closed Won,59674.8,2024-12-06,2024-10-02,2024-10-29,2024-12-06,2024-12-06,,,true,true,100,0,
+O000292,Gaethfield - renewal,A00141,Wilf Burnquiss,Closed Won,13005.36,2024-12-20,2024-10-02,2024-10-05,2024-12-20,2024-12-20,,,true,true,100,0,
+O000293,Ziford - new,A00189,Hollis Jiassje,Closed Lost,75471.48,2024-10-31,2024-10-08,2024-10-26,2024-10-31,2024-10-31,,,true,false,0,1,No decision
+O000294,Pavas - new,A00190,Wilf Burnquiss,Closed Lost,16690.08,2024-12-05,2024-10-12,2024-10-15,2024-12-05,2024-12-05,,,true,false,0,1,Competitor
+O000295,Hyrkhei - new,A00191,Hollis Jiassje,Closed Lost,49477.14,2025-01-05,2024-10-13,2024-10-14,2025-01-05,2025-01-05,,,true,false,0,1,Missing feature
+O000296,Biamark - new,A00192,Wilf Vounhou,Closed Won,266247.54,2025-04-19,2024-10-24,2024-11-09,2025-04-19,2025-04-19,,,true,true,100,0,
+O000297,Fialtrend - renewal,A00015,Vida Bryrnfa,Closed Won,143910,2025-01-18,2024-11-02,2024-12-24,2025-01-18,2025-01-18,,,true,true,100,1,
+O000298,Keissmark BV - new,A00193,Jory Tryrntreirn,Closed Lost,81780,2025-01-07,2024-11-05,2025-01-07,2025-01-07,2025-01-07,,,true,false,0,0,Timing
+O000299,Nenline - new,A00194,Greer Kuskdour,Closed Lost,18180,2024-12-05,2024-11-14,2024-11-20,2024-12-05,2024-12-05,,,true,false,0,0,Champion left
+O000300,Quaelford Oy - new,A00195,Wilf Burnquiss,Closed Lost,23141.22,2024-11-28,2024-11-21,2024-11-21,2024-11-28,2024-11-28,,,true,false,0,0,No budget
+O000301,Breridge - new,A00196,Rafe Privvo,Closed Lost,176715,2025-04-05,2024-11-21,2024-12-05,2025-04-05,2025-04-05,,,true,false,0,2,Competitor
+O000302,Hothmere AG - new,A00197,Xan Dosthisk,Closed Lost,24962.58,2024-12-03,2024-11-21,2024-11-25,2024-12-03,2024-12-03,,,true,false,0,1,Price
+O000303,Giridge plc - renewal,A00148,Greer Kuskdour,Closed Lost,22080.6,2024-12-29,2024-11-30,2024-12-08,2024-12-29,2024-12-29,,,true,false,0,0,Champion left
+O000304,Tragate - renewal,A00149,Xan Dosthisk,Closed Lost,22020,2025-01-11,2024-11-30,2024-12-05,2025-01-11,2025-01-11,,,true,false,0,1,Price
+O000305,Voport - renewal,A00099,Hollis Jiassje,Closed Won,111420,2025-01-11,2024-11-30,2025-01-06,2025-01-11,2025-01-11,,,true,true,100,0,
+O000306,Wythmere - new,A00198,Jory Tryrntreirn,Closed Lost,74940,2025-02-12,2024-12-02,2024-12-12,2025-02-12,2025-02-12,,,true,false,0,1,Champion left
+O000307,Stommark - new,A00199,Wilf Burnquiss,Closed Lost,12605.22,2025-01-09,2024-12-14,2024-12-18,2025-01-09,2025-01-09,,,true,false,0,0,Timing
+O000308,Triawell - renewal,A00107,Rafe Privvo,Closed Won,275609.7,2025-02-21,2024-12-31,2025-02-20,2025-02-21,2025-02-21,,,true,true,100,0,
+O000309,Gaethfield - expansion,A00141,Wilf Burnquiss,Closed Won,6789.12,2025-01-30,2025-01-12,2025-01-15,2025-01-30,2025-01-30,,,true,true,100,1,
+O000310,Caeloft LLC - new,A00200,Wilf Vounhou,Closed Won,280066.14,2025-04-06,2025-01-21,2025-03-19,2025-04-06,2025-04-06,,,true,true,100,0,
+O000311,Sevfo AG - new,A00201,Xan Dosthisk,Closed Lost,10912.92,2025-02-20,2025-01-25,2025-02-06,2025-02-20,2025-02-20,,,true,false,0,1,Competitor
+O000312,Jiamark - renewal,A00001,Vida Bryrnfa,Closed Lost,160046.82,2025-03-29,2025-01-30,2025-03-14,2025-03-29,2025-03-29,,,true,false,0,0,No budget
+O000313,Bufield Ltd - renewal,A00045,Vida Bryrnfa,Closed Won,55413.18,2025-04-08,2025-01-30,2025-02-07,2025-04-08,2025-04-08,,,true,true,100,0,
+O000314,Zumtheth GmbH - renewal,A00039,Vida Bryrnfa,Closed Won,11100,2025-05-20,2025-01-30,2025-01-31,2025-05-20,2025-05-20,,,true,true,100,0,
+O000315,Bibase Ltd - renewal,A00154,Cass Ziskthu,Closed Won,19851.06,2025-04-06,2025-01-30,2025-02-28,2025-04-06,2025-04-06,,,true,true,100,1,
+O000316,Cegate - renewal,A00151,Hollis Jiassje,Closed Won,69356.52,2025-04-13,2025-01-30,2025-03-21,2025-04-13,2025-04-13,,,true,true,100,0,
+O000317,Marnport - new,A00202,Hollis Jiassje,Closed Lost,41041.08,2025-03-15,2025-02-13,2025-02-21,2025-03-15,2025-03-15,,,true,false,0,1,Champion left
+O000318,Quycraft Pty Ltd - expansion,A00033,Vida Bryrnfa,Closed Lost,17400,2025-03-26,2025-02-15,2025-02-25,2025-03-26,2025-03-26,,,true,false,0,1,No budget
+O000319,Triarhub GmbH - new,A00203,Cass Ziskthu,Closed Won,14071.86,2025-07-15,2025-02-24,2025-05-26,2025-07-15,2025-07-15,,,true,true,100,0,
+O000320,Priagrove plc - new,A00204,Cass Ziskthu,Closed Lost,18342.24,2025-04-14,2025-02-25,2025-03-18,2025-04-14,2025-04-14,,,true,false,0,0,Price
+O000321,Caehub - expansion,A00019,Vida Bryrnfa,Closed Lost,102887.16,2025-05-07,2025-03-01,2025-03-12,2025-05-07,2025-05-07,,,true,false,0,0,Competitor
+O000322,Tassstack AG - renewal,A00029,Vida Bryrnfa,Closed Won,14668.2,2025-04-29,2025-03-02,2025-03-04,2025-04-29,2025-04-29,,,true,true,100,1,
+O000323,Tholli - renewal,A00048,Ulla Ceta,Closed Won,43638.48,2025-04-25,2025-03-02,2025-03-07,2025-04-25,2025-04-25,,,true,true,100,1,
+O000324,Faerkworks Oy - renewal,A00037,Vida Bryrnfa,Closed Won,22724.94,2025-07-15,2025-03-02,2025-03-29,2025-07-15,2025-07-15,,,true,true,100,1,
+O000325,Curnford BV - renewal,A00110,Ulla Ceta,Closed Won,58740,2025-04-28,2025-03-02,2025-03-13,2025-04-28,2025-04-28,,,true,true,100,0,
+O000326,Zaskworks - renewal,A00153,Hollis Jiassje,Closed Won,46740,2025-03-25,2025-03-02,2025-03-02,2025-03-25,2025-03-25,,,true,true,100,1,
+O000327,Bramark - renewal,A00021,Greer Kuskdour,Closed Won,11363.94,2025-03-31,2025-03-02,2025-03-05,2025-03-31,2025-03-31,,,true,true,100,1,
+O000328,Graernbase SA - new,A00205,Ulla Ceta,Closed Won,55633.5,2025-07-11,2025-03-09,2025-03-18,2025-07-11,2025-07-11,,,true,true,100,1,
+O000329,Ciavworks - new,A00206,Ulla Ceta,Closed Won,45925.74,2025-04-15,2025-03-12,2025-03-17,2025-04-15,2025-04-15,,,true,true,100,1,
+O000330,Geirkstack - new,A00207,Wilf Burnquiss,Closed Lost,14250.18,2025-04-09,2025-03-12,2025-04-04,2025-04-09,2025-04-09,,,true,false,0,1,Missing feature
+O000331,Treindridge AG - new,A00208,Wilf Vounhou,Closed Lost,101340,2025-10-13,2025-03-15,2025-09-22,2025-10-13,2025-10-13,,,true,false,0,1,Missing feature
+O000332,Sheirkvale Oy - new,A00209,Xan Dosthisk,Closed Lost,10722.6,2025-04-04,2025-03-21,2025-03-29,2025-04-04,2025-04-04,,,true,false,0,1,No budget
+O000333,Quussmoum - expansion,A00007,Jory Tryrntreirn,Closed Won,16320,2025-04-18,2025-03-27,2025-03-30,2025-04-18,2025-04-18,,,true,true,100,1,
+O000334,Durkwour - new,A00210,Hollis Jiassje,Closed Won,83081.16,2025-09-19,2025-03-29,2025-09-01,2025-09-19,2025-09-19,,,true,true,100,0,
+O000335,Caehub - renewal,A00019,Vida Bryrnfa,Closed Won,102364.02,2025-07-12,2025-04-01,2025-06-07,2025-07-12,2025-07-12,,,true,true,100,0,
+O000336,Fypoint AG - renewal,A00026,Vida Bryrnfa,Closed Lost,71940,2025-05-07,2025-04-01,2025-04-30,2025-05-07,2025-05-07,,,true,false,0,1,Price
+O000337,Koworks - renewal,A00006,Vida Bryrnfa,Closed Won,120099,2025-07-19,2025-04-01,2025-05-28,2025-07-19,2025-07-19,,,true,true,100,0,
+O000338,Semere SA - renewal,A00041,Vida Bryrnfa,Closed Won,66180,2025-07-05,2025-04-01,2025-06-01,2025-07-05,2025-07-05,,,true,true,100,0,
+O000339,Meloft - new,A00211,Yuki Cinwiass,Closed Lost,37954.8,2025-07-05,2025-04-03,2025-04-22,2025-07-05,2025-07-05,,,true,false,0,1,No budget
+O000340,Queixbase - new,A00212,Greer Kuskdour,Closed Won,11100,2025-07-18,2025-04-06,2025-06-13,2025-07-18,2025-07-18,,,true,true,100,0,
+O000341,Noumgrove BV - new,A00213,Yuki Cinwiass,Closed Lost,97962.48,2025-06-29,2025-04-11,2025-05-22,2025-06-29,2025-06-29,,,true,false,0,1,Timing
+O000342,Keswell Oy - new,A00214,Wilf Burnquiss,Closed Won,14282.64,2025-07-01,2025-04-17,2025-04-19,2025-07-01,2025-07-01,,,true,true,100,1,
+O000343,Jaeskfield - expansion,A00182,Jory Tryrntreirn,Closed Lost,20250,2025-06-03,2025-04-20,2025-05-02,2025-06-03,2025-06-03,,,true,false,0,1,No budget
+O000344,Ciavworks - expansion,A00206,Ulla Ceta,Closed Lost,34924.32,2025-06-01,2025-04-20,2025-04-20,2025-06-01,2025-06-01,,,true,false,0,0,Missing feature
+O000345,Poutreirk - new,A00215,Cass Ziskthu,Closed Lost,10334.1,2025-05-05,2025-04-23,2025-04-28,2025-05-05,2025-05-05,,,true,false,0,1,Champion left
+O000346,Drarhub - new,A00216,Cass Ziskthu,Closed Lost,13116.06,2025-05-15,2025-04-23,2025-05-05,2025-05-15,2025-05-15,,,true,false,0,0,Timing
+O000347,Griathmark plc - new,A00217,Wilf Burnquiss,Closed Lost,14390.04,2025-05-15,2025-04-26,2025-05-11,2025-05-15,2025-05-15,,,true,false,0,1,Timing
+O000348,Loltstack - new,A00218,Wilf Burnquiss,Closed Lost,12888.72,2025-05-26,2025-05-01,2025-05-15,2025-05-26,2025-05-26,,,true,false,0,0,Price
+O000349,Vurhi - renewal,A00169,Xan Dosthisk,Closed Lost,15609.6,2025-06-22,2025-05-02,2025-05-05,2025-06-22,2025-06-22,,,true,false,0,0,No budget
+O000350,Drussridge Inc - renewal,A00115,Greer Kuskdour,Closed Won,17700,2025-07-14,2025-05-02,2025-07-06,2025-07-14,2025-07-14,,,true,true,100,0,
+O000351,Draeltworks - renewal,A00012,Vida Bryrnfa,Closed Won,280594.02,2025-07-09,2025-05-02,2025-05-08,2025-07-09,2025-07-09,,,true,true,100,0,
+O000352,Braskfield - renewal,A00027,Vida Bryrnfa,Closed Won,161436.54,2025-07-21,2025-05-02,2025-05-10,2025-07-21,2025-07-21,,,true,true,100,0,
+O000353,Fourngrove LLC - renewal,A00036,Vida Bryrnfa,Closed Won,111926.88,2025-07-14,2025-05-02,2025-05-04,2025-07-14,2025-07-14,,,true,true,100,0,
+O000354,Multmark SA - renewal,A00165,Ulla Ceta,Closed Won,55894.86,2025-07-21,2025-05-02,2025-05-28,2025-07-21,2025-07-21,,,true,true,100,0,
+O000355,Zaltford - renewal,A00113,Rafe Privvo,Closed Won,122825.94,2025-07-13,2025-05-02,2025-05-12,2025-07-13,2025-07-13,,,true,true,100,0,
+O000356,Thougriss - renewal,A00155,Ulla Ceta,Closed Won,62427.06,2025-09-01,2025-05-02,2025-07-28,2025-09-01,2025-09-01,,,true,true,100,0,
+O000357,Brigrove Oy - renewal,A00175,Wilf Burnquiss,Closed Won,13240.26,2025-07-05,2025-05-02,2025-05-23,2025-07-05,2025-07-05,,,true,true,100,0,
+O000358,Quycraft Pty Ltd - renewal,A00033,Vida Bryrnfa,Closed Won,13815.06,2025-07-07,2025-05-02,2025-05-21,2025-07-07,2025-07-07,,,true,true,100,0,
+O000359,Peport - renewal,A00020,Vida Bryrnfa,Closed Won,35940,2025-07-07,2025-05-02,2025-05-09,2025-07-07,2025-07-07,,,true,true,100,0,
+O000360,Melpae - new,A00219,Rafe Privvo,Closed Lost,214929.78,2025-09-20,2025-05-03,2025-06-24,2025-09-20,2025-09-20,,,true,false,0,0,Champion left
+O000361,Priskpoint Pty Ltd - new,A00220,Rafe Privvo,Closed Lost,144699.66,2025-06-13,2025-05-07,2025-05-24,2025-06-13,2025-06-13,,,true,false,0,1,Timing
+O000362,Gomark - new,A00221,Wilf Burnquiss,Closed Lost,18385.32,2025-06-25,2025-05-12,2025-05-13,2025-06-25,2025-06-25,,,true,false,0,1,Competitor
+O000363,Quouport plc - new,A00222,Hollis Jiassje,Closed Lost,64380,2025-06-07,2025-05-15,2025-05-25,2025-06-07,2025-06-07,,,true,false,0,0,Champion left
+O000364,Bramark - expansion,A00021,Greer Kuskdour,Closed Lost,7560,2025-06-12,2025-05-19,2025-05-22,2025-06-12,2025-06-12,,,true,false,0,1,No decision
+O000365,Koworks - expansion,A00006,Vida Bryrnfa,Closed Lost,73560,2025-07-31,2025-05-20,2025-05-23,2025-07-31,2025-07-31,,,true,false,0,0,No decision
+O000366,Caeloft LLC - expansion,A00200,Wilf Vounhou,Closed Lost,74388.6,2025-06-18,2025-05-21,2025-06-07,2025-06-18,2025-06-18,,,true,false,0,1,Missing feature
+O000367,Steirnmere - new,A00223,Hollis Jiassje,Closed Lost,82707,2025-07-15,2025-05-26,2025-06-19,2025-07-15,2025-07-15,,,true,false,0,1,Price
+O000368,Draeltworks - expansion,A00012,Vida Bryrnfa,Closed Lost,110896.8,2025-08-05,2025-06-01,2025-07-12,2025-08-05,2025-08-05,,,true,false,0,1,No budget
+O000369,Laefield - renewal,A00065,Rafe Privvo,Closed Won,160638,2025-07-12,2025-06-02,2025-06-06,2025-07-12,2025-07-12,,,true,true,100,1,
+O000370,Rassruv SA - renewal,A00176,Jory Tryrntreirn,Closed Lost,29153.64,2025-07-18,2025-06-02,2025-06-08,2025-07-18,2025-07-18,,,true,false,0,0,Timing
+O000371,Brialtmere BV - new,A00224,Jory Tryrntreirn,Closed Won,47094.9,2025-08-14,2025-06-03,2025-06-08,2025-08-14,2025-08-14,,,true,true,100,1,
+O000372,Daessstack - new,A00225,Yuki Cinwiass,Closed Lost,85657.32,2025-07-16,2025-06-04,2025-06-04,2025-07-16,2025-07-16,,,true,false,0,0,Missing feature
+O000373,Tiskbase GmbH - new,A00226,Yuki Cinwiass,Closed Won,39771.48,2025-08-09,2025-06-09,2025-06-19,2025-08-09,2025-08-09,,,true,true,100,0,
+O000374,Leitoum - new,A00227,Wilf Vounhou,Closed Lost,157976.64,2025-08-11,2025-06-13,2025-07-01,2025-08-11,2025-08-11,,,true,false,0,0,Missing feature
+O000375,Neline SA - new,A00228,Cass Ziskthu,Closed Lost,11100,2025-07-14,2025-06-21,2025-06-25,2025-07-14,2025-07-14,,,true,false,0,0,Price
+O000376,Draemmark Inc - new,A00229,Wilf Vounhou,Closed Won,174555,2025-10-22,2025-06-23,2025-10-16,2025-10-22,2025-10-22,,,true,true,100,1,
+O000377,Graebiv - renewal,A00179,Yuki Cinwiass,Closed Lost,55577.4,2025-08-19,2025-07-02,2025-08-17,2025-08-19,2025-08-19,,,true,false,0,1,Timing
+O000378,Baltthael - new,A00230,Greer Kuskdour,Closed Lost,33660,2025-07-23,2025-07-04,2025-07-11,2025-07-23,2025-07-23,,,true,false,0,0,No budget
+O000379,Hiaxworks plc - new,A00231,Yuki Cinwiass,Closed Lost,47861.52,2025-08-07,2025-07-12,2025-07-17,2025-08-07,2025-08-07,,,true,false,0,0,Champion left
+O000380,Thoskmark LLC - new,A00232,Xan Dosthisk,Closed Lost,26482.5,2025-08-22,2025-07-23,2025-07-26,2025-08-22,2025-08-22,,,true,false,0,0,Missing feature
+O000381,Brigrove Oy - expansion,A00175,Wilf Burnquiss,Closed Lost,6444,2025-08-08,2025-07-29,2025-08-03,2025-08-08,2025-08-08,,,true,false,0,0,Champion left
+O000382,Gymark Oy - new,A00233,Greer Kuskdour,Closed Lost,21919.68,2025-08-13,2025-08-01,2025-08-04,2025-08-13,2025-08-13,,,true,false,0,0,Missing feature
+O000383,Pouxbase Pty Ltd - renewal,A00087,Wilf Burnquiss,Closed Lost,11091.06,2025-09-17,2025-08-02,2025-09-14,2025-09-17,2025-09-17,,,true,false,0,0,Price
+O000384,Shicraft - renewal,A00135,Greer Kuskdour,Closed Lost,23032.44,2025-10-09,2025-08-02,2025-09-16,2025-10-09,2025-10-09,,,true,false,0,0,Timing
+O000385,Tunbase - new,A00234,Wilf Burnquiss,Closed Won,10256.4,2025-11-19,2025-08-09,2025-10-31,2025-11-19,2025-11-19,,,true,true,100,0,
+O000386,Polpoint plc - new,A00235,Cass Ziskthu,Closed Lost,11100,2025-08-24,2025-08-13,2025-08-17,2025-08-24,2025-08-24,,,true,false,0,1,No decision
+O000387,Murcraft Oy - new,A00236,Yuki Cinwiass,Closed Lost,45149.16,2025-10-14,2025-08-27,2025-10-06,2025-10-14,2025-10-14,,,true,false,0,1,Timing
+O000388,Tournport - renewal,A00184,Cass Ziskthu,Closed Lost,14511.9,2025-10-19,2025-09-01,2025-09-30,2025-10-19,2025-10-19,,,true,false,0,0,Missing feature
+O000389,Thougriss - expansion,A00155,Ulla Ceta,Closed Won,25226.4,2025-10-04,2025-09-02,2025-09-30,2025-10-04,2025-10-04,,,true,true,100,1,
+O000390,Briamere Ltd - new,A00237,Cass Ziskthu,Closed Lost,12798,2025-09-18,2025-09-04,2025-09-16,2025-09-18,2025-09-18,,,true,false,0,1,No decision
+O000391,Pruvbase - expansion,A00025,Vida Bryrnfa,Closed Lost,9763.2,2025-09-18,2025-09-04,2025-09-16,2025-09-18,2025-09-18,,,true,false,0,1,Competitor
+O000392,Gemloft Inc - new,A00238,Yuki Cinwiass,Closed Lost,106500,2025-12-04,2025-09-06,2025-12-02,2025-12-04,2025-12-04,,,true,false,0,1,Missing feature
+O000393,Zarkford - new,A00239,Yuki Cinwiass,Closed Lost,76020,2025-10-19,2025-09-08,2025-10-10,2025-10-19,2025-10-19,,,true,false,0,0,Timing
+O000394,Dondvale AG - new,A00240,Cass Ziskthu,Closed Lost,12591.72,2025-09-21,2025-09-08,2025-09-21,2025-09-21,2025-09-21,,,true,false,0,0,No decision
+O000395,Duport - new,A00241,Cass Ziskthu,Closed Won,10578.3,2025-10-29,2025-09-21,2025-10-26,2025-10-29,2025-10-29,,,true,true,100,1,
+O000396,Queford - new,A00242,Cass Ziskthu,Closed Won,11100,2025-11-07,2025-09-22,2025-10-30,2025-11-07,2025-11-07,,,true,true,100,0,
+O000397,Feiford Inc - new,A00243,Xan Dosthisk,Closed Won,26359.2,2025-11-04,2025-09-23,2025-10-25,2025-11-04,2025-11-04,,,true,true,100,0,
+O000398,Zeskline - new,A00244,Jory Tryrntreirn,Closed Lost,119066.4,2025-10-21,2025-09-29,2025-10-21,2025-10-21,2025-10-21,,,true,false,0,1,Missing feature
+O000399,Leimre - new,A00245,Hollis Jiassje,Closed Lost,58993.38,2025-11-11,2025-09-30,2025-11-04,2025-11-11,2025-11-11,,,true,false,0,0,Timing
+O000400,Thaehou - new,A00246,Jory Tryrntreirn,Closed Won,95737.5,2025-11-11,2025-10-02,2025-11-04,2025-11-11,2025-11-11,,,true,true,100,0,
+O000401,Keswell Oy - expansion,A00214,Wilf Burnquiss,Closed Won,4285.32,2025-11-08,2025-10-02,2025-11-07,2025-11-08,2025-11-08,,,true,true,100,0,
+O000402,Quourkwell Pty Ltd - renewal,A00014,Rafe Privvo,Closed Won,92314.44,2025-11-16,2025-10-02,2025-11-11,2025-11-16,2025-11-16,,,true,true,100,1,
+O000403,Caernridge - renewal,A00093,Greer Kuskdour,Closed Lost,11100,2025-12-09,2025-10-02,2025-12-02,2025-12-09,2025-12-09,,,true,false,0,1,Competitor
+O000404,Quaemark GmbH - renewal,A00077,Ivo Rovwias,Closed Won,129629.52,2025-11-18,2025-10-02,2025-11-17,2025-11-18,2025-11-18,,,true,true,100,1,
+O000405,Bufield Ltd - renewal,A00045,Vida Bryrnfa,Closed Won,63268.68,2025-12-02,2025-10-02,2025-11-24,2025-12-02,2025-12-02,,,true,true,100,0,
+O000406,Brethfork - renewal,A00139,Jory Tryrntreirn,Closed Won,62609.46,2025-11-07,2025-10-02,2025-11-01,2025-11-07,2025-11-07,,,true,true,100,0,
+O000407,Gaethfield - renewal,A00141,Wilf Burnquiss,Closed Lost,20773.92,2025-11-17,2025-10-02,2025-11-06,2025-11-17,2025-11-17,,,true,false,0,1,No decision
+O000408,Jaeskfield - renewal,A00182,Jory Tryrntreirn,Closed Won,29100,2025-11-18,2025-10-02,2025-11-05,2025-11-18,2025-11-18,,,true,true,100,1,
+O000409,Doline - new,A00247,Hollis Jiassje,Closed Won,53071.2,2025-12-27,2025-10-04,2025-12-15,2025-12-27,2025-12-27,,,true,true,100,0,
+O000410,Driskfaev BV - new,A00248,Ulla Ceta,Closed Won,99780,2025-12-01,2025-10-15,2025-11-15,2025-12-01,2025-12-01,,,true,true,100,0,
+O000411,Totia - new,A00249,Wilf Vounhou,Closed Lost,130227.06,2026-04-11,2025-10-24,2026-03-21,2026-04-11,2026-04-11,,,true,false,0,0,Champion left
+O000412,Trympoint Inc - new,A00250,Wilf Burnquiss,Closed Won,10356.3,2025-12-09,2025-10-27,2025-12-06,2025-12-09,2025-12-09,,,true,true,100,0,
+O000413,Zounul plc - new,A00251,Greer Kuskdour,Closed Lost,21060,2025-11-23,2025-10-30,2025-11-21,2025-11-23,2025-11-23,,,true,false,0,0,Timing
+O000414,Gahar - renewal,A00185,Jory Tryrntreirn,Closed Lost,54321.3,2025-12-01,2025-11-02,2025-11-29,2025-12-01,2025-12-01,,,true,false,0,0,Missing feature
+O000415,Fialtrend - renewal,A00015,Vida Bryrnfa,Closed Won,148278.9,2026-01-15,2025-11-02,2026-01-14,2026-01-15,2026-01-15,,,true,true,100,1,
+O000416,Laeloft - new,A00252,Cass Ziskthu,Closed Won,29716.44,2025-12-06,2025-11-05,2025-12-02,2025-12-06,2025-12-06,,,true,true,100,0,
+O000417,Laeline - new,A00253,Yuki Cinwiass,Closed Lost,39460.5,2025-12-12,2025-11-09,2025-12-09,2025-12-12,2025-12-12,,,true,false,0,0,Competitor
+O000418,Boskport AG - new,A00254,Ulla Ceta,Closed Lost,43748.64,2025-12-13,2025-11-17,2025-12-09,2025-12-13,2025-12-13,,,true,false,0,0,Timing
+O000419,Rouford - new,A00255,Yuki Cinwiass,Closed Won,56699.82,2026-01-21,2025-11-29,2025-12-26,2026-01-21,2026-01-21,,,true,true,100,1,
+O000420,Troulei - renewal,A00060,Wilf Burnquiss,Closed Lost,11100,2026-01-01,2025-11-30,2025-12-26,2026-01-01,2026-01-01,,,true,false,0,1,Missing feature
+O000421,Voport - renewal,A00099,Hollis Jiassje,Closed Won,116940,2026-01-25,2025-11-30,2026-01-09,2026-01-25,2026-01-25,,,true,true,100,0,
+O000422,Rurkcor plc - new,A00256,Rafe Privvo,Closed Lost,243780,2026-03-07,2025-12-19,2026-01-30,2026-03-07,2026-03-07,,,true,false,0,0,Missing feature
+O000423,Fixport - new,A00257,Wilf Vounhou,Closed Lost,269691.36,2026-02-25,2025-12-31,2026-02-07,2026-02-25,2026-02-25,,,true,false,0,1,No decision
+O000424,Triawell - renewal,A00107,Rafe Privvo,Closed Won,275580,2026-04-02,2025-12-31,2026-02-23,2026-04-02,2026-04-02,,,true,true,100,1,
+O000425,Brialtmere BV - expansion,A00224,Jory Tryrntreirn,Closed Lost,31663.08,2026-01-31,2026-01-21,2026-01-22,2026-01-31,2026-01-31,,,true,false,0,1,Missing feature
+O000426,Draemmark Inc - expansion,A00229,Wilf Vounhou,Closed Lost,78339.84,2026-03-09,2026-01-26,2026-02-27,2026-03-09,2026-03-09,,,true,false,0,0,No decision
+O000427,Groudae LLC - new,A00258,Rafe Privvo,Closed Lost,139280.7,2026-05-12,2026-01-28,2026-05-05,2026-05-12,2026-05-12,,,true,false,0,1,Missing feature
+O000428,Caeloft LLC - renewal,A00200,Wilf Vounhou,Closed Lost,294123.66,2026-03-27,2026-01-30,2026-02-26,2026-03-27,2026-03-27,,,true,false,0,0,Missing feature
+O000429,Bibase Ltd - renewal,A00154,Cass Ziskthu,Closed Won,20820,2026-04-12,2026-01-30,2026-03-26,2026-04-12,2026-04-12,,,true,true,100,1,
+O000430,Bufield Ltd - renewal,A00045,Vida Bryrnfa,Closed Won,57060,2026-04-16,2026-01-30,2026-03-26,2026-04-16,2026-04-16,,,true,true,100,0,
+O000431,Cegate - renewal,A00151,Hollis Jiassje,Closed Won,72791.88,2026-04-06,2026-01-30,2026-04-06,2026-04-06,2026-04-06,,,true,true,100,1,
+O000432,Quussmoum - renewal,A00007,Jory Tryrntreirn,Closed Won,17186.58,2026-04-10,2026-01-30,2026-03-09,2026-04-10,2026-04-10,,,true,true,100,0,
+O000433,Biamark - renewal,A00192,Wilf Vounhou,Closed Won,274220.94,2026-05-07,2026-01-30,2026-05-06,2026-05-07,2026-05-07,,,true,true,100,0,
+O000434,Zumtheth GmbH - renewal,A00039,Vida Bryrnfa,Closed Won,11077.5,2026-04-19,2026-01-30,2026-04-12,2026-04-19,2026-04-19,,,true,true,100,1,
+O000435,Geworks SA - expansion,A00123,Xan Dosthisk,Closed Won,4200,2026-02-27,2026-02-06,2026-02-25,2026-02-27,2026-02-27,,,true,true,100,0,
+O000436,Gronford - new,A00259,Cass Ziskthu,Closed Won,9856.8,2026-03-20,2026-02-13,2026-03-17,2026-03-20,2026-03-20,,,true,true,100,1,
+O000437,Fiamford Inc - new,A00260,Greer Kuskdour,Closed Lost,13915.98,2026-03-11,2026-02-23,2026-03-11,2026-03-11,2026-03-11,,,true,false,0,0,Champion left
+O000438,Nyreirk BV - new,A00261,Jory Tryrntreirn,Closed Won,90452.16,2026-07-06,2026-02-26,2026-05-24,2026-07-06,2026-07-06,,,true,true,100,1,
+O000439,Quussmoum - renewal,A00007,Jory Tryrntreirn,Closed Won,65885.16,2026-07-04,2026-03-02,2026-05-25,2026-07-04,2026-07-04,,,true,true,100,0,
+O000440,Zaskworks - renewal,A00153,Hollis Jiassje,Closed Won,46781.1,2026-07-05,2026-03-02,2026-06-07,2026-07-05,2026-07-05,,,true,true,100,0,
+O000441,Bramark - renewal,A00021,Greer Kuskdour,Closed Won,8385,2026-07-21,2026-03-02,2026-07-04,2026-07-21,2026-07-21,,,true,true,100,0,
+O000442,Tholli - renewal,A00048,Ulla Ceta,Closed Won,45806.1,2026-03-28,2026-03-02,2026-03-25,2026-03-28,2026-03-28,,,true,true,100,1,
+O000443,Curnford BV - renewal,A00110,Ulla Ceta,Closed Won,61715.04,2026-04-23,2026-03-02,2026-04-20,2026-04-23,2026-04-23,,,true,true,100,0,
+O000444,Faerkworks Oy - renewal,A00037,Vida Bryrnfa,Closed Won,22740,2026-07-16,2026-03-02,2026-04-07,2026-07-16,2026-07-16,,,true,true,100,1,
+O000445,Doline - expansion,A00247,Hollis Jiassje,Closed Won,33609.84,2026-07-05,2026-03-04,2026-04-24,2026-07-05,2026-07-05,,,true,true,100,1,
+O000446,Toltline - new,A00262,Wilf Burnquiss,Closed Lost,18680.76,2026-04-09,2026-03-05,2026-03-27,2026-04-09,2026-04-09,,,true,false,0,1,Timing
+O000447,Quuwell AG - new,A00263,Wilf Vounhou,Closed Won,252671.04,2026-08-08,2026-03-21,2026-06-10,2026-08-08,2026-08-08,,,true,true,100,0,
+O000448,Windcraft BV - new,A00264,Xan Dosthisk,Closed Lost,10234.2,2026-05-01,2026-03-24,2026-04-24,2026-05-01,2026-05-01,,,true,false,0,1,No budget
+O000449,Heltmu - new,A00265,Greer Kuskdour,Closed Lost,12432.42,2026-04-10,2026-03-25,2026-04-09,2026-04-10,2026-04-10,,,true,false,0,0,Missing feature
+O000450,Semere SA - renewal,A00041,Vida Bryrnfa,Closed Won,62430.78,2026-07-12,2026-04-01,2026-07-09,2026-07-12,2026-07-12,,,true,true,100,0,
+O000451,Caehub - renewal,A00019,Vida Bryrnfa,Closed Won,105431.34,2026-07-05,2026-04-01,2026-07-04,2026-07-05,2026-07-05,,,true,true,100,1,
+O000452,Koworks - renewal,A00006,Vida Bryrnfa,Closed Won,126123,2026-07-06,2026-04-01,2026-07-05,2026-07-06,2026-07-06,,,true,true,100,0,
+O000453,Drabase Oy - new,A00266,Rafe Privvo,Closed Won,163740,2026-07-13,2026-04-07,2026-06-04,2026-07-13,2026-07-13,,,true,true,100,1,
+O000454,Kocia BV - new,A00267,Hollis Jiassje,Closed Won,64023.96,2026-07-09,2026-04-16,2026-07-06,2026-07-09,2026-07-09,,,true,true,100,0,
+O000455,Thucond plc - new,A00268,Cass Ziskthu,Closed Lost,15206.7,2026-05-02,2026-04-17,2026-05-01,2026-05-02,2026-05-02,,,true,false,0,0,Missing feature
+O000456,Kivmark Pty Ltd - new,A00269,Cass Ziskthu,Closed Lost,9312.9,2026-06-10,2026-04-29,2026-06-08,2026-06-10,2026-06-10,,,true,false,0,0,Missing feature
+O000457,Geworks SA - renewal,A00123,Xan Dosthisk,Closed Lost,10845.9,2026-06-22,2026-05-02,2026-06-18,2026-06-22,2026-06-22,,,true,false,0,1,Champion left
+O000458,Keswell Oy - renewal,A00214,Wilf Burnquiss,Closed Lost,18540,2026-05-30,2026-05-02,2026-05-30,2026-05-30,2026-05-30,,,true,false,0,0,
+O000459,Brigrove Oy - renewal,A00175,Wilf Burnquiss,Closed Lost,13937.4,2026-05-29,2026-05-02,2026-05-25,2026-05-29,2026-05-29,,,true,false,0,0,Competitor
+O000460,Quycraft Pty Ltd - renewal,A00033,Vida Bryrnfa,Closed Won,12653.28,2026-07-04,2026-05-02,2026-07-02,2026-07-04,2026-07-04,,,true,true,100,0,
+O000461,Peport - renewal,A00020,Vida Bryrnfa,Closed Won,37045.92,2026-07-05,2026-05-02,2026-06-13,2026-07-05,2026-07-05,,,true,true,100,0,
+O000462,Draeltworks - renewal,A00012,Vida Bryrnfa,Closed Won,289050.48,2026-07-09,2026-05-02,2026-07-01,2026-07-09,2026-07-09,,,true,true,100,1,
+O000463,Zaltford - renewal,A00113,Rafe Privvo,Closed Won,128940,2026-07-04,2026-05-02,2026-06-30,2026-07-04,2026-07-04,,,true,true,100,1,
+O000464,Drussridge Inc - renewal,A00115,Greer Kuskdour,Closed Won,17700,2026-07-05,2026-05-02,2026-07-04,2026-07-05,2026-07-05,,,true,true,100,0,
+O000465,Fourngrove LLC - renewal,A00036,Vida Bryrnfa,Closed Won,111971.82,2026-07-16,2026-05-02,2026-06-25,2026-07-16,2026-07-16,,,true,true,100,0,
+O000466,Queixbase - renewal,A00212,Greer Kuskdour,Closed Won,11460,2026-07-15,2026-05-02,2026-06-29,2026-07-15,2026-07-15,,,true,true,100,1,
+O000467,Thougriss - renewal,A00155,Ulla Ceta,Closed Won,92067.3,2026-07-17,2026-05-02,2026-07-10,2026-07-17,2026-07-17,,,true,true,100,1,
+O000468,Triarhub GmbH - expansion,A00203,Cass Ziskthu,Closed Won,3362.88,2026-07-08,2026-05-08,2026-06-24,2026-07-08,2026-07-08,,,true,true,100,0,
+O000469,Braevlym - new,A00270,Ulla Ceta,Closed Won,103948.26,2026-10-02,2026-05-13,2026-09-14,2026-10-02,2026-10-02,,,true,true,100,0,
+O000470,Braskfield - expansion,A00027,Vida Bryrnfa,Closed Lost,57903.84,2026-07-16,2026-05-13,2026-07-04,2026-07-16,2026-07-16,,,true,false,0,0,Price
+O000471,Triawell - expansion,A00107,Rafe Privvo,Closed Won,50089.2,2026-07-21,2026-05-14,2026-06-26,2026-07-21,2026-07-21,,,true,true,100,0,
+O000472,Jialso SA - new,A00271,Hollis Jiassje,Closed Lost,60420,2026-06-13,2026-05-18,2026-06-08,2026-06-13,2026-06-13,,,true,false,0,0,Competitor
+O000473,Kiassquou AG - new,A00272,Rafe Privvo,Closed Won,210654.36,2026-08-08,2026-05-20,2026-07-22,2026-08-08,2026-08-08,,,true,true,100,1,
+O000474,Quasridge - new,A00273,Jory Tryrntreirn,Closed Won,53605.8,2026-07-07,2026-05-21,2026-06-26,2026-07-07,2026-07-07,,,true,true,100,1,
+O000475,Gopoint - new,A00274,Greer Kuskdour,Closed Lost,12626.46,2026-06-01,2026-05-23,2026-05-30,2026-06-01,2026-06-01,,,true,false,0,1,No budget
+O000476,Fyfield - renewal,A00178,Jory Tryrntreirn,Closed Lost,72180,2026-06-29,2026-06-02,2026-06-27,2026-06-29,2026-06-29,,,true,false,0,1,No decision
+O000477,Laefield - renewal,A00065,Rafe Privvo,Closed Won,160609.14,2026-08-06,2026-06-02,2026-07-29,2026-08-06,2026-08-06,,,true,true,100,0,
+O000478,Tiskbase GmbH - renewal,A00226,Yuki Cinwiass,Closed Won,40957.98,2026-10-07,2026-06-02,2026-09-30,2026-10-07,2026-10-07,,,true,true,100,1,
+O000479,Brialtmere BV - renewal,A00224,Jory Tryrntreirn,Closed Won,43799.28,2026-08-20,2026-06-02,2026-07-27,2026-08-20,2026-08-20,,,true,true,100,0,
+O000480,Dovline GmbH - new,A00275,Greer Kuskdour,Closed Lost,17580,2026-06-20,2026-06-04,2026-06-19,2026-06-20,2026-06-20,,,true,false,0,1,Champion left
+O000481,Thouskford Pty Ltd - new,A00276,Wilf Vounhou,Closed Lost,256390.02,2026-09-27,2026-06-08,2026-09-04,2026-09-27,2026-09-27,,,true,false,0,0,Competitor
+O000482,Thoustack - new,A00277,Hollis Jiassje,Closed Lost,56707.86,2026-08-16,2026-06-09,2026-08-12,2026-08-16,2026-08-16,,,true,false,0,0,No decision
+O000483,Thirkfield - new,A00278,Xan Dosthisk,Closed Lost,17330.1,2026-07-07,2026-06-11,2026-07-04,2026-07-07,2026-07-07,,,true,false,0,1,No decision
+O000484,Zyrnhub Inc - new,A00279,Wilf Burnquiss,Closed Lost,25140,2026-07-11,2026-06-14,2026-07-08,2026-07-11,2026-07-11,,,true,false,0,0,Competitor
+O000485,Breithnel - new,A00280,Hollis Jiassje,Closed Lost,70761.42,2026-07-04,2026-06-14,2026-06-28,2026-07-04,2026-07-04,,,true,false,0,0,Timing
+O000486,Geimbase - new,A00281,Cass Ziskthu,Closed Won,15130.08,2026-07-17,2026-06-16,2026-07-11,2026-07-17,2026-07-17,,,true,true,100,1,
+O000487,Tunbase - expansion,A00234,Wilf Burnquiss,Closed Lost,6733.2,2026-07-10,2026-06-16,2026-07-06,2026-07-10,2026-07-10,,,true,false,0,1,Competitor
+O000488,Laeloft - expansion,A00252,Cass Ziskthu,Closed Lost,5409.6,2026-06-26,2026-06-18,2026-06-26,2026-06-26,2026-06-26,,,true,false,0,1,Timing
+O000489,Multmark SA - expansion,A00165,Ulla Ceta,Closed Won,18030.6,2026-09-12,2026-06-25,2026-09-10,2026-09-12,2026-09-12,,,true,true,100,0,
+O000490,Draeltworks - expansion,A00012,Vida Bryrnfa,Closed Won,160103.64,2026-08-02,2026-06-26,2026-08-02,2026-08-02,2026-08-02,,,true,true,100,0,
+O000491,Nygate Oy - renewal,A00180,Cass Ziskthu,Closed Lost,11116.14,2026-07-21,2026-07-02,2026-07-15,2026-07-21,2026-07-21,,,true,false,0,0,Missing feature
+O000492,Durkwour - renewal,A00210,Hollis Jiassje,Closed Won,85620,2026-09-16,2026-07-02,2026-08-04,2026-09-16,2026-09-16,,,true,true,100,1,
+O000493,Biamark - expansion,A00192,Wilf Vounhou,Closed Lost,76791,2026-09-08,2026-07-17,2026-09-01,2026-09-08,2026-09-08,,,true,false,0,1,Price
+O000494,Ciavworks - expansion,A00206,Ulla Ceta,Closed Won,72122.4,2026-09-09,2026-07-18,2026-08-30,2026-09-09,2026-09-09,,,true,true,100,0,
+O000495,Cosgra BV - new,A00282,Wilf Burnquiss,Closed Lost,13658.1,2026-09-02,2026-07-27,2026-08-17,2026-09-02,2026-09-02,,,true,false,0,0,Missing feature
+O000496,Dundpra LLC - new,A00283,Cass Ziskthu,Closed Lost,15180,2026-08-18,2026-07-28,2026-08-16,2026-08-18,2026-08-18,,,true,false,0,1,Competitor
+O000497,Therntaend SA - new,A00284,Xan Dosthisk,Closed Won,9219.42,2026-08-31,2026-08-02,2026-08-31,2026-08-31,2026-08-31,,,true,true,100,1,
+O000498,Draemmark Inc - renewal,A00229,Wilf Vounhou,Closed Won,196293.48,2026-10-03,2026-08-02,2026-09-16,2026-10-03,2026-10-03,,,true,true,100,0,
+O000499,Duport - renewal,A00241,Cass Ziskthu,Closed Lost,11115.48,2026-09-02,2026-08-02,2026-08-30,2026-09-02,2026-09-02,,,true,false,0,1,No budget
+O000500,Lyssthe AG - new,A00285,Rafe Privvo,Closed Lost,150479.7,2026-10-23,2026-08-16,2026-09-27,2026-10-23,2026-10-23,,,true,false,0,0,Timing
+O000501,Fiaxvale Ltd - new,A00286,Bram Gaquork,Closed Lost,13224.6,2026-09-30,2026-08-16,2026-09-14,2026-09-30,2026-09-30,,,true,false,0,1,Missing feature
+O000502,Shiamere plc - new,A00287,Hollis Jiassje,Closed Lost,24725.46,2026-09-24,2026-08-25,2026-09-24,2026-09-24,2026-09-24,,,true,false,0,0,Champion left
+O000503,Grymark - new,A00288,Ulla Ceta,Closed Won,71235.78,2026-09-23,2026-08-26,2026-09-14,2026-09-23,2026-09-23,,,true,true,100,0,
+O000504,Razialt SA - new,A00289,Wilf Vounhou,Closed Lost,145020,2026-10-17,2026-08-29,2026-10-13,2026-10-17,2026-10-17,,,true,false,0,1,Champion left
+O000505,Feiford Inc - renewal,A00243,Xan Dosthisk,Closed Lost,27134.1,2026-11-03,2026-09-01,2026-10-31,2026-11-03,2026-11-03,,,true,false,0,1,Competitor
+O000506,Queford - renewal,A00242,Cass Ziskthu,Closed Lost,11698.14,2026-10-16,2026-09-01,2026-10-08,2026-10-16,2026-10-16,,,true,false,0,1,Price
+O000507,Thaehou - renewal,A00246,Jory Tryrntreirn,Closed Lost,100517.22,2026-10-11,2026-09-01,2026-10-05,2026-10-11,2026-10-11,,,true,false,0,1,Price
+O000508,Tunbase - renewal,A00234,Wilf Burnquiss,Closed Won,9523.8,2026-11-21,2026-09-01,2026-10-30,2026-11-21,2026-11-21,,,true,true,100,0,
+O000509,Kiamark - new,A00290,Xan Dosthisk,Decision Maker Bought-In,13318.2,2026-12-21,2026-09-04,2026-11-20,2026-11-30,2026-11-06,Security review call,2026-12-02,false,false,57,0,
+O000510,Kuswell GmbH - new,A00291,Wilf Vounhou,Closed Won,235914.18,2026-10-26,2026-09-07,2026-10-06,2026-10-26,2026-10-26,,,true,true,100,0,
+O000511,Wianthu - new,A00292,Rafe Privvo,Closed Lost,231420,2026-10-31,2026-09-21,2026-10-30,2026-10-31,2026-10-31,,,true,false,0,0,Price
+O000512,Howell Ltd - new,A00293,Bram Gaquork,Closed Lost,16743.78,2026-10-18,2026-09-30,2026-10-18,2026-10-18,2026-10-18,,,true,false,0,0,No budget
+O000513,Durkwour - expansion,A00210,Hollis Jiassje,Decision Maker Bought-In,20280,2027-02-10,2026-09-30,2026-11-20,2026-11-30,2026-10-22,,,false,false,57,1,
+O000514,Brethfork - renewal,A00139,Jory Tryrntreirn,Qualified To Buy,65766.48,2026-12-21,2026-08-29,2026-10-06,2026-11-30,2026-11-11,Technical demo,2026-12-17,false,false,33,2,
+O000515,Quourkwell Pty Ltd - renewal,A00014,Rafe Privvo,Contract Sent,96917.58,2027-01-17,2026-10-02,2026-11-23,2026-11-30,2026-11-18,Technical demo,2026-12-10,false,false,80,2,
+O000516,Quaemark GmbH - renewal,A00077,Ivo Rovwias,Decision Maker Bought-In,136113.18,2027-02-09,2026-10-02,2026-11-21,2026-11-30,2026-11-23,Send order form,2026-12-07,false,false,57,2,
+O000517,Jaeskfield - renewal,A00182,Jory Tryrntreirn,Decision Maker Bought-In,29100,2026-11-13,2026-08-29,2026-11-27,2026-11-30,2026-11-15,Security review call,2026-12-18,false,false,57,0,
+O000518,Driskfaev BV - renewal,A00248,Ulla Ceta,Closed Won,102716.76,2026-11-17,2026-10-02,2026-10-21,2026-11-17,2026-11-17,,,true,true,100,1,
+O000519,Bufield Ltd - renewal,A00045,Vida Bryrnfa,Contract Sent,65143.26,2026-12-18,2026-10-02,2026-11-24,2026-11-30,2026-11-21,Send order form,2026-12-18,false,false,80,0,
+O000520,Laeloft - renewal,A00252,Cass Ziskthu,Contract Sent,29722.8,2027-01-17,2026-05-11,2026-11-27,2026-11-30,2026-11-19,Technical demo,2026-12-12,false,false,80,4,
+O000521,Trympoint Inc - renewal,A00250,Wilf Burnquiss,Contract Sent,10921.68,2026-12-30,2026-09-26,2026-11-25,2026-11-30,2026-10-09,Send proposal,2026-12-03,false,false,80,2,
+O000522,Doline - renewal,A00247,Hollis Jiassje,Contract Sent,86694.3,2026-12-30,2026-10-02,2026-11-12,2026-11-30,2026-11-21,Send order form,2026-12-14,false,false,80,1,
+O000523,Wavstack - new,A00294,Ulla Ceta,Closed Lost,49477.14,2026-11-05,2026-10-14,2026-10-20,2026-11-05,2026-11-05,,,true,false,0,0,Missing feature
+O000524,Liabase - new,A00295,Ulla Ceta,Contract Sent,83700,2027-01-29,2026-10-16,2026-11-22,2026-11-30,2026-11-24,Pricing review,2026-12-13,false,false,80,2,
+O000525,Semere SA - expansion,A00041,Vida Bryrnfa,Contract Sent,43680,2027-01-24,2026-08-26,2026-11-22,2026-11-30,2026-11-29,Send proposal,2026-12-19,false,false,80,2,
+O000526,Pullark GmbH - new,A00296,Yuki Cinwiass,Qualified To Buy,49502.16,2027-01-13,2026-11-01,2026-11-26,2026-11-30,2026-11-25,,,false,false,33,0,
+O000527,Fialtrend - renewal,A00015,Vida Bryrnfa,Qualified To Buy,155700,2026-12-27,2026-07-30,2026-11-28,2026-11-30,2026-11-20,Security review call,2026-12-13,false,false,33,1,
+O000528,Rouford - renewal,A00255,Yuki Cinwiass,Closed Lost,66118.2,2026-11-30,2026-11-02,2026-11-26,2026-11-30,2026-11-30,,,true,false,0,1,Timing
+O000529,Durkwour - expansion,A00210,Ivo Rovwias,Decision Maker Bought-In,22440,2026-12-20,2026-11-05,2026-11-30,2026-11-30,2026-11-28,Security review call,2026-12-20,false,false,57,0,
+O000530,Voport - renewal,A00099,Hollis Jiassje,Appointment Scheduled,120495.54,2027-01-19,2026-06-30,2026-11-30,2026-11-30,2026-11-24,Exec sponsor meeting,2026-12-05,false,false,10,0,
+O000531,Bufield Ltd add-on,A00045,Vida Bryrnfa,Appointment Scheduled,19500,2027-01-29,2026-11-10,,2026-11-30,2026-11-10,Scope the add-on,2026-12-07,false,false,10,0,

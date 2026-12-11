@@ -46,7 +46,8 @@
     "competitor_domains": [],
     "small_sample": 30,
     "win_chance_prior": 10,
-    "lost_reason_min_share": 0.05
+    "lost_reason_min_share": 0.05,
+    "currency": null
   },
   "labelling": {
     "outcome_field": "nrr_pct",
@@ -394,6 +395,15 @@
   ],
   "iv_floor_lowered": false,
   "model_is_weak": false,
+  "attributes_below_iv_keep": 0,
+  "currency": null,
+  "currency_check": {
+    "code": null,
+    "source": "not stated",
+    "found": [],
+    "mixed": false,
+    "conflict": []
+  },
   "backtest": {
     "tiers": [
       {
@@ -500,6 +510,8 @@
     "fit_failures_fall_with_tier": true,
     "fit_win_rate_rises_with_tier": true,
     "raw_win_rate_rises_with_tier": false,
+    "fit_win_rate_gap": 0.44,
+    "raw_win_rate_gap": -0.029,
     "passed": true,
     "verdict": "passed",
     "retention_intervals_overlap": false

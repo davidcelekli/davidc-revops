@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "First five claim rows match claim_results.csv (e.g. bookings_cur recomputed 65410557.55, difference -557.55).",
+   "quote": "bookings_cur,TRUE,bookings,2027-Q2,,$65.41M,65410557.55,-557.55"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Data is USD and only $ is used.",
+   "quote": "Bookings (USD)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Difference column equals stated minus recomputed, as labelled.",
+   "quote": "| bookings_cur | TRUE | $65.41M | 65,410,557.55 | -557.55 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "A settle note refers to internal pipeline plumbing (a sibling skill output field), meant for the agent, not the reader.",
+   "quote": "or the sibling skill's output field that holds it"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Verdict counts (8 TRUE, 1 PARTIAL, 3 FALSE, 2 UNVERIFIED) match the table rows; no contradictions found.",
+   "quote": "14 claims: 8 TRUE, 1 PARTIAL, 3 FALSE, 2 UNVERIFIED."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Fithfield Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Sable Syndpi",
+      "email": "sable.syndpi@fithfield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zara Buthrusk",
+      "email": "zara.buthrusk@pallisade.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "a6d110429fc0bd2a239e31742086c129ba850f614090e03eb8bf67bae4974942",
+    "document.html": "37979cef7fe93168477e402b777e7db6ef544bfddb9bab8e7ab2b5a923fa1b28",
+    "document.pdf": "ec853f5f2ee549059d6dfe4d4d5b1ce026ed5774c4edf03093057b4fc3ed3deb"
+  },
+  "replaced_characters": []
+}

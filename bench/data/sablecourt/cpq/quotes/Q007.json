@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "18 Example Road",
+    "billing_contact": "Amos Stondshe",
+    "billing_email": "ap@broundhub.example",
+    "company_number": "CN-57935",
+    "name": "Broundhub",
+    "phone": "555-0130",
+    "po_number": "PO-5408",
+    "registered_address": "33 Example Road",
+    "tax_id": "EX-TAX-813394"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "52",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Broundhub",
+  "signatories": [
+    {
+      "email": "amos.stondshe@broundhub.example",
+      "name": "Amos Stondshe",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "esme.toxda@sablecourt.example",
+      "name": "Esme Toxda",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Broundhub only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SABL-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Sablecourt Payroll Inc.",
+    "seller_name": "Sablecourt Payroll",
+    "use_case": "Analytics for Broundhub"
+  }
+}

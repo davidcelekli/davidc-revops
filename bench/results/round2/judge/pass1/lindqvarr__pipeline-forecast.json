@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Forecast method amounts match forecast data (e.g. category-weighted $71,150,518, rep call $54,722,618).",
+   "quote": "2027-Q2,category-weighted,71150517.74"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are USD and shown with $.",
+   "quote": "Amounts are in USD (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Defined columns (Open coverage, To-go coverage, Accuracy, Bias) follow their formulas.",
+   "quote": "Open coverage = open pipeline / target."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholders found in report.md.",
+   "quote": "## Weekly review agenda"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "No internal contradictions found; point estimate is median of the three model methods listed.",
+   "quote": "Point estimate: **$71,150,518**, the median of 3 model method(s)"
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "Report flags the rep call below closed won for 2027-Q2.",
+   "quote": "**The rep call ($54,722,618) is below what has already closed won this quarter ($65,410,558).**"
+  }
+ ]
+}

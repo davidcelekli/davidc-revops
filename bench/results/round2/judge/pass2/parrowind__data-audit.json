@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Top issue counts and open amounts match issues.csv and audit_summary.json (e.g. stale 11 / 39,386).",
+   "quote": "| Stale deals | 11 | 11 | $39,386 | medium |"
+  },
+  {
+   "id": "currency",
+   "decision": "abstain",
+   "reason": "Report uses $, but none of this packet's evidence files states the data's currency, so it cannot be confirmed or refuted.",
+   "quote": ""
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Scorecard and issue table headings describe their numbers; pipeline-weighted row states its basis.",
+   "quote": "The pipeline-weighted score counts open deals only."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report points the reader to the skill's internal templates/ folder, a note about skill files.",
+   "quote": "rename it to the name in `templates/` and re-run"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Scores, issue counts, stage table and fix plan agree with each other; no contradictions found.",
+   "quote": "| **Overall: records with no issues** | **84%** | 4367 | 718 |"
+  }
+ ]
+}

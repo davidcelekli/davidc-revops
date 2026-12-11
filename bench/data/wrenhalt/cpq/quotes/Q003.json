@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "7 Example Road",
+    "billing_contact": "Bea Drerkoth",
+    "billing_email": "ap@vylvale.example",
+    "company_number": "CN-52543",
+    "name": "Vylvale",
+    "phone": "555-0111",
+    "po_number": "PO-6425",
+    "registered_address": "30 Example Road",
+    "tax_id": "EX-TAX-341569"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "19",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Vylvale",
+  "signatories": [
+    {
+      "email": "bea.drerkoth@vylvale.example",
+      "name": "Bea Drerkoth",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zara.praltdi@wrenhalt.example",
+      "name": "Zara Praltdi",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CZ",
+    "entities_covered": "Vylvale only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-WREN-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PL",
+    "seller_legal_name": "Wrenhalt Freight Ltd",
+    "seller_name": "Wrenhalt Freight",
+    "use_case": "Compliance for Vylvale"
+  }
+}

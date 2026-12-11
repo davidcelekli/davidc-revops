@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "First five findings match conversion_by_type.csv and engagement_vs_outcome.csv (76% n=70, 94% n=103, 60% n=42, 56% n=34) and stalled_open_deals.csv (5).",
+   "quote": "Type New business converts 76% (64%-84%, n=70) at Decision Maker Bought-In"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report shows no money amounts, so no wrong currency appears.",
+   "quote": "295 deals: 136 won, 116 lost, 43 open."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Column headings describe their measures (e.g. Died there, of closed deals that entered it, with matching n).",
+   "quote": "| Stage | Lost here | Share of losses | Died there, of closed deals that entered it |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholders.",
+   "quote": "Read-only: nothing in the CRM was changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Counts reconcile across sections (132+120=252; 123+30+99=252; journey counts 136/116/43).",
+   "quote": "132 deals; 120 closed sooner and are left out"
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "Cycle lengths are per deal, and account timelines name each deal with its own open-to-close days.",
+   "quote": "Each deal measured on its own, from its opening to its close"
+  }
+ ]
+}

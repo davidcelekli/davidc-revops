@@ -144,6 +144,19 @@ class Export(unittest.TestCase):
         self.assertEqual(order[-1], "/api/dashboards/{d}")
 
 
+class RangeLabels(unittest.TestCase):
+    def test_range_series_carry_the_widget_labels(self):
+        # the forecast range's low and high are the reps' commit and best case, its point the model's median
+        import redash_export as rx
+        w = {"type": "range", "category": "period", "low": "low", "point": "point", "high": "high",
+             "low_label": "Commit", "point_label": "Model point", "high_label": "Best case"}
+        opts = rx.chart_options(w, ["period", "low", "point", "high"])
+        self.assertEqual({k: v["name"] for k, v in opts["seriesOptions"].items()},
+                         {"low": "Commit", "point": "Model point", "high": "Best case"})
+        self.assertEqual(rx.chart_options(dict(w, low_label=None, point_label=None, high_label=None),
+                                          ["period", "low", "point", "high"])["seriesOptions"], {})
+
+
 class HostileHeaders(unittest.TestCase):
     """The review's repro: CSV headers that break out of a SQL comment or an identifier."""
 

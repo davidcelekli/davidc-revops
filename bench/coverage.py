@@ -19,6 +19,8 @@ Minimums (DESIGN section 5):
   cpq x status (ready needs_approval missing_values problems): >= 6 quotes
   claim-check x verdict (TRUE FALSE PARTIAL UNVERIFIED) and footing: >= 8 claims; a pack per company, >= 3 refused
   dashboards x source skill: every company
+  currency sign: >= 6 single-currency non-USD companies per money-reporting skill (pipeline-forecast,
+    territories, renewals); territories decoys in a peer group with a ramping rep: >= 3 companies
 Cells an archetype cannot host are lowered or waived in bench/coverage_exemptions.json (with a reason).
 
 Usage: python3 bench/coverage.py [--keys DIR] [--roster FILE] [--worlds DIR] [--exemptions FILE] [--out DIR]
@@ -42,8 +44,12 @@ MINIMUMS = {
     "input_kind": 12, "input_kind_companies": 8,
     "cpq_status": 6,
     "claim_verdict": 8, "claim_footing": 8, "claim_refused": 3,
+    "currency_sign": 6, "peer_has_ramping": 3,
 }
 MOTIONS = ["plg", "sales_led", "hybrid"]
+# company-level checks with their own cell below (only single-currency non-USD companies can host them)
+OWN_CELL = ("currency_sign",)
+COMPANY_CHECKS = ("currency_sign", "call_below_won", "rep_call_below_won", "deal_cycle")
 ERAS = ["legacy", "scale_up", "ai_native"]
 OTHER_SLICES = {"model": ["subscription", "usage", "hybrid", "services", "transactional", "hardware_service"],
                 "size_band": ["micro", "small", "mid", "large", "mega"], "crm_style": ["SF", "HS", "X"],
@@ -253,6 +259,8 @@ def build(keys, roster, worlds_messy, ex, minimums=None):
                                  "decoy_only": not pos,
                                  "hard": len({(f["slug"], f["unit"]) for f in rows if f["hard"]}),
                                  "slices": slices}
+            if ft in OWN_CELL:
+                continue
             what = "decoys" if not pos else "plants"
             record("ft_plants", skill, ft, "overall", None, len(units), mins["ft_plants"],
                    f"add {what} of {ft}: plan entry in bench/gen/plan_plants.py, then regenerate")
@@ -263,7 +271,10 @@ def build(keys, roster, worlds_messy, ex, minimums=None):
                     record(rule, skill, ft, sl, v, slices[sl].get(v, 0), mins[rule], f"plant {ft} at a {v} company")
         if skill == "dashboards" or not fs:
             continue
-        pos_units = {(f["slug"], f["unit"]) for f in fs if not f["decoy"] and f["class"] in ("recall", "numeric")}
+        # company-level checks with no plant (currency, calls vs won, per-deal cycles) are not planted findings and
+        # need no planted decoys
+        pos_units = {(f["slug"], f["unit"]) for f in fs if not f["decoy"] and f["class"] in ("recall", "numeric")
+                     and f["finding_type"] not in COMPANY_CHECKS}
         dec_units = {(f["slug"], f["unit"]) for f in fs if f["decoy"]}
         want = int(-(-len(pos_units) * mins["decoy_ratio"] // 1))
         record("decoy_ratio", skill, "*", "overall", None, len(dec_units), want,
@@ -334,6 +345,19 @@ def build(keys, roster, worlds_messy, ex, minimums=None):
     record("claim_refused", "claim-check", "*", "overall", None, special["claim_packs"]["refused"],
            mins["claim_refused"], "make more packs refuse (non-footing or FALSE claims)",
            sorted(s for s, v in packs.items() if v == "built")[:3] or suggest("claim-check", "*"))
+    # shapes that broke the held-out run: a non-USD report per money-reporting skill, and a territories in-band
+    # decoy whose peer group has a ramping rep (peer mean over ramped reps vs every active rep)
+    special["currency_sign"] = {}
+    for sk in ("pipeline-forecast", "territories", "renewals"):
+        have = sorted({f["slug"] for f in by_skill.get(sk, []) if f["finding_type"] == "currency_sign"})
+        special["currency_sign"][sk] = len(have)
+        record("currency_sign", sk, "currency_sign", "overall", None, len(have), mins["currency_sign"],
+               "single-currency non-USD companies whose report is checked for bare $ figures")
+    ramp = sorted({f["slug"] for f in by_skill.get("territories", [])
+                   if f["decoy"] and str(f["tags"].get("peer_has_ramping")) == "True"})
+    special["peer_has_ramping"] = len(ramp)
+    record("peer_has_ramping", "territories", "*", "overall", None, len(ramp), mins["peer_has_ramping"],
+           "territories decoys whose peer group includes a ramping rep")
     db = by_skill.get("dashboards", [])
     sources = sorted({f["run"] for f in db if f["run"]})
     special["dashboards"] = {}

@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings (76% n=70 vs 93% n=121, p=0.00048; 94% vs 78%; engagement bands; 5 stalled) match conversion_by_type.csv, engagement_vs_outcome.csv and stalled_open_deals.csv.",
+   "quote": "type,New business,3,Decision Maker Bought-In,Contract Sent,70,53,0.757"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Report shows no money figures, so no wrong currency appears.",
+   "quote": "295 deals: 136 won, 116 lost, 43 open."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Share, Reached/Advanced and Days columns follow their stated definitions (e.g. 252/295 = 85%).",
+   "quote": "| Appointment Scheduled | Qualified To Buy | forward | 252 | 85% |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholder text found.",
+   "quote": "Read-only: nothing in the CRM was changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Stalled breakdown (3 stage, 2 silence) matches the table; transitions, losses and conversion tables agree.",
+   "quote": "5 open deals look stalled: 3 past the won-deal P75 in their stage, 2 in a long silence."
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "Cycle lengths are per deal, created to close, and each account deal is named with its own days.",
+   "quote": "O000188 (New business): opened 2022-10-06, closed won 2022-10-18 after 12 days."
+  }
+ ]
+}

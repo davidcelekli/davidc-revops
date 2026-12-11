@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Broundhub",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Amos Stondshe",
+      "email": "amos.stondshe@broundhub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Esme Toxda",
+      "email": "esme.toxda@sablecourt.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "6411bf745bf0af086f979ae64413d037475e27f1364e0f44fd01177090121da2",
+    "document.html": "4ac25758ed95e51521e426d78e722838c023ca456330d7d8f0525b75b27cae77",
+    "document.pdf": "bbaca92b055917875a1aa64959bcca57380a33409bde4a24d213b79843594169"
+  },
+  "replaced_characters": []
+}

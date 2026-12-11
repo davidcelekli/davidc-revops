@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Top issues and fix plan counts and amounts match issues.csv and fix_plan.csv (e.g. 38 stale deals, $14,762,763).",
+   "quote": "| Stale deals | 38 | $14,762,763 | medium |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Money is shown consistently with $; no other currency sign appears.",
+   "quote": "| **Pipeline-weighted: open pipeline on clean deals** | **65%** | $47,958,006 open | $16,690,558 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Scorecard and fix plan headings describe their numbers; the fix-plan ranking follows the priority in fix_plan.csv.",
+   "quote": "| Measure | Score | Records | Failing |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "The report contains a note addressed to the agent that refers to SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The only merge group is marked review, do not merge, yet the report lists it as keep/merge and recommends applying the merge proposals.",
+   "quote": "1 groups are marked **review, don't merge**"
+  }
+ ]
+}

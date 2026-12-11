@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Hyxport",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Wren Zugre",
+      "email": "wren.zugre@hyxport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Kit Priavgram",
+      "email": "kit.priavgram@thistlegrid.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "7ee5486286b47cc3b19b7e63ec06708b14830c9ad737c3458210232f8257ff57",
+    "document.html": "00ebb26e610b07e67f4c6f698262aa8f878f67a5a2f97ed66e6d510c066f44ac",
+    "document.pdf": "05f7c44a7c501cb637b3faf8beedee2cf608e6d8078550448aff0a846c2ce0fb"
+  },
+  "replaced_characters": []
+}

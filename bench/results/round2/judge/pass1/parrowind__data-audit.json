@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Scorecard and top-issue figures (84%, 55%, stale deals 11 / $39,386, etc.) match audit_summary.json and fix_plan.csv.",
+   "quote": "| Stale deals | 11 | $39,386 | medium |"
+  },
+  {
+   "id": "currency",
+   "decision": "abstain",
+   "reason": "No evidence file in this packet states the data currency, so the \"$\" sign cannot be checked.",
+   "quote": ""
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Scorecard and fix-plan headings describe their numbers (e.g. Score = share passing, Failing counts); no mislabelled calculation found.",
+   "quote": "Each score is the share of records that pass every check in that dimension."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report includes an agent-directed note referencing SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The only merge group is marked \"review, don't merge\", yet the report lists it as keep/merge and recommends applying it.",
+   "quote": "- A001: keep A00583 (Proxbase BV), merge A00790."
+  }
+ ]
+}

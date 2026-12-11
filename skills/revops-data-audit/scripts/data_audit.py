@@ -927,7 +927,7 @@ class Audit:
                 order_src = "median probability on the opportunities"
             elif self.cfg["stage_order"]:
                 open_names = list(self.cfg["stage_order"])
-                order_src = "config stage_order"
+                order_src = "the stage order in your settings"
             elif not open_names:
                 open_names = seen
         self.open_stages = open_names
@@ -1423,7 +1423,7 @@ class Audit:
                 self.skip(check, f"no {f.replace('_', ' ')} column in the opportunity export")
             elif rq.get(f, 99) > 1 and not self.rank:
                 self.skip(check, "stage order unknown: add stage settings with an order or probability, "
-                                 "a probability column, or stage_order in the config")
+                                 "a probability column, or a stage order in your settings")
         # amount and next step have their own checks; account and owner are covered by the orphan check;
         # ID and stage can't be blank in a usable export. Each blank is counted once.
         own_check = set(dedicated) | {"account_id", "owner", "opportunity_id", "id", "stage"}
@@ -1878,14 +1878,14 @@ class Audit:
             if any_field:
                 compared += 1
                 passed += ok
-        return {"score": round(passed / compared, 3), "records": compared} if compared else None
+        return {"score": round(passed / compared, 3), "records": compared, "passed": passed} if compared else None
 
     def usage(self):
         rows = [r for r in getattr(self, "field_rows", []) if r["_used"] not in (None, "")]
         if not rows:
             return None
         used = sum(1 for r in rows if (num(r["_used"]) or 0) > 0 or truthy(r["_used"]))
-        return {"score": round(used / len(rows), 3), "records": len(rows)}
+        return {"score": round(used / len(rows), 3), "records": len(rows), "passed": used}
 
     def check_dates(self):
         any_dates = False
@@ -2149,7 +2149,19 @@ FIX_TEXT = {
 
 
 def fix_text(audit, check):
+    if check == "duplicate_account":
+        groups = [m for m in audit.merges if m["object"] == "account"]
+        review = sum(1 for m in groups if m.get("verdict") == "review")
+        if groups and review == len(groups):
+            return ("Check the account groups marked review, don't merge in merge_proposals.csv; merge only those "
+                    "that are one company")
+        if review:
+            return FIX_TEXT[check] + "; leave the groups marked review, don't merge until checked"
     return FIX_TEXT[check].format(**text_vars(audit))
+
+
+def plural(n, word):
+    return f"{n} {word}" + ("" if n == 1 else "s")
 
 
 def text_vars(audit):
@@ -2187,12 +2199,20 @@ def recommendations(audit, plan, sc):
             "nobody is working them, and open deals among them go unforecast", "records owned by inactive users: 0",
             "sales managers and RevOps", "S")
     acc_groups = [m for m in audit.merges if m["object"] == "account"]
-    if acc_groups:
-        with_pipe = sum(1 for m in acc_groups if m["open_pipeline"])
-        rec("duplicate_account", "this week", f"Review and apply the {len(acc_groups)} account merge proposals, "
-            "largest pipeline first", f"{with_pipe} duplicate groups hold open pipeline, which splits activity and "
-            "double-counts accounts", f"duplicate account groups: {len(acc_groups)} → {target_for(len(acc_groups))}",
-            "RevOps", "M")
+    to_merge = [m for m in acc_groups if m.get("verdict") != "review"]
+    to_review = len(acc_groups) - len(to_merge)
+    if to_merge:
+        with_pipe = sum(1 for m in to_merge if m["open_pipeline"])
+        rec("duplicate_account", "this week", f"Review and apply the {plural(len(to_merge), 'account merge proposal')}, "
+            "largest pipeline first" + (f"; leave the {to_review} marked review, don't merge until checked"
+                                        if to_review else ""),
+            f"{with_pipe} duplicate groups hold open pipeline, which splits activity and double-counts accounts",
+            f"duplicate account groups: {len(acc_groups)} → {target_for(len(acc_groups))}", "RevOps", "M")
+    elif to_review:
+        rec("duplicate_account", "this week", f"Review the {plural(to_review, 'account group')} marked review, "
+            "don't merge, before any merge", "their records match on domain or name but disagree on customer "
+            "status, type or size, so they may be different companies (a subsidiary, or a customer and a prospect)",
+            f"groups marked review, don't merge: {to_review} → 0 (merged, or kept apart in decisions.csv)", "RevOps", "M")
     rec("no_next_step", "this quarter", f"Enforce a next step and next-step date {tv['next_from']}",
         f"{n('no_next_step')} open deals {tv['next_from']} have neither",
         f"share of open deals {tv['next_from']} with a dated next step",
@@ -2624,7 +2644,26 @@ ISSUE_FIELDS = ["record_id", "object", "check", "dimension", "severity", "amount
 
 
 def pc(v):
-    return "not assessed" if v is None else f"{v:.0%}"
+    """A share as a whole percent, rounded once; more decimals only where whole percent would read 100% or 0%
+    for a share that is neither (a score of 100% means no record failed)."""
+    if v is None:
+        return "not assessed"
+    for dp in range(6):
+        s = f"{v * 100:.{dp}f}"
+        if not ((v < 1 and float(s) >= 100) or (v > 0 and float(s) <= 0)):
+            return s + "%"
+    return f"{v * 100:g}%"
+
+
+def share_pct(part, whole):
+    """The share part / whole for the report, computed from the counts (the summary's 3-decimal score is not
+    rounded a second time)."""
+    return "not assessed" if part is None or not whole else pc(part / whole)
+
+
+# where the as-of date came from, in the reader's words (the summary keeps the short source)
+AS_OF_TEXT = {"--as-of": "the date given for this run",
+              "latest date in the export; pass --as-of to set it": "the latest date in the export"}
 
 
 def reviewed_section(audit):
@@ -2657,7 +2696,7 @@ def reviewed_section(audit):
 
 def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
     L = ["# CRM data audit", "",
-         f"Data as of {audit.as_of} ({as_of_source}). Read-only: nothing was changed in the CRM. Merges are "
+         f"Data as of {audit.as_of} ({AS_OF_TEXT.get(as_of_source, as_of_source)}). Read-only: nothing was changed in the CRM. Merges are "
          "proposals for you to review and apply.", "", "## Data readiness", "",
          "| Input | Rows | Duplicate IDs | Dates | Columns not found | Columns not recognised (ignored) |",
          "|---|---|---|---|---|---|"]
@@ -2671,37 +2710,41 @@ def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
             L.append(f"| {r['input']} | {r['rows']} | {r['duplicate_ids']} | {r['date_range'] or '-'} | "
                      f"{short(r['columns_missing'])} | {short(r['columns_not_recognised'])} |")
     L.append("\nA column that isn't recognised is ignored. If it holds something the audit needs (an owner, a "
-             "stage, an amount), rename it to the name in `templates/` and re-run.")
+             "stage, an amount), rename it in the export to the standard name (owner, stage, amount, close_date and "
+             "so on) and run the audit again.")
     L.append(f"\nStage order from: {audit.order_src or 'unknown, so stage-relative checks were not assessed'}.")
     ov = sc["overall"]
     runs = "; ".join(f"{o}: {v['ran']} of {v['of']}" for o, v in sc["checks_run"].items())
     L += ["", "## Scorecard", "",
           "Each score is the share of records that pass every check in that dimension. Scores are for "
           "tracking over time; there is no published standard to compare them with.", "",
-          f"Checks run: {ov['checks_run_share']:.0%} of the record checks that apply ({runs})."
+          f"Checks run: {share_pct(sum(v['ran'] for v in sc['checks_run'].values()), sum(v['of'] for v in sc['checks_run'].values()))} of the record checks that apply ({runs})."
           + (f" **These scores are indicative only**: fewer than {audit.cfg['indicative_checks_share']:.0%} of "
              f"checks ran or fewer than {audit.cfg['indicative_min_records']} records were scored [pack default]. "
              "A record only counts as clean for the checks that ran on it." if ov["indicative"] else ""), "",
           "| Measure | Score | Records | Failing |", "|---|---|---|---|",
           f"| **Overall: records with no issues**{' (indicative only)' if ov['indicative'] else ''} | "
-          f"**{pc(sc['overall']['score'])}** | {sc['overall']['records']} | "
+          f"**{share_pct(sc['overall']['clean'], sc['overall']['records'])}** | {sc['overall']['records']} | "
           f"{sc['overall']['records'] - sc['overall']['clean']} |",
-          f"| **Pipeline-weighted: open pipeline on clean deals** | **{pc(sc['pipeline_weighted']['score'])}** | "
+          f"| **Pipeline-weighted: open pipeline on clean deals** | "
+          f"**{share_pct(sc['pipeline_weighted']['clean_open_pipeline'], sc['pipeline_weighted']['open_pipeline'])}** | "
           f"{money(sc['pipeline_weighted']['open_pipeline'])} open | "
           f"{money(sc['pipeline_weighted']['open_pipeline'] - sc['pipeline_weighted']['clean_open_pipeline'])} |"]
     for d in DIMENSIONS:
         x = sc["dimensions"][d]
-        L.append(f"| {d.capitalize()} | {pc(x['score'])} | {x['records'] or '-'} | {x.get('failing', '-')} |")
+        sh = share_pct(x["records"] - x["failing"], x["records"]) if x.get("records") else pc(x["score"])
+        L.append(f"| {d.capitalize()} | {sh} | {x['records'] or '-'} | {x.get('failing', '-')} |")
     for d in ("accuracy", "usage"):
         x = sc[d]
-        why = "needs a trusted source (--trusted)" if d == "accuracy" else "needs report or automation usage in the field list"
-        L.append(f"| {d.capitalize()} | {pc(x['score']) if x else 'not assessed'} | {x['records'] if x else '-'} | "
+        why = ("needs a trusted source file to compare against" if d == "accuracy"
+               else "needs report or automation usage in the field list")
+        L.append(f"| {d.capitalize()} | {share_pct(x['passed'], x['records']) if x else 'not assessed'} | {x['records'] if x else '-'} | "
                  f"{'-' if x else why} |")
     L += ["", "The pipeline-weighted score counts open deals only. Deals with no amount carry no weight, so they "
           "show up in the overall score and the zero-amount check instead."]
     L += ["", "## Change since last run", ""]
     if not change:
-        L.append("First run: no earlier audit folder was given (`--previous`), so there is nothing to compare with.")
+        L.append("First run: no earlier audit was given to compare with, so there is nothing to compare.")
     else:
         def pts(x):
             return "-" if x is None else f"{x * 100:+.0f} pts"
@@ -2722,26 +2765,36 @@ def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
     if audit.notes:
         L += ["", "### Notes on the data", ""] + [f"- {n}" for n in audit.notes]
     by = Counter(i["check"] for i in audit.issues)
-    L += ["", "## Top issues", "", "| Check | Issues | Open amount affected | Worst severity |", "|---|---|---|---|"]
-    for r in sorted(plan, key=lambda r: (-r["open_amount"], -r["records"]))[:12]:
-        L.append(f"| {CHECKS[r['check']][0]} | {by[r['check']]} | {money(r['open_amount'])} | "
+    L += ["", "## Top issues", "", "| Check | Records | Issues | Open amount affected | Worst severity |",
+          "|---|---|---|---|---|"]
+    top = sorted(plan, key=lambda r: (-r["open_amount"], -r["records"]))[:12]
+    for r in top:
+        L.append(f"| {CHECKS[r['check']][0]} | {r['records']} | {by[r['check']]} | {money(r['open_amount'])} | "
                  f"{['high', 'medium', 'low'][r['_worst']]} |")
+    if any(by[r["check"]] != r["records"] for r in top):
+        L.append("\nRecords counts each record once, as the fix plan does. Issues counts every issue, and one record "
+                 "can carry more than one issue: two problems on one record, or a record ID repeated in the export.")
     L.append("\nEvery issue is in `issues.csv` (emails show the domain only).")
     acc = [m for m in audit.merges if m["object"] == "account"]
     con = [m for m in audit.merges if m["object"] == "contact"]
     deal = [m for m in audit.merges if m["object"] == "opportunity"]
     review = [m for m in audit.merges if m.get("verdict") == "review"]
     if acc or con or deal:
+        def merging(groups):
+            return sum(1 for m in groups if m.get("verdict") != "review")
+        one = len(review) == 1
         L += ["", "## Duplicates", "",
-              f"{len(acc)} account groups, {len(con)} contact groups and {len(deal)} likely duplicate deal groups "
-              "are proposed for merging in "
-              "`merge_proposals.csv`. `merge_rollback.csv` keeps every original value by record ID, including the "
+              f"Proposed for merging in `merge_proposals.csv`: {plural(merging(acc), 'account group')}, "
+              f"{plural(merging(con), 'contact group')} and {plural(merging(deal), 'likely duplicate deal group')}. "
+              "`merge_rollback.csv` keeps every original value by record ID, including the "
               "deals and contacts a merge would move, so a merge can be undone. Its `field` column holds your "
               "export's own headers. Email addresses, phone numbers and contact details in notes are masked there: "
               "restore those cells from your original export by record ID and field. The file still holds "
               "personal data (names, titles), so keep it local and delete it once the merges are done.", "",
-              f"{len(review)} groups are marked **review, don't merge** because their records disagree on customer "
-              "status, type or size. The `keep_fields` column lists opt-out, do-not-call and consent values that "
+              f"{plural(len(review), 'account group')} {'is' if one else 'are'} marked **review, don't merge** "
+              f"because {'its' if one else 'their'} records disagree on customer status, type or size: check "
+              f"{'it' if one else 'them'} before any merge. The `keep_fields` column lists opt-out, do-not-call and "
+              "consent values that "
               "the merged record must keep. `match_evidence` says which fields matched and how, and `confidence` "
               "rates the match (high, medium, low); read the low ones first.", ""]
         cells = getattr(audit, "rollback_masked", {})
@@ -2758,9 +2811,14 @@ def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
                   "restores them. Import the file with every column as text; don't open it by double-clicking. "
                   "The other CSVs start such values with an apostrophe.", ""]
         for m in sorted(acc, key=lambda m: -m["open_pipeline"])[:5]:
-            L.append(f"- {m['group_id']}: keep {m['survivor']['id']} ({m['survivor'].get('name', '')}), merge "
-                     f"{', '.join(x['id'] for x in m['merge'])}. {m['reason'].capitalize()}. Open pipeline "
-                     f"{money(m['open_pipeline'])}.")
+            others = ", ".join(x["id"] for x in m["merge"])
+            if m.get("verdict") == "review":
+                L.append(f"- {m['group_id']} (review, don't merge: records disagree on {'; '.join(m['conflicts'])}): "
+                         f"{m['survivor']['id']} ({m['survivor'].get('name', '')}) and {others}. "
+                         f"{m['reason'].capitalize()}. Open pipeline {money(m['open_pipeline'])}.")
+            else:
+                L.append(f"- {m['group_id']}: keep {m['survivor']['id']} ({m['survivor'].get('name', '')}), merge "
+                         f"{others}. {m['reason'].capitalize()}. Open pipeline {money(m['open_pipeline'])}.")
     if hasattr(audit, "reviewed"):
         L += reviewed_section(audit)
     if getattr(audit, "stage_stats", None):
@@ -2778,7 +2836,7 @@ def write_report(path, audit, sc, plan, recs, ready, as_of_source, change=None):
     L += ["", "## Prevention rules", "",
           "`prevention_rules.md` lists the validation rules, the fields to require at each stage, the scheduled "
           "sweeps and the field owners. `data_dictionary_draft.csv` has one row per field to finish by hand.", "",
-          "## Recommendation candidates", "", "The agent turns these into the final recommendations (see SKILL.md).", ""]
+          "## Recommendation candidates", ""]
     for r in recs:
         dec = " **(decision for you)**" if r.get("decision") else ""
         L.append(f"- **{r['when']}:** {r['what']}{dec}. Why: {r['why']}. Measure: {r['measure']}. "
@@ -3000,6 +3058,9 @@ def main(argv=None):
                "loss_reasons": audit.loss_reason_stats,
                "merge_groups": {k: sum(1 for m in audit.merges if m["object"] == k)
                                 for k in ("account", "contact", "opportunity")},
+               "merge_verdicts": {k: {v: sum(1 for m in audit.merges if m["object"] == k
+                                             and (m.get("verdict") == "review") == (v == "review"))
+                                      for v in ("merge", "review")} for k in ("account", "contact", "opportunity")},
                "fix_plan": [{k: v for k, v in r.items() if not k.startswith("_")} for r in plan],
                "recommendations": recs}
     if decisions is not None:

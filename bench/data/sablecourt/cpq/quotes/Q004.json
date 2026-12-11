@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "71 Example Road",
+    "billing_contact": "Ivo Vexjo",
+    "billing_email": "ap@boltgrove.example",
+    "company_number": "CN-65315",
+    "name": "Boltgrove",
+    "phone": "555-0188",
+    "po_number": "PO-4693",
+    "registered_address": "23 Example Road",
+    "tax_id": "EX-TAX-868773"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "54",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Boltgrove",
+  "signatories": [
+    {
+      "email": "ivo.vexjo@boltgrove.example",
+      "name": "Ivo Vexjo",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hana.jiasklurn@sablecourt.example",
+      "name": "Hana Jiasklurn",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "MX",
+    "entities_covered": "Boltgrove only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SABL-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Sablecourt Payroll Inc.",
+    "seller_name": "Sablecourt Payroll",
+    "use_case": "Compliance for Boltgrove"
+  }
+}

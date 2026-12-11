@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-FERN-Q008",
+      "quote_sha256": "76974897d4fdf33e133a5cce62258021b035d0b8422903b949551d7b6bb2bfd6",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Vale Fiarsha",
+          "email": "vale.fiarsha@quugate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Greer Fouxseirn",
+          "email": "greer.fouxseirn@fernhollow.example"
+        }
+      ],
+      "document_sha256": "37d26cd706aecca00326817842520509b6ae6d6e47d0c15bb082d80760f3c4b9",
+      "manifest_sha256": "211f048a30fae2e6e33d3b83126a25bd7be2c3e121a22d1564673d6094fc3448",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "5d3c80347cc7bc915c207f114d7b00f03abd183b0e9967e817e9d2c85bc1aa48"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Vale Fiarsha",
+      "email": "vale.fiarsha@quugate.example",
+      "signature_text": "Vale Fiarsha",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "37d26cd706aecca00326817842520509b6ae6d6e47d0c15bb082d80760f3c4b9",
+      "manifest_sha256": "211f048a30fae2e6e33d3b83126a25bd7be2c3e121a22d1564673d6094fc3448",
+      "prev_hash": "5d3c80347cc7bc915c207f114d7b00f03abd183b0e9967e817e9d2c85bc1aa48",
+      "hash": "f03e8e5a40ec73532a1b3dcd29ae0b7649ff69bddb3affa8a8b53168bdeda792"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Greer Fouxseirn",
+      "email": "greer.fouxseirn@fernhollow.example",
+      "signature_text": "Greer Fouxseirn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "37d26cd706aecca00326817842520509b6ae6d6e47d0c15bb082d80760f3c4b9",
+      "manifest_sha256": "211f048a30fae2e6e33d3b83126a25bd7be2c3e121a22d1564673d6094fc3448",
+      "prev_hash": "f03e8e5a40ec73532a1b3dcd29ae0b7649ff69bddb3affa8a8b53168bdeda792",
+      "hash": "4993db602fd6e16b41793a6211250d841cb5fa0ae2808faea2a4b4dd768c6f3a"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "37d26cd706aecca00326817842520509b6ae6d6e47d0c15bb082d80760f3c4b9",
+      "manifest_sha256": "211f048a30fae2e6e33d3b83126a25bd7be2c3e121a22d1564673d6094fc3448",
+      "prev_hash": "4993db602fd6e16b41793a6211250d841cb5fa0ae2808faea2a4b4dd768c6f3a",
+      "hash": "a7851a446bf0a58a6a19f6412c520d46ca5102688919e82f1c2bc38766062422"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "aff1786020a0b82ec5192ca525814ad6477fcce95b283eef505d2a6fc4ff2f09",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "37d26cd706aecca00326817842520509b6ae6d6e47d0c15bb082d80760f3c4b9",
+      "manifest_sha256": "211f048a30fae2e6e33d3b83126a25bd7be2c3e121a22d1564673d6094fc3448",
+      "prev_hash": "a7851a446bf0a58a6a19f6412c520d46ca5102688919e82f1c2bc38766062422",
+      "hash": "4e497fae1f26e3d2c94de4e93e1985a0905bab9e543378bd2abb2aeb493b575a"
+    }
+  ]
+}

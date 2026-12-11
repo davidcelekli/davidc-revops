@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-THIS-Q003",
+      "quote_sha256": "15b8db9f9c3f8f1d70ea802cc8e8012337205789841d84c27301a428daef9524",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Lark Louquei",
+          "email": "lark.louquei@bouwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Edda Dyshei",
+          "email": "edda.dyshei@thistlegrid.example"
+        }
+      ],
+      "document_sha256": "3d4c6237e38c32bc3494afe44cf19e8ad514598b6738612085c1e72208260d6b",
+      "manifest_sha256": "391db457c8de12588d45ff888758b8303ca83b31c73bac46f7aa0db2ff9b4138",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "bcc34bffe8270ea66dda0765ab4fbcf81fabbbb94a53e5c7dd65caa04a58f05e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Lark Louquei",
+      "email": "lark.louquei@bouwell.example",
+      "signature_text": "Lark Louquei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "3d4c6237e38c32bc3494afe44cf19e8ad514598b6738612085c1e72208260d6b",
+      "manifest_sha256": "391db457c8de12588d45ff888758b8303ca83b31c73bac46f7aa0db2ff9b4138",
+      "prev_hash": "bcc34bffe8270ea66dda0765ab4fbcf81fabbbb94a53e5c7dd65caa04a58f05e",
+      "hash": "4da9e76fba86f5841183c52858bd27bf618c5a470ce98f00f187a042d0f9c312"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Edda Dyshei",
+      "email": "edda.dyshei@thistlegrid.example",
+      "signature_text": "Edda Dyshei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3d4c6237e38c32bc3494afe44cf19e8ad514598b6738612085c1e72208260d6b",
+      "manifest_sha256": "391db457c8de12588d45ff888758b8303ca83b31c73bac46f7aa0db2ff9b4138",
+      "prev_hash": "4da9e76fba86f5841183c52858bd27bf618c5a470ce98f00f187a042d0f9c312",
+      "hash": "d35d7b6cf59e2f3874b505b4a647b023f510d062905b6209165abc1cfa8fd58f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3d4c6237e38c32bc3494afe44cf19e8ad514598b6738612085c1e72208260d6b",
+      "manifest_sha256": "391db457c8de12588d45ff888758b8303ca83b31c73bac46f7aa0db2ff9b4138",
+      "prev_hash": "d35d7b6cf59e2f3874b505b4a647b023f510d062905b6209165abc1cfa8fd58f",
+      "hash": "156b55b4e1a8f04f099c25659930fec8bbd0d420cef1327dcb636804b15d6b9c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ed331dd8cfe50a495f27ecd84a7e364e584d1e4a29bedddb6874c2979dd6b0f6",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3d4c6237e38c32bc3494afe44cf19e8ad514598b6738612085c1e72208260d6b",
+      "manifest_sha256": "391db457c8de12588d45ff888758b8303ca83b31c73bac46f7aa0db2ff9b4138",
+      "prev_hash": "156b55b4e1a8f04f099c25659930fec8bbd0d420cef1327dcb636804b15d6b9c",
+      "hash": "ffe09e307af3d523c7c5d5ed7152952e4fddf9452185ab0c2a726f37282db86a"
+    }
+  ]
+}

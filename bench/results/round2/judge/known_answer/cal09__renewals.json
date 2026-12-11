@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Bucket counts, traps and uplift match renewals_summary.json.",
+   "quote": "Open renewals by bucket [pack default T-30/T-60/T-90]: T-30 0, T-60 2, T-90 24, Later 114, Past renewal 0."
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "The ISO code comes after the figure instead of before it.",
+   "quote": "2,190 CAD"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings match their values.",
+   "quote": "| Over cap | Dendzult | K000571 | 2,597 CAD | 2,805 CAD | 8.0% | 5% | 78 CAD | 130 CAD |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholders found.",
+   "quote": "## Data notes"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The note says 2026-Q4 is only partly in the file and has no quarter row, yet the cohort table reports figures for 2026-Q4.",
+   "quote": "| before 2024-12 | 2026-Q4 | 511,066 | 64.9% | 57.7% | 48 of 128 | ok |"
+  },
+  {
+   "id": "urgent_first",
+   "decision": "fail",
+   "reason": "Missed-window contracts appear only in Auto-renew traps, after the renewal calendar.",
+   "quote": "| Missed window | Wefield | K000563 | 2026-11-02 | 2027-01-01 | 3,046 CAD |"
+  }
+ ]
+}

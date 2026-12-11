@@ -1,0 +1,57 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "83 Example Road",
+    "billing_contact": "Tove Trulwias",
+    "billing_email": "ap@wezi.example",
+    "company_number": "CN-15805",
+    "name": "Wezi Inc",
+    "phone": "555-0142",
+    "po_number": "PO-3407",
+    "registered_address": "63 Example Road",
+    "tax_id": "EX-TAX-316436"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "SVC-CONTRACT"
+    },
+    {
+      "quantity": "12",
+      "sku": "SVC-UNIT"
+    }
+  ],
+  "name": "Order form: Wezi Inc",
+  "signatories": [
+    {
+      "email": "tove.trulwias@wezi.example",
+      "name": "Tove Trulwias",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "pia.deihian@harrowgate.example",
+      "name": "Pia Deihian",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Wezi Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HARR-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Harrowgate Maschinen Ltd",
+    "seller_name": "Harrowgate Maschinen",
+    "use_case": "Reporting for Wezi Inc"
+  }
+}

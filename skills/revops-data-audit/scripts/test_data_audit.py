@@ -399,7 +399,7 @@ class Scoring(unittest.TestCase):
         trusted = rows("trusted", {"account_id": "A1", "industry": "saas", "employees": 105},
                        {"account_id": "A2", "industry": "Retail", "employees": 100})
         self.assertEqual(m.score(run([opp(1)], account=accs, trusted=trusted))["accuracy"],
-                         {"score": 0.5, "records": 2})
+                         {"score": 0.5, "records": 2, "passed": 1})
 
 
 class FixPlan(unittest.TestCase):
@@ -578,7 +578,7 @@ class EdgeCases(unittest.TestCase):
                     {"object": "Opportunity", "field": "b", "used_in_reports": 0},
                     {"object": "Opportunity", "field": "c", "used_in_reports": "yes"},
                     {"object": "Opportunity", "field": "d", "used_in_reports": ""})
-        self.assertEqual(m.score(run([opp(1)], field=meta))["usage"], {"score": 0.667, "records": 3})
+        self.assertEqual(m.score(run([opp(1)], field=meta))["usage"], {"score": 0.667, "records": 3, "passed": 2})
 
     def test_name_only_accounts_do_not_assess_hierarchy(self):
         accs = rows("account", {"account_id": "A1", "account_name": "Norly"},

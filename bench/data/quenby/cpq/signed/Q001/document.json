@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Groungrove",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yara Zeire",
+      "email": "yara.zeire@groungrove.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Edda Zernlia",
+      "email": "edda.zernlia@quenby.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "881722349d96b1ac66d50cdf4f81dc1e5c61ac30d128dddb0e0e9933d6a4e517",
+    "document.html": "129f48fbc007ec7ff9d86e3f23cb6a7535f8332d9b251507db8833c92140d1b6",
+    "document.pdf": "7fd79218a1f4723392a7ab67958112d4169d04e9af21b4327ee1a6e1d9f89c55"
+  },
+  "replaced_characters": []
+}

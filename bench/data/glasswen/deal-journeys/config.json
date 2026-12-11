@@ -1,0 +1,28 @@
+{
+  "columns": {
+    " Associated Company ID ": "account",
+    " Create Date ": "created",
+    "DEAL STATUS": "status",
+    "Deal Stage:": "stage",
+    "Deal Type:": "type",
+    "Deal owner:": "owner",
+    "RECORD ID": "id"
+  },
+  "fiscal_year_start_month": 1,
+  "stage_order": [
+    "Appointment Scheduled",
+    "Qualified To Buy",
+    "Presentation Scheduled",
+    "Decision Maker Bought-In",
+    "Contract Sent"
+  ],
+  "stage_values": {
+    "Appointment Scheduled": "open",
+    "Closed Lost": "lost",
+    "Closed Won": "won",
+    "Contract Sent": "open",
+    "Decision Maker Bought-In": "open",
+    "Presentation Scheduled": "open",
+    "Qualified To Buy": "open"
+  }
+}

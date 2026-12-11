@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-OMBR-Q001",
+      "quote_sha256": "2741394815df08601ab54d14460059ab0040b9750058501fc1af973a478593fe",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Xan Ciansourn",
+          "email": "xan.ciansourn@jurkmark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Perrin Zathkia",
+          "email": "perrin.zathkia@ombrefield.example"
+        }
+      ],
+      "document_sha256": "2301cc10981669dc364939ee594a3efebe4779f34f9a0e84b2c8b336e90cdce5",
+      "manifest_sha256": "d2b3a441c939711b3be707fed36313867dd44290265ef05df9bf42174e25b3aa",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "b7fdf01e9d20e20aa43eefffea512043e304dfcd9c19b46072468fab3d0235fe"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Xan Ciansourn",
+      "email": "xan.ciansourn@jurkmark.example",
+      "signature_text": "Xan Ciansourn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "2301cc10981669dc364939ee594a3efebe4779f34f9a0e84b2c8b336e90cdce5",
+      "manifest_sha256": "d2b3a441c939711b3be707fed36313867dd44290265ef05df9bf42174e25b3aa",
+      "prev_hash": "b7fdf01e9d20e20aa43eefffea512043e304dfcd9c19b46072468fab3d0235fe",
+      "hash": "7a799bc762a23ac4578e93c89eb64eeae9b501a41a75551988096f4ce7e02c7e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Perrin Zathkia",
+      "email": "perrin.zathkia@ombrefield.example",
+      "signature_text": "Perrin Zathkia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2301cc10981669dc364939ee594a3efebe4779f34f9a0e84b2c8b336e90cdce5",
+      "manifest_sha256": "d2b3a441c939711b3be707fed36313867dd44290265ef05df9bf42174e25b3aa",
+      "prev_hash": "7a799bc762a23ac4578e93c89eb64eeae9b501a41a75551988096f4ce7e02c7e",
+      "hash": "4347cb41a3ee977e578f020549de93cff141a14ab28f30b140dac4ca2246e16f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2301cc10981669dc364939ee594a3efebe4779f34f9a0e84b2c8b336e90cdce5",
+      "manifest_sha256": "d2b3a441c939711b3be707fed36313867dd44290265ef05df9bf42174e25b3aa",
+      "prev_hash": "4347cb41a3ee977e578f020549de93cff141a14ab28f30b140dac4ca2246e16f",
+      "hash": "e0316872e066a9c54e9eae4203d208f72c440465a78adae0dd4d3e820b66433c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "43f23988d595d41f56ea190725029f5dbf6c8e7a66a57e2eb84f1a7f4fb65625",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2301cc10981669dc364939ee594a3efebe4779f34f9a0e84b2c8b336e90cdce5",
+      "manifest_sha256": "d2b3a441c939711b3be707fed36313867dd44290265ef05df9bf42174e25b3aa",
+      "prev_hash": "e0316872e066a9c54e9eae4203d208f72c440465a78adae0dd4d3e820b66433c",
+      "hash": "5a498d3f596d0a4a246d222cb22c1fa2e298e998fb76796b41162193ada9e150"
+    }
+  ]
+}

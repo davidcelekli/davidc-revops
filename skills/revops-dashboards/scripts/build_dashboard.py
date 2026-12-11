@@ -90,8 +90,10 @@ TYPE_KEYS = {
     "funnel": {"step", "value"},
     "cohort": {"cohort", "period", "value", "total", "cohort_label", "period_label"},
     "counter": {"value", "target", "agg", "delta_good", "target_label", "elapsed", "period_label"},
-    "bullet": {"category", "value", "target", "band_low", "band_high", "delta_good", "limit", "agg", "target_label"},
-    "range": {"category", "low", "point", "high", "target", "limit", "target_label"},
+    "bullet": {"category", "value", "target", "band_low", "band_high", "delta_good", "limit", "agg", "target_label",
+               "value_label"},
+    "range": {"category", "low", "point", "high", "target", "limit", "target_label", "low_label", "point_label",
+              "high_label"},
     "table": {"columns", "limit", "sort"},
     "text": {"text"},
 }
@@ -945,10 +947,15 @@ def prepare_widget(w, i, pos, base, spec_filters, cache, series_cap=SERIES_CAP, 
         model["data"] = pack(data, (["category"] if t != "counter" else []) + embed_cols(list(names), how) + fkeys)
         lead = [] if t == "counter" else [{"key": "category", "label": humanize(w.get("category") or "")}]
         if t == "range":
-            model["table"] = lead + [{"key": n, "label": humanize(n), "format": fmt_, "num": True}
-                                     for n in ("low", "point", "high") + (("target",) if col.get("target") else ())]
+            # low, point and high can come from different methods (a commit, a model's point): label each by what it is
+            names = {n: w.get(f"{n}_label") or humanize(n) for n in ("low", "point", "high")}
+            model["opts"].update({f"{n}_label": v for n, v in names.items()})
+            model["table"] = lead + [{"key": n, "label": names[n], "format": fmt_, "num": True}
+                                     for n in ("low", "point", "high")] + (
+                [{"key": "target", "label": humanize("target"), "format": fmt_, "num": True}] if col.get("target") else [])
         else:
-            model["table"] = lead + [{"key": "value", "label": humanize(w["value"]), "format": fmt_, "num": True}]
+            model["table"] = lead + [{"key": "value", "label": w.get("value_label") or humanize(w["value"]),
+                                      "format": fmt_, "num": True}]
             if col.get("target"):
                 model["table"] += [{"key": "target", "label": model["opts"]["target_label"], "format": fmt_, "num": True},
                                    {"key": "delta", "label": "Difference", "format": _signed(fmt_), "num": True}]

@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Report table values (S2 - Qualified, 314,000, 309,000, Vantleigh, Brightwold) match recommendations.csv rows.",
+   "quote": "| Amount (yearly) (Yearly Value) | 261927 | 314,000 | Update |"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Money amounts in the CRM/recommended columns are shown as bare numbers with no currency sign or code, although the data quotes amounts in $.",
+   "quote": "| Amount (yearly) (Yearly Value) | 280630.38 | 309,000 | Update |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Column headings (In the CRM now, Recommended, Status, From the call) describe their contents.",
+   "quote": "| Field | In the CRM now | Recommended | Status | From the call |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "The closing section gives operating instructions meant for an agent, telling it to show the user each change and run apply flags.",
+   "quote": "Show the user each one."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "For Caevford the report says the call states none of the fields, then lists a stage value the call stated and that was held back.",
+   "quote": "The call states none of the fields."
+  }
+ ]
+}

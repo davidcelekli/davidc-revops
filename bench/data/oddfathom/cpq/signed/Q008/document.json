@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Teworks AG",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Keld Byssyth",
+      "email": "keld.byssyth@teworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hana Gruvtraern",
+      "email": "hana.gruvtraern@oddfathom.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "b3d5ae030578fcf32dffc75802075df4559b13d0f40e4956fba4d85e3930767b",
+    "document.html": "9d54285be9221c05b4b8d134a8207e7bc68da9fed0b26dddb6dec38f43c88a56",
+    "document.pdf": "b186c11e702710c282433882d555b31b46aedb541137d0d962ee8ee5a049cc05"
+  },
+  "replaced_characters": []
+}

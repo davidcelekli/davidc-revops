@@ -690,6 +690,7 @@ def build_deals(lines, book, policy, notes=None, has_status=True):
     book_cur = {b["product"].strip().lower(): money_of(b, "list_price")[1] for b in book if b.get("product")}
     book_kind = {b["product"].strip().lower(): (b.get("charge_type"), b.get("unit")) for b in book if b.get("product")}
     once = notes.setdefault("one_time_products", [])
+    priced = Counter()   # priced lines per product, to say how many of each product's lines are one-time
     doubt = notes.setdefault("assumed_recurring", [])
     raw = [str(ln.get("discount_pct")).strip() for ln in lines if ln.get("discount_pct") not in (None, "")]
     bare = [num(v) for v in raw if "%" not in v and num(v) is not None]
@@ -765,10 +766,13 @@ def build_deals(lines, book, policy, notes=None, has_status=True):
                 if not charge_kind(charge) and unit_kind(unit, policy) == "doubt" \
                         and f"{ln.get('product')} ({unit})" not in doubt:
                     doubt.append(f"{ln.get('product')} ({unit})")
+                priced[ln.get("product") or ""] += 1
                 if is_one_time(charge, unit, policy):
                     ot += npx * q
                     if (ln.get("product") or "") not in once:
                         once.append(ln.get("product") or "")
+                    one = notes.setdefault("one_time_lines", {}).setdefault(ln.get("product") or "", {"one_time": 0})
+                    one["one_time"] += 1
                 d["line_info"].append({"product": ln.get("product") or "unknown", "list": ref * q, "net": npx * q,
                                        "discount": round(100 * (1 - npx / ref), 2) if ref else 0.0, "currency": cur})
                 d["currency"] = d["currency"] or cur
@@ -795,6 +799,8 @@ def build_deals(lines, book, policy, notes=None, has_status=True):
                 d["free_months"], d["free_months_assumed"] = (n, False) if n is not None else (1, True)
         d["effective_discount"] = effective_discount(d)
         d["effective_not_assessed"] = bool(d["free_months"]) and not d["term_known"]
+    for prod, v in notes.get("one_time_lines", {}).items():
+        v["lines"] = priced[prod]
     return deals
 
 
@@ -1724,7 +1730,7 @@ def run(a):
         recon_reason = ("the invoice file has no deal ID column (looked for deal_id, opportunity_id, quote_id, "
                         "contract_id, subscription_id)")
     elif as_of is None:
-        recon_reason = "no dates found to set the as-of date; pass --as-of"
+        recon_reason = "no dates found to set the as-of date; give one for the run"
     else:
         if a.amendments and "deal_id" not in acols:
             notes["amendments_not_used"] = "the amendments file has no deal ID column"
@@ -1831,13 +1837,13 @@ def recommendations(policy, won, counts, under, exceptions, leak, analysis, smal
                      "why": f"{len(under)} of {len(won)} won deals ({len(under) / len(won):.0%}) were approved below the level their discount needed",
                      "measure": "share of deals approved at the right level", "owner": "RevOps", "effort": "M"})
     if counts["approver_unrecognised"]:
-        recs.append({"when": "this week", "what": "Map every approver value to a level in approver_rank (or make the approver field a picklist of roles)",
+        recs.append({"when": "this week", "what": "Give every approver value a level in your approval ranks (or make the approver field a picklist of roles)",
                      "why": f"{counts['approver_unrecognised']} deals have an approver the script can't rank, so their approval wasn't checked",
                      "measure": "deals with an unrecognised approver", "owner": "RevOps", "effort": "S"})
     if exceptions and leak:
         recs.append({"when": "this week", "what": "Finance to review the reconciliation exceptions, largest first",
                      "why": f"{money_any(leak, cur)} of possible leakage across {sum(1 for e in exceptions if e['label'] == 'possible leakage')} exceptions",
-                     "measure": "dollars confirmed and invoiced; exceptions closed", "owner": "finance", "effort": "M",
+                     "measure": "amount confirmed and invoiced; exceptions closed", "owner": "finance", "effort": "M",
                      "decision": True})
     no_reason = counts["no_reason_code"]
     if no_reason and no_reason / max(1, len(won)) > policy["missing_reason_flag"]:
@@ -1934,8 +1940,18 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
     if notes.get("discount_as_fraction"):
         L.append("- Every discount value is 1 or less, so the discount column was read as fractions (0.15 = 15%).")
     if notes.get("one_time_products"):
-        L.append("- Products read as one-time (unit or charge type; billed once, so reconciliation keeps them out of "
-                 "the contract years): one-time: " + ", ".join(notes["one_time_products"]) + ".")
+        one_counts = notes.get("one_time_lines", {})
+
+        def share(p):
+            c = one_counts.get(p, {"one_time": 0, "lines": 0})
+            if c["one_time"] >= c["lines"]:
+                return f"{p} (all {c['one_time']} line{'' if c['one_time'] == 1 else 's'})"
+            return f"{p} ({c['one_time']} of {c['lines']} lines)"
+        part = any(one_counts.get(p, {}).get("one_time", 0) < one_counts.get(p, {}).get("lines", 0)
+                   for p in notes["one_time_products"])
+        L.append("- Lines read as one-time (unit or charge type; billed once, so reconciliation keeps them out of the "
+                 "contract years): " + ", ".join(share(p) for p in notes["one_time_products"]) + "."
+                 + (" Their other lines are recurring and stay in the contract years." if part else ""))
     if notes.get("assumed_recurring"):
         L.append("- Products assumed recurring (the unit mentions a one-time word among others; set charge_type "
                  "to be sure): " + ", ".join(notes["assumed_recurring"]) + ".")
@@ -1947,8 +1963,9 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
     if notes.get("date_order"):
         ev = notes.get("date_order_evidence", {})
         L.append("- Date order, decided once per file from all its date columns: "
-                 + "; ".join(f"{k} {v}" + (f" (from {ev[k]})" if k in ev else "") for k, v in notes["date_order"].items())
-                 + "." + (" Set date_order in the policy or pass --date-order if a file reads wrong."
+                 + "; ".join(f"{k} {v.replace('(set by date_order)', '(set for this run)')}"
+                             + (f" (from {ev[k]})" if k in ev else "") for k, v in notes["date_order"].items())
+                 + "." + (" If a file's dates read wrong, its day/month order can be set for the next run."
                           if any(not v.startswith("no day/month") for v in notes["date_order"].values()) else ""))
     if notes.get("ambiguous_amounts"):
         L.append("- Amounts left out because the separator could be thousands or decimals (like 1.200, with no other "
@@ -1965,7 +1982,7 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
                     "mismatch\"." if len(dc) > 1 and not notes.get("fx_rates") else "."))
     if notes.get("fx_rates"):
         fx = notes["fx_rates"]
-        L.append(f"- Amounts converted to {fx['report_currency']} with your fx_rates (value of one unit in "
+        L.append(f"- Amounts converted to {fx['report_currency']} with your exchange rates (value of one unit in "
                  f"{fx['report_currency']}): " + ", ".join(f"{c} {r:g}" for c, r in fx["rates"].items()
                                                            if c != fx["report_currency"]) + ".")
     if notes.get("amendments_not_used"):
@@ -1981,7 +1998,8 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
                  f"({counts['under_approved'] / len(won):.0%} of won deals; 95% interval "
                  f"{ci_text(counts['under_approved'], len(won), policy)}).")
         if counts["approver_unrecognised"]:
-            L.append(f"- Approver not recognised (add it to approver_rank, then re-run): **{counts['approver_unrecognised']}**.")
+            L.append(f"- Approver not recognised (give each one a level in your approval ranks): "
+                     f"**{counts['approver_unrecognised']}**.")
     L += [f"- Discount of {policy['reason_required_from']}% {LABEL} or more with no reason code (Ibbaka [practitioner]: a "
           f"reason on every discount): **{counts['no_reason_code']}**",
           f"- List price more than {policy['price_tolerance_pct']}% {LABEL} off the price book, or net more than "
@@ -2166,7 +2184,7 @@ def render_report(policy, policy_source, as_of, lines, deals, won, lost, opened,
         L.append("")
         for e in exceptions[:10]:
             L.append(f"- {e['deal_id']} ({e['account']}): {e['check']}, {e['label']}, {money(e['amount_at_stake'], e.get('currency'), bool(rstats.get('currencies_in_run')))}. {e['detail']}.")
-    L += ["", "## Recommendation candidates", "", "The agent turns these into the final recommendations (see SKILL.md).", ""]
+    L += ["", "## Recommendation candidates", ""]
     for r in recs:
         dec = " **(decision for you)**" if r.get("decision") else ""
         L.append(f"- **{r['when']}:** {r['what']}{dec}. Why: {r['why']}. Measure: {r['measure']}. Owner: {r['owner']}. Effort: {r['effort']}.")

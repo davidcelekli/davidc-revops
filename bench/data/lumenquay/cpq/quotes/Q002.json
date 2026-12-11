@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "76 Example Road",
+    "billing_contact": "Greer Brilei",
+    "billing_email": "ap@stouzei.example",
+    "company_number": "CN-15307",
+    "name": "Stouzei Oy",
+    "phone": "555-0145",
+    "po_number": "PO-8318",
+    "registered_address": "22 Example Road",
+    "tax_id": "EX-TAX-654728"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "10",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Stouzei Oy",
+  "signatories": [
+    {
+      "email": "greer.brilei@stouzei.example",
+      "name": "Greer Brilei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "milo.gaetei@lumenquay.example",
+      "name": "Milo Gaetei",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Stouzei Oy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LUME-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Lumenquay Inc.",
+    "seller_name": "Lumenquay",
+    "use_case": "Automation for Stouzei Oy"
+  }
+}

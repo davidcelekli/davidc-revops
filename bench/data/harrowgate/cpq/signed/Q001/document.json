@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Volgate",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ivo Lodru",
+      "email": "ivo.lodru@volgate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Kit Courbour",
+      "email": "kit.courbour@harrowgate.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "357bd06c2a95d5c1056ef2405ba303070fb9dc0e7bcc7f48e39a36db4fc273e9",
+    "document.html": "8fb25ed98a48ab08b9275e4643a9a1e0dead23f7abd6cdd19a6176fbdab43a7d",
+    "document.pdf": "85f277c34c2d2123699aede06233a294547b69b787be99cebf5241e44ad60819"
+  },
+  "replaced_characters": []
+}

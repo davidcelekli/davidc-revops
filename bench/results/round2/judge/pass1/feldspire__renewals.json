@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The summary counts (4 missed windows, 2 notices due, 21 needing action, 51 watch, 1 over cap) match renewals_summary.json.",
+   "quote": "4 missed notice windows (3 auto-renewing); 2 notices due in the next 14 days; 21 accounts needing action and 51 on the watch list"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Each contract shows its own currency ($, JPY or KRW codes), and the bucket totals are split by currency.",
+   "quote": "| K000268 | Gruthfield Pty Ltd | 2026-12-02 | 2 | 2027-01-01 | no | JPY 49,732,898 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings (Days since deadline, Over cap by, Cap allows) match their arithmetic.",
+   "quote": "| Over cap | Drouvale SA | K000286 | $178,904 | $187,491 | 4.8% | 3% | $3,220 | $5,367 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholders.",
+   "quote": "Read-only: nothing was changed in any system and no one was contacted."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The summary says 116 open contracts, but the calendar buckets and the ARR-at-stake table add up to 117 open contracts.",
+   "quote": "Summary: 116 open contracts"
+  },
+  {
+   "id": "urgent_first",
+   "decision": "pass",
+   "reason": "The Missed notice windows section, with open contracts past their notice deadline, comes before the renewal calendar.",
+   "quote": "## Missed notice windows"
+  }
+ ]
+}

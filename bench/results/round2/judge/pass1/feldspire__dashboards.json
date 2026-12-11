@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "fail",
+   "reason": "The first finding gives 2027-Q1 coverage as 0.0x, but coverage.csv has no value for it (no target) and the page itself lists it as not assessed.",
+   "quote": "2027-Q1 has 0.0x against the 3.4x your week-3 conversion history says is needed"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All amounts use $, consistent with the source outputs; no other currency sign appears in the dashboard text.",
+   "quote": "Bookings, 2026-Q4 so far"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Chart and table headings describe their values (Win rate, 95% interval, Days in stage, Bias); range columns are explained in the captions.",
+   "quote": "Each rep&#x27;s forecast call against what closed"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "The page contains a tool instruction about files and flags, plus a reference to the skill file.",
+   "quote": "Pacing chart: add pipeline_opportunities.csv (closed-won dates) with --source-data"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The heading says Timing is the commonest loss reason with 52 deals, but the table beneath it shows Competitor at 66 and Timing at 61.",
+   "quote": "Timing is the commonest loss reason: 52 of 411 lost deals"
+  }
+ ]
+}

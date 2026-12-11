@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Seilport plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Lark Ciave",
+      "email": "lark.ciave@seilport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Quin Thastia",
+      "email": "quin.thastia@caskwell.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "51fc6eee66c20916ebbb00e32427aadee5ef688ea014a5025726bf942fbffb5c",
+    "document.html": "b3636741936a4503cc8a30a724951682af6efe9ee530f26d7122cabd8df53955",
+    "document.pdf": "54b3bfa0641f2eab1d28ba0fd553d7bec4e57388d0dec2719905c329b5cc4559"
+  },
+  "replaced_characters": []
+}

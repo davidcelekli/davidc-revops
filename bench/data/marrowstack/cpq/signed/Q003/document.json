@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Querncraft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Xan Feishae",
+      "email": "xan.feishae@querncraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Tamsin Pintrei",
+      "email": "tamsin.pintrei@marrowstack.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "79d7f4a442b080d267d1ebf044ff0b1a5cccdadd11cb8e7b467fb0700848241f",
+    "document.html": "073fa8b8a5203027f8f6f7bcf4dc1e31c721420fa1c8cb5d4b2bb9a07214406e",
+    "document.pdf": "85052b6ae9ff07eec12ff99c8480f4fcd6d015b07dba6fca94b155d0132f1b80"
+  },
+  "replaced_characters": []
+}

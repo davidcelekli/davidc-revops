@@ -8,6 +8,7 @@ CRM: csv. 9 call(s), 7 matched to a record. **11 Update**, **2 Check**, 0 alread
 - **Check**: a person should confirm it before it is written.
 - **No change**: the record already says so.
 - **Held back**: the quote doesn't support the value, or the record is already won or lost, so it isn't recommended.
+- Amounts are shown in the currency the call names. The CRM record's own currency isn't read, so confirm the record is in that currency before an amount is written.
 
 ## northgate-1: Northgate Analytics
 
@@ -25,7 +26,7 @@ CRM: csv. 9 call(s), 7 matched to a record. **11 Update**, **2 Check**, 0 alread
 
 | Field | In the CRM now | Recommended | Status | From the call |
 |---|---|---|---|---|
-| Amount (yearly) (Amount (ARR)) | 40000 | 48,000 | Update | “The team is happy with the plan at $48,000 a year.” |
+| Amount (yearly) (Amount (ARR)) | $40,000 | $48,000 | Update | “The team is happy with the plan at $48,000 a year.” |
 | Competitor (Competitor (main)) | (blank) | Forecastly | Update | “We’re also looking at Forecastly, mostly on price.” |
 
 ## northgate-3: Northgate Analytics
@@ -43,7 +44,7 @@ CRM: csv. 9 call(s), 7 matched to a record. **11 Update**, **2 Check**, 0 alread
 | Field | In the CRM now | Recommended | Status | From the call |
 |---|---|---|---|---|
 | Stage (Stage) | Demo | Negotiation | Update | “We signed off internally, so please move this to negotiation.” |
-| Amount (yearly) (Amount (ARR)) | 30000 | 36,000 | Update | “Our budget was $80,000, but the annual price we agreed is $36,000 a year.” |
+| Amount (yearly) (Amount (ARR)) | $30,000 | $36,000 | Update | “Our budget was $80,000, but the annual price we agreed is $36,000 a year.” |
 
 ## lumen-2: Lumen Dental
 
@@ -145,4 +146,4 @@ The rules stop where judgement is needed. Answer each with a proposal (value plu
 
 ## To write these to the CRM
 
-13 change(s) are in `changes.proposed.json`. Show the user each one. Copy the file to `changes.approved.json` and set `approved: true` on the changes they agree to, then run `--apply` (a dry run) and `--apply ... --execute`. A rollback file is written before anything changes.
+13 change(s) are listed in `changes.proposed.json`. Review each change: nothing is written to the CRM until you approve it. Approved changes are shown first as a dry run, and a rollback file is saved before anything is written.

@@ -19,6 +19,7 @@ Writes to --out:
   engagement_vs_outcome.csv   win rate by band of each variable, on the equal early window and for contrast
   path_diff.csv               won vs lost stage moves over the same early window
   stalled_open_deals.csv      open deals past the won-deal P75 in their stage, or in a long silence
+  timeline_touchpoints.csv, timeline_milestones.csv, timeline_deals.csv, timelines/*.svg   account and deal journeys
   deal_journeys_summary.json  the numbers behind the report
 
 Method: ../references/method.md. Exit codes: 0 ok, 1 bad input, 2 usage.
@@ -652,16 +653,16 @@ def effective_window(cfg, as_of):
     cfg = dict(cfg)
     if cfg["closed_from"] or cfg["closed_to"]:
         cfg["closed_window_text"] = (f"closed {cfg['closed_from'] or 'any time'} to {cfg['closed_to'] or as_of} "
-                                     "(closed_from / closed_to in the config)")
+                                     "(the dates set for this run)")
         cfg["closed_window_mode"] = "dates"
     elif cfg["closed_window"] == "all":
-        cfg["closed_window_text"] = "every closed deal (closed_window: all)"
+        cfg["closed_window_text"] = "every closed deal (as asked for this run)"
         cfg["closed_window_mode"] = "all"
     else:
         a, b, label = closed_window_dates(as_of, cfg["history_quarters"], cfg["fiscal_year_start_month"])
         cfg["closed_from"], cfg["closed_to"] = a, b
         cfg["closed_window_text"] = (f"closed {a} to {b} (the {cfg['history_quarters']} full quarters before {label}, "
-                                     "as revops-pipeline-forecast counts them; closed_window: all counts every closed deal)")
+                                     "as the pipeline forecast counts them; a run can count every closed deal instead)")
         cfg["closed_window_mode"] = "quarters"
     return cfg
 
@@ -743,8 +744,8 @@ def conversion_table(data, cfg, closed):
                         row["p_value"] = two_proportion_p(r["advanced"], r["n"], o["advanced"], o["n"])
                         if r["n"] >= small and o["n"] >= small:
                             tests.append(row)
-                        else:
-                            row["verdict"] = "small sample"
+                        else:   # "small sample" only on a row that is small itself, as its small_sample column says
+                            row["verdict"] = "small sample" if r["n"] < small else "small comparison group"
                 out.append(row)
     m = len(tests)
     for row in tests:   # Bonferroni across every group-and-stage comparison with enough deals
@@ -1048,8 +1049,22 @@ def engagement_vs_outcome(recs, cfg):
     for v in verdicts:
         v.pop("low", None)
         v.pop("high", None)
+    verdict_of = {(v["variable"], v["basis"]): v for v in verdicts}
+    for r in rows:
+        r["verdict"], r["p_value"] = band_verdict(r, verdict_of[(r["variable"], r["basis"])]), \
+            verdict_of[(r["variable"], r["basis"])].get("p_value")
     return {"rows": rows, "verdicts": verdicts, "medians": medians, "findings": findings,
             "exposure_only": exposure_only}
+
+
+def band_verdict(row, variable_verdict):
+    """A band's verdict follows the same small-sample rule as its small_sample column: a band under small_sample_n
+    is "small sample" and never judged; a band with enough deals whose variable has no second such band to compare
+    with says so, instead of "small sample"."""
+    if row["small_sample"]:
+        return "small sample"
+    v = variable_verdict["verdict"]
+    return "no other band with enough deals" if v == "small sample" else v
 
 
 EVO_HEAD = ["variable", "basis", "band", "deals", "won", "lost", "win_rate", "win_rate_low", "win_rate_high",
@@ -1065,8 +1080,8 @@ class Benchmarks:
     def lookup(self, stage, type_):
         q, need = self.cfg["stall_percentile"], self.cfg["stall_min_visits"]
         v = self.by_type.get((stage, type_), [])
-        if len(v) >= need:
-            return percentile(v, q), f"{stage}, {type_}"
+        if len(v) >= need:   # no type (no type column, or a blank one): the basis is the stage alone
+            return percentile(v, q), f"{stage}, {type_}" if type_ else stage
         v = self.by_stage.get(stage, [])
         if len(v) >= need:
             return percentile(v, q), f"{stage}, all types"
@@ -1202,6 +1217,14 @@ def path_diff(hist, deals, k, cfg):
     return rows, {"won": wn, "lost": ln, "excluded_short": short, "window": k}
 
 
+def path_rows_shown(rows):
+    """(rows the report shows, how many it leaves out): a move with no difference between won and lost (none
+    computable, or under half a percentage point, which the table would print as +0% or -0%, such as 100% vs
+    100%) tells nothing apart. path_diff.csv keeps every row."""
+    shown = [r for r in rows if r["difference"] is not None and round(abs(r["difference"]) * 100) >= 1]
+    return shown, len(rows) - len(shown)
+
+
 PATH_HEAD = ["transition", "won_count", "won_n", "won_share", "won_low", "won_high", "lost_count", "lost_n",
              "lost_share", "lost_low", "lost_high", "difference", "p_value", "small_sample"]
 ENG_BASE = ["opportunity_id", "account", "type", "segment", "owner", "amount", "outcome", "created_date", "close_date",
@@ -1264,10 +1287,6 @@ def run(args, cfg, labels):
     eng_head = ENG_BASE + ["days_in_" + rl.norm_header(s_) for s_ in order]
     evo = engagement_vs_outcome(recs, cfg) if data["has_acts"] else \
         {"rows": [], "verdicts": [], "medians": [], "findings": [], "exposure_only": []}
-    verdict_of = {(v["variable"], v["basis"]): v for v in evo["verdicts"]}
-    for r in evo["rows"]:
-        v = verdict_of[(r["variable"], r["basis"])]
-        r["verdict"], r["p_value"] = v["verdict"], v.get("p_value")
     role_medians = None
     if data["has_roles"]:
         w_ = [r["contacts_with_roles"] for r in recs if r["outcome"] == "won"]
@@ -1288,19 +1307,36 @@ def run(args, cfg, labels):
     write_csv(os.path.join(args.out, "path_diff.csv"), PATH_HEAD, pdiff)
     write_csv(os.path.join(args.out, "stalled_open_deals.csv"), STALL_HEAD, stalled)
     timelines = None
+    linked = data["has_acts"] and "id" in data["checks"]["columns"].get("activities", {})
+
+    def per_deal(touches):
+        rows = tl.deal_rows(data["deals"], touches, as_of)
+        for r in rows:
+            r["in_closed_window"] = in_scope(data["by_id"][r["opportunity_id"]], cfg)
+            if not linked:   # no activities, or none can carry a deal ID: a deal's touchpoints are unknown, not zero
+                r["touchpoints"] = r["first_touch"] = r["days_first_touch_to_close"] = None
+        return rows
+
     if data["has_acts"] or data["has_hist"] or data["usage"]:
         u_touch, u_drop = tl.usage_weeks(data["usage"], as_of)
         data["checks"]["dropped"].update(u_drop)
         touches, mstones = tl.build(data["deals"], hist, data["timeline_acts"], u_touch, as_of, cfg["comm_types"])
+        deal_rows = per_deal(touches)
         chosen = tl.choose(touches, mstones, getattr(args, "timeline_account", None) or None,
                            getattr(args, "timeline_accounts", 3))
         missing_acct = [a for a in (getattr(args, "timeline_account", None) or []) if a not in chosen]
-        timelines = tl.write(args.out, touches, mstones, chosen, as_of, write_csv)
+        timelines = tl.write(args.out, touches, mstones, chosen, as_of, write_csv, deal_rows)
         timelines["not_found"] = missing_acct
         timelines["usage_rows"] = len(data["usage"])
     else:
         not_assessed.append("Account timelines: not assessed (no activities, stage history or usage file).")
+        deal_rows = per_deal([])   # the per-deal file needs only the opportunities
+        write_csv(os.path.join(args.out, "timeline_deals.csv"), tl.DEAL_HEAD, deal_rows)
 
+    in_window = {d["id"] for d in scope}
+    journeys = {"groups": deal_summary([r for r in deal_rows if r["opportunity_id"] in in_window], as_of),
+                "deals": sum(1 for r in deal_rows if r["opportunity_id"] in in_window),
+                "file": "timeline_deals.csv"}
     conv_findings = [r for r in conv if r.get("verdict") in ("higher than the rest", "lower than the rest")]
     findings = []
     for r in conv_findings:
@@ -1331,6 +1367,10 @@ def run(args, cfg, labels):
                                "verdict")} for r in conv_findings],
             "small_sample_groups": sorted({f"{r['group_by']}: {r['group']}" for r in conv
                                            if r.get("verdict") == "small sample"}),
+            "small_comparison_groups": sorted({f"{r['group_by']}: {r['group']}" for r in conv
+                                               if r.get("verdict") == "small comparison group"}),
+            "small_sample_stages": stages_by_verdict(conv, "small sample"),
+            "small_comparison_stages": stages_by_verdict(conv, "small comparison group"),
             "mostly_skipped": sorted(f"{r['group_by']} {r['group']} at {r['stage']}" for r in conv
                                      if r.get("verdict") == "mostly skipped")},
         "engagement": {"early_window_days": cfg["early_window_days"],
@@ -1343,6 +1383,8 @@ def run(args, cfg, labels):
                    "silence_basis": silence_basis, "percentile": cfg["stall_percentile"],
                    "ids": [r["opportunity_id"] for r in stalled]},
         "findings": findings,
+        "deal_journeys": journeys,
+        "scopes": scopes(cfg, as_of),
         "timelines": timelines,
         "not_assessed": not_assessed,
         "data_checks": {"rows": checks["rows"], "columns": checks["columns"], "not_matched": checks["not_matched"],
@@ -1361,8 +1403,77 @@ def run(args, cfg, labels):
             "deals": len(scope), "findings": len(findings), "stalled": len(stalled)}
 
 
+OUTCOME_ORDER = {"won": 0, "lost": 1, "open": 2}
+
+
+def deal_summary(rows, as_of):
+    """Cycle length per deal type and outcome: deals, median days created to close and first linked touch to close
+    (with how many deals had a linked touch), and for open deals the median days open so far."""
+    groups = defaultdict(list)
+    for r in rows:
+        groups[(r.get("type") or "(no type)", r["outcome"])].append(r)
+    out = []
+    for (type_, outcome), rs in sorted(groups.items(), key=lambda kv: (kv[0][0], OUTCOME_ORDER.get(kv[0][1], 9))):
+        ft = [r["days_first_touch_to_close"] for r in rs if r.get("days_first_touch_to_close") is not None]
+        out.append({"type": type_, "outcome": outcome, "deals": len(rs),
+                    "median_days": median([r.get("days_created_to_close") for r in rs]),
+                    "median_first_touch_days": median(ft), "first_touch_n": len(ft),
+                    "median_open_days": median([(as_of - dt.date.fromisoformat(r["created"])).days for r in rs])
+                    if outcome == "open" else None})
+    return out
+
+
+def scopes(cfg, as_of):
+    """The deals each report section reads, in one line each, so no two sections are read as the same population."""
+    if cfg["closed_from"] or cfg["closed_to"]:
+        win = f"deals closed {cfg['closed_from'] or 'any time'} to {cfg['closed_to'] or as_of}"
+    else:
+        win = "every closed deal"
+    return {
+        "transitions": f"{win} and deals open on {as_of}, with stage history.",
+        "conversion": f"{win}, with stage history (open deals are left out).",
+        "engagement": f"{win}; the early window keeps only those still open on day {cfg['early_window_days']}.",
+        "paths": f"{win} with {cfg['path_window'] + 1}+ stage entries.",
+        "stalls": f"deals open on {as_of}; the benchmarks come from won deals among {win}.",
+        "deal_journeys": f"{win} and deals open on {as_of}. `timeline_deals.csv` keeps every deal up to the as-of "
+                         "date and marks the ones in this scope (in_closed_window).",
+        "timelines": f"every deal up to the as-of date ({as_of}), whenever it closed, and every touch up to then. "
+                     "The milestone counts here are not limited to the closed window the other sections use.",
+    }
+
+
 VAR_TEXT = {"contacts_engaged": "contacts engaged", "communications": "communications", "meetings": "meetings",
             "touchpoints": "touchpoints"}
+
+
+def stages_by_verdict(conv, verdict):
+    """{"type: New business": [stages in table order]} for the conversion rows with this verdict."""
+    out = {}
+    for r in conv:
+        if r.get("verdict") == verdict:
+            out.setdefault(f"{r['group_by']}: {r['group']}", []).append(r["stage"])
+    return dict(sorted(out.items()))
+
+
+def _and(items):
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def too_few_lines(small_stages, comparison_stages, findings, small):
+    """The small-sample caveats, each naming its stages: a group can be judged at one stage and too small at a later
+    one, and a caveat for the whole group would contradict its finding."""
+    found = {}
+    for f in findings:
+        if f["kind"] == "conversion":
+            found.setdefault(f"{f['group_by']}: {f['group']}", []).append(f["stage"])
+    out = []
+    for g, stages in small_stages.items():
+        out.append(f"- Too few deals to judge {g} at {_and(stages)} (under {small} deals)" +
+                   (f"; the finding above at {_and(found[g])} stands." if g in found else "."))
+    for g, stages in comparison_stages.items():
+        out.append(f"- Too few other deals to compare against {g} at {_and(stages)} (under {small} other deals)" +
+                   (f"; the finding above at {_and(found[g])} stands." if g in found else "."))
+    return out
 
 
 def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
@@ -1396,8 +1507,8 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
     for g in S["conversion"]["mostly_skipped"]:
         L.append(f"- Not a finding: {g} looks like high conversion only because most of those deals skip the stage, "
                  "and a skipped stage counts as passed (see skipped stages).")
-    for g in S["conversion"]["small_sample_groups"]:
-        L.append(f"- Too few deals to judge: {g} (small sample at one or more stages).")
+    L += too_few_lines(S["conversion"]["small_sample_stages"], S["conversion"]["small_comparison_stages"],
+                       S["findings"], small)
     L.append("")
 
     L += ["## Data", ""]
@@ -1422,7 +1533,7 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
     L.append("")
 
     if data["hist"]:
-        L += ["## How deals move", "",
+        L += ["## How deals move", "", "Scope: " + S["scopes"]["transitions"], "",
               "Each deal's stage path from Start to its end (Won, Lost, or Open at the as-of date), consecutive "
               "repeats counted once. Share = share of moves out of the 'from' stage. Full matrix: `transitions.csv`.", "",
               "| From | To | Kind | Moves | Share |", "|---|---|---|---|---|"]
@@ -1440,7 +1551,7 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
               ("; ".join(f"{r['stage']}: {r['deals']} deals ({r['won']} won, {r['lost']} lost, {r['open']} open)"
                          for r in trans["skips"]) or "none") + ".", ""]
 
-        L += ["## Stage conversion", "",
+        L += ["## Stage conversion", "", "Scope: " + S["scopes"]["conversion"], "",
               "Closed deals with stage history. Reached = entered the stage or any later one; advanced = reached the "
               "next stage. Same definition as revops-pipeline-forecast's stage conversion. Each group is tested "
               f"against all other deals at each stage (two-proportion test, Bonferroni over {S['conversion']['tests']} "
@@ -1456,7 +1567,7 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
 
     if data["has_acts"]:
         E = S["engagement"]
-        L += ["## Engagement and outcome", "",
+        L += ["## Engagement and outcome", "", "Scope: " + S["scopes"]["engagement"], "",
               f"Equal early window: the first {n_days} days of each closed deal that was still open on day {n_days} "
               f"({E['window_deals']} deals; {E['closed_before_day_n']} closed sooner and are left out). Activity after "
               "the close date is never counted. Only this window can give a finding: over the full deal life, deals that "
@@ -1487,7 +1598,7 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
               "Per deal: `deal_engagement.csv`.", ""]
 
     if pmeta:
-        L += ["## Won vs lost paths, same early window", ""]
+        L += ["## Won vs lost paths, same early window", "", "Scope: " + S["scopes"]["paths"], ""]
         missing = [g for g in ("won", "lost") if not pmeta[g]]
         if missing:
             L.append(f"Not assessed: no {' or '.join(missing)} deals with {pmeta['window'] + 1}+ stage entries, so "
@@ -1495,17 +1606,25 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
         else:
             L += [f"Each closed deal's first {pmeta['window']} stage entries ({pmeta['won']} won, {pmeta['lost']} lost). "
                   f"Only deals with {pmeta['window'] + 1}+ entries count, so the stage a deal closed from never enters "
-                  f"the window; {pmeta['excluded_short']} shorter paths are left out. Associated with winning, not proof.",
-                  "", "| Move | Won | Lost | Difference |", "|---|---|---|---|"]
+                  f"the window; {pmeta['excluded_short']} shorter paths are left out. Associated with winning, not proof."]
+            shown, dropped = path_rows_shown(pdiff)
+            if shown:
+                L += ["", "| Move | Won | Lost | Difference |", "|---|---|---|---|"]
             idx = {s_: i for i, s_ in enumerate(S["stage_order"])}
             skips = []
-            for r in pdiff[:10]:
+            for r in shown[:10]:
                 a, b = r["transition"].split(" -> ")
                 skip = a in idx and b in idx and idx[b] - idx[a] > 1
                 if skip:
                     skips.append(r["transition"])
                 L.append(f"| {r['transition']}{' (skip)' if skip else ''} | {rate_txt(r['won_count'], r['won_n'], small)} | "
                          f"{rate_txt(r['lost_count'], r['lost_n'], small)} | {r['difference']:+.0%} |")
+            if dropped:
+                L += ["", (f"{dropped} move{'s' if dropped != 1 else ''} with no difference between won and lost (under "
+                           "half a percentage point) "
+                           f"{'are' if dropped != 1 else 'is'} left out"
+                           + (" (every move here: no move tells won from lost in this window)" if not shown else "")
+                           + "; all of them are in `path_diff.csv`.")]
             if skips:
                 L += ["", f"Read skips with care ({', '.join(skips)}): a deal that skips a stage needs to get further "
                       f"to have {pmeta['window'] + 1} entries, so the skippers left in the comparison are the ones that "
@@ -1513,32 +1632,52 @@ def report(S, data, cfg, trans, conv, evo, pdiff, pmeta, stalled, recs):
         L.append("")
 
     st = S["stalls"]
-    L += ["## Stalled open deals", "",
+    L += ["## Stalled open deals", "", "Scope: " + S["scopes"]["stalls"], "",
           f"An open deal is stalled when its days in the current stage pass the won-deal P{cfg['stall_percentile']:g} for "
           f"that stage and deal type (stage alone when the type has fewer than {cfg['stall_min_visits']} won visits), or "
           f"when it has had no communication for longer than {num(st['silence_threshold_days'])} days "
           f"({st['silence_basis']}). Age alone is not a stall. {st['flagged']} of {st['open_deals']} open deals flagged; "
           "list in `stalled_open_deals.csv`.", ""]
     if stalled:
-        L += ["| Deal | Type | Stage | Days in stage | Days quiet | Why |", "|---|---|---|---|---|---|"]
+        typed = data["type_known"] and any(r["type"] for r in stalled)   # no empty Type column
+        L += ["| Deal |" + (" Type |" if typed else "") + " Stage | Days in stage | Days quiet | Why |",
+              "|---|" + ("---|" if typed else "") + "---|---|---|---|"]
         for r in stalled[:15]:
-            L.append(f"| {r['opportunity_id']} | {r['type']} | {r['stage']} | {num(r['days_in_stage'])} | "
-                     f"{num(r['days_since_last_comm'])} | {r['reasons']} |")
+            L.append(f"| {r['opportunity_id']} |" + (f" {r['type']} |" if typed else "") + f" {r['stage']} | "
+                     f"{num(r['days_in_stage'])} | {num(r['days_since_last_comm'])} | {r['reasons']} |")
+    dj = S["deal_journeys"]
+    if dj["groups"]:
+        L += ["", "## Deal journeys", "", "Scope: " + S["scopes"]["deal_journeys"], "",
+              "Each deal measured on its own, from its opening to its close, so a lost first deal and a later won deal "
+              "on one account read as two journeys. First touch = the first touchpoint linked to that deal (an "
+              "activity carrying its opportunity ID). Medians, with n. Per deal: `timeline_deals.csv`.", "",
+              ("| Type " if data["type_known"] else "") + "| Outcome | Deals | Median days created to close | "
+              "Median days first touch to close |", "|---" * (5 if data["type_known"] else 4) + "|"]
+        for g_ in dj["groups"]:
+            if g_["outcome"] == "open":
+                cyc, ft = f"still open: median {num(g_['median_open_days'])} days so far", "-"
+            else:
+                cyc = num(g_["median_days"])
+                ft = f"{num(g_['median_first_touch_days'])} (n={g_['first_touch_n']})" if g_["first_touch_n"] else "-"
+            L.append((f"| {g_['type']} " if data["type_known"] else "") + f"| {g_['outcome']} | {g_['deals']} | {cyc} | {ft} |")
     tls = S.get("timelines")
     if tls:
         lanes = ", ".join(f"{n:,} {k.lower()}" for k, n in tls["by_lane"].items())
         reach = ", ".join(f"{n} {tl.LABEL[k].lower()}" for k, n in tls["accounts_reaching"].items())
-        L += ["", "## Account timelines", "",
+        L += ["", "## Account timelines", "", "Scope: " + S["scopes"]["timelines"], "",
               f"Every touchpoint, product-usage week and deal update on one time axis per account: {tls['touchpoints']:,} "
               f"touchpoints across {tls['accounts']:,} accounts ({lanes}). Accounts reaching each milestone: {reach}. "
               "Unlike the engagement numbers, a timeline keeps touches before a deal opens and after it closes. All "
-              "of it is in `timeline_touchpoints.csv` and `timeline_milestones.csv`, which revops-dashboards' journey "
-              "chart reads as they are.", ""]
+              "of it is in `timeline_touchpoints.csv` and `timeline_milestones.csv`, with one row per deal in "
+              "`timeline_deals.csv`. Each drawn account's first line dates its milestones; under it, its deals in "
+              "order, each with its own days from opening to close. The drawing marks each deal's span on its Deals "
+              "lane.", ""]
         if tls["drawn"]:
-            L.append("Drawn (the richest journeys unless named with `--timeline-account`):")
+            L.append("Drawn (the richest journeys, unless accounts were named for this run):")
             L.append("")
             for rec in tls["drawn"]:
                 L.append(f"- {tl.sentence(rec)} [Timeline]({rec['svg']})")
+                L += [f"  - {tl.deal_line(r, data['as_of'])}" for r in rec.get("deals") or []]
         if tls.get("not_found"):
             L += ["", "No touchpoints or milestones for: " + ", ".join(tls["not_found"]) + "."]
     L += ["", "Read-only: nothing in the CRM was changed. Questions for the deal review, not verdicts on the deals."]

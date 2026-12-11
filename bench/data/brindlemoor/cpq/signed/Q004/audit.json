@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BRIN-Q004",
+      "quote_sha256": "16d50b8f99687b7f339150c0e74bed02f7cb6695c924f1e48a2d630badde35a9",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hollis Briltku",
+          "email": "hollis.briltku@lagrove.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Edda Raeshern",
+          "email": "edda.raeshern@brindlemoor.example"
+        }
+      ],
+      "document_sha256": "d209b7f67b649999489d38da9435fc6162d4a550699fd62715b154f2c7a7a010",
+      "manifest_sha256": "a5d8234b849b8075e1f2f9bd46d151ae56cb0016cbcd88715bf9cf2edd2a4176",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0d5b813b69c3aa64790419106058638525a952d3a2275016c13ccb81cc71c1d9"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hollis Briltku",
+      "email": "hollis.briltku@lagrove.example",
+      "signature_text": "Hollis Briltku",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d209b7f67b649999489d38da9435fc6162d4a550699fd62715b154f2c7a7a010",
+      "manifest_sha256": "a5d8234b849b8075e1f2f9bd46d151ae56cb0016cbcd88715bf9cf2edd2a4176",
+      "prev_hash": "0d5b813b69c3aa64790419106058638525a952d3a2275016c13ccb81cc71c1d9",
+      "hash": "fb0247fc422c2cac2cda599a02ab9e91e9427709c0496830fbce63648cd3f379"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Edda Raeshern",
+      "email": "edda.raeshern@brindlemoor.example",
+      "signature_text": "Edda Raeshern",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d209b7f67b649999489d38da9435fc6162d4a550699fd62715b154f2c7a7a010",
+      "manifest_sha256": "a5d8234b849b8075e1f2f9bd46d151ae56cb0016cbcd88715bf9cf2edd2a4176",
+      "prev_hash": "fb0247fc422c2cac2cda599a02ab9e91e9427709c0496830fbce63648cd3f379",
+      "hash": "ea3514bdc56b455f585116f973f1127021de1b4f7fb7f74ac27e94cb8f10ac04"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d209b7f67b649999489d38da9435fc6162d4a550699fd62715b154f2c7a7a010",
+      "manifest_sha256": "a5d8234b849b8075e1f2f9bd46d151ae56cb0016cbcd88715bf9cf2edd2a4176",
+      "prev_hash": "ea3514bdc56b455f585116f973f1127021de1b4f7fb7f74ac27e94cb8f10ac04",
+      "hash": "7c10ab46550aa04f5aa2fa6e3dea15aa9adfa22e7523fb89c5fb343753b14716"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ff37ebe99f3e78e0d9cb00d1249a41b120607e50b40fe941bd9431ed2823031c",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d209b7f67b649999489d38da9435fc6162d4a550699fd62715b154f2c7a7a010",
+      "manifest_sha256": "a5d8234b849b8075e1f2f9bd46d151ae56cb0016cbcd88715bf9cf2edd2a4176",
+      "prev_hash": "7c10ab46550aa04f5aa2fa6e3dea15aa9adfa22e7523fb89c5fb343753b14716",
+      "hash": "e61443c912fda4c4a79934aba13c6cb1492b061be1956423177df3fee06bff67"
+    }
+  ]
+}

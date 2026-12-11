@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shohub",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Téo Syfeiss",
+      "email": "teo.syfeiss@shohub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Calla Rirkbriax",
+      "email": "calla.rirkbriax@ombrefield.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "e968634e738830daf64ff72543b2a0f34aa2f0344490e393414d3633aab00932",
+    "document.html": "3be503d718de3e056412c26cc0f8d9eca2caf06c52b36185a790ef4630c959eb",
+    "document.pdf": "07b30007b057cd1f432f4df91c271b4bb3a756991e301b9839d2382c06077d37"
+  },
+  "replaced_characters": []
+}

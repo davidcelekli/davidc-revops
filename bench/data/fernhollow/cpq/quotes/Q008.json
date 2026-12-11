@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "22 Example Road",
+    "billing_contact": "Vale Fiarsha",
+    "billing_email": "ap@quugate.example",
+    "company_number": "CN-40151",
+    "name": "Quugate plc",
+    "phone": "555-0162",
+    "po_number": "PO-1184",
+    "registered_address": "15 Example Road",
+    "tax_id": "EX-TAX-293960"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "5",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Quugate plc",
+  "signatories": [
+    {
+      "email": "vale.fiarsha@quugate.example",
+      "name": "Vale Fiarsha",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "greer.fouxseirn@fernhollow.example",
+      "name": "Greer Fouxseirn",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Quugate plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FERN-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Fernhollow Studio Inc.",
+    "seller_name": "Fernhollow Studio",
+    "use_case": "Operations for Quugate plc"
+  }
+}

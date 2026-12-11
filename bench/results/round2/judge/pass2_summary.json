@@ -1,0 +1,301 @@
+{
+ "packets": 72,
+ "by_skill": {
+  "call-notes": {
+   "pass": 29,
+   "fail": 1,
+   "abstain": 0
+  },
+  "claim-check": {
+   "pass": 30,
+   "fail": 0,
+   "abstain": 0
+  },
+  "cpq": {
+   "pass": 28,
+   "fail": 2,
+   "abstain": 0
+  },
+  "dashboards": {
+   "pass": 25,
+   "fail": 4,
+   "abstain": 1
+  },
+  "data-audit": {
+   "pass": 22,
+   "fail": 5,
+   "abstain": 3
+  },
+  "deal-desk": {
+   "pass": 28,
+   "fail": 2,
+   "abstain": 0
+  },
+  "deal-journeys": {
+   "pass": 35,
+   "fail": 1,
+   "abstain": 0
+  },
+  "doc-extract": {
+   "pass": 29,
+   "fail": 1,
+   "abstain": 0
+  },
+  "icp-scoring": {
+   "pass": 21,
+   "fail": 9,
+   "abstain": 0
+  },
+  "pipeline-forecast": {
+   "pass": 36,
+   "fail": 0,
+   "abstain": 0
+  },
+  "renewals": {
+   "pass": 36,
+   "fail": 0,
+   "abstain": 0
+  },
+  "territories": {
+   "pass": 30,
+   "fail": 6,
+   "abstain": 0
+  }
+ },
+ "by_criterion": {
+  "figures": {
+   "pass": 72,
+   "fail": 0,
+   "abstain": 0
+  },
+  "currency": {
+   "pass": 66,
+   "fail": 3,
+   "abstain": 3
+  },
+  "labels": {
+   "pass": 65,
+   "fail": 7,
+   "abstain": 0
+  },
+  "no_leaks": {
+   "pass": 58,
+   "fail": 14,
+   "abstain": 0
+  },
+  "consistent": {
+   "pass": 65,
+   "fail": 6,
+   "abstain": 1
+  },
+  "one_deal_per_cycle": {
+   "pass": 6,
+   "fail": 0,
+   "abstain": 0
+  },
+  "call_vs_won": {
+   "pass": 6,
+   "fail": 0,
+   "abstain": 0
+  },
+  "urgent_first": {
+   "pass": 6,
+   "fail": 0,
+   "abstain": 0
+  },
+  "hiring_proportionate": {
+   "pass": 5,
+   "fail": 1,
+   "abstain": 0
+  }
+ },
+ "fails": [
+  {
+   "packet": "brindlemoor__dashboards",
+   "criterion": "labels",
+   "reason": "Forecast table labels columns Low/Point/High, but for 2026-Q4 the 'High' value (best case 3.68m) is below the 'Point' (3.83m), so High is not an upper bound.",
+   "quote": "2026-Q4,3606191.9,3831850.79,3675576.4"
+  },
+  {
+   "packet": "brindlemoor__dashboards",
+   "criterion": "consistent",
+   "reason": "Time-to-win heading says won-only median is 70 days while its own table shows 71 (source 70.5).",
+   "quote": "won deals alone say 70"
+  },
+  {
+   "packet": "brindlemoor__data-audit",
+   "criterion": "no_leaks",
+   "reason": "Report points the reader to the skill's internal templates/ folder and a re-run, a note about other files rather than findings.",
+   "quote": "rename it to the name in `templates/` and re-run"
+  },
+  {
+   "packet": "brindlemoor__deal-desk",
+   "criterion": "currency",
+   "reason": "Data is GBP but a recommendation measure speaks of dollars.",
+   "quote": "Measure: dollars confirmed and invoiced; exceptions closed."
+  },
+  {
+   "packet": "brindlemoor__icp-scoring",
+   "criterion": "labels",
+   "reason": "'Win rate (fit losses only)' implies fit losses exist (64-72%), yet 'Lost or churned for fit' is 0% in every tier; one label does not describe its numbers.",
+   "quote": "| Tier 1 | 72 | 44% | 64% | 81% | 0% |"
+  },
+  {
+   "packet": "brindlemoor__icp-scoring",
+   "criterion": "consistent",
+   "reason": "Stated tests require fit failures to fall by 5 points, which the report says could not be shown, yet it declares the backtest passed.",
+   "quote": "Fit failures fall from Tier 3 to Tier 1 by the margin: not enough data (-0 points)."
+  },
+  {
+   "packet": "brindlemoor__territories",
+   "criterion": "no_leaks",
+   "reason": "Report defers content to a skill-internal reference file rather than findings.",
+   "quote": "Split credit, escalation path and the full template: `references/rules-of-engagement.md`."
+  },
+  {
+   "packet": "feldspire__call-notes",
+   "criterion": "currency",
+   "reason": "CRM current values carry a $ sign although the CRM data has no currency and the report says the record currency was not read.",
+   "quote": "| Amount (yearly) (Yearly Value) | $261,927 | $314,000 | Update |"
+  },
+  {
+   "packet": "feldspire__cpq",
+   "criterion": "no_leaks",
+   "reason": "The order form carries template placeholder wording telling the reader to replace the example terms.",
+   "quote": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
+  },
+  {
+   "packet": "feldspire__dashboards",
+   "criterion": "labels",
+   "reason": "Forecast range table labels the commit figure as \"Low\" although it is above the \"Point\" estimate, so Low/Point/High do not describe the numbers.",
+   "quote": "2026-Q4,10827842.799999999,10636072.04,11886405.02,3743250.0"
+  },
+  {
+   "packet": "feldspire__data-audit",
+   "criterion": "no_leaks",
+   "reason": "Report tells the reader to rename columns to names in the skill's templates/ folder and re-run, an operator/agent instruction about skill files.",
+   "quote": "rename it to the name in `templates/` and re-run."
+  },
+  {
+   "packet": "feldspire__deal-desk",
+   "criterion": "no_leaks",
+   "reason": "Contains an instruction for whoever runs the script to pass a CLI flag.",
+   "quote": "Set date_order in the policy or pass --date-order if a file reads wrong."
+  },
+  {
+   "packet": "feldspire__deal-journeys",
+   "criterion": "no_leaks",
+   "reason": "Report carries config/CLI notes meant for the operator running the skill.",
+   "quote": "closed_window: all counts every closed deal"
+  },
+  {
+   "packet": "feldspire__doc-extract",
+   "criterion": "no_leaks",
+   "reason": "Parser notes about token chunking and tree.json spans are internal notes meant for an agent, not the reader.",
+   "quote": "3 chunks (about 4 characters a token, at most 74 tokens each, no overlap); tables are chunks of their own."
+  },
+  {
+   "packet": "feldspire__icp-scoring",
+   "criterion": "no_leaks",
+   "reason": "Contains an instruction to edit a skill input file and re-run.",
+   "quote": "To fix: add a row for each to `reason-map.csv` with its group and re-run."
+  },
+  {
+   "packet": "feldspire__icp-scoring",
+   "criterion": "consistent",
+   "reason": "Backtest shows win rate counting only fit-related losses at 63% (so fit losses exist) while the same row says 0% lost or churned for fit.",
+   "quote": "| Tier 1 | 45 | 38% | 63% | 71% | 0% |"
+  },
+  {
+   "packet": "feldspire__territories",
+   "criterion": "no_leaks",
+   "reason": "Points the reader to a skill-internal reference file.",
+   "quote": "Split credit, escalation path and the full template: `references/rules-of-engagement.md`."
+  },
+  {
+   "packet": "lindqvarr__dashboards",
+   "criterion": "consistent",
+   "reason": "The win-rate KPI reports 536 closed deals (55%, i.e. ~241 lost) while the losses view reports 1085 lost deals, with no statement that the two use different time windows; the dashboard contradicts itself on how many deals were lost.",
+   "quote": "Timing is the commonest loss reason: 176 of 1085 lost deals"
+  },
+  {
+   "packet": "lindqvarr__icp-scoring",
+   "criterion": "labels",
+   "reason": "\"Win rate (fit losses only)\" shows 69% while \"Lost or churned for fit\" is 0% in every tier; if no deals were lost for fit, a win rate counting only fit losses would be 100%. The column actually weights partial-fit and unknown losses, which its label does not describe.",
+   "quote": "| Tier 1 | 244 | 45% | 69% | 84% | 0% |"
+  },
+  {
+   "packet": "parrowind__cpq",
+   "criterion": "no_leaks",
+   "reason": "The order form (including the signed copy) still carries boilerplate placeholder notice telling the reader to replace the example terms.",
+   "quote": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
+  },
+  {
+   "packet": "parrowind__data-audit",
+   "criterion": "no_leaks",
+   "reason": "Report points the reader to the skill's internal templates/ folder, a note about skill files.",
+   "quote": "rename it to the name in `templates/` and re-run"
+  },
+  {
+   "packet": "parrowind__icp-scoring",
+   "criterion": "labels",
+   "reason": "Column labelled win rate counting only fit losses shows 62-71%, yet the same rows show 0% lost or churned for fit; with no fit losses that win rate would be 100%.",
+   "quote": "| Tier 1 | 77 | 43% | 62% | 64% | 0% |"
+  },
+  {
+   "packet": "parrowind__icp-scoring",
+   "criterion": "consistent",
+   "reason": "Report states fit-related win rate falls 9 points (implying fit losses exist) while also saying fit failures are 0% in every tier and \"not enough data (-0 points)\".",
+   "quote": "Win rate, counting only fit-related losses, Tier 1 minus Tier 3: -9 points"
+  },
+  {
+   "packet": "parrowind__territories",
+   "criterion": "currency",
+   "reason": "Data is in CAD, but a USD figure appears.",
+   "quote": "median SaaS quota USD 875K, a US figure, not converted"
+  },
+  {
+   "packet": "parrowind__territories",
+   "criterion": "no_leaks",
+   "reason": "Report points to a skill-internal reference file the reader does not have.",
+   "quote": "Split credit, escalation path and the full template: `references/rules-of-engagement.md`."
+  },
+  {
+   "packet": "quenby__data-audit",
+   "criterion": "no_leaks",
+   "reason": "report.md points the reader to the skill's own templates/ folder, which is not an output of this run.",
+   "quote": "rename it to the name in `templates/` and re-run"
+  },
+  {
+   "packet": "quenby__territories",
+   "criterion": "no_leaks",
+   "reason": "report.md points the reader to a skill-internal reference file that is not an output of this run.",
+   "quote": "Split credit, escalation path and the full template: `references/rules-of-engagement.md`."
+  },
+  {
+   "packet": "quenby__territories",
+   "criterion": "hiring_proportionate",
+   "reason": "It recommends 14 hires for a team of 8 active reps, although quotas sum to 0.96x of target (not well short). The gap comes from 61% attainment and from leaving the 1.19M-booking rep out of capacity.",
+   "quote": "Hire 14 reps starting at the beginning of the plan year (or 20 if they start at the beginning of Q2)"
+  },
+  {
+   "packet": "tellwater__data-audit",
+   "criterion": "labels",
+   "reason": "Score is labelled as the share of records passing, but Uniqueness shows 100% with 7 of 1336 failing (99.5%, double-rounded from 0.995), and Overall shows 84% though 1115/1336 = 83.5%.",
+   "quote": "| Uniqueness | 100% | 1336 | 7 |"
+  },
+  {
+   "packet": "tellwater__icp-scoring",
+   "criterion": "labels",
+   "reason": "\"Lost or churned for fit\" shows 0% in every tier (fit_failures 0), but the report lists 27 partial-fit losses and 5 partial-fit churns, and \"Win rate (fit losses only)\" does count fit losses. The two columns use different meanings of a fit loss.",
+   "quote": "| Tier | Records | Win rate (all) | Win rate (fit losses only) | Retention | Lost or churned for fit |"
+  },
+  {
+   "packet": "tellwater__icp-scoring",
+   "criterion": "consistent",
+   "reason": "Tier 1 fit-only win rate 62% vs 31% raw implies about 5 fit-related losses, yet the same row says 0% were lost or churned for fit; the report also lists lost:partial_fit 27.",
+   "quote": "| Tier 1 | 26 | 31% | 62% | 75% | 0% |"
+  }
+ ],
+ "invalid_quotes": 0
+}

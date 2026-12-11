@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "88 Example Road",
+    "billing_contact": "Orin Vaereisk",
+    "billing_email": "ap@dryvshae.example",
+    "company_number": "CN-14967",
+    "name": "Dryvshae",
+    "phone": "555-0160",
+    "po_number": "PO-1058",
+    "registered_address": "69 Example Road",
+    "tax_id": "EX-TAX-744713"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "12",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Dryvshae",
+  "signatories": [
+    {
+      "email": "orin.vaereisk@dryvshae.example",
+      "name": "Orin Vaereisk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "pia.quiazaesk@lumenquay.example",
+      "name": "Pia Quiazaesk",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Dryvshae only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LUME-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Lumenquay Inc.",
+    "seller_name": "Lumenquay",
+    "use_case": "Automation for Dryvshae"
+  }
+}

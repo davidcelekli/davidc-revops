@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Counts in the report (4 calls, 6 Update, 1 Check, 3 held back) match summary.json counts and the 7 changes in changes.proposed.json.",
+   "quote": "**6 Update**, **1 Check**, 0 already right, 3 held back"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "CRM and recommended amounts are bare numbers with no currency sign or ISO code, while the data is in dollars.",
+   "quote": "| Amount (yearly) (Amount) | 104430.9 | 125,000 | Update |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Column headings (In the CRM now, Recommended, Status, From the call) describe their contents; no computed label.",
+   "quote": "| Field | In the CRM now | Recommended | Status | From the call |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report contains operator/agent instructions directing someone to show the user each change and run CLI flags.",
+   "quote": "Show the user each one."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Status counts in the header match the tables and the 7 proposed changes (6 Update + 1 Check).",
+   "quote": "7 change(s) are in `changes.proposed.json`."
+  }
+ ]
+}

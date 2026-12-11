@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TAVI-Q003",
+      "quote_sha256": "55dfc1941b1bf22873c7d771898dcafba38de028afec32d3ff85386c9b801a1a",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fia Grurngi",
+          "email": "fia.grurngi@joussbound.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Vida Piazus",
+          "email": "vida.piazus@tavishmere.example"
+        }
+      ],
+      "document_sha256": "14b0aa71912d0e635a6a6610e020cd2c8d8075a622ab4bfd9b9275ca9f5dc99d",
+      "manifest_sha256": "b50e97278b0c1171ed2d9a801f83375857c727404f4eaab13f2fc29c44a57f55",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "99f9fbbe68e014a1db36fe857c20a3518ef9cd4cd7d03154b23428335e851cdb"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fia Grurngi",
+      "email": "fia.grurngi@joussbound.example",
+      "signature_text": "Fia Grurngi",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "14b0aa71912d0e635a6a6610e020cd2c8d8075a622ab4bfd9b9275ca9f5dc99d",
+      "manifest_sha256": "b50e97278b0c1171ed2d9a801f83375857c727404f4eaab13f2fc29c44a57f55",
+      "prev_hash": "99f9fbbe68e014a1db36fe857c20a3518ef9cd4cd7d03154b23428335e851cdb",
+      "hash": "4bf6e64c6d43786c634ebbc58893c828024481f50767bb4e9909ec65007a47eb"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Vida Piazus",
+      "email": "vida.piazus@tavishmere.example",
+      "signature_text": "Vida Piazus",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "14b0aa71912d0e635a6a6610e020cd2c8d8075a622ab4bfd9b9275ca9f5dc99d",
+      "manifest_sha256": "b50e97278b0c1171ed2d9a801f83375857c727404f4eaab13f2fc29c44a57f55",
+      "prev_hash": "4bf6e64c6d43786c634ebbc58893c828024481f50767bb4e9909ec65007a47eb",
+      "hash": "5fd744aa9e3a1b4f94717de5a1cf7cd9c5b905082cb5d1e26341b42fcbf0fe7e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "14b0aa71912d0e635a6a6610e020cd2c8d8075a622ab4bfd9b9275ca9f5dc99d",
+      "manifest_sha256": "b50e97278b0c1171ed2d9a801f83375857c727404f4eaab13f2fc29c44a57f55",
+      "prev_hash": "5fd744aa9e3a1b4f94717de5a1cf7cd9c5b905082cb5d1e26341b42fcbf0fe7e",
+      "hash": "e11425ded815f8132b12f77a93d17bd964e17cbedd7dce57702911848da4b0bd"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "4665485a648e29f8da64d8e7b622d2c4283be6ec0717ab5399eea57f6bd5a862",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "14b0aa71912d0e635a6a6610e020cd2c8d8075a622ab4bfd9b9275ca9f5dc99d",
+      "manifest_sha256": "b50e97278b0c1171ed2d9a801f83375857c727404f4eaab13f2fc29c44a57f55",
+      "prev_hash": "e11425ded815f8132b12f77a93d17bd964e17cbedd7dce57702911848da4b0bd",
+      "hash": "43d64dd110638cb8149d22ff6d1ac8a8d9360faa5819ef3dbf8d9292f9448c6c"
+    }
+  ]
+}

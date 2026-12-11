@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-IVOR-Q009",
+      "quote_sha256": "5fe47a7f342121691876dd6fe1a16550d32a65e251a0bc4f71c84901235a6440",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Mael Quathaerk",
+          "email": "mael.quathaerk@quourkwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Rafe Privvo",
+          "email": "rafe.privvo@ivorypike.example"
+        }
+      ],
+      "document_sha256": "156b2c428dc849c10d077db6e7187ae5f886e50a0db9b770f2acffcbfe2fc424",
+      "manifest_sha256": "96c64c671aab9cb152164f8350e1c48713103236a1b75bc1f9f9d7c15d71540f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "bdb2a8710fdd4c093b1236af006adefec1e29bf80224928d98fb1c2af745e2b6"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Mael Quathaerk",
+      "email": "mael.quathaerk@quourkwell.example",
+      "signature_text": "Mael Quathaerk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "156b2c428dc849c10d077db6e7187ae5f886e50a0db9b770f2acffcbfe2fc424",
+      "manifest_sha256": "96c64c671aab9cb152164f8350e1c48713103236a1b75bc1f9f9d7c15d71540f",
+      "prev_hash": "bdb2a8710fdd4c093b1236af006adefec1e29bf80224928d98fb1c2af745e2b6",
+      "hash": "7489e103368bc51579f8ca8f8f009061cd06269b9b08af09106c746e77f66c9a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Rafe Privvo",
+      "email": "rafe.privvo@ivorypike.example",
+      "signature_text": "Rafe Privvo",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "156b2c428dc849c10d077db6e7187ae5f886e50a0db9b770f2acffcbfe2fc424",
+      "manifest_sha256": "96c64c671aab9cb152164f8350e1c48713103236a1b75bc1f9f9d7c15d71540f",
+      "prev_hash": "7489e103368bc51579f8ca8f8f009061cd06269b9b08af09106c746e77f66c9a",
+      "hash": "21a0d5a33e5023ec9196932bb4ccc0ea6591101e07d33fb7b121ad8a570d0de8"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "156b2c428dc849c10d077db6e7187ae5f886e50a0db9b770f2acffcbfe2fc424",
+      "manifest_sha256": "96c64c671aab9cb152164f8350e1c48713103236a1b75bc1f9f9d7c15d71540f",
+      "prev_hash": "21a0d5a33e5023ec9196932bb4ccc0ea6591101e07d33fb7b121ad8a570d0de8",
+      "hash": "7d5105cef5c41c3e018f8f0af1702ad59d776ad908121ffe4fdab32b9e3d2abc"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "5e90eb6cb3348f65a431a302eddb55c9a192027a620051abcf4e1095daf1d1b4",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "156b2c428dc849c10d077db6e7187ae5f886e50a0db9b770f2acffcbfe2fc424",
+      "manifest_sha256": "96c64c671aab9cb152164f8350e1c48713103236a1b75bc1f9f9d7c15d71540f",
+      "prev_hash": "7d5105cef5c41c3e018f8f0af1702ad59d776ad908121ffe4fdab32b9e3d2abc",
+      "hash": "e998660b2e0ef032be0a06568af8308c154232ac5029badaa2ee1c0a6a092bbb"
+    }
+  ]
+}

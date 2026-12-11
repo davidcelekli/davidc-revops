@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Jouthrialt",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Vero Gryshae",
+      "email": "vero.gryshae@jouthrialt.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vale Fijour",
+      "email": "vale.fijour@corbelite.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "95f45f51c5ee86f16b129c344cf7c74232b7f177896a422273629a0923f4560a",
+    "document.html": "7ab7daa8a1b818943687b486a912af4de740aa1036dc57b5f1286fe7e13ccb00",
+    "document.pdf": "e4a8d277df1557981f4701959edcbfa21d88cd961913afb4fca18dc5fc2ed865"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Deal counts and the first findings (New business 72% vs 98%, n=43/54, p=0.00018; Renewal 100% vs 75%; 8 stalled of 17 open) match deal_journeys_summary.json, conversion_by_type.csv and stalled_open_deals.csv.",
+   "quote": "- Type New business converts 72% (57%-83%, n=43) at Appointment Scheduled vs 98% (90%-100%, n=54) for all others; lower than the rest (p=0.00018, Bonferroni over 11 comparisons)."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report states no money amounts, so no wrong currency sign appears.",
+   "quote": "| Type | Outcome | Deals | Median days created to close | Median days first touch to close |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings match their numbers, e.g. share of losses 13/43 = 30% and died-there 13/97 = 13%.",
+   "quote": "| Appointment Scheduled | 13 | 30% | 13% (8%-22%, n=97) |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent-directed instructions, SKILL.md notes or placeholder text in report.md; file references point the reader to outputs.",
+   "quote": "Read-only: nothing in the CRM was changed. Questions for the deal review, not verdicts on the deals."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The report states a finding that New business converts lower than the rest, then lists the same type as too few deals to judge.",
+   "quote": "- Too few deals to judge: type: New business (small sample at one or more stages)."
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "Cycle lengths are measured per deal from its own opening to its own close, and each deal is named under accounts with several deals.",
+   "quote": "Each deal measured on its own, from its opening to its close, so a lost first deal and a later won deal on one account read as two journeys."
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Pricing lines and totals (list CA$3,250.00, discount CA$125.00, net CA$3,125.00) match priced_quote.json totals.",
+   "quote": "|  |  |  |  | **Net total** | **CA$3,125.00** |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All money shown with CA$ and currency CAD, matching the quote currency.",
+   "quote": "| **Currency** | CAD |  |  |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Pricing headings (Unit price, Discount, Total, List price, Net total) match the arithmetic (2,500 x 95% = 2,375; 25 x 30 = 750).",
+   "quote": "| PLAT-CORE | Core platform | 1 | CA$2,500.00 | 5% | CA$2,375.00 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Document carries template placeholder text telling the reader to replace terms, plus unfilled signature/date placeholders.",
+   "quote": "Replace them with your own reviewed wording before use."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Dates, term, totals and parties agree across sections; no contradictory statements found.",
+   "quote": "| **Subscription term** | 12 months | **Payment terms** | Net 30 |"
+  }
+ ]
+}

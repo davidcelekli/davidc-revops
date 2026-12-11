@@ -132,6 +132,18 @@
    "planned_contracts": 6
   }
  ],
+ "missed_notice_windows": [
+  "R-2001",
+  "R-1001",
+  "R-1009",
+  "R-2005"
+ ],
+ "notices_due_soon": [
+  "R-1019",
+  "R-1012",
+  "R-2017"
+ ],
+ "notice_soon_days": 14,
  "traps": {
   "missed_window": [
    "R-1001"
@@ -188,6 +200,13 @@
   "Pinecrest",
   "Marlow"
  ],
+ "at_risk_action": [
+  "Lakemont",
+  "Pinecrest"
+ ],
+ "watch_list": [
+  "Marlow"
+ ],
  "champion_flags": [
   {
    "account": "Lakemont",
@@ -215,10 +234,12 @@
    "late_payment": 10,
    "champion": 20
   },
+  "weights_sum": 120,
   "backtest": {
    "status": "validated",
    "horizon_months": 6,
    "churn_events": 8,
+   "churns_scored": 8,
    "unscored_churns": 0,
    "hit_rate": {
     "x": 6,
@@ -235,10 +256,14 @@
     "low": 40.9,
     "high": 92.9,
     "small_sample": true
-   }
+   },
+   "red_earlier_not_last": 0,
+   "red_too_recent": 1,
+   "red_too_recent_churned": 0
   }
  },
  "retention": {
+  "currency": "USD",
   "latest_month": {
    "grain": "month",
    "period": "2026-11",
@@ -263,7 +288,8 @@
    "logo_churn_low": 0.0,
    "logo_churn_high": 8.4,
    "revenue_churn_pct": 0.0,
-   "status": "ok"
+   "status": "ok",
+   "currency": "USD"
   },
   "latest_quarter": {
    "grain": "quarter",
@@ -289,10 +315,12 @@
    "logo_churn_low": 0.0,
    "logo_churn_high": 8.4,
    "revenue_churn_pct": 0.0,
-   "status": "ok"
+   "status": "ok",
+   "currency": "USD"
   },
   "notes": [
-   "2026-Q4 is only partly in the file (2 of 3 months), so it has no quarter row",
+   "the movements state no currency: amounts are read in USD, the currency of their accounts' contracts",
+   "2026-Q4 is only partly in the file (2 of 3 months), so it has no quarter row, and no cohort row ends in it",
    "1 account(s) with an open contract never appear in arr_movements (Sundial GmbH); if they hold ARR, the retention figures leave them out"
   ]
  },

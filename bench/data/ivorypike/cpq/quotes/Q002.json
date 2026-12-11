@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "80 Example Road",
+    "billing_contact": "Quin Shobrei",
+    "billing_email": "ap@liabase.example",
+    "company_number": "CN-99222",
+    "name": "Liabase",
+    "phone": "555-0132",
+    "po_number": "PO-5692",
+    "registered_address": "17 Example Road",
+    "tax_id": "EX-TAX-619957"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "42",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Liabase",
+  "signatories": [
+    {
+      "email": "quin.shobrei@liabase.example",
+      "name": "Quin Shobrei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ulla.ceta@ivorypike.example",
+      "name": "Ulla Ceta",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Liabase only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-IVOR-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ivorypike Learning Inc.",
+    "seller_name": "Ivorypike Learning",
+    "use_case": "Analytics for Liabase"
+  }
+}

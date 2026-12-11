@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MARR-Q001",
+      "quote_sha256": "792da4f336ab7d659c07d79421d83424ffd29cbc7004074a341d5f1510736f3d",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yves Zaemoun",
+          "email": "yves.zaemoun@cuvgrove.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sable Rideth",
+          "email": "sable.rideth@marrowstack.example"
+        }
+      ],
+      "document_sha256": "f0f69725e81b035971c03694b7f50e77c21be07628300bbc1ee2847c20190c3e",
+      "manifest_sha256": "d791498cc46af65a1740a4457d8db16587cbc4eb927bbe5f9551c99f37dcd49d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "2e3b91689a6489010d7ff09fbedb7eb6211c9d3096ff849ebe7063ce9a8ab1cb"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yves Zaemoun",
+      "email": "yves.zaemoun@cuvgrove.example",
+      "signature_text": "Yves Zaemoun",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "f0f69725e81b035971c03694b7f50e77c21be07628300bbc1ee2847c20190c3e",
+      "manifest_sha256": "d791498cc46af65a1740a4457d8db16587cbc4eb927bbe5f9551c99f37dcd49d",
+      "prev_hash": "2e3b91689a6489010d7ff09fbedb7eb6211c9d3096ff849ebe7063ce9a8ab1cb",
+      "hash": "b12786586404883e9cad460544d309fde3070b46de5c860981544db17170227f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sable Rideth",
+      "email": "sable.rideth@marrowstack.example",
+      "signature_text": "Sable Rideth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f0f69725e81b035971c03694b7f50e77c21be07628300bbc1ee2847c20190c3e",
+      "manifest_sha256": "d791498cc46af65a1740a4457d8db16587cbc4eb927bbe5f9551c99f37dcd49d",
+      "prev_hash": "b12786586404883e9cad460544d309fde3070b46de5c860981544db17170227f",
+      "hash": "65384226b832e6194f2486c6a237ddd9be67972c8b9155d440e6e570a8707402"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f0f69725e81b035971c03694b7f50e77c21be07628300bbc1ee2847c20190c3e",
+      "manifest_sha256": "d791498cc46af65a1740a4457d8db16587cbc4eb927bbe5f9551c99f37dcd49d",
+      "prev_hash": "65384226b832e6194f2486c6a237ddd9be67972c8b9155d440e6e570a8707402",
+      "hash": "10c149b8eab0dcc892e09cc65803c0e000c419a15e40a2df46c362434b7fdcd6"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "3107dbc8c1220f563172755ac025ce4666984052cf263d16d325278685bb0f5d",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f0f69725e81b035971c03694b7f50e77c21be07628300bbc1ee2847c20190c3e",
+      "manifest_sha256": "d791498cc46af65a1740a4457d8db16587cbc4eb927bbe5f9551c99f37dcd49d",
+      "prev_hash": "10c149b8eab0dcc892e09cc65803c0e000c419a15e40a2df46c362434b7fdcd6",
+      "hash": "e2544b0c71a37dead8761925d0ed21ca93a0c2a74b98464770c0a9beba1e9e13"
+    }
+  ]
+}

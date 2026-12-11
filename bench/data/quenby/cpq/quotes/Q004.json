@@ -1,0 +1,59 @@
+{
+  "currency": "CAD",
+  "customer": {
+    "billing_address": "56 Example Road",
+    "billing_contact": "Liv Gaquas",
+    "billing_email": "ap@traewiv.example",
+    "company_number": "CN-80082",
+    "name": "Traewiv SA",
+    "phone": "555-0195",
+    "po_number": "PO-9432",
+    "registered_address": "41 Example Road",
+    "tax_id": "EX-TAX-590044"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "41",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Traewiv SA",
+  "signatories": [
+    {
+      "email": "liv.gaquas@traewiv.example",
+      "name": "Liv Gaquas",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "nyla.thianji@quenby.example",
+      "name": "Nyla Thianji",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Traewiv SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-QUEN-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CA",
+    "seller_legal_name": "Quenby Managed IT Inc.",
+    "seller_name": "Quenby Managed IT",
+    "use_case": "Automation for Traewiv SA"
+  }
+}

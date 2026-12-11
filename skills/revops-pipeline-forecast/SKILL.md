@@ -104,20 +104,27 @@ names in `forecast.csv` keep their standard spelling, because the dashboards loo
      when their intervals overlap widely.
    - Losses by reason (`losses_by_reason.csv`): each reason's count, amount and share of all losses, and
      its share in each segment, source and owner against everywhere else ("24 of 35 vs 40 of 190"). A
-     competitor named in the reason or a `competitor` column shows up here. A reason that stands out in
-     one group is a question for that team, not a cause.
+     competitor named in the reason or a `competitor` column shows up here. A reason stands out only with
+     5+ deals in that group and a Bonferroni-corrected p-value (the report says how many tests ran);
+     even then it is a question for that team, not a cause.
    - Won vs lost stage paths (`stage_path_diff.csv`, needs stage history): which stage moves won and lost
-     deals made in their first few stages. Associated with winning, not proof it causes it.
+     deals made in their first few stages. Associated with winning, not proof it causes it. Moves made at
+     the same rate by both are left out of the report table (counted; still in the CSV).
    - Stage conversion: stages under 30 closed deals are indicative only. Check the inferred stage
      order with the user; a wrong order corrupts every stage number.
-   - Coverage: target coverage is 1 / the company's own week-3 conversion (days 14-20). Without
+   - Coverage: open coverage is open pipeline / target and leaves out what has closed won; won + open
+     coverage adds it back. Target coverage is 1 / the company's own week-3 conversion (days 14-20). Without
      snapshots it falls back to 1 / win rate, which counts the whole deal life, not the quarter.
      Say which one was used. The next-quarter need is a week-3 target, not a "this week" task.
    - Forecast: the range is commit to best case; the point estimate is the median of the model
      methods the report doesn't label as biased. If the point is outside the range, say so: that
      gap is the forecast conversation. Name the deals that drive it. The simulated P10-P90 is the
      spread the historical rates imply; it is not back-tested and not in the point estimate, so don't
-     present it as a confidence interval for the quarter.
+     present it as a confidence interval for the quarter. When P10 is above the best-case roll-up the
+     report warns in that quarter: reps may be leaving winnable deals out of best case.
+   - Call below closed won: when the rep call for the current quarter is below what has already closed
+     won (team or per rep), the call is stale or wrong, and the report says so
+     (`forecast.current.call_below_won`). Ask for a fresh call before comparing it with the models.
    - Time to win and time in stage: the report gives the usual won-only median and a Kaplan-Meier one
      that also counts open deals. The first runs short, the second runs long; the truth is between.
      Aging flags still use the completed-visit medians.
@@ -127,25 +134,29 @@ names in `forecast.csv` keep their standard spelling, because the dashboards loo
    - Rep bias: needs three completed quarters per rep and a consistent direction; otherwise "no
      clear bias yet". Team bias near zero can hide two reps far off in opposite directions. The
      tracking signal (cumulative error / mean absolute error) is flagged beyond ±4, which needs 5+
-     quarters of calls.
+     quarters of calls; a flagged rep inside the bias limit gets the verdict "calls run persistently
+     low/high", a small but steady drift.
 4. **Write the deliverables** (below) from the report, `deal_risks.csv`, `forecast.csv`,
-   `stage_conversion.csv`, `losses_by_reason.csv` and `stage_path_diff.csv`, plus what you found in step 3.
+   `stage_conversion.csv`, `losses_by_reason.csv`, `stage_path_diff.csv` and `call_trajectory.csv`, plus
+   what you found in step 3. The report's "Recommendation candidates" are inputs for your
+   recommendations (rules under Outputs), not the final list.
 
 ## Outputs
 
 Hand back the `pipeline-report/` folder and a summary in chat:
 
 1. **Pipeline health:** hygiene, win rate both ways (and which is used), stage conversion,
-   coverage three ways, win rate and pipeline by source and segment (with a flag when one source
-   carries most of it), velocity by segment, net new pipeline, aging, slippage, pushes without a
-   reason, waterfall.
+   coverage (open, won + open and to-go, against your own target), win rate and pipeline by source
+   and segment (with a flag when one source carries most of it), velocity by segment, net new
+   pipeline, aging, slippage, pushes without a reason, waterfall.
 2. **Forecast sheet** (`forecast.csv`): each method's number and basis, the range, the point
    estimate, the simulated P10/P50/P90 (`p10` and `p90` columns on the "simulated (P50)" row), and the
    commit deals behind the gap between call and model.
 3. **Deal risk table** (`deal_risks.csv`): ranked by amount x risk points, each with its reasons
    and one question for the deal review.
 4. **Accuracy and bias per rep** when past calls were supplied, plus each rep's calls through the
-   quarter (first, middle, latest) against the result, flagging late-moving forecasts.
+   quarter (first, middle, latest) against the result, flagging late-moving forecasts
+   (`call_trajectory.csv`; its own report section).
 5. **Stage design notes:** too many stages, skipped stages, stages named for seller activity,
    and win probabilities that fall as stages advance.
 6. **Weekly review agenda:** what changed, swing deals, call vs model, aged and pushed deals,

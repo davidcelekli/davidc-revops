@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Lithje",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Tamsin Gampria",
+      "email": "tamsin.gampria@lithje.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Joss Praxrom",
+      "email": "joss.praxrom@tavishmere.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "60f48a17d86b47fb4d1fa632d552dfc9671237cc9cd30a1246dbfd9aa2710b69",
+    "document.html": "0d8c8438e051c347cbc7c266edb35554e9a4c55170746839db2df51ddfd63bf9",
+    "document.pdf": "63f067e9c8809caae6ecb55ac1d5c2aebc7eafaf071f8ee4fcb9ce49ec983116"
+  },
+  "replaced_characters": []
+}

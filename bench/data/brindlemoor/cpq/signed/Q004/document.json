@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Lagrove BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hollis Briltku",
+      "email": "hollis.briltku@lagrove.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Edda Raeshern",
+      "email": "edda.raeshern@brindlemoor.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ccd980eddbac1ffe548763f9f3fd164b2e7a453d1a687c73f73ce58683bfaced",
+    "document.html": "c350deeb3459d73befd5a5aa445dc533ebd8e6f3239fd7c492f96aef74c9e558",
+    "document.pdf": "d209b7f67b649999489d38da9435fc6162d4a550699fd62715b154f2c7a7a010"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SABL-Q007",
+      "quote_sha256": "4ef24a2c582b4810c173eb8cdadc7eb38a1ced2441954dcdbbef6a541035a334",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Amos Stondshe",
+          "email": "amos.stondshe@broundhub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Esme Toxda",
+          "email": "esme.toxda@sablecourt.example"
+        }
+      ],
+      "document_sha256": "bbaca92b055917875a1aa64959bcca57380a33409bde4a24d213b79843594169",
+      "manifest_sha256": "cff8f81b58840d5a63a28cb2135a4e9bb00fd7a3632d7dc698614ffa0fb0d57c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0d5d2a90b973a80b5cb05cf51d6fc17e32e8b26acf66786377a84269eb7c342f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Amos Stondshe",
+      "email": "amos.stondshe@broundhub.example",
+      "signature_text": "Amos Stondshe",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "bbaca92b055917875a1aa64959bcca57380a33409bde4a24d213b79843594169",
+      "manifest_sha256": "cff8f81b58840d5a63a28cb2135a4e9bb00fd7a3632d7dc698614ffa0fb0d57c",
+      "prev_hash": "0d5d2a90b973a80b5cb05cf51d6fc17e32e8b26acf66786377a84269eb7c342f",
+      "hash": "0512a8458948164e8d10d892104608f736137de56e0191e450bb9cae76fce5e6"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Esme Toxda",
+      "email": "esme.toxda@sablecourt.example",
+      "signature_text": "Esme Toxda",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bbaca92b055917875a1aa64959bcca57380a33409bde4a24d213b79843594169",
+      "manifest_sha256": "cff8f81b58840d5a63a28cb2135a4e9bb00fd7a3632d7dc698614ffa0fb0d57c",
+      "prev_hash": "0512a8458948164e8d10d892104608f736137de56e0191e450bb9cae76fce5e6",
+      "hash": "4c9a9fb20f41a8288f325aa1acb5a4bdcc5ddb47e0921c18f87f99437b65e66d"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bbaca92b055917875a1aa64959bcca57380a33409bde4a24d213b79843594169",
+      "manifest_sha256": "cff8f81b58840d5a63a28cb2135a4e9bb00fd7a3632d7dc698614ffa0fb0d57c",
+      "prev_hash": "4c9a9fb20f41a8288f325aa1acb5a4bdcc5ddb47e0921c18f87f99437b65e66d",
+      "hash": "6159f638503041f61b7572b0dbc45dbe002854c12c80c59d45ee04c471f7a68f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "3dfbdfff721f8235a1653a699d28f78690525f596453edf1ebbe608ac2d506b5",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bbaca92b055917875a1aa64959bcca57380a33409bde4a24d213b79843594169",
+      "manifest_sha256": "cff8f81b58840d5a63a28cb2135a4e9bb00fd7a3632d7dc698614ffa0fb0d57c",
+      "prev_hash": "6159f638503041f61b7572b0dbc45dbe002854c12c80c59d45ee04c471f7a68f",
+      "hash": "29fb0ed5bbd9c77eb3c5bf4468dedf2ad6757a954d074e0263f151d5c21a3bfb"
+    }
+  ]
+}

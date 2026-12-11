@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "40 Example Road",
+    "billing_contact": "Hollis Briltku",
+    "billing_email": "ap@lagrove.example",
+    "company_number": "CN-48985",
+    "name": "Lagrove BV",
+    "phone": "555-0104",
+    "po_number": "PO-5175",
+    "registered_address": "59 Example Road",
+    "tax_id": "EX-TAX-536220"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "27",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Lagrove BV",
+  "signatories": [
+    {
+      "email": "hollis.briltku@lagrove.example",
+      "name": "Hollis Briltku",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "edda.raeshern@brindlemoor.example",
+      "name": "Edda Raeshern",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Lagrove BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BRIN-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Brindlemoor Mutual Ltd",
+    "seller_name": "Brindlemoor Mutual",
+    "use_case": "Analytics for Lagrove BV"
+  }
+}

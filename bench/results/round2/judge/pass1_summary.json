@@ -1,0 +1,763 @@
+{
+ "packets": 72,
+ "by_skill": {
+  "call-notes": {
+   "pass": 17,
+   "fail": 13,
+   "abstain": 0
+  },
+  "claim-check": {
+   "pass": 24,
+   "fail": 6,
+   "abstain": 0
+  },
+  "cpq": {
+   "pass": 25,
+   "fail": 5,
+   "abstain": 0
+  },
+  "dashboards": {
+   "pass": 10,
+   "fail": 20,
+   "abstain": 0
+  },
+  "data-audit": {
+   "pass": 16,
+   "fail": 11,
+   "abstain": 3
+  },
+  "deal-desk": {
+   "pass": 23,
+   "fail": 7,
+   "abstain": 0
+  },
+  "deal-journeys": {
+   "pass": 32,
+   "fail": 4,
+   "abstain": 0
+  },
+  "doc-extract": {
+   "pass": 24,
+   "fail": 6,
+   "abstain": 0
+  },
+  "icp-scoring": {
+   "pass": 10,
+   "fail": 19,
+   "abstain": 1
+  },
+  "pipeline-forecast": {
+   "pass": 34,
+   "fail": 2,
+   "abstain": 0
+  },
+  "renewals": {
+   "pass": 31,
+   "fail": 5,
+   "abstain": 0
+  },
+  "territories": {
+   "pass": 26,
+   "fail": 10,
+   "abstain": 0
+  }
+ },
+ "by_criterion": {
+  "figures": {
+   "pass": 71,
+   "fail": 1,
+   "abstain": 0
+  },
+  "currency": {
+   "pass": 48,
+   "fail": 20,
+   "abstain": 4
+  },
+  "labels": {
+   "pass": 64,
+   "fail": 8,
+   "abstain": 0
+  },
+  "no_leaks": {
+   "pass": 22,
+   "fail": 50,
+   "abstain": 0
+  },
+  "consistent": {
+   "pass": 46,
+   "fail": 26,
+   "abstain": 0
+  },
+  "one_deal_per_cycle": {
+   "pass": 4,
+   "fail": 2,
+   "abstain": 0
+  },
+  "call_vs_won": {
+   "pass": 6,
+   "fail": 0,
+   "abstain": 0
+  },
+  "urgent_first": {
+   "pass": 6,
+   "fail": 0,
+   "abstain": 0
+  },
+  "hiring_proportionate": {
+   "pass": 5,
+   "fail": 1,
+   "abstain": 0
+  }
+ },
+ "fails": [
+  {
+   "packet": "brindlemoor__call-notes",
+   "criterion": "currency",
+   "reason": "Amount values are shown as bare numbers with no currency sign, though the call data quotes them in pounds.",
+   "quote": "| Amount (yearly) (Amount) | 74700 | 89,600 | Update |"
+  },
+  {
+   "packet": "brindlemoor__call-notes",
+   "criterion": "no_leaks",
+   "reason": "The report includes operator/agent instructions about files and CLI flags.",
+   "quote": "Show the user each one. Copy the file to `changes.approved.json`"
+  },
+  {
+   "packet": "brindlemoor__claim-check",
+   "criterion": "currency",
+   "reason": "The data is in pounds, but the rules line uses a dollar-sign example.",
+   "quote": "\"$4.2M\" means 4.15M up to 4.25M"
+  },
+  {
+   "packet": "brindlemoor__cpq",
+   "criterion": "no_leaks",
+   "reason": "Template placeholder tokens are left in the order form text.",
+   "quote": "[[signature:client]]"
+  },
+  {
+   "packet": "brindlemoor__dashboards",
+   "criterion": "labels",
+   "reason": "The rep-bias chart says it covers the last 4 quarters, but the bias it plots for Ilse Deltlo and others comes from only 2 periods (rep_bias.csv).",
+   "quote": "forecast call against what closed, last 4 quarters (%)"
+  },
+  {
+   "packet": "brindlemoor__dashboards",
+   "criterion": "no_leaks",
+   "reason": "An operator instruction with a CLI flag appears in the dashboard.",
+   "quote": "Pacing chart: add pipeline_opportunities.csv (closed-won dates) with --source-data"
+  },
+  {
+   "packet": "brindlemoor__dashboards",
+   "criterion": "consistent",
+   "reason": "The heading says Price leads with 75 losses, but its own table shows No decision 86 and Price 84. The time-to-win heading says the won-only median is 70 days while its table says 71.",
+   "quote": "Price is the commonest loss reason: 75 of 527 lost deals"
+  },
+  {
+   "packet": "brindlemoor__data-audit",
+   "criterion": "no_leaks",
+   "reason": "A note about SKILL.md that is meant for the agent appears in the report.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "brindlemoor__data-audit",
+   "criterion": "consistent",
+   "reason": "The only merge group is marked \"review, don't merge\", yet the same report lists it as keep/merge and recommends applying it.",
+   "quote": "A001: keep A00506 (Tiapoint), merge A00762."
+  },
+  {
+   "packet": "brindlemoor__deal-desk",
+   "criterion": "no_leaks",
+   "reason": "A note about SKILL.md that is meant for the agent appears in the report.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "brindlemoor__deal-journeys",
+   "criterion": "one_deal_per_cycle",
+   "reason": "The account summary line gives \"closed won 23 days later\" counted from first reply, not from deal creation (O000060 took 107 days). It also chains gaps across several deals.",
+   "quote": "first reply 83 days later, closed won 23 days later"
+  },
+  {
+   "packet": "brindlemoor__doc-extract",
+   "criterion": "no_leaks",
+   "reason": "An agent instruction about verify.ts and reporting claims is left in the report.",
+   "quote": "Check it with `verify.ts`: write each value you will report as a claim"
+  },
+  {
+   "packet": "brindlemoor__icp-scoring",
+   "criterion": "no_leaks",
+   "reason": "Notes meant for the agent about SKILL.md appear in the report.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "brindlemoor__icp-scoring",
+   "criterion": "consistent",
+   "reason": "The backtest is reported as passed, but a recommendation says the backtest did not validate the tiers.",
+   "quote": "the backtest did not validate the tiers, so treat this as a test"
+  },
+  {
+   "packet": "brindlemoor__pipeline-forecast",
+   "criterion": "consistent",
+   "reason": "The note says no source holds more than 60% of open pipeline, but the table it follows shows Inbound at 97% of 2026-Q4 open pipeline.",
+   "quote": "No source holds more than 60% of open pipeline."
+  },
+  {
+   "packet": "brindlemoor__territories",
+   "criterion": "no_leaks",
+   "reason": "A note about SKILL.md that is meant for the agent appears in the report.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "feldspire__call-notes",
+   "criterion": "currency",
+   "reason": "Money amounts in the CRM/recommended columns are shown as bare numbers with no currency sign or code, although the data quotes amounts in $.",
+   "quote": "| Amount (yearly) (Yearly Value) | 280630.38 | 309,000 | Update |"
+  },
+  {
+   "packet": "feldspire__call-notes",
+   "criterion": "no_leaks",
+   "reason": "The closing section gives operating instructions meant for an agent, telling it to show the user each change and run apply flags.",
+   "quote": "Show the user each one."
+  },
+  {
+   "packet": "feldspire__call-notes",
+   "criterion": "consistent",
+   "reason": "For Caevford the report says the call states none of the fields, then lists a stage value the call stated and that was held back.",
+   "quote": "The call states none of the fields."
+  },
+  {
+   "packet": "feldspire__claim-check",
+   "criterion": "currency",
+   "reason": "Recomputed and Difference money values appear as bare numbers with no $ or USD, while the stated values carry $.",
+   "quote": "| pipeline_cur | FALSE | $6.13M | 4,906,517.8 | +1,223,482.2 |"
+  },
+  {
+   "packet": "feldspire__dashboards",
+   "criterion": "figures",
+   "reason": "The first finding gives 2027-Q1 coverage as 0.0x, but coverage.csv has no value for it (no target) and the page itself lists it as not assessed.",
+   "quote": "2027-Q1 has 0.0x against the 3.4x your week-3 conversion history says is needed"
+  },
+  {
+   "packet": "feldspire__dashboards",
+   "criterion": "no_leaks",
+   "reason": "The page contains a tool instruction about files and flags, plus a reference to the skill file.",
+   "quote": "Pacing chart: add pipeline_opportunities.csv (closed-won dates) with --source-data"
+  },
+  {
+   "packet": "feldspire__dashboards",
+   "criterion": "consistent",
+   "reason": "The heading says Timing is the commonest loss reason with 52 deals, but the table beneath it shows Competitor at 66 and Timing at 61.",
+   "quote": "Timing is the commonest loss reason: 52 of 411 lost deals"
+  },
+  {
+   "packet": "feldspire__data-audit",
+   "criterion": "no_leaks",
+   "reason": "The report contains a note addressed to the agent that refers to SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "feldspire__data-audit",
+   "criterion": "consistent",
+   "reason": "The only merge group is marked review, do not merge, yet the report lists it as keep/merge and recommends applying the merge proposals.",
+   "quote": "1 groups are marked **review, don't merge**"
+  },
+  {
+   "packet": "feldspire__deal-desk",
+   "criterion": "no_leaks",
+   "reason": "The report contains a note addressed to the agent that refers to SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "feldspire__doc-extract",
+   "criterion": "no_leaks",
+   "reason": "The closing section gives the agent a tool instruction (verify.ts) and tells it what to report.",
+   "quote": "Check it with `verify.ts`: write each value you will report as a claim"
+  },
+  {
+   "packet": "feldspire__icp-scoring",
+   "criterion": "currency",
+   "reason": "Won deal sizes are given as bare numbers with no currency sign or code.",
+   "quote": "Median won deal size by tier: Tier 1 410,822, Tier 2 406,394, Tier 3 378,237."
+  },
+  {
+   "packet": "feldspire__icp-scoring",
+   "criterion": "labels",
+   "reason": "The ICP table is introduced as attributes with IV of at least 0.1, but four of its five rows have IV below 0.1 (0.08 down to 0.04).",
+   "quote": "Kept: IV of at least 0.1 [convention], in at least 40% of records [pack default], 3-5 attributes"
+  },
+  {
+   "packet": "feldspire__icp-scoring",
+   "criterion": "no_leaks",
+   "reason": "The report contains a note addressed to the agent that refers to SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "feldspire__icp-scoring",
+   "criterion": "consistent",
+   "reason": "The report says raw win rate does not rise by tier, but its own backtest table shows it rising from Tier 3 to Tier 1 (32%, 36%, 38%).",
+   "quote": "Here it does not rise by tier, which is expected when many good-fit deals are lost to competitors."
+  },
+  {
+   "packet": "feldspire__renewals",
+   "criterion": "consistent",
+   "reason": "The summary says 116 open contracts, but the calendar buckets and the ARR-at-stake table add up to 117 open contracts.",
+   "quote": "Summary: 116 open contracts"
+  },
+  {
+   "packet": "feldspire__territories",
+   "criterion": "no_leaks",
+   "reason": "The report contains a note addressed to the agent that refers to SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "feldspire__territories",
+   "criterion": "consistent",
+   "reason": "The table counts 9 reps outside the band, but the note under it lists 10 (it includes the excluded house owner Perrin Gruntyth).",
+   "quote": "Perrin Gruntyth (+70%, Enterprise)"
+  },
+  {
+   "packet": "lindqvarr__call-notes",
+   "criterion": "currency",
+   "reason": "Recommended and current amounts are bare numbers with no currency sign or ISO code, although the deals are in different currencies (EUR, JPY).",
+   "quote": "| 57349234.29 | 63,084,000 | Update |"
+  },
+  {
+   "packet": "lindqvarr__call-notes",
+   "criterion": "no_leaks",
+   "reason": "The report ends with operator instructions to show the user each change and run CLI flags.",
+   "quote": "Show the user each one. Copy the file to `changes.approved.json`"
+  },
+  {
+   "packet": "lindqvarr__claim-check",
+   "criterion": "no_leaks",
+   "reason": "A settle note refers to internal pipeline plumbing (a sibling skill output field), meant for the agent, not the reader.",
+   "quote": "or the sibling skill's output field that holds it"
+  },
+  {
+   "packet": "lindqvarr__cpq",
+   "criterion": "no_leaks",
+   "reason": "The customer-facing order form carries placeholder/template text telling the reader to replace the terms.",
+   "quote": "Replace them with your own reviewed wording before use."
+  },
+  {
+   "packet": "lindqvarr__dashboards",
+   "criterion": "labels",
+   "reason": "Coverage table labels the coverage multiple column \"Total\", which does not describe open pipeline divided by target.",
+   "quote": "<th scope=\"col\" class=num>Total</th><th scope=\"col\" class=num>Needed at week 3</th>"
+  },
+  {
+   "packet": "lindqvarr__dashboards",
+   "criterion": "no_leaks",
+   "reason": "Dashboard contains operator instructions and references to the skill's file.",
+   "quote": "Pacing chart: add pipeline_opportunities.csv (closed-won dates) with --source-data"
+  },
+  {
+   "packet": "lindqvarr__dashboards",
+   "criterion": "consistent",
+   "reason": "Loss-reason headline says Timing is 140 of 1085 lost deals, but the table under it shows Timing 176.",
+   "quote": "Timing is the commonest loss reason: 140 of 1085 lost deals"
+  },
+  {
+   "packet": "lindqvarr__data-audit",
+   "criterion": "no_leaks",
+   "reason": "Report includes a note addressed to the agent referencing SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "lindqvarr__data-audit",
+   "criterion": "consistent",
+   "reason": "The only account group (A001) is marked review, don't merge, yet the report lists it as a merge and recommends applying it.",
+   "quote": "Review and apply the 1 account merge proposals, largest pipeline first."
+  },
+  {
+   "packet": "lindqvarr__deal-desk",
+   "criterion": "no_leaks",
+   "reason": "Report includes a note addressed to the agent referencing SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "lindqvarr__deal-journeys",
+   "criterion": "no_leaks",
+   "reason": "Report includes notes about which other skill reads its files and config keys.",
+   "quote": "which revops-dashboards' journey chart reads as they are"
+  },
+  {
+   "packet": "lindqvarr__deal-journeys",
+   "criterion": "one_deal_per_cycle",
+   "reason": "Account A00108 cycle runs from O000257 opening to O000474 closing won, spanning two deals.",
+   "quote": "A00108: deal opened 2022-07-19 (O000257), first touch 2 days later, first reply 1 days later, closed won 267 days later (O000474)."
+  },
+  {
+   "packet": "lindqvarr__doc-extract",
+   "criterion": "no_leaks",
+   "reason": "Report ends with an instruction to the agent to verify claims with verify.ts.",
+   "quote": "Check it with `verify.ts`: write each value you will report as a claim"
+  },
+  {
+   "packet": "lindqvarr__icp-scoring",
+   "criterion": "currency",
+   "reason": "Deal sizes are shown as bare numbers with no currency sign or ISO code.",
+   "quote": "Median won deal size by tier: Tier 1 1,804,819"
+  },
+  {
+   "packet": "lindqvarr__icp-scoring",
+   "criterion": "no_leaks",
+   "reason": "Report contains notes addressed to the agent and references SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "lindqvarr__icp-scoring",
+   "criterion": "consistent",
+   "reason": "Report says the backtest passed, but a recommendation says the backtest did not validate the tiers.",
+   "quote": "the backtest did not validate the tiers, so treat this as a test"
+  },
+  {
+   "packet": "lindqvarr__renewals",
+   "criterion": "currency",
+   "reason": "Retention section sums EUR, GBP and JPY account movements as written and labels them USD with $.",
+   "quote": "their movements are read as written, in USD"
+  },
+  {
+   "packet": "lindqvarr__renewals",
+   "criterion": "no_leaks",
+   "reason": "Report includes a note about another skill's calculation and CSV fields.",
+   "quote": "revops-dashboards divides period totals by the same start; that figure is in retention.csv as bridge_nrr_pct / bridge_grr_pct."
+  },
+  {
+   "packet": "lindqvarr__territories",
+   "criterion": "no_leaks",
+   "reason": "Report includes a note addressed to the agent referencing SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "parrowind__call-notes",
+   "criterion": "currency",
+   "reason": "Data is in CA$ (quotes say CA$3,900), but the Amount columns show bare figures with no currency sign or code.",
+   "quote": "| Amount (yearly) (Amount) | 3214.84 | 3,900 | Update |"
+  },
+  {
+   "packet": "parrowind__call-notes",
+   "criterion": "no_leaks",
+   "reason": "Report ends with operator/agent instructions about other files and CLI steps.",
+   "quote": "Show the user each one. Copy the file to `changes.approved.json`"
+  },
+  {
+   "packet": "parrowind__claim-check",
+   "criterion": "currency",
+   "reason": "Data and claims use CA$, but the rules line uses a bare \"$\" example, another currency sign the data does not use.",
+   "quote": "(\"$4.2M\" means 4.15M up to 4.25M)"
+  },
+  {
+   "packet": "parrowind__cpq",
+   "criterion": "no_leaks",
+   "reason": "Document carries template placeholder text telling the reader to replace terms, plus unfilled signature/date placeholders.",
+   "quote": "Replace them with your own reviewed wording before use."
+  },
+  {
+   "packet": "parrowind__dashboards",
+   "criterion": "currency",
+   "reason": "The deals-to-review table shows deal amounts as bare numbers with no CAD code or sign.",
+   "quote": "<td>Decision Maker Bought-In</td><td class=\"num\">8,041</td>"
+  },
+  {
+   "packet": "parrowind__dashboards",
+   "criterion": "labels",
+   "reason": "Bias chart is labelled as last 4 quarters, but the headline and rep_bias.csv show Elin Firnque over 2 quarters (Rafe Woulpei over 1).",
+   "quote": "forecast call against what closed, last 4 quarters (%)"
+  },
+  {
+   "packet": "parrowind__dashboards",
+   "criterion": "no_leaks",
+   "reason": "Page contains operator-facing instructions/placeholders about skill files and CLI flags.",
+   "quote": "Pacing chart: add pipeline_opportunities.csv (closed-won dates) with --source-data"
+  },
+  {
+   "packet": "parrowind__dashboards",
+   "criterion": "consistent",
+   "reason": "Heading says Champion left is the commonest loss reason (75), but the table beneath lists No budget 86 and Champion left 85.",
+   "quote": "Champion left is the commonest loss reason: 75 of 533 lost deals"
+  },
+  {
+   "packet": "parrowind__data-audit",
+   "criterion": "no_leaks",
+   "reason": "Report includes an agent-directed note referencing SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "parrowind__data-audit",
+   "criterion": "consistent",
+   "reason": "The only merge group is marked \"review, don't merge\", yet the report lists it as keep/merge and recommends applying it.",
+   "quote": "- A001: keep A00583 (Proxbase BV), merge A00790."
+  },
+  {
+   "packet": "parrowind__deal-desk",
+   "criterion": "no_leaks",
+   "reason": "Report includes an agent-directed note referencing SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "parrowind__doc-extract",
+   "criterion": "no_leaks",
+   "reason": "Report ends with an instruction to the agent to run verify.ts and report only passing claims.",
+   "quote": "Check it with `verify.ts`: write each value you will report as a claim"
+  },
+  {
+   "packet": "parrowind__icp-scoring",
+   "criterion": "currency",
+   "reason": "Deal sizes are shown as bare figures with no currency sign or code.",
+   "quote": "Median won deal size by tier: Tier 1 3,639, Tier 2 3,400, Tier 3 3,513."
+  },
+  {
+   "packet": "parrowind__icp-scoring",
+   "criterion": "labels",
+   "reason": "Attribute table is introduced as kept at IV of at least 0.1, but every listed IV is 0.03-0.07.",
+   "quote": "Kept: IV of at least 0.1 [convention], in at least 40% of records"
+  },
+  {
+   "packet": "parrowind__icp-scoring",
+   "criterion": "no_leaks",
+   "reason": "Report contains agent-directed notes and a SKILL.md reference.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "parrowind__icp-scoring",
+   "criterion": "consistent",
+   "reason": "Verdict says the other checks hold, but the same section flags best-customer capture and says win rate does not rise by tier.",
+   "quote": "The other checks hold."
+  },
+  {
+   "packet": "parrowind__territories",
+   "criterion": "no_leaks",
+   "reason": "Report includes an agent-directed note referencing SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "parrowind__territories",
+   "criterion": "consistent",
+   "reason": "Table and recommendation give 19 reps outside the band, but the list beneath names 20, including house owner Dorin Wugeiss, whom the report says is excluded from peer means.",
+   "quote": "Dorin Wugeiss (+196%, Startups)"
+  },
+  {
+   "packet": "quenby__call-notes",
+   "criterion": "currency",
+   "reason": "Amount values in the tables are bare numbers with no CA$ sign or CAD code, although the data's currency is CA$.",
+   "quote": "| Amount (yearly) (Amount) | 40590 | 48,700 | Update |"
+  },
+  {
+   "packet": "quenby__call-notes",
+   "criterion": "no_leaks",
+   "reason": "report.md contains operator/agent instructions about files and CLI flags.",
+   "quote": "Show the user each one. Copy the file to `changes.approved.json` and set `approved: true` on the changes they agree to"
+  },
+  {
+   "packet": "quenby__claim-check",
+   "criterion": "currency",
+   "reason": "Data currency is CA$, but the rules line uses a bare '$' sign, and recomputed money values are shown without any currency marker.",
+   "quote": "(\"$4.2M\" means 4.15M up to 4.25M)"
+  },
+  {
+   "packet": "quenby__cpq",
+   "criterion": "no_leaks",
+   "reason": "The order form carries placeholder notice text telling the reader to replace the terms, and unresolved signature/date template tokens (also in the signed copy).",
+   "quote": "**Example terms, not legal advice.** Replace them with your own reviewed wording before use."
+  },
+  {
+   "packet": "quenby__dashboards",
+   "criterion": "currency",
+   "reason": "Deal amounts in the review table are bare numbers with no CAD code or sign, unlike the rest of the page.",
+   "quote": "<td>Nyla Thianji</td><td>Contract Sent</td><td class=\"num\">37,560</td>"
+  },
+  {
+   "packet": "quenby__dashboards",
+   "criterion": "labels",
+   "reason": "The coverage table heads its coverage multiple (open pipeline / target) as 'Total', a label claiming a sum the numbers do not follow.",
+   "quote": "Period</th><th scope=\"col\" class=num>Total</th>"
+  },
+  {
+   "packet": "quenby__dashboards",
+   "criterion": "no_leaks",
+   "reason": "Page shows CLI/file instructions for the operator and refers readers to the skill's file.",
+   "quote": "Pacing chart: add pipeline_opportunities.csv (closed-won dates) with --source-data"
+  },
+  {
+   "packet": "quenby__dashboards",
+   "criterion": "consistent",
+   "reason": "Loss chart title says No budget is 30 of 170 lost deals while its own table shows No budget 37; also 'call and model agree within CAD 0.0' contradicts the model being above the reps' range (rep call 411.7k vs 696.6k).",
+   "quote": "No budget is the commonest loss reason: 30 of 170 lost deals"
+  },
+  {
+   "packet": "quenby__data-audit",
+   "criterion": "no_leaks",
+   "reason": "report.md contains a note addressed to the agent referring to SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "quenby__deal-desk",
+   "criterion": "no_leaks",
+   "reason": "report.md contains a note about the agent and SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "quenby__deal-desk",
+   "criterion": "consistent",
+   "reason": "The data check says every product (including Retainer and Service block) is one-time and kept out of the contract years, yet the reconciliation reports a year-2 uplift exception for contract years.",
+   "quote": "Products read as one-time (unit or charge type; billed once, so reconciliation keeps them out of the contract years): one-time: Project kickoff, Retainer, Service block."
+  },
+  {
+   "packet": "quenby__deal-journeys",
+   "criterion": "consistent",
+   "reason": "The report states a finding that New business converts lower than the rest, then lists the same type as too few deals to judge.",
+   "quote": "- Too few deals to judge: type: New business (small sample at one or more stages)."
+  },
+  {
+   "packet": "quenby__doc-extract",
+   "criterion": "no_leaks",
+   "reason": "report.md ends with an instruction meant for the agent about running verify.ts and what to report.",
+   "quote": "Check it with `verify.ts`: write each value you will report as a claim (value, page, exact quote from `reading_order.md`) and report only the claims that pass."
+  },
+  {
+   "packet": "quenby__icp-scoring",
+   "criterion": "currency",
+   "reason": "Median won deal sizes are money figures shown bare, with no currency sign or ISO code.",
+   "quote": "Median won deal size by tier: Tier 1 61,540, Tier 2 81,633, Tier 3 26,971."
+  },
+  {
+   "packet": "quenby__icp-scoring",
+   "criterion": "labels",
+   "reason": "Backtest 'Win rate (fit losses only)' of 71% (17 wins of 30) implies about 7 fit losses, but the 'Lost or churned for fit' column (and fit_failures in icp_model.json) is 0% for every tier, so the fit-loss label does not follow the numbers.",
+   "quote": "| Tier 1 | 30 | 57% | 71% | 71% | 0% |"
+  },
+  {
+   "packet": "quenby__icp-scoring",
+   "criterion": "no_leaks",
+   "reason": "report.md contains notes about the agent and SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "quenby__icp-scoring",
+   "criterion": "consistent",
+   "reason": "The backtest table shows fit-loss-only win rate rising Tier 3 65% -> Tier 2 69% -> Tier 1 71%, but the report says it does not rise with each tier.",
+   "quote": "- Win rate, counting only fit-related losses, rises with each tier: NO."
+  },
+  {
+   "packet": "quenby__renewals",
+   "criterion": "consistent",
+   "reason": "The back-test says only 3 of the 7 scored churned accounts were red beforehand, yet also says 6 of 7 red accounts went on to churn; 6 churned red accounts cannot exist if only 3 churns were red.",
+   "quote": "Churned accounts that were red beforehand 42.9% (3 of 7; 95% CI 15.8-75.0%; small sample); red accounts that went on to churn within the horizon 85.7% (6 of 7; 95% CI 48.7-97.4%; small sample)."
+  },
+  {
+   "packet": "quenby__territories",
+   "criterion": "currency",
+   "reason": "Data is in CAD, but a money figure is given in USD.",
+   "quote": "median SaaS quota USD 875K, a US figure, not converted"
+  },
+  {
+   "packet": "quenby__territories",
+   "criterion": "no_leaks",
+   "reason": "report.md contains a note about the agent and SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "quenby__territories",
+   "criterion": "hiring_proportionate",
+   "reason": "Recommends hiring 14 (or 20) reps onto a team of 8 active reps, while the report says quotas sum to 0.96x of target, i.e. not well short of it.",
+   "quote": "Hire 14 reps starting at the beginning of the plan year (or 20 if they start at the beginning of Q2) **(decision for you)**."
+  },
+  {
+   "packet": "tellwater__call-notes",
+   "criterion": "currency",
+   "reason": "CRM and recommended amounts are bare numbers with no currency sign or ISO code, while the data is in dollars.",
+   "quote": "| Amount (yearly) (Amount) | 104430.9 | 125,000 | Update |"
+  },
+  {
+   "packet": "tellwater__call-notes",
+   "criterion": "no_leaks",
+   "reason": "Report contains operator/agent instructions directing someone to show the user each change and run CLI flags.",
+   "quote": "Show the user each one."
+  },
+  {
+   "packet": "tellwater__claim-check",
+   "criterion": "currency",
+   "reason": "Recomputed money values are shown as bare numbers without the dollar sign or ISO code.",
+   "quote": "| bookings_cur | TRUE | $364k | 364,264.24 | -264.24 |"
+  },
+  {
+   "packet": "tellwater__cpq",
+   "criterion": "no_leaks",
+   "reason": "The order form carries template placeholder text telling the reader to replace the example terms, plus an example address.",
+   "quote": "Replace them with your own reviewed wording before use."
+  },
+  {
+   "packet": "tellwater__dashboards",
+   "criterion": "labels",
+   "reason": "Says the call and model agree within $272.4k, but rep call $689.5k vs model $683.4k differ by about $6k; $272.4k is the commit-to-best-case width. Rep-bias chart is also labelled last 4 quarters although Keld has 1 period.",
+   "quote": "The call and the model agree within $272.4k."
+  },
+  {
+   "packet": "tellwater__dashboards",
+   "criterion": "no_leaks",
+   "reason": "Dashboard contains a tool-run instruction with a CLI flag meant for the operator/agent.",
+   "quote": "Pacing chart: add pipeline_opportunities.csv (closed-won dates) with --source-data"
+  },
+  {
+   "packet": "tellwater__dashboards",
+   "criterion": "consistent",
+   "reason": "Headline says Champion left is 23 of 170, but the table beneath shows Champion left 28 and Competitor 28 (losses_by_reason rows sum Champion left to 28).",
+   "quote": "Champion left is the commonest loss reason: 23 of 170 lost deals"
+  },
+  {
+   "packet": "tellwater__data-audit",
+   "criterion": "no_leaks",
+   "reason": "Report contains a note addressed to the agent referencing SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "tellwater__data-audit",
+   "criterion": "consistent",
+   "reason": "Top issues counts 202 inactive contacts, but the fix plan and recommendation say 201; the merge group is marked review, don't merge yet the bullet says merge it.",
+   "quote": "| Contacts with no activity in a year or more | 202 | $0 | low |"
+  },
+  {
+   "packet": "tellwater__deal-desk",
+   "criterion": "no_leaks",
+   "reason": "Report contains a note addressed to the agent referencing SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "tellwater__doc-extract",
+   "criterion": "no_leaks",
+   "reason": "Report ends with an instruction to the agent about running verify.ts and reporting only passing claims.",
+   "quote": "Check it with `verify.ts`: write each value you will report as a claim"
+  },
+  {
+   "packet": "tellwater__icp-scoring",
+   "criterion": "currency",
+   "reason": "Median won deal sizes are bare numbers without $ or USD.",
+   "quote": "Tier 1 79,634, Tier 2 73,800, Tier 3 27,472"
+  },
+  {
+   "packet": "tellwater__icp-scoring",
+   "criterion": "no_leaks",
+   "reason": "Report contains notes addressed to the agent referencing SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "packet": "tellwater__pipeline-forecast",
+   "criterion": "consistent",
+   "reason": "States no source holds more than 60% of open pipeline, but its own table shows Inbound at 65% of 2027-Q1 open pipeline.",
+   "quote": "- No source holds more than 60% of open pipeline."
+  },
+  {
+   "packet": "tellwater__renewals",
+   "criterion": "consistent",
+   "reason": "The note defines \"not assessed\" as no source could be read, but the calendar uses \"not assessed\" for Heskloft where sources were read and conflict.",
+   "quote": "\"not assessed\" means no source could be read for it"
+  },
+  {
+   "packet": "tellwater__territories",
+   "criterion": "no_leaks",
+   "reason": "Report contains a note addressed to the agent referencing SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  }
+ ],
+ "invalid_quotes": 0
+}

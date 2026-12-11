@@ -993,37 +993,23 @@ def make_contract(c, rng, o, a, close_day, k_old):
     return k
 
 
-def _p(xs, q):
-    """Linear-interpolated percentile, the audit's definition."""
-    s = sorted(xs)
-    k = (len(s) - 1) * q
-    f = int(k)
-    return s[f] + (s[min(f + 1, len(s) - 1)] - s[f]) * (k - f)
-
-
-def _spread_fallback(drawn, ids, lo, hi, sigma):
-    """Random draws keep the p90/p10 attainment ratio in band for most teams. When they miss (a small team whose
-    draws happen to bunch), use evenly spaced lognormal quantiles instead, in the order of the original draws,
-    so the spread is mid-band. Teams already in band are left as drawn, so their worlds do not change."""
-    if len(drawn) < 4:
-        return {}
-    ratio = _p(drawn, 0.9) / _p(drawn, 0.1)
-    if lo <= ratio <= hi:
-        return {}
+def _stratified(drawn, ids, sigma):
+    """Attainment for the reps whose quota comes from their own bookings: evenly spaced lognormal quantiles,
+    assigned in the order of the random draws. The p90/p10 attainment ratio then lands mid-band for every team
+    size, instead of only for teams whose random draws happen not to bunch."""
     n = len(drawn)
+    if n < 4:
+        return {}
     zs = [statistics.NormalDist().inv_cdf((i + 0.5) / n) for i in range(n)]
     order = sorted(range(n), key=lambda i: (drawn[i], ids[i]))
-    out = {}
-    for rank, i in enumerate(order):
-        out[ids[i]] = min(1.8, max(0.45, 0.95 * math.exp(zs[rank] * sigma)))
-    return out
+    return {ids[i]: min(1.8, max(0.45, 0.95 * math.exp(zs[rank] * sigma))) for rank, i in enumerate(order)}
 
 
 def calibrate_quotas(c):
     """Set each rep's quota from what the team actually books, so attainment is realistic at any sample size.
 
     Reps employed and ramped for the whole last complete fiscal year get quota = own bookings / a, with a drawn
-    lognormally so the p90/p10 attainment ratio lands mid-band (archetype attainment_p90_p10). Other reps get
+    by stratified lognormal quantiles so the p90/p10 attainment ratio lands mid-band (archetype attainment_p90_p10). Other reps get
     their segment's median quota."""
     rng = c.rng("quotas")
     fy = int(fiscal_quarter(c.asof, c.fy)[:4])
@@ -1076,7 +1062,7 @@ def calibrate_quotas(c):
     draws = {r["id"]: min(1.8, max(0.45, 0.95 * math.exp(rng.gauss(0.0, sigma))))
              for r in sorted(c.reps, key=lambda x: x["id"])}
     counted = sorted(r["id"] for r in c.reps if whole_year(r) and booked.get(r["id"], 0) > 0)
-    draws.update(_spread_fallback([draws[i] for i in counted], counted, lo, hi, sigma))
+    draws.update(_stratified([draws[i] for i in counted], counted, sigma))
     for r in sorted(c.reps, key=lambda x: x["id"]):
         a = draws[r["id"]]
         whole = day(r["hire_date"]) <= fs and (not r["departure_date"] or day(r["departure_date"]) >= fe) and \
@@ -1292,6 +1278,26 @@ def build_usage(c):
     c.w["usage"] = rows
 
 
+def stale_call(c, calls, asof_q, won_to):
+    """At about half the companies (own rng stream, so other draws keep), the rep with the most bookings won so far
+    this quarter left a stale latest call: 70% of what they have already won. c.stale_call = that rep's id."""
+    c.stale_call = None
+    rng = c.rng("stale_call")
+    if rng.random() >= 0.5:
+        return
+    s, _e = fiscal_quarter_bounds(asof_q, c.fy)
+    latest = {}
+    for cl in calls:
+        if cl["period"] == asof_q and (cl["owner_id"] not in latest or cl["call_date"] >= latest[cl["owner_id"]]["call_date"]):
+            latest[cl["owner_id"]] = cl
+    best = sorted(((won_to(rid, s, c.asof), rid) for rid in latest), key=lambda t: (-t[0], t[1]))
+    if not best or best[0][0] <= 0:
+        return
+    won, rid = best[0]
+    latest[rid]["forecast"] = r2(0.7 * won)
+    c.stale_call = rid
+
+
 def build_targets_and_calls(c):
     rng = c.rng("forecast")
     asof_q = fiscal_quarter(c.asof, c.fy)
@@ -1307,6 +1313,10 @@ def build_targets_and_calls(c):
         if o["status"] == "won":
             key = (o["owner_id"], fiscal_quarter(day(o["close_date"]), c.fy))
             won_by[key] = won_by.get(key, 0.0) + c.to_home(o["amount"], o["currency"])
+    def won_to(rid, start, until):
+        return sum(c.to_home(o["amount"], o["currency"]) for o in c.w["opportunities"]
+                   if o["status"] == "won" and o["owner_id"] == rid and start <= day(o["close_date"]) <= until)
+
     targets, calls = [], []
     c.rep_bias = {}
     for r in c.reps:
@@ -1330,7 +1340,9 @@ def build_targets_and_calls(c):
                 if completed:
                     f = actual * (1 + c.rep_bias[r["id"]] + rng.uniform(-0.04, 0.04))
                 else:
-                    f = (r["quota_annual"] / 4.0) * rng.uniform(0.6, 1.0)
+                    # a live call never sits below what the rep has already won that quarter by the call date
+                    f = max((r["quota_annual"] / 4.0) * rng.uniform(0.6, 1.0),
+                            won_to(r["id"], s, cd) * rng.uniform(1.0, 1.15))
                 calls.append({"period": qq, "owner_id": r["id"], "call_date": iso(cd), "forecast": r2(f),
                               "actual": actual if completed else None})
         targets.append({"period": qq, "owner_id": None, "metric": "bookings", "target": r2(tot),
@@ -1339,6 +1351,7 @@ def build_targets_and_calls(c):
     fy_t = sum(t["target"] for t in targets if t["owner_id"] is None and t["period"].startswith(fy_label))
     targets.append({"period": fy_label, "owner_id": None, "metric": "bookings", "target": r2(fy_t),
                     "currency": c.home})
+    stale_call(c, calls, asof_q, won_to)
     c.w["targets"] = targets
     c.w["forecast_calls"] = calls
 

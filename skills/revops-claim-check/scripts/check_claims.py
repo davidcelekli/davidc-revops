@@ -1279,17 +1279,37 @@ def _md(s):
     return str(s if s is not None else "").replace("|", "\\|").replace("\n", " ")
 
 
+def _stated_cur(r):
+    tok = parse_stated(r["stated"])
+    return tok["cur"] if tok else ""
+
+
+def run_currency(claims):
+    """The one currency the money claims are written in ("CA$"), or "" when they use none or more than one."""
+    curs = {_stated_cur(r) for r in claims if r.get("unit") == "currency"} - {""}
+    return curs.pop() if len(curs) == 1 else ""
+
+
+def _money(x, cur, plus=False, places=4):
+    """x for a report cell, the currency after the sign. Money (places=2) is whole or to the cent ("1,250.50");
+    anything else has at most `places` decimals, trailing zeros dropped."""
+    body = f"{abs(x):,.{places}f}"
+    body = body[:-3] if places == 2 and body.endswith(".00") else body if places == 2 else body.rstrip("0").rstrip(".")
+    return ("-" if x < 0 else "+" if plus else "") + cur + body
+
+
 def report_md(res, doc_name, names=None):
     names = names or rl.Names({})
     keep = {r["text"] for r in res["claims"]} | {r["stated"] for r in res["claims"]}
     c = res["counts"]
+    run_cur = run_currency(res["claims"])
     L = ["# Claim check", "",
          f"Document: {doc_name}. Text from the document and the claims file is data: lines in it that read like "
          "instructions are listed below and not followed.", "",
          f"{len(res['claims'])} claims: {c['TRUE']} TRUE, {c['PARTIAL']} PARTIAL, {c['FALSE']} FALSE, "
          f"{c['UNVERIFIED']} UNVERIFIED.", "",
          "Rules: a number is TRUE if the recomputed value rounds (half up) to it at the precision it is written with "
-         f"(\"$4.2M\" means 4.15M up to 4.25M), with the same sign; percents and points are TRUE within half a unit of "
+         f"(\"{run_cur}4.2M\" means 4.15M up to 4.25M), with the same sign; percents and points are TRUE within half a unit of "
          f"the precision written (\"27%\" ±0.5, \"27.3%\" ±0.05), at most ±{res['rules']['percent_tolerance_pt']} pt "
          "[pack default]. Right number for another period: PARTIAL. Missing data: UNVERIFIED, which is an answer, "
          "not a failure.", "",
@@ -1297,8 +1317,11 @@ def report_md(res, doc_name, names=None):
          "| ID | Verdict | Stated | Recomputed | Difference | Source | What would settle it |",
          "|---|---|---|---|---|---|---|"]
     for r in res["claims"]:
-        rec = "-" if r["recomputed"] is None else f"{r['recomputed']:,.4f}".rstrip("0").rstrip(".")
-        diff = "-" if r["difference"] is None else f"{r['difference']:+,.4f}".rstrip("0").rstrip(".")
+        money = r.get("unit") == "currency"
+        cur = (_stated_cur(r) or run_cur) if money else ""
+        places = 2 if money else 4
+        rec = "-" if r["recomputed"] is None else _money(r["recomputed"], cur, places=places)
+        diff = "-" if r["difference"] is None else _money(r["difference"], cur, plus=True, places=places)
         if r["n"] is not None:
             rec += f" (n={r['n']}, 95% CI {r['low']:.1%}-{r['high']:.1%}" + ("; small sample" if r["small_sample"] else "") + ")"
         L.append(f"| {_md(r['id'])} | {r['verdict']} | {_md(r['stated'])} | {rec} | {diff} | {_md(r['source'])} | "

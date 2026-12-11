@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Haesspro BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yves Pultbolt",
+      "email": "yves.pultbolt@haesspro.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Yves Gubei",
+      "email": "yves.gubei@corbelite.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "329c0c022d0be308c3e17ee1355ae705bb7924fbf0f1433355d554bf407cc2ae",
+    "document.html": "2eb3e5eb2556c96ac7cf7ab60b5550d3199c3f5c6a7358f47bf3e77dc58a62d7",
+    "document.pdf": "756df58b343bfdd2659a895f47810a615815ad31bc18171b642de192284756f7"
+  },
+  "replaced_characters": []
+}

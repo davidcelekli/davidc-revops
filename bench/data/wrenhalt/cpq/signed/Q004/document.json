@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Javjuss",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Vida Lylrev",
+      "email": "vida.lylrev@javjuss.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dace Ciatrand",
+      "email": "dace.ciatrand@wrenhalt.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "2227def5ae9fc8e51bf6840ba617ad3d8595ab4f722efb4b72d7a2be4db46e5e",
+    "document.html": "b50df4a5985b9bdaaf39e41a3f3702ef783a4d92d7b5b214b867c9aea94fb918",
+    "document.pdf": "a45a1ebdb5997b8b2295c85425f367263103987f9287c478445d9ef518d5f291"
+  },
+  "replaced_characters": []
+}

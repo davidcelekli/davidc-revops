@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "15 Example Road",
+    "billing_contact": "Quin Jystiav",
+    "billing_email": "ap@zesbase.example",
+    "company_number": "CN-50742",
+    "name": "Zesbase BV",
+    "phone": "555-0106",
+    "po_number": "PO-4902",
+    "registered_address": "24 Example Road",
+    "tax_id": "EX-TAX-911476"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "60",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Zesbase BV",
+  "signatories": [
+    {
+      "email": "quin.jystiav@zesbase.example",
+      "name": "Quin Jystiav",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hana.jurkpor@vexarbor.example",
+      "name": "Hana Jurkpor",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Zesbase BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VEXA-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Vexarbor Inc.",
+    "seller_name": "Vexarbor",
+    "use_case": "Reporting for Zesbase BV"
+  }
+}

@@ -31,7 +31,8 @@ never sends records to a data provider unless the user turns that on.
 | Prospect list (CSV/XLSX) | Required | Company and domain plus whatever firmographics exist. Optional `engagement` (high/low or 0-100). Optional `potential_arr`, `current_arr` and `relationship_stage` turn on the expected-value list. |
 | Lost deals (CSV/XLSX) | Strongly recommended | Same firmographics plus `lost_reason` and `competitor`, optional `relationship_stage`. Without it, say confidence is lower. |
 | A rep's own ranked list (CSV/XLSX) | Optional | `--compare-list rep_ranked.csv`: prospect ID, domain or company, plus `rank` (else file order) and `reason`. |
-| Config (JSON) | Optional | Tier cutoffs, hard exclusions, `competitor_domains`, weights. See `references/method.md`. |
+| Config (JSON) | Optional | Tier cutoffs, hard exclusions, `competitor_domains`, weights, `currency`. See `references/method.md`. |
+| Currency | Optional | Read from a `currency` column or the signs on ARR and amounts. When the files state none, pass `--currency EUR` (or `"currency": "EUR"` in the config) so deal sizes print in the right currency; otherwise they show `$` and the report says no currency was stated. |
 
 Column names are matched loosely (`headcount`, `employee_count` and `employees` all work). If a
 required column can't be found, ask for it by name; don't guess. Header-only templates are in
@@ -94,7 +95,7 @@ the user's call. Values in the data that contain a tier name ("Tier 1 Bank") are
 5. **Run the scorer:**
    ```bash
    python3 scripts/icp_score.py --customers customers.csv --prospects prospects.csv \
-     --lost lost_deals.csv [--config config.json] [--compare-list rep_ranked.csv] --out icp-report/
+     --lost lost_deals.csv [--config config.json] [--compare-list rep_ranked.csv] [--currency EUR] --out icp-report/
    ```
 6. **Read `report.md` and `icp_model.json` critically before writing anything:**
    - Backtest: it passes only if retention rises and fit failures fall from Tier 3 to Tier 1 by a
@@ -103,6 +104,10 @@ the user's call. Values in the data that contain a tier name ("Tier 1 Bank") are
    - Attributes with IV above 0.5: ask whether the field could have been filled in *after* the sale
      (look-ahead). If it could, add it to `drop_attributes` in a config file
      (`{"drop_attributes": ["company_type"]}`), pass it with `--config` and re-run.
+   - Look-ahead in general: if the export holds today's firmographics rather than the values at
+     signing (headcount after years of growth), say so in your summary; it flatters the backtest.
+   - "Kept: IV of at least 0.02 (lowered from 0.1 ...)": too few attributes separate well, so the
+     score rests on weak ones. Say so even when the backtest passes.
    - Fewer than 30 won deals: everything is "indicative only".
    - Tier 1-2 share outside 15-35%: propose the cutoffs the report suggests.
    - "Enrich first" prospects have too little data to tier; enrich them before routing.

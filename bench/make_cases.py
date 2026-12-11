@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Shard every key check of one run into gradia agent-eval datasets.
+Credit: Gradia (https://www.gradiahq.com), an independent AI research lab; its evaluation harness is called by path, no code copied.
 
     python3 bench/make_cases.py --run-dir bench/out/<run_id> --out bench/out/<run_id>/cases
 

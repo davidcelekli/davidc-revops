@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "55 Example Road",
+    "billing_contact": "Lene Jisstha",
+    "billing_email": "ap@trialtzae.example",
+    "company_number": "CN-35288",
+    "name": "Trialtzae Pty Ltd",
+    "phone": "555-0175",
+    "po_number": "PO-7512",
+    "registered_address": "32 Example Road",
+    "tax_id": "EX-TAX-192754"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "20",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Trialtzae Pty Ltd",
+  "signatories": [
+    {
+      "email": "lene.jisstha@trialtzae.example",
+      "name": "Lene Jisstha",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "keld.miltliask@kestrelane.example",
+      "name": "Keld Miltliask",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Trialtzae Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KEST-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Kestrelane Health Inc.",
+    "seller_name": "Kestrelane Health",
+    "use_case": "Automation for Trialtzae Pty Ltd"
+  }
+}

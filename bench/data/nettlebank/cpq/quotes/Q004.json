@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "42 Example Road",
+    "billing_contact": "Joss Biarnby",
+    "billing_email": "ap@mouthstack.example",
+    "company_number": "CN-30607",
+    "name": "Mouthstack",
+    "phone": "555-0191",
+    "po_number": "PO-9397",
+    "registered_address": "37 Example Road",
+    "tax_id": "EX-TAX-721062"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "32",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Mouthstack",
+  "signatories": [
+    {
+      "email": "joss.biarnby@mouthstack.example",
+      "name": "Joss Biarnby",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hollis.guvound@nettlebank.example",
+      "name": "Hollis Guvound",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Mouthstack only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NETT-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Nettlebank Data Inc.",
+    "seller_name": "Nettlebank Data",
+    "use_case": "Operations for Mouthstack"
+  }
+}

@@ -140,6 +140,13 @@
       "null"
      ],
      "description": "call-notes input slice (note, transcript, json, eml)."
+    },
+    "peer_has_ramping": {
+     "type": [
+      "boolean",
+      "null"
+     ],
+     "description": "territories decoys: the rep's peer group includes a rep hired within 200 days (still ramping)."
     }
    }
   },
@@ -363,6 +370,29 @@
       },
       "regex_value": {
        "type": "string"
+      }
+     }
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "kind",
+      "regex"
+     ],
+     "description": "A text file (report.md): regex (Python re.search, multiline) found in it, or only in the Markdown section whose heading line matches section (up to the next heading of the same or higher level). absent: hit when the regex is NOT found. A missing section is never a hit.",
+     "properties": {
+      "kind": {
+       "const": "text"
+      },
+      "regex": {
+       "type": "string"
+      },
+      "section": {
+       "type": "string"
+      },
+      "absent": {
+       "type": "boolean"
       }
      }
     },

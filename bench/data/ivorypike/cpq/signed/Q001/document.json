@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Doline",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Nyla Basmiav",
+      "email": "nyla.basmiav@doline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hollis Jiassje",
+      "email": "hollis.jiassje@ivorypike.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "c4b7a673f8c85dd1e42520e0b21c79d82faace683999265448702e7ade13bccc",
+    "document.html": "6ec2acccea7cc9421886df54e0658ea241b199f898cbcdf498877b7b30ec5a6d",
+    "document.pdf": "99595330745279b33ce65165ad5bb2096430f336547977d231801f3b3ccd992a"
+  },
+  "replaced_characters": []
+}

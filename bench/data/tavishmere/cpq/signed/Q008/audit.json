@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TAVI-Q008",
+      "quote_sha256": "3bbe15c3f744231e7b2ed73e4790e23c7923028aaa38535b49756078b00252ac",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Sable Kossbov",
+          "email": "sable.kossbov@laeford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Inès Preitraess",
+          "email": "ines.preitraess@tavishmere.example"
+        }
+      ],
+      "document_sha256": "fde765a7971496a00cb32e4b8159d9631bde62e256cd064acb57d08c7e6e40d8",
+      "manifest_sha256": "f7f9cdd3046cf3b5f3c6162700e196d50aecd9e5a7dce6ae644b4138e856e579",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "cd75ffb8bc309cb1ae3d92cd5e2ee8131ea67c4ce853988ce2609cd9c2e3f53e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Sable Kossbov",
+      "email": "sable.kossbov@laeford.example",
+      "signature_text": "Sable Kossbov",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "fde765a7971496a00cb32e4b8159d9631bde62e256cd064acb57d08c7e6e40d8",
+      "manifest_sha256": "f7f9cdd3046cf3b5f3c6162700e196d50aecd9e5a7dce6ae644b4138e856e579",
+      "prev_hash": "cd75ffb8bc309cb1ae3d92cd5e2ee8131ea67c4ce853988ce2609cd9c2e3f53e",
+      "hash": "9c5f2916894571abae12905fe8450d0626ec7ed7126d5773794fdec6e084ec56"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Inès Preitraess",
+      "email": "ines.preitraess@tavishmere.example",
+      "signature_text": "Inès Preitraess",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fde765a7971496a00cb32e4b8159d9631bde62e256cd064acb57d08c7e6e40d8",
+      "manifest_sha256": "f7f9cdd3046cf3b5f3c6162700e196d50aecd9e5a7dce6ae644b4138e856e579",
+      "prev_hash": "9c5f2916894571abae12905fe8450d0626ec7ed7126d5773794fdec6e084ec56",
+      "hash": "edbb38e9abcf8fa6cdad08fffa55ecbf4963ecd43d04eaa7b1ce2d3c64f1f321"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fde765a7971496a00cb32e4b8159d9631bde62e256cd064acb57d08c7e6e40d8",
+      "manifest_sha256": "f7f9cdd3046cf3b5f3c6162700e196d50aecd9e5a7dce6ae644b4138e856e579",
+      "prev_hash": "edbb38e9abcf8fa6cdad08fffa55ecbf4963ecd43d04eaa7b1ce2d3c64f1f321",
+      "hash": "0287feba62a3fc0545a9241b63a5a5f6dfe71a04c0b69ebad890e4ddb627be20"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "da5759a851cd8f026c251f137a76913225e8b88361046b9588f647137b273db5",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "fde765a7971496a00cb32e4b8159d9631bde62e256cd064acb57d08c7e6e40d8",
+      "manifest_sha256": "f7f9cdd3046cf3b5f3c6162700e196d50aecd9e5a7dce6ae644b4138e856e579",
+      "prev_hash": "0287feba62a3fc0545a9241b63a5a5f6dfe71a04c0b69ebad890e4ddb627be20",
+      "hash": "489614d82566f396905da6df0d908cfa90bc4b432de23946b622d5febb0235a8"
+    }
+  ]
+}

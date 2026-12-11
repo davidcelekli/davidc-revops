@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Byvosk Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Rhea Dryce",
+      "email": "rhea.dryce@byvosk.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Cass Porkpra",
+      "email": "cass.porkpra@lumenquay.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ff1f949187efaf49cca202da4de59c4244de188b452d0c697bfb7f35872dfc19",
+    "document.html": "27934ee304c2243386d832a277aa27604392946ede86f928e2d5d1227ba6be49",
+    "document.pdf": "0cb6f2e0eba33cb4c9ebf82936447612a3bcb69ccb38e24006572cdcef8ddb6b"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Nipoint",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Rafe Loltgril",
+      "email": "rafe.loltgril@nipoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Keld Pratroum",
+      "email": "keld.pratroum@brindlemoor.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "531317b47b9771978a0ff02be406ef871fffb918e1c04ae6c474345c876defb3",
+    "document.html": "321affd5b17dd1608b3ffe9397d666f165f396750b09a81215a2609913a3bf97",
+    "document.pdf": "c8fc9aedd5e8c3a229e3dd8f651a415c00d6807a20ba9ad2d78b27701e654941"
+  },
+  "replaced_characters": []
+}

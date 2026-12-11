@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "66 Example Road",
+    "billing_contact": "Vale Prinrer",
+    "billing_email": "ap@faport.example",
+    "company_number": "CN-84454",
+    "name": "Faport Ltd",
+    "phone": "555-0115",
+    "po_number": "PO-9312",
+    "registered_address": "79 Example Road",
+    "tax_id": "EX-TAX-389243"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "37",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Faport Ltd",
+  "signatories": [
+    {
+      "email": "vale.prinrer@faport.example",
+      "name": "Vale Prinrer",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bram.thyskbrin@lumenquay.example",
+      "name": "Bram Thyskbrin",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Faport Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LUME-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Lumenquay Inc.",
+    "seller_name": "Lumenquay",
+    "use_case": "Reporting for Faport Ltd"
+  }
+}

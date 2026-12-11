@@ -3,7 +3,7 @@
   "closed_window": {
     "from": "2025-10-01",
     "mode": "quarters",
-    "text": "closed 2025-10-01 to 2026-09-30 (the 4 full quarters before 2026-Q4, as revops-pipeline-forecast counts them; closed_window: all counts every closed deal)",
+    "text": "closed 2025-10-01 to 2026-09-30 (the 4 full quarters before 2026-Q4, as the pipeline forecast counts them; a run can count every closed deal instead)",
     "to": "2026-09-30"
   },
   "conversion": {
@@ -34,9 +34,16 @@
     "mostly_skipped": [
       "type Renewal at Solution"
     ],
+    "small_comparison_groups": [],
+    "small_comparison_stages": {},
     "small_sample_groups": [
       "type: Partner"
     ],
+    "small_sample_stages": {
+      "type: Partner": [
+        "Proposal"
+      ]
+    },
     "tests": 26
   },
   "data_checks": {
@@ -106,6 +113,120 @@
       "usage": 1396
     },
     "unrecognised_status": {}
+  },
+  "deal_journeys": {
+    "deals": 1372,
+    "file": "timeline_deals.csv",
+    "groups": [
+      {
+        "deals": 139,
+        "first_touch_n": 139,
+        "median_days": 51,
+        "median_first_touch_days": 48,
+        "median_open_days": null,
+        "outcome": "won",
+        "type": "Expansion"
+      },
+      {
+        "deals": 201,
+        "first_touch_n": 201,
+        "median_days": 22,
+        "median_first_touch_days": 20,
+        "median_open_days": null,
+        "outcome": "lost",
+        "type": "Expansion"
+      },
+      {
+        "deals": 8,
+        "first_touch_n": 0,
+        "median_days": null,
+        "median_first_touch_days": null,
+        "median_open_days": 29.0,
+        "outcome": "open",
+        "type": "Expansion"
+      },
+      {
+        "deals": 137,
+        "first_touch_n": 137,
+        "median_days": 87,
+        "median_first_touch_days": 85,
+        "median_open_days": null,
+        "outcome": "won",
+        "type": "New business"
+      },
+      {
+        "deals": 577,
+        "first_touch_n": 577,
+        "median_days": 39,
+        "median_first_touch_days": 34,
+        "median_open_days": null,
+        "outcome": "lost",
+        "type": "New business"
+      },
+      {
+        "deals": 52,
+        "first_touch_n": 0,
+        "median_days": null,
+        "median_first_touch_days": null,
+        "median_open_days": 41.5,
+        "outcome": "open",
+        "type": "New business"
+      },
+      {
+        "deals": 26,
+        "first_touch_n": 26,
+        "median_days": 78.0,
+        "median_first_touch_days": 75.5,
+        "median_open_days": null,
+        "outcome": "won",
+        "type": "Partner"
+      },
+      {
+        "deals": 19,
+        "first_touch_n": 19,
+        "median_days": 36,
+        "median_first_touch_days": 27,
+        "median_open_days": null,
+        "outcome": "lost",
+        "type": "Partner"
+      },
+      {
+        "deals": 5,
+        "first_touch_n": 0,
+        "median_days": null,
+        "median_first_touch_days": null,
+        "median_open_days": 38,
+        "outcome": "open",
+        "type": "Partner"
+      },
+      {
+        "deals": 53,
+        "first_touch_n": 53,
+        "median_days": 41,
+        "median_first_touch_days": 39,
+        "median_open_days": null,
+        "outcome": "won",
+        "type": "Renewal"
+      },
+      {
+        "deals": 147,
+        "first_touch_n": 147,
+        "median_days": 24,
+        "median_first_touch_days": 22,
+        "median_open_days": null,
+        "outcome": "lost",
+        "type": "Renewal"
+      },
+      {
+        "deals": 8,
+        "first_touch_n": 0,
+        "median_days": null,
+        "median_first_touch_days": null,
+        "median_open_days": 28.0,
+        "outcome": "open",
+        "type": "Renewal"
+      }
+    ]
   },
   "deals": {
     "closed_outside_window": 240,
@@ -423,6 +544,15 @@
     "window": 3,
     "won": 355
   },
+  "scopes": {
+    "conversion": "deals closed 2025-10-01 to 2026-09-30, with stage history (open deals are left out).",
+    "deal_journeys": "deals closed 2025-10-01 to 2026-09-30 and deals open on 2026-12-01. `timeline_deals.csv` keeps every deal up to the as-of date and marks the ones in this scope (in_closed_window).",
+    "engagement": "deals closed 2025-10-01 to 2026-09-30; the early window keeps only those still open on day 30.",
+    "paths": "deals closed 2025-10-01 to 2026-09-30 with 4+ stage entries.",
+    "stalls": "deals open on 2026-12-01; the benchmarks come from won deals among deals closed 2025-10-01 to 2026-09-30.",
+    "timelines": "every deal up to the as-of date (2026-12-01), whenever it closed, and every touch up to then. The milestone counts here are not limited to the closed window the other sections use.",
+    "transitions": "deals closed 2025-10-01 to 2026-09-30 and deals open on 2026-12-01, with stage history."
+  },
   "skill": "revops-deal-journeys",
   "stage_order": [
     "Discovery",
@@ -467,6 +597,7 @@
       "Phone": 4345,
       "Product usage": 1396
     },
+    "deals": 1612,
     "drawn": [
       {
         "account": "ACC-Story-Halvard",
@@ -477,6 +608,32 @@
           "Phone": 18,
           "Product usage": 157
         },
+        "deals": [
+          {
+            "closed": "2023-11-21",
+            "created": "2023-09-10",
+            "days_created_to_close": 72,
+            "opportunity_id": "OPP-9501",
+            "outcome": "won",
+            "type": "New business"
+          },
+          {
+            "closed": "2024-05-29",
+            "created": "2024-04-19",
+            "days_created_to_close": 40,
+            "opportunity_id": "OPP-9502",
+            "outcome": "won",
+            "type": "Expansion"
+          },
+          {
+            "closed": "2024-11-20",
+            "created": "2024-10-06",
+            "days_created_to_close": 45,
+            "opportunity_id": "OPP-9503",
+            "outcome": "won",
+            "type": "Renewal"
+          }
+        ],
         "first": "2023-08-07",
         "gaps_days": [
           {
@@ -492,11 +649,11 @@
             "days": 72
           },
           {
-            "between": "Closed won to expansion",
+            "between": "Closed won to expansion (OPP-9501 to OPP-9502)",
             "days": 190
           },
           {
-            "between": "Expansion to renewal",
+            "between": "Expansion to renewal (OPP-9502 to OPP-9503)",
             "days": 175
           }
         ],
@@ -551,6 +708,32 @@
           "Phone": 27,
           "Product usage": 144
         },
+        "deals": [
+          {
+            "closed": "2024-02-26",
+            "created": "2023-11-23",
+            "days_created_to_close": 95,
+            "opportunity_id": "OPP-9511",
+            "outcome": "won",
+            "type": "New business"
+          },
+          {
+            "closed": "2024-10-23",
+            "created": "2024-09-13",
+            "days_created_to_close": 40,
+            "opportunity_id": "OPP-9512",
+            "outcome": "won",
+            "type": "Expansion"
+          },
+          {
+            "closed": "2025-02-25",
+            "created": "2025-01-11",
+            "days_created_to_close": 45,
+            "opportunity_id": "OPP-9513",
+            "outcome": "won",
+            "type": "Renewal"
+          }
+        ],
         "first": "2023-10-02",
         "gaps_days": [
           {
@@ -566,11 +749,11 @@
             "days": 95
           },
           {
-            "between": "Closed won to expansion",
+            "between": "Closed won to expansion (OPP-9511 to OPP-9512)",
             "days": 240
           },
           {
-            "between": "Expansion to renewal",
+            "between": "Expansion to renewal (OPP-9512 to OPP-9513)",
             "days": 125
           }
         ],
@@ -625,6 +808,32 @@
           "Phone": 20,
           "Product usage": 140
         },
+        "deals": [
+          {
+            "closed": "2024-03-24",
+            "created": "2024-02-05",
+            "days_created_to_close": 48,
+            "opportunity_id": "OPP-9521",
+            "outcome": "won",
+            "type": "New business"
+          },
+          {
+            "closed": "2024-08-21",
+            "created": "2024-07-12",
+            "days_created_to_close": 40,
+            "opportunity_id": "OPP-9522",
+            "outcome": "won",
+            "type": "Expansion"
+          },
+          {
+            "closed": "2025-03-24",
+            "created": "2025-02-07",
+            "days_created_to_close": 45,
+            "opportunity_id": "OPP-9523",
+            "outcome": "won",
+            "type": "Renewal"
+          }
+        ],
         "first": "2024-01-15",
         "gaps_days": [
           {
@@ -640,11 +849,11 @@
             "days": 48
           },
           {
-            "between": "Closed won to expansion",
+            "between": "Closed won to expansion (OPP-9521 to OPP-9522)",
             "days": 150
           },
           {
-            "between": "Expansion to renewal",
+            "between": "Expansion to renewal (OPP-9522 to OPP-9523)",
             "days": 215
           }
         ],
@@ -694,6 +903,7 @@
     "files": [
       "timeline_touchpoints.csv",
       "timeline_milestones.csv",
+      "timeline_deals.csv",
       "timelines/ACC-Story-Halvard.svg",
       "timelines/ACC-Story-Ornelle.svg",
       "timelines/ACC-Story-Quillan.svg"

@@ -8,7 +8,7 @@
 
 2026-Q3 bookings closed at CA$48k.
 
-The 2026-Q4 bookings target is CA$104k.
+The 2026-Q4 bookings target is CA$112k.
 
 Open pipeline closing in 2026-Q4 stands at CA$44k.
 

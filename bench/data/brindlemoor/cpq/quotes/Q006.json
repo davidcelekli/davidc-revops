@@ -1,0 +1,62 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "57 Example Road",
+    "billing_contact": "Vida Kemia",
+    "billing_email": "ap@theigia.example",
+    "company_number": "CN-91886",
+    "name": "Theigia Pty Ltd",
+    "phone": "555-0133",
+    "po_number": "PO-7502",
+    "registered_address": "27 Example Road",
+    "tax_id": "EX-TAX-201154"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "44",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Theigia Pty Ltd",
+  "signatories": [
+    {
+      "email": "vida.kemia@theigia.example",
+      "name": "Vida Kemia",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wilf.rushu@brindlemoor.example",
+      "name": "Wilf Rushu",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Theigia Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BRIN-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Brindlemoor Mutual Ltd",
+    "seller_name": "Brindlemoor Mutual",
+    "use_case": "Analytics for Theigia Pty Ltd"
+  }
+}

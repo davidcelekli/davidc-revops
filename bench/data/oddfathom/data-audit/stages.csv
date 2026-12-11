@@ -1,0 +1,7 @@
+Deal Stage,Order,Probability,Is closed,Is won,Required fields
+Trial Started,1,10,false,false,
+Qualified To Buy,2,33,false,false,
+Decision Maker Bought-In,3,57,false,false,amount;close_date
+Contract Sent,4,80,false,false,amount;close_date
+Closed Won,5,100,true,true,amount;close_date
+Closed Lost,6,0,true,false,loss_reason

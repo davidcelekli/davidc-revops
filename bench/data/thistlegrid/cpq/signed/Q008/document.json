@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shyltworks Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Pell Bygev",
+      "email": "pell.bygev@shyltworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Faro Drukou",
+      "email": "faro.drukou@thistlegrid.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "26c62b05ec6960d5ca02f892bd823a0c79cb3948fc178158dd7e71ecf1e21b58",
+    "document.html": "8a801b690c51c272f5a51cd0e4e09e23d7883bc2890fdece223d258e30569208",
+    "document.pdf": "728fc33589e9f703b01908d28ad04216b320b40a9a5e40ee8124c951cff3e2c9"
+  },
+  "replaced_characters": []
+}

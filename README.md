@@ -202,28 +202,28 @@ done
 
 ## Benchmark
 
-`bench/` tests all twelve skills against 26 fictional companies of different sizes, industries, eras
+`bench/` tests all twelve skills against 50 fictional companies of different sizes, industries, eras
 and sales motions (product-led, sales-led and hybrid; subscription, usage, services, hardware and
 transactional; AI-native start-ups through legacy firms). Each company's CRM, GTM, billing, call and
 document history is simulated from 2022 to the as-of date, with known findings, look-alike decoys
 and messy exports planted on purpose. Each plant's expected answer is computed from the world model
-when it is planted, never by running a skill. The latest run grades 6,909 checks: every skill finds
-all its planted findings, flags no decoys and never crashes. The first full run scored 95.8% recall;
+when it is planted, never by running a skill. The latest run (Round 2) grades 14,229 checks: every skill finds
+all its planted findings, flags no decoys and never crashes. LLM judges also review the written reports. The first full run scored 95.8% recall;
 the misses were fixed in the skills (currency prefixes, two-column PDFs, payment-terms wording,
 amendment billing and others) or, where a plant was ambiguous under a skill's documented method, in
 the bench. `bench/README.md` explains the companies, the checks and how to add more, and
 [`bench/RESULTS.md`](bench/RESULTS.md) has the full test, eval and benchmark results.
 
 ```bash
-python3 bench/gen/world.py --all       # generate the 26 worlds (deterministic)
+python3 bench/gen/world.py --all       # generate the 50 worlds (deterministic)
 python3 bench/gen/export_all.py        # each skill's inputs and the answer keys
 python3 bench/audit_world.py           # check the data before any skill runs
 python3 bench/coverage.py              # every finding type across every slice
 sh bench/gate.sh <run_id>              # run, grade with gradia, compare with the frozen baseline
 ```
 
-Grading calls gradia, an external evaluation harness, by path: set `GRADIA_HOME` to its folder (by
-default a `gradia-main` folder next to this repo).
+Grading is done by [Gradia](https://www.gradiahq.com), an independent AI research lab's evaluation harness, called by path: set
+`GRADIA_HOME` to its folder (by default a `gradia-main` folder next to this repo). See [CREDITS.md](CREDITS.md).
 
 ## How the skills fit together
 

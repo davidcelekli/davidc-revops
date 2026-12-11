@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-THIS-Q004",
+      "quote_sha256": "3c4120a7be441a979ee1f626b47a4362939e90d591921daa11e8831ef3aa8cec",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Noor Stouroult",
+          "email": "noor.stouroult@seloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Teo Pothusk",
+          "email": "teo.pothusk@thistlegrid.example"
+        }
+      ],
+      "document_sha256": "4fecefb75fd4f8c8fb881a922ce1e16e6c0ecd775497e549b0a726604ab9d12c",
+      "manifest_sha256": "44ef7441bec85fefd2dd01e106e879fd9c821cc7d224925c454c3b53c3103b5c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a34d965990523d7792537993e54c534bc96fe17139df8936e47c9a72fed5203b"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Noor Stouroult",
+      "email": "noor.stouroult@seloft.example",
+      "signature_text": "Noor Stouroult",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "4fecefb75fd4f8c8fb881a922ce1e16e6c0ecd775497e549b0a726604ab9d12c",
+      "manifest_sha256": "44ef7441bec85fefd2dd01e106e879fd9c821cc7d224925c454c3b53c3103b5c",
+      "prev_hash": "a34d965990523d7792537993e54c534bc96fe17139df8936e47c9a72fed5203b",
+      "hash": "e20c697838ba708e6191d9759594f596f08b2d1ad2d55c20bb49c72a61241303"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Teo Pothusk",
+      "email": "teo.pothusk@thistlegrid.example",
+      "signature_text": "Teo Pothusk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4fecefb75fd4f8c8fb881a922ce1e16e6c0ecd775497e549b0a726604ab9d12c",
+      "manifest_sha256": "44ef7441bec85fefd2dd01e106e879fd9c821cc7d224925c454c3b53c3103b5c",
+      "prev_hash": "e20c697838ba708e6191d9759594f596f08b2d1ad2d55c20bb49c72a61241303",
+      "hash": "179de70ec9355f5a58db09a060042127db780935a7d6031494ce93138e5b9e8b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4fecefb75fd4f8c8fb881a922ce1e16e6c0ecd775497e549b0a726604ab9d12c",
+      "manifest_sha256": "44ef7441bec85fefd2dd01e106e879fd9c821cc7d224925c454c3b53c3103b5c",
+      "prev_hash": "179de70ec9355f5a58db09a060042127db780935a7d6031494ce93138e5b9e8b",
+      "hash": "3c20544d5e7b4a5e06dfdd7e8632a6640a1dc566ac996c1ad59e197143f05124"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "cd7eda8149fe77d4b9ea0f7037310536b6cfd5f4b5ab5a773669ef595483e579",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4fecefb75fd4f8c8fb881a922ce1e16e6c0ecd775497e549b0a726604ab9d12c",
+      "manifest_sha256": "44ef7441bec85fefd2dd01e106e879fd9c821cc7d224925c454c3b53c3103b5c",
+      "prev_hash": "3c20544d5e7b4a5e06dfdd7e8632a6640a1dc566ac996c1ad59e197143f05124",
+      "hash": "25a25c17ecbe5b6a0a063593b9dffd630f7b08841de73484a3b983c4618900e3"
+    }
+  ]
+}

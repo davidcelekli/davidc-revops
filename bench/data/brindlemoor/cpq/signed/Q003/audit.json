@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BRIN-Q003",
+      "quote_sha256": "48b53e56fb4b38c8fac1869a352cd41c1e3811dab7bfff50859b11f62c5be1b9",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Rafe Loltgril",
+          "email": "rafe.loltgril@nipoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Keld Pratroum",
+          "email": "keld.pratroum@brindlemoor.example"
+        }
+      ],
+      "document_sha256": "c8fc9aedd5e8c3a229e3dd8f651a415c00d6807a20ba9ad2d78b27701e654941",
+      "manifest_sha256": "22dc74562e9aa4497caee936b31f151903d455daaecc5423f7741bb56788eb99",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "83d170cbeed2f443da00f714f31345f54027c81d5362594c13b63609082e25ca"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Rafe Loltgril",
+      "email": "rafe.loltgril@nipoint.example",
+      "signature_text": "Rafe Loltgril",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c8fc9aedd5e8c3a229e3dd8f651a415c00d6807a20ba9ad2d78b27701e654941",
+      "manifest_sha256": "22dc74562e9aa4497caee936b31f151903d455daaecc5423f7741bb56788eb99",
+      "prev_hash": "83d170cbeed2f443da00f714f31345f54027c81d5362594c13b63609082e25ca",
+      "hash": "14cb0f45465fcb7ccada917d1c8e7a02869ee90052da0af05d4862b96c2d9a9e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Keld Pratroum",
+      "email": "keld.pratroum@brindlemoor.example",
+      "signature_text": "Keld Pratroum",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c8fc9aedd5e8c3a229e3dd8f651a415c00d6807a20ba9ad2d78b27701e654941",
+      "manifest_sha256": "22dc74562e9aa4497caee936b31f151903d455daaecc5423f7741bb56788eb99",
+      "prev_hash": "14cb0f45465fcb7ccada917d1c8e7a02869ee90052da0af05d4862b96c2d9a9e",
+      "hash": "d7ed2b96f1d698550da39135724089d2b355118065639e1a32d6934e8029bbbf"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c8fc9aedd5e8c3a229e3dd8f651a415c00d6807a20ba9ad2d78b27701e654941",
+      "manifest_sha256": "22dc74562e9aa4497caee936b31f151903d455daaecc5423f7741bb56788eb99",
+      "prev_hash": "d7ed2b96f1d698550da39135724089d2b355118065639e1a32d6934e8029bbbf",
+      "hash": "4f3cc4b9ce675a12656b9db5dcf82acfc152738d8f3d2958aa97984db0ab9341"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "9dfbc066a11b8f5b918f956be78ba4d164e2b12c923ed181eedd3181fc31171f",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c8fc9aedd5e8c3a229e3dd8f651a415c00d6807a20ba9ad2d78b27701e654941",
+      "manifest_sha256": "22dc74562e9aa4497caee936b31f151903d455daaecc5423f7741bb56788eb99",
+      "prev_hash": "4f3cc4b9ce675a12656b9db5dcf82acfc152738d8f3d2958aa97984db0ab9341",
+      "hash": "8c9714ec41d783e94cbb1bfb18f764984b01be3e7d3397babafa72ce98309b8c"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Forecast methods and amounts match forecast.csv (e.g. rep call $8,237,694, closed won $8,597,462).",
+   "quote": "| rep call | $8,237,694 | - | sum of each rep's latest call for the period |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The data is in USD and every amount uses $.",
+   "quote": "Amounts are in USD (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings are defined and follow their arithmetic (coverage, accuracy, bias, velocity).",
+   "quote": "Open coverage = open pipeline / target."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholders.",
+   "quote": "## Weekly review agenda"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Statements agree across sections (win-rate counts, coverage, the forecast range and the point estimate).",
+   "quote": "The model point is **below the commit roll-up**."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The report flags that the rep call is below bookings already closed won this quarter.",
+   "quote": "**The rep call ($8,237,694) is below what has already closed won this quarter ($8,597,462).**"
+  }
+ ]
+}

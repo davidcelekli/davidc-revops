@@ -48,9 +48,7 @@ Every deal closed lost from 2024-10-18 to 2026-11-14 (1188 deals, $67,962,500). 
 | Price | 159 | $9,627,400 | 159 of 1188 (13%) |
 | Missing feature | 153 | $9,187,000 | 153 of 1188 (13%) |
 
-Reasons that stand out in one group (share of that group's losses vs everywhere else, two-proportion test p<0.05, groups with 30+ losses). A question to look into, not a cause:
-
-- Owner R08: Timing is 35 of 149 losses (23%) vs 145 of 1039 elsewhere (14%).
+No reason stands out in one segment, source or owner (two-proportion test against everywhere else, tested only where the group and the rest each have 30+ losses and the group has 5+ deals with that reason; Bonferroni correction over the 75 tests run, so a difference counts at p<0.05/75 = 0.00067).
 
 ## Stage conversion
 
@@ -70,25 +68,24 @@ From 736 deals closed in the window that have stage history. 'Reached' counts de
 
 Deals closed in the window, compared over the same early window: their first 3 stage entries (150 won, 120 lost). Only deals with 4+ entries count, so the stage a deal closed from never enters the window; 466 shorter paths are left out. Share = deals that made the move. Full table: `stage_path_diff.csv`. Associated with winning, not proof it causes it.
 
-| Move | Won | Lost | Difference | p |
-|---|---|---|---|---|
-| Discovery -> Qualified | 100% (98%-100%) | 100% (97%-100%) | 0% | 1.00 |
-| Qualified -> Demo scheduled | 100% (98%-100%) | 100% (97%-100%) | 0% | 1.00 |
+Every move in the first 3 stage entries (2 in all, in the CSV) was made by the same share of won and lost deals, so the early path doesn't tell won from lost here.
 
 ## Coverage
 
 Target coverage = 1 / your own conversion (week-3 pipeline conversion, mean of 4 quarter(s)) = **2.5x**. The common 3x rule is shown for reference only.
 
-| Quarter | Target | Won so far | Open pipeline | Total coverage | To-go coverage | Your target | Gap |
-|---|---|---|---|---|---|---|---|
-| 2026-Q4 | $2,968,000 | $1,219,100 | $4,996,500 | 1.7x | 2.9x | 2.5x | past week 3: use the forecast |
-| 2027-Q1 | $3,265,000 | $0 | $1,247,200 | 0.4x | 0.4x | 2.5x | $6,814,257 |
+Open coverage = open pipeline / target. Won + open coverage = (won so far + open pipeline) / target. To-go coverage = open pipeline / (target - won so far).
+
+| Quarter | Target | Won so far | Open pipeline | Open coverage | Won + open coverage | To-go coverage | Your target | Gap |
+|---|---|---|---|---|---|---|---|---|
+| 2026-Q4 | $2,968,000 | $1,219,100 | $4,996,500 | 1.7x | 2.1x | 2.9x | 2.5x | past week 3: use the forecast |
+| 2027-Q1 | $3,265,000 | $0 | $1,247,200 | 0.4x | 0.4x | 0.4x | 2.5x | $6,814,257 |
 
 Target coverage applies to the pipeline at week 3 of a quarter, so the gap is shown for the current quarter only up to day 20. Pipeline created in the first weeks of 2027-Q1 still counts toward its week-3 coverage.
 
-By rep, 2026-Q4: R01 0.3x (met); R02 1.5x; R03 0.7x; R04 2.8x; R05 2.9x; R06 2.7x; R07 0.7x; R08 1.8x.
+By rep, open coverage, 2026-Q4: R01 0.3x (met); R02 1.5x; R03 0.7x; R04 2.8x; R05 2.9x; R06 2.7x; R07 0.7x; R08 1.8x.
 
-By rep, 2027-Q1: R01 0.6x; R02 0.0x; R03 0.1x; R04 0.3x; R05 0.6x; R06 0.1x; R07 1.3x; R08 0.1x.
+By rep, open coverage, 2027-Q1: R01 0.6x; R02 0.0x; R03 0.1x; R04 0.3x; R05 0.6x; R06 0.1x; R07 1.3x; R08 0.1x.
 
 ## Pipeline by source and segment
 
@@ -102,14 +99,14 @@ Win rate by source (broad rate, deals closed 2025-Q4 to 2026-Q3); sources with u
 | Partner | 155 | 22% (16%-29%) | 18% |
 | Referral | 2 | too few | - |
 
-Open pipeline by source (coverage = that source's open pipeline / the quarter's target, so the rows add up to total coverage):
+Open pipeline by source (coverage = that source's open pipeline / the quarter's target, so the rows add up to open coverage):
 
 | Source | 2026-Q4 open | Share | Coverage | 2027-Q1 open | Share | Coverage |
 |---|---|---|---|---|---|---|
 | Inbound | $3,892,600 | 78% | 1.3x | $1,166,200 | 94% | 0.4x |
 | Partner | $1,103,900 | 22% | 0.4x | $81,000 | 6% | 0.0x |
 
-Open pipeline by segment (coverage = that segment's open pipeline / the quarter's target, so the rows add up to total coverage):
+Open pipeline by segment (coverage = that segment's open pipeline / the quarter's target, so the rows add up to open coverage):
 
 | Segment | 2026-Q4 open | Share | Coverage | 2027-Q1 open | Share | Coverage |
 |---|---|---|---|---|---|---|
@@ -117,13 +114,15 @@ Open pipeline by segment (coverage = that segment's open pipeline / the quarter'
 | Mid-market | $2,397,300 | 48% | 0.8x | $453,100 | 36% | 0.1x |
 | Startups | $619,000 | 12% | 0.2x | $136,600 | 11% | 0.0x |
 
-- **Inbound holds 83% of all open pipeline**, above the 60% flag: coverage depends on one source.
+- **Inbound holds 83% of all open pipeline** (every close date), above the 60% flag: coverage depends on one source.
+- **Inbound holds 78% of 2026-Q4 open pipeline** ($3,892,600), above the 60% flag: that quarter's coverage depends on one source.
+- **Inbound holds 94% of 2027-Q1 open pipeline** ($1,166,200), above the 60% flag: that quarter's coverage depends on one source.
 
 ## Velocity and pipeline creation
 
 Velocity = open deals x average won deal x win rate / median cycle days. Segments with under 10 closed deals are not scored.
 
-| Segment | Open deals | Avg won deal | Win rate (95% CI) | Cycle days | Closed n | $ per day |
+| Segment | Open deals | Avg won deal | Win rate (95% CI) | Cycle days | Closed n | Velocity per day |
 |---|---|---|---|---|---|---|
 | all | 137 | $52,056 | 20% (18%-23%) | 57 | 736 | $25,499 |
 | Enterprise | 17 | $172,070 | 18% (12%-25%) | 119 | 130 | $4,348 |
@@ -235,42 +234,44 @@ Tracking signal = sum of (call - actual) / mean absolute error, over the same qu
 
 Team bias +2%, team accuracy 98%. Team numbers can look fine while individual reps are far off, so read the rows.
 
-Calls through the quarter (first, middle and latest call vs the result). Swing = largest minus smallest call, over the result; with 3+ calls, a swing above 25% is a late-moving forecast. Accuracy above uses the latest call.
+## Forecast calls through the quarter
+
+Each rep's first, middle and latest call against the result, per completed quarter. Swing = largest minus smallest call, over the result; with 3+ calls, a swing above 25% is a late-moving forecast. Accuracy above uses the latest call. All 32 rep-quarters are in `call_trajectory.csv`.
 
 | Rep | Quarter | Calls | First | Middle | Latest | Actual | First vs actual | Middle vs actual | Latest vs actual | Swing | Flag |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| R01 | 2025-Q4 | 3 | $228,300 | $230,400 | $228,500 | $218,500 | +4% | +5% | +5% | 1% |  |
-| R01 | 2026-Q1 | 3 | $24,800 | $26,000 | $25,000 | $23,500 | +6% | +11% | +6% | 5% |  |
-| R01 | 2026-Q2 | 3 | $121,400 | $119,000 | $122,200 | $135,300 | -10% | -12% | -10% | 2% |  |
-| R01 | 2026-Q3 | 3 | $111,200 | $107,500 | $106,600 | $109,200 | +2% | -2% | -2% | 4% |  |
-| R02 | 2025-Q4 | 3 | $180,700 | $181,100 | $180,100 | $175,800 | +3% | +3% | +2% | 1% |  |
-| R02 | 2026-Q1 | 3 | $286,600 | $283,500 | $277,000 | $304,200 | -6% | -7% | -9% | 3% |  |
-| R02 | 2026-Q2 | 3 | $359,700 | $355,900 | $343,300 | $376,900 | -5% | -6% | -9% | 4% |  |
-| R02 | 2026-Q3 | 3 | $178,200 | $173,500 | $172,400 | $186,500 | -4% | -7% | -8% | 3% |  |
+| R01 | 2025-Q4 | 3 | $228,300 | $230,400 | $228,500 | $218,500 | +4% | +5% | +5% | 1% | - |
+| R01 | 2026-Q1 | 3 | $24,800 | $26,000 | $25,000 | $23,500 | +6% | +11% | +6% | 5% | - |
+| R01 | 2026-Q2 | 3 | $121,400 | $119,000 | $122,200 | $135,300 | -10% | -12% | -10% | 2% | - |
+| R01 | 2026-Q3 | 3 | $111,200 | $107,500 | $106,600 | $109,200 | +2% | -2% | -2% | 4% | - |
+| R02 | 2025-Q4 | 3 | $180,700 | $181,100 | $180,100 | $175,800 | +3% | +3% | +2% | 1% | - |
+| R02 | 2026-Q1 | 3 | $286,600 | $283,500 | $277,000 | $304,200 | -6% | -7% | -9% | 3% | - |
+| R02 | 2026-Q2 | 3 | $359,700 | $355,900 | $343,300 | $376,900 | -5% | -6% | -9% | 4% | - |
+| R02 | 2026-Q3 | 3 | $178,200 | $173,500 | $172,400 | $186,500 | -4% | -7% | -8% | 3% | - |
 | R03 | 2025-Q4 | 3 | $280,700 | $243,200 | $192,100 | $190,500 | +47% | +28% | +1% | 47% | late-moving forecast |
 | R03 | 2026-Q1 | 3 | $240,700 | $213,500 | $171,400 | $163,600 | +47% | +30% | +5% | 42% | late-moving forecast |
 | R03 | 2026-Q2 | 3 | $664,800 | $548,300 | $437,800 | $411,200 | +62% | +33% | +6% | 55% | late-moving forecast |
 | R03 | 2026-Q3 | 3 | $315,800 | $264,600 | $211,700 | $221,400 | +43% | +20% | -4% | 47% | late-moving forecast |
-| R04 | 2025-Q4 | 3 | $197,500 | $203,500 | $199,400 | $199,300 | -1% | +2% | 0% | 3% |  |
-| R04 | 2026-Q1 | 3 | $48,800 | $47,500 | $47,800 | $52,300 | -7% | -9% | -9% | 2% |  |
-| R04 | 2026-Q2 | 3 | $40,400 | $40,200 | $40,900 | $41,200 | -2% | -2% | -1% | 2% |  |
-| R04 | 2026-Q3 | 3 | $12,200 | $12,400 | $12,600 | $12,500 | -2% | -1% | +1% | 3% |  |
-| R05 | 2025-Q4 | 3 | $381,900 | $391,100 | $393,400 | $286,600 | +33% | +36% | +37% | 4% |  |
-| R05 | 2026-Q1 | 3 | $562,600 | $566,500 | $569,500 | $413,800 | +36% | +37% | +38% | 2% |  |
-| R05 | 2026-Q2 | 3 | $19,900 | $20,100 | $20,000 | $15,500 | +28% | +30% | +29% | 1% |  |
-| R05 | 2026-Q3 | 3 | $405,500 | $411,200 | $410,200 | $314,800 | +29% | +31% | +30% | 2% |  |
-| R06 | 2025-Q4 | 3 | $407,900 | $401,600 | $409,200 | $441,800 | -8% | -9% | -7% | 2% |  |
-| R06 | 2026-Q1 | 3 | $31,500 | $32,900 | $31,800 | $33,100 | -5% | -1% | -4% | 4% |  |
-| R06 | 2026-Q2 | 3 | $247,800 | $260,700 | $254,100 | $235,800 | +5% | +11% | +8% | 5% |  |
-| R06 | 2026-Q3 | 3 | $228,600 | $231,700 | $228,700 | $223,000 | +3% | +4% | +3% | 1% |  |
-| R07 | 2025-Q4 | 3 | $695,800 | $672,400 | $675,900 | $690,200 | +1% | -3% | -2% | 3% |  |
-| R07 | 2026-Q1 | 3 | $300,400 | $302,300 | $301,100 | $309,500 | -3% | -2% | -3% | 1% |  |
-| R07 | 2026-Q2 | 3 | $296,100 | $279,700 | $288,000 | $269,100 | +10% | +4% | +7% | 6% |  |
-| R07 | 2026-Q3 | 3 | $254,100 | $248,900 | $248,400 | $273,200 | -7% | -9% | -9% | 2% |  |
-| R08 | 2025-Q4 | 3 | $66,300 | $67,200 | $64,200 | $69,100 | -4% | -3% | -7% | 4% |  |
-| R08 | 2026-Q1 | 3 | $233,000 | $238,600 | $228,100 | $216,900 | +7% | +10% | +5% | 5% |  |
-| R08 | 2026-Q2 | 3 | $770,200 | $749,300 | $742,400 | $806,700 | -5% | -7% | -8% | 3% |  |
-| R08 | 2026-Q3 | 3 | $359,000 | $364,500 | $360,600 | $387,400 | -7% | -6% | -7% | 1% |  |
+| R04 | 2025-Q4 | 3 | $197,500 | $203,500 | $199,400 | $199,300 | -1% | +2% | 0% | 3% | - |
+| R04 | 2026-Q1 | 3 | $48,800 | $47,500 | $47,800 | $52,300 | -7% | -9% | -9% | 2% | - |
+| R04 | 2026-Q2 | 3 | $40,400 | $40,200 | $40,900 | $41,200 | -2% | -2% | -1% | 2% | - |
+| R04 | 2026-Q3 | 3 | $12,200 | $12,400 | $12,600 | $12,500 | -2% | -1% | +1% | 3% | - |
+| R05 | 2025-Q4 | 3 | $381,900 | $391,100 | $393,400 | $286,600 | +33% | +36% | +37% | 4% | - |
+| R05 | 2026-Q1 | 3 | $562,600 | $566,500 | $569,500 | $413,800 | +36% | +37% | +38% | 2% | - |
+| R05 | 2026-Q2 | 3 | $19,900 | $20,100 | $20,000 | $15,500 | +28% | +30% | +29% | 1% | - |
+| R05 | 2026-Q3 | 3 | $405,500 | $411,200 | $410,200 | $314,800 | +29% | +31% | +30% | 2% | - |
+| R06 | 2025-Q4 | 3 | $407,900 | $401,600 | $409,200 | $441,800 | -8% | -9% | -7% | 2% | - |
+| R06 | 2026-Q1 | 3 | $31,500 | $32,900 | $31,800 | $33,100 | -5% | -1% | -4% | 4% | - |
+| R06 | 2026-Q2 | 3 | $247,800 | $260,700 | $254,100 | $235,800 | +5% | +11% | +8% | 5% | - |
+| R06 | 2026-Q3 | 3 | $228,600 | $231,700 | $228,700 | $223,000 | +3% | +4% | +3% | 1% | - |
+| R07 | 2025-Q4 | 3 | $695,800 | $672,400 | $675,900 | $690,200 | +1% | -3% | -2% | 3% | - |
+| R07 | 2026-Q1 | 3 | $300,400 | $302,300 | $301,100 | $309,500 | -3% | -2% | -3% | 1% | - |
+| R07 | 2026-Q2 | 3 | $296,100 | $279,700 | $288,000 | $269,100 | +10% | +4% | +7% | 6% | - |
+| R07 | 2026-Q3 | 3 | $254,100 | $248,900 | $248,400 | $273,200 | -7% | -9% | -9% | 2% | - |
+| R08 | 2025-Q4 | 3 | $66,300 | $67,200 | $64,200 | $69,100 | -4% | -3% | -7% | 4% | - |
+| R08 | 2026-Q1 | 3 | $233,000 | $238,600 | $228,100 | $216,900 | +7% | +10% | +5% | 5% | - |
+| R08 | 2026-Q2 | 3 | $770,200 | $749,300 | $742,400 | $806,700 | -5% | -7% | -8% | 3% | - |
+| R08 | 2026-Q3 | 3 | $359,000 | $364,500 | $360,600 | $387,400 | -7% | -6% | -7% | 1% | - |
 
 Late-moving forecast: R03. Their early calls were far from where they ended; ask what they learned late and whether it could have been known earlier.
 
@@ -291,8 +292,6 @@ Late-moving forecast: R03. Their early calls were far from where they ended; ask
 
 ## Recommendation candidates
 
-The agent turns these into the final recommendations (see SKILL.md).
-
 - **this week:** Apply a written commit test (authority to buy, confirmed timeline, mutual action plan started, purchase process understood, reason to buy now) and move commit deals that fail it to best case **(decision for you)**. Why: commit deals have closed at 72% over 145 deals, against a 90%+ expectation. Measure: commit close rate per quarter. Owner: sales leader. Effort: S.
 - **this week:** Give every open deal a dated next step agreed with the buyer, or close it lost. Why: 15 open deals ($548,700) have no next step. Measure: open deals without a dated next step. Owner: reps and managers. Effort: S.
 - **this week:** Fix or close open deals whose close date has passed. Why: 5 open deals have a close date before 2026-11-30. Measure: open deals with a past close date. Owner: reps. Effort: S.
@@ -302,5 +301,5 @@ The agent turns these into the final recommendations (see SKILL.md).
 - **this quarter:** Rewrite exit criteria for Demo scheduled, Proposal sent, Contract sent as things the buyer verifies **(decision for you)**. Why: these stages are named for what the seller did, so they move without the buyer moving. Measure: stage-to-stage conversion stability quarter to quarter. Owner: RevOps and sales leader. Effort: M.
 - **this quarter:** Scrub aged and pushed deals in weeks 2, 5 and 8 of each quarter. Why: 23 deals are at 2x their stage median or more and 8 were pushed 21+ days or out of the quarter. Measure: aged and pushed deal count at each scrub. Owner: RevOps. Effort: S.
 - **this quarter:** Replace the CRM's stage probabilities with the calibrated ones in stage_conversion.csv and recalibrate each quarter **(decision for you)**. Why: probabilities should come from many deals, not defaults or rep guesses. Measure: stage-weighted forecast error vs actual. Owner: RevOps. Effort: S.
-- **this quarter:** Build a second pipeline source alongside Inbound **(decision for you)**. Why: Inbound holds 83% of open pipeline (flag above 60%), so a dip in that one source moves every quarter's coverage. Measure: largest source's share of open pipeline. Owner: sales leader and marketing. Effort: M.
+- **this quarter:** Build a second pipeline source alongside Inbound **(decision for you)**. Why: Inbound holds 83% of all open pipeline (flag above 60%), so a dip in that one source moves every quarter's coverage. Measure: largest source's share of open pipeline. Owner: sales leader and marketing. Effort: M.
 - **this quarter:** Make a reason required whenever a close date moves later. Why: 69% of close-date pushes (811 of 1168) have no reason, so slippage can't be traced to a cause. Measure: share of pushes with a reason. Owner: RevOps. Effort: S.

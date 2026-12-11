@@ -8,7 +8,7 @@
 
 2026-Q3 bookings closed at $697k.
 
-The 2026-Q4 bookings target is $685k.
+The 2026-Q4 bookings target is $738k.
 
 Open pipeline closing in 2026-Q4 stands at $710k.
 

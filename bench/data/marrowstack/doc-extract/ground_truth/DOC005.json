@@ -1,0 +1,82 @@
+{
+  "account_id": "A00149",
+  "contract_id": "K000399",
+  "date_style": "long_us",
+  "deleted_values": [
+    {
+      "field": "price_uplift_cap",
+      "value": 7
+    }
+  ],
+  "document_id": "DOC005",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 62777808.17
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Stiamvam"
+    },
+    "discount": {
+      "page": 1,
+      "value": 14.3
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2024-09-30"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 73252985.03
+    },
+    "net_price": {
+      "page": 1,
+      "value": 62777808.17
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2022-09-02"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 45"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 5
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2022-10-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 125555616.34
+    }
+  },
+  "file": "documents/DOC005.docx",
+  "format": "docx",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "renewal_date"
+  ],
+  "title": "Order Form - Stiamvam"
+}

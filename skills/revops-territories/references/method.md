@@ -9,7 +9,7 @@ technique. "(excerpt)" means only a search excerpt was read. Every key below can
 **Percentages:** for every percentage key (`band_pct`, `disruption_accounts_pct`,
 `disruption_potential_pct`, `winrate_gap`, `retention_gap`, `fdr_q`, `expected_attainment`,
 `min_coverage`, `staff_share`, `named_share`, `named_flag_share`, `tier_shares`,
-`rep_attrition_pct`, `concentration_share`), a value of 1 or
+`rep_attrition_pct`, `concentration_share`, `quota_cover_min`), a value of 1 or
 more is a percentage and a value under 1 is a fraction.
 So 15 and 0.15 both mean 15%, 105 means 105%, and **1 means 1%** (write 100% as 100). The report
 prints how it read `expected_attainment`.
@@ -181,12 +181,42 @@ rules of engagement).
 Without activity or call-time data the skill can't measure workload as Zoltners and Lorimer did.
 Every report says so.
 
+**House or catch-all owners** [pack default]. A CEO, founder or "house" user often owns whatever no
+rep was given. Balanced like a rep, that book sets the peer mean and drains into moves. An active
+owner is flagged as a likely house or catch-all owner (`house_account = likely` in the scorecard, and
+in the report and `balance.house_owners`) when all of these hold:
+- no quota and no roster segment (an owner missing from the roster has neither);
+- the largest book in their peer group, by companies or by the balance metric;
+- at least one other rep in the group has a quota or a segment, so a run with no roster, or a roster
+  with neither column, flags nobody.
+
+With `exclude_house_owners` true (the default), flagged owners are left out of the peer-group mean,
+CV, verdict, fair share, the off-segment suggested rep and balance moves (as donor and recipient).
+Their own `potential_vs_peer_mean` and `in_band` are read against the other reps' mean, so a
+catch-all book shows how far it sits from a real rep's book. Roll-ups and off-segment `review`
+rows still apply to their companies. Ordinary reps keep the same `in_band` rule; only the mean they
+are compared with no longer includes the house book. Set `exclude_house_owners` to false to
+balance flagged owners like any rep (they stay flagged).
+
+**Currency.** Amounts are summed as written, never converted. The run's currency comes from, in
+order: `--currency` (or config `currency`), else the one currency that a `currency` column or the
+signs and codes on amount cells (pipeline, ARR, potential, revenue, quota, OTE, deal amount) state:
+`CA$`, `€`, `£`, `CAD 545,400`, `1200 EUR`. A bare `$` names no country, so it states no currency.
+Printing follows the pack convention (the pipeline-forecast skill's): `$`, `€` and `£` as signs,
+any other currency as its ISO code before the figure ("CAD 545,400"). When the files state two or
+more currencies the report prints no sign and says once that totals mix currencies; fixed
+thresholds such as the large-customer ARR are then written as "50,000 (in the data's currency)".
+With no currency stated, amounts keep the `$` and the report says no currency was stated.
+`territories_summary.json` carries `currency` (the ISO code, or null) and `currency_check`
+(`code`, `source`, `found`, `mixed`, `conflict`).
+
 ## 5. Moves
 
 1. **Roll-up first.** A subsidiary owned by a different rep moves to the parent's rep. If it has
    an open deal (or is locked in the file), it is **held** until the deal closes.
 2. **Locks.** A company never moves if any account in it has open pipeline or is locked (a
-   `locked` column or `--locks` file), or if it is a large customer (ARR $50K+) with high
+   `locked` column or `--locks` file), or if it is a large customer (ARR of 50,000 or more, in the
+   run's currency, `large_arr`) with high
    engagement. Clay keeps accounts with an open opportunity out of *new* books [company]; the pack
    applies the same rule to reassignment, which is an adaptation.
 3. **Balance moves**, per peer group, on the same account-level books as the scorecard (a
@@ -200,11 +230,14 @@ Every report says so.
      move goes from above the mean to below it, so the spread never rises.
    - Repeat until every rep is in the band, CV ≤ 0.25 and max/min ≤ 1.5.
    - Or stop when the disruption budget runs out: 10% of the group's companies or 10% of its
-     potential [pack default]. The report gives the stop reason per group.
+     potential [pack default]. The budget is a cap counted in whole companies (10% of 19 companies
+     allows 1), so the stop reason states what actually moved: "1 of 19 companies moved (5.3%);
+     one more would pass the 10% cap on companies", or the share of the group's potential moved.
    - With `balance_on: pipeline`, accounts with open pipeline are still locked, so only companies
      without pipeline can move. The report says so.
    - Roll-ups run first and can raise the spread; the report notes when they did.
-4. **Handover note** on every moved company with ARR of $50K+. Zoltners and Lorimer found sales
+4. **Handover note** on every moved company with ARR at or above `large_arr` (50,000 in the run's
+   currency). Zoltners and Lorimer found sales
    to reassigned large accounts fell about 20%, while accounts under $50K a year, and large ones
    with a relationship-transition programme, showed no loss [research]. Their $50K was annual
    sales in a 2000 field-sales study; using it as an ARR cut-off is an adaptation.
@@ -249,7 +282,16 @@ attrition, never a benchmark):
   gap needs; when the target is covered, a separate candidate says to plan the backfills.
 - At 0 the report prints "no attrition assumed".
 
-**Quota assigned vs target** = sum of active reps' quotas ÷ target, shown, not tested.
+**Quota assigned vs target** = sum of active reps' quotas ÷ target.
+- Under `quota_cover_min` (0.8, [pack default]) the capacity section leads with "quotas cover only
+  N x of target: set or raise quotas before hiring", and `capacity.quota_shortfall` is true.
+  Capacity is quota × attainment, so a gap there is mostly quota no rep carries; the hire counts are
+  shown as what closes the gap "if quotas stay as they are", and the hiring candidate becomes
+  "Set or raise quotas to cover the target before deciding on hires".
+- A hire count above `max_hire_multiple` (3, [pack default]) × the active team is flagged
+  (`exceeds_team_multiple` on that line, `capacity.max_plausible_hires`) and marked "not a plan":
+  no team absorbs that many hires in a year. Such counts stay in `capacity.hires` for the
+  arithmetic but are never put forward as a recommendation.
 
 Bridge Group's 48% of reps at quota is shown as a reference, never used as a default.
 
@@ -268,7 +310,9 @@ Bridge Group's 48% of reps at quota is shown as a reference, never used as a def
 | Assign unowned companies | any company without an owner (rule: none unowned for more than a week, Mostly Metrics [practitioner]) |
 | Specialise within a group | a secondary dimension was found (section 3) |
 | Named tier | top 5% hold 25%+ of potential |
-| Hire | capacity gap above zero (hiring lines include backfills) |
+| Hire | capacity gap above zero and quotas cover at least `quota_cover_min` of target (hiring lines include backfills; options above `max_hire_multiple` × the team are not proposed) |
+| Set or raise quotas first | capacity gap above zero and quotas cover under `quota_cover_min` of target |
+| Confirm a house owner (decision) | an owner flagged as a likely house or catch-all owner (section 4) |
 | Plan backfills | attrition input above 0 and the target is covered |
 | Named-account owner or co-owner | a book where one company holds more than 40% of its potential |
 | Off-segment clean-up | any company listed in `moves.csv` as an off-segment `review` row with a suggested rep |
@@ -286,7 +330,8 @@ At most 3 are "this week"; the rest move to "this quarter" [pack rule from the s
 `min_group_deals`, `min_group_won`, `winrate_gap`, `retention_gap`, `size_ratio`, `cycle_ratio`,
 `fdr_q`, `permutations`, `permutation_cap`, `stop_hits`, `seed`, `named_min_companies`,
 `ramp_months`, `expected_attainment`, `target`, `rep_attrition_pct`, `concentration_share`,
-`quota_ote_range`, `small_sample`.
+`quota_ote_range`, `small_sample`, `currency` (ISO code; `--currency` wins), `quota_cover_min`,
+`max_hire_multiple`, `exclude_house_owners`.
 
 ## CSV formula safety
 

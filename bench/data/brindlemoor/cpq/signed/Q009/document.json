@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Nyrkford SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Juno Feisssouv",
+      "email": "juno.feisssouv@nyrkford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zara Jaevni",
+      "email": "zara.jaevni@brindlemoor.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "ffc3f2ba2dc1a05ddae1743d613662efc5eb3a5da3cedfc08ebdae85cf4f4c8f",
+    "document.html": "01d048d6063a910ccd72c2b20667db188ae74fc6cf0065ed60ef0175eddce898",
+    "document.pdf": "064048a2d60db4954108e4a17a95be8873570df6346f598e22ca8573c4bcaa7e"
+  },
+  "replaced_characters": []
+}

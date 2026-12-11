@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BRIN-Q001",
+      "quote_sha256": "7f8b4538c9ec4945f5f8302360274bcbd2683e46170e9764a0051c6995f8f8bc",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Wyn Paenzi",
+          "email": "wyn.paenzi@cuvfield.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Zara Jaevni",
+          "email": "zara.jaevni@brindlemoor.example"
+        }
+      ],
+      "document_sha256": "a41a533a21d4ff7a1e98c98f0567c5d245dc7a53eb3cbc90875e8e4791e6512b",
+      "manifest_sha256": "3b3084ee90e748e60f3e26b471fa8ff81fd1f655f7af94a3b27b64d05ba81487",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "9270a39a1a132370e371d83b7a4c1bfff52c7b04109e8b2cec76b8f5046715c9"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Wyn Paenzi",
+      "email": "wyn.paenzi@cuvfield.example",
+      "signature_text": "Wyn Paenzi",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "a41a533a21d4ff7a1e98c98f0567c5d245dc7a53eb3cbc90875e8e4791e6512b",
+      "manifest_sha256": "3b3084ee90e748e60f3e26b471fa8ff81fd1f655f7af94a3b27b64d05ba81487",
+      "prev_hash": "9270a39a1a132370e371d83b7a4c1bfff52c7b04109e8b2cec76b8f5046715c9",
+      "hash": "b929f76138168010e676b5d83558088dd9181e660dbf24ce8b45781c5c0fc260"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Zara Jaevni",
+      "email": "zara.jaevni@brindlemoor.example",
+      "signature_text": "Zara Jaevni",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a41a533a21d4ff7a1e98c98f0567c5d245dc7a53eb3cbc90875e8e4791e6512b",
+      "manifest_sha256": "3b3084ee90e748e60f3e26b471fa8ff81fd1f655f7af94a3b27b64d05ba81487",
+      "prev_hash": "b929f76138168010e676b5d83558088dd9181e660dbf24ce8b45781c5c0fc260",
+      "hash": "06438bf03f64978a43da0d6070b8d62ca5489f3c90b550a9b27f4c08bced1c14"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a41a533a21d4ff7a1e98c98f0567c5d245dc7a53eb3cbc90875e8e4791e6512b",
+      "manifest_sha256": "3b3084ee90e748e60f3e26b471fa8ff81fd1f655f7af94a3b27b64d05ba81487",
+      "prev_hash": "06438bf03f64978a43da0d6070b8d62ca5489f3c90b550a9b27f4c08bced1c14",
+      "hash": "6c95d064d3cba779dc3438e84806cf4e009cf3bb7a63fd989a0d4c2a48e58122"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7b3ca51a84fe676c1da7eb75c4e4a92297126a376d782ea0f9cf5bdcc1876e60",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a41a533a21d4ff7a1e98c98f0567c5d245dc7a53eb3cbc90875e8e4791e6512b",
+      "manifest_sha256": "3b3084ee90e748e60f3e26b471fa8ff81fd1f655f7af94a3b27b64d05ba81487",
+      "prev_hash": "6c95d064d3cba779dc3438e84806cf4e009cf3bb7a63fd989a0d4c2a48e58122",
+      "hash": "383a8475273c5d915ed9452aa68f217229b662f8e2d44eea92ee2d59f71991f4"
+    }
+  ]
+}

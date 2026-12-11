@@ -8,7 +8,7 @@
 
 2026-Q3 bookings closed at €4.89M.
 
-The 2026-Q4 bookings target is €2.92M.
+The 2026-Q4 bookings target is €2.98M.
 
 Open pipeline closing in 2026-Q4 stands at €3.04M.
 

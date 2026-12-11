@@ -1,0 +1,27 @@
+{
+  "columns": {
+    "Opportunity Owner:": "owner",
+    "Parent Account ID:": "parent_id"
+  },
+  "free_mail_domains": [
+    "gmail.com",
+    "outlook.com",
+    "yahoo.com"
+  ],
+  "stage_order": [
+    "Discovery",
+    "Qualified",
+    "Solution",
+    "Proposal",
+    "Negotiation"
+  ],
+  "stage_values": {
+    "Closed Lost": "lost",
+    "Closed Won": "won",
+    "Discovery": "open",
+    "Negotiation": "open",
+    "Proposal": "open",
+    "Qualified": "open",
+    "Solution": "open"
+  }
+}

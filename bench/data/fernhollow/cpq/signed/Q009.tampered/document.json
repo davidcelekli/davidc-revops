@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Sessmark",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Lark Dirkdrand",
+      "email": "lark.dirkdrand@sessmark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ivo Stawoth",
+      "email": "ivo.stawoth@fernhollow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "05877677bcf4b3f5b5dc63e3581940196fed5e5f8ded5a3b20402d07dad92978",
+    "document.html": "e0a197227cb4186ffd182a0cb3758085afe0319a2962bf7041e498af705e8744",
+    "document.pdf": "991e2e31558b2c18f3867806a843b2aba1dd41b7de10190acc2eb8d027adf515"
+  },
+  "replaced_characters": []
+}

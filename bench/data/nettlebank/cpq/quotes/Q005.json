@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "44 Example Road",
+    "billing_contact": "Yves Wirntria",
+    "billing_email": "ap@moulgria.example",
+    "company_number": "CN-82946",
+    "name": "Moulgria Ltd",
+    "phone": "555-0167",
+    "po_number": "PO-6056",
+    "registered_address": "3 Example Road",
+    "tax_id": "EX-TAX-872096"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "23",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Moulgria Ltd",
+  "signatories": [
+    {
+      "email": "yves.wirntria@moulgria.example",
+      "name": "Yves Wirntria",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hollis.guvound@nettlebank.example",
+      "name": "Hollis Guvound",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "IN",
+    "entities_covered": "Moulgria Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NETT-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Nettlebank Data Inc.",
+    "seller_name": "Nettlebank Data",
+    "use_case": "Operations for Moulgria Ltd"
+  }
+}

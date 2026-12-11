@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VEXA-Q004",
+      "quote_sha256": "594ed4f7cfe3d737c3fb15bf3e72442a67b90a36bc331672db6baf929fc54107",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Kit Stossty",
+          "email": "kit.stossty@jethnaelt.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Inès Grymeisk",
+          "email": "ines.grymeisk@vexarbor.example"
+        }
+      ],
+      "document_sha256": "e3dcdaff8fdb10cd08356496fa33cbdb7f9b423d6d9772231257061630e3460d",
+      "manifest_sha256": "7937081122bf98b8db478ddf8cc591bb51fa2a2224d65cfda0e0a3f95fdda006",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "49ae04eb7002cb6be99d8d517e0e8bbb6300943a89447c22fc89d24b47764082"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Kit Stossty",
+      "email": "kit.stossty@jethnaelt.example",
+      "signature_text": "Kit Stossty",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "e3dcdaff8fdb10cd08356496fa33cbdb7f9b423d6d9772231257061630e3460d",
+      "manifest_sha256": "7937081122bf98b8db478ddf8cc591bb51fa2a2224d65cfda0e0a3f95fdda006",
+      "prev_hash": "49ae04eb7002cb6be99d8d517e0e8bbb6300943a89447c22fc89d24b47764082",
+      "hash": "b3531154310b49aa172544112e23ac197f0a6641cc22d5bd89f2852e6bb8ecc6"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Inès Grymeisk",
+      "email": "ines.grymeisk@vexarbor.example",
+      "signature_text": "Inès Grymeisk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e3dcdaff8fdb10cd08356496fa33cbdb7f9b423d6d9772231257061630e3460d",
+      "manifest_sha256": "7937081122bf98b8db478ddf8cc591bb51fa2a2224d65cfda0e0a3f95fdda006",
+      "prev_hash": "b3531154310b49aa172544112e23ac197f0a6641cc22d5bd89f2852e6bb8ecc6",
+      "hash": "5c858fe0d0a552a5688315cfeb12167059345402003d79b0ec28316c2f0d1f68"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e3dcdaff8fdb10cd08356496fa33cbdb7f9b423d6d9772231257061630e3460d",
+      "manifest_sha256": "7937081122bf98b8db478ddf8cc591bb51fa2a2224d65cfda0e0a3f95fdda006",
+      "prev_hash": "5c858fe0d0a552a5688315cfeb12167059345402003d79b0ec28316c2f0d1f68",
+      "hash": "717aeba36b84e61f820f9aa772d319a69ff89bf37ae6fb156f96c14831bfa984"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "2caaa42005d6dac8bc87c119e129b97894ecbc566d8ce4e632b6f5fbd3253bf9",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e3dcdaff8fdb10cd08356496fa33cbdb7f9b423d6d9772231257061630e3460d",
+      "manifest_sha256": "7937081122bf98b8db478ddf8cc591bb51fa2a2224d65cfda0e0a3f95fdda006",
+      "prev_hash": "717aeba36b84e61f820f9aa772d319a69ff89bf37ae6fb156f96c14831bfa984",
+      "hash": "9a24437bb7c3dfd35f3d001c989d6d5f491af8ad1749db2703a488a824a94391"
+    }
+  ]
+}

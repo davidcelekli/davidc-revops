@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-IVOR-Q003",
+      "quote_sha256": "be696121d5e718f2a49b14fd53bc3f54c284c2e975fa3b7eb39f51d1e78e9dab",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Vale Grouvolt",
+          "email": "vale.grouvolt@durkwour.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Hollis Jiassje",
+          "email": "hollis.jiassje@ivorypike.example"
+        }
+      ],
+      "document_sha256": "276a105669349705c3586d79ed5b7118475d0e42139bd5bd209f334b2ae1aaa3",
+      "manifest_sha256": "a552f3292f7a3c202b16f0508c6bc66d116b325530eb0f153082ef207e5da199",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "18f5d0230c7c50ea975d2af2df7f93b552fd3451dd86a8dda9dea1f227c06d59"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Vale Grouvolt",
+      "email": "vale.grouvolt@durkwour.example",
+      "signature_text": "Vale Grouvolt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "276a105669349705c3586d79ed5b7118475d0e42139bd5bd209f334b2ae1aaa3",
+      "manifest_sha256": "a552f3292f7a3c202b16f0508c6bc66d116b325530eb0f153082ef207e5da199",
+      "prev_hash": "18f5d0230c7c50ea975d2af2df7f93b552fd3451dd86a8dda9dea1f227c06d59",
+      "hash": "66b0864c120342a57369fd767511d68c0c0389df292dac42fe19e9f1fd38a320"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Hollis Jiassje",
+      "email": "hollis.jiassje@ivorypike.example",
+      "signature_text": "Hollis Jiassje",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "276a105669349705c3586d79ed5b7118475d0e42139bd5bd209f334b2ae1aaa3",
+      "manifest_sha256": "a552f3292f7a3c202b16f0508c6bc66d116b325530eb0f153082ef207e5da199",
+      "prev_hash": "66b0864c120342a57369fd767511d68c0c0389df292dac42fe19e9f1fd38a320",
+      "hash": "b6bc5d132420053186faa45a5c2de323f95d9ae08b4473318cf4aa1f929ee767"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "276a105669349705c3586d79ed5b7118475d0e42139bd5bd209f334b2ae1aaa3",
+      "manifest_sha256": "a552f3292f7a3c202b16f0508c6bc66d116b325530eb0f153082ef207e5da199",
+      "prev_hash": "b6bc5d132420053186faa45a5c2de323f95d9ae08b4473318cf4aa1f929ee767",
+      "hash": "0b5b6bb028184e8fd5adcfda01bd5d3c4bc835ea388dc65068b3cacb29cef624"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ae15110571a9562c86b2d996286cb0cc8ad2cf775e3a10432b6bfdadf569a3be",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "276a105669349705c3586d79ed5b7118475d0e42139bd5bd209f334b2ae1aaa3",
+      "manifest_sha256": "a552f3292f7a3c202b16f0508c6bc66d116b325530eb0f153082ef207e5da199",
+      "prev_hash": "0b5b6bb028184e8fd5adcfda01bd5d3c4bc835ea388dc65068b3cacb29cef624",
+      "hash": "e24ee91f3b48f03761d67564934af0b96153e12db51066f07bcc816c6b171727"
+    }
+  ]
+}

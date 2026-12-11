@@ -66,12 +66,24 @@
       4,
       5
     ],
-    "small_sample": 30
+    "small_sample": 30,
+    "currency": null,
+    "quota_cover_min": 0.8,
+    "max_hire_multiple": 3,
+    "exclude_house_owners": true
   },
   "segment_by": [
     "size_band"
   ],
   "balance_on": "potential",
+  "currency": null,
+  "currency_check": {
+    "code": null,
+    "source": "not stated",
+    "found": [],
+    "mixed": false,
+    "conflict": []
+  },
   "data": {
     "rows": 569,
     "accounts": 563,
@@ -5233,7 +5245,9 @@
       "Enterprise": "thresholds met",
       "Mid-market": "thresholds met",
       "Startups": "thresholds met"
-    }
+    },
+    "house_owners": [],
+    "house_owners_excluded": false
   },
   "moves": {
     "balance": 8,
@@ -5379,35 +5393,41 @@
     "quota_to_ote": 4.62,
     "median_quota": 1200000.0,
     "quota_to_target": 1.05,
+    "quota_shortfall": false,
     "gap": 570350.0,
+    "max_plausible_hires": 66,
     "hires": [
       {
         "start": "beginning of the plan year",
         "contribution_each": 834190.0,
         "hires_for_gap": 1,
         "backfills": 0,
-        "hires_needed": 1
+        "hires_needed": 1,
+        "exceeds_team_multiple": false
       },
       {
         "start": "beginning of Q2",
         "contribution_each": 553112.0,
         "hires_for_gap": 2,
         "backfills": 0,
-        "hires_needed": 2
+        "hires_needed": 2,
+        "exceeds_team_multiple": false
       },
       {
         "start": "beginning of Q3",
         "contribution_each": 273029.0,
         "hires_for_gap": 3,
         "backfills": 0,
-        "hires_needed": 3
+        "hires_needed": 3,
+        "exceeds_team_multiple": false
       },
       {
         "start": "beginning of Q4",
         "contribution_each": 69128.0,
         "hires_for_gap": 9,
         "backfills": 0,
-        "hires_needed": 9
+        "hires_needed": 9,
+        "exceeds_team_multiple": false
       }
     ],
     "status": "gap"

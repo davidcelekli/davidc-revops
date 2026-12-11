@@ -26,7 +26,7 @@ Keys left out keep their defaults. Other keys: `segment_min_n`, `median_min_n`,
 `audit_missing_share`, `scrub_trigger`, `seller_activity_words`, `lost_stage_words`,
 `decision_maker_words`, `risk_points`, `source_min_n`, `source_concentration`,
 `push_reason_missing_flag`, `call_swing_flag`, `call_swing_min_calls`, `small_sample_n`,
-`path_window`, `simulation_runs`, `simulation_seed`, `tracking_signal_flag`. A value out of
+`path_window`, `simulation_runs`, `simulation_seed`, `tracking_signal_flag`, `loss_reason_min_count`. A value out of
 range (for example `history_quarters` of 0, or a fraction above 1) stops the run with a JSON
 error naming the key.
 
@@ -137,11 +137,18 @@ decision"; otherwise "(blank)". With a `competitor` column (`competitor`, `lost_
 | Rows | Columns |
 |---|---|
 | `group_by` = all | count, amount, share of all losses ("N of M"), share of lost amount |
-| `group_by` = segment, source, owner | the reason's share of that group's losses ("N of M") vs its pooled share in every other group ("N of M"); `differential` = the first minus the second; two-proportion p-value; `small_sample` when the group has under 30 losses |
+| `group_by` = segment, source, owner | the reason's share of that group's losses ("N of M") vs its pooled share in every other group ("N of M"); `differential` = the first minus the second; two-proportion p-value; `small_sample` when the group has under 30 losses; `tested` and `stands_out` (below) |
 
-The report lists up to 5 group rows with a positive differential, p < `alpha` and 30+ losses in the
-group, as questions to look into. The differential share idea is from whale-skill's seed scout
-(MIT); the thresholds are [pack default].
+A group row is **tested** only when the group and the rest each have 30+ losses (`small_sample_n`) and
+the group has 5+ deals with that reason (`loss_reason_min_count`) [pack default]: a reason on 1 or 2
+deals can give a tiny p-value against a rest where it never appears, and that is noise. With hundreds
+of group-and-reason rows, some pass p < 0.05 by chance, so the threshold is **Bonferroni-corrected**:
+a tested row **stands out** when its differential is positive and p < `alpha` / (number of tested
+rows), the same correction revops-deal-journeys applies to stage conversion by group [research,
+standard; threshold pack default]. The summary's `loss_reason_tests` holds the number of tests, the
+corrected threshold and the minimum counts, and the report states them. The report lists up to 5
+rows that stand out, as questions to look into. The differential share idea is from whale-skill's
+seed scout (MIT).
 
 ## Won vs lost stage paths
 
@@ -156,6 +163,9 @@ group, as questions to look into. The differential share idea is from whale-skil
   group is under 30.
 - Read it as "associated with winning". Paths that follow the funnel in order give differences near
   zero; skipped stages, moves back and unusual orders are what it finds.
+- The report table leaves out moves that won and lost deals made at the same rate (under half a
+  point apart), says how many it left out (`stage_path_diff.meta.no_difference` in the summary), and
+  says so in one line when no move differs. The CSV keeps every move.
 
 Ideas from retentioneering-tools' converted-vs-dropped and micro-journey recipes (Apache-2.0).
 Without stage history: "not assessed".
@@ -209,12 +219,16 @@ check (Apache-2.0).
 ## Coverage
 
 ```
-total coverage   = open pipeline closing in the quarter / target
+open coverage        = open pipeline closing in the quarter / target   (summary key: total)
+won + open coverage  = (won so far + open pipeline closing in the quarter) / target   (won_plus_open)
 to-go coverage   = open pipeline closing in the quarter / (target - won so far)
 target coverage  = 1 / own conversion
 gap              = target coverage x (target - won so far) - open pipeline
 ```
 
+- Open coverage leaves out what has already closed won, so late in a quarter it looks thin even when
+  the target is nearly met; won + open coverage shows the whole picture. The summary keeps the old
+  key `total` for open coverage, so dashboards and other readers don't change.
 - To-go coverage, and the advice to track its trend: Kellogg [practitioner].
 - Own conversion is the week-3 pipeline conversion when snapshots exist: bookings in the quarter
   / pipeline in the first snapshot taken on days 14-20 of the quarter (`week3_days`), averaged over
@@ -237,8 +251,8 @@ Needs a `source` column (and a `segment` column for the segment rows); without i
 | Check | Default | Source |
 |---|---|---|
 | Win rate by source | the used win rate (by count and value) per source over the history window, with n; under 10 closed deals (`source_min_n`) shown as "too few" | [pack default] |
-| Open pipeline and coverage by source and by segment | per quarter: open pipeline, share, and coverage = that group's open pipeline / the quarter's target, so the rows sum to total coverage | [pack default] |
-| One source carries the pipeline | one source above 60% of all open pipeline (`source_concentration`) adds a "this quarter" recommendation | [pack default] |
+| Open pipeline and coverage by source and by segment | per quarter: open pipeline, share, and coverage = that group's open pipeline / the quarter's target, so the rows sum to open coverage | [pack default] |
+| One source carries the pipeline | one source above 60% of all open pipeline, every close date (`source_concentration`; JSON `by_source.concentrated`) adds a "this quarter" recommendation. The report line names that scope and the largest source; each quarter shown whose open pipeline has one source above 60% gets its own line (JSON `by_source.concentrated_quarters`), with no recommendation | [pack default] |
 
 Sources differ in deal size, segment and cycle, so the report presents a gap in win rate as a
 question, not a ranking. No external coverage-by-source or funnel benchmark is used.
@@ -316,6 +330,12 @@ same-period rule follows Fullcast's documentation [vendor].
 - **Stage probability wording:** the basis line names its source: the stage's historical win
   probability from stage history, or the median CRM probability column value (not calibrated).
 - **Gap drivers:** open Commit deals ranked by amount x (1 - stage win probability).
+- **Call below closed won:** a call can't be lower than bookings already in. When the summed rep call
+  for the current quarter is below won to date, `forecast.current.call_below_won` is true, with
+  `call_below_won_detail` = {call, won_to_date, short_by}, and the report warns that the call is
+  stale or wrong (not merely below the model). Each rep whose latest call is below their own won this
+  quarter is listed in `reps_call_below_won` (owner, call, won, short_by) and in the report. Without a
+  call, `call_below_won` is null; the next quarter has no call, so it is null there [pack default].
 - **Simulated range (fifth method):** 10,000 runs (`simulation_runs`) of a seeded Python `random`
   generator (`simulation_seed` 7), both [pack default]. In each run every open deal closing in the
   period wins with its stage's historical win probability (from stage history), else its category's
@@ -328,6 +348,9 @@ same-period rule follows Fullcast's documentation [vendor].
   back-test of past quarters yet, and the report says so. Monte Carlo idea from agency-agents'
   sales-pipeline-analyst and retentioneering-tools' what-if recipe (validate against observed outcomes
   before trusting).
+- **P10 above best case:** for every quarter where the simulated P10 is above the best-case roll-up,
+  `simulation.p10_above_best_case` is true and the report warns in that quarter's section: either reps
+  are leaving winnable deals out of best case, or the historical rates run high for these deals.
 - Back-test on quarters not used to calibrate before trusting any method.
 
 ## Commit quality
@@ -389,7 +412,10 @@ TS    = sum of errors / mean absolute error
 
 Flagged when |TS| > 4 (`tracking_signal_flag`) [pack default; the ±4 band is common in demand
 planning, an idea from ECC's inventory-demand-planning skill]. |TS| can't exceed the number of
-quarters, so a flag needs 5+. It is shown next to the bias verdict and doesn't change it.
+quarters, so a flag needs 5+. When it is flagged and the bias test above did not flag the rep, the
+verdict says so, so the two never disagree: "within the bias limit; calls run persistently low
+(tracking signal)" (or "high"). `tracking_direction` is "over", "under" or null. `over_optimistic` and
+`under_calling` still come only from the bias test.
 
 ## Call trajectory
 
@@ -397,6 +423,10 @@ With dated forecast calls, for each rep and completed quarter: the first, middle
 each as (call - result) / result, and the swing = (largest call - smallest call) / result. A rep
 with 3+ calls in a quarter (`call_swing_min_calls`) and a swing above 25% (`call_swing_flag`) is
 flagged "late-moving forecast" [pack default]. Accuracy and bias still use only the latest call.
+Every rep-quarter is in `call_trajectory.csv` (owner, period, calls, first, mid, latest, actual,
+first_vs_actual, mid_vs_actual, latest_vs_actual, swing, late_moving) and in the summary's
+`call_trajectory`. The report gives it its own section, "Forecast calls through the quarter", leaves
+out rep-quarters where every call and the result are 0 (and counts them), and shows at most 40 rows.
 
 ## Spreadsheet safety
 

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-WREN-Q009",
+      "quote_sha256": "89f00c3eed4ec4f7bb05fb4f1e8d746e4208187e41028bb592c8be394ae6bebc",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Nell Draernjon",
+          "email": "nell.draernjon@brourncraft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Nyla Theisou",
+          "email": "nyla.theisou@wrenhalt.example"
+        }
+      ],
+      "document_sha256": "11e210d4320d827d974097db4afad7eeb255f5637d74142bab113132a4a3d3c1",
+      "manifest_sha256": "6bc9e9326f4732a7302f1e86d8f5657678db2e6e8211af32a8a8041376b9db1a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "84b57b91ba3f5411f675405160a07034a85565d0187f4eb92ec3c9beddb2ef49"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Nell Draernjon",
+      "email": "nell.draernjon@brourncraft.example",
+      "signature_text": "Nell Draernjon",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "11e210d4320d827d974097db4afad7eeb255f5637d74142bab113132a4a3d3c1",
+      "manifest_sha256": "6bc9e9326f4732a7302f1e86d8f5657678db2e6e8211af32a8a8041376b9db1a",
+      "prev_hash": "84b57b91ba3f5411f675405160a07034a85565d0187f4eb92ec3c9beddb2ef49",
+      "hash": "1c2c79dc2528769b67618643e6f72f3987ed00aa7e31102882c253780fb3e325"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Nyla Theisou",
+      "email": "nyla.theisou@wrenhalt.example",
+      "signature_text": "Nyla Theisou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "11e210d4320d827d974097db4afad7eeb255f5637d74142bab113132a4a3d3c1",
+      "manifest_sha256": "6bc9e9326f4732a7302f1e86d8f5657678db2e6e8211af32a8a8041376b9db1a",
+      "prev_hash": "1c2c79dc2528769b67618643e6f72f3987ed00aa7e31102882c253780fb3e325",
+      "hash": "c6423af72be58dd535b016dc0a11e19b5feed288d5eebe52590a460d530e0886"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "11e210d4320d827d974097db4afad7eeb255f5637d74142bab113132a4a3d3c1",
+      "manifest_sha256": "6bc9e9326f4732a7302f1e86d8f5657678db2e6e8211af32a8a8041376b9db1a",
+      "prev_hash": "c6423af72be58dd535b016dc0a11e19b5feed288d5eebe52590a460d530e0886",
+      "hash": "1220006a9cbbf4e2a4e9c89b6b252a9f8eb0ec14d881cd6a8cf54e159a77b3a5"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ca0173d87d246eab6f0c9f88cb7bb5de7182f621b97eb139aecdfadd19cdded9",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "11e210d4320d827d974097db4afad7eeb255f5637d74142bab113132a4a3d3c1",
+      "manifest_sha256": "6bc9e9326f4732a7302f1e86d8f5657678db2e6e8211af32a8a8041376b9db1a",
+      "prev_hash": "1220006a9cbbf4e2a4e9c89b6b252a9f8eb0ec14d881cd6a8cf54e159a77b3a5",
+      "hash": "737a3b704085cdbf7265409293f0423b64c6d1c9eb0245b4cabb8d1e15c60c41"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Forecast methods, range, point estimate and simulated percentiles match forecast.csv and pipeline_summary.json.",
+   "quote": "Point estimate: **CAD 696,566**, the median of 3 model method(s)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Every amount is shown as CAD, from the currency column.",
+   "quote": "Amounts are in CAD (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Column definitions match the values, for example velocity 17 x 55,229 x 0.557 / 61.5 = about 8,499.",
+   "quote": "Velocity = open deals x average won deal x win rate / median cycle days."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No SKILL.md notes, agent instructions or placeholders.",
+   "quote": "## Weekly review agenda"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Risk totals (12 deals, CAD 651,572), aging counts and the waterfall agree with their tables and with deal_risks.csv.",
+   "quote": "12 open deals (CAD 651,572) have at least one risk reason."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The rep call is below bookings already won, and the report flags it.",
+   "quote": "The rep call (CAD 411,705) is below what has already closed won this quarter (CAD 595,006)."
+  }
+ ]
+}

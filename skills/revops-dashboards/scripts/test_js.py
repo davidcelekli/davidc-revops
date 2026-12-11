@@ -56,6 +56,23 @@ class NodeChecks(unittest.TestCase):
         p = subprocess.run([NODE, "--check", JS], capture_output=True, text=True)
         self.assertEqual(p.returncode, 0, p.stderr)
 
+    def test_journey_milestone_hover_uses_the_prepared_deal_gap(self):
+        script = """
+const api = require(%s); let buf=""; process.stdin.on("data", d => buf += d);
+process.stdin.on("end", () => { const ms = JSON.parse(buf);
+  process.stdout.write(JSON.stringify([0, 1, 2].map(i => api.milestoneSince(ms, i)))); });""" % json.dumps(JS)
+        ms = [{"kind": "first_touch", "date": "2026-01-02", "label": "First touch"},
+              {"kind": "closed_won", "date": "2026-01-14", "label": "Closed won"},
+              {"kind": "expansion", "date": "2026-04-14", "label": "Expansion", "deal": "E1",
+               "since": "90 days after closed won (N1), a different deal from this one (E1)",
+               "deal_gap": "E1 took 31 days from its opening (2026-03-14) to its close"}]
+        got = node(script, ms)
+        self.assertEqual(got[0], {"since": "the first milestone", "dealGap": None, "deal": None})
+        self.assertEqual(got[1], {"since": "12 days after first touch", "dealGap": None, "deal": None})
+        self.assertEqual(got[2]["since"], ms[2]["since"])
+        self.assertEqual(got[2]["dealGap"], ms[2]["deal_gap"])
+        self.assertEqual(got[2]["deal"], "E1")
+
     def test_format_cases_match_python(self):
         with open(os.path.join(HERE, "fixtures", "format_cases.json"), encoding="utf-8") as fh:
             cases = json.load(fh)

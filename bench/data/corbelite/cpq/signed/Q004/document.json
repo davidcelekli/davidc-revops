@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Remridge",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Mael Shotreisk",
+      "email": "mael.shotreisk@remridge.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dov Brouxjox",
+      "email": "dov.brouxjox@corbelite.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "8ff1675c47f1c1ec38cb63adb0072f61fdecc1103e79175a1f3968f448d848bc",
+    "document.html": "6b6b2952e35acdbc301bdd03bb5c7b4e8fcee30f3c456073f488c40d47b79219",
+    "document.pdf": "9b51adf75433378c2c790089dfd49652ee6bfafb22c89fb537371f48c3950cb6"
+  },
+  "replaced_characters": []
+}

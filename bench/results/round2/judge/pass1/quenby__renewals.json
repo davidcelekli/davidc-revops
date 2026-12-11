@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Summary counts (49 open, 3 missed notice windows, 4 notices due, 19 action, 21 watch) and back-test figures match renewals_summary.json.",
+   "quote": "Summary: 49 open contracts; 3 missed notice windows (3 auto-renewing); 4 notices due in the next 14 days; 19 accounts needing action and 21 on the watch list; 1 renewal quote over its uplift cap."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All money is in CAD (code before the figure or a Currency column of CAD); no other currency sign appears.",
+   "quote": "| K000190 | Shondloft plc | 2026-12-01 | 2026-11-01 | 29 | yes | CAD 91,840 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings match the arithmetic, e.g. Triarkridge cap allows 5% of 21,363 = 1,068 and over cap by 23,072 - 22,431 = 641.",
+   "quote": "| Over cap | Triarkridge | K000207 | CAD 21,363 | CAD 23,072 | 8.0% | 5% | CAD 641 | CAD 1,068 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholder text found in report.md.",
+   "quote": "As of 2026-11-30. Read-only: nothing was changed in any system and no one was contacted."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The back-test says only 3 of the 7 scored churned accounts were red beforehand, yet also says 6 of 7 red accounts went on to churn; 6 churned red accounts cannot exist if only 3 churns were red.",
+   "quote": "Churned accounts that were red beforehand 42.9% (3 of 7; 95% CI 15.8-75.0%; small sample); red accounts that went on to churn within the horizon 85.7% (6 of 7; 95% CI 48.7-97.4%; small sample)."
+  },
+  {
+   "id": "urgent_first",
+   "decision": "pass",
+   "reason": "The 'Missed notice windows' section listing open contracts past their notice deadline comes before the 'Renewal calendar' section.",
+   "quote": "Open contracts (not renewed or cancelled) whose notice deadline has passed while the renewal date has not, soonest renewal first."
+  }
+ ]
+}

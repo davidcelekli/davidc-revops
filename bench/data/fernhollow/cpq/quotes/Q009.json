@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "39 Example Road",
+    "billing_contact": "Lark Dirkdrand",
+    "billing_email": "ap@sessmark.example",
+    "company_number": "CN-84169",
+    "name": "Sessmark",
+    "phone": "555-0191",
+    "po_number": "PO-2846",
+    "registered_address": "85 Example Road",
+    "tax_id": "EX-TAX-535571"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "48",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Sessmark",
+  "signatories": [
+    {
+      "email": "lark.dirkdrand@sessmark.example",
+      "name": "Lark Dirkdrand",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ivo.stawoth@fernhollow.example",
+      "name": "Ivo Stawoth",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Sessmark only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FERN-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Fernhollow Studio Inc.",
+    "seller_name": "Fernhollow Studio",
+    "use_case": "Analytics for Sessmark"
+  }
+}

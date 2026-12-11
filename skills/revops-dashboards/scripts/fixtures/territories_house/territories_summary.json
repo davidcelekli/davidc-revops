@@ -1,0 +1,754 @@
+{
+  "as_of": "2026-12-01",
+  "config": {
+    "size_bands": [
+      100,
+      1000
+    ],
+    "size_labels": [
+      "Startups",
+      "Mid-market",
+      "Enterprise"
+    ],
+    "enterprise_revenue": 250000000,
+    "startup_employees": 50,
+    "startup_funding": [
+      "pre-seed",
+      "seed",
+      "angel",
+      "series a"
+    ],
+    "named_share": 0.05,
+    "named_flag_share": 0.25,
+    "balance_on": "potential",
+    "band_pct": 15,
+    "cv_ok": 0.25,
+    "cv_rebalance": 0.3,
+    "max_min": 1.5,
+    "min_peer_reps": 10,
+    "pipeline_coverage": [
+      3,
+      5
+    ],
+    "disruption_accounts_pct": 10,
+    "disruption_potential_pct": 10,
+    "large_arr": 50000,
+    "tier_shares": [
+      0.2,
+      0.3
+    ],
+    "tier_weights": [
+      3,
+      2,
+      1
+    ],
+    "proxy_employee_cap": 10000,
+    "min_coverage": 0.8,
+    "staff_share": 0.7,
+    "min_group_deals": 20,
+    "min_group_won": 10,
+    "winrate_gap": 10,
+    "retention_gap": 10,
+    "size_ratio": 1.5,
+    "cycle_ratio": 1.5,
+    "fdr_q": 0.05,
+    "permutations": 200,
+    "permutation_cap": 20000,
+    "stop_hits": 10,
+    "seed": 1,
+    "named_min_companies": 20,
+    "ramp_months": 6.2,
+    "expected_attainment": 100,
+    "target": null,
+    "rep_attrition_pct": 0,
+    "concentration_share": 40,
+    "quota_ote_range": [
+      4,
+      5
+    ],
+    "small_sample": 30,
+    "currency": null,
+    "quota_cover_min": 0.8,
+    "max_hire_multiple": 3,
+    "exclude_house_owners": true
+  },
+  "segment_by": [
+    "size_band"
+  ],
+  "balance_on": "potential",
+  "currency": null,
+  "currency_check": {
+    "code": null,
+    "source": "not stated",
+    "found": [],
+    "mixed": false,
+    "conflict": []
+  },
+  "data": {
+    "rows": 60,
+    "accounts": 60,
+    "duplicate_ids": 0,
+    "duplicate_domains": 0,
+    "merged_ids": {},
+    "owner_conflicts": [],
+    "locks_unmatched": [],
+    "locks_applied": 0,
+    "parent_not_in_file": 0,
+    "parent_loops": 0,
+    "loop_ids": [],
+    "companies": 60,
+    "potential_unit": "currency",
+    "potential_proxy_accounts": 0,
+    "potential_missing_accounts": 0,
+    "coverage": {
+      "parent_id": null,
+      "employees": 1.0,
+      "revenue": null,
+      "country": null,
+      "state": null,
+      "zip": null,
+      "industry": null,
+      "sub_industry": null,
+      "naics": null,
+      "use_case": null,
+      "company_type": null,
+      "funding_stage": null,
+      "pipeline": 1.0,
+      "arr": 1.0,
+      "fit_score": null,
+      "potential": 1.0,
+      "engagement": null
+    },
+    "parse_failures": {},
+    "mixed_date_formats": [],
+    "unknown_statuses_as_open": {},
+    "history_rows_unmatched": 0,
+    "closed_deals": 0,
+    "churned_companies": 0,
+    "not_assessed": [
+      "outcome separation in the segment explorer (no history file)",
+      "engagement ordering of moves and active-relationship locks (no engagement column)"
+    ]
+  },
+  "segments": {
+    "primary": "size_band",
+    "primary_basis": "convention",
+    "secondary": null,
+    "named_tier_needed": false,
+    "named_share": 0.065,
+    "named_tier_assessed": true,
+    "statistics": {
+      "tests": 0,
+      "q": 0.05,
+      "permutations_refined": 0
+    },
+    "combined_peer_groups": [],
+    "options": [
+      {
+        "scope": "all accounts",
+        "dimension": "size_band",
+        "coverage": 1.0,
+        "groups": 1,
+        "groups_with_full_book": 1,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": false,
+        "one_book": 1500.0,
+        "group_potential": {
+          "Mid-market": 6000.0
+        },
+        "group_accounts": {
+          "Mid-market": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "size_class",
+        "coverage": 1.0,
+        "groups": 1,
+        "groups_with_full_book": 1,
+        "potential_in_full_book_groups": 1.0,
+        "staffable": false,
+        "one_book": 1500.0,
+        "group_potential": {
+          "Commercial": 6000.0
+        },
+        "group_accounts": {
+          "Commercial": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "region",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 1500.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "country",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 1500.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "state",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 1500.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "zip3",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 1500.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "metro",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 1500.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "time_zone",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 1500.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "industry",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 1500.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "sub_industry",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 1500.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "naics",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 1500.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "use_case",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 1500.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "company_type",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 1500.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "all accounts",
+        "dimension": "named_tier",
+        "coverage": 1.0,
+        "groups": 2,
+        "groups_with_full_book": 1,
+        "potential_in_full_book_groups": 0.783,
+        "staffable": false,
+        "one_book": 1500.0,
+        "group_potential": {
+          "Named": 1300.0,
+          "Territory": 4700.0
+        },
+        "group_accounts": {
+          "Named": 10,
+          "Territory": 50
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "region",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 2000.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "country",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 2000.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "state",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 2000.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "zip3",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 2000.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "metro",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 2000.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "time_zone",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 2000.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "industry",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 2000.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "sub_industry",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 2000.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "naics",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 2000.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "use_case",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 2000.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      },
+      {
+        "scope": "size_band = Mid-market",
+        "dimension": "company_type",
+        "coverage": 0.0,
+        "groups": 0,
+        "groups_with_full_book": 0,
+        "potential_in_full_book_groups": 0.0,
+        "staffable": false,
+        "one_book": 2000.0,
+        "group_potential": {
+          "(missing)": 6000.0
+        },
+        "group_accounts": {
+          "(missing)": 60
+        },
+        "outcomes": null,
+        "metrics_separating": 0
+      }
+    ]
+  },
+  "balance": {
+    "before": {
+      "Mid-market": {
+        "reps": 3,
+        "mean": 1000.0,
+        "cv": 0.245,
+        "max_min": 1.86,
+        "outside_band": 2,
+        "indicative": true,
+        "verdict": "rebalance"
+      }
+    },
+    "after": {
+      "Mid-market": {
+        "reps": 3,
+        "mean": 1000.0,
+        "cv": 0.033,
+        "max_min": 1.08,
+        "outside_band": 0,
+        "indicative": true,
+        "verdict": "fine"
+      }
+    },
+    "stop_reasons": {
+      "Mid-market": "thresholds met"
+    },
+    "house_owners": [
+      "CEO"
+    ],
+    "house_owners_excluded": true
+  },
+  "moves": {
+    "balance": 2,
+    "balance_accounts": 2,
+    "roll_up": 0,
+    "held": 0,
+    "handover_notes": 0
+  },
+  "capacity": {
+    "target": 10000000.0,
+    "reps_active": 4,
+    "reps_with_quota": 3,
+    "reference": {
+      "reps_at_quota": "48% (Bridge Group 2026)",
+      "median_saas_quota": 875000,
+      "average_ramp_months": 6.2,
+      "quota_to_ote_note": "roughly 4-5x (Bridge Group 2026: 4.6x across B2B)"
+    },
+    "trailing_12m": {},
+    "trailing_attainment": {},
+    "attainment": 1.0,
+    "attainment_source": "config",
+    "attrition": {
+      "rate": 0,
+      "source": "none assumed (user input, default 0)",
+      "expected_departures": 0,
+      "backfills": 0,
+      "capacity_lost": 0.0
+    },
+    "gross_capacity": 300000.0,
+    "capacity": 300000.0,
+    "median_quota": 100000.0,
+    "quota_to_target": 0.03,
+    "quota_shortfall": true,
+    "gap": 9700000.0,
+    "max_plausible_hires": 12,
+    "hires": [
+      {
+        "start": "beginning of the plan year",
+        "contribution_each": 74065.0,
+        "hires_for_gap": 131,
+        "backfills": 0,
+        "hires_needed": 131,
+        "exceeds_team_multiple": true
+      },
+      {
+        "start": "beginning of Q2",
+        "contribution_each": 49109.0,
+        "hires_for_gap": 198,
+        "backfills": 0,
+        "hires_needed": 198,
+        "exceeds_team_multiple": true
+      },
+      {
+        "start": "beginning of Q3",
+        "contribution_each": 24241.0,
+        "hires_for_gap": 401,
+        "backfills": 0,
+        "hires_needed": 401,
+        "exceeds_team_multiple": true
+      },
+      {
+        "start": "beginning of Q4",
+        "contribution_each": 6138.0,
+        "hires_for_gap": 1581,
+        "backfills": 0,
+        "hires_needed": 1581,
+        "exceeds_team_multiple": true
+      }
+    ],
+    "status": "gap"
+  },
+  "rules_of_engagement": {
+    "multinational_companies": 0,
+    "unowned_companies": 0,
+    "leaving_reps": [],
+    "split_companies": 0
+  },
+  "recommendations": [
+    {
+      "when": "this quarter",
+      "what": "Apply the 2 proposed balance moves in Mid-market at the start of the next quarter",
+      "why": "2 of 3 reps sit outside the \u00b115% band on potential (worst: R3 at -30%); CV 0.245; fewer than 10 reps, so indicative only",
+      "measure": "reps inside the \u00b115% band and CV in Mid-market after the moves",
+      "owner": "RevOps and sales leader",
+      "effort": "M",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Confirm whether CEO is a house or catch-all owner; if so, decide which of those companies go to segment reps and which stay as house accounts",
+      "why": "no quota, no roster segment and the largest book in the peer group; left out of the peer means and balance moves until you decide",
+      "measure": "companies held by owners with no quota",
+      "owner": "sales leader and RevOps",
+      "effort": "S",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Set or raise quotas to cover the target before deciding on hires",
+      "why": "quotas cover only 0.03x of the $10,000,000 target, so most of the $9,700,000 gap is quota nobody carries; if quotas stay as they are, every hiring option needs more than 3x the current team of 4 active reps, which is not a plan",
+      "measure": "quota assigned vs target, then capacity vs target",
+      "owner": "sales leader and finance",
+      "effort": "M",
+      "decision": true
+    },
+    {
+      "when": "this quarter",
+      "what": "Fill use_case and company_type from each company's website (labelled inferred)",
+      "why": "these dimensions can't be judged at their current coverage",
+      "measure": "field coverage",
+      "owner": "RevOps",
+      "effort": "M"
+    },
+    {
+      "when": "this quarter",
+      "what": "Review pipeline generation for the 3 reps under 3x pipeline to quota",
+      "why": "R1, R2, R3 are below 3x",
+      "measure": "pipeline / quota per rep",
+      "owner": "sales leader",
+      "effort": "M"
+    }
+  ]
+}

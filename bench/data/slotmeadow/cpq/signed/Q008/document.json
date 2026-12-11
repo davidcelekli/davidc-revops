@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Saford GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Vale Deithproth",
+      "email": "vale.deithproth@saford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Xan Shagin",
+      "email": "xan.shagin@slotmeadow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "8470408de8c99ca4f4651f589219d48ce22ea04c0762103023f1b951bce90f55",
+    "document.html": "43237c800a9bf2b5c9cf0a6f6cc7d3b2aae1bf99e84087822b821d3e1cce5f1a",
+    "document.pdf": "29f79cedcdb191bb4b66b8b42bff74bf602034dc51e9a7d3d2bed064b64a1661"
+  },
+  "replaced_characters": []
+}

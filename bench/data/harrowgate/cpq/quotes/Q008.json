@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "26 Example Road",
+    "billing_contact": "Mael Tifiar",
+    "billing_email": "ap@vusworks.example",
+    "company_number": "CN-99146",
+    "name": "Vusworks",
+    "phone": "555-0139",
+    "po_number": "PO-2152",
+    "registered_address": "83 Example Road",
+    "tax_id": "EX-TAX-662204"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "SVC-CONTRACT"
+    },
+    {
+      "quantity": "5",
+      "sku": "SVC-UNIT"
+    }
+  ],
+  "name": "Order form: Vusworks",
+  "signatories": [
+    {
+      "email": "mael.tifiar@vusworks.example",
+      "name": "Mael Tifiar",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "vida.zyprouth@harrowgate.example",
+      "name": "Vida Zyprouth",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Vusworks only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HARR-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Harrowgate Maschinen Ltd",
+    "seller_name": "Harrowgate Maschinen",
+    "use_case": "Compliance for Vusworks"
+  }
+}

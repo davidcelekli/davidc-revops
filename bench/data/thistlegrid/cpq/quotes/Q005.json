@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "36 Example Road",
+    "billing_contact": "Ivo Laessstoult",
+    "billing_email": "ap@zindridge.example",
+    "company_number": "CN-68817",
+    "name": "Zindridge plc",
+    "phone": "555-0104",
+    "po_number": "PO-1060",
+    "registered_address": "75 Example Road",
+    "tax_id": "EX-TAX-762389"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "16",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Zindridge plc",
+  "signatories": [
+    {
+      "email": "ivo.laessstoult@zindridge.example",
+      "name": "Ivo Laessstoult",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "calla.pregurk@thistlegrid.example",
+      "name": "Calla Pregurk",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Zindridge plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-THIS-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Thistlegrid Inc.",
+    "seller_name": "Thistlegrid",
+    "use_case": "Reporting for Zindridge plc"
+  }
+}

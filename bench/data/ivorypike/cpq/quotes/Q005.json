@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "22 Example Road",
+    "billing_contact": "Nell Shaeweilt",
+    "billing_email": "ap@kiamark.example",
+    "company_number": "CN-75098",
+    "name": "Kiamark",
+    "phone": "555-0167",
+    "po_number": "PO-7470",
+    "registered_address": "56 Example Road",
+    "tax_id": "EX-TAX-191504"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "11",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Kiamark",
+  "signatories": [
+    {
+      "email": "nell.shaeweilt@kiamark.example",
+      "name": "Nell Shaeweilt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "xan.dosthisk@ivorypike.example",
+      "name": "Xan Dosthisk",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Kiamark only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-IVOR-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ivorypike Learning Inc.",
+    "seller_name": "Ivorypike Learning",
+    "use_case": "Analytics for Kiamark"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Diammere LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Orin Bymess",
+      "email": "orin.bymess@diammere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Esme Toxda",
+      "email": "esme.toxda@sablecourt.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "5113de6adb3c59202d059a8a261c302a9a57fd14df12a337960bc708a6ec0404",
+    "document.html": "c45d4a6478be33fa9a7821092496b5079ae524f0aa2b50a56f5c4768324d6e41",
+    "document.pdf": "b13019c106265967f6a7599eaef1c0781c1376808a014043231175489b26034c"
+  },
+  "replaced_characters": []
+}

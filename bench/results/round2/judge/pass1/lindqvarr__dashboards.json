@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Headline findings (0.4x coverage vs 1.1x, $71.2m point inside $67.2m-$72.3m) match kpis.csv and forecast_range.csv.",
+   "quote": "2027-Q2,67226457.55,71150517.74,72271524.57,47983500.0"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All money is shown with $; no other currency sign is used for figures.",
+   "quote": "What added and took away open pipeline, 2026-10-05 to 2026-11-30 ($)"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "Coverage table labels the coverage multiple column \"Total\", which does not describe open pipeline divided by target.",
+   "quote": "<th scope=\"col\" class=num>Total</th><th scope=\"col\" class=num>Needed at week 3</th>"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Dashboard contains operator instructions and references to the skill's file.",
+   "quote": "Pacing chart: add pipeline_opportunities.csv (closed-won dates) with --source-data"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Loss-reason headline says Timing is 140 of 1085 lost deals, but the table under it shows Timing 176.",
+   "quote": "Timing is the commonest loss reason: 140 of 1085 lost deals"
+  }
+ ]
+}

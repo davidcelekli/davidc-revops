@@ -2,7 +2,7 @@
 
 icp-scoring: customers.csv (accounts that became customers; status, churn reason, ARR outcome),
 lost_deals.csv (lost new-logo deals at accounts that never became customers), prospects.csv (the world's
-prospect list), config.json. territories: accounts.csv, reps.csv, history.csv, locks.csv, config.json.
+prospect list), config.json. territories: accounts.csv, reps.csv, history.csv, locks.csv, config.json (with the home currency).
 Ground-truth fit labels are never written.
 """
 
@@ -104,7 +104,8 @@ def export_icp(world, root):
     sx.write(ec.Table("prospects.csv", list(PROS_FIELDS), pros, fields=PROS_FIELDS, text=["company"],
                       trace={"column": "prospect_id", "collection": "prospects"}))
     sx.notes.append("lost_deals.csv holds lost new-logo deals at accounts that never became customers")
-    cfg = {}
+    # deal sizes are home-currency figures with no sign, except where the messy list mixes currencies in the column
+    cfg = {} if "mixed_currency_column" in kinds else {"currency": world["company"]["home_currency"]}
     if sx.columns_map:
         cfg["columns"] = sx.config_columns()
     sx.write_json("config.json", cfg)
@@ -214,7 +215,9 @@ def export_territories(world, root):
     else:
         sx.notes.append("no locked accounts: --locks not passed (territories stops on a header-only locks file)")
     cfg = {"target": fy_target(world), **size_bands(world), "expected_attainment": None, "rep_attrition_pct": 0,
-           "concentration_share": 40, "balance_on": "potential"}
+           "concentration_share": 40, "balance_on": "potential",
+           # the amounts in accounts.csv and history.csv are home-currency figures with no sign: say which
+           "currency": world["company"]["home_currency"]}
     if sx.columns_map:
         cfg["columns"] = sx.config_columns()
     sx.write_json("config.json", cfg)

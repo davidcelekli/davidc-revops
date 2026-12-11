@@ -162,7 +162,7 @@ optional statistical model for large histories is **not built** in this version.
 
 5-fold cross-validation. Inside each fold the attributes are **chosen and weighted** on the other
 four folds only, then the held-out records are scored. Per tier the report shows raw win rate,
-win rate counting only fit-related losses, retention among customers, and the share lost or
+win rate leaving out situational losses (competitor, timing; unclassified losses still count), retention among customers, and the share lost or
 churned for fit reasons.
 
 The backtest passes only when [pack default]:
@@ -289,3 +289,4 @@ Unknown keys stop the run with a JSON error, so a typo can't be silently ignored
 | `small_sample` | 30 records | [pack default] |
 | `win_chance_prior` | 10 deals | [pack default] |
 | `lost_reason_min_share` | 0.05 | [pack default] |
+| `currency` | none | user rule: ISO code of the amounts when the files state none (`--currency` wins). Shown as $, € or £, else the code before the figure; no sign when the files mix currencies; $ when none is stated, and the report says so |

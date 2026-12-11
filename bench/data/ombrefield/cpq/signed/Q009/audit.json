@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-OMBR-Q009",
+      "quote_sha256": "674a150ff7adb980dd958c5bc3febe4c7b4d12da4d0e53e7a44fe53b1f515edf",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Téo Syfeiss",
+          "email": "teo.syfeiss@shohub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Calla Rirkbriax",
+          "email": "calla.rirkbriax@ombrefield.example"
+        }
+      ],
+      "document_sha256": "07b30007b057cd1f432f4df91c271b4bb3a756991e301b9839d2382c06077d37",
+      "manifest_sha256": "ea991457200ac41e58e13e856d890c6982b3181ec880febd9e37d8917e245f10",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "bca9e420daaf1dc889eabb26e5a0455b2269d2a109545b7e71098f5ba4061d3d"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Téo Syfeiss",
+      "email": "teo.syfeiss@shohub.example",
+      "signature_text": "Téo Syfeiss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "07b30007b057cd1f432f4df91c271b4bb3a756991e301b9839d2382c06077d37",
+      "manifest_sha256": "ea991457200ac41e58e13e856d890c6982b3181ec880febd9e37d8917e245f10",
+      "prev_hash": "bca9e420daaf1dc889eabb26e5a0455b2269d2a109545b7e71098f5ba4061d3d",
+      "hash": "cf289ce12d71242b51de945dde711d9420ba4c09f9da15194073ff8918c43801"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Calla Rirkbriax",
+      "email": "calla.rirkbriax@ombrefield.example",
+      "signature_text": "Calla Rirkbriax",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "07b30007b057cd1f432f4df91c271b4bb3a756991e301b9839d2382c06077d37",
+      "manifest_sha256": "ea991457200ac41e58e13e856d890c6982b3181ec880febd9e37d8917e245f10",
+      "prev_hash": "cf289ce12d71242b51de945dde711d9420ba4c09f9da15194073ff8918c43801",
+      "hash": "c9aef61a0f21f12e97cd237da50e95632186eb25eac9202d58415f541b24747e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "07b30007b057cd1f432f4df91c271b4bb3a756991e301b9839d2382c06077d37",
+      "manifest_sha256": "ea991457200ac41e58e13e856d890c6982b3181ec880febd9e37d8917e245f10",
+      "prev_hash": "c9aef61a0f21f12e97cd237da50e95632186eb25eac9202d58415f541b24747e",
+      "hash": "1b6a5e0f5a81e54eb47dbdedab1ddaca2b404b8393426f12c97139afa6f4239f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c5f6bfe2c0e6a0b6feacd4fbd9bb00f76425d3ece67779602df4edd94c9fc535",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "07b30007b057cd1f432f4df91c271b4bb3a756991e301b9839d2382c06077d37",
+      "manifest_sha256": "ea991457200ac41e58e13e856d890c6982b3181ec880febd9e37d8917e245f10",
+      "prev_hash": "1b6a5e0f5a81e54eb47dbdedab1ddaca2b404b8393426f12c97139afa6f4239f",
+      "hash": "2dbdceee98a1fa1069464e7216f4d45ef5847f40b70f4030b052804e693ff47d"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-STRO-Q008",
+      "quote_sha256": "69f5d324403472b1c4d34ca2f87536a91997c3b0492f13726ab56943db648ccd",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dace Wybu",
+          "email": "dace.wybu@shialine.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Quin Jopou",
+          "email": "quin.jopou@stroudline.example"
+        }
+      ],
+      "document_sha256": "9acbfb9c10cb5a8f924c4c460310a01c3942d8d83b06a9bfd8de1b0e918e7144",
+      "manifest_sha256": "e982c398cf18ded91fb56c6ae159a79239f9352dabb7eaaf205d1ddba00ca9d2",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "732f91f7296fa17e55f77ac8b7982f280c9eec609659aba3fdf005e48ac373ea"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dace Wybu",
+      "email": "dace.wybu@shialine.example",
+      "signature_text": "Dace Wybu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "9acbfb9c10cb5a8f924c4c460310a01c3942d8d83b06a9bfd8de1b0e918e7144",
+      "manifest_sha256": "e982c398cf18ded91fb56c6ae159a79239f9352dabb7eaaf205d1ddba00ca9d2",
+      "prev_hash": "732f91f7296fa17e55f77ac8b7982f280c9eec609659aba3fdf005e48ac373ea",
+      "hash": "5d2c033ad1c6501ba274464ce2dd0b2a179f5ae96c48ccabaf13a39dd02c7458"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Quin Jopou",
+      "email": "quin.jopou@stroudline.example",
+      "signature_text": "Quin Jopou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9acbfb9c10cb5a8f924c4c460310a01c3942d8d83b06a9bfd8de1b0e918e7144",
+      "manifest_sha256": "e982c398cf18ded91fb56c6ae159a79239f9352dabb7eaaf205d1ddba00ca9d2",
+      "prev_hash": "5d2c033ad1c6501ba274464ce2dd0b2a179f5ae96c48ccabaf13a39dd02c7458",
+      "hash": "404316ea32ebb1802fea73f50c2da3b9b09e8e1d27784ffb4a9e352b9ebd9b26"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9acbfb9c10cb5a8f924c4c460310a01c3942d8d83b06a9bfd8de1b0e918e7144",
+      "manifest_sha256": "e982c398cf18ded91fb56c6ae159a79239f9352dabb7eaaf205d1ddba00ca9d2",
+      "prev_hash": "404316ea32ebb1802fea73f50c2da3b9b09e8e1d27784ffb4a9e352b9ebd9b26",
+      "hash": "fdf355fc6ca9292740aaa125d76623be9f98fe2a130a45453b4c70f3791c2a25"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f6a548072f65c18166baca64a0edd4684cdc97908349e346f7c8c4dc6e409078",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9acbfb9c10cb5a8f924c4c460310a01c3942d8d83b06a9bfd8de1b0e918e7144",
+      "manifest_sha256": "e982c398cf18ded91fb56c6ae159a79239f9352dabb7eaaf205d1ddba00ca9d2",
+      "prev_hash": "fdf355fc6ca9292740aaa125d76623be9f98fe2a130a45453b4c70f3791c2a25",
+      "hash": "cd02f9fc0092d1ee8a329fb7cc1d14685d34f32e89211a2b25b682e736d54f09"
+    }
+  ]
+}

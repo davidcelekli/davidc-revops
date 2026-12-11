@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Handquia BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Liv Wiabei",
+      "email": "liv.wiabei@handquia.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Nyla Stöusarn",
+      "email": "nyla.stousarn@oddfathom.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "d00b8cee4842cc963227f320ef0d3e33ab6c3dc859aa09c76605d5b2f39d6722",
+    "document.html": "4f9405240e1ec2e73bc8acbbfe4bcac67f4aa89bdf73450a927d9a88c843e5c0",
+    "document.pdf": "ce57ae5206cbe6fdc45ec96143447d698a6557fbad28e6ba899b2aaa3650a29c"
+  },
+  "replaced_characters": []
+}

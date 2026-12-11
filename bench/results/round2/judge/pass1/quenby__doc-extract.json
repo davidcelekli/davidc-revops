@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Extracted values (customer, dates, list CAD 83,880.00, net CAD 67,439.52, discount 19.6%) match fields.json and the document text in reading_order.md.",
+   "quote": "| net_price | CAD 67,439.52 | 1 | Net Price: CA$67,439.52 | exact-label | `net_price.label_value` |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Money is shown with the document's CAD/CA$ currency throughout; no other currency sign appears.",
+   "quote": "| list_price | CAD 83,880.00 | 1 | List Price: CA$83,880.00 | exact-label | `list_price.label_value` |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Field/Value/Page/Quoted text/Confidence/Rule headings describe their contents; the derived notice deadline is labelled as computed (2027-01-31 minus 30 days).",
+   "quote": "- notice_deadline: 2027-01-01, from end_date and notice_period: end date - notice period days (check how the contract counts days)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "report.md ends with an instruction meant for the agent about running verify.ts and what to report.",
+   "quote": "Check it with `verify.ts`: write each value you will report as a claim (value, page, exact quote from `reading_order.md`) and report only the claims that pass."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Counts (14 found, 3 not found) and status agree with the tables; no statement contradicts another.",
+   "quote": "14 found: 0 weak, 0 with conflicting values."
+  }
+ ]
+}

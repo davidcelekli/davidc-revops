@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "KPI tiles (bookings 124.3k vs 111.5k, coverage 0.3x vs 0.5x, win rate 54.0%, forecast 139.1k, slipped 17) match kpis.csv.",
+   "quote": "win_rate,53.97,,"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "The deals-to-review table shows deal amounts as bare numbers with no CAD code or sign.",
+   "quote": "<td>Decision Maker Bought-In</td><td class=\"num\">8,041</td>"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "Bias chart is labelled as last 4 quarters, but the headline and rep_bias.csv show Elin Firnque over 2 quarters (Rafe Woulpei over 1).",
+   "quote": "forecast call against what closed, last 4 quarters (%)"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Page contains operator-facing instructions/placeholders about skill files and CLI flags.",
+   "quote": "Pacing chart: add pipeline_opportunities.csv (closed-won dates) with --source-data"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Heading says Champion left is the commonest loss reason (75), but the table beneath lists No budget 86 and Champion left 85.",
+   "quote": "Champion left is the commonest loss reason: 75 of 533 lost deals"
+  }
+ ]
+}

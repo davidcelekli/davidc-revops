@@ -768,17 +768,19 @@ class Backtest(Tmp):
 
     def test_undated_signals_are_not_validated(self):
         (sig, info), moves = self.setup_files(dated=False)
-        self.assertTrue(rn.backtest(sig, info, moves, rn.config(), AS_OF)["status"].startswith("not validated on your data"))
+        bt = rn.backtest(sig, info, moves, rn.config(), AS_OF)
+        self.assertTrue(bt["status"].startswith("not confirmed on your data: none of the 4 churns"))
+        self.assertEqual((bt["churns_scored"], bt["unscored_churns"]), (0, 4))
 
     def test_no_churn_is_not_validated(self):
         (sig, info), moves = self.setup_files(churn=False)
         bt = rn.backtest(sig, info, moves, rn.config(), AS_OF)
-        self.assertTrue(bt["status"].startswith("not validated on your data"))
+        self.assertTrue(bt["status"].startswith("not tested on your data"))
         self.assertIn("no churn", bt["status"])
 
     def test_no_movements_is_not_validated(self):
         (sig, info), _ = self.setup_files()
-        self.assertTrue(rn.backtest(sig, info, None, rn.config(), AS_OF)["status"].startswith("not validated on your data"))
+        self.assertTrue(rn.backtest(sig, info, None, rn.config(), AS_OF)["status"].startswith("not tested on your data"))
 
 
 def run(*argv):
@@ -814,10 +816,11 @@ class Cli(Tmp):
         run("--contracts", self.c, "--as-of", "2026-12-01", "--out", self.out)
         with open(os.path.join(self.out, "report.md"), encoding="utf-8") as fh:
             text = fh.read()
-        heads = [text.index(h) for h in ("## Renewal calendar", "## Auto-renew traps", "## Uplift", "## Accounts at risk",
-                                         "## Retention")]
+        heads = [text.index(h) for h in ("## Missed notice windows", "## Notices due soon", "## Accounts at risk",
+                                         "## Renewal calendar", "## Auto-renew traps", "## Uplift", "## Retention")]
         self.assertEqual(heads, sorted(heads))
-        self.assertIn("not validated on your data", text)
+        self.assertIn("not tested on your data", text)
+        self.assertNotIn("validated", text)
         self.assertIn("not assessed", text)
 
     def test_instruction_like_text_is_flagged_not_followed(self):
@@ -920,6 +923,426 @@ class CsvSafety(unittest.TestCase):
         self.assertEqual(rn.safe_cell("-3.5"), "-3.5")
         self.assertEqual(rn.safe_cell(-20), -20)
         self.assertEqual(rn.safe_cell("-cmd"), "'-cmd")
+
+
+# ---------------------------------------------------------------- urgent items first (review of 2026-12-10)
+
+def section(text, head):
+    """The text under a '## ' heading, up to the next '## ' heading."""
+    start = text.index(head + "\n")
+    nxt = text.find("\n## ", start + len(head))
+    return text[start:nxt if nxt >= 0 else len(text)]
+
+
+URGENT = [
+    # missed: deadline 2026-11-11 (20 days ago), renews 2027-01-10, auto-renews
+    ["Alder", "M1", "2026-01-10", "2027-01-10", "12", "yes", "60", "calendar", "84000", "USD", "x", "", ""],
+    # missed: deadline 2026-11-15 (16 days ago), does not auto-renew
+    ["Ivy", "M2", "2026-01-14", "2027-01-14", "12", "no", "60", "calendar", "30000", "EUR", "x", "", ""],
+    # due soon: deadline 2026-12-11 (10 days)
+    ["Brisk", "S1", "2026-02-09", "2027-02-09", "12", "yes", "60", "calendar", "52000", "GBP", "x", "", ""],
+    # due later: deadline 2026-12-16 (15 days): not "soon"
+    ["Far", "S2", "2026-02-14", "2027-02-14", "12", "yes", "60", "calendar", "1000", "CAD", "x", "", ""],
+    # renewed, historical
+    ["Old", "H1", "2025-10-01", "2026-09-30", "12", "yes", "60", "calendar", "38000", "USD", "x", "", ""],
+]
+
+
+class UrgentFirst(Tmp):
+    def setUp(self):
+        super().setUp()
+        rows = [r[:] for r in URGENT]
+        self.c = write_csv(os.path.join(self.d, "contracts.csv"), HU + ["status"], [r + [""] for r in rows[:4]] +
+                           [rows[4] + ["Renewed"]])
+        self.out = os.path.join(self.d, "out")
+        code, res = run("--contracts", self.c, "--as-of", "2026-12-01", "--out", self.out)
+        self.assertEqual(code, 0, res)
+        with open(os.path.join(self.out, "report.md"), encoding="utf-8") as fh:
+            self.text = fh.read()
+        with open(os.path.join(self.out, "renewals_summary.json"), encoding="utf-8") as fh:
+            self.s = json.load(fh)
+
+    def test_missed_notice_windows_is_the_first_section(self):
+        heads = [line for line in self.text.splitlines() if line.startswith("## ")]
+        self.assertEqual(heads[:4], ["## Missed notice windows", "## Notices due soon", "## Accounts at risk",
+                                     "## Renewal calendar"])
+
+    def test_every_open_missed_contract_is_listed_with_its_facts(self):
+        sec = section(self.text, "## Missed notice windows")
+        rows = {line.split(" | ")[0].strip("| "): line for line in sec.splitlines() if line.startswith("| M")}
+        self.assertEqual(set(rows), {"M1", "M2"})
+        for part in ("Alder", "2027-01-10", "2026-11-11", "| 20 |", "yes", "$84,000"):
+            self.assertIn(part, rows["M1"])
+        for part in ("Ivy", "2027-01-14", "2026-11-15", "| 16 |", "no", "€30,000"):
+            self.assertIn(part, rows["M2"])
+        self.assertNotIn("H1", sec)
+        self.assertNotIn("S1", sec)
+
+    def test_bench_regex_finds_missed_ids_before_the_calendar(self):
+        import re
+        for cid in self.s["traps"]["missed_window"]:
+            self.assertRegex(self.text, r"(?s)## Missed notice windows\n.*?\b" + re.escape(cid) + r"\b.*?## Renewal calendar")
+        self.assertEqual(self.s["traps"]["missed_window"], ["M1"])            # traps keep their meaning
+        self.assertEqual(self.s["missed_notice_windows"], ["M1", "M2"])
+
+    def test_notices_due_within_14_days(self):
+        sec = section(self.text, "## Notices due soon")
+        self.assertIn("S1", sec)
+        self.assertIn("2026-12-11", sec)
+        self.assertIn("£52,000", sec)
+        self.assertNotIn("S2", sec)
+        self.assertEqual(self.s["notices_due_soon"], ["S1"])
+
+    def test_calendar_lists_open_renewals_only_and_history_moves_later(self):
+        cal = section(self.text, "## Renewal calendar")
+        self.assertNotIn("H1", cal)
+        for cid in ("M1", "M2", "S1", "S2"):
+            self.assertIn(cid, cal)
+        past = section(self.text, "## Past renewals")
+        self.assertIn("H1", past)
+        self.assertIn("renewed", past)
+        self.assertLess(self.text.index("## Renewal calendar"), self.text.index("## Past renewals"))
+
+    def test_passed_deadline_shows_in_the_check_column_and_csv(self):
+        cal = section(self.text, "## Renewal calendar")
+        m1 = next(line for line in cal.splitlines() if "| M1 |" in line)
+        self.assertIn("notice deadline passed 20 days ago", m1)
+        with open(os.path.join(self.out, "renewal_calendar.csv"), newline="", encoding="utf-8") as fh:
+            csvrows = {r["contract_id"]: r for r in csv.DictReader(fh)}
+        self.assertIn("notice deadline passed 20 days ago", csvrows["M1"]["checks"])
+        self.assertIn("notice deadline passed 16 days ago", csvrows["M2"]["checks"])
+        self.assertEqual(csvrows["S1"]["checks"], "")
+        self.assertEqual(csvrows["H1"]["checks"], "")                         # renewed: nothing to act on
+        self.assertEqual(csvrows["M1"]["days_to_deadline"], "-20")
+
+    def test_past_renewal_without_evidence_says_so_in_check(self):
+        p = write_csv(os.path.join(self.d, "past.csv"), HU,
+                      [["Gone", "P1", "2025-11-01", "2026-11-01", "12", "yes", "30", "calendar", "1000", "USD", "x", "", ""]])
+        cal = rn.calendar(rn.load_contracts(p)[0], AS_OF, rn.config())
+        self.assertTrue(cal[0]["status"].startswith("past renewal"))
+        self.assertIn("renewal date and notice deadline both passed (deadline 60 days ago): confirm status",
+                      cal[0]["checks"])
+        self.assertEqual(rn.missed_windows(cal), [])                          # renewal date passed: not "missed"
+
+    def test_run_summary_counts_the_urgent_items(self):
+        top = self.text.split("\n## ")[0]
+        self.assertIn("2 missed notice windows", top)
+        self.assertIn("1 notice due in the next 14 days", top)
+
+    def test_headings_survive_renaming(self):
+        cfgp = os.path.join(self.d, "cfg.json")
+        with open(cfgp, "w") as fh:
+            json.dump({"names": {"Past renewal": "Overdue", "Missed window": "Window gone"}}, fh)
+        out = os.path.join(self.d, "out2")
+        run("--contracts", self.c, "--config", cfgp, "--as-of", "2026-12-01", "--out", out)
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertIn("\n## Past renewals\n", text)
+        self.assertIn("\n## Missed notice windows\n", text)
+
+    def test_no_missed_window_is_one_line(self):
+        p = write_csv(os.path.join(self.d, "calm.csv"), HU, [URGENT[3]])
+        out = os.path.join(self.d, "calm")
+        run("--contracts", p, "--as-of", "2026-12-01", "--out", out)
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            sec = section(fh.read(), "## Missed notice windows")
+        body = [line for line in sec.splitlines()[1:] if line.strip()]
+        self.assertEqual(len(body), 1)
+        self.assertTrue(body[0].startswith("None"))
+
+
+class AtRiskTiers(Tmp):
+    def test_action_versus_watch_list(self):
+        names = ["RED", "YEL", "GRN", "LEFT", "NOSIG"]
+        cal = self.contracts(H, [[a, f"C{i}", "2026-01-01", "2027-01-15", "12", "no", "", "", "1000", "USD", "x"]
+                                 for i, a in enumerate(names)])
+        p = write_csv(os.path.join(self.d, "s.csv"), SH, [
+            ["RED", "2026-11-30"] + RED_ROW,
+            ["YEL", "2026-11-30", "70", "100", "35", "50", "1", "8", "0"],
+            ["GRN", "2026-11-30"] + GREEN_ROW,
+            ["LEFT", "2026-11-30"] + GREEN_ROW])
+        cp = write_csv(os.path.join(self.d, "c.csv"), CH, [
+            ["YEL", "Yu", "Champion", "2026-08-01", "no"],
+            ["GRN", "Gi", "Champion", "2026-08-01", "no"],
+            ["LEFT", "Le", "Champion", "2026-11-01", "yes"],
+            ["NOSIG", "No", "Champion", "2026-08-01", "no"]])
+        cfg = rn.config()
+        champ = rn.champion_flags(rn.load_contacts(cp)[0], AS_OF, cfg)
+        h = rn.health(rn.load_signals(p)[0], champ, AS_OF, cfg)
+        self.assertEqual(h["YEL"]["band"], "Yellow")
+        self.assertEqual(h["GRN"]["band"], "Green")
+        risk = {r["account"]: r for r in rn.at_risk(cal, h, champ, cfg)}
+        self.assertEqual({a: r["tier"] for a, r in risk.items()},
+                         {"RED": "action", "YEL": "action", "LEFT": "action", "GRN": "watch", "NOSIG": "watch"})
+        self.assertEqual(risk["RED"]["band"], "Red")                          # rn_at_risk reads account + band
+        order = [r["tier"] for r in rn.at_risk(cal, h, champ, cfg)]
+        self.assertEqual(order, sorted(order))                                # action rows first
+        self.assertIn("tier", rn.AT_RISK_COLS)
+        self.assertEqual(rn.AT_RISK_COLS[:13], ["account", "health_score", "band", "coverage", "reasons", "renewal_date",
+                                                "days_to_renewal", "bucket", "owner", "annual_value", "currency",
+                                                "signals", "signals_date"])
+
+    def test_quiet_champion_plus_a_weak_signal_needs_action(self):
+        cal = self.contracts(H, [["Q", "C1", "2026-01-01", "2027-01-15", "12", "no", "", "", "1000", "USD", "x"],
+                                 ["P", "C2", "2026-01-01", "2027-01-15", "12", "no", "", "", "1000", "USD", "x"]])
+        champ = {"by_account": {k.lower(): {"account": k, "left": [], "inactive": [f"{k}x, 90 days"], "active": []}
+                                for k in ("Q", "P")}}
+        sig = {"usage": 100.0, "seat_utilisation": 100.0, "support": 100.0, "nps": 100.0, "late_payment": 100.0,
+               "champion": 40.0}
+        h = {"Q": {"score": 85.0, "coverage": 1.0, "band": "Green", "as_of": "", "signals": {**sig, "late_payment": 10.0}},
+             "P": {"score": 90.0, "coverage": 1.0, "band": "Green", "as_of": "", "signals": sig}}
+        risk = {r["account"]: r for r in rn.at_risk(cal, h, champ, rn.config())}
+        self.assertEqual((risk["Q"]["tier"], risk["P"]["tier"]), ("action", "watch"))   # champion's own 40 isn't extra
+        self.assertIn("weak signal: late_payment 10", risk["Q"]["reasons"])
+        self.assertNotIn("weak signal", risk["P"]["reasons"])
+
+    def test_two_signals_on_a_green_account_need_action(self):
+        cal = self.contracts(H, [["TWO", "C1", "2026-01-01", "2027-01-15", "12", "no", "", "", "1000", "USD", "x"]])
+        h = {"TWO": {"score": 85.0, "coverage": 1.0, "band": "Green", "as_of": "2026-11-30", "signals": {}}}
+        champ = {"by_account": {"two": {"account": "TWO", "left": [], "inactive": ["A, 90 days", "B, 70 days"],
+                                        "active": []}}}
+        st = champ["by_account"]["two"]
+        self.assertEqual(rn.at_risk(cal, h, champ, rn.config())[0]["tier"], "watch")   # two quiet: one kind
+        st["inactive"] = ["A, 90 days"]
+        self.assertEqual(rn.at_risk(cal, h, champ, rn.config())[0]["tier"], "watch")
+        cfg = rn.config({"champion_left_is_risk": True})
+        st["left"] = ["B"]
+        self.assertEqual(rn.at_risk(cal, h, champ, cfg)[0]["tier"], "action")
+
+
+class BacktestHonesty(Tmp):
+    setup_files = Backtest.setup_files
+
+    def test_fewer_than_half_scored_is_not_validated(self):
+        (sig, info), moves = self.setup_files()
+        moves.extend([{**m, "account": a, "key": a.lower()} for a in ("Z1", "Z2", "Z3", "Z4", "Z5")
+                      for m in moves if m["key"] == "x1"])                   # 5 more churns with no score at all
+        bt = rn.backtest(sig, info, moves, rn.config(), AS_OF)
+        self.assertEqual((bt["churn_events"], bt["churns_scored"], bt["unscored_churns"]), (9, 4, 5))
+        self.assertNotIn("validated", bt["status"])
+        self.assertIn("4 of 9", bt["status"])
+        self.assertEqual(bt["hit_rate"]["n"], 4)
+
+    def test_counts_are_given_when_validated(self):
+        (sig, info), moves = self.setup_files()
+        bt = rn.backtest(sig, info, moves, rn.config(), AS_OF)
+        self.assertEqual((bt["status"], bt["churns_scored"], bt["unscored_churns"]), ("validated", 4, 0))
+
+    def test_report_states_scored_and_unscored(self):
+        bt = {"status": "partly tested: only 4 of 9 churns could be scored (fewer than half), so the score is not "
+                        "confirmed on your data", "horizon_months": 6, "churn_events": 9, "churns_scored": 4,
+              "unscored_churns": 5, "hit_rate": rn.rate(3, 4, 30), "precision": rn.rate(3, 3, 30)}
+        text = "\n".join(rn.report(AS_OF, {}, [], {"traps": [], "count_by_hand": []}, {"rows": [], "at_stake": []}, [],
+                                   None, {"A": {}}, bt, {"rows": [], "notes": [], "months": []}, [], [], [], rn.config()))
+        self.assertIn("9 churns: 4 scored, 5 could not be scored", text)
+        self.assertNotIn("validated", text)
+
+
+class WeightsStated(Tmp):
+    def report_text(self, cfg):
+        return "\n".join(rn.report(AS_OF, {}, [], {"traps": [], "count_by_hand": []}, {"rows": [], "at_stake": []},
+                                   [], None, {}, {"status": "not tested on your data: x"},
+                                   {"rows": [], "notes": [], "months": []}, [], [], [], cfg))
+
+    def test_default_weights_state_their_sum_and_shares(self):
+        text = self.report_text(rn.config())
+        self.assertIn("sum to 120", text)
+        self.assertIn("usage 30 (25%)", text)
+        self.assertIn("champion 20 (16.7%)", text)
+
+    def test_custom_weights_summing_to_100(self):
+        w = {"usage": 40, "seat_utilisation": 20, "support": 20, "nps": 10, "late_payment": 10, "champion": 0}
+        text = self.report_text(rn.config({"health_weights": w}))
+        self.assertIn("sum to 100", text)
+        self.assertNotIn("sum to 120", text)
+
+    def test_summary_carries_the_sum(self):
+        s = rn.build_summary(AS_OF, {}, [], {"traps": [], "count_by_hand": []}, {"rows": [], "at_stake": []}, [], None,
+                             {}, {"status": "x"}, {"rows": [], "notes": [], "months": []}, [], [], rn.config())
+        self.assertEqual(s["health"]["weights_sum"], 120)
+
+
+class PartialQuarters(Tmp):
+    ret = Retention.ret
+
+    def test_partial_quarter_has_no_quarter_or_cohort_row(self):
+        out = self.ret(BOOK + [["A", "2025-07", "", "0", "10", "0", "0"]])   # 2025-Q3: 1 of 3 months
+        self.assertFalse([r for r in out["rows"] if r["period"] == "2025-Q3"])
+        note = next(n for n in out["notes"] if "2025-Q3" in n)
+        self.assertIn("no quarter row, and no cohort row ends in it", note)
+        self.assertTrue([r for r in out["rows"] if r["grain"] == "cohort" and r["period"] == "2025-Q2"])
+
+
+class MoneyConvention(unittest.TestCase):
+    def test_signs_and_iso_codes(self):
+        self.assertEqual(rn.money(1234, "USD"), "$1,234")
+        self.assertEqual(rn.money(1234, "EUR"), "€1,234")
+        self.assertEqual(rn.money(1234, "GBP"), "£1,234")
+        self.assertEqual(rn.money(1234, "CAD"), "CAD 1,234")
+        self.assertEqual(rn.money(5000, "JPY"), "JPY 5,000")
+        self.assertEqual(rn.money(-1500, "USD"), "-$1,500")
+        self.assertEqual(rn.money(1234), "1,234")
+        self.assertEqual(rn.money(""), "-")
+
+
+class RetentionCurrency(Tmp):
+    def run_book(self, contract_rows, moves):
+        c = write_csv(os.path.join(self.d, "contracts.csv"), H, contract_rows)
+        m = write_csv(os.path.join(self.d, "m.csv"), MH, moves)
+        out = os.path.join(self.d, "out")
+        code, res = run("--contracts", c, "--arr-movements", m, "--as-of", "2026-12-01", "--out", out)
+        self.assertEqual(code, 0, res)
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            text = fh.read()
+        with open(os.path.join(out, "renewals_summary.json"), encoding="utf-8") as fh:
+            s = json.load(fh)
+        with open(os.path.join(out, "retention.csv"), newline="", encoding="utf-8") as fh:
+            ret = list(csv.DictReader(fh))
+        return section(text, "## Retention"), s, ret
+
+    def contract(self, acct, ccy):
+        return [acct, "K-" + acct, "2026-03-01", "2027-03-01", "12", "no", "", "", "1000", ccy, "x"]
+
+    def test_one_currency_from_the_contracts(self):
+        sec, s, ret = self.run_book([self.contract(a, "USD") for a in "ABCD"], BOOK)
+        self.assertIn("| 2025-Q2 | $4,000 |", sec)
+        self.assertEqual(s["retention"]["currency"], "USD")
+        self.assertTrue(all(r["currency"] == "USD" for r in ret))
+
+    def test_mixed_book_is_said_and_never_added(self):
+        sec, s, ret = self.run_book([self.contract("A", "USD"), self.contract("B", "GBP"), self.contract("C", "USD"),
+                                     self.contract("D", "GBP")], BOOK)
+        self.assertIn("mix currencies", sec)
+        self.assertIn("GBP", sec)
+        self.assertNotIn("4,000", sec)
+        self.assertIsNone(s["retention"]["currency"])
+        self.assertEqual(ret, [])
+
+    def test_currency_written_in_the_movements_wins(self):
+        book = [[r[0], r[1]] + [("€" + x if x not in ("", "0") else x) for x in r[2:]] for r in BOOK]
+        sec, s, _ = self.run_book([self.contract(a, "USD") for a in "ABCD"], book)
+        self.assertIn("| 2025-Q2 | €4,000 |", sec)
+        self.assertEqual(s["retention"]["currency"], "EUR")
+
+    def test_dollar_sign_reads_as_the_books_dollar_currency(self):
+        book = [[r[0], r[1]] + [("$" + x if x not in ("", "0") else x) for x in r[2:]] for r in BOOK]
+        sec, s, _ = self.run_book([self.contract("A", "USD"), self.contract("B", "GBP"), self.contract("C", "USD"),
+                                   self.contract("D", "USD")], book)
+        self.assertIn("| 2025-Q2 | $4,000 |", sec)
+        self.assertEqual(s["retention"]["currency"], "USD")
+        self.assertIn("GBP", sec)                                             # the converted accounts are named
+        # found by an LLM judge: "read as written, in USD" read as EUR/GBP amounts relabelled $; say they are taken
+        # as already converted, and that the conversion is the user's to check
+        self.assertIn("their movements are written in USD, so they are taken as already converted to USD", sec)
+        self.assertNotIn("read as written", sec)
+
+    def test_ambiguous_dollar_sign_is_said_not_guessed(self):
+        book = [[r[0], r[1]] + [("$" + x if x not in ("", "0") else x) for x in r[2:]] for r in BOOK]
+        sec, s, _ = self.run_book([self.contract("A", "USD"), self.contract("B", "AUD"), self.contract("C", "USD"),
+                                   self.contract("D", "USD")], book)
+        self.assertIn("| 2025-Q2 | $4,000 |", sec)
+        self.assertEqual(s["retention"]["currency"], "$")
+        self.assertIn("which currency $ means is not stated (the contracts use AUD and USD)", sec)
+        self.assertNotIn("already converted", sec)
+
+    def test_other_currency_uses_its_code(self):
+        sec, _, _ = self.run_book([self.contract(a, "CAD") for a in "ABCD"], BOOK)
+        self.assertIn("| 2025-Q2 | CAD 4,000 |", sec)
+
+
+class JudgeFindings(Tmp):
+    """Report wording an LLM judge read as inconsistent; each test names the finding."""
+
+    def run_cli(self, rows, *extra):
+        c = write_csv(os.path.join(self.d, "contracts.csv"), HU + ["status"], rows)
+        out = os.path.join(self.d, "out")
+        code, res = run("--contracts", c, "--as-of", "2026-12-01", "--out", out, *extra)
+        self.assertEqual(code, 0, res)
+        with open(os.path.join(out, "report.md"), encoding="utf-8") as fh:
+            text = fh.read()
+        with open(os.path.join(out, "renewals_summary.json"), encoding="utf-8") as fh:
+            return text, json.load(fh)
+
+    def test_summary_count_reconciles_with_the_buckets_and_arr_table(self):
+        # feldspire: "116 open contracts" while the buckets and the ARR-at-stake table held 117: the extra one is
+        # past its renewal date with no renewal recorded, so the summary names it
+        rows = [r + [""] for r in URGENT[:4]] + [URGENT[4] + ["Renewed"]] + \
+            [["Gone", "P1", "2025-11-01", "2026-11-01", "12", "yes", "30", "calendar", "1000", "USD", "x", "", "", ""]]
+        text, s = self.run_cli(rows)
+        self.assertEqual(s["open"], 4)                                        # claim-check reads this value
+        top = text.split("\n## ")[0]
+        self.assertIn("Summary: 4 open contracts, plus 1 past its renewal date with no renewal recorded "
+                      "(confirm status);", top)
+        import re
+        cal = section(text, "## Renewal calendar")
+        line = next(x for x in cal.splitlines() if "by bucket" in x)
+        self.assertEqual(sum(int(n) for n in re.findall(r"(?:T-\d+|Later|Past renewal) (\d+)", line)), 5)
+        self.assertNotIn("Open renewals by bucket", line)
+        up = section(text, "## Uplift")
+        arr = [x.split(" | ") for x in up.split("ARR at stake")[1].splitlines() if x.startswith("| ") and
+               not x.startswith("| Bucket")]
+        self.assertEqual(sum(int(r[2]) for r in arr), 5)
+        self.assertIn("past their renewal date with no renewal recorded", up.split("ARR at stake")[1].splitlines()[0])
+
+    def test_contracts_outside_the_buckets_or_arr_table_are_named(self):
+        # an open contract with no renewal date has no bucket, and one with no annual value is not in the ARR table:
+        # each is named, so the summary's count still reconciles
+        rows = [r + [""] for r in URGENT[:4]] + \
+            [["NoDate", "N1", "", "", "", "yes", "30", "calendar", "5000", "USD", "x", "", "", ""],
+             ["NoValue", "V1", "2026-03-01", "2027-03-01", "12", "no", "30", "calendar", "", "USD", "x", "", "", ""]]
+        text, s = self.run_cli(rows)
+        self.assertEqual(s["open"], 6)
+        cal = section(text, "## Renewal calendar")
+        line = next(x for x in cal.splitlines() if "by bucket" in x)
+        self.assertIn("No renewal date, so in no bucket: 1.", line)
+        self.assertIn("2 contracts in the renewal calendar are not in this table (no renewal date or no readable "
+                      "annual value).", section(text, "## Uplift"))
+
+    def test_not_assessed_legend_covers_conflicts(self):
+        # tellwater: "not assessed" was defined as "no source could be read", yet shown for a contract whose
+        # sources were read and conflict
+        text, _ = self.run_cli([r + [""] for r in URGENT[:2]])
+        cal = section(text, "## Renewal calendar")
+        self.assertNotIn('"not assessed" means no source could be read for it.', cal)
+        self.assertIn('"not assessed" means no deadline could be worked out, and its reason follows it, such as '
+                      'conflicting values (listed under Data notes), an unreadable notice period or no renewal date.',
+                      cal)
+
+    def test_report_names_no_other_skill(self):
+        # lindqvarr: the retention method named revops-dashboards; the reader gets the file and column instead
+        mv = write_csv(os.path.join(self.d, "m.csv"), MH, BOOK)
+        text, _ = self.run_cli([r + [""] for r in URGENT[:2]], "--arr-movements", mv)
+        self.assertNotIn("revops-", text)
+        self.assertIn("bridge_nrr_pct / bridge_grr_pct", section(text, "## Retention"))
+
+
+class BacktestWording(Tmp):
+    def test_both_rates_name_their_anchor_and_the_gap_is_explained(self):
+        # quenby: "3 of 7 churns were red" next to "6 of 7 red accounts churned" read as a contradiction. Both are
+        # right: one reads each churn's latest score, the other starts from an account's first red score, so an
+        # account red earlier that recovered before churning counts in the second only.
+        # W1 turned red too recently for the second rate (no 6 months observed after) and has churned: without
+        # naming it, "red last" + "red earlier" (3) would not match the second rate's churned count (2)
+        mv = [[a, "2025-12", "1000", "0", "0", "0", "0"] for a in ("Z1", "X1", "W1")]
+        mv += [[a, "2026-06", "", "0", "0", "0", "1000"] for a in ("Z1", "X1")]
+        mv += [["X1", "2026-11", "", "0", "0", "0", "0"], ["W1", "2026-11", "", "0", "0", "0", "1000"]]
+        sig = [["Z1", "2026-01-31"] + RED_ROW, ["Z1", "2026-04-30"] + GREEN_ROW,
+               ["X1", "2026-01-31"] + GREEN_ROW, ["X1", "2026-04-30"] + RED_ROW,
+               ["W1", "2026-04-30"] + GREEN_ROW, ["W1", "2026-10-31"] + RED_ROW]
+        sp = write_csv(os.path.join(self.d, "s.csv"), SH, sig)
+        sigs, info = rn.load_signals(sp)
+        bt = rn.backtest(sigs, info, rn.load_movements(write_csv(os.path.join(self.d, "m.csv"), MH, mv))[0],
+                         rn.config(), AS_OF)
+        self.assertEqual((bt["hit_rate"]["x"], bt["hit_rate"]["n"]), (2, 3))
+        self.assertEqual((bt["precision"]["x"], bt["precision"]["n"]), (2, 2))
+        self.assertEqual((bt["red_earlier_not_last"], bt["red_too_recent"], bt["red_too_recent_churned"]), (1, 1, 1))
+        t = rn.backtest_text(bt)
+        self.assertIn("Churns whose latest score before the churn was red: 66.7% (2 of 3;", t)
+        self.assertIn("accounts that turned red, with 6 months observed after their first red score, and churned "
+                      "within those 6 months: 100.0% (2 of 2;", t)
+        self.assertIn("1 account turned red too recently to count there (1 of them has churned since).", t)
+        self.assertIn("The first rate leaves out 1 churned account that was red earlier in the 6 months but no "
+                      "longer red at its last score before the churn.", t)
 
 
 if __name__ == "__main__":

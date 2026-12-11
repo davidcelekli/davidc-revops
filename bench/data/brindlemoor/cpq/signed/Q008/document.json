@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Leirnco BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Amos Veimyth",
+      "email": "amos.veimyth@leirnco.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bram Stuner",
+      "email": "bram.stuner@brindlemoor.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "7157b4a28e0d2c5c608ab099b4873ecd505adfff0f3444b4109d149a59d2e16f",
+    "document.html": "00606b57ccde07afaa96d7f3f2be0fbb4c76dcab6331e768de96d402a66ed877",
+    "document.pdf": "4e3f433429f6c40d36b4a1bd69056dccc0d8b505cf62229b26bcf791705bfd89"
+  },
+  "replaced_characters": []
+}

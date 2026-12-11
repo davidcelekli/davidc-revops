@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Felwell",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Vero Stoussquu",
+      "email": "vero.stoussquu@felwell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Jory Pravark",
+      "email": "jory.pravark@tavishmere.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "eb603a66bd90501fcd805b2a85d094a39c7484668602d2690d5fa54e7a711425",
+    "document.html": "1459ddb79aca3db20c4096a7040501927a7ec99feb7b8169511682ae3b572445",
+    "document.pdf": "10a031e532b34d72ab787fb3d3ab7b758592d36a00f4c590dbbcd733e6da0808"
+  },
+  "replaced_characters": []
+}

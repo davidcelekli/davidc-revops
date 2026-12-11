@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-THIS-Q009",
+      "quote_sha256": "e897ee20f428f8353f75d711d4f8bfa1861a1bc0fee2acaba61f539025538010",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Gil Rixviask",
+          "email": "gil.rixviask@miford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ivo Fequas",
+          "email": "ivo.fequas@thistlegrid.example"
+        }
+      ],
+      "document_sha256": "7f1f39b79b1f85feebf51bc69ae079a7e138b13631e978bc8e190b8a8894e691",
+      "manifest_sha256": "c41dcf40c2c5a887963f7879340918dbbd4e68a56984cf132f5defefb48cfe51",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "be9f52336f7abd133ca278a6062dc96ed6546a3d9b6e25b165b54bc1cfae76f1"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Gil Rixviask",
+      "email": "gil.rixviask@miford.example",
+      "signature_text": "Gil Rixviask",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "7f1f39b79b1f85feebf51bc69ae079a7e138b13631e978bc8e190b8a8894e691",
+      "manifest_sha256": "c41dcf40c2c5a887963f7879340918dbbd4e68a56984cf132f5defefb48cfe51",
+      "prev_hash": "be9f52336f7abd133ca278a6062dc96ed6546a3d9b6e25b165b54bc1cfae76f1",
+      "hash": "4d78e75d8ecb30f120338e3f67b582d9b83d4573078d5d246a922ddb198a1991"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ivo Fequas",
+      "email": "ivo.fequas@thistlegrid.example",
+      "signature_text": "Ivo Fequas",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7f1f39b79b1f85feebf51bc69ae079a7e138b13631e978bc8e190b8a8894e691",
+      "manifest_sha256": "c41dcf40c2c5a887963f7879340918dbbd4e68a56984cf132f5defefb48cfe51",
+      "prev_hash": "4d78e75d8ecb30f120338e3f67b582d9b83d4573078d5d246a922ddb198a1991",
+      "hash": "823ccc1e62084d19f444405133807b6dcab184f13d5528895dc7730865ee3673"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7f1f39b79b1f85feebf51bc69ae079a7e138b13631e978bc8e190b8a8894e691",
+      "manifest_sha256": "c41dcf40c2c5a887963f7879340918dbbd4e68a56984cf132f5defefb48cfe51",
+      "prev_hash": "823ccc1e62084d19f444405133807b6dcab184f13d5528895dc7730865ee3673",
+      "hash": "d1b05c91ee80e6d531fb2ef85f25d77ea36ae9b265c345d028b651e211a70b02"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a43137d7097bb976788f0d36069770bfcff4df67365629420f7a399356f82e2a",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7f1f39b79b1f85feebf51bc69ae079a7e138b13631e978bc8e190b8a8894e691",
+      "manifest_sha256": "c41dcf40c2c5a887963f7879340918dbbd4e68a56984cf132f5defefb48cfe51",
+      "prev_hash": "d1b05c91ee80e6d531fb2ef85f25d77ea36ae9b265c345d028b651e211a70b02",
+      "hash": "189564300e21e8a451036343328960bf3a00cddf2b73f54692097d5e456798df"
+    }
+  ]
+}

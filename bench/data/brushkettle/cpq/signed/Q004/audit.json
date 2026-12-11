@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BRUS-Q004",
+      "quote_sha256": "22bdac0d1ddc7bc815b8e0a2b9ff68788dc90aee298955b64776090fa7ae943e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Amos Jaca",
+          "email": "amos.jaca@diahe.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Yuki Liskbal",
+          "email": "yuki.liskbal@brushkettle.example"
+        }
+      ],
+      "document_sha256": "75b72267bff5e46c828c7421c834bd6ee37d3c2b55100058d09a1ecf77ed4cdc",
+      "manifest_sha256": "986a8807371e2d9e4cfc1332048a0c0196e62efd60194a8b1fce2e2ff54dcfdb",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "821a0445efab077ae1d6db28c1cd51d1d6f01763555f03c2290e12b002813c23"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Amos Jaca",
+      "email": "amos.jaca@diahe.example",
+      "signature_text": "Amos Jaca",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "75b72267bff5e46c828c7421c834bd6ee37d3c2b55100058d09a1ecf77ed4cdc",
+      "manifest_sha256": "986a8807371e2d9e4cfc1332048a0c0196e62efd60194a8b1fce2e2ff54dcfdb",
+      "prev_hash": "821a0445efab077ae1d6db28c1cd51d1d6f01763555f03c2290e12b002813c23",
+      "hash": "cae6f2bbfc47c147fc8bab485e17025382939a2a438faec37af22a6ad1fc109a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Yuki Liskbal",
+      "email": "yuki.liskbal@brushkettle.example",
+      "signature_text": "Yuki Liskbal",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "75b72267bff5e46c828c7421c834bd6ee37d3c2b55100058d09a1ecf77ed4cdc",
+      "manifest_sha256": "986a8807371e2d9e4cfc1332048a0c0196e62efd60194a8b1fce2e2ff54dcfdb",
+      "prev_hash": "cae6f2bbfc47c147fc8bab485e17025382939a2a438faec37af22a6ad1fc109a",
+      "hash": "f157722d14aa6ac705a8efb897d22c6a96acae91c9f9d293d0cefc1d17da0958"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "75b72267bff5e46c828c7421c834bd6ee37d3c2b55100058d09a1ecf77ed4cdc",
+      "manifest_sha256": "986a8807371e2d9e4cfc1332048a0c0196e62efd60194a8b1fce2e2ff54dcfdb",
+      "prev_hash": "f157722d14aa6ac705a8efb897d22c6a96acae91c9f9d293d0cefc1d17da0958",
+      "hash": "59fc911158818906ba73e1c04e78f28ee4418eebd5e2ef753d5917815aa20c04"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "25bca51ef99c5df4670b0664ccb8d53506893298cd8a0ce6d45b6766105df9ef",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "75b72267bff5e46c828c7421c834bd6ee37d3c2b55100058d09a1ecf77ed4cdc",
+      "manifest_sha256": "986a8807371e2d9e4cfc1332048a0c0196e62efd60194a8b1fce2e2ff54dcfdb",
+      "prev_hash": "59fc911158818906ba73e1c04e78f28ee4418eebd5e2ef753d5917815aa20c04",
+      "hash": "df1fe4ee4bf7811184619c4b1df465451f9e0d58b71ae13d301b09a70df76260"
+    }
+  ]
+}

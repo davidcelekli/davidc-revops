@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Kuvbriss",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Cass Lalnaess",
+      "email": "cass.lalnaess@kuvbriss.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Lene Miathstiax",
+      "email": "lene.miathstiax@oddfathom.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "8430af139decd3c15b2ab2ac6812e503000eebe265de5f63470a964dbeffe06b",
+    "document.html": "39f045d3801253e022dc34df74efa110f82ee678738dd43e8798fd47f9358519",
+    "document.pdf": "255df0fa77b727674ecae0736c0ed594b7ed4a9f8928ad44c0901911c6bf573f"
+  },
+  "replaced_characters": []
+}

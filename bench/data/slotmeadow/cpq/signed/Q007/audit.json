@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SLOT-Q007",
+      "quote_sha256": "928aaea13f1a3892e88f0ae159011b602530f3e155b0998ca447abeee24a9259",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Sable Stymlein",
+          "email": "sable.stymlein@stindpoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Xan Shagin",
+          "email": "xan.shagin@slotmeadow.example"
+        }
+      ],
+      "document_sha256": "676601cf73df2c03cca26b680d625aeb8c1d0d7d1400ee2bcd5b9ca2b3aa073c",
+      "manifest_sha256": "6ab68d0479a558781f9ce79be8fe179e385786e072993d67cad0bc226b5b493f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "7bc1bf0977cdce8a2c6f54d8dee9a685e7433fac0783378e9accf9e9b95a4804"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Sable Stymlein",
+      "email": "sable.stymlein@stindpoint.example",
+      "signature_text": "Sable Stymlein",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "676601cf73df2c03cca26b680d625aeb8c1d0d7d1400ee2bcd5b9ca2b3aa073c",
+      "manifest_sha256": "6ab68d0479a558781f9ce79be8fe179e385786e072993d67cad0bc226b5b493f",
+      "prev_hash": "7bc1bf0977cdce8a2c6f54d8dee9a685e7433fac0783378e9accf9e9b95a4804",
+      "hash": "a591c9702d3f0e565557297ae3956100c7f0185902727de6366f4b314b7c69f2"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Xan Shagin",
+      "email": "xan.shagin@slotmeadow.example",
+      "signature_text": "Xan Shagin",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "676601cf73df2c03cca26b680d625aeb8c1d0d7d1400ee2bcd5b9ca2b3aa073c",
+      "manifest_sha256": "6ab68d0479a558781f9ce79be8fe179e385786e072993d67cad0bc226b5b493f",
+      "prev_hash": "a591c9702d3f0e565557297ae3956100c7f0185902727de6366f4b314b7c69f2",
+      "hash": "db1614fbcb1c9ac69a62f6ed0bfa616048c6c3228722900d09bfdedf95af5b35"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "676601cf73df2c03cca26b680d625aeb8c1d0d7d1400ee2bcd5b9ca2b3aa073c",
+      "manifest_sha256": "6ab68d0479a558781f9ce79be8fe179e385786e072993d67cad0bc226b5b493f",
+      "prev_hash": "db1614fbcb1c9ac69a62f6ed0bfa616048c6c3228722900d09bfdedf95af5b35",
+      "hash": "7e181f16e55555f1ed6b8806b00508e6db7ddc7968df182096825df6993da342"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "3de66c7d976edc7ea263206779777ab03238a436ae6e097e7ac2fc5583a166fa",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "676601cf73df2c03cca26b680d625aeb8c1d0d7d1400ee2bcd5b9ca2b3aa073c",
+      "manifest_sha256": "6ab68d0479a558781f9ce79be8fe179e385786e072993d67cad0bc226b5b493f",
+      "prev_hash": "7e181f16e55555f1ed6b8806b00508e6db7ddc7968df182096825df6993da342",
+      "hash": "e191a2ce5047fae9df28ce8e8bd72f47f0d08421268428c2357d069830a43dfd"
+    }
+  ]
+}

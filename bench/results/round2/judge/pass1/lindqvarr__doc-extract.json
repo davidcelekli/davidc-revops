@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Field values match fields.json (e.g. net price JPY 29,880,596.3).",
+   "quote": "\"display\": \"JPY 29,880,596.3\""
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Money uses the document's JPY ISO code before the figure.",
+   "quote": "| list_price | JPY 54,328,356.91 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Field table columns describe their contents.",
+   "quote": "| Field | Value | Page | Quoted text | Confidence | Rule |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report ends with an instruction to the agent to verify claims with verify.ts.",
+   "quote": "Check it with `verify.ts`: write each value you will report as a claim"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Derived notice deadline (2027-01-31 minus 60 days = 2026-12-02) and counts agree.",
+   "quote": "notice_deadline: 2026-12-02, from end_date and notice_period"
+  }
+ ]
+}

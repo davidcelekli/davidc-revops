@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Seloft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Noor Stouroult",
+      "email": "noor.stouroult@seloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Teo Pothusk",
+      "email": "teo.pothusk@thistlegrid.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "7caf34f97bd0423b1b3286adc81990c01fe760882602f871d273ced104ecf241",
+    "document.html": "8f59bbd9e752e761a38b1aa978e9c25046707e15ab480273439bf1997b68064b",
+    "document.pdf": "4fecefb75fd4f8c8fb881a922ce1e16e6c0ecd775497e549b0a726604ab9d12c"
+  },
+  "replaced_characters": []
+}

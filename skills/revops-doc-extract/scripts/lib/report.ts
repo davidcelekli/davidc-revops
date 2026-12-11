@@ -147,7 +147,7 @@ export function renderReport(doc: DocumentJson, tree: TreeJson, chunks: Chunk[],
   }
   if (fields.ignored_on_instruction_like_lines > 0) out.push(`- ${fields.ignored_on_instruction_like_lines} match(es) on instruction-like lines were ignored.`);
   out.push("");
-  out.push("## Before using a value", "", "Check it with `verify.ts`: write each value you will report as a claim (value, page, exact quote from `reading_order.md`) and report only the claims that pass.", "");
+  out.push("## Before using a value", "", "The values above were read by rules and are leads, not answers. Confirm each value against its quoted text on the cited page of `reading_order.md` before relying on it, weak and conflicting values first.", "");
   return out.join("\n");
 }
 

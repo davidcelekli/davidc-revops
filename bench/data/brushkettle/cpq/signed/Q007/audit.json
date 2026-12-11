@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BRUS-Q007",
+      "quote_sha256": "24e9669520793168863b003b2fac02a16c8b17ccf87f735d5221c7606a8db6b5",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Gale Virbult",
+          "email": "gale.virbult@zyskdorn.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Hale Tryrnwu",
+          "email": "hale.tryrnwu@brushkettle.example"
+        }
+      ],
+      "document_sha256": "83d4f179886b2f730caac4407bf066526929eebe69e83e98eb6f27590c9ab15c",
+      "manifest_sha256": "15b75e10b604ba3636daa31ab5bb1356be05524e1d194f98688c9539983412d3",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "48857288a4803b19e8363ed19a4ec18485e9c7569caeb9ff4b77b681f5f5a8e9"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Gale Virbult",
+      "email": "gale.virbult@zyskdorn.example",
+      "signature_text": "Gale Virbult",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "83d4f179886b2f730caac4407bf066526929eebe69e83e98eb6f27590c9ab15c",
+      "manifest_sha256": "15b75e10b604ba3636daa31ab5bb1356be05524e1d194f98688c9539983412d3",
+      "prev_hash": "48857288a4803b19e8363ed19a4ec18485e9c7569caeb9ff4b77b681f5f5a8e9",
+      "hash": "0be6a5bbe1c4481419b48fb81d8fe5ec12ebbf373fb3bcf73ee54015cbbbf5e9"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Hale Tryrnwu",
+      "email": "hale.tryrnwu@brushkettle.example",
+      "signature_text": "Hale Tryrnwu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "83d4f179886b2f730caac4407bf066526929eebe69e83e98eb6f27590c9ab15c",
+      "manifest_sha256": "15b75e10b604ba3636daa31ab5bb1356be05524e1d194f98688c9539983412d3",
+      "prev_hash": "0be6a5bbe1c4481419b48fb81d8fe5ec12ebbf373fb3bcf73ee54015cbbbf5e9",
+      "hash": "b2a8cde67d9f9d25088bc36f5a1c965e1c4418f2a76374afa3fd17c3e2fde2b5"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "83d4f179886b2f730caac4407bf066526929eebe69e83e98eb6f27590c9ab15c",
+      "manifest_sha256": "15b75e10b604ba3636daa31ab5bb1356be05524e1d194f98688c9539983412d3",
+      "prev_hash": "b2a8cde67d9f9d25088bc36f5a1c965e1c4418f2a76374afa3fd17c3e2fde2b5",
+      "hash": "e5c630aebd45131e2d83f9bfb4c82a7f08737298b7d396a71f41ec04f851727c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "cd0f2a234664732a1e5e1650bd8a41cbdadd3af60935c3ae8225ff44b10cfd02",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "83d4f179886b2f730caac4407bf066526929eebe69e83e98eb6f27590c9ab15c",
+      "manifest_sha256": "15b75e10b604ba3636daa31ab5bb1356be05524e1d194f98688c9539983412d3",
+      "prev_hash": "e5c630aebd45131e2d83f9bfb4c82a7f08737298b7d396a71f41ec04f851727c",
+      "hash": "1ada2748c80f790d5acbcff6503b74a1d22bada1a3fc399db31d3edcb192e9bc"
+    }
+  ]
+}

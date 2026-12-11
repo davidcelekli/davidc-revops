@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Rule counts, discount figures and leakage totals match deal_desk_summary.json, realization.csv and reconciliation_exceptions.csv.",
+   "quote": "Possible leakage: **$22,714**; possible timing differences: $0; possible overbilling (customer risk): $21,335."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All money is in $, matching USD data.",
+   "quote": "O000110 (Lenhub GmbH): year 1 underbilled, possible leakage, $21,686."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Column labels (Deals, Avg discount, vs team; Approver, Range, Median) match the summary JSON values.",
+   "quote": "| Rep | Deals | Avg discount | vs team |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions or placeholders.",
+   "quote": "Not legal, tax or accounting advice."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Band, week and rep deal counts each sum to 130; leakage is $21,686 + $1,028 across 2 exceptions.",
+   "quote": "$22,714 of possible leakage across 2 exceptions"
+  }
+ ]
+}

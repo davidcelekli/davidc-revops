@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MARR-Q007",
+      "quote_sha256": "124acc39871da1001a902e2be575cb717b7d5564fcfbc64c56b4c118b7c202a6",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Wyn Prilmuth",
+          "email": "wyn.prilmuth@tresquia.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bram Thultquei",
+          "email": "bram.thultquei@marrowstack.example"
+        }
+      ],
+      "document_sha256": "8068e7d37ada514e8b7ae7cd0a215ca542c76cd0b734188213ac695ac35a2b84",
+      "manifest_sha256": "ed62fa2293440a50a824e642a89b7db83c01dbdbc6170d8a8e7a6e22a6a57c17",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f338ea69d93eceac7d2ca73e05ad73a3ce6f2d1e0a90a41491f9a5ec496c6343"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Wyn Prilmuth",
+      "email": "wyn.prilmuth@tresquia.example",
+      "signature_text": "Wyn Prilmuth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "8068e7d37ada514e8b7ae7cd0a215ca542c76cd0b734188213ac695ac35a2b84",
+      "manifest_sha256": "ed62fa2293440a50a824e642a89b7db83c01dbdbc6170d8a8e7a6e22a6a57c17",
+      "prev_hash": "f338ea69d93eceac7d2ca73e05ad73a3ce6f2d1e0a90a41491f9a5ec496c6343",
+      "hash": "4a04adc894c2b6df227850d4443b2ce07bc3f78d20b0ef6684e29ae2f851e9ba"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bram Thultquei",
+      "email": "bram.thultquei@marrowstack.example",
+      "signature_text": "Bram Thultquei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8068e7d37ada514e8b7ae7cd0a215ca542c76cd0b734188213ac695ac35a2b84",
+      "manifest_sha256": "ed62fa2293440a50a824e642a89b7db83c01dbdbc6170d8a8e7a6e22a6a57c17",
+      "prev_hash": "4a04adc894c2b6df227850d4443b2ce07bc3f78d20b0ef6684e29ae2f851e9ba",
+      "hash": "4f40b6772326aae528d8335225223a7bfa1752d67a9de48e6e3f66433ddb3971"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8068e7d37ada514e8b7ae7cd0a215ca542c76cd0b734188213ac695ac35a2b84",
+      "manifest_sha256": "ed62fa2293440a50a824e642a89b7db83c01dbdbc6170d8a8e7a6e22a6a57c17",
+      "prev_hash": "4f40b6772326aae528d8335225223a7bfa1752d67a9de48e6e3f66433ddb3971",
+      "hash": "916714822e9985b7eb4a252b412681ce38fab56abdfc27a5a21c1f762b4754e6"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "812f11ee5daded5107a165c4d277faa0ad38b740f43a2e32d1ba6377293b3c55",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8068e7d37ada514e8b7ae7cd0a215ca542c76cd0b734188213ac695ac35a2b84",
+      "manifest_sha256": "ed62fa2293440a50a824e642a89b7db83c01dbdbc6170d8a8e7a6e22a6a57c17",
+      "prev_hash": "916714822e9985b7eb4a252b412681ce38fab56abdfc27a5a21c1f762b4754e6",
+      "hash": "de3e6503510c2ab928a7d837a826842d33d7ad057158335e4cf589e393752ba1"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Traewiv SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Liv Gaquas",
+      "email": "liv.gaquas@traewiv.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Nyla Thianji",
+      "email": "nyla.thianji@quenby.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "3864dd774dfc75b4e9ba0b3e726676ee476b52da0177bfa3374e3d29147cbc1a",
+    "document.html": "39b887e9e5907044cdc736c810d362adeae1dcd62e0287f9c5b9ee4c76655853",
+    "document.pdf": "3e6d924336ca30e8bc3baafe20c401a2b8a2ee9eceed125521ea896f94256528"
+  },
+  "replaced_characters": []
+}

@@ -30,6 +30,7 @@ import revops_labels as rl  # noqa: E402
 DEFAULTS = {
     "buckets": [30, 60, 90],            # [pack default] T-30 / T-60 / T-90 days before renewal
     "trap_window_days": 30,             # [pack default] notice deadline within this many days is a trap
+    "notice_soon_days": 14,             # [pack default] "Notices due soon": deadlines within this many days
     "successor_gap_days": 45,           # [pack default] a later contract starting this close to the end renews it
     "successor_min_share": 0.5,         # [pack default] ... if it is at least this share of the old annual value
     "uplift_tolerance_pct": 0.05,       # [pack default] percentage points of rounding allowed over the cap
@@ -71,8 +72,8 @@ def check_config(cfg):
     b = cfg["buckets"]
     if not (isinstance(b, list) and b and all(isinstance(x, int) and x > 0 for x in b) and b == sorted(set(b))):
         return "buckets must be a rising list of whole days, such as [30, 60, 90]"
-    for k in ("trap_window_days", "successor_gap_days", "champion_inactive_days", "backtest_horizon_months",
-              "small_sample"):
+    for k in ("trap_window_days", "notice_soon_days", "successor_gap_days", "champion_inactive_days",
+              "backtest_horizon_months", "small_sample"):
         if not isinstance(cfg[k], int) or cfg[k] < 0:
             return f"{k} must be a whole number of 0 or more"
     w = cfg["health_weights"]
@@ -134,6 +135,7 @@ ALIASES = {
         "expansion": ["expansion", "expansion_arr", "upsell"],
         "contraction": ["contraction", "contraction_arr", "downsell"],
         "churn": ["churn", "churn_arr", "churned_arr"],
+        "currency": ["currency", "currency_code"],
     },
     "signals": {
         "account": ["account", "account_name", "customer", "account_id"],
@@ -917,6 +919,11 @@ def calendar(contracts, as_of, cfg):
                                                                                         "term_months")]
         if st and st not in RENEWED | ENDED | {"active", "open"}:
             checks.append(f"status '{c['status_text']}' not read as renewed or ended")
+        if row["status"] == "open":
+            checks = passed_note(row, f) + checks
+        elif row["status"].startswith("past renewal") and row["days_to_deadline"] != "":
+            checks.insert(0, f"renewal date and notice deadline both passed (deadline {-row['days_to_deadline']} "
+                             "days ago): confirm status")
         row["checks"] = "; ".join(dict.fromkeys(checks + near))
         row["sources"] = "; ".join(dict.fromkeys(c["sources"]))
         rows.append(row)
@@ -931,6 +938,29 @@ CALENDAR_COLS = ["contract_id", "account", "owner", "status", "renewal_date", "r
 
 
 BASIS_UNKNOWN = "computed: latest possible if calendar days; earlier if business days"
+
+
+def passed_note(row, f):
+    """An open contract whose notice deadline (or its rough business-day reading) is already behind the as-of date."""
+    d = row["days_to_deadline"]
+    if d != "" and d < 0:
+        return [f"notice deadline passed {-d} days ago" + (" (latest possible date)" if row["deadline_status"] ==
+                                                           BASIS_UNKNOWN else "")]
+    biz, left = rough_business(row, f)
+    if biz is not None and left < 0:
+        return [f"business-day notice deadline roughly {biz.isoformat()} has probably passed ({-left} days ago; "
+                "holidays ignored): count it"]
+    return []
+
+
+def rough_business(row, f):
+    """(rough deadline, days left) for business-day notice with a renewal date: notice days x 7/5 back, rounded up,
+    holidays ignored. (None, None) otherwise."""
+    if not (row["deadline_status"].startswith("not computed: business days") and row["days_to_renewal"] != ""):
+        return None, None
+    ren = dt.date.fromisoformat(row["renewal_date"])
+    biz = business_guess(ren, f["notice_days"]["value"])
+    return biz, row["days_to_renewal"] - (ren - biz).days
 
 
 def business_guess(renewal, n):
@@ -1019,6 +1049,21 @@ def traps(rows, cfg):
         x.setdefault("_sort", x["days_to_deadline"])
     out.sort(key=lambda x: (x["_sort"], x["account"]))
     return {"traps": out, "count_by_hand": by_hand}
+
+
+def missed_windows(rows):
+    """Open contracts (not renewed or cancelled) whose notice deadline has passed while the renewal date has not,
+    whatever their auto-renew value; soonest renewal first."""
+    out = [r for r in rows if is_open(r) and r["days_to_deadline"] != "" and r["days_to_deadline"] < 0
+           and r["days_to_renewal"] != "" and r["days_to_renewal"] >= 0]
+    return sorted(out, key=lambda r: (r["days_to_renewal"], r["account"], r["contract_id"]))
+
+
+def notices_due(rows, cfg):
+    """Open contracts whose notice deadline falls within notice_soon_days (today included); soonest first."""
+    n = cfg["notice_soon_days"]
+    out = [r for r in rows if is_open(r) and r["days_to_deadline"] != "" and 0 <= r["days_to_deadline"] <= n]
+    return sorted(out, key=lambda r: (r["days_to_deadline"], r["account"], r["contract_id"]))
 
 
 # ---------------------------------------------------------------- uplift
@@ -1279,8 +1324,18 @@ def at_risk(rows, hl, champ, cfg):
             if isinstance(r["annual_value"], (int, float)):
                 vals[r["currency"]] += r["annual_value"]
         acct = names.get(k) or st.get("account") or (first["account"] if first else k)
-        out.append({"account": acct, "health_score": h["score"] if h and h["score"] is not None else "",
-                    "band": h["band"] if h else "not assessed: no signals", "coverage": h["coverage"] if h else "",
+        band = h["band"] if h else "not assessed: no signals"
+        # a single signal scoring under the red line (the champion's own score aside) counts as a kind of signal
+        weak = [f"{s} {fmt_value(v)}" for s, v in ((h or {}).get("signals") or {}).items()
+                if s != "champion" and v is not None and v < cfg["health_red"]] if band != "Red" else []
+        if weak:
+            reasons.append("weak signal: " + ", ".join(weak))
+        signals = bool(h and h["band"] == "Red") + bool(st["left"] and cfg["champion_left_is_risk"]) + \
+            bool(st["inactive"]) + bool(weak)   # kinds of signal, not contacts: two quiet champions are one
+        act = band in ("Red", "Yellow") or bool(st["left"] and cfg["champion_left_is_risk"]) or signals >= 2
+        out.append({"account": acct, "tier": "action" if act else "watch",
+                    "health_score": h["score"] if h and h["score"] is not None else "",
+                    "band": band, "coverage": h["coverage"] if h else "",
                     "reasons": "; ".join(reasons),
                     "renewal_date": first["renewal_date"] if first else "",
                     "days_to_renewal": first["days_to_renewal"] if first else "",
@@ -1290,13 +1345,13 @@ def at_risk(rows, hl, champ, cfg):
                     "currency": next(iter(vals)) if len(vals) == 1 else "",
                     "signals": "; ".join(f"{s} {v}" for s, v in (h["signals"].items() if h else []) if v is not None),
                     "signals_date": h["as_of"] if h else ""})
-    out.sort(key=lambda x: (x["days_to_renewal"] == "", x["days_to_renewal"] if x["days_to_renewal"] != "" else 0,
-                            x["account"]))
+    out.sort(key=lambda x: (x["tier"] != "action", x["days_to_renewal"] == "",
+                            x["days_to_renewal"] if x["days_to_renewal"] != "" else 0, x["account"]))
     return out
 
 
 AT_RISK_COLS = ["account", "health_score", "band", "coverage", "reasons", "renewal_date", "days_to_renewal", "bucket",
-                "owner", "annual_value", "currency", "signals", "signals_date"]
+                "owner", "annual_value", "currency", "signals", "signals_date", "tier"]
 
 
 # ---------------------------------------------------------------- wilson
@@ -1351,7 +1406,7 @@ def load_movements(path):
             if amounts[k]:
                 signs[k].add(amounts[k] > 0)
         out.append({"account": r.get("account", ""), "key": norm_key(r.get("account", "")),
-                    "month": dt.date(m.year, m.month, 1), "starting": start,
+                    "currencies": row_currencies(r), "month": dt.date(m.year, m.month, 1), "starting": start,
                     **{k: abs(v or 0.0) for k, v in amounts.items()}, "_raw": r["_raw"], "_row": r["_row"]})
     if negative:
         out.notes.append(f"{len(negative)} movement row(s) left out: a negative new, expansion or starting value "
@@ -1362,6 +1417,77 @@ def load_movements(path):
             out.notes.append(f"{k} is written with both signs in {name}; every value is read as a decrease of its size")
     return out, {"file": name, "rows": len(rows), "unreadable_rows": bad, "columns": sorted(cols),
                  "not_matched": unmatched, "has_starting": "starting" in cols, "raw": rows}
+
+
+SHARED_SIGNS = {"$": {"USD", "CAD", "AUD", "NZD", "HKD", "SGD", "MXN", "BRL"}, "¥": {"JPY", "CNY"}}
+
+
+def row_currencies(r):
+    """Currencies a movement row states: its currency column, or the codes and signs in its amount cells. A bare $ or
+    ¥ names several currencies, so it is kept as the sign and resolved against the contracts later."""
+    col = str(r.get("currency", "") or "").strip()
+    if col:
+        return {money_currency(col) or col.upper()}
+    out = set()
+    for k in ("starting", "new", "expansion", "contraction", "churn"):
+        t = str(r.get(k, "") or "").strip().strip("()").strip()
+        c = money_currency(t)
+        if c:
+            out.add(c)
+        else:
+            out.update(sign for sign in SHARED_SIGNS if t.startswith(sign) or t.endswith(sign))
+    return out
+
+
+def retention_currency(moves, contracts):
+    """(currency or None, why retention can't be added up or None, notes). The movements' own currency wins; with
+    none stated, the contracts of the accounts in the movements decide. Two currencies are never added."""
+    book = defaultdict(set)
+    for c in contracts:
+        cur, av = c["fields"].get("currency"), c["fields"].get("annual_value")
+        ccy = cur["value"] if usable(cur) else (av.get("currency") if usable(av) else None)
+        if ccy:
+            for k in {norm_key(c["account"]), norm_key(c.get("account_id") or "")} - {""}:
+                book[k].add(ccy)
+    every = set().union(*book.values()) if book else set()
+
+    def resolve(t):
+        hit = every & SHARED_SIGNS.get(t, set())
+        return next(iter(hit)) if len(hit) == 1 else t
+
+    stated = {resolve(t) for m in moves for t in m.get("currencies", ())}
+    accts = {m["key"] for m in moves}
+    if len(stated) > 1:
+        return None, (f"the movements mix currencies ({', '.join(sorted(stated))}): amounts in different currencies "
+                      "are never added, so retention is not assessed; run it once per currency"), []
+    if stated:
+        ccy = next(iter(stated))
+        if ccy in SHARED_SIGNS:
+            named = sorted(every & SHARED_SIGNS[ccy])
+            return ccy, None, [f"the movements are written in {ccy} and which currency {ccy} means is not stated" +
+                               (f" (the contracts use {' and '.join(named)})" if named else "") +
+                               f": amounts are shown with {ccy} and added as one currency"]
+        other = sorted(k for k in accts if book.get(k) and book[k] != {ccy})
+        notes = []
+        if other:
+            names = sorted({m["account"] for m in moves if m["key"] in other})
+            notes.append(f"{len(other)} account(s) in the movements have contracts in "
+                         f"{', '.join(sorted(set().union(*(book[k] for k in other)) - {ccy}))} "
+                         f"({', '.join(names[:5])}{', ...' if len(names) > 5 else ''}); their movements are written in "
+                         f"{ccy}, so they are taken as already converted to {ccy} and added with the rest: check "
+                         "the conversion was done before the export")
+        return ccy, None, notes
+    held = set().union(*(book[k] for k in accts if k in book)) if any(k in book for k in accts) else set()
+    if len(held) > 1:
+        return None, (f"the movements state no currency and the contracts of their accounts mix currencies "
+                      f"({', '.join(sorted(held))}): amounts in different currencies are never added, so retention "
+                      "is not assessed; give the movements a currency column or write each amount with its currency "
+                      "(such as $ or €)"), []
+    if held:
+        ccy = next(iter(held))
+        return ccy, None, [f"the movements state no currency: amounts are read in {ccy}, the currency of their "
+                           "accounts' contracts"]
+    return None, None, ["no currency is stated in the movements or the contracts, so amounts carry no currency"]
 
 
 class Moves(list):
@@ -1508,7 +1634,7 @@ def retention(moves, cfg):
         if len(ms) == 3:
             rows.append(period_row("quarter", q, "", keys, table, ms, small))
         else:
-            notes.append(f"{q} is only partly in the file ({len(ms)} of 3 months), so it has no quarter row")
+            notes.append(f"{q} is only partly in the file ({len(ms)} of 3 months), so it has no quarter row, and no cohort row ends in it")
     # start cohorts: the quarter of an account's first new ARR; accounts holding ARR in the first month are
     # "before <first month>"; accounts whose opening is unknown are "start not found"
     first = months[0]
@@ -1525,6 +1651,7 @@ def retention(moves, cfg):
                       and table[k][m][1]["new"] > 0), None)
         cohorts[quarter_label(m_new) if m_new else "start not found"].append(k)
     qlist = list(quarters)
+    whole = [q for q in qlist if len(quarters[q]) == 3]
     for c in sorted(cohorts, key=lambda c: (c == "start not found", not c.startswith("before"), c)):
         ks = cohorts[c]
         if c == "start not found":
@@ -1536,16 +1663,17 @@ def retention(moves, cfg):
                                    (f" and {len(ks) - 5} more" if len(ks) > 5 else "")})
             continue
         if c.startswith("before"):
-            base_m, later = first, qlist
+            base_m, later = first, whole
         else:
             qi = qlist.index(c)
-            later = qlist[qi + 1:]
+            later = [q for q in qlist[qi + 1:] if q in whole]
             base_m = add_months(quarters[c][-1], 1)
             if not later:
                 continue
-        for i, q in enumerate(later):
+        for q in later:
             ms = [m for m in months if base_m <= m <= quarters[q][-1]]
-            r = period_row("cohort", q, c, ks, table, ms, small, i + (0 if c.startswith("before") else 1))
+            since = qlist.index(q) - (0 if c.startswith("before") else qi)
+            r = period_row("cohort", q, c, ks, table, ms, small, since)
             rows.append(r)
     return {"rows": rows, "notes": list(dict.fromkeys(notes)), "months": [month_label(m) for m in months],
             "accounts": {names[k] for k in keys}}
@@ -1554,7 +1682,7 @@ def retention(moves, cfg):
 RETENTION_COLS = ["grain", "period", "cohort", "quarters_since", "start", "new", "expansion", "contraction", "churn",
                   "end", "nrr_pct", "grr_pct", "logos_start", "logos_churned", "logo_churn_pct", "logo_churn_low",
                   "logo_churn_high", "revenue_churn_pct", "status", "bridge_nrr_pct", "bridge_grr_pct",
-                  "cohort_expansion", "cohort_contraction", "cohort_churn"]
+                  "cohort_expansion", "cohort_contraction", "cohort_churn", "currency"]
 
 
 # ---------------------------------------------------------------- back-test
@@ -1562,7 +1690,7 @@ RETENTION_COLS = ["grain", "period", "cohort", "quarters_since", "start", "new",
 def backtest(signal_rows, signal_info, moves, cfg, as_of):
     """Does a red score come before churn in the user's own history? Champion status is current only, so the
     back-test scores the other signals."""
-    no = "not validated on your data: "
+    no = "not tested on your data: "
     if not moves:
         return {"status": no + "no arr_movements file, so there is no churn history to test against"}
     if not signal_info.get("dated"):
@@ -1587,7 +1715,7 @@ def backtest(signal_rows, signal_info, moves, cfg, as_of):
     for v in snaps.values():
         v.sort()
     small = cfg["small_sample"]
-    hits = evaluated = unscored = 0
+    hits = evaluated = unscored = earlier = 0
     for k, m in events:
         before = [s for s in snaps.get(k, []) if add_months(m, -h) <= s[0] < m]
         if not before:
@@ -1595,9 +1723,11 @@ def backtest(signal_rows, signal_info, moves, cfg, as_of):
             continue
         evaluated += 1
         hits += before[-1][1] == "Red"
+        earlier += before[-1][1] != "Red" and any(s[1] == "Red" for s in before)
     if not evaluated:
-        return {"status": no + f"none of the {len(events)} churns has a score dated in the {h} months before it",
-                "churn_events": len(events)}
+        return {"status": f"not confirmed on your data: none of the {len(events)} churns has a score dated in the {h} "
+                          "months before it", "horizon_months": h, "churn_events": len(events), "churns_scored": 0,
+                "unscored_churns": unscored}
     last_end = add_months(months[-1], 1) - dt.timedelta(days=1)
     churn_month = defaultdict(list)
     for k, m in events:
@@ -1606,15 +1736,47 @@ def backtest(signal_rows, signal_info, moves, cfg, as_of):
     def churned_after(k, d):
         return any(d < m <= add_months(d, h) for m in churn_month.get(k, []))
 
-    red_x = red_n = 0
+    red_x = red_n = recent = recent_churned = 0
     for k, ss in snaps.items():
         reds = [s for s in ss if s[1] == "Red"]
-        if k not in table or not reds or add_months(reds[0][0], h) > last_end:
+        if k not in table or not reds:
+            continue
+        if add_months(reds[0][0], h) > last_end:   # not h months observed after it yet
+            recent += 1
+            recent_churned += churned_after(k, reds[0][0])
             continue
         red_n += 1
         red_x += churned_after(k, reds[0][0])
-    return {"status": "validated", "horizon_months": h, "churn_events": len(events), "unscored_churns": unscored,
-            "hit_rate": rate(hits, evaluated, small), "precision": rate(red_x, red_n, small)}
+    status = "validated" if 2 * evaluated >= len(events) else (
+        f"partly tested: only {evaluated} of {len(events)} churns could be scored (fewer than half), so the score is "
+        "not confirmed on your data")
+    return {"status": status, "horizon_months": h, "churn_events": len(events), "churns_scored": evaluated,
+            "unscored_churns": unscored, "hit_rate": rate(hits, evaluated, small), "precision": rate(red_x, red_n, small),
+            "red_earlier_not_last": earlier, "red_too_recent": recent, "red_too_recent_churned": recent_churned}
+
+
+def backtest_text(bt):
+    """The back-test line. Each rate names where it starts, since the two read the history from opposite ends."""
+    h = bt["horizon_months"]
+    t = (f"Back-test on your history ({h}-month horizon): {bt['churn_events']} churns: {bt['churns_scored']} scored, "
+         f"{bt['unscored_churns']} could not be scored (no score dated in the {h} months before the churn). "
+         f"Churns whose latest score before the churn was red: {rate_text(bt['hit_rate'])}; accounts that turned red, "
+         f"with {h} months observed after their first red score, and churned within those {h} months: "
+         f"{rate_text(bt['precision'])}.")
+    r, rc = bt.get("red_too_recent") or 0, bt.get("red_too_recent_churned") or 0
+    if r:
+        t += (f" {plural(r, 'account')} turned red too recently to count there" +
+              (f" ({rc} of them {'has' if rc == 1 else 'have'} churned since)." if rc else "."))
+    n = bt.get("red_earlier_not_last") or 0
+    if n:
+        t += (f" The first rate leaves out {plural(n, 'churned account')} that {'was' if n == 1 else 'were'} red "
+              f"earlier in the {h} months but no longer red at {'its' if n == 1 else 'their'} last score before the "
+              "churn.")
+    t += " Champion status is current only, so the back-test leaves it out."
+    if bt["status"] != "validated":
+        t += (" Fewer than half the churns could be scored, so the score is not confirmed on your data: treat it as "
+              "a starting point.")
+    return t
 
 
 # ---------------------------------------------------------------- output helpers
@@ -1660,10 +1822,18 @@ def instruction_like(raw_tables, docs):
     return out
 
 
+SIGNS = {"USD": "$", "EUR": "€", "GBP": "£", "$": "$", "¥": "¥"}
+
+
 def money(x, ccy=""):
+    """The pack's convention: $, € and £ as signs, any other currency as its ISO code before the figure."""
     if x in ("", None) or not isinstance(x, (int, float)):
         return str(x) if x not in (None, "") else "-"
-    return f"{x:,.0f}" + (f" {ccy}" if ccy else "")
+    sign = "-" if x < 0 else ""
+    fig = f"{abs(x):,.0f}"
+    if ccy in SIGNS:
+        return f"{sign}{SIGNS[ccy]}{fig}"
+    return f"{sign}{ccy} {fig}" if ccy else f"{sign}{fig}"
 
 
 def md_cell(v):
@@ -1831,7 +2001,16 @@ def run(a):
         moves, info = load_movements(a.arr_movements)
         inputs["arr_movements"] = {k: v for k, v in info.items() if k != "raw"}
         raw.append((info["file"], info["raw"]))
-        ret = retention(moves, cfg)
+        ccy, problem, cnotes = retention_currency(moves, contracts)
+        if problem:
+            ret = {"rows": [], "notes": [problem] + list(moves.notes), "months": [],
+                   "accounts": {m["account"] for m in moves}}
+        else:
+            ret = retention(moves, cfg)
+            for r in ret["rows"]:
+                r["currency"] = ccy or ""
+            ret["notes"] = cnotes + ret["notes"]
+        ret["currency"] = ccy
         if info["unreadable_rows"]:
             ret["notes"].append(f"{info['unreadable_rows']} movement rows had an unreadable month or amount and were "
                                 "left out")
@@ -1844,7 +2023,7 @@ def run(a):
     if a.signals:
         bt = backtest(sig, sig_info, moves, cfg, as_of)
     else:
-        bt = {"status": "not validated on your data: no signals file, so there is no score to test"}
+        bt = {"status": "not tested on your data: no signals file, so there is no score to test"}
     conf = conflicts(contracts)
     flagged = instruction_like(raw, docs)
     os.makedirs(a.out, exist_ok=True)
@@ -1858,15 +2037,22 @@ def run(a):
     text = report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged, contracts, cfg)
     keep = {x for r in rows for x in (r["account"], r["contract_id"], r["owner"]) if x}
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
-        fh.write("\n".join(NAMES.text(line, keep) for line in text) + "\n")
+        fh.write("\n".join(line if line.startswith("#") else NAMES.text(line, keep) for line in text) + "\n")
     print(json.dumps({"ok": True, "out": a.out, "as_of": as_of.isoformat(), "contracts": len(rows),
                       "traps": len(tr["traps"]), "over_cap": summary["uplift"]["over_cap"],
-                      "at_risk": len(risk), "conflicts": len(conf), "instruction_like": len(flagged)}))
+                      "missed_notice_windows": len(summary["missed_notice_windows"]),
+                      "at_risk": len(risk), "at_risk_action": len(summary["at_risk_action"]),
+                      "conflicts": len(conf), "instruction_like": len(flagged)}))
     return 0
 
 
 def ids(xs, key="contract_id"):
     return [x[key] for x in xs]
+
+
+def weight_sum(cfg):
+    t = sum(cfg["health_weights"].values())
+    return int(t) if float(t).is_integer() else round(t, 2)
 
 
 def build_summary(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged, cfg):
@@ -1881,6 +2067,8 @@ def build_summary(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, f
         "contracts": len(rows), "open": sum(is_open(r) for r in rows),
         "buckets": {b: buckets.get(b, 0) for b in ["Past renewal"] + [f"T-{x}" for x in cfg["buckets"]] + ["Later"]},
         "arr_at_stake": up["at_stake"],
+        "missed_notice_windows": ids(missed_windows(rows)),
+        "notices_due_soon": ids(notices_due(rows, cfg)), "notice_soon_days": cfg["notice_soon_days"],
         "traps": {"missed_window": ids([t for t in tr["traps"] if t["trap"] == "Missed window"]),
                   "deadline_close": ids([t for t in tr["traps"] if t["trap"] == "Deadline close"]),
                   "at_risk_if_business_days": ids([t for t in tr["traps"] if t["trap"] == "At risk if business days"]),
@@ -1895,16 +2083,26 @@ def build_summary(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, f
                    "not_assessed": sum(1 for u in up["rows"] if u["flag"] not in ("Over cap", "Uplift not applied",
                                                                                   "Within cap"))},
         "at_risk": ids(risk, "account"),
+        "at_risk_action": ids([r for r in risk if r["tier"] == "action"], "account"),
+        "watch_list": ids([r for r in risk if r["tier"] == "watch"], "account"),
         "champion_flags": [{"account": f["account"], "contact": f["contact"], "flag": f["flag"]}
                            for f in (champ or {}).get("flags", [])],
         "health": {"accounts_scored": sum(1 for h in hl.values() if h["score"] is not None),
                    "bands": dict(Counter(h["band"] if h["band"] in ("Green", "Yellow", "Red") else "not assessed"
                                          for h in hl.values())),
-                   "weights": cfg["health_weights"], "backtest": bt},
-        "retention": {"latest_month": m[-1] if m else None, "latest_quarter": q[-1] if q else None,
-                      "notes": ret["notes"]},
+                   "weights": cfg["health_weights"], "weights_sum": weight_sum(cfg), "backtest": bt},
+        "retention": {"currency": ret.get("currency"), "latest_month": m[-1] if m else None,
+                      "latest_quarter": q[-1] if q else None, "notes": ret["notes"]},
         "conflicts": conf, "instruction_like": flagged,
     }
+
+
+def share(v, total):
+    return f"{round(100 * v / total, 1):g}%"
+
+
+def plural(n, word, many=None):
+    return f"{n} {word if n == 1 else (many or word + 's')}"
 
 
 def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged, contracts, cfg):
@@ -1913,27 +2111,135 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
     srcs = ", ".join(f"{k} ({v.get('file') or v.get('folder')}, {v.get('rows', v.get('documents'))} "
                      f"{'rows' if 'rows' in v else 'documents'})" for k, v in inputs.items())
     L += [f"Inputs: {srcs}.", ""]
-    # 1. calendar
-    open_rows = [r for r in rows if r["bucket"]]
+    missed, due = missed_windows(rows), notices_due(rows, cfg)
+    action = [r for r in risk if r["tier"] == "action"]
+    watch = [r for r in risk if r["tier"] == "watch"]
+    soon = cfg["notice_soon_days"]
+    auto = sum(r["auto_renew"] == "yes" for r in missed)
+    over = sum(u["flag"] == "Over cap" for u in up["rows"])
+    unconfirmed = sum(r["status"].startswith("past renewal") for r in rows)
+    L += [f"Summary: {plural(sum(is_open(r) for r in rows), 'open contract')}" +
+          (f", plus {unconfirmed} past {'its' if unconfirmed == 1 else 'their'} renewal date with no renewal recorded "
+           "(confirm status)" if unconfirmed else "") + "; "
+          f"{plural(len(missed), 'missed notice window')}" + (f" ({auto} auto-renewing)" if missed else "") +
+          f"; {plural(len(due), 'notice')} due in the next {soon} days; "
+          f"{plural(len(action), 'account')} needing action and {len(watch)} on the watch list; "
+          f"{plural(over, 'renewal quote')} over its uplift cap.", ""]
+    # 1. missed notice windows
+    L += ["## Missed notice windows", ""]
+    if missed:
+        L.append("Open contracts (not renewed or cancelled) whose notice deadline has passed while the renewal date "
+                 "has not, soonest renewal first. Auto-renew yes: it renews on the renewal date unless the contract "
+                 "allows otherwise; read its notice clause before telling anyone it can still be cancelled. Auto-renew "
+                 "no: it won't renew on its own; check whether the contract asked for notice to renew on its terms.")
+        L.append("")
+        L += table(["Contract", "Account", "Renewal", "Notice deadline", "Days since deadline", "Auto-renew",
+                    "Annual value"],
+                   [[r["contract_id"], r["account"], r["renewal_date"],
+                     r["notice_deadline"] + (" (latest possible)" if r["deadline_status"] == BASIS_UNKNOWN else ""),
+                     -r["days_to_deadline"], r["auto_renew"], money(r["annual_value"], r["currency"])] for r in missed])
+    else:
+        L.append("None: no open contract has a notice deadline that has passed.")
+    rough = [(r, *rough_business(r, r["_c"]["fields"])) for r in rows if is_open(r)]
+    gone = [(r, b, d) for r, b, d in rough if b is not None and d < 0]
+    if gone:
+        L += ["", "Business-day notice that has probably passed too (roughly, holidays ignored; count it with the "
+                  "contract's calendar): " + "; ".join(f"{r['contract_id']} {r['account']}, deadline about "
+                                                       f"{b.isoformat()}, renews {r['renewal_date']}" for r, b, d in gone)
+              + "."]
+    L.append("")
+    # 2. notices due soon
+    L += ["## Notices due soon", ""]
+    if due:
+        L.append(f"Open contracts whose notice deadline falls in the next {soon} days [pack default], soonest first.")
+        L.append("")
+        L += table(["Contract", "Account", "Notice deadline", "Days left", "Renewal", "Auto-renew", "Annual value"],
+                   [[r["contract_id"], r["account"],
+                     r["notice_deadline"] + (" (latest possible)" if r["deadline_status"] == BASIS_UNKNOWN else ""),
+                     r["days_to_deadline"], r["renewal_date"], r["auto_renew"], money(r["annual_value"], r["currency"])]
+                    for r in due])
+    else:
+        L.append(f"None in the next {soon} days.")
+    near = [(r, b, d) for r, b, d in rough if b is not None and 0 <= d <= soon]
+    if near:
+        L += ["", "Business-day notice that may fall in the same days (roughly, holidays ignored; count it): " +
+              "; ".join(f"{r['contract_id']} {r['account']}, deadline about {b.isoformat()}" for r, b, d in near) + "."]
+    L.append("")
+    # 3. risk
+    w = cfg["health_weights"]
+    tot = weight_sum(cfg)
+    L += ["## Accounts at risk", "",
+          "Health score: each signal on 0-100, weighted " + ", ".join(f"{k} {fmt_value(v)} ({share(v, tot)})"
+                                                                    for k, v in w.items()) +
+          " [pack default, unsourced], over the signals each account has. " +
+          ("The weights sum to 100." if tot == 100 else
+           f"The weights sum to {tot}, not 100: each is relative, and an account's score is divided by the weights of "
+           "the signals it has, so only the shares in brackets count.") +
+          (f" The five usage, seat, support, NPS and payment weights make 100 and the champion's {fmt_value(w['champion'])} "
+           "sits on top, so the back-test, which leaves the champion out, keeps the same base."
+           if w.get("champion") and tot - w["champion"] == 100 else "") +
+          " Green 80+, Yellow 60-79, Red under 60 [pack default]. Listed: red, or a champion or sponsor who left or went "
+          f"quiet for more than {cfg['champion_inactive_days']} days [pack default].", ""]
+    if "hit_rate" in bt:
+        L.append(backtest_text(bt))
+    else:
+        L.append(f"Back-test: {bt['status']}.")
+    L.append("")
+    if action:
+        L.append(f"Needing action ({len(action)}): of the listed accounts, those that are red or yellow, lost a champion "
+                 "or sponsor, or show two kinds of signal (a quiet champion plus a single signal scoring under "
+                 f"{fmt_value(cfg['health_red'])}); soonest renewal first.")
+        L.append("")
+        L += table(["Account", "Score", "Band", "Reasons", "Renewal", "Bucket", "Annual value"],
+                   [[r["account"], r["health_score"] if r["health_score"] != "" else "-", r["band"], r["reasons"],
+                     r["renewal_date"] or "-", r["bucket"] or "-", money(r["annual_value"], r["currency"])]
+                    for r in action])
+    elif watch:
+        L.append("No account needs action now.")
+    elif not hl and not champ:
+        L.append("Not assessed: no signals or contacts file.")
+    else:
+        L.append("No account is red or has a champion flag.")
+    if watch:
+        L += ["", f"Watch list: {plural(len(watch), 'more account')}, green or unscored, whose only signal is a "
+                  f"champion or sponsor quiet for more than {cfg['champion_inactive_days']} days. They are under Watch "
+                  "list below and in at_risk.csv (tier watch)."]
+    open_keys = {norm_key(r["account"]) for r in rows if is_open(r) or r["status"].startswith("past renewal")}
+    left_out = sorted(a for a in hl if norm_key(a) not in open_keys)
+    if left_out:
+        L += ["", f"{len(left_out)} scored account(s) have no open contract, so they are left out of this list: "
+              f"{', '.join(left_out[:8])}{', ...' if len(left_out) > 8 else ''}."]
+    if champ and champ["not_assessed"]:
+        L += ["", "Champions not assessed (no activity date): " +
+              ", ".join(f"{x['contact']} ({x['account']})" for x in champ["not_assessed"]) + "."]
+    L.append("")
+    # 4. calendar: open renewals only
+    cal = [r for r in rows if is_open(r) or r["status"].startswith("past renewal")]
+    past = [r for r in rows if r not in cal]
     L += ["## Renewal calendar", ""]
     order = [f"T-{b}" for b in cfg["buckets"]] + ["Later", "Past renewal"]
-    cnt = Counter(r["bucket"] for r in open_rows)
-    L.append("Open renewals by bucket [pack default T-30/T-60/T-90]: " +
-             ", ".join(f"{b} {cnt.get(b, 0)}" for b in order) + ".")
+    cnt = Counter(r["bucket"] for r in cal if r["bucket"])
+    L.append("Renewals by bucket (open contracts, plus Past renewal: past the renewal date with no renewal "
+             "recorded) [pack default T-30/T-60/T-90]: " +
+             ", ".join(f"{b} {cnt.get(b, 0)}" for b in order) + "." +
+             (f" No renewal date, so in no bucket: {sum(not r['bucket'] for r in cal)}."
+              if any(not r["bucket"] for r in cal) else "") +
+             (f" Renewed and ended contracts ({len(past)}) are under Past renewals below." if past else ""))
     L.append("Notice deadline = renewal date - notice days, for calendar-day notice (\"computed\"). Business-day "
              "notice gets no date: count it with the contract's own calendar. \"not found\" means a source was "
-             "read and holds no value; \"not assessed\" means no source could be read for it.")
+             "read and holds no value; \"not assessed\" means no deadline could be worked out, and its reason follows it, "
+             "such as conflicting values (listed under Data notes), an unreadable notice period or no renewal date.")
     L.append("")
-    body = []
-    for r in rows:
-        body.append([r["renewal_date"], r["days_to_renewal"], r["bucket"] or r["status"], r["account"],
-                     r["contract_id"], r["owner"] or "-", r["auto_renew"],
-                     r["notice_deadline"] or r["deadline_status"], money(r["annual_value"], r["currency"]),
-                     r["checks"] or "-"])
-    L += table(["Renewal", "Days", "Bucket", "Account", "Contract", "Owner", "Auto-renew", "Notice deadline",
-                "Annual value", "Check"], body)
+    if cal:
+        L += table(["Renewal", "Days", "Bucket", "Account", "Contract", "Owner", "Auto-renew", "Notice deadline",
+                    "Annual value", "Check"],
+                   [[r["renewal_date"], r["days_to_renewal"], r["bucket"] or r["status"], r["account"],
+                     r["contract_id"], r["owner"] or "-", r["auto_renew"], r["notice_deadline"] or r["deadline_status"],
+                     money(r["annual_value"], r["currency"]), r["checks"] or "-"] for r in cal])
+    else:
+        L.append("No open renewals.")
     L.append("")
-    # 2. traps
+    # 5. traps
     L += ["## Auto-renew traps", "",
           f"Auto-renewing open contracts whose notice deadline has passed (Missed window) or falls within "
           f"{cfg['trap_window_days']} days (Deadline close) [pack default window]. With no notice basis, the calendar-day "
@@ -1951,7 +2257,7 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
         L += ["", "Count by hand (no exact date is given):", ""]
         L += [f"- {t['account']} ({t['contract_id']}), renews {t['renewal_date']}: {t['why']}" for t in tr["count_by_hand"]]
     L.append("")
-    # 3. uplift
+    # 6. uplift
     L += ["## Uplift", ""]
     flagged_up = [u for u in up["rows"] if u["flag"] in ("Over cap", "Uplift not applied", "Within cap")]
     if flagged_up:
@@ -1968,63 +2274,49 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
     rest = Counter(u["flag"].split(" (")[0] for u in up["rows"] if u not in flagged_up)
     if rest:
         L += ["", "Not compared: " + "; ".join(f"{k} ({n})" for k, n in sorted(rest.items())) + "."]
-    L += ["", "ARR at stake by bucket (annual value of open contracts; each currency on its own):", ""]
+    L += ["", "ARR at stake by bucket (annual value of open contracts and of those past their renewal date with no "
+                  "renewal recorded; each currency on its own):", ""]
     if up["at_stake"]:
+        in_cal = sum(1 for r in rows if is_open(r) or r["status"].startswith("past renewal"))
+        missing = in_cal - sum(x["contracts"] for x in up["at_stake"])
         L += table(["Bucket", "Currency", "Contracts", "Annual value", "Cap allows", "Planned (contracts)"],
                    [[s["bucket"], s["currency"] or "-", s["contracts"], money(s["annual_value"]),
                      money(s["allowed_uplift"]), f"{money(s['planned'])} ({s['planned_contracts']})"]
                     for s in up["at_stake"]])
+        if missing:
+            L += ["", f"{plural(missing, 'contract')} in the renewal calendar {'is' if missing == 1 else 'are'} not in "
+                      "this table (no renewal date or no readable annual value)."]
     else:
         L.append("No open contract has both a renewal date and an annual value.")
     L.append("")
-    # 4. risk
-    w = cfg["health_weights"]
-    L += ["## Accounts at risk", "",
-          "Health score: each signal on 0-100, weighted " + ", ".join(f"{k} {v}" for k, v in w.items()) +
-          " [pack default, unsourced], over the signals each account has. Green 80+, Yellow 60-79, Red under 60 "
-          "[pack default]. At risk: red, or a champion or sponsor who left or went quiet for more than "
-          f"{cfg['champion_inactive_days']} days [pack default].", ""]
-    if bt["status"] == "validated":
-        L.append(f"Back-test on your history ({bt['horizon_months']}-month horizon, {bt['churn_events']} churns): "
-                 f"churned accounts that were red beforehand {rate_text(bt['hit_rate'])}; red accounts that went on "
-                 f"to churn within the horizon {rate_text(bt['precision'])}. "
-                 "Champion status is current only, so the back-test leaves it out.")
-    else:
-        L.append(f"Back-test: {bt['status']}.")
-    L.append("")
-    if risk:
+    # 7. watch list
+    if watch:
+        L += ["## Watch list", "",
+              "Green or unscored accounts whose only signal is a quiet champion or sponsor. Worth a check-in before the "
+              "renewal; not urgent on this evidence.", ""]
         L += table(["Account", "Score", "Band", "Reasons", "Renewal", "Bucket", "Annual value"],
                    [[r["account"], r["health_score"] if r["health_score"] != "" else "-", r["band"], r["reasons"],
                      r["renewal_date"] or "-", r["bucket"] or "-", money(r["annual_value"], r["currency"])]
-                    for r in risk])
-    elif not hl and not champ:
-        L.append("Not assessed: no signals or contacts file.")
-    else:
-        L.append("No account is red or has a champion flag.")
-    open_keys = {norm_key(r["account"]) for r in rows if is_open(r) or r["status"].startswith("past renewal")}
-    gone = sorted(a for a in hl if norm_key(a) not in open_keys)
-    if gone:
-        L += ["", f"{len(gone)} scored account(s) have no open contract, so they are left out of this list: "
-              f"{', '.join(gone[:8])}{', ...' if len(gone) > 8 else ''}."]
-    if champ and champ["not_assessed"]:
-        L += ["", "Champions not assessed (no activity date): " +
-              ", ".join(f"{x['contact']} ({x['account']})" for x in champ["not_assessed"]) + "."]
-    L.append("")
-    # 5. retention
+                    for r in watch])
+        L.append("")
+    # 8. retention
     L += ["## Retention", ""]
+    ccy = ret.get("currency") or ""
     if not ret["rows"]:
         L.append("Not assessed: no arr_movements file." if not ret["notes"] else "Not assessed.")
     else:
         L.append("GRR = (starting - contraction - churn) / starting; NRR = (starting + expansion - contraction - "
                  "churn) / starting, counting only accounts that held ARR at the period start (accounts new in the period "
-                 "are outside both). revops-dashboards divides period totals by the same start; that figure is in "
-                 "retention.csv as bridge_nrr_pct / bridge_grr_pct. Logo churn counts accounts that went to "
+                 "are outside both). Dividing the period totals by the same start gives a bridge figure, which can "
+                 "differ; it is in retention.csv as bridge_nrr_pct / bridge_grr_pct. Logo churn counts accounts that went to "
                  "zero; revenue churn is churned ARR / starting ARR. The 95% interval is for logo churn, a share of "
                  "accounts; GRR and NRR are ratios of money and have none.")
+        if ccy:
+            L += ["", f"Amounts in {ccy}."]
         L.append("")
         qs = [r for r in ret["rows"] if r["grain"] == "quarter"]
         L += table(["Quarter", "Starting", "NRR", "GRR", "Logo churn", "Revenue churn", "Status"],
-                   [[r["period"], money(r["start"]), pct(r["nrr_pct"]), pct(r["grr_pct"]),
+                   [[r["period"], money(r["start"], ccy), pct(r["nrr_pct"]), pct(r["grr_pct"]),
                      f"{r['logos_churned']} of {r['logos_start']} ({pct(r['logo_churn_pct'])}, 95% CI "
                      f"{pct(r['logo_churn_low'])}-{pct(r['logo_churn_high'])})" if r["logos_start"] != "" else "-",
                      pct(r["revenue_churn_pct"]), r["status"]] for r in qs])
@@ -2035,13 +2327,20 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
         if latest:
             L += ["", "By start cohort (latest quarter each):", ""]
             L += table(["Cohort", "Quarter", "Starting", "NRR", "GRR", "Logos left", "Status"],
-                       [[r["cohort"], r["period"] or "-", money(r["start"]), pct(r["nrr_pct"]), pct(r["grr_pct"]),
+                       [[r["cohort"], r["period"] or "-", money(r["start"], ccy), pct(r["nrr_pct"]), pct(r["grr_pct"]),
                          f"{r['logos_churned']} of {r['logos_start']}" if r["logos_churned"] != "" else "-",
                          r["status"]] for r in latest.values()])
         L += ["", "Monthly figures and every cohort quarter are in retention.csv."]
     if ret["notes"]:
         L += [""] + [f"- {n}" for n in ret["notes"]]
     L.append("")
+    # 9. past renewals
+    if past:
+        L += ["## Past renewals", "", "Renewed or ended contracts, for the record; nothing here needs a notice.", ""]
+        L += table(["Renewal", "Account", "Contract", "Status", "Auto-renew", "Annual value"],
+                   [[r["renewal_date"], r["account"], r["contract_id"], r["status"], r["auto_renew"],
+                     money(r["annual_value"], r["currency"])] for r in past])
+        L.append("")
     # data notes
     L += ["## Data notes", ""]
     blocks = []

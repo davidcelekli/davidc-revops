@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Forecast rows, win rates and coverage figures match forecast.csv and pipeline_summary.json.",
+   "quote": "| rep call | $38,382,274 | - | sum of each rep's latest call for the period |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Data is USD and $ is used throughout.",
+   "quote": "Amounts are in USD (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "\"Total coverage\" shows 0.4x, which is open pipeline / target only; won plus open over target would be about 1.75x.",
+   "quote": "| 2027-Q2 | $47,714,000 | $65,410,558 | $17,854,808 | 0.4x | target met | 1.1x | $0 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report contains a note aimed at the agent referring to SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Rows show a flagged tracking signal while the verdict says only \"within the bias limit\", without acknowledging the flag.",
+   "quote": "| Cora Hurnweil | 6 | 97% | -3% | -6% to -1% | 4% | -6.0 (flag) | within the bias limit |"
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "fail",
+   "reason": "The rep call ($38.4M) is below closed won to date ($65.4M), but the report only compares the call with the model point.",
+   "quote": "The rep call is $32,768,243 below the model point."
+  }
+ ]
+}

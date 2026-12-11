@@ -1,0 +1,45 @@
+{
+  "amount_is": "yearly",
+  "columns": {
+    "Amount": "amount",
+    "Associated Company": "account",
+    "Champion": "champion",
+    "Close Date": "close_date",
+    "Competitor": "competitor",
+    "Deal Stage": "stage",
+    "Economic Buyer": "economic_buyer",
+    "Forecast Category": "forecast_category",
+    "Next Activity Date": "next_step_date",
+    "Next Step": "next_step",
+    "Record ID": "id"
+  },
+  "crm": "csv",
+  "email": {
+    "domain_column": "Company Domain Name",
+    "free_domains": [
+      "gmail.com",
+      "outlook.com",
+      "yahoo.com"
+    ],
+    "own_domains": [
+      "lumenquay.example"
+    ],
+    "record_header": "X-CRM-Record"
+  },
+  "stage_values": {
+    "Closed Lost": "lost",
+    "Closed Won": "won",
+    "Contract Sent": "open",
+    "Decision Maker Bought-In": "open",
+    "Qualified To Buy": "open",
+    "Trial Started": "open"
+  },
+  "stages": [
+    "Trial Started",
+    "Qualified To Buy",
+    "Decision Maker Bought-In",
+    "Contract Sent",
+    "Closed Won",
+    "Closed Lost"
+  ]
+}

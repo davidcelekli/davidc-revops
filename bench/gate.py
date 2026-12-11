@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Bench gate (DESIGN section 4): pass/fail a scored run against its frozen baseline.
 
-    python3 bench/gate.py --report bench/reports/<run_id> [--max-runtime 1800]
+    python3 bench/gate.py --report bench/reports/<run_id> [--max-runtime 5400]
 
 Exit 1 (with every reason listed) when:
   - no baseline was found, or its data/keys fingerprint differs from this run's (refused: re-baseline);
@@ -9,7 +9,7 @@ Exit 1 (with every reason listed) when:
   - any candidate case is error, missing or unscorable, or a baseline case is absent from this run;
   - a case's expected value differs from the baseline's;
   - the decoy false-positive rate on paired decoys rose;
-  - run time (skills + grading) exceeds --max-runtime seconds (default 30 minutes).
+  - run time (skills + grading) exceeds --max-runtime seconds (default 90 minutes: 50 companies, 14,278 checks, take about 75 on an 8-core laptop, most of it grading).
 known_gap cases are reported, never gated, except through `regressed` (a known gap that passed and now fails).
 Exit 0 otherwise. Stdout: one JSON object {"verdict", "reasons", ...}. Stdlib only, Python 3.10+.
 """
@@ -19,7 +19,7 @@ import os
 import sys
 
 
-def judge(sc, max_runtime=1800.0):
+def judge(sc, max_runtime=5400.0):
     reasons = []
     b = sc["baseline"]
     if not b["found"]:
@@ -54,7 +54,7 @@ def judge(sc, max_runtime=1800.0):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Gate a scored bench run against its baseline (lane C)")
     ap.add_argument("--report", required=True, help="folder holding scorecard.json (report.py --slot candidate)")
-    ap.add_argument("--max-runtime", type=float, default=1800.0)
+    ap.add_argument("--max-runtime", type=float, default=5400.0)
     a = ap.parse_args(argv)
     path = os.path.join(a.report, "scorecard.json")
     if not os.path.isfile(path):

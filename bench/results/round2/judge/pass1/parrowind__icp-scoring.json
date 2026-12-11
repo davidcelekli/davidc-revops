@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Data-check and labelling figures (265/180/340 rows, 146 active, 119 churned, best 58, No budget 65) match icp_model.json.",
+   "quote": "\"unmapped_reasons\": {"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Deal sizes are shown as bare figures with no currency sign or code.",
+   "quote": "Median won deal size by tier: Tier 1 3,639, Tier 2 3,400, Tier 3 3,513."
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "Attribute table is introduced as kept at IV of at least 0.1, but every listed IV is 0.03-0.07.",
+   "quote": "Kept: IV of at least 0.1 [convention], in at least 40% of records"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report contains agent-directed notes and a SKILL.md reference.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Verdict says the other checks hold, but the same section flags best-customer capture and says win rate does not rise by tier.",
+   "quote": "The other checks hold."
+  }
+ ]
+}

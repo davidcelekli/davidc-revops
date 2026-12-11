@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ODDF-Q004",
+      "quote_sha256": "baf36e48f20a3da773212d42c60abe10ca586b079f9a70d4f0ab5676bec229df",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Cass Lalnaess",
+          "email": "cass.lalnaess@kuvbriss.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Lene Miathstiax",
+          "email": "lene.miathstiax@oddfathom.example"
+        }
+      ],
+      "document_sha256": "255df0fa77b727674ecae0736c0ed594b7ed4a9f8928ad44c0901911c6bf573f",
+      "manifest_sha256": "a0408e38b914084f7404c1d2e442f528c33486e118c863a43f06c54766413d78",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0e52750955df9397317826fe4517f8a154be82497b8e3eb0b116e0d245a7084b"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Cass Lalnaess",
+      "email": "cass.lalnaess@kuvbriss.example",
+      "signature_text": "Cass Lalnaess",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "255df0fa77b727674ecae0736c0ed594b7ed4a9f8928ad44c0901911c6bf573f",
+      "manifest_sha256": "a0408e38b914084f7404c1d2e442f528c33486e118c863a43f06c54766413d78",
+      "prev_hash": "0e52750955df9397317826fe4517f8a154be82497b8e3eb0b116e0d245a7084b",
+      "hash": "30f3c25aa8109a0f7da39849b3c35fe9830b439b8c759b25a873728db4659279"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Lene Miathstiax",
+      "email": "lene.miathstiax@oddfathom.example",
+      "signature_text": "Lene Miathstiax",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "255df0fa77b727674ecae0736c0ed594b7ed4a9f8928ad44c0901911c6bf573f",
+      "manifest_sha256": "a0408e38b914084f7404c1d2e442f528c33486e118c863a43f06c54766413d78",
+      "prev_hash": "30f3c25aa8109a0f7da39849b3c35fe9830b439b8c759b25a873728db4659279",
+      "hash": "0328aac695b0e3769303c0660731701e7b7344385aff8a1f8be0bc1329ccfc34"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "255df0fa77b727674ecae0736c0ed594b7ed4a9f8928ad44c0901911c6bf573f",
+      "manifest_sha256": "a0408e38b914084f7404c1d2e442f528c33486e118c863a43f06c54766413d78",
+      "prev_hash": "0328aac695b0e3769303c0660731701e7b7344385aff8a1f8be0bc1329ccfc34",
+      "hash": "fea0df01114a626011714ab84c6dd31a83fdac304e59bf0e7bdc0d60e3c3dc3b"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "26e7c3d371a6d39d1005c343391c192ad520f27a2eeab9eca450ba3f4b6056fe",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "255df0fa77b727674ecae0736c0ed594b7ed4a9f8928ad44c0901911c6bf573f",
+      "manifest_sha256": "a0408e38b914084f7404c1d2e442f528c33486e118c863a43f06c54766413d78",
+      "prev_hash": "fea0df01114a626011714ab84c6dd31a83fdac304e59bf0e7bdc0d60e3c3dc3b",
+      "hash": "e87fa8a73f8ac87a932ed8667c6c35996b4a047418bc8a51548e9db8bf0805d1"
+    }
+  ]
+}

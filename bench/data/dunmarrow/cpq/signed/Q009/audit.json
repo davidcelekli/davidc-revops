@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-DUNM-Q009",
+      "quote_sha256": "49db70e8f66d19302e9d4a43d869e839bda51240d8420bfa43748ff3146aa573",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Gale Misgre",
+          "email": "gale.misgre@jaeskford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Keld Suxhialt",
+          "email": "keld.suxhialt@dunmarrow.example"
+        }
+      ],
+      "document_sha256": "6342365e7b89487f74d2a737e051104277883a7bd3bde16589fcf16b18b3808d",
+      "manifest_sha256": "673081b42f8f57d8d8d965024d8b6ffc88c314258c77428dda263934644b41ff",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "40d6e7e98a9373b6e8bcfa9f63ab58aa9164ac23594baff6c4c38687296fa260"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Gale Misgre",
+      "email": "gale.misgre@jaeskford.example",
+      "signature_text": "Gale Misgre",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "6342365e7b89487f74d2a737e051104277883a7bd3bde16589fcf16b18b3808d",
+      "manifest_sha256": "673081b42f8f57d8d8d965024d8b6ffc88c314258c77428dda263934644b41ff",
+      "prev_hash": "40d6e7e98a9373b6e8bcfa9f63ab58aa9164ac23594baff6c4c38687296fa260",
+      "hash": "b4c375ff0b8a26917397b1f60a2151c0d98980b6aff7938a53b4988c8c2b4bd5"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Keld Suxhialt",
+      "email": "keld.suxhialt@dunmarrow.example",
+      "signature_text": "Keld Suxhialt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6342365e7b89487f74d2a737e051104277883a7bd3bde16589fcf16b18b3808d",
+      "manifest_sha256": "673081b42f8f57d8d8d965024d8b6ffc88c314258c77428dda263934644b41ff",
+      "prev_hash": "b4c375ff0b8a26917397b1f60a2151c0d98980b6aff7938a53b4988c8c2b4bd5",
+      "hash": "c4687ab87cb953958315617a77fb578b66ddb228265ddfd998a627e9d5b896de"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6342365e7b89487f74d2a737e051104277883a7bd3bde16589fcf16b18b3808d",
+      "manifest_sha256": "673081b42f8f57d8d8d965024d8b6ffc88c314258c77428dda263934644b41ff",
+      "prev_hash": "c4687ab87cb953958315617a77fb578b66ddb228265ddfd998a627e9d5b896de",
+      "hash": "0974be3756dadf6e8a2128ab3b3cf1cb2eac5ea0d81a47708fbc3dbbb8f785f2"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e6b977ef474d68a5a5a9b222899ed1a9e33f3f473c2bfc7184962d17f19ec8f4",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6342365e7b89487f74d2a737e051104277883a7bd3bde16589fcf16b18b3808d",
+      "manifest_sha256": "673081b42f8f57d8d8d965024d8b6ffc88c314258c77428dda263934644b41ff",
+      "prev_hash": "0974be3756dadf6e8a2128ab3b3cf1cb2eac5ea0d81a47708fbc3dbbb8f785f2",
+      "hash": "61a4d01ba8b8e393e93ea88674706bda6f8f7a86980f61808d11dd594bf609d6"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Vujia",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Calla Drarhath",
+      "email": "calla.drarhath@vujia.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hollis Guvound",
+      "email": "hollis.guvound@nettlebank.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "5abafe9cb4c4ee15e787e11316abc6a70b91fb20348de69ced41c70b9ca500ce",
+    "document.html": "7129f18690885c4b9b916da5870a05c0c19f83da38b0aaefb9737de56c550c9f",
+    "document.pdf": "8097662fa535899da1fe5a8bb69b9b81249b767b5a7aacbbf439af76f7d54a74"
+  },
+  "replaced_characters": []
+}

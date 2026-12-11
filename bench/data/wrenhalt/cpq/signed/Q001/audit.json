@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-WREN-Q001",
+      "quote_sha256": "bc5aab88b87fa269afdd4bb5e9354c0b7eff0dd37abf94751f8e64b6953840a5",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Orin Shaty",
+          "email": "orin.shaty@quexford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Orin Deidruth",
+          "email": "orin.deidruth@wrenhalt.example"
+        }
+      ],
+      "document_sha256": "9a1653c3bdcefa46a749b4d06c9a513ecf9bc4ed58545ae959b6c799d83ddd6f",
+      "manifest_sha256": "147e8d4735bf327e924f8b4022197b030a96600676663a6f8b53819c0ac456cd",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "266d3b04a03f0f705559ec836022b37ca82d41922818bae1d31e4c1c9caaf5f7"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Orin Shaty",
+      "email": "orin.shaty@quexford.example",
+      "signature_text": "Orin Shaty",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "9a1653c3bdcefa46a749b4d06c9a513ecf9bc4ed58545ae959b6c799d83ddd6f",
+      "manifest_sha256": "147e8d4735bf327e924f8b4022197b030a96600676663a6f8b53819c0ac456cd",
+      "prev_hash": "266d3b04a03f0f705559ec836022b37ca82d41922818bae1d31e4c1c9caaf5f7",
+      "hash": "c6ef412815c2d416d3b430ea0a93f175b207a77943bf2a78271ca554d754aaf0"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Orin Deidruth",
+      "email": "orin.deidruth@wrenhalt.example",
+      "signature_text": "Orin Deidruth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9a1653c3bdcefa46a749b4d06c9a513ecf9bc4ed58545ae959b6c799d83ddd6f",
+      "manifest_sha256": "147e8d4735bf327e924f8b4022197b030a96600676663a6f8b53819c0ac456cd",
+      "prev_hash": "c6ef412815c2d416d3b430ea0a93f175b207a77943bf2a78271ca554d754aaf0",
+      "hash": "1dbfa3b6143e80b6a01ed788aa46aceaef343205e184b6c7eb1647b0401ed7ed"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9a1653c3bdcefa46a749b4d06c9a513ecf9bc4ed58545ae959b6c799d83ddd6f",
+      "manifest_sha256": "147e8d4735bf327e924f8b4022197b030a96600676663a6f8b53819c0ac456cd",
+      "prev_hash": "1dbfa3b6143e80b6a01ed788aa46aceaef343205e184b6c7eb1647b0401ed7ed",
+      "hash": "5273f3fbfcc0a530e9c35186a09015395c13bbfc0e432bd05b67783e708b52bd"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "61455a2d7985b851a118860fa835bf39368ace7a4d71fa8ec59a4dc4e331565e",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9a1653c3bdcefa46a749b4d06c9a513ecf9bc4ed58545ae959b6c799d83ddd6f",
+      "manifest_sha256": "147e8d4735bf327e924f8b4022197b030a96600676663a6f8b53819c0ac456cd",
+      "prev_hash": "5273f3fbfcc0a530e9c35186a09015395c13bbfc0e432bd05b67783e708b52bd",
+      "hash": "9a48f8632c50bbf91686328559d7fb2e754155a488c671e451c8ed1e9417659b"
+    }
+  ]
+}

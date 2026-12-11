@@ -1,0 +1,53 @@
+{
+  "balance_on": "potential",
+  "columns": {
+    "Cust No": "account_id",
+    "Customer Acct": "name",
+    "Deal Val": "amount",
+    "Fld ARR": "arr",
+    "Fld Active": "active",
+    "Fld Annual Revenue": "revenue",
+    "Fld Company Type": "company_type",
+    "Fld Country": "country",
+    "Fld Cycle Days": "cycle_days",
+    "Fld Domain": "domain",
+    "Fld Employees": "employees",
+    "Fld Funding Stage": "funding_stage",
+    "Fld Industry": "industry",
+    "Fld Location": "location",
+    "Fld Locked": "locked",
+    "Fld Metro": "metro",
+    "Fld NAICS": "naics",
+    "Fld OTE": "ote",
+    "Fld Open Pipeline": "pipeline",
+    "Fld Outcome": "outcome",
+    "Fld Parent ID": "parent_id",
+    "Fld Postal Code": "zip",
+    "Fld Potential": "potential",
+    "Fld Quota": "quota",
+    "Fld Role": "role",
+    "Fld Segment": "segment",
+    "Fld Start Date": "start_date",
+    "Fld State": "state",
+    "Fld Sub Industry": "sub_industry",
+    "Fld Time Zone": "time_zone",
+    "Fld Use Case": "use_case",
+    "Seller": "owner",
+    "Seller Name": "rep",
+    "Target Close": "close_date"
+  },
+  "concentration_share": 40,
+  "currency": "USD",
+  "expected_attainment": null,
+  "rep_attrition_pct": 0,
+  "size_bands": [
+    127,
+    1665
+  ],
+  "size_labels": [
+    "SMB",
+    "Mid-market",
+    "Enterprise"
+  ],
+  "target": 30914000.0
+}

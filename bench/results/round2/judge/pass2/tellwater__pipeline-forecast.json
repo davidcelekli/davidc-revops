@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Opening data and win-rate figures (318 rows, 51%/48%, 35 won/34 lost) match pipeline_summary.json and stage_conversion.csv.",
+   "quote": "Narrow (won / won + lost): **51%** by count (95% CI 39%-62%, n=69)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Money is in $ and the report says amounts are USD.",
+   "quote": "- Amounts are in USD (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Coverage, velocity and bias labels follow their stated formulas (e.g. source coverage rows sum to 0.8x).",
+   "quote": "Open coverage = open pipeline / target."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholders.",
+   "quote": "Data as of 2026-11-30."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Waterfall, forecast and agenda figures agree across sections.",
+   "quote": "The rep call is $6,047 above the model point."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "It flags the rep whose current-quarter call is below what is already won.",
+   "quote": "Soren Bradrern called $263,613 with $289,442 already won."
+  }
+ ]
+}

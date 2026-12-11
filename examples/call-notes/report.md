@@ -8,6 +8,7 @@ CRM: csv. 6 call(s), 6 matched to a record. **25 Update**, **4 Check**, 3 alread
 - **Check**: a person should confirm it before it is written.
 - **No change**: the record already says so.
 - **Held back**: the quote doesn't support the value, or the record is already won or lost, so it isn't recommended.
+- Amounts are shown in the currency the call names. The CRM record's own currency isn't read, so confirm the record is in that currency before an amount is written.
 
 ## 01-harbor-pike: Harbor & Pike Logistics
 
@@ -17,7 +18,7 @@ CRM: csv. 6 call(s), 6 matched to a record. **25 Update**, **4 Check**, 3 alread
 |---|---|---|---|---|
 | Stage (Stage) | Discovery | Proposal | Update | “We agreed to move to proposal.” |
 | Close date (Close Date) | 2026-12-31 | 2027-01-15 | Update | “Legal won't sign anything before mid-January, so close is realistically Jan 15.” |
-| Amount (yearly) (Amount (ARR)) | 40000 | 48,000 | Update | “They want the 150-seat plan plus 20 extra seats for the Denver team, which takes it to $48,000 a year.” |
+| Amount (yearly) (Amount (ARR)) | $40,000 | $48,000 | Update | “They want the 150-seat plan plus 20 extra seats for the Denver team, which takes it to $48,000 a year.” |
 | Economic buyer (Economic Buyer Name) | (blank) | Dana Ortiz | Update | “Dana signs anything over $25k, so she's the one to win.” |
 | Champion (Champion) | Marcus Lee | Marcus | No change | “Marcus (RevOps manager) is pushing hard for us internally” |
 | Next step (Next Step) | (blank) | We send pricing and the security pack | Update | “Next step: we send pricing and the security pack by Friday, Nov 21.” |
@@ -42,7 +43,7 @@ CRM: csv. 6 call(s), 6 matched to a record. **25 Update**, **4 Check**, 3 alread
 
 | Field | In the CRM now | Recommended | Status | From the call |
 |---|---|---|---|---|
-| Amount (yearly) (Amount (ARR)) | 60000 | 72,000 | Update | “Priya says pricing around $72k/yr works for them (budget is approved up to 90k).” |
+| Amount (yearly) (Amount (ARR)) | $60,000 | $72,000 | Update | “Priya says pricing around $72k/yr works for them (budget is approved up to 90k).” |
 | Economic buyer (Economic Buyer Name) | (blank) | Martin Albrecht | Update | “CFO Martin Albrecht signs off on anything over 50k so he's the one we need.” |
 | Next step (Next Step) | Run demo | They want a formal proposal, I'll send it by Fri 11/20 | Update | “They want a formal proposal, I'll send it by Fri 11/20.” |
 | Next step date (Next Step Date) | 2026-11-18 | 2026-11-20 | Update | “They want a formal proposal, I'll send it by Fri 11/20.” |
@@ -55,7 +56,7 @@ CRM: csv. 6 call(s), 6 matched to a record. **25 Update**, **4 Check**, 3 alread
 |---|---|---|---|---|
 | Stage (Stage) | Negotiation | Closed Won | Check | “Elena signed the order form this morning, 48k annual as agreed.”<br>Read as a win from the wording; check the contract is signed. |
 | Close date (Close Date) | 2026-12-15 | 2026-11-18 | Update | “Elena signed the order form this morning, 48k annual as agreed.” |
-| Amount (yearly) (Amount (ARR)) | 48000 | 48,000 | No change | “Elena signed the order form this morning, 48k annual as agreed.” |
+| Amount (yearly) (Amount (ARR)) | 48,000 | 48,000 | No change | “Elena signed the order form this morning, 48k annual as agreed.” |
 | Next step (Next Step) | Get signature | Kickoff call w/ Marcus set for Tues Dec 1 to plan onboarding | Update | “Kickoff call w/ Marcus set for Tues Dec 1 to plan onboarding.” |
 | Next step date (Next Step Date) | 2026-11-20 | 2026-12-01 | Update | “Kickoff call w/ Marcus set for Tues Dec 1 to plan onboarding.” |
 | Forecast category (Forecast Category) | Commit | Closed | Check | “Elena signed the order form this morning, 48k annual as agreed.”<br>Follows the stage move to Closed Won. Many CRMs set this from the stage on their own; check before writing it. |
@@ -77,7 +78,7 @@ CRM: csv. 6 call(s), 6 matched to a record. **25 Update**, **4 Check**, 3 alread
 |---|---|---|---|---|
 | Stage (Stage) | Proposal | Negotiation | Update | “Then let's move this to negotiation.” |
 | Close date (Close Date) | 2026-12-31 | 2026-12-15 | Update | “Legal wants to sign by December 15.” |
-| Amount (yearly) (Amount (ARR)) | 60000 | 58,000 | Update | “We can do $58,000 a year on the two-year term.” |
+| Amount (yearly) (Amount (ARR)) | $60,000 | $58,000 | Update | “We can do $58,000 a year on the two-year term.” |
 | Economic buyer (Economic Buyer Name) | (blank) | Victor Hale | Update | “Our COO, Victor Hale, has final sign-off.” |
 | Champion (Champion) | (blank) | Ines Duarte | Update | “Ines Duarte: Good news. I've been pushing for this internally for weeks” |
 | Next step (Next Step) | Pilot review | Send the redlines | Update | “I'll send the redlines on Friday, Nov 20.” |
@@ -101,4 +102,4 @@ Read by plain rules, each with its sentence. They are not CRM fields and are nev
 
 ## To write these to the CRM
 
-29 change(s) are in `changes.proposed.json`. Show the user each one. Copy the file to `changes.approved.json` and set `approved: true` on the changes they agree to, then run `--apply` (a dry run) and `--apply ... --execute`. A rollback file is written before anything changes.
+29 change(s) are listed in `changes.proposed.json`. Review each change: nothing is written to the CRM until you approve it. Approved changes are shown first as a dry run, and a rollback file is saved before anything is written.

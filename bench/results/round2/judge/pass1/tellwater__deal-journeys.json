@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Deal counts and findings (91 deals: 35/38/18; SMB 81% vs 95%; 6 stalled) match deal_journeys_summary.json and stalled_open_deals.csv.",
+   "quote": "91 deals: 35 won, 38 lost, 18 open."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The report states no money amounts, so no wrong currency appears.",
+   "quote": "Median days created to close"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Shares and rates match their headings (e.g. 76 of 91 moves = 84%; 8 of 73 = 11%).",
+   "quote": "| Stage | Lost here | Share of losses | Died there, of closed deals that entered it |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholder text found.",
+   "quote": "Read-only: nothing in the CRM was changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Counts agree across sections (61 early-window deals = 73 - 12; 33 + 13 + 27 = 73).",
+   "quote": "61 deals; 12 closed sooner and are left out"
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "Cycle lengths are per deal, each named with its own open and close (matches timeline_deals.csv, e.g. O000135 123 days).",
+   "quote": "O000135: opened 2024-06-03, closed won 2024-10-04 after 123 days."
+  }
+ ]
+}

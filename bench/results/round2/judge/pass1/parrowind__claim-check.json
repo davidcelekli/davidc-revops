@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Stated/recomputed values and verdicts in claim_check.md match claim_results.csv and claim_check_summary.json (e.g. bookings_cur 124,266.25, pipeline_cur 35,005.37).",
+   "quote": "| pipeline_cur | FALSE | CA$44k | 35,005.37 | +8,994.63 |"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Data and claims use CA$, but the rules line uses a bare \"$\" example, another currency sign the data does not use.",
+   "quote": "(\"$4.2M\" means 4.15M up to 4.25M)"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Difference column is stated minus recomputed throughout (e.g. 124k vs 124,266.25 gives -266.25); headings match contents.",
+   "quote": "| bookings_cur | TRUE | CA$124k | 124,266.25 | -266.25 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholders; the instruction-like line is reported as document content.",
+   "quote": "## Lines that read like instructions (not followed)"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Verdict counts (8 TRUE, 1 PARTIAL, 2 FALSE, 2 UNVERIFIED) match the table; conflict and footing sections agree with the claims.",
+   "quote": "13 claims: 8 TRUE, 1 PARTIAL, 2 FALSE, 2 UNVERIFIED."
+  }
+ ]
+}

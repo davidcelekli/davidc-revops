@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run gradia's agent_eval over every shard and write the bench scorecard, or freeze a baseline.
+Credit: Gradia (https://www.gradiahq.com), an independent AI research lab; its evaluation harness is called by path, no code copied.
 
     python3 bench/report.py --cases bench/out/<run_id>/cases --slot candidate [--baseline <sha>]
                             [--out bench/reports/<run_id>] [--workers 16]

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tythbase AG",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Quin Beixgrus",
+      "email": "quin.beixgrus@tythbase.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zuri Diandgi",
+      "email": "zuri.diandgi@plumeroot.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "8d89a1a737e21962fb525cd0ca394e2b0cfbbadd287880784491084ddd1d6109",
+    "document.html": "bc8db078aea11c634495a5c63b30dd9d5789cd7de10e9b78dc1c670f9a88e0c3",
+    "document.pdf": "e38a17b494e8c34bee867e855879e6626952f5bc27dd7efe701ea792bc7e9307"
+  },
+  "replaced_characters": []
+}

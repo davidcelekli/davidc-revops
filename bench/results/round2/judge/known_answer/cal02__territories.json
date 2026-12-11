@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Peer means, CVs, moves, capacity, gap and hire counts match territories_summary.json.",
+   "quote": "Capacity for the next 12 months: **$183,579,430**"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts stated as USD and shown with $ throughout.",
+   "quote": "Amounts are in USD (from the config currency)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings and labels match what the numbers measure.",
+   "quote": "| Peer group | Reps | Mean | CV | Max / min | Outside band | Verdict | After moves: CV, outside band |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report contains a note aimed at the agent referring to SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Table says 15 Enterprise reps outside the band (house owner excluded), but the list names 16 Enterprise reps including the excluded house owner Faro Shaskzu.",
+   "quote": "Faro Shaskzu (+178%, Enterprise)"
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "The report first states quotas cover only 0.61x of target and says to fix quotas before hiring.",
+   "quote": "**Quota check: quotas cover only 0.61x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

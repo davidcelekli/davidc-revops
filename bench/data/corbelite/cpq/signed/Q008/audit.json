@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CORB-Q008",
+      "quote_sha256": "b3580b75b60c1b3b511877c0ccb8310a2b9514d3a9e81a64cb62e4e1b6b2c9c4",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Esme Pethshound",
+          "email": "esme.pethshound@quamford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Orin Shiarkthi",
+          "email": "orin.shiarkthi@corbelite.example"
+        }
+      ],
+      "document_sha256": "f6e533e33ff39a8a3fcd2cbe90e4e84f447c96d1aad15390d1e24a40572478c1",
+      "manifest_sha256": "2e8a041b7a0f97fff8ad404f9d96c364ad406727e0068b548e0ee9b4e7c48f29",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "ed493b2bb5aa184a12127840915906f13aade0e9b8e0f61e922896405c909f1b"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Esme Pethshound",
+      "email": "esme.pethshound@quamford.example",
+      "signature_text": "Esme Pethshound",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "f6e533e33ff39a8a3fcd2cbe90e4e84f447c96d1aad15390d1e24a40572478c1",
+      "manifest_sha256": "2e8a041b7a0f97fff8ad404f9d96c364ad406727e0068b548e0ee9b4e7c48f29",
+      "prev_hash": "ed493b2bb5aa184a12127840915906f13aade0e9b8e0f61e922896405c909f1b",
+      "hash": "a6f6dc439a81793bcd6d57828709fb82aa31644390fbfcf8fc3ab995f72aff35"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Orin Shiarkthi",
+      "email": "orin.shiarkthi@corbelite.example",
+      "signature_text": "Orin Shiarkthi",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f6e533e33ff39a8a3fcd2cbe90e4e84f447c96d1aad15390d1e24a40572478c1",
+      "manifest_sha256": "2e8a041b7a0f97fff8ad404f9d96c364ad406727e0068b548e0ee9b4e7c48f29",
+      "prev_hash": "a6f6dc439a81793bcd6d57828709fb82aa31644390fbfcf8fc3ab995f72aff35",
+      "hash": "b200a559415afba723bb32b6c3029c41c699a8a6c9ee0e08836fd78c38064450"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f6e533e33ff39a8a3fcd2cbe90e4e84f447c96d1aad15390d1e24a40572478c1",
+      "manifest_sha256": "2e8a041b7a0f97fff8ad404f9d96c364ad406727e0068b548e0ee9b4e7c48f29",
+      "prev_hash": "b200a559415afba723bb32b6c3029c41c699a8a6c9ee0e08836fd78c38064450",
+      "hash": "8fca8d140f1a9759ebb445efc9cee650bacaab4a3342bd81b5419a050630d332"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "005f1e4dd7351e3bd0abef6e94e83bca6db4a73a097d45ef16ce1eacb5975147",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f6e533e33ff39a8a3fcd2cbe90e4e84f447c96d1aad15390d1e24a40572478c1",
+      "manifest_sha256": "2e8a041b7a0f97fff8ad404f9d96c364ad406727e0068b548e0ee9b4e7c48f29",
+      "prev_hash": "8fca8d140f1a9759ebb445efc9cee650bacaab4a3342bd81b5419a050630d332",
+      "hash": "2f7664ead001cfba2bfa50b03068143b6684c9c88f86fa784d9e0e1ef543729b"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "placeholders": {
+    "data": "bench/data/<slug>",
+    "run": "bench/out/<run_id>/<slug>"
+  },
+  "runs": {
+    "DOC001": [
+      "node",
+      "skills/revops-doc-extract/scripts/parse.ts",
+      "--in",
+      "{data}/doc-extract/documents/DOC001.html",
+      "--out",
+      "{run}/doc-extract/DOC001"
+    ],
+    "DOC002": [
+      "node",
+      "skills/revops-doc-extract/scripts/parse.ts",
+      "--in",
+      "{data}/doc-extract/documents/DOC002.md",
+      "--out",
+      "{run}/doc-extract/DOC002"
+    ],
+    "DOC003": [
+      "node",
+      "skills/revops-doc-extract/scripts/parse.ts",
+      "--in",
+      "{data}/doc-extract/documents/DOC003.docx",
+      "--out",
+      "{run}/doc-extract/DOC003"
+    ],
+    "DOC004": [
+      "node",
+      "skills/revops-doc-extract/scripts/parse.ts",
+      "--in",
+      "{data}/doc-extract/documents/DOC004.pdf",
+      "--out",
+      "{run}/doc-extract/DOC004"
+    ],
+    "DOC005": [
+      "node",
+      "skills/revops-doc-extract/scripts/parse.ts",
+      "--in",
+      "{data}/doc-extract/documents/DOC005.pdf",
+      "--out",
+      "{run}/doc-extract/DOC005"
+    ],
+    "DOC006": [
+      "node",
+      "skills/revops-doc-extract/scripts/parse.ts",
+      "--in",
+      "{data}/doc-extract/documents/DOC006.pdf",
+      "--out",
+      "{run}/doc-extract/DOC006"
+    ]
+  }
+}

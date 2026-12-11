@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quyrkbrou Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Una Pryssgria",
+      "email": "una.pryssgria@quyrkbrou.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Teo Meirkvyss",
+      "email": "teo.meirkvyss@plumeroot.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "d65e7256a0a3b6f4b49f6f875e18c6912d9000e8a2261d8a1536bb1ca5b575c1",
+    "document.html": "ee9bef1574efe3eaf1bd12a13511adc70b5abcd92066a97f4cd0d94f2e2dbeb1",
+    "document.pdf": "e15be8dfc7c1f203f71ee85d414b1d4901ebaacb4ce27cbd0b16cbb1277da48e"
+  },
+  "replaced_characters": []
+}

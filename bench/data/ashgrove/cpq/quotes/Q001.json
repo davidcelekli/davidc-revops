@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "28 Example Road",
+    "billing_contact": "Hale Quindfeirn",
+    "billing_email": "ap@themere.example",
+    "company_number": "CN-30036",
+    "name": "Themere",
+    "phone": "555-0118",
+    "po_number": "PO-1271",
+    "registered_address": "66 Example Road",
+    "tax_id": "EX-TAX-219940"
+  },
+  "lines": [
+    {
+      "discount_percent": "15",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "10",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Themere",
+  "signatories": [
+    {
+      "email": "hale.quindfeirn@themere.example",
+      "name": "Hale Quindfeirn",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "elin.rahysk@ashgrove.example",
+      "name": "Elin Rahysk",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Themere only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ASHG-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ashgrove Robotics Inc.",
+    "seller_name": "Ashgrove Robotics",
+    "use_case": "Compliance for Themere"
+  }
+}

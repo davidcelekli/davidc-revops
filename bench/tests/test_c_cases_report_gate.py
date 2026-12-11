@@ -116,7 +116,8 @@ class GateRulesTest(unittest.TestCase):
         self.assertRed(scorecard(baseline={"found": False}), "no baseline")
         self.assertRed(scorecard(baseline={"fingerprints_match": False}), "refused: data or keys fingerprint")
         self.assertRed(scorecard(decoy_fp={"candidate": 0.25, "candidate_fp": 1}), "decoy false positives rose")
-        self.assertRed(scorecard(runtime={"total_s": 1801.0}), "runtime")
+        self.assertRed(scorecard(runtime={"total_s": 5401.0}), "runtime")
+        self.assertEqual(gate.judge(scorecard(runtime={"total_s": 4500.0}))["verdict"], "pass")
         self.assertRed(scorecard(dropped_cases=["a"]), "missing from this run")
         self.assertRed(scorecard(baseline={"expected_mismatch": ["a"]}), "different result")
 

@@ -1,15 +1,15 @@
 {
   "query": "forecast-range",
   "name": "The model expects $4.0m for 2026-Q4, below the reps' $4.3m commit",
-  "description": "Ask which commit deals the model doubts: the gap to commit is $323.8k. Note: Redash has no range chart: low, point and high are drawn as three column series.",
+  "description": "Ask which commit deals the model doubts: the gap to commit is $323.8k. The reps' call of $4.2m is $235.5k above the model. Note: Redash has no range chart: low, point and high are drawn as three column series.",
   "type": "CHART",
   "options": {
     "globalSeriesType": "column",
     "columnMapping": {
       "period": "x",
-      "low": "y",
-      "point": "y",
-      "high": "y"
+      "commit_or_p10": "y",
+      "model_point_or_p50": "y",
+      "best_case_or_p90": "y"
     },
     "series": {
       "stacking": null,
@@ -18,7 +18,17 @@
         "visible": true
       }
     },
-    "seriesOptions": {},
+    "seriesOptions": {
+      "commit_or_p10": {
+        "name": "Commit or P10"
+      },
+      "model_point_or_p50": {
+        "name": "Model point or P50"
+      },
+      "best_case_or_p90": {
+        "name": "Best case or P90"
+      }
+    },
     "swappedAxes": true,
     "sortX": true,
     "legend": {

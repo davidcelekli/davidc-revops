@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LUME-Q008",
+      "quote_sha256": "a449a7362a6250fed1f92acf06c3257622f70ef2dea3384ab33a788af3494ffa",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ines Griasjin",
+          "email": "ines.griasjin@briwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Calla Traevstarn",
+          "email": "calla.traevstarn@lumenquay.example"
+        }
+      ],
+      "document_sha256": "b966de35da6b48ac85d0dbea312e34a4f65f12482443f9b4582928acfb9350e8",
+      "manifest_sha256": "f837483adac95b04aa0e0f6143785fcc006faa7d388b4a4da871e855e755e633",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "5873b84400c189a5df2ad635daee8036ddd3a3a821accb084971e690b16faf51"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ines Griasjin",
+      "email": "ines.griasjin@briwell.example",
+      "signature_text": "Ines Griasjin",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "b966de35da6b48ac85d0dbea312e34a4f65f12482443f9b4582928acfb9350e8",
+      "manifest_sha256": "f837483adac95b04aa0e0f6143785fcc006faa7d388b4a4da871e855e755e633",
+      "prev_hash": "5873b84400c189a5df2ad635daee8036ddd3a3a821accb084971e690b16faf51",
+      "hash": "401297b33754c9001b051c2207741c913a9e5baee43a5f36cfabf10b5e794fdc"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Calla Traevstarn",
+      "email": "calla.traevstarn@lumenquay.example",
+      "signature_text": "Calla Traevstarn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b966de35da6b48ac85d0dbea312e34a4f65f12482443f9b4582928acfb9350e8",
+      "manifest_sha256": "f837483adac95b04aa0e0f6143785fcc006faa7d388b4a4da871e855e755e633",
+      "prev_hash": "401297b33754c9001b051c2207741c913a9e5baee43a5f36cfabf10b5e794fdc",
+      "hash": "1d216955ae8d272bd0c20b50e18c4a343fc72055b0f4ee04aaa41bad1dbe857c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b966de35da6b48ac85d0dbea312e34a4f65f12482443f9b4582928acfb9350e8",
+      "manifest_sha256": "f837483adac95b04aa0e0f6143785fcc006faa7d388b4a4da871e855e755e633",
+      "prev_hash": "1d216955ae8d272bd0c20b50e18c4a343fc72055b0f4ee04aaa41bad1dbe857c",
+      "hash": "7b822faf65d7ce447d631a28c615e638179ff6f261c404951445524e28ee6325"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ec7a84359578db800b5d6a6c3643edbaf56125bedde9f228dd8c5872efa3ad91",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b966de35da6b48ac85d0dbea312e34a4f65f12482443f9b4582928acfb9350e8",
+      "manifest_sha256": "f837483adac95b04aa0e0f6143785fcc006faa7d388b4a4da871e855e755e633",
+      "prev_hash": "7b822faf65d7ce447d631a28c615e638179ff6f261c404951445524e28ee6325",
+      "hash": "95ebca8dee82fff7ff3035a200cdb016b45ec71fd20be20c224eb6a8307e1a66"
+    }
+  ]
+}

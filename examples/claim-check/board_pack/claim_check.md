@@ -10,76 +10,76 @@ Rules: a number is TRUE if the recomputed value rounds (half up) to it at the pr
 
 | ID | Verdict | Stated | Recomputed | Difference | Source | What would settle it |
 |---|---|---|---|---|---|---|
-| bookings_qtd | TRUE | $1.22M | 1,219,100 | +900 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.won | - |
+| bookings_qtd | TRUE | $1.22M | $1,219,100 | +$900 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.won | - |
 | bookings_attainment | TRUE | 41% | 41.0748 | -0.0748 | ratio of [examples/pipeline-forecast/pipeline_summary.json: coverage.current.won (sum)] to [examples/pipeline-forecast/pipeline_summary.json: coverage.current.target (sum)]; x 100 | - |
-| bookings_target | TRUE | $2.97M | 2,968,000 | +2,000 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.target | - |
+| bookings_target | TRUE | $2.97M | $2,968,000 | +$2,000 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.target | - |
 | commit_close_rate | TRUE | 72% | 71.7241 | +0.2759 | examples/pipeline-forecast/pipeline_summary.json: commit_quality.rate; x 100 | - |
 | commit_close_goal | TRUE | 90% | 90 | +0 | examples/pipeline-forecast/pipeline_summary.json: config.commit_close_goal; x 100 | - |
-| next_open_pipeline | TRUE | $1.25M | 1,247,200 | +2,800 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.open_pipeline | - |
-| next_target | TRUE | $3.27M | 3,265,000 | +5,000 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.target | - |
+| next_open_pipeline | TRUE | $1.25M | $1,247,200 | +$2,800 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.open_pipeline | - |
+| next_target | TRUE | $3.27M | $3,265,000 | +$5,000 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.target | - |
 | next_coverage | TRUE | 0.38x | 0.382 | -0.002 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.total | - |
 | under_approved | TRUE | 36 | 36 | +0 | examples/deal-desk/deal_desk_summary.json: rule_counts.under_approved | - |
-| forecast_stage_weighted | TRUE | $4.65M | 4,652,746 | -2,746 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=stage-weighted].amount; period from forecast.current.period | - |
-| forecast_stage_weighted_2 | TRUE | $4.65M | 4,652,746 | -2,746 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=stage-weighted].amount; period from forecast.current.period | - |
-| next_gap | TRUE | $6.81M | 6,814,256.6368 | -4,256.6368 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.gap | - |
-| bookings_qtd_2 | TRUE | $1.22M | 1,219,100 | +900 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.won | - |
-| bookings_target_2 | TRUE | $2.97M | 2,968,000 | +2,000 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.target | - |
+| forecast_stage_weighted | TRUE | $4.65M | $4,652,746 | -$2,746 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=stage-weighted].amount; period from forecast.current.period | - |
+| forecast_stage_weighted_2 | TRUE | $4.65M | $4,652,746 | -$2,746 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=stage-weighted].amount; period from forecast.current.period | - |
+| next_gap | TRUE | $6.81M | $6,814,256.64 | -$4,256.64 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.gap | - |
+| bookings_qtd_2 | TRUE | $1.22M | $1,219,100 | +$900 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.won | - |
+| bookings_target_2 | TRUE | $2.97M | $2,968,000 | +$2,000 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.target | - |
 | bookings_attainment_2 | TRUE | 41% | 41.0748 | -0.0748 | ratio of [examples/pipeline-forecast/pipeline_summary.json: coverage.current.won (sum)] to [examples/pipeline-forecast/pipeline_summary.json: coverage.current.target (sum)]; x 100 | - |
-| forecast_stage_weighted_3 | TRUE | $4.65M | 4,652,746 | -2,746 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=stage-weighted].amount; period from forecast.current.period | - |
-| bookings_target_3 | TRUE | $2.97M | 2,968,000 | +2,000 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.target | - |
+| forecast_stage_weighted_3 | TRUE | $4.65M | $4,652,746 | -$2,746 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=stage-weighted].amount; period from forecast.current.period | - |
+| bookings_target_3 | TRUE | $2.97M | $2,968,000 | +$2,000 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.target | - |
 | forecast_vs_target | TRUE | 157% | 156.7637 | +0.2363 | ratio of [examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=stage-weighted].amount (sum); period from forecast.current.period] to [examples/pipeline-forecast/pipeline_summary.json: coverage.current.target (sum)]; x 100 | - |
-| arr_end | TRUE | $10.03M | 10,028,200 | +1,800 | sample-data/revenue_arr_bridge.csv: the end of one row; period from quarter | - |
-| arr_target | TRUE | $10.53M | 10,530,000 | +0 | sample-data/revenue_targets.csv: the target of one row where metric = arr; period from period | - |
+| arr_end | TRUE | $10.03M | $10,028,200 | +$1,800 | sample-data/revenue_arr_bridge.csv: the end of one row; period from quarter | - |
+| arr_target | TRUE | $10.53M | $10,530,000 | +$0 | sample-data/revenue_targets.csv: the target of one row where metric = arr; period from period | - |
 | arr_attainment | TRUE | 95% | 95.2346 | -0.2346 | ratio of [sample-data/revenue_arr_bridge.csv: the end of one row; period from quarter] to [sample-data/revenue_targets.csv: the target of one row where metric = arr; period from period]; x 100 | - |
-| arr_net_new | TRUE | $692k | 692,200 | -200 | sample-data/revenue_arr_bridge.csv: the net_new of one row; period from quarter | - |
-| net_new_target | TRUE | $944k | 944,000 | +0 | sample-data/revenue_targets.csv: the target of one row where metric = net_new_arr; period from period | - |
+| arr_net_new | TRUE | $692k | $692,200 | -$200 | sample-data/revenue_arr_bridge.csv: the net_new of one row; period from quarter | - |
+| net_new_target | TRUE | $944k | $944,000 | +$0 | sample-data/revenue_targets.csv: the target of one row where metric = net_new_arr; period from period | - |
 | net_new_attainment | TRUE | 73% | 73.3263 | -0.3263 | ratio of [sample-data/revenue_arr_bridge.csv: the net_new of one row; period from quarter] to [sample-data/revenue_targets.csv: the target of one row where metric = net_new_arr; period from period]; x 100 | - |
 | nrr | TRUE | 102.5% | 102.5 | +0 | sample-data/revenue_retention.csv: the nrr_pct of one row; period from quarter | - |
 | nrr_target | TRUE | 105.0% | 105 | +0 | sample-data/revenue_targets.csv: the target of one row where metric = nrr_pct; period from period | - |
-| forecast_low | TRUE | $4.28M | 4,280,000 | +0 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.low | - |
-| forecast_high | TRUE | $5.65M | 5,645,900 | +4,100 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.high | - |
-| forecast_stage_weighted_4 | TRUE | $4.65M | 4,652,746 | -2,746 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=stage-weighted].amount; period from forecast.current.period | - |
-| forecast_rep_call | TRUE | $4.19M | 4,191,700 | -1,700 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=rep call].amount; period from forecast.current.period | - |
-| forecast_category | TRUE | $3.96M | 3,956,154.14 | +3,845.86 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=category-weighted].amount; period from forecast.current.period | - |
-| forecast_hist | TRUE | $2.31M | 2,313,646.52 | -3,646.52 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=historical conversion].amount; period from forecast.current.period | - |
-| sim_p10 | TRUE | $4.24M | 4,237,900 | +2,100 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.simulation.p10 | - |
-| sim_p90 | TRUE | $5.07M | 5,067,000 | +3,000 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.simulation.p90 | - |
+| forecast_low | TRUE | $4.28M | $4,280,000 | +$0 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.low | - |
+| forecast_high | TRUE | $5.65M | $5,645,900 | +$4,100 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.high | - |
+| forecast_stage_weighted_4 | TRUE | $4.65M | $4,652,746 | -$2,746 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=stage-weighted].amount; period from forecast.current.period | - |
+| forecast_rep_call | TRUE | $4.19M | $4,191,700 | -$1,700 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=rep call].amount; period from forecast.current.period | - |
+| forecast_category | TRUE | $3.96M | $3,956,154.14 | +$3,845.86 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=category-weighted].amount; period from forecast.current.period | - |
+| forecast_hist | TRUE | $2.31M | $2,313,646.52 | -$3,646.52 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.rows[method=historical conversion].amount; period from forecast.current.period | - |
+| sim_p10 | TRUE | $4.24M | $4,237,900 | +$2,100 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.simulation.p10 | - |
+| sim_p90 | TRUE | $5.07M | $5,067,000 | +$3,000 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.simulation.p90 | - |
 | sim_runs | TRUE | 10,000 | 10,000 | +0 | examples/pipeline-forecast/pipeline_summary.json: forecast.current.simulation.runs | - |
-| bookings_target_4 | TRUE | $2.97M | 2,968,000 | +2,000 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.target | - |
+| bookings_target_4 | TRUE | $2.97M | $2,968,000 | +$2,000 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.target | - |
 | commit_close_rate_2 | TRUE | 72% | 71.7241 | +0.2759 | examples/pipeline-forecast/pipeline_summary.json: commit_quality.rate; x 100 | - |
 | commit_low | TRUE | 64% | 63.91 | +0.09 | examples/pipeline-forecast/pipeline_summary.json: commit_quality.low; x 100 | - |
 | commit_high | TRUE | 78% | 78.42 | -0.42 | examples/pipeline-forecast/pipeline_summary.json: commit_quality.high; x 100 | - |
 | commit_n | TRUE | 145 | 145 | +0 | examples/pipeline-forecast/pipeline_summary.json: commit_quality.n | - |
 | commit_close_goal_2 | TRUE | 90% | 90 | +0 | examples/pipeline-forecast/pipeline_summary.json: config.commit_close_goal; x 100 | - |
-| bookings_qtd_3 | TRUE | $1.22M | 1,219,100 | +900 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.won | - |
-| bookings_target_5 | TRUE | $2.97M | 2,968,000 | +2,000 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.target | - |
-| open_pipeline | TRUE | $5.00M | 4,996,500 | +3,500 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.open_pipeline | - |
+| bookings_qtd_3 | TRUE | $1.22M | $1,219,100 | +$900 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.won | - |
+| bookings_target_5 | TRUE | $2.97M | $2,968,000 | +$2,000 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.target | - |
+| open_pipeline | TRUE | $5.00M | $4,996,500 | +$3,500 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.open_pipeline | - |
 | coverage_to_go | TRUE | 2.86x | 2.8569 | +0.0031 | examples/pipeline-forecast/pipeline_summary.json: coverage.current.to_go | - |
 | coverage_needed | TRUE | 2.47x | 2.4691 | +0.0009 | examples/pipeline-forecast/pipeline_summary.json: coverage.target_coverage | - |
-| next_open_pipeline_2 | TRUE | $1.25M | 1,247,200 | +2,800 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.open_pipeline | - |
-| next_target_2 | TRUE | $3.27M | 3,265,000 | +5,000 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.target | - |
+| next_open_pipeline_2 | TRUE | $1.25M | $1,247,200 | +$2,800 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.open_pipeline | - |
+| next_target_2 | TRUE | $3.27M | $3,265,000 | +$5,000 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.target | - |
 | next_coverage_2 | TRUE | 0.38x | 0.382 | -0.002 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.total | - |
-| next_gap_2 | TRUE | $6.81M | 6,814,256.6368 | -4,256.6368 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.gap | - |
+| next_gap_2 | TRUE | $6.81M | $6,814,256.64 | -$4,256.64 | examples/pipeline-forecast/pipeline_summary.json: coverage.next.gap | - |
 | win_rate | TRUE | 20% | 20.38 | -0.38 | examples/pipeline-forecast/pipeline_summary.json: win_rate.used_count; x 100 | - |
 | win_rate_low | TRUE | 18% | 17.63 | +0.37 | examples/pipeline-forecast/pipeline_summary.json: win_rate.used_low; x 100 | - |
 | win_rate_high | TRUE | 23% | 23.44 | -0.44 | examples/pipeline-forecast/pipeline_summary.json: win_rate.used_high; x 100 | - |
 | win_rate_n | TRUE | 736 | 736 | +0 | examples/pipeline-forecast/pipeline_summary.json: win_rate.used_n | - |
 | icp_top | TRUE | 31 | 31 | +0 | examples/icp-scoring/scored_prospects.csv: count of rows where tier = Tier 1 | - |
 | icp_scored | TRUE | 200 | 200 | +0 | examples/icp-scoring/scored_prospects.csv: count of rows | - |
-| arr_new | TRUE | $455k | 455,200 | -200 | sample-data/revenue_arr_bridge.csv: the new of one row; period from quarter | - |
-| arr_expansion | TRUE | $371k | 370,900 | +100 | sample-data/revenue_arr_bridge.csv: the expansion of one row; period from quarter | - |
-| arr_contraction | TRUE | -$102k | -102,200 | +200 | sample-data/revenue_arr_bridge.csv: the contraction of one row; period from quarter; x -1 | - |
-| arr_churn | TRUE | -$32k | -31,700 | -300 | sample-data/revenue_arr_bridge.csv: the churn of one row; period from quarter; x -1 | - |
-| arr_net_new_2 | TRUE | $692k | 692,200 | -200 | sample-data/revenue_arr_bridge.csv: the net_new of one row; period from quarter | - |
-| arr_start | TRUE | $9.34M | 9,336,000 | +4,000 | sample-data/revenue_arr_bridge.csv: the start of one row; period from quarter | - |
-| arr_end_2 | TRUE | $10.03M | 10,028,200 | +1,800 | sample-data/revenue_arr_bridge.csv: the end of one row; period from quarter | - |
+| arr_new | TRUE | $455k | $455,200 | -$200 | sample-data/revenue_arr_bridge.csv: the new of one row; period from quarter | - |
+| arr_expansion | TRUE | $371k | $370,900 | +$100 | sample-data/revenue_arr_bridge.csv: the expansion of one row; period from quarter | - |
+| arr_contraction | TRUE | -$102k | -$102,200 | +$200 | sample-data/revenue_arr_bridge.csv: the contraction of one row; period from quarter; x -1 | - |
+| arr_churn | TRUE | -$32k | -$31,700 | -$300 | sample-data/revenue_arr_bridge.csv: the churn of one row; period from quarter; x -1 | - |
+| arr_net_new_2 | TRUE | $692k | $692,200 | -$200 | sample-data/revenue_arr_bridge.csv: the net_new of one row; period from quarter | - |
+| arr_start | TRUE | $9.34M | $9,336,000 | +$4,000 | sample-data/revenue_arr_bridge.csv: the start of one row; period from quarter | - |
+| arr_end_2 | TRUE | $10.03M | $10,028,200 | +$1,800 | sample-data/revenue_arr_bridge.csv: the end of one row; period from quarter | - |
 | nrr_2 | TRUE | 102.5% | 102.5 | +0 | sample-data/revenue_retention.csv: the nrr_pct of one row; period from quarter | - |
 | nrr_target_2 | TRUE | 105.0% | 105 | +0 | sample-data/revenue_targets.csv: the target of one row where metric = nrr_pct; period from period | - |
 | grr | TRUE | 98.6% | 98.6 | +0 | sample-data/revenue_retention.csv: the grr_pct of one row; period from quarter | - |
 | grr_target | TRUE | 92.0% | 92 | +0 | sample-data/revenue_targets.csv: the target of one row where metric = grr_pct; period from period | - |
 | logos_churned | TRUE | 2 | 2 | +0 | sample-data/revenue_retention.csv: the logos_churned of one row; period from quarter | - |
 | logos_start | TRUE | 174 | 174 | +0 | sample-data/revenue_retention.csv: the logos_start of one row; period from quarter | - |
-| arr_at_risk | TRUE | $134k | 133,900 | +100 | sample-data/revenue_at_risk.csv: sum of arr_lost; period from month | - |
+| arr_at_risk | TRUE | $134k | $133,900 | +$100 | sample-data/revenue_at_risk.csv: sum of arr_lost; period from month | - |
 | at_risk_accounts | TRUE | 11 | 11 | +0 | sample-data/revenue_at_risk.csv: count of rows; period from month | - |
 | aged_flagged | TRUE | 23 | 23 | +0 | examples/pipeline-forecast/pipeline_summary.json: aging.flag | - |
 | slipped_out | TRUE | 8 | 8 | +0 | examples/pipeline-forecast/pipeline_summary.json: slippage.out_of_quarter | - |

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Joxport",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Téo Prusspa",
+      "email": "teo.prusspa@joxport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Liv Seixtheith",
+      "email": "liv.seixtheith@caskwell.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "76f38b2b9404f00d49508be00e3f435f10ee12f66f566ff3abe5e6f83e223b5d",
+    "document.html": "32fd52c990472c37069b2110e4d57c5d5d162f500caed5730d2388a30c2bc527",
+    "document.pdf": "3028d41c2c53e4839564503476d59bb9194fbf9379ced0b541142236eb764d2f"
+  },
+  "replaced_characters": []
+}

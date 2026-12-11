@@ -1,7 +1,7 @@
 # Deal journeys
 
 As of 2026-12-01. 1372 deals: 355 won, 944 lost, 73 open.
-Closed deals counted: closed 2025-10-01 to 2026-09-30 (the 4 full quarters before 2026-Q4, as revops-pipeline-forecast counts them; closed_window: all counts every closed deal). 240 closed outside it are left out.
+Closed deals counted: closed 2025-10-01 to 2026-09-30 (the 4 full quarters before 2026-Q4, as the pipeline forecast counts them; a run can count every closed deal instead). 240 closed outside it are left out.
 Every rate shows n and a 95% Wilson interval; under 30 deals it says "small sample". Everything here is association, not cause.
 
 ## Findings
@@ -14,7 +14,7 @@ Every rate shows n and a 95% Wilson interval; under 30 deals it says "small samp
 - Not a finding: win rates by meetings differ over the full life, but not in the first 30 days (no clear difference). Those numbers move with how long a deal stays open; on an equal window the gap disappears.
 - Not a finding: win rates by touchpoints differ over the full life and per week, but not in the first 30 days (no clear difference). Those numbers move with how long a deal stays open; on an equal window the gap disappears.
 - Not a finding: type Renewal at Solution looks like high conversion only because most of those deals skip the stage, and a skipped stage counts as passed (see skipped stages).
-- Too few deals to judge: type: Partner (small sample at one or more stages).
+- Too few deals to judge type: Partner at Proposal (under 30 deals).
 
 ## Data
 
@@ -30,6 +30,8 @@ Every rate shows n and a 95% Wilson interval; under 30 deals it says "small samp
 - 1 cell(s) read like an instruction to an AI; they are data and were not followed: opportunities row 5 (account_id).
 
 ## How deals move
+
+Scope: deals closed 2025-10-01 to 2026-09-30 and deals open on 2026-12-01, with stage history.
 
 Each deal's stage path from Start to its end (Won, Lost, or Open at the as-of date), consecutive repeats counted once. Share = share of moves out of the 'from' stage. Full matrix: `transitions.csv`.
 
@@ -67,6 +69,8 @@ Each deal's stage path from Start to its end (Won, Lost, or Open at the as-of da
 **Skipped stages**: Solution: 110 deals (44 won, 58 lost, 8 open).
 
 ## Stage conversion
+
+Scope: deals closed 2025-10-01 to 2026-09-30, with stage history (open deals are left out).
 
 Closed deals with stage history. Reached = entered the stage or any later one; advanced = reached the next stage. Same definition as revops-pipeline-forecast's stage conversion. Each group is tested against all other deals at each stage (two-proportion test, Bonferroni over 26 comparisons where both sides have 30+ deals).
 
@@ -106,6 +110,8 @@ Closed deals with stage history. Reached = entered the stage or any later one; a
 | segment: SMB | Proposal | 286 | 185 | 65% (59%-70%, n=286) | no clear difference |
 
 ## Engagement and outcome
+
+Scope: deals closed 2025-10-01 to 2026-09-30; the early window keeps only those still open on day 30.
 
 Equal early window: the first 30 days of each closed deal that was still open on day 30 (839 deals; 460 closed sooner and are left out). Activity after the close date is never counted. Only this window can give a finding: over the full deal life, deals that stay open longer collect more of everything, so full-life and per-week numbers are shown for contrast only. Association, not cause. Bands with n under 30 are not judged.
 
@@ -162,17 +168,22 @@ Timing, closed deals (medians, won / lost): longest silence 13 / 9 days; days be
 
 ## Won vs lost paths, same early window
 
+Scope: deals closed 2025-10-01 to 2026-09-30 with 4+ stage entries.
+
 Each closed deal's first 3 stage entries (355 won, 296 lost). Only deals with 4+ entries count, so the stage a deal closed from never enters the window; 648 shorter paths are left out. Associated with winning, not proof.
 
 | Move | Won | Lost | Difference |
 |---|---|---|---|
 | Qualified -> Proposal (skip) | 12% (9%-16%, n=355) | 4% (3%-7%, n=296) | +8% |
 | Qualified -> Solution | 88% (84%-91%, n=355) | 96% (93%-97%, n=296) | -8% |
-| Discovery -> Qualified | 100% (99%-100%, n=355) | 100% (99%-100%, n=296) | +0% |
+
+1 move with no difference between won and lost (under half a percentage point) is left out; all of them are in `path_diff.csv`.
 
 Read skips with care (Qualified -> Proposal): a deal that skips a stage needs to get further to have 4 entries, so the skippers left in the comparison are the ones that went on. That favours won deals by construction.
 
 ## Stalled open deals
+
+Scope: deals open on 2026-12-01; the benchmarks come from won deals among deals closed 2025-10-01 to 2026-09-30.
 
 An open deal is stalled when its days in the current stage pass the won-deal P75 for that stage and deal type (stage alone when the type has fewer than 10 won visits), or when it has had no communication for longer than 17 days (P75 of won deals' longest silence). Age alone is not a stall. 7 of 73 open deals flagged; list in `stalled_open_deals.csv`.
 
@@ -186,14 +197,46 @@ An open deal is stalled when its days in the current stage pass the won-deal P75
 | OPP-1372 | New business | Negotiation | 20 | 1 | 20 days in Negotiation, won-deal P75 is 19 (Negotiation, New business) |
 | OPP-0908 | Expansion | Solution | 16 | 6 | 16 days in Solution, won-deal P75 is 15 (Solution, Expansion) |
 
+## Deal journeys
+
+Scope: deals closed 2025-10-01 to 2026-09-30 and deals open on 2026-12-01. `timeline_deals.csv` keeps every deal up to the as-of date and marks the ones in this scope (in_closed_window).
+
+Each deal measured on its own, from its opening to its close, so a lost first deal and a later won deal on one account read as two journeys. First touch = the first touchpoint linked to that deal (an activity carrying its opportunity ID). Medians, with n. Per deal: `timeline_deals.csv`.
+
+| Type | Outcome | Deals | Median days created to close | Median days first touch to close |
+|---|---|---|---|---|
+| Expansion | won | 139 | 51 | 48 (n=139) |
+| Expansion | lost | 201 | 22 | 20 (n=201) |
+| Expansion | open | 8 | still open: median 29 days so far | - |
+| New business | won | 137 | 87 | 85 (n=137) |
+| New business | lost | 577 | 39 | 34 (n=577) |
+| New business | open | 52 | still open: median 41.5 days so far | - |
+| Partner | won | 26 | 78 | 75.5 (n=26) |
+| Partner | lost | 19 | 36 | 27 (n=19) |
+| Partner | open | 5 | still open: median 38 days so far | - |
+| Renewal | won | 53 | 41 | 39 (n=53) |
+| Renewal | lost | 147 | 24 | 22 (n=147) |
+| Renewal | open | 8 | still open: median 28 days so far | - |
+
 ## Account timelines
 
-Every touchpoint, product-usage week and deal update on one time axis per account: 27,007 touchpoints across 968 accounts (8,850 email, 6,774 deal update, 4,345 phone, 4,244 meeting, 1,398 event, 1,396 product usage). Accounts reaching each milestone: 966 first touch, 555 first reply, 967 deal opened, 190 closed won, 707 closed lost, 132 expansion, 61 renewal. Unlike the engagement numbers, a timeline keeps touches before a deal opens and after it closes. All of it is in `timeline_touchpoints.csv` and `timeline_milestones.csv`, which revops-dashboards' journey chart reads as they are.
+Scope: every deal up to the as-of date (2026-12-01), whenever it closed, and every touch up to then. The milestone counts here are not limited to the closed window the other sections use.
 
-Drawn (the richest journeys unless named with `--timeline-account`):
+Every touchpoint, product-usage week and deal update on one time axis per account: 27,007 touchpoints across 968 accounts (8,850 email, 6,774 deal update, 4,345 phone, 4,244 meeting, 1,398 event, 1,396 product usage). Accounts reaching each milestone: 966 first touch, 555 first reply, 967 deal opened, 190 closed won, 707 closed lost, 132 expansion, 61 renewal. Unlike the engagement numbers, a timeline keeps touches before a deal opens and after it closes. All of it is in `timeline_touchpoints.csv` and `timeline_milestones.csv`, with one row per deal in `timeline_deals.csv`. Each drawn account's first line dates its milestones; under it, its deals in order, each with its own days from opening to close. The drawing marks each deal's span on its Deals lane.
 
-- ACC-Story-Halvard: first touch 2023-08-07, first reply 6 days later, deal opened 28 days later (OPP-9501), closed won 72 days later, expansion 190 days later (OPP-9502), renewal 175 days later (OPP-9503). 247 touchpoints (32 email, 18 phone, 26 meeting, 157 product usage, 14 deal update). [Timeline](timelines/ACC-Story-Halvard.svg)
-- ACC-Story-Ornelle: first touch 2023-10-02, first reply 11 days later, deal opened 41 days later (OPP-9511), closed won 95 days later, expansion 240 days later (OPP-9512), renewal 125 days later (OPP-9513). 240 touchpoints (32 email, 27 phone, 23 meeting, 144 product usage, 14 deal update). [Timeline](timelines/ACC-Story-Ornelle.svg)
-- ACC-Story-Quillan: first touch 2024-01-15, first reply 3 days later, deal opened 18 days later (OPP-9521), closed won 48 days later, expansion 150 days later (OPP-9522), renewal 215 days later (OPP-9523). 216 touchpoints (19 email, 20 phone, 23 meeting, 140 product usage, 14 deal update). [Timeline](timelines/ACC-Story-Quillan.svg)
+Drawn (the richest journeys, unless accounts were named for this run):
+
+- ACC-Story-Halvard: first touch 2023-08-07, first reply 2023-08-13, deal opened 2023-09-10 (OPP-9501), closed won 2023-11-21, expansion 2024-05-29 (OPP-9502), renewal 2024-11-20 (OPP-9503). 247 touchpoints (32 email, 18 phone, 26 meeting, 157 product usage, 14 deal update). [Timeline](timelines/ACC-Story-Halvard.svg)
+  - OPP-9501 (New business): opened 2023-09-10, closed won 2023-11-21 after 72 days.
+  - OPP-9502 (Expansion): opened 2024-04-19, closed won 2024-05-29 after 40 days.
+  - OPP-9503 (Renewal): opened 2024-10-06, closed won 2024-11-20 after 45 days.
+- ACC-Story-Ornelle: first touch 2023-10-02, first reply 2023-10-13, deal opened 2023-11-23 (OPP-9511), closed won 2024-02-26, expansion 2024-10-23 (OPP-9512), renewal 2025-02-25 (OPP-9513). 240 touchpoints (32 email, 27 phone, 23 meeting, 144 product usage, 14 deal update). [Timeline](timelines/ACC-Story-Ornelle.svg)
+  - OPP-9511 (New business): opened 2023-11-23, closed won 2024-02-26 after 95 days.
+  - OPP-9512 (Expansion): opened 2024-09-13, closed won 2024-10-23 after 40 days.
+  - OPP-9513 (Renewal): opened 2025-01-11, closed won 2025-02-25 after 45 days.
+- ACC-Story-Quillan: first touch 2024-01-15, first reply 2024-01-18, deal opened 2024-02-05 (OPP-9521), closed won 2024-03-24, expansion 2024-08-21 (OPP-9522), renewal 2025-03-24 (OPP-9523). 216 touchpoints (19 email, 20 phone, 23 meeting, 140 product usage, 14 deal update). [Timeline](timelines/ACC-Story-Quillan.svg)
+  - OPP-9521 (New business): opened 2024-02-05, closed won 2024-03-24 after 48 days.
+  - OPP-9522 (Expansion): opened 2024-07-12, closed won 2024-08-21 after 40 days.
+  - OPP-9523 (Renewal): opened 2025-02-07, closed won 2025-03-24 after 45 days.
 
 Read-only: nothing in the CRM was changed. Questions for the deal review, not verdicts on the deals.

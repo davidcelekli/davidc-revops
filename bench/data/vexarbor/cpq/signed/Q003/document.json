@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Zesbase BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Quin Jystiav",
+      "email": "quin.jystiav@zesbase.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hana Jurkpor",
+      "email": "hana.jurkpor@vexarbor.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "9dc489ee52f23078d7e1d250f40092ab0d09f69d5e4d4a8c59409c1ec41f83b4",
+    "document.html": "99dff6c3335a2c272919d744e83a1f25ce52ee17be183175a293defddfcd572a",
+    "document.pdf": "bf4cc558f3e0fa03bae90286c3f3721152887e00c1ed1d22eb4449ab2ab67ecd"
+  },
+  "replaced_characters": []
+}

@@ -30,6 +30,8 @@ LABEL = {"first_touch": "First touch", "first_reply": "First reply", "deal_creat
          "closed_won": "Closed won", "closed_lost": "Closed lost", "expansion": "Expansion", "renewal": "Renewal"}
 TOUCH_HEAD = ["account", "timestamp", "channel", "direction", "subject", "person", "opportunity_id"]
 MILESTONE_HEAD = ["account", "milestone", "date", "label", "opportunity_id"]
+DEAL_HEAD = ["account", "opportunity_id", "type", "created", "closed", "outcome", "days_created_to_close",
+             "first_touch", "days_first_touch_to_close", "touchpoints", "in_closed_window"]
 
 
 def _text(s):
@@ -164,6 +166,40 @@ def build(deals, hist, activities, usage, as_of, comm_types):
     return touches, milestones
 
 
+def deal_rows(deals, touches, as_of):
+    """One row per deal created up to as_of (won, lost or open as at as_of), each measured on its own: created to
+    close, and its first linked touchpoint (an activity carrying its opportunity ID; deal updates are the deal's own
+    moves, not touchpoints) to close. A deal closed without a readable close date has no outcome and is left out."""
+    linked = defaultdict(list)
+    for t in touches:
+        if t["opportunity_id"] and t["lane"] != "Deal update":
+            linked[t["opportunity_id"]].append(t["date"])
+    rows = []
+    for d in sorted(deals, key=lambda d: (d["account"], d["created"], d["id"])):
+        if d["status"] not in ("won", "lost", "open") or d["created"] > as_of:
+            continue
+        closed = d["close"] if d["status"] in ("won", "lost") else None
+        days = linked.get(d["id"], [])
+        first = min(days) if days else None
+        rows.append({"account": d["account"], "opportunity_id": d["id"], "type": d["type"],
+                     "created": d["created"].isoformat(), "closed": closed.isoformat() if closed else "",
+                     "outcome": d["status"], "days_created_to_close": (closed - d["created"]).days if closed else None,
+                     "first_touch": first.isoformat() if first else "",
+                     "days_first_touch_to_close": (closed - first).days if closed and first and first <= closed else None,
+                     "touchpoints": len(days)})
+    return rows
+
+
+def deal_line(r, as_of):
+    """One deal's own journey for the report: '<id> (<type>): opened <date>, closed won <date> after N days.'"""
+    what = f"{r['opportunity_id']}" + (f" ({r['type']})" if r.get("type") else "")
+    if r["outcome"] in ("won", "lost"):
+        return (f"{what}: opened {r['created']}, closed {r['outcome']} {r['closed']} after "
+                f"{r['days_created_to_close']} days.")
+    days = (as_of - dt.date.fromisoformat(r["created"])).days
+    return f"{what}: opened {r['created']}, still open ({days} days so far)."
+
+
 def richness(acct, touches_n, ms):
     """Sort key, richest first: most milestone kinds, then most expansions and renewals won after the first
     win (a whole customer journey beats one whose renewal predates its first deal), then most touchpoints."""
@@ -184,16 +220,19 @@ def choose(touches, milestones, wanted=None, n=3):
 
 
 def gaps(ms):
-    """Days between consecutive milestones, as (label, days) pairs, in time order."""
+    """Days between consecutive milestones, as (label, days) pairs, in time order. A gap between two different
+    deals names both ("Deal opened to closed won (O1 to O2)"), so it never reads as one deal's cycle."""
     out = []
-    for (k0, d0, _), (k1, d1, _) in zip(ms, ms[1:]):
-        out.append((f"{LABEL[k0]} to {LABEL[k1].lower()}", (d1 - d0).days))
+    for (k0, d0, o0), (k1, d1, o1) in zip(ms, ms[1:]):
+        two = f" ({o0} to {o1})" if o0 and o1 and o0 != o1 else ""
+        out.append((f"{LABEL[k0]} to {LABEL[k1].lower()}{two}", (d1 - d0).days))
     return out
 
 
-def account_record(acct, touches, ms):
+def account_record(acct, touches, ms, deals=None):
     lanes = Counter(t["lane"] for t in touches)
-    return {"account": acct, "touchpoints": len(touches),
+    return {"account": acct, "deals": [{k: r[k] for k in ("opportunity_id", "type", "created", "closed", "outcome",
+                                                         "days_created_to_close")} for r in deals or []], "touchpoints": len(touches),
             "by_lane": {k: lanes[k] for k in LANES if lanes[k]},
             "first": min(t["date"] for t in touches).isoformat() if touches else None,
             "last": max(t["date"] for t in touches).isoformat() if touches else None,
@@ -203,12 +242,13 @@ def account_record(acct, touches, ms):
 
 
 def sentence(rec):
-    """One line for the report: when it started, how long each step took, what it took to get there."""
+    """One line for the report: each milestone with its date, and what it took to get there. No gaps between
+    milestones: a gap from one milestone to the next reads as a deal's cycle when it is not one, so each deal's own
+    span is given on its own line (deal_line)."""
     ms = rec["milestones"]
     if not ms:
         return f"{rec['account']}: {rec['touchpoints']} touchpoints, no milestone yet."
-    # name the deal when milestones come from more than one, so a gap never reads as one deal's journey when it
-    # runs from one deal's opening to a later deal's win
+    # name the deal when milestones come from more than one
     several = len({m["opportunity_id"] for m in ms if m["opportunity_id"]}) > 1
     last = [None]
 
@@ -218,9 +258,7 @@ def sentence(rec):
             return ""
         last[0] = o
         return f" ({o})"
-    parts = [f"{ms[0]['label'].lower()} {ms[0]['date']}{deal(ms[0])}"]
-    for m, g in zip(ms[1:], rec["gaps_days"]):
-        parts.append(f"{m['label'].lower()} {g['days']} days later{deal(m)}")
+    parts = [f"{m['label'].lower()} {m['date']}{deal(m)}" for m in ms]
     lanes = ", ".join(f"{n} {k.lower()}" for k, n in rec["by_lane"].items())
     return f"{rec['account']}: " + ", ".join(parts) + f". {rec['touchpoints']} touchpoints ({lanes})."
 
@@ -259,11 +297,72 @@ def _wrap(text, chars):
     return lines + ([cur] if cur else [])
 
 
-def render_svg(acct, touches, ms, as_of, width=1000):
+def _deal_rows_of(deals, as_of):
+    """Each deal's span (start, end, row) on the Deals lane: open deals run to as_of; overlapping deals take
+    separate rows so no bar hides another."""
+    spans, ends = [], []
+    for r in sorted(deals or [], key=lambda r: (r["created"], r["opportunity_id"])):
+        a = dt.date.fromisoformat(r["created"])
+        b = dt.date.fromisoformat(r["closed"]) if r["closed"] else as_of
+        row = next((i for i, e in enumerate(ends) if e < a), None)
+        if row is None:
+            row = len(ends)
+            ends.append(b)
+        else:
+            ends[row] = b
+        spans.append((r, a, max(a, b), row))
+    return spans, max(1, len(ends))
+
+
+def _deal_tip(r, as_of):
+    if r["outcome"] in ("won", "lost"):
+        how = f"closed {r['outcome']} {r['closed']} · {r['days_created_to_close']} days"
+    else:
+        how = f"still open · {(as_of - dt.date.fromisoformat(r['created'])).days} days so far"
+    return " · ".join(x for x in (r["opportunity_id"], r.get("type") or "", f"opened {r['created']}", how) if x)
+
+
+def _bands(ms, deals, as_of, hi):
+    """(name, start, end, hover) for the shaded phases: before the deal, open deal, customer. The open-deal band is
+    the lead deal's own life (from `deals` when given), never one deal's opening to another deal's close; without
+    deal rows, a band whose ends belong to two deals says so."""
+    when, oid = {}, {}
+    for k, d, o in ms:
+        when.setdefault(k, d)
+        oid.setdefault(k, o)
+    ft, dc, won = when.get("first_touch"), when.get("deal_created"), when.get("closed_won")
+    lead = oid.get("deal_created") or ""
+    close_k = "closed_won" if won else "closed_lost" if when.get("closed_lost") else None
+    close, close_o = (when[close_k], oid.get(close_k) or "") if close_k else (None, "")
+    row = {r["opportunity_id"]: r for r in deals or []}.get(lead)
+    tag = f"{lead}, " if lead else ""
+    open_end, open_tip = None, ""
+    if dc and row:
+        end = dt.date.fromisoformat(row["closed"]) if row["closed"] else None
+        open_end = end or hi
+        open_tip = f"Open deal: {tag}{dc} to {end}" if end else \
+            f"Open deal: {tag}from {dc}, still open on the as-of date {as_of}"
+    elif dc and close:
+        open_end = close
+        open_tip = (f"Open deal: {lead} opened {dc}; {close_o} closed {close} (two different deals)"
+                    if lead and close_o and lead != close_o else f"Open deal: {tag}{dc} to {close}")
+    elif dc:
+        open_end, open_tip = hi, f"Open deal: {tag}from {dc}, still open on the as-of date {as_of}"
+    won_o = oid.get("closed_won") or ""
+    return [("Before the deal", ft, dc, f"Before the deal: {ft} to {dc}"),
+            ("Open deal", dc, open_end, open_tip),
+            ("Customer", won, hi if won else None,
+             f"Customer: from {won}" + (f" ({won_o} won)" if won_o else "") + f" to the as-of date {as_of}")]
+
+
+def render_svg(acct, touches, ms, as_of, width=1000, deals=None):
     """A standalone SVG: lanes as rows, time left to right, one dot per touchpoint coloured by lane (filled:
-    inbound; hollow: outbound; square: an event with no direction), and labelled milestone lines."""
+    inbound; hollow: outbound; square: an event with no direction), labelled milestone lines, and (with `deals`,
+    rows from deal_rows) a Deals lane with one thin bar per deal from its opening to its close."""
     lanes = [ln for ln in LANES if any(t["lane"] == ln for t in touches)] or ["Other"]
-    dates = [t["date"] for t in touches] + [d for _, d, _ in ms]
+    spans, deal_n = _deal_rows_of(deals, as_of)
+    deal_h = 14 + 14 * deal_n if spans else 0
+    dates = [t["date"] for t in touches] + [d for _, d, _ in ms] + [x for _, a, b, _ in spans for x in (a, b)]
     lo, hi = (min(dates), max(dates)) if dates else (as_of, as_of)
     span = max((hi - lo).days, 1)
     pad = max(3, round(span * 0.03))
@@ -291,13 +390,15 @@ def render_svg(acct, touches, ms, as_of, width=1000):
         labels.append((k, d, text, anchor, row, x0, x0 + w))
     rows = max([r for *_, r, _, _ in labels], default=0) + 1
     top = head + 30 + rows * 15
-    plot_h = len(lanes) * lane_h
+    plot_h = len(lanes) * lane_h + deal_h
     note = _wrap("Filled dot: inbound · hollow dot: outbound · square: a deal update · product usage: one bar per "
-                 "week, taller for busier weeks. Dotted lines: expansion and renewal; dashed red: closed lost.", (width - left) // 6)
+                 "week, taller for busier weeks. Dotted lines: expansion and renewal; dashed red: closed lost."
+                 + (" Deals lane: one bar per deal from its opening to its close (red: lost; grey: still open)."
+                    if spans else ""), (width - left) // 6)
     height = top + plot_h + 84 + 15 * len(note)
 
     def ly(lane):
-        return top + lanes.index(lane) * lane_h + lane_h / 2
+        return top + deal_h + lanes.index(lane) * lane_h + lane_h / 2
 
     gap = gap_txt
     title = f"{acct}: journey from {lo + dt.timedelta(days=pad)} to {hi - dt.timedelta(days=pad)}"
@@ -310,21 +411,25 @@ def render_svg(acct, touches, ms, as_of, width=1000):
            f'<text x="{left}" y="24" font-size="16" font-weight="600" fill="#1a1a1a">{_e(acct)}</text>',
            ] + [f'<text x="{left}" y="{46 + 18 * i}" fill="#555">{_e(line)}</text>' for i, line in enumerate(sub)]
     # stage bands: before the deal, open deal, customer
-    when = {}
-    for k, d, _ in ms:
-        when.setdefault(k, d)
-    close = when.get("closed_won") or when.get("closed_lost")
-    bands = [("Before the deal", when.get("first_touch"), when.get("deal_created")),
-             ("Open deal", when.get("deal_created"), close or (hi if when.get("deal_created") else None)),
-             ("Customer", when.get("closed_won"), hi if when.get("closed_won") else None)]
-    for i, (name, a, b) in enumerate(bands):
+    bands = _bands(ms, deals, as_of, hi)
+    for i, (name, a, b, tip) in enumerate(bands):
         if a and b and b > a:
             x0, x1 = x(a), x(b)
             out.append(f'<rect x="{x0:.1f}" y="{top - 6}" width="{x1 - x0:.1f}" height="{plot_h + 6}" '
-                       f'fill="{"#f3f4f6" if i % 2 == 0 else "#e9f2fb"}"/>')
+                       f'fill="{"#f3f4f6" if i % 2 == 0 else "#e9f2fb"}"><title>{_e(tip)}</title></rect>')
             if x1 - x0 > 8 * len(name) + 12:
                 out.append(f'<text x="{x0 + 6:.1f}" y="{top + plot_h - 6}" fill="#6b7280" font-size="11">'
                            f'{_e(name)}</text>')
+    if spans:   # the Deals lane: one thin bar per deal, labelled with its ID
+        out.append(f'<text x="{left - 10}" y="{top + 4 + 7 * deal_n:.1f}" text-anchor="end" fill="#1a1a1a">Deals</text>')
+        for r, a, b, row in spans:
+            x0, x1 = x(a), x(b)
+            y0 = top + 4 + row * 14
+            colour = "#b42318" if r["outcome"] == "lost" else "#1a1a1a" if r["outcome"] == "won" else "#6b7280"
+            out.append(f'<rect class="deal" x="{x0:.1f}" y="{y0:.1f}" width="{max(x1 - x0, 2):.1f}" height="4" '
+                       f'fill="{colour}"><title>{_e(_deal_tip(r, as_of))}</title></rect>')
+            out.append(f'<text x="{x0 + 2:.1f}" y="{y0 + 13:.1f}" fill="{colour}" font-size="10">'
+                       f'{_e(r["opportunity_id"])}</text>')
     for ln in lanes:
         y = ly(ln)
         out.append(f'<line x1="{left}" x2="{left + plot_w}" y1="{y:.1f}" y2="{y:.1f}" stroke="#d1d5db"/>')
@@ -337,14 +442,15 @@ def render_svg(acct, touches, ms, as_of, width=1000):
         out.append(f'<line x1="{xx:.1f}" x2="{xx:.1f}" y1="{ax}" y2="{ax + 4}" stroke="#9ca3af"/>')
         out.append(f'<text x="{xx:.1f}" y="{ax + 18}" text-anchor="middle" fill="#555">{m.strftime("%b %Y")}</text>')
     # milestone lines, labels stepped down a row when they would touch
-    for k, d, label, anchor, row, _, _ in labels:
+    for (k, d, label, anchor, row, _, _), (_, _, oid) in zip(labels, ms):
         xx = x(d)
         y_lbl = head + 26 + row * 15
         colour = "#b42318" if k == "closed_lost" else "#1a1a1a"
         dash = ' stroke-dasharray="5 4"' if k == "closed_lost" else ' stroke-dasharray="2 3"' if k in (
             "expansion", "renewal") else ""
-        out.append(f'<line x1="{xx:.1f}" x2="{xx:.1f}" y1="{y_lbl + 4}" y2="{ax}" stroke="{colour}" '
-                   f'stroke-width="1.5"{dash}/>')
+        tip = f"{LABEL[k]} · {d.isoformat()}" + (f" · deal {oid}" if oid else "")
+        out.append(f'<line class="milestone" x1="{xx:.1f}" x2="{xx:.1f}" y1="{y_lbl + 4}" y2="{ax}" stroke="{colour}" '
+                   f'stroke-width="1.5"{dash}><title>{_e(tip)}</title></line>')
         out.append(f'<text x="{xx:.1f}" y="{y_lbl}" text-anchor="{anchor}" fill="{colour}" font-size="11" '
                    f'font-weight="600">{_e(label)}</text>')
     # product usage: one bar per week, its height the week's count against the account's busiest week
@@ -371,7 +477,7 @@ def render_svg(acct, touches, ms, as_of, width=1000):
     # legend
     lx, lyy = left, ax + 44
     for ln in lanes:
-        out.append(f'<circle cx="{lx + 5}" cy="{lyy - 4}" r="5" fill="{COLOURS[ln]}"/>')
+        out.append(f'<circle cx="{lx + 5}" cy="{lyy - 4}" r="5" fill="{COLOURS[ln]}"><title>{_e(ln)}</title></circle>')
         out.append(f'<text x="{lx + 14}" y="{lyy}" fill="#1a1a1a">{_e(ln)}</text>')
         lx += 22 + 7 * len(ln)
         if lx > width - 160:
@@ -382,8 +488,14 @@ def render_svg(acct, touches, ms, as_of, width=1000):
     return "\n".join(out) + "\n"
 
 
-def write(out_dir, touches, milestones, chosen, as_of, write_csv):
-    """The two CSVs and one SVG per chosen account. Returns the summary block."""
+def write(out_dir, touches, milestones, chosen, as_of, write_csv, deals=None):
+    """The three CSVs (touchpoints, milestones and, with `deals` from deal_rows, one row per deal) and one SVG per
+    chosen account. Returns the summary block."""
+    deals = deals or []
+    write_csv(os.path.join(out_dir, "timeline_deals.csv"), DEAL_HEAD, deals)
+    deals_of = defaultdict(list)
+    for r in deals:
+        deals_of[r["account"]].append(r)
     write_csv(os.path.join(out_dir, "timeline_touchpoints.csv"), TOUCH_HEAD,
               [{"account": t["account"], "timestamp": t["date"].isoformat(), "channel": t["lane"],
                 "direction": t["direction"], "subject": t["subject"], "person": t["person"],
@@ -400,13 +512,15 @@ def write(out_dir, touches, milestones, chosen, as_of, write_csv):
     for acct in chosen:
         name = f"timelines/{safe_name(acct)}.svg"
         with open(os.path.join(out_dir, name), "w", encoding="utf-8") as fh:
-            fh.write(render_svg(acct, by_acct.get(acct, []), milestones.get(acct, []), as_of))
+            fh.write(render_svg(acct, by_acct.get(acct, []), milestones.get(acct, []), as_of,
+                                deals=deals_of.get(acct)))
         files.append(name)
-        rec = account_record(acct, by_acct.get(acct, []), milestones.get(acct, []))
+        rec = account_record(acct, by_acct.get(acct, []), milestones.get(acct, []), deals_of.get(acct))
         rec["svg"] = name
         records.append(rec)
     reached = Counter(k for ms in milestones.values() for k in {m[0] for m in ms})
-    return {"accounts": len(milestones), "touchpoints": len(touches),
+    return {"accounts": len(milestones), "touchpoints": len(touches), "deals": len(deals),
             "by_lane": {k: v for k, v in Counter(t["lane"] for t in touches).most_common()},
             "accounts_reaching": {k: reached[k] for k in KINDS if reached[k]},
-            "drawn": records, "files": ["timeline_touchpoints.csv", "timeline_milestones.csv"] + files}
+            "drawn": records, "files": ["timeline_touchpoints.csv", "timeline_milestones.csv", "timeline_deals.csv"]
+            + files}

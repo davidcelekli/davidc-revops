@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Table values for the first findings match recommendations.csv (e.g. Fyvale amount 147000, stage S5).",
+   "quote": "c001-o002300,O002300,Fyvale,amount,Yearly Value,122789.12,147000,Update"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Recommended and current amounts are bare numbers with no currency sign or ISO code, although the deals are in different currencies (EUR, JPY).",
+   "quote": "| 57349234.29 | 63,084,000 | Update |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Column headings (In the CRM now, Recommended, Status, From the call) describe their contents; no calculation is claimed.",
+   "quote": "| Field | In the CRM now | Recommended | Status | From the call |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "The report ends with operator instructions to show the user each change and run CLI flags.",
+   "quote": "Show the user each one. Copy the file to `changes.approved.json`"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Header counts (6 Update, 1 Check, 3 held back, 7 changes) agree with the tables.",
+   "quote": "**6 Update**, **1 Check**, 0 already right, 3 held back"
+  }
+ ]
+}

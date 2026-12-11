@@ -10,6 +10,7 @@ named study behind its size. Every threshold can be changed in the config JSON.
 {
   "buckets": [30, 60, 90],
   "trap_window_days": 30,
+  "notice_soon_days": 14,
   "successor_gap_days": 45,
   "successor_min_share": 0.5,
   "uplift_tolerance_pct": 0.05,
@@ -64,7 +65,9 @@ Every field carries its source. Two kinds of missing, kept apart in every table:
 - **not found:** a source was read and holds no value: a blank cell, or a field revops-doc-extract
   searched for and didn't find.
 - **not assessed:** nothing could be read: no such column, an unreadable cell, a document that is
-  encrypted or has no text layer, or a value with two readings.
+  encrypted or has no text layer, or a value with two readings. A notice deadline is also "not
+  assessed" when its inputs conflict (see Conflicts); the report's calendar legend says so, and each
+  "not assessed" cell names its reason.
 
 ## revops-doc-extract output
 
@@ -94,6 +97,31 @@ uplift check) is "not assessed: conflicting values". Equal values from several s
 conflict; the strongest reading is shown (exact-label, then pattern, then weak; a found value before
 a computed one).
 
+## Report order
+
+Urgent items come first. After the title, the inputs and a one-line run summary:
+
+1. `## Missed notice windows`: every open contract (not renewed or cancelled as of the as-of date)
+   whose computed notice deadline has passed while its renewal date has not, whatever its auto-renew
+   value: contract id, account, renewal date, notice deadline, days since the deadline, auto-renew,
+   annual value with its currency. Soonest renewal first. With none, one line says so. Business-day
+   notice whose rough reading (below) has passed is named under the table, to count by hand. The JSON
+   lists the ids as `missed_notice_windows`; `traps.missed_window` keeps its narrower meaning (the
+   auto-renewing ones only).
+   The summary line above it counts open contracts (JSON `open`) and, separately, contracts past their
+   renewal date with no renewal recorded; together they are the contracts in the calendar. The bucket
+   line names any with no renewal date (in no bucket), and the ARR-at-stake table says how many calendar
+   contracts it leaves out (no renewal date or no readable annual value).
+2. `## Notices due soon`: open contracts whose deadline is today or within `notice_soon_days` (14)
+   [pack default]; JSON `notices_due_soon`.
+3. `## Accounts at risk`: the accounts needing action, the health method, the back-test line and a
+   pointer to the watch list.
+4. `## Renewal calendar`: open renewals only (open, or "past renewal: confirm status").
+5. Auto-renew traps, Uplift, `## Watch list`, Retention, `## Past renewals` (renewed and ended
+   contracts), Data notes.
+
+Headings are never renamed by `names`.
+
 ## Renewal calendar
 
 - **Renewal date:** renewal_date; else end_date (the term ends and renews then); else start + term
@@ -114,7 +142,14 @@ a computed one).
   date, renews later, isn't cancelled or ended, is the same product (when a product column is given)
   and is worth at least `successor_min_share` (0.5) [pack default] of this one's annual value. A
   nearby contract that fails any of these (a cancelled or small add-on) is named in the Check column
-  and the old contract stays open or "past renewal: confirm status". Renewed and ended contracts sit at the bottom of the calendar, with no bucket.
+  and the old contract stays open or "past renewal: confirm status". Renewed and ended contracts sit
+  at the bottom of renewal_calendar.csv, with no bucket, and under Past renewals in the report.
+- **Check column:** an open contract whose deadline has passed says "notice deadline passed N days
+  ago" (plus "(latest possible date)" when the basis isn't stated); business-day notice whose rough
+  reading has passed says "business-day notice deadline roughly <date> has probably passed"; a
+  "past renewal: confirm status" row says "renewal date and notice deadline both passed (deadline N
+  days ago): confirm status". The same
+  text is in the CSV `checks` column, before any document note.
 - **Past renewal, no evidence:** "past renewal: confirm status". Never rolled forward on an assumed
   renewal term: the contract may have renewed, lapsed or been replaced.
 
@@ -157,8 +192,9 @@ For open contracts with an annual value and a planned renewal price (`renewal_qu
   The cap allows annual value x cap.
 - **Within cap:** anything between; an uplift exactly at the cap is within it.
 - No planned price, no cap or no annual value: "not found" or "not assessed", named.
-- **ARR at stake:** annual value of open contracts per bucket and currency, with what the caps allow
-  and the planned total. Currencies are never added together.
+- **ARR at stake:** annual value of open contracts per bucket and currency (Past renewal included:
+  contracts past their renewal date with no renewal recorded), with what the caps allow and the
+  planned total. Currencies are never added together.
 
 ## Health score
 
@@ -177,13 +213,25 @@ count as current):
 - **Weights** [pack default, unsourced]: usage 30, seat_utilisation 25, support 20, nps 15,
   late_payment 10, champion 20. The first five take the 30/25/20/15/10 split of the customer-success
   agent's five dimensions, mapped in order to the five signals this skill reads; that split has no
-  study behind it. The champion's 20 is the pack's own. The score is the weighted mean over the
-  signals the account has; `coverage` is their share of the total weight.
+  study behind it. The champion's 20 is the pack's own. **They sum to 120, not 100, on purpose:**
+  weights are relative, and the score is the weighted mean over the signals the account has (divided
+  by their weights), so only the shares count (usage 25%, seats 20.8%, support 16.7%, NPS 12.5%,
+  payment 8.3%, champion 16.7%). Keeping the five at 100 lets the back-test, which leaves the champion
+  out, use the same base. The report prints the sum and each share; JSON `health.weights_sum`.
+  `coverage` is the share of the total weight the account's signals carry.
 - **Bands** [pack default]: Green 80+, Yellow 60-79, Red under 60. Under `health_min_coverage` (50%)
   of the weight, no band: "not assessed".
 - **At risk:** an account with an open contract that is Red, or whose champion or sponsor left
   (`champion_left_is_risk`), or went quiet. Accounts with no open contract (already churned) are left
   out and counted.
+- **Needing action vs watch list:** `at_risk.csv` keeps every at-risk row and adds a `tier` column.
+  `action`: Red or Yellow, a champion or sponsor who left, or two kinds of signal: a quiet champion
+  plus a single signal (usage, seats, support, NPS or payment; the champion's own score aside) scoring
+  under `health_red`, named in reasons as "weak signal". Two quiet champions are one kind. `watch`:
+  Green or unscored accounts whose only signal is a quiet champion or sponsor. Which accounts are
+  listed is unchanged (Red, or a champion flag); a Yellow account with no champion flag is not listed. A departed champion is
+  action even on a Green account (a green score with a champion gone is the case the skill warns
+  about). Action rows come first. JSON: `at_risk` (all, as before), `at_risk_action`, `watch_list`.
 
 ## Champion and sponsor flags
 
@@ -197,7 +245,13 @@ assessed. Other roles (end users) are never flagged.
 Does a red score come before churn in the user's own history?
 
 - Needs dated signals and an arr_movements file with full churn (an account going to zero).
-  Otherwise "not validated on your data", with the reason.
+  Otherwise "not tested on your data", with the reason; churns with no score dated in the horizon give
+  "not confirmed on your data".
+- **Scored and unscored:** the report and JSON give the churns (`churn_events`), how many could be
+  scored (`churns_scored`) and how many not (`unscored_churns`). The status is "validated" only when
+  at least half the churns were scored; with fewer it is "partly tested: only X of N churns could be
+  scored (fewer than half)", the rates are still shown, and the report says the score is not
+  confirmed on the user's data.
 - **Hit rate:** of the churns with a snapshot in the `backtest_horizon_months` (6) [pack default]
   before the churn month, the share whose latest such snapshot was red.
 - **Red then churned:** of the accounts that went red (first red snapshot, with the full horizon
@@ -207,6 +261,12 @@ Does a red score come before churn in the user's own history?
 - Each with n and a 95% Wilson interval; under 30, "small sample" [pack default]. Champion status is
   current only, so it is left out of the back-test score. One snapshot per account per question, so
   repeated months don't inflate n.
+- The report names each rate's starting point ("churns whose latest score before the churn was red";
+  "accounts that turned red, with 6 months observed after their first red score, and churned within
+  those 6 months"). They can differ widely, and the report says by how much: JSON
+  `red_earlier_not_last` counts churns red earlier in the horizon but not at their last score (left out
+  of the first rate); `red_too_recent` counts accounts whose first red score has under 6 months
+  observed after it (left out of the second), and `red_too_recent_churned` how many of those churned.
 
 ## Retention
 
@@ -233,7 +293,20 @@ Does a red score come before churn in the user's own history?
   For GRR and revenue churn an account's loss is capped at its starting ARR (expansion inside the
   period doesn't count as gross retention), so neither drops below 0% or above 100% churn.
 - **Month and quarter:** start = balances at the period's first month; movements summed over it.
-  Quarters only partly in the file get no quarter row.
+  Quarters only partly in the file get no quarter row, and no cohort row ends in one; the notes say
+  so. (A cohort can still be named after the partial quarter it started in.)
+- **Currency:** the movements' own currency wins: a `currency` column, or the code or sign in the
+  amount cells (EUR 100, €100, CA$100). A bare `$` or `¥` reads as the one dollar (or yen) currency
+  among the contracts; when the contracts hold two (USD and AUD) or none, the amounts are shown with
+  the sign, the note says which currency it means is not stated, and JSON `retention.currency` is the
+  sign itself. With none stated, the currency of the accounts' contracts is used. If the
+  movements, or (with none stated) the accounts' contracts, mix currencies, retention is "not
+  assessed": amounts in different currencies are never added. Accounts whose contracts are in another
+  currency than the movements are named: their movements are taken as already converted to the
+  movements' currency, and the note asks the user to check that conversion was done before the export. Money
+  in the report follows the pack's convention: $, € and £ as signs, any other currency as its ISO
+  code before the figure ("CAD 1,234"). retention.csv carries a `currency` column; JSON
+  `retention.currency`.
 - **Start cohort:** the quarter of an account's first new ARR; accounts holding ARR in the first
   month are "before <month>"; unknown openings are "start not found" (listed, not dropped). A cohort's
   base is its ARR at the end of its start quarter (or the start of the file); later rows add up
@@ -264,7 +337,7 @@ like an instruction are named in its own section.
 
 - One contract per row; documents of one customer merge unless the `documents` column says otherwise.
 - `.xlsx` input goes through openpyxl when it is installed; it is not covered by the tests.
-- No currency conversion: retention assumes the movements file is in one currency.
+- No currency conversion: retention is computed only for a movements file in one currency.
 - The back-test checks the score's ordering on past churn; it is not a calibrated churn probability.
 - Business-day deadlines and contract notice mechanics (address, form, who may send) are for a
   person reading the contract.

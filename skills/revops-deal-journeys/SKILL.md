@@ -118,6 +118,12 @@ never acted on.
      deal opens and after it closes. The three richest journeys are drawn by default;
      `--timeline-account ID` (repeatable) picks accounts, `--timeline-accounts N` sets how many.
      Check the lane each activity type landed in (the report counts them): an unknown type goes to Other.
+     A timeline can span several deals (a lost first deal, then a later win). Under each drawn account the
+     report lists its deals with their own days from opening to close, and the SVG has a Deals lane with
+     one bar per deal. Quote a cycle length from those, never from milestones of two different deals.
+   - Deal journeys: cycle length per deal type and outcome (medians with n), each deal on its own.
+   - Scope: each section says under its heading which deals it reads. The closed-window sections and the
+     timelines (every deal up to as-of) count different populations; don't compare their counts.
 4. **Write the deliverables** from the report and CSVs.
 
 ## Outputs
@@ -125,7 +131,7 @@ never acted on.
 Hand back the `deal-journeys/` folder and a summary in chat:
 
 - `report.md`: findings first, then data checks, transitions, deaths, loops and skips, conversion,
-  engagement vs outcome, paths, stalls.
+  engagement vs outcome, paths, stalls, deal journeys, account timelines; a scope line under each heading.
 - `transitions.csv`: from, to, kind (start, forward, skip, back, end, other), moves, deals, share.
 - `conversion_by_type.csv`: per stage, overall, by type and by segment: reached, advanced, conversion, n,
   Wilson interval, the rest's conversion, p-value, verdict, skipped share.
@@ -138,14 +144,20 @@ Hand back the `deal-journeys/` folder and a summary in chat:
 - `timeline_touchpoints.csv`: every touchpoint per account (account, timestamp, channel, direction,
   subject, person, opportunity ID), with usage weeks and deal updates.
 - `timeline_milestones.csv`: account, milestone, date, label, opportunity ID.
+- `timeline_deals.csv`: one row per deal up to as-of: account, opportunity ID, type, created, closed,
+  outcome, days created to close, first touch linked to the deal, days first touch to close, touchpoints,
+  in_closed_window.
 - `timelines/<account>.svg`: the drawn timelines; they open in any browser, and each dot names its date,
-  channel, direction, subject and person on hover.
+  channel, direction, subject and person on hover; each deal is a bar on the Deals lane and each milestone
+  line names its date and deal.
 - `deal_journeys_summary.json`: the numbers behind the report, with a `findings` list and `timelines`.
 
 For a timeline you can zoom into, build the dashboard from the output folder:
 `python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill deal-journeys/ --out dash/`.
-Its journey card zooms and pans and shows every account in a picker; each dot's hover adds the stage
-and the days since the last milestone.
+It reads `timeline_touchpoints.csv`, `timeline_milestones.csv` and `timeline_deals.csv` as they are (the report
+itself doesn't name the dashboard). Its journey card zooms and pans and shows every account in a picker; each dot's hover adds the stage
+and the days since the last milestone, and a milestone's hover names both deals when the gap since the
+previous milestone runs between two (with that deal's own days from `timeline_deals.csv`).
 
 The CSVs are safe to open in a spreadsheet: a text cell starting with `=`, `+`, `-`, `@` (or their
 full-width forms), a tab or a carriage return gets a leading `'`. Numbers are unchanged.

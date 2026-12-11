@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Rule counts, discount bands, realization 93.7% and reconciliation amounts match deal_desk_summary.json, realization.csv and reconciliation_exceptions.csv.",
+   "quote": "Possible leakage: **CAD 7,575**; possible timing differences: CAD 0; possible overbilling (customer risk): CAD 211,697."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All won deals are CAD and amounts are shown with CAD before the figure.",
+   "quote": "Currencies of won deals: CAD 225."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Tables measure what they say: discount bands total 225, and the approver ranges match the bands.",
+   "quote": "| Manager | 29 | 10.2-25.0% | 13.6% |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No SKILL.md notes, agent instructions or placeholders. Bracketed tags mark sources and defaults.",
+   "quote": "Full list: `deal_checks.csv` (worst first)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Leakage of CAD 7,575 across 2 exceptions agrees with the 4,755 + 2,820 listed. The net_45 count of 58 matches in both places.",
+   "quote": "CAD 7,575 of possible leakage across 2 exceptions"
+  }
+ ]
+}

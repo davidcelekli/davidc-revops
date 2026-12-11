@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Zyskdorn LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Gale Virbult",
+      "email": "gale.virbult@zyskdorn.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hale Tryrnwu",
+      "email": "hale.tryrnwu@brushkettle.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "acd5026c099aa388c42c9d3f3c98c44d7a231dfc22ca358a0146dd3fa9382188",
+    "document.html": "eb6fece328b8dd9ccf51069ec59766731aac6f638522048f7b91e848dc97450e",
+    "document.pdf": "83d4f179886b2f730caac4407bf066526929eebe69e83e98eb6f27590c9ab15c"
+  },
+  "replaced_characters": []
+}

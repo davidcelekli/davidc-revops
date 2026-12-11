@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "53 Example Road",
+    "billing_contact": "Hana Proufov",
+    "billing_email": "ap@govilt.example",
+    "company_number": "CN-33129",
+    "name": "Govilt",
+    "phone": "555-0122",
+    "po_number": "PO-7331",
+    "registered_address": "34 Example Road",
+    "tax_id": "EX-TAX-461348"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "52",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Govilt",
+  "signatories": [
+    {
+      "email": "hana.proufov@govilt.example",
+      "name": "Hana Proufov",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bryn.nozu@ashgrove.example",
+      "name": "Bryn Nozu",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Govilt only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ASHG-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ashgrove Robotics Inc.",
+    "seller_name": "Ashgrove Robotics",
+    "use_case": "Operations for Govilt"
+  }
+}

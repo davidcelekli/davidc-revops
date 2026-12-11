@@ -15,6 +15,7 @@ import json
 import os
 import re
 import shutil
+from decimal import ROUND_HALF_UP, Decimal
 
 import fmt
 import revops_labels as rl
@@ -57,8 +58,9 @@ def label(raw, mapping=None):
     return out[:1].upper() + out[1:]
 
 
-def table_cols(tbl, wanted, money_cols=(), labels=None, money_fmt="$0,0"):
-    """Up to 7 columns that exist in the file, in the order given; the rest stay in the CSV."""
+def table_cols(tbl, wanted, money_cols=(), labels=None, money_fmt="$0,0", unit=""):
+    """Up to 7 columns that exist in the file, in the order given; the rest stay in the CSV. unit (" (CAD)") goes
+    after a money column's header when the number format can't carry the currency."""
     out = []
     for x in wanted:
         if tables.find_column(tbl["columns"], x) is None:
@@ -68,6 +70,9 @@ def table_cols(tbl, wanted, money_cols=(), labels=None, money_fmt="$0,0"):
             c["format"] = money_fmt
         if labels and x in labels:
             c["label"] = labels[x]
+        if unit and x in money_cols:
+            from build_dashboard import humanize
+            c["label"] = (c.get("label") or humanize(x)) + unit
         out.append(c if len(c) > 1 else x)
     return out[:7]
 
@@ -374,8 +379,9 @@ def pipeline(c):
         # longer applies (the pipeline skill says "past week 3: use the forecast"), so a late quarter gets no
         # "needed" tick; to_go (open / target still to close) is the number that still means something.
         rows = [[p["period"], p.get("total"), None if p.get("late") else p.get("target_coverage"), p.get("to_go"),
-                 p.get("open_pipeline"), p.get("won"), p.get("target")] for p in periods]
-        data = c.write("coverage.csv", ["period", "total", "target_coverage", "to_go", "open_pipeline", "won", "target"], rows)
+                 p.get("open_pipeline"), p.get("won"), p.get("target"), p.get("won_plus_open")] for p in periods]
+        data = c.write("coverage.csv", ["period", "total", "target_coverage", "to_go", "open_pipeline", "won", "target",
+                                        "won_plus_open"], rows)
         cur = periods[0]
         el = quarter_elapsed(cur["period"], s.get("as_of"), int(s.get("fiscal_year_start_month") or 1))
         running = el is not None and el < 1
@@ -386,39 +392,53 @@ def pipeline(c):
               "[your targets] pipeline_targets file", c.mfmt, explains="where",
               target_label="Quarter target", elapsed=round(el, 4) if running else None,
               period_label="quarter" if running else None, period=cur["period"],
-              detail=None if pace_id else "Pacing chart: add pipeline_opportunities.csv (closed-won dates) with --source-data")
+              detail=None if pace_id else "No pacing chart: this dashboard was built without each won deal's close date")
         cp = cur if not cur.get("late") else (periods[1] if len(periods) > 1 else None)
         if cp:
             c.kpi("coverage", f"Pipeline coverage, {cp['period']}", cp.get("total"), cp.get("target_coverage"),
                   "[your history] " + (g(cov, "conversion_basis") or "week-3 conversion"), "0.0x",
                   explains="why" if pace_id else "where",
                   target_label="Needed at week 3", period=cp["period"], neutral=(cp is not cur) or None,
+                  missing=f"{cp['period']} has no target" if cp.get("target") is None else None,
                   detail=(f"{cur['period']} is past week 3; {cp['period']} has not reached it yet" if cp is not cur else None))
         else:
             c.kpi("coverage", "Pipeline coverage", cur.get("total"), None, None, "0.0x", explains="where",
                   period=cur["period"], detail="Past week 3: judge the quarter by the forecast")
         x = lambda v: fmt.format_value(v or 0, "0.0x")
         nxt = periods[1] if len(periods) > 1 else None
-        nxt_txt = (f"{nxt['period']} has {x(nxt.get('total'))} against the {x(nxt.get('target_coverage'))} your week-3 "
-                   f"conversion history says is needed" if nxt else "")
-        if cur.get("late"):
-            cur_txt = (f"Open pipeline covers {x(cur.get('total'))} of {cur['period']}'s target"
+        # no coverage figure (no target for the quarter) is not 0.0x
+        nxt_none = bool(nxt) and nxt.get("total") is None
+        why_none = lambda p: "has no target" if p.get("target") is None else "has no coverage figure"
+        nxt_txt = ("" if not nxt else f"{nxt['period']} {why_none(nxt)}, so its coverage is not assessed" if nxt_none else
+                   f"{nxt['period']} has {x(nxt.get('total'))} against the {x(nxt.get('target_coverage'))} your week-3 "
+                   f"conversion history says is needed")
+        cur_none = cur.get("total") is None
+        cur_cov = (f"{cur['period']} {why_none(cur)}, so its coverage is not assessed" if cur_none else
+                   f"Open pipeline covers {x(cur.get('total'))} of {cur['period']}'s target")
+        if cur_none:
+            cur_txt = cur_cov
+        elif cur.get("late"):
+            cur_txt = (cur_cov
                        + (f" and {x(cur.get('to_go'))} of what is left to close" if cur.get("to_go") is not None else "")
                        + "; past week 3 the week-3 multiple no longer applies, so judge the quarter by the forecast")
         else:
-            cur_txt = (f"Open pipeline covers {x(cur.get('total'))} of {cur['period']}'s target, against the "
-                       f"{x(cur.get('target_coverage'))} your week-3 conversion history says is needed")
-        cov_title = (f"Open pipeline covers {x(cur.get('total'))} of {cur['period']}'s target"
-                     + (f"; {nxt['period']} has {x(nxt.get('total'))}" if nxt else ""))
-        cov_next = (f"{nxt['period']} needs {x(nxt.get('target_coverage'))} by its week 3: build pipeline for it now."
-                    if nxt else "Check the forecast for the rest of the quarter.")
+            cur_txt = (cur_cov + f", against the {x(cur.get('target_coverage'))} your week-3 conversion history says "
+                       "is needed")
+        cov_title = (cur_cov + ("" if not nxt else f"; {nxt['period']} {why_none(nxt)}" if nxt_none else
+                                f"; {nxt['period']} has {x(nxt.get('total'))}"))
+        cov_next = ("Check the forecast for the rest of the quarter." if not nxt else
+                    f"{nxt['period']} {why_none(nxt)} yet, so its coverage can't be judged." if nxt_none else
+                    f"{nxt['period']} needs {x(nxt.get('target_coverage'))} by its week 3: build pipeline for it now.")
+        wpo = "; ".join(f"{p['period']} {x(p['won_plus_open'])}" for p in periods if p.get("won_plus_open") is not None)
         facts["cov_txt"] = cov_title
         c.add(type="bullet", id="coverage", title=cov_title, data=data, category="period",
-              value="total", target="target_coverage", format="0.0x", target_label="Needed at week 3",
+              value="total", value_label="Open coverage", target="target_coverage", format="0.0x",
+              target_label="Needed at week 3",
               subtitle="Open pipeline ÷ target (x); the tick is the multiple your week-3 conversion history needs",
               so_what=(f"Past week 3 the week-3 multiple no longer applies, so {cur['period']} is judged by the forecast. "
                        if cur.get("late") else "") + cov_next, position={"sizeX": 6, "sizeY": 7},
               note=("Coverage is open pipeline divided by target; won deals are not counted in it."
+                    + (f" Won + open coverage (won so far plus open pipeline, divided by target): {wpo}." if wpo else "")
                     + (f" No 'needed' tick on {cur['period']}: the quarter is past week 3." if cur.get("late") else "")))
         take.append(cur_txt + (f"; {nxt_txt}." if nxt else "."))
     else:
@@ -428,7 +448,8 @@ def pipeline(c):
 
     wr = g(s, "win_rate", "used_count")
     c.kpi("win_rate", "Win rate", None if wr is None else wr * 100, fmt_="0.0%", explains="why",
-          period=f"{g(s, 'history', 'closed_in_window') or 0} closed deals" if wr is not None else None,
+          period=(f"{g(s, 'history', 'closed_in_window') or 0} " + (f"deals closed {win_window(s)}" if win_window(s)
+                                                                     else "closed deals")) if wr is not None else None,
           missing="no closed deals in the history window")
     fcur = g(s, "forecast", "current") or {}
     if fcur.get("point") is not None:
@@ -462,7 +483,10 @@ def pipeline(c):
                 if per in sims:
                     data_rows.append([f"{per} {SIM_LABEL}"] + sims[per] + [targets.get(per)])
         if rows:
-            data = c.write("forecast_range.csv", ["period", "low", "point", "high", "target"], data_rows)
+            # columns named by what they hold: the point is a different method from the commit-to-best-case bar
+            lo_c, pt_c, hi_c = (("commit_or_p10", "model_point_or_p50", "best_case_or_p90") if sims
+                                else ("commit", "model_point", "best_case"))
+            data = c.write("forecast_range.csv", ["period", lo_c, pt_c, hi_c, "target"], data_rows)
             r0 = rows[0]
             where = "below" if r0[2] < r0[1] else "above" if r0[2] > r0[3] else "inside"
             cur_p = r0[0]
@@ -471,16 +495,20 @@ def pipeline(c):
                     if r.get("period") == cur_p and not r["method"].startswith("range ")
                     and not r["method"].startswith("simulated")
                     and r["method"] != "point estimate" and tables.to_num(r.get("amount")) is not None]
+            call = next((tables.to_num(r.get("amount")) for r in fc["rows"]
+                         if r.get("period") == cur_p and r.get("method") == "rep call"), None)
             facts.update(point=r0[2], low=r0[1], high=r0[3], where=where)
             c.add(type="range", id="forecast-range",
                   title=f"The model expects {c.money(r0[2])} for {r0[0]}, {where} the reps' {c.money(r0[1])} {nm('commit', 'commit')}"
                         if where == "below" else f"The model expects {c.money(r0[2])} for {r0[0]}, {where} the reps' range",
-                  data=data, category="period", low="low", point="point", high="high", target="target", format=c.mfmt,
+                  data=data, category="period", low=lo_c, point=pt_c, high=hi_c, target="target", format=c.mfmt,
+                  low_label=upper1(nm('commit', 'Commit')) + (" or P10" if sims else ""),
+                  point_label="Model point" + (" or P50" if sims else ""),
+                  high_label=upper1(nm('best case', 'Best case')) + (" or P90" if sims else ""),
                   subtitle=f"Dot: model point estimate. Bar: reps' {nm('commit', 'commit')} to {nm('best case', 'best case')}. Tick: target ({c.unit})"
-                           + (f". Rows marked {SIM_LABEL}: P10 to P90 of the skill's seeded runs, dot at P50, not in the point estimate"
+                           + (f". Rows marked {SIM_LABEL}: P10 to P90 of the seeded simulation runs, dot at P50, not in the point estimate"
                               if sims else ""),
-                  so_what=(f"Ask which {nm('commit', 'commit')} deals the model doubts: the gap to {nm('commit', 'commit')} is {c.money(abs(r0[1] - r0[2]))}."
-                           if where == "below" else f"The call and the model agree within {c.money(r0[3] - r0[1])}."),
+                  so_what=_range_so_what(c, nm, r0, where, call),
                   note=("Methods behind the point estimate: " + "; ".join(meth) + ".") if meth else None,
                   position={"sizeX": 5, "sizeY": 8} if facts.get("pace") else {"sizeX": 6, "sizeY": 7})
             take.append(f"The {r0[0]} point estimate of {c.money(r0[2])} sits {where} the reps' {nm('commit', 'commit')}-to-{nm('best case', 'best-case')} range "
@@ -550,11 +578,12 @@ def pipeline(c):
                      f"All {len(rows)} reps call within ±{fmt.format_value(flag, '0%')} of actuals"),
               data=data, x="owner", y="bias_pct", highlight=[r[0] for r in off] or None,
               diverging=True, band=[-flag, flag], diverging_labels=["Called under actual", "Called over actual"], format="+0.0%",
-              y_label="Bias (% of actual)", subtitle="Each rep's forecast call against what closed, last 4 quarters (%)",
+              y_label="Bias (% of actual)", subtitle=f"Each rep's forecast call against what closed, {_quarters_span(rows)} (%)",
               so_what=(f"Discount {off[0][0]}'s {nm('commit', 'commit')} by that margin until it comes back inside the band." if off
                        else "Rep calls can be taken at face value."),
               position={"sizeX": 6, "sizeY": 7})
-        take.append(f"{off[0][0]} has called {fmt.format_value(off[0][1], '+0%')} against actuals over {off[0][2]} quarters, "
+        take.append(f"{off[0][0]} has called {fmt.format_value(off[0][1], '+0%')} against actuals"
+                    + (f" over {off[0][2]} quarter{'' if off[0][2] == 1 else 's'}" if off and off[0][2] else "") + ", "
                     f"outside the ±{fmt.format_value(flag, '0%')} bias band." if off else
                     f"All {len(rows)} reps call within ±{fmt.format_value(flag, '0%')} of actuals over their tracked quarters.")
     else:
@@ -608,9 +637,9 @@ def pipeline(c):
         c.add(type="table", id="deal-risks", title=f"Review these {len(top)} deals first: {c.money(facts['review'][1])} at risk",
               data="data/deal_risks.csv",
               columns=table_cols(risks, ("opportunity_id", "account", "owner", "stage", "amount", "close_date", "reasons"),
-                                 ("amount",), {"opportunity_id": "Deal"}, c.cfmt), limit=ACTION_ROWS,
-              so_what=f"Highest risk first, of {len(risks['rows'])} open deals with risk points. Ask each owner the "
-                      "review question in the skill's file, then update the close date or the stage.",
+                                 ("amount",), {"opportunity_id": "Deal"}, c.cfmt, c.cur_label), limit=ACTION_ROWS,
+              so_what=f"Highest risk first, of {len(risks['rows'])} open deals with risk points. Ask each owner why the "
+                      "date or stage moved and what the buyer agreed to next, then update the close date or the stage.",
               position={"sizeX": 12, "sizeY": 9})
     for t in g(s, "not_assessed") or []:
         c.missing(f"{t} (reported by the pipeline skill)")
@@ -625,29 +654,88 @@ def pipeline(c):
                            "conversation this week?")
 
 
+def _quarters_span(rows):
+    """The quarters behind the bias figures, from each rep's tracked periods (rows: owner, bias, periods, ...)."""
+    ps = sorted({int(r[2]) for r in rows if r[2]})
+    if not ps:
+        return "each rep's tracked quarters"
+    if len(ps) == 1:
+        return "last quarter" if ps[0] == 1 else f"last {ps[0]} quarters"
+    return f"each rep's last {ps[0]} to {ps[-1]} quarters"
+
+
+def _range_so_what(c, nm, r0, where, call):
+    """What to do about the model against the reps' range. A gap between the reps' call and the model is the
+    rep call less the point estimate, never the width of the commit-to-best-case range."""
+    _, lo, pt, hi = r0[:4]
+    commit, best = nm("commit", "commit"), nm("best case", "best case")
+    if where == "below":
+        out = f"Ask which {commit} deals the model doubts: the gap to {commit} is {c.money(abs(lo - pt))}."
+    elif where == "above":
+        out = f"The model is {c.money(pt - hi)} above the reps' {best}: ask which deals the reps are holding back."
+    else:
+        out = f"The model sits inside the reps' {commit}-to-{nm('best case', 'best-case')} range."
+    if call is not None:
+        gap = call - pt
+        out += (f" The reps' call of {c.money(call)} matches the model." if abs(gap) < 0.5 else
+                f" The reps' call of {c.money(call)} is {c.money(abs(gap))} {'above' if gap > 0 else 'below'} the model.")
+    return out
+
+
 def pipeline_losses(c):
-    """Where we lose: each loss reason's count across all lost deals, "N of M", from losses_by_reason.csv. Only
-    the all-deals rows are drawn; the per-segment, source and owner rows stay in the skill's file."""
+    """Where we lose: each loss reason's count across all lost deals, "N of M", from losses_by_reason.csv. The
+    skill splits a reason by the competitor named in it, so the all-deals rows are added up per reason first: the
+    headline, the bars and the table then count the same deals. The per-segment, source and owner rows stay in the
+    pipeline report."""
     lb = c.table("losses_by_reason.csv")
     rows = [r for r in (lb or {}).get("rows", []) if r.get("group_by") == "all" and tables.to_num(r.get("lost_count"))]
     if not rows:
         c.missing("Where we lose: losses_by_reason.csv is not in the folder (or has no lost deals).")
         return
-    rows.sort(key=lambda r: -tables.to_num(r["lost_count"]))
+    by, of, split = {}, None, False
+    for r in rows:
+        a = by.setdefault(r.get("reason"), [0.0, 0.0])
+        a[0] += tables.to_num(r["lost_count"])
+        a[1] += tables.to_num(r.get("lost_amount")) or 0
+        split = split or bool(str(r.get("competitor") or "").strip())
+        m = re.search(r" of ([\d,]+)$", str(r.get("share_text") or ""))
+        of = of or (m and m.group(1))
+    agg = sorted(([k, n, amt] for k, (n, amt) in by.items()), key=lambda x: -x[1])
+    share = lambda n: f"{n:,.0f} of {of}" if of else f"{n:,.0f}"
     data = c.write("losses_overall.csv", ["reason", "lost_count", "lost_amount", "share_text"],
-                   [[r.get("reason"), tables.to_num(r["lost_count"]), tables.to_num(r.get("lost_amount")),
-                     r.get("share_text", "")] for r in rows])
-    top = rows[0]
-    by_amt = max(rows, key=lambda r: tables.to_num(r.get("lost_amount")) or 0)
-    total_amt = sum(tables.to_num(r.get("lost_amount")) or 0 for r in rows)
-    c.add(type="hbar", id="losses-by-reason",
-          title=f"{top['reason']} is the commonest loss reason: {top.get('share_text') or top['lost_count']} lost deals",
-          data=data, x="reason", y="lost_count", format="0,0", highlight=[top["reason"]], y_label="Lost deals",
-          subtitle="Lost deals by the reason recorded, all segments, sources and reps",
-          so_what=(f"By amount, {by_amt['reason']} leads with {c.money(tables.to_num(by_amt.get('lost_amount')))}"
+                   [[k, n, round(amt, 2), share(n)] for k, n, amt in agg])
+    tops = [x[0] for x in agg if x[1] == agg[0][1]]
+    by_amt = max(agg, key=lambda x: x[2])
+    total_amt = sum(x[2] for x in agg)
+    title = (f"{tops[0]} is the commonest loss reason: {share(agg[0][1])} lost deals" if len(tops) == 1 else
+             f"{', '.join(tops[:-1])} and {tops[-1]} are the commonest loss reasons: {share(agg[0][1])} lost deals each")
+    c.add(type="hbar", id="losses-by-reason", title=title,
+          data=data, x="reason", y="lost_count", format="0,0", highlight=tops, y_label="Lost deals",
+          subtitle="Lost deals by the reason recorded, all segments, sources and reps"
+                   + ("; losses that name a competitor count under their reason" if split else "")
+                   # the skill counts every lost deal here, while the win rate counts its closed window only
+                   + (f". Window: every deal lost up to {c.s['as_of']}, whatever its close date" if c.s.get("as_of")
+                      else ". Window: every lost deal in the export")
+                   + (f"; the win rate counts only deals closed {win_window(c.s)}" if win_window(c.s) else ""),
+          so_what=(f"By amount, {by_amt[0]} leads with {c.money(by_amt[2])}"
                    + (f" of {c.money(total_amt)} lost" if total_amt else "")
-                   + ". The skill's file splits each reason by segment, source and rep."),
+                   + ". The pipeline report splits each reason by segment, source and rep."),
           position={"sizeX": 6, "sizeY": 7})
+
+
+def upper1(text):
+    """First letter upper case, the rest as the team wrote it."""
+    return text[:1].upper() + text[1:]
+
+
+def win_window(s):
+    """The quarters the pipeline skill's win rate counts, as "2025-Q4 to 2026-Q3", or "in fiscal 2026-Q2 to
+    2027-Q1" when the fiscal year doesn't start in January (None when not stated)."""
+    w = g(s, "history", "window") or []
+    if not w:
+        return None
+    span = w[0] if len(w) == 1 else f"{w[0]} to {w[-1]}"
+    return span if (g(s, "fiscal_year_start_month") or 1) == 1 else f"in fiscal {span}"
 
 
 def pipeline_time_to_win(c):
@@ -663,8 +751,9 @@ def pipeline_time_to_win(c):
     data = c.write("time_to_win.csv", ["measure", "days"], rows)
     won = t.get("won_only_median")
     c.add(type="column", id="time-to-win",
-          title=(f"Half of deals take {t['median']:.0f} days or more to win, counting open ones"
-                 + (f"; won deals alone say {won:.0f}" if won is not None else "")),
+          # rounded the way the table formats "0,0" (half away from zero), so 70.5 reads 71 in both
+          title=(f"Half of deals take {fmt.format_value(t['median'], '0,0')} days or more to win, counting open ones"
+                 + (f"; won deals alone say {fmt.format_value(won, '0,0')}" if won is not None else "")),
           data=data, x="measure", y="days", format="0,0", sort="none", y_label="Days",
           highlight=["Kaplan-Meier median"],
           subtitle=f"Days from creation to closed won; Kaplan-Meier counts {t.get('censored', 0)} open deals as not yet won",
@@ -1253,7 +1342,20 @@ def territories(c):
     s = c.s
     take, facts = [], {}
     band = g(s, "config", "band_pct") or 15
+    if c.cur_mixed:   # set_currency's note names the pipeline run; this page is the territories run's
+        found = ", ".join(g(s, "currency_check", "found") or [])
+        c.top["notes"] = (f"The territories run added amounts in several currencies ({found}) as written, without "
+                          "converting: amounts carry no currency sign and totals mix currencies. Convert to one "
+                          "currency and rerun.")
     card = c.table("balance_scorecard.csv")
+    # likely house or catch-all owners (summary balance.house_owners, scorecard house_account): when the skill
+    # left them out of the peer means and moves, they are left out of the band counts and the gap chart too
+    house = set(g(s, "balance", "house_owners") or []) | {r.get("rep") for r in (card or {}).get("rows", [])
+                                                         if str(r.get("house_account") or "").strip()}
+    house_out = house if g(s, "balance", "house_owners_excluded") is not False and house else set()
+    n_card = sum(1 for r in (card or {}).get("rows", []) if tables.to_num(r.get("potential_vs_peer_mean")) is not None)
+    if card:
+        card = {**card, "rows": [r for r in card["rows"] if r.get("rep") not in house_out]}
     pv = [tables.to_num(r.get("potential_vs_peer_mean")) for r in (card or {}).get("rows", [])]
     pv = [v for v in pv if v is not None]
     c.kpi("in_band", f"Reps inside the ±{band}% band", sum(1 for v in pv if abs(v) <= band) if pv else None,
@@ -1270,11 +1372,10 @@ def territories(c):
           detail=(f"{fmt.format_value(after_cv, '0.00')} after the proposed moves" if after_cv is not None else None),
           missing="no peer-group balance in the summary")
     cap = g(s, "capacity") or {}
-    c.kpi("capacity", "Capacity vs target", cap.get("capacity"), cap.get("target"),
-          "[your plan] bookings target" if cap.get("target") is not None else None, "$0.0a",
+    c.kpi("capacity", f"Capacity vs target{c.cur_label}", cap.get("capacity"), cap.get("target"),
+          "[your plan] bookings target" if cap.get("target") is not None else None, c.mfmt,
           period=cap.get("attainment_source"), missing="no quotas or bookings history to size capacity",
-          detail=(f"{g(cap, 'hires', default=[{}])[0].get('hires_needed', 0)} hire(s) close the gap"
-                  if cap.get("status") == "gap" and cap.get("hires") else None))
+          detail=capacity_detail(cap))
     roe = g(s, "rules_of_engagement") or {}
     c.kpi("unowned", "Unowned companies", roe.get("unowned_companies"), 0, "[pack default] every company has an owner",
           "0,0", delta_good="down", explains="act", period=f"{g(s, 'data', 'companies')} companies" if g(s, "data", "companies") else None,
@@ -1296,19 +1397,25 @@ def territories(c):
               diverging_labels=["Below peer mean", "Above peer mean"], highlight=[v[0] for v in out] or None,
               y_label="Potential vs peer-group mean (%)",
               subtitle="Each rep's account potential against the mean of reps in the same peer group (%)",
-              so_what=("The proposed moves below are aimed at the highlighted reps ↓" if out
-                       else "No rebalancing is needed on potential."),
-              note=(f"The {len(vals) - len(far)} reps closest to their peer mean are not drawn; the scorecard in More "
-                    "detail lists everyone." if len(vals) > len(far) else None),
+              so_what=(("The proposed moves below are aimed at the highlighted reps" if out
+                        else "No rebalancing is needed on potential")
+                       + (f"; {', '.join(sorted(house_out))}, likely house account{'s' if len(house_out) > 1 else ''}, "
+                          f"{'are' if len(house_out) > 1 else 'is'} not drawn and not targeted" if house_out else "")
+                       + (" ↓" if out else ".")),
+              note=" ".join(x for x in (
+                  (f"The {len(vals) - len(far)} reps closest to their peer mean are not drawn; the scorecard in More "
+                   "detail lists everyone." if len(vals) > len(far) else None),
+                  house_note(house, house_out)) if x) or None,
               position={"sizeX": 12, "sizeY": 8})
         if vals:
             worst = max(vals, key=lambda v: abs(v[1]))
             take.append(f"{worst[0]} ({worst[2]}) holds {fmt.format_value(worst[1], '+0%')} against the peer-group mean, "
                         f"the widest gap of {len(vals)} reps; the band is ±{band}%.")
-        c.add(type="table", id="scorecard", title=f"Balance scorecard, all {len(vals)} reps", data="data/balance_scorecard.csv",
+        c.add(type="table", id="scorecard", title=f"Balance scorecard, all {n_card} reps", data="data/balance_scorecard.csv",
               columns=table_cols(card, ("rep", "peer_group", "potential", "potential_vs_peer_mean", "pipeline",
                                         "pipeline_coverage", "trailing_12m_attainment"), ("potential", "pipeline"),
-                                 {"potential_vs_peer_mean": "Vs peer mean", "trailing_12m_attainment": "12-month attainment"}),
+                                 {"potential_vs_peer_mean": "Vs peer mean", "trailing_12m_attainment": "12-month attainment"},
+                                 c.cfmt, c.cur_label),
               position={"sizeX": 6, "sizeY": 12}, so_what="Sort by any column; the peer-group filter applies.")
     else:
         c.missing("Balance scorecard: balance_scorecard.csv is not in the folder.")
@@ -1326,7 +1433,8 @@ def territories(c):
         mv_reps = {r.get("rep") for r in moved}
         data = c.write("before_after_long.csv", ["rep", "peer_group", "when", "potential_vs_mean"],
                        [r for r in rows if r[0] in mv_reps])
-        after_out = sum(1 for r in ba["rows"] if abs(tables.to_num(r.get("potential_vs_mean_after")) or 0) > band)
+        after_out = sum(1 for r in ba["rows"] if r.get("rep") not in house_out
+                        and abs(tables.to_num(r.get("potential_vs_mean_after")) or 0) > band)
         facts.update(moved=len(moved), after_out=after_out)
         c.add(type="grouped_bar", id="before-after",
               title=(f"The moves change {len(moved)} reps' books and leave {after_out} outside ±{band}%"),
@@ -1372,8 +1480,8 @@ def territories(c):
         n_sep = sum(1 for r in rows if r[1] >= 2)
     if seg and seg["rows"] and not any(r[1] for r in rows):
         # every bar would be zero: usually no deal history was given, so nothing could be tested
-        c.missing("Segment separation: no cut separates any outcome metric; pass the territory skill a "
-                  "--history file so win rate, deal size and cycle can be tested.")
+        c.missing("Segment separation: no cut separates any outcome metric; give the territory run your deal "
+                  "history so win rate, deal size and cycle can be tested.")
     elif seg and seg["rows"]:
         data = c.write("segment_separation.csv", ["option", "metrics_separating", "staffable"], rows)
         c.add(type="hbar", id="segment-separation",
@@ -1403,7 +1511,7 @@ def territories(c):
         facts["moves_n"] = len(mv["rows"])
         c.add(type="table", id="moves", title=f"{len(mv['rows'])} proposed moves to approve", data="data/moves.csv",
               columns=table_cols(mv, ("account_name", "type", "from_rep", "to_rep", "potential", "open_pipeline", "reason"),
-                                 ("potential", "open_pipeline"), {"account_name": "Account"}),
+                                 ("potential", "open_pipeline"), {"account_name": "Account"}, c.cfmt, c.cur_label),
               position={"sizeX": 12, "sizeY": 8},
               so_what="Each row is a proposal: the sales manager approves it, then CRM ops changes the owner and "
                       "sends the handover note.")
@@ -1424,6 +1532,42 @@ def territories(c):
     c.section("act", "What to do", f"Approve or reject {f.get('moves_n', 0)} moves, one row each.", ["moves"])
     return c.spec("territories", "Territory balance", take[:3], [{"column": "peer_group", "label": "Peer group"}],
                   question="Is every rep's book fair against their peers, and which moves fix the ones that aren't?")
+
+
+def capacity_detail(cap):
+    """The capacity tile's line under the figure. Quotas well under the target (capacity.quota_shortfall): the
+    gap is mostly quota nobody carries, so the tile says so instead of a hire count. A hire count above the
+    skill's team multiple (hires[].exceeds_team_multiple) is not a plan and is never the headline. Older runs
+    without these fields read as before: the first option's hire count."""
+    if cap.get("quota_shortfall"):
+        return ((f"Quotas cover only {cap['quota_to_target']:g}x of target" if cap.get("quota_to_target") is not None
+                 else "Quotas fall short of the target") + ": set quotas before hiring")
+    if cap.get("status") != "gap":
+        return None
+    hires = [h for h in cap.get("hires") or [] if h.get("hires_needed") is not None]
+    if not hires:
+        return None
+    ok = [h for h in hires if not h.get("exceeds_team_multiple")]
+    if ok:
+        return f"{ok[0]['hires_needed']} hire(s) close the gap"
+    most = cap.get("max_plausible_hires")
+    return ("Closing the gap needs " + (f"more than {most} hires" if most is not None else "more hires than the team "
+            "can absorb") + ", not a plan")
+
+
+def house_note(house, house_out):
+    """The gap chart's note on likely house or catch-all owners: left out (the skill's default) or balanced."""
+    if not house:
+        return None
+    names = ", ".join(sorted(house))
+    one = len(house) == 1
+    if house_out:
+        return (f"{names} {'is' if one else 'are'} left out: likely house or catch-all owner{'' if one else 's'} "
+                "(no quota, no segment, the largest book), not balanced and not targeted by the moves; the "
+                f"scorecard file marks {'it' if one else 'them'} in house_account.")
+    return (f"{names} {'is a' if one else 'are'} likely house or catch-all owner{'' if one else 's'}, balanced like "
+            "any rep, as the territory run's settings asked; confirm who owns "
+            f"{'that book' if one else 'those books'}.")
 
 
 def territories_win_rate(c):
@@ -1717,6 +1861,19 @@ def icp_lost_reasons(c):
 # ---------------------------------------------------------------- data-audit
 DESIGN_CHECKS = {"stage_design", "unused_field", "field_ownership"}  # the audit skill gives these no record dimension
 
+def pass_pct(part, whole, score=None):
+    """Percent passing to one decimal, from the counts when they are there (the summary's score is already
+    rounded to 3 decimals), and never 100.0 while a record fails or 0.0 while one passes."""
+    if part is None or not whole:
+        return None if score is None else round(score * 100, 1)
+    v = float(Decimal(100 * part / whole).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))   # as the page's 0.0% would
+    if part < whole and v >= 100:
+        return 99.9
+    if part > 0 and v <= 0:
+        return 0.1
+    return v
+
+
 def data_audit(c):
     s = c.s
     take, facts = [], {}
@@ -1724,7 +1881,8 @@ def data_audit(c):
     dims = sc.get("dimensions") or {}
     cfg = g(s, "config") or {}
     ov_k, pw_k = sc.get("overall") or {}, sc.get("pipeline_weighted") or {}
-    c.kpi("overall", "Overall score", None if ov_k.get("score") is None else ov_k["score"] * 100, fmt_="0.0%",
+    c.kpi("overall", "Overall score", None if ov_k.get("score") is None
+          else pass_pct(ov_k.get("clean"), ov_k.get("records"), ov_k["score"]), fmt_="0.0%",
           explains="where", period="share of records passing every check",
           detail=f"{ov_k.get('clean')} of {ov_k.get('records')} records clean" if ov_k.get("clean") is not None else None,
           missing="the audit produced no scores")
@@ -1746,7 +1904,9 @@ def data_audit(c):
           if ls is not None else None, "0.0%", explains="where", target_label="Ceiling", delta_good="down",
           period=f"{lr.get('lost')} lost deals" if lr.get("lost") else None, missing="no closed-lost deals")
     if dims:
-        rows = [[label(d), round(v["score"] * 100, 1), v.get("records"), v.get("failing")] for d, v in dims.items() if v.get("score") is not None]
+        rows = [[label(d), pass_pct(None if v.get("failing") is None else v.get("records", 0) - v["failing"],
+                                    v.get("records"), v["score"]), v.get("records"), v.get("failing")]
+                for d, v in dims.items() if v.get("score") is not None]
         data = c.write("dimension_scores.csv", ["dimension", "score_pct", "records", "failing"], rows)
         low = min(r[1] for r in rows)
         weak = [r for r in rows if r[1] == low]
@@ -1774,7 +1934,7 @@ def data_audit(c):
     if ov:
         pw = sc.get("pipeline_weighted") or {}
         facts.update(clean=ov.get("clean"), records=ov.get("records"), score=ov.get("score"), pw=pw.get("score"))
-        take.insert(0, f"{ov.get('clean')} of {ov.get('records')} records ({pct(ov['score'], '0.0%')}) pass every check"
+        take.insert(0, f"{ov.get('clean')} of {ov.get('records')} records ({pct(pass_pct(ov.get('clean'), ov.get('records'), ov['score']) / 100, '0.0%')}) pass every check"
                     + (f"; by open pipeline value it is {pct(pw['score'], '0.0%')}." if pw.get("score") is not None else "."))
     ic = g(s, "issue_counts") or {}
     if ic:
@@ -2072,6 +2232,7 @@ def deal_journeys(c):
     # the journey: one account's touchpoints by lane, milestones as lines
     tp = c.table("timeline_touchpoints.csv")
     tm = c.table("timeline_milestones.csv")
+    td = c.table("timeline_deals.csv")   # one row per deal: the hover's per-deal gaps (older outputs lack it)
     drawn = tl.get("drawn") or []
     if tp and tp["rows"] and tm is not None:
         accts = {r.get("account") for r in tp["rows"]}
@@ -2090,6 +2251,10 @@ def deal_journeys(c):
             c.write("timeline_touchpoints.csv", cols, [[r.get(k) for k in cols] for r in tp["rows"]])
             mcols = list(tm["rows"][0].keys()) if tm["rows"] else ["account", "milestone", "date"]
             c.write("timeline_milestones.csv", mcols, [[r.get(k) for k in mcols] for r in tm["rows"]])
+            if td and td["rows"]:
+                td["rows"] = [r for r in td["rows"] if r.get("account") in keep]
+                dcols = list(td["columns"])
+                c.write("timeline_deals.csv", dcols, [[r.get(k) for k in dcols] for r in td["rows"]])
             f["trimmed"] = (len(keep), len(accts))
         seen = {r.get("channel") for r in tp["rows"]}
         lanes = [x for x in JOURNEY_LANES if x in seen] + sorted(x for x in seen if x and x not in JOURNEY_LANES)
@@ -2100,6 +2265,8 @@ def deal_journeys(c):
                          "deal updates and product usage. Vertical lines are the commercial milestones. Pick any "
                          "account in the card",
              "position": {"sizeX": 12, "sizeY": 10}}
+        if td is not None:
+            w["deals"] = "data/timeline_deals.csv"
         if f.get("trimmed"):
             w["subtitle"] += (f" (the {f['trimmed'][0]} richest of {f['trimmed'][1]:,} accounts; every account is in the "
                               "skill's touchpoint file)")
@@ -2113,9 +2280,10 @@ def deal_journeys(c):
                 w["title"] = f"{sel['account']} took {days} days from first touch to a won deal"
             else:
                 w["title"] = f"{sel['account']}: {sel['touchpoints']} touchpoints on one time axis"
-            gaps = "; ".join(f"{x['between'].lower()}: {x['days']} days" for x in sel.get("gaps_days") or [])
+            low = lambda t: t[:1].lower() + t[1:]   # noqa: E731  (deal IDs in a label keep their case)
+            gaps = "; ".join(f"{low(x['between'])}: {x['days']} days" for x in sel.get("gaps_days") or [])
             w["so_what"] = (gaps[:1].upper() + gaps[1:] + "." if gaps else "No milestone pairs to time yet.")
-            steps = {x["between"].lower(): x["days"] for x in sel.get("gaps_days") or []}
+            steps = {low(x["between"]): x["days"] for x in sel.get("gaps_days") or []}
             bits = [f"{k} in {n} days" for k, n in steps.items()][:3]
             f["sel"] = (sel["account"], f"{sel['account']}'s timeline: " + "; ".join(bits) if bits else w["title"])
         else:

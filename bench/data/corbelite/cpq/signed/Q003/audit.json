@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CORB-Q003",
+      "quote_sha256": "672d28410fb946859b4e252fe369593ee878c991cbe8cb2d3cbfef1629a33e47",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yves Pultbolt",
+          "email": "yves.pultbolt@haesspro.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Yves Gubei",
+          "email": "yves.gubei@corbelite.example"
+        }
+      ],
+      "document_sha256": "756df58b343bfdd2659a895f47810a615815ad31bc18171b642de192284756f7",
+      "manifest_sha256": "cb822b874d0f33b75e34dda003ce40480b93a16e6a16af3b390d97d42243656f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "fd1984ea8904d392978ffa2b8e0f26374ce03f43504bf67c02e8cc610e0a0e0c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yves Pultbolt",
+      "email": "yves.pultbolt@haesspro.example",
+      "signature_text": "Yves Pultbolt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "756df58b343bfdd2659a895f47810a615815ad31bc18171b642de192284756f7",
+      "manifest_sha256": "cb822b874d0f33b75e34dda003ce40480b93a16e6a16af3b390d97d42243656f",
+      "prev_hash": "fd1984ea8904d392978ffa2b8e0f26374ce03f43504bf67c02e8cc610e0a0e0c",
+      "hash": "bceade8067f177add2938eef798fc9aa694614543e5de2f6d1e7196c54d6fb0f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Yves Gubei",
+      "email": "yves.gubei@corbelite.example",
+      "signature_text": "Yves Gubei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "756df58b343bfdd2659a895f47810a615815ad31bc18171b642de192284756f7",
+      "manifest_sha256": "cb822b874d0f33b75e34dda003ce40480b93a16e6a16af3b390d97d42243656f",
+      "prev_hash": "bceade8067f177add2938eef798fc9aa694614543e5de2f6d1e7196c54d6fb0f",
+      "hash": "27363a68cfeb2a84a458ba5052ff14637e38fbbb03e82b70c76697f169a8c119"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "756df58b343bfdd2659a895f47810a615815ad31bc18171b642de192284756f7",
+      "manifest_sha256": "cb822b874d0f33b75e34dda003ce40480b93a16e6a16af3b390d97d42243656f",
+      "prev_hash": "27363a68cfeb2a84a458ba5052ff14637e38fbbb03e82b70c76697f169a8c119",
+      "hash": "74e1d5974747e2fd23661d309bae14e97963f4c7e81a8daae374d55958822e2b"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "bac7fb528e873653ae6df8fae58dfae67263cc7803d57d1014998af731731ccc",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "756df58b343bfdd2659a895f47810a615815ad31bc18171b642de192284756f7",
+      "manifest_sha256": "cb822b874d0f33b75e34dda003ce40480b93a16e6a16af3b390d97d42243656f",
+      "prev_hash": "74e1d5974747e2fd23661d309bae14e97963f4c7e81a8daae374d55958822e2b",
+      "hash": "155555ade299c9276d37128d29203f7ab4aa01065ef4486abb203f3637fc8d6b"
+    }
+  ]
+}

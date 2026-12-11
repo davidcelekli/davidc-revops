@@ -1,0 +1,59 @@
+{
+  "currency": "AUD",
+  "customer": {
+    "billing_address": "57 Example Road",
+    "billing_contact": "Zuri Harnjei",
+    "billing_email": "ap@thassridge.example",
+    "company_number": "CN-75072",
+    "name": "Thassridge",
+    "phone": "555-0191",
+    "po_number": "PO-5005",
+    "registered_address": "32 Example Road",
+    "tax_id": "EX-TAX-932622"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "47",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Thassridge",
+  "signatories": [
+    {
+      "email": "zuri.harnjei@thassridge.example",
+      "name": "Zuri Harnjei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "otto.sovzy@pallisade.example",
+      "name": "Otto Sovzy",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "AU",
+    "entities_covered": "Thassridge only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PALL-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, AU",
+    "seller_legal_name": "Pallisade Build Inc.",
+    "seller_name": "Pallisade Build",
+    "use_case": "Compliance for Thassridge"
+  }
+}

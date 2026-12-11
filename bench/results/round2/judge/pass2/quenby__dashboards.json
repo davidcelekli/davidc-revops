@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Takeaways and KPIs (coverage 0.6x vs 1.2x, point 696.6k, bookings 595.0k of 498.6k, Gil +38%) match kpis.csv, coverage.csv, forecast_range.csv and rep_bias.csv.",
+   "quote": "2026-Q4 has closed CAD 595.0k of its CAD 498.6k target (119%) with 66% of the quarter gone."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Every amount is labelled CAD, the data currency.",
+   "quote": "The 2026-Q4 point estimate of CAD 696.6k sits above the reps' commit-to-best-case range of CAD 686.8k–CAD 686.8k."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings describe their measures, for example coverage as open pipeline divided by target, with won + open shown separately.",
+   "quote": "Coverage is open pipeline divided by target; won deals are not counted in it."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholders. Bracket tags such as [your targets] are source labels.",
+   "quote": "\"title\": \"Pipeline and forecast\""
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Section claims agree with their tables: top-10 risk amounts sum to 608,234.64, aging shows 4 over 2.0x, and the waterfall foots to 285.2k.",
+   "quote": "\"claim\": \"Review 10 deals holding CAD 608.2k first; 12 open deals carry risk points in all.\""
+  }
+ ]
+}

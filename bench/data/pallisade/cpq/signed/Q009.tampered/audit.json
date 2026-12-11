@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PALL-Q009",
+      "quote_sha256": "ef2b8c6ac29ac38d00282c3c036bdea34b3fc9e208f8ec97b5aced4d7db6dadf",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Kaia Queivdei",
+          "email": "kaia.queivdei@dasspia.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Gale Staendwae",
+          "email": "gale.staendwae@pallisade.example"
+        }
+      ],
+      "document_sha256": "5f96d1facb3e59620641313634939f6b94b3e173dc063a6f2f7c9558e658d057",
+      "manifest_sha256": "9b238e209aff29c6f0427a9808c66cea47ca76ee76303d957739337124d561e1",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0cafcd2d5587ef0d2f2e776c77ed12df16e1b96987980f6b8c9c5449a6eccaa4"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Kaia Queivdei",
+      "email": "kaia.queivdei@dasspia.example",
+      "signature_text": "Kaia Queivdei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "5f96d1facb3e59620641313634939f6b94b3e173dc063a6f2f7c9558e658d057",
+      "manifest_sha256": "9b238e209aff29c6f0427a9808c66cea47ca76ee76303d957739337124d561e1",
+      "prev_hash": "0cafcd2d5587ef0d2f2e776c77ed12df16e1b96987980f6b8c9c5449a6eccaa4",
+      "hash": "243aa4d8afe27ad3d0e53837ae7adc406072bfa908a3cbac5d4fea7cf5d12b90"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Gale Staendwae",
+      "email": "gale.staendwae@pallisade.example",
+      "signature_text": "Gale Staendwae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5f96d1facb3e59620641313634939f6b94b3e173dc063a6f2f7c9558e658d057",
+      "manifest_sha256": "9b238e209aff29c6f0427a9808c66cea47ca76ee76303d957739337124d561e1",
+      "prev_hash": "243aa4d8afe27ad3d0e53837ae7adc406072bfa908a3cbac5d4fea7cf5d12b90",
+      "hash": "7cf819f518e09c8d5a9c3a6135b90f40a9f56a9717588aa8a2a00f3a2ef7a4e0"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5f96d1facb3e59620641313634939f6b94b3e173dc063a6f2f7c9558e658d057",
+      "manifest_sha256": "9b238e209aff29c6f0427a9808c66cea47ca76ee76303d957739337124d561e1",
+      "prev_hash": "7cf819f518e09c8d5a9c3a6135b90f40a9f56a9717588aa8a2a00f3a2ef7a4e0",
+      "hash": "6b19201c3701d6f2949907479b967b92150ddef20bca1cba93f84803fd908f76"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "3b8ac7bc1a0d16e1c569585316f673cd7a30b05d5d61f5959394885b039785d7",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5f96d1facb3e59620641313634939f6b94b3e173dc063a6f2f7c9558e658d057",
+      "manifest_sha256": "9b238e209aff29c6f0427a9808c66cea47ca76ee76303d957739337124d561e1",
+      "prev_hash": "6b19201c3701d6f2949907479b967b92150ddef20bca1cba93f84803fd908f76",
+      "hash": "07cfa29c4e1be7428b147679ac1711daf51c41bfbb6c2b2a865d613c18f3a1ee"
+    }
+  ]
+}

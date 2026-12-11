@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Readiness, hygiene and win-rate figures match pipeline_summary.json (35 won, 34 lost, 4 no-decision; narrow 0.5072, broad 0.4795).",
+   "quote": "- Narrow (won / won + lost): **51%** by count (95% CI 39%-62%, n=69)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are in USD and shown with $ throughout.",
+   "quote": "- Amounts are in USD (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Formulas in labels match the numbers (velocity 18 x 72,237 x 0.48 / 65 = 9,592; call minus model = 6,047).",
+   "quote": "Velocity = open deals x average won deal x win rate / median cycle days."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholder text found.",
+   "quote": "Team numbers can look fine while individual reps are far off, so read the rows."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "States no source holds more than 60% of open pipeline, but its own table shows Inbound at 65% of 2027-Q1 open pipeline.",
+   "quote": "- No source holds more than 60% of open pipeline."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The report flags the rep call below closed-won for the current quarter.",
+   "quote": "Soren Bradrern called $263,613 with $289,442 already won."
+  }
+ ]
+}

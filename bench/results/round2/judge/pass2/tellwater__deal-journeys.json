@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "SMB 81% vs 95% and 6 stalled deals (4 + 2) match the summary and stalled_open_deals.csv.",
+   "quote": "6 open deals look stalled: 4 past the won-deal P75 in their stage, 2 in a long silence."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money appears in the report, so no other currency is shown.",
+   "quote": "91 deals: 35 won, 38 lost, 18 open."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings such as Reached, Advanced and Died there match their stated definitions and counts.",
+   "quote": "| Stage | Lost here | Share of losses | Died there, of closed deals that entered it |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, file notes or placeholders.",
+   "quote": "Read-only: nothing in the CRM was changed."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Counts agree across sections (61 = 35 + 26 early window; 46 + 27 = 73 paths).",
+   "quote": "(61 deals; 12 closed sooner and are left out)"
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "pass",
+   "reason": "Cycle lengths are per deal, each named with its own open and close dates; spot checks compute correctly.",
+   "quote": "O000135: opened 2024-06-03, closed won 2024-10-04 after 123 days."
+  }
+ ]
+}

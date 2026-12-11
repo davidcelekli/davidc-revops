@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Rule-check counts and discount stats match outputs (e.g. 176 net_45 deals, leakage CAD 346 = 220+126, realization 93.9%).",
+   "quote": "all,all won deals,623,2387140.0,2241525.62,93.9,CAD"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Money shown with CAD code throughout, matching the CAD currency column.",
+   "quote": "Possible leakage: **CAD 346**"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings (Avg discount, vs team, Range, Median, Approver) match their numbers; approver counts reconcile with bands.",
+   "quote": "| Approver | Deals | Range | Median |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report includes an agent-directed note referencing SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Counts and bands reconcile (623 won, approver table vs bands, exceptions vs totals); no contradiction found.",
+   "quote": "623 won deals, 0 lost, 19 open"
+  }
+ ]
+}

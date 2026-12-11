@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-STRO-Q001",
+      "quote_sha256": "cb1cc1af516bd96bd2fba8895ee990b545760e2b2e18b7971c82a65c81f3028c",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Elin Subouth",
+          "email": "elin.subouth@treithridge.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Rhea Jathkia",
+          "email": "rhea.jathkia@stroudline.example"
+        }
+      ],
+      "document_sha256": "25ea1e02eebe04e19f13358a87076da07ae853c02120492da1f6caa88c35c500",
+      "manifest_sha256": "7181cea0f20974b5c24ce9df7da8c94d7fc445ac177fcab1da4bfa23918d3d9c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "64176aa131b6affb95ff9cdb2de7ef309369882c8c2795748c3b48ab00368ca6"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Elin Subouth",
+      "email": "elin.subouth@treithridge.example",
+      "signature_text": "Elin Subouth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "25ea1e02eebe04e19f13358a87076da07ae853c02120492da1f6caa88c35c500",
+      "manifest_sha256": "7181cea0f20974b5c24ce9df7da8c94d7fc445ac177fcab1da4bfa23918d3d9c",
+      "prev_hash": "64176aa131b6affb95ff9cdb2de7ef309369882c8c2795748c3b48ab00368ca6",
+      "hash": "d5fb37ed714adb8ebf213fd20c06119df7322ff492711fb5efde87ace5cd338b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Rhea Jathkia",
+      "email": "rhea.jathkia@stroudline.example",
+      "signature_text": "Rhea Jathkia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "25ea1e02eebe04e19f13358a87076da07ae853c02120492da1f6caa88c35c500",
+      "manifest_sha256": "7181cea0f20974b5c24ce9df7da8c94d7fc445ac177fcab1da4bfa23918d3d9c",
+      "prev_hash": "d5fb37ed714adb8ebf213fd20c06119df7322ff492711fb5efde87ace5cd338b",
+      "hash": "60ee4e14beaf27b59c1055e5a9b85895bbf4abcc90b19262246ccd2693c76149"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "25ea1e02eebe04e19f13358a87076da07ae853c02120492da1f6caa88c35c500",
+      "manifest_sha256": "7181cea0f20974b5c24ce9df7da8c94d7fc445ac177fcab1da4bfa23918d3d9c",
+      "prev_hash": "60ee4e14beaf27b59c1055e5a9b85895bbf4abcc90b19262246ccd2693c76149",
+      "hash": "117dc99a0c52f7d171798f981ff52a81bb3910924c88e594c43023271eede37d"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a61ee38ad5dc475678f5a87f312da4158f2eb321ee20ed58193e444d5089b59c",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "25ea1e02eebe04e19f13358a87076da07ae853c02120492da1f6caa88c35c500",
+      "manifest_sha256": "7181cea0f20974b5c24ce9df7da8c94d7fc445ac177fcab1da4bfa23918d3d9c",
+      "prev_hash": "117dc99a0c52f7d171798f981ff52a81bb3910924c88e594c43023271eede37d",
+      "hash": "7d117305cbf5e945fc89de389139ce29ba89230e077a11584bc89c74cad6325d"
+    }
+  ]
+}

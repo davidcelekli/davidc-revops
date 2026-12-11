@@ -1,0 +1,57 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "72 Example Road",
+    "billing_contact": "Joss Goxvound",
+    "billing_email": "ap@brondstei.example",
+    "company_number": "CN-11957",
+    "name": "Brondstei Inc",
+    "phone": "555-0176",
+    "po_number": "PO-6660",
+    "registered_address": "41 Example Road",
+    "tax_id": "EX-TAX-667056"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "20",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Brondstei Inc",
+  "signatories": [
+    {
+      "email": "joss.goxvound@brondstei.example",
+      "name": "Joss Goxvound",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "perrin.jaeste@brushkettle.example",
+      "name": "Perrin Jaeste",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "PT",
+    "entities_covered": "Brondstei Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BRUS-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PT",
+    "seller_legal_name": "Brushkettle Ltd",
+    "seller_name": "Brushkettle",
+    "use_case": "Reporting for Brondstei Inc"
+  }
+}

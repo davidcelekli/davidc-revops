@@ -1,0 +1,68 @@
+{
+  "account_id": "A00036",
+  "contract_id": "K000109",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 103500.0
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Fourngrove LLC"
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2024-07-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 103500.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 103500.0
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2023-07-04"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2023-08-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 103500.0
+    }
+  },
+  "file": "documents/DOC004.json",
+  "format": "firecrawl",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "discount",
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Fourngrove LLC"
+}

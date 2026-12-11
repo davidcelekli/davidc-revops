@@ -1,0 +1,74 @@
+{
+  "account_id": "A00068",
+  "contract_id": "K000415",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 239155522.39
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Cialquand Ltd"
+    },
+    "discount": {
+      "page": 1,
+      "value": 5.5
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-11-30"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 253074626.87
+    },
+    "net_price": {
+      "page": 1,
+      "value": 239155522.39
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2026-10-27"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-12-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 239155522.39
+    }
+  },
+  "file": "documents/DOC004.json",
+  "format": "firecrawl",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Cialquand Ltd"
+}

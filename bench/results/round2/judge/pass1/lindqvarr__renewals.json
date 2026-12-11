@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Missed-window rows match renewal_calendar.csv (e.g. K001039 deadline 2026-10-02, 59 days).",
+   "quote": "K001039,Kourwell,Rook Prandtrorn,open,2026-12-01"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Retention section sums EUR, GBP and JPY account movements as written and labels them USD with $.",
+   "quote": "their movements are read as written, in USD"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Uplift and calendar columns describe their numbers (Cap allows = value x cap).",
+   "quote": "| Flag | Account | Contract | Annual value | Planned | Uplift | Cap | Over cap by | Cap allows |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report includes a note about another skill's calculation and CSV fields.",
+   "quote": "revops-dashboards divides period totals by the same start; that figure is in retention.csv as bridge_nrr_pct / bridge_grr_pct."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Summary counts (8 missed windows, 15 notices due) match the tables.",
+   "quote": "8 missed notice windows (8 auto-renewing); 15 notices due in the next 14 days"
+  },
+  {
+   "id": "urgent_first",
+   "decision": "pass",
+   "reason": "Missed notice windows section comes before the renewal calendar.",
+   "quote": "## Missed notice windows"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Summary counts (140 open, 3 missed, 17 due, 36 action, 58 watch, 1 over cap) match renewals_summary.json, at_risk.csv and renewal_calendar.csv.",
+   "quote": "Summary: 140 open contracts; 3 missed notice windows (3 auto-renewing); 17 notices due in the next 14 days; 36 accounts needing action and 58 on the watch list; 1 renewal quote over its uplift cap."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All money shown as CAD.",
+   "quote": "| K000563 | Wefield | 2027-01-01 | 2026-11-02 | 28 | yes | CAD 3,046 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Uplift columns follow the arithmetic (2,597 x 8% = 2,805; cap 5% = 130; over by 78).",
+   "quote": "| Over cap | Dendzult | K000571 | CAD 2,597 | CAD 2,805 | 8.0% | 5% | CAD 78 | CAD 130 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholders.",
+   "quote": "Read-only: nothing was changed in any system and no one was contacted."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Bucket counts sum to 140 and section lists agree with the summary.",
+   "quote": "T-30 0, T-60 2, T-90 24, Later 114, Past renewal 0"
+  },
+  {
+   "id": "urgent_first",
+   "decision": "pass",
+   "reason": "Missed notice windows section comes before the renewal calendar.",
+   "quote": "## Missed notice windows"
+  }
+ ]
+}

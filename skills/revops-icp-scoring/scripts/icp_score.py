@@ -64,6 +64,7 @@ ALIASES = {
     "relationship_stage": ["relationship_stage", "relationship"],
     "current_arr": ["current_arr"],
     "potential_arr": ["potential_arr", "arr_potential"],
+    "currency": ["currency", "currency_code", "currencyisocode", "currency_iso_code"],
 }
 NUMERIC = {"employees": "count", "arr": "num", "nrr_pct": "num", "lifetime_revenue": "num", "gtm_share_pct": "num", "sales_cycle_days": "num"}
 
@@ -93,6 +94,7 @@ DEFAULTS = {
     "worst_value_woe": -0.7, "cutoff_min_prospects": 20,
     "competitor_domains": [],
     "small_sample": 30, "win_chance_prior": 10, "lost_reason_min_share": 0.05,
+    "currency": None,                  # ISO code of the amounts when the files don't state one (e.g. "EUR")
 }
 EXISTING = "Existing customer: expansion"
 WORKABLE = ("Tier 1", "Tier 2", "Tier 3", "Enrich first")
@@ -258,11 +260,93 @@ def match_customer(domain, idx):
 PREFIXED_DOLLAR = re.compile(r"(?i)(?<![A-Za-z])(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$")
 
 
+CURRENCY_SIGNS = re.compile(r"[$€£¥₩]")
+CODE_AROUND = re.compile(r"^[A-Za-z]{3}\s*(?=[\d.+-])|(?<=[\d.])\s*[A-Za-z]{3}$")
+
+
 def num(v):
+    """A number from a cell, with its currency sign or code ('£12,000', '1200 EUR', 'CA$900') and % removed."""
     try:
-        return float(PREFIXED_DOLLAR.sub("$", str(v)).replace(",", "").replace("$", "").replace("%", "").strip())
+        s = CURRENCY_SIGNS.sub("", PREFIXED_DOLLAR.sub("$", str(v)).strip())
+        return float(CODE_AROUND.sub("", s.strip()).replace(",", "").replace("%", "").strip())
     except (TypeError, ValueError):
         return None
+
+
+# ---------- currency (the pack convention, as pipeline-forecast's resolve_currency) ----------
+
+# The run's currency, set once per run from --currency, the config, a currency column or the amounts' signs.
+CURRENCY = {"code": None, "mixed": False}
+SYMBOL = {"USD": "$", "EUR": "€", "GBP": "£"}
+# a sign in front of an amount that names one currency; a bare $ names no country, so it states no currency
+SIGN_CURRENCY = {"€": "EUR", "£": "GBP", "¥": "JPY", "₩": "KRW", "US$": "USD", "AU$": "AUD", "A$": "AUD", "CA$": "CAD",
+                 "C$": "CAD", "NZ$": "NZD", "HK$": "HKD", "SG$": "SGD", "S$": "SGD", "MX$": "MXN", "R$": "BRL"}
+ISO_CODE = re.compile(r"[A-Z]{3}")
+MONEY_FIELDS = ("arr", "amount", "lifetime_revenue", "current_arr", "potential_arr")
+
+
+def cell_currency(v):
+    """The currency an amount cell names by its sign or code ('€1,200', 'MX$900', '1200 EUR'), or None."""
+    s = str(v or "").strip().strip("()").strip()
+    if num(s) is None:
+        return None
+    mm = re.match(r"(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$|[€£¥₩]", s, re.I)
+    if mm:
+        return SIGN_CURRENCY.get(mm.group(0).upper())
+    mm = re.match(r"([A-Za-z]{3})\s*[\d.]", s) or re.search(r"[\d.]\s*([A-Za-z]{3})$", s)
+    return mm.group(1).upper() if mm else None
+
+
+def norm_currency(v):
+    v = str(v or "").strip().upper()
+    return v if ISO_CODE.fullmatch(v) else None
+
+
+# where the currency came from, in the reader's words (the summary keeps the short source)
+CURRENCY_SOURCE_TEXT = {"--currency": "currency given for this run", "config": "currency in the run's settings"}
+
+
+def resolve_currency(rows, flag=None, source="--currency"):
+    """The run's currency: the stated one (--currency, else the config) first, else the one currency the
+    currency column or the amounts' signs state. Two or more stated currencies are 'mixed': amounts are shown
+    as written with no sign. Returns {code, source, found, mixed, conflict}."""
+    col = {norm_currency(r.get("currency")) for r in rows} - {None}
+    signs = {cell_currency(r.get(f)) for r in rows for f in MONEY_FIELDS} - {None}
+    found = sorted(col | signs)
+    if flag:
+        code = norm_currency(flag)
+        return {"code": code, "source": source, "found": found, "mixed": False,
+                "conflict": [c for c in found if c != code]}
+    if len(found) == 1:
+        return {"code": found[0], "source": "currency column" if col else "amount signs", "found": found,
+                "mixed": False, "conflict": []}
+    return {"code": None, "source": "not stated" if not found else "several stated", "found": found,
+            "mixed": len(found) > 1, "conflict": []}
+
+
+def money(x, cur=None):
+    """Whole units in the run's currency: $, € or £ as a sign, another ISO code before the figure, no sign
+    when the data mixes currencies; $ when no currency is stated (the report says so)."""
+    cur = CURRENCY if cur is None else cur
+    code = cur.get("code")
+    if code is None:
+        return f"{x:,.0f}" if cur.get("mixed") else f"${x:,.0f}"
+    return f"{SYMBOL[code]}{x:,.0f}" if code in SYMBOL else f"{code} {x:,.0f}"
+
+
+def currency_line(chk):
+    """The Data used line that says which currency the amounts are in and where that came from."""
+    if chk["mixed"]:
+        return (f"- **Amounts in {len(chk['found'])} currencies** ({', '.join(chk['found'])}) are shown as written, "
+                "with no sign, and not converted: medians and expected values mix them. Convert to one currency, "
+                "or run once per currency, before comparing deal sizes.")
+    if chk["conflict"]:
+        return (f"- Amounts read as {chk['code']} ({CURRENCY_SOURCE_TEXT.get(chk['source'], chk['source'])}), but the files also state "
+                f"{', '.join(chk['conflict'])}: check that every amount is in {chk['code']}.")
+    if chk["code"]:
+        return f"- Amounts are in {chk['code']} (from the {CURRENCY_SOURCE_TEXT.get(chk['source'], chk['source'])})."
+    return ("- No currency stated (no currency column, currency sign or currency given for the run): amounts are "
+            "shown with $.")
 
 
 def parse_count(v):
@@ -698,12 +782,45 @@ def top_minus_bottom(rows, key, size, min_n=20):
     return round(t1[key] - t3[key], 3)
 
 
-def raw_win_sentence(raw):
+def points(gap):
+    """A Tier 1 minus Tier 3 gap in whole points; zero or less is no rise."""
+    return round(gap * 100)
+
+
+def win_rate_line(label, gap, margin):
+    """The win-rate check as the numbers show it: a rise under the margin is still a rise, with its size."""
+    if gap is None:
+        return f"- {label}, Tier 1 minus Tier 3: not enough data."
+    pts, need = points(gap), f"{margin * 100:.0f}-point margin [pack default]"
+    if pts <= 0:
+        return f"- {label}, Tier 1 minus Tier 3: {pts:+d} points: it does not rise from Tier 3 to Tier 1."
+    return (f"- {label}, Tier 1 minus Tier 3: {pts:+d} points, "
+            + (f"a rise under the {need}." if gap < margin else f"at least the {need}."))
+
+
+def raw_win_sentence(gap, margin):
     s = ("- Raw win rate is shown for completeness. Deals lost to a competitor or on timing are often good fits, "
          "so raw win rate is a weak test of fit.")
-    if raw is False:
-        s += " Here it does not rise by tier, which is expected when many good-fit deals are lost to competitors."
-    return s
+    if gap is None:
+        return s
+    pts = points(gap)
+    if pts <= 0:
+        return s + (" Here it does not rise from Tier 3 to Tier 1, which is expected when many good-fit deals are "
+                    "lost to competitors.")
+    return s + f" Here it rises {pts} points from Tier 3 to Tier 1" + (
+        f", under the {margin * 100:.0f}-point margin." if gap < margin else ".")
+
+
+def tier1_caveat(bt, floor_lowered, cfg):
+    """Why Tier 1 is only a test, naming the actual cause: the backtest verdict, else a lowered IV floor."""
+    if bt.get("verdict") == "inconclusive":
+        return " (the backtest is inconclusive, so treat this as a test)"
+    if not bt["passed"]:
+        return " (the backtest did not validate the tiers, so treat this as a test)"
+    if floor_lowered:
+        return (f" (the backtest passed, but fewer than {cfg['min_attrs']} attributes reached IV {cfg['iv_keep']:g} "
+                "[convention], so the score rests on weak attributes: treat this as a test)")
+    return ""
 
 
 def backtest(recs, cfg, folds=5, seed=11):
@@ -747,6 +864,7 @@ def backtest(recs, cfg, folds=5, seed=11):
             "fit_failures_fall_with_tier": ff_ok,
             "fit_win_rate_rises_with_tier": None if fit_win is None else fit_win >= bc["retention_margin"],
             "raw_win_rate_rises_with_tier": None if raw_win is None else raw_win >= bc["retention_margin"],
+            "fit_win_rate_gap": fit_win, "raw_win_rate_gap": raw_win,   # Tier 1 minus Tier 3; the flags test the margin
             "passed": retention_ok is True and ff_ok is not False}
     out["verdict"] = backtest_verdict(out, bc["retention_margin"])
     out["retention_intervals_overlap"] = retention_overlap(rows)
@@ -1047,6 +1165,11 @@ def run(a):
     if not customers or not prospects:
         raise InputError("customers and prospects files must have rows")
     rules = load_reason_map(a.reason_map)
+    stated, src = (a.currency, "--currency") if getattr(a, "currency", None) else (cfg.get("currency"), "config")
+    if stated and not norm_currency(stated):
+        raise InputError(f"{src}: '{stated}' is not a three-letter ISO code such as USD or EUR")
+    cur_check = resolve_currency(customers + lost + prospects, stated, src)
+    CURRENCY.update(code=cur_check["code"], mixed=cur_check["mixed"])
     has_status = "status" in ccols
     recs, notes = label_training(customers, lost, rules, cfg, has_status=has_status)
     fails = parse_failures(customers, "customers") + parse_failures(prospects, "prospects") + parse_failures(lost, "lost")
@@ -1179,7 +1302,7 @@ def run(a):
                          "what": f"Work the {n_t1} Tier 1 prospects first"
                          + (f" (at the suggested Tier 1 cutoff of {cut['tier1']:g})" if cut else ""),
                          "why": "they match your best customers on " + ", ".join(top)
-                         + (" (the backtest did not validate the tiers, so treat this as a test)" if weak else ""),
+                         + tier1_caveat(bt, floor_lowered, cfg),
                          "measure": "meetings and pipeline from Tier 1 vs other tiers over the next 60 days",
                          "owner": "sales leader", "effort": "S"})
     worst = []
@@ -1230,6 +1353,8 @@ def run(a):
                              "coverage": s["coverage"], "values": s["table"]} for s in chosen],
              "all_candidates": [{"attr": s["attr"], "iv": s["iv"], "coverage": s["coverage"]} for s in all_scored],
              "iv_floor_lowered": floor_lowered, "model_is_weak": weak,
+             "attributes_below_iv_keep": sum(1 for s in chosen if s["iv"] < cfg["iv_keep"]),
+             "currency": cur_check["code"], "currency_check": cur_check,
              "backtest": bt, "prospect_tiers": dict(tiers), "suggested_cutoffs": cut, "enrichment": enrich,
              "recommendations": recs_out}
     if expansion:
@@ -1253,13 +1378,13 @@ def run(a):
         keep = NAMES.protected({v for rec in customers + prospects + lost for v in rec["_raw"].values()})
         fh.write(NAMES.text(keep=keep, s=render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost, tiers, t12, cut,
                                           enrich, not_in_data, out_rows, n_p, wins, recs_out, weak, "domain" in pcols,
-                                          extra)))
+                                          extra, cur_check)))
     return {"out": os.path.abspath(a.out), "attributes": [c["attr"] for c in chosen],
             "tiers": dict(tiers), "backtest": {k: v for k, v in bt.items() if k != "tiers"}}
 
 
 def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost, tiers, t12, cut, enrich,
-                  not_in_data, out_rows, n_p, wins, recs_out, weak, has_domain=True, extra=None):
+                  not_in_data, out_rows, n_p, wins, recs_out, weak, has_domain=True, extra=None, cur_check=None):
     bc = cfg["backtest"]
     lo_share, hi_share = cfg["tier_share_range"]
 
@@ -1267,7 +1392,7 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
         return "-" if v is None else f"{v:.0%}"
 
     L = ["# ICP and prospect scoring report", ""]
-    L += ["*Generated from your files. Website and pricing-page comparison: see the section the agent adds below.*", ""]
+    L += ["*Generated from your files.*", ""]
     L += ["## Data check", "", "| File | Rows | Duplicate IDs | Duplicate domains | Expected columns missing |",
           "|---|---|---|---|---|"]
     for c in checks:
@@ -1297,7 +1422,9 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
         L.append("- Reasons not in the reason map, treated as unknown (weight "
                  f"{cfg['group_weights']['unknown']} [pack default]): "
                  + ", ".join(f'"{k}" ({v})' for k, v in notes["unmapped_reasons"].items())
-                 + ". To fix: add a row for each to `reason-map.csv` with its group and re-run.")
+                 + ". To fix: give each one a group in your reason map, then score again.")
+    if cur_check is not None:
+        L.append(currency_line(cur_check))
     if wins < cfg["min_wins"]:
         L.append(f"- **Indicative only:** {wins} won deals, under the {cfg['min_wins']} won deals [vendor: Clay] needed to trust the weights.")
     else:
@@ -1310,8 +1437,15 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
         if not bt["passed"]:
             why.append("the backtest did not pass" + (" (it is inconclusive)" if bt.get("verdict") == "inconclusive" else ""))
         L += ["", f"**The model is weak:** {'; '.join(why)}. Use the tiers as a starting hypothesis, not for routing."]
+    if floor_lowered:
+        strong_n = sum(1 for s in chosen if s["iv"] >= cfg["iv_keep"])
+        kept = (f"Kept: IV of at least {cfg['iv_floor']:g} (lowered from {cfg['iv_keep']:g} [convention], which "
+                f"{strong_n} kept attribute{'' if strong_n == 1 else 's'} reached, under the {cfg['min_attrs']} needed; "
+                f"rows under IV {cfg['iv_keep']:g} are weak separators)")
+    else:
+        kept = f"Kept: IV of at least {cfg['iv_keep']:g} [convention]"
     L += ["", "## The ICP: attributes that separate good from poor fits", "",
-          f"Kept: IV of at least {cfg['iv_keep']} [convention], in at least {cfg['min_coverage']:.0%} of records "
+          f"{kept}, in at least {cfg['min_coverage']:.0%} of records "
           f"[pack default], {cfg['min_attrs']}-{cfg['max_attrs']} attributes [practitioner: Lenny's survey].", "",
           "| Attribute | Strength (IV) | Best values | Worst values |", "|---|---|---|---|"]
     for s in chosen:
@@ -1323,7 +1457,7 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
     if strong:
         L += ["", "Very strong separators (IV above 0.5 [convention]): " + ", ".join(strong) + ". Before trusting them, "
               "check the field was known before the sale and isn't filled in afterwards (for example a field set during "
-              "onboarding). To drop one, add it to `drop_attributes` in the config and re-run."]
+              "onboarding). If one is filled in after the sale, leave it out of the model and score again."]
     L += ["", "Ratios read as \"N times more common among good-fit (or poor-fit) accounts\"."]
     if has_lost:
         gw = cfg["group_weights"]
@@ -1344,13 +1478,14 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
     n_comp = sum(1 for r in out_rows if r["excluded_because"] == "Competitor: excluded")
     if not has_domain:
         L.append("- Free-mail and competitor domains: not assessed: no domain column in the prospect file.")
-        L.append(f"- Excluded: {tiers['Excluded']} (by your `exclude` rules).")
+        L.append(f"- Excluded: {tiers['Excluded']} (by your exclusion rules).")
     else:
         L.append(f"- Check record (free-mail domain: {tiers['Check record']}): the domain is on the free-mail list "
                  "[pack default], so the record can't be matched to a company. Not tiered, routed or enriched.")
         L.append(f"- Excluded: {tiers['Excluded']} (Competitor: excluded: {n_comp}"
-                 + (", from `competitor_domains`" if cfg.get("competitor_domains") else ", no `competitor_domains` set")
-                 + "; the rest by your `exclude` rules). Domains are compared without scheme, www., path or case.")
+                 + (", from your list of competitor domains" if cfg.get("competitor_domains")
+                    else ", no competitor domains listed")
+                 + "; the rest by your exclusion rules). Domains are compared without scheme, www., path or case.")
     if extra and extra["expansion"]:
         L.append(f"- {EXISTING}: {len(extra['expansion'])} prospects are already customers (their domain, a parent "
                  "domain or an alias in the customer file matches a current customer). They are not tiered or ranked as "
@@ -1363,7 +1498,7 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
                  f"{tg['tier1']:.0%} and Tier 1-2 near {tg['tier12']:.0%} [pack default]).")
     L += ["", f"## Backtest ({bt['folds']}-fold: attributes were chosen and weighted inside each fold, so each record "
           "is scored by a model that never saw it)", "",
-          "| Tier | Records | Win rate (all) | Win rate (fit losses only) | Retention | Lost or churned for fit |",
+          "| Tier | Records | Win rate (all) | Win rate (excl. situational losses) | Retention | Lost or churned for fit |",
           "|---|---|---|---|---|---|"]
     for r in bt["tiers"]:
         L.append(f"| {r['tier']} | {r['records']} | {pc(r['win_rate']) if has_lost else 'n/a'} | "
@@ -1375,19 +1510,20 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
           f"at least {bc['retention_margin'] * 100:.0f} points higher in Tier 1 than in Tier 3, and beat the "
           f"same model fitted on {bc['shuffles']} shuffled copies of the outcomes; fit failures must fall by at least "
           f"{bc['fit_failure_margin'] * 100:.0f} points.", "",
-          (f"- Retention, Tier 1 minus Tier 3: {real_gap}; on shuffled outcomes: {gaps} points. Retention rises "
-           f"with each tier: {yn(bt['retention_rises_with_tier'])}." if any(r["retention"] is not None and r["retention"] < 1
+          (f"- Retention, Tier 1 minus Tier 3: {real_gap}; on shuffled outcomes: {gaps} points. Rises by the margin "
+           f"and beats shuffled outcomes: {yn(bt['retention_rises_with_tier'])}." if any(r["retention"] is not None and r["retention"] < 1
                                                                            for r in bt["tiers"])
            else "- Retention: not assessed (no churned customers in the data), so the backtest can't pass."),
-          f"- Fit failures fall with each tier: {yn(bt['fit_failures_fall_with_tier'])}"
+          f"- Fit failures fall from Tier 3 to Tier 1 by the margin: {yn(bt['fit_failures_fall_with_tier'])}"
           + ("" if bt["fit_failure_drop"] is None else f" ({bt['fit_failure_drop'] * 100:+.0f} points)") + "."]
     cap = bt["best_captured_tier12"]
     if cap is not None:
         L.append(f"- Best customers landing in Tier 1-2: {cap:.0%} (flag under {flag:.0%} [pack default], after MadKudu's "
                  f"recall scale [vendor]){' **flagged**' if cap < flag else ''}. All won deals: {pc(bt['wins_captured_tier12'])}.")
     if has_lost:
-        L.append(f"- Win rate, counting only fit-related losses, rises with each tier: {yn(bt['fit_win_rate_rises_with_tier'])}.")
-        L.append(raw_win_sentence(bt["raw_win_rate_rises_with_tier"]))
+        L.append(win_rate_line("Win rate, leaving out situational losses (competitor, timing)", bt.get("fit_win_rate_gap"),
+                               bc["retention_margin"]))
+        L.append(raw_win_sentence(bt.get("raw_win_rate_gap"), bc["retention_margin"]))
     else:
         L.append("- No lost deals supplied, so win-rate checks are not assessed.")
     da = bt.get("descriptives_assessed", {})
@@ -1400,12 +1536,12 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
                 else "not assessed (no sales cycle days in the customer file)")
              + ". Descriptive only, not part of the pass test.")
     L.append("- Median won deal size by tier: "
-             + (per_tier("median_won_deal_size", lambda v: f"{v:,.0f}") if da.get("won_deal_size")
+             + (per_tier("median_won_deal_size", money) if da.get("won_deal_size")
                 else "not assessed (no ARR or amount in the customer file)")
              + ". Descriptive only, not part of the pass test.")
     L += interval_lines(bt, cfg)
-    L += ["- Check for look-ahead: firmographics should be as they were when each deal was signed. If your export has "
-          "today's values (e.g. headcount after years of growth), say so in the report.", "",
+    L += ["- Check for look-ahead: firmographics should be as they were when each deal was signed. Today's values "
+          "(e.g. headcount after years of growth) make the backtest look better than the model is.", "",
           "## Enrichment plan", "", "| Datapoint | Prospects that have it | Priority | Where to get it |", "|---|---|---|---|"]
     for e in enrich:
         L.append(f"| {e['attribute']} | {e['prospect_coverage']:.0%} | {e['priority']:.3f} | {e['where_to_get_it']} |")
@@ -1417,8 +1553,7 @@ def render_report(cfg, notes, checks, fails, chosen, floor_lowered, bt, has_lost
     L += ["", "Datapoints that would sharpen the next run:"] + [f"- {n}: {src}" for n, src in EXTRA_DATAPOINTS]
     if extra:
         L += ev_lines(extra, out_rows, cfg) + lost_reason_lines(extra, cfg) + comparison_lines(extra)
-    L += ["", "## Recommendation candidates", "",
-          "The agent turns these into the final recommendations (see SKILL.md).", ""]
+    L += ["", "## Recommendation candidates", ""]
     for r in recs_out:
         dec = " **(decision for you)**" if r.get("decision") else ""
         L.append(f"- **{r['when']}:** {r['what']}{dec}. Why: {r['why']}. Measure: {r['measure']}. "
@@ -1455,14 +1590,28 @@ def interval_lines(bt, cfg):
     if v == "inconclusive":
         L.append(f"- **Backtest: inconclusive.** Retention is {bt['retention_gap'] * 100:.1f} points higher in Tier 1 "
                  f"than in Tier 3, under the {cfg['backtest']['retention_margin'] * 100:.0f}-point margin, but the 95% "
-                 f"retention intervals overlap ({both}): this sample can't tell whether the tiers meet the margin. The "
-                 "other checks hold. It is not a pass: don't route on the tiers yet, and re-run with more churn history.")
+                 f"retention intervals overlap ({both}): this sample can't tell whether the tiers meet the margin. "
+                 + other_checks(bt, cfg)
+                 + " It is not a pass: don't route on the tiers yet, and re-run with more churn history.")
     else:
         L.append(f"- **Backtest: {v}.**")
         if v == "passed" and bt.get("retention_intervals_overlap"):
             L.append(f"- The Tier 1 and Tier 3 retention intervals overlap ({both}): the pass rests on the point "
                      "estimates and the shuffled-outcome check, so watch the next quarter's churn by tier.")
     return L
+
+
+def other_checks(bt, cfg):
+    """The checks beside retention, each as it stands, for the inconclusive verdict."""
+    ff = {True: "fit failures fall by the margin", False: "fit failures do not fall by the margin",
+          None: "fit failures: not enough data"}[bt.get("fit_failures_fall_with_tier")]
+    parts = ["It beats the shuffled outcomes" if bt.get("beats_shuffled") else "It does not beat the shuffled outcomes",
+             ff]
+    cap, flag = bt.get("best_captured_tier12"), cfg["backtest"]["capture_flag"]
+    if cap is not None:
+        parts.append(f"best customers in Tier 1-2: {cap:.0%}"
+                     + (f", flagged (under {flag:.0%} [pack default])" if cap < flag else ""))
+    return "; ".join(parts) + "."
 
 
 def ev_lines(extra, out_rows, cfg):
@@ -1488,7 +1637,7 @@ def ev_lines(extra, out_rows, cfg):
     L += ["", "| Rank | Prospect | Tier | Expected ARR | Headroom | Win chance (n) |", "|---|---|---|---|---|---|"]
     for r in extra["ev_order"][:10]:
         L.append(f"| {r['expected_rank']} | {cell_md(r['company'] or r['prospect_id'])} | {r['tier']} | "
-                 f"{r['expected_arr']:,.0f} | {r['headroom']:,.0f} | {r['win_chance']:.0%} ({r['win_chance_n']}) |")
+                 f"{money(r['expected_arr'])} | {money(r['headroom'])} | {r['win_chance']:.0%} ({r['win_chance_n']}) |")
     fit = [r for r in out_rows if r["tier"] in WORKABLE][:10]
     L += ["", "Top 10 ranked by fit, for comparison:", "", "| Fit rank | Prospect | Tier | Fit score | Expected rank |",
           "|---|---|---|---|---|"]
@@ -1582,6 +1731,7 @@ def main(argv=None):
     ap.add_argument("--prep", action="store_true",
                     help="profile the files and propose a config in the user's own names, then stop")
     ap.add_argument("--compare-list", help="a rep's own ranked list (CSV/XLSX) to compare with the fit order")
+    ap.add_argument("--currency", help="ISO code of the amounts (e.g. EUR) when the files state no currency")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     try:

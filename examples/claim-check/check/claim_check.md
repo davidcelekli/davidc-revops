@@ -10,29 +10,29 @@ Rules: a number is TRUE if the recomputed value rounds (half up) to it at the pr
 
 | ID | Verdict | Stated | Recomputed | Difference | Source | What would settle it |
 |---|---|---|---|---|---|---|
-| summary_bookings | TRUE | $2.1M | 2,125,000 | -25,000 | deals.csv: sum of amount where status = won; period from close_date | - |
+| summary_bookings | TRUE | $2.1M | $2,125,000 | -$25,000 | deals.csv: sum of amount where status = won; period from close_date | - |
 | summary_attainment | TRUE | 89% | 88.5417 | +0.4583 | ratio of [deals.csv: sum of amount where status = won; period from close_date] to [targets.csv: the target of one row where metric = bookings; period from period] | - |
-| summary_target | TRUE | $2.4M | 2,400,000 | +0 | targets.csv: the target of one row where metric = bookings; period from period | - |
-| summary_pipeline | TRUE | $3.4M | 3,412,000 | -12,000 | deals.csv: sum of amount where status = open; period from close_date | - |
+| summary_target | TRUE | $2.4M | $2,400,000 | +$0 | targets.csv: the target of one row where metric = bookings; period from period | - |
+| summary_pipeline | TRUE | $3.4M | $3,412,000 | -$12,000 | deals.csv: sum of amount where status = open; period from close_date | - |
 | bookings_growth | TRUE | 18% | 18.0556 | -0.0556 | change in % of [deals.csv: sum of amount where status = won; period from close_date] to [deals.csv: sum of amount where status = won; period from close_date (previous period)] | - |
-| commit | TRUE | $2.6M | 2,610,000 | -10,000 | forecast.json: current.commit | - |
-| best_case | PARTIAL | $3.05M | 3,050,000 | +0 | forecast.json: current.best_case | true for 2026-Q4, the period the source holds, not 2027-Q1: restate the period |
-| bookings_q4 | TRUE | $2.13M | 2,125,000 | +5,000 | deals.csv: sum of amount where status = won; period from close_date | - |
-| bookings_q4_exact | TRUE | $2,125,000 | 2,125,000 | +0 | deals.csv: sum of amount where status = won; period from close_date | - |
-| seg_enterprise | TRUE | $1.00M | 1,004,000 | -4,000 | deals.csv: sum of amount where status = won, segment = Enterprise; period from close_date | - |
-| seg_midmarket | TRUE | $0.56M | 560,400 | -400 | deals.csv: sum of amount where status = won, segment = Mid-market; period from close_date | - |
-| seg_startups | TRUE | $0.56M | 560,600 | -600 | deals.csv: sum of amount where status = won, segment = Startups; period from close_date | - |
-| seg_total | TRUE | $2.13M | 2,125,000 | +5,000 | deals.csv: sum of amount where status = won; period from close_date | - |
-| ytd_q1 | TRUE | $1.50M | 1,500,000 | +0 | deals.csv: sum of amount where status = won; period from close_date | - |
-| ytd_q2 | TRUE | $1.65M | 1,650,000 | +0 | deals.csv: sum of amount where status = won; period from close_date | - |
-| ytd_q3 | TRUE | $1.80M | 1,800,000 | +0 | deals.csv: sum of amount where status = won; period from close_date | - |
-| ytd_q4 | TRUE | $2.13M | 2,125,000 | +5,000 | deals.csv: sum of amount where status = won; period from close_date | - |
-| ytd_total | FALSE | $7.48M | 7,075,000 | +405,000 | deals.csv: sum of amount where status = won; period from close_date | the data gives $7.08M: correct the document to that, or name the source that gives $7.48M |
+| commit | TRUE | $2.6M | $2,610,000 | -$10,000 | forecast.json: current.commit | - |
+| best_case | PARTIAL | $3.05M | $3,050,000 | +$0 | forecast.json: current.best_case | true for 2026-Q4, the period the source holds, not 2027-Q1: restate the period |
+| bookings_q4 | TRUE | $2.13M | $2,125,000 | +$5,000 | deals.csv: sum of amount where status = won; period from close_date | - |
+| bookings_q4_exact | TRUE | $2,125,000 | $2,125,000 | +$0 | deals.csv: sum of amount where status = won; period from close_date | - |
+| seg_enterprise | TRUE | $1.00M | $1,004,000 | -$4,000 | deals.csv: sum of amount where status = won, segment = Enterprise; period from close_date | - |
+| seg_midmarket | TRUE | $0.56M | $560,400 | -$400 | deals.csv: sum of amount where status = won, segment = Mid-market; period from close_date | - |
+| seg_startups | TRUE | $0.56M | $560,600 | -$600 | deals.csv: sum of amount where status = won, segment = Startups; period from close_date | - |
+| seg_total | TRUE | $2.13M | $2,125,000 | +$5,000 | deals.csv: sum of amount where status = won; period from close_date | - |
+| ytd_q1 | TRUE | $1.50M | $1,500,000 | +$0 | deals.csv: sum of amount where status = won; period from close_date | - |
+| ytd_q2 | TRUE | $1.65M | $1,650,000 | +$0 | deals.csv: sum of amount where status = won; period from close_date | - |
+| ytd_q3 | TRUE | $1.80M | $1,800,000 | +$0 | deals.csv: sum of amount where status = won; period from close_date | - |
+| ytd_q4 | TRUE | $2.13M | $2,125,000 | +$5,000 | deals.csv: sum of amount where status = won; period from close_date | - |
+| ytd_total | FALSE | $7.48M | $7,075,000 | +$405,000 | deals.csv: sum of amount where status = won; period from close_date | the data gives $7.08M: correct the document to that, or name the source that gives $7.48M |
 | win_rate_q4 | TRUE | 27% | 26.6667 (n=45, 95% CI 16.0%-41.0%) | +0.3333 | ratio of [deals.csv: count of rows where status = won; period from close_date] to [deals.csv: count of rows where status = won or lost; period from close_date] | - |
 | win_rate_q3 | FALSE | 31% | 24.1379 (n=58, 95% CI 15.0%-36.5%) | +6.8621 | ratio of [deals.csv: count of rows where status = won; period from close_date] to [deals.csv: count of rows where status = won or lost; period from close_date] | the data gives 24%: correct the document to that, or name the source that gives 31% |
 | new_logos_q4 | PARTIAL | 9 | 7 | +2 | deals.csv: count of rows where status = won, new_logo = yes; period from close_date | 9 is the 2026-Q3 figure; 2026-Q4 is 7: restate it as 2026-Q3, or correct the number |
-| avg_deal | UNVERIFIED | $177k | 177,083.3333 | -83.3333 | deals.csv: mean of amount where status = won; period from close_date | the quote isn't in the document: copy the sentence exactly as written |
-| pipeline_section | FALSE | $3.9M | 3,412,000 | +488,000 | deals.csv: sum of amount where status = open; period from close_date | the data gives $3.4M: correct the document to that, or name the source that gives $3.9M |
+| avg_deal | UNVERIFIED | $177k | $177,083.33 | -$83.33 | deals.csv: mean of amount where status = won; period from close_date | the quote isn't in the document: copy the sentence exactly as written |
+| pipeline_section | FALSE | $3.9M | $3,412,000 | +$488,000 | deals.csv: sum of amount where status = open; period from close_date | the data gives $3.4M: correct the document to that, or name the source that gives $3.9M |
 | nrr | TRUE | 105% | 104.6 | +0.4 | retention.csv: the nrr_pct of one row; period from quarter | - |
 | grr | TRUE | 91% | 91.2 | -0.2 | retention.csv: the grr_pct of one row; period from quarter | - |
 | nps | UNVERIFIED | 52 | - | - | nps.csv: the nps of one row; period from quarter | nps.csv is not in the data folder: supply nps.csv |

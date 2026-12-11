@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "68 Example Road",
+    "billing_contact": "Vida Gyfa",
+    "billing_email": "ap@loulpoint.example",
+    "company_number": "CN-92720",
+    "name": "Loulpoint",
+    "phone": "555-0182",
+    "po_number": "PO-1928",
+    "registered_address": "79 Example Road",
+    "tax_id": "EX-TAX-400766"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "37",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Loulpoint",
+  "signatories": [
+    {
+      "email": "vida.gyfa@loulpoint.example",
+      "name": "Vida Gyfa",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "yara.fouthkeix@sablecourt.example",
+      "name": "Yara Fouthkeix",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Loulpoint only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SABL-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Sablecourt Payroll Inc.",
+    "seller_name": "Sablecourt Payroll",
+    "use_case": "Analytics for Loulpoint"
+  }
+}

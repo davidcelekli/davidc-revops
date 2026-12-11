@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Summary counts (140 open, 3 missed windows, 17 notices due, 36 needing action, 1 over cap) match renewals_summary.json.",
+   "quote": "\"open\": 140,"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Money shown with CAD code throughout, or with an explicit CAD currency column.",
+   "quote": "Amounts in CAD."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings (Days since deadline, Over cap by, Cap allows, NRR/GRR) match their numbers (e.g. 2,597 x 5% = 130).",
+   "quote": "| Over cap | Dendzult | K000571 | CAD 2,597 | CAD 2,805 | 8.0% | 5% | CAD 78 | CAD 130 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholder text found.",
+   "quote": "Read-only: nothing was changed in any system and no one was contacted."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Missed windows, traps, notices due and calendar rows agree with each other and with the summary line.",
+   "quote": "3 missed notice windows (3 auto-renewing)"
+  },
+  {
+   "id": "urgent_first",
+   "decision": "pass",
+   "reason": "The Missed notice windows section comes before the Renewal calendar.",
+   "quote": "## Missed notice windows"
+  }
+ ]
+}

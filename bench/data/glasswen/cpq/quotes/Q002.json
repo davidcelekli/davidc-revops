@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "82 Example Road",
+    "billing_contact": "Yves Deirkceilt",
+    "billing_email": "ap@teirndruth.example",
+    "company_number": "CN-29941",
+    "name": "Teirndruth",
+    "phone": "555-0131",
+    "po_number": "PO-3789",
+    "registered_address": "85 Example Road",
+    "tax_id": "EX-TAX-783579"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "53",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Teirndruth",
+  "signatories": [
+    {
+      "email": "yves.deirkceilt@teirndruth.example",
+      "name": "Yves Deirkceilt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "mael.hygir@glasswen.example",
+      "name": "Mael Hygir",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Teirndruth only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GLAS-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Glasswen Energy Analytics Ltd",
+    "seller_name": "Glasswen Energy Analytics",
+    "use_case": "Compliance for Teirndruth"
+  }
+}

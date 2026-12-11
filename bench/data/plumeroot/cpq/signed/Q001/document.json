@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Thepoint LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Zara Shezur",
+      "email": "zara.shezur@thepoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ada Halmiath",
+      "email": "ada.halmiath@plumeroot.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "8849184fe8d21d9b5d8a1025a3adad3050ed3de2003c91e20c4b93fd35bd26ac",
+    "document.html": "03e1538269d6b22d1ab3952a01e0a86c9df3d7b2b8ba08b63a76de0f6c48d3ba",
+    "document.pdf": "0533aa7eb361e0ab6c482eb886a8b8e3f682ff96a78b6718fd12f49a482ab204"
+  },
+  "replaced_characters": []
+}

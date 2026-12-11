@@ -507,6 +507,53 @@ def run_cli(*args):
     return p.returncode, (json.loads(p.stdout.strip().splitlines()[-1]) if p.stdout.strip() else {}), p
 
 
+class ReportCurrency(Case):
+    """claim_check.md writes money in the run's currency; the CSV keeps plain numbers."""
+
+    def report(self, claims, doc="x\n"):
+        res = cc.evaluate(doc, {"claims": claims}, self.root, None)
+        lines = cc.report_md(res, "draft.md").splitlines()
+        rules = next(line for line in lines if line.startswith("Rules:"))
+        rows = {line.split(" | ")[0][2:]: line.split(" | ") for line in lines if line.startswith("| ") and " | " in line}
+        return rules, rows, res
+
+    def test_rules_example_and_money_cells_use_the_claims_currency(self):
+        rules, rows, res = self.report([
+            self.claim("Q4 bookings were CA$2.12M", "CA$2.12M", WON_Q4, period="2026-Q4", id="b"),
+            self.claim("Enterprise was 1.0M", "1.0M", dict(WON_Q4, filter={"status": "won", "segment": "Enterprise"}),
+                       period="2026-Q4", unit="currency", id="e")])
+        self.assertIn('"CA$4.2M" means', rules)
+        self.assertNotIn('"$4.2M"', rules)
+        self.assertEqual(rows["b"][3:5], ["CA$2,125,000", "-CA$5,000"])
+        self.assertEqual(rows["e"][3], "CA$1,000,000")  # no sign written: the run's one currency
+        self.assertEqual(res["claims"][0]["recomputed"], 2125000.0)
+
+    def test_mixed_or_no_currency_gives_no_sign(self):
+        rules, _, _ = self.report([
+            self.claim("Q4 bookings were CA$2.12M", "CA$2.12M", WON_Q4, period="2026-Q4", id="b"),
+            self.claim("Q4 bookings were €2.12M", "€2.12M", WON_Q4, period="2026-Q4", id="c")])
+        self.assertIn('("4.2M" means', rules)
+        rate = {"file": "deals.csv", "period_column": "close_date", "agg": "ratio",
+                "numerator": {"filter": {"status": "won"}, "agg": "count"},
+                "denominator": {"filter": {"status": ["won", "lost"]}, "agg": "count"}}
+        rules, rows, _ = self.report([self.claim("Win rate 75% in Q4", "75%", rate, period="2026-Q4",
+                                                 metric="win rate", unit="percent", id="w")])
+        self.assertIn('("4.2M" means', rules)
+        self.assertTrue(rows["w"][3].startswith("75 (n=4"), rows["w"])  # a percent gets no currency
+
+    def test_money_is_shown_to_the_cent(self):
+        mean = {"file": "deals.csv", "filter": {"status": "won"}, "period_column": "close_date", "measure": "amount",
+                "agg": "mean"}
+        # Q4 won: (1,000,000 + 125,000 + 1,000,000) / 3 = 708,333.333...
+        _, rows, _ = self.report([self.claim("Average deal $708k", "$708k", mean, period="2026-Q4", id="m")])
+        self.assertEqual(rows["m"][3:5], ["$708,333.33", "-$333.33"])
+
+    def test_dollar_run_keeps_the_dollar_example(self):
+        rules, rows, _ = self.report([self.claim("Q4 bookings were $2.12M", "$2.12M", WON_Q4, period="2026-Q4", id="b")])
+        self.assertIn('("$4.2M" means', rules)
+        self.assertEqual(rows["b"][3:5], ["$2,125,000", "-$5,000"])
+
+
 class Cli(Case):
     def files(self, doc, claims):
         d = os.path.join(self.root, "draft.md")

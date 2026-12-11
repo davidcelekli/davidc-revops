@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "85 Example Road",
+    "billing_contact": "Keld Viltdei",
+    "billing_email": "ap@greisksei.example",
+    "company_number": "CN-70353",
+    "name": "Greisksei plc",
+    "phone": "555-0134",
+    "po_number": "PO-9243",
+    "registered_address": "64 Example Road",
+    "tax_id": "EX-TAX-453603"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "55",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Greisksei plc",
+  "signatories": [
+    {
+      "email": "keld.viltdei@greisksei.example",
+      "name": "Keld Viltdei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hollis.guvound@nettlebank.example",
+      "name": "Hollis Guvound",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Greisksei plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NETT-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Nettlebank Data Inc.",
+    "seller_name": "Nettlebank Data",
+    "use_case": "Reporting for Greisksei plc"
+  }
+}

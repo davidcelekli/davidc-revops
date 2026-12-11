@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Readiness rows and scorecard (overall 0.835 of 1336, 221 failing; pipeline-weighted 26.9%) match audit_summary.json.",
+   "quote": "| **Pipeline-weighted: open pipeline on clean deals** | **27%** | $1,367,501 open | $1,000,101 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Money is shown with $ throughout.",
+   "quote": "| Stale deals | 7 | $420,123 | medium |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Fix plan ranking matches open amount x stage weight / effort in fix_plan.csv; headings match.",
+   "quote": "Ranked by open amount affected × stage weight ÷ effort (S=1, M=2, L=3)."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report contains a note addressed to the agent referencing SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Top issues counts 202 inactive contacts, but the fix plan and recommendation say 201; the merge group is marked review, don't merge yet the bullet says merge it.",
+   "quote": "| Contacts with no activity in a year or more | 202 | $0 | low |"
+  }
+ ]
+}

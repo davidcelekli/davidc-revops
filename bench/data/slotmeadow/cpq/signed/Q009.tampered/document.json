@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Keiloft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Téo Meimtha",
+      "email": "teo.meimtha@keiloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ilse Therkmy",
+      "email": "ilse.therkmy@slotmeadow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "3370cf924bdb266e9ef9c4b888a7447fb958986f3538bbb4478bd40a1b202b4c",
+    "document.html": "83bb6fd0475795083b9104d4146c95051d220fc8288c706cdc26fe2f5f414d5d",
+    "document.pdf": "aa0abac3f977bd0296bf4a6234c97edbe34713bad7521db63c8a8e189036437b"
+  },
+  "replaced_characters": []
+}

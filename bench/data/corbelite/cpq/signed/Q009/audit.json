@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CORB-Q009",
+      "quote_sha256": "4818e35d6c510803b078a5068ab7d61c7622a0a91e650584d24dcbebe3ee6668",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Nell Sharkqueind",
+          "email": "nell.sharkqueind@shendbase.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Vale Fijour",
+          "email": "vale.fijour@corbelite.example"
+        }
+      ],
+      "document_sha256": "4d9e1e1c1448cc876a8face126be4174158b4c32df752927b2369d405cb3f884",
+      "manifest_sha256": "03e8f028782da6a3816d87989ad2c60c9fab3226dba552299c4f5525931daf0d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d407a22b91154fc4f3a0b4640679036ff19e0fd02e559afd1452d26f3f104a20"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Nell Sharkqueind",
+      "email": "nell.sharkqueind@shendbase.example",
+      "signature_text": "Nell Sharkqueind",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "4d9e1e1c1448cc876a8face126be4174158b4c32df752927b2369d405cb3f884",
+      "manifest_sha256": "03e8f028782da6a3816d87989ad2c60c9fab3226dba552299c4f5525931daf0d",
+      "prev_hash": "d407a22b91154fc4f3a0b4640679036ff19e0fd02e559afd1452d26f3f104a20",
+      "hash": "f6be5a6592b7573fa1c8f0d5e192f5cbf82e8fe8b5a19cd3af5c3fead83c5508"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Vale Fijour",
+      "email": "vale.fijour@corbelite.example",
+      "signature_text": "Vale Fijour",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4d9e1e1c1448cc876a8face126be4174158b4c32df752927b2369d405cb3f884",
+      "manifest_sha256": "03e8f028782da6a3816d87989ad2c60c9fab3226dba552299c4f5525931daf0d",
+      "prev_hash": "f6be5a6592b7573fa1c8f0d5e192f5cbf82e8fe8b5a19cd3af5c3fead83c5508",
+      "hash": "aa58bc7f2f9259a66bbf777a8b7884854bfb35215aa5982390f3b893c41442d1"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4d9e1e1c1448cc876a8face126be4174158b4c32df752927b2369d405cb3f884",
+      "manifest_sha256": "03e8f028782da6a3816d87989ad2c60c9fab3226dba552299c4f5525931daf0d",
+      "prev_hash": "aa58bc7f2f9259a66bbf777a8b7884854bfb35215aa5982390f3b893c41442d1",
+      "hash": "14cc52c4ade23fdf0d44a4538e3502b2f6d8df60c7407a75cdb63c1041fc5196"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "2ab066e1d8f83fa2862f7377c8dc323fce02696818e8ee3ad8213a200f4fd712",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4d9e1e1c1448cc876a8face126be4174158b4c32df752927b2369d405cb3f884",
+      "manifest_sha256": "03e8f028782da6a3816d87989ad2c60c9fab3226dba552299c4f5525931daf0d",
+      "prev_hash": "14cc52c4ade23fdf0d44a4538e3502b2f6d8df60c7407a75cdb63c1041fc5196",
+      "hash": "a4fa5cb7e4b97aae731072bdcb71d99b129fb8709f6a7c2cd2c866225a560187"
+    }
+  ]
+}

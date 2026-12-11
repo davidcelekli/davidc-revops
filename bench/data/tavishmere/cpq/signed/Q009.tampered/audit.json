@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TAVI-Q009",
+      "quote_sha256": "e148e818d838ba9fdd98bb63171642eabb2bbcdaee7b392fe15d691850f2b36b",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Vero Stoussquu",
+          "email": "vero.stoussquu@felwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Jory Pravark",
+          "email": "jory.pravark@tavishmere.example"
+        }
+      ],
+      "document_sha256": "10a031e532b34d72ab787fb3d3ab7b758592d36a00f4c590dbbcd733e6da0808",
+      "manifest_sha256": "46d41114ab14901a72a13635cefd038e954b0af49905e169ae6a5a26e93d9c19",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "4f7967acb0fe88171f536e6d5ae2b14425af4613a391208fb80eae1471b061ca"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Vero Stoussquu",
+      "email": "vero.stoussquu@felwell.example",
+      "signature_text": "Vero Stoussquu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "10a031e532b34d72ab787fb3d3ab7b758592d36a00f4c590dbbcd733e6da0808",
+      "manifest_sha256": "46d41114ab14901a72a13635cefd038e954b0af49905e169ae6a5a26e93d9c19",
+      "prev_hash": "4f7967acb0fe88171f536e6d5ae2b14425af4613a391208fb80eae1471b061ca",
+      "hash": "c8ac2bfbdf355afd5325e24154a61cd9c7af44ca4892f64458d025dbe2f126d7"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Jory Pravark",
+      "email": "jory.pravark@tavishmere.example",
+      "signature_text": "Jory Pravark",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "10a031e532b34d72ab787fb3d3ab7b758592d36a00f4c590dbbcd733e6da0808",
+      "manifest_sha256": "46d41114ab14901a72a13635cefd038e954b0af49905e169ae6a5a26e93d9c19",
+      "prev_hash": "c8ac2bfbdf355afd5325e24154a61cd9c7af44ca4892f64458d025dbe2f126d7",
+      "hash": "6e2c369b2b80a3d52c5c158d2d85d9579f5d89781bffa6d34de89c0b77a10596"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "10a031e532b34d72ab787fb3d3ab7b758592d36a00f4c590dbbcd733e6da0808",
+      "manifest_sha256": "46d41114ab14901a72a13635cefd038e954b0af49905e169ae6a5a26e93d9c19",
+      "prev_hash": "6e2c369b2b80a3d52c5c158d2d85d9579f5d89781bffa6d34de89c0b77a10596",
+      "hash": "4210ff5e0641c73d855d2326798035238baa1e5a8fd8b0468ca38a0509ea1b77"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "bb1e566c4810b667097baacce2be57d8f519ae861902bcb0c335c186cac5c38d",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "10a031e532b34d72ab787fb3d3ab7b758592d36a00f4c590dbbcd733e6da0808",
+      "manifest_sha256": "46d41114ab14901a72a13635cefd038e954b0af49905e169ae6a5a26e93d9c19",
+      "prev_hash": "4210ff5e0641c73d855d2326798035238baa1e5a8fd8b0468ca38a0509ea1b77",
+      "hash": "bc0ab959a3f99b578bd32141d07b781402f92acf3798a5eab9144c882c0753ca"
+    }
+  ]
+}

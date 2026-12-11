@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Kymere",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Milo Proumfael",
+      "email": "milo.proumfael@kymere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Rafe Fornshy",
+      "email": "rafe.fornshy@ombrefield.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "52c274fc896489a091adffb93dda489362ee8db79ac6f38b716663666bd5ea6c",
+    "document.html": "699058ff6509f69f9c37b85f22a9b07397018daf405f556477ddb3068d35930c",
+    "document.pdf": "2062552fdadf0c73563593fcc6189cde5fe7d4d49145b644e44fc37b411feacf"
+  },
+  "replaced_characters": []
+}

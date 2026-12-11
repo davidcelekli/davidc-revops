@@ -1,0 +1,15 @@
+{
+ "pairs": 26,
+ "agreed": 23,
+ "scored": 25,
+ "lenient": 2,
+ "strict": 0,
+ "abstained": 1,
+ "agreement": 0.92,
+ "agreement_wilson_95": [
+  0.7503,
+  0.9778
+ ],
+ "lenient_wilson_ub": 0.2497,
+ "claim": "Agreement with labels written by the bench author on known-answer reports, not with independent human labels: this is a sanity check of the judge, not gradia calibration."
+}

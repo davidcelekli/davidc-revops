@@ -1,0 +1,33 @@
+{
+  "columns": {
+    " Company name ": "name",
+    " Deal Name ": "name",
+    "Associated_Company_ID": "account_id",
+    "Create Date:": "created_date",
+    "DEAL STAGE": "stage",
+    "Deal owner:": "owner",
+    "Deal_Type": "lifecycle",
+    "RECORD ID": "id"
+  },
+  "free_mail_domains": [
+    "gmail.com",
+    "outlook.com",
+    "yahoo.com"
+  ],
+  "stage_order": [
+    "Appointment Scheduled",
+    "Qualified To Buy",
+    "Presentation Scheduled",
+    "Decision Maker Bought-In",
+    "Contract Sent"
+  ],
+  "stage_values": {
+    "Appointment Scheduled": "open",
+    "Closed Lost": "lost",
+    "Closed Won": "won",
+    "Contract Sent": "open",
+    "Decision Maker Bought-In": "open",
+    "Presentation Scheduled": "open",
+    "Qualified To Buy": "open"
+  }
+}

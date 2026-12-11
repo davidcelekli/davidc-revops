@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tresquia AG",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Wyn Prilmuth",
+      "email": "wyn.prilmuth@tresquia.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bram Thultquei",
+      "email": "bram.thultquei@marrowstack.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "6984f4ee5de997399de21f60e19e648852cc52b3a5818e73f2efb112d353103d",
+    "document.html": "4360fa98af1cb26490c645b4368c215d3b9fc058ecad994402d85b480f7531d4",
+    "document.pdf": "8068e7d37ada514e8b7ae7cd0a215ca542c76cd0b734188213ac695ac35a2b84"
+  },
+  "replaced_characters": []
+}

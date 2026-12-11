@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tixhy Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Alder Dythouss",
+      "email": "alder.dythouss@tixhy.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Milo Sotou",
+      "email": "milo.sotou@quenby.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "2e09aa15771729e8e7ecf40aedda9548d1a9ac24186206a2fa570b458c430aaa",
+    "document.html": "68231447ea4850ab2e95918d8b188faadf8267d373bb327b78857942258f479a",
+    "document.pdf": "685a7d7b88f48ffd3715d83504f39d1cea2ac9bcf8f5e7e64084356deeb249c5"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "80 Example Road",
+    "billing_contact": "Nyla Basmiav",
+    "billing_email": "ap@doline.example",
+    "company_number": "CN-64162",
+    "name": "Doline",
+    "phone": "555-0129",
+    "po_number": "PO-5584",
+    "registered_address": "6 Example Road",
+    "tax_id": "EX-TAX-805685"
+  },
+  "lines": [
+    {
+      "discount_percent": "15",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "14",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Doline",
+  "signatories": [
+    {
+      "email": "nyla.basmiav@doline.example",
+      "name": "Nyla Basmiav",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hollis.jiassje@ivorypike.example",
+      "name": "Hollis Jiassje",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Doline only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-IVOR-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ivorypike Learning Inc.",
+    "seller_name": "Ivorypike Learning",
+    "use_case": "Reporting for Doline"
+  }
+}

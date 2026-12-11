@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "26 Example Road",
+    "billing_contact": "Soren Peindmov",
+    "billing_email": "ap@zecraft.example",
+    "company_number": "CN-72163",
+    "name": "Zecraft",
+    "phone": "555-0154",
+    "po_number": "PO-6607",
+    "registered_address": "49 Example Road",
+    "tax_id": "EX-TAX-401360"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "14",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Zecraft",
+  "signatories": [
+    {
+      "email": "soren.peindmov@zecraft.example",
+      "name": "Soren Peindmov",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hana.jiasklurn@sablecourt.example",
+      "name": "Hana Jiasklurn",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Zecraft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SABL-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Sablecourt Payroll Inc.",
+    "seller_name": "Sablecourt Payroll",
+    "use_case": "Analytics for Zecraft"
+  }
+}

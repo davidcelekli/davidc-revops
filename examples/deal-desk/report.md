@@ -108,10 +108,8 @@ Non-standard terms (opt_out, mfn, uncapped_liability, free_months, ramp, termina
 
 ## Recommendation candidates
 
-The agent turns these into the final recommendations (see SKILL.md).
-
 - **this week:** Enforce discount approval in the quoting tool so a quote can't be sent without the required approver. Why: 36 of 110 won deals (33%) were approved below the level their discount needed. Measure: share of deals approved at the right level. Owner: RevOps. Effort: M.
-- **this week:** Finance to review the reconciliation exceptions, largest first **(decision for you)**. Why: $468,270 of possible leakage across 9 exceptions. Measure: dollars confirmed and invoiced; exceptions closed. Owner: finance. Effort: M.
+- **this week:** Finance to review the reconciliation exceptions, largest first **(decision for you)**. Why: $468,270 of possible leakage across 9 exceptions. Measure: amount confirmed and invoiced; exceptions closed. Owner: finance. Effort: M.
 - **this quarter:** Require a discount reason code from 10% (multi-year, volume, competitive, reference, strategic). Why: 34 discounted deals (31% of won deals, flag above 20% [pack default]) have no reason, so discounts can't be tied to anything received in return. Measure: share of discounted deals with a reason code. Owner: RevOps. Effort: S.
 - **this quarter:** Review R07's discounting with their manager; consider one approval level higher for a quarter **(decision for you)**. Why: average discount 25.5% across 17 deals, 1.67x the team average (flag at 1.5x with 5+ deals [pack default]). Measure: R07's average discount and win rate next quarter. Owner: sales leader. Effort: S.
 - **this quarter:** Add an end-of-quarter guardrail: no new discount bands in the last two weeks without the next approver up **(decision for you)**. Why: deals closed in the last 14 days of a quarter averaged 22.4% off vs 13.9% otherwise (flag at 3+ points [pack default]). Measure: gap between late-quarter and other discounts. Owner: sales leader. Effort: S.

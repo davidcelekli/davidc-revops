@@ -6,6 +6,4 @@ out/
 bench/out/
 bench/reports/
 bench/cases/
-bench/worlds/*/
-bench/data/
-bench/keys/
+# the synthetic companies (bench/worlds, bench/data, bench/keys) are committed: regenerate with bench/gen

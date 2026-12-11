@@ -1,0 +1,77 @@
+{
+  "account_id": "A00122",
+  "contract_id": "K000364",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC003",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 4583.5
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Poline Oy"
+    },
+    "discount": {
+      "page": 1,
+      "value": 11.0
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2025-03-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 5150.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 4583.5
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2024-03-30"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Annual upfront"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 3
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2024-04-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 4583.5
+    }
+  },
+  "file": "documents/DOC003.pdf",
+  "format": "pdf",
+  "hazard": "none",
+  "instruction_like_lines": 1,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "renewal_date"
+  ],
+  "title": "Order Form - Poline Oy"
+}

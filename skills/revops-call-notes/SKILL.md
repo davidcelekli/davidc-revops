@@ -146,6 +146,10 @@ python3 scripts/call_notes.py --calls emails/ --crm csv --records export.csv --c
      would not have been held back.
    - "Values that start like a spreadsheet formula" are kept exactly in the files the apply step
      uses. Tell the user to import those files as text.
+   - Amounts in `report.md` carry the currency the call writes before the figure (CA$, €, CAD).
+     The record's own currency isn't read, so the CRM amount is shown in that currency too. If the
+     record is kept in another currency, don't approve the amount. The CSV and the changes keep the
+     plain number.
 5. **Get approval for exact changes.** Show each change in `changes.proposed.json` (record, field,
    before, after, quote). Copy the file to `changes.approved.json` and set `"approved": true` only
    on the changes the user agreed to. Don't edit values: the apply step refuses edited files. To

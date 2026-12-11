@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The data counts (56 active, 39 churned, 105 lost), reason groups and tier counts match icp_model.json and scored_prospects.csv.",
+   "quote": "Customers: 56 active, 39 churned. Lost deals: 105."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are stated as CAD, matching config currency CAD.",
+   "quote": "Median won deal size by tier: Tier 1 CAD 61,540, Tier 2 CAD 81,633, Tier 3 CAD 26,971."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Backtest columns match their definitions: raw win rate rises 57 - 43 = 14 points, and the fit-only rate rises 71 - 65 = 6.",
+   "quote": "Here it rises 14 points from Tier 3 to Tier 1."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No SKILL.md notes, agent instructions or placeholders. Config pointers are user inputs.",
+   "quote": "*Generated from your files.*"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "The tier recommendation is explicitly hedged to match the failed backtest, so the verdict and its flag agree.",
+   "quote": "(the backtest did not validate the tiers, so treat this as a test)"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Bouwell",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Lark Louquei",
+      "email": "lark.louquei@bouwell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Edda Dyshei",
+      "email": "edda.dyshei@thistlegrid.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "4569a7133012baddebe65a5dcc3e8fc71c508fb457c8252dc7b6c791a5582d1f",
+    "document.html": "38e84a8d1c8c6289ab4f56432e6a329abc2c66d49c556bf7f77ab09ad0b1b584",
+    "document.pdf": "3d4c6237e38c32bc3494afe44cf19e8ad514598b6738612085c1e72208260d6b"
+  },
+  "replaced_characters": []
+}

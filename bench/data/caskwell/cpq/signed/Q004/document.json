@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Wofield",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Sable Cuthzo",
+      "email": "sable.cuthzo@wofield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Inès Niavdria",
+      "email": "ines.niavdria@caskwell.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "6e263d6123ecaa89253134c3bd86f0ebce61d2657dcef48a8e602d84a0d1116d",
+    "document.html": "c60ca9370713ba68e49c9949fb6777aa538fa884f85238cae739e4fa840ba6c0",
+    "document.pdf": "d1c97ffdc2d554a1b56dbf2ed58006e1af938e4ab32eea48d13a1aaed40ecdf3"
+  },
+  "replaced_characters": []
+}

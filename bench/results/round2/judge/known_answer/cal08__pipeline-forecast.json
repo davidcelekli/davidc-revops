@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Forecast rows and win rates match forecast.csv and pipeline_summary.json.",
+   "quote": "| rep call | CAD 134,368 | - | sum of each rep's latest call for the period |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Data is CAD and amounts carry CAD before the figure.",
+   "quote": "Amounts are in CAD (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Coverage columns are defined and match the numbers.",
+   "quote": "Open coverage = open pipeline / target. Won + open coverage = (won so far + open pipeline) / target."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholders found.",
+   "quote": "## Recommendation candidates"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Verdicts acknowledge flags; no contradictions found.",
+   "quote": "| Calla Diathbrax | 6 | 98% | -2% | -5% to +1% | 1% | -6.0 (flag) | within the bias limit; calls run persistently low (tracking signal) |"
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The call (CAD 134,368) is above closed won (CAD 124,266), and the summary lists no rep call below won, so nothing needs flagging.",
+   "quote": "| closed won to date | CAD 124,266 | 0 | won deals closed in the period so far |"
+  }
+ ]
+}

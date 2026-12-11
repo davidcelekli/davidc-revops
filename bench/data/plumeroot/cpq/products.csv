@@ -1,0 +1,9 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,CHF
+LEGACY-ADD,Legacy add-on,addons,Legacy add-on (addons),3000,year,recurring,false,CHF
+ONBOARD,Onboarding,services,Onboarding (services),6200,project,one_time,true,CHF
+PLAT-CORE,Core platform,platform,Core platform (platform),24700,year,recurring,true,CHF
+PLAT-PRO,Pro platform,platform,Pro platform (platform),49400,year,recurring,true,CHF
+SEAT,User seat,seats,User seat (seats),285,user,recurring,true,CHF
+SUP-PREM,Premium support,support,Premium support (support),8600,year,recurring,true,CHF
+TRAIN,Training day,services,Training day (services),2500,project,one_time,true,CHF

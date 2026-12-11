@@ -1,17 +1,17 @@
 {
   "name": "Pipeline and forecast: forecast_range.csv",
-  "query": "-- revops-dashboards placeholder for 'forecast_range.csv'.\n-- The dashboard was drawn from data/forecast_range.csv. Replace this with SQL against your own\n-- warehouse that returns these columns, with these exact names:\n--   period\n--   low\n--   point\n--   high\n--   target\n-- To use a dashboard filter, alias its column with a ::filter suffix, e.g. segment AS \"segment::filter\".\nSELECT 1 AS placeholder WHERE 1 = 0;",
+  "query": "-- revops-dashboards placeholder for 'forecast_range.csv'.\n-- The dashboard was drawn from data/forecast_range.csv. Replace this with SQL against your own\n-- warehouse that returns these columns, with these exact names:\n--   period\n--   commit_or_p10\n--   model_point_or_p50\n--   best_case_or_p90\n--   target\n-- To use a dashboard filter, alias its column with a ::filter suffix, e.g. segment AS \"segment::filter\".\nSELECT 1 AS placeholder WHERE 1 = 0;",
   "data_source_id": null,
   "schedule": null,
   "options": {
     "parameters": []
   },
-  "description": "Placeholder from revops-dashboards. Columns: period, low, point, high, target.",
+  "description": "Placeholder from revops-dashboards. Columns: period, commit_or_p10, model_point_or_p50, best_case_or_p90, target.",
   "columns": [
     "period",
-    "low",
-    "point",
-    "high",
+    "commit_or_p10",
+    "model_point_or_p50",
+    "best_case_or_p90",
     "target"
   ]
 }

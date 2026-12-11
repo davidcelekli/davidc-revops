@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "72 Example Road",
+    "billing_contact": "Rhea Dryce",
+    "billing_email": "ap@byvosk.example",
+    "company_number": "CN-66599",
+    "name": "Byvosk Oy",
+    "phone": "555-0183",
+    "po_number": "PO-2800",
+    "registered_address": "78 Example Road",
+    "tax_id": "EX-TAX-272722"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "21",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Byvosk Oy",
+  "signatories": [
+    {
+      "email": "rhea.dryce@byvosk.example",
+      "name": "Rhea Dryce",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cass.porkpra@lumenquay.example",
+      "name": "Cass Porkpra",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Byvosk Oy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LUME-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Lumenquay Inc.",
+    "seller_name": "Lumenquay",
+    "use_case": "Automation for Byvosk Oy"
+  }
+}

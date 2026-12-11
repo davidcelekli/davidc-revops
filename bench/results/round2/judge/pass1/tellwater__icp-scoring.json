@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Data check rows, labelling counts and tier counts match icp_model.json and scored_prospects.csv (65 tiered + 1 check).",
+   "quote": "| customers | 56 | 0 | 1 | nrr_pct |"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Median won deal sizes are bare numbers without $ or USD.",
+   "quote": "Tier 1 79,634, Tier 2 73,800, Tier 3 27,472"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Lost-reason differences equal segment share minus elsewhere share (35% - 13% = +22 points) per lost_reasons.csv.",
+   "quote": "| size_band = 200-999 | Competitor | 7 of 20 (35%, small sample) | 13 of 100 (13%) | +22 points |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report contains notes addressed to the agent referencing SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Tier counts, Tier 1-2 share (35 of 65 = 54%) and backtest verdict agree across sections.",
+   "quote": "Tier 1-2 share of tiered prospects: 54%"
+  }
+ ]
+}

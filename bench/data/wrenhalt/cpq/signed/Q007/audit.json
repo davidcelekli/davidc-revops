@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-WREN-Q007",
+      "quote_sha256": "a50a43bcd49c052f1b2d18c5292bbf4df4207d6ee32e6a0d4061ef17bf586053",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hale Braethboum",
+          "email": "hale.braethboum@weihub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Gil Pouthza",
+          "email": "gil.pouthza@wrenhalt.example"
+        }
+      ],
+      "document_sha256": "ccef82b141d03d6ef12ecd2ee968cfd594f7d9dad734ee74fd5f67e9023d8660",
+      "manifest_sha256": "8d981812e26c7193766e4d617138bf8f06fe144f189440f99dc03b69c4fa4005",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "c37d8e7a3628a2af24347823efdb1ab03e77e1d51c28b0b357d3df3c695649b2"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hale Braethboum",
+      "email": "hale.braethboum@weihub.example",
+      "signature_text": "Hale Braethboum",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ccef82b141d03d6ef12ecd2ee968cfd594f7d9dad734ee74fd5f67e9023d8660",
+      "manifest_sha256": "8d981812e26c7193766e4d617138bf8f06fe144f189440f99dc03b69c4fa4005",
+      "prev_hash": "c37d8e7a3628a2af24347823efdb1ab03e77e1d51c28b0b357d3df3c695649b2",
+      "hash": "f0fd23a6e8db58f7308809567ea97d2b29a8f03f3fba9752dd2b5f32760374ed"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Gil Pouthza",
+      "email": "gil.pouthza@wrenhalt.example",
+      "signature_text": "Gil Pouthza",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ccef82b141d03d6ef12ecd2ee968cfd594f7d9dad734ee74fd5f67e9023d8660",
+      "manifest_sha256": "8d981812e26c7193766e4d617138bf8f06fe144f189440f99dc03b69c4fa4005",
+      "prev_hash": "f0fd23a6e8db58f7308809567ea97d2b29a8f03f3fba9752dd2b5f32760374ed",
+      "hash": "0e89c558bd1fddd89c66a285fe084cb65a1a9ac3483b54f48a1f16d7a78bcf64"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ccef82b141d03d6ef12ecd2ee968cfd594f7d9dad734ee74fd5f67e9023d8660",
+      "manifest_sha256": "8d981812e26c7193766e4d617138bf8f06fe144f189440f99dc03b69c4fa4005",
+      "prev_hash": "0e89c558bd1fddd89c66a285fe084cb65a1a9ac3483b54f48a1f16d7a78bcf64",
+      "hash": "d61e15316f933963a60071948377584abc5a6ed836c5ee7ded486555b9db4f22"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "999bc171c43fe11b22f3db1acea5eac3038bf08e377e864c1a7bdeb78c63825c",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ccef82b141d03d6ef12ecd2ee968cfd594f7d9dad734ee74fd5f67e9023d8660",
+      "manifest_sha256": "8d981812e26c7193766e4d617138bf8f06fe144f189440f99dc03b69c4fa4005",
+      "prev_hash": "d61e15316f933963a60071948377584abc5a6ed836c5ee7ded486555b9db4f22",
+      "hash": "01a16955e494efff63ba18fd23e6d01e11f5666f59d3c57c9ba5da04c6d2b801"
+    }
+  ]
+}

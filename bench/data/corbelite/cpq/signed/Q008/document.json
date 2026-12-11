@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quamford",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Esme Pethshound",
+      "email": "esme.pethshound@quamford.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Orin Shiarkthi",
+      "email": "orin.shiarkthi@corbelite.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "acacba8c37a4a2703ca5f16f3d74290fd4891ef290348fafbf2a94f30764a7e7",
+    "document.html": "8038f6189631744e951c3ec4c22e55212f99eee8eeb2e719651dec3fa0211123",
+    "document.pdf": "f6e533e33ff39a8a3fcd2cbe90e4e84f447c96d1aad15390d1e24a40572478c1"
+  },
+  "replaced_characters": []
+}

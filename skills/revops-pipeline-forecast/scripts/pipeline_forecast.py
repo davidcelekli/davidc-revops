@@ -17,6 +17,7 @@ Writes to --out:
   stage_conversion.csv    per-stage reach, skip share, conversion, win probability, median days, intervals
   losses_by_reason.csv    lost deals by reason (and competitor), overall and per segment, source and owner
   stage_path_diff.csv     won vs lost deals' stage moves over the same early window
+  call_trajectory.csv     each rep's first, middle and latest call per completed quarter vs the result
   pipeline_summary.json   the numbers behind the report
 
 Missing inputs make the checks that need them "not assessed"; nothing is guessed.
@@ -117,6 +118,7 @@ DEFAULT_CONFIG = {
     "simulation_runs": 10000,
     "simulation_seed": 7,
     "tracking_signal_flag": 4.0,
+    "loss_reason_min_count": 5,
     "stage_order": [],
     "lost_stage_words": ["disqualified", "dead", "cancelled", "canceled", "not won", "won't pursue", "unqualified",
                          "abandoned"],
@@ -212,7 +214,7 @@ def nm(meaning, default):
 POSITIVE_INTS = ("scrub_trigger", "history_quarters", "min_stage_n", "segment_min_n", "median_min_n", "push_days", "repeat_push_count",
                  "commit_activity_days", "rep_commit_min_n", "commit_min_n", "bias_min_periods", "max_stages", "skip_min_n",
                  "source_min_n", "call_swing_min_calls", "small_sample_n", "path_window", "simulation_runs",
-                 "simulation_seed")
+                 "simulation_seed", "loss_reason_min_count")
 FRACTIONS = ("commit_close_goal", "commit_stage_min", "accuracy_goal", "bias_flag", "skip_flag", "swing_share",
              "alpha", "audit_missing_share", "source_concentration", "push_reason_missing_flag", "call_swing_flag")
 
@@ -815,11 +817,13 @@ def target_coverage(conversion):
 
 def coverage(target, won, open_pipe, target_cov):
     out = {"target": target, "won": won, "open_pipeline": open_pipe, "total": None, "to_go": None,
-           "target_met": False, "target_coverage": target_cov, "needed_pipeline": None, "gap": None}
+           "target_met": False, "target_coverage": target_cov, "needed_pipeline": None, "gap": None,
+           "won_plus_open": None}
     if not target:
         return out
     to_go = target - won
-    out["total"] = open_pipe / target
+    out["total"] = open_pipe / target          # open coverage (the key keeps its old name)
+    out["won_plus_open"] = (won + open_pipe) / target
     if to_go <= 0:
         out["target_met"] = True
         out["needed_pipeline"] = 0
@@ -977,6 +981,22 @@ def forecast(won_to_date, open_q, stage_prob, cat_rates, conversion, conversion_
             "unrated": missing}
 
 
+def call_won_check(call, won, rep_calls, rep_won):
+    """A call below what has already closed won in the period can't happen: the call is stale or wrong. Team: the
+    summed call against won to date (None without a call). Reps: each rep's latest call against their own won."""
+    out = {"call_below_won": None, "call_below_won_detail": None, "reps_call_below_won": []}
+    if call is not None:
+        out["call_below_won"] = call < won - 0.005
+        out["call_below_won_detail"] = {"call": round(call, 2), "won_to_date": round(won, 2),
+                                        "short_by": round(max(0.0, won - call), 2)}
+    for owner in sorted(rep_calls):
+        c, w = rep_calls[owner], rep_won.get(owner, 0.0)
+        if c < w - 0.005:
+            out["reps_call_below_won"].append({"owner": owner, "call": round(c, 2), "won": round(w, 2),
+                                               "short_by": round(w - c, 2)})
+    return out
+
+
 def accuracy(actual, fc):
     return None if not actual else 1 - abs(actual - fc) / actual
 
@@ -1011,7 +1031,10 @@ def two_proportion_p(x1, n1, x2, n2):
 def loss_reasons(lost, group_keys, competitor_known, cfg=None):
     """Lost deals by reason (and competitor, when the export has that column). 'all' rows: count, amount and
     share of all losses. Group rows (one per group_keys value, e.g. segment): the reason's share of that group's
-    losses against its pooled share everywhere else, as 'N of M', the difference and a two-proportion p-value."""
+    losses against its pooled share everywhere else, as 'N of M', the difference and a two-proportion p-value.
+    A group row is tested when both sides have small_sample_n+ losses and the cell has loss_reason_min_count+
+    deals; it stands out when its share is higher and p < alpha / (number of tested rows), Bonferroni across
+    every tested row, as revops-deal-journeys does for stage conversion."""
     cfg = cfg or DEFAULT_CONFIG
 
     def key(d):
@@ -1045,7 +1068,22 @@ def loss_reasons(lost, group_keys, competitor_known, cfg=None):
                              "differential": None if rest is None else round(share - rest, 4),
                              "p_value": two_proportion_p(n_, m_, rest_n, rest_m),
                              "small_sample": m_ < cfg["small_sample_n"]})
+                r = rows[-1]
+                r["tested"] = (not r["small_sample"] and rest_m >= cfg["small_sample_n"] and r["p_value"] is not None
+                               and n_ >= cfg["loss_reason_min_count"])
+    tests = sum(1 for r in rows if r.get("tested"))
+    for r in rows:
+        r.setdefault("tested", False)
+        r["stands_out"] = bool(r["tested"] and r["p_value"] < cfg["alpha"] / tests and (r["differential"] or 0) > 0)
     return rows
+
+
+def loss_reason_meta(rows, cfg):
+    """The multiple-test correction behind loss_reasons' stands_out flags, for the summary and the report."""
+    tests = sum(1 for r in rows if r.get("tested"))
+    return {"tests": tests, "alpha": cfg["alpha"], "threshold": cfg["alpha"] / tests if tests else None,
+            "correction": "Bonferroni", "min_count": cfg["loss_reason_min_count"],
+            "min_group_losses": cfg["small_sample_n"], "stands_out": sum(1 for r in rows if r.get("stands_out"))}
 
 
 def path_diff(hist, deals_by_id, ids, k, cfg):
@@ -1082,7 +1120,9 @@ def path_diff(hist, deals_by_id, ids, k, cfg):
                      "p_value": two_proportion_p(w, wn, l_, ln),
                      "small_sample": min(wn, ln) < cfg["small_sample_n"]})
     rows.sort(key=lambda r: (-abs(r["difference"] or 0), r["transition"]))
-    return rows, {"won": wn, "lost": ln, "excluded_short": short, "window": k}
+    # a move made by the same share of won and lost deals (under half a point apart) can't tell them apart
+    same = sum(1 for r in rows if r["difference"] is not None and abs(r["difference"]) < 0.005)
+    return rows, {"won": wn, "lost": ln, "excluded_short": short, "window": k, "no_difference": same}
 
 
 def simulate(won_to_date, items, runs, seed):
@@ -1141,11 +1181,20 @@ def rep_accuracy(calls, actual, completed, cfg):
         errors = [f - a for a, f in pairs]
         mad = statistics.mean(abs(e) for e in errors)
         ts = round(math.fsum(errors) / mad, 2) if mad else 0.0
+        ts_flag = abs(ts) > cfg["tracking_signal_flag"]
+        direction = ("over" if ts > 0 else "under") if ts_flag else None
+        if direction and not clear:
+            # a flagged tracking signal is a steady drift in one direction: the verdict says so instead of
+            # contradicting the flag (over_optimistic / under_calling still need the bias test above)
+            word = "high" if direction == "over" else "low"
+            verdict = (f"within the bias limit; calls run persistently {word} (tracking signal)"
+                       if verdict == "within the bias limit" else
+                       f"{verdict}; calls run persistently {word} (tracking signal)")
         reps.append({"owner": rep, "periods": n, "accuracy": round(statistics.mean(accs), 4), "bias": round(b, 4),
                      "interval": None if half is None else [round(b - half, 4), round(b + half, 4)],
                      "wape": round(sum(abs(a - f) for a, f in pairs) / sum(a for a, _ in pairs), 4),
                      "verdict": verdict, "over_optimistic": clear and b > 0, "under_calling": clear and b < 0,
-                     "tracking_signal": ts, "tracking_flag": abs(ts) > cfg["tracking_signal_flag"]})
+                     "tracking_signal": ts, "tracking_flag": ts_flag, "tracking_direction": direction})
     return {"reps": reps, "team_bias": round((tf - ta) / ta, 4) if ta else None,
             "team_accuracy": round(1 - abs(ta - tf) / ta, 4) if ta else None, "skipped_zero_actual": skipped_zero}
 
@@ -1768,9 +1817,10 @@ def run():
     # ----- losses by reason -----
     lost_all = [d for d in closed_all if d["status"] == "lost"]
     competitor_known = "competitor" in found
-    loss_rows = None
+    loss_rows, loss_meta = None, None
     if "loss_reason" in found or competitor_known:
         loss_rows = loss_reasons(lost_all, [k for k in ("segment", "source", "owner") if k in found], competitor_known, cfg)
+        loss_meta = loss_reason_meta(loss_rows, cfg)
     else:
         not_assessed.append("Losses by reason: no loss reason or competitor column.")
 
@@ -1930,6 +1980,12 @@ def run():
         top = max(overall, key=lambda r: (r["share"] or 0, r["group"]), default=None)
         by_source["concentrated"] = {"source": top["group"], "share": top["share"]} \
             if top and top["share"] is not None and top["share"] > cfg["source_concentration"] else None
+        by_source["largest"] = {"source": top["group"], "share": top["share"]} if top else None
+        # the same flag per quarter shown: one quarter can hang on one source while all open pipeline does not
+        by_source["concentrated_quarters"] = [
+            {"period": per, "source": r["group"], "share": r["share"], "open_pipeline": r["open_pipeline"]}
+            for k_, per in (("current", cur_label), ("next", nxt_label))
+            for r in by_source["open"][k_] if r["share"] is not None and r["share"] > cfg["source_concentration"]]
     else:
         not_assessed.append("By source: no source column in the opportunities file.")
     if "segment" in found:
@@ -2083,6 +2139,14 @@ def run():
                      crates or None, fc_conv, fc_basis, rep_call if key == "current" else None,
                      prob_label or "stage's historical win probability")
         f["period"] = lab
+        if key == "current":
+            rep_won = defaultdict(float)
+            for d in closed_all:
+                if d["status"] == "won" and in_q(d, qs, qe) and d["owner"]:
+                    rep_won[d["owner"]] += amt(d)
+            f.update(call_won_check(rep_call, won_q, cur_calls if owner_known else {}, rep_won))
+        else:
+            f.update(call_won_check(None, won_q, {}, {}))
         # simulated range: each open deal wins with its historical stage (else category) win probability
         sim_rates, sim_by = None, None
         if stage_prob and prob_src.startswith("own"):
@@ -2094,7 +2158,8 @@ def run():
             sim = simulate(won_q, [(d["id"], amt(d), sim_rates.get(d[sim_by], 0.0)) for d in oq],
                            cfg["simulation_runs"], cfg["simulation_seed"])
             miss = [d for d in oq if d[sim_by] not in sim_rates]
-            sim.update(by=sim_by, unrated=len(miss))
+            sim.update(by=sim_by, unrated=len(miss),
+                       p10_above_best_case=f["high"] is not None and sim["p10"] > f["high"] + 0.005)
             f["simulation"] = sim
             f["rows"].append({"method": "simulated (P50)", "amount": sim["p50"], "open_deals": len(oq), "p10": sim["p10"],
                               "p90": sim["p90"],
@@ -2237,7 +2302,11 @@ def run():
                "km_median_days", "km_p75_days", "km_n", "km_censored"])
     write_csv(os.path.join(a.out, "losses_by_reason.csv"), loss_rows or [],
               ["group_by", "group", "reason", "competitor", "lost_count", "lost_amount", "share", "share_text",
-               "amount_share", "rest_share", "rest_text", "differential", "p_value", "small_sample"])
+               "amount_share", "rest_share", "rest_text", "differential", "p_value", "small_sample", "tested",
+               "stands_out"])
+    write_csv(os.path.join(a.out, "call_trajectory.csv"), trajectory or [],
+              ["owner", "period", "calls", "first", "mid", "latest", "actual", "first_vs_actual", "mid_vs_actual",
+               "latest_vs_actual", "swing", "late_moving"])
     write_csv(os.path.join(a.out, "stage_path_diff.csv"), pdiff,
               ["transition", "won_count", "won_n", "won_share", "lost_count", "lost_n", "lost_share", "difference", "n",
                "won_low", "won_high", "lost_low", "lost_high", "p_value", "small_sample"])
@@ -2305,7 +2374,7 @@ def run():
     conc = (by_source or {}).get("concentrated")
     if conc:
         recs.append({"when": "this quarter", "what": f"Build a second pipeline source alongside {conc['source']}",
-                     "why": f"{conc['source']} holds {conc['share']:.0%} of open pipeline (flag above "
+                     "why": f"{conc['source']} holds {conc['share']:.0%} of all open pipeline (flag above "
                      f"{cfg['source_concentration']:.0%}), so a dip in that one source moves every quarter's coverage",
                      "measure": "largest source's share of open pipeline", "owner": "sales leader and marketing",
                      "effort": "M", "decision": True})
@@ -2355,7 +2424,7 @@ def run():
         "stage_design": {"notes": notes, "skipped_stages": skipped, "seller_activity_stages": activity_stages,
                          "stage_count": len(order)},
         "not_assessed": not_assessed, "recommendations": recs,
-        "time_to_win": ttw, "losses_by_reason": loss_rows, "stage_path_diff": {"meta": pmeta, "rows": len(pdiff)} if pmeta else None,
+        "time_to_win": ttw, "losses_by_reason": loss_rows, "loss_reason_tests": loss_meta, "stage_path_diff": {"meta": pmeta, "rows": len(pdiff)} if pmeta else None,
         "data_checks": {"dropped": {"stage entry after the deal closed": hist_after_close}},
     }
     with open(os.path.join(a.out, "pipeline_summary.json"), "w", encoding="utf-8") as fh:
@@ -2471,21 +2540,25 @@ def run():
                      f"{r['lost_count']} | {money(r['lost_amount'])} | {r['share_text']} ({pct(r['share'])}) |")
         if len(top) > 12:
             L.append(f"| {len(top) - 12} more in the CSV | | | |" if not competitor_known else f"| {len(top) - 12} more in the CSV | | | | |")
-        stand = sorted((r for r in loss_rows if r["group_by"] != "all" and r["p_value"] is not None
-                        and r["p_value"] < cfg["alpha"] and (r["differential"] or 0) > 0
-                        and not r["small_sample"]), key=lambda r: (-r["differential"], r["group_by"], r["group"], r["reason"]))
+        stand = sorted((r for r in loss_rows if r.get("stands_out")),
+                       key=lambda r: (-r["differential"], r["group_by"], r["group"], r["reason"]))
+        lm = loss_meta
+        test_txt = (f"two-proportion test against everywhere else, tested only where the group and the rest each have "
+                    f"{lm['min_group_losses']}+ losses and the group has {lm['min_count']}+ deals with that reason; "
+                    + (f"Bonferroni correction over the {plural(lm['tests'], 'test')} run, so a difference counts at "
+                       f"p<{lm['alpha']:g}/{lm['tests']} = {lm['threshold']:.2g}" if lm["tests"] else
+                       "Bonferroni correction over the tests run; none had enough deals to run"))
         L.append("")
         if stand:
-            L.append(f"Reasons that stand out in one group (share of that group's losses vs everywhere else, two-proportion "
-                     f"test p<{cfg['alpha']:g}, groups with {cfg['small_sample_n']}+ losses). A question to look into, not a cause:")
+            L.append(f"Reasons that stand out in one group (share of that group's losses vs everywhere else; {test_txt}). "
+                     "A question to look into, not a cause:")
             L.append("")
             for r in stand[:5]:
                 who = r["reason"] + (f" ({r['competitor']})" if r["competitor"] else "")
                 L.append(f"- {r['group_by'].capitalize()} {r['group']}: {who} is {r['share_text']} losses ({pct(r['share'])}) "
                          f"vs {r['rest_text']} elsewhere ({pct(r['rest_share'])}).")
         else:
-            L.append(f"No reason stands out in one segment, source or owner (two-proportion test p<{cfg['alpha']:g}, "
-                     f"groups with {cfg['small_sample_n']}+ losses).")
+            L.append(f"No reason stands out in one segment, source or owner ({test_txt}).")
 
     L += ["", "## Stage conversion", ""]
     if stab:
@@ -2516,9 +2589,17 @@ def run():
               f"entries ({pmeta['won']} won, {pmeta['lost']} lost). Only deals with {pmeta['window'] + 1}+ entries count, so "
               f"the stage a deal closed from never enters the window; {pmeta['excluded_short']} shorter paths are left out. "
               "Share = deals that made the move. Full table: `stage_path_diff.csv`. Associated with winning, not proof "
-              "it causes it.", "",
-              "| Move | Won | Lost | Difference | p |", "|---|---|---|---|---|"]
-        for r in pdiff[:8]:
+              "it causes it."]
+        differ = [r for r in pdiff if not (r["difference"] is not None and abs(r["difference"]) < 0.005)]
+        if not differ:
+            L += ["", f"Every move in the first {pmeta['window']} stage entries ({len(pdiff)} in all, in the CSV) was made "
+                  "by the same share of won and lost deals, so the early path doesn't tell won from lost here."]
+        else:
+            if pmeta.get("no_difference"):
+                L[-1] += (f" {pmeta['no_difference']} moves made by the same share of won and lost deals are left out "
+                          "of the table below (they are in the CSV).")
+            L += ["", "| Move | Won | Lost | Difference | p |", "|---|---|---|---|---|"]
+        for r in differ[:8]:
             pv = "-" if r["p_value"] is None else f"{r['p_value']:.2f}"
             L.append(f"| {r['transition']} | {in_cell(r['won_share'], r['won_low'], r['won_high'], r['won_n'], cfg['small_sample_n'])} | "
                      f"{in_cell(r['lost_share'], r['lost_low'], r['lost_high'], r['lost_n'], cfg['small_sample_n'])} | "
@@ -2528,19 +2609,22 @@ def run():
           (f"Target coverage = 1 / your own conversion ({conv_basis}) = **{ratio(tcov)}**. " if tcov else
            "Target coverage: not assessed (no closed history to measure your own conversion). ") +
           f"The common {cfg['rule_of_thumb_coverage']:g}x rule is shown for reference only.", "",
-          "| Quarter | Target | Won so far | Open pipeline | Total coverage | To-go coverage | Your target | Gap |",
-          "|---|---|---|---|---|---|---|---|"]
+          "Open coverage = open pipeline / target. Won + open coverage = (won so far + open pipeline) / target. "
+          "To-go coverage = open pipeline / (target - won so far).", "",
+          "| Quarter | Target | Won so far | Open pipeline | Open coverage | Won + open coverage | To-go coverage | "
+          "Your target | Gap |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for key in ("current", "next"):
         c = cov[key]
         to_go = "target met" if c["target_met"] else ratio(c["to_go"])
         gap = "past week 3: use the forecast" if c["late"] else money(c["gap"])
         L.append(f"| {c['period']} | {money(c['target'])} | {money(c['won'])} | {money(c['open_pipeline'])} | "
-                 f"{ratio(c['total'])} | {to_go} | {ratio(tcov)} | {gap} |")
+                 f"{ratio(c['total'])} | {ratio(c['won_plus_open'])} | {to_go} | {ratio(tcov)} | {gap} |")
     L += ["", "Target coverage applies to the pipeline at week 3 of a quarter, so the gap is shown for the current quarter "
           f"only up to day {w3b}. Pipeline created in the first weeks of {nxt_label} still counts toward its week-3 coverage."]
     for key in ("current", "next"):
         if cov[key]["reps"]:
-            L += ["", f"By rep, {cov[key]['period']}: " + "; ".join(
+            L += ["", f"By rep, open coverage, {cov[key]['period']}: " + "; ".join(
                 f"{r['owner']} {ratio(r['total'])}" + (" (met)" if r["target_met"] else "") for r in cov[key]["reps"]) + "."]
 
     L += ["", "## Pipeline by source and segment", ""]
@@ -2559,7 +2643,7 @@ def run():
         if not grp:
             continue
         L += ["", f"Open pipeline by {label_.lower()} (coverage = that {label_.lower()}'s open pipeline / the quarter's "
-              "target, so the rows add up to total coverage):", "",
+              "target, so the rows add up to open coverage):", "",
               f"| {label_} | {cur_label} open | Share | Coverage | {nxt_label} open | Share | Coverage |",
               "|---|---|---|---|---|---|---|"]
         cur = {r["group"]: r for r in grp["open"]["current"]}
@@ -2568,18 +2652,22 @@ def run():
             c_, n_ = cur.get(g), nxt.get(g)
             L.append(f"| {g} | " + " | ".join(
                 f"{money(x['open_pipeline'])} | {pct(x['share']) if x['share'] is not None else '-'} | "
-                f"{ratio(x['coverage']) if x['coverage'] is not None else '-'}" if x else "$0 | - | -"
+                f"{ratio(x['coverage']) if x['coverage'] is not None else '-'}" if x else f"{money(0)} | - | -"
                 for x in (c_, n_)) + " |")
     if by_source:
-        conc = by_source["concentrated"]
-        L += ["", f"- **{conc['source']} holds {conc['share']:.0%} of all open pipeline**, above the "
-              f"{cfg['source_concentration']:.0%} flag: coverage depends on one source." if conc else
-              f"- No source holds more than {cfg['source_concentration']:.0%} of open pipeline."]
+        conc, big, bar = by_source["concentrated"], by_source.get("largest"), cfg["source_concentration"]
+        L += ["", f"- **{conc['source']} holds {conc['share']:.0%} of all open pipeline** (every close date), above "
+              f"the {bar:.0%} flag: coverage depends on one source." if conc else
+              f"- Across all open pipeline (every close date), no source holds more than {bar:.0%}" +
+              (f" (largest: {big['source']}, {big['share']:.0%})." if big and big["share"] is not None else ".")]
+        L += [f"- **{q['source']} holds {q['share']:.0%} of {q['period']} open pipeline** ({money(q['open_pipeline'])}), "
+              f"above the {bar:.0%} flag: that quarter's coverage depends on one source."
+              for q in by_source.get("concentrated_quarters") or []]
 
     L += ["", "## Velocity and pipeline creation", "",
           "Velocity = open deals x average won deal x win rate / median cycle days. Segments with under "
           f"{cfg['segment_min_n']} closed deals are not scored.", "",
-          "| Segment | Open deals | Avg won deal | Win rate (95% CI) | Cycle days | Closed n | $ per day |", "|---|---|---|---|---|---|---|"]
+          "| Segment | Open deals | Avg won deal | Win rate (95% CI) | Cycle days | Closed n | Velocity per day |", "|---|---|---|---|---|---|---|"]
     for v in vel:
         L.append(f"| {v['segment']} | {v['open_deals']} | {money(v['avg_won']) if v['avg_won'] else '-'} | "
                  f"{in_cell(v['win_rate'], v['win_rate_low'], v['win_rate_high'], v['win_rate_n'], cfg['small_sample_n'])} | {num_txt(v['cycle_days'])} | "
@@ -2664,9 +2752,24 @@ def run():
                      "runs high late in a quarter. "
                      "Not back-tested: the skill has no back-test yet, so treat P10-P90 as the spread the rates imply, "
                      "not a calibrated interval. It is not part of the point estimate.")
+            if sim.get("p10_above_best_case"):
+                L.append(f"- **Simulated P10 ({money(sim['p10'])}) is above the best-case roll-up ({money(f['high'])}).** "
+                         f"Nine runs in ten close more than reps have put in {nm('commit', 'commit')} and "
+                         f"{nm('best case', 'best case')}: either reps are leaving winnable deals out of best case, or "
+                         "the historical rates run high for these deals (the simulation ignores slippage). Check the "
+                         "largest deals outside best case before trusting either number.")
         if f.get("excluded"):
             L.append("- Left out of the point estimate because this report labels it as biased: " +
                      ", ".join(f["excluded"]) + ".")
+        if f.get("call_below_won"):
+            dd = f["call_below_won_detail"]
+            L.append(f"- **The rep call ({money(dd['call'])}) is below what has already closed won this quarter "
+                     f"({money(dd['won_to_date'])}).** A call can't be lower than bookings already in, so the call is "
+                     "stale or wrong. Get a fresh call before comparing it with anything.")
+        if f.get("reps_call_below_won"):
+            L.append("- Rep calls below their own closed won this quarter (stale or wrong calls): " + "; ".join(
+                f"{r['owner']} called {money(r['call'])} with {money(r['won'])} already won"
+                for r in f["reps_call_below_won"]) + ".")
         if f["call_vs_model"] is not None and key == "current":
             L.append(f"- The {f['call_basis']} is {money(abs(f['call_vs_model']))} "
                      f"{'above' if f['call_vs_model'] > 0 else 'below'} the model point.")
@@ -2721,31 +2824,42 @@ def run():
             L += ["", f"Team bias {signed(acc['team_bias'])}, team accuracy {pct(acc['team_accuracy'])}. Team numbers can look "
                   "fine while individual reps are far off, so read the rows."]
         if acc["skipped_zero_actual"]:
-            L.append(f"{acc['skipped_zero_actual']} calls had zero actual bookings, so accuracy is undefined for them and they were left out.")
-    if trajectory:
-        L += ["", f"Calls through the quarter (first, middle and latest call vs the result). Swing = largest minus "
-              f"smallest call, over the result; with {cfg['call_swing_min_calls']}+ calls, a swing above "
-              f"{cfg['call_swing_flag']:.0%} is a late-moving forecast. Accuracy above uses the latest call.", "",
-              "| Rep | Quarter | Calls | First | Middle | Latest | Actual | First vs actual | Middle vs actual | "
-              "Latest vs actual | Swing | Flag |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
-        for r in trajectory:
-            f_ = (lambda x: "-" if x is None else signed(x))
-            L.append(f"| {r['owner']} | {r['period']} | {r['calls']} | {money(r['first'])} | {money(r['mid'])} | "
-                     f"{money(r['latest'])} | {money(r['actual'])} | {f_(r['first_vs_actual'])} | {f_(r['mid_vs_actual'])} | "
-                     f"{f_(r['latest_vs_actual'])} | {'-' if r['swing'] is None else pct(r['swing'])} | "
-                     f"{'late-moving forecast' if r['late_moving'] else ''} |")
-        late = sorted({r["owner"] for r in trajectory if r["late_moving"]})
-        if late:
-            L += ["", "Late-moving forecast: " + ", ".join(late) + ". Their early calls were far from where they ended; "
-                  "ask what they learned late and whether it could have been known earlier."]
-    if not (acc and acc["reps"]):
+            L += ["", f"{acc['skipped_zero_actual']} calls had zero actual bookings, so accuracy is undefined for them and "
+                  "they were left out."]
+    else:
         if a.forecast_calls and not owner_known:
             L.append("Not assessed: forecast calls were supplied, but the opportunities file has no owner column, "
                      "so actual bookings can't be matched to reps.")
         elif a.forecast_calls:
-            L.append("Not assessed: no forecast calls for completed quarters.")
+            L.append("Not assessed: no forecast calls for completed quarters"
+                     + (" with bookings above 0." if acc and acc["skipped_zero_actual"] else "."))
         else:
             L.append("Not assessed: no past forecast calls supplied.")
+    if trajectory:
+        zero = [r for r in trajectory if not r["actual"] and not any((r["first"], r["mid"], r["latest"]))]
+        shown = [r for r in trajectory if r not in zero]
+        cap = 40
+        L += ["", "## Forecast calls through the quarter", "",
+              f"Each rep's first, middle and latest call against the result, per completed quarter. Swing = largest minus "
+              f"smallest call, over the result; with {cfg['call_swing_min_calls']}+ calls, a swing above "
+              f"{cfg['call_swing_flag']:.0%} is a late-moving forecast. Accuracy above uses the latest call. All "
+              f"{len(trajectory)} rep-quarters are in `call_trajectory.csv`."
+              + (f" {len(zero)} rep-quarters with every call and the result at 0 are left out of the table below."
+                 if zero else "")
+              + (f" The table shows the first {cap} of {len(shown)}." if len(shown) > cap else "")]
+        if shown:
+            L += ["", "| Rep | Quarter | Calls | First | Middle | Latest | Actual | First vs actual | Middle vs actual | "
+                  "Latest vs actual | Swing | Flag |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+            f_ = (lambda x: "-" if x is None else signed(x))
+            for r in shown[:cap]:
+                L.append(f"| {r['owner']} | {r['period']} | {r['calls']} | {money(r['first'])} | {money(r['mid'])} | "
+                         f"{money(r['latest'])} | {money(r['actual'])} | {f_(r['first_vs_actual'])} | {f_(r['mid_vs_actual'])} | "
+                         f"{f_(r['latest_vs_actual'])} | {'-' if r['swing'] is None else pct(r['swing'])} | "
+                         f"{'late-moving forecast' if r['late_moving'] else '-'} |")
+        late = sorted({r["owner"] for r in trajectory if r["late_moving"]})
+        if late:
+            L += ["", "Late-moving forecast: " + ", ".join(late) + ". Their early calls were far from where they ended; "
+                  "ask what they learned late and whether it could have been known earlier."]
 
     L += ["", "## Stage design notes", ""]
     for kind, nr, probs in (("Historical win probability", hist_not_rising, hist_probs),
@@ -2773,7 +2887,10 @@ def run():
           "2. **Swing deals:** " + ("; ".join(f"{' '.join(x for x in (d['id'], d['account']) if x)} {money(amt(d))} ({d['stage']}, {nm(d['category'], d['category']) or 'no category'})"
                                               for d in swing) or "none open this quarter") + ".",
           "3. **Call vs model:** " + (f"{fcs['current']['call_basis']} {money(fcs['current']['rows'][3]['amount'] if fcs['current']['rows'][3]['amount'] is not None else fcs['current']['low'])} "
-                                      f"vs model {money(fcs['current']['point'])}. Go through the {nm('commit', 'commit')} deals listed under Forecast."
+                                      f"vs model {money(fcs['current']['point'])}. "
+                                      + ("The call is below what has already closed won: get a fresh call first. "
+                                         if fcs["current"].get("call_below_won") else "")
+                                      + f"Go through the {nm('commit', 'commit')} deals listed under Forecast."
                                       if fcs["current"]["call_vs_model"] is not None else "not assessed."),
           (f"4. **Aged and pushed deals:** aged {aging['flag'] if aging['basis'] else 'not assessed'}; "
            f"pushed {slippage['flagged'] if slip_basis else 'not assessed'}. "
@@ -2784,7 +2901,7 @@ def run():
           + (f"; {money(nq['gap'])} more needed in {nxt_label} by week 3." if nq["gap"] else "."),
           "6. **No next step, no deal:** any deal without a dated next step with the buyer gets one this week or is closed lost."]
 
-    L += ["", "## Recommendation candidates", "", "The agent turns these into the final recommendations (see SKILL.md).", ""]
+    L += ["", "## Recommendation candidates", ""]
     for r in recs:
         dec = " **(decision for you)**" if r.get("decision") else ""
         L.append(f"- **{r['when']}:** {r['what']}{dec}. Why: {r['why']}. Measure: {r['measure']}. "

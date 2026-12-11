@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "60 Example Road",
+    "billing_contact": "Tamsin Drousskaelt",
+    "billing_email": "ap@laeloft.example",
+    "company_number": "CN-40338",
+    "name": "Laeloft",
+    "phone": "555-0142",
+    "po_number": "PO-6592",
+    "registered_address": "72 Example Road",
+    "tax_id": "EX-TAX-995902"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "19",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Laeloft",
+  "signatories": [
+    {
+      "email": "tamsin.drousskaelt@laeloft.example",
+      "name": "Tamsin Drousskaelt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "cass.ziskthu@ivorypike.example",
+      "name": "Cass Ziskthu",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Laeloft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-IVOR-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ivorypike Learning Inc.",
+    "seller_name": "Ivorypike Learning",
+    "use_case": "Analytics for Laeloft"
+  }
+}

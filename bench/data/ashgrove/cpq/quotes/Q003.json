@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "71 Example Road",
+    "billing_contact": "Quin Sheriam",
+    "billing_email": "ap@briaxgrove.example",
+    "company_number": "CN-46458",
+    "name": "Briaxgrove",
+    "phone": "555-0106",
+    "po_number": "PO-2968",
+    "registered_address": "17 Example Road",
+    "tax_id": "EX-TAX-789659"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "21",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Briaxgrove",
+  "signatories": [
+    {
+      "email": "quin.sheriam@briaxgrove.example",
+      "name": "Quin Sheriam",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bea.wadreind@ashgrove.example",
+      "name": "Bea Wadreind",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Briaxgrove only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ASHG-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ashgrove Robotics Inc.",
+    "seller_name": "Ashgrove Robotics",
+    "use_case": "Analytics for Briaxgrove"
+  }
+}

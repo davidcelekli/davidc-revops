@@ -1,0 +1,81 @@
+RECORD ID, Company ,Domain,Industry:,SUB INDUSTRY, NAICS ,Employees,Country:,STATE, Funding stage ,Company_type,Use case:,TECH STACK, GTM share % ,Lost_reason,Competitor:,AMOUNT
+O000001,Sholtgrove,sholtgrove.example,Consumer goods,,,52,US,,Series C,private,analytics,bi-k;billing-q,5.69,Missing feature,,14807.2
+O000009,Jaepoint SA,jaepoint.example,Consumer goods,,,469,US,,Private,private,compliance,crm-y,20.57,No budget,,31458.8
+O000012,Lyrnbase Inc,lyrnbase.example,Software,,,300,US,,Private,private,analytics,hris-h;ticketing-t,27.76,No decision,,57280
+O000014,Sheindmark,sheindmark.example,Hospitality,,,1886,US,,Series B,private,operations,bi-k,13.35,Timing,,32152.64
+O000018,Jiaport GmbH,jiaport.example,Consumer goods,,,67,US,,Series A,private,compliance,bi-k;erp-z,8.59,No decision,,16085.4
+O000019,Barcraft SA,barcraft.example,Software,,,20,US,,Series A,private,automation,hris-h;ticketing-t;warehouse-x,5.16,Missing feature,,16135.2
+O000020,Zolfield,zolfield.example,Software,,,13,US,,Series A,private,compliance,erp-z;payments-p,7.66,No budget,,15570.8
+O000025,Tindport,tindport.example,Consumer goods,,,14,US,,Seed,private,operations,billing-q;warehouse-x,21.4,No decision,,15770
+O000026,Dreistack BV,dreistack.example,Hospitality,,,67,US,,Seed,private,compliance,billing-q;crm-y;ticketing-t,17.53,Missing feature,,15521
+O000031,Moustack BV,moustack.example,Software,,,586,US,,Private,private,compliance,bi-k;billing-q,5.53,No budget,,26320.32
+O000036,Roupoint,roupoint.example,Software,,,22,US,,Series B,private,reporting,crm-y;erp-z,1.61,Timing,,17008.16
+O000038,Govbase,govbase.example,Software,,,177,US,,Series A,private,compliance,warehouse-x,11.79,No budget,,42880
+O000040,Theindtrav,theindtrav.example,Hospitality,,,12,US,,Series B,private,automation,billing-q;erp-z;hris-h,8.34,Competitor,Quessant,23818.54
+O000043,Trassgate Pty Ltd,trassgate.example,Consumer goods,,,475,US,,Series C,private,analytics,erp-z,28.61,Champion left,,62307.14
+O000044,Davthae LLC,davthae.example,Hospitality,,,83,US,,Series C,private,compliance,bi-k,24.54,No decision,,16600
+O000045,Zeskpir plc,zeskpir.example,Hospitality,,,307,US,,Series A,private,reporting,crm-y,20.66,Timing,Tamberlyn,49999.04
+O000046,Dryport,dryport.example,Hospitality,,,645,US,,Public,private,compliance,crm-y;erp-z,26.04,Timing,,35016.42
+O000047,Bruldren,bruldren.example,Consumer goods,,,577,US,,Series B,private,reporting,ticketing-t,15.73,Timing,,22242.72
+O000051,Kaltloft,kaltloft.example,Consumer goods,,,135,US,,Series A,private,automation,hris-h;payments-p;ticketing-t,6.05,No budget,Vantleigh,15118.78
+O000052,Fiasfield plc,fiasfield.example,Software,,,31,US,,Series C,private,automation,erp-z;payments-p,6.34,Price,Fernbrook,15072.8
+O000053,Shiahyrn Oy,shiahyrn.example,Hospitality,,,15,US,,Seed,private,reporting,billing-q;erp-z,8.3,Price,,21319.9
+O000055,Prouli,prouli.example,Software,,,266,US,,Series B,private,analytics,crm-y;erp-z;payments-p,9.58,No decision,,23978
+O000057,Hiawell SA,hiawell.example,Software,,,289,US,,Series B,private,operations,billing-q;warehouse-x,11.93,Champion left,,32440
+O000063,Neinmark,neinmark.example,Hospitality,,,1817,US,,Seed,private,operations,billing-q;warehouse-x,24.71,Missing feature,Orrimoor,39125.36
+O000067,Driassport plc,driassport.example,Consumer goods,,,666,US,,Public,private,compliance,ticketing-t,19.96,Timing,,23260
+O000069,Prarand,prarand.example,Hospitality,,,787,US,,Series B,private,operations,payments-p;ticketing-t,28.79,No decision,Quessant,68425.5
+O000073,Griasgi Inc,griasgi.example,Hospitality,,,235,US,,Private,private,reporting,billing-q;ticketing-t,28.12,Champion left,,44680
+O000076,Tinridge,tinridge.example,Software,,,126,US,,Public,private,compliance,hris-h,15.44,Competitor,Brightwold,16085.4
+O000079,Griarkmark GmbH,griarkmark.example,Software,,,35,US,,Public,private,reporting,hris-h;warehouse-x,24.7,Missing feature,,16600
+O000080,Brouloft,brouloft.example,Software,,,28,US,,Private,private,operations,bi-k,3.99,Price,,14973.2
+O000081,Firidge,firidge.example,Software,,,12,US,,Series B,private,automation,crm-y;hris-h,3.81,Competitor,Fernbrook,15770
+O000085,Trialtcraft Ltd,trialtcraft.example,Software,,,1280,US,,Private,private,reporting,hris-h;ticketing-t,1.16,Champion left,,48460
+O000087,Quiloft BV,quiloft.example,Hospitality,,,16,US,,Series B,private,operations,crm-y,8.73,No budget,,15272
+O000091,Dystack,dystack.example,Software,,,40,US,,Series B,private,reporting,bi-k;ticketing-t,2.27,No decision,,16600
+O000092,Keisvale,keisvale.example,Hospitality,,,79,US,,Public,private,reporting,bi-k;erp-z,17.88,No budget,Fernbrook,15537.6
+O000093,Trurford,trurford.example,Hospitality,,,168,US,,Series B,private,operations,hris-h;payments-p,26.88,Timing,,17613.84
+O000106,Murkbi Inc,murkbi.example,Consumer goods,,,691,US,,Series B,private,automation,crm-y;hris-h,23.8,Competitor,Vantleigh,54940
+O000109,Mycorn,mycorn.example,Consumer goods,,,533,US,,Series C,private,reporting,crm-y;erp-z;hris-h,15.02,Competitor,Vantleigh,32413.84
+O000111,Heihub,heihub.example,Hospitality,,,44,US,,Private,private,compliance,ticketing-t,22.17,Champion left,,16085.4
+O000113,Waesscos Inc,waesscos.example,Software,,,14,US,,Seed,private,reporting,payments-p;ticketing-t;warehouse-x,25.1,Price,,15454.6
+O000115,Thomark GmbH,thomark.example,Software,,,12,US,,Series C,private,automation,billing-q;hris-h,6.85,Price,,14574.8
+O000119,Jounbase,jounbase.example,Consumer goods,,,1067,US,,Series A,private,analytics,bi-k,27.88,Missing feature,Brightwold,63625.82
+O000123,Gasgreix AG,gasgreix.example,Consumer goods,,,23,US,,Series B,private,automation,hris-h,28.2,No budget,Vantleigh,15388.2
+O000124,Quumtro,quumtro.example,Software,,,10,US,,Series B,private,compliance,crm-y;ticketing-t;warehouse-x,25.55,Timing,Fernbrook,13794.6
+O000126,Quiford,quiford.example,Hospitality,,,172,US,,Seed,private,reporting,erp-z;hris-h,19.31,Missing feature,,23440
+O000127,Zonwell,zonwell.example,Software,,,1067,US,,Series C,private,reporting,crm-y,5.78,No budget,,66640
+O000128,Hyskpoint,hyskpoint.example,Consumer goods,,,2300,US,,Series A,private,analytics,payments-p,10.51,Missing feature,,31877.44
+O000129,Traeridge,traeridge.example,Hospitality,,,66,US,,Series A,private,reporting,billing-q;crm-y;payments-p,7.78,Timing,,15438
+O000136,Nimark Oy,nimark.example,Consumer goods,,,232,US,,Seed,private,operations,billing-q,26.25,Price,,65461.34
+O000140,Zaerford,zaerford.example,Consumer goods,,,19,US,,Series B,private,operations,hris-h;ticketing-t,9.98,Timing,,15637.2
+O000142,Jeirnridge plc,jeirnridge.example,Hospitality,,,12,US,,Series B,private,operations,payments-p,13.68,Timing,,14774
+O000143,Cyngrove,cyngrove.example,Consumer goods,,,1023,US,,Series B,private,automation,billing-q;crm-y;erp-z,4.95,Missing feature,,47217.84
+O000149,Shaevciask,shaevciask.example,Consumer goods,,,36,US,,Series A,private,compliance,crm-y;erp-z,9.36,Timing,Fernbrook,16600
+O000150,Traline,traline.example,Hospitality,,,290,US,,Private,private,compliance,bi-k;ticketing-t,8.12,Timing,,38634.62
+O000153,Cosmark,cosmark.example,Consumer goods,,,86,US,,Private,private,analytics,hris-h;ticketing-t,20.05,Timing,,19190
+O000159,Leilvale LLC,leilvale.example,Consumer goods,,,59,US,,Public,private,analytics,ticketing-t,9.05,No decision,,15454.6
+O000167,Brarbase Ltd,brarbase.example,Consumer goods,,,2784,US,,Series C,private,analytics,ticketing-t,23.08,Champion left,,55028.56
+O000170,Kogate GmbH,kogate.example,Hospitality,,,19,US,,Public,private,analytics,ticketing-t,18.32,Missing feature,,16600
+O000171,Thanline BV,thanline.example,Software,,,2192,US,,Seed,private,operations,bi-k;billing-q,6.18,Champion left,Orrimoor,24327
+O000173,Breirnwind Pty Ltd,breirnwind.example,Software,,,11,US,,Series C,private,compliance,crm-y;hris-h,1.38,Champion left,,15653.8
+O000176,Romwell SA,romwell.example,Hospitality,,,54,US,,Public,private,compliance,billing-q;payments-p;ticketing-t,22.52,Missing feature,,16600
+O000186,Deiltgrove Ltd,deiltgrove.example,Hospitality,,,121,US,,Seed,private,compliance,crm-y,23.21,Price,Brightwold,15454.6
+O000190,Zunfield,zunfield.example,Consumer goods,,,28,US,,Public,private,automation,erp-z,25.78,No budget,Tamberlyn,16625.8
+O000192,Bryford LLC,bryford.example,Consumer goods,,,101,US,,Series C,private,automation,bi-k;billing-q;hris-h,11.86,No budget,,16068.8
+O000196,Caeford,caeford.example,Hospitality,,,2575,US,,Public,private,analytics,billing-q;payments-p,11.42,Missing feature,Fernbrook,24192
+O000201,Thihub Oy,thihub.example,Consumer goods,,,44,US,,Public,private,automation,bi-k;billing-q,10.34,,,16201.6
+O000206,Dernloft,dernloft.example,Consumer goods,,,52,US,,Series A,private,analytics,bi-k;crm-y,10.08,Champion left,,16600
+O000209,Wouscraft,wouscraft.example,Software,,,2444,US,,Series A,private,compliance,billing-q,6.82,Champion left,,51175.88
+O000211,Nustack SA,nustack.example,Consumer goods,,,155,US,,Seed,private,reporting,crm-y;ticketing-t,29.17,Missing feature,,16600
+O000213,Zumgrove,zumgrove.example,Software,,,46,US,,Public,private,reporting,warehouse-x,5.5,Timing,,15504.4
+O000214,Sousscraft plc,sousscraft.example,Consumer goods,,,2025,US,,Series B,private,reporting,crm-y,13.74,Competitor,Vantleigh,40221.44
+O000216,Zystack,zystack.example,Hospitality,,,374,US,,Series C,private,compliance,billing-q;crm-y;erp-z,21.59,Timing,,32484.52
+O000217,Brinze,brinze.example,Hospitality,,,295,US,,Seed,private,operations,warehouse-x,20.65,Timing,,37198.16
+O000218,Kivmere LLC,kivmere.example,Hospitality,,,20,US,,Seed,private,automation,erp-z;hris-h,16.76,Missing feature,,15238.8
+O000219,Promgrove GmbH,promgrove.example,Consumer goods,,,2265,US,,Series A,private,automation,warehouse-x,24.31,No decision,,46512.7
+O000225,Treinvu,treinvu.example,Hospitality,,,75,US,,Series A,private,automation,bi-k;billing-q,9.46,No budget,,14956.6
+O000228,Shournford SA,shournford.example,Consumer goods,,,693,US,,Series A,private,compliance,warehouse-x,3.35,Missing feature,,40907
+O000229,Koustack,koustack.example,Software,,,121,US,,Series C,private,compliance,hris-h,15.98,Missing feature,,14890.2
+O000230,Salmere Inc,salmere.example,Software,,,63,US,,Private,private,automation,hris-h;ticketing-t,19.63,Timing,,15587.4
+O000233,Shuhub,shuhub.example,Consumer goods,,,2712,US,,Public,private,analytics,warehouse-x,20.61,Competitor,Quessant,27972.16

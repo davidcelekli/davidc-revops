@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Jurkmark",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Xan Ciansourn",
+      "email": "xan.ciansourn@jurkmark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Perrin Zathkia",
+      "email": "perrin.zathkia@ombrefield.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "7e7c8655982da064b67997c4ee6170a4bcf9124369694d96be0bd84c76720039",
+    "document.html": "19b6b2c43d420a1b2c0012e6f36d26406106b86d6dd3530b1d5c7564480dff90",
+    "document.pdf": "2301cc10981669dc364939ee594a3efebe4779f34f9a0e84b2c8b336e90cdce5"
+  },
+  "replaced_characters": []
+}

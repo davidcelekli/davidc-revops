@@ -8,7 +8,7 @@
 
 2027-Q2 bookings closed at £818k.
 
-The 2027-Q3 bookings target is £1.59M.
+The 2027-Q3 bookings target is £1.31M.
 
 Open pipeline closing in 2027-Q3 stands at £2.06M.
 

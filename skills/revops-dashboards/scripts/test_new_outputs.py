@@ -125,7 +125,8 @@ class PipelineNew(Base):
         sim = [r for r in rows if "simulated" in r["period"].lower()]
         self.assertEqual(len(sim), 2)
         self.assertIn("not back-tested", sim[0]["period"])
-        self.assertEqual((float(sim[0]["low"]), float(sim[0]["point"]), float(sim[0]["high"])),
+        self.assertEqual((float(sim[0]["commit_or_p10"]), float(sim[0]["model_point_or_p50"]),
+                          float(sim[0]["best_case_or_p90"])),
                          (4237900.0, 4661900.0, 5067000.0))
         self.assertTrue(rows[0]["period"] == "2026-Q4")
         self.assertNotIn("simulated", (rng.get("note") or "").lower().split("methods behind the point estimate")[-1]

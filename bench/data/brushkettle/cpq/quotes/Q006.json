@@ -1,0 +1,62 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "50 Example Road",
+    "billing_contact": "Orin Privthein",
+    "billing_email": "ap@quoskprork.example",
+    "company_number": "CN-73441",
+    "name": "Quoskprork BV",
+    "phone": "555-0174",
+    "po_number": "PO-8094",
+    "registered_address": "59 Example Road",
+    "tax_id": "EX-TAX-629596"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "55",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Quoskprork BV",
+  "signatories": [
+    {
+      "email": "orin.privthein@quoskprork.example",
+      "name": "Orin Privthein",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rhea.trathhaelt@brushkettle.example",
+      "name": "Rhea Trathhaelt",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Quoskprork BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BRUS-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, PT",
+    "seller_legal_name": "Brushkettle Ltd",
+    "seller_name": "Brushkettle",
+    "use_case": "Analytics for Quoskprork BV"
+  }
+}

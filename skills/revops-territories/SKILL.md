@@ -30,7 +30,8 @@ contacts a rep or customer: every move comes out as a proposal file the user app
 | Rep roster (CSV/XLSX) | Recommended | Rep, role, segment, start date, quota, OTE, location, active. Without it: no ramp, quota or capacity. |
 | History (CSV/XLSX) | Optional | One row per closed deal or churn: account ID, outcome (won/lost/churned), amount, cycle days, close date, rep. Without it, the explorer can't test outcomes. |
 | Locks (CSV) | Optional | Account IDs not to move (house, partner-owned, holdouts), in a column named `account_id`, `account` or `id`. A file with no ID column stops the run; IDs that match no account are listed. |
-| Config (JSON) | Optional | Size bands, band width, disruption budget, thresholds, `expected_attainment`, `target`, `rep_attrition_pct` (their own yearly rep attrition; default 0). See `references/method.md` and `templates/config.json`. |
+| Config (JSON) | Optional | Size bands, band width, disruption budget, thresholds, `expected_attainment`, `target`, `rep_attrition_pct` (their own yearly rep attrition; default 0), `currency`, `exclude_house_owners`. See `references/method.md` and `templates/config.json`. |
+| Currency | When the files don't say | `--currency CAD` (ISO code) when no currency column, sign or code on the amounts states it. Ask the user if you can't tell; never assume dollars for a non-US company. |
 
 Column names are matched loosely (`account_owner`, `owner` and `rep` all work). If the account ID
 or owner column can't be found, ask for it by name; don't guess. Header-only templates for every
@@ -82,7 +83,8 @@ p-value, verdict, move or book, only the order of name-sorted lists.
 3. **Run the explorer and a provisional balance:**
    ```bash
    python3 scripts/territories.py --accounts accounts.csv [--reps reps.csv] [--history history.csv] \
-     [--locks locks.csv] [--config config.json] [--target 30000000] [--as-of YYYY-MM-DD] --out territories-report/
+     [--locks locks.csv] [--config config.json] [--target 30000000] [--as-of YYYY-MM-DD] \
+     [--currency CAD] --out territories-report/
    ```
 4. **Have the user confirm the segmentation before balancing.** Show the explorer table and the
    recommended primary and secondary dimensions, with the reason for each in one line ("deal size
@@ -110,6 +112,9 @@ p-value, verdict, move or book, only the order of name-sorted lists.
    - If a group stopped on the disruption budget, say what remains unbalanced and offer a second
      round next quarter instead of raising the budget.
    - Potential from the headcount proxy is an estimate. Say how many accounts use it.
+   - A rep flagged `house_account = likely` (no quota, no roster segment, the largest book in the
+     group, often a CEO or catch-all user) is left out of the peer means and moves by default. Ask
+     who really owns that book before treating it as a rep's.
 6. **Write the rules of engagement** from `references/rules-of-engagement.md`, filled with the
    report's numbers. Leave the choices (leaver option, split credit, multinational rule) as
    decisions for the user.
@@ -140,7 +145,10 @@ Hand back the `territories-report/` folder and a summary in chat:
 5. **Capacity check**: capacity vs target, the gap, quota assigned vs target, and hires by start
    quarter including backfills for the attrition rate the user gives ("no attrition assumed" at
    0). Ask for their trailing rep attrition; never supply a rate. Bridge Group reference numbers
-   are shown as reference only.
+   are shown as reference only. When quotas cover under 0.8x of the target the report leads with
+   "set or raise quotas before hiring" and shows hire counts only as conditional on quotas staying
+   as they are; counts above 3x the current team are marked "not a plan". Lead with the quota
+   point, not the hire count.
 6. **Rules of engagement draft.**
 7. **Recommendations**: at most 3 "this week", the rest "this quarter". Each has what, why (the
    finding), expected effect as a direction or range (never an invented number), owner, effort
@@ -160,6 +168,8 @@ Hand back the `territories-report/` folder and a summary in chat:
 - Every move has a reason, and every large customer that moves gets a handover note.
 - Missing inputs are "not assessed", never guessed. Label every threshold as in
   `references/method.md`, and never present a vendor figure as a benchmark.
+- Amounts are printed in the run's currency (`$`, `€`, `£` as signs, any other as its ISO code:
+  "CAD 545,400"); mixed currencies are printed with no sign and flagged. Quote figures the same way.
 - Keep account and rep data inside the report folder; no uploads without the user's go-ahead.
 - CSV text cells that start with = + - @ or a tab are written with a leading `'`, so a spreadsheet
   can't run an account name as a formula. Numbers are untouched.

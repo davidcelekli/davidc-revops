@@ -1,0 +1,3894 @@
+{
+ "baseline": {
+  "data_fingerprint": "529edc63c2d57792ec14400d0d258a1eb1fd8fce987ae4af3a5a8ccdca806769",
+  "expected_mismatch": [],
+  "fingerprints_match": true,
+  "found": true,
+  "keys_fingerprint": "c33d4f9ceaae21f522e362aca90d721ee3c2ed4b5f82e67f3587671bf96761b9",
+  "sha": "3d53019a51dded873b0bede0c4f05ff1febb2f98+dirty-a65d655f8f8c"
+ },
+ "data_fingerprint": "529edc63c2d57792ec14400d0d258a1eb1fd8fce987ae4af3a5a8ccdca806769",
+ "decoy_fp": {
+  "baseline": 0.0,
+  "baseline_fp": 0,
+  "candidate": 0.0,
+  "candidate_fp": 0,
+  "paired_decoys": 2309
+ },
+ "dropped_cases": [],
+ "failing_cases": [],
+ "jobs": {
+  "call-notes": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 100,
+   "nonzero_exit": 0,
+   "runtime_max_s": 2.955,
+   "runtime_p50_s": 0.956,
+   "skipped": 0
+  },
+  "claim-check": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 100,
+   "nonzero_exit": 25,
+   "runtime_max_s": 1.544,
+   "runtime_p50_s": 0.722,
+   "skipped": 0
+  },
+  "cpq": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 500,
+   "nonzero_exit": 0,
+   "runtime_max_s": 6.504,
+   "runtime_p50_s": 3.014,
+   "skipped": 0
+  },
+  "dashboards": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 300,
+   "nonzero_exit": 0,
+   "runtime_max_s": 1.494,
+   "runtime_p50_s": 0.787,
+   "skipped": 0
+  },
+  "data-audit": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 50,
+   "nonzero_exit": 0,
+   "runtime_max_s": 5.688,
+   "runtime_p50_s": 1.939,
+   "skipped": 0
+  },
+  "deal-desk": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 50,
+   "nonzero_exit": 0,
+   "runtime_max_s": 7.281,
+   "runtime_p50_s": 1.715,
+   "skipped": 0
+  },
+  "deal-journeys": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 50,
+   "nonzero_exit": 0,
+   "runtime_max_s": 6.046,
+   "runtime_p50_s": 2.02,
+   "skipped": 0
+  },
+  "doc-extract": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 394,
+   "nonzero_exit": 50,
+   "runtime_max_s": 4.232,
+   "runtime_p50_s": 1.824,
+   "skipped": 0
+  },
+  "icp-scoring": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 50,
+   "nonzero_exit": 0,
+   "runtime_max_s": 18.114,
+   "runtime_p50_s": 2.394,
+   "skipped": 0
+  },
+  "pipeline-forecast": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 50,
+   "nonzero_exit": 0,
+   "runtime_max_s": 9.115,
+   "runtime_p50_s": 2.84,
+   "skipped": 0
+  },
+  "renewals": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 50,
+   "nonzero_exit": 0,
+   "runtime_max_s": 21.008,
+   "runtime_p50_s": 3.064,
+   "skipped": 0
+  },
+  "territories": {
+   "crash_rate": 0.0,
+   "crashes": 0,
+   "jobs": 50,
+   "nonzero_exit": 0,
+   "runtime_max_s": 39.818,
+   "runtime_p50_s": 7.842,
+   "skipped": 0
+  }
+ },
+ "jobs_total": {
+  "crash_rate": 0.0,
+  "crashes": 0,
+  "jobs": 1744,
+  "runtime_max_s": 39.818,
+  "runtime_p50_s": 1.506
+ },
+ "keys_fingerprint": "c33d4f9ceaae21f522e362aca90d721ee3c2ed4b5f82e67f3587671bf96761b9",
+ "known_gap": [],
+ "overall": {
+  "cases": 14229,
+  "decoy": {
+   "fp": 0,
+   "fp_rate": 0.0,
+   "n": 2309,
+   "pass": 2309
+  },
+  "messy": {
+   "n": 1367,
+   "pass": 1367,
+   "rate": 1.0
+  },
+  "not_ran": 0,
+  "numeric": {
+   "n": 3839,
+   "pass": 3839,
+   "rate": 1.0
+  },
+  "pass_rate": 1.0,
+  "passed": 14229,
+  "recall": {
+   "n": 6264,
+   "pass": 6264,
+   "rate": 1.0
+  },
+  "robust": {
+   "n": 450,
+   "pass": 450,
+   "rate": 1.0
+  }
+ },
+ "pack_sha": "3d53019a51dded873b0bede0c4f05ff1febb2f98+dirty-a65d655f8f8c",
+ "per_skill": {
+  "call-notes": {
+   "cases": 890,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 250,
+    "pass": 250
+   },
+   "messy": {
+    "n": 240,
+    "pass": 240,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   },
+   "pass_rate": 1.0,
+   "passed": 890,
+   "recall": {
+    "n": 400,
+    "pass": 400,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   }
+  },
+  "claim-check": {
+   "cases": 1934,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 480,
+    "pass": 480
+   },
+   "messy": {
+    "n": 25,
+    "pass": 25,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 701,
+    "pass": 701,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 1934,
+   "recall": {
+    "n": 678,
+    "pass": 678,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 50,
+    "pass": 50,
+    "rate": 1.0
+   }
+  },
+  "cpq": {
+   "cases": 600,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 200,
+    "pass": 200
+   },
+   "messy": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 50,
+    "pass": 50,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 600,
+   "recall": {
+    "n": 350,
+    "pass": 350,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   }
+  },
+  "dashboards": {
+   "cases": 438,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": null,
+    "n": 0,
+    "pass": 0
+   },
+   "messy": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   },
+   "pass_rate": 1.0,
+   "passed": 438,
+   "recall": {
+    "n": 138,
+    "pass": 138,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 300,
+    "pass": 300,
+    "rate": 1.0
+   }
+  },
+  "data-audit": {
+   "cases": 524,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 148,
+    "pass": 148
+   },
+   "messy": {
+    "n": 139,
+    "pass": 139,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   },
+   "pass_rate": 1.0,
+   "passed": 524,
+   "recall": {
+    "n": 237,
+    "pass": 237,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   }
+  },
+  "deal-desk": {
+   "cases": 661,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 198,
+    "pass": 198
+   },
+   "messy": {
+    "n": 166,
+    "pass": 166,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   },
+   "pass_rate": 1.0,
+   "passed": 661,
+   "recall": {
+    "n": 297,
+    "pass": 297,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   }
+  },
+  "deal-journeys": {
+   "cases": 4036,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 205,
+    "pass": 205
+   },
+   "messy": {
+    "n": 110,
+    "pass": 110,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 2888,
+    "pass": 2888,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 4036,
+   "recall": {
+    "n": 833,
+    "pass": 833,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   }
+  },
+  "doc-extract": {
+   "cases": 2530,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 200,
+    "pass": 200
+   },
+   "messy": {
+    "n": 223,
+    "pass": 223,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 50,
+    "pass": 50,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 2530,
+   "recall": {
+    "n": 1957,
+    "pass": 1957,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 100,
+    "pass": 100,
+    "rate": 1.0
+   }
+  },
+  "icp-scoring": {
+   "cases": 294,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 100,
+    "pass": 100
+   },
+   "messy": {
+    "n": 48,
+    "pass": 48,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   },
+   "pass_rate": 1.0,
+   "passed": 294,
+   "recall": {
+    "n": 146,
+    "pass": 146,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   }
+  },
+  "pipeline-forecast": {
+   "cases": 1262,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 244,
+    "pass": 244
+   },
+   "messy": {
+    "n": 133,
+    "pass": 133,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 150,
+    "pass": 150,
+    "rate": 1.0
+   },
+   "pass_rate": 1.0,
+   "passed": 1262,
+   "recall": {
+    "n": 735,
+    "pass": 735,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   }
+  },
+  "renewals": {
+   "cases": 599,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 147,
+    "pass": 147
+   },
+   "messy": {
+    "n": 151,
+    "pass": 151,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   },
+   "pass_rate": 1.0,
+   "passed": 599,
+   "recall": {
+    "n": 301,
+    "pass": 301,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   }
+  },
+  "territories": {
+   "cases": 461,
+   "decoy": {
+    "fp": 0,
+    "fp_rate": 0.0,
+    "n": 137,
+    "pass": 137
+   },
+   "messy": {
+    "n": 132,
+    "pass": 132,
+    "rate": 1.0
+   },
+   "not_ran": 0,
+   "numeric": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   },
+   "pass_rate": 1.0,
+   "passed": 461,
+   "recall": {
+    "n": 192,
+    "pass": 192,
+    "rate": 1.0
+   },
+   "robust": {
+    "n": 0,
+    "pass": 0,
+    "rate": null
+   }
+  }
+ },
+ "run_dir": "bench/out/f50b",
+ "run_id": "f50b",
+ "runtime": {
+  "report_wall_s": 1202.722,
+  "run_skills_wall_s": 507.934,
+  "total_s": 1710.656
+ },
+ "schema": "revops-bench.scorecard.v1",
+ "shards": {
+  "call-notes__decoy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "call-notes__decoy__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 100,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 100,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 100,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 100
+  },
+  "call-notes__messy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "call-notes__messy__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 90,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 90,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 90,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 90
+  },
+  "call-notes__recall__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "call-notes__recall__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "call-notes__recall__03": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 100,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 100,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 100,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 100
+  },
+  "claim-check__decoy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "claim-check__decoy__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "claim-check__decoy__03": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "claim-check__decoy__04": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 30,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 30,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 30,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 30
+  },
+  "claim-check__messy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 25,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 25,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 25,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 25
+  },
+  "claim-check__numeric__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "claim-check__numeric__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "claim-check__numeric__03": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "claim-check__numeric__04": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "claim-check__numeric__05": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 101,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 101,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 101,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 101
+  },
+  "claim-check__recall__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "claim-check__recall__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "claim-check__recall__03": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "claim-check__recall__04": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "claim-check__recall__05": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 78,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 78,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 78,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 78
+  },
+  "claim-check__robust__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 50,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 50,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 50,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 50
+  },
+  "cpq__decoy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "cpq__decoy__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 50,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 50,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 50,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 50
+  },
+  "cpq__numeric__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 50,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 50,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 50,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 50
+  },
+  "cpq__recall__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "cpq__recall__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "cpq__recall__03": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 50,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 50,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 50,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 50
+  },
+  "dashboards__recall__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 138,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 138,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 138,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 138
+  },
+  "dashboards__robust__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "dashboards__robust__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "data-audit__decoy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 148,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 148,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 148,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 148
+  },
+  "data-audit__messy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 139,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 139,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 139,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 139
+  },
+  "data-audit__recall__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "data-audit__recall__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 87,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 87,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 87,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 87
+  },
+  "deal-desk__decoy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-desk__decoy__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 48,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 48,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 48,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 48
+  },
+  "deal-desk__messy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-desk__messy__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 16,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 16,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 16,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 16
+  },
+  "deal-desk__recall__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-desk__recall__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 147,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 147,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 147,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 147
+  },
+  "deal-journeys__decoy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__decoy__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 55,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 55,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 55,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 55
+  },
+  "deal-journeys__messy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 110,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 110,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 110,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 110
+  },
+  "deal-journeys__numeric__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__03": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__04": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__05": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__06": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__07": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__08": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__09": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__10": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__11": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__12": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__13": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__14": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__15": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__16": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__17": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__18": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__19": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__numeric__20": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 38,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 38,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 38,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 38
+  },
+  "deal-journeys__recall__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__recall__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__recall__03": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__recall__04": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__recall__05": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "deal-journeys__recall__06": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 83,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 83,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 83,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 83
+  },
+  "doc-extract__decoy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "doc-extract__decoy__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 50,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 50,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 50,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 50
+  },
+  "doc-extract__messy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "doc-extract__messy__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 73,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 73,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 73,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 73
+  },
+  "doc-extract__numeric__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 50,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 50,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 50,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 50
+  },
+  "doc-extract__recall__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "doc-extract__recall__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "doc-extract__recall__03": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "doc-extract__recall__04": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "doc-extract__recall__05": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "doc-extract__recall__06": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "doc-extract__recall__07": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "doc-extract__recall__08": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "doc-extract__recall__09": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "doc-extract__recall__10": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "doc-extract__recall__11": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "doc-extract__recall__12": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "doc-extract__recall__13": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "doc-extract__recall__14": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 7,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 7,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 7,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 7
+  },
+  "doc-extract__robust__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 100,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 100,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 100,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 100
+  },
+  "icp-scoring__decoy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 100,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 100,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 100,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 100
+  },
+  "icp-scoring__messy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 48,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 48,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 48,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 48
+  },
+  "icp-scoring__recall__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 146,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 146,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 146,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 146
+  },
+  "pipeline-forecast__decoy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "pipeline-forecast__decoy__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 94,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 94,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 94,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 94
+  },
+  "pipeline-forecast__messy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 133,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 133,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 133,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 133
+  },
+  "pipeline-forecast__numeric__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "pipeline-forecast__recall__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "pipeline-forecast__recall__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "pipeline-forecast__recall__03": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "pipeline-forecast__recall__04": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "pipeline-forecast__recall__05": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 135,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 135,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 135,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 135
+  },
+  "renewals__decoy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 147,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 147,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 147,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 147
+  },
+  "renewals__messy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "renewals__messy__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 1,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 1,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 1,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 1
+  },
+  "renewals__recall__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "renewals__recall__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "renewals__recall__03": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 1,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 1,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 1,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 1
+  },
+  "territories__decoy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 137,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 137,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 137,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 137
+  },
+  "territories__messy__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 132,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 132,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 132,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 132
+  },
+  "territories__recall__01": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 150,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 150,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 150
+  },
+  "territories__recall__02": {
+   "baseline": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 42,
+    "unscorable": 0
+   },
+   "candidate": {
+    "error": 0,
+    "fail": 0,
+    "missing": 0,
+    "pass": 42,
+    "unscorable": 0
+   },
+   "comparison": {
+    "improved": 0,
+    "paired": 42,
+    "regressed": 0,
+    "unpaired": 0
+   },
+   "total": 42
+  }
+ },
+ "slices": {
+  "crm_style": {
+   "HS": {
+    "cases": 5346,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 853,
+     "pass": 853
+    },
+    "messy": {
+     "n": 505,
+     "pass": 505,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 1468,
+     "pass": 1468,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 5346,
+    "recall": {
+     "n": 2349,
+     "pass": 2349,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 171,
+     "pass": 171,
+     "rate": 1.0
+    }
+   },
+   "SF": {
+    "cases": 5493,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 892,
+     "pass": 892
+    },
+    "messy": {
+     "n": 539,
+     "pass": 539,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 1481,
+     "pass": 1481,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 5493,
+    "recall": {
+     "n": 2410,
+     "pass": 2410,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 171,
+     "pass": 171,
+     "rate": 1.0
+    }
+   },
+   "X": {
+    "cases": 3390,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 564,
+     "pass": 564
+    },
+    "messy": {
+     "n": 323,
+     "pass": 323,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 890,
+     "pass": 890,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 3390,
+    "recall": {
+     "n": 1505,
+     "pass": 1505,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 108,
+     "pass": 108,
+     "rate": 1.0
+    }
+   }
+  },
+  "currency": {
+   "multi": {
+    "cases": 7761,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 1258,
+     "pass": 1258
+    },
+    "messy": {
+     "n": 808,
+     "pass": 808,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 2067,
+     "pass": 2067,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 7761,
+    "recall": {
+     "n": 3385,
+     "pass": 3385,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 243,
+     "pass": 243,
+     "rate": 1.0
+    }
+   },
+   "single": {
+    "cases": 6468,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 1051,
+     "pass": 1051
+    },
+    "messy": {
+     "n": 559,
+     "pass": 559,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 1772,
+     "pass": 1772,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 6468,
+    "recall": {
+     "n": 2879,
+     "pass": 2879,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 207,
+     "pass": 207,
+     "rate": 1.0
+    }
+   }
+  },
+  "era": {
+   "ai_native": {
+    "cases": 3400,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 544,
+     "pass": 544
+    },
+    "messy": {
+     "n": 361,
+     "pass": 361,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 919,
+     "pass": 919,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 3400,
+    "recall": {
+     "n": 1468,
+     "pass": 1468,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 108,
+     "pass": 108,
+     "rate": 1.0
+    }
+   },
+   "legacy": {
+    "cases": 3425,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 557,
+     "pass": 557
+    },
+    "messy": {
+     "n": 342,
+     "pass": 342,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 893,
+     "pass": 893,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 3425,
+    "recall": {
+     "n": 1525,
+     "pass": 1525,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 108,
+     "pass": 108,
+     "rate": 1.0
+    }
+   },
+   "scale_up": {
+    "cases": 7404,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 1208,
+     "pass": 1208
+    },
+    "messy": {
+     "n": 664,
+     "pass": 664,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 2027,
+     "pass": 2027,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 7404,
+    "recall": {
+     "n": 3271,
+     "pass": 3271,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 234,
+     "pass": 234,
+     "rate": 1.0
+    }
+   }
+  },
+  "model": {
+   "hardware_service": {
+    "cases": 560,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 93,
+     "pass": 93
+    },
+    "messy": {
+     "n": 40,
+     "pass": 40,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 149,
+     "pass": 149,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 560,
+    "recall": {
+     "n": 260,
+     "pass": 260,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 18,
+     "pass": 18,
+     "rate": 1.0
+    }
+   },
+   "hybrid": {
+    "cases": 1403,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 232,
+     "pass": 232
+    },
+    "messy": {
+     "n": 160,
+     "pass": 160,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 383,
+     "pass": 383,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 1403,
+    "recall": {
+     "n": 583,
+     "pass": 583,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 45,
+     "pass": 45,
+     "rate": 1.0
+    }
+   },
+   "services": {
+    "cases": 1073,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 172,
+     "pass": 172
+    },
+    "messy": {
+     "n": 87,
+     "pass": 87,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 300,
+     "pass": 300,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 1073,
+    "recall": {
+     "n": 478,
+     "pass": 478,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 36,
+     "pass": 36,
+     "rate": 1.0
+    }
+   },
+   "subscription": {
+    "cases": 6345,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 1009,
+     "pass": 1009
+    },
+    "messy": {
+     "n": 587,
+     "pass": 587,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 1725,
+     "pass": 1725,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 6345,
+    "recall": {
+     "n": 2826,
+     "pass": 2826,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 198,
+     "pass": 198,
+     "rate": 1.0
+    }
+   },
+   "transactional": {
+    "cases": 804,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 145,
+     "pass": 145
+    },
+    "messy": {
+     "n": 60,
+     "pass": 60,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 212,
+     "pass": 212,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 804,
+    "recall": {
+     "n": 360,
+     "pass": 360,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 27,
+     "pass": 27,
+     "rate": 1.0
+    }
+   },
+   "usage": {
+    "cases": 4044,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 658,
+     "pass": 658
+    },
+    "messy": {
+     "n": 433,
+     "pass": 433,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 1070,
+     "pass": 1070,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 4044,
+    "recall": {
+     "n": 1757,
+     "pass": 1757,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 126,
+     "pass": 126,
+     "rate": 1.0
+    }
+   }
+  },
+  "motion": {
+   "hybrid": {
+    "cases": 3987,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 657,
+     "pass": 657
+    },
+    "messy": {
+     "n": 406,
+     "pass": 406,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 1070,
+     "pass": 1070,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 3987,
+    "recall": {
+     "n": 1728,
+     "pass": 1728,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 126,
+     "pass": 126,
+     "rate": 1.0
+    }
+   },
+   "plg": {
+    "cases": 3666,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 600,
+     "pass": 600
+    },
+    "messy": {
+     "n": 375,
+     "pass": 375,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 979,
+     "pass": 979,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 3666,
+    "recall": {
+     "n": 1595,
+     "pass": 1595,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 117,
+     "pass": 117,
+     "rate": 1.0
+    }
+   },
+   "sales_led": {
+    "cases": 6576,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 1052,
+     "pass": 1052
+    },
+    "messy": {
+     "n": 586,
+     "pass": 586,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 1790,
+     "pass": 1790,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 6576,
+    "recall": {
+     "n": 2941,
+     "pass": 2941,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 207,
+     "pass": 207,
+     "rate": 1.0
+    }
+   }
+  },
+  "size_band": {
+   "large": {
+    "cases": 2275,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 380,
+     "pass": 380
+    },
+    "messy": {
+     "n": 190,
+     "pass": 190,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 603,
+     "pass": 603,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 2275,
+    "recall": {
+     "n": 1030,
+     "pass": 1030,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 72,
+     "pass": 72,
+     "rate": 1.0
+    }
+   },
+   "mega": {
+    "cases": 1181,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 188,
+     "pass": 188
+    },
+    "messy": {
+     "n": 154,
+     "pass": 154,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 291,
+     "pass": 291,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 1181,
+    "recall": {
+     "n": 512,
+     "pass": 512,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 36,
+     "pass": 36,
+     "rate": 1.0
+    }
+   },
+   "micro": {
+    "cases": 1420,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 216,
+     "pass": 216
+    },
+    "messy": {
+     "n": 115,
+     "pass": 115,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 397,
+     "pass": 397,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 1420,
+    "recall": {
+     "n": 647,
+     "pass": 647,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 45,
+     "pass": 45,
+     "rate": 1.0
+    }
+   },
+   "mid": {
+    "cases": 5719,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 930,
+     "pass": 930
+    },
+    "messy": {
+     "n": 547,
+     "pass": 547,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 1566,
+     "pass": 1566,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 5719,
+    "recall": {
+     "n": 2496,
+     "pass": 2496,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 180,
+     "pass": 180,
+     "rate": 1.0
+    }
+   },
+   "small": {
+    "cases": 3634,
+    "decoy": {
+     "fp": 0,
+     "fp_rate": 0.0,
+     "n": 595,
+     "pass": 595
+    },
+    "messy": {
+     "n": 361,
+     "pass": 361,
+     "rate": 1.0
+    },
+    "not_ran": 0,
+    "numeric": {
+     "n": 982,
+     "pass": 982,
+     "rate": 1.0
+    },
+    "pass_rate": 1.0,
+    "passed": 3634,
+    "recall": {
+     "n": 1579,
+     "pass": 1579,
+     "rate": 1.0
+    },
+    "robust": {
+     "n": 117,
+     "pass": 117,
+     "rate": 1.0
+    }
+   }
+  }
+ },
+ "totals": {
+  "candidate_error": 0,
+  "candidate_missing": 0,
+  "candidate_unscorable": 0,
+  "improved": 0,
+  "paired": 14229,
+  "regressed": 0,
+  "unpaired": 0
+ }
+}

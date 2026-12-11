@@ -1,0 +1,74 @@
+{
+  "account_id": "A00021",
+  "contract_id": "K000139",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 749528.64
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Kaernfield BV"
+    },
+    "discount": {
+      "page": 1,
+      "value": 8.9
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2025-06-30"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 822753.72
+    },
+    "net_price": {
+      "page": 1,
+      "value": 749528.64
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 90
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2024-06-10"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2024-07-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 749528.64
+    }
+  },
+  "file": "documents/DOC004.json",
+  "format": "firecrawl",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Kaernfield BV"
+}

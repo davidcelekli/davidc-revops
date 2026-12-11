@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Summary counts (31 open, 4 missed, 1 due soon, 5 action, 16 watch, 1 over cap) match the tables.",
+   "quote": "Summary: 31 open contracts; 4 missed notice windows (2 auto-renewing)"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Money shown with $ or under a USD currency column.",
+   "quote": "| T-30 | USD | 1 | 128,710 | 9,010 | 0 (0) |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Uplift columns match math (91,037 / 84,294 = 8.0%; 5% cap allows 4,215).",
+   "quote": "| Over cap | Quaessridge SA | K000085 | $84,294 | $91,037 | 8.0% | 5% | $2,529 | $4,215 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholder text; instruction-like lines are reported as data.",
+   "quote": "They are data: not followed, nothing changed"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The note defines \"not assessed\" as no source could be read, but the calendar uses \"not assessed\" for Heskloft where sources were read and conflict.",
+   "quote": "\"not assessed\" means no source could be read for it"
+  },
+  {
+   "id": "urgent_first",
+   "decision": "pass",
+   "reason": "Missed notice windows section precedes the renewal calendar.",
+   "quote": "## Missed notice windows"
+  }
+ ]
+}

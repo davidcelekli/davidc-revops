@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CORB-Q004",
+      "quote_sha256": "03c1ebea7e29c103db78e7a98d0966761e93cdd128074ee5236effb1e65bc0e7",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Mael Shotreisk",
+          "email": "mael.shotreisk@remridge.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dov Brouxjox",
+          "email": "dov.brouxjox@corbelite.example"
+        }
+      ],
+      "document_sha256": "9b51adf75433378c2c790089dfd49652ee6bfafb22c89fb537371f48c3950cb6",
+      "manifest_sha256": "00effd2f07ad43285155e500d613e83f40343dd3ab1f40d91aa923d096457ecb",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "5b4bbf78ee0a30370f801f131b9d56168a8954cadf6e41937375b2365addea1f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Mael Shotreisk",
+      "email": "mael.shotreisk@remridge.example",
+      "signature_text": "Mael Shotreisk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "9b51adf75433378c2c790089dfd49652ee6bfafb22c89fb537371f48c3950cb6",
+      "manifest_sha256": "00effd2f07ad43285155e500d613e83f40343dd3ab1f40d91aa923d096457ecb",
+      "prev_hash": "5b4bbf78ee0a30370f801f131b9d56168a8954cadf6e41937375b2365addea1f",
+      "hash": "a513820af63e0a6c35dc56d62ce2276a81f38622e72a95c82dcf5fc075cdd211"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dov Brouxjox",
+      "email": "dov.brouxjox@corbelite.example",
+      "signature_text": "Dov Brouxjox",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9b51adf75433378c2c790089dfd49652ee6bfafb22c89fb537371f48c3950cb6",
+      "manifest_sha256": "00effd2f07ad43285155e500d613e83f40343dd3ab1f40d91aa923d096457ecb",
+      "prev_hash": "a513820af63e0a6c35dc56d62ce2276a81f38622e72a95c82dcf5fc075cdd211",
+      "hash": "372e283df2eb870db7f27fe8ec57989a899cd1a4cc7b099a76352106ebf10914"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9b51adf75433378c2c790089dfd49652ee6bfafb22c89fb537371f48c3950cb6",
+      "manifest_sha256": "00effd2f07ad43285155e500d613e83f40343dd3ab1f40d91aa923d096457ecb",
+      "prev_hash": "372e283df2eb870db7f27fe8ec57989a899cd1a4cc7b099a76352106ebf10914",
+      "hash": "c8971e8cec10b48ee9232dd9cd25a5517180fd2ee02f7f357ec469299fd9f97a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "20ec1d83727442a00f0fb8f1f560581965fbbcace57180d96581c2401c276879",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9b51adf75433378c2c790089dfd49652ee6bfafb22c89fb537371f48c3950cb6",
+      "manifest_sha256": "00effd2f07ad43285155e500d613e83f40343dd3ab1f40d91aa923d096457ecb",
+      "prev_hash": "c8971e8cec10b48ee9232dd9cd25a5517180fd2ee02f7f357ec469299fd9f97a",
+      "hash": "e9714226e12f795712eea4e4bb77076f61025e72cb1aebc6184593bc1537663a"
+    }
+  ]
+}

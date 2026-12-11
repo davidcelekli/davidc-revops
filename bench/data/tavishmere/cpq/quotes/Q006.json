@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "56 Example Road",
+    "billing_contact": "Tamsin Balstork",
+    "billing_email": "ap@hiastath.example",
+    "company_number": "CN-98866",
+    "name": "Hiastath LLC",
+    "phone": "555-0187",
+    "po_number": "PO-7270",
+    "registered_address": "5 Example Road",
+    "tax_id": "EX-TAX-463784"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "28",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Hiastath LLC",
+  "signatories": [
+    {
+      "email": "tamsin.balstork@hiastath.example",
+      "name": "Tamsin Balstork",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "milo.steltpruss@tavishmere.example",
+      "name": "Milo Steltpruss",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Hiastath LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TAVI-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tavishmere Pay Inc.",
+    "seller_name": "Tavishmere Pay",
+    "use_case": "Analytics for Hiastath LLC"
+  }
+}

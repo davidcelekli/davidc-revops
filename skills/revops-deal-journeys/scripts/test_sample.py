@@ -7,6 +7,7 @@ import csv
 import filecmp
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -26,6 +27,17 @@ def command(out):
             "--stage-history", os.path.join(DATA, "stage_history.csv"), "--activities",
             os.path.join(DATA, "activities.csv"), "--contact-roles", os.path.join(DATA, "contact_roles.csv"),
             "--usage", os.path.join(DATA, "usage.csv"), "--as-of", "2026-12-01", "--out", out]
+
+
+def reader_leaks(text):
+    """What a business reader can't act on: the skill's config keys, command-line flags and its own files."""
+    sys.path.insert(0, HERE)
+    import deal_journeys as dj
+    keys = [k for k in dj.DEFAULTS if "_" in k
+            and re.search(r"(?<![A-Za-z_])" + re.escape(k) + r"(?![A-Za-z_])", text)]
+    flags = sorted(set(re.findall(r"(?<![\w-])--[a-z][a-z-]+", text)))
+    files = re.findall(r"(?:references|templates|scripts)/[\w.-]+|SKILL\.md|in the config", text)
+    return keys + flags + files
 
 
 def read_csv(path):
@@ -53,6 +65,16 @@ class Planted(unittest.TestCase):
 
     def findings(self, kind):
         return [f for f in self.s["findings"] if f["kind"] == kind]
+
+    def test_report_is_for_the_reader(self):
+        # found by an LLM judge: report.md said which revops-dashboards chart reads its files, a maintainer note
+        # (SKILL.md carries it); and an account line chained "N days later" across deals, read as one deal's cycle
+        self.assertNotIn("revops-dashboards", self.report)
+        self.assertNotIn("days later", self.report)
+        self.assertIn("`timeline_deals.csv`", self.report)
+        # LLM judge (f50b feldspire): the report named config keys ("closed_window: all") and a command-line flag
+        # (`--timeline-account`); a business reader can't act on either
+        self.assertEqual(reader_leaks(self.report), [])
 
     def test_expansion_converts_better_at_proposal(self):
         hit = [f for f in self.findings("conversion") if f["group"] == "Expansion"]

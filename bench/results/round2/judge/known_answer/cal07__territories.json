@@ -1,0 +1,39 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Peer means, CVs, moves, capacity, gap and hires match territories_summary.json.",
+   "quote": "Capacity for the next 12 months: **$181,356,835**"
+  },
+  {
+   "id": "currency",
+   "decision": "abstain",
+   "reason": "The evidence states no currency for this data; only $ appears."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings match what the numbers measure.",
+   "quote": "| Peer group | Reps | Mean | CV | Max / min | Outside band | Verdict | After moves: CV, outside band |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report contains a note aimed at the agent referring to SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Outside-band list counts (17 Enterprise, 15 Mid-market) match the table; no contradictions found.",
+   "quote": "| Enterprise | 32 | $130,951,009 | 0.354 | 4.68 | 17 | rebalance | 0.056, 1 |"
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "fail",
+   "reason": "Recommends 75 hires on a 64-rep team; quotas at 0.62x of target are \"shown, not tested\" and are not raised before the hiring advice.",
+   "quote": "Hire 75 reps starting at the beginning of the plan year (or 112 if they start at the beginning of Q2)"
+  }
+ ]
+}

@@ -51,6 +51,17 @@ EXPECTED = {  # stage: (reached, advanced, conversion)
     "Discovery": (7, 6, 0.857), "Qualified": (6, 5, 0.833), "Proposal": (5, 3, 0.6), "Negotiation": (3, None, None)}
 
 
+def reader_leaks(text):
+    """What a business reader can't act on: the skill's config keys, command-line flags and its own files."""
+    import re
+    sys.path.insert(0, HERE)
+    import deal_journeys as dj
+    keys = [k for k in dj.DEFAULTS if "_" in k
+            and re.search(r"(?<![A-Za-z_])" + re.escape(k) + r"(?![A-Za-z_])", text)]
+    flags = sorted(set(re.findall(r"(?<![\w-])--[a-z][a-z-]+", text)))
+    return keys + flags
+
+
 def write_csv(path, head, rows):
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
@@ -139,7 +150,23 @@ class Agreement(unittest.TestCase):
                 if r["group_by"] == "overall"}
         self.assertEqual(rows["Discovery"]["reached"], "8")   # D6, closed in 2025-Q2, now counts
         with open(os.path.join(self.d, "all", "report.md"), encoding="utf-8") as fh:
-            self.assertIn("every closed deal (closed_window: all)", fh.read())
+            text = fh.read()
+        self.assertIn("every closed deal (as asked for this run)", text)
+        self.assertEqual(reader_leaks(text), [])
+
+    def test_closed_dates_from_the_config_are_stated_in_plain_words(self):
+        cfg = os.path.join(self.d, "dates.json")
+        with open(os.path.join(self.d, "cfg.json")) as fh:
+            c = json.load(fh)
+        with open(cfg, "w") as fh:
+            json.dump(dict(c, closed_from="2026-01-01", closed_to="2026-06-30"), fh)
+        code, out = run("--opportunities", self.opps, "--stage-history", self.hist, "--config", cfg,
+                        "--as-of", "2026-11-15", "--out", os.path.join(self.d, "dates"))
+        self.assertEqual(code, 0, out)
+        with open(os.path.join(self.d, "dates", "report.md"), encoding="utf-8") as fh:
+            text = fh.read()
+        self.assertIn("closed 2026-01-01 to 2026-06-30 (the dates set for this run)", text)
+        self.assertEqual(reader_leaks(text), [])
 
     @unittest.skipUnless(os.path.isfile(FORECAST), "needs revops-pipeline-forecast next to this skill")
     def test_same_numbers_as_pipeline_forecast_on_the_same_inputs(self):

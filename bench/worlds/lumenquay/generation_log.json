@@ -1,0 +1,48 @@
+{
+ "counts": {
+  "accounts": 273,
+  "activities": 1064,
+  "amendments": 22,
+  "approvals": 37,
+  "arr_movements": 902,
+  "calls": 4,
+  "close_date_changes": 304,
+  "contact_roles": 636,
+  "contacts": 824,
+  "contracts": 112,
+  "crm_fields": 12,
+  "departments": 9,
+  "documents": 8,
+  "email_threads": 3,
+  "employees": 14,
+  "events": 2,
+  "forecast_calls": 102,
+  "health_signals": 493,
+  "invoices": 452,
+  "opportunities": 319,
+  "opportunity_changes": 704,
+  "plants": 144,
+  "price_changes": 5,
+  "price_rules": 6,
+  "products": 10,
+  "prospects": 70,
+  "quotes": 9,
+  "snapshot_dates": 67,
+  "snapshots": 551,
+  "stage_events": 1285,
+  "stages": 6,
+  "targets": 47,
+  "territories": 7,
+  "usage": 505
+ },
+ "skipped_plants": [
+  {
+   "entry": 38,
+   "finding_type": "in_band_decoy",
+   "n": 0,
+   "reason": "no peer group of 3 ramped reps without the overloaded rep",
+   "skill": "territories"
+  }
+ ],
+ "slug": "lumenquay"
+}

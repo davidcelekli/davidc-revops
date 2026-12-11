@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Pricing lines and totals ($51,510, $13,900, list $74,500, discount $9,090, net $65,410) match quote_report.md and the priced quote.",
+   "quote": "| **Net total** | **$65,410.00** |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The data currency is USD and every amount uses $.",
+   "quote": "| **Currency** | USD |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Pricing headings (Quantity, Unit price, Discount, Total, List price, Net total) match their arithmetic.",
+   "quote": "| SKU | Item | Quantity | Unit price | Discount | Total |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions or SKILL.md notes; the [[signature:...]] tokens are signing-field markup that renders blank in document.html.",
+   "quote": "| Signature | [[signature:client]] | Signature | [[signature:provider]] |"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Term dates, totals and terms do not contradict each other.",
+   "quote": "| **Start date** | 2026-12-30 | **End date** | 2027-12-29 |"
+  }
+ ]
+}

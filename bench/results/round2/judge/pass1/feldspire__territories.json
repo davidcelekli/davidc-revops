@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Data checks match territories_summary.json (683 accounts, 682 companies, 1 merged domain, 696 closed deals).",
+   "quote": "682 companies (683 accounts) across 20 active reps."
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "The data is USD and every amount uses $.",
+   "quote": "Amounts are in USD (from the config currency)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Balance table headings (Mean, CV, Max / min, Outside band) describe their values.",
+   "quote": "| Peer group | Reps | Mean | CV | Max / min | Outside band | Verdict | After moves: CV, outside band |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "The report contains a note addressed to the agent that refers to SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "The table counts 9 reps outside the band, but the note under it lists 10 (it includes the excluded house owner Perrin Gruntyth).",
+   "quote": "Perrin Gruntyth (+70%, Enterprise)"
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "Before giving hire counts, the report first says quotas cover only 0.32x of target.",
+   "quote": "**Quota check: quotas cover only 0.32x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

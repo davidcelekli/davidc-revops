@@ -1,6 +1,6 @@
 # ICP and prospect scoring report
 
-*Generated from your files. Website and pricing-page comparison: see the section the agent adds below.*
+*Generated from your files.*
 
 ## Data check
 
@@ -15,7 +15,8 @@
 - Customers: 110 active, 30 churned. Lost deals: 110.
 - Best customers: top 44 active customers (40% [pack default]) by **NRR**, ties broken by ARR, then shorter sales cycle.
 - Lost and churn reasons by group: churn:not_fit 17, churn:partial_fit 8, churn:situational 3, churn:unknown 2, lost:not_fit 17, lost:partial_fit 24, lost:situational 50, lost:unknown 19.
-- Reasons not in the reason map, treated as unknown (weight 0.2 [pack default]): "Other" (8). To fix: add a row for each to `reason-map.csv` with its group and re-run.
+- Reasons not in the reason map, treated as unknown (weight 0.2 [pack default]): "Other" (8). To fix: give each one a group in your reason map, then score again.
+- No currency stated (no currency column, currency sign or currency given for the run): amounts are shown with $.
 - 140 won deals, at or above the 30 won deals [vendor: Clay] needed to trust the weights.
 
 ## The ICP: attributes that separate good from poor fits
@@ -30,7 +31,7 @@ Kept: IV of at least 0.1 [convention], in at least 40% of records [pack default]
 | uses Stripe | 1.48 | yes (5.1x) | no (2.8x) |
 | company type | 1.45 | AI-native (2.7x), Digital-native (1.6x) | Legacy-industrial (27.7x), Traditional (3.4x) |
 
-Very strong separators (IV above 0.5 [convention]): employees, GTM share of headcount, funding stage, uses Stripe, company type. Before trusting them, check the field was known before the sale and isn't filled in afterwards (for example a field set during onboarding). To drop one, add it to `drop_attributes` in the config and re-run.
+Very strong separators (IV above 0.5 [convention]): employees, GTM share of headcount, funding stage, uses Stripe, company type. Before trusting them, check the field was known before the sale and isn't filled in afterwards (for example a field set during onboarding). If one is filled in after the sale, leave it out of the model and score again.
 
 Ratios read as "N times more common among good-fit (or poor-fit) accounts".
 Lost and churned records are weighted by reason group [pack default]: not fit 1.0, partial fit 0.5, unknown 0.2, situational 0.0. Losses to a competitor or on timing carry no fit penalty, and a loss to a competitor adds +0.3 [pack default] as a mild good-fit signal.
@@ -44,13 +45,13 @@ Cutoffs: Tier 1 at 70 [pack default], Tier 2 at 50 [pack default]. A score of 50
 - Tier 3: 91
 - Enrich first: 46
 - Check record (free-mail domain: 6): the domain is on the free-mail list [pack default], so the record can't be matched to a company. Not tiered, routed or enriched.
-- Excluded: 0 (Competitor: excluded: 0, no `competitor_domains` set; the rest by your `exclude` rules). Domains are compared without scheme, www., path or case.
+- Excluded: 0 (Competitor: excluded: 0, no competitor domains listed; the rest by your exclusion rules). Domains are compared without scheme, www., path or case.
 - Tier 1-2 share of tiered prospects: 39% (expected 15-35% [vendor: MadKudu] for a useful list).
 - Suggested cutoffs: Tier 1 >= 76.2, Tier 2 >= 65.4 (aimed at Tier 1 near 12% and Tier 1-2 near 30% [pack default]).
 
 ## Backtest (5-fold: attributes were chosen and weighted inside each fold, so each record is scored by a model that never saw it)
 
-| Tier | Records | Win rate (all) | Win rate (fit losses only) | Retention | Lost or churned for fit |
+| Tier | Records | Win rate (all) | Win rate (excl. situational losses) | Retention | Lost or churned for fit |
 |---|---|---|---|---|---|
 | Tier 1 | 90 | 52% | 100% | 98% | 1% |
 | Tier 2 | 24 | 75% | 95% | 89% | 8% |
@@ -58,13 +59,13 @@ Cutoffs: Tier 1 at 70 [pack default], Tier 2 at 50 [pack default]. A score of 50
 
 Tests [pack default]: Tier 1 and Tier 3 each need at least 20 records; retention must be at least 10 points higher in Tier 1 than in Tier 3, and beat the same model fitted on 5 shuffled copies of the outcomes; fit failures must fall by at least 5 points.
 
-- Retention, Tier 1 minus Tier 3: +34 points; on shuffled outcomes: -, -23, -, -, - points. Retention rises with each tier: yes.
-- Fit failures fall with each tier: yes (+22 points).
+- Retention, Tier 1 minus Tier 3: +34 points; on shuffled outcomes: -, -23, -, -, - points. Rises by the margin and beats shuffled outcomes: yes.
+- Fit failures fall from Tier 3 to Tier 1 by the margin: yes (+22 points).
 - Best customers landing in Tier 1-2: 100% (flag under 60% [pack default], after MadKudu's recall scale [vendor]). All won deals: 46%.
-- Win rate, counting only fit-related losses, rises with each tier: yes.
-- Raw win rate is shown for completeness. Deals lost to a competitor or on timing are often good fits, so raw win rate is a weak test of fit. Here it does not rise by tier, which is expected when many good-fit deals are lost to competitors.
+- Win rate, leaving out situational losses (competitor, timing), Tier 1 minus Tier 3: +44 points, at least the 10-point margin [pack default].
+- Raw win rate is shown for completeness. Deals lost to a competitor or on timing are often good fits, so raw win rate is a weak test of fit. Here it does not rise from Tier 3 to Tier 1, which is expected when many good-fit deals are lost to competitors.
 - Median sales cycle of won deals by tier: Tier 1 43 days, Tier 2 45.5 days, Tier 3 93 days. Descriptive only, not part of the pass test.
-- Median won deal size by tier: Tier 1 54,000, Tier 2 45,000, Tier 3 14,400. Descriptive only, not part of the pass test.
+- Median won deal size by tier: Tier 1 $54,000, Tier 2 $45,000, Tier 3 $14,400. Descriptive only, not part of the pass test.
 
 95% Wilson intervals (n, interval; under 30 records is a small sample [pack default]):
 
@@ -75,7 +76,7 @@ Tests [pack default]: Tier 1 and Tier 3 each need at least 20 records; retention
 | Tier 3 | 55% (n=136, 47%-63%) | 64% (n=75, 53%-74%) | 23% (n=136, 16%-30%) |
 
 - **Backtest: passed.**
-- Check for look-ahead: firmographics should be as they were when each deal was signed. If your export has today's values (e.g. headcount after years of growth), say so in the report.
+- Check for look-ahead: firmographics should be as they were when each deal was signed. Today's values (e.g. headcount after years of growth) make the backtest look better than the model is.
 
 ## Enrichment plan
 
@@ -113,8 +114,6 @@ For each competitor, industry and employee band: a reason's share of the segment
 | size_band = 200-999 | Champion left | 13 of 65 (20%) | 0 of 45 (0%) | +20 points |
 
 ## Recommendation candidates
-
-The agent turns these into the final recommendations (see SKILL.md).
 
 - **this week:** Work the 17 Tier 1 prospects first (at the suggested Tier 1 cutoff of 76.2). Why: they match your best customers on employees = 200-999, GTM share of headcount = over 20%, funding stage = Series C+. Measure: meetings and pipeline from Tier 1 vs other tiers over the next 60 days. Owner: sales leader. Effort: S.
 - **this quarter:** Qualify harder (or stop prospecting) where: employees = 50-199; GTM share of headcount = under 10%; funding stage = Series A **(decision for you)**. Why: these values are far more common among accounts lost or churned for fit reasons (WoE below -0.7 [pack default]). Measure: share of new pipeline in these groups; their churn rate. Owner: RevOps. Effort: S.

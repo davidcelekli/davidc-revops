@@ -2,6 +2,7 @@
 """--from-skill presets, run on the pack's real example folders (examples/<skill>/)."""
 
 import io
+import csv
 import json
 import os
 import shutil
@@ -30,6 +31,12 @@ def load(path):
 def save(path, obj):
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(obj, fh)
+
+
+def bd_models(html):
+    import re
+    m = re.search(r'<script type="application/json" id="dash-data">(.*?)</script>', html, re.S)
+    return json.loads(m.group(1))["widgets"]
 
 
 def have(kind):
@@ -121,6 +128,73 @@ class Pipeline(Base):
         self.assertIn("decision-maker", na["text"])
         self.assertIn("Not assessed", html)
 
+    def pipeline_copy(self, summary=None, losses=None):
+        folder = os.path.join(self.dir, "pf")
+        shutil.copytree(os.path.join(EXAMPLES, FOLDERS["pipeline"]), folder)
+        if summary:
+            path = os.path.join(folder, "pipeline_summary.json")
+            s = load(path)
+            summary(s)
+            save(path, s)
+        if losses:
+            with open(os.path.join(folder, "losses_by_reason.csv"), "w", newline="", encoding="utf-8") as fh:
+                w = csv.writer(fh)
+                w.writerow(["group_by", "group", "reason", "competitor", "lost_count", "lost_amount", "share_text"])
+                w.writerows(losses)
+        return folder
+
+    def test_forecast_range_columns_say_what_they_are(self):
+        # LLM judge (f50b feldspire, brindlemoor): the table said Low/Point/High, but low and high are the reps'
+        # commit and best case and the point is the model's median, so "Low" sat above "Point" (and "High" below)
+        with open(os.path.join(EXAMPLES, FOLDERS["pipeline"], "forecast.csv"), encoding="utf-8") as fh:
+            f = {r["method"]: float(r["amount"]) for r in csv.DictReader(fh) if r["period"] == "2026-Q4"}
+        self.assertGreater(f["range low (commit)"], f["point estimate"])   # the example has the case
+        spec, _, html = self.preset("pipeline")
+        w = self.widget(spec, "forecast-range")
+        model = next(m for m in bd_models(html) if m["id"] == "forecast-range")
+        labels = [c["label"] for c in model["table"]]
+        self.assertEqual(labels[1:4], ["Commit or P10", "Model point or P50", "Best case or P90"])
+        self.assertNotIn("Low", labels)
+        self.assertNotIn("High", labels)
+        self.assertEqual((model["opts"]["low_label"], model["opts"]["high_label"]), ("Commit or P10", "Best case or P90"))
+        with open(os.path.join(self.dir, "pipeline", w["data"]), encoding="utf-8") as fh:
+            self.assertEqual(next(csv.reader(fh)),
+                             ["period", "commit_or_p10", "model_point_or_p50", "best_case_or_p90", "target"])
+
+    def test_time_to_win_heading_rounds_like_its_table(self):
+        # LLM judge (f50b brindlemoor): a won-only median of 70.5 days read 70 in the heading and 71 in the table
+        folder = self.pipeline_copy(summary=lambda s: s["time_to_win"].update(won_only_median=70.5, median=74.5))
+        spec, _, _ = self.preset("pipeline", folder)
+        w = self.widget(spec, "time-to-win")
+        self.assertIn("take 75 days or more", w["title"])
+        self.assertIn("won deals alone say 71", w["title"])
+        with open(os.path.join(self.dir, "pipeline", w["data"]), encoding="utf-8") as fh:
+            days = {r["measure"]: r["days"] for r in csv.DictReader(fh)}
+        self.assertEqual(bd.fmt.format_value(float(days["Won only, median"]), w["format"]), "71")
+
+    def test_win_rate_and_losses_state_their_windows(self):
+        # LLM judge (f50b lindqvarr): the win-rate tile said 536 closed deals and the losses chart 1,085 lost
+        # deals, with no window on either
+        folder = self.pipeline_copy(losses=[["all", "all", "Price", "", 30, 300000, "30 of 50"],
+                                            ["all", "all", "Timing", "", 20, 100000, "20 of 50"]])
+        s = load(os.path.join(folder, "pipeline_summary.json"))
+        spec, _, html = self.preset("pipeline", folder)
+        kpi = next(w for w in spec["widgets"] if w["type"] == "kpi" and w.get("where") == {"metric": "win_rate"})
+        n, (a, b) = s["history"]["closed_in_window"], (s["history"]["window"][0], s["history"]["window"][-1])
+        self.assertEqual(kpi["period"], f"{n} deals closed {a} to {b}")
+        losses = self.widget(spec, "losses-by-reason")
+        self.assertIn(f"every deal lost up to {s['as_of']}, whatever its close date", losses["subtitle"])
+        self.assertIn(f"the win rate counts only deals closed {a} to {b}", losses["subtitle"])
+
+    def test_fiscal_quarters_are_named_fiscal(self):
+        # lindqvarr's fiscal year starts in July: "2026-Q2 to 2027-Q1" ends before its as-of of 2026-11-30 only
+        # when read as fiscal quarters
+        def fiscal(s):
+            s["fiscal_year_start_month"] = 7
+        spec, _, _ = self.preset("pipeline", self.pipeline_copy(summary=fiscal))
+        kpi = next(w for w in spec["widgets"] if w["type"] == "kpi" and w.get("where") == {"metric": "win_rate"})
+        self.assertRegex(kpi["period"], r"^\d+ deals closed in fiscal \d{4}-Q\d to \d{4}-Q\d$")
+
 
 @unittest.skipUnless(have("deal_desk"), "deal desk example missing")
 class DealDesk(Base):
@@ -204,6 +278,23 @@ class DealJourneys(Base):
         self.assertLessEqual(len(accounts), presets.JOURNEY_MAX_ACCOUNTS)
         self.assertIn("richest", self.widget(spec, "journey")["subtitle"])
 
+    def test_journey_card_reads_the_per_deal_file(self):
+        if not os.path.isfile(os.path.join(EXAMPLES, "deal-journeys", "timeline_deals.csv")):
+            self.skipTest("deal journeys example has no timeline_deals.csv")
+        spec, _, _ = self.preset("deal_journeys")
+        self.assertEqual(self.widget(spec, "journey")["deals"], "data/timeline_deals.csv")
+        data = os.path.join(self.dir, "deal_journeys", "data")
+        with open(os.path.join(data, "timeline_touchpoints.csv"), encoding="utf-8") as fh:
+            kept = {r["account"] for r in csv.DictReader(fh)}
+        with open(os.path.join(data, "timeline_deals.csv"), encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        self.assertTrue(rows)
+        self.assertLessEqual({r["account"] for r in rows}, kept)   # trimmed with the touchpoints
+        # the built page carries the per-deal gap for a milestone whose gap spans two deals
+        _, _, html = self.preset("deal_journeys")
+        exp = next(r for r in rows if r["account"] == "ACC-Story-Halvard" and r["type"] == "Expansion")
+        self.assertIn(f"{exp['opportunity_id']} took {exp['days_created_to_close']} days from its opening", html)
+
 
 @unittest.skipUnless(have("icp"), "ICP example missing")
 class Icp(Base):
@@ -244,6 +335,28 @@ class DataAudit(Base):
         self.assertIn(f"{us['records']} fields", dim["so_what"])
         issues = self.widget(spec, "top-issues")
         self.assertIn("stage design", issues["note"])
+
+    def test_a_score_with_a_failing_record_never_reads_100(self):
+        # the brief's rule for the audit report, kept on the dashboard: the summary's 3-decimal score of 1.0 for
+        # 1 failing record of 5,000 drew 100.0% next to "Failing: 1"; shares now come from the counts
+        folder = os.path.join(self.dir, "da")
+        shutil.copytree(os.path.join(EXAMPLES, FOLDERS["data_audit"]), folder)
+        path = os.path.join(folder, "audit_summary.json")
+        s = load(path)
+        s["scores"]["dimensions"]["uniqueness"].update(score=1.0, records=5000, failing=1)
+        s["scores"]["dimensions"]["validity"].update(score=0.995, records=1336, failing=7)
+        s["scores"]["overall"].update(score=1.0, records=5000, clean=4999)
+        save(path, s)
+        spec, _, _ = self.preset("data_audit", folder)
+        with open(os.path.join(self.dir, "data_audit", self.widget(spec, "dimension-scores")["data"]),
+                  encoding="utf-8") as fh:
+            pct = {r["dimension"]: r["score_pct"] for r in csv.DictReader(fh)}
+        self.assertEqual(pct["Uniqueness"], "99.9")
+        self.assertEqual(pct["Validity"], "99.5")       # 1329 / 1336 = 99.48%, rounded once
+        with open(os.path.join(self.dir, "data_audit", "data", "kpis.csv"), encoding="utf-8") as fh:
+            kpi = {r["metric"]: r["value"] for r in csv.DictReader(fh)}
+        self.assertEqual(kpi["overall"], "99.9")
+        self.assertIn("4999 of 5000 records (99.9%) pass every check", spec["takeaways"][0])
 
     def test_unscored_dimension_is_not_assessed(self):
         spec, _, _ = self.preset("data_audit")
@@ -392,7 +505,8 @@ class KpiRows(Base):
         spec, _, html = self.preset("pipeline")
         b = self.opts(spec, "pipeline", "bookings")
         self.assertEqual((b["value"], b["target"]), (s["coverage"]["current"]["won"], s["coverage"]["current"]["target"]))
-        self.assertIn("pipeline_opportunities.csv", b["detail"])  # no closed-won dates here: say what would enable pacing
+        self.assertIn("No pacing chart", b["detail"])  # no closed-won dates here: say why, with no file or flag names
+        self.assertNotIn("--", b["detail"])
         cov = self.opts(spec, "pipeline", "coverage")  # 2026-Q4 is past week 3, so the tile judges 2027-Q1
         self.assertEqual(cov["period"], "2027-Q1")
         self.assertAlmostEqual(cov["value"], s["coverage"]["next"]["total"], places=2)

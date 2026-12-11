@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Staegate Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Odo Teskbraer",
+      "email": "odo.teskbraer@staegate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ilse Zythfe",
+      "email": "ilse.zythfe@ashgrove.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "a48849851d5ac482b6074696516fd8e41d04364465ec84cf20f236c06f07ffd6",
+    "document.html": "514cc144738b0dbc4f4422f59640106f56a3b421d58cb8623eddad062c80d049",
+    "document.pdf": "95e97229ea29321f07870d9980b6352fe4c2e41f5e30392cab5a9a20fde4de24"
+  },
+  "replaced_characters": []
+}

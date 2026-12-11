@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ASHG-Q004",
+      "quote_sha256": "43babdc164531536486fccebb1e893d1d9204bb598ec4316e585ac79d4d152ef",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Odo Teskbraer",
+          "email": "odo.teskbraer@staegate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ilse Zythfe",
+          "email": "ilse.zythfe@ashgrove.example"
+        }
+      ],
+      "document_sha256": "95e97229ea29321f07870d9980b6352fe4c2e41f5e30392cab5a9a20fde4de24",
+      "manifest_sha256": "1c63e5fe2f4d63452544a527a25c36e34698653930a4f2048a043ea8c3979ab9",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "5a97b9614917ac6b74ad97435e062b23022fec1052559ce79d59faf96a42ff33"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Odo Teskbraer",
+      "email": "odo.teskbraer@staegate.example",
+      "signature_text": "Odo Teskbraer",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "95e97229ea29321f07870d9980b6352fe4c2e41f5e30392cab5a9a20fde4de24",
+      "manifest_sha256": "1c63e5fe2f4d63452544a527a25c36e34698653930a4f2048a043ea8c3979ab9",
+      "prev_hash": "5a97b9614917ac6b74ad97435e062b23022fec1052559ce79d59faf96a42ff33",
+      "hash": "544455a59609b2620dce5440e1d49f348fe19cea8dcec0323217203241c45530"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ilse Zythfe",
+      "email": "ilse.zythfe@ashgrove.example",
+      "signature_text": "Ilse Zythfe",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "95e97229ea29321f07870d9980b6352fe4c2e41f5e30392cab5a9a20fde4de24",
+      "manifest_sha256": "1c63e5fe2f4d63452544a527a25c36e34698653930a4f2048a043ea8c3979ab9",
+      "prev_hash": "544455a59609b2620dce5440e1d49f348fe19cea8dcec0323217203241c45530",
+      "hash": "71f8adff5afbe1bdcd360dcc71533df109373e0e46fd92b863301b4cb38fc084"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "95e97229ea29321f07870d9980b6352fe4c2e41f5e30392cab5a9a20fde4de24",
+      "manifest_sha256": "1c63e5fe2f4d63452544a527a25c36e34698653930a4f2048a043ea8c3979ab9",
+      "prev_hash": "71f8adff5afbe1bdcd360dcc71533df109373e0e46fd92b863301b4cb38fc084",
+      "hash": "2dc07b68597f1118685423a45e7c45d39facabd69f6c599c353d24e5cffe8bad"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f6420c47cd9199f74956ae129c0356f5abbf9e06e4af706794319a3be7727a21",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "95e97229ea29321f07870d9980b6352fe4c2e41f5e30392cab5a9a20fde4de24",
+      "manifest_sha256": "1c63e5fe2f4d63452544a527a25c36e34698653930a4f2048a043ea8c3979ab9",
+      "prev_hash": "2dc07b68597f1118685423a45e7c45d39facabd69f6c599c353d24e5cffe8bad",
+      "hash": "ed5ad1b4cfc7d349fa164170b7bca593462f57df96b911e64fc0c72abdbad9d9"
+    }
+  ]
+}

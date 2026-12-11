@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "47 Example Road",
+    "billing_contact": "Fia Deitroth",
+    "billing_email": "ap@pethvale.example",
+    "company_number": "CN-36479",
+    "name": "Pethvale plc",
+    "phone": "555-0159",
+    "po_number": "PO-8402",
+    "registered_address": "66 Example Road",
+    "tax_id": "EX-TAX-701662"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "34",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Pethvale plc",
+  "signatories": [
+    {
+      "email": "fia.deitroth@pethvale.example",
+      "name": "Fia Deitroth",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zuri.gruvvarn@caskwell.example",
+      "name": "Zuri Gruvvarn",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Pethvale plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CASK-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Caskwell Provisions Inc.",
+    "seller_name": "Caskwell Provisions",
+    "use_case": "Operations for Pethvale plc"
+  }
+}

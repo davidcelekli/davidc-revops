@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Steskstack BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bryn Thiavyrn",
+      "email": "bryn.thiavyrn@steskstack.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dace Stiapass",
+      "email": "dace.stiapass@lumenquay.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "4e8c0bce8000ad7a9e8d3501b7905b36de74e6c5c809dce54b7d6df03481ea4d",
+    "document.html": "03d9ae88caeeaa4052465c9a93eeeecf7d75b788de1421e70c7f76c66b7e7784",
+    "document.pdf": "ce3a7ea3b81d5b010591294905f19fd50791ef47124ea4a948aee6b7fcb96424"
+  },
+  "replaced_characters": []
+}

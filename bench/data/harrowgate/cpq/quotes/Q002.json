@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "4 Example Road",
+    "billing_contact": "Amos Dreba",
+    "billing_email": "ap@hyndpoint.example",
+    "company_number": "CN-47391",
+    "name": "Hyndpoint plc",
+    "phone": "555-0146",
+    "po_number": "PO-2737",
+    "registered_address": "55 Example Road",
+    "tax_id": "EX-TAX-316637"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "SVC-CONTRACT"
+    },
+    {
+      "quantity": "36",
+      "sku": "SVC-UNIT"
+    }
+  ],
+  "name": "Order form: Hyndpoint plc",
+  "signatories": [
+    {
+      "email": "amos.dreba@hyndpoint.example",
+      "name": "Amos Dreba",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "nell.kyteix@harrowgate.example",
+      "name": "Nell Kyteix",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "IT",
+    "entities_covered": "Hyndpoint plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HARR-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Harrowgate Maschinen Ltd",
+    "seller_name": "Harrowgate Maschinen",
+    "use_case": "Compliance for Hyndpoint plc"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LUME-Q009",
+      "quote_sha256": "b70605b3b248812a115b8f91663da8a155ab5d890e8d01bb227b08e391f5b4ff",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Rhea Dryce",
+          "email": "rhea.dryce@byvosk.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Cass Porkpra",
+          "email": "cass.porkpra@lumenquay.example"
+        }
+      ],
+      "document_sha256": "0cb6f2e0eba33cb4c9ebf82936447612a3bcb69ccb38e24006572cdcef8ddb6b",
+      "manifest_sha256": "1ede37a38657b3ddd7516c55ff081622e94d715f99a91d0ef6e1833803414df8",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e697938ee9dce34310762e6feb28dc19a8a053206ee25efac726053972990ae4"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Rhea Dryce",
+      "email": "rhea.dryce@byvosk.example",
+      "signature_text": "Rhea Dryce",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "0cb6f2e0eba33cb4c9ebf82936447612a3bcb69ccb38e24006572cdcef8ddb6b",
+      "manifest_sha256": "1ede37a38657b3ddd7516c55ff081622e94d715f99a91d0ef6e1833803414df8",
+      "prev_hash": "e697938ee9dce34310762e6feb28dc19a8a053206ee25efac726053972990ae4",
+      "hash": "0e0c6227313330d1027aee22ab46a32ae247318bf572a2e6a1acc4b147b01bd5"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Cass Porkpra",
+      "email": "cass.porkpra@lumenquay.example",
+      "signature_text": "Cass Porkpra",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0cb6f2e0eba33cb4c9ebf82936447612a3bcb69ccb38e24006572cdcef8ddb6b",
+      "manifest_sha256": "1ede37a38657b3ddd7516c55ff081622e94d715f99a91d0ef6e1833803414df8",
+      "prev_hash": "0e0c6227313330d1027aee22ab46a32ae247318bf572a2e6a1acc4b147b01bd5",
+      "hash": "ae8925a6074f6da553fd15f317120ac55ebab4596d59777cebeb2428acf04ed5"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0cb6f2e0eba33cb4c9ebf82936447612a3bcb69ccb38e24006572cdcef8ddb6b",
+      "manifest_sha256": "1ede37a38657b3ddd7516c55ff081622e94d715f99a91d0ef6e1833803414df8",
+      "prev_hash": "ae8925a6074f6da553fd15f317120ac55ebab4596d59777cebeb2428acf04ed5",
+      "hash": "0bb40fa88225d535afda2d3cdaa0539c736c566bc99fcc3cb960cd27d1a6d547"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ec76778044961dceadbda33938078c4491587d6449ba07b2a013ad16d446dd51",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0cb6f2e0eba33cb4c9ebf82936447612a3bcb69ccb38e24006572cdcef8ddb6b",
+      "manifest_sha256": "1ede37a38657b3ddd7516c55ff081622e94d715f99a91d0ef6e1833803414df8",
+      "prev_hash": "0bb40fa88225d535afda2d3cdaa0539c736c566bc99fcc3cb960cd27d1a6d547",
+      "hash": "b53ec42a3908406c214ea721653c55e357f281df9323523ac4d32dccbeb6449e"
+    }
+  ]
+}

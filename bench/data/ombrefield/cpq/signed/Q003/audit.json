@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-OMBR-Q003",
+      "quote_sha256": "c30f2d02e11750ab7f056bc2b893d33b8db745a1a864d725eddb16ef8752ffe3",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Milo Proumfael",
+          "email": "milo.proumfael@kymere.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Rafe Fornshy",
+          "email": "rafe.fornshy@ombrefield.example"
+        }
+      ],
+      "document_sha256": "2062552fdadf0c73563593fcc6189cde5fe7d4d49145b644e44fc37b411feacf",
+      "manifest_sha256": "d2548c40a6d81c495b3ef07bc6f79421a38e513e36bc09e8a7a79ca406b274f3",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "4cdb48ce17bab420b720d680c1756f829026bb12284350dc638a99d5d26f254d"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Milo Proumfael",
+      "email": "milo.proumfael@kymere.example",
+      "signature_text": "Milo Proumfael",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "2062552fdadf0c73563593fcc6189cde5fe7d4d49145b644e44fc37b411feacf",
+      "manifest_sha256": "d2548c40a6d81c495b3ef07bc6f79421a38e513e36bc09e8a7a79ca406b274f3",
+      "prev_hash": "4cdb48ce17bab420b720d680c1756f829026bb12284350dc638a99d5d26f254d",
+      "hash": "009fa439c3439de47c69b826e47f2344edf5b171b8c47b3adbffb2739dc08057"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Rafe Fornshy",
+      "email": "rafe.fornshy@ombrefield.example",
+      "signature_text": "Rafe Fornshy",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2062552fdadf0c73563593fcc6189cde5fe7d4d49145b644e44fc37b411feacf",
+      "manifest_sha256": "d2548c40a6d81c495b3ef07bc6f79421a38e513e36bc09e8a7a79ca406b274f3",
+      "prev_hash": "009fa439c3439de47c69b826e47f2344edf5b171b8c47b3adbffb2739dc08057",
+      "hash": "f7ccce355d4987ca48901b36908836ed320274f0cce86a454c05580fe4b6e417"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2062552fdadf0c73563593fcc6189cde5fe7d4d49145b644e44fc37b411feacf",
+      "manifest_sha256": "d2548c40a6d81c495b3ef07bc6f79421a38e513e36bc09e8a7a79ca406b274f3",
+      "prev_hash": "f7ccce355d4987ca48901b36908836ed320274f0cce86a454c05580fe4b6e417",
+      "hash": "45042e013f55b7249df57818608edd6dbc6a69cb65894a398e6cfbe8e239860d"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "0f247b5848eb0cf37c8f44a1f1a4e1f45c0e1d61e4def1af090518da185cff51",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2062552fdadf0c73563593fcc6189cde5fe7d4d49145b644e44fc37b411feacf",
+      "manifest_sha256": "d2548c40a6d81c495b3ef07bc6f79421a38e513e36bc09e8a7a79ca406b274f3",
+      "prev_hash": "45042e013f55b7249df57818608edd6dbc6a69cb65894a398e6cfbe8e239860d",
+      "hash": "b96ee9157265e0e3cfa2fa76eb78b5b0b52a39817679a0088a39b214aa5ea8ab"
+    }
+  ]
+}

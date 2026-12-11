@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """gradia --agent for the revops bench: grade one key check against one run's output files.
+Credit: Gradia (https://www.gradiahq.com), an independent AI research lab; its evaluation harness is called by path, no code copied.
 
     python3 gradia-main/gradia/agent_eval.py --cases <shard>.json --agent bench/adapter.py:grade ...
 
@@ -174,6 +175,35 @@ def conditions_hold(get, loc, skill):
 
 # ------------------------------------------------------------------ locate
 
+def md_section(text, heading):
+    """The lines under the first heading line matching `heading` (a regex on the whole line), up to the next heading
+    of the same or a higher level; None when no heading matches."""
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        m = re.match(r"^(#+)\s", line)
+        if m and re.search(heading, line):
+            level = len(m.group(1))
+            out = []
+            for nxt in lines[i + 1:]:
+                n = re.match(r"^(#+)\s", nxt)
+                if n and len(n.group(1)) <= level:
+                    break
+                out.append(nxt)
+            return "\n".join(out)
+    return None
+
+
+def text_hit(text, loc):
+    """kind text: regex found in the file (or in one Markdown section of it); with absent, hit = not found. A
+    missing section is never a hit, absent or not."""
+    if loc.get("section"):
+        text = md_section(text, loc["section"])
+        if text is None:
+            return False
+    found = re.search(loc["regex"], text, re.M) is not None
+    return not found if loc.get("absent") else found
+
+
 def locate(loc, run_folder, output_file, record, skill):
     """-> (hit, raw value or _MISSING)."""
     kind = loc.get("kind")
@@ -197,6 +227,8 @@ def locate(loc, run_folder, output_file, record, skill):
         return ok, _MISSING
     if not os.path.isfile(path):
         return False, _MISSING
+    if kind == "text":
+        return text_hit(read_text(path), loc), _MISSING
     if kind == "csv_row":
         rows = [r for r in read_csv(path) if conditions_hold(lambda c, r=r: r.get(c, _MISSING), loc, skill)]
         if not rows or (loc.get("unique") and len(rows) > 1):

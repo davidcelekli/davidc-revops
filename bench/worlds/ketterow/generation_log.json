@@ -21,7 +21,7 @@
   "invoices": 177,
   "opportunities": 316,
   "opportunity_changes": 691,
-  "plants": 138,
+  "plants": 137,
   "price_changes": 0,
   "price_rules": 7,
   "products": 9,
@@ -35,6 +35,12 @@
   "territories": 8,
   "usage": 353
  },
- "skipped_plants": [],
+ "skipped_plants": [
+  {
+   "finding_type": "balance_move",
+   "reason": "ketterow-TR-balance_move-02 margin lost after later plants; dropped",
+   "skill": "territories"
+  }
+ ],
  "slug": "ketterow"
 }

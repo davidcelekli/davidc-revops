@@ -1,0 +1,57 @@
+{
+  "currency": "CHF",
+  "customer": {
+    "billing_address": "26 Example Road",
+    "billing_contact": "Zev Cumi",
+    "billing_email": "ap@lipy.example",
+    "company_number": "CN-15135",
+    "name": "Lipy",
+    "phone": "555-0166",
+    "po_number": "PO-3795",
+    "registered_address": "56 Example Road",
+    "tax_id": "EX-TAX-690442"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "42",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Lipy",
+  "signatories": [
+    {
+      "email": "zev.cumi@lipy.example",
+      "name": "Zev Cumi",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zuri.diandgi@plumeroot.example",
+      "name": "Zuri Diandgi",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CH",
+    "entities_covered": "Lipy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PLUM-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CH",
+    "seller_legal_name": "Plumeroot Bio Inc.",
+    "seller_name": "Plumeroot Bio",
+    "use_case": "Reporting for Lipy"
+  }
+}

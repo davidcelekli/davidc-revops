@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "28 Example Road",
+    "billing_contact": "Wren Zugre",
+    "billing_email": "ap@hyxport.example",
+    "company_number": "CN-48254",
+    "name": "Hyxport",
+    "phone": "555-0106",
+    "po_number": "PO-5391",
+    "registered_address": "22 Example Road",
+    "tax_id": "EX-TAX-884029"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "37",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Hyxport",
+  "signatories": [
+    {
+      "email": "wren.zugre@hyxport.example",
+      "name": "Wren Zugre",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "kit.priavgram@thistlegrid.example",
+      "name": "Kit Priavgram",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Hyxport only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-THIS-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Thistlegrid Inc.",
+    "seller_name": "Thistlegrid",
+    "use_case": "Operations for Hyxport"
+  }
+}

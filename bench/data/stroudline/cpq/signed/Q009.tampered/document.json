@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Triandcraft Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fenn Suquyn",
+      "email": "fenn.suquyn@triandcraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Lark Zunshi",
+      "email": "lark.zunshi@stroudline.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "4249aee1ce7c913a6b2e2ea20f5d697efe228eb0cdcad3969d28ae55d3bbbd30",
+    "document.html": "83f4ced680ab6d55c2edbaceeb44df0be019083ebe00d77a66d0b6bcb602c8b4",
+    "document.pdf": "77943435bd9100562125df88ea2b58bb7f96a1444be1a8ed61a1cef3bda5b4fa"
+  },
+  "replaced_characters": []
+}

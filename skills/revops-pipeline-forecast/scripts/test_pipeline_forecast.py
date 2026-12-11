@@ -1059,6 +1059,34 @@ class AddSource(unittest.TestCase):
         self.assertIn("| Partner | 3 | too few", report)
         self.assertTrue(any("Inbound" in r["what"] for r in s["recommendations"]))
 
+    def test_concentration_line_states_its_scope(self):
+        # found by an LLM judge (tellwater, brindlemoor): "No source holds more than 60% of open pipeline" sat under
+        # a table with Inbound at 65% (97%) of one quarter; the line is about all open pipeline, so it says so, and a
+        # quarter over the flag is named
+        d = [x for x in self.deals() if not x["opportunity_id"].startswith("O")]
+        d += [opp("O1", 700, "Demo", "2026-10-01", "2026-12-10", source="Inbound"),
+              opp("O2", 300, "Demo", "2026-10-01", "2026-12-10", source="Partner"),
+              opp("O3", 500, "Demo", "2026-10-01", "2027-02-10", source="Inbound"),
+              opp("O4", 500, "Demo", "2026-10-01", "2027-02-10", source="Partner")]
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, s, report, out = run_case(tmp, d)
+        self.assertEqual(rc, 0, out)
+        self.assertIsNone(s["by_source"]["concentrated"])                     # 1,200 of 2,000 is 60%: not over
+        self.assertEqual(s["by_source"]["concentrated_quarters"],
+                         [{"period": "2026-Q4", "source": "Inbound", "share": 0.7, "open_pipeline": 700}])
+        self.assertNotIn("- No source holds more than 60% of open pipeline.", report)
+        self.assertIn("- Across all open pipeline (every close date), no source holds more than 60% "
+                      "(largest: Inbound, 60%).", report)
+        self.assertIn("- **Inbound holds 70% of 2026-Q4 open pipeline** ($700), above the 60% flag: that quarter's "
+                      "coverage depends on one source.", report)
+        self.assertNotIn("2027-Q1 open pipeline**", report)
+
+    def test_concentration_over_all_open_pipeline_says_so(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, s, report, out = run_case(tmp, self.deals())
+        self.assertEqual(rc, 0, out)
+        self.assertIn("- **Inbound holds 70% of all open pipeline** (every close date), above the 60% flag", report)
+
     def test_missing_source_not_assessed(self):
         with tempfile.TemporaryDirectory() as tmp:
             rc, s, report, out = run_case(tmp, [{k: v for k, v in d.items() if k != "source"} for d in self.deals()])

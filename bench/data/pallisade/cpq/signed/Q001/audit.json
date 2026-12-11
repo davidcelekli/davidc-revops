@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PALL-Q001",
+      "quote_sha256": "1b7bb08c314f4f3ffa164fa5b542194d943beab5cc50441587874a496bf1d5f7",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Xan Santrialt",
+          "email": "xan.santrialt@quicraft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Rafe Quiapult",
+          "email": "rafe.quiapult@pallisade.example"
+        }
+      ],
+      "document_sha256": "0ceb5612f2eb6d4b18d66325a5939ea656d21dd59f66ce898db417b98df1f596",
+      "manifest_sha256": "afeedfda83a6ace0a87ecbc364435b54d6a19a6a4e24d74f86eaa21515eaeeb8",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "21e5e62e16ea81f3d422544ab0a718d72dd4e79685220797d44538d867ee3ef7"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Xan Santrialt",
+      "email": "xan.santrialt@quicraft.example",
+      "signature_text": "Xan Santrialt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "0ceb5612f2eb6d4b18d66325a5939ea656d21dd59f66ce898db417b98df1f596",
+      "manifest_sha256": "afeedfda83a6ace0a87ecbc364435b54d6a19a6a4e24d74f86eaa21515eaeeb8",
+      "prev_hash": "21e5e62e16ea81f3d422544ab0a718d72dd4e79685220797d44538d867ee3ef7",
+      "hash": "efa98836984f8772cf02390ef98aec9b483f45fb183764efbeb0d732722ab103"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Rafe Quiapult",
+      "email": "rafe.quiapult@pallisade.example",
+      "signature_text": "Rafe Quiapult",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0ceb5612f2eb6d4b18d66325a5939ea656d21dd59f66ce898db417b98df1f596",
+      "manifest_sha256": "afeedfda83a6ace0a87ecbc364435b54d6a19a6a4e24d74f86eaa21515eaeeb8",
+      "prev_hash": "efa98836984f8772cf02390ef98aec9b483f45fb183764efbeb0d732722ab103",
+      "hash": "12834bc66edcf0ec2d440f6b716b8c3fa14be77a8af712b7b2a8460bb2ebe9a5"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0ceb5612f2eb6d4b18d66325a5939ea656d21dd59f66ce898db417b98df1f596",
+      "manifest_sha256": "afeedfda83a6ace0a87ecbc364435b54d6a19a6a4e24d74f86eaa21515eaeeb8",
+      "prev_hash": "12834bc66edcf0ec2d440f6b716b8c3fa14be77a8af712b7b2a8460bb2ebe9a5",
+      "hash": "41939fd8678fac795b2adebfecb70f6234307cbfb59087cb7fca4786c8fa8525"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "65b93b32c22c42f21a688ab4adc8113874b0e0a71b3c1b732d9d09eb7b3c8897",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0ceb5612f2eb6d4b18d66325a5939ea656d21dd59f66ce898db417b98df1f596",
+      "manifest_sha256": "afeedfda83a6ace0a87ecbc364435b54d6a19a6a4e24d74f86eaa21515eaeeb8",
+      "prev_hash": "41939fd8678fac795b2adebfecb70f6234307cbfb59087cb7fca4786c8fa8525",
+      "hash": "03877dd53248d7451c9f13abe5c65d390e1b4288e9e46f6ac7a046470ed1bb77"
+    }
+  ]
+}

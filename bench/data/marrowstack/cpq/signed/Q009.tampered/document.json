@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Piwell",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hollis Waessmaesk",
+      "email": "hollis.waessmaesk@piwell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bram Prathfy",
+      "email": "bram.prathfy@marrowstack.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "54b390b3c871e74688227e45df6aa14133f52cebb1cc589874d5cb9866fdc146",
+    "document.html": "ae2e62aea104c34c0936fe1aa3802db665c1ea90e43a3edaa8c2dcabff53d461",
+    "document.pdf": "ae880a6bbc633ed2630046a7c708eb116907fd267e2e55c1c5a3ce0dc91580ad"
+  },
+  "replaced_characters": []
+}

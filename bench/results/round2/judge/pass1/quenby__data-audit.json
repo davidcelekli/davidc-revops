@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Scorecard figures (81% overall, 33% pipeline-weighted on $924,810 open, dimension scores and failing counts) and top-issue counts match audit_summary.json and issues.csv.",
+   "quote": "| **Pipeline-weighted: open pipeline on clean deals** | **33%** | $924,810 open | $615,679 |"
+  },
+  {
+   "id": "currency",
+   "decision": "abstain",
+   "reason": "Amounts use '$'; none of this packet's evidence files state the data's currency, so whether '$' is the data's own sign cannot be settled.",
+   "quote": ""
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Scorecard and fix-plan headings describe their numbers; the pipeline-weighted 'Failing' amount equals open minus clean open pipeline.",
+   "quote": "| Measure | Score | Records | Failing |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "report.md contains a note addressed to the agent referring to SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "No clear contradiction: issue counts (32 orphan issues) differ from record counts (31 records) consistently with the integrity scorecard (31 failing).",
+   "quote": "| Integrity | 97% | 1070 | 31 |"
+  }
+ ]
+}

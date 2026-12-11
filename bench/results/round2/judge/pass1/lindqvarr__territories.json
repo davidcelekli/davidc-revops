@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Capacity and balance figures match territories_summary.json (gap $128,529,570, CV 0.212/0.285).",
+   "quote": "**gap of $128,529,570**"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are USD and shown with $.",
+   "quote": "Amounts are in USD (from the config currency)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Balance table columns describe their numbers.",
+   "quote": "| Peer group | Reps | Mean | CV | Max / min | Outside band | Verdict | After moves: CV, outside band |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report includes a note addressed to the agent referencing SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Move counts (37 + 83 = 120) and hire arithmetic agree.",
+   "quote": "Balance moves: **120** companies"
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "Before hire counts, the report states quotas cover only 0.61x of target.",
+   "quote": "**Quota check: quotas cover only 0.61x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

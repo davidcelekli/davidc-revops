@@ -72,6 +72,12 @@ def locate(loc, path, exit_code=None, output=""):
         return os.path.isfile(path) and os.path.getsize(path) > 0, None
     if not os.path.isfile(path):
         return False, None
+    if kind == "text":
+        import sys
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        from adapter import text_hit
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            return text_hit(fh.read(), loc), None
     if kind == "csv_row":
         with open(path, encoding="utf-8-sig", newline="") as fh:
             rows = [r for r in csv.DictReader(fh) if _row_ok(r, loc)]

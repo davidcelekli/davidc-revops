@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Mouthstack",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Joss Biarnby",
+      "email": "joss.biarnby@mouthstack.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hollis Guvound",
+      "email": "hollis.guvound@nettlebank.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "9cb8458e0b68246153f660b689a228f0d14a26b0817a4715e51f2eb54c1fb710",
+    "document.html": "1b885d82c3f2eb78d2f1d81cfd021c49666c5916e41420e799f063e4d81ba5c6",
+    "document.pdf": "70ee22f079d7b562da33c5e1ac00425b714919dc94ca13f654b88ac7cc61a225"
+  },
+  "replaced_characters": []
+}

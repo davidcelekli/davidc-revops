@@ -1,0 +1,48 @@
+{
+ "counts": {
+  "accounts": 1754,
+  "activities": 7707,
+  "amendments": 52,
+  "approvals": 1476,
+  "arr_movements": 6992,
+  "calls": 4,
+  "close_date_changes": 2214,
+  "contact_roles": 4358,
+  "contacts": 5603,
+  "contracts": 1094,
+  "crm_fields": 12,
+  "departments": 11,
+  "documents": 8,
+  "email_threads": 3,
+  "employees": 106,
+  "events": 1,
+  "forecast_calls": 1247,
+  "health_signals": 3617,
+  "invoices": 2551,
+  "opportunities": 2179,
+  "opportunity_changes": 4647,
+  "plants": 134,
+  "price_changes": 4,
+  "price_rules": 7,
+  "products": 7,
+  "prospects": 400,
+  "quotes": 9,
+  "snapshot_dates": 79,
+  "snapshots": 7258,
+  "stage_events": 10360,
+  "stages": 7,
+  "targets": 449,
+  "territories": 75,
+  "usage": 0
+ },
+ "skipped_plants": [
+  {
+   "entry": 37,
+   "finding_type": "small_peer_group",
+   "n": 0,
+   "reason": "every peer group has 10+ reps",
+   "skill": "territories"
+  }
+ ],
+ "slug": "ombrefield"
+}

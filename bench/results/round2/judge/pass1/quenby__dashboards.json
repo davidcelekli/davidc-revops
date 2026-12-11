@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Headline findings (coverage 0.6x vs 1.2x, point estimate 696.6k, range 686.8k, rep bias +38%, bookings 595.0k) match kpis.csv, forecast.csv, coverage.csv and rep_bias.csv.",
+   "quote": "The 2026-Q4 point estimate of CAD 696.6k sits above the reps&#x27; commit-to-best-case range of CAD 686.8k–CAD 686.8k."
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Deal amounts in the review table are bare numbers with no CAD code or sign, unlike the rest of the page.",
+   "quote": "<td>Nyla Thianji</td><td>Contract Sent</td><td class=\"num\">37,560</td>"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "The coverage table heads its coverage multiple (open pipeline / target) as 'Total', a label claiming a sum the numbers do not follow.",
+   "quote": "Period</th><th scope=\"col\" class=num>Total</th>"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Page shows CLI/file instructions for the operator and refers readers to the skill's file.",
+   "quote": "Pacing chart: add pipeline_opportunities.csv (closed-won dates) with --source-data"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Loss chart title says No budget is 30 of 170 lost deals while its own table shows No budget 37; also 'call and model agree within CAD 0.0' contradicts the model being above the reps' range (rep call 411.7k vs 696.6k).",
+   "quote": "No budget is the commonest loss reason: 30 of 170 lost deals"
+  }
+ ]
+}

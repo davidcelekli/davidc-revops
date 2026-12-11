@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "42 Example Road",
+    "billing_contact": "Vale Trylym",
+    "billing_email": "ap@sypoint.example",
+    "company_number": "CN-46706",
+    "name": "Sypoint",
+    "phone": "555-0197",
+    "po_number": "PO-1190",
+    "registered_address": "9 Example Road",
+    "tax_id": "EX-TAX-871810"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "36",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Sypoint",
+  "signatories": [
+    {
+      "email": "vale.trylym@sypoint.example",
+      "name": "Vale Trylym",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hollis.serkfyrk@thistlegrid.example",
+      "name": "Hollis Serkfyrk",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Sypoint only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-THIS-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Thistlegrid Inc.",
+    "seller_name": "Thistlegrid",
+    "use_case": "Analytics for Sypoint"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "6 Example Road",
+    "billing_contact": "Elin Zami",
+    "billing_email": "ap@stevford.example",
+    "company_number": "CN-60476",
+    "name": "Stevford",
+    "phone": "555-0163",
+    "po_number": "PO-2259",
+    "registered_address": "59 Example Road",
+    "tax_id": "EX-TAX-371110"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "10",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Stevford",
+  "signatories": [
+    {
+      "email": "elin.zami@stevford.example",
+      "name": "Elin Zami",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hollis.guvound@nettlebank.example",
+      "name": "Hollis Guvound",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Stevford only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NETT-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Nettlebank Data Inc.",
+    "seller_name": "Nettlebank Data",
+    "use_case": "Operations for Stevford"
+  }
+}

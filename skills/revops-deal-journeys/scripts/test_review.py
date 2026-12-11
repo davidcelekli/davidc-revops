@@ -164,5 +164,39 @@ class PrefixedDollarAmounts(unittest.TestCase):
         for v in ("ZZ$5", "X$5"):
             self.assertIsNone(m.parse_amount(v), v)
 
+class TooFewNamesItsStages(unittest.TestCase):
+    """Found by an LLM judge (quenby): "New business converts lower than the rest" was followed by "Too few deals
+    to judge: type: New business", though the finding was at a stage with 43 deals and only later stages were small.
+    The caveat names its stages, and says when the group also has a finding."""
+
+    def conv(self):
+        def r(group, stage, verdict):
+            return {"group_by": "type", "group": group, "stage": stage, "verdict": verdict}
+        return [r("New business", "Appointment Scheduled", "lower than the rest"),
+                r("New business", "Qualified To Buy", "no clear difference"),
+                r("New business", "Decision Maker Bought-In", "small sample"),
+                r("New business", "Contract Sent", "small sample"),
+                r("Expansion", "Appointment Scheduled", "small sample"),
+                r("Renewal", "Contract Sent", "small comparison group")]
+
+    def test_stages_by_verdict(self):
+        self.assertEqual(m.stages_by_verdict(self.conv(), "small sample"),
+                         {"type: New business": ["Decision Maker Bought-In", "Contract Sent"],
+                          "type: Expansion": ["Appointment Scheduled"]})
+
+    def test_lines_name_the_stages_and_keep_the_finding(self):
+        conv = self.conv()
+        findings = [{"kind": "conversion", "group_by": "type", "group": "New business",
+                     "stage": "Appointment Scheduled"}]
+        lines = m.too_few_lines(m.stages_by_verdict(conv, "small sample"),
+                                m.stages_by_verdict(conv, "small comparison group"), findings, 30)
+        self.assertEqual(lines, [
+            "- Too few deals to judge type: Expansion at Appointment Scheduled (under 30 deals).",
+            "- Too few deals to judge type: New business at Decision Maker Bought-In and Contract Sent (under 30 "
+            "deals); the finding above at Appointment Scheduled stands.",
+            "- Too few other deals to compare against type: Renewal at Contract Sent (under 30 other deals)."])
+        self.assertFalse(any(x.endswith("New business (small sample at one or more stages).") for x in lines))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Wyrridge Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Tamsin Seilthia",
+      "email": "tamsin.seilthia@wyrridge.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Mael Hygir",
+      "email": "mael.hygir@glasswen.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "7bd64b817e45969a83fcd2e90d72cc16dc44350c07232209ba748ca4dfb0da29",
+    "document.html": "7529eaed902819b6e54955f59f52e551b0a29c0b81dbf344858e396d03908a04",
+    "document.pdf": "1d3c50c85eecb6772be866b0fde59f4652cd6795c050c2a293bfa27ad2800d79"
+  },
+  "replaced_characters": []
+}

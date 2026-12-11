@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PALL-Q007",
+      "quote_sha256": "d451d68daa5b3d9957295f77d479fb04b6bfa6bc2deb7893f01182798500f2ed",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Sian Ziarnshend",
+          "email": "sian.ziarnshend@gromcraft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Pell Stothkei",
+          "email": "pell.stothkei@pallisade.example"
+        }
+      ],
+      "document_sha256": "717c0e81acee77c3f0a46b1462fc7563c490d3c5be7d98a2bf3bad9b4ac11cfc",
+      "manifest_sha256": "ebb511b5bda8ae4b55dfc9915983674fdbe5a3bab0c00d20745c74d3d24c51a7",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "2950e6c667e25ca00052e8949bc02bc3b111b72c0f98160477e930e367b3424c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Sian Ziarnshend",
+      "email": "sian.ziarnshend@gromcraft.example",
+      "signature_text": "Sian Ziarnshend",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "717c0e81acee77c3f0a46b1462fc7563c490d3c5be7d98a2bf3bad9b4ac11cfc",
+      "manifest_sha256": "ebb511b5bda8ae4b55dfc9915983674fdbe5a3bab0c00d20745c74d3d24c51a7",
+      "prev_hash": "2950e6c667e25ca00052e8949bc02bc3b111b72c0f98160477e930e367b3424c",
+      "hash": "9a9c5df43d8e3287989685d1f5471b090a32ed8e2469bd3f4261646a6e15a9de"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Pell Stothkei",
+      "email": "pell.stothkei@pallisade.example",
+      "signature_text": "Pell Stothkei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "717c0e81acee77c3f0a46b1462fc7563c490d3c5be7d98a2bf3bad9b4ac11cfc",
+      "manifest_sha256": "ebb511b5bda8ae4b55dfc9915983674fdbe5a3bab0c00d20745c74d3d24c51a7",
+      "prev_hash": "9a9c5df43d8e3287989685d1f5471b090a32ed8e2469bd3f4261646a6e15a9de",
+      "hash": "8cf54a67f4b37b844edd65ab8d0bb723874d07f64b8efbe5ba2fb5c9bad803bc"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "717c0e81acee77c3f0a46b1462fc7563c490d3c5be7d98a2bf3bad9b4ac11cfc",
+      "manifest_sha256": "ebb511b5bda8ae4b55dfc9915983674fdbe5a3bab0c00d20745c74d3d24c51a7",
+      "prev_hash": "8cf54a67f4b37b844edd65ab8d0bb723874d07f64b8efbe5ba2fb5c9bad803bc",
+      "hash": "13f847db92746696970e769f175b79471a46e73c2cefa954ade7e9b462d519cf"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "59803a8e3b44b3672c826ccb5e6d1fda9d13f096477828e8f855a2fdf0fe211c",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "717c0e81acee77c3f0a46b1462fc7563c490d3c5be7d98a2bf3bad9b4ac11cfc",
+      "manifest_sha256": "ebb511b5bda8ae4b55dfc9915983674fdbe5a3bab0c00d20745c74d3d24c51a7",
+      "prev_hash": "13f847db92746696970e769f175b79471a46e73c2cefa954ade7e9b462d519cf",
+      "hash": "bff2c548d69b77045c20f7e156d3f9f366f376de5e88c7c6cda5dadc9653eb31"
+    }
+  ]
+}

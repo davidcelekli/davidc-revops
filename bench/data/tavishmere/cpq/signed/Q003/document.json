@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Joussbound BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fia Grurngi",
+      "email": "fia.grurngi@joussbound.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vida Piazus",
+      "email": "vida.piazus@tavishmere.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "296c2b1acece77cc2254e326f38e6b6c57ad4f4796db01db1e656a438d68a79f",
+    "document.html": "09d97df77cbf614b340dc76e4bf907bd4877d88a2ed93104c6bf74d02cdee3e2",
+    "document.pdf": "14b0aa71912d0e635a6a6610e020cd2c8d8075a622ab4bfd9b9275ca9f5dc99d"
+  },
+  "replaced_characters": []
+}

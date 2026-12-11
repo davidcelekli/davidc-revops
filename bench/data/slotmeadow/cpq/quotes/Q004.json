@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "44 Example Road",
+    "billing_contact": "Dorin Rouprusk",
+    "billing_email": "ap@jaelhub.example",
+    "company_number": "CN-84973",
+    "name": "Jaelhub BV",
+    "phone": "555-0146",
+    "po_number": "PO-7165",
+    "registered_address": "34 Example Road",
+    "tax_id": "EX-TAX-762085"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "57",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Jaelhub BV",
+  "signatories": [
+    {
+      "email": "dorin.rouprusk@jaelhub.example",
+      "name": "Dorin Rouprusk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "tamsin.faeltputh@slotmeadow.example",
+      "name": "Tamsin Faeltputh",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Jaelhub BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SLOT-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Slotmeadow Inc.",
+    "seller_name": "Slotmeadow",
+    "use_case": "Analytics for Jaelhub BV"
+  }
+}

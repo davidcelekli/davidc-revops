@@ -1,0 +1,68 @@
+{
+  "account_id": "A00540",
+  "contract_id": "K000533",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC008",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 851200.0
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Rusquoth"
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-03-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 851200.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 851200.0
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2025-03-22"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2025-04-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 1702400.0
+    }
+  },
+  "file": "documents/DOC008.pdf",
+  "format": "pdf",
+  "hazard": "two_column",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "discount",
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Rusquoth"
+}

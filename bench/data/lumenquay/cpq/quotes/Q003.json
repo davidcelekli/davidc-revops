@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "13 Example Road",
+    "billing_contact": "Pell Jernwarn",
+    "billing_email": "ap@fourmark.example",
+    "company_number": "CN-41335",
+    "name": "Fourmark",
+    "phone": "555-0115",
+    "po_number": "PO-2872",
+    "registered_address": "82 Example Road",
+    "tax_id": "EX-TAX-811504"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "23",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Fourmark",
+  "signatories": [
+    {
+      "email": "pell.jernwarn@fourmark.example",
+      "name": "Pell Jernwarn",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dace.stiapass@lumenquay.example",
+      "name": "Dace Stiapass",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Fourmark only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LUME-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Lumenquay Inc.",
+    "seller_name": "Lumenquay",
+    "use_case": "Compliance for Fourmark"
+  }
+}

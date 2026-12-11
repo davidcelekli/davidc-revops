@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Balance, moves and capacity figures match territories_summary.json (CV 0.302, 19 outside band, 67 moves, target 847,000).",
+   "quote": "| Startups | 27 | CAD 391,937 | 0.302 | 3.62 | 19 | rebalance | 0.112, 0 |"
+  },
+  {
+   "id": "currency",
+   "decision": "fail",
+   "reason": "Data is in CAD, but a USD figure appears.",
+   "quote": "median SaaS quota USD 875K, a US figure, not converted"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings describe their measures; hire counts follow gap / per-hire contribution.",
+   "quote": "| Peer group | Reps | Mean | CV | Max / min | Outside band | Verdict | After moves: CV, outside band |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report points to a skill-internal reference file the reader does not have.",
+   "quote": "Split credit, escalation path and the full template: `references/rules-of-engagement.md`."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Capacity + gap = target, hire counts match per-hire figures, and move/band counts agree across sections.",
+   "quote": "Target CAD 847,000: **gap of CAD 348,642**."
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "Before any hire counts, the report says quotas cover only 0.53x of target and to fix quotas first; oversized options are marked not a plan.",
+   "quote": "**Quota check: quotas cover only 0.53x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

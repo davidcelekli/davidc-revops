@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "The summary counts (49 open, 3 missed, 4 due soon, 19 action, 21 watch, 1 over cap) and bucket values match renewals_summary.json, renewal_calendar.csv and uplift.csv.",
+   "quote": "Summary: 49 open contracts; 3 missed notice windows (3 auto-renewing); 4 notices due in the next 14 days"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Every amount is shown as CAD, the contracts' currency.",
+   "quote": "| K000190 | Shondloft plc | 2026-12-01 | 2026-11-01 | 29 | yes | CAD 91,840 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Uplift columns follow the math: 21,363 x 5% = 1,068 allowed, and 23,072 - 22,431 = 641 over.",
+   "quote": "| Over cap | Triarkridge | K000207 | CAD 21,363 | CAD 23,072 | 8.0% | 5% | CAD 641 | CAD 1,068 |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No SKILL.md notes, agent instructions or placeholders.",
+   "quote": "Read-only: nothing was changed in any system and no one was contacted."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Bucket counts (1/2/8/38) agree between the calendar and the ARR-at-stake table, and the watch list has 21 rows as stated.",
+   "quote": "T-30 1, T-60 2, T-90 8, Later 38, Past renewal 0"
+  },
+  {
+   "id": "urgent_first",
+   "decision": "pass",
+   "reason": "The Missed notice windows section, listing open contracts past their deadline, comes before the Renewal calendar.",
+   "quote": "## Missed notice windows"
+  }
+ ]
+}

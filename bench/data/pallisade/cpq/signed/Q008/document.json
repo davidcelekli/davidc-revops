@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Poshia SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yuki Sheixpre",
+      "email": "yuki.sheixpre@poshia.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zara Buthrusk",
+      "email": "zara.buthrusk@pallisade.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "dd13404d1dcdd54080614edd03774842f209bac0b7e03f10b42bf6a6f01660bb",
+    "document.html": "dc6dffa6771f77fa21907f40dcab4a06aac6c992af0a58148aeccb513ba2b4e4",
+    "document.pdf": "1d6c1893bca1131b483f4311f21fbbe7e12e9a9ce46a258ed5bb93f41ba28437"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,57 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "34 Example Road",
+    "billing_contact": "Lark Heitrym",
+    "billing_email": "ap@praerstack.example",
+    "company_number": "CN-60981",
+    "name": "Praerstack Inc",
+    "phone": "555-0100",
+    "po_number": "PO-6200",
+    "registered_address": "81 Example Road",
+    "tax_id": "EX-TAX-444224"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "21",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Praerstack Inc",
+  "signatories": [
+    {
+      "email": "lark.heitrym@praerstack.example",
+      "name": "Lark Heitrym",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "nyla.steivtryv@glasswen.example",
+      "name": "Nyla Steivtryv",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Praerstack Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GLAS-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Glasswen Energy Analytics Ltd",
+    "seller_name": "Glasswen Energy Analytics",
+    "use_case": "Automation for Praerstack Inc"
+  }
+}

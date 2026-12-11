@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Pethvale plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fia Deitroth",
+      "email": "fia.deitroth@pethvale.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zuri Gruvvarn",
+      "email": "zuri.gruvvarn@caskwell.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "a6342b4359acc656154f96a54de92fa3f92d0956acce16f87ebf67683c331eda",
+    "document.html": "b460df1637bbb74fdd0bb0ed0beefd29d5dc81d5a85f0b149bc7ab62ac91354a",
+    "document.pdf": "202716c1de3436d9de49a1355d79c66a260a5960af3a9f13d623c2db238e2cb7"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Headline KPIs (bookings 364.3k, target 738k, win rate 48.0%, forecast 683.4k, slipped 10) match kpis.csv.",
+   "quote": "Bookings, 2026-Q4 so far"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All money uses $ consistently with the USD data.",
+   "quote": "Commit $592.6k · best case $864.9k"
+  },
+  {
+   "id": "labels",
+   "decision": "fail",
+   "reason": "Says the call and model agree within $272.4k, but rep call $689.5k vs model $683.4k differ by about $6k; $272.4k is the commit-to-best-case width. Rep-bias chart is also labelled last 4 quarters although Keld has 1 period.",
+   "quote": "The call and the model agree within $272.4k."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Dashboard contains a tool-run instruction with a CLI flag meant for the operator/agent.",
+   "quote": "Pacing chart: add pipeline_opportunities.csv (closed-won dates) with --source-data"
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Headline says Champion left is 23 of 170, but the table beneath shows Champion left 28 and Competitor 28 (losses_by_reason rows sum Champion left to 28).",
+   "quote": "Champion left is the commonest loss reason: 23 of 170 lost deals"
+  }
+ ]
+}

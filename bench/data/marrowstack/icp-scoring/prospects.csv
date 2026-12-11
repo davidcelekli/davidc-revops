@@ -1,0 +1,401 @@
+FLD PROSPECT ID, Fld Company ,Fld_Domain,Fld Industry:,FLD SUB INDUSTRY, Fld NAICS ,Fld_Employees,Fld Country:,FLD STATE, Fld Funding Stage ,Fld_Company_Type,Fld Use Case:,FLD TECH STACK, Fld GTM Share % ,Fld_Engagement
+P00001,Promkath SA,promkath.example,Software,,,63314,GB,,Series A,public,operations,billing-q;hris-h,22.31,0.72
+P00002,Thaesde,thaesde.example,Software,,,138521,JP,,Series B,private,reporting,crm-y,29.32,0.46
+P00003,Graernvale SA,graernvale.example,Software,,,7633,AU,,Seed,public,analytics,hris-h;warehouse-x,26.87,0.83
+P00004,Moulgrove,moulgrove.example,Software,,,32618,US,,Series C,public,automation,erp-z;hris-h,4.01,0.75
+P00005,Muxpoint plc,muxpoint.example,Software,,,878,US,,Series A,private,analytics,bi-k,17.84,0.17
+P00006,Wihub LLC,wihub.example,Retail,,,119,FR,,Series C,private,reporting,hris-h,7.47,0.42
+P00007,Dreifield,dreifield.example,Public sector,,,4125,US,,Private,private,automation,erp-z,20.78,0.13
+P00008,Tiaskmark,tiaskmark.example,Software,,,311,JP,,Series C,private,operations,hris-h,22.16,0.88
+P00009,Thiskmere Ltd,thiskmere.example,Public sector,,,5330,US,,Series C,public,automation,erp-z,3.72,0.87
+P00010,Prambase,prambase.example,Banking,,,275775,US,,Private,private,compliance,billing-q;crm-y,5.75,0.03
+P00011,Lyssmark,lyssmark.example,Public sector,,,2202,GB,,Seed,private,operations,bi-k;erp-z;payments-p,10.87,0.91
+P00012,Vyrnquou Oy,vyrnquou.example,Retail,,,6731,FR,,Public,private,reporting,billing-q;payments-p;ticketing-t,25.45,0.88
+P00013,Fiaso AG,fiaso.example,Media,,,102,US,,Series B,private,analytics,hris-h,5.14,0.21
+P00014,Talvale AG,talvale.example,Software,,,634,JP,,Series B,private,automation,bi-k;crm-y;ticketing-t,14.2,0.47
+P00015,Tathalt,tathalt.example,Retail,,,2012,US,,Series A,private,operations,payments-p,21.62,0.69
+P00016,Drundhub,drundhub.example,Media,,,95,US,,Series B,private,automation,bi-k,7.93,0.71
+P00017,Teibreisk,teibreisk.example,Manufacturing,,,51887,US,,Seed,private,analytics,erp-z;warehouse-x,18.38,0.85
+P00018,Piworks GmbH,piworks.example,Manufacturing,,,11914,JP,,Private,private,analytics,payments-p;ticketing-t,25.05,0.41
+P00019,Siwell,siwell.example,Banking,,,1064,AU,,Series B,private,operations,bi-k;crm-y,29.12,0.97
+P00020,Duworks GmbH,duworks.example,Software,,,2325,GB,,Series C,private,analytics,billing-q;warehouse-x,6.86,0.44
+P00021,Fastack Ltd,fastack.example,Retail,,,784,DE,,Public,private,analytics,erp-z;hris-h;ticketing-t,26.92,0.51
+P00022,Ciarnsiar Ltd,ciarnsiar.example,Manufacturing,,,90,AU,,Seed,private,compliance,hris-h;payments-p;warehouse-x,8.29,0.07
+P00023,Praswell,praswell.example,Retail,,,5950,AU,,Series A,public,compliance,bi-k;billing-q,29.16,0.43
+P00024,Peimark AG,peimark.example,Software,,,122729,AU,,Series A,private,reporting,payments-p;warehouse-x,6.37,0.33
+P00025,Haessgrove,haessgrove.example,Media,,,16396,GB,,Series C,private,operations,billing-q;hris-h;ticketing-t,22.07,0.08
+P00026,Jaedriask,jaedriask.example,Banking,,,15912,FR,,Series C,public,automation,bi-k,25.97,0.01
+P00027,Greirkpoint Pty Ltd,greirkpoint.example,Retail,,,20258,GB,,Private,private,analytics,billing-q,12.82,0.47
+P00028,Leirnworks SA,leirnworks.example,Software,,,370,JP,,Series B,private,reporting,billing-q;payments-p,6.54,0.59
+P00029,Poultgrove SA,poultgrove.example,Retail,,,2254,AU,,Series B,private,automation,crm-y,6.55,0.09
+P00030,Stiskjy,stiskjy.example,Retail,,,148,US,,Public,private,compliance,bi-k,18.04,0.33
+P00031,Losfield,losfield.example,Manufacturing,,,4434,US,,Seed,private,automation,crm-y;payments-p,8.96,0.08
+P00032,Louskmalt Pty Ltd,louskmalt.example,Public sector,,,5975,US,,Series B,public,operations,ticketing-t,18.16,0.9
+P00033,Giaworks plc,giaworks.example,Manufacturing,,,11514,AU,,Private,public,automation,hris-h,12.16,0.43
+P00034,Fonvale,fonvale.example,Software,,,273,JP,,Public,private,automation,crm-y;erp-z,12.03,0.22
+P00035,Quuvale SA,quuvale.example,Manufacturing,,,59142,JP,,Series B,private,automation,billing-q;crm-y;ticketing-t,22.39,0.63
+P00036,Giaridge BV,giaridge.example,Retail,,,119864,FR,,Private,public,operations,erp-z,25.6,0.3
+P00037,Stathprirn BV,stathprirn.example,Banking,,,130,DE,,Series B,private,compliance,billing-q,6.36,0.55
+P00038,Horkwiv,horkwiv.example,Software,,,63,GB,,Public,private,compliance,warehouse-x,16.39,0.59
+P00039,Kehub,kehub.example,Software,,,176,FR,,Private,private,reporting,billing-q;ticketing-t,15.81,0.04
+P00040,Leline Oy,leline.example,Software,,,21875,AU,,Seed,private,analytics,erp-z;payments-p;warehouse-x,3.38,0.89
+P00041,Dregate SA,dregate.example,Manufacturing,,,9402,US,,Series B,public,automation,ticketing-t,12.37,1
+P00042,Solford BV,solford.example,Retail,,,2348,US,,Public,private,reporting,hris-h;warehouse-x,18.95,0.47
+P00043,Shyxcraft,shyxcraft.example,Manufacturing,,,75,US,,Seed,private,reporting,billing-q;warehouse-x,17.73,0.65
+P00044,Sheiworks SA,sheiworks.example,Retail,,,122,FR,,Series C,private,reporting,erp-z;warehouse-x,16.71,0.11
+P00045,Zoupoint,zoupoint.example,Public sector,,,35614,AU,,Seed,public,operations,crm-y,20.83,0.46
+P00046,Queiridge,queiridge.example,Retail,,,6969,FR,,Private,public,automation,hris-h;warehouse-x,20.97,0.69
+P00047,Jisloft,jisloft.example,Media,,,1823,AU,,Seed,private,automation,crm-y,8.86,0.7
+P00048,Baethford BV,baethford.example,Retail,,,229,US,,Public,private,compliance,hris-h,21.99,0.47
+P00049,Tiathgate,tiathgate.example,Banking,,,143,US,,Seed,private,compliance,ticketing-t,4.12,0.19
+P00050,Wiarnwell,wiarnwell.example,Public sector,,,2731,JP,,Series C,private,compliance,billing-q;hris-h,28.94,0.64
+P00051,Trurkfield Inc,trurkfield.example,Retail,,,492,GB,,Series B,private,analytics,billing-q;hris-h,6.6,0.92
+P00052,Keltfield Ltd,keltfield.example,Software,,,463,DE,,Private,private,reporting,erp-z,15.24,0.19
+P00053,Zaerqueind,zaerqueind.example,Retail,,,69,DE,,Public,private,operations,billing-q;crm-y,28.48,0.76
+P00054,Ticraft,ticraft.example,Banking,,,1823,AU,,Private,private,automation,bi-k,27.53,0.86
+P00055,Thiavgrove,thiavgrove.example,Retail,,,11453,FR,,Series A,public,reporting,payments-p,29.9,0.79
+P00056,Mendstack,mendstack.example,Media,,,104,DE,,Series A,private,automation,bi-k;erp-z;payments-p,4.99,0.73
+P00057,Sefield Pty Ltd,sefield.example,Public sector,,,95,FR,,Series A,private,operations,erp-z;payments-p,3.73,0.14
+P00058,Deirloft SA,deirloft.example,Media,,,6138,FR,,Series B,private,compliance,billing-q;ticketing-t,20.52,0.14
+P00059,Stiaxly,stiaxly.example,Software,,,19853,US,,Series B,public,analytics,billing-q;hris-h;warehouse-x,4.47,0.85
+P00060,Lunwell AG,lunwell.example,Manufacturing,,,268,JP,,Series B,private,operations,warehouse-x,29.92,0.26
+P00061,Shewell,shewell.example,Retail,,,268051,US,,Public,public,compliance,bi-k;ticketing-t,14.85,0.9
+P00062,Sterkstack plc,sterkstack.example,Manufacturing,,,25036,GB,,Seed,public,compliance,bi-k;warehouse-x,28.26,0.3
+P00063,Kithdilt,kithdilt.example,Media,,,65,AU,,Private,private,analytics,crm-y;ticketing-t;warehouse-x,6.61,0.17
+P00064,Cyxfend,cyxfend.example,Software,,,4157,US,,Public,private,reporting,bi-k;erp-z,21.64,0.66
+P00065,Saessfield BV,saessfield.example,Media,,,5378,AU,,Private,private,automation,bi-k;payments-p;ticketing-t,5.12,0.64
+P00066,Ciafo SA,ciafo.example,Software,,,82,US,,Series B,private,reporting,erp-z,18.23,0.41
+P00067,Marpryrn AG,marpryrn.example,Software,,,574,DE,,Private,private,automation,hris-h;payments-p;ticketing-t,12.16,0.47
+P00068,Lixline Inc,lixline.example,Banking,,,13354,US,,Series A,public,automation,payments-p,17.67,0.55
+P00069,Levhub AG,levhub.example,Media,,,55,AU,,Private,private,reporting,billing-q,7.38,0.24
+P00070,Naesshiark GmbH,naesshiark.example,Retail,,,37367,FR,,Public,public,automation,billing-q;crm-y;hris-h,7.77,0.76
+P00071,Jidro Pty Ltd,jidro.example,Public sector,,,10666,US,,Series C,private,reporting,billing-q,13.43,0.73
+P00072,Treltloft,treltloft.example,Software,,,389,DE,,Public,private,operations,bi-k;hris-h;ticketing-t,28.84,0.82
+P00073,Kithgrove BV,kithgrove.example,Software,,,9020,FR,,Private,public,operations,billing-q;erp-z,21.45,0.2
+P00074,Journpoint,journpoint.example,Retail,,,5170,GB,,Series C,public,reporting,hris-h;ticketing-t,26.74,0.17
+P00075,Gypoint,gypoint.example,Manufacturing,,,140,US,,Seed,private,operations,payments-p;ticketing-t,4.6,0.44
+P00076,Courask Inc,courask.example,Software,,,80,FR,,Series A,private,operations,bi-k,29.45,0.37
+P00077,Litoum,litoum.example,Public sector,,,87,US,,Private,private,reporting,crm-y;hris-h,1.04,0.16
+P00078,Vuthirn,vuthirn.example,Software,,,220,AU,,Series A,private,reporting,payments-p;ticketing-t,13.85,0.72
+P00079,Dougrim GmbH,dougrim.example,Media,,,11673,AU,,Public,private,operations,bi-k,28.45,0.02
+P00080,Graewell,graewell.example,Banking,,,386,AU,,Private,private,reporting,crm-y,5.96,0.31
+P00081,Seivmae Oy,seivmae.example,Public sector,,,11822,GB,,Public,public,automation,crm-y;ticketing-t;warehouse-x,3.85,0.69
+P00082,Ferkfield,ferkfield.example,Banking,,,616,US,,Series C,private,compliance,bi-k,26.19,0.67
+P00083,Doultmu,doultmu.example,Public sector,,,126,US,,Private,private,reporting,crm-y;ticketing-t,7.54,0.04
+P00084,Shithjo LLC,shithjo.example,Retail,,,619,JP,,Private,private,automation,erp-z;payments-p,20.59,0.09
+P00085,Greifield BV,greifield.example,Software,,,256,US,,Series A,private,reporting,bi-k;crm-y;erp-z,27.73,0.26
+P00086,Bethwell Oy,bethwell.example,Banking,,,61,GB,,Private,private,compliance,bi-k;warehouse-x,21.16,0.37
+P00087,Daernbase plc,daernbase.example,Software,,,633,JP,,Public,private,operations,billing-q;warehouse-x,24.31,0.52
+P00088,Jumport,jumport.example,Retail,,,149,GB,,Public,private,reporting,erp-z;ticketing-t,12.71,0.48
+P00089,Meithlyx Pty Ltd,meithlyx.example,Banking,,,138,US,,Series A,private,operations,ticketing-t,5.84,0.9
+P00090,Lovyr,lovyr.example,Retail,,,893,GB,,Series C,private,reporting,payments-p;warehouse-x,28.67,0.33
+P00091,Thostack,thostack.example,Manufacturing,,,12477,AU,,Public,private,reporting,hris-h,11.56,0.22
+P00092,Ceivgate,ceivgate.example,Manufacturing,,,191,JP,,Series C,private,operations,billing-q;ticketing-t,7.78,0.51
+P00093,Joltfield,joltfield.example,Manufacturing,,,80,AU,,Series C,private,operations,ticketing-t;warehouse-x,5.61,0.83
+P00094,Rystri,rystri.example,Software,,,28649,GB,,Private,public,compliance,bi-k;hris-h;ticketing-t,8.48,0.65
+P00095,Treiport,treiport.example,Retail,,,566,JP,,Series B,private,compliance,payments-p;ticketing-t,21.29,0.22
+P00096,Cevale plc,cevale.example,Software,,,1973,US,,Series C,private,operations,hris-h,3.42,0.36
+P00097,Fosthia,fosthia.example,Public sector,,,38909,JP,,Private,private,compliance,crm-y,17.03,0.71
+P00098,Weskline,weskline.example,Software,,,49980,JP,,Series C,public,compliance,billing-q;warehouse-x,10.74,0.15
+P00099,Grindline,grindline.example,Media,,,995,DE,,Private,private,analytics,billing-q;ticketing-t,11.11,0.42
+P00100,Feimark,feimark.example,Manufacturing,,,63,US,,Public,private,automation,ticketing-t,5.9,0.18
+P00101,Lufield,lufield.example,Retail,,,69,DE,,Seed,private,automation,hris-h;warehouse-x,17.76,0.38
+P00102,Founmere,founmere.example,Media,,,5700,GB,,Public,public,reporting,bi-k;crm-y,17.28,0.54
+P00103,Thishaex,thishaex.example,Banking,,,98,AU,,Series A,private,operations,billing-q;ticketing-t,6.89,0.6
+P00104,Wopoint,wopoint.example,Software,,,52392,JP,,Private,public,compliance,crm-y,12.3,0.09
+P00105,Noloft,noloft.example,Retail,,,2239,GB,,Series C,private,compliance,erp-z,8.6,0.24
+P00106,Jiaport Pty Ltd,jiaport.example,Banking,,,3274,US,,Public,private,reporting,crm-y;warehouse-x,25.8,0.47
+P00107,Vevmere LLC,vevmere.example,Retail,,,97,US,,Private,private,compliance,bi-k;hris-h;ticketing-t,5.14,0.76
+P00108,Zaenni,zaenni.example,Manufacturing,,,209,JP,,Seed,private,reporting,crm-y;ticketing-t,2.75,0.65
+P00109,Mithum,mithum.example,Software,,,406,US,,Series A,private,reporting,crm-y;ticketing-t,28,0.05
+P00110,Groufield,groufield.example,Banking,,,51161,US,,Series B,private,reporting,billing-q;erp-z,3.94,0.5
+P00111,Vobase plc,vobase.example,Software,,,646,JP,,Public,private,automation,hris-h;payments-p,5.11,0.81
+P00112,Ryskgyx Ltd,ryskgyx.example,Public sector,,,12129,DE,,Public,public,operations,billing-q;ticketing-t,19.4,0.67
+P00113,Raewell,raewell.example,Software,,,1308,US,,Series B,private,operations,bi-k;crm-y,7.02,0
+P00114,Shirkridge BV,shirkridge.example,Retail,,,781,US,,Seed,private,analytics,bi-k;billing-q;payments-p,8.77,0.59
+P00115,Drossline,drossline.example,Public sector,,,1367,GB,,Seed,private,analytics,crm-y;hris-h,25.62,0.25
+P00116,Quagrove,quagrove.example,Media,,,208,JP,,Public,private,reporting,erp-z;payments-p,3.17,0.17
+P00117,Jirkmere AG,jirkmere.example,Retail,,,193,US,,Public,private,operations,bi-k;hris-h,12.51,0.13
+P00118,Saline plc,saline.example,Public sector,,,723,US,,Seed,private,reporting,erp-z;warehouse-x,6.04,0.91
+P00119,Lystack Oy,lystack.example,Software,,,2485,AU,,Public,private,operations,warehouse-x,26.67,0.16
+P00120,Viampoint Pty Ltd,viampoint.example,Media,,,4176,US,,Series A,private,analytics,billing-q;erp-z;payments-p,18.81,0.74
+P00121,Jynwell Oy,jynwell.example,Manufacturing,,,54270,US,,Public,public,reporting,warehouse-x,21.11,0.7
+P00122,Stuntin,stuntin.example,Manufacturing,,,13034,GB,,Private,public,operations,billing-q;payments-p,15.91,0.64
+P00123,Kiamere,kiamere.example,Software,,,140,US,,Series C,private,automation,bi-k;billing-q,7.3,0.9
+P00124,Riaskworks Oy,riaskworks.example,Public sector,,,8793,FR,,Private,private,operations,billing-q;warehouse-x,13.72,0.72
+P00125,Mobase,mobase.example,Public sector,,,4865,DE,,Seed,private,reporting,crm-y,9.03,0.08
+P00126,Dylthub,dylthub.example,Software,,,12301,JP,,Seed,private,operations,bi-k;crm-y,22.15,0.11
+P00127,Nerntrou,nerntrou.example,Software,,,214,FR,,Seed,private,analytics,hris-h,14.77,0.94
+P00128,Caeskwell AG,caeskwell.example,Retail,,,50,US,,Seed,private,operations,billing-q;warehouse-x,26.15,0.33
+P00129,Shiagate,shiagate.example,Software,,,475,JP,,Private,private,compliance,crm-y,11.1,0.14
+P00130,Niakou Oy,niakou.example,Software,,,140,US,,Seed,private,analytics,bi-k;crm-y,28.34,0.72
+P00131,Pelgi Inc,pelgi.example,Manufacturing,,,63,AU,,Public,private,automation,ticketing-t,2.01,0.5
+P00132,Somgrove Pty Ltd,somgrove.example,Banking,,,98,US,,Series B,private,analytics,bi-k;hris-h,2.11,0.58
+P00133,Syrngaex Inc,syrngaex.example,Retail,,,144,AU,,Series C,private,analytics,ticketing-t,3.34,0.3
+P00134,Brylgruss Ltd,brylgruss.example,Manufacturing,,,70,DE,,Public,private,reporting,crm-y,7.72,0.67
+P00135,Draeshei Oy,draeshei.example,Software,,,21759,DE,,Private,private,reporting,bi-k;hris-h,18.8,0.6
+P00136,Grostack,grostack.example,Media,,,413,JP,,Series A,private,operations,billing-q,7.29,0.27
+P00137,Gilmere,gilmere.example,Media,,,1768,JP,,Seed,private,reporting,crm-y;hris-h,26.38,0.45
+P00138,Thalgate,thalgate.example,Media,,,387,FR,,Series C,private,compliance,warehouse-x,12.33,0.85
+P00139,Weiskmark Ltd,weiskmark.example,Public sector,,,109,US,,Series C,private,compliance,bi-k;crm-y;erp-z;payments-p,3.32,0.98
+P00140,Traemtiand,traemtiand.example,Software,,,54,GB,,Series A,private,automation,erp-z;ticketing-t,10.69,0.55
+P00141,Graengate,graengate.example,Software,,,624,AU,,Series B,private,automation,billing-q;warehouse-x,14.05,0.99
+P00142,Draltport LLC,draltport.example,Media,,,1190,AU,,Private,private,analytics,crm-y,29.77,0.74
+P00143,Dreiltboss BV,dreiltboss.example,Retail,,,73,GB,,Series A,private,compliance,ticketing-t,13.31,0.02
+P00144,Piaxline BV,piaxline.example,Software,,,710,GB,,Series B,private,compliance,bi-k,29.74,0.57
+P00145,Steigate,steigate.example,Retail,,,51,JP,,Series B,private,automation,billing-q;crm-y,28.25,0.05
+P00146,Greithloft,greithloft.example,Retail,,,6127,DE,,Public,private,automation,erp-z,26.19,0.9
+P00147,Siamjo,siamjo.example,Retail,,,610,GB,,Public,private,analytics,erp-z,29.77,0.17
+P00148,Stetro LLC,stetro.example,Public sector,,,1779,US,,Private,private,analytics,bi-k;ticketing-t,24.66,0.06
+P00149,Harkwell Oy,harkwell.example,Public sector,,,35596,DE,,Private,private,automation,billing-q;crm-y,15.56,0.8
+P00150,Morkridge SA,morkridge.example,Software,,,13908,DE,,Series C,private,analytics,ticketing-t,7.58,0.9
+P00151,Gassford plc,gassford.example,Banking,,,184,US,,Private,private,reporting,billing-q;erp-z,7.42,0.56
+P00152,Jeiwell,jeiwell.example,Banking,,,185452,US,,Public,public,analytics,erp-z,6.38,0.56
+P00153,Pryxmark,pryxmark.example,Retail,,,3239,US,,Series B,private,analytics,billing-q,15.19,0.88
+P00154,Quusbase Oy,quusbase.example,Retail,,,261442,US,,Seed,public,reporting,crm-y;hris-h;warehouse-x,3.43,0.5
+P00155,Doline,doline.example,Media,,,172,FR,,Public,private,operations,crm-y,2.18,0.46
+P00156,Quiasy,quiasy.example,Public sector,,,9329,US,,Series C,private,automation,payments-p,29.16,0.07
+P00157,Proxbase Pty Ltd,proxbase.example,Software,,,2750,DE,,Series C,private,reporting,crm-y,17.55,0.38
+P00158,Zorgrove,zorgrove.example,Retail,,,1219,DE,,Series B,private,automation,crm-y;erp-z;warehouse-x,3.84,0.49
+P00159,Soustack BV,soustack.example,Public sector,,,109,US,,Series C,private,compliance,bi-k;crm-y;erp-z;payments-p,3.32,0.98
+P00160,Steirkstack Inc,steirkstack.example,Public sector,,,149,US,,Series A,private,compliance,hris-h,1.19,0.59
+P00161,Voltcraft,voltcraft.example,Retail,,,1562,US,,Private,private,compliance,ticketing-t,28.32,0.99
+P00162,Boundhub,boundhub.example,Banking,,,359,GB,,Private,private,operations,billing-q;hris-h,3.72,0
+P00163,Malworks Oy,malworks.example,Media,,,560,AU,,Seed,private,operations,erp-z;ticketing-t,21.17,0.94
+P00164,Breworks,breworks.example,Software,,,14317,GB,,Seed,private,reporting,crm-y,10.64,0.93
+P00165,Bouloft Oy,bouloft.example,Banking,,,10430,US,,Public,public,reporting,erp-z,20.51,0.76
+P00166,Mupi,mupi.example,Banking,,,14017,JP,,Seed,public,compliance,bi-k;payments-p,8.89,0.55
+P00167,Nirhub,nirhub.example,Public sector,,,40588,US,,Series A,private,analytics,bi-k,5.6,0.6
+P00168,Lelcraft GmbH,lelcraft.example,Manufacturing,,,297965,US,,Series A,public,operations,hris-h;payments-p;ticketing-t,6.34,0.44
+P00169,Quugate,quugate.example,Software,,,88560,AU,,Seed,private,analytics,warehouse-x,12.51,0.83
+P00170,Wamere GmbH,wamere.example,Software,,,5816,US,,Series C,private,compliance,ticketing-t;warehouse-x,7.01,0.1
+P00171,Vipoint plc,vipoint.example,Retail,,,126,US,,Series B,private,operations,hris-h,9.86,0.06
+P00172,Cugate,cugate.example,Software,,,144,DE,,Private,private,analytics,hris-h;ticketing-t,13.21,0.12
+P00173,Driloft,driloft.example,Manufacturing,,,2532,DE,,Series A,private,automation,bi-k;hris-h,20.49,0.32
+P00174,Thustack BV,thustack.example,Media,,,237,JP,,Seed,private,automation,bi-k,6.79,0.73
+P00175,Vibaex LLC,vibaex.example,Software,,,831,AU,,Series A,private,automation,warehouse-x,8.03,0.92
+P00176,Wugrove,wugrove.example,Retail,,,114,JP,,Seed,private,reporting,hris-h;payments-p;ticketing-t,23.42,0.51
+P00177,Siagrove SA,siagrove.example,Banking,,,642,JP,,Private,private,operations,billing-q;warehouse-x,20.16,0.92
+P00178,Treirline,treirline.example,Media,,,10204,US,,Public,public,analytics,ticketing-t,13.34,0.67
+P00179,Viagrove plc,viagrove.example,Retail,,,7733,GB,,Series B,private,reporting,crm-y;payments-p,13.29,0.71
+P00180,Naeltcalt,naeltcalt.example,Manufacturing,,,223,GB,,Series A,private,reporting,bi-k;billing-q;crm-y,7.47,0.94
+P00181,Bryworks,bryworks.example,Media,,,3589,US,,Series B,private,compliance,warehouse-x,29.69,0.59
+P00182,Fagate Ltd,fagate.example,Retail,,,773,FR,,Public,private,operations,crm-y;payments-p,28.33,0.46
+P00183,Trypoint,trypoint.example,Software,,,10987,US,,Series B,private,operations,billing-q;payments-p;ticketing-t,20.74,0.71
+P00184,Wadrialt,wadrialt.example,Public sector,,,31602,AU,,Series B,private,compliance,bi-k;erp-z,22.54,0.14
+P00185,Siline GmbH,siline.example,Media,,,132,DE,,Seed,private,operations,billing-q;ticketing-t,4.4,0.41
+P00186,Mymmark AG,mymmark.example,Software,,,1181,DE,,Series A,private,automation,bi-k;crm-y;warehouse-x,5.15,0.66
+P00187,Pindfy,pindfy.example,Public sector,,,369,DE,,Public,private,compliance,hris-h,6.6,0.92
+P00188,Fexcraft BV,fexcraft.example,Retail,,,211,JP,,Series C,private,reporting,crm-y;erp-z,8.26,0.88
+P00189,Quosworks plc,quosworks.example,Public sector,,,79,JP,,Public,private,reporting,warehouse-x,9.73,0.73
+P00190,Miathmark Inc,miathmark.example,Retail,,,222,GB,,Series C,private,analytics,erp-z;hris-h;payments-p,18.53,0.01
+P00191,Fanloft,fanloft.example,Public sector,,,178,GB,,Series A,private,automation,crm-y;hris-h,5.52,0
+P00192,Quispoint Oy,quispoint.example,Banking,,,22078,FR,,Series B,private,automation,payments-p;ticketing-t,11.82,0.79
+P00193,Fimark plc,fimark.example,Public sector,,,7396,DE,,Series B,private,reporting,bi-k;crm-y,5.86,0.18
+P00194,Sheibrei LLC,sheibrei.example,Manufacturing,,,751,DE,,Series B,private,analytics,bi-k;erp-z;hris-h,20.71,0.48
+P00195,Norkloft,norkloft.example,Software,,,4327,GB,,Private,private,analytics,bi-k;erp-z;warehouse-x,23.86,0.41
+P00196,Funvale,funvale.example,Software,,,14947,AU,,Public,private,compliance,billing-q;payments-p,3.24,0.68
+P00197,Greivale BV,greivale.example,Media,,,2268,FR,,Private,private,automation,crm-y;ticketing-t,18.55,0.48
+P00198,Soco,soco.example,Software,,,3918,FR,,Series C,private,automation,erp-z;hris-h;payments-p,10.88,0.41
+P00199,Varidge,varidge.example,Retail,,,254510,DE,,Series B,public,operations,hris-h;ticketing-t,18.02,0.88
+P00200,Reline,reline.example,Retail,,,1599,US,,Seed,private,automation,billing-q;hris-h;ticketing-t,27.84,0
+P00201,Hyhub AG,hyhub.example,Banking,,,73,JP,,Series C,private,operations,crm-y,1.36,0.18
+P00202,Steinpoint,steinpoint.example,Software,,,133297,JP,,Series B,public,reporting,hris-h;warehouse-x,6.58,0.25
+P00203,Veworks SA,veworks.example,Software,,,28272,DE,,Public,public,analytics,bi-k,24.31,0.67
+P00204,Treismark,treismark.example,Software,,,219,FR,,Series C,private,automation,bi-k,18.62,0.98
+P00205,Loulge AG,loulge.example,Retail,,,2180,US,,Seed,private,automation,bi-k;billing-q,24.09,0.04
+P00206,Trushub AG,trushub.example,Banking,,,5654,AU,,Series B,public,automation,payments-p;warehouse-x,10.85,0.89
+P00207,Lyworks,lyworks.example,Software,,,1350,DE,,Series C,private,analytics,hris-h,12.35,0.04
+P00208,Saerkjael plc,saerkjael.example,Manufacturing,,,139,JP,,Series A,private,compliance,billing-q;ticketing-t,1.69,0.72
+P00209,Sunju BV,sunju.example,Manufacturing,,,246,US,,Public,private,analytics,erp-z,7.98,0.45
+P00210,Heistack,heistack.example,Public sector,,,1254,US,,Series A,private,reporting,payments-p;ticketing-t,7.33,0.01
+P00211,Louskhub,louskhub.example,Manufacturing,,,3346,US,,Private,private,analytics,payments-p;warehouse-x,11.4,0.08
+P00212,Quitheth,quitheth.example,Manufacturing,,,9266,US,,Private,private,reporting,payments-p;warehouse-x,10.71,0.26
+P00213,Shiahub,shiahub.example,Software,,,277,US,,Series B,private,operations,bi-k;ticketing-t,6.43,0.34
+P00214,Cuhub SA,cuhub.example,Banking,,,5814,US,,Series A,private,reporting,hris-h;warehouse-x,26.87,0.16
+P00215,Houssport LLC,houssport.example,Public sector,,,10920,GB,,Public,public,reporting,ticketing-t,4.73,0.06
+P00216,Miltvale,miltvale.example,Manufacturing,,,151,AU,,Series C,private,compliance,crm-y,7.17,0.38
+P00217,Trilworks,trilworks.example,Media,,,1530,US,,Public,private,reporting,billing-q;hris-h;warehouse-x,27.8,0.41
+P00218,Ceiridge GmbH,ceiridge.example,Retail,,,4643,GB,,Private,private,analytics,bi-k;billing-q,16.45,0.78
+P00219,Baevnern Pty Ltd,baevnern.example,Retail,,,786,JP,,Series C,private,compliance,payments-p,23.21,0.91
+P00220,Fangrove GmbH,fangrove.example,Media,,,24010,US,,Private,private,reporting,bi-k;billing-q,14.37,0.04
+P00221,Dyvmere GmbH,dyvmere.example,Banking,,,33070,JP,,Public,public,operations,bi-k;crm-y,6.99,0.31
+P00222,Trianste,trianste.example,Retail,,,195,AU,,Public,private,automation,ticketing-t,18.51,0.98
+P00223,Thuridge LLC,thuridge.example,Banking,,,3557,US,,Series A,private,automation,bi-k;hris-h;payments-p,20.17,0.5
+P00224,Louloft SA,louloft.example,Manufacturing,,,206,GB,,Seed,private,reporting,bi-k;erp-z;ticketing-t,6.39,0.59
+P00225,Novale Ltd,novale.example,Banking,,,2045,DE,,Seed,private,automation,billing-q;erp-z;payments-p,27.41,0.21
+P00226,Diaskstack,diaskstack.example,Software,,,6228,GB,,Private,public,operations,payments-p;ticketing-t,8.07,0.07
+P00227,Seirridge LLC,seirridge.example,Software,,,393,US,,Public,private,compliance,billing-q;crm-y;erp-z,28.6,0.55
+P00228,Bicraft Inc,bicraft.example,Retail,,,153409,DE,,Series A,private,analytics,erp-z;ticketing-t;warehouse-x,8.7,0.68
+P00229,Trathvale,trathvale.example,Retail,,,138,US,,Seed,private,automation,bi-k,26.23,0.38
+P00230,Roumialt,roumialt.example,Banking,,,76917,FR,,Seed,public,analytics,billing-q;erp-z,12.04,0.4
+P00231,Treincraft Inc,treincraft.example,Retail,,,15073,AU,,Public,private,automation,hris-h;warehouse-x,7.99,0.45
+P00232,Ziapol,ziapol.example,Retail,,,364,GB,,Series A,private,compliance,ticketing-t,25.31,0.83
+P00233,Drywell,drywell.example,Media,,,384,JP,,Series B,private,compliance,bi-k;billing-q;warehouse-x,9.2,0.64
+P00234,Dindworks,dindworks.example,Software,,,3292,DE,,Seed,private,analytics,bi-k;erp-z;hris-h,9.79,0.62
+P00235,Boridge AG,boridge.example,Public sector,,,769,JP,,Private,private,analytics,bi-k;erp-z,26.85,0.35
+P00236,Neisridge SA,neisridge.example,Public sector,,,9617,JP,,Series B,private,reporting,ticketing-t,17.66,0.71
+P00237,Trumloft plc,trumloft.example,Software,,,936,US,,Seed,private,compliance,erp-z,16.31,0.33
+P00238,Dourfield,dourfield.example,Media,,,272,US,,Series A,private,compliance,erp-z,4.57,0.85
+P00239,Quiajind,quiajind.example,Banking,,,4141,FR,,Series A,private,compliance,ticketing-t,28.74,0.25
+P00240,Warfae plc,warfae.example,Banking,,,541,US,,Series C,private,compliance,bi-k;hris-h;warehouse-x,22.43,0.01
+P00241,Shiwell,shiwell.example,Public sector,,,9061,AU,,Public,private,automation,billing-q;hris-h,7.64,0.74
+P00242,Bouxste Pty Ltd,bouxste.example,Manufacturing,,,2392,FR,,Private,private,operations,billing-q;warehouse-x,3.22,0.03
+P00243,Vunloft,vunloft.example,Software,,,33384,DE,,Series C,public,compliance,erp-z;ticketing-t;warehouse-x,5.18,0.1
+P00244,Stexhub,stexhub.example,Manufacturing,,,265,DE,,Public,private,reporting,crm-y;erp-z,6.36,0.33
+P00245,Quuvstack,quuvstack.example,Software,,,3942,US,,Series B,private,analytics,billing-q;ticketing-t,5.09,0.26
+P00246,Poucoult BV,poucoult.example,Banking,,,89,US,,Series B,private,operations,billing-q,3.58,0.59
+P00247,Vyrnstan Inc,vyrnstan.example,Software,,,2911,JP,,Public,private,operations,billing-q,6.09,0.78
+P00248,Hindsuth,hindsuth.example,Software,,,91,US,,Private,private,operations,billing-q,9.05,0.94
+P00249,Riaxmark,riaxmark.example,Software,,,14712,US,,Series B,private,compliance,bi-k;billing-q;payments-p,20.48,0.6
+P00250,Shosstha AG,shosstha.example,Retail,,,19690,JP,,Series B,public,operations,payments-p;ticketing-t,3.28,0.18
+P00251,Caeworks Ltd,caeworks.example,Software,,,71,US,,Public,private,analytics,ticketing-t,27.48,0.8
+P00252,Kousfield,kousfield.example,Public sector,,,614,AU,,Series A,private,analytics,crm-y,8.33,0.21
+P00253,Zeloft GmbH,zeloft.example,Manufacturing,,,2200,US,,Seed,private,compliance,hris-h;ticketing-t;warehouse-x,11.22,0.99
+P00254,Sysswell,sysswell.example,Media,,,265,FR,,Public,private,analytics,billing-q;crm-y,5.48,0.61
+P00255,Thirridge Pty Ltd,thirridge.example,Retail,,,112,FR,,Series B,private,compliance,bi-k,24.07,0.74
+P00256,Miltport LLC,miltport.example,Retail,,,137489,FR,,Private,public,operations,bi-k;hris-h,12.68,0.05
+P00257,Drouwell Oy,drouwell.example,Software,,,1847,GB,,Series C,private,operations,erp-z;payments-p;warehouse-x,23.56,0.11
+P00258,Mouloft,mouloft.example,Retail,,,342,DE,,Series B,private,operations,warehouse-x,29.54,0.36
+P00259,Ryvale Oy,ryvale.example,Public sector,,,384,JP,,Public,private,reporting,billing-q,5.51,0.24
+P00260,Wurprialt Inc,wurprialt.example,Public sector,,,225,DE,,Private,private,analytics,billing-q;payments-p,3.15,0.41
+P00261,Faelford Ltd,faelford.example,Software,,,83637,FR,,Series C,private,automation,erp-z;payments-p,29.53,0.87
+P00262,Shaltport GmbH,shaltport.example,Software,,,601,JP,,Seed,private,operations,hris-h;warehouse-x,25.74,0.23
+P00263,Druxstack Pty Ltd,druxstack.example,Retail,,,602,JP,,Private,private,reporting,erp-z;hris-h;ticketing-t,23.84,0.51
+P00264,Jiline,jiline.example,Public sector,,,416,US,,Seed,private,compliance,billing-q;erp-z,6.79,0.5
+P00265,Hurnprae,hurnprae.example,Media,,,4041,AU,,Series C,private,analytics,bi-k;crm-y,25.93,0.57
+P00266,Thesport Ltd,thesport.example,Retail,,,20936,DE,,Seed,public,reporting,billing-q;hris-h;ticketing-t;warehouse-x,19.04,0.35
+P00267,Libase Pty Ltd,libase.example,Retail,,,7043,US,,Series B,public,compliance,bi-k;erp-z;hris-h,17.72,0.88
+P00268,Draendsex,draendsex.example,Banking,,,110,JP,,Series A,private,analytics,ticketing-t,3.06,0.15
+P00269,Bumwell,bumwell.example,Public sector,,,102210,GB,,Public,private,analytics,billing-q;crm-y,2.97,0.01
+P00270,Quymgate,quymgate.example,Software,,,126,US,,Series B,private,automation,hris-h,14.77,0.72
+P00271,Defield,defield.example,Manufacturing,,,512,FR,,Series B,private,automation,billing-q;ticketing-t,19.89,0.38
+P00272,Gasshiav Pty Ltd,gasshiav.example,Banking,,,211,DE,,Public,private,operations,erp-z;payments-p,4.4,0.39
+P00273,Zesport Pty Ltd,zesport.example,Manufacturing,,,36600,US,,Series B,private,compliance,billing-q;ticketing-t,10.58,0.13
+P00274,Pothli,pothli.example,Software,,,4664,GB,,Seed,private,analytics,billing-q,24.2,0.9
+P00275,Treiline Inc,treiline.example,Public sector,,,764,US,,Series A,private,reporting,billing-q,7.63,0.3
+P00276,Dreloft AG,dreloft.example,Media,,,559,GB,,Seed,private,analytics,billing-q;warehouse-x,10.58,0.89
+P00277,Beimbo,beimbo.example,Manufacturing,,,126,US,,Private,private,compliance,bi-k;erp-z;hris-h,6.7,0.63
+P00278,Deimwell Ltd,deimwell.example,Retail,,,297870,US,,Series C,private,reporting,bi-k;payments-p;warehouse-x,18.14,0.98
+P00279,Wendmark,wendmark.example,Media,,,146,DE,,Public,private,reporting,hris-h,5.56,0.26
+P00280,Treirnstack Oy,treirnstack.example,Software,,,478,DE,,Series C,private,automation,crm-y;erp-z,16.57,0.36
+P00281,Geigrove plc,geigrove.example,Media,,,459,GB,,Private,private,analytics,erp-z;hris-h,26.67,0.47
+P00282,Quiaskmere,quiaskmere.example,Retail,,,2463,US,,Series A,private,analytics,erp-z;payments-p;ticketing-t,28.69,0.61
+P00283,Diabrous BV,diabrous.example,Banking,,,203,GB,,Seed,private,reporting,billing-q;payments-p,1.04,0.49
+P00284,Sturcraft GmbH,sturcraft.example,Media,,,80,AU,,Series C,private,operations,bi-k;ticketing-t,1.05,0.1
+P00285,Sosvale,sosvale.example,Manufacturing,,,112,AU,,Series C,private,reporting,warehouse-x,27.97,0.87
+P00286,Joussmiar Oy,joussmiar.example,Software,,,1097,JP,,Series A,private,compliance,warehouse-x,15.18,0.24
+P00287,Gopoint,gopoint.example,Public sector,,,421,DE,,Private,private,analytics,billing-q,4.34,0.58
+P00288,Dosdrend Pty Ltd,dosdrend.example,Retail,,,465,DE,,Public,private,analytics,warehouse-x,8.13,0.23
+P00289,Gamark,gamark.example,Software,,,72,JP,,Seed,private,analytics,crm-y;payments-p,17.44,0.56
+P00290,Ceipoint Inc,ceipoint.example,Banking,,,10275,FR,,Series C,private,analytics,erp-z;warehouse-x,8.27,0.38
+P00291,Reiridge,reiridge.example,Software,,,128,DE,,Public,private,operations,bi-k;hris-h;warehouse-x,16.82,0.47
+P00292,Johub,johub.example,Public sector,,,299576,US,,Seed,private,analytics,billing-q;hris-h;payments-p,1.42,0.56
+P00293,Cexbria,cexbria.example,Software,,,74,FR,,Public,private,automation,billing-q;crm-y;erp-z,19.06,0.23
+P00294,Quymdrav LLC,quymdrav.example,Retail,,,5226,AU,,Series C,private,compliance,bi-k,6.05,0.69
+P00295,Praerridge AG,praerridge.example,Software,,,951,DE,,Series B,private,operations,bi-k;ticketing-t,10.2,0.65
+P00296,Meigate,meigate.example,Software,,,185741,US,,Seed,private,operations,payments-p;ticketing-t,23.9,0.74
+P00297,Stusgrour AG,stusgrour.example,Retail,,,497,AU,,Seed,private,operations,bi-k,13.35,0.37
+P00298,Zohub plc,zohub.example,Software,,,3063,AU,,Series A,private,operations,ticketing-t,22.85,0.42
+P00299,Dialvale SA,dialvale.example,Media,,,78,US,,Seed,private,analytics,erp-z;ticketing-t;warehouse-x,6.58,0.21
+P00300,Brasswell AG,brasswell.example,Retail,,,60,US,,Seed,private,reporting,billing-q;hris-h;payments-p,4.79,0.7
+P00301,Vynmere Inc,vynmere.example,Software,,,86,US,,Series C,private,reporting,billing-q;crm-y;payments-p,13.82,0.54
+P00302,Davwev Oy,davwev.example,Manufacturing,,,800,DE,,Private,private,analytics,billing-q,20.77,0.32
+P00303,Nomark,nomark.example,Software,,,12789,US,,Seed,private,analytics,erp-z;hris-h,21.49,0.24
+P00304,Pranloft,pranloft.example,Public sector,,,201,GB,,Series A,private,analytics,crm-y;hris-h;ticketing-t,2.13,0.24
+P00305,Zaegrove,zaegrove.example,Media,,,58,US,,Series A,private,reporting,billing-q,3.53,0.68
+P00306,Trouvstack,trouvstack.example,Manufacturing,,,2096,US,,Series C,private,operations,erp-z,29.76,0.61
+P00307,Vovgrove,vovgrove.example,Banking,,,903,US,,Series B,private,operations,payments-p,29.33,0.54
+P00308,Vundru,vundru.example,Software,,,320,AU,,Series C,private,operations,bi-k;hris-h,27,0.99
+P00309,Hialtpoint,hialtpoint.example,Banking,,,736,DE,,Seed,private,reporting,hris-h;ticketing-t,29.53,0.06
+P00310,Keibouv GmbH,keibouv.example,Banking,,,12916,AU,,Series A,public,automation,crm-y;payments-p,29.16,0.14
+P00311,Fipaer LLC,fipaer.example,Banking,,,65,US,,Seed,private,compliance,crm-y;erp-z;ticketing-t,6.11,0.38
+P00312,Grorgraerk Ltd,grorgraerk.example,Media,,,2188,US,,Seed,private,automation,billing-q;hris-h,12.3,0.48
+P00313,Piskline,piskline.example,Retail,,,1667,US,,Private,private,reporting,bi-k;erp-z;ticketing-t,15.06,0.63
+P00314,Kecis GmbH,kecis.example,Retail,,,15609,GB,,Series A,private,compliance,bi-k;billing-q,4.4,0.72
+P00315,Priamark,priamark.example,Retail,,,2707,US,,Series B,private,compliance,bi-k;crm-y;ticketing-t,18.52,0.36
+P00316,Voumark,voumark.example,Software,,,4080,GB,,Private,private,automation,erp-z,18.16,0.48
+P00317,Varkbase plc,varkbase.example,Public sector,,,536,JP,,Series B,private,compliance,bi-k,19.17,0.57
+P00318,Jyndwell,jyndwell.example,Public sector,,,9293,US,,Seed,public,automation,bi-k;hris-h,13.59,0.19
+P00319,Nelford Ltd,nelford.example,Media,,,171739,JP,,Series B,public,operations,bi-k,3.6,0.85
+P00320,Drithworks GmbH,drithworks.example,Banking,,,107,FR,,Public,private,operations,payments-p;warehouse-x,21.66,0.38
+P00321,Droultpoint,droultpoint.example,Banking,,,7201,DE,,Public,public,reporting,bi-k;payments-p,24.93,0.44
+P00322,Moshe plc,yahoo.com,Software,,,123,GB,,Series C,private,operations,bi-k;billing-q,10.83,0.39
+P00323,Raxbreisk,raxbreisk.example,Manufacturing,,,14522,FR,,Private,private,operations,ticketing-t;warehouse-x,10.45,0.33
+P00324,Riacraft,riacraft.example,Retail,,,91536,US,,Seed,private,compliance,billing-q;crm-y,19.29,0.2
+P00325,Joumloft,joumloft.example,Media,,,112,US,,Series C,private,compliance,billing-q,4.22,0.56
+P00326,Jevridge AG,jevridge.example,Software,,,4385,US,,Public,private,analytics,bi-k,12.71,1
+P00327,Trusvale BV,trusvale.example,Public sector,,,6834,FR,,Series A,private,operations,crm-y;hris-h,21.8,0.08
+P00328,Shiashaelt GmbH,shiashaelt.example,Public sector,,,1806,US,,Series C,private,analytics,crm-y,22.78,0.83
+P00329,Jouthpoint Oy,jouthpoint.example,Software,,,609,US,,Series B,private,operations,bi-k;ticketing-t,17.84,0.24
+P00330,Beigia LLC,beigia.example,Banking,,,66,DE,,Series B,private,analytics,bi-k,3.63,0.18
+P00331,Foumark,foumark.example,Retail,,,2532,GB,,Series C,private,reporting,payments-p,27.09,0.72
+P00332,Grothridge BV,grothridge.example,Media,,,101946,DE,,Series C,private,operations,bi-k;crm-y;erp-z,4,0.43
+P00333,Teiquen,teiquen.example,Retail,,,245,DE,,Private,private,automation,hris-h,13.76,0.2
+P00334,Prasford,prasford.example,Retail,,,1913,FR,,Private,private,compliance,bi-k;warehouse-x,16.68,0.25
+P00335,Sialine,sialine.example,Public sector,,,1873,FR,,Seed,private,compliance,bi-k;ticketing-t,23.85,0.65
+P00336,Graeloft,graeloft.example,Media,,,2137,AU,,Series A,private,analytics,crm-y;hris-h;ticketing-t,23.32,0.79
+P00337,Vovza,vovza.example,Software,,,88,US,,Series B,private,analytics,ticketing-t,23.52,0.8
+P00338,Feimkyth,feimkyth.example,Public sector,,,1984,GB,,Series C,private,automation,bi-k;crm-y;erp-z,9.49,0.66
+P00339,Ceiround,ceiround.example,Software,,,130,US,,Seed,private,operations,ticketing-t,9.29,0.83
+P00340,Nondford,nondford.example,Retail,,,5216,JP,,Private,private,reporting,warehouse-x,17.51,0.35
+P00341,Diado SA,diado.example,Public sector,,,17949,FR,,Series B,private,reporting,payments-p,19.68,0.72
+P00342,Stossford,stossford.example,Banking,,,1370,FR,,Private,private,reporting,ticketing-t;warehouse-x,28.65,0.26
+P00343,Piapy,piapy.example,Banking,,,123,JP,,Series C,private,operations,billing-q,3.48,0.43
+P00344,Beimere AG,beimere.example,Banking,,,5979,DE,,Series A,public,operations,crm-y,14.25,0.03
+P00345,Jeivridge Ltd,jeivridge.example,Software,,,230951,AU,,Series A,private,compliance,payments-p,16.44,0.7
+P00346,Quouthmere Pty Ltd,quouthmere.example,Banking,,,508,AU,,Series A,private,analytics,erp-z;warehouse-x,6.08,0.61
+P00347,Namgate Inc,namgate.example,Media,,,205,GB,,Series C,private,operations,erp-z;payments-p,6.59,0.16
+P00348,Reiport SA,reiport.example,Media,,,511,JP,,Public,private,operations,billing-q;crm-y;warehouse-x,6.8,0.97
+P00349,Carngult,carngult.example,Media,,,237,AU,,Series B,private,automation,hris-h;payments-p;ticketing-t,4.21,0.9
+P00350,Jaemere,jaemere.example,Banking,,,57,JP,,Private,private,analytics,bi-k;crm-y;ticketing-t,2.25,0.29
+P00351,Vathgrove SA,vathgrove.example,Banking,,,14126,US,,Series A,private,compliance,crm-y;warehouse-x,8.23,0.77
+P00352,Drigrove SA,drigrove.example,Banking,,,615,US,,Series C,private,operations,erp-z;payments-p;ticketing-t,18.55,0.81
+P00353,Zerkbern,zerkbern.example,Software,,,627,US,,Series C,private,reporting,crm-y;ticketing-t,7.53,0.33
+P00354,Siapoint,siapoint.example,Public sector,,,2261,FR,,Private,private,analytics,billing-q;ticketing-t,6.17,0.31
+P00355,Brelport SA,brelport.example,Retail,,,2920,GB,,Public,private,reporting,bi-k,11.26,0.51
+P00356,Treipoint,treipoint.example,Media,,,348,US,,Public,private,operations,erp-z;hris-h,4.7,0.28
+P00357,Varnvale,varnvale.example,Software,,,5094,DE,,Series B,private,operations,ticketing-t;warehouse-x,8.04,0.49
+P00358,Traewell Inc,traewell.example,Media,,,4904,US,,Series B,private,compliance,crm-y,5.42,0.5
+P00359,Firbase Inc,firbase.example,Media,,,35718,JP,,Public,public,operations,bi-k;erp-z;hris-h,13.48,0.29
+P00360,Zynhub,zynhub.example,Retail,,,3441,JP,,Series B,private,operations,crm-y;ticketing-t,28.32,0.07
+P00361,Vessla,vessla.example,Software,,,621,AU,,Series A,private,compliance,bi-k;crm-y;hris-h,20.67,0.42
+P00362,Shinwell,shinwell.example,Software,,,9447,GB,,Seed,public,compliance,hris-h;warehouse-x,5.74,0.08
+P00363,Wopund,wopund.example,Manufacturing,,,57,FR,,Private,private,operations,bi-k,6.69,0.6
+P00364,Quiamgrex,quiamgrex.example,Media,,,6199,FR,,Seed,public,compliance,bi-k;crm-y,4.58,0.82
+P00365,Jigrove AG,jigrove.example,Banking,,,4427,FR,,Private,private,analytics,bi-k,23.57,0.18
+P00366,Braskline,braskline.example,Manufacturing,,,471,GB,,Public,private,compliance,hris-h;ticketing-t,20.72,0.09
+P00367,Puxford SA,puxford.example,Banking,,,130,FR,,Seed,private,analytics,warehouse-x,5.84,0.97
+P00368,Shevprer,shevprer.example,Retail,,,243557,US,,Private,public,analytics,hris-h,6.75,0.85
+P00369,Prokyth Oy,prokyth.example,Software,,,1551,US,,Public,private,automation,billing-q,10.67,0.2
+P00370,Quourkco,quourkco.example,Software,,,857,US,,Seed,private,reporting,payments-p;warehouse-x,17.86,0.95
+P00371,Povbase,povbase.example,Media,,,253075,US,,Series C,private,compliance,payments-p;ticketing-t;warehouse-x,17.69,0.31
+P00372,Piswell AG,piswell.example,Software,,,2942,AU,,Seed,private,automation,billing-q;erp-z;warehouse-x,6.62,0.65
+P00373,Pevale Inc,pevale.example,Public sector,,,213770,AU,,Public,public,analytics,hris-h;payments-p;ticketing-t,3.15,0.54
+P00374,Naewith,naewith.example,Software,,,61,AU,,Series B,private,automation,payments-p;ticketing-t,29.45,0.93
+P00375,Volpern plc,volpern.example,Public sector,,,13480,US,,Series C,private,compliance,bi-k;hris-h,10.59,0.58
+P00376,Thaltridge Ltd,thaltridge.example,Banking,,,4776,DE,,Series B,private,reporting,ticketing-t,29.33,0.62
+P00377,Drorkgria Ltd,drorkgria.example,Media,,,8162,AU,,Seed,public,reporting,erp-z;payments-p,25.8,0.27
+P00378,Briandwell,briandwell.example,Banking,,,268862,JP,,Seed,private,compliance,bi-k;warehouse-x,20.09,0.63
+P00379,Drisrou,drisrou.example,Manufacturing,,,548,US,,Series B,private,compliance,billing-q;payments-p;ticketing-t,4.38,0.05
+P00380,Sheigrove Pty Ltd,sheigrove.example,Manufacturing,,,170,DE,,Series A,private,reporting,ticketing-t;warehouse-x,11.72,0.22
+P00381,Jossline,jossline.example,Media,,,6905,JP,,Series C,private,operations,billing-q,3.5,0.19
+P00382,Zerngrove,zerngrove.example,Retail,,,9371,JP,,Public,public,automation,payments-p,27.98,0.66
+P00383,Deltryx,deltryx.example,Manufacturing,,,92169,AU,,Private,private,automation,bi-k;warehouse-x,8.12,0.67
+P00384,Treissshia plc,treissshia.example,Software,,,701,US,,Public,private,compliance,erp-z,3.84,0.41
+P00385,Keltwell,keltwell.example,Public sector,,,11861,US,,Private,public,reporting,payments-p;ticketing-t;warehouse-x,20.95,0.37
+P00386,Mokes,mokes.example,Public sector,,,807,FR,,Seed,private,analytics,crm-y;hris-h;payments-p,4.32,0.06
+P00387,Curvale LLC,curvale.example,Banking,,,61,JP,,Series A,private,automation,bi-k;erp-z,7.79,0.45
+P00388,Shialoft,shialoft.example,Public sector,,,1783,JP,,Public,private,operations,payments-p,10.62,0.89
+P00389,Hanbase plc,hanbase.example,Manufacturing,,,229,JP,,Series C,private,compliance,payments-p;warehouse-x,7.58,0.48
+P00390,Thafield Inc,thafield.example,Manufacturing,,,521,GB,,Series B,private,operations,payments-p,25.37,0.36
+P00391,Voltpoint AG,voltpoint.example,Retail,,,101,US,,Series A,private,operations,hris-h;payments-p,12.4,0.26
+P00392,Druhub BV,druhub.example,Banking,,,8152,US,,Series A,public,operations,ticketing-t;warehouse-x,3.51,0.04
+P00393,Vondshaend,vondshaend.example,Software,,,1360,AU,,Series C,private,operations,crm-y,15.93,0.11
+P00394,Risnae Inc,risnae.example,Software,,,1088,GB,,Private,private,reporting,billing-q,19.85,0.07
+P00395,Tibase,tibase.example,Software,,,11770,US,,Series A,public,analytics,billing-q,3.99,0.93
+P00396,Shaeport,shaeport.example,Banking,,,181537,AU,,Series C,private,compliance,warehouse-x,8.78,0.73
+P00397,Nyrloft,nyrloft.example,Retail,,,752,US,,Private,private,reporting,hris-h;warehouse-x,20.98,0.25
+P00398,Shouwell,shouwell.example,Software,,,165550,US,,Public,public,reporting,crm-y;erp-z;warehouse-x,13.35,0.12
+P00399,Hinstorn Inc,hinstorn.example,Software,,,288,US,,Public,private,operations,billing-q;crm-y,28.28,0.38
+P00400,Tryridge plc,tryridge.example,Software,,,59,US,,Series A,private,analytics,hris-h;warehouse-x,20.62,0.62

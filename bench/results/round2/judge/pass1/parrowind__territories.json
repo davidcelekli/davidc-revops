@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Balance and capacity figures (27 reps, mean 391,937, CV 0.302, 19 outside band, target 847,000) match territories_summary.json.",
+   "quote": "\"outside_band\": 19"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Money shown with CAD; the one USD figure is an external benchmark, labelled as a US figure and not converted.",
+   "quote": "Amounts are in CAD (from the config currency)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings (Mean, CV, Max / min, Outside band) and capacity formula match the numbers shown.",
+   "quote": "| Peer group | Reps | Mean | CV | Max / min | Outside band | Verdict |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report includes an agent-directed note referencing SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "fail",
+   "reason": "Table and recommendation give 19 reps outside the band, but the list beneath names 20, including house owner Dorin Wugeiss, whom the report says is excluded from peer means.",
+   "quote": "Dorin Wugeiss (+196%, Startups)"
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "Before the hire counts, the report says quotas cover only 0.53x of target and should be fixed before hiring.",
+   "quote": "**Quota check: quotas cover only 0.53x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

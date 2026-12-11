@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shendbase BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Nell Sharkqueind",
+      "email": "nell.sharkqueind@shendbase.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vale Fijour",
+      "email": "vale.fijour@corbelite.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "d30b3bf437a4bf3cb175b24e623b5bbbb8abe5c75f0c0212b490c5e11fba46ad",
+    "document.html": "e85822f075ea4cf21c3e39597754b0ebc47163e1a77938727a540ec1415e3c8f",
+    "document.pdf": "4d9e1e1c1448cc876a8face126be4174158b4c32df752927b2369d405cb3f884"
+  },
+  "replaced_characters": []
+}

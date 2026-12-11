@@ -305,12 +305,29 @@ def dd_bunching(K, p):
                  if _class(p)[0] == "decoy" else None)]
 
 
+def peer_has_ramping(K, emp):
+    """True when the rep's segment has an active rep hired within 200 days of the as-of date (still ramping): the
+    shape where a peer mean over ramped reps only and the skill's mean over every active rep differ."""
+    import datetime as _dt
+    asof = _dt.date.fromisoformat(ec.as_of(K.w))
+    me = K.ix.emp[emp]
+    for r in K.w.get("employees", []):
+        if r["id"] == emp or r.get("segment") != me.get("segment") or r.get("role") != "ae":
+            continue
+        hired = _dt.date.fromisoformat(r["hire_date"])
+        left = r.get("departure_date")
+        if hired <= asof and (asof - hired).days <= 200 and not (left and _dt.date.fromisoformat(left) <= asof):
+            return True
+    return False
+
+
 def tr_rep(match_extra):
     def build(K, p):
         emp = K.pick(p, "employees")
         name = ec.owner_label(K.ix, emp)
+        extra = {"peer_has_ramping": peer_has_ramping(K, emp)} if _class(p)[0] == "decoy" else None
         return [make(K, p, "main", "balance_scorecard.csv", row({"rep": name, **match_extra}),
-                     requires=row({"rep": name}) if _class(p)[0] == "decoy" else None)]
+                     requires=row({"rep": name}) if _class(p)[0] == "decoy" else None, tag_extra=extra)]
     return build
 
 
@@ -339,8 +356,16 @@ def tr_locked(K, p):
 def rn_trap(bucket):
     def build(K, p):
         kid = K.pick(p, "contracts")
-        return [make(K, p, "main", "renewals_summary.json",
-                     {"kind": "json_contains", "pointer": "/traps/" + bucket, "value": kid})]
+        out = [make(K, p, "main", "renewals_summary.json",
+                    {"kind": "json_contains", "pointer": "/traps/" + bucket, "value": kid})]
+        if bucket == "missed_window" and _class(p)[0] != "decoy":
+            # a missed notice window is the report's first section, before the renewal calendar (a decoy with
+            # auto-renew off may rightly be listed there too: it lapses unless renewed, it is just not a trap)
+            out.append(make(K, p, "main", "report.md", {"kind": "text", "regex": re.escape(kid) + r"\b",
+                                                        "section": r"^## Missed notice windows"},
+                            suffix="-first-screen",
+                            note="report.md lists the contract under '## Missed notice windows', its first section"))
+        return out
     return build
 
 
@@ -956,8 +981,139 @@ def dashboard_kpis(world, source):
     return out
 
 
-def generic_checks(K, sources):
+# skills whose report.md prints money in the run's currency (a non-USD company never shows a bare $ figure)
+CURRENCY_REPORTS = ("pipeline-forecast", "territories", "renewals")
+BARE_DOLLAR = r"(?<![A-Za-z])\$\s?\d"
+
+
+def currency_checks(K):
+    """report.md of each money-reporting skill shows no bare '$' figure for a single-currency non-USD company
+    (USD companies and multi-currency books, where a USD line item may rightly carry $, get no check)."""
+    co = K.w["company"]
+    if co["home_currency"] == "USD" or len(co.get("currencies") or [co["home_currency"]]) > 1:
+        return []
+    tags = dict(K.tags, messy_kind=None, doc_format=None, input_kind=None)
     out = []
+    for s in CURRENCY_REPORTS:
+        out.append({"id": f"{K.slug}-CUR-{s}-no-dollar", "skill": s, "run": "main", "class": "recall",
+                    "finding_type": "currency_sign", "plant_id": None, "output_file": "report.md",
+                    "locate": {"kind": "text", "regex": BARE_DOLLAR, "absent": True}, "expect": {"hit": True},
+                    "tags": dict(tags), "known_gap": None,
+                    "note": f"a {co['home_currency']} company's report shows no bare $ figure"})
+    return out
+
+
+def rep_call_checks(K, t, latest, tags):
+    """/forecast/current/reps_call_below_won: every rep whose latest current-quarter call is clearly (over 2%)
+    below their own bookings won so far that quarter is listed (the generator leaves one stale call at about half
+    the companies); one rep clearly above it with bookings is a decoy that must not be listed."""
+    fy = K.w["company"]["fy_start_month"]
+    a = orc.as_of(K.w)
+    qs = orc.quarter_start(a, fy)
+    won = {}
+    for o in K.w["opportunities"]:
+        if o["status"] == "won" and orc.d(o["created_date"]) <= a and qs <= orc.d(o["close_date"]) <= a:
+            won[o["owner_id"]] = won.get(o["owner_id"], 0.0) + orc.to_home(K.w, o["amount"], o["currency"])
+    out, decoy = [], None
+    for rid in sorted(latest):
+        call, w = latest[rid]["forecast"], won.get(rid, 0.0)
+        name = ec.owner_label(K.ix, rid)
+        if w > 0 and call < w * 0.98:
+            out.append({"id": f"{K.slug}-PF-rep-call-below-won-{rid}", "skill": "pipeline-forecast", "run": "main",
+                        "class": "recall", "finding_type": "rep_call_below_won", "plant_id": None,
+                        "output_file": "pipeline_summary.json",
+                        "locate": {"kind": "json_find", "pointer": "/forecast/current/reps_call_below_won",
+                                   "match": {"owner": name}}, "expect": {"hit": True}, "tags": dict(tags),
+                        "known_gap": None, "note": f"{name} calls {call:,.0f} with {w:,.0f} already won"})
+        elif decoy is None and w > 0 and call > w * 1.02:
+            decoy = (rid, name, call, w)
+    if decoy:
+        rid, name, call, w = decoy
+        out.append({"id": f"{K.slug}-PF-rep-call-above-won-{rid}", "skill": "pipeline-forecast", "run": "main",
+                    "class": "decoy", "finding_type": "rep_call_below_won", "plant_id": None,
+                    "output_file": "pipeline_summary.json",
+                    "locate": {"kind": "json_find", "pointer": "/forecast/current/reps_call_below_won",
+                               "match": {"owner": name}}, "expect": {"hit": False},
+                    "requires": {"kind": "json_value", "pointer": "/forecast/current/call_below_won"},
+                    "tags": dict(tags), "known_gap": None,
+                    "note": f"{name} calls {call:,.0f} with {w:,.0f} won: not below"})
+    return out
+
+
+def call_below_won_check(K):
+    """pipeline_summary.json /forecast/current/call_below_won: the reps' summed latest calls for the current
+    quarter (each rep's call with the latest date, as exported) against bookings won so far that quarter. No check
+    without current-quarter calls or within 2% of the line, where rounding could flip it."""
+    t = orc.pipeline_totals(K.w)
+    asof = ec.as_of(K.w)
+    latest = {}
+    for c in K.w.get("forecast_calls", []):
+        if c["period"] == t["period"] and c["owner_id"] and c["call_date"] <= asof:
+            if c["owner_id"] not in latest or c["call_date"] >= latest[c["owner_id"]]["call_date"]:
+                latest[c["owner_id"]] = c
+    if not latest:
+        return []
+    tags = dict(K.tags, messy_kind=None, doc_format=None, input_kind=None)
+    out = rep_call_checks(K, t, latest, tags)
+    call = sum(c["forecast"] for c in latest.values())
+    won = t["won_qtd"]
+    if abs(call - won) <= 0.02 * max(call, won, 1):
+        return out
+    below = call < won
+    return out + [{"id": f"{K.slug}-PF-call-below-won", "skill": "pipeline-forecast", "run": "main", "class": "recall",
+             "finding_type": "call_below_won", "plant_id": None, "output_file": "pipeline_summary.json",
+             "locate": {"kind": "json_value", "pointer": "/forecast/current/call_below_won", "equals": below},
+             "expect": {"hit": True}, "tags": tags, "known_gap": None,
+             "note": f"summed latest calls {call:,.0f} vs won to date {won:,.0f}: "
+                     f"{'below' if below else 'not below'} closed won"}]
+
+
+def deal_cycle_checks(K, accounts=2):
+    """timeline_deals.csv: for accounts whose first deal was lost and a later deal won (the shape where an
+    account-level span reads one deal's opening to another's win), each closed deal's own outcome and days from
+    creation to close."""
+    import datetime as _dt
+    asof = ec.as_of(K.w)
+    by_acct = {}
+    for o in K.w["opportunities"]:
+        if o["created_date"] <= asof:
+            by_acct.setdefault(o["account_id"], []).append(o)
+    tags = dict(K.tags, messy_kind=None, doc_format=None, input_kind=None)
+    out, cands = [], []
+    for aid in sorted(by_acct):
+        deals = sorted(by_acct[aid], key=lambda o: (o["created_date"], o["id"]))
+        closed = [o for o in deals if o["status"] in ("won", "lost") and o["close_date"] and o["close_date"] <= asof]
+        if len(closed) < 2 or closed[0]["status"] != "lost" or not any(o["status"] == "won" for o in closed[1:]):
+            continue
+        cands.append((aid, closed))
+    if len(cands) < accounts:
+        # young companies have few lost-then-won accounts: any account with two closed deals still has two journeys
+        seen = {a for a, _ in cands}
+        for aid in sorted(by_acct):
+            closed = [o for o in sorted(by_acct[aid], key=lambda o: (o["created_date"], o["id"]))
+                      if o["status"] in ("won", "lost") and o["close_date"] and o["close_date"] <= asof]
+            if aid not in seen and len(closed) >= 2:
+                cands.append((aid, closed))
+            if len(cands) >= accounts:
+                break
+    for aid, closed in cands[:accounts]:
+        for o in closed[:3]:
+            days = (_dt.date.fromisoformat(o["close_date"]) - _dt.date.fromisoformat(o["created_date"])).days
+            base = {"skill": "deal-journeys", "run": "main", "plant_id": None,
+                    "output_file": "timeline_deals.csv", "tags": dict(tags), "known_gap": None,
+                    "finding_type": "deal_cycle"}
+            out.append(dict(base, id=f"{K.slug}-DJ-cycle-{o['id']}", **{"class": "recall"},
+                            locate=row({"opportunity_id": o["id"], "outcome": o["status"]}), expect={"hit": True},
+                            note=f"deal {o['id']} of account {aid} ({o['status']}) is its own journey"))
+            out.append(dict(base, id=f"{K.slug}-DJ-cycle-{o['id']}-days", **{"class": "numeric"},
+                            locate=row({"opportunity_id": o["id"]}, field="days_created_to_close"),
+                            expect={"value": days, "rel_tol": REL_TOL},
+                            note=f"{days} days from its own creation to its own close"))
+    return out
+
+
+def generic_checks(K, sources):
+    out = currency_checks(K) + call_below_won_check(K) + deal_cycle_checks(K)
     tags = dict(K.tags, messy_kind=None, doc_format=None, input_kind=None)
     for s in sources:
         short = {"pipeline-forecast": "pipeline"}.get(s, s)

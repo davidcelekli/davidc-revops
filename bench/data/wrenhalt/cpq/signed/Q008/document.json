@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Voundfield LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Zev Gasktu",
+      "email": "zev.gasktu@voundfield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Orin Deidruth",
+      "email": "orin.deidruth@wrenhalt.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "cbaf6bd21f2889dfb9d62cf2a65b596f199cd21007e048d49ff30a82fe287fd3",
+    "document.html": "9895d77eabc3fca311236f2ec2a1e8afc7acc793610b86239cbf8047711606ee",
+    "document.pdf": "8e6f84c44d5ca6f88fd7e93ae90b0420cea6f4ecf1fc5a3d9049ce373ad875db"
+  },
+  "replaced_characters": []
+}

@@ -542,7 +542,7 @@ def recommend(call, record, cfg, stages, proposals, flagged_out, allow_closed=Fa
         for r in rows:
             if r["status"] in ("change", "review") and not same_value(r["current"], r["value"]):
                 held.append({**r, "status": "dropped", "by": r.get("by", "rule"),
-                             "reason": f"record is {now_stage}; a closed record isn't changed from a call (run with --allow-closed to include it)."})
+                             "reason": f"record is {now_stage}; a closed record isn't changed from a call unless you ask to reopen it."})
             else:
                 keep.append(r)
         rows = keep
@@ -565,6 +565,36 @@ def fmt(v):
     if isinstance(v, int):
         return f"{v:,}"
     return str(v)
+
+
+# A currency as written right before a figure: CA$, US$, A$, $, €, £, ¥, or an ISO code such as CAD or EUR
+# ("ARR 48,000" is not a currency).
+ISO_CODES = "USD|CAD|AUD|NZD|EUR|GBP|JPY|CHF|SEK|NOK|DKK|INR|SGD|HKD|MXN|BRL|ZAR|CNY|PLN|CZK|ILS|AED|KRW"
+RE_QUOTED_MONEY = re.compile(r"(?<![A-Za-z])(?P<cur>(?:[A-Z]{1,2})?\$|[€£¥]|(?:" + ISO_CODES + r")\s?)\s?(?P<num>\d[\d,]*(?:\.\d+)?)\s?(?P<suf>[kKmM])?(?![\w.])")
+
+
+def quote_currency(quote, value):
+    """The currency the quote writes before this value ("CA$3,900" for 3900), or "" when it names none or more than one."""
+    try:
+        want = float(str(value).replace(",", ""))
+    except ValueError:
+        return ""
+    found = set()
+    for m in RE_QUOTED_MONEY.finditer(quote or ""):
+        n = float(m.group("num").replace(",", "")) * {"k": 1e3, "m": 1e6}.get((m.group("suf") or "").lower(), 1)
+        if abs(n - want) < 0.005:
+            found.add(m.group("cur").strip() + (" " if m.group("cur")[0].isalpha() and not m.group("cur").endswith("$") else ""))
+    return found.pop() if len(found) == 1 else ""
+
+
+def fmt_amount(v, cur=""):
+    """An amount with thousands grouped and the currency before it; text that isn't a number is left as it is."""
+    try:
+        n = float(str(v).replace(",", ""))
+    except ValueError:
+        return str(v)
+    body = f"{abs(n):,.0f}" if n.is_integer() else f"{abs(n):,.2f}"
+    return ("-" if n < 0 else "") + cur + body
 
 
 def same_value(a, b):
@@ -802,6 +832,8 @@ def render_report(results, changes, not_mapped, flagged, asks, counts, crm_name,
          f"- **{nm('Check')}**: a person should confirm it before it is written.",
          f"- **{nm('No change')}**: the record already says so.",
          f"- **{nm('Held back')}**: the quote doesn't support the value, or the record is already won or lost, so it isn't recommended.", ""]
+    legend_end = len(L) - 1
+    named_currency = False
     for r in results:
         call, rec = r["call"], r["record"]
         L += [f"## {call['id']}" + (f": {rec.get('account')}" if rec and rec.get("account") else ""), ""]
@@ -817,17 +849,27 @@ def render_report(results, changes, not_mapped, flagged, asks, counts, crm_name,
             L += ["Note: closed-state check unavailable: the record's stage can't be read, so a won or lost deal would not be held back.", ""]
         shown = [x for x in r["rows"] if x["status"] != "empty"]
         if not shown:
-            L += ["The call states none of the fields.", ""]
+            L += ["No change is recommended from this call." if r["held"] else "The call states none of the fields.", ""]
         else:
             L += ["| Field | In the CRM now | Recommended | Status | From the call |", "|---|---|---|---|---|"]
             for x in shown:
                 field = nm(x["label"]) + (f" ({cols[x['key']]})" if cols.get(x["key"]) and cols[x["key"]] != x["key"] else "")
                 why = f"“{cell(x['quote'])}”" + (f"<br>{cell(x['reason'])}" if x["reason"] else "")
-                L.append(f"| {cell(field)} | {cell(fmt(x['current'])) or '(blank)'} | {cell(fmt(x['value']))} | {st(x['status'])} | {why} |")
+                now, rec_v = fmt(x["current"]), fmt(x["value"])
+                if x["key"] == "amount":
+                    cur = quote_currency(x["quote"], x["value"])
+                    named_currency = named_currency or bool(cur)
+                    now = fmt_amount(x["current"], cur) if str(x["current"]).strip() else ""
+                    rec_v = fmt_amount(x["value"], cur)
+                L.append(f"| {cell(field)} | {cell(now) or '(blank)'} | {cell(rec_v)} | {st(x['status'])} | {why} |")
             L.append("")
         if r["held"]:
             L += [f"{nm('Held back')}:", ""]
-            L += [f"- {nm(x['label'])} “{cell(fmt(x['value']))}” ({x.get('by', 'rule')}): {x['reason']}" for x in r["held"]]
+            for x in r["held"]:
+                cur = quote_currency(x["quote"], x["value"]) if x["key"] == "amount" else ""
+                named_currency = named_currency or bool(cur)
+                shown_v = fmt_amount(x["value"], cur) if x["key"] == "amount" else fmt(x["value"])
+                L.append(f"- {nm(x['label'])} “{cell(shown_v)}” ({x.get('by', 'rule')}): {x['reason']}")
             L.append("")
     if email_info:
         L += render_email(email_info)
@@ -868,10 +910,14 @@ def render_report(results, changes, not_mapped, flagged, asks, counts, crm_name,
             L.append(f"- {q['call']} · {q['field']}: {q['question']}" + (f" “{cell(q['context'])}”" if q["context"] else "")
                      + (f" ({named}: {', '.join(q['candidates'])})" if q["context"] and (q["candidates"] or q["field"] != "record_id") else ""))
         L.append("")
+    if named_currency:
+        # Known only once the tables are written; the line joins the legend at the top.
+        L.insert(legend_end, "- Amounts are shown in the currency the call names. The CRM record's own currency isn't "
+                             "read, so confirm the record is in that currency before an amount is written.")
     L += ["## To write these to the CRM", "",
-          f"{len(changes)} change(s) are in `changes.proposed.json`. Show the user each one. Copy the file to "
-          "`changes.approved.json` and set `approved: true` on the changes they agree to, then run `--apply` "
-          "(a dry run) and `--apply ... --execute`. A rollback file is written before anything changes.", ""]
+          f"{len(changes)} change(s) are listed in `changes.proposed.json`. Review each change: nothing is written to the "
+          "CRM until you approve it. Approved changes are shown first as a dry run, and a rollback file is saved "
+          "before anything is written.", ""]
     return "\n".join(L)
 
 

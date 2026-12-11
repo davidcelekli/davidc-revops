@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "21 Example Road",
+    "billing_contact": "Sable Cuthzo",
+    "billing_email": "ap@wofield.example",
+    "company_number": "CN-52432",
+    "name": "Wofield",
+    "phone": "555-0170",
+    "po_number": "PO-9596",
+    "registered_address": "84 Example Road",
+    "tax_id": "EX-TAX-560277"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "45",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Wofield",
+  "signatories": [
+    {
+      "email": "sable.cuthzo@wofield.example",
+      "name": "Sable Cuthzo",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ines.niavdria@caskwell.example",
+      "name": "Inès Niavdria",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Wofield only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CASK-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Caskwell Provisions Inc.",
+    "seller_name": "Caskwell Provisions",
+    "use_case": "Analytics for Wofield"
+  }
+}

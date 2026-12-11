@@ -249,6 +249,69 @@ class Journey(Base):
         self.assertIn("before the deal", s)   # no MQL: the first phase is named for what ends it
         self.assertNotIn("pre-MQL", s)
 
+    def deals_file(self):
+        write_csv(os.path.join(self.dir, "td.csv"), [
+            ["account", "opportunity_id", "type", "created", "closed", "outcome", "days_created_to_close"],
+            ["B1", "N1", "New business", "2026-02-01", "2026-03-01", "won", "28"],
+            ["B1", "E1", "Expansion", "2026-05-01", "2026-06-01", "won", "31"]])
+        return "td.csv"
+
+    def test_milestone_hover_names_both_deals_when_the_gap_spans_two(self):
+        # Closed won (N1) to Expansion (E1) is 92 days between two different deals: the hover must say so
+        m = self.model(self.timeline_files(), as_of="2026-11-30")
+        ms = {(x["kind"], x["date"]): x for x in m["opts"]["milestones"]["B1"]}
+        e1 = ms[("expansion", "2026-06-01")]
+        self.assertEqual(e1["deal"], "E1")
+        self.assertIn("92 days after closed won", e1["since"])
+        self.assertIn("N1", e1["since"])
+        self.assertIn("E1", e1["since"])
+        self.assertNotIn("deal_gap", e1)   # no per-deal data and no earlier milestone of E1
+        won = ms[("closed_won", "2026-03-01")]
+        self.assertEqual(won["since"], "28 days after deal opened")   # same deal: no names needed
+        self.assertNotIn("deal_gap", won)
+
+    def test_per_deal_gap_from_the_skills_deal_file(self):
+        w = dict(self.timeline_files(), deals=self.deals_file())
+        m = self.model(w, as_of="2026-11-30")
+        ms = {(x["kind"], x["date"]): x for x in m["opts"]["milestones"]["B1"]}
+        self.assertEqual(ms[("expansion", "2026-06-01")]["deal_gap"],
+                         "E1 took 31 days from its opening (2026-05-01) to its close")
+        self.assertNotIn("deal_gap", ms[("expansion", "2026-09-01")])   # E2 is not in the deal file
+
+    def test_per_deal_gap_from_an_earlier_milestone_of_the_same_deal(self):
+        write_csv(os.path.join(self.dir, "tm2.csv"), [
+            ["account", "milestone", "date", "label", "opportunity_id"],
+            ["B1", "first_touch", "2026-01-02", "First touch", "N2"], ["B1", "deal_created", "2026-01-20", "Deal opened", "N1"],
+            ["B1", "closed_won", "2026-03-01", "Closed won", "N2"]])
+        self.timeline_files()
+        m = self.model({"type": "journey", "title": "J", "data": "tp.csv", "milestones": "tm2.csv"}, as_of="2026-11-30")
+        won = next(x for x in m["opts"]["milestones"]["B1"] if x["kind"] == "closed_won")
+        self.assertIn("N1", won["since"])
+        self.assertEqual(won["deal_gap"], "58 days after first touch of N2")
+
+    def two_deal_files(self):
+        self.timeline_files()
+        write_csv(os.path.join(self.dir, "tm3.csv"), [
+            ["account", "milestone", "date", "label", "opportunity_id"],
+            ["B1", "first_touch", "2026-01-02", "First touch", ""], ["B1", "deal_created", "2026-01-20", "Deal opened", "N1"],
+            ["B1", "first_reply", "2026-02-01", "First reply", ""], ["B1", "closed_won", "2026-03-01", "Closed won", "N2"]])
+        return {"type": "journey", "title": "J", "data": "tp.csv", "milestones": "tm3.csv"}
+
+    def test_a_milestone_without_a_deal_in_between_does_not_hide_the_span(self):
+        # Deal opened (N1), First reply (no deal), Closed won (N2): the win is not N1's
+        m = self.model(self.two_deal_files(), as_of="2026-11-30")
+        won = next(x for x in m["opts"]["milestones"]["B1"] if x["kind"] == "closed_won")
+        self.assertTrue(won["since"].startswith("28 days after first reply"), won["since"])
+        self.assertIn("N1", won["since"])
+        self.assertIn("N2", won["since"])
+
+    def test_the_account_summary_names_the_deals_of_a_cross_deal_gap(self):
+        m = self.model(self.two_deal_files(), as_of="2026-11-30")
+        self.assertIn("40 from deal to close (N1 to N2)", m["opts"]["summaries"]["B1"])
+        one = self.model(self.timeline_files(), as_of="2026-11-30")["opts"]["summaries"]["B1"]
+        self.assertIn("28 from deal to close,", one)   # one deal (N1): no names
+        self.assertIn("92 from won to first expansion (N1 to E1)", one)
+
     def test_deal_column_and_events_without_direction(self):
         m = self.model(self.timeline_files(), as_of="2026-11-30")
         rows = self.rows(m)

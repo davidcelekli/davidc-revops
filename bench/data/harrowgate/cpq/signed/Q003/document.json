@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Diskhub GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hollis Sagour",
+      "email": "hollis.sagour@diskhub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zev Trilprae",
+      "email": "zev.trilprae@harrowgate.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "afa9345b27319c0172c24e2c05f8640e160fe9dea8f92caf2abfd6378d7e15c3",
+    "document.html": "e630ff5f83524e56a40324870bdedd86523bb6b070ffb52434967bfdd5eef7e2",
+    "document.pdf": "2e4d1ee0d110a0691befddc9c8cb86c680dc1cf2a236b79681e63e52dfe19635"
+  },
+  "replaced_characters": []
+}

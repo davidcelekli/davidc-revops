@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KEST-Q008",
+      "quote_sha256": "a97566e1af487c75fdd53923bc62bcc4956458685b405c5caba152336180da6e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Wren Kiarksex",
+          "email": "wren.kiarksex@fumere.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Teo Stouskri",
+          "email": "teo.stouskri@kestrelane.example"
+        }
+      ],
+      "document_sha256": "4a78392b335f28caeab387ab31b9f375db2a33a1df2af39b6bf37869013dfc98",
+      "manifest_sha256": "b260f8680087e77c7105a3fcc337f4732dccfae9b7b6920c1b9e0ac41c22ca0a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "4545b5890e7b527ae1cc3a48295f4f246ef79ea04fda823e132bc94d8ec0e742"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Wren Kiarksex",
+      "email": "wren.kiarksex@fumere.example",
+      "signature_text": "Wren Kiarksex",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "4a78392b335f28caeab387ab31b9f375db2a33a1df2af39b6bf37869013dfc98",
+      "manifest_sha256": "b260f8680087e77c7105a3fcc337f4732dccfae9b7b6920c1b9e0ac41c22ca0a",
+      "prev_hash": "4545b5890e7b527ae1cc3a48295f4f246ef79ea04fda823e132bc94d8ec0e742",
+      "hash": "cb2c68667f71aa2c254095f7e9aee0402014974fb6f908c15799309232bffb60"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Teo Stouskri",
+      "email": "teo.stouskri@kestrelane.example",
+      "signature_text": "Teo Stouskri",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4a78392b335f28caeab387ab31b9f375db2a33a1df2af39b6bf37869013dfc98",
+      "manifest_sha256": "b260f8680087e77c7105a3fcc337f4732dccfae9b7b6920c1b9e0ac41c22ca0a",
+      "prev_hash": "cb2c68667f71aa2c254095f7e9aee0402014974fb6f908c15799309232bffb60",
+      "hash": "7cc841bc32523fa2cabfb7e737b9f785fbed2c6e7597d194a863c0d293dfc1b7"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4a78392b335f28caeab387ab31b9f375db2a33a1df2af39b6bf37869013dfc98",
+      "manifest_sha256": "b260f8680087e77c7105a3fcc337f4732dccfae9b7b6920c1b9e0ac41c22ca0a",
+      "prev_hash": "7cc841bc32523fa2cabfb7e737b9f785fbed2c6e7597d194a863c0d293dfc1b7",
+      "hash": "4a25f987255713c37bfc3e7e7fa80f842fb262ac5dc2e6ff5626049e591ccd3f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "fca80620c3bdbb78c6c8d459d8e44c0ee49cd8cf4851ff07c644e4babe69dc12",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4a78392b335f28caeab387ab31b9f375db2a33a1df2af39b6bf37869013dfc98",
+      "manifest_sha256": "b260f8680087e77c7105a3fcc337f4732dccfae9b7b6920c1b9e0ac41c22ca0a",
+      "prev_hash": "4a25f987255713c37bfc3e7e7fa80f842fb262ac5dc2e6ff5626049e591ccd3f",
+      "hash": "5c5caab5ebb93386c897c4fa32a6c63394ed2235a7d172f717981212ebc8212c"
+    }
+  ]
+}

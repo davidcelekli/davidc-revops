@@ -1,0 +1,34 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Field values match fields.json displays, and the derived notice deadline (2027-01-31 minus 30 days) is 2027-01-01.",
+   "quote": "| list_price | CAD 83,880.00 | 1 | List Price: CA$83,880.00 |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Money is shown with the ISO code CAD before the figure, which is the document's currency (CA$).",
+   "quote": "| net_price | CAD 67,439.52 | 1 | Net Price: CA$67,439.52 |"
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Each field label matches its quoted source text, and the discount follows from 67,439.52 / 83,880.",
+   "quote": "| discount | 19.6% | 1 | Discount: 19.6% |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No SKILL.md notes or placeholders. The guidance is addressed to the reader.",
+   "quote": "The values above were read by rules and are leads, not answers."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "14 found with 0 weak and 0 conflicting is consistent with every row reading exact-label or pattern.",
+   "quote": "14 found: 0 weak, 0 with conflicting values."
+  }
+ ]
+}

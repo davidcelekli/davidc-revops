@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-THIS-Q007",
+      "quote_sha256": "8604111379b28f10a30b6cdc224c517eabc6dc8305bb93582771128d7faa093b",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Wren Zugre",
+          "email": "wren.zugre@hyxport.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Kit Priavgram",
+          "email": "kit.priavgram@thistlegrid.example"
+        }
+      ],
+      "document_sha256": "05f7c44a7c501cb637b3faf8beedee2cf608e6d8078550448aff0a846c2ce0fb",
+      "manifest_sha256": "2fd48b9fac56c93fadfb874b60e32a32838d33490fb79b2d63dff7d3c7d74521",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d3f214d6865995dcb9eccccc196f2d4d9a8bd0965c25a4432418c12b7ee1eaab"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Wren Zugre",
+      "email": "wren.zugre@hyxport.example",
+      "signature_text": "Wren Zugre",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "05f7c44a7c501cb637b3faf8beedee2cf608e6d8078550448aff0a846c2ce0fb",
+      "manifest_sha256": "2fd48b9fac56c93fadfb874b60e32a32838d33490fb79b2d63dff7d3c7d74521",
+      "prev_hash": "d3f214d6865995dcb9eccccc196f2d4d9a8bd0965c25a4432418c12b7ee1eaab",
+      "hash": "fcde1dcdf21967a02994971683b3e9708867576718f574c1373f49d00fcbbcb1"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Kit Priavgram",
+      "email": "kit.priavgram@thistlegrid.example",
+      "signature_text": "Kit Priavgram",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "05f7c44a7c501cb637b3faf8beedee2cf608e6d8078550448aff0a846c2ce0fb",
+      "manifest_sha256": "2fd48b9fac56c93fadfb874b60e32a32838d33490fb79b2d63dff7d3c7d74521",
+      "prev_hash": "fcde1dcdf21967a02994971683b3e9708867576718f574c1373f49d00fcbbcb1",
+      "hash": "5a9e16ee2d70fee80f5c5b175e599527fb29da2386c053c322de895ebcbdc905"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "05f7c44a7c501cb637b3faf8beedee2cf608e6d8078550448aff0a846c2ce0fb",
+      "manifest_sha256": "2fd48b9fac56c93fadfb874b60e32a32838d33490fb79b2d63dff7d3c7d74521",
+      "prev_hash": "5a9e16ee2d70fee80f5c5b175e599527fb29da2386c053c322de895ebcbdc905",
+      "hash": "aa6fe7a18a27ac64b284197553c59480205e15d9fc9103414405599fdcf30e07"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f63bd97253deae8324d9d012f738bba6e24270a9a32b7208e28ba2008b3b4d0f",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "05f7c44a7c501cb637b3faf8beedee2cf608e6d8078550448aff0a846c2ce0fb",
+      "manifest_sha256": "2fd48b9fac56c93fadfb874b60e32a32838d33490fb79b2d63dff7d3c7d74521",
+      "prev_hash": "aa6fe7a18a27ac64b284197553c59480205e15d9fc9103414405599fdcf30e07",
+      "hash": "c13d61fff8121eb19d71fd2520dd8966bdd9cdcecc410895b3b106b6d8c3f9fd"
+    }
+  ]
+}

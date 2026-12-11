@@ -137,7 +137,12 @@ an inferred order, check both skills inferred the same one; with `closed_window:
 design.
 
 By type and segment: each group against all other deals at each stage, two-proportion z-test.
-- `small sample` when either side has under `small_sample_n` deals (30 [pack default]): never a finding.
+- `small sample` when the group has under `small_sample_n` deals (30 [pack default]), the same rule as its
+  `small_sample` column; `small comparison group` when the group has enough but all other deals together have
+  fewer. Neither is ever a finding. The report's caveat names the group and its stages ("Too few deals to judge
+  type: New business at Decision Maker Bought-In (under 30 deals)"), and when the same group has a finding at
+  another stage it says that finding stands; JSON `conversion.small_sample_stages` and
+  `conversion.small_comparison_stages` map each group to those stages.
 - `mostly skipped` when the group's skipped share is `skip_flag` or more (50% [pack default], the same
   level the forecast uses for a skipped stage): a skipped stage counts as passed, so its conversion says
   nothing about the stage. Left out of the tests.
@@ -167,8 +172,11 @@ basis: three bands of about a third each, fewer when values tie [pack default]; 
 
 Per variable and basis: win rate per band with n and Wilson interval. The test compares the lowest and
 highest bands with at least `small_sample_n` deals (two-proportion z-test), Bonferroni across the variables
-tested on that basis. Verdicts: `differs`, `no clear difference`, `small sample` (fewer than two bands
-with enough deals), `one band only`.
+tested on that basis. Variable verdicts (`deal_journeys_summary.json`): `differs`, `no clear difference`,
+`small sample` (fewer than two bands with enough deals), `one band only`. Each band row in the CSV and the
+report follows the same small-sample rule as its `small_sample` column: a band under `small_sample_n` says
+`small sample` and is never judged; a band with enough deals says the variable's verdict, or `no other band
+with enough deals` when the variable could not be tested. A band with n=98 never reads "small sample".
 
 - A finding: `differs` on the early window. Reported as "deals with X won a% vs b%", always with
   "association, not cause".
@@ -191,6 +199,11 @@ intervals, two-proportion p-value, `small_sample` when either group is under 30.
 Limit: a deal that skips a stage needs to get further to have `path_window` + 1 entries, so skippers left
 in the comparison are the ones that went on. The report marks skip moves and says so.
 
+The report's table leaves out moves with no difference: won and lost shares under half a percentage point
+apart (which the table would print as +0% or -0%, such as 100% vs 100% for a move every deal makes), or no
+difference to compute. It says how many it left out; when no move differs it says so and shows no table.
+`path_diff.csv` keeps every move.
+
 ## Stalled open deals (`stalled_open_deals.csv`)
 
 - **Stage stall:** days in the current stage > the won deals' P75 (`stall_percentile`, 75 [pack default])
@@ -201,7 +214,52 @@ in the comparison are the ones that went on. The report marks skip moves and say
   directly; with too few won deals, `silence_fallback_days` (30 [pack default]). Needs an activities file.
 - Age alone is never a stall: an old deal that moved stage last week and is in contact is not flagged.
 
-Ranked by amount. Each row says why. They are questions for the deal review, not verdicts.
+Ranked by amount. Each row says why. They are questions for the deal review, not verdicts. Without a type
+(no type column, or a blank type), the benchmark basis is the stage alone ("won-deal P75 is 28 (Demo)"), and
+the report's table has no Type column; the CSV keeps its `type` column, blank.
+
+## Scope of each section
+
+The report says under each heading which deals it reads, because they differ:
+
+| Section | Deals |
+|---|---|
+| How deals move | closed in the closed window, and open at as-of; with stage history |
+| Stage conversion | closed in the closed window, with stage history |
+| Engagement and outcome | closed in the closed window; the early window only those still open on day N |
+| Won vs lost paths | closed in the closed window with `path_window` + 1 stage entries |
+| Stalled open deals | open at as-of; benchmarks from won deals in the closed window |
+| Deal journeys | closed in the closed window, and open at as-of |
+| Account timelines | every deal and touch up to as-of, whenever it closed |
+
+So the timeline's "accounts reaching each milestone" counts are not comparable with the won and lost counts
+at the top of the report. `deal_journeys_summary.json` has the same lines under `scopes`.
+
+## Deal journeys (`timeline_deals.csv`, "## Deal journeys")
+
+An account timeline runs from the account's first touch to its last renewal and can span several deals: its
+"deal opened" milestone is the first new-business deal, its "closed won" the first new-business deal won,
+which can be a later deal. So each deal is also measured on its own.
+
+- **`timeline_deals.csv`**: one row per deal created up to the as-of date, won, lost or open as at as-of (a
+  deal closed without a readable close date has no outcome and is left out): account, opportunity_id,
+  type, created, closed (blank when open), outcome (won / lost / open), days_created_to_close, first_touch
+  (the first touchpoint linked to that deal: an activity carrying its opportunity ID, at any date; deal
+  updates are the deal's own moves and don't count), days_first_touch_to_close (blank when open, or when the
+  first linked touch came after the close), touchpoints (activities linked to the deal), and
+  in_closed_window (yes when the deal is in the other sections' scope: open, or closed in the window).
+  "Linked" means the activity row carries the deal's opportunity ID, at any date. It is not
+  `deal_engagement.csv`'s touchpoints, which count only activity inside the deal's life and also attach
+  account-only activity to the one deal open that day. Without an activities file, or with one that has no
+  opportunity ID column, touchpoints, first_touch and days_first_touch_to_close are blank (unknown), not 0.
+- **"## Deal journeys"**: per deal type and outcome, over the deals in scope: deals, median days created to
+  close, median days first touch to close with its n (deals with a linked touch), and for open deals the
+  median days open so far.
+- **Under each drawn account**: a first line with each milestone and its date (naming the deal when they come
+  from several), with no days between milestones, since a gap from one milestone to the next reads as a deal's
+  cycle when it is not one; then its deals in order of opening, each with its own created-to-close days, so a
+  lost first deal and a later won deal read as two journeys. The JSON keeps `gaps_days`; the SVG subtitle
+  names both deals when a gap runs between two ("Deal opened to closed won (O1 to O2)").
 
 ## Account timelines (`timeline_touchpoints.csv`, `timeline_milestones.csv`, `timelines/`)
 
@@ -228,7 +286,12 @@ Ranked by amount. Each row says why. They are questions for the deal review, not
   common colour-vision deficiencies): filled inbound, hollow outbound; deal updates are squares; usage is
   one bar per week scaled to the account's busiest week. Lines: solid for first touch, reply, opened and
   won; dotted for expansion and renewal; dashed red for closed lost. Shaded bands mark before the deal,
-  open deal and customer. Every mark has a hover title.
+  open deal and customer. A Deals lane on top has one thin bar per deal from its opening to its close (as-of
+  when open; red lost, grey open), labelled with the deal ID; overlapping deals take separate rows. Every
+  mark has a hover title: each dot and bar, each band, each legend swatch, and each milestone line (label,
+  date and deal ID). The open-deal band is the lead deal's own life, from its opening to its own close (as-of
+  when still open), never one deal's opening to a later deal's win; the customer band runs from the first
+  new-business win to the as-of date, and its title names the deal.
 
 ## Safety
 

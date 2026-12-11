@@ -1,0 +1,74 @@
+{
+  "account_id": "A00257",
+  "contract_id": "K000258",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC008",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 279049.6
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Zeixloft Pty Ltd"
+    },
+    "discount": {
+      "page": 1,
+      "value": 10.1
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2024-03-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 310400.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 279049.6
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 30
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2023-03-31"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Annual upfront"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2023-04-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 279049.6
+    }
+  },
+  "file": "documents/DOC008.pdf",
+  "format": "pdf",
+  "hazard": "two_column",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Zeixloft Pty Ltd"
+}

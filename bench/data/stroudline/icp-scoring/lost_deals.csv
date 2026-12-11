@@ -1,0 +1,316 @@
+OPPORTUNITY ID, Company ,Domain,Industry:,SUB INDUSTRY, NAICS ,Employees,Country:,STATE, Funding Stage ,Company_Type,Use Case:,TECH STACK, GTM Share % ,Lost_Reason,Competitor:,AMOUNT
+O000024,Quygate,quygate.example,Dental group,,,41,US,,Series A,private,automation,erp-z;payments-p;warehouse-x,25.14,Timing,,4025
+O000027,Stothfield,stothfield.example,Dental group,,,82,US,,Private,private,operations,bi-k,13.84,No decision,,8504.24
+O000029,Zumere BV,zumere.example,Dental group,,,728,US,,Public,private,operations,billing-q,7.59,Competitor,Brightwold,11810
+O000032,Roridge Oy,roridge.example,Dental clinic,,,5,US,,Public,private,analytics,ticketing-t,26.55,No budget,,6099.16
+O000033,Vawell,vawell.example,Dental group,,,339,US,,Public,private,reporting,crm-y;ticketing-t;warehouse-x,20.35,Timing,,9982.6
+O000034,Jegate SA,jegate.example,Dental clinic,,,48,US,,Series B,private,compliance,billing-q;payments-p,9.25,No budget,Quessant,6095
+O000035,Jaernhub,jaernhub.example,Dental clinic,,,399,US,,Series B,private,automation,hris-h;warehouse-x,18.76,Price,,6088.2
+O000036,Braeltrous,braeltrous.example,Orthodontics,,,4,US,,Private,private,operations,bi-k,4.45,Price,,4025
+O000045,Treindgrove AG,treindgrove.example,Dental clinic,,,13,US,,Series C,private,operations,bi-k;crm-y;erp-z,17.69,Champion left,,3727.15
+O000046,Cespoint,cespoint.example,Dental clinic,,,15,US,,Private,private,compliance,billing-q,12.96,Price,,3807.65
+O000051,Tournmi,tournmi.example,Dental group,,,404,US,,Series A,private,reporting,bi-k;payments-p,23.25,Price,Fernbrook,8389.21
+O000057,Stousloft AG,stousloft.example,Orthodontics,,,3,US,,Series B,private,automation,bi-k;hris-h;warehouse-x,7.78,Timing,,4342.62
+O000059,Vuskhub BV,vuskhub.example,Dental group,,,249,US,,Public,private,automation,erp-z;hris-h,7.74,Missing feature,,12350
+O000062,Kigrove,kigrove.example,Dental clinic,,,390,US,,Series B,private,analytics,warehouse-x,5.78,No budget,,17128.6
+O000064,Sogate,sogate.example,Dental group,,,25,US,,Seed,private,compliance,hris-h,22.53,No budget,Vantleigh,3831.8
+O000076,Rybu,rybu.example,Dental clinic,,,14,US,,Series C,private,compliance,billing-q,15.38,Champion left,Quessant,3896.2
+O000080,Breiford,breiford.example,Dental group,,,76,US,,Series C,private,reporting,erp-z;hris-h,27.94,Competitor,Tamberlyn,10449.81
+O000081,Zeirbase,zeirbase.example,Orthodontics,,,6,US,,Series C,private,analytics,crm-y;erp-z,7.49,Competitor,Orrimoor,4488.6
+O000082,Daemmark Oy,daemmark.example,Dental group,,,11,US,,Private,private,automation,bi-k;erp-z,16.26,No decision,,4025
+O000085,Lounvale,lounvale.example,Dental group,,,126,US,,Series C,private,compliance,erp-z;hris-h;payments-p,19.37,No decision,Quessant,8026.72
+O000086,Noullul AG,noullul.example,Orthodontics,,,10,US,,Series A,private,compliance,erp-z;ticketing-t,3.25,No budget,Fernbrook,4502.6
+O000093,Doskfield,doskfield.example,Dental group,,,3,US,,Series B,private,automation,billing-q,6.36,Missing feature,,3888.15
+O000094,Pifield Ltd,pifield.example,Dental clinic,,,37,US,,Private,private,automation,crm-y;payments-p;ticketing-t,28.46,No budget,,4025
+O000096,Briamhub,briamhub.example,Dental group,,,3,US,,Series C,private,analytics,warehouse-x,5.92,No budget,Quessant,3803.6
+O000098,Jouworks,jouworks.example,Dental group,,,52,US,,Private,private,compliance,billing-q;hris-h,7.66,Champion left,,19439.62
+O000100,Horline,horline.example,Dental clinic,,,199,US,,Public,private,analytics,crm-y,22.18,No decision,,6355.5
+O000101,Jaskwell,jaskwell.example,Dental clinic,,,22,US,,Series B,private,automation,bi-k;erp-z,25.45,Missing feature,,3727.15
+O000102,Heigern Pty Ltd,heigern.example,Dental clinic,,,44,US,,Private,private,compliance,billing-q;payments-p,12.51,No budget,,3767.4
+O000103,Giaford,giaford.example,Orthodontics,,,11,US,,Seed,private,automation,bi-k;billing-q;payments-p,6.83,No decision,,4025
+O000104,Boucraft,boucraft.example,Dental clinic,,,33,US,,Series C,private,analytics,bi-k;crm-y,23.77,Price,,3614.45
+O000116,Ceinfield,ceinfield.example,Orthodontics,,,5,US,,Series B,private,operations,bi-k;erp-z;warehouse-x,5.79,Timing,,4033.06
+O000135,Dreirnworks Inc,dreirnworks.example,Dental group,,,10,US,,Seed,private,analytics,erp-z;ticketing-t;warehouse-x,12.7,Champion left,,4179.48
+O000136,Tismux,tismux.example,Dental clinic,,,132,US,,Series B,private,operations,bi-k;ticketing-t;warehouse-x,13.14,Price,,6102.34
+O000137,Mouport,mouport.example,Dental group,,,35,US,,Series B,private,compliance,warehouse-x,5.23,Missing feature,,9776.8
+O000139,Bryline GmbH,bryline.example,Dental clinic,,,477,US,,Series C,private,analytics,bi-k;ticketing-t,10.65,No budget,,15590
+O000140,Gixmere,gixmere.example,Dental clinic,,,378,US,,Public,private,operations,bi-k;crm-y,22.94,Champion left,,13565
+O000141,Masspoint,masspoint.example,Dental group,,,63,US,,Series C,private,compliance,billing-q;ticketing-t,13.1,Timing,,12305
+O000156,Quousskiand,quousskiand.example,Dental group,,,6,US,,Public,private,compliance,hris-h,8.43,Missing feature,,4025
+O000158,Grurylt,grurylt.example,Orthodontics,,,4,US,,Seed,private,operations,payments-p,1.3,Price,,3880.1
+O000159,Dregre,dregre.example,Orthodontics,,,10,US,,Series A,private,reporting,billing-q,9.36,Price,,5208.44
+O000173,Theindgrove plc,theindgrove.example,Orthodontics,,,22,US,,Series C,private,compliance,erp-z;ticketing-t,17.16,No budget,Fernbrook,3650.65
+O000174,Pulquax,pulquax.example,Dental clinic,,,9,US,,Series A,private,compliance,bi-k;erp-z,10.94,No decision,,6659.42
+O000175,Sagri,sagri.example,Dental clinic,,,230,US,,Private,private,compliance,erp-z;payments-p,5.88,Missing feature,,9104.26
+O000176,Desstack plc,desstack.example,Dental group,,,20,US,,Series B,private,reporting,billing-q,29.73,Champion left,,3831.8
+O000177,Fougou Inc,fougou.example,Orthodontics,,,282,US,,Series A,private,reporting,erp-z,18.12,Price,,9694.72
+O000179,Wyfia LLC,wyfia.example,Orthodontics,,,619,US,,Series B,private,compliance,crm-y;payments-p,6.28,Competitor,Orrimoor,17508.7
+O000180,Graeli,graeli.example,Orthodontics,,,6,US,,Series B,private,operations,crm-y;payments-p,2.66,Missing feature,Tamberlyn,4025
+O000182,Gyndgate Pty Ltd,gyndgate.example,Dental clinic,,,16,US,,Series B,private,reporting,billing-q;erp-z,8.73,No decision,Quessant,3493.7
+O000183,Syrrein Inc,syrrein.example,Dental clinic,,,25,US,,Series B,private,reporting,bi-k,14.75,No budget,Fernbrook,3727.15
+O000205,Cixhub Ltd,cixhub.example,Orthodontics,,,403,US,,Series A,private,automation,bi-k;crm-y,1.17,Competitor,Vantleigh,11049.89
+O000206,Shirfield Pty Ltd,shirfield.example,Dental clinic,,,8,US,,Series A,private,operations,crm-y,7.73,Missing feature,,3715.1
+O000207,Quaemere plc,quaemere.example,Dental group,,,28,US,,Public,private,reporting,bi-k;billing-q,23.6,No budget,,3920.35
+O000208,Gorpoint Pty Ltd,gorpoint.example,Dental clinic,,,612,US,,Series C,private,operations,ticketing-t;warehouse-x,25.32,Champion left,,9471.93
+O000209,Remmere,remmere.example,Orthodontics,,,739,US,,Seed,private,operations,crm-y,6.31,No budget,,14491.2
+O000210,Baevwaen,baevwaen.example,Dental clinic,,,11,US,,Series B,private,reporting,billing-q;ticketing-t;warehouse-x,12.78,Missing feature,Tamberlyn,3815.7
+O000211,Miarworks,miarworks.example,Dental clinic,,,27,US,,Series A,private,analytics,crm-y;payments-p,11.83,Missing feature,,3690.95
+O000222,Jouvound,jouvound.example,Dental clinic,,,5,US,,Series A,private,analytics,warehouse-x,7.3,Price,,4719.67
+O000223,Garidge,garidge.example,Dental group,,,248,US,,Series A,private,reporting,hris-h,17.67,Price,,16400
+O000224,Kaemere,kaemere.example,Orthodontics,,,13,US,,Seed,private,reporting,crm-y;erp-z;hris-h,29.44,Timing,Tamberlyn,3645.89
+O000225,Sterngrove,sterngrove.example,Dental group,,,60,US,,Public,private,analytics,bi-k;billing-q,13.03,Timing,,9935.98
+O000226,Zegrove Pty Ltd,zegrove.example,Dental group,,,160,US,,Series C,private,operations,crm-y,3.9,No decision,,6397.32
+O000228,Prouxworks plc,prouxworks.example,Orthodontics,,,9,US,,Series B,private,analytics,billing-q;payments-p,8.33,No budget,,4093.68
+O000229,Thoulmere Ltd,thoulmere.example,Orthodontics,,,343,US,,Seed,private,analytics,payments-p;ticketing-t,21.47,Champion left,,8017.8
+O000230,Ciarngate,ciarngate.example,Orthodontics,,,20,US,,Seed,private,compliance,bi-k;billing-q,9.42,No decision,Brightwold,5177.26
+O000231,Lundbiand Ltd,lundbiand.example,Orthodontics,,,763,US,,Series A,private,compliance,erp-z;ticketing-t,7.83,Price,,12375.7
+O000234,Komtriam,komtriam.example,Orthodontics,,,177,US,,Series B,private,automation,bi-k;billing-q;crm-y,14.51,No budget,,5915
+O000237,Besbase SA,besbase.example,Dental group,,,236,US,,Series C,private,reporting,bi-k;payments-p;ticketing-t,17.74,Price,,10685
+O000245,Talmark,talmark.example,Dental group,,,7,US,,Public,private,compliance,ticketing-t;warehouse-x,9.25,Competitor,Tamberlyn,3822.39
+O000248,Gryssworks LLC,gryssworks.example,Orthodontics,,,198,US,,Seed,private,compliance,bi-k;crm-y,3.83,Champion left,,8354.21
+O000249,Moussgrei,moussgrei.example,Dental clinic,,,55,US,,Seed,private,reporting,crm-y,23.91,No decision,,5420
+O000252,Cuvgate Inc,cuvgate.example,Dental group,,,11,US,,Series C,private,automation,crm-y;ticketing-t,14.15,Champion left,,4887.2
+O000253,Byrkjaes BV,byrkjaes.example,Dental clinic,,,5,US,,Seed,private,automation,warehouse-x,8.94,Competitor,Quessant,4031
+O000255,Cavale Inc,cavale.example,Dental clinic,,,184,US,,Private,private,compliance,payments-p;ticketing-t,23.67,Timing,,5454.4
+O000256,Jylgrove Ltd,jylgrove.example,Dental group,,,22,US,,Seed,private,automation,billing-q;payments-p;warehouse-x,12.5,Missing feature,,3843.9
+O000266,Seirkcraft Pty Ltd,seirkcraft.example,Dental clinic,,,14,US,,Series B,private,compliance,ticketing-t,14.34,No budget,,4730
+O000268,Braembase GmbH,braembase.example,Dental clinic,,,175,US,,Series B,private,automation,bi-k;billing-q,22.22,Price,,10592.96
+O000269,Vucirk Pty Ltd,vucirk.example,Dental group,,,80,US,,Series C,private,analytics,payments-p;warehouse-x,19.68,No decision,,13475
+O000278,Lianpoint,lianpoint.example,Dental group,,,787,US,,Seed,private,analytics,ticketing-t,29.9,Missing feature,,22872
+O000279,Vawa Oy,vawa.example,Dental clinic,,,55,US,,Series A,private,operations,billing-q;crm-y;payments-p,6.67,Timing,,9065
+O000283,Veiford,veiford.example,Orthodontics,,,89,US,,Series C,private,analytics,bi-k;crm-y;hris-h,8.77,No decision,,9467.28
+O000284,Teixwell Inc,teixwell.example,Dental clinic,,,315,US,,Series A,private,operations,bi-k,7.57,No budget,,9302.36
+O000285,Jimhub BV,jimhub.example,Dental clinic,,,53,US,,Series B,private,analytics,erp-z;ticketing-t;warehouse-x,21.44,No decision,,13641.92
+O000286,Wufi plc,wufi.example,Dental clinic,,,23,US,,Private,private,reporting,crm-y,20.68,Timing,,3868
+O000292,Jiandfield Ltd,jiandfield.example,Orthodontics,,,6,US,,Series C,private,analytics,bi-k;warehouse-x,5.04,Price,,3843.41
+O000293,Kaegein Pty Ltd,kaegein.example,Dental group,,,51,US,,Series B,private,automation,ticketing-t;warehouse-x,22.64,No decision,,12879.5
+O000295,Gremark Inc,gremark.example,Dental clinic,,,377,US,,Series C,private,reporting,bi-k;erp-z,20.61,Timing,,10103.8
+O000299,Movloft SA,movloft.example,Dental clinic,,,13,US,,Series B,private,reporting,payments-p;ticketing-t;warehouse-x,18.95,Timing,,3920.35
+O000300,Shuskmia Oy,shuskmia.example,Dental clinic,,,119,US,,Public,private,analytics,hris-h;ticketing-t,15.61,Champion left,,9982.6
+O000302,Nalcraft,nalcraft.example,Dental group,,,26,US,,Seed,private,compliance,bi-k;billing-q,19.29,Champion left,,4507.66
+O000319,Romisk,romisk.example,Dental group,,,20,US,,Public,private,analytics,bi-k;billing-q;hris-h,5.51,No budget,,7500.25
+O000322,Homark,homark.example,Dental clinic,,,31,US,,Series B,private,automation,bi-k;warehouse-x,23.32,Timing,,3670.8
+O000326,Nouvstack AG,nouvstack.example,Dental group,,,5,US,,Private,private,analytics,billing-q;ticketing-t,5.77,Price,,12796.26
+O000335,Giridge BV,giridge.example,Dental clinic,,,413,US,,Series A,private,reporting,bi-k,26.1,Champion left,,7805
+O000337,Zymport,zymport.example,Dental clinic,,,28,US,,Series C,private,automation,crm-y;hris-h;payments-p,4.31,Price,,3944.5
+O000338,Dryhub,dryhub.example,Orthodontics,,,9,US,,Series A,private,analytics,crm-y;erp-z,1.18,Champion left,,3723.1
+O000355,Grenbase Pty Ltd,grenbase.example,Dental group,,,642,US,,Series A,private,automation,hris-h,29.7,Timing,,15733.4
+O000356,Naemgate Oy,naemgate.example,Orthodontics,,,27,US,,Private,private,operations,crm-y;payments-p,24.46,Missing feature,,4849.75
+O000357,Liline plc,liline.example,Dental clinic,,,71,US,,Seed,private,reporting,warehouse-x,19.37,No budget,Tamberlyn,10067.6
+O000360,Boumsin,boumsin.example,Orthodontics,,,665,US,,Series C,private,analytics,bi-k;billing-q;warehouse-x,23.78,Timing,Fernbrook,9200
+O000362,Giawell Ltd,giawell.example,Orthodontics,,,196,US,,Series B,private,automation,erp-z;warehouse-x,27.34,No decision,Quessant,9650
+O000372,Siamere,siamere.example,Dental clinic,,,660,US,,Private,private,compliance,hris-h;ticketing-t,24.86,Champion left,,9772.15
+O000373,Thoungate Pty Ltd,thoungate.example,Dental clinic,,,56,US,,Series C,private,operations,hris-h,27.88,No decision,,5406.5
+O000375,Sefield,sefield.example,Orthodontics,,,44,US,,Series B,private,analytics,bi-k;erp-z;payments-p,13.17,Competitor,Fernbrook,4025
+O000376,Zyvale Pty Ltd,zyvale.example,Dental clinic,,,8,US,,Public,private,analytics,bi-k;erp-z;hris-h,24.43,Missing feature,,4520
+O000377,Wyworks GmbH,wyworks.example,Dental clinic,,,11,US,,Series C,private,compliance,bi-k;payments-p,10.39,Champion left,Quessant,4025
+O000378,Vultteim Oy,vultteim.example,Dental clinic,,,14,US,,Seed,private,automation,warehouse-x,17.02,Timing,,4976.81
+O000379,Jyloft,jyloft.example,Dental clinic,,,11,US,,Series A,private,reporting,crm-y;warehouse-x,9.4,Timing,,5700
+O000395,Brobase,brobase.example,Dental group,,,32,US,,Series C,private,operations,hris-h,7.74,No budget,,3998.7
+O000398,Starkpoint BV,starkpoint.example,Orthodontics,,,5,US,,Public,private,operations,crm-y;ticketing-t;warehouse-x,6.43,Timing,,4025
+O000399,Wogate LLC,wogate.example,Dental clinic,,,15,US,,Seed,private,compliance,crm-y;erp-z;ticketing-t,17.51,Champion left,,6435.46
+O000401,Stistack,stistack.example,Dental group,,,499,US,,Seed,private,analytics,bi-k,9.53,Missing feature,,10955
+O000415,Farkford,farkford.example,Dental clinic,,,30,US,,Seed,private,analytics,crm-y;erp-z,29.88,Competitor,Tamberlyn,3895.51
+O000425,Pyridge,pyridge.example,Dental clinic,,,39,US,,Series A,private,compliance,payments-p,5.87,No budget,,6365
+O000426,Grirnfei,grirnfei.example,Orthodontics,,,79,US,,Series C,private,operations,warehouse-x,3.98,No budget,,6860
+O000427,Kiskjei,kiskjei.example,Dental group,,,7,US,,Series A,private,automation,hris-h;payments-p,21.42,Missing feature,,6808.04
+O000429,Jugrove AG,jugrove.example,Orthodontics,,,4,US,,Public,private,automation,billing-q;hris-h;warehouse-x,11.65,Champion left,,10527.66
+O000430,Trygate Oy,trygate.example,Dental group,,,4,US,,Private,private,reporting,warehouse-x,3.72,Price,,4261.66
+O000431,Wandtae Oy,wandtae.example,Dental group,,,4,US,,Series C,private,compliance,payments-p;warehouse-x,24.51,No decision,,5564.76
+O000432,Thesstrei,thesstrei.example,Dental group,,,368,US,,Private,private,compliance,bi-k;erp-z,21.74,Missing feature,,6365.21
+O000433,Mathfield LLC,mathfield.example,Dental clinic,,,42,US,,Series C,private,operations,erp-z,6.56,Price,,5124.3
+O000438,Cuthmor,cuthmor.example,Dental clinic,,,8,US,,Seed,private,reporting,crm-y,11.47,Price,,4540.18
+O000439,Jeimere,jeimere.example,Dental clinic,,,13,US,,Seed,private,compliance,hris-h;payments-p;ticketing-t,3.23,No decision,,10527.66
+O000442,Braebase AG,braebase.example,Orthodontics,,,7,US,,Seed,private,analytics,ticketing-t,3.99,No budget,,3839.85
+O000460,Leirport,leirport.example,Dental clinic,,,266,US,,Series B,private,operations,bi-k;hris-h;payments-p,25.78,Champion left,,13783.96
+O000462,Treirnzy Ltd,treirnzy.example,Dental clinic,,,16,US,,Series A,private,compliance,billing-q;crm-y;payments-p,28.73,Missing feature,,3755.3
+O000463,Shethmark plc,shethmark.example,Dental clinic,,,141,US,,Series B,private,automation,bi-k,29.48,Competitor,Fernbrook,9894.58
+O000464,Tiatralt,tiatralt.example,Dental clinic,,,455,US,,Series B,private,operations,hris-h;ticketing-t,7.23,Price,,12997.2
+O000466,Wurfield,wurfield.example,Dental group,,,139,US,,Public,private,analytics,ticketing-t,13.23,No budget,,18245
+O000468,Deimark,deimark.example,Dental group,,,79,US,,Private,private,automation,crm-y,9.2,No budget,,13971.32
+O000471,Drevale Ltd,drevale.example,Dental clinic,,,425,US,,Series B,private,analytics,hris-h;payments-p,8.49,Price,,11585
+O000472,Feidrou,feidrou.example,Dental clinic,,,300,US,,Series B,private,operations,crm-y,17.27,Missing feature,,13642.4
+O000479,Trouworks Ltd,trouworks.example,Dental clinic,,,98,US,,Series B,private,reporting,crm-y;erp-z;hris-h,6.1,No budget,,7381.14
+O000480,Brouwell,brouwell.example,Dental group,,,3,US,,Series C,private,reporting,bi-k;erp-z;payments-p,7.22,No decision,,3372.95
+O000481,Cibase,cibase.example,Dental group,,,6,US,,Private,private,analytics,hris-h;ticketing-t,4.63,Competitor,Vantleigh,5972.12
+O000484,Kunwell BV,kunwell.example,Dental group,,,769,US,,Series A,private,analytics,erp-z;hris-h,13.08,Champion left,,10917
+O000485,Beiltpoint SA,beiltpoint.example,Dental group,,,108,US,,Seed,private,analytics,payments-p,5.27,No budget,,14817.32
+O000486,Thystack BV,thystack.example,Dental clinic,,,592,US,,Series A,private,operations,crm-y,5.5,Missing feature,,12935
+O000487,Ziaxhub,ziaxhub.example,Dental clinic,,,145,US,,Series A,private,reporting,bi-k;warehouse-x,22.82,Competitor,Tamberlyn,7067.76
+O000489,Jyndvale BV,jyndvale.example,Dental clinic,,,20,US,,Public,private,automation,payments-p;warehouse-x,21.2,No budget,,11014.9
+O000493,Puvrath AG,puvrath.example,Orthodontics,,,747,US,,Series C,private,operations,crm-y,3.66,Price,,8826.07
+O000505,Grelaex LLC,grelaex.example,Orthodontics,,,11,US,,Seed,private,analytics,crm-y;payments-p,4.35,Missing feature,,6680
+O000507,Pornmere,pornmere.example,Dental group,,,486,US,,Series C,private,reporting,hris-h;payments-p,11.9,Competitor,Vantleigh,6957.83
+O000521,Garkvale,garkvale.example,Dental clinic,,,94,US,,Seed,private,automation,erp-z;payments-p,18.24,Missing feature,,16220
+O000529,Modu,modu.example,Orthodontics,,,412,US,,Series A,private,compliance,crm-y;hris-h,4.04,Missing feature,Orrimoor,7851.91
+O000530,Paermark Ltd,paermark.example,Dental clinic,,,9,US,,Series C,private,analytics,bi-k,8.05,Missing feature,,6645.25
+O000531,Groulmere,groulmere.example,Orthodontics,,,9,US,,Series A,private,automation,payments-p,3.04,Champion left,,5510
+O000548,Heford,heford.example,Orthodontics,,,14,US,,Series C,private,compliance,erp-z;hris-h;ticketing-t,4.03,Price,,3827.75
+O000552,Lounmere Ltd,lounmere.example,Dental clinic,,,37,US,,Series A,private,analytics,billing-q;crm-y;hris-h,16.44,Timing,,3819.7
+O000553,Fiarnmark SA,fiarnmark.example,Dental clinic,,,4,US,,Series A,private,analytics,hris-h;payments-p;ticketing-t,8.61,Competitor,Tamberlyn,3716.7
+O000555,Thundford,thundford.example,Dental clinic,,,26,US,,Private,private,analytics,bi-k;crm-y;erp-z,15.55,Missing feature,,3783.5
+O000556,Gorkwoun Ltd,gorkwoun.example,Orthodontics,,,11,US,,Seed,private,compliance,ticketing-t,6.64,Price,,4638.74
+O000572,Peiltfix Ltd,peiltfix.example,Orthodontics,,,26,US,,Series C,private,automation,bi-k;warehouse-x,9.09,No decision,,3779.5
+O000573,Wenford,wenford.example,Dental clinic,,,119,US,,Seed,private,reporting,ticketing-t,19.53,Price,,11855
+O000577,Nyloft,nyloft.example,Orthodontics,,,5,US,,Series B,private,operations,warehouse-x,4.35,No budget,,4854.71
+O000580,Kaerkridge AG,kaerkridge.example,Dental group,,,20,US,,Seed,private,analytics,crm-y;warehouse-x,17.63,No decision,,3755.3
+O000581,Quevloft Pty Ltd,quevloft.example,Dental group,,,5,US,,Public,private,reporting,erp-z;payments-p;warehouse-x,23.26,No budget,,5105
+O000582,Fybouss,fybouss.example,Orthodontics,,,98,US,,Series C,private,reporting,bi-k;billing-q;ticketing-t,5.4,Timing,,11720
+O000584,Vethford Ltd,vethford.example,Dental clinic,,,15,US,,Series A,private,reporting,billing-q,10.72,No decision,Brightwold,4025
+O000586,Mecraft LLC,mecraft.example,Dental clinic,,,27,US,,Private,private,analytics,bi-k,20.2,No decision,,3860
+O000599,Zuxtruv,zuxtruv.example,Dental clinic,,,14,US,,Private,private,analytics,hris-h,29.72,Timing,,5021.4
+O000608,Sivmere,sivmere.example,Dental clinic,,,4,US,,Private,private,analytics,crm-y;warehouse-x,12.6,Timing,,3851.9
+O000612,Lywell,lywell.example,Dental group,,,77,US,,Seed,private,automation,billing-q;ticketing-t,5.74,Price,,16093
+O000613,Daewell,daewell.example,Dental group,,,38,US,,Series B,private,operations,erp-z;ticketing-t,20.33,Champion left,,3807.65
+O000627,Visktria GmbH,visktria.example,Dental clinic,,,5,US,,Series B,private,analytics,bi-k;billing-q;payments-p,28.87,No decision,,4025
+O000631,Cocraft Oy,cocraft.example,Dental clinic,,,3,US,,Seed,private,analytics,billing-q,24.32,No decision,,4025
+O000633,Fyskwell,fyskwell.example,Dental clinic,,,347,US,,Private,private,operations,crm-y,28.76,Champion left,Quessant,15133.62
+O000634,Vubase BV,vubase.example,Dental clinic,,,784,US,,Public,private,automation,bi-k;warehouse-x,4.89,No budget,,15400.9
+O000644,Diaskrael Pty Ltd,diaskrael.example,Dental group,,,6,US,,Series B,private,automation,bi-k,28.35,No budget,,5633
+O000645,Traeport,traeport.example,Dental clinic,,,201,US,,Series A,private,analytics,erp-z,18.74,Competitor,Vantleigh,7856.48
+O000647,Jurport BV,jurport.example,Dental clinic,,,39,US,,Seed,private,automation,payments-p,21.66,Price,,3795.55
+O000664,Karnvale GmbH,karnvale.example,Dental group,,,4,US,,Series A,private,reporting,bi-k;erp-z;warehouse-x,8.19,Timing,,3872.05
+O000667,Thamere,thamere.example,Dental clinic,,,73,US,,Seed,private,reporting,crm-y,11.71,Timing,,6922.18
+O000669,Naerkwell,naerkwell.example,Dental group,,,8,US,,Seed,private,analytics,erp-z,19.56,No decision,,4588.52
+O000670,Troxport,troxport.example,Dental group,,,5,US,,Seed,private,analytics,ticketing-t,3.08,No budget,,3803.6
+O000699,Geithpoint plc,geithpoint.example,Orthodontics,,,21,US,,Private,private,operations,crm-y,5.94,Timing,,5246.18
+O000700,Quimcraft SA,quimcraft.example,Dental clinic,,,12,US,,Series A,private,analytics,billing-q;payments-p;ticketing-t,15.89,Competitor,Tamberlyn,6365
+O000702,Bravworks SA,bravworks.example,Orthodontics,,,7,US,,Public,private,analytics,bi-k;ticketing-t,1.89,Competitor,Orrimoor,4025
+O000709,Dialtport,dialtport.example,Dental group,,,62,US,,Seed,private,automation,billing-q;payments-p,15.12,No budget,,10641.3
+O000713,Dirkgrur,dirkgrur.example,Dental group,,,133,US,,Series B,private,automation,hris-h;ticketing-t;warehouse-x,4.08,Competitor,Orrimoor,10010
+O000714,Praevale,praevale.example,Dental clinic,,,8,US,,Seed,private,analytics,crm-y;erp-z;hris-h,10.75,Competitor,Brightwold,5063.5
+O000716,Vohub Oy,vohub.example,Dental clinic,,,49,US,,Public,private,analytics,erp-z,22.94,Champion left,,7652.87
+O000722,Dothhub AG,dothhub.example,Dental clinic,,,16,US,,Seed,private,compliance,bi-k;hris-h;warehouse-x,25.37,Champion left,,3775.45
+O000736,Brymark BV,brymark.example,Dental clinic,,,485,US,,Series B,private,automation,bi-k;crm-y,24.47,Missing feature,,10333.76
+O000737,Zeiford Ltd,zeiford.example,Dental group,,,12,US,,Private,private,reporting,crm-y;payments-p;warehouse-x,14.53,Champion left,,3799.6
+O000739,Keshess GmbH,keshess.example,Dental clinic,,,7,US,,Public,private,operations,bi-k;hris-h,28.75,No budget,,3815.7
+O000740,Halbase Pty Ltd,halbase.example,Dental clinic,,,286,US,,Public,private,compliance,hris-h,16.42,No budget,,5482.66
+O000741,Cassgrove Pty Ltd,cassgrove.example,Dental clinic,,,238,US,,Series B,private,compliance,billing-q,22.35,Champion left,Tamberlyn,7470.58
+O000742,Houndhub LLC,houndhub.example,Dental clinic,,,44,US,,Public,private,compliance,payments-p,20.67,No decision,Vantleigh,5577.48
+O000745,Lemgate,lemgate.example,Dental group,,,549,US,,Series C,private,analytics,crm-y;payments-p,7.82,Champion left,,17392.49
+O000754,Stosport,stosport.example,Dental group,,,8,US,,Private,private,reporting,erp-z;hris-h;payments-p,16.37,Competitor,Brightwold,3802.24
+O000756,Queltgrove,queltgrove.example,Dental group,,,15,US,,Public,private,analytics,crm-y,8.88,Missing feature,,3662.75
+O000757,Thindmere,thindmere.example,Dental group,,,7,US,,Series B,private,analytics,bi-k;erp-z,14.24,Price,,3901.5
+O000758,Reimark Pty Ltd,reimark.example,Dental clinic,,,536,US,,Private,private,compliance,ticketing-t,23.16,Competitor,Vantleigh,10999.86
+O000760,Wolttria Inc,wolttria.example,Dental clinic,,,6,US,,Series A,private,operations,bi-k;hris-h,22.37,Price,,4624.7
+O000769,Trounvale SA,trounvale.example,Orthodontics,,,17,US,,Series A,private,automation,bi-k;ticketing-t;warehouse-x,19.82,Missing feature,,4025
+O000770,Kiaskstack,kiaskstack.example,Dental group,,,47,US,,Seed,private,reporting,bi-k;ticketing-t,19.73,Price,Vantleigh,4612.16
+O000772,Stiaford,stiaford.example,Orthodontics,,,376,US,,Series C,private,reporting,crm-y;hris-h,2.34,Price,,11137.76
+O000773,Cymere,cymere.example,Orthodontics,,,20,US,,Series B,private,automation,erp-z;payments-p,16.86,No budget,Quessant,5783.24
+O000793,Lemvale Ltd,lemvale.example,Dental group,,,376,US,,Seed,private,reporting,erp-z;hris-h,17.09,Timing,,14486.54
+O000796,Cyjass Pty Ltd,cyjass.example,Dental clinic,,,28,US,,Public,private,compliance,billing-q;ticketing-t,9.57,Competitor,Orrimoor,3755.3
+O000797,Sheirnworks,sheirnworks.example,Dental clinic,,,5,US,,Private,private,analytics,billing-q,10.02,No budget,,3815.7
+O000800,Zouththu,zouththu.example,Dental group,,,7,US,,Seed,private,analytics,crm-y;hris-h,3.57,Champion left,Vantleigh,4025
+O000802,Bralbix,bralbix.example,Dental clinic,,,5,US,,Private,private,compliance,bi-k;billing-q;ticketing-t,21.26,No budget,Vantleigh,9672.47
+O000815,Panvale,panvale.example,Orthodontics,,,82,US,,Series C,private,automation,erp-z;warehouse-x,5.79,Competitor,Fernbrook,25128.6
+O000816,Deirmark,deirmark.example,Orthodontics,,,8,US,,Public,private,reporting,ticketing-t,6.62,Missing feature,Quessant,3807.65
+O000818,Puxnei,puxnei.example,Dental group,,,9,US,,Public,private,compliance,erp-z;ticketing-t;warehouse-x,16.87,Timing,,3912.3
+O000819,Furnly,furnly.example,Orthodontics,,,5,US,,Public,private,analytics,billing-q,9.03,No decision,,3473.6
+O000829,Baethfom,baethfom.example,Orthodontics,,,4,US,,Seed,private,compliance,erp-z,5,Timing,,4618.51
+O000830,Giaskport,giaskport.example,Orthodontics,,,15,US,,Series B,private,operations,crm-y;hris-h,17.32,No budget,,4025
+O000831,Dolfield,dolfield.example,Orthodontics,,,8,US,,Private,private,automation,bi-k,6.63,No budget,,4525.75
+O000839,Draexstack Pty Ltd,draexstack.example,Dental clinic,,,98,US,,Public,private,automation,bi-k;crm-y;hris-h,20.51,Competitor,Fernbrook,23723.6
+O000840,Lougroth plc,lougroth.example,Dental clinic,,,81,US,,Public,private,analytics,bi-k,26.53,Missing feature,Fernbrook,9684.85
+O000841,Preilgate,preilgate.example,Dental clinic,,,84,US,,Public,private,automation,bi-k;crm-y,14.94,No decision,Tamberlyn,8660
+O000842,Haemvale,haemvale.example,Dental group,,,60,US,,Public,private,analytics,payments-p;warehouse-x,20.64,Competitor,Orrimoor,13493.68
+O000844,Driassgri,driassgri.example,Dental group,,,308,US,,Series B,private,automation,bi-k;erp-z,23.05,Missing feature,,5531.24
+O000845,Greifield LLC,greifield.example,Dental clinic,,,4,US,,Public,private,analytics,hris-h;payments-p,8.51,Timing,Fernbrook,3835.8
+O000846,Treport GmbH,treport.example,Dental group,,,245,US,,Seed,private,compliance,hris-h,28.15,Timing,Quessant,8767
+O000849,Zovale Inc,zovale.example,Dental clinic,,,472,US,,Series C,private,reporting,billing-q;erp-z,13.28,Champion left,,12575.28
+O000868,Sivgate GmbH,sivgate.example,Dental clinic,,,13,US,,Series C,private,compliance,bi-k;hris-h;payments-p,5.03,No decision,,4700
+O000869,Digal,digal.example,Dental clinic,,,83,US,,Seed,private,operations,crm-y,24.67,Timing,,10769.68
+O000870,Quezoul GmbH,quezoul.example,Dental clinic,,,161,US,,Public,private,compliance,payments-p;ticketing-t;warehouse-x,24.6,Champion left,,11594.19
+O000872,Miltford BV,miltford.example,Dental clinic,,,20,US,,Series C,private,analytics,bi-k;warehouse-x,28.1,Missing feature,,5322.91
+O000873,Linjo,linjo.example,Dental clinic,,,665,US,,Series A,private,automation,erp-z,17.21,Competitor,Orrimoor,8984.8
+O000875,Grundvale Inc,grundvale.example,Orthodontics,,,53,US,,Seed,private,compliance,crm-y;erp-z,22.56,No decision,,14446.74
+O000876,Gindpoint SA,gindpoint.example,Dental clinic,,,4,US,,Series B,private,compliance,bi-k;erp-z,27.55,No decision,,4636
+O000877,Saemirk,saemirk.example,Orthodontics,,,685,US,,Private,private,analytics,payments-p;ticketing-t,2.17,No budget,Vantleigh,12852.68
+O000878,Dumcraft,dumcraft.example,Dental clinic,,,32,US,,Series B,private,reporting,erp-z;payments-p,29.58,No decision,Fernbrook,4025
+O000892,Nilstack,nilstack.example,Orthodontics,,,16,US,,Series A,private,analytics,bi-k,7.39,Champion left,Orrimoor,6400.78
+O000894,Jime SA,jime.example,Orthodontics,,,47,US,,Series B,private,operations,warehouse-x,3.93,Timing,,6555.76
+O000896,Hipoint,hipoint.example,Dental group,,,415,US,,Seed,private,automation,billing-q;crm-y,28.4,Price,,12645.72
+O000898,Coumere Oy,coumere.example,Dental group,,,4,US,,Seed,private,analytics,billing-q,26.5,Price,,4071.5
+O000899,Celoft,celoft.example,Dental clinic,,,12,US,,Private,private,operations,erp-z,24.92,Missing feature,Brightwold,3574.2
+O000901,Nisbase,nisbase.example,Dental clinic,,,4,US,,Public,private,compliance,crm-y,15.48,Price,Brightwold,3779.5
+O000903,Ganford Ltd,ganford.example,Dental clinic,,,358,US,,Private,private,automation,bi-k;payments-p,22.6,Timing,,12906.94
+O000904,Burcesk,burcesk.example,Dental group,,,12,US,,Series B,private,reporting,ticketing-t,27.17,No decision,,3779.5
+O000905,Quorkcraft,quorkcraft.example,Dental clinic,,,247,US,,Private,private,reporting,crm-y;warehouse-x,4.82,No decision,,9713.13
+O000914,Fyncusk plc,fyncusk.example,Dental group,,,24,US,,Series C,private,analytics,bi-k;ticketing-t,7.67,Champion left,,4217.08
+O000915,Drorkwell Pty Ltd,drorkwell.example,Dental group,,,417,US,,Series A,private,automation,ticketing-t,4.33,Competitor,Vantleigh,16649.83
+O000916,Shymere Inc,shymere.example,Dental clinic,,,9,US,,Private,private,compliance,erp-z,4.25,Missing feature,,8627.19
+O000917,Drolias Oy,drolias.example,Dental group,,,332,US,,Series C,private,compliance,hris-h,15.06,Competitor,Tamberlyn,7076
+O000919,Saford Ltd,saford.example,Orthodontics,,,60,US,,Seed,private,operations,billing-q;ticketing-t,11.9,Price,,8345
+O000920,Griaskridge GmbH,griaskridge.example,Dental clinic,,,12,US,,Private,private,automation,bi-k;billing-q,20.01,Missing feature,,3835.8
+O000921,Lybase,lybase.example,Dental clinic,,,587,US,,Series B,private,compliance,crm-y;erp-z;ticketing-t,11.91,Price,,11214.7
+O000922,Lyltlos,lyltlos.example,Dental group,,,12,US,,Series C,private,compliance,bi-k;crm-y,16.32,Missing feature,,4025
+O000923,Theistend,theistend.example,Orthodontics,,,18,US,,Series A,private,automation,ticketing-t,29.42,Timing,,3795.55
+O000925,Greigate BV,greigate.example,Dental group,,,7,US,,Private,private,operations,bi-k,19.63,No budget,Vantleigh,3779.5
+O000956,Veissstack,veissstack.example,Dental group,,,41,US,,Public,private,analytics,crm-y;hris-h,22.57,Missing feature,,7390
+O000957,Kolae LLC,kolae.example,Dental group,,,509,US,,Series B,private,operations,billing-q;crm-y,17.56,Price,,16076.3
+O000958,Praelbous,praelbous.example,Dental clinic,,,4,US,,Seed,private,analytics,warehouse-x,6.97,No decision,Vantleigh,4319.84
+O000960,Wythnilt Inc,wythnilt.example,Orthodontics,,,157,US,,Series A,private,operations,bi-k;payments-p,14.99,Missing feature,,7175
+O000961,Tarpoint,tarpoint.example,Dental group,,,29,US,,Private,private,automation,crm-y;erp-z,13.87,Champion left,,3952.7
+O000967,Curidge AG,curidge.example,Dental clinic,,,11,US,,Series C,private,reporting,bi-k;hris-h,25.71,Missing feature,,6956
+O000970,Coskcin plc,coskcin.example,Dental clinic,,,439,US,,Private,private,analytics,hris-h,20.9,No budget,,14766.48
+O000972,Surhub,surhub.example,Dental group,,,10,US,,Series A,private,automation,payments-p;ticketing-t,24.65,Competitor,Quessant,4658.8
+O000973,Deihub GmbH,deihub.example,Orthodontics,,,533,US,,Seed,private,analytics,hris-h,5.61,Timing,,11649.07
+O000975,Breiwell BV,breiwell.example,Orthodontics,,,729,US,,Series C,private,analytics,ticketing-t,4.75,Missing feature,,11135
+O000977,Bultgrou Oy,bultgrou.example,Dental clinic,,,790,US,,Series B,private,compliance,payments-p;warehouse-x,15.99,Competitor,Quessant,7934.8
+O000988,Doulfield SA,doulfield.example,Orthodontics,,,49,US,,Seed,private,compliance,billing-q;ticketing-t,26.8,Competitor,Fernbrook,4130.5
+O000990,Horngate GmbH,horngate.example,Orthodontics,,,56,US,,Public,private,reporting,hris-h,9.49,Competitor,Brightwold,11315
+O000994,Droskbase,droskbase.example,Dental group,,,6,US,,Series A,private,automation,billing-q;hris-h,8.44,Champion left,,3763.4
+O001000,Nushon plc,nushon.example,Dental group,,,105,US,,Seed,private,automation,payments-p,22.11,Missing feature,,6635
+O001002,Beinmere,beinmere.example,Dental clinic,,,3,US,,Public,private,reporting,hris-h,12.68,No budget,,4535.4
+O001003,Coutriav Ltd,coutriav.example,Orthodontics,,,47,US,,Series C,private,operations,bi-k,14.64,Missing feature,,3847.9
+O001018,Caendwell,caendwell.example,Dental group,,,12,US,,Series B,private,compliance,erp-z,9.03,No budget,,4782.4
+O001019,Thaewell SA,thaewell.example,Dental group,,,18,US,,Seed,private,reporting,warehouse-x,4.9,No decision,,4025
+O001037,Teisworks GmbH,teisworks.example,Orthodontics,,,226,US,,Seed,private,automation,billing-q;warehouse-x,22.22,Missing feature,,6140.25
+O001038,Faegate BV,faegate.example,Dental group,,,402,US,,Private,private,automation,crm-y;erp-z;hris-h,8.33,Price,,8705
+O001040,Grasline AG,grasline.example,Orthodontics,,,3,US,,Series A,private,compliance,bi-k,2.17,Competitor,Brightwold,5896.28
+O001043,Quovmark,quovmark.example,Dental group,,,31,US,,Series A,private,operations,ticketing-t,21.56,Champion left,,3542
+O001044,Treissgrove Ltd,treissgrove.example,Orthodontics,,,4,US,,Series C,private,compliance,bi-k;billing-q;crm-y,13.88,Competitor,Quessant,3868
+O001047,Zyrline,zyrline.example,Orthodontics,,,8,US,,Series C,private,compliance,billing-q;crm-y;payments-p,28.21,Missing feature,Tamberlyn,3660.8
+O001048,Draskwell,draskwell.example,Orthodontics,,,168,US,,Series B,private,reporting,bi-k;crm-y;hris-h,26.08,Timing,,9695
+O001050,Fycou,fycou.example,Dental group,,,43,US,,Series A,private,compliance,ticketing-t,26.13,Timing,Fernbrook,4134.99
+O001064,Reirfal,reirfal.example,Orthodontics,,,4,US,,Seed,private,automation,bi-k,7.48,No decision,,4835
+O001065,Sturidge Ltd,sturidge.example,Orthodontics,,,160,US,,Series B,private,compliance,ticketing-t,22.33,Timing,,10550
+O001066,Nivworks plc,nivworks.example,Dental clinic,,,3,US,,Public,private,reporting,ticketing-t,24.72,Missing feature,,3795.55
+O001067,Zyndgae,zyndgae.example,Orthodontics,,,125,US,,Series C,private,compliance,erp-z;payments-p,7.34,Competitor,Vantleigh,8191.97
+O001068,Tuskstes,tuskstes.example,Orthodontics,,,335,US,,Series A,private,operations,billing-q;payments-p;ticketing-t,16.2,Timing,,8071.12
+O001069,Wopoint SA,wopoint.example,Dental group,,,12,US,,Public,private,analytics,bi-k;billing-q;erp-z,27.91,Champion left,,6082.8
+O001070,Bamere LLC,bamere.example,Dental group,,,6,US,,Seed,private,operations,crm-y;erp-z,12.75,Missing feature,Quessant,3843.9
+O001071,Gougialt,gougialt.example,Dental group,,,4,US,,Public,private,analytics,crm-y;hris-h;payments-p,24.28,Timing,,5195
+O001080,Dradry Ltd,dradry.example,Dental clinic,,,3,US,,Seed,private,operations,crm-y;erp-z;warehouse-x,13.08,No decision,,4025
+O001083,Viacraft LLC,viacraft.example,Dental clinic,,,16,US,,Series A,private,operations,bi-k;billing-q;hris-h,17.62,No budget,,3570.15
+O001084,Jaejeirn,jaejeirn.example,Dental clinic,,,8,US,,Series B,private,reporting,hris-h;ticketing-t,15.4,Timing,Fernbrook,6893
+O001085,Dryssstack,dryssstack.example,Dental group,,,29,US,,Series B,private,automation,bi-k,13.53,Price,,3847.9
+O001087,Brifield,brifield.example,Orthodontics,,,281,US,,Series A,private,reporting,bi-k;hris-h,7.62,Missing feature,,11810
+O001088,Zalford Pty Ltd,zalford.example,Orthodontics,,,3,US,,Series C,private,reporting,bi-k,4.37,Competitor,Orrimoor,4790
+O001096,Feirpoint,feirpoint.example,Orthodontics,,,647,US,,Seed,private,reporting,erp-z;hris-h,6.62,Price,,11943.4
+O001097,Nacraft,nacraft.example,Dental clinic,,,11,US,,Seed,private,compliance,billing-q;warehouse-x,8.56,Price,,3811.65
+O001098,Jasswell,jasswell.example,Orthodontics,,,11,US,,Series A,private,compliance,payments-p,6.41,Timing,,4108.68
+O001101,Wouline,wouline.example,Dental clinic,,,668,US,,Seed,private,compliance,hris-h;ticketing-t,11.22,Price,,13925
+O001126,Jaebase AG,jaebase.example,Dental clinic,,,53,US,,Public,private,automation,billing-q;crm-y;payments-p,11.6,Champion left,,9597.28
+O001138,Piline Pty Ltd,piline.example,Dental group,,,56,US,,Private,private,compliance,bi-k;erp-z,12.68,Competitor,Orrimoor,11524.32
+O001139,Houthport,houthport.example,Dental clinic,,,39,US,,Public,private,reporting,erp-z;ticketing-t;warehouse-x,22.81,,Vantleigh,4025
+O001140,Hiskpoint Ltd,hiskpoint.example,Orthodontics,,,504,US,,Public,private,operations,billing-q;warehouse-x,5.53,No budget,,11284.63
+O001141,Keivstack SA,keivstack.example,Orthodontics,,,17,US,,Series A,private,reporting,billing-q,17.62,Timing,,7505.9
+O001142,Tholport Ltd,tholport.example,Orthodontics,,,263,US,,Series A,private,operations,billing-q,29.33,Champion left,,6268.9
+O001143,Tasturn Pty Ltd,tasturn.example,Dental clinic,,,3,US,,Seed,private,compliance,bi-k;crm-y;ticketing-t,21.31,Price,,3707.05
+O001145,Dribase SA,dribase.example,Dental clinic,,,6,US,,Series C,private,analytics,hris-h,6.7,Champion left,,5344.45
+O001146,Wuthport,wuthport.example,Dental group,,,34,US,,Public,private,operations,erp-z,7.66,Price,,3868
+O001147,Sathport Ltd,sathport.example,Orthodontics,,,12,US,,Series C,private,compliance,bi-k;hris-h,3.68,No budget,Vantleigh,7580
+O001148,Nultpoint SA,nultpoint.example,Dental clinic,,,99,US,,Private,private,reporting,hris-h,8.64,Competitor,Quessant,7896.2
+O001150,Brunmark,brunmark.example,Dental group,,,393,US,,Public,private,operations,payments-p;warehouse-x,9.6,Missing feature,,9467.04
+O001151,Draendpy,draendpy.example,Dental clinic,,,427,US,,Public,private,analytics,crm-y,16.49,Price,,11233.72
+O001159,Heivford Inc,heivford.example,Dental clinic,,,18,US,,Series B,private,compliance,erp-z;ticketing-t,12.82,Price,,4347.14
+O001160,Ciastouth,ciastouth.example,Dental group,,,13,US,,Public,private,compliance,erp-z,6.19,Timing,,3686.9
+O001161,Ciaxloft,ciaxloft.example,Dental group,,,628,US,,Series B,private,automation,billing-q,26.19,Missing feature,,11090
+O001162,Comhub,comhub.example,Orthodontics,,,705,US,,Public,private,operations,billing-q;warehouse-x,20.36,Price,,12561
+O001163,Shaesmere Oy,shaesmere.example,Dental group,,,15,US,,Private,private,operations,crm-y;payments-p,20.01,No budget,,3835.8
+O001165,Gogae,gogae.example,Dental clinic,,,44,US,,Seed,private,reporting,erp-z;ticketing-t,5.8,Competitor,Orrimoor,5310.61
+O001167,Drounworks,drounworks.example,Dental clinic,,,27,US,,Series A,private,operations,crm-y;erp-z,9.84,Competitor,Quessant,4943.48
+O001169,Findline Pty Ltd,findline.example,Dental clinic,,,5,US,,Series C,private,reporting,ticketing-t,26.04,Missing feature,Quessant,5148.78
+O001203,Baerncern,baerncern.example,Orthodontics,,,59,US,,Seed,private,operations,erp-z,29.82,No budget,,11885.72
+O001205,Stythe BV,stythe.example,Dental group,,,7,US,,Seed,private,automation,billing-q,10.55,Missing feature,Orrimoor,4239.44
+O001206,Tribase BV,tribase.example,Dental group,,,11,US,,Private,private,analytics,bi-k;crm-y;payments-p,9.7,Competitor,Fernbrook,4295

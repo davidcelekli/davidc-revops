@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-NETT-Q001",
+      "quote_sha256": "ee6adfd44c197c5e38691fdeb5933f13976117638cd69e6bceb5cecbd7d33470",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Elin Zami",
+          "email": "elin.zami@stevford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Hollis Guvound",
+          "email": "hollis.guvound@nettlebank.example"
+        }
+      ],
+      "document_sha256": "cd7750506e8fcc22447d89c32b603f940b914c2157cbcc4d2e603181b4a8df0a",
+      "manifest_sha256": "6dd4002d1b5679ad60e0672c164b9b51dc12bab8c8c5b28ebc2267b8cd9616d3",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "7367dc8f8f7e504a89dd5e99ea9ddf24df8118019aa32f0c8fd80b1e8616d81d"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Elin Zami",
+      "email": "elin.zami@stevford.example",
+      "signature_text": "Elin Zami",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "cd7750506e8fcc22447d89c32b603f940b914c2157cbcc4d2e603181b4a8df0a",
+      "manifest_sha256": "6dd4002d1b5679ad60e0672c164b9b51dc12bab8c8c5b28ebc2267b8cd9616d3",
+      "prev_hash": "7367dc8f8f7e504a89dd5e99ea9ddf24df8118019aa32f0c8fd80b1e8616d81d",
+      "hash": "9e791bc72ce96947dd5a54445c8afc525cec8f82061d2f345a14016f0edc36a7"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Hollis Guvound",
+      "email": "hollis.guvound@nettlebank.example",
+      "signature_text": "Hollis Guvound",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cd7750506e8fcc22447d89c32b603f940b914c2157cbcc4d2e603181b4a8df0a",
+      "manifest_sha256": "6dd4002d1b5679ad60e0672c164b9b51dc12bab8c8c5b28ebc2267b8cd9616d3",
+      "prev_hash": "9e791bc72ce96947dd5a54445c8afc525cec8f82061d2f345a14016f0edc36a7",
+      "hash": "dc972252536c3271f0a15d577610cb4d63608df8ad4d9aac478cae4cecddeadb"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cd7750506e8fcc22447d89c32b603f940b914c2157cbcc4d2e603181b4a8df0a",
+      "manifest_sha256": "6dd4002d1b5679ad60e0672c164b9b51dc12bab8c8c5b28ebc2267b8cd9616d3",
+      "prev_hash": "dc972252536c3271f0a15d577610cb4d63608df8ad4d9aac478cae4cecddeadb",
+      "hash": "7e569664da2ba5c593fdc5271da9f4dbd3afe04b03c99c4ad95e9210c23acd19"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "631f4092197220bb9513a4542e7c1d3098e3f29c19d96a071ec8c3ae7b50e0b7",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cd7750506e8fcc22447d89c32b603f940b914c2157cbcc4d2e603181b4a8df0a",
+      "manifest_sha256": "6dd4002d1b5679ad60e0672c164b9b51dc12bab8c8c5b28ebc2267b8cd9616d3",
+      "prev_hash": "7e569664da2ba5c593fdc5271da9f4dbd3afe04b03c99c4ad95e9210c23acd19",
+      "hash": "8275a171b88fd752f9449c10229139732e6172c7b1cdc17f1708797e99466d3a"
+    }
+  ]
+}

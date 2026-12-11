@@ -941,7 +941,7 @@ class EndToEnd(unittest.TestCase):
         at = s["capacity"]["attrition"]
         self.assertEqual((at["expected_departures"], at["backfills"]), (4.4, 5))   # 20% of 22 reps
         self.assertLess(s["capacity"]["capacity"], self.s["capacity"]["capacity"])
-        self.assertIn("Attrition buffer: 20% of reps a year (`rep_attrition_pct`, your input", report)
+        self.assertIn("Attrition buffer: 20% of reps a year (your input", report)
         self.assertIn("+ 5 backfills", report)
         self.assertNotIn("None", report)
 

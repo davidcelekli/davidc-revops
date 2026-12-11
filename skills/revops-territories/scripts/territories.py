@@ -76,6 +76,7 @@ ALIASES = {
     "cycle_days": ["cycle_days", "sales_cycle_days", "days_to_close"],
     "close_date": ["close_date", "closed_date", "date"],
     "reason": ["reason", "lock_reason"],
+    "currency": ["currency", "currency_code", "currencyisocode", "currency_iso_code"],
 }
 DEFAULTS = {
     "size_bands": [100, 1000], "size_labels": ["Startups", "Mid-market", "Enterprise"],
@@ -95,6 +96,7 @@ DEFAULTS = {
     "concentration_share": 40,
     "quota_ote_range": [4, 5],
     "small_sample": 30,
+    "currency": None, "quota_cover_min": 0.8, "max_hire_multiple": 3, "exclude_house_owners": True,
 }
 # A cell a spreadsheet would run as a formula; plain numbers such as "-12%" or "+15%" are left alone.
 FORMULA_START = ("=", "+", "-", "@", "\t", "\r")
@@ -148,6 +150,8 @@ class Parse:
             return None
         # A$, C$, US$ ...: the prefixed dollar signs the renewals skill reads; other letters before $ fail to read
         s = re.sub(r"(?<![a-z])(?:au|ca|us|nz|hk|sg|mx|a|c|s|r)\$", "$", str(v).strip().lower())
+        # a currency sign (EUR 1,200, 1200 CAD, £5) is read past; cell_currency records which one it names
+        s = re.sub(r"^[a-z]{3}\s*(?=[\d.])|(?<=[\d.])\s*[a-z]{3}$", "", re.sub(r"[€£¥₩]", "", s))
         s = s.replace(",", "").replace("$", "").replace("%", "").replace("+", "")
         m = re.fullmatch(r"(\d+(?:\.\d+)?)\s*([kmb]?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*([kmb]?)", s)
         mult = {"": 1, "k": 1e3, "m": 1e6, "b": 1e9}
@@ -902,6 +906,28 @@ def assign_peer_groups(reps, accts, keys, sec_keys=None):
     return combined
 
 
+def house_owners(reps, books, metric):
+    """Likely house or catch-all owners: an active rep with no quota and no roster segment who holds the
+    largest book in their peer group, by companies or by the balance metric, in a group where another rep
+    has a quota or a segment (so a run with no roster, or a roster with neither, flags nobody)."""
+    groups = defaultdict(list)
+    for rid, r in sorted(reps.items()):
+        if r["active"] and r["peer"] != UNASSIGNED:
+            groups[r["peer"]].append(rid)
+    out = []
+    for g, mem in sorted(groups.items()):
+        if not any(reps[x].get("quota") or reps[x].get("segment") for x in mem):
+            continue
+        top_n = max(books[x]["companies"] for x in mem)
+        top_m = max(books[x][metric] for x in mem)
+        for rid in mem:
+            r = reps[rid]
+            if (not r.get("quota") and not r.get("segment") and len(mem) >= 2 and books[rid]["companies"] > 0
+                    and (books[rid]["companies"] >= top_n or books[rid][metric] >= top_m)):
+                out.append(rid)
+    return sorted(out)
+
+
 def book_accounts(rid, accts, units, owner_map):
     """A rep's book from account-level owners, so roll-ups and holds count where the rows sit."""
     mine = [a for a in accts.values() if owner_map.get(a["id"]) == rid]
@@ -970,7 +996,7 @@ def propose_moves(accts, units, reps, owner_before, keys, cfg):
     metric = cfg["balance_on"]
     groups = defaultdict(list)
     for rid in sorted(active):
-        if reps[rid]["peer"] != UNASSIGNED:
+        if reps[rid]["peer"] != UNASSIGNED and not reps[rid].get("house_excluded"):   # house owners: listed, not balanced
             groups[reps[rid]["peer"]].append(rid)
     eng_rank = {"low": 0, "": 1, "medium": 1, "high": 2}
     held_by = defaultdict(lambda: defaultdict(list))   # rep -> company -> accounts
@@ -987,7 +1013,8 @@ def propose_moves(accts, units, reps, owner_before, keys, cfg):
         share = {r: total * reps[r]["ramp"] / ramp_sum for r in members}
         n_companies = len({c for r in members for c in held_by[r]})
         budget_n = math.floor(n_companies * frac(cfg["disruption_accounts_pct"]))
-        budget_p = sum(book_accounts(r, accts, units, owner)["potential"] for r in members) * frac(cfg["disruption_potential_pct"])
+        group_pot = sum(book_accounts(r, accts, units, owner)["potential"] for r in members)
+        budget_p = group_pot * frac(cfg["disruption_potential_pct"])
         used_n, used_p, reason = 0, 0.0, ""
 
         def weight(company_accts, uid):
@@ -1033,11 +1060,16 @@ def propose_moves(accts, units, reps, owner_before, keys, cfg):
             donor, recip, uid, w = pick
             u = units[uid]
             pot = sum(a["potential"] for a in held_by[donor][uid])
+            # the budget is a cap: say what actually moved, which is at or under it
             if used_n + 1 > budget_n:
-                reason = f"disruption budget reached ({cfg['disruption_accounts_pct']}% of companies)"
+                reason = (f"disruption budget reached: {used_n} of {n_companies} companies moved "
+                          f"({used_n / n_companies:.1%}); one more would pass the "
+                          f"{frac(cfg['disruption_accounts_pct']):.0%} cap on companies")
                 break
             if used_p + pot > budget_p:
-                reason = f"disruption budget reached ({cfg['disruption_potential_pct']}% of potential)"
+                reason = (f"disruption budget reached: {used_n} of {n_companies} companies moved, "
+                          f"{(used_p / group_pot if group_pot else 0):.1%} of the group's potential moved; one more would "
+                          f"pass the {frac(cfg['disruption_potential_pct']):.0%} cap on potential")
                 break
             used_n += 1
             used_p += pot
@@ -1138,6 +1170,9 @@ def capacity(reps, history, p, cfg, as_of, target):
     res["median_quota"] = med_q
     if target:
         res["quota_to_target"] = round(sum(quotas) / target, 2)
+        # quotas well under the target: capacity is quota x attainment, so the gap mostly measures the
+        # unassigned quota, and the hire counts below are conditional on quotas staying as they are
+        res["quota_shortfall"] = sum(quotas) / target < frac(cfg["quota_cover_min"])
     if target is None:
         res["status"] = "capacity shown; gap not assessed: no target given"
         return res
@@ -1150,6 +1185,10 @@ def capacity(reps, history, p, cfg, as_of, target):
             for_gap = math.ceil(res["gap"] / contrib) if contrib > 0 else None
             hires.append({"start": label, "contribution_each": round(contrib, 0), "hires_for_gap": for_gap,
                           "backfills": backfills, "hires_needed": None if for_gap is None else for_gap + backfills})
+    # a hire count above max_hire_multiple x the current team is not a plan; it is kept in the list, flagged
+    res["max_plausible_hires"] = math.floor(cfg["max_hire_multiple"] * len(act))
+    for h in hires:
+        h["exceeds_team_multiple"] = h["hires_needed"] is not None and h["hires_needed"] > res["max_plausible_hires"]
     res["hires"] = hires
     res["status"] = "gap" if res["gap"] > 0 else "covered"
     return res
@@ -1157,8 +1196,68 @@ def capacity(reps, history, p, cfg, as_of, target):
 
 # ---------- main ----------
 
+# where the currency came from, in the reader's words (the summary keeps the short source)
+CURRENCY_SOURCE_TEXT = {"--currency": "currency given for this run", "config currency": "currency in the run's settings"}
+# The run's currency, set once in main() from --currency, the config, a currency column or the signs on the
+# amounts (resolve_currency); the same convention as the pipeline-forecast skill. None keeps the old "$".
+# Only these three have a sign here; any other currency is written as its code before the figure.
+CURRENCY = {"code": None, "mixed": False}
+SYMBOL = {"USD": "$", "EUR": "€", "GBP": "£"}
+# a sign in front of an amount that names one currency; a bare $ names no country, so it states no currency
+SIGN_CURRENCY = {"€": "EUR", "£": "GBP", "¥": "JPY", "₩": "KRW", "US$": "USD", "AU$": "AUD", "A$": "AUD", "CA$": "CAD",
+                 "C$": "CAD", "NZ$": "NZD", "HK$": "HKD", "SG$": "SGD", "S$": "SGD", "MX$": "MXN", "R$": "BRL"}
+CODE = re.compile(r"[A-Z]{3}")
+MONEY_FIELDS = ("pipeline", "arr", "potential", "revenue", "quota", "ote", "amount")
+
+
+def cell_currency(v):
+    """The currency an amount cell names by its sign or code ('€1,200', 'CA$900', '1200 EUR'), or None."""
+    s = str(v or "").strip().strip("()").strip()
+    if Parse().num(s, "currency scan") is None:
+        return None
+    m = re.match(r"(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$|[€£¥₩]", s, re.I)
+    if m:
+        return SIGN_CURRENCY.get(m.group(0).upper())
+    m = re.match(r"([A-Za-z]{3})\s*[\d.]", s) or re.search(r"[\d.]\s*([A-Za-z]{3})$", s)
+    return m.group(1).upper() if m else None
+
+
+def norm_currency(v):
+    v = str(v or "").strip().upper()
+    return v if CODE.fullmatch(v) else None
+
+
+def resolve_currency(rows, flag=None):
+    """The run's currency: --currency (or config "currency") first, else the one currency the currency column
+    or the amounts' signs state. Two or more stated currencies are 'mixed': amounts are added as written, so
+    the report shows no sign and says so. Returns {code, source, found, mixed, conflict}."""
+    col = {norm_currency(r.get("currency")) for r in rows} - {None}
+    signs = {cell_currency(r.get(f)) for r in rows for f in MONEY_FIELDS if r.get(f)} - {None}
+    found = sorted(col | signs)
+    if flag:
+        code = norm_currency(flag)
+        return {"code": code, "source": "--currency", "found": found, "mixed": False,
+                "conflict": [c for c in found if c != code]}
+    if len(found) == 1:
+        return {"code": found[0], "source": "currency column" if col else "amount signs", "found": found,
+                "mixed": False, "conflict": []}
+    return {"code": None, "source": "not stated" if not found else "several stated", "found": found,
+            "mixed": len(found) > 1, "conflict": []}
+
+
 def money(x, unit="currency"):
-    return f"${x:,.0f}" if unit == "currency" else f"{x:,.0f} pts"
+    if unit != "currency":
+        return f"{x:,.0f} pts"
+    code = CURRENCY["code"]
+    if code is None or code in SYMBOL:
+        return f"{SYMBOL.get(code, '$') if not CURRENCY.get('mixed') else ''}{x:,.0f}"
+    return f"{code} {x:,.0f}"
+
+
+def threshold_money(x):
+    """A fixed threshold such as the large-customer ARR: in the run's currency, or, when the amounts mix
+    currencies, as a number in the data's own currency."""
+    return f"{x:,.0f} (in the data's currency)" if CURRENCY.get("mixed") else money(x)
 
 
 def pct(x):
@@ -1270,12 +1369,14 @@ def main(argv=None):
     ap.add_argument("--segment-by")
     ap.add_argument("--target")
     ap.add_argument("--as-of")
+    ap.add_argument("--currency", help="ISO code of the amounts (e.g. CAD) when the files state no currency")
     ap.add_argument("--prep", action="store_true",
                     help="profile the files and propose a config in the team's own names, then stop")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
 
     global LABELS, NAMES
+    CURRENCY.update(code=None, mixed=False)
     cfg = json.loads(json.dumps(DEFAULTS))
     LABELS, NAMES = {}, rl.Names({})
     if a.config:
@@ -1334,6 +1435,14 @@ def main(argv=None):
         return fail(str(e))
     if lock_err:
         return fail(lock_err)
+    cur_flag = a.currency or cfg.get("currency")
+    if cur_flag and not norm_currency(cur_flag):
+        return fail(f"{'--currency' if a.currency else 'config currency'}: '{cur_flag}' is not a three-letter ISO code "
+                    "such as USD, EUR or CAD")
+    cur_check = resolve_currency(acc_rows + rep_rows + hist_rows, cur_flag)
+    if cur_flag and not a.currency:
+        cur_check["source"] = "config currency"
+    CURRENCY.update(code=cur_check["code"], mixed=cur_check["mixed"])
 
     def sort_rows(rows):   # file order must never change a result
         return sorted(rows, key=lambda r: sorted(r.items()))
@@ -1430,10 +1539,16 @@ def main(argv=None):
     owner_before = {aid: x["owner"] for aid, x in accts.items()}
     before = {rid: book_accounts(rid, accts, units, owner_before) for rid in reps}
     active = sorted(r for r, v in reps.items() if v["active"])
+    metric = cfg["balance_on"]
+    # a catch-all owner's book would set the peer mean and drain into moves; flagged always, left out by default
+    house = house_owners(reps, before, metric) if rep_rows else []
+    excluded = set(house) if cfg["exclude_house_owners"] else set()
+    for rid in excluded:
+        reps[rid]["house_excluded"] = True
     peer = defaultdict(list)
     for rid in active:
-        peer[reps[rid]["peer"]].append(rid)
-    metric = cfg["balance_on"]
+        if rid not in excluded:
+            peer[reps[rid]["peer"]].append(rid)
     gstats_before = {g: group_stats([before[r][metric] for r in m], cfg) for g, m in sorted(peer.items())}
     moves, holds, stop, owner_mid, owner_after = propose_moves(accts, units, reps, owner_before, keys, cfg)
     mid = {rid: book_accounts(rid, accts, units, owner_mid) for rid in reps}
@@ -1488,7 +1603,7 @@ def main(argv=None):
         name_n[base] += 1
         group_ramp = sum(reps[x]["ramp"] for x in peer.get(r["peer"], []))
         group_tot = sum(before[x][metric] for x in peer.get(r["peer"], []))
-        fair = group_tot * r["ramp"] / group_ramp if r["active"] and group_ramp else None
+        fair = group_tot * r["ramp"] / group_ramp if r["active"] and group_ramp and rid not in excluded else None
         cov = b["pipeline"] / r["quota"] if r["quota"] else None
         dev = (b[metric] / mean - 1) if mean else None
         score_rows.append({
@@ -1508,6 +1623,7 @@ def main(argv=None):
             "trailing_12m_bookings": t12[rid]["bookings"] if rid in t12 else "",
             "trailing_12m_attainment": "" if rid not in t12 or t12[rid]["attainment"] is None else f"{t12[rid]['attainment']:.0%}",
             "off_segment_companies": off_seg[rid], "peer_group_indicative": "yes" if gs.get("indicative") else "",
+            "house_account": "likely" if rid in house else "",
         })
     os.makedirs(a.out, exist_ok=True)
     write_csv(os.path.join(a.out, "balance_scorecard.csv"), score_rows, list(score_rows[0]))
@@ -1516,7 +1632,8 @@ def main(argv=None):
     review = []
     by_group = defaultdict(list)
     for rid in active:
-        by_group[reps[rid]["peer_primary"]].append(rid)
+        if rid not in excluded:
+            by_group[reps[rid]["peer_primary"]].append(rid)
     for aid, x in sorted(accts.items()):
         o, uid = owner_after[aid], x["root"]
         k = keys.get(uid)
@@ -1647,6 +1764,13 @@ def main(argv=None):
         recs.append({"when": "this week", "what": f"Decide how to cover the books of reps marked inactive ({', '.join(leavers)}): split now, hold for the backfill, or move strategic accounts now",
                      "why": f"{n} companies sit with reps who are leaving", "measure": "days any active account goes without an owner",
                      "owner": "sales leader", "effort": "S", "decision": True})
+    if house:
+        recs.append({"when": "this quarter", "what": f"Confirm whether {', '.join(house)} {'is a house or catch-all owner' if len(house) == 1 else 'are house or catch-all owners'}; "
+                     "if so, decide which of those companies go to segment reps and which stay as house accounts",
+                     "why": "no quota, no roster segment and the largest book in the peer group"
+                            + ("; left out of the peer means and balance moves until you decide" if excluded else ""),
+                     "measure": "companies held by owners with no quota", "owner": "sales leader and RevOps",
+                     "effort": "S", "decision": True})
     if unowned:
         recs.append({"when": "this week", "what": f"Assign the {len(unowned)} companies with no owner",
                      "why": "no active account should be unowned for more than a week", "measure": "unowned companies",
@@ -1671,9 +1795,20 @@ def main(argv=None):
                      "why": f"they hold {named_share:.0%} of all potential", "measure": "coverage and pipeline on named accounts",
                      "owner": "sales leader", "effort": "M", "decision": True})
     hires_ok = [h for h in cap.get("hires", []) if h["hires_needed"] is not None]
-    if cap.get("status") == "gap" and hires_ok:
-        h = hires_ok[0]
-        h2 = hires_ok[1] if len(hires_ok) > 1 else None
+    plausible = [h for h in hires_ok if not h["exceeds_team_multiple"]]
+    if cap.get("status") == "gap" and cap.get("quota_shortfall"):
+        cond = (f"if quotas stay as they are, {plausible[0]['hires_needed']} hire(s) starting at the {plausible[0]['start']} "
+                "would close the gap" if plausible else
+                f"if quotas stay as they are, every hiring option needs more than {cfg['max_hire_multiple']}x the current "
+                f"team of {cap['reps_active']} active reps, which is not a plan")
+        recs.append({"when": "this quarter", "what": "Set or raise quotas to cover the target before deciding on hires",
+                     "why": f"quotas cover only {cap['quota_to_target']}x of the {money(target)} target, so most of the "
+                            f"{money(cap['gap'])} gap is quota nobody carries; {cond}",
+                     "measure": "quota assigned vs target, then capacity vs target", "owner": "sales leader and finance",
+                     "effort": "M", "decision": True})
+    elif cap.get("status") == "gap" and plausible:
+        h = plausible[0]
+        h2 = plausible[1] if len(plausible) > 1 else None
         recs.append({"when": "this quarter", "what": f"Hire {h['hires_needed']} rep{'s' if h['hires_needed'] != 1 else ''} starting at the {h['start']}"
                      + (f" (or {h2['hires_needed']} if they start at the {h2['start']})" if h2 else ""),
                      "why": f"capacity {money(cap['capacity'])} vs target {money(target)}: a gap of {money(cap['gap'])}",
@@ -1707,6 +1842,7 @@ def main(argv=None):
 
     summary = {
         "as_of": as_of.isoformat(), "config": cfg, "segment_by": seg_by, "balance_on": metric,
+        "currency": cur_check["code"], "currency_check": cur_check,
         "data": {**dq, "companies": len(units), "potential_unit": unit_kind, "potential_proxy_accounts": proxy_n,
                  "potential_missing_accounts": no_pot, "coverage": coverage, "parse_failures": dict(sorted(p.fail.items())),
                  "mixed_date_formats": p.mixed_dates(), "unknown_statuses_as_open": dict(sorted(p.unknown_status.items())),
@@ -1717,7 +1853,8 @@ def main(argv=None):
                      "named_tier_needed": need_named, "named_share": round(named_share, 3),
                      "named_tier_assessed": named_ok, "statistics": stats, "combined_peer_groups": combined,
                      "options": [{k: v for k, v in r.items() if k not in ("keys", "tests")} for r in explorer + second_rows]},
-        "balance": {"before": gstats_before, "after": gstats_after, "stop_reasons": stop},
+        "balance": {"before": gstats_before, "after": gstats_after, "stop_reasons": stop,
+                    "house_owners": house, "house_owners_excluded": bool(excluded)},
         "moves": {"balance": len({m["company_id"] for m in moves if m["type"] == "balance"}),
                   "balance_accounts": sum(1 for m in moves if m["type"] == "balance"), "roll_up": len(roll), "held": len(holds),
                   "handover_notes": sum(1 for m in moves if m["handover_note"])},
@@ -1742,6 +1879,20 @@ def main(argv=None):
          f"Parent ID not in the file: {dq['parent_not_in_file']}; parent loops: {dq['parent_loops']}.",
          f"- Potential: {len(accts) - proxy_n - no_pot} accounts supplied, {proxy_n} from a headcount proxy (labelled per account), "
          f"{no_pot} not assessed." + (" No supplied potential, so potential is an index, not money." if U == "index" else "")]
+    src = CURRENCY_SOURCE_TEXT.get(cur_check["source"], cur_check["source"])
+    if cur_check["mixed"]:
+        L.append(f"- **Amounts in {len(cur_check['found'])} currencies** ({', '.join(cur_check['found'])}): totals mix "
+                 "currencies. Amounts are added as written, not converted, so books, means, capacity and the gap mix "
+                 "them and are shown with no sign. Convert to one currency, or run once per currency, before relying "
+                 "on any amount.")
+    elif cur_check["conflict"]:
+        L.append(f"- Amounts read as {cur_check['code']} (from the {src}), but the files also state "
+                 f"{', '.join(cur_check['conflict'])}: check that every amount is in {cur_check['code']}.")
+    elif cur_check["code"]:
+        L.append(f"- Amounts are in {cur_check['code']} (from the {src}).")
+    else:
+        L.append("- No currency stated (no currency column, currency sign or currency given for the run): amounts are "
+                 "shown with $.")
     L.append(f"- Locks applied: {dq['locks_applied']} accounts (locks file and `locked` column)."
              + (f" Lock IDs not read because they match no account: {', '.join(dq['locks_unmatched'][:10])}"
                 + (" …" if len(dq['locks_unmatched']) > 10 else "") + "." if dq["locks_unmatched"] else ""))
@@ -1870,9 +2021,19 @@ def main(argv=None):
         L += ["", "Roll-ups come first and can raise the spread: CV rose after roll-ups in " + ", ".join(
             f"{g} ({gstats_before[g]['cv']} to {gstats_mid[g]['cv']})" for g in worse)
               + ". Balance moves then start from the rolled-up books."]
-    out_reps = [r for r in score_rows if r["in_band"] == "no"]
+    # The count in the table leaves excluded house owners out; so does this list (they have their own line below).
+    out_reps = [r for r in score_rows if r["in_band"] == "no" and not (excluded and r["house_account"])]
     if out_reps:
         L += ["", "Reps outside the band: " + ", ".join(f"{r['rep']} ({r[f'{metric}_vs_peer_mean']}, {r['peer_group']})" for r in out_reps) + "."]
+    if house:
+        L.append("Flagged as a likely house or catch-all owner (no quota, no roster segment and the "
+                 "largest book in the peer group by companies or " + metric + "): "
+                 + ", ".join(f"{r['rep']} ({r['peer_group']}, {r['companies']} companies, {r[f'{metric}_vs_peer_mean'] or '-'} vs "
+                             "the other reps' mean)" for r in score_rows if r["house_account"]) + ". "
+                 + ("They are left out of the peer means and balance moves (the run can be set to balance them like "
+                    "any rep); roll-ups and off-segment review rows still apply to their companies. "
+                    if excluded else "They are balanced like any rep, as the settings for this run asked. ")
+                 + "Column `house_account` in `balance_scorecard.csv`. Confirm who owns these books.")
     act_rows = [r for r in score_rows if r["active"] == "yes"]
     L.append("Customers (companies with ARR above 0) and the largest company's share of potential, per rep: "
              + ", ".join(f"{r['rep']} {r['customers']}" + (f" / {r['largest_company_share']}" if r["largest_company_share"] else "")
@@ -1915,7 +2076,7 @@ def main(argv=None):
           f"or {frac(cfg['disruption_potential_pct']):.0%} of potential per peer group [pack default]. A company only moves from a rep "
           "above the peer mean to one below it, and never to a ramping rep already at or above their ramp-adjusted share.",
           f"- Roll-up moves (subsidiary to parent's rep): {len(roll)}. Held until an open deal closes: {len(holds)}.",
-          f"- Locked and never moved: open pipeline, accounts locked in the file, and customers with ARR of {money(cfg['large_arr'])}+ "
+          f"- Locked and never moved: open pipeline, accounts locked in the file, and customers with ARR of {threshold_money(cfg['large_arr'])} or more "
           "and high engagement. Moved customers of that size get a handover note [research, adapted: Zoltners and Lorimer found "
           "large accounts lost sales after reassignment unless a handover was run]."
           + (" Balancing on pipeline: accounts with open pipeline are locked by rule, so only the rest can move, "
@@ -1928,6 +2089,11 @@ def main(argv=None):
     L.append("\nPer rep before and after: `before_after.csv`. Apply moves at the start of a quarter, not mid-cycle.")
 
     L += ["", "## Capacity", ""]
+    if cap.get("quota_shortfall"):
+        L.append(f"- **Quota check: quotas cover only {cap['quota_to_target']}x of target: set or raise quotas before hiring.** "
+                 f"Assigned quota is under {frac(cfg['quota_cover_min']):.0%} of the target [pack default], and capacity is "
+                 "quota × attainment, so most of the gap below is quota no rep carries. The hire counts are what closes "
+                 "the gap only if quotas stay as they are.")
     if "capacity" in cap:
         src = (f"config value {cfg['expected_attainment']} read as {cap['attainment']:.1%}" if cap["attainment_source"] == "config"
                else cap["attainment_source"])
@@ -1936,32 +2102,41 @@ def main(argv=None):
                  f"for {cap['reps_with_quota']} active reps with a quota.")
         at = cap["attrition"]
         if at["rate"]:
-            L.append(f"- Attrition buffer: {at['rate']:.0%} of reps a year (`rep_attrition_pct`, your input, not a benchmark) = "
+            L.append(f"- Attrition buffer: {at['rate']:.0%} of reps a year (your input, not a benchmark) = "
                      f"{at['expected_departures']:g} expected departures spread over the year. Capacity above is net of "
                      f"{money(at['capacity_lost'])} lost to their empty months and backfill ramp (gross {money(cap['gross_capacity'])}). "
                      f"Backfills to hire: {at['backfills']}.")
         else:
-            L.append("- Attrition: no attrition assumed. Set `rep_attrition_pct` to your own trailing rep attrition "
-                     "(a user input; the pack sets no default rate).")
+            L.append("- Attrition: no attrition assumed. Supply your own trailing rep attrition rate to add backfills "
+                     "(the pack sets no default rate).")
         if target is not None:
             L.append(f"- Target {money(target)}: " + (f"**gap of {money(cap['gap'])}**." if cap["gap"] > 0 else f"covered with {money(-cap['gap'])} to spare."))
+            short = cap.get("quota_shortfall")
             for h in cap.get("hires", []):
-                L.append(f"  - Hires starting at the {h['start']}: " + (
+                L.append(f"  - {'If quotas stay as they are, hires' if short else 'Hires'} starting at the {h['start']}: " + (
                     (f"{h['hires_needed']} ({h['hires_for_gap']} for the gap + {h['backfills']} backfills; " if h["backfills"]
                      else f"{h['hires_needed']} (") + f"each adds about {money(h['contribution_each'])} this year)."
-                    if h["hires_needed"] is not None else "not assessed (a hire at this point adds nothing this year)."))
+                    if h["hires_needed"] is not None else "not assessed (a hire at this point adds nothing this year).")
+                    + (f" Not a plan: more than {cfg['max_hire_multiple']}x the current team." if h.get("exceeds_team_multiple") else ""))
+            big = [h for h in cap.get("hires", []) if h.get("exceeds_team_multiple")]
+            if big:
+                L.append(f"  - {len(big)} of these option(s) need more than {cfg['max_hire_multiple']}x the current team of "
+                         f"{cap['reps_active']} active reps ({cap['max_plausible_hires']} hires) [pack default]: no team "
+                         "absorbs that in a year, so they are shown for the arithmetic, not as options."
+                         + (" Fix quotas first." if short else ""))
             if cap.get("hires"):
                 L.append("  - Hires after Q2 add little this year: plan them for next year's number [practitioner].")
             if "quota_to_target" in cap:
                 L.append(f"- Quota assigned vs target: {cap['quota_to_target']}x (sum of active reps' quotas ÷ target; "
-                         "shown, not tested).")
+                         f"under {frac(cfg['quota_cover_min'])}x it leads this section [pack default]).")
         else:
-            L.append("- Gap not assessed: pass `--target`.")
+            L.append("- Gap not assessed: no bookings target was given for this run.")
         if "quota_to_ote" in cap:
             qlo, qhi = cfg["quota_ote_range"]
             L.append(f"- Median quota-to-OTE: {cap['quota_to_ote']}x" + ("" if qlo <= cap["quota_to_ote"] <= qhi else f" (outside {qlo}-{qhi}x [pack default], a band around Bridge Group's 4.6x [research firm])") + ".")
+        usd = "$875K" if CURRENCY["code"] in (None, "USD") and not CURRENCY["mixed"] else "USD 875K, a US figure, not converted"
         L.append(f"- Median quota {money(cap['median_quota'])}. Reference only (Bridge Group 2026): 48% of reps reach quota; "
-                 "median SaaS quota $875K; average ramp 6.2 months.")
+                 f"median SaaS quota {usd}; average ramp 6.2 months.")
     else:
         L.append(f"Not assessed: {cap['status'].replace('not assessed: ', '')}.")
     if cap.get("trailing_12m"):
@@ -1977,9 +2152,13 @@ def main(argv=None):
              "or move strategic accounts now." if leavers else "."),
           f"- Unowned: {len(unowned)} companies have no owner today. Rule: no active account unowned for more than a week.",
           f"- Split companies: {len(split_fams)}. Rule: subsidiaries go to the parent's rep.",
-          "- Split credit, escalation path and the full template: `references/rules-of-engagement.md`."]
+          "- Split credit, to agree before the year starts: 80/20 (the owner 80%, the supporting rep 20%), 50/50 for "
+          "genuinely shared deals, or a set share each for the rep who sourced the deal and the rep who closed it.",
+          "- Escalation: reps talk first; then the manager or RevOps; then the sales leader, whose decision is final, "
+          "within a set number of business days."]
 
-    L += ["", "## Recommendation candidates", "", "The agent turns these into the final recommendations (see SKILL.md).", ""]
+    L += ["", "## Recommendation candidates", "", "Proposed actions, each with why, how to measure it and an owner. "
+          "Items marked **(decision for you)** need your call before anything changes.", ""]
     for r in recs:
         dec = " **(decision for you)**" if r.get("decision") else ""
         L.append(f"- **{r['when']}:** {r['what']}{dec}. Why: {r['why']}. Measure: {r['measure']}. Owner: {r['owner']}. Effort: {r['effort']}.")

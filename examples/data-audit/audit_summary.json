@@ -537,7 +537,8 @@
     "accuracy": null,
     "usage": {
       "score": 0.889,
-      "records": 36
+      "records": 36,
+      "passed": 32
     }
   },
   "not_assessed": {},
@@ -581,6 +582,20 @@
     "contact": 3,
     "opportunity": 1
   },
+  "merge_verdicts": {
+    "account": {
+      "merge": 3,
+      "review": 1
+    },
+    "contact": {
+      "merge": 3,
+      "review": 0
+    },
+    "opportunity": {
+      "merge": 1,
+      "review": 0
+    }
+  },
   "fix_plan": [
     {
       "check": "past_close_date",
@@ -596,7 +611,7 @@
     },
     {
       "check": "duplicate_account",
-      "fix": "Review the account merge proposals, largest open pipeline first, and merge in the CRM",
+      "fix": "Review the account merge proposals, largest open pipeline first, and merge in the CRM; leave the groups marked review, don't merge until checked",
       "records": 8,
       "open_amount": 611000.0,
       "stage_weight": 0.7,
@@ -873,8 +888,8 @@
     {
       "check": "duplicate_account",
       "when": "this week",
-      "what": "Review and apply the 4 account merge proposals, largest pipeline first",
-      "why": "4 duplicate groups hold open pipeline, which splits activity and double-counts accounts",
+      "what": "Review and apply the 3 account merge proposals, largest pipeline first; leave the 1 marked review, don't merge until checked",
+      "why": "3 duplicate groups hold open pipeline, which splits activity and double-counts accounts",
       "measure": "duplicate account groups: 4 \u2192 0",
       "owner": "RevOps",
       "effort": "M",

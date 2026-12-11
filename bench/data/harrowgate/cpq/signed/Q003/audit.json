@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HARR-Q003",
+      "quote_sha256": "8596b3a866616ca59becf8769f1b02b913ecaa7dff8bb06471e9d91d043a4c49",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hollis Sagour",
+          "email": "hollis.sagour@diskhub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Zev Trilprae",
+          "email": "zev.trilprae@harrowgate.example"
+        }
+      ],
+      "document_sha256": "2e4d1ee0d110a0691befddc9c8cb86c680dc1cf2a236b79681e63e52dfe19635",
+      "manifest_sha256": "d71e16a82d705f2a6d8fa6ae042ced1b7ce025b4b02f1b4ab9268fbac8e17476",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "84ea0d393222d600ee6d82b935478be8a3861606c916d7526cff344bef10a429"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hollis Sagour",
+      "email": "hollis.sagour@diskhub.example",
+      "signature_text": "Hollis Sagour",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "2e4d1ee0d110a0691befddc9c8cb86c680dc1cf2a236b79681e63e52dfe19635",
+      "manifest_sha256": "d71e16a82d705f2a6d8fa6ae042ced1b7ce025b4b02f1b4ab9268fbac8e17476",
+      "prev_hash": "84ea0d393222d600ee6d82b935478be8a3861606c916d7526cff344bef10a429",
+      "hash": "fe190aeec2c90f32991980c64b6e5b577cbcab0b4749e7396c1ed8a1598f3386"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Zev Trilprae",
+      "email": "zev.trilprae@harrowgate.example",
+      "signature_text": "Zev Trilprae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2e4d1ee0d110a0691befddc9c8cb86c680dc1cf2a236b79681e63e52dfe19635",
+      "manifest_sha256": "d71e16a82d705f2a6d8fa6ae042ced1b7ce025b4b02f1b4ab9268fbac8e17476",
+      "prev_hash": "fe190aeec2c90f32991980c64b6e5b577cbcab0b4749e7396c1ed8a1598f3386",
+      "hash": "13c65bf668db3a1b7bee6d2c475e4c57a974e5418b3bc5c784658e9fb778cb13"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2e4d1ee0d110a0691befddc9c8cb86c680dc1cf2a236b79681e63e52dfe19635",
+      "manifest_sha256": "d71e16a82d705f2a6d8fa6ae042ced1b7ce025b4b02f1b4ab9268fbac8e17476",
+      "prev_hash": "13c65bf668db3a1b7bee6d2c475e4c57a974e5418b3bc5c784658e9fb778cb13",
+      "hash": "72e06b06db9cc65a289841cc7500d853be3102fdcea41924c34a57f1e91637bb"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f1300d7e655956c2d8587ab387cd8ac1982792ce7c772243c5abb4b040b3cc5d",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2e4d1ee0d110a0691befddc9c8cb86c680dc1cf2a236b79681e63e52dfe19635",
+      "manifest_sha256": "d71e16a82d705f2a6d8fa6ae042ced1b7ce025b4b02f1b4ab9268fbac8e17476",
+      "prev_hash": "72e06b06db9cc65a289841cc7500d853be3102fdcea41924c34a57f1e91637bb",
+      "hash": "decd61a629dfc2b1b84c80b4dde708d941e3de78e066ca86f053049fde2907e1"
+    }
+  ]
+}

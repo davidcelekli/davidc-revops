@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quynynd plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Gil Priatilt",
+      "email": "gil.priatilt@quynynd.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Perrin Sethzy",
+      "email": "perrin.sethzy@nettlebank.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "1a58da968318ea76f1ea097e94b6c62873f5e19a1829e06455177c9cae7ab0ee",
+    "document.html": "74b1084a6b8a0641547e68e34b512efdf504d2a4d1d4b60a458c784a071b0b20",
+    "document.pdf": "1c041577f4d29947b6831aefb97948e8f7e07df77b4051f855bbf7c8961ab880"
+  },
+  "replaced_characters": []
+}

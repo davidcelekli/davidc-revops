@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quaexpoint",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Gale Sygeix",
+      "email": "gale.sygeix@quaexpoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dorin Pourkhym",
+      "email": "dorin.pourkhym@brushkettle.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "f89ba24631e94e8503809317eb251955c2814769c76f7cdb120f5bbff15cdc7b",
+    "document.html": "cdabd9bb506ecbe00111b3d141d1fbd6df625daac539b763d10212941bc21b0a",
+    "document.pdf": "31d1c6b916ee7f99dbbbbb36f0885dca77a65d5bd617cad268621f4b003cd493"
+  },
+  "replaced_characters": []
+}

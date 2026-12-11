@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "5 Example Road",
+    "billing_contact": "Gil Prugre",
+    "billing_email": "ap@kymgresk.example",
+    "company_number": "CN-86793",
+    "name": "Kymgresk",
+    "phone": "555-0116",
+    "po_number": "PO-3682",
+    "registered_address": "40 Example Road",
+    "tax_id": "EX-TAX-476880"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "30",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Kymgresk",
+  "signatories": [
+    {
+      "email": "gil.prugre@kymgresk.example",
+      "name": "Gil Prugre",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "pia.thideilt@vexarbor.example",
+      "name": "Pia Thideilt",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Kymgresk only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VEXA-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Vexarbor Inc.",
+    "seller_name": "Vexarbor",
+    "use_case": "Analytics for Kymgresk"
+  }
+}

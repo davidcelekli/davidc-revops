@@ -1,6 +1,6 @@
 rank,check,fix,records,open_amount,stage_weight,effort,priority,owner,success_measure
 1,past_close_date,"Update the close date or close the deal, for every open deal with a past date",8,481500.0,0.52,S,250825.0,"reps, chased by sales managers",open deals with a past close date: 8 → 0
-2,duplicate_account,"Review the account merge proposals, largest open pipeline first, and merge in the CRM",8,611000.0,0.7,M,215350.0,RevOps,duplicate accounts: 8 → 0
+2,duplicate_account,"Review the account merge proposals, largest open pipeline first, and merge in the CRM; leave the groups marked review, don't merge until checked",8,611000.0,0.7,M,215350.0,RevOps,duplicate accounts: 8 → 0
 3,stale_deal,"Managers review stale deals with each rep: re-engage, re-date or close",8,561500.0,0.38,S,211525.0,sales managers,stale deals: 8 → 0
 4,no_next_step,Add a next step and date to every open deal from Needs Analysis,6,455000.0,0.45,S,203725.0,"reps, chased by sales managers",no next step where one is required: 6 → 0
 5,orphan,Reassign records owned by inactive users; link deals and contacts to accounts,21,290500.0,0.69,S,200475.0,sales managers and RevOps,orphan records and inactive owners: 21 → under 5

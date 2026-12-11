@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VEXA-Q007",
+      "quote_sha256": "40ffa53acae771e257139f15323e5748e55390ac30fc42c5933f3f578574f265",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Orin Myssta",
+          "email": "orin.myssta@haeline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wilf Troquei",
+          "email": "wilf.troquei@vexarbor.example"
+        }
+      ],
+      "document_sha256": "53b6e006e2ea3e8675f0fa71e639341cb3ec46d1c6244cd902331f53af0e4c00",
+      "manifest_sha256": "93565963b08b33b70d7b5bef7b5de39af1328462097e9f0ed37f8956b031ba31",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "715294c23b6e6fecb6929c1c1bd723667ec55a9f951945073deb3cc98469fce9"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Orin Myssta",
+      "email": "orin.myssta@haeline.example",
+      "signature_text": "Orin Myssta",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "53b6e006e2ea3e8675f0fa71e639341cb3ec46d1c6244cd902331f53af0e4c00",
+      "manifest_sha256": "93565963b08b33b70d7b5bef7b5de39af1328462097e9f0ed37f8956b031ba31",
+      "prev_hash": "715294c23b6e6fecb6929c1c1bd723667ec55a9f951945073deb3cc98469fce9",
+      "hash": "245acd444fce8ea1aa67e550bfec04694db08acb42eb86373450535257cc997f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wilf Troquei",
+      "email": "wilf.troquei@vexarbor.example",
+      "signature_text": "Wilf Troquei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "53b6e006e2ea3e8675f0fa71e639341cb3ec46d1c6244cd902331f53af0e4c00",
+      "manifest_sha256": "93565963b08b33b70d7b5bef7b5de39af1328462097e9f0ed37f8956b031ba31",
+      "prev_hash": "245acd444fce8ea1aa67e550bfec04694db08acb42eb86373450535257cc997f",
+      "hash": "d9a03b22b140fda6d1f8276d94b1498577851d439c1e8b43f04868abcf467338"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "53b6e006e2ea3e8675f0fa71e639341cb3ec46d1c6244cd902331f53af0e4c00",
+      "manifest_sha256": "93565963b08b33b70d7b5bef7b5de39af1328462097e9f0ed37f8956b031ba31",
+      "prev_hash": "d9a03b22b140fda6d1f8276d94b1498577851d439c1e8b43f04868abcf467338",
+      "hash": "eb70209cff98210368b138b4ee364ba533249416e38230b1058a5ac68fe1e21c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "950769db692b5968e4928d75bba133b13b0af519e0733450f6af02881669dbb6",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "53b6e006e2ea3e8675f0fa71e639341cb3ec46d1c6244cd902331f53af0e4c00",
+      "manifest_sha256": "93565963b08b33b70d7b5bef7b5de39af1328462097e9f0ed37f8956b031ba31",
+      "prev_hash": "eb70209cff98210368b138b4ee364ba533249416e38230b1058a5ac68fe1e21c",
+      "hash": "5e9816ff3c47c63c1575db590c7478e74cc8066cb1a980c60321789fa4cc7cb2"
+    }
+  ]
+}

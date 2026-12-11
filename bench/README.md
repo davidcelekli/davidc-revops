@@ -11,7 +11,9 @@ expected values come from the world model and never from running a skill.
 The pipeline is: **generate, export, audit, coverage, run skills, report, gate**. The gate fails when a
 skill gets worse than the frozen baseline.
 
-## The 26 companies
+## The 26 original companies
+
+The 24 tech companies added later are listed in [HELDOUT.md](HELDOUT.md); all 50 are graded together.
 
 All names, people and domains are invented. Company domains are `<slug>.example`. CRM styles: `SF` and
 `HS` follow the header and stage naming of the two most common CRM exports; `X` is custom naming.
@@ -143,11 +145,12 @@ Those go in `bench/coverage_exemptions.json` with a reason. `cells` entries lowe
 entries keep unsuitable companies out of the suggestions. Coverage lists any exemption that matches no
 cell, so stale entries get noticed.
 
-## What is gradia and what is ours
+## What is Gradia and what is ours
 
-- **gradia** is an external evaluation harness, checked out as `gradia-main` next to this repository
+- **[Gradia](https://www.gradiahq.com)** is an independent AI research lab working on evaluator reliability and reproducible
+  evidence. Its evaluation harness grades this benchmark, checked out as `gradia-main` next to this repository
   (`report.py --gradia DIR` or `GRADIA_HOME` points elsewhere).
-  It has no licence file, so nothing is copied from it and nothing is written inside it. The bench calls
+  Gradia is proprietary and used with permission, so nothing is copied from it and nothing is written inside it. The bench calls
   two of its files by path: `gradia/agent_eval.py` (it runs each case through `bench/adapter.py:grade`)
   and `gradia/evaluation_checks.py` (it scores candidate against baseline). It is used only in steps 5
   to 7.

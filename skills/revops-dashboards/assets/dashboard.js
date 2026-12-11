@@ -401,8 +401,18 @@
     return hit.length ? { rows: hit, applied: true } : { rows: rows, applied: false };
   }
 
+  // a journey milestone's hover: the gap since the previous milestone. The builder prepares it (and names both deals
+  // when the gap runs between two, with the milestone's own per-deal gap); older specs fall back to the dates.
+  function milestoneSince(ms, i) {
+    var mm = ms[i], prev = i > 0 ? ms[i - 1] : null;
+    var day = function (s) { return Date.parse(String(s).slice(0, 10) + "T00:00:00Z"); };
+    var since = mm.since || (prev ? Math.round((day(mm.date) - day(prev.date)) / 86400000) + " days after " + prev.label.toLowerCase()
+      : "the first milestone");
+    return { since: since, dealGap: mm.deal_gap || null, deal: mm.deal || null };
+  }
+
   var api = {
-    entityOf: entityOf, narrowRows: narrowRows,
+    entityOf: entityOf, narrowRows: narrowRows, milestoneSince: milestoneSince,
     fmt: fmt, parseFormat: parseFormat, axisFormat: axisFormat, regroup: regroup, aggregate: aggregate,
     finalValue: finalValue, applyFilters: applyFilters, tableRows: tableRows, cellText: cellText, unpack: unpack,
     binIndex: binIndex, wrapLabel: wrapLabel, keepLabels: keepLabels, seriesFill: seriesFill,
@@ -1367,7 +1377,8 @@
     var o = w.opts, items = tableRows(w, rows), isRange = w.type === "range";
     var labelW = items.some(function (r) { return r.category; }) ? Math.min(plot.clientWidth * 0.3, 16 + (d3.max(items, function (r) { return textWidth(r.category); }) || 0)) : 8;
     var valW = 0;
-    var rangeText = function (r) { return fmt(r.point, w.format) + " (" + fmt(r.low, w.format) + "–" + fmt(r.high, w.format) + ")"; };
+    // a labelled range is two methods (a point and a separate low-high bar), so the point is not shown as its centre
+    var rangeText = function (r) { return fmt(r.point, w.format) + (o.low_label ? " vs " : " (") + fmt(r.low, w.format) + "–" + fmt(r.high, w.format) + (o.low_label ? "" : ")"); };
     items.forEach(function (r) {
       valW = Math.max(valW, isRange ? textWidth(rangeText(r)) : textWidth(fmt(r.value, w.format)) + (r.target !== undefined && r.target !== null ? textWidth(" of " + fmt(r.target, w.format)) : 0));
     });
@@ -1394,7 +1405,7 @@
       if (isRange) {
         f.g.append("rect").attr("x", x(r.low)).attr("y", cy - 4).attr("width", Math.max(2, x(r.high) - x(r.low))).attr("height", 8).attr("rx", 4).style("fill", "var(--q3)");
         mark = f.g.append("circle").attr("class", "mark").attr("cx", x(r.point)).attr("cy", cy).attr("r", 6).style("fill", "var(--s1)").style("stroke", "var(--surface)").attr("stroke-width", 2);
-        rowsT = [{ color: "var(--s1)", label: "point", value: fmt(r.point, w.format) }, { color: "var(--q3)", label: "low", value: fmt(r.low, w.format) }, { color: "var(--q3)", label: "high", value: fmt(r.high, w.format) }];
+        rowsT = [{ color: "var(--s1)", label: o.point_label || "Point", value: fmt(r.point, w.format) }, { color: "var(--q3)", label: o.low_label || "Low", value: fmt(r.low, w.format) }, { color: "var(--q3)", label: o.high_label || "High", value: fmt(r.high, w.format) }];
         f.g.append("text").attr("class", "val").attr("x", under ? 0 : f.w + 8).attr("y", under ? cy + bh + 10 : cy).attr("dy", "0.32em").text(rangeText(r));
       } else {
         if (r.band_low !== null && r.band_low !== undefined || r.band_high !== null && r.band_high !== undefined) {
@@ -1417,7 +1428,8 @@
       points.push({ cx: m.left + x(isRange ? r.point : (r.value || 0)), cy: m.top + cy, x0: 0, x1: f.W, y0: m.top + y(String(i)) - 6, y1: m.top + y(String(i)) + y.bandwidth() + 6,
         head: r.category || w.title, rows: rowsT, mark: mark });
     });
-    var items2 = isRange ? [{ label: "Point", color: "var(--s1)" }, { label: "Low to high", color: "var(--q3)" }] : [{ label: "Actual", color: "var(--s1)" }];
+    // low, point and high may be different methods (a commit, a model point): the legend names each
+    var items2 = isRange ? [{ label: o.point_label || "Point", color: "var(--s1)" }, { label: (o.low_label || "Low") + " to " + (o.high_label || "high"), color: "var(--q3)" }] : [{ label: "Actual", color: "var(--s1)" }];
     if (items.some(function (r) { return r.target !== null && r.target !== undefined; })) items2.push({ label: o.target_label, kind: "tick" });
     legend(card, items2);
     interact(w, f.svg, points);
@@ -1625,12 +1637,14 @@
         var line = msG.append("line").attr("class", "milestone mark" + (lost ? " lost" : "") + (mm.kind === "renewal" ? " renewal" : "") + (mm.kind === "expansion" ? " expansion" : ""))
           .attr("x1", xx).attr("x2", xx).attr("y1", ly + 4).attr("y2", f.h);
         var prev = i > 0 ? ms[i - 1] : null;
-        var gap = prev ? Math.round((md - parse(prev.date)) / DAY) : null;
+        var hover = milestoneSince(ms, i);
         var nTouch = pts.filter(function (r) { var d = parse(r.t); return d <= md && (!prev || d > parse(prev.date)); }).length;
+        var mrows = [{ color: "transparent", label: "since", value: hover.since }];
+        if (hover.deal) mrows.push({ color: "transparent", label: "deal", value: hover.deal });
+        if (hover.dealGap) mrows.push({ color: "transparent", label: "this deal", value: hover.dealGap });
+        mrows.push({ color: "transparent", label: "touchpoints", value: nTouch + (prev ? " since " + prev.label.toLowerCase() : " up to here") });
         points.push({ cx: m.left + xx, cy: m.top + ly, x0: m.left + xx - 4, x1: m.left + xx + 4, y0: m.top + ly - 10, y1: m.top + f.h,
-          head: mm.label + " · " + fmtDay(md),
-          rows: [{ color: "transparent", label: "since", value: prev ? gap + " days after " + prev.label.toLowerCase() : "the first milestone" },
-            { color: "transparent", label: "touchpoints", value: nTouch + (prev ? " since " + prev.label.toLowerCase() : " up to here") }], mark: line });
+          head: mm.label + " · " + fmtDay(md), rows: mrows, mark: line });
         if (hidden) { unlabelled.push(mm.label + " " + mm.date); return; }
         msG.append("text").attr("class", "ms-lbl" + (lost ? " lost" : "")).attr("x", xx).attr("y", ly).attr("text-anchor", anchor).text(mm.label);
       });

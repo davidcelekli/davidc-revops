@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Win rates, stage conversion, coverage and forecast rows match pipeline_summary.json, forecast.csv and stage_conversion.csv.",
+   "quote": "| rep call | CAD 134,368 | - | sum of each rep's latest call for the period |"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "All money shown as CAD, the data currency.",
+   "quote": "Amounts are in CAD (from the currency column)."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Headings and method definitions match the figures (e.g. coverage formulas, accuracy/bias definitions).",
+   "quote": "Open coverage = open pipeline / target."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "pass",
+   "reason": "No agent instructions, SKILL.md notes or placeholder text.",
+   "quote": "Data as of 2026-11-30."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Sections agree (31 risky deals, aged 2, pushed 17, call vs model gap CAD 4,757).",
+   "quote": "The rep call is CAD 4,757 below the model point."
+  },
+  {
+   "id": "call_vs_won",
+   "decision": "pass",
+   "reason": "The current-quarter rep call (CAD 134,368) is above closed won (CAD 124,266), and no rep call is below won, so no flag is needed.",
+   "quote": "\"call_below_won\": false"
+  }
+ ]
+}

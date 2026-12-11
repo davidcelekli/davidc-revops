@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CORB-Q001",
+      "quote_sha256": "31504668589713129b7afced73f374f8ef100f7f85d723c5f52b81b2c4dd2fab",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bea Coldi",
+          "email": "bea.coldi@bimark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ivo Quyrncour",
+          "email": "ivo.quyrncour@corbelite.example"
+        }
+      ],
+      "document_sha256": "b12288b826daea14d8ef4c62f0c00dfb59255806415f52a6d1fc126a61e7fe26",
+      "manifest_sha256": "1b6276a762a3b6312a5a500f36a2cd7aefc41eda754c3b716defaa2ed75c495c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "be70f16d67005f33703a0f0beac8372e7164b5bbca8b4febb2c459068097aa0d"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bea Coldi",
+      "email": "bea.coldi@bimark.example",
+      "signature_text": "Bea Coldi",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "b12288b826daea14d8ef4c62f0c00dfb59255806415f52a6d1fc126a61e7fe26",
+      "manifest_sha256": "1b6276a762a3b6312a5a500f36a2cd7aefc41eda754c3b716defaa2ed75c495c",
+      "prev_hash": "be70f16d67005f33703a0f0beac8372e7164b5bbca8b4febb2c459068097aa0d",
+      "hash": "7fe16bc07f746573c59587030f668e994cd77c62a192068afbc252c944986ae7"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ivo Quyrncour",
+      "email": "ivo.quyrncour@corbelite.example",
+      "signature_text": "Ivo Quyrncour",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b12288b826daea14d8ef4c62f0c00dfb59255806415f52a6d1fc126a61e7fe26",
+      "manifest_sha256": "1b6276a762a3b6312a5a500f36a2cd7aefc41eda754c3b716defaa2ed75c495c",
+      "prev_hash": "7fe16bc07f746573c59587030f668e994cd77c62a192068afbc252c944986ae7",
+      "hash": "462888fadb45c33a0068a79a9fe027109b7774c0cca2d4e0a152dc4c50382015"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b12288b826daea14d8ef4c62f0c00dfb59255806415f52a6d1fc126a61e7fe26",
+      "manifest_sha256": "1b6276a762a3b6312a5a500f36a2cd7aefc41eda754c3b716defaa2ed75c495c",
+      "prev_hash": "462888fadb45c33a0068a79a9fe027109b7774c0cca2d4e0a152dc4c50382015",
+      "hash": "b9f56a41fe9d876c0fa5d4317c5a6b4ee0fe1eeda525bac74a839a903d567079"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f3c267554f87cabc35f30db7972fc93e11274588df1fc4577b248f67c756edfe",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b12288b826daea14d8ef4c62f0c00dfb59255806415f52a6d1fc126a61e7fe26",
+      "manifest_sha256": "1b6276a762a3b6312a5a500f36a2cd7aefc41eda754c3b716defaa2ed75c495c",
+      "prev_hash": "b9f56a41fe9d876c0fa5d4317c5a6b4ee0fe1eeda525bac74a839a903d567079",
+      "hash": "3e0865f75cb00247bbc98cefd3c8108197f3ab23c3686cdd5c572a03a031a5d2"
+    }
+  ]
+}

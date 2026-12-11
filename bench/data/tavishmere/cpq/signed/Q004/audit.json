@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TAVI-Q004",
+      "quote_sha256": "ce3a0a2e281f32228921a204460f4994b7a5202d300a52cc5e156cc2d8e96310",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hollis Noudael",
+          "email": "hollis.noudael@biabase.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Juno Thaeras",
+          "email": "juno.thaeras@tavishmere.example"
+        }
+      ],
+      "document_sha256": "5536dec9ef1e21304d5bb92335ffbeaab6993e74aedee8eb19b81d7d36644f17",
+      "manifest_sha256": "ea8e26eb60e48383ad51b0a69ad36c5e9474b4052095c5390b18757530bef840",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "7246035c53bb62dd2f693ece70379da75e1022f142488b2a841d73ac6c2d930f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hollis Noudael",
+      "email": "hollis.noudael@biabase.example",
+      "signature_text": "Hollis Noudael",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "5536dec9ef1e21304d5bb92335ffbeaab6993e74aedee8eb19b81d7d36644f17",
+      "manifest_sha256": "ea8e26eb60e48383ad51b0a69ad36c5e9474b4052095c5390b18757530bef840",
+      "prev_hash": "7246035c53bb62dd2f693ece70379da75e1022f142488b2a841d73ac6c2d930f",
+      "hash": "99ecf7ba1a30634f282d2ce9cc631a639d76edd806599c454b5af43c93d748a8"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Juno Thaeras",
+      "email": "juno.thaeras@tavishmere.example",
+      "signature_text": "Juno Thaeras",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5536dec9ef1e21304d5bb92335ffbeaab6993e74aedee8eb19b81d7d36644f17",
+      "manifest_sha256": "ea8e26eb60e48383ad51b0a69ad36c5e9474b4052095c5390b18757530bef840",
+      "prev_hash": "99ecf7ba1a30634f282d2ce9cc631a639d76edd806599c454b5af43c93d748a8",
+      "hash": "f45fa710133a4cffcce279370a559f3063731e23657c5f82ec4b10110efa1e1f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5536dec9ef1e21304d5bb92335ffbeaab6993e74aedee8eb19b81d7d36644f17",
+      "manifest_sha256": "ea8e26eb60e48383ad51b0a69ad36c5e9474b4052095c5390b18757530bef840",
+      "prev_hash": "f45fa710133a4cffcce279370a559f3063731e23657c5f82ec4b10110efa1e1f",
+      "hash": "413331a2cbfeea807a67d268b5a43f59b8533070c536c027c0a459cb43aa18dd"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "407511b690e70d67aa7f80aa9e6b1aacfddb2ca31044060fdef8f7915438164c",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5536dec9ef1e21304d5bb92335ffbeaab6993e74aedee8eb19b81d7d36644f17",
+      "manifest_sha256": "ea8e26eb60e48383ad51b0a69ad36c5e9474b4052095c5390b18757530bef840",
+      "prev_hash": "413331a2cbfeea807a67d268b5a43f59b8533070c536c027c0a459cb43aa18dd",
+      "hash": "208f027783a0196bc69dffd3c06f996013e095c45351c5feb16125521ad986b3"
+    }
+  ]
+}

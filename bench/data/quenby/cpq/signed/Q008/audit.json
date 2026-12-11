@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-QUEN-Q008",
+      "quote_sha256": "c3b79c7d0235c38af171d0452a2114d723166b4614ec7fd108d1035a03ae769b",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Noor Nobro",
+          "email": "noor.nobro@guskmere.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Nyla Thianji",
+          "email": "nyla.thianji@quenby.example"
+        }
+      ],
+      "document_sha256": "e1da4641f754ac6dca00dca408f565ffc184ab1f2f52ef2161d12f6e50e729d1",
+      "manifest_sha256": "e52e8c2bdcb82877a280bc0324d56820fa55922475c20a54cce7b9a63270dd6e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f68db62b3e69eadf16d1541c1ff023f4d2d22fd0bde7765d68fcf0fae1232709"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Noor Nobro",
+      "email": "noor.nobro@guskmere.example",
+      "signature_text": "Noor Nobro",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "e1da4641f754ac6dca00dca408f565ffc184ab1f2f52ef2161d12f6e50e729d1",
+      "manifest_sha256": "e52e8c2bdcb82877a280bc0324d56820fa55922475c20a54cce7b9a63270dd6e",
+      "prev_hash": "f68db62b3e69eadf16d1541c1ff023f4d2d22fd0bde7765d68fcf0fae1232709",
+      "hash": "be888acbccd13b913652ff7be66564f08f748b8c7aa42a5f328f2d763c010949"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Nyla Thianji",
+      "email": "nyla.thianji@quenby.example",
+      "signature_text": "Nyla Thianji",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e1da4641f754ac6dca00dca408f565ffc184ab1f2f52ef2161d12f6e50e729d1",
+      "manifest_sha256": "e52e8c2bdcb82877a280bc0324d56820fa55922475c20a54cce7b9a63270dd6e",
+      "prev_hash": "be888acbccd13b913652ff7be66564f08f748b8c7aa42a5f328f2d763c010949",
+      "hash": "433b0d6e955c7f215f597e9df04d30d39ca46a3836201d57484a7af61f350817"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e1da4641f754ac6dca00dca408f565ffc184ab1f2f52ef2161d12f6e50e729d1",
+      "manifest_sha256": "e52e8c2bdcb82877a280bc0324d56820fa55922475c20a54cce7b9a63270dd6e",
+      "prev_hash": "433b0d6e955c7f215f597e9df04d30d39ca46a3836201d57484a7af61f350817",
+      "hash": "b5c64e11be45a32ee5d6ed26ddbe9b4f43a05ab043c677f1be44e414b20b01f7"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "2f0386e064038d9b9d2b8a9fc25187915f218251e3965ba88206fc77c5656068",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e1da4641f754ac6dca00dca408f565ffc184ab1f2f52ef2161d12f6e50e729d1",
+      "manifest_sha256": "e52e8c2bdcb82877a280bc0324d56820fa55922475c20a54cce7b9a63270dd6e",
+      "prev_hash": "b5c64e11be45a32ee5d6ed26ddbe9b4f43a05ab043c677f1be44e414b20b01f7",
+      "hash": "862bb414d1e490bd5c1bd22aad590d9a87f283070e6efc607b0d0513483cbeef"
+    }
+  ]
+}

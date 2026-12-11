@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Findings match summary JSON (Enterprise 95% n=161 vs 83% n=289, p=0.00034).",
+   "quote": "\"p_value\": 0.000336"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "No money figures are shown, so no wrong currency appears.",
+   "quote": "652 deals: 295 won, 241 lost, 116 open."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Columns (Reached, Advanced, Conversion, Difference) match their numbers.",
+   "quote": "| Group | Stage | Reached | Advanced | Conversion | Verdict |"
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report includes notes about which other skill reads its files and config keys.",
+   "quote": "which revops-dashboards' journey chart reads as they are"
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Counts reconcile (e.g. 536-20=516 early-window deals; transition totals).",
+   "quote": "516 deals; 20 closed sooner and are left out"
+  },
+  {
+   "id": "one_deal_per_cycle",
+   "decision": "fail",
+   "reason": "Account A00108 cycle runs from O000257 opening to O000474 closing won, spanning two deals.",
+   "quote": "A00108: deal opened 2022-07-19 (O000257), first touch 2 days later, first reply 1 days later, closed won 267 days later (O000474)."
+  }
+ ]
+}

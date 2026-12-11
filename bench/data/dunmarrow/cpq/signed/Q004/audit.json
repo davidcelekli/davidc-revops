@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-DUNM-Q004",
+      "quote_sha256": "af412c2c435563ca06861b6d5c795ef505af86a127cf72f06cbb60d8069593dd",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Edda Veilma",
+          "email": "edda.veilma@quiarkwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Nyla Sembuth",
+          "email": "nyla.sembuth@dunmarrow.example"
+        }
+      ],
+      "document_sha256": "54f6bb0ad7790b848ba8ff9f64db15960e19be7f833eceb4842aaa9683c8dfed",
+      "manifest_sha256": "d337c92359327dd858b3813ace47c4dbaa22a1b00b0d3ed92411bf7220aa5253",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "99d536f05d79c4312a719510133b5be2f62d8dea194f44d0f5625f835911dec4"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Edda Veilma",
+      "email": "edda.veilma@quiarkwell.example",
+      "signature_text": "Edda Veilma",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "54f6bb0ad7790b848ba8ff9f64db15960e19be7f833eceb4842aaa9683c8dfed",
+      "manifest_sha256": "d337c92359327dd858b3813ace47c4dbaa22a1b00b0d3ed92411bf7220aa5253",
+      "prev_hash": "99d536f05d79c4312a719510133b5be2f62d8dea194f44d0f5625f835911dec4",
+      "hash": "27fc52faad23eae09a1865cc892980f984a79f668d814a73a2f042d5d329af9f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Nyla Sembuth",
+      "email": "nyla.sembuth@dunmarrow.example",
+      "signature_text": "Nyla Sembuth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "54f6bb0ad7790b848ba8ff9f64db15960e19be7f833eceb4842aaa9683c8dfed",
+      "manifest_sha256": "d337c92359327dd858b3813ace47c4dbaa22a1b00b0d3ed92411bf7220aa5253",
+      "prev_hash": "27fc52faad23eae09a1865cc892980f984a79f668d814a73a2f042d5d329af9f",
+      "hash": "29b320ab15abe001ced3822bf7977105c1ffc492eae893ba11e4163cfa53fe77"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "54f6bb0ad7790b848ba8ff9f64db15960e19be7f833eceb4842aaa9683c8dfed",
+      "manifest_sha256": "d337c92359327dd858b3813ace47c4dbaa22a1b00b0d3ed92411bf7220aa5253",
+      "prev_hash": "29b320ab15abe001ced3822bf7977105c1ffc492eae893ba11e4163cfa53fe77",
+      "hash": "1a3234b19d24f0c5f572d4efad9a71c05e73a99eec36dcaf2bb133eea4d8b5f8"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "9a2b8c9c7eb2dd1de9ad26951c1beaab6dfdb7b92c73826aad1d14ec08f4f1e4",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "54f6bb0ad7790b848ba8ff9f64db15960e19be7f833eceb4842aaa9683c8dfed",
+      "manifest_sha256": "d337c92359327dd858b3813ace47c4dbaa22a1b00b0d3ed92411bf7220aa5253",
+      "prev_hash": "1a3234b19d24f0c5f572d4efad9a71c05e73a99eec36dcaf2bb133eea4d8b5f8",
+      "hash": "008281676e426f8977b868f49c9e09865cd37e215e5bf5d4e6476d6b44a5aa27"
+    }
+  ]
+}

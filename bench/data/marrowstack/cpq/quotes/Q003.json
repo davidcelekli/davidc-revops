@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "57 Example Road",
+    "billing_contact": "Xan Feishae",
+    "billing_email": "ap@querncraft.example",
+    "company_number": "CN-19567",
+    "name": "Querncraft",
+    "phone": "555-0153",
+    "po_number": "PO-3414",
+    "registered_address": "79 Example Road",
+    "tax_id": "EX-TAX-197153"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "11",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Querncraft",
+  "signatories": [
+    {
+      "email": "xan.feishae@querncraft.example",
+      "name": "Xan Feishae",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "tamsin.pintrei@marrowstack.example",
+      "name": "Tamsin Pintrei",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Querncraft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-MARR-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Marrowstack Cloud Inc.",
+    "seller_name": "Marrowstack Cloud",
+    "use_case": "Operations for Querncraft"
+  }
+}

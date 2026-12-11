@@ -145,3 +145,28 @@ class AdapterTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TextLocateTest(unittest.TestCase):
+    REPORT = ("# Renewals\n\nRun summary.\n\n## Missed notice windows\n\n| K-7 | Acme |\n\n### Detail\nK-8\n\n"
+              "## Renewal calendar\n\n| K-9 | Beta | $1,200 |\n")
+
+    def test_regex_anywhere(self):
+        self.assertTrue(adapter.text_hit(self.REPORT, {"kind": "text", "regex": r"K-9"}))
+
+    def test_section_keeps_subsections_and_stops_at_the_next_peer(self):
+        loc = {"kind": "text", "regex": r"K-8", "section": r"^## Missed notice windows"}
+        self.assertTrue(adapter.text_hit(self.REPORT, loc))
+        loc["regex"] = r"K-9"
+        self.assertFalse(adapter.text_hit(self.REPORT, loc))
+
+    def test_absent(self):
+        loc = {"kind": "text", "regex": r"\$\d", "absent": True}
+        self.assertFalse(adapter.text_hit(self.REPORT, loc))
+        loc["section"] = r"^## Missed notice windows"
+        self.assertTrue(adapter.text_hit(self.REPORT, loc))
+
+    def test_missing_section_is_never_a_hit(self):
+        for absent in (False, True):
+            self.assertFalse(adapter.text_hit(self.REPORT, {"kind": "text", "regex": "x", "section": "^## Nope",
+                                                            "absent": absent}))

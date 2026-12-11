@@ -1,0 +1,40 @@
+{
+ "criteria": [
+  {
+   "id": "figures",
+   "decision": "pass",
+   "reason": "Data checks (251 rows, 248 accounts, 247 companies, 2 duplicate IDs, 1 domain) match territories_summary.json.",
+   "quote": "Rows read: 251. Duplicates removed: 2 repeated IDs, 1 repeated domains"
+  },
+  {
+   "id": "currency",
+   "decision": "pass",
+   "reason": "Amounts are in USD and shown with $.",
+   "quote": "Target $4,529,000: **gap of $1,869,826**."
+  },
+  {
+   "id": "labels",
+   "decision": "pass",
+   "reason": "Capacity labels follow the numbers (gap / per-hire 122,331 = 15.3 -> 16).",
+   "quote": "If quotas stay as they are, hires starting at the beginning of the plan year: 16 (each adds about $122,331 this year)."
+  },
+  {
+   "id": "no_leaks",
+   "decision": "fail",
+   "reason": "Report contains a note addressed to the agent referencing SKILL.md.",
+   "quote": "The agent turns these into the final recommendations (see SKILL.md)."
+  },
+  {
+   "id": "consistent",
+   "decision": "pass",
+   "reason": "Move counts, peer-group stats and capacity figures agree across sections.",
+   "quote": "Balance moves: **5** companies"
+  },
+  {
+   "id": "hiring_proportionate",
+   "decision": "pass",
+   "reason": "The report first states quotas cover only 0.65x of target and to fix quotas before hiring, then lists hire counts.",
+   "quote": "**Quota check: quotas cover only 0.65x of target: set or raise quotas before hiring.**"
+  }
+ ]
+}

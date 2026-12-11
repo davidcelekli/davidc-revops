@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-MARR-Q009",
+      "quote_sha256": "078b29fd347ac8a6fee6b62358e2dfd091d9b9ef9623e43d3437148b5e7f3a31",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hollis Waessmaesk",
+          "email": "hollis.waessmaesk@piwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bram Prathfy",
+          "email": "bram.prathfy@marrowstack.example"
+        }
+      ],
+      "document_sha256": "ae880a6bbc633ed2630046a7c708eb116907fd267e2e55c1c5a3ce0dc91580ad",
+      "manifest_sha256": "6ed869721173ec1827912827f27b9ec0d4d8cfdc587530d671a2ef5625e04422",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "ddb29603503c602497ff472353995ee871d687e78a5ef348dea3adf65535c68a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hollis Waessmaesk",
+      "email": "hollis.waessmaesk@piwell.example",
+      "signature_text": "Hollis Waessmaesk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ae880a6bbc633ed2630046a7c708eb116907fd267e2e55c1c5a3ce0dc91580ad",
+      "manifest_sha256": "6ed869721173ec1827912827f27b9ec0d4d8cfdc587530d671a2ef5625e04422",
+      "prev_hash": "ddb29603503c602497ff472353995ee871d687e78a5ef348dea3adf65535c68a",
+      "hash": "eca307f4ab8f507aad816f297635da344de4f067748400050c9c0525723b4b31"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bram Prathfy",
+      "email": "bram.prathfy@marrowstack.example",
+      "signature_text": "Bram Prathfy",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ae880a6bbc633ed2630046a7c708eb116907fd267e2e55c1c5a3ce0dc91580ad",
+      "manifest_sha256": "6ed869721173ec1827912827f27b9ec0d4d8cfdc587530d671a2ef5625e04422",
+      "prev_hash": "eca307f4ab8f507aad816f297635da344de4f067748400050c9c0525723b4b31",
+      "hash": "2331ac0ae94c96ebd93d4503a912b0f1d578284321d8d8a78dbfb63d0c6980ab"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ae880a6bbc633ed2630046a7c708eb116907fd267e2e55c1c5a3ce0dc91580ad",
+      "manifest_sha256": "6ed869721173ec1827912827f27b9ec0d4d8cfdc587530d671a2ef5625e04422",
+      "prev_hash": "2331ac0ae94c96ebd93d4503a912b0f1d578284321d8d8a78dbfb63d0c6980ab",
+      "hash": "905b1716915dba9d75b1577e2fd5949b46e8995f3ba441759fb34d50f9d11cc2"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "fa09a03f595c45a09d98a42aab698ab007d9870be43dafa724206cc19e780825",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ae880a6bbc633ed2630046a7c708eb116907fd267e2e55c1c5a3ce0dc91580ad",
+      "manifest_sha256": "6ed869721173ec1827912827f27b9ec0d4d8cfdc587530d671a2ef5625e04422",
+      "prev_hash": "905b1716915dba9d75b1577e2fd5949b46e8995f3ba441759fb34d50f9d11cc2",
+      "hash": "1057257ddf9a6d9beff4f3cc8720e6b8f9fb197f2ee5713a8171bd2679d5473e"
+    }
+  ]
+}
