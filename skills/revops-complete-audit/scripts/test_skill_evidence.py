@@ -1,0 +1,344 @@
+"""Tests for using the sibling skills: locates, answers from data, backward compatibility, and an
+end-to-end run of real skills on a tiny invented dataset.
+
+The end-to-end test reads the skills root from $REVOPS_SKILLS_ROOT and skips when it is absent.
+"""
+
+import contextlib
+import io
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import run_audit  # noqa: E402
+import skill_evidence as se  # noqa: E402
+
+ROOT = os.path.normpath(os.path.join(HERE, ".."))
+EX = os.path.join(ROOT, "examples")
+KIT = run_audit.Kit(run_audit.load_json(run_audit.DEFAULT_KIT, "kit"))
+
+
+def run(args):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        code = run_audit.main(args)
+    return code, json.loads(buf.getvalue())
+
+
+def write(path, text):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
+def read(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+TINY_REGISTRY = {
+    "skills": [{
+        "name": "revops-onboarding-support", "entrypoint": "scripts/onboarding_support.py",
+        "runtime": "python3", "stages": [3, 4], "inputs": [], "command": None, "notes": "test",
+        "outputs": ["findings.csv", "summary.json"],
+        "crosswalk": [
+            {"check": "won_without_provisioning",
+             "locate": {"file": "findings.csv", "kind": "csv", "match": {"code": "won_without_provisioning"}},
+             "failure_modes": ["manual-provisioning-after-close"], "metrics": [], "questions": ["CWH-Q05"]},
+            {"check": "no_handoff_record",
+             "locate": {"file": "findings.csv", "kind": "csv", "match": {"code": ["no_handoff_record", "x"]}},
+             "ran": {"file": "summary.json", "kind": "json", "path": "handoff.rate"},
+             "failure_modes": ["context-lost-at-cs-handoff"], "metrics": [], "questions": ["ONB-Q01"]},
+            {"check": "QC-*",
+             "locate": {"file": "summary.json", "kind": "json_list", "path": "findings", "match": {"id": "QC-*"}},
+             "failure_modes": ["quota-without-capacity"], "metrics": [], "questions": []},
+        ]}],
+    "interview_only": [],
+}
+
+
+class Locate(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        d = os.path.join(self.tmp, "revops-onboarding-support")
+        write(os.path.join(d, "findings.csv"),
+              "code,subject,deal_id\nwon_without_provisioning,D-2,D-2\nother,D-3,D-3\n"
+              "won_without_provisioning,D-4,D-4\n")
+        write(os.path.join(d, "summary.json"), json.dumps(
+            {"handoff": {"rate": 1.0}, "findings": [{"id": "QC-1"}, {"id": "ZZ"}, {"id": "QC-2"}]}))
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def test_csv_json_and_list_locates(self):
+        c = se.collect(TINY_REGISTRY, self.tmp)
+        hits = {e["check"]: e for e in c["entries"]}
+        self.assertEqual([h["row"] for h in hits["won_without_provisioning"]["hits"]], [1, 3])
+        self.assertEqual(hits["won_without_provisioning"]["hits"][0]["file"],
+                         "revops-onboarding-support/findings.csv")
+        self.assertEqual(hits["won_without_provisioning"]["hits"][0]["ref"], "D-2")
+        self.assertEqual(hits["no_handoff_record"]["hits"], [])
+        self.assertTrue(hits["no_handoff_record"]["ran"])
+        self.assertEqual([h["row"] for h in hits["QC-*"]["hits"]], ["$.findings[0]", "$.findings[2]"])
+
+    def test_answers_from_data(self):
+        c = se.collect(TINY_REGISTRY, self.tmp)
+        ans, cov = se.answers_from_evidence(KIT.q, c)
+        self.assertEqual(ans["CWH-Q05"]["heard"], ["/failure-modes/manual-provisioning-after-close.md"])
+        self.assertIn("findings.csv row 1", ans["CWH-Q05"]["answer"])
+        # ONB-Q01 listens for more than the one clean check covers: stays in the interview
+        listen = KIT.q["ONB-Q01"]["listen_for"]
+        if len(listen) > 1:
+            self.assertNotIn("ONB-Q01", ans)
+        self.assertIn("ONB-Q01", cov)
+
+    def test_no_ran_signal_means_not_settled(self):
+        os.remove(os.path.join(self.tmp, "revops-onboarding-support", "summary.json"))
+        c = se.collect(TINY_REGISTRY, self.tmp)
+        e = [x for x in c["entries"] if x["check"] == "no_handoff_record"][0]
+        self.assertFalse(e["ran"])
+
+    def _clean_registry(self):
+        return {"skills": [{
+            "name": "revops-billing-collections", "outputs": ["findings.csv", "first_invoice.csv"],
+            "crosswalk": [{"check": "Won, not invoiced",
+                           "locate": {"file": "findings.csv", "kind": "csv", "match": {"kind": "Won, not invoiced"}},
+                           "ran": {"file": "first_invoice.csv", "kind": "csv"},
+                           "failure_modes": ["overdue-invoices-not-chased"], "questions": ["BIL-Q02"]}]}],
+            "interview_only": []}
+
+    def _billing(self, first_invoice_rows):
+        d = os.path.join(self.tmp, "revops-billing-collections")
+        write(os.path.join(d, "findings.csv"), "id,kind,subject\n")
+        write(os.path.join(d, "first_invoice.csv"), "deal_id,flag\n" + first_invoice_rows)
+
+    def test_clean_answer_when_every_row_was_judged(self):
+        self._billing("D-1,On time\nD-2,On time\n")
+        ans, _ = se.answers_from_evidence(KIT.q, se.collect(self._clean_registry(), self.tmp))
+        self.assertEqual(ans["BIL-Q02"]["heard"], [])
+        self.assertIn("found nothing", ans["BIL-Q02"]["answer"])
+
+    def test_not_clean_when_a_row_was_not_assessed(self):
+        self._billing("D-1,On time\nD-3,not assessed: no deal or contract id links this deal to invoices\n")
+        ans, _ = se.answers_from_evidence(KIT.q, se.collect(self._clean_registry(), self.tmp))
+        self.assertNotIn("BIL-Q02", ans)
+
+    def test_not_clean_when_nothing_was_judged(self):
+        self._billing("")
+        ans, _ = se.answers_from_evidence(KIT.q, se.collect(self._clean_registry(), self.tmp))
+        self.assertNotIn("BIL-Q02", ans)
+
+    def test_only_questions_the_profile_asks(self):
+        self._billing("D-1,On time\n")
+        c = se.collect(self._clean_registry(), self.tmp)
+        ans, _ = se.answers_from_evidence(KIT.q, c, asked={"CWH-Q05"})
+        self.assertNotIn("BIL-Q02", ans)
+
+    def test_missing_skill_output(self):
+        c = se.collect(TINY_REGISTRY, os.path.join(self.tmp, "nowhere"))
+        self.assertFalse(c["skills"][0]["present"])
+        self.assertEqual(c["entries"], [])
+
+
+class Commands(unittest.TestCase):
+    def test_build_argv_optional_groups(self):
+        t = "python3 {skill_dir}/s.py --a {a} [--b {b}] [--as-of {as_of}] --out {out}"
+        self.assertEqual(se.build_argv(t, {"skill_dir": "D", "a": "x y", "out": "O", "as_of": ""}),
+                         ["python3", "D/s.py", "--a", "x y", "--out", "O"])
+        self.assertEqual(se.build_argv(t, {"skill_dir": "D", "a": "1", "b": "2", "out": "O", "as_of": "2026-01-01"}),
+                         ["python3", "D/s.py", "--a", "1", "--b", "2", "--as-of", "2026-01-01", "--out", "O"])
+        with self.assertRaises(KeyError):
+            se.build_argv(t, {"skill_dir": "D", "out": "O"})
+
+    def test_resolve_by_entrypoint_and_missing(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            write(os.path.join(tmp, "older-folder", "scripts", "onboarding_support.py"), "")
+            s = TINY_REGISTRY["skills"][0]
+            d, note = se.resolve_skill_dir(tmp, s)
+            self.assertEqual(os.path.basename(d), "older-folder")
+            self.assertIn("entrypoint", note)
+            d, note = se.resolve_skill_dir(tmp, dict(s, entrypoint="scripts/none.py"))
+            self.assertIsNone(d)
+            self.assertIn("not installed", note)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_plan_says_missing_skill_falls_back_to_interview(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            reg = se.load_registry()
+            plan = se.plan_skills(reg, os.path.join(tmp, "no-skills"), tmp)
+            self.assertTrue(all(e["status"] == "skip" for e in plan))
+            self.assertTrue(any("skill missing" in r and "interview" in r for r in plan[0]["reasons"]))
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_skill_not_needed_when_profile_asks_none_of_its_questions(self):
+        reg = {"skills": [dict(TINY_REGISTRY["skills"][0], crosswalk=[{
+            "check": "x", "locate": {"file": "findings.csv", "kind": "csv"},
+            "failure_modes": ["comp-pays-wrong-behaviour"], "questions": ["SAL-Q11"]}])], "interview_only": []}
+        plan = se.plan_skills(reg, None, None, asked={"CWH-Q05"})
+        self.assertTrue(any("not needed" in r for r in plan[0]["reasons"]))
+
+    def test_evidence_for_a_question_the_profile_skips_is_not_an_answer(self):
+        # the example profile (mid-market, simple deals) skips PSC-Q02, which a pipeline check maps to
+        tmp = tempfile.mkdtemp()
+        try:
+            ev = os.path.join(tmp, "ev")
+            write(os.path.join(ev, "revops-pipeline-health-forecast", "category_rule_breaks.csv"),
+                  "opportunity_id,rule\nO-1,no next step\n")
+            code, res = run(["--profile", os.path.join(EX, "profile.json"), "--plan", "--evidence", ev,
+                             "--out", os.path.join(tmp, "out")])
+            self.assertEqual(code, 0)
+            plan = json.loads(read(os.path.join(tmp, "out", "plan.json")))
+            q = {x["id"]: x for x in plan["questions"]}
+            self.assertEqual(q["PSC-Q02"]["status"], "skip")
+            self.assertNotIn("answered_from_data", q["PSC-Q02"])
+            self.assertNotIn("PSC-Q02", plan["skills"]["coverage"])
+        finally:
+            shutil.rmtree(tmp)
+
+
+class BackwardCompatible(unittest.TestCase):
+    """Without the new flags the outputs are byte-identical to the committed examples."""
+
+    def test_examples_unchanged(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            code, _ = run(["--profile", os.path.join(EX, "profile.json"), "--plan", "--out", tmp])
+            self.assertEqual(code, 0)
+            code, _ = run(["--profile", os.path.join(EX, "profile.json"), "--answers",
+                           os.path.join(EX, "answers.json"), "--out", tmp, "--as-of", "2026-12-11"])
+            self.assertEqual(code, 0)
+            for f in ("plan.md", "plan.json", "report.md", "report.json"):
+                self.assertEqual(read(os.path.join(tmp, f)), read(os.path.join(EX, f)), f)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_evidence_mode_adds_keys_only(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            ev = os.path.join(tmp, "ev")
+            write(os.path.join(ev, "revops-onboarding-support", "findings.csv"),
+                  "severity,code,subject\nhigh,won_without_provisioning,D-9\n")
+            out = os.path.join(tmp, "out")
+            code, res = run(["--profile", os.path.join(EX, "profile.json"), "--answers",
+                             os.path.join(EX, "answers.json"), "--evidence", ev, "--out", out,
+                             "--as-of", "2026-12-11"])
+            self.assertEqual(code, 0)
+            new = json.loads(read(os.path.join(out, "report.json")))
+            old = json.loads(read(os.path.join(EX, "report.json")))
+            self.assertLessEqual(set(old), set(new))
+            self.assertIn("skill_evidence", new)
+            fd = [f for f in new["findings"] if f["path"].endswith("manual-provisioning-after-close.md")][0]
+            self.assertEqual(fd["skill_evidence"][0]["file"], "revops-onboarding-support/findings.csv")
+            md = read(os.path.join(out, "report.md"))
+            self.assertIn("Skill evidence: revops-onboarding-support `revops-onboarding-support/findings.csv` row 1", md)
+            self.assertIn("## Evidence from the other RevOps skills", md)
+            self.assertIn("references/wiki/failure-modes/manual-provisioning-after-close.md", md)
+        finally:
+            shutil.rmtree(tmp)
+
+
+TINY_DATA = {
+    "revops-billing-collections/invoices.csv":
+        "invoice_id,account,contract_id,invoice_date,due_date,period_start,period_end,amount,currency,type,"
+        "charge_type,status,owner\n"
+        "INV-1,Acme Kites,C-1,2026-07-01,2026-07-31,2026-07-01,2027-06-30,12000.00,USD,invoice,subscription,open,Finance A\n"
+        "INV-2,Bramble Tea,C-2,2026-10-01,2026-10-31,2026-10-01,2026-12-31,3000.00,USD,invoice,subscription,paid,Finance A\n",
+    "revops-billing-collections/payments.csv":
+        "payment_id,invoice_id,payment_date,amount,currency\nPAY-1,INV-2,2026-10-20,3000.00,USD\n",
+    "revops-billing-collections/contracts.csv":
+        "contract_id,account,deal_id,start_date,end_date,term_months,annual_value,billing_frequency,payment_terms,currency\n"
+        "C-1,Acme Kites,D-1,2026-07-01,2027-06-30,12,12000,annual,Net 30,USD\n"
+        "C-2,Bramble Tea,D-2,2026-10-01,2027-09-30,12,24000,quarterly,Net 30,USD\n",
+    "revops-billing-collections/deals.csv":
+        "deal_id,account,close_date,amount,currency,stage\n"
+        "D-1,Acme Kites,2026-06-25,12000,USD,Closed Won\nD-2,Bramble Tea,2026-09-25,24000,USD,Closed Won\n"
+        "D-3,Cinder Labs,2026-09-01,9000,USD,Closed Won\n",
+    "revops-onboarding-support/deals.csv":
+        "deal_id,account,close_date,start_date,product,tier,arr,currency,status,owner\n"
+        "D-1,Acme Kites,2026-06-25,2026-07-01,Seats,Standard,12000,USD,Closed Won,Rep A\n"
+        "D-2,Bramble Tea,2026-09-25,2026-10-01,Seats,Premium,24000,USD,Closed Won,Rep B\n",
+    "revops-onboarding-support/provisioning.csv":
+        "deal_id,account,provisioned_at,method,status\nD-1,Acme Kites,2026-07-01,automatic,complete\n",
+}
+
+
+def _skills_root():
+    r = os.environ.get(se.SKILLS_ROOT_ENV)
+    return r if r and os.path.isdir(r) else None
+
+
+@unittest.skipUnless(_skills_root(), "set %s to run real skills end to end" % se.SKILLS_ROOT_ENV)
+class EndToEnd(unittest.TestCase):
+    """Invented two-customer company run through billing-collections and onboarding-support."""
+
+    def test_run_skills_and_report(self):
+        root = _skills_root()
+        tmp = tempfile.mkdtemp()
+        try:
+            data, out = os.path.join(tmp, "data"), os.path.join(tmp, "out")
+            for rel, text in TINY_DATA.items():
+                write(os.path.join(data, rel), text)
+            profile = os.path.join(tmp, "profile.json")
+            write(profile, json.dumps({"company": "Tiny Example Co", "segments": {
+                "size": "smb", "motion": "inside-sales", "model": "seat-subscription"}}))
+            before = _snapshot(root)
+            code, res = run(["--profile", profile, "--plan", "--skills-root", root, "--data", data,
+                             "--out", out])
+            self.assertEqual(code, 0)
+            self.assertEqual(res["skills_to_run"], ["revops-billing-collections", "revops-onboarding-support"])
+            self.assertIn("## Skills to run", read(os.path.join(out, "plan.md")))
+            code, res = run(["--profile", profile, "--run-skills", "--skills-root", root, "--data", data,
+                             "--out", out, "--as-of", "2026-12-01"])
+            self.assertEqual(code, 0, res)
+            self.assertEqual(res["skills_failed"], [])
+            self.assertEqual(sorted(res["skills_ran"]), ["revops-billing-collections", "revops-onboarding-support"])
+            rep = json.loads(read(os.path.join(out, "report.json")))
+            found = {os.path.basename(f["path"])[:-3]: f for f in rep["findings"]}
+            # D-2 was won with no provisioning record; C-2 is billed quarterly but only one quarter invoiced
+            self.assertIn("manual-provisioning-after-close", found)
+            ev = found["manual-provisioning-after-close"]["skill_evidence"]
+            self.assertTrue(any(e["skill"] == "revops-onboarding-support" and e["check"] == "won_without_provisioning"
+                                and e["file"] == "skill-runs/revops-onboarding-support/findings.csv" for e in ev))
+            self.assertIn("booked-deal-differs-from-contract", found)
+            self.assertIn("CWH-Q05", rep["skill_evidence"]["answered_from_data"])
+            # D-3 has no contract link, so the skill marks it "not assessed": BIL-Q02 is not settled clean
+            self.assertNotIn("BIL-Q02", rep["skill_evidence"]["answered_from_data"])
+            heard = [h for h in found["manual-provisioning-after-close"]["heard_in"] if h["id"] == "CWH-Q05"]
+            self.assertTrue(heard and heard[0]["answer"].startswith("From the data:"))
+            md = read(os.path.join(out, "report.md"))
+            self.assertIn("references/wiki/failure-modes/manual-provisioning-after-close.md", md)
+            self.assertIn("Skill evidence: revops-onboarding-support", md)
+            self.assertNotIn(tmp, md)
+            self.assertNotIn(tmp, read(os.path.join(out, "report.json")))
+            # interview plan after the run: data-settled questions leave the ask list
+            code, res = run(["--profile", profile, "--run-skills", "--plan", "--skills-root", root,
+                             "--data", data, "--out", out, "--as-of", "2026-12-01"])
+            self.assertEqual(code, 0)
+            self.assertGreater(res["answered_from_data"], 0)
+            self.assertIn("## Answered from data", read(os.path.join(out, "plan.md")))
+            self.assertEqual(_snapshot(root), before, "a skill run wrote into the skills root")
+        finally:
+            shutil.rmtree(tmp)
+
+
+def _snapshot(root):
+    out = []
+    for name in ("revops-billing-collections", "revops-onboarding-support"):
+        d, _ = se.resolve_skill_dir(root, {"name": name, "entrypoint": "scripts/%s.py" % name[len("revops-"):].replace("-", "_")})
+        for base, dirs, files in os.walk(d):
+            out += [os.path.relpath(os.path.join(base, f), d) for f in files]
+    return sorted(out)
+
+
+if __name__ == "__main__":
+    unittest.main()
