@@ -1,6 +1,6 @@
 # Wiki correctness evals: results
 
-Run 2026-12-11 against `davidc-revops` at commit `3554bfa`.
+Run 2026-12-11 against `revops-skills-wikifix` at commit `fd6da84`.
 
 | Skill | Cases | Pass | Pass rate | Clean controls passed | Never-flag baseline | Always-flag baseline |
 |---|---|---|---|---|---|---|
@@ -126,7 +126,7 @@ Run 2026-12-11 against `davidc-revops` at commit `3554bfa`.
 | BC-m1 | BC-01-overdue-not-chased-no-owner | overdue invoices with no chase are no longer reported | pass | killed (case fails) |
 | CC-m1 | CC-04-wrong-grr | a recomputed value that differs is reported TRUE instead of FALSE | pass | killed (case fails) |
 | CN-m1 | CN-06-closed-won-held-back | closed-record hold removed (won/lost records changed from a call) | pass | killed (case fails) |
-| CN-m2 | CN-05-clean-annual-amount-next-stage | 'move to <stage>' sentences no longer read as a stage change | pass | n/a (patch did not apply) |
+| CN-m2 | CN-05-clean-annual-amount-next-stage | 'move to <stage>' sentences no longer read as a stage change (repaired after the call-notes fix rewrote the original line) | pass | killed (case fails) |
 | CQ-m1 | CQ-03-discount-over-band | discount limit disabled for catalogue lines (a discount over the rep's band no longer needs approval) | pass | killed (case fails) |
 | DA-m1 | DA-05-open-deal-inactive-owner | records owned by an inactive user are no longer reported | pass | killed (case fails) |
 | DB-m1 | DB-03-bridge-not-footing | bridge reconciliation warning disabled | pass | killed (case fails) |

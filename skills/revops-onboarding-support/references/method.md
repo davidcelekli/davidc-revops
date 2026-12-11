@@ -99,7 +99,7 @@ provisioning date (with no provisioning file, the contract start date, and the r
 | Exit without first value | an exit date with no first value | any | [company] GitLab and [operator]: exit on criteria (first value reached, plan agreed), not a date |
 | One target for every product | only `default` is set and the data holds more than one product type | a note in the report | [operator] "One target for every product makes integration products look late; set targets by product type" |
 
-The operator's example durations ("about a week" for a simple workflow product, longer for an API product) and
+The operator's example durations ("about a week" for a simpler product, longer for an API product) and
 vendor targets ("under 14 days") are not used as defaults: the wiki calls the vendor figure asserted, not
 measured. Set your own per product type.
 

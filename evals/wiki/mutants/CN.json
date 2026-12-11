@@ -13,8 +13,8 @@
   "skill": "revops-call-notes",
   "case": "CN-05-clean-annual-amount-next-stage",
   "file": "scripts/rules.py",
-  "find": "        named = (move and find(move.group(1))) or (mark and find(mark.group(1))) or (now and find(now.group(1)))",
-  "replace": "        named = (mark and find(mark.group(1))) or (now and find(now.group(1)))",
-  "note": "'move to <stage>' sentences no longer read as a stage change"
+  "find": "        move, mark, now, re_ = RE_MOVE.search(s), RE_MARK.search(s), RE_NOW.search(s), RE_RESTAGE.search(s)",
+  "replace": "        move, mark, now, re_ = None, RE_MARK.search(s), RE_NOW.search(s), None",
+  "note": "'move to <stage>' sentences no longer read as a stage change (repaired after the call-notes fix rewrote the original line)"
  }
 ]

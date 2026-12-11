@@ -285,7 +285,7 @@ Last run, 11 December 2026 (Python 3, Node 24):
 | revops-territories | 168 | pass |
 | **all skills** | **2,901** | **pass** |
 | `tools/check_eval_data.py` (six companies) | 232 findings | 231 pass, 1 known failure (`brackenfold-ICP-model`) |
-| `evals/wiki/` (wiki eval set) | 91 cases, 23 mutants | 90 pass, 1 known failure (`DA-04`); 22 of 22 applicable mutants caught |
+| `evals/wiki/` (wiki eval set) | 91 cases, 23 mutants | 90 pass (63/64 original, 27/27 new-skill), 1 known failure (`DA-04`); 23 of 23 mutants caught |
 
 ## Benchmark
 
@@ -294,7 +294,7 @@ and sales motions (product-led, sales-led and hybrid; subscription, usage, servi
 transactional; AI-native start-ups through legacy firms). Each company's CRM, GTM, billing, call and
 document history is simulated from 2022 to the as-of date, with known findings, look-alike decoys
 and messy exports planted on purpose. Each plant's expected answer is computed from the world model
-when it is planted, never by running a skill. The latest run (Round 2) grades 14,229 checks: every skill finds
+when it is planted, never by running a skill. The latest bench run (Round 2, 10 December 2026) graded the twelve skills as they were before the wiki fixes (commit `584846b`) and has not been rerun since; only its smoke tests were run on the current skills. That run grades 14,229 checks: every skill finds
 all its planted findings, flags no decoys and never crashes. LLM judges also review the written reports. The first full run scored 95.8% recall;
 the misses were fixed in the skills (currency prefixes, two-column PDFs, payment-terms wording,
 amendment billing and others) or, where a plant was ambiguous under a skill's documented method, in

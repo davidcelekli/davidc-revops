@@ -12,19 +12,24 @@ Each case is a tiny input set in the skill's documented template format: invente
 
 ## Results history
 
-| Skills tested | Cases | Pass | Mutants |
+| Skills tested | Original 64 cases (12 skills) | 27 new-skill cases (5 skills) | Mutants |
 |---|---|---|---|
-| Pristine skills (origin/main `584846b`, before the wiki fixes) | 64 | 35/64 | 18 of 18 caught |
-| After round 1 of the wiki fixes | 64 | 58/64; 59/64 after the documented checker fix (see "Changes after the first run") | |
-| After round 2 of the fixes, plus 27 cases for the five new skills | 91 | 90/91 | caught on every applicable mutant: 22 of 22 (CN-m2 doesn't apply, see below) |
+| Pristine skills (origin/main `584846b`, before the wiki fixes) | 35/64 (55%) | no baseline: the five skills did not exist | 18 of 18 caught |
+| After round 1 of the wiki fixes | 58/64; 59/64 after the documented checker fix (see "Changes after the first run") | not yet written | |
+| After round 2 | 63/64 | 27/27 | 23 of 23 caught |
+
+Round 1 was blind: the fixers worked from the wiki and a gap report and never saw this set. Round 2 was
+not fully blind: its brief described the five failing behaviours in words, including details from the
+cases (for example a history that converts 16 of 96 deals, and a note saying "move back to discovery").
+The fixer wrote its own tests on its own inputs, but the round-2 gains are not an independent result.
 
 The one failure is the known weak case `DA-04`. Its input carries no product-led signal (no lead-source or
 sign-up-date column on the contacts), and the case doesn't set data-audit's `motion` config key to `plg`, so the skill treats
 the sign-ups without an account as orphan contacts. It was
 left failing rather than edited after the results were seen. While it fails, the checker exits 1.
 
-`CN-m2` reports "patch did not apply": the call-notes fix rewrote the line in `scripts/rules.py` that the mutant
-replaces, so the mutant has nothing to disable on the current skills. It isn't counted as caught or missed.
+`CN-m2` stopped applying after the call-notes fix rewrote the line it patched. It was repaired to disable the
+same rule (reading "move to <stage>" sentences) in the new code, and it is caught.
 
 Read the 27 new-skill cases with care. They were written from the same wiki as the five new skills, so passing
 them shows that the skills agree with the wiki, not that the cases found gaps on their own. The case author also
