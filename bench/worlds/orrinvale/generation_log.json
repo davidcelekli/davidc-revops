@@ -21,7 +21,7 @@
   "invoices": 295,
   "opportunities": 211,
   "opportunity_changes": 472,
-  "plants": 126,
+  "plants": 125,
   "price_changes": 4,
   "price_rules": 6,
   "products": 9,
@@ -31,7 +31,7 @@
   "snapshots": 451,
   "stage_events": 848,
   "stages": 6,
-  "targets": 21,
+  "targets": 20,
   "territories": 3,
   "usage": 314
  },
@@ -48,6 +48,13 @@
    "finding_type": "overloaded_book",
    "n": 0,
    "reason": "no peer group with 2 ramped reps",
+   "skill": "territories"
+  },
+  {
+   "entry": 33,
+   "finding_type": "capacity_gap",
+   "n": 0,
+   "reason": "no rep fully ramped for the whole trailing year: capacity cannot be measured",
    "skill": "territories"
   },
   {

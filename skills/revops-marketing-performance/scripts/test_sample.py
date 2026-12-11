@@ -125,7 +125,7 @@ class Sample(unittest.TestCase):
             with self.subTest(f=f["id"]):
                 for k in ("metric", "definition", "value", "threshold", "threshold_source", "wiki"):
                     self.assertTrue(f[k], k)
-                self.assertTrue(all(w.startswith("https://github.com/davidcelekli/revops-wiki-audit/") for w in f["wiki"]))
+                self.assertTrue(all(w.startswith("https://github.com/davidcelekli/davidc-revops/") for w in f["wiki"]))
 
     def test_no_unplanned_findings(self):
         self.assertEqual(sorted(self.ids), sorted([

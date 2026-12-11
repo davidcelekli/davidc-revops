@@ -4,7 +4,7 @@
  *   node bench/gen/render_docs.ts < jobs.json
  *
  * Layout is decided in Python (bench/gen/export_docs.py); this script only turns the laid-out model into bytes
- * with the pack's own writers (skills/revops-doc-extract/scripts/lib/pdf_writer.ts, zip_writer.ts via
+ * with the pack's own writers (skills/revops-contract-extract/scripts/lib/pdf_writer.ts, zip_writer.ts via
  * fixtures.ts wPara/wIns/wDel; the .docx package is built here
  * with the world's own names in its header), so the bench documents are built the same way as the skill's own
  * samples. Deterministic: the writers use no dates or random IDs; every author and date comes from the job.
@@ -20,10 +20,10 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import type { PdfSpec } from "../../skills/revops-doc-extract/scripts/lib/pdf_writer.ts";
-import { writePdf } from "../../skills/revops-doc-extract/scripts/lib/pdf_writer.ts";
-import { firecrawlResponse, wDel, wIns, wPara } from "../../skills/revops-doc-extract/scripts/lib/fixtures.ts";
-import { writeZip } from "../../skills/revops-doc-extract/scripts/lib/zip_writer.ts";
+import type { PdfSpec } from "../../skills/revops-contract-extract/scripts/lib/pdf_writer.ts";
+import { writePdf } from "../../skills/revops-contract-extract/scripts/lib/pdf_writer.ts";
+import { firecrawlResponse, wDel, wIns, wPara } from "../../skills/revops-contract-extract/scripts/lib/fixtures.ts";
+import { writeZip } from "../../skills/revops-contract-extract/scripts/lib/zip_writer.ts";
 
 interface Segment {
   text: string;

@@ -1,6 +1,6 @@
 {
  "id": "PF-03-accuracy-from-week3-call",
- "skill": "revops-pipeline-forecast",
+ "skill": "revops-pipeline-health-forecast",
  "title": "A rep who calls 150k in week 3 and 100k in the last week, against an actual of 100k, two quarters",
  "command": "{py} {skill}/scripts/pipeline_forecast.py --opportunities {input}/opportunities.csv --targets {input}/targets.csv --as-of 2026-11-30 --out {out} --forecast-calls {input}/forecast_calls.csv"
 }

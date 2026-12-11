@@ -28,7 +28,7 @@ copied from any source. Where the wiki marks a rule as its own reasoning, `metho
 | Supplier set-up | a buyer can't pay a supplier it hasn't set up (banking, tax) [company] | GitLab Handbook, "Procurement", 2026-11-04 | https://handbook.gitlab.com/handbook/finance/procurement/ |
 | Usage forecast streams | committed, expected and variable consumption forecast apart; commitment, consumption and run-out travel to the renewal owner [practitioner] | Ignacio, "Forecasting in a usage based world", RevOps Impact, 2026-01-31 | https://revengine.substack.com/p/forecasting-in-a-usage-based-world |
 | Marketplace private offers | private offers set price, terms and instalments; usage reverts to public rates when an offer ends [company] | AWS, "Preparing a private offer for your AWS Marketplace product", undated | https://docs.aws.amazon.com/marketplace/latest/userguide/private-offers-overview.html |
-| Operator practice | net 30/60/90 terms; commitments with overage about 40-50% above the committed price; CRM passes billing parameters to billing [operator] | Operator interviews, anonymised, 2026-12-10 and 2026-12-11 (via the wiki) | https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/billing-collections.md |
+| Operator practice | net 30/60/90 terms; commitments with overage about 40-50% above the committed price; CRM passes billing parameters to billing [operator] | Operator interviews, anonymised, 2026-12-10 and 2026-12-11 (via the wiki) | https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/billing-collections.md |
 | CSV injection | neutralise cells starting with = + - @ tab or CR with a leading quote [practitioner] | OWASP, "CSV Injection" | https://owasp.org/www-community/attacks/CSV_Injection |
 | Same burn rule in the pack | burn ratio, run-out and the 1.2 / 0.8 / 30-day defaults match `revops-renewals` | this pack | `skills/revops-renewals/references/method.md` |
 
@@ -39,4 +39,4 @@ Wiki pages read (the definitions and the auditor questions BIL-Q01 to BIL-Q10, F
 `metrics/remaining-performance-obligations.md`, `failure-modes/unbilled-usage.md`,
 `failure-modes/overdue-invoices-not-chased.md`, `failure-modes/pricing-change-surprises-customers.md`,
 `failure-modes/rpo-read-as-forecast.md`, under
-https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/
+https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/

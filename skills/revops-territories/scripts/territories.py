@@ -828,6 +828,40 @@ def score_tests(rows, cfg):
     return {"tests": m, "q": q, "permutations_refined": need}
 
 
+def mark_separation(rows, no_history, no_col):
+    """metrics_separating is 0 both when nothing separated and when nothing could be tested, so each row also
+    gets separation_status (separates / tested_none_separate / not_tested), measures_tested (None when not
+    tested) and separation_note (the reason a cut or measure was not tested)."""
+    for r in rows:
+        o = r["outcomes"]
+        if not o:
+            why = ("no history" if no_history else "no closed deals for these companies")
+            if r["dimension"] in no_col and r["coverage"] == 0:
+                why = no_col[r["dimension"]]
+            r.update(separation_status="not_tested", measures_tested=None, separation_note=why)
+            continue
+        tested = [k for k, v in o.items() if v["verdict"] != "not assessed"]
+        whys = list(dict.fromkeys(f"{k}: {v['why']}" for k, v in o.items() if v["verdict"] == "not assessed"))
+        if not tested:
+            why = "; ".join(dict.fromkeys(v["why"] for v in o.values()))
+            if r["dimension"] in no_col and r["coverage"] == 0:
+                why = no_col[r["dimension"]]
+            r.update(separation_status="not_tested", measures_tested=None, separation_note=why)
+        else:
+            r.update(separation_status="separates" if r["metrics_separating"] else "tested_none_separate",
+                     measures_tested=len(tested), separation_note="; ".join(whys) or None)
+
+
+def separation_text(r):
+    """One cell for segment_options.csv: what was tested and whether anything separated."""
+    if r["separation_status"] == "not_tested":
+        return f"not tested ({r['separation_note']})"
+    n, k = len(MEASURES), r["measures_tested"]
+    if r["separation_status"] == "separates":
+        return f"{r['metrics_separating']} of {k} measures separate"
+    return f"tested, none separate ({k} of {n} measures tested)"
+
+
 def best_option(rows, cfg):
     ok = [r for r in rows if r["coverage"] >= cfg["min_coverage"] and r["staffable"] and r["metrics_separating"]
           and r["dimension"] != "named_tier"]
@@ -1304,7 +1338,10 @@ def capacity(reps, history, p, cfg, as_of, target):
     if att is None and trailing:
         att, att_src = statistics.median(trailing.values()), "trailing 12 months, median of reps ramped for the whole window"
     if att is None:
-        res["status"] = ("not assessed: no expected attainment in the config and no dated, rep-level wins with a readable "
+        res["status"] = ("not assessed: no expected attainment in the config, and no rep with a quota was fully ramped "
+                         "for the whole 12-month window, so there is no steady-state attainment to measure"
+                         if readable else
+                         "not assessed: no expected attainment in the config and no dated, rep-level wins with a readable "
                          "amount in the last 12 months of history")
         return res
     res["attainment"], res["attainment_source"] = round(att, 3), att_src
@@ -1720,6 +1757,7 @@ def main(argv=None):
                "state": "state", "zip3": "zip"}
     no_col = {d: f"no {dim_src.get(d, d)} column" for d in DIM_NAMES
               if d != "named_tier" and dim_src.get(d, d) not in acc_cols}
+    mark_separation(explorer + second_rows, not hist_rows, no_col)
     primary, primary_basis = best_option(explorer, cfg), "outcomes"
     if primary is None:
         conv = next((r for r in explorer if r["dimension"] == "size_band" and r["coverage"] >= cfg["min_coverage"]), None)
@@ -1735,6 +1773,11 @@ def main(argv=None):
     named_share = sum(pots_sorted[:named_n]) / max(1e-9, sum(pots_sorted))
     named_ok = len(units) >= cfg["named_min_companies"]
     need_named = named_ok and named_share >= cfg["named_flag_share"]
+    if not named_ok:   # the report calls the named tier not assessed, so its separation is not tested either
+        for r in explorer + second_rows:
+            if r["dimension"] == "named_tier":
+                r.update(separation_status="not_tested", measures_tested=None,
+                         separation_note=f"fewer than {cfg['named_min_companies']} companies")
 
     # balance on the applied segmentation
     sec_keys = next(r for r in explorer if r["dimension"] == seg_by[1])["keys"] if len(seg_by) > 1 else None
@@ -1923,7 +1966,8 @@ def main(argv=None):
                          "groups_detail": "; ".join(f"{k}: {r['group_accounts'][k]} cos, {v:,.0f}"
                                                     for k, v in r["group_potential"].items())
                          if r["coverage"] > 0 else f"not assessed ({no_col.get(r['dimension'], 'no values')})",
-                         "win_rate_by_group": rates("win_rate"), "retention_by_group": rates("retention", " churned")})
+                         "win_rate_by_group": rates("win_rate"), "retention_by_group": rates("retention", " churned"),
+                         "separation": separation_text(r)})
     write_csv(os.path.join(a.out, "segment_options.csv"), opt_rows, list(opt_rows[0]))
 
     # data checks
@@ -2092,6 +2136,16 @@ def main(argv=None):
         r["when"] = "this quarter"
     recs.sort(key=lambda r: r["when"] != "this week")
 
+    # the applied segmentation on all accounts: tested with nothing separating is the finding; not tested is not
+    sep_row = next((r for r in explorer if r["dimension"] == seg_by[0]), None)
+    if sep_row is not None and applied not in DIM_NAMES:   # under min_coverage: peer groups fell back, not tested
+        sep_row = {"separation_status": "not_tested", "measures_tested": None, "metrics_separating": 0,
+                   "separation_note": f"{seg_by[0]} has values for {sep_row['coverage']:.0%} of companies, under the "
+                                      f"{cfg['min_coverage']:.0%} minimum, so peer groups follow {applied}"}
+    applied_sep = {"dimension": seg_by[0], "status": sep_row["separation_status"] if sep_row else "not_tested",
+                   "measures_tested": sep_row["measures_tested"] if sep_row else None,
+                   "metrics_separating": sep_row["metrics_separating"] if sep_row else 0,
+                   "note": sep_row["separation_note"] if sep_row else "not a dimension the explorer tests"}
     summary = {
         "as_of": as_of.isoformat(), "config": cfg, "segment_by": seg_by, "balance_on": metric,
         "currency": cur_check["code"], "currency_check": cur_check,
@@ -2104,7 +2158,8 @@ def main(argv=None):
                      "secondary": {"scope": secondary["scope"], "dimension": secondary["dimension"]} if secondary else None,
                      "named_tier_needed": need_named, "named_share": round(named_share, 3),
                      "named_tier_assessed": named_ok, "statistics": stats, "combined_peer_groups": combined,
-                     "options": [{k: v for k, v in r.items() if k not in ("keys", "tests")} for r in explorer + second_rows]},
+                     "options": [{k: v for k, v in r.items() if k not in ("keys", "tests")} for r in explorer + second_rows],
+                     "separation": {"applied": applied_sep}},
         "balance": {"before": gstats_before, "after": gstats_after, "stop_reasons": stop,
                     "house_owners": house, "house_owners_excluded": bool(excluded)},
         "moves": {"balance": len({m["company_id"] for m in moves if m["type"] == "balance"}),
@@ -2257,6 +2312,20 @@ def main(argv=None):
                  + ("a named-account tier is worth carving out." if need_named else "no separate named tier needed on this data."))
     else:
         L.append(f"- Named tier: not assessed (fewer than {cfg['named_min_companies']} companies [pack default]).")
+    tested_none = [r["dimension"] for r in explorer if r["separation_status"] == "tested_none_separate"]
+    by_why = defaultdict(list)
+    for r in explorer:
+        if r["separation_status"] == "not_tested":
+            by_why[r["separation_note"]].append(r["dimension"])
+    untested = [f"{why} ({', '.join(dims)})" for why, dims in by_why.items()]
+    if tested_none:
+        L.append("- Tested, none separate: " + ", ".join(tested_none) + ". These cuts were tested on all accounts "
+                 "and no outcome measure differs between their groups.")
+    if untested:
+        L.append("- Not tested: " + "; ".join(untested) + ". A cut that was not tested is not evidence either way.")
+    if applied_sep["status"] == "tested_none_separate":
+        L.append(f"- The applied segmentation ({applied_sep['dimension']}) was tested on all accounts and no outcome "
+                 "measure separates: its groups don't predict win rate, deal size, cycle or retention in this history.")
     L.append("- Full table, including every dimension inside each group: `segment_options.csv`.")
 
     L += ["", "## Balance by peer group", "", f"Main metric: {metric}. Band: {band_s} of the peer mean "

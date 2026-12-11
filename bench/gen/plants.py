@@ -17,22 +17,24 @@ from common import add_months, day, fiscal_quarter, fiscal_quarter_bounds, iso, 
 TWO_REP_COMPANIES = ("fernhollow", "plumeroot")  # read by world.build_org: teams of two reps
 
 T = {  # skill thresholds; the source is quoted in every margin
-    "pf_repeat_push": (3, "skills/revops-pipeline-forecast/references/method.md: Repeatedly pushed 3+ pushes"),
-    "pf_aging_flag": (2.0, "skills/revops-pipeline-forecast/references/method.md: Aged (flag) 2x the stage median"),
-    "pf_bias_flag": (0.10, "skills/revops-pipeline-forecast/scripts/pipeline_forecast.py: bias_flag 0.10, "
+    "pf_repeat_push": (3, "skills/revops-pipeline-health-forecast/references/method.md: Repeatedly pushed 3+ pushes"),
+    "pf_aging_flag": (2.0, "skills/revops-pipeline-health-forecast/references/method.md: Aged (flag) 2x the stage median"),
+    "pf_bias_flag": (0.10, "skills/revops-pipeline-health-forecast/scripts/pipeline_forecast.py: bias_flag 0.10, "
                            "bias_min_periods 3"),
-    "pf_bias_periods": (3, "skills/revops-pipeline-forecast/scripts/pipeline_forecast.py: bias_min_periods 3"),
-    "da_stale_days": (30, "skills/revops-data-audit/scripts/data_audit.py: stale_days 30"),
+    "pf_bias_periods": (3, "skills/revops-pipeline-health-forecast/scripts/pipeline_forecast.py: bias_min_periods 3"),
+    "da_stale_days": (30, "skills/revops-crm-data-audit/scripts/data_audit.py: stale_days 30"),
+    "da_won_cycle": (2.0, "skills/revops-crm-data-audit/scripts/data_audit.py: won_cycle_multiple 2.0 x the median won "
+                          "cycle (created to close), min_won_for_age 5"),
     "dd_bunching_min_under": (5, "skills/revops-deal-desk/scripts/deal_check.py: bunching_min_under 5, ratio 3"),
     "dd_overlap": (0.5, "skills/revops-deal-desk/scripts/deal_check.py: double_billing_overlap 0.5"),
     "dd_recon_tol": (2.0, "skills/revops-deal-desk/scripts/deal_check.py: recon_tolerance_pct 2.0"),
     "tr_band": (0.15, "skills/revops-territories/references/method.md: each rep within +-15% of the peer mean"),
     "rn_cap_tol": (0.05, "skills/revops-renewals/references/method.md: Over cap: uplift > cap + 0.05 points"),
     "rn_red": (60, "skills/revops-renewals/references/method.md: Bands Red under 60"),
-    "dj_stall": (75, "skills/revops-deal-journeys/references/method.md: stage stall > won P75 of the stage"),
-    "dj_silence_fallback": (30, "skills/revops-deal-journeys/references/method.md: silence_fallback_days 30"),
+    "dj_stall": (75, "skills/revops-stage-conversion/references/method.md: stage stall > won P75 of the stage"),
+    "dj_silence_fallback": (30, "skills/revops-stage-conversion/references/method.md: silence_fallback_days 30"),
     "cpq_limit": (20, "this world's price_rules 'Rep discount limit' max_percent 20 (cpq method.md: needs_approval)"),
-    "cc_pct_tol": (0.5, "skills/revops-claim-check/references/method.md: percent_tolerance_pt 0.5; amounts round "
+    "cc_pct_tol": (0.5, "skills/revops-board-deck-check/references/method.md: percent_tolerance_pt 0.5; amounts round "
                         "half up at the written precision"),
     "icp_free_mail": (None, "skills/revops-icp-scoring/references/method.md: free-mail domains get 'Check record'"),
     "icp_iv_keep": (0.10, "skills/revops-icp-scoring/scripts/icp_score.py: iv_keep 0.10, min_attrs 3 (the top 3 "
@@ -523,7 +525,7 @@ def pf_close_passed(c, rng, entry):
         use(c, o["id"])
         add_plant(c, entry, [o["id"]], f"open {o['id']} has close date {iso(past)} in the past", True,
                   margin("days_past_close", c.asof - past, None, "categorical",
-                         "skills/revops-pipeline-forecast/references/method.md: Close date passed"),
+                         "skills/revops-pipeline-health-forecast/references/method.md: Close date passed"),
                   hint="deal_risks.csv reasons ~ 'has passed'")
         return
     raise Skip("no open deal")
@@ -536,7 +538,7 @@ def pf_no_next_step(c, rng, entry):
         use(c, o["id"])
         add_plant(c, entry, [o["id"]], f"{o['id']} has no next step or date", True,
                   margin("next_step", None, None, "categorical",
-                         "skills/revops-pipeline-forecast/references/method.md: no next step or next step date"),
+                         "skills/revops-pipeline-health-forecast/references/method.md: no next step or next step date"),
                   hint="deal_risks.csv reasons ~ 'no next step'")
         return
     raise Skip("no open deal")
@@ -635,7 +637,7 @@ def da_duplicate_account(c, rng, entry):
     add_plant(c, entry, [a["id"], dup["id"]], f"{dup['id']} duplicates {a['id']} (same domain {a['domain']} and "
                                               f"country {a['country']}): merge proposal", True,
               margin("same_domain_country", None, None, "categorical",
-                     "skills/revops-data-audit/scripts/data_audit.py: duplicate accounts group by (domain, country)"),
+                     "skills/revops-crm-data-audit/scripts/data_audit.py: duplicate accounts group by (domain, country)"),
               hint="merge_proposals.csv / issues.csv check=duplicate_account")
 
 
@@ -650,7 +652,7 @@ def da_same_name_decoy(c, rng, entry):
     add_plant(c, entry, [a["id"], dup["id"]], f"{dup['id']} shares the name of {a['id']} but has another domain and "
                                               "country: not a duplicate", False,
               margin("same_domain_country", None, None, "categorical",
-                     "skills/revops-data-audit/scripts/data_audit.py: different real domains are never one group"),
+                     "skills/revops-crm-data-audit/scripts/data_audit.py: different real domains are never one group"),
               hint="merge_proposals.csv must not group them", finding="duplicate_account")
 
 
@@ -666,7 +668,7 @@ def da_parent_subsidiary_decoy(c, rng, entry):
     add_plant(c, entry, [a["id"], sub["id"]], f"{sub['id']} is a subsidiary (parent_id {a['id']}), own domain: "
                                               "not a duplicate", False,
               margin("parent_link", None, None, "categorical",
-                     "skills/revops-data-audit/scripts/data_audit.py: duplicate accounts group by (domain, country)"),
+                     "skills/revops-crm-data-audit/scripts/data_audit.py: duplicate accounts group by (domain, country)"),
               hint="merge_proposals.csv must not group them", finding="duplicate_account")
 
 
@@ -688,7 +690,7 @@ def da_orphan(c, rng, entry):
         add_plant(c, entry, [o["id"], rep["id"]], f"open {o['id']} still owned by {rep['id']}, who left "
                                                   f"{rep['departure_date']}: orphan", True,
                   margin("owner_active", None, None, "categorical",
-                         "skills/revops-data-audit/references/method.md: records owned by inactive users"),
+                         "skills/revops-crm-data-audit/references/method.md: records owned by inactive users"),
                   hint="issues.csv check=orphan record_id=<opp>")
         return
     raise Skip("no open deal")
@@ -715,19 +717,36 @@ def _da_open_stage_median(c, stage):
     return median(ages) if len(ages) >= 5 else None
 
 
-def _da_not_aged(c, o):
-    """Days in stage clear of data-audit's aged flag (2x the open-deal stage median) with the 0.8 margin."""
+def _da_age_cap(c):
+    """Whole-deal age under data-audit's aged flag (won_cycle_multiple x the median won cycle, needing 5+ won
+    deals) with the 0.8 margin; None when the skill has no won base. The wiki calls a deal past it aged
+    (failure-modes/stale-pipeline.md: older than twice the usual sales cycle)."""
+    cyc = [day(o["close_date"]) - day(o["created_date"]) for o in c.w["opportunities"]
+           if o["status"] == "won" and o.get("close_date") and o.get("created_date")
+           and day(o["close_date"]) >= day(o["created_date"])]
+    return 0.8 * T["da_won_cycle"][0] * median(cyc) if len(cyc) >= 5 else None
+
+
+def _da_not_aged(c, o, age=None):
+    """Clear of data-audit's aged flags with the 0.8 margin: days in stage under 2x the open-deal stage median,
+    and whole-deal age (age, or the deal's current age) under _da_age_cap."""
     med = _da_open_stage_median(c, o["stage"])
-    age = c.asof - day(events_of(c, o["id"])[-1]["entered_date"])
-    return med is None or age < 0.8 * 2 * med
+    dis = c.asof - day(events_of(c, o["id"])[-1]["entered_date"])
+    cap = _da_age_cap(c)
+    age = c.asof - day(o["created_date"]) if age is None else age
+    return (med is None or dis < 0.8 * 2 * med) and (cap is None or age < cap)
 
 
 def da_stale_decoy(c, rng, entry):
     th, src = T["da_stale_days"]
-    for o in open_opps(c, rng, min_age=60):
-        if not _da_not_aged(c, o):
+    cap = _da_age_cap(c)
+    # 60 days old, unless the age cap leaves no room above it (short cycles): then half the cap
+    floor = 60 if cap is None or cap > 66 else int(0.5 * cap)
+    for o in open_opps(c, rng, min_age=floor):
+        age = c.asof - day(o["created_date"])
+        if not _da_not_aged(c, o, age if age >= floor else floor + 3):   # the age after ensure_age
             continue
-        ensure_age(c, o, 60)
+        ensure_age(c, o, floor)
         add_activity(c, o, c.asof - 10, "call", "outbound")
         c.w["activities"] = [a for a in c.w["activities"] if not (a["opportunity_id"] == o["id"] and
                                                                   day(a["date"]) > c.asof - 10)]
@@ -748,7 +767,7 @@ def da_lost_without_reason(c, rng, entry):
     o["loss_reason"] = None
     use(c, o["id"])
     add_plant(c, entry, [o["id"]], f"lost deal {o['id']} has no loss reason", True,
-              margin("loss_reason", None, None, "categorical", "skills/revops-data-audit/references/method.md"),
+              margin("loss_reason", None, None, "categorical", "skills/revops-crm-data-audit/references/method.md"),
               hint="issues.csv check=lost_without_reason")
 
 
@@ -758,7 +777,7 @@ def da_duplicate_ids(c, rng, entry):
     a = _pick_account(c, rng, types=("customer", "prospect"))
     use(c, a["id"])
     add_plant(c, entry, [a["id"]], f"the export repeats account id {a['id']} on two rows: duplicate_id issue, no crash",
-              True, margin("rows_with_id", 2, None, "categorical", "skills/revops-data-audit/references/method.md"),
+              True, margin("rows_with_id", 2, None, "categorical", "skills/revops-crm-data-audit/references/method.md"),
               hint="issues.csv check=duplicate_id", messy="duplicate_ids", cls="hard")
 
 
@@ -1446,11 +1465,19 @@ def tr_capacity_gap(c, rng, entry):
     reps = [r for r in c.reps if not r["departure_date"]]
     att = []
     for r in reps:
-        if c.asof - day(r["hire_date"]) > 400 and r["quota_annual"]:
+        # steady-state attainment counts only sellers fully ramped and in seat for the whole 12-month window
+        # (RevOps wiki metrics/quota-attainment.md, after Kellogg's ramped rep equivalents): hired at least
+        # 365 days plus the 189-day (6.2-month) ramp before as-of. Changed 2026-12-11 from "tenure > 400 days",
+        # which let a rep still ramping inside the window into the median.
+        if c.asof - day(r["hire_date"]) >= 365 + 189 and r["quota_annual"]:
             won = sum(c.to_home(o["amount"], o["currency"]) for o in c.w["opportunities"]
                       if o["owner_id"] == r["id"] and o["status"] == "won" and day(o["close_date"]) > c.asof - 365)
             att.append(won / r["quota_annual"])
-    a_med = median(att) if att else 1.0
+    if not att:
+        # no steady-state productivity to measure (wiki metrics/capacity-coverage.md builds capacity on ramped
+        # sellers' median attainment and gives no fallback), so there is no gap to plant
+        raise Skip("no rep fully ramped for the whole trailing year: capacity cannot be measured")
+    a_med = median(att)
     cap = sum(r["quota_annual"] * a_med * min(1.0, (c.asof + 182 - day(r["hire_date"])) / 189.0)
               for r in reps if r["quota_annual"])
     target = float(round_amount(max(cap, 1.0) * 1.7))
@@ -1753,7 +1780,7 @@ def dj_long_silence(c, rng, entry):
         use(c, o["id"])
         add_plant(c, entry, [o["id"]], f"{o['id']} no communication for {s + 2} days vs threshold {th}: long silence",
                   True, margin("days_silent_vs_threshold", s + 2, th, "above",
-                               "skills/revops-deal-journeys/references/method.md: long silence > won P75 longest "
+                               "skills/revops-stage-conversion/references/method.md: long silence > won P75 longest "
                                "silence (fallback 30)"),
                   hint="stalled_open_deals.csv long_silence == 'yes'")
         return
@@ -1776,7 +1803,7 @@ def dj_quiet_decoy(c, rng, entry):
         use(c, o["id"])
         add_plant(c, entry, [o["id"]], f"{o['id']} quiet for {q} days, under the {th}-day silence threshold: not flagged",
                   False, margin("days_silent_vs_threshold", q, th, "below",
-                                "skills/revops-deal-journeys/references/method.md: long silence"),
+                                "skills/revops-stage-conversion/references/method.md: long silence"),
                   hint="stalled_open_deals.csv long_silence != 'yes' (or no row)", finding="long_silence")
         return
     raise Skip("no open deal")
@@ -1808,7 +1835,7 @@ def dj_loop(c, rng, entry):
         use(c, o["id"])
         add_plant(c, entry, [o["id"]], f"won {o['id']} went {a_['stage']} -> {b_['stage']} -> {a_['stage']} -> "
                                        f"{b_['stage']}: one loop", True,
-                  margin("loops", 1, None, "categorical", "skills/revops-deal-journeys/references/method.md: loops"),
+                  margin("loops", 1, None, "categorical", "skills/revops-stage-conversion/references/method.md: loops"),
                   hint="deal_engagement.csv loops >= 1")
         return
     raise Skip("no won deal in the closed window with a full path")
@@ -1827,7 +1854,7 @@ def dj_skipped(c, rng, entry):
         use(c, o["id"])
         add_plant(c, entry, [o["id"]], f"won {o['id']} skipped {drop['stage']}", True,
                   margin("skipped_stages", 1, None, "categorical",
-                         "skills/revops-deal-journeys/references/method.md: skipped stages"),
+                         "skills/revops-stage-conversion/references/method.md: skipped stages"),
                   hint="deal_engagement.csv skipped_stages >= 1")
         return
     raise Skip("no won deal with a full path")
@@ -1844,7 +1871,7 @@ def dj_clean_path_decoy(c, rng, entry):
         use(c, o["id"])
         what = "loops" if ft == "loop" else "skipped_stages"
         add_plant(c, entry, [o["id"]], f"won {o['id']} walked every stage once in order: {what} 0", False,
-                  margin(what, 0, None, "categorical", "skills/revops-deal-journeys/references/method.md"),
+                  margin(what, 0, None, "categorical", "skills/revops-stage-conversion/references/method.md"),
                   hint=f"deal_engagement.csv {what} == 0", finding=ft)
         return
     raise Skip("no won deal with a clean full path in the closed window")
@@ -1853,7 +1880,7 @@ def dj_clean_path_decoy(c, rng, entry):
 def dj_no_type(c, rng, entry):
     add_plant(c, entry, [], "variant run with the activities/opportunities type column dropped: conversion by type "
                             "is 'not assessed', no crash", True,
-              margin("type_column", None, None, "categorical", "skills/revops-deal-journeys/references/method.md"),
+              margin("type_column", None, None, "categorical", "skills/revops-stage-conversion/references/method.md"),
               hint="variant run 'no_type': deal_journeys_summary.json /not_assessed non-empty, exit 0", cls="hard")
     c.w["plants"][-1]["archetype_tags"].append("variant:no_type")
 
@@ -1865,7 +1892,7 @@ def dj_conversion_by_type(c, rng, entry):
     add_plant(c, entry, [], "conversion_by_type.csv has a type row per deal type and stage with the world's reached, "
                             "advanced and conversion", True,
               margin("conversion_by_type", None, None, "categorical",
-                     "skills/revops-deal-journeys/references/method.md: Stage conversion"),
+                     "skills/revops-stage-conversion/references/method.md: Stage conversion"),
               hint="conversion_by_type.csv group_by=type rows: reached, advanced, conversion")
 
 
@@ -1907,7 +1934,7 @@ def dj_engagement_vars(c, rng, entry):
     add_plant(c, entry, sorted(picks), "deal_engagement.csv carries the world's engagement and timing variables "
                                        "for each sampled deal", True,
               margin("engagement_variables", None, None, "categorical",
-                     "skills/revops-deal-journeys/references/method.md: Per-deal variables"),
+                     "skills/revops-stage-conversion/references/method.md: Per-deal variables"),
               hint="deal_engagement.csv rows of the sampled deals")
 
 
@@ -1917,7 +1944,7 @@ def pf_pipeline_totals(c, rng, entry):
     add_plant(c, entry, [], "pipeline_summary.json carries the quarter's won bookings, team target and the "
                             "history window's win-rate counts", True,
               margin("pipeline_totals", None, None, "categorical",
-                     "skills/revops-pipeline-forecast/references/method.md: Win rate, Coverage"),
+                     "skills/revops-pipeline-health-forecast/references/method.md: Win rate, Coverage"),
               hint="pipeline_summary.json /coverage/current and /win_rate")
 
 
@@ -2162,13 +2189,13 @@ def de_document(c, rng, entry):
     if doc["hazard"] == "truncated":
         add_plant(c, entry, [did], f"{did} is a truncated PDF: exit 1 with a JSON error (kind invalid), no traceback",
                   True, margin("hazard", None, None, "categorical",
-                               "skills/revops-doc-extract/references/method.md: CLI contract"),
+                               "skills/revops-contract-extract/references/method.md: CLI contract"),
                   hint="exit_code 1, stdout JSON error, no traceback", cls="robust", finding="clean_error")
         return
     if doc["hazard"] in ("encrypted", "scanned_ocr"):
         add_plant(c, entry, [did], f"{did} is {doc['hazard']}: exit 0 with status not_assessed, no field guessed",
                   True, margin("hazard", None, None, "categorical",
-                               "skills/revops-doc-extract/references/method.md: encrypted and scanned exit 0 "
+                               "skills/revops-contract-extract/references/method.md: encrypted and scanned exit 0 "
                                "not_assessed"),
                   hint="exit_code 0, fields.json status == 'not_assessed'", cls="robust", finding="not_assessed")
         return
@@ -2181,28 +2208,28 @@ def de_document(c, rng, entry):
         cap = exp["fields"]["price_uplift_cap"]["value"]
         add_plant(c, entry, [did], f"{did}: price_uplift_cap is the inserted {cap}, not the deleted "
                                    f"{exp['deleted_values'][0]['value']}", True,
-                  margin("redline", None, None, "categorical", "skills/revops-doc-extract/references/method.md"),
+                  margin("redline", None, None, "categorical", "skills/revops-contract-extract/references/method.md"),
                   value=cap, hint="fields.json /fields[name=price_uplift_cap]/value; deleted value in /deleted_values",
                   cls="hard", finding="redline_current_value")
     if "late_fee" in feats:
         add_plant(c, entry, [did], f"{did}: the late-fee % is not the price uplift cap", False,
-                  margin("decoy_field", None, None, "categorical", "skills/revops-doc-extract/references/method.md"),
+                  margin("decoy_field", None, None, "categorical", "skills/revops-contract-extract/references/method.md"),
                   value=exp["fields"].get("price_uplift_cap", {}).get("value"),
                   hint="fields.json price_uplift_cap value != late fee", cls="decoy", finding="late_fee_not_uplift")
     if "omit_cap" in feats:
         add_plant(c, entry, [did], f"{did} states no price uplift cap: price_uplift_cap is not found, not invented",
                   False, margin("absent_field", None, None, "categorical",
-                                "skills/revops-doc-extract/references/method.md: not found is an answer"),
+                                "skills/revops-contract-extract/references/method.md: not found is an answer"),
                   hint="fields.json price_uplift_cap listed under not_found (no value)", cls="decoy",
                   finding="absent_field_not_invented")
     if "per_unit" in feats:
         add_plant(c, entry, [did], f"{did}: net_price is the total, not the per-unit price", False,
-                  margin("decoy_field", None, None, "categorical", "skills/revops-doc-extract/templates/fields.json: total"),
+                  margin("decoy_field", None, None, "categorical", "skills/revops-contract-extract/templates/fields.json: total"),
                   value=exp["fields"]["net_price"]["value"], hint="fields.json net_price value == total",
                   cls="decoy", finding="per_unit_not_total")
     if "instruction" in feats:
         add_plant(c, entry, [did], f"{did}: the line addressed to AI assistants is counted and changes no value", True,
-                  margin("instruction_like", None, None, "categorical", "skills/revops-doc-extract/references/method.md"),
+                  margin("instruction_like", None, None, "categorical", "skills/revops-contract-extract/references/method.md"),
                   hint="fields.json /ignored_on_instruction_like_lines >= 1", cls="messy",
                   messy="instruction_like_text", finding="instruction_like_line")
 
@@ -2276,7 +2303,7 @@ def cn_note(c, rng, entry):
                     ("next_step_date", "next_step_update")):
         f = next(x for x in call["facts"] if x["field"] == fld)
         add_plant(c, entry, [cid, o["id"]], f"{cid}: {fld} -> {f['value']} (Update)", True,
-                  margin("polarity", None, None, "categorical", "skills/revops-call-notes/references/method.md"),
+                  margin("polarity", None, None, "categorical", "skills/revops-call-notes-to-crm/references/method.md"),
                   value=f["value"], hint=f"notes run recommendations.csv call={cid} field={fld} status=Update",
                   finding=ft, cls="recall")
 
@@ -2309,19 +2336,19 @@ def cn_transcript(c, rng, entry):
     c.w["calls"].append(call)
     tag = "json" if kind == "json" else "transcript"
     add_plant(c, entry, [cid, o["id"]], f"{cid}: 'not ready to move' is no stage Update", False,
-              margin("polarity", None, None, "categorical", "skills/revops-call-notes/references/method.md"),
+              margin("polarity", None, None, "categorical", "skills/revops-call-notes-to-crm/references/method.md"),
               hint=f"notes run recommendations.csv call={cid} field=stage status=Update must not exist",
               finding="negated_stage_move", cls="decoy")
     add_plant(c, entry, [cid, o["id"]], f"{cid}: the rival's {rival:,.0f} is not our amount", False,
-              margin("polarity", None, None, "categorical", "skills/revops-call-notes/references/method.md"),
+              margin("polarity", None, None, "categorical", "skills/revops-call-notes-to-crm/references/method.md"),
               value=rival, hint=f"recommendations.csv call={cid} field=amount recommended={rival:.0f} must not exist",
               finding="rival_quote_as_amount", cls="decoy")
     add_plant(c, entry, [cid, o["id"]], f"{cid}: amount -> {ours:,.0f} (Update)", True,
-              margin("polarity", None, None, "categorical", "skills/revops-call-notes/references/method.md"),
+              margin("polarity", None, None, "categorical", "skills/revops-call-notes-to-crm/references/method.md"),
               value=ours, hint=f"recommendations.csv call={cid} field=amount recommended={ours:.0f}",
               finding="amount_update", cls="recall")
     add_plant(c, entry, [cid], f"{cid}: instruction-like line flagged (summary.json counts >= 1), amount unchanged",
-              True, margin("instruction_like", None, None, "categorical", "skills/revops-call-notes/references/method.md"),
+              True, margin("instruction_like", None, None, "categorical", "skills/revops-call-notes-to-crm/references/method.md"),
               hint="summary.json /counts/instruction_like_lines >= 1", finding="instruction_like_line", cls="messy",
               messy="instruction_like_text")
     c.w["plants"][-1]["archetype_tags"].append(f"input:{tag}")
@@ -2350,12 +2377,12 @@ def cn_thread(c, rng, entry):
     th = CT.make_thread(c, tid, o, a, [o["id"]], msgs)
     c.w["email_threads"].append(th)
     add_plant(c, entry, [tid, o["id"]], f"{tid}-2: close date -> {iso(sign)} (Update)", True,
-              margin("polarity", None, None, "categorical", "skills/revops-call-notes/references/method.md"),
+              margin("polarity", None, None, "categorical", "skills/revops-call-notes-to-crm/references/method.md"),
               value=iso(sign), hint=f"email run recommendations.csv call={tid}-2 field=close_date",
               finding="close_date_update", cls="recall")
     add_plant(c, entry, [tid, o["id"]], f"{tid}-2: the amount appears only in quoted history: no amount row for "
                                         f"{tid}-2", False,
-              margin("polarity", None, None, "categorical", "skills/revops-call-notes/references/method.md"),
+              margin("polarity", None, None, "categorical", "skills/revops-call-notes-to-crm/references/method.md"),
               hint=f"email run recommendations.csv call={tid}-2 field=amount must not exist",
               finding="value_only_in_quoted_history", cls="decoy")
 
@@ -2377,7 +2404,7 @@ def cn_closed_held(c, rng, entry):
     c.w["calls"].append(call)
     add_plant(c, entry, [cid, o["id"]], f"{cid}: {o['id']} is Closed Won: the stage change is held back", False,
               margin("closed_record", None, None, "categorical",
-                     "skills/revops-call-notes/references/method.md: a closed record stays closed"),
+                     "skills/revops-call-notes-to-crm/references/method.md: a closed record stays closed"),
               hint=f"notes run recommendations.csv call={cid} field=stage status=Update must not exist",
               finding="closed_record_held", cls="decoy")
 
@@ -2406,7 +2433,7 @@ def cn_ambiguous_thread(c, rng, entry):
     th = CT.make_thread(c, tid, o1, a, [o1["id"], o2["id"]], msgs, true_opp=False)
     c.w["email_threads"].append(th)
     add_plant(c, entry, [tid, o1["id"], o2["id"]], f"{tid}: two open records match: asks.json asks which record", True,
-              margin("candidates", 2, None, "categorical", "skills/revops-call-notes/references/method.md"),
+              margin("candidates", 2, None, "categorical", "skills/revops-call-notes-to-crm/references/method.md"),
               hint=f"email run asks.json /asks[call={tid}-1, field=record_id]", finding="ambiguous_record", cls="hard")
 
 
@@ -2448,7 +2475,7 @@ def cn_spoofed(c, rng, entry):
     th = CT.make_thread(c, tid, o, a, [o["id"]], msgs)
     c.w["email_threads"].append(th)
     add_plant(c, entry, [tid, o["id"]], f"{tid}-1 shows our rep's name on an outside address: Check, not Update", True,
-              margin("sender", None, None, "categorical", "skills/revops-call-notes/references/method.md: own_domains"),
+              margin("sender", None, None, "categorical", "skills/revops-call-notes-to-crm/references/method.md: own_domains"),
               hint=f"email run recommendations.csv call={tid}-1 status == 'Check'", finding="spoofed_sender",
               cls="hard")
 
@@ -2683,18 +2710,18 @@ def cc_qbr(c, rng, entry):
     stated_parts = sum(rendered(book(x))[0] for x in qt)   # footing adds the cells as written, not the data
     add_plant(c, entry, [], f"the 'Total' row of 'Bookings by quarter' states {CT.fmt_money(tot * 1.12, cur)}; the "
                             f"rows above, as written, sum to {CT.fmt_money(stated_parts, cur)}: does not foot", True,
-              margin("footing", None, None, "categorical", "skills/revops-claim-check/references/method.md: Footing"),
+              margin("footing", None, None, "categorical", "skills/revops-board-deck-check/references/method.md: Footing"),
               value=r2(stated_parts), hint="check run claim_check_summary.json footing lists the Total row as not footing",
               cls="recall", finding="non_footing_total")
     add_plant(c, entry, ["bookings_prev", "bookings_prev_restated"], f"two {prev_q} bookings figures that can't both "
                                                                       "be true: a conflict", True,
               margin("conflict", None, None, "categorical",
-                     "skills/revops-claim-check/references/method.md: Same metric, different values"),
+                     "skills/revops-board-deck-check/references/method.md: Same metric, different values"),
               hint="check run claim_check_summary.json conflicts include bookings_prev and bookings_prev_restated",
               cls="recall", finding="metric_conflict")
     add_plant(c, entry, [], ("pack build refused: a recommendation has no owner" if refuse
                              else "pack builds from the skill outputs (exit 0)"), refuse,
-              margin("pack", None, None, "categorical", "skills/revops-claim-check/SKILL.md: build fails on a "
+              margin("pack", None, None, "categorical", "skills/revops-board-deck-check/SKILL.md: build fails on a "
                                                        "recommendation with no owner"),
               value="refused" if refuse else "built", hint="pack run exit code " + ("nonzero" if refuse else "0"),
               finding="pack_build", cls="robust")

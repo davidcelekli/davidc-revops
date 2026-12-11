@@ -17,7 +17,7 @@ sys.path.insert(0, str(BENCH / "gen"))
 import export_comms as ec  # noqa: E402
 
 TINY = json.loads((BENCH / "fixtures" / "tiny" / "world.json").read_text())
-CALL_NOTES = REPO / "skills" / "revops-call-notes" / "scripts"
+CALL_NOTES = REPO / "skills" / "revops-call-notes-to-crm" / "scripts"
 ROWAN = {"name": "Rowan Pell", "email": "rowan.pell@tinmarsh.example"}
 GRETA = {"name": "Greta Sandvik", "email": "greta.sandvik@quillon.example"}
 

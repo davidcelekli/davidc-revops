@@ -1,0 +1,208 @@
+# Renewals
+
+As of 2026-12-01. Read-only: nothing was changed in any system and no one was contacted.
+
+Inputs: contracts (contracts.csv, 40 rows), signals (health_signals.csv, 654 rows), signals_long (signals_long.csv, 1962 rows), arr_movements (arr_movements.csv, 52 rows), usage (usage.csv, 654 rows), opportunities (opportunities.csv, 9 rows).
+
+Summary: 28 open contracts; 0 missed notice windows; 0 notices due in the next 14 days; 3 accounts needing action and 0 on the watch list; 0 renewal quotes over its uplift cap.
+
+## Missed notice windows
+
+None: no open contract has a notice deadline that has passed.
+
+## Notices due soon
+
+None in the next 14 days.
+
+## Accounts at risk
+
+Score from the health matrix, fitted to your profile (see the Health matrix section below and health_matrix.md): each signal on 0-100, weighted api_keys_active 56 (56.0%), commitment_burn 44 (44.0%) (weights used: recommended), over the signals each account has. Green 80+, Yellow 60-79, Red under 60 [pack default]. Listed: red, or a champion or sponsor who left or went quiet for more than 60 days [pack default].
+
+Calibration of the health matrix (120 days ahead, against churn, or a month's contraction of 20% or more of the account's ARR): the score with the start weights has AUC 0.98 (predicts), and with the recommended weights now in use AUC 1.00 (in-sample: it flatters them). Weights in proportion to each signal's AUC above a coin toss (0.5), only for signals that predict; signals that predict nothing, point the wrong way or do not fit the stated profile get 0; current-only signals (champion) and signals with too small a sample of their own keep their start weight. These are in-sample: check them on a later period before trusting them. api_keys_active alone (AUC 1.00) does as well as the whole score (AUC 0.98): the simpler rule is the better tool. The pack's back-test of the built-in signals alone: tested: does not separate (renewals_summary.json, health.backtest).
+
+Needing action (3): of the listed accounts, those that are red or yellow, lost a champion or sponsor, or show two kinds of signal (a quiet champion plus a single signal scoring under 60); soonest renewal first. Notice window, read as the vendor: while it is open the customer can still give notice, so the save work is most urgent there; once it has passed, an auto-renewing contract renews unless its own terms say otherwise.
+
+| Account | Score | Band | Reasons | Renewal | Bucket | Notice window | Annual value |
+|---|---|---|---|---|---|---|---|
+| Halloway | 37.6 | Red | health 37.6 (red) | 2027-03-01 | T-90 | open until 2026-12-31 (30 days) | $12,000 |
+| Marchetti | 41.6 | Red | health 41.6 (red) | 2027-03-01 | T-90 | open until 2026-12-31 (30 days) | $13,000 |
+| Pellow | 44.6 | Red | health 44.6 (red) | 2027-03-01 | T-90 | open until 2026-12-31 (30 days) | $14,000 |
+
+12 scored account(s) have no open contract, so they are left out of this list: Abbotsley, Brantham, Catterick, Dalby, Rendle, Saltmarsh, Tamsin Labs, Ulverby, ....
+
+## Renewal calendar
+
+Renewals by bucket (open contracts, plus Past renewal: past the renewal date with no renewal recorded) [pack default T-30/T-60/T-90]: T-30 0, T-60 0, T-90 3, Later 25, Past renewal 0. Renewed and ended contracts (12) are under Past renewals below.
+Notice deadline = renewal date - notice days, for calendar-day notice ("computed"). Business-day notice gets no date: count it with the contract's own calendar. "not found" means a source was read and holds no value; "not assessed" means no deadline could be worked out, and its reason follows it, such as conflicting values (listed under Data notes), an unreadable notice period or no renewal date.
+
+| Renewal | Days | Bucket | Account | Contract | Owner | Auto-renew | Notice deadline | Annual value | Check |
+|---|---|---|---|---|---|---|---|---|---|
+| 2027-03-01 | 90 | T-90 | Halloway | HM-2001 | Ana Ruiz | yes | 2026-12-31 | $12,000 | - |
+| 2027-03-01 | 90 | T-90 | Marchetti | HM-2002 | Ben Okoro | yes | 2026-12-31 | $13,000 | - |
+| 2027-03-01 | 90 | T-90 | Pellow | HM-2003 | Chloe Park | yes | 2026-12-31 | $14,000 | - |
+| 2027-06-01 | 182 | Later | Alnmouth | HM-2038 | Ben Okoro | yes | 2027-04-02 | $14,000 | - |
+| 2027-06-01 | 182 | Later | Bewdley | HM-2039 | Chloe Park | yes | 2027-04-02 | $15,000 | - |
+| 2027-06-01 | 182 | Later | Cromer | HM-2040 | Dev Mehta | yes | 2027-04-02 | $16,000 | - |
+| 2027-06-01 | 182 | Later | Eskdale | HM-2017 | Ana Ruiz | yes | 2027-04-02 | $14,000 | - |
+| 2027-06-01 | 182 | Later | Felsham | HM-2018 | Ben Okoro | yes | 2027-04-02 | $15,000 | - |
+| 2027-06-01 | 182 | Later | Gisburn | HM-2019 | Chloe Park | yes | 2027-04-02 | $16,000 | - |
+| 2027-06-01 | 182 | Later | Hexby | HM-2020 | Dev Mehta | yes | 2027-04-02 | $17,000 | - |
+| 2027-06-01 | 182 | Later | Ilsington | HM-2021 | Ana Ruiz | yes | 2027-04-02 | $18,000 | - |
+| 2027-06-01 | 182 | Later | Jevington | HM-2022 | Ben Okoro | yes | 2027-04-02 | $12,000 | - |
+| 2027-06-01 | 182 | Later | Kirkham | HM-2023 | Chloe Park | yes | 2027-04-02 | $13,000 | - |
+| 2027-06-01 | 182 | Later | Langtoft | HM-2024 | Dev Mehta | yes | 2027-04-02 | $14,000 | - |
+| 2027-06-01 | 182 | Later | Mawgan | HM-2025 | Ana Ruiz | yes | 2027-04-02 | $15,000 | - |
+| 2027-06-01 | 182 | Later | Nettleham | HM-2026 | Ben Okoro | yes | 2027-04-02 | $16,000 | - |
+| 2027-06-01 | 182 | Later | Orleton | HM-2027 | Chloe Park | yes | 2027-04-02 | $17,000 | - |
+| 2027-06-01 | 182 | Later | Pentney | HM-2028 | Dev Mehta | yes | 2027-04-02 | $18,000 | - |
+| 2027-06-01 | 182 | Later | Quarrel Digital | HM-2004 | Dev Mehta | yes | 2027-04-02 | $15,000 | - |
+| 2027-06-01 | 182 | Later | Quidhampton | HM-2029 | Ana Ruiz | yes | 2027-04-02 | $12,000 | - |
+| 2027-06-01 | 182 | Later | Rillaton | HM-2030 | Ben Okoro | yes | 2027-04-02 | $13,000 | - |
+| 2027-06-01 | 182 | Later | Stalham | HM-2031 | Chloe Park | yes | 2027-04-02 | $14,000 | - |
+| 2027-06-01 | 182 | Later | Tibberton | HM-2032 | Dev Mehta | yes | 2027-04-02 | $15,000 | - |
+| 2027-06-01 | 182 | Later | Ugthorpe | HM-2033 | Ana Ruiz | yes | 2027-04-02 | $16,000 | - |
+| 2027-06-01 | 182 | Later | Vowchurch | HM-2034 | Ben Okoro | yes | 2027-04-02 | $17,000 | - |
+| 2027-06-01 | 182 | Later | Wetwang | HM-2035 | Chloe Park | yes | 2027-04-02 | $18,000 | - |
+| 2027-06-01 | 182 | Later | Yarpole | HM-2036 | Dev Mehta | yes | 2027-04-02 | $12,000 | - |
+| 2027-06-01 | 182 | Later | Zeals | HM-2037 | Ana Ruiz | yes | 2027-04-02 | $13,000 | - |
+
+## Auto-renew traps
+
+Auto-renewing open contracts whose notice deadline has passed (Missed window) or falls within 30 days (Deadline close) [pack default window]. With no notice basis, the calendar-day date is the latest possible one; if a business-day reading (notice days x 7/5, rounded up, holidays ignored) falls in the window or has passed, it is At risk if business days; a stated business-day notice is checked the same way, with no calendar date. A notice only works if it follows the contract's own notice terms (who, how, where).
+
+| Trap | Account | Contract | Notice deadline | Renewal | Annual value | What |
+|---|---|---|---|---|---|---|
+| Deadline close | Halloway | HM-2001 | 2026-12-31 | 2027-03-01 | $12,000 | notice is due in 30 days |
+| Deadline close | Marchetti | HM-2002 | 2026-12-31 | 2027-03-01 | $13,000 | notice is due in 30 days |
+| Deadline close | Pellow | HM-2003 | 2026-12-31 | 2027-03-01 | $14,000 | notice is due in 30 days |
+
+## Uplift
+
+No contract has both a planned renewal price and an uplift cap or escalator to compare.
+
+Not compared: not assessed: planned renewal price (28).
+
+ARR at stake by bucket (annual value of open contracts and of those past their renewal date with no renewal recorded; each currency on its own):
+
+| Bucket | Currency | Contracts | Annual value | Cap allows | Planned (contracts) |
+|---|---|---|---|---|---|
+| T-90 | USD | 3 | 39,000 | 0 | 0 (0) |
+| Later | USD | 25 | 375,000 | 0 | 0 (0) |
+
+## Usage commitments
+
+Burn ratio = (consumed / committed) / (days elapsed / days in term); above 1 the commitment runs out before the term ends. Early renewal: ratio 1.2 or more, or a run-out date (at the last 3 months' pace) before the renewal; Slow burn: 0.8 or less [pack default thresholds; formula from the commitment-burn-rate working definition]. Pay-as-you-go accounts have no commitment to burn.
+
+| Flag | Account | Contract | Renewal | Commitment | Used | Term elapsed | Burn ratio | Runs out | What |
+|---|---|---|---|---|---|---|---|---|---|
+| Early renewal | Orleton | HM-2027 | 2027-06-01 | $34,000 | 78.6% | 75.1% | 1.05 | 2027-04-25 | burn ratio 1.05; at the last 3 months' pace the commitment runs out 2027-04-25, 37 days before the renewal: open an early renewal with a bigger commitment before it runs out |
+| Slow burn | Halloway | HM-2001 | 2027-03-01 | $24,000 | 18.8% | 85.9% | 0.22 | 2033-05-24 | burn ratio 0.22: about 78% of the commitment may go unused; plan adoption now, the renewal may shrink (check rollover terms) |
+| Slow burn | Marchetti | HM-2002 | 2027-03-01 | $26,000 | 18.7% | 85.9% | 0.22 | 2033-05-24 | burn ratio 0.22: about 78% of the commitment may go unused; plan adoption now, the renewal may shrink (check rollover terms) |
+| Slow burn | Pellow | HM-2003 | 2027-03-01 | $28,000 | 18.8% | 85.9% | 0.22 | 2033-05-23 | burn ratio 0.22: about 78% of the commitment may go unused; plan adoption now, the renewal may shrink (check rollover terms) |
+| On pace | Alnmouth | HM-2038 | 2027-06-01 | $28,000 | 76.5% | 75.1% | 1.02 | 2027-05-16 | burn ratio 1.02 |
+| On pace | Bewdley | HM-2039 | 2027-06-01 | $30,000 | 76.3% | 75.1% | 1.02 | 2027-05-23 | burn ratio 1.02 |
+| On pace | Cromer | HM-2040 | 2027-06-01 | $32,000 | 76.9% | 75.1% | 1.02 | 2027-05-14 | burn ratio 1.02 |
+| On pace | Eskdale | HM-2017 | 2027-06-01 | $28,000 | 76.7% | 75.1% | 1.02 | 2027-05-11 | burn ratio 1.02 |
+| On pace | Felsham | HM-2018 | 2027-06-01 | $30,000 | 77.6% | 75.1% | 1.03 | 2027-05-03 | burn ratio 1.03 |
+| On pace | Gisburn | HM-2019 | 2027-06-01 | $32,000 | 77.4% | 75.1% | 1.03 | 2027-05-12 | burn ratio 1.03 |
+| On pace | Hexby | HM-2020 | 2027-06-01 | $34,000 | 76.4% | 75.1% | 1.02 | 2027-05-20 | burn ratio 1.02 |
+| On pace | Ilsington | HM-2021 | 2027-06-01 | $36,000 | 77.9% | 75.1% | 1.04 | 2027-05-14 | burn ratio 1.04 |
+| On pace | Jevington | HM-2022 | 2027-06-01 | $24,000 | 76.7% | 75.1% | 1.02 | 2027-05-15 | burn ratio 1.02 |
+| On pace | Kirkham | HM-2023 | 2027-06-01 | $26,000 | 76.8% | 75.1% | 1.02 | 2027-05-17 | burn ratio 1.02 |
+| On pace | Langtoft | HM-2024 | 2027-06-01 | $28,000 | 76.3% | 75.1% | 1.02 | 2027-05-17 | burn ratio 1.02 |
+| On pace | Mawgan | HM-2025 | 2027-06-01 | $30,000 | 76.4% | 75.1% | 1.02 | 2027-05-16 | burn ratio 1.02 |
+| On pace | Nettleham | HM-2026 | 2027-06-01 | $32,000 | 78.0% | 75.1% | 1.04 | 2027-05-07 | burn ratio 1.04 |
+| On pace | Pentney | HM-2028 | 2027-06-01 | $36,000 | 76.4% | 75.1% | 1.02 | 2027-05-10 | burn ratio 1.02 |
+| On pace | Quarrel Digital | HM-2004 | 2027-06-01 | $30,000 | 76.6% | 75.1% | 1.02 | 2027-05-12 | burn ratio 1.02 |
+| On pace | Quidhampton | HM-2029 | 2027-06-01 | $24,000 | 76.7% | 75.1% | 1.02 | 2027-05-20 | burn ratio 1.02 |
+| On pace | Rillaton | HM-2030 | 2027-06-01 | $26,000 | 77.3% | 75.1% | 1.03 | 2027-05-09 | burn ratio 1.03 |
+| On pace | Stalham | HM-2031 | 2027-06-01 | $28,000 | 76.6% | 75.1% | 1.02 | 2027-05-15 | burn ratio 1.02 |
+| On pace | Tibberton | HM-2032 | 2027-06-01 | $30,000 | 76.7% | 75.1% | 1.02 | 2027-05-13 | burn ratio 1.02 |
+| On pace | Ugthorpe | HM-2033 | 2027-06-01 | $32,000 | 77.1% | 75.1% | 1.03 | 2027-05-11 | burn ratio 1.03 |
+| On pace | Vowchurch | HM-2034 | 2027-06-01 | $34,000 | 77.1% | 75.1% | 1.03 | 2027-05-10 | burn ratio 1.03 |
+| On pace | Wetwang | HM-2035 | 2027-06-01 | $36,000 | 76.4% | 75.1% | 1.02 | 2027-05-16 | burn ratio 1.02 |
+| On pace | Yarpole | HM-2036 | 2027-06-01 | $24,000 | 76.4% | 75.1% | 1.02 | 2027-05-18 | burn ratio 1.02 |
+| On pace | Zeals | HM-2037 | 2027-06-01 | $26,000 | 77.8% | 75.1% | 1.04 | 2027-05-06 | burn ratio 1.04 |
+
+## Retention
+
+GRR = (starting - contraction - churn) / starting; NRR = (starting + expansion - contraction - churn) / starting, counting only accounts that held ARR at the period start (accounts new in the period are outside both). Dividing the period totals by the same start gives a bridge figure, which can differ; it is in retention.csv as bridge_nrr_pct / bridge_grr_pct. Logo churn counts accounts that went to zero; revenue churn is churned ARR / starting ARR. The 95% interval is for logo churn, a share of accounts; GRR and NRR are ratios of money and have none.
+
+Amounts in USD.
+
+| Quarter | Starting | NRR | GRR | Logo churn | Revenue churn | Status |
+|---|---|---|---|---|---|---|
+| 2025-Q3 | $595,000 | 100.0% | 100.0% | 0 of 40 (0.0%, 95% CI 0.0%-8.8%) | 0.0% | ok |
+| 2025-Q4 | $595,000 | 100.0% | 100.0% | 0 of 40 (0.0%, 95% CI 0.0%-8.8%) | 0.0% | ok |
+| 2026-Q1 | $595,000 | 100.0% | 100.0% | 0 of 40 (0.0%, 95% CI 0.0%-8.8%) | 0.0% | ok |
+| 2026-Q2 | $595,000 | 83.4% | 83.4% | 6 of 40 (15.0%, 95% CI 7.1%-29.1%) | 16.6% | ok |
+| 2026-Q3 | $496,000 | 83.5% | 83.5% | 6 of 34 (17.6%, 95% CI 8.3%-33.5%) | 16.5% | ok |
+
+By start cohort (latest quarter each):
+
+| Cohort | Quarter | Starting | NRR | GRR | Logos left | Status |
+|---|---|---|---|---|---|---|
+| before 2025-06 | 2026-Q3 | $595,000 | 69.6% | 69.6% | 12 of 40 | ok |
+
+Monthly figures and every cohort quarter are in retention.csv.
+
+- the movements state no currency: amounts are read in USD, the currency of their accounts' contracts
+- 2025-Q2 is only partly in the file (1 of 3 months), so it has no quarter row, and no cohort row ends in it
+
+## Past renewals
+
+Renewed or ended contracts, for the record; nothing here needs a notice.
+
+| Renewal | Account | Contract | Status | Auto-renew | Annual value |
+|---|---|---|---|---|---|
+| 2027-06-01 | Abbotsley | HM-2013 | ended (status column: Cancelled) | yes | $17,000 |
+| 2027-06-01 | Brantham | HM-2014 | ended (status column: Cancelled) | yes | $18,000 |
+| 2027-06-01 | Catterick | HM-2015 | ended (status column: Cancelled) | yes | $12,000 |
+| 2027-06-01 | Dalby | HM-2016 | ended (status column: Cancelled) | yes | $13,000 |
+| 2027-06-01 | Rendle | HM-2005 | ended (status column: Cancelled) | yes | $16,000 |
+| 2027-06-01 | Saltmarsh | HM-2006 | ended (status column: Cancelled) | yes | $17,000 |
+| 2027-06-01 | Tamsin Labs | HM-2007 | ended (status column: Cancelled) | yes | $18,000 |
+| 2027-06-01 | Ulverby | HM-2008 | ended (status column: Cancelled) | yes | $12,000 |
+| 2027-06-01 | Vosper | HM-2009 | ended (status column: Cancelled) | yes | $13,000 |
+| 2027-06-01 | Wainfleet | HM-2010 | ended (status column: Cancelled) | yes | $14,000 |
+| 2027-06-01 | Yelland | HM-2011 | ended (status column: Cancelled) | yes | $15,000 |
+| 2027-06-01 | Zennor | HM-2012 | ended (status column: Cancelled) | yes | $16,000 |
+
+## Health matrix
+
+Fitted to your profile (pricing usage, motion sales-led, segment mid-market, product api); weights used: recommended. The at-risk list above uses this score. In the score: api_keys_active 56.0%, commitment_burn 44.0%. Full matrix: health_matrix.md.
+
+- mismatch: Seat utilisation (seats used / bought) is scored, but it does not fit this business (pricing usage); it is left out of the score
+- missing: Products or modules in use fits this business (stated profile) but is not in your data: add it as a long-format signal (products_used)
+- predicts nothing: usage predicts nothing on this history (AUC 0.50, inside the coin-toss band 0.3-0.7 for this sample): drop it or rework it
+- predicts nothing: seat_utilisation predicts nothing on this history (AUC 0.63, inside the coin-toss band 0.3-0.7 for this sample): drop it or rework it
+- predicts nothing: support predicts nothing on this history (AUC 0.62, inside the coin-toss band 0.3-0.7 for this sample): drop it or rework it
+- predicts nothing: nps predicts nothing on this history (AUC 0.55, inside the coin-toss band 0.3-0.7 for this sample): drop it or rework it
+- predicts nothing: late_payment predicts nothing on this history (AUC 0.50, inside the coin-toss band 0.3-0.7 for this sample): drop it or rework it
+- predicts nothing: integrations_live predicts nothing on this history (AUC 0.50, inside the coin-toss band 0.3-0.7 for this sample): drop it or rework it
+- predicts nothing: support_by_tier predicts nothing on this history (AUC 0.57, inside the coin-toss band 0.3-0.7 for this sample): drop it or rework it
+- predicts nothing: webinars_attended predicts nothing on this history (AUC 0.40, inside the coin-toss band 0.3-0.7 for this sample): drop it or rework it
+
+Calibration of the health matrix (120 days ahead, against churn, or a month's contraction of 20% or more of the account's ARR): the score with the start weights has AUC 0.98 (predicts), and with the recommended weights now in use AUC 1.00 (in-sample: it flatters them). Weights in proportion to each signal's AUC above a coin toss (0.5), only for signals that predict; signals that predict nothing, point the wrong way or do not fit the stated profile get 0; current-only signals (champion) and signals with too small a sample of their own keep their start weight. These are in-sample: check them on a later period before trusting them. api_keys_active alone (AUC 1.00) does as well as the whole score (AUC 0.98): the simpler rule is the better tool.
+
+## Renewal opportunities and expansion ownership
+
+Renewals due in the next 180 days need a renewal opportunity created at least 120 days before the renewal date [pack default from the operator's T-120; no benchmark exists]; self-serve and pay-as-you-go contracts renew in billing and are not checked.
+
+| Contract | Account | Renewal | Days | Opportunity | Lead days | Flag |
+|---|---|---|---|---|---|---|
+| HM-2001 | Halloway | 2027-03-01 | 90 | R-1 | 101 | Created late |
+| HM-2003 | Pellow | 2027-03-01 | 90 |  |  | No renewal opportunity |
+
+Won new business with no renewal opportunity created within 1 day of close (last 12 months): D-9 (Pellow, renewal opportunity created nowhere: create it automatically at close).
+
+Expansion ownership (5 open expansion opportunities; no written rule given, so only a missing owner role or mixed roles within a segment are flagged: there is no single right owner):
+
+| Opportunity | Account | Segment | Owner | Role | Flag | What |
+|---|---|---|---|---|---|---|
+| X-3 | Eskdale | Mid-market | Ben Okoro | AE | Mixed owners | Mid-market expansion is owned by 2 CSM, 1 AE: decide one lane and write it down |
+| X-4 | Felsham | Mid-market | Dev Mehta |  | No owner role | no owner role: say whether CS, account management or sales owns it, and write the lane down |
+
+## Data notes
+
+Nothing to note.

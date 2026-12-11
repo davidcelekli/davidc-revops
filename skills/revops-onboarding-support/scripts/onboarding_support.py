@@ -533,7 +533,7 @@ def share(a, b):
 
 # ---------------------------------------------------------------- metric definitions (cited in every finding)
 
-WIKI = "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/"
+WIKI = "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/"
 METRICS = {
     "time_to_provision": ("Time to provision", "business days from the later of closed won and contract start to "
                           "the provisioning-complete date (0 when provisioned on or before it)",

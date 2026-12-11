@@ -190,12 +190,12 @@ caveat, commitment burn hand-offs, and reconciliation gaps for finance.
 
 ## Grounded in
 
-- Billing and collections: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/billing-collections.md
-- Finance and revenue recognition: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/finance-revenue-recognition.md
-- Days sales outstanding: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/days-sales-outstanding.md
-- Unbilled usage rate: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/unbilled-usage-rate.md
-- Bookings, billings and revenue: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/bookings-billings-revenue.md
-- Remaining performance obligations: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/remaining-performance-obligations.md
+- Billing and collections: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/billing-collections.md
+- Finance and revenue recognition: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/finance-revenue-recognition.md
+- Days sales outstanding: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/days-sales-outstanding.md
+- Unbilled usage rate: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/unbilled-usage-rate.md
+- Bookings, billings and revenue: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/bookings-billings-revenue.md
+- Remaining performance obligations: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/remaining-performance-obligations.md
 
 ## References
 

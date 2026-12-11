@@ -1,6 +1,6 @@
 {
  "id": "PF-05-required-coverage-from-history",
- "skill": "revops-pipeline-forecast",
+ "skill": "revops-pipeline-health-forecast",
  "title": "Two past quarters in which half of the week-3 pipeline closed won",
  "command": "{py} {skill}/scripts/pipeline_forecast.py --opportunities {input}/opportunities.csv --targets {input}/targets.csv --as-of 2026-11-30 --out {out} --snapshots {input}/snapshots.csv"
 }

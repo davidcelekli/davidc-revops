@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the made-up sample for revops-claim-check. Everything is invented.
+"""Generate the made-up sample for revops-board-deck-check. Everything is invented.
 
 A small seller's 2026 deal file, targets, retention and a forecast output, plus a QBR draft written from
 them with planted problems, the claims an agent would write for it, and planted.json (what the checker
@@ -15,7 +15,10 @@ must find). Planted:
     the trailing 12 months; it also conflicts with the 105% stated under the other name ("NRR");
   - a year-to-date table whose Total row does not foot, next to a segment table that foots only within
     rounding (a decoy);
-  - one number nobody claimed, and a line addressed to automated reviewers.
+  - one number nobody claimed, and a line addressed to automated reviewers;
+  - board metrics: LTV:CAC stated with no churn basis anywhere (PARTIAL: LTV needs a stated churn basis);
+    decoys that stay TRUE: runway as cash / monthly net burn ($8.0M / $400K = 20 months), the cash figure, and
+    an LTV whose file states its churn basis.
 commentary.json is sample commentary for build_pack.py (placeholders only, no typed numbers).
 
 Writes only sample-data/claim-check/ (standard library only; deterministic: same seed, same files).
@@ -128,6 +131,10 @@ Open pipeline closing in Q4 is $3.9M. 6 deals slipped from Q4 into 2027-Q1.
 
 Net revenue retention was 105% in Q4 and gross revenue retention 91%. On Q4 alone, net retention was 101.3%.
 Customer NPS rose to 52.
+
+## Efficiency
+
+Cash runway is 20 months on $8.0M of cash. LTV:CAC is 3.4x, and LTV per customer is $102k.
 """
 
 WON = {"status": "won"}
@@ -135,6 +142,7 @@ WON = {"status": "won"}
 
 def claims():
     deals = lambda **kw: {"file": "deals.csv", "period_column": "close_date", **kw}  # noqa: E731
+    fin = lambda **kw: {"file": "finance.csv", "period_column": "quarter", **kw}  # noqa: E731
     bookings = deals(filter=WON, measure="amount", agg="sum")
     rate = deals(agg="ratio", numerator={"filter": WON, "agg": "count"},
                  denominator={"filter": {"status": ["won", "lost"]}, "agg": "count"})
@@ -188,6 +196,14 @@ def claims():
           "measure": "nrr_pct", "agg": "value"}),
         ("nps", "Customer NPS rose to 52", "nps", "52", "2026-Q4",
          {"file": "nps.csv", "period_column": "quarter", "measure": "nps", "agg": "value"}),
+        ("runway", "Cash runway is 20 months on $8.0M of cash", "runway", "20", "2026-Q4",
+         {"agg": "ratio", "numerator": fin(measure="cash", agg="value"),
+          "denominator": fin(measure="monthly_net_burn", agg="value")}),
+        ("cash", "Cash runway is 20 months on $8.0M of cash", "cash", "$8.0M", "2026-Q4",
+         fin(measure="cash", agg="value")),
+        ("ltv_cac", "LTV:CAC is 3.4x", "LTV:CAC", "3.4x", "2026-Q4", fin(measure="ltv_cac", agg="value")),
+        ("ltv", "LTV per customer is $102k", "LTV", "$102k", "2026-Q4",
+         {"file": "unit_economics.csv", "period_column": "quarter", "measure": "ltv", "agg": "value"}),
     ]
     out = []
     for item in c:
@@ -211,9 +227,11 @@ PLANTED = {
         "seg_startups": "TRUE", "seg_total": "TRUE", "ytd_q1": "TRUE", "ytd_q2": "TRUE", "ytd_q3": "TRUE",
         "ytd_q4": "TRUE", "ytd_total": "FALSE", "win_rate_q4": "TRUE", "win_rate_q3": "FALSE",
         "new_logos_q4": "PARTIAL", "avg_deal": "UNVERIFIED", "pipeline_section": "FALSE", "nrr": "TRUE",
-        "grr": "TRUE", "nrr_quarter": "PARTIAL", "nps": "UNVERIFIED"},
+        "grr": "TRUE", "nrr_quarter": "PARTIAL", "nps": "UNVERIFIED", "runway": "TRUE", "cash": "TRUE",
+        "ltv_cac": "PARTIAL", "ltv": "TRUE"},
     "decoys_true": ["summary_bookings", "bookings_q4", "bookings_q4_exact", "summary_attainment", "win_rate_q4",
-                    "nrr", "seg_total"],
+                    "nrr", "seg_total", "runway", "cash", "ltv"],
+    "basis_partial": ["ltv_cac"],
     "matched_period": {"new_logos_q4": "2026-Q3", "best_case": "2026-Q4"},
     "quote_not_found": ["avg_deal"],
     "footing_fails": ["claim ytd_total", "table 2"],
@@ -277,6 +295,12 @@ def main():
         {"quarter": "2026-Q3", "window": "trailing 12 months", "nrr_pct": 102.1, "grr_pct": 90.4},
         {"quarter": "2026-Q4", "window": "trailing 12 months", "nrr_pct": 104.6, "grr_pct": 91.2},
         {"quarter": "2026-Q4", "window": "quarter", "nrr_pct": 101.3, "grr_pct": 97.8}])
+    write_csv(os.path.join(a.out, "finance.csv"), [   # cash at quarter end and average monthly net burn
+        {"quarter": "2026-Q3", "cash": 9300000, "monthly_net_burn": 430000, "ltv_cac": 3.1},
+        {"quarter": "2026-Q4", "cash": 8000000, "monthly_net_burn": 400000, "ltv_cac": 3.4}])
+    write_csv(os.path.join(a.out, "unit_economics.csv"), [
+        {"quarter": "2026-Q4", "basis": "logo churn 1.5% a month over the trailing 12 months; gross-margin LTV",
+         "ltv": 102000}])
     files = {
         "forecast.json": {"as_of": "2026-11-30",
                           "current": {"period": "2026-Q4", "commit": 2610000, "best_case": 3050000}},

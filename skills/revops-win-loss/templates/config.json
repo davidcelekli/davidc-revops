@@ -1,0 +1,82 @@
+{
+  "fiscal_year_start_month": 1,
+  "history_quarters": 4,
+  "win_rate_basis": "broad",
+  "small_sample_n": 30,
+  "alpha": 0.05,
+  "lost_stage_words": [
+    "dead",
+    "cancelled",
+    "canceled",
+    "not won",
+    "won't pursue",
+    "abandoned"
+  ],
+  "excluded_stage_words": [
+    "duplicate",
+    "junk",
+    "spam",
+    "invalid"
+  ],
+  "unqualified_stage_words": [
+    "unqualified",
+    "disqualified"
+  ],
+  "acceptance_stage": null,
+  "stage_order": [
+    "Discovery",
+    "Qualified",
+    "Proposal",
+    "Negotiation"
+  ],
+  "pricing_model": null,
+  "catch_all_flag": 0.2,
+  "outcome_flag": 0.25,
+  "concentration_flag": 0.7,
+  "detail_required_above": 25000,
+  "detail_missing_flag": 0.2,
+  "stage_fit": {
+    "Price": "Proposal",
+    "Terms and procurement": "Negotiation"
+  },
+  "stage_mismatch_flag": 0.1,
+  "reason_map": {},
+  "outcome_categories": [
+    "Competitor",
+    "Went dark"
+  ],
+  "catch_all_categories": [
+    "Catch-all"
+  ],
+  "min_quality_losses": 30,
+  "competitor_min_n": 10,
+  "report_min_closed": 100,
+  "competitor_fill_ratio": 2.0,
+  "fill_min_n": 10,
+  "no_competitor_words": [
+    "none",
+    "no competitor",
+    "n/a",
+    "na",
+    "-",
+    "no",
+    "nobody"
+  ],
+  "unnamed_competitor_words": [
+    "other",
+    "unknown",
+    "multiple",
+    "various",
+    "tbd"
+  ],
+  "trend_min_losses": 30,
+  "shift_min_points": 0.1,
+  "win_reason_missing_flag": 0.2,
+  "battlecard_max_age_days": 180,
+  "battlecard_recent_quarters": 2,
+  "battlecard_drop_points": 0.1,
+  "battlecard_min_deals": 5,
+  "interview_min": 25,
+  "truth_rate_flag": 0.5,
+  "truth_min_n": 10
+}

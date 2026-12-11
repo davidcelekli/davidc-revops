@@ -30,15 +30,15 @@
       ],
       "failure_mode": "pipeline-credit-disputed",
       "wiki": [
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/pipeline-credit-disputed.md",
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/sourced-pipeline-share.md"
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/pipeline-credit-disputed.md",
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/sourced-pipeline-share.md"
       ]
     },
     {
       "id": "payback-over-target:smb",
       "severity": "high",
-      "check": "CAC payback by segment",
-      "metric": "CAC payback (months) = S&M lagged one quarter / (new-customer ARR x gross margin) x 12",
+      "check": "CAC payback (new-customer ARR) by segment",
+      "metric": "CAC payback (new-customer ARR, months) = S&M lagged one quarter / (new-customer ARR x gross margin) x 12",
       "definition": "Trailing four complete quarters; S&M carries the segment in the spend file; gross-profit basis.",
       "value": "17.0 months (28 new customers, $291,400 new ARR, $322,001 S&M)",
       "threshold": "under 12 months",
@@ -51,8 +51,8 @@
       ],
       "failure_mode": "",
       "wiki": [
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/cac-payback-period.md",
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/marketing.md"
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/cac-payback-period.md",
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/marketing.md"
       ]
     },
     {
@@ -73,7 +73,7 @@
       ],
       "failure_mode": "pipeline-credit-disputed",
       "wiki": [
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/pipeline-credit-disputed.md"
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/pipeline-credit-disputed.md"
       ]
     },
     {
@@ -153,8 +153,8 @@
       ],
       "failure_mode": "marketing-measured-on-lead-volume",
       "wiki": [
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/marketing-measured-on-lead-volume.md",
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/marketing.md"
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/marketing-measured-on-lead-volume.md",
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/marketing.md"
       ]
     },
     {
@@ -179,8 +179,8 @@
       ],
       "failure_mode": "marketing-measured-on-lead-volume",
       "wiki": [
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/mql-acceptance-rate.md",
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/marketing-measured-on-lead-volume.md"
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/mql-acceptance-rate.md",
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/marketing-measured-on-lead-volume.md"
       ]
     },
     {
@@ -204,8 +204,8 @@
       ],
       "failure_mode": "marketing-measured-on-lead-volume",
       "wiki": [
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/mql-acceptance-rate.md",
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/marketing-measured-on-lead-volume.md"
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/mql-acceptance-rate.md",
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/marketing-measured-on-lead-volume.md"
       ]
     },
     {
@@ -228,7 +228,7 @@
       ],
       "failure_mode": "self-serve-and-sales-split",
       "wiki": [
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/self-serve-and-sales-split.md"
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/self-serve-and-sales-split.md"
       ]
     },
     {
@@ -300,8 +300,8 @@
       ],
       "failure_mode": "self-serve-and-sales-split",
       "wiki": [
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/pqa-to-opportunity-rate.md",
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/self-serve-and-sales-split.md"
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/pqa-to-opportunity-rate.md",
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/self-serve-and-sales-split.md"
       ]
     },
     {
@@ -326,8 +326,8 @@
       ],
       "failure_mode": "stale-scoring-model",
       "wiki": [
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/mql-acceptance-rate.md",
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-scoring-model.md"
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/mql-acceptance-rate.md",
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-scoring-model.md"
       ]
     },
     {
@@ -349,7 +349,7 @@
       ],
       "failure_mode": "stale-scoring-model",
       "wiki": [
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-scoring-model.md"
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-scoring-model.md"
       ]
     },
     {
@@ -374,7 +374,7 @@
       ],
       "failure_mode": "pipeline-credit-disputed",
       "wiki": [
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/pipeline-credit-disputed.md"
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/pipeline-credit-disputed.md"
       ]
     },
     {
@@ -415,8 +415,8 @@
       ],
       "failure_mode": "pipeline-credit-disputed",
       "wiki": [
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/pipeline-credit-disputed.md",
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/marketing.md"
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/pipeline-credit-disputed.md",
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/marketing.md"
       ]
     },
     {
@@ -440,7 +440,7 @@
       ],
       "failure_mode": "marketing-measured-on-lead-volume",
       "wiki": [
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/marketing-measured-on-lead-volume.md"
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/marketing-measured-on-lead-volume.md"
       ]
     },
     {
@@ -460,7 +460,7 @@
       ],
       "failure_mode": "",
       "wiki": [
-        "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/marketing.md"
+        "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/marketing.md"
       ]
     }
   ],

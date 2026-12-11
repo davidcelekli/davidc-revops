@@ -283,7 +283,7 @@ def extras(ch, key):
         out.append("data audit: no summary")
     try:
         risks = ch.file("pipeline/deal_risks.csv")
-        mine = planted.get("revops-pipeline-forecast", set())
+        mine = planted.get("revops-pipeline-health-forecast", set())
         out.append(f"pipeline deal risks: {len(risks)} deals, {sum(r['opportunity_id'] in mine for r in risks)} of "
                    "them planted")
     except Exception:

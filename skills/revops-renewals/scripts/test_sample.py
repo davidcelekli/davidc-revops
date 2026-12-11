@@ -27,7 +27,14 @@ ARGS = ["--contracts", os.path.join(SAMPLE, "contracts.csv"), "--doc-extract", o
         "--arr-movements", os.path.join(SAMPLE, "arr_movements.csv"),
         "--signals", os.path.join(SAMPLE, "health_signals.csv"), "--contacts", os.path.join(SAMPLE, "contacts.csv"),
         "--usage", os.path.join(SAMPLE, "usage.csv"), "--as-of", "2026-12-01"]
-OUTPUTS = ("report.md", "renewal_calendar.csv", "at_risk.csv", "uplift.csv", "retention.csv", "renewals_summary.json")
+OUTPUTS = ("report.md", "renewal_calendar.csv", "at_risk.csv", "uplift.csv", "retention.csv", "renewals_summary.json",
+           "health_matrix.json", "health_matrix.md")
+HM = os.path.join(SAMPLE, "health_matrix")
+HM_ARGS = ["--contracts", os.path.join(HM, "contracts.csv"), "--arr-movements", os.path.join(HM, "arr_movements.csv"),
+           "--signals", os.path.join(HM, "health_signals.csv"), "--signals-long", os.path.join(HM, "signals_long.csv"),
+           "--usage", os.path.join(HM, "usage.csv"), "--opportunities", os.path.join(HM, "opportunities.csv"),
+           "--profile", os.path.join(HM, "profile.json"), "--as-of", "2026-12-01"]
+HM_OUTPUTS = OUTPUTS + ("usage_burn.csv", "renewal_opportunities.csv", "expansion_ownership.csv")
 
 
 def run(*argv):
@@ -191,9 +198,73 @@ class Sample(unittest.TestCase):
         subprocess.run([sys.executable, "-B", GENERATOR, "--out", out], check=True, capture_output=True)
         cmp = filecmp.dircmp(SAMPLE, out)
         self.assertEqual((cmp.left_only, cmp.right_only, cmp.diff_files), ([], [], []))
+        hm = filecmp.dircmp(HM, os.path.join(out, "health_matrix"))
+        self.assertEqual((hm.left_only, hm.right_only, hm.diff_files), ([], [], []))
         for sub in sorted(os.listdir(os.path.join(SAMPLE, "doc_extract"))):
             a, b = (os.path.join(x, "doc_extract", sub, "fields.json") for x in (SAMPLE, out))
             self.assertTrue(filecmp.cmp(a, b, shallow=False), sub)
+
+
+    def test_pack_default_matrix_on_the_old_inputs(self):
+        with open(os.path.join(self.out, "health_matrix.json"), encoding="utf-8") as fh:
+            hm = json.load(fh)
+        self.assertEqual(hm["mode"], "pack default")
+        self.assertNotIn("health_matrix", self.s)     # summary and report keep their old shape
+        self.assertEqual(hm["profile"]["pricing"]["how"], "detected: commitments and seat columns")
+        self.assertEqual(hm["calibration"]["score"]["verdict"], "predicts")
+
+
+@unittest.skipUnless(os.path.isdir(os.path.join(SAMPLE, "health_matrix")), "matrix sample not alongside")
+class MatrixSample(unittest.TestCase):
+    """The usage-priced API book in sample-data/renewals/health_matrix: its planted findings and decoys."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp()
+        cls.out = os.path.join(cls.tmp, "out")
+        code, cls.res = run(*HM_ARGS, "--out", cls.out)
+        assert code == 0, cls.res
+        with open(os.path.join(cls.out, "renewals_summary.json"), encoding="utf-8") as fh:
+            cls.s = json.load(fh)
+        with open(os.path.join(cls.out, "health_matrix.json"), encoding="utf-8") as fh:
+            cls.hm = json.load(fh)
+        cls.cal = {r["signal"]: r for r in cls.hm["calibration"]["rows"]}
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp, ignore_errors=True)
+
+    def test_burn_and_api_keys_predict_logins_do_not(self):
+        self.assertEqual(self.cal["commitment_burn"]["verdict"], "predicts")
+        self.assertEqual(self.cal["api_keys_active"]["verdict"], "predicts")
+        self.assertEqual(self.cal["usage"]["verdict"], "predicts nothing")
+
+    def test_no_value_signal_and_mismatch_are_flagged(self):
+        f = self.s["health_matrix"]["flags"]
+        self.assertIn("webinars_attended", f["predicts nothing"])
+        self.assertEqual(f["mismatch"], ["seat_utilisation"])
+        self.assertEqual(self.s["health_matrix"]["weights"]["seat_utilisation"], 0)
+
+    def test_slow_burn_accounts_are_at_risk_and_the_on_pace_decoy_is_not(self):
+        self.assertEqual(self.s["health_matrix"]["weights_used"], "recommended")
+        self.assertEqual(self.s["at_risk_action"], ["Halloway", "Marchetti", "Pellow"])
+        self.assertNotIn("Quarrel Digital", self.s["at_risk"])
+
+    def test_opportunity_checks(self):
+        o = self.s["opportunities"]
+        self.assertEqual((o["renewal_missing"], o["renewal_late"], o["renewal_on_time"]),
+                         (["HM-2003"], ["HM-2001"], ["HM-2002"]))
+        self.assertEqual(o["not_created_at_close"], ["D-9"])
+        self.assertEqual((o["expansion_mixed_owner"], o["expansion_no_owner_role"]), (["X-3"], ["X-4"]))
+
+    def test_example_matches_a_fresh_run(self):
+        for name in HM_OUTPUTS:
+            with self.subTest(name=name):
+                self.assertTrue(filecmp.cmp(os.path.join(EXAMPLES, "health_matrix", name),
+                                            os.path.join(self.out, name), shallow=False),
+                                f"examples/renewals/health_matrix/{name} is stale: regenerate it (see SKILL.md)")
+                with open(os.path.join(self.out, name), encoding="utf-8") as fh:
+                    self.assertNotIn(ROOT, fh.read(), name)
 
 
 if __name__ == "__main__":

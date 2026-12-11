@@ -1,0 +1,389 @@
+deal_id,event,date,stage,segment
+D0001,legal_sent,2026-01-07,Negotiation,Mid-market
+D0001,signed,2026-01-15,Closed Won,Mid-market
+D0002,legal_sent,2025-08-20,Negotiation,Enterprise
+D0002,redline_round,2025-08-31,Negotiation,Enterprise
+D0002,redline_round,2025-09-11,Negotiation,Enterprise
+D0002,signed,2025-09-22,Closed Won,Enterprise
+D0002,security_review_requested,2025-09-17,Commit,Enterprise
+D0002,security_review_completed,2025-09-22,Commit,Enterprise
+D0003,legal_sent,2026-06-02,Negotiation,Enterprise
+D0003,redline_round,2026-06-08,Negotiation,Enterprise
+D0003,redline_round,2026-06-14,Negotiation,Enterprise
+D0003,redline_round,2026-06-20,Negotiation,Enterprise
+D0003,signed,2026-06-29,Closed Won,Enterprise
+D0003,security_review_requested,2026-06-17,Commit,Enterprise
+D0003,security_review_completed,2026-06-29,Commit,Enterprise
+D0004,legal_sent,2026-01-27,Negotiation,Mid-market
+D0004,signed,2026-02-10,Closed Won,Mid-market
+D0005,legal_sent,2025-06-04,Negotiation,Startups
+D0005,redline_round,2025-06-05,Negotiation,Startups
+D0005,signed,2025-06-07,Closed Won,Startups
+D0006,legal_sent,2026-03-12,Negotiation,Enterprise
+D0006,redline_round,2026-03-20,Negotiation,Enterprise
+D0006,signed,2026-03-29,Closed Won,Enterprise
+D0006,security_review_requested,2026-03-13,Proposal,Enterprise
+D0006,security_review_completed,2026-03-19,Proposal,Enterprise
+D0007,legal_sent,2026-08-11,Negotiation,Enterprise
+D0007,redline_round,2026-08-18,Negotiation,Enterprise
+D0007,redline_round,2026-08-25,Negotiation,Enterprise
+D0007,redline_round,2026-09-01,Negotiation,Enterprise
+D0007,signed,2026-09-08,Closed Won,Enterprise
+D0007,security_review_requested,2026-08-17,Proposal,Enterprise
+D0007,security_review_completed,2026-08-23,Proposal,Enterprise
+D0008,legal_sent,2025-08-06,Negotiation,Enterprise
+D0008,redline_round,2025-08-12,Negotiation,Enterprise
+D0008,signed,2025-08-18,Closed Won,Enterprise
+D0008,security_review_requested,2025-07-17,Demo,Enterprise
+D0008,security_review_completed,2025-08-03,Demo,Enterprise
+D0010,legal_sent,2026-01-31,Negotiation,Enterprise
+D0010,redline_round,2026-02-13,Negotiation,Enterprise
+D0010,signed,2026-02-26,Closed Won,Enterprise
+D0010,security_review_requested,2026-01-02,Negotiation,Enterprise
+D0010,security_review_completed,2026-01-23,Negotiation,Enterprise
+D0012,legal_sent,2025-08-08,Negotiation,Enterprise
+D0012,redline_round,2025-08-16,Negotiation,Enterprise
+D0012,signed,2025-08-25,Closed Won,Enterprise
+D0012,security_review_requested,2025-07-09,Negotiation,Enterprise
+D0012,security_review_completed,2025-07-25,Negotiation,Enterprise
+D0013,legal_sent,2025-04-12,Negotiation,Mid-market
+D0013,signed,2025-04-22,Closed Won,Mid-market
+D0016,legal_sent,2024-12-19,Negotiation,Enterprise
+D0016,redline_round,2024-12-28,Negotiation,Enterprise
+D0016,redline_round,2025-01-06,Negotiation,Enterprise
+D0016,signed,2025-01-15,Closed Won,Enterprise
+D0016,security_review_requested,2024-09-23,Discovery,Enterprise
+D0016,security_review_completed,2024-09-29,Discovery,Enterprise
+D0018,legal_sent,2026-08-04,Negotiation,Enterprise
+D0018,redline_round,2026-08-10,Negotiation,Enterprise
+D0018,redline_round,2026-08-16,Negotiation,Enterprise
+D0018,signed,2026-08-22,Closed Won,Enterprise
+D0018,security_review_requested,2026-05-23,Demo,Enterprise
+D0018,security_review_completed,2026-06-05,Demo,Enterprise
+D0020,legal_sent,2025-11-13,Negotiation,Startups
+D0020,redline_round,2025-11-14,Negotiation,Startups
+D0020,signed,2025-11-15,Closed Won,Startups
+D0021,legal_sent,2026-08-26,Negotiation,Mid-market
+D0021,signed,2026-09-04,Closed Won,Mid-market
+D0022,legal_sent,2025-05-27,Negotiation,Mid-market
+D0022,signed,2025-06-09,Closed Won,Mid-market
+D0023,legal_sent,2026-02-23,Negotiation,Enterprise
+D0023,redline_round,2026-02-28,Negotiation,Enterprise
+D0023,redline_round,2026-03-05,Negotiation,Enterprise
+D0023,signed,2026-03-12,Closed Won,Enterprise
+D0023,security_review_requested,2026-01-22,Discovery,Enterprise
+D0023,security_review_completed,2026-02-02,Discovery,Enterprise
+D0025,legal_sent,2025-09-02,Negotiation,Mid-market
+D0025,signed,2025-09-12,Closed Won,Mid-market
+D0026,legal_sent,2026-03-31,Negotiation,Startups
+D0026,redline_round,2026-04-02,Negotiation,Startups
+D0026,signed,2026-04-05,Closed Won,Startups
+D0028,legal_sent,2026-06-30,Negotiation,Enterprise
+D0028,redline_round,2026-07-07,Negotiation,Enterprise
+D0028,signed,2026-07-15,Closed Won,Enterprise
+D0028,security_review_requested,2026-05-22,Demo,Enterprise
+D0028,security_review_completed,2026-05-27,Demo,Enterprise
+D0029,legal_sent,2025-01-04,Negotiation,Enterprise
+D0029,redline_round,2025-01-12,Negotiation,Enterprise
+D0029,redline_round,2025-01-20,Negotiation,Enterprise
+D0029,signed,2025-01-29,Closed Won,Enterprise
+D0029,security_review_requested,2024-12-09,Demo,Enterprise
+D0029,security_review_completed,2024-12-24,Demo,Enterprise
+D0030,legal_sent,2025-08-02,Negotiation,Startups
+D0030,signed,2025-08-05,Closed Won,Startups
+D0034,legal_sent,2025-05-18,Negotiation,Enterprise
+D0034,redline_round,2025-05-31,Negotiation,Enterprise
+D0034,signed,2025-06-13,Closed Won,Enterprise
+D0034,security_review_requested,2025-04-08,Demo,Enterprise
+D0034,security_review_completed,2025-04-29,Demo,Enterprise
+D0035,legal_sent,2025-05-13,Negotiation,Mid-market
+D0035,signed,2025-05-19,Closed Won,Mid-market
+D0036,legal_sent,2025-01-08,Negotiation,Mid-market
+D0036,signed,2025-01-15,Closed Won,Mid-market
+D0037,legal_sent,2026-01-20,Negotiation,Enterprise
+D0037,redline_round,2026-01-26,Negotiation,Enterprise
+D0037,signed,2026-02-01,Closed Won,Enterprise
+D0037,security_review_requested,2025-11-18,Discovery,Enterprise
+D0037,security_review_completed,2025-12-08,Discovery,Enterprise
+D0038,legal_sent,2025-12-01,Negotiation,Mid-market
+D0038,signed,2025-12-08,Closed Won,Mid-market
+D0040,legal_sent,2025-11-25,Negotiation,Enterprise
+D0040,redline_round,2025-11-28,Negotiation,Enterprise
+D0040,redline_round,2025-12-01,Negotiation,Enterprise
+D0040,redline_round,2025-12-04,Negotiation,Enterprise
+D0040,signed,2025-12-10,Closed Won,Enterprise
+D0040,security_review_requested,2025-10-07,Discovery,Enterprise
+D0040,security_review_completed,2025-10-21,Discovery,Enterprise
+D0044,legal_sent,2025-06-20,Negotiation,Enterprise
+D0044,redline_round,2025-06-30,Negotiation,Enterprise
+D0044,redline_round,2025-07-10,Negotiation,Enterprise
+D0044,redline_round,2025-07-20,Negotiation,Enterprise
+D0044,signed,2025-07-30,Closed Won,Enterprise
+D0044,security_review_requested,2025-05-31,Discovery,Enterprise
+D0044,security_review_completed,2025-06-20,Discovery,Enterprise
+D0045,legal_sent,2025-06-02,Negotiation,Enterprise
+D0045,redline_round,2025-06-09,Negotiation,Enterprise
+D0045,redline_round,2025-06-16,Negotiation,Enterprise
+D0045,redline_round,2025-06-23,Negotiation,Enterprise
+D0045,signed,2025-06-30,Closed Won,Enterprise
+D0045,security_review_requested,2025-04-01,Demo,Enterprise
+D0045,security_review_completed,2025-04-19,Demo,Enterprise
+D0048,legal_sent,2026-06-05,Negotiation,Startups
+D0048,signed,2026-06-09,Closed Won,Startups
+D0049,legal_sent,2025-03-01,Negotiation,Enterprise
+D0049,redline_round,2025-03-08,Negotiation,Enterprise
+D0049,redline_round,2025-03-15,Negotiation,Enterprise
+D0049,signed,2025-03-22,Closed Won,Enterprise
+D0049,security_review_requested,2024-12-25,Demo,Enterprise
+D0049,security_review_completed,2025-01-04,Demo,Enterprise
+D0050,legal_sent,2025-05-28,Negotiation,Mid-market
+D0050,signed,2025-06-05,Closed Won,Mid-market
+D0051,legal_sent,2026-05-22,Negotiation,Startups
+D0051,signed,2026-05-23,Closed Won,Startups
+D0052,legal_sent,2025-01-03,Negotiation,Mid-market
+D0052,signed,2025-01-07,Closed Won,Mid-market
+D0053,legal_sent,2026-01-26,Negotiation,Enterprise
+D0053,redline_round,2026-02-09,Negotiation,Enterprise
+D0053,signed,2026-02-24,Closed Won,Enterprise
+D0053,security_review_requested,2025-12-11,Discovery,Enterprise
+D0053,security_review_completed,2025-12-28,Discovery,Enterprise
+D0054,legal_sent,2025-08-29,Negotiation,Mid-market
+D0054,signed,2025-09-02,Closed Won,Mid-market
+D0058,legal_sent,2025-10-12,Negotiation,Mid-market
+D0058,signed,2025-10-25,Closed Won,Mid-market
+D0059,legal_sent,2025-10-04,Negotiation,Mid-market
+D0059,signed,2025-10-08,Closed Won,Mid-market
+D0061,legal_sent,2025-10-01,Negotiation,Enterprise
+D0061,redline_round,2025-10-09,Negotiation,Enterprise
+D0061,redline_round,2025-10-17,Negotiation,Enterprise
+D0061,signed,2025-10-26,Closed Won,Enterprise
+D0061,security_review_requested,2025-08-17,Demo,Enterprise
+D0061,security_review_completed,2025-09-01,Demo,Enterprise
+D0062,legal_sent,2026-02-11,Negotiation,Enterprise
+D0062,redline_round,2026-02-27,Negotiation,Enterprise
+D0062,signed,2026-03-15,Closed Won,Enterprise
+D0062,security_review_requested,2026-01-27,Discovery,Enterprise
+D0062,security_review_completed,2026-01-31,Discovery,Enterprise
+D0063,legal_sent,2025-12-17,Negotiation,Startups
+D0063,signed,2025-12-18,Closed Won,Startups
+D0066,legal_sent,2025-08-04,Negotiation,Mid-market
+D0066,signed,2025-08-16,Closed Won,Mid-market
+D0067,legal_sent,2025-04-09,Negotiation,Mid-market
+D0067,signed,2025-04-19,Closed Won,Mid-market
+D0068,legal_sent,2025-07-30,Negotiation,Mid-market
+D0068,signed,2025-08-08,Closed Won,Mid-market
+D0069,legal_sent,2026-06-13,Negotiation,Enterprise
+D0069,redline_round,2026-06-20,Negotiation,Enterprise
+D0069,redline_round,2026-06-27,Negotiation,Enterprise
+D0069,signed,2026-07-04,Closed Won,Enterprise
+D0069,security_review_requested,2026-05-05,Discovery,Enterprise
+D0069,security_review_completed,2026-05-26,Discovery,Enterprise
+D0072,legal_sent,2026-05-05,Negotiation,Mid-market
+D0072,signed,2026-05-19,Closed Won,Mid-market
+D0073,legal_sent,2025-06-03,Negotiation,Mid-market
+D0073,signed,2025-06-10,Closed Won,Mid-market
+D0074,legal_sent,2025-03-20,Negotiation,Mid-market
+D0074,signed,2025-03-29,Closed Won,Mid-market
+D0075,legal_sent,2026-05-27,Negotiation,Mid-market
+D0075,signed,2026-06-10,Closed Won,Mid-market
+D0076,legal_sent,2025-04-03,Negotiation,Enterprise
+D0076,redline_round,2025-04-07,Negotiation,Enterprise
+D0076,redline_round,2025-04-11,Negotiation,Enterprise
+D0076,redline_round,2025-04-15,Negotiation,Enterprise
+D0076,signed,2025-04-19,Closed Won,Enterprise
+D0076,security_review_requested,2025-01-25,Demo,Enterprise
+D0076,security_review_completed,2025-02-03,Demo,Enterprise
+D0077,legal_sent,2025-09-17,Negotiation,Mid-market
+D0077,signed,2025-10-01,Closed Won,Mid-market
+D0078,legal_sent,2025-05-07,Negotiation,Startups
+D0078,signed,2025-05-08,Closed Won,Startups
+D0079,legal_sent,2026-09-16,Negotiation,Startups
+D0079,signed,2026-09-21,Closed Won,Startups
+D0080,legal_sent,2026-06-12,Negotiation,Enterprise
+D0080,redline_round,2026-06-25,Negotiation,Enterprise
+D0080,signed,2026-07-08,Closed Won,Enterprise
+D0080,security_review_requested,2026-04-11,Demo,Enterprise
+D0080,security_review_completed,2026-04-22,Demo,Enterprise
+D0081,legal_sent,2025-03-25,Negotiation,Enterprise
+D0081,redline_round,2025-04-14,Negotiation,Enterprise
+D0081,signed,2025-05-04,Closed Won,Enterprise
+D0081,security_review_requested,2025-03-20,Demo,Enterprise
+D0081,security_review_completed,2025-04-04,Demo,Enterprise
+D0083,legal_sent,2025-02-23,Negotiation,Enterprise
+D0083,redline_round,2025-03-01,Negotiation,Enterprise
+D0083,redline_round,2025-03-07,Negotiation,Enterprise
+D0083,signed,2025-03-15,Closed Won,Enterprise
+D0083,security_review_requested,2025-01-01,Discovery,Enterprise
+D0083,security_review_completed,2025-01-21,Discovery,Enterprise
+D0084,legal_sent,2025-12-29,Negotiation,Startups
+D0084,signed,2025-12-31,Closed Won,Startups
+D0085,legal_sent,2026-09-05,Negotiation,Mid-market
+D0085,signed,2026-09-16,Closed Won,Mid-market
+D0086,legal_sent,2026-01-26,Negotiation,Startups
+D0086,signed,2026-01-28,Closed Won,Startups
+D0087,legal_sent,2025-12-09,Negotiation,Enterprise
+D0087,redline_round,2025-12-22,Negotiation,Enterprise
+D0087,signed,2026-01-04,Closed Won,Enterprise
+D0087,security_review_requested,2025-09-29,Demo,Enterprise
+D0087,security_review_completed,2025-10-19,Demo,Enterprise
+D0088,legal_sent,2025-10-02,Negotiation,Mid-market
+D0088,signed,2025-10-13,Closed Won,Mid-market
+D0089,legal_sent,2025-01-06,Negotiation,Mid-market
+D0089,signed,2025-01-18,Closed Won,Mid-market
+D0090,legal_sent,2025-04-23,Negotiation,Startups
+D0090,signed,2025-04-26,Closed Won,Startups
+D0091,legal_sent,2025-06-26,Negotiation,Mid-market
+D0091,signed,2025-06-30,Closed Won,Mid-market
+D0092,legal_sent,2025-04-11,Negotiation,Startups
+D0092,signed,2025-04-14,Closed Won,Startups
+D0093,legal_sent,2025-03-17,Negotiation,Startups
+D0093,signed,2025-03-19,Closed Won,Startups
+D0094,legal_sent,2025-04-07,Negotiation,Startups
+D0094,signed,2025-04-09,Closed Won,Startups
+D0095,legal_sent,2025-06-13,Negotiation,Mid-market
+D0095,signed,2025-06-25,Closed Won,Mid-market
+D0096,legal_sent,2026-04-15,Negotiation,Enterprise
+D0096,redline_round,2026-04-21,Negotiation,Enterprise
+D0096,redline_round,2026-04-27,Negotiation,Enterprise
+D0096,signed,2026-05-05,Closed Won,Enterprise
+D0096,security_review_requested,2026-02-03,Demo,Enterprise
+D0096,security_review_completed,2026-02-20,Demo,Enterprise
+D0097,legal_sent,2025-01-29,Negotiation,Mid-market
+D0097,signed,2025-02-11,Closed Won,Mid-market
+D0098,legal_sent,2025-07-02,Negotiation,Mid-market
+D0098,signed,2025-07-15,Closed Won,Mid-market
+D0099,legal_sent,2025-08-27,Negotiation,Enterprise
+D0099,redline_round,2025-08-31,Negotiation,Enterprise
+D0099,redline_round,2025-09-04,Negotiation,Enterprise
+D0099,redline_round,2025-09-08,Negotiation,Enterprise
+D0099,signed,2025-09-12,Closed Won,Enterprise
+D0099,security_review_requested,2025-07-25,Demo,Enterprise
+D0099,security_review_completed,2025-08-11,Demo,Enterprise
+D0100,legal_sent,2025-08-11,Negotiation,Enterprise
+D0100,redline_round,2025-08-19,Negotiation,Enterprise
+D0100,redline_round,2025-08-27,Negotiation,Enterprise
+D0100,signed,2025-09-05,Closed Won,Enterprise
+D0100,security_review_requested,2025-05-31,Demo,Enterprise
+D0100,security_review_completed,2025-06-19,Demo,Enterprise
+D0101,legal_sent,2026-04-25,Negotiation,Startups
+D0101,signed,2026-04-27,Closed Won,Startups
+D0102,legal_sent,2026-07-22,Negotiation,Mid-market
+D0102,signed,2026-07-29,Closed Won,Mid-market
+D0103,legal_sent,2026-01-22,Negotiation,Mid-market
+D0103,signed,2026-01-30,Closed Won,Mid-market
+D0104,legal_sent,2025-03-11,Negotiation,Mid-market
+D0104,signed,2025-03-15,Closed Won,Mid-market
+D0105,legal_sent,2025-12-08,Negotiation,Enterprise
+D0105,redline_round,2025-12-19,Negotiation,Enterprise
+D0105,redline_round,2025-12-30,Negotiation,Enterprise
+D0105,signed,2026-01-12,Closed Won,Enterprise
+D0105,security_review_requested,2025-11-01,Discovery,Enterprise
+D0105,security_review_completed,2025-11-22,Discovery,Enterprise
+D0107,legal_sent,2025-09-07,Negotiation,Enterprise
+D0107,redline_round,2025-09-17,Negotiation,Enterprise
+D0107,signed,2025-09-28,Closed Won,Enterprise
+D0107,security_review_requested,2025-07-20,Discovery,Enterprise
+D0107,security_review_completed,2025-07-30,Discovery,Enterprise
+D0108,legal_sent,2026-02-13,Negotiation,Mid-market
+D0108,signed,2026-02-21,Closed Won,Mid-market
+D0112,legal_sent,2026-08-04,Negotiation,Mid-market
+D0112,signed,2026-08-12,Closed Won,Mid-market
+D0113,legal_sent,2025-07-26,Negotiation,Enterprise
+D0113,redline_round,2025-08-14,Negotiation,Enterprise
+D0113,signed,2025-09-03,Closed Won,Enterprise
+D0113,security_review_requested,2025-06-04,Demo,Enterprise
+D0113,security_review_completed,2025-06-25,Demo,Enterprise
+D0115,legal_sent,2026-07-20,Negotiation,Startups
+D0115,signed,2026-07-21,Closed Won,Startups
+D0118,legal_sent,2026-09-20,Negotiation,Mid-market
+D0118,signed,2026-09-24,Closed Won,Mid-market
+D0120,legal_sent,2025-03-01,Negotiation,Mid-market
+D0120,signed,2025-03-11,Closed Won,Mid-market
+D0123,legal_sent,2026-06-14,Negotiation,Mid-market
+D0123,signed,2026-06-28,Closed Won,Mid-market
+D0124,legal_sent,2026-02-14,Negotiation,Startups
+D0124,signed,2026-02-18,Closed Won,Startups
+D0125,legal_sent,2025-04-04,Negotiation,Enterprise
+D0125,redline_round,2025-04-23,Negotiation,Enterprise
+D0125,signed,2025-05-13,Closed Won,Enterprise
+D0125,security_review_requested,2025-02-22,Discovery,Enterprise
+D0125,security_review_completed,2025-03-02,Discovery,Enterprise
+D0128,legal_sent,2025-02-11,Negotiation,Mid-market
+D0128,signed,2025-02-20,Closed Won,Mid-market
+D0129,legal_sent,2025-07-27,Negotiation,Mid-market
+D0129,signed,2025-08-10,Closed Won,Mid-market
+D0130,legal_sent,2025-07-19,Negotiation,Mid-market
+D0130,signed,2025-07-29,Closed Won,Mid-market
+D0131,legal_sent,2025-01-24,Negotiation,Mid-market
+D0131,signed,2025-01-29,Closed Won,Mid-market
+D0134,legal_sent,2025-04-08,Negotiation,Mid-market
+D0134,signed,2025-04-12,Closed Won,Mid-market
+D0138,legal_sent,2026-06-12,Negotiation,Mid-market
+D0138,signed,2026-06-22,Closed Won,Mid-market
+D0140,legal_sent,2025-03-26,Negotiation,Enterprise
+D0140,redline_round,2025-04-13,Negotiation,Enterprise
+D0140,signed,2025-05-02,Closed Won,Enterprise
+D0140,security_review_requested,2025-03-15,Discovery,Enterprise
+D0140,security_review_completed,2025-03-19,Discovery,Enterprise
+D0142,legal_sent,2026-02-23,Negotiation,Enterprise
+D0142,redline_round,2026-03-05,Negotiation,Enterprise
+D0142,redline_round,2026-03-15,Negotiation,Enterprise
+D0142,signed,2026-03-25,Closed Won,Enterprise
+D0142,security_review_requested,2026-01-13,Demo,Enterprise
+D0142,security_review_completed,2026-01-27,Demo,Enterprise
+D0144,legal_sent,2026-05-15,Negotiation,Enterprise
+D0144,redline_round,2026-05-23,Negotiation,Enterprise
+D0144,redline_round,2026-05-31,Negotiation,Enterprise
+D0144,signed,2026-06-09,Closed Won,Enterprise
+D0144,security_review_requested,2026-03-26,Demo,Enterprise
+D0144,security_review_completed,2026-04-01,Demo,Enterprise
+D0145,legal_sent,2026-09-01,Negotiation,Enterprise
+D0145,redline_round,2026-09-17,Negotiation,Enterprise
+D0145,signed,2026-10-03,Closed Won,Enterprise
+D0145,security_review_requested,2026-07-04,Discovery,Enterprise
+D0145,security_review_completed,2026-07-17,Discovery,Enterprise
+D0147,legal_sent,2026-05-06,Negotiation,Mid-market
+D0147,signed,2026-05-17,Closed Won,Mid-market
+D0148,legal_sent,2026-05-15,Negotiation,Enterprise
+D0148,redline_round,2026-05-23,Negotiation,Enterprise
+D0148,signed,2026-05-31,Closed Won,Enterprise
+D0148,security_review_requested,2026-03-22,Discovery,Enterprise
+D0148,security_review_completed,2026-03-29,Discovery,Enterprise
+D0149,legal_sent,2025-03-08,Negotiation,Startups
+D0149,signed,2025-03-11,Closed Won,Startups
+D0150,legal_sent,2025-08-03,Negotiation,Mid-market
+D0150,signed,2025-08-13,Closed Won,Mid-market
+D0151,legal_sent,2025-07-20,Negotiation,Enterprise
+D0151,redline_round,2025-07-27,Negotiation,Enterprise
+D0151,redline_round,2025-08-03,Negotiation,Enterprise
+D0151,signed,2025-08-11,Closed Won,Enterprise
+D0151,security_review_requested,2025-05-15,Discovery,Enterprise
+D0151,security_review_completed,2025-06-05,Discovery,Enterprise
+D0152,legal_sent,2025-11-19,Negotiation,Mid-market
+D0152,signed,2025-11-28,Closed Won,Mid-market
+D0154,legal_sent,2024-12-21,Negotiation,Enterprise
+D0154,redline_round,2024-12-27,Negotiation,Enterprise
+D0154,redline_round,2025-01-02,Negotiation,Enterprise
+D0154,signed,2025-01-09,Closed Won,Enterprise
+D0154,security_review_requested,2024-09-14,Discovery,Enterprise
+D0154,security_review_completed,2024-10-05,Discovery,Enterprise
+D0155,legal_sent,2026-01-14,Negotiation,Enterprise
+D0155,redline_round,2026-01-25,Negotiation,Enterprise
+D0155,redline_round,2026-02-05,Negotiation,Enterprise
+D0155,signed,2026-02-16,Closed Won,Enterprise
+D0155,security_review_requested,2025-11-20,Demo,Enterprise
+D0155,security_review_completed,2025-11-27,Demo,Enterprise
+D0156,legal_sent,2026-02-25,Negotiation,Enterprise
+D0156,redline_round,2026-03-04,Negotiation,Enterprise
+D0156,signed,2026-03-12,Closed Won,Enterprise
+D0156,security_review_requested,2025-12-11,Discovery,Enterprise
+D0156,security_review_completed,2025-12-23,Discovery,Enterprise
+D0157,legal_sent,2026-09-21,Negotiation,Startups
+D0157,signed,2026-09-24,Closed Won,Startups
+D0160,legal_sent,2025-01-13,Negotiation,Enterprise
+D0160,redline_round,2025-01-18,Negotiation,Enterprise
+D0160,redline_round,2025-01-23,Negotiation,Enterprise
+D0160,redline_round,2025-01-28,Negotiation,Enterprise
+D0160,signed,2025-02-05,Closed Won,Enterprise
+D0160,security_review_requested,2024-10-25,Discovery,Enterprise
+D0160,security_review_completed,2024-11-03,Discovery,Enterprise

@@ -1,7 +1,7 @@
 [
  {
   "id": "CC-m1",
-  "skill": "revops-claim-check",
+  "skill": "revops-board-deck-check",
   "case": "CC-04-wrong-grr",
   "file": "scripts/check_claims.py",
   "find": "    out[\"verdict\"] = \"FALSE\"\n    out[\"settle\"] = (f\"the data gives",

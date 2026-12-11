@@ -275,7 +275,10 @@
             }
           }
         },
-        "metrics_separating": 2
+        "metrics_separating": 2,
+        "separation_status": "separates",
+        "measures_tested": 4,
+        "separation_note": null
       },
       {
         "scope": "all accounts",
@@ -386,7 +389,10 @@
             }
           }
         },
-        "metrics_separating": 2
+        "metrics_separating": 2,
+        "separation_status": "separates",
+        "measures_tested": 4,
+        "separation_note": null
       },
       {
         "scope": "all accounts",
@@ -491,7 +497,10 @@
             }
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 4,
+        "separation_note": null
       },
       {
         "scope": "all accounts",
@@ -650,7 +659,10 @@
             }
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 4,
+        "separation_note": null
       },
       {
         "scope": "all accounts",
@@ -921,7 +933,10 @@
             }
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 4,
+        "separation_note": null
       },
       {
         "scope": "all accounts",
@@ -1051,7 +1066,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "all accounts",
@@ -1086,7 +1104,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "not_tested",
+        "measures_tested": null,
+        "separation_note": "no metro column"
       },
       {
         "scope": "all accounts",
@@ -1121,7 +1142,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "not_tested",
+        "measures_tested": null,
+        "separation_note": "no time_zone column"
       },
       {
         "scope": "all accounts",
@@ -1268,7 +1292,10 @@
             }
           }
         },
-        "metrics_separating": 1
+        "metrics_separating": 1,
+        "separation_status": "separates",
+        "measures_tested": 4,
+        "separation_note": null
       },
       {
         "scope": "all accounts",
@@ -1507,7 +1534,10 @@
             }
           }
         },
-        "metrics_separating": 1
+        "metrics_separating": 1,
+        "separation_status": "separates",
+        "measures_tested": 4,
+        "separation_note": null
       },
       {
         "scope": "all accounts",
@@ -1744,7 +1774,10 @@
             }
           }
         },
-        "metrics_separating": 1
+        "metrics_separating": 1,
+        "separation_status": "separates",
+        "measures_tested": 4,
+        "separation_note": null
       },
       {
         "scope": "all accounts",
@@ -1875,7 +1908,10 @@
             }
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 4,
+        "separation_note": null
       },
       {
         "scope": "all accounts",
@@ -2006,7 +2042,10 @@
             }
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 4,
+        "separation_note": null
       },
       {
         "scope": "all accounts",
@@ -2099,7 +2138,10 @@
             }
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 4,
+        "separation_note": null
       },
       {
         "scope": "size_band = Enterprise",
@@ -2200,7 +2242,10 @@
             }
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 4,
+        "separation_note": null
       },
       {
         "scope": "size_band = Enterprise",
@@ -2306,7 +2351,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Enterprise",
@@ -2462,7 +2510,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Enterprise",
@@ -2499,7 +2550,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "not_tested",
+        "measures_tested": null,
+        "separation_note": "fewer than 2 groups with 20+ records; fewer than 2 groups with 10+ records"
       },
       {
         "scope": "size_band = Enterprise",
@@ -2534,7 +2588,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "not_tested",
+        "measures_tested": null,
+        "separation_note": "no metro column"
       },
       {
         "scope": "size_band = Enterprise",
@@ -2569,7 +2626,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "not_tested",
+        "measures_tested": null,
+        "separation_note": "no time_zone column"
       },
       {
         "scope": "size_band = Enterprise",
@@ -2675,7 +2735,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 1
+        "metrics_separating": 1,
+        "separation_status": "separates",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Enterprise",
@@ -2833,7 +2896,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 1
+        "metrics_separating": 1,
+        "separation_status": "separates",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Enterprise",
@@ -2951,7 +3017,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 1
+        "metrics_separating": 1,
+        "separation_status": "separates",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Enterprise",
@@ -3049,7 +3118,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Enterprise",
@@ -3143,7 +3215,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Mid-market",
@@ -3244,7 +3319,10 @@
             }
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 4,
+        "separation_note": null
       },
       {
         "scope": "size_band = Mid-market",
@@ -3352,7 +3430,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Mid-market",
@@ -3516,7 +3597,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Mid-market",
@@ -3553,7 +3637,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "not_tested",
+        "measures_tested": null,
+        "separation_note": "fewer than 2 groups with 20+ records; fewer than 2 groups with 10+ records"
       },
       {
         "scope": "size_band = Mid-market",
@@ -3588,7 +3675,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "not_tested",
+        "measures_tested": null,
+        "separation_note": "no metro column"
       },
       {
         "scope": "size_band = Mid-market",
@@ -3623,7 +3713,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "not_tested",
+        "measures_tested": null,
+        "separation_note": "no time_zone column"
       },
       {
         "scope": "size_band = Mid-market",
@@ -3758,7 +3851,10 @@
             }
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 4,
+        "separation_note": null
       },
       {
         "scope": "size_band = Mid-market",
@@ -3920,7 +4016,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Mid-market",
@@ -4078,7 +4177,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Mid-market",
@@ -4197,7 +4299,10 @@
             }
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 4,
+        "separation_note": null
       },
       {
         "scope": "size_band = Mid-market",
@@ -4297,7 +4402,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Startups",
@@ -4373,7 +4481,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Startups",
@@ -4469,7 +4580,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 1
+        "metrics_separating": 1,
+        "separation_status": "separates",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Startups",
@@ -4589,7 +4703,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Startups",
@@ -4626,7 +4743,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "not_tested",
+        "measures_tested": null,
+        "separation_note": "fewer than 2 groups with 20+ records; fewer than 2 groups with 10+ records"
       },
       {
         "scope": "size_band = Startups",
@@ -4661,7 +4781,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "not_tested",
+        "measures_tested": null,
+        "separation_note": "no metro column"
       },
       {
         "scope": "size_band = Startups",
@@ -4696,7 +4819,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "not_tested",
+        "measures_tested": null,
+        "separation_note": "no time_zone column"
       },
       {
         "scope": "size_band = Startups",
@@ -4804,7 +4930,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Startups",
@@ -4900,7 +5029,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 1,
+        "separation_note": "deal_size: fewer than 2 groups with 10+ records; cycle: fewer than 2 groups with 10+ records; retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Startups",
@@ -5004,7 +5136,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Startups",
@@ -5102,7 +5237,10 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       },
       {
         "scope": "size_band = Startups",
@@ -5196,9 +5334,21 @@
             "why": "fewer than 2 groups with 20+ records"
           }
         },
-        "metrics_separating": 0
+        "metrics_separating": 0,
+        "separation_status": "tested_none_separate",
+        "measures_tested": 3,
+        "separation_note": "retention: fewer than 2 groups with 20+ records"
       }
-    ]
+    ],
+    "separation": {
+      "applied": {
+        "dimension": "size_band",
+        "status": "separates",
+        "measures_tested": 4,
+        "metrics_separating": 2,
+        "note": null
+      }
+    }
   },
   "balance": {
     "before": {

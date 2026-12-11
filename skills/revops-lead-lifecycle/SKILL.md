@@ -23,10 +23,10 @@ spec it writes is a draft for people to agree.
 | "Do AEs accept SDR meetings, and how fast?", "pipeline per SDR?", "does the AI SDR convert like people?" | this skill, with `--meetings` |
 | "Is our routing rule order right?" | this skill, with `--routing-rules` (or the draft it writes) |
 | Who is in the ICP, fit tiers, which accounts to target | `revops-icp-scoring` (it stops at a suggested route; this skill checks where leads actually went) |
-| Opportunity stages after the AE accepts, pipeline coverage, forecast | `revops-pipeline-forecast` |
+| Opportunity stages after the AE accepts, pipeline coverage, forecast | `revops-pipeline-health-forecast` |
 | Territory design and AE capacity | `revops-territories` |
 | A dashboard of these metrics | `revops-dashboards` |
-| Duplicate or broken CRM records in general | `revops-data-audit` |
+| Duplicate or broken CRM records in general | `revops-crm-data-audit` |
 
 ## Inputs
 
@@ -171,12 +171,12 @@ day-10 coverage, the distribution problem, handoff conversion, then what is not 
 
 ## Grounded in
 
-- Lead lifecycle (stages, routing, SLAs): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/lead-lifecycle.md
-- Business development (SDR/BDR handoff, pipeline per SDR, AI agents): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/sdr-bdr.md
-- Lead and account routing spec (template): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/lead-account-routing-spec.md
-- Time to first touch: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-first-touch.md
-- Lead distribution balance: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/lead-distribution-balance.md
-- Leads at owned accounts misrouted (failure mode): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/owned-account-leads-misrouted.md
+- Lead lifecycle (stages, routing, SLAs): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/connective/lead-lifecycle.md
+- Business development (SDR/BDR handoff, pipeline per SDR, AI agents): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/sdr-bdr.md
+- Lead and account routing spec (template): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/lead-account-routing-spec.md
+- Time to first touch: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-first-touch.md
+- Lead distribution balance: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/lead-distribution-balance.md
+- Leads at owned accounts misrouted (failure mode): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/owned-account-leads-misrouted.md
 
 ## References
 

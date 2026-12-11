@@ -1,6 +1,6 @@
 {
  "id": "DX-05-termination-for-convenience",
- "skill": "revops-doc-extract",
+ "skill": "revops-contract-extract",
  "title": "A special-terms section granting termination for convenience",
  "command": "{node} {skill}/scripts/parse.ts --in {input}/order_form.md --out {out}"
 }

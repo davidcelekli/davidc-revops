@@ -1,6 +1,6 @@
 {
  "id": "DA-01-clean-control",
- "skill": "revops-data-audit",
+ "skill": "revops-crm-data-audit",
  "kind": "control",
  "polarity": "noflag",
  "expected": "No issues: every deal has an owner, account, amount, future close date, next step, recent activity and two contact roles; accounts and contacts are unique and owned by active users.",

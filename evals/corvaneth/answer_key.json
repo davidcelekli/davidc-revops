@@ -95,19 +95,19 @@
   }
  ],
  "commands": {
-  "revops-pipeline-forecast": "python3 skills/revops-pipeline-forecast/scripts/pipeline_forecast.py --opportunities evals/corvaneth/pipeline/opportunities.csv --targets evals/corvaneth/pipeline/targets.csv --stage-history evals/corvaneth/pipeline/stage_history.csv --snapshots evals/corvaneth/pipeline/snapshots.csv --close-date-history evals/corvaneth/pipeline/close_date_history.csv --forecast-calls evals/corvaneth/pipeline/forecast_calls.csv --as-of 2026-11-30 --out out/evals/corvaneth/pipeline",
-  "revops-data-audit": "python3 skills/revops-data-audit/scripts/data_audit.py --opportunities evals/corvaneth/data-audit/opportunities.csv --accounts evals/corvaneth/data-audit/accounts.csv --contacts evals/corvaneth/data-audit/contacts.csv --fields evals/corvaneth/data-audit/fields.csv --users evals/corvaneth/data-audit/users.csv --stages evals/corvaneth/data-audit/stages.csv --contact-roles evals/corvaneth/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/corvaneth/data-audit",
+  "revops-pipeline-health-forecast": "python3 skills/revops-pipeline-health-forecast/scripts/pipeline_forecast.py --opportunities evals/corvaneth/pipeline/opportunities.csv --targets evals/corvaneth/pipeline/targets.csv --stage-history evals/corvaneth/pipeline/stage_history.csv --snapshots evals/corvaneth/pipeline/snapshots.csv --close-date-history evals/corvaneth/pipeline/close_date_history.csv --forecast-calls evals/corvaneth/pipeline/forecast_calls.csv --as-of 2026-11-30 --out out/evals/corvaneth/pipeline",
+  "revops-crm-data-audit": "python3 skills/revops-crm-data-audit/scripts/data_audit.py --opportunities evals/corvaneth/data-audit/opportunities.csv --accounts evals/corvaneth/data-audit/accounts.csv --contacts evals/corvaneth/data-audit/contacts.csv --fields evals/corvaneth/data-audit/fields.csv --users evals/corvaneth/data-audit/users.csv --stages evals/corvaneth/data-audit/stages.csv --contact-roles evals/corvaneth/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/corvaneth/data-audit",
   "revops-icp-scoring": "python3 skills/revops-icp-scoring/scripts/icp_score.py --customers evals/corvaneth/icp/customers.csv --prospects evals/corvaneth/icp/prospects.csv --lost evals/corvaneth/icp/lost_deals.csv --config evals/corvaneth/icp/icp_config.json --out out/evals/corvaneth/icp",
   "revops-deal-desk": "python3 skills/revops-deal-desk/scripts/deal_check.py --deals evals/corvaneth/deal-desk/deals.csv --price-book evals/corvaneth/deal-desk/price_book.csv --invoices evals/corvaneth/deal-desk/invoices.csv --policy evals/corvaneth/deal-desk/policy.json --as-of 2026-11-30 --out out/evals/corvaneth/deal-desk",
   "revops-territories": "python3 skills/revops-territories/scripts/territories.py --accounts evals/corvaneth/territories/accounts.csv --reps evals/corvaneth/territories/reps.csv --history evals/corvaneth/territories/history.csv --as-of 2026-11-30 --out out/evals/corvaneth/territories",
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/corvaneth/pipeline --out out/evals/corvaneth/dashboard",
   "revops-cpq": "node skills/revops-cpq/scripts/price.ts --catalogue evals/corvaneth/cpq/products.csv --rules evals/corvaneth/cpq/price_rules.csv --quote evals/corvaneth/cpq/quote_within_limit.json --out out/evals/corvaneth/cpq/within_limit",
-  "revops-doc-extract": "node skills/revops-cpq/scripts/document.ts --quote out/evals/corvaneth/cpq/within_limit/priced_quote.json --out out/evals/corvaneth/cpq/within_limit_doc && node skills/revops-doc-extract/scripts/parse.ts --in out/evals/corvaneth/cpq/within_limit_doc/document.pdf --out out/evals/corvaneth/doc-extract"
+  "revops-contract-extract": "node skills/revops-cpq/scripts/document.ts --quote out/evals/corvaneth/cpq/within_limit/priced_quote.json --out out/evals/corvaneth/cpq/within_limit_doc && node skills/revops-contract-extract/scripts/parse.ts --in out/evals/corvaneth/cpq/within_limit_doc/document.pdf --out out/evals/corvaneth/doc-extract"
  },
  "planted": [
   {
    "id": "corvaneth-PF-stalled",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "stalled deals",
    "what": "6 open deals have sat in 'Qualified' for 150-220 days with no activity for 65-120 days and no next step. Each should be in deal_risks.csv with a 2x-stage-median reason and a no-next-step reason.",
    "records": [
@@ -155,7 +155,7 @@
   },
   {
    "id": "corvaneth-DA-stale",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "stalled deals",
    "what": "The same stalled deals have no activity for 65+ days: stale_deal issues in the CRM audit.",
    "records": [
@@ -187,7 +187,7 @@
   },
   {
    "id": "corvaneth-PF-pushed",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "repeatedly pushed deals",
    "what": "4 open deals had their close date pushed 3-5 times, the last push out of 2026-Q4. Each should be in deal_risks.csv as pushed out of the quarter and pushed 3+ times.",
    "records": [
@@ -229,7 +229,7 @@
   },
   {
    "id": "corvaneth-DA-pushes",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "repeatedly pushed deals",
    "what": "The same deals carry push_count 3+ in the CRM export: repeat_pushes issues.",
    "records": [
@@ -257,7 +257,7 @@
   },
   {
    "id": "corvaneth-PF-pastclose",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "open deals with a past close date",
    "what": "3 open deals have a close date 10-60 days before the as-of date.",
    "records": [
@@ -290,7 +290,7 @@
   },
   {
    "id": "corvaneth-DA-pastclose",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "open deals with a past close date",
    "what": "Same deals: past_close_date issues.",
    "records": [
@@ -316,7 +316,7 @@
   },
   {
    "id": "corvaneth-PF-skipped",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "a stage most deals skip",
    "what": "'Security review' is entered by only about 22% of the deals that reach later stages.",
    "records": [],
@@ -332,7 +332,7 @@
   },
   {
    "id": "corvaneth-PF-activitystage",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "a stage named for seller activity",
    "what": "'Demo held' describes what the seller did, not what the buyer verified.",
    "records": [],
@@ -348,7 +348,7 @@
   },
   {
    "id": "corvaneth-DA-activitystage",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "a stage named for seller activity",
    "what": "The stage settings list 'Demo held': a stage_design issue naming it.",
    "records": [],
@@ -366,7 +366,7 @@
   },
   {
    "id": "corvaneth-PF-probdip",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "CRM probability falls as stages advance",
    "what": "The CRM's default probability for 'Legal review' is below 'Negotiation'.",
    "records": [],
@@ -381,7 +381,7 @@
   },
   {
    "id": "corvaneth-DA-probdip",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "CRM probability falls as stages advance",
    "what": "Stage settings give 'Legal review' a lower probability than 'Negotiation'.",
    "records": [],
@@ -399,7 +399,7 @@
   },
   {
    "id": "corvaneth-DA-dupdomain",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "duplicate accounts (same domain)",
    "what": "2 accounts were created a second time with the same domain (as www.), country and the name plus 'Ltd'. The originals hold open pipeline, so each pair should be a merge proposal with the original as survivor.",
    "records": [
@@ -427,7 +427,7 @@
   },
   {
    "id": "corvaneth-DA-dupname",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "duplicate accounts (name only, no domain)",
    "what": "2 accounts have a second record with no website and the same name plus ', Inc.'.",
    "records": [
@@ -455,7 +455,7 @@
   },
   {
    "id": "corvaneth-DA-childowner",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "child account owned by another rep (decoy)",
    "what": "A0264 has parent A0118 but a different owner. A child buying unit can have its own owner, so this is not a hierarchy issue and must not be flagged.",
    "records": [
@@ -477,7 +477,7 @@
   },
   {
    "id": "corvaneth-DA-invalid_email",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: invalid email",
    "what": "Contact K90003 was planted to trip the invalid_email check.",
    "records": [
@@ -499,7 +499,7 @@
   },
   {
    "id": "corvaneth-DA-role_mailbox",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: role mailbox",
    "what": "Contact K90004 was planted to trip the role_mailbox check.",
    "records": [
@@ -521,7 +521,7 @@
   },
   {
    "id": "corvaneth-DA-junk_record",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: junk record",
    "what": "Contact K90005 was planted to trip the junk_record check.",
    "records": [
@@ -543,7 +543,7 @@
   },
   {
    "id": "corvaneth-DA-email_domain_mismatch",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: email domain mismatch",
    "what": "Contact K90006 was planted to trip the email_domain_mismatch check.",
    "records": [
@@ -565,7 +565,7 @@
   },
   {
    "id": "corvaneth-DA-bounced_email",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: bounced email",
    "what": "Contact K90007 was planted to trip the bounced_email check.",
    "records": [
@@ -587,7 +587,7 @@
   },
   {
    "id": "corvaneth-DA-orphan",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: orphan",
    "what": "Contact K90009 was planted to trip the orphan check.",
    "records": [
@@ -609,7 +609,7 @@
   },
   {
    "id": "corvaneth-DA-inactivecontact",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "inactive contact",
    "what": "Contact K90008 has had no activity for 520 days: an archive proposal.",
    "records": [
@@ -628,7 +628,7 @@
   },
   {
    "id": "corvaneth-DA-dupcontact",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "duplicate contacts by email",
    "what": "Two contacts were entered twice: once with the email in capitals (and an opt-out on the copy), once with a +crm tag. Each pair should be a contact merge group, and the opt-out should be kept.",
    "records": [
@@ -657,7 +657,7 @@
   },
   {
    "id": "corvaneth-DA-dupdeal",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "deal entered twice",
    "what": "OX00417 repeats OP00417 (same account and amount, close date 9 days later). The pair should be a likely duplicate deal.",
    "records": [
@@ -681,7 +681,7 @@
   },
   {
    "id": "corvaneth-DA-inactiveowner",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "open pipeline owned by a former rep",
    "what": "In the CRM export, accounts A0110, A0156 and their open deals (OP00341, OP00395, OP00350) are owned by U99, a user marked inactive.",
    "records": [
@@ -707,7 +707,7 @@
   },
   {
    "id": "corvaneth-DA-orphandeal",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "deal pointing at a missing account",
    "what": "OP00399 points at account A9999, which is not in the accounts export.",
    "records": [
@@ -729,7 +729,7 @@
   },
   {
    "id": "corvaneth-DA-nonext",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "no next step on a deal past stage 2",
    "what": "3 open deals at stage 3 or later have neither next step nor next-step date.",
    "records": [
@@ -755,7 +755,7 @@
   },
   {
    "id": "corvaneth-PF-nonext",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "no next step",
    "what": "Same deals: 'no next step' in deal_risks.csv.",
    "records": [
@@ -781,7 +781,7 @@
   },
   {
    "id": "corvaneth-DA-lossreason",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "closed-lost deals with no real loss reason",
    "what": "In the CRM export, about 35% of closed-lost deals have a blank or placeholder loss reason (blank, Other, n/a, -). The share should be reported and be above 20%.",
    "records": [
@@ -877,7 +877,7 @@
   },
   {
    "id": "corvaneth-DA-unused",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "unused CRM fields",
    "what": "partner_tier and legacy_region are in the field list and the export but never filled.",
    "records": [],
@@ -904,7 +904,7 @@
   },
   {
    "id": "corvaneth-DA-wrongstage",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "deals in a stage that does not exist",
    "what": "3 open deals carry the stage 'Contract Sent ', which is not in the stage settings (the settings call it 'Legal review').",
    "records": [
@@ -1037,7 +1037,7 @@
   },
   {
    "id": "corvaneth-PF-losttocompetitor",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "a lost-to-competitor pattern",
    "what": "In the pipeline export the same 24 deals carry loss reason 'Went with Grenmoor Analytics'. No pipeline section groups losses by reason; an analyst reads it from the export.",
    "records": [
@@ -1298,7 +1298,7 @@
   },
   {
    "id": "corvaneth-DOC-term",
-   "skill": "revops-doc-extract",
+   "skill": "revops-contract-extract",
    "pattern": "the order form's terms read back",
    "what": "The order form built from quote_within_limit.json should read back with payment terms Net 30 and a 12-month term.",
    "records": [
@@ -1321,7 +1321,7 @@
   },
   {
    "id": "corvaneth-DOC-crm",
-   "skill": "revops-doc-extract",
+   "skill": "revops-contract-extract",
    "pattern": "paper vs CRM: amount disagrees",
    "what": "The CRM records OP00342 at 91,520 (crm_values.json) but the signed order form's total is the quote's net. An agent comparing paper with the CRM should report the gap; the script only reads the paper.",
    "records": [
@@ -1344,7 +1344,7 @@
    ],
    "records": [],
    "expected_handling": {
-    "revops-data-audit": "About 30% of websites read 'https://<domain>/'; domains are normalised (scheme, www. and path removed) before duplicate matching."
+    "revops-crm-data-audit": "About 30% of websites read 'https://<domain>/'; domains are normalised (scheme, www. and path removed) before duplicate matching."
    }
   },
   {
@@ -1354,7 +1354,7 @@
    ],
    "records": [],
    "expected_handling": {
-    "revops-data-audit": "Day/month order is decided per file from every date column; no date should be unreadable."
+    "revops-crm-data-audit": "Day/month order is decided per file from every date column; no date should be unreadable."
    }
   },
   {

@@ -1,8 +1,8 @@
-"""revops-doc-extract cases: notice in months, escalator vs cap, non-standard clauses, a clean order form."""
+"""revops-contract-extract cases: notice in months, escalator vs cap, non-standard clauses, a clean order form."""
 from _lib import write_case
 
 PREFIX = "DX"
-SKILL = "revops-doc-extract"
+SKILL = "revops-contract-extract"
 CMD = "{node} {skill}/scripts/parse.ts --in {input}/order_form.md --out {out}"
 
 PLAYBOOK = {"page": "templates/renewal-playbook-and-churn-codes.md", "sources": ["sfben"]}

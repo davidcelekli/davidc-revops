@@ -286,7 +286,7 @@ class Journey(Base):
         self.assertIn("accounts", m["so_what"])
 
     def timeline_files(self):
-        """The shape revops-deal-journeys writes: timeline_touchpoints.csv and timeline_milestones.csv."""
+        """The shape revops-stage-conversion writes: timeline_touchpoints.csv and timeline_milestones.csv."""
         write_csv(os.path.join(self.dir, "tp.csv"), [
             ["account", "timestamp", "channel", "direction", "subject", "person", "opportunity_id"],
             ["B1", "2026-01-02", "Email", "outbound", "Email", "K1", ""],
@@ -548,7 +548,11 @@ class BoardMetrics(Base):
         self.assertEqual(r["Magic number"]["value"], "0.75")
         self.assertIn("prior", r["Magic number"]["formula"])
         # CAC payback = 120 / (90 x 0.80) x 12 = 20 months
-        self.assertEqual(r["CAC payback"]["value"], "20.0 months")
+        self.assertEqual(r["CAC payback (net new ARR)"]["value"], "20.0 months")
+        # the label names the revenue term: wiki metrics/cac-payback-period.md lists versions on new MRR,
+        # new-customer ARR (revops-marketing-performance's) and net new ARR, and says to state which is used
+        self.assertIn("net new ARR", r["CAC payback (net new ARR)"]["formula"])
+        self.assertIn("cac-payback-period", r["CAC payback (net new ARR)"]["formula"])
         # burn multiple = 300 / 90 = 3.33x
         self.assertEqual(r["Burn multiple"]["value"], "3.33x")
         # Rule of 40 = ARR growth 1340/1000 - 1 = 34% + FCF margin -960/1160 = -82.8% -> -48.8%
@@ -562,7 +566,7 @@ class BoardMetrics(Base):
         m = self.model(self.files(q4_new="-10"))
         r = self.by_metric(m)
         self.assertIn("not defined", r["Burn multiple"]["value"])
-        self.assertIn("not defined", r["CAC payback"]["value"])
+        self.assertIn("not defined", r["CAC payback (net new ARR)"]["value"])
 
     def test_bridge_only_still_gives_net_new_arr(self):
         w = self.files()
@@ -602,7 +606,14 @@ class RevenueTemplate(unittest.TestCase):
         self.assertIn("trailing 12 months", bridge["so_what"])
         self.assertNotIn("105%", json.dumps(spec))
         eff = [m for m in page["widgets"] if m["id"] == "efficiency"][0]
-        self.assertEqual(len(bd.unpack(eff["data"])), 6)
+        rows = {r["metric"]: r for r in bd.unpack(eff["data"])}
+        # the six efficiency metrics, plus the board rows the sample's finance file has inputs for
+        self.assertEqual(len(rows), 11)
+        self.assertTrue(rows["Runway"]["value"].endswith("months"))
+        self.assertIn("61 of 92 days", rows["Runway"]["inputs"])   # Q4 has run to 2026-11-30
+        # planted: LTV and CAC with no churn basis are not shown as numbers
+        self.assertEqual(rows["LTV:CAC"]["value"], "not assessed")
+        self.assertEqual(rows["Customer lifetime value"]["value"], "not assessed")
 
 
 if __name__ == "__main__":

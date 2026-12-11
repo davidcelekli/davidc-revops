@@ -1,8 +1,8 @@
-"""revops-data-audit cases, keyed to the RevOps wiki (data model, account hierarchy, duplicates)."""
+"""revops-crm-data-audit cases, keyed to the RevOps wiki (data model, account hierarchy, duplicates)."""
 from _lib import write_case
 
 PREFIX = "DA"
-SKILL = "revops-data-audit"
+SKILL = "revops-crm-data-audit"
 CMD = ("{py} {skill}/scripts/data_audit.py --opportunities {input}/opportunities.csv --accounts {input}/accounts.csv "
        "--contacts {input}/contacts.csv --users {input}/users.csv --stages {input}/stages.csv "
        "--contact-roles {input}/contact_roles.csv --as-of 2026-11-30 --out {out}")

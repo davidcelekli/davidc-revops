@@ -799,7 +799,7 @@ def cc_pack(K, p):
 
 
 REGISTRY = {
-    # pipeline-forecast: deal_risks.csv reasons (skills/revops-pipeline-forecast/scripts/pipeline_forecast.py)
+    # pipeline-forecast: deal_risks.csv reasons (skills/revops-pipeline-health-forecast/scripts/pipeline_forecast.py)
     ("pipeline-forecast", "pushed_3plus"): pf_reason(r"close date pushed \d+ times"),
     ("pipeline-forecast", "stalled"): pf_reason(r"\d+ days in stage, [\d.]+x the median"),
     ("pipeline-forecast", "aged_in_stage"): pf_reason(r"\d+ days in stage, [\d.]+x the median"),
@@ -823,7 +823,7 @@ REGISTRY = {
     ("deal-journeys", "conversion_by_type"): dj_conversion_by_type,
     ("deal-journeys", "engagement_variables"): dj_engagement,
     ("pipeline-forecast", "pipeline_totals"): pf_totals,
-    # data-audit: issues.csv check names (skills/revops-data-audit/scripts/data_audit.py CHECKS)
+    # data-audit: issues.csv check names (skills/revops-crm-data-audit/scripts/data_audit.py CHECKS)
     ("data-audit", "orphan"): da_issue("orphan"),
     ("data-audit", "duplicate_account"): da_issue("duplicate_account", "accounts"),
     ("data-audit", "duplicate_contact"): da_issue("duplicate_contact", "contacts"),

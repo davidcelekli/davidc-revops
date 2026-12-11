@@ -1,0 +1,2602 @@
+{
+ "company": "Northwind Analytics (made-up sample company)",
+ "as_of": "2026-12-11",
+ "scope": "all stages",
+ "profile": [
+  "Horizontal SaaS",
+  "Hybrid motion",
+  "Hybrid pricing",
+  "Inside sales",
+  "Mid-market",
+  "Product-led growth (PLG)",
+  "Sensitive data",
+  "Simple deals",
+  "Software platform"
+ ],
+ "kit_counts": {
+  "areas": 13,
+  "connective_topics": 12,
+  "failure_modes": 66,
+  "questions": 300,
+  "rubrics": 13,
+  "segments": 26,
+  "stages": 6
+ },
+ "coverage": {
+  "planned": 282,
+  "skipped": 18,
+  "answered": 15,
+  "planned_unanswered": [
+   "MKT-Q02",
+   "MKT-Q03",
+   "MKT-Q04",
+   "MKT-Q05",
+   "MKT-Q06",
+   "MKT-Q07",
+   "MKT-Q08",
+   "MKT-Q09",
+   "MKT-Q10",
+   "MKT-Q11",
+   "SDR-Q01",
+   "SDR-Q02",
+   "SDR-Q03",
+   "SDR-Q04",
+   "SDR-Q05",
+   "SDR-Q06",
+   "SDR-Q07",
+   "SDR-Q08",
+   "SDR-Q09",
+   "SDR-Q10",
+   "SDR-Q11",
+   "ICP-Q01",
+   "ICP-Q02",
+   "ICP-Q03",
+   "ICP-Q04",
+   "ICP-Q05",
+   "ICP-Q06",
+   "ICP-Q07",
+   "ICP-Q08",
+   "ICP-Q09",
+   "ICP-Q10",
+   "ICP-Q11",
+   "LLC-Q02",
+   "LLC-Q03",
+   "LLC-Q04",
+   "LLC-Q05",
+   "LLC-Q06",
+   "LLC-Q07",
+   "LLC-Q08",
+   "LLC-Q09",
+   "LLC-Q10",
+   "LLC-Q11",
+   "LLC-Q12",
+   "LLC-Q13",
+   "LLC-Q14",
+   "LLC-Q15",
+   "LLC-Q17",
+   "LLC-Q18",
+   "LLC-Q19",
+   "LLC-Q20",
+   "CPQ-Q01",
+   "CPQ-Q02",
+   "CPQ-Q03",
+   "CPQ-Q04",
+   "CPQ-Q05",
+   "CPQ-Q06",
+   "CPQ-Q07",
+   "CPQ-Q08",
+   "CPQ-Q09",
+   "CPQ-Q10",
+   "DDK-Q02",
+   "DDK-Q03",
+   "DDK-Q04",
+   "DDK-Q05",
+   "DDK-Q06",
+   "DDK-Q07",
+   "DDK-Q08",
+   "DDK-Q09",
+   "DDK-Q10",
+   "PSC-Q01",
+   "PSC-Q03",
+   "PSC-Q04",
+   "PSC-Q05",
+   "PSC-Q06",
+   "PSC-Q07",
+   "PSC-Q09",
+   "PSC-Q10",
+   "PSC-Q11",
+   "PSC-Q13",
+   "PSC-Q14",
+   "SAL-Q01",
+   "SAL-Q05",
+   "SAL-Q06",
+   "SAL-Q07",
+   "SAL-Q09",
+   "SAL-Q10",
+   "SAL-Q13",
+   "PIP-Q02",
+   "PIP-Q03",
+   "PIP-Q04",
+   "PIP-Q05",
+   "PIP-Q06",
+   "PIP-Q07",
+   "PIP-Q08",
+   "PIP-Q09",
+   "PIP-Q10",
+   "PIP-Q11",
+   "PIP-Q12",
+   "PIP-Q13",
+   "PIP-Q14",
+   "PIP-Q15",
+   "PIP-Q17",
+   "FCS-Q02",
+   "FCS-Q03",
+   "FCS-Q04",
+   "FCS-Q05",
+   "FCS-Q06",
+   "FCS-Q07",
+   "FCS-Q08",
+   "FCS-Q09",
+   "FCS-Q10",
+   "FCS-Q11",
+   "FCS-Q12",
+   "BIL-Q02",
+   "BIL-Q03",
+   "BIL-Q04",
+   "BIL-Q05",
+   "BIL-Q06",
+   "BIL-Q07",
+   "BIL-Q08",
+   "BIL-Q10",
+   "CWH-Q02",
+   "CWH-Q03",
+   "CWH-Q05",
+   "CWH-Q07",
+   "CWH-Q08",
+   "CWH-Q10",
+   "FIN-Q01",
+   "FIN-Q02",
+   "FIN-Q03",
+   "FIN-Q04",
+   "FIN-Q05",
+   "FIN-Q07",
+   "FIN-Q08",
+   "FIN-Q09",
+   "CSM-Q02",
+   "CSM-Q03",
+   "CSM-Q04",
+   "CSM-Q05",
+   "CSM-Q06",
+   "CSM-Q07",
+   "CSM-Q08",
+   "CSM-Q09",
+   "CSM-Q10",
+   "CSM-Q11",
+   "CSM-Q12",
+   "SUP-Q01",
+   "SUP-Q02",
+   "SUP-Q03",
+   "SUP-Q04",
+   "SUP-Q05",
+   "SUP-Q06",
+   "SUP-Q07",
+   "SUP-Q09",
+   "SUP-Q10",
+   "ONB-Q01",
+   "ONB-Q02",
+   "ONB-Q03",
+   "ONB-Q04",
+   "ONB-Q05",
+   "ONB-Q06",
+   "ONB-Q07",
+   "ONB-Q08",
+   "ONB-Q09",
+   "ONB-Q10",
+   "ONB-Q11",
+   "ONB-Q12",
+   "REN-Q02",
+   "REN-Q03",
+   "REN-Q04",
+   "REN-Q05",
+   "REN-Q06",
+   "REN-Q07",
+   "REN-Q08",
+   "REN-Q09",
+   "REN-Q10",
+   "REN-Q11",
+   "REN-Q12",
+   "DMO-Q01",
+   "DMO-Q02",
+   "DMO-Q03",
+   "DMO-Q04",
+   "DMO-Q05",
+   "DMO-Q06",
+   "DMO-Q07",
+   "DMO-Q08",
+   "DMO-Q09",
+   "DMO-Q10",
+   "DMO-Q11",
+   "ENB-Q01",
+   "ENB-Q02",
+   "ENB-Q03",
+   "ENB-Q04",
+   "ENB-Q05",
+   "ENB-Q06",
+   "ENB-Q07",
+   "ENB-Q08",
+   "ENB-Q09",
+   "PLN-Q01",
+   "PLN-Q02",
+   "PLN-Q03",
+   "PLN-Q04",
+   "PLN-Q05",
+   "PLN-Q06",
+   "PLN-Q07",
+   "PLN-Q08",
+   "PLN-Q09",
+   "PLN-Q11",
+   "PLN-Q12",
+   "PLN-Q13",
+   "PLN-Q14",
+   "PLN-Q15",
+   "HND-Q01",
+   "HND-Q02",
+   "HND-Q04",
+   "HND-Q05",
+   "HND-Q06",
+   "HND-Q07",
+   "HND-Q08",
+   "HND-Q09",
+   "HND-Q10",
+   "HND-Q11",
+   "HND-Q12",
+   "HND-Q13",
+   "CAD-Q01",
+   "CAD-Q02",
+   "CAD-Q03",
+   "CAD-Q04",
+   "CAD-Q05",
+   "CAD-Q06",
+   "CAD-Q07",
+   "CAD-Q08",
+   "CAD-Q09",
+   "CAD-Q10",
+   "CAD-Q11",
+   "RPT-Q01",
+   "RPT-Q02",
+   "RPT-Q03",
+   "RPT-Q04",
+   "RPT-Q05",
+   "RPT-Q06",
+   "RPT-Q07",
+   "RPT-Q08",
+   "RPT-Q09",
+   "RPT-Q10",
+   "RPT-Q11",
+   "RPT-Q12",
+   "RTD-Q02",
+   "RTD-Q03",
+   "RTD-Q04",
+   "RTD-Q05",
+   "RTD-Q06",
+   "RTD-Q07",
+   "RTD-Q08",
+   "SYS-Q01",
+   "SYS-Q02",
+   "SYS-Q03",
+   "SYS-Q04",
+   "SYS-Q05",
+   "SYS-Q06",
+   "SYS-Q07",
+   "SYS-Q08",
+   "SYS-Q09",
+   "SYS-Q10",
+   "SYS-Q11",
+   "SYS-Q12",
+   "SYS-Q13"
+  ]
+ },
+ "severity_counts": {
+  "high": 8,
+  "medium": 5
+ },
+ "stages": [
+  {
+   "path": "references/wiki/stages/marketing-demand.md",
+   "title": "Marketing and demand",
+   "order": 1,
+   "areas_scored": 1,
+   "mean_level": 1.0,
+   "lowest_level": 1,
+   "not_scored": [
+    "Business development (SDR/BDR)",
+    "ICP, segmentation and territories",
+    "Lead lifecycle"
+   ],
+   "findings": 2
+  },
+  {
+   "path": "references/wiki/stages/sales-deal-execution.md",
+   "title": "Sales and deal execution",
+   "order": 2,
+   "areas_scored": 2,
+   "mean_level": 1.5,
+   "lowest_level": 1,
+   "not_scored": [
+    "CPQ and quoting",
+    "Procurement, security and compliance review",
+    "Pipeline: stages, hygiene, coverage and win/loss",
+    "Revenue forecasting"
+   ],
+   "findings": 7
+  },
+  {
+   "path": "references/wiki/stages/contract-to-cash.md",
+   "title": "Contract to cash and revenue recognition",
+   "order": 3,
+   "areas_scored": 2,
+   "mean_level": 1.0,
+   "lowest_level": 1,
+   "not_scored": [
+    "Finance and revenue recognition"
+   ],
+   "findings": 2
+  },
+  {
+   "path": "references/wiki/stages/delivery-customer-success.md",
+   "title": "Delivery and customer success",
+   "order": 4,
+   "areas_scored": 1,
+   "mean_level": 1.0,
+   "lowest_level": 1,
+   "not_scored": [
+    "Customer support",
+    "Product delivery, onboarding and implementation"
+   ],
+   "findings": 1
+  },
+  {
+   "path": "references/wiki/stages/renewal-expansion.md",
+   "title": "Renewal and expansion",
+   "order": 5,
+   "areas_scored": 1,
+   "mean_level": 1.0,
+   "lowest_level": 1,
+   "not_scored": [],
+   "findings": 1
+  },
+  {
+   "path": "references/wiki/stages/revops-operating-system.md",
+   "title": "The RevOps operating system",
+   "order": 6,
+   "areas_scored": 0,
+   "mean_level": null,
+   "lowest_level": null,
+   "not_scored": [
+    "Data model",
+    "Enablement: playbooks, SOPs and battlecards",
+    "Go-to-market planning, quotas and compensation",
+    "Handoffs",
+    "Operating cadences",
+    "Reporting and dashboards",
+    "RevOps team design and hiring",
+    "Systems"
+   ],
+   "findings": 3
+  }
+ ],
+ "areas": [
+  {
+   "path": "references/wiki/areas/billing-collections.md",
+   "title": "Billing and collections",
+   "code": "BIL",
+   "stage": "/stages/contract-to-cash.md",
+   "level": 1,
+   "level_name": "Informal",
+   "observed": "A billing tool holds every customer, but schedules are typed from the contract. Usage is billed from spreadsheets. Overdue invoices are chased when someone notices.[mgi: research][unsourced]",
+   "next": "Billing schedules are generated from the booked deal. Payment terms beyond the standard are approved. An ageing report and DSO are reviewed monthly.[operator: operator][phrules: company][stripe: vendor]",
+   "auditor_evidence": "",
+   "findings": []
+  },
+  {
+   "path": "references/wiki/areas/closed-won-handoff.md",
+   "title": "Closed-won handoff",
+   "code": "CWH",
+   "stage": "/stages/contract-to-cash.md",
+   "level": 1,
+   "level_name": "Informal",
+   "observed": "A signed document is expected at close, but not enforced. A person reads each contract to set up billing and provisioning by hand.[operator: operator]",
+   "next": "Closed won requires a signed document and order fields. Order management checks deals against the paper. A report lists won deals with no provisioning.[glkpi: company][operator: operator]",
+   "auditor_evidence": "",
+   "findings": [
+    "Manual provisioning after close",
+    "Booked deal differs from the contract"
+   ]
+  },
+  {
+   "path": "references/wiki/areas/cpq-quoting.md",
+   "title": "CPQ and quoting",
+   "code": "CPQ",
+   "stage": "/stages/sales-deal-execution.md",
+   "level": null,
+   "level_name": null,
+   "observed": null,
+   "next": null,
+   "auditor_evidence": "",
+   "findings": [
+    "Unclear discount authority"
+   ]
+  },
+  {
+   "path": "references/wiki/areas/customer-success.md",
+   "title": "Customer success",
+   "code": "CSM",
+   "stage": "/stages/delivery-customer-success.md",
+   "level": 1,
+   "level_name": "Informal",
+   "observed": "CSMs are assigned, but cadence is up to each one. A health colour is set by hand. Last contact dates aren't in the CRM.[unsourced]",
+   "next": "Tiers with a target cadence and accounts-per-CSM ratio. A formula health score on the account record. Business reviews for the top tier.[tunguz: practitioner][glhealth: company]",
+   "auditor_evidence": "",
+   "findings": [
+    "Health score never tested against churn"
+   ]
+  },
+  {
+   "path": "references/wiki/areas/customer-support.md",
+   "title": "Customer support",
+   "code": "SUP",
+   "stage": "/stages/delivery-customer-success.md",
+   "level": null,
+   "level_name": null,
+   "observed": null,
+   "next": null,
+   "auditor_evidence": "",
+   "findings": []
+  },
+  {
+   "path": "references/wiki/areas/deal-desk.md",
+   "title": "Deal desk",
+   "code": "DDK",
+   "stage": "/stages/sales-deal-execution.md",
+   "level": 2,
+   "level_name": "Written",
+   "observed": "a written matrix and standard exist; requests go through one channel; turnaround is roughly known.[operator: operator][unsourced]",
+   "next": "the quoting tool enforces bands and re-approval on edits; requests are timestamped; custom and roadmap requests have their own approvers; finance sees all non-standard terms before signature.[gitorder: company][gitdd: company][evolv: filing]",
+   "auditor_evidence": "",
+   "findings": [
+    "Unclear discount authority"
+   ]
+  },
+  {
+   "path": "references/wiki/areas/finance-revenue-recognition.md",
+   "title": "Finance and revenue recognition",
+   "code": "FIN",
+   "stage": "/stages/contract-to-cash.md",
+   "level": null,
+   "level_name": null,
+   "observed": null,
+   "next": null,
+   "auditor_evidence": "",
+   "findings": []
+  },
+  {
+   "path": "references/wiki/areas/marketing.md",
+   "title": "Marketing",
+   "code": "MKT",
+   "stage": "/stages/marketing-demand.md",
+   "level": 1,
+   "level_name": "Counting leads",
+   "observed": "MQLs are counted and targeted, but marketing and sales define them differently, and the lead source is free text.[fw2018: company]",
+   "next": "written stage definitions, an SLA with sales, and MQL acceptance reported against a target such as 70–90%.[pedguide: vendor][shoutex: vendor]",
+   "auditor_evidence": "MQL targets only; no sourced-pipeline report",
+   "findings": [
+    "Marketing measured on lead volume"
+   ]
+  },
+  {
+   "path": "references/wiki/areas/onboarding-implementation.md",
+   "title": "Product delivery, onboarding and implementation",
+   "code": "ONB",
+   "stage": "/stages/delivery-customer-success.md",
+   "level": null,
+   "level_name": null,
+   "observed": null,
+   "next": null,
+   "auditor_evidence": "",
+   "findings": []
+  },
+  {
+   "path": "references/wiki/areas/procurement-security-review.md",
+   "title": "Procurement, security and compliance review",
+   "code": "PSC",
+   "stage": "/stages/sales-deal-execution.md",
+   "level": null,
+   "level_name": null,
+   "observed": null,
+   "next": null,
+   "auditor_evidence": "",
+   "findings": []
+  },
+  {
+   "path": "references/wiki/areas/renewals-expansion.md",
+   "title": "Renewals and expansion",
+   "code": "REN",
+   "stage": "/stages/renewal-expansion.md",
+   "level": 1,
+   "level_name": "Informal",
+   "observed": "Renewal opportunities are created by hand, often in the last months. Ownership is informal. Lost renewals have no reason.[unsourced]",
+   "next": "Renewal opportunities are created at close for new business. A written start point exists. Lost renewals carry a churn reason. GRR and NRR are reported overall.[operator: operator][sfben: practitioner]",
+   "auditor_evidence": "",
+   "findings": [
+    "Renewals worked late, through new-business stages"
+   ]
+  },
+  {
+   "path": "references/wiki/areas/sales.md",
+   "title": "Sales",
+   "code": "SAL",
+   "stage": "/stages/sales-deal-execution.md",
+   "level": 1,
+   "level_name": "Informal",
+   "observed": "stages exist in the CRM, but reps move deals on activity; one contact per deal is common; discount offered whenever asked.[ebsta24: vendor][unsourced]",
+   "next": "stage exit criteria, a qualification checklist and role ownership by segment are written; technical wins and trials have criteria on paper.[operator: operator][gitwin: company]",
+   "auditor_evidence": "stages exist, moved on activity; discount offered early",
+   "findings": [
+    "Forecast by gut, with no category rules",
+    "Discounting before value is agreed"
+   ]
+  },
+  {
+   "path": "references/wiki/areas/sdr-bdr.md",
+   "title": "Business development (SDR/BDR)",
+   "code": "SDR",
+   "stage": "/stages/marketing-demand.md",
+   "level": null,
+   "level_name": null,
+   "observed": null,
+   "next": null,
+   "auditor_evidence": "",
+   "findings": []
+  }
+ ],
+ "findings": [
+  {
+   "rank": 1,
+   "path": "references/wiki/failure-modes/stale-pipeline.md",
+   "title": "Stale pipeline left open",
+   "description": "Opportunities with past or repeatedly pushed close dates, or no activity, stay open, inflating pipeline and coverage.",
+   "severity": "high",
+   "effort": "S",
+   "score": 9,
+   "stages": [
+    {
+     "path": "references/wiki/stages/sales-deal-execution.md",
+     "title": "Sales and deal execution"
+    }
+   ],
+   "areas": [
+    {
+     "path": "references/wiki/connective/pipeline-management.md",
+     "title": "Pipeline: stages, hygiene, coverage and win/loss"
+    }
+   ],
+   "heard_in": [
+    {
+     "id": "SAL-Q04",
+     "page": "references/wiki/areas/sales.md",
+     "question": "How many open deals have a close date in the past, or have been pushed more than three times? What happens to them?",
+     "answer": "About a third of open deals have a past close date; we clean them up at quarter end.",
+     "evidence": "opportunity export, open deals with close date before the audit date"
+    }
+   ],
+   "fix": [
+    {
+     "text": "Block past close dates on new or changed records.[sfval: vendor][trailheadval: vendor]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "sfval",
+       "label": "vendor",
+       "source": "references/wiki/sources/salesforce-opportunity-validation-rules.md"
+      },
+      {
+       "id": "trailheadval",
+       "label": "vendor",
+       "source": "references/wiki/sources/salesforce-trailhead-validation-practices.md"
+      }
+     ]
+    },
+    {
+     "text": "Count pushes. A scheduled flow can move overdue dates out 30 days and add one to a counter.[rcoop: practitioner] Reconfirm a twice-pushed date with the champion and lower its category; no deal is pushed a third time without a manager review.[revspire: vendor] One operator also required a reason and next step with every push and kept deals pushed more than twice out of commit.[operator: operator]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "rcoop",
+       "label": "practitioner",
+       "source": "references/wiki/sources/revopscoop-pipeline-hygiene.md"
+      },
+      {
+       "id": "revspire",
+       "label": "vendor",
+       "source": "references/wiki/sources/revspire-pipeline-hygiene.md"
+      },
+      {
+       "id": "operator",
+       "label": "operator",
+       "source": null
+      }
+     ]
+    },
+    {
+     "text": "Close stalled deals as lost, including deals with no next step, and open a new opportunity if the buyer returns.[gitlab: company][pointnine: practitioner]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "gitlab",
+       "label": "company",
+       "source": "references/wiki/sources/gitlab-handbook-gtm-stages.md"
+      },
+      {
+       "id": "pointnine",
+       "label": "practitioner",
+       "source": "references/wiki/sources/pointnine-pipeline-reviews-2020.md"
+      }
+     ]
+    }
+   ],
+   "owner": "RevOps and sales managers.",
+   "owner_roles": [
+    {
+     "path": "references/wiki/roles/crm-administrator.md",
+     "title": "CRM administrator",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/revops-analyst.md",
+     "title": "RevOps analyst",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/sales-operations.md",
+     "title": "Sales operations",
+     "from": "area owner"
+    }
+   ],
+   "watch_metrics": [
+    {
+     "path": "references/wiki/metrics/close-date-push-rate.md",
+     "title": "Close-date push rate"
+    },
+    {
+     "path": "references/wiki/metrics/commit-slip-rate.md",
+     "title": "Commit slip rate"
+    }
+   ],
+   "proof_metrics": [
+    {
+     "path": "references/wiki/metrics/close-date-push-rate.md",
+     "title": "Close-date push rate"
+    }
+   ],
+   "templates": [
+    {
+     "path": "references/wiki/templates/pipeline-hygiene-checklist.md",
+     "title": "Weekly pipeline hygiene checklist and report spec",
+     "scope": "fix"
+    },
+    {
+     "path": "references/wiki/templates/validation-rule-catalogue.md",
+     "title": "Validation rule and stage-gate catalogue",
+     "scope": "fix"
+    }
+   ],
+   "cases": [
+    {
+     "path": "references/wiki/cases/operator-crm-governance-and-automation-release.md",
+     "title": "Operator case: CRM governance with stage gates and canary-tested automations",
+     "scope": "area"
+    }
+   ],
+   "leads_to": [
+    {
+     "path": "references/wiki/failure-modes/fixed-coverage-rule.md",
+     "title": "Fixed coverage rule",
+     "found": false
+    }
+   ],
+   "caused_by_found": [],
+   "notes": []
+  },
+  {
+   "rank": 2,
+   "path": "references/wiki/failure-modes/seller-activity-stages.md",
+   "title": "Stages describe seller activity, not buyer progress",
+   "description": "Opportunity stages are named after things the seller does (demo, proposal sent) and have no exit criteria, so a stage says little about whether the buyer will buy.",
+   "severity": "high",
+   "effort": "M",
+   "score": 6,
+   "stages": [
+    {
+     "path": "references/wiki/stages/sales-deal-execution.md",
+     "title": "Sales and deal execution"
+    }
+   ],
+   "areas": [
+    {
+     "path": "references/wiki/connective/pipeline-management.md",
+     "title": "Pipeline: stages, hygiene, coverage and win/loss"
+    }
+   ],
+   "heard_in": [
+    {
+     "id": "PIP-Q01",
+     "page": "references/wiki/connective/pipeline-management.md",
+     "question": "Walk me through your opportunity stages. For each, what has the buyer done to be in it?",
+     "answer": "Stages are named after what the rep did: demo done, proposal sent.",
+     "evidence": ""
+    },
+    {
+     "id": "SAL-Q02",
+     "page": "references/wiki/areas/sales.md",
+     "question": "What must be true, and recorded, before a deal can move into the value or proposal stage?",
+     "answer": "Reps move a deal to proposal once they have sent a deck. Nothing is required in the CRM.",
+     "evidence": "opportunity export: 0 of 12 stage fields required"
+    }
+   ],
+   "fix": [
+    {
+     "text": "Redefine each stage by what the buyer has done or confirmed.[kdemo: practitioner]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "kdemo",
+       "label": "practitioner",
+       "source": "references/wiki/sources/kellblog-demo-not-a-stage.md"
+      }
+     ]
+    },
+    {
+     "text": "Write entry and exit criteria for each stage, applied the same way by every seller, and map the qualification method's elements to stages, as GitLab's published stages do.[firstround: practitioner][gitlab: company]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "firstround",
+       "label": "practitioner",
+       "source": "references/wiki/sources/firstround-gtm-questions-2023.md"
+      },
+      {
+       "id": "gitlab",
+       "label": "company",
+       "source": "references/wiki/sources/gitlab-handbook-gtm-stages.md"
+      }
+     ]
+    },
+    {
+     "text": "Set stage probabilities from your own conversion history, not defaults.[ktri: practitioner]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "ktri",
+       "label": "practitioner",
+       "source": "references/wiki/sources/kellblog-triangulation-forecasts-2021.md"
+      }
+     ]
+    }
+   ],
+   "owner": "RevOps with sales leadership.",
+   "owner_roles": [
+    {
+     "path": "references/wiki/roles/crm-administrator.md",
+     "title": "CRM administrator",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/revops-analyst.md",
+     "title": "RevOps analyst",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/sales-operations.md",
+     "title": "Sales operations",
+     "from": "area owner"
+    }
+   ],
+   "watch_metrics": [
+    {
+     "path": "references/wiki/metrics/opportunity-stage-conversion.md",
+     "title": "Opportunity stage conversion"
+    }
+   ],
+   "proof_metrics": [
+    {
+     "path": "references/wiki/metrics/opportunity-stage-conversion.md",
+     "title": "Opportunity stage conversion"
+    }
+   ],
+   "templates": [
+    {
+     "path": "references/wiki/templates/opportunity-stage-definitions.md",
+     "title": "Opportunity stage definitions",
+     "scope": "fix"
+    }
+   ],
+   "cases": [
+    {
+     "path": "references/wiki/cases/operator-crm-governance-and-automation-release.md",
+     "title": "Operator case: CRM governance with stage gates and canary-tested automations",
+     "scope": "area"
+    }
+   ],
+   "leads_to": [
+    {
+     "path": "references/wiki/failure-modes/fixed-coverage-rule.md",
+     "title": "Fixed coverage rule",
+     "found": false
+    },
+    {
+     "path": "references/wiki/failure-modes/unenforced-stage-requirements.md",
+     "title": "Stage requirements that aren't enforced",
+     "found": true
+    }
+   ],
+   "caused_by_found": [],
+   "notes": []
+  },
+  {
+   "rank": 3,
+   "path": "references/wiki/failure-modes/unenforced-stage-requirements.md",
+   "title": "Stage requirements that aren't enforced",
+   "description": "Required information for each stage is written down or shown on screen but not enforced, so opportunities advance with blank or placeholder fields.",
+   "severity": "medium",
+   "effort": "S",
+   "score": 6,
+   "stages": [
+    {
+     "path": "references/wiki/stages/sales-deal-execution.md",
+     "title": "Sales and deal execution"
+    }
+   ],
+   "areas": [
+    {
+     "path": "references/wiki/connective/pipeline-management.md",
+     "title": "Pipeline: stages, hygiene, coverage and win/loss"
+    }
+   ],
+   "heard_in": [
+    {
+     "id": "CWH-Q01",
+     "page": "references/wiki/areas/closed-won-handoff.md",
+     "question": "What has to be true before a deal can be marked closed won, and what stops a rep marking it won early?",
+     "answer": "A deal can be marked won without a signed order form attached.",
+     "evidence": ""
+    },
+    {
+     "id": "SAL-Q02",
+     "page": "references/wiki/areas/sales.md",
+     "question": "What must be true, and recorded, before a deal can move into the value or proposal stage?",
+     "answer": "Reps move a deal to proposal once they have sent a deck. Nothing is required in the CRM.",
+     "evidence": "opportunity export: 0 of 12 stage fields required"
+    }
+   ],
+   "fix": [
+    {
+     "text": "Enforce the few fields that prove each stage's exit criteria: stage-required properties or pipeline rules in HubSpot, validation rules in Salesforce.[hsdeal: vendor][hsrules: vendor][sfval: vendor]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "hsdeal",
+       "label": "vendor",
+       "source": "references/wiki/sources/hubspot-deal-pipelines.md"
+      },
+      {
+       "id": "hsrules",
+       "label": "vendor",
+       "source": "references/wiki/sources/hubspot-pipeline-rules.md"
+      },
+      {
+       "id": "sfval",
+       "label": "vendor",
+       "source": "references/wiki/sources/salesforce-opportunity-validation-rules.md"
+      }
+     ]
+    },
+    {
+     "text": "Examples from public documentation: products before passing an early stage, no close dates in the past (on new or changed records only), a reason and competitor on loss, and written detail on large losses.[sfval: vendor][trailheadval: vendor][gitlab: company]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "sfval",
+       "label": "vendor",
+       "source": "references/wiki/sources/salesforce-opportunity-validation-rules.md"
+      },
+      {
+       "id": "trailheadval",
+       "label": "vendor",
+       "source": "references/wiki/sources/salesforce-trailhead-validation-practices.md"
+      },
+      {
+       "id": "gitlab",
+       "label": "company",
+       "source": "references/wiki/sources/gitlab-handbook-gtm-stages.md"
+      }
+     ]
+    },
+    {
+     "text": "One operator's company enforced, by validation rule, a value case with linked executive backer and advocate, technical sign-off before the trial ended, and a quote matching the contract before the commercial offer closed.[operator: operator]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "operator",
+       "label": "operator",
+       "source": null
+      }
+     ]
+    }
+   ],
+   "owner": "RevOps, with the CRM administrator.",
+   "owner_roles": [
+    {
+     "path": "references/wiki/roles/crm-administrator.md",
+     "title": "CRM administrator",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/revops-analyst.md",
+     "title": "RevOps analyst",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/sales-operations.md",
+     "title": "Sales operations",
+     "from": "area owner"
+    }
+   ],
+   "watch_metrics": [
+    {
+     "path": "references/wiki/metrics/stage-field-completeness.md",
+     "title": "Stage field completeness"
+    }
+   ],
+   "proof_metrics": [
+    {
+     "path": "references/wiki/metrics/stage-field-completeness.md",
+     "title": "Stage field completeness"
+    }
+   ],
+   "templates": [
+    {
+     "path": "references/wiki/templates/opportunity-stage-definitions.md",
+     "title": "Opportunity stage definitions",
+     "scope": "fix"
+    },
+    {
+     "path": "references/wiki/templates/validation-rule-catalogue.md",
+     "title": "Validation rule and stage-gate catalogue",
+     "scope": "fix"
+    }
+   ],
+   "cases": [
+    {
+     "path": "references/wiki/cases/operator-crm-governance-and-automation-release.md",
+     "title": "Operator case: CRM governance with stage gates and canary-tested automations",
+     "scope": "failure mode"
+    }
+   ],
+   "leads_to": [
+    {
+     "path": "references/wiki/failure-modes/unreliable-loss-reasons.md",
+     "title": "Loss reasons nobody can learn from",
+     "found": false
+    }
+   ],
+   "caused_by_found": [
+    {
+     "path": "references/wiki/failure-modes/seller-activity-stages.md",
+     "title": "Stages describe seller activity, not buyer progress"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "rank": 4,
+   "path": "references/wiki/failure-modes/forecast-without-category-rules.md",
+   "title": "Forecast by gut, with no category rules",
+   "description": "Forecast categories exist in the CRM but have no written evidence rules, so each rep's commit means something different and the forecast is a guess.",
+   "severity": "high",
+   "effort": "M",
+   "score": 6,
+   "stages": [
+    {
+     "path": "references/wiki/stages/sales-deal-execution.md",
+     "title": "Sales and deal execution"
+    }
+   ],
+   "areas": [
+    {
+     "path": "references/wiki/areas/sales.md",
+     "title": "Sales"
+    },
+    {
+     "path": "references/wiki/connective/revenue-forecasting.md",
+     "title": "Revenue forecasting"
+    }
+   ],
+   "heard_in": [
+    {
+     "id": "FCS-Q01",
+     "page": "references/wiki/connective/revenue-forecasting.md",
+     "question": "Walk me through a forecast week. Who submits what, on which day, and how does it roll up to the number the company reports?",
+     "answer": "Managers send a number on Monday; there are no written rules for commit or best case.",
+     "evidence": ""
+    }
+   ],
+   "fix": [
+    {
+     "text": "Write evidence rules for each category. A vendor's commit checklist: a buyer with authority, a confirmed start date, a mutual action plan, an understood purchase process and a reason to buy now.[sloftfc: vendor] One operator added: pricing agreed, signing started, no known blockers, manager sign-off.[operator: operator]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "sloftfc",
+       "label": "vendor",
+       "source": "references/wiki/sources/salesloft-forecast-categories.md"
+      },
+      {
+       "id": "operator",
+       "label": "operator",
+       "source": null
+      }
+     ]
+    },
+    {
+     "text": "Name the numbers. One CRO asked each leader for a commit (worst case), a most likely and a stretch number every week.[frdegnan: practitioner]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "frdegnan",
+       "label": "practitioner",
+       "source": "references/wiki/sources/firstround-degnan-snowflake-2026.md"
+      }
+     ]
+    },
+    {
+     "text": "Let stages suggest, not decide. Map stages to default categories, let reps move a deal only within the rules, and record manager adjustments separately.[sfth: vendor] Forecasting research advises written reasons for every judgmental adjustment, and tracking whether they helped.[fildes07: research]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "sfth",
+       "label": "vendor",
+       "source": "references/wiki/sources/salesforce-trailhead-forecasting-setup.md"
+      },
+      {
+       "id": "fildes07",
+       "label": "research",
+       "source": "references/wiki/sources/fildes-goodwin-interfaces-2007-judgment.md"
+      }
+     ]
+    }
+   ],
+   "owner": "RevOps with sales leadership.",
+   "owner_roles": [
+    {
+     "path": "references/wiki/roles/customer-success-operations.md",
+     "title": "Customer success operations",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/enablement-manager.md",
+     "title": "Enablement manager",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/revops-leader.md",
+     "title": "RevOps leader",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/sales-operations.md",
+     "title": "Sales operations",
+     "from": "area owner"
+    }
+   ],
+   "watch_metrics": [
+    {
+     "path": "references/wiki/metrics/close-date-push-rate.md",
+     "title": "Close-date push rate"
+    },
+    {
+     "path": "references/wiki/metrics/commit-slip-rate.md",
+     "title": "Commit slip rate"
+    },
+    {
+     "path": "references/wiki/metrics/forecast-category-conversion.md",
+     "title": "Forecast category conversion"
+    }
+   ],
+   "proof_metrics": [
+    {
+     "path": "references/wiki/metrics/forecast-accuracy.md",
+     "title": "Forecast accuracy"
+    }
+   ],
+   "templates": [
+    {
+     "path": "references/wiki/templates/forecast-call-agenda.md",
+     "title": "Forecast call agenda and forecast category definitions",
+     "scope": "fix"
+    }
+   ],
+   "cases": [
+    {
+     "path": "references/wiki/cases/public-datadog-land-and-expand.md",
+     "title": "Public case: Datadog's land-and-expand model",
+     "scope": "area"
+    },
+    {
+     "path": "references/wiki/cases/public-mongodb-usage-comp.md",
+     "title": "Public case: MongoDB's three attempts at paying sellers on a usage product",
+     "scope": "area"
+    },
+    {
+     "path": "references/wiki/cases/public-snowflake-consumption-model.md",
+     "title": "Public case: Snowflake's consumption model, and what it did to forecasting and sales pay",
+     "scope": "area"
+    }
+   ],
+   "leads_to": [
+    {
+     "path": "references/wiki/failure-modes/forecast-bias.md",
+     "title": "Forecast bias: sandbagging and happy ears",
+     "found": false
+    }
+   ],
+   "caused_by_found": [],
+   "notes": []
+  },
+  {
+   "rank": 5,
+   "path": "references/wiki/failure-modes/manual-provisioning-after-close.md",
+   "title": "Manual provisioning after close",
+   "description": "After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.",
+   "severity": "high",
+   "effort": "M",
+   "score": 6,
+   "stages": [
+    {
+     "path": "references/wiki/stages/contract-to-cash.md",
+     "title": "Contract to cash and revenue recognition"
+    },
+    {
+     "path": "references/wiki/stages/revops-operating-system.md",
+     "title": "The RevOps operating system"
+    }
+   ],
+   "areas": [
+    {
+     "path": "references/wiki/areas/closed-won-handoff.md",
+     "title": "Closed-won handoff"
+    },
+    {
+     "path": "references/wiki/connective/systems.md",
+     "title": "Systems"
+    }
+   ],
+   "heard_in": [
+    {
+     "id": "CWH-Q04",
+     "page": "references/wiki/areas/closed-won-handoff.md",
+     "question": "After a deal is won, how does the customer get access? Who sets it up, and from what data?",
+     "answer": "Support creates the workspace by hand from an email the rep sends after signature.",
+     "evidence": ""
+    }
+   ],
+   "fix": [
+    {
+     "text": "Capture delivery parameters on the quote, not after close: for a data product the data slice, field bundle, frequency and method; for an API product keys, rate limits and credit balances.[operator: operator]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "operator",
+       "label": "operator",
+       "source": null
+      }
+     ]
+    },
+    {
+     "text": "Keep one product catalogue, with every sellable product mapped to an entitlement in the product.[operator: operator]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "operator",
+       "label": "operator",
+       "source": null
+      }
+     ]
+    },
+    {
+     "text": "Pass the parameters automatically from the CRM to the product and to billing when the booking check passes.[operator: operator] Some companies staff this as a quote-to-cash engineering role; Ramp's sits in engineering, not RevOps.[ramp: company]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "operator",
+       "label": "operator",
+       "source": null
+      },
+      {
+       "id": "ramp",
+       "label": "company",
+       "source": "references/wiki/sources/ramp-postings-2026.md"
+      }
+     ]
+    }
+   ],
+   "owner": "RevOps for the data and integration; the product or delivery team for the set-up.[operator: operator]",
+   "owner_roles": [
+    {
+     "path": "references/wiki/roles/business-systems-analyst.md",
+     "title": "Business systems analyst",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/crm-administrator.md",
+     "title": "CRM administrator",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/deal-desk.md",
+     "title": "Deal desk",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/gtm-engineer.md",
+     "title": "GTM engineer",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/sales-operations.md",
+     "title": "Sales operations",
+     "from": "area owner"
+    }
+   ],
+   "watch_metrics": [
+    {
+     "path": "references/wiki/metrics/time-to-provision.md",
+     "title": "Time to provision"
+    },
+    {
+     "path": "references/wiki/metrics/won-without-provisioning.md",
+     "title": "Won without provisioning"
+    }
+   ],
+   "proof_metrics": [
+    {
+     "path": "references/wiki/metrics/time-to-provision.md",
+     "title": "Time to provision"
+    },
+    {
+     "path": "references/wiki/metrics/won-without-provisioning.md",
+     "title": "Won without provisioning"
+    }
+   ],
+   "templates": [
+    {
+     "path": "references/wiki/templates/closed-won-handoff-package.md",
+     "title": "Closed-won handoff package",
+     "scope": "fix"
+    }
+   ],
+   "cases": [
+    {
+     "path": "references/wiki/cases/operator-deal-desk-and-custom-product-desk.md",
+     "title": "Operator case: a deal desk with a separate custom-product desk",
+     "scope": "failure mode"
+    }
+   ],
+   "leads_to": [
+    {
+     "path": "references/wiki/failure-modes/booked-deal-differs-from-contract.md",
+     "title": "Booked deal differs from the contract",
+     "found": true
+    }
+   ],
+   "caused_by_found": [],
+   "notes": [
+    "the wiki scopes this failure to API product, Complex deals, Data product, Usage-based; confirm it applies here"
+   ]
+  },
+  {
+   "rank": 6,
+   "path": "references/wiki/failure-modes/unclear-discount-authority.md",
+   "title": "Unclear discount authority",
+   "description": "Nobody can say in writing who may approve which discount or term, or the CRM doesn't enforce it, so discounts are set by whoever answers first and drift deeper at quarter end.",
+   "severity": "high",
+   "effort": "M",
+   "score": 6,
+   "stages": [
+    {
+     "path": "references/wiki/stages/sales-deal-execution.md",
+     "title": "Sales and deal execution"
+    }
+   ],
+   "areas": [
+    {
+     "path": "references/wiki/areas/cpq-quoting.md",
+     "title": "CPQ and quoting"
+    },
+    {
+     "path": "references/wiki/areas/deal-desk.md",
+     "title": "Deal desk"
+    }
+   ],
+   "heard_in": [
+    {
+     "id": "SAL-Q03",
+     "page": "references/wiki/areas/sales.md",
+     "question": "At what stage do reps first talk about discount, and who approves it?",
+     "answer": "Discount comes up on the first call when buyers ask about price. Managers approve in chat.",
+     "evidence": ""
+    }
+   ],
+   "fix": [
+    {
+     "text": "Write the matrix. Set discount bands per approver, by segment, using the discount approval matrix (references/wiki/templates/discount-approval-matrix.md). A practitioner's order: bright-line rules first, then enforce them in CPQ, with reps deciding nothing outside a small range.[saastrdisc: practitioner] A published example from 2013: reps up to 20% off list; three management levels up to 30%, 40% and 60%; above that, the chief executive.[larkinwp: research] A vendor training example: above 25% to the sales manager, above 50% to a senior vice president, legal in parallel.[sfappr: vendor] One operator ran rep, then sales manager, then sales VP, with different bands for mid-market and enterprise.[operator: operator] These are examples, not benchmarks.",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "saastrdisc",
+       "label": "practitioner",
+       "source": "references/wiki/sources/saastr-confounding-discounting.md"
+      },
+      {
+       "id": "larkinwp",
+       "label": "research",
+       "source": "references/wiki/sources/larkin-hbs-wp-2013.md"
+      },
+      {
+       "id": "sfappr",
+       "label": "vendor",
+       "source": "references/wiki/sources/salesforce-advanced-approvals.md"
+      },
+      {
+       "id": "operator",
+       "label": "operator",
+       "source": null
+      }
+     ]
+    },
+    {
+     "text": "Tie discount to something the company gets. A product-led company publishes a ladder: the discount rises with yearly spend, is only given for upfront payment, and adjusts for more years paid upfront or longer payment terms.[posthog: company] Approval requests should state the reason, the previous discount and what the company gets in return.[gitorder: company]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "posthog",
+       "label": "company",
+       "source": "references/wiki/sources/posthog-contract-rules.md"
+      },
+      {
+       "id": "gitorder",
+       "label": "company",
+       "source": "references/wiki/sources/gitlab-order-processing.md"
+      }
+     ]
+    },
+    {
+     "text": "Enforce it in the quoting tool. A quote above the rep's band can't be sent until approved, and an edited quote needs approval again.[gitorder: company]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "gitorder",
+       "label": "company",
+       "source": "references/wiki/sources/gitlab-order-processing.md"
+      }
+     ]
+    }
+   ],
+   "owner": "the deal desk or sales operations writes and maintains the matrix, often starting as part of one RevOps person's job;[revopscoop: practitioner] in one operator's chain the sales VP held the final say.[operator: operator]",
+   "owner_roles": [
+    {
+     "path": "references/wiki/roles/business-systems-analyst.md",
+     "title": "Business systems analyst",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/crm-administrator.md",
+     "title": "CRM administrator",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/deal-desk.md",
+     "title": "Deal desk",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/sales-operations.md",
+     "title": "Sales operations",
+     "from": "area owner"
+    }
+   ],
+   "watch_metrics": [
+    {
+     "path": "references/wiki/metrics/average-discount-by-band.md",
+     "title": "Average discount by band"
+    },
+    {
+     "path": "references/wiki/metrics/non-standard-deal-share.md",
+     "title": "Non-standard deal share"
+    }
+   ],
+   "proof_metrics": [
+    {
+     "path": "references/wiki/metrics/average-discount-by-band.md",
+     "title": "Average discount by band"
+    }
+   ],
+   "templates": [
+    {
+     "path": "references/wiki/templates/discount-approval-matrix.md",
+     "title": "Discount approval matrix",
+     "scope": "fix"
+    }
+   ],
+   "cases": [
+    {
+     "path": "references/wiki/cases/operator-deal-desk-and-custom-product-desk.md",
+     "title": "Operator case: a deal desk with a separate custom-product desk",
+     "scope": "failure mode"
+    }
+   ],
+   "leads_to": [
+    {
+     "path": "references/wiki/failure-modes/side-terms-outside-deal-desk.md",
+     "title": "Side terms agreed outside the deal desk",
+     "found": false
+    }
+   ],
+   "caused_by_found": [],
+   "notes": []
+  },
+  {
+   "rank": 7,
+   "path": "references/wiki/failure-modes/booked-deal-differs-from-contract.md",
+   "title": "Booked deal differs from the contract",
+   "description": "The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.",
+   "severity": "high",
+   "effort": "M",
+   "score": 6,
+   "stages": [
+    {
+     "path": "references/wiki/stages/contract-to-cash.md",
+     "title": "Contract to cash and revenue recognition"
+    },
+    {
+     "path": "references/wiki/stages/revops-operating-system.md",
+     "title": "The RevOps operating system"
+    }
+   ],
+   "areas": [
+    {
+     "path": "references/wiki/areas/closed-won-handoff.md",
+     "title": "Closed-won handoff"
+    },
+    {
+     "path": "references/wiki/connective/data-model.md",
+     "title": "Data model"
+    }
+   ],
+   "heard_in": [
+    {
+     "id": "BIL-Q01",
+     "page": "references/wiki/areas/billing-collections.md",
+     "question": "How is a new customer's invoice schedule created: from the booked deal, or typed from the contract?",
+     "answer": "Finance types the invoice schedule from the PDF contract.",
+     "evidence": ""
+    }
+   ],
+   "fix": [
+    {
+     "text": "One source for the deal: the approved quote syncs to the opportunity; reps can't edit products or amounts on the opportunity directly.[operator: operator]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "operator",
+       "label": "operator",
+       "source": null
+      }
+     ]
+    },
+    {
+     "text": "Re-approval on change: any change to an approved quote goes back through approval.[glorder: company]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "glorder",
+       "label": "company",
+       "source": "references/wiki/sources/gitlab-order-processing.md"
+      }
+     ]
+    },
+    {
+     "text": "An order check at close: order management or finance compares every won deal with the signed paper and records the result; GitLab targets 95% approved without rejection.[glkpi: company]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "glkpi",
+       "label": "company",
+       "source": "references/wiki/sources/gitlab-deal-desk-kpis.md"
+      }
+     ]
+    }
+   ],
+   "owner": "RevOps for the sync and rules; finance or order management for the check. Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]",
+   "owner_roles": [
+    {
+     "path": "references/wiki/roles/business-systems-analyst.md",
+     "title": "Business systems analyst",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/crm-administrator.md",
+     "title": "CRM administrator",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/deal-desk.md",
+     "title": "Deal desk",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/revops-leader.md",
+     "title": "RevOps leader",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/sales-operations.md",
+     "title": "Sales operations",
+     "from": "area owner"
+    }
+   ],
+   "watch_metrics": [
+    {
+     "path": "references/wiki/metrics/booking-accuracy.md",
+     "title": "Booking accuracy"
+    }
+   ],
+   "proof_metrics": [
+    {
+     "path": "references/wiki/metrics/booking-accuracy.md",
+     "title": "Booking accuracy"
+    }
+   ],
+   "templates": [
+    {
+     "path": "references/wiki/templates/closed-won-handoff-package.md",
+     "title": "Closed-won handoff package",
+     "scope": "fix"
+    }
+   ],
+   "cases": [
+    {
+     "path": "references/wiki/cases/operator-deal-desk-and-custom-product-desk.md",
+     "title": "Operator case: a deal desk with a separate custom-product desk",
+     "scope": "area"
+    },
+    {
+     "path": "references/wiki/cases/operator-crm-governance-and-automation-release.md",
+     "title": "Operator case: CRM governance with stage gates and canary-tested automations",
+     "scope": "area"
+    },
+    {
+     "path": "references/wiki/cases/operator-renewal-at-close-and-churn-coding.md",
+     "title": "Operator case: renewal opportunities created at close, with churn coded avoidable or unavoidable",
+     "scope": "area"
+    }
+   ],
+   "leads_to": [],
+   "caused_by_found": [
+    {
+     "path": "references/wiki/failure-modes/manual-provisioning-after-close.md",
+     "title": "Manual provisioning after close"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "rank": 8,
+   "path": "references/wiki/failure-modes/early-discounting.md",
+   "title": "Discounting before value is agreed",
+   "description": "Reps offer or discuss discounts before the buyer has agreed the value, which goes with lower win rates and lower prices.",
+   "severity": "medium",
+   "effort": "S",
+   "score": 6,
+   "stages": [
+    {
+     "path": "references/wiki/stages/sales-deal-execution.md",
+     "title": "Sales and deal execution"
+    }
+   ],
+   "areas": [
+    {
+     "path": "references/wiki/areas/sales.md",
+     "title": "Sales"
+    }
+   ],
+   "heard_in": [
+    {
+     "id": "SAL-Q03",
+     "page": "references/wiki/areas/sales.md",
+     "question": "At what stage do reps first talk about discount, and who approves it?",
+     "answer": "Discount comes up on the first call when buyers ask about price. Managers approve in chat.",
+     "evidence": ""
+    }
+   ],
+   "fix": [
+    {
+     "text": "Lock discount fields and approval requests until the negotiation stage.[ebsta24: vendor]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "ebsta24",
+       "label": "vendor",
+       "source": "references/wiki/sources/ebsta-benchmarks-2024.md"
+      }
+     ]
+    },
+    {
+     "text": "Tie every discount to a give-get, such as a larger commitment, longer term, upfront payment, design-partner work or a two-year reference, from a published ladder.[phrules: company][abel: practitioner]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "phrules",
+       "label": "company",
+       "source": "references/wiki/sources/posthog-contract-rules.md"
+      },
+      {
+       "id": "abel",
+       "label": "practitioner",
+       "source": "references/wiki/sources/lenny-abel-founder-led-2024.md"
+      }
+     ]
+    },
+    {
+     "text": "Price early deals from what the problem costs the buyer, and treat each pricing conversation as an experiment.[koomen: practitioner]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "koomen",
+       "label": "practitioner",
+       "source": "references/wiki/sources/yc-koomen-enterprise-sales-2024.md"
+      }
+     ]
+    }
+   ],
+   "owner": "sales leadership with the Deal desk (references/wiki/areas/deal-desk.md); RevOps sets the field rules.",
+   "owner_roles": [
+    {
+     "path": "references/wiki/roles/enablement-manager.md",
+     "title": "Enablement manager",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/sales-operations.md",
+     "title": "Sales operations",
+     "from": "area owner"
+    }
+   ],
+   "watch_metrics": [
+    {
+     "path": "references/wiki/metrics/average-discount-by-band.md",
+     "title": "Average discount by band"
+    }
+   ],
+   "proof_metrics": [
+    {
+     "path": "references/wiki/metrics/opportunity-win-rate.md",
+     "title": "Opportunity win rate"
+    }
+   ],
+   "templates": [
+    {
+     "path": "references/wiki/templates/discount-approval-matrix.md",
+     "title": "Discount approval matrix",
+     "scope": "fix"
+    }
+   ],
+   "cases": [],
+   "leads_to": [],
+   "caused_by_found": [],
+   "notes": []
+  },
+  {
+   "rank": 9,
+   "path": "references/wiki/failure-modes/renewals-worked-late.md",
+   "title": "Renewals worked late, through new-business stages",
+   "description": "Renewal opportunities aren't created ahead of term end, or run through new-business stages with no due date or renewable amount, so risk is found too late and renewal rates can't be measured.",
+   "severity": "high",
+   "effort": "M",
+   "score": 6,
+   "stages": [
+    {
+     "path": "references/wiki/stages/renewal-expansion.md",
+     "title": "Renewal and expansion"
+    },
+    {
+     "path": "references/wiki/stages/sales-deal-execution.md",
+     "title": "Sales and deal execution"
+    }
+   ],
+   "areas": [
+    {
+     "path": "references/wiki/areas/renewals-expansion.md",
+     "title": "Renewals and expansion"
+    },
+    {
+     "path": "references/wiki/connective/pipeline-management.md",
+     "title": "Pipeline: stages, hygiene, coverage and win/loss"
+    }
+   ],
+   "heard_in": [
+    {
+     "id": "REN-Q01",
+     "page": "references/wiki/areas/renewals-expansion.md",
+     "question": "How many days before the renewal date does renewal work start, and does it start earlier for at-risk accounts?",
+     "answer": "Renewal work starts about 30 days before the date, for every account.",
+     "evidence": ""
+    }
+   ],
+   "fix": [
+    {
+     "text": "Create the renewal opportunity automatically when the deal is won, linked to it, with term and auto-renewal fields.[sfben: practitioner][revrenew: practitioner]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "sfben",
+       "label": "practitioner",
+       "source": "references/wiki/sources/salesforceben-renewal-flow.md"
+      },
+      {
+       "id": "revrenew",
+       "label": "practitioner",
+       "source": "references/wiki/sources/revengine-renewals-salesforce.md"
+      }
+     ]
+    },
+    {
+     "text": "Use renewal stages when the work differs. One example: a health check, the renewal conversation, then pricing and terms.[hspipes: vendor][operator: operator]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "hspipes",
+       "label": "vendor",
+       "source": "references/wiki/sources/hubspot-object-pipelines.md"
+      },
+      {
+       "id": "operator",
+       "label": "operator",
+       "source": null
+      }
+     ]
+    },
+    {
+     "text": "Start renewal work at a set point in the term, such as day 270 of an annual subscription, with a call on usage, seats and tier.[gitrenew: company]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "gitrenew",
+       "label": "company",
+       "source": "references/wiki/sources/gitlab-commercial-enablement.md"
+      }
+     ]
+    }
+   ],
+   "owner": "RevOps with customer success.",
+   "owner_roles": [
+    {
+     "path": "references/wiki/roles/compensation-analyst.md",
+     "title": "Compensation analyst",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/crm-administrator.md",
+     "title": "CRM administrator",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/customer-success-operations.md",
+     "title": "Customer success operations",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/revops-analyst.md",
+     "title": "RevOps analyst",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/revops-leader.md",
+     "title": "RevOps leader",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/sales-operations.md",
+     "title": "Sales operations",
+     "from": "area owner"
+    }
+   ],
+   "watch_metrics": [
+    {
+     "path": "references/wiki/metrics/renewal-opportunity-lead-time.md",
+     "title": "Renewal opportunity lead time"
+    }
+   ],
+   "proof_metrics": [
+    {
+     "path": "references/wiki/metrics/renewal-opportunity-lead-time.md",
+     "title": "Renewal opportunity lead time"
+    }
+   ],
+   "templates": [
+    {
+     "path": "references/wiki/templates/opportunity-stage-definitions.md",
+     "title": "Opportunity stage definitions",
+     "scope": "fix"
+    },
+    {
+     "path": "references/wiki/templates/renewal-playbook-and-churn-codes.md",
+     "title": "Renewal playbook and churn reason codes",
+     "scope": "fix"
+    }
+   ],
+   "cases": [
+    {
+     "path": "references/wiki/cases/operator-renewal-at-close-and-churn-coding.md",
+     "title": "Operator case: renewal opportunities created at close, with churn coded avoidable or unavoidable",
+     "scope": "failure mode"
+    }
+   ],
+   "leads_to": [],
+   "caused_by_found": [
+    {
+     "path": "references/wiki/failure-modes/health-score-not-validated.md",
+     "title": "Health score never tested against churn"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "rank": 10,
+   "path": "references/wiki/failure-modes/health-score-not-validated.md",
+   "title": "Health score never tested against churn",
+   "description": "The customer health score uses inputs and weights someone chose, and nobody has checked whether red accounts actually churn more than green ones.",
+   "severity": "medium",
+   "effort": "M",
+   "score": 4,
+   "stages": [
+    {
+     "path": "references/wiki/stages/delivery-customer-success.md",
+     "title": "Delivery and customer success"
+    }
+   ],
+   "areas": [
+    {
+     "path": "references/wiki/areas/customer-success.md",
+     "title": "Customer success"
+    }
+   ],
+   "heard_in": [
+    {
+     "id": "CSM-Q01",
+     "page": "references/wiki/areas/customer-success.md",
+     "question": "What goes into your customer health score, and why those inputs?",
+     "answer": "CSMs set a red/amber/green colour by feel. It has never been checked against churn.",
+     "evidence": ""
+    }
+   ],
+   "fix": [
+    {
+     "text": "Use the Customer health score spec (references/wiki/templates/customer-health-score-spec.md).",
+     "unsourced": false,
+     "evidence": []
+    },
+    {
+     "text": "Store snapshots. Save each account's score and inputs monthly.[hackernoon: practitioner]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "hackernoon",
+       "label": "practitioner",
+       "source": "references/wiki/sources/hackernoon-health-score.md"
+      }
+     ]
+    },
+    {
+     "text": "Test against outcomes. Compare bands with actual renewals and churn, placing each by its renewal due date, and benchmark the score against a one-line usage-drop rule.[gainsight: vendor][hackernoon: practitioner] The operator's teams calibrated inputs and weights against actual churn this way.[operator: operator]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "gainsight",
+       "label": "vendor",
+       "source": "references/wiki/sources/gainsight-renewal-center.md"
+      },
+      {
+       "id": "hackernoon",
+       "label": "practitioner",
+       "source": "references/wiki/sources/hackernoon-health-score.md"
+      },
+      {
+       "id": "operator",
+       "label": "operator",
+       "source": null
+      }
+     ]
+    }
+   ],
+   "owner": "CS operations or RevOps, with the CS leader signing off weight changes.[unsourced]",
+   "owner_roles": [
+    {
+     "path": "references/wiki/roles/customer-success-operations.md",
+     "title": "Customer success operations",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/data-scientist.md",
+     "title": "Data scientist",
+     "from": "area owner"
+    }
+   ],
+   "watch_metrics": [
+    {
+     "path": "references/wiki/metrics/health-score-churn-lift.md",
+     "title": "Health score churn lift"
+    }
+   ],
+   "proof_metrics": [
+    {
+     "path": "references/wiki/metrics/health-score-churn-lift.md",
+     "title": "Health score churn lift"
+    }
+   ],
+   "templates": [
+    {
+     "path": "references/wiki/templates/customer-health-score-spec.md",
+     "title": "Customer health score spec",
+     "scope": "fix"
+    }
+   ],
+   "cases": [
+    {
+     "path": "references/wiki/cases/operator-support-tiering-and-health-score.md",
+     "title": "Operator case: tiering support by customer value, with a health score checked against churn",
+     "scope": "failure mode"
+    }
+   ],
+   "leads_to": [
+    {
+     "path": "references/wiki/failure-modes/renewals-worked-late.md",
+     "title": "Renewals worked late, through new-business stages",
+     "found": true
+    }
+   ],
+   "caused_by_found": [],
+   "notes": []
+  },
+  {
+   "rank": 11,
+   "path": "references/wiki/failure-modes/marketing-measured-on-lead-volume.md",
+   "title": "Marketing measured on lead volume",
+   "description": "Marketing's target is leads or MQLs, not pipeline, so volume rises while quality and sales acceptance fall.",
+   "severity": "medium",
+   "effort": "M",
+   "score": 4,
+   "stages": [
+    {
+     "path": "references/wiki/stages/marketing-demand.md",
+     "title": "Marketing and demand"
+    }
+   ],
+   "areas": [
+    {
+     "path": "references/wiki/areas/marketing.md",
+     "title": "Marketing"
+    },
+    {
+     "path": "references/wiki/connective/lead-lifecycle.md",
+     "title": "Lead lifecycle"
+    }
+   ],
+   "heard_in": [
+    {
+     "id": "MKT-Q01",
+     "page": "references/wiki/areas/marketing.md",
+     "question": "How much do you spend on marketing, and on sales and marketing together, as a share of revenue? What do you compare it with?",
+     "answer": "About 18% of revenue on marketing. Marketing is goaled on MQL volume; nobody reports pipeline sourced.",
+     "evidence": "interview with the head of marketing"
+    }
+   ],
+   "fix": [
+    {
+     "text": "Move marketing's primary target from MQLs to pipeline it sourced, with a quality floor: an acceptance rate that, if missed, triggers a scoring review (one template audits scoring when more than 30% of MQLs are rejected for two months).[rework: vendor]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "rework",
+       "label": "vendor",
+       "source": "references/wiki/sources/rework-sla-template.md"
+      }
+     ]
+    },
+    {
+     "text": "Judge channels on win rate and contract value as well as volume.[ebsta: vendor]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "ebsta",
+       "label": "vendor",
+       "source": "references/wiki/sources/ebsta-pavilion-2025.md"
+      }
+     ]
+    }
+   ],
+   "owner": "the head of marketing and the CRO, with RevOps defining the measures.",
+   "owner_roles": [
+    {
+     "path": "references/wiki/roles/crm-administrator.md",
+     "title": "CRM administrator",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/marketing-operations.md",
+     "title": "Marketing operations",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/revops-leader.md",
+     "title": "RevOps leader",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/sales-operations.md",
+     "title": "Sales operations",
+     "from": "area owner"
+    }
+   ],
+   "watch_metrics": [
+    {
+     "path": "references/wiki/metrics/mql-acceptance-rate.md",
+     "title": "MQL acceptance rate"
+    }
+   ],
+   "proof_metrics": [
+    {
+     "path": "references/wiki/metrics/sourced-pipeline-share.md",
+     "title": "Sourced pipeline share"
+    }
+   ],
+   "templates": [
+    {
+     "path": "references/wiki/templates/lead-account-routing-spec.md",
+     "title": "Lead and account routing rules spec",
+     "scope": "area"
+    }
+   ],
+   "cases": [],
+   "leads_to": [
+    {
+     "path": "references/wiki/failure-modes/stale-scoring-model.md",
+     "title": "Stale scoring model",
+     "found": false
+    }
+   ],
+   "caused_by_found": [],
+   "notes": []
+  },
+  {
+   "rank": 12,
+   "path": "references/wiki/failure-modes/revops-as-ticket-queue.md",
+   "title": "RevOps run as a ticket queue",
+   "description": "RevOps has no written mandate or authority, so it spends its time on incoming requests and admin, and planning, data and process work never gets done.",
+   "severity": "medium",
+   "effort": "M",
+   "score": 4,
+   "stages": [
+    {
+     "path": "references/wiki/stages/revops-operating-system.md",
+     "title": "The RevOps operating system"
+    }
+   ],
+   "areas": [
+    {
+     "path": "references/wiki/connective/revops-team-design.md",
+     "title": "RevOps team design and hiring"
+    }
+   ],
+   "heard_in": [
+    {
+     "id": "RTD-Q01",
+     "page": "references/wiki/connective/revops-team-design.md",
+     "question": "What does RevOps own, what does it support, and where is that written down?",
+     "answer": "RevOps is two people who take requests from a shared channel; nothing written about what they own.",
+     "evidence": ""
+    }
+   ],
+   "fix": [
+    {
+     "text": "Write the mandate first. Define RevOps as a capability before designing structure or roles.[forr23: research] Name what RevOps owns, supports and doesn't touch.",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "forr23",
+       "label": "research",
+       "source": "references/wiki/sources/forrester-revops-myths-2023.md"
+      }
+     ]
+    },
+    {
+     "text": "One front door: an intake form, a scoring rule and service tiers; see the RevOps intake template (references/wiki/templates/revops-intake-and-prioritisation.md). Changes to the CRM follow the change path on Systems (references/wiki/connective/systems.md).[glsys: company]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "glsys",
+       "label": "company",
+       "source": "references/wiki/sources/gitlab-sales-systems.md"
+      }
+     ]
+    },
+    {
+     "text": "Protect project time. At one scaled company, ops team members get at least 50% of their time for their department's strategic project.[workato: practitioner]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "workato",
+       "label": "practitioner",
+       "source": "references/wiki/sources/revopsfm-workato-guymon-2024.md"
+      }
+     ]
+    }
+   ],
+   "owner": "the RevOps leader (references/wiki/roles/revops-leader.md), with the executive they report to.",
+   "owner_roles": [
+    {
+     "path": "references/wiki/roles/revops-leader.md",
+     "title": "RevOps leader",
+     "from": "fix section"
+    }
+   ],
+   "watch_metrics": [
+    {
+     "path": "references/wiki/metrics/sla-compliance-rate.md",
+     "title": "SLA compliance rate"
+    }
+   ],
+   "proof_metrics": [
+    {
+     "path": "references/wiki/metrics/forecast-accuracy.md",
+     "title": "Forecast accuracy"
+    },
+    {
+     "path": "references/wiki/metrics/metric-definition-coverage.md",
+     "title": "Metric definition coverage"
+    }
+   ],
+   "templates": [
+    {
+     "path": "references/wiki/templates/revops-intake-and-prioritisation.md",
+     "title": "RevOps intake and prioritisation",
+     "scope": "area"
+    }
+   ],
+   "cases": [],
+   "leads_to": [],
+   "caused_by_found": [],
+   "notes": []
+  },
+  {
+   "rank": 13,
+   "path": "references/wiki/failure-modes/self-serve-and-sales-split.md",
+   "title": "Self-serve and sales run as separate funnels",
+   "description": "Product signups and sales leads live in separate systems and stages, so product signals never reach sales and nobody owns the accounts in between.",
+   "severity": "high",
+   "effort": "L",
+   "score": 3,
+   "stages": [
+    {
+     "path": "references/wiki/stages/marketing-demand.md",
+     "title": "Marketing and demand"
+    }
+   ],
+   "areas": [
+    {
+     "path": "references/wiki/connective/lead-lifecycle.md",
+     "title": "Lead lifecycle"
+    }
+   ],
+   "heard_in": [
+    {
+     "id": "SAL-Q08",
+     "page": "references/wiki/areas/sales.md",
+     "question": "When does a self-serve or product-led account get a seller, and what happens if the customer is mid-purchase?",
+     "answer": "Self-serve accounts over 20 seats get a rep, but the rep cannot see what the customer already bought online.",
+     "evidence": ""
+    }
+   ],
+   "fix": [
+    {
+     "text": "Join product users to CRM accounts. Anthropic converts personal emails to work emails so signups can be matched to a company (vendor case study).[clay: vendor]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "clay",
+       "label": "vendor",
+       "source": "references/wiki/sources/clay-anthropic-case-study.md"
+      }
+     ]
+    },
+    {
+     "text": "Define PQL and PQA thresholds and route accounts, not signups. A PQL is one user; a PQA groups connected users to show the account's potential, and working only PQLs means chasing the easiest prospects.[poyar: vendor] One practitioner example scores accounts 1–100 daily and sends 80+ to sales; thresholds need testing.[verna: practitioner][pocus: vendor] A new signup is not an MQL.[verna: practitioner]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "poyar",
+       "label": "vendor",
+       "source": "references/wiki/sources/pocus-poyar-pls-2023.md"
+      },
+      {
+       "id": "verna",
+       "label": "practitioner",
+       "source": "references/wiki/sources/verna-pls-guide-2023.md"
+      },
+      {
+       "id": "pocus",
+       "label": "vendor",
+       "source": "references/wiki/sources/pocus-pql-guide-2021.md"
+      }
+     ]
+    },
+    {
+     "text": "Write the ownership rule by threshold, and log a paying account entering sales as expansion. A qualified signal from an existing customer goes to customer success.[pocus: vendor]",
+     "unsourced": false,
+     "evidence": [
+      {
+       "id": "pocus",
+       "label": "vendor",
+       "source": "references/wiki/sources/pocus-pql-guide-2021.md"
+      }
+     ]
+    }
+   ],
+   "owner": "RevOps, with product and data teams.",
+   "owner_roles": [
+    {
+     "path": "references/wiki/roles/crm-administrator.md",
+     "title": "CRM administrator",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/marketing-operations.md",
+     "title": "Marketing operations",
+     "from": "area owner"
+    },
+    {
+     "path": "references/wiki/roles/sales-operations.md",
+     "title": "Sales operations",
+     "from": "area owner"
+    }
+   ],
+   "watch_metrics": [
+    {
+     "path": "references/wiki/metrics/pqa-to-opportunity-rate.md",
+     "title": "PQA conversion to opportunity"
+    }
+   ],
+   "proof_metrics": [
+    {
+     "path": "references/wiki/metrics/pqa-to-opportunity-rate.md",
+     "title": "PQA conversion to opportunity"
+    }
+   ],
+   "templates": [
+    {
+     "path": "references/wiki/templates/lead-account-routing-spec.md",
+     "title": "Lead and account routing rules spec",
+     "scope": "area"
+    }
+   ],
+   "cases": [
+    {
+     "path": "references/wiki/cases/operator-usage-credits-and-early-renewal.md",
+     "title": "Operator case: prepaid credits, burn-down and early renewal",
+     "scope": "failure mode"
+    },
+    {
+     "path": "references/wiki/cases/public-datadog-land-and-expand.md",
+     "title": "Public case: Datadog's land-and-expand model",
+     "scope": "failure mode"
+    }
+   ],
+   "leads_to": [
+    {
+     "path": "references/wiki/failure-modes/owned-account-leads-misrouted.md",
+     "title": "Leads at owned accounts misrouted",
+     "found": false
+    }
+   ],
+   "caused_by_found": [],
+   "notes": []
+  }
+ ],
+ "plan_30_60_90": [
+  {
+   "window": "Days 1-30",
+   "steps": [
+    {
+     "action": "Take a baseline of the signal metrics before changing anything",
+     "metrics": [
+      {
+       "path": "references/wiki/metrics/close-date-push-rate.md",
+       "title": "Close-date push rate"
+      },
+      {
+       "path": "references/wiki/metrics/commit-slip-rate.md",
+       "title": "Commit slip rate"
+      },
+      {
+       "path": "references/wiki/metrics/opportunity-stage-conversion.md",
+       "title": "Opportunity stage conversion"
+      },
+      {
+       "path": "references/wiki/metrics/stage-field-completeness.md",
+       "title": "Stage field completeness"
+      },
+      {
+       "path": "references/wiki/metrics/forecast-category-conversion.md",
+       "title": "Forecast category conversion"
+      },
+      {
+       "path": "references/wiki/metrics/time-to-provision.md",
+       "title": "Time to provision"
+      },
+      {
+       "path": "references/wiki/metrics/won-without-provisioning.md",
+       "title": "Won without provisioning"
+      },
+      {
+       "path": "references/wiki/metrics/average-discount-by-band.md",
+       "title": "Average discount by band"
+      },
+      {
+       "path": "references/wiki/metrics/non-standard-deal-share.md",
+       "title": "Non-standard deal share"
+      },
+      {
+       "path": "references/wiki/metrics/booking-accuracy.md",
+       "title": "Booking accuracy"
+      },
+      {
+       "path": "references/wiki/metrics/renewal-opportunity-lead-time.md",
+       "title": "Renewal opportunity lead time"
+      },
+      {
+       "path": "references/wiki/metrics/health-score-churn-lift.md",
+       "title": "Health score churn lift"
+      },
+      {
+       "path": "references/wiki/metrics/mql-acceptance-rate.md",
+       "title": "MQL acceptance rate"
+      },
+      {
+       "path": "references/wiki/metrics/sla-compliance-rate.md",
+       "title": "SLA compliance rate"
+      },
+      {
+       "path": "references/wiki/metrics/pqa-to-opportunity-rate.md",
+       "title": "PQA conversion to opportunity"
+      }
+     ]
+    },
+    {
+     "finding": "Stale pipeline left open",
+     "rank": 1,
+     "action": "Block past close dates on new or changed records.[sfval: vendor][trailheadval: vendor]",
+     "owner": "RevOps and sales managers.",
+     "page": "references/wiki/failure-modes/stale-pipeline.md",
+     "done_when": [
+      "Close-date push rate"
+     ]
+    },
+    {
+     "finding": "Stage requirements that aren't enforced",
+     "rank": 3,
+     "action": "Enforce the few fields that prove each stage's exit criteria: stage-required properties or pipeline rules in HubSpot, validation rules in Salesforce.[hsdeal: vendor][hsrules: vendor][sfval: vendor]",
+     "owner": "RevOps, with the CRM administrator.",
+     "page": "references/wiki/failure-modes/unenforced-stage-requirements.md",
+     "done_when": [
+      "Stage field completeness"
+     ]
+    },
+    {
+     "finding": "Discounting before value is agreed",
+     "rank": 8,
+     "action": "Lock discount fields and approval requests until the negotiation stage.[ebsta24: vendor]",
+     "owner": "sales leadership with the Deal desk (references/wiki/areas/deal-desk.md); RevOps sets the field rules.",
+     "page": "references/wiki/failure-modes/early-discounting.md",
+     "done_when": [
+      "Opportunity win rate"
+     ]
+    }
+   ]
+  },
+  {
+   "window": "Days 31-60",
+   "steps": [
+    {
+     "finding": "Stages describe seller activity, not buyer progress",
+     "rank": 2,
+     "action": "Redefine each stage by what the buyer has done or confirmed.[kdemo: practitioner]",
+     "owner": "RevOps with sales leadership.",
+     "page": "references/wiki/failure-modes/seller-activity-stages.md",
+     "done_when": [
+      "Opportunity stage conversion"
+     ]
+    },
+    {
+     "finding": "Forecast by gut, with no category rules",
+     "rank": 4,
+     "action": "Write evidence rules for each category. A vendor's commit checklist: a buyer with authority, a confirmed start date, a mutual action plan, an understood purchase process and a reason to buy now.[sloftfc: vendor] One operator added: pricing agreed, signing started, no known blockers, manager sign-off.[operator: operator]",
+     "owner": "RevOps with sales leadership.",
+     "page": "references/wiki/failure-modes/forecast-without-category-rules.md",
+     "done_when": [
+      "Forecast accuracy"
+     ]
+    },
+    {
+     "finding": "Manual provisioning after close",
+     "rank": 5,
+     "action": "Capture delivery parameters on the quote, not after close: for a data product the data slice, field bundle, frequency and method; for an API product keys, rate limits and credit balances.[operator: operator]",
+     "owner": "RevOps for the data and integration; the product or delivery team for the set-up.[operator: operator]",
+     "page": "references/wiki/failure-modes/manual-provisioning-after-close.md",
+     "done_when": [
+      "Time to provision",
+      "Won without provisioning"
+     ]
+    },
+    {
+     "finding": "Unclear discount authority",
+     "rank": 6,
+     "action": "Write the matrix. Set discount bands per approver, by segment, using the discount approval matrix (references/wiki/templates/discount-approval-matrix.md). A practitioner's order: bright-line rules first, then enforce them in CPQ, with reps deciding nothing outside a small range.[saastrdisc: practitioner] A published example from 2013: reps up to 20% off list; three management levels up to 30%, 40% and 60%; above that, the chief executive.[larkinwp: research] A vendor training example: above 25% to the sales manager, above 50% to a senior vice president, legal in parallel.[sfappr: vendor] One operator ran rep, then sales manager, then sales VP, with different bands for mid-market and enterprise.[operator: operator] These are examples, not benchmarks.",
+     "owner": "the deal desk or sales operations writes and maintains the matrix, often starting as part of one RevOps person's job;[revopscoop: practitioner] in one operator's chain the sales VP held the final say.[operator: operator]",
+     "page": "references/wiki/failure-modes/unclear-discount-authority.md",
+     "done_when": [
+      "Average discount by band"
+     ]
+    },
+    {
+     "finding": "Booked deal differs from the contract",
+     "rank": 7,
+     "action": "One source for the deal: the approved quote syncs to the opportunity; reps can't edit products or amounts on the opportunity directly.[operator: operator]",
+     "owner": "RevOps for the sync and rules; finance or order management for the check. Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]",
+     "page": "references/wiki/failure-modes/booked-deal-differs-from-contract.md",
+     "done_when": [
+      "Booking accuracy"
+     ]
+    },
+    {
+     "finding": "Renewals worked late, through new-business stages",
+     "rank": 9,
+     "action": "Create the renewal opportunity automatically when the deal is won, linked to it, with term and auto-renewal fields.[sfben: practitioner][revrenew: practitioner]",
+     "owner": "RevOps with customer success.",
+     "page": "references/wiki/failure-modes/renewals-worked-late.md",
+     "done_when": [
+      "Renewal opportunity lead time"
+     ]
+    },
+    {
+     "finding": "Health score never tested against churn",
+     "rank": 10,
+     "action": "Use the Customer health score spec (references/wiki/templates/customer-health-score-spec.md).",
+     "owner": "CS operations or RevOps, with the CS leader signing off weight changes.[unsourced]",
+     "page": "references/wiki/failure-modes/health-score-not-validated.md",
+     "done_when": [
+      "Health score churn lift"
+     ]
+    },
+    {
+     "finding": "Marketing measured on lead volume",
+     "rank": 11,
+     "action": "Move marketing's primary target from MQLs to pipeline it sourced, with a quality floor: an acceptance rate that, if missed, triggers a scoring review (one template audits scoring when more than 30% of MQLs are rejected for two months).[rework: vendor]",
+     "owner": "the head of marketing and the CRO, with RevOps defining the measures.",
+     "page": "references/wiki/failure-modes/marketing-measured-on-lead-volume.md",
+     "done_when": [
+      "Sourced pipeline share"
+     ]
+    },
+    {
+     "finding": "RevOps run as a ticket queue",
+     "rank": 12,
+     "action": "Write the mandate first. Define RevOps as a capability before designing structure or roles.[forr23: research] Name what RevOps owns, supports and doesn't touch.",
+     "owner": "the RevOps leader (references/wiki/roles/revops-leader.md), with the executive they report to.",
+     "page": "references/wiki/failure-modes/revops-as-ticket-queue.md",
+     "done_when": [
+      "Forecast accuracy",
+      "Metric definition coverage"
+     ]
+    }
+   ]
+  },
+  {
+   "window": "Days 61-90",
+   "steps": [
+    {
+     "finding": "Self-serve and sales run as separate funnels",
+     "rank": 13,
+     "action": "Join product users to CRM accounts. Anthropic converts personal emails to work emails so signups can be matched to a company (vendor case study).[clay: vendor]",
+     "owner": "RevOps, with product and data teams.",
+     "page": "references/wiki/failure-modes/self-serve-and-sales-split.md",
+     "done_when": [
+      "PQA conversion to opportunity"
+     ]
+    },
+    {
+     "action": "Re-score maturity with the same rubric and read the proof metrics against the day-30 baseline",
+     "metrics": [
+      {
+       "path": "references/wiki/metrics/close-date-push-rate.md",
+       "title": "Close-date push rate"
+      },
+      {
+       "path": "references/wiki/metrics/opportunity-stage-conversion.md",
+       "title": "Opportunity stage conversion"
+      },
+      {
+       "path": "references/wiki/metrics/stage-field-completeness.md",
+       "title": "Stage field completeness"
+      },
+      {
+       "path": "references/wiki/metrics/forecast-accuracy.md",
+       "title": "Forecast accuracy"
+      },
+      {
+       "path": "references/wiki/metrics/time-to-provision.md",
+       "title": "Time to provision"
+      },
+      {
+       "path": "references/wiki/metrics/won-without-provisioning.md",
+       "title": "Won without provisioning"
+      },
+      {
+       "path": "references/wiki/metrics/average-discount-by-band.md",
+       "title": "Average discount by band"
+      },
+      {
+       "path": "references/wiki/metrics/booking-accuracy.md",
+       "title": "Booking accuracy"
+      },
+      {
+       "path": "references/wiki/metrics/opportunity-win-rate.md",
+       "title": "Opportunity win rate"
+      },
+      {
+       "path": "references/wiki/metrics/renewal-opportunity-lead-time.md",
+       "title": "Renewal opportunity lead time"
+      },
+      {
+       "path": "references/wiki/metrics/health-score-churn-lift.md",
+       "title": "Health score churn lift"
+      },
+      {
+       "path": "references/wiki/metrics/sourced-pipeline-share.md",
+       "title": "Sourced pipeline share"
+      },
+      {
+       "path": "references/wiki/metrics/metric-definition-coverage.md",
+       "title": "Metric definition coverage"
+      },
+      {
+       "path": "references/wiki/metrics/pqa-to-opportunity-rate.md",
+       "title": "PQA conversion to opportunity"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "warnings": [],
+ "ranking_rule": "pack default: score = severity weight (high 3, medium 2, low 1) x effort weight (S 3, M 2, L 1); ties broken by downstream failures caused, then times heard, then page path",
+ "missing_pages": []
+}

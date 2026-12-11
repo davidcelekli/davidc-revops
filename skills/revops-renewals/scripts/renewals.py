@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Renewal calendar, notice deadlines, auto-renew traps, uplift caps, account risk and retention from contract files.
 
-Read-only: reads CSV/XLSX exports and revops-doc-extract fields.json folders, writes one output folder. Never
+Read-only: reads CSV/XLSX exports and revops-contract-extract fields.json folders, writes one output folder. Never
 network. Standard library only (openpyxl only if an .xlsx is given).
 
     python3 renewals.py --contracts contracts.csv [--doc-extract DIR] [--arr-movements arr_movements.csv]
-        [--signals health_signals.csv] [--contacts contacts.csv] [--as-of YYYY-MM-DD] [--config config.json]
+        [--signals health_signals.csv] [--contacts contacts.csv] [--usage usage.csv] [--signals-long long.csv]
+        [--profile profile.json] [--opportunities opportunities.csv] [--as-of YYYY-MM-DD] [--config config.json]
         [--prep] --out renewals-report/
 """
 
@@ -183,6 +184,24 @@ ALIASES = {
         "open_tickets": ["open_tickets", "support_tickets", "tickets_open", "tickets"],
         "nps": ["nps", "nps_score", "likelihood_to_recommend"],
         "days_late": ["days_late", "payment_late_days", "late_days", "days_past_due"],
+    },
+    "signals_long": {
+        "account": ["account", "account_name", "customer", "account_id"],
+        "date": ["date", "month", "as_of", "snapshot_date"],
+        "signal": ["signal", "metric", "signal_name", "measure"],
+        "value": ["value", "signal_value", "metric_value"],
+    },
+    "opportunities": {
+        "opportunity_id": ["opportunity_id", "opp_id", "opportunity", "deal_id", "id"],
+        "account": ["account", "account_name", "customer", "account_id"],
+        "type": ["type", "opportunity_type", "deal_type"],
+        "stage": ["stage", "deal_stage", "status"],
+        "created_date": ["created_date", "created", "create_date", "created_at"],
+        "close_date": ["close_date", "closed_date", "close", "due_date"],
+        "owner": ["owner", "opportunity_owner", "deal_owner"],
+        "owner_role": ["owner_role", "role", "owner_team", "team"],
+        "segment": ["segment", "customer_segment", "tier"],
+        "contract_id": ["contract_id", "contract", "renews_contract"],
     },
     "contacts": {
         "account": ["account", "account_name", "customer", "account_id"],
@@ -556,7 +575,7 @@ def notice_value(n, unit, text):
     return n, "", {}
 
 
-# ---------------------------------------------------------------- revops-doc-extract fields.json
+# ---------------------------------------------------------------- revops-contract-extract fields.json
 
 DOC_FIELDS = {"renewal_date": "renewal_date", "end_date": "end_date", "start_date": "start_date",
               "term_length": "term_months", "auto_renewal": "auto_renew", "notice_period": "notice_days",
@@ -606,7 +625,7 @@ def load_doc_extract(path):
         except (OSError, ValueError) as e:
             raise InputError(f"{os.path.basename(os.path.dirname(fp))}/fields.json: not readable JSON ({e})")
         if not isinstance(data, dict) or not isinstance(data.get("fields"), list):
-            raise InputError(f"{os.path.basename(os.path.dirname(fp))}/fields.json: not a revops-doc-extract fields file")
+            raise InputError(f"{os.path.basename(os.path.dirname(fp))}/fields.json: not a revops-contract-extract fields file")
         doc = (data.get("document") or {}).get("name") or os.path.basename(os.path.dirname(fp))
         folder = os.path.basename(os.path.dirname(fp))
         by = {f.get("name"): f for f in data["fields"] if isinstance(f, dict)}
@@ -2065,6 +2084,1083 @@ def backtest_text(bt):
     return t + note
 
 
+# ---------------------------------------------------------------- health matrix
+
+# The health matrix fits the score to the business: which signals apply to its pricing, motion, segment and product
+# type (the wiki's customer health score spec, customer-success inputs by model, segment pages), the start weights,
+# bands with actions, and a calibration of every signal and of the whole score against churn and contraction at a
+# fixed lead. With no profile and only the six built-in signals it scores exactly as the health score above; a stated
+# profile or a long-format signals file makes it a fitted matrix, and the at-risk list then uses it.
+
+WIKI = "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/"
+PROFILE_DIMS = {"pricing": ("seat", "usage", "hybrid", "services-heavy", "marketplace"),
+                "motion": ("plg", "sales-led", "hybrid"),
+                "segment": ("smb", "mid-market", "enterprise"),
+                "product": ("application", "api", "data", "infrastructure")}
+PROFILE_KEYS = set(PROFILE_DIMS) | {"key_integrations", "success_milestones", "signals", "weights",
+                                    "contraction_share", "expansion_owner"}
+SCALES = ("share", "trend", "percentile", "score")
+MATRIX_DEFAULTS = {
+    "custom_weight": 10,         # [pack default] start weight of a signal the catalogue doesn't know
+    "contraction_share": 0.2,    # [pack default; the wiki: "downgraded below a set share of its value"] a month's
+                                 # contraction of at least this share of the account's ARR counts as an outcome
+    "auc_z": 1.96,               # [research: Hanley and McNeil 1982] an AUC within 0.5 +/- 1.96 standard errors
+                                 # (the no-signal standard error for these group sizes) predicts nothing
+}
+SENTIMENT_WORDS = {"green": 100.0, "good": 100.0, "high": 100.0, "healthy": 100.0, "yellow": 60.0, "amber": 60.0,
+                   "medium": 60.0, "neutral": 60.0, "red": 10.0, "poor": 10.0, "low": 10.0, "bad": 10.0,
+                   "at risk": 10.0}
+
+
+def _cat(id, label, group, applies, weight, scale, names, source, evidence, note, direction="higher", dated=True):
+    return {"id": id, "label": label, "group": group, "applies": applies, "weight": weight, "scale": scale,
+            "names": names, "source": WIKI + source, "evidence": evidence, "note": note, "direction": direction,
+            "dated": dated}
+
+
+# applies: None = every profile; else a list of alternatives, each {dimension: values} (all must hold), or
+# {"given": key} (the profile lists that key). A dimension not stated never rules a signal out.
+CATALOGUE = [
+    _cat("usage", "Usage trend (logins this 30 days vs the last)", "Product use", None, 30, "built-in", (),
+         "areas/customer-success.md", "operator",
+         "logins are not adoption: count actions tied to the use case where you have them"),
+    _cat("seat_utilisation", "Seat utilisation (seats used / bought)", "Adoption depth",
+         [{"pricing": ("seat", "hybrid")}], 25, "built-in", (), "metrics/product-adoption-depth.md", "company",
+         "the seat-subscription depth measure; one company counts first value at 10% of licences in use"),
+    _cat("support", "Support load (open tickets)", "Support", None, 20, "built-in", (),
+         "cases/operator-support-tiering-and-health-score.md", "operator",
+         "test the direction: engaged customers often file more tickets, and small customers file most of them, "
+         "so read it by tier (ticket count pointed the wrong way in one simulation)"),
+    _cat("support_by_tier", "Support load within the account's value tier (open tickets ranked in its third)",
+         "Support", None, 0, "percentile within tier", (), "cases/operator-support-tiering-and-health-score.md",
+         "operator", "small customers filed most tickets in the operator case, so tickets are ranked against "
+         "accounts of similar value; offered beside the plain count with weight 0 until the calibration supports it",
+         direction="lower"),
+    _cat("nps", "Willingness to recommend (NPS answer)", "Sentiment", None, 15, "built-in", (),
+         "areas/customer-success.md", "operator", "contested: one investor says NPS is of little use for CS"),
+    _cat("late_payment", "Payment behaviour (days late)", "Commercial", None, 10, "built-in", (),
+         "templates/customer-health-score-spec.md", "pack default", "payment overdue; test the direction"),
+    _cat("champion", "Champion or sponsor still there and active", "Relationship", None, 20, "built-in", (),
+         "areas/customer-success.md", "practitioner",
+         "losing the champion is a top churn cause in one investor's view; status is current only, so not tested",
+         dated=False),
+    _cat("commitment_burn", "Consumption vs commitment (burn ratio, capped at 1)", "Commercial",
+         [{"pricing": ("usage", "hybrid")}], 25, "built-in", ("commitment_burn", "burn_ratio"),
+         "metrics/commitment-burn-rate.md", "operator",
+         "slow burn is the renewal risk; fast burn is an early-renewal signal, not extra health"),
+    _cat("api_keys_active", "Active API keys", "Adoption depth",
+         [{"product": ("api", "data", "infrastructure")}], 20, "trend", ("api_keys_active", "active_api_keys",
+                                                                         "api_keys"),
+         "metrics/product-adoption-depth.md", "operator", "API products: keys in use, products called, use cases"),
+    _cat("products_used", "Products or modules in use", "Adoption depth",
+         [{"product": ("api", "data", "infrastructure")}], 20, "percentile",
+         ("products_used", "modules_used", "products_in_use"), "metrics/product-adoption-depth.md", "filing",
+         "multi-product share is a depth measure (Datadog reports 2+, 4+, 6+ products)"),
+    _cat("integrations_live", "Integrations live (share of the key integrations when listed)", "Adoption depth",
+         [{"product": ("api", "data", "infrastructure")}, {"given": "key_integrations"}], 15, "percentile",
+         ("integrations_live", "integrations", "integrations_connected"),
+         "cases/operator-support-tiering-and-health-score.md", "operator",
+         "the share of the customer's base connected through partner integrations was one company's input"),
+    _cat("milestone_progress", "Success milestones reached (share)", "Outcomes",
+         [{"pricing": ("services-heavy",)}, {"given": "success_milestones"}], 25, "share",
+         ("milestone_progress", "milestones_reached"), "segments/services-heavy.md", "company",
+         "services-heavy deals carry a named production milestone and a business metric"),
+    _cat("active_users_trend", "Active users trend", "Product use", [{"motion": ("plg", "hybrid")}], 25, "trend",
+         ("active_users", "weekly_active_users", "monthly_active_users", "active_users_trend"),
+         "segments/plg.md", "company", "one product-led company scores engagement and stickiness"),
+    _cat("plan_limit_used", "Expansion-ready usage (share of the plan limit used)", "Product use",
+         [{"motion": ("plg", "hybrid")}], 10, "share", ("plan_limit_used", "plan_usage_share", "pqa_score"),
+         "segments/plg.md", "survey", "product-qualified account signals decide when a human joins"),
+    _cat("transaction_volume", "Transaction volume trend", "Product use", [{"pricing": ("marketplace",)}], 25,
+         "trend", ("transaction_volume", "gmv", "payments_volume"), "segments/marketplace.md", "filing",
+         "volume is reported alongside revenue where revenue follows it"),
+    _cat("contacts_engaged", "Contacts engaged inside the client", "Relationship", None, 10, "percentile",
+         ("contacts_engaged", "relationships", "active_contacts"), "areas/customer-success.md", "operator",
+         "enterprise accounts need several relationships; one relationship is the warning sign"),
+    _cat("csm_sentiment", "CSM sentiment (green / yellow / red or 0-100)", "Sentiment", None, 10, "score",
+         ("csm_sentiment", "sentiment", "csm_risk"), "templates/customer-health-score-spec.md", "company",
+         "circular input: the score can look predictive only because the CSM already knew; test with and without it"),
+]
+CAT = {c["id"]: c for c in CATALOGUE}
+LONG_NAME = {norm_key(n): c["id"] for c in CATALOGUE for n in c["names"]}
+
+
+def load_profile(path):
+    """The business profile JSON, checked. Errors name the key."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            p = json.load(fh)
+    except (OSError, ValueError) as e:
+        raise InputError(f"profile: {e}")
+    if not isinstance(p, dict):
+        raise InputError("profile: must be a JSON object")
+    bad = sorted(set(p) - PROFILE_KEYS)
+    if bad:
+        raise InputError(f"profile: unknown key(s) {', '.join(bad)} (keys: {', '.join(sorted(PROFILE_KEYS))})")
+    for k, allowed in PROFILE_DIMS.items():
+        if k in p and norm_key(str(p[k])).replace(" ", "-") not in allowed:
+            raise InputError(f"profile: {k} must be one of {', '.join(allowed)}")
+        if k in p:
+            p[k] = norm_key(str(p[k])).replace(" ", "-")
+    for k in ("key_integrations", "success_milestones"):
+        if k in p and not (isinstance(p[k], list) and all(isinstance(x, str) for x in p[k])):
+            raise InputError(f"profile: {k} must be a list of names")
+    if "weights" in p and p["weights"] not in ("start", "recommended"):
+        raise InputError("profile: weights must be \"start\" or \"recommended\"")
+    v = p.get("contraction_share", MATRIX_DEFAULTS["contraction_share"])
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 < v <= 1:
+        raise InputError("profile: contraction_share must be a share above 0, up to 1")
+    sigs = p.get("signals", {})
+    if not isinstance(sigs, dict):
+        raise InputError("profile: signals must be an object of {signal: {weight, direction, scale, label}}")
+    for name, spec in sigs.items():
+        if not isinstance(spec, dict) or set(spec) - {"weight", "direction", "scale", "label"}:
+            raise InputError(f"profile: signals.{name} takes weight, direction, scale, label")
+        w = spec.get("weight", 0)
+        if isinstance(w, bool) or not isinstance(w, (int, float)) or w < 0:
+            raise InputError(f"profile: signals.{name}.weight must be a number of 0 or more")
+        if spec.get("direction", "higher") not in ("higher", "lower"):
+            raise InputError(f"profile: signals.{name}.direction must be higher or lower (which is healthier)")
+        if spec.get("scale", "percentile") not in SCALES:
+            raise InputError(f"profile: signals.{name}.scale must be one of {', '.join(SCALES)}")
+    eo = p.get("expansion_owner")
+    if eo is not None and not (isinstance(eo, str) or (isinstance(eo, dict) and all(
+            isinstance(x, str) for x in eo.values()))):
+        raise InputError("profile: expansion_owner is a role, or {segment: role}")
+    return p
+
+
+def fits_profile(signal, dims):
+    """True, False, or None (the catalogue doesn't know the signal). A signal fits when one of its alternatives holds;
+    a dimension that is not stated or detected never rules a signal out."""
+    c = CAT.get(signal)
+    if c is None:
+        return None
+    if c["applies"] is None:
+        return True
+    for alt in c["applies"]:
+        if "given" in alt:
+            if dims.get(alt["given"], {}).get("value"):
+                return True
+        elif all(dims.get(k, {}).get("value") is None or dims[k]["value"] in v for k, v in alt.items()):
+            return True
+    return False
+
+
+def ruled_out_by_stated(signal, dims):
+    """The signal doesn't fit, and a stated (not detected) dimension is what rules it out."""
+    c = CAT.get(signal)
+    if c is None or fits_profile(signal, dims) is not False:
+        return False
+    keys = {k for alt in c["applies"] for k in alt if k in PROFILE_DIMS}
+    return any(dims.get(k, {}).get("how") == "stated" for k in keys)
+
+
+def fits_specifically(c, dims):
+    """The profile calls for this signal: an alternative whose every dimension is known and matches, or a listed
+    business specific it reads."""
+    if c["applies"] is None:
+        return False
+    for alt in c["applies"]:
+        if "given" in alt:
+            if dims.get(alt["given"], {}).get("value"):
+                return True
+        elif all(dims.get(k, {}).get("value") in v for k, v in alt.items()):
+            return True
+    return False
+
+
+PRICING_WORDS = (("hybrid", "hybrid"), ("commit plus", "hybrid"), ("services", "services-heavy"),
+                 ("marketplace", "marketplace"), ("take rate", "marketplace"), ("usage", "usage"),
+                 ("consumption", "usage"), ("pay as you go", "usage"), ("payg", "usage"), ("metered", "usage"),
+                 ("credit", "usage"), ("seat", "seat"), ("licen", "seat"), ("user", "seat"),
+                 ("subscription", "seat"), ("flat", "seat"))
+
+
+def detect_profile(profile, rows, sig_info, long_names, usage):
+    """Each dimension: stated in the profile, detected from the data (pricing and product only), or not stated."""
+    dims = {}
+    for k in PROFILE_DIMS:
+        if profile and profile.get(k):
+            dims[k] = {"value": profile[k], "how": "stated"}
+    for k in ("key_integrations", "success_milestones"):
+        dims[k] = {"value": list((profile or {}).get(k, [])), "how": "stated" if (profile or {}).get(k) else
+                   "not stated"}
+    if "pricing" not in dims:
+        found = Counter()
+        for r in rows:
+            m = norm_key(r["_c"].get("pricing_model", ""))
+            for w, v in PRICING_WORDS:
+                if w in m:
+                    found[v] += 1
+                    break
+        seats = {"seats_used", "seats_purchased"} <= set(sig_info.get("columns", []))
+        commits = any(usable(r["_c"]["fields"].get("commitment")) for r in rows)
+        if found:
+            kinds = set(found)
+            v = "hybrid" if {"seat", "usage"} <= kinds else found.most_common(1)[0][0]
+            dims["pricing"] = {"value": v, "how": "detected: pricing_model column (" + ", ".join(
+                f"{k} {n}" for k, n in found.most_common()) + ")"}
+        elif commits or usage:
+            v = "hybrid" if seats else "usage"
+            dims["pricing"] = {"value": v, "how": "detected: " + ("commitments" if commits else "a usage file") +
+                               (" and seat columns" if seats else "")}
+        elif seats:
+            dims["pricing"] = {"value": "seat", "how": "detected: seat columns in the signals"}
+    if "product" not in dims:
+        api = sorted(n for n in long_names if LONG_NAME.get(norm_key(n)) == "api_keys_active")
+        if api:
+            dims["product"] = {"value": "api", "how": f"detected: {api[0]} signal"}
+    for k in PROFILE_DIMS:
+        dims.setdefault(k, {"value": None, "how": "not stated"})
+    return dims
+
+
+def load_signals_long(path):
+    """account, date, signal, value rows."""
+    rows, cols, unmatched = read_table(path, "signals_long")
+    name = os.path.basename(path)
+    for need in ("account", "signal", "value"):
+        if rows and need not in cols:
+            raise InputError(f"{name}: no {need} column (a long signals file has account, date, signal, value)")
+    day_first = day_first_for([r.get("date", "") for r in rows])
+    for r in rows:
+        r["_date"] = to_date(r.get("date", ""), day_first)
+    return rows, {"file": name, "rows": len(rows), "columns": sorted(cols), "not_matched": unmatched,
+                  "dated": "date" in cols, "raw": rows}
+
+
+def is_long_file(path):
+    """A --signals file with signal and value columns and none of the wide signal columns is a long file."""
+    try:
+        with open(path, newline="", encoding="utf-8-sig") as fh:
+            head = {norm_header(h) for h in (next(csv.reader(fh), []) or []) if h}
+    except (OSError, UnicodeDecodeError):
+        return False
+    wide = {a for f in SIGNAL_NUMS for a in ALIASES["signals"][f]}
+    has = lambda f: bool(head & {norm_header(a) for a in ALIASES["signals_long"][f]})  # noqa: E731
+    return has("signal") and has("value") and not (head & {norm_header(a) for a in wide})
+
+
+def burn_history(rows, usage):
+    """{account key: [(month end, burn ratio)]} for every contract with a commitment, a start and a renewal date:
+    (consumed so far / committed) / (days elapsed / days in term), month by month. The current burn and the back-test
+    read the same series."""
+    out = defaultdict(list)
+    if not usage:
+        return out
+    commit_rows = [r for r in rows if usable(r["_c"]["fields"].get("commitment"))]
+    per_acct = Counter(norm_key(r["account"]) for r in commit_rows)
+    for r in commit_rows:
+        f = r["_c"]["fields"]
+        st, ren = f.get("start_date"), r["renewal_date"]
+        if not usable(st) or not ren:
+            continue
+        st, ren = st["value"], dt.date.fromisoformat(ren)
+        months = {m: v for (k, m), v in usage.items() if k == ("contract", r["contract_id"])}
+        if not months:
+            if per_acct[norm_key(r["account"])] > 1:
+                continue     # usage by account for two commitments would count twice
+            months = {m: v for (k, m), v in usage.items() if k == ("account", norm_key(r["account"]))}
+        term = (ren - st).days
+        com = f["commitment"]["value"]
+        if term <= 0 or not com:
+            continue
+        used = 0.0
+        for m in sorted(months):
+            if m < dt.date(st.year, st.month, 1) or m >= ren:
+                continue
+            used += months[m]
+            end = add_months(m, 1) - dt.timedelta(days=1)
+            elapsed = (end - st).days + 1
+            if elapsed > 0:
+                out[norm_key(r["account"])].append((end, round((used / com) / (elapsed / term), 3)))
+    return out
+
+
+def _score_text(v):
+    n = to_num(v)
+    if n is not None:
+        return max(0.0, min(100.0, n))
+    return SENTIMENT_WORDS.get(norm_key(v))
+
+
+def value_tiers(rows):
+    """{account key: low / middle / top} by the account's total annual value, split in thirds [pack default]; empty
+    with fewer than 6 accounts carrying a value."""
+    tot = defaultdict(float)
+    for r in rows:
+        if isinstance(r["annual_value"], (int, float)):
+            tot[norm_key(r["account"])] += r["annual_value"]
+    if len(tot) < 6:
+        return {}
+    order = sorted(tot, key=lambda k: (tot[k], k))
+    n = len(order)
+    return {k: ("low", "middle", "top")[min(2, 3 * i // n)] for i, k in enumerate(order)}
+
+
+def matrix_snapshots(sig_rows, long_rows, burn, dims, profile, cfg, tiers=None):
+    """{account key: {date or None: {signal: 0-100}}} from the wide signals, the long file (scaled per signal) and the
+    burn series; plus {signal: spec} for each long signal and the display names."""
+    snaps = defaultdict(lambda: defaultdict(dict))
+    names = {}
+    for r in sig_rows:
+        k = norm_key(r.get("account", ""))
+        names.setdefault(k, r.get("account", ""))
+        snaps[k][r["_date"]].update(signal_scores(r, cfg))
+    if tiers:     # open tickets ranked within the account's value tier, on the same date; fewer is healthier
+        by = defaultdict(list)
+        for r in sig_rows:
+            k = norm_key(r.get("account", ""))
+            if r.get("_open_tickets") is not None and k in tiers:
+                by[(r["_date"], tiers[k])].append((k, r["_open_tickets"]))
+        for (d, _t), kv in by.items():
+            vals = [v for _, v in kv]
+            for k, v in kv:
+                pr = 50.0 if len(vals) == 1 else 100.0 * (sum(x < v for x in vals) + 0.5 * (
+                    sum(x == v for x in vals) - 1)) / (len(vals) - 1)
+                snaps[k][d]["support_by_tier"] = round(100 - pr, 1)
+    for k, series in burn.items():
+        for d, ratio in series:
+            snaps[k][d]["commitment_burn"] = round(min(1.0, max(0.0, ratio)) * 100, 1)
+    user = (profile or {}).get("signals", {})
+    integ = {norm_key(x) for x in dims["key_integrations"]["value"]}
+    miles = {norm_key(x) for x in dims["success_milestones"]["value"]}
+    raw = defaultdict(lambda: defaultdict(dict))       # signal -> account -> date -> value text
+    specs = {}
+    groups = defaultdict(lambda: defaultdict(dict))    # composite -> (account, date) -> {member: done}
+    for r in long_rows:
+        k = norm_key(r.get("account", ""))
+        names.setdefault(k, r.get("account", ""))
+        s = norm_key(r.get("signal", ""))
+        if not s:
+            continue
+        if s in integ:
+            groups["integrations_live"][(k, r["_date"])][s] = (to_num(r.get("value", "")) or 0) > 0
+            continue
+        if s in miles:
+            groups["milestone_progress"][(k, r["_date"])][s] = (to_num(r.get("value", "")) or 0) > 0
+            continue
+        sid = LONG_NAME.get(s, s.replace(" ", "_"))
+        raw[sid][k][r["_date"]] = r.get("value", "")
+    for sid, members in (("integrations_live", integ), ("milestone_progress", miles)):
+        for (k, d), done in groups[sid].items():
+            snaps[k][d][sid] = round(100.0 * sum(done.get(m, False) for m in members) / len(members), 1)
+        if groups[sid]:
+            specs[sid] = {"scale": "share", "direction": "higher", "from": sorted(members)}
+    for sid, per in raw.items():
+        c = CAT.get(sid, {})
+        u = user.get(sid, {})
+        scale = u.get("scale") or (c.get("scale") if c.get("scale") not in (None, "built-in") else None) or \
+            ("share" if sid == "commitment_burn" else "percentile")
+        direction = u.get("direction") or c.get("direction", "higher")
+        specs[sid] = {"scale": scale, "direction": direction}
+        flip = direction == "lower"
+        if scale == "percentile":
+            by_date = defaultdict(list)
+            for k, dv in per.items():
+                for d, v in dv.items():
+                    n = to_num(v)
+                    if n is not None:
+                        by_date[d].append((k, n))
+            for d, kv in by_date.items():
+                vals = [n for _, n in kv]
+                for k, n in kv:
+                    if len(vals) == 1:
+                        pr = 50.0
+                    else:
+                        pr = 100.0 * (sum(x < n for x in vals) + 0.5 * (sum(x == n for x in vals) - 1)) / \
+                            (len(vals) - 1)
+                    snaps[k][d][sid] = round(100 - pr if flip else pr, 1)
+        else:
+            for k, dv in per.items():
+                dated = sorted((d for d in dv if d is not None))
+                for d, v in dv.items():
+                    if scale == "score":
+                        sc = _score_text(v)
+                    elif scale == "share":
+                        n = to_num(v)
+                        sc = None if n is None else max(0.0, min(100.0, n * 100 if n <= 1 else n))
+                    else:   # trend: this value against the one about a month earlier
+                        n = to_num(v)
+                        prev = [p for p in dated if d is not None and 20 <= (d - p).days <= 45]
+                        pv = to_num(dv[prev[-1]]) if prev else None
+                        if n is None or pv is None:
+                            sc = None
+                        elif flip:
+                            sc = 100.0 if n <= 0 or pv <= 0 and n <= 0 else min(1.0, max(pv, 0) / n) * 100
+                        else:
+                            sc = 100.0 if pv <= 0 < n else 0.0 if pv <= 0 else min(1.0, max(n, 0) / pv) * 100
+                    if sc is not None:
+                        if flip and scale in ("score", "share"):
+                            sc = 100 - sc
+                        snaps[k][d][sid] = round(sc, 1)
+    return snaps, specs, names
+
+
+def matrix_weights(present, dims, profile, cfg, fitted, champ):
+    """[{signal, weight, fits_profile, in_score, ...}] for every signal present (and the champion when contacts are
+    given). Without a profile or long signals: the pack's health weights, unchanged."""
+    out = []
+    user = (profile or {}).get("signals", {})
+    order = [s for s in SIGNALS if s in present or (s == "champion" and champ)] + \
+        sorted(s for s in present if s not in SIGNALS)
+    for s in order:
+        c = CAT.get(s)
+        fit = fits_profile(s, dims)
+        if s in cfg["health_weights"]:
+            w = cfg["health_weights"][s]
+        elif not fitted:
+            w = 0       # pack default mode: only the six built-in signals score
+        elif c:
+            w = c["weight"]
+        else:
+            w = MATRIX_DEFAULTS["custom_weight"]
+        if fitted and ruled_out_by_stated(s, dims) and "weight" not in user.get(s, {}):
+            w = 0
+        if "weight" in user.get(s, {}):
+            w = user[s]["weight"]
+        out.append({"signal": s, "label": (user.get(s, {}).get("label") or (c or {}).get("label") or s),
+                    "group": (c or {}).get("group", "Business-specific"), "weight": w, "fits_profile": fit,
+                    "in_score": w > 0, "source": (c or {}).get("source", "your data (not in the wiki catalogue)"),
+                    "evidence": (c or {}).get("evidence", "none"), "note": (c or {}).get("note", "")})
+    return out
+
+
+def latest_matrix(snaps, as_of):
+    """{account key: ({signal: score}, latest date used)}: each signal's latest value on or before as_of; undated
+    values count as current only when the signal has no dated value."""
+    out = {}
+    for k, by_date in snaps.items():
+        cur, used = {}, {}
+        for d in sorted((d for d in by_date if d is not None and d <= as_of)) + ([None] if None in by_date else []):
+            for s, v in by_date[d].items():
+                if d is None and s in cur:
+                    continue
+                cur[s], used[s] = v, d
+        dates = [d for d in used.values() if d is not None]
+        out[k] = (cur, max(dates) if dates else None)
+    return out
+
+
+def matrix_health(snaps, names, champ, weights, as_of, cfg):
+    """The health() shape, scored with the matrix weights."""
+    wcfg = dict(cfg, health_weights={w["signal"]: w["weight"] for w in weights})
+    order = [w["signal"] for w in weights if w["weight"] > 0]
+    by_acct = (champ or {}).get("by_account", {})
+    latest = latest_matrix(snaps, as_of)
+    out = {}
+    for k in list(latest) + [k for k in by_acct if k not in latest]:
+        sc, when = latest.get(k, ({}, None))
+        sc = dict(sc)
+        sc["champion"] = champion_score(by_acct.get(k))
+        score, cov, band = combine({s: v for s, v in sc.items() if s in order}, wcfg) if order else \
+            (None, 0.0, "not assessed: no signals")
+        name = names.get(k) or by_acct[k]["account"]
+        out[name] = {"score": score, "coverage": cov, "band": band, "as_of": when.isoformat() if when else "",
+                     "signals": {s: (round(sc[s], 1) if sc.get(s) is not None else None) for s in order}}
+    return out
+
+
+def calib_outcomes(moves, share):
+    """Outcomes for the calibration: avoidable churn, a month's contraction of at least `share` of the account's ARR,
+    and accounts still holding ARR at the end of the file with neither (stayed). One outcome per account (the first
+    event), as the back-test counts one per churn."""
+    months, table, names, _ = balances(moves)
+    reasons = defaultdict(dict)
+    for m in moves:
+        if m.get("churn_reason"):
+            reasons[m["key"]][m["month"]] = m["churn_reason"]
+    last_end = add_months(months[-1], 1) - dt.timedelta(days=1)
+    first_arr, outcomes, unavoidable = {}, [], 0
+    for k, row in table.items():
+        for m in months:
+            b, mv, e = row[m]
+            if (b or 0) > 0.005 or (e or 0) > 0.005:
+                first_arr[k] = None if m == months[0] and (b or 0) > 0.005 else m
+                break
+        event = False
+        for m in months:
+            b, mv, e = row[m]
+            if b is None or b <= 0.005:
+                continue
+            if e is not None and e <= 0.005:
+                if is_unavoidable(reasons[k].get(m, "")):
+                    unavoidable += 1
+                else:
+                    outcomes.append((k, m, True, "churn"))
+                event = True
+            elif mv["contraction"] >= share * b:
+                outcomes.append((k, m, True, "contraction"))
+                event = True
+            if event:
+                break      # one outcome per account: the first churn or contraction
+        _, _, e = row[months[-1]]
+        if not event and e is not None and e > 0.005:
+            outcomes.append((k, last_end, False, "stayed"))
+    return months, names, first_arr, outcomes, unavoidable
+
+
+def lowest_third_lift(pairs):
+    """Churn rate of the lowest-scoring third over the rate of all: a scale-free lift for any signal."""
+    if not pairs:
+        return None
+    base = sum(p for _, p in pairs) / len(pairs)
+    low = sorted(pairs, key=lambda x: x[0])[:max(1, math.ceil(len(pairs) / 3))]
+    return round((sum(p for _, p in low) / len(low)) / base, 2) if base else None
+
+
+def coin_toss_se(n_pos, n_neg):
+    """Standard error of the AUC when a signal carries no information (the Mann-Whitney null), for these group sizes:
+    sqrt((n_pos + n_neg + 1) / (12 n_pos n_neg)). About 0.1 for 12 churns among 40 accounts."""
+    return math.sqrt((n_pos + n_neg + 1) / (12.0 * n_pos * n_neg)) if n_pos and n_neg else None
+
+
+def calib_row(signal, pairs, cfg):
+    """{accounts, events, AUC, lowest-third lift, coin-toss band, verdict} for one signal or score."""
+    n, ev = len(pairs), sum(p for _, p in pairs)
+    a = auc([v for v, p in pairs if p], [v for v, p in pairs if not p])
+    se = coin_toss_se(ev, n - ev)
+    gap = MATRIX_DEFAULTS["auc_z"] * se if se else None
+    r = {"signal": signal, "accounts": n, "events": ev, "auc": a, "lift_lowest_third": lowest_third_lift(pairs),
+         "coin_toss_band": [round(0.5 - gap, 2), round(0.5 + gap, 2)] if gap else None}
+    if not n or a is None:
+        r["verdict"] = "not tested"
+    elif ev < cfg["backtest_min_churns"] or n < cfg["small_sample"]:
+        r["verdict"] = "small sample"
+    elif a < 0.5 - gap:
+        r["verdict"] = "points the wrong way"
+    elif a <= 0.5 + gap:
+        r["verdict"] = "predicts nothing"
+    else:
+        r["verdict"] = "predicts"
+    return r
+
+
+def score_at_lead(points, wmap, cfg):
+    """(score, event) for each tested outcome, scored with these weights (the champion left out: current only)."""
+    w = {s: (0 if s == "champion" else v) for s, v in wmap.items()}
+    wcfg = dict(cfg, health_weights=w or {"x": 1})
+    out = []
+    for near, pos in points:
+        if not any(w.get(s, 0) > 0 for s in near):
+            continue
+        sc, _cov, band = combine({s: v for s, v in near.items() if w.get(s, 0) > 0}, wcfg)
+        if sc is not None and band in ("Green", "Yellow", "Red"):
+            out.append((sc, pos))
+    return out
+
+
+def calibrate(snaps, weights, moves, cfg, profile, excluded=()):
+    """Each signal's and the whole score's AUC and lift against churn or contraction, read a fixed lead before each
+    outcome, with the small-sample guards of the back-test; recommended weights from the excess AUC of the signals
+    that predict, withheld when the history is too small."""
+    lead = cfg["backtest_lead_days"]
+    share = (profile or {}).get("contraction_share", MATRIX_DEFAULTS["contraction_share"])
+    base = {"lead_days": lead, "outcome": f"churn, or a month's contraction of {round(100 * share)}% or more of "
+            "the account's ARR", "contraction_share": share, "rows": [], "score": None,
+            "recommended_weights": None, "small_sample": True}
+    if not moves:
+        return {**base, "status": "not tested on your data: no arr_movements file",
+                "recommendation_note": "no history: keep the start weights"}
+    months, names, first_arr, outcomes, unavoidable = calib_outcomes(moves, share)
+    if not any(o[2] for o in outcomes):
+        return {**base, "status": "not tested on your data: no churn or contraction in arr_movements",
+                "recommendation_note": "no outcomes to test against: keep the start weights"}
+    wmap = {w["signal"]: w["weight"] for w in weights}
+    per_signal, points, too_new = defaultdict(list), [], 0
+    events = Counter(o[3] for o in outcomes if o[2])
+    for k, when, pos, _kind in outcomes:
+        point = when - dt.timedelta(days=lead)
+        start = first_arr.get(k)
+        if start is not None and add_months(start, cfg["backtest_min_tenure_months"]) > point:
+            too_new += 1
+            continue
+        near = {}
+        for d in sorted(d for d in snaps.get(k, {}) if d is not None and point - dt.timedelta(days=92) < d <= point):
+            near.update(snaps[k][d])
+        for s, v in near.items():
+            per_signal[s].append((v, pos))
+        points.append((near, pos))
+    small_n, min_ev = cfg["small_sample"], cfg["backtest_min_churns"]
+    row = lambda signal, pairs: calib_row(signal, pairs, cfg)  # noqa: E731
+    score_pairs = score_at_lead(points, wmap, cfg)
+
+    rows = []
+    for w in weights:
+        s = w["signal"]
+        if s == "champion" or (CAT.get(s) and not CAT[s]["dated"]):
+            rows.append({"signal": s, "accounts": 0, "events": 0, "auc": None, "lift_lowest_third": None,
+                         "verdict": "not tested", "why": "current status only; no dated history"})
+        else:
+            rows.append(row(s, per_signal.get(s, [])))
+    score = row("whole score", score_pairs)
+    small = score["verdict"] in ("small sample", "not tested")
+    out = {**base, "status": "tested", "events": dict(events), "excluded_unavoidable": unavoidable,
+           "excluded_new": too_new, "rows": rows, "score": score, "small_sample": small, "_points": points,
+           "file_months": [months[0].strftime("%Y-%m"), months[-1].strftime("%Y-%m")]}
+    tested = [r for r in rows if r["verdict"] not in ("not tested",)]
+    best = max((r for r in tested if r["auc"] is not None), key=lambda r: r["auc"], default=None)
+    if small:
+        out["recommendation_note"] = (f"History too small to re-weight (fewer than {min_ev} churns or contractions, "
+                                      f"or fewer than {small_n} accounts, at the {lead}-day lead): keep the start "
+                                      "weights and review each churned account against its score history")
+        return out
+    # a signal with its own small sample (or untested) gets no recommendation and keeps its start weight
+    excess = {r["signal"]: max(0.0, r["auc"] - 0.5) if r["verdict"] == "predicts" and r["signal"] not in excluded
+              else 0.0 for r in tested if r["verdict"] != "small sample"}
+    tot = sum(excess.values())
+    if tot:
+        out["recommended_weights"] = {s: round(100 * v / tot) for s, v in excess.items()}
+        out["recommendation_note"] = (
+            "Weights in proportion to each signal's AUC above a coin toss (0.5), only for signals that predict; "
+            "signals that predict nothing, point the wrong way or do not fit the stated profile get 0; current-only "
+            "signals (champion) and signals with too small a sample of their own keep their start weight. These are "
+            "in-sample: check them on a later period before trusting them")
+        if best and score["auc"] is not None and best["auc"] >= score["auc"]:
+            out["recommendation_note"] += (f". {best['signal']} alone (AUC {best['auc']:.2f}) does as well as the "
+                                           f"whole score (AUC {score['auc']:.2f}): the simpler rule is the better tool")
+    else:
+        out["recommendation_note"] = "No signal predicts churn or contraction on this history: keep the start " \
+                                     "weights and look for better inputs"
+    return out
+
+
+BAND_ACTIONS = [
+    {"band": "Green", "trigger": "none", "action": "normal cadence; look for expansion", "owner": "CSM",
+     "within_days": ""},
+    {"band": "Yellow", "trigger": "entered yellow, or fell 10+ points in 30 days", "action":
+     "extra check-in; review the success plan", "owner": "CSM", "within_days": 14},
+    {"band": "Red", "trigger": "entered red", "action": "risk plan with the manager; executive sponsor call",
+     "owner": "CSM and CS manager", "within_days": 7},
+    {"band": "Any", "trigger": "renewal within 120 days and not green", "action": "add to the renewal risk review",
+     "owner": "renewal owner", "within_days": "weekly"},
+]
+SEGMENT_ACTIONS = {
+    "smb": {"band": "Red (SMB)", "trigger": "entered red", "action": "automated email and in-product contact; a "
+            "person from the pooled team joins on the risk trigger", "owner": "pooled CS", "within_days": 7},
+    "enterprise": {"band": "Red (enterprise)", "trigger": "entered red, or the champion left",
+                   "action": "executive sponsor call and a check of every relationship held in the account",
+                   "owner": "CSM and CS manager", "within_days": 7},
+    "usage": {"band": "Any (usage)", "trigger": "burn ratio 1.2+ or run-out before renewal",
+              "action": "open the early-renewal talk with a bigger commitment", "owner": "account owner",
+              "within_days": 14},
+    "plg": {"band": "Any (PLG)", "trigger": "expansion-ready usage high and no owner", "action":
+            "route the account to a person (product signals decide when a human joins)", "owner": "sales assist",
+            "within_days": 7},
+}
+
+
+def build_matrix(rows, sig, sig_info, long_rows, long_info, usage, champ, profile, moves, as_of, cfg, legacy_hl):
+    """The health matrix document, the health scores the at-risk list uses, and whether the matrix is fitted."""
+    fitted = bool(profile) or bool(long_rows)
+    long_names = sorted({r.get("signal", "") for r in long_rows if r.get("signal")})
+    dims = detect_profile(profile, rows, sig_info, long_names, usage)
+    burn = burn_history(rows, usage)
+    snaps, specs, names = matrix_snapshots(sig, long_rows, burn, dims, profile, cfg, value_tiers(rows))
+    if any("support_by_tier" in v for by_date in snaps.values() for v in by_date.values()):
+        specs["support_by_tier"] = {"scale": "percentile within tier (annual value thirds)", "direction": "lower"}
+    present = {s for by_date in snaps.values() for v in by_date.values() for s in v}
+    weights = matrix_weights(present, dims, profile, cfg, fitted, champ)
+    for w in weights:
+        sp = specs.get(w["signal"])
+        w["scale"] = sp["scale"] if sp else ("built-in" if w["signal"] in SIGNALS or w["signal"] == "commitment_burn"
+                                             else "percentile")
+        w["direction"] = sp["direction"] if sp else ("test the direction" if w["signal"] in ("support",
+                                                                                             "late_payment")
+                                                     else "higher is healthier")
+        if sp and sp.get("from"):
+            w["from"] = sp["from"]
+    user = (profile or {}).get("signals", {})
+    excluded = {w["signal"] for w in weights if ruled_out_by_stated(w["signal"], dims) and
+                "weight" not in user.get(w["signal"], {})}
+    cal = calibrate(snaps, weights, moves, cfg, profile, excluded)
+    flags = []
+    used = "start"
+    points = cal.pop("_points", [])
+    if (profile or {}).get("weights") == "recommended":
+        if cal.get("recommended_weights"):
+            used = "recommended"
+            for w in weights:
+                if w["signal"] in cal["recommended_weights"]:
+                    w["weight"] = cal["recommended_weights"][w["signal"]]
+                    w["in_score"] = w["weight"] > 0
+            r = calib_row("score in use (recommended weights, in-sample)",
+                          score_at_lead(points, {w["signal"]: w["weight"] for w in weights}, cfg), cfg)
+            r.update(weights="recommended", note="in-sample: these weights were fitted on the same history, so this "
+                     "row flatters them; check them on a later period")
+            cal["score_in_use"] = r
+        else:
+            why = cal.get("recommendation_note", "there is no calibration")
+            flags.append({"kind": "note", "signal": "", "text": "recommended weights were asked for, but "
+                          + why[:1].lower() + why[1:] + "; the start weights are used"})
+    if fitted:
+        hl = matrix_health(snaps, names, champ, weights, as_of, cfg)
+    else:
+        hl = legacy_hl
+    for w in weights:
+        s, c = w["signal"], CAT.get(w["signal"])
+        if w["fits_profile"] is False:
+            why = ", ".join(f"{k} {dims[k]['value']}" for k in PROFILE_DIMS if dims[k]["value"] and any(
+                k in alt for alt in (c["applies"] or [])))
+            if ruled_out_by_stated(s, dims):
+                flags.append({"kind": "mismatch", "signal": s, "text": f"{w['label']} is scored, but it does not fit "
+                              f"this business ({why}); it is left out of the score" +
+                              ("" if w["weight"] == 0 else " unless you weight it yourself (you did)")})
+            else:
+                flags.append({"kind": "mismatch", "signal": s, "text": f"{w['label']} may not fit this business "
+                              f"({why}, detected, not confirmed): state the profile to fit the score"})
+        if c and s in ("csm_sentiment",):
+            flags.append({"kind": "note", "signal": s, "text": c["note"]})
+        if s == "usage":
+            flags.append({"kind": "note", "signal": s, "text": c["note"]})
+    for c in CATALOGUE:
+        if c["id"] in present or c["id"] == "champion" or not fits_specifically(c, dims):
+            continue
+        how = "stated" if any(dims[k]["how"] == "stated" for alt in c["applies"] for k in alt if k in PROFILE_DIMS) \
+            or any("given" in alt for alt in c["applies"]) else "detected"
+        name = c["names"][0] if c["names"] else c["id"]
+        add = ("give --usage with a commitment on each contract, or " if c["id"] == "commitment_burn" else "") + \
+            f"add it as a long-format signal ({name})"
+        flags.append({"kind": "missing", "signal": c["id"], "text": f"{c['label']} fits this business ({how} "
+                      f"profile) but is not in your data: {add}"})
+    if "commitment_burn" in present and not any(w["signal"] == "commitment_burn" and w["in_score"] for w in weights):
+        flags.append({"kind": "note", "signal": "commitment_burn", "text": "commitment burn is available and calibrated "
+                      "below, but not in the score: state pricing usage or hybrid in a profile to score it"})
+    for r in cal["rows"]:
+        if r["verdict"] == "predicts nothing":
+            flags.append({"kind": "predicts nothing", "signal": r["signal"], "text": f"{r['signal']} predicts nothing "
+                          f"on this history (AUC {r['auc']:.2f}, inside the coin-toss band "
+                          f"{r['coin_toss_band'][0]}-{r['coin_toss_band'][1]} for this sample): drop it or rework it"})
+        elif r["verdict"] == "points the wrong way":
+            flags.append({"kind": "wrong direction", "signal": r["signal"], "text": f"{r['signal']} points the wrong "
+                          f"way (AUC {r['auc']:.2f}, below the coin-toss band): accounts scoring better on it churned "
+                          "more; test the reverse "
+                          "direction before weighting it"})
+    segment, pricing, motion = dims["segment"]["value"], dims["pricing"]["value"], dims["motion"]["value"]
+    if segment == "enterprise" or (segment is None and cal.get("small_sample")):
+        flags.append({"kind": "note", "signal": "", "text": "few renewals a year: keep the score simple and review "
+                      "each churned account against its score history"})
+    bands = list(BAND_ACTIONS)
+    for key in (segment, "usage" if pricing in ("usage", "hybrid") else None, "plg" if motion in ("plg", "hybrid")
+                else None):
+        if key in SEGMENT_ACTIONS:
+            bands.append(SEGMENT_ACTIONS[key])
+    accounts = sorted(({"account": a, **h} for a, h in hl.items()),
+                      key=lambda x: (x["score"] is None, x["score"] if x["score"] is not None else 0, x["account"]))
+    tot = sum(w["weight"] for w in weights if w["in_score"])
+    for w in weights:
+        w["share_pct"] = round(100 * w["weight"] / tot, 1) if tot and w["in_score"] else 0.0
+    doc = {"skill": "revops-renewals", "as_of": as_of.isoformat(),
+           "mode": "fitted to your profile" if fitted else "pack default", "weights_used": used,
+           "profile": {k: dims[k] for k in PROFILE_DIMS},
+           "business_specifics": {k: dims[k]["value"] for k in ("key_integrations", "success_milestones")},
+           "definition": {"unit": "account", "scale": "0-100",
+                          "bands": {"Green": f"{cfg['health_green']}-100",
+                                    "Yellow": f"{cfg['health_red']}-{cfg['health_green']}",
+                                    "Red": f"0-{cfg['health_red']}"},
+                          "refresh": "each run; keep monthly snapshots so the score can be tested",
+                          "not_scored": f"accounts paying for fewer than {cfg['backtest_min_tenure_months']} months "
+                                        "(left out of the calibration)",
+                          "min_coverage": cfg["health_min_coverage"],
+                          "outcome": cal["outcome"] + f", read {cfg['backtest_lead_days']} days ahead",
+                          "owner_of_definition": "CS operations", "owner_of_actions": "the account's CSM"},
+           "inputs": weights, "flags": flags, "bands": bands, "calibration": cal, "accounts": accounts,
+           "inputs_read": {k: v for k, v in (("signals_long", {x: y for x, y in long_info.items() if x != "raw"}),)
+                           if long_info}}
+    return doc, hl, fitted
+
+
+def matrix_md(doc):
+    """health_matrix.md in the order of the wiki's customer health score spec."""
+    L = ["# Customer health matrix", "",
+         f"As of {doc['as_of']}. Mode: {doc['mode']}" + ("" if doc["mode"] != "pack default" else
+                                                         " (no profile and only the built-in signals: the score "
+                                                         "is the pack's health score; state a profile to fit it)") +
+         f". Weights used: {doc['weights_used']}.", "", "## Profile", ""]
+    L += table(["Dimension", "Value", "How"], [[k, v["value"] or "", v["how"]] for k, v in doc["profile"].items()])
+    bs = doc["business_specifics"]
+    if bs["key_integrations"] or bs["success_milestones"]:
+        L += ["", f"Key integrations: {', '.join(bs['key_integrations']) or 'none listed'}. Success milestones: "
+              f"{', '.join(bs['success_milestones']) or 'none listed'}."]
+    d = doc["definition"]
+    L += ["", "## 1. Definition", ""]
+    L += table(["Item", "Value"], [["Unit scored", d["unit"]], ["Scale", d["scale"]],
+                                   ["Bands", ", ".join(f"{b} {r}" for b, r in d["bands"].items())],
+                                   ["Refresh", d["refresh"]], ["Not scored", d["not_scored"]],
+                                   ["Band needs", f"{round(100 * d['min_coverage'])}% of the weight present"],
+                                   ["Outcome it predicts", d["outcome"]],
+                                   ["Owner of definition", d["owner_of_definition"]],
+                                   ["Owner of actions", d["owner_of_actions"]]])
+    L += ["", "## 2. Inputs and weights", ""]
+    L += table(["Signal", "Group", "Weight", "Share", "Direction", "Scale", "Fits profile", "Source"],
+               [[f"{w['label']} (`{w['signal']}`)", w["group"], fmt_value(w["weight"]),
+                 f"{w['share_pct']}%" if w["in_score"] else "not in score", w["direction"], w["scale"],
+                 {True: "yes", False: "no", None: "your signal"}[w["fits_profile"]],
+                 f"[{w['evidence']}]({w['source']})" if w["source"].startswith("http") else w["source"]]
+                for w in doc["inputs"]])
+    L += ["", "Start weights are [pack default]: shapes to copy, not proven weights. The calibration below says "
+          "which ones the history supports."]
+    L += ["", "## Flags", ""]
+    L += [f"- **{f['kind']}**: {f['text']}" for f in doc["flags"]] or ["None."]
+    L += ["", "## 3. Bands and actions", ""]
+    L += table(["Band", "Trigger", "Action", "Owner", "Within (days)"],
+               [[b["band"], b["trigger"], b["action"], b["owner"], str(b["within_days"])] for b in doc["bands"]])
+    cal = doc["calibration"]
+    L += ["", "## 4. Calibration", ""]
+    if cal.get("status") != "tested":
+        L += [f"{cal['status']}. {cal['recommendation_note']}."]
+    else:
+        ev = cal["events"]
+        L += [f"Each account's signals {cal['lead_days']} days before its outcome ({cal['outcome']}), movements "
+              f"{cal['file_months'][0]} to {cal['file_months'][1]}: {ev.get('churn', 0)} churns and "
+              f"{ev.get('contraction', 0)} contractions. Left out: {cal['excluded_unavoidable']} unavoidable churns, "
+              f"{cal['excluded_new']} outcomes on accounts too new. AUC is the chance an account that churned or "
+              "shrank scored below one that stayed (0.5 is a coin toss; about 0.7 or more is useful, a practitioner "
+              "bar from simulated data). A signal predicts only when its AUC is outside the coin-toss band (0.5 plus "
+              "or minus 1.96 no-signal standard errors for its sample). Lift is the event rate of the lowest-scoring "
+              "third over the rate of all.", ""]
+        rec = cal.get("recommended_weights") or {}
+        L += table(["Signal", "Accounts", "Events", "AUC", "Lift (lowest third)", "Verdict", "Recommended weight"],
+                   [[r["signal"], str(r["accounts"]), str(r["events"]),
+                     f"{r['auc']:.2f}" if r["auc"] is not None else "", fmt_value(r["lift_lowest_third"]) if
+                     r["lift_lowest_third"] is not None else "", r["verdict"],
+                     str(rec[r["signal"]]) if r["signal"] in rec else ""]
+                    for r in cal["rows"] + [cal["score"]] + ([cal["score_in_use"]] if cal.get("score_in_use") else [])])
+        L += ["", f"Recommendation: {cal['recommendation_note']}."]
+    L += ["", "## Accounts", ""]
+    L += ["Every account with a signal, lowest score first. Snapshot is the latest signal date used: an old one "
+          "usually means the account has already left (the at-risk list keeps only accounts with an open contract).",
+          ""]
+    L += table(["Account", "Score", "Band", "Coverage", "Snapshot", "Signals"],
+               [[a["account"], fmt_value(a["score"]) if a["score"] is not None else "", a["band"],
+                 fmt_value(a["coverage"]), a["as_of"], "; ".join(f"{s} {fmt_value(v)}" for s, v in a["signals"].items()
+                                                     if v is not None)] for a in doc["accounts"]])
+    return L
+
+
+def matrix_calibration_line(doc):
+    cal = doc["calibration"]
+    if cal.get("status") != "tested":
+        return f"Calibration of the health matrix: {cal['status']}."
+    sc = cal["score"]
+    t = (f"Calibration of the health matrix ({cal['lead_days']} days ahead, against {cal['outcome']}): the score with "
+         "the start weights has AUC " + (f"{sc['auc']:.2f}" if sc["auc"] is not None else "n/a") +
+         f" ({sc['verdict']})")
+    u = cal.get("score_in_use")
+    if u:
+        t += (", and with the recommended weights now in use AUC " + (f"{u['auc']:.2f}" if u["auc"] is not None
+                                                                     else "n/a") + " (in-sample: it flatters them)")
+    return t + ". " + cal["recommendation_note"] + "."
+
+
+def matrix_report(doc):
+    """The report's short health-matrix section (fitted mode only); the full matrix is in health_matrix.md."""
+    cal = doc["calibration"]
+    ins = [w for w in doc["inputs"] if w["in_score"]]
+    dims = ", ".join(f"{k} {v['value']}" for k, v in doc["profile"].items() if v["value"]) or "no dimension stated"
+    L = ["## Health matrix", "",
+         f"Fitted to your profile ({dims}); "
+         f"weights used: {doc['weights_used']}. The at-risk list above uses this score. In the score: "
+         + ", ".join(f"{w['signal']} {w['share_pct']}%" for w in ins) + ". Full matrix: health_matrix.md.", ""]
+    for f in doc["flags"]:
+        if f["kind"] != "note":
+            L.append(f"- {f['kind']}: {f['text']}")
+    if cal.get("status") == "tested":
+        L += ["", matrix_calibration_line(doc)]
+    else:
+        L += ["", f"Calibration: {cal['status']}."]
+    return L + [""]
+
+
+# ---------------------------------------------------------------- renewal opportunities and expansion ownership
+
+OPP_DEFAULTS = {"renewal_opp_lead_days": 120,    # [operator via the wiki: renewal work starts 120 days out; pack
+                                                 # default as the lead-time threshold, no benchmark exists]
+                "renewal_opp_horizon_days": 180,  # [wiki: every renewal due in the next two quarters has an open
+                                                  # renewal opportunity]
+                "created_at_close_days": 1,       # [operator via the wiki: renewal created within a day of close]
+                "close_lookback_months": 12}      # [wiki how-to-check: deals won in the last four quarters]
+RENEWAL_TYPES = ("renewal",)
+NEW_TYPES = ("new", "new business", "new logo", "net new")
+EXPANSION_TYPES = ("expansion", "upsell", "up sell", "cross sell", "crosssell", "add on", "addon", "upgrade")
+ROLE_WORDS = (("customer success", "CSM"), ("csm", "CSM"), ("account manag", "AM"), ("am", "AM"),
+              ("account exec", "AE"), ("ae", "AE"), ("sales", "AE"), ("renewal", "Renewals"))
+
+
+def norm_role(text):
+    k = norm_key(text)
+    if not k:
+        return ""
+    for w, r in ROLE_WORDS:
+        if (len(w) <= 3 and re.search(rf"\b{w}\b", k)) or (len(w) > 3 and w in k):
+            return r
+    return text.strip()
+
+
+def opp_kind(t):
+    k = norm_key(t)
+    if any(k.startswith(x) for x in RENEWAL_TYPES):
+        return "renewal"
+    if any(k == x or k.startswith(x) for x in NEW_TYPES):
+        return "new"
+    if any(x in k for x in EXPANSION_TYPES):
+        return "expansion"
+    return ""
+
+
+def load_opportunities(path):
+    rows, cols, unmatched = read_table(path, "opportunities")
+    name = os.path.basename(path)
+    for need in ("account", "type"):
+        if rows and need not in cols:
+            raise InputError(f"{name}: no {need} column (looked for: {', '.join(ALIASES['opportunities'][need])})")
+    df = day_first_for([r.get("created_date", "") for r in rows] + [r.get("close_date", "") for r in rows])
+    for r in rows:
+        r["_created"] = to_date(r.get("created_date", ""), df)
+        r["_close"] = to_date(r.get("close_date", ""), df)
+        r["_kind"] = opp_kind(r.get("type", ""))
+        r["_won"] = "won" in norm_key(r.get("stage", "")) or norm_key(r.get("stage", "")) in ("closed", "booked")
+    return rows, {"file": name, "rows": len(rows), "columns": sorted(cols), "not_matched": unmatched, "raw": rows}
+
+
+def opportunity_checks(rows, opps, as_of, profile):
+    """Renewal opportunity lead time and creation at close (renewal-not-created-at-close, renewals-worked-late), and
+    expansion ownership (unclear-expansion-ownership)."""
+    c = OPP_DEFAULTS
+    ren_opps = [o for o in opps if o["_kind"] == "renewal"]
+    renew_rows = []
+    for r in rows:
+        model = norm_key(r["_c"].get("pricing_model", ""))
+        if not is_open(r) or not r["renewal_date"] or "pay" in model or "self serve" in model or \
+                r["days_to_renewal"] == "" or r["days_to_renewal"] < 0 or \
+                r["days_to_renewal"] > c["renewal_opp_horizon_days"]:
+            continue
+        ren = dt.date.fromisoformat(r["renewal_date"])
+        match = [o for o in ren_opps if o.get("contract_id") == r["contract_id"]] or \
+            [o for o in ren_opps if not o.get("contract_id") and norm_key(o["account"]) == norm_key(r["account"])]
+        row = {"contract_id": r["contract_id"], "account": r["account"], "renewal_date": r["renewal_date"],
+               "days_to_renewal": r["days_to_renewal"], "opportunity_id": "", "created_date": "", "lead_days": "",
+               "flag": "", "what": ""}
+        if not match:
+            row["flag"] = "No renewal opportunity"
+            row["what"] = (f"renews in {r['days_to_renewal']} days with no renewal opportunity: create it, linked to "
+                           "the contract, with the due date and renewable amount")
+        else:
+            o = min(match, key=lambda o: o["_created"] or dt.date.max)
+            row.update({"opportunity_id": o.get("opportunity_id", ""),
+                        "created_date": o["_created"].isoformat() if o["_created"] else ""})
+            if o["_created"] is None:
+                row["flag"] = "not assessed: no created date"
+            else:
+                lead = (ren - o["_created"]).days
+                row["lead_days"] = lead
+                if lead < c["renewal_opp_lead_days"]:
+                    row["flag"] = "Created late"
+                    row["what"] = (f"created {lead} days before the renewal date, under the "
+                                   f"{c['renewal_opp_lead_days']}-day lead: create renewals when the deal is won")
+                else:
+                    row["flag"] = "On time"
+        renew_rows.append(row)
+    at_close = []
+    since = add_months(as_of, -c["close_lookback_months"])
+    for o in opps:
+        if o["_kind"] != "new" or not o["_won"] or o["_close"] is None or o["_close"] < since or o["_close"] > as_of:
+            continue
+        linked = [x for x in ren_opps if (o.get("contract_id") and x.get("contract_id") == o.get("contract_id"))
+                  or (not o.get("contract_id") and norm_key(x["account"]) == norm_key(o["account"]))]
+        ok = [x for x in linked if x["_created"] and (x["_created"] - o["_close"]).days <= c["created_at_close_days"]]
+        if not ok:
+            first = min((x["_created"] for x in linked if x["_created"]), default=None)
+            at_close.append({"opportunity_id": o.get("opportunity_id", ""), "account": o["account"],
+                             "close_date": o["_close"].isoformat(),
+                             "renewal_created": first.isoformat() if first else "",
+                             "what": ("renewal opportunity created " + (f"{(first - o['_close']).days} days after "
+                                      "close" if first else "nowhere") + ": create it automatically at close")})
+    exp = [o for o in opps if o["_kind"] == "expansion" and not o["_won"] and
+           "lost" not in norm_key(o.get("stage", ""))]
+    rule = (profile or {}).get("expansion_owner")
+    out_exp = []
+    by_seg = defaultdict(Counter)
+    for o in exp:
+        role = norm_role(o.get("owner_role", ""))
+        if role:
+            by_seg[norm_key(o.get("segment", "")) or "all"][role] += 1
+    for o in exp:
+        role = norm_role(o.get("owner_role", ""))
+        seg = norm_key(o.get("segment", "")) or "all"
+        base = {"opportunity_id": o.get("opportunity_id", ""), "account": o["account"], "segment":
+                o.get("segment", ""), "owner": o.get("owner", ""), "owner_role": role, "flag": "", "what": ""}
+        if not role:
+            base.update(flag="No owner role", what="no owner role: say whether CS, account management or sales "
+                        "owns it, and write the lane down")
+        elif rule:
+            want = rule if isinstance(rule, str) else {norm_key(k).replace(" ", "-"): v for k, v in rule.items()}.get(
+                seg.replace(" ", "-"), rule.get("default", "") if isinstance(rule, dict) else "")
+            if want and norm_role(want) != role:
+                base.update(flag="Off rule", what=f"owned by {role}; the written rule gives {o.get('segment') or 'all'} "
+                            "expansion to "
+                            f"{norm_role(want)}")
+        else:
+            cnt = by_seg[seg]
+            top = max(cnt.values())
+            if len(cnt) > 1 and cnt[role] < top or (len(cnt) > 1 and list(cnt.values()).count(top) > 1):
+                base.update(flag="Mixed owners", what=f"{o.get('segment') or 'all'} expansion is owned by " + ", ".join(
+                    f"{n} {r}" for r, n in cnt.most_common()) + ": decide one lane and write it down")
+        if base["flag"]:
+            out_exp.append(base)
+    return {"renewals": renew_rows, "at_close": at_close, "expansion": out_exp, "expansion_count": len(exp),
+            "rule": rule}
+
+
+RENEWAL_OPP_COLS = ["contract_id", "account", "renewal_date", "days_to_renewal", "opportunity_id", "created_date",
+                    "lead_days", "flag", "what"]
+EXPANSION_COLS = ["opportunity_id", "account", "segment", "owner", "owner_role", "flag", "what"]
+
+
+def opportunity_summary(oc):
+    return {"renewal_lead_days": OPP_DEFAULTS["renewal_opp_lead_days"],
+            "renewal_horizon_days": OPP_DEFAULTS["renewal_opp_horizon_days"],
+            "renewal_missing": ids([r for r in oc["renewals"] if r["flag"] == "No renewal opportunity"]),
+            "renewal_late": ids([r for r in oc["renewals"] if r["flag"] == "Created late"]),
+            "renewal_on_time": ids([r for r in oc["renewals"] if r["flag"] == "On time"]),
+            "not_created_at_close": ids(oc["at_close"], "opportunity_id"),
+            "expansion_open": oc["expansion_count"],
+            "expansion_no_owner_role": ids([x for x in oc["expansion"] if x["flag"] == "No owner role"],
+                                           "opportunity_id"),
+            "expansion_mixed_owner": ids([x for x in oc["expansion"] if x["flag"] == "Mixed owners"], "opportunity_id"),
+            "expansion_off_rule": ids([x for x in oc["expansion"] if x["flag"] == "Off rule"], "opportunity_id"),
+            "ownership_rule": oc["rule"]}
+
+
+def opportunity_md(oc):
+    s = opportunity_summary(oc)
+    L = ["## Renewal opportunities and expansion ownership", "",
+         f"Renewals due in the next {s['renewal_horizon_days']} days need a renewal opportunity created at least "
+         f"{s['renewal_lead_days']} days before the renewal date [pack default from the operator's T-120; no "
+         "benchmark exists]; self-serve and pay-as-you-go contracts renew in billing and are not checked.", ""]
+    flagged = [r for r in oc["renewals"] if r["flag"] not in ("On time",)]
+    if flagged:
+        L += table(["Contract", "Account", "Renewal", "Days", "Opportunity", "Lead days", "Flag"],
+                   [[r["contract_id"], r["account"], r["renewal_date"], str(r["days_to_renewal"]),
+                     r["opportunity_id"], str(r["lead_days"]), r["flag"]] for r in flagged])
+    else:
+        L += ["Every renewal in the window has a renewal opportunity created in time."]
+    L += ["", f"Won new business with no renewal opportunity created within {OPP_DEFAULTS['created_at_close_days']} "
+          f"day of close (last {OPP_DEFAULTS['close_lookback_months']} months): "
+          + (", ".join(f"{x['opportunity_id']} ({x['account']}, {x['what']})" for x in oc["at_close"]) or "none") + "."]
+    L += ["", f"Expansion ownership ({oc['expansion_count']} open expansion opportunities; "
+          + ("rule: " + json.dumps(oc["rule"]) if oc["rule"] else "no written rule given, so only a missing owner "
+             "role or mixed roles within a segment are flagged: there is no single right owner") + "):", ""]
+    if oc["expansion"]:
+        L += table(["Opportunity", "Account", "Segment", "Owner", "Role", "Flag", "What"],
+                   [[x["opportunity_id"], x["account"], x["segment"], x["owner"], x["owner_role"], x["flag"],
+                     x["what"]] for x in oc["expansion"]])
+    else:
+        L += ["No ownership gaps found."]
+    return L + [""]
+
+
 # ---------------------------------------------------------------- output helpers
 
 FORMULA_START = ("=", "+", "-", "@", "\t", "\r", "＝", "＋", "－", "＠")
@@ -2103,7 +3199,7 @@ def instruction_like(raw_tables, docs):
             if INSTRUCTION.search(t):
                 out.append({"where": f"{d['doc']}, {field}", "text": t[:160]})
         if d["ignored_lines"]:
-            out.append({"where": d["doc"], "text": f"revops-doc-extract set aside {d['ignored_lines']} "
+            out.append({"where": d["doc"], "text": f"revops-contract-extract set aside {d['ignored_lines']} "
                                                    "instruction-like line(s) in this document"})
     return out
 
@@ -2189,11 +3285,14 @@ def prep(a, cfg):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--contracts", help="contracts CSV/XLSX")
-    ap.add_argument("--doc-extract", help="a revops-doc-extract output folder (or folder of folders) with fields.json")
+    ap.add_argument("--doc-extract", help="a revops-contract-extract output folder (or folder of folders) with fields.json")
     ap.add_argument("--arr-movements")
     ap.add_argument("--signals", help="usage and health signals per account, optionally dated")
     ap.add_argument("--contacts", help="champion and sponsor contacts with last activity and whether they left")
     ap.add_argument("--usage", help="metered usage per account (or contract) and month, for commitment burn")
+    ap.add_argument("--signals-long", help="any signal in long format: account, date, signal, value")
+    ap.add_argument("--profile", help="the business profile JSON: pricing, motion, segment, product, specifics")
+    ap.add_argument("--opportunities", help="opportunities: renewal lead time and expansion ownership checks")
     ap.add_argument("--as-of")
     ap.add_argument("--config")
     ap.add_argument("--prep", action="store_true", help="profile the files and propose a config, then stop")
@@ -2235,7 +3334,8 @@ def run(a):
     problem = check_config(cfg)
     if problem:
         raise InputError(f"config: {problem}")
-    for p in (a.contracts, a.arr_movements, a.signals, a.contacts, getattr(a, "usage", None)):
+    for p in (a.contracts, a.arr_movements, a.signals, a.contacts, getattr(a, "usage", None),
+              getattr(a, "signals_long", None), getattr(a, "profile", None), getattr(a, "opportunities", None)):
         if p and not os.path.isfile(p):
             raise InputError(f"{os.path.basename(p)}: file not found")
     if a.prep:
@@ -2275,17 +3375,34 @@ def run(a):
         inputs["contacts"] = {k: v for k, v in info.items() if k != "raw"}
         raw.append((info["file"], info["raw"]))
         champ = champion_flags(contacts, as_of, cfg)
-    sig, sig_info = [], {}
+    profile = load_profile(a.profile) if getattr(a, "profile", None) else None
+    sig, sig_info, long_rows, long_info = [], {}, [], {}
+    long_path = getattr(a, "signals_long", None)
+    if a.signals and is_long_file(a.signals):
+        long_path, a.signals = a.signals, None    # a --signals file in long format
     if a.signals:
         sig, sig_info = load_signals(a.signals)
         inputs["signals"] = {k: v for k, v in sig_info.items() if k != "raw"}
         raw.append((sig_info["file"], sig_info["raw"]))
+    if long_path:
+        long_rows, long_info = load_signals_long(long_path)
+        inputs["signals_long"] = {k: v for k, v in long_info.items() if k != "raw"}
+        raw.append((long_info["file"], long_info["raw"]))
+    usage = usage_info = None
+    if getattr(a, "usage", None):
+        usage, usage_info = load_usage(a.usage)
     hl = health(sig, champ, as_of, cfg) if (sig or champ) else {}
+    moves = load_movements(a.arr_movements) if a.arr_movements else (None, None)
+    matrix = None
+    if sig or champ or long_rows:
+        matrix, hl, fitted = build_matrix(rows, sig, sig_info, long_rows, long_info, usage, champ, profile,
+                                          moves[0], as_of, cfg, hl)
+        if not fitted:
+            matrix["_legacy"] = True
     risk = at_risk(rows, hl, champ, cfg)
-    moves = None
+    moves, info = moves
     ret = {"rows": [], "notes": [], "months": []}
     if a.arr_movements:
-        moves, info = load_movements(a.arr_movements)
         inputs["arr_movements"] = {k: v for k, v in info.items() if k != "raw"}
         raw.append((info["file"], info["raw"]))
         ccy, problem, cnotes = retention_currency(moves, contracts)
@@ -2307,15 +3424,19 @@ def run(a):
             ret["notes"].append(f"{len(absent)} account(s) with an open contract never appear in arr_movements "
                                 f"({', '.join(absent[:5])}{', ...' if len(absent) > 5 else ''}); if they hold ARR, "
                                 "the retention figures leave them out")
-    if a.signals:
+    if a.signals:   # the pack's back-test reads the wide signals only; the matrix calibration reads every signal
         bt = backtest(sig, sig_info, moves, cfg, as_of)
     else:
         bt = {"status": "not tested on your data: no signals file, so there is no score to test"}
-    usage = None
-    if getattr(a, "usage", None):
-        usage, info = load_usage(a.usage)
-        inputs["usage"] = {k: v for k, v in info.items() if k != "raw"}
+    if usage_info is not None:
+        inputs["usage"] = {k: v for k, v in usage_info.items() if k != "raw"}
+        raw.append((usage_info["file"], usage_info["raw"]))
+    oc = None
+    if getattr(a, "opportunities", None):
+        opps, info = load_opportunities(a.opportunities)
+        inputs["opportunities"] = {k: v for k, v in info.items() if k != "raw"}
         raw.append((info["file"], info["raw"]))
+        oc = opportunity_checks(rows, opps, as_of, profile)
     ub = usage_burn(rows, usage, as_of, cfg)
     if usage is None and any(usable(r["_c"]["fields"].get("commitment")) for r in rows if is_open(r)):
         ub["status"] = "not assessed: contracts carry a commitment but no usage file was given (--usage)"
@@ -2335,9 +3456,39 @@ def run(a):
                             ("slow_burn", "Slow burn"), ("on_pace", "On pace"), ("pay_as_you_go", "Pay as you go"))},
                         "burn_fast": cfg["burn_fast"], "burn_slow": cfg["burn_slow"],
                         "window_months": cfg["burn_window_months"]}
+    if matrix is not None:
+        legacy = matrix.pop("_legacy", False)
+        with open(os.path.join(a.out, "health_matrix.json"), "w", encoding="utf-8") as fh:
+            json.dump(matrix, fh, indent=1, default=str)
+        with open(os.path.join(a.out, "health_matrix.md"), "w", encoding="utf-8") as fh:
+            fh.write("\n".join(matrix_md(matrix)) + "\n")
+        if not legacy:     # pack default mode keeps the summary and report as they were
+            cal = matrix["calibration"]
+            summary["health_matrix"] = {
+                "mode": matrix["mode"], "weights_used": matrix["weights_used"],
+                "profile": {k: v["value"] for k, v in matrix["profile"].items()},
+                "weights": {w["signal"]: w["weight"] for w in matrix["inputs"]},
+                "flags": {k: [f["signal"] for f in matrix["flags"] if f["kind"] == k]
+                          for k in ("mismatch", "missing", "predicts nothing", "wrong direction")},
+                "calibration": {"status": cal["status"], "small_sample": cal["small_sample"],
+                                "score_auc": (cal["score"] or {}).get("auc"),
+                                "recommended_weights": cal["recommended_weights"]}}
+    if oc is not None:
+        write_csv(os.path.join(a.out, "renewal_opportunities.csv"), oc["renewals"], RENEWAL_OPP_COLS)
+        write_csv(os.path.join(a.out, "expansion_ownership.csv"), oc["expansion"], EXPANSION_COLS)
+        summary["opportunities"] = opportunity_summary(oc)
     with open(os.path.join(a.out, "renewals_summary.json"), "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=1, default=str)
-    text = report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged, contracts, cfg, ub)
+    text = report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged, contracts, cfg, ub,
+                  matrix if "health_matrix" in summary else None)
+    extra = []
+    if "health_matrix" in summary:
+        extra += matrix_report(matrix)
+    if oc is not None:
+        extra += opportunity_md(oc)
+    if extra:
+        at = next((i for i, x in enumerate(text) if x.startswith("## Data notes")), len(text))
+        text = text[:at] + extra + text[at:]
     keep = {x for r in rows for x in (r["account"], r["contract_id"], r["owner"]) if x}
     with open(os.path.join(a.out, "report.md"), "w", encoding="utf-8") as fh:
         fh.write("\n".join(line if line.startswith("#") else NAMES.text(line, keep) for line in text) + "\n")
@@ -2411,7 +3562,8 @@ def plural(n, word, many=None):
     return f"{n} {word if n == 1 else (many or word + 's')}"
 
 
-def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged, contracts, cfg, ub=None):
+def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged, contracts, cfg, ub=None,
+           matrix=None):
     L = ["# Renewals", "",
          f"As of {as_of.isoformat()}. Read-only: nothing was changed in any system and no one was contacted.", ""]
     srcs = ", ".join(f"{k} ({v.get('file') or v.get('folder')}, {v.get('rows', v.get('documents'))} "
@@ -2488,6 +3640,18 @@ def report(as_of, inputs, rows, tr, up, risk, champ, hl, bt, ret, conf, flagged,
           f"quiet for more than {cfg['champion_inactive_days']} days [pack default].", ""]
     L.append(backtest_text(bt))
     L.append("")
+    if matrix is not None:   # fitted: the list uses the matrix score, so say so in place of the pack's score
+        ins = [x for x in matrix["inputs"] if x["in_score"]]
+        L[-4:-1] = [
+            "Score from the health matrix, fitted to your profile (see the Health matrix section below and "
+            "health_matrix.md): each "
+            "signal on 0-100, weighted " + ", ".join(f"{x['signal']} {fmt_value(x['weight'])} ({x['share_pct']}%)"
+                                                     for x in ins) +
+            f" (weights used: {matrix['weights_used']}), over the signals each account has. Green 80+, Yellow 60-79, "
+            f"Red under 60 [pack default]. Listed: red, or a champion or sponsor who left or went quiet for more "
+            f"than {cfg['champion_inactive_days']} days [pack default].", "",
+            matrix_calibration_line(matrix) + " The pack's back-test of the built-in signals alone: " +
+            (bt.get("status") or "") + " (renewals_summary.json, health.backtest)."]
     if action:
         L.append(f"Needing action ({len(action)}): of the listed accounts, those that are red or yellow, lost a champion "
                  "or sponsor, or show two kinds of signal (a quiet champion plus a single signal scoring under "

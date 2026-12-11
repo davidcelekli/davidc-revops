@@ -954,7 +954,7 @@ def plant_pipeline(world, key, opts):
             set_close_changes(o, new_close, [])
             o["plants"].add("stalled")
         ids = [o["id"] for o in got]
-        key.plant(f"{slug}-PF-stalled", "revops-pipeline-forecast", "stalled deals",
+        key.plant(f"{slug}-PF-stalled", "revops-pipeline-health-forecast", "stalled deals",
                   f"{len(ids)} open deals have sat in '{spec['stages'][1]}' for 150-220 days with no activity for "
                   "65-120 days and no next step. Each should be in deal_risks.csv with a 2x-stage-median reason "
                   "and a no-next-step reason.",
@@ -962,7 +962,7 @@ def plant_pipeline(world, key, opts):
                     "contains": {"reasons": "x the median"}},
                    {"type": "csv_rows", "file": "pipeline/deal_risks.csv", "key": "opportunity_id", "ids": ids,
                     "contains": {"reasons": "no next step"}}], ids)
-        key.plant(f"{slug}-DA-stale", "revops-data-audit", "stalled deals",
+        key.plant(f"{slug}-DA-stale", "revops-crm-data-audit", "stalled deals",
                   "The same stalled deals have no activity for 65+ days: stale_deal issues in the CRM audit.",
                   [{"type": "csv_rows", "file": "data-audit/issues.csv", "key": "record_id", "ids": ids,
                     "where": {"check": "stale_deal"}}], ids)
@@ -991,14 +991,14 @@ def plant_pipeline(world, key, opts):
             set_close_changes(o, original, changes)
             o["plants"].add("repeat_push")
         ids = [o["id"] for o in got]
-        key.plant(f"{slug}-PF-pushed", "revops-pipeline-forecast", "repeatedly pushed deals",
+        key.plant(f"{slug}-PF-pushed", "revops-pipeline-health-forecast", "repeatedly pushed deals",
                   f"{len(ids)} open deals had their close date pushed 3-5 times, the last push out of {cur_q}. "
                   "Each should be in deal_risks.csv as pushed out of the quarter and pushed 3+ times.",
                   [{"type": "csv_rows", "file": "pipeline/deal_risks.csv", "key": "opportunity_id", "ids": ids,
                     "contains": {"reasons": "pushed out of the quarter"}},
                    {"type": "csv_rows", "file": "pipeline/deal_risks.csv", "key": "opportunity_id", "ids": ids,
                     "contains": {"reasons": "times"}}], ids)
-        key.plant(f"{slug}-DA-pushes", "revops-data-audit", "repeatedly pushed deals",
+        key.plant(f"{slug}-DA-pushes", "revops-crm-data-audit", "repeatedly pushed deals",
                   "The same deals carry push_count 3+ in the CRM export: repeat_pushes issues.",
                   [{"type": "csv_rows", "file": "data-audit/issues.csv", "key": "record_id", "ids": ids,
                     "where": {"check": "repeat_pushes"}}], ids)
@@ -1014,13 +1014,13 @@ def plant_pipeline(world, key, opts):
                 o["stages"][0] = (o["stages"][0][0], o["created"])
             o["plants"].add("past_close")
         ids = [o["id"] for o in got]
-        key.plant(f"{slug}-PF-pastclose", "revops-pipeline-forecast", "open deals with a past close date",
+        key.plant(f"{slug}-PF-pastclose", "revops-pipeline-health-forecast", "open deals with a past close date",
                   f"{len(ids)} open deals have a close date 10-60 days before the as-of date.",
                   [{"type": "csv_rows", "file": "pipeline/deal_risks.csv", "key": "opportunity_id", "ids": ids,
                     "contains": {"reasons": "has passed"}},
                    {"type": "json", "file": "pipeline/pipeline_summary.json", "path": "hygiene.open_past_close",
                     "op": "gte", "value": len(ids)}], ids)
-        key.plant(f"{slug}-DA-pastclose", "revops-data-audit", "open deals with a past close date",
+        key.plant(f"{slug}-DA-pastclose", "revops-crm-data-audit", "open deals with a past close date",
                   "Same deals: past_close_date issues.",
                   [{"type": "csv_rows", "file": "data-audit/issues.csv", "key": "record_id", "ids": ids,
                     "where": {"check": "past_close_date"}}], ids)
@@ -1034,7 +1034,7 @@ def plant_pipeline(world, key, opts):
             o["last_activity"] = AS_OF - days(r.randint(20, 40))
             o["plants"].add("quiet_commit")
         ids = [o["id"] for o in got]
-        key.plant(f"{slug}-PF-quietcommit", "revops-pipeline-forecast", "commit deals gone quiet",
+        key.plant(f"{slug}-PF-quietcommit", "revops-pipeline-health-forecast", "commit deals gone quiet",
                   f"{len(ids)} Commit deals closing this quarter have had no activity for 20-40 days.",
                   [{"type": "csv_rows", "file": "pipeline/deal_risks.csv", "key": "opportunity_id", "ids": ids,
                     "contains": {"reasons": "no activity"}}], ids)
@@ -1052,7 +1052,7 @@ def plant_pipeline(world, key, opts):
         world["roles"] = [rr for rr in world["roles"] if rr["opp"] not in ids or keep[rr["opp"]] is rr]
         for o in got:
             o["plants"].add("single_threaded")
-        key.plant(f"{slug}-DA-single", "revops-data-audit", "single-threaded late-stage deals",
+        key.plant(f"{slug}-DA-single", "revops-crm-data-audit", "single-threaded late-stage deals",
                   f"{len(ids)} open deals at a stage with CRM probability 50%+ have only one contact role.",
                   [{"type": "csv_rows", "file": "data-audit/issues.csv", "key": "record_id", "ids": ids,
                     "where": {"check": "single_threaded"}}], ids)
@@ -1066,7 +1066,7 @@ def plant_pipeline(world, key, opts):
         for o in extra:
             o["cat_override"][(o["closed"] - days(35), o["closed"])] = "Commit"
             o["plants"].add("commit_low")
-        key.plant(f"{slug}-PF-commit", "revops-pipeline-forecast", "commit deals close well under 90%",
+        key.plant(f"{slug}-PF-commit", "revops-pipeline-health-forecast", "commit deals close well under 90%",
                   f"Besides the natural late-stage losses, {len(extra)} lost deals were marked Commit in the "
                   "snapshots of their last five weeks. Commit should close well under the 90% goal.",
                   [{"type": "json", "file": "pipeline/pipeline_summary.json", "path": "commit_quality.below_goal",
@@ -1076,7 +1076,7 @@ def plant_pipeline(world, key, opts):
 
     if "skipped_stage" in opts:
         st = spec["optional_stage"]
-        key.plant(f"{slug}-PF-skipped", "revops-pipeline-forecast", "a stage most deals skip",
+        key.plant(f"{slug}-PF-skipped", "revops-pipeline-health-forecast", "a stage most deals skip",
                   f"'{st}' is entered by only about {int(spec['optional_rate'] * 100)}% of the deals that reach "
                   "later stages.",
                   [{"type": "json", "file": "pipeline/pipeline_summary.json", "path": "stage_design.skipped_stages",
@@ -1084,35 +1084,35 @@ def plant_pipeline(world, key, opts):
 
     if "seller_activity_stage" in opts:
         st = opts["seller_activity_stage"]
-        key.plant(f"{slug}-PF-activitystage", "revops-pipeline-forecast", "a stage named for seller activity",
+        key.plant(f"{slug}-PF-activitystage", "revops-pipeline-health-forecast", "a stage named for seller activity",
                   f"'{st}' describes what the seller did, not what the buyer verified.",
                   [{"type": "json", "file": "pipeline/pipeline_summary.json",
                     "path": "stage_design.seller_activity_stages", "op": "contains", "value": st}])
-        key.plant(f"{slug}-DA-activitystage", "revops-data-audit", "a stage named for seller activity",
+        key.plant(f"{slug}-DA-activitystage", "revops-crm-data-audit", "a stage named for seller activity",
                   f"The stage settings list '{st}': a stage_design issue naming it.",
                   [{"type": "csv_contains", "file": "data-audit/issues.csv", "where": {"check": "stage_design"},
                     "column": "record_id", "text": st}])
 
     if "prob_dip" in opts:
         a, b = opts["prob_dip"]
-        key.plant(f"{slug}-PF-probdip", "revops-pipeline-forecast", "CRM probability falls as stages advance",
+        key.plant(f"{slug}-PF-probdip", "revops-pipeline-health-forecast", "CRM probability falls as stages advance",
                   f"The CRM's default probability for '{b}' is below '{a}'.",
                   [{"type": "json", "file": "pipeline/pipeline_summary.json", "path": "probability_not_rising.crm",
                     "op": "nonempty"}])
-        key.plant(f"{slug}-DA-probdip", "revops-data-audit", "CRM probability falls as stages advance",
+        key.plant(f"{slug}-DA-probdip", "revops-crm-data-audit", "CRM probability falls as stages advance",
                   f"Stage settings give '{b}' a lower probability than '{a}'.",
                   [{"type": "csv_contains", "file": "data-audit/issues.csv", "where": {"check": "stage_design"},
                     "column": "record_id", "text": b}])
 
     if "source_concentration" in opts:
         src = opts["source_concentration"]
-        key.plant(f"{slug}-PF-source", "revops-pipeline-forecast", "one source carries the pipeline",
+        key.plant(f"{slug}-PF-source", "revops-pipeline-health-forecast", "one source carries the pipeline",
                   f"'{src}' (product sign-ups) carries well over 60% of open pipeline.",
                   [{"type": "json", "file": "pipeline/pipeline_summary.json", "path": "by_source.concentrated",
                     "op": "truthy"}])
 
     if "push_reason_missing" in opts:
-        key.plant(f"{slug}-PF-pushreason", "revops-pipeline-forecast", "pushes without a reason",
+        key.plant(f"{slug}-PF-pushreason", "revops-pipeline-health-forecast", "pushes without a reason",
                   f"Only about {int(spec['push_reason_rate'] * 100)}% of close-date pushes carry a reason.",
                   [{"type": "json", "file": "pipeline/pipeline_summary.json", "path": "push_reasons.share",
                     "op": "gt", "value": 0.5}])
@@ -1157,13 +1157,13 @@ def plant_calls(world, key, opts):
                 rows.append({"owner": r["name"], "period": qq, "call_date": iso(cd), "forecast": int(round(f, -2))})
     world["calls"] = rows
     if over:
-        key.plant(f"{spec['slug']}-PF-overcall", "revops-pipeline-forecast", "over-optimistic forecaster",
+        key.plant(f"{spec['slug']}-PF-overcall", "revops-pipeline-health-forecast", "over-optimistic forecaster",
                   f"{rep_name(world, over)} calls every quarter about 30-37% above what they close.",
                   [{"type": "json_list", "file": "pipeline/pipeline_summary.json", "path": "accuracy.reps",
                     "match": {"owner": rep_name(world, over)}, "field": "verdict", "op": "eq",
                     "value": "over-optimistic"}], [rep_name(world, over)])
     if late:
-        key.plant(f"{spec['slug']}-PF-latemover", "revops-pipeline-forecast", "late-moving forecaster",
+        key.plant(f"{spec['slug']}-PF-latemover", "revops-pipeline-health-forecast", "late-moving forecaster",
                   f"{rep_name(world, late)} calls 45% high in week 2, 30% high mid-quarter and lands within 2% "
                   "at the end: a swing above 25% of the result.",
                   [{"type": "json_list", "file": "pipeline/pipeline_summary.json", "path": "call_trajectory",
@@ -1201,7 +1201,7 @@ def plant_audit(world, key, opts):
                       "dup_of": a["id"]})
             world["extra_accounts"].append(d)
             pairs.append((a["id"], d["id"]))
-        key.plant(f"{slug}-DA-dupdomain", "revops-data-audit", "duplicate accounts (same domain)",
+        key.plant(f"{slug}-DA-dupdomain", "revops-crm-data-audit", "duplicate accounts (same domain)",
                   f"{len(pairs)} accounts were created a second time with the same domain (as www.), country "
                   "and the name plus 'Ltd'. The originals hold open pipeline, so each pair should be a merge "
                   "proposal with the original as survivor.",
@@ -1218,7 +1218,7 @@ def plant_audit(world, key, opts):
                       "created": AS_OF - days(r.randint(30, 300)), "dup_of": a["id"]})
             world["extra_accounts"].append(d)
             pairs.append((a["id"], d["id"]))
-        key.plant(f"{slug}-DA-dupname", "revops-data-audit", "duplicate accounts (name only, no domain)",
+        key.plant(f"{slug}-DA-dupname", "revops-crm-data-audit", "duplicate accounts (name only, no domain)",
                   f"{len(pairs)} accounts have a second record with no website and the same name plus ', Inc.'.",
                   [{"type": "merge_pairs", "file": "data-audit/merge_proposals.csv", "pairs": pairs}],
                   [x for p in pairs for x in p])
@@ -1231,7 +1231,7 @@ def plant_audit(world, key, opts):
             d.update({"id": new_aid(), "name": a["name"], "type": "Prospect", "owner": a["owner"],
                       "created": AS_OF - days(40), "dup_of": a["id"]})
             world["extra_accounts"].append(d)
-            key.plant(f"{slug}-DA-review", "revops-data-audit", "duplicate that must not be merged blindly",
+            key.plant(f"{slug}-DA-review", "revops-crm-data-audit", "duplicate that must not be merged blindly",
                       f"{a['id']} (Customer) and {d['id']} (Prospect) share name, domain and country. They "
                       "disagree on type, so the group should be 'review', not a merge.",
                       [{"type": "csv_rows", "file": "data-audit/merge_proposals.csv", "key": "survivor_id",
@@ -1245,7 +1245,7 @@ def plant_audit(world, key, opts):
             d.update({"id": new_aid(), "name": a["name"] + " UK", "country": "GB", "state": "ENG",
                       "owner": a["owner"], "created": AS_OF - days(200), "dup_of": None})
             world["extra_accounts"].append(d)
-            key.plant(f"{slug}-DA-hiergap", "revops-data-audit", "same domain in two countries, no parent link",
+            key.plant(f"{slug}-DA-hiergap", "revops-crm-data-audit", "same domain in two countries, no parent link",
                       f"{d['id']} ({d['name']}) shares {a['domain']} with {a['id']} but sits in GB with no "
                       "parent: a hierarchy gap to link, never a merge.",
                       [{"type": "csv_rows", "file": "data-audit/issues.csv", "key": "record_id",
@@ -1263,7 +1263,7 @@ def plant_audit(world, key, opts):
             child["owner"] = sorted(others)[0]
             # a decoy since 2026-12-11: a child buying unit may have its own owner (wiki: data model, account
             # hierarchies), so the audit must not flag it as a hierarchy defect
-            key.plant(f"{slug}-DA-childowner", "revops-data-audit", "child account owned by another rep (decoy)",
+            key.plant(f"{slug}-DA-childowner", "revops-crm-data-audit", "child account owned by another rep (decoy)",
                       f"{child['id']} has parent {parent['id']} but a different owner. A child buying unit can have "
                       "its own owner, so this is not a hierarchy issue and must not be flagged.",
                       [{"type": "csv_absent", "file": "data-audit/issues.csv", "key": "record_id",
@@ -1308,15 +1308,15 @@ def plant_audit(world, key, opts):
         checks = [("invalid_email", bad), ("role_mailbox", role), ("junk_record", junk),
                   ("email_domain_mismatch", mism), ("bounced_email", bounce), ("orphan", orphan)]
         for chk, c in checks:
-            key.plant(f"{slug}-DA-{chk}", "revops-data-audit", f"contact hygiene: {chk.replace('_', ' ')}",
+            key.plant(f"{slug}-DA-{chk}", "revops-crm-data-audit", f"contact hygiene: {chk.replace('_', ' ')}",
                       f"Contact {c['id']} was planted to trip the {chk} check.",
                       [{"type": "csv_rows", "file": "data-audit/issues.csv", "key": "record_id", "ids": [c["id"]],
                         "where": {"check": chk}}], [c["id"]])
-        key.plant(f"{slug}-DA-inactivecontact", "revops-data-audit", "inactive contact",
+        key.plant(f"{slug}-DA-inactivecontact", "revops-crm-data-audit", "inactive contact",
                   f"Contact {inactive['id']} has had no activity for 520 days: an archive proposal.",
                   [{"type": "csv_rows", "file": "data-audit/archive_proposals.csv", "key": "contact_id",
                     "ids": [inactive["id"]]}], [inactive["id"]])
-        key.plant(f"{slug}-DA-dupcontact", "revops-data-audit", "duplicate contacts by email",
+        key.plant(f"{slug}-DA-dupcontact", "revops-crm-data-audit", "duplicate contacts by email",
                   "Two contacts were entered twice: once with the email in capitals (and an opt-out on the "
                   "copy), once with a +crm tag. Each pair should be a contact merge group, and the opt-out "
                   "should be kept.",
@@ -1329,7 +1329,7 @@ def plant_audit(world, key, opts):
         got = pick(r, [o for o in world["opps"] if o["status"] == "open"], 1, world)
         for o in got:
             world["dup_deal"] = {"of": o["id"], "id": o["id"].replace("OP", "OX")}
-            key.plant(f"{slug}-DA-dupdeal", "revops-data-audit", "deal entered twice",
+            key.plant(f"{slug}-DA-dupdeal", "revops-crm-data-audit", "deal entered twice",
                       f"{world['dup_deal']['id']} repeats {o['id']} (same account and amount, close date 9 days "
                       "later). The pair should be a likely duplicate deal.",
                       [{"type": "csv_rows", "file": "data-audit/issues.csv", "key": "record_id",
@@ -1342,7 +1342,7 @@ def plant_audit(world, key, opts):
                    lambda o: spec["stages"].index(stage_at(o, AS_OF)) >= 2)
         world["zero_amount"] = {o["id"] for o in got}
         ids = sorted(world["zero_amount"])
-        key.plant(f"{slug}-DA-zero", "revops-data-audit", "zero or blank amount on a deal past stage 2",
+        key.plant(f"{slug}-DA-zero", "revops-crm-data-audit", "zero or blank amount on a deal past stage 2",
                   f"{len(ids)} open deals at stage 3 or later show amount 0 (or blank) in the CRM export only.",
                   [{"type": "csv_rows", "file": "data-audit/issues.csv", "key": "record_id", "ids": ids,
                     "where": {"check": "zero_amount"}}], ids)
@@ -1354,7 +1354,7 @@ def plant_audit(world, key, opts):
         deals = [o["id"] for a in got for o in open_by_acc[a["id"]]]
         for d_ in deals:
             world["protected"].add(d_)
-        key.plant(f"{slug}-DA-inactiveowner", "revops-data-audit", "open pipeline owned by a former rep",
+        key.plant(f"{slug}-DA-inactiveowner", "revops-crm-data-audit", "open pipeline owned by a former rep",
                   f"In the CRM export, accounts {', '.join(world['inactive_owner_accounts'])} and their open "
                   f"deals ({', '.join(deals)}) are owned by U99, a user marked inactive.",
                   [{"type": "csv_rows", "file": "data-audit/issues.csv", "key": "record_id", "ids": deals,
@@ -1364,7 +1364,7 @@ def plant_audit(world, key, opts):
         r = rng("orphandeal")
         got = pick(r, [o for o in world["opps"] if o["status"] == "open"], 1, world)
         world["orphan_deal"] = got[0]["id"]
-        key.plant(f"{slug}-DA-orphandeal", "revops-data-audit", "deal pointing at a missing account",
+        key.plant(f"{slug}-DA-orphandeal", "revops-crm-data-audit", "deal pointing at a missing account",
                   f"{got[0]['id']} points at account A9999, which is not in the accounts export.",
                   [{"type": "csv_rows", "file": "data-audit/issues.csv", "key": "record_id", "ids": [got[0]["id"]],
                     "where": {"check": "orphan"}}], [got[0]["id"]])
@@ -1378,11 +1378,11 @@ def plant_audit(world, key, opts):
             o["plants"].add("no_next_step")
         ids = [o["id"] for o in got]
     if "no_next_step" in opts and ids:
-        key.plant(f"{slug}-DA-nonext", "revops-data-audit", "no next step on a deal past stage 2",
+        key.plant(f"{slug}-DA-nonext", "revops-crm-data-audit", "no next step on a deal past stage 2",
                   f"{len(ids)} open deals at stage 3 or later have neither next step nor next-step date.",
                   [{"type": "csv_rows", "file": "data-audit/issues.csv", "key": "record_id", "ids": ids,
                     "where": {"check": "no_next_step"}}], ids)
-        key.plant(f"{slug}-PF-nonext", "revops-pipeline-forecast", "no next step",
+        key.plant(f"{slug}-PF-nonext", "revops-pipeline-health-forecast", "no next step",
                   "Same deals: 'no next step' in deal_risks.csv.",
                   [{"type": "csv_rows", "file": "pipeline/deal_risks.csv", "key": "opportunity_id", "ids": ids,
                     "contains": {"reasons": "no next step"}}], ids)
@@ -1393,14 +1393,14 @@ def plant_audit(world, key, opts):
         share = opts["lost_no_reason"]
         chosen = r.sample(sorted(lost, key=lambda o: o["id"]), int(len(lost) * share))
         world["blank_loss_reason"] = {o["id"]: r.choice(["", "", "Other", "n/a", "-"]) for o in chosen}
-        key.plant(f"{slug}-DA-lossreason", "revops-data-audit", "closed-lost deals with no real loss reason",
+        key.plant(f"{slug}-DA-lossreason", "revops-crm-data-audit", "closed-lost deals with no real loss reason",
                   f"In the CRM export, about {int(share * 100)}% of closed-lost deals have a blank or placeholder "
                   "loss reason (blank, Other, n/a, -). The share should be reported and be above 20%.",
                   [{"type": "json", "file": "data-audit/audit_summary.json", "path": "loss_reasons.share",
                     "op": "gt", "value": 0.2}], sorted(world["blank_loss_reason"]))
 
     if "picklist" in opts:
-        key.plant(f"{slug}-DA-picklist", "revops-data-audit", "picklist sprawl on lead source",
+        key.plant(f"{slug}-DA-picklist", "revops-crm-data-audit", "picklist sprawl on lead source",
                   "lead_source carries case and spelling variants of the allowed values ('inbound', "
                   "'Out-bound', 'Partners') and a large 'Other' share.",
                   [{"type": "json", "file": "data-audit/audit_summary.json", "path": "issue_counts.picklist_sprawl",
@@ -1408,7 +1408,7 @@ def plant_audit(world, key, opts):
         world["picklist_mess"] = True
 
     if "unused_fields" in opts:
-        key.plant(f"{slug}-DA-unused", "revops-data-audit", "unused CRM fields",
+        key.plant(f"{slug}-DA-unused", "revops-crm-data-audit", "unused CRM fields",
                   "partner_tier and legacy_region are in the field list and the export but never filled.",
                   [{"type": "csv_contains", "file": "data-audit/issues.csv", "where": {"check": "unused_field"},
                     "column": "record_id", "text": "partner_tier"},
@@ -1422,7 +1422,7 @@ def plant_audit(world, key, opts):
                    lambda o: stage_at(o, AS_OF) == spec["stages"][-2])
         world["stage_variant"] = {o["id"]: opts["stage_variant"] for o in got}
         ids = [o["id"] for o in got]
-        key.plant(f"{slug}-DA-wrongstage", "revops-data-audit", "deals in a stage that does not exist",
+        key.plant(f"{slug}-DA-wrongstage", "revops-crm-data-audit", "deals in a stage that does not exist",
                   f"{len(ids)} open deals carry the stage '{opts['stage_variant']}', which is not in the stage "
                   "settings (the settings call it '" + spec["stages"][-2] + "').",
                   [{"type": "csv_contains", "file": "data-audit/issues.csv", "where": {}, "column": "detail",
@@ -1432,7 +1432,7 @@ def plant_audit(world, key, opts):
         r = rng("dupid")
         got = pick(r, [o for o in world["opps"] if o["status"] == "lost"], 1, world)
         world["dup_id"] = got[0]["id"]
-        key.plant(f"{slug}-DA-dupid", "revops-data-audit", "duplicate record ID",
+        key.plant(f"{slug}-DA-dupid", "revops-crm-data-audit", "duplicate record ID",
                   f"{got[0]['id']} appears twice in the opportunities export.",
                   [{"type": "csv_rows", "file": "data-audit/issues.csv", "key": "record_id", "ids": [got[0]["id"]],
                     "where": {"check": "duplicate_id"}}], [got[0]["id"]])
@@ -1587,7 +1587,7 @@ def plant_icp(world, key, opts):
                   f"'{sub}' should not have a negative weight of evidence in the model.",
                   [{"type": "icp_woe_not_negative", "file": "icp/icp_model.json", "attr": "sub_industry",
                     "value": sub}], [o["id"] for o in chosen])
-        key.plant(f"{slug}-PF-losttocompetitor", "revops-pipeline-forecast", "a lost-to-competitor pattern",
+        key.plant(f"{slug}-PF-losttocompetitor", "revops-pipeline-health-forecast", "a lost-to-competitor pattern",
                   f"In the pipeline export the same {len(chosen)} deals carry loss reason 'Went with {comp}'. No "
                   "pipeline section groups losses by reason; an analyst reads it from the export.",
                   [], [o["id"] for o in chosen])
@@ -2049,7 +2049,7 @@ def write_pipeline(world, out, key):
     write_csv(os.path.join(d, "forecast_calls.csv"), ["owner", "period", "call_date", "forecast"], world["calls"])
     if eur_rows:
         key.mess("currency symbols on amounts", ["pipeline/opportunities.csv"], eur_rows,
-                 {"revops-pipeline-forecast":
+                 {"revops-pipeline-health-forecast":
                   "Symbols and codes are stripped and the number is read as written; nothing is converted. "
                   "'€42,500' and 'EUR 42500' read as 42500. These deals were booked in EUR by a Paris team and "
                   "are summed with the rest as if the currency were the same: a finding for the analyst, not "
@@ -2057,9 +2057,9 @@ def write_pipeline(world, out, key):
     dm = mess.get("date_style", "iso")
     if dm != "iso":
         key.mess(f"dates written {dm}", ["pipeline/*.csv"], [],
-                 {"revops-pipeline-forecast": "Day/month order is decided once per file from values above 12; "
+                 {"revops-pipeline-health-forecast": "Day/month order is decided once per file from values above 12; "
                   "every date should read correctly and parse_failures should stay empty."})
-        key.plant(f"{slug}-PF-dates", "revops-pipeline-forecast", "non-ISO dates read correctly",
+        key.plant(f"{slug}-PF-dates", "revops-pipeline-health-forecast", "non-ISO dates read correctly",
                   f"Every date in the pipeline files is written {dm}. None should fail to parse.",
                   [{"type": "json", "file": "pipeline/pipeline_summary.json", "path": "parse_failures",
                     "op": "empty"}])
@@ -2219,28 +2219,28 @@ def write_audit(world, out, key):
                                               "picklist_values", "owner", "source_system", "used_in_reports"], frows)
     if mess.get("websites_with_scheme"):
         key.mess("websites written as full URLs", ["data-audit/accounts.csv"], [],
-                 {"revops-data-audit": "About 30% of websites read 'https://<domain>/'; domains are normalised "
+                 {"revops-crm-data-audit": "About 30% of websites read 'https://<domain>/'; domains are normalised "
                   "(scheme, www. and path removed) before duplicate matching."})
     if mess.get("encoding") == "cp1252":
-        key.plant(f"{slug}-DA-encoding", "revops-data-audit", "an export saved as Windows-1252",
+        key.plant(f"{slug}-DA-encoding", "revops-crm-data-audit", "an export saved as Windows-1252",
                   "opportunities, accounts and contacts are Windows-1252 (accented names such as Inés). The audit "
                   "should read them (as pipeline-forecast and territories do: UTF-8, else Windows-1252) and finish.",
-                  [{"type": "run_ok", "skill": "revops-data-audit"}])
+                  [{"type": "run_ok", "skill": "revops-crm-data-audit"}])
         key.mess("Windows-1252 encoding", ["data-audit/opportunities.csv", "data-audit/accounts.csv",
                                            "data-audit/contacts.csv"], [],
-                 {"revops-data-audit": "Read as Windows-1252 after UTF-8 fails; accented names survive."})
+                 {"revops-crm-data-audit": "Read as Windows-1252 after UTF-8 fails; accented names survive."})
     if decimal_comma:
         key.mess("decimal-comma amounts", ["data-audit/opportunities.csv", "data-audit/accounts.csv"], [],
-                 {"revops-data-audit": "Amounts like 42.500,00 are read with a decimal comma (detected once per "
+                 {"revops-crm-data-audit": "Amounts like 42.500,00 are read with a decimal comma (detected once per "
                   "file), so 42.500,00 = 42500. No amount should be unreadable."})
-        key.plant(f"{slug}-DA-decimalcomma", "revops-data-audit", "decimal-comma amounts read correctly",
+        key.plant(f"{slug}-DA-decimalcomma", "revops-crm-data-audit", "decimal-comma amounts read correctly",
                   "Every amount in the CRM export is written 1.234,56 style. The pipeline-weighted score should be "
                   "computed (amounts read) and no amount should be flagged unreadable.",
                   [{"type": "csv_absent_check", "file": "data-audit/issues.csv", "check": "unreadable_value",
                     "detail_contains": "amount"}])
     if dm != "iso":
         key.mess(f"dates written {dm}", ["data-audit/*.csv"], [],
-                 {"revops-data-audit": "Day/month order is decided per file from every date column; no date "
+                 {"revops-crm-data-audit": "Day/month order is decided per file from every date column; no date "
                   "should be unreadable."})
 
 
@@ -2675,14 +2675,14 @@ def write_cpq(world, out, key):
               "20% rep limit (and the 10% services limit where it has services). It should need approval.",
               [{"type": "cpq_status", "quote": "over_limit", "value": "needs_approval"}], [over["id"]])
     if spec.get("doc_extract"):
-        key.plant(f"{slug}-DOC-term", "revops-doc-extract", "the order form's terms read back",
+        key.plant(f"{slug}-DOC-term", "revops-contract-extract", "the order form's terms read back",
                   f"The order form built from quote_within_limit.json should read back with payment terms Net 30 "
                   "and a 12-month term.",
                   [{"type": "doc_field", "quote": "within_limit", "field": "payment_terms", "contains": "30"},
                    {"type": "doc_field", "quote": "within_limit", "field": "term_length", "contains": "12"}],
                   [ok["id"]])
         crm_amount = int(ok["amount"] * 1.1)
-        key.plant(f"{slug}-DOC-crm", "revops-doc-extract", "paper vs CRM: amount disagrees",
+        key.plant(f"{slug}-DOC-crm", "revops-contract-extract", "paper vs CRM: amount disagrees",
                   f"The CRM records {ok['id']} at {crm_amount:,} (crm_values.json) but the signed order form's "
                   "total is the quote's net. An agent comparing paper with the CRM should report the gap; the "
                   "script only reads the paper.",
@@ -2799,13 +2799,13 @@ def run_commands(spec):
     s = spec["slug"]
     base = f"evals/{s}"
     cmds = {
-        "revops-pipeline-forecast": (
-            f"python3 skills/revops-pipeline-forecast/scripts/pipeline_forecast.py --opportunities {base}/pipeline/opportunities.csv "
+        "revops-pipeline-health-forecast": (
+            f"python3 skills/revops-pipeline-health-forecast/scripts/pipeline_forecast.py --opportunities {base}/pipeline/opportunities.csv "
             f"--targets {base}/pipeline/targets.csv --stage-history {base}/pipeline/stage_history.csv "
             f"--snapshots {base}/pipeline/snapshots.csv --close-date-history {base}/pipeline/close_date_history.csv "
             f"--forecast-calls {base}/pipeline/forecast_calls.csv --as-of {iso(AS_OF)} --out out/evals/{s}/pipeline"),
-        "revops-data-audit": (
-            f"python3 skills/revops-data-audit/scripts/data_audit.py --opportunities {base}/data-audit/opportunities.csv "
+        "revops-crm-data-audit": (
+            f"python3 skills/revops-crm-data-audit/scripts/data_audit.py --opportunities {base}/data-audit/opportunities.csv "
             f"--accounts {base}/data-audit/accounts.csv --contacts {base}/data-audit/contacts.csv "
             f"--fields {base}/data-audit/fields.csv --users {base}/data-audit/users.csv "
             f"--stages {base}/data-audit/stages.csv --contact-roles {base}/data-audit/contact_roles.csv "
@@ -2830,10 +2830,10 @@ def run_commands(spec):
         f"--out out/evals/{s}/dashboard")
     if spec.get("audit_mess", {}).get("encoding") == "cp1252":
         u = f"out/evals/{s}/utf8"
-        cmds["fallback:revops-data-audit"] = (
+        cmds["fallback:revops-crm-data-audit"] = (
             f"mkdir -p {u} && for f in opportunities accounts contacts; do iconv -f CP1252 -t UTF-8 "
             f"{base}/data-audit/$f.csv > {u}/$f.csv; done && "
-            + cmds["revops-data-audit"].replace(f"{base}/data-audit/opportunities.csv", f"{u}/opportunities.csv")
+            + cmds["revops-crm-data-audit"].replace(f"{base}/data-audit/opportunities.csv", f"{u}/opportunities.csv")
             .replace(f"{base}/data-audit/accounts.csv", f"{u}/accounts.csv")
             .replace(f"{base}/data-audit/contacts.csv", f"{u}/contacts.csv"))
     if spec["cpq"]:
@@ -2841,9 +2841,9 @@ def run_commands(spec):
             f"node skills/revops-cpq/scripts/price.ts --catalogue {base}/cpq/products.csv --rules {base}/cpq/price_rules.csv "
             f"--quote {base}/cpq/quote_within_limit.json --out out/evals/{s}/cpq/within_limit")
     if spec["doc_extract"]:
-        cmds["revops-doc-extract"] = (
+        cmds["revops-contract-extract"] = (
             f"node skills/revops-cpq/scripts/document.ts --quote out/evals/{s}/cpq/within_limit/priced_quote.json "
-            f"--out out/evals/{s}/cpq/within_limit_doc && node skills/revops-doc-extract/scripts/parse.ts "
+            f"--out out/evals/{s}/cpq/within_limit_doc && node skills/revops-contract-extract/scripts/parse.ts "
             f"--in out/evals/{s}/cpq/within_limit_doc/document.pdf --out out/evals/{s}/doc-extract")
     return cmds
 

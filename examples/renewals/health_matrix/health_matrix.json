@@ -1,0 +1,917 @@
+{
+ "skill": "revops-renewals",
+ "as_of": "2026-12-01",
+ "mode": "fitted to your profile",
+ "weights_used": "recommended",
+ "profile": {
+  "pricing": {
+   "value": "usage",
+   "how": "stated"
+  },
+  "motion": {
+   "value": "sales-led",
+   "how": "stated"
+  },
+  "segment": {
+   "value": "mid-market",
+   "how": "stated"
+  },
+  "product": {
+   "value": "api",
+   "how": "stated"
+  }
+ },
+ "business_specifics": {
+  "key_integrations": [
+   "salesforce"
+  ],
+  "success_milestones": []
+ },
+ "definition": {
+  "unit": "account",
+  "scale": "0-100",
+  "bands": {
+   "Green": "80-100",
+   "Yellow": "60-80",
+   "Red": "0-60"
+  },
+  "refresh": "each run; keep monthly snapshots so the score can be tested",
+  "not_scored": "accounts paying for fewer than 4 months (left out of the calibration)",
+  "min_coverage": 0.5,
+  "outcome": "churn, or a month's contraction of 20% or more of the account's ARR, read 120 days ahead",
+  "owner_of_definition": "CS operations",
+  "owner_of_actions": "the account's CSM"
+ },
+ "inputs": [
+  {
+   "signal": "usage",
+   "label": "Usage trend (logins this 30 days vs the last)",
+   "group": "Product use",
+   "weight": 0,
+   "fits_profile": true,
+   "in_score": false,
+   "source": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/customer-success.md",
+   "evidence": "operator",
+   "note": "logins are not adoption: count actions tied to the use case where you have them",
+   "scale": "built-in",
+   "direction": "higher is healthier",
+   "share_pct": 0.0
+  },
+  {
+   "signal": "seat_utilisation",
+   "label": "Seat utilisation (seats used / bought)",
+   "group": "Adoption depth",
+   "weight": 0,
+   "fits_profile": false,
+   "in_score": false,
+   "source": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/product-adoption-depth.md",
+   "evidence": "company",
+   "note": "the seat-subscription depth measure; one company counts first value at 10% of licences in use",
+   "scale": "built-in",
+   "direction": "higher is healthier",
+   "share_pct": 0.0
+  },
+  {
+   "signal": "support",
+   "label": "Support load (open tickets)",
+   "group": "Support",
+   "weight": 0,
+   "fits_profile": true,
+   "in_score": false,
+   "source": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/cases/operator-support-tiering-and-health-score.md",
+   "evidence": "operator",
+   "note": "test the direction: engaged customers often file more tickets, and small customers file most of them, so read it by tier (ticket count pointed the wrong way in one simulation)",
+   "scale": "built-in",
+   "direction": "test the direction",
+   "share_pct": 0.0
+  },
+  {
+   "signal": "nps",
+   "label": "Willingness to recommend (NPS answer)",
+   "group": "Sentiment",
+   "weight": 0,
+   "fits_profile": true,
+   "in_score": false,
+   "source": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/customer-success.md",
+   "evidence": "operator",
+   "note": "contested: one investor says NPS is of little use for CS",
+   "scale": "built-in",
+   "direction": "higher is healthier",
+   "share_pct": 0.0
+  },
+  {
+   "signal": "late_payment",
+   "label": "Payment behaviour (days late)",
+   "group": "Commercial",
+   "weight": 0,
+   "fits_profile": true,
+   "in_score": false,
+   "source": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/customer-health-score-spec.md",
+   "evidence": "pack default",
+   "note": "payment overdue; test the direction",
+   "scale": "built-in",
+   "direction": "test the direction",
+   "share_pct": 0.0
+  },
+  {
+   "signal": "api_keys_active",
+   "label": "Active API keys",
+   "group": "Adoption depth",
+   "weight": 56,
+   "fits_profile": true,
+   "in_score": true,
+   "source": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/product-adoption-depth.md",
+   "evidence": "operator",
+   "note": "API products: keys in use, products called, use cases",
+   "scale": "trend",
+   "direction": "higher",
+   "share_pct": 56.0
+  },
+  {
+   "signal": "commitment_burn",
+   "label": "Consumption vs commitment (burn ratio, capped at 1)",
+   "group": "Commercial",
+   "weight": 44,
+   "fits_profile": true,
+   "in_score": true,
+   "source": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/commitment-burn-rate.md",
+   "evidence": "operator",
+   "note": "slow burn is the renewal risk; fast burn is an early-renewal signal, not extra health",
+   "scale": "built-in",
+   "direction": "higher is healthier",
+   "share_pct": 44.0
+  },
+  {
+   "signal": "integrations_live",
+   "label": "Integrations live (share of the key integrations when listed)",
+   "group": "Adoption depth",
+   "weight": 0,
+   "fits_profile": true,
+   "in_score": false,
+   "source": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/cases/operator-support-tiering-and-health-score.md",
+   "evidence": "operator",
+   "note": "the share of the customer's base connected through partner integrations was one company's input",
+   "scale": "share",
+   "direction": "higher",
+   "from": [
+    "salesforce"
+   ],
+   "share_pct": 0.0
+  },
+  {
+   "signal": "support_by_tier",
+   "label": "Support load within the account's value tier (open tickets ranked in its third)",
+   "group": "Support",
+   "weight": 0,
+   "fits_profile": true,
+   "in_score": false,
+   "source": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/cases/operator-support-tiering-and-health-score.md",
+   "evidence": "operator",
+   "note": "small customers filed most tickets in the operator case, so tickets are ranked against accounts of similar value; offered beside the plain count with weight 0 until the calibration supports it",
+   "scale": "percentile within tier (annual value thirds)",
+   "direction": "lower",
+   "share_pct": 0.0
+  },
+  {
+   "signal": "webinars_attended",
+   "label": "webinars_attended",
+   "group": "Business-specific",
+   "weight": 0,
+   "fits_profile": null,
+   "in_score": false,
+   "source": "your data (not in the wiki catalogue)",
+   "evidence": "none",
+   "note": "",
+   "scale": "percentile",
+   "direction": "higher",
+   "share_pct": 0.0
+  }
+ ],
+ "flags": [
+  {
+   "kind": "note",
+   "signal": "usage",
+   "text": "logins are not adoption: count actions tied to the use case where you have them"
+  },
+  {
+   "kind": "mismatch",
+   "signal": "seat_utilisation",
+   "text": "Seat utilisation (seats used / bought) is scored, but it does not fit this business (pricing usage); it is left out of the score"
+  },
+  {
+   "kind": "missing",
+   "signal": "products_used",
+   "text": "Products or modules in use fits this business (stated profile) but is not in your data: add it as a long-format signal (products_used)"
+  },
+  {
+   "kind": "predicts nothing",
+   "signal": "usage",
+   "text": "usage predicts nothing on this history (AUC 0.50, inside the coin-toss band 0.3-0.7 for this sample): drop it or rework it"
+  },
+  {
+   "kind": "predicts nothing",
+   "signal": "seat_utilisation",
+   "text": "seat_utilisation predicts nothing on this history (AUC 0.63, inside the coin-toss band 0.3-0.7 for this sample): drop it or rework it"
+  },
+  {
+   "kind": "predicts nothing",
+   "signal": "support",
+   "text": "support predicts nothing on this history (AUC 0.62, inside the coin-toss band 0.3-0.7 for this sample): drop it or rework it"
+  },
+  {
+   "kind": "predicts nothing",
+   "signal": "nps",
+   "text": "nps predicts nothing on this history (AUC 0.55, inside the coin-toss band 0.3-0.7 for this sample): drop it or rework it"
+  },
+  {
+   "kind": "predicts nothing",
+   "signal": "late_payment",
+   "text": "late_payment predicts nothing on this history (AUC 0.50, inside the coin-toss band 0.3-0.7 for this sample): drop it or rework it"
+  },
+  {
+   "kind": "predicts nothing",
+   "signal": "integrations_live",
+   "text": "integrations_live predicts nothing on this history (AUC 0.50, inside the coin-toss band 0.3-0.7 for this sample): drop it or rework it"
+  },
+  {
+   "kind": "predicts nothing",
+   "signal": "support_by_tier",
+   "text": "support_by_tier predicts nothing on this history (AUC 0.57, inside the coin-toss band 0.3-0.7 for this sample): drop it or rework it"
+  },
+  {
+   "kind": "predicts nothing",
+   "signal": "webinars_attended",
+   "text": "webinars_attended predicts nothing on this history (AUC 0.40, inside the coin-toss band 0.3-0.7 for this sample): drop it or rework it"
+  }
+ ],
+ "bands": [
+  {
+   "band": "Green",
+   "trigger": "none",
+   "action": "normal cadence; look for expansion",
+   "owner": "CSM",
+   "within_days": ""
+  },
+  {
+   "band": "Yellow",
+   "trigger": "entered yellow, or fell 10+ points in 30 days",
+   "action": "extra check-in; review the success plan",
+   "owner": "CSM",
+   "within_days": 14
+  },
+  {
+   "band": "Red",
+   "trigger": "entered red",
+   "action": "risk plan with the manager; executive sponsor call",
+   "owner": "CSM and CS manager",
+   "within_days": 7
+  },
+  {
+   "band": "Any",
+   "trigger": "renewal within 120 days and not green",
+   "action": "add to the renewal risk review",
+   "owner": "renewal owner",
+   "within_days": "weekly"
+  },
+  {
+   "band": "Any (usage)",
+   "trigger": "burn ratio 1.2+ or run-out before renewal",
+   "action": "open the early-renewal talk with a bigger commitment",
+   "owner": "account owner",
+   "within_days": 14
+  }
+ ],
+ "calibration": {
+  "lead_days": 120,
+  "outcome": "churn, or a month's contraction of 20% or more of the account's ARR",
+  "contraction_share": 0.2,
+  "rows": [
+   {
+    "signal": "usage",
+    "accounts": 40,
+    "events": 12,
+    "auc": 0.5,
+    "lift_lowest_third": 2.38,
+    "coin_toss_band": [
+     0.3,
+     0.7
+    ],
+    "verdict": "predicts nothing"
+   },
+   {
+    "signal": "seat_utilisation",
+    "accounts": 40,
+    "events": 12,
+    "auc": 0.63,
+    "lift_lowest_third": 1.43,
+    "coin_toss_band": [
+     0.3,
+     0.7
+    ],
+    "verdict": "predicts nothing"
+   },
+   {
+    "signal": "support",
+    "accounts": 40,
+    "events": 12,
+    "auc": 0.62,
+    "lift_lowest_third": 1.19,
+    "coin_toss_band": [
+     0.3,
+     0.7
+    ],
+    "verdict": "predicts nothing"
+   },
+   {
+    "signal": "nps",
+    "accounts": 40,
+    "events": 12,
+    "auc": 0.55,
+    "lift_lowest_third": 1.43,
+    "coin_toss_band": [
+     0.3,
+     0.7
+    ],
+    "verdict": "predicts nothing"
+   },
+   {
+    "signal": "late_payment",
+    "accounts": 40,
+    "events": 12,
+    "auc": 0.5,
+    "lift_lowest_third": 2.38,
+    "coin_toss_band": [
+     0.3,
+     0.7
+    ],
+    "verdict": "predicts nothing"
+   },
+   {
+    "signal": "api_keys_active",
+    "accounts": 40,
+    "events": 12,
+    "auc": 1.0,
+    "lift_lowest_third": 2.86,
+    "coin_toss_band": [
+     0.3,
+     0.7
+    ],
+    "verdict": "predicts"
+   },
+   {
+    "signal": "commitment_burn",
+    "accounts": 40,
+    "events": 12,
+    "auc": 0.89,
+    "lift_lowest_third": 2.62,
+    "coin_toss_band": [
+     0.3,
+     0.7
+    ],
+    "verdict": "predicts"
+   },
+   {
+    "signal": "integrations_live",
+    "accounts": 40,
+    "events": 12,
+    "auc": 0.5,
+    "lift_lowest_third": 2.38,
+    "coin_toss_band": [
+     0.3,
+     0.7
+    ],
+    "verdict": "predicts nothing"
+   },
+   {
+    "signal": "support_by_tier",
+    "accounts": 40,
+    "events": 12,
+    "auc": 0.57,
+    "lift_lowest_third": 1.67,
+    "coin_toss_band": [
+     0.3,
+     0.7
+    ],
+    "verdict": "predicts nothing"
+   },
+   {
+    "signal": "webinars_attended",
+    "accounts": 40,
+    "events": 12,
+    "auc": 0.4,
+    "lift_lowest_third": 0.24,
+    "coin_toss_band": [
+     0.3,
+     0.7
+    ],
+    "verdict": "predicts nothing"
+   }
+  ],
+  "score": {
+   "signal": "whole score",
+   "accounts": 40,
+   "events": 12,
+   "auc": 0.98,
+   "lift_lowest_third": 2.86,
+   "coin_toss_band": [
+    0.3,
+    0.7
+   ],
+   "verdict": "predicts"
+  },
+  "recommended_weights": {
+   "usage": 0,
+   "seat_utilisation": 0,
+   "support": 0,
+   "nps": 0,
+   "late_payment": 0,
+   "api_keys_active": 56,
+   "commitment_burn": 44,
+   "integrations_live": 0,
+   "support_by_tier": 0,
+   "webinars_attended": 0
+  },
+  "small_sample": false,
+  "status": "tested",
+  "events": {
+   "churn": 12
+  },
+  "excluded_unavoidable": 0,
+  "excluded_new": 0,
+  "file_months": [
+   "2025-06",
+   "2026-09"
+  ],
+  "recommendation_note": "Weights in proportion to each signal's AUC above a coin toss (0.5), only for signals that predict; signals that predict nothing, point the wrong way or do not fit the stated profile get 0; current-only signals (champion) and signals with too small a sample of their own keep their start weight. These are in-sample: check them on a later period before trusting them. api_keys_active alone (AUC 1.00) does as well as the whole score (AUC 0.98): the simpler rule is the better tool",
+  "score_in_use": {
+   "signal": "score in use (recommended weights, in-sample)",
+   "accounts": 40,
+   "events": 12,
+   "auc": 1.0,
+   "lift_lowest_third": 2.86,
+   "coin_toss_band": [
+    0.3,
+    0.7
+   ],
+   "verdict": "predicts",
+   "weights": "recommended",
+   "note": "in-sample: these weights were fitted on the same history, so this row flatters them; check them on a later period"
+  }
+ },
+ "accounts": [
+  {
+   "account": "Halloway",
+   "score": 37.6,
+   "coverage": 1.0,
+   "band": "Red",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 50.0,
+    "commitment_burn": 21.8
+   }
+  },
+  {
+   "account": "Catterick",
+   "score": 39.0,
+   "coverage": 1.0,
+   "band": "Red",
+   "as_of": "2026-07-31",
+   "signals": {
+    "api_keys_active": 50.0,
+    "commitment_burn": 25.0
+   }
+  },
+  {
+   "account": "Rendle",
+   "score": 39.0,
+   "coverage": 1.0,
+   "band": "Red",
+   "as_of": "2026-03-31",
+   "signals": {
+    "api_keys_active": 50.0,
+    "commitment_burn": 25.0
+   }
+  },
+  {
+   "account": "Wainfleet",
+   "score": 39.0,
+   "coverage": 1.0,
+   "band": "Red",
+   "as_of": "2026-08-31",
+   "signals": {
+    "api_keys_active": 50.0,
+    "commitment_burn": 25.0
+   }
+  },
+  {
+   "account": "Marchetti",
+   "score": 41.6,
+   "coverage": 1.0,
+   "band": "Red",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 57.1,
+    "commitment_burn": 21.8
+   }
+  },
+  {
+   "account": "Pellow",
+   "score": 44.6,
+   "coverage": 1.0,
+   "band": "Red",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 62.5,
+    "commitment_burn": 21.8
+   }
+  },
+  {
+   "account": "Brantham",
+   "score": 48.4,
+   "coverage": 1.0,
+   "band": "Red",
+   "as_of": "2026-06-30",
+   "signals": {
+    "api_keys_active": 66.7,
+    "commitment_burn": 25.0
+   }
+  },
+  {
+   "account": "Vosper",
+   "score": 48.4,
+   "coverage": 1.0,
+   "band": "Red",
+   "as_of": "2026-07-31",
+   "signals": {
+    "api_keys_active": 66.7,
+    "commitment_burn": 25.0
+   }
+  },
+  {
+   "account": "Abbotsley",
+   "score": 67.0,
+   "coverage": 1.0,
+   "band": "Yellow",
+   "as_of": "2026-05-31",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 25.0
+   }
+  },
+  {
+   "account": "Dalby",
+   "score": 67.0,
+   "coverage": 1.0,
+   "band": "Yellow",
+   "as_of": "2026-08-31",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 25.0
+   }
+  },
+  {
+   "account": "Saltmarsh",
+   "score": 67.0,
+   "coverage": 1.0,
+   "band": "Yellow",
+   "as_of": "2026-04-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 25.0
+   }
+  },
+  {
+   "account": "Tamsin Labs",
+   "score": 67.0,
+   "coverage": 1.0,
+   "band": "Yellow",
+   "as_of": "2026-05-31",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 25.0
+   }
+  },
+  {
+   "account": "Ulverby",
+   "score": 67.0,
+   "coverage": 1.0,
+   "band": "Yellow",
+   "as_of": "2026-06-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 25.0
+   }
+  },
+  {
+   "account": "Yelland",
+   "score": 67.0,
+   "coverage": 1.0,
+   "band": "Yellow",
+   "as_of": "2026-03-31",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 25.0
+   }
+  },
+  {
+   "account": "Zennor",
+   "score": 67.0,
+   "coverage": 1.0,
+   "band": "Yellow",
+   "as_of": "2026-04-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 25.0
+   }
+  },
+  {
+   "account": "Alnmouth",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Bewdley",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Cromer",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Eskdale",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Felsham",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Gisburn",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Hexby",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Ilsington",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Jevington",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Kirkham",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Langtoft",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Mawgan",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Nettleham",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Orleton",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Pentney",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Quarrel Digital",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Quidhampton",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Rillaton",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Stalham",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Tibberton",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Ugthorpe",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Vowchurch",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Wetwang",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Yarpole",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  },
+  {
+   "account": "Zeals",
+   "score": 100.0,
+   "coverage": 1.0,
+   "band": "Green",
+   "as_of": "2026-11-30",
+   "signals": {
+    "api_keys_active": 100.0,
+    "commitment_burn": 100.0
+   }
+  }
+ ],
+ "inputs_read": {
+  "signals_long": {
+   "file": "signals_long.csv",
+   "rows": 1962,
+   "columns": [
+    "account",
+    "date",
+    "signal",
+    "value"
+   ],
+   "not_matched": [],
+   "dated": true
+  }
+ }
+}

@@ -1,0 +1,459 @@
+{
+ "skill": "revops-renewals",
+ "as_of": "2026-12-01",
+ "inputs": {
+  "contracts": {
+   "file": "contracts.csv",
+   "rows": 40,
+   "columns": [
+    "account",
+    "annual_value",
+    "auto_renew",
+    "commitment",
+    "contract_id",
+    "currency",
+    "notice_basis",
+    "notice_days",
+    "owner",
+    "pricing_model",
+    "renewal_date",
+    "start_date",
+    "status",
+    "term_months"
+   ],
+   "not_matched": []
+  },
+  "signals": {
+   "file": "health_signals.csv",
+   "rows": 654,
+   "columns": [
+    "account",
+    "date",
+    "days_late",
+    "logins_30d",
+    "logins_prev_30d",
+    "nps",
+    "open_tickets",
+    "seats_purchased",
+    "seats_used"
+   ],
+   "not_matched": [],
+   "dated": true
+  },
+  "signals_long": {
+   "file": "signals_long.csv",
+   "rows": 1962,
+   "columns": [
+    "account",
+    "date",
+    "signal",
+    "value"
+   ],
+   "not_matched": [],
+   "dated": true
+  },
+  "arr_movements": {
+   "file": "arr_movements.csv",
+   "rows": 52,
+   "unreadable_rows": 0,
+   "columns": [
+    "account",
+    "churn",
+    "churn_reason",
+    "contraction",
+    "expansion",
+    "month",
+    "new",
+    "starting"
+   ],
+   "not_matched": [],
+   "has_starting": true
+  },
+  "usage": {
+   "file": "usage.csv",
+   "rows": 654,
+   "unreadable_rows": 0,
+   "columns": [
+    "account",
+    "consumed",
+    "contract_id",
+    "month"
+   ],
+   "not_matched": []
+  },
+  "opportunities": {
+   "file": "opportunities.csv",
+   "rows": 9,
+   "columns": [
+    "account",
+    "close_date",
+    "contract_id",
+    "created_date",
+    "opportunity_id",
+    "owner",
+    "owner_role",
+    "segment",
+    "stage",
+    "type"
+   ],
+   "not_matched": []
+  }
+ },
+ "contracts": 40,
+ "open": 28,
+ "buckets": {
+  "Past renewal": 0,
+  "T-30": 0,
+  "T-60": 0,
+  "T-90": 3,
+  "Later": 25
+ },
+ "arr_at_stake": [
+  {
+   "bucket": "T-90",
+   "currency": "USD",
+   "contracts": 3,
+   "annual_value": 39000.0,
+   "allowed_uplift": 0.0,
+   "planned": 0.0,
+   "planned_contracts": 0
+  },
+  {
+   "bucket": "Later",
+   "currency": "USD",
+   "contracts": 25,
+   "annual_value": 375000.0,
+   "allowed_uplift": 0.0,
+   "planned": 0.0,
+   "planned_contracts": 0
+  }
+ ],
+ "missed_notice_windows": [],
+ "notices_due_soon": [],
+ "notice_soon_days": 14,
+ "traps": {
+  "missed_window": [],
+  "deadline_close": [
+   "HM-2001",
+   "HM-2002",
+   "HM-2003"
+  ],
+  "at_risk_if_business_days": [],
+  "count_by_hand": [],
+  "window_days": 30
+ },
+ "deadlines": {
+  "computed": 40,
+  "basis_assumed": [],
+  "business_days": [],
+  "not_found": 0,
+  "not_assessed": 0
+ },
+ "uplift": {
+  "over_cap": [],
+  "not_applied": [],
+  "below_escalator": [],
+  "within_cap": [],
+  "not_assessed": 28
+ },
+ "at_risk": [
+  "Halloway",
+  "Marchetti",
+  "Pellow"
+ ],
+ "at_risk_action": [
+  "Halloway",
+  "Marchetti",
+  "Pellow"
+ ],
+ "watch_list": [],
+ "at_risk_notice_open": [
+  "Halloway",
+  "Marchetti",
+  "Pellow"
+ ],
+ "champion_flags": [],
+ "health": {
+  "accounts_scored": 40,
+  "bands": {
+   "Red": 8,
+   "Green": 25,
+   "Yellow": 7
+  },
+  "weights": {
+   "usage": 30,
+   "seat_utilisation": 25,
+   "support": 20,
+   "nps": 15,
+   "late_payment": 10,
+   "champion": 20
+  },
+  "weights_sum": 120,
+  "backtest": {
+   "retired": [],
+   "file_months": [
+    "2025-06",
+    "2026-09"
+   ],
+   "lead_days": 120,
+   "churn_events": 12,
+   "unscored_churns": 0,
+   "unscored_renewed": 0,
+   "excluded_new": 0,
+   "excluded_unavoidable": 0,
+   "auc_bar": 0.7,
+   "min_churns": 10,
+   "min_accounts": 30,
+   "churns_scored": 12,
+   "status": "tested: does not separate",
+   "verdict": "does not separate",
+   "accounts_tested": 40,
+   "churned_tested": 12,
+   "base_rate": {
+    "x": 12,
+    "n": 40,
+    "pct": 30.0,
+    "low": 18.1,
+    "high": 45.4,
+    "small_sample": false
+   },
+   "lift": {
+    "Green": {
+     "accounts": 40,
+     "churned": 12,
+     "churn_rate": {
+      "x": 12,
+      "n": 40,
+      "pct": 30.0,
+      "low": 18.1,
+      "high": 45.4,
+      "small_sample": false
+     },
+     "lift": 1.0,
+     "share_of_churn": 100.0
+    },
+    "Yellow": {
+     "accounts": 0,
+     "churned": 0,
+     "churn_rate": {
+      "x": 0,
+      "n": 0,
+      "pct": null,
+      "low": null,
+      "high": null,
+      "small_sample": true
+     },
+     "lift": null,
+     "share_of_churn": 0.0
+    },
+    "Red": {
+     "accounts": 0,
+     "churned": 0,
+     "churn_rate": {
+      "x": 0,
+      "n": 0,
+      "pct": null,
+      "low": null,
+      "high": null,
+      "small_sample": true
+     },
+     "lift": null,
+     "share_of_churn": 0.0
+    }
+   },
+   "auc": 0.69,
+   "usage_auc": 0.5,
+   "missed_churn": 12,
+   "false_alarms": 0,
+   "no_band": 0
+  }
+ },
+ "retention": {
+  "currency": "USD",
+  "latest_month": {
+   "grain": "month",
+   "period": "2026-09",
+   "cohort": "",
+   "quarters_since": "",
+   "start": 441000.0,
+   "new": 0.0,
+   "expansion": 0.0,
+   "contraction": 0.0,
+   "churn": 27000.0,
+   "end": 414000.0,
+   "bridge_nrr_pct": 93.9,
+   "bridge_grr_pct": 93.9,
+   "cohort_expansion": 0.0,
+   "cohort_contraction": 0.0,
+   "cohort_churn": 27000.0,
+   "nrr_pct": 93.9,
+   "grr_pct": 93.9,
+   "logos_start": 30,
+   "logos_churned": 2,
+   "logo_churn_pct": 6.7,
+   "logo_churn_low": 1.8,
+   "logo_churn_high": 21.3,
+   "revenue_churn_pct": 6.1,
+   "status": "ok",
+   "currency": "USD"
+  },
+  "latest_quarter": {
+   "grain": "quarter",
+   "period": "2026-Q3",
+   "cohort": "",
+   "quarters_since": "",
+   "start": 496000.0,
+   "new": 0.0,
+   "expansion": 0.0,
+   "contraction": 0.0,
+   "churn": 82000.0,
+   "end": 414000.0,
+   "bridge_nrr_pct": 83.5,
+   "bridge_grr_pct": 83.5,
+   "cohort_expansion": 0.0,
+   "cohort_contraction": 0.0,
+   "cohort_churn": 82000.0,
+   "nrr_pct": 83.5,
+   "grr_pct": 83.5,
+   "logos_start": 34,
+   "logos_churned": 6,
+   "logo_churn_pct": 17.6,
+   "logo_churn_low": 8.3,
+   "logo_churn_high": 33.5,
+   "revenue_churn_pct": 16.5,
+   "status": "ok",
+   "currency": "USD"
+  },
+  "notes": [
+   "the movements state no currency: amounts are read in USD, the currency of their accounts' contracts",
+   "2025-Q2 is only partly in the file (1 of 3 months), so it has no quarter row, and no cohort row ends in it"
+  ]
+ },
+ "conflicts": [],
+ "instruction_like": [],
+ "usage": {
+  "status": "assessed",
+  "used_up": [],
+  "early_renewal": [
+   "HM-2027"
+  ],
+  "slow_burn": [
+   "HM-2001",
+   "HM-2002",
+   "HM-2003"
+  ],
+  "on_pace": [
+   "HM-2038",
+   "HM-2039",
+   "HM-2040",
+   "HM-2017",
+   "HM-2018",
+   "HM-2019",
+   "HM-2020",
+   "HM-2021",
+   "HM-2022",
+   "HM-2023",
+   "HM-2024",
+   "HM-2025",
+   "HM-2026",
+   "HM-2028",
+   "HM-2004",
+   "HM-2029",
+   "HM-2030",
+   "HM-2031",
+   "HM-2032",
+   "HM-2033",
+   "HM-2034",
+   "HM-2035",
+   "HM-2036",
+   "HM-2037"
+  ],
+  "pay_as_you_go": [],
+  "burn_fast": 1.2,
+  "burn_slow": 0.8,
+  "window_months": 3
+ },
+ "health_matrix": {
+  "mode": "fitted to your profile",
+  "weights_used": "recommended",
+  "profile": {
+   "pricing": "usage",
+   "motion": "sales-led",
+   "segment": "mid-market",
+   "product": "api"
+  },
+  "weights": {
+   "usage": 0,
+   "seat_utilisation": 0,
+   "support": 0,
+   "nps": 0,
+   "late_payment": 0,
+   "api_keys_active": 56,
+   "commitment_burn": 44,
+   "integrations_live": 0,
+   "support_by_tier": 0,
+   "webinars_attended": 0
+  },
+  "flags": {
+   "mismatch": [
+    "seat_utilisation"
+   ],
+   "missing": [
+    "products_used"
+   ],
+   "predicts nothing": [
+    "usage",
+    "seat_utilisation",
+    "support",
+    "nps",
+    "late_payment",
+    "integrations_live",
+    "support_by_tier",
+    "webinars_attended"
+   ],
+   "wrong direction": []
+  },
+  "calibration": {
+   "status": "tested",
+   "small_sample": false,
+   "score_auc": 0.98,
+   "recommended_weights": {
+    "usage": 0,
+    "seat_utilisation": 0,
+    "support": 0,
+    "nps": 0,
+    "late_payment": 0,
+    "api_keys_active": 56,
+    "commitment_burn": 44,
+    "integrations_live": 0,
+    "support_by_tier": 0,
+    "webinars_attended": 0
+   }
+  }
+ },
+ "opportunities": {
+  "renewal_lead_days": 120,
+  "renewal_horizon_days": 180,
+  "renewal_missing": [
+   "HM-2003"
+  ],
+  "renewal_late": [
+   "HM-2001"
+  ],
+  "renewal_on_time": [
+   "HM-2002"
+  ],
+  "not_created_at_close": [
+   "D-9"
+  ],
+  "expansion_open": 5,
+  "expansion_no_owner_role": [
+   "X-4"
+  ],
+  "expansion_mixed_owner": [
+   "X-3"
+  ],
+  "expansion_off_rule": [],
+  "ownership_rule": null
+ }
+}

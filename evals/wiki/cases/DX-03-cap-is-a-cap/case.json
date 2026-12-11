@@ -1,6 +1,6 @@
 {
  "id": "DX-03-cap-is-a-cap",
- "skill": "revops-doc-extract",
+ "skill": "revops-contract-extract",
  "title": "Renewal increase capped at a stated maximum",
  "command": "{node} {skill}/scripts/parse.ts --in {input}/order_form.md --out {out}"
 }

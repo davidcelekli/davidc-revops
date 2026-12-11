@@ -1,0 +1,13 @@
+stage,required_fields,exit_criteria,control
+Discovery,,Buyer confirmed a problem worth solving and who owns it,
+Qualification,amount,Budget range and decision process confirmed by the buyer,hard block
+Needs Analysis,next_step,,hard block
+Technical Evaluation,,,
+Business Case,economic_buyer,Economic buyer agreed the business case,shown on page
+Proposal Sent,,Buyer reviewed the proposal,
+Security Review,,Security questionnaire approved,warning
+Negotiation,,,
+Legal Review,,Redlines agreed,
+Awaiting Signature,,Signature date confirmed by the buyer,
+On hold,,,
+Demo,,,

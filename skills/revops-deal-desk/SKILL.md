@@ -1,6 +1,6 @@
 ---
 name: revops-deal-desk
-description: "Check SaaS deals against price book and approval rules (per segment), find discount leakage and booked-vs-billed gaps with usage billed apart, and propose an approval matrix and deal desk process. Read-only. Use for discount audits, approvals or billing reconciliation."
+description: "Check SaaS deals against price book and approval rules, find discount leakage, early discounts, quote-order and booked-vs-billed gaps, time contracts, security reviews and approvals, and propose an approval matrix and deal desk. Read-only. Use for discount audits, approvals or billing checks."
 ---
 
 # RevOps deal desk
@@ -21,8 +21,11 @@ contract interpretation and any re-billing belong to the client's controller, au
 | "Are reps over-discounting?", "design our approval matrix", "do we need a deal desk?" | this skill |
 | "Does billing match our contracts?", "are we missing uplifts?" | this skill (with an invoice export) |
 | Setting list prices or packaging from scratch | a pricing skill |
-| Forecast, coverage, deal risk | `revops-pipeline-forecast` |
-| Messy CRM data in general | `revops-data-audit` |
+| Forecast, coverage, deal risk | `revops-pipeline-health-forecast` |
+| Messy CRM data in general | `revops-crm-data-audit` |
+| "Do security reviews or legal slow our deals?", "how long do contracts take to sign?" | this skill, with `--deal-events` |
+| "Do reps discount too early?", "are quotes built outside the CRM?", "does the signed order match the quote?" | this skill, with `--quotes` (and `--orders` from `revops-contract-extract`) |
+| "How fast does the deal desk decide?" | this skill, with `--approval-requests` |
 | Pricing or approving one quote before it is sent | `revops-cpq` (same approval rules, see Shared definitions) |
 | Checking metered usage against overage invoices | not this skill: it lists usage invoices as "not assessed"; that needs the usage export |
 
@@ -36,6 +39,11 @@ contract interpretation and any re-billing belong to the client's controller, au
 | Invoice export (CSV/XLSX) | Optional | Deal ID, period start, period end (if known), amount, invoice date. Enables booked-vs-billed reconciliation; without a deal ID column it is "not assessed". Optional: `status` (void, draft, failed and uncollectible are left out of billed), `type` (credit notes and refunds net against billed) and `charge_type` (one-time rows are compared with the booked one-time fees; usage, overage or metered rows are listed apart, see Pricing model). |
 | Amendments (CSV/XLSX) | Optional | Deal ID, effective date, annual change. Adjusts the expected billing from the effective date. Optional `source_deal_id`: the deal that sold the change (an expansion billed on the parent), so that deal isn't flagged "no invoice" and a missing top-up is reported against it. |
 | Approval timestamps | Optional | `requested_at`, `approved_at` columns enable approval cycle time, and an approval dated after the close date is flagged ("approved after close"). |
+| Deal events (`--deal-events`) | Optional | `deal_id, event, date`, optional `stage`, `segment`: security review requested and completed, contract sent, redline rounds, signed. Enables contract and security-review cycle time by segment, redlines per deal and security reviews found late. |
+| Quote history (`--quotes`) | Optional | `deal_id, stage, created, discount_pct`, optional `quote_id, quote_total, currency, primary`. Enables early discounting and discount by stage; with `quote_id`, won deals with no CRM quote and quotes with no opportunity. |
+| Signed orders (`--orders`) | Optional | `deal_id, order_total, currency` (with `--quotes`): the file `revops-contract-extract`'s `order_row.ts` writes from each order form. Enables quote vs signed order. |
+| Approval requests (`--approval-requests`) | Optional | `request_id, deal_id, level, requested_at, decided_at`. Enables deal desk turnaround in business hours by level against a service level. |
+| `--discount-bands` | Optional flag | Average discount by deal size, segment, approval level and week of quarter (`discount_by_band.csv`). |
 
 Amounts can carry a currency symbol or code before or after the number (`CA$ 12,000`, `12 000 EUR`,
 `£9,500.00`, `(1,200)` for a negative), with either `1,234.56` or `1.234,56` separators. The script
@@ -48,7 +56,9 @@ to tell) is left out and counted, never guessed.
 Non-standard terms go in one field, separated by `;`, e.g. `free_months:2;opt_out;mfn` (case and
 spaces don't matter). Column names are matched loosely; if a required one is missing, ask for it
 by name. Header-only templates: `templates/deals.csv`, `templates/price_book.csv`,
-`templates/invoices.csv`, `templates/amendments.csv`.
+`templates/invoices.csv`, `templates/amendments.csv`, and for the optional deal-process inputs
+`templates/deal_events.csv`, `templates/quotes.csv`, `templates/signed_orders.csv`,
+`templates/approval_requests.csv`. Without those inputs every output is exactly as before.
 
 ## Your names: the prep run
 
@@ -82,6 +92,10 @@ Every key is optional, and without them each output is exactly what it was befor
 | `tiers_by_segment` | `{"SMB": [...tiers...], "Enterprise": [...]}`: a segment's own bands, matched to the deal's segment ignoring case; other segments use `tiers`. Ask for it when the company sells to both small and enterprise buyers: their normal discounts differ. |
 | `standard_uplift_pct` | The standard renewal uplift, e.g. `5`. A deal with a lower uplift is flagged as a non-standard term that escalates one level (a waived uplift is a concession). Off unless set. |
 | `infer_usage_from_dates` | `true` (default): an invoice with no `charge_type`, billed after its period on a period already billed, is read as usage and marked as inferred. `false`: only `charge_type` marks usage. |
+| `late_stages`, `security_review_late_days` | Stages at which a security review is a late find, and the window before close (30 days) that also makes it late. |
+| `early_stages` | Your stages before negotiation, where a discount counts as early. Without it, stage names are read by their words and any name that can't be placed is listed, not guessed. |
+| `approval_sla_hours`, `business_hours` | Decision service level in business hours by approver title or rank (default 8 for managers, 16 above), and the business day ([9, 17]). |
+| `redline_floor`, `quote_order_tolerance_pct`, `size_bands` | Annual value below which redlines are listed (off), the quote vs order tolerance (0.5%), deal-size band edges ([25000, 100000]). |
 
 Discounts are compared within each segment under the segment names in the file, so Startups, SMB or
 Named Accounts all work as they are.
@@ -116,7 +130,9 @@ Named Accounts all work as they are.
    ```bash
    python3 scripts/deal_check.py --deals deals.csv --price-book price_book.csv \
      [--invoices invoices.csv] [--amendments amendments.csv] [--policy policy.json] \
-     [--as-of YYYY-MM-DD] [--date-order dmy|mdy] --out deal-desk-report/
+     [--as-of YYYY-MM-DD] [--date-order dmy|mdy] \
+     [--deal-events deal_events.csv] [--quotes quotes.csv] [--orders signed_orders.csv] \
+     [--approval-requests approval_requests.csv] [--discount-bands] --out deal-desk-report/
    ```
 4. **Read the report critically before writing anything:**
    - Non-standard terms and custom lines: every one needs a recorded approval, whatever the discount
@@ -146,6 +162,16 @@ Named Accounts all work as they are.
      with one-time billing, not with each contract year. Check the products the Data check reads
      as one-time or "assumed recurring"; a wrong guess shows up as a first-year overbill or a
      later underbill. A `charge_type` column settles it.
+   - Security reviews found late (asked for in commit or the contract stage, or within 30 days of
+     close) are a planning gap, not a security problem: the fix is a qualification question and a
+     close plan. Check the stage names the report could not place.
+   - Early discounts are correlational: hard deals draw both an early discount and a loss. Never
+     present the win-rate gap as the discount's effect.
+   - "Won with no CRM quote" can be a quote kept in another tool: ask where it lives before calling
+     it a control gap. A quote vs order mismatch is "possible" until both documents are read; a
+     one-year net on the order form against a multi-year quote total is not one (`source_field`).
+   - Turnaround counts business hours from the complete request; a desk that is fast but sent back
+     by finance is not fast. Public holidays are not known to the script.
    - "Possible double billing" means two invoices bill the same period for the same amount. Check
      the invoice numbers before calling it an error; a credit note may sit outside the export.
    - Reconciliation: "possible leakage" can still be a legitimate amendment or a credit note
@@ -188,14 +214,19 @@ Hand back the `deal-desk-report/` folder and a summary in chat:
    usage billed in arrears is a separate "not assessed" row that no total includes.
    **Price realization** (`realization.csv`): net as a share of list, weighted by deal value, by
    quarter, segment and rep.
-6. **Deal desk process note**: whether they need one yet (signal: frequent order-form errors and
+6. **Deal process** (only with the optional inputs): `procurement_deals.csv` (contract and security
+   review cycle times, redline rounds, late reviews), `early_discounts.csv` (stage of the first
+   discount), `quote_checks.csv` (won deals with no quote, quotes with no opportunity, quote vs
+   signed order), `approval_turnaround.csv` (business hours vs service level) and
+   `discount_by_band.csv`, each with its summary key and report section.
+7. **Deal desk process note**: whether they need one yet (signal: frequent order-form errors and
    approval delays, not company size), who owns it, intake checklist, service levels, metrics.
 Every CSV row carries its `currency` as a last column (`deal_checks.csv` also `source_currency`, the
 currency in the file before any `fx_rates` conversion). When won deals come in more than one currency
 and no rates are given, the summary's single figures (weighted discount, overall realization, leakage
 totals) are `null` and the per-currency figures sit next to them; say so rather than adding them up.
 
-7. **Recommendations**: at most 3 "this week", the rest "this quarter". Each has what, why (the
+8. **Recommendations**: at most 3 "this week", the rest "this quarter". Each has what, why (the
    finding), expected effect as a direction or range (never an invented number), owner, effort
    (S/M/L) and the measure that shows it worked. Mark policy changes as decisions for the user.
 
@@ -228,12 +259,12 @@ commitments are recurring, while usage and overage billed in arrears are not rec
 
 ## Grounded in
 
-- Deal desk: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/deal-desk.md
-- Discount approval matrix: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/discount-approval-matrix.md
-- Billing and collections: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/billing-collections.md
-- Usage delivered but not billed: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/unbilled-usage.md
-- Side terms agreed outside the deal desk: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/side-terms-outside-deal-desk.md
-- Usage-based segment: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/segments/usage-based.md
+- Deal desk: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/deal-desk.md
+- Discount approval matrix: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/discount-approval-matrix.md
+- Procurement and security review: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/procurement-security-review.md
+- Billing and collections: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/billing-collections.md
+- Usage delivered but not billed: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/unbilled-usage.md
+- Side terms agreed outside the deal desk: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/side-terms-outside-deal-desk.md
 
 ## References
 

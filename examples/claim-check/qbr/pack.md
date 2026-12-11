@@ -40,7 +40,7 @@ Data as of 2026-11-30. Every number in this pack comes from a source file and wa
 - Won so far in 2026-Q4: $1.22M against a $2.97M target.
 - Open pipeline closing in 2026-Q4: $5.00M, 2.86x of what is left to win; your own conversion needs 2.47x.
 - 2027-Q1: $1.25M open against a $3.27M target (0.38x coverage); $6.81M more pipeline is needed at your conversion.
-- Win rate over the trailing year: 20% (95% CI 18% to 23%, n=736).
+- Win rate on deals closed 2025-Q4 to 2026-Q3 (broad, by count): 20% (95% CI 18% to 23%, n=736).
 - 31 of 200 scored prospects are in the top tier.
 
 | ARR movement | 2026-Q4 |

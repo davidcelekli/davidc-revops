@@ -75,6 +75,18 @@ class AttainmentWindow(unittest.TestCase):
         c = m.capacity(reps, hist, m.Parse(), CFG, AS_OF, None)
         self.assertEqual(c["trailing_attainment"], {"R": 0.5})
 
+    def test_no_rep_ramped_for_the_window_says_so(self):
+        # wins are dated and readable, but every rep was still ramping inside the window: the status must name
+        # that reason, not claim there are no rep-level wins (bench orrinvale, 2026-12-11)
+        reps = {"A": rep("A", start=AS_OF - dt.timedelta(days=455)), "B": rep("B", start=AS_OF - dt.timedelta(days=129))}
+        hist = [{"won": True, "rep": "A", "amount": 400_000, "date": dt.date(2025, 10, 1)}]
+        c = m.capacity(reps, hist, m.Parse(), CFG, AS_OF, 3_000_000)
+        self.assertNotIn("gap", c)
+        self.assertTrue(c["status"].startswith("not assessed"))
+        self.assertIn("fully ramped", c["status"])
+        self.assertNotIn("no dated, rep-level wins", c["status"])
+        self.assertEqual(c["ramping_in_window"], ["A", "B"])
+
 
 class RoleAwareCapacity(unittest.TestCase):
     def test_sdr_quota_is_not_counted_as_bookings_capacity(self):

@@ -14,7 +14,7 @@ sys.path.insert(0, str(BENCH / "gen"))
 import export_docs as ed  # noqa: E402
 
 TINY = json.loads((BENCH / "fixtures" / "tiny" / "world.json").read_text())
-DOC_EXTRACT = REPO / "skills" / "revops-doc-extract"
+DOC_EXTRACT = REPO / "skills" / "revops-contract-extract"
 
 
 def B(kind, text="", rows=None, field=None, value=None, redline="none"):

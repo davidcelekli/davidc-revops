@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate made-up CRM exports for the revops-data-audit skill. Every person, company, email and
+"""Generate made-up CRM exports for the revops-crm-data-audit skill. Every person, company, email and
 number is invented; domains end in .example.
 
 Writes only sample-data/crm_*.csv: opportunities, accounts, contacts, fields, users, stages,
-contact_roles. Planted issues, so the audit has something real to find (record IDs are fixed):
+contact_roles, plus the optional governance exports (below). Planted issues, so the audit has something real to find (record IDs are fixed):
   - duplicate accounts by domain (A0121) and by "Inc"/"Ltd" names (A0123, A0124); a same-domain
     record with a different name, a possible subsidiary (A0122); a same-domain, same-name record
     that is a Customer where the original is a Prospect, so "review, don't merge" (A0128);
@@ -27,6 +27,24 @@ contact_roles. Planted issues, so the audit has something real to find (record I
     owner, so it is flagged only when the config sets child_owner_follows_parent), a same-domain
     regional entity with no parent (A0126), and a clean child (A0127).
 
+Governance exports, in their own files so the files above (and examples/data-audit, built from them) don't
+change. Pass crm_fields_governance.csv as --fields and crm_accounts_governance.csv as --accounts:
+  - crm_fields_governance.csv: the field list plus description and last_used. Planted: no description on
+    economic_buyer, partner_region and forecast_category; Segment repeats Legacy Segment, Competitor 2 repeats
+    Competitor; lead_source offers "Other"; type not written since 2025-06-30. Decoys: Billing / Shipping
+    Country, Competitor Notes, a "Other Partner" tier value, title last written 319 days ago, a new field;
+  - crm_accounts_governance.csv: the accounts plus parent_name. Planted: A0070 names A0001 as parent with no
+    link; A0071 names a parent that isn't in the export. Decoys: A0127 (linked), A0005 (names itself);
+  - crm_automations.csv: planted untested changes (Renewal opportunity on close, Route web leads, Old stage
+    alert, switched off), departed owners (U09, U10) and an owner not in the user list; decoys with a change
+    record or a test, and Legacy territory sync, whose last change is older than 90 days;
+  - crm_automation_runs.csv (2026-08-15 to 2026-11-30): Renewal opportunity on close fails 4 of 6 runs in the
+    last 7 days; Account enrichment and Legacy territory sync are idle. Decoys: Push counter's error is older
+    than 7 days; validation blocks and "condition not met" skips aren't failures; Old stage alert is off;
+  - crm_stage_requirements.csv: Technical Evaluation and Negotiation have no required fields or exit criteria;
+    Business Case's requirement is only shown; On hold is a status; Demo is a seller activity. Decoys:
+    Proposal Sent (already flagged by stage design), Awaiting Signature (not a status).
+
 Standard library only. Deterministic: same seed, same files.
 
     python3 tools/make_audit_data.py [--out sample-data] [--seed 11]
@@ -42,7 +60,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.dont_write_bytecode = True   # don't leave a cache in the skill folder
-sys.path.insert(0, os.path.join(HERE, "..", "skills", "revops-data-audit", "scripts"))
+sys.path.insert(0, os.path.join(HERE, "..", "skills", "revops-crm-data-audit", "scripts"))
 from data_audit import jaro_winkler, norm_name  # noqa: E402
 
 AS_OF = dt.date(2026, 11, 30)
@@ -350,6 +368,104 @@ def fields():
     return F
 
 
+FIELD_DESCRIPTIONS = {  # blank: a planted gap
+    "opportunity_id": "Unique opportunity ID", "opportunity_name": "Account name and deal type",
+    "account_id": "The account the deal is with", "owner": "Rep who owns the deal", "stage": "Buyer milestone reached",
+    "amount": "Annual recurring value of the deal", "close_date": "Expected signature date",
+    "created_date": "Date the deal was created", "last_activity_date": "Last logged email, call or meeting",
+    "next_step": "Next agreed action with the buyer", "next_step_date": "Date of the next step",
+    "push_count": "Times the close date moved out", "lead_source": "First-touch channel",
+    "type": "New business, expansion or renewal", "forecast_category": "", "economic_buyer": "",
+    "partner_region": "", "competitor_notes": "Free-text notes on competitors in the deal",
+    "renewal_owner": "Who owns the renewal", "account_name": "Legal or trading name",
+    "website": "Primary web domain, used to match leads", "parent_id": "The next account up in the hierarchy",
+    "country": "Country of the billing address", "industry": "Industry from the enrichment provider",
+    "employees": "Employee count from the enrichment provider", "legacy_segment": "Size band before 2023",
+    "contact_id": "Unique contact ID", "email": "Work email; unique key for the person", "first_name": "First name",
+    "last_name": "Last name", "phone": "Direct phone", "title": "Job title"}
+
+
+def governance(accs):
+    """The optional governance exports: richer field list and accounts, automations, their run log, stage
+    requirements. Fixed rows, no randomness, so the main files are untouched."""
+    F = fields()
+    for f in F:
+        f["description"] = FIELD_DESCRIPTIONS.get(f["field"], "")
+        f["last_used"] = "2026-11-27"
+    extra = [("Account", "segment", "Segment", "picklist", "SMB;Mid-market;Enterprise", "Size band from the ultimate parent"),
+             ("Account", "shipping_country", "Shipping Country", "text", "", "Country of the shipping address"),
+             ("Account", "tier", "Partner Tier", "picklist", "Gold;Silver;Other Partner", "Partner programme tier"),
+             ("Opportunity", "competitor", "Competitor", "text", "", "Main competitor named by the buyer"),
+             ("Opportunity", "competitor_2", "Competitor 2", "text", "", "Second competitor named by the buyer")]
+    for obj, name, label, typ, values, desc in extra:
+        F.append({"object": obj, "field": name, "label": label, "type": typ, "required": "false",
+                  "created_date": "2023-04-01", "picklist_values": values, "owner": "RevOps", "source_system": "CRM",
+                  "used_in_reports": 1, "description": desc, "last_used": "2026-11-20"})
+    last = {"type": "2025-06-30", "title": "2026-01-15", "legacy_segment": "2024-05-02", "renewal_owner": "",
+            "partner_region": "2023-03-10"}
+    for f in F:
+        if f["field"] in last and (f["object"], f["field"]) != ("Contact", "owner"):
+            f["last_used"] = last[f["field"]]
+    names = {a["account_id"]: a["account_name"] for a in accs}
+    parents = {"A0070": names["A0001"], "A0071": "Holdfast Group Holdings", "A0127": names["A0050"],
+               "A0005": "Roswexgrid"}
+    acc_rows = [dict(a, parent_name=parents.get(a["account_id"], "")) for a in accs]
+    autos = [  # name, object, type, active, last_modified, modified_by, owner, tested, change_record
+        ("Renewal opportunity on close", "Opportunity", "flow", "true", "2026-11-12", "U02", "U02", "false", ""),
+        ("Push counter", "Opportunity", "flow", "true", "2026-10-28", "U01", "U01", "true", "CHG-0412"),
+        ("OPP-001 close date not in past", "Opportunity", "validation rule", "true", "2026-09-15", "U01", "U01",
+         "true", "CHG-0398"),
+        ("Lead source required on import", "Contact", "validation rule", "true", "2026-11-20", "U03", "U03", "",
+         "CHG-0420"),
+        ("Route web leads", "Lead", "flow", "true", "2026-11-25", "U04", "U04", "", ""),
+        ("Legacy territory sync", "Account", "workflow", "true", "2025-12-01", "U09", "U09", "", ""),
+        ("Old stage alert", "Opportunity", "workflow", "false", "2026-11-18", "U10", "U10", "", ""),
+        ("Account enrichment", "Account", "flow", "true", "2026-06-10", "Integration User", "Integration User",
+         "true", "CHG-0377")]
+    auto_rows = [dict(zip(["name", "object", "type", "active", "last_modified", "modified_by", "owner", "tested",
+                           "change_record"], a)) for a in autos]
+    runs = []
+
+    def ran(name, d, status):
+        runs.append({"automation": name, "run_at": f"{d.isoformat()} 09:{len(runs) % 60:02d}", "status": status})
+    start = dt.date(2026, 8, 15)
+    for k in range((AS_OF - start).days + 1):
+        d = start + dt.timedelta(days=k)
+        recent = (AS_OF - d).days < 7
+        if recent and d.weekday() < 6:
+            ran("Renewal opportunity on close", d, "Error: required field missing" if k % 2 else "Success")
+        elif d.weekday() == 2:
+            ran("Renewal opportunity on close", d, "Success")
+        if d.weekday() == 0:
+            ran("Push counter", d, "Failed" if d == dt.date(2026, 10, 5) else "Success")
+            ran("OPP-001 close date not in past", d, "Blocked by validation rule")
+            ran("OPP-001 close date not in past", d, "Success")
+        if d.weekday() in (1, 3):
+            ran("Lead source required on import", d, "Success")
+            ran("Route web leads", d, "Skipped: condition not met" if recent else "Success")
+        if d.weekday() == 4 and recent is False:
+            ran("Route web leads", d, "Completed")
+        if d <= dt.date(2026, 8, 20):
+            ran("Account enrichment", d, "Success")
+    ran("Lead source required on import", dt.date(2026, 11, 29), "Success")
+    reqs = [  # stage, required fields, exit criteria, control
+        ("Discovery", "", "Buyer confirmed a problem worth solving and who owns it", ""),
+        ("Qualification", "amount", "Budget range and decision process confirmed by the buyer", "hard block"),
+        ("Needs Analysis", "next_step", "", "hard block"),
+        ("Technical Evaluation", "", "", ""),
+        ("Business Case", "economic_buyer", "Economic buyer agreed the business case", "shown on page"),
+        ("Proposal Sent", "", "Buyer reviewed the proposal", ""),
+        ("Security Review", "", "Security questionnaire approved", "warning"),
+        ("Negotiation", "", "", ""),
+        ("Legal Review", "", "Redlines agreed", ""),
+        ("Awaiting Signature", "", "Signature date confirmed by the buyer", ""),
+        ("On hold", "", "", ""),
+        ("Demo", "", "", "")]
+    req_rows = [dict(zip(["stage", "required_fields", "exit_criteria", "control"], r)) for r in reqs]
+    return {"crm_fields_governance.csv": F, "crm_accounts_governance.csv": acc_rows, "crm_automations.csv": auto_rows,
+            "crm_automation_runs.csv": runs, "crm_stage_requirements.csv": req_rows}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", default=os.path.join(HERE, "..", "sample-data"))
@@ -375,6 +491,7 @@ def main():
     files = {"crm_opportunities.csv": opps, "crm_accounts.csv": accs, "crm_contacts.csv": cons,
              "crm_fields.csv": fields(), "crm_users.csv": users(), "crm_stages.csv": stages,
              "crm_contact_roles.csv": roles}
+    files.update(governance(accs))
     for name, rows in files.items():
         write(os.path.join(a.out, name), rows)
     print(json.dumps({"files": sorted(files), "rows": {k: len(v) for k, v in sorted(files.items())}}))

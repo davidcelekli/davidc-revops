@@ -21,9 +21,13 @@ skills/revops-dashboards/templates/data/ so the template spec runs where it stan
   revenue_at_risk.csv         account, segment, movement, arr_lost, month: every contraction or churn in the
                               current quarter (2026-10 to 2026-11), largest first: the dashboard's action list
   revenue_pipeline_coverage.csv quarter, open_pipeline, target, needed_coverage, coverage
-  revenue_finance.csv         quarter, sm_expense, net_burn, gross_margin_pct, revenue, free_cash_flow: a made-up
-                              P&L summary for the board efficiency metrics (magic number, CAC payback, burn
-                              multiple, Rule of 40). Derived from the bridge, no random draws
+  revenue_finance.csv         quarter, sm_expense, net_burn, gross_margin_pct, revenue, free_cash_flow, cash,
+                              headcount, customers_start, customers_churned, ltv, cac: a made-up P&L summary for
+                              the board metrics (magic number, CAC payback, burn multiple, Rule of 40, runway,
+                              ARR per employee, logo churn rate, LTV:CAC). Derived from the bridge and retention
+                              files, no random draws. 2026-Q4 runs to 2026-11-30 only (two months of burn).
+                              Planted: LTV and CAC come with no churn basis column, so the dashboard shows
+                              "not assessed" for LTV and LTV:CAC instead of a number nobody can check
   journey_touchpoints.csv     account_id, account, timestamp, channel, direction, subject, person
   journey_milestones.csv      account_id, milestone, date (first touch, MQL, deal created, closed won
                               or closed lost, renewals) for 40 accounts: won, lost, open and renewed
@@ -212,17 +216,29 @@ def tiers_and_targets(totals, bridge, retention):
     return tiers, targets, cov
 
 
-def finance(bridge):
+FINANCE_HEAD = ["quarter", "sm_expense", "net_burn", "gross_margin_pct", "revenue", "free_cash_flow", "cash",
+                "headcount", "customers_start", "customers_churned", "ltv", "cac"]
+OPENING_CASH = 14000000.0   # made up: cash before 2025-Q1
+
+
+def finance(bridge, retention):
     """Quarterly S&M, burn, gross margin, revenue and free cash flow, derived from the bridge (no random draws, so
     the other files are unchanged). Revenue is the quarter's average ARR / 4; S&M runs at 1.1x the ARR added
-    by new and expansion; R&D and G&A at 55% of revenue."""
-    rows = []
+    by new and expansion; R&D and G&A at 55% of revenue. Cash falls by each quarter's burn from a made-up
+    opening balance; headcount is ending ARR / $175K; customers come from the retention file's logo counts;
+    LTV and CAC are a made-up finance team's figures, given with no churn basis on purpose."""
+    logos = {r[0]: (r[5], r[6]) for r in retention}
+    rows, cash = [], OPENING_CASH
     for k, (q, start, new, exp, _con, _chu, end, _nn) in enumerate(bridge):
         revenue = round((start + end) / 2 / 4, -2)
         gm = 74.0 + (k % 3)
         sm = round((new + exp) * 1.1, -2)
         burn = round(sm + 0.55 * revenue - revenue * gm / 100, -2)
-        rows.append([q, sm, burn, gm, revenue, -burn])
+        cash = round(cash - burn, -2)
+        c0, ch = logos.get(q, (None, None))
+        ltv = round(end / c0 * gm / 100 / max(0.04, ch / c0 * 4), -2) if c0 else ""
+        cac = round(sm / 8, -2)
+        rows.append([q, sm, burn, gm, revenue, -burn, cash, int(round(end / 175000)), c0, ch, ltv, cac])
     return rows
 
 
@@ -326,8 +342,7 @@ def main():
     write("revenue_closed_won_daily.csv", ["date", "quarter", "amount"], daily)
     write("revenue_forecast_tiers.csv", ["quarter", "tier", "amount"], tiers)
     write("revenue_targets.csv", ["metric", "period", "window", "target", "source"], targets)
-    write("revenue_finance.csv", ["quarter", "sm_expense", "net_burn", "gross_margin_pct", "revenue", "free_cash_flow"],
-          finance(bridge))
+    write("revenue_finance.csv", FINANCE_HEAD, finance(bridge, retention))
     write("revenue_pipeline_coverage.csv", ["quarter", "open_pipeline", "target", "needed_coverage", "coverage"], cov)
     write("journey_touchpoints.csv", ["account_id", "account", "timestamp", "channel", "direction", "subject", "person"],
           touches)

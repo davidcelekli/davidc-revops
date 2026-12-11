@@ -1,6 +1,6 @@
 {
  "id": "DA-03-duplicate-domain",
- "skill": "revops-data-audit",
+ "skill": "revops-crm-data-audit",
  "kind": "target",
  "polarity": "flag",
  "expected": "A002 and A009 (same domain quorvex.example, same country, same name apart from 'Inc.') are reported as duplicate accounts.",

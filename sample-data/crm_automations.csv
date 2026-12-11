@@ -1,0 +1,9 @@
+name,object,type,active,last_modified,modified_by,owner,tested,change_record
+Renewal opportunity on close,Opportunity,flow,true,2026-11-12,U02,U02,false,
+Push counter,Opportunity,flow,true,2026-10-28,U01,U01,true,CHG-0412
+OPP-001 close date not in past,Opportunity,validation rule,true,2026-09-15,U01,U01,true,CHG-0398
+Lead source required on import,Contact,validation rule,true,2026-11-20,U03,U03,,CHG-0420
+Route web leads,Lead,flow,true,2026-11-25,U04,U04,,
+Legacy territory sync,Account,workflow,true,2025-12-01,U09,U09,,
+Old stage alert,Opportunity,workflow,false,2026-11-18,U10,U10,,
+Account enrichment,Account,flow,true,2026-06-10,Integration User,Integration User,true,CHG-0377

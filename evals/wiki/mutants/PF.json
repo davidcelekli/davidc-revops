@@ -1,10 +1,10 @@
 [
- {"id": "PF-m1", "skill": "revops-pipeline-forecast", "case": "PF-02-no-decision-stays-lost",
+ {"id": "PF-m1", "skill": "revops-pipeline-health-forecast", "case": "PF-02-no-decision-stays-lost",
   "file": "scripts/pipeline_forecast.py",
   "find": "NO_DECISION = re.compile(r\"no[\\s_-]*decision\", re.I)",
   "replace": "NO_DECISION = re.compile(r\"(?!x)x\", re.I)",
   "note": "no-decision losses are no longer recognised, so the broad win rate is lost"},
- {"id": "PF-m2", "skill": "revops-pipeline-forecast", "case": "PF-06-clean-control",
+ {"id": "PF-m2", "skill": "revops-pipeline-health-forecast", "case": "PF-06-clean-control",
   "file": "scripts/pipeline_forecast.py",
   "find": "if (\"next_step\" in found and not d[\"next_step\"]) or",
   "replace": "if True or (\"next_step\" in found and not d[\"next_step\"]) or",

@@ -43,6 +43,8 @@ History used: 2024-12-31 to 2026-11-21 (1517 closed deals).
 - **Recommended secondary: industry within size_band = Enterprise**. Win rate by group: Fintech 68% (n=74, 95% 56%-77%), Healthtech 22% (n=88, 95% 14%-31%), Logistics 25% (n=142, 95% 19%-33%), Manufacturing 25% (n=84, 95% 17%-35%), SaaS 19% (n=136, 95% 13%-26%). 95% Wilson intervals; under 30 deals is a small sample [pack default].
   - Specialisation gain vs coverage cost: gain = win rate gap 48 points; cost = 2 extra peer groups; each group spans up to 3 regions.
 - Named tier: the top 27 companies hold 33% of potential (flag at 25% [pack default]); a named-account tier is worth carving out.
+- Tested, none separate: region, country, state, zip3, use_case, company_type, named_tier. These cuts were tested on all accounts and no outcome measure differs between their groups.
+- Not tested: no metro column (metro); no time_zone column (time_zone). A cut that was not tested is not evidence either way.
 - Full table, including every dimension inside each group: `segment_options.csv`.
 
 ## Balance by peer group

@@ -155,7 +155,9 @@ Not used as thresholds: the 13% "MQL to SQL" figure (it measured lead to opportu
   - CAC ratio = S&M / new-customer ARR.
   - **Payback (months) = S&M / (new-customer ARR x gross margin) x 12** (the survey glossary version: new-customer
     ARR and subscription gross margin [survey: Benchmarkit 2025]; lagged one quarter [practitioner: Clouded
-    Judgement]). Gross-profit basis only: no gross margin, no payback.
+    Judgement]). Gross-profit basis only: no gross margin, no payback. Labelled "CAC payback (new-customer ARR)":
+    the wiki page lists the public-company version on net new ARR too, which `revops-dashboards` shows as "CAC
+    payback (net new ARR)", and the two differ on the same company.
 - Trailing four complete quarters as one row, and by segment over the same window, only when spend rows carry a
   segment. Spend is never allocated. More untagged S&M than `segment_untagged_max`: shown, not judged.
 - A quarter whose lagged months are missing from the spend file is "not assessed".

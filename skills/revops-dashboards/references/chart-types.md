@@ -124,7 +124,7 @@ numbers stay right (means are re-divided, not averaged twice).
   dated after `as_of` are left off with a note. Column names from common CRM exports are recognised:
   HubSpot lifecycle dates (`hs_lifecyclestage_marketingqualifiedlead_date`,
   `hs_lifecyclestage_customer_date`), Salesforce `CreatedDate`, `CloseDate` and `IsWon`; the
-  earliest touch stands in for a missing first-touch date. revops-deal-journeys'
+  earliest touch stands in for a missing first-touch date. revops-stage-conversion'
   `timeline_touchpoints.csv`, `timeline_milestones.csv` and `timeline_deals.csv` (as `deals`) read
   as they are; the deal-journeys preset wires all three.
 - **stage_durations.** Median days from first touch to MQL, MQL to deal created and deal created

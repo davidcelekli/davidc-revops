@@ -45,6 +45,9 @@ export interface Manifest {
   signatories: Signatory[];
   files: { "document.md": string; "document.html": string; "document.pdf": string };
   replaced_characters: string[];
+  /** The CRM opportunity the quote names, and its stage; only when it names them. */
+  opportunity_id?: string;
+  opportunity_stage?: string;
 }
 
 /** The manifest as written: fixed key order, two-space JSON, so its bytes are stable and any edit shows. */
@@ -55,6 +58,8 @@ export function serialiseManifest(manifest: Manifest): string {
     signatories: manifest.signatories.map((one) => ({ role: one.role, name: one.name, email: one.email, ...(one.title === undefined ? {} : { title: one.title }) })),
     files: { "document.md": manifest.files["document.md"], "document.html": manifest.files["document.html"], "document.pdf": manifest.files["document.pdf"] },
     replaced_characters: [...manifest.replaced_characters],
+    ...(manifest.opportunity_id === undefined ? {} : { opportunity_id: manifest.opportunity_id }),
+    ...(manifest.opportunity_stage === undefined ? {} : { opportunity_stage: manifest.opportunity_stage }),
   };
   return `${JSON.stringify(ordered, null, 2)}\n`;
 }

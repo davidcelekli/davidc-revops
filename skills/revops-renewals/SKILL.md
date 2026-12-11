@@ -1,6 +1,6 @@
 ---
 name: revops-renewals
-description: "Reads contracts (CSV/XLSX or revops-doc-extract output) and builds a renewal calendar with notice deadlines, auto-renew traps, uplift cap and escalator checks, commitment burn for usage contracts, at-risk accounts with a churn back-test, and GRR/NRR. Read-only. Use for renewal reviews."
+description: "Reads contracts (CSV/XLSX or revops-contract-extract output): renewal calendar, notice deadlines, auto-renew traps, uplift and escalator checks, commitment burn, a health matrix fitted to the business and calibrated on churn, at-risk accounts, GRR/NRR. Read-only. Use for renewal reviews."
 ---
 
 # RevOps renewals
@@ -21,7 +21,9 @@ contacts anyone. It doesn't settle conflicting contract values either: it lists 
 | "Is the renewal quote within the contract's price cap?" | this skill |
 | "Which renewing accounts are at risk?", "does our health score predict churn?", "what are our GRR and NRR?" | this skill |
 | "Which usage customers will run out of commitment before renewal?" | this skill, with `--usage` |
-| Reading the contract itself (term, notice, cap with page citations) | `revops-doc-extract` first, then this skill on its output |
+| "Which signals should our health score use, and which of them actually predict churn?" | this skill, with `--profile` (and `--signals-long` for your own signals) |
+| "Are renewal opportunities created in time?", "who owns expansion?" | this skill, with `--opportunities` |
+| Reading the contract itself (term, notice, cap with page citations) | `revops-contract-extract` first, then this skill on its output |
 | A dashboard of the ARR bridge or retention | `revops-dashboards` (its one-period window, `"window": "period"`, matches retention.csv's bridge_* columns; its default is trailing 12 months) |
 | Writing the renewal email or running the save play | not this skill (see `customer-success`) |
 
@@ -30,14 +32,17 @@ contacts anyone. It doesn't settle conflicting contract values either: it lists 
 | Input | Needed? | Notes |
 |---|---|---|
 | Contracts (CSV/XLSX) | Required, or doc-extract output | account, contract_id, start, end_date and/or renewal_date, term_months, auto_renew, notice_days (days, weeks, months, years or business days), notice_basis (calendar or business), annual_value, uplift_cap_pct, currency, owner. Optional: renewal_quote (the planned renewal price), escalator_pct (an increase the contract requires; a cap is only a ceiling), commitment (a usage or credit commitment for the term), pricing_model, status (Renewed, Renewal signed, Cancelled...; "Signed" alone isn't read as renewed), documents (the doc-extract folders for this contract), renews_contract (the contract_id this one renews), product. |
-| revops-doc-extract output | Optional | `--doc-extract` a folder holding one `fields.json` per document (or one file). Reads renewal_date, end_date, start_date, term_length, auto_renewal, notice_period (days, business days or months), price_uplift_cap, price_escalator, usage_commitment and arr, with the page, confidence and flags. |
+| revops-contract-extract output | Optional | `--doc-extract` a folder holding one `fields.json` per document (or one file). Reads renewal_date, end_date, start_date, term_length, auto_renewal, notice_period (days, business days or months), price_uplift_cap, price_escalator, usage_commitment and arr, with the page, confidence and flags. |
 | ARR movements | Optional | account, month, starting, new, expansion, contraction, churn; optional currency (else the code or sign in the amounts, else the contracts' currency) and churn_reason (U1-U5 codes or words like "acquired" mark unavoidable churn, left out of the back-test). Needed for retention and the back-test. Give a starting value for every account in the first month. |
 | Usage | Optional | `--usage`: account (or contract_id), month, consumed (in the commitment's unit). For commitment burn and the early-renewal list. |
 | Health signals | Optional | account, date, logins_30d, logins_prev_30d, seats_used, seats_purchased, open_tickets, nps, days_late. Dated monthly snapshots let the score be back-tested. |
 | Contacts | Optional | account, contact, role, last_activity, left. For champion and sponsor flags. |
+| Long signals | Optional | `--signals-long` (or a `--signals` file shaped this way): account, date, signal, value. Any signal your business tracks (API keys, integrations, milestones, sentiment, failed jobs...). Catalogue names (below) are scaled the catalogue's way; others by percentile among accounts on the same date, higher is healthier unless the profile says lower. |
+| Business profile (JSON) | Optional | `--profile`: `pricing` (seat, usage, hybrid, services-heavy, marketplace), `motion` (plg, sales-led, hybrid), `segment` (smb, mid-market, enterprise), `product` (application, api, data, infrastructure), `key_integrations` and `success_milestones` (names of long signals, folded into a share), `signals` ({name: {weight, direction, scale, label}}), `weights` ("start" or "recommended"), `contraction_share`, `expansion_owner` (a role, or {segment: role}). Unknown keys or values stop the run with a JSON error. |
+| Opportunities | Optional | `--opportunities`: opportunity_id, account, type (new business, renewal, expansion, upsell, cross-sell), stage, created_date, close_date, owner, owner_role, segment, contract_id. For the renewal-opportunity and expansion-ownership checks. |
 | Config (JSON) | Optional | Windows, weights and thresholds. See `references/method.md`. |
 
-Header-only templates for every file are in `templates/`. Column names are matched loosely
+Header-only templates for every file are in `templates/` (and `profile.json`, a profile to edit). Column names are matched loosely
 (`renewal_quote`, `planned_renewal_price` and `renewal_price` all work).
 
 ## Your names: the prep run
@@ -72,7 +77,8 @@ listed in the report and never followed.
    ```bash
    python3 scripts/renewals.py --contracts contracts.csv [--doc-extract doc-extract-out/] \
      [--arr-movements arr_movements.csv] [--signals health_signals.csv] [--contacts contacts.csv] \
-     [--usage usage.csv] [--as-of YYYY-MM-DD] [--config config.json] --out renewals-report/
+     [--usage usage.csv] [--signals-long signals_long.csv] [--profile profile.json] \
+     [--opportunities opportunities.csv] [--as-of YYYY-MM-DD] [--config config.json] --out renewals-report/
    ```
    On the pack's sample data (from the pack root):
    ```bash
@@ -81,7 +87,9 @@ listed in the report and never followed.
      --signals sample-data/renewals/health_signals.csv --contacts sample-data/renewals/contacts.csv \
      --usage sample-data/renewals/usage.csv --as-of 2026-12-01 --out examples/renewals
    ```
-   The same command (and `--prep ... --out examples/renewals/prep`) regenerates `examples/renewals/`;
+   The same command (and `--prep ... --out examples/renewals/prep`) regenerates `examples/renewals/`; the
+   health-matrix book in `sample-data/renewals/health_matrix/` (run with all its files and `--profile`) regenerates
+   `examples/renewals/health_matrix/`;
    a test fails when the examples are stale. `tools/make_renewals_data.py` rebuilds the sample data.
 3. **Read the report critically before writing anything.** It opens with the urgent items:
    `## Missed notice windows` (every open contract whose notice deadline has passed and whose renewal
@@ -145,6 +153,30 @@ listed in the report and never followed.
      "tested: small sample" (under 10 churns or 30 accounts), "partly tested" (fewer than half the churns had a
      score), "not confirmed" or "not tested on your data". Quote the verdict; never call the score proven. If the
      usage trend alone does as well, say so: the simpler rule is the better tool.
+   - **Health matrix** (`health_matrix.md`, `health_matrix.json`; written whenever there are signals or contacts):
+     the score laid out as the wiki's health score spec (definition, inputs and weights, bands with actions,
+     calibration), per-account scores, and flags. Without a profile or long signals it is the pack's score above
+     ("pack default": the summary, report and at-risk list are unchanged) and the profile is only detected
+     (pricing from `pricing_model`, commitments, usage or seat columns; motion, segment and product "not stated").
+     A stated profile or long signals make it **fitted**: catalogue signals that fit the profile join at their start
+     weights [pack default], signals that don't fit a stated profile (seat utilisation for a usage-priced company)
+     are flagged and left out, missing inputs the profile calls for are named, and the at-risk list uses this score.
+     **Calibration:** each signal and the whole score, read 120 days before each outcome (churn, or a month's
+     contraction of 20%+ of ARR), with AUC, lift of the lowest-scoring third, and a verdict: predicts, predicts
+     nothing (AUC inside the coin-toss band, 0.5 +/- 1.96 no-signal standard errors), points the wrong way, small
+     sample (under 10 events or 30 accounts) or not tested (current-only signals such as the champion).
+     Recommended weights are each predicting signal's AUC above 0.5, normalised to 100: in-sample, never applied
+     unless the profile says `"weights": "recommended"` (then a "score in use" row shows their in-sample AUC), and
+     withheld when the history is too small; a signal with too small a sample of its own keeps its start weight.
+     Support is also offered ranked within the account's value tier (`support_by_tier`, weight 0 until weighted),
+     since small customers file most tickets. In fitted mode the report's at-risk section describes the matrix score.
+   - **Renewal opportunities** (`--opportunities`): open contracts renewing within 180 days with no renewal
+     opportunity, or one created under 120 days before the renewal date [pack default from the operator's T-120];
+     won new business in the last 12 months with no renewal opportunity created within a day of close. Self-serve,
+     pay-as-you-go and undated contracts are skipped.
+   - **Expansion ownership** (`--opportunities`): open expansion opportunities with no owner role; with no written
+     rule, roles mixed within a segment (the minority named; there is no single right owner); with
+     `expansion_owner` in the profile, any owned off the rule.
    - **Retention:** GRR and NRR by month, quarter and start cohort, counting only accounts that held
      ARR at the period start. `revops-dashboards`' one-period figure is in the bridge_* columns; quarterly figures are not annual: say
      which one you quote. Amounts carry their currency ($, €, £, else the ISO code: "CAD 1,234"); a
@@ -161,7 +193,10 @@ open renewal calendar, traps, uplift, usage commitments, watch list, retention, 
 `short_of_escalator_amount`), `usage_burn.csv` (when there is usage or a commitment),
 `retention.csv` (a `grain` column: month, quarter or cohort; a `currency` column) and
 `renewals_summary.json` (also `missed_notice_windows`, `notices_due_soon`, `at_risk_action`,
-`watch_list`, `uplift.below_escalator`, `usage` and `health.backtest` with its verdict). In the CSVs, a text cell starting with `=`, `+`, `-`,
+`watch_list`, `uplift.below_escalator`, `usage` and `health.backtest` with its verdict),
+`health_matrix.json` and `health_matrix.md` (with signals or contacts; in fitted mode also `health_matrix` in the
+summary and a `## Health matrix` section in the report), and with `--opportunities`
+`renewal_opportunities.csv`, `expansion_ownership.csv`, `opportunities` in the summary and a report section. In the CSVs, a text cell starting with `=`, `+`, `-`,
 `@` (or their full-width forms), a tab or a carriage return gets a leading `'`; numbers, negative
 ones too, are unchanged.
 
@@ -177,7 +212,11 @@ soonest with the back-test verdict, the retention trend, then conflicts the user
 | Pay as you go | usage rows with a blank commitment, or `pricing_model` "pay as you go" | no burn; the consumption trend is shown |
 | Seat or flat subscription | `pricing_model` seat, subscription or flat | no burn check |
 | Enterprise or complex renewals | none: set `notice_horizon_days` (180 by default, the T-180 step) and `buckets` | how early missing notice periods surface |
-| Self-serve (renews in billing) | a contract row with no renewal date | counted by hand (no date to place it); retention and the back-test still read its movements |
+| Self-serve (renews in billing) | a contract row with no renewal date | counted by hand (no date to place it); retention and the back-test still read its movements; no renewal opportunity expected |
+| Pricing in the health matrix | `pricing` in the profile (detected from the data when absent, flags only) | seat: seat utilisation; usage or hybrid: consumption vs commitment (burn); services-heavy: milestone progress; marketplace: transaction volume. A stated pricing leaves out signals that don't fit |
+| Motion | `motion` in the profile | PLG or hybrid: active users trend and expansion-ready usage; a PLG action row (route to a person) |
+| Segment | `segment` in the profile | SMB: pooled, automated red action; enterprise: sponsor and relationship action, and a "few renewals: review each churn" note |
+| Product type | `product` in the profile (API detected from an api_keys signal) | API, data or infrastructure: active keys, products used, integrations live |
 
 ## Rules
 
@@ -204,12 +243,12 @@ soonest with the back-test verdict, the retention trend, then conflicts the user
 
 ## Grounded in
 
-- Renewals and expansion (timeline, usage renewals): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/renewals-expansion.md
-- Health score churn lift (the back-test method): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/health-score-churn-lift.md
-- Customer health score spec (calibration, lift table, AUC): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/customer-health-score-spec.md
-- Commitment burn rate: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/commitment-burn-rate.md
-- Renewal playbook and churn codes (T-120/T-180, U1-U5): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/renewal-playbook-and-churn-codes.md
-- Health score not validated (failure mode): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/health-score-not-validated.md
+- Renewals and expansion (timeline, usage renewals): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/renewals-expansion.md
+- Customer success (health inputs by business model, calibration): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/customer-success.md
+- Customer health score spec (inputs, bands and actions, lift table, AUC): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/customer-health-score-spec.md
+- Health score churn lift (the back-test method): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/health-score-churn-lift.md
+- Commitment burn rate: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/commitment-burn-rate.md
+- Renewal opportunity lead time: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/renewal-opportunity-lead-time.md
 
 ## References
 

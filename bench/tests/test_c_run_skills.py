@@ -85,14 +85,14 @@ class PlanTest(unittest.TestCase):
     def test_claim_check_uses_lane_b2_commands_json(self):
         folder = os.path.join(self.data, "acme", "claim-check")
         h.write(os.path.join(folder, "commands.json"), json.dumps({
-            "check": ["python3", "skills/revops-claim-check/scripts/check_claims.py", "--doc",
+            "check": ["python3", "skills/revops-board-deck-check/scripts/check_claims.py", "--doc",
                       "{data}/claim-check/qbr_draft.md", "--out", "{run}/claim-check/check"],
-            "pack": ["python3", "skills/revops-claim-check/scripts/build_pack.py", "--kind", "qbr", "--pipeline",
+            "pack": ["python3", "skills/revops-board-deck-check/scripts/build_pack.py", "--kind", "qbr", "--pipeline",
                      "{run}/pipeline-forecast/main", "--revenue", "{revenue}", "--out", "{run}/claim-check/pack"]}))
         jobs = {j.run: j for j in rs.plan(self.data, self.out, ["acme"], {"claim-check"})}
         check, pack = jobs["check"].steps[0], jobs["pack"].steps[0]
         self.assertEqual(check[0], sys.executable)
-        self.assertEqual(check[1], os.path.join(h.REPO, "skills/revops-claim-check/scripts/check_claims.py"))
+        self.assertEqual(check[1], os.path.join(h.REPO, "skills/revops-board-deck-check/scripts/check_claims.py"))
         self.assertEqual(check[3], os.path.join(self.data, "acme", "claim-check", "qbr_draft.md"))
         self.assertEqual(check[-1], os.path.join(self.out, "acme", "claim-check", "check"))
         self.assertNotIn("--revenue", pack, "no revenue/ folder: flag dropped")

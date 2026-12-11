@@ -133,7 +133,10 @@
     "targets": 25,
     "stage_history_after_as_of": 0,
     "snapshots_after_as_of": 0,
-    "close_date_history_after_as_of": 0
+    "close_date_history_after_as_of": 0,
+    "call_calendar": 9,
+    "field_history": 611,
+    "actions_log": 23
   },
   "as_of_rebuild": {
     "dropped_created_after": 0,
@@ -1775,6 +1778,16 @@
       "effort": "S"
     },
     {
+      "when": "this week",
+      "discipline": true,
+      "decision": true,
+      "what": "Give each Commit deal a dated next step, and move Commit deals whose close date has passed down a category until the buyer reconfirms the date",
+      "why": "7 open Commit deals have no next step and 2 a close date already past, so the category isn't following its rules",
+      "measure": "Commit deals breaking a rule at the next call",
+      "owner": "sales managers",
+      "effort": "S"
+    },
+    {
       "when": "this quarter",
       "what": "Have $8,061,457 of pipeline closing in 2027-Q1 by week 3 of 2027-Q1 (day 20); $6,814,257 more than today",
       "why": "2027-Q1 has $1,247,200 of pipeline against a $3,265,000 target (0.4x); your target coverage is 2.5x, from week-3 pipeline conversion, mean of 4 quarter(s). You created $10,944,225 per quarter on average over the last 4 quarter(s), created per quarter being the pace to compare with",
@@ -1840,6 +1853,25 @@
       "why": "69% of close-date pushes (811 of 1168) have no reason, so slippage can't be traced to a cause",
       "measure": "share of pushes with a reason",
       "owner": "RevOps",
+      "effort": "S"
+    },
+    {
+      "when": "this quarter",
+      "discipline": true,
+      "what": "Open the next forecast call with the 4 actions carried forward; give each one owner and a due date, or drop it",
+      "why": "2 carried-forward actions have no owner and 3 are past their due date",
+      "measure": "share of actions done by the next call",
+      "owner": "the call's chair",
+      "effort": "S"
+    },
+    {
+      "when": "this quarter",
+      "discipline": true,
+      "decision": true,
+      "what": "Hold a written CRM update cutoff before each forecast call and run the call from a snapshot taken at the cutoff; changes after it count next week",
+      "why": "39 in-scope deals were changed only after the cutoff, before the call, so the call ran on data that moved under it",
+      "measure": "CRM update cutoff compliance per call, by rep",
+      "owner": "RevOps (sets it) and sales managers (enforce it)",
       "effort": "S"
     }
   ],
@@ -3268,5 +3300,653 @@
     "dropped": {
       "stage entry after the deal closed": 0
     }
+  },
+  "forecast_discipline": {
+    "settings": {
+      "cutoff_days_before_call": 1,
+      "scope": "Commit and Best case deals open at the cutoff",
+      "forecast_fields": "close date, amount, stage, forecast category, next step, last reviewed"
+    },
+    "calls_on_calendar": 9,
+    "calls_assessed_window": [
+      "2026-10-06",
+      "2026-10-13",
+      "2026-10-20",
+      "2026-10-27",
+      "2026-11-03",
+      "2026-11-10",
+      "2026-11-17",
+      "2026-11-24"
+    ],
+    "field_history": {
+      "rows": 611,
+      "other_fields": 152,
+      "after_as_of": 0
+    },
+    "cutoff_compliance": {
+      "basis": "field history",
+      "calls": [
+        {
+          "call_date": "2026-10-06",
+          "cutoff": "2026-10-05",
+          "previous_cutoff": "2026-09-28",
+          "basis": "field history",
+          "scope_basis": "snapshot 2026-10-05",
+          "in_scope": 44,
+          "new_since_last_cutoff": 0,
+          "assessed": 44,
+          "updated": 36,
+          "not_updated": 8,
+          "changed_after_cutoff": 4,
+          "unknown": 0,
+          "share": 0.8182,
+          "commit_past_close": 0,
+          "not_updated_ids": "OP00328 OP00481 OP01314 OP01321 OP01406 OP01545 OP01607 OP01608"
+        },
+        {
+          "call_date": "2026-10-13",
+          "cutoff": "2026-10-12",
+          "previous_cutoff": "2026-10-05",
+          "basis": "field history",
+          "scope_basis": "snapshot 2026-10-12",
+          "in_scope": 52,
+          "new_since_last_cutoff": 0,
+          "assessed": 52,
+          "updated": 40,
+          "not_updated": 12,
+          "changed_after_cutoff": 5,
+          "unknown": 0,
+          "share": 0.7692,
+          "commit_past_close": 0,
+          "not_updated_ids": "OP00328 OP01457 OP01495 OP01496 OP01501 OP01502 OP01508 OP01527 OP01530 OP01538 OP01617 OP01618"
+        },
+        {
+          "call_date": "2026-10-20",
+          "cutoff": "2026-10-19",
+          "previous_cutoff": "2026-10-12",
+          "basis": "field history",
+          "scope_basis": "snapshot 2026-10-19",
+          "in_scope": 57,
+          "new_since_last_cutoff": 0,
+          "assessed": 57,
+          "updated": 50,
+          "not_updated": 7,
+          "changed_after_cutoff": 4,
+          "unknown": 0,
+          "share": 0.8772,
+          "commit_past_close": 1,
+          "not_updated_ids": "OP01494 OP01498 OP01508 OP01530 OP01531 OP01609 OP01629"
+        },
+        {
+          "call_date": "2026-10-27",
+          "cutoff": "2026-10-26",
+          "previous_cutoff": "2026-10-19",
+          "basis": "field history",
+          "scope_basis": "snapshot 2026-10-26",
+          "in_scope": 59,
+          "new_since_last_cutoff": 0,
+          "assessed": 59,
+          "updated": 56,
+          "not_updated": 3,
+          "changed_after_cutoff": 1,
+          "unknown": 0,
+          "share": 0.9492,
+          "commit_past_close": 0,
+          "not_updated_ids": "OP01522 OP01531 OP01623"
+        },
+        {
+          "call_date": "2026-11-03",
+          "cutoff": "2026-11-02",
+          "previous_cutoff": "2026-10-26",
+          "basis": "field history",
+          "scope_basis": "snapshot 2026-11-02",
+          "in_scope": 66,
+          "new_since_last_cutoff": 0,
+          "assessed": 66,
+          "updated": 57,
+          "not_updated": 9,
+          "changed_after_cutoff": 7,
+          "unknown": 0,
+          "share": 0.8636,
+          "commit_past_close": 1,
+          "not_updated_ids": "OP00283 OP01521 OP01530 OP01531 OP01532 OP01533 OP01538 OP01607 OP01615"
+        },
+        {
+          "call_date": "2026-11-10",
+          "cutoff": "2026-11-09",
+          "previous_cutoff": "2026-11-02",
+          "basis": "field history",
+          "scope_basis": "snapshot 2026-11-09",
+          "in_scope": 72,
+          "new_since_last_cutoff": 0,
+          "assessed": 72,
+          "updated": 59,
+          "not_updated": 13,
+          "changed_after_cutoff": 6,
+          "unknown": 0,
+          "share": 0.8194,
+          "commit_past_close": 1,
+          "not_updated_ids": "OP01493 OP01494 OP01498 OP01507 OP01511 OP01520 OP01527 OP01528 OP01529 OP01545 OP01608 OP01617 OP01624"
+        },
+        {
+          "call_date": "2026-11-17",
+          "cutoff": "2026-11-16",
+          "previous_cutoff": "2026-11-09",
+          "basis": "field history",
+          "scope_basis": "snapshot 2026-11-16",
+          "in_scope": 72,
+          "new_since_last_cutoff": 0,
+          "assessed": 72,
+          "updated": 58,
+          "not_updated": 14,
+          "changed_after_cutoff": 6,
+          "unknown": 0,
+          "share": 0.8056,
+          "commit_past_close": 1,
+          "not_updated_ids": "OP01509 OP01510 OP01512 OP01518 OP01520 OP01529 OP01530 OP01531 OP01538 OP01545 OP01557 OP01607 OP01623 OP01627"
+        },
+        {
+          "call_date": "2026-11-24",
+          "cutoff": "2026-11-23",
+          "previous_cutoff": "2026-11-16",
+          "basis": "field history",
+          "scope_basis": "snapshot 2026-11-23",
+          "in_scope": 85,
+          "new_since_last_cutoff": 0,
+          "assessed": 85,
+          "updated": 74,
+          "not_updated": 11,
+          "changed_after_cutoff": 6,
+          "unknown": 0,
+          "share": 0.8706,
+          "commit_past_close": 2,
+          "not_updated_ids": "OP01496 OP01503 OP01528 OP01548 OP01559 OP01566 OP01612 OP01617 OP01618 OP01620 OP01624"
+        }
+      ],
+      "skipped_calls": [],
+      "latest": {
+        "call_date": "2026-11-24",
+        "cutoff": "2026-11-23",
+        "previous_cutoff": "2026-11-16",
+        "basis": "field history",
+        "scope_basis": "snapshot 2026-11-23",
+        "in_scope": 85,
+        "new_since_last_cutoff": 0,
+        "assessed": 85,
+        "updated": 74,
+        "not_updated": 11,
+        "changed_after_cutoff": 6,
+        "unknown": 0,
+        "share": 0.8706,
+        "commit_past_close": 2,
+        "not_updated_ids": "OP01496 OP01503 OP01528 OP01548 OP01559 OP01566 OP01612 OP01617 OP01618 OP01620 OP01624"
+      },
+      "four_call_average": 0.8398,
+      "by_owner": [
+        {
+          "owner": "R01",
+          "updated": 48,
+          "assessed": 58,
+          "share": 0.8276,
+          "changed_after_cutoff": 4
+        },
+        {
+          "owner": "R02",
+          "updated": 29,
+          "assessed": 34,
+          "share": 0.8529,
+          "changed_after_cutoff": 2
+        },
+        {
+          "owner": "R03",
+          "updated": 35,
+          "assessed": 37,
+          "share": 0.9459,
+          "changed_after_cutoff": 1
+        },
+        {
+          "owner": "R04",
+          "updated": 80,
+          "assessed": 92,
+          "share": 0.8696,
+          "changed_after_cutoff": 3
+        },
+        {
+          "owner": "R05",
+          "updated": 57,
+          "assessed": 59,
+          "share": 0.9661,
+          "changed_after_cutoff": 1
+        },
+        {
+          "owner": "R06",
+          "updated": 58,
+          "assessed": 63,
+          "share": 0.9206,
+          "changed_after_cutoff": 1
+        },
+        {
+          "owner": "R07",
+          "updated": 34,
+          "assessed": 62,
+          "share": 0.5484,
+          "changed_after_cutoff": 22
+        },
+        {
+          "owner": "R08",
+          "updated": 89,
+          "assessed": 102,
+          "share": 0.8725,
+          "changed_after_cutoff": 5
+        }
+      ]
+    },
+    "category_conversion": {
+      "rows": [
+        {
+          "quarter": "2025-Q4",
+          "snapshot": "2025-10-20",
+          "category": "commit",
+          "deals": 9,
+          "won": 9,
+          "count_rate": 1.0,
+          "value": 906600.0,
+          "won_value": 906600.0,
+          "value_rate": 1.0
+        },
+        {
+          "quarter": "2025-Q4",
+          "snapshot": "2025-10-20",
+          "category": "best case",
+          "deals": 8,
+          "won": 4,
+          "count_rate": 0.5,
+          "value": 262600.0,
+          "won_value": 74000.0,
+          "value_rate": 0.2818
+        },
+        {
+          "quarter": "2026-Q1",
+          "snapshot": "2026-01-19",
+          "category": "commit",
+          "deals": 14,
+          "won": 13,
+          "count_rate": 0.9286,
+          "value": 837900.0,
+          "won_value": 619900.0,
+          "value_rate": 0.7398
+        },
+        {
+          "quarter": "2026-Q1",
+          "snapshot": "2026-01-19",
+          "category": "best case",
+          "deals": 6,
+          "won": 5,
+          "count_rate": 0.8333,
+          "value": 93800.0,
+          "won_value": 70700.0,
+          "value_rate": 0.7537
+        },
+        {
+          "quarter": "2026-Q2",
+          "snapshot": "2026-04-20",
+          "category": "commit",
+          "deals": 11,
+          "won": 10,
+          "count_rate": 0.9091,
+          "value": 882500.0,
+          "won_value": 862100.0,
+          "value_rate": 0.9769
+        },
+        {
+          "quarter": "2026-Q2",
+          "snapshot": "2026-04-20",
+          "category": "best case",
+          "deals": 7,
+          "won": 6,
+          "count_rate": 0.8571,
+          "value": 563500.0,
+          "won_value": 422600.0,
+          "value_rate": 0.75
+        },
+        {
+          "quarter": "2026-Q3",
+          "snapshot": "2026-07-20",
+          "category": "commit",
+          "deals": 11,
+          "won": 11,
+          "count_rate": 1.0,
+          "value": 873000.0,
+          "won_value": 873000.0,
+          "value_rate": 1.0
+        },
+        {
+          "quarter": "2026-Q3",
+          "snapshot": "2026-07-20",
+          "category": "best case",
+          "deals": 6,
+          "won": 3,
+          "count_rate": 0.5,
+          "value": 421900.0,
+          "won_value": 71100.0,
+          "value_rate": 0.1685
+        }
+      ],
+      "out_of_order": [],
+      "mixed": [
+        "2026-Q1"
+      ]
+    },
+    "category_rules": {
+      "next_step_known": true,
+      "breaks": [
+        {
+          "opportunity_id": "OP01503",
+          "owner": "R04",
+          "amount": 70200.0,
+          "close_date": "2026-12-25",
+          "rule": "no next step"
+        },
+        {
+          "opportunity_id": "OP01521",
+          "owner": "R08",
+          "amount": 34600.0,
+          "close_date": "2026-12-15",
+          "rule": "no next step"
+        },
+        {
+          "opportunity_id": "OP01535",
+          "owner": "R06",
+          "amount": 32600.0,
+          "close_date": "2026-12-24",
+          "rule": "no next step"
+        },
+        {
+          "opportunity_id": "OP01565",
+          "owner": "R05",
+          "amount": 73500.0,
+          "close_date": "2026-11-02",
+          "rule": "close date past"
+        },
+        {
+          "opportunity_id": "OP01567",
+          "owner": "R05",
+          "amount": 69600.0,
+          "close_date": "2026-11-14",
+          "rule": "close date past"
+        },
+        {
+          "opportunity_id": "OP01624",
+          "owner": "R07",
+          "amount": 10000.0,
+          "close_date": "2026-12-20",
+          "rule": "no next step"
+        },
+        {
+          "opportunity_id": "OP01625",
+          "owner": "R04",
+          "amount": 47700.0,
+          "close_date": "2026-12-08",
+          "rule": "no next step"
+        },
+        {
+          "opportunity_id": "OP01626",
+          "owner": "R08",
+          "amount": 48200.0,
+          "close_date": "2026-12-27",
+          "rule": "no next step"
+        },
+        {
+          "opportunity_id": "OP01627",
+          "owner": "R08",
+          "amount": 23900.0,
+          "close_date": "2026-12-15",
+          "rule": "no next step"
+        }
+      ]
+    },
+    "actions": {
+      "rows": [
+        {
+          "call_date": "2026-10-06",
+          "action": "Add next steps to Best case deals (week 1)",
+          "owner": "R03",
+          "due": "2026-10-10",
+          "done": "2026-10-08",
+          "status": "done",
+          "carried_forward": "no",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-10-06",
+          "action": "Reconfirm close dates on pushed Commit deals (week 1)",
+          "owner": "R01",
+          "due": "2026-10-09",
+          "done": "2026-10-07",
+          "status": "done",
+          "carried_forward": "no",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-10-13",
+          "action": "Add next steps to Best case deals (week 2)",
+          "owner": "R04",
+          "due": "2026-10-17",
+          "done": "2026-10-16",
+          "status": "done",
+          "carried_forward": "no",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-10-13",
+          "action": "Reconfirm close dates on pushed Commit deals (week 2)",
+          "owner": "R02",
+          "due": "2026-10-16",
+          "done": "2026-10-14",
+          "status": "done",
+          "carried_forward": "no",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-10-20",
+          "action": "Add next steps to Best case deals (week 3)",
+          "owner": "R05",
+          "due": "2026-10-24",
+          "done": "2026-10-23",
+          "status": "done",
+          "carried_forward": "no",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-10-20",
+          "action": "Reconfirm close dates on pushed Commit deals (week 3)",
+          "owner": "R03",
+          "due": "2026-10-23",
+          "done": "2026-10-21",
+          "status": "done",
+          "carried_forward": "no",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-10-27",
+          "action": "Add next steps to Best case deals (week 4)",
+          "owner": "R06",
+          "due": "2026-10-31",
+          "done": "2026-10-30",
+          "status": "done",
+          "carried_forward": "no",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-10-27",
+          "action": "Get legal to confirm the Q4 signing calendar",
+          "owner": "R02",
+          "due": "2026-11-06",
+          "done": "",
+          "status": "overdue",
+          "carried_forward": "yes",
+          "flags": "overdue"
+        },
+        {
+          "call_date": "2026-10-27",
+          "action": "Reconfirm close dates on pushed Commit deals (week 4)",
+          "owner": "R04",
+          "due": "2026-10-30",
+          "done": "2026-10-29",
+          "status": "done",
+          "carried_forward": "no",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-11-03",
+          "action": "Add next steps to Best case deals (week 5)",
+          "owner": "R01",
+          "due": "2026-11-07",
+          "done": "2026-11-07",
+          "status": "done",
+          "carried_forward": "no",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-11-03",
+          "action": "Agree a written Commit checklist",
+          "owner": "",
+          "due": "2026-11-13",
+          "done": "",
+          "status": "overdue",
+          "carried_forward": "yes",
+          "flags": "no owner; overdue"
+        },
+        {
+          "call_date": "2026-11-03",
+          "action": "Reconfirm close dates on pushed Commit deals (week 5)",
+          "owner": "R05",
+          "due": "2026-11-06",
+          "done": "2026-11-05",
+          "status": "done",
+          "carried_forward": "no",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-11-03",
+          "action": "Send the renewal list to finance",
+          "owner": "R04",
+          "due": "2026-11-06",
+          "done": "2026-11-12",
+          "status": "done late",
+          "carried_forward": "yes",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-11-10",
+          "action": "Add next steps to Best case deals (week 6)",
+          "owner": "R02",
+          "due": "2026-11-14",
+          "done": "2026-11-13",
+          "status": "done",
+          "carried_forward": "no",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-11-10",
+          "action": "Move OP01565 out of Commit or reconfirm its date",
+          "owner": "R07",
+          "due": "2026-11-14",
+          "done": "",
+          "status": "overdue",
+          "carried_forward": "yes",
+          "flags": "overdue"
+        },
+        {
+          "call_date": "2026-11-10",
+          "action": "Reconfirm close dates on pushed Commit deals (week 6)",
+          "owner": "R06",
+          "due": "2026-11-13",
+          "done": "2026-11-11",
+          "status": "done",
+          "carried_forward": "no",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-11-10",
+          "action": "Share the win-loss notes",
+          "owner": "R06",
+          "due": "2026-11-13",
+          "done": "yes",
+          "status": "done",
+          "carried_forward": "no",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-11-17",
+          "action": "Add next steps to Best case deals (week 7)",
+          "owner": "R03",
+          "due": "2026-11-21",
+          "done": "2026-11-21",
+          "status": "done",
+          "carried_forward": "no",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-11-17",
+          "action": "Decide who owns the partner-sourced deals",
+          "owner": "",
+          "due": "",
+          "done": "",
+          "status": "open",
+          "carried_forward": "yes",
+          "flags": "no owner; no due date"
+        },
+        {
+          "call_date": "2026-11-17",
+          "action": "Reconfirm close dates on pushed Commit deals (week 7)",
+          "owner": "R01",
+          "due": "2026-11-20",
+          "done": "2026-11-19",
+          "status": "done",
+          "carried_forward": "no",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-11-24",
+          "action": "Add next steps to Best case deals (week 8)",
+          "owner": "R04",
+          "due": "2026-11-28",
+          "done": "2026-11-26",
+          "status": "done",
+          "carried_forward": "",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-11-24",
+          "action": "Book the year-end commit review",
+          "owner": "R01",
+          "due": "2026-12-04",
+          "done": "",
+          "status": "open",
+          "carried_forward": "",
+          "flags": ""
+        },
+        {
+          "call_date": "2026-11-24",
+          "action": "Reconfirm close dates on pushed Commit deals (week 8)",
+          "owner": "R02",
+          "due": "2026-11-27",
+          "done": "2026-11-26",
+          "status": "done",
+          "carried_forward": "",
+          "flags": ""
+        }
+      ],
+      "actions": 23,
+      "open": 5,
+      "carried_forward_open": 4,
+      "carried_unowned": 2,
+      "carried_overdue": 3,
+      "no_due_date": 1,
+      "done_by_next_call": 0.75,
+      "measured": 20
+    },
+    "notes": []
   }
 }

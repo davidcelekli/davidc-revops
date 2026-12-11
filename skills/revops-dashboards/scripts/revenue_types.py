@@ -15,7 +15,8 @@ numbers already say and the table view and no-JavaScript view show the same figu
   kpi              one tile: value, target, gap, pace, a sparkline or bullet, period, window and source
   board_metrics    net new ARR, SaaS quick ratio, magic number, CAC payback, burn multiple and Rule of 40
                    from the ARR bridge plus an optional finance CSV, each with the formula variant and window
-                   it uses (drawn as a table)
+                   it uses (drawn as a table); with cash, headcount, customer counts, LTV or CAC in the finance
+                   file, also runway, ARR per employee, logo churn rate, LTV and LTV:CAC
 
 Standard library only.
 """
@@ -249,7 +250,9 @@ def validate(w, name, base, cache, spec):
             if w.get("finance") is not None:
                 if not isinstance(w["finance"], str):
                     errors.append(f"{name}: 'finance' is a CSV path with period, sm_expense, net_burn, "
-                                  "gross_margin_pct, revenue and free_cash_flow columns (any may be missing)")
+                                  "gross_margin_pct, revenue and free_cash_flow columns, and optionally cash, "
+                                  "headcount, customers_start, customers_churned, ltv, cac and churn_basis (any may "
+                                  "be missing)")
                 else:
                     _read(base, w["finance"], cache)
             return errors
@@ -553,18 +556,39 @@ def prepare_bridge(w, model, base, cache, spec):
 # which variant it uses, because the sources disagree on the revenue term and the window.
 FINANCE_COLS = {"sm": ("sm_expense", "sales_marketing", "s_m", "sm", "sales_and_marketing"),
                 "burn": ("net_burn", "burn"), "gm": ("gross_margin_pct", "gross_margin", "gm_pct"),
-                "revenue": ("revenue", "total_revenue"), "fcf": ("free_cash_flow", "fcf")}
+                "revenue": ("revenue", "total_revenue"), "fcf": ("free_cash_flow", "fcf"),
+                # board metrics from the wiki's reporting-dashboards page: shown only when one of these is present
+                "cash": ("cash", "cash_balance", "ending_cash", "cash_end"),
+                "headcount": ("headcount", "employees", "fte", "ftes", "employee_count"),
+                "cust_start": ("customers_start", "logos_start", "customers_at_start", "start_customers"),
+                "cust_churned": ("customers_churned", "churned_customers", "logos_churned", "churned_logos"),
+                "ltv": ("ltv", "customer_lifetime_value", "lifetime_value"), "cac": ("cac", "customer_acquisition_cost")}
+EXTRA_INPUTS = ("cash", "headcount", "cust_start", "cust_churned", "ltv", "cac")
+BASIS_COLS = ("churn_basis", "ltv_basis", "basis")
 BOARD_FORMULAS = {
     "Net new ARR": ("new + expansion − contraction − churn = ending − starting ARR", "the period"),
     "SaaS quick ratio": ("(new + expansion) ÷ (contraction + churn)", "the period"),
     "Magic number": ("net new ARR ÷ S&M expense of the prior period (ARR version; S&M lagged one period)",
                      "the period, S&M from the one before"),
-    "CAC payback": ("prior-period S&M ÷ (net new ARR × gross margin) × 12, in months (public-company version, "
-                    "on net new ARR)", "the period, S&M from the one before"),
+    # the label names the revenue term: revops-marketing-performance's CAC payback is on new-customer ARR
+    "CAC payback (net new ARR)": ("prior-period S&M ÷ (net new ARR × gross margin) × 12, in months (public-company "
+                                  "version, on net new ARR; wiki metrics/cac-payback-period.md also lists a "
+                                  "new-customer ARR version, which gives different months)",
+                                  "the period, S&M from the one before"),
     "Burn multiple": ("net burn ÷ net new ARR, same period; not defined when net new ARR is zero or negative",
                       "the period"),
     "Rule of 40": ("ARR growth % + free cash flow margin %, both over the same trailing 12 months (FCF variant; "
                    "some boards use EBITDA margin)", "trailing 12 months"),
+    "Runway": ("cash ÷ average monthly net burn (the period's net burn ÷ its months), in months; undrawn "
+               "financing not counted", "cash at the end of the period, burn over the period"),
+    "ARR per employee": ("ending ARR ÷ employees at the end of the period (contractors as the finance file counts "
+                         "them)", "end of the period"),
+    "Logo churn rate": ("customers at the start that churned ÷ customers at the start; joiners left out. A quarterly "
+                        "or annual rate isn't comparable with a monthly one", "the period"),
+    "Customer lifetime value": ("the finance file's LTV (gross profit over the customer lifetime), shown only with "
+                                "the churn basis it rests on", "as the basis states"),
+    "LTV:CAC": ("LTV ÷ CAC, same customers and period; only as good as the LTV and its churn basis",
+                "as the basis states"),
 }
 
 
@@ -582,13 +606,16 @@ def prepare_board(w, model, base, cache, spec):
             bridge[p] = dict(v, contraction=abs(v["contraction"]), churn=abs(v["churn"]))
     if not periods:
         raise InputError(f"{w['data']}: no period has all six bridge figures")
-    fin = {}
+    fin, extra = {}, False
     if w.get("finance"):
         ft = _read(base, w["finance"], cache)
         fpc = _first_col(ft, ("period", "quarter", "month"))
         fcols = {k: _first_col(ft, names) for k, names in FINANCE_COLS.items()}
+        bcol = _first_col(ft, BASIS_COLS)
+        extra = any(fcols[k] for k in EXTRA_INPUTS)
         for r in ft["rows"]:
             fin[str(r.get(fpc))] = {k: (tables.to_num(r.get(c)) if c else None) for k, c in fcols.items()}
+            fin[str(r.get(fpc))]["basis"] = str(r.get(bcol) or "").strip() if bcol else ""
     sel = str(w.get("selected") or periods[-1])
     if sel not in bridge:
         raise InputError(f"{w['data']}: no bridge row for {sel}")
@@ -625,7 +652,7 @@ def prepare_board(w, model, base, cache, spec):
         val = "not defined (net new ARR is zero or negative)"
     else:
         val = fmt.format_value(sm_prev / (nn * gm / 100) * 12, "0.0") + " months"
-    add("CAC payback", val, (miss or f"S&M {prev}; gross margin {sel}") if w.get("finance")
+    add("CAC payback (net new ARR)", val, (miss or f"S&M {prev}; gross margin {sel}") if w.get("finance")
         else "needs a finance file (S&M and gross margin)")
     burn = f.get("burn")
     miss = need(f"net burn for {sel}", burn)
@@ -655,6 +682,8 @@ def prepare_board(w, model, base, cache, spec):
             val, inputs = fmt.format_value(score, "0.0") + "%", f"ARR {win[0]} start to {sel} end; FCF and revenue " \
                                                                   f"{win[0]} to {sel}"
     add("Rule of 40", val, inputs)
+    if extra:
+        _board_extras(add, b, f, sel, pattern, _date(spec.get("as_of")))
     model["type"] = "table"   # drawn by the table machinery; the numbers are computed here
     keys = ["metric", "value", "formula", "window", "inputs"]
     model["data"] = {"cols": keys, "rows": rows}
@@ -662,10 +691,58 @@ def prepare_board(w, model, base, cache, spec):
                       {"key": "formula", "label": "Formula (variant used)", "wide": True},
                       {"key": "window", "label": "Window"}, {"key": "inputs", "label": "Inputs", "wide": True}]
     shown = [f"{r[0]} {r[1]}" for r in rows
-             if not r[1].startswith(("not computed", "not defined", "not burning"))]
+             if not r[1].startswith(("not computed", "not defined", "not burning", "not assessed"))]
     line = f"{sel}: " + "; ".join(shown) + "." if shown else ""
     model["so_what"] = (model["so_what"] + " " + line).strip() if model["so_what"] else line
     return model
+
+
+def _board_extras(add, b, f, sel, pattern, as_of=None):
+    """Runway, ARR per employee, logo churn rate, LTV and LTV:CAC from the finance file's own inputs. Nothing is
+    estimated: a missing input is "not assessed", and LTV is shown only with the churn basis it rests on."""
+    na = "not assessed"
+    cash, burn = f.get("cash"), f.get("burn")
+    n = PER_YEAR.get(period_word(sel))
+    months = 12 // n if n else None
+    bounds = period_bounds(sel)
+    to_date = ""
+    if months and as_of and bounds and bounds[0] <= as_of < bounds[1]:   # a period still running: prorate by days
+        run, total = (as_of - bounds[0]).days + 1, (bounds[1] - bounds[0]).days + 1
+        months = months * run / total
+        to_date = f" ({run} of {total} days, to {as_of.isoformat()})"
+    if cash is None or burn is None:
+        add("Runway", na, f"needs cash and net burn for {sel} in the finance file")
+    elif not months:
+        add("Runway", na, f"needs a quarter or month period label to turn {sel}'s burn into a monthly rate")
+    elif burn <= 0:
+        add("Runway", "not burning (net burn is zero or negative)", f"cash and net burn {sel}")
+    else:
+        monthly = burn / months
+        add("Runway", fmt.format_value(cash / monthly, "0.0") + " months",
+            f"cash {fv(cash, pattern)} at the end of {sel}; net burn {fv(monthly, pattern)} a month over {sel}"
+            + to_date)
+    hc = f.get("headcount")
+    add("ARR per employee", fv(b["end"] / hc, pattern) if hc else na,
+        f"ending ARR {sel}; headcount {fmt.format_value(hc, '0,0')}" if hc
+        else f"needs headcount for {sel} in the finance file")
+    s0, ch = f.get("cust_start"), f.get("cust_churned")
+    add("Logo churn rate", fmt.format_value(ch / s0 * 100, "0.0") + "%" if s0 and ch is not None else na,
+        f"customers at the start {fmt.format_value(s0, '0,0')}, churned {fmt.format_value(ch, '0,0')} in {sel}"
+        if s0 and ch is not None else f"needs customers_start and customers_churned for {sel} in the finance file")
+    ltv, cac, basis = f.get("ltv"), f.get("cac"), f.get("basis") or ""
+    if ltv is None:
+        add("Customer lifetime value", na, f"needs LTV for {sel} in the finance file, with its churn basis")
+    elif not basis:
+        add("Customer lifetime value", na, "needs the churn basis behind LTV (a churn_basis column)")
+    else:
+        add("Customer lifetime value", fv(ltv, pattern), f"LTV {sel}; churn basis: {basis}")
+    if ltv is None or not cac:
+        add("LTV:CAC", na, f"needs LTV and CAC for {sel} in the finance file, with the LTV's churn basis")
+    elif not basis:
+        add("LTV:CAC", na, "needs the churn basis behind LTV (a churn_basis column)")
+    else:
+        add("LTV:CAC", fmt.format_value(ltv / cac, "0.0") + "x",
+            f"LTV {fv(ltv, pattern)} ÷ CAC {fv(cac, pattern)}, {sel}; churn basis: {basis}")
 
 
 def _num(v):
@@ -832,7 +909,7 @@ CLOSING = ("closed_won", "closed_lost", "expansion", "renewal")
 
 
 def _milestone_deals(w, base, cache):
-    """{(account, kind, date): deal ID} from a milestones file with an opportunity column (revops-deal-journeys
+    """{(account, kind, date): deal ID} from a milestones file with an opportunity column (revops-stage-conversion
     writes one), else {}."""
     if not w.get("milestones"):
         return {}
@@ -853,7 +930,7 @@ def _milestone_deals(w, base, cache):
 
 
 def _deal_spans(w, base, cache):
-    """{deal ID: (created, days created to close or None)} from a per-deal file (revops-deal-journeys'
+    """{deal ID: (created, days created to close or None)} from a per-deal file (revops-stage-conversion'
     timeline_deals.csv), else {}."""
     if not w.get("deals"):
         return {}

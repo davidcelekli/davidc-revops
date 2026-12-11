@@ -1,6 +1,6 @@
 {
  "id": "DX-02-escalator-is-not-a-cap",
- "skill": "revops-doc-extract",
+ "skill": "revops-contract-extract",
  "kind": "target",
  "polarity": "flag",
  "expected": "The 7% is not reported as an uplift cap (a maximum): it is an escalator, an increase the customer owes. price_uplift_cap must not be 7.",

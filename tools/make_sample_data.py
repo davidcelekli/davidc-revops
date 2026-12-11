@@ -14,6 +14,9 @@ seat) with planted patterns so each skill has something real to find:
   - deal desk, second set: discounts that would have needed the CFO land just under the 30% line,
     Enterprise deals keep getting a "price_lock" exception, some discounts have no expiry date, and
     free months push some effective discounts into a higher approval tier;
+  - deal desk, deal process (deal_events, quotes, signed_orders, approval_requests): security reviews asked for
+    late, redlines on small deals, discounts first offered at proposal, won deals with no quote, quotes that
+    differ from the signed order and slow approvals, each with decoys that must not be flagged;
   - ICP: a few prospects carry a free-mail domain, and a few a full URL instead of a bare domain.
 
 The second set is drawn from its own random stream, so the first set's numbers don't move.
@@ -287,6 +290,168 @@ def deal_data(rng, out, extra=None):
     write(os.path.join(out, "deals.csv"), deals)
     write(os.path.join(out, "invoices.csv"), invoices)
     write(os.path.join(out, "price_book.csv"), PRICE_BOOK)
+    return deals
+
+
+def add_business_hours(start, hours, day=(9, 17)):
+    """start plus this many business hours, Monday to Friday, day[0]:00 to day[1]:00."""
+    t, left = start, float(hours)
+    while True:
+        if t.weekday() >= 5 or t.hour >= day[1]:
+            t = dt.datetime.combine(t.date() + dt.timedelta(days=1), dt.time(day[0]))
+            continue
+        if t.hour < day[0]:
+            t = dt.datetime.combine(t.date(), dt.time(day[0]))
+        room = (dt.datetime.combine(t.date(), dt.time(day[1])) - t).total_seconds() / 3600
+        if left <= room:
+            return t + dt.timedelta(hours=left)
+        left -= room
+        t = dt.datetime.combine(t.date() + dt.timedelta(days=1), dt.time(day[0]))
+
+
+def weekday_at(d, hour):
+    while d.weekday() >= 5:
+        d += dt.timedelta(days=1)
+    return dt.datetime.combine(d, dt.time(hour))
+
+
+def deal_process_data(deal_rows, out, rng):
+    """The deal-process inputs for revops-deal-desk (deal events, quote history, signed orders, approval requests),
+    each with planted problems and decoys beside them. Drawn from its own random stream and written to new files,
+    so the deal desk files above don't move. Returns what was planted, for the tests."""
+    deals = {}
+    for r in deal_rows:
+        d = deals.setdefault(r["deal_id"], {**r, "net": 0.0})
+        d["net"] += r["net_price"] * r["quantity"]
+    won = [d for d in deals.values() if d["status"] == "won"]
+    lost = [d for d in deals.values() if d["status"] != "won"]
+    close = {d["deal_id"]: dt.date.fromisoformat(d["close_date"]) for d in deals.values()}
+    p = {k: [] for k in ("late_security_review", "decoy_security_review", "redline_below_floor", "early_discount",
+                         "decoy_early_discount", "won_without_quote", "quotes_without_opportunity",
+                         "quote_order_mismatch", "decoy_quote_order", "approval_over_sla", "decoy_approval")}
+
+    # deal events: contracts for every won deal, security reviews on Enterprise deals
+    events = []
+
+    def ev(did, kind, day, stage, seg):
+        events.append({"deal_id": did, "event": kind, "date": day.isoformat(), "stage": stage, "segment": seg})
+    ent = [d for d in won if d["segment"] == "Enterprise"]
+    late_commit, late_window, decoys = ent[0:2], ent[2:4], ent[4:7]
+    for d in won:
+        did, seg, c = d["deal_id"], d["segment"], close[d["deal_id"]]
+        lead = {"Enterprise": rng.randint(12, 40), "Mid-market": rng.randint(4, 14)}.get(seg, rng.randint(1, 5))
+        sent = c - dt.timedelta(days=lead)
+        ev(did, "legal_sent", sent, "Negotiation", seg)
+        rounds = rng.randint(1, 3) if seg == "Enterprise" else 0
+        if seg == "Startups" and len(p["redline_below_floor"]) < 3:
+            rounds = 1
+            p["redline_below_floor"].append(did)
+        for k in range(rounds):
+            ev(did, "redline_round", sent + dt.timedelta(days=(k + 1) * max(1, lead // (rounds + 1))), "Negotiation", seg)
+        ev(did, "signed", c, "Closed Won", seg)
+        if seg != "Enterprise":
+            continue
+        if d in late_commit:
+            req, stage = c - dt.timedelta(days=rng.randint(5, 20)), "Commit"
+            p["late_security_review"].append(did)
+        elif d in late_window:
+            req, stage = c - dt.timedelta(days=rng.randint(10, 25)), "Proposal"
+            p["late_security_review"].append(did)
+        elif d is decoys[0]:
+            req, stage = c - dt.timedelta(days=rng.randint(31, 40)), "Demo"        # just outside the window
+            p["decoy_security_review"].append(did)
+        elif d in decoys[1:]:
+            req, stage = c - dt.timedelta(days=rng.randint(45, 60)), "Negotiation"  # not a late stage, not near close
+            p["decoy_security_review"].append(did)
+        else:
+            req, stage = c - dt.timedelta(days=rng.randint(45, 120)), rng.choice(["Discovery", "Demo"])
+        ev(did, "security_review_requested", req, stage, seg)
+        ev(did, "security_review_completed", min(c, req + dt.timedelta(days=rng.randint(4, 21))), stage, seg)
+    write(os.path.join(out, "deal_events.csv"), events)
+
+    # quote history: a 0% proposal quote, then the negotiated one; some deals discount at proposal already
+    quotes, qn = [], 0
+    no_quote = {d["deal_id"] for d in won[5:9]}
+    p["won_without_quote"] = sorted(no_quote)
+    early = {d["deal_id"] for d in won[10:15] if float(d["discount_pct"]) > 0}
+    early |= {d["deal_id"] for d in lost[:6] if float(d["discount_pct"]) > 0}
+    primary_total = {}
+    for d in sorted(deals.values(), key=lambda x: x["deal_id"]):
+        did = d["deal_id"]
+        if did in no_quote:
+            continue
+        disc, c, term = float(d["discount_pct"]), close[did], int(d["term_months"])
+        list_total = d["net"] / (1 - disc / 100) if disc < 100 else 0.0
+        first_disc = disc if did in early else 0.0
+        for stage, back, dd, prim in (("Proposal", rng.randint(30, 60), first_disc, "no"),
+                                      ("Negotiation", rng.randint(3, 20), disc, "yes")):
+            qn += 1
+            total = round(list_total * (1 - dd / 100) * term / 12, 2)
+            quotes.append({"quote_id": f"Q{qn:05d}", "deal_id": did, "stage": stage,
+                           "created": (c - dt.timedelta(days=back)).isoformat(), "discount_pct": dd,
+                           "quote_total": total, "currency": "USD", "primary": prim})
+            if prim == "yes":
+                primary_total[did] = total
+        if did in early:
+            p["early_discount"].append(did)
+        elif disc > 0 and len(p["decoy_early_discount"]) < 5:
+            p["decoy_early_discount"].append(did)   # a 0% proposal quote, discounted only at negotiation
+    for _ in range(2):
+        qn += 1
+        quotes.append({"quote_id": f"Q{qn:05d}", "deal_id": "", "stage": "Proposal", "created": "2026-05-04",
+                       "discount_pct": 0, "quote_total": 12000.0, "currency": "USD", "primary": ""})
+        p["quotes_without_opportunity"].append(f"Q{qn:05d}")
+    write(os.path.join(out, "quotes.csv"), quotes)
+
+    # signed order totals, as revops-contract-extract's order_row.ts writes them
+    orders = []
+    quoted_won = [d for d in won if d["deal_id"] in primary_total]
+    for i, d in enumerate(quoted_won):
+        did, total = d["deal_id"], primary_total[d["deal_id"]]
+        flags, value = "", total
+        if 20 <= i < 24:
+            value = round(total * (1 + rng.choice([-1, 1]) * rng.uniform(0.03, 0.10)), 2)
+            p["quote_order_mismatch"].append(did)
+        elif 24 <= i < 27:
+            value = round(total * (1 + rng.uniform(-0.003, 0.003)), 2)   # rounding, inside the tolerance
+            p["decoy_quote_order"].append(did)
+        elif i == 27:
+            value, flags = "", "not_found"
+            p["decoy_quote_order"].append(did)
+        orders.append({"deal_id": did, "order_total": value, "currency": "" if flags else "USD",
+                       "page": "" if flags else 1, "source_field": "" if flags else "total_contract_value",
+                       "confidence": "" if flags else "table_total", "flags": flags, "document": f"{did}_order_form.pdf"})
+    write(os.path.join(out, "signed_orders.csv"), orders)
+
+    # approval requests, timed in business hours
+    reqs, rn = [], 0
+    usual = {"Manager": (1, 6), "VP Sales": (2, 12), "CFO": (4, 14)}
+    approved = [d for d in won if d["approver_role"]]
+    for i, d in enumerate(approved):
+        rn += 1
+        rid, level = f"AR{rn:04d}", d["approver_role"]
+        start = weekday_at(close[d["deal_id"]] - dt.timedelta(days=rng.randint(5, 30)), rng.randint(9, 14))
+        hours = rng.uniform(*usual[level])
+        if i in (3, 9, 15, 21) and level != "Manager":
+            hours = rng.uniform(20, 40)
+            p["approval_over_sla"].append(rid)
+        elif i in (6, 12, 18):
+            start = weekday_at(start.date(), 9)
+            start = dt.datetime.combine(start.date() + dt.timedelta(days=(4 - start.weekday()) % 7), dt.time(16))
+            hours = rng.choice([1.5, 2.0, 2.5])              # Friday 16:00 to Monday morning: ~66 hours, not slow
+            p["decoy_approval"].append(rid)
+        elif i in (2, 8) and level == "Manager":
+            hours = rng.uniform(10, 14)
+            p["approval_over_sla"].append(rid)
+        decided = add_business_hours(start, hours)
+        reqs.append({"request_id": rid, "deal_id": d["deal_id"], "level": level,
+                     "requested_at": start.isoformat(timespec="minutes"),
+                     "decided_at": decided.isoformat(timespec="minutes"), "decision": "approved"})
+    rn += 1
+    reqs.append({"request_id": f"AR{rn:04d}", "deal_id": approved[0]["deal_id"], "level": "CFO",
+                 "requested_at": "2026-11-27T10:00", "decided_at": "", "decision": ""})   # still open
+    write(os.path.join(out, "approval_requests.csv"), reqs)
+    return p
 
 
 SAMPLE_README = """# Sample data
@@ -298,10 +463,10 @@ free-mail checks have something to find. Each generator is deterministic: same s
 | Files | Skill | Generator |
 |---|---|---|
 | `customers.csv`, `lost_deals.csv`, `prospects.csv` | revops-icp-scoring | `tools/make_sample_data.py` (seed %d) |
-| `deals.csv`, `price_book.csv`, `invoices.csv` | revops-deal-desk | `tools/make_sample_data.py` |
+| `deals.csv`, `price_book.csv`, `invoices.csv`, `deal_events.csv`, `quotes.csv`, `signed_orders.csv`, `approval_requests.csv` | revops-deal-desk | `tools/make_sample_data.py` |
 | `territory_accounts.csv`, `territory_reps.csv`, `territory_history.csv` | revops-territories | `tools/make_territories_data.py` |
-| `pipeline_opportunities.csv`, `pipeline_targets.csv`, `pipeline_stage_history.csv`, `pipeline_close_date_history.csv`, `pipeline_snapshots.csv`, `pipeline_forecast_calls.csv` | revops-pipeline-forecast | `tools/make_pipeline_data.py` |
-| `crm_opportunities.csv`, `crm_accounts.csv`, `crm_contacts.csv`, `crm_contact_roles.csv`, `crm_fields.csv`, `crm_users.csv`, `crm_stages.csv` | revops-data-audit | `tools/make_audit_data.py` |
+| `pipeline_opportunities.csv`, `pipeline_targets.csv`, `pipeline_stage_history.csv`, `pipeline_close_date_history.csv`, `pipeline_snapshots.csv`, `pipeline_forecast_calls.csv` | revops-pipeline-health-forecast | `tools/make_pipeline_data.py` |
+| `crm_opportunities.csv`, `crm_accounts.csv`, `crm_contacts.csv`, `crm_contact_roles.csv`, `crm_fields.csv`, `crm_users.csv`, `crm_stages.csv` | revops-crm-data-audit | `tools/make_audit_data.py` |
 | `revenue_arr_movements.csv`, `revenue_arr_bridge.csv`, `revenue_retention.csv`, `revenue_closed_won_daily.csv`, `revenue_forecast_tiers.csv`, `revenue_targets.csv`, `revenue_pipeline_coverage.csv`, `revenue_at_risk.csv`, `journey_touchpoints.csv`, `journey_milestones.csv` | revops-dashboards (revenue overview) | `tools/make_revenue_data.py` |
 
 Each generator plants known problems (duplicates, discount clusters, a concentrated book, a
@@ -318,7 +483,8 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     icp_data(random.Random(a.seed), a.out, random.Random(a.seed + 2))
-    deal_data(random.Random(a.seed + 1), a.out, random.Random(a.seed + 3))
+    deals = deal_data(random.Random(a.seed + 1), a.out, random.Random(a.seed + 3))
+    deal_process_data(deals, a.out, random.Random(a.seed + 5))
     with open(os.path.join(a.out, "README.md"), "w", encoding="utf-8") as fh:
         fh.write(SAMPLE_README % a.seed)
     print(json.dumps({"out": os.path.abspath(a.out), "files": sorted(os.listdir(a.out))}))

@@ -1,6 +1,6 @@
 # Test, eval and benchmark results
 
-Results for the first twelve revops skills, **as they were at commit `584846b`, before the wiki-grounded fixes and the five new skills**. The bench has not been rerun since; the fixed skills were checked with their unit tests, `evals/` and `evals/wiki/` instead. There are two rounds, and both are kept:
+Results for the first twelve revops skills, **as they were at commit `584846b`, before the wiki-grounded fixes and the five new skills**. The bench has not been fully regraded since. On 11 December 2026 a rerun on the changed skills found 14 checks that moved (12 data-audit stale-deal decoys and 2 territories capacity checks); both were classified and fixed, one in the skill and one as a key change backed by the wiki (see "Key changes" in `bench/README.md`), and a three-company smoke run then graded 791 of 791 checks. Skill names in these results are the names at the time; six were renamed on 11 December 2026 (see the root README). There are two rounds, and both are kept:
 
 - **Round 2 (10 December 2026, current):** 50 simulated companies, LLM-as-judge review of the written reports, and dataset diagnostics. This page.
 - **Round 1 (10 December 2026, as published):** 26 simulated companies, 6,909 checks. See [RESULTS-round1.md](RESULTS-round1.md).
@@ -82,16 +82,16 @@ The final run took 2,169 s: 755 s running skills and 1,414 s grading with gradia
 
 | Skill | Runner | Round 1 | Round 2 |
 |---|---|---|---|
-| revops-call-notes | unittest | 192 | 202 |
-| revops-claim-check | unittest | 116 | 120 |
+| revops-call-notes-to-crm | unittest | 192 | 202 |
+| revops-board-deck-check | unittest | 116 | 120 |
 | revops-cpq | node --test | 161 | 161 |
 | revops-dashboards | unittest | 304 | 347 |
-| revops-data-audit | unittest | 201 | 212 |
+| revops-crm-data-audit | unittest | 201 | 212 |
 | revops-deal-desk | unittest | 168 | 173 |
-| revops-deal-journeys | unittest | 92 | 117 |
-| revops-doc-extract | node --test | 271 | 271 |
+| revops-stage-conversion | unittest | 92 | 117 |
+| revops-contract-extract | node --test | 271 | 271 |
 | revops-icp-scoring | unittest | 88 | 105 |
-| revops-pipeline-forecast | unittest | 150 | 172 |
+| revops-pipeline-health-forecast | unittest | 150 | 172 |
 | revops-renewals | unittest | 118 | 150 |
 | revops-territories | unittest | 120 | 143 |
 | **Total** | | **1,981** | **2,173** |

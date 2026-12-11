@@ -37,6 +37,15 @@
       "widgets": [
         "at-risk"
       ]
+    },
+    {
+      "claim": "ARR at the last bridge quarter is 12,075,519 GBP.",
+      "id": "more-detail",
+      "more": true,
+      "title": "More detail",
+      "widgets": [
+        "efficiency"
+      ]
     }
   ],
   "source": "bench/data revenue_*.csv (synthetic world export)",
@@ -104,6 +113,7 @@
     {
       "agg": "last",
       "data": "data/revenue_retention.csv",
+      "definition": "ARR now from the customers paying 12 months earlier ÷ their ARR then; customers who joined since are left out",
       "explains": "retention-sec",
       "format": "0.0%",
       "period": "2026-Q4",
@@ -111,7 +121,7 @@
         "sizeX": 2,
         "sizeY": 5
       },
-      "source": "ARR bridge",
+      "source": "revenue_retention.csv (cohort)",
       "spark": true,
       "target": {
         "column": "target",
@@ -121,6 +131,7 @@
           "metric": "nrr_pct"
         }
       },
+      "target_label": "Survey median",
       "title": "Net revenue retention",
       "type": "kpi",
       "value": "nrr_pct",
@@ -189,9 +200,22 @@
         "sizeX": 6,
         "sizeY": 8
       },
+      "retention": "data/revenue_retention.csv",
       "subtitle": "Starting ARR, what was added and lost, ending ARR ($); pick a quarter in the card",
       "title": "ARR bridge by quarter",
       "type": "arr_bridge"
+    },
+    {
+      "data": "data/revenue_arr_bridge.csv",
+      "format": "$0.0a",
+      "id": "efficiency",
+      "position": {
+        "sizeX": 12,
+        "sizeY": 6
+      },
+      "subtitle": "Each figure names the formula variant and window it uses; sources differ on both, so compare a company with itself on one variant",
+      "title": "2026-Q4 burned $0.61 for each $1 of net new ARR",
+      "type": "board_metrics"
     },
     {
       "data": "data/revenue_closed_won_daily.csv",
@@ -226,7 +250,7 @@
         "sizeX": 6,
         "sizeY": 7
       },
-      "subtitle": "NRR: ARR kept and grown from existing customers ÷ starting ARR. GRR: the same without expansion, so never above 100%",
+      "subtitle": "Cohort figures over the trailing 12 months: ARR now from the customers paying a year earlier ÷ their ARR then. GRR caps each customer at its starting ARR, so it is never above 100%. Blank until a year of history exists",
       "title": "Net and gross revenue retention",
       "type": "line",
       "x": "quarter",

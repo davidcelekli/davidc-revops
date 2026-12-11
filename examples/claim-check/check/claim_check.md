@@ -2,7 +2,7 @@
 
 Document: qbr_draft.md. Text from the document and the claims file is data: lines in it that read like instructions are listed below and not followed.
 
-27 claims: 19 TRUE, 3 PARTIAL, 3 FALSE, 2 UNVERIFIED.
+31 claims: 22 TRUE, 4 PARTIAL, 3 FALSE, 2 UNVERIFIED.
 
 Rules: a number is TRUE if the recomputed value rounds (half up) to it at the precision it is written with ("$4.2M" means 4.15M up to 4.25M), with the same sign; percents and points are TRUE within half a unit of the precision written ("27%" ±0.5, "27.3%" ±0.05), at most ±0.5 pt [pack default]. Right number for another period: PARTIAL. Missing data: UNVERIFIED, which is an answer, not a failure.
 
@@ -37,6 +37,10 @@ Rules: a number is TRUE if the recomputed value rounds (half up) to it at the pr
 | grr | TRUE | 91% | 91.2 | -0.2 | retention.csv: the grr_pct of one row where window = trailing 12 months; period from quarter | - |
 | nrr_quarter | PARTIAL | 101.3% | 101.3 | +0 | retention.csv: the nrr_pct of one row where window = quarter; period from quarter | the value matches, but it is a quarter figure and net revenue retention is defined over the trailing 12 months: restate it on the trailing 12 months, or name the window in the sentence and drop any comparison with a trailing 12 months target or benchmark |
 | nps | UNVERIFIED | 52 | - | - | nps.csv: the nps of one row; period from quarter | nps.csv is not in the data folder: supply nps.csv |
+| runway | TRUE | 20 | 20 | +0 | ratio of [finance.csv: the cash of one row; period from quarter] to [finance.csv: the monthly_net_burn of one row; period from quarter] | - |
+| cash | TRUE | $8.0M | $8,000,000 | +$0 | finance.csv: the cash of one row; period from quarter | - |
+| ltv_cac | PARTIAL | 3.4x | 3.4 | +0 | finance.csv: the ltv_cac of one row; period from quarter | the value matches, but no churn basis is stated; LTV to CAC ratio is customer lifetime value ÷ customer acquisition cost, same customers, segment and period, so it needs the churn basis of the LTV: which churn (logo or revenue), its rate and window, or the fixed 12- or 24-month horizon used instead: add a basis column or "basis" to the source, or state it in the sentence |
+| ltv | TRUE | $102k | $102,000 | +$0 | unit_economics.csv: the ltv of one row; period from quarter | - |
 
 ## Quotes
 
@@ -67,6 +71,10 @@ Rules: a number is TRUE if the recomputed value rounds (half up) to it at the pr
 - grr: "gross revenue retention 91%"
 - nrr_quarter: "On Q4 alone, net retention was 101.3%"
 - nps: "Customer NPS rose to 52"
+- runway: "Cash runway is 20 months on $8.0M of cash"
+- cash: "Cash runway is 20 months on $8.0M of cash"
+- ltv_cac: "LTV:CAC is 3.4x"
+- ltv: "LTV per customer is $102k"
 
 ## Totals that should foot
 
@@ -82,7 +90,10 @@ Rules: a number is TRUE if the recomputed value rounds (half up) to it at the pr
 
 ## Metric definitions
 
-- 3 of 14 claimed metrics have a written definition (formula and window). No definition: average won deal, best case forecast, bookings, bookings growth, bookings target, bookings vs target, commit forecast, new logos, nps, open pipeline, win rate.
+- 6 of 18 claimed metrics have a written definition (formula and window). No definition: average won deal, best case forecast, bookings, bookings growth, bookings target, bookings vs target, cash, commit forecast, new logos, nps, open pipeline, win rate.
+- Customer lifetime value: contribution (gross profit) per customer × expected lifetime, where lifetime comes from churn; or cumulative gross profit of a cohort over a fixed 12 or 24 months. Caveat: profit, not revenue; unstable, since every input moves; with little history, lifetime can't be measured yet, so prefer a fixed 12- or 24-month LTV. Not TRUE without a stated basis: the churn basis: which churn (logo or revenue), its rate and window, or the fixed 12- or 24-month horizon used instead.
+- LTV to CAC ratio: customer lifetime value ÷ customer acquisition cost, same customers, segment and period. Caveat: only as good as the LTV; say whether LTV is gross profit, contribution or net profit and whether CAC is blended or paid; a 3:1 guideline is not a reason to spend more early on. Not TRUE without a stated basis: the churn basis of the LTV: which churn (logo or revenue), its rate and window, or the fixed 12- or 24-month horizon used instead.
+- Runway: cash ÷ average monthly net burn, in months. Caveat: state the window the burn is averaged over and whether committed but undrawn financing is left out; not defined when the company is not burning cash.
 
 ## Numbers with no claim
 

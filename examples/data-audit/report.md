@@ -47,6 +47,7 @@ First run: no earlier audit was given to compare with, so there is nothing to co
 ### Notes on the data
 
 - 27 of 78 closed-lost deals (35%) have no real loss reason (blank or a placeholder such as Other or N/A). Win/loss analysis and ICP scoring depend on these.
+- No stage history export, so time in stage wasn't compared with the 75th percentile of won deals' time in that stage (RevOps wiki, stale pipeline). Add a stage history export to check it; whole-deal age is not used as a stand-in.
 - Stage use is measured from each deal's current stage. Stage history would show stages deals skip, which current stage can't.
 
 ## Top issues

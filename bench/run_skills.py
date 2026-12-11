@@ -51,13 +51,13 @@ SKILL_ORDER = ["pipeline-forecast", "data-audit", "icp-scoring", "deal-desk", "t
 # Single-run Python skills: (flag, [accepted file names in <data>/<slug>/<skill>/]) in argv order.
 INPUTS = {
     "pipeline-forecast": {
-        "script": "revops-pipeline-forecast/scripts/pipeline_forecast.py", "as_of": True, "fy": True,
+        "script": "revops-pipeline-health-forecast/scripts/pipeline_forecast.py", "as_of": True, "fy": True,
         "files": [("--opportunities", ["opportunities.csv"]), ("--targets", ["targets.csv"]),
                   ("--stage-history", ["stage_history.csv"]), ("--close-date-history", ["close_date_history.csv"]),
                   ("--snapshots", ["snapshots.csv"]), ("--forecast-calls", ["forecast_calls.csv"]),
                   ("--config", ["config.json"])]},
     "data-audit": {
-        "script": "revops-data-audit/scripts/data_audit.py", "as_of": True,
+        "script": "revops-crm-data-audit/scripts/data_audit.py", "as_of": True,
         "files": [("--opportunities", ["opportunities.csv"]), ("--accounts", ["accounts.csv"]),
                   ("--contacts", ["contacts.csv"]), ("--fields", ["fields.csv"]), ("--users", ["users.csv"]),
                   ("--stages", ["stages.csv"]), ("--contact-roles", ["contact_roles.csv"]),
@@ -83,7 +83,7 @@ INPUTS = {
                   ("--signals", ["health_signals.csv", "signals.csv"]), ("--contacts", ["contacts.csv"]),
                   ("--doc-extract", ["doc_extract"]), ("--config", ["config.json"])]},
     "deal-journeys": {
-        "script": "revops-deal-journeys/scripts/deal_journeys.py", "as_of": True,
+        "script": "revops-stage-conversion/scripts/deal_journeys.py", "as_of": True,
         "files": [("--opportunities", ["opportunities.csv"]), ("--stage-history", ["stage_history.csv"]),
                   ("--activities", ["activities.csv"]), ("--contact-roles", ["contact_roles.csv"]),
                   ("--config", ["config.json"])]},
@@ -340,7 +340,7 @@ def doc_jobs(slug, folder, out_dir):
                 opts = json.load(fh)
             if opts.get("date_order"):
                 argv += ["--date-order", opts["date_order"]]
-        jobs.append(Job(slug, "doc-extract", stem, [node("revops-doc-extract/scripts/parse.ts", *argv)]))
+        jobs.append(Job(slug, "doc-extract", stem, [node("revops-contract-extract/scripts/parse.ts", *argv)]))
     return jobs
 
 
@@ -363,8 +363,20 @@ def call_notes_jobs(slug, folder, out_dir):
         if prop:
             argv += ["--proposals", prop]
         argv += extra_args(folder) + ["--out", os.path.join(out_dir, slug, "call-notes", run)]
-        jobs.append(Job(slug, "call-notes", run, [py("revops-call-notes/scripts/call_notes.py", *argv)]))
+        jobs.append(Job(slug, "call-notes", run, [py("revops-call-notes-to-crm/scripts/call_notes.py", *argv)]))
     return jobs
+
+
+# Skill folders renamed on 11 December 2026. bench/data and bench/keys are frozen, so their commands still use the
+# old folder names; map them here instead of editing frozen files.
+RENAMED_SKILL_FOLDERS = {
+    "revops-deal-journeys": "revops-stage-conversion",
+    "revops-pipeline-forecast": "revops-pipeline-health-forecast",
+    "revops-data-audit": "revops-crm-data-audit",
+    "revops-call-notes": "revops-call-notes-to-crm",
+    "revops-doc-extract": "revops-contract-extract",
+    "revops-claim-check": "revops-board-deck-check",
+}
 
 
 def expand(argv, data_slug, run_slug, revenue=None):
@@ -379,7 +391,12 @@ def expand(argv, data_slug, run_slug, revenue=None):
             out.append("{revenue}")
             continue
         tok = tok.replace("{data}", data_slug).replace("{run}", run_slug).replace("{revenue}", revenue or "")
-        out.append(os.path.join(REPO, tok) if tok.startswith("skills/") else tok)
+        if tok.startswith("skills/"):
+            for was, now in RENAMED_SKILL_FOLDERS.items():  # frozen data names the folders before the rename
+                if tok.startswith("skills/" + was + "/"):
+                    tok = "skills/" + now + tok[len("skills/" + was):]
+            tok = os.path.join(REPO, tok)
+        out.append(tok)
     if "{revenue}" in out:  # no revenue folder: drop the flag and its placeholder
         i = out.index("{revenue}")
         del out[i - 1:i + 1]
@@ -412,7 +429,7 @@ def claim_jobs(slug, folder, out_dir):
         if cfg:
             argv += ["--config", cfg]
         argv += ["--out", os.path.join(run_slug, "claim-check", "check")]
-        jobs.append(Job(slug, "claim-check", "check", [py("revops-claim-check/scripts/check_claims.py", *argv)]))
+        jobs.append(Job(slug, "claim-check", "check", [py("revops-board-deck-check/scripts/check_claims.py", *argv)]))
     commentary = os.path.join(folder, "commentary.json")
     if os.path.isfile(commentary):
         kind = "qbr"
@@ -427,7 +444,7 @@ def claim_jobs(slug, folder, out_dir):
             argv += ["--revenue", rev]
         argv += ["--commentary", commentary] + (["--config", cfg] if cfg else [])
         argv += ["--out", os.path.join(run_slug, "claim-check", "pack")]
-        jobs.append(Job(slug, "claim-check", "pack", [py("revops-claim-check/scripts/build_pack.py", *argv)], phase=3))
+        jobs.append(Job(slug, "claim-check", "pack", [py("revops-board-deck-check/scripts/build_pack.py", *argv)], phase=3))
     return jobs
 
 

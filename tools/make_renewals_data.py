@@ -7,7 +7,9 @@ Writes ONLY sample-data/renewals/:
   health_signals.csv     monthly snapshots per account: logins, seats, open tickets, NPS, days late
   contacts.csv           champions, sponsors and other contacts with last activity and whether they left
   usage.csv              monthly metered usage (in dollars of commitment) for the usage-priced accounts
-  doc_extract/<doc>/fields.json   made-up documents in the shape revops-doc-extract writes
+  doc_extract/<doc>/fields.json   made-up documents in the shape revops-contract-extract writes
+  health_matrix/         a second, separate book for the health matrix (its own random seed): a usage-priced API
+                         company with profile.json, contracts, movements, wide and long signals, usage, opportunities
 
 Planted findings (as of 2026-12-01), so the skill has something real to find:
   - R-1001 Alderbank: auto-renews, 60 calendar days' notice, renews 2027-01-10: the window was missed (2026-11-11);
@@ -37,6 +39,18 @@ Near-miss decoys that must NOT be flagged:
   - R-1006 Fairhaven (+4% on a 5% cap) and R-1007 Glenrock (exactly +5% on a 5% cap): caps respected;
   - R-1023 Westmere: no notice basis, but even a business-day reading is months away: counted by hand only;
   - Northgate: a contact who left is an end user, not a champion; Oakridge: champion active exactly 60 days ago.
+
+The health_matrix/ book (as of 2026-12-01; profile: usage pricing, sales-led, mid-market, API product):
+  - churners burn their commitment slowly (about a quarter of the pace) while their logins look healthy: commitment
+    burn predicts, the logins trend does not;
+  - seat columns are in the signals of a usage-priced company: a profile mismatch, left out of the score;
+  - webinars_attended has no predictive value (the same spread for churners and stayers): flagged, weight 0;
+  - api_keys_active falls for churners: it predicts;
+  - Halloway, Marchetti and Pellow burn slowly now and look healthy on the pack's signals: with the recommended
+    weights (profile "weights": "recommended") they are red and at risk; Quarrel Digital burns on pace (decoy);
+  - opportunities: HM-2003 has no renewal opportunity, HM-2001's was created 101 days out (late), deal D-9 won
+    with no renewal created at close; expansion X-3 owned by an AE among CSM-owned mid-market expansions (mixed),
+    X-4 has no owner role. Decoys: HM-2002 renewal created at close, X-5 the only enterprise expansion.
 
 Standard library only. Deterministic: same seed, same files.
 
@@ -333,6 +347,72 @@ def write(out, name, head, rows):
         w.writerows(rows)
 
 
+HM_NAMES = ["Halloway", "Marchetti", "Pellow", "Quarrel Digital", "Rendle", "Saltmarsh", "Tamsin Labs", "Ulverby",
+            "Vosper", "Wainfleet", "Yelland", "Zennor", "Abbotsley", "Brantham", "Catterick", "Dalby", "Eskdale",
+            "Felsham", "Gisburn", "Hexby", "Ilsington", "Jevington", "Kirkham", "Langtoft", "Mawgan", "Nettleham",
+            "Orleton", "Pentney", "Quidhampton", "Rillaton", "Stalham", "Tibberton", "Ugthorpe", "Vowchurch",
+            "Wetwang", "Yarpole", "Zeals", "Alnmouth", "Bewdley", "Cromer"]
+
+
+def build_matrix_book(rng):
+    """The health-matrix book: 40 accounts, 12 churn in 2026-04..2026-09, monthly snapshots from 2025-06."""
+    months = []
+    m = dt.date(2025, 6, 1)
+    while m <= LAST:
+        months.append(m)
+        m = add_months(m, 1)
+    names = HM_NAMES
+    churn_at = {names[4 + i]: add_months(dt.date(2026, 4, 1), i % 6) for i in range(12)}
+    slow_now = names[:3]
+    contracts, moves, wide, long, usage = [], [], [], [], []
+    for i, a in enumerate(names):
+        cid = f"HM-{2001 + i}"
+        start = dt.date(2025, 6, 1)
+        renew = dt.date(2027, 3, 1) if i < 3 else add_months(start, 24)
+        value = 12000 + 1000 * (i % 7)
+        commit = value * 2
+        churned = a in churn_at
+        contracts.append([a, cid, start.isoformat(), renew.isoformat(), "24", "yes", "60", "calendar", value, "USD",
+                          "Cancelled" if churned else "", commit, "usage commitment", OWNERS[i % 4]])
+        moves.append([a, "2025-06", value, "0", "0", "0", "0", ""])
+        if churned:
+            moves.append([a, churn_at[a].strftime("%Y-%m"), "", "0", "0", "0", value, "A2 low adoption"])
+        pace = commit / 24
+        slow = churned or a in slow_now
+        for m in months:
+            if churned and m >= churn_at[a]:
+                break
+            end = month_end(m)
+            seats = 40 + i
+            wide.append([a, end.isoformat(), 90 + rng.randint(0, 20), 90, seats - rng.randint(0, 4), seats,
+                         rng.choice([0, 0, 1]), rng.choice([8, 9, 10]), 0])
+            keys = 12 + i % 5
+            if churned and m >= add_months(churn_at[a], -7):
+                keys = max(2, keys - 2 * ((m.year - churn_at[a].year) * 12 + m.month - churn_at[a].month + 8))
+            if a in slow_now and m >= dt.date(2026, 9, 1):
+                keys = max(2, keys - 3 * (m.month - 8))
+            long.append([a, end.isoformat(), "api_keys_active", keys])
+            long.append([a, end.isoformat(), "webinars_attended", (i * 7 + m.month) % 4])
+            long.append([a, end.isoformat(), "salesforce", 1])
+            usage.append([a, cid, m.strftime("%Y-%m"), round(pace * (0.25 if slow else rng.uniform(0.95, 1.1)), 2)])
+    opps = [["R-1", names[0], "Renewal", "Open", "2026-11-20", "2027-03-01", "Ana Ruiz", "CSM", "Mid-market",
+             "HM-2001"],
+            ["D-2", names[1], "New business", "Closed won", "2025-05-20", "2025-05-30", "Ben Okoro", "AE",
+             "Mid-market", "HM-2002"],
+            ["R-2", names[1], "Renewal", "Open", "2025-05-30", "2027-03-01", "Chloe Park", "CSM", "Mid-market",
+             "HM-2002"],
+            ["D-9", names[2], "New business", "Closed won", "2026-02-02", "2026-02-20", "Ben Okoro", "AE",
+             "Mid-market", "HM-2003"],
+            ["X-1", names[0], "Expansion", "Open", "2026-10-01", "2026-12-20", "Ana Ruiz", "CSM", "Mid-market", ""],
+            ["X-2", names[3], "Upsell", "Open", "2026-10-02", "2026-12-20", "Chloe Park", "CSM", "Mid-market", ""],
+            ["X-3", names[16], "Cross-sell", "Open", "2026-10-03", "2026-12-20", "Ben Okoro", "AE", "Mid-market", ""],
+            ["X-4", names[17], "Expansion", "Open", "2026-10-04", "2026-12-20", "Dev Mehta", "", "Mid-market", ""],
+            ["X-5", names[18], "Expansion", "Open", "2026-10-05", "2026-12-20", "Dev Mehta", "AM", "Enterprise", ""]]
+    profile = {"pricing": "usage", "motion": "sales-led", "segment": "mid-market", "product": "api",
+               "key_integrations": ["salesforce"], "weights": "recommended"}
+    return contracts, moves, wide, long, usage, opps, profile
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -355,6 +435,23 @@ def main():
         with open(os.path.join(p, "fields.json"), "w", encoding="utf-8") as fh:
             json.dump(data, fh, indent=1)
             fh.write("\n")
+    hm = os.path.join(a.out, "health_matrix")
+    os.makedirs(hm, exist_ok=True)
+    hc, hmv, hw, hl, hu, ho, hp = build_matrix_book(random.Random(a.seed + 1000))
+    write(hm, "contracts.csv", ["account", "contract_id", "start", "renewal_date", "term_months", "auto_renew",
+                                "notice_days", "notice_basis", "annual_value", "currency", "status", "commitment",
+                                "pricing_model", "owner"], hc)
+    write(hm, "arr_movements.csv", ["account", "month", "starting", "new", "expansion", "contraction", "churn",
+                                    "churn_reason"], hmv)
+    write(hm, "health_signals.csv", ["account", "date", "logins_30d", "logins_prev_30d", "seats_used",
+                                     "seats_purchased", "open_tickets", "nps", "days_late"], hw)
+    write(hm, "signals_long.csv", ["account", "date", "signal", "value"], hl)
+    write(hm, "usage.csv", ["account", "contract_id", "month", "consumed"], hu)
+    write(hm, "opportunities.csv", ["opportunity_id", "account", "type", "stage", "created_date", "close_date",
+                                    "owner", "owner_role", "segment", "contract_id"], ho)
+    with open(os.path.join(hm, "profile.json"), "w", encoding="utf-8") as fh:
+        json.dump(hp, fh, indent=1)
+        fh.write("\n")
     print(json.dumps({"out": os.path.basename(os.path.normpath(a.out)), "contracts": len(crow),
                       "movements": len(moves), "signals": len(sig), "contacts": len(contacts), "usage": len(usage),
                       "documents": len(DOCS)}))

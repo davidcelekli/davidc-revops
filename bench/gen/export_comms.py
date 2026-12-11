@@ -1,4 +1,4 @@
-"""revops-call-notes inputs from a world's calls and email threads (lane B2).
+"""revops-call-notes-to-crm inputs from a world's calls and email threads (lane B2).
 
 export(world, out_dir, rng) writes under <out_dir>/call-notes/, where out_dir is bench/data/<slug>/:
 
@@ -449,7 +449,7 @@ def export(world: dict, out_dir, rng=None) -> list:
         ed.write_json(base / "proposals.notes.json", {"proposals": proposals(note_items, _labels(world))}, written)
     if world["email_threads"]:
         ed.write_json(base / "proposals.email.json", {"proposals": proposals(email_items, _labels(world))}, written)
-    cmd = ["python3", "skills/revops-call-notes/scripts/call_notes.py", "--crm", "csv",
+    cmd = ["python3", "skills/revops-call-notes-to-crm/scripts/call_notes.py", "--crm", "csv",
            "--records", "{data}/call-notes/records.csv", "--config", "{data}/call-notes/config.json"]
     commands = {}
     if calls:

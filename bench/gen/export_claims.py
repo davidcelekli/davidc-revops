@@ -1,4 +1,4 @@
-"""revops-claim-check inputs from a world's QBR spec (lane B2).
+"""revops-board-deck-check inputs from a world's QBR spec (lane B2).
 
 export(world, out_dir, rng) writes under <out_dir>/claim-check/, where out_dir is bench/data/<slug>/:
 
@@ -147,7 +147,7 @@ def config(world: dict) -> dict:
 
 
 def build_pack_argv(qbr: dict) -> list:
-    argv = ["python3", "skills/revops-claim-check/scripts/build_pack.py", "--kind", qbr["kind"],
+    argv = ["python3", "skills/revops-board-deck-check/scripts/build_pack.py", "--kind", qbr["kind"],
             "--pipeline", "{run}/pipeline-forecast/main", "--deal-desk", "{run}/deal-desk/main",
             "--data-audit", "{run}/data-audit/main", "--icp", "{run}/icp-scoring/main",
             "--territories", "{run}/territories/main", "--renewals", "{run}/renewals/main",
@@ -182,7 +182,7 @@ def export(world: dict, out_dir, rng=None) -> list:
         "placeholders": {"data": "bench/data/<slug>", "run": "bench/out/<run_id>/<slug>",
                          "revenue": "{data}/claim-check/revenue when it exists (copied from lane B1's dashboards/data); "
                                     "else drop --revenue"},
-        "check": ["python3", "skills/revops-claim-check/scripts/check_claims.py", "--doc", "{data}/claim-check/qbr_draft.md",
+        "check": ["python3", "skills/revops-board-deck-check/scripts/check_claims.py", "--doc", "{data}/claim-check/qbr_draft.md",
                   "--claims", "{data}/claim-check/claims.json", "--data", "{data}/claim-check/data",
                   "--config", "{data}/claim-check/config.json", "--out", "{run}/claim-check/check"],
         "pack": build_pack_argv(qbr),

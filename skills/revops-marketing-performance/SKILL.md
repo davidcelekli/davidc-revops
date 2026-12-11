@@ -27,10 +27,10 @@ decide.
 | "Does sales accept our MQLs?", "is the scoring model stale?" | this skill (acceptance, rejection trigger, score bands) |
 | "Do PQAs reach sales?", "what is free-to-paid?" (product-led or hybrid) | this skill (with `--signups`) |
 | Speed to lead, routing, lead SLAs, unassigned leads, recycling, SDR capacity | `revops-lead-lifecycle` |
-| Engagement and touchpoints inside deals, stage paths, single-threading | `revops-deal-journeys` |
+| Engagement and touchpoints inside deals, stage paths, single-threading | `revops-stage-conversion` |
 | Lead or account fit scoring and tiering | `revops-icp-scoring` |
-| Forecast, coverage, pipeline hygiene | `revops-pipeline-forecast` |
-| A board or QBR page of these numbers | `revops-dashboards`; checking a claim on a slide: `revops-claim-check` |
+| Forecast, coverage, pipeline hygiene | `revops-pipeline-health-forecast` |
+| A board or QBR page of these numbers | `revops-dashboards`; checking a claim on a slide: `revops-board-deck-check` |
 | Ad account tuning, bids, creative | not this skill (see `paid-ads`) |
 
 ## Inputs
@@ -114,8 +114,9 @@ The formulas, in short (every rule, default and source is in `references/method.
 - Channel index = win rate x average won value / median won cycle days, relative to all channels.
 - MQL acceptance = accepted / (accepted + rejected), by MQL month; 70% or more (operator; vendor template 70-90%).
 - Spend ratio = trailing-twelve-month marketing (and S&M) spend / revenue for those months, or ARR.
-- CAC payback (months) = S&M lagged one quarter / (new-customer ARR x gross margin) x 12; targets 12 / 18 / 24
-  months for SMB / mid-market / enterprise (Bessemer).
+- CAC payback (new-customer ARR, months) = S&M lagged one quarter / (new-customer ARR x gross margin) x 12; targets
+  12 / 18 / 24 months for SMB / mid-market / enterprise (Bessemer). Not the dashboards' CAC payback (net new ARR):
+  the wiki's cac-payback-period page lists both, so the label names the revenue term.
 - Free-to-paid = sign-ups paying within six months, mature cohorts; PQA to opportunity within 30 days
   [pack default], with the share contacted beside it.
 
@@ -179,12 +180,12 @@ A full run on invented data (every company and number made up; `.example` domain
 
 ## Grounded in
 
-- Marketing (funnel area): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/marketing.md
-- Sourced pipeline share: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/sourced-pipeline-share.md
-- CAC payback period: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/cac-payback-period.md
-- MQL acceptance rate: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/mql-acceptance-rate.md
-- Pipeline credit disputed between teams: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/pipeline-credit-disputed.md
-- Marketing measured on lead volume: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/marketing-measured-on-lead-volume.md
+- Marketing (funnel area): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/marketing.md
+- Sourced pipeline share: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/sourced-pipeline-share.md
+- CAC payback period: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/cac-payback-period.md
+- MQL acceptance rate: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/mql-acceptance-rate.md
+- Pipeline credit disputed between teams: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/pipeline-credit-disputed.md
+- Marketing measured on lead volume: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/marketing-measured-on-lead-volume.md
 
 ## References
 

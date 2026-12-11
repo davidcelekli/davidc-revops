@@ -146,6 +146,35 @@ Those go in `bench/coverage_exemptions.json` with a reason. `cells` entries lowe
 entries keep unsuitable companies out of the suggestions. Coverage lists any exemption that matches no
 cell, so stale entries get noticed.
 
+## Key changes
+
+Changes to what a key expects, with the reason. Each is made in `bench/gen`, never by hand in `bench/keys`.
+
+- **2026-12-11, territories `capacity_gap`.** The planter (`tr_capacity_gap` in `bench/gen/plants.py`) measured
+  steady-state attainment over every active rep with more than 400 days' tenure. That let in reps who were
+  still ramping during the trailing 12 months. The wiki says to "include only sellers fully ramped and in seat
+  for the whole period" (`metrics/quota-attainment.md`, after Kellogg's ramped rep equivalents), so the base
+  is now reps hired at least 365 + 189 days (one year plus the 6.2-month ramp) before as-of. When no rep
+  qualifies, the planter skips: `metrics/capacity-coverage.md` builds capacity on ramped sellers' median
+  attainment and gives no fallback. Before the change, a company with none fell back to 100% attainment.
+  Regenerated: caskwell, cindermoss, drosswick, fernhollow, lindqvarr, nettlebank, ombrefield, orrinvale,
+  ostravane, pallisade, stroudline, tarnwick, tavishmere, vantorel, vexarbor. Only the next-fiscal-year
+  target row and the plant changed in their worlds. orrinvale no longer has a `capacity_gap` plant, because
+  no rep was ramped for the whole year. Coverage still has no short cell. The `world_fingerprint` changed in
+  each of the 15 keys.
+
+- **2026-12-11, data-audit `stale_deal` decoy.** The decoy planter (`da_stale_decoy` in `bench/gen/plants.py`)
+  checked only that the deal was young in its stage, so it could pick a deal open for 380 days. The wiki calls
+  a deal aged when it is "older than twice the usual sales cycle" (`failure-modes/stale-pipeline.md`, after
+  Salesloft; `templates/validation-rule-catalogue.md` OPP-R02 uses the median cycle), and data-audit now
+  flags whole-deal age at 2x the median won cycle (`won_cycle_multiple`). `_da_not_aged` therefore also needs
+  the decoy's age, after any backdating, under 0.8 x 2 x the median won cycle. Where that cap is 66 days or
+  less, the 60-day floor drops to half the cap. Regenerated: glasswen, lindqvarr, lumenquay, marrowstack,
+  ombrefield, pellmora, plumeroot, vantorel, wrenhalt. In 8 of them `DA-stale_deal-02` grades a different
+  deal; pellmora keeps its deal, no longer backdated. Later plants then took different deals for deal-journeys
+  `long_silence` (and wrenhalt `stage_stall-01`) in seven of them. No planter skipped, audit has no hard
+  failure, and coverage has no short cell. The `world_fingerprint` changed in each of the 9 keys.
+
 ## What is Gradia and what is ours
 
 - **[Gradia](https://www.gradiahq.com)** is an independent AI research lab working on evaluator reliability and reproducible

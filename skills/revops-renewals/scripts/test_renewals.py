@@ -790,7 +790,7 @@ class DocExtract(Tmp):
                      "(3) months' written notice of non-renewal.\n\nFees will increase by seven percent (7%) at each "
                      "renewal.\n\nAnnual Fee: $50,000.00\n")
         out = os.path.join(self.d, "real")
-        parse = os.path.join(HERE, "..", "..", "revops-doc-extract", "scripts", "parse.ts")
+        parse = os.path.join(HERE, "..", "..", "revops-contract-extract", "scripts", "parse.ts")
         import subprocess
         done = subprocess.run(["node", parse, "--in", doc, "--out", out], capture_output=True, text=True, timeout=120)
         self.assertEqual(done.returncode, 0, done.stderr)

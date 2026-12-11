@@ -123,3 +123,21 @@ export function textRecord(value: unknown, path: string, keyPattern: RegExp, max
   }
   return out;
 }
+
+const STAMP = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:\d{2})?$/;
+
+/** An ISO date and time (2026-12-07T09:30:00, with or without Z or an offset), checked as a real moment; or null. */
+export function readStamp(value: string): { wall: number; offsetMinutes: number | null } | null {
+  const match = STAMP.exec(value);
+  if (match === null) return null;
+  const [, y, mo, d, h, mi, s = "00", zone] = match;
+  const wall = Date.UTC(Number(y), Number(mo) - 1, Number(d), Number(h), Number(mi), Number(s));
+  const back = new Date(wall);
+  if (back.getUTCFullYear() !== Number(y) || back.getUTCMonth() !== Number(mo) - 1 || back.getUTCDate() !== Number(d) || Number(h) > 23 || Number(mi) > 59 || Number(s) > 59) return null;
+  if (zone === undefined) return { wall, offsetMinutes: null };
+  if (zone === "Z") return { wall, offsetMinutes: 0 };
+  const hours = Number(zone.slice(1, 3));
+  const minutes = Number(zone.slice(4, 6));
+  if (hours > 14 || minutes > 59) return null;
+  return { wall, offsetMinutes: (zone.startsWith("-") ? -1 : 1) * (hours * 60 + minutes) };
+}

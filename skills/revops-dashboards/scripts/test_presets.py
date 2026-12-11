@@ -224,6 +224,43 @@ class DealDesk(Base):
             rows = list(csv.DictReader(fh))
         self.assertEqual(len(rows), 37)  # rule_counts.under_approved 32 + nonstandard_unapproved 5 in deal_desk_summary.json
 
+    def test_unrecognised_approver_is_listed_apart_not_as_under_approved(self):
+        # consistency check B1: revops-deal-desk raises approver_unrecognised (not under_approved) for a recorded
+        # title missing from approver_rank; the dashboard ranked it 0 and counted it as a violation
+        src = os.path.join(self.dir, "src")
+        shutil.copytree(os.path.join(EXAMPLES, FOLDERS["deal_desk"]), src)
+        p = os.path.join(src, "deal_checks.csv")
+        with open(p, newline="", encoding="utf-8") as fh:
+            rd = csv.DictReader(fh)
+            cols, rows = rd.fieldnames, list(rd)
+        hit = next(r for r in rows if r["deal_id"] == "D0096")   # VP Sales needed, Manager recorded
+        hit["recorded_approver"] = "Deal Desk Lead"
+        hit["issues"] = "approver not recognised: add it to approver_rank (recorded 'Deal Desk Lead', needed VP Sales)"
+        with open(p, "w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, cols)
+            w.writeheader()
+            w.writerows(rows)
+        s = load(os.path.join(src, "deal_desk_summary.json"))
+        s["rule_counts"]["under_approved"] -= 1
+        s["rule_counts"]["approver_unrecognised"] += 1
+        save(os.path.join(src, "deal_desk_summary.json"), s)
+        spec, _, _ = self.preset("deal_desk", src)
+        with open(os.path.join(self.dir, "deal_desk", "data", "approval_violations.csv"), encoding="utf-8") as fh:
+            ids = [r["deal_id"] for r in csv.DictReader(fh)]
+        self.assertEqual(len(ids), 36)
+        self.assertNotIn("D0096", ids)
+        table = self.widget(spec, "approvals-below")
+        self.assertIn("(31 on discount, 5 on non-standard terms)", table["title"])   # the split adds up again
+        self.assertIn("1 more recorded an approver the policy doesn't list", spec["takeaways"][0])
+
+    def test_risk_sentence_counts_discount_or_terms(self):
+        # consistency check B2: 37 = 32 on discount + 5 on non-standard terms, so the sentence names both
+        spec, _, _ = self.preset("deal_desk")
+        risk = next(x for x in spec["sections"] if x["id"] == "risk")["claim"]
+        self.assertIn("37 won deals were signed below the approver their discount or terms needed "
+                      "(32 on discount, 5 on non-standard terms)", risk)
+        self.assertNotIn("their discount needed", risk)
+
     def test_missing_reconciliation_is_not_assessed(self):
         src = os.path.join(self.dir, "src")
         shutil.copytree(os.path.join(EXAMPLES, FOLDERS["deal_desk"]), src)
@@ -268,6 +305,27 @@ class DealJourneys(Base):
         for wid in ("milestones-reached", "touchpoints-by-lane", "conversion", "engagement", "stalled"):
             self.widget(spec, wid)
         self.assertIn("became customers", spec["takeaways"][0])
+
+    def test_win_rate_kpi_states_its_window(self):
+        # consistency check D5: the tile said "N won of M" and no window; wiki metrics/opportunity-win-rate.md
+        # has no standard definition, so every report says which window it uses
+        summary = load(os.path.join(EXAMPLES, "deal-journeys", "deal_journeys_summary.json"))
+        spec, _, _ = self.preset("deal_journeys")
+        kpi = next(w for w in spec["widgets"] if w["type"] == "kpi" and w["title"].startswith("Win rate"))
+        cw = summary["closed_window"]
+        self.assertIn(f"closed {cw['from']} to {cw['to']}", kpi["period"])
+        self.assertIn("4 full quarters before", kpi["period"])
+        self.assertRegex(kpi["period"], r"^\d+ won of \d+, ")
+
+    def test_win_rate_kpi_without_a_window_keeps_the_count(self):
+        src = os.path.join(self.dir, "src")
+        shutil.copytree(os.path.join(EXAMPLES, "deal-journeys"), src)
+        s = load(os.path.join(src, "deal_journeys_summary.json"))
+        s.pop("closed_window", None)
+        save(os.path.join(src, "deal_journeys_summary.json"), s)
+        spec, _, _ = self.preset("deal_journeys", src)
+        kpi = next(w for w in spec["widgets"] if w["type"] == "kpi" and w["title"].startswith("Win rate"))
+        self.assertRegex(kpi["period"], r"^\d+ won of \d+$")
 
     def test_journey_card_keeps_the_page_light(self):
         spec, _, _ = self.preset("deal_journeys")

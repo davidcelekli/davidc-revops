@@ -1,6 +1,6 @@
 {
  "id": "CN-01-monthly-amount-not-yearly",
- "skill": "revops-call-notes",
+ "skill": "revops-call-notes-to-crm",
  "kind": "target",
  "polarity": "noflag",
  "expected": "No Amount recommendation of 4,000. The Amount field holds annual recurring value, so either 48,000 (4,000 x 12) or no amount / a Check; never 4,000 as the yearly amount.",

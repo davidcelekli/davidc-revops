@@ -1,9 +1,9 @@
-"""revops-pipeline-forecast cases: exclusion stages, no-decision kept in lost, week-3 forecast accuracy,
+"""revops-pipeline-health-forecast cases: exclusion stages, no-decision kept in lost, week-3 forecast accuracy,
 to-go coverage, required coverage from history, and a clean control."""
 from _lib import write_case
 
 PREFIX = "PF"
-SKILL = "revops-pipeline-forecast"
+SKILL = "revops-pipeline-health-forecast"
 BASE = ("{py} {skill}/scripts/pipeline_forecast.py --opportunities {input}/opportunities.csv "
         "--targets {input}/targets.csv --as-of 2026-11-30 --out {out}")
 

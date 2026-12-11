@@ -1,0 +1,43 @@
+opportunity_id,outcome,source,source_value,buyer_reason,buyer_category,how_read,crm_reason,crm_categories,agreement,competitor_said_no_decision,buyer_competitor,crm_competitor,competitor_agreement
+OPP-0092,lost,buyer,Buyer interview,No decision - kept the current process,No decision,stated,Chose competitor,Competitor,differs,True,,Quillon,
+OPP-0095,lost,buyer,Buyer interview,No decision - kept the current process,No decision,stated,Chose competitor,Competitor,differs,True,,Brightlark,
+OPP-0157,lost,buyer,Buyer interview,No decision - kept the current process,No decision,stated,Chose competitor,Competitor,differs,True,,Mornix,
+OPP-0168,lost,buyer,Buyer interview,No decision - kept the current process,No decision,stated,Chose competitor,Competitor,differs,True,,Corvane,
+OPP-0187,lost,buyer,Buyer interview,No decision - kept the current process,No decision,stated,Chose competitor,Competitor,differs,True,,Quillon,
+OPP-0345,lost,buyer,Buyer interview,Too expensive for the seats we needed,Price,stated,Pricing too high,Price,match,False,,Brightlark,
+OPP-0108,lost,buyer,Buyer interview,Missing the reporting feature we needed,Product fit,stated,Integration not supported,Product fit,match,False,,Mornix,
+OPP-0416,lost,buyer,Buyer interview,Our legal team rejected the contract terms,Terms and procurement,stated,Procurement blocked,Terms and procurement,match,False,,Tessaro,
+OPP-0427,lost,buyer,Buyer interview,Too expensive for the seats we needed,Price,stated,Pricing too high,Price,match,False,,Vantrel,
+OPP-0219,lost,buyer,Buyer interview,Missing the reporting feature we needed,Product fit,stated,Integration not supported,Product fit,match,False,,Quillon,
+OPP-0331,lost,buyer,Buyer interview,Too expensive for the seats we needed,Price,stated,Price,Price,match,False,,,
+OPP-0291,lost,buyer,Buyer interview,Budget was cut mid-year,Budget,stated,Budget cut,Budget,match,False,,Vantrel,
+OPP-0183,lost,buyer,Buyer interview,Our sponsor left the company,Champion or buyer access,stated,Champion left,Champion or buyer access,match,False,,Mornix,
+OPP-0239,lost,buyer,Buyer interview,Budget was cut mid-year,Budget,stated,No budget,Budget,match,False,,Mornix,
+OPP-0313,lost,buyer,Buyer interview,No decision - kept the spreadsheet,No decision,stated,Legal terms,Terms and procurement,differs,False,Quillon,,
+OPP-0150,lost,buyer,Buyer interview,Missing integration with our ERP,Product fit,stated,Pricing too high,Price,differs,False,Quillon,Corvane,differs
+OPP-0384,lost,buyer,Buyer interview,Missing integration with our ERP,Product fit,stated,Too expensive,Price,differs,False,,,
+OPP-0144,lost,buyer,Buyer interview,Implementation looked too risky to trust,Trust,stated,Budget cut,Budget,differs,False,,Mornix,
+OPP-0249,lost,buyer,Buyer interview,Missing integration with our ERP,Product fit,stated,Too expensive,Price,differs,False,Mornix,Mornix,match
+OPP-0152,lost,buyer,Buyer interview,Missing integration with our ERP,Product fit,stated,Pricing too high,Price,differs,False,Quillon,Unknown,
+OPP-0171,lost,buyer,Survey,Price was double our expectation,Price,stated,Not now - next year,Timing,differs,False,Quillon,Quillon,match
+OPP-0376,lost,buyer,Survey,Missing integration with our ERP,Product fit,stated,Pricing too high,Price,differs,False,,Mornix,
+OPP-0360,lost,buyer,Survey,Missing integration with our ERP,Product fit,stated,Pricing too high,Price,differs,False,Mornix,Mornix,match
+OPP-0388,lost,buyer,Buyer interview,Timing: we paused all projects,Timing,stated,Product gap - reporting,Product fit,differs,False,Mornix,,
+OPP-0224,lost,buyer,Survey,Missing integration with our ERP,Product fit,stated,Too expensive,Price,differs,False,Quillon,Brightlark,differs
+OPP-0127,lost,buyer,Survey,Price was double our expectation,Price,stated,Not now - next year,Timing,differs,False,Quillon,Tessaro,differs
+OPP-0290,lost,buyer,Buyer interview,Price was double our expectation,Price,stated,Not now - next year,Timing,differs,False,,Corvane,
+OPP-0165,lost,buyer,Survey,Implementation looked too risky to trust,Trust,stated,No budget,Budget,differs,False,Mornix,Quillon,differs
+OPP-0114,lost,buyer,Buyer interview,Timing: we paused all projects,Timing,stated,Product gap - reporting,Product fit,differs,False,,Corvane,
+OPP-0098,lost,buyer,Buyer interview,Missing integration with our ERP,Product fit,stated,Too expensive,Price,differs,False,,Mornix,
+OPP-0100,lost,buyer,Buyer interview,Price,Price,stated,,(blank),CRM blank,False,,Quillon,
+OPP-0109,lost,buyer,Buyer interview,Price,Price,stated,,(blank),CRM blank,False,,Mornix,
+OPP-0356,lost,call,Call recording,,Price,keyword reading of the excerpt: confirm,Too expensive,Price,match,False,,Corvane,
+OPP-0386,lost,call,Call recording,,Price,keyword reading of the excerpt: confirm,Too expensive,Price,match,False,,Corvane,
+OPP-0153,lost,call,Call recording,,Timing,keyword reading of the excerpt: confirm,Timing,Timing,match,False,,Mornix,
+OPP-0130,lost,call,Call recording,,Budget,keyword reading of the excerpt: confirm,No budget,Budget,match,False,,Tessaro,
+OPP-0161,lost,call,Call recording,,Timing,keyword reading of the excerpt: confirm,Not now - next year,Timing,match,False,,,
+OPP-0122,lost,call,Call recording,,Product fit,keyword reading of the excerpt: confirm,Timing,Timing,differs,False,,Corvane,
+OPP-0398,lost,call,Call recording,,Product fit,keyword reading of the excerpt: confirm,Pricing too high,Price,differs,False,,Tessaro,
+OPP-0255,lost,call,Call recording,,(not read),excerpt not recognised,Integration not supported,Product fit,buyer reason not read,False,,Corvane,
+OPP-0235,won,buyer,Buyer interview,Ease of use won it,Ease of use won it,stated,Reporting depth,,won deal (not compared),,,,
+OPP-0236,won,buyer,Buyer interview,Ease of use won it,Ease of use won it,stated,Customer reference,,won deal (not compared),,,,

@@ -1,7 +1,7 @@
-"""Export for revops-data-audit (lane B1).
+"""Export for revops-crm-data-audit (lane B1).
 
 Writes bench/data/<slug>/data-audit/: opportunities, accounts, contacts, contact_roles, fields, users, stages,
-trusted_accounts (template columns from skills/revops-data-audit/templates/) and config.json. Ground-truth
+trusted_accounts (template columns from skills/revops-crm-data-audit/templates/) and config.json. Ground-truth
 fields (account.fit, account.duplicate_of) are never written.
 """
 
@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import export_common as ec  # noqa: E402
 import export_pipeline as ep  # noqa: E402
 
-DA_SCRIPT = "skills/revops-data-audit/scripts/data_audit.py"
+DA_SCRIPT = "skills/revops-crm-data-audit/scripts/data_audit.py"
 ACCOUNT_TYPE_TEXT = {"customer": "Customer", "prospect": "Prospect", "former_customer": "Former Customer",
                      "partner": "Partner"}
 

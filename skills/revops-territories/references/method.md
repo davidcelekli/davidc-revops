@@ -138,6 +138,13 @@ a false-discovery correction across every test run:
   (ties: lowest p, then the order in the table).
 - If no dimension separates (or there is no history), the report says "size bands as a
   convention; no dimension separates outcomes", and `primary_basis` in the JSON is `convention`.
+- Tested vs not tested: every option carries `separation_status` (`separates`,
+  `tested_none_separate` or `not_tested`), `measures_tested` (null when not tested) and
+  `separation_note` (why a cut or measure wasn't tested: no history, no column, fewer than 2 groups
+  big enough). `segment_options.csv` ends with the same as one `separation` cell, and the report
+  lists "Tested, none separate" and "Not tested" cuts separately. `segments.separation.applied` holds
+  the applied segmentation on all accounts: `tested_none_separate` there is the data's answer to
+  "do our segments predict the deal?" (wiki failure mode segments-dont-predict-deals).
 - Secondary: every other dimension is re-tested inside each group of the applied segmentation. The
   candidate must separate **win rate** there, have 80%+ coverage and be staffable; the lowest
   win-rate p wins (e.g. industry within Enterprise).

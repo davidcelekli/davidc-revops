@@ -1,8 +1,8 @@
-"""revops-call-notes cases: amount units, one-time fees, stage order, closed records (review mode only)."""
+"""revops-call-notes-to-crm cases: amount units, one-time fees, stage order, closed records (review mode only)."""
 from _lib import write_case
 
 PREFIX = "CN"
-SKILL = "revops-call-notes"
+SKILL = "revops-call-notes-to-crm"
 DICT = "templates/gtm-data-dictionary.md"
 DM = "connective/data-model.md"
 VRC = "templates/validation-rule-catalogue.md"

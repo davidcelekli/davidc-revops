@@ -17,8 +17,8 @@ is run by the user, with their own key, and does a dry run unless told `--execut
 
 Use it to:
 
-- chart the output folder of `revops-pipeline-forecast`, `revops-deal-desk`, `revops-territories`,
-  `revops-icp-scoring`, `revops-data-audit`, `revops-call-notes` or `revops-deal-journeys` (`--from-skill`, no spec needed);
+- chart the output folder of `revops-pipeline-health-forecast`, `revops-deal-desk`, `revops-territories`,
+  `revops-icp-scoring`, `revops-crm-data-audit`, `revops-call-notes-to-crm` or `revops-stage-conversion` (`--from-skill`, no spec needed);
 - build a dashboard from any CSV/XLSX exports with a short JSON spec, including a revenue page:
   ARR bridge, NRR and GRR (trailing 12 months by default, with the window printed), board
   efficiency metrics, bookings pacing against commit, base, best case and target, and one
@@ -61,9 +61,14 @@ if usage is annualised into ARR, say over how many days in the `definition` (pub
 Board metrics: a `board_metrics` widget (`data`: the bridge CSV; `finance`: period, `sm_expense`,
 `net_burn`, `gross_margin_pct`, `revenue`, `free_cash_flow`, any of which may be missing) is drawn
 as a table of net new ARR, SaaS quick ratio, magic number, CAC payback, burn multiple and Rule of
-40 for the last period (or `selected`). Each row states the formula variant and window it uses:
-magic number is the ARR version with S&M lagged one period; CAC payback is prior-period S&M ÷ (net
-new ARR × gross margin) × 12; burn multiple is "not defined" when net new ARR is zero or negative;
+40 for the last period (or `selected`). When the finance file also has `cash`, `headcount`,
+`customers_start` and `customers_churned`, `ltv` or `cac`, the table adds runway (cash ÷
+monthly net burn; a period still running counts only the days it has run), ARR per employee, logo churn rate, LTV and
+LTV:CAC; a missing input says "not assessed", and LTV and LTV:CAC need a `churn_basis` column or stay "not
+assessed". Nothing is estimated. Without those columns the table is unchanged. Each row states the formula variant and window it uses:
+magic number is the ARR version with S&M lagged one period; "CAC payback (net new ARR)" is prior-period
+S&M ÷ (net new ARR × gross margin) × 12, named for its revenue term because `revops-marketing-performance`'s
+CAC payback is on new-customer ARR (the wiki's cac-payback-period page lists both); burn multiple is "not defined" when net new ARR is zero or negative;
 Rule of 40 is ARR growth plus free-cash-flow margin over the same trailing 12 months. A metric
 whose inputs are missing says which.
 
@@ -208,12 +213,13 @@ stage durations are HTML only and export as text widgets that say so.
 
 ## Grounded in
 
-- [Net revenue retention](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/net-revenue-retention.md)
-- [Gross revenue retention](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/gross-revenue-retention.md)
-- [ARR bridge](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/arr-bridge.md)
-- [Burn multiple](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/burn-multiple.md) (with magic number, CAC payback and Rule of 40, cited in `references/sources.md`)
-- [Conflicting metric definitions](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/conflicting-metric-definitions.md)
-- [Reporting and dashboards](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/reporting-dashboards.md)
+- [Net revenue retention](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/net-revenue-retention.md)
+- [Gross revenue retention](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/gross-revenue-retention.md)
+- [ARR bridge](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/arr-bridge.md)
+- [Burn multiple](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/burn-multiple.md) (with magic number, CAC payback and Rule of 40, cited in `references/sources.md`)
+- [Conflicting metric definitions](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/conflicting-metric-definitions.md)
+- [Runway](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/runway.md) and [LTV to CAC ratio](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/ltv-to-cac-ratio.md) (board rows)
+- [Reporting and dashboards](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/connective/reporting-dashboards.md)
 
 ## Lenses
 

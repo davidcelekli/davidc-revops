@@ -38,9 +38,9 @@ exit table drops the error text, so the published `CHECK_RESULTS.md` comes from 
 evals/<company>/
   answer_key.json      every planted finding with the checks that prove it, the mess, and the commands
   ANSWER_KEY.md        the same, readable
-  pipeline/            revops-pipeline-forecast: opportunities, stage_history, snapshots (weekly),
+  pipeline/            revops-pipeline-health-forecast: opportunities, stage_history, snapshots (weekly),
                        close_date_history, targets, forecast_calls
-  data-audit/          revops-data-audit: opportunities, accounts, contacts, contact_roles, fields,
+  data-audit/          revops-crm-data-audit: opportunities, accounts, contacts, contact_roles, fields,
                        users, stages
   icp/                 revops-icp-scoring: customers, lost_deals, prospects, icp_config.json
   deal-desk/           revops-deal-desk: deals (one row per line), price_book, invoices, policy.json
@@ -156,14 +156,14 @@ skills (full table in [`CHECK_RESULTS.md`](CHECK_RESULTS.md)):
 
 | Skill | Findings checked | Pass | Fail | Datasets run |
 |---|---|---|---|---|
-| revops-pipeline-forecast | 32 | 31 | 0 (1 has no script output to check) | 6 |
-| revops-data-audit | 98 | 98 | 0 | 6 |
+| revops-pipeline-health-forecast | 32 | 31 | 0 (1 has no script output to check) | 6 |
+| revops-crm-data-audit | 98 | 98 | 0 | 6 |
 | revops-icp-scoring | 27 | 26 | 1 | 6 |
 | revops-deal-desk | 42 | 42 | 0 | 6 |
 | revops-territories | 18 | 18 | 0 | 6 (plants in 3) |
 | revops-dashboards | 6 | 6 | 0 | 6 |
 | revops-cpq | 6 | 6 | 0 | 3 |
-| revops-doc-extract | 4 | 4 | 0 | 2 |
+| revops-contract-extract | 4 | 4 | 0 | 2 |
 
 231 of 232 checked findings pass.
 
@@ -223,8 +223,8 @@ None of the mismatches above came from changing a key after seeing the output.
 
 ### Key changes, 11 December 2026
 
-The skills were aligned with the RevOps wiki (`skills/revops-complete-audit/references/wiki` in
-[revops-wiki-audit](https://github.com/davidcelekli/revops-wiki-audit)). Six checks then failed because their keys
+The skills were aligned with the RevOps wiki (`skills/revops-complete-audit/references/wiki`, in this repo since
+11 December 2026). Six checks then failed because their keys
 encoded the old behaviour. Each key below contradicted a sourced wiki definition or its own description,
 so it was changed in `tools/make_eval_data.py` and `evals/` was regenerated. No other key changed.
 
@@ -243,3 +243,63 @@ After them 231 of 232 pass. The remaining failure is `brackenfold-ICP-model`, wh
 
 About 9.5 MB of CSV, most of it weekly snapshots and contact lists. `--only <company>` regenerates one
 company; the seed is `--seed 2026`.
+
+## Cross-skill consistency
+
+Where two skills report the same metric on the same company, the numbers must agree or carry different,
+stated definitions. `tools/check_consistency.py` runs each company's commands from its `answer_key.json`, plus
+win-loss and deal-journeys on the company's pipeline files, dashboards from four of the outputs and a claim-check
+pack. It does the same for the sample data. It then compares win rate, coverage, attainment, NRR and ARR,
+under-approved deals, sales cycle, stage conversion, CAC payback and DSO.
+
+```bash
+python3 tools/check_consistency.py --dataset all --work /tmp/consistency --report /tmp/consistency/report.md
+python3 -m unittest tools/test_check_consistency.py
+```
+
+The script lists every result in one of four classes:
+
+- **ERROR:** the same definition gives different values (the error prints both values and files), or two
+  definitions differ but the text shown with a value doesn't say which one it uses. The script exits 1.
+- **WARNING:** "differs by definition", and the text with each value states its own definition.
+- **OK:** the values agree within their shown precision.
+- **N/A:** the skills never read the same input. Most sample-data sets come from separate generators, so they
+  are separate companies.
+
+It also checks phrases tied to one quantity, such as "signed below the approver their discount needed". If the
+number in the phrase belongs to a different quantity, that is an error. The report starts with the inventory
+table, which gives each skill's definition and output location, and a coverage matrix for each dataset. Outputs
+go to `--work`, never into the repo. The script never reads `wiki/`.
+
+**Result (2026-12-11, `--dataset all`): exit 0, 0 errors, 140 warnings.** The first run gave 36 errors from five
+causes. The first fix corrects a dashboard count to match deal-desk. The other four change wording only. No
+skill's own numbers move and no answer key changes:
+
+- **Dashboards' deal-desk page counted unrecognised approvers as under-approved.** It ranked an approver title
+  missing from `approver_rank` as 0 (Tallowfin: 10 where deal-desk says 8). It now matches deal-desk, which flags
+  these as `approver_unrecognised`. The takeaway counts them separately, and the table shows the 8 again.
+- **The "What's at risk" sentence said "their discount needed"** for the discount-or-terms total. It now says
+  "their discount or terms needed (32 on discount, 5 on non-standard terms)".
+- **Data-audit's median won cycle now names its basis:** every won deal in the file, with no window. The pipeline
+  forecast and deal-journeys medians use 4 quarters (wiki `metrics/sales-cycle-length.md`).
+- **The claim-check pack's win rate no longer says "over the trailing year".** It names the pipeline forecast's
+  window and basis, e.g. "on deals closed 2025-Q4 to 2026-Q3 (broad, by count)" (wiki
+  `metrics/opportunity-win-rate.md`).
+- **The deal-journeys dashboard's win-rate tile now states its closed window.**
+
+CAC payback no longer uses one label for two formulas. Marketing-performance shows "CAC payback (new-customer
+ARR)" and the revenue dashboard shows "CAC payback (net new ARR)", both citing wiki `metrics/cac-payback-period.md`.
+
+Every remaining warning is a definition difference. Either the text shown with each value states its definition,
+or one side of the pair (such as territories' median won cycle) is never shown to a reader. The main ones:
+
+- open vs to-go coverage
+- the pipeline forecast's week-3 needed coverage vs territories' 1 / win rate
+- the 4-quarter vs trailing-12-month vs all-history won cycle
+- count vs value win rates
+- the sample's 37 discount-or-terms vs 32 discount-only
+
+Per-metric pair totals are unchanged from the first run, with two exceptions:
+
+- Tallowfin under-approved goes from 12 to 9 pairs, because the 10-row table now shows 8.
+- Sample under-approved goes from 10 to 9, because the text error is gone.

@@ -1,14 +1,62 @@
 {
   "name": "davidc-revops",
-  "description": "Agent skills for revenue operations: ICP scoring, deal desk, territories, pipeline forecast, CRM data audit, dashboards, CPQ, contract extraction, call notes to CRM, renewals, deal journeys and claim checking with QBR and board packs.",
+  "description": "Agent skills for revenue operations, with a sourced RevOps wiki and an end-to-end audit that runs them: ICP scoring, marketing performance, lead lifecycle, stage conversion, pipeline health and forecast, win/loss, deal desk, CPQ, contract extraction, call notes to CRM, territories, quota and capacity, billing and collections, onboarding and support, renewals and customer health, CRM data audit, dashboards and board deck checks.",
   "owner": {
     "name": "David M. Celekli"
   },
   "plugins": [
     {
+      "name": "revops-complete-audit",
+      "source": "./skills/revops-complete-audit",
+      "description": "End-to-end RevOps audit from marketing to renewal plus the RevOps operating system: profile, wiki question plan, maturity by area and stage, failure modes ranked with fixes, metrics, owners and a...",
+      "skills": [
+        "."
+      ]
+    },
+    {
       "name": "revops-icp-scoring",
       "source": "./skills/revops-icp-scoring",
-      "description": "Find a B2B ICP in customer outcomes and rank prospects by fit with reasons, look-alikes, routing, enrichment gaps and recommendations; lost deals count by reason. Use for ICP, account scoring or...",
+      "description": "Find a B2B ICP in customer outcomes, rank prospects by fit with reasons, and route them owner-first (intent only breaks ties); backtest and stale-model check. Use for ICP, account scoring,...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-marketing-performance",
+      "source": "./skills/revops-marketing-performance",
+      "description": "Reads opportunity, touch, spend, lead and sign-up files: sourced vs influenced pipeline under stated rules, channels ranked on win rate, value and cycle, MQL acceptance, spend ratio, CAC payback...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-lead-lifecycle",
+      "source": "./skills/revops-lead-lifecycle",
+      "description": "Audits lead exports for speed to lead in business hours by tier, unassigned and misrouted leads, MQL acceptance, day-10 outcomes, stage/status mixing, ramp-aware round robin, recycling and...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-stage-conversion",
+      "source": "./skills/revops-stage-conversion",
+      "description": "Shows how B2B deals move from CRM exports: stage transitions, where deals die, conversion by deal type, engagement vs winning on an equal early window and within deal types, single-threaded deals,...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-pipeline-health-forecast",
+      "source": "./skills/revops-pipeline-health-forecast",
+      "description": "Checks B2B pipeline health from CRM exports: win rates by deal type, own stage conversion, coverage, aging, slippage, deal risks, a forecast range from five methods, week-3 rep accuracy,...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-win-loss",
+      "source": "./skills/revops-win-loss",
+      "description": "Reads closed won and lost deals (loss reason, competitor, stage lost at) plus optional interviews and battlecards; checks loss-reason quality, win rate by competitor with intervals, where and why...",
       "skills": [
         "."
       ]
@@ -16,7 +64,31 @@
     {
       "name": "revops-deal-desk",
       "source": "./skills/revops-deal-desk",
-      "description": "Check SaaS deals against price book and approval rules, find discount leakage and booked-vs-billed gaps, and propose an approval matrix and deal desk process. Read-only. Use for discount audits,...",
+      "description": "Check SaaS deals against price book and approval rules, find discount leakage, early discounts, quote-order and booked-vs-billed gaps, time contracts, security reviews and approvals, and propose...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-cpq",
+      "source": "./skills/revops-cpq",
+      "description": "Prices quotes from a CSV catalogue and rules with exact money, routes discounts, special terms and custom lines to tiered approvers, builds order forms (Markdown, HTML, PDF) and keeps a local...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-contract-extract",
+      "source": "./skills/revops-contract-extract",
+      "description": "Reads order forms, MSAs, renewals and invoices (PDF, Word, text, HTML), maps their sections, and extracts prices, term, renewal, notice, uplift cap vs escalator, usage commitment and payment terms...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-call-notes-to-crm",
+      "source": "./skills/revops-call-notes-to-crm",
+      "description": "Reads call notes and transcripts, extracts CRM fields (stage, close date, yearly amount, buyer, champion, next step, competitor) with the sentence each came from, and recommends updates, applying...",
       "skills": [
         "."
       ]
@@ -24,23 +96,47 @@
     {
       "name": "revops-territories",
       "source": "./skills/revops-territories",
-      "description": "Tests which segmentation separates B2B sales outcomes, checks each rep's book against peers, proposes the fewest account moves, and checks capacity against target. Read-only. Use for territory...",
+      "description": "Tests which segmentation separates B2B sales outcomes, balances each rep's book against peers with the fewest moves, and checks role-aware capacity and pipeline coverage against target. Read-only....",
       "skills": [
         "."
       ]
     },
     {
-      "name": "revops-pipeline-forecast",
-      "source": "./skills/revops-pipeline-forecast",
-      "description": "Checks B2B pipeline health from CRM exports: win rates, own stage conversion, coverage three ways, aging, slippage, deal risks with review questions, a forecast range from five methods, rep bias....",
+      "name": "revops-quota-capacity",
+      "source": "./skills/revops-quota-capacity",
+      "description": "Reads a rep roster, dated bookings and an optional comp plan JSON; builds bottom-up capacity (measured ramp, attrition, hire lead times) against the target, checks quotas, ramped-rep attainment,...",
       "skills": [
         "."
       ]
     },
     {
-      "name": "revops-data-audit",
-      "source": "./skills/revops-data-audit",
-      "description": "Scores CRM data quality from exports: duplicates, blanks, stale and past-due deals, picklist and stage sprawl, orphans. Ranks fixes, proposes merges with rollback, and drafts prevention rules....",
+      "name": "revops-billing-collections",
+      "source": "./skills/revops-billing-collections",
+      "description": "Reads invoices, payments, contracts, usage and won deals: AR ageing, DSO vs a benchmark, unchased overdue invoices, unbilled usage at contract rates, commitment burn, billed vs scheduled, time to...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-onboarding-support",
+      "source": "./skills/revops-onboarding-support",
+      "description": "Reads won deals, provisioning, onboarding milestones, handoff packages and tickets; finds deals never provisioned, onboarding without success criteria or first value, incomplete handoffs,...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-renewals",
+      "source": "./skills/revops-renewals",
+      "description": "Reads contracts (CSV/XLSX or revops-contract-extract output): renewal calendar, notice deadlines, auto-renew traps, uplift and escalator checks, commitment burn, a health matrix fitted to the...",
+      "skills": [
+        "."
+      ]
+    },
+    {
+      "name": "revops-crm-data-audit",
+      "source": "./skills/revops-crm-data-audit",
+      "description": "Scores CRM data quality from exports: duplicates, blanks, stale and past-due deals, picklist and stage sprawl, orphans; optionally field, automation and stage governance. Ranks fixes, proposes...",
       "skills": [
         "."
       ]
@@ -54,49 +150,9 @@
       ]
     },
     {
-      "name": "revops-cpq",
-      "source": "./skills/revops-cpq",
-      "description": "Prices quotes from a CSV catalogue and pricing rules with exact money, edits templates, catalogues and discounts, builds order forms as Markdown, HTML and PDF, and keeps a local e-signature...",
-      "skills": [
-        "."
-      ]
-    },
-    {
-      "name": "revops-doc-extract",
-      "source": "./skills/revops-doc-extract",
-      "description": "Reads order forms, MSAs, renewals and invoices (PDF, Word, text, HTML), maps their sections, and extracts prices, term, renewal, notice and payment terms with page citations, then checks every quoted...",
-      "skills": [
-        "."
-      ]
-    },
-    {
-      "name": "revops-call-notes",
-      "source": "./skills/revops-call-notes",
-      "description": "Reads sales call notes and transcripts, extracts CRM fields (stage, close date, yearly amount, buyer, champion, next step, competitor) with the sentence each came from, and recommends updates for...",
-      "skills": [
-        "."
-      ]
-    },
-    {
-      "name": "revops-renewals",
-      "source": "./skills/revops-renewals",
-      "description": "Reads contracts (CSV/XLSX or revops-doc-extract output) and builds a renewal calendar with notice deadlines, auto-renew traps, uplift-cap checks, at-risk accounts from health signals and champion...",
-      "skills": [
-        "."
-      ]
-    },
-    {
-      "name": "revops-deal-journeys",
-      "source": "./skills/revops-deal-journeys",
-      "description": "Shows how B2B deals move from CRM exports: stage transitions, where deals die, loops and skips, conversion by deal type, engagement per deal and its link to winning on an equal early window, won...",
-      "skills": [
-        "."
-      ]
-    },
-    {
-      "name": "revops-claim-check",
-      "source": "./skills/revops-claim-check",
-      "description": "Checks every number in a QBR, board pack, forecast email or deck against the data: TRUE, PARTIAL, FALSE or UNVERIFIED with the recomputed value, plus totals that don't foot and one metric stated...",
+      "name": "revops-board-deck-check",
+      "source": "./skills/revops-board-deck-check",
+      "description": "Checks every number in a QBR, board pack, forecast email or deck against the data and the metric's agreed definition and window: TRUE, PARTIAL, FALSE or UNVERIFIED, with totals that don't foot and...",
       "skills": [
         "."
       ]

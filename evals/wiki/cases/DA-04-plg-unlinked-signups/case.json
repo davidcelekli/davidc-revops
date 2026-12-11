@@ -1,6 +1,6 @@
 {
  "id": "DA-04-plg-unlinked-signups",
- "skill": "revops-data-audit",
+ "skill": "revops-crm-data-audit",
  "title": "Product-led: four product sign-up contacts not yet matched to an account",
  "command": "{py} {skill}/scripts/data_audit.py --opportunities {input}/opportunities.csv --accounts {input}/accounts.csv --contacts {input}/contacts.csv --users {input}/users.csv --stages {input}/stages.csv --contact-roles {input}/contact_roles.csv --as-of 2026-11-30 --out {out}"
 }

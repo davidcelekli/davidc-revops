@@ -473,6 +473,67 @@
         "measure": "nps",
         "agg": "value"
       }
+    },
+    {
+      "id": "runway",
+      "text": "Cash runway is 20 months on $8.0M of cash",
+      "metric": "runway",
+      "value": "20",
+      "period": "2026-Q4",
+      "source": {
+        "agg": "ratio",
+        "numerator": {
+          "file": "finance.csv",
+          "period_column": "quarter",
+          "measure": "cash",
+          "agg": "value"
+        },
+        "denominator": {
+          "file": "finance.csv",
+          "period_column": "quarter",
+          "measure": "monthly_net_burn",
+          "agg": "value"
+        }
+      }
+    },
+    {
+      "id": "cash",
+      "text": "Cash runway is 20 months on $8.0M of cash",
+      "metric": "cash",
+      "value": "$8.0M",
+      "period": "2026-Q4",
+      "source": {
+        "file": "finance.csv",
+        "period_column": "quarter",
+        "measure": "cash",
+        "agg": "value"
+      }
+    },
+    {
+      "id": "ltv_cac",
+      "text": "LTV:CAC is 3.4x",
+      "metric": "LTV:CAC",
+      "value": "3.4x",
+      "period": "2026-Q4",
+      "source": {
+        "file": "finance.csv",
+        "period_column": "quarter",
+        "measure": "ltv_cac",
+        "agg": "value"
+      }
+    },
+    {
+      "id": "ltv",
+      "text": "LTV per customer is $102k",
+      "metric": "LTV",
+      "value": "$102k",
+      "period": "2026-Q4",
+      "source": {
+        "file": "unit_economics.csv",
+        "period_column": "quarter",
+        "measure": "ltv",
+        "agg": "value"
+      }
     }
   ]
 }

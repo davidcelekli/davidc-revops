@@ -133,7 +133,12 @@ Hand back the `territories-report/` folder and a summary in chat:
    gain and coverage cost. When nothing separates, the report says "size bands as a convention;
    no dimension separates outcomes". `win_rate_by_group` and `retention_by_group` give each group's
    rate with its n and 95% interval ("small sample" under 30 deals); quote them with any rate you
-   report, so a 68% on 20 deals isn't read like one on 200.
+   report, so a 68% on 20 deals isn't read like one on 200. `metrics_separating` is 0 both when a
+   cut was tested and nothing separated and when it couldn't be tested, so read the last column,
+   `separation`: "tested, none separate (k of 4 measures tested)", "not tested (reason)" or "n of k
+   measures separate" (JSON: `separation_status`, `measures_tested`, `separation_note`). The
+   applied segmentation on all accounts is in `segments.separation.applied`; tested with nothing
+   separating is evidence its segments don't predict deals, not tested is no evidence.
 2. **Balance scorecard** (`balance_scorecard.csv`): per rep, the territory name, peer group,
    companies, tier-weighted count, potential, pipeline, pipeline ÷ quota, pipeline coverage (pipeline ÷
    remaining ramp-adjusted target, `low`/`ok` against the multiple the team's own win rate needs: the count rate, or the value rate
@@ -197,12 +202,12 @@ Hand back the `territories-report/` folder and a summary in chat:
 
 ## Grounded in
 
-- [Pipeline coverage](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/pipeline-coverage.md) and [Fixed coverage rule](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/fixed-coverage-rule.md)
-- [Quota attainment](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/quota-attainment.md)
-- [Capacity coverage](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/capacity-coverage.md) and [Rep ramp time](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/rep-ramp-time.md)
-- [Quota-to-OTE ratio](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/quota-to-ote-ratio.md)
-- [Idle owned account rate](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/idle-owned-account-rate.md)
-- [ICP, segmentation and territories](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/icp-segmentation-territories.md)
+- [Pipeline coverage](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/pipeline-coverage.md) and [Fixed coverage rule](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/fixed-coverage-rule.md)
+- [Quota attainment](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/quota-attainment.md)
+- [Capacity coverage](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/capacity-coverage.md) and [Rep ramp time](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/rep-ramp-time.md)
+- [Quota-to-OTE ratio](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/quota-to-ote-ratio.md)
+- [Idle owned account rate](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/idle-owned-account-rate.md)
+- [ICP, segmentation and territories](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/connective/icp-segmentation-territories.md)
 
 ## References
 
