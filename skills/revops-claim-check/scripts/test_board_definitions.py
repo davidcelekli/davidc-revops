@@ -29,6 +29,39 @@ class Registry(unittest.TestCase):
             self.assertIsNotNone(got, name)
             self.assertEqual(got["name"], want, name)
 
+    def test_cac_payback_formula_names_its_revenue_term(self):
+        # consistency check: revops-marketing-performance's CAC payback is on new-customer ARR, this one on net new
+        # ARR; wiki metrics/cac-payback-period.md lists both and says to state which is used
+        f = cc.Definitions().lookup("cac payback")[0]["formula"]
+        self.assertTrue(f.startswith("prior-period S&M / (net new ARR in the period x gross margin) x 12, in months"))
+        self.assertIn("net new ARR version", f)
+        self.assertIn("metrics/cac-payback-period.md", f)
+
+    def test_cac_payback_revenue_term_picks_the_formula(self):
+        # the label's revenue term picks the version (wiki metrics/cac-payback-period.md: state which is used);
+        # plain "CAC payback" keeps its stated default, the net new ARR version
+        d = cc.Definitions()
+        plain = d.lookup("CAC payback")[0]
+        self.assertEqual(plain["name"], "cac payback")
+        self.assertIn("net new ARR version", plain["formula"])
+        for label in ("CAC payback (net new ARR)", "cac payback (net-new arr)", "CAC payback period (net new ARR)"):
+            self.assertIs(d.lookup(label)[0], plain, label)
+        for label in ("CAC payback (new-customer ARR)", "CAC payback (new customer ARR)",
+                      "cac payback months (new-customer arr)"):
+            got = d.lookup(label)[0]
+            self.assertIsNotNone(got, label)
+            self.assertEqual(got["name"], "cac payback (new-customer arr)", label)
+            self.assertIn("new-customer ARR x gross margin", got["formula"])
+            self.assertIn("metrics/cac-payback-period.md", got["formula"])
+        self.assertNotEqual(d.group("CAC payback (new-customer ARR)"), d.group("CAC payback (net new ARR)"))
+        self.assertEqual(d.group("CAC payback"), d.group("CAC payback (net new ARR)"))
+        self.assertIs(d.lookup("CAC payback target")[0], plain)
+        self.assertTrue(d.lookup("CAC payback target (new-customer ARR)")[1])   # still read as a target
+        # a user's definitions file can override one version without touching the other
+        u = cc.Definitions({"definitions": [{"name": "CAC payback (new-customer ARR)", "formula": "mine"}]})
+        self.assertEqual(u.lookup("CAC payback (new-customer ARR)")[0]["formula"], "mine")
+        self.assertIn("net new ARR version", u.lookup("CAC payback")[0]["formula"])
+
     def test_bare_churn_is_not_logo_churn(self):
         # revenue churn and logo churn differ; "churn" alone is not claimed by either definition
         self.assertIsNone(cc.Definitions().lookup("churn")[0])

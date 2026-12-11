@@ -278,6 +278,9 @@ def check_config(cfg):
         problem = check_labels(cfg)
         if problem:
             return problem
+        problem = check_coverage_rule(cfg)
+        if problem:
+            return problem
     except (KeyError, TypeError, ValueError) as e:
         return f"bad value ({e})"
     return None
@@ -979,6 +982,115 @@ def coverage(target, won, open_pipe, target_cov):
         out["needed_pipeline"] = target_cov * to_go
         out["gap"] = max(0.0, out["needed_pipeline"] - open_pipe)
     return out
+
+
+# ---------- a stated coverage rule (optional) ----------
+# The company's own rule (--coverage-target, or coverage_target / coverage_target_by_segment in the config) is
+# compared with the coverage each segment's own history implies. Absent by default (not in DEFAULT_CONFIG), so
+# a run without it is unchanged. Wiki: failure-modes/fixed-coverage-rule.md and metrics/pipeline-coverage.md.
+COVERAGE_RULE_TOLERANCE = 0.25   # [pack default] a stated multiple more than 25% off the implied one differs
+
+
+def _positive_number(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0
+
+
+def check_coverage_rule(cfg):
+    if "coverage_target" in cfg and cfg["coverage_target"] is not None and not _positive_number(cfg["coverage_target"]):
+        return "coverage_target must be a positive number (the multiple you hold pipeline to, e.g. 3)"
+    seg = cfg.get("coverage_target_by_segment")
+    if seg is not None and (not isinstance(seg, dict) or not all(_positive_number(v) for v in seg.values())):
+        return "coverage_target_by_segment must map each segment to a positive multiple, e.g. {\"Enterprise\": 4}"
+    tol = cfg.get("coverage_rule_tolerance")
+    if tol is not None and (not _positive_number(tol) or tol >= 1):
+        return "coverage_rule_tolerance must be a fraction between 0 and 1"
+    return None
+
+
+def coverage_rule(cfg, team_conv, team_basis, closed, closed_all, snaps, week3_snaps, by_id, segments, nd_known):
+    """None without a stated rule. Otherwise one row for the team (when coverage_target is set) and one per
+    segment that a rule applies to (its own coverage_target_by_segment value, else coverage_target), each with
+    the stated multiple, the multiple its own history implies (1 / week-3 pipeline conversion where snapshots
+    allow, else 1 / win rate by value) and a verdict. 'differs' lists the rows more than the tolerance apart."""
+    team = cfg.get("coverage_target")
+    by_seg = cfg.get("coverage_target_by_segment") or {}
+    if team is None and not by_seg:
+        return None
+    tol = cfg.get("coverage_rule_tolerance") or COVERAGE_RULE_TOLERANCE
+    min_n = cfg["segment_min_n"]
+
+    def judge(scope, stated, source, conv, basis, n, why=None):
+        row = {"scope": scope, "stated": stated, "stated_source": source, "implied": None, "basis": basis,
+               "closed_n": n, "difference": None, "verdict": "not assessed", "why": why}
+        if why is None and conv:
+            implied = 1 / conv
+            diff = stated / implied - 1
+            row.update(implied=round(implied, 4), difference=round(diff, 4),
+                       verdict="in line" if abs(diff) <= tol + 1e-9 else
+                       "above what its own history implies" if diff > 0 else "below what its own history implies")
+        elif why is None:
+            row["why"] = "no won value in its closed history"
+        return row
+
+    rows = []
+    if team is not None:
+        rows.append(judge("all", team, "coverage_target", team_conv, team_basis or "", len(closed),
+                          None if team_conv else "no closed history to measure your own conversion"))
+    for seg in segments:
+        stated = by_seg.get(seg, team)
+        if stated is None:
+            continue
+        cl = [d for d in closed if d["segment"] == seg]
+        src = "coverage_target_by_segment" if seg in by_seg else "coverage_target"
+        if len(cl) < min_n:
+            rows.append(judge(seg, stated, src, None, "", len(cl),
+                              f"fewer than {min_n} closed deals in this segment (segment_min_n)"))
+            continue
+        quarters = []
+        for qs, qe, s0 in week3_snaps:
+            pipe = math.fsum(r["amount"] for k, r in snaps[s0].items()
+                             if r["status"] == "open" and r["close"] and qs <= r["close"] <= qe
+                             and r["category"] != "omitted" and k in by_id and by_id[k]["segment"] == seg)
+            won_q = math.fsum(amt(d) for d in closed_all if d["status"] == "won" and d["segment"] == seg
+                              and qs <= d["close"] <= qe)
+            if pipe:
+                quarters.append(won_q / pipe)
+        if quarters:
+            conv = statistics.mean(quarters)
+            basis = f"week-3 pipeline conversion, mean of {len(quarters)} quarter(s)"
+        else:
+            conv = win_rates(cl, cfg, nd_known)["used_value"]
+            basis = ("win rate by value, the fallback when there are no week-3 snapshots (1 / win rate leaves out "
+                     "slipped deals, so read it as indicative)")
+        rows.append(judge(seg, stated, src, conv, basis, len(cl)))
+    assessed = sum(1 for r in rows if r["verdict"] != "not assessed")
+    return {"tolerance": tol, "tolerance_source": "config" if cfg.get("coverage_rule_tolerance") else "pack default",
+            "rows": rows, "differs": [r for r in rows if r["verdict"].startswith(("above", "below"))],
+            "assessed": assessed or None, "segments_not_found": sorted(k for k in by_seg if k not in segments),
+            "method": "implied coverage = 1 / the share of week-3 pipeline that closed won in past quarters "
+                      "(else 1 / win rate by value); wiki failure-modes/fixed-coverage-rule.md, metrics/pipeline-coverage.md"}
+
+
+def coverage_rule_report(cr):
+    L = ["", "## Stated coverage rule", "",
+         "Your stated coverage multiple against the coverage each scope's own history implies: 1 / the share of "
+         "week-3 pipeline that closed won in past quarters, or 1 / win rate by value without snapshots. The wiki "
+         "(failure-modes/fixed-coverage-rule.md, metrics/pipeline-coverage.md) sets coverage from that history, "
+         "separately by segment, rather than one fixed multiple such as 3x. A stated multiple more than "
+         f"{cr['tolerance']:.0%} off the implied one is flagged [{cr['tolerance_source']}].", "",
+         "| Scope | Stated | Implied by own history | Difference | Verdict | Basis |", "|---|---|---|---|---|---|"]
+    for r in cr["rows"]:
+        diff = "-" if r["difference"] is None else f"{r['difference']:+.0%}"
+        verdict = r["verdict"] + (f" ({r['why']})" if r["why"] else "")
+        L.append(f"| {r['scope']} | {ratio(r['stated'])} | {ratio(r['implied'])} | {diff} | {verdict} | "
+                 f"{r['basis'] or '-'} |")
+    if cr["differs"]:
+        L += ["", "- **" + "; ".join(f"{r['scope']}: {ratio(r['stated'])} stated vs {ratio(r['implied'])} implied"
+                                     for r in cr["differs"]) + "**. Below the implied multiple, plans end up short; "
+              "above it, they are padded or the pipeline needs cleaning before anyone asks for more."]
+    if cr["segments_not_found"]:
+        L.append("- Segments in the rule but not in the data: " + ", ".join(cr["segments_not_found"]) + ".")
+    return L
 
 
 def velocity(n_open, avg_won, win_rate, cycle_days):
@@ -2059,6 +2171,8 @@ def run():
     ap.add_argument("--fiscal-year-start", type=int)
     ap.add_argument("--currency", help="ISO code of the amounts (e.g. EUR) when the export has no currency column")
     ap.add_argument("--config")
+    ap.add_argument("--coverage-target", type=float,
+                    help="your stated pipeline coverage rule (e.g. 3); per segment: coverage_target_by_segment in --config")
     ap.add_argument("--prep", action="store_true",
                     help="profile the files and propose a config in the user's own names, then stop")
     ap.add_argument("--out", required=True)
@@ -2074,6 +2188,8 @@ def run():
     cfg = merge_config(user_cfg)
     if a.fiscal_year_start:
         cfg["fiscal_year_start_month"] = a.fiscal_year_start
+    if a.coverage_target is not None:
+        cfg["coverage_target"] = a.coverage_target
     problem = check_config(cfg)
     if problem:
         return err(f"config: {problem}")
@@ -2380,6 +2496,7 @@ def run():
 
     # ----- conversion for coverage -----
     conv_rows, conversion, conv_basis = [], None, None
+    week3_snaps = []   # (quarter start, end, week-3 snapshot) per history quarter, for the stated coverage rule
     w3a, w3b = cfg["week3_days"]
     for lab in hist_labels:
         _, qs, qe = quarter_from_label(lab, fy)
@@ -2387,6 +2504,7 @@ def run():
         if not cands:
             continue
         s0 = cands[0]
+        week3_snaps.append((qs, qe, s0))
         pipe = math.fsum(r["amount"] for r in snaps[s0].values()
                    if r["status"] == "open" and r["close"] and qs <= r["close"] <= qe and r["category"] != "omitted")
         won_q = math.fsum(amt(d) for d in closed_all if d["status"] == "won" and qs <= d["close"] <= qe)
@@ -2510,6 +2628,9 @@ def run():
         not_assessed.append("By source: no source column in the opportunities file.")
     if "segment" in found:
         by_segment = by_group("segment")
+    cov_rule = coverage_rule(cfg, conversion, conv_basis, closed, closed_all, snaps, week3_snaps, by_id,
+                             sorted({d["segment"] for d in closed + live if d["segment"]}) if "segment" in found else [],
+                             nd_known)
 
     # ----- velocity and net new -----
     segs = sorted({d["segment"] for d in deals if d["segment"]}) if "segment" in found else []
@@ -2989,6 +3110,8 @@ def run():
         "time_to_win": ttw, "losses_by_reason": loss_rows, "loss_reason_tests": loss_meta, "stage_path_diff": {"meta": pmeta, "rows": len(pdiff)} if pmeta else None,
         "data_checks": {"dropped": {"stage entry after the deal closed": hist_after_close}},
     }
+    if cov_rule is not None:   # only with a stated rule, so other runs are unchanged
+        summary["coverage_rule"] = cov_rule
     if disc is not None:
         summary["rows"].update(disc.pop("rows"))
         summary["forecast_discipline"] = disc
@@ -3224,6 +3347,9 @@ def run():
         if cov[key]["reps"]:
             L += ["", f"By rep, open coverage, {cov[key]['period']}: " + "; ".join(
                 f"{r['owner']} {ratio(r['total'])}" + (" (met)" if r["target_met"] else "") for r in cov[key]["reps"]) + "."]
+
+    if cov_rule is not None:
+        L += coverage_rule_report(cov_rule)
 
     L += ["", "## Pipeline by source and segment", ""]
     if by_source:

@@ -229,6 +229,10 @@ def collect(inputs, nums):
                      "pct")
         ctx["commit_below_goal"] = bool((ps.get("commit_quality") or {}).get("below_goal"))
         ctx["win_small"] = bool((ps.get("win_rate") or {}).get("used_small_sample"))
+        # the window and basis of the pipeline forecast's rate (wiki metrics/opportunity-win-rate.md: say which)
+        hw = (ps.get("history") or {}).get("window") or []
+        ctx["win_window"] = f"{hw[0]} to {hw[-1]}" if hw else None
+        ctx["win_basis"] = (ps.get("win_rate") or {}).get("used")
         if (ps.get("history") or {}).get("indicative_only"):
             gaps.append("Pipeline forecast: closed history is thin, so its rates are indicative only.")
     else:
@@ -451,8 +455,9 @@ def sections(ctx, gaps, commentary, brief, vals):
               "your own conversion needs {{coverage_needed}}.", {}),
         ("b", f"{np_}: {{{{next_open_pipeline}}}} open against a {{{{next_target}}}} target ({{{{next_coverage}}}} "
               "coverage); {{next_gap}} more pipeline is needed at your conversion.", {}),
-        ("b", "Win rate over the trailing year: {{win_rate}} (95% CI {{win_rate_low}} to {{win_rate_high}}, "
-              "n={{win_rate_n}}).", {}),
+        ("b", ("Win rate on deals closed " + ctx["win_window"] if ctx.get("win_window") else "Win rate on closed deals")
+              + (f" ({ctx['win_basis']}, by count)" if ctx.get("win_basis") else " (by count)")
+              + ": {{win_rate}} (95% CI {{win_rate_low}} to {{win_rate_high}}, n={{win_rate_n}}).", {}),
         ("b", "{{icp_top}} of {{icp_scored}} scored prospects are in the top tier.", {"detail": True}),
         ("table", (["ARR movement", rp], [["New", "{{arr_new}}"], ["Expansion", "{{arr_expansion}}"],
                                           ["Contraction", "{{arr_contraction}}"], ["Churn", "{{arr_churn}}"],

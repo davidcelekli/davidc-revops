@@ -143,6 +143,17 @@ class AgedAgainstWonDeals(unittest.TestCase):
         self.assertIn("55 days, 6 won deals", d)
         self.assertEqual((a.won_age["median_days"], a.won_age["days"], a.won_age["won_deals"]), (55, 110, 6))
 
+    def test_won_cycle_says_it_spans_every_won_deal_in_the_file(self):
+        # consistency check D3: the median is over every won deal in the file, while revops-pipeline-forecast and
+        # revops-deal-journeys use a 4-quarter window; wiki metrics/sales-cycle-length.md measures it quarterly
+        # from closed deals, so the text names its (absent) window. Numbers unchanged.
+        o = opp(1, created_date="2026-08-02", last_activity_date="2026-11-20", stage_entered_date="2026-11-25")
+        a = run(self.WON + [o], stage=STAGES)
+        self.assertIn("over 2x the median won cycle (55 days, 6 won deals: every won deal in the file, no window)",
+                      self.detail(a, "O1"))
+        self.assertEqual(a.won_age["basis"],
+                         "median won cycle (created to close) over every won deal in the file, no window")
+
     def test_won_cycle_multiple_is_configurable(self):
         o = opp(1, created_date="2026-09-01", last_activity_date="2026-11-20", stage_entered_date="2026-11-25")   # 90
         a = run(self.WON + [o], cfg(won_cycle_multiple=1.5), stage=STAGES)

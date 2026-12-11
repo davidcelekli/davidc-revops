@@ -106,7 +106,7 @@ Checked in this order; the first that applies decides.
 | net new ARR | new + expansion − contraction − churned = ending − starting ARR | any (stated) |
 | magic number | net new ARR ÷ prior-period S&M (ARR version) | any |
 | burn multiple | net burn ÷ net new ARR, same period; undefined at or below zero | any |
-| CAC payback | prior-period S&M ÷ (net new ARR × gross margin) × 12 months | any |
+| CAC payback | prior-period S&M ÷ (net new ARR × gross margin) × 12 months: the net new ARR version (wiki `metrics/cac-payback-period.md` also lists the new-customer ARR one that `revops-marketing-performance` reports). A label naming the revenue term picks the version: "CAC payback (new-customer ARR)" is checked against S&M lagged one quarter ÷ (new-customer ARR × gross margin) × 12, "CAC payback (net new ARR)" and plain "CAC payback" against the net new ARR default | any |
 | Rule of 40 | ARR growth % + FCF margin %, same trailing 12 months | any |
 | SaaS quick ratio | (new + expansion) ÷ (contraction + churn) | any |
 | runway (cash runway, months of runway) | cash ÷ average monthly net burn, in months | any; caveat: state the burn window and whether undrawn financing is left out; not defined when not burning |
@@ -181,7 +181,7 @@ same source specs as above, with the claim's period taken from the source (never
 |---|---|
 | Executive summary | commentary (situation, findings, resolution, recommendations), or written from the data when there is none; data gaps |
 | Headline numbers vs target | bookings won to date vs target and share (pipeline `coverage.current`); stage-weighted forecast vs target; ARR end, net new ARR and NRR vs `revenue_targets.csv` |
-| Bookings and pipeline | open pipeline and to-go coverage vs own-conversion coverage; next quarter's pipeline, target, coverage and gap; win rate with its 95% interval and n; ICP top-tier count; the ARR bridge for the quarter as a footing table |
+| Bookings and pipeline | open pipeline and to-go coverage vs own-conversion coverage; next quarter's pipeline, target, coverage and gap; win rate with its 95% interval and n, named with the pipeline forecast's window and basis ("on deals closed 2025-Q4 to 2026-Q3 (broad, by count)", from `history.window` and `win_rate.used`; wiki `metrics/opportunity-win-rate.md`: there is no standard definition, so the pack says which one it shows); ICP top-tier count; the ARR bridge for the quarter as a footing table |
 | Forecast range | the commit to best case scenario range; stage-weighted and rep call; category-weighted and historical conversion (not in the board deck); simulated P10 to P90 with the number of runs; commit close rate with interval and n vs the goal |
 | Retention and renewals | NRR and GRR vs targets, named with their window ("over the trailing year to 2026-Q4", "for 2026-Q4 alone"; no digits, so the window words are not a number), and only when `revenue_retention.csv` has a `window` column (else left out with a data gap); logos churned as a count of logos at the start (no rate: the file gives no interval), ARR lost or contracting this quarter (`revenue_at_risk.csv`); with `--renewals`, open renewal contracts, renewals past their notice window and accounts at risk (`renewals_summary.json`: `open`, `traps.missed_window`, `at_risk`), else "not supplied" and a data gap |
 | Risks | aged and pushed deals, pipeline source concentration, deal desk approvals, price errors and weighted discount, data audit issues, territory segments to rebalance |

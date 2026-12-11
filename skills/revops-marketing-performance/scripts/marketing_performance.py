@@ -1497,8 +1497,9 @@ def build_findings(R, cfg):
         for s in R["cac"]["segments"]:
             if s.get("verdict") == "over target":
                 F.append(finding(
-                    f"payback-over-target:{s['segment']}", "high", "CAC payback by segment",
-                    "CAC payback (months) = S&M lagged one quarter / (new-customer ARR x gross margin) x 12",
+                    f"payback-over-target:{s['segment']}", "high", "CAC payback (new-customer ARR) by segment",
+                    "CAC payback (new-customer ARR, months) = S&M lagged one quarter / (new-customer ARR x gross "
+                    "margin) x 12",
                     "Trailing four complete quarters; S&M carries the segment in the spend file; gross-profit basis.",
                     f"{s['payback_months']} months ({s['new_customers']} new customers, "
                     f"{money(s['new_customer_arr'], base)} new ARR, {money(s['sm_spend_lagged'], base)} S&M)",
@@ -1794,11 +1795,15 @@ def report_md(R, F, cfg):
                 L += ["- Early stage: the enterprise benchmark does not apply; SaaS Capital's $3-5M ARR band also shows 8%.", ""]
     if R["cac"]:
         c = R["cac"]
-        L += ["## CAC and CAC payback", "",
+        L += ["## CAC and CAC payback (new-customer ARR)", "",
               f"New customers = accounts whose first won opportunity is new business. S&M is lagged {cfg['cac_lag_months']} "
               "months. Blended CAC = S&M / new customers. CAC ratio = S&M / new-customer ARR. Payback = S&M / "
               "(new-customer ARR x gross margin) x 12" + (f", gross margin {pct(cfg['gross_margin'], 0)}." if cfg["gross_margin"]
-                                                         else ": not assessed without gross_margin."), ""]
+                                                         else ": not assessed without gross_margin.")
+              + " This is the version on new-customer ARR; wiki metrics/cac-payback-period.md also lists the "
+              "public-company one (prior-period S&M / (net new ARR x gross margin) x 12), which the revops-dashboards "
+              "board metrics show as CAC payback (net new ARR). The two give different months for the same company.",
+              ""]
         L += table(["Scope", "New customers", "New ARR", "S&M (lagged)", "Blended CAC", "CAC ratio", "Payback (months)", "Status"],
                    [[r["scope"], r["new_customers"], money(r["new_customer_arr"], base), money(r["sm_spend_lagged"], base),
                      money(r["blended_cac"], base), r["cac_ratio"] if r["cac_ratio"] is not None else "-",

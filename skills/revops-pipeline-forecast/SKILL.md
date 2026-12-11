@@ -105,7 +105,7 @@ names in `forecast.csv` keep their standard spelling, because the dashboards loo
      [--stage-history stage_history.csv] [--snapshots snapshots.csv] [--close-date-history close_dates.csv] \
      [--forecast-calls calls.csv] [--call-calendar calendar.csv] [--field-history field_history.csv] \
      [--actions-log actions.csv] [--as-of YYYY-MM-DD] [--fiscal-year-start 1] [--currency EUR] \
-     [--config config.json] --out pipeline-report/
+     [--config config.json] [--coverage-target 3] --out pipeline-report/
    ```
    On the pack's sample data (from the pack root):
    ```bash
@@ -140,6 +140,16 @@ names in `forecast.csv` keep their standard spelling, because the dashboards loo
      coverage adds it back. Target coverage is 1 / the company's own week-3 conversion (days 14-20). Without
      snapshots it falls back to 1 / win rate, which counts the whole deal life, not the quarter.
      Say which one was used. The next-quarter need is a week-3 target, not a "this week" task.
+   - Stated coverage rule (optional): ask "what coverage do you target, and where did that number come
+     from?" and pass the answer as `--coverage-target 3`, or in the config as `coverage_target` and
+     `coverage_target_by_segment` (`{"Enterprise": 4, "SMB": 2.5}`); a segment without its own value is
+     held to `coverage_target`. The "Stated coverage rule" section and `coverage_rule` in the summary
+     compare each stated multiple with 1 / that segment's own week-3 conversion (else 1 / its win rate
+     by value, labelled indicative) and flag those more than 25% apart (`coverage_rule_tolerance`
+     [pack default]); segments under `segment_min_n` closed deals are not assessed. Wiki:
+     failure-modes/fixed-coverage-rule.md and metrics/pipeline-coverage.md (coverage comes from the
+     team's own fixed-point conversion, set per segment, not a fixed multiple). Without the rule there
+     is no section and no key.
    - Forecast: the range is commit to best case; the point estimate is the median of the model
      methods the report doesn't label as biased. If the point is outside the range, say so: that
      gap is the forecast conversation. Name the deals that drive it. The simulated P10-P90 is the

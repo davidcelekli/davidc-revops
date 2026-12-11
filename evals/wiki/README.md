@@ -297,3 +297,11 @@ Weak cases in round 2:
 | MP-01 | The lock-at-creation rule is unsourced on the failure-mode page. |
 | MP-02 | The renewal exclusion has no footnote. |
 | BC-03, OS-06 | Their inputs were changed after the first run (see above). |
+
+## Exposure note (11 December 2026)
+
+While adding an optional stated coverage target to the pipeline skill, a repo-wide search briefly printed a few
+lines of this set: the README row and the key derivations of PF-05, TR-03 and TR-04 that mention the
+fixed-coverage-rule failure mode. The agent reports it did not open or use them, and its later searches were limited
+to `skills/` and `tools/`. Treat those three cases as slightly less held-out than the rest. No case, key or mutant
+changed.

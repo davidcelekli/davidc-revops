@@ -449,6 +449,21 @@ class Payback(Base):
         self.assertEqual(s["cac_payback"]["segments"]["smb"]["verdict"], "over target")   # 13.5 > 12
         self.assertIn("payback-over-target:smb", self.ids(s))
 
+    def test_label_names_the_new_customer_arr_formula(self):
+        # consistency check: revops-dashboards' board metrics show "CAC payback (net new ARR)", prior-period S&M on
+        # net new ARR; wiki metrics/cac-payback-period.md lists both and says to state which is used
+        s = self.go(self.wins(), "--spend", self.spend(self.months(amount=12000)), cfg={"gross_margin": 0.8})
+        f = next(x for x in s["findings"] if x["id"] == "payback-over-target:smb")
+        self.assertEqual(f["check"], "CAC payback (new-customer ARR) by segment")
+        self.assertTrue(f["metric"].startswith("CAC payback (new-customer ARR, months) = S&M lagged one quarter / "
+                                               "(new-customer ARR x gross margin) x 12"))
+        with open(os.path.join(self.out, "report.md"), encoding="utf-8") as fh:
+            md = fh.read()
+        self.assertIn("## CAC and CAC payback (new-customer ARR)", md)
+        self.assertIn("metrics/cac-payback-period.md", md.split("## CAC and CAC payback", 1)[1].split("\n## ", 1)[0])
+        self.assertIn("CAC payback (net new ARR)", md)
+        self.assertEqual(s["cac_payback"]["trailing"]["payback_months"], 13.5)   # the number is unchanged
+
     def test_enterprise_long_payback_within_its_target_is_not_flagged(self):
         rows = [dict(o, segment="Enterprise") for o in self.wins()]
         s = self.go(rows, "--spend", self.spend(self.months(seg="Enterprise", amount=20000)), cfg={"gross_margin": 0.8})

@@ -114,8 +114,9 @@ The formulas, in short (every rule, default and source is in `references/method.
 - Channel index = win rate x average won value / median won cycle days, relative to all channels.
 - MQL acceptance = accepted / (accepted + rejected), by MQL month; 70% or more (operator; vendor template 70-90%).
 - Spend ratio = trailing-twelve-month marketing (and S&M) spend / revenue for those months, or ARR.
-- CAC payback (months) = S&M lagged one quarter / (new-customer ARR x gross margin) x 12; targets 12 / 18 / 24
-  months for SMB / mid-market / enterprise (Bessemer).
+- CAC payback (new-customer ARR, months) = S&M lagged one quarter / (new-customer ARR x gross margin) x 12; targets
+  12 / 18 / 24 months for SMB / mid-market / enterprise (Bessemer). Not the dashboards' CAC payback (net new ARR):
+  the wiki's cac-payback-period page lists both, so the label names the revenue term.
 - Free-to-paid = sign-ups paying within six months, mature cohorts; PQA to opportunity within 30 days
   [pack default], with the share contacted beside it.
 

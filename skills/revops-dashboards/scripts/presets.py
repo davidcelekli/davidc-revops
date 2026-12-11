@@ -991,6 +991,22 @@ class Currencies:
                 "under More detail.")
 
 
+def approver_rank(role, ranks):
+    """Rank of an approver's title under the policy's approver_rank, or None when the title isn't recognised: the
+    same matching as revops-deal-desk's approver_rank (blank, 'none' and 'n/a' are nobody, rank 0)."""
+    norm = lambda v: re.sub(r"[^a-z0-9]+", " ", (v or "").lower()).strip()   # noqa: E731
+    r = norm(role)
+    if r in ("", "none", "n a", "na"):
+        return 0
+    ranks = {norm(k): v for k, v in ranks.items()}
+    if r in ranks:
+        return ranks[r]
+    for k in sorted(ranks, key=len, reverse=True):
+        if k and re.search(r"(?<![a-z0-9])" + re.escape(k) + r"(?![a-z0-9])", r):
+            return ranks[k]
+    return None
+
+
 def deal_desk(c):
     s = c.s
     take, facts = [], {}
@@ -1096,8 +1112,12 @@ def deal_desk(c):
     rank = {k.lower(): v for k, v in (g(s, "policy", "approver_rank") or {}).items()}
     if checks and rank:
         def rk(v):
-            return rank.get((v or "").strip().lower(), 0)
-        viol = [r for r in checks["rows"] if rk(r.get("required_approver")) > rk(r.get("recorded_approver"))]
+            return approver_rank(v, rank)
+        # as revops-deal-desk does: a recorded title the policy doesn't list is approver_unrecognised, not
+        # under-approved, so it is counted apart and never ranked as nobody
+        unrec = [r for r in checks["rows"] if rk(r.get("recorded_approver")) is None]
+        viol = [r for r in checks["rows"] if rk(r.get("recorded_approver")) is not None
+                and (rk(r.get("required_approver")) or 0) > rk(r.get("recorded_approver"))]
         cols = ["deal_id", "account", "rep", "close_date", "net_annual", "discount_pct", "required_approver", "recorded_approver"]
         if cur.multi:   # largest first within each currency, the currency with most won deals first
             viol.sort(key=lambda r: (cur.order.index(cur.key(r.get("currency"))), -(tables.to_num(r.get("net_annual")) or 0)))
@@ -1114,6 +1134,8 @@ def deal_desk(c):
         n_disc, n_terms = g(s, "rule_counts", "under_approved"), g(s, "rule_counts", "nonstandard_unapproved")
         split_note = (f" ({n_disc} on discount, {n_terms} on non-standard terms)"
                       if n_disc is not None and n_terms and n_disc + n_terms == len(viol) else "")
+        facts["split_note"] = split_note
+        unrec_note = (f"; {len(unrec)} more recorded an approver the policy doesn't list" if unrec else "")
         c.add(type="hbar", id="approval-gaps",
               title=(f"{pairs[topgap]} deals: {topgap[:1].lower() + topgap[1:]}, the commonest gap" if topgap
                      else "0 deals missing a required approval"),
@@ -1132,7 +1154,7 @@ def deal_desk(c):
                                              "and the rep a reminder of the policy.",
               position={"sizeX": 12, "sizeY": 9})
         take.insert(0, f"{len(viol)} of {won or len(checks['rows'])} won deals ({pct(len(viol) / (won or len(checks['rows'])))}) "
-                       f"lacked the approval their discount or terms needed{split_note}.")
+                       f"lacked the approval their discount or terms needed{split_note}{unrec_note}.")
     else:
         c.missing("Approval violations: deal_checks.csv or the approval policy is not in the folder.")
 
@@ -1206,7 +1228,8 @@ def deal_desk(c):
               ["discount-by-rep", "leakage-waterfall"], highlight=f.get("outl") or None)
     risk = []
     if f.get("viol") is not None:
-        risk.append(f"{f['viol']} won deals were signed below the approver their discount needed")
+        risk.append(f"{f['viol']} won deals were signed below the approver their discount or terms needed"
+                    f"{f.get('split_note') or ''}")
     if f.get("leak") is not None:
         risk.append(f"{cur.money(f['leak'])} may be billed short")
     elif cur.multi and leak_by and rec:
@@ -2215,6 +2238,16 @@ MILESTONE_WORDS = (("first_touch", "First touch"), ("first_reply", "First reply"
                    ("renewal", "Renewal"))
 
 
+def closed_window_words(s):
+    """', closed <from> to <to> (the 4 full quarters before <q>, ...)': the window the skill's rates use, from
+    closed_window.text without its trailing aside; '' when the summary states none."""
+    t = ((s.get("closed_window") or {}).get("text") or "").strip()
+    if not t:
+        return ""
+    t = t.split(";")[0]
+    return ", " + t + (")" if t.count("(") > t.count(")") else "")
+
+
 def deal_journeys(c):
     s = c.s
     dl = g(s, "deals") or {}
@@ -2226,7 +2259,8 @@ def deal_journeys(c):
     c.kpi("deals", "Deals in scope", dl.get("in_scope"), fmt_="0,0", explains="journeys",
           period=f"{dl.get('open') or 0} open, {won + lost} closed in the window", missing="the summary has no deal count")
     c.kpi("win_rate", "Win rate, closed deals", None if win is None else round(win * 100, 1), fmt_="0.0%",
-          explains="moves", period=f"{won} won of {won + lost}", missing="no closed deals in the window")
+          explains="moves", period=f"{won} won of {won + lost}" + closed_window_words(s),
+          missing="no closed deals in the window")
     reach = tl.get("accounts_reaching") or {}
     c.kpi("customers", "Accounts that became customers", reach.get("closed_won") if tl else None, fmt_="0,0",
           explains="journeys", period=f"of {tl.get('accounts') or 0} accounts with a timeline" if tl else None,

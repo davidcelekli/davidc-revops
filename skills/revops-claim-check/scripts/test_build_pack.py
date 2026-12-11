@@ -100,6 +100,32 @@ class Build(unittest.TestCase):
         self.assertIn("111.2%", md)          # NRR, trailing 12 months to 2026-11 (cohort)
         self.assertIn("-$102k", md)          # contraction, shown negative so the bridge foots
 
+    def test_win_rate_names_the_pipeline_window_and_basis(self):
+        # consistency check D4: the value is the pipeline forecast's rate over the 4 full quarters before the as-of
+        # quarter (history.window), broad and by count, not territories' trailing year. Wiki
+        # metrics/opportunity-win-rate.md: no standard definition, so the report says which one it uses
+        ps = json.loads(read(EX, "pipeline-forecast", "pipeline_summary.json"))
+        w, used = ps["history"]["window"], ps["win_rate"]["used"]
+        md = read(self.out, "pack.md")
+        self.assertIn(f"Win rate on deals closed {w[0]} to {w[-1]} ({used}, by count): ", md)
+        self.assertNotIn("Win rate over the trailing year", md)
+
+    def test_win_rate_without_a_window_says_closed_deals(self):
+        src = os.path.join(self.tmp, "pf-nowindow")
+        shutil.copytree(os.path.join(EX, "pipeline-forecast"), src)
+        p = os.path.join(src, "pipeline_summary.json")
+        ps = json.loads(read(p))
+        ps["history"].pop("window", None)
+        with open(p, "w", encoding="utf-8") as fh:
+            json.dump(ps, fh)
+        out = os.path.join(self.tmp, "qbr-nowindow")
+        code, _, proc = run("--kind", "qbr", *inputs(**{"--pipeline": src, "--root": None}), "--commentary", COMMENTARY,
+                            "--out", out)
+        self.assertEqual(code, 0, proc.stdout + proc.stderr)
+        md = read(out, "pack.md")
+        self.assertIn(f"Win rate on closed deals ({ps['win_rate']['used']}, by count): ", md)
+        self.assertNotIn("trailing year:", md)
+
     def test_forecast_range_is_labelled_a_scenario(self):
         md = read(self.out, "pack.md")
         section = md.split("## Forecast range", 1)[1].split("\n## ", 1)[0]

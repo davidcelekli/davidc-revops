@@ -7,6 +7,11 @@ CRM, quoting tool or billing system.
 The one exception is `revops-call-notes`, which can write the changes a user approved to
 Salesforce, HubSpot or a CSV import file, only with `--execute` and after writing a rollback file.
 
+**[Read the RevOps wiki on davidcelekli.com/wiki →](https://davidcelekli.com/wiki/)** The skills take their
+definitions, formulas and thresholds from a sourced RevOps wiki of 752 pages, kept in this repo with
+[`revops-complete-audit`](skills/revops-complete-audit/SKILL.md), the audit skill that checks a whole revenue
+engine against it. [More on the wiki below](#the-revops-wiki).
+
 | Skill | Question it answers | Status |
 |---|---|---|
 | [`revops-icp-scoring`](skills/revops-icp-scoring/SKILL.md) | Who are our best customers, and which prospects look like them? | ready |
@@ -26,6 +31,8 @@ Salesforce, HubSpot or a CSV import file, only with `--execute` and after writin
 | [`revops-billing-collections`](skills/revops-billing-collections/SKILL.md) | Is everything we sold invoiced and collected: AR ageing, DSO, unchased overdue invoices, unbilled usage, billed vs scheduled? | ready |
 | [`revops-onboarding-support`](skills/revops-onboarding-support/SKILL.md) | Was every won deal provisioned and onboarded to first value, are handoffs complete, and are support response targets met? | ready |
 | [`revops-marketing-performance`](skills/revops-marketing-performance/SKILL.md) | Which channels bring pipeline that wins, how much is sourced vs influenced, and what is CAC payback by segment? | ready |
+| [`revops-win-loss`](skills/revops-win-loss/SKILL.md) | Why do we win and lose: are loss reasons usable, how do we do against each competitor, where and why do deals die, and are battlecards current? | ready |
+| [`revops-complete-audit`](skills/revops-complete-audit/SKILL.md) | How healthy is the whole revenue engine against the wiki, from first touch to renewal, using the skills above as evidence? | ready |
 
 Across the pack:
 
@@ -37,6 +44,38 @@ Across the pack:
   the record back. A timed-out write counts as "unknown", never as done or failed, and is not retried.
 - **Hidden text is caught.** Lines that address an AI are flagged even when zero-width or other invisible
   characters split the words.
+
+## The RevOps wiki
+
+[**Read it on the web**](https://davidcelekli.com/wiki/) · [Overview](https://davidcelekli.com/wiki/overview) ·
+[Glossary](https://davidcelekli.com/wiki/glossary) · [Search](https://davidcelekli.com/wiki/?q=forecast) ·
+[Markdown source](skills/revops-complete-audit/references/wiki/overview.md)
+
+How a B2B revenue engine runs and how it breaks, from first touch to renewal. It is written from hands-on
+operating work, from Series B start-ups to public companies, and every claim has a footnote to a source note
+with its publisher, date and evidence label. The web version is the easiest way to read it, with search,
+related pages and numbered sources. The same Markdown, in
+[`skills/revops-complete-audit/references/wiki/`](skills/revops-complete-audit/references/wiki/), is what
+agents load.
+
+| Stage | What it covers |
+|---|---|
+| [Marketing and demand](https://davidcelekli.com/wiki/stages/marketing-demand) | Who the company sells to, and how demand is created, scored, routed and turned into opportunities sales accepts |
+| [Sales and deal execution](https://davidcelekli.com/wiki/stages/sales-deal-execution) | Running opportunities to signature: quoting, the deal desk, procurement and security review, pipeline rules and forecasting |
+| [Contract to cash](https://davidcelekli.com/wiki/stages/contract-to-cash) | The closed-won handoff, billing and collections, and how signed deals become recognised revenue |
+| [Delivery and customer success](https://davidcelekli.com/wiki/stages/delivery-customer-success) | Onboarding and implementation, customer success and support, from kickoff to the run-up to renewal |
+| [Renewal and expansion](https://davidcelekli.com/wiki/stages/renewal-expansion) | Renewal ownership and timing, churn classification, usage renewals and retention metrics |
+| [The RevOps operating system](https://davidcelekli.com/wiki/stages/revops-operating-system) | Planning and quotas, data model, systems, handoffs, reporting, cadences, enablement and RevOps team design |
+
+Beneath the stages are 80 metrics, 66 failure modes, 13 areas, 12 connective topics, 14 roles, 18 templates,
+26 segments and 10 cases, all backed by 504 source notes. Pages are linked by typed relations, so an agent can
+walk from a symptom to its cause, its fix, the metric that proves the fix and the role that owns it.
+
+**How the skills use it.** Each SKILL.md here has a "Grounded in" list that links the wiki pages it follows,
+and [`revops-complete-audit`](skills/revops-complete-audit/SKILL.md) is the end-to-end audit: it checks a
+whole revenue engine against the wiki, runs the skills in this pack on the exports you have, uses their findings
+as evidence, and asks in interview only what the data can't settle. For a single question it routes to the right
+wiki page and skill instead of running everything. [`evals/wiki/`](evals/wiki/README.md) tests the skills' output against the wiki's definitions.
 
 ## See the output first
 
@@ -211,18 +250,6 @@ Each skill's `references/sources.md` lists the links. Every threshold can be cha
 file. Some check ideas were prompted by other open RevOps skill collections, credited in each
 `sources.md`; none of their thresholds were adopted.
 
-## Grounded in the RevOps wiki
-
-The defaults and definitions now come from a sourced RevOps wiki, published with its own audit skill in
-[revops-wiki-audit](https://github.com/davidcelekli/revops-wiki-audit) (start at
-[`overview.md`](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/overview.md)).
-Each wiki page gives a definition or formula with footnoted sources. Each SKILL.md here has a "Grounded in" list
-linking the pages it follows, and its `references/sources.md` keeps the source labels.
-[`revops-complete-audit`](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/SKILL.md)
-is the end-to-end audit: it checks a whole revenue engine against the wiki, from marketing to renewal, and hands
-each deep dive that needs data to the skill in this pack that checks it. [`evals/wiki/`](evals/wiki/README.md)
-tests the skills' output against the wiki's definitions.
-
 ## Your names
 
 Every team names things its own way: Startups or SMB, Named Accounts or Tier 1, "Will close" or
@@ -307,8 +334,8 @@ For a check you can run with no other tools, [`evals/`](evals/README.md) has the
 six fictional companies with answer keys. `python3 tools/make_eval_data.py` regenerates them and
 `python3 tools/check_eval_data.py` runs the skills against the keys (231 of 232 findings pass; the one
 failure is explained there). [`evals/wiki/`](evals/wiki/README.md) is a second, held-out set of 91 small
-cases that checks each skill's output against the RevOps wiki's sourced definitions (see "Grounded in the RevOps
-wiki" above).
+cases that checks each skill's output against the RevOps wiki's sourced definitions (see [The RevOps wiki](#the-revops-wiki)
+above).
 
 ```bash
 python3 bench/gen/world.py --all       # generate the 50 worlds (deterministic)

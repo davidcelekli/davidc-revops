@@ -28,8 +28,8 @@ class BoardExtras(Base):
 
     def test_without_new_inputs_the_table_is_unchanged(self):
         r = self.by_metric(self.model(self.files()))
-        self.assertEqual(list(r), ["Net new ARR", "SaaS quick ratio", "Magic number", "CAC payback",
-                                   "Burn multiple", "Rule of 40"])
+        self.assertEqual(list(r), ["Net new ARR", "SaaS quick ratio", "Magic number",
+                                   "CAC payback (net new ARR)", "Burn multiple", "Rule of 40"])
 
     def test_runway_from_cash_and_quarterly_burn(self):
         w = self.files()

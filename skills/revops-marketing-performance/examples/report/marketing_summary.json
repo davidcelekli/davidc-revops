@@ -37,8 +37,8 @@
     {
       "id": "payback-over-target:smb",
       "severity": "high",
-      "check": "CAC payback by segment",
-      "metric": "CAC payback (months) = S&M lagged one quarter / (new-customer ARR x gross margin) x 12",
+      "check": "CAC payback (new-customer ARR) by segment",
+      "metric": "CAC payback (new-customer ARR, months) = S&M lagged one quarter / (new-customer ARR x gross margin) x 12",
       "definition": "Trailing four complete quarters; S&M carries the segment in the spend file; gross-profit basis.",
       "value": "17.0 months (28 new customers, $291,400 new ARR, $322,001 S&M)",
       "threshold": "under 12 months",

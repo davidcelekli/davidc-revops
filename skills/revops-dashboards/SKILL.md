@@ -66,8 +66,9 @@ as a table of net new ARR, SaaS quick ratio, magic number, CAC payback, burn mul
 monthly net burn; a period still running counts only the days it has run), ARR per employee, logo churn rate, LTV and
 LTV:CAC; a missing input says "not assessed", and LTV and LTV:CAC need a `churn_basis` column or stay "not
 assessed". Nothing is estimated. Without those columns the table is unchanged. Each row states the formula variant and window it uses:
-magic number is the ARR version with S&M lagged one period; CAC payback is prior-period S&M ÷ (net
-new ARR × gross margin) × 12; burn multiple is "not defined" when net new ARR is zero or negative;
+magic number is the ARR version with S&M lagged one period; "CAC payback (net new ARR)" is prior-period
+S&M ÷ (net new ARR × gross margin) × 12, named for its revenue term because `revops-marketing-performance`'s
+CAC payback is on new-customer ARR (the wiki's cac-payback-period page lists both); burn multiple is "not defined" when net new ARR is zero or negative;
 Rule of 40 is ARR growth plus free-cash-flow margin over the same trailing 12 months. A metric
 whose inputs are missing says which.
 

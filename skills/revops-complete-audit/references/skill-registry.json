@@ -86,7 +86,7 @@
    "crosswalk": [
     {
      "check": "model_is_weak",
-     "defined_at": "scripts/icp_score.py:1554",
+     "defined_at": "scripts/icp_score.py",
      "locate": {
       "file": "icp_model.json",
       "kind": "json",
@@ -107,7 +107,7 @@
     },
     {
      "check": "iv_floor_lowered",
-     "defined_at": "scripts/icp_score.py:1554",
+     "defined_at": "scripts/icp_score.py",
      "locate": {
       "file": "icp_model.json",
       "kind": "json",
@@ -128,7 +128,7 @@
     },
     {
      "check": "Enrich first",
-     "defined_at": "scripts/icp_score.py:706",
+     "defined_at": "scripts/icp_score.py",
      "locate": {
       "file": "scored_prospects.csv",
       "kind": "csv",
@@ -150,7 +150,7 @@
     },
     {
      "check": "Existing customer: expansion",
-     "defined_at": "scripts/icp_score.py:115",
+     "defined_at": "scripts/icp_score.py",
      "locate": {
       "file": "expansion_list.csv",
       "kind": "csv"
@@ -166,7 +166,7 @@
     },
     {
      "check": "lost:unknown",
-     "defined_at": "scripts/icp_score.py:1470",
+     "defined_at": "scripts/icp_score.py",
      "locate": {
       "file": "icp_model.json",
       "kind": "json",
@@ -184,7 +184,7 @@
     },
     {
      "check": "churn:unknown",
-     "defined_at": "scripts/icp_score.py:1470",
+     "defined_at": "scripts/icp_score.py",
      "locate": {
       "file": "icp_model.json",
       "kind": "json",
@@ -200,7 +200,7 @@
     },
     {
      "check": "drifting",
-     "defined_at": "scripts/icp_score.py:981",
+     "defined_at": "scripts/icp_score.py",
      "locate": {
       "file": "icp_model.json",
       "kind": "json",
@@ -327,7 +327,7 @@
    "crosswalk": [
     {
      "check": "slow_first_touch",
-     "defined_at": "scripts/lead_lifecycle.py:2023",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -355,7 +355,7 @@
     },
     {
      "check": "slow_assignment",
-     "defined_at": "scripts/lead_lifecycle.py:2016",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -382,7 +382,7 @@
     },
     {
      "check": "unassigned_lead",
-     "defined_at": "scripts/lead_lifecycle.py:874",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -408,7 +408,7 @@
     },
     {
      "check": "owned_account_misrouted",
-     "defined_at": "scripts/lead_lifecycle.py:910",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -429,7 +429,7 @@
     },
     {
      "check": "low_mql_acceptance",
-     "defined_at": "scripts/lead_lifecycle.py:967",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -457,7 +457,7 @@
     },
     {
      "check": "rejection_alarm",
-     "defined_at": "scripts/lead_lifecycle.py:971",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -484,7 +484,7 @@
     },
     {
      "check": "mql_no_decision",
-     "defined_at": "scripts/lead_lifecycle.py:950",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -511,7 +511,7 @@
     },
     {
      "check": "no_disposition_by_day_n",
-     "defined_at": "scripts/lead_lifecycle.py:1025",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -538,7 +538,7 @@
     },
     {
      "check": "stage_holds_status",
-     "defined_at": "scripts/lead_lifecycle.py:1052",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -561,7 +561,7 @@
     },
     {
      "check": "status_holds_stage",
-     "defined_at": "scripts/lead_lifecycle.py:1059",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -584,7 +584,7 @@
     },
     {
      "check": "no_status_field",
-     "defined_at": "scripts/lead_lifecycle.py:1064",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -602,7 +602,7 @@
     },
     {
      "check": "undefined_stage_value",
-     "defined_at": "scripts/lead_lifecycle.py:1069",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -627,7 +627,7 @@
     },
     {
      "check": "nurture_without_path_back",
-     "defined_at": "scripts/lead_lifecycle.py:1091",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -648,7 +648,7 @@
     },
     {
      "check": "uneven_distribution",
-     "defined_at": "scripts/lead_lifecycle.py:1182",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -672,7 +672,7 @@
     },
     {
      "check": "assigned_during_leave",
-     "defined_at": "scripts/lead_lifecycle.py:1192",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -696,7 +696,7 @@
     },
     {
      "check": "handoff_without_decision",
-     "defined_at": "scripts/lead_lifecycle.py:1318",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -724,7 +724,7 @@
     },
     {
      "check": "handoff_accepted_late",
-     "defined_at": "scripts/lead_lifecycle.py:1304",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -752,7 +752,7 @@
     },
     {
      "check": "handoff_rejected_without_reason",
-     "defined_at": "scripts/lead_lifecycle.py:1312",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -778,7 +778,7 @@
     },
     {
      "check": "ai_sdr_without_baseline",
-     "defined_at": "scripts/lead_lifecycle.py:1367",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -804,7 +804,7 @@
     },
     {
      "check": "shadowed_rule",
-     "defined_at": "scripts/lead_lifecycle.py:1516",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -828,7 +828,7 @@
     },
     {
      "check": "rule_field_not_in_data",
-     "defined_at": "scripts/lead_lifecycle.py:1512",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -851,7 +851,7 @@
     },
     {
      "check": "routed_outside_spec",
-     "defined_at": "scripts/lead_lifecycle.py:1539",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -875,7 +875,7 @@
     },
     {
      "check": "no_rule_matched",
-     "defined_at": "scripts/lead_lifecycle.py:1529",
+     "defined_at": "scripts/lead_lifecycle.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -1017,7 +1017,7 @@
    "crosswalk": [
     {
      "check": "credit-changed-after-creation",
-     "defined_at": "scripts/marketing_performance.py:1370",
+     "defined_at": "scripts/marketing_performance.py",
      "locate": {
       "file": "marketing_summary.json",
       "kind": "json",
@@ -1037,7 +1037,7 @@
     },
     {
      "check": "credit-set-late",
-     "defined_at": "scripts/marketing_performance.py:1387",
+     "defined_at": "scripts/marketing_performance.py",
      "locate": {
       "file": "marketing_summary.json",
       "kind": "json",
@@ -1056,7 +1056,7 @@
     },
     {
      "check": "source-field-mixes-channel",
-     "defined_at": "scripts/marketing_performance.py:1401",
+     "defined_at": "scripts/marketing_performance.py",
      "locate": {
       "file": "sourced_pipeline.csv",
       "kind": "csv",
@@ -1085,7 +1085,7 @@
     },
     {
      "check": "source-blank",
-     "defined_at": "scripts/marketing_performance.py:1412",
+     "defined_at": "scripts/marketing_performance.py",
      "locate": {
       "file": "sourced_pipeline.csv",
       "kind": "csv",
@@ -1114,7 +1114,7 @@
     },
     {
      "check": "rejection-trigger",
-     "defined_at": "scripts/marketing_performance.py:1454",
+     "defined_at": "scripts/marketing_performance.py",
      "locate": {
       "file": "marketing_summary.json",
       "kind": "json",
@@ -1139,7 +1139,7 @@
     },
     {
      "check": "new-business-at-paying-account",
-     "defined_at": "scripts/marketing_performance.py:1513",
+     "defined_at": "scripts/marketing_performance.py",
      "locate": {
       "file": "marketing_summary.json",
       "kind": "json",
@@ -1161,7 +1161,7 @@
     },
     {
      "check": "pqa-not-worked",
-     "defined_at": "scripts/marketing_performance.py:1523",
+     "defined_at": "scripts/marketing_performance.py",
      "locate": {
       "file": "plg.csv",
       "kind": "csv",
@@ -1191,7 +1191,7 @@
     },
     {
      "check": "most-leads-lowest-quality",
-     "defined_at": "scripts/marketing_performance.py:1424",
+     "defined_at": "scripts/marketing_performance.py",
      "locate": {
       "file": "marketing_summary.json",
       "kind": "json_list",
@@ -1215,7 +1215,7 @@
     },
     {
      "check": "mql-acceptance-low:*",
-     "defined_at": "scripts/marketing_performance.py:1444",
+     "defined_at": "scripts/marketing_performance.py",
      "locate": {
       "file": "marketing_summary.json",
       "kind": "json_list",
@@ -1242,7 +1242,7 @@
     },
     {
      "check": "volume-up-acceptance-down",
-     "defined_at": "scripts/marketing_performance.py:1467",
+     "defined_at": "scripts/marketing_performance.py",
      "locate": {
       "file": "marketing_summary.json",
       "kind": "json_list",
@@ -1269,7 +1269,7 @@
     },
     {
      "check": "accepted-not-qualified",
-     "defined_at": "scripts/marketing_performance.py:1480",
+     "defined_at": "scripts/marketing_performance.py",
      "locate": {
       "file": "marketing_summary.json",
       "kind": "json_list",
@@ -1297,7 +1297,7 @@
     },
     {
      "check": "score-bands-dont-separate",
-     "defined_at": "scripts/marketing_performance.py:1489",
+     "defined_at": "scripts/marketing_performance.py",
      "locate": {
       "file": "marketing_summary.json",
       "kind": "json_list",
@@ -1418,7 +1418,7 @@
    "crosswalk": [
     {
      "check": "single_threaded",
-     "defined_at": "scripts/deal_journeys.py:1056",
+     "defined_at": "scripts/deal_journeys.py",
      "locate": {
       "file": "deal_journeys_summary.json",
       "kind": "json",
@@ -1441,7 +1441,7 @@
     },
     {
      "check": "differs",
-     "defined_at": "scripts/deal_journeys.py:1220",
+     "defined_at": "scripts/deal_journeys.py",
      "locate": {
       "file": "engagement_vs_outcome.csv",
       "kind": "csv",
@@ -1471,7 +1471,7 @@
     },
     {
      "check": "stage_stall",
-     "defined_at": "scripts/deal_journeys.py:1342",
+     "defined_at": "scripts/deal_journeys.py",
      "locate": {
       "file": "stalled_open_deals.csv",
       "kind": "csv",
@@ -1491,7 +1491,7 @@
     },
     {
      "check": "long_silence",
-     "defined_at": "scripts/deal_journeys.py:1343",
+     "defined_at": "scripts/deal_journeys.py",
      "locate": {
       "file": "stalled_open_deals.csv",
       "kind": "csv",
@@ -1515,7 +1515,7 @@
     },
     {
      "check": "loops",
-     "defined_at": "scripts/deal_journeys.py:1576",
+     "defined_at": "scripts/deal_journeys.py",
      "locate": {
       "file": "deal_journeys_summary.json",
       "kind": "json",
@@ -1675,11 +1675,11 @@
     "review_actions.csv"
    ],
    "sample_data": "../../sample-data",
-   "notes": "Analysis mode only; never pass --prep (profiling, writes prep.md/prep.json/config.proposed.json instead of findings). --targets is enforced by the script outside prep. Sample inputs are the pipeline_*.csv files in the pack-level sample-data folder (two levels above the skill dir), run with --as-of 2026-11-30. Forecast-discipline outputs (cutoff_compliance.csv, category_conversion.csv, category_rule_breaks.csv, review_actions.csv and the forecast_discipline block of the summary) appear only with --call-calendar, --field-history or --actions-log; without them forecast_discipline is null, so those entries count as not run. call_trajectory.csv is always written but has rows only with --forecast-calls. Severity semantics: the json counts (open_past_close, slippage.flagged, push_reasons.without_reason, coverage.current.stale_pipeline, aging.flag, cutoff not_updated / changed_after_cutoff, stage_regressions) fire on any count above zero; the skill sets no pass mark for cutoff compliance, so treat a small count as a question, not a failure. Booleans below_goal (commit close rate under the 90% goal with 20+ deals), call_below_won and p10_above_best_case are already thresholded by the script. Without snapshots commit_quality uses each closed deal's last category and runs high. stage_regressions and aging need --stage-history (null or zero otherwise). Not mapped (no clear wiki failure mode, or no machine-readable locate): deal_risks.csv as a whole (free-text reasons mixing several causes; the specific counts above cover it), coverage gap vs own target (coverage.next.gap; no failure mode, fixed-coverage-rule is about the company's rule, which the skill does not read), stage_design.skipped_stages, by_source.concentrated, losses_by_reason.csv stands_out, hygiene duplicate/missing-field counts, the usage lens (usage block, null on the sample so unverified), and the forecast range/point estimate (informational). Per-rep bias (check over-optimistic) matches accuracy.reps items whose verdict starts with over-optimistic or under-calling (3+ completed quarters, mean bias beyond 10%, consistent direction) or reports a tracking-signal drift (calls run persistently high/low, needs 5+ quarters); it needs --forecast-calls, otherwise accuracy is null.",
+   "notes": "Analysis mode only; never pass --prep (profiling, writes prep.md/prep.json/config.proposed.json instead of findings). --targets is enforced by the script outside prep. Sample inputs are the pipeline_*.csv files in the pack-level sample-data folder (two levels above the skill dir), run with --as-of 2026-11-30. Forecast-discipline outputs (cutoff_compliance.csv, category_conversion.csv, category_rule_breaks.csv, review_actions.csv and the forecast_discipline block of the summary) appear only with --call-calendar, --field-history or --actions-log; without them forecast_discipline is null, so those entries count as not run. call_trajectory.csv is always written but has rows only with --forecast-calls. Severity semantics: the json counts (open_past_close, slippage.flagged, push_reasons.without_reason, coverage.current.stale_pipeline, aging.flag, cutoff not_updated / changed_after_cutoff, stage_regressions) fire on any count above zero; the skill sets no pass mark for cutoff compliance, so treat a small count as a question, not a failure. Booleans below_goal (commit close rate under the 90% goal with 20+ deals), call_below_won and p10_above_best_case are already thresholded by the script. Without snapshots commit_quality uses each closed deal's last category and runs high. stage_regressions and aging need --stage-history (null or zero otherwise). Not mapped (no clear wiki failure mode, or no machine-readable locate): deal_risks.csv as a whole (free-text reasons mixing several causes; the specific counts above cover it), coverage gap vs own target (coverage.next.gap; no failure mode), stage_design.skipped_stages, by_source.concentrated, losses_by_reason.csv stands_out, hygiene duplicate/missing-field counts, the usage lens (usage block, null on the sample so unverified), and the forecast range/point estimate (informational). Per-rep bias (check over-optimistic) matches accuracy.reps items whose verdict starts with over-optimistic or under-calling (3+ completed quarters, mean bias beyond 10%, consistent direction) or reports a tracking-signal drift (calls run persistently high/low, needs 5+ quarters); it needs --forecast-calls, otherwise accuracy is null. Stated coverage rule (fixed-coverage-rule, PIP-Q05): the company's rule has no input placeholder; put it in config.json as coverage_target (one multiple, applied to every segment without its own) and/or coverage_target_by_segment ({segment: multiple}); the CLI --coverage-target does the same. coverage_rule.differs lists the team and segments whose stated multiple is more than 25% (coverage_rule_tolerance) off 1 / their own week-3 conversion (1 / win rate by value without snapshots, labelled indicative); segments under segment_min_n closed deals are not assessed. Without a stated rule the coverage_rule key is absent, and assessed is null when no row could be judged, so the check did not run.",
    "crosswalk": [
     {
      "check": "open_past_close",
-     "defined_at": "scripts/pipeline_forecast.py:2297",
+     "defined_at": "scripts/pipeline_forecast.py",
      "locate": {
       "file": "pipeline_summary.json",
       "kind": "json",
@@ -1705,7 +1705,7 @@
     },
     {
      "check": "flagged",
-     "defined_at": "scripts/pipeline_forecast.py:2571",
+     "defined_at": "scripts/pipeline_forecast.py",
      "locate": {
       "file": "pipeline_summary.json",
       "kind": "json",
@@ -1729,7 +1729,7 @@
     },
     {
      "check": "without_reason",
-     "defined_at": "scripts/pipeline_forecast.py:2268",
+     "defined_at": "scripts/pipeline_forecast.py",
      "locate": {
       "file": "pipeline_summary.json",
       "kind": "json",
@@ -1753,7 +1753,7 @@
     },
     {
      "check": "stale_pipeline",
-     "defined_at": "scripts/pipeline_forecast.py:2464",
+     "defined_at": "scripts/pipeline_forecast.py",
      "locate": {
       "file": "pipeline_summary.json",
       "kind": "json",
@@ -1777,7 +1777,7 @@
     },
     {
      "check": "aging",
-     "defined_at": "scripts/pipeline_forecast.py:2533",
+     "defined_at": "scripts/pipeline_forecast.py",
      "locate": {
       "file": "pipeline_summary.json",
       "kind": "json",
@@ -1799,7 +1799,7 @@
     },
     {
      "check": "close date past",
-     "defined_at": "scripts/forecast_discipline.py:197",
+     "defined_at": "scripts/forecast_discipline.py",
      "locate": {
       "file": "category_rule_breaks.csv",
       "kind": "csv",
@@ -1827,7 +1827,7 @@
     },
     {
      "check": "no next step",
-     "defined_at": "scripts/forecast_discipline.py:194",
+     "defined_at": "scripts/forecast_discipline.py",
      "locate": {
       "file": "category_rule_breaks.csv",
       "kind": "csv",
@@ -1853,7 +1853,7 @@
     },
     {
      "check": "not_updated",
-     "defined_at": "scripts/forecast_discipline.py:133",
+     "defined_at": "scripts/forecast_discipline.py",
      "locate": {
       "file": "pipeline_summary.json",
       "kind": "json",
@@ -1878,7 +1878,7 @@
     },
     {
      "check": "changed_after_cutoff",
-     "defined_at": "scripts/forecast_discipline.py:133",
+     "defined_at": "scripts/forecast_discipline.py",
      "locate": {
       "file": "pipeline_summary.json",
       "kind": "json",
@@ -1902,7 +1902,7 @@
     },
     {
      "check": "out_of_order",
-     "defined_at": "scripts/forecast_discipline.py:182",
+     "defined_at": "scripts/forecast_discipline.py",
      "locate": {
       "file": "pipeline_summary.json",
       "kind": "json",
@@ -1926,7 +1926,7 @@
     },
     {
      "check": "carried_forward",
-     "defined_at": "scripts/forecast_discipline.py:237",
+     "defined_at": "scripts/forecast_discipline.py",
      "locate": {
       "file": "review_actions.csv",
       "kind": "csv",
@@ -1956,7 +1956,7 @@
     },
     {
      "check": "below_goal",
-     "defined_at": "scripts/pipeline_forecast.py:2638",
+     "defined_at": "scripts/pipeline_forecast.py",
      "locate": {
       "file": "pipeline_summary.json",
       "kind": "json",
@@ -1983,7 +1983,7 @@
     },
     {
      "check": "call_below_won",
-     "defined_at": "scripts/pipeline_forecast.py:1169",
+     "defined_at": "scripts/pipeline_forecast.py",
      "locate": {
       "file": "pipeline_summary.json",
       "kind": "json",
@@ -2009,7 +2009,7 @@
     },
     {
      "check": "p10_above_best_case",
-     "defined_at": "scripts/pipeline_forecast.py:2701",
+     "defined_at": "scripts/pipeline_forecast.py",
      "locate": {
       "file": "pipeline_summary.json",
       "kind": "json",
@@ -2033,7 +2033,7 @@
     },
     {
      "check": "late_moving",
-     "defined_at": "scripts/pipeline_forecast.py:1521",
+     "defined_at": "scripts/pipeline_forecast.py",
      "locate": {
       "file": "call_trajectory.csv",
       "kind": "csv",
@@ -2059,7 +2059,7 @@
     },
     {
      "check": "seller_activity_stages",
-     "defined_at": "scripts/pipeline_forecast.py:2986",
+     "defined_at": "scripts/pipeline_forecast.py",
      "locate": {
       "file": "pipeline_summary.json",
       "kind": "json",
@@ -2084,7 +2084,7 @@
     },
     {
      "check": "stage_regressions",
-     "defined_at": "scripts/pipeline_forecast.py:2302",
+     "defined_at": "scripts/pipeline_forecast.py",
      "locate": {
       "file": "pipeline_summary.json",
       "kind": "json",
@@ -2108,7 +2108,7 @@
     },
     {
      "check": "over-optimistic",
-     "defined_at": "scripts/pipeline_forecast.py:1383",
+     "defined_at": "scripts/pipeline_forecast.py",
      "locate": {
       "file": "pipeline_summary.json",
       "kind": "json_list",
@@ -2137,6 +2137,29 @@
       "FCS-Q04",
       "CAD-Q05",
       "FCS-Q09"
+     ]
+    },
+    {
+     "check": "coverage_rule",
+     "defined_at": "scripts/pipeline_forecast.py",
+     "locate": {
+      "file": "pipeline_summary.json",
+      "kind": "json",
+      "path": "coverage_rule.differs"
+     },
+     "ran": {
+      "file": "pipeline_summary.json",
+      "kind": "json",
+      "path": "coverage_rule.assessed"
+     },
+     "failure_modes": [
+      "fixed-coverage-rule"
+     ],
+     "metrics": [
+      "pipeline-coverage"
+     ],
+     "questions": [
+      "PIP-Q05"
      ]
     }
    ]
@@ -2225,7 +2248,7 @@
    "crosswalk": [
     {
      "check": "WL-LRQ-0",
-     "defined_at": "scripts/win_loss.py:1045",
+     "defined_at": "scripts/win_loss.py",
      "locate": {
       "file": "win_loss_summary.json",
       "kind": "json_list",
@@ -2247,7 +2270,7 @@
     },
     {
      "check": "WL-LRQ-1",
-     "defined_at": "scripts/win_loss.py:1071",
+     "defined_at": "scripts/win_loss.py",
      "locate": {
       "file": "win_loss_summary.json",
       "kind": "json_list",
@@ -2275,7 +2298,7 @@
     },
     {
      "check": "WL-LRQ-2",
-     "defined_at": "scripts/win_loss.py:1080",
+     "defined_at": "scripts/win_loss.py",
      "locate": {
       "file": "win_loss_summary.json",
       "kind": "json_list",
@@ -2301,7 +2324,7 @@
     },
     {
      "check": "WL-LRQ-3",
-     "defined_at": "scripts/win_loss.py:1089",
+     "defined_at": "scripts/win_loss.py",
      "locate": {
       "file": "win_loss_summary.json",
       "kind": "json_list",
@@ -2331,7 +2354,7 @@
     },
     {
      "check": "WL-LRQ-4",
-     "defined_at": "scripts/win_loss.py:1097",
+     "defined_at": "scripts/win_loss.py",
      "locate": {
       "file": "win_loss_summary.json",
       "kind": "json_list",
@@ -2357,7 +2380,7 @@
     },
     {
      "check": "WL-LRQ-5",
-     "defined_at": "scripts/win_loss.py:1123",
+     "defined_at": "scripts/win_loss.py",
      "locate": {
       "file": "win_loss_summary.json",
       "kind": "json_list",
@@ -2384,7 +2407,7 @@
     },
     {
      "check": "WL-LRQ-6",
-     "defined_at": "scripts/win_loss.py:1139",
+     "defined_at": "scripts/win_loss.py",
      "locate": {
       "file": "win_loss_summary.json",
       "kind": "json_list",
@@ -2410,7 +2433,7 @@
     },
     {
      "check": "WL-LRQ-7",
-     "defined_at": "scripts/win_loss.py:1106",
+     "defined_at": "scripts/win_loss.py",
      "locate": {
       "file": "win_loss_summary.json",
       "kind": "json_list",
@@ -2437,7 +2460,7 @@
     },
     {
      "check": "WL-BC-1",
-     "defined_at": "scripts/win_loss.py:1429",
+     "defined_at": "scripts/win_loss.py",
      "locate": {
       "file": "win_loss_summary.json",
       "kind": "json_list",
@@ -2464,7 +2487,7 @@
     },
     {
      "check": "WL-BC-2",
-     "defined_at": "scripts/win_loss.py:1418",
+     "defined_at": "scripts/win_loss.py",
      "locate": {
       "file": "win_loss_summary.json",
       "kind": "json_list",
@@ -2491,7 +2514,7 @@
     },
     {
      "check": "WL-BC-3",
-     "defined_at": "scripts/win_loss.py:1460",
+     "defined_at": "scripts/win_loss.py",
      "locate": {
       "file": "win_loss_summary.json",
       "kind": "json_list",
@@ -2515,7 +2538,7 @@
     },
     {
      "check": "WL-CMP-1",
-     "defined_at": "scripts/win_loss.py:1229",
+     "defined_at": "scripts/win_loss.py",
      "locate": {
       "file": "win_loss_summary.json",
       "kind": "json_list",
@@ -2542,7 +2565,7 @@
     },
     {
      "check": "WL-CMP-2",
-     "defined_at": "scripts/win_loss.py:1242",
+     "defined_at": "scripts/win_loss.py",
      "locate": {
       "file": "win_loss_summary.json",
       "kind": "json_list",
@@ -2570,7 +2593,7 @@
     },
     {
      "check": "WL-INT-1",
-     "defined_at": "scripts/win_loss.py:1540",
+     "defined_at": "scripts/win_loss.py",
      "locate": {
       "file": "win_loss_summary.json",
       "kind": "json_list",
@@ -2598,7 +2621,7 @@
     },
     {
      "check": "WL-INT-2",
-     "defined_at": "scripts/win_loss.py:1554",
+     "defined_at": "scripts/win_loss.py",
      "locate": {
       "file": "win_loss_summary.json",
       "kind": "json_list",
@@ -2693,22 +2716,45 @@
      ],
      "what": "approval policy and settings (tiers, approver ranks, column and stage mappings, standard uplift)",
      "skill_folder_only": true
+    },
+    {
+     "key": "deal_events",
+     "flag": "--deal-events",
+     "required": false,
+     "files": [
+      "deal_events.csv",
+      "deal_events.xlsx"
+     ],
+     "what": "deal_id, event, date, optional stage and segment: security review requested and completed, contract sent, redlines, signed; enables security reviews found late and contract cycle time"
+    },
+    {
+     "key": "quotes",
+     "flag": "--quotes",
+     "required": false,
+     "files": [
+      "quotes.csv",
+      "quotes.xlsx",
+      "quote_history.csv"
+     ],
+     "what": "quote history: deal_id, stage, created, discount_pct, optional quote_id and quote_total; enables early discounting (stage of the first discount)"
     }
    ],
-   "command": "python3 {skill_dir}/scripts/deal_check.py --deals {deals} --price-book {price_book} [--invoices {invoices}] [--amendments {amendments}] [--policy {policy}] [--as-of {as_of}] --out {out}",
+   "command": "python3 {skill_dir}/scripts/deal_check.py --deals {deals} --price-book {price_book} [--invoices {invoices}] [--amendments {amendments}] [--policy {policy}] [--deal-events {deal_events}] [--quotes {quotes}] [--as-of {as_of}] --out {out}",
    "outputs": [
     "report.md",
     "deal_checks.csv",
     "realization.csv",
     "reconciliation_exceptions.csv",
-    "deal_desk_summary.json"
+    "deal_desk_summary.json",
+    "procurement_deals.csv",
+    "early_discounts.csv"
    ],
    "sample_data": "scripts/fixtures",
-   "notes": "Analysis mode only: never pass --prep (proposes a config, analyses nothing). Read-only; writes only into --out. reconciliation_exceptions.csv is written only when --invoices is given and reconciliation is assessed; otherwise deal_desk_summary.json has reconciliation null and reconciliation_not_assessed set, so the reconciliation checks did not run. rule_counts.under_approved, approver_unrecognised and nonstandard_unapproved are null when the deals have no approver column (not assessed). Under 30 won deals the summary sets indicative_only true. Every exception is 'possible' until finance confirms: reconciliation rows carry label 'possible leakage', 'possible timing difference' or 'possible overbilling (customer risk)'; 'not assessed: usage billed in arrears' rows (check 'usage billed in arrears') are not findings and are excluded from the mapping. The 'no invoice' / 'late billing start' entry includes timing-difference rows (first invoice late but within the window). Reconciliation check names are built per contract year ('year 1 underbilled', ...); the mapping lists years 1-10. deal_checks.csv carries per-deal issues as joined message text (no codes), so per-check location uses deal_desk_summary.json rule_counts. Checks not mapped (no clear wiki match or informational): no_reason_code, non_standard_terms (presence only), line_discounts, multi_year, payment_terms, term_range, effective_discount_tier, no_discount_expiry, uplift_below_standard, approver_unrecognised, discounts.quarter_end, discounts.bunching, repeat_exceptions, rep_outliers. Sample data: scripts/fixtures holds small test fixtures (book.csv with monthly_deals.csv and monthly_invoices.csv, or approver_text.csv); templates/ holds header-only input files. Verified by a run on synthetic data and on the fixtures: all mapped json paths and the csv check/label columns appeared as described.",
+   "notes": "Analysis mode only: never pass --prep (proposes a config, analyses nothing). Read-only; writes only into --out. reconciliation_exceptions.csv is written only when --invoices is given and reconciliation is assessed; otherwise deal_desk_summary.json has reconciliation null and reconciliation_not_assessed set, so the reconciliation checks did not run. rule_counts.under_approved, approver_unrecognised and nonstandard_unapproved are null when the deals have no approver column (not assessed). Under 30 won deals the summary sets indicative_only true. Every exception is 'possible' until finance confirms: reconciliation rows carry label 'possible leakage', 'possible timing difference' or 'possible overbilling (customer risk)'; 'not assessed: usage billed in arrears' rows (check 'usage billed in arrears') are not findings and are excluded from the mapping. The 'no invoice' / 'late billing start' entry includes timing-difference rows (first invoice late but within the window). Reconciliation check names are built per contract year ('year 1 underbilled', ...); the mapping lists years 1-10. deal_checks.csv carries per-deal issues as joined message text (no codes), so per-check location uses deal_desk_summary.json rule_counts. Checks not mapped (no clear wiki match or informational): no_reason_code, non_standard_terms (presence only), line_discounts, multi_year, payment_terms, term_range, effective_discount_tier, no_discount_expiry, uplift_below_standard, approver_unrecognised, discounts.quarter_end, discounts.bunching, repeat_exceptions, rep_outliers. Sample data: scripts/fixtures holds small test fixtures (book.csv with monthly_deals.csv and monthly_invoices.csv, or approver_text.csv); templates/ holds header-only input files. Verified by a run on synthetic data and on the fixtures: all mapped json paths and the csv check/label columns appeared as described. Deal process (deal_process.py, run by deal_check.py): early_discounting needs --quotes and security_review needs --deal-events; without them the early_discounting and procurement keys are absent, so those checks did not run. early_discounting.early lists deals whose first discount over 5% came at a stage before negotiation (early_stages in the policy, else stage words); it ran when early_discounts.csv judged at least one deal and no row says 'not assessed' (stages it couldn't place: name them in early_stages). The win-rate gap between early and later discounting is correlational. procurement.security_review.late lists reviews first asked for at a late stage (late_stages) or 30 days or less before close; late_rate.ci_low is null when no review could be judged (no close date and not a late stage), so the check did not run. Not mapped: contract cycle time and redline rounds, quote_integrity, approval_turnaround (no failure mode settled by them alone). A deal_events file without deal_id, event and date columns stops the whole deal-desk run with an error (a quotes file without its columns does not): if <data>/deal_events.csv is some other export, move or rename it.",
    "crosswalk": [
     {
      "check": "under_approved",
-     "defined_at": "scripts/deal_check.py:1888",
+     "defined_at": "scripts/deal_check.py",
      "locate": {
       "file": "deal_desk_summary.json",
       "kind": "json",
@@ -2734,7 +2780,7 @@
     },
     {
      "check": "nonstandard_unapproved",
-     "defined_at": "scripts/deal_check.py:1898",
+     "defined_at": "scripts/deal_check.py",
      "locate": {
       "file": "deal_desk_summary.json",
       "kind": "json",
@@ -2760,7 +2806,7 @@
     },
     {
      "check": "approved_after_close",
-     "defined_at": "scripts/deal_check.py:1900",
+     "defined_at": "scripts/deal_check.py",
      "locate": {
       "file": "deal_desk_summary.json",
       "kind": "json",
@@ -2783,7 +2829,7 @@
     },
     {
      "check": "custom_lines",
-     "defined_at": "scripts/deal_check.py:1899",
+     "defined_at": "scripts/deal_check.py",
      "locate": {
       "file": "deal_desk_summary.json",
       "kind": "json",
@@ -2805,7 +2851,7 @@
     },
     {
      "check": "price_errors",
-     "defined_at": "scripts/deal_check.py:1891",
+     "defined_at": "scripts/deal_check.py",
      "locate": {
       "file": "deal_desk_summary.json",
       "kind": "json",
@@ -2826,7 +2872,7 @@
     },
     {
      "check": "uplift not applied",
-     "defined_at": "scripts/deal_check.py:1752",
+     "defined_at": "scripts/deal_check.py",
      "locate": {
       "file": "reconciliation_exceptions.csv",
       "kind": "csv",
@@ -2852,7 +2898,7 @@
     },
     {
      "check": "no invoice",
-     "defined_at": "scripts/deal_check.py:1593",
+     "defined_at": "scripts/deal_check.py",
      "locate": {
       "file": "reconciliation_exceptions.csv",
       "kind": "csv",
@@ -2882,7 +2928,7 @@
     },
     {
      "check": "underbilled",
-     "defined_at": "scripts/deal_check.py:1760",
+     "defined_at": "scripts/deal_check.py",
      "locate": {
       "file": "reconciliation_exceptions.csv",
       "kind": "csv",
@@ -2936,7 +2982,7 @@
     },
     {
      "check": "possible double billing",
-     "defined_at": "scripts/deal_check.py:1573",
+     "defined_at": "scripts/deal_check.py",
      "locate": {
       "file": "reconciliation_exceptions.csv",
       "kind": "csv",
@@ -2972,6 +3018,58 @@
       "BIL-Q01",
       "BIL-Q10",
       "CPQ-Q09"
+     ]
+    },
+    {
+     "check": "early_discounting",
+     "defined_at": "scripts/deal_process.py",
+     "locate": {
+      "file": "deal_desk_summary.json",
+      "kind": "json",
+      "path": "early_discounting.early"
+     },
+     "ran": {
+      "file": "early_discounts.csv",
+      "kind": "csv",
+      "match": {
+       "early": [
+        "yes",
+        "no"
+       ]
+      }
+     },
+     "failure_modes": [
+      "early-discounting"
+     ],
+     "metrics": [
+      "average-discount-by-band",
+      "opportunity-win-rate"
+     ],
+     "questions": [
+      "SAL-Q03"
+     ]
+    },
+    {
+     "check": "security_review",
+     "defined_at": "scripts/deal_process.py",
+     "locate": {
+      "file": "deal_desk_summary.json",
+      "kind": "json",
+      "path": "procurement.security_review.late"
+     },
+     "ran": {
+      "file": "deal_desk_summary.json",
+      "kind": "json",
+      "path": "procurement.security_review.late_rate.ci_low"
+     },
+     "failure_modes": [
+      "security-review-found-late"
+     ],
+     "metrics": [
+      "security-review-cycle-time"
+     ],
+     "questions": [
+      "PSC-Q03"
      ]
     }
    ]
@@ -3025,7 +3123,7 @@
    "crosswalk": [
     {
      "check": "no_discount_limit",
-     "defined_at": "scripts/lib/hygiene.ts:117",
+     "defined_at": "scripts/lib/hygiene.ts",
      "locate": {
       "file": "catalogue_check.json",
       "kind": "json",
@@ -3047,7 +3145,7 @@
     },
     {
      "check": "tier_over_limit",
-     "defined_at": "scripts/lib/hygiene.ts:113",
+     "defined_at": "scripts/lib/hygiene.ts",
      "locate": {
       "file": "catalogue_check.json",
       "kind": "json",
@@ -3070,7 +3168,7 @@
     },
     {
      "check": "no_list_price",
-     "defined_at": "scripts/lib/hygiene.ts:39",
+     "defined_at": "scripts/lib/hygiene.ts",
      "locate": {
       "file": "catalogue_check.json",
       "kind": "json",
@@ -3167,7 +3265,7 @@
     },
     {
      "check": "deleted_values",
-     "defined_at": "scripts/lib/fields.ts:120",
+     "defined_at": "scripts/lib/fields.ts",
      "locate": {
       "file": "fields.json",
       "kind": "json",
@@ -3292,7 +3390,7 @@
    "crosswalk": [
     {
      "check": "Not chased",
-     "defined_at": "scripts/billing_collections.py:893",
+     "defined_at": "scripts/billing_collections.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3310,7 +3408,7 @@
     },
     {
      "check": "No owner",
-     "defined_at": "scripts/billing_collections.py:897",
+     "defined_at": "scripts/billing_collections.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3328,7 +3426,7 @@
     },
     {
      "check": "DSO above median",
-     "defined_at": "scripts/billing_collections.py:1775",
+     "defined_at": "scripts/billing_collections.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3352,7 +3450,7 @@
     },
     {
      "check": "Unbilled usage",
-     "defined_at": "scripts/billing_collections.py:1194",
+     "defined_at": "scripts/billing_collections.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3381,7 +3479,7 @@
     },
     {
      "check": "Usage terms missing",
-     "defined_at": "scripts/billing_collections.py:1816",
+     "defined_at": "scripts/billing_collections.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3401,7 +3499,7 @@
     },
     {
      "check": "Commitment used up",
-     "defined_at": "scripts/billing_collections.py:1284",
+     "defined_at": "scripts/billing_collections.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3430,7 +3528,7 @@
     },
     {
      "check": "Schedule underbilled",
-     "defined_at": "scripts/billing_collections.py:1401",
+     "defined_at": "scripts/billing_collections.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3461,7 +3559,7 @@
     },
     {
      "check": "Possible double billing",
-     "defined_at": "scripts/billing_collections.py:1803",
+     "defined_at": "scripts/billing_collections.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3479,7 +3577,7 @@
     },
     {
      "check": "Won, not invoiced",
-     "defined_at": "scripts/billing_collections.py:1491",
+     "defined_at": "scripts/billing_collections.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3610,7 +3708,7 @@
    "crosswalk": [
     {
      "check": "won_without_provisioning",
-     "defined_at": "scripts/onboarding_support.py:787",
+     "defined_at": "scripts/onboarding_support.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3636,7 +3734,7 @@
     },
     {
      "check": "provisioned_late",
-     "defined_at": "scripts/onboarding_support.py:756",
+     "defined_at": "scripts/onboarding_support.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3661,7 +3759,7 @@
     },
     {
      "check": "metering_not_confirmed",
-     "defined_at": "scripts/onboarding_support.py:766",
+     "defined_at": "scripts/onboarding_support.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3682,7 +3780,7 @@
     },
     {
      "check": "kickoff_before_access",
-     "defined_at": "scripts/onboarding_support.py:773",
+     "defined_at": "scripts/onboarding_support.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3703,7 +3801,7 @@
     },
     {
      "check": "no_success_criteria",
-     "defined_at": "scripts/onboarding_support.py:875",
+     "defined_at": "scripts/onboarding_support.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3726,7 +3824,7 @@
     },
     {
      "check": "first_value_overdue",
-     "defined_at": "scripts/onboarding_support.py:895",
+     "defined_at": "scripts/onboarding_support.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3755,7 +3853,7 @@
     },
     {
      "check": "onboarding_past_target",
-     "defined_at": "scripts/onboarding_support.py:911",
+     "defined_at": "scripts/onboarding_support.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3779,7 +3877,7 @@
     },
     {
      "check": "no_handoff_record",
-     "defined_at": "scripts/onboarding_support.py:962",
+     "defined_at": "scripts/onboarding_support.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3807,7 +3905,7 @@
     },
     {
      "check": "csm_not_before_close",
-     "defined_at": "scripts/onboarding_support.py:994",
+     "defined_at": "scripts/onboarding_support.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3830,7 +3928,7 @@
     },
     {
      "check": "sla_below_goal",
-     "defined_at": "scripts/onboarding_support.py:1199",
+     "defined_at": "scripts/onboarding_support.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3862,7 +3960,7 @@
     },
     {
      "check": "ticket_share_over_revenue",
-     "defined_at": "scripts/onboarding_support.py:1205",
+     "defined_at": "scripts/onboarding_support.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3886,7 +3984,7 @@
     },
     {
      "check": "top_tier_not_faster",
-     "defined_at": "scripts/onboarding_support.py:1215",
+     "defined_at": "scripts/onboarding_support.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -3910,7 +4008,7 @@
     },
     {
      "check": "tickets_without_account",
-     "defined_at": "scripts/onboarding_support.py:1239",
+     "defined_at": "scripts/onboarding_support.py",
      "locate": {
       "file": "findings.csv",
       "kind": "csv",
@@ -4062,7 +4160,7 @@
    "crosswalk": [
     {
      "check": "missed_notice_windows",
-     "defined_at": "scripts/renewals.py:3524",
+     "defined_at": "scripts/renewals.py",
      "locate": {
       "file": "renewals_summary.json",
       "kind": "json",
@@ -4084,7 +4182,7 @@
     },
     {
      "check": "No renewal opportunity",
-     "defined_at": "scripts/renewals.py:3046",
+     "defined_at": "scripts/renewals.py",
      "locate": {
       "file": "renewal_opportunities.csv",
       "kind": "csv",
@@ -4114,7 +4212,7 @@
     },
     {
      "check": "not_created_at_close",
-     "defined_at": "scripts/renewals.py:3127",
+     "defined_at": "scripts/renewals.py",
      "locate": {
       "file": "renewals_summary.json",
       "kind": "json",
@@ -4137,7 +4235,7 @@
     },
     {
      "check": "No owner role",
-     "defined_at": "scripts/renewals.py:3095",
+     "defined_at": "scripts/renewals.py",
      "locate": {
       "file": "expansion_ownership.csv",
       "kind": "csv",
@@ -4167,7 +4265,7 @@
     },
     {
      "check": "Commitment used up",
-     "defined_at": "scripts/renewals.py:1327",
+     "defined_at": "scripts/renewals.py",
      "locate": {
       "file": "usage_burn.csv",
       "kind": "csv",
@@ -4196,7 +4294,7 @@
     },
     {
      "check": "Over cap",
-     "defined_at": "scripts/renewals.py:1182",
+     "defined_at": "scripts/renewals.py",
      "locate": {
       "file": "uplift.csv",
       "kind": "csv",
@@ -4216,7 +4314,7 @@
     },
     {
      "check": "Below escalator",
-     "defined_at": "scripts/renewals.py:1177",
+     "defined_at": "scripts/renewals.py",
      "locate": {
       "file": "uplift.csv",
       "kind": "csv",
@@ -4238,7 +4336,7 @@
     },
     {
      "check": "conflicts",
-     "defined_at": "scripts/renewals.py:3553",
+     "defined_at": "scripts/renewals.py",
      "locate": {
       "file": "renewals_summary.json",
       "kind": "json",
@@ -4255,7 +4353,7 @@
     },
     {
      "check": "predicts nothing",
-     "defined_at": "scripts/renewals.py:2832",
+     "defined_at": "scripts/renewals.py",
      "locate": {
       "file": "renewals_summary.json",
       "kind": "json",
@@ -4280,7 +4378,7 @@
     },
     {
      "check": "champion_flags",
-     "defined_at": "scripts/renewals.py:3545",
+     "defined_at": "scripts/renewals.py",
      "locate": {
       "file": "renewals_summary.json",
       "kind": "json",
@@ -4381,11 +4479,11 @@
     "territories_summary.json"
    ],
    "sample_data": null,
-   "notes": "Read-only; moves.csv is a proposal file, never apply it to a CRM. Do not run --prep as the audit step. No sample data in the skill folder: the pack-level sample-data has territory_accounts.csv, territory_reps.csv and territory_history.csv (the skill's own end-to-end test runs them with --target 30000000). The target has no input placeholder: pass it as \"target\" in config.json (the CLI --target flag does the same); without it capacity.gap and capacity.quota_shortfall are absent, so those checks did not run. Without --reps there is no quota, ramp or capacity; without --history segment_options.csv metrics_separating is blank and the segmentation check did not run. Without a last_activity_date column on accounts, idle_owned_accounts says not assessed (no owned key). idle > 0 fires on any idle account; read idle_owned_accounts.rate for severity. Without --segment-by the run is the explorer plus a provisional balance on size_band; every move is provisional until the user confirms the segmentation. Peer groups under 10 reps are indicative only (balance_scorecard.csv peer_group_indicative). House accounts are excluded from the in_band check by the house_account column. account-hierarchy-missing mapping for duplicate_domains follows DMO-Q10 (duplicates are listed under that failure mode); parent_not_in_file counts parent IDs that point to no account in the file. Segmentation (segments-dont-predict-deals, ICP-Q02) is left unmapped: segment_options.csv metrics_separating is 0 both when a cut was tested and separated nothing and when it could not be tested (coverage 0, too few records), and no exact-match column tells the two apart; read the win_rate/deal_size/cycle/retention cells ('no clear difference' vs 'not assessed') or segments.primary_basis == 'convention' by hand. capacity.quota_shortfall (quotas under 0.8x the target) is left unmapped: it is not the same as quota set without a capacity check. The capacity gap here is quota x attainment x linear ramp; the quota-capacity skill measures productivity, ramp and attrition and is the one to quote for the plan when both ran (both map to quota-without-capacity on PLN-Q01/ICP-Q11; the totals differ on purpose). With --accounts only (verified, exit 0): capacity status is not assessed (no capacity.gap key), idle not assessed, balance_scorecard.csv still has in_band. Left unmapped (no clean failure mode): balance_scorecard.csv pipeline_coverage 'low' (metric pipeline-coverage, per-rep book), concentrated books, capacity.quota_to_ote_outside (metric quota-to-ote-ratio), moves.csv off-segment review rows and roll-up moves (subsidiaries split from the parent's rep), rules_of_engagement unowned_companies and leaving_reps, data.duplicate_ids, segments.named_tier_needed, capacity attrition 0 (no attrition assumed is a 0 value, not reachable with the json locate). config.json collides by name with the quota-capacity skill's config; keep a per-skill config file (feeding the other skill's config does not error, it is silently mostly ignored). defined_at line numbers were read from the current file and may drift if the script is edited.",
+   "notes": "Read-only; moves.csv is a proposal file, never apply it to a CRM. Do not run --prep as the audit step. No sample data in the skill folder: the pack-level sample-data has territory_accounts.csv, territory_reps.csv and territory_history.csv (the skill's own end-to-end test runs them with --target 30000000). The target has no input placeholder: pass it as \"target\" in config.json (the CLI --target flag does the same); without it capacity.gap and capacity.quota_shortfall are absent, so those checks did not run. Without --reps there is no quota, ramp or capacity; without --history segment_options.csv metrics_separating is blank and the segmentation check did not run. Without a last_activity_date column on accounts, idle_owned_accounts says not assessed (no owned key). idle > 0 fires on any idle account; read idle_owned_accounts.rate for severity. Without --segment-by the run is the explorer plus a provisional balance on size_band; every move is provisional until the user confirms the segmentation. Peer groups under 10 reps are indicative only (balance_scorecard.csv peer_group_indicative). House accounts are excluded from the in_band check by the house_account column. account-hierarchy-missing mapping for duplicate_domains follows DMO-Q10 (duplicates are listed under that failure mode); parent_not_in_file counts parent IDs that point to no account in the file. Segmentation (segments-dont-predict-deals, ICP-Q02) reads segments.separation.applied: the applied segmentation (--segment-by, default size_band) on all accounts. status 'tested_none_separate' is the finding (tested on the history and no outcome measure separates); 'separates' is a clean run; 'not_tested' (no history, no column, fewer than 2 groups big enough) leaves measures_tested null, so the check did not run. metrics_separating alone is 0 in both cases; per option, separation_status / measures_tested / separation_note and the segment_options.csv 'separation' column tell them apart. capacity.quota_shortfall (quotas under 0.8x the target) is left unmapped: it is not the same as quota set without a capacity check. The capacity gap here is quota x attainment x linear ramp; the quota-capacity skill measures productivity, ramp and attrition and is the one to quote for the plan when both ran (both map to quota-without-capacity on PLN-Q01/ICP-Q11; the totals differ on purpose). With --accounts only (verified, exit 0): capacity status is not assessed (no capacity.gap key), idle not assessed, balance_scorecard.csv still has in_band. Left unmapped (no clean failure mode): balance_scorecard.csv pipeline_coverage 'low' (metric pipeline-coverage, per-rep book), concentrated books, capacity.quota_to_ote_outside (metric quota-to-ote-ratio), moves.csv off-segment review rows and roll-up moves (subsidiaries split from the parent's rep), rules_of_engagement unowned_companies and leaving_reps, data.duplicate_ids, segments.named_tier_needed, capacity attrition 0 (no attrition assumed is a 0 value, not reachable with the json locate). config.json collides by name with the quota-capacity skill's config; keep a per-skill config file (feeding the other skill's config does not error, it is silently mostly ignored). defined_at line numbers were read from the current file and may drift if the script is edited.",
    "crosswalk": [
     {
      "check": "in_band",
-     "defined_at": "scripts/territories.py:1847",
+     "defined_at": "scripts/territories.py",
      "locate": {
       "file": "balance_scorecard.csv",
       "kind": "csv",
@@ -4417,7 +4515,7 @@
     },
     {
      "check": "gap",
-     "defined_at": "scripts/territories.py:1372",
+     "defined_at": "scripts/territories.py",
      "locate": {
       "file": "territories_summary.json",
       "kind": "json",
@@ -4441,7 +4539,7 @@
     },
     {
      "check": "idle",
-     "defined_at": "scripts/territories.py:1249",
+     "defined_at": "scripts/territories.py",
      "locate": {
       "file": "territories_summary.json",
       "kind": "json",
@@ -4465,7 +4563,7 @@
     },
     {
      "check": "parent_not_in_file",
-     "defined_at": "scripts/territories.py:493",
+     "defined_at": "scripts/territories.py",
      "locate": {
       "file": "territories_summary.json",
       "kind": "json",
@@ -4486,7 +4584,7 @@
     },
     {
      "check": "duplicate_domains",
-     "defined_at": "scripts/territories.py:461",
+     "defined_at": "scripts/territories.py",
      "locate": {
       "file": "territories_summary.json",
       "kind": "json",
@@ -4509,7 +4607,7 @@
     },
     {
      "check": "missing segment value",
-     "defined_at": "scripts/territories.py:1873",
+     "defined_at": "scripts/territories.py",
      "locate": {
       "file": "moves.csv",
       "kind": "csv",
@@ -4523,6 +4621,30 @@
      "metrics": [],
      "questions": [
       "ICP-Q01"
+     ]
+    },
+    {
+     "check": "tested_none_separate",
+     "defined_at": "scripts/territories.py",
+     "locate": {
+      "file": "territories_summary.json",
+      "kind": "json",
+      "path": "segments.separation.applied.status",
+      "equals": "tested_none_separate"
+     },
+     "ran": {
+      "file": "territories_summary.json",
+      "kind": "json",
+      "path": "segments.separation.applied.measures_tested"
+     },
+     "failure_modes": [
+      "segments-dont-predict-deals"
+     ],
+     "metrics": [
+      "deal-profile-by-segment"
+     ],
+     "questions": [
+      "ICP-Q02"
      ]
     }
    ]
@@ -4612,7 +4734,7 @@
    "crosswalk": [
     {
      "check": "QC-CAP-1",
-     "defined_at": "scripts/quota_capacity.py:1468",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "quota_capacity_summary.json",
       "kind": "json",
@@ -4637,7 +4759,7 @@
     },
     {
      "check": "QC-QUO-3",
-     "defined_at": "scripts/quota_capacity.py:1501",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "quota_capacity_summary.json",
       "kind": "json",
@@ -4662,7 +4784,7 @@
     },
     {
      "check": "QC-QUO-1",
-     "defined_at": "scripts/quota_capacity.py:1482",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "quota_capacity_summary.json",
       "kind": "json_list",
@@ -4686,7 +4808,7 @@
     },
     {
      "check": "QC-QUO-2",
-     "defined_at": "scripts/quota_capacity.py:1492",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "quota_capacity_summary.json",
       "kind": "json_list",
@@ -4713,7 +4835,7 @@
     },
     {
      "check": "QC-ATT-1",
-     "defined_at": "scripts/quota_capacity.py:1527",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "quota_capacity_summary.json",
       "kind": "json_list",
@@ -4740,7 +4862,7 @@
     },
     {
      "check": "QC-RAMP-1",
-     "defined_at": "scripts/quota_capacity.py:1511",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "quota_capacity_summary.json",
       "kind": "json_list",
@@ -4767,7 +4889,7 @@
     },
     {
      "check": "QC-ATR-1",
-     "defined_at": "scripts/quota_capacity.py:1554",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "quota_capacity_summary.json",
       "kind": "json_list",
@@ -4794,7 +4916,7 @@
     },
     {
      "check": "QC-SEA-1",
-     "defined_at": "scripts/quota_capacity.py:1566",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "quota_capacity_summary.json",
       "kind": "json_list",
@@ -4818,7 +4940,7 @@
     },
     {
      "check": "QC-PAY-1",
-     "defined_at": "scripts/quota_capacity.py:1581",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "quota_capacity_summary.json",
       "kind": "json_list",
@@ -4845,7 +4967,7 @@
     },
     {
      "check": "QC-SPIFF-1",
-     "defined_at": "scripts/quota_capacity.py:1634",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "quota_capacity_summary.json",
       "kind": "json_list",
@@ -4869,7 +4991,7 @@
     },
     {
      "check": "QC-SPIFF-2",
-     "defined_at": "scripts/quota_capacity.py:1640",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "quota_capacity_summary.json",
       "kind": "json_list",
@@ -4893,7 +5015,7 @@
     },
     {
      "check": "QC-SPIFF-3",
-     "defined_at": "scripts/quota_capacity.py:1646",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "quota_capacity_summary.json",
       "kind": "json_list",
@@ -4917,7 +5039,7 @@
     },
     {
      "check": "QC-POT-1",
-     "defined_at": "scripts/quota_capacity.py:1604",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "quota_capacity_summary.json",
       "kind": "json_list",
@@ -4943,7 +5065,7 @@
     },
     {
      "check": "QC-COMP-double_credit_measured",
-     "defined_at": "scripts/quota_capacity.py:1651",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "quota_capacity_summary.json",
       "kind": "json_list",
@@ -4967,7 +5089,7 @@
     },
     {
      "check": "credit:auto_renewal",
-     "defined_at": "scripts/quota_capacity.py:1111",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "comp_audit.csv",
       "kind": "csv",
@@ -4997,7 +5119,7 @@
     },
     {
      "check": "credit:step_up",
-     "defined_at": "scripts/quota_capacity.py:1112",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "comp_audit.csv",
       "kind": "csv",
@@ -5026,7 +5148,7 @@
     },
     {
      "check": "credit:renewal_basis",
-     "defined_at": "scripts/quota_capacity.py:1113",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "comp_audit.csv",
       "kind": "csv",
@@ -5057,7 +5179,7 @@
     },
     {
      "check": "credit:self_serve",
-     "defined_at": "scripts/quota_capacity.py:1114",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "comp_audit.csv",
       "kind": "csv",
@@ -5086,7 +5208,7 @@
     },
     {
      "check": "accelerators",
-     "defined_at": "scripts/quota_capacity.py:1191",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "comp_audit.csv",
       "kind": "csv",
@@ -5116,7 +5238,7 @@
     },
     {
      "check": "deal_cap",
-     "defined_at": "scripts/quota_capacity.py:1199",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "comp_audit.csv",
       "kind": "csv",
@@ -5138,7 +5260,7 @@
     },
     {
      "check": "clawback",
-     "defined_at": "scripts/quota_capacity.py:1204",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "comp_audit.csv",
       "kind": "csv",
@@ -5168,7 +5290,7 @@
     },
     {
      "check": "quota_measure",
-     "defined_at": "scripts/quota_capacity.py:1216",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "comp_audit.csv",
       "kind": "csv",
@@ -5192,7 +5314,7 @@
     },
     {
      "check": "retention_measure",
-     "defined_at": "scripts/quota_capacity.py:1220",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "comp_audit.csv",
       "kind": "csv",
@@ -5215,7 +5337,7 @@
     },
     {
      "check": "double_credit",
-     "defined_at": "scripts/quota_capacity.py:1226",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "comp_audit.csv",
       "kind": "csv",
@@ -5237,7 +5359,7 @@
     },
     {
      "check": "double_credit_measured",
-     "defined_at": "scripts/quota_capacity.py:1229",
+     "defined_at": "scripts/quota_capacity.py",
      "locate": {
       "file": "comp_audit.csv",
       "kind": "csv",
@@ -5440,7 +5562,7 @@
    "crosswalk": [
     {
      "check": "duplicate_account",
-     "defined_at": "scripts/data_audit.py:1298",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5465,7 +5587,7 @@
     },
     {
      "check": "account_hierarchy",
-     "defined_at": "scripts/data_audit.py:1182",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5490,7 +5612,7 @@
     },
     {
      "check": "past_close_date",
-     "defined_at": "scripts/data_audit.py:1633",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5512,7 +5634,7 @@
     },
     {
      "check": "stale_deal",
-     "defined_at": "scripts/data_audit.py:1683",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5533,7 +5655,7 @@
     },
     {
      "check": "repeat_pushes",
-     "defined_at": "scripts/data_audit.py:1692",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5554,7 +5676,7 @@
     },
     {
      "check": "required_field_blank",
-     "defined_at": "scripts/data_audit.py:1520",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5578,7 +5700,7 @@
     },
     {
      "check": "no_next_step",
-     "defined_at": "scripts/data_audit.py:1613",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5600,7 +5722,7 @@
     },
     {
      "check": "zero_amount",
-     "defined_at": "scripts/data_audit.py:1623",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5622,7 +5744,7 @@
     },
     {
      "check": "single_threaded",
-     "defined_at": "scripts/data_audit.py:1720",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5642,7 +5764,7 @@
     },
     {
      "check": "lost_without_reason",
-     "defined_at": "scripts/data_audit.py:1401",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5669,7 +5791,7 @@
     },
     {
      "check": "stage_design",
-     "defined_at": "scripts/data_audit.py:2006",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5690,7 +5812,7 @@
     },
     {
      "check": "stage_requirements",
-     "defined_at": "scripts/data_audit.py:2403",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5716,7 +5838,7 @@
     },
     {
      "check": "stage_requirements",
-     "defined_at": "scripts/data_audit.py:2386",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5744,7 +5866,7 @@
     },
     {
      "check": "stage_requirements",
-     "defined_at": "scripts/data_audit.py:2399",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5768,7 +5890,7 @@
     },
     {
      "check": "undocumented_field",
-     "defined_at": "scripts/data_audit.py:2138",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5794,7 +5916,7 @@
     },
     {
      "check": "duplicate_meaning_field",
-     "defined_at": "scripts/data_audit.py:2169",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5818,7 +5940,7 @@
     },
     {
      "check": "field_ownership",
-     "defined_at": "scripts/data_audit.py:2096",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5837,7 +5959,7 @@
     },
     {
      "check": "unused_field",
-     "defined_at": "scripts/data_audit.py:2083",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5855,7 +5977,7 @@
     },
     {
      "check": "picklist_sprawl",
-     "defined_at": "scripts/data_audit.py:1956",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5874,7 +5996,7 @@
     },
     {
      "check": "untested_automation_change",
-     "defined_at": "scripts/data_audit.py:2244",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5895,7 +6017,7 @@
     },
     {
      "check": "automation_failure",
-     "defined_at": "scripts/data_audit.py:2321",
+     "defined_at": "scripts/data_audit.py",
      "locate": {
       "file": "issues.csv",
       "kind": "csv",
@@ -5987,7 +6109,7 @@
    "crosswalk": [
     {
      "check": "Update",
-     "defined_at": "scripts/call_notes.py:47",
+     "defined_at": "scripts/call_notes.py",
      "locate": {
       "file": "recommendations.csv",
       "kind": "csv",
@@ -6099,7 +6221,7 @@
    "crosswalk": [
     {
      "check": "FALSE",
-     "defined_at": "scripts/check_claims.py:1314",
+     "defined_at": "scripts/check_claims.py",
      "locate": {
       "file": "claim_results.csv",
       "kind": "csv",
@@ -6124,7 +6246,7 @@
     },
     {
      "check": "PARTIAL",
-     "defined_at": "scripts/check_claims.py:1203",
+     "defined_at": "scripts/check_claims.py",
      "locate": {
       "file": "claim_results.csv",
       "kind": "csv",
@@ -6150,7 +6272,7 @@
     },
     {
      "check": "conflicts",
-     "defined_at": "scripts/check_claims.py:1496",
+     "defined_at": "scripts/check_claims.py",
      "locate": {
       "file": "claim_check_summary.json",
       "kind": "json",
@@ -6174,7 +6296,7 @@
     },
     {
      "check": "undefined",
-     "defined_at": "scripts/check_claims.py:1465",
+     "defined_at": "scripts/check_claims.py",
      "locate": {
       "file": "claim_check_summary.json",
       "kind": "json",
@@ -6226,28 +6348,12 @@
    "reason": "Who owns an AI workflow, its review rule and its change control are decisions and documents, not rows in an export; the lead-lifecycle AI SDR comparison measures output, not ownership."
   },
   {
-   "failure_mode": "early-discounting",
-   "reason": "When a discount was first offered needs discount values by stage or call notes over time; the deal-desk checks read approvals and final prices, not the stage at which the discount appeared."
-  },
-  {
-   "failure_mode": "fixed-coverage-rule",
-   "reason": "The coverage rule is the company's own policy; the pipeline skill computes coverage but doesn't read the rule it is held to."
-  },
-  {
    "failure_mode": "revops-as-ticket-queue",
    "reason": "The RevOps mandate and where the team's time goes are found in charters and interviews, not in CRM or billing exports."
   },
   {
    "failure_mode": "rpo-read-as-forecast",
    "reason": "Whether finance reads RPO as the revenue forecast is a planning practice; billing-collections lists RPO inputs but can't see how they are used."
-  },
-  {
-   "failure_mode": "security-review-found-late",
-   "reason": "No skill reads security or vendor review dates against deal stage, so when the review was found is an interview question."
-  },
-  {
-   "failure_mode": "segments-dont-predict-deals",
-   "reason": "The territories segmentation check reports 0 separating metrics both when nothing separated and when the cut couldn't be tested, so it can't settle this; ask, and test segment cuts by hand."
   }
  ]
 }

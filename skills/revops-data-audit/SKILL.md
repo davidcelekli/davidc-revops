@@ -126,8 +126,9 @@ when it is given.
      matched and how. Same-domain accounts in different countries are flagged as hierarchy gaps, not
      duplicates; check the survivor choice and the reason in each group.
    - Stale deals: if staleness came from last modified, automation edits can hide stale deals.
-     Say so. "Aged" compares each open deal's age with twice the median won cycle
-     (`won_deal_age` in the summary), so stale deals can't inflate their own threshold. The 75th
+     Say so. "Aged" compares each open deal's age with twice the median won cycle of every won
+     deal in the file, no window (`won_deal_age` in the summary; the pipeline forecast's median uses
+     4 quarters, so quote the window with the number), so stale deals can't inflate their own threshold. The 75th
      percentile of won deals is a time-in-stage rule: it runs only with a stage history export.
    - Required fields: a placeholder such as TBD, n/a or "unknown" counts as blank. Read the
      "Required fields by stage" table to find the stage where fields are skipped.

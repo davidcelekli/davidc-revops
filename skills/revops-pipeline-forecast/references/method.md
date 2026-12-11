@@ -272,6 +272,26 @@ gap              = target coverage x (target - won so far) - open pipeline
 - 3x appears as a reference only [vendor rule of thumb]. Tunguz argues for at least 5x
   [practitioner]. Neither enters the arithmetic.
 
+### Stated coverage rule (optional)
+
+`--coverage-target 3`, or `coverage_target` and `coverage_target_by_segment` in the config, records the
+multiple the company holds pipeline to. None of these keys is in the defaults, so without them the
+summary has no `coverage_rule` key and the report no section.
+
+- Rows: the team (`all`, when `coverage_target` is set) and each segment in the data that a rule
+  applies to: its own `coverage_target_by_segment` value, else `coverage_target`. Holding every segment
+  to one multiple is the wiki failure mode fixed-coverage-rule.
+- Implied multiple: the team uses target coverage above. A segment uses 1 / its own week-3 conversion
+  (the same snapshot per quarter, pipeline and bookings of that segment) and, without snapshots,
+  1 / its used win rate by value, labelled indicative: the wiki's pipeline-coverage page lists 1 / win
+  rate as a pitfall because it leaves out slipped deals. Kellogg [practitioner] via the wiki.
+- Under `segment_min_n` closed deals (10) a segment is "not assessed". `assessed` is null when no row
+  could be judged, so an audit reading it can tell "checked, in line" from "not checked".
+- Flag: stated / implied - 1 beyond ±25% (`coverage_rule_tolerance` [pack default]). `differs` lists
+  those rows; above the implied multiple the plan is padded (or the pipeline needs cleaning), below
+  it the plan is short (wiki failure-modes/fixed-coverage-rule.md).
+- Config segments not found in the data are listed in `segments_not_found`.
+
 ## By source and by segment
 
 Needs a `source` column (and a `segment` column for the segment rows); without it, "not assessed".

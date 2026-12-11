@@ -10,7 +10,7 @@ Read-only. Every figure below names its rule; attribution models describe influe
   - Definition: An opportunity's sourced-by value (who created the demand) is set at creation and not changed later; a change after creation moves pipeline credit between teams.
   - Evidence: opportunity_id O-2001; status won; change SDR -> Marketing on 2026-04-11 15:20:00 by mops.admin (source_history.csv row 2)
   - Evidence: opportunity_id O-2002; status open; change AE -> Partner on 2026-09-15 14:02:00 by partner.ops (source_history.csv row 3)
-- **[high] CAC payback by segment: CAC payback (months) = S&M lagged one quarter / (new-customer ARR x gross margin) x 12** 17.0 months (28 new customers, $291,400 new ARR, $322,001 S&M) (threshold: under 12 months; source: Bessemer 'Scaling to $100 million' (2021) [practitioner])
+- **[high] CAC payback (new-customer ARR) by segment: CAC payback (new-customer ARR, months) = S&M lagged one quarter / (new-customer ARR x gross margin) x 12** 17.0 months (28 new customers, $291,400 new ARR, $322,001 S&M) (threshold: under 12 months; source: Bessemer 'Scaling to $100 million' (2021) [practitioner])
   - Definition: Trailing four complete quarters; S&M carries the segment in the spend file; gross-profit basis.
   - Evidence: spend_window 2025-07 to 2026-06; period 2025-10-01 to 2026-09-30
 - **[medium] Pipeline credit recorded once: sourced-by blank at creation, set later** 1 opportunities (threshold: 0; source: wiki reasoning (sourced-by set at creation) [unsourced in the wiki])
@@ -183,9 +183,9 @@ Score check (thirds at 52 and 68): low 17.5% (18 of 103; 95% CI 11.3-25.9%), mid
 - Stock-based compensation: excluded.
 - Benchmarks, by population: private B2B SaaS median 8% of ARR on marketing (SaaS Capital, 2026, 1,000+ companies; ARR basis); large enterprises 7.7% of revenue (Gartner via MarTech, 2025, mostly $1B+ revenue, all industries: not a software benchmark); public filings report S&M on revenue (Atlassian 24%, Datadog 28%, HubSpot 44%). Read the ratio with growth and payback, not alone.
 
-## CAC and CAC payback
+## CAC and CAC payback (new-customer ARR)
 
-New customers = accounts whose first won opportunity is new business. S&M is lagged 3 months. Blended CAC = S&M / new customers. CAC ratio = S&M / new-customer ARR. Payback = S&M / (new-customer ARR x gross margin) x 12, gross margin 78%.
+New customers = accounts whose first won opportunity is new business. S&M is lagged 3 months. Blended CAC = S&M / new customers. CAC ratio = S&M / new-customer ARR. Payback = S&M / (new-customer ARR x gross margin) x 12, gross margin 78%. This is the version on new-customer ARR; wiki metrics/cac-payback-period.md also lists the public-company one (prior-period S&M / (net new ARR x gross margin) x 12), which the revops-dashboards board metrics show as CAC payback (net new ARR). The two give different months for the same company.
 
 | Scope | New customers | New ARR | S&M (lagged) | Blended CAC | CAC ratio | Payback (months) | Status |
 |---|---|---|---|---|---|---|---|

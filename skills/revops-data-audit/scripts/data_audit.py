@@ -1706,7 +1706,8 @@ class Audit:
             if short:
                 self.notes.append(f"Fewer than {self.cfg['min_won_for_age']} won deals in the stage history for "
                                   f"{', '.join(short)}, so time in those stages wasn't compared with won deals.")
-        self.won_age = {"basis": "median won cycle (created to close)", "multiple": self.cfg["won_cycle_multiple"],
+        # every won deal in the file, no window (pipeline-forecast and deal-journeys use 4 full quarters): said so
+        self.won_age = {"basis": "median won cycle (created to close) over every won deal in the file, no window", "multiple": self.cfg["won_cycle_multiple"],
                         "median_days": won_med, "days": won_lim, "won_deals": won_n,
                         "stage_percentile": self.cfg["won_stage_percentile"], "stage_history": hist,
                         "stage_days": {s: v[0] for s, v in sorted(stage_p.items())}}
@@ -1731,7 +1732,7 @@ class Audit:
                 if won_lim is not None and cr and (self.as_of - cr).days > won_lim:
                     why.append(f"aged: open {(self.as_of - cr).days} days, over "
                                f"{self.cfg['won_cycle_multiple']:g}x the median won cycle ({won_med:g} days, "
-                               f"{won_n} won deals)")
+                               f"{won_n} won deals: every won deal in the file, no window)")
                 if why:
                     self.add(o.get("id"), "opportunity", "stale_deal", "medium", self.amt(o), o.get("owner"),
                              "; ".join(why))

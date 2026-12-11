@@ -81,7 +81,8 @@ class EndToEnd(unittest.TestCase):
     def test_segment_options_end_with_rates_by_group(self):
         with open(os.path.join(self.out, "segment_options.csv"), newline="") as fh:
             head = next(csv.reader(fh))
-        self.assertEqual(head[-2:], ["win_rate_by_group", "retention_by_group"])
+        # the rates by group, then the separation status appended after them (test_separation_status)
+        self.assertEqual(head[-3:], ["win_rate_by_group", "retention_by_group", "separation"])
         rows = read_csv(os.path.join(self.out, "segment_options.csv"))
         cells = [r["win_rate_by_group"] for r in rows if r["win_rate"].startswith(("separates", "no clear"))]
         self.assertTrue(cells)

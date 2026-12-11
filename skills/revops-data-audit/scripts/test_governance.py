@@ -73,8 +73,10 @@ def fixture(d):
 # sha256 of each output file from the audit as it was before the governance checks (2026-12-11), on fixture()
 PINNED = {
     "archive_proposals.csv": "8778995bed6e3978d5c2ce9fc00eb270e50b97ffd642a0eda19f77fb226fdb37",
-    # re-pinned 2026-12-11: won_cycle_multiple / won_stage_percentile config and the won_deal_age basis
-    "audit_summary.json": "16a20660dc63001ed9651a9b96ff7ff5e4906a4647d89abb2f4a74ef1a008920",
+    # re-pinned 2026-12-11: won_cycle_multiple / won_stage_percentile config and the won_deal_age basis; again
+    # for consistency check D3 (the basis now says "over every won deal in the file, no window"; wording only:
+    # with the old basis string the new output hashes to the previous pin 16a20660...)
+    "audit_summary.json": "7cff86069296790f14778263973b06490b6ca618c852a70afd7cb7f3c8d62df5",
     "data_dictionary_draft.csv": "e5f7fbaaa8aa58bdf3de6a44756b5c43444fa24622a20db4268fe3b9ac046753",
     "fix_plan.csv": "0ec269363591696f18d73edcdbdd0c3ac65be561d9f8486f8844f80058ed3d9b",
     "issues.csv": "2ef5443ba77470e2ba9f3c4c7e4fbabf48811f9f52a20a5cbd5d10589384129c",

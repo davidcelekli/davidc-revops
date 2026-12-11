@@ -548,7 +548,11 @@ class BoardMetrics(Base):
         self.assertEqual(r["Magic number"]["value"], "0.75")
         self.assertIn("prior", r["Magic number"]["formula"])
         # CAC payback = 120 / (90 x 0.80) x 12 = 20 months
-        self.assertEqual(r["CAC payback"]["value"], "20.0 months")
+        self.assertEqual(r["CAC payback (net new ARR)"]["value"], "20.0 months")
+        # the label names the revenue term: wiki metrics/cac-payback-period.md lists versions on new MRR,
+        # new-customer ARR (revops-marketing-performance's) and net new ARR, and says to state which is used
+        self.assertIn("net new ARR", r["CAC payback (net new ARR)"]["formula"])
+        self.assertIn("cac-payback-period", r["CAC payback (net new ARR)"]["formula"])
         # burn multiple = 300 / 90 = 3.33x
         self.assertEqual(r["Burn multiple"]["value"], "3.33x")
         # Rule of 40 = ARR growth 1340/1000 - 1 = 34% + FCF margin -960/1160 = -82.8% -> -48.8%
@@ -562,7 +566,7 @@ class BoardMetrics(Base):
         m = self.model(self.files(q4_new="-10"))
         r = self.by_metric(m)
         self.assertIn("not defined", r["Burn multiple"]["value"])
-        self.assertIn("not defined", r["CAC payback"]["value"])
+        self.assertIn("not defined", r["CAC payback (net new ARR)"]["value"])
 
     def test_bridge_only_still_gives_net_new_arr(self):
         w = self.files()

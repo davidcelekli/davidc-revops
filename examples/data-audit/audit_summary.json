@@ -716,7 +716,7 @@
     }
   ],
   "won_deal_age": {
-    "basis": "median won cycle (created to close)",
+    "basis": "median won cycle (created to close) over every won deal in the file, no window",
     "multiple": 2.0,
     "median_days": 329.5,
     "days": 659.0,

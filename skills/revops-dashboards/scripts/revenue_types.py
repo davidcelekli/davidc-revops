@@ -570,8 +570,11 @@ BOARD_FORMULAS = {
     "SaaS quick ratio": ("(new + expansion) ÷ (contraction + churn)", "the period"),
     "Magic number": ("net new ARR ÷ S&M expense of the prior period (ARR version; S&M lagged one period)",
                      "the period, S&M from the one before"),
-    "CAC payback": ("prior-period S&M ÷ (net new ARR × gross margin) × 12, in months (public-company version, "
-                    "on net new ARR)", "the period, S&M from the one before"),
+    # the label names the revenue term: revops-marketing-performance's CAC payback is on new-customer ARR
+    "CAC payback (net new ARR)": ("prior-period S&M ÷ (net new ARR × gross margin) × 12, in months (public-company "
+                                  "version, on net new ARR; wiki metrics/cac-payback-period.md also lists a "
+                                  "new-customer ARR version, which gives different months)",
+                                  "the period, S&M from the one before"),
     "Burn multiple": ("net burn ÷ net new ARR, same period; not defined when net new ARR is zero or negative",
                       "the period"),
     "Rule of 40": ("ARR growth % + free cash flow margin %, both over the same trailing 12 months (FCF variant; "
@@ -649,7 +652,7 @@ def prepare_board(w, model, base, cache, spec):
         val = "not defined (net new ARR is zero or negative)"
     else:
         val = fmt.format_value(sm_prev / (nn * gm / 100) * 12, "0.0") + " months"
-    add("CAC payback", val, (miss or f"S&M {prev}; gross margin {sel}") if w.get("finance")
+    add("CAC payback (net new ARR)", val, (miss or f"S&M {prev}; gross margin {sel}") if w.get("finance")
         else "needs a finance file (S&M and gross margin)")
     burn = f.get("burn")
     miss = need(f"net burn for {sel}", burn)

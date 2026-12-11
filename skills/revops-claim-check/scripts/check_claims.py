@@ -1055,7 +1055,17 @@ DEFINITIONS = [
     {"name": "burn multiple", "window": None, "aliases": [],
      "formula": "net burn / net new ARR, same period; not defined when net new ARR is zero or negative"},
     {"name": "cac payback", "window": None, "aliases": ["cac payback period", "cac payback months"],
-     "formula": "prior-period S&M / (net new ARR in the period x gross margin) x 12, in months"},
+     "qualifiers": ["net new arr", "net new"],
+     "formula": "prior-period S&M / (net new ARR in the period x gross margin) x 12, in months (the net new ARR "
+                "version; wiki metrics/cac-payback-period.md also lists one on new-customer ARR, as "
+                "revops-marketing-performance reports it, which gives different months)"},
+    # a version picked by the label's revenue term in brackets, e.g. "CAC payback (new-customer ARR)"; never by the
+    # bare name, so plain "CAC payback" keeps the net new ARR default above
+    {"name": "cac payback (new-customer arr)", "variant_of": "cac payback", "window": None, "aliases": [],
+     "qualifiers": ["new customer arr", "new customer", "new customers"],
+     "formula": "S&M lagged one quarter / (new-customer ARR x gross margin) x 12, in months (the new-customer ARR "
+                "version, as revops-marketing-performance reports it; wiki metrics/cac-payback-period.md also lists "
+                "the net new ARR one, which gives different months)"},
     {"name": "rule of 40", "window": None, "aliases": ["rule of 40 score", "rule-of-40"],
      "formula": "ARR growth % + free cash flow margin %, both over the same trailing 12 months"},
     {"name": "saas quick ratio", "window": None, "aliases": ["quick ratio"],
@@ -1108,6 +1118,11 @@ WINDOW_WORDS = re.compile(r"^(?:quarterly|monthly|annual|annualised|annualized|t
                           r"twelve months| year)?|q[1-4])\s+")
 
 
+def qualifier_key(text):
+    """A bracketed qualifier ("new-customer ARR", "net-new arr") reduced for matching."""
+    return re.sub(r"\s+", " ", re.sub(r"[-_]", " ", str(text or "").lower())).strip()
+
+
 def metric_key(name):
     """A metric name as written in a file, deck or claim ("nrr_pct", "NRR %", "Net Revenue Retention (NRR)"),
     reduced to the form the definitions use."""
@@ -1131,6 +1146,7 @@ class Definitions:
 
     def __init__(self, user=None):
         self.by = {}
+        self.variants = {}   # base metric key -> {qualifier: definition}
         self.defs = []
         for d in DEFINITIONS:
             self._add(dict(d))
@@ -1138,18 +1154,35 @@ class Definitions:
             known = self.find(d["name"]) or next((self.find(a) for a in d.get("aliases") or [] if self.find(a)), None)
             if known:
                 known.update({k: v for k, v in d.items() if k not in ("name", "aliases")})
-                for a in [d["name"]] + list(d.get("aliases") or []):
+                for a in [] if known.get("variant_of") else [d["name"]] + list(d.get("aliases") or []):
                     self.by[metric_key(a)] = known
             else:
                 self._add(dict(d))
 
     def _add(self, d):
         self.defs.append(d)
+        base = d.get("variant_of")
+        if base:   # reached only through its base name plus a bracketed qualifier, never by name alone
+            for q in d.get("qualifiers") or []:
+                self.variants.setdefault(metric_key(base), {})[qualifier_key(q)] = d
+            return
         for a in [d["name"]] + list(d.get("aliases") or []):
             self.by[metric_key(a)] = d
+        for q in d.get("qualifiers") or []:
+            self.variants.setdefault(metric_key(d["name"]), {})[qualifier_key(q)] = d
+
+    def variant(self, metric, d):
+        """The version a bracketed qualifier names ("CAC payback (new-customer ARR)"), else d."""
+        if not d:
+            return d
+        vs = self.variants.get(metric_key(d["name"])) or {}
+        for q in re.findall(r"\(([^)]*)\)", str(metric or "")):
+            if qualifier_key(q) in vs:
+                return vs[qualifier_key(q)]
+        return d
 
     def find(self, metric):
-        return self.by.get(metric_key(metric))
+        return self.variant(metric, self.by.get(metric_key(metric)))
 
     def lookup(self, metric):
         """(definition, is_target) for a claim's metric: 'NRR target' is the target of NRR."""
@@ -1158,12 +1191,12 @@ class Definitions:
         base = TARGET_WORDS.sub("", m)
         for k in (m, base, WINDOW_WORDS.sub("", base)):
             if k in self.by:
-                return self.by[k], (target and k != m)
+                return self.variant(metric, self.by[k]), (target and k != m)
         whole = metric_key(re.sub(r"\s*\(.*\)\s*$", "", str(metric or "")))
         paren = re.search(r"\(([^)]*)\)", str(metric or ""))
         for k in (whole, metric_key(paren.group(1)) if paren else ""):
             if k and k in self.by:
-                return self.by[k], target
+                return self.variant(metric, self.by[k]), target
         return None, False
 
     def group(self, metric):
