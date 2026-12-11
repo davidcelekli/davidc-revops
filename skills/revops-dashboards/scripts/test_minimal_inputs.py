@@ -20,10 +20,10 @@ RUNS = {
                   ["--deals", "deals.csv", "--price-book", "price_book.csv", "--as-of", "2026-11-30"]),
     "territories": ("revops-territories/scripts/territories.py",
                     ["--accounts", "territory_accounts.csv", "--reps", "territory_reps.csv", "--as-of", "2026-12-01"]),
-    "pipeline": ("revops-pipeline-forecast/scripts/pipeline_forecast.py",
+    "pipeline": ("revops-pipeline-health-forecast/scripts/pipeline_forecast.py",
                  ["--opportunities", "pipeline_opportunities.csv", "--targets", "pipeline_targets.csv",
                   "--as-of", "2026-11-30"]),
-    "data-audit": ("revops-data-audit/scripts/data_audit.py",
+    "data-audit": ("revops-crm-data-audit/scripts/data_audit.py",
                    ["--opportunities", "crm_opportunities.csv", "--as-of", "2026-11-30"]),
 }
 

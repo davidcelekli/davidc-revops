@@ -11,7 +11,7 @@ Writes ONLY skills/revops-win-loss/sample-data/:
   config.json         the stage order
 
 The world: fiscal years start in January; the run is as of 2026-12-15, so the window is 2025-Q4 to 2026-Q3 (the
-four full quarters before 2026-Q4), the same window revops-pipeline-forecast uses. 2025-Q4 is a light quarter
+four full quarters before 2026-Q4), the same window revops-pipeline-health-forecast uses. 2025-Q4 is a light quarter
 (24 losses); the three 2026 quarters each have 70+ losses. Stages: Discovery, Qualified, Proposal, Negotiation.
 
 Planted findings, so the skill has something real to find:

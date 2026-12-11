@@ -9,7 +9,7 @@ battlecard list, and writes one output folder. Never network. Standard library o
         [--interviews interviews.csv] [--battlecards battlecards.csv] [--config config.json]
         [--as-of YYYY-MM-DD] [--currency USD] [--prep] --out win-loss-report/
 
-The win rate is revops-pipeline-forecast's, rule for rule: the same status words, exclusions, no-decision test,
+The win rate is revops-pipeline-health-forecast's, rule for rule: the same status words, exclusions, no-decision test,
 history window (the last 4 full fiscal quarters before the as-of quarter), narrow and broad rates, the broad rate
 used by default, and Wilson intervals. On the same export and as-of date both skills report the same number.
 
@@ -36,9 +36,9 @@ import revops_labels as rl  # noqa: E402
 # ---------------------------------------------------------------- config
 
 DEFAULTS = {
-    # --- the win-rate definition: revops-pipeline-forecast's defaults, kept identical on purpose
+    # --- the win-rate definition: revops-pipeline-health-forecast's defaults, kept identical on purpose
     "fiscal_year_start_month": 1,
-    "history_quarters": 4,            # [pack default, shared with revops-pipeline-forecast] the window
+    "history_quarters": 4,            # [pack default, shared with revops-pipeline-health-forecast] the window
     "win_rate_basis": "broad",        # [pack default, shared] broad counts no-decisions (Kellogg)
     "small_sample_n": 30,             # [pack default, shared] rates on fewer deals are marked small sample
     "alpha": 0.05,                    # [pack default, shared] two-proportion tests
@@ -62,7 +62,7 @@ DEFAULTS = {
     "min_quality_losses": 30,         # [pack default] losses needed before the "no no-decision reason" and
                                       # "single reason only" checks speak
     # --- competitors
-    "competitor_min_n": 10,           # [pack default, as revops-pipeline-forecast's source_min_n] rate shown at 10+
+    "competitor_min_n": 10,           # [pack default, as revops-pipeline-health-forecast's source_min_n] rate shown at 10+
     "report_min_closed": 100,         # [vendor: Gong's win/loss report needs 100 closed deals]
     "competitor_fill_ratio": 2.0,     # [pack default] lost-with-competitor share / won-with-competitor share
     "fill_min_n": 10,                 # [pack default] won and lost deals needed for the fill check
@@ -143,7 +143,7 @@ def check_config(cfg):
 
 ALIASES = {
     "opportunities": {
-        # the first group is revops-pipeline-forecast's own alias list, so a file reads the same in both skills
+        # the first group is revops-pipeline-health-forecast's own alias list, so a file reads the same in both skills
         "id": ["opportunity_id", "opp_id", "deal_id", "opportunity", "id"],
         "account": ["account", "account_name", "company"],
         "owner": ["owner", "opportunity_owner", "rep", "sales_rep"],
@@ -161,7 +161,7 @@ ALIASES = {
         "committed_amount": ["committed_amount", "commit_amount", "committed_arr", "minimum_commitment",
                              "committed_value"],
         "competitor": ["competitor", "competitor_name", "primary_competitor", "lost_to", "lost_to_competitor"],
-        # read only to decide the file's day/month order, as revops-pipeline-forecast does from all seven
+        # read only to decide the file's day/month order, as revops-pipeline-health-forecast does from all seven
         "original_close_date": ["original_close_date", "first_close_date"],
         "next_step_date": ["next_step_date", "next_step_due"],
         "last_activity": ["last_activity_date", "last_activity", "last_activity_at"],
@@ -254,7 +254,7 @@ def read_table(path, kind):
     return rows, set(chosen), [h for h in head if h not in used], enc_used
 
 
-# ----- dates and amounts: revops-pipeline-forecast's parsers, so both skills read a file the same way
+# ----- dates and amounts: revops-pipeline-health-forecast's parsers, so both skills read a file the same way
 
 NUMERIC_DATE = re.compile(r"^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$")
 TEXT_FORMATS = ("%b %d, %Y", "%B %d, %Y", "%d %b %Y", "%d %B %Y", "%b %d %Y", "%B %d %Y", "%d-%b-%Y",
@@ -348,7 +348,7 @@ def norm_currency(v):
     return v if CODE.fullmatch(v) else None
 
 
-# ----- statuses: revops-pipeline-forecast's rules, word for word
+# ----- statuses: revops-pipeline-health-forecast's rules, word for word
 
 NO_DECISION = re.compile(r"no[\s_-]*decision", re.I)
 WON = re.compile(r"(?<!not )\bwon\b(?!['\u2019]t)")
@@ -430,7 +430,7 @@ def pricing_kind(v):
         "seat" if t else None
 
 
-# ---------------------------------------------------------------- fiscal quarters (as revops-pipeline-forecast)
+# ---------------------------------------------------------------- fiscal quarters (as revops-pipeline-health-forecast)
 
 def add_months(d, n):
     y, m0 = divmod(d.month - 1 + n, 12)
@@ -487,7 +487,7 @@ def amt(d):
 
 
 def win_rates(closed, cfg, nd_known, value_ok=True):
-    """revops-pipeline-forecast's win_rates: narrow, broad, the one used, by count and value, with n and a 95%
+    """revops-pipeline-health-forecast's win_rates: narrow, broad, the one used, by count and value, with n and a 95%
     Wilson interval. value_ok False (mixed currencies) leaves the value rates out."""
     won = [d for d in closed if d["status"] == "won"]
     lost = [d for d in closed if d["status"] == "lost" and not d["no_decision"]]
@@ -680,16 +680,16 @@ def ci_txt(low, high):
 
 DEF_WIN = ("won / (won + lost + no-decision) by count for deals closed in the window (broad); narrow leaves "
            "no-decisions out. Duplicate, junk and unqualified records are left out. Same rule as "
-           "revops-pipeline-forecast.")
+           "revops-pipeline-health-forecast.")
 SRC_WIN = ("wiki metrics/opportunity-win-rate.md (Kellogg narrow vs broad, practitioner; Dreamdata keep no-decision "
            "in lost, vendor; GitLab exclusion stages, company); window and basis [pack default, shared with "
-           "revops-pipeline-forecast]")
+           "revops-pipeline-health-forecast]")
 
 
 # ---------------------------------------------------------------- analysis
 
 OPP_DATES = ("created", "close_date", "original_close_date", "next_step_date", "last_activity", "stage_entered",
-             "next_meeting")   # revops-pipeline-forecast's: one day/month order for the file, from all of them
+             "next_meeting")   # revops-pipeline-health-forecast's: one day/month order for the file, from all of them
 
 
 def load_deals(rows, cols, cfg, notes):
@@ -749,7 +749,7 @@ def load_history(rows, cfg):
 
 
 def infer_stage_order(hist):
-    """As revops-pipeline-forecast: stages ordered by how often each is entered strictly before the others."""
+    """As revops-pipeline-health-forecast: stages ordered by how often each is entered strictly before the others."""
     stages, before = set(), Counter()
     for entries in hist.values():
         first = {}
@@ -826,7 +826,7 @@ def analyse(a, cfg, as_of_arg):
         inputs["stage_history"] = {"file": os.path.basename(a.stage_history), "rows": len(hrows), "not_matched": hun}
     hist = load_history(hrows, cfg) if hrows else {}
 
-    # ----- as-of: --as-of, else the latest date in the data (revops-pipeline-forecast's rule)
+    # ----- as-of: --as-of, else the latest date in the data (revops-pipeline-health-forecast's rule)
     if as_of_arg:
         as_of = to_date(as_of_arg)
         if not as_of:
@@ -1012,7 +1012,7 @@ def analyse(a, cfg, as_of_arg):
     status_quo = [d["id"] for d in lost_w if d["primary"] == "No decision" and not d["no_decision"]]
     if status_quo:
         notes.append(f"{len(status_quo)} losses carry a no-decision reason without the words \"no decision\" "
-                     f"(e.g. status quo): like revops-pipeline-forecast, the win rate counts them as ordinary "
+                     f"(e.g. status quo): like revops-pipeline-health-forecast, the win rate counts them as ordinary "
                      f"losses, not no-decisions. Rename the reason to \"No decision - ...\" to count them as "
                      "no-decisions.")
     if own_values:
@@ -1593,7 +1593,7 @@ def report(R, cfg):
          f"Window: deals closed {R['window'][0].isoformat()} to {R['window'][1].isoformat()} "
          f"({', '.join(x[0] for x in R['quarters'])}; the {cfg['history_quarters']} full fiscal quarters before "
          f"{R['cur_label']}). Fiscal years are named for the calendar year they end in.", "",
-         "Win rate definition (the same as revops-pipeline-forecast): " + DEF_WIN, ""]
+         "Win rate definition (the same as revops-pipeline-health-forecast): " + DEF_WIN, ""]
     L += ["## Findings", ""]
     if not R["findings"]:
         L.append("None.")
@@ -1853,7 +1853,7 @@ def prep(a, cfg):
         lines.append("Loss reasons read as: " + "; ".join(f"{v} -> {c}" for v, c in list(mapping.items())[:20]) + ".")
         if any(c == "No decision" and not NO_DECISION.search(v) for v, c in mapping.items()):
             confirm.append("some reasons read as no decision without the words 'no decision' (e.g. status quo): "
-                           "the win rate counts them as ordinary losses, as revops-pipeline-forecast does. Rename "
+                           "the win rate counts them as ordinary losses, as revops-pipeline-health-forecast does. Rename "
                            "them in the CRM if they are no-decisions.")
     comps = Counter()
     for r in rows:

@@ -4,7 +4,7 @@ Agent skills for revenue operations work in B2B SaaS. Each one reads exports a c
 has (CSV or XLSX), runs transparent checks, and hands back a report with the reasons behind
 every number and a short list of recommendations. They are read-only: nothing is written to a
 CRM, quoting tool or billing system.
-The one exception is `revops-call-notes`, which can write the changes a user approved to
+The one exception is `revops-call-notes-to-crm`, which can write the changes a user approved to
 Salesforce, HubSpot or a CSV import file, only with `--execute` and after writing a rollback file.
 
 **[Read the RevOps wiki on davidcelekli.com/wiki →](https://davidcelekli.com/wiki/)** The skills take their
@@ -17,15 +17,15 @@ engine against it. [More on the wiki below](#the-revops-wiki).
 | [`revops-icp-scoring`](skills/revops-icp-scoring/SKILL.md) | Who are our best customers, and which prospects look like them? | ready |
 | [`revops-deal-desk`](skills/revops-deal-desk/SKILL.md) | Are deals priced and approved by the rules, where is margin leaking, does billing match bookings? | ready |
 | [`revops-territories`](skills/revops-territories/SKILL.md) | Which segmentation fits, are territories balanced, what's the smallest fair set of moves? | ready |
-| [`revops-pipeline-forecast`](skills/revops-pipeline-forecast/SKILL.md) | Is there enough real pipeline, which deals are at risk, and what will close? | ready |
-| [`revops-data-audit`](skills/revops-data-audit/SKILL.md) | How trustworthy is the CRM, and what fixes come first? | ready |
+| [`revops-pipeline-health-forecast`](skills/revops-pipeline-health-forecast/SKILL.md) | Is there enough real pipeline, which deals are at risk, and what will close? | ready |
+| [`revops-crm-data-audit`](skills/revops-crm-data-audit/SKILL.md) | How trustworthy is the CRM, and what fixes come first? | ready |
 | [`revops-dashboards`](skills/revops-dashboards/SKILL.md) | How do we show it: KPIs against target and the charts that explain them, as one readable page? | ready |
 | [`revops-cpq`](skills/revops-cpq/SKILL.md) | What does this quote cost, does any discount need approval, and can we produce and sign the order form? | ready |
-| [`revops-doc-extract`](skills/revops-doc-extract/SKILL.md) | What does the signed paper actually say: prices, term, renewal, notice and payment terms, with page citations? | ready |
-| [`revops-call-notes`](skills/revops-call-notes/SKILL.md) | What did the call change: which CRM fields are missing or out of date, each with the sentence it came from? | ready |
+| [`revops-contract-extract`](skills/revops-contract-extract/SKILL.md) | What does the signed paper actually say: prices, term, renewal, notice and payment terms, with page citations? | ready |
+| [`revops-call-notes-to-crm`](skills/revops-call-notes-to-crm/SKILL.md) | What did the call change: which CRM fields are missing or out of date, each with the sentence it came from? | ready |
 | [`revops-renewals`](skills/revops-renewals/SKILL.md) | Which renewals and notice deadlines are coming, where is uplift owed or capped, which accounts are at risk, how is retention trending? | ready |
-| [`revops-deal-journeys`](skills/revops-deal-journeys/SKILL.md) | How do deals really move: where they stall or die, conversion by deal type, and how contacts, touchpoints and gaps between them relate to winning? | ready |
-| [`revops-claim-check`](skills/revops-claim-check/SKILL.md) | Is every number in this QBR or board deck true, and can we build one where every number traces to the data? | ready |
+| [`revops-stage-conversion`](skills/revops-stage-conversion/SKILL.md) | How do deals really move: where they stall or die, conversion by deal type, and how contacts, touchpoints and gaps between them relate to winning? | ready |
+| [`revops-board-deck-check`](skills/revops-board-deck-check/SKILL.md) | Is every number in this QBR or board deck true, and can we build one where every number traces to the data? | ready |
 | [`revops-lead-lifecycle`](skills/revops-lead-lifecycle/SKILL.md) | How fast are leads answered in business hours, which are unassigned or misrouted, and do MQLs get accepted and handed off? | ready |
 | [`revops-quota-capacity`](skills/revops-quota-capacity/SKILL.md) | Can the team we have (and plan to hire) deliver the target, are quotas fair, and does the comp plan pay for the right things? | ready |
 | [`revops-billing-collections`](skills/revops-billing-collections/SKILL.md) | Is everything we sold invoiced and collected: AR ageing, DSO, unchased overdue invoices, unbilled usage, billed vs scheduled? | ready |
@@ -126,12 +126,12 @@ python3 skills/revops-territories/scripts/territories.py \
   --accounts sample-data/territory_accounts.csv --reps sample-data/territory_reps.csv \
   --history sample-data/territory_history.csv --target 30000000 --as-of 2026-12-01 --out out/territories
 
-python3 skills/revops-pipeline-forecast/scripts/pipeline_forecast.py \
+python3 skills/revops-pipeline-health-forecast/scripts/pipeline_forecast.py \
   --opportunities sample-data/pipeline_opportunities.csv --targets sample-data/pipeline_targets.csv \
   --stage-history sample-data/pipeline_stage_history.csv \
   --forecast-calls sample-data/pipeline_forecast_calls.csv --as-of 2026-11-30 --out out/pipeline
 
-python3 skills/revops-data-audit/scripts/data_audit.py \
+python3 skills/revops-crm-data-audit/scripts/data_audit.py \
   --opportunities sample-data/crm_opportunities.csv --accounts sample-data/crm_accounts.csv \
   --contacts sample-data/crm_contacts.csv --fields sample-data/crm_fields.csv \
   --users sample-data/crm_users.csv --stages sample-data/crm_stages.csv \
@@ -187,7 +187,7 @@ node skills/revops-cpq/scripts/price.ts --catalogue skills/revops-cpq/examples-i
   --quote skills/revops-cpq/examples-input/quote_annual.json --out out/cpq/quote
 node skills/revops-cpq/scripts/document.ts --quote out/cpq/quote/priced_quote.json --out out/cpq/document
 
-node skills/revops-doc-extract/scripts/parse.ts --in out/cpq/document/document.pdf --out out/extract
+node skills/revops-contract-extract/scripts/parse.ts --in out/cpq/document/document.pdf --out out/extract
 ```
 
 Work out a price, or the discount that reaches a total, and make your own order form:
@@ -210,9 +210,9 @@ node skills/revops-cpq/scripts/catalogue_edit.ts --catalogue skills/revops-cpq/e
 Recommend CRM updates from call notes and transcripts (`--prep` first learns your field and stage names):
 
 ```bash
-python3 skills/revops-call-notes/scripts/call_notes.py --prep --crm csv \
+python3 skills/revops-call-notes-to-crm/scripts/call_notes.py --prep --crm csv \
   --records sample-data/call_notes_records.csv --fields sample-data/call_notes_fields.csv --out out/call-notes-prep
-python3 skills/revops-call-notes/scripts/call_notes.py --calls sample-data/call_notes --crm csv \
+python3 skills/revops-call-notes-to-crm/scripts/call_notes.py --calls sample-data/call_notes --crm csv \
   --records sample-data/call_notes_records.csv --config out/call-notes-prep/config.proposed.json \
   --proposals sample-data/call_notes_proposals.json --out out/call-notes
 ```
@@ -294,19 +294,19 @@ Last run, 11 December 2026 (Python 3, Node 24):
 | Suite | Tests | Result |
 |---|---|---|
 | revops-billing-collections | 94 | pass |
-| revops-call-notes | 236 | pass |
-| revops-claim-check | 136 | pass |
+| revops-call-notes-to-crm | 236 | pass |
+| revops-board-deck-check | 136 | pass |
 | revops-cpq (Node) | 172 | pass |
 | revops-dashboards | 363 | pass |
-| revops-data-audit | 233 | pass |
+| revops-crm-data-audit | 233 | pass |
 | revops-deal-desk | 205 | pass |
-| revops-deal-journeys | 130 | pass |
-| revops-doc-extract (Node) | 284 | pass |
+| revops-stage-conversion | 130 | pass |
+| revops-contract-extract (Node) | 284 | pass |
 | revops-icp-scoring | 122 | pass |
 | revops-lead-lifecycle | 106 | pass |
 | revops-marketing-performance | 95 | pass |
 | revops-onboarding-support | 98 | pass |
-| revops-pipeline-forecast | 192 | pass |
+| revops-pipeline-health-forecast | 192 | pass |
 | revops-quota-capacity | 95 | pass |
 | revops-renewals | 172 | pass |
 | revops-territories | 168 | pass |
@@ -351,20 +351,20 @@ Grading is done by [Gradia](https://www.gradiahq.com), an independent AI researc
 ## How the skills fit together
 
 ```
-revops-data-audit             clean data first
+revops-crm-data-audit             clean data first
 revops-icp-scoring            fit score per account
 revops-lead-lifecycle         route each lead to the right owner fast, and hand it off cleanly
 revops-territories            balanced books, built on fit and potential
 revops-quota-capacity         enough ramped reps for the target, fair quotas, a comp plan that pays for the right things
 revops-marketing-performance  which channels bring pipeline that wins, and what it costs to get it back
-revops-pipeline-forecast      coverage, deal risk, forecast
+revops-pipeline-health-forecast      coverage, deal risk, forecast
 revops-deal-desk              pricing discipline on the deals that close
 revops-billing-collections    invoice what was sold, collect it, and bill the usage
 revops-onboarding-support     provision, onboard to first value, and meet support targets
 revops-dashboards             any of the above, or your own exports, as one page
 revops-cpq                    price the quote, edit templates and the catalogue, make the order form, record the signatures
-revops-doc-extract            read the signed paper back, with citations, to check the CRM
-revops-call-notes             keep the CRM current from what was said on each call, with quotes
+revops-contract-extract            read the signed paper back, with citations, to check the CRM
+revops-call-notes-to-crm             keep the CRM current from what was said on each call, with quotes
 ```
 
 ## Licence
@@ -372,5 +372,5 @@ revops-call-notes             keep the CRM current from what was said on each ca
 MIT, © 2026 David M. Celekli, see [LICENSE](LICENSE). Not legal, tax or accounting advice.
 `revops-dashboards` bundles d3 (ISC) and follows Redash's grid and export format (BSD-2-Clause);
 both licences are in [`skills/revops-dashboards/third_party/`](skills/revops-dashboards/third_party/).
-`revops-doc-extract` bundles pdf.js (Apache-2.0). Every bundled project, and the projects whose ideas shaped the
+`revops-contract-extract` bundles pdf.js (Apache-2.0). Every bundled project, and the projects whose ideas shaped the
 pack, are listed in [CREDITS.md](CREDITS.md).

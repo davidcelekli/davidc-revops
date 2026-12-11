@@ -139,7 +139,7 @@ class Catalogue(unittest.TestCase):
                      "active_users_trend", "plan_limit_used", "csm_sentiment"):
             self.assertIn(need, ids)
         for c in rn.CATALOGUE:
-            self.assertIn("revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/", c["source"],
+            self.assertIn("davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/", c["source"],
                           c["id"])
             self.assertIn(c["evidence"], ("operator", "company", "practitioner", "filing", "research", "vendor",
                                           "survey", "pack default"), c["id"])

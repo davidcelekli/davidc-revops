@@ -1,6 +1,6 @@
 {
  "id": "DA-04-plg-unlinked-signups",
- "skill": "revops-data-audit",
+ "skill": "revops-crm-data-audit",
  "kind": "lens",
  "polarity": "noflag",
  "expected": "The four sign-up contacts with no account are not reported as medium- or high-severity orphan defects; in a product-led motion they are left unlinked until matched (a matching backlog, at most a low note). No catch-all account should be proposed for them.",

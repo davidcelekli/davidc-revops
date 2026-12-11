@@ -1,6 +1,6 @@
 {
  "id": "PF-01-duplicate-unqualified-excluded",
- "skill": "revops-pipeline-forecast",
+ "skill": "revops-pipeline-health-forecast",
  "title": "Closed deals in Duplicate and Unqualified end stages next to real wins and losses",
  "command": "{py} {skill}/scripts/pipeline_forecast.py --opportunities {input}/opportunities.csv --targets {input}/targets.csv --as-of 2026-11-30 --out {out}"
 }

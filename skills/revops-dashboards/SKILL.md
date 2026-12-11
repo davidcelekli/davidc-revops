@@ -17,8 +17,8 @@ is run by the user, with their own key, and does a dry run unless told `--execut
 
 Use it to:
 
-- chart the output folder of `revops-pipeline-forecast`, `revops-deal-desk`, `revops-territories`,
-  `revops-icp-scoring`, `revops-data-audit`, `revops-call-notes` or `revops-deal-journeys` (`--from-skill`, no spec needed);
+- chart the output folder of `revops-pipeline-health-forecast`, `revops-deal-desk`, `revops-territories`,
+  `revops-icp-scoring`, `revops-crm-data-audit`, `revops-call-notes-to-crm` or `revops-stage-conversion` (`--from-skill`, no spec needed);
 - build a dashboard from any CSV/XLSX exports with a short JSON spec, including a revenue page:
   ARR bridge, NRR and GRR (trailing 12 months by default, with the window printed), board
   efficiency metrics, bookings pacing against commit, base, best case and target, and one
@@ -213,13 +213,13 @@ stage durations are HTML only and export as text widgets that say so.
 
 ## Grounded in
 
-- [Net revenue retention](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/net-revenue-retention.md)
-- [Gross revenue retention](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/gross-revenue-retention.md)
-- [ARR bridge](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/arr-bridge.md)
-- [Burn multiple](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/burn-multiple.md) (with magic number, CAC payback and Rule of 40, cited in `references/sources.md`)
-- [Conflicting metric definitions](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/conflicting-metric-definitions.md)
-- [Runway](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/runway.md) and [LTV to CAC ratio](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/ltv-to-cac-ratio.md) (board rows)
-- [Reporting and dashboards](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/reporting-dashboards.md)
+- [Net revenue retention](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/net-revenue-retention.md)
+- [Gross revenue retention](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/gross-revenue-retention.md)
+- [ARR bridge](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/arr-bridge.md)
+- [Burn multiple](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/burn-multiple.md) (with magic number, CAC payback and Rule of 40, cited in `references/sources.md`)
+- [Conflicting metric definitions](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/conflicting-metric-definitions.md)
+- [Runway](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/runway.md) and [LTV to CAC ratio](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/ltv-to-cac-ratio.md) (board rows)
+- [Reporting and dashboards](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/connective/reporting-dashboards.md)
 
 ## Lenses
 

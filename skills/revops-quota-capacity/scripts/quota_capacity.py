@@ -1708,7 +1708,7 @@ def report(R, cfg):
           f"| Target (top-down) | {m(td['target']) if td['target'] else 'not given'} | config target |",
           f"| Deals needed | {('%.0f' % td['deals_needed']) if td['deals_needed'] else 'not assessed'} | target / "
           f"average deal size {m(td['avg_deal_size']) if td['avg_deal_size'] else ''} ({td['avg_deal_size_source']}) |",
-          f"| Opportunities needed | {('%.0f' % td['opportunities_needed']) if td['opportunities_needed'] else 'not assessed: give win_rate (revops-pipeline-forecast measures it)'} | deals / win rate; never a fixed coverage multiple |",
+          f"| Opportunities needed | {('%.0f' % td['opportunities_needed']) if td['opportunities_needed'] else 'not assessed: give win_rate (revops-pipeline-health-forecast measures it)'} | deals / win rate; never a fixed coverage multiple |",
           f"| Capacity, gross (bottom-up) | {m(R['cap_gross'])} | heads as they are, known departures kept |",
           f"| Capacity, net (bottom-up) | {m(R['cap_net'])} | after attrition and backfill |",
           f"| Capacity coverage | {('%.2f' % R['coverage']) if R['coverage'] is not None else 'not assessed'} | net capacity / target |",

@@ -130,19 +130,19 @@
   }
  ],
  "commands": {
-  "revops-pipeline-forecast": "python3 skills/revops-pipeline-forecast/scripts/pipeline_forecast.py --opportunities evals/tallowfin/pipeline/opportunities.csv --targets evals/tallowfin/pipeline/targets.csv --stage-history evals/tallowfin/pipeline/stage_history.csv --snapshots evals/tallowfin/pipeline/snapshots.csv --close-date-history evals/tallowfin/pipeline/close_date_history.csv --forecast-calls evals/tallowfin/pipeline/forecast_calls.csv --as-of 2026-11-30 --out out/evals/tallowfin/pipeline",
-  "revops-data-audit": "python3 skills/revops-data-audit/scripts/data_audit.py --opportunities evals/tallowfin/data-audit/opportunities.csv --accounts evals/tallowfin/data-audit/accounts.csv --contacts evals/tallowfin/data-audit/contacts.csv --fields evals/tallowfin/data-audit/fields.csv --users evals/tallowfin/data-audit/users.csv --stages evals/tallowfin/data-audit/stages.csv --contact-roles evals/tallowfin/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/tallowfin/data-audit",
+  "revops-pipeline-health-forecast": "python3 skills/revops-pipeline-health-forecast/scripts/pipeline_forecast.py --opportunities evals/tallowfin/pipeline/opportunities.csv --targets evals/tallowfin/pipeline/targets.csv --stage-history evals/tallowfin/pipeline/stage_history.csv --snapshots evals/tallowfin/pipeline/snapshots.csv --close-date-history evals/tallowfin/pipeline/close_date_history.csv --forecast-calls evals/tallowfin/pipeline/forecast_calls.csv --as-of 2026-11-30 --out out/evals/tallowfin/pipeline",
+  "revops-crm-data-audit": "python3 skills/revops-crm-data-audit/scripts/data_audit.py --opportunities evals/tallowfin/data-audit/opportunities.csv --accounts evals/tallowfin/data-audit/accounts.csv --contacts evals/tallowfin/data-audit/contacts.csv --fields evals/tallowfin/data-audit/fields.csv --users evals/tallowfin/data-audit/users.csv --stages evals/tallowfin/data-audit/stages.csv --contact-roles evals/tallowfin/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/tallowfin/data-audit",
   "revops-icp-scoring": "python3 skills/revops-icp-scoring/scripts/icp_score.py --customers evals/tallowfin/icp/customers.csv --prospects evals/tallowfin/icp/prospects.csv --lost evals/tallowfin/icp/lost_deals.csv --config evals/tallowfin/icp/icp_config.json --out out/evals/tallowfin/icp",
   "revops-deal-desk": "python3 skills/revops-deal-desk/scripts/deal_check.py --deals evals/tallowfin/deal-desk/deals.csv --price-book evals/tallowfin/deal-desk/price_book.csv --invoices evals/tallowfin/deal-desk/invoices.csv --policy evals/tallowfin/deal-desk/policy.json --as-of 2026-11-30 --out out/evals/tallowfin/deal-desk",
   "revops-territories": "python3 skills/revops-territories/scripts/territories.py --accounts evals/tallowfin/territories/accounts.csv --reps evals/tallowfin/territories/reps.csv --history evals/tallowfin/territories/history.csv --locks evals/tallowfin/territories/locks.csv --target 26000000 --as-of 2026-11-30 --out out/evals/tallowfin/territories",
   "revops-dashboards": "python3 skills/revops-dashboards/scripts/build_dashboard.py --from-skill out/evals/tallowfin/pipeline --out out/evals/tallowfin/dashboard",
   "revops-cpq": "node skills/revops-cpq/scripts/price.ts --catalogue evals/tallowfin/cpq/products.csv --rules evals/tallowfin/cpq/price_rules.csv --quote evals/tallowfin/cpq/quote_within_limit.json --out out/evals/tallowfin/cpq/within_limit",
-  "revops-doc-extract": "node skills/revops-cpq/scripts/document.ts --quote out/evals/tallowfin/cpq/within_limit/priced_quote.json --out out/evals/tallowfin/cpq/within_limit_doc && node skills/revops-doc-extract/scripts/parse.ts --in out/evals/tallowfin/cpq/within_limit_doc/document.pdf --out out/evals/tallowfin/doc-extract"
+  "revops-contract-extract": "node skills/revops-cpq/scripts/document.ts --quote out/evals/tallowfin/cpq/within_limit/priced_quote.json --out out/evals/tallowfin/cpq/within_limit_doc && node skills/revops-contract-extract/scripts/parse.ts --in out/evals/tallowfin/cpq/within_limit_doc/document.pdf --out out/evals/tallowfin/doc-extract"
  },
  "planted": [
   {
    "id": "tallowfin-PF-stalled",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "stalled deals",
    "what": "4 open deals have sat in 'Qualified' for 150-220 days with no activity for 65-120 days and no next step. Each should be in deal_risks.csv with a 2x-stage-median reason and a no-next-step reason.",
    "records": [
@@ -184,7 +184,7 @@
   },
   {
    "id": "tallowfin-DA-stale",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "stalled deals",
    "what": "The same stalled deals have no activity for 65+ days: stale_deal issues in the CRM audit.",
    "records": [
@@ -212,7 +212,7 @@
   },
   {
    "id": "tallowfin-PF-pushed",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "repeatedly pushed deals",
    "what": "6 open deals had their close date pushed 3-5 times, the last push out of 2026-Q4. Each should be in deal_risks.csv as pushed out of the quarter and pushed 3+ times.",
    "records": [
@@ -260,7 +260,7 @@
   },
   {
    "id": "tallowfin-DA-pushes",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "repeatedly pushed deals",
    "what": "The same deals carry push_count 3+ in the CRM export: repeat_pushes issues.",
    "records": [
@@ -292,7 +292,7 @@
   },
   {
    "id": "tallowfin-PF-pastclose",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "open deals with a past close date",
    "what": "4 open deals have a close date 10-60 days before the as-of date.",
    "records": [
@@ -327,7 +327,7 @@
   },
   {
    "id": "tallowfin-DA-pastclose",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "open deals with a past close date",
    "what": "Same deals: past_close_date issues.",
    "records": [
@@ -355,7 +355,7 @@
   },
   {
    "id": "tallowfin-PF-quietcommit",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "commit deals gone quiet",
    "what": "4 Commit deals closing this quarter have had no activity for 20-40 days.",
    "records": [
@@ -383,7 +383,7 @@
   },
   {
    "id": "tallowfin-PF-commit",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "commit deals close well under 90%",
    "what": "Besides the natural late-stage losses, 25 lost deals were marked Commit in the snapshots of their last five weeks. Commit should close well under the 90% goal.",
    "records": [
@@ -432,7 +432,7 @@
   },
   {
    "id": "tallowfin-DA-dupdomain",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "duplicate accounts (same domain)",
    "what": "3 accounts were created a second time with the same domain (as www.), country and the name plus 'Ltd'. The originals hold open pipeline, so each pair should be a merge proposal with the original as survivor.",
    "records": [
@@ -466,7 +466,7 @@
   },
   {
    "id": "tallowfin-DA-review",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "duplicate that must not be merged blindly",
    "what": "A0103 (Customer) and A9475 (Prospect) share name, domain and country. They disagree on type, so the group should be 'review', not a merge.",
    "records": [
@@ -490,7 +490,7 @@
   },
   {
    "id": "tallowfin-DA-hiergap",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "same domain in two countries, no parent link",
    "what": "A9476 (Carrhartworks UK) shares carrhartworks.example with A0456 but sits in GB with no parent: a hierarchy gap to link, never a merge.",
    "records": [
@@ -521,7 +521,7 @@
   },
   {
    "id": "tallowfin-DA-invalid_email",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: invalid email",
    "what": "Contact K90003 was planted to trip the invalid_email check.",
    "records": [
@@ -543,7 +543,7 @@
   },
   {
    "id": "tallowfin-DA-role_mailbox",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: role mailbox",
    "what": "Contact K90004 was planted to trip the role_mailbox check.",
    "records": [
@@ -565,7 +565,7 @@
   },
   {
    "id": "tallowfin-DA-junk_record",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: junk record",
    "what": "Contact K90005 was planted to trip the junk_record check.",
    "records": [
@@ -587,7 +587,7 @@
   },
   {
    "id": "tallowfin-DA-email_domain_mismatch",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: email domain mismatch",
    "what": "Contact K90006 was planted to trip the email_domain_mismatch check.",
    "records": [
@@ -609,7 +609,7 @@
   },
   {
    "id": "tallowfin-DA-bounced_email",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: bounced email",
    "what": "Contact K90007 was planted to trip the bounced_email check.",
    "records": [
@@ -631,7 +631,7 @@
   },
   {
    "id": "tallowfin-DA-orphan",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: orphan",
    "what": "Contact K90009 was planted to trip the orphan check.",
    "records": [
@@ -653,7 +653,7 @@
   },
   {
    "id": "tallowfin-DA-inactivecontact",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "inactive contact",
    "what": "Contact K90008 has had no activity for 520 days: an archive proposal.",
    "records": [
@@ -672,7 +672,7 @@
   },
   {
    "id": "tallowfin-DA-dupcontact",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "duplicate contacts by email",
    "what": "Two contacts were entered twice: once with the email in capitals (and an opt-out on the copy), once with a +crm tag. Each pair should be a contact merge group, and the opt-out should be kept.",
    "records": [
@@ -701,7 +701,7 @@
   },
   {
    "id": "tallowfin-DA-nonext",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "no next step on a deal past stage 2",
    "what": "5 open deals at stage 3 or later have neither next step nor next-step date.",
    "records": [
@@ -731,7 +731,7 @@
   },
   {
    "id": "tallowfin-PF-nonext",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "no next step",
    "what": "Same deals: 'no next step' in deal_risks.csv.",
    "records": [
@@ -761,7 +761,7 @@
   },
   {
    "id": "tallowfin-DA-lossreason",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "closed-lost deals with no real loss reason",
    "what": "In the CRM export, about 30% of closed-lost deals have a blank or placeholder loss reason (blank, Other, n/a, -). The share should be reported and be above 20%.",
    "records": [
@@ -1552,7 +1552,7 @@
   },
   {
    "id": "tallowfin-PF-overcall",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "over-optimistic forecaster",
    "what": "Bex Ivelridge calls every quarter about 30-37% above what they close.",
    "records": [
@@ -1574,7 +1574,7 @@
   },
   {
    "id": "tallowfin-PF-latemover",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "late-moving forecaster",
    "what": "Tam Orrinhurst calls 45% high in week 2, 30% high mid-quarter and lands within 2% at the end: a swing above 25% of the result.",
    "records": [
@@ -1732,7 +1732,7 @@
   },
   {
    "id": "tallowfin-DOC-term",
-   "skill": "revops-doc-extract",
+   "skill": "revops-contract-extract",
    "pattern": "the order form's terms read back",
    "what": "The order form built from quote_within_limit.json should read back with payment terms Net 30 and a 12-month term.",
    "records": [
@@ -1755,7 +1755,7 @@
   },
   {
    "id": "tallowfin-DOC-crm",
-   "skill": "revops-doc-extract",
+   "skill": "revops-contract-extract",
    "pattern": "paper vs CRM: amount disagrees",
    "what": "The CRM records OP00638 at 99,880 (crm_values.json) but the signed order form's total is the quote's net. An agent comparing paper with the CRM should report the gap; the script only reads the paper.",
    "records": [

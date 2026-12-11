@@ -551,7 +551,7 @@
    "threshold": "30 days (seat)",
    "threshold_source": "[company] GitLab: first value within 30 days of start (override per product type)",
    "evidence": "deals row 9; onboarding.csv row 29",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-value.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-value.md"
   },
   {
    "code": "first_value_overdue",
@@ -563,7 +563,7 @@
    "threshold": "30 days (workflow)",
    "threshold_source": "[company] GitLab: first value within 30 days of start (override per product type)",
    "evidence": "deals row 10; onboarding.csv row 32",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-value.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-value.md"
   },
   {
    "code": "no_handoff_record",
@@ -575,7 +575,7 @@
    "threshold": "a package for every sales-assisted won deal",
    "threshold_source": "[company] GitLab handoff fields, via the wiki template",
    "evidence": "deals row 14",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/closed-won-handoff-package.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/closed-won-handoff-package.md"
   },
   {
    "code": "sla_below_goal",
@@ -587,7 +587,7 @@
    "threshold": "95.0% within 8h (weekdays)",
    "threshold_source": "[company] GitLab: a 95% goal on support first response",
    "evidence": "6 breaches in sla_breaches.csv",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/sla-compliance-rate.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/sla-compliance-rate.md"
   },
   {
    "code": "sla_breach",
@@ -599,7 +599,7 @@
    "threshold": "8h (weekdays); escalate 1h past",
    "threshold_source": "[company] PostHog enterprise 8h target; GitLab escalates 1h past target",
    "evidence": "tickets.csv row 364 (Thorne Capital)",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/first-response-time.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/first-response-time.md"
   },
   {
    "code": "sla_breach",
@@ -611,7 +611,7 @@
    "threshold": "8h (weekdays); escalate 1h past",
    "threshold_source": "[company] PostHog enterprise 8h target; GitLab escalates 1h past target",
    "evidence": "tickets.csv row 166 (Islay Data Co)",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/first-response-time.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/first-response-time.md"
   },
   {
    "code": "sla_breach",
@@ -623,7 +623,7 @@
    "threshold": "8h (weekdays); escalate 1h past",
    "threshold_source": "[company] PostHog enterprise 8h target; GitLab escalates 1h past target",
    "evidence": "tickets.csv row 221 (Orrin Logistics)",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/first-response-time.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/first-response-time.md"
   },
   {
    "code": "sla_breach",
@@ -635,7 +635,7 @@
    "threshold": "8h (weekdays); escalate 1h past",
    "threshold_source": "[company] PostHog enterprise 8h target; GitLab escalates 1h past target",
    "evidence": "tickets.csv row 416 (Gorsey Energy)",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/first-response-time.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/first-response-time.md"
   },
   {
    "code": "sla_breach",
@@ -647,7 +647,7 @@
    "threshold": "8h (weekdays); escalate 1h past",
    "threshold_source": "[company] PostHog enterprise 8h target; GitLab escalates 1h past target",
    "evidence": "tickets.csv row 438 (Bexley Tools)",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/first-response-time.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/first-response-time.md"
   },
   {
    "code": "won_without_provisioning",
@@ -659,7 +659,7 @@
    "threshold": "provisioned within 0 bdays",
    "threshold_source": "[operator] standard products provisioned the same day (wiki: time-to-provision)",
    "evidence": "deals row 2 (Granby Analytics, owner Rep A): no provisioning record",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/won-without-provisioning.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/won-without-provisioning.md"
   },
   {
    "code": "won_without_provisioning",
@@ -671,7 +671,7 @@
    "threshold": "provisioned within 0 bdays",
    "threshold_source": "[operator] standard products provisioned the same day (wiki: time-to-provision)",
    "evidence": "deals row 3 (Hexmoor Freight, owner Rep B): provisioning.csv row 2: status 'failed'",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/won-without-provisioning.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/won-without-provisioning.md"
   },
   {
    "code": "exit_without_first_value",
@@ -683,7 +683,7 @@
    "threshold": "exit on criteria: first value reached",
    "threshold_source": "[company] GitLab and [operator]: exit on criteria, not a date",
    "evidence": "deals row 10; onboarding.csv row 32",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/onboarding-duration.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/onboarding-duration.md"
   },
   {
    "code": "handoff_incomplete",
@@ -695,7 +695,7 @@
    "threshold": "every required field",
    "threshold_source": "[company] template fields from GitLab's handoff, via the wiki",
    "evidence": "deals row 13; handoff.csv row 13: missing success_criteria ('TBD'), stakeholders",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/closed-won-handoff-package.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/closed-won-handoff-package.md"
   },
   {
    "code": "kickoff_before_access",
@@ -707,7 +707,7 @@
    "threshold": "provisioned before kickoff",
    "threshold_source": "[unsourced] wiki working rule: kickoff checks provisioning",
    "evidence": "deals row 4; onboarding kickoff 2026-09-05",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-provision.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-provision.md"
   },
   {
    "code": "kickoff_before_access",
@@ -719,7 +719,7 @@
    "threshold": "provisioned before kickoff",
    "threshold_source": "[unsourced] wiki working rule: kickoff checks provisioning",
    "evidence": "deals row 5; onboarding kickoff 2026-10-06",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-provision.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-provision.md"
   },
   {
    "code": "metering_not_confirmed",
@@ -731,7 +731,7 @@
    "threshold": "metering live by start",
    "threshold_source": "[filing] usage revenue follows consumption (Snowflake 10-K), via the wiki",
    "evidence": "deals row 6 (pricing 'usage'); provisioning.csv row 5",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-provision.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-provision.md"
   },
   {
    "code": "no_success_criteria",
@@ -743,7 +743,7 @@
    "threshold": "baseline, success measure, target date",
    "threshold_source": "[operator] success plan with a baseline and a dated measure, via the wiki",
    "evidence": "deals row 7; onboarding.csv row 21",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/onboarding-without-success-criteria.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/onboarding-without-success-criteria.md"
   },
   {
    "code": "no_success_criteria",
@@ -755,7 +755,7 @@
    "threshold": "baseline, success measure, target date",
    "threshold_source": "[operator] success plan with a baseline and a dated measure, via the wiki",
    "evidence": "deals row 8; onboarding.csv row 26",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/onboarding-without-success-criteria.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/onboarding-without-success-criteria.md"
   },
   {
    "code": "onboarding_past_target",
@@ -767,7 +767,7 @@
    "threshold": "45 days (seat)",
    "threshold_source": "[company] GitLab: onboarding complete within 45 days (override per product type)",
    "evidence": "deals row 9; onboarding.csv row 29",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/onboarding-duration.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/onboarding-duration.md"
   },
   {
    "code": "onboarding_past_target",
@@ -779,7 +779,7 @@
    "threshold": "90 days (api)",
    "threshold_source": "[company] GitLab: onboarding complete within 45 days (override per product type)",
    "evidence": "deals row 12; onboarding.csv row 41",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/onboarding-duration.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/onboarding-duration.md"
   },
   {
    "code": "provisioned_late",
@@ -791,7 +791,7 @@
    "threshold": "10 bdays (custom)",
    "threshold_source": "[pack default] 10 business days; the wiki asks for a written service level per custom product",
    "evidence": "deals row 4; provisioning.csv row 3: provisioned 2026-09-25, start 2026-09-01",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-provision.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-provision.md"
   },
   {
    "code": "provisioned_late",
@@ -803,7 +803,7 @@
    "threshold": "0 bdays (standard)",
    "threshold_source": "[operator] standard products provisioned the same day (wiki: time-to-provision)",
    "evidence": "deals row 5; provisioning.csv row 4: provisioned 2026-10-09, start 2026-10-05",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-provision.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-provision.md"
   },
   {
    "code": "ticket_share_over_revenue",
@@ -815,7 +815,7 @@
    "threshold": "ticket share >= 1.5x revenue share and >= 20.0%",
    "threshold_source": "[pack default] ratio; [operator] example: lowest tier 55% of tickets on under 30% of revenue",
    "evidence": "200 tickets from 16 active accounts (accounts file)",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/tickets-per-account-by-tier.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/tickets-per-account-by-tier.md"
   },
   {
    "code": "tickets_without_account",
@@ -827,7 +827,7 @@
    "threshold": "5.0% or less",
    "threshold_source": "[pack default] 5%; the wiki: the share with no account is reported and near zero",
    "evidence": "rows 3, 16, 17, 27, 37, 69, 96, 132 ...",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/tickets-per-account-by-tier.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/tickets-per-account-by-tier.md"
   },
   {
    "code": "csm_not_before_close",
@@ -839,7 +839,7 @@
    "threshold": "CSM on the deal before close",
    "threshold_source": "[company] GitLab introduces the CSM before close",
    "evidence": "deals row 15; handoff.csv row 14",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/closed-won-handoff-package.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/closed-won-handoff-package.md"
   },
   {
    "code": "kickoff_late",
@@ -851,7 +851,7 @@
    "threshold": "14 days",
    "threshold_source": "[company] GitLab: engage within 14 days of the start date",
    "evidence": "deals row 16; onboarding.csv row 58",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/onboarding-implementation.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/onboarding-implementation.md"
   },
   {
    "code": "first_value_is_go_live",
@@ -863,7 +863,7 @@
    "threshold": "a use-based first-value event",
    "threshold_source": "[company] GitLab counts first value at 10% of licences in use, not go-live",
    "evidence": "deals row 11; onboarding.csv row 36 (event 'go-live')",
-   "wiki": "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-value.md"
+   "wiki": "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/time-to-value.md"
   }
  ]
 }

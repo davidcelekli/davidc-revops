@@ -99,8 +99,8 @@
   }
  ],
  "commands": {
-  "revops-pipeline-forecast": "python3 skills/revops-pipeline-forecast/scripts/pipeline_forecast.py --opportunities evals/quillmesh/pipeline/opportunities.csv --targets evals/quillmesh/pipeline/targets.csv --stage-history evals/quillmesh/pipeline/stage_history.csv --snapshots evals/quillmesh/pipeline/snapshots.csv --close-date-history evals/quillmesh/pipeline/close_date_history.csv --forecast-calls evals/quillmesh/pipeline/forecast_calls.csv --as-of 2026-11-30 --out out/evals/quillmesh/pipeline",
-  "revops-data-audit": "python3 skills/revops-data-audit/scripts/data_audit.py --opportunities evals/quillmesh/data-audit/opportunities.csv --accounts evals/quillmesh/data-audit/accounts.csv --contacts evals/quillmesh/data-audit/contacts.csv --fields evals/quillmesh/data-audit/fields.csv --users evals/quillmesh/data-audit/users.csv --stages evals/quillmesh/data-audit/stages.csv --contact-roles evals/quillmesh/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/quillmesh/data-audit",
+  "revops-pipeline-health-forecast": "python3 skills/revops-pipeline-health-forecast/scripts/pipeline_forecast.py --opportunities evals/quillmesh/pipeline/opportunities.csv --targets evals/quillmesh/pipeline/targets.csv --stage-history evals/quillmesh/pipeline/stage_history.csv --snapshots evals/quillmesh/pipeline/snapshots.csv --close-date-history evals/quillmesh/pipeline/close_date_history.csv --forecast-calls evals/quillmesh/pipeline/forecast_calls.csv --as-of 2026-11-30 --out out/evals/quillmesh/pipeline",
+  "revops-crm-data-audit": "python3 skills/revops-crm-data-audit/scripts/data_audit.py --opportunities evals/quillmesh/data-audit/opportunities.csv --accounts evals/quillmesh/data-audit/accounts.csv --contacts evals/quillmesh/data-audit/contacts.csv --fields evals/quillmesh/data-audit/fields.csv --users evals/quillmesh/data-audit/users.csv --stages evals/quillmesh/data-audit/stages.csv --contact-roles evals/quillmesh/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/quillmesh/data-audit",
   "revops-icp-scoring": "python3 skills/revops-icp-scoring/scripts/icp_score.py --customers evals/quillmesh/icp/customers.csv --prospects evals/quillmesh/icp/prospects.csv --lost evals/quillmesh/icp/lost_deals.csv --config evals/quillmesh/icp/icp_config.json --out out/evals/quillmesh/icp",
   "revops-deal-desk": "python3 skills/revops-deal-desk/scripts/deal_check.py --deals evals/quillmesh/deal-desk/deals.csv --price-book evals/quillmesh/deal-desk/price_book.csv --invoices evals/quillmesh/deal-desk/invoices.csv --policy evals/quillmesh/deal-desk/policy.json --as-of 2026-11-30 --out out/evals/quillmesh/deal-desk",
   "revops-territories": "python3 skills/revops-territories/scripts/territories.py --accounts evals/quillmesh/territories/accounts.csv --reps evals/quillmesh/territories/reps.csv --history evals/quillmesh/territories/history.csv --as-of 2026-11-30 --out out/evals/quillmesh/territories",
@@ -110,7 +110,7 @@
  "planted": [
   {
    "id": "quillmesh-PF-stalled",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "stalled deals",
    "what": "5 open deals have sat in 'Discovery' for 150-220 days with no activity for 65-120 days and no next step. Each should be in deal_risks.csv with a 2x-stage-median reason and a no-next-step reason.",
    "records": [
@@ -155,7 +155,7 @@
   },
   {
    "id": "quillmesh-DA-stale",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "stalled deals",
    "what": "The same stalled deals have no activity for 65+ days: stale_deal issues in the CRM audit.",
    "records": [
@@ -185,7 +185,7 @@
   },
   {
    "id": "quillmesh-PF-pushed",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "repeatedly pushed deals",
    "what": "4 open deals had their close date pushed 3-5 times, the last push out of 2026-Q4. Each should be in deal_risks.csv as pushed out of the quarter and pushed 3+ times.",
    "records": [
@@ -227,7 +227,7 @@
   },
   {
    "id": "quillmesh-DA-pushes",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "repeatedly pushed deals",
    "what": "The same deals carry push_count 3+ in the CRM export: repeat_pushes issues.",
    "records": [
@@ -255,7 +255,7 @@
   },
   {
    "id": "quillmesh-PF-quietcommit",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "commit deals gone quiet",
    "what": "3 Commit deals closing this quarter have had no activity for 20-40 days.",
    "records": [
@@ -281,7 +281,7 @@
   },
   {
    "id": "quillmesh-PF-source",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "one source carries the pipeline",
    "what": "'Product signup' (product sign-ups) carries well over 60% of open pipeline.",
    "records": [],
@@ -296,7 +296,7 @@
   },
   {
    "id": "quillmesh-PF-pushreason",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "pushes without a reason",
    "what": "Only about 25% of close-date pushes carry a reason.",
    "records": [],
@@ -312,7 +312,7 @@
   },
   {
    "id": "quillmesh-DA-dupdomain",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "duplicate accounts (same domain)",
    "what": "6 accounts were created a second time with the same domain (as www.), country and the name plus 'Ltd'. The originals hold open pipeline, so each pair should be a merge proposal with the original as survivor.",
    "records": [
@@ -364,7 +364,7 @@
   },
   {
    "id": "quillmesh-DA-dupname",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "duplicate accounts (name only, no domain)",
    "what": "3 accounts have a second record with no website and the same name plus ', Inc.'.",
    "records": [
@@ -398,7 +398,7 @@
   },
   {
    "id": "quillmesh-DA-invalid_email",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: invalid email",
    "what": "Contact K90003 was planted to trip the invalid_email check.",
    "records": [
@@ -420,7 +420,7 @@
   },
   {
    "id": "quillmesh-DA-role_mailbox",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: role mailbox",
    "what": "Contact K90004 was planted to trip the role_mailbox check.",
    "records": [
@@ -442,7 +442,7 @@
   },
   {
    "id": "quillmesh-DA-junk_record",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: junk record",
    "what": "Contact K90005 was planted to trip the junk_record check.",
    "records": [
@@ -464,7 +464,7 @@
   },
   {
    "id": "quillmesh-DA-email_domain_mismatch",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: email domain mismatch",
    "what": "Contact K90006 was planted to trip the email_domain_mismatch check.",
    "records": [
@@ -486,7 +486,7 @@
   },
   {
    "id": "quillmesh-DA-bounced_email",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: bounced email",
    "what": "Contact K90007 was planted to trip the bounced_email check.",
    "records": [
@@ -508,7 +508,7 @@
   },
   {
    "id": "quillmesh-DA-orphan",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: orphan",
    "what": "Contact K90009 was planted to trip the orphan check.",
    "records": [
@@ -530,7 +530,7 @@
   },
   {
    "id": "quillmesh-DA-inactivecontact",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "inactive contact",
    "what": "Contact K90008 has had no activity for 520 days: an archive proposal.",
    "records": [
@@ -549,7 +549,7 @@
   },
   {
    "id": "quillmesh-DA-dupcontact",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "duplicate contacts by email",
    "what": "Two contacts were entered twice: once with the email in capitals (and an opt-out on the copy), once with a +crm tag. Each pair should be a contact merge group, and the opt-out should be kept.",
    "records": [
@@ -578,7 +578,7 @@
   },
   {
    "id": "quillmesh-DA-zero",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "zero or blank amount on a deal past stage 2",
    "what": "3 open deals at stage 3 or later show amount 0 (or blank) in the CRM export only.",
    "records": [
@@ -604,7 +604,7 @@
   },
   {
    "id": "quillmesh-DA-picklist",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "picklist sprawl on lead source",
    "what": "lead_source carries case and spelling variants of the allowed values ('inbound', 'Out-bound', 'Partners') and a large 'Other' share.",
    "records": [],
@@ -983,7 +983,7 @@
   },
   {
    "id": "quillmesh-PF-latemover",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "late-moving forecaster",
    "what": "Bex Ivelstead calls 45% high in week 2, 30% high mid-quarter and lands within 2% at the end: a swing above 25% of the result.",
    "records": [

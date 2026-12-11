@@ -202,12 +202,12 @@ Hand back the `territories-report/` folder and a summary in chat:
 
 ## Grounded in
 
-- [Pipeline coverage](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/pipeline-coverage.md) and [Fixed coverage rule](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/fixed-coverage-rule.md)
-- [Quota attainment](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/quota-attainment.md)
-- [Capacity coverage](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/capacity-coverage.md) and [Rep ramp time](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/rep-ramp-time.md)
-- [Quota-to-OTE ratio](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/quota-to-ote-ratio.md)
-- [Idle owned account rate](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/idle-owned-account-rate.md)
-- [ICP, segmentation and territories](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/icp-segmentation-territories.md)
+- [Pipeline coverage](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/pipeline-coverage.md) and [Fixed coverage rule](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/fixed-coverage-rule.md)
+- [Quota attainment](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/quota-attainment.md)
+- [Capacity coverage](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/capacity-coverage.md) and [Rep ramp time](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/rep-ramp-time.md)
+- [Quota-to-OTE ratio](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/quota-to-ote-ratio.md)
+- [Idle owned account rate](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/idle-owned-account-rate.md)
+- [ICP, segmentation and territories](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/connective/icp-segmentation-territories.md)
 
 ## References
 

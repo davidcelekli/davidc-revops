@@ -65,14 +65,14 @@ exits 2.
 
 Every field carries its source. Two kinds of missing, kept apart in every table:
 
-- **not found:** a source was read and holds no value: a blank cell, or a field revops-doc-extract
+- **not found:** a source was read and holds no value: a blank cell, or a field revops-contract-extract
   searched for and didn't find.
 - **not assessed:** nothing could be read: no such column, an unreadable cell, a document that is
   encrypted or has no text layer, or a value with two readings. A notice deadline is also "not
   assessed" when its inputs conflict (see Conflicts); the report's calendar legend says so, and each
   "not assessed" cell names its reason.
 
-## revops-doc-extract output
+## revops-contract-extract output
 
 - `--doc-extract` takes one `fields.json`, a folder with one, or a folder of folders (searched in
   sorted order; folders without `fields.json`, like doc-extract's `input/`, are skipped).

@@ -464,7 +464,7 @@ file `{}` changes nothing. Pass the same file to both scripts.
   problem (status `problems`), and `document.ts` refuses it, also when it is given the policy for
   a quote priced without it. A blocking problem, not a warning, because the fix the wiki names is
   "no quote, no deal": every quote linked to one opportunity. It is opt-in because many teams
-  quote outside a CRM today. [pack default: the wiki marks "no quote, no deal" as reasoning, unsourced] ([quotes built outside the CRM](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/quotes-outside-the-crm.md))
+  quote outside a CRM today. [pack default: the wiki marks "no quote, no deal" as reasoning, unsourced] ([quotes built outside the CRM](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/quotes-outside-the-crm.md))
 - `early_stages` (stage names, any case): when the quote's `opportunity_stage` is one of them and
   a line carries a discount the rep gave (a `discount_percent` above 0, a `total` the engine turned
   into a discount, or a `unit_price` below catalogue list), `priced.warnings` gets one
@@ -472,7 +472,7 @@ file `{}` changes nothing. Pass the same file to both scripts.
   from the rules are the price book, not a negotiation, and do not count. No stage on the quote,
   or no `early_stages`, says nothing. The warning cites Ebsta and Pavilion's 2024 benchmarks:
   deals where discount was discussed before the negotiation stage had 39% lower win rates. That
-  is a correlation in one vendor's data, not a cause. ([discounting before value is agreed](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/early-discounting.md))
+  is a correlation in one vendor's data, not a cause. ([discounting before value is agreed](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/early-discounting.md))
 - `approval_sla_business_hours`: a number for every approval, or a map from approver role (the
   approval's `role`, else its `by`, in any case) to hours, with `default` for the rest. Without
   it, 8.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Renewal calendar, notice deadlines, auto-renew traps, uplift caps, account risk and retention from contract files.
 
-Read-only: reads CSV/XLSX exports and revops-doc-extract fields.json folders, writes one output folder. Never
+Read-only: reads CSV/XLSX exports and revops-contract-extract fields.json folders, writes one output folder. Never
 network. Standard library only (openpyxl only if an .xlsx is given).
 
     python3 renewals.py --contracts contracts.csv [--doc-extract DIR] [--arr-movements arr_movements.csv]
@@ -575,7 +575,7 @@ def notice_value(n, unit, text):
     return n, "", {}
 
 
-# ---------------------------------------------------------------- revops-doc-extract fields.json
+# ---------------------------------------------------------------- revops-contract-extract fields.json
 
 DOC_FIELDS = {"renewal_date": "renewal_date", "end_date": "end_date", "start_date": "start_date",
               "term_length": "term_months", "auto_renewal": "auto_renew", "notice_period": "notice_days",
@@ -625,7 +625,7 @@ def load_doc_extract(path):
         except (OSError, ValueError) as e:
             raise InputError(f"{os.path.basename(os.path.dirname(fp))}/fields.json: not readable JSON ({e})")
         if not isinstance(data, dict) or not isinstance(data.get("fields"), list):
-            raise InputError(f"{os.path.basename(os.path.dirname(fp))}/fields.json: not a revops-doc-extract fields file")
+            raise InputError(f"{os.path.basename(os.path.dirname(fp))}/fields.json: not a revops-contract-extract fields file")
         doc = (data.get("document") or {}).get("name") or os.path.basename(os.path.dirname(fp))
         folder = os.path.basename(os.path.dirname(fp))
         by = {f.get("name"): f for f in data["fields"] if isinstance(f, dict)}
@@ -2092,7 +2092,7 @@ def backtest_text(bt):
 # fixed lead. With no profile and only the six built-in signals it scores exactly as the health score above; a stated
 # profile or a long-format signals file makes it a fitted matrix, and the at-risk list then uses it.
 
-WIKI = "https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/"
+WIKI = "https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/"
 PROFILE_DIMS = {"pricing": ("seat", "usage", "hybrid", "services-heavy", "marketplace"),
                 "motion": ("plg", "sales-led", "hybrid"),
                 "segment": ("smb", "mid-market", "enterprise"),
@@ -3199,7 +3199,7 @@ def instruction_like(raw_tables, docs):
             if INSTRUCTION.search(t):
                 out.append({"where": f"{d['doc']}, {field}", "text": t[:160]})
         if d["ignored_lines"]:
-            out.append({"where": d["doc"], "text": f"revops-doc-extract set aside {d['ignored_lines']} "
+            out.append({"where": d["doc"], "text": f"revops-contract-extract set aside {d['ignored_lines']} "
                                                    "instruction-like line(s) in this document"})
     return out
 
@@ -3285,7 +3285,7 @@ def prep(a, cfg):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--contracts", help="contracts CSV/XLSX")
-    ap.add_argument("--doc-extract", help="a revops-doc-extract output folder (or folder of folders) with fields.json")
+    ap.add_argument("--doc-extract", help="a revops-contract-extract output folder (or folder of folders) with fields.json")
     ap.add_argument("--arr-movements")
     ap.add_argument("--signals", help="usage and health signals per account, optionally dated")
     ap.add_argument("--contacts", help="champion and sponsor contacts with last activity and whether they left")

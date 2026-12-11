@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write sample-data/call_notes_email/: made-up email threads (emails/*.eml) for revops-call-notes, a records file with
+"""Write sample-data/call_notes_email/: made-up email threads (emails/*.eml) for revops-call-notes-to-crm, a records file with
 account domains, and a config. Deterministic: fixed dates, boundaries and bytes, so a re-run is byte-identical.
 
 Every domain is an example.com / example.org / example.net name. Every company, person and amount is made up.

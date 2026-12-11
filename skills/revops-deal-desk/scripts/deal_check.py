@@ -2460,7 +2460,7 @@ def main(argv=None):
                     "security review and redlines")
     ap.add_argument("--quotes", help="CSV/XLSX quote history: quote_id, deal_id, stage, created, discount_pct, "
                     "quote_total, currency, primary")
-    ap.add_argument("--orders", help="signed order totals: deal_id, order_total, currency (revops-doc-extract "
+    ap.add_argument("--orders", help="signed order totals: deal_id, order_total, currency (revops-contract-extract "
                     "order_row.ts writes this file)")
     ap.add_argument("--approval-requests", help="CSV/XLSX with request_id, deal_id, level, requested_at, decided_at")
     ap.add_argument("--discount-bands", action="store_true",

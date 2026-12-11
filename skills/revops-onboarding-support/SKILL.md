@@ -24,8 +24,8 @@ and never contacts a customer or a team.
 | "Are we meeting first-response targets by tier?", "do small accounts flood the queue?", "what share does AI really resolve?" | this skill |
 | Health score, churn back-test, renewal risk | `revops-renewals` (feed it `ticket_features.csv`) |
 | Whether the booked deal matches the signed paper, invoices vs bookings | `revops-deal-desk` |
-| Reading the order form or contract for terms | `revops-doc-extract` |
-| CRM field completeness at the won stage across all objects | `revops-data-audit` |
+| Reading the order form or contract for terms | `revops-contract-extract` |
+| CRM field completeness at the won stage across all objects | `revops-crm-data-audit` |
 | Writing the kickoff email, running the onboarding, answering tickets | not this skill (see `customer-success`) |
 
 ## Inputs
@@ -153,12 +153,12 @@ their first-value date, tiers below the SLA goal or flooding the queue, incomple
 
 ## Grounded in
 
-- Closed-won handoff (provisioning, kickoff, CWH questions): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/closed-won-handoff.md
-- Onboarding and implementation (success plan, first value, targets by product): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/onboarding-implementation.md
-- Customer support (tiers, ticket share, AI automation rate): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/customer-support.md
-- Handoffs (service levels between teams, breaches): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/handoffs.md
-- Closed-won handoff package (the template): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/closed-won-handoff-package.md
-- Won without provisioning (metric): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/won-without-provisioning.md
+- Closed-won handoff (provisioning, kickoff, CWH questions): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/closed-won-handoff.md
+- Onboarding and implementation (success plan, first value, targets by product): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/onboarding-implementation.md
+- Customer support (tiers, ticket share, AI automation rate): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/customer-support.md
+- Handoffs (service levels between teams, breaches): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/connective/handoffs.md
+- Closed-won handoff package (the template): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/closed-won-handoff-package.md
+- Won without provisioning (metric): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/won-without-provisioning.md
 
 ## References
 

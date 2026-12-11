@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate made-up CRM exports for the revops-data-audit skill. Every person, company, email and
+"""Generate made-up CRM exports for the revops-crm-data-audit skill. Every person, company, email and
 number is invented; domains end in .example.
 
 Writes only sample-data/crm_*.csv: opportunities, accounts, contacts, fields, users, stages,
@@ -60,7 +60,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.dont_write_bytecode = True   # don't leave a cache in the skill folder
-sys.path.insert(0, os.path.join(HERE, "..", "skills", "revops-data-audit", "scripts"))
+sys.path.insert(0, os.path.join(HERE, "..", "skills", "revops-crm-data-audit", "scripts"))
 from data_audit import jaro_winkler, norm_name  # noqa: E402
 
 AS_OF = dt.date(2026, 11, 30)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the made-up pipeline dataset for revops-pipeline-forecast. Everything is invented.
+"""Generate the made-up pipeline dataset for revops-pipeline-health-forecast. Everything is invented.
 
 The data describes the same fictional B2B SaaS seller as make_sample_data.py, seen from the
 pipeline side, as of 2026-11-30 with a January fiscal year. Planted patterns:

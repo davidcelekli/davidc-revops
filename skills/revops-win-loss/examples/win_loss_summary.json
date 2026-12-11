@@ -74,8 +74,8 @@
     "used_low": 0.2846,
     "used_high": 0.3819,
     "used_small_sample": false,
-    "definition": "won / (won + lost + no-decision) by count for deals closed in the window (broad); narrow leaves no-decisions out. Duplicate, junk and unqualified records are left out. Same rule as revops-pipeline-forecast.",
-    "source": "wiki metrics/opportunity-win-rate.md (Kellogg narrow vs broad, practitioner; Dreamdata keep no-decision in lost, vendor; GitLab exclusion stages, company); window and basis [pack default, shared with revops-pipeline-forecast]"
+    "definition": "won / (won + lost + no-decision) by count for deals closed in the window (broad); narrow leaves no-decisions out. Duplicate, junk and unqualified records are left out. Same rule as revops-pipeline-health-forecast.",
+    "source": "wiki metrics/opportunity-win-rate.md (Kellogg narrow vs broad, practitioner; Dreamdata keep no-decision in lost, vendor; GitLab exclusion stages, company); window and basis [pack default, shared with revops-pipeline-health-forecast]"
   },
   "win_rate_by": {
     "segment": {
@@ -487,7 +487,7 @@
       "severity": "medium",
       "finding": "Against Mornix the win rate is 8% (95% interval 3%-19%, n=50), wholly below the rate on all competitive deals (22%).",
       "metric": "competitive win rate",
-      "definition": "won / (won + lost + no-decision) by count for deals with this competitor recorded, closed in the window (broad); narrow leaves no-decisions out. Duplicate, junk and unqualified records are left out. Same rule as revops-pipeline-forecast.",
+      "definition": "won / (won + lost + no-decision) by count for deals with this competitor recorded, closed in the window (broad); narrow leaves no-decisions out. Duplicate, junk and unqualified records are left out. Same rule as revops-pipeline-health-forecast.",
       "value": 0.08,
       "threshold": "the 95% interval's upper end below the rate on all competitive deals, with 10+ deals [pack default]",
       "source": "wiki metrics/competitive-win-rate.md",
@@ -741,7 +741,7 @@
     "1 duplicate opportunity IDs: the first row is kept (OPP-0041).",
     "1 deals closed after the as-of date (open then).",
     "1 interview rows name an opportunity not in the export: OPP-7777.",
-    "3 losses carry a no-decision reason without the words \"no decision\" (e.g. status quo): like revops-pipeline-forecast, the win rate counts them as ordinary losses, not no-decisions. Rename the reason to \"No decision - ...\" to count them as no-decisions.",
+    "3 losses carry a no-decision reason without the words \"no decision\" (e.g. status quo): like revops-pipeline-health-forecast, the win rate counts them as ordinary losses, not no-decisions. Rename the reason to \"No decision - ...\" to count them as no-decisions.",
     "Loss reasons the built-in words don't recognise, kept as their own category (map them with reason_map): Acquired (2)"
   ],
   "not_assessed": [],

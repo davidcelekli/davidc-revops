@@ -1,4 +1,4 @@
-"""Exports for revops-pipeline-forecast and revops-deal-journeys (lane B1).
+"""Exports for revops-pipeline-health-forecast and revops-stage-conversion (lane B1).
 
 Writes bench/data/<slug>/pipeline-forecast/ (opportunities, stage_history, snapshots, close_date_history,
 targets, forecast_calls, config.json) and bench/data/<slug>/deal-journeys/ (opportunities, stage_history,
@@ -11,8 +11,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import export_common as ec  # noqa: E402
 
-PF_SCRIPT = "skills/revops-pipeline-forecast/scripts/pipeline_forecast.py"
-DJ_SCRIPT = "skills/revops-deal-journeys/scripts/deal_journeys.py"
+PF_SCRIPT = "skills/revops-pipeline-health-forecast/scripts/pipeline_forecast.py"
+DJ_SCRIPT = "skills/revops-stage-conversion/scripts/deal_journeys.py"
 CATEGORY_TEXT = {"pipeline": "Pipeline", "best_case": "Best Case", "commit": "Commit", "closed": "Closed",
                  "omitted": "Omitted"}
 TYPE_TEXT = {"new": "New business", "expansion": "Expansion", "renewal": "Renewal"}

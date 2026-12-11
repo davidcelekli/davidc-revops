@@ -1,6 +1,6 @@
 {
  "id": "CC-04-wrong-grr",
- "skill": "revops-claim-check",
+ "skill": "revops-board-deck-check",
  "title": "A gross retention claim the data contradicts",
  "command": "{py} {skill}/scripts/check_claims.py --doc {input}/doc.md --claims {input}/claims.json --data {input}/data --out {out}"
 }

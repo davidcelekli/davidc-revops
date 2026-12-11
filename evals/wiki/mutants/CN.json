@@ -1,7 +1,7 @@
 [
  {
   "id": "CN-m1",
-  "skill": "revops-call-notes",
+  "skill": "revops-call-notes-to-crm",
   "case": "CN-06-closed-won-held-back",
   "file": "scripts/call_notes.py",
   "find": "if now_stage and not allow_closed and stage_meaning(now_stage, cfg) in (\"won\", \"lost\"):",
@@ -10,7 +10,7 @@
  },
  {
   "id": "CN-m2",
-  "skill": "revops-call-notes",
+  "skill": "revops-call-notes-to-crm",
   "case": "CN-05-clean-annual-amount-next-stage",
   "file": "scripts/rules.py",
   "find": "        move, mark, now, re_ = RE_MOVE.search(s), RE_MARK.search(s), RE_NOW.search(s), RE_RESTAGE.search(s)",

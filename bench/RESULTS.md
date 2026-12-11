@@ -82,16 +82,16 @@ The final run took 2,169 s: 755 s running skills and 1,414 s grading with gradia
 
 | Skill | Runner | Round 1 | Round 2 |
 |---|---|---|---|
-| revops-call-notes | unittest | 192 | 202 |
-| revops-claim-check | unittest | 116 | 120 |
+| revops-call-notes-to-crm | unittest | 192 | 202 |
+| revops-board-deck-check | unittest | 116 | 120 |
 | revops-cpq | node --test | 161 | 161 |
 | revops-dashboards | unittest | 304 | 347 |
-| revops-data-audit | unittest | 201 | 212 |
+| revops-crm-data-audit | unittest | 201 | 212 |
 | revops-deal-desk | unittest | 168 | 173 |
-| revops-deal-journeys | unittest | 92 | 117 |
-| revops-doc-extract | node --test | 271 | 271 |
+| revops-stage-conversion | unittest | 92 | 117 |
+| revops-contract-extract | node --test | 271 | 271 |
 | revops-icp-scoring | unittest | 88 | 105 |
-| revops-pipeline-forecast | unittest | 150 | 172 |
+| revops-pipeline-health-forecast | unittest | 150 | 172 |
 | revops-renewals | unittest | 118 | 150 |
 | revops-territories | unittest | 120 | 143 |
 | **Total** | | **1,981** | **2,173** |

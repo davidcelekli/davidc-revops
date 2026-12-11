@@ -38,9 +38,9 @@ exit table drops the error text, so the published `CHECK_RESULTS.md` comes from 
 evals/<company>/
   answer_key.json      every planted finding with the checks that prove it, the mess, and the commands
   ANSWER_KEY.md        the same, readable
-  pipeline/            revops-pipeline-forecast: opportunities, stage_history, snapshots (weekly),
+  pipeline/            revops-pipeline-health-forecast: opportunities, stage_history, snapshots (weekly),
                        close_date_history, targets, forecast_calls
-  data-audit/          revops-data-audit: opportunities, accounts, contacts, contact_roles, fields,
+  data-audit/          revops-crm-data-audit: opportunities, accounts, contacts, contact_roles, fields,
                        users, stages
   icp/                 revops-icp-scoring: customers, lost_deals, prospects, icp_config.json
   deal-desk/           revops-deal-desk: deals (one row per line), price_book, invoices, policy.json
@@ -156,14 +156,14 @@ skills (full table in [`CHECK_RESULTS.md`](CHECK_RESULTS.md)):
 
 | Skill | Findings checked | Pass | Fail | Datasets run |
 |---|---|---|---|---|
-| revops-pipeline-forecast | 32 | 31 | 0 (1 has no script output to check) | 6 |
-| revops-data-audit | 98 | 98 | 0 | 6 |
+| revops-pipeline-health-forecast | 32 | 31 | 0 (1 has no script output to check) | 6 |
+| revops-crm-data-audit | 98 | 98 | 0 | 6 |
 | revops-icp-scoring | 27 | 26 | 1 | 6 |
 | revops-deal-desk | 42 | 42 | 0 | 6 |
 | revops-territories | 18 | 18 | 0 | 6 (plants in 3) |
 | revops-dashboards | 6 | 6 | 0 | 6 |
 | revops-cpq | 6 | 6 | 0 | 3 |
-| revops-doc-extract | 4 | 4 | 0 | 2 |
+| revops-contract-extract | 4 | 4 | 0 | 2 |
 
 231 of 232 checked findings pass.
 
@@ -223,8 +223,8 @@ None of the mismatches above came from changing a key after seeing the output.
 
 ### Key changes, 11 December 2026
 
-The skills were aligned with the RevOps wiki (`skills/revops-complete-audit/references/wiki` in
-[revops-wiki-audit](https://github.com/davidcelekli/revops-wiki-audit)). Six checks then failed because their keys
+The skills were aligned with the RevOps wiki (`skills/revops-complete-audit/references/wiki`, in this repo since
+11 December 2026). Six checks then failed because their keys
 encoded the old behaviour. Each key below contradicted a sourced wiki definition or its own description,
 so it was changed in `tools/make_eval_data.py` and `evals/` was regenerated. No other key changed.
 

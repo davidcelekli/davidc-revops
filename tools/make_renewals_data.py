@@ -7,7 +7,7 @@ Writes ONLY sample-data/renewals/:
   health_signals.csv     monthly snapshots per account: logins, seats, open tickets, NPS, days late
   contacts.csv           champions, sponsors and other contacts with last activity and whether they left
   usage.csv              monthly metered usage (in dollars of commitment) for the usage-priced accounts
-  doc_extract/<doc>/fields.json   made-up documents in the shape revops-doc-extract writes
+  doc_extract/<doc>/fields.json   made-up documents in the shape revops-contract-extract writes
   health_matrix/         a second, separate book for the health matrix (its own random seed): a usage-priced API
                          company with profile.json, contracts, movements, wide and long signals, usage, opportunities
 

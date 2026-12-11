@@ -1,6 +1,6 @@
 ---
 name: revops-renewals
-description: "Reads contracts (CSV/XLSX or revops-doc-extract output): renewal calendar, notice deadlines, auto-renew traps, uplift and escalator checks, commitment burn, a health matrix fitted to the business and calibrated on churn, at-risk accounts, GRR/NRR. Read-only. Use for renewal reviews."
+description: "Reads contracts (CSV/XLSX or revops-contract-extract output): renewal calendar, notice deadlines, auto-renew traps, uplift and escalator checks, commitment burn, a health matrix fitted to the business and calibrated on churn, at-risk accounts, GRR/NRR. Read-only. Use for renewal reviews."
 ---
 
 # RevOps renewals
@@ -23,7 +23,7 @@ contacts anyone. It doesn't settle conflicting contract values either: it lists 
 | "Which usage customers will run out of commitment before renewal?" | this skill, with `--usage` |
 | "Which signals should our health score use, and which of them actually predict churn?" | this skill, with `--profile` (and `--signals-long` for your own signals) |
 | "Are renewal opportunities created in time?", "who owns expansion?" | this skill, with `--opportunities` |
-| Reading the contract itself (term, notice, cap with page citations) | `revops-doc-extract` first, then this skill on its output |
+| Reading the contract itself (term, notice, cap with page citations) | `revops-contract-extract` first, then this skill on its output |
 | A dashboard of the ARR bridge or retention | `revops-dashboards` (its one-period window, `"window": "period"`, matches retention.csv's bridge_* columns; its default is trailing 12 months) |
 | Writing the renewal email or running the save play | not this skill (see `customer-success`) |
 
@@ -32,7 +32,7 @@ contacts anyone. It doesn't settle conflicting contract values either: it lists 
 | Input | Needed? | Notes |
 |---|---|---|
 | Contracts (CSV/XLSX) | Required, or doc-extract output | account, contract_id, start, end_date and/or renewal_date, term_months, auto_renew, notice_days (days, weeks, months, years or business days), notice_basis (calendar or business), annual_value, uplift_cap_pct, currency, owner. Optional: renewal_quote (the planned renewal price), escalator_pct (an increase the contract requires; a cap is only a ceiling), commitment (a usage or credit commitment for the term), pricing_model, status (Renewed, Renewal signed, Cancelled...; "Signed" alone isn't read as renewed), documents (the doc-extract folders for this contract), renews_contract (the contract_id this one renews), product. |
-| revops-doc-extract output | Optional | `--doc-extract` a folder holding one `fields.json` per document (or one file). Reads renewal_date, end_date, start_date, term_length, auto_renewal, notice_period (days, business days or months), price_uplift_cap, price_escalator, usage_commitment and arr, with the page, confidence and flags. |
+| revops-contract-extract output | Optional | `--doc-extract` a folder holding one `fields.json` per document (or one file). Reads renewal_date, end_date, start_date, term_length, auto_renewal, notice_period (days, business days or months), price_uplift_cap, price_escalator, usage_commitment and arr, with the page, confidence and flags. |
 | ARR movements | Optional | account, month, starting, new, expansion, contraction, churn; optional currency (else the code or sign in the amounts, else the contracts' currency) and churn_reason (U1-U5 codes or words like "acquired" mark unavoidable churn, left out of the back-test). Needed for retention and the back-test. Give a starting value for every account in the first month. |
 | Usage | Optional | `--usage`: account (or contract_id), month, consumed (in the commitment's unit). For commitment burn and the early-renewal list. |
 | Health signals | Optional | account, date, logins_30d, logins_prev_30d, seats_used, seats_purchased, open_tickets, nps, days_late. Dated monthly snapshots let the score be back-tested. |
@@ -243,12 +243,12 @@ soonest with the back-test verdict, the retention trend, then conflicts the user
 
 ## Grounded in
 
-- Renewals and expansion (timeline, usage renewals): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/renewals-expansion.md
-- Customer success (health inputs by business model, calibration): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/customer-success.md
-- Customer health score spec (inputs, bands and actions, lift table, AUC): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/customer-health-score-spec.md
-- Health score churn lift (the back-test method): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/health-score-churn-lift.md
-- Commitment burn rate: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/commitment-burn-rate.md
-- Renewal opportunity lead time: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/renewal-opportunity-lead-time.md
+- Renewals and expansion (timeline, usage renewals): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/renewals-expansion.md
+- Customer success (health inputs by business model, calibration): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/customer-success.md
+- Customer health score spec (inputs, bands and actions, lift table, AUC): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/customer-health-score-spec.md
+- Health score churn lift (the back-test method): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/health-score-churn-lift.md
+- Commitment burn rate: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/commitment-burn-rate.md
+- Renewal opportunity lead time: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/renewal-opportunity-lead-time.md
 
 ## References
 

@@ -26,6 +26,12 @@ TINY = os.path.join(BENCH, "fixtures", "tiny", "world.json")
 B1_SKILLS = ("pipeline-forecast", "deal-journeys", "data-audit", "icp-scoring", "territories", "deal-desk", "renewals")
 
 
+
+def skill_folder(short):
+    """Bench short id (frozen in keys and data) to the skill folder, renamed on 11 December 2026."""
+    import run_skills
+    return run_skills.RENAMED_SKILL_FOLDERS.get("revops-" + short, "revops-" + short)
+
 def tiny(style=None, messy=None):
     w = ec.load_world(TINY)
     if style:
@@ -58,7 +64,7 @@ def skill_fields(skill):
     script = {"pipeline-forecast": "pipeline_forecast.py", "deal-journeys": "deal_journeys.py",
               "data-audit": "data_audit.py", "icp-scoring": "icp_score.py", "territories": "territories.py",
               "deal-desk": "deal_check.py", "renewals": "renewals.py"}[skill]
-    path = os.path.join(PACK, "skills", "revops-" + skill, "scripts", script)
+    path = os.path.join(PACK, "skills", skill_folder(skill), "scripts", script)
     spec = importlib.util.spec_from_file_location("b1_" + skill.replace("-", "_"), path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -165,7 +171,7 @@ class Exports(unittest.TestCase):
     def test_template_columns_only(self):
         extra = {"competitor", "charge_type", "notes"}
         for s in B1_SKILLS:
-            tdir = os.path.join(PACK, "skills", "revops-" + s, "templates")
+            tdir = os.path.join(PACK, "skills", skill_folder(s), "templates")
             template = set()
             for f in os.listdir(tdir):
                 if f.endswith(".csv"):

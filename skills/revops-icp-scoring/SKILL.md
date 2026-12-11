@@ -18,8 +18,8 @@ never sends records to a data provider unless the user turns that on.
 |---|---|
 | "Define our ICP", "score these prospects", "which accounts should reps work first" | this skill |
 | Splitting accounts into territories or rep books | `revops-territories` (feed it this skill's scores) |
-| Coverage, forecast, deal risk | `revops-pipeline-forecast` |
-| CRM data is too messy to trust (duplicates, blanks) | `revops-data-audit` first |
+| Coverage, forecast, deal risk | `revops-pipeline-health-forecast` |
+| CRM data is too messy to trust (duplicates, blanks) | `revops-crm-data-audit` first |
 | Writing outreach to the ranked accounts | a prospecting or copywriting skill |
 | Live lead routing in the CRM, SLAs, round robin | write the rules down from this skill's `routing_rule` order; this skill routes a file, it does not assign records |
 
@@ -192,12 +192,12 @@ Hand back the `icp-report/` folder and a summary in chat:
 
 ## Grounded in
 
-- [Lead lifecycle](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/lead-lifecycle.md): fit, intent and lead score kept apart; intent as tiebreaker.
-- [Lead and account routing spec](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/lead-account-routing-spec.md): the rule order and the rule recorded per row.
-- [Leads at owned accounts misrouted](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/owned-account-leads-misrouted.md): owner-first routing, CSM vs AE.
-- [Stale scoring model](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-scoring-model.md): test against recent wins, retest quarterly.
-- [PQA to opportunity rate](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/pqa-to-opportunity-rate.md): product-qualified accounts.
-- [ICP, segmentation and territories](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/icp-segmentation-territories.md): BDRs on unowned accounts, domain measures.
+- [Lead lifecycle](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/connective/lead-lifecycle.md): fit, intent and lead score kept apart; intent as tiebreaker.
+- [Lead and account routing spec](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/lead-account-routing-spec.md): the rule order and the rule recorded per row.
+- [Leads at owned accounts misrouted](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/owned-account-leads-misrouted.md): owner-first routing, CSM vs AE.
+- [Stale scoring model](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-scoring-model.md): test against recent wins, retest quarterly.
+- [PQA to opportunity rate](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/pqa-to-opportunity-rate.md): product-qualified accounts.
+- [ICP, segmentation and territories](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/connective/icp-segmentation-territories.md): BDRs on unowned accounts, domain measures.
 
 ## References
 

@@ -32,7 +32,7 @@ Competitors: Mornix (72), Corvane (63), Quillon (46), Tessaro (41), Brightlark (
 ## To confirm before the run
 
 - loss reason 'Acquired' (2) isn't recognised: which category? (Price, Budget, Terms and procurement, Product fit, Timing, No decision, Champion or buyer access, Trust, No need, Competitor, Went dark, Catch-all, or keep it as its own) (reason_map)
-- some reasons read as no decision without the words 'no decision' (e.g. status quo): the win rate counts them as ordinary losses, as revops-pipeline-forecast does. Rename them in the CRM if they are no-decisions.
+- some reasons read as no decision without the words 'no decision' (e.g. status quo): the win rate counts them as ordinary losses, as revops-pipeline-health-forecast does. Rename them in the CRM if they are no-decisions.
 - competitor spelled 2 ways (Corvane, corvane): read as one
 - no stage_order in the config: give the open stages in funnel order so the stage-fit check can run (stage_fit {"Price": "Proposal", "Terms and procurement": "Negotiation"} needs those stage names)
 

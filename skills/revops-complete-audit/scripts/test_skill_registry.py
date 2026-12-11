@@ -160,6 +160,14 @@ class SiblingsInstalled(unittest.TestCase):
                 self.assertTrue(os.path.isfile(os.path.join(d, s["entrypoint"])), s["name"])
         self.assertEqual(missing, [])
 
+    def test_in_repo_folders_match_registry_names(self):
+        """Inside this repo the folders carry the registry names exactly (no fallback by entrypoint)."""
+        repo_skills = os.path.normpath(os.path.join(ROOT, ".."))
+        if os.path.normpath(skills_root()) != repo_skills:
+            self.skipTest("skills root is not this repo's skills folder")
+        folders = {d for d in os.listdir(repo_skills) if os.path.isfile(os.path.join(repo_skills, d, "SKILL.md"))}
+        self.assertEqual({s["name"] for s in REG["skills"]} | {"revops-complete-audit"}, folders)
+
     def test_check_identifiers_are_real(self):
         root = skills_root()
         for s in REG["skills"]:

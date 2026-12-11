@@ -18,7 +18,7 @@ Answer four questions from a company's own closed deals:
    rate fell while their battlecard is old.
 4. **Why do we win?** Win reasons on won deals, overall and per competitor.
 
-The win rate is revops-pipeline-forecast's, rule for rule (statuses, exclusions, no-decisions, window, narrow and
+The win rate is revops-pipeline-health-forecast's, rule for rule (statuses, exclusions, no-decisions, window, narrow and
 broad, intervals). On the same export and as-of date the two skills report the same number; a test checks it.
 
 Every finding carries its metric, the definition used, the value, the threshold with its source, and the deals
@@ -34,9 +34,9 @@ contacts a buyer, and never edits a battlecard.
 | "Why do we lose?", "are our loss reasons any good?", "how much is really no decision?" | this skill |
 | "What's our win rate against X?", "which competitor beats us most?", "are our battlecards stale?" | this skill |
 | "Do buyers agree with what reps put in the CRM?" | this skill, with `--interviews` |
-| Stage-to-stage conversion, time in stage, the paths won and lost deals took | `revops-deal-journeys` |
-| Coverage, slippage, the quarter's forecast, forecast accuracy | `revops-pipeline-forecast` (same win rate) |
-| Turning call recordings or notes into objections and CRM updates | `revops-call-notes` first; its `objections.csv` is a valid `--interviews` file here |
+| Stage-to-stage conversion, time in stage, the paths won and lost deals took | `revops-stage-conversion` |
+| Coverage, slippage, the quarter's forecast, forecast accuracy | `revops-pipeline-health-forecast` (same win rate) |
+| Turning call recordings or notes into objections and CRM updates | `revops-call-notes-to-crm` first; its `objections.csv` is a valid `--interviews` file here |
 | Running the buyer interviews, writing the battlecard | not this skill (see `sales-deals`, `customer-research`) |
 
 ## Inputs
@@ -45,12 +45,12 @@ contacts a buyer, and never edits a battlecard.
 |---|---|---|
 | Opportunities (CSV/XLSX) | Required | opportunity_id, status and/or stage, close_date. Recommended: loss_reason, competitor, segment, type, amount, currency, owner, created_date, win_reason, loss_detail. Optional: secondary_loss_reason, stage_at_loss. Open deals may stay in: only closed ones are rated, and open ones count toward "competitors on recent deals". |
 | Stage history | Recommended | `--stage-history`: opportunity_id, stage, entered_date. Gives the stage each loss happened at when the export has no stage_at_loss column. |
-| Interviews | Optional | `--interviews`: opportunity_id, source (interview, survey, call), buyer_reason, buyer_competitor, excerpt. revops-call-notes' `objections.csv` (record_id, category, quote) reads as call evidence. |
+| Interviews | Optional | `--interviews`: opportunity_id, source (interview, survey, call), buyer_reason, buyer_competitor, excerpt. revops-call-notes-to-crm' `objections.csv` (record_id, category, quote) reads as call evidence. |
 | Battlecards | Optional | `--battlecards`: competitor, last_updated, owner, next_review. |
 | Config (JSON) | Recommended | `stage_order` at least; `reason_map` for your picklist; thresholds in `references/method.md`. `templates/config.json`. |
 
 Header-only templates are in `templates/`. Column names are matched loosely (`lost_reason`, `closed_lost_reason`
-and `loss_reason` all work); the opportunity aliases are revops-pipeline-forecast's.
+and `loss_reason` all work); the opportunity aliases are revops-pipeline-health-forecast's.
 
 ## Your names: the prep run
 
@@ -98,7 +98,7 @@ listed in the report and never followed.
    `examples/`; a test fails when they are stale. `tools/make_win_loss_data.py` rebuilds the sample data.
 3. **Read the report critically before writing anything.** It opens with `## Findings` (high, medium, review).
    - **Window.** Every section reads deals closed in the 4 full fiscal quarters before the as-of quarter, as
-     revops-pipeline-forecast does. Interviews are matched to any closed deal up to the as-of date.
+     revops-pipeline-health-forecast does. Interviews are matched to any closed deal up to the as-of date.
    - **Win rate.** Broad (no-decisions count as losses) when no-decisions can be told apart, else narrow. Both are
      shown, with n and a 95% interval. Quote the definition line with the number.
    - **Loss reasons** are read into categories: cause, outcome, catch-all or blank. A reason the words don't know
@@ -149,12 +149,12 @@ Summarise in chat in this order:
 | Enterprise | an enterprise or strategic segment | interview most strategic losses; human interviews there, surveys or AI-led ones elsewhere |
 | New business and expansion | both types present | read by-type rates, not the blended headline (19% vs 45% in one vendor dataset) |
 | Product-led or hybrid | self-serve or trial deal types | keep them out of the sales win rate; cancellation reasons come from the product |
-| Usage-based pricing | `pricing_model` usage or hybrid | value rates use the committed amount, as revops-pipeline-forecast does |
+| Usage-based pricing | `pricing_model` usage or hybrid | value rates use the committed amount, as revops-pipeline-health-forecast does |
 | Seat or subscription | none of the above | no change |
 
 ## Rules
 
-- One win-rate definition, revops-pipeline-forecast's, stated on the report. Never drop no-decisions to raise it.
+- One win-rate definition, revops-pipeline-health-forecast's, stated on the report. Never drop no-decisions to raise it.
 - Every rate shows n and its interval. Under 10 deals a competitor rate is not shown.
 - Rep and buyer reasons are both kept. The truth rate never includes call excerpts.
 - Battlecard and competitive-rate links are correlation.
@@ -174,7 +174,7 @@ Summarise in chat in this order:
 
 `examples/` is a full run on the invented sample data in `sample-data/` (built by `tools/make_win_loss_data.py`;
 every company, person and competitor is made up). It shows:
-- a 33% broad win rate (n=356), the same as revops-pipeline-forecast on the same file
+- a 33% broad win rate (n=356), the same as revops-pipeline-health-forecast on the same file
 - 23% of losses blank or "Other"
 - 12 price losses in Discovery
 - a third of large losses with no detail
@@ -198,12 +198,12 @@ Decoys that are not flagged:
 
 ## Grounded in
 
-- Pipeline management (win rate, won and lost reasons): https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/pipeline-management.md
-- Loss reason quality: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/loss-reason-quality.md
-- Competitive win rate: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/competitive-win-rate.md
-- Loss reasons nobody can learn from: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/unreliable-loss-reasons.md
-- Stale playbooks and battlecards: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-playbooks-and-battlecards.md
-- Enablement, playbooks and battlecards: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/enablement-playbooks.md
+- Pipeline management (win rate, won and lost reasons): https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/connective/pipeline-management.md
+- Loss reason quality: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/loss-reason-quality.md
+- Competitive win rate: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/competitive-win-rate.md
+- Loss reasons nobody can learn from: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/unreliable-loss-reasons.md
+- Stale playbooks and battlecards: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-playbooks-and-battlecards.md
+- Enablement, playbooks and battlecards: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/connective/enablement-playbooks.md
 
 ## References
 

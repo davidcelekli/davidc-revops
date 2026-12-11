@@ -909,7 +909,7 @@ CLOSING = ("closed_won", "closed_lost", "expansion", "renewal")
 
 
 def _milestone_deals(w, base, cache):
-    """{(account, kind, date): deal ID} from a milestones file with an opportunity column (revops-deal-journeys
+    """{(account, kind, date): deal ID} from a milestones file with an opportunity column (revops-stage-conversion
     writes one), else {}."""
     if not w.get("milestones"):
         return {}
@@ -930,7 +930,7 @@ def _milestone_deals(w, base, cache):
 
 
 def _deal_spans(w, base, cache):
-    """{deal ID: (created, days created to close or None)} from a per-deal file (revops-deal-journeys'
+    """{deal ID: (created, days created to close or None)} from a per-deal file (revops-stage-conversion'
     timeline_deals.csv), else {}."""
     if not w.get("deals"):
         return {}

@@ -30,16 +30,16 @@ Results for all twelve revops skills as of 10 December 2026. There are three lay
 
 | Skill | Runner | Tests | Result |
 |---|---|---|---|
-| revops-call-notes (with email intake) | unittest | 192 | pass |
-| revops-claim-check (with QBR and board pack) | unittest | 116 | pass |
+| revops-call-notes-to-crm (with email intake) | unittest | 192 | pass |
+| revops-board-deck-check (with QBR and board pack) | unittest | 116 | pass |
 | revops-cpq | node --test | 161 | pass |
 | revops-dashboards | unittest | 304 | pass |
-| revops-data-audit | unittest | 201 | pass |
+| revops-crm-data-audit | unittest | 201 | pass |
 | revops-deal-desk | unittest | 168 | pass |
-| revops-deal-journeys | unittest | 92 | pass |
-| revops-doc-extract | node --test | 271 | pass |
+| revops-stage-conversion | unittest | 92 | pass |
+| revops-contract-extract | node --test | 271 | pass |
 | revops-icp-scoring | unittest | 88 | pass |
-| revops-pipeline-forecast | unittest | 150 | pass |
+| revops-pipeline-health-forecast | unittest | 150 | pass |
 | revops-renewals | unittest | 118 | pass |
 | revops-territories | unittest | 120 | pass |
 | **Total** | | **1,981** | **pass** |

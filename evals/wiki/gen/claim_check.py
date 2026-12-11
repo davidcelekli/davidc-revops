@@ -1,8 +1,8 @@
-"""revops-claim-check cases. Keys from the RevOps wiki (retention windows, conflicting definitions)."""
+"""revops-board-deck-check cases. Keys from the RevOps wiki (retention windows, conflicting definitions)."""
 from _lib import write_case
 
 PREFIX = "CC"
-SKILL = "revops-claim-check"
+SKILL = "revops-board-deck-check"
 CMD = "{py} {skill}/scripts/check_claims.py --doc {input}/doc.md --claims {input}/claims.json --data {input}/data --out {out}"
 NRR = {"page": "metrics/net-revenue-retention.md", "sources": ["ddog10k", "saascap", "kellogg2"]}
 CONFLICT = {"page": "failure-modes/conflicting-metric-definitions.md", "sources": ["gitlabkpi", "gitlabsup", "saascap"]}

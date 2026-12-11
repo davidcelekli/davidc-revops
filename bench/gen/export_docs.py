@@ -1,4 +1,4 @@
-"""revops-doc-extract inputs from a world's documents (lane B2).
+"""revops-contract-extract inputs from a world's documents (lane B2).
 
 export(world, out_dir, rng) writes under <out_dir>/doc-extract/, where out_dir is bench/data/<slug>/:
 
@@ -9,7 +9,7 @@ export(world, out_dir, rng) writes under <out_dir>/doc-extract/, where out_dir i
   ground_truth/<document_id>.json the document's expected values (world document.expected), never next to inputs
   manifest.json                   [{id, file, format, file_name}] (file_name = the world's human file name)
 
-Run per document (harness): node skills/revops-doc-extract/scripts/parse.ts --in <documents/file> --out <run>/<doc_id>/
+Run per document (harness): node skills/revops-contract-extract/scripts/parse.ts --in <documents/file> --out <run>/<doc_id>/
 
 Renderer conventions (doc_spec -> file), agreed here for lane A:
 - Pages are explicit. A PDF page that overflows raises; nothing moves to another page, so ground-truth pages hold.
@@ -512,7 +512,7 @@ def export(world: dict, out_dir, rng=None) -> list:
     write_json(base / "manifest.json", {"documents": manifest}, written)
     runs = {}
     for doc in manifest:
-        argv = ["node", "skills/revops-doc-extract/scripts/parse.ts", "--in", f"{{data}}/{SKILL}/{doc['file']}"]
+        argv = ["node", "skills/revops-contract-extract/scripts/parse.ts", "--in", f"{{data}}/{SKILL}/{doc['file']}"]
         opts = base / "documents" / f"{doc['id']}.options.json"
         if opts.exists():
             argv += ["--date-order", json.loads(opts.read_text())["date_order"]]

@@ -72,7 +72,7 @@ Each deal's stage path from Start to its end (Won, Lost, or Open at the as-of da
 
 Scope: deals closed 2025-10-01 to 2026-09-30, with stage history (open deals are left out).
 
-Closed deals with stage history. Reached = entered the stage or any later one; advanced = reached the next stage. Same definition as revops-pipeline-forecast's stage conversion. Each group is tested against all other deals at each stage (two-proportion test, Bonferroni over 26 comparisons where both sides have 30+ deals).
+Closed deals with stage history. Reached = entered the stage or any later one; advanced = reached the next stage. Same definition as revops-pipeline-health-forecast's stage conversion. Each group is tested against all other deals at each stage (two-proportion test, Bonferroni over 26 comparisons where both sides have 30+ deals).
 
 | Group | Stage | Reached | Advanced | Conversion | Verdict |
 |---|---|---|---|---|---|

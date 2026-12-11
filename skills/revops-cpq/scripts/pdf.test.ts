@@ -50,15 +50,15 @@ test("the same input gives the same bytes; the creation date comes from the opti
   assert.match(one.toString("latin1"), /\/CreationDate \(D:20270101000000Z\)/);
 });
 
-const VENDOR = join(SKILL_DIR, "..", "revops-doc-extract", "vendor", "pdfjs");
+const VENDOR = join(SKILL_DIR, "..", "revops-contract-extract", "vendor", "pdfjs");
 const HAS_PDFJS = existsSync(join(VENDOR, "pdf.min.mjs.gz")) && existsSync(join(VENDOR, "pdf.worker.min.mjs.gz"));
 
 // CI that must prove the PDF opens sets CPQ_REQUIRE_PDFJS=1, so a missing pdf.js fails instead of being skipped.
 test("pdf.js is present when CPQ_REQUIRE_PDFJS=1", () => {
-  if (process.env["CPQ_REQUIRE_PDFJS"] === "1") assert.ok(HAS_PDFJS, "revops-doc-extract/vendor/pdfjs is not present");
+  if (process.env["CPQ_REQUIRE_PDFJS"] === "1") assert.ok(HAS_PDFJS, "revops-contract-extract/vendor/pdfjs is not present");
 });
 
-test("pdf.js (vendored by revops-doc-extract) opens the PDF and reads its pages, text and date", { skip: HAS_PDFJS ? false : "revops-doc-extract/vendor/pdfjs is not present" }, async () => {
+test("pdf.js (vendored by revops-contract-extract) opens the PDF and reads its pages, text and date", { skip: HAS_PDFJS ? false : "revops-contract-extract/vendor/pdfjs is not present" }, async () => {
   const g = globalThis as Record<string, unknown>;
   g["DOMMatrix"] ??= class { a = 1; b = 0; c = 0; d = 1; e = 0; f = 0; };
   g["ImageData"] ??= class {};

@@ -35,7 +35,7 @@ import tempfile
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 EVAL_COMPANIES = ("quillmesh", "tallowfin", "corvaneth", "brackenfold", "pebbleward", "sorrelhaze")
 SKIP_DIRS = ("wiki",)          # evals/wiki is a held-out set: never read by this tool
-WIKI = "revops-wiki-audit/skills/revops-complete-audit/references/wiki/metrics"
+WIKI = "skills/revops-complete-audit/references/wiki/metrics"
 
 # --------------------------------------------------------------------------------------------------------------
 # 1. Inventory: every shared metric, the skills that report it, each skill's definition and where it lands.
@@ -678,7 +678,19 @@ def x_pack(folder, group_of, producers):
 # 3. Runs: the documented commands for a dataset, outputs under work/
 # --------------------------------------------------------------------------------------------------------------
 PY = sys.executable
-S = "skills/revops-{}/scripts/{}"
+# Short ids (also the examples/ and sample-data/ folder names) and the skill folders they live in.
+FOLDER = {"deal-journeys": "stage-conversion", "pipeline-forecast": "pipeline-health-forecast",
+          "data-audit": "crm-data-audit", "call-notes": "call-notes-to-crm", "doc-extract": "contract-extract",
+          "claim-check": "board-deck-check"}
+SHORT = {v: k for k, v in FOLDER.items()}
+
+
+class _Skills(str):
+    def format(self, short, script):  # noqa: A003
+        return "skills/revops-%s/scripts/%s" % (FOLDER.get(short, short), script)
+
+
+S = _Skills("skills/revops-{}/scripts/{}")
 
 
 def eval_plan(company, work):
@@ -688,11 +700,12 @@ def eval_plan(company, work):
     w = os.path.join(work, company)
     plan = []
     for name, cmd in cmds.items():
-        if name.startswith("fallback:") or name in ("revops-cpq", "revops-doc-extract", "revops-dashboards"):
+        if name.startswith("fallback:") or name in ("revops-cpq", "revops-contract-extract", "revops-dashboards"):
             continue
         argv = shlex.split(cmd.replace(f"out/evals/{company}", w))
         out = argv[argv.index("--out") + 1]
-        plan.append((name.replace("revops-", ""), argv, out, "company"))
+        short = name.replace("revops-", "")
+        plan.append((SHORT.get(short, short), argv, out, "company"))
     e = f"evals/{company}/pipeline"
     asof = "2026-11-30"
     plan.append(("win-loss", [PY, S.format("win-loss", "win_loss.py"), "--opportunities", f"{e}/opportunities.csv",
@@ -1029,7 +1042,11 @@ def main(argv=None):
     if a.report:
         with open(a.report, "w", encoding="utf-8") as fh:
             fh.write(md)
-    errors = sum(1 for r in reports for x in r["results"] if x[0] == "ERROR")
+    failed_runs = [f"{r['dataset']}: {k} {v}" for r in reports for k, v in r["status"].items()
+                   if v not in ("ok", "saved")]
+    for f in failed_runs:  # a skill that didn't run compares nothing: never let that pass silently
+        print("RUN FAILED " + f, file=sys.stderr)
+    errors = sum(1 for r in reports for x in r["results"] if x[0] == "ERROR") + len(failed_runs)
     warns = sum(1 for r in reports for x in r["results"] if x[0] == "WARNING")
     if a.json:
         print(json.dumps({"ok": errors == 0, "errors": errors, "warnings": warns, "work": work,

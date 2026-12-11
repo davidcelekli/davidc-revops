@@ -2,14 +2,14 @@
 
 Source labels: [research], [practitioner], [company], [vendor], [operator] or [pack default], as defined in
 `../../revops-icp-scoring/references/method.md`. A [pack default] is a number this pack chose without a source.
-"Shared" means the value and the rule are revops-pipeline-forecast's, kept identical on purpose. Wiki pages are
-under https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/.
+"Shared" means the value and the rule are revops-pipeline-health-forecast's, kept identical on purpose. Wiki pages are
+under https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/.
 Every key can be changed in the config JSON (`templates/config.json`); a value out of range stops the run with a
 JSON error naming the key.
 
-## Win rate: the same number as revops-pipeline-forecast
+## Win rate: the same number as revops-pipeline-health-forecast
 
-On the same opportunity export, config and as-of date, this skill and revops-pipeline-forecast report the same
+On the same opportunity export, config and as-of date, this skill and revops-pipeline-health-forecast report the same
 win rate: the same won, lost and no-decision counts, narrow and broad rates, the rate used, n and interval.
 `scripts/test_sample.py` runs both scripts on the sample data and fails if they differ.
 
@@ -30,13 +30,13 @@ broad  = won / (won + lost + no-decisions)
   outcome from the stage, else counts as lost and is noted.
 - **No-decision** [shared]: "no decision" (any spacing) in the status, stage or loss reason. A reason such as
   "Status quo" is read as the No decision *category* in the reason analysis, but the win rate counts it as an
-  ordinary loss, exactly as revops-pipeline-forecast does; the report counts these and says how to rename them.
+  ordinary loss, exactly as revops-pipeline-health-forecast does; the report counts these and says how to rename them.
 - **Exclusions, not losses** [shared; company: GitLab's stage design, wiki `failure-modes/undefined-win-rate.md`]:
   a status or stage with an `excluded_stage_words` word (duplicate, junk, spam, invalid) or an
   `unqualified_stage_words` word, or a loss reason with an excluded word, was never a deal and is left out of every
   rate. With `acceptance_stage` set and stage history, an unqualified deal that reached that stage is a loss.
 - **Rows:** no ID: left out and counted. Duplicate IDs: the first row is kept [shared].
-- **Dates and amounts:** revops-pipeline-forecast's parsers. Day/month order is decided once per file, from the
+- **Dates and amounts:** revops-pipeline-health-forecast's parsers. Day/month order is decided once per file, from the
   same seven date columns (created, close, original close, next step, last activity, stage entered, next meeting). A timestamp
   keeps the calendar date written in it (`2026-03-31T23:30:00-08:00` is 31 March, 2026-Q1): never converted to
   UTC. Amounts with an ambiguous decimal separator or a `k` suffix are a parse failure, never guessed.
@@ -45,7 +45,7 @@ broad  = won / (won + lost + no-decisions)
 - **Intervals:** 95% Wilson score interval on every rate by count (Wilson 1927) [research]; rates on fewer than
   `small_sample_n` (30) deals are marked small sample [shared, pack default]. Rates by value get no interval.
 - **One difference:** with several currencies in the export, this skill reports value rates as "not assessed"
-  (amounts are never added across currencies); revops-pipeline-forecast adds them as written and flags it. Count
+  (amounts are never added across currencies); revops-pipeline-health-forecast adds them as written and flags it. Count
   rates, the headline, are the same.
 
 Every competitor, segment, type and owner rate uses the same function and window. Win rate by segment, type and
@@ -80,7 +80,7 @@ stage history, else the deal's own stage if it isn't an exit stage, else "not as
 
 **Stage rules** (`stage_fit`) [pack default]: Price from Proposal (no price is on the table before a proposal),
 Terms and procurement from Negotiation. A loss in Discovery coded "Budget" fits (a budget can fail early).
-Needs a stage order (`stage_order`, else inferred from stage history as revops-pipeline-forecast does); without
+Needs a stage order (`stage_order`, else inferred from stage history as revops-pipeline-health-forecast does); without
 one the check is "not assessed".
 
 ## Where losses happen
@@ -97,7 +97,7 @@ Wiki `metrics/competitive-win-rate.md`.
 - **Per competitor:** the used win rate (broad or narrow, as above) over closed deals in the window with that
   competitor recorded. A cell naming several (`A; B`) counts for each. Names are matched ignoring case and
   punctuation. "None", "No competitor", "N/A" mean none; "Other", "Unknown" mean one was there, unnamed.
-- **Shown** at `competitor_min_n` (10) closed deals or more [pack default, the same 10 revops-pipeline-forecast
+- **Shown** at `competitor_min_n` (10) closed deals or more [pack default, the same 10 revops-pipeline-health-forecast
   uses for source rates]; marked small sample under 30. The wiki cites one vendor's win/loss report needing 100
   closed deals [vendor: Gong]: under `report_min_closed` (100) in the window the report says to read splits as
   indicative.
@@ -152,7 +152,7 @@ Wiki `failure-modes/stale-playbooks-and-battlecards.md` and `connective/enableme
 
 Wiki `metrics/loss-reason-quality.md` (truth rate) and `connective/pipeline-management.md`.
 
-- Rows: buyer interviews and surveys, or call-note excerpts (revops-call-notes' `objections.csv` reads directly:
+- Rows: buyer interviews and surveys, or call-note excerpts (revops-call-notes-to-crm' `objections.csv` reads directly:
   `record_id`, `category`, `quote`). A `source` naming a call, transcript, recording or meeting, or a file with
   excerpts and no reason column, is **call evidence**: the seller's side, reported apart and never in the truth rate.
 - The buyer's reason is read into the same categories as the CRM reason; with only an excerpt, the words are read
@@ -171,7 +171,7 @@ Wiki `metrics/loss-reason-quality.md` (truth rate) and `connective/pipeline-mana
 
 | Key | Default | Label |
 |---|---|---|
-| `fiscal_year_start_month` | 1 | [setting] shared with revops-pipeline-forecast |
+| `fiscal_year_start_month` | 1 | [setting] shared with revops-pipeline-health-forecast |
 | `history_quarters` | 4 | [shared] [pack default] |
 | `win_rate_basis` | broad | [shared] [pack default] following Kellogg (practitioner) |
 | `small_sample_n` | 30 | [shared] [pack default] |

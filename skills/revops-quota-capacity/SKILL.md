@@ -29,10 +29,10 @@ anyone.
 | "Are quotas too high?", "what share of ramped reps made quota?", "is quota-to-OTE right for SMB?" | this skill |
 | "Does our comp plan pay on auto-renewals?", "are our SPIFFs too long?", "draft the comp one-pager" | this skill |
 | Balancing books of accounts across reps, moving accounts, rules of engagement, segment tests | `revops-territories` (it owns balance and moves; this skill owns capacity and comp) |
-| Pipeline coverage for the quarter, forecast calls, the win rate behind the top-down plan | `revops-pipeline-forecast` |
+| Pipeline coverage for the quarter, forecast calls, the win rate behind the top-down plan | `revops-pipeline-health-forecast` |
 | Discount approvals, deal terms, booked vs billed | `revops-deal-desk` |
 | Renewal calendar, notice windows, NRR and GRR | `revops-renewals` |
-| A board-ready chart of attainment or capacity | `revops-dashboards`, then `revops-claim-check` on the numbers |
+| A board-ready chart of attainment or capacity | `revops-dashboards`, then `revops-board-deck-check` on the numbers |
 | Paying commissions, running payroll, legal review of a plan | not this skill |
 
 `revops-territories` keeps a lighter capacity check beside its balance work. The two share some things:
@@ -204,12 +204,12 @@ The AM plan, the SMB reps at 3x, a hire on a ramp quota and a four-week SPIFF ar
 
 ## Grounded in
 
-- GTM planning, quotas and compensation: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/gtm-planning-quotas.md
-- Capacity coverage: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/capacity-coverage.md
-- Quota attainment: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/quota-attainment.md
-- Quota-to-OTE ratio: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/quota-to-ote-ratio.md
-- Compensation plan that pays for the wrong behaviour: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/comp-pays-wrong-behaviour.md
-- Sales comp plan one-pager: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/sales-comp-plan-one-pager.md
+- GTM planning, quotas and compensation: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/connective/gtm-planning-quotas.md
+- Capacity coverage: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/capacity-coverage.md
+- Quota attainment: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/quota-attainment.md
+- Quota-to-OTE ratio: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/quota-to-ote-ratio.md
+- Compensation plan that pays for the wrong behaviour: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/comp-pays-wrong-behaviour.md
+- Sales comp plan one-pager: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/sales-comp-plan-one-pager.md
 
 ## References
 

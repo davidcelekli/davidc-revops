@@ -41,7 +41,7 @@ run directly by Node's type stripping. No npm install is needed: they use Node b
 | "Have them sign it", "is this signed copy intact?" for drafts, internal approvals, demos | this skill |
 | Legally binding signatures with identity checks, delivery and a trusted timestamp | a signing service; this skill only drafts the document |
 | Auditing discounts on deals already closed, booked vs billed | `revops-deal-desk` |
-| Reading a contract or order form someone sent you | `revops-doc-extract` |
+| Reading a contract or order form someone sent you | `revops-contract-extract` |
 
 ## What to ask for
 
@@ -267,12 +267,12 @@ overage billed as used are not the commitment and not recurring overbilling.
 
 ## Grounded in
 
-- CPQ and quoting: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/cpq-quoting.md
-- Discount approval matrix: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/discount-approval-matrix.md
-- Side terms agreed outside the deal desk: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/side-terms-outside-deal-desk.md
-- Custom deal sold without a feasibility check: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/custom-deal-without-feasibility-check.md
-- Unclear discount authority: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/unclear-discount-authority.md
-- Quotes built outside the CRM: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/quotes-outside-the-crm.md
+- CPQ and quoting: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/cpq-quoting.md
+- Discount approval matrix: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/discount-approval-matrix.md
+- Side terms agreed outside the deal desk: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/side-terms-outside-deal-desk.md
+- Custom deal sold without a feasibility check: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/custom-deal-without-feasibility-check.md
+- Unclear discount authority: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/unclear-discount-authority.md
+- Quotes built outside the CRM: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/quotes-outside-the-crm.md
 
 ## References
 

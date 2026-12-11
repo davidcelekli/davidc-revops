@@ -21,10 +21,10 @@ contract interpretation and any re-billing belong to the client's controller, au
 | "Are reps over-discounting?", "design our approval matrix", "do we need a deal desk?" | this skill |
 | "Does billing match our contracts?", "are we missing uplifts?" | this skill (with an invoice export) |
 | Setting list prices or packaging from scratch | a pricing skill |
-| Forecast, coverage, deal risk | `revops-pipeline-forecast` |
-| Messy CRM data in general | `revops-data-audit` |
+| Forecast, coverage, deal risk | `revops-pipeline-health-forecast` |
+| Messy CRM data in general | `revops-crm-data-audit` |
 | "Do security reviews or legal slow our deals?", "how long do contracts take to sign?" | this skill, with `--deal-events` |
-| "Do reps discount too early?", "are quotes built outside the CRM?", "does the signed order match the quote?" | this skill, with `--quotes` (and `--orders` from `revops-doc-extract`) |
+| "Do reps discount too early?", "are quotes built outside the CRM?", "does the signed order match the quote?" | this skill, with `--quotes` (and `--orders` from `revops-contract-extract`) |
 | "How fast does the deal desk decide?" | this skill, with `--approval-requests` |
 | Pricing or approving one quote before it is sent | `revops-cpq` (same approval rules, see Shared definitions) |
 | Checking metered usage against overage invoices | not this skill: it lists usage invoices as "not assessed"; that needs the usage export |
@@ -41,7 +41,7 @@ contract interpretation and any re-billing belong to the client's controller, au
 | Approval timestamps | Optional | `requested_at`, `approved_at` columns enable approval cycle time, and an approval dated after the close date is flagged ("approved after close"). |
 | Deal events (`--deal-events`) | Optional | `deal_id, event, date`, optional `stage`, `segment`: security review requested and completed, contract sent, redline rounds, signed. Enables contract and security-review cycle time by segment, redlines per deal and security reviews found late. |
 | Quote history (`--quotes`) | Optional | `deal_id, stage, created, discount_pct`, optional `quote_id, quote_total, currency, primary`. Enables early discounting and discount by stage; with `quote_id`, won deals with no CRM quote and quotes with no opportunity. |
-| Signed orders (`--orders`) | Optional | `deal_id, order_total, currency` (with `--quotes`): the file `revops-doc-extract`'s `order_row.ts` writes from each order form. Enables quote vs signed order. |
+| Signed orders (`--orders`) | Optional | `deal_id, order_total, currency` (with `--quotes`): the file `revops-contract-extract`'s `order_row.ts` writes from each order form. Enables quote vs signed order. |
 | Approval requests (`--approval-requests`) | Optional | `request_id, deal_id, level, requested_at, decided_at`. Enables deal desk turnaround in business hours by level against a service level. |
 | `--discount-bands` | Optional flag | Average discount by deal size, segment, approval level and week of quarter (`discount_by_band.csv`). |
 
@@ -259,12 +259,12 @@ commitments are recurring, while usage and overage billed in arrears are not rec
 
 ## Grounded in
 
-- Deal desk: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/deal-desk.md
-- Discount approval matrix: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/discount-approval-matrix.md
-- Procurement and security review: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/procurement-security-review.md
-- Billing and collections: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/billing-collections.md
-- Usage delivered but not billed: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/unbilled-usage.md
-- Side terms agreed outside the deal desk: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/side-terms-outside-deal-desk.md
+- Deal desk: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/deal-desk.md
+- Discount approval matrix: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/discount-approval-matrix.md
+- Procurement and security review: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/procurement-security-review.md
+- Billing and collections: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/billing-collections.md
+- Usage delivered but not billed: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/unbilled-usage.md
+- Side terms agreed outside the deal desk: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/side-terms-outside-deal-desk.md
 
 ## References
 

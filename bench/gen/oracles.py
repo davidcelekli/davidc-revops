@@ -3,13 +3,13 @@
 Independent oracle: each function follows the skill's documented method (SKILL.md, references/method.md) on
 the world records the exporter writes, and never imports or runs skill code.
 
-- deal-journeys (skills/revops-deal-journeys/references/method.md): the deals, stage history and activities
+- deal-journeys (skills/revops-stage-conversion/references/method.md): the deals, stage history and activities
   as the skill reads them (as of the export date, exit stages dropped, nothing after close), stage conversion
   by deal type and the per-deal engagement variables.
-- pipeline-forecast (skills/revops-pipeline-forecast/references/method.md): the current quarter's won
+- pipeline-forecast (skills/revops-pipeline-health-forecast/references/method.md): the current quarter's won
   bookings and team target, and the history window's win-rate counts.
 - display formats: the dashboards' numeral subset (skills/revops-dashboards/references/method.md, "Format
-  strings") and claim-check's builder formats (skills/revops-claim-check/references/method.md, "The builder").
+  strings") and claim-check's builder formats (skills/revops-board-deck-check/references/method.md, "The builder").
   A rendered figure whose exact value sits within 5% of a rounding step's half-way point, or that rounds
   onto an abbreviation boundary, gets no check (None): the skills round values more than once on the way
   (4-decimal fractions, 2-decimal KPI cells), so a figure that close to the line could print either way.

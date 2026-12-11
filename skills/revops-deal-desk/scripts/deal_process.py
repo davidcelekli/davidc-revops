@@ -5,7 +5,7 @@
                        redline rounds, and security reviews first asked for late in the deal
   --quotes             quote history with stage: discounts first offered at an early stage, discount by stage;
                        with quote ids, won deals with no CRM quote and quotes linked to no opportunity
-  --orders             signed order totals (revops-doc-extract's order_row.ts writes them): quote vs order
+  --orders             signed order totals (revops-contract-extract's order_row.ts writes them): quote vs order
   --approval-requests  deal desk turnaround in business hours, by approval level, against a service level
   --discount-bands     average discount by deal size, segment, approval level and week of quarter
 
@@ -187,7 +187,7 @@ def early_phase(stage, policy):
 
 
 def unguard(v):
-    """A cell a formula guard prefixed with ' (revops-doc-extract and this skill write them) read back as written."""
+    """A cell a formula guard prefixed with ' (revops-contract-extract and this skill write them) read back as written."""
     if isinstance(v, str) and len(v) > 1 and v[0] == "'" and v[1] in "=+-@\t\r":
         return v[1:]
     return v
@@ -538,7 +538,7 @@ def quote_integrity(m, rows, qcols, order_path, policy, deals, won, forced):
     if order_path:
         orders, ocols, onotes = read(m, order_path, "orders", forced, (), ("order_total",))
         if "deal_id" not in ocols or "order_total" not in ocols:
-            raise m.InputError("orders: needs deal_id and order_total columns (revops-doc-extract's order_row.ts "
+            raise m.InputError("orders: needs deal_id and order_total columns (revops-contract-extract's order_row.ts "
                                "writes deal_id, order_total, currency, page, source_field, confidence, flags, document)")
         tol = setting(policy, "quote_order_tolerance_pct")
         matched, mism, na = 0, [], {}
@@ -561,7 +561,7 @@ def quote_integrity(m, rows, qcols, order_path, policy, deals, won, forced):
             if not m.same_currency(ocur, q["_currency"]):
                 na[did] = "not assessed: currency mismatch"
                 continue
-            # in cents, so the limit itself is a match (as revops-doc-extract's exact compare reads it)
+            # in cents, so the limit itself is a match (as revops-contract-extract's exact compare reads it)
             oc, qc = round(o["order_total"] * 100), round(q["quote_total"] * 100)
             diff = (oc - qc) / 100
             if abs(oc - qc) * 100 <= abs(qc) * tol + 1e-6:

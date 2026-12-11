@@ -1,6 +1,6 @@
 {
  "id": "CC-02-nrr-matching-windows",
- "skill": "revops-claim-check",
+ "skill": "revops-board-deck-check",
  "title": "Trailing-12-month NRR against a trailing-12-month target",
  "command": "{py} {skill}/scripts/check_claims.py --doc {input}/doc.md --claims {input}/claims.json --data {input}/data --out {out}"
 }

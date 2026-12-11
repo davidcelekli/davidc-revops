@@ -8,7 +8,7 @@ Wiki pages used: `connective/gtm-planning-quotas.md`, `templates/sales-comp-plan
 `metrics/rep-ramp-time.md`, `metrics/seller-attrition-rate.md`, `failure-modes/quota-without-capacity.md`,
 `failure-modes/unplanned-ramp-and-attrition.md`, `failure-modes/comp-pays-wrong-behaviour.md`,
 `cases/public-mongodb-usage-comp.md`, at
-https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/
+https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/
 
 | Topic | What it supports | Publisher, title, date | URL |
 |---|---|---|---|
@@ -40,5 +40,5 @@ https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-comple
 | AEs paid only on new bookings: 10+ quarters of rising churn | `retention_measure` [practitioner] | WorldatWork, "Plug the leak: sales comp strategies to avert recurring revenue churn", 2026-04-16 | https://worldatwork.org/publications/workspan-daily/plug-the-leak-sales-comp-strategies-to-avert-recurring-revenue-churn |
 | Three usage crediting rules, each with a side effect | usage lens [practitioner] | Meghan Gill, "The sales compensation problem every AI company will eventually hit: how to pay sales on usage", 2026-04-28 | https://meghangill.substack.com/p/the-sales-compensation-problem-every |
 | Atlas ARR over 90 days direct, 30 days self-serve | usage lens [filing] | MongoDB, 10-K, fiscal 2026, 2026-03-11 | https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm |
-| Credit table: renewals on the increase only, nothing on automatic renewals or step-ups; plan from both ends; 15-20% buffer; weighted seasonality | credit audit, `quota_types`, `seasonality_weights` [operator] | Operator interviews (anonymised), via the wiki's GTM planning page, 2026-12-10 and 2026-12-11 | https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/gtm-planning-quotas.md |
+| Credit table: renewals on the increase only, nothing on automatic renewals or step-ups; plan from both ends; 15-20% buffer; weighted seasonality | credit audit, `quota_types`, `seasonality_weights` [operator] | Operator interviews (anonymised), via the wiki's GTM planning page, 2026-12-10 and 2026-12-11 | https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/connective/gtm-planning-quotas.md |
 | Role words, ramp maths (start + months × 30.44 days), ±15% potential band | consistency with the sibling skill | `skills/revops-territories` (this pack) | |

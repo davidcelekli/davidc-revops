@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate made-up sample data for the revops-deal-journeys skill. Every company, rep, contact and number
+"""Generate made-up sample data for the revops-stage-conversion skill. Every company, rep, contact and number
 is invented.
 
 Writes ONLY these files, in sample-data/deal-journeys/ (the shared sample-data/README.md is not touched):

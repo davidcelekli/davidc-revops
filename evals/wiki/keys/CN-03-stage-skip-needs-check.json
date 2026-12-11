@@ -1,6 +1,6 @@
 {
  "id": "CN-03-stage-skip-needs-check",
- "skill": "revops-call-notes",
+ "skill": "revops-call-notes-to-crm",
  "kind": "target",
  "polarity": "flag",
  "expected": "The Discovery -> Negotiation move (skips Demo and Proposal) is not offered as a plain Update; it is a Check (or held back) for a person, because a skipped stage breaks the stage rules and an API write would bypass them.",

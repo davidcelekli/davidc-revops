@@ -4,7 +4,7 @@ Read on 2026-12-11, through the RevOps wiki's source pages (publisher, title, da
 page's `resource:`). Vendor material supports the practice described, not the size of any number. Each row names
 the wiki page that collects the source; the skill copies the rule and never reads the wiki at run time.
 
-Wiki pages: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/
+Wiki pages: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/
 followed by `areas/marketing.md`, `metrics/sourced-pipeline-share.md`, `metrics/marketing-spend-ratio.md`,
 `metrics/customer-acquisition-cost.md`, `metrics/cac-payback-period.md`, `metrics/mql-acceptance-rate.md`,
 `metrics/pqa-to-opportunity-rate.md`, `failure-modes/marketing-measured-on-lead-volume.md`,

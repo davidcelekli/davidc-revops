@@ -1,10 +1,10 @@
-"""revops-deal-journeys cases, keyed to the RevOps wiki (win rate, stage definitions, stakeholders)."""
+"""revops-stage-conversion cases, keyed to the RevOps wiki (win rate, stage definitions, stakeholders)."""
 import datetime as dt
 
 from _lib import write_case
 
 PREFIX = "DJ"
-SKILL = "revops-deal-journeys"
+SKILL = "revops-stage-conversion"
 AS_OF = "2026-12-01"
 CMD = ("{py} {skill}/scripts/deal_journeys.py --opportunities {input}/opportunities.csv "
        "--stage-history {input}/stage_history.csv --activities {input}/activities.csv "

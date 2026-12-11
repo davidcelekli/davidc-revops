@@ -37,9 +37,9 @@ anonymised operator interview, not a publication.
 
 ## Wiki pages used
 
-- https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/connective/lead-lifecycle.md
-- https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/sdr-bdr.md
-- https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/templates/lead-account-routing-spec.md
+- https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/connective/lead-lifecycle.md
+- https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/sdr-bdr.md
+- https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/templates/lead-account-routing-spec.md
 - Metrics: time-to-assignment, time-to-first-touch, unassigned-lead-rate, lead-disposition-coverage,
   mql-acceptance-rate, lead-distribution-balance, lead-reassignment-rate, recycled-lead-reactivation-rate,
   sdr-meeting-conversion-rate, pipeline-per-sdr, lead-stage-conversion-rate (under `.../wiki/metrics/`).

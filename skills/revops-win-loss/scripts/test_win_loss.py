@@ -207,7 +207,7 @@ class WinRate(Run):
         w = self.s["win_rate"]
         self.assertEqual((w["narrow"], w["broad"], w["used"], w["used_n"]), (0.375, 0.3, "broad", 10))
         self.assertTrue(w["used_small_sample"])
-        self.assertIn("same as revops-pipeline-forecast", self.report)
+        self.assertIn("same as revops-pipeline-health-forecast", self.report)
 
     def test_narrow_when_no_decisions_cannot_be_told(self):
         cols = [c for c in COLS if c != "loss_reason"]

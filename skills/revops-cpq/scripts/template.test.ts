@@ -385,10 +385,10 @@ test("hostile text in edited sections opens no variable, field, block, page brea
 
 // ------------------------------------------------------------------- pdf.js
 
-const VENDOR = join(SKILL_DIR, "..", "revops-doc-extract", "vendor", "pdfjs");
+const VENDOR = join(SKILL_DIR, "..", "revops-contract-extract", "vendor", "pdfjs");
 const HAS_PDFJS = existsSync(join(VENDOR, "pdf.min.mjs.gz")) && existsSync(join(VENDOR, "pdf.worker.min.mjs.gz"));
 
-test("pdf.js (vendored by revops-doc-extract) reads the preview PDF, its banner and the new clause", { skip: HAS_PDFJS ? false : "revops-doc-extract/vendor/pdfjs is not present" }, async () => {
+test("pdf.js (vendored by revops-contract-extract) reads the preview PDF, its banner and the new clause", { skip: HAS_PDFJS ? false : "revops-contract-extract/vendor/pdfjs is not present" }, async () => {
   const g = globalThis as Record<string, unknown>;
   g["DOMMatrix"] ??= class { a = 1; b = 0; c = 0; d = 1; e = 0; f = 0; };
   g["ImageData"] ??= class {};

@@ -131,8 +131,8 @@
   }
  ],
  "commands": {
-  "revops-pipeline-forecast": "python3 skills/revops-pipeline-forecast/scripts/pipeline_forecast.py --opportunities evals/pebbleward/pipeline/opportunities.csv --targets evals/pebbleward/pipeline/targets.csv --stage-history evals/pebbleward/pipeline/stage_history.csv --snapshots evals/pebbleward/pipeline/snapshots.csv --close-date-history evals/pebbleward/pipeline/close_date_history.csv --forecast-calls evals/pebbleward/pipeline/forecast_calls.csv --as-of 2026-11-30 --out out/evals/pebbleward/pipeline",
-  "revops-data-audit": "python3 skills/revops-data-audit/scripts/data_audit.py --opportunities evals/pebbleward/data-audit/opportunities.csv --accounts evals/pebbleward/data-audit/accounts.csv --contacts evals/pebbleward/data-audit/contacts.csv --fields evals/pebbleward/data-audit/fields.csv --users evals/pebbleward/data-audit/users.csv --stages evals/pebbleward/data-audit/stages.csv --contact-roles evals/pebbleward/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/pebbleward/data-audit",
+  "revops-pipeline-health-forecast": "python3 skills/revops-pipeline-health-forecast/scripts/pipeline_forecast.py --opportunities evals/pebbleward/pipeline/opportunities.csv --targets evals/pebbleward/pipeline/targets.csv --stage-history evals/pebbleward/pipeline/stage_history.csv --snapshots evals/pebbleward/pipeline/snapshots.csv --close-date-history evals/pebbleward/pipeline/close_date_history.csv --forecast-calls evals/pebbleward/pipeline/forecast_calls.csv --as-of 2026-11-30 --out out/evals/pebbleward/pipeline",
+  "revops-crm-data-audit": "python3 skills/revops-crm-data-audit/scripts/data_audit.py --opportunities evals/pebbleward/data-audit/opportunities.csv --accounts evals/pebbleward/data-audit/accounts.csv --contacts evals/pebbleward/data-audit/contacts.csv --fields evals/pebbleward/data-audit/fields.csv --users evals/pebbleward/data-audit/users.csv --stages evals/pebbleward/data-audit/stages.csv --contact-roles evals/pebbleward/data-audit/contact_roles.csv --as-of 2026-11-30 --out out/evals/pebbleward/data-audit",
   "revops-icp-scoring": "python3 skills/revops-icp-scoring/scripts/icp_score.py --customers evals/pebbleward/icp/customers.csv --prospects evals/pebbleward/icp/prospects.csv --lost evals/pebbleward/icp/lost_deals.csv --config evals/pebbleward/icp/icp_config.json --out out/evals/pebbleward/icp",
   "revops-deal-desk": "python3 skills/revops-deal-desk/scripts/deal_check.py --deals evals/pebbleward/deal-desk/deals.csv --price-book evals/pebbleward/deal-desk/price_book.csv --invoices evals/pebbleward/deal-desk/invoices.csv --policy evals/pebbleward/deal-desk/policy.json --as-of 2026-11-30 --out out/evals/pebbleward/deal-desk",
   "revops-territories": "python3 skills/revops-territories/scripts/territories.py --accounts evals/pebbleward/territories/accounts.csv --reps evals/pebbleward/territories/reps.csv --history evals/pebbleward/territories/history.csv --locks evals/pebbleward/territories/locks.csv --as-of 2026-11-30 --out out/evals/pebbleward/territories",
@@ -141,7 +141,7 @@
  "planted": [
   {
    "id": "pebbleward-PF-stalled",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "stalled deals",
    "what": "5 open deals have sat in 'Qualified' for 150-220 days with no activity for 65-120 days and no next step. Each should be in deal_risks.csv with a 2x-stage-median reason and a no-next-step reason.",
    "records": [
@@ -186,7 +186,7 @@
   },
   {
    "id": "pebbleward-DA-stale",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "stalled deals",
    "what": "The same stalled deals have no activity for 65+ days: stale_deal issues in the CRM audit.",
    "records": [
@@ -216,7 +216,7 @@
   },
   {
    "id": "pebbleward-PF-pushed",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "repeatedly pushed deals",
    "what": "3 open deals had their close date pushed 3-5 times, the last push out of 2026-Q4. Each should be in deal_risks.csv as pushed out of the quarter and pushed 3+ times.",
    "records": [
@@ -255,7 +255,7 @@
   },
   {
    "id": "pebbleward-DA-pushes",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "repeatedly pushed deals",
    "what": "The same deals carry push_count 3+ in the CRM export: repeat_pushes issues.",
    "records": [
@@ -281,7 +281,7 @@
   },
   {
    "id": "pebbleward-PF-source",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "one source carries the pipeline",
    "what": "'Product signup' (product sign-ups) carries well over 60% of open pipeline.",
    "records": [],
@@ -296,7 +296,7 @@
   },
   {
    "id": "pebbleward-DA-dupdomain",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "duplicate accounts (same domain)",
    "what": "5 accounts were created a second time with the same domain (as www.), country and the name plus 'Ltd'. The originals hold open pipeline, so each pair should be a merge proposal with the original as survivor.",
    "records": [
@@ -342,7 +342,7 @@
   },
   {
    "id": "pebbleward-DA-invalid_email",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: invalid email",
    "what": "Contact K90003 was planted to trip the invalid_email check.",
    "records": [
@@ -364,7 +364,7 @@
   },
   {
    "id": "pebbleward-DA-role_mailbox",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: role mailbox",
    "what": "Contact K90004 was planted to trip the role_mailbox check.",
    "records": [
@@ -386,7 +386,7 @@
   },
   {
    "id": "pebbleward-DA-junk_record",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: junk record",
    "what": "Contact K90005 was planted to trip the junk_record check.",
    "records": [
@@ -408,7 +408,7 @@
   },
   {
    "id": "pebbleward-DA-email_domain_mismatch",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: email domain mismatch",
    "what": "Contact K90006 was planted to trip the email_domain_mismatch check.",
    "records": [
@@ -430,7 +430,7 @@
   },
   {
    "id": "pebbleward-DA-bounced_email",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: bounced email",
    "what": "Contact K90007 was planted to trip the bounced_email check.",
    "records": [
@@ -452,7 +452,7 @@
   },
   {
    "id": "pebbleward-DA-orphan",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "contact hygiene: orphan",
    "what": "Contact K90009 was planted to trip the orphan check.",
    "records": [
@@ -474,7 +474,7 @@
   },
   {
    "id": "pebbleward-DA-inactivecontact",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "inactive contact",
    "what": "Contact K90008 has had no activity for 520 days: an archive proposal.",
    "records": [
@@ -493,7 +493,7 @@
   },
   {
    "id": "pebbleward-DA-dupcontact",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "duplicate contacts by email",
    "what": "Two contacts were entered twice: once with the email in capitals (and an opt-out on the copy), once with a +crm tag. Each pair should be a contact merge group, and the opt-out should be kept.",
    "records": [
@@ -522,7 +522,7 @@
   },
   {
    "id": "pebbleward-DA-picklist",
-   "skill": "revops-data-audit",
+   "skill": "revops-crm-data-audit",
    "pattern": "picklist sprawl on lead source",
    "what": "lead_source carries case and spelling variants of the allowed values ('inbound', 'Out-bound', 'Partners') and a large 'Other' share.",
    "records": [],
@@ -924,7 +924,7 @@
   },
   {
    "id": "pebbleward-PF-overcall",
-   "skill": "revops-pipeline-forecast",
+   "skill": "revops-pipeline-health-forecast",
    "pattern": "over-optimistic forecaster",
    "what": "Jem Paskworth calls every quarter about 30-37% above what they close.",
    "records": [

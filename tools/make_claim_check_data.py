@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the made-up sample for revops-claim-check. Everything is invented.
+"""Generate the made-up sample for revops-board-deck-check. Everything is invented.
 
 A small seller's 2026 deal file, targets, retention and a forecast output, plus a QBR draft written from
 them with planted problems, the claims an agent would write for it, and planted.json (what the checker

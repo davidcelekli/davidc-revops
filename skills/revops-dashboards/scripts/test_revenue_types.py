@@ -286,7 +286,7 @@ class Journey(Base):
         self.assertIn("accounts", m["so_what"])
 
     def timeline_files(self):
-        """The shape revops-deal-journeys writes: timeline_touchpoints.csv and timeline_milestones.csv."""
+        """The shape revops-stage-conversion writes: timeline_touchpoints.csv and timeline_milestones.csv."""
         write_csv(os.path.join(self.dir, "tp.csv"), [
             ["account", "timestamp", "channel", "direction", "subject", "person", "opportunity_id"],
             ["B1", "2026-01-02", "Email", "outbound", "Email", "K1", ""],

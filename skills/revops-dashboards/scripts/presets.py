@@ -28,9 +28,9 @@ KINDS = (("pipeline_summary.json", "pipeline"), ("deal_desk_summary.json", "deal
          ("deal_journeys_summary.json", "deal_journeys"))
 # a skill whose summary has a generic name is detected by a file only it writes, then reads its summary
 SUMMARY_OF = {"call_notes": "summary.json"}
-SKILL_NAMES = {"pipeline": "revops-pipeline-forecast", "deal_desk": "revops-deal-desk",
-               "territories": "revops-territories", "icp": "revops-icp-scoring", "data_audit": "revops-data-audit",
-               "call_notes": "revops-call-notes", "deal_journeys": "revops-deal-journeys"}
+SKILL_NAMES = {"pipeline": "revops-pipeline-health-forecast", "deal_desk": "revops-deal-desk",
+               "territories": "revops-territories", "icp": "revops-icp-scoring", "data_audit": "revops-crm-data-audit",
+               "call_notes": "revops-call-notes-to-crm", "deal_journeys": "revops-stage-conversion"}
 
 
 def detect(folder):
@@ -2355,7 +2355,7 @@ def deal_journeys(c):
                   so_what="Usage counts one mark per account and week; deal updates count each stage move.",
                   position={"sizeX": 6, "sizeY": 7})
     else:
-        c.missing("Account timelines: timeline_touchpoints.csv is not in the folder (rerun revops-deal-journeys "
+        c.missing("Account timelines: timeline_touchpoints.csv is not in the folder (rerun revops-stage-conversion "
                   "with an activities, stage history or usage file).")
 
     # conversion differences by deal type

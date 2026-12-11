@@ -234,8 +234,8 @@ period in the unit ("project/year") keeps it recurring. Any other unit stays rec
 
 **Annual value leaves one-time fees out.** `net_annual` and `list_annual` in `deal_checks.csv` are
 the annual recurring value: one-time fees are not recurring revenue and are left out of ARR and
-NRR (wiki [bookings, billings and revenue](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/bookings-billings-revenue.md),
-[net revenue retention](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/net-revenue-retention.md)).
+NRR (wiki [bookings, billings and revenue](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/bookings-billings-revenue.md),
+[net revenue retention](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/net-revenue-retention.md)).
 The fees are reported on their own: the `one_time_fees` column and the summary's `one_time_fees`
 block (deals, total). Contract years,
 uplifts, free months and the late-start amount use the recurring value only. When the invoices
@@ -439,7 +439,7 @@ confounding caveat: hard deals can draw both an early discount and a loss.
   interval. **Quotes with no opportunity:** quote rows with a blank `deal_id`. Both are the signals
   on the wiki's quotes-outside-the-CRM page [operator].
 - **Quote vs signed order:** the primary quote (marked `primary`, else the latest by `created`, else
-  the last row) against the signed order total. `--orders` is the file `revops-doc-extract`'s
+  the last row) against the signed order total. `--orders` is the file `revops-contract-extract`'s
   `order_row.ts` writes from the order form (`deal_id, order_total, currency, page, source_field,
   confidence, flags, document`); any CSV with `deal_id` and `order_total` works. A difference above
   `quote_order_tolerance_pct` (0.5% of the quote total, the same tolerance as the price book check)
@@ -477,17 +477,17 @@ are left out and counted. With more than one currency, each band is per currency
 `discount_by_band.csv`. The wiki's average discount by band page sets the cuts; no independent
 benchmark exists for the level.
 
-Wiki pages: [procurement and security review](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/areas/procurement-security-review.md),
-[contract cycle time](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/contract-cycle-time.md),
-[security review cycle time](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/security-review-cycle-time.md),
-[security review found late](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/security-review-found-late.md),
-[redlines on every deal](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/redlines-on-every-deal.md),
-[early discounting](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/early-discounting.md),
-[quotes outside the CRM](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/quotes-outside-the-crm.md),
-[quote-order mismatch](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/quote-order-mismatch.md),
-[deal desk turnaround time](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/deal-desk-turnaround-time.md),
-[quote turnaround time](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/quote-turnaround-time.md),
-[average discount by band](https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/metrics/average-discount-by-band.md).
+Wiki pages: [procurement and security review](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/areas/procurement-security-review.md),
+[contract cycle time](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/contract-cycle-time.md),
+[security review cycle time](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/security-review-cycle-time.md),
+[security review found late](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/security-review-found-late.md),
+[redlines on every deal](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/redlines-on-every-deal.md),
+[early discounting](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/early-discounting.md),
+[quotes outside the CRM](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/quotes-outside-the-crm.md),
+[quote-order mismatch](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/quote-order-mismatch.md),
+[deal desk turnaround time](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/deal-desk-turnaround-time.md),
+[quote turnaround time](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/quote-turnaround-time.md),
+[average discount by band](https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/average-discount-by-band.md).
 
 ## Shared definitions (identical in revops-deal-desk and revops-cpq)
 

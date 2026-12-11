@@ -2,8 +2,8 @@
 
 This is a frozen, held-out set of 91 small cases: 64 for the first twelve skills, and 27 added later for the
 five newer skills (see "Round 2" below). It checks whether each skill's output matches the
-RevOps wiki's sourced definitions ([revops-wiki-audit](https://github.com/davidcelekli/revops-wiki-audit),
-`skills/revops-complete-audit/references/wiki/`), not whether the skill follows its own documented method. The pack's
+RevOps wiki's sourced definitions (`skills/revops-complete-audit/references/wiki/`
+in this repo), not whether the skill follows its own documented method. The pack's
 existing checks (`evals/`, `bench/`) grade that the skills do what their methods say. Their plant
 thresholds come from the skills' own code. These cases grade whether the methods are right.
 
@@ -132,18 +132,18 @@ Run on 11 December 2026 against the skills at commit `584846b` (origin/main befo
 
 | Skill | Cases | Pass | Pass rate | Clean control | Never-flag | Always-flag |
 |---|---|---|---|---|---|---|
-| revops-pipeline-forecast | 6 | 4 | 67% | pass | 1/6 | 0/6 |
-| revops-deal-journeys | 5 | 2 | 40% | pass | 2/5 | 2/5 |
+| revops-pipeline-health-forecast | 6 | 4 | 67% | pass | 1/6 | 0/6 |
+| revops-stage-conversion | 5 | 2 | 40% | pass | 2/5 | 2/5 |
 | revops-deal-desk | 5 | 3 | 60% | pass | 3/5 | 2/5 |
 | revops-cpq | 5 | 3 | 60% | pass | 1/5 | 4/5 |
-| revops-doc-extract | 5 | 3 | 60% | pass | 1/5 | 2/5 |
+| revops-contract-extract | 5 | 3 | 60% | pass | 1/5 | 2/5 |
 | revops-renewals | 6 | 4 | 67% | pass | 1/6 | 3/6 |
 | revops-icp-scoring | 6 | 3 | 50% | pass | 2/6 | 2/6 |
 | revops-territories | 6 | 2 | 33% | pass | 2/6 | 2/6 |
-| revops-data-audit | 5 | 3 | 60% | pass | 3/5 | 2/5 |
-| revops-call-notes | 6 | 2 | 33% | pass | 3/6 | 3/6 |
+| revops-crm-data-audit | 5 | 3 | 60% | pass | 3/5 | 2/5 |
+| revops-call-notes-to-crm | 6 | 2 | 33% | pass | 3/6 | 3/6 |
 | revops-dashboards | 4 | 2 | 50% | pass | 1/4 | 1/4 |
-| revops-claim-check | 5 | 4 | 80% | pass | 2/5 | 3/5 |
+| revops-board-deck-check | 5 | 4 | 80% | pass | 2/5 | 3/5 |
 | **all** | **64** | **35** | **55%** | 12/12 | 22/64 | 26/64 |
 
 Mutants: all 18 are killed.
@@ -305,3 +305,11 @@ lines of this set: the README row and the key derivations of PF-05, TR-03 and TR
 fixed-coverage-rule failure mode. The agent reports it did not open or use them, and its later searches were limited
 to `skills/` and `tools/`. Treat those three cases as slightly less held-out than the rest. No case, key or mutant
 changed.
+
+## Skill renames (11 December 2026)
+
+Six skills were renamed: deal-journeys to stage-conversion, pipeline-forecast to pipeline-health-forecast,
+data-audit to crm-data-audit, call-notes to call-notes-to-crm, doc-extract to contract-extract and claim-check to
+board-deck-check. Only the skill folder paths in cases, keys and mutants changed, and the manifest was rehashed
+(`--rehash`). The case ids keep their two-letter codes. Results after the rename: 90/91 cases pass (DA-04 is the known
+failure) and 23/23 mutants are caught, the same as before it.

@@ -6,7 +6,7 @@ Source labels follow the wiki's evidence labels: [company] (one firm's own pract
 choice with no source behind its size. Every threshold is a config key; a company's own written targets
 replace these defaults.
 
-Wiki root: https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/
+Wiki root: https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/
 
 ## Config file
 

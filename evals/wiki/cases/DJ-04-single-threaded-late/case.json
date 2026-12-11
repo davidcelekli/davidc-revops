@@ -1,6 +1,6 @@
 {
  "id": "DJ-04-single-threaded-late",
- "skill": "revops-deal-journeys",
+ "skill": "revops-stage-conversion",
  "title": "A Negotiation-stage deal worked through one evaluator, no decision-maker",
  "command": "{py} {skill}/scripts/deal_journeys.py --opportunities {input}/opportunities.csv --stage-history {input}/stage_history.csv --activities {input}/activities.csv --contact-roles {input}/contact_roles.csv --timeline-accounts 0 --as-of 2026-12-01 --out {out}"
 }

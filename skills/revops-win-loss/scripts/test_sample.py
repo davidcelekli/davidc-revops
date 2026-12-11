@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The skill on its sample data: every planted finding is found, every decoy is left alone, the win rate equals
-revops-pipeline-forecast's on the same file, and the sample data and examples/ are what the generator and the
+revops-pipeline-health-forecast's on the same file, and the sample data and examples/ are what the generator and the
 script produce today."""
 
 import contextlib
@@ -25,7 +25,7 @@ ROOT = os.path.normpath(os.path.join(SKILL, "..", ".."))
 SAMPLE = os.path.join(SKILL, "sample-data")
 EXAMPLES = os.path.join(SKILL, "examples")
 GENERATOR = os.path.join(ROOT, "tools", "make_win_loss_data.py")
-FORECAST = os.path.join(ROOT, "skills", "revops-pipeline-forecast", "scripts", "pipeline_forecast.py")
+FORECAST = os.path.join(ROOT, "skills", "revops-pipeline-health-forecast", "scripts", "pipeline_forecast.py")
 OPPS = os.path.join(SAMPLE, "opportunities.csv")
 ARGS = ["--opportunities", OPPS, "--stage-history", os.path.join(SAMPLE, "stage_history.csv"),
         "--interviews", os.path.join(SAMPLE, "interviews.csv"), "--battlecards", os.path.join(SAMPLE, "battlecards.csv"),
@@ -164,8 +164,8 @@ class Sample(unittest.TestCase):
         swing = [s for s in self.s["reason_shifts"] if s["from"] == "2025-Q4" and s["category"] == "Timing"]
         self.assertEqual(swing[0]["status"], "small sample: not tested")
 
-    # ----- the same win rate as revops-pipeline-forecast
-    @unittest.skipUnless(os.path.isfile(FORECAST), "revops-pipeline-forecast not alongside")
+    # ----- the same win rate as revops-pipeline-health-forecast
+    @unittest.skipUnless(os.path.isfile(FORECAST), "revops-pipeline-health-forecast not alongside")
     def test_win_rate_equals_pipeline_forecast(self):
         targets = os.path.join(self.tmp, "targets.csv")
         with open(targets, "w", encoding="utf-8") as fh:

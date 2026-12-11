@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Wiki conformance: every default either equals the value on the wiki page it cites, is shared with
-revops-pipeline-forecast (and equals its value), or is labelled a pack default or a setting, in the script and in
+revops-pipeline-health-forecast (and equals its value), or is labelled a pack default or a setting, in the script and in
 references/method.md. Run: python3 -B -m unittest test_wiki_defaults.py"""
 
 import importlib.util
@@ -15,7 +15,7 @@ sys.path.insert(0, HERE)
 import win_loss as wl  # noqa: E402
 
 METHOD = os.path.join(HERE, "..", "references", "method.md")
-FORECAST = os.path.join(HERE, "..", "..", "revops-pipeline-forecast", "scripts", "pipeline_forecast.py")
+FORECAST = os.path.join(HERE, "..", "..", "revops-pipeline-health-forecast", "scripts", "pipeline_forecast.py")
 
 # key -> (value the wiki states, wiki page that states it)
 WIKI = {
@@ -56,7 +56,7 @@ class Defaults(unittest.TestCase):
             with self.subTest(key=k, page=page):
                 self.assertEqual(wl.DEFAULTS[k], value)
 
-    @unittest.skipUnless(os.path.isfile(FORECAST), "revops-pipeline-forecast not alongside")
+    @unittest.skipUnless(os.path.isfile(FORECAST), "revops-pipeline-health-forecast not alongside")
     def test_shared_defaults_equal_pipeline_forecast(self):
         spec = importlib.util.spec_from_file_location("pipeline_forecast_for_test", FORECAST)
         pf = importlib.util.module_from_spec(spec)
@@ -72,7 +72,7 @@ class Defaults(unittest.TestCase):
                 with self.subTest(field=field):
                     self.assertEqual(names, pf.ALIASES[field])
 
-    @unittest.skipUnless(os.path.isfile(FORECAST), "revops-pipeline-forecast not alongside")
+    @unittest.skipUnless(os.path.isfile(FORECAST), "revops-pipeline-health-forecast not alongside")
     def test_parsers_and_statuses_behave_like_pipeline_forecast(self):
         spec = importlib.util.spec_from_file_location("pipeline_forecast_for_test", FORECAST)
         pf = importlib.util.module_from_spec(spec)

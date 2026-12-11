@@ -7,9 +7,9 @@ Wiki pages used: `overview.md`, `stages/sales-deal-execution.md`, `connective/pi
 `connective/enablement-playbooks.md`, `metrics/loss-reason-quality.md`, `metrics/competitive-win-rate.md`,
 `metrics/opportunity-win-rate.md`, `failure-modes/unreliable-loss-reasons.md`,
 `failure-modes/stale-playbooks-and-battlecards.md`, `failure-modes/undefined-win-rate.md`, at
-https://github.com/davidcelekli/revops-wiki-audit/blob/main/skills/revops-complete-audit/references/wiki/
+https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/
 
-The win-rate rules are revops-pipeline-forecast's; its `references/sources.md` lists the sources behind them in
+The win-rate rules are revops-pipeline-health-forecast's; its `references/sources.md` lists the sources behind them in
 full. The ones this skill cites directly are below.
 
 | Topic | What it supports | Publisher, title, date | URL |
