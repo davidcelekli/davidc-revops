@@ -1,0 +1,311 @@
+# RevOps audit: Northwind Analytics (made-up sample company)
+
+As of 2026-12-11. Profile: Horizontal SaaS, Hybrid motion, Hybrid pricing, Inside sales, Mid-market, Product-led growth (PLG), Sensitive data, Simple deals, Software platform.
+
+Every finding cites the wiki page it comes from. Brackets after a statement give the wiki's footnote id and evidence label (`standard`, `filing`, `research`, `survey`, `company`, `practitioner`, `vendor`, `operator`, `pack-default`). Statements marked unsourced are hypotheses, not established fact. Maturity levels are the auditor's judgement against the wiki's rubric.
+
+## Summary
+
+- 282 questions planned for this profile, 15 answered, 267 planned but unanswered.
+- 13 failure modes found: 8 high, 5 medium.
+- First 30 days: **#1 Stale pipeline left open**, `references/wiki/failure-modes/stale-pipeline.md`.
+- First 30 days: **#3 Stage requirements that aren't enforced**, `references/wiki/failure-modes/unenforced-stage-requirements.md`.
+- First 30 days: **#8 Discounting before value is agreed**, `references/wiki/failure-modes/early-discounting.md`.
+
+## Maturity by stage
+
+| Stage | Areas scored | Mean level | Lowest | Findings | Not scored |
+|---|---|---|---|---|---|
+| 1. Marketing and demand | 1 | 1.0 | 1 | 2 | Business development (SDR/BDR), ICP, segmentation and territories, Lead lifecycle |
+| 2. Sales and deal execution | 2 | 1.5 | 1 | 7 | CPQ and quoting, Procurement, security and compliance review, Pipeline: stages, hygiene, coverage and win/loss, Revenue forecasting |
+| 3. Contract to cash and revenue recognition | 2 | 1.0 | 1 | 2 | Finance and revenue recognition |
+| 4. Delivery and customer success | 1 | 1.0 | 1 | 1 | Customer support, Product delivery, onboarding and implementation |
+| 5. Renewal and expansion | 1 | 1.0 | 1 | 1 | - |
+| 6. The RevOps operating system | 0 | n/a | n/a | 3 | Data model, Enablement: playbooks, SOPs and battlecards, Go-to-market planning, quotas and compensation, Handoffs, Operating cadences, Reporting and dashboards, RevOps team design and hiring, Systems |
+
+Connective topics have no maturity rubric in the wiki, so they are judged by their findings only and never scored 0.
+
+## Maturity by area
+
+| Area | Level | What the rubric says at this level | To reach the next level | Page |
+|---|---|---|---|---|
+| Billing and collections | 1 Informal | A billing tool holds every customer, but schedules are typed from the contract. Usage is billed from spreadsheets. Overdue invoices are chased when someone notices.[mgi: research][unsourced] | Billing schedules are generated from the booked deal. Payment terms beyond the standard are approved. An ageing report and DSO are reviewed monthly.[operator: operator][phrules: company][stripe: vendor] | `references/wiki/areas/billing-collections.md` |
+| Closed-won handoff | 1 Informal | A signed document is expected at close, but not enforced. A person reads each contract to set up billing and provisioning by hand.[operator: operator] | Closed won requires a signed document and order fields. Order management checks deals against the paper. A report lists won deals with no provisioning.[glkpi: company][operator: operator] | `references/wiki/areas/closed-won-handoff.md` |
+| CPQ and quoting | not scored | | | `references/wiki/areas/cpq-quoting.md` |
+| Customer success | 1 Informal | CSMs are assigned, but cadence is up to each one. A health colour is set by hand. Last contact dates aren't in the CRM.[unsourced] | Tiers with a target cadence and accounts-per-CSM ratio. A formula health score on the account record. Business reviews for the top tier.[tunguz: practitioner][glhealth: company] | `references/wiki/areas/customer-success.md` |
+| Customer support | not scored | | | `references/wiki/areas/customer-support.md` |
+| Deal desk | 2 Written | a written matrix and standard exist; requests go through one channel; turnaround is roughly known.[operator: operator][unsourced] | the quoting tool enforces bands and re-approval on edits; requests are timestamped; custom and roadmap requests have their own approvers; finance sees all non-standard terms before signature.[gitorder: company][gitdd: company][evolv: filing] | `references/wiki/areas/deal-desk.md` |
+| Finance and revenue recognition | not scored | | | `references/wiki/areas/finance-revenue-recognition.md` |
+| Marketing | 1 Counting leads | MQLs are counted and targeted, but marketing and sales define them differently, and the lead source is free text.[fw2018: company] | written stage definitions, an SLA with sales, and MQL acceptance reported against a target such as 70–90%.[pedguide: vendor][shoutex: vendor] | `references/wiki/areas/marketing.md` |
+| Product delivery, onboarding and implementation | not scored | | | `references/wiki/areas/onboarding-implementation.md` |
+| Procurement, security and compliance review | not scored | | | `references/wiki/areas/procurement-security-review.md` |
+| Renewals and expansion | 1 Informal | Renewal opportunities are created by hand, often in the last months. Ownership is informal. Lost renewals have no reason.[unsourced] | Renewal opportunities are created at close for new business. A written start point exists. Lost renewals carry a churn reason. GRR and NRR are reported overall.[operator: operator][sfben: practitioner] | `references/wiki/areas/renewals-expansion.md` |
+| Sales | 1 Informal | stages exist in the CRM, but reps move deals on activity; one contact per deal is common; discount offered whenever asked.[ebsta24: vendor][unsourced] | stage exit criteria, a qualification checklist and role ownership by segment are written; technical wins and trials have criteria on paper.[operator: operator][gitwin: company] | `references/wiki/areas/sales.md` |
+| Business development (SDR/BDR) | not scored | | | `references/wiki/areas/sdr-bdr.md` |
+
+## Findings, ranked
+
+Pack default: score = severity weight (high 3, medium 2, low 1) x effort weight (S 3, M 2, L 1); ties broken by downstream failures caused, then times heard, then page path.
+
+### 1. Stale pipeline left open
+
+Severity high, effort S, score 9. Page: `references/wiki/failure-modes/stale-pipeline.md`. Area: Pipeline: stages, hygiene, coverage and win/loss (`references/wiki/connective/pipeline-management.md`).
+
+Opportunities with past or repeatedly pushed close dates, or no activity, stay open, inflating pipeline and coverage.
+
+- Heard in **SAL-Q04** (`references/wiki/areas/sales.md`): "About a third of open deals have a past close date; we clean them up at quarter end." Evidence: opportunity export, open deals with close date before the audit date.
+- Fix: Block past close dates on new or changed records.[sfval: vendor][trailheadval: vendor]
+- Fix: Count pushes. A scheduled flow can move overdue dates out 30 days and add one to a counter.[rcoop: practitioner] Reconfirm a twice-pushed date with the champion and lower its category; no deal is pushed a third time without a manager review.[revspire: vendor] One operator also required a reason and next step with every push and kept deals pushed more than twice out of commit.[operator: operator]
+- Fix: Close stalled deals as lost, including deals with no next step, and open a new opportunity if the buyer returns.[gitlab: company][pointnine: practitioner]
+- Owner: RevOps and sales managers.
+- Owner roles: CRM administrator (`references/wiki/roles/crm-administrator.md`, area owner), RevOps analyst (`references/wiki/roles/revops-analyst.md`, area owner), Sales operations (`references/wiki/roles/sales-operations.md`, area owner)
+- Metric to watch: Close-date push rate (`references/wiki/metrics/close-date-push-rate.md`), Commit slip rate (`references/wiki/metrics/commit-slip-rate.md`)
+- Metric that proves the fix: Close-date push rate (`references/wiki/metrics/close-date-push-rate.md`)
+- Templates: Weekly pipeline hygiene checklist and report spec (`references/wiki/templates/pipeline-hygiene-checklist.md`), Validation rule and stage-gate catalogue (`references/wiki/templates/validation-rule-catalogue.md`)
+- Cases: Operator case: CRM governance with stage gates and canary-tested automations (`references/wiki/cases/operator-crm-governance-and-automation-release.md`, for the area)
+- Left alone, leads to: Fixed coverage rule
+
+### 2. Stages describe seller activity, not buyer progress
+
+Severity high, effort M, score 6. Page: `references/wiki/failure-modes/seller-activity-stages.md`. Area: Pipeline: stages, hygiene, coverage and win/loss (`references/wiki/connective/pipeline-management.md`).
+
+Opportunity stages are named after things the seller does (demo, proposal sent) and have no exit criteria, so a stage says little about whether the buyer will buy.
+
+- Heard in **PIP-Q01** (`references/wiki/connective/pipeline-management.md`): "Stages are named after what the rep did: demo done, proposal sent."
+- Heard in **SAL-Q02** (`references/wiki/areas/sales.md`): "Reps move a deal to proposal once they have sent a deck. Nothing is required in the CRM." Evidence: opportunity export: 0 of 12 stage fields required.
+- Fix: Redefine each stage by what the buyer has done or confirmed.[kdemo: practitioner]
+- Fix: Write entry and exit criteria for each stage, applied the same way by every seller, and map the qualification method's elements to stages, as GitLab's published stages do.[firstround: practitioner][gitlab: company]
+- Fix: Set stage probabilities from your own conversion history, not defaults.[ktri: practitioner]
+- Owner: RevOps with sales leadership.
+- Owner roles: CRM administrator (`references/wiki/roles/crm-administrator.md`, area owner), RevOps analyst (`references/wiki/roles/revops-analyst.md`, area owner), Sales operations (`references/wiki/roles/sales-operations.md`, area owner)
+- Metric to watch: Opportunity stage conversion (`references/wiki/metrics/opportunity-stage-conversion.md`)
+- Metric that proves the fix: Opportunity stage conversion (`references/wiki/metrics/opportunity-stage-conversion.md`)
+- Templates: Opportunity stage definitions (`references/wiki/templates/opportunity-stage-definitions.md`)
+- Cases: Operator case: CRM governance with stage gates and canary-tested automations (`references/wiki/cases/operator-crm-governance-and-automation-release.md`, for the area)
+- Left alone, leads to: Fixed coverage rule, Stage requirements that aren't enforced (also found)
+
+### 3. Stage requirements that aren't enforced
+
+Severity medium, effort S, score 6. Page: `references/wiki/failure-modes/unenforced-stage-requirements.md`. Area: Pipeline: stages, hygiene, coverage and win/loss (`references/wiki/connective/pipeline-management.md`).
+
+Required information for each stage is written down or shown on screen but not enforced, so opportunities advance with blank or placeholder fields.
+
+- Heard in **CWH-Q01** (`references/wiki/areas/closed-won-handoff.md`): "A deal can be marked won without a signed order form attached."
+- Heard in **SAL-Q02** (`references/wiki/areas/sales.md`): "Reps move a deal to proposal once they have sent a deck. Nothing is required in the CRM." Evidence: opportunity export: 0 of 12 stage fields required.
+- Fix: Enforce the few fields that prove each stage's exit criteria: stage-required properties or pipeline rules in HubSpot, validation rules in Salesforce.[hsdeal: vendor][hsrules: vendor][sfval: vendor]
+- Fix: Examples from public documentation: products before passing an early stage, no close dates in the past (on new or changed records only), a reason and competitor on loss, and written detail on large losses.[sfval: vendor][trailheadval: vendor][gitlab: company]
+- Fix: One operator's company enforced, by validation rule, a value case with linked executive backer and advocate, technical sign-off before the trial ended, and a quote matching the contract before the commercial offer closed.[operator: operator]
+- Owner: RevOps, with the CRM administrator.
+- Owner roles: CRM administrator (`references/wiki/roles/crm-administrator.md`, area owner), RevOps analyst (`references/wiki/roles/revops-analyst.md`, area owner), Sales operations (`references/wiki/roles/sales-operations.md`, area owner)
+- Metric to watch: Stage field completeness (`references/wiki/metrics/stage-field-completeness.md`)
+- Metric that proves the fix: Stage field completeness (`references/wiki/metrics/stage-field-completeness.md`)
+- Templates: Opportunity stage definitions (`references/wiki/templates/opportunity-stage-definitions.md`), Validation rule and stage-gate catalogue (`references/wiki/templates/validation-rule-catalogue.md`)
+- Cases: Operator case: CRM governance with stage gates and canary-tested automations (`references/wiki/cases/operator-crm-governance-and-automation-release.md`)
+- Left alone, leads to: Loss reasons nobody can learn from
+
+### 4. Forecast by gut, with no category rules
+
+Severity high, effort M, score 6. Page: `references/wiki/failure-modes/forecast-without-category-rules.md`. Area: Sales (`references/wiki/areas/sales.md`), Revenue forecasting (`references/wiki/connective/revenue-forecasting.md`).
+
+Forecast categories exist in the CRM but have no written evidence rules, so each rep's commit means something different and the forecast is a guess.
+
+- Heard in **FCS-Q01** (`references/wiki/connective/revenue-forecasting.md`): "Managers send a number on Monday; there are no written rules for commit or best case."
+- Fix: Write evidence rules for each category. A vendor's commit checklist: a buyer with authority, a confirmed start date, a mutual action plan, an understood purchase process and a reason to buy now.[sloftfc: vendor] One operator added: pricing agreed, signing started, no known blockers, manager sign-off.[operator: operator]
+- Fix: Name the numbers. One CRO asked each leader for a commit (worst case), a most likely and a stretch number every week.[frdegnan: practitioner]
+- Fix: Let stages suggest, not decide. Map stages to default categories, let reps move a deal only within the rules, and record manager adjustments separately.[sfth: vendor] Forecasting research advises written reasons for every judgmental adjustment, and tracking whether they helped.[fildes07: research]
+- Owner: RevOps with sales leadership.
+- Owner roles: Customer success operations (`references/wiki/roles/customer-success-operations.md`, area owner), Enablement manager (`references/wiki/roles/enablement-manager.md`, area owner), RevOps leader (`references/wiki/roles/revops-leader.md`, area owner), Sales operations (`references/wiki/roles/sales-operations.md`, area owner)
+- Metric to watch: Close-date push rate (`references/wiki/metrics/close-date-push-rate.md`), Commit slip rate (`references/wiki/metrics/commit-slip-rate.md`), Forecast category conversion (`references/wiki/metrics/forecast-category-conversion.md`)
+- Metric that proves the fix: Forecast accuracy (`references/wiki/metrics/forecast-accuracy.md`)
+- Templates: Forecast call agenda and forecast category definitions (`references/wiki/templates/forecast-call-agenda.md`)
+- Cases: Public case: Datadog's land-and-expand model (`references/wiki/cases/public-datadog-land-and-expand.md`, for the area), Public case: MongoDB's three attempts at paying sellers on a usage product (`references/wiki/cases/public-mongodb-usage-comp.md`, for the area), Public case: Snowflake's consumption model, and what it did to forecasting and sales pay (`references/wiki/cases/public-snowflake-consumption-model.md`, for the area)
+- Left alone, leads to: Forecast bias: sandbagging and happy ears
+
+### 5. Manual provisioning after close
+
+Severity high, effort M, score 6. Page: `references/wiki/failure-modes/manual-provisioning-after-close.md`. Area: Closed-won handoff (`references/wiki/areas/closed-won-handoff.md`), Systems (`references/wiki/connective/systems.md`).
+
+After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.
+
+- Heard in **CWH-Q04** (`references/wiki/areas/closed-won-handoff.md`): "Support creates the workspace by hand from an email the rep sends after signature."
+- Fix: Capture delivery parameters on the quote, not after close: for a data product the data slice, field bundle, frequency and method; for an API product keys, rate limits and credit balances.[operator: operator]
+- Fix: Keep one product catalogue, with every sellable product mapped to an entitlement in the product.[operator: operator]
+- Fix: Pass the parameters automatically from the CRM to the product and to billing when the booking check passes.[operator: operator] Some companies staff this as a quote-to-cash engineering role; Ramp's sits in engineering, not RevOps.[ramp: company]
+- Owner: RevOps for the data and integration; the product or delivery team for the set-up.[operator: operator]
+- Owner roles: Business systems analyst (`references/wiki/roles/business-systems-analyst.md`, area owner), CRM administrator (`references/wiki/roles/crm-administrator.md`, area owner), Deal desk (`references/wiki/roles/deal-desk.md`, area owner), GTM engineer (`references/wiki/roles/gtm-engineer.md`, area owner), Sales operations (`references/wiki/roles/sales-operations.md`, area owner)
+- Metric to watch: Time to provision (`references/wiki/metrics/time-to-provision.md`), Won without provisioning (`references/wiki/metrics/won-without-provisioning.md`)
+- Metric that proves the fix: Time to provision (`references/wiki/metrics/time-to-provision.md`), Won without provisioning (`references/wiki/metrics/won-without-provisioning.md`)
+- Templates: Closed-won handoff package (`references/wiki/templates/closed-won-handoff-package.md`)
+- Cases: Operator case: a deal desk with a separate custom-product desk (`references/wiki/cases/operator-deal-desk-and-custom-product-desk.md`)
+- Left alone, leads to: Booked deal differs from the contract (also found)
+- Note: the wiki scopes this failure to API product, Complex deals, Data product, Usage-based; confirm it applies here
+
+### 6. Unclear discount authority
+
+Severity high, effort M, score 6. Page: `references/wiki/failure-modes/unclear-discount-authority.md`. Area: CPQ and quoting (`references/wiki/areas/cpq-quoting.md`), Deal desk (`references/wiki/areas/deal-desk.md`).
+
+Nobody can say in writing who may approve which discount or term, or the CRM doesn't enforce it, so discounts are set by whoever answers first and drift deeper at quarter end.
+
+- Heard in **SAL-Q03** (`references/wiki/areas/sales.md`): "Discount comes up on the first call when buyers ask about price. Managers approve in chat."
+- Fix: Write the matrix. Set discount bands per approver, by segment, using the discount approval matrix (references/wiki/templates/discount-approval-matrix.md). A practitioner's order: bright-line rules first, then enforce them in CPQ, with reps deciding nothing outside a small range.[saastrdisc: practitioner] A published example from 2013: reps up to 20% off list; three management levels up to 30%, 40% and 60%; above that, the chief executive.[larkinwp: research] A vendor training example: above 25% to the sales manager, above 50% to a senior vice president, legal in parallel.[sfappr: vendor] One operator ran rep, then sales manager, then sales VP, with different bands for mid-market and enterprise.[operator: operator] These are examples, not benchmarks.
+- Fix: Tie discount to something the company gets. A product-led company publishes a ladder: the discount rises with yearly spend, is only given for upfront payment, and adjusts for more years paid upfront or longer payment terms.[posthog: company] Approval requests should state the reason, the previous discount and what the company gets in return.[gitorder: company]
+- Fix: Enforce it in the quoting tool. A quote above the rep's band can't be sent until approved, and an edited quote needs approval again.[gitorder: company]
+- Owner: the deal desk or sales operations writes and maintains the matrix, often starting as part of one RevOps person's job;[revopscoop: practitioner] in one operator's chain the sales VP held the final say.[operator: operator]
+- Owner roles: Business systems analyst (`references/wiki/roles/business-systems-analyst.md`, area owner), CRM administrator (`references/wiki/roles/crm-administrator.md`, area owner), Deal desk (`references/wiki/roles/deal-desk.md`, area owner), Sales operations (`references/wiki/roles/sales-operations.md`, area owner)
+- Metric to watch: Average discount by band (`references/wiki/metrics/average-discount-by-band.md`), Non-standard deal share (`references/wiki/metrics/non-standard-deal-share.md`)
+- Metric that proves the fix: Average discount by band (`references/wiki/metrics/average-discount-by-band.md`)
+- Templates: Discount approval matrix (`references/wiki/templates/discount-approval-matrix.md`)
+- Cases: Operator case: a deal desk with a separate custom-product desk (`references/wiki/cases/operator-deal-desk-and-custom-product-desk.md`)
+- Left alone, leads to: Side terms agreed outside the deal desk
+
+### 7. Booked deal differs from the contract
+
+Severity high, effort M, score 6. Page: `references/wiki/failure-modes/booked-deal-differs-from-contract.md`. Area: Closed-won handoff (`references/wiki/areas/closed-won-handoff.md`), Data model (`references/wiki/connective/data-model.md`).
+
+The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.
+
+- Heard in **BIL-Q01** (`references/wiki/areas/billing-collections.md`): "Finance types the invoice schedule from the PDF contract."
+- Fix: One source for the deal: the approved quote syncs to the opportunity; reps can't edit products or amounts on the opportunity directly.[operator: operator]
+- Fix: Re-approval on change: any change to an approved quote goes back through approval.[glorder: company]
+- Fix: An order check at close: order management or finance compares every won deal with the signed paper and records the result; GitLab targets 95% approved without rejection.[glkpi: company]
+- Owner: RevOps for the sync and rules; finance or order management for the check. Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]
+- Owner roles: Business systems analyst (`references/wiki/roles/business-systems-analyst.md`, area owner), CRM administrator (`references/wiki/roles/crm-administrator.md`, area owner), Deal desk (`references/wiki/roles/deal-desk.md`, area owner), RevOps leader (`references/wiki/roles/revops-leader.md`, area owner), Sales operations (`references/wiki/roles/sales-operations.md`, area owner)
+- Metric to watch: Booking accuracy (`references/wiki/metrics/booking-accuracy.md`)
+- Metric that proves the fix: Booking accuracy (`references/wiki/metrics/booking-accuracy.md`)
+- Templates: Closed-won handoff package (`references/wiki/templates/closed-won-handoff-package.md`)
+- Cases: Operator case: a deal desk with a separate custom-product desk (`references/wiki/cases/operator-deal-desk-and-custom-product-desk.md`, for the area), Operator case: CRM governance with stage gates and canary-tested automations (`references/wiki/cases/operator-crm-governance-and-automation-release.md`, for the area), Operator case: renewal opportunities created at close, with churn coded avoidable or unavoidable (`references/wiki/cases/operator-renewal-at-close-and-churn-coding.md`, for the area)
+
+### 8. Discounting before value is agreed
+
+Severity medium, effort S, score 6. Page: `references/wiki/failure-modes/early-discounting.md`. Area: Sales (`references/wiki/areas/sales.md`).
+
+Reps offer or discuss discounts before the buyer has agreed the value, which goes with lower win rates and lower prices.
+
+- Heard in **SAL-Q03** (`references/wiki/areas/sales.md`): "Discount comes up on the first call when buyers ask about price. Managers approve in chat."
+- Fix: Lock discount fields and approval requests until the negotiation stage.[ebsta24: vendor]
+- Fix: Tie every discount to a give-get, such as a larger commitment, longer term, upfront payment, design-partner work or a two-year reference, from a published ladder.[phrules: company][abel: practitioner]
+- Fix: Price early deals from what the problem costs the buyer, and treat each pricing conversation as an experiment.[koomen: practitioner]
+- Owner: sales leadership with the Deal desk (references/wiki/areas/deal-desk.md); RevOps sets the field rules.
+- Owner roles: Enablement manager (`references/wiki/roles/enablement-manager.md`, area owner), Sales operations (`references/wiki/roles/sales-operations.md`, area owner)
+- Metric to watch: Average discount by band (`references/wiki/metrics/average-discount-by-band.md`)
+- Metric that proves the fix: Opportunity win rate (`references/wiki/metrics/opportunity-win-rate.md`)
+- Templates: Discount approval matrix (`references/wiki/templates/discount-approval-matrix.md`)
+
+### 9. Renewals worked late, through new-business stages
+
+Severity high, effort M, score 6. Page: `references/wiki/failure-modes/renewals-worked-late.md`. Area: Renewals and expansion (`references/wiki/areas/renewals-expansion.md`), Pipeline: stages, hygiene, coverage and win/loss (`references/wiki/connective/pipeline-management.md`).
+
+Renewal opportunities aren't created ahead of term end, or run through new-business stages with no due date or renewable amount, so risk is found too late and renewal rates can't be measured.
+
+- Heard in **REN-Q01** (`references/wiki/areas/renewals-expansion.md`): "Renewal work starts about 30 days before the date, for every account."
+- Fix: Create the renewal opportunity automatically when the deal is won, linked to it, with term and auto-renewal fields.[sfben: practitioner][revrenew: practitioner]
+- Fix: Use renewal stages when the work differs. One example: a health check, the renewal conversation, then pricing and terms.[hspipes: vendor][operator: operator]
+- Fix: Start renewal work at a set point in the term, such as day 270 of an annual subscription, with a call on usage, seats and tier.[gitrenew: company]
+- Owner: RevOps with customer success.
+- Owner roles: Compensation analyst (`references/wiki/roles/compensation-analyst.md`, area owner), CRM administrator (`references/wiki/roles/crm-administrator.md`, area owner), Customer success operations (`references/wiki/roles/customer-success-operations.md`, area owner), RevOps analyst (`references/wiki/roles/revops-analyst.md`, area owner), RevOps leader (`references/wiki/roles/revops-leader.md`, area owner), Sales operations (`references/wiki/roles/sales-operations.md`, area owner)
+- Metric to watch: Renewal opportunity lead time (`references/wiki/metrics/renewal-opportunity-lead-time.md`)
+- Metric that proves the fix: Renewal opportunity lead time (`references/wiki/metrics/renewal-opportunity-lead-time.md`)
+- Templates: Opportunity stage definitions (`references/wiki/templates/opportunity-stage-definitions.md`), Renewal playbook and churn reason codes (`references/wiki/templates/renewal-playbook-and-churn-codes.md`)
+- Cases: Operator case: renewal opportunities created at close, with churn coded avoidable or unavoidable (`references/wiki/cases/operator-renewal-at-close-and-churn-coding.md`)
+
+### 10. Health score never tested against churn
+
+Severity medium, effort M, score 4. Page: `references/wiki/failure-modes/health-score-not-validated.md`. Area: Customer success (`references/wiki/areas/customer-success.md`).
+
+The customer health score uses inputs and weights someone chose, and nobody has checked whether red accounts actually churn more than green ones.
+
+- Heard in **CSM-Q01** (`references/wiki/areas/customer-success.md`): "CSMs set a red/amber/green colour by feel. It has never been checked against churn."
+- Fix: Use the Customer health score spec (references/wiki/templates/customer-health-score-spec.md). *(no footnote on this sentence; see the page)*
+- Fix: Store snapshots. Save each account's score and inputs monthly.[hackernoon: practitioner]
+- Fix: Test against outcomes. Compare bands with actual renewals and churn, placing each by its renewal due date, and benchmark the score against a one-line usage-drop rule.[gainsight: vendor][hackernoon: practitioner] The operator's teams calibrated inputs and weights against actual churn this way.[operator: operator]
+- Owner: CS operations or RevOps, with the CS leader signing off weight changes.[unsourced]
+- Owner roles: Customer success operations (`references/wiki/roles/customer-success-operations.md`, area owner), Data scientist (`references/wiki/roles/data-scientist.md`, area owner)
+- Metric to watch: Health score churn lift (`references/wiki/metrics/health-score-churn-lift.md`)
+- Metric that proves the fix: Health score churn lift (`references/wiki/metrics/health-score-churn-lift.md`)
+- Templates: Customer health score spec (`references/wiki/templates/customer-health-score-spec.md`)
+- Cases: Operator case: tiering support by customer value, with a health score checked against churn (`references/wiki/cases/operator-support-tiering-and-health-score.md`)
+- Left alone, leads to: Renewals worked late, through new-business stages (also found)
+
+### 11. Marketing measured on lead volume
+
+Severity medium, effort M, score 4. Page: `references/wiki/failure-modes/marketing-measured-on-lead-volume.md`. Area: Marketing (`references/wiki/areas/marketing.md`), Lead lifecycle (`references/wiki/connective/lead-lifecycle.md`).
+
+Marketing's target is leads or MQLs, not pipeline, so volume rises while quality and sales acceptance fall.
+
+- Heard in **MKT-Q01** (`references/wiki/areas/marketing.md`): "About 18% of revenue on marketing. Marketing is goaled on MQL volume; nobody reports pipeline sourced." Evidence: interview with the head of marketing.
+- Fix: Move marketing's primary target from MQLs to pipeline it sourced, with a quality floor: an acceptance rate that, if missed, triggers a scoring review (one template audits scoring when more than 30% of MQLs are rejected for two months).[rework: vendor]
+- Fix: Judge channels on win rate and contract value as well as volume.[ebsta: vendor]
+- Owner: the head of marketing and the CRO, with RevOps defining the measures.
+- Owner roles: CRM administrator (`references/wiki/roles/crm-administrator.md`, area owner), Marketing operations (`references/wiki/roles/marketing-operations.md`, area owner), RevOps leader (`references/wiki/roles/revops-leader.md`, area owner), Sales operations (`references/wiki/roles/sales-operations.md`, area owner)
+- Metric to watch: MQL acceptance rate (`references/wiki/metrics/mql-acceptance-rate.md`)
+- Metric that proves the fix: Sourced pipeline share (`references/wiki/metrics/sourced-pipeline-share.md`)
+- Templates: Lead and account routing rules spec (`references/wiki/templates/lead-account-routing-spec.md`, for the area)
+- Left alone, leads to: Stale scoring model
+
+### 12. RevOps run as a ticket queue
+
+Severity medium, effort M, score 4. Page: `references/wiki/failure-modes/revops-as-ticket-queue.md`. Area: RevOps team design and hiring (`references/wiki/connective/revops-team-design.md`).
+
+RevOps has no written mandate or authority, so it spends its time on incoming requests and admin, and planning, data and process work never gets done.
+
+- Heard in **RTD-Q01** (`references/wiki/connective/revops-team-design.md`): "RevOps is two people who take requests from a shared channel; nothing written about what they own."
+- Fix: Write the mandate first. Define RevOps as a capability before designing structure or roles.[forr23: research] Name what RevOps owns, supports and doesn't touch.
+- Fix: One front door: an intake form, a scoring rule and service tiers; see the RevOps intake template (references/wiki/templates/revops-intake-and-prioritisation.md). Changes to the CRM follow the change path on Systems (references/wiki/connective/systems.md).[glsys: company]
+- Fix: Protect project time. At one scaled company, ops team members get at least 50% of their time for their department's strategic project.[workato: practitioner]
+- Owner: the RevOps leader (references/wiki/roles/revops-leader.md), with the executive they report to.
+- Owner roles: RevOps leader (`references/wiki/roles/revops-leader.md`, fix section)
+- Metric to watch: SLA compliance rate (`references/wiki/metrics/sla-compliance-rate.md`)
+- Metric that proves the fix: Forecast accuracy (`references/wiki/metrics/forecast-accuracy.md`), Metric definition coverage (`references/wiki/metrics/metric-definition-coverage.md`)
+- Templates: RevOps intake and prioritisation (`references/wiki/templates/revops-intake-and-prioritisation.md`, for the area)
+
+### 13. Self-serve and sales run as separate funnels
+
+Severity high, effort L, score 3. Page: `references/wiki/failure-modes/self-serve-and-sales-split.md`. Area: Lead lifecycle (`references/wiki/connective/lead-lifecycle.md`).
+
+Product signups and sales leads live in separate systems and stages, so product signals never reach sales and nobody owns the accounts in between.
+
+- Heard in **SAL-Q08** (`references/wiki/areas/sales.md`): "Self-serve accounts over 20 seats get a rep, but the rep cannot see what the customer already bought online."
+- Fix: Join product users to CRM accounts. Anthropic converts personal emails to work emails so signups can be matched to a company (vendor case study).[clay: vendor]
+- Fix: Define PQL and PQA thresholds and route accounts, not signups. A PQL is one user; a PQA groups connected users to show the account's potential, and working only PQLs means chasing the easiest prospects.[poyar: vendor] One practitioner example scores accounts 1–100 daily and sends 80+ to sales; thresholds need testing.[verna: practitioner][pocus: vendor] A new signup is not an MQL.[verna: practitioner]
+- Fix: Write the ownership rule by threshold, and log a paying account entering sales as expansion. A qualified signal from an existing customer goes to customer success.[pocus: vendor]
+- Owner: RevOps, with product and data teams.
+- Owner roles: CRM administrator (`references/wiki/roles/crm-administrator.md`, area owner), Marketing operations (`references/wiki/roles/marketing-operations.md`, area owner), Sales operations (`references/wiki/roles/sales-operations.md`, area owner)
+- Metric to watch: PQA conversion to opportunity (`references/wiki/metrics/pqa-to-opportunity-rate.md`)
+- Metric that proves the fix: PQA conversion to opportunity (`references/wiki/metrics/pqa-to-opportunity-rate.md`)
+- Templates: Lead and account routing rules spec (`references/wiki/templates/lead-account-routing-spec.md`, for the area)
+- Cases: Operator case: prepaid credits, burn-down and early renewal (`references/wiki/cases/operator-usage-credits-and-early-renewal.md`), Public case: Datadog's land-and-expand model (`references/wiki/cases/public-datadog-land-and-expand.md`)
+- Left alone, leads to: Leads at owned accounts misrouted
+
+## 30/60/90-day plan
+
+Pack default: effort sets the window (S in 30 days, M in 60, L in 90); the first 30 days hold at most 3 fixes, the rest move to days 31-60.
+
+### Days 1-30
+
+- Take a baseline of the signal metrics before changing anything: Close-date push rate, Commit slip rate, Opportunity stage conversion, Stage field completeness, Forecast category conversion, Time to provision, Won without provisioning, Average discount by band, Non-standard deal share, Booking accuracy, Renewal opportunity lead time, Health score churn lift, MQL acceptance rate, SLA compliance rate, PQA conversion to opportunity.
+- **#1 Stale pipeline left open.** Block past close dates on new or changed records.[sfval: vendor][trailheadval: vendor] Owner: RevOps and sales managers. Done when: Close-date push rate moves as the page says. (`references/wiki/failure-modes/stale-pipeline.md`)
+- **#3 Stage requirements that aren't enforced.** Enforce the few fields that prove each stage's exit criteria: stage-required properties or pipeline rules in HubSpot, validation rules in Salesforce.[hsdeal: vendor][hsrules: vendor][sfval: vendor] Owner: RevOps, with the CRM administrator. Done when: Stage field completeness moves as the page says. (`references/wiki/failure-modes/unenforced-stage-requirements.md`)
+- **#8 Discounting before value is agreed.** Lock discount fields and approval requests until the negotiation stage.[ebsta24: vendor] Owner: sales leadership with the Deal desk (references/wiki/areas/deal-desk.md); RevOps sets the field rules. Done when: Opportunity win rate moves as the page says. (`references/wiki/failure-modes/early-discounting.md`)
+
+### Days 31-60
+
+- **#2 Stages describe seller activity, not buyer progress.** Redefine each stage by what the buyer has done or confirmed.[kdemo: practitioner] Owner: RevOps with sales leadership. Done when: Opportunity stage conversion moves as the page says. (`references/wiki/failure-modes/seller-activity-stages.md`)
+- **#4 Forecast by gut, with no category rules.** Write evidence rules for each category. A vendor's commit checklist: a buyer with authority, a confirmed start date, a mutual action plan, an understood purchase process and a reason to buy now.[sloftfc: vendor] One operator added: pricing agreed, signing started, no known blockers, manager sign-off.[operator: operator] Owner: RevOps with sales leadership. Done when: Forecast accuracy moves as the page says. (`references/wiki/failure-modes/forecast-without-category-rules.md`)
+- **#5 Manual provisioning after close.** Capture delivery parameters on the quote, not after close: for a data product the data slice, field bundle, frequency and method; for an API product keys, rate limits and credit balances.[operator: operator] Owner: RevOps for the data and integration; the product or delivery team for the set-up.[operator: operator]. Done when: Time to provision, Won without provisioning moves as the page says. (`references/wiki/failure-modes/manual-provisioning-after-close.md`)
+- **#6 Unclear discount authority.** Write the matrix. Set discount bands per approver, by segment, using the discount approval matrix (references/wiki/templates/discount-approval-matrix.md). A practitioner's order: bright-line rules first, then enforce them in CPQ, with reps deciding nothing outside a small range.[saastrdisc: practitioner] A published example from 2013: reps up to 20% off list; three management levels up to 30%, 40% and 60%; above that, the chief executive.[larkinwp: research] A vendor training example: above 25% to the sales manager, above 50% to a senior vice president, legal in parallel.[sfappr: vendor] One operator ran rep, then sales manager, then sales VP, with different bands for mid-market and enterprise.[operator: operator] These are examples, not benchmarks. Owner: the deal desk or sales operations writes and maintains the matrix, often starting as part of one RevOps person's job;[revopscoop: practitioner] in one operator's chain the sales VP held the final say.[operator: operator]. Done when: Average discount by band moves as the page says. (`references/wiki/failure-modes/unclear-discount-authority.md`)
+- **#7 Booked deal differs from the contract.** One source for the deal: the approved quote syncs to the opportunity; reps can't edit products or amounts on the opportunity directly.[operator: operator] Owner: RevOps for the sync and rules; finance or order management for the check. Common snag: the check becomes a quarter-end bottleneck and deals are waved through, so check during the quarter.[unsourced]. Done when: Booking accuracy moves as the page says. (`references/wiki/failure-modes/booked-deal-differs-from-contract.md`)
+- **#9 Renewals worked late, through new-business stages.** Create the renewal opportunity automatically when the deal is won, linked to it, with term and auto-renewal fields.[sfben: practitioner][revrenew: practitioner] Owner: RevOps with customer success. Done when: Renewal opportunity lead time moves as the page says. (`references/wiki/failure-modes/renewals-worked-late.md`)
+- **#10 Health score never tested against churn.** Use the Customer health score spec (references/wiki/templates/customer-health-score-spec.md). Owner: CS operations or RevOps, with the CS leader signing off weight changes.[unsourced]. Done when: Health score churn lift moves as the page says. (`references/wiki/failure-modes/health-score-not-validated.md`)
+- **#11 Marketing measured on lead volume.** Move marketing's primary target from MQLs to pipeline it sourced, with a quality floor: an acceptance rate that, if missed, triggers a scoring review (one template audits scoring when more than 30% of MQLs are rejected for two months).[rework: vendor] Owner: the head of marketing and the CRO, with RevOps defining the measures. Done when: Sourced pipeline share moves as the page says. (`references/wiki/failure-modes/marketing-measured-on-lead-volume.md`)
+- **#12 RevOps run as a ticket queue.** Write the mandate first. Define RevOps as a capability before designing structure or roles.[forr23: research] Name what RevOps owns, supports and doesn't touch. Owner: the RevOps leader (references/wiki/roles/revops-leader.md), with the executive they report to. Done when: Forecast accuracy, Metric definition coverage moves as the page says. (`references/wiki/failure-modes/revops-as-ticket-queue.md`)
+
+### Days 61-90
+
+- **#13 Self-serve and sales run as separate funnels.** Join product users to CRM accounts. Anthropic converts personal emails to work emails so signups can be matched to a company (vendor case study).[clay: vendor] Owner: RevOps, with product and data teams. Done when: PQA conversion to opportunity moves as the page says. (`references/wiki/failure-modes/self-serve-and-sales-split.md`)
+- Re-score maturity with the same rubric and read the proof metrics against the day-30 baseline: Close-date push rate, Opportunity stage conversion, Stage field completeness, Forecast accuracy, Time to provision, Won without provisioning, Average discount by band, Booking accuracy, Opportunity win rate, Renewal opportunity lead time, Health score churn lift, Sourced pipeline share, Metric definition coverage, PQA conversion to opportunity.
+
+## Planned but not answered
+
+MKT-Q02, MKT-Q03, MKT-Q04, MKT-Q05, MKT-Q06, MKT-Q07, MKT-Q08, MKT-Q09, MKT-Q10, MKT-Q11, SDR-Q01, SDR-Q02, SDR-Q03, SDR-Q04, SDR-Q05, SDR-Q06, SDR-Q07, SDR-Q08, SDR-Q09, SDR-Q10, SDR-Q11, ICP-Q01, ICP-Q02, ICP-Q03, ICP-Q04, ICP-Q05, ICP-Q06, ICP-Q07, ICP-Q08, ICP-Q09, ICP-Q10, ICP-Q11, LLC-Q02, LLC-Q03, LLC-Q04, LLC-Q05, LLC-Q06, LLC-Q07, LLC-Q08, LLC-Q09, LLC-Q10, LLC-Q11, LLC-Q12, LLC-Q13, LLC-Q14, LLC-Q15, LLC-Q17, LLC-Q18, LLC-Q19, LLC-Q20, CPQ-Q01, CPQ-Q02, CPQ-Q03, CPQ-Q04, CPQ-Q05, CPQ-Q06, CPQ-Q07, CPQ-Q08, CPQ-Q09, CPQ-Q10, DDK-Q02, DDK-Q03, DDK-Q04, DDK-Q05, DDK-Q06, DDK-Q07, DDK-Q08, DDK-Q09, DDK-Q10, PSC-Q01, PSC-Q03, PSC-Q04, PSC-Q05, PSC-Q06, PSC-Q07, PSC-Q09, PSC-Q10, PSC-Q11, PSC-Q13, PSC-Q14, SAL-Q01, SAL-Q05, SAL-Q06, SAL-Q07, SAL-Q09, SAL-Q10, SAL-Q13, PIP-Q02, PIP-Q03, PIP-Q04, PIP-Q05, PIP-Q06, PIP-Q07, PIP-Q08, PIP-Q09, PIP-Q10, PIP-Q11, PIP-Q12, PIP-Q13, PIP-Q14, PIP-Q15, PIP-Q17, FCS-Q02, FCS-Q03, FCS-Q04, FCS-Q05, FCS-Q06, FCS-Q07, FCS-Q08, FCS-Q09, FCS-Q10, FCS-Q11, FCS-Q12, BIL-Q02, BIL-Q03, BIL-Q04, BIL-Q05, BIL-Q06, BIL-Q07, BIL-Q08, BIL-Q10, CWH-Q02, CWH-Q03, CWH-Q05, CWH-Q07, CWH-Q08, CWH-Q10, FIN-Q01, FIN-Q02, FIN-Q03, FIN-Q04, FIN-Q05, FIN-Q07, FIN-Q08, FIN-Q09, CSM-Q02, CSM-Q03, CSM-Q04, CSM-Q05, CSM-Q06, CSM-Q07, CSM-Q08, CSM-Q09, CSM-Q10, CSM-Q11, CSM-Q12, SUP-Q01, SUP-Q02, SUP-Q03, SUP-Q04, SUP-Q05, SUP-Q06, SUP-Q07, SUP-Q09, SUP-Q10, ONB-Q01, ONB-Q02, ONB-Q03, ONB-Q04, ONB-Q05, ONB-Q06, ONB-Q07, ONB-Q08, ONB-Q09, ONB-Q10, ONB-Q11, ONB-Q12, REN-Q02, REN-Q03, REN-Q04, REN-Q05, REN-Q06, REN-Q07, REN-Q08, REN-Q09, REN-Q10, REN-Q11, REN-Q12, DMO-Q01, DMO-Q02, DMO-Q03, DMO-Q04, DMO-Q05, DMO-Q06, DMO-Q07, DMO-Q08, DMO-Q09, DMO-Q10, DMO-Q11, ENB-Q01, ENB-Q02, ENB-Q03, ENB-Q04, ENB-Q05, ENB-Q06, ENB-Q07, ENB-Q08, ENB-Q09, PLN-Q01, PLN-Q02, PLN-Q03, PLN-Q04, PLN-Q05, PLN-Q06, PLN-Q07, PLN-Q08, PLN-Q09, PLN-Q11, PLN-Q12, PLN-Q13, PLN-Q14, PLN-Q15, HND-Q01, HND-Q02, HND-Q04, HND-Q05, HND-Q06, HND-Q07, HND-Q08, HND-Q09, HND-Q10, HND-Q11, HND-Q12, HND-Q13, CAD-Q01, CAD-Q02, CAD-Q03, CAD-Q04, CAD-Q05, CAD-Q06, CAD-Q07, CAD-Q08, CAD-Q09, CAD-Q10, CAD-Q11, RPT-Q01, RPT-Q02, RPT-Q03, RPT-Q04, RPT-Q05, RPT-Q06, RPT-Q07, RPT-Q08, RPT-Q09, RPT-Q10, RPT-Q11, RPT-Q12, RTD-Q02, RTD-Q03, RTD-Q04, RTD-Q05, RTD-Q06, RTD-Q07, RTD-Q08, SYS-Q01, SYS-Q02, SYS-Q03, SYS-Q04, SYS-Q05, SYS-Q06, SYS-Q07, SYS-Q08, SYS-Q09, SYS-Q10, SYS-Q11, SYS-Q12, SYS-Q13
+
+These areas are not assessed, which is not the same as healthy.

@@ -1,0 +1,29 @@
+{
+  "company": "Northwind Analytics (made-up sample company)",
+  "answers": {
+    "MKT-Q01": {"answer": "About 18% of revenue on marketing. Marketing is goaled on MQL volume; nobody reports pipeline sourced.", "heard": ["marketing-measured-on-lead-volume"], "evidence": "interview with the head of marketing"},
+    "LLC-Q01": {"answer": "Lead stages are written in a shared doc that sales and marketing both signed last year.", "heard": []},
+    "SAL-Q02": {"answer": "Reps move a deal to proposal once they have sent a deck. Nothing is required in the CRM.", "heard": ["seller-activity-stages", "unenforced-stage-requirements"], "evidence": "opportunity export: 0 of 12 stage fields required"},
+    "SAL-Q03": {"answer": "Discount comes up on the first call when buyers ask about price. Managers approve in chat.", "heard": ["early-discounting", "unclear-discount-authority"]},
+    "SAL-Q04": {"answer": "About a third of open deals have a past close date; we clean them up at quarter end.", "heard": ["stale-pipeline"], "evidence": "opportunity export, open deals with close date before the audit date"},
+    "SAL-Q08": {"answer": "Self-serve accounts over 20 seats get a rep, but the rep cannot see what the customer already bought online.", "heard": ["self-serve-and-sales-split"]},
+    "DDK-Q01": {"answer": "Up to 15% the manager, above that the VP. It is written in the sales handbook.", "heard": []},
+    "PIP-Q01": {"answer": "Stages are named after what the rep did: demo done, proposal sent.", "heard": ["seller-activity-stages"]},
+    "FCS-Q01": {"answer": "Managers send a number on Monday; there are no written rules for commit or best case.", "heard": ["forecast-without-category-rules"]},
+    "CWH-Q01": {"answer": "A deal can be marked won without a signed order form attached.", "heard": ["unenforced-stage-requirements"]},
+    "CWH-Q04": {"answer": "Support creates the workspace by hand from an email the rep sends after signature.", "heard": ["manual-provisioning-after-close"]},
+    "BIL-Q01": {"answer": "Finance types the invoice schedule from the PDF contract.", "heard": ["booked-deal-differs-from-contract"]},
+    "CSM-Q01": {"answer": "CSMs set a red/amber/green colour by feel. It has never been checked against churn.", "heard": ["health-score-not-validated"]},
+    "REN-Q01": {"answer": "Renewal work starts about 30 days before the date, for every account.", "heard": ["renewals-worked-late"]},
+    "RTD-Q01": {"answer": "RevOps is two people who take requests from a shared channel; nothing written about what they own.", "heard": ["revops-as-ticket-queue"]}
+  },
+  "maturity": {
+    "marketing": {"level": 1, "evidence": "MQL targets only; no sourced-pipeline report"},
+    "sales": {"level": 1, "evidence": "stages exist, moved on activity; discount offered early"},
+    "deal-desk": 2,
+    "closed-won-handoff": 1,
+    "billing-collections": 1,
+    "customer-success": 1,
+    "renewals-expansion": 1
+  }
+}
