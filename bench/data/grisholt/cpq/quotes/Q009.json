@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "51 Example Road",
+    "billing_contact": "Rhea Kixlaev",
+    "billing_email": "ap@stondthen.example",
+    "company_number": "CN-17343",
+    "name": "Stondthen",
+    "phone": "555-0184",
+    "po_number": "PO-2281",
+    "registered_address": "61 Example Road",
+    "tax_id": "EX-TAX-789055"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "56",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Stondthen",
+  "signatories": [
+    {
+      "email": "rhea.kixlaev@stondthen.example",
+      "name": "Rhea Kixlaev",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "keld.greimiv@grisholt.example",
+      "name": "Keld Greimiv",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Stondthen only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GRIS-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Grisholt Inc.",
+    "seller_name": "Grisholt",
+    "use_case": "Operations for Stondthen"
+  }
+}

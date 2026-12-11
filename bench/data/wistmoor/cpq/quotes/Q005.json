@@ -1,0 +1,57 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "21 Example Road",
+    "billing_contact": "Hollis Stejith",
+    "billing_email": "ap@gindport.example",
+    "company_number": "CN-61477",
+    "name": "Gindport",
+    "phone": "555-0129",
+    "po_number": "PO-3756",
+    "registered_address": "51 Example Road",
+    "tax_id": "EX-TAX-658900"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "22",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Gindport",
+  "signatories": [
+    {
+      "email": "hollis.stejith@gindport.example",
+      "name": "Hollis Stejith",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "fia.stouvhan@wistmoor.example",
+      "name": "Fia Stouvhan",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Gindport only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-WIST-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Wistmoor Ltd",
+    "seller_name": "Wistmoor",
+    "use_case": "Reporting for Gindport"
+  }
+}

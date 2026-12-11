@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Ferkdeiv Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Mael Quangrim",
+      "email": "mael.quangrim@ferkdeiv.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Fenn Zosmy",
+      "email": "fenn.zosmy@elmbriar.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "18551c2ee008f631eee4c03256021a67793e57753aced065a8b9e673deefc471",
+    "document.html": "b8bae282cbd3efe678e233190e25c817ded619587fc0a26074d36b5bf23588d1",
+    "document.pdf": "2e2d8cb831554d8b805641e26c35d2ec6a5da76d606511e623d4a993267b88d3"
+  },
+  "replaced_characters": []
+}

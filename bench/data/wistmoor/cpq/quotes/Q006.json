@@ -1,0 +1,62 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "47 Example Road",
+    "billing_contact": "Liv Drevjask",
+    "billing_email": "ap@rumgate.example",
+    "company_number": "CN-17248",
+    "name": "Rumgate",
+    "phone": "555-0181",
+    "po_number": "PO-4258",
+    "registered_address": "25 Example Road",
+    "tax_id": "EX-TAX-618168"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "12",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Rumgate",
+  "signatories": [
+    {
+      "email": "liv.drevjask@rumgate.example",
+      "name": "Liv Drevjask",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zara.zixpia@wistmoor.example",
+      "name": "Zara Zixpia",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NL",
+    "entities_covered": "Rumgate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-WIST-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Wistmoor Ltd",
+    "seller_name": "Wistmoor",
+    "use_case": "Reporting for Rumgate"
+  }
+}

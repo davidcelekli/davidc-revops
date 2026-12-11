@@ -1,0 +1,10 @@
+sku,name,family,description,list_price,unit,billing,active,currency
+DATA-EXPORT,Data export add-on,addons,Scheduled exports,,year,recurring,true,USD
+LEGACY-ADD,Legacy add-on,addons,Legacy add-on (addons),7300,year,recurring,false,USD
+ONBOARD,Onboarding,services,Onboarding (services),15200,project,one_time,true,USD
+PLAT-CORE,Core platform,platform,Core platform (platform),60600,year,recurring,true,USD
+PLAT-PRO,Pro platform,platform,Pro platform (platform),121000,year,recurring,true,USD
+SEAT,User seat,seats,User seat (seats),695,user,recurring,true,USD
+SUP-PREM,Premium support,support,Premium support (support),21200,year,recurring,true,USD
+TRAIN,Training day,services,Training day (services),6100,project,one_time,true,USD
+USAGE-UNIT,Usage units (thousand),usage,Usage units (thousand) (usage),2,unit,usage,true,USD

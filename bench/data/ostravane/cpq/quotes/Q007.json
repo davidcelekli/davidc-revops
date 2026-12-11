@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "25 Example Road",
+    "billing_contact": "Téo Jantrilt",
+    "billing_email": "ap@draerkthelt.example",
+    "company_number": "CN-42964",
+    "name": "Draerkthelt plc",
+    "phone": "555-0189",
+    "po_number": "PO-5406",
+    "registered_address": "77 Example Road",
+    "tax_id": "EX-TAX-389922"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "24",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Draerkthelt plc",
+  "signatories": [
+    {
+      "email": "teo.jantrilt@draerkthelt.example",
+      "name": "Téo Jantrilt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "yves.diltthu@ostravane.example",
+      "name": "Yves Diltthu",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Draerkthelt plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-OSTR-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ostravane Inc.",
+    "seller_name": "Ostravane",
+    "use_case": "Compliance for Draerkthelt plc"
+  }
+}

@@ -159,7 +159,7 @@ class PrefixedDollarAmounts(unittest.TestCase):
         # A$, C$, US$ ... as non-US CRM exports write them; an unknown prefix stays unreadable
         for v, x in (("A$339,608.62", 339608.62), ("AU$1,200", 1200), ("C$5", 5), ("CA$ 5", 5), ("US$1,200.50", 1200.5),
                      ("NZ$10", 10), ("HK$10", 10), ("S$10", 10), ("SG$10", 10), ("MX$10", 10), ("R$10", 10),
-                     ("a$7", 7), ("$1,200", 1200)):
+                     ("a$7", 7), ("$1,200", 1200), ("\u20a9452045325.72", 452045325.72)):
             self.assertEqual(m.parse_amount(v), x, v)
         for v in ("ZZ$5", "X$5"):
             self.assertIsNone(m.parse_amount(v), v)

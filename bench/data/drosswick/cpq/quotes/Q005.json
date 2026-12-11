@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "8 Example Road",
+    "billing_contact": "Odo Zilquei",
+    "billing_email": "ap@reiwell.example",
+    "company_number": "CN-64363",
+    "name": "Reiwell",
+    "phone": "555-0108",
+    "po_number": "PO-1094",
+    "registered_address": "29 Example Road",
+    "tax_id": "EX-TAX-490643"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "10",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Reiwell",
+  "signatories": [
+    {
+      "email": "odo.zilquei@reiwell.example",
+      "name": "Odo Zilquei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "odo.fibaend@drosswick.example",
+      "name": "Odo Fibaend",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Reiwell only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-DROS-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Drosswick Inc.",
+    "seller_name": "Drosswick",
+    "use_case": "Operations for Reiwell"
+  }
+}

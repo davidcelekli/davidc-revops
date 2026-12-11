@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "55 Example Road",
+    "billing_contact": "Odo Griathtou",
+    "billing_email": "ap@nusjae.example",
+    "company_number": "CN-29296",
+    "name": "Nusjae LLC",
+    "phone": "555-0120",
+    "po_number": "PO-1120",
+    "registered_address": "46 Example Road",
+    "tax_id": "EX-TAX-177571"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "57",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Nusjae LLC",
+  "signatories": [
+    {
+      "email": "odo.griathtou@nusjae.example",
+      "name": "Odo Griathtou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "perrin.prouboult@wistmoor.example",
+      "name": "Perrin Prouboult",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Nusjae LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-WIST-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Wistmoor Ltd",
+    "seller_name": "Wistmoor",
+    "use_case": "Automation for Nusjae LLC"
+  }
+}

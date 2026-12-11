@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Nyfield",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Jory Quagae",
+      "email": "jory.quagae@nyfield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Soren Grourntreim",
+      "email": "soren.grourntreim@feldspire.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "c05476326c185bed60ad4bccf3b04017c6eb3a7c526c6c11439efa9b7f8a2cd8",
+    "document.html": "3d115920b029667e68be72d5b6838101ca55b1c6bb04f4e14f12e4eae49939c7",
+    "document.pdf": "482d26fc2dfaa7b3075a0adec8575cb08d360cf331d922bcbebb6ebb1d384679"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,66 @@
+{
+  "placeholders": {
+    "data": "bench/data/<slug>",
+    "run": "bench/out/<run_id>/<slug>"
+  },
+  "runs": {
+    "call-notes": [
+      "python3",
+      "skills/revops-dashboards/scripts/build_dashboard.py",
+      "--from-skill",
+      "{run}/call-notes/notes",
+      "--out",
+      "{run}/dashboards/call-notes"
+    ],
+    "data-audit": [
+      "python3",
+      "skills/revops-dashboards/scripts/build_dashboard.py",
+      "--from-skill",
+      "{run}/data-audit/main",
+      "--out",
+      "{run}/dashboards/data-audit"
+    ],
+    "deal-desk": [
+      "python3",
+      "skills/revops-dashboards/scripts/build_dashboard.py",
+      "--from-skill",
+      "{run}/deal-desk/main",
+      "--out",
+      "{run}/dashboards/deal-desk"
+    ],
+    "icp-scoring": [
+      "python3",
+      "skills/revops-dashboards/scripts/build_dashboard.py",
+      "--from-skill",
+      "{run}/icp-scoring/main",
+      "--out",
+      "{run}/dashboards/icp-scoring"
+    ],
+    "pipeline-forecast": [
+      "python3",
+      "skills/revops-dashboards/scripts/build_dashboard.py",
+      "--from-skill",
+      "{run}/pipeline-forecast/main",
+      "--out",
+      "{run}/dashboards/pipeline-forecast",
+      "--source-data",
+      "{data}/pipeline-forecast"
+    ],
+    "revenue": [
+      "python3",
+      "skills/revops-dashboards/scripts/build_dashboard.py",
+      "--spec",
+      "{data}/dashboards/revenue.json",
+      "--out",
+      "{run}/dashboards/revenue"
+    ],
+    "territories": [
+      "python3",
+      "skills/revops-dashboards/scripts/build_dashboard.py",
+      "--from-skill",
+      "{run}/territories/main",
+      "--out",
+      "{run}/dashboards/territories"
+    ]
+  }
+}

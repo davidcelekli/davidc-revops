@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "65 Example Road",
+    "billing_contact": "Mael Fouli",
+    "billing_email": "ap@pyswell.example",
+    "company_number": "CN-88118",
+    "name": "Pyswell",
+    "phone": "555-0122",
+    "po_number": "PO-4087",
+    "registered_address": "2 Example Road",
+    "tax_id": "EX-TAX-726811"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "34",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Pyswell",
+  "signatories": [
+    {
+      "email": "mael.fouli@pyswell.example",
+      "name": "Mael Fouli",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "noor.grardri@feldspire.example",
+      "name": "Noor Grardri",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Pyswell only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FELD-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Feldspire Inc.",
+    "seller_name": "Feldspire",
+    "use_case": "Operations for Pyswell"
+  }
+}

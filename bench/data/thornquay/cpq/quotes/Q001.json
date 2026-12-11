@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "71 Example Road",
+    "billing_contact": "Fia Driadri",
+    "billing_email": "ap@ceismark.example",
+    "company_number": "CN-61196",
+    "name": "Ceismark",
+    "phone": "555-0144",
+    "po_number": "PO-4331",
+    "registered_address": "51 Example Road",
+    "tax_id": "EX-TAX-950667"
+  },
+  "lines": [
+    {
+      "discount_percent": "15",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "42",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Ceismark",
+  "signatories": [
+    {
+      "email": "fia.driadri@ceismark.example",
+      "name": "Fia Driadri",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dorin.treirntrour@thornquay.example",
+      "name": "Dorin Treirntrour",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Ceismark only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-THOR-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Thornquay Ltd",
+    "seller_name": "Thornquay",
+    "use_case": "Compliance for Ceismark"
+  }
+}

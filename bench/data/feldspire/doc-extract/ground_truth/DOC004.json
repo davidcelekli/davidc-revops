@@ -1,0 +1,74 @@
+{
+  "account_id": "A00128",
+  "contract_id": "K000228",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 673525022.14
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Sessline plc"
+    },
+    "discount": {
+      "page": 1,
+      "value": 15.8
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2028-04-30"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 799910952.66
+    },
+    "net_price": {
+      "page": 1,
+      "value": 673525022.14
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2025-05-13"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2025-05-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 36
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 2020575066.42
+    }
+  },
+  "file": "documents/DOC004.json",
+  "format": "firecrawl",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Sessline plc"
+}

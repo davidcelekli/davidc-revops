@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Zougolt Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hana Toskgeim",
+      "email": "hana.toskgeim@zougolt.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Téo Braththom",
+      "email": "teo.braththom@ostravane.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "f31562a52ae7c799d496c3bfe447e8ed7197efff843eb18bb08516244ef2ed7e",
+    "document.html": "1d63ff9f63542715c27999cc964ebde73df02c76b230ce87c750cd5106e68224",
+    "document.pdf": "f4573b3dd30ec2865f66cb75abe50d0b596d58101ea80c404f2cfcb994197902"
+  },
+  "replaced_characters": []
+}

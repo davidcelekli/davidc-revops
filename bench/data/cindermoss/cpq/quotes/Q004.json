@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "9 Example Road",
+    "billing_contact": "Edda Broustylt",
+    "billing_email": "ap@shaeskru.example",
+    "company_number": "CN-70555",
+    "name": "Shaeskru",
+    "phone": "555-0197",
+    "po_number": "PO-5876",
+    "registered_address": "64 Example Road",
+    "tax_id": "EX-TAX-733735"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "47",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Shaeskru",
+  "signatories": [
+    {
+      "email": "edda.broustylt@shaeskru.example",
+      "name": "Edda Broustylt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "amos.wiagou@cindermoss.example",
+      "name": "Amos Wiagou",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Shaeskru only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CIND-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Cindermoss Inc.",
+    "seller_name": "Cindermoss",
+    "use_case": "Reporting for Shaeskru"
+  }
+}

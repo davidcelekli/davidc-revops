@@ -553,6 +553,7 @@ class EdgeCases(unittest.TestCase):
         self.assertEqual(m.num("€50,000"), 50000.0)
         self.assertEqual(m.num("EUR 1,250.50"), 1250.5)
         self.assertEqual(m.num("$7"), 7.0)
+        self.assertEqual(m.num("\u20a9452,045,325.72"), 452045325.72)   # KRW, as the bench exports write it
         self.assertIsNone(m.num("about ten"))
 
     def test_unreadable_amount_is_format_problem_not_zero(self):

@@ -1,0 +1,74 @@
+{
+  "account_id": "A00077",
+  "contract_id": "K000625",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 333278.24
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Lernlu AG"
+    },
+    "discount": {
+      "page": 1,
+      "value": 34.4
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2026-07-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 508046.1
+    },
+    "net_price": {
+      "page": 1,
+      "value": 333278.24
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2024-07-03"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Annual upfront"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2024-08-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 666556.48
+    }
+  },
+  "file": "documents/DOC004.md",
+  "format": "md",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Lernlu AG"
+}

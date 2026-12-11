@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VANT-Q009",
+      "quote_sha256": "529d53bf2b5b1b293212cdbcece2487f60db4a956a2f974441673499e569d3b7",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Greer Haegi",
+          "email": "greer.haegi@taesford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sian Jourboult",
+          "email": "sian.jourboult@vantorel.example"
+        }
+      ],
+      "document_sha256": "ce48753963850d4be3d71ef7f6b7f1bce9db8f0c1332c7d0d8c998a2958f0cbb",
+      "manifest_sha256": "5b0b485b52a9531a7b06b5f643e27f00980365a9519ed2e05384cbbf2ddecf2b",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e45436c7e5d0546d0b5cd36f9eb864eebd2f8162581757674b5f9f0d44351223"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Greer Haegi",
+      "email": "greer.haegi@taesford.example",
+      "signature_text": "Greer Haegi",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ce48753963850d4be3d71ef7f6b7f1bce9db8f0c1332c7d0d8c998a2958f0cbb",
+      "manifest_sha256": "5b0b485b52a9531a7b06b5f643e27f00980365a9519ed2e05384cbbf2ddecf2b",
+      "prev_hash": "e45436c7e5d0546d0b5cd36f9eb864eebd2f8162581757674b5f9f0d44351223",
+      "hash": "69f945a2f7c2a0f788f63a48f9c6d55dd588c9daaaa1e73b1f5c409606ec96bc"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sian Jourboult",
+      "email": "sian.jourboult@vantorel.example",
+      "signature_text": "Sian Jourboult",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ce48753963850d4be3d71ef7f6b7f1bce9db8f0c1332c7d0d8c998a2958f0cbb",
+      "manifest_sha256": "5b0b485b52a9531a7b06b5f643e27f00980365a9519ed2e05384cbbf2ddecf2b",
+      "prev_hash": "69f945a2f7c2a0f788f63a48f9c6d55dd588c9daaaa1e73b1f5c409606ec96bc",
+      "hash": "5975c22e26f48e51f365d75311e7243133e15d8ce1594397e58bf18124d87e27"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ce48753963850d4be3d71ef7f6b7f1bce9db8f0c1332c7d0d8c998a2958f0cbb",
+      "manifest_sha256": "5b0b485b52a9531a7b06b5f643e27f00980365a9519ed2e05384cbbf2ddecf2b",
+      "prev_hash": "5975c22e26f48e51f365d75311e7243133e15d8ce1594397e58bf18124d87e27",
+      "hash": "c5a0e607509a6f2354ec71f9c34868f667540e84f476461bf4985db6d09330c4"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a77cfbc2821c1d862a7c8f04699e4621affe4ec2e9416e6c332d310beecfada4",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ce48753963850d4be3d71ef7f6b7f1bce9db8f0c1332c7d0d8c998a2958f0cbb",
+      "manifest_sha256": "5b0b485b52a9531a7b06b5f643e27f00980365a9519ed2e05384cbbf2ddecf2b",
+      "prev_hash": "c5a0e607509a6f2354ec71f9c34868f667540e84f476461bf4985db6d09330c4",
+      "hash": "d2dd4cb6e175cb3d70a0c43a79dd837e1fac7057243c389f33b8176868161f91"
+    }
+  ]
+}

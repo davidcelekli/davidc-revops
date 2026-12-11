@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CIND-Q008",
+      "quote_sha256": "8b12702b65ccaf8af67b836716c772b13a4d4508324c9791e20cafdfbf3de83f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Faro Keico",
+          "email": "faro.keico@woudrir.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Hana Wyzilt",
+          "email": "hana.wyzilt@cindermoss.example"
+        }
+      ],
+      "document_sha256": "6e7398bdf1e556afb4dcfd3141fb964d8fe9e4ed44980ec27f2cd2882670446f",
+      "manifest_sha256": "893e107eb1c6dfed5acb7367acbddceef8b79fd94f93ba867049f6dd1f7f19f1",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "459b088b43bd6b1e01af6e9a0a01a70de447570a9486770919a882ffae4d0d4b"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Faro Keico",
+      "email": "faro.keico@woudrir.example",
+      "signature_text": "Faro Keico",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "6e7398bdf1e556afb4dcfd3141fb964d8fe9e4ed44980ec27f2cd2882670446f",
+      "manifest_sha256": "893e107eb1c6dfed5acb7367acbddceef8b79fd94f93ba867049f6dd1f7f19f1",
+      "prev_hash": "459b088b43bd6b1e01af6e9a0a01a70de447570a9486770919a882ffae4d0d4b",
+      "hash": "5cf9a736b0fc8cb5b86e8b6f7161f87c0a8cac0c546acf29bc58c1ca1b2faa6d"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Hana Wyzilt",
+      "email": "hana.wyzilt@cindermoss.example",
+      "signature_text": "Hana Wyzilt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6e7398bdf1e556afb4dcfd3141fb964d8fe9e4ed44980ec27f2cd2882670446f",
+      "manifest_sha256": "893e107eb1c6dfed5acb7367acbddceef8b79fd94f93ba867049f6dd1f7f19f1",
+      "prev_hash": "5cf9a736b0fc8cb5b86e8b6f7161f87c0a8cac0c546acf29bc58c1ca1b2faa6d",
+      "hash": "7a6a41bbeb397991c47845410391f6d9a256c2511b7bc276e11b70596fd2d99e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6e7398bdf1e556afb4dcfd3141fb964d8fe9e4ed44980ec27f2cd2882670446f",
+      "manifest_sha256": "893e107eb1c6dfed5acb7367acbddceef8b79fd94f93ba867049f6dd1f7f19f1",
+      "prev_hash": "7a6a41bbeb397991c47845410391f6d9a256c2511b7bc276e11b70596fd2d99e",
+      "hash": "39c064ab80e2b8c281a8920719fb228aa8ad616c7ffe6f1ba7b224e4cedd31a7"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "13979def8f180ad8052b4fbd9c242fa03c75986dff954fc1ebdaf14e490c3465",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6e7398bdf1e556afb4dcfd3141fb964d8fe9e4ed44980ec27f2cd2882670446f",
+      "manifest_sha256": "893e107eb1c6dfed5acb7367acbddceef8b79fd94f93ba867049f6dd1f7f19f1",
+      "prev_hash": "39c064ab80e2b8c281a8920719fb228aa8ad616c7ffe6f1ba7b224e4cedd31a7",
+      "hash": "4085405331578d87af3f3909d5d37bbddcd67bb6cf8ad9503380e36c19aed266"
+    }
+  ]
+}

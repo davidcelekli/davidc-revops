@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "14 Example Road",
+    "billing_contact": "Ivo Wethei",
+    "billing_email": "ap@monfield.example",
+    "company_number": "CN-16400",
+    "name": "Monfield Inc",
+    "phone": "555-0153",
+    "po_number": "PO-3536",
+    "registered_address": "65 Example Road",
+    "tax_id": "EX-TAX-440403"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "10",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Monfield Inc",
+  "signatories": [
+    {
+      "email": "ivo.wethei@monfield.example",
+      "name": "Ivo Wethei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bea.theike@elmbriar.example",
+      "name": "Bea Theike",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Monfield Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ELMB-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Elmbriar Inc.",
+    "seller_name": "Elmbriar",
+    "use_case": "Operations for Monfield Inc"
+  }
+}

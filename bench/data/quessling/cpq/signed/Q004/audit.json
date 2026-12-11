@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-QUES-Q004",
+      "quote_sha256": "193723980a827a16279e9dfadbdecc63b55c91db7a248bc3851434e826f42cb7",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Xan Quimquy",
+          "email": "xan.quimquy@shumworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dov Jaeskje",
+          "email": "dov.jaeskje@quessling.example"
+        }
+      ],
+      "document_sha256": "2f32bdded01ea377dd409fb7bf02e501cf30ad1da38956ff69a56fc919ae30cb",
+      "manifest_sha256": "4589e555c3e903da8c6f995bd67590457bc06b6d03a5506c5db8f9a71638b6d5",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "942827ced28fe12e908de1a0bc9dfeeb8194ea4ddf70bae4dcb65eccc55b523a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Xan Quimquy",
+      "email": "xan.quimquy@shumworks.example",
+      "signature_text": "Xan Quimquy",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "2f32bdded01ea377dd409fb7bf02e501cf30ad1da38956ff69a56fc919ae30cb",
+      "manifest_sha256": "4589e555c3e903da8c6f995bd67590457bc06b6d03a5506c5db8f9a71638b6d5",
+      "prev_hash": "942827ced28fe12e908de1a0bc9dfeeb8194ea4ddf70bae4dcb65eccc55b523a",
+      "hash": "779fd485252d505f9560254be1dec5712506c949d700d8e46836383816ae2f15"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dov Jaeskje",
+      "email": "dov.jaeskje@quessling.example",
+      "signature_text": "Dov Jaeskje",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2f32bdded01ea377dd409fb7bf02e501cf30ad1da38956ff69a56fc919ae30cb",
+      "manifest_sha256": "4589e555c3e903da8c6f995bd67590457bc06b6d03a5506c5db8f9a71638b6d5",
+      "prev_hash": "779fd485252d505f9560254be1dec5712506c949d700d8e46836383816ae2f15",
+      "hash": "5ea6a59c1e84718af9d816d3f174fd86ed282389f0311954e9469a0a850593d6"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2f32bdded01ea377dd409fb7bf02e501cf30ad1da38956ff69a56fc919ae30cb",
+      "manifest_sha256": "4589e555c3e903da8c6f995bd67590457bc06b6d03a5506c5db8f9a71638b6d5",
+      "prev_hash": "5ea6a59c1e84718af9d816d3f174fd86ed282389f0311954e9469a0a850593d6",
+      "hash": "61aa3e788f12487c540024721ef212d734c204e892d42624894ed4f1c9ec7ea8"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "13fae1cc8677072178731b9b5b0c1bcab8e379fced2fc51b8f2bb6d3ef4675dd",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2f32bdded01ea377dd409fb7bf02e501cf30ad1da38956ff69a56fc919ae30cb",
+      "manifest_sha256": "4589e555c3e903da8c6f995bd67590457bc06b6d03a5506c5db8f9a71638b6d5",
+      "prev_hash": "61aa3e788f12487c540024721ef212d734c204e892d42624894ed4f1c9ec7ea8",
+      "hash": "336d84df678b850ff15965e12f51eeab9ce51254c763479defd915ef051a2e36"
+    }
+  ]
+}

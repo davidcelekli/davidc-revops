@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Dreirkqueith Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Jory Quoru",
+      "email": "jory.quoru@dreirkqueith.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Fenn Leskstond",
+      "email": "fenn.leskstond@elmbriar.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "e17c0be1d1c6de8be3dded5a4a566f40157303164dd6eb993a7be8c0c4fe669c",
+    "document.html": "9b6a897a3e8dd1c3f9c948c7296b7620813aaf51f4285c942164d95d6e7fb4bb",
+    "document.pdf": "1b682b6a69dee13ecd885a913706d8fd89ef2f2de21e48496e253f803ec73092"
+  },
+  "replaced_characters": []
+}

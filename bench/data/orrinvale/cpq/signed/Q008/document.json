@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Thimere",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bea Horgoum",
+      "email": "bea.horgoum@thimere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Mael Tyvveir",
+      "email": "mael.tyvveir@orrinvale.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "e243e917bd8ca15f22d170c6f90259ccaa67dcf3d945b3e7543a8d7140b8e780",
+    "document.html": "e1d5c37d40a679acb264e9a9bea881f9fc79c9196b828a9adf386246d589bf3c",
+    "document.pdf": "9700a4ea139d1609d803f3739d18f6f6d35ae42c8a1fd5a76e40c9e9b79a9515"
+  },
+  "replaced_characters": []
+}

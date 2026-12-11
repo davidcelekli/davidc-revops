@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TELL-Q001",
+      "quote_sha256": "c19c02ce7089e207824751fc1be0040a297a5775acf3c4db2ca6065727ad3b28",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Gil Sheiralt",
+          "email": "gil.sheiralt@nogreith.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bea Shirvein",
+          "email": "bea.shirvein@tellwater.example"
+        }
+      ],
+      "document_sha256": "b448a737b7477a774bfce06e8fe50634d2224afe7b731b22f517881feda9d94c",
+      "manifest_sha256": "9cecda0c2be41b8704f78bf0f3a2e8e0c4dd314fd0fbc903f8ae258970ae790b",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0c1a48c18bf02d626fadf938aa23b405d87db467f02f2edad9bf352c2772665a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Gil Sheiralt",
+      "email": "gil.sheiralt@nogreith.example",
+      "signature_text": "Gil Sheiralt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "b448a737b7477a774bfce06e8fe50634d2224afe7b731b22f517881feda9d94c",
+      "manifest_sha256": "9cecda0c2be41b8704f78bf0f3a2e8e0c4dd314fd0fbc903f8ae258970ae790b",
+      "prev_hash": "0c1a48c18bf02d626fadf938aa23b405d87db467f02f2edad9bf352c2772665a",
+      "hash": "e367991dfdaecb49b0cfb2fd330105f82806242689e4798d80274451f8a78c4b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bea Shirvein",
+      "email": "bea.shirvein@tellwater.example",
+      "signature_text": "Bea Shirvein",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b448a737b7477a774bfce06e8fe50634d2224afe7b731b22f517881feda9d94c",
+      "manifest_sha256": "9cecda0c2be41b8704f78bf0f3a2e8e0c4dd314fd0fbc903f8ae258970ae790b",
+      "prev_hash": "e367991dfdaecb49b0cfb2fd330105f82806242689e4798d80274451f8a78c4b",
+      "hash": "ad9dd437fd05eec1d8141bb1e2c2cc106e56bd94ce1821256fd5135747beab17"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b448a737b7477a774bfce06e8fe50634d2224afe7b731b22f517881feda9d94c",
+      "manifest_sha256": "9cecda0c2be41b8704f78bf0f3a2e8e0c4dd314fd0fbc903f8ae258970ae790b",
+      "prev_hash": "ad9dd437fd05eec1d8141bb1e2c2cc106e56bd94ce1821256fd5135747beab17",
+      "hash": "51f3aad22f3762a5197ba3e14d8cd431e72750214129efc9473271e6f4ea4d10"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "0a385bb171052645beb5a53c60c5da945be9a3181275413dace24b9fd8a63a41",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b448a737b7477a774bfce06e8fe50634d2224afe7b731b22f517881feda9d94c",
+      "manifest_sha256": "9cecda0c2be41b8704f78bf0f3a2e8e0c4dd314fd0fbc903f8ae258970ae790b",
+      "prev_hash": "51f3aad22f3762a5197ba3e14d8cd431e72750214129efc9473271e6f4ea4d10",
+      "hash": "2adb745c99506fe3782d562e1460a79feb9c13d2b2f7ecb16f39ad9690831933"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Faeworks Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bryn Griagy",
+      "email": "bryn.griagy@faeworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vale Styndkorn",
+      "email": "vale.styndkorn@pellmora.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "63a277e05038931993d7003145de9db30ad79d39070b121d7e1fbcbed84638ce",
+    "document.html": "bf4834665a658aeefaab42c5bacc1ce6d20127756c9c59425ff91780d6046fcd",
+    "document.pdf": "6642c72d49ba708ef7dff34ca0f85ed1e9b38c1419889c30961a843ea287b87a"
+  },
+  "replaced_characters": []
+}

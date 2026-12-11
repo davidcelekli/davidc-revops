@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Greivport GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Liv Nouxgrour",
+      "email": "liv.nouxgrour@greivport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ada Shiatror",
+      "email": "ada.shiatror@sundrelle.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "6642f9d875b89cc951e98884eb983e3fb3288403876a8c191b7a9d5ed3f8c652",
+    "document.html": "d248a126066e85b4a9fbc2669ca2f44384a665b8f01ef37c3969e4e31f1ee1d6",
+    "document.pdf": "f245298b11ea913d980ba256b3e11eaa412a07d10380af1fef1d74be6945f312"
+  },
+  "replaced_characters": []
+}

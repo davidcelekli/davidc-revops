@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-RIME-Q004",
+      "quote_sha256": "7889a9014c69aa6ee629d3240b3d01fd746beb222f42943c3c38441072b8da3f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Mael Faerkkei",
+          "email": "mael.faerkkei@faenu.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sian Hutrae",
+          "email": "sian.hutrae@rimehollow.example"
+        }
+      ],
+      "document_sha256": "70bb86c9b2741eb4f4aa0a81112714a15bc82d0edd25f766e8d68ad3b79b17d3",
+      "manifest_sha256": "9aa8b66d580f26fa2fb9632644dddfa31461a601a5e5d3e051a9b8567031c8e6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "87b307e13a52f27ac616d11d3e455f7d5434710442d2997c535d2480dd688191"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Mael Faerkkei",
+      "email": "mael.faerkkei@faenu.example",
+      "signature_text": "Mael Faerkkei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "70bb86c9b2741eb4f4aa0a81112714a15bc82d0edd25f766e8d68ad3b79b17d3",
+      "manifest_sha256": "9aa8b66d580f26fa2fb9632644dddfa31461a601a5e5d3e051a9b8567031c8e6",
+      "prev_hash": "87b307e13a52f27ac616d11d3e455f7d5434710442d2997c535d2480dd688191",
+      "hash": "d2b12c45f13b37e51a1366e2a107fd0862d9896722cdd481ce0f2fbd620952d4"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sian Hutrae",
+      "email": "sian.hutrae@rimehollow.example",
+      "signature_text": "Sian Hutrae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "70bb86c9b2741eb4f4aa0a81112714a15bc82d0edd25f766e8d68ad3b79b17d3",
+      "manifest_sha256": "9aa8b66d580f26fa2fb9632644dddfa31461a601a5e5d3e051a9b8567031c8e6",
+      "prev_hash": "d2b12c45f13b37e51a1366e2a107fd0862d9896722cdd481ce0f2fbd620952d4",
+      "hash": "c75755b69c6a98b3dd0751895fad20cd12c33f5898e98bc8e0349ef7bfd61edb"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "70bb86c9b2741eb4f4aa0a81112714a15bc82d0edd25f766e8d68ad3b79b17d3",
+      "manifest_sha256": "9aa8b66d580f26fa2fb9632644dddfa31461a601a5e5d3e051a9b8567031c8e6",
+      "prev_hash": "c75755b69c6a98b3dd0751895fad20cd12c33f5898e98bc8e0349ef7bfd61edb",
+      "hash": "8960330418e0c9431488f38ab18cf733f2447f02d5127ee6b3a75faf07657060"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a8831b640cdaa1d3921b7f8182b59fea9890da826fdd052c58e86ec5cdde2ace",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "70bb86c9b2741eb4f4aa0a81112714a15bc82d0edd25f766e8d68ad3b79b17d3",
+      "manifest_sha256": "9aa8b66d580f26fa2fb9632644dddfa31461a601a5e5d3e051a9b8567031c8e6",
+      "prev_hash": "8960330418e0c9431488f38ab18cf733f2447f02d5127ee6b3a75faf07657060",
+      "hash": "6d13d513ed7429a39995b74461290dd9239b8cc68c8c453671df5192f9c7c822"
+    }
+  ]
+}

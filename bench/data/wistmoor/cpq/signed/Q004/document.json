@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Treirnmark",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Pell Maesssesk",
+      "email": "pell.maesssesk@treirnmark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Zara Zixpia",
+      "email": "zara.zixpia@wistmoor.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "bf5a4ddafea31c410903e812512d7007d9c206b3f471b1cc18465c21e3abf56c",
+    "document.html": "591fa95a45bade65f822eced8b4596395f30f54e11aaf97f3522abb261ea857b",
+    "document.pdf": "c7afdb24534aa092e1046a53ea3a9c273b9ab1d57245dae84cc2de22f7cb4e8c"
+  },
+  "replaced_characters": []
+}

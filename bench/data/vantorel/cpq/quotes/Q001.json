@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "88 Example Road",
+    "billing_contact": "Odo Queiprox",
+    "billing_email": "ap@thoulgate.example",
+    "company_number": "CN-56817",
+    "name": "Thoulgate Pty Ltd",
+    "phone": "555-0147",
+    "po_number": "PO-5260",
+    "registered_address": "64 Example Road",
+    "tax_id": "EX-TAX-607925"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "25",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Thoulgate Pty Ltd",
+  "signatories": [
+    {
+      "email": "odo.queiprox@thoulgate.example",
+      "name": "Odo Queiprox",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "joss.prisdrae@vantorel.example",
+      "name": "Joss Prisdrae",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Thoulgate Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VANT-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Vantorel Inc.",
+    "seller_name": "Vantorel",
+    "use_case": "Analytics for Thoulgate Pty Ltd"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Thyvcraft Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Pia Graltgrend",
+      "email": "pia.graltgrend@thyvcraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Kit Breidraer",
+      "email": "kit.breidraer@rimehollow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "23868ef15b7060ed4dc0cadc8c91de3edb9521d3cca0184da4cf55b138e2ac20",
+    "document.html": "18960323511193b12283db685a7efe56aa9409479009e0073e4c4057df197473",
+    "document.pdf": "8e32d94ce4a5740c1047815d6b5501d2d8258f51585eaaad99ae0c65826d2f32"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Kyrksha",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Wilf Dymgreith",
+      "email": "wilf.dymgreith@kyrksha.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ada Fialtdrynd",
+      "email": "ada.fialtdrynd@pellmora.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "055befa118a8326cd730db4eae462a7a03ef564a6233aaa83742ed1785cc6725",
+    "document.html": "13f2d8fd9c19d2437130459a97e16da51deec9b6cc5a5d275014154580143e28",
+    "document.pdf": "5c617fe90d20dd5d0daf7559f666e02a927433579b61e73e1d8030ff2d44eb49"
+  },
+  "replaced_characters": []
+}

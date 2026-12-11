@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Hesshern",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Nyla Vothsyrn",
+      "email": "nyla.vothsyrn@hesshern.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sable Quulgreiv",
+      "email": "sable.quulgreiv@thornquay.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "6d384d6ded14bd6f40c7c0fb5f1fc0301db6766494c25d6a702af3bb68a69e53",
+    "document.html": "521403740f7f3a63d25af11854087257532fed94efd1148620a89a3c98032b3e",
+    "document.pdf": "654f6aec14671a0f898cb4d4a09bd8896bb85de2e4a22f7250956b1aeb4be012"
+  },
+  "replaced_characters": []
+}

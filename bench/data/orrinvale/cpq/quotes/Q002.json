@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "75 Example Road",
+    "billing_contact": "Lene Wernmer",
+    "billing_email": "ap@veilgate.example",
+    "company_number": "CN-75654",
+    "name": "Veilgate",
+    "phone": "555-0144",
+    "po_number": "PO-1883",
+    "registered_address": "87 Example Road",
+    "tax_id": "EX-TAX-405970"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "30",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Veilgate",
+  "signatories": [
+    {
+      "email": "lene.wernmer@veilgate.example",
+      "name": "Lene Wernmer",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "kaia.drakath@orrinvale.example",
+      "name": "Kaia Drakath",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Veilgate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ORRI-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Orrinvale Inc.",
+    "seller_name": "Orrinvale",
+    "use_case": "Reporting for Veilgate"
+  }
+}

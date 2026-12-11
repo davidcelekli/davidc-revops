@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PELL-Q003",
+      "quote_sha256": "da2e5a423afb9209643c6a0d4761727e716992fec6d7cbe3998f25dafe57d3f8",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Wilf Dymgreith",
+          "email": "wilf.dymgreith@kyrksha.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ada Fialtdrynd",
+          "email": "ada.fialtdrynd@pellmora.example"
+        }
+      ],
+      "document_sha256": "5c617fe90d20dd5d0daf7559f666e02a927433579b61e73e1d8030ff2d44eb49",
+      "manifest_sha256": "6921a3f5205a69faac63700c371c7cc6a130363a6a10dd265fa273e7d38820e6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d4dfe7e75ebcde5165fc164f736d8dc0d8c90d0b1c878d56a790367a4ada2d5a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Wilf Dymgreith",
+      "email": "wilf.dymgreith@kyrksha.example",
+      "signature_text": "Wilf Dymgreith",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "5c617fe90d20dd5d0daf7559f666e02a927433579b61e73e1d8030ff2d44eb49",
+      "manifest_sha256": "6921a3f5205a69faac63700c371c7cc6a130363a6a10dd265fa273e7d38820e6",
+      "prev_hash": "d4dfe7e75ebcde5165fc164f736d8dc0d8c90d0b1c878d56a790367a4ada2d5a",
+      "hash": "b1dbc74baa2930dbbeeb17d565c1775e26f92428c5e675d49fda16d62a61178c"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ada Fialtdrynd",
+      "email": "ada.fialtdrynd@pellmora.example",
+      "signature_text": "Ada Fialtdrynd",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5c617fe90d20dd5d0daf7559f666e02a927433579b61e73e1d8030ff2d44eb49",
+      "manifest_sha256": "6921a3f5205a69faac63700c371c7cc6a130363a6a10dd265fa273e7d38820e6",
+      "prev_hash": "b1dbc74baa2930dbbeeb17d565c1775e26f92428c5e675d49fda16d62a61178c",
+      "hash": "990e3980141a9025f4aeb76c3093b3ad356c694b322230e2b43b1439dc691a94"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5c617fe90d20dd5d0daf7559f666e02a927433579b61e73e1d8030ff2d44eb49",
+      "manifest_sha256": "6921a3f5205a69faac63700c371c7cc6a130363a6a10dd265fa273e7d38820e6",
+      "prev_hash": "990e3980141a9025f4aeb76c3093b3ad356c694b322230e2b43b1439dc691a94",
+      "hash": "2b3fc8196fb9bb62251dc12dbff9ad08d29f342c971d30a742eca308a883d6fe"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "b2c14a591da3a584f9f6c5e376c9a85cb8506466cfeea56beea5f758362e1d49",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5c617fe90d20dd5d0daf7559f666e02a927433579b61e73e1d8030ff2d44eb49",
+      "manifest_sha256": "6921a3f5205a69faac63700c371c7cc6a130363a6a10dd265fa273e7d38820e6",
+      "prev_hash": "2b3fc8196fb9bb62251dc12dbff9ad08d29f342c971d30a742eca308a883d6fe",
+      "hash": "9618ff41793270857660d7e33496f268882a578fe66bfd2ba1a810cf30a2ae8c"
+    }
+  ]
+}

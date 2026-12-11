@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-FELD-Q009",
+      "quote_sha256": "b243c23db871da455ac7f2d1161c35068e00669aae9d3488d050561677b93af6",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Edda Proussger",
+          "email": "edda.proussger@stabu.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Esmé Hywou",
+          "email": "esme.hywou@feldspire.example"
+        }
+      ],
+      "document_sha256": "4209b438d9a2476b637ea1e2cd254f7079228c53ced0c7960f110e840e16ff22",
+      "manifest_sha256": "d5f60e2459d0a7c0f0955986d8e5ee82edc914707b2f98135d58c0b1ac7c9d70",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "de8f2367e4cb26f3aa74bd4c0fdc09da08c44da6f5d4da2d064373fb49b49b23"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Edda Proussger",
+      "email": "edda.proussger@stabu.example",
+      "signature_text": "Edda Proussger",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "4209b438d9a2476b637ea1e2cd254f7079228c53ced0c7960f110e840e16ff22",
+      "manifest_sha256": "d5f60e2459d0a7c0f0955986d8e5ee82edc914707b2f98135d58c0b1ac7c9d70",
+      "prev_hash": "de8f2367e4cb26f3aa74bd4c0fdc09da08c44da6f5d4da2d064373fb49b49b23",
+      "hash": "6ea9655b5496cdb6ff746c3bb6c9bdd8cbaba5979ba17355b27737988c18cc66"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Esmé Hywou",
+      "email": "esme.hywou@feldspire.example",
+      "signature_text": "Esmé Hywou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4209b438d9a2476b637ea1e2cd254f7079228c53ced0c7960f110e840e16ff22",
+      "manifest_sha256": "d5f60e2459d0a7c0f0955986d8e5ee82edc914707b2f98135d58c0b1ac7c9d70",
+      "prev_hash": "6ea9655b5496cdb6ff746c3bb6c9bdd8cbaba5979ba17355b27737988c18cc66",
+      "hash": "7331c5118fb7503368801ded194bce8b13bf65525dfad75072ad3150d6863f3e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4209b438d9a2476b637ea1e2cd254f7079228c53ced0c7960f110e840e16ff22",
+      "manifest_sha256": "d5f60e2459d0a7c0f0955986d8e5ee82edc914707b2f98135d58c0b1ac7c9d70",
+      "prev_hash": "7331c5118fb7503368801ded194bce8b13bf65525dfad75072ad3150d6863f3e",
+      "hash": "dcd134ecdc5502484eb947ef03d1cde693a435a904c4044e2858d86422c794a5"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "10d99427133e6bf5589f60d011960aa97cb5f2497330ab7c9cfd876c106918ad",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4209b438d9a2476b637ea1e2cd254f7079228c53ced0c7960f110e840e16ff22",
+      "manifest_sha256": "d5f60e2459d0a7c0f0955986d8e5ee82edc914707b2f98135d58c0b1ac7c9d70",
+      "prev_hash": "dcd134ecdc5502484eb947ef03d1cde693a435a904c4044e2858d86422c794a5",
+      "hash": "f92dadca84fcae8b5d1936aaeb815d9d83ce4c584b6650db335bd996b8fb7eeb"
+    }
+  ]
+}

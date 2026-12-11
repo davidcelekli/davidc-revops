@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Dreimark",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dorin Triskton",
+      "email": "dorin.triskton@dreimark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Soren Bradrern",
+      "email": "soren.bradrern@tellwater.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "d0dcf076910769ed850b055e4b9d17d834821a1dc5ee00f095e3da0fa2a37b52",
+    "document.html": "ada8ad9e8fd7df84bff8baa73387c759bfbe40da270d29c4952b229289cd9a97",
+    "document.pdf": "0683c83ac326844bbbc78025c02e004a3a0477c1001fc89b4ceccc90d04bd73a"
+  },
+  "replaced_characters": []
+}

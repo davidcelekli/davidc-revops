@@ -1,0 +1,13 @@
+field,label,type,picklist_values
+Record ID,Record ID,text,
+Associated Company,Associated Company,text,
+Deal Stage,Deal Stage,picklist,Trial Started;Qualified To Buy;Decision Maker Bought-In;Contract Sent;Closed Won;Closed Lost
+Close Date,Close Date,date,
+Amount,Amount,currency,
+Economic Buyer,Economic Buyer,text,
+Champion,Champion,text,
+Next Step,Next Step,text,
+Next Activity Date,Next Activity Date,date,
+Competitor,Competitor,text,
+Forecast Category,Forecast Category,picklist,best_case;closed;commit;omitted;pipeline
+Company Domain Name,Company Domain Name,text,

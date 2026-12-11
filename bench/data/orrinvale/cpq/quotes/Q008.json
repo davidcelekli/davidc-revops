@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "54 Example Road",
+    "billing_contact": "Bea Horgoum",
+    "billing_email": "ap@thimere.example",
+    "company_number": "CN-34248",
+    "name": "Thimere",
+    "phone": "555-0128",
+    "po_number": "PO-6949",
+    "registered_address": "86 Example Road",
+    "tax_id": "EX-TAX-436636"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "5",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Thimere",
+  "signatories": [
+    {
+      "email": "bea.horgoum@thimere.example",
+      "name": "Bea Horgoum",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "mael.tyvveir@orrinvale.example",
+      "name": "Mael Tyvveir",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Thimere only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ORRI-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Orrinvale Inc.",
+    "seller_name": "Orrinvale",
+    "use_case": "Automation for Thimere"
+  }
+}

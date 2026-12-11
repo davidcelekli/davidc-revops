@@ -1,0 +1,40 @@
+{
+  "placeholders": {
+    "data": "bench/data/<slug>",
+    "run": "bench/out/<run_id>/<slug>"
+  },
+  "runs": {
+    "email": [
+      "python3",
+      "skills/revops-call-notes/scripts/call_notes.py",
+      "--crm",
+      "csv",
+      "--records",
+      "{data}/call-notes/records.csv",
+      "--config",
+      "{data}/call-notes/config.json",
+      "--calls",
+      "{data}/call-notes/emails",
+      "--proposals",
+      "{data}/call-notes/proposals.email.json",
+      "--out",
+      "{run}/call-notes/email"
+    ],
+    "notes": [
+      "python3",
+      "skills/revops-call-notes/scripts/call_notes.py",
+      "--crm",
+      "csv",
+      "--records",
+      "{data}/call-notes/records.csv",
+      "--config",
+      "{data}/call-notes/config.json",
+      "--calls",
+      "{data}/call-notes/calls",
+      "--proposals",
+      "{data}/call-notes/proposals.notes.json",
+      "--out",
+      "{run}/call-notes/notes"
+    ]
+  }
+}

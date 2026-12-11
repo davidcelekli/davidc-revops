@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SALL-Q009",
+      "quote_sha256": "0c7f1f8719046a9a003443acde680161548362354e9891cc08c290713900c360",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Rhea Cerdraern",
+          "email": "rhea.cerdraern@gunbiar.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ilse Vialtrym",
+          "email": "ilse.vialtrym@sallowmere.example"
+        }
+      ],
+      "document_sha256": "d86eff210d7989c10f4fcce9aca2560f3efe1d6d9d0b1da8fd2e747a2d3420c4",
+      "manifest_sha256": "6541dca0560b8a2640fe4ec867fabbc282cf3d62aeec4835b6bef3628300cb08",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d1f8b5afb32e507c8610f6ff060b09384afdc91b9f21f6445e78846d1b5c9ac9"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Rhea Cerdraern",
+      "email": "rhea.cerdraern@gunbiar.example",
+      "signature_text": "Rhea Cerdraern",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d86eff210d7989c10f4fcce9aca2560f3efe1d6d9d0b1da8fd2e747a2d3420c4",
+      "manifest_sha256": "6541dca0560b8a2640fe4ec867fabbc282cf3d62aeec4835b6bef3628300cb08",
+      "prev_hash": "d1f8b5afb32e507c8610f6ff060b09384afdc91b9f21f6445e78846d1b5c9ac9",
+      "hash": "325b90ef2b84a4daed20c38911ea4ff52051f7c62a3bd7bc2f1e716ec09155c2"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ilse Vialtrym",
+      "email": "ilse.vialtrym@sallowmere.example",
+      "signature_text": "Ilse Vialtrym",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d86eff210d7989c10f4fcce9aca2560f3efe1d6d9d0b1da8fd2e747a2d3420c4",
+      "manifest_sha256": "6541dca0560b8a2640fe4ec867fabbc282cf3d62aeec4835b6bef3628300cb08",
+      "prev_hash": "325b90ef2b84a4daed20c38911ea4ff52051f7c62a3bd7bc2f1e716ec09155c2",
+      "hash": "befd542ea29b923a73fe1bea5e74e8a4f3877cd510d32310a75b9236448f0e1b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d86eff210d7989c10f4fcce9aca2560f3efe1d6d9d0b1da8fd2e747a2d3420c4",
+      "manifest_sha256": "6541dca0560b8a2640fe4ec867fabbc282cf3d62aeec4835b6bef3628300cb08",
+      "prev_hash": "befd542ea29b923a73fe1bea5e74e8a4f3877cd510d32310a75b9236448f0e1b",
+      "hash": "94c0302e0c662cbf2047eb28a3fd6d1252c1b83479f5984bbe835e122e8bfa48"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e4e420473be112e3aab7313e4c326a45737991cfaeb23f398b7c07ff34c75757",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d86eff210d7989c10f4fcce9aca2560f3efe1d6d9d0b1da8fd2e747a2d3420c4",
+      "manifest_sha256": "6541dca0560b8a2640fe4ec867fabbc282cf3d62aeec4835b6bef3628300cb08",
+      "prev_hash": "94c0302e0c662cbf2047eb28a3fd6d1252c1b83479f5984bbe835e122e8bfa48",
+      "hash": "55669c7229b4d7fa45df6c128013e12f29c7e66b683fa1b2fce0a7ac8a48a25f"
+    }
+  ]
+}

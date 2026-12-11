@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shaeshelt",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Cora Vumpraesk",
+      "email": "cora.vumpraesk@shaeshelt.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Yuki Lynpos",
+      "email": "yuki.lynpos@grisholt.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "888fb0729414dfa8157d8eb16be23281b7fba9d2953354bdfd4851273841e8fe",
+    "document.html": "7d1ca7bd731308d2189045e03888889f21bd9a7d18f0cb93ac5ed78828334ee7",
+    "document.pdf": "44b60f31d160a6457d5aaca5a2f3385507588fc6d0cdb93211a4a385fc1eb15a"
+  },
+  "replaced_characters": []
+}

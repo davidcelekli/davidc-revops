@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Prixgry",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Bram Jythco",
+      "email": "bram.jythco@prixgry.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Yara Bamjou",
+      "email": "yara.bamjou@tellwater.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "0d03618ddb19fd17e38181abeac5e4c6931ecacefe594b44aa3446b649aa6012",
+    "document.html": "8ac47e5b99b08f99aa9de8b1057648aa1e5b2321a1e7f0bfe1186e99af1dc2c6",
+    "document.pdf": "d095b3a6eba74076f0685512f15cbaaa1763b83a0bf879350d60bafa988667db"
+  },
+  "replaced_characters": []
+}

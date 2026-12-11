@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tiagate",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ulla Koskgrend",
+      "email": "ulla.koskgrend@tiagate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Fia Stouvhan",
+      "email": "fia.stouvhan@wistmoor.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "b9eb6efdd098eb21e5c0b7aad6c8eec9ab29f6199184aa654e4f62a69c5e89e9",
+    "document.html": "2a251394b24e2799df51f5aa152af74ebe7872ea4b05137d524133dab6393ab2",
+    "document.pdf": "e6224da00e5c03c9f7de6fd3e32e0bf12d402131ad80641865503bf7212cdbc6"
+  },
+  "replaced_characters": []
+}

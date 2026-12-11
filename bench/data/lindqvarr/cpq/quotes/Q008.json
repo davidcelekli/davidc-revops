@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "47 Example Road",
+    "billing_contact": "Cora Vornstei",
+    "billing_email": "ap@siavloft.example",
+    "company_number": "CN-79673",
+    "name": "Siavloft",
+    "phone": "555-0124",
+    "po_number": "PO-2213",
+    "registered_address": "90 Example Road",
+    "tax_id": "EX-TAX-550113"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "5",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Siavloft",
+  "signatories": [
+    {
+      "email": "cora.vornstei@siavloft.example",
+      "name": "Cora Vornstei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "lene.naensil@lindqvarr.example",
+      "name": "Lene Naensil",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Siavloft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LIND-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Lindqvarr Inc.",
+    "seller_name": "Lindqvarr",
+    "use_case": "Analytics for Siavloft"
+  }
+}

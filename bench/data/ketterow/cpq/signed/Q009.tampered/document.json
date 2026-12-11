@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Lerkgate plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ilse Neithaex",
+      "email": "ilse.neithaex@lerkgate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Yuki Neiliark",
+      "email": "yuki.neiliark@ketterow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "a44c03f425df9ac6863f5474d291db4744d0b892cfa3ab4fc6472439da558f25",
+    "document.html": "6e6ceedebccfea790a0aaabcadef9623b38365b387b74977c7fffedcc014a63a",
+    "document.pdf": "9b352afe1a5fbcf2844be5d8328bfd884feeb52d6082b3c9669a51803400d5d4"
+  },
+  "replaced_characters": []
+}

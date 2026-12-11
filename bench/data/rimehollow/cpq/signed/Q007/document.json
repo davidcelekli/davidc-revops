@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Fegrove",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Vida Lerngiv",
+      "email": "vida.lerngiv@fegrove.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Quin Myto",
+      "email": "quin.myto@rimehollow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "9001c7613f7ccc896db7de20a318b4e0b5b203d4fbc1e20b9d854623e7f5c908",
+    "document.html": "ba0157364ece94e144f379e8df7dec53b9c4e03c371bf5915ec903dd004a9937",
+    "document.pdf": "ceda61d806f87be21488e99ebd49a541aea75b199e55ac361758d47578d77cb2"
+  },
+  "replaced_characters": []
+}

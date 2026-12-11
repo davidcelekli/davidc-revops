@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "76 Example Road",
+    "billing_contact": "Noor Fysteirn",
+    "billing_email": "ap@breivhub.example",
+    "company_number": "CN-31965",
+    "name": "Breivhub",
+    "phone": "555-0102",
+    "po_number": "PO-2187",
+    "registered_address": "86 Example Road",
+    "tax_id": "EX-TAX-332345"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "30",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Breivhub",
+  "signatories": [
+    {
+      "email": "noor.fysteirn@breivhub.example",
+      "name": "Noor Fysteirn",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "elin.jaeldri@sallowmere.example",
+      "name": "Elin Jaeldri",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Breivhub only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SALL-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Sallowmere Inc.",
+    "seller_name": "Sallowmere",
+    "use_case": "Operations for Breivhub"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shaeskru",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Edda Broustylt",
+      "email": "edda.broustylt@shaeskru.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Amos Wiagou",
+      "email": "amos.wiagou@cindermoss.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "e837b28a721067d1fd22a1c79a809c88d28abd03ae274f29762d5e271aafb5b3",
+    "document.html": "1874bfbb0e921cb1ef9628a7975823073cafff53ce52196e56f1f182b70ee519",
+    "document.pdf": "c5fa353db80ad2710c419a5273d8bab7499ac758fbf8b8e6907f394615067e0c"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,74 @@
+{
+  "account_id": "A00447",
+  "contract_id": "K000655",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 173324.17
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Reilcraft Ltd"
+    },
+    "discount": {
+      "page": 1,
+      "value": 14.8
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2026-04-30"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 203432.12
+    },
+    "net_price": {
+      "page": 1,
+      "value": 173324.17
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2025-04-20"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 45"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2025-05-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 173324.17
+    }
+  },
+  "file": "documents/DOC004.json",
+  "format": "firecrawl",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Reilcraft Ltd"
+}

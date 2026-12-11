@@ -1,0 +1,13 @@
+OBJECT, Field ,Label,Type:,REQUIRED, Created Date ,Picklist_Values,Fill Rate:,OPPORTUNITY OWNER, Source System ,Used_In_Reports,Definition:
+account,country,Country,text,true,2022-01-01,,1,RevOps,CRM,true,
+account,employees,Employees,text,false,2022-01-01,,1,RevOps,CRM,true,
+account,industry,Industry,text,false,2022-01-01,,1,RevOps,CRM,true,
+account,website,Website,text,false,2022-01-01,,1,RevOps,CRM,true,
+contact,email,Email,email,true,2022-01-01,,1,RevOps,CRM,true,
+opportunity,amount,Amount,currency,true,2022-01-01,,1,RevOps,CRM,true,Amount as kept in the CRM.
+opportunity,close_date,Close Date,date,true,2022-01-01,,1,RevOps,CRM,true,Close Date as kept in the CRM.
+opportunity,loss_reason,Loss Reason,picklist,false,2022-01-01,Price;No decision;Competitor;No budget;Timing;Missing feature;Champion left,0.45,RevOps,CRM,true,Loss Reason as kept in the CRM.
+opportunity,next_step,Next Step,text,false,2022-01-01,,0.04,RevOps,CRM,true,Next Step as kept in the CRM.
+opportunity,opportunity_id,Opportunity ID,text,true,2022-01-01,,1,RevOps,CRM,true,Opportunity ID as kept in the CRM.
+opportunity,source,Lead Source,picklist,false,2022-01-01,Event;Inbound;Outbound;Partner;Partner - Referral;Partner - Reseller;partner referral,1,RevOps,CRM,false,Lead Source as kept in the CRM.
+opportunity,stage,Stage,picklist,true,2022-01-01,Discovery;Qualified;Proposal;Negotiation;Closed Won;Closed Lost,1,RevOps,CRM,true,Stage as kept in the CRM.

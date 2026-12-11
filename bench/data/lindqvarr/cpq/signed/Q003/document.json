@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Hialbryss SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Vale Leitraeth",
+      "email": "vale.leitraeth@hialbryss.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Faro Shaskzu",
+      "email": "faro.shaskzu@lindqvarr.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "8675f0b07f31bb8ccc3f49c9b66f7852ff07fdcb18e149f521701aa0c71fb60d",
+    "document.html": "60db9aa9d16087f6d6fad0ef7bc5dedb7d7aef3faeea7e3c8dc6be20b6111f2f",
+    "document.pdf": "b3d67fbf327d5609198618ed9045a14a9b879fae67c89505cddc7f60adf2dc5b"
+  },
+  "replaced_characters": []
+}

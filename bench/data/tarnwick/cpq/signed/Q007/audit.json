@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TARN-Q007",
+      "quote_sha256": "3da2bee8aece9e68b432ca8bd0b65073109d7a99387493482941122652217103",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hana Kuso",
+          "email": "hana.kuso@zouxgrove.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bryn Thebriv",
+          "email": "bryn.thebriv@tarnwick.example"
+        }
+      ],
+      "document_sha256": "4a0efeed22a49a29bcf034162ea38c4f4b5f955f4783560b05dc5bb292e89f74",
+      "manifest_sha256": "74d5a45383a42f65ef707083d31d150b70d5f1eb31ceb4fb9305e83f2a42f556",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "abb13ccea80911f990b5a81a1e86489843b0b0cf095ad83a18c926531e7fccba"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hana Kuso",
+      "email": "hana.kuso@zouxgrove.example",
+      "signature_text": "Hana Kuso",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "4a0efeed22a49a29bcf034162ea38c4f4b5f955f4783560b05dc5bb292e89f74",
+      "manifest_sha256": "74d5a45383a42f65ef707083d31d150b70d5f1eb31ceb4fb9305e83f2a42f556",
+      "prev_hash": "abb13ccea80911f990b5a81a1e86489843b0b0cf095ad83a18c926531e7fccba",
+      "hash": "58b57637fe31dd2ddd7b2af92c7377cccdfdec08f7fe757b94b621b420165d33"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bryn Thebriv",
+      "email": "bryn.thebriv@tarnwick.example",
+      "signature_text": "Bryn Thebriv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4a0efeed22a49a29bcf034162ea38c4f4b5f955f4783560b05dc5bb292e89f74",
+      "manifest_sha256": "74d5a45383a42f65ef707083d31d150b70d5f1eb31ceb4fb9305e83f2a42f556",
+      "prev_hash": "58b57637fe31dd2ddd7b2af92c7377cccdfdec08f7fe757b94b621b420165d33",
+      "hash": "0b7ccb973085c0fd27e2a52cd62f7a80b0662c05657cef8139ea12b937851a4d"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4a0efeed22a49a29bcf034162ea38c4f4b5f955f4783560b05dc5bb292e89f74",
+      "manifest_sha256": "74d5a45383a42f65ef707083d31d150b70d5f1eb31ceb4fb9305e83f2a42f556",
+      "prev_hash": "0b7ccb973085c0fd27e2a52cd62f7a80b0662c05657cef8139ea12b937851a4d",
+      "hash": "fef1ef08c0cd3512601e3383a6756599b8008a42cc8515382d0e5008e1d83cd3"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c31d58a9f36f398702ef3b0e8ac1e9959df65c2b0401a4df7ff82b7dd1b337ff",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4a0efeed22a49a29bcf034162ea38c4f4b5f955f4783560b05dc5bb292e89f74",
+      "manifest_sha256": "74d5a45383a42f65ef707083d31d150b70d5f1eb31ceb4fb9305e83f2a42f556",
+      "prev_hash": "fef1ef08c0cd3512601e3383a6756599b8008a42cc8515382d0e5008e1d83cd3",
+      "hash": "ea6dbac50786b7b010a3e15d697457e3d8874f4aa0c76fe7cc2f27abc2df9dbe"
+    }
+  ]
+}

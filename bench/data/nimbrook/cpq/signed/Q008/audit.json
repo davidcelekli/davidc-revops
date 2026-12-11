@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-NIMB-Q008",
+      "quote_sha256": "25beaa13d5ff83d2f8c56d56c974980b0c98f34a1d5e68f3896a4bad2e452164",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Elin Sonan",
+          "email": "elin.sonan@thurkly.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sian Draecou",
+          "email": "sian.draecou@nimbrook.example"
+        }
+      ],
+      "document_sha256": "306e666472aa94b3303a3e79408ae8b010d2f265d262e21e845d5ca5040d50b2",
+      "manifest_sha256": "5c34f756e77d4a3b90fb92a8231cc2b4633ce09cb231145c2335f1034699bd15",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "c2d581a8e3371fd205d72d61fd4ea1b06089991ddb9df1d0def733f0f9777f54"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Elin Sonan",
+      "email": "elin.sonan@thurkly.example",
+      "signature_text": "Elin Sonan",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "306e666472aa94b3303a3e79408ae8b010d2f265d262e21e845d5ca5040d50b2",
+      "manifest_sha256": "5c34f756e77d4a3b90fb92a8231cc2b4633ce09cb231145c2335f1034699bd15",
+      "prev_hash": "c2d581a8e3371fd205d72d61fd4ea1b06089991ddb9df1d0def733f0f9777f54",
+      "hash": "42d90911648b25c6379b913c154d3272464bd0c9a2fa803cb997fe3d6fdf6d07"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sian Draecou",
+      "email": "sian.draecou@nimbrook.example",
+      "signature_text": "Sian Draecou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "306e666472aa94b3303a3e79408ae8b010d2f265d262e21e845d5ca5040d50b2",
+      "manifest_sha256": "5c34f756e77d4a3b90fb92a8231cc2b4633ce09cb231145c2335f1034699bd15",
+      "prev_hash": "42d90911648b25c6379b913c154d3272464bd0c9a2fa803cb997fe3d6fdf6d07",
+      "hash": "8072c0f52f61d6c38ad50668800a7362ab74c3ca91323bc6925ac5645422676c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "306e666472aa94b3303a3e79408ae8b010d2f265d262e21e845d5ca5040d50b2",
+      "manifest_sha256": "5c34f756e77d4a3b90fb92a8231cc2b4633ce09cb231145c2335f1034699bd15",
+      "prev_hash": "8072c0f52f61d6c38ad50668800a7362ab74c3ca91323bc6925ac5645422676c",
+      "hash": "b3129fbf334d69bbad9cf375f01f578630b1d91450fabccea07b9ae004260a1f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "8c8d72cf2abd73bc45279eae6bf92a7042306321625f4736be59993812471ce2",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "306e666472aa94b3303a3e79408ae8b010d2f265d262e21e845d5ca5040d50b2",
+      "manifest_sha256": "5c34f756e77d4a3b90fb92a8231cc2b4633ce09cb231145c2335f1034699bd15",
+      "prev_hash": "b3129fbf334d69bbad9cf375f01f578630b1d91450fabccea07b9ae004260a1f",
+      "hash": "dc36fd3ccfbd18cbc69a8216a39e4f7013bd2dd48e06c04ed6df8fd870a01750"
+    }
+  ]
+}

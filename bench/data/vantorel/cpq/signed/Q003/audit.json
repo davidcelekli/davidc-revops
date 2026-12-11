@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VANT-Q003",
+      "quote_sha256": "73440ad2ef059a30a01518aa936f73c8670fa307a43dbc203a485f42dddf4277",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dace Pazask",
+          "email": "dace.pazask@kuskline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dov Kecouth",
+          "email": "dov.kecouth@vantorel.example"
+        }
+      ],
+      "document_sha256": "ca9b33e6686294947024714ed2d8307330be513cf77a96987bc4547ae1073e71",
+      "manifest_sha256": "0f0102ca32540be4693a86bab3ab76673bf042d18e35ac5b06ec979d19c1d9a4",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f142251b3ba45bba038d6a6f1e3ada1e311a74c9eace5ccbf947432977b5127f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dace Pazask",
+      "email": "dace.pazask@kuskline.example",
+      "signature_text": "Dace Pazask",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ca9b33e6686294947024714ed2d8307330be513cf77a96987bc4547ae1073e71",
+      "manifest_sha256": "0f0102ca32540be4693a86bab3ab76673bf042d18e35ac5b06ec979d19c1d9a4",
+      "prev_hash": "f142251b3ba45bba038d6a6f1e3ada1e311a74c9eace5ccbf947432977b5127f",
+      "hash": "cefccca0c7d98b8315a9235ccb298b310d14742efcc8d51dcde8e8bb3142c3d2"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dov Kecouth",
+      "email": "dov.kecouth@vantorel.example",
+      "signature_text": "Dov Kecouth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ca9b33e6686294947024714ed2d8307330be513cf77a96987bc4547ae1073e71",
+      "manifest_sha256": "0f0102ca32540be4693a86bab3ab76673bf042d18e35ac5b06ec979d19c1d9a4",
+      "prev_hash": "cefccca0c7d98b8315a9235ccb298b310d14742efcc8d51dcde8e8bb3142c3d2",
+      "hash": "7af12343ffede33c6796e3a6f22591c30cd9f6aa96630d8b3cc22c90231657ce"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ca9b33e6686294947024714ed2d8307330be513cf77a96987bc4547ae1073e71",
+      "manifest_sha256": "0f0102ca32540be4693a86bab3ab76673bf042d18e35ac5b06ec979d19c1d9a4",
+      "prev_hash": "7af12343ffede33c6796e3a6f22591c30cd9f6aa96630d8b3cc22c90231657ce",
+      "hash": "94903609b1b691b866cd30ff54a41451a71983c338acbdcf82ee5e87a6766dca"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ea01aa1b942a230b799904f6cf0940937084d7729f02fa9c08ce43e32f3225ad",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ca9b33e6686294947024714ed2d8307330be513cf77a96987bc4547ae1073e71",
+      "manifest_sha256": "0f0102ca32540be4693a86bab3ab76673bf042d18e35ac5b06ec979d19c1d9a4",
+      "prev_hash": "94903609b1b691b866cd30ff54a41451a71983c338acbdcf82ee5e87a6766dca",
+      "hash": "246c6c47fc30ce5ad58e4618a11b2e979dd5ea1cc57a0acdea721a21792f188c"
+    }
+  ]
+}

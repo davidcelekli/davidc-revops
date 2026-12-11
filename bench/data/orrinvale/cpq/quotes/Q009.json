@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "63 Example Road",
+    "billing_contact": "Edda Guriarn",
+    "billing_email": "ap@griamwell.example",
+    "company_number": "CN-85564",
+    "name": "Griamwell LLC",
+    "phone": "555-0116",
+    "po_number": "PO-4963",
+    "registered_address": "28 Example Road",
+    "tax_id": "EX-TAX-953715"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "23",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Griamwell LLC",
+  "signatories": [
+    {
+      "email": "edda.guriarn@griamwell.example",
+      "name": "Edda Guriarn",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "jory.southcul@orrinvale.example",
+      "name": "Jory Southcul",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Griamwell LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ORRI-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Orrinvale Inc.",
+    "seller_name": "Orrinvale",
+    "use_case": "Reporting for Griamwell LLC"
+  }
+}

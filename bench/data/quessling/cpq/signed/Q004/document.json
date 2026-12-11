@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shumworks LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Xan Quimquy",
+      "email": "xan.quimquy@shumworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dov Jaeskje",
+      "email": "dov.jaeskje@quessling.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "628a0597b6c812041e53a85b1a218708e30cfd8e0be58f0ea20c8bbb171b8c04",
+    "document.html": "cfc7fa757e586eba98a327d4a6841a77f831a1452910981d706b5e1bc5acf41f",
+    "document.pdf": "2f32bdded01ea377dd409fb7bf02e501cf30ad1da38956ff69a56fc919ae30cb"
+  },
+  "replaced_characters": []
+}

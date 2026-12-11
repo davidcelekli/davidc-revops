@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "80 Example Road",
+    "billing_contact": "Ulla Koskgrend",
+    "billing_email": "ap@tiagate.example",
+    "company_number": "CN-16260",
+    "name": "Tiagate",
+    "phone": "555-0159",
+    "po_number": "PO-8542",
+    "registered_address": "52 Example Road",
+    "tax_id": "EX-TAX-971257"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "29",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Tiagate",
+  "signatories": [
+    {
+      "email": "ulla.koskgrend@tiagate.example",
+      "name": "Ulla Koskgrend",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "fia.stouvhan@wistmoor.example",
+      "name": "Fia Stouvhan",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NL",
+    "entities_covered": "Tiagate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-WIST-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Wistmoor Ltd",
+    "seller_name": "Wistmoor",
+    "use_case": "Operations for Tiagate"
+  }
+}

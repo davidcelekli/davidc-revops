@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TELL-Q003",
+      "quote_sha256": "c6b407e59cdd1aae93d26226a14b6f14c353f2d66be1d6905beb84dcaa03cce9",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Rafe Cazyn",
+          "email": "rafe.cazyn@quouxbase.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Tove Femlo",
+          "email": "tove.femlo@tellwater.example"
+        }
+      ],
+      "document_sha256": "f58fc0f6f8305653f25f29a81ff17177f3054726f1dc44e08d4469a927bd7ad7",
+      "manifest_sha256": "f40394139be855440529d863f18c8ff07cb46337eea6247c11ddca1bb750634a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f381338591684d5fd1927f71925ed0ef2a0dd5d9ffe88f76dd769b0f8d95569d"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Rafe Cazyn",
+      "email": "rafe.cazyn@quouxbase.example",
+      "signature_text": "Rafe Cazyn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "f58fc0f6f8305653f25f29a81ff17177f3054726f1dc44e08d4469a927bd7ad7",
+      "manifest_sha256": "f40394139be855440529d863f18c8ff07cb46337eea6247c11ddca1bb750634a",
+      "prev_hash": "f381338591684d5fd1927f71925ed0ef2a0dd5d9ffe88f76dd769b0f8d95569d",
+      "hash": "9b2d7b434fb43b54ca2f22a870c551ff56619fde5096cb66d75018d9b79899a0"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Tove Femlo",
+      "email": "tove.femlo@tellwater.example",
+      "signature_text": "Tove Femlo",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f58fc0f6f8305653f25f29a81ff17177f3054726f1dc44e08d4469a927bd7ad7",
+      "manifest_sha256": "f40394139be855440529d863f18c8ff07cb46337eea6247c11ddca1bb750634a",
+      "prev_hash": "9b2d7b434fb43b54ca2f22a870c551ff56619fde5096cb66d75018d9b79899a0",
+      "hash": "dc780520c08b85f47e4868bda37529b023a479c206cc4163c2752b8297871bac"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f58fc0f6f8305653f25f29a81ff17177f3054726f1dc44e08d4469a927bd7ad7",
+      "manifest_sha256": "f40394139be855440529d863f18c8ff07cb46337eea6247c11ddca1bb750634a",
+      "prev_hash": "dc780520c08b85f47e4868bda37529b023a479c206cc4163c2752b8297871bac",
+      "hash": "c8424902021ed7c48995b0bcff71d735b8bc0457bd4cd9010227efe9fc1cbfe4"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "372a2458600268eb3f6279a9d722a207dc540b9c8566c0306c772b40e6a1cbf6",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f58fc0f6f8305653f25f29a81ff17177f3054726f1dc44e08d4469a927bd7ad7",
+      "manifest_sha256": "f40394139be855440529d863f18c8ff07cb46337eea6247c11ddca1bb750634a",
+      "prev_hash": "c8424902021ed7c48995b0bcff71d735b8bc0457bd4cd9010227efe9fc1cbfe4",
+      "hash": "c4cf249da864457f99a34a92bcd703303a969223590a9c420c2cdef0c45c9680"
+    }
+  ]
+}

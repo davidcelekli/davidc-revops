@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Gaeline LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dace Shiashia",
+      "email": "dace.shiashia@gaeline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Jory Southcul",
+      "email": "jory.southcul@orrinvale.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "cadfdec0ee1c1fecd19f1c9790bb29c7a2ec3d6d31fca2032f0c5080a290f3f4",
+    "document.html": "18345189854dbb877c1d51f008c1fa5fad3cff50a29408251e37f8f90f2218fd",
+    "document.pdf": "b769e3228e0e05123e4d3bd25e4b118947fd2436bbbd1fc316c08cb95e09526a"
+  },
+  "replaced_characters": []
+}

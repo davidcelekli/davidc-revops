@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "16 Example Road",
+    "billing_contact": "Noor Tiltwoult",
+    "billing_email": "ap@wovria.example",
+    "company_number": "CN-61075",
+    "name": "Wovria",
+    "phone": "555-0177",
+    "po_number": "PO-2239",
+    "registered_address": "10 Example Road",
+    "tax_id": "EX-TAX-205004"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "13",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Wovria",
+  "signatories": [
+    {
+      "email": "noor.tiltwoult@wovria.example",
+      "name": "Noor Tiltwoult",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "mael.tyvveir@orrinvale.example",
+      "name": "Mael Tyvveir",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Wovria only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ORRI-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Orrinvale Inc.",
+    "seller_name": "Orrinvale",
+    "use_case": "Compliance for Wovria"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Varline Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Orin Ryrkve",
+      "email": "orin.ryrkve@varline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Kaia Festaev",
+      "email": "kaia.festaev@rimehollow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "2555593b8bf5e84da129a324261aa2fe0832dcbb21f9480ebcaf472ff20cd056",
+    "document.html": "8dba475704426a6f9fd9cf7fff096a9a9833c201d9a39ef8a5ebd370ce0abbec",
+    "document.pdf": "29cb24b37ecd42e6c55f4b709c342bec5c741e641df276d8ee9f4c8ef9a03e5e"
+  },
+  "replaced_characters": []
+}

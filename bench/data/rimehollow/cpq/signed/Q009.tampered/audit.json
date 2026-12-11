@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-RIME-Q009",
+      "quote_sha256": "9fbe3ab287c79256e48d9dcaccb1ab998282913af297fd66b7ced0f004f4b6b4",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Pia Graltgrend",
+          "email": "pia.graltgrend@thyvcraft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Kit Breidraer",
+          "email": "kit.breidraer@rimehollow.example"
+        }
+      ],
+      "document_sha256": "8e32d94ce4a5740c1047815d6b5501d2d8258f51585eaaad99ae0c65826d2f32",
+      "manifest_sha256": "7ebd5cfa05ac40af07a863a26a1b8cc348e1c59bb6d937b6d683ac669ad2502e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "efba5bae7f2b57746afdb85c30283635795d01f563a526422266f8943f96cbf0"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Pia Graltgrend",
+      "email": "pia.graltgrend@thyvcraft.example",
+      "signature_text": "Pia Graltgrend",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "8e32d94ce4a5740c1047815d6b5501d2d8258f51585eaaad99ae0c65826d2f32",
+      "manifest_sha256": "7ebd5cfa05ac40af07a863a26a1b8cc348e1c59bb6d937b6d683ac669ad2502e",
+      "prev_hash": "efba5bae7f2b57746afdb85c30283635795d01f563a526422266f8943f96cbf0",
+      "hash": "4ad716da0680be32afe7d849616eae2d4bd75e49c6160ff283ba2efe44eef15a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Kit Breidraer",
+      "email": "kit.breidraer@rimehollow.example",
+      "signature_text": "Kit Breidraer",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8e32d94ce4a5740c1047815d6b5501d2d8258f51585eaaad99ae0c65826d2f32",
+      "manifest_sha256": "7ebd5cfa05ac40af07a863a26a1b8cc348e1c59bb6d937b6d683ac669ad2502e",
+      "prev_hash": "4ad716da0680be32afe7d849616eae2d4bd75e49c6160ff283ba2efe44eef15a",
+      "hash": "2cbec80224d6d0b0f65639f263ee7a433531533aab0b71705f7b5ab2a78b9038"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8e32d94ce4a5740c1047815d6b5501d2d8258f51585eaaad99ae0c65826d2f32",
+      "manifest_sha256": "7ebd5cfa05ac40af07a863a26a1b8cc348e1c59bb6d937b6d683ac669ad2502e",
+      "prev_hash": "2cbec80224d6d0b0f65639f263ee7a433531533aab0b71705f7b5ab2a78b9038",
+      "hash": "239081955d1437a1cb890c86737fa4e4366c8bf70407ce6743da156b2ba2db38"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "339ebe86f94a5debee14c70f0d4ca56f89635d3c7fa6a62548192c9e2e135f06",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8e32d94ce4a5740c1047815d6b5501d2d8258f51585eaaad99ae0c65826d2f32",
+      "manifest_sha256": "7ebd5cfa05ac40af07a863a26a1b8cc348e1c59bb6d937b6d683ac669ad2502e",
+      "prev_hash": "239081955d1437a1cb890c86737fa4e4366c8bf70407ce6743da156b2ba2db38",
+      "hash": "eed8100aea056cc9caa7a14fb8c819acf47cdae19cac287808ed1bee42012e73"
+    }
+  ]
+}

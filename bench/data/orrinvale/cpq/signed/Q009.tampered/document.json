@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Griamwell LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Edda Guriarn",
+      "email": "edda.guriarn@griamwell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Jory Southcul",
+      "email": "jory.southcul@orrinvale.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "26b88bcb97d5b4b90d462967cb6c425b39b403dcd2c1d4a345ab5668904ebcce",
+    "document.html": "2b69a76cd7fc12470fba5d81f32c442641cfc05b6f951731abf2719e4270d369",
+    "document.pdf": "544701f144fcb3947f1166907d74f273bf993498bc587d41d3de370e0a180927"
+  },
+  "replaced_characters": []
+}

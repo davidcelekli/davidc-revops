@@ -1,0 +1,77 @@
+{
+  "account_id": "A00063",
+  "contract_id": "K000673",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC003",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 51102910.47
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Shyvale"
+    },
+    "discount": {
+      "page": 1,
+      "value": 12.6
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2029-11-30"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 58470149.28
+    },
+    "net_price": {
+      "page": 1,
+      "value": 51102910.47
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 90
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2026-10-26"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 5
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-12-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 36
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 153308731.41
+    }
+  },
+  "file": "documents/DOC003.txt",
+  "format": "txt",
+  "hazard": "none",
+  "instruction_like_lines": 1,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "renewal_date"
+  ],
+  "title": "Order Form - Shyvale"
+}

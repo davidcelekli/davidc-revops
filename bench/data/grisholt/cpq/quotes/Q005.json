@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "33 Example Road",
+    "billing_contact": "Greer Ryspria",
+    "billing_email": "ap@hyvale.example",
+    "company_number": "CN-45986",
+    "name": "Hyvale Ltd",
+    "phone": "555-0175",
+    "po_number": "PO-5589",
+    "registered_address": "29 Example Road",
+    "tax_id": "EX-TAX-445092"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "37",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Hyvale Ltd",
+  "signatories": [
+    {
+      "email": "greer.ryspria@hyvale.example",
+      "name": "Greer Ryspria",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "keld.greimiv@grisholt.example",
+      "name": "Keld Greimiv",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Hyvale Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GRIS-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Grisholt Inc.",
+    "seller_name": "Grisholt",
+    "use_case": "Operations for Hyvale Ltd"
+  }
+}

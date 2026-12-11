@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Siafial",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Keld Courgrou",
+      "email": "keld.courgrou@siafial.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Edda Fouquar",
+      "email": "edda.fouquar@brackenvoe.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "93a033e75e52403de538ea90a0d29ecb459ab77a2edd021377e7a183f8ab2906",
+    "document.html": "f6dab5692fb379bcc93411bca5b953feb9d60ebb6ae8722b9525edce84c24398",
+    "document.pdf": "a110d4857e18adc3beb98d287aee9a0a4297c97f2dec2b1a365408c9c77df100"
+  },
+  "replaced_characters": []
+}

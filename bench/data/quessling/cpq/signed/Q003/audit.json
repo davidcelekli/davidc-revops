@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-QUES-Q003",
+      "quote_sha256": "96586e1d1a0a1626495a08ddddbd66a0b02828dc77de00543b826951c4b6e360",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hale Brindthe",
+          "email": "hale.brindthe@moshae.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Una Favcal",
+          "email": "una.favcal@quessling.example"
+        }
+      ],
+      "document_sha256": "a097a3ac94bc59a9192a46f514d2dd74c25579ca881b0790f867605c3948a6d2",
+      "manifest_sha256": "1098436c551596de0f8133f1072cb338624cdd5670fb4a2323b377a066449556",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "3ff91a62c73c6560271abe22fe62d47c13d981ff201da132ce450857d5b81522"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hale Brindthe",
+      "email": "hale.brindthe@moshae.example",
+      "signature_text": "Hale Brindthe",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "a097a3ac94bc59a9192a46f514d2dd74c25579ca881b0790f867605c3948a6d2",
+      "manifest_sha256": "1098436c551596de0f8133f1072cb338624cdd5670fb4a2323b377a066449556",
+      "prev_hash": "3ff91a62c73c6560271abe22fe62d47c13d981ff201da132ce450857d5b81522",
+      "hash": "07d387838880627a420059e4a8731e2b6b0a03477a4bfa21dd0ee263b87e26cc"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Una Favcal",
+      "email": "una.favcal@quessling.example",
+      "signature_text": "Una Favcal",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a097a3ac94bc59a9192a46f514d2dd74c25579ca881b0790f867605c3948a6d2",
+      "manifest_sha256": "1098436c551596de0f8133f1072cb338624cdd5670fb4a2323b377a066449556",
+      "prev_hash": "07d387838880627a420059e4a8731e2b6b0a03477a4bfa21dd0ee263b87e26cc",
+      "hash": "5b6e5b95e290ab9901d3ab7c938ca87d9d8ebf8baa27b85ef28982cb83510a4f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a097a3ac94bc59a9192a46f514d2dd74c25579ca881b0790f867605c3948a6d2",
+      "manifest_sha256": "1098436c551596de0f8133f1072cb338624cdd5670fb4a2323b377a066449556",
+      "prev_hash": "5b6e5b95e290ab9901d3ab7c938ca87d9d8ebf8baa27b85ef28982cb83510a4f",
+      "hash": "fed5526be8922fb884f55692b7656f3e7b685df685002160534af2f2b51aa7e2"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "33ea328f150791f6ec2a5b56a79256d5581511af48e7a371e25d1953bb0efd47",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a097a3ac94bc59a9192a46f514d2dd74c25579ca881b0790f867605c3948a6d2",
+      "manifest_sha256": "1098436c551596de0f8133f1072cb338624cdd5670fb4a2323b377a066449556",
+      "prev_hash": "fed5526be8922fb884f55692b7656f3e7b685df685002160534af2f2b51aa7e2",
+      "hash": "88ce5028570998866c007d0d5d32da2d0fa4714db9f989caae1e2bbb964970f6"
+    }
+  ]
+}

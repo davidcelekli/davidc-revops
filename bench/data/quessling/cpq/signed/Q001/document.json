@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tregate Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Amos Graxthyl",
+      "email": "amos.graxthyl@tregate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ulla Nasgre",
+      "email": "ulla.nasgre@quessling.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "46d44e623e1c79a71e51362fd94a6afcd26ce759df8d03ccfcf4f660cdad1d17",
+    "document.html": "01b7d1b8837da75d56b181b364bdb197c1ee3c146315974ab1676910d798dcef",
+    "document.pdf": "35892efdebb625ca3c08bc12587a880880b4e2311a0ef501fc40054d11fefdc9"
+  },
+  "replaced_characters": []
+}

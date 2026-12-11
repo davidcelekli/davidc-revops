@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "48 Example Road",
+    "billing_contact": "Teo Hiarkdros",
+    "billing_email": "ap@jousqui.example",
+    "company_number": "CN-47732",
+    "name": "Jousqui",
+    "phone": "555-0191",
+    "po_number": "PO-1151",
+    "registered_address": "68 Example Road",
+    "tax_id": "EX-TAX-494781"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "5",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Jousqui",
+  "signatories": [
+    {
+      "email": "teo.hiarkdros@jousqui.example",
+      "name": "Teo Hiarkdros",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "keld.quiathpa@grisholt.example",
+      "name": "Keld Quiathpa",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Jousqui only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GRIS-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Grisholt Inc.",
+    "seller_name": "Grisholt",
+    "use_case": "Reporting for Jousqui"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "41 Example Road",
+    "billing_contact": "Esmé Gaskru",
+    "billing_email": "ap@kourwell.example",
+    "company_number": "CN-75655",
+    "name": "Kourwell",
+    "phone": "555-0130",
+    "po_number": "PO-4428",
+    "registered_address": "36 Example Road",
+    "tax_id": "EX-TAX-138778"
+  },
+  "lines": [
+    {
+      "discount_percent": "0",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "16",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Kourwell",
+  "signatories": [
+    {
+      "email": "esme.gaskru@kourwell.example",
+      "name": "Esmé Gaskru",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ulla.penzaend@lindqvarr.example",
+      "name": "Ulla Penzaend",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Kourwell only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LIND-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Lindqvarr Inc.",
+    "seller_name": "Lindqvarr",
+    "use_case": "Analytics for Kourwell"
+  }
+}

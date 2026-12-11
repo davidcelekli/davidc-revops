@@ -1,0 +1,71 @@
+{
+  "account_id": "A00054",
+  "contract_id": "K000163",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC008",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 40164178.12
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Jastack AG"
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2025-02-28"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 40164178.12
+    },
+    "net_price": {
+      "page": 1,
+      "value": 40164178.12
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 30
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2024-02-07"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2024-03-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 40164178.12
+    }
+  },
+  "file": "documents/DOC008.pdf",
+  "format": "pdf",
+  "hazard": "cross_page_table",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "discount",
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Jastack AG"
+}

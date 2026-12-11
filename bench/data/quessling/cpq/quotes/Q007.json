@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "43 Example Road",
+    "billing_contact": "Faro Shouthtrae",
+    "billing_email": "ap@gouhub.example",
+    "company_number": "CN-55421",
+    "name": "Gouhub plc",
+    "phone": "555-0154",
+    "po_number": "PO-4382",
+    "registered_address": "18 Example Road",
+    "tax_id": "EX-TAX-977061"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "46",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Gouhub plc",
+  "signatories": [
+    {
+      "email": "faro.shouthtrae@gouhub.example",
+      "name": "Faro Shouthtrae",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ulla.nasgre@quessling.example",
+      "name": "Ulla Nasgre",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Gouhub plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-QUES-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Quessling Inc.",
+    "seller_name": "Quessling",
+    "use_case": "Automation for Gouhub plc"
+  }
+}

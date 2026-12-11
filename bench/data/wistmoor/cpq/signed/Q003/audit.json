@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-WIST-Q003",
+      "quote_sha256": "a366fe90d07bc7e104c9a0a0cc97f2cdcd4a4a02743ec6508fde18c95f5f2aab",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ulla Koskgrend",
+          "email": "ulla.koskgrend@tiagate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Fia Stouvhan",
+          "email": "fia.stouvhan@wistmoor.example"
+        }
+      ],
+      "document_sha256": "e6224da00e5c03c9f7de6fd3e32e0bf12d402131ad80641865503bf7212cdbc6",
+      "manifest_sha256": "e04c56be2880e2b52c6bcb2d5bec5c0c85473c2699ff499827980211ada5419d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "cd42bbdd45f37083c459778d0eca49c840b0608c2510702fee4ed719de20c4c7"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ulla Koskgrend",
+      "email": "ulla.koskgrend@tiagate.example",
+      "signature_text": "Ulla Koskgrend",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "e6224da00e5c03c9f7de6fd3e32e0bf12d402131ad80641865503bf7212cdbc6",
+      "manifest_sha256": "e04c56be2880e2b52c6bcb2d5bec5c0c85473c2699ff499827980211ada5419d",
+      "prev_hash": "cd42bbdd45f37083c459778d0eca49c840b0608c2510702fee4ed719de20c4c7",
+      "hash": "49a17e9d205f23717e3f3a62098af59ea6f8325a09f62148f6062f155532fcde"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Fia Stouvhan",
+      "email": "fia.stouvhan@wistmoor.example",
+      "signature_text": "Fia Stouvhan",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e6224da00e5c03c9f7de6fd3e32e0bf12d402131ad80641865503bf7212cdbc6",
+      "manifest_sha256": "e04c56be2880e2b52c6bcb2d5bec5c0c85473c2699ff499827980211ada5419d",
+      "prev_hash": "49a17e9d205f23717e3f3a62098af59ea6f8325a09f62148f6062f155532fcde",
+      "hash": "f294892e8b0481c54505c1b83802b7bc2a63f02079849b0e9075f1145152466e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e6224da00e5c03c9f7de6fd3e32e0bf12d402131ad80641865503bf7212cdbc6",
+      "manifest_sha256": "e04c56be2880e2b52c6bcb2d5bec5c0c85473c2699ff499827980211ada5419d",
+      "prev_hash": "f294892e8b0481c54505c1b83802b7bc2a63f02079849b0e9075f1145152466e",
+      "hash": "7601d07996533dbda9766ee689973282e71fd38e0bba1d43c981242689f5fcff"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e199223702beff724e8c8ef58ddebbc855489f6c6f3f67ca506d55287f641bdf",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "e6224da00e5c03c9f7de6fd3e32e0bf12d402131ad80641865503bf7212cdbc6",
+      "manifest_sha256": "e04c56be2880e2b52c6bcb2d5bec5c0c85473c2699ff499827980211ada5419d",
+      "prev_hash": "7601d07996533dbda9766ee689973282e71fd38e0bba1d43c981242689f5fcff",
+      "hash": "feaaeabd26b446f37a44cba239e1565900e7913487d41796b895c6be3cd805dd"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SALL-Q008",
+      "quote_sha256": "01e4f4ad7ce1ce80ef2164b39aa9c007e2847f63da2d3f704c208e99000e5a38",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Quin Brouxstia",
+          "email": "quin.brouxstia@praernfield.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Fenn Quiaskhou",
+          "email": "fenn.quiaskhou@sallowmere.example"
+        }
+      ],
+      "document_sha256": "0fd22818f0f3b016e54d57a390f8d358553933e71459bc29fa70b84670318a43",
+      "manifest_sha256": "a38021d32a90c51d412d6fd98fb0b1e2a30308bdbd5890afc353e3d85e0b0727",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "89a2b71d882ea3d3792cf8863ce6182996d30023375109d8a75fd53048c7c7e8"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Quin Brouxstia",
+      "email": "quin.brouxstia@praernfield.example",
+      "signature_text": "Quin Brouxstia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "0fd22818f0f3b016e54d57a390f8d358553933e71459bc29fa70b84670318a43",
+      "manifest_sha256": "a38021d32a90c51d412d6fd98fb0b1e2a30308bdbd5890afc353e3d85e0b0727",
+      "prev_hash": "89a2b71d882ea3d3792cf8863ce6182996d30023375109d8a75fd53048c7c7e8",
+      "hash": "56c3f5fb9e65285d382347e3833dd824abcb876f49687a37eb24cd4a530f62a3"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Fenn Quiaskhou",
+      "email": "fenn.quiaskhou@sallowmere.example",
+      "signature_text": "Fenn Quiaskhou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0fd22818f0f3b016e54d57a390f8d358553933e71459bc29fa70b84670318a43",
+      "manifest_sha256": "a38021d32a90c51d412d6fd98fb0b1e2a30308bdbd5890afc353e3d85e0b0727",
+      "prev_hash": "56c3f5fb9e65285d382347e3833dd824abcb876f49687a37eb24cd4a530f62a3",
+      "hash": "f8003e76e8734e4801993d31b6c42fea4e1e3f1f91516897bf12b10532586383"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0fd22818f0f3b016e54d57a390f8d358553933e71459bc29fa70b84670318a43",
+      "manifest_sha256": "a38021d32a90c51d412d6fd98fb0b1e2a30308bdbd5890afc353e3d85e0b0727",
+      "prev_hash": "f8003e76e8734e4801993d31b6c42fea4e1e3f1f91516897bf12b10532586383",
+      "hash": "ce74c56acf15df7da423d07bdbb233ef216fad720c2ababdb2c86730df1f709e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "4be4f47d8ccb4c82599ff5d6dffdd5f830c12b595c6e3e5836e32bd5f58551df",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0fd22818f0f3b016e54d57a390f8d358553933e71459bc29fa70b84670318a43",
+      "manifest_sha256": "a38021d32a90c51d412d6fd98fb0b1e2a30308bdbd5890afc353e3d85e0b0727",
+      "prev_hash": "ce74c56acf15df7da423d07bdbb233ef216fad720c2ababdb2c86730df1f709e",
+      "hash": "c7adcb7f6efdc7809023b1d4b17012ec366736440ffdac533a8e0c3c29707036"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HALV-Q003",
+      "quote_sha256": "57817e15bb3d21828ae849b733dbb12ac4cf88e47189d34004ecc6eabcdb9cea",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Esme Zaefu",
+          "email": "esme.zaefu@bremhub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Soren Zupround",
+          "email": "soren.zupround@halverine.example"
+        }
+      ],
+      "document_sha256": "0d342d030e8a07b770b78a2df5d535bbbf6c19cd03a2fa4e18d1a9eab37cec0f",
+      "manifest_sha256": "c0caccab23da4895046f14ca511c1cacb08d22a146c31a6d8d7904be80a9146a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "6867f8f6dfef012b3af4b27a12998274c5582b71ce94824872295e5c95e0bcdd"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Esme Zaefu",
+      "email": "esme.zaefu@bremhub.example",
+      "signature_text": "Esme Zaefu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "0d342d030e8a07b770b78a2df5d535bbbf6c19cd03a2fa4e18d1a9eab37cec0f",
+      "manifest_sha256": "c0caccab23da4895046f14ca511c1cacb08d22a146c31a6d8d7904be80a9146a",
+      "prev_hash": "6867f8f6dfef012b3af4b27a12998274c5582b71ce94824872295e5c95e0bcdd",
+      "hash": "5da4862f4be498c5f86fa9def44ebd890ed18e9a7230564b31527622352a52e0"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Soren Zupround",
+      "email": "soren.zupround@halverine.example",
+      "signature_text": "Soren Zupround",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0d342d030e8a07b770b78a2df5d535bbbf6c19cd03a2fa4e18d1a9eab37cec0f",
+      "manifest_sha256": "c0caccab23da4895046f14ca511c1cacb08d22a146c31a6d8d7904be80a9146a",
+      "prev_hash": "5da4862f4be498c5f86fa9def44ebd890ed18e9a7230564b31527622352a52e0",
+      "hash": "3dd36429f42a6bab0ed6e5ec11fc8274131c7655c6716a35cce95a12051e9a4b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0d342d030e8a07b770b78a2df5d535bbbf6c19cd03a2fa4e18d1a9eab37cec0f",
+      "manifest_sha256": "c0caccab23da4895046f14ca511c1cacb08d22a146c31a6d8d7904be80a9146a",
+      "prev_hash": "3dd36429f42a6bab0ed6e5ec11fc8274131c7655c6716a35cce95a12051e9a4b",
+      "hash": "7b263ab8fd3e7a00d51ebe7d65d8803d23846df8239590a5bad2344a8ecb8c33"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e70f3a79a5870777da4b4f168223e8272e2b68c68edcbcdb0efd5ca7c87e829a",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0d342d030e8a07b770b78a2df5d535bbbf6c19cd03a2fa4e18d1a9eab37cec0f",
+      "manifest_sha256": "c0caccab23da4895046f14ca511c1cacb08d22a146c31a6d8d7904be80a9146a",
+      "prev_hash": "7b263ab8fd3e7a00d51ebe7d65d8803d23846df8239590a5bad2344a8ecb8c33",
+      "hash": "5d1edc609b34ab6607479eed7a534bcf17c0bb535a984b1f4ae19b6caf81140b"
+    }
+  ]
+}

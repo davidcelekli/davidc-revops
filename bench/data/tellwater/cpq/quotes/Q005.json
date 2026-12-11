@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "37 Example Road",
+    "billing_contact": "Hana Droumhou",
+    "billing_email": "ap@gubon.example",
+    "company_number": "CN-94040",
+    "name": "Gubon AG",
+    "phone": "555-0199",
+    "po_number": "PO-7595",
+    "registered_address": "69 Example Road",
+    "tax_id": "EX-TAX-529877"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "58",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Gubon AG",
+  "signatories": [
+    {
+      "email": "hana.droumhou@gubon.example",
+      "name": "Hana Droumhou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wren.rukar@tellwater.example",
+      "name": "Wren Rukar",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Gubon AG only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TELL-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tellwater Inc.",
+    "seller_name": "Tellwater",
+    "use_case": "Automation for Gubon AG"
+  }
+}

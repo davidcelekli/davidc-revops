@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "10 Example Road",
+    "billing_contact": "Pell Dournbol",
+    "billing_email": "ap@shuthgrove.example",
+    "company_number": "CN-59689",
+    "name": "Shuthgrove LLC",
+    "phone": "555-0159",
+    "po_number": "PO-6757",
+    "registered_address": "68 Example Road",
+    "tax_id": "EX-TAX-843125"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "35",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Shuthgrove LLC",
+  "signatories": [
+    {
+      "email": "pell.dournbol@shuthgrove.example",
+      "name": "Pell Dournbol",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hale.daerncaelt@tarnwick.example",
+      "name": "Hale Daerncaelt",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Shuthgrove LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TARN-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tarnwick Inc.",
+    "seller_name": "Tarnwick",
+    "use_case": "Reporting for Shuthgrove LLC"
+  }
+}

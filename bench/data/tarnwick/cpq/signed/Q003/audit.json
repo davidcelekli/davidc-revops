@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TARN-Q003",
+      "quote_sha256": "5a1ac038bfbae6a275ff97e793f1d535f88d979f4188d469c33e4908f32cfef0",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Esmé Temse",
+          "email": "esme.temse@touloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dov Myqua",
+          "email": "dov.myqua@tarnwick.example"
+        }
+      ],
+      "document_sha256": "bb82ac1d5c0d4a88ca490c6350ca81a313a9c1bea79e6415d086fcb6ff78e2e8",
+      "manifest_sha256": "227753724d9447174f042c23636e40ae36d970898c5920aa78c3c2f38c269922",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "fbe318db78b78ebfbe29971af5ab2d77510c46eb55a97488a5ce1a0574ea7018"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Esmé Temse",
+      "email": "esme.temse@touloft.example",
+      "signature_text": "Esmé Temse",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "bb82ac1d5c0d4a88ca490c6350ca81a313a9c1bea79e6415d086fcb6ff78e2e8",
+      "manifest_sha256": "227753724d9447174f042c23636e40ae36d970898c5920aa78c3c2f38c269922",
+      "prev_hash": "fbe318db78b78ebfbe29971af5ab2d77510c46eb55a97488a5ce1a0574ea7018",
+      "hash": "ac3e9f32b09f0425979491bbc0680fdafb533f20bb8a705993ae55c89502410b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dov Myqua",
+      "email": "dov.myqua@tarnwick.example",
+      "signature_text": "Dov Myqua",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bb82ac1d5c0d4a88ca490c6350ca81a313a9c1bea79e6415d086fcb6ff78e2e8",
+      "manifest_sha256": "227753724d9447174f042c23636e40ae36d970898c5920aa78c3c2f38c269922",
+      "prev_hash": "ac3e9f32b09f0425979491bbc0680fdafb533f20bb8a705993ae55c89502410b",
+      "hash": "75825a97093713cc23f46ea79ec544e4347e4b77fe4db802f3bd31655aa89f63"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bb82ac1d5c0d4a88ca490c6350ca81a313a9c1bea79e6415d086fcb6ff78e2e8",
+      "manifest_sha256": "227753724d9447174f042c23636e40ae36d970898c5920aa78c3c2f38c269922",
+      "prev_hash": "75825a97093713cc23f46ea79ec544e4347e4b77fe4db802f3bd31655aa89f63",
+      "hash": "25d4672dba6ec4686177bf6efe170a57351f3b2cc109987c4319dd52f4f31e36"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c546e92432f138524aba44818dac579dfa5aa707a2e42fd8114ad4a9b9e0cb6d",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bb82ac1d5c0d4a88ca490c6350ca81a313a9c1bea79e6415d086fcb6ff78e2e8",
+      "manifest_sha256": "227753724d9447174f042c23636e40ae36d970898c5920aa78c3c2f38c269922",
+      "prev_hash": "25d4672dba6ec4686177bf6efe170a57351f3b2cc109987c4319dd52f4f31e36",
+      "hash": "e9aab0a6af91781cc3f368458e29bbc17f2bca37b3cdb5cb7c43ebddd79df648"
+    }
+  ]
+}

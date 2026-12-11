@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Kygrove LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Tamsin Teheil",
+      "email": "tamsin.teheil@kygrove.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Esmé Wedir",
+      "email": "esme.wedir@tarnwick.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "3825d811dcab540f46cc774f6194b7a3b1c3f269a118c18a85ed8090b582243b",
+    "document.html": "9429cbd0b0f0c5152065f943a939318abc78f6fedba9d682355cb867e25e5c87",
+    "document.pdf": "a19fcbe9935a0c26154f91a849bb8b727cbdc26bdc1666f36f1ef802ed6bc25c"
+  },
+  "replaced_characters": []
+}

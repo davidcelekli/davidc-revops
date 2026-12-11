@@ -1,0 +1,74 @@
+{
+  "account_id": "A00117",
+  "contract_id": "K000079",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 199926.18
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Dravport Oy"
+    },
+    "discount": {
+      "page": 1,
+      "value": 19.3
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-06-30"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 247740.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 199926.18
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2026-06-23"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-07-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 199926.18
+    }
+  },
+  "file": "documents/DOC004.docx",
+  "format": "docx",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Dravport Oy"
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Monfield Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ivo Wethei",
+      "email": "ivo.wethei@monfield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bea Theike",
+      "email": "bea.theike@elmbriar.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ca2be6d5bd50888dc42a368dfaab791b33d600a39e1023fe9b03774d2c946950",
+    "document.html": "5b006b79982de83d469649482b830640f3d274ee90f8d4678a5df598d2c6d011",
+    "document.pdf": "de6de7576452f8c7092c4a1ac1daecea78999b60f72092f2e4224355522a4df0"
+  },
+  "replaced_characters": []
+}

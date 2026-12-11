@@ -1,0 +1,45 @@
+{
+  "amount_is": "yearly",
+  "columns": {
+    "Action Due": "next_step_date",
+    "Agreed Action": "next_step",
+    "Commit Level": "forecast_category",
+    "Customer": "account",
+    "Deal Ref": "id",
+    "Expected Signature": "close_date",
+    "Opp Stage": "stage",
+    "Rival": "competitor",
+    "Signer": "economic_buyer",
+    "Sponsor": "champion",
+    "Yearly Value": "amount"
+  },
+  "crm": "csv",
+  "email": {
+    "domain_column": "Customer Web",
+    "free_domains": [
+      "gmail.com",
+      "outlook.com",
+      "yahoo.com"
+    ],
+    "own_domains": [
+      "thornquay.example"
+    ],
+    "record_header": "X-CRM-Record"
+  },
+  "stage_values": {
+    "CLOSED LOST": "lost",
+    "CLOSED WON": "won",
+    "S1 - Trial": "open",
+    "S2 - Qualified": "open",
+    "S3 - Proposal": "open",
+    "S4 - Negotiation": "open"
+  },
+  "stages": [
+    "S1 - Trial",
+    "S2 - Qualified",
+    "S3 - Proposal",
+    "S4 - Negotiation",
+    "CLOSED WON",
+    "CLOSED LOST"
+  ]
+}

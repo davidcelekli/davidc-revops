@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Thoulgate Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Odo Queiprox",
+      "email": "odo.queiprox@thoulgate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Joss Prisdrae",
+      "email": "joss.prisdrae@vantorel.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "1270b1fd394016264e4380c86b66ed38116747563118b62b5bac52f366d94176",
+    "document.html": "8d0d52c71454d149f7bcdc8fe0613d5ade23c7781ab0ec601ab06e861a27072e",
+    "document.pdf": "3c1736cb2e1388a1f18dcf2e2d50ee55ea3ca49f5f18da3ae1e4a964076947de"
+  },
+  "replaced_characters": []
+}

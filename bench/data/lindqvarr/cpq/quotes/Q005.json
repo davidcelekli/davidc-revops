@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "90 Example Road",
+    "billing_contact": "Rook Pyrnnul",
+    "billing_email": "ap@zangate.example",
+    "company_number": "CN-42531",
+    "name": "Zangate",
+    "phone": "555-0100",
+    "po_number": "PO-9459",
+    "registered_address": "13 Example Road",
+    "tax_id": "EX-TAX-148628"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "51",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Zangate",
+  "signatories": [
+    {
+      "email": "rook.pyrnnul@zangate.example",
+      "name": "Rook Pyrnnul",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "faro.shaskzu@lindqvarr.example",
+      "name": "Faro Shaskzu",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Zangate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LIND-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Lindqvarr Inc.",
+    "seller_name": "Lindqvarr",
+    "use_case": "Automation for Zangate"
+  }
+}

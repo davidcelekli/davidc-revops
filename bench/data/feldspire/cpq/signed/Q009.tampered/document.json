@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Stabu LLC",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Edda Proussger",
+      "email": "edda.proussger@stabu.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Esmé Hywou",
+      "email": "esme.hywou@feldspire.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "a3df8a29d300212dbd037f260dde503b36ac0214a57c3d237be6795f95cffbaf",
+    "document.html": "de0bb86a32d7598336faf1351db2cae946c787564f94d286ee17c23cbdda9ac7",
+    "document.pdf": "4209b438d9a2476b637ea1e2cd254f7079228c53ced0c7960f110e840e16ff22"
+  },
+  "replaced_characters": []
+}

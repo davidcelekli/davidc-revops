@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PARR-Q009",
+      "quote_sha256": "ea7de9ec5819c25721dbd9e1c99f77c2d8e61b78874268eb3915697e6470014a",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Keld Nouzei",
+          "email": "keld.nouzei@ceirlysk.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Hale Nymhe",
+          "email": "hale.nymhe@parrowind.example"
+        }
+      ],
+      "document_sha256": "64552ae55dc0b2736db929ca04f70063eeca4f69bc5b09bc17ed3f382944d8b2",
+      "manifest_sha256": "d6f181608c08c290237fe4e763e0667baa16ab60bf568874bd14f820c1b2a455",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "b2f81c5263bcd2e2005a1d84229c8d417cbb2cb49f3d6d00c640428cdfcabf3f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Keld Nouzei",
+      "email": "keld.nouzei@ceirlysk.example",
+      "signature_text": "Keld Nouzei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "64552ae55dc0b2736db929ca04f70063eeca4f69bc5b09bc17ed3f382944d8b2",
+      "manifest_sha256": "d6f181608c08c290237fe4e763e0667baa16ab60bf568874bd14f820c1b2a455",
+      "prev_hash": "b2f81c5263bcd2e2005a1d84229c8d417cbb2cb49f3d6d00c640428cdfcabf3f",
+      "hash": "ea17f415cce40d4372daa7b293acdbe1fb5694baf505df4f276a7dd5baef92c8"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Hale Nymhe",
+      "email": "hale.nymhe@parrowind.example",
+      "signature_text": "Hale Nymhe",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "64552ae55dc0b2736db929ca04f70063eeca4f69bc5b09bc17ed3f382944d8b2",
+      "manifest_sha256": "d6f181608c08c290237fe4e763e0667baa16ab60bf568874bd14f820c1b2a455",
+      "prev_hash": "ea17f415cce40d4372daa7b293acdbe1fb5694baf505df4f276a7dd5baef92c8",
+      "hash": "2e331827f61b065fe1bcd4e5785f45cc2fee4440dc78ba64a40a9bbfa1dd6e46"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "64552ae55dc0b2736db929ca04f70063eeca4f69bc5b09bc17ed3f382944d8b2",
+      "manifest_sha256": "d6f181608c08c290237fe4e763e0667baa16ab60bf568874bd14f820c1b2a455",
+      "prev_hash": "2e331827f61b065fe1bcd4e5785f45cc2fee4440dc78ba64a40a9bbfa1dd6e46",
+      "hash": "ec79720609b6c42ed8736efe0c3fe7a94036a090d6ff98bafe02b2868e3476aa"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "3e9a8906e36feca95e950e58fe18fdce3ca42a0027771cac870319361f6cfdad",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "64552ae55dc0b2736db929ca04f70063eeca4f69bc5b09bc17ed3f382944d8b2",
+      "manifest_sha256": "d6f181608c08c290237fe4e763e0667baa16ab60bf568874bd14f820c1b2a455",
+      "prev_hash": "ec79720609b6c42ed8736efe0c3fe7a94036a090d6ff98bafe02b2868e3476aa",
+      "hash": "6221acd4c38ac047670a26cb72b389ac1a6727505f56ba4b5669841160ddd95b"
+    }
+  ]
+}

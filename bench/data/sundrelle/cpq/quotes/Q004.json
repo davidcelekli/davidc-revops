@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "24 Example Road",
+    "billing_contact": "Rook Vypreix",
+    "billing_email": "ap@houlstack.example",
+    "company_number": "CN-27875",
+    "name": "Houlstack",
+    "phone": "555-0110",
+    "po_number": "PO-8676",
+    "registered_address": "12 Example Road",
+    "tax_id": "EX-TAX-197327"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "24",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Houlstack",
+  "signatories": [
+    {
+      "email": "rook.vypreix@houlstack.example",
+      "name": "Rook Vypreix",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wren.thaefiav@sundrelle.example",
+      "name": "Wren Thaefiav",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Houlstack only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SUND-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Sundrelle Inc.",
+    "seller_name": "Sundrelle",
+    "use_case": "Reporting for Houlstack"
+  }
+}

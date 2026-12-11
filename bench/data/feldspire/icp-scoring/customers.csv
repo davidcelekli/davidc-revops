@@ -1,0 +1,159 @@
+CUST NO, Fld Company ,Fld_Domain,Fld Industry:,FLD SUB INDUSTRY, Fld NAICS ,Fld_Employees,Fld Country:,FLD STATE, Fld Funding Stage ,Fld_Company_Type,Fld Use Case:,FLD TECH STACK, Fld GTM Share % ,Result_Flag,Fld Churn Reason:,FLD ARR, Fld Lifetime Revenue ,start_date,Fld Sales Cycle Days:
+A00001,Giacraft,giacraft.example,AI labs,,,3680,US,,Series A,private,operations,crm-y;payments-p;warehouse-x,20.34,active,,204987.88,800490.7,2021-07-01,58
+A00002,Sexmon Inc,sexmon.example,Fintech,,,10194,TW,,Series B,public,reporting,warehouse-x,8.15,churned,Timing,338000,,2021-06-01,
+A00003,Baevvale AG,baevvale.example,AI labs,,,637,JP,,Seed,private,compliance,bi-k;erp-z;hris-h,25.96,active,,443113.91,1266783.53,2021-08-01,26
+A00004,Shurkworks,shurkworks.example,Telecom,,,2343,KR,,Series C,private,reporting,payments-p,20.5,active,,332566.55,332566.55,2021-01-01,64
+A00005,Priamess Inc,priamess.example,Telecom,,,51691,US,,Private,public,compliance,billing-q;warehouse-x,25.55,churned,Missing feature,471000,,2021-09-01,
+A00006,Gygate,gygate.example,AI labs,,,7331,US,,Series C,private,analytics,bi-k;crm-y,16.55,churned,Missing feature,134662.08,134662.08,2021-09-01,85
+A00007,Sathloft,sathloft.example,Cloud providers,,,30523,KR,,Private,public,automation,bi-k;hris-h;warehouse-x,17.55,churned,Timing,495000,,2021-03-01,
+A00008,Juxbase SA,juxbase.example,AI labs,,,12893,TW,,Public,private,reporting,bi-k;payments-p;warehouse-x,21.8,active,,1074178.2,1767680.76,2021-06-01,51
+A00009,Zemgate GmbH,zemgate.example,Telecom,,,98145,KR,,Series B,private,operations,billing-q;crm-y;erp-z,9.75,churned,Competitor,366000,,2021-10-01,
+A00010,Mondmere plc,mondmere.example,AI labs,,,17842,US,,Series A,public,operations,ticketing-t,17.17,churned,No budget,310715.42,310715.42,2021-04-01,81
+A00011,Jethhox LLC,jethhox.example,Telecom,,,51944,US,,Private,public,analytics,billing-q,4.97,active,,362230,724460,2021-11-01,76
+A00012,Bryvridge,bryvridge.example,Telecom,,,509,US,,Series B,private,analytics,billing-q;hris-h;warehouse-x,24,active,,396938.5,1117996.33,2021-02-01,66
+A00013,Tunou,tunou.example,Fintech,,,41063,US,,Series C,private,analytics,bi-k;billing-q,29.97,churned,No budget,354000,,2021-06-01,
+A00014,Jaeworks Inc,jaeworks.example,Telecom,,,6384,KR,,Public,private,operations,payments-p,4.57,churned,Competitor,442000,,2021-02-01,
+A00015,Quaemark Pty Ltd,quaemark.example,AI labs,,,1860,TW,,Private,private,compliance,crm-y,21.45,active,,761157.15,2203552.15,2021-04-01,75
+A00016,Voxloft,voxloft.example,AI labs,,,53798,JP,,Series C,public,analytics,crm-y,19.02,churned,Price,390547.29,390547.29,2021-06-01,59
+A00017,Weilgate SA,weilgate.example,Telecom,,,5377,JP,,Private,private,compliance,bi-k;crm-y,9.81,active,,761050.94,2243269.14,2022-01-01,110
+A00018,Grorjyrk AG,grorjyrk.example,Telecom,,,1345,US,,Series B,private,operations,bi-k;billing-q,15.18,active,,396980,1905193.06,2021-09-01,90
+A00019,Druquo,druquo.example,Telecom,,,5311,US,,Seed,private,operations,bi-k,17.49,active,,466251,932731,2022-01-01,109
+A00020,Ziathlei Pty Ltd,ziathlei.example,Telecom,,,3658,US,,Series B,private,compliance,crm-y;erp-z;payments-p,23.01,active,,681235,2003603.22,2021-05-01,57
+A00021,Reigrove SA,reigrove.example,Fintech,,,3237,US,,Series A,private,operations,hris-h;ticketing-t,21.42,churned,Price,266552.82,266552.82,2021-02-01,33
+A00022,Pourkco plc,pourkco.example,AI labs,,,56854,JP,,Seed,private,compliance,hris-h;ticketing-t,13.45,active,,336075.58,1417999.16,2021-06-01,76
+A00023,Vovfield,vovfield.example,AI labs,,,274014,JP,,Series B,private,analytics,warehouse-x,3.04,active,,400132.51,905866.05,2021-10-01,100
+A00024,Nozu AG,nozu.example,AI labs,,,3135,US,,Seed,private,operations,billing-q;erp-z;hris-h,10.12,churned,Timing,343048.86,343048.86,2021-07-01,51
+A00025,Buthmark,buthmark.example,Fintech,,,578,US,,Private,private,reporting,erp-z,7.97,churned,No decision,462000,,2021-08-01,
+A00026,Brifield,brifield.example,Cloud providers,,,7864,JP,,Series C,public,compliance,hris-h,3.45,churned,Champion left,410822.35,410822.35,2021-06-01,42
+A00027,Grosslim BV,grosslim.example,AI labs,,,18651,US,,Private,public,compliance,bi-k;crm-y,25.45,active,,973135,1918046.5,2022-01-01,100
+A00028,Biaport,biaport.example,Fintech,,,206227,KR,,Series C,private,automation,billing-q;ticketing-t,18.49,active,,632871.02,1809478.7,2021-07-01,52
+A00029,Jyxgate Ltd,jyxgate.example,Fintech,,,78325,US,,Seed,public,reporting,billing-q;warehouse-x,3.41,churned,Price,191000,,2021-05-01,
+A00030,Powell SA,powell.example,AI labs,,,97405,KR,,Series C,public,operations,bi-k;crm-y;hris-h,16.51,churned,Timing,514000,,2021-06-01,
+A00031,Stogate,stogate.example,Telecom,,,1282,US,,Private,private,reporting,billing-q;erp-z,13.04,churned,Missing feature,424000,,2021-03-01,
+A00032,Shyskbase,shyskbase.example,Telecom,,,2748,US,,Series A,private,compliance,erp-z;hris-h,8.66,active,,701390,2036898.41,2021-01-01,99
+A00033,Seiltmess,seiltmess.example,Fintech,,,9851,JP,,Series C,private,operations,bi-k;payments-p;warehouse-x,11.04,active,,552997.36,1633188,2021-11-01,70
+A00034,Moumere plc,moumere.example,AI labs,,,10612,US,,Public,public,automation,bi-k,27.84,churned,Timing,257433.37,257433.37,2022-01-01,108
+A00035,Loline,loline.example,Telecom,,,15996,US,,Series A,private,automation,payments-p,19.37,churned,Missing feature,916671.2,916671.2,2021-02-01,73
+A00036,Hyworks Inc,hyworks.example,Telecom,,,99011,US,,Public,public,reporting,hris-h,14.2,active,,374045,1199142.3,2021-04-01,56
+A00037,Stiaskwell,stiaskwell.example,AI labs,,,51036,TW,,Seed,private,operations,billing-q;hris-h;payments-p,27.29,churned,Champion left,562000,,2021-03-01,
+A00038,Teskpraem BV,teskpraem.example,AI labs,,,1701,US,,Public,private,compliance,billing-q;erp-z,23.65,churned,No budget,543000,,2021-04-01,
+A00039,Treiloft SA,treiloft.example,AI labs,,,6348,TW,,Series C,public,compliance,erp-z;hris-h,9.45,churned,Price,409490,409490,2021-10-01,96
+A00040,Trysksty,trysksty.example,Telecom,,,16633,US,,Series B,private,operations,billing-q,8.14,churned,Champion left,126815.56,126815.56,2021-04-01,48
+A00041,Biaworks,biaworks.example,AI labs,,,46324,US,,Seed,public,reporting,erp-z;hris-h;warehouse-x,11.48,active,,241298.94,957769.03,2021-05-01,74
+A00042,Griavaerk AG,griavaerk.example,Fintech,,,9372,US,,Series B,private,analytics,hris-h,22.42,churned,Champion left,287000,,2021-07-01,
+A00043,Tarworks Pty Ltd,tarworks.example,Telecom,,,20113,US,,Series C,private,analytics,warehouse-x,28.35,active,,397649.4,776479.83,2021-05-01,68
+A00044,Gruline BV,gruline.example,AI labs,,,37138,US,,Series A,public,reporting,hris-h,12.5,active,,424923.31,837291.63,2021-03-01,41
+A00045,Noumark,noumark.example,AI labs,,,74790,KR,,Series B,public,compliance,billing-q,14.64,active,,611353.29,905761.89,2021-07-01,93
+A00046,Vultmou Pty Ltd,vultmou.example,Cloud providers,,,1044,US,,Series C,private,automation,bi-k;billing-q;crm-y,5.68,active,,261499.56,1233081.7,2021-07-01,48
+A00047,Woworks,woworks.example,Telecom,,,1473,JP,,Public,private,compliance,hris-h;ticketing-t;warehouse-x,24.77,active,,498780.6,967348.13,2021-06-01,58
+A00048,Vubase SA,vubase.example,Cloud providers,,,75657,KR,,Series A,public,automation,crm-y;warehouse-x,24.99,active,,512350,1474381.02,2021-03-01,31
+A00049,Driamark Pty Ltd,driamark.example,Cloud providers,,,133956,US,,Series A,public,automation,crm-y;erp-z,4.01,churned,Competitor,534322.74,534322.74,2021-11-01,69
+A00050,Brouskline Inc,brouskline.example,Telecom,,,34960,TW,,Series A,private,reporting,erp-z;hris-h,29.76,churned,Missing feature,287232.6,287232.6,2021-05-01,81
+A00051,Hostack Inc,hostack.example,Telecom,,,138070,US,,Private,public,reporting,billing-q;ticketing-t,11.13,churned,Champion left,0,243174.93,2021-12-01,61
+A00052,Drultkus Ltd,drultkus.example,Telecom,,,285544,JP,,Series C,public,compliance,bi-k;crm-y,9.42,active,,519935.01,1039930,2021-09-01,47
+A00053,Hynfield,hynfield.example,Cloud providers,,,51380,US,,Series A,private,automation,ticketing-t,25.49,active,,466671.21,1031130.36,2021-04-01,41
+A00054,Jastack AG,jastack.example,Fintech,,,122287,JP,,Series C,public,operations,billing-q;erp-z,3.55,churned,Champion left,277141.2,546241.19,2021-03-01,68
+A00055,Stesmark SA,stesmark.example,Telecom,,,24100,US,,Public,private,analytics,hris-h;ticketing-t,5.91,active,,508754.7,1557426.53,2021-06-01,64
+A00056,Celgrove,celgrove.example,Cloud providers,,,2203,US,,Series B,private,operations,erp-z;payments-p,4.02,active,,430142.67,860558.04,2021-11-01,164
+A00057,Niassnae GmbH,niassnae.example,AI labs,,,1036,JP,,Seed,private,reporting,crm-y;erp-z,3.43,active,,333399.65,333399.65,2021-03-01,50
+A00058,Vimpoint SA,vimpoint.example,Telecom,,,60725,US,,Series B,public,compliance,warehouse-x,5.93,churned,Competitor,377000,,2021-11-01,
+A00059,Dreskpou,dreskpou.example,Cloud providers,,,91744,TW,,Series A,public,operations,crm-y,26.85,active,,326090,1218581,2021-07-01,50
+A00060,Sheport GmbH,sheport.example,Telecom,,,40973,US,,Seed,private,operations,crm-y,10.29,churned,No budget,351805,1185734.06,2021-08-01,37
+A00061,Byline,byline.example,Fintech,,,13406,JP,,Seed,private,reporting,billing-q;hris-h,29.84,active,,390147.49,390147.49,2021-04-01,42
+A00062,Kothpoint,kothpoint.example,AI labs,,,7179,US,,Seed,public,analytics,billing-q;erp-z,13.53,active,,837096.12,1681844.37,2021-08-01,51
+A00063,Riaford,riaford.example,Cloud providers,,,113245,TW,,Series C,private,automation,billing-q;crm-y;warehouse-x,12.14,churned,Competitor,326000,,2021-05-01,
+A00064,Roussgrove,roussgrove.example,AI labs,,,819,KR,,Private,private,analytics,bi-k,18.46,active,,281861.89,555630.74,2021-10-01,109
+A00065,Kuwell Oy,kuwell.example,Telecom,,,13994,JP,,Seed,public,reporting,crm-y,7.9,active,,431834.23,1029449.51,2021-10-01,159
+A00066,Dynne Inc,dynne.example,AI labs,,,555,KR,,Series A,private,operations,erp-z;hris-h,8.01,churned,Champion left,326229.73,326229.73,2021-05-01,46
+A00067,Sivloft Inc,sivloft.example,AI labs,,,2672,US,,Series B,private,analytics,bi-k;hris-h;payments-p,3.22,active,,622115.74,1289770.96,2021-08-01,68
+A00068,Keigrove,keigrove.example,AI labs,,,3284,KR,,Seed,private,analytics,bi-k;erp-z;payments-p,8.45,active,,329993.09,329993.09,2021-03-01,58
+A00069,Bournvy AG,bournvy.example,AI labs,,,246690,US,,Seed,public,analytics,bi-k;crm-y;erp-z,14.24,active,,353890,1342943.9,2021-01-01,99
+A00070,Paport,paport.example,Cloud providers,,,222125,US,,Private,private,automation,payments-p;ticketing-t,24.47,active,,495736.36,1417483.05,2021-07-01,67
+A00071,Mypoint,mypoint.example,AI labs,,,8952,JP,,Series C,private,operations,crm-y;erp-z;payments-p,10.72,churned,Competitor,373000,,2021-08-01,
+A00072,Kivale plc,kivale.example,Telecom,,,57495,TW,,Public,private,automation,ticketing-t,20.31,churned,Champion left,411569.73,803684.73,2021-10-01,58
+A00074,Grufouth Inc,grufouth.example,Telecom,,,12677,JP,,Series B,private,analytics,payments-p,28.92,active,,540114.27,1563549.57,2022-06-30,169
+A00078,Weiridge BV,weiridge.example,Telecom,,,51736,TW,,Series A,private,automation,bi-k;erp-z;ticketing-t,11.57,active,,300323.61,461729.23,2022-10-11,246
+A00083,Preikaerk,preikaerk.example,AI labs,,,27239,US,,Seed,public,analytics,billing-q;crm-y;ticketing-t,15.96,active,,533520.48,2038373.14,2022-10-01,196
+A00085,Timark,timark.example,Fintech,,,3313,US,,Series B,private,automation,bi-k;payments-p,24.63,active,,559856.01,2114850.17,2022-10-18,199
+A00093,Suskvale Oy,suskvale.example,AI labs,,,7012,JP,,Private,public,analytics,bi-k;crm-y;payments-p,28.64,churned,Champion left,357587.89,357587.89,2022-11-28,215
+A00101,Seimcraft,seimcraft.example,Fintech,,,4174,US,,Public,private,automation,billing-q;crm-y;warehouse-x,9.86,active,,427560,1205447.26,2022-10-11,117
+A00105,Theivworks GmbH,theivworks.example,AI labs,,,19080,US,,Seed,public,compliance,billing-q,18.86,active,,545169.58,944234.58,2023-02-23,221
+A00110,Tregate,tregate.example,AI labs,,,2341,US,,Public,private,analytics,payments-p,8.29,churned,Timing,382429.07,382429.07,2023-01-26,163
+A00116,Thithys,thithys.example,AI labs,,,660,TW,,Public,private,reporting,erp-z;ticketing-t,18.35,active,,518221,1157710.24,2023-01-13,122
+A00128,Sessline plc,sessline.example,Telecom,,,6780,KR,,Seed,public,analytics,billing-q;warehouse-x,25.5,active,,661088.67,1791692.15,2023-04-02,145
+A00129,Sheipoint BV,sheipoint.example,AI labs,,,1595,JP,,Series A,private,analytics,bi-k;payments-p,14.31,active,,703192.17,2011249.42,2023-08-24,288
+A00130,Hiamark,hiamark.example,Telecom,,,7169,US,,Private,public,automation,billing-q,11.48,churned,No budget,479685,479685,2023-07-19,247
+A00133,Juford Ltd,juford.example,Telecom,,,78399,JP,,Seed,private,reporting,billing-q;hris-h;warehouse-x,20.53,active,,525064.34,858799.33,2023-04-27,152
+A00135,Thaebase,thaebase.example,Cloud providers,,,5799,US,,Seed,private,analytics,crm-y,26.2,churned,Missing feature,485843.29,485843.29,2023-10-08,306
+A00138,Filgork,filgork.example,Telecom,,,2041,KR,,Series B,private,compliance,bi-k,20.23,active,,491804.24,983304.24,2023-11-07,324
+A00139,Piarkhub GmbH,piarkhub.example,Telecom,,,662,US,,Seed,private,compliance,payments-p;warehouse-x,10.75,churned,Missing feature,174419.35,174419.35,2023-07-21,214
+A00148,Lilpoint SA,lilpoint.example,Cloud providers,,,13292,US,,Private,public,analytics,billing-q;crm-y;payments-p,15.49,active,,318473.85,621628.85,2023-06-25,178
+A00159,Tomloft Inc,tomloft.example,Telecom,,,84985,US,,Seed,private,operations,hris-h,4.14,active,,260379.6,494198.77,2023-11-19,247
+A00161,Prussvale,prussvale.example,AI labs,,,88026,TW,,Series B,public,automation,hris-h,5.45,active,,457401.92,914496.72,2024-05-10,419
+A00164,Fouskmere plc,fouskmere.example,Telecom,,,1207,TW,,Series B,private,analytics,erp-z;warehouse-x,25.85,churned,Competitor,403297.92,403297.92,2023-08-05,138
+A00167,Curmuth plc,curmuth.example,AI labs,,,17304,US,,Series A,private,analytics,hris-h;ticketing-t,5.18,active,,446052.04,1291291.4,2024-08-03,484
+A00170,Pithport Oy,pithport.example,Fintech,,,129819,TW,,Series A,public,operations,ticketing-t,11.17,active,,354904.6,1378969.05,2023-08-16,127
+A00173,Jubase,jubase.example,AI labs,,,165759,US,,Private,public,automation,bi-k,28.23,active,,489180.6,1468741.35,2023-11-13,198
+A00174,Raeworks BV,raeworks.example,AI labs,,,7709,JP,,Public,private,reporting,bi-k;billing-q;payments-p,22,churned,Price,226104.65,445859.64,2023-10-07,158
+A00177,Fevpoint plc,fevpoint.example,AI labs,,,11884,KR,,Series B,public,automation,bi-k;billing-q;payments-p,19.84,active,,202307.82,404866,2024-03-26,282
+A00189,Grousgrove,grousgrove.example,Cloud providers,,,39221,KR,,Series A,public,compliance,billing-q;crm-y,12.54,active,,536532.32,1534259.16,2024-10-15,413
+A00191,Shosy Ltd,shosy.example,Telecom,,,56701,KR,,Series C,private,reporting,hris-h;ticketing-t;warehouse-x,24.68,active,,536675,1553417.53,2024-09-14,379
+A00195,Shigate SA,shigate.example,AI labs,,,111558,US,,Private,public,compliance,crm-y,21.43,active,,550937.04,550937.04,2024-03-16,165
+A00203,Veport plc,veport.example,Fintech,,,23686,US,,Series B,private,analytics,ticketing-t,3.36,active,,501769.35,1434034.35,2024-04-02,153
+A00204,Miasport,miasport.example,AI labs,,,153122,JP,,Series A,public,compliance,crm-y;erp-z;hris-h,26.68,active,,471344.99,471344.99,2024-04-09,148
+A00205,Draridge,draridge.example,AI labs,,,4615,US,,Series B,private,operations,erp-z,19.19,active,,418525,837050,2024-07-05,231
+A00207,Hiavfield Ltd,hiavfield.example,AI labs,,,39583,US,,Public,public,operations,billing-q;hris-h;ticketing-t,20.76,churned,Competitor,206790.9,403486.23,2024-06-25,214
+A00218,Grourkstein Inc,grourkstein.example,Telecom,,,1532,US,,Private,private,operations,bi-k;payments-p,5.41,active,,567950,567950,2024-07-11,197
+A00219,Nouport,nouport.example,Telecom,,,577,US,,Seed,private,reporting,billing-q;hris-h;ticketing-t,23.91,active,,337764.89,444139.17,2024-12-30,366
+A00225,Couridge,couridge.example,Telecom,,,25005,TW,,Seed,private,analytics,billing-q;ticketing-t;warehouse-x,25.94,active,,327956.68,646215.39,2024-11-20,275
+A00229,Teirnnian SA,teirnnian.example,AI labs,,,86933,TW,,Series A,private,compliance,billing-q;hris-h;warehouse-x,16.65,active,,340780,671824.4,2024-07-11,105
+A00232,Daesty plc,daesty.example,Telecom,,,19444,KR,,Series C,private,analytics,bi-k;billing-q;crm-y,18.88,active,,179112,352997,2024-11-04,212
+A00237,Winba Pty Ltd,winba.example,Cloud providers,,,37486,JP,,Seed,public,automation,hris-h,6.09,active,,333778.9,657864.56,2024-08-27,105
+A00238,Dialoft,dialoft.example,Cloud providers,,,7805,TW,,Series C,public,reporting,crm-y;ticketing-t,25.14,active,,650599.08,1071791.74,2024-12-23,210
+A00241,Nemark GmbH,nemark.example,AI labs,,,1960,TW,,Public,private,automation,bi-k;warehouse-x,7.02,active,,417862.36,835702.33,2025-05-14,299
+A00242,Brucraft LLC,brucraft.example,AI labs,,,38581,US,,Series B,private,compliance,billing-q;hris-h,11.17,active,,319140,638143.9,2024-12-18,150
+A00245,Bornfield,bornfield.example,Telecom,,,754,TW,,Series C,private,compliance,hris-h;ticketing-t;warehouse-x,5.24,active,,237130,237130,2025-04-01,248
+A00246,Prarkgrove,prarkgrove.example,Telecom,,,13567,US,,Series A,public,analytics,crm-y;erp-z,17.37,active,,519821.85,908486.45,2025-04-29,275
+A00247,Weizousk LLC,weizousk.example,Cloud providers,,,90630,US,,Series A,public,analytics,warehouse-x,15.57,active,,279988.4,279988.4,2025-05-30,306
+A00249,Dreiltford Inc,dreiltford.example,AI labs,,,21156,JP,,Series B,private,compliance,payments-p,28.25,active,,236832.57,236832.57,2024-12-15,133
+A00265,Ceimwell,ceimwell.example,Telecom,,,273322,KR,,Series B,private,compliance,bi-k,6.41,active,,387344.95,387344.95,2025-06-07,246
+A00271,Nouzuss,nouzuss.example,Cloud providers,,,12100,KR,,Seed,public,automation,bi-k;erp-z,16.44,active,,633975,633975,2026-09-11,690
+A00279,Daskgate Pty Ltd,daskgate.example,AI labs,,,8075,TW,,Series C,public,reporting,bi-k;warehouse-x,16.86,active,,323398.86,323398.86,2025-10-03,319
+A00288,Stiltcraft,stiltcraft.example,AI labs,,,2429,US,,Public,private,automation,ticketing-t,17.41,active,,450348.2,450348.2,2025-05-20,145
+A00295,Gruthfield Pty Ltd,gruthfield.example,AI labs,,,38623,JP,,Seed,public,compliance,crm-y;hris-h,16.08,active,,333210.42,333210.42,2025-12-28,324
+A00302,Lostack,lostack.example,Telecom,,,612,US,,Series C,private,automation,billing-q;crm-y;erp-z,14.85,active,,535285,535285,2025-12-25,274
+A00310,Trarmark Inc,trarmark.example,Cloud providers,,,87111,TW,,Private,private,reporting,ticketing-t;warehouse-x,7.46,active,,194996.2,194996.2,2025-12-07,208
+A00317,Lasta Ltd,lasta.example,Telecom,,,178891,US,,Series C,public,analytics,hris-h;ticketing-t,26.51,active,,221145,448704.4,2025-11-30,183
+A00324,Gryxwell,gryxwell.example,Fintech,,,11906,US,,Series C,private,operations,erp-z,12.51,active,,218007.28,442627.28,2025-11-09,126
+A00326,Zaernnir,zaernnir.example,Telecom,,,8437,KR,,Seed,private,compliance,bi-k;ticketing-t,18.29,active,,524345.68,524345.68,2026-02-20,217
+A00330,Harkzouss,harkzouss.example,AI labs,,,79371,JP,,Series C,private,automation,bi-k;warehouse-x,23.74,active,,900089.95,900089.95,2026-05-10,288
+A00332,Joulline,joulline.example,AI labs,,,69518,TW,,Series B,private,compliance,erp-z;hris-h;ticketing-t,15.96,active,,526912.33,526912.33,2026-05-17,282
+A00336,Triskbrilt Ltd,triskbrilt.example,Cloud providers,,,858,JP,,Series C,private,reporting,billing-q;ticketing-t,18.37,active,,206931.81,206931.81,2026-05-19,256
+A00337,Tessgriam plc,tessgriam.example,Telecom,,,7662,US,,Series B,public,analytics,ticketing-t,27.58,active,,617352,617352,2026-05-03,237
+A00338,Drouvale SA,drouvale.example,AI labs,,,265669,US,,Series B,private,operations,bi-k;billing-q;hris-h,7.12,active,,178903.92,178903.92,2026-03-31,204
+A00340,Vuford BV,vuford.example,Telecom,,,151533,JP,,Series B,private,operations,erp-z,5.35,active,,240604.99,240604.99,2026-10-12,390
+A00351,Quunmere Inc,quunmere.example,Telecom,,,30564,US,,Series C,private,compliance,crm-y,23.4,active,,632585,632585,2026-06-07,226
+A00354,Wexjass Oy,wexjass.example,Telecom,,,85298,US,,Series B,private,operations,erp-z;warehouse-x,28.27,active,,457907.06,457907.06,2026-05-14,183
+A00366,Caevford,caevford.example,AI labs,,,10331,KR,,Series A,public,operations,bi-k;hris-h,10.81,active,,795485.13,795485.13,2026-08-11,220
+A00372,Thaegate,thaegate.example,AI labs,,,5962,US,,Series B,private,analytics,bi-k;hris-h,12.64,active,,319088.47,319088.47,2026-03-31,83
+A00373,Cymcraft,cymcraft.example,AI labs,,,1773,US,,Series A,private,compliance,bi-k;erp-z;payments-p,21.02,active,,370149.2,370149.2,2026-10-08,273
+A00375,Stouthloft Pty Ltd,stouthloft.example,Telecom,,,5767,US,,Private,public,operations,bi-k;hris-h;ticketing-t,27.6,active,,228441.12,228441.12,2026-05-12,116
+A00376,Joport,joport.example,AI labs,,,549,US,,Public,private,automation,crm-y;payments-p,15.94,active,,305470.75,305470.75,2026-07-24,189
+A00377,Fosmere LLC,fosmere.example,Cloud providers,,,4498,US,,Series A,private,reporting,ticketing-t;warehouse-x,6.07,active,,418167.64,418167.64,2026-04-27,101
+A00379,Grimvale Inc,grimvale.example,Telecom,,,145703,US,,Private,private,analytics,crm-y;erp-z,18.43,active,,175531.65,175531.65,2026-07-14,175
+A00383,Ciavale,ciavale.example,Fintech,,,197908,JP,,Public,public,operations,crm-y;erp-z,3.22,active,,213500,213500,2026-10-14,257
+A00384,Zogrove,zogrove.example,Telecom,,,147131,US,,Private,public,automation,hris-h;payments-p,12.08,active,,548672.4,548672.4,2026-07-19,169
+A00392,Stivale,stivale.example,Telecom,,,6680,KR,,Series C,public,analytics,warehouse-x,18.93,active,,256070.61,256070.61,2026-08-31,187
+A00399,Trelgate,trelgate.example,AI labs,,,48035,US,,Series A,private,analytics,warehouse-x,19.62,active,,215510.12,215510.12,2026-07-11,129
+A00407,Maeline Ltd,maeline.example,Telecom,,,23286,US,,Series B,public,reporting,bi-k;billing-q;crm-y,26.9,active,,565103.22,565103.22,2026-10-14,210
+A00427,Trabase Oy,trabase.example,Telecom,,,131734,US,,Series C,private,automation,crm-y,5.58,active,,219222.6,219222.6,2026-10-13,168
+A00430,Kuxjyrn,kuxjyrn.example,AI labs,,,2523,US,,Public,private,compliance,hris-h,22.53,active,,323410.21,323410.21,2026-10-09,159
+A00431,Quouxjuv AG,quouxjuv.example,Cloud providers,,,27185,US,,Private,private,analytics,warehouse-x,29.14,active,,247555,247555,2026-10-04,154
+A00440,Pryrbou AG,pryrbou.example,AI labs,,,1708,US,,Series B,private,analytics,payments-p,4.52,active,,,286654.98,2026-11-08,176
+A00446,Drepe Oy,drepe.example,Telecom,,,21937,JP,,Seed,private,analytics,bi-k;crm-y;ticketing-t,5.91,active,,258285.68,258285.68,2026-10-02,132
+A00448,Pracraft,pracraft.example,Cloud providers,,,103189,TW,,Series A,private,operations,hris-h;ticketing-t,13.34,active,,394666.5,394666.5,2026-08-28,93
+A00452,Thaethstack BV,thaethstack.example,AI labs,,,5227,TW,,Series B,public,automation,bi-k;erp-z,13.1,active,,,212250,2026-11-05,157
+A00456,Reimark,reimark.example,AI labs,,,34501,US,,Series B,private,operations,bi-k;crm-y,19.84,active,,628433.82,628433.82,2026-10-28,144
+A00464,Shuvale plc,shuvale.example,Telecom,,,4390,US,,Seed,private,compliance,erp-z,12.99,active,,,558247.96,2026-11-06,137
+A00682,"Byline,",byline.example,Fintech,,,13406,JP,,Seed,private,reporting,billing-q;hris-h,29.84,active,,,,2021-04-01,
+A00684,Sheport Europe,sheport-europe.example,Telecom,,,40973,DE,,Seed,private,operations,crm-y,10.29,churned,No budget,,,2021-08-01,

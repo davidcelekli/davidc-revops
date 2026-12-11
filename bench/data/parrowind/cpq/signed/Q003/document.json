@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Wefield",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Lene Leifesk",
+      "email": "lene.leifesk@wefield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dorin Wugeiss",
+      "email": "dorin.wugeiss@parrowind.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "c7c0317faed967e119f33d92848d8480b21ab3ac8b01a56e53abfaf24f543270",
+    "document.html": "5559d74cb998b72818709bdda9cd877a51847f7550d546c761c45774c6b1a75b",
+    "document.pdf": "c62f5a5c21f180af8982c15d2da2e0d9a9bb591f364bbacf3056c57cda76f042"
+  },
+  "replaced_characters": []
+}

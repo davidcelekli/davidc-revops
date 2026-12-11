@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-THOR-Q004",
+      "quote_sha256": "c3d7f5876eb4ed20e7ce77b80972a07a40cdc17af7156283ef5891ecc008b601",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Calla Vouguss",
+          "email": "calla.vouguss@quiqua.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dorin Zomliask",
+          "email": "dorin.zomliask@thornquay.example"
+        }
+      ],
+      "document_sha256": "888fabe6e402ab1246475d103e436fba18b980ae618ac251a018803be91fa148",
+      "manifest_sha256": "f5c2162ef5b1580c1a54c5c49efa6bbb2c880ebd81c8f24d19130f1dbec5568d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "fc3de938cb5c2622497d552556816c797dcc64b084989c0aac495fbd4f19cd5e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Calla Vouguss",
+      "email": "calla.vouguss@quiqua.example",
+      "signature_text": "Calla Vouguss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "888fabe6e402ab1246475d103e436fba18b980ae618ac251a018803be91fa148",
+      "manifest_sha256": "f5c2162ef5b1580c1a54c5c49efa6bbb2c880ebd81c8f24d19130f1dbec5568d",
+      "prev_hash": "fc3de938cb5c2622497d552556816c797dcc64b084989c0aac495fbd4f19cd5e",
+      "hash": "ccaacb45585e7ee664cdd98875bd0900e67130e394706baf6baa88939a14ab87"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dorin Zomliask",
+      "email": "dorin.zomliask@thornquay.example",
+      "signature_text": "Dorin Zomliask",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "888fabe6e402ab1246475d103e436fba18b980ae618ac251a018803be91fa148",
+      "manifest_sha256": "f5c2162ef5b1580c1a54c5c49efa6bbb2c880ebd81c8f24d19130f1dbec5568d",
+      "prev_hash": "ccaacb45585e7ee664cdd98875bd0900e67130e394706baf6baa88939a14ab87",
+      "hash": "1f164c70880f8699630b7d0753a3bab44fd07775e5106869a01540b412a31d88"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "888fabe6e402ab1246475d103e436fba18b980ae618ac251a018803be91fa148",
+      "manifest_sha256": "f5c2162ef5b1580c1a54c5c49efa6bbb2c880ebd81c8f24d19130f1dbec5568d",
+      "prev_hash": "1f164c70880f8699630b7d0753a3bab44fd07775e5106869a01540b412a31d88",
+      "hash": "44e32d72c35daf29b8a443ae90b6ca6cd161995a415fec5591bdb338993cda10"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c93ef7203de0b8aa47dd6086f244ffa17c157e4c7aff1c6440447798e8e835c1",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "888fabe6e402ab1246475d103e436fba18b980ae618ac251a018803be91fa148",
+      "manifest_sha256": "f5c2162ef5b1580c1a54c5c49efa6bbb2c880ebd81c8f24d19130f1dbec5568d",
+      "prev_hash": "44e32d72c35daf29b8a443ae90b6ca6cd161995a415fec5591bdb338993cda10",
+      "hash": "7c510aa1c197854d3ce2968c67c33878793a12ce172ac33059dcd31028877b08"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Thassbrei AG",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dov Pouththi",
+      "email": "dov.pouththi@thassbrei.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hollis Fialtgru",
+      "email": "hollis.fialtgru@nimbrook.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "1a2a26a00050fcb9106a058672f210ed49d0d63f0ecab048ba5e00542cc8bfd0",
+    "document.html": "6aeaa411baacd3c226c1e25e5c801db8e0f0f9c556663bcd0cdebd9c6cec97fa",
+    "document.pdf": "0d1dde60b79be5bb394e0f880cdceb5579b7cb99124f978633bfd28403b3d892"
+  },
+  "replaced_characters": []
+}

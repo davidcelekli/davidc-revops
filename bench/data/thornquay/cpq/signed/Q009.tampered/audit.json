@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-THOR-Q009",
+      "quote_sha256": "805e2607c00edfa1761d589161155dfcccdb2f7f2d151dc0c94e6597a6b77577",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Nyla Waesgei",
+          "email": "nyla.waesgei@virnnorn.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Fenn Caemwy",
+          "email": "fenn.caemwy@thornquay.example"
+        }
+      ],
+      "document_sha256": "ddb535fb2a1ac6f0d5f982e2a57c1198b07b995d1eeed79a3f44bb11d1e6eef1",
+      "manifest_sha256": "01607d0c65df5443e1bbc818f6fe348796811d63b9abfc69ef488ab873031b4e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "1be60dadaa506fd79d841decb637119790e45bd5eef02fb4c6ba78eebba61a4d"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Nyla Waesgei",
+      "email": "nyla.waesgei@virnnorn.example",
+      "signature_text": "Nyla Waesgei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ddb535fb2a1ac6f0d5f982e2a57c1198b07b995d1eeed79a3f44bb11d1e6eef1",
+      "manifest_sha256": "01607d0c65df5443e1bbc818f6fe348796811d63b9abfc69ef488ab873031b4e",
+      "prev_hash": "1be60dadaa506fd79d841decb637119790e45bd5eef02fb4c6ba78eebba61a4d",
+      "hash": "337a1533df558f1f0189c37c5f57ed4799620d7cb762e510a03e754088ff5a95"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Fenn Caemwy",
+      "email": "fenn.caemwy@thornquay.example",
+      "signature_text": "Fenn Caemwy",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ddb535fb2a1ac6f0d5f982e2a57c1198b07b995d1eeed79a3f44bb11d1e6eef1",
+      "manifest_sha256": "01607d0c65df5443e1bbc818f6fe348796811d63b9abfc69ef488ab873031b4e",
+      "prev_hash": "337a1533df558f1f0189c37c5f57ed4799620d7cb762e510a03e754088ff5a95",
+      "hash": "cd30cbb48047422f61855513e15fd946e5295865853852d9ab1d5493e3590ce9"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ddb535fb2a1ac6f0d5f982e2a57c1198b07b995d1eeed79a3f44bb11d1e6eef1",
+      "manifest_sha256": "01607d0c65df5443e1bbc818f6fe348796811d63b9abfc69ef488ab873031b4e",
+      "prev_hash": "cd30cbb48047422f61855513e15fd946e5295865853852d9ab1d5493e3590ce9",
+      "hash": "f581383d097332253c9dac42608ccb3dbea91067928137526a1c8f0f97a6c6b8"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "64e907f288b3a30a2ea11761644764f7027d3265295579d8852628bd4ec0b9a3",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ddb535fb2a1ac6f0d5f982e2a57c1198b07b995d1eeed79a3f44bb11d1e6eef1",
+      "manifest_sha256": "01607d0c65df5443e1bbc818f6fe348796811d63b9abfc69ef488ab873031b4e",
+      "prev_hash": "f581383d097332253c9dac42608ccb3dbea91067928137526a1c8f0f97a6c6b8",
+      "hash": "c2668f0cbd2a88137aea9ad3bf590b2b4d1d2d34f171e1da5bf572359d7488f9"
+    }
+  ]
+}

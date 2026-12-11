@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PELL-Q009",
+      "quote_sha256": "951d5506908cd393b4032c70811ec2ef3d0a679fd938edfdb30f5420b239ba2f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bryn Griagy",
+          "email": "bryn.griagy@faeworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Vale Styndkorn",
+          "email": "vale.styndkorn@pellmora.example"
+        }
+      ],
+      "document_sha256": "6642c72d49ba708ef7dff34ca0f85ed1e9b38c1419889c30961a843ea287b87a",
+      "manifest_sha256": "655b709dce3937437542e91c49d88836eee4f9f99e62f64ee05cb7636c1c0c0f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f5b639173c4531bc3fef4f1408c24bd1d7b39e0c7538b3931ad335df88b01ebc"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bryn Griagy",
+      "email": "bryn.griagy@faeworks.example",
+      "signature_text": "Bryn Griagy",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "6642c72d49ba708ef7dff34ca0f85ed1e9b38c1419889c30961a843ea287b87a",
+      "manifest_sha256": "655b709dce3937437542e91c49d88836eee4f9f99e62f64ee05cb7636c1c0c0f",
+      "prev_hash": "f5b639173c4531bc3fef4f1408c24bd1d7b39e0c7538b3931ad335df88b01ebc",
+      "hash": "ec18c7bcaa6424b1271d251110d92bbe85fa30645be806e4aabdce07bac591ed"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Vale Styndkorn",
+      "email": "vale.styndkorn@pellmora.example",
+      "signature_text": "Vale Styndkorn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6642c72d49ba708ef7dff34ca0f85ed1e9b38c1419889c30961a843ea287b87a",
+      "manifest_sha256": "655b709dce3937437542e91c49d88836eee4f9f99e62f64ee05cb7636c1c0c0f",
+      "prev_hash": "ec18c7bcaa6424b1271d251110d92bbe85fa30645be806e4aabdce07bac591ed",
+      "hash": "a9b5bd360d0214bb8af5c2f4ed2a37ff7747a0d84bc7bbcdcff69d816553a14f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6642c72d49ba708ef7dff34ca0f85ed1e9b38c1419889c30961a843ea287b87a",
+      "manifest_sha256": "655b709dce3937437542e91c49d88836eee4f9f99e62f64ee05cb7636c1c0c0f",
+      "prev_hash": "a9b5bd360d0214bb8af5c2f4ed2a37ff7747a0d84bc7bbcdcff69d816553a14f",
+      "hash": "2122420831f46239f7e21aedda86a0cbe70c044d3bc15a6adbab61ab3b77c110"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "4b50f3b6801192264c25fe760c766876936a2912ae1102e9b95eadb7cba01853",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6642c72d49ba708ef7dff34ca0f85ed1e9b38c1419889c30961a843ea287b87a",
+      "manifest_sha256": "655b709dce3937437542e91c49d88836eee4f9f99e62f64ee05cb7636c1c0c0f",
+      "prev_hash": "2122420831f46239f7e21aedda86a0cbe70c044d3bc15a6adbab61ab3b77c110",
+      "hash": "817f5fbf2a2f3ce8b5297662bc1af5e05c2f3c1af12d7fbec726fc641c2e3aaf"
+    }
+  ]
+}

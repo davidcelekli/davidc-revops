@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Nosstack Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Milo Baessra",
+      "email": "milo.baessra@nosstack.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Noor Veizia",
+      "email": "noor.veizia@brackenvoe.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "7a8b4de93a409dc8899688a6dffa8a0a1240bcdd00f1624ffa448858f9de94bf",
+    "document.html": "d86a1bff92479d0f9dfde69c9e0f1d55a3edb93fef0404f553af531cf6543420",
+    "document.pdf": "82feb4c5f7d681ec07c20c7810efb40ecaa7d6b0c900ea624c60f690994786d0"
+  },
+  "replaced_characters": []
+}

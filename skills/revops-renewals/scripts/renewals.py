@@ -260,8 +260,8 @@ def to_num(v):
         return None
     neg = s.startswith("(") and s.endswith(")")
     s = s.strip("()").strip()
-    s = re.sub(r"^(?:(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$\s*|[A-Za-z]{3}\s*|[$€£¥]\s*)", "", s, flags=re.I)
-    s = re.sub(r"(?:\s*[A-Za-z]{3}|\s*[$€£¥])$", "", s)
+    s = re.sub(r"^(?:(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$\s*|[A-Za-z]{3}\s*|[$€£¥₩]\s*)", "", s, flags=re.I)
+    s = re.sub(r"(?:\s*[A-Za-z]{3}|\s*[$€£¥₩])$", "", s)
     s = s.strip().rstrip("%").strip()
     if not PLAIN_NUMBER.fullmatch(s):
         return None
@@ -335,7 +335,7 @@ def money_currency(text):
     m = re.match(r"^([A-Za-z]{3})\b", t) or re.search(r"\b([A-Za-z]{3})$", t)
     if m:
         return m.group(1).upper()
-    sym = {"€": "EUR", "£": "GBP"}   # $ and ¥ name several currencies: left to the currency column
+    sym = {"€": "EUR", "£": "GBP", "₩": "KRW"}   # $ and ¥ name several currencies: left to the currency column
     return next((v for k, v in sym.items() if t.startswith(k) or t.endswith(k)), None)
 
 

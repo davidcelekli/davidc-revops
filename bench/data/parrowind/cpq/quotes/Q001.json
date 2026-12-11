@@ -1,0 +1,59 @@
+{
+  "currency": "CAD",
+  "customer": {
+    "billing_address": "60 Example Road",
+    "billing_contact": "Vero Truzo",
+    "billing_email": "ap@renridge.example",
+    "company_number": "CN-82761",
+    "name": "Renridge",
+    "phone": "555-0119",
+    "po_number": "PO-3836",
+    "registered_address": "90 Example Road",
+    "tax_id": "EX-TAX-155142"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "25",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Renridge",
+  "signatories": [
+    {
+      "email": "vero.truzo@renridge.example",
+      "name": "Vero Truzo",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dorin.wugeiss@parrowind.example",
+      "name": "Dorin Wugeiss",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Renridge only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PARR-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CA",
+    "seller_legal_name": "Parrowind Inc.",
+    "seller_name": "Parrowind",
+    "use_case": "Automation for Renridge"
+  }
+}

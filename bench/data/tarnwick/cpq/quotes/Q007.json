@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "89 Example Road",
+    "billing_contact": "Hana Kuso",
+    "billing_email": "ap@zouxgrove.example",
+    "company_number": "CN-16056",
+    "name": "Zouxgrove plc",
+    "phone": "555-0113",
+    "po_number": "PO-8763",
+    "registered_address": "69 Example Road",
+    "tax_id": "EX-TAX-916891"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "54",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Zouxgrove plc",
+  "signatories": [
+    {
+      "email": "hana.kuso@zouxgrove.example",
+      "name": "Hana Kuso",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "bryn.thebriv@tarnwick.example",
+      "name": "Bryn Thebriv",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Zouxgrove plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TARN-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tarnwick Inc.",
+    "seller_name": "Tarnwick",
+    "use_case": "Reporting for Zouxgrove plc"
+  }
+}

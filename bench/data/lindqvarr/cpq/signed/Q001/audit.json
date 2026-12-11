@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LIND-Q001",
+      "quote_sha256": "4e4258d1df7633ee884753f87f48092149b6ad77d358c23597fac8b405da54f6",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Esmé Gaskru",
+          "email": "esme.gaskru@kourwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ulla Penzaend",
+          "email": "ulla.penzaend@lindqvarr.example"
+        }
+      ],
+      "document_sha256": "228aa813e7801d276e2ea7ca5bdedee4cb56981a6c4fcf62c0c445828f8d3831",
+      "manifest_sha256": "6a0462d0e510fa2a2d608636f68c7aad8b689a46e85e86e1e74680e8b0387707",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8efa280986b4b2a3d1de38e0d5062fd484f487ae9168def51aa54a94966e9cff"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Esmé Gaskru",
+      "email": "esme.gaskru@kourwell.example",
+      "signature_text": "Esmé Gaskru",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "228aa813e7801d276e2ea7ca5bdedee4cb56981a6c4fcf62c0c445828f8d3831",
+      "manifest_sha256": "6a0462d0e510fa2a2d608636f68c7aad8b689a46e85e86e1e74680e8b0387707",
+      "prev_hash": "8efa280986b4b2a3d1de38e0d5062fd484f487ae9168def51aa54a94966e9cff",
+      "hash": "56dc7739679a0ed6984f8b88aea6a7bbbe1c0aab146292b5c8cd5dd375016957"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ulla Penzaend",
+      "email": "ulla.penzaend@lindqvarr.example",
+      "signature_text": "Ulla Penzaend",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "228aa813e7801d276e2ea7ca5bdedee4cb56981a6c4fcf62c0c445828f8d3831",
+      "manifest_sha256": "6a0462d0e510fa2a2d608636f68c7aad8b689a46e85e86e1e74680e8b0387707",
+      "prev_hash": "56dc7739679a0ed6984f8b88aea6a7bbbe1c0aab146292b5c8cd5dd375016957",
+      "hash": "8db753933d5af3700235e225bd6495bff97aa70785de33dd9f45e1b5b32e7593"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "228aa813e7801d276e2ea7ca5bdedee4cb56981a6c4fcf62c0c445828f8d3831",
+      "manifest_sha256": "6a0462d0e510fa2a2d608636f68c7aad8b689a46e85e86e1e74680e8b0387707",
+      "prev_hash": "8db753933d5af3700235e225bd6495bff97aa70785de33dd9f45e1b5b32e7593",
+      "hash": "2bd9c257cbc8eac4cc198eedb56ec591c77c67086fd2555fde1ea9e61d6821d8"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "da0f6b7ea9cab133d56d9878523227e30d322830f491debc8baf021a40e0f3f8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "228aa813e7801d276e2ea7ca5bdedee4cb56981a6c4fcf62c0c445828f8d3831",
+      "manifest_sha256": "6a0462d0e510fa2a2d608636f68c7aad8b689a46e85e86e1e74680e8b0387707",
+      "prev_hash": "2bd9c257cbc8eac4cc198eedb56ec591c77c67086fd2555fde1ea9e61d6821d8",
+      "hash": "d6ec936374f88ee818d95ef1bb90a86372da23bfd62fa65f6519700ca59dbba4"
+    }
+  ]
+}

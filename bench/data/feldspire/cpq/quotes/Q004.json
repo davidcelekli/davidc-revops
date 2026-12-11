@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "47 Example Road",
+    "billing_contact": "Xan Pousfial",
+    "billing_email": "ap@hialei.example",
+    "company_number": "CN-83856",
+    "name": "Hialei AG",
+    "phone": "555-0159",
+    "po_number": "PO-6013",
+    "registered_address": "62 Example Road",
+    "tax_id": "EX-TAX-806664"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "13",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Hialei AG",
+  "signatories": [
+    {
+      "email": "xan.pousfial@hialei.example",
+      "name": "Xan Pousfial",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "perrin.dreissdria@feldspire.example",
+      "name": "Perrin Dreissdria",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Hialei AG only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FELD-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Feldspire Inc.",
+    "seller_name": "Feldspire",
+    "use_case": "Analytics for Hialei AG"
+  }
+}

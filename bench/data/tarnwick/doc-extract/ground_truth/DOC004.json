@@ -1,0 +1,74 @@
+{
+  "account_id": "A00482",
+  "contract_id": "K000562",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 68348.56
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Dowell"
+    },
+    "discount": {
+      "page": 1,
+      "value": 14.6
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-03-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 80033.44
+    },
+    "net_price": {
+      "page": 1,
+      "value": 68348.56
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 30
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2026-03-23"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 45"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-04-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 68348.56
+    }
+  },
+  "file": "documents/DOC004.docx",
+  "format": "docx",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Dowell"
+}

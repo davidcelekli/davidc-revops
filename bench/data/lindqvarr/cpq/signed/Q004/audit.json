@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LIND-Q004",
+      "quote_sha256": "946a40fec61f2c829f92c2275d04bc8912b110b33ff380c071fa73aa5d3ba637",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Calla Priaskprei",
+          "email": "calla.priaskprei@zaegrove.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Faro Shaskzu",
+          "email": "faro.shaskzu@lindqvarr.example"
+        }
+      ],
+      "document_sha256": "9f8ab04c0d33902b75edc95ba9071687ba76a0f8033bcfce3fd2d73f836db05e",
+      "manifest_sha256": "64f7d1c4fe650ac064ad01ba1097e598d23910b59ee1da07ba7f9002ed0f47f8",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f656b6d6eb97dbac7e63f5357185846de34e060f130f14c2b9b22f345774b349"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Calla Priaskprei",
+      "email": "calla.priaskprei@zaegrove.example",
+      "signature_text": "Calla Priaskprei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "9f8ab04c0d33902b75edc95ba9071687ba76a0f8033bcfce3fd2d73f836db05e",
+      "manifest_sha256": "64f7d1c4fe650ac064ad01ba1097e598d23910b59ee1da07ba7f9002ed0f47f8",
+      "prev_hash": "f656b6d6eb97dbac7e63f5357185846de34e060f130f14c2b9b22f345774b349",
+      "hash": "ed28031f3857365900e4416eb02f54788076c2c8ffb7217f17b5c6df96b3bea1"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Faro Shaskzu",
+      "email": "faro.shaskzu@lindqvarr.example",
+      "signature_text": "Faro Shaskzu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9f8ab04c0d33902b75edc95ba9071687ba76a0f8033bcfce3fd2d73f836db05e",
+      "manifest_sha256": "64f7d1c4fe650ac064ad01ba1097e598d23910b59ee1da07ba7f9002ed0f47f8",
+      "prev_hash": "ed28031f3857365900e4416eb02f54788076c2c8ffb7217f17b5c6df96b3bea1",
+      "hash": "06a2cfbbfefaa7c67f72070a4b4aba92cbef1cbbd13a81526149b2290af1e84f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9f8ab04c0d33902b75edc95ba9071687ba76a0f8033bcfce3fd2d73f836db05e",
+      "manifest_sha256": "64f7d1c4fe650ac064ad01ba1097e598d23910b59ee1da07ba7f9002ed0f47f8",
+      "prev_hash": "06a2cfbbfefaa7c67f72070a4b4aba92cbef1cbbd13a81526149b2290af1e84f",
+      "hash": "8579df42ae48d73b63397ce9c7aac9d68513b585b2cad48169537aa40ca317f5"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "8fd3dc0ca01302ad3f5d152ee77d0b7b4181db6cb1211cc3cb00a4545d8d37e8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9f8ab04c0d33902b75edc95ba9071687ba76a0f8033bcfce3fd2d73f836db05e",
+      "manifest_sha256": "64f7d1c4fe650ac064ad01ba1097e598d23910b59ee1da07ba7f9002ed0f47f8",
+      "prev_hash": "8579df42ae48d73b63397ce9c7aac9d68513b585b2cad48169537aa40ca317f5",
+      "hash": "5064e047f02958b81d31a1f19caec72c3af9ea6a27f8317adbe6e1ab90490837"
+    }
+  ]
+}

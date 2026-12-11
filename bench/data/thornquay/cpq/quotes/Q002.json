@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "68 Example Road",
+    "billing_contact": "Hollis Niarou",
+    "billing_email": "ap@geille.example",
+    "company_number": "CN-12367",
+    "name": "Geille GmbH",
+    "phone": "555-0178",
+    "po_number": "PO-1425",
+    "registered_address": "35 Example Road",
+    "tax_id": "EX-TAX-606947"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "30",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Geille GmbH",
+  "signatories": [
+    {
+      "email": "hollis.niarou@geille.example",
+      "name": "Hollis Niarou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dov.stevproult@thornquay.example",
+      "name": "Dov Stevproult",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "PL",
+    "entities_covered": "Geille GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-THOR-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Thornquay Ltd",
+    "seller_name": "Thornquay",
+    "use_case": "Operations for Geille GmbH"
+  }
+}

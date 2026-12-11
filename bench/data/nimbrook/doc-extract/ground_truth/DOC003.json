@@ -1,0 +1,74 @@
+{
+  "account_id": "A00066",
+  "contract_id": "K000374",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC003",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 93917.95
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Vylridge"
+    },
+    "discount": {
+      "page": 1,
+      "value": 12.3
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2025-11-30"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 107090.02
+    },
+    "net_price": {
+      "page": 1,
+      "value": 93917.95
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2024-10-20"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Annual upfront"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 3
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2024-12-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 93917.95
+    }
+  },
+  "file": "documents/DOC003.pdf",
+  "format": "pdf",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "renewal_date"
+  ],
+  "title": "Order Form - Vylridge"
+}

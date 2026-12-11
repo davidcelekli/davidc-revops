@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "65 Example Road",
+    "billing_contact": "Rhea Soquyr",
+    "billing_email": "ap@hatra.example",
+    "company_number": "CN-65130",
+    "name": "Hatra",
+    "phone": "555-0175",
+    "po_number": "PO-4406",
+    "registered_address": "41 Example Road",
+    "tax_id": "EX-TAX-717706"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "29",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Hatra",
+  "signatories": [
+    {
+      "email": "rhea.soquyr@hatra.example",
+      "name": "Rhea Soquyr",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "kit.cylarn@brackenvoe.example",
+      "name": "Kit Cylarn",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Hatra only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BRAC-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Brackenvoe Inc.",
+    "seller_name": "Brackenvoe",
+    "use_case": "Automation for Hatra"
+  }
+}

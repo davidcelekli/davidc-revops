@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TELL-Q007",
+      "quote_sha256": "22c56e4170f3d28c57a65c31234048ac1ea61773647c0e9e9a1500b5f38c538a",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Orin Zynzess",
+          "email": "orin.zynzess@zecraft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Xan Mavian",
+          "email": "xan.mavian@tellwater.example"
+        }
+      ],
+      "document_sha256": "3a3e528565e69fc372ca84edd8ba640c05258316df29dce4b430d0d8f233581f",
+      "manifest_sha256": "55529b70006a0d98b278e7e35afb27f15280a1dd2f5fb602fe36514ed97ee5d8",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0db06c1c04fd2229086cc368bab692fc4fbc341018b2e7cd170e195273d2e736"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Orin Zynzess",
+      "email": "orin.zynzess@zecraft.example",
+      "signature_text": "Orin Zynzess",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "3a3e528565e69fc372ca84edd8ba640c05258316df29dce4b430d0d8f233581f",
+      "manifest_sha256": "55529b70006a0d98b278e7e35afb27f15280a1dd2f5fb602fe36514ed97ee5d8",
+      "prev_hash": "0db06c1c04fd2229086cc368bab692fc4fbc341018b2e7cd170e195273d2e736",
+      "hash": "4b81cfe88448c57659f90f53766d48b3d09be2cd661cde92bcc65c099773134f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Xan Mavian",
+      "email": "xan.mavian@tellwater.example",
+      "signature_text": "Xan Mavian",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3a3e528565e69fc372ca84edd8ba640c05258316df29dce4b430d0d8f233581f",
+      "manifest_sha256": "55529b70006a0d98b278e7e35afb27f15280a1dd2f5fb602fe36514ed97ee5d8",
+      "prev_hash": "4b81cfe88448c57659f90f53766d48b3d09be2cd661cde92bcc65c099773134f",
+      "hash": "49bae3daca7017ff4d3dbe0bdfb451725de446f08e321ae952ad54fcc54fee9b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3a3e528565e69fc372ca84edd8ba640c05258316df29dce4b430d0d8f233581f",
+      "manifest_sha256": "55529b70006a0d98b278e7e35afb27f15280a1dd2f5fb602fe36514ed97ee5d8",
+      "prev_hash": "49bae3daca7017ff4d3dbe0bdfb451725de446f08e321ae952ad54fcc54fee9b",
+      "hash": "77af92e372a321bfe485edd1faef10df19f3320a5f0696e696c72168bfe00fcf"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "aef893cdf4bacaea7b717c8a026dbc8ed83b6f6a40dcffadb7bf8cafda058638",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3a3e528565e69fc372ca84edd8ba640c05258316df29dce4b430d0d8f233581f",
+      "manifest_sha256": "55529b70006a0d98b278e7e35afb27f15280a1dd2f5fb602fe36514ed97ee5d8",
+      "prev_hash": "77af92e372a321bfe485edd1faef10df19f3320a5f0696e696c72168bfe00fcf",
+      "hash": "1e88db6d14aad7b135fe14ce9d1b749e8ec3ae4e919cef5d7c68db121d39080a"
+    }
+  ]
+}

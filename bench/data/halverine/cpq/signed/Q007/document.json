@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Roshu",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hale Viavouv",
+      "email": "hale.viavouv@roshu.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Quin Jeiri",
+      "email": "quin.jeiri@halverine.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "1f5c0100dcdbd1b3249a3eee4cd8b65b725179052be6f1300f61fc123ecfe9bd",
+    "document.html": "724b19d0fc099463b6fa5855681c2fc8747fd9d2d6ab9b3d2c58f27a1d9e73bc",
+    "document.pdf": "05c8bcc4cb7316b041b538685f274ec29fc8c39baa123b8ef78e7e86e5b7f113"
+  },
+  "replaced_characters": []
+}

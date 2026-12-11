@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "47 Example Road",
+    "billing_contact": "Dov Geirkhu",
+    "billing_email": "ap@boukei.example",
+    "company_number": "CN-44113",
+    "name": "Boukei AG",
+    "phone": "555-0124",
+    "po_number": "PO-3653",
+    "registered_address": "16 Example Road",
+    "tax_id": "EX-TAX-323215"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "19",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Boukei AG",
+  "signatories": [
+    {
+      "email": "dov.geirkhu@boukei.example",
+      "name": "Dov Geirkhu",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ada.napru@ostravane.example",
+      "name": "Ada Napru",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Boukei AG only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-OSTR-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ostravane Inc.",
+    "seller_name": "Ostravane",
+    "use_case": "Compliance for Boukei AG"
+  }
+}

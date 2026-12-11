@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-RIME-Q008",
+      "quote_sha256": "b9a8e5aaa03398314e19432d5a8f4e47ed0efa2a907bce0f44272807520dd8fc",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Orin Ryrkve",
+          "email": "orin.ryrkve@varline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Kaia Festaev",
+          "email": "kaia.festaev@rimehollow.example"
+        }
+      ],
+      "document_sha256": "29cb24b37ecd42e6c55f4b709c342bec5c741e641df276d8ee9f4c8ef9a03e5e",
+      "manifest_sha256": "ea69c2a5d09d35792fa90fb349f1571dd19110d7159a1cc2ae7f19f96c4ab8a6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "4e464bc1f287deb169494fd9830576dc4fb6a8f0e967da0fd4122efbd9895e66"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Orin Ryrkve",
+      "email": "orin.ryrkve@varline.example",
+      "signature_text": "Orin Ryrkve",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "29cb24b37ecd42e6c55f4b709c342bec5c741e641df276d8ee9f4c8ef9a03e5e",
+      "manifest_sha256": "ea69c2a5d09d35792fa90fb349f1571dd19110d7159a1cc2ae7f19f96c4ab8a6",
+      "prev_hash": "4e464bc1f287deb169494fd9830576dc4fb6a8f0e967da0fd4122efbd9895e66",
+      "hash": "06b0797dd58c12a1b48d2c8ffd8443879487dda172ef47b7ea00144a63e3e063"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Kaia Festaev",
+      "email": "kaia.festaev@rimehollow.example",
+      "signature_text": "Kaia Festaev",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "29cb24b37ecd42e6c55f4b709c342bec5c741e641df276d8ee9f4c8ef9a03e5e",
+      "manifest_sha256": "ea69c2a5d09d35792fa90fb349f1571dd19110d7159a1cc2ae7f19f96c4ab8a6",
+      "prev_hash": "06b0797dd58c12a1b48d2c8ffd8443879487dda172ef47b7ea00144a63e3e063",
+      "hash": "f276bfdcf4baa92f5eecd6874fa054a0fe188991f2f80e0e364ede2ea497c01e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "29cb24b37ecd42e6c55f4b709c342bec5c741e641df276d8ee9f4c8ef9a03e5e",
+      "manifest_sha256": "ea69c2a5d09d35792fa90fb349f1571dd19110d7159a1cc2ae7f19f96c4ab8a6",
+      "prev_hash": "f276bfdcf4baa92f5eecd6874fa054a0fe188991f2f80e0e364ede2ea497c01e",
+      "hash": "2b1a9cd49e249c7cc9447133824b6f5ff46abbab4bb62154846953f761e7b8aa"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "9fbad4363d21136e450abdbd9fe8e038b403405f4bb7fe821fe5dffbc17b0045",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "29cb24b37ecd42e6c55f4b709c342bec5c741e641df276d8ee9f4c8ef9a03e5e",
+      "manifest_sha256": "ea69c2a5d09d35792fa90fb349f1571dd19110d7159a1cc2ae7f19f96c4ab8a6",
+      "prev_hash": "2b1a9cd49e249c7cc9447133824b6f5ff46abbab4bb62154846953f761e7b8aa",
+      "hash": "2d77573203fff4bc19611af532b4d4b2a40d461d2f29a3435519bf25b4f4b423"
+    }
+  ]
+}

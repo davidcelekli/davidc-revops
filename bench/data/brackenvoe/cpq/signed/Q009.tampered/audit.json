@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BRAC-Q009",
+      "quote_sha256": "86c1a65baf82f119b72eced3187a92d820a0714144b88172a75d198c2d1c959f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Alder Labein",
+          "email": "alder.labein@groxstiark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Rhea Puvzourn",
+          "email": "rhea.puvzourn@brackenvoe.example"
+        }
+      ],
+      "document_sha256": "62b02cf291a039e5eb00ccddf3d4380eb56c6c67b61e7a96311bca96b69bedc1",
+      "manifest_sha256": "e7d2ca9011fb5f116d196185c81449bedcd799fce4e031ba27ccee3924f1a2ce",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "93bbaa8c9e3d592d4fd34f790d882a11316e7465b6e0e7f6145f31bca818a81a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Alder Labein",
+      "email": "alder.labein@groxstiark.example",
+      "signature_text": "Alder Labein",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "62b02cf291a039e5eb00ccddf3d4380eb56c6c67b61e7a96311bca96b69bedc1",
+      "manifest_sha256": "e7d2ca9011fb5f116d196185c81449bedcd799fce4e031ba27ccee3924f1a2ce",
+      "prev_hash": "93bbaa8c9e3d592d4fd34f790d882a11316e7465b6e0e7f6145f31bca818a81a",
+      "hash": "4882d01800d5b2c0d450bd2617c1b85f216880bd03a3b019313bf7f96a8721e1"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Rhea Puvzourn",
+      "email": "rhea.puvzourn@brackenvoe.example",
+      "signature_text": "Rhea Puvzourn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "62b02cf291a039e5eb00ccddf3d4380eb56c6c67b61e7a96311bca96b69bedc1",
+      "manifest_sha256": "e7d2ca9011fb5f116d196185c81449bedcd799fce4e031ba27ccee3924f1a2ce",
+      "prev_hash": "4882d01800d5b2c0d450bd2617c1b85f216880bd03a3b019313bf7f96a8721e1",
+      "hash": "f924a244583057a2772f720acecdb7d741e4dd2f375778cf9f85d9a8ae2a31f9"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "62b02cf291a039e5eb00ccddf3d4380eb56c6c67b61e7a96311bca96b69bedc1",
+      "manifest_sha256": "e7d2ca9011fb5f116d196185c81449bedcd799fce4e031ba27ccee3924f1a2ce",
+      "prev_hash": "f924a244583057a2772f720acecdb7d741e4dd2f375778cf9f85d9a8ae2a31f9",
+      "hash": "6bbb60e5a11339585f548b710f8cb71a54f2dee38b0b961430aad8b246cf70c0"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "5e48de365583e7f81ee0a3b882cf8b1ef601fb1733ebc1c94cf489a2f5c084ae",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "62b02cf291a039e5eb00ccddf3d4380eb56c6c67b61e7a96311bca96b69bedc1",
+      "manifest_sha256": "e7d2ca9011fb5f116d196185c81449bedcd799fce4e031ba27ccee3924f1a2ce",
+      "prev_hash": "6bbb60e5a11339585f548b710f8cb71a54f2dee38b0b961430aad8b246cf70c0",
+      "hash": "d39fed28c73312cab22915f601f36262dc83c783eb5ca9a168ec481b278d8ff3"
+    }
+  ]
+}

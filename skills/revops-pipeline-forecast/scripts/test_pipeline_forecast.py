@@ -1581,7 +1581,7 @@ class AddCurrency(unittest.TestCase):
 
     def test_cell_currency_reads_signs_and_codes(self):
         cases = {"€1,200": "EUR", "£50": "GBP", "MX$900": "MXN", "CA$10": "CAD", "A$5": "AUD", "1200 JPY": "JPY",
-                 "EUR 3.5": "EUR", "$100": None, "100": None, "": None, "about 5 EUR?": None}
+                 "EUR 3.5": "EUR", "\u20a91,200": "KRW", "$100": None, "100": None, "": None, "about 5 EUR?": None}
         for v, want in cases.items():
             self.assertEqual(m.cell_currency(v), want, v)
 
@@ -1643,3 +1643,19 @@ class AddCurrency(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GapDriversShowTheShortfall(unittest.TestCase):
+    """The commit gap line prints each deal's expected shortfall next to its amount, as its label says (a judge
+    found the full amount printed under the shortfall formula)."""
+
+    def test_example_report_prints_the_shortfall(self):
+        root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+        ex = os.path.join(root, "examples", "pipeline-forecast")
+        if not os.path.isdir(ex):
+            self.skipTest("needs examples/pipeline-forecast")
+        with open(os.path.join(ex, "pipeline_summary.json"), encoding="utf-8") as fh:
+            g = json.load(fh)["forecast"]["current"]["gap_drivers"][0]
+        with open(os.path.join(ex, "report.md"), encoding="utf-8") as fh:
+            line = next(x for x in fh if "driving the gap" in x)
+        self.assertIn(f"{g['id']} {g['account']} ${g['shortfall']:,.0f} of ${g['amount']:,.0f}", line)

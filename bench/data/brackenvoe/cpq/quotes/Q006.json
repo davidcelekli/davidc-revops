@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "42 Example Road",
+    "billing_contact": "Dace Habrae",
+    "billing_email": "ap@taxworks.example",
+    "company_number": "CN-38982",
+    "name": "Taxworks",
+    "phone": "555-0139",
+    "po_number": "PO-6617",
+    "registered_address": "56 Example Road",
+    "tax_id": "EX-TAX-289693"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "46",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Taxworks",
+  "signatories": [
+    {
+      "email": "dace.habrae@taxworks.example",
+      "name": "Dace Habrae",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "edda.fouquar@brackenvoe.example",
+      "name": "Edda Fouquar",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Taxworks only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BRAC-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Brackenvoe Inc.",
+    "seller_name": "Brackenvoe",
+    "use_case": "Reporting for Taxworks"
+  }
+}

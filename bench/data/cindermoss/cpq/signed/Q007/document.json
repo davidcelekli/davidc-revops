@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Giavloft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Noor Nynrys",
+      "email": "noor.nynrys@giavloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Pia Teici",
+      "email": "pia.teici@cindermoss.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "8da0c4f2e952f8c0542a679a23d9086cc6a7c279621e3bc1557a42a48ec5c18b",
+    "document.html": "1ea781509dbe07001eb9c34559ab4c8c0fe590ce45e04a8b6f25de1b8f07c5d3",
+    "document.pdf": "9af47acdb4ea4eb5569a8b4fff4688eb9d52465f5a13ea6f522818e6853bd64c"
+  },
+  "replaced_characters": []
+}

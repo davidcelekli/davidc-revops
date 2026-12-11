@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PARR-Q001",
+      "quote_sha256": "7ad51a470b88edc406745438e384084e807ca2d516efefb6280019fe30f04ebd",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Vero Truzo",
+          "email": "vero.truzo@renridge.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dorin Wugeiss",
+          "email": "dorin.wugeiss@parrowind.example"
+        }
+      ],
+      "document_sha256": "c11f82c25feb238e3146b2d5704cca140f49e541aaf9b38e8152c8d74319129c",
+      "manifest_sha256": "ebde243c0fee619d3376fb830800cc5eb08fb83e3908ac269c523eab54694a25",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e360033a1975f73253496df59f18ef9bdbd4a6b9d424c29a39015d534048dfdf"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Vero Truzo",
+      "email": "vero.truzo@renridge.example",
+      "signature_text": "Vero Truzo",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c11f82c25feb238e3146b2d5704cca140f49e541aaf9b38e8152c8d74319129c",
+      "manifest_sha256": "ebde243c0fee619d3376fb830800cc5eb08fb83e3908ac269c523eab54694a25",
+      "prev_hash": "e360033a1975f73253496df59f18ef9bdbd4a6b9d424c29a39015d534048dfdf",
+      "hash": "80d08b06677e5a580218c597aa1e79db6e6ee2053467361fcfcbf8a37cabcd9c"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dorin Wugeiss",
+      "email": "dorin.wugeiss@parrowind.example",
+      "signature_text": "Dorin Wugeiss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c11f82c25feb238e3146b2d5704cca140f49e541aaf9b38e8152c8d74319129c",
+      "manifest_sha256": "ebde243c0fee619d3376fb830800cc5eb08fb83e3908ac269c523eab54694a25",
+      "prev_hash": "80d08b06677e5a580218c597aa1e79db6e6ee2053467361fcfcbf8a37cabcd9c",
+      "hash": "586b9cab77a1eb120adabf3b011d2fc033a0cabc0e133b8506bab8544f7201bd"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c11f82c25feb238e3146b2d5704cca140f49e541aaf9b38e8152c8d74319129c",
+      "manifest_sha256": "ebde243c0fee619d3376fb830800cc5eb08fb83e3908ac269c523eab54694a25",
+      "prev_hash": "586b9cab77a1eb120adabf3b011d2fc033a0cabc0e133b8506bab8544f7201bd",
+      "hash": "0b392b42af0df8319efdc80069b617f3ac9db3771063d6a5d720149eda5aa86c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "d80945d899eb195a54d512be62167e993522462e4e57100669b1312ec0239df1",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c11f82c25feb238e3146b2d5704cca140f49e541aaf9b38e8152c8d74319129c",
+      "manifest_sha256": "ebde243c0fee619d3376fb830800cc5eb08fb83e3908ac269c523eab54694a25",
+      "prev_hash": "0b392b42af0df8319efdc80069b617f3ac9db3771063d6a5d720149eda5aa86c",
+      "hash": "c09b16c9ab442bc779f4593d26ccfdc2a31d1c1f2494ed75a64dbe16e7ccbbcc"
+    }
+  ]
+}

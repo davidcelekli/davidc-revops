@@ -354,15 +354,18 @@ class OutputsCatalogue(unittest.TestCase):
 class Roster(unittest.TestCase):
     def test_roster_shape(self):
         cs = ROSTER["companies"]
-        self.assertEqual(len(cs), 26)
-        self.assertEqual(len({c["slug"] for c in cs}), 26)
+        # 26 original companies, then 24 tech companies appended (new entries go last: plan indices seed the planters)
+        self.assertEqual(len(cs), 50)
+        self.assertEqual(len({c["slug"] for c in cs}), 50)
         total = sum(c["target_opportunities"] for c in cs)
-        self.assertTrue(16000 <= total <= 20000, total)
+        self.assertTrue(34000 <= total <= 42000, total)
+        self.assertEqual(ROSTER["totals"], {"companies": 50, "target_opportunities": total})
         for c in cs:
             self.assertIn(c["archetype"], ARCHETYPES["archetypes"], c["slug"])
             # DESIGN says 4-6 kinds per company, but coverage needs >= 3 companies per motion and era for each of
-            # 14 kinds; only four companies are ai_native (14 x 3 / 4 = about 10 each), so the cap is widened to 12
-            self.assertTrue(4 <= len(c["messy_kinds"]) <= 12, c["slug"])
+            # 14 kinds; only four companies are ai_native (14 x 3 / 4 = about 10 each), so the cap is widened to 12.
+            # The tech cohort's legacy era has three companies, so they carry up to 13 for it to stand on its own
+            self.assertTrue(4 <= len(c["messy_kinds"]) <= 13, c["slug"])
             self.assertFalse({"dmy_dates", "mdy_dates"} <= set(c["messy_kinds"]), c["slug"])
             if "mixed_currency_column" in c["messy_kinds"]:
                 self.assertGreater(len(c["currencies"]), 1, c["slug"])

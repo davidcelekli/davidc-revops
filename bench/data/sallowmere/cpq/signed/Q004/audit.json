@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SALL-Q004",
+      "quote_sha256": "4f7e4523fef530f3f326ea1b136ca188de1b1b476ad6f8f4d73a99ce30fafc71",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Milo Stihuth",
+          "email": "milo.stihuth@jouhen.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Noor Touvvou",
+          "email": "noor.touvvou@sallowmere.example"
+        }
+      ],
+      "document_sha256": "7d00ba5dab9ea59365a588b2d74f142eda61c7326a3fdb671ee4f3e87046cbbe",
+      "manifest_sha256": "6f672a9d445842cd92ff37b73209f6aeb441f1cf253f0008f9d563477371baa9",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "145e18d9fbd2b6885cd6aaba82844b05bd841a4d75793f678de53ef0f7f24d99"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Milo Stihuth",
+      "email": "milo.stihuth@jouhen.example",
+      "signature_text": "Milo Stihuth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "7d00ba5dab9ea59365a588b2d74f142eda61c7326a3fdb671ee4f3e87046cbbe",
+      "manifest_sha256": "6f672a9d445842cd92ff37b73209f6aeb441f1cf253f0008f9d563477371baa9",
+      "prev_hash": "145e18d9fbd2b6885cd6aaba82844b05bd841a4d75793f678de53ef0f7f24d99",
+      "hash": "ccc22b68a69ab5a308e418c9fb9218d2ca531c33a7a5538d925ecac81bf964e1"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Noor Touvvou",
+      "email": "noor.touvvou@sallowmere.example",
+      "signature_text": "Noor Touvvou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7d00ba5dab9ea59365a588b2d74f142eda61c7326a3fdb671ee4f3e87046cbbe",
+      "manifest_sha256": "6f672a9d445842cd92ff37b73209f6aeb441f1cf253f0008f9d563477371baa9",
+      "prev_hash": "ccc22b68a69ab5a308e418c9fb9218d2ca531c33a7a5538d925ecac81bf964e1",
+      "hash": "73cf79b0a558dac66657a92db9ab5534684ce6ce730881cf05c826425bf7d809"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7d00ba5dab9ea59365a588b2d74f142eda61c7326a3fdb671ee4f3e87046cbbe",
+      "manifest_sha256": "6f672a9d445842cd92ff37b73209f6aeb441f1cf253f0008f9d563477371baa9",
+      "prev_hash": "73cf79b0a558dac66657a92db9ab5534684ce6ce730881cf05c826425bf7d809",
+      "hash": "5230efe3108d7cac5f7c3fb7b7118553fd4bffc88bd515f0e0a403a89cc8b598"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "2d1091a92470d5953d27b0083952690de25fbf671bac02c0935a0c0f2a57a8e7",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7d00ba5dab9ea59365a588b2d74f142eda61c7326a3fdb671ee4f3e87046cbbe",
+      "manifest_sha256": "6f672a9d445842cd92ff37b73209f6aeb441f1cf253f0008f9d563477371baa9",
+      "prev_hash": "5230efe3108d7cac5f7c3fb7b7118553fd4bffc88bd515f0e0a403a89cc8b598",
+      "hash": "0aa48037ed4caeb56283e526d9dae662b24058c2b1154a9ef57ae4b18d92e517"
+    }
+  ]
+}

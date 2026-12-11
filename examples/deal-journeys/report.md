@@ -192,8 +192,8 @@ Every touchpoint, product-usage week and deal update on one time axis per accoun
 
 Drawn (the richest journeys unless named with `--timeline-account`):
 
-- ACC-Story-Halvard: first touch 2023-08-07, first reply 6 days later, deal opened 28 days later, closed won 72 days later, expansion 190 days later, renewal 175 days later. 247 touchpoints (32 email, 18 phone, 26 meeting, 157 product usage, 14 deal update). [Timeline](timelines/ACC-Story-Halvard.svg)
-- ACC-Story-Ornelle: first touch 2023-10-02, first reply 11 days later, deal opened 41 days later, closed won 95 days later, expansion 240 days later, renewal 125 days later. 240 touchpoints (32 email, 27 phone, 23 meeting, 144 product usage, 14 deal update). [Timeline](timelines/ACC-Story-Ornelle.svg)
-- ACC-Story-Quillan: first touch 2024-01-15, first reply 3 days later, deal opened 18 days later, closed won 48 days later, expansion 150 days later, renewal 215 days later. 216 touchpoints (19 email, 20 phone, 23 meeting, 140 product usage, 14 deal update). [Timeline](timelines/ACC-Story-Quillan.svg)
+- ACC-Story-Halvard: first touch 2023-08-07, first reply 6 days later, deal opened 28 days later (OPP-9501), closed won 72 days later, expansion 190 days later (OPP-9502), renewal 175 days later (OPP-9503). 247 touchpoints (32 email, 18 phone, 26 meeting, 157 product usage, 14 deal update). [Timeline](timelines/ACC-Story-Halvard.svg)
+- ACC-Story-Ornelle: first touch 2023-10-02, first reply 11 days later, deal opened 41 days later (OPP-9511), closed won 95 days later, expansion 240 days later (OPP-9512), renewal 125 days later (OPP-9513). 240 touchpoints (32 email, 27 phone, 23 meeting, 144 product usage, 14 deal update). [Timeline](timelines/ACC-Story-Ornelle.svg)
+- ACC-Story-Quillan: first touch 2024-01-15, first reply 3 days later, deal opened 18 days later (OPP-9521), closed won 48 days later, expansion 150 days later (OPP-9522), renewal 215 days later (OPP-9523). 216 touchpoints (19 email, 20 phone, 23 meeting, 140 product usage, 14 deal update). [Timeline](timelines/ACC-Story-Quillan.svg)
 
 Read-only: nothing in the CRM was changed. Questions for the deal review, not verdicts on the deals.

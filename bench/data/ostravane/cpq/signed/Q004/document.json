@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Prydy plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Jory Bruvgreis",
+      "email": "jory.bruvgreis@prydy.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Orin Bialtjiass",
+      "email": "orin.bialtjiass@ostravane.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "eb6aa8d1c69f90141b286db4116923a3bc6c25aac76b98fa74b1cbd3d4d67321",
+    "document.html": "f20d2c877d282fed1ff377beca5b70a5156afd7f79fdc00adf5632ea4861981d",
+    "document.pdf": "cd66bc3b1356049aa53265d9c38d0825b8762c9833be503551999dd80f7f6584"
+  },
+  "replaced_characters": []
+}

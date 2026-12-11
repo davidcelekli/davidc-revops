@@ -19,6 +19,7 @@ import argparse
 import json
 import math
 import os
+import statistics
 import sys
 import time
 
@@ -992,6 +993,32 @@ def make_contract(c, rng, o, a, close_day, k_old):
     return k
 
 
+def _p(xs, q):
+    """Linear-interpolated percentile, the audit's definition."""
+    s = sorted(xs)
+    k = (len(s) - 1) * q
+    f = int(k)
+    return s[f] + (s[min(f + 1, len(s) - 1)] - s[f]) * (k - f)
+
+
+def _spread_fallback(drawn, ids, lo, hi, sigma):
+    """Random draws keep the p90/p10 attainment ratio in band for most teams. When they miss (a small team whose
+    draws happen to bunch), use evenly spaced lognormal quantiles instead, in the order of the original draws,
+    so the spread is mid-band. Teams already in band are left as drawn, so their worlds do not change."""
+    if len(drawn) < 4:
+        return {}
+    ratio = _p(drawn, 0.9) / _p(drawn, 0.1)
+    if lo <= ratio <= hi:
+        return {}
+    n = len(drawn)
+    zs = [statistics.NormalDist().inv_cdf((i + 0.5) / n) for i in range(n)]
+    order = sorted(range(n), key=lambda i: (drawn[i], ids[i]))
+    out = {}
+    for rank, i in enumerate(order):
+        out[ids[i]] = min(1.8, max(0.45, 0.95 * math.exp(zs[rank] * sigma)))
+    return out
+
+
 def calibrate_quotas(c):
     """Set each rep's quota from what the team actually books, so attainment is realistic at any sample size.
 
@@ -1046,8 +1073,12 @@ def calibrate_quotas(c):
             if o["status"] == "won" and fs <= day(o["close_date"]) <= fe:
                 booked[o["owner_id"]] = booked.get(o["owner_id"], 0.0) + c.to_home(o["amount"], o["currency"])
     full, done = {}, set()
+    draws = {r["id"]: min(1.8, max(0.45, 0.95 * math.exp(rng.gauss(0.0, sigma))))
+             for r in sorted(c.reps, key=lambda x: x["id"])}
+    counted = sorted(r["id"] for r in c.reps if whole_year(r) and booked.get(r["id"], 0) > 0)
+    draws.update(_spread_fallback([draws[i] for i in counted], counted, lo, hi, sigma))
     for r in sorted(c.reps, key=lambda x: x["id"]):
-        a = min(1.8, max(0.45, 0.95 * math.exp(rng.gauss(0.0, sigma))))
+        a = draws[r["id"]]
         whole = day(r["hire_date"]) <= fs and (not r["departure_date"] or day(r["departure_date"]) >= fe) and \
             (not r["ramp_end_date"] or day(r["ramp_end_date"]) <= fs)
         if whole and booked.get(r["id"], 0) > 0:

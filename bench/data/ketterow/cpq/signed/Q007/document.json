@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Hapoint plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Tove Riandkil",
+      "email": "tove.riandkil@hapoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wyn Kirnwus",
+      "email": "wyn.kirnwus@ketterow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "2163b3c588d88a2235076f4e0da0f24af5a495d317806d9f0cba935857f9a608",
+    "document.html": "f75fd6d9603182ae50075d71126b321be3a1624360e2497ecf90c0a94d14be3c",
+    "document.pdf": "7d6c7d1993af40eb6c0327e2f427a0b5b98fdc7d8c88907e424f1b6d78b0c8ca"
+  },
+  "replaced_characters": []
+}

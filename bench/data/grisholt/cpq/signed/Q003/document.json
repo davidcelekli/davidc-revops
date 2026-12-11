@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Deibase",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Zev Stirkriarn",
+      "email": "zev.stirkriarn@deibase.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Keld Quiathpa",
+      "email": "keld.quiathpa@grisholt.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "b0bf078a1e9e429d47e526a064bff71e2d487fdb98395fd32080d6c19379036e",
+    "document.html": "8cf9caa2d326188972413bc3bf28772b5dc8cb31db80605cf7f9c932b3706768",
+    "document.pdf": "5f2c12a3051dc5ff1b62b4994e233518de6949fe7913b103c90e23acf699e26b"
+  },
+  "replaced_characters": []
+}

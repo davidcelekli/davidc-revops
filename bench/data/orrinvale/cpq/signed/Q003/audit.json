@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ORRI-Q003",
+      "quote_sha256": "c0bf1cb749b4c6bde547dde12282b10a0c08881fe8cc3de08a7e9dda6b4726cf",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dace Shiashia",
+          "email": "dace.shiashia@gaeline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Jory Southcul",
+          "email": "jory.southcul@orrinvale.example"
+        }
+      ],
+      "document_sha256": "b769e3228e0e05123e4d3bd25e4b118947fd2436bbbd1fc316c08cb95e09526a",
+      "manifest_sha256": "5e1fabe93e39ccbb0fe8be91b9c21b856721f313840f8a872f3aadaabda5bcd7",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "bc7cae9269824b04a72e180567aa3eca93a9b3e176b9307db8c2776f61d42481"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dace Shiashia",
+      "email": "dace.shiashia@gaeline.example",
+      "signature_text": "Dace Shiashia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "b769e3228e0e05123e4d3bd25e4b118947fd2436bbbd1fc316c08cb95e09526a",
+      "manifest_sha256": "5e1fabe93e39ccbb0fe8be91b9c21b856721f313840f8a872f3aadaabda5bcd7",
+      "prev_hash": "bc7cae9269824b04a72e180567aa3eca93a9b3e176b9307db8c2776f61d42481",
+      "hash": "71e9e5c5bddc24087b03eb27fca19a262a21065cd847d23c450f89d93bf666ed"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Jory Southcul",
+      "email": "jory.southcul@orrinvale.example",
+      "signature_text": "Jory Southcul",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b769e3228e0e05123e4d3bd25e4b118947fd2436bbbd1fc316c08cb95e09526a",
+      "manifest_sha256": "5e1fabe93e39ccbb0fe8be91b9c21b856721f313840f8a872f3aadaabda5bcd7",
+      "prev_hash": "71e9e5c5bddc24087b03eb27fca19a262a21065cd847d23c450f89d93bf666ed",
+      "hash": "d20ee4db6f01a30d0369e8fef480d45b63ad294b913489475f9fc13c64b26228"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b769e3228e0e05123e4d3bd25e4b118947fd2436bbbd1fc316c08cb95e09526a",
+      "manifest_sha256": "5e1fabe93e39ccbb0fe8be91b9c21b856721f313840f8a872f3aadaabda5bcd7",
+      "prev_hash": "d20ee4db6f01a30d0369e8fef480d45b63ad294b913489475f9fc13c64b26228",
+      "hash": "e8f2ac0358c15ec7973731bb252985cb77ae7160502fe6e836894cc10f9c3ea2"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "767e7ff794a62aff99a825b615b2edc1f5320d85b655fb9171c2c3aa7eace788",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b769e3228e0e05123e4d3bd25e4b118947fd2436bbbd1fc316c08cb95e09526a",
+      "manifest_sha256": "5e1fabe93e39ccbb0fe8be91b9c21b856721f313840f8a872f3aadaabda5bcd7",
+      "prev_hash": "e8f2ac0358c15ec7973731bb252985cb77ae7160502fe6e836894cc10f9c3ea2",
+      "hash": "a8d8403619523f9aa6e2aa6b3f9fe551e5b9f7ddb59585d8680373085458f42e"
+    }
+  ]
+}

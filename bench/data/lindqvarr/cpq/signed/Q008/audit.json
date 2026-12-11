@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LIND-Q008",
+      "quote_sha256": "15b6366f7bf61b3af67caa03e5754417c94a9c005cac4594bc04ef0cbee4a2dc",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Cora Vornstei",
+          "email": "cora.vornstei@siavloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Lene Naensil",
+          "email": "lene.naensil@lindqvarr.example"
+        }
+      ],
+      "document_sha256": "7056fc1619d415f25822d858225db19c8f30f393c0fcb55a3330b0d3d21ddfae",
+      "manifest_sha256": "09f0170d0274aca31c98814ee90990a5ce2b7a3114aae03f866e3dce67989238",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "330b029052ab473d072c8f4e1f39e8a3f268543909db117f3e17d3d7bb05943a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Cora Vornstei",
+      "email": "cora.vornstei@siavloft.example",
+      "signature_text": "Cora Vornstei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "7056fc1619d415f25822d858225db19c8f30f393c0fcb55a3330b0d3d21ddfae",
+      "manifest_sha256": "09f0170d0274aca31c98814ee90990a5ce2b7a3114aae03f866e3dce67989238",
+      "prev_hash": "330b029052ab473d072c8f4e1f39e8a3f268543909db117f3e17d3d7bb05943a",
+      "hash": "acd24ed425a71dbad80c937198a488b586f0555b403ef380d483e71e861f24d1"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Lene Naensil",
+      "email": "lene.naensil@lindqvarr.example",
+      "signature_text": "Lene Naensil",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7056fc1619d415f25822d858225db19c8f30f393c0fcb55a3330b0d3d21ddfae",
+      "manifest_sha256": "09f0170d0274aca31c98814ee90990a5ce2b7a3114aae03f866e3dce67989238",
+      "prev_hash": "acd24ed425a71dbad80c937198a488b586f0555b403ef380d483e71e861f24d1",
+      "hash": "e35f9fca90616ea35e88a621c42c256484baa81d817c4fd49f10db489f260ab7"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7056fc1619d415f25822d858225db19c8f30f393c0fcb55a3330b0d3d21ddfae",
+      "manifest_sha256": "09f0170d0274aca31c98814ee90990a5ce2b7a3114aae03f866e3dce67989238",
+      "prev_hash": "e35f9fca90616ea35e88a621c42c256484baa81d817c4fd49f10db489f260ab7",
+      "hash": "5c8aeb429b219d5c82163f9bf120820c4b1b0a6d549697c6a00a1ad987c15a90"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a9ae3a247c18c1f2f4d876767ac04926c3d5f28c77438b2ee1c5fadff2ab6838",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7056fc1619d415f25822d858225db19c8f30f393c0fcb55a3330b0d3d21ddfae",
+      "manifest_sha256": "09f0170d0274aca31c98814ee90990a5ce2b7a3114aae03f866e3dce67989238",
+      "prev_hash": "5c8aeb429b219d5c82163f9bf120820c4b1b0a6d549697c6a00a1ad987c15a90",
+      "hash": "231763abe93be82e0638a36a2cdd7783eb94ad5f8da2822c64914a5c939b984c"
+    }
+  ]
+}

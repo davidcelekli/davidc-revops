@@ -1,0 +1,71 @@
+{
+  "account_id": "A01051",
+  "contract_id": "K001053",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC008",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 139196.69
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Quousford GmbH"
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2028-11-30"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 139196.69
+    },
+    "net_price": {
+      "page": 1,
+      "value": 139196.69
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2025-11-30"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2025-12-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 36
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 417590.07
+    }
+  },
+  "file": "documents/DOC008.pdf",
+  "format": "pdf",
+  "hazard": "cross_page_table",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "discount",
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Quousford GmbH"
+}

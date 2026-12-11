@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-NIMB-Q007",
+      "quote_sha256": "5479a62b16fbd76b9ab21b23c8bfa5087cfca6d756d144a1066b45cb2e0657f9",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Zuri Priacus",
+          "email": "zuri.priacus@ziaskloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Yara Weithproult",
+          "email": "yara.weithproult@nimbrook.example"
+        }
+      ],
+      "document_sha256": "dd7733d7442fb3fdcbf95de7468405d6c9c97ee3427a257f8dd8ad0bf809ec8e",
+      "manifest_sha256": "bceeb483bfa33da2354c2fe5005638685c831b3ea034446311369b5e9b59ff60",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "9301407d49cd610d514b795cc6a88fc12f5b0fd8dabb7a2de4ba32f9ea031e56"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Zuri Priacus",
+      "email": "zuri.priacus@ziaskloft.example",
+      "signature_text": "Zuri Priacus",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "dd7733d7442fb3fdcbf95de7468405d6c9c97ee3427a257f8dd8ad0bf809ec8e",
+      "manifest_sha256": "bceeb483bfa33da2354c2fe5005638685c831b3ea034446311369b5e9b59ff60",
+      "prev_hash": "9301407d49cd610d514b795cc6a88fc12f5b0fd8dabb7a2de4ba32f9ea031e56",
+      "hash": "05b3018c23c075bf5dd0363ccb3c0ed2c3a6aaa01c6ae4a6a83c82c5853842e7"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Yara Weithproult",
+      "email": "yara.weithproult@nimbrook.example",
+      "signature_text": "Yara Weithproult",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "dd7733d7442fb3fdcbf95de7468405d6c9c97ee3427a257f8dd8ad0bf809ec8e",
+      "manifest_sha256": "bceeb483bfa33da2354c2fe5005638685c831b3ea034446311369b5e9b59ff60",
+      "prev_hash": "05b3018c23c075bf5dd0363ccb3c0ed2c3a6aaa01c6ae4a6a83c82c5853842e7",
+      "hash": "0a94bd2fe0c3d1808b596c8fe99dcd0d736265b10c52bc33e2beb3488c1cb38b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "dd7733d7442fb3fdcbf95de7468405d6c9c97ee3427a257f8dd8ad0bf809ec8e",
+      "manifest_sha256": "bceeb483bfa33da2354c2fe5005638685c831b3ea034446311369b5e9b59ff60",
+      "prev_hash": "0a94bd2fe0c3d1808b596c8fe99dcd0d736265b10c52bc33e2beb3488c1cb38b",
+      "hash": "400484a6b7cee11e5e30acfd6fdeda2ae484f5abb95a7e4891502684fc6f5b28"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "694cbe82df4d9a658dcfdb1194187819faf27ae5d4b10523458bdc7e46491c98",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "dd7733d7442fb3fdcbf95de7468405d6c9c97ee3427a257f8dd8ad0bf809ec8e",
+      "manifest_sha256": "bceeb483bfa33da2354c2fe5005638685c831b3ea034446311369b5e9b59ff60",
+      "prev_hash": "400484a6b7cee11e5e30acfd6fdeda2ae484f5abb95a7e4891502684fc6f5b28",
+      "hash": "6589905954b568693f0ca88e88026c6630a09366cf7883aebacdedbe0230a2fa"
+    }
+  ]
+}

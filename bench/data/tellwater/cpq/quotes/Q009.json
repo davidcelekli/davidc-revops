@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "9 Example Road",
+    "billing_contact": "Bram Jythco",
+    "billing_email": "ap@prixgry.example",
+    "company_number": "CN-39415",
+    "name": "Prixgry",
+    "phone": "555-0149",
+    "po_number": "PO-6397",
+    "registered_address": "46 Example Road",
+    "tax_id": "EX-TAX-421141"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "60",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Prixgry",
+  "signatories": [
+    {
+      "email": "bram.jythco@prixgry.example",
+      "name": "Bram Jythco",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "yara.bamjou@tellwater.example",
+      "name": "Yara Bamjou",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Prixgry only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TELL-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tellwater Inc.",
+    "seller_name": "Tellwater",
+    "use_case": "Analytics for Prixgry"
+  }
+}

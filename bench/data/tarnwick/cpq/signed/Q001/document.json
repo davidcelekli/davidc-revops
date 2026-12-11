@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Giarmere Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Vida Meinkyv",
+      "email": "vida.meinkyv@giarmere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Alder Couxtha",
+      "email": "alder.couxtha@tarnwick.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "7f6a72e3067d405e582e9fc37b2ca7643fc7a9b7ad117a09569985bdfb72ffa1",
+    "document.html": "05363fa804afd9e6761088382bb0fb4048cfd88a08070de34c50b73bd81c55cf",
+    "document.pdf": "20bd0cf8e110f0af592e4d370bf06eb36f53f6bf5029bddcf9e4c685d13d2cdd"
+  },
+  "replaced_characters": []
+}

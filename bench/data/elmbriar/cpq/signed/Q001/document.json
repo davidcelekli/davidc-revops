@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Juloft Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Pia Leiceil",
+      "email": "pia.leiceil@juloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Yara Taemork",
+      "email": "yara.taemork@elmbriar.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "43bffb5d0bda900a597dac1c5214fefade3615c634dc751ae08f6050f5681393",
+    "document.html": "568779fbb580550bdff5116b7879f2f6140182779e938c356f321411b1570486",
+    "document.pdf": "1d4c6d5adf36ad09be5ea77caedf8bdb87dfe29421bf02e67bd9f0105c563bf1"
+  },
+  "replaced_characters": []
+}

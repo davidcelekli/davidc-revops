@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-WIST-Q001",
+      "quote_sha256": "00b0b3a4ae5864e4a6b7268d7dcedbd2e7987e1c4c5d99843b5f5b2c7e84de7a",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fenn Tathdeind",
+          "email": "fenn.tathdeind@pridreil.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Yves Romhaeth",
+          "email": "yves.romhaeth@wistmoor.example"
+        }
+      ],
+      "document_sha256": "33cb05ca7bfba68a6bea72630e1ee3ddff201d618acfa10491ebc95e8398687b",
+      "manifest_sha256": "54da838e009f6fe53dcaea491834d065cacf8f79024d8d39cc7695897c06e9f3",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "fdf2e57d5b27ad89ef122c94a7a2e09ba14ed04e8f3793b5e8ab47afbce3fa02"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fenn Tathdeind",
+      "email": "fenn.tathdeind@pridreil.example",
+      "signature_text": "Fenn Tathdeind",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "33cb05ca7bfba68a6bea72630e1ee3ddff201d618acfa10491ebc95e8398687b",
+      "manifest_sha256": "54da838e009f6fe53dcaea491834d065cacf8f79024d8d39cc7695897c06e9f3",
+      "prev_hash": "fdf2e57d5b27ad89ef122c94a7a2e09ba14ed04e8f3793b5e8ab47afbce3fa02",
+      "hash": "a393670eb6b995b253c2c839052cfaedbc52ae40a65f80055c41ee30e72d27aa"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Yves Romhaeth",
+      "email": "yves.romhaeth@wistmoor.example",
+      "signature_text": "Yves Romhaeth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "33cb05ca7bfba68a6bea72630e1ee3ddff201d618acfa10491ebc95e8398687b",
+      "manifest_sha256": "54da838e009f6fe53dcaea491834d065cacf8f79024d8d39cc7695897c06e9f3",
+      "prev_hash": "a393670eb6b995b253c2c839052cfaedbc52ae40a65f80055c41ee30e72d27aa",
+      "hash": "d52953147ab1665a983e8499cc351ec2ea5774528a42faff19f9cb7d0aaac544"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "33cb05ca7bfba68a6bea72630e1ee3ddff201d618acfa10491ebc95e8398687b",
+      "manifest_sha256": "54da838e009f6fe53dcaea491834d065cacf8f79024d8d39cc7695897c06e9f3",
+      "prev_hash": "d52953147ab1665a983e8499cc351ec2ea5774528a42faff19f9cb7d0aaac544",
+      "hash": "e519b117cb590465ba36ab4fa91388d3d8071a3adb7139592e063c91c148b8ab"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "32ba867b7fc6552c1a0d6401631c4cc27ec4b9e927de6c9ab143d43e4c76d732",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "33cb05ca7bfba68a6bea72630e1ee3ddff201d618acfa10491ebc95e8398687b",
+      "manifest_sha256": "54da838e009f6fe53dcaea491834d065cacf8f79024d8d39cc7695897c06e9f3",
+      "prev_hash": "e519b117cb590465ba36ab4fa91388d3d8071a3adb7139592e063c91c148b8ab",
+      "hash": "f4e5072db2afda74a23ac8d0b922a713fe83b7cd2f4f73131970f2a5de2eb410"
+    }
+  ]
+}

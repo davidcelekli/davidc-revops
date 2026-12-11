@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "30 Example Road",
+    "billing_contact": "Zara Tulask",
+    "billing_email": "ap@breimmark.example",
+    "company_number": "CN-69624",
+    "name": "Breimmark LLC",
+    "phone": "555-0154",
+    "po_number": "PO-8096",
+    "registered_address": "45 Example Road",
+    "tax_id": "EX-TAX-658906"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "30",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Breimmark LLC",
+  "signatories": [
+    {
+      "email": "zara.tulask@breimmark.example",
+      "name": "Zara Tulask",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "elin.jaeldri@sallowmere.example",
+      "name": "Elin Jaeldri",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Breimmark LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SALL-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Sallowmere Inc.",
+    "seller_name": "Sallowmere",
+    "use_case": "Compliance for Breimmark LLC"
+  }
+}

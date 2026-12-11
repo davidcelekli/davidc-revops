@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Heport",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Alder Magreix",
+      "email": "alder.magreix@heport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wilf Lyfaesk",
+      "email": "wilf.lyfaesk@ketterow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "a2f2baa9fa46b875e0bb0c5d001b36eeb0a10729747ea6b4d213f2629a497413",
+    "document.html": "ada1dbb08cdc180e92c339ad6571c0fb47113e34c97d9f968eaefce84a3edc52",
+    "document.pdf": "6c2763fa545dd8ae909facba7b7c62487526ce9fd1d58e60adb73162854b7531"
+  },
+  "replaced_characters": []
+}

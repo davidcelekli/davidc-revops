@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "5 Example Road",
+    "billing_contact": "Cass Jaltthox",
+    "billing_email": "ap@pouskpyn.example",
+    "company_number": "CN-76694",
+    "name": "Pouskpyn",
+    "phone": "555-0118",
+    "po_number": "PO-7746",
+    "registered_address": "20 Example Road",
+    "tax_id": "EX-TAX-585967"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "45",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Pouskpyn",
+  "signatories": [
+    {
+      "email": "cass.jaltthox@pouskpyn.example",
+      "name": "Cass Jaltthox",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "una.teibev@ketterow.example",
+      "name": "Una Teibev",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Pouskpyn only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KETT-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ketterow Inc.",
+    "seller_name": "Ketterow",
+    "use_case": "Reporting for Pouskpyn"
+  }
+}

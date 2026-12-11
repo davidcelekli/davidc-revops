@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "2 Example Road",
+    "billing_contact": "Hale Viavouv",
+    "billing_email": "ap@roshu.example",
+    "company_number": "CN-54584",
+    "name": "Roshu",
+    "phone": "555-0160",
+    "po_number": "PO-8224",
+    "registered_address": "17 Example Road",
+    "tax_id": "EX-TAX-473273"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "5",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Roshu",
+  "signatories": [
+    {
+      "email": "hale.viavouv@roshu.example",
+      "name": "Hale Viavouv",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "quin.jeiri@halverine.example",
+      "name": "Quin Jeiri",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Roshu only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HALV-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Halverine Inc.",
+    "seller_name": "Halverine",
+    "use_case": "Operations for Roshu"
+  }
+}

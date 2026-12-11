@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "23 Example Road",
+    "billing_contact": "Edda Stounstou",
+    "billing_email": "ap@parndaeth.example",
+    "company_number": "CN-42299",
+    "name": "Parndaeth Inc",
+    "phone": "555-0149",
+    "po_number": "PO-7789",
+    "registered_address": "33 Example Road",
+    "tax_id": "EX-TAX-946863"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "58",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Parndaeth Inc",
+  "signatories": [
+    {
+      "email": "edda.stounstou@parndaeth.example",
+      "name": "Edda Stounstou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "quin.virquia@ambershale.example",
+      "name": "Quin Virquia",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Parndaeth Inc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-AMBE-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Ambershale Ltd",
+    "seller_name": "Ambershale",
+    "use_case": "Reporting for Parndaeth Inc"
+  }
+}

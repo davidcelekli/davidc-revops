@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-DROS-Q009",
+      "quote_sha256": "cd5ad2668b5620295b510f9cf23f4eee4b419e7a76af36de7b710a10f66d5b40",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yara Praenwisk",
+          "email": "yara.praenwisk@kopoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wren Quaeskstouss",
+          "email": "wren.quaeskstouss@drosswick.example"
+        }
+      ],
+      "document_sha256": "bb456c91b12f6c19ec7bee49723e49f68b9142594411e1af191c442734a6e10b",
+      "manifest_sha256": "4c28f2e038134bb1d38607872df52dc5914a4c98827653cdff804821d9867f5e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "9ad69567ef859301ae983fa2bcfcc52ffe0a5b6ca532d4ee53f290f2e134e94f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yara Praenwisk",
+      "email": "yara.praenwisk@kopoint.example",
+      "signature_text": "Yara Praenwisk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "bb456c91b12f6c19ec7bee49723e49f68b9142594411e1af191c442734a6e10b",
+      "manifest_sha256": "4c28f2e038134bb1d38607872df52dc5914a4c98827653cdff804821d9867f5e",
+      "prev_hash": "9ad69567ef859301ae983fa2bcfcc52ffe0a5b6ca532d4ee53f290f2e134e94f",
+      "hash": "c5fe8e2b9801cd10cdaed5e46f3909482632933b7d4ab24b930f19892cf51237"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wren Quaeskstouss",
+      "email": "wren.quaeskstouss@drosswick.example",
+      "signature_text": "Wren Quaeskstouss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bb456c91b12f6c19ec7bee49723e49f68b9142594411e1af191c442734a6e10b",
+      "manifest_sha256": "4c28f2e038134bb1d38607872df52dc5914a4c98827653cdff804821d9867f5e",
+      "prev_hash": "c5fe8e2b9801cd10cdaed5e46f3909482632933b7d4ab24b930f19892cf51237",
+      "hash": "81b51f31cf985f5eef6071aceb8902007dfca521465285605409fca529c47a03"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bb456c91b12f6c19ec7bee49723e49f68b9142594411e1af191c442734a6e10b",
+      "manifest_sha256": "4c28f2e038134bb1d38607872df52dc5914a4c98827653cdff804821d9867f5e",
+      "prev_hash": "81b51f31cf985f5eef6071aceb8902007dfca521465285605409fca529c47a03",
+      "hash": "504ba17623fd46c0369516bf3f3003d59d7a7b188a91b7f136d4b4a74c3c85c6"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "5e87c8afc733e6f9b9eb2463c73f001043d2d29a164d5083dc706f9a4a8e7649",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "bb456c91b12f6c19ec7bee49723e49f68b9142594411e1af191c442734a6e10b",
+      "manifest_sha256": "4c28f2e038134bb1d38607872df52dc5914a4c98827653cdff804821d9867f5e",
+      "prev_hash": "504ba17623fd46c0369516bf3f3003d59d7a7b188a91b7f136d4b4a74c3c85c6",
+      "hash": "0fc681c6105169faab64b369f8658ea0f40e99e2ce71270fc21da9e5c7025a64"
+    }
+  ]
+}

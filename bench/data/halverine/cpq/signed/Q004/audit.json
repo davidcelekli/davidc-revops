@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HALV-Q004",
+      "quote_sha256": "2523366249d316e1efc7524dfa175a8c8825c6ec02d5fc7af75875f70a33df07",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Alder Kaerntov",
+          "email": "alder.kaerntov@grubase.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Xan Habry",
+          "email": "xan.habry@halverine.example"
+        }
+      ],
+      "document_sha256": "61b5b3dc2a25f55979e35bdbcd52bac994736f5b11b8f5e266df2c703a65f68e",
+      "manifest_sha256": "25ce1935c7a036a2ad26dd9056084ce63097a5b92adb80770fb24c0b13a6fd6d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "4f733d76a34c333c195c7f27e207b2199f43442c2c1854b6b97b8b2d6a469d38"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Alder Kaerntov",
+      "email": "alder.kaerntov@grubase.example",
+      "signature_text": "Alder Kaerntov",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "61b5b3dc2a25f55979e35bdbcd52bac994736f5b11b8f5e266df2c703a65f68e",
+      "manifest_sha256": "25ce1935c7a036a2ad26dd9056084ce63097a5b92adb80770fb24c0b13a6fd6d",
+      "prev_hash": "4f733d76a34c333c195c7f27e207b2199f43442c2c1854b6b97b8b2d6a469d38",
+      "hash": "baecf52bbe2faf009a506041a8e66393732ec5fa84a2afcaa5014ccc11993a07"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Xan Habry",
+      "email": "xan.habry@halverine.example",
+      "signature_text": "Xan Habry",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "61b5b3dc2a25f55979e35bdbcd52bac994736f5b11b8f5e266df2c703a65f68e",
+      "manifest_sha256": "25ce1935c7a036a2ad26dd9056084ce63097a5b92adb80770fb24c0b13a6fd6d",
+      "prev_hash": "baecf52bbe2faf009a506041a8e66393732ec5fa84a2afcaa5014ccc11993a07",
+      "hash": "3ad832016f957e34e656cdce6c699c6a2d5abab68c68461a7d2065aef2f18af6"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "61b5b3dc2a25f55979e35bdbcd52bac994736f5b11b8f5e266df2c703a65f68e",
+      "manifest_sha256": "25ce1935c7a036a2ad26dd9056084ce63097a5b92adb80770fb24c0b13a6fd6d",
+      "prev_hash": "3ad832016f957e34e656cdce6c699c6a2d5abab68c68461a7d2065aef2f18af6",
+      "hash": "d3762833cc71d5456699d80ef2fae5e8d01c22810cceefdecda6f78619fe2e6a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "402a167bc92f319e1a184f93375100b99230c2e806a074975e4298049db4ab83",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "61b5b3dc2a25f55979e35bdbcd52bac994736f5b11b8f5e266df2c703a65f68e",
+      "manifest_sha256": "25ce1935c7a036a2ad26dd9056084ce63097a5b92adb80770fb24c0b13a6fd6d",
+      "prev_hash": "d3762833cc71d5456699d80ef2fae5e8d01c22810cceefdecda6f78619fe2e6a",
+      "hash": "45f84c1a97d82e2e73256365e4ed474b01e38a11ee8b7618b3f8c1273ec931ed"
+    }
+  ]
+}

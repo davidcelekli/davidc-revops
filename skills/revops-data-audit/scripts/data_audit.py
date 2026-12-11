@@ -389,7 +389,7 @@ def number_text(v):
     """The bare number text: currency codes and symbols (A$ and the other prefixed dollars too), spaces and
     apostrophe grouping removed."""
     s = PREFIXED_DOLLAR_RE.sub("$", CURRENCY_RE.sub("", str(v)))
-    return re.sub(r"[\s\u00a0\u202f'’$€£¥]", "", s)
+    return re.sub(r"[\s\u00a0\u202f'’$€£¥₩]", "", s)
 
 
 def amount_style(s):

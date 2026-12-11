@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "76 Example Road",
+    "billing_contact": "Vida Lerngiv",
+    "billing_email": "ap@fegrove.example",
+    "company_number": "CN-77309",
+    "name": "Fegrove",
+    "phone": "555-0112",
+    "po_number": "PO-4714",
+    "registered_address": "86 Example Road",
+    "tax_id": "EX-TAX-616555"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "40",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Fegrove",
+  "signatories": [
+    {
+      "email": "vida.lerngiv@fegrove.example",
+      "name": "Vida Lerngiv",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "quin.myto@rimehollow.example",
+      "name": "Quin Myto",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Fegrove only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-RIME-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Rimehollow Inc.",
+    "seller_name": "Rimehollow",
+    "use_case": "Operations for Fegrove"
+  }
+}

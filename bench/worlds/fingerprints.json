@@ -2,11 +2,23 @@
  "generator": "bench-gen-1",
  "master_seed": "revops-bench-v1",
  "worlds": {
+  "ambershale": {
+   "bytes": 3286337,
+   "opportunities": 482,
+   "plants": 130,
+   "sha256": "82cabbdb2e8bc887f5072f93ac9308f126d400c1be0a1d256031350422c42fa9"
+  },
   "ashgrove": {
    "bytes": 1322246,
    "opportunities": 174,
    "plants": 129,
    "sha256": "73a6a162496e0329c7432900b279e2d08071e9628721152ee5adc13101fc9963"
+  },
+  "brackenvoe": {
+   "bytes": 8809178,
+   "opportunities": 1549,
+   "plants": 132,
+   "sha256": "b5986661513cdead9033659ab71b72e21bf4a50a134981747f9a465a68e6bbc3"
   },
   "brindlemoor": {
    "bytes": 6029081,
@@ -26,17 +38,41 @@
    "plants": 121,
    "sha256": "b339bc5c60730ae4670f2c10a6d32f0b5125657bb07d0412f8964cfe19446f8c"
   },
+  "cindermoss": {
+   "bytes": 10008923,
+   "opportunities": 1710,
+   "plants": 134,
+   "sha256": "9761dcf51b49d5918b9468f5582ff9ae0e778b59d0c8b37ff10828f37cd04d2f"
+  },
   "corbelite": {
    "bytes": 6680785,
    "opportunities": 925,
    "plants": 123,
    "sha256": "9178c149d239143456853797e69d22b6196020379956b47d4fa28dbdf1be326c"
   },
+  "drosswick": {
+   "bytes": 1128377,
+   "opportunities": 173,
+   "plants": 126,
+   "sha256": "cd3d77f0196672c3628472d59a68b1938d2c0d4926eb991fce76b8bc68de6a35"
+  },
   "dunmarrow": {
    "bytes": 9853712,
    "opportunities": 1443,
    "plants": 126,
    "sha256": "5e9f078a287c65ad135db031b9d2098309eba8b46b532e82afff10af95d28d4e"
+  },
+  "elmbriar": {
+   "bytes": 5512830,
+   "opportunities": 988,
+   "plants": 135,
+   "sha256": "e692de078566a6017a67efc2f856bce150ae1a9bff7482ee9325eaeee6a37325"
+  },
+  "feldspire": {
+   "bytes": 5896196,
+   "opportunities": 822,
+   "plants": 128,
+   "sha256": "7032e65929a4f7f28cce15b547f99798ea410ddbe8e898dc3e5746b4c0683f65"
   },
   "fernhollow": {
    "bytes": 1394012,
@@ -49,6 +85,18 @@
    "opportunities": 283,
    "plants": 125,
    "sha256": "fb2b51fa471ea3708ed69a09e7a5dd575605ca2d3b367a5cc1337ff0d98817a3"
+  },
+  "grisholt": {
+   "bytes": 5868203,
+   "opportunities": 1025,
+   "plants": 135,
+   "sha256": "92fae7036dced815e54394e4a063d8152e71da822791eb8d31576988e1e6ac37"
+  },
+  "halverine": {
+   "bytes": 1128107,
+   "opportunities": 189,
+   "plants": 120,
+   "sha256": "bd999b2054d332fbb5d8395fbd9eb797f9466f447b251d6be6be59922072bf32"
   },
   "harrowgate": {
    "bytes": 9355462,
@@ -68,6 +116,18 @@
    "plants": 127,
    "sha256": "009ad22db7dc3657d18147b57cc668efbb4f7b7f9e9900d165fe21d0ce047c8f"
   },
+  "ketterow": {
+   "bytes": 1927201,
+   "opportunities": 316,
+   "plants": 138,
+   "sha256": "d79a5f2cf805444165c3d6e84027534712b75518207040be6680d86344409032"
+  },
+  "lindqvarr": {
+   "bytes": 15803380,
+   "opportunities": 2364,
+   "plants": 143,
+   "sha256": "aaf095a3d965cb6b231d55bbe13e4522cb6a85bf01a60059fcc23f6a67cd7768"
+  },
   "lumenquay": {
    "bytes": 1978339,
    "opportunities": 319,
@@ -86,6 +146,12 @@
    "plants": 130,
    "sha256": "0891c733b32ab8405054e2bb77965cc0972627d1e23f00401bbc6c6a633f9a39"
   },
+  "nimbrook": {
+   "bytes": 6110236,
+   "opportunities": 1117,
+   "plants": 132,
+   "sha256": "fba15d9a6d9b1761854825060aee5267ada8f79f9ca5f90a5dc43a439a780fc9"
+  },
   "oddfathom": {
    "bytes": 768821,
    "opportunities": 100,
@@ -98,11 +164,35 @@
    "plants": 134,
    "sha256": "256c58f0d6cfd68bb258cb17126868e54e6ecc5c2b78b6242374c6f50400b75d"
   },
+  "orrinvale": {
+   "bytes": 1427339,
+   "opportunities": 211,
+   "plants": 126,
+   "sha256": "841301569bcb4663a24299709c12bb81a5806ac7d7df4fe4e832fba7b6409547"
+  },
+  "ostravane": {
+   "bytes": 12900133,
+   "opportunities": 2012,
+   "plants": 144,
+   "sha256": "5c1d983e2d11966d0388f4966ae17c69d5758b7efa02fcb44a245bc255b64214"
+  },
   "pallisade": {
    "bytes": 1878534,
    "opportunities": 280,
    "plants": 121,
    "sha256": "44f58106600d23013980b0f2b3a633df2cb66018d13a92c34b6cc862b2ec16eb"
+  },
+  "parrowind": {
+   "bytes": 6619292,
+   "opportunities": 1199,
+   "plants": 123,
+   "sha256": "baff1112bf4ddb4f5bdf21ccb9136098b941eddac0de71eb54b527871dfd2dc4"
+  },
+  "pellmora": {
+   "bytes": 2064874,
+   "opportunities": 383,
+   "plants": 124,
+   "sha256": "d799bdbfc58db884210ae4f3497c16a999fcac2cb3d24e1966c30e2db22eea35"
   },
   "plumeroot": {
    "bytes": 1304293,
@@ -116,11 +206,29 @@
    "plants": 128,
    "sha256": "c3a2e124a4e2a2da8c8f09afaef029188c4b3c93a984d702df0a0623e09a03b6"
   },
+  "quessling": {
+   "bytes": 4843052,
+   "opportunities": 861,
+   "plants": 131,
+   "sha256": "b7c78ceaa2ce45874aafd18cdd33faa24cf0693de9f00c373fe7322dc44e17a5"
+  },
+  "rimehollow": {
+   "bytes": 8863225,
+   "opportunities": 1287,
+   "plants": 140,
+   "sha256": "6f2f41ae8e0f814e506a01abb28d46e9ae37db135796db3d7c7f2b963000ddf8"
+  },
   "sablecourt": {
    "bytes": 7181781,
    "opportunities": 1304,
    "plants": 128,
    "sha256": "b5fc014a123f2f36f68753923896bf09ee226c6ed9ee3fa9642f85fb0eedbc61"
+  },
+  "sallowmere": {
+   "bytes": 4920288,
+   "opportunities": 913,
+   "plants": 135,
+   "sha256": "443be114d391a5f6a9fe75ff40f8e4ce6adbb4fbaa2bc0176587fc488182e6bc"
   },
   "slotmeadow": {
    "bytes": 4427307,
@@ -134,11 +242,29 @@
    "plants": 131,
    "sha256": "c74e02e5064359cfa9be02da8893cd0d816f20cee9798013413d2fe242cd4252"
   },
+  "sundrelle": {
+   "bytes": 4894709,
+   "opportunities": 806,
+   "plants": 130,
+   "sha256": "4032755d49051965911b3d3f846ce47dd8ba163b24caa2c2d87da5268eab32cf"
+  },
+  "tarnwick": {
+   "bytes": 6668946,
+   "opportunities": 1177,
+   "plants": 132,
+   "sha256": "5e79b7e39241b11426a954fbc4e55ad9564ebda6e62b42538fad35877330fccf"
+  },
   "tavishmere": {
    "bytes": 5467595,
    "opportunities": 951,
    "plants": 132,
    "sha256": "8d3e1a05ab9dcb8c15f36db9b27a4349d540327b63a412359de9327ba1b3cd63"
+  },
+  "tellwater": {
+   "bytes": 1912710,
+   "opportunities": 318,
+   "plants": 134,
+   "sha256": "1a889505004da2957ecf14cdbd017b95af08c30944ae8d5efe6ebc345a5415b9"
   },
   "thistlegrid": {
    "bytes": 7373009,
@@ -146,11 +272,29 @@
    "plants": 131,
    "sha256": "c83accd1252d3710b344c7f74b771dc05f45ffb5628c9282b45018912f90fb54"
   },
+  "thornquay": {
+   "bytes": 3392393,
+   "opportunities": 651,
+   "plants": 129,
+   "sha256": "3daab5da0bc901081d23260aae2034c31b84a85010629811475e746461d452b7"
+  },
+  "vantorel": {
+   "bytes": 7775164,
+   "opportunities": 1182,
+   "plants": 130,
+   "sha256": "e2be4c3f4a658be8f173b11585adb9773d561ec498f4e20ea4d5ae5005216003"
+  },
   "vexarbor": {
    "bytes": 2670853,
    "opportunities": 448,
    "plants": 145,
    "sha256": "de0b1ac1e0123e03f614da74c5af65ddf3eea1c4555959c91cb9ea7a2d24f93f"
+  },
+  "wistmoor": {
+   "bytes": 1420306,
+   "opportunities": 200,
+   "plants": 127,
+   "sha256": "d6741714331f7279a2950962605002937ff77e9a6176dd8ea07e03d4e3513b68"
   },
   "wrenhalt": {
    "bytes": 2883966,

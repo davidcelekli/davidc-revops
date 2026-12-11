@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-NIMB-Q003",
+      "quote_sha256": "f04d17ed857c3b938f5fd62b3e27e0efc44161e9156f4b1dc20679bdcdaae628",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Rook Reifus",
+          "email": "rook.reifus@ryrford.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Xan Saendbroum",
+          "email": "xan.saendbroum@nimbrook.example"
+        }
+      ],
+      "document_sha256": "64f06488b84a1748bdfa6fe8f1b929bd921f85ff46e9d2a0be8876d36192260f",
+      "manifest_sha256": "a633ca11affef732024a9984d0cf321c9b218c3d58225aa31e7375543ef590f3",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e4488018cc0efe97493570dbd085ae97c689fc70efb7007cde45ebd2d95b8059"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Rook Reifus",
+      "email": "rook.reifus@ryrford.example",
+      "signature_text": "Rook Reifus",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "64f06488b84a1748bdfa6fe8f1b929bd921f85ff46e9d2a0be8876d36192260f",
+      "manifest_sha256": "a633ca11affef732024a9984d0cf321c9b218c3d58225aa31e7375543ef590f3",
+      "prev_hash": "e4488018cc0efe97493570dbd085ae97c689fc70efb7007cde45ebd2d95b8059",
+      "hash": "1cd313c6d51d667becdae94b63a997bd7157ea94ac3efabb56e3533712c94c41"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Xan Saendbroum",
+      "email": "xan.saendbroum@nimbrook.example",
+      "signature_text": "Xan Saendbroum",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "64f06488b84a1748bdfa6fe8f1b929bd921f85ff46e9d2a0be8876d36192260f",
+      "manifest_sha256": "a633ca11affef732024a9984d0cf321c9b218c3d58225aa31e7375543ef590f3",
+      "prev_hash": "1cd313c6d51d667becdae94b63a997bd7157ea94ac3efabb56e3533712c94c41",
+      "hash": "1f9007c4d56592a0d8952258ead121b34f60c7ac6b029a24df61ae7775f0935c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "64f06488b84a1748bdfa6fe8f1b929bd921f85ff46e9d2a0be8876d36192260f",
+      "manifest_sha256": "a633ca11affef732024a9984d0cf321c9b218c3d58225aa31e7375543ef590f3",
+      "prev_hash": "1f9007c4d56592a0d8952258ead121b34f60c7ac6b029a24df61ae7775f0935c",
+      "hash": "e4fff4b49db346269beb01e2b50b94ff9ffa320a0d1e4c0461cfc8681bba0ae7"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "30162e3c08cd2bb86a8ac01f90dfd3854fc78768c49329f0269b9b5484b3e2f4",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "64f06488b84a1748bdfa6fe8f1b929bd921f85ff46e9d2a0be8876d36192260f",
+      "manifest_sha256": "a633ca11affef732024a9984d0cf321c9b218c3d58225aa31e7375543ef590f3",
+      "prev_hash": "e4fff4b49db346269beb01e2b50b94ff9ffa320a0d1e4c0461cfc8681bba0ae7",
+      "hash": "0406c2881c0d925ace5b1d03c88b4030e938f18d566a1df556d16bbc5690faf1"
+    }
+  ]
+}

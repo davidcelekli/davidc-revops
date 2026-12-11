@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-FELD-Q008",
+      "quote_sha256": "607c91774cfc00577c7c484c43c3fa80e89a4d9e068da94a91014dc058c352a0",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Jory Quagae",
+          "email": "jory.quagae@nyfield.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Soren Grourntreim",
+          "email": "soren.grourntreim@feldspire.example"
+        }
+      ],
+      "document_sha256": "482d26fc2dfaa7b3075a0adec8575cb08d360cf331d922bcbebb6ebb1d384679",
+      "manifest_sha256": "65b580c276433df423fecd88a5b5fbe534ff1cf5101e1ccf101f37656553c0c7",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "b8d1fc69b22f50bd54f2a9f2612441d10b5e7b8487e5790848111cbc16f751fe"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Jory Quagae",
+      "email": "jory.quagae@nyfield.example",
+      "signature_text": "Jory Quagae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "482d26fc2dfaa7b3075a0adec8575cb08d360cf331d922bcbebb6ebb1d384679",
+      "manifest_sha256": "65b580c276433df423fecd88a5b5fbe534ff1cf5101e1ccf101f37656553c0c7",
+      "prev_hash": "b8d1fc69b22f50bd54f2a9f2612441d10b5e7b8487e5790848111cbc16f751fe",
+      "hash": "e2f73180a2d26075e7c43da6bb009bb3ed919a83b7e89f0af644e6e9de17149f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Soren Grourntreim",
+      "email": "soren.grourntreim@feldspire.example",
+      "signature_text": "Soren Grourntreim",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "482d26fc2dfaa7b3075a0adec8575cb08d360cf331d922bcbebb6ebb1d384679",
+      "manifest_sha256": "65b580c276433df423fecd88a5b5fbe534ff1cf5101e1ccf101f37656553c0c7",
+      "prev_hash": "e2f73180a2d26075e7c43da6bb009bb3ed919a83b7e89f0af644e6e9de17149f",
+      "hash": "13c1112f002de23f8c85b1731d54cadd93ae5cb090dc8be10e203f1ebf2a0b0e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "482d26fc2dfaa7b3075a0adec8575cb08d360cf331d922bcbebb6ebb1d384679",
+      "manifest_sha256": "65b580c276433df423fecd88a5b5fbe534ff1cf5101e1ccf101f37656553c0c7",
+      "prev_hash": "13c1112f002de23f8c85b1731d54cadd93ae5cb090dc8be10e203f1ebf2a0b0e",
+      "hash": "f938701f0d6e4c02448d8d97fd11760dae0ccd8a93a0426fdd667807f524339d"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "03008af417ba4a5a1e45691bf9a503289de405a662fe7df9914d493e29e4905a",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "482d26fc2dfaa7b3075a0adec8575cb08d360cf331d922bcbebb6ebb1d384679",
+      "manifest_sha256": "65b580c276433df423fecd88a5b5fbe534ff1cf5101e1ccf101f37656553c0c7",
+      "prev_hash": "f938701f0d6e4c02448d8d97fd11760dae0ccd8a93a0426fdd667807f524339d",
+      "hash": "daabd5a0a8751da87a1b373c94e71779665998029810f7b25bd0570615e57172"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SUND-Q009",
+      "quote_sha256": "75eb1fdffa8490ed55d9c7dce1d5520e111ec3e890a8f5e82c18969e60777995",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Liv Nouxgrour",
+          "email": "liv.nouxgrour@greivport.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ada Shiatror",
+          "email": "ada.shiatror@sundrelle.example"
+        }
+      ],
+      "document_sha256": "f245298b11ea913d980ba256b3e11eaa412a07d10380af1fef1d74be6945f312",
+      "manifest_sha256": "99bbc76716b15c548108f8bf64a024a883d017233432050cf462a1463a1346aa",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "62eb26c133b43fb58daefae1f7e0ffc546a52bb890432ac7acc95d1724e6f676"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Liv Nouxgrour",
+      "email": "liv.nouxgrour@greivport.example",
+      "signature_text": "Liv Nouxgrour",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "f245298b11ea913d980ba256b3e11eaa412a07d10380af1fef1d74be6945f312",
+      "manifest_sha256": "99bbc76716b15c548108f8bf64a024a883d017233432050cf462a1463a1346aa",
+      "prev_hash": "62eb26c133b43fb58daefae1f7e0ffc546a52bb890432ac7acc95d1724e6f676",
+      "hash": "78938b4570851f40de04b2d4c3523f2ae7470b7df2edf7f83014abe8f7665252"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ada Shiatror",
+      "email": "ada.shiatror@sundrelle.example",
+      "signature_text": "Ada Shiatror",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f245298b11ea913d980ba256b3e11eaa412a07d10380af1fef1d74be6945f312",
+      "manifest_sha256": "99bbc76716b15c548108f8bf64a024a883d017233432050cf462a1463a1346aa",
+      "prev_hash": "78938b4570851f40de04b2d4c3523f2ae7470b7df2edf7f83014abe8f7665252",
+      "hash": "c14151eefe116fef9dcff85e672adbe4d6b1292cc13cb6eed5557275562293d9"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f245298b11ea913d980ba256b3e11eaa412a07d10380af1fef1d74be6945f312",
+      "manifest_sha256": "99bbc76716b15c548108f8bf64a024a883d017233432050cf462a1463a1346aa",
+      "prev_hash": "c14151eefe116fef9dcff85e672adbe4d6b1292cc13cb6eed5557275562293d9",
+      "hash": "fa18eb77ae36e7dfdf5607760df8e071a7763ed165055e317cd99c2689968cf0"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "17ccc3eeaf216e8a04421f63b5d385eb9803d9f6803e9a21071c05b8f0e799fa",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f245298b11ea913d980ba256b3e11eaa412a07d10380af1fef1d74be6945f312",
+      "manifest_sha256": "99bbc76716b15c548108f8bf64a024a883d017233432050cf462a1463a1346aa",
+      "prev_hash": "fa18eb77ae36e7dfdf5607760df8e071a7763ed165055e317cd99c2689968cf0",
+      "hash": "4504d706e895e40eed5dcdf869ffb678496e46dbe7ba48fc4408877efddb313a"
+    }
+  ]
+}

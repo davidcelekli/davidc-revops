@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-FELD-Q007",
+      "quote_sha256": "2f2d35298d3cb0bc64ba30a8727fbe0b6788f2853f2f6a38437099eadfe90ceb",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Tamsin Rendsu",
+          "email": "tamsin.rendsu@prustou.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Xan Gyho",
+          "email": "xan.gyho@feldspire.example"
+        }
+      ],
+      "document_sha256": "92eef807a5f68a1133961c63ca123d3f64ec0af3c8541344c6dd8d58e12cf8eb",
+      "manifest_sha256": "fba89102984c5dc5a92e9dfa19fcec18f9f4c4c5be110ab3369d24cc2dcb9051",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d2e5b3222d93a55e5d1b10fc279782803eb633874761d6bc696b29bfdcf2d5fe"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Tamsin Rendsu",
+      "email": "tamsin.rendsu@prustou.example",
+      "signature_text": "Tamsin Rendsu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "92eef807a5f68a1133961c63ca123d3f64ec0af3c8541344c6dd8d58e12cf8eb",
+      "manifest_sha256": "fba89102984c5dc5a92e9dfa19fcec18f9f4c4c5be110ab3369d24cc2dcb9051",
+      "prev_hash": "d2e5b3222d93a55e5d1b10fc279782803eb633874761d6bc696b29bfdcf2d5fe",
+      "hash": "be41b924d643a24c8a732580ca91b49582b94c7cba08743136588cfb3132f6ba"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Xan Gyho",
+      "email": "xan.gyho@feldspire.example",
+      "signature_text": "Xan Gyho",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "92eef807a5f68a1133961c63ca123d3f64ec0af3c8541344c6dd8d58e12cf8eb",
+      "manifest_sha256": "fba89102984c5dc5a92e9dfa19fcec18f9f4c4c5be110ab3369d24cc2dcb9051",
+      "prev_hash": "be41b924d643a24c8a732580ca91b49582b94c7cba08743136588cfb3132f6ba",
+      "hash": "df5159c6aa17f74c8c63e902ac0ae5189562fc2f45bf0a69c53a94d778a70695"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "92eef807a5f68a1133961c63ca123d3f64ec0af3c8541344c6dd8d58e12cf8eb",
+      "manifest_sha256": "fba89102984c5dc5a92e9dfa19fcec18f9f4c4c5be110ab3369d24cc2dcb9051",
+      "prev_hash": "df5159c6aa17f74c8c63e902ac0ae5189562fc2f45bf0a69c53a94d778a70695",
+      "hash": "e237b88b419aa040598554d025eb17ac2ae8d8afca7986993c6e2bccf629b436"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "b1ca2c83f667f310b13dd5ff976c995a970ac6e725968f76af92602d3aac7b9b",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "92eef807a5f68a1133961c63ca123d3f64ec0af3c8541344c6dd8d58e12cf8eb",
+      "manifest_sha256": "fba89102984c5dc5a92e9dfa19fcec18f9f4c4c5be110ab3369d24cc2dcb9051",
+      "prev_hash": "e237b88b419aa040598554d025eb17ac2ae8d8afca7986993c6e2bccf629b436",
+      "hash": "804379dfb1d3a8492d824aaacdf3b42a1a5cb3f0a03190dd155303d6de72031c"
+    }
+  ]
+}

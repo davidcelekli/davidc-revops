@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Deissdrond Pty Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Ivo Zaendkiv",
+      "email": "ivo.zaendkiv@deissdrond.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Orin Gianhia",
+      "email": "orin.gianhia@ostravane.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "fed58a595619d3b0f2a3fca8c1cba0e1defa8dc8bd9ad7adc7036719ba3d4a17",
+    "document.html": "5286783f7594ef418b4d02f3375abdcdedbd958d4c1d815c9b4ad58d1cc4710d",
+    "document.pdf": "23a22807b74fc7a7f5325a958e90dd277810464254a15bcd57b535df42261dcb"
+  },
+  "replaced_characters": []
+}

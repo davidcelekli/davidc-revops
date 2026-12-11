@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Courgate Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dace Cinsysk",
+      "email": "dace.cinsysk@courgate.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vale Queskquae",
+      "email": "vale.queskquae@cindermoss.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "a13bc7c1159c5a8beb04164149fb843810bc878ae5ca8482f44d448ec9fd957d",
+    "document.html": "9ab48c91332b28cf01e17808fc0239bf0650a553dc101ce9bb77503ae9c80ddb",
+    "document.pdf": "2b0264c34eac83b19833e4923000532855387a43c639aa35f79c6a76d7c71005"
+  },
+  "replaced_characters": []
+}

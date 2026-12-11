@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LIND-Q007",
+      "quote_sha256": "c2ce8187dbf2d61ec6b4a226d189346b185c6350b305f0bc61b22998c3e532a0",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Sian Zouto",
+          "email": "sian.zouto@hessworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Moss Drufyl",
+          "email": "moss.drufyl@lindqvarr.example"
+        }
+      ],
+      "document_sha256": "366be609f1d2d7e719b304ead811e586b5a586876e51fd22bc11bdf684beb597",
+      "manifest_sha256": "500544aea54108bf523515dad87d9c0766c9b9aac7dfef9950e700f8532dfe47",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "c41228523a9b050c28233542b78050d669927cf7de0b17ff5cd4992acae4caca"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Sian Zouto",
+      "email": "sian.zouto@hessworks.example",
+      "signature_text": "Sian Zouto",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "366be609f1d2d7e719b304ead811e586b5a586876e51fd22bc11bdf684beb597",
+      "manifest_sha256": "500544aea54108bf523515dad87d9c0766c9b9aac7dfef9950e700f8532dfe47",
+      "prev_hash": "c41228523a9b050c28233542b78050d669927cf7de0b17ff5cd4992acae4caca",
+      "hash": "04f66b3a2be8d7fd2b4c32b2ed06f53df42f3e61ed99bc8cab834fd8ae5e2e6d"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Moss Drufyl",
+      "email": "moss.drufyl@lindqvarr.example",
+      "signature_text": "Moss Drufyl",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "366be609f1d2d7e719b304ead811e586b5a586876e51fd22bc11bdf684beb597",
+      "manifest_sha256": "500544aea54108bf523515dad87d9c0766c9b9aac7dfef9950e700f8532dfe47",
+      "prev_hash": "04f66b3a2be8d7fd2b4c32b2ed06f53df42f3e61ed99bc8cab834fd8ae5e2e6d",
+      "hash": "96cbe30e4e696292cc3d9d2363e64695df95c3c85ca4b20a882654897d35d0f3"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "366be609f1d2d7e719b304ead811e586b5a586876e51fd22bc11bdf684beb597",
+      "manifest_sha256": "500544aea54108bf523515dad87d9c0766c9b9aac7dfef9950e700f8532dfe47",
+      "prev_hash": "96cbe30e4e696292cc3d9d2363e64695df95c3c85ca4b20a882654897d35d0f3",
+      "hash": "1b021c1c4cfc77f937f9f372d2df096cd6b39e54c902cfb1e81108ad0aad4431"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "bf317b45ae90ff86f9cbc5139cc57c96f783eb58493ac29d285cc5d1cc0b3dab",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "366be609f1d2d7e719b304ead811e586b5a586876e51fd22bc11bdf684beb597",
+      "manifest_sha256": "500544aea54108bf523515dad87d9c0766c9b9aac7dfef9950e700f8532dfe47",
+      "prev_hash": "1b021c1c4cfc77f937f9f372d2df096cd6b39e54c902cfb1e81108ad0aad4431",
+      "hash": "72db170f5f670ea9c160fe8746ada34d733237bcc6f2bb92b605517eb6d5f222"
+    }
+  ]
+}

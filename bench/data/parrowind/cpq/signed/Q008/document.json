@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Lomfield",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yves Quyssgrax",
+      "email": "yves.quyssgrax@lomfield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Tove Famul",
+      "email": "tove.famul@parrowind.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "924b03130a4a9f09037c4ca51a6c1a5c08f0b63eacea9eac76b80e214849c892",
+    "document.html": "26d8e5c16d5103163b6bfe71bd7944367b22adc31d5a17c32ae024ceea257df9",
+    "document.pdf": "f5f31a8842b19c8ff1c3740596e275117c35efedf56ded9b4b9362389214b269"
+  },
+  "replaced_characters": []
+}

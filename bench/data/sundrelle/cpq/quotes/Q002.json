@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "28 Example Road",
+    "billing_contact": "Pia Pelnur",
+    "billing_email": "ap@ciarford.example",
+    "company_number": "CN-47741",
+    "name": "Ciarford BV",
+    "phone": "555-0191",
+    "po_number": "PO-2309",
+    "registered_address": "17 Example Road",
+    "tax_id": "EX-TAX-433572"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "40",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Ciarford BV",
+  "signatories": [
+    {
+      "email": "pia.pelnur@ciarford.example",
+      "name": "Pia Pelnur",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "orin.taengroth@sundrelle.example",
+      "name": "Orin Taengroth",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Ciarford BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SUND-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Sundrelle Inc.",
+    "seller_name": "Sundrelle",
+    "use_case": "Reporting for Ciarford BV"
+  }
+}

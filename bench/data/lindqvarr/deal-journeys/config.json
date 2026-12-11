@@ -1,0 +1,36 @@
+{
+  "columns": {
+    " Cust No ": "account",
+    " Fld Contact ID ": "contact",
+    " Opened On ": "created",
+    "DEAL VAL": "amount",
+    "FLD DIRECTION": "direction",
+    "Fld Type:": "type",
+    "Fld_Date": "date",
+    "Fld_Entered_Date": "entered",
+    "Fld_Role": "role",
+    "Fld_Segment": "segment",
+    "OPP REF": "id",
+    "Phase:": "stage",
+    "RESULT FLAG": "status",
+    "Seller:": "owner",
+    "Target_Close": "close"
+  },
+  "fiscal_year_start_month": 7,
+  "stage_order": [
+    "S1 - Discovery",
+    "S2 - Qualified",
+    "S3 - Solution",
+    "S4 - Proposal",
+    "S5 - Negotiation"
+  ],
+  "stage_values": {
+    "CLOSED LOST": "lost",
+    "CLOSED WON": "won",
+    "S1 - Discovery": "open",
+    "S2 - Qualified": "open",
+    "S3 - Solution": "open",
+    "S4 - Proposal": "open",
+    "S5 - Negotiation": "open"
+  }
+}

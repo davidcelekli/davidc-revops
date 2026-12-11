@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "65 Example Road",
+    "billing_contact": "Dace Cinsysk",
+    "billing_email": "ap@courgate.example",
+    "company_number": "CN-93850",
+    "name": "Courgate Oy",
+    "phone": "555-0187",
+    "po_number": "PO-5941",
+    "registered_address": "12 Example Road",
+    "tax_id": "EX-TAX-760657"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "56",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Courgate Oy",
+  "signatories": [
+    {
+      "email": "dace.cinsysk@courgate.example",
+      "name": "Dace Cinsysk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "vale.queskquae@cindermoss.example",
+      "name": "Vale Queskquae",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Courgate Oy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CIND-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Cindermoss Inc.",
+    "seller_name": "Cindermoss",
+    "use_case": "Operations for Courgate Oy"
+  }
+}

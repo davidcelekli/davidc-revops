@@ -1,0 +1,37 @@
+{
+  "columns": {
+    " Associated Company ": "account",
+    "DEAL STATUS": "status",
+    "Deal Type:": "invoice_type",
+    "Discount_%": "discount_pct",
+    "Sales_rep": "rep",
+    "Uplift %:": "uplift_pct"
+  },
+  "fiscal_year_start_month": 1,
+  "stage_values": {
+    "Appointment Scheduled": "open",
+    "Closed Lost": "lost",
+    "Closed Won": "won",
+    "Contract Sent": "open",
+    "Decision Maker Bought-In": "open",
+    "Qualified To Buy": "open"
+  },
+  "tiers": [
+    {
+      "approver": "none",
+      "max_discount": 10
+    },
+    {
+      "approver": "Manager",
+      "max_discount": 20
+    },
+    {
+      "approver": "VP Sales",
+      "max_discount": 30
+    },
+    {
+      "approver": "CFO",
+      "max_discount": 100
+    }
+  ]
+}

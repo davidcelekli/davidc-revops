@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "61 Example Road",
+    "billing_contact": "Noor Vosfer",
+    "billing_email": "ap@gourkham.example",
+    "company_number": "CN-55810",
+    "name": "Gourkham GmbH",
+    "phone": "555-0105",
+    "po_number": "PO-4435",
+    "registered_address": "36 Example Road",
+    "tax_id": "EX-TAX-903256"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "48",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Gourkham GmbH",
+  "signatories": [
+    {
+      "email": "noor.vosfer@gourkham.example",
+      "name": "Noor Vosfer",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wyn.kirnwus@ketterow.example",
+      "name": "Wyn Kirnwus",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Gourkham GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KETT-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ketterow Inc.",
+    "seller_name": "Ketterow",
+    "use_case": "Operations for Gourkham GmbH"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BRAC-Q007",
+      "quote_sha256": "35135a6dd46872a1f7ddc94162fea5451ea8f690593e687bc85f989bdfd0c504",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Rhea Soquyr",
+          "email": "rhea.soquyr@hatra.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Kit Cylarn",
+          "email": "kit.cylarn@brackenvoe.example"
+        }
+      ],
+      "document_sha256": "d47d393102ca25c0725229d8751dad2fb4103991f147f368b9e2af208763b890",
+      "manifest_sha256": "ea67d0245da3d9f4da3f595fa35633a6be9767b9d9ff05c4bae4623162c23a28",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a2283c3b825486577d13dfea4646bffd10627e5cd92dabe0d5b8bb2314ba5ef5"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Rhea Soquyr",
+      "email": "rhea.soquyr@hatra.example",
+      "signature_text": "Rhea Soquyr",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d47d393102ca25c0725229d8751dad2fb4103991f147f368b9e2af208763b890",
+      "manifest_sha256": "ea67d0245da3d9f4da3f595fa35633a6be9767b9d9ff05c4bae4623162c23a28",
+      "prev_hash": "a2283c3b825486577d13dfea4646bffd10627e5cd92dabe0d5b8bb2314ba5ef5",
+      "hash": "b53743b7acb74a42f43616575e4607c0d5633b4a0943646c61e24a8d41fb983a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Kit Cylarn",
+      "email": "kit.cylarn@brackenvoe.example",
+      "signature_text": "Kit Cylarn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d47d393102ca25c0725229d8751dad2fb4103991f147f368b9e2af208763b890",
+      "manifest_sha256": "ea67d0245da3d9f4da3f595fa35633a6be9767b9d9ff05c4bae4623162c23a28",
+      "prev_hash": "b53743b7acb74a42f43616575e4607c0d5633b4a0943646c61e24a8d41fb983a",
+      "hash": "1050204d2fbc030063514c701c7e45b0af36139078cd19aea55a1c8c241c6509"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d47d393102ca25c0725229d8751dad2fb4103991f147f368b9e2af208763b890",
+      "manifest_sha256": "ea67d0245da3d9f4da3f595fa35633a6be9767b9d9ff05c4bae4623162c23a28",
+      "prev_hash": "1050204d2fbc030063514c701c7e45b0af36139078cd19aea55a1c8c241c6509",
+      "hash": "96a35129ee1dcedcf23a0fc7411f7cfb59caa00b46df90d53fe741fb8efc3f3a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "69e6629d2df0900628e75eb298ed77658e36105422f25c1c59d671f25d4bea65",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d47d393102ca25c0725229d8751dad2fb4103991f147f368b9e2af208763b890",
+      "manifest_sha256": "ea67d0245da3d9f4da3f595fa35633a6be9767b9d9ff05c4bae4623162c23a28",
+      "prev_hash": "96a35129ee1dcedcf23a0fc7411f7cfb59caa00b46df90d53fe741fb8efc3f3a",
+      "hash": "da121514633d517a968c9875ac161f8c15a46940a9f5dc7f2bc9aa350f25fa15"
+    }
+  ]
+}

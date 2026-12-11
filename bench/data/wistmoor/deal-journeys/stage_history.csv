@@ -1,0 +1,896 @@
+RECORD ID, Deal Stage ,Entered_date
+O000001,Appointment Scheduled,04/01/2022
+O000001,Closed Lost,30/03/2022
+O000002,Appointment Scheduled,07/01/2022
+O000002,Qualified To Buy,17/01/2022
+O000002,Presentation Scheduled,26/01/2022
+O000002,Decision Maker Bought-In,02/02/2022
+O000002,Contract Sent,13/02/2022
+O000002,Closed Lost,23/02/2022
+O000003,Appointment Scheduled,30/01/2022
+O000003,Qualified To Buy,06/03/2022
+O000003,Presentation Scheduled,15/04/2022
+O000003,Closed Lost,12/06/2022
+O000004,Appointment Scheduled,04/02/2022
+O000004,Closed Lost,08/07/2022
+O000005,Appointment Scheduled,16/03/2022
+O000005,Qualified To Buy,25/03/2022
+O000005,Presentation Scheduled,06/04/2022
+O000005,Decision Maker Bought-In,12/04/2022
+O000005,Contract Sent,22/04/2022
+O000005,Closed Lost,05/05/2022
+O000006,Appointment Scheduled,22/03/2022
+O000006,Qualified To Buy,30/05/2022
+O000006,Presentation Scheduled,04/08/2022
+O000006,Closed Lost,04/10/2022
+O000007,Appointment Scheduled,25/03/2022
+O000007,Qualified To Buy,23/04/2022
+O000007,Presentation Scheduled,18/06/2022
+O000007,Closed Lost,20/07/2022
+O000008,Appointment Scheduled,02/04/2022
+O000008,Qualified To Buy,13/04/2022
+O000008,Presentation Scheduled,24/04/2022
+O000008,Decision Maker Bought-In,14/05/2022
+O000008,Contract Sent,25/05/2022
+O000008,Closed Lost,04/06/2022
+O000009,Appointment Scheduled,06/04/2022
+O000009,Qualified To Buy,08/06/2022
+O000009,Presentation Scheduled,23/07/2022
+O000009,Decision Maker Bought-In,03/09/2022
+O000009,Contract Sent,16/10/2022
+O000009,Closed Lost,08/12/2022
+O000010,Appointment Scheduled,13/04/2022
+O000010,Qualified To Buy,24/05/2022
+O000010,Closed Lost,13/07/2022
+O000011,Appointment Scheduled,07/05/2022
+O000011,Closed Lost,02/08/2022
+O000012,Appointment Scheduled,08/05/2022
+O000012,Qualified To Buy,25/06/2022
+O000012,Presentation Scheduled,25/08/2022
+O000012,Decision Maker Bought-In,04/10/2022
+O000012,Contract Sent,24/11/2022
+O000012,Closed Won,01/01/2023
+O000013,Appointment Scheduled,13/05/2022
+O000013,Qualified To Buy,14/07/2022
+O000013,Closed Lost,04/10/2022
+O000014,Appointment Scheduled,21/05/2022
+O000014,Qualified To Buy,03/06/2022
+O000014,Presentation Scheduled,27/06/2022
+O000014,Decision Maker Bought-In,19/07/2022
+O000014,Contract Sent,06/08/2022
+O000014,Closed Lost,30/08/2022
+O000015,Appointment Scheduled,03/06/2022
+O000015,Qualified To Buy,27/06/2022
+O000015,Presentation Scheduled,27/07/2022
+O000015,Decision Maker Bought-In,02/09/2022
+O000015,Closed Lost,27/09/2022
+O000016,Appointment Scheduled,05/06/2022
+O000016,Qualified To Buy,04/07/2022
+O000016,Presentation Scheduled,09/08/2022
+O000016,Decision Maker Bought-In,02/10/2022
+O000016,Closed Lost,24/11/2022
+O000017,Appointment Scheduled,20/06/2022
+O000017,Qualified To Buy,15/08/2022
+O000017,Presentation Scheduled,08/10/2022
+O000017,Decision Maker Bought-In,16/11/2022
+O000017,Closed Lost,24/01/2023
+O000018,Appointment Scheduled,02/07/2022
+O000018,Qualified To Buy,24/07/2022
+O000018,Presentation Scheduled,15/08/2022
+O000018,Decision Maker Bought-In,03/09/2022
+O000018,Contract Sent,19/09/2022
+O000018,Closed Lost,12/10/2022
+O000019,Appointment Scheduled,04/07/2022
+O000019,Qualified To Buy,07/08/2022
+O000019,Presentation Scheduled,19/09/2022
+O000019,Closed Lost,17/10/2022
+O000020,Appointment Scheduled,20/08/2022
+O000020,Closed Lost,05/02/2023
+O000021,Appointment Scheduled,23/08/2022
+O000021,Qualified To Buy,29/09/2022
+O000021,Presentation Scheduled,27/10/2022
+O000021,Closed Lost,10/12/2022
+O000022,Appointment Scheduled,08/09/2022
+O000022,Qualified To Buy,13/10/2022
+O000022,Decision Maker Bought-In,04/11/2022
+O000022,Contract Sent,02/12/2022
+O000022,Closed Won,31/12/2022
+O000023,Appointment Scheduled,16/09/2022
+O000023,Qualified To Buy,10/11/2022
+O000023,Presentation Scheduled,12/01/2023
+O000023,Decision Maker Bought-In,28/03/2023
+O000023,Closed Lost,13/05/2023
+O000024,Appointment Scheduled,06/11/2022
+O000024,Qualified To Buy,20/02/2023
+O000024,Presentation Scheduled,15/06/2023
+O000024,Closed Lost,02/10/2023
+O000025,Appointment Scheduled,07/11/2022
+O000025,Qualified To Buy,02/02/2023
+O000025,Presentation Scheduled,06/05/2023
+O000025,Closed Lost,26/06/2023
+O000026,Appointment Scheduled,08/11/2022
+O000026,Qualified To Buy,18/11/2022
+O000026,Presentation Scheduled,09/12/2022
+O000026,Decision Maker Bought-In,23/12/2022
+O000026,Closed Lost,03/01/2023
+O000027,Appointment Scheduled,10/11/2022
+O000027,Qualified To Buy,12/12/2022
+O000027,Presentation Scheduled,04/01/2023
+O000027,Decision Maker Bought-In,22/01/2023
+O000027,Contract Sent,10/02/2023
+O000027,Closed Lost,25/02/2023
+O000028,Appointment Scheduled,24/11/2022
+O000028,Qualified To Buy,09/12/2022
+O000028,Presentation Scheduled,07/01/2023
+O000028,Decision Maker Bought-In,01/02/2023
+O000028,Contract Sent,26/02/2023
+O000028,Closed Lost,26/03/2023
+O000029,Appointment Scheduled,11/12/2022
+O000029,Qualified To Buy,22/12/2022
+O000029,Presentation Scheduled,03/01/2023
+O000029,Decision Maker Bought-In,20/01/2023
+O000029,Contract Sent,06/02/2023
+O000029,Closed Lost,19/02/2023
+O000030,Appointment Scheduled,20/01/2023
+O000030,Qualified To Buy,06/03/2023
+O000030,Presentation Scheduled,09/05/2023
+O000030,Decision Maker Bought-In,02/07/2023
+O000030,Contract Sent,07/09/2023
+O000030,Closed Lost,21/11/2023
+O000031,Appointment Scheduled,10/02/2023
+O000031,Qualified To Buy,12/04/2023
+O000031,Presentation Scheduled,15/06/2023
+O000031,Closed Lost,13/08/2023
+O000032,Appointment Scheduled,16/02/2023
+O000032,Qualified To Buy,28/04/2023
+O000032,Presentation Scheduled,11/06/2023
+O000032,Decision Maker Bought-In,19/08/2023
+O000032,Closed Lost,27/10/2023
+O000033,Appointment Scheduled,21/02/2023
+O000033,Closed Lost,02/05/2023
+O000034,Appointment Scheduled,05/03/2023
+O000034,Qualified To Buy,17/03/2023
+O000034,Presentation Scheduled,03/04/2023
+O000034,Decision Maker Bought-In,21/04/2023
+O000034,Contract Sent,02/05/2023
+O000034,Closed Won,24/05/2023
+O000035,Appointment Scheduled,09/03/2023
+O000035,Qualified To Buy,05/06/2023
+O000035,Closed Lost,22/09/2023
+O000036,Appointment Scheduled,15/03/2023
+O000036,Closed Lost,03/11/2023
+O000037,Appointment Scheduled,18/03/2023
+O000037,Qualified To Buy,03/04/2023
+O000037,Presentation Scheduled,14/04/2023
+O000037,Decision Maker Bought-In,27/04/2023
+O000037,Contract Sent,18/05/2023
+O000037,Closed Won,02/06/2023
+O000038,Appointment Scheduled,29/03/2023
+O000038,Qualified To Buy,05/06/2023
+O000038,Presentation Scheduled,26/07/2023
+O000038,Decision Maker Bought-In,06/10/2023
+O000038,Closed Lost,17/01/2024
+O000039,Appointment Scheduled,29/03/2023
+O000039,Qualified To Buy,15/04/2023
+O000039,Presentation Scheduled,01/05/2023
+O000039,Decision Maker Bought-In,20/05/2023
+O000039,Contract Sent,07/06/2023
+O000039,Closed Lost,18/06/2023
+O000040,Appointment Scheduled,03/04/2023
+O000040,Qualified To Buy,02/05/2023
+O000040,Presentation Scheduled,16/05/2023
+O000040,Decision Maker Bought-In,04/06/2023
+O000040,Closed Lost,03/07/2023
+O000041,Appointment Scheduled,18/04/2023
+O000041,Qualified To Buy,05/07/2023
+O000041,Closed Lost,22/08/2023
+O000042,Appointment Scheduled,21/04/2023
+O000042,Qualified To Buy,29/07/2023
+O000042,Closed Lost,23/09/2023
+O000043,Appointment Scheduled,08/05/2023
+O000043,Qualified To Buy,08/06/2023
+O000043,Presentation Scheduled,10/07/2023
+O000043,Decision Maker Bought-In,07/08/2023
+O000043,Contract Sent,18/09/2023
+O000043,Closed Lost,02/11/2023
+O000044,Appointment Scheduled,19/05/2023
+O000044,Qualified To Buy,10/06/2023
+O000044,Presentation Scheduled,13/07/2023
+O000044,Decision Maker Bought-In,30/08/2023
+O000044,Presentation Scheduled,14/10/2023
+O000044,Decision Maker Bought-In,23/11/2023
+O000044,Contract Sent,06/01/2024
+O000044,Closed Won,11/02/2024
+O000045,Appointment Scheduled,22/05/2023
+O000045,Qualified To Buy,27/08/2023
+O000045,Closed Lost,26/10/2023
+O000046,Appointment Scheduled,29/05/2023
+O000046,Closed Lost,05/09/2023
+O000047,Appointment Scheduled,10/06/2023
+O000047,Qualified To Buy,30/06/2023
+O000047,Presentation Scheduled,14/07/2023
+O000047,Closed Lost,12/08/2023
+O000048,Appointment Scheduled,20/06/2023
+O000048,Qualified To Buy,19/07/2023
+O000048,Presentation Scheduled,23/08/2023
+O000048,Decision Maker Bought-In,21/09/2023
+O000048,Closed Lost,20/10/2023
+O000049,Appointment Scheduled,12/07/2023
+O000049,Qualified To Buy,13/09/2023
+O000049,Presentation Scheduled,25/10/2023
+O000049,Closed Lost,19/12/2023
+O000050,Appointment Scheduled,29/07/2023
+O000050,Qualified To Buy,23/08/2023
+O000050,Presentation Scheduled,18/09/2023
+O000050,Decision Maker Bought-In,06/11/2023
+O000050,Closed Lost,04/12/2023
+O000051,Appointment Scheduled,04/08/2023
+O000051,Qualified To Buy,08/09/2023
+O000051,Presentation Scheduled,25/10/2023
+O000051,Decision Maker Bought-In,22/11/2023
+O000051,Contract Sent,01/01/2024
+O000051,Closed Won,04/04/2024
+O000052,Appointment Scheduled,08/08/2023
+O000052,Qualified To Buy,18/10/2023
+O000052,Presentation Scheduled,23/12/2023
+O000052,Decision Maker Bought-In,11/02/2024
+O000052,Contract Sent,21/04/2024
+O000052,Closed Lost,29/06/2024
+O000053,Appointment Scheduled,26/08/2023
+O000053,Qualified To Buy,13/09/2023
+O000053,Presentation Scheduled,29/09/2023
+O000053,Decision Maker Bought-In,22/10/2023
+O000053,Contract Sent,15/11/2023
+O000053,Closed Lost,02/12/2023
+O000054,Appointment Scheduled,10/09/2023
+O000054,Qualified To Buy,29/10/2023
+O000054,Presentation Scheduled,19/12/2023
+O000054,Decision Maker Bought-In,12/02/2024
+O000054,Contract Sent,15/04/2024
+O000054,Closed Won,23/05/2024
+O000055,Appointment Scheduled,25/09/2023
+O000055,Qualified To Buy,07/11/2023
+O000055,Closed Lost,11/01/2024
+O000056,Appointment Scheduled,02/10/2023
+O000056,Qualified To Buy,16/10/2023
+O000056,Presentation Scheduled,26/10/2023
+O000056,Qualified To Buy,04/11/2023
+O000056,Presentation Scheduled,18/11/2023
+O000056,Decision Maker Bought-In,26/11/2023
+O000056,Contract Sent,04/12/2023
+O000056,Closed Won,14/12/2023
+O000057,Appointment Scheduled,03/10/2023
+O000057,Qualified To Buy,30/11/2023
+O000057,Presentation Scheduled,28/01/2024
+O000057,Decision Maker Bought-In,06/04/2024
+O000057,Closed Lost,12/05/2024
+O000058,Appointment Scheduled,13/10/2023
+O000058,Qualified To Buy,28/01/2024
+O000058,Closed Lost,22/05/2024
+O000059,Appointment Scheduled,14/10/2023
+O000059,Qualified To Buy,27/10/2023
+O000059,Presentation Scheduled,20/11/2023
+O000059,Decision Maker Bought-In,11/12/2023
+O000059,Contract Sent,31/12/2023
+O000059,Closed Lost,14/01/2024
+O000060,Appointment Scheduled,19/10/2023
+O000060,Qualified To Buy,23/05/2024
+O000060,Closed Lost,25/12/2024
+O000061,Appointment Scheduled,21/10/2023
+O000061,Qualified To Buy,14/11/2023
+O000061,Presentation Scheduled,30/11/2023
+O000061,Decision Maker Bought-In,29/12/2023
+O000061,Contract Sent,28/01/2024
+O000061,Closed Won,14/04/2024
+O000062,Appointment Scheduled,23/10/2023
+O000062,Qualified To Buy,08/11/2023
+O000062,Presentation Scheduled,19/11/2023
+O000062,Decision Maker Bought-In,08/12/2023
+O000062,Contract Sent,26/12/2023
+O000062,Closed Won,08/04/2024
+O000063,Appointment Scheduled,25/10/2023
+O000063,Qualified To Buy,23/11/2023
+O000063,Presentation Scheduled,30/12/2023
+O000063,Closed Lost,24/01/2024
+O000064,Appointment Scheduled,02/11/2023
+O000064,Qualified To Buy,16/11/2023
+O000064,Presentation Scheduled,26/11/2023
+O000064,Decision Maker Bought-In,05/12/2023
+O000064,Contract Sent,12/12/2023
+O000064,Closed Won,21/12/2023
+O000065,Appointment Scheduled,07/11/2023
+O000065,Closed Lost,05/01/2024
+O000066,Appointment Scheduled,28/11/2023
+O000066,Qualified To Buy,10/01/2024
+O000066,Closed Lost,17/02/2024
+O000067,Appointment Scheduled,08/12/2023
+O000067,Qualified To Buy,29/12/2023
+O000067,Presentation Scheduled,25/01/2024
+O000067,Decision Maker Bought-In,14/02/2024
+O000067,Closed Lost,12/03/2024
+O000068,Appointment Scheduled,09/12/2023
+O000068,Qualified To Buy,14/02/2024
+O000068,Presentation Scheduled,30/03/2024
+O000068,Decision Maker Bought-In,19/05/2024
+O000068,Contract Sent,06/07/2024
+O000068,Closed Won,13/08/2024
+O000069,Appointment Scheduled,09/12/2023
+O000069,Qualified To Buy,08/03/2024
+O000069,Closed Lost,18/05/2024
+O000070,Appointment Scheduled,29/12/2023
+O000070,Qualified To Buy,01/04/2024
+O000070,Presentation Scheduled,04/07/2024
+O000070,Closed Lost,10/09/2024
+O000071,Appointment Scheduled,29/12/2023
+O000071,Qualified To Buy,16/01/2024
+O000071,Presentation Scheduled,26/01/2024
+O000071,Decision Maker Bought-In,06/02/2024
+O000071,Contract Sent,29/02/2024
+O000071,Closed Lost,20/03/2024
+O000072,Appointment Scheduled,01/01/2024
+O000072,Qualified To Buy,19/03/2024
+O000072,Presentation Scheduled,16/05/2024
+O000072,Decision Maker Bought-In,08/08/2024
+O000072,Closed Lost,23/10/2024
+O000073,Appointment Scheduled,02/01/2024
+O000073,Qualified To Buy,06/02/2024
+O000073,Presentation Scheduled,21/03/2024
+O000073,Closed Lost,06/05/2024
+O000074,Appointment Scheduled,13/01/2024
+O000074,Closed Lost,10/05/2024
+O000075,Appointment Scheduled,21/01/2024
+O000075,Qualified To Buy,03/03/2024
+O000075,Presentation Scheduled,28/03/2024
+O000075,Decision Maker Bought-In,24/04/2024
+O000075,Closed Lost,17/05/2024
+O000076,Appointment Scheduled,25/01/2024
+O000076,Qualified To Buy,18/02/2024
+O000076,Presentation Scheduled,07/03/2024
+O000076,Decision Maker Bought-In,25/03/2024
+O000076,Contract Sent,10/04/2024
+O000076,Closed Won,22/04/2024
+O000077,Appointment Scheduled,05/02/2024
+O000077,Qualified To Buy,10/03/2024
+O000077,Presentation Scheduled,19/04/2024
+O000077,Decision Maker Bought-In,28/06/2024
+O000077,Contract Sent,20/08/2024
+O000077,Closed Won,29/09/2024
+O000078,Appointment Scheduled,20/02/2024
+O000078,Qualified To Buy,10/06/2024
+O000078,Presentation Scheduled,08/10/2024
+O000078,Decision Maker Bought-In,09/04/2025
+O000078,Closed Lost,08/07/2025
+O000079,Appointment Scheduled,27/02/2024
+O000079,Qualified To Buy,06/07/2024
+O000079,Closed Lost,21/01/2025
+O000080,Appointment Scheduled,06/03/2024
+O000080,Qualified To Buy,30/03/2024
+O000080,Presentation Scheduled,17/04/2024
+O000080,Decision Maker Bought-In,14/05/2024
+O000080,Closed Lost,21/06/2024
+O000081,Appointment Scheduled,16/03/2024
+O000081,Qualified To Buy,15/04/2024
+O000081,Decision Maker Bought-In,12/05/2024
+O000081,Contract Sent,27/05/2024
+O000081,Closed Won,20/06/2024
+O000082,Appointment Scheduled,29/03/2024
+O000082,Qualified To Buy,18/05/2024
+O000082,Presentation Scheduled,01/07/2024
+O000082,Closed Lost,10/08/2024
+O000083,Appointment Scheduled,12/04/2024
+O000083,Qualified To Buy,05/05/2024
+O000083,Presentation Scheduled,25/05/2024
+O000083,Decision Maker Bought-In,28/06/2024
+O000083,Contract Sent,31/07/2024
+O000083,Closed Won,08/09/2024
+O000084,Appointment Scheduled,28/04/2024
+O000084,Qualified To Buy,08/07/2024
+O000084,Presentation Scheduled,07/09/2024
+O000084,Decision Maker Bought-In,14/12/2024
+O000084,Closed Lost,19/02/2025
+O000085,Appointment Scheduled,01/05/2024
+O000085,Qualified To Buy,12/06/2024
+O000085,Presentation Scheduled,24/07/2024
+O000085,Decision Maker Bought-In,20/08/2024
+O000085,Closed Lost,07/10/2024
+O000086,Appointment Scheduled,11/05/2024
+O000086,Closed Lost,10/09/2024
+O000087,Appointment Scheduled,21/05/2024
+O000087,Qualified To Buy,10/06/2024
+O000087,Presentation Scheduled,01/07/2024
+O000087,Decision Maker Bought-In,19/07/2024
+O000087,Contract Sent,25/08/2024
+O000087,Closed Won,28/09/2024
+O000088,Appointment Scheduled,04/06/2024
+O000088,Qualified To Buy,10/07/2024
+O000088,Presentation Scheduled,15/08/2024
+O000088,Decision Maker Bought-In,07/10/2024
+O000088,Contract Sent,16/11/2024
+O000088,Closed Lost,14/12/2024
+O000089,Appointment Scheduled,06/06/2024
+O000089,Qualified To Buy,17/07/2024
+O000089,Presentation Scheduled,23/08/2024
+O000089,Decision Maker Bought-In,29/10/2024
+O000089,Closed Lost,01/01/2025
+O000090,Appointment Scheduled,06/06/2024
+O000090,Qualified To Buy,16/06/2024
+O000090,Presentation Scheduled,27/06/2024
+O000090,Closed Lost,17/07/2024
+O000091,Appointment Scheduled,22/06/2024
+O000091,Qualified To Buy,02/08/2024
+O000091,Presentation Scheduled,06/09/2024
+O000091,Decision Maker Bought-In,25/10/2024
+O000091,Contract Sent,02/12/2024
+O000091,Closed Won,17/01/2025
+O000092,Appointment Scheduled,23/06/2024
+O000092,Qualified To Buy,30/10/2024
+O000092,Presentation Scheduled,28/02/2025
+O000092,Decision Maker Bought-In,10/05/2025
+O000092,Contract Sent,17/07/2025
+O000092,Closed Lost,23/09/2025
+O000093,Appointment Scheduled,09/07/2024
+O000093,Qualified To Buy,27/07/2024
+O000093,Presentation Scheduled,15/08/2024
+O000093,Decision Maker Bought-In,25/08/2024
+O000093,Closed Lost,08/09/2024
+O000094,Appointment Scheduled,16/07/2024
+O000094,Qualified To Buy,21/08/2024
+O000094,Decision Maker Bought-In,11/10/2024
+O000094,Contract Sent,24/11/2024
+O000094,Closed Won,03/02/2025
+O000095,Appointment Scheduled,23/07/2024
+O000095,Closed Lost,01/06/2025
+O000096,Appointment Scheduled,25/07/2024
+O000096,Qualified To Buy,22/08/2024
+O000096,Presentation Scheduled,06/10/2024
+O000096,Decision Maker Bought-In,29/11/2024
+O000096,Contract Sent,16/01/2025
+O000096,Closed Won,13/02/2025
+O000097,Appointment Scheduled,01/08/2024
+O000097,Qualified To Buy,30/08/2024
+O000097,Presentation Scheduled,18/09/2024
+O000097,Decision Maker Bought-In,24/10/2024
+O000097,Contract Sent,30/11/2024
+O000097,Closed Lost,20/12/2024
+O000098,Appointment Scheduled,04/08/2024
+O000098,Closed Lost,31/10/2024
+O000099,Appointment Scheduled,05/08/2024
+O000099,Qualified To Buy,05/09/2024
+O000099,Presentation Scheduled,18/10/2024
+O000099,Decision Maker Bought-In,17/11/2024
+O000099,Contract Sent,21/12/2024
+O000099,Closed Won,10/01/2025
+O000100,Appointment Scheduled,03/10/2024
+O000100,Qualified To Buy,23/10/2024
+O000100,Presentation Scheduled,20/11/2024
+O000100,Decision Maker Bought-In,25/12/2024
+O000100,Contract Sent,22/01/2025
+O000100,Closed Lost,26/02/2025
+O000101,Appointment Scheduled,06/10/2024
+O000101,Qualified To Buy,19/11/2024
+O000101,Presentation Scheduled,12/12/2024
+O000101,Decision Maker Bought-In,10/01/2025
+O000101,Contract Sent,04/02/2025
+O000101,Closed Won,28/02/2025
+O000102,Appointment Scheduled,02/11/2024
+O000102,Qualified To Buy,08/11/2024
+O000102,Presentation Scheduled,15/11/2024
+O000102,Decision Maker Bought-In,25/11/2024
+O000102,Contract Sent,07/12/2024
+O000102,Closed Won,08/01/2025
+O000103,Appointment Scheduled,07/11/2024
+O000103,Closed Lost,21/05/2025
+O000104,Appointment Scheduled,12/11/2024
+O000104,Qualified To Buy,22/01/2025
+O000104,Presentation Scheduled,11/03/2025
+O000104,Decision Maker Bought-In,24/05/2025
+O000104,Contract Sent,04/07/2025
+O000104,Closed Won,18/08/2025
+O000105,Appointment Scheduled,30/11/2024
+O000105,Presentation Scheduled,24/12/2024
+O000105,Decision Maker Bought-In,09/01/2025
+O000105,Contract Sent,27/01/2025
+O000105,Closed Won,06/04/2025
+O000106,Appointment Scheduled,04/12/2024
+O000106,Qualified To Buy,27/12/2024
+O000106,Presentation Scheduled,12/01/2025
+O000106,Decision Maker Bought-In,23/01/2025
+O000106,Closed Lost,12/02/2025
+O000107,Appointment Scheduled,25/12/2024
+O000107,Closed Lost,28/02/2025
+O000108,Appointment Scheduled,07/01/2025
+O000108,Qualified To Buy,29/01/2025
+O000108,Presentation Scheduled,25/02/2025
+O000108,Closed Lost,11/03/2025
+O000109,Appointment Scheduled,09/01/2025
+O000109,Closed Lost,05/03/2025
+O000110,Appointment Scheduled,13/01/2025
+O000110,Qualified To Buy,21/02/2025
+O000110,Presentation Scheduled,12/03/2025
+O000110,Decision Maker Bought-In,10/04/2025
+O000110,Closed Lost,03/05/2025
+O000111,Appointment Scheduled,31/01/2025
+O000111,Qualified To Buy,30/03/2025
+O000111,Closed Lost,24/05/2025
+O000112,Appointment Scheduled,31/01/2025
+O000112,Qualified To Buy,25/02/2025
+O000112,Presentation Scheduled,17/03/2025
+O000112,Decision Maker Bought-In,04/04/2025
+O000112,Contract Sent,28/04/2025
+O000112,Closed Lost,28/05/2025
+O000113,Appointment Scheduled,15/02/2025
+O000113,Qualified To Buy,01/03/2025
+O000113,Presentation Scheduled,10/03/2025
+O000113,Closed Lost,22/03/2025
+O000114,Appointment Scheduled,19/02/2025
+O000114,Qualified To Buy,02/04/2025
+O000114,Presentation Scheduled,29/04/2025
+O000114,Decision Maker Bought-In,31/05/2025
+O000114,Contract Sent,28/06/2025
+O000114,Closed Won,04/08/2025
+O000115,Appointment Scheduled,22/02/2025
+O000115,Qualified To Buy,18/03/2025
+O000115,Presentation Scheduled,04/05/2025
+O000115,Closed Lost,14/06/2025
+O000116,Appointment Scheduled,28/02/2025
+O000116,Qualified To Buy,25/05/2025
+O000116,Closed Lost,19/07/2025
+O000117,Appointment Scheduled,28/02/2025
+O000117,Qualified To Buy,21/03/2025
+O000117,Presentation Scheduled,08/04/2025
+O000117,Decision Maker Bought-In,07/05/2025
+O000117,Contract Sent,31/05/2025
+O000117,Closed Won,05/07/2025
+O000118,Appointment Scheduled,02/03/2025
+O000118,Qualified To Buy,24/03/2025
+O000118,Presentation Scheduled,08/04/2025
+O000118,Decision Maker Bought-In,21/04/2025
+O000118,Contract Sent,08/05/2025
+O000118,Closed Won,25/05/2025
+O000119,Appointment Scheduled,11/03/2025
+O000119,Qualified To Buy,24/03/2025
+O000119,Presentation Scheduled,11/04/2025
+O000119,Decision Maker Bought-In,05/05/2025
+O000119,Contract Sent,29/05/2025
+O000119,Closed Won,16/06/2025
+O000120,Appointment Scheduled,12/03/2025
+O000120,Qualified To Buy,19/03/2025
+O000120,Presentation Scheduled,25/03/2025
+O000120,Decision Maker Bought-In,05/04/2025
+O000120,Closed Lost,12/04/2025
+O000121,Appointment Scheduled,13/03/2025
+O000121,Qualified To Buy,11/04/2025
+O000121,Presentation Scheduled,26/04/2025
+O000121,Decision Maker Bought-In,11/05/2025
+O000121,Contract Sent,06/06/2025
+O000121,Closed Won,20/06/2025
+O000122,Appointment Scheduled,26/03/2025
+O000122,Qualified To Buy,19/04/2025
+O000122,Presentation Scheduled,19/05/2025
+O000122,Decision Maker Bought-In,15/06/2025
+O000122,Contract Sent,17/07/2025
+O000122,Closed Lost,06/08/2025
+O000123,Appointment Scheduled,29/03/2025
+O000123,Closed Lost,14/09/2025
+O000124,Appointment Scheduled,21/04/2025
+O000124,Qualified To Buy,13/05/2025
+O000124,Closed Lost,04/06/2025
+O000125,Appointment Scheduled,22/04/2025
+O000125,Qualified To Buy,07/05/2025
+O000125,Presentation Scheduled,26/05/2025
+O000125,Decision Maker Bought-In,08/06/2025
+O000125,Contract Sent,24/06/2025
+O000125,Closed Won,11/07/2025
+O000126,Appointment Scheduled,04/05/2025
+O000126,Qualified To Buy,01/06/2025
+O000126,Presentation Scheduled,02/07/2025
+O000126,Qualified To Buy,08/08/2025
+O000126,Presentation Scheduled,30/08/2025
+O000126,Decision Maker Bought-In,11/10/2025
+O000126,Contract Sent,04/11/2025
+O000126,Closed Won,26/11/2025
+O000127,Appointment Scheduled,11/05/2025
+O000127,Qualified To Buy,09/11/2025
+O000127,Closed Lost,04/06/2026
+O000128,Appointment Scheduled,02/06/2025
+O000128,Qualified To Buy,10/06/2025
+O000128,Presentation Scheduled,18/06/2025
+O000128,Closed Lost,25/06/2025
+O000129,Appointment Scheduled,07/06/2025
+O000129,Qualified To Buy,16/07/2025
+O000129,Presentation Scheduled,28/09/2025
+O000129,Closed Lost,19/12/2025
+O000130,Appointment Scheduled,11/07/2025
+O000130,Qualified To Buy,16/08/2025
+O000130,Presentation Scheduled,11/09/2025
+O000130,Decision Maker Bought-In,05/11/2025
+O000130,Contract Sent,17/12/2025
+O000130,Closed Won,26/01/2026
+O000131,Appointment Scheduled,21/07/2025
+O000131,Qualified To Buy,02/12/2025
+O000131,Closed Lost,01/08/2026
+O000132,Appointment Scheduled,25/07/2025
+O000132,Qualified To Buy,04/10/2025
+O000132,Presentation Scheduled,10/01/2026
+O000132,Closed Lost,23/05/2026
+O000133,Appointment Scheduled,25/08/2025
+O000133,Qualified To Buy,16/09/2025
+O000133,Presentation Scheduled,18/10/2025
+O000133,Decision Maker Bought-In,11/11/2025
+O000133,Contract Sent,02/12/2025
+O000133,Closed Won,04/01/2026
+O000134,Appointment Scheduled,30/08/2025
+O000134,Qualified To Buy,07/10/2025
+O000134,Decision Maker Bought-In,25/12/2025
+O000134,Contract Sent,01/02/2026
+O000134,Closed Won,21/03/2026
+O000135,Appointment Scheduled,06/09/2025
+O000135,Qualified To Buy,29/09/2025
+O000135,Presentation Scheduled,21/10/2025
+O000135,Decision Maker Bought-In,17/11/2025
+O000135,Closed Lost,08/12/2025
+O000136,Appointment Scheduled,07/09/2025
+O000136,Qualified To Buy,26/10/2025
+O000136,Closed Lost,28/12/2025
+O000137,Appointment Scheduled,17/09/2025
+O000137,Qualified To Buy,06/12/2025
+O000137,Presentation Scheduled,24/01/2026
+O000137,Decision Maker Bought-In,26/03/2026
+O000137,Contract Sent,15/06/2026
+O000137,Closed Won,31/08/2026
+O000138,Appointment Scheduled,05/10/2025
+O000138,Qualified To Buy,02/11/2025
+O000138,Presentation Scheduled,25/12/2025
+O000138,Decision Maker Bought-In,10/02/2026
+O000138,Contract Sent,18/03/2026
+O000138,Closed Won,19/03/2026
+O000139,Appointment Scheduled,12/10/2025
+O000139,Qualified To Buy,25/11/2025
+O000139,Presentation Scheduled,31/12/2025
+O000139,Decision Maker Bought-In,07/02/2026
+O000139,Contract Sent,23/03/2026
+O000139,Closed Lost,21/04/2026
+O000140,Appointment Scheduled,17/10/2025
+O000140,Qualified To Buy,18/11/2025
+O000140,Presentation Scheduled,07/12/2025
+O000140,Decision Maker Bought-In,31/12/2025
+O000140,Contract Sent,14/01/2026
+O000140,Closed Won,31/01/2026
+O000141,Appointment Scheduled,24/10/2025
+O000141,Closed Lost,09/11/2026
+O000142,Appointment Scheduled,02/11/2025
+O000142,Qualified To Buy,12/11/2025
+O000142,Presentation Scheduled,21/11/2025
+O000142,Decision Maker Bought-In,30/11/2025
+O000142,Contract Sent,17/12/2025
+O000142,Closed Won,03/01/2026
+O000143,Appointment Scheduled,16/11/2025
+O000143,Qualified To Buy,11/01/2026
+O000143,Presentation Scheduled,18/03/2026
+O000143,Decision Maker Bought-In,19/05/2026
+O000143,Contract Sent,27/07/2026
+O000143,Closed Won,22/09/2026
+O000144,Appointment Scheduled,30/11/2025
+O000144,Qualified To Buy,09/12/2025
+O000144,Presentation Scheduled,22/12/2025
+O000144,Closed Lost,05/01/2026
+O000145,Appointment Scheduled,30/11/2025
+O000145,Qualified To Buy,10/12/2025
+O000145,Presentation Scheduled,18/12/2025
+O000145,Decision Maker Bought-In,25/12/2025
+O000145,Contract Sent,04/01/2026
+O000145,Closed Won,12/01/2026
+O000146,Appointment Scheduled,30/11/2025
+O000146,Qualified To Buy,10/12/2025
+O000146,Presentation Scheduled,18/12/2025
+O000146,Decision Maker Bought-In,27/12/2025
+O000146,Contract Sent,09/01/2026
+O000146,Closed Won,15/01/2026
+O000147,Appointment Scheduled,09/12/2025
+O000147,Qualified To Buy,15/01/2026
+O000147,Presentation Scheduled,08/02/2026
+O000147,Closed Lost,24/03/2026
+O000148,Appointment Scheduled,09/01/2026
+O000148,Qualified To Buy,20/02/2026
+O000148,Presentation Scheduled,23/04/2026
+O000148,Decision Maker Bought-In,16/06/2026
+O000148,Closed Lost,15/08/2026
+O000149,Appointment Scheduled,28/01/2026
+O000149,Qualified To Buy,07/03/2026
+O000149,Closed Lost,29/03/2026
+O000150,Appointment Scheduled,03/02/2026
+O000150,Qualified To Buy,25/05/2026
+O000150,Closed Lost,23/09/2026
+O000151,Appointment Scheduled,15/02/2026
+O000151,Qualified To Buy,18/04/2026
+O000151,Presentation Scheduled,02/06/2026
+O000151,Closed Lost,18/07/2026
+O000152,Appointment Scheduled,17/02/2026
+O000152,Closed Lost,06/05/2026
+O000153,Appointment Scheduled,01/03/2026
+O000153,Qualified To Buy,28/03/2026
+O000153,Presentation Scheduled,28/04/2026
+O000153,Decision Maker Bought-In,28/05/2026
+O000153,Contract Sent,28/06/2026
+O000153,Closed Lost,31/07/2026
+O000154,Appointment Scheduled,02/03/2026
+O000154,Qualified To Buy,15/03/2026
+O000154,Presentation Scheduled,08/04/2026
+O000154,Decision Maker Bought-In,26/04/2026
+O000154,Contract Sent,05/05/2026
+O000154,Decision Maker Bought-In,10/05/2026
+O000154,Contract Sent,15/05/2026
+O000154,Closed Won,31/05/2026
+O000155,Appointment Scheduled,12/03/2026
+O000155,Qualified To Buy,28/04/2026
+O000155,Presentation Scheduled,08/06/2026
+O000155,Decision Maker Bought-In,11/07/2026
+O000155,Closed Lost,01/09/2026
+O000156,Appointment Scheduled,13/03/2026
+O000156,Qualified To Buy,07/04/2026
+O000156,Presentation Scheduled,29/04/2026
+O000156,Decision Maker Bought-In,10/05/2026
+O000156,Contract Sent,24/05/2026
+O000156,Closed Won,09/06/2026
+O000157,Appointment Scheduled,01/04/2026
+O000157,Qualified To Buy,13/04/2026
+O000157,Presentation Scheduled,25/04/2026
+O000157,Decision Maker Bought-In,02/05/2026
+O000157,Contract Sent,10/05/2026
+O000157,Closed Won,23/05/2026
+O000158,Appointment Scheduled,01/04/2026
+O000158,Qualified To Buy,14/04/2026
+O000158,Presentation Scheduled,25/04/2026
+O000158,Decision Maker Bought-In,02/05/2026
+O000158,Contract Sent,08/05/2026
+O000158,Closed Won,22/05/2026
+O000159,Appointment Scheduled,04/04/2026
+O000159,Qualified To Buy,27/05/2026
+O000159,Closed Lost,17/07/2026
+O000160,Appointment Scheduled,05/04/2026
+O000160,Qualified To Buy,21/06/2026
+O000160,Presentation Scheduled,07/09/2026
+O000160,Decision Maker Bought-In,24/11/2026
+O000161,Appointment Scheduled,05/04/2026
+O000161,Qualified To Buy,12/04/2026
+O000161,Presentation Scheduled,22/04/2026
+O000161,Decision Maker Bought-In,02/05/2026
+O000161,Contract Sent,10/05/2026
+O000161,Closed Won,15/05/2026
+O000162,Appointment Scheduled,11/04/2026
+O000162,Qualified To Buy,20/09/2026
+O000163,Appointment Scheduled,21/04/2026
+O000163,Qualified To Buy,24/05/2026
+O000163,Presentation Scheduled,21/07/2026
+O000163,Decision Maker Bought-In,08/09/2026
+O000163,Contract Sent,26/10/2026
+O000164,Appointment Scheduled,21/04/2026
+O000164,Qualified To Buy,10/06/2026
+O000164,Presentation Scheduled,22/07/2026
+O000164,Decision Maker Bought-In,06/09/2026
+O000164,Closed Lost,16/10/2026
+O000165,Appointment Scheduled,07/05/2026
+O000165,Qualified To Buy,18/08/2026
+O000165,Closed Lost,21/11/2026
+O000166,Appointment Scheduled,17/05/2026
+O000166,Qualified To Buy,29/09/2026
+O000167,Appointment Scheduled,25/05/2026
+O000167,Qualified To Buy,07/06/2026
+O000167,Presentation Scheduled,26/06/2026
+O000167,Decision Maker Bought-In,07/07/2026
+O000167,Closed Lost,17/07/2026
+O000168,Appointment Scheduled,28/05/2026
+O000168,Qualified To Buy,14/07/2026
+O000168,Presentation Scheduled,22/09/2026
+O000169,Appointment Scheduled,02/06/2026
+O000169,Qualified To Buy,22/06/2026
+O000169,Presentation Scheduled,09/07/2026
+O000169,Decision Maker Bought-In,28/07/2026
+O000169,Contract Sent,16/08/2026
+O000169,Closed Lost,28/08/2026
+O000170,Appointment Scheduled,02/06/2026
+O000170,Qualified To Buy,08/06/2026
+O000170,Presentation Scheduled,21/06/2026
+O000170,Decision Maker Bought-In,03/07/2026
+O000170,Contract Sent,17/07/2026
+O000170,Closed Won,29/07/2026
+O000171,Appointment Scheduled,11/06/2026
+O000171,Closed Lost,23/09/2026
+O000172,Appointment Scheduled,23/06/2026
+O000172,Qualified To Buy,18/07/2026
+O000172,Presentation Scheduled,15/08/2026
+O000172,Decision Maker Bought-In,03/09/2026
+O000172,Contract Sent,29/09/2026
+O000172,Closed Won,28/10/2026
+O000173,Appointment Scheduled,23/06/2026
+O000173,Qualified To Buy,05/08/2026
+O000173,Presentation Scheduled,21/09/2026
+O000173,Closed Lost,01/11/2026
+O000174,Appointment Scheduled,01/07/2026
+O000174,Qualified To Buy,10/08/2026
+O000174,Presentation Scheduled,16/09/2026
+O000174,Closed Lost,15/11/2026
+O000175,Appointment Scheduled,02/07/2026
+O000175,Qualified To Buy,18/07/2026
+O000175,Presentation Scheduled,08/08/2026
+O000175,Decision Maker Bought-In,26/08/2026
+O000175,Contract Sent,16/09/2026
+O000175,Closed Won,04/10/2026
+O000176,Appointment Scheduled,22/07/2026
+O000176,Qualified To Buy,03/08/2026
+O000176,Presentation Scheduled,19/08/2026
+O000176,Decision Maker Bought-In,05/09/2026
+O000176,Closed Lost,21/09/2026
+O000177,Appointment Scheduled,23/07/2026
+O000177,Qualified To Buy,16/08/2026
+O000177,Presentation Scheduled,04/09/2026
+O000177,Decision Maker Bought-In,11/10/2026
+O000177,Contract Sent,07/11/2026
+O000177,Closed Won,26/11/2026
+O000178,Appointment Scheduled,27/07/2026
+O000178,Qualified To Buy,08/08/2026
+O000178,Presentation Scheduled,23/08/2026
+O000178,Decision Maker Bought-In,02/09/2026
+O000178,Closed Lost,12/09/2026
+O000179,Appointment Scheduled,11/08/2026
+O000179,Qualified To Buy,29/08/2026
+O000179,Presentation Scheduled,17/09/2026
+O000179,Decision Maker Bought-In,08/10/2026
+O000179,Contract Sent,19/10/2026
+O000179,Closed Lost,02/11/2026
+O000180,Appointment Scheduled,14/08/2026
+O000180,Qualified To Buy,08/10/2026
+O000180,Closed Lost,16/11/2026
+O000181,Appointment Scheduled,31/08/2026
+O000181,Qualified To Buy,18/09/2026
+O000181,Presentation Scheduled,02/10/2026
+O000181,Decision Maker Bought-In,23/10/2026
+O000181,Contract Sent,09/11/2026
+O000182,Appointment Scheduled,01/09/2026
+O000182,Qualified To Buy,15/09/2026
+O000182,Presentation Scheduled,28/09/2026
+O000182,Decision Maker Bought-In,06/10/2026
+O000182,Contract Sent,18/10/2026
+O000182,Closed Won,31/10/2026
+O000183,Appointment Scheduled,15/09/2026
+O000183,Qualified To Buy,16/10/2026
+O000183,Presentation Scheduled,28/11/2026
+O000184,Appointment Scheduled,19/09/2026
+O000184,Qualified To Buy,28/09/2026
+O000184,Presentation Scheduled,03/10/2026
+O000184,Decision Maker Bought-In,08/10/2026
+O000184,Contract Sent,14/10/2026
+O000184,Closed Lost,24/10/2026
+O000185,Appointment Scheduled,30/09/2026
+O000185,Qualified To Buy,18/11/2026
+O000186,Appointment Scheduled,30/09/2026
+O000186,Qualified To Buy,27/11/2026
+O000187,Appointment Scheduled,02/10/2026
+O000187,Qualified To Buy,16/10/2026
+O000187,Presentation Scheduled,24/10/2026
+O000187,Decision Maker Bought-In,01/11/2026
+O000187,Contract Sent,16/11/2026
+O000188,Appointment Scheduled,05/10/2026
+O000189,Appointment Scheduled,08/10/2026
+O000190,Appointment Scheduled,17/10/2026
+O000191,Appointment Scheduled,24/10/2026
+O000191,Qualified To Buy,12/11/2026
+O000192,Appointment Scheduled,02/11/2026
+O000192,Qualified To Buy,07/11/2026
+O000192,Presentation Scheduled,11/11/2026
+O000192,Decision Maker Bought-In,17/11/2026
+O000192,Contract Sent,21/11/2026
+O000192,Closed Won,28/11/2026
+O000193,Appointment Scheduled,06/09/2026
+O000193,Qualified To Buy,11/09/2026
+O000194,Appointment Scheduled,02/11/2026
+O000195,Appointment Scheduled,07/09/2026
+O000195,Qualified To Buy,11/09/2026
+O000195,Presentation Scheduled,15/09/2026
+O000195,Decision Maker Bought-In,19/09/2026
+O000195,Contract Sent,24/09/2026
+O000196,Appointment Scheduled,09/11/2026
+O000197,Appointment Scheduled,22/11/2026
+O000198,Appointment Scheduled,30/11/2026
+O000199,Appointment Scheduled,30/11/2026
+O000200,Appointment Scheduled,14/11/2026

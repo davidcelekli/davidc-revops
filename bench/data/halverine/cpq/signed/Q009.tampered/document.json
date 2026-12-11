@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Maebalt GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hana Draeltpria",
+      "email": "hana.draeltpria@maebalt.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Quin Jeiri",
+      "email": "quin.jeiri@halverine.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "4608d9327a27cf9b0824fcae50d29c250aeeb228f3470b4bd509d69516c4a78e",
+    "document.html": "a6fafb152d285b4b51388ebb3422b914b50caca2a26668383c17b9de83198b55",
+    "document.pdf": "174808c9f92626256f2e040e7c643ba53608a22a63c1a6f0dd2c6e552535f754"
+  },
+  "replaced_characters": []
+}

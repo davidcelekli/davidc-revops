@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Renridge",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Vero Truzo",
+      "email": "vero.truzo@renridge.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dorin Wugeiss",
+      "email": "dorin.wugeiss@parrowind.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "55110e8c9b11f07735e143e7abe8a6b58dee4ee6bdcd998e2dcf1d2d95fe7dab",
+    "document.html": "9956d247334b5d4f08cd7cf02129e5a2e23978e6b457eb44506d1b86eb3044a5",
+    "document.pdf": "c11f82c25feb238e3146b2d5704cca140f49e541aaf9b38e8152c8d74319129c"
+  },
+  "replaced_characters": []
+}

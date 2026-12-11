@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Steinae GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Calla Civla",
+      "email": "calla.civla@steinae.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Una Duszae",
+      "email": "una.duszae@elmbriar.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "dabd9a407e0e92ea2570d83f571eae9140f100a4202a67a5c95529d5eec36ab4",
+    "document.html": "ce70ac286b3986a40741d948963669a48b5ade286baf33d308f086eb47fab13b",
+    "document.pdf": "ff3c56048d64666a17234369a1ae140bc34ffb94b2182afe13d39e9cd4c5d7d0"
+  },
+  "replaced_characters": []
+}

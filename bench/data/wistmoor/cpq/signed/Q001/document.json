@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Pridreil Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fenn Tathdeind",
+      "email": "fenn.tathdeind@pridreil.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Yves Romhaeth",
+      "email": "yves.romhaeth@wistmoor.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "7322383cae14cd50deadd99c43dff4f6fc4f73100993fcead6d9b5c16970e408",
+    "document.html": "8069493927860527d64c5c25376636d610f1af9a1418a3c08eb911e43b3ada69",
+    "document.pdf": "33cb05ca7bfba68a6bea72630e1ee3ddff201d618acfa10491ebc95e8398687b"
+  },
+  "replaced_characters": []
+}

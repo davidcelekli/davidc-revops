@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Fouqui plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fia Veissdas",
+      "email": "fia.veissdas@fouqui.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Una Tyshuss",
+      "email": "una.tyshuss@vantorel.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "32dd74cd1239c4814acb471415a784602b3938d2cf07c8970303091538d30226",
+    "document.html": "f2f3a08b2e0c75a395587ae8d413994e6f9bc895e2c0470bc77451e16220ae70",
+    "document.pdf": "4b4838792cd7deefeee69aeeb2a3e798528627390d47e7e399b9fb7d2580ff9e"
+  },
+  "replaced_characters": []
+}

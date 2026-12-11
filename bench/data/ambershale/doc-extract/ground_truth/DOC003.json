@@ -1,0 +1,77 @@
+{
+  "account_id": "A00100",
+  "contract_id": "K000199",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC003",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 247869.77
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Baelcraft AG"
+    },
+    "discount": {
+      "page": 1,
+      "value": 22.1
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2026-12-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 318189.69
+    },
+    "net_price": {
+      "page": 1,
+      "value": 247869.77
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 30
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2026-01-21"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Annual upfront"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 3
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-01-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 247869.77
+    }
+  },
+  "file": "documents/DOC003.html",
+  "format": "html",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "renewal_date"
+  ],
+  "title": "Order Form - Baelcraft AG"
+}

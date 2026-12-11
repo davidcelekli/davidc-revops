@@ -1,0 +1,71 @@
+{
+  "account_id": "A00406",
+  "contract_id": "K000859",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 1432203.28
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Piline Ltd"
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2028-04-30"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 1432203.28
+    },
+    "net_price": {
+      "page": 1,
+      "value": 1432203.28
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2025-04-09"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 45"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2025-05-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 36
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 4296609.84
+    }
+  },
+  "file": "documents/DOC004.docx",
+  "format": "docx",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "discount",
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Piline Ltd"
+}

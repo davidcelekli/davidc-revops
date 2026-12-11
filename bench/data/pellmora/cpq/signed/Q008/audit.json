@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PELL-Q008",
+      "quote_sha256": "717bcc95890eac8ac90e24b1aeda2dba3e6681179e8ef951a70a7243f48df68d",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Vale Jagreis",
+          "email": "vale.jagreis@wojou.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Jory Berkcuv",
+          "email": "jory.berkcuv@pellmora.example"
+        }
+      ],
+      "document_sha256": "d1ad74b3c150dbdef38099b36292db0c2151a104957eb3529629000c7483b0ee",
+      "manifest_sha256": "46636bc7a929ac5defc3a34171b820e0758f029b0969f98d60fb0f7e8078c685",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "de07948e2ddd198d881dca88b2643a0e6edd0031ceb99ee78ae4b9a79eba0b84"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Vale Jagreis",
+      "email": "vale.jagreis@wojou.example",
+      "signature_text": "Vale Jagreis",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d1ad74b3c150dbdef38099b36292db0c2151a104957eb3529629000c7483b0ee",
+      "manifest_sha256": "46636bc7a929ac5defc3a34171b820e0758f029b0969f98d60fb0f7e8078c685",
+      "prev_hash": "de07948e2ddd198d881dca88b2643a0e6edd0031ceb99ee78ae4b9a79eba0b84",
+      "hash": "c0a9e715098e8e01af8a6deb8a29597fc37dbde694b195102eef521bca42048d"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Jory Berkcuv",
+      "email": "jory.berkcuv@pellmora.example",
+      "signature_text": "Jory Berkcuv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d1ad74b3c150dbdef38099b36292db0c2151a104957eb3529629000c7483b0ee",
+      "manifest_sha256": "46636bc7a929ac5defc3a34171b820e0758f029b0969f98d60fb0f7e8078c685",
+      "prev_hash": "c0a9e715098e8e01af8a6deb8a29597fc37dbde694b195102eef521bca42048d",
+      "hash": "7d75674d53ac3030e9a9f5cddec72da91d47fa0c2d906513b0d50c6af7fab4dd"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d1ad74b3c150dbdef38099b36292db0c2151a104957eb3529629000c7483b0ee",
+      "manifest_sha256": "46636bc7a929ac5defc3a34171b820e0758f029b0969f98d60fb0f7e8078c685",
+      "prev_hash": "7d75674d53ac3030e9a9f5cddec72da91d47fa0c2d906513b0d50c6af7fab4dd",
+      "hash": "2073e6df138f18ae1b700571f87f9689940a878cd577d9f6ac8f7ec1ec69ccd1"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "2adae1c40f94ec760dc0f83845c62db2a618b861d6e0a1e07e59880ce506f6c0",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d1ad74b3c150dbdef38099b36292db0c2151a104957eb3529629000c7483b0ee",
+      "manifest_sha256": "46636bc7a929ac5defc3a34171b820e0758f029b0969f98d60fb0f7e8078c685",
+      "prev_hash": "2073e6df138f18ae1b700571f87f9689940a878cd577d9f6ac8f7ec1ec69ccd1",
+      "hash": "3656a18b832568b4ae61ccdb23aa8451e1c1f59d4e751a8db7ebc654aba3c3be"
+    }
+  ]
+}

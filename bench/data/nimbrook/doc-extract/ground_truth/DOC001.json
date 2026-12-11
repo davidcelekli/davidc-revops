@@ -1,0 +1,77 @@
+{
+  "account_id": "A00093",
+  "contract_id": "K000546",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC001",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 223012.8
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Greinhub"
+    },
+    "discount": {
+      "page": 1,
+      "value": 18.4
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-04-30"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 273300.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 223012.8
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2026-04-20"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Annual upfront"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 7
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-05-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 223012.8
+    }
+  },
+  "file": "documents/DOC001.pdf",
+  "format": "pdf",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "renewal_date"
+  ],
+  "title": "Order Form - Greinhub"
+}

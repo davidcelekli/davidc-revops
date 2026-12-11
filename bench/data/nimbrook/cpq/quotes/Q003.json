@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "77 Example Road",
+    "billing_contact": "Rook Reifus",
+    "billing_email": "ap@ryrford.example",
+    "company_number": "CN-42976",
+    "name": "Ryrford",
+    "phone": "555-0122",
+    "po_number": "PO-5225",
+    "registered_address": "35 Example Road",
+    "tax_id": "EX-TAX-833753"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "29",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Ryrford",
+  "signatories": [
+    {
+      "email": "rook.reifus@ryrford.example",
+      "name": "Rook Reifus",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "xan.saendbroum@nimbrook.example",
+      "name": "Xan Saendbroum",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Ryrford only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NIMB-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Nimbrook Inc.",
+    "seller_name": "Nimbrook",
+    "use_case": "Analytics for Ryrford"
+  }
+}

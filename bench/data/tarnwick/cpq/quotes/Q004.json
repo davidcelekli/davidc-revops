@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "13 Example Road",
+    "billing_contact": "Odo Fiaskfaer",
+    "billing_email": "ap@grovgrove.example",
+    "company_number": "CN-40680",
+    "name": "Grovgrove",
+    "phone": "555-0164",
+    "po_number": "PO-2776",
+    "registered_address": "36 Example Road",
+    "tax_id": "EX-TAX-291417"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "17",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Grovgrove",
+  "signatories": [
+    {
+      "email": "odo.fiaskfaer@grovgrove.example",
+      "name": "Odo Fiaskfaer",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "otto.thaemcy@tarnwick.example",
+      "name": "Otto Thaemcy",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Grovgrove only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TARN-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tarnwick Inc.",
+    "seller_name": "Tarnwick",
+    "use_case": "Reporting for Grovgrove"
+  }
+}

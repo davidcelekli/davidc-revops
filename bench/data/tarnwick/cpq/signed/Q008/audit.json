@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TARN-Q008",
+      "quote_sha256": "71185df88ba77e1650b459361e6d68204355f8e8158b74447169e0263499e94f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Tamsin Teheil",
+          "email": "tamsin.teheil@kygrove.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Esmé Wedir",
+          "email": "esme.wedir@tarnwick.example"
+        }
+      ],
+      "document_sha256": "a19fcbe9935a0c26154f91a849bb8b727cbdc26bdc1666f36f1ef802ed6bc25c",
+      "manifest_sha256": "0808ae034553dd45ef4ad839563c4a0295a64041dc2c80336cb7cd96f978c2f6",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "20731794a7df4267b90c5758553d7c0c293c1334f73526b49ce7737e539ec57b"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Tamsin Teheil",
+      "email": "tamsin.teheil@kygrove.example",
+      "signature_text": "Tamsin Teheil",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "a19fcbe9935a0c26154f91a849bb8b727cbdc26bdc1666f36f1ef802ed6bc25c",
+      "manifest_sha256": "0808ae034553dd45ef4ad839563c4a0295a64041dc2c80336cb7cd96f978c2f6",
+      "prev_hash": "20731794a7df4267b90c5758553d7c0c293c1334f73526b49ce7737e539ec57b",
+      "hash": "20bb0398330d2c55cb3afa3de3dfcfc933f7602549e6f9e6cf4f1aad0b43b30d"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Esmé Wedir",
+      "email": "esme.wedir@tarnwick.example",
+      "signature_text": "Esmé Wedir",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a19fcbe9935a0c26154f91a849bb8b727cbdc26bdc1666f36f1ef802ed6bc25c",
+      "manifest_sha256": "0808ae034553dd45ef4ad839563c4a0295a64041dc2c80336cb7cd96f978c2f6",
+      "prev_hash": "20bb0398330d2c55cb3afa3de3dfcfc933f7602549e6f9e6cf4f1aad0b43b30d",
+      "hash": "1339a9a06d8c216864dee7de701e87e848c50a6532692b95d552e509b3195963"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a19fcbe9935a0c26154f91a849bb8b727cbdc26bdc1666f36f1ef802ed6bc25c",
+      "manifest_sha256": "0808ae034553dd45ef4ad839563c4a0295a64041dc2c80336cb7cd96f978c2f6",
+      "prev_hash": "1339a9a06d8c216864dee7de701e87e848c50a6532692b95d552e509b3195963",
+      "hash": "4d73092ec06c8fc3a97174dad7bab477a5181c9c5c103f7aae5e4f8869c6a3e1"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "182ae66a8cd13bd2c257cfc787794a7d08e15341d23083c4f3ad946643d05618",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a19fcbe9935a0c26154f91a849bb8b727cbdc26bdc1666f36f1ef802ed6bc25c",
+      "manifest_sha256": "0808ae034553dd45ef4ad839563c4a0295a64041dc2c80336cb7cd96f978c2f6",
+      "prev_hash": "4d73092ec06c8fc3a97174dad7bab477a5181c9c5c103f7aae5e4f8869c6a3e1",
+      "hash": "15e9368ea0af932881d8cd7e285cb64cd04a0ad896ffb6fee70483cc02f6a984"
+    }
+  ]
+}

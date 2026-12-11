@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-OSTR-Q008",
+      "quote_sha256": "51cd52a4944dee125f5f0bf844a5d10d1168e08d644c86e028f212c61fd9b53b",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hana Toskgeim",
+          "email": "hana.toskgeim@zougolt.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Téo Braththom",
+          "email": "teo.braththom@ostravane.example"
+        }
+      ],
+      "document_sha256": "f4573b3dd30ec2865f66cb75abe50d0b596d58101ea80c404f2cfcb994197902",
+      "manifest_sha256": "f98a2a8854b5e85f974a4e573f0b5f3c95c09005cc3355b195fbdb5d3066a404",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "5cd35904911b2a1f37bb4afc9a1eda652cc879aef5b920c92e4b4e06dee57701"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hana Toskgeim",
+      "email": "hana.toskgeim@zougolt.example",
+      "signature_text": "Hana Toskgeim",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "f4573b3dd30ec2865f66cb75abe50d0b596d58101ea80c404f2cfcb994197902",
+      "manifest_sha256": "f98a2a8854b5e85f974a4e573f0b5f3c95c09005cc3355b195fbdb5d3066a404",
+      "prev_hash": "5cd35904911b2a1f37bb4afc9a1eda652cc879aef5b920c92e4b4e06dee57701",
+      "hash": "19518e20c732f40db350d60e0f203df1c6f687dc877d62301490fe180382c2f8"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Téo Braththom",
+      "email": "teo.braththom@ostravane.example",
+      "signature_text": "Téo Braththom",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f4573b3dd30ec2865f66cb75abe50d0b596d58101ea80c404f2cfcb994197902",
+      "manifest_sha256": "f98a2a8854b5e85f974a4e573f0b5f3c95c09005cc3355b195fbdb5d3066a404",
+      "prev_hash": "19518e20c732f40db350d60e0f203df1c6f687dc877d62301490fe180382c2f8",
+      "hash": "6d7cd5b7149dc59d1fbe93a5f9956b2322bf0e58d55071100a1952133e79199a"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f4573b3dd30ec2865f66cb75abe50d0b596d58101ea80c404f2cfcb994197902",
+      "manifest_sha256": "f98a2a8854b5e85f974a4e573f0b5f3c95c09005cc3355b195fbdb5d3066a404",
+      "prev_hash": "6d7cd5b7149dc59d1fbe93a5f9956b2322bf0e58d55071100a1952133e79199a",
+      "hash": "d613264a943941e0c8ccbe426ef4be16f992f7f8d020a3e08f54af90fff635ce"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7b0ee4292be520890b4f61523a66015e8c274efdf520861900be541ca97791de",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f4573b3dd30ec2865f66cb75abe50d0b596d58101ea80c404f2cfcb994197902",
+      "manifest_sha256": "f98a2a8854b5e85f974a4e573f0b5f3c95c09005cc3355b195fbdb5d3066a404",
+      "prev_hash": "d613264a943941e0c8ccbe426ef4be16f992f7f8d020a3e08f54af90fff635ce",
+      "hash": "b4c380ebaf939cb2711a47876f41b430421d67090ad936266c5f2b9f97a93470"
+    }
+  ]
+}

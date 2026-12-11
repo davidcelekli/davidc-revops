@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Ceirlysk",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Keld Nouzei",
+      "email": "keld.nouzei@ceirlysk.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hale Nymhe",
+      "email": "hale.nymhe@parrowind.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "9c118e865a779dbfe3b91f95d210166b1b0805e9475dae26b7bc131df30ac014",
+    "document.html": "2284da5705b2bf590ecda10a1683e1dcabc822b7eb9a4527f46bb69880077983",
+    "document.pdf": "64552ae55dc0b2736db929ca04f70063eeca4f69bc5b09bc17ed3f382944d8b2"
+  },
+  "replaced_characters": []
+}

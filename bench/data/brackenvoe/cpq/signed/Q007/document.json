@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Hatra",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Rhea Soquyr",
+      "email": "rhea.soquyr@hatra.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Kit Cylarn",
+      "email": "kit.cylarn@brackenvoe.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ccb4e1720dd0425a603bb474f19ea994e7b688e2cfba45583dc072a431fa88af",
+    "document.html": "5408f62bb24b4a42aa1bb10f489bdb933908ce25f743f891c7d901f5d945cbb4",
+    "document.pdf": "d47d393102ca25c0725229d8751dad2fb4103991f147f368b9e2af208763b890"
+  },
+  "replaced_characters": []
+}

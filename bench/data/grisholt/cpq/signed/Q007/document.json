@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Vynvale Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yara Dunddry",
+      "email": "yara.dunddry@vynvale.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Fenn Broltbry",
+      "email": "fenn.broltbry@grisholt.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "979b796908a1b841f4c192bb08dbe6d16dc816f323faad225dcd87c6a302fd50",
+    "document.html": "c8803ccfb20c793b256b6fa7ae084c27fddc325014bfc47279bb8702cfba60d3",
+    "document.pdf": "80a1f58db297c905ae1c5420cf58a3ccc073f9f2ff5f839e62d33cb01b1da617"
+  },
+  "replaced_characters": []
+}

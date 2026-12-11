@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-OSTR-Q009",
+      "quote_sha256": "2296cd5accab4a77fb2de6a5e4208f14bbf249d8d18da837a0e68cc4e5daf973",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ivo Zaendkiv",
+          "email": "ivo.zaendkiv@deissdrond.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Orin Gianhia",
+          "email": "orin.gianhia@ostravane.example"
+        }
+      ],
+      "document_sha256": "23a22807b74fc7a7f5325a958e90dd277810464254a15bcd57b535df42261dcb",
+      "manifest_sha256": "3ff4daa89e364658dee2f6968f87d6a60b56d12564abe941ba6d7a72b396bbbf",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a8b7f3732ec7388de0bbd27db6c20dd61911b58dcf969dc7cd0f4d6112af1e75"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ivo Zaendkiv",
+      "email": "ivo.zaendkiv@deissdrond.example",
+      "signature_text": "Ivo Zaendkiv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "23a22807b74fc7a7f5325a958e90dd277810464254a15bcd57b535df42261dcb",
+      "manifest_sha256": "3ff4daa89e364658dee2f6968f87d6a60b56d12564abe941ba6d7a72b396bbbf",
+      "prev_hash": "a8b7f3732ec7388de0bbd27db6c20dd61911b58dcf969dc7cd0f4d6112af1e75",
+      "hash": "5d980e9f799f9c3e064a7f8b1812fe8591190544c7a071330203112939e4b6ea"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Orin Gianhia",
+      "email": "orin.gianhia@ostravane.example",
+      "signature_text": "Orin Gianhia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "23a22807b74fc7a7f5325a958e90dd277810464254a15bcd57b535df42261dcb",
+      "manifest_sha256": "3ff4daa89e364658dee2f6968f87d6a60b56d12564abe941ba6d7a72b396bbbf",
+      "prev_hash": "5d980e9f799f9c3e064a7f8b1812fe8591190544c7a071330203112939e4b6ea",
+      "hash": "1e750637f3dd29a936d17f62d01d725d592f1227142f065ef2d89a90f181bde9"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "23a22807b74fc7a7f5325a958e90dd277810464254a15bcd57b535df42261dcb",
+      "manifest_sha256": "3ff4daa89e364658dee2f6968f87d6a60b56d12564abe941ba6d7a72b396bbbf",
+      "prev_hash": "1e750637f3dd29a936d17f62d01d725d592f1227142f065ef2d89a90f181bde9",
+      "hash": "b1f8b7b4c81e089626f8de6ca37c095412d5f646b276c59ff458ce6975ba6848"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "979d277291d91d018d865a481eeacb51b49f2a4eafcb72244abf8cfb2a44eb21",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "23a22807b74fc7a7f5325a958e90dd277810464254a15bcd57b535df42261dcb",
+      "manifest_sha256": "3ff4daa89e364658dee2f6968f87d6a60b56d12564abe941ba6d7a72b396bbbf",
+      "prev_hash": "b1f8b7b4c81e089626f8de6ca37c095412d5f646b276c59ff458ce6975ba6848",
+      "hash": "4b99814a35933029791d82df2550710936f50dd1e7a482863fd894e42bc87d28"
+    }
+  ]
+}

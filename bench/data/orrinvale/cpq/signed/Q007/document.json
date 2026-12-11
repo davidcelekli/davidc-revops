@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Traethheirn",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Vero Prarksan",
+      "email": "vero.prarksan@traethheirn.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Mael Tyvveir",
+      "email": "mael.tyvveir@orrinvale.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "f61506c74a4e7234ca9cac5d84873a8a72cdb9fa56785a791009b48d67e00c6c",
+    "document.html": "0ec117913da17ed8f7d2d2bad42b5f23fd48ca3444c7957c6aba8cd99b4b6da3",
+    "document.pdf": "8edd1817c5ad08f57954b2fa107537ec3176fcca828757ed05264de1d2890da4"
+  },
+  "replaced_characters": []
+}

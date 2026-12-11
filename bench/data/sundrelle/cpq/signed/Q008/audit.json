@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SUND-Q008",
+      "quote_sha256": "013b8d626c64ae54c502620afcd431951c356412a9b178d41d5457a5e990481c",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Cass Trondshe",
+          "email": "cass.trondshe@braeskmark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wren Thaefiav",
+          "email": "wren.thaefiav@sundrelle.example"
+        }
+      ],
+      "document_sha256": "4173c78b39489347c141d14ec66dd6502b4c3f2ff9719def37bf64d6c17e9318",
+      "manifest_sha256": "310af7decaf19baa648df0b80a65b110931c0718e02f00ac8af6f9d9850db54c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "2c71cfdc7c4b42a8cd1156dc837e25ef07c8c3b97d1a2b3faf549ac6391c4cb6"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Cass Trondshe",
+      "email": "cass.trondshe@braeskmark.example",
+      "signature_text": "Cass Trondshe",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "4173c78b39489347c141d14ec66dd6502b4c3f2ff9719def37bf64d6c17e9318",
+      "manifest_sha256": "310af7decaf19baa648df0b80a65b110931c0718e02f00ac8af6f9d9850db54c",
+      "prev_hash": "2c71cfdc7c4b42a8cd1156dc837e25ef07c8c3b97d1a2b3faf549ac6391c4cb6",
+      "hash": "94d4582817e1e7f821f9f6d453711dd22e01f53afacf6646871d558437ac4993"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wren Thaefiav",
+      "email": "wren.thaefiav@sundrelle.example",
+      "signature_text": "Wren Thaefiav",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4173c78b39489347c141d14ec66dd6502b4c3f2ff9719def37bf64d6c17e9318",
+      "manifest_sha256": "310af7decaf19baa648df0b80a65b110931c0718e02f00ac8af6f9d9850db54c",
+      "prev_hash": "94d4582817e1e7f821f9f6d453711dd22e01f53afacf6646871d558437ac4993",
+      "hash": "757d450e3dc15e49dc5568dc83ff67de4dcbc079b91450eb7dc9ede40a9340fa"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4173c78b39489347c141d14ec66dd6502b4c3f2ff9719def37bf64d6c17e9318",
+      "manifest_sha256": "310af7decaf19baa648df0b80a65b110931c0718e02f00ac8af6f9d9850db54c",
+      "prev_hash": "757d450e3dc15e49dc5568dc83ff67de4dcbc079b91450eb7dc9ede40a9340fa",
+      "hash": "5b3d7f3a44589360024b1461cc26c519b90ff5d947fc726a978cba98f47aab11"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "3af9c72e7d9b8d31e700c1767270f9dc50c97c37471dcf7877109644c9349473",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4173c78b39489347c141d14ec66dd6502b4c3f2ff9719def37bf64d6c17e9318",
+      "manifest_sha256": "310af7decaf19baa648df0b80a65b110931c0718e02f00ac8af6f9d9850db54c",
+      "prev_hash": "5b3d7f3a44589360024b1461cc26c519b90ff5d947fc726a978cba98f47aab11",
+      "hash": "7f346623ab422e396376255c66a0c161b4d7e678080ccb5ef1f578db89dc4e54"
+    }
+  ]
+}

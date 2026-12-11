@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ELMB-Q001",
+      "quote_sha256": "5e7449710d3f160c92993cdc3cbbefb51dda846aa0c7b915a1326b01416db64f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Pia Leiceil",
+          "email": "pia.leiceil@juloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Yara Taemork",
+          "email": "yara.taemork@elmbriar.example"
+        }
+      ],
+      "document_sha256": "1d4c6d5adf36ad09be5ea77caedf8bdb87dfe29421bf02e67bd9f0105c563bf1",
+      "manifest_sha256": "28c88e3a84a307577842db6f14d7597b3af29813c0c987475ff2c53028ac3dff",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "7a0179eabf8e2075962391fdd0690b1ad7a6e221abb380eaeaa8b67b717a03ba"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Pia Leiceil",
+      "email": "pia.leiceil@juloft.example",
+      "signature_text": "Pia Leiceil",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "1d4c6d5adf36ad09be5ea77caedf8bdb87dfe29421bf02e67bd9f0105c563bf1",
+      "manifest_sha256": "28c88e3a84a307577842db6f14d7597b3af29813c0c987475ff2c53028ac3dff",
+      "prev_hash": "7a0179eabf8e2075962391fdd0690b1ad7a6e221abb380eaeaa8b67b717a03ba",
+      "hash": "ff150d01412cd034756b1a08d676bf1fa8d24aee2a051970ff5d6e23f2276235"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Yara Taemork",
+      "email": "yara.taemork@elmbriar.example",
+      "signature_text": "Yara Taemork",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1d4c6d5adf36ad09be5ea77caedf8bdb87dfe29421bf02e67bd9f0105c563bf1",
+      "manifest_sha256": "28c88e3a84a307577842db6f14d7597b3af29813c0c987475ff2c53028ac3dff",
+      "prev_hash": "ff150d01412cd034756b1a08d676bf1fa8d24aee2a051970ff5d6e23f2276235",
+      "hash": "2f244d581974ee9293047e101e98925dfa38c81169a9de4670f51844c0c183a1"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1d4c6d5adf36ad09be5ea77caedf8bdb87dfe29421bf02e67bd9f0105c563bf1",
+      "manifest_sha256": "28c88e3a84a307577842db6f14d7597b3af29813c0c987475ff2c53028ac3dff",
+      "prev_hash": "2f244d581974ee9293047e101e98925dfa38c81169a9de4670f51844c0c183a1",
+      "hash": "5ba0b84776c7abf6f2c190f5704d12b19fece5a182e02f298c95519d27a4c8d4"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "86a54aa6d747df8511c12b2ac9c47386d38e50017fa11f9f961f5971e56008ea",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1d4c6d5adf36ad09be5ea77caedf8bdb87dfe29421bf02e67bd9f0105c563bf1",
+      "manifest_sha256": "28c88e3a84a307577842db6f14d7597b3af29813c0c987475ff2c53028ac3dff",
+      "prev_hash": "5ba0b84776c7abf6f2c190f5704d12b19fece5a182e02f298c95519d27a4c8d4",
+      "hash": "e14094aa7682dec992996ea9b9d4110ec16179243aa8b426c6817cd1e751678a"
+    }
+  ]
+}

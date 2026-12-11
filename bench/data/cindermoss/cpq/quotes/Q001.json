@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "78 Example Road",
+    "billing_contact": "Yves Hiathca",
+    "billing_email": "ap@pidiar.example",
+    "company_number": "CN-89356",
+    "name": "Pidiar",
+    "phone": "555-0131",
+    "po_number": "PO-1242",
+    "registered_address": "49 Example Road",
+    "tax_id": "EX-TAX-334925"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "13",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Pidiar",
+  "signatories": [
+    {
+      "email": "yves.hiathca@pidiar.example",
+      "name": "Yves Hiathca",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "kit.goutith@cindermoss.example",
+      "name": "Kit Goutith",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "MX",
+    "entities_covered": "Pidiar only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CIND-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Cindermoss Inc.",
+    "seller_name": "Cindermoss",
+    "use_case": "Operations for Pidiar"
+  }
+}

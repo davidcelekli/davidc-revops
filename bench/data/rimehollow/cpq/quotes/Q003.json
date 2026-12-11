@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "40 Example Road",
+    "billing_contact": "Hollis Rarnceiv",
+    "billing_email": "ap@koworks.example",
+    "company_number": "CN-85659",
+    "name": "Koworks",
+    "phone": "555-0161",
+    "po_number": "PO-3555",
+    "registered_address": "68 Example Road",
+    "tax_id": "EX-TAX-871579"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "43",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Koworks",
+  "signatories": [
+    {
+      "email": "hollis.rarnceiv@koworks.example",
+      "name": "Hollis Rarnceiv",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "mael.quaerktrund@rimehollow.example",
+      "name": "Mael Quaerktrund",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Koworks only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-RIME-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Rimehollow Inc.",
+    "seller_name": "Rimehollow",
+    "use_case": "Compliance for Koworks"
+  }
+}

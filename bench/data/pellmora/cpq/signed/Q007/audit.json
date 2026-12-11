@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PELL-Q007",
+      "quote_sha256": "cdd89500b6a3ceb8dd15c1eb398606d293a67388d7cdb3f205c6074c6e4bce74",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Otto Teimwourn",
+          "email": "otto.teimwourn@zysktes.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ada Fialtdrynd",
+          "email": "ada.fialtdrynd@pellmora.example"
+        }
+      ],
+      "document_sha256": "cfe5b47d1e139d1df6d30b8aa77b4e7baf0392a0dc0a35ac15734a54765b075b",
+      "manifest_sha256": "f2c1538542a48c36e88f863e892e2649d3a0354209ae4e877629a483f978a825",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8d0d7ca9c88e6c0cc1f03aacb67b92d346dc5e1cb27223fb521379be1576a01d"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Otto Teimwourn",
+      "email": "otto.teimwourn@zysktes.example",
+      "signature_text": "Otto Teimwourn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "cfe5b47d1e139d1df6d30b8aa77b4e7baf0392a0dc0a35ac15734a54765b075b",
+      "manifest_sha256": "f2c1538542a48c36e88f863e892e2649d3a0354209ae4e877629a483f978a825",
+      "prev_hash": "8d0d7ca9c88e6c0cc1f03aacb67b92d346dc5e1cb27223fb521379be1576a01d",
+      "hash": "8df8c1cb2cdd5856438f6c5d9ef5392c1d9c74acfc2629925bb93eebffc97a06"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ada Fialtdrynd",
+      "email": "ada.fialtdrynd@pellmora.example",
+      "signature_text": "Ada Fialtdrynd",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cfe5b47d1e139d1df6d30b8aa77b4e7baf0392a0dc0a35ac15734a54765b075b",
+      "manifest_sha256": "f2c1538542a48c36e88f863e892e2649d3a0354209ae4e877629a483f978a825",
+      "prev_hash": "8df8c1cb2cdd5856438f6c5d9ef5392c1d9c74acfc2629925bb93eebffc97a06",
+      "hash": "32096b9cc6d8945734625d9e66943333ac673d713cf40eba9302e2fbf5d8d92f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cfe5b47d1e139d1df6d30b8aa77b4e7baf0392a0dc0a35ac15734a54765b075b",
+      "manifest_sha256": "f2c1538542a48c36e88f863e892e2649d3a0354209ae4e877629a483f978a825",
+      "prev_hash": "32096b9cc6d8945734625d9e66943333ac673d713cf40eba9302e2fbf5d8d92f",
+      "hash": "e3e8f571c57ecc5eba633d2aea0fa35a209ede2e4752c310280dc0ea407c77a0"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "aff6b46e8725a3688b9c60cba65f52a9fc5ba989ccd5aa4be6191f661ab1fe81",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cfe5b47d1e139d1df6d30b8aa77b4e7baf0392a0dc0a35ac15734a54765b075b",
+      "manifest_sha256": "f2c1538542a48c36e88f863e892e2649d3a0354209ae4e877629a483f978a825",
+      "prev_hash": "e3e8f571c57ecc5eba633d2aea0fa35a209ede2e4752c310280dc0ea407c77a0",
+      "hash": "9f0bd0950f1431d12b254c900f8bbf3dfe7a7316af17697b1c2767eeddefbc16"
+    }
+  ]
+}

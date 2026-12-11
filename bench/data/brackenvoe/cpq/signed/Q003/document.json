@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Nossmere plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Otto Ziastousk",
+      "email": "otto.ziastousk@nossmere.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Lene Jixgou",
+      "email": "lene.jixgou@brackenvoe.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "3c5379fa2eba0b5e0ee893c6c80b2bbdc3cfb2951bb242c8740cd6287f980dc1",
+    "document.html": "094d6ead7228c483a6d6d3b6b1beeb52d62f547d2609ba3843fe685afde3631c",
+    "document.pdf": "1ad5270217dfc64cb80e23a46446fcbbf3515adf7811674759b0aa2184ba7932"
+  },
+  "replaced_characters": []
+}

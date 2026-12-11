@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Prilwell AG",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Juno Ceinsia",
+      "email": "juno.ceinsia@prilwell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wren Thaefiav",
+      "email": "wren.thaefiav@sundrelle.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "00eda5fc9f01ec38ee732900b8752c90f1a79c0362c1a82c054351e001d4fc41",
+    "document.html": "8ae24e9671cb87f111abc86b4870520f0aab807eac5eef0ef318ce1f07220ea1",
+    "document.pdf": "f0f6a4dab015bf66688b6e4d285942565498ffc1928d84de79cc168243b5242d"
+  },
+  "replaced_characters": []
+}

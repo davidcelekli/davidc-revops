@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "43 Example Road",
+    "billing_contact": "Milo Stihuth",
+    "billing_email": "ap@jouhen.example",
+    "company_number": "CN-82208",
+    "name": "Jouhen",
+    "phone": "555-0165",
+    "po_number": "PO-7211",
+    "registered_address": "21 Example Road",
+    "tax_id": "EX-TAX-908299"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "47",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Jouhen",
+  "signatories": [
+    {
+      "email": "milo.stihuth@jouhen.example",
+      "name": "Milo Stihuth",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "noor.touvvou@sallowmere.example",
+      "name": "Noor Touvvou",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SE",
+    "entities_covered": "Jouhen only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SALL-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Sallowmere Inc.",
+    "seller_name": "Sallowmere",
+    "use_case": "Reporting for Jouhen"
+  }
+}

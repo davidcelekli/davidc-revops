@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-GRIS-Q008",
+      "quote_sha256": "3f9f0f747c25d1ade23ff78e94c7c083b73f520fe70d5ec4e18f45df4e71327b",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Teo Hiarkdros",
+          "email": "teo.hiarkdros@jousqui.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Keld Quiathpa",
+          "email": "keld.quiathpa@grisholt.example"
+        }
+      ],
+      "document_sha256": "b245f5c13603ace7507b13fbc2656361c8e8d2dec363fe09db6e11009c58d94b",
+      "manifest_sha256": "6383a56944a10d44dc19753a96634c8b7f3fd40fdd8e71e516ae2307b971abb0",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e5edc57c71980a4bcb4fc62104920736b95568baa7f243d0aa9cf415695a66d8"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Teo Hiarkdros",
+      "email": "teo.hiarkdros@jousqui.example",
+      "signature_text": "Teo Hiarkdros",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "b245f5c13603ace7507b13fbc2656361c8e8d2dec363fe09db6e11009c58d94b",
+      "manifest_sha256": "6383a56944a10d44dc19753a96634c8b7f3fd40fdd8e71e516ae2307b971abb0",
+      "prev_hash": "e5edc57c71980a4bcb4fc62104920736b95568baa7f243d0aa9cf415695a66d8",
+      "hash": "e4d28b8a5349cae971e59a237b5a321e7b304f2e4721827dd00b375249246fff"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Keld Quiathpa",
+      "email": "keld.quiathpa@grisholt.example",
+      "signature_text": "Keld Quiathpa",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b245f5c13603ace7507b13fbc2656361c8e8d2dec363fe09db6e11009c58d94b",
+      "manifest_sha256": "6383a56944a10d44dc19753a96634c8b7f3fd40fdd8e71e516ae2307b971abb0",
+      "prev_hash": "e4d28b8a5349cae971e59a237b5a321e7b304f2e4721827dd00b375249246fff",
+      "hash": "c71f7f2658338a5227f0c8e79b99367985b2b6e837a50aa0a29203d8c4f851e8"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b245f5c13603ace7507b13fbc2656361c8e8d2dec363fe09db6e11009c58d94b",
+      "manifest_sha256": "6383a56944a10d44dc19753a96634c8b7f3fd40fdd8e71e516ae2307b971abb0",
+      "prev_hash": "c71f7f2658338a5227f0c8e79b99367985b2b6e837a50aa0a29203d8c4f851e8",
+      "hash": "26e21b6782f36fc91759c9ab3817388a50a3ec948ad82d53da96298dc0cac7f5"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "157739ef56e5964597bceb13096e290d080a046eb64b866cd0e12864ec20ae7b",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b245f5c13603ace7507b13fbc2656361c8e8d2dec363fe09db6e11009c58d94b",
+      "manifest_sha256": "6383a56944a10d44dc19753a96634c8b7f3fd40fdd8e71e516ae2307b971abb0",
+      "prev_hash": "26e21b6782f36fc91759c9ab3817388a50a3ec948ad82d53da96298dc0cac7f5",
+      "hash": "60482a9da4472325ed749f339cbb4970a0e1202227cdbc4829b0ec681dd0a3bc"
+    }
+  ]
+}

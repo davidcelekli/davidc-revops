@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TARN-Q004",
+      "quote_sha256": "dbb9fc212eb9ce12201d3bf9e86ac9a3212a978d45d2cc34c27dbbd7146138b7",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Odo Fiaskfaer",
+          "email": "odo.fiaskfaer@grovgrove.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Otto Thaemcy",
+          "email": "otto.thaemcy@tarnwick.example"
+        }
+      ],
+      "document_sha256": "b15d1b1918978ce7cdd31d354e21b37fccf4e858067f54aa7097e752bdd76abc",
+      "manifest_sha256": "23d41e62cb269c3c03c179d40ce248f4d16e6363f0a2704083f018c1200e500f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "961d78f7e5a09c6bb212395f4dc6d7c6ffb4b26a1d340da9cdf18debd75fd89c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Odo Fiaskfaer",
+      "email": "odo.fiaskfaer@grovgrove.example",
+      "signature_text": "Odo Fiaskfaer",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "b15d1b1918978ce7cdd31d354e21b37fccf4e858067f54aa7097e752bdd76abc",
+      "manifest_sha256": "23d41e62cb269c3c03c179d40ce248f4d16e6363f0a2704083f018c1200e500f",
+      "prev_hash": "961d78f7e5a09c6bb212395f4dc6d7c6ffb4b26a1d340da9cdf18debd75fd89c",
+      "hash": "018a8fff6f85399f7c3a36155183db7b0818324dee6aea23f4bd39f9dfff67dd"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Otto Thaemcy",
+      "email": "otto.thaemcy@tarnwick.example",
+      "signature_text": "Otto Thaemcy",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b15d1b1918978ce7cdd31d354e21b37fccf4e858067f54aa7097e752bdd76abc",
+      "manifest_sha256": "23d41e62cb269c3c03c179d40ce248f4d16e6363f0a2704083f018c1200e500f",
+      "prev_hash": "018a8fff6f85399f7c3a36155183db7b0818324dee6aea23f4bd39f9dfff67dd",
+      "hash": "b5b7a94d6772b84ce9daee969631de173d7975ad05d6750143947d2efd05eb48"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b15d1b1918978ce7cdd31d354e21b37fccf4e858067f54aa7097e752bdd76abc",
+      "manifest_sha256": "23d41e62cb269c3c03c179d40ce248f4d16e6363f0a2704083f018c1200e500f",
+      "prev_hash": "b5b7a94d6772b84ce9daee969631de173d7975ad05d6750143947d2efd05eb48",
+      "hash": "6d5566e57aa6625ffa752e919e607516e8c522b59cbf530f8af1de9d53c8917d"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e9dc3a98a00e26a5e73f8372bbec8afd6270cfa9cff847f78f27599c85e72eed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "b15d1b1918978ce7cdd31d354e21b37fccf4e858067f54aa7097e752bdd76abc",
+      "manifest_sha256": "23d41e62cb269c3c03c179d40ce248f4d16e6363f0a2704083f018c1200e500f",
+      "prev_hash": "6d5566e57aa6625ffa752e919e607516e8c522b59cbf530f8af1de9d53c8917d",
+      "hash": "dd59840891daf39e1a9e3c48a9ec2f76960e3056027a89c3eca581ec56a32966"
+    }
+  ]
+}

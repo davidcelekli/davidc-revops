@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "46 Example Road",
+    "billing_contact": "Téo Telhound",
+    "billing_email": "ap@warnla.example",
+    "company_number": "CN-26285",
+    "name": "Warnla",
+    "phone": "555-0151",
+    "po_number": "PO-1790",
+    "registered_address": "19 Example Road",
+    "tax_id": "EX-TAX-406158"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "57",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Warnla",
+  "signatories": [
+    {
+      "email": "teo.telhound@warnla.example",
+      "name": "Téo Telhound",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "tove.shiskprouv@elmbriar.example",
+      "name": "Tove Shiskprouv",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Warnla only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ELMB-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Elmbriar Inc.",
+    "seller_name": "Elmbriar",
+    "use_case": "Reporting for Warnla"
+  }
+}

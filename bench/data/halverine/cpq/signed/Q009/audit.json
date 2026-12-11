@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-HALV-Q009",
+      "quote_sha256": "f57ef0c15ba3348ca0704b6aeeaf41b2ba464820e69838ab703ba9b4da6d8793",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hana Draeltpria",
+          "email": "hana.draeltpria@maebalt.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Quin Jeiri",
+          "email": "quin.jeiri@halverine.example"
+        }
+      ],
+      "document_sha256": "174808c9f92626256f2e040e7c643ba53608a22a63c1a6f0dd2c6e552535f754",
+      "manifest_sha256": "4a9a981659fc90a918116c5c01ec4573191d51c30d0d529819d742104ef2bd58",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e839315abc27e5bb120551f42b90b7b205729fea1c4eb57af045c8a6eef155f2"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hana Draeltpria",
+      "email": "hana.draeltpria@maebalt.example",
+      "signature_text": "Hana Draeltpria",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "174808c9f92626256f2e040e7c643ba53608a22a63c1a6f0dd2c6e552535f754",
+      "manifest_sha256": "4a9a981659fc90a918116c5c01ec4573191d51c30d0d529819d742104ef2bd58",
+      "prev_hash": "e839315abc27e5bb120551f42b90b7b205729fea1c4eb57af045c8a6eef155f2",
+      "hash": "94cbd4ce6a3fd628969ade0a5b873c3c827835999838c43467ad1718601445e4"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Quin Jeiri",
+      "email": "quin.jeiri@halverine.example",
+      "signature_text": "Quin Jeiri",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "174808c9f92626256f2e040e7c643ba53608a22a63c1a6f0dd2c6e552535f754",
+      "manifest_sha256": "4a9a981659fc90a918116c5c01ec4573191d51c30d0d529819d742104ef2bd58",
+      "prev_hash": "94cbd4ce6a3fd628969ade0a5b873c3c827835999838c43467ad1718601445e4",
+      "hash": "36dec0c1e2ea8d59f2664fd128ce6b1cb4a54114413d14b3c437c08b96b3bab8"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "174808c9f92626256f2e040e7c643ba53608a22a63c1a6f0dd2c6e552535f754",
+      "manifest_sha256": "4a9a981659fc90a918116c5c01ec4573191d51c30d0d529819d742104ef2bd58",
+      "prev_hash": "36dec0c1e2ea8d59f2664fd128ce6b1cb4a54114413d14b3c437c08b96b3bab8",
+      "hash": "a9230a2fcfeaa4859c320d6be5b5a67d9aa719db8f62515f76ffec1beb6dea5a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "77d95610b6923ff7c071c0d525ad6439b9fea18a374c9ac30e3a4f2da96bfb95",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "174808c9f92626256f2e040e7c643ba53608a22a63c1a6f0dd2c6e552535f754",
+      "manifest_sha256": "4a9a981659fc90a918116c5c01ec4573191d51c30d0d529819d742104ef2bd58",
+      "prev_hash": "a9230a2fcfeaa4859c320d6be5b5a67d9aa719db8f62515f76ffec1beb6dea5a",
+      "hash": "0efce6cb521e8d8a0cc4ec84a38cc0da2d8dea6eda9a54af1058c569a30bcc1b"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-DROS-Q007",
+      "quote_sha256": "93c4fefd273cfcaf44dec2e8845a07c8971519c4bfcaf3b567202089d00bc7c9",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Xan Jiho",
+          "email": "xan.jiho@grendmaer.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bryn Paltcia",
+          "email": "bryn.paltcia@drosswick.example"
+        }
+      ],
+      "document_sha256": "03d310ea989893c4c8ebef81b7142ef08347e23dfbed5ccd30f5399583dc269c",
+      "manifest_sha256": "55e3c9c6e6fe01f9a9ad9eddc676e72646dcb1d8878b84c05a83e813c7c767ea",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "78d466d7fda61dafd3229e42d581437e759b5a040c9badf0d1918bb708decd33"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Xan Jiho",
+      "email": "xan.jiho@grendmaer.example",
+      "signature_text": "Xan Jiho",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "03d310ea989893c4c8ebef81b7142ef08347e23dfbed5ccd30f5399583dc269c",
+      "manifest_sha256": "55e3c9c6e6fe01f9a9ad9eddc676e72646dcb1d8878b84c05a83e813c7c767ea",
+      "prev_hash": "78d466d7fda61dafd3229e42d581437e759b5a040c9badf0d1918bb708decd33",
+      "hash": "733b4a80ccae4f084001f3b083459b81d635deb662d9080e68bb5c8086dd6b4f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bryn Paltcia",
+      "email": "bryn.paltcia@drosswick.example",
+      "signature_text": "Bryn Paltcia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "03d310ea989893c4c8ebef81b7142ef08347e23dfbed5ccd30f5399583dc269c",
+      "manifest_sha256": "55e3c9c6e6fe01f9a9ad9eddc676e72646dcb1d8878b84c05a83e813c7c767ea",
+      "prev_hash": "733b4a80ccae4f084001f3b083459b81d635deb662d9080e68bb5c8086dd6b4f",
+      "hash": "038632a023cd4fb6a948a262bac2063980ee29448f85b231e90f62a21ba65d3c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "03d310ea989893c4c8ebef81b7142ef08347e23dfbed5ccd30f5399583dc269c",
+      "manifest_sha256": "55e3c9c6e6fe01f9a9ad9eddc676e72646dcb1d8878b84c05a83e813c7c767ea",
+      "prev_hash": "038632a023cd4fb6a948a262bac2063980ee29448f85b231e90f62a21ba65d3c",
+      "hash": "ce9327e11bd72ab74db3920e8d1a5a7bb3be725fb79147718f4fe936de734f76"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "19d751cfcc3cfa8476893d43fa7d8aee0bd69240d769071b9eedec92c84c4e26",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "03d310ea989893c4c8ebef81b7142ef08347e23dfbed5ccd30f5399583dc269c",
+      "manifest_sha256": "55e3c9c6e6fe01f9a9ad9eddc676e72646dcb1d8878b84c05a83e813c7c767ea",
+      "prev_hash": "ce9327e11bd72ab74db3920e8d1a5a7bb3be725fb79147718f4fe936de734f76",
+      "hash": "c6d092f99b1e6c1ba122854e114783c927b2dd3306e9bda55982adda76999deb"
+    }
+  ]
+}

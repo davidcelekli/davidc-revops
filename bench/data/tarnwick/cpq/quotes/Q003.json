@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "81 Example Road",
+    "billing_contact": "Esmé Temse",
+    "billing_email": "ap@touloft.example",
+    "company_number": "CN-47754",
+    "name": "Touloft plc",
+    "phone": "555-0158",
+    "po_number": "PO-5768",
+    "registered_address": "72 Example Road",
+    "tax_id": "EX-TAX-639158"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "15",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Touloft plc",
+  "signatories": [
+    {
+      "email": "esme.temse@touloft.example",
+      "name": "Esmé Temse",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dov.myqua@tarnwick.example",
+      "name": "Dov Myqua",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Touloft plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TARN-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tarnwick Inc.",
+    "seller_name": "Tarnwick",
+    "use_case": "Reporting for Touloft plc"
+  }
+}

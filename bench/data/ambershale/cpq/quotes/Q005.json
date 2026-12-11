@@ -1,0 +1,57 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "7 Example Road",
+    "billing_contact": "Yves Cyndky",
+    "billing_email": "ap@traepoint.example",
+    "company_number": "CN-77950",
+    "name": "Traepoint plc",
+    "phone": "555-0191",
+    "po_number": "PO-1679",
+    "registered_address": "86 Example Road",
+    "tax_id": "EX-TAX-783545"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "15",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Traepoint plc",
+  "signatories": [
+    {
+      "email": "yves.cyndky@traepoint.example",
+      "name": "Yves Cyndky",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rhea.quymaex@ambershale.example",
+      "name": "Rhea Quymaex",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Traepoint plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-AMBE-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Ambershale Ltd",
+    "seller_name": "Ambershale",
+    "use_case": "Automation for Traepoint plc"
+  }
+}

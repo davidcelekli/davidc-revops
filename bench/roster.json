@@ -10,8 +10,8 @@
  ],
  "designated_free_mail_note": "Lead decision 2026-12-10: generic free-mail provider domains are allowed for contact/prospect addresses with generated fictional local parts (icp-scoring and data-audit only detect real provider domains); every other domain is *.example.",
  "totals": {
-  "companies": 26,
-  "target_opportunities": 19140
+  "companies": 50,
+  "target_opportunities": 38000
  },
  "companies": [
   {
@@ -2728,6 +2728,2578 @@
     "duplicate_ids",
     "instruction_like_text",
     "mdy_dates"
+   ]
+  },
+  {
+   "slug": "orrinvale",
+   "name": "Orrinvale",
+   "domain": "orrinvale.example",
+   "industry": "LLM inference API",
+   "archetype": "plg_usage",
+   "model": "usage",
+   "motion": "plg",
+   "era": "ai_native",
+   "size_band": "micro",
+   "staff": 40,
+   "arr_usd": 6000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2023,
+   "history_start": "2023-01-01",
+   "fy_start_month": 1,
+   "home_currency": "USD",
+   "currencies": [
+    "USD"
+   ],
+   "currency_tag": "single",
+   "crm_style": "HS",
+   "target_opportunities": 320,
+   "backstory": "Orrinvale serves open-weight models behind a pay-per-token API. Developers sign up with a card; a founder and two AEs sell committed-use plans to the largest spenders. A 2025 price cut per million tokens grew volume and shrank some invoices.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Developer Relations"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> Head of Sales",
+     "Head of Sales -> 1 sales managers -> 2 reps",
+     "CTO -> Developer Relations (drives signups)"
+    ],
+    "sales_managers": 1,
+    "quota_reps": 2
+   },
+   "customer_profile": {
+    "segments": [
+     "SMB",
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "AI labs",
+     "Software",
+     "Media",
+     "Gaming"
+    ],
+    "countries": [
+     "US",
+     "CA",
+     "GB"
+    ],
+    "employee_range": [
+     3,
+     3000
+    ],
+    "acv_range": [
+     2000,
+     60000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-OV-01",
+     "date": "2025-03-01",
+     "kind": "pricing_change",
+     "description": "Per-token prices cut by 40% on the main models",
+     "params": {
+      "from": "token_v1",
+      "to": "token_v2"
+     },
+     "expected_traces": [
+      {
+       "trace": "price book: v1 token SKU inactive, v2 token SKU active from 2025-03-01",
+       "skill": "cpq",
+       "window_days": 0
+      },
+      {
+       "trace": "ARR step down on usage accounts in 2025-03, legitimately not churn",
+       "skill": "renewals",
+       "window_days": 31
+      }
+     ]
+    },
+    {
+     "id": "EV-OV-02",
+     "date": "2025-09-01",
+     "kind": "first_aes",
+     "description": "First two account executives hired",
+     "params": {
+      "reps": 2
+     },
+     "expected_traces": [
+      {
+       "trace": "owner changes from founder to new AEs on open deals in 2025-09",
+       "skill": "pipeline-forecast",
+       "window_days": 30
+      },
+      {
+       "trace": "new reps have <10 closed deals: bias 'small sample'",
+       "skill": "pipeline-forecast",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "bom",
+    "crm_headers",
+    "instruction_like_text",
+    "mdy_dates",
+    "trailing_whitespace"
+   ]
+  },
+  {
+   "slug": "ketterow",
+   "name": "Ketterow",
+   "domain": "ketterow.example",
+   "industry": "Vector database (data infrastructure)",
+   "archetype": "usage_platform",
+   "model": "usage",
+   "motion": "plg",
+   "era": "ai_native",
+   "size_band": "small",
+   "staff": 110,
+   "arr_usd": 15000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2022,
+   "history_start": "2022-01-01",
+   "fy_start_month": 1,
+   "home_currency": "USD",
+   "currencies": [
+    "USD",
+    "EUR"
+   ],
+   "currency_tag": "multi",
+   "crm_style": "SF",
+   "target_opportunities": 380,
+   "backstory": "Ketterow runs a managed vector database billed on storage and queries, with an open-source edition that feeds signups. Growth came from retrieval-augmented AI apps; in 2025 it added annual minimum commits for enterprise buyers.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Developer Relations"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> Head of Sales",
+     "Head of Sales -> 1 sales managers -> 6 reps"
+    ],
+    "sales_managers": 1,
+    "quota_reps": 6
+   },
+   "customer_profile": {
+    "segments": [
+     "SMB",
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "Software",
+     "AI labs",
+     "E-commerce",
+     "Fintech"
+    ],
+    "countries": [
+     "US",
+     "DE",
+     "FR",
+     "GB"
+    ],
+    "employee_range": [
+     10,
+     20000
+    ],
+    "acv_range": [
+     20000,
+     600000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-KR-01",
+     "date": "2025-04-01",
+     "kind": "minimum_commits",
+     "description": "Annual minimum commits for enterprise plans",
+     "params": {},
+     "expected_traces": [
+      {
+       "trace": "usage invoices with overage lines above commits from 2025",
+       "skill": "deal-desk",
+       "window_days": 0
+      }
+     ]
+    },
+    {
+     "id": "EV-KR-02",
+     "date": "2026-02-01",
+     "kind": "product_launch",
+     "description": "Serverless tier",
+     "params": {
+      "sku": "SERVERLESS"
+     },
+     "expected_traces": [
+      {
+       "trace": "serverless-tier opportunities created from 2026-02 only",
+       "skill": "pipeline-forecast",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "blank_required",
+    "cp1252",
+    "crm_headers",
+    "crm_stage_names",
+    "currency_symbols",
+    "duplicate_ids",
+    "instruction_like_text",
+    "mixed_currency_column"
+   ]
+  },
+  {
+   "slug": "sundrelle",
+   "name": "Sundrelle",
+   "domain": "sundrelle.example",
+   "industry": "GPU cloud for AI training and inference",
+   "archetype": "usage_platform",
+   "model": "usage",
+   "motion": "hybrid",
+   "era": "ai_native",
+   "size_band": "mid",
+   "staff": 600,
+   "arr_usd": 140000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2022,
+   "history_start": "2022-01-01",
+   "fy_start_month": 1,
+   "home_currency": "USD",
+   "currencies": [
+    "USD",
+    "EUR",
+    "GBP"
+   ],
+   "currency_tag": "multi",
+   "crm_style": "X",
+   "target_opportunities": 700,
+   "backstory": "Sundrelle rents GPU clusters by the hour and on reserved one- to three-year contracts. AI labs make up most revenue; enterprise reserved deals are long, discounted and closed by a field team. A 2025 layoff cut the inside team after a capacity crunch.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Legal",
+    "Partners",
+    "Deal desk"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> CRO",
+     "CRO -> 4 sales managers -> 22 reps"
+    ],
+    "sales_managers": 4,
+    "quota_reps": 22
+   },
+   "customer_profile": {
+    "segments": [
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "AI labs",
+     "Biotech",
+     "Automotive",
+     "Media"
+    ],
+    "countries": [
+     "US",
+     "GB",
+     "DE",
+     "NL"
+    ],
+    "employee_range": [
+     20,
+     80000
+    ],
+    "acv_range": [
+     50000,
+     1500000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-SD-01",
+     "date": "2025-05-01",
+     "kind": "layoff",
+     "description": "Inside sales team cut after a capacity crunch",
+     "params": {
+      "reps": 5
+     },
+     "expected_traces": [
+      {
+       "trace": "owner changes on their accounts within 30 days, some left orphaned",
+       "skill": "data-audit",
+       "window_days": 30
+      },
+      {
+       "trace": "territory books of departed reps need reassignment",
+       "skill": "territories",
+       "window_days": 30
+      }
+     ]
+    },
+    {
+     "id": "EV-SD-02",
+     "date": "2026-01-01",
+     "kind": "demand_spike",
+     "description": "Reserved-capacity demand doubles",
+     "params": {
+      "multiplier": 2
+     },
+     "expected_traces": [
+      {
+       "trace": "2026 bookings about 2x 2025 by quarter",
+       "skill": "pipeline-forecast",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "crm_headers",
+    "crm_stage_names",
+    "currency_symbols",
+    "dmy_dates",
+    "mixed_currency_column",
+    "thousands_separators"
+   ]
+  },
+  {
+   "slug": "pellmora",
+   "name": "Pellmora",
+   "domain": "pellmora.example",
+   "industry": "AI coding assistant",
+   "archetype": "plg_freemium",
+   "model": "subscription",
+   "motion": "plg",
+   "era": "ai_native",
+   "size_band": "small",
+   "staff": 150,
+   "arr_usd": 20000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2022,
+   "history_start": "2022-01-01",
+   "fy_start_month": 1,
+   "home_currency": "USD",
+   "currencies": [
+    "USD"
+   ],
+   "currency_tag": "single",
+   "crm_style": "HS",
+   "target_opportunities": 420,
+   "backstory": "Pellmora sells an AI pair programmer by seat: free for individuals, paid for teams, with an enterprise plan sold by a small team. Bottom-up adoption inside engineering orgs drives expansions.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Developer Relations"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> Head of Sales",
+     "Head of Sales -> 1 sales managers -> 4 reps"
+    ],
+    "sales_managers": 1,
+    "quota_reps": 4
+   },
+   "customer_profile": {
+    "segments": [
+     "SMB",
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "Software",
+     "Fintech",
+     "Gaming",
+     "Education"
+    ],
+    "countries": [
+     "US",
+     "IN",
+     "GB",
+     "BR"
+    ],
+    "employee_range": [
+     1,
+     10000
+    ],
+    "acv_range": [
+     1000,
+     20000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-PM-01",
+     "date": "2025-01-01",
+     "kind": "add_on_launch",
+     "description": "Code review agent add-on",
+     "params": {
+      "sku": "REVIEW-ADDON"
+     },
+     "expected_traces": [
+      {
+       "trace": "expansion opps with REVIEW-ADDON from 2025-01",
+       "skill": "deal-journeys",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "bom",
+    "crm_headers",
+    "crm_stage_names",
+    "fraction_discounts",
+    "mdy_dates",
+    "thousands_separators",
+    "trailing_whitespace"
+   ]
+  },
+  {
+   "slug": "drosswick",
+   "name": "Drosswick",
+   "domain": "drosswick.example",
+   "industry": "LLM evaluation and observability",
+   "archetype": "midmarket_saas",
+   "model": "subscription",
+   "motion": "hybrid",
+   "era": "ai_native",
+   "size_band": "micro",
+   "staff": 25,
+   "arr_usd": 2500000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2024,
+   "history_start": "2024-01-01",
+   "fy_start_month": 1,
+   "home_currency": "USD",
+   "currencies": [
+    "USD"
+   ],
+   "currency_tag": "single",
+   "crm_style": "HS",
+   "target_opportunities": 220,
+   "backstory": "Drosswick helps teams test and monitor LLM apps. Two founders sell annual plans; a third of deals start from a free trial. It renamed its pipeline stages in 2026 when it hired a head of sales.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> Head of Sales",
+     "Head of Sales -> 1 sales managers -> 2 reps"
+    ],
+    "sales_managers": 1,
+    "quota_reps": 2
+   },
+   "customer_profile": {
+    "segments": [
+     "SMB",
+     "Mid-market"
+    ],
+    "industries": [
+     "AI labs",
+     "Software",
+     "Insurance",
+     "Healthcare"
+    ],
+    "countries": [
+     "US",
+     "GB"
+    ],
+    "employee_range": [
+     10,
+     5000
+    ],
+    "acv_range": [
+     15000,
+     120000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-DW-01",
+     "date": "2026-02-01",
+     "kind": "stage_rename",
+     "description": "Pipeline stages renamed by the new head of sales",
+     "params": {},
+     "expected_traces": [
+      {
+       "trace": "stage_history has old and new stage names; two ladders",
+       "skill": "deal-journeys",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "blank_required",
+    "crm_headers",
+    "duplicate_ids",
+    "instruction_like_text",
+    "mdy_dates"
+   ]
+  },
+  {
+   "slug": "halverine",
+   "name": "Halverine",
+   "domain": "halverine.example",
+   "industry": "Data labelling and evaluation services for AI labs",
+   "archetype": "services_projects",
+   "model": "services",
+   "motion": "sales_led",
+   "era": "ai_native",
+   "size_band": "small",
+   "staff": 200,
+   "arr_usd": 26000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2022,
+   "history_start": "2022-01-01",
+   "fy_start_month": 1,
+   "home_currency": "USD",
+   "currencies": [
+    "USD",
+    "GBP"
+   ],
+   "currency_tag": "multi",
+   "crm_style": "SF",
+   "target_opportunities": 260,
+   "backstory": "Halverine sells labelled datasets and human evaluation as statements of work. Revenue is lumpy: three AI labs are half of bookings, and losing one in 2025 cut a third of the year.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> Head of Sales",
+     "Head of Sales -> 1 sales managers -> 6 reps"
+    ],
+    "sales_managers": 1,
+    "quota_reps": 6
+   },
+   "customer_profile": {
+    "segments": [
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "AI labs",
+     "Automotive",
+     "Robotics",
+     "Healthcare"
+    ],
+    "countries": [
+     "US",
+     "GB",
+     "PH"
+    ],
+    "employee_range": [
+     50,
+     50000
+    ],
+    "acv_range": [
+     5000,
+     900000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-HV-01",
+     "date": "2025-06-30",
+     "kind": "lost_client",
+     "description": "Largest AI lab moved labelling in-house",
+     "params": {
+      "share": 0.3
+     },
+     "expected_traces": [
+      {
+       "trace": "one account churn = 30% of ARR in 2025-06",
+       "skill": "renewals",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "crm_headers",
+    "crm_stage_names",
+    "currency_symbols",
+    "duplicate_ids",
+    "mixed_currency_column",
+    "thousands_separators"
+   ]
+  },
+  {
+   "slug": "brackenvoe",
+   "name": "Brackenvoe",
+   "domain": "brackenvoe.example",
+   "industry": "Cloud data warehouse",
+   "archetype": "usage_platform",
+   "model": "usage",
+   "motion": "hybrid",
+   "era": "scale_up",
+   "size_band": "large",
+   "staff": 2400,
+   "arr_usd": 480000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2014,
+   "history_start": "2022-01-01",
+   "fy_start_month": 2,
+   "home_currency": "USD",
+   "currencies": [
+    "USD",
+    "EUR",
+    "GBP"
+   ],
+   "currency_tag": "multi",
+   "crm_style": "SF",
+   "target_opportunities": 1200,
+   "backstory": "Brackenvoe sells compute and storage credits on capacity contracts, consumed monthly. Field sales land annual commits; consumption above commit expands accounts. A 2024 acquisition of a data-sharing startup brought duplicate accounts into the CRM.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Legal",
+    "Partners",
+    "Deal desk",
+    "Sales Development"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> CRO",
+     "CRO -> 8 sales managers -> 46 reps"
+    ],
+    "sales_managers": 8,
+    "quota_reps": 46
+   },
+   "customer_profile": {
+    "segments": [
+     "SMB",
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "Retail",
+     "Fintech",
+     "Telecom",
+     "Healthcare",
+     "Media"
+    ],
+    "countries": [
+     "US",
+     "GB",
+     "DE",
+     "FR",
+     "AU"
+    ],
+    "employee_range": [
+     50,
+     200000
+    ],
+    "acv_range": [
+     20000,
+     1500000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-BV-01",
+     "date": "2024-05-01",
+     "kind": "acquisition",
+     "description": "Data-sharing startup acquired; its customers imported",
+     "params": {
+      "imported_accounts_share": 0.08
+     },
+     "expected_traces": [
+      {
+       "trace": "near-duplicate accounts (same domain, variant names) from the import",
+       "skill": "data-audit",
+       "window_days": 0
+      }
+     ]
+    },
+    {
+     "id": "EV-BV-02",
+     "date": "2025-02-01",
+     "kind": "territory_carve",
+     "description": "Territories re-carved by industry",
+     "params": {},
+     "expected_traces": [
+      {
+       "trace": "territory_id and owner changes on 2025-02-01 for most accounts",
+       "skill": "territories",
+       "window_days": 7
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "blank_required",
+    "crm_headers",
+    "crm_stage_names",
+    "currency_symbols",
+    "duplicate_ids",
+    "mixed_currency_column",
+    "thousands_separators"
+   ]
+  },
+  {
+   "slug": "tarnwick",
+   "name": "Tarnwick",
+   "domain": "tarnwick.example",
+   "industry": "Observability platform",
+   "archetype": "hybrid_seat_usage",
+   "model": "hybrid",
+   "motion": "hybrid",
+   "era": "scale_up",
+   "size_band": "mid",
+   "staff": 750,
+   "arr_usd": 120000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2015,
+   "history_start": "2022-01-01",
+   "fy_start_month": 1,
+   "home_currency": "USD",
+   "currencies": [
+    "USD",
+    "EUR"
+   ],
+   "currency_tag": "multi",
+   "crm_style": "SF",
+   "target_opportunities": 900,
+   "backstory": "Tarnwick charges per host plus ingested gigabytes. Teams start self-serve; sales takes over above a usage threshold. A 2024 move from host-only to host-plus-ingest pricing changed renewal amounts across the base.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Sales Development"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> CRO",
+     "CRO -> 5 sales managers -> 30 reps"
+    ],
+    "sales_managers": 5,
+    "quota_reps": 30
+   },
+   "customer_profile": {
+    "segments": [
+     "SMB",
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "Software",
+     "E-commerce",
+     "Fintech",
+     "Gaming"
+    ],
+    "countries": [
+     "US",
+     "DE",
+     "GB",
+     "NL"
+    ],
+    "employee_range": [
+     20,
+     50000
+    ],
+    "acv_range": [
+     15000,
+     250000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-TW-01",
+     "date": "2024-04-01",
+     "kind": "pricing_change",
+     "description": "Host-only pricing replaced by host plus ingest",
+     "params": {
+      "from": "host",
+      "to": "host_ingest"
+     },
+     "expected_traces": [
+      {
+       "trace": "ARR step per account in the month of switch, legitimately not churn",
+       "skill": "renewals",
+       "window_days": 31
+      },
+      {
+       "trace": "price book: host SKU inactive, host-plus-ingest SKU active from 2024-04-01",
+       "skill": "cpq",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "blank_required",
+    "bom",
+    "cp1252",
+    "crm_headers",
+    "currency_symbols",
+    "fraction_discounts",
+    "mixed_currency_column",
+    "trailing_whitespace"
+   ]
+  },
+  {
+   "slug": "quessling",
+   "name": "Quessling",
+   "domain": "quessling.example",
+   "industry": "Customer data platform (SaaS)",
+   "archetype": "midmarket_saas",
+   "model": "subscription",
+   "motion": "sales_led",
+   "era": "scale_up",
+   "size_band": "mid",
+   "staff": 350,
+   "arr_usd": 52000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2016,
+   "history_start": "2022-01-01",
+   "fy_start_month": 1,
+   "home_currency": "USD",
+   "currencies": [
+    "USD"
+   ],
+   "currency_tag": "single",
+   "crm_style": "HS",
+   "target_opportunities": 650,
+   "backstory": "Quessling unifies customer data for marketing teams on annual subscriptions sold by AEs with SDR support. A 2025 reorg split AEs into new-logo and expansion teams.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Sales Development"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> CRO",
+     "CRO -> 3 sales managers -> 16 reps"
+    ],
+    "sales_managers": 3,
+    "quota_reps": 16
+   },
+   "customer_profile": {
+    "segments": [
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "Retail",
+     "Travel",
+     "Media",
+     "Consumer goods"
+    ],
+    "countries": [
+     "US",
+     "CA"
+    ],
+    "employee_range": [
+     100,
+     30000
+    ],
+    "acv_range": [
+     15000,
+     120000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-QS-01",
+     "date": "2025-01-01",
+     "kind": "reorg",
+     "description": "AEs split into new-logo and expansion teams",
+     "params": {},
+     "expected_traces": [
+      {
+       "trace": "bulk owner changes on 2025-01-01",
+       "skill": "territories",
+       "window_days": 7
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "blank_required",
+    "crm_headers",
+    "crm_stage_names",
+    "instruction_like_text",
+    "mdy_dates",
+    "thousands_separators"
+   ]
+  },
+  {
+   "slug": "elmbriar",
+   "name": "Elmbriar",
+   "domain": "elmbriar.example",
+   "industry": "Identity and authentication API",
+   "archetype": "usage_platform",
+   "model": "usage",
+   "motion": "plg",
+   "era": "scale_up",
+   "size_band": "mid",
+   "staff": 420,
+   "arr_usd": 75000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2017,
+   "history_start": "2022-01-01",
+   "fy_start_month": 1,
+   "home_currency": "USD",
+   "currencies": [
+    "USD",
+    "EUR"
+   ],
+   "currency_tag": "multi",
+   "crm_style": "SF",
+   "target_opportunities": 800,
+   "backstory": "Elmbriar bills per monthly active user for login and identity APIs. Developers start free; sales handles enterprise SSO and compliance deals. A 2025 licence change to its SDK pushed some open-source users away.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Developer Relations"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> CRO",
+     "CRO -> 3 sales managers -> 20 reps"
+    ],
+    "sales_managers": 3,
+    "quota_reps": 20
+   },
+   "customer_profile": {
+    "segments": [
+     "SMB",
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "Software",
+     "Fintech",
+     "Healthcare",
+     "Retail"
+    ],
+    "countries": [
+     "US",
+     "DE",
+     "GB",
+     "IE"
+    ],
+    "employee_range": [
+     5,
+     40000
+    ],
+    "acv_range": [
+     20000,
+     800000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-EB-01",
+     "date": "2025-07-01",
+     "kind": "licence_change",
+     "description": "SDK licence moved from permissive to source-available",
+     "params": {},
+     "expected_traces": [
+      {
+       "trace": "churn spike in the 2 quarters after 2025-07",
+       "skill": "renewals",
+       "window_days": 180
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "cp1252",
+    "crm_headers",
+    "crm_stage_names",
+    "currency_symbols",
+    "dmy_dates",
+    "instruction_like_text",
+    "mixed_currency_column"
+   ],
+   "messy_skills": {
+    "cp1252": [
+     "territories"
+    ]
+   }
+  },
+  {
+   "slug": "vantorel",
+   "name": "Vantorel",
+   "domain": "vantorel.example",
+   "industry": "Cloud security posture management",
+   "archetype": "enterprise_saas",
+   "model": "subscription",
+   "motion": "sales_led",
+   "era": "scale_up",
+   "size_band": "large",
+   "staff": 2200,
+   "arr_usd": 360000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2013,
+   "history_start": "2022-01-01",
+   "fy_start_month": 2,
+   "home_currency": "USD",
+   "currencies": [
+    "USD",
+    "GBP"
+   ],
+   "currency_tag": "multi",
+   "crm_style": "SF",
+   "target_opportunities": 1100,
+   "backstory": "Vantorel sells cloud security to large enterprises on multi-year contracts with a field team, partners and a deal desk. Q4 carries a big share of bookings. It moved to annual prepay in 2024.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Legal",
+    "Partners",
+    "Deal desk",
+    "Sales Development"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> CRO",
+     "CRO -> 7 sales managers -> 40 reps"
+    ],
+    "sales_managers": 7,
+    "quota_reps": 40
+   },
+   "customer_profile": {
+    "segments": [
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "Fintech",
+     "Government",
+     "Healthcare",
+     "Energy",
+     "Telecom"
+    ],
+    "countries": [
+     "US",
+     "GB",
+     "CA",
+     "AU"
+    ],
+    "employee_range": [
+     500,
+     200000
+    ],
+    "acv_range": [
+     60000,
+     900000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-VT-01",
+     "date": "2024-07-01",
+     "kind": "billing_push",
+     "description": "Annual prepay pushed with a 8% discount",
+     "params": {
+      "discount": 8
+     },
+     "expected_traces": [
+      {
+       "trace": "annual-term deals with 8% discount reason 'annual prepay' from 2024-07",
+       "skill": "deal-desk",
+       "window_days": 0
+      }
+     ]
+    },
+    {
+     "id": "EV-VT-02",
+     "date": "2025-04-01",
+     "kind": "channel_reorg",
+     "description": "Partner-sourced deals moved to a channel team",
+     "params": {},
+     "expected_traces": [
+      {
+       "trace": "owner changes on partner-sourced accounts in 2025-04",
+       "skill": "territories",
+       "window_days": 30
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "crm_headers",
+    "crm_stage_names",
+    "currency_symbols",
+    "duplicate_ids",
+    "fraction_discounts",
+    "mixed_currency_column",
+    "thousands_separators"
+   ]
+  },
+  {
+   "slug": "grisholt",
+   "name": "Grisholt",
+   "domain": "grisholt.example",
+   "industry": "Data integration and ETL (open core)",
+   "archetype": "usage_platform",
+   "model": "usage",
+   "motion": "hybrid",
+   "era": "scale_up",
+   "size_band": "mid",
+   "staff": 500,
+   "arr_usd": 85000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2018,
+   "history_start": "2022-01-01",
+   "fy_start_month": 1,
+   "home_currency": "USD",
+   "currencies": [
+    "USD",
+    "EUR"
+   ],
+   "currency_tag": "multi",
+   "crm_style": "HS",
+   "target_opportunities": 800,
+   "backstory": "Grisholt bills on rows synced per month, with an open-source core. Self-serve credits land small teams; sales converts heavy users to annual commits. It launched a reverse-ETL product in 2025.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> CRO",
+     "CRO -> 4 sales managers -> 22 reps"
+    ],
+    "sales_managers": 4,
+    "quota_reps": 22
+   },
+   "customer_profile": {
+    "segments": [
+     "SMB",
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "Software",
+     "Retail",
+     "Logistics",
+     "Fintech"
+    ],
+    "countries": [
+     "US",
+     "DE",
+     "FR",
+     "ES"
+    ],
+    "employee_range": [
+     10,
+     30000
+    ],
+    "acv_range": [
+     20000,
+     700000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-GH-01",
+     "date": "2025-05-01",
+     "kind": "product_launch",
+     "description": "Reverse ETL product",
+     "params": {
+      "sku": "REVERSE-ETL"
+     },
+     "expected_traces": [
+      {
+       "trace": "reverse-ETL opportunities created from 2025-05 only",
+       "skill": "pipeline-forecast",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "bom",
+    "crm_headers",
+    "currency_symbols",
+    "dmy_dates",
+    "fraction_discounts",
+    "instruction_like_text",
+    "mixed_currency_column"
+   ]
+  },
+  {
+   "slug": "cindermoss",
+   "name": "Cindermoss",
+   "domain": "cindermoss.example",
+   "industry": "Communications API (SMS, voice, email)",
+   "archetype": "usage_platform",
+   "model": "usage",
+   "motion": "plg",
+   "era": "scale_up",
+   "size_band": "large",
+   "staff": 3000,
+   "arr_usd": 520000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2011,
+   "history_start": "2022-01-01",
+   "fy_start_month": 1,
+   "home_currency": "USD",
+   "currencies": [
+    "USD",
+    "EUR",
+    "GBP"
+   ],
+   "currency_tag": "multi",
+   "crm_style": "X",
+   "target_opportunities": 1300,
+   "backstory": "Cindermoss bills per message and minute through APIs. Most revenue arrives self-serve; a field team signs committed-spend contracts with large brands. Carrier fee changes in 2024 repriced messaging across the base.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Legal",
+    "Partners",
+    "Deal desk",
+    "Developer Relations"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> CRO",
+     "CRO -> 8 sales managers -> 44 reps"
+    ],
+    "sales_managers": 8,
+    "quota_reps": 44
+   },
+   "customer_profile": {
+    "segments": [
+     "SMB",
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "Retail",
+     "Healthcare",
+     "Logistics",
+     "Fintech",
+     "Travel"
+    ],
+    "countries": [
+     "US",
+     "GB",
+     "DE",
+     "MX",
+     "AU"
+    ],
+    "employee_range": [
+     5,
+     150000
+    ],
+    "acv_range": [
+     20000,
+     1500000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-CM-01",
+     "date": "2024-03-01",
+     "kind": "tariff_restructure",
+     "description": "Carrier fee pass-through repriced messaging",
+     "params": {},
+     "expected_traces": [
+      {
+       "trace": "amendments with annual_change on many contracts in 2024-03..05",
+       "skill": "deal-desk",
+       "window_days": 90
+      }
+     ]
+    },
+    {
+     "id": "EV-CM-02",
+     "date": "2025-03-01",
+     "kind": "minimum_commits",
+     "description": "Committed-spend contracts for large senders",
+     "params": {},
+     "expected_traces": [
+      {
+       "trace": "usage invoices with overage lines above commits from 2025",
+       "skill": "deal-desk",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "blank_required",
+    "crm_headers",
+    "crm_stage_names",
+    "currency_symbols",
+    "duplicate_ids",
+    "mdy_dates",
+    "mixed_currency_column",
+    "thousands_separators"
+   ]
+  },
+  {
+   "slug": "lindqvarr",
+   "name": "Lindqvarr",
+   "domain": "lindqvarr.example",
+   "industry": "Mega-tech AI cloud division (1% sample)",
+   "archetype": "mega_tech_sample",
+   "model": "usage",
+   "motion": "hybrid",
+   "era": "legacy",
+   "size_band": "mega",
+   "staff": 60000,
+   "arr_usd": 9000000000.0,
+   "revenue_note": "division revenue; stated 1% sample of deals",
+   "sample_fraction": 0.01,
+   "founded": 2002,
+   "history_start": "2022-01-01",
+   "fy_start_month": 7,
+   "home_currency": "USD",
+   "currencies": [
+    "USD",
+    "EUR",
+    "JPY",
+    "GBP"
+   ],
+   "currency_tag": "multi",
+   "crm_style": "X",
+   "target_opportunities": 2000,
+   "backstory": "Lindqvarr's cloud division sells AI accelerators, model hosting and data services by consumption and multi-year committed spend. The bench holds a stated 1% sample of its deals. A 2025 reorg created an AI specialist overlay team.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Legal",
+    "Partners",
+    "Deal desk"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> CRO",
+     "CRO -> 25 sales managers -> 300 reps"
+    ],
+    "sales_managers": 25,
+    "quota_reps": 300
+   },
+   "customer_profile": {
+    "segments": [
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "AI labs",
+     "Retail",
+     "Fintech",
+     "Automotive",
+     "Government"
+    ],
+    "countries": [
+     "US",
+     "JP",
+     "DE",
+     "GB",
+     "FR"
+    ],
+    "employee_range": [
+     100,
+     400000
+    ],
+    "acv_range": [
+     20000,
+     5000000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-LQV-01",
+     "date": "2025-07-01",
+     "kind": "reorg",
+     "description": "AI specialist overlay team created",
+     "params": {},
+     "expected_traces": [
+      {
+       "trace": "bulk owner changes on 2025-07-01",
+       "skill": "territories",
+       "window_days": 7
+      }
+     ]
+    },
+    {
+     "id": "EV-LQV-02",
+     "date": "2026-04-01",
+     "kind": "product_launch",
+     "description": "Managed agent runtime",
+     "params": {
+      "sku": "AGENT-RT"
+     },
+     "expected_traces": [
+      {
+       "trace": "agent-runtime opportunities created from 2026-04 only",
+       "skill": "pipeline-forecast",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "blank_required",
+    "bom",
+    "cp1252",
+    "crm_headers",
+    "crm_stage_names",
+    "currency_symbols",
+    "dmy_dates",
+    "duplicate_ids",
+    "fraction_discounts",
+    "instruction_like_text",
+    "mixed_currency_column",
+    "thousands_separators"
+   ]
+  },
+  {
+   "slug": "ostravane",
+   "name": "Ostravane",
+   "domain": "ostravane.example",
+   "industry": "Mega-tech enterprise applications suite (sample)",
+   "archetype": "mega_tech_sample",
+   "model": "subscription",
+   "motion": "sales_led",
+   "era": "legacy",
+   "size_band": "mega",
+   "staff": 25000,
+   "arr_usd": 4000000000.0,
+   "revenue_note": "segment revenue; stated 2% sample of deals",
+   "sample_fraction": 0.02,
+   "founded": 1998,
+   "history_start": "2022-01-01",
+   "fy_start_month": 6,
+   "home_currency": "USD",
+   "currencies": [
+    "USD",
+    "EUR"
+   ],
+   "currency_tag": "multi",
+   "crm_style": "SF",
+   "target_opportunities": 1800,
+   "backstory": "Ostravane sells ERP and CRM suites on multi-year subscriptions, shifting customers from perpetual licences. The bench holds a stated 2% sample of its deals. A 2024 move to a partner-led mid-market model changed deal sources.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Legal",
+    "Partners",
+    "Deal desk"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> CRO",
+     "CRO -> 20 sales managers -> 220 reps"
+    ],
+    "sales_managers": 20,
+    "quota_reps": 220
+   },
+   "customer_profile": {
+    "segments": [
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "Manufacturing",
+     "Retail",
+     "Government",
+     "Healthcare",
+     "Energy"
+    ],
+    "countries": [
+     "US",
+     "DE",
+     "FR",
+     "GB",
+     "IT"
+    ],
+    "employee_range": [
+     200,
+     400000
+    ],
+    "acv_range": [
+     20000,
+     5000000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-OS-01",
+     "date": "2024-07-01",
+     "kind": "partner_overhaul",
+     "description": "Mid-market moved to partner-led selling",
+     "params": {},
+     "expected_traces": [
+      {
+       "trace": "source picklist values change 2024-07 (picklist sprawl)",
+       "skill": "data-audit",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "blank_required",
+    "bom",
+    "cp1252",
+    "crm_headers",
+    "crm_stage_names",
+    "currency_symbols",
+    "duplicate_ids",
+    "fraction_discounts",
+    "instruction_like_text",
+    "mdy_dates",
+    "mixed_currency_column",
+    "thousands_separators",
+    "trailing_whitespace"
+   ]
+  },
+  {
+   "slug": "feldspire",
+   "name": "Feldspire",
+   "domain": "feldspire.example",
+   "industry": "AI data-centre networking (hardware and software subscription)",
+   "archetype": "hardware_usage_subscription",
+   "model": "hybrid",
+   "motion": "sales_led",
+   "era": "scale_up",
+   "size_band": "mid",
+   "staff": 900,
+   "arr_usd": 210000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2016,
+   "history_start": "2022-01-01",
+   "fy_start_month": 1,
+   "home_currency": "USD",
+   "currencies": [
+    "USD",
+    "JPY",
+    "KRW"
+   ],
+   "currency_tag": "multi",
+   "crm_style": "X",
+   "target_opportunities": 600,
+   "backstory": "Feldspire sells high-speed switches with a software subscription priced per port. Hyperscalers and AI labs order in waves; a 2026 surge in AI cluster builds doubled demand.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Legal",
+    "Deal desk",
+    "Supply chain"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> CRO",
+     "CRO -> 4 sales managers -> 18 reps"
+    ],
+    "sales_managers": 4,
+    "quota_reps": 18
+   },
+   "customer_profile": {
+    "segments": [
+     "Enterprise"
+    ],
+    "industries": [
+     "AI labs",
+     "Telecom",
+     "Cloud providers",
+     "Fintech"
+    ],
+    "countries": [
+     "US",
+     "JP",
+     "KR",
+     "TW"
+    ],
+    "employee_range": [
+     500,
+     300000
+    ],
+    "acv_range": [
+     50000,
+     600000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-FS-01",
+     "date": "2026-01-01",
+     "kind": "demand_spike",
+     "description": "AI cluster build-outs double demand",
+     "params": {
+      "multiplier": 2
+     },
+     "expected_traces": [
+      {
+       "trace": "2026 bookings about 2x 2025 by quarter",
+       "skill": "pipeline-forecast",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "cp1252",
+    "crm_headers",
+    "currency_symbols",
+    "dmy_dates",
+    "instruction_like_text",
+    "mixed_currency_column",
+    "thousands_separators"
+   ],
+   "messy_skills": {
+    "cp1252": [
+     "territories"
+    ]
+   }
+  },
+  {
+   "slug": "wistmoor",
+   "name": "Wistmoor",
+   "domain": "wistmoor.example",
+   "industry": "Vertical AI for insurance claims",
+   "archetype": "enterprise_saas",
+   "model": "subscription",
+   "motion": "sales_led",
+   "era": "ai_native",
+   "size_band": "small",
+   "staff": 130,
+   "arr_usd": 18000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2022,
+   "history_start": "2022-01-01",
+   "fy_start_month": 4,
+   "home_currency": "GBP",
+   "currencies": [
+    "GBP"
+   ],
+   "currency_tag": "single",
+   "crm_style": "HS",
+   "target_opportunities": 260,
+   "backstory": "Wistmoor sells claims-automation AI to insurers on annual and multi-year contracts. Cycles are long and every deal needs procurement and security review. It added a new segment for brokers in 2026.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Legal"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> Head of Sales",
+     "Head of Sales -> 1 sales managers -> 7 reps"
+    ],
+    "sales_managers": 1,
+    "quota_reps": 7
+   },
+   "customer_profile": {
+    "segments": [
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "Insurance"
+    ],
+    "countries": [
+     "GB",
+     "IE",
+     "NL"
+    ],
+    "employee_range": [
+     200,
+     60000
+    ],
+    "acv_range": [
+     60000,
+     600000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-WM-01",
+     "date": "2026-01-01",
+     "kind": "new_segment",
+     "description": "Broker segment with a lighter plan",
+     "params": {
+      "sku": "BROKER-PLAN",
+      "segment": "Insurance brokers"
+     },
+     "expected_traces": [
+      {
+       "trace": "first recurring contracts with auto-renew from 2026-01",
+       "skill": "renewals",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "crm_headers",
+    "dmy_dates",
+    "instruction_like_text",
+    "trailing_whitespace"
+   ]
+  },
+  {
+   "slug": "parrowind",
+   "name": "Parrowind",
+   "domain": "parrowind.example",
+   "industry": "SMB accounting and payroll SaaS",
+   "archetype": "smb_inside_sales",
+   "model": "subscription",
+   "motion": "hybrid",
+   "era": "scale_up",
+   "size_band": "mid",
+   "staff": 400,
+   "arr_usd": 60000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2014,
+   "history_start": "2022-01-01",
+   "fy_start_month": 1,
+   "home_currency": "CAD",
+   "currencies": [
+    "CAD"
+   ],
+   "currency_tag": "single",
+   "crm_style": "HS",
+   "target_opportunities": 900,
+   "backstory": "Parrowind sells bookkeeping and payroll to small businesses through a free trial and an inside sales team. Annual prepay was pushed in 2024; a payments add-on launched in 2025.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Sales Development"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> CRO",
+     "CRO -> 3 sales managers -> 26 reps"
+    ],
+    "sales_managers": 3,
+    "quota_reps": 26
+   },
+   "customer_profile": {
+    "segments": [
+     "SMB"
+    ],
+    "industries": [
+     "Professional services",
+     "Construction",
+     "Hospitality",
+     "Retail"
+    ],
+    "countries": [
+     "CA"
+    ],
+    "employee_range": [
+     1,
+     200
+    ],
+    "acv_range": [
+     2000,
+     25000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-PW-01",
+     "date": "2024-09-01",
+     "kind": "billing_push",
+     "description": "Annual prepay with 15% off",
+     "params": {
+      "discount": 15
+     },
+     "expected_traces": [
+      {
+       "trace": "annual-term deals with 15% discount reason 'annual prepay' from 2024-09",
+       "skill": "deal-desk",
+       "window_days": 0
+      }
+     ]
+    },
+    {
+     "id": "EV-PW-02",
+     "date": "2025-04-01",
+     "kind": "add_on_launch",
+     "description": "Payments add-on",
+     "params": {
+      "sku": "PAYMENTS-ADDON"
+     },
+     "expected_traces": [
+      {
+       "trace": "expansion opps with PAYMENTS-ADDON from 2025-04",
+       "skill": "deal-journeys",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "blank_required",
+    "bom",
+    "crm_headers",
+    "currency_symbols",
+    "mdy_dates",
+    "trailing_whitespace"
+   ]
+  },
+  {
+   "slug": "thornquay",
+   "name": "Thornquay",
+   "domain": "thornquay.example",
+   "industry": "API marketplace for developers",
+   "archetype": "marketplace",
+   "model": "transactional",
+   "motion": "plg",
+   "era": "scale_up",
+   "size_band": "small",
+   "staff": 160,
+   "arr_usd": null,
+   "revenue_note": "gross merchandise value, not ARR",
+   "sample_fraction": 1.0,
+   "founded": 2018,
+   "history_start": "2022-01-01",
+   "fy_start_month": 1,
+   "home_currency": "EUR",
+   "currencies": [
+    "EUR"
+   ],
+   "currency_tag": "single",
+   "crm_style": "X",
+   "target_opportunities": 500,
+   "backstory": "Thornquay connects API providers with developers and takes a share of each subscription sold through it. A small partnerships team signs providers and large buyers.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> Head of Sales",
+     "Head of Sales -> 2 sales managers -> 8 reps"
+    ],
+    "sales_managers": 2,
+    "quota_reps": 8
+   },
+   "customer_profile": {
+    "segments": [
+     "SMB",
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "Software",
+     "Fintech",
+     "Media",
+     "Travel"
+    ],
+    "countries": [
+     "DE",
+     "FR",
+     "ES",
+     "PL"
+    ],
+    "employee_range": [
+     2,
+     20000
+    ],
+    "acv_range": [
+     3000,
+     150000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-TQ-01",
+     "date": "2025-02-01",
+     "kind": "contract_shift",
+     "description": "Large buyers move to annual marketplace agreements",
+     "params": {},
+     "expected_traces": [
+      {
+       "trace": "larger annual marketplace agreements from 2025",
+       "skill": "renewals",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "crm_headers",
+    "currency_symbols",
+    "dmy_dates",
+    "duplicate_ids",
+    "thousands_separators"
+   ]
+  },
+  {
+   "slug": "sallowmere",
+   "name": "Sallowmere",
+   "domain": "sallowmere.example",
+   "industry": "Feature flags and experimentation (DevOps SaaS)",
+   "archetype": "plg_freemium",
+   "model": "subscription",
+   "motion": "plg",
+   "era": "scale_up",
+   "size_band": "mid",
+   "staff": 300,
+   "arr_usd": 40000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2016,
+   "history_start": "2022-01-01",
+   "fy_start_month": 1,
+   "home_currency": "USD",
+   "currencies": [
+    "USD",
+    "EUR"
+   ],
+   "currency_tag": "multi",
+   "crm_style": "HS",
+   "target_opportunities": 700,
+   "backstory": "Sallowmere sells feature flags by seat and monthly active users, free for small teams. A sales-assist team converts large free workspaces; enterprise contracts arrived after 2024.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> CRO",
+     "CRO -> 2 sales managers -> 12 reps"
+    ],
+    "sales_managers": 2,
+    "quota_reps": 12
+   },
+   "customer_profile": {
+    "segments": [
+     "SMB",
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "Software",
+     "E-commerce",
+     "Media",
+     "Fintech"
+    ],
+    "countries": [
+     "US",
+     "GB",
+     "DE",
+     "SE"
+    ],
+    "employee_range": [
+     5,
+     20000
+    ],
+    "acv_range": [
+     1000,
+     30000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-SM-01",
+     "date": "2024-10-01",
+     "kind": "pricing_change",
+     "description": "Seat pricing gains an MAU component",
+     "params": {
+      "from": "seat",
+      "to": "seat_mau"
+     },
+     "expected_traces": [
+      {
+       "trace": "ARR step per account in the month of switch, legitimately not churn",
+       "skill": "renewals",
+       "window_days": 31
+      },
+      {
+       "trace": "price book: seat SKU inactive, seat-plus-MAU SKU active from 2024-10-01",
+       "skill": "cpq",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "blank_required",
+    "bom",
+    "crm_headers",
+    "currency_symbols",
+    "fraction_discounts",
+    "instruction_like_text",
+    "mdy_dates",
+    "mixed_currency_column"
+   ]
+  },
+  {
+   "slug": "ambershale",
+   "name": "Ambershale",
+   "domain": "ambershale.example",
+   "industry": "Enterprise data catalogue and governance",
+   "archetype": "enterprise_saas",
+   "model": "subscription",
+   "motion": "sales_led",
+   "era": "scale_up",
+   "size_band": "mid",
+   "staff": 280,
+   "arr_usd": 45000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2017,
+   "history_start": "2022-01-01",
+   "fy_start_month": 1,
+   "home_currency": "EUR",
+   "currencies": [
+    "EUR",
+    "CHF"
+   ],
+   "currency_tag": "multi",
+   "crm_style": "SF",
+   "target_opportunities": 450,
+   "backstory": "Ambershale sells data governance to regulated enterprises on three-year contracts. Deals run through security review and legal; a 2025 layoff cut two sales managers' teams.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Legal",
+    "Partners"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> CRO",
+     "CRO -> 2 sales managers -> 12 reps"
+    ],
+    "sales_managers": 2,
+    "quota_reps": 12
+   },
+   "customer_profile": {
+    "segments": [
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "Banking",
+     "Pharma",
+     "Insurance",
+     "Public sector"
+    ],
+    "countries": [
+     "DE",
+     "CH",
+     "AT",
+     "NL"
+    ],
+    "employee_range": [
+     500,
+     100000
+    ],
+    "acv_range": [
+     60000,
+     700000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-AS-01",
+     "date": "2025-03-01",
+     "kind": "layoff",
+     "description": "Two regional teams cut",
+     "params": {
+      "reps": 3
+     },
+     "expected_traces": [
+      {
+       "trace": "owner changes on their accounts within 30 days, some left orphaned",
+       "skill": "data-audit",
+       "window_days": 30
+      },
+      {
+       "trace": "territory books of departed reps need reassignment",
+       "skill": "territories",
+       "window_days": 30
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "crm_headers",
+    "crm_stage_names",
+    "currency_symbols",
+    "dmy_dates",
+    "mixed_currency_column",
+    "thousands_separators"
+   ]
+  },
+  {
+   "slug": "rimehollow",
+   "name": "Rimehollow",
+   "domain": "rimehollow.example",
+   "industry": "Database software moving from licences to cloud subscriptions",
+   "archetype": "legacy_usage_contracts",
+   "model": "usage",
+   "motion": "sales_led",
+   "era": "legacy",
+   "size_band": "large",
+   "staff": 6000,
+   "arr_usd": 900000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 1994,
+   "history_start": "2022-01-01",
+   "fy_start_month": 6,
+   "home_currency": "USD",
+   "currencies": [
+    "USD",
+    "EUR",
+    "JPY"
+   ],
+   "currency_tag": "multi",
+   "crm_style": "X",
+   "target_opportunities": 1200,
+   "backstory": "Rimehollow sells a relational database on processor-based contracts and, since 2023, consumption-based cloud subscriptions. An ERP migration in 2024 left two date formats in its exports.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Legal",
+    "Partners",
+    "Deal desk"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> CRO",
+     "CRO -> 7 sales managers -> 34 reps"
+    ],
+    "sales_managers": 7,
+    "quota_reps": 34
+   },
+   "customer_profile": {
+    "segments": [
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "Banking",
+     "Telecom",
+     "Government",
+     "Manufacturing",
+     "Retail"
+    ],
+    "countries": [
+     "US",
+     "DE",
+     "JP",
+     "GB",
+     "FR"
+    ],
+    "employee_range": [
+     500,
+     300000
+    ],
+    "acv_range": [
+     50000,
+     3000000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-RH-01",
+     "date": "2024-06-01",
+     "kind": "erp_migration",
+     "description": "Finance moved to a new ERP",
+     "params": {
+      "from": "iso",
+      "to": "mdy"
+     },
+     "expected_traces": [
+      {
+       "trace": "mixed date formats in one column split at 2024-06-01",
+       "skill": "pipeline-forecast",
+       "window_days": 0
+      }
+     ]
+    },
+    {
+     "id": "EV-RH-02",
+     "date": "2025-01-01",
+     "kind": "contract_shift",
+     "description": "Licence renewals converted to cloud subscriptions",
+     "params": {},
+     "expected_traces": [
+      {
+       "trace": "larger multi-year cloud contracts from 2025",
+       "skill": "renewals",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "blank_required",
+    "bom",
+    "cp1252",
+    "crm_headers",
+    "crm_stage_names",
+    "currency_symbols",
+    "duplicate_ids",
+    "fraction_discounts",
+    "instruction_like_text",
+    "mixed_currency_column",
+    "thousands_separators"
+   ]
+  },
+  {
+   "slug": "nimbrook",
+   "name": "Nimbrook",
+   "domain": "nimbrook.example",
+   "industry": "Backup and storage SaaS sold through MSPs",
+   "archetype": "channel_saas",
+   "model": "subscription",
+   "motion": "sales_led",
+   "era": "scale_up",
+   "size_band": "mid",
+   "staff": 550,
+   "arr_usd": 90000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2012,
+   "history_start": "2022-01-01",
+   "fy_start_month": 1,
+   "home_currency": "USD",
+   "currencies": [
+    "USD",
+    "AUD"
+   ],
+   "currency_tag": "multi",
+   "crm_style": "SF",
+   "target_opportunities": 850,
+   "backstory": "Nimbrook sells cloud backup through managed service providers, who resell it to their clients. Partner managers own the MSPs; a 2025 overhaul of the partner programme changed source values.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering",
+    "Partners"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> CRO",
+     "CRO -> 4 sales managers -> 24 reps"
+    ],
+    "sales_managers": 4,
+    "quota_reps": 24
+   },
+   "customer_profile": {
+    "segments": [
+     "SMB",
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "Managed service providers",
+     "Healthcare",
+     "Legal",
+     "Education"
+    ],
+    "countries": [
+     "US",
+     "AU",
+     "NZ",
+     "GB"
+    ],
+    "employee_range": [
+     10,
+     20000
+    ],
+    "acv_range": [
+     15000,
+     200000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-NB2-01",
+     "date": "2025-05-01",
+     "kind": "partner_overhaul",
+     "description": "Partner programme tiers rebuilt",
+     "params": {},
+     "expected_traces": [
+      {
+       "trace": "source picklist values change 2025-05 (picklist sprawl)",
+       "skill": "data-audit",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "blank_required",
+    "cp1252",
+    "crm_headers",
+    "currency_symbols",
+    "fraction_discounts",
+    "mdy_dates",
+    "mixed_currency_column",
+    "trailing_whitespace"
+   ]
+  },
+  {
+   "slug": "tellwater",
+   "name": "Tellwater",
+   "domain": "tellwater.example",
+   "industry": "AI customer-support agent (seat plus resolution pricing)",
+   "archetype": "hybrid_seat_usage",
+   "model": "hybrid",
+   "motion": "hybrid",
+   "era": "ai_native",
+   "size_band": "small",
+   "staff": 95,
+   "arr_usd": 12000000.0,
+   "revenue_note": null,
+   "sample_fraction": 1.0,
+   "founded": 2022,
+   "history_start": "2022-01-01",
+   "fy_start_month": 1,
+   "home_currency": "USD",
+   "currencies": [
+    "USD"
+   ],
+   "currency_tag": "single",
+   "crm_style": "HS",
+   "target_opportunities": 330,
+   "backstory": "Tellwater sells an AI support agent priced per seat plus each resolved conversation. Mid-market buyers trial it on one queue, then expand. A 2025 move to resolution pricing changed how renewals are sized.",
+   "departments": [
+    "Executive",
+    "Sales",
+    "Customer Success",
+    "RevOps",
+    "Marketing",
+    "Finance",
+    "Product",
+    "Engineering"
+   ],
+   "org_chart": {
+    "layers": [
+     "CEO -> Head of Sales",
+     "Head of Sales -> 1 sales managers -> 8 reps"
+    ],
+    "sales_managers": 1,
+    "quota_reps": 8
+   },
+   "customer_profile": {
+    "segments": [
+     "SMB",
+     "Mid-market",
+     "Enterprise"
+    ],
+    "industries": [
+     "E-commerce",
+     "Travel",
+     "Fintech",
+     "Telecom"
+    ],
+    "countries": [
+     "US",
+     "CA",
+     "GB"
+    ],
+    "employee_range": [
+     20,
+     30000
+    ],
+    "acv_range": [
+     15000,
+     250000
+    ]
+   },
+   "events": [
+    {
+     "id": "EV-TL-01",
+     "date": "2025-06-01",
+     "kind": "pricing_change",
+     "description": "Per-resolution pricing added to seats",
+     "params": {
+      "from": "seat",
+      "to": "seat_resolution"
+     },
+     "expected_traces": [
+      {
+       "trace": "ARR step per account in the month of switch, legitimately not churn",
+       "skill": "renewals",
+       "window_days": 31
+      },
+      {
+       "trace": "price book: seat SKU inactive, seat-plus-resolution SKU active from 2025-06-01",
+       "skill": "cpq",
+       "window_days": 0
+      }
+     ]
+    }
+   ],
+   "messy_kinds": [
+    "crm_headers",
+    "duplicate_ids",
+    "fraction_discounts",
+    "instruction_like_text",
+    "mdy_dates",
+    "thousands_separators",
+    "trailing_whitespace"
    ]
   }
  ]

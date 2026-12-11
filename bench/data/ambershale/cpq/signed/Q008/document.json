@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Stassfield",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Tove Kosgriass",
+      "email": "tove.kosgriass@stassfield.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Quin Virquia",
+      "email": "quin.virquia@ambershale.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "d4e8143613e5c815edb1a7e75f621db92d039880da3c69f00e1502d7ab7b6d63",
+    "document.html": "8863ac6ed766c072fec60e3480203f56e3ddb559aa163ede07b0656170e44626",
+    "document.pdf": "3da4aef36e4f4f54ed932d8634bee6238443ece010bdcbd6f64a6c0ee3ad1e12"
+  },
+  "replaced_characters": []
+}

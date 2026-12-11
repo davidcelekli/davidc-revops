@@ -1,0 +1,74 @@
+{
+  "account_id": "A00030",
+  "contract_id": "K000198",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC008",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 35831.47
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Leipesk Inc"
+    },
+    "discount": {
+      "page": 1,
+      "value": 5.5
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2025-08-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 37916.9
+    },
+    "net_price": {
+      "page": 1,
+      "value": 35831.47
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2024-07-16"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 45"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2024-09-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 35831.47
+    }
+  },
+  "file": "documents/DOC008.pdf",
+  "format": "pdf",
+  "hazard": "two_column",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Leipesk Inc"
+}

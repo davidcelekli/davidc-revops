@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-WIST-Q004",
+      "quote_sha256": "76797e3d247ea01550f9c0834096c488cfef8c265a14f5dc38224ac6c6fd8d01",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Pell Maesssesk",
+          "email": "pell.maesssesk@treirnmark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Zara Zixpia",
+          "email": "zara.zixpia@wistmoor.example"
+        }
+      ],
+      "document_sha256": "c7afdb24534aa092e1046a53ea3a9c273b9ab1d57245dae84cc2de22f7cb4e8c",
+      "manifest_sha256": "8d446bf73a1b85245002d3ccbc23ae58c04b276b8ece70e2e5905b9a67d2acca",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "ddd96746062c8a15b13154baaeef546607abdfa99834a7a7b669e94aa6bea450"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Pell Maesssesk",
+      "email": "pell.maesssesk@treirnmark.example",
+      "signature_text": "Pell Maesssesk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c7afdb24534aa092e1046a53ea3a9c273b9ab1d57245dae84cc2de22f7cb4e8c",
+      "manifest_sha256": "8d446bf73a1b85245002d3ccbc23ae58c04b276b8ece70e2e5905b9a67d2acca",
+      "prev_hash": "ddd96746062c8a15b13154baaeef546607abdfa99834a7a7b669e94aa6bea450",
+      "hash": "dbc7f9947f43fd067e64a05314047ab0fff3605f18452c18a957a5962a32050f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Zara Zixpia",
+      "email": "zara.zixpia@wistmoor.example",
+      "signature_text": "Zara Zixpia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c7afdb24534aa092e1046a53ea3a9c273b9ab1d57245dae84cc2de22f7cb4e8c",
+      "manifest_sha256": "8d446bf73a1b85245002d3ccbc23ae58c04b276b8ece70e2e5905b9a67d2acca",
+      "prev_hash": "dbc7f9947f43fd067e64a05314047ab0fff3605f18452c18a957a5962a32050f",
+      "hash": "16bedd87ef0b215eb636e402c3beb979995dae822aba2fe3cba23ae46517e820"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c7afdb24534aa092e1046a53ea3a9c273b9ab1d57245dae84cc2de22f7cb4e8c",
+      "manifest_sha256": "8d446bf73a1b85245002d3ccbc23ae58c04b276b8ece70e2e5905b9a67d2acca",
+      "prev_hash": "16bedd87ef0b215eb636e402c3beb979995dae822aba2fe3cba23ae46517e820",
+      "hash": "53a1669b0d6bca102ad0aaf784294e2538a64e06b0de04a9abeb1184d7998bb3"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c1435e58274bbdcb240d7028a7d984aa30368b898009e4f9d83fb0f9263e2878",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c7afdb24534aa092e1046a53ea3a9c273b9ab1d57245dae84cc2de22f7cb4e8c",
+      "manifest_sha256": "8d446bf73a1b85245002d3ccbc23ae58c04b276b8ece70e2e5905b9a67d2acca",
+      "prev_hash": "53a1669b0d6bca102ad0aaf784294e2538a64e06b0de04a9abeb1184d7998bb3",
+      "hash": "1f9a26d31753591745afddb17a1e02a36600fe8fcbf8e4abee966410784090ff"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "account_id": "A00020",
+  "contract_id": "K000015",
+  "date_style": "long_us",
+  "deleted_values": [
+    {
+      "field": "price_uplift_cap",
+      "value": 7
+    }
+  ],
+  "document_id": "DOC003",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 517600.0
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Bremhub SA"
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2025-01-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 517600.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 517600.0
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2024-02-15"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Annual upfront"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 5
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2024-02-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 517600.0
+    }
+  },
+  "file": "documents/DOC003.docx",
+  "format": "docx",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "discount",
+    "free_months",
+    "non_standard_clauses",
+    "renewal_date"
+  ],
+  "title": "Order Form - Bremhub SA"
+}

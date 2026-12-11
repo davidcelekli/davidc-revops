@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "37 Example Road",
+    "billing_contact": "Noor Nynrys",
+    "billing_email": "ap@giavloft.example",
+    "company_number": "CN-32974",
+    "name": "Giavloft",
+    "phone": "555-0159",
+    "po_number": "PO-3682",
+    "registered_address": "48 Example Road",
+    "tax_id": "EX-TAX-217762"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "30",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Giavloft",
+  "signatories": [
+    {
+      "email": "noor.nynrys@giavloft.example",
+      "name": "Noor Nynrys",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "pia.teici@cindermoss.example",
+      "name": "Pia Teici",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Giavloft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CIND-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Cindermoss Inc.",
+    "seller_name": "Cindermoss",
+    "use_case": "Automation for Giavloft"
+  }
+}

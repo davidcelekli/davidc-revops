@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CIND-Q009",
+      "quote_sha256": "92e18a00f8c4f4fc3bacc5c350b8283d8527886fa224f94badf8823e62a8a254",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dace Cinsysk",
+          "email": "dace.cinsysk@courgate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Vale Queskquae",
+          "email": "vale.queskquae@cindermoss.example"
+        }
+      ],
+      "document_sha256": "2b0264c34eac83b19833e4923000532855387a43c639aa35f79c6a76d7c71005",
+      "manifest_sha256": "9bcf856846c49e744762cf84aa3d6e5513dbdf7bde3bd01177ff69d58a84fb2e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "bc2c9206da4856460a0001bed721ca8e22309f344c085d5acc3dfdc5f27b71b0"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dace Cinsysk",
+      "email": "dace.cinsysk@courgate.example",
+      "signature_text": "Dace Cinsysk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "2b0264c34eac83b19833e4923000532855387a43c639aa35f79c6a76d7c71005",
+      "manifest_sha256": "9bcf856846c49e744762cf84aa3d6e5513dbdf7bde3bd01177ff69d58a84fb2e",
+      "prev_hash": "bc2c9206da4856460a0001bed721ca8e22309f344c085d5acc3dfdc5f27b71b0",
+      "hash": "a6ffdcbaf4d7a548b606dc1f58f458bca55b59d01dfd1bc5a0bdb43f9e3b9f9a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Vale Queskquae",
+      "email": "vale.queskquae@cindermoss.example",
+      "signature_text": "Vale Queskquae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2b0264c34eac83b19833e4923000532855387a43c639aa35f79c6a76d7c71005",
+      "manifest_sha256": "9bcf856846c49e744762cf84aa3d6e5513dbdf7bde3bd01177ff69d58a84fb2e",
+      "prev_hash": "a6ffdcbaf4d7a548b606dc1f58f458bca55b59d01dfd1bc5a0bdb43f9e3b9f9a",
+      "hash": "104112f01936716794b2b68d577b01c36505a67e3ec18e66c4543ed3a3bd592c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2b0264c34eac83b19833e4923000532855387a43c639aa35f79c6a76d7c71005",
+      "manifest_sha256": "9bcf856846c49e744762cf84aa3d6e5513dbdf7bde3bd01177ff69d58a84fb2e",
+      "prev_hash": "104112f01936716794b2b68d577b01c36505a67e3ec18e66c4543ed3a3bd592c",
+      "hash": "7ea006b3300b98f295758da907be79cc11ba7a04e576d6e42fcf79bf6c42100c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "d3409d11e2d15019918c11b11b7cfa85a189d81a347b35a78913981afab17699",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "2b0264c34eac83b19833e4923000532855387a43c639aa35f79c6a76d7c71005",
+      "manifest_sha256": "9bcf856846c49e744762cf84aa3d6e5513dbdf7bde3bd01177ff69d58a84fb2e",
+      "prev_hash": "7ea006b3300b98f295758da907be79cc11ba7a04e576d6e42fcf79bf6c42100c",
+      "hash": "7eca26f314a378175ee6cf45b826b6595956e31a9f0ab13c742d0f09ece98fe8"
+    }
+  ]
+}

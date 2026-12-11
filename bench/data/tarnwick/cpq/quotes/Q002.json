@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "4 Example Road",
+    "billing_contact": "Hana Hiaces",
+    "billing_email": "ap@heicraft.example",
+    "company_number": "CN-86414",
+    "name": "Heicraft plc",
+    "phone": "555-0124",
+    "po_number": "PO-5374",
+    "registered_address": "40 Example Road",
+    "tax_id": "EX-TAX-598588"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "56",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Heicraft plc",
+  "signatories": [
+    {
+      "email": "hana.hiaces@heicraft.example",
+      "name": "Hana Hiaces",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "odo.cexgrind@tarnwick.example",
+      "name": "Odo Cexgrind",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Heicraft plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TARN-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tarnwick Inc.",
+    "seller_name": "Tarnwick",
+    "use_case": "Compliance for Heicraft plc"
+  }
+}

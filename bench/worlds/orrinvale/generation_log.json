@@ -1,0 +1,76 @@
+{
+ "counts": {
+  "accounts": 195,
+  "activities": 875,
+  "amendments": 10,
+  "approvals": 24,
+  "arr_movements": 580,
+  "calls": 4,
+  "close_date_changes": 204,
+  "contact_roles": 422,
+  "contacts": 627,
+  "contracts": 76,
+  "crm_fields": 12,
+  "departments": 9,
+  "documents": 8,
+  "email_threads": 3,
+  "employees": 9,
+  "events": 2,
+  "forecast_calls": 34,
+  "health_signals": 302,
+  "invoices": 295,
+  "opportunities": 211,
+  "opportunity_changes": 472,
+  "plants": 126,
+  "price_changes": 4,
+  "price_rules": 6,
+  "products": 9,
+  "prospects": 64,
+  "quotes": 9,
+  "snapshot_dates": 67,
+  "snapshots": 451,
+  "stage_events": 848,
+  "stages": 6,
+  "targets": 21,
+  "territories": 3,
+  "usage": 314
+ },
+ "skipped_plants": [
+  {
+   "entry": 6,
+   "finding_type": "over_calling_rep",
+   "n": 0,
+   "reason": "no rep with 4 completed quarters",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "entry": 31,
+   "finding_type": "overloaded_book",
+   "n": 0,
+   "reason": "no peer group with 2 ramped reps",
+   "skill": "territories"
+  },
+  {
+   "entry": 35,
+   "finding_type": "ramping_decoy",
+   "n": 0,
+   "reason": "ramping rep has no peers",
+   "skill": "territories"
+  },
+  {
+   "entry": 37,
+   "finding_type": "in_band_decoy",
+   "n": 0,
+   "reason": "no peer group of 3 ramped reps without the overloaded rep",
+   "skill": "territories"
+  },
+  {
+   "entry": 48,
+   "finding_type": "quiet_decoy",
+   "n": 1,
+   "reason": "no open deal",
+   "skill": "deal-journeys"
+  }
+ ],
+ "slug": "orrinvale"
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BRAC-Q008",
+      "quote_sha256": "3534b5928ce7f2574c235d6e57cca65401316ee192e14e1dd613558a36a58241",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Milo Baessra",
+          "email": "milo.baessra@nosstack.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Noor Veizia",
+          "email": "noor.veizia@brackenvoe.example"
+        }
+      ],
+      "document_sha256": "82feb4c5f7d681ec07c20c7810efb40ecaa7d6b0c900ea624c60f690994786d0",
+      "manifest_sha256": "5abebcea08b20f8757fd3405218ad827659d7ef65a1930789e011a891983574a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "4884f3be54f0a3a27eeb2fe9398c64ae2b6e2da205f9e1c035a55ee8e80b466b"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Milo Baessra",
+      "email": "milo.baessra@nosstack.example",
+      "signature_text": "Milo Baessra",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "82feb4c5f7d681ec07c20c7810efb40ecaa7d6b0c900ea624c60f690994786d0",
+      "manifest_sha256": "5abebcea08b20f8757fd3405218ad827659d7ef65a1930789e011a891983574a",
+      "prev_hash": "4884f3be54f0a3a27eeb2fe9398c64ae2b6e2da205f9e1c035a55ee8e80b466b",
+      "hash": "c094cf3fc6f8a0bb665764e4d30c06bfd517df528e1c802b52ef634b0b8a0a8b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Noor Veizia",
+      "email": "noor.veizia@brackenvoe.example",
+      "signature_text": "Noor Veizia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "82feb4c5f7d681ec07c20c7810efb40ecaa7d6b0c900ea624c60f690994786d0",
+      "manifest_sha256": "5abebcea08b20f8757fd3405218ad827659d7ef65a1930789e011a891983574a",
+      "prev_hash": "c094cf3fc6f8a0bb665764e4d30c06bfd517df528e1c802b52ef634b0b8a0a8b",
+      "hash": "35659697d177637067c4d0dd4712f5855920ce01297264e12dd0cc46e6b78d39"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "82feb4c5f7d681ec07c20c7810efb40ecaa7d6b0c900ea624c60f690994786d0",
+      "manifest_sha256": "5abebcea08b20f8757fd3405218ad827659d7ef65a1930789e011a891983574a",
+      "prev_hash": "35659697d177637067c4d0dd4712f5855920ce01297264e12dd0cc46e6b78d39",
+      "hash": "6d0dbc6420de5a8fb34af1c38805a9212c39d5bf5d4b39874044abfb9b8f5581"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "9f6d6c3921c8c75978d8da19c986cd68d8731176b858111d8b7447b623d4e6e0",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "82feb4c5f7d681ec07c20c7810efb40ecaa7d6b0c900ea624c60f690994786d0",
+      "manifest_sha256": "5abebcea08b20f8757fd3405218ad827659d7ef65a1930789e011a891983574a",
+      "prev_hash": "6d0dbc6420de5a8fb34af1c38805a9212c39d5bf5d4b39874044abfb9b8f5581",
+      "hash": "6b022880fbc788cbc92e0e8a0a82d2c6b466be3815a301108227463df435cfc1"
+    }
+  ]
+}

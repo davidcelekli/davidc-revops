@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tialthub",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dace Nuxvesk",
+      "email": "dace.nuxvesk@tialthub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Amos Dondbyrk",
+      "email": "amos.dondbyrk@vantorel.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "e19b21e019050f1ee907f5b305dff129d21faa0b50324668613fc1421528b9cc",
+    "document.html": "b0bdf1a76a206634f931494afb8eda776dbb475de03475a7741e42aaa9bcea86",
+    "document.pdf": "652141c64577195dba9da57daa552139c85face77b1184729d1c66767770f412"
+  },
+  "replaced_characters": []
+}

@@ -207,9 +207,20 @@ def sentence(rec):
     ms = rec["milestones"]
     if not ms:
         return f"{rec['account']}: {rec['touchpoints']} touchpoints, no milestone yet."
-    parts = [f"{ms[0]['label'].lower()} {ms[0]['date']}"]
+    # name the deal when milestones come from more than one, so a gap never reads as one deal's journey when it
+    # runs from one deal's opening to a later deal's win
+    several = len({m["opportunity_id"] for m in ms if m["opportunity_id"]}) > 1
+    last = [None]
+
+    def deal(m):
+        o = m["opportunity_id"]
+        if not several or not o or o == last[0]:
+            return ""
+        last[0] = o
+        return f" ({o})"
+    parts = [f"{ms[0]['label'].lower()} {ms[0]['date']}{deal(ms[0])}"]
     for m, g in zip(ms[1:], rec["gaps_days"]):
-        parts.append(f"{m['label'].lower()} {g['days']} days later")
+        parts.append(f"{m['label'].lower()} {g['days']} days later{deal(m)}")
     lanes = ", ".join(f"{n} {k.lower()}" for k, n in rec["by_lane"].items())
     return f"{rec['account']}: " + ", ".join(parts) + f". {rec['touchpoints']} touchpoints ({lanes})."
 

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-AMBE-Q009",
+      "quote_sha256": "9869a9d96d1735431365704be9db8a556adb773484ba349ddef83b08f317fbb1",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dov Kystes",
+          "email": "dov.kystes@vurkkaesk.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Quin Virquia",
+          "email": "quin.virquia@ambershale.example"
+        }
+      ],
+      "document_sha256": "d636c496e0853932f05fb6d0f543cfa98e91992d3410884d1d3592fbdbfe62b6",
+      "manifest_sha256": "d3c0605ea4d7aa8398816a9331e54522305719e1170c56c173f145a75d2cb7c7",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "37ad831ada1444b067bd63dd478c7eecdac7635df311d57c2a23599e97c37489"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dov Kystes",
+      "email": "dov.kystes@vurkkaesk.example",
+      "signature_text": "Dov Kystes",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d636c496e0853932f05fb6d0f543cfa98e91992d3410884d1d3592fbdbfe62b6",
+      "manifest_sha256": "d3c0605ea4d7aa8398816a9331e54522305719e1170c56c173f145a75d2cb7c7",
+      "prev_hash": "37ad831ada1444b067bd63dd478c7eecdac7635df311d57c2a23599e97c37489",
+      "hash": "ce2840a8ff6b7c2a5f178319a9ced09e8f89ee9c7d1976f80eb38436bb3c691a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Quin Virquia",
+      "email": "quin.virquia@ambershale.example",
+      "signature_text": "Quin Virquia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d636c496e0853932f05fb6d0f543cfa98e91992d3410884d1d3592fbdbfe62b6",
+      "manifest_sha256": "d3c0605ea4d7aa8398816a9331e54522305719e1170c56c173f145a75d2cb7c7",
+      "prev_hash": "ce2840a8ff6b7c2a5f178319a9ced09e8f89ee9c7d1976f80eb38436bb3c691a",
+      "hash": "dc63a24115804485727d40a0b593425c7a03c8cbce10287304f7ee4d41d8b70c"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d636c496e0853932f05fb6d0f543cfa98e91992d3410884d1d3592fbdbfe62b6",
+      "manifest_sha256": "d3c0605ea4d7aa8398816a9331e54522305719e1170c56c173f145a75d2cb7c7",
+      "prev_hash": "dc63a24115804485727d40a0b593425c7a03c8cbce10287304f7ee4d41d8b70c",
+      "hash": "9a48548f02da8df688b8bd2309bab6188e28fc3ecb345f794c7e3bb62f3bdfb0"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "06288ffbf80cdc7420755a067783af83d3f725054da979852e8a9386fb1a7409",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d636c496e0853932f05fb6d0f543cfa98e91992d3410884d1d3592fbdbfe62b6",
+      "manifest_sha256": "d3c0605ea4d7aa8398816a9331e54522305719e1170c56c173f145a75d2cb7c7",
+      "prev_hash": "9a48548f02da8df688b8bd2309bab6188e28fc3ecb345f794c7e3bb62f3bdfb0",
+      "hash": "16d049b67892f5191397bb9b0fd3ccf456b01ee5022dd2b8950e9b3e49123a50"
+    }
+  ]
+}

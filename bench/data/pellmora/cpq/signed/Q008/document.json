@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Wojou Ltd",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Vale Jagreis",
+      "email": "vale.jagreis@wojou.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Jory Berkcuv",
+      "email": "jory.berkcuv@pellmora.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "7753b74caae2cff0747e169a66b1779f468fd024b4b4306f8cdd9e4a91c82c6d",
+    "document.html": "9074251dc09172824012965ed4ce9ec5666a65a6395050afeda9cfcaba5c402c",
+    "document.pdf": "d1ad74b3c150dbdef38099b36292db0c2151a104957eb3529629000c7483b0ee"
+  },
+  "replaced_characters": []
+}

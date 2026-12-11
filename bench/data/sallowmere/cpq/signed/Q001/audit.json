@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SALL-Q001",
+      "quote_sha256": "4fb8df2908df854c32d757484eb3e48388b04d798ea1b97cb49e805b7a0cf5a2",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hale Wiaxra",
+          "email": "hale.wiaxra@gaevwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Zev Stiqui",
+          "email": "zev.stiqui@sallowmere.example"
+        }
+      ],
+      "document_sha256": "19cee285f4202f23c072f6c4bbafc6b9db33a01fd31bda9cb5885c0bf5d36888",
+      "manifest_sha256": "0c5ceda8f28c907553a30a3f2ca84025747417cfb1ea9673d16f7dcc15b3336c",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "9a9706b7af387b98e33ae69fa632d1a6205c50748022ac48b9c6fd30b50a2ddb"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hale Wiaxra",
+      "email": "hale.wiaxra@gaevwell.example",
+      "signature_text": "Hale Wiaxra",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "19cee285f4202f23c072f6c4bbafc6b9db33a01fd31bda9cb5885c0bf5d36888",
+      "manifest_sha256": "0c5ceda8f28c907553a30a3f2ca84025747417cfb1ea9673d16f7dcc15b3336c",
+      "prev_hash": "9a9706b7af387b98e33ae69fa632d1a6205c50748022ac48b9c6fd30b50a2ddb",
+      "hash": "153f1ed6a8aef06395b3a71370b6e849a3fae7a5f1daad6d0bc393e9a3a514f6"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Zev Stiqui",
+      "email": "zev.stiqui@sallowmere.example",
+      "signature_text": "Zev Stiqui",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "19cee285f4202f23c072f6c4bbafc6b9db33a01fd31bda9cb5885c0bf5d36888",
+      "manifest_sha256": "0c5ceda8f28c907553a30a3f2ca84025747417cfb1ea9673d16f7dcc15b3336c",
+      "prev_hash": "153f1ed6a8aef06395b3a71370b6e849a3fae7a5f1daad6d0bc393e9a3a514f6",
+      "hash": "eb7a78debdd439c78690ae7ed53f87fb208ab6161f01b75271a16598bfa103d6"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "19cee285f4202f23c072f6c4bbafc6b9db33a01fd31bda9cb5885c0bf5d36888",
+      "manifest_sha256": "0c5ceda8f28c907553a30a3f2ca84025747417cfb1ea9673d16f7dcc15b3336c",
+      "prev_hash": "eb7a78debdd439c78690ae7ed53f87fb208ab6161f01b75271a16598bfa103d6",
+      "hash": "207483b07751b3d6cbda73e1d840a6de32715297e5372f0d9260a706d6dad3b6"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "d0c86a97889755381df470be63048415f7d7f0835318ef39d3ef2d5bbd0e5f96",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "19cee285f4202f23c072f6c4bbafc6b9db33a01fd31bda9cb5885c0bf5d36888",
+      "manifest_sha256": "0c5ceda8f28c907553a30a3f2ca84025747417cfb1ea9673d16f7dcc15b3336c",
+      "prev_hash": "207483b07751b3d6cbda73e1d840a6de32715297e5372f0d9260a706d6dad3b6",
+      "hash": "ab5d00f8ca6b0a3fd3cd0a5dcd2617e414bab32d128b2ae89ff7f8b349c34193"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-THOR-Q003",
+      "quote_sha256": "62c5030cc9e2edce18fe855d1ca660a37c40a0d521c65dab67c5151251bc7d9a",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Nyla Vothsyrn",
+          "email": "nyla.vothsyrn@hesshern.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sable Quulgreiv",
+          "email": "sable.quulgreiv@thornquay.example"
+        }
+      ],
+      "document_sha256": "654f6aec14671a0f898cb4d4a09bd8896bb85de2e4a22f7250956b1aeb4be012",
+      "manifest_sha256": "47f771e92e699df551034c3c07aaf765c51709242cb1802d1e9e6a07458efdce",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "dc81c5ea9ed8767f0a0b7b4f83f8275db8b23d384b8f7c9d76fbf9cb12f80206"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Nyla Vothsyrn",
+      "email": "nyla.vothsyrn@hesshern.example",
+      "signature_text": "Nyla Vothsyrn",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "654f6aec14671a0f898cb4d4a09bd8896bb85de2e4a22f7250956b1aeb4be012",
+      "manifest_sha256": "47f771e92e699df551034c3c07aaf765c51709242cb1802d1e9e6a07458efdce",
+      "prev_hash": "dc81c5ea9ed8767f0a0b7b4f83f8275db8b23d384b8f7c9d76fbf9cb12f80206",
+      "hash": "5d01030dca08991ec496780ef74c4783729ae2b971e3e5d6fb2d81dfa1b9c3d0"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sable Quulgreiv",
+      "email": "sable.quulgreiv@thornquay.example",
+      "signature_text": "Sable Quulgreiv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "654f6aec14671a0f898cb4d4a09bd8896bb85de2e4a22f7250956b1aeb4be012",
+      "manifest_sha256": "47f771e92e699df551034c3c07aaf765c51709242cb1802d1e9e6a07458efdce",
+      "prev_hash": "5d01030dca08991ec496780ef74c4783729ae2b971e3e5d6fb2d81dfa1b9c3d0",
+      "hash": "74e4ae1766d89ecf72a226247ef49b05bbbff5468781bd37c9cb1039606a5509"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "654f6aec14671a0f898cb4d4a09bd8896bb85de2e4a22f7250956b1aeb4be012",
+      "manifest_sha256": "47f771e92e699df551034c3c07aaf765c51709242cb1802d1e9e6a07458efdce",
+      "prev_hash": "74e4ae1766d89ecf72a226247ef49b05bbbff5468781bd37c9cb1039606a5509",
+      "hash": "fd1fc8f401a4318c62b44ead42f1c5074da02ad4fd48c773e4fec40e365a291e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "b5f8bbe35270a9b0c3077100b0e2fcc6f9cec622f796968d2574f99d41ffb8cc",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "654f6aec14671a0f898cb4d4a09bd8896bb85de2e4a22f7250956b1aeb4be012",
+      "manifest_sha256": "47f771e92e699df551034c3c07aaf765c51709242cb1802d1e9e6a07458efdce",
+      "prev_hash": "fd1fc8f401a4318c62b44ead42f1c5074da02ad4fd48c773e4fec40e365a291e",
+      "hash": "aa230f8cada05f80b2cb5367b5a1c4ff7387475bd7f026f65d65c156ece1621b"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BRAC-Q001",
+      "quote_sha256": "f4b055db578e6760deaffb9331baaddfc843da95ae7ee44edbaa95a41a3baa23",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Keld Courgrou",
+          "email": "keld.courgrou@siafial.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Edda Fouquar",
+          "email": "edda.fouquar@brackenvoe.example"
+        }
+      ],
+      "document_sha256": "a110d4857e18adc3beb98d287aee9a0a4297c97f2dec2b1a365408c9c77df100",
+      "manifest_sha256": "6c1d9945f2ba9a7d05c0d7fcf71d32264feebd115fce16392f71ef5df1128d79",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "efccee64f423e95396051d79eb08c7b0ec589f4f48d7acb0990e5f703fc4cb4b"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Keld Courgrou",
+      "email": "keld.courgrou@siafial.example",
+      "signature_text": "Keld Courgrou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "a110d4857e18adc3beb98d287aee9a0a4297c97f2dec2b1a365408c9c77df100",
+      "manifest_sha256": "6c1d9945f2ba9a7d05c0d7fcf71d32264feebd115fce16392f71ef5df1128d79",
+      "prev_hash": "efccee64f423e95396051d79eb08c7b0ec589f4f48d7acb0990e5f703fc4cb4b",
+      "hash": "93d99985dcd5ff43289f3de25c48c8072d314419900c7c34081357f8b314b65a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Edda Fouquar",
+      "email": "edda.fouquar@brackenvoe.example",
+      "signature_text": "Edda Fouquar",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a110d4857e18adc3beb98d287aee9a0a4297c97f2dec2b1a365408c9c77df100",
+      "manifest_sha256": "6c1d9945f2ba9a7d05c0d7fcf71d32264feebd115fce16392f71ef5df1128d79",
+      "prev_hash": "93d99985dcd5ff43289f3de25c48c8072d314419900c7c34081357f8b314b65a",
+      "hash": "0d5c5e5778cd79ac92aef91f77a6fc515adbb041d40867afc6faa183592c48ad"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a110d4857e18adc3beb98d287aee9a0a4297c97f2dec2b1a365408c9c77df100",
+      "manifest_sha256": "6c1d9945f2ba9a7d05c0d7fcf71d32264feebd115fce16392f71ef5df1128d79",
+      "prev_hash": "0d5c5e5778cd79ac92aef91f77a6fc515adbb041d40867afc6faa183592c48ad",
+      "hash": "4de6c41611934b8cb92b595372298effdd804c1b535d85c74eb7903b0ed7b041"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "87df84f3df58508530d0c79f94e6f2e6b1f420d3ff03fbb1a3098ea8693716f3",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a110d4857e18adc3beb98d287aee9a0a4297c97f2dec2b1a365408c9c77df100",
+      "manifest_sha256": "6c1d9945f2ba9a7d05c0d7fcf71d32264feebd115fce16392f71ef5df1128d79",
+      "prev_hash": "4de6c41611934b8cb92b595372298effdd804c1b535d85c74eb7903b0ed7b041",
+      "hash": "7ab78836a0e3af55f6511d2b996098e720b15157a0b0ad67ba47a730b3666cef"
+    }
+  ]
+}

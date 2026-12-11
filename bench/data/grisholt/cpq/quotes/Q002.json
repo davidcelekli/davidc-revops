@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "59 Example Road",
+    "billing_contact": "Faro Linoun",
+    "billing_email": "ap@tomgrove.example",
+    "company_number": "CN-25852",
+    "name": "Tomgrove",
+    "phone": "555-0129",
+    "po_number": "PO-4164",
+    "registered_address": "31 Example Road",
+    "tax_id": "EX-TAX-630285"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "39",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Tomgrove",
+  "signatories": [
+    {
+      "email": "faro.linoun@tomgrove.example",
+      "name": "Faro Linoun",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ines.niltjae@grisholt.example",
+      "name": "Ines Niltjae",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Tomgrove only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GRIS-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Grisholt Inc.",
+    "seller_name": "Grisholt",
+    "use_case": "Compliance for Tomgrove"
+  }
+}

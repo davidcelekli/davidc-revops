@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-GRIS-Q004",
+      "quote_sha256": "9982676ab2f4a4573c6fc9c556daaf917810e684916d12bee172ae4b7bb803b5",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Alder Lurndro",
+          "email": "alder.lurndro@buvpae.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sable Quyquilt",
+          "email": "sable.quyquilt@grisholt.example"
+        }
+      ],
+      "document_sha256": "17d626458cc069b4940b25db078127c9ee97e6fd2ac3ff0d3e50bf174d5445e5",
+      "manifest_sha256": "567ed60a0ce331a2899a106193ffc1337df011f7ec62246c9e5a8287b433bb3d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "794d2fd70c188a290bc95287a029eb1cf67fada25d76102b7772bb015fc2bbd5"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Alder Lurndro",
+      "email": "alder.lurndro@buvpae.example",
+      "signature_text": "Alder Lurndro",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "17d626458cc069b4940b25db078127c9ee97e6fd2ac3ff0d3e50bf174d5445e5",
+      "manifest_sha256": "567ed60a0ce331a2899a106193ffc1337df011f7ec62246c9e5a8287b433bb3d",
+      "prev_hash": "794d2fd70c188a290bc95287a029eb1cf67fada25d76102b7772bb015fc2bbd5",
+      "hash": "eecc47211d7d5feefc63edf5e516c958ae98efee3780d0fac907bf601f845972"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sable Quyquilt",
+      "email": "sable.quyquilt@grisholt.example",
+      "signature_text": "Sable Quyquilt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "17d626458cc069b4940b25db078127c9ee97e6fd2ac3ff0d3e50bf174d5445e5",
+      "manifest_sha256": "567ed60a0ce331a2899a106193ffc1337df011f7ec62246c9e5a8287b433bb3d",
+      "prev_hash": "eecc47211d7d5feefc63edf5e516c958ae98efee3780d0fac907bf601f845972",
+      "hash": "51c97d708329843c7fe1f230c05a8355a5c29f819f4d722556f660bf3f26861d"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "17d626458cc069b4940b25db078127c9ee97e6fd2ac3ff0d3e50bf174d5445e5",
+      "manifest_sha256": "567ed60a0ce331a2899a106193ffc1337df011f7ec62246c9e5a8287b433bb3d",
+      "prev_hash": "51c97d708329843c7fe1f230c05a8355a5c29f819f4d722556f660bf3f26861d",
+      "hash": "027c8023580041635a82349354b915f323af284512dc2ad59c167ad6b154791c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "5adbddeb5f159e6be85ac3df34b06fec6fe2f605080dce185c018d77a01e10b3",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "17d626458cc069b4940b25db078127c9ee97e6fd2ac3ff0d3e50bf174d5445e5",
+      "manifest_sha256": "567ed60a0ce331a2899a106193ffc1337df011f7ec62246c9e5a8287b433bb3d",
+      "prev_hash": "027c8023580041635a82349354b915f323af284512dc2ad59c167ad6b154791c",
+      "hash": "36b7b9435933ae5efad7c1e74afd492fd96fff9154fb06e817abd41862f2669e"
+    }
+  ]
+}

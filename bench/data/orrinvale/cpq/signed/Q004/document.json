@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Pendloft GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Cass Wossmoth",
+      "email": "cass.wossmoth@pendloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Kaia Drakath",
+      "email": "kaia.drakath@orrinvale.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "9b76a807aeda669e2f42ffc9aae189c8f34bfb7144d465bdb4c1632e67eed2bb",
+    "document.html": "f9aeb7e9b773e326614d85b8853d56476cf4d48e3961e367e0bcb067e3626baa",
+    "document.pdf": "baa7df06a9ad85c15454bac1dfa89949e7e56df9dae0b2d44b27476c28e9c128"
+  },
+  "replaced_characters": []
+}

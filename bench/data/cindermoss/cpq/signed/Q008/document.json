@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Woudrir",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Faro Keico",
+      "email": "faro.keico@woudrir.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hana Wyzilt",
+      "email": "hana.wyzilt@cindermoss.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "2f5c6a679bbf493cc5694193a28d1ce1e7323e726a6b53c363e8130c5e052c16",
+    "document.html": "58466c9ca5977417be28f930d66f42b00d84da32afb9d114c365b7c97590eb70",
+    "document.pdf": "6e7398bdf1e556afb4dcfd3141fb964d8fe9e4ed44980ec27f2cd2882670446f"
+  },
+  "replaced_characters": []
+}

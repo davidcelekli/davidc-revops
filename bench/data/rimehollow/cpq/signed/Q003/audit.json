@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-RIME-Q003",
+      "quote_sha256": "db3c512fc0e7084f3ea8824296b4c0be3818a852fd16f0ab4195f3d1726746e9",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Hollis Rarnceiv",
+          "email": "hollis.rarnceiv@koworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Mael Quaerktrund",
+          "email": "mael.quaerktrund@rimehollow.example"
+        }
+      ],
+      "document_sha256": "ffb629091414c73e8ee8c95195cad9337b8b5f16f669af70320b8df721b09b19",
+      "manifest_sha256": "93032d068c06e708eaa71f9230ece0bafa141b9ebdcb9af6d9e0ed966d0d9a48",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "055d598ea33a85298a1ab2289eeb4c280441009480605daf9598b2d3be1dc4fe"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Hollis Rarnceiv",
+      "email": "hollis.rarnceiv@koworks.example",
+      "signature_text": "Hollis Rarnceiv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ffb629091414c73e8ee8c95195cad9337b8b5f16f669af70320b8df721b09b19",
+      "manifest_sha256": "93032d068c06e708eaa71f9230ece0bafa141b9ebdcb9af6d9e0ed966d0d9a48",
+      "prev_hash": "055d598ea33a85298a1ab2289eeb4c280441009480605daf9598b2d3be1dc4fe",
+      "hash": "a49a296ce7aed940cff0b6cc51d025566b450ce8e436bc9e1a886bec7f30383a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Mael Quaerktrund",
+      "email": "mael.quaerktrund@rimehollow.example",
+      "signature_text": "Mael Quaerktrund",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ffb629091414c73e8ee8c95195cad9337b8b5f16f669af70320b8df721b09b19",
+      "manifest_sha256": "93032d068c06e708eaa71f9230ece0bafa141b9ebdcb9af6d9e0ed966d0d9a48",
+      "prev_hash": "a49a296ce7aed940cff0b6cc51d025566b450ce8e436bc9e1a886bec7f30383a",
+      "hash": "738587c3acc11b2d1f0339e085dc517397600c668de3fccb92b9bc86ad139e8b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ffb629091414c73e8ee8c95195cad9337b8b5f16f669af70320b8df721b09b19",
+      "manifest_sha256": "93032d068c06e708eaa71f9230ece0bafa141b9ebdcb9af6d9e0ed966d0d9a48",
+      "prev_hash": "738587c3acc11b2d1f0339e085dc517397600c668de3fccb92b9bc86ad139e8b",
+      "hash": "c1d5d62d18a82fc6f7591fefdd468b42409d1e2ba9659c8d06155d8e18015ca0"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "6351477439591f4b77e3007db863916b7e6fafbf901326f4b1a6fac5fb8cecf7",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ffb629091414c73e8ee8c95195cad9337b8b5f16f669af70320b8df721b09b19",
+      "manifest_sha256": "93032d068c06e708eaa71f9230ece0bafa141b9ebdcb9af6d9e0ed966d0d9a48",
+      "prev_hash": "c1d5d62d18a82fc6f7591fefdd468b42409d1e2ba9659c8d06155d8e18015ca0",
+      "hash": "3e1209e6b86697ac8ba203a5bbe7a7e13d0dd3b6b67b8e6d36a8a569a76da2ae"
+    }
+  ]
+}

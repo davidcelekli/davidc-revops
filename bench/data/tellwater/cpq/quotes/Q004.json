@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "85 Example Road",
+    "billing_contact": "Rhea Zeirkshaex",
+    "billing_email": "ap@laelworks.example",
+    "company_number": "CN-47193",
+    "name": "Laelworks",
+    "phone": "555-0110",
+    "po_number": "PO-9434",
+    "registered_address": "50 Example Road",
+    "tax_id": "EX-TAX-256141"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "15",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Laelworks",
+  "signatories": [
+    {
+      "email": "rhea.zeirkshaex@laelworks.example",
+      "name": "Rhea Zeirkshaex",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "soren.bradrern@tellwater.example",
+      "name": "Soren Bradrern",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Laelworks only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TELL-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tellwater Inc.",
+    "seller_name": "Tellwater",
+    "use_case": "Analytics for Laelworks"
+  }
+}

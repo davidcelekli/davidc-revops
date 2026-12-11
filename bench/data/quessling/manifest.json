@@ -1,0 +1,1133 @@
+{
+  "as_of": "2026-11-30",
+  "errors": [],
+  "placeholders": {
+    "data": "bench/data/<slug>",
+    "run": "bench/out/<run_id>/<slug>"
+  },
+  "schema": "revops-bench.data-manifest.v1",
+  "skills": {
+    "call-notes": {
+      "commands": {
+        "email": [
+          "python3",
+          "skills/revops-call-notes/scripts/call_notes.py",
+          "--crm",
+          "csv",
+          "--records",
+          "{data}/call-notes/records.csv",
+          "--config",
+          "{data}/call-notes/config.json",
+          "--calls",
+          "{data}/call-notes/emails",
+          "--proposals",
+          "{data}/call-notes/proposals.email.json",
+          "--out",
+          "{run}/call-notes/email"
+        ],
+        "notes": [
+          "python3",
+          "skills/revops-call-notes/scripts/call_notes.py",
+          "--crm",
+          "csv",
+          "--records",
+          "{data}/call-notes/records.csv",
+          "--config",
+          "{data}/call-notes/config.json",
+          "--calls",
+          "{data}/call-notes/calls",
+          "--proposals",
+          "{data}/call-notes/proposals.notes.json",
+          "--out",
+          "{run}/call-notes/notes"
+        ]
+      },
+      "dir": "call-notes",
+      "files": null,
+      "notes": [
+        "exported by lane B2 (see its module for file provenance)"
+      ]
+    },
+    "claim-check": {
+      "commands": {
+        "check": [
+          "python3",
+          "skills/revops-claim-check/scripts/check_claims.py",
+          "--doc",
+          "{data}/claim-check/qbr_draft.md",
+          "--claims",
+          "{data}/claim-check/claims.json",
+          "--data",
+          "{data}/claim-check/data",
+          "--config",
+          "{data}/claim-check/config.json",
+          "--out",
+          "{run}/claim-check/check"
+        ],
+        "pack": [
+          "python3",
+          "skills/revops-claim-check/scripts/build_pack.py",
+          "--kind",
+          "qbr",
+          "--pipeline",
+          "{run}/pipeline-forecast/main",
+          "--deal-desk",
+          "{run}/deal-desk/main",
+          "--data-audit",
+          "{run}/data-audit/main",
+          "--icp",
+          "{run}/icp-scoring/main",
+          "--territories",
+          "{run}/territories/main",
+          "--renewals",
+          "{run}/renewals/main",
+          "--revenue",
+          "{revenue}",
+          "--commentary",
+          "{data}/claim-check/commentary.json",
+          "--config",
+          "{data}/claim-check/config.json",
+          "--out",
+          "{run}/claim-check/pack"
+        ],
+        "pack_note": "no --root: build_pack needs it to contain every input folder (run and data alike), and its default is their common parent; run after the other skills; drop each input flag (--pipeline ... --revenue) whose folder lacks its file (build_pack exits 1 on a named folder without it; an omitted flag is a flagged data gap); a refused pack exits 1 and writes build_failures.* only",
+        "placeholders": {
+          "data": "bench/data/<slug>",
+          "revenue": "{data}/claim-check/revenue when it exists (copied from lane B1's dashboards/data); else drop --revenue",
+          "run": "bench/out/<run_id>/<slug>"
+        }
+      },
+      "dir": "claim-check",
+      "files": null,
+      "notes": [
+        "exported by lane B2 (see its module for file provenance)"
+      ]
+    },
+    "cpq": {
+      "commands": {
+        "catalogue": [
+          "node",
+          "skills/revops-cpq/scripts/catalogue_check.ts",
+          "--catalogue",
+          "{data}/cpq/products.csv",
+          "--rules",
+          "{data}/cpq/price_rules.csv",
+          "--as-of",
+          "2026-11-30",
+          "--out",
+          "{run}/cpq/catalogue"
+        ],
+        "document": [
+          "node",
+          "skills/revops-cpq/scripts/document.ts",
+          "--quote",
+          "{run}/cpq/{id}/quote/priced_quote.json",
+          "--out",
+          "{run}/cpq/{id}/document"
+        ],
+        "placeholders": {
+          "data": "bench/data/<slug>",
+          "id": "quote id",
+          "run": "bench/out/<run_id>/<slug>"
+        },
+        "price": [
+          "node",
+          "skills/revops-cpq/scripts/price.ts",
+          "--catalogue",
+          "{data}/cpq/products.csv",
+          "--rules",
+          "{data}/cpq/price_rules.csv",
+          "--quote",
+          "{data}/cpq/quotes/{id}.json",
+          "--out",
+          "{run}/cpq/{id}/quote"
+        ],
+        "verify": [
+          "node",
+          "skills/revops-cpq/scripts/verify.ts",
+          "--signed",
+          "{data}/cpq/<manifest verify_target>"
+        ],
+        "verify_note": "stdout is verify.json; save it as {run}/cpq/{id}/verify.json (exit 1 on a tampered folder)"
+      },
+      "dir": "cpq",
+      "files": null,
+      "notes": [
+        "exported by lane B2 (see its module for file provenance)"
+      ]
+    },
+    "dashboards": {
+      "commands": {
+        "call-notes": [
+          "python3",
+          "skills/revops-dashboards/scripts/build_dashboard.py",
+          "--from-skill",
+          "{run}/call-notes/notes",
+          "--out",
+          "{run}/dashboards/call-notes"
+        ],
+        "data-audit": [
+          "python3",
+          "skills/revops-dashboards/scripts/build_dashboard.py",
+          "--from-skill",
+          "{run}/data-audit/main",
+          "--out",
+          "{run}/dashboards/data-audit"
+        ],
+        "deal-desk": [
+          "python3",
+          "skills/revops-dashboards/scripts/build_dashboard.py",
+          "--from-skill",
+          "{run}/deal-desk/main",
+          "--out",
+          "{run}/dashboards/deal-desk"
+        ],
+        "icp-scoring": [
+          "python3",
+          "skills/revops-dashboards/scripts/build_dashboard.py",
+          "--from-skill",
+          "{run}/icp-scoring/main",
+          "--out",
+          "{run}/dashboards/icp-scoring"
+        ],
+        "pipeline-forecast": [
+          "python3",
+          "skills/revops-dashboards/scripts/build_dashboard.py",
+          "--from-skill",
+          "{run}/pipeline-forecast/main",
+          "--out",
+          "{run}/dashboards/pipeline-forecast",
+          "--source-data",
+          "{data}/pipeline-forecast"
+        ],
+        "revenue": [
+          "python3",
+          "skills/revops-dashboards/scripts/build_dashboard.py",
+          "--spec",
+          "{data}/dashboards/revenue.json",
+          "--out",
+          "{run}/dashboards/revenue"
+        ],
+        "territories": [
+          "python3",
+          "skills/revops-dashboards/scripts/build_dashboard.py",
+          "--from-skill",
+          "{run}/territories/main",
+          "--out",
+          "{run}/dashboards/territories"
+        ]
+      },
+      "dir": "dashboards",
+      "files": {
+        "data/revenue_arr_bridge.csv": {
+          "encoding": "utf-8",
+          "messy": [],
+          "rows": 9,
+          "trace": {
+            "collection": "arr_movements",
+            "column": null,
+            "derived": "aggregate"
+          }
+        },
+        "data/revenue_arr_movements.csv": {
+          "encoding": "utf-8",
+          "messy": [],
+          "rows": 215,
+          "trace": {
+            "collection": "arr_movements",
+            "column": null,
+            "derived": "aggregate"
+          }
+        },
+        "data/revenue_at_risk.csv": {
+          "encoding": "utf-8",
+          "messy": [],
+          "rows": 8,
+          "trace": {
+            "collection": "arr_movements",
+            "column": null,
+            "derived": "aggregate"
+          }
+        },
+        "data/revenue_closed_won_daily.csv": {
+          "encoding": "utf-8",
+          "messy": [],
+          "rows": 347,
+          "trace": {
+            "collection": "opportunities",
+            "column": null,
+            "derived": "aggregate"
+          }
+        },
+        "data/revenue_forecast_tiers.csv": {
+          "encoding": "utf-8",
+          "messy": [],
+          "rows": 6,
+          "trace": {
+            "collection": "opportunities",
+            "column": null,
+            "derived": "aggregate"
+          }
+        },
+        "data/revenue_pipeline_coverage.csv": {
+          "encoding": "utf-8",
+          "messy": [],
+          "rows": 2,
+          "trace": {
+            "collection": "opportunities",
+            "column": null,
+            "derived": "aggregate"
+          }
+        },
+        "data/revenue_retention.csv": {
+          "encoding": "utf-8",
+          "messy": [],
+          "rows": 9,
+          "trace": {
+            "collection": "arr_movements",
+            "column": null,
+            "derived": "aggregate"
+          }
+        },
+        "data/revenue_targets.csv": {
+          "encoding": "utf-8",
+          "messy": [],
+          "rows": 9,
+          "trace": {
+            "collection": "targets",
+            "column": null,
+            "derived": "aggregate"
+          }
+        },
+        "revenue.json": {
+          "encoding": "utf-8",
+          "messy": [],
+          "rows": null,
+          "trace": null
+        }
+      },
+      "messy_applied": {},
+      "messy_declared": [],
+      "notes": [
+        "dashboards takes canonical inputs only: no header style or messy kind on revenue_*.csv",
+        "the revenue run is not in schema/outputs.v1.json yet (lead: add run 'revenue' if it is graded)"
+      ]
+    },
+    "data-audit": {
+      "commands": {
+        "main": [
+          "python3",
+          "skills/revops-data-audit/scripts/data_audit.py",
+          "--opportunities",
+          "{data}/data-audit/opportunities.csv",
+          "--accounts",
+          "{data}/data-audit/accounts.csv",
+          "--contacts",
+          "{data}/data-audit/contacts.csv",
+          "--contact-roles",
+          "{data}/data-audit/contact_roles.csv",
+          "--fields",
+          "{data}/data-audit/fields.csv",
+          "--users",
+          "{data}/data-audit/users.csv",
+          "--stages",
+          "{data}/data-audit/stages.csv",
+          "--config",
+          "{data}/data-audit/config.json",
+          "--as-of",
+          "2026-11-30",
+          "--out",
+          "{run}/data-audit/main"
+        ]
+      },
+      "dir": "data-audit",
+      "files": {
+        "accounts.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 569,
+          "trace": {
+            "collection": "accounts",
+            "column": "account_id"
+          }
+        },
+        "config.json": {
+          "encoding": "utf-8",
+          "messy": [],
+          "rows": null,
+          "trace": null
+        },
+        "contact_roles.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 1720,
+          "trace": {
+            "collection": "contact_roles",
+            "column": "opportunity_id"
+          }
+        },
+        "contacts.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 1880,
+          "trace": {
+            "collection": "contacts",
+            "column": "CONTACT ID"
+          }
+        },
+        "fields.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 12,
+          "trace": {
+            "collection": "crm_fields",
+            "column": "Field",
+            "header": " Field "
+          }
+        },
+        "opportunities.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 861,
+          "trace": {
+            "collection": "opportunities",
+            "column": "RECORD ID"
+          }
+        },
+        "stages.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 6,
+          "trace": {
+            "collection": "stages",
+            "column": "DEAL STAGE"
+          }
+        },
+        "users.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 31,
+          "trace": {
+            "collection": "employees",
+            "column": "USER ID"
+          }
+        }
+      },
+      "messy_applied": {
+        "blank_required": [
+          "(world data)"
+        ],
+        "crm_headers": [
+          "accounts.csv",
+          "contact_roles.csv",
+          "contacts.csv",
+          "fields.csv",
+          "opportunities.csv",
+          "stages.csv",
+          "users.csv"
+        ]
+      },
+      "messy_declared": [
+        "blank_required",
+        "crm_headers"
+      ],
+      "notes": []
+    },
+    "deal-desk": {
+      "commands": {
+        "main": [
+          "python3",
+          "skills/revops-deal-desk/scripts/deal_check.py",
+          "--deals",
+          "{data}/deal-desk/deals.csv",
+          "--price-book",
+          "{data}/deal-desk/price_book.csv",
+          "--invoices",
+          "{data}/deal-desk/invoices.csv",
+          "--amendments",
+          "{data}/deal-desk/amendments.csv",
+          "--policy",
+          "{data}/deal-desk/policy.json",
+          "--as-of",
+          "2026-11-30",
+          "--out",
+          "{run}/deal-desk/main"
+        ]
+      },
+      "dir": "deal-desk",
+      "files": {
+        "amendments.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers",
+            "mdy_dates"
+          ],
+          "rows": 37,
+          "trace": {
+            "collection": "opportunities",
+            "column": "DEAL ID"
+          }
+        },
+        "deals.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers",
+            "mdy_dates"
+          ],
+          "rows": 839,
+          "trace": {
+            "collection": "opportunities",
+            "column": "DEAL ID",
+            "derived": "one row per deal_terms.line_items entry"
+          }
+        },
+        "invoices.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers",
+            "mdy_dates"
+          ],
+          "rows": 813,
+          "trace": {
+            "collection": "invoices",
+            "column": "INVOICE ID"
+          }
+        },
+        "policy.json": {
+          "encoding": "utf-8",
+          "messy": [],
+          "rows": null,
+          "trace": null
+        },
+        "price_book.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 8,
+          "trace": {
+            "collection": "products",
+            "column": "PRODUCT",
+            "derived": "product = product name"
+          }
+        }
+      },
+      "messy_applied": {
+        "crm_headers": [
+          "amendments.csv",
+          "deals.csv",
+          "invoices.csv",
+          "price_book.csv"
+        ],
+        "mdy_dates": [
+          "amendments.csv",
+          "deals.csv",
+          "invoices.csv"
+        ]
+      },
+      "messy_declared": [
+        "crm_headers",
+        "mdy_dates"
+      ],
+      "notes": []
+    },
+    "deal-journeys": {
+      "commands": {
+        "main": [
+          "python3",
+          "skills/revops-deal-journeys/scripts/deal_journeys.py",
+          "--opportunities",
+          "{data}/deal-journeys/opportunities.csv",
+          "--stage-history",
+          "{data}/deal-journeys/stage_history.csv",
+          "--activities",
+          "{data}/deal-journeys/activities.csv",
+          "--contact-roles",
+          "{data}/deal-journeys/contact_roles.csv",
+          "--config",
+          "{data}/deal-journeys/config.json",
+          "--as-of",
+          "2026-11-30",
+          "--out",
+          "{run}/deal-journeys/main"
+        ]
+      },
+      "dir": "deal-journeys",
+      "files": {
+        "activities.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 2905,
+          "trace": {
+            "collection": "activities",
+            "column": "RECORD ID",
+            "derived": "row order = world activities sorted by (date, id); blank id = account-only"
+          }
+        },
+        "config.json": {
+          "encoding": "utf-8",
+          "messy": [],
+          "rows": null,
+          "trace": null
+        },
+        "contact_roles.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 1720,
+          "trace": {
+            "collection": "contact_roles",
+            "column": "RECORD ID"
+          }
+        },
+        "opportunities.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 861,
+          "trace": {
+            "collection": "opportunities",
+            "column": "RECORD ID"
+          }
+        },
+        "stage_history.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 3542,
+          "trace": {
+            "collection": "stage_events",
+            "column": "RECORD ID"
+          }
+        }
+      },
+      "messy_applied": {
+        "crm_headers": [
+          "activities.csv",
+          "contact_roles.csv",
+          "opportunities.csv",
+          "stage_history.csv"
+        ],
+        "crm_stage_names": [
+          "(world data)"
+        ]
+      },
+      "messy_declared": [
+        "crm_headers",
+        "crm_stage_names"
+      ],
+      "notes": []
+    },
+    "doc-extract": {
+      "commands": {
+        "DOC001": [
+          "node",
+          "skills/revops-doc-extract/scripts/parse.ts",
+          "--in",
+          "{data}/doc-extract/documents/DOC001.pdf",
+          "--out",
+          "{run}/doc-extract/DOC001"
+        ],
+        "DOC002": [
+          "node",
+          "skills/revops-doc-extract/scripts/parse.ts",
+          "--in",
+          "{data}/doc-extract/documents/DOC002.pdf",
+          "--out",
+          "{run}/doc-extract/DOC002"
+        ],
+        "DOC003": [
+          "node",
+          "skills/revops-doc-extract/scripts/parse.ts",
+          "--in",
+          "{data}/doc-extract/documents/DOC003.html",
+          "--out",
+          "{run}/doc-extract/DOC003"
+        ],
+        "DOC004": [
+          "node",
+          "skills/revops-doc-extract/scripts/parse.ts",
+          "--in",
+          "{data}/doc-extract/documents/DOC004.md",
+          "--out",
+          "{run}/doc-extract/DOC004"
+        ],
+        "DOC005": [
+          "node",
+          "skills/revops-doc-extract/scripts/parse.ts",
+          "--in",
+          "{data}/doc-extract/documents/DOC005.docx",
+          "--out",
+          "{run}/doc-extract/DOC005"
+        ],
+        "DOC006": [
+          "node",
+          "skills/revops-doc-extract/scripts/parse.ts",
+          "--in",
+          "{data}/doc-extract/documents/DOC006.pdf",
+          "--out",
+          "{run}/doc-extract/DOC006"
+        ],
+        "DOC007": [
+          "node",
+          "skills/revops-doc-extract/scripts/parse.ts",
+          "--in",
+          "{data}/doc-extract/documents/DOC007.pdf",
+          "--out",
+          "{run}/doc-extract/DOC007"
+        ],
+        "DOC008": [
+          "node",
+          "skills/revops-doc-extract/scripts/parse.ts",
+          "--in",
+          "{data}/doc-extract/documents/DOC008.pdf",
+          "--out",
+          "{run}/doc-extract/DOC008"
+        ]
+      },
+      "dir": "doc-extract",
+      "files": null,
+      "notes": [
+        "exported by lane B2 (see its module for file provenance)"
+      ]
+    },
+    "icp-scoring": {
+      "commands": {
+        "main": [
+          "python3",
+          "skills/revops-icp-scoring/scripts/icp_score.py",
+          "--customers",
+          "{data}/icp-scoring/customers.csv",
+          "--prospects",
+          "{data}/icp-scoring/prospects.csv",
+          "--lost",
+          "{data}/icp-scoring/lost_deals.csv",
+          "--config",
+          "{data}/icp-scoring/config.json",
+          "--out",
+          "{run}/icp-scoring/main"
+        ]
+      },
+      "dir": "icp-scoring",
+      "files": {
+        "config.json": {
+          "encoding": "utf-8",
+          "messy": [],
+          "rows": null,
+          "trace": null
+        },
+        "customers.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 160,
+          "trace": {
+            "collection": "accounts",
+            "column": "ASSOCIATED COMPANY ID"
+          }
+        },
+        "lost_deals.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 254,
+          "trace": {
+            "collection": "opportunities",
+            "column": "RECORD ID"
+          }
+        },
+        "prospects.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 130,
+          "trace": {
+            "collection": "prospects",
+            "column": "PROSPECT ID"
+          }
+        }
+      },
+      "messy_applied": {
+        "crm_headers": [
+          "customers.csv",
+          "lost_deals.csv",
+          "prospects.csv"
+        ]
+      },
+      "messy_declared": [
+        "crm_headers"
+      ],
+      "notes": [
+        "lost_deals.csv holds lost new-logo deals at accounts that never became customers"
+      ]
+    },
+    "pipeline-forecast": {
+      "commands": {
+        "main": [
+          "python3",
+          "skills/revops-pipeline-forecast/scripts/pipeline_forecast.py",
+          "--opportunities",
+          "{data}/pipeline-forecast/opportunities.csv",
+          "--targets",
+          "{data}/pipeline-forecast/targets.csv",
+          "--stage-history",
+          "{data}/pipeline-forecast/stage_history.csv",
+          "--snapshots",
+          "{data}/pipeline-forecast/snapshots.csv",
+          "--close-date-history",
+          "{data}/pipeline-forecast/close_date_history.csv",
+          "--forecast-calls",
+          "{data}/pipeline-forecast/forecast_calls.csv",
+          "--as-of",
+          "2026-11-30",
+          "--fiscal-year-start",
+          "1",
+          "--config",
+          "{data}/pipeline-forecast/config.json",
+          "--out",
+          "{run}/pipeline-forecast/main"
+        ]
+      },
+      "dir": "pipeline-forecast",
+      "files": {
+        "close_date_history.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers",
+            "mdy_dates"
+          ],
+          "rows": 845,
+          "trace": {
+            "collection": "close_date_changes",
+            "column": "RECORD ID"
+          }
+        },
+        "config.json": {
+          "encoding": "utf-8",
+          "messy": [],
+          "rows": null,
+          "trace": null
+        },
+        "forecast_calls.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers",
+            "mdy_dates",
+            "thousands_separators"
+          ],
+          "rows": 325,
+          "trace": {
+            "collection": "forecast_calls",
+            "column": "PERIOD"
+          }
+        },
+        "opportunities.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers",
+            "mdy_dates",
+            "thousands_separators"
+          ],
+          "rows": 861,
+          "trace": {
+            "collection": "opportunities",
+            "column": "RECORD ID"
+          }
+        },
+        "snapshots.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers",
+            "mdy_dates",
+            "thousands_separators"
+          ],
+          "rows": 2639,
+          "trace": {
+            "collection": "snapshots",
+            "column": "Record ID",
+            "header": " Record ID "
+          }
+        },
+        "stage_history.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers",
+            "mdy_dates"
+          ],
+          "rows": 3542,
+          "trace": {
+            "collection": "stage_events",
+            "column": "RECORD ID"
+          }
+        },
+        "targets.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers",
+            "thousands_separators"
+          ],
+          "rows": 124,
+          "trace": {
+            "collection": "targets",
+            "column": "PERIOD"
+          }
+        }
+      },
+      "messy_applied": {
+        "crm_headers": [
+          "close_date_history.csv",
+          "forecast_calls.csv",
+          "opportunities.csv",
+          "snapshots.csv",
+          "stage_history.csv",
+          "targets.csv"
+        ],
+        "crm_stage_names": [
+          "(world data)"
+        ],
+        "mdy_dates": [
+          "close_date_history.csv",
+          "forecast_calls.csv",
+          "opportunities.csv",
+          "snapshots.csv",
+          "stage_history.csv"
+        ],
+        "thousands_separators": [
+          "forecast_calls.csv",
+          "opportunities.csv",
+          "snapshots.csv",
+          "targets.csv"
+        ]
+      },
+      "messy_declared": [
+        "crm_headers",
+        "crm_stage_names",
+        "mdy_dates",
+        "thousands_separators"
+      ],
+      "notes": []
+    },
+    "renewals": {
+      "commands": {
+        "main": [
+          "python3",
+          "skills/revops-renewals/scripts/renewals.py",
+          "--contracts",
+          "{data}/renewals/contracts.csv",
+          "--arr-movements",
+          "{data}/renewals/arr_movements.csv",
+          "--signals",
+          "{data}/renewals/health_signals.csv",
+          "--contacts",
+          "{data}/renewals/contacts.csv",
+          "--config",
+          "{data}/renewals/config.json",
+          "--as-of",
+          "2026-11-30",
+          "--out",
+          "{run}/renewals/main"
+        ]
+      },
+      "dir": "renewals",
+      "files": {
+        "arr_movements.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 2182,
+          "trace": {
+            "collection": "arr_movements",
+            "column": "ASSOCIATED COMPANY",
+            "derived": "account = account name"
+          }
+        },
+        "config.json": {
+          "encoding": "utf-8",
+          "messy": [],
+          "rows": null,
+          "trace": null
+        },
+        "contacts.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 531,
+          "trace": {
+            "collection": "contacts",
+            "column": "Contact",
+            "derived": "contact = full name",
+            "header": " Contact "
+          }
+        },
+        "contracts.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers",
+            "instruction_like_text"
+          ],
+          "rows": 460,
+          "trace": {
+            "collection": "contracts",
+            "column": "Contract ID",
+            "header": " Contract ID "
+          }
+        },
+        "health_signals.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 1102,
+          "trace": {
+            "collection": "health_signals",
+            "column": "ASSOCIATED COMPANY",
+            "derived": "account = account name"
+          }
+        }
+      },
+      "messy_applied": {
+        "crm_headers": [
+          "arr_movements.csv",
+          "contacts.csv",
+          "contracts.csv",
+          "health_signals.csv"
+        ],
+        "instruction_like_text": [
+          "contracts.csv"
+        ]
+      },
+      "messy_declared": [
+        "crm_headers",
+        "instruction_like_text"
+      ],
+      "notes": [
+        "contracts.csv documents column names doc-extract document ids; --doc-extract is chained by the harness (bench/run_skills.py: this run's doc-extract folder), not in this command"
+      ]
+    },
+    "territories": {
+      "commands": {
+        "main": [
+          "python3",
+          "skills/revops-territories/scripts/territories.py",
+          "--accounts",
+          "{data}/territories/accounts.csv",
+          "--reps",
+          "{data}/territories/reps.csv",
+          "--history",
+          "{data}/territories/history.csv",
+          "--locks",
+          "{data}/territories/locks.csv",
+          "--config",
+          "{data}/territories/config.json",
+          "--as-of",
+          "2026-11-30",
+          "--out",
+          "{run}/territories/main"
+        ]
+      },
+      "dir": "territories",
+      "files": {
+        "accounts.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers",
+            "thousands_separators"
+          ],
+          "rows": 569,
+          "trace": {
+            "collection": "accounts",
+            "column": "ASSOCIATED COMPANY ID"
+          }
+        },
+        "config.json": {
+          "encoding": "utf-8",
+          "messy": [],
+          "rows": null,
+          "trace": null
+        },
+        "history.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers",
+            "thousands_separators"
+          ],
+          "rows": 869,
+          "trace": {
+            "collection": "accounts",
+            "column": "ASSOCIATED COMPANY ID",
+            "derived": "won/lost deals (opportunities) then churns (accounts)"
+          }
+        },
+        "locks.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers"
+          ],
+          "rows": 1,
+          "trace": {
+            "collection": "accounts",
+            "column": "account_id"
+          }
+        },
+        "reps.csv": {
+          "encoding": "utf-8",
+          "messy": [
+            "crm_headers",
+            "thousands_separators"
+          ],
+          "rows": 21,
+          "trace": {
+            "collection": "employees",
+            "column": "SALES REP",
+            "derived": "rep = employee name (owner_label)"
+          }
+        }
+      },
+      "messy_applied": {
+        "crm_headers": [
+          "accounts.csv",
+          "history.csv",
+          "locks.csv",
+          "reps.csv"
+        ],
+        "thousands_separators": [
+          "accounts.csv",
+          "history.csv",
+          "reps.csv"
+        ]
+      },
+      "messy_declared": [
+        "crm_headers",
+        "thousands_separators"
+      ],
+      "notes": []
+    }
+  },
+  "skipped": [],
+  "slug": "quessling",
+  "world_fingerprint": "b7c78ceaa2ce45874aafd18cdd33faa24cf0693de9f00c373fe7322dc44e17a5"
+}

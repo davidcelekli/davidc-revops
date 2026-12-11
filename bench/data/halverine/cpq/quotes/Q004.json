@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "63 Example Road",
+    "billing_contact": "Alder Kaerntov",
+    "billing_email": "ap@grubase.example",
+    "company_number": "CN-10313",
+    "name": "Grubase",
+    "phone": "555-0107",
+    "po_number": "PO-7220",
+    "registered_address": "52 Example Road",
+    "tax_id": "EX-TAX-865832"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "56",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Grubase",
+  "signatories": [
+    {
+      "email": "alder.kaerntov@grubase.example",
+      "name": "Alder Kaerntov",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "xan.habry@halverine.example",
+      "name": "Xan Habry",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Grubase only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HALV-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Halverine Inc.",
+    "seller_name": "Halverine",
+    "use_case": "Compliance for Grubase"
+  }
+}

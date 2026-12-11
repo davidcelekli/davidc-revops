@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "62 Example Road",
+    "billing_contact": "Rook Pyvvy",
+    "billing_email": "ap@shelzia.example",
+    "company_number": "CN-14795",
+    "name": "Shelzia",
+    "phone": "555-0118",
+    "po_number": "PO-6988",
+    "registered_address": "10 Example Road",
+    "tax_id": "EX-TAX-132751"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "53",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Shelzia",
+  "signatories": [
+    {
+      "email": "rook.pyvvy@shelzia.example",
+      "name": "Rook Pyvvy",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "joss.wajend@sallowmere.example",
+      "name": "Joss Wajend",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Shelzia only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SALL-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Sallowmere Inc.",
+    "seller_name": "Sallowmere",
+    "use_case": "Analytics for Shelzia"
+  }
+}

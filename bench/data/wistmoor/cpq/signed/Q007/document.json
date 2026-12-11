@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Nenbase Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Jory Karkcoum",
+      "email": "jory.karkcoum@nenbase.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Odo Vovbox",
+      "email": "odo.vovbox@wistmoor.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "2d9a3aad18c2c9160821f272aa6135a58e7e0b158614565cac4f8372e1dec1b0",
+    "document.html": "7c88cb6f7c89858d8a1f366edcc6bfa4c3e266acb230f5fc7c06f7a45e6fa604",
+    "document.pdf": "c01bbfc39ffad41b9d417672fa03788786ae844e2049f54aab67f115fba81e75"
+  },
+  "replaced_characters": []
+}

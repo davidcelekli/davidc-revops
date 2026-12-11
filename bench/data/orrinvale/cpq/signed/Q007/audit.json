@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ORRI-Q007",
+      "quote_sha256": "fcd6791bf1a6194a8d4e24e9aa1aaa96c00e37845376aa19326239da3bd1fcc3",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Vero Prarksan",
+          "email": "vero.prarksan@traethheirn.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Mael Tyvveir",
+          "email": "mael.tyvveir@orrinvale.example"
+        }
+      ],
+      "document_sha256": "8edd1817c5ad08f57954b2fa107537ec3176fcca828757ed05264de1d2890da4",
+      "manifest_sha256": "2424f85f5cc5425ab8b61bb50469a9a9bb0a771dcb665262f60bccb994a7405e",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "6514f195835d78d032cbc832744a5517a8cf6fe36f3e984e01939dc741133d95"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Vero Prarksan",
+      "email": "vero.prarksan@traethheirn.example",
+      "signature_text": "Vero Prarksan",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "8edd1817c5ad08f57954b2fa107537ec3176fcca828757ed05264de1d2890da4",
+      "manifest_sha256": "2424f85f5cc5425ab8b61bb50469a9a9bb0a771dcb665262f60bccb994a7405e",
+      "prev_hash": "6514f195835d78d032cbc832744a5517a8cf6fe36f3e984e01939dc741133d95",
+      "hash": "776890feb7125c9c6db1edb0019378b740082441d11002116c6513adbd9c6b7e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Mael Tyvveir",
+      "email": "mael.tyvveir@orrinvale.example",
+      "signature_text": "Mael Tyvveir",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8edd1817c5ad08f57954b2fa107537ec3176fcca828757ed05264de1d2890da4",
+      "manifest_sha256": "2424f85f5cc5425ab8b61bb50469a9a9bb0a771dcb665262f60bccb994a7405e",
+      "prev_hash": "776890feb7125c9c6db1edb0019378b740082441d11002116c6513adbd9c6b7e",
+      "hash": "2cd6562ebe7da7897c4ca0b5e198166b0f2082b836b5f94773cf0a8024b55c30"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8edd1817c5ad08f57954b2fa107537ec3176fcca828757ed05264de1d2890da4",
+      "manifest_sha256": "2424f85f5cc5425ab8b61bb50469a9a9bb0a771dcb665262f60bccb994a7405e",
+      "prev_hash": "2cd6562ebe7da7897c4ca0b5e198166b0f2082b836b5f94773cf0a8024b55c30",
+      "hash": "5b80ae5142773e312247ac1f6fefe3c44c4203c018a318c0664d4d62f86c3c7e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ddc56214ccb3d4da5f1daba2d835c1631c01aaafeb3f436d6461fa954b83c449",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "8edd1817c5ad08f57954b2fa107537ec3176fcca828757ed05264de1d2890da4",
+      "manifest_sha256": "2424f85f5cc5425ab8b61bb50469a9a9bb0a771dcb665262f60bccb994a7405e",
+      "prev_hash": "5b80ae5142773e312247ac1f6fefe3c44c4203c018a318c0664d4d62f86c3c7e",
+      "hash": "9742b0b5dc88c19d109221cb36728f50c9aa40f8e070e43883d06ac08cf075c5"
+    }
+  ]
+}

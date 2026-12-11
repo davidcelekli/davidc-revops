@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-AMBE-Q003",
+      "quote_sha256": "21166794d7b385510fb49534f1c4caac08df72d6974fe8ce51cd420623c2aae1",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ines Belei",
+          "email": "ines.belei@reirkmere.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Lark Pustas",
+          "email": "lark.pustas@ambershale.example"
+        }
+      ],
+      "document_sha256": "dcb45894186ccb3fdaffeb8ee8c425b3c5c1758e098b36434d2ed2f03e22579f",
+      "manifest_sha256": "407a4992bab263725e519d4a3d1dd63f8833f6eeee59bc5214ee99c64ebdca3f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "cb525ac49bd2953be5908be51fc2354c001adf285abafd654d8b67b0b3660b88"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ines Belei",
+      "email": "ines.belei@reirkmere.example",
+      "signature_text": "Ines Belei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "dcb45894186ccb3fdaffeb8ee8c425b3c5c1758e098b36434d2ed2f03e22579f",
+      "manifest_sha256": "407a4992bab263725e519d4a3d1dd63f8833f6eeee59bc5214ee99c64ebdca3f",
+      "prev_hash": "cb525ac49bd2953be5908be51fc2354c001adf285abafd654d8b67b0b3660b88",
+      "hash": "3b8f84ebb1f6c1878363d261876ff830ec48d9f2f602770a2cb6f47ee4c3df48"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Lark Pustas",
+      "email": "lark.pustas@ambershale.example",
+      "signature_text": "Lark Pustas",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "dcb45894186ccb3fdaffeb8ee8c425b3c5c1758e098b36434d2ed2f03e22579f",
+      "manifest_sha256": "407a4992bab263725e519d4a3d1dd63f8833f6eeee59bc5214ee99c64ebdca3f",
+      "prev_hash": "3b8f84ebb1f6c1878363d261876ff830ec48d9f2f602770a2cb6f47ee4c3df48",
+      "hash": "c1d56ee63d181f160b75800fa48ed24b37e270993a1340673cf2969a638158cd"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "dcb45894186ccb3fdaffeb8ee8c425b3c5c1758e098b36434d2ed2f03e22579f",
+      "manifest_sha256": "407a4992bab263725e519d4a3d1dd63f8833f6eeee59bc5214ee99c64ebdca3f",
+      "prev_hash": "c1d56ee63d181f160b75800fa48ed24b37e270993a1340673cf2969a638158cd",
+      "hash": "f96e811a61f89ee9195b393bad3606d5b323d52eeef9331658d80950642240c6"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ba04b8989ffbae1d7a34387bf4597c7c8e0d6c0b46d5df40cb3348ee6360cf7e",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "dcb45894186ccb3fdaffeb8ee8c425b3c5c1758e098b36434d2ed2f03e22579f",
+      "manifest_sha256": "407a4992bab263725e519d4a3d1dd63f8833f6eeee59bc5214ee99c64ebdca3f",
+      "prev_hash": "f96e811a61f89ee9195b393bad3606d5b323d52eeef9331658d80950642240c6",
+      "hash": "0d0eab74e2771d0960eebf037c4b78d0e337c7a7ca7f9cde0514979c586c0ff1"
+    }
+  ]
+}

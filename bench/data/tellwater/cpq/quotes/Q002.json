@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "52 Example Road",
+    "billing_contact": "Gil Waexgos",
+    "billing_email": "ap@heskloft.example",
+    "company_number": "CN-74935",
+    "name": "Heskloft GmbH",
+    "phone": "555-0196",
+    "po_number": "PO-8908",
+    "registered_address": "41 Example Road",
+    "tax_id": "EX-TAX-521859"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "12",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Heskloft GmbH",
+  "signatories": [
+    {
+      "email": "gil.waexgos@heskloft.example",
+      "name": "Gil Waexgos",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "tove.femlo@tellwater.example",
+      "name": "Tove Femlo",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Heskloft GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TELL-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tellwater Inc.",
+    "seller_name": "Tellwater",
+    "use_case": "Compliance for Heskloft GmbH"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Grendmaer",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Xan Jiho",
+      "email": "xan.jiho@grendmaer.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bryn Paltcia",
+      "email": "bryn.paltcia@drosswick.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "acfe9e1ba3c720509ca4923f4603ce83d654d9a28f10268e441c785d39f791a3",
+    "document.html": "e9d3fbd7e350224cd109a9e52941ba73bb51db2064920a87faa1400b79b8faa5",
+    "document.pdf": "03d310ea989893c4c8ebef81b7142ef08347e23dfbed5ccd30f5399583dc269c"
+  },
+  "replaced_characters": []
+}

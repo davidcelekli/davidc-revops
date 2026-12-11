@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Thurkly",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Elin Sonan",
+      "email": "elin.sonan@thurkly.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sian Draecou",
+      "email": "sian.draecou@nimbrook.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "e1ff8207503645f47aca8cd5a3aabd9659465a9355de1344a13dc492fdf0e48f",
+    "document.html": "0e00a518ed12929658dc878b8665adbdf00ce1b5a817b6771ce0aa4fc46e03e0",
+    "document.pdf": "306e666472aa94b3303a3e79408ae8b010d2f265d262e21e845d5ca5040d50b2"
+  },
+  "replaced_characters": []
+}

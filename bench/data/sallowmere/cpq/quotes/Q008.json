@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "69 Example Road",
+    "billing_contact": "Quin Brouxstia",
+    "billing_email": "ap@praernfield.example",
+    "company_number": "CN-97591",
+    "name": "Praernfield plc",
+    "phone": "555-0195",
+    "po_number": "PO-1728",
+    "registered_address": "24 Example Road",
+    "tax_id": "EX-TAX-747634"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "5",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Praernfield plc",
+  "signatories": [
+    {
+      "email": "quin.brouxstia@praernfield.example",
+      "name": "Quin Brouxstia",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "fenn.quiaskhou@sallowmere.example",
+      "name": "Fenn Quiaskhou",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "SE",
+    "entities_covered": "Praernfield plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SALL-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Sallowmere Inc.",
+    "seller_name": "Sallowmere",
+    "use_case": "Operations for Praernfield plc"
+  }
+}

@@ -16,7 +16,8 @@ LAYOUT = ["two_column", "cross_page_table"]
 # deal-journeys exports the opportunity type everywhere except these companies, which keep the no-type path
 # (conversion by type "not assessed") covered: 3 per motion, 3 legacy, 4 scale_up, 2 of the 4 ai_native
 NO_TYPE_COMPANIES = ("oddfathom", "wrenhalt", "brushkettle", "vexarbor", "marrowstack", "stroudline", "caskwell",
-                     "harrowgate", "glasswen")
+                     "harrowgate", "glasswen", "halverine", "thornquay", "rimehollow", "orrinvale", "sallowmere", "tellwater", "brackenvoe",
+                     "lindqvarr", "ostravane")
 
 
 def E(skill, ft, cls, count=1, **params):

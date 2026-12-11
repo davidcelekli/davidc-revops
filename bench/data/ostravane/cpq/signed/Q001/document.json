@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Diaskloft GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Wren Voundthul",
+      "email": "wren.voundthul@diaskloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sable Shevsti",
+      "email": "sable.shevsti@ostravane.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "6eff2ea2c38f316ef81f303cb7de2b8311499c4df62af3c0c550113e97f9fd86",
+    "document.html": "b2c139d6482017a06857259e1aecebb8a223fab0195a98aad660db272672b19c",
+    "document.pdf": "4b6a8a97e8556dafa076a15e794e320f8ba6bd2c9c5777a6e19d6ad737c18b34"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Bremhub SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Esme Zaefu",
+      "email": "esme.zaefu@bremhub.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Soren Zupround",
+      "email": "soren.zupround@halverine.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "3d3216df31a36b85bf4c016cf7294417c7009be651a55403eaf23c8948304dc7",
+    "document.html": "a637facf794b125f90881836d886c26de2c4fe9c9e762f3a79242d2704b8b4a3",
+    "document.pdf": "0d342d030e8a07b770b78a2df5d535bbbf6c19cd03a2fa4e18d1a9eab37cec0f"
+  },
+  "replaced_characters": []
+}

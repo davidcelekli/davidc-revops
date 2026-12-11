@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Braeskmark Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Cass Trondshe",
+      "email": "cass.trondshe@braeskmark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wren Thaefiav",
+      "email": "wren.thaefiav@sundrelle.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "c6fbc901ff0fd7b795bb72238fb57fdd10013939d031cacb39b06679b5f87968",
+    "document.html": "c1eb9094f86264aad25654d5ef3fed9458dfa69dcc87a69a1bdb5429c6aa7571",
+    "document.pdf": "4173c78b39489347c141d14ec66dd6502b4c3f2ff9719def37bf64d6c17e9318"
+  },
+  "replaced_characters": []
+}

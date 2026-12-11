@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "14 Example Road",
+    "billing_contact": "Dorin Stianquy",
+    "billing_email": "ap@heissmark.example",
+    "company_number": "CN-98040",
+    "name": "Heissmark",
+    "phone": "555-0152",
+    "po_number": "PO-9668",
+    "registered_address": "82 Example Road",
+    "tax_id": "EX-TAX-420756"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "56",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Heissmark",
+  "signatories": [
+    {
+      "email": "dorin.stianquy@heissmark.example",
+      "name": "Dorin Stianquy",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ilse.feiqui@lindqvarr.example",
+      "name": "Ilse Feiqui",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Heissmark only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LIND-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Lindqvarr Inc.",
+    "seller_name": "Lindqvarr",
+    "use_case": "Operations for Heissmark"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Moshae",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hale Brindthe",
+      "email": "hale.brindthe@moshae.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Una Favcal",
+      "email": "una.favcal@quessling.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "96df567123362d1c6e52ee6602ee6a19932a749ca48cdb104fc244c797a64ee0",
+    "document.html": "6a685e3ae0ebb138cea0e24fcde65349906ccddf9a439d8fa4cee055589c312d",
+    "document.pdf": "a097a3ac94bc59a9192a46f514d2dd74c25579ca881b0790f867605c3948a6d2"
+  },
+  "replaced_characters": []
+}

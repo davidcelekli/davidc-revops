@@ -1,0 +1,82 @@
+{
+  "account_id": "A00138",
+  "contract_id": "K000333",
+  "date_style": "long_us",
+  "deleted_values": [
+    {
+      "field": "price_uplift_cap",
+      "value": 7
+    }
+  ],
+  "document_id": "DOC005",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 539391.73
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Shornloft"
+    },
+    "discount": {
+      "page": 1,
+      "value": 8.5
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2025-05-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 589499.16
+    },
+    "net_price": {
+      "page": 1,
+      "value": 539391.73
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 90
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2023-05-03"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 45"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 5
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2023-06-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 1078783.46
+    }
+  },
+  "file": "documents/DOC005.docx",
+  "format": "docx",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "renewal_date"
+  ],
+  "title": "Order Form - Shornloft"
+}

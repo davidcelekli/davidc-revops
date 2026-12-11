@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ORRI-Q001",
+      "quote_sha256": "31b673792c2f0551eaee539273a16203d7565803871ce8a5c693ce7fa54edab6",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Cass Wossmoth",
+          "email": "cass.wossmoth@pendloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Kaia Drakath",
+          "email": "kaia.drakath@orrinvale.example"
+        }
+      ],
+      "document_sha256": "6045eedd15b3512dabfa974d20f3ce0a548acf06d87a8a06419966525fe24d87",
+      "manifest_sha256": "a28f644c603fcc7e39114ce5813a3722ee337b3d25b89864ea8e5057e0d2ad53",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "46da4229a6ac61c3b5507c7285e623d9f2afa56d5336dd5445e2f4998280eeeb"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Cass Wossmoth",
+      "email": "cass.wossmoth@pendloft.example",
+      "signature_text": "Cass Wossmoth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "6045eedd15b3512dabfa974d20f3ce0a548acf06d87a8a06419966525fe24d87",
+      "manifest_sha256": "a28f644c603fcc7e39114ce5813a3722ee337b3d25b89864ea8e5057e0d2ad53",
+      "prev_hash": "46da4229a6ac61c3b5507c7285e623d9f2afa56d5336dd5445e2f4998280eeeb",
+      "hash": "d1fa07ff42c5e04f13540ea43f3207d07901e58bde8e531e163cc428892da6e3"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Kaia Drakath",
+      "email": "kaia.drakath@orrinvale.example",
+      "signature_text": "Kaia Drakath",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6045eedd15b3512dabfa974d20f3ce0a548acf06d87a8a06419966525fe24d87",
+      "manifest_sha256": "a28f644c603fcc7e39114ce5813a3722ee337b3d25b89864ea8e5057e0d2ad53",
+      "prev_hash": "d1fa07ff42c5e04f13540ea43f3207d07901e58bde8e531e163cc428892da6e3",
+      "hash": "fbb75684d28968b34a2b8ba6f471ccc104d7039d445047ba07e88c6bd9d9b30a"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6045eedd15b3512dabfa974d20f3ce0a548acf06d87a8a06419966525fe24d87",
+      "manifest_sha256": "a28f644c603fcc7e39114ce5813a3722ee337b3d25b89864ea8e5057e0d2ad53",
+      "prev_hash": "fbb75684d28968b34a2b8ba6f471ccc104d7039d445047ba07e88c6bd9d9b30a",
+      "hash": "099fc39f7dc1ecf12563a004555831b71b70cf46da0f37a7c2aa346ae3ab87dd"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "fdbb1a9b1bf3c41e1d6a22294e845b19b0fea8c459903bb0fe8ba5c39238e233",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6045eedd15b3512dabfa974d20f3ce0a548acf06d87a8a06419966525fe24d87",
+      "manifest_sha256": "a28f644c603fcc7e39114ce5813a3722ee337b3d25b89864ea8e5057e0d2ad53",
+      "prev_hash": "099fc39f7dc1ecf12563a004555831b71b70cf46da0f37a7c2aa346ae3ab87dd",
+      "hash": "f3dca9c44db267d161cae4f3466b7ab62cc848837a553b7f5515e0a5e6d65b63"
+    }
+  ]
+}

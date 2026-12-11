@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Draerkthelt plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Téo Jantrilt",
+      "email": "teo.jantrilt@draerkthelt.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Yves Diltthu",
+      "email": "yves.diltthu@ostravane.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "acc713e409b8192608d8e189796d9d47fea2381aa0f4def3888b76b8b7a03c6a",
+    "document.html": "538fa6dff9901285e604dd24396e147e9f4687e4716535b29dee4544fb3709c6",
+    "document.pdf": "75b221dfba78ecfe1b0e07a485a313976f77c08b8a3ae50ccd21460a74ff9955"
+  },
+  "replaced_characters": []
+}

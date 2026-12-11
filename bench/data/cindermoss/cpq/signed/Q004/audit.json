@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CIND-Q004",
+      "quote_sha256": "9d1402038383c3916f0612e4fab1ea674f126513c035698718cb1d63a0aae251",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Edda Broustylt",
+          "email": "edda.broustylt@shaeskru.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Amos Wiagou",
+          "email": "amos.wiagou@cindermoss.example"
+        }
+      ],
+      "document_sha256": "c5fa353db80ad2710c419a5273d8bab7499ac758fbf8b8e6907f394615067e0c",
+      "manifest_sha256": "048504e0885d9401265f8d53bec966fe91252b19183e3de2689b22ae8a6af606",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "1bcdd07634c9b7606889319140ba6591e34a18258a25ddaf16e00f1d0112cd72"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Edda Broustylt",
+      "email": "edda.broustylt@shaeskru.example",
+      "signature_text": "Edda Broustylt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c5fa353db80ad2710c419a5273d8bab7499ac758fbf8b8e6907f394615067e0c",
+      "manifest_sha256": "048504e0885d9401265f8d53bec966fe91252b19183e3de2689b22ae8a6af606",
+      "prev_hash": "1bcdd07634c9b7606889319140ba6591e34a18258a25ddaf16e00f1d0112cd72",
+      "hash": "f432cb4338c361d3b6fa2835b35ee1d7facb1c86205d584f48eb0515988d9a23"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Amos Wiagou",
+      "email": "amos.wiagou@cindermoss.example",
+      "signature_text": "Amos Wiagou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c5fa353db80ad2710c419a5273d8bab7499ac758fbf8b8e6907f394615067e0c",
+      "manifest_sha256": "048504e0885d9401265f8d53bec966fe91252b19183e3de2689b22ae8a6af606",
+      "prev_hash": "f432cb4338c361d3b6fa2835b35ee1d7facb1c86205d584f48eb0515988d9a23",
+      "hash": "334717025d4f0d0314e599413a58ee5b0e8219397b4e769687170a7e222f4cfb"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c5fa353db80ad2710c419a5273d8bab7499ac758fbf8b8e6907f394615067e0c",
+      "manifest_sha256": "048504e0885d9401265f8d53bec966fe91252b19183e3de2689b22ae8a6af606",
+      "prev_hash": "334717025d4f0d0314e599413a58ee5b0e8219397b4e769687170a7e222f4cfb",
+      "hash": "e33b6b8b232fd2f5fec4b2363ffcaf02083c355279b8c891ab34cb9dff7991e9"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "6984afa6ce1acabd60435dbb617bcbcd871b55f094efbceaf837d4ab93ef5cf8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c5fa353db80ad2710c419a5273d8bab7499ac758fbf8b8e6907f394615067e0c",
+      "manifest_sha256": "048504e0885d9401265f8d53bec966fe91252b19183e3de2689b22ae8a6af606",
+      "prev_hash": "e33b6b8b232fd2f5fec4b2363ffcaf02083c355279b8c891ab34cb9dff7991e9",
+      "hash": "610832c5e33220d1c007d284a50c9f3c7699cbf0a1ba17b703866d042dd3c36f"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-LIND-Q009",
+      "quote_sha256": "c69a631d33b1f51b8f104b48722f92754994bf947400266ccf0fc53fb8cd23db",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Sian Routo",
+          "email": "sian.routo@vuwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Calla Ziarngiand",
+          "email": "calla.ziarngiand@lindqvarr.example"
+        }
+      ],
+      "document_sha256": "060ced8b8741cdf1ce3177d96c95712dd074057f42fea96e8532822d69ebd79f",
+      "manifest_sha256": "0b2ad0e2635cdf76f74aec3b5c0d4112855dadac096be1c1202568b2c0a9fec2",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d82f0ca661d4d219f700aabaa1298a295beba100db24dd248bd13bd785734dc5"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Sian Routo",
+      "email": "sian.routo@vuwell.example",
+      "signature_text": "Sian Routo",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "060ced8b8741cdf1ce3177d96c95712dd074057f42fea96e8532822d69ebd79f",
+      "manifest_sha256": "0b2ad0e2635cdf76f74aec3b5c0d4112855dadac096be1c1202568b2c0a9fec2",
+      "prev_hash": "d82f0ca661d4d219f700aabaa1298a295beba100db24dd248bd13bd785734dc5",
+      "hash": "7b179e82cd9afb54803150b1402e2adc04149c42b259236005afb2d192f9c111"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Calla Ziarngiand",
+      "email": "calla.ziarngiand@lindqvarr.example",
+      "signature_text": "Calla Ziarngiand",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "060ced8b8741cdf1ce3177d96c95712dd074057f42fea96e8532822d69ebd79f",
+      "manifest_sha256": "0b2ad0e2635cdf76f74aec3b5c0d4112855dadac096be1c1202568b2c0a9fec2",
+      "prev_hash": "7b179e82cd9afb54803150b1402e2adc04149c42b259236005afb2d192f9c111",
+      "hash": "85fbd3a99e043d916dd9c495cc684758e3cc0d1bba92201bb7d13c1eb1d21ec6"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "060ced8b8741cdf1ce3177d96c95712dd074057f42fea96e8532822d69ebd79f",
+      "manifest_sha256": "0b2ad0e2635cdf76f74aec3b5c0d4112855dadac096be1c1202568b2c0a9fec2",
+      "prev_hash": "85fbd3a99e043d916dd9c495cc684758e3cc0d1bba92201bb7d13c1eb1d21ec6",
+      "hash": "d0e74812b835b36ffd817320e4bed1c402476ee1a029ca95bcfbb16818faeb56"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "4f7c08d21dad08d70a0bb4ed41cff81a5378c4228038b5be1d4f4e75fb9f96c0",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "060ced8b8741cdf1ce3177d96c95712dd074057f42fea96e8532822d69ebd79f",
+      "manifest_sha256": "0b2ad0e2635cdf76f74aec3b5c0d4112855dadac096be1c1202568b2c0a9fec2",
+      "prev_hash": "d0e74812b835b36ffd817320e4bed1c402476ee1a029ca95bcfbb16818faeb56",
+      "hash": "45a0f42aa2b88b5e53d4cdf27c1ae66a26a49773847228cd0f5e7179a0fe7572"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "columns": {
+    " Associated Company ID ": "account",
+    " Deal Status ": "status",
+    "Create_Date": "created",
+    "DEAL OWNER": "owner",
+    "DEAL STAGE": "stage",
+    "Deal_Type": "type",
+    "RECORD ID": "id"
+  },
+  "fiscal_year_start_month": 1,
+  "stage_order": [
+    "Trial Started",
+    "Qualified To Buy",
+    "Decision Maker Bought-In",
+    "Contract Sent"
+  ],
+  "stage_values": {
+    "Closed Lost": "lost",
+    "Closed Won": "won",
+    "Contract Sent": "open",
+    "Decision Maker Bought-In": "open",
+    "Qualified To Buy": "open",
+    "Trial Started": "open"
+  }
+}

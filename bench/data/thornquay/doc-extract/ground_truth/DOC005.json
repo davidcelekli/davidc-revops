@@ -1,0 +1,76 @@
+{
+  "account_id": "A00209",
+  "contract_id": "K000210",
+  "date_style": "long_eu",
+  "deleted_values": [
+    {
+      "field": "price_uplift_cap",
+      "value": 7
+    }
+  ],
+  "document_id": "DOC005",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 7825.0
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Soxstack"
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2025-10-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 7825.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 7825.0
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2024-10-08"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 5
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2024-11-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 7825.0
+    }
+  },
+  "file": "documents/DOC005.docx",
+  "format": "docx",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "discount",
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "renewal_date"
+  ],
+  "title": "Order Form - Soxstack"
+}

@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "74 Example Road",
+    "billing_contact": "Milo Trypiam",
+    "billing_email": "ap@hemere.example",
+    "company_number": "CN-29023",
+    "name": "Hemere SA",
+    "phone": "555-0124",
+    "po_number": "PO-2979",
+    "registered_address": "25 Example Road",
+    "tax_id": "EX-TAX-587319"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "13",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Hemere SA",
+  "signatories": [
+    {
+      "email": "milo.trypiam@hemere.example",
+      "name": "Milo Trypiam",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "una.vineind@ketterow.example",
+      "name": "Una Vineind",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Hemere SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KETT-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ketterow Inc.",
+    "seller_name": "Ketterow",
+    "use_case": "Operations for Hemere SA"
+  }
+}

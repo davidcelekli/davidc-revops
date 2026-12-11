@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KETT-Q007",
+      "quote_sha256": "480b6fa89c2579f56494a94896762e0a47ca42a61f1e4492ac7b148644abf871",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Tove Riandkil",
+          "email": "tove.riandkil@hapoint.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wyn Kirnwus",
+          "email": "wyn.kirnwus@ketterow.example"
+        }
+      ],
+      "document_sha256": "7d6c7d1993af40eb6c0327e2f427a0b5b98fdc7d8c88907e424f1b6d78b0c8ca",
+      "manifest_sha256": "a5dee8c2feef8a568136cd4474a8a3dc0911e551ea4ab1facf21b7c1b913b603",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "704911341c4c42b33ea86328062dfd8eb5d6cdd6ec15df79a963d300bc9c906f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Tove Riandkil",
+      "email": "tove.riandkil@hapoint.example",
+      "signature_text": "Tove Riandkil",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "7d6c7d1993af40eb6c0327e2f427a0b5b98fdc7d8c88907e424f1b6d78b0c8ca",
+      "manifest_sha256": "a5dee8c2feef8a568136cd4474a8a3dc0911e551ea4ab1facf21b7c1b913b603",
+      "prev_hash": "704911341c4c42b33ea86328062dfd8eb5d6cdd6ec15df79a963d300bc9c906f",
+      "hash": "7a2cafe0aaa5876c53d14bf22d1eb28b7ed38d8f5a4764bbd7d3b3bed044a797"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wyn Kirnwus",
+      "email": "wyn.kirnwus@ketterow.example",
+      "signature_text": "Wyn Kirnwus",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7d6c7d1993af40eb6c0327e2f427a0b5b98fdc7d8c88907e424f1b6d78b0c8ca",
+      "manifest_sha256": "a5dee8c2feef8a568136cd4474a8a3dc0911e551ea4ab1facf21b7c1b913b603",
+      "prev_hash": "7a2cafe0aaa5876c53d14bf22d1eb28b7ed38d8f5a4764bbd7d3b3bed044a797",
+      "hash": "e0d16c32a0abe72694f00d2905ece559308bf7e2dffe3b54f15c7b1f1e93a3f2"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7d6c7d1993af40eb6c0327e2f427a0b5b98fdc7d8c88907e424f1b6d78b0c8ca",
+      "manifest_sha256": "a5dee8c2feef8a568136cd4474a8a3dc0911e551ea4ab1facf21b7c1b913b603",
+      "prev_hash": "e0d16c32a0abe72694f00d2905ece559308bf7e2dffe3b54f15c7b1f1e93a3f2",
+      "hash": "8cdb15cdae6ea86e81a0a5b466bb348de9b86d086c3247d8ebaa56e581924b20"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7bec88e65e0ec89c63d10dc55d34687344ddc7b39b637350ba812efcddc1321d",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "7d6c7d1993af40eb6c0327e2f427a0b5b98fdc7d8c88907e424f1b6d78b0c8ca",
+      "manifest_sha256": "a5dee8c2feef8a568136cd4474a8a3dc0911e551ea4ab1facf21b7c1b913b603",
+      "prev_hash": "8cdb15cdae6ea86e81a0a5b466bb348de9b86d086c3247d8ebaa56e581924b20",
+      "hash": "e991123260ccdc2cfd792c0f1131e16e21ee7932b3e2bfec8abeb27464df144a"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Zerei Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Kit Fanqua",
+      "email": "kit.fanqua@zerei.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Gil Kivtrind",
+      "email": "gil.kivtrind@ambershale.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "7d1e80eb401e745f653dacdb72ae272ae7005a1159a6a56af42fd45b5e829bfb",
+    "document.html": "cfecf6fbb3647dcadd6a4bf4abd1fd7dec3b17610445a28d800e882ecad828d8",
+    "document.pdf": "4880f92bf920d11a1250dc2fa8358b368f01e95356db2fc9dcfefb218f32c638"
+  },
+  "replaced_characters": []
+}

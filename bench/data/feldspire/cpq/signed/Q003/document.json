@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Grosslim BV",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Rafe Maendnurk",
+      "email": "rafe.maendnurk@grosslim.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Perrin Gruntyth",
+      "email": "perrin.gruntyth@feldspire.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "c8eb295fc6651040b8c394f61d29b034418be67a0b4550d469335bd69ffe30dd",
+    "document.html": "9a490968f136007c6fc160c54a56064d765c33379a1ea714399e9b0a75bcb4a4",
+    "document.pdf": "86ff3bc93229ca49c55ec87d0b4b1f44566e9b1257b70af41c4aaf07b6f30a20"
+  },
+  "replaced_characters": []
+}

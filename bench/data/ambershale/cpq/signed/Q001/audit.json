@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-AMBE-Q001",
+      "quote_sha256": "158e7c60283d18a1896c323f9e2b831f06ea75cf351eeaa459be1dd118a6f25b",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Kit Fanqua",
+          "email": "kit.fanqua@zerei.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Gil Kivtrind",
+          "email": "gil.kivtrind@ambershale.example"
+        }
+      ],
+      "document_sha256": "4880f92bf920d11a1250dc2fa8358b368f01e95356db2fc9dcfefb218f32c638",
+      "manifest_sha256": "14b9ecc1b4b807f0326530f00c152d82c4b2c6a7ef068251886ee1405b7183ec",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8d886808da048fed4bebf64928972817801b92a59e83cb3a8de5cac047643426"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Kit Fanqua",
+      "email": "kit.fanqua@zerei.example",
+      "signature_text": "Kit Fanqua",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "4880f92bf920d11a1250dc2fa8358b368f01e95356db2fc9dcfefb218f32c638",
+      "manifest_sha256": "14b9ecc1b4b807f0326530f00c152d82c4b2c6a7ef068251886ee1405b7183ec",
+      "prev_hash": "8d886808da048fed4bebf64928972817801b92a59e83cb3a8de5cac047643426",
+      "hash": "9ee80512082929e281bf53260edfca53e9e438dea2adc2c9baa6a57c6656d026"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Gil Kivtrind",
+      "email": "gil.kivtrind@ambershale.example",
+      "signature_text": "Gil Kivtrind",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4880f92bf920d11a1250dc2fa8358b368f01e95356db2fc9dcfefb218f32c638",
+      "manifest_sha256": "14b9ecc1b4b807f0326530f00c152d82c4b2c6a7ef068251886ee1405b7183ec",
+      "prev_hash": "9ee80512082929e281bf53260edfca53e9e438dea2adc2c9baa6a57c6656d026",
+      "hash": "f61043f2d0e610a0f814d32e80de6aacf105eff29b4714036e1b489ea26d2f21"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4880f92bf920d11a1250dc2fa8358b368f01e95356db2fc9dcfefb218f32c638",
+      "manifest_sha256": "14b9ecc1b4b807f0326530f00c152d82c4b2c6a7ef068251886ee1405b7183ec",
+      "prev_hash": "f61043f2d0e610a0f814d32e80de6aacf105eff29b4714036e1b489ea26d2f21",
+      "hash": "db7047f4de55f7198598b00789ca44060f872b04732fcd2414d2ecb173784c00"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "edc504517235329283f8fcd94e10c5f9b227ec2307c232d52be42d14b0b1a7fd",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4880f92bf920d11a1250dc2fa8358b368f01e95356db2fc9dcfefb218f32c638",
+      "manifest_sha256": "14b9ecc1b4b807f0326530f00c152d82c4b2c6a7ef068251886ee1405b7183ec",
+      "prev_hash": "db7047f4de55f7198598b00789ca44060f872b04732fcd2414d2ecb173784c00",
+      "hash": "52792241135eef654839fb1c870742e5898d3448b88b16fc631b3e6b530497e1"
+    }
+  ]
+}

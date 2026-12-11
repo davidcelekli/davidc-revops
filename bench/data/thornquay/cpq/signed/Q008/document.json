@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Koworks",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Lark Drortou",
+      "email": "lark.drortou@koworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dorin Zomliask",
+      "email": "dorin.zomliask@thornquay.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "d3ed4c426a80e7735416fe3e944ff27942c243a4bb858f7bc4297a063cc1a1b7",
+    "document.html": "67c7fa42ffbf0f4599a4bb2f8c3f4176f82b6d23b7cb88b073230494b9b7816d",
+    "document.pdf": "c08077ed6a7cab82fe69a82ff6480e4580a1ec2a992d03650fa68aa78a8bc91b"
+  },
+  "replaced_characters": []
+}

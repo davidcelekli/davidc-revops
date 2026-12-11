@@ -1,0 +1,263 @@
+{
+  "claims": [
+    {
+      "id": "bookings_cur",
+      "metric": "bookings",
+      "period": "2027-Q2",
+      "segment": "",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "status": "won"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "2027-Q2 bookings so far are $65.41M.",
+      "unit": "currency",
+      "value": "$65.41M"
+    },
+    {
+      "id": "bookings_prev",
+      "metric": "bookings",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "status": "won"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "2027-Q1 bookings closed at $70.79M.",
+      "unit": "currency",
+      "value": "$70.79M"
+    },
+    {
+      "id": "target_cur",
+      "metric": "bookings target",
+      "period": "2027-Q2",
+      "segment": "",
+      "source": {
+        "agg": "value",
+        "file": "targets.csv",
+        "filter": {
+          "metric": "bookings",
+          "owner_id": ""
+        },
+        "measure": "target",
+        "period_column": "period"
+      },
+      "text": "The 2027-Q2 bookings target is $47.71M.",
+      "unit": "currency",
+      "value": "$47.71M"
+    },
+    {
+      "id": "pipeline_cur",
+      "metric": "open pipeline",
+      "period": "2027-Q2",
+      "segment": "",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "status": "open"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "Open pipeline closing in 2027-Q2 stands at $22.32M.",
+      "unit": "currency",
+      "value": "$22.32M"
+    },
+    {
+      "id": "win_rate_prev",
+      "metric": "win rate",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "agg": "ratio",
+        "denominator": {
+          "agg": "count",
+          "file": "deals.csv",
+          "filter": {
+            "status": [
+              "won",
+              "lost"
+            ]
+          },
+          "measure": "deal_id",
+          "period_column": "close_date"
+        },
+        "numerator": {
+          "agg": "count",
+          "file": "deals.csv",
+          "filter": {
+            "status": "won"
+          },
+          "measure": "deal_id",
+          "period_column": "close_date"
+        },
+        "scale": 100
+      },
+      "text": "We won 53% of the deals we closed in 2027-Q1.",
+      "unit": "percent",
+      "value": "53%"
+    },
+    {
+      "id": "won_deals_cur",
+      "metric": "won deals",
+      "period": "2027-Q2",
+      "segment": "",
+      "source": {
+        "agg": "count",
+        "file": "deals.csv",
+        "filter": {
+          "status": "won"
+        },
+        "measure": "deal_id",
+        "period_column": "close_date"
+      },
+      "text": "We won 82 deals in 2027-Q2.",
+      "unit": "number",
+      "value": "82"
+    },
+    {
+      "id": "nps",
+      "metric": "nps",
+      "period": "2027-Q2",
+      "segment": "",
+      "source": {
+        "agg": "value",
+        "file": "nps.csv",
+        "measure": "nps",
+        "period_column": "quarter"
+      },
+      "text": "Customer NPS rose to 48.",
+      "unit": "number",
+      "value": "48"
+    },
+    {
+      "id": "avg_deal",
+      "metric": "average won deal",
+      "period": "2027-Q1",
+      "segment": "",
+      "text": "Average won deal size in 2027-Q1 reached $919k.",
+      "unit": "currency",
+      "value": "$919k"
+    },
+    {
+      "id": "bookings_prev_restated",
+      "metric": "bookings",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "status": "won"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "Restated, 2027-Q1 bookings were $88.49M, ahead of plan.",
+      "unit": "currency",
+      "value": "$88.49M"
+    },
+    {
+      "id": "seg_enterprise",
+      "metric": "bookings",
+      "period": "2027-Q1",
+      "segment": "Enterprise",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "segment": "Enterprise",
+          "status": "won"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "| Enterprise | 68.71M |",
+      "unit": "currency",
+      "value": "68.71M"
+    },
+    {
+      "id": "seg_midmarket",
+      "metric": "bookings",
+      "period": "2027-Q1",
+      "segment": "Mid-market",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "segment": "Mid-market",
+          "status": "won"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "| Mid-market | 15.82M |",
+      "unit": "currency",
+      "value": "15.82M"
+    },
+    {
+      "id": "q_2026q3",
+      "metric": "bookings",
+      "period": "2026-Q3",
+      "segment": "",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "status": "won"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "| 2026-Q3 | 32.24M |",
+      "unit": "currency",
+      "value": "32.24M"
+    },
+    {
+      "id": "q_2026q4",
+      "metric": "bookings",
+      "period": "2026-Q4",
+      "segment": "",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "status": "won"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "| 2026-Q4 | 81.93M |",
+      "unit": "currency",
+      "value": "81.93M"
+    },
+    {
+      "id": "q_2027q1",
+      "metric": "bookings",
+      "period": "2027-Q1",
+      "segment": "",
+      "source": {
+        "agg": "sum",
+        "file": "deals.csv",
+        "filter": {
+          "status": "won"
+        },
+        "measure": "amount",
+        "period_column": "close_date"
+      },
+      "text": "| 2027-Q1 | 70.79M |",
+      "unit": "currency",
+      "value": "70.79M"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Gyport",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Quin Jeimi",
+      "email": "quin.jeimi@gyport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Inès Stethlesk",
+      "email": "ines.stethlesk@nimbrook.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "5ac4c014169a091bdcb5d5d773b75cb37b638215f5385ea72dcdb641f9879913",
+    "document.html": "8fe645f5ed47886c3981ed3660f7f5aed4e07cc921cb28b684d7aef0d3d2f2b1",
+    "document.pdf": "9a5cf8c6fd1281f85df00507591517f48ad621d72237fb29fa855c3d22769a1a"
+  },
+  "replaced_characters": []
+}

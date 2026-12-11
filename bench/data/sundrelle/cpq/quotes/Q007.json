@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "11 Example Road",
+    "billing_contact": "Pia Gaepre",
+    "billing_email": "ap@pithline.example",
+    "company_number": "CN-29195",
+    "name": "Pithline LLC",
+    "phone": "555-0197",
+    "po_number": "PO-7701",
+    "registered_address": "41 Example Road",
+    "tax_id": "EX-TAX-549066"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "23",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Pithline LLC",
+  "signatories": [
+    {
+      "email": "pia.gaepre@pithline.example",
+      "name": "Pia Gaepre",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ada.shiatror@sundrelle.example",
+      "name": "Ada Shiatror",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Pithline LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SUND-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Sundrelle Inc.",
+    "seller_name": "Sundrelle",
+    "use_case": "Compliance for Pithline LLC"
+  }
+}

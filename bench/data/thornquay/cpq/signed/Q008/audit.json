@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-THOR-Q008",
+      "quote_sha256": "30ea3e6f271794ff1a2b12fa862f714feeaa60d1212b8cb1059c6fe81c9ddd24",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Lark Drortou",
+          "email": "lark.drortou@koworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dorin Zomliask",
+          "email": "dorin.zomliask@thornquay.example"
+        }
+      ],
+      "document_sha256": "c08077ed6a7cab82fe69a82ff6480e4580a1ec2a992d03650fa68aa78a8bc91b",
+      "manifest_sha256": "6d1067086ac7c19bd87d10d82dd673c1d62f92dc8af786d91d7e10f576b5cd63",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "36044686df27dc503c5dd59aea816675d18d01c3486f5ebb49249e6ab31f8a69"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Lark Drortou",
+      "email": "lark.drortou@koworks.example",
+      "signature_text": "Lark Drortou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c08077ed6a7cab82fe69a82ff6480e4580a1ec2a992d03650fa68aa78a8bc91b",
+      "manifest_sha256": "6d1067086ac7c19bd87d10d82dd673c1d62f92dc8af786d91d7e10f576b5cd63",
+      "prev_hash": "36044686df27dc503c5dd59aea816675d18d01c3486f5ebb49249e6ab31f8a69",
+      "hash": "5de7ff69c9b2d63c7ed3d9c8f0179d5ae619f7323e6b8b224064f9b553c1721b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dorin Zomliask",
+      "email": "dorin.zomliask@thornquay.example",
+      "signature_text": "Dorin Zomliask",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c08077ed6a7cab82fe69a82ff6480e4580a1ec2a992d03650fa68aa78a8bc91b",
+      "manifest_sha256": "6d1067086ac7c19bd87d10d82dd673c1d62f92dc8af786d91d7e10f576b5cd63",
+      "prev_hash": "5de7ff69c9b2d63c7ed3d9c8f0179d5ae619f7323e6b8b224064f9b553c1721b",
+      "hash": "c4e91d78b3a5dbb3f2532e7c787dd790775f79b5805cc987a9c79f844e8c4351"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c08077ed6a7cab82fe69a82ff6480e4580a1ec2a992d03650fa68aa78a8bc91b",
+      "manifest_sha256": "6d1067086ac7c19bd87d10d82dd673c1d62f92dc8af786d91d7e10f576b5cd63",
+      "prev_hash": "c4e91d78b3a5dbb3f2532e7c787dd790775f79b5805cc987a9c79f844e8c4351",
+      "hash": "c2255cb05ef33ab4bc1233bda5ba1528c052d315fef73463603dbefcbf9f7df2"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "16b7f2861ef29a02b26c64e7febb41805cca402766da2023303ac9b33de02f0b",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c08077ed6a7cab82fe69a82ff6480e4580a1ec2a992d03650fa68aa78a8bc91b",
+      "manifest_sha256": "6d1067086ac7c19bd87d10d82dd673c1d62f92dc8af786d91d7e10f576b5cd63",
+      "prev_hash": "c2255cb05ef33ab4bc1233bda5ba1528c052d315fef73463603dbefcbf9f7df2",
+      "hash": "402968ceef17d7c0c38c14b0dad25107f9ce6825b67a112e2b0195d44c6878a9"
+    }
+  ]
+}

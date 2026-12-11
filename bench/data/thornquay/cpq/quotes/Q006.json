@@ -1,0 +1,62 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "28 Example Road",
+    "billing_contact": "Tamsin Nilia",
+    "billing_email": "ap@havbase.example",
+    "company_number": "CN-49869",
+    "name": "Havbase Pty Ltd",
+    "phone": "555-0138",
+    "po_number": "PO-9649",
+    "registered_address": "64 Example Road",
+    "tax_id": "EX-TAX-926951"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "37",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Havbase Pty Ltd",
+  "signatories": [
+    {
+      "email": "tamsin.nilia@havbase.example",
+      "name": "Tamsin Nilia",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dorin.zomliask@thornquay.example",
+      "name": "Dorin Zomliask",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Havbase Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-THOR-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Thornquay Ltd",
+    "seller_name": "Thornquay",
+    "use_case": "Compliance for Havbase Pty Ltd"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Jousqui",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Teo Hiarkdros",
+      "email": "teo.hiarkdros@jousqui.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Keld Quiathpa",
+      "email": "keld.quiathpa@grisholt.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "b08f1ce0dca11ca25cbb7d85b1198dbf3019598bdf28cdc5ea5dc1a5ec435f2f",
+    "document.html": "da8b36c7df3eb4066b6395259d663e5a1462484590a46de06d21055db75d5cae",
+    "document.pdf": "b245f5c13603ace7507b13fbc2656361c8e8d2dec363fe09db6e11009c58d94b"
+  },
+  "replaced_characters": []
+}

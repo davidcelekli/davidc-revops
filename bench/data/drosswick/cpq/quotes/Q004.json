@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "51 Example Road",
+    "billing_contact": "Milo Hiajou",
+    "billing_email": "ap@wylzeirk.example",
+    "company_number": "CN-66700",
+    "name": "Wylzeirk",
+    "phone": "555-0155",
+    "po_number": "PO-1199",
+    "registered_address": "33 Example Road",
+    "tax_id": "EX-TAX-725008"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "35",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Wylzeirk",
+  "signatories": [
+    {
+      "email": "milo.hiajou@wylzeirk.example",
+      "name": "Milo Hiajou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "odo.fibaend@drosswick.example",
+      "name": "Odo Fibaend",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Wylzeirk only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-DROS-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Drosswick Inc.",
+    "seller_name": "Drosswick",
+    "use_case": "Compliance for Wylzeirk"
+  }
+}

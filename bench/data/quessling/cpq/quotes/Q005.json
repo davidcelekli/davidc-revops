@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "60 Example Road",
+    "billing_contact": "Alder Loxvous",
+    "billing_email": "ap@brouswell.example",
+    "company_number": "CN-96364",
+    "name": "Brouswell",
+    "phone": "555-0112",
+    "po_number": "PO-9025",
+    "registered_address": "81 Example Road",
+    "tax_id": "EX-TAX-842483"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "45",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Brouswell",
+  "signatories": [
+    {
+      "email": "alder.loxvous@brouswell.example",
+      "name": "Alder Loxvous",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "tove.jiadeisk@quessling.example",
+      "name": "Tove Jiadeisk",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Brouswell only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-QUES-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Quessling Inc.",
+    "seller_name": "Quessling",
+    "use_case": "Compliance for Brouswell"
+  }
+}

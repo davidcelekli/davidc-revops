@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-NIMB-Q004",
+      "quote_sha256": "2d0a1651d5742ab6a85ba5dbe95fff8f190d34f29a0cf5218140e43f213859b8",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Milo Shadrurk",
+          "email": "milo.shadrurk@staskwell.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Inès Praprun",
+          "email": "ines.praprun@nimbrook.example"
+        }
+      ],
+      "document_sha256": "26d631ef2142b31bffff29807ca55cb2e09ebcc07fb15d8771ac1f5368c19b10",
+      "manifest_sha256": "a9b18e294e0581884059ae5774dc64a89489767dc594f340b33a2f000089f69b",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a19127a57106aaee1ba4f6347921959e75e79bfd5f9c1aeea60117604355953f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Milo Shadrurk",
+      "email": "milo.shadrurk@staskwell.example",
+      "signature_text": "Milo Shadrurk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "26d631ef2142b31bffff29807ca55cb2e09ebcc07fb15d8771ac1f5368c19b10",
+      "manifest_sha256": "a9b18e294e0581884059ae5774dc64a89489767dc594f340b33a2f000089f69b",
+      "prev_hash": "a19127a57106aaee1ba4f6347921959e75e79bfd5f9c1aeea60117604355953f",
+      "hash": "abfb8215ecded2ff0fbd421e09747bb8abb4a994aa4cc5aac24e6d99daf05f8b"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Inès Praprun",
+      "email": "ines.praprun@nimbrook.example",
+      "signature_text": "Inès Praprun",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "26d631ef2142b31bffff29807ca55cb2e09ebcc07fb15d8771ac1f5368c19b10",
+      "manifest_sha256": "a9b18e294e0581884059ae5774dc64a89489767dc594f340b33a2f000089f69b",
+      "prev_hash": "abfb8215ecded2ff0fbd421e09747bb8abb4a994aa4cc5aac24e6d99daf05f8b",
+      "hash": "8ffa6ad5267f1be560fed5ed70f2bae72e5e52a6245991c8ffd2576a04a2ac6f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "26d631ef2142b31bffff29807ca55cb2e09ebcc07fb15d8771ac1f5368c19b10",
+      "manifest_sha256": "a9b18e294e0581884059ae5774dc64a89489767dc594f340b33a2f000089f69b",
+      "prev_hash": "8ffa6ad5267f1be560fed5ed70f2bae72e5e52a6245991c8ffd2576a04a2ac6f",
+      "hash": "fd50e0c8ebeecc40ba0c1f5f6aabc9c854b69e35ea93a5fb5625a1fc60c5ecf9"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "5cf19a9325fb57f45ee74469671a2790666a9e6b3ca122158cd339536c1bbed4",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "26d631ef2142b31bffff29807ca55cb2e09ebcc07fb15d8771ac1f5368c19b10",
+      "manifest_sha256": "a9b18e294e0581884059ae5774dc64a89489767dc594f340b33a2f000089f69b",
+      "prev_hash": "fd50e0c8ebeecc40ba0c1f5f6aabc9c854b69e35ea93a5fb5625a1fc60c5ecf9",
+      "hash": "39c7cbf575efec4279dba39e5e952be299bf90c0773c180608088d63d983d0b0"
+    }
+  ]
+}

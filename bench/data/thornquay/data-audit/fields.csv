@@ -1,0 +1,13 @@
+FLD OBJECT, Fld Field ,Fld_Label,type,FLD REQUIRED, Opened On ,Fld_Picklist_Values,Fld Fill Rate:,SELLER, Fld Source System ,Fld_Used_In_Reports,Fld Definition:
+account,country,Country,text,true,2022-01-01,,1,RevOps,CRM,true,
+account,employees,Employees,text,false,2022-01-01,,1,RevOps,CRM,true,
+account,industry,Industry,text,false,2022-01-01,,1,RevOps,CRM,true,
+account,website,Website,text,false,2022-01-01,,1,RevOps,CRM,true,
+contact,email,Email,email,true,2022-01-01,,1,RevOps,CRM,true,
+opportunity,amount,deal_value,currency,true,2022-01-01,,1,RevOps,CRM,true,deal_value as kept in the CRM.
+opportunity,close_date,exp_close,date,true,2022-01-01,,1,RevOps,CRM,true,exp_close as kept in the CRM.
+opportunity,loss_reason,lost_why,picklist,false,2022-01-01,Price;No decision;Competitor;No budget;Timing;Missing feature;Champion left,0.48,RevOps,CRM,true,lost_why as kept in the CRM.
+opportunity,next_step,next_action,text,false,2022-01-01,,0.03,RevOps,CRM,true,next_action as kept in the CRM.
+opportunity,opportunity_id,deal_ref,text,true,2022-01-01,,1,RevOps,CRM,true,deal_ref as kept in the CRM.
+opportunity,source,origin,picklist,false,2022-01-01,Inbound;Outbound;Partner;Product signup,1,RevOps,CRM,false,origin as kept in the CRM.
+opportunity,stage,pipeline_step,picklist,true,2022-01-01,S1 - Trial;S2 - Qualified;S3 - Proposal;S4 - Negotiation;CLOSED WON;CLOSED LOST,1,RevOps,CRM,true,pipeline_step as kept in the CRM.

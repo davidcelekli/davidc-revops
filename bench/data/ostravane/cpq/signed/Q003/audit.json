@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-OSTR-Q003",
+      "quote_sha256": "2c5eb1854703b2778e80a34aea62083603f0cb60e544fb1552a93cfe3e726f6f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Liv Busjo",
+          "email": "liv.busjo@shoskthe.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Gil Trytru",
+          "email": "gil.trytru@ostravane.example"
+        }
+      ],
+      "document_sha256": "0a972d80a9c048e194b1be60a85cda286e4dbb75fb474b20fb0cef5d218ae622",
+      "manifest_sha256": "741c1fa065a981a0e3e2505b70a9dac93a1f380d9d88d69d2315defe58758c9f",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "df0e95ff5384dfddbb0c01c3cf578fdf0e090c8547cb1688678e0c8cadd727a8"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Liv Busjo",
+      "email": "liv.busjo@shoskthe.example",
+      "signature_text": "Liv Busjo",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "0a972d80a9c048e194b1be60a85cda286e4dbb75fb474b20fb0cef5d218ae622",
+      "manifest_sha256": "741c1fa065a981a0e3e2505b70a9dac93a1f380d9d88d69d2315defe58758c9f",
+      "prev_hash": "df0e95ff5384dfddbb0c01c3cf578fdf0e090c8547cb1688678e0c8cadd727a8",
+      "hash": "3eab5932a5f481802a241dab3451944bd01ba847392eca527cd5205b2d42cee7"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Gil Trytru",
+      "email": "gil.trytru@ostravane.example",
+      "signature_text": "Gil Trytru",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0a972d80a9c048e194b1be60a85cda286e4dbb75fb474b20fb0cef5d218ae622",
+      "manifest_sha256": "741c1fa065a981a0e3e2505b70a9dac93a1f380d9d88d69d2315defe58758c9f",
+      "prev_hash": "3eab5932a5f481802a241dab3451944bd01ba847392eca527cd5205b2d42cee7",
+      "hash": "c6f0d42a2592ecc69bc329b05128a300728ab613cb14fce4c8d215c35bcf764e"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0a972d80a9c048e194b1be60a85cda286e4dbb75fb474b20fb0cef5d218ae622",
+      "manifest_sha256": "741c1fa065a981a0e3e2505b70a9dac93a1f380d9d88d69d2315defe58758c9f",
+      "prev_hash": "c6f0d42a2592ecc69bc329b05128a300728ab613cb14fce4c8d215c35bcf764e",
+      "hash": "0e9dbe2841da71f54afbd2a95606efffd549e49fd2a451c7380031d16a70e3ec"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "5ddab105ec6256295953dc4f682e232c94befa64022cb6de8c9784a64764f7d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0a972d80a9c048e194b1be60a85cda286e4dbb75fb474b20fb0cef5d218ae622",
+      "manifest_sha256": "741c1fa065a981a0e3e2505b70a9dac93a1f380d9d88d69d2315defe58758c9f",
+      "prev_hash": "0e9dbe2841da71f54afbd2a95606efffd549e49fd2a451c7380031d16a70e3ec",
+      "hash": "b099e4b9130385a7bb2922247dd2eeb5067e568b8ba691b603939048f5df48fb"
+    }
+  ]
+}

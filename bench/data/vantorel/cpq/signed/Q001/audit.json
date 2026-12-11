@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VANT-Q001",
+      "quote_sha256": "42afcd6fbcb9943501af5e9a261edd44ba872f50f120f11afa45bfd45360d5aa",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Odo Queiprox",
+          "email": "odo.queiprox@thoulgate.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Joss Prisdrae",
+          "email": "joss.prisdrae@vantorel.example"
+        }
+      ],
+      "document_sha256": "3c1736cb2e1388a1f18dcf2e2d50ee55ea3ca49f5f18da3ae1e4a964076947de",
+      "manifest_sha256": "dd855229c51aeab640eaabd4e552ede4f5e89955142690da46da57f00b69376d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "9148d2c2804deca474bb21debe4293ac2772f8781ce53bc22383019b182dca9a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Odo Queiprox",
+      "email": "odo.queiprox@thoulgate.example",
+      "signature_text": "Odo Queiprox",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "3c1736cb2e1388a1f18dcf2e2d50ee55ea3ca49f5f18da3ae1e4a964076947de",
+      "manifest_sha256": "dd855229c51aeab640eaabd4e552ede4f5e89955142690da46da57f00b69376d",
+      "prev_hash": "9148d2c2804deca474bb21debe4293ac2772f8781ce53bc22383019b182dca9a",
+      "hash": "13f62b1ea7245687b90bb49b95023e62faef1dc45d7e991efb7ec5ebc972aeec"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Joss Prisdrae",
+      "email": "joss.prisdrae@vantorel.example",
+      "signature_text": "Joss Prisdrae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3c1736cb2e1388a1f18dcf2e2d50ee55ea3ca49f5f18da3ae1e4a964076947de",
+      "manifest_sha256": "dd855229c51aeab640eaabd4e552ede4f5e89955142690da46da57f00b69376d",
+      "prev_hash": "13f62b1ea7245687b90bb49b95023e62faef1dc45d7e991efb7ec5ebc972aeec",
+      "hash": "fc5697989cc0f1e664d44356adec18b376de860a1853f393886da6d2a50181e9"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3c1736cb2e1388a1f18dcf2e2d50ee55ea3ca49f5f18da3ae1e4a964076947de",
+      "manifest_sha256": "dd855229c51aeab640eaabd4e552ede4f5e89955142690da46da57f00b69376d",
+      "prev_hash": "fc5697989cc0f1e664d44356adec18b376de860a1853f393886da6d2a50181e9",
+      "hash": "9c00795c00f7fa5ab2cf1e9057f1cf9b4aa6cde93cc3438241fba76a129c8676"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "cd5bd0cdc7dcfe1e831c06c236c3f6676c7c94457e5fc34cd8e7e88d2851be9e",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3c1736cb2e1388a1f18dcf2e2d50ee55ea3ca49f5f18da3ae1e4a964076947de",
+      "manifest_sha256": "dd855229c51aeab640eaabd4e552ede4f5e89955142690da46da57f00b69376d",
+      "prev_hash": "9c00795c00f7fa5ab2cf1e9057f1cf9b4aa6cde93cc3438241fba76a129c8676",
+      "hash": "d2dd73f6e5a84462d1118b0bb6e4545e66cbcaf15ca1c4f510454134d66da73a"
+    }
+  ]
+}

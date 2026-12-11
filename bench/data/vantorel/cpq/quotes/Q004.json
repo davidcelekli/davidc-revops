@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "5 Example Road",
+    "billing_contact": "Yuki Cobrond",
+    "billing_email": "ap@peiloft.example",
+    "company_number": "CN-54747",
+    "name": "Peiloft",
+    "phone": "555-0168",
+    "po_number": "PO-1607",
+    "registered_address": "52 Example Road",
+    "tax_id": "EX-TAX-733010"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "38",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Peiloft",
+  "signatories": [
+    {
+      "email": "yuki.cobrond@peiloft.example",
+      "name": "Yuki Cobrond",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ugo.sohu@vantorel.example",
+      "name": "Ugo Sohu",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Peiloft only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VANT-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Vantorel Inc.",
+    "seller_name": "Vantorel",
+    "use_case": "Compliance for Peiloft"
+  }
+}

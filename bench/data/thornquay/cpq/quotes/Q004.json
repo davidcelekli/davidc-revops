@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "35 Example Road",
+    "billing_contact": "Calla Vouguss",
+    "billing_email": "ap@quiqua.example",
+    "company_number": "CN-19333",
+    "name": "Quiqua GmbH",
+    "phone": "555-0121",
+    "po_number": "PO-2079",
+    "registered_address": "60 Example Road",
+    "tax_id": "EX-TAX-450619"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "14",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Quiqua GmbH",
+  "signatories": [
+    {
+      "email": "calla.vouguss@quiqua.example",
+      "name": "Calla Vouguss",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dorin.zomliask@thornquay.example",
+      "name": "Dorin Zomliask",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Quiqua GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-THOR-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Thornquay Ltd",
+    "seller_name": "Thornquay",
+    "use_case": "Automation for Quiqua GmbH"
+  }
+}

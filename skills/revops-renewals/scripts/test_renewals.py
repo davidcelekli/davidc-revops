@@ -335,6 +335,13 @@ class Uplift(Tmp):
         self.assertEqual((f["US"]["flag"], f["US"]["currency"]), ("Within cap", "USD"))
         self.assertTrue(f["XX"]["flag"].startswith("not assessed: currency mismatch"), f["XX"]["flag"])
 
+    def test_won_sign_is_read_as_korean_won(self):
+        # found by the held-out bench cohort: an export wrote KRW amounts as '₩452045325.72'
+        out = self.up([["A", "KR", "2026-03-01", "2027-03-01", "12", "no", "", "", "₩452045325.72", "KRW", "x", "5",
+                        "₩474647592.01"]])
+        r = out["rows"][0]
+        self.assertEqual((r["flag"], r["currency"], r["uplift_pct"]), ("Within cap", "KRW", 5.0))
+
     def test_currency_mismatch_is_not_assessed(self):
         out = self.up([["A", "U1", "2026-01-01", "2027-01-31", "12", "no", "", "", "EUR 100000", "", "x", "5", "USD 104000"]])
         r = out["rows"][0]

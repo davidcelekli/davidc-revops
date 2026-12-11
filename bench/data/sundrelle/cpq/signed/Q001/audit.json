@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-SUND-Q001",
+      "quote_sha256": "bdb55e512865956f64a19acd3dec2fc18a3629a303d25e622b948b7333309135",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bram Trouza",
+          "email": "bram.trouza@proumline.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Fenn Gaeskgae",
+          "email": "fenn.gaeskgae@sundrelle.example"
+        }
+      ],
+      "document_sha256": "aa71c30eb321ab3e54ea4f9e3751dfb0bf2569528da7af500f73e1e52023240b",
+      "manifest_sha256": "c58f532a887b7c07728b9f895ae1a34e117747b1e554fa55894d6122a14a708b",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f015d590dffac3c9d0ad0d26101c577e3f79283c856c5fdf2283fc103e1a9af5"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bram Trouza",
+      "email": "bram.trouza@proumline.example",
+      "signature_text": "Bram Trouza",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "aa71c30eb321ab3e54ea4f9e3751dfb0bf2569528da7af500f73e1e52023240b",
+      "manifest_sha256": "c58f532a887b7c07728b9f895ae1a34e117747b1e554fa55894d6122a14a708b",
+      "prev_hash": "f015d590dffac3c9d0ad0d26101c577e3f79283c856c5fdf2283fc103e1a9af5",
+      "hash": "de582fff8b67ec48b3c62eef39ce8cfb6c490bb3897489e8a2506fae072ab3a5"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Fenn Gaeskgae",
+      "email": "fenn.gaeskgae@sundrelle.example",
+      "signature_text": "Fenn Gaeskgae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "aa71c30eb321ab3e54ea4f9e3751dfb0bf2569528da7af500f73e1e52023240b",
+      "manifest_sha256": "c58f532a887b7c07728b9f895ae1a34e117747b1e554fa55894d6122a14a708b",
+      "prev_hash": "de582fff8b67ec48b3c62eef39ce8cfb6c490bb3897489e8a2506fae072ab3a5",
+      "hash": "630c5d6b897c9674e346cf8ad61efcb54ef71b8b866a4d25ba7e3403da8b5827"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "aa71c30eb321ab3e54ea4f9e3751dfb0bf2569528da7af500f73e1e52023240b",
+      "manifest_sha256": "c58f532a887b7c07728b9f895ae1a34e117747b1e554fa55894d6122a14a708b",
+      "prev_hash": "630c5d6b897c9674e346cf8ad61efcb54ef71b8b866a4d25ba7e3403da8b5827",
+      "hash": "f6717efeca4588763daaff16c22e9bd6baea16a542f376b066435d15b4d14af7"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "bf1896e6ec33b671dc798ccbb8b449d0db11a1d2afcca9e8a2121a310620239d",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "aa71c30eb321ab3e54ea4f9e3751dfb0bf2569528da7af500f73e1e52023240b",
+      "manifest_sha256": "c58f532a887b7c07728b9f895ae1a34e117747b1e554fa55894d6122a14a708b",
+      "prev_hash": "f6717efeca4588763daaff16c22e9bd6baea16a542f376b066435d15b4d14af7",
+      "hash": "197f934abbe184def266aaf23929e5339c90fdfa983f0cd4ea0100912cc449d1"
+    }
+  ]
+}

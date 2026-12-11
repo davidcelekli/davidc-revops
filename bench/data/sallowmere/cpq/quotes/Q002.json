@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "65 Example Road",
+    "billing_contact": "Rafe Quastei",
+    "billing_email": "ap@staexhub.example",
+    "company_number": "CN-10160",
+    "name": "Staexhub Oy",
+    "phone": "555-0179",
+    "po_number": "PO-6145",
+    "registered_address": "18 Example Road",
+    "tax_id": "EX-TAX-856134"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "10",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Staexhub Oy",
+  "signatories": [
+    {
+      "email": "rafe.quastei@staexhub.example",
+      "name": "Rafe Quastei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "elin.jaeldri@sallowmere.example",
+      "name": "Elin Jaeldri",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Staexhub Oy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SALL-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Sallowmere Inc.",
+    "seller_name": "Sallowmere",
+    "use_case": "Compliance for Staexhub Oy"
+  }
+}

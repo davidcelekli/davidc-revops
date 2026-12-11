@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Hessworks",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Sian Zouto",
+      "email": "sian.zouto@hessworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Moss Drufyl",
+      "email": "moss.drufyl@lindqvarr.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "eeaea0c9e21a7fb622eadb1b314edbfb90d6b6a5ae990a8eff9bc3415fffafa1",
+    "document.html": "ba6b4a79acbb0062c360a69edf6f426836086b97a73a8c5511efdeb9a777b958",
+    "document.pdf": "366be609f1d2d7e719b304ead811e586b5a586876e51fd22bc11bdf684beb597"
+  },
+  "replaced_characters": []
+}

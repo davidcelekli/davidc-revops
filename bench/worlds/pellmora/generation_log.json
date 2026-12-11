@@ -1,0 +1,83 @@
+{
+ "counts": {
+  "accounts": 309,
+  "activities": 1197,
+  "amendments": 34,
+  "approvals": 64,
+  "arr_movements": 706,
+  "calls": 4,
+  "close_date_changes": 358,
+  "contact_roles": 764,
+  "contacts": 951,
+  "contracts": 122,
+  "crm_fields": 12,
+  "departments": 9,
+  "documents": 8,
+  "email_threads": 3,
+  "employees": 12,
+  "events": 1,
+  "forecast_calls": 85,
+  "health_signals": 364,
+  "invoices": 484,
+  "opportunities": 383,
+  "opportunity_changes": 865,
+  "plants": 124,
+  "price_changes": 0,
+  "price_rules": 7,
+  "products": 8,
+  "prospects": 84,
+  "quotes": 9,
+  "snapshot_dates": 79,
+  "snapshots": 596,
+  "stage_events": 1566,
+  "stages": 6,
+  "targets": 39,
+  "territories": 6,
+  "usage": 0
+ },
+ "skipped_plants": [
+  {
+   "entry": 8,
+   "finding_type": "new_rep_small_sample",
+   "n": 0,
+   "reason": "no rep with 1-2 completed quarters",
+   "skill": "pipeline-forecast"
+  },
+  {
+   "entry": 37,
+   "finding_type": "in_band_decoy",
+   "n": 0,
+   "reason": "no peer group of 3 ramped reps without the overloaded rep",
+   "skill": "territories"
+  },
+  {
+   "entry": 46,
+   "finding_type": "stage_stall",
+   "n": 0,
+   "reason": "no stage with 10 won visits in the closed window",
+   "skill": "deal-journeys"
+  },
+  {
+   "entry": 47,
+   "finding_type": "long_silence",
+   "n": 0,
+   "reason": "no open deal old enough",
+   "skill": "deal-journeys"
+  },
+  {
+   "entry": 48,
+   "finding_type": "quiet_decoy",
+   "n": 0,
+   "reason": "no open deal",
+   "skill": "deal-journeys"
+  },
+  {
+   "entry": 48,
+   "finding_type": "quiet_decoy",
+   "n": 1,
+   "reason": "no open deal",
+   "skill": "deal-journeys"
+  }
+ ],
+ "slug": "pellmora"
+}

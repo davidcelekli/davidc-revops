@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Toport Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Perrin Wiathpy",
+      "email": "perrin.wiathpy@toport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wilf Lyfaesk",
+      "email": "wilf.lyfaesk@ketterow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "652ac41dd7d10298921978e278d1773dd835e9172959288134eb9a22def34f92",
+    "document.html": "591251839fd821d170502360d243e08f1dc6fbff458f5088cfdd2d97e2834680",
+    "document.pdf": "ff87e004baa5dcd94e2cedadc320a7d0ebe43be779d2c679cea96348456ffbde"
+  },
+  "replaced_characters": []
+}

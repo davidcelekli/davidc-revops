@@ -1,0 +1,57 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "90 Example Road",
+    "billing_contact": "Fia Dultpraem",
+    "billing_email": "ap@teibase.example",
+    "company_number": "CN-95934",
+    "name": "Teibase",
+    "phone": "555-0199",
+    "po_number": "PO-5643",
+    "registered_address": "48 Example Road",
+    "tax_id": "EX-TAX-658818"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "36",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Teibase",
+  "signatories": [
+    {
+      "email": "fia.dultpraem@teibase.example",
+      "name": "Fia Dultpraem",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "gil.thaempourk@thornquay.example",
+      "name": "Gil Thaempourk",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Teibase only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-THOR-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Thornquay Ltd",
+    "seller_name": "Thornquay",
+    "use_case": "Reporting for Teibase"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "CAD",
+  "customer": {
+    "billing_address": "3 Example Road",
+    "billing_contact": "Yara Sturnnirn",
+    "billing_email": "ap@fiagate.example",
+    "company_number": "CN-70082",
+    "name": "Fiagate",
+    "phone": "555-0154",
+    "po_number": "PO-3851",
+    "registered_address": "48 Example Road",
+    "tax_id": "EX-TAX-572890"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "14",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Fiagate",
+  "signatories": [
+    {
+      "email": "yara.sturnnirn@fiagate.example",
+      "name": "Yara Sturnnirn",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "teo.bopria@parrowind.example",
+      "name": "Teo Bopria",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Fiagate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PARR-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CA",
+    "seller_legal_name": "Parrowind Inc.",
+    "seller_name": "Parrowind",
+    "use_case": "Reporting for Fiagate"
+  }
+}

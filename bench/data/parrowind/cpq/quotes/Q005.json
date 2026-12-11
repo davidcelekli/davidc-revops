@@ -1,0 +1,57 @@
+{
+  "currency": "CAD",
+  "customer": {
+    "billing_address": "66 Example Road",
+    "billing_contact": "Yuki Grishult",
+    "billing_email": "ap@brite.example",
+    "company_number": "CN-63633",
+    "name": "Brite",
+    "phone": "555-0149",
+    "po_number": "PO-1772",
+    "registered_address": "2 Example Road",
+    "tax_id": "EX-TAX-469260"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "41",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Brite",
+  "signatories": [
+    {
+      "email": "yuki.grishult@brite.example",
+      "name": "Yuki Grishult",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dorin.wugeiss@parrowind.example",
+      "name": "Dorin Wugeiss",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "CA",
+    "entities_covered": "Brite only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PARR-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, CA",
+    "seller_legal_name": "Parrowind Inc.",
+    "seller_name": "Parrowind",
+    "use_case": "Automation for Brite"
+  }
+}

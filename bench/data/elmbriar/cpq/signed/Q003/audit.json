@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ELMB-Q003",
+      "quote_sha256": "b4184d3904b5b04253950259e7b5a0c82734f4be470eb477b0b946be227f05c0",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Calla Civla",
+          "email": "calla.civla@steinae.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Una Duszae",
+          "email": "una.duszae@elmbriar.example"
+        }
+      ],
+      "document_sha256": "ff3c56048d64666a17234369a1ae140bc34ffb94b2182afe13d39e9cd4c5d7d0",
+      "manifest_sha256": "309e3c5e658db1ca0605ea96cc1ae402f932a67f58efedb958c3b8cb4f1a49ef",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "00debc872d3ae9827d7a378bd0e13667ca707c7d8c53abb141abe1cb6ce9d850"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Calla Civla",
+      "email": "calla.civla@steinae.example",
+      "signature_text": "Calla Civla",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ff3c56048d64666a17234369a1ae140bc34ffb94b2182afe13d39e9cd4c5d7d0",
+      "manifest_sha256": "309e3c5e658db1ca0605ea96cc1ae402f932a67f58efedb958c3b8cb4f1a49ef",
+      "prev_hash": "00debc872d3ae9827d7a378bd0e13667ca707c7d8c53abb141abe1cb6ce9d850",
+      "hash": "a3a6b0b56cb064e56aa31ef662870aec9b675d258766c24d2a7ab65f75380ad2"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Una Duszae",
+      "email": "una.duszae@elmbriar.example",
+      "signature_text": "Una Duszae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ff3c56048d64666a17234369a1ae140bc34ffb94b2182afe13d39e9cd4c5d7d0",
+      "manifest_sha256": "309e3c5e658db1ca0605ea96cc1ae402f932a67f58efedb958c3b8cb4f1a49ef",
+      "prev_hash": "a3a6b0b56cb064e56aa31ef662870aec9b675d258766c24d2a7ab65f75380ad2",
+      "hash": "6fe0804782f816144fdfaf2f4f0282b47deb4472732122c94787f6d818eb7dd0"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ff3c56048d64666a17234369a1ae140bc34ffb94b2182afe13d39e9cd4c5d7d0",
+      "manifest_sha256": "309e3c5e658db1ca0605ea96cc1ae402f932a67f58efedb958c3b8cb4f1a49ef",
+      "prev_hash": "6fe0804782f816144fdfaf2f4f0282b47deb4472732122c94787f6d818eb7dd0",
+      "hash": "7bf59f42b7538ea6ac2b81ded80fbff6c1f13ec5e90075e294673fc52f99c4a7"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "fca60a0ed96ad5d1fa1ee2b43a27f6293766aa94bd21398b5c8555d0292d887f",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ff3c56048d64666a17234369a1ae140bc34ffb94b2182afe13d39e9cd4c5d7d0",
+      "manifest_sha256": "309e3c5e658db1ca0605ea96cc1ae402f932a67f58efedb958c3b8cb4f1a49ef",
+      "prev_hash": "7bf59f42b7538ea6ac2b81ded80fbff6c1f13ec5e90075e294673fc52f99c4a7",
+      "hash": "eef8094d086e89956018b8e7ff3496477e7f0691a0ef2934bc6184c24f810c47"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Shoskthe Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Liv Busjo",
+      "email": "liv.busjo@shoskthe.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Gil Trytru",
+      "email": "gil.trytru@ostravane.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "aefa356974680a9fd914d78add91902df15cce92db2dbe774ff46e911aac551e",
+    "document.html": "658622e548ac6147281e79d9b1a242a9d40273e316346fd8fa5cb58292513c2d",
+    "document.pdf": "0a972d80a9c048e194b1be60a85cda286e4dbb75fb474b20fb0cef5d218ae622"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "57 Example Road",
+    "billing_contact": "Hollis Tevos",
+    "billing_email": "ap@ziarnleind.example",
+    "company_number": "CN-48965",
+    "name": "Ziarnleind plc",
+    "phone": "555-0164",
+    "po_number": "PO-5919",
+    "registered_address": "59 Example Road",
+    "tax_id": "EX-TAX-996121"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "19",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Ziarnleind plc",
+  "signatories": [
+    {
+      "email": "hollis.tevos@ziarnleind.example",
+      "name": "Hollis Tevos",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "vale.pogae@tarnwick.example",
+      "name": "Vale Pogae",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NL",
+    "entities_covered": "Ziarnleind plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-TARN-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Tarnwick Inc.",
+    "seller_name": "Tarnwick",
+    "use_case": "Automation for Ziarnleind plc"
+  }
+}

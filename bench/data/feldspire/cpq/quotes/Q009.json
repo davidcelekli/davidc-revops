@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "12 Example Road",
+    "billing_contact": "Edda Proussger",
+    "billing_email": "ap@stabu.example",
+    "company_number": "CN-13646",
+    "name": "Stabu LLC",
+    "phone": "555-0180",
+    "po_number": "PO-8504",
+    "registered_address": "37 Example Road",
+    "tax_id": "EX-TAX-935808"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "33",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Stabu LLC",
+  "signatories": [
+    {
+      "email": "edda.proussger@stabu.example",
+      "name": "Edda Proussger",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "esme.hywou@feldspire.example",
+      "name": "Esmé Hywou",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "KR",
+    "entities_covered": "Stabu LLC only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FELD-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Feldspire Inc.",
+    "seller_name": "Feldspire",
+    "use_case": "Analytics for Stabu LLC"
+  }
+}

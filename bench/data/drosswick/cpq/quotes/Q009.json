@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "45 Example Road",
+    "billing_contact": "Yara Praenwisk",
+    "billing_email": "ap@kopoint.example",
+    "company_number": "CN-51719",
+    "name": "Kopoint",
+    "phone": "555-0105",
+    "po_number": "PO-3896",
+    "registered_address": "32 Example Road",
+    "tax_id": "EX-TAX-652508"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "18",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Kopoint",
+  "signatories": [
+    {
+      "email": "yara.praenwisk@kopoint.example",
+      "name": "Yara Praenwisk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wren.quaeskstouss@drosswick.example",
+      "name": "Wren Quaeskstouss",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Kopoint only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-DROS-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Drosswick Inc.",
+    "seller_name": "Drosswick",
+    "use_case": "Analytics for Kopoint"
+  }
+}

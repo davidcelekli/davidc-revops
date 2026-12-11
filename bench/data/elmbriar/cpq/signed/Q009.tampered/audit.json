@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ELMB-Q009",
+      "quote_sha256": "950470da48711f5fd5439be3bc581386d4d7f486b38ab8945715189e2653cea7",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Ivo Wethei",
+          "email": "ivo.wethei@monfield.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Bea Theike",
+          "email": "bea.theike@elmbriar.example"
+        }
+      ],
+      "document_sha256": "de6de7576452f8c7092c4a1ac1daecea78999b60f72092f2e4224355522a4df0",
+      "manifest_sha256": "c910e8f791b5935e7eaef7e6ea8018d56c8a5f5a55de6a98a28550b95389cb75",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "7af46bfc18a81a7b9965181cb6a874c005ed8efa777c90dbd275d0a53e42dc5a"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Ivo Wethei",
+      "email": "ivo.wethei@monfield.example",
+      "signature_text": "Ivo Wethei",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "de6de7576452f8c7092c4a1ac1daecea78999b60f72092f2e4224355522a4df0",
+      "manifest_sha256": "c910e8f791b5935e7eaef7e6ea8018d56c8a5f5a55de6a98a28550b95389cb75",
+      "prev_hash": "7af46bfc18a81a7b9965181cb6a874c005ed8efa777c90dbd275d0a53e42dc5a",
+      "hash": "f793ab16e05fb99ca0b37f374e6c9f7cc3bc8130957d8a68cd9bf8397b809be7"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Bea Theike",
+      "email": "bea.theike@elmbriar.example",
+      "signature_text": "Bea Theike",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "de6de7576452f8c7092c4a1ac1daecea78999b60f72092f2e4224355522a4df0",
+      "manifest_sha256": "c910e8f791b5935e7eaef7e6ea8018d56c8a5f5a55de6a98a28550b95389cb75",
+      "prev_hash": "f793ab16e05fb99ca0b37f374e6c9f7cc3bc8130957d8a68cd9bf8397b809be7",
+      "hash": "542a445208b2454b6fe5233fe086897b5615d4974e97d2f7fbc02e9a4a31719a"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "de6de7576452f8c7092c4a1ac1daecea78999b60f72092f2e4224355522a4df0",
+      "manifest_sha256": "c910e8f791b5935e7eaef7e6ea8018d56c8a5f5a55de6a98a28550b95389cb75",
+      "prev_hash": "542a445208b2454b6fe5233fe086897b5615d4974e97d2f7fbc02e9a4a31719a",
+      "hash": "c29bc5dec85c088e5c0d3f9a0e03737b14532d6d679931f32dc18fdc7e22eb20"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "df2573382a6d66f47b7a49333b45bbd2ee37ca0d102a3368de2e263d07e94eda",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "de6de7576452f8c7092c4a1ac1daecea78999b60f72092f2e4224355522a4df0",
+      "manifest_sha256": "c910e8f791b5935e7eaef7e6ea8018d56c8a5f5a55de6a98a28550b95389cb75",
+      "prev_hash": "c29bc5dec85c088e5c0d3f9a0e03737b14532d6d679931f32dc18fdc7e22eb20",
+      "hash": "d52a10171df3497a8eafba040e0337e9c479e832a4a9d7a043c16fbbfb9401ca"
+    }
+  ]
+}

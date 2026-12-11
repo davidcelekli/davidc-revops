@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "9 Example Road",
+    "billing_contact": "Nyla Waesgei",
+    "billing_email": "ap@virnnorn.example",
+    "company_number": "CN-25919",
+    "name": "Virnnorn",
+    "phone": "555-0136",
+    "po_number": "PO-8208",
+    "registered_address": "56 Example Road",
+    "tax_id": "EX-TAX-361832"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "40",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Virnnorn",
+  "signatories": [
+    {
+      "email": "nyla.waesgei@virnnorn.example",
+      "name": "Nyla Waesgei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "fenn.caemwy@thornquay.example",
+      "name": "Fenn Caemwy",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "ES",
+    "entities_covered": "Virnnorn only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-THOR-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Thornquay Ltd",
+    "seller_name": "Thornquay",
+    "use_case": "Operations for Virnnorn"
+  }
+}

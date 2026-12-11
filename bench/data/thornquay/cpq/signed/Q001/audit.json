@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-THOR-Q001",
+      "quote_sha256": "0e5ef5752baffeed01ccd2b04975d9bef11d72b4f4108d84bdfa9840c745f19e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fia Driadri",
+          "email": "fia.driadri@ceismark.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Dorin Treirntrour",
+          "email": "dorin.treirntrour@thornquay.example"
+        }
+      ],
+      "document_sha256": "6e0951736aad55f519ee986f93c4e2aeb4c348802f6c3948f153d134f1390abf",
+      "manifest_sha256": "c408d4771d3a45e2f8a4be717ac5a7d8c4b7c8117f977c212d0a63b1e0feaff2",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e2af6ff8f9b52b85ec9a4213d18025e0f41d69c7e025fe08ce846fe49cfe0db4"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fia Driadri",
+      "email": "fia.driadri@ceismark.example",
+      "signature_text": "Fia Driadri",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "6e0951736aad55f519ee986f93c4e2aeb4c348802f6c3948f153d134f1390abf",
+      "manifest_sha256": "c408d4771d3a45e2f8a4be717ac5a7d8c4b7c8117f977c212d0a63b1e0feaff2",
+      "prev_hash": "e2af6ff8f9b52b85ec9a4213d18025e0f41d69c7e025fe08ce846fe49cfe0db4",
+      "hash": "f5682860832058d0047282e92e297de46b6160a47d0a7b1bea07c603e0a101a9"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Dorin Treirntrour",
+      "email": "dorin.treirntrour@thornquay.example",
+      "signature_text": "Dorin Treirntrour",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6e0951736aad55f519ee986f93c4e2aeb4c348802f6c3948f153d134f1390abf",
+      "manifest_sha256": "c408d4771d3a45e2f8a4be717ac5a7d8c4b7c8117f977c212d0a63b1e0feaff2",
+      "prev_hash": "f5682860832058d0047282e92e297de46b6160a47d0a7b1bea07c603e0a101a9",
+      "hash": "b37dbdfe1d4592ec7c590b606a1692e7cc56f9528a443b0b9ba98d3b52f56c6d"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6e0951736aad55f519ee986f93c4e2aeb4c348802f6c3948f153d134f1390abf",
+      "manifest_sha256": "c408d4771d3a45e2f8a4be717ac5a7d8c4b7c8117f977c212d0a63b1e0feaff2",
+      "prev_hash": "b37dbdfe1d4592ec7c590b606a1692e7cc56f9528a443b0b9ba98d3b52f56c6d",
+      "hash": "00180cbe8b0d32af95e526762a5e5d6a0f9d8d26ee3820de12b31fdbbf903f40"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "58bffbf47a07f38a17a0a8a6176c7fc92be05fb9f4c91b7641426656463ad6f1",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6e0951736aad55f519ee986f93c4e2aeb4c348802f6c3948f153d134f1390abf",
+      "manifest_sha256": "c408d4771d3a45e2f8a4be717ac5a7d8c4b7c8117f977c212d0a63b1e0feaff2",
+      "prev_hash": "00180cbe8b0d32af95e526762a5e5d6a0f9d8d26ee3820de12b31fdbbf903f40",
+      "hash": "8f6c63dc514c9e99fb07a23474e06dfc48624614dc56613c427729f30a941fba"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "46 Example Road",
+    "billing_contact": "Edda Tomjaesk",
+    "billing_email": "ap@quothmere.example",
+    "company_number": "CN-37001",
+    "name": "Quothmere AG",
+    "phone": "555-0164",
+    "po_number": "PO-7036",
+    "registered_address": "78 Example Road",
+    "tax_id": "EX-TAX-400507"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "18",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Quothmere AG",
+  "signatories": [
+    {
+      "email": "edda.tomjaesk@quothmere.example",
+      "name": "Edda Tomjaesk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "greer.najas@cindermoss.example",
+      "name": "Greer Najas",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Quothmere AG only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CIND-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Cindermoss Inc.",
+    "seller_name": "Cindermoss",
+    "use_case": "Compliance for Quothmere AG"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "42 Example Road",
+    "billing_contact": "Vale Leitraeth",
+    "billing_email": "ap@hialbryss.example",
+    "company_number": "CN-87483",
+    "name": "Hialbryss SA",
+    "phone": "555-0192",
+    "po_number": "PO-5042",
+    "registered_address": "39 Example Road",
+    "tax_id": "EX-TAX-995289"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "20",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Hialbryss SA",
+  "signatories": [
+    {
+      "email": "vale.leitraeth@hialbryss.example",
+      "name": "Vale Leitraeth",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "faro.shaskzu@lindqvarr.example",
+      "name": "Faro Shaskzu",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Hialbryss SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LIND-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Lindqvarr Inc.",
+    "seller_name": "Lindqvarr",
+    "use_case": "Compliance for Hialbryss SA"
+  }
+}

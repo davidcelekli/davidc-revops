@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Ceismark",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fia Driadri",
+      "email": "fia.driadri@ceismark.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dorin Treirntrour",
+      "email": "dorin.treirntrour@thornquay.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "1a2165c2f8dd4236e44942e11e4e8dc86b675b5380a203e9a390ee3000a4ae57",
+    "document.html": "23227fe5be2a87a17c50a456823fd557298f10fcaee82267b27c98e080371d3d",
+    "document.pdf": "6e0951736aad55f519ee986f93c4e2aeb4c348802f6c3948f153d134f1390abf"
+  },
+  "replaced_characters": []
+}

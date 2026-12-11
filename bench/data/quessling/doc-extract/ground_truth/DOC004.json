@@ -1,0 +1,74 @@
+{
+  "account_id": "A00046",
+  "contract_id": "K000138",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 27951.53
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Jinhub"
+    },
+    "discount": {
+      "page": 1,
+      "value": 23.9
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2023-11-30"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 36730.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 27951.53
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 30
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2023-01-03"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 45"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2022-12-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 27951.53
+    }
+  },
+  "file": "documents/DOC004.md",
+  "format": "md",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Jinhub"
+}

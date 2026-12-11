@@ -1,0 +1,62 @@
+{
+ "counts": {
+  "accounts": 157,
+  "activities": 818,
+  "amendments": 11,
+  "approvals": 91,
+  "arr_movements": 443,
+  "calls": 4,
+  "close_date_changes": 165,
+  "contact_roles": 344,
+  "contacts": 457,
+  "contracts": 49,
+  "crm_fields": 12,
+  "departments": 8,
+  "documents": 8,
+  "email_threads": 3,
+  "employees": 9,
+  "events": 1,
+  "forecast_calls": 41,
+  "health_signals": 274,
+  "invoices": 93,
+  "opportunities": 173,
+  "opportunity_changes": 348,
+  "plants": 126,
+  "price_changes": 0,
+  "price_rules": 6,
+  "products": 8,
+  "prospects": 44,
+  "quotes": 9,
+  "snapshot_dates": 55,
+  "snapshots": 480,
+  "stage_events": 659,
+  "stages": 10,
+  "targets": 24,
+  "territories": 3,
+  "usage": 0
+ },
+ "skipped_plants": [
+  {
+   "entry": 32,
+   "finding_type": "overloaded_book",
+   "n": 0,
+   "reason": "no peer group with 2 ramped reps",
+   "skill": "territories"
+  },
+  {
+   "entry": 36,
+   "finding_type": "ramping_decoy",
+   "n": 0,
+   "reason": "no ramping rep",
+   "skill": "territories"
+  },
+  {
+   "entry": 38,
+   "finding_type": "in_band_decoy",
+   "n": 0,
+   "reason": "no peer group of 3 ramped reps without the overloaded rep",
+   "skill": "territories"
+  }
+ ],
+ "slug": "drosswick"
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "41 Example Road",
+    "billing_contact": "Vero Driasi",
+    "billing_email": "ap@resgate.example",
+    "company_number": "CN-16410",
+    "name": "Resgate",
+    "phone": "555-0177",
+    "po_number": "PO-2200",
+    "registered_address": "54 Example Road",
+    "tax_id": "EX-TAX-225671"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "41",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Resgate",
+  "signatories": [
+    {
+      "email": "vero.driasi@resgate.example",
+      "name": "Vero Driasi",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "dov.kecouth@vantorel.example",
+      "name": "Dov Kecouth",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Resgate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VANT-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Vantorel Inc.",
+    "seller_name": "Vantorel",
+    "use_case": "Reporting for Resgate"
+  }
+}

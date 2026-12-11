@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "40 Example Road",
+    "billing_contact": "Cora Vumpraesk",
+    "billing_email": "ap@shaeshelt.example",
+    "company_number": "CN-86561",
+    "name": "Shaeshelt",
+    "phone": "555-0145",
+    "po_number": "PO-9455",
+    "registered_address": "41 Example Road",
+    "tax_id": "EX-TAX-876991"
+  },
+  "lines": [
+    {
+      "discount_percent": "15",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "12",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Shaeshelt",
+  "signatories": [
+    {
+      "email": "cora.vumpraesk@shaeshelt.example",
+      "name": "Cora Vumpraesk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "yuki.lynpos@grisholt.example",
+      "name": "Yuki Lynpos",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Shaeshelt only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-GRIS-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Grisholt Inc.",
+    "seller_name": "Grisholt",
+    "use_case": "Automation for Shaeshelt"
+  }
+}

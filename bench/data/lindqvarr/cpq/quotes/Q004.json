@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "80 Example Road",
+    "billing_contact": "Calla Priaskprei",
+    "billing_email": "ap@zaegrove.example",
+    "company_number": "CN-67546",
+    "name": "Zaegrove",
+    "phone": "555-0102",
+    "po_number": "PO-9869",
+    "registered_address": "62 Example Road",
+    "tax_id": "EX-TAX-294562"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "50",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Zaegrove",
+  "signatories": [
+    {
+      "email": "calla.priaskprei@zaegrove.example",
+      "name": "Calla Priaskprei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "faro.shaskzu@lindqvarr.example",
+      "name": "Faro Shaskzu",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Zaegrove only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-LIND-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Lindqvarr Inc.",
+    "seller_name": "Lindqvarr",
+    "use_case": "Operations for Zaegrove"
+  }
+}

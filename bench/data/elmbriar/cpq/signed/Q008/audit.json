@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-ELMB-Q008",
+      "quote_sha256": "a11835e4cf6e99a98c5f646517b094052bd7b12f43dd725a69b6ee422139ada3",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Jory Quoru",
+          "email": "jory.quoru@dreirkqueith.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Fenn Leskstond",
+          "email": "fenn.leskstond@elmbriar.example"
+        }
+      ],
+      "document_sha256": "1b682b6a69dee13ecd885a913706d8fd89ef2f2de21e48496e253f803ec73092",
+      "manifest_sha256": "0f07d2eb4195470f18e2d2c8355527b060b7838f3355971569281aeb74600039",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "80d700c7ecba3c288812065a8cd3859d5885396fa8d3067c53553ac867141b8f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Jory Quoru",
+      "email": "jory.quoru@dreirkqueith.example",
+      "signature_text": "Jory Quoru",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "1b682b6a69dee13ecd885a913706d8fd89ef2f2de21e48496e253f803ec73092",
+      "manifest_sha256": "0f07d2eb4195470f18e2d2c8355527b060b7838f3355971569281aeb74600039",
+      "prev_hash": "80d700c7ecba3c288812065a8cd3859d5885396fa8d3067c53553ac867141b8f",
+      "hash": "b7955764b60a703ccb1db56cae50691c8df62e38c6cc64381db2c7ad678cf1f9"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Fenn Leskstond",
+      "email": "fenn.leskstond@elmbriar.example",
+      "signature_text": "Fenn Leskstond",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1b682b6a69dee13ecd885a913706d8fd89ef2f2de21e48496e253f803ec73092",
+      "manifest_sha256": "0f07d2eb4195470f18e2d2c8355527b060b7838f3355971569281aeb74600039",
+      "prev_hash": "b7955764b60a703ccb1db56cae50691c8df62e38c6cc64381db2c7ad678cf1f9",
+      "hash": "5ad4dce329a23fb3bf65de042fc3aa282e6166035d598d27b23b1f652c1baa08"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1b682b6a69dee13ecd885a913706d8fd89ef2f2de21e48496e253f803ec73092",
+      "manifest_sha256": "0f07d2eb4195470f18e2d2c8355527b060b7838f3355971569281aeb74600039",
+      "prev_hash": "5ad4dce329a23fb3bf65de042fc3aa282e6166035d598d27b23b1f652c1baa08",
+      "hash": "952e447cfc9979887c3bfe49af4ff6701ba2e806ab598a174d62bcefb8f54397"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "692449ca1af3bd72a5b2685dbcfe36dd5656dfd55084270ef02363744eb4cf1a",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1b682b6a69dee13ecd885a913706d8fd89ef2f2de21e48496e253f803ec73092",
+      "manifest_sha256": "0f07d2eb4195470f18e2d2c8355527b060b7838f3355971569281aeb74600039",
+      "prev_hash": "952e447cfc9979887c3bfe49af4ff6701ba2e806ab598a174d62bcefb8f54397",
+      "hash": "58d2fa393fe03387d8a5ddbff4f6bc3337fd99323b38b2cfd613de44a5034bbb"
+    }
+  ]
+}

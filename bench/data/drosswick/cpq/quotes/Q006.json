@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "9 Example Road",
+    "billing_contact": "Dov Niamrolt",
+    "billing_email": "ap@quurknun.example",
+    "company_number": "CN-84402",
+    "name": "Quurknun",
+    "phone": "555-0129",
+    "po_number": "PO-2603",
+    "registered_address": "29 Example Road",
+    "tax_id": "EX-TAX-974352"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "30",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Quurknun",
+  "signatories": [
+    {
+      "email": "dov.niamrolt@quurknun.example",
+      "name": "Dov Niamrolt",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wren.quaeskstouss@drosswick.example",
+      "name": "Wren Quaeskstouss",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Quurknun only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-DROS-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Drosswick Inc.",
+    "seller_name": "Drosswick",
+    "use_case": "Compliance for Quurknun"
+  }
+}

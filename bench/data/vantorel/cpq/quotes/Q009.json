@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "87 Example Road",
+    "billing_contact": "Greer Haegi",
+    "billing_email": "ap@taesford.example",
+    "company_number": "CN-31547",
+    "name": "Taesford GmbH",
+    "phone": "555-0160",
+    "po_number": "PO-4399",
+    "registered_address": "29 Example Road",
+    "tax_id": "EX-TAX-864111"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "37",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Taesford GmbH",
+  "signatories": [
+    {
+      "email": "greer.haegi@taesford.example",
+      "name": "Greer Haegi",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "sian.jourboult@vantorel.example",
+      "name": "Sian Jourboult",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Taesford GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VANT-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Vantorel Inc.",
+    "seller_name": "Vantorel",
+    "use_case": "Operations for Taesford GmbH"
+  }
+}

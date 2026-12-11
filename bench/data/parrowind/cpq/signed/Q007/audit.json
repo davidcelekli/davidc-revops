@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PARR-Q007",
+      "quote_sha256": "76927c1d25543a03fdce5a4cf0c755ce3a81934bc8da3e41b166d8eac8d3126a",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Kit Saerdae",
+          "email": "kit.saerdae@quournkour.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Vale Drucil",
+          "email": "vale.drucil@parrowind.example"
+        }
+      ],
+      "document_sha256": "5525c78407b3b4ac14ca80ca75bdc2d93fd3e7a043f8eae0426b90561d203449",
+      "manifest_sha256": "c539e725edaf4912e586d8121f915a9914e283c6ddcbdbf7bbf78f274b337bfb",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "85cb8b9aef5c0db3f24194e80e5974c205cc5543fc9c606b09cf4c726b954cfe"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Kit Saerdae",
+      "email": "kit.saerdae@quournkour.example",
+      "signature_text": "Kit Saerdae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "5525c78407b3b4ac14ca80ca75bdc2d93fd3e7a043f8eae0426b90561d203449",
+      "manifest_sha256": "c539e725edaf4912e586d8121f915a9914e283c6ddcbdbf7bbf78f274b337bfb",
+      "prev_hash": "85cb8b9aef5c0db3f24194e80e5974c205cc5543fc9c606b09cf4c726b954cfe",
+      "hash": "786dfbe6f5b8c471f7ee2c74eff335bc575d30853de2cca68ae4654fcf2a61eb"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Vale Drucil",
+      "email": "vale.drucil@parrowind.example",
+      "signature_text": "Vale Drucil",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5525c78407b3b4ac14ca80ca75bdc2d93fd3e7a043f8eae0426b90561d203449",
+      "manifest_sha256": "c539e725edaf4912e586d8121f915a9914e283c6ddcbdbf7bbf78f274b337bfb",
+      "prev_hash": "786dfbe6f5b8c471f7ee2c74eff335bc575d30853de2cca68ae4654fcf2a61eb",
+      "hash": "34982bc017a34414d87072969ac4d4bad25812060f05daba6f6159fd42388676"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5525c78407b3b4ac14ca80ca75bdc2d93fd3e7a043f8eae0426b90561d203449",
+      "manifest_sha256": "c539e725edaf4912e586d8121f915a9914e283c6ddcbdbf7bbf78f274b337bfb",
+      "prev_hash": "34982bc017a34414d87072969ac4d4bad25812060f05daba6f6159fd42388676",
+      "hash": "a38f37bdf2905bcdfcf32643c270ba6c6d03acba55e2a2f4559e9d7b501c8a99"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c6193bdac2292206501f1020e6913c0def19cdb4b3a44e326607e95f3b7ce5a4",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "5525c78407b3b4ac14ca80ca75bdc2d93fd3e7a043f8eae0426b90561d203449",
+      "manifest_sha256": "c539e725edaf4912e586d8121f915a9914e283c6ddcbdbf7bbf78f274b337bfb",
+      "prev_hash": "a38f37bdf2905bcdfcf32643c270ba6c6d03acba55e2a2f4559e9d7b501c8a99",
+      "hash": "c1b6c7ce9421e3769d6ab97f866677b76756711ba8bcbe60d7d00c45be459f1a"
+    }
+  ]
+}

@@ -391,8 +391,8 @@ def to_num(v):
         return None
     neg = s.startswith("(") and s.endswith(")")
     s = s.strip("()").strip()
-    s = re.sub(r"^(?:(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$\s*|[A-Za-z]{3}\s*|[$€£¥]\s*)", "", s, flags=re.I)
-    s = re.sub(r"(?:\s*[A-Za-z]{3}|\s*[$€£¥])$", "", s)
+    s = re.sub(r"^(?:(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$\s*|[A-Za-z]{3}\s*|[$€£¥₩]\s*)", "", s, flags=re.I)
+    s = re.sub(r"(?:\s*[A-Za-z]{3}|\s*[$€£¥₩])$", "", s)
     s = s.strip().rstrip("%").strip()
     if not PLAIN_NUMBER.fullmatch(s):
         return None
@@ -1244,7 +1244,7 @@ def call_trajectory(calls, actual, completed, cfg):
 CURRENCY = {"code": None}
 SYMBOL = {"USD": "$", "EUR": "€", "GBP": "£"}
 # a sign in front of an amount that names one currency; a bare $ names no country, so it states no currency
-SIGN_CURRENCY = {"€": "EUR", "£": "GBP", "¥": "JPY", "US$": "USD", "AU$": "AUD", "A$": "AUD", "CA$": "CAD",
+SIGN_CURRENCY = {"€": "EUR", "£": "GBP", "¥": "JPY", "₩": "KRW", "US$": "USD", "AU$": "AUD", "A$": "AUD", "CA$": "CAD",
                  "C$": "CAD", "NZ$": "NZD", "HK$": "HKD", "SG$": "SGD", "S$": "SGD", "MX$": "MXN", "R$": "BRL"}
 CODE = re.compile(r"[A-Z]{3}")
 
@@ -1254,7 +1254,7 @@ def cell_currency(v):
     s = str(v or "").strip().strip("()").strip()
     if to_num(s) is None:
         return None
-    m = re.match(r"(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$|[€£¥]", s, re.I)
+    m = re.match(r"(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)\$|[€£¥₩]", s, re.I)
     if m:
         return SIGN_CURRENCY.get(m.group(0).upper())
     m = re.match(r"([A-Za-z]{3})\s*[\d.]", s) or re.search(r"[\d.]\s*([A-Za-z]{3})$", s)
@@ -2671,9 +2671,10 @@ def run():
             L.append(f"- The {f['call_basis']} is {money(abs(f['call_vs_model']))} "
                      f"{'above' if f['call_vs_model'] > 0 else 'below'} the model point.")
         if f.get("gap_drivers"):
-            L.append(f"- {nm('commit', 'Commit')} deals driving the gap (amount x (1 - stage win probability)): " + "; ".join(
-                f"{g['id']} {g['account']} {money(g['amount'])} at {g['stage']} ({pct(g['stage_probability'])})"
-                for g in f["gap_drivers"]) + ".")
+            L.append(f"- {nm('commit', 'Commit')} deals driving the gap (expected shortfall = amount x (1 - stage win "
+                     "probability)): " + "; ".join(
+                f"{g['id']} {g['account']} {money(g['shortfall'])} of {money(g['amount'])} at {g['stage']} "
+                f"({pct(g['stage_probability'])})" for g in f["gap_drivers"]) + ".")
         L.append("")
 
     L += [f"## {nm('commit', 'Commit')} quality", ""]

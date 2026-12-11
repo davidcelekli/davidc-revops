@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Geipoint",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Greer Verkquias",
+      "email": "greer.verkquias@geipoint.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ada Fialtdrynd",
+      "email": "ada.fialtdrynd@pellmora.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "bb5e5a155650dfcc7d09de23b12fccf1fdfe21004657cd327e15ff7411cfef09",
+    "document.html": "fa3e1341cef8b16a7ba54ca77570b0962d72c9df67a24162ce32e5ffee5fa14e",
+    "document.pdf": "4abf9c18d181257f277098a458a7a52254dc2ff4c63afc7cd310704d4e12b660"
+  },
+  "replaced_characters": []
+}

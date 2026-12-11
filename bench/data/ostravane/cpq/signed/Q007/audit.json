@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-OSTR-Q007",
+      "quote_sha256": "347e60a46918a77e0846989246662f3ebea671bbade112f534bbb4aa2a2ee879",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Téo Jantrilt",
+          "email": "teo.jantrilt@draerkthelt.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Yves Diltthu",
+          "email": "yves.diltthu@ostravane.example"
+        }
+      ],
+      "document_sha256": "75b221dfba78ecfe1b0e07a485a313976f77c08b8a3ae50ccd21460a74ff9955",
+      "manifest_sha256": "a028bc5b862adfa7ff445948bc690a77d80e7e23911de1ca7283a6ea0b06541d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "b3bd96c01d9c1b76d73003bf88f2dd3649e28d2673f359dd169f27035636d717"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Téo Jantrilt",
+      "email": "teo.jantrilt@draerkthelt.example",
+      "signature_text": "Téo Jantrilt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "75b221dfba78ecfe1b0e07a485a313976f77c08b8a3ae50ccd21460a74ff9955",
+      "manifest_sha256": "a028bc5b862adfa7ff445948bc690a77d80e7e23911de1ca7283a6ea0b06541d",
+      "prev_hash": "b3bd96c01d9c1b76d73003bf88f2dd3649e28d2673f359dd169f27035636d717",
+      "hash": "f3770c9a159ee403a9e0db8dfaef4d917372abd69b57747f89a0913a18f75018"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Yves Diltthu",
+      "email": "yves.diltthu@ostravane.example",
+      "signature_text": "Yves Diltthu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "75b221dfba78ecfe1b0e07a485a313976f77c08b8a3ae50ccd21460a74ff9955",
+      "manifest_sha256": "a028bc5b862adfa7ff445948bc690a77d80e7e23911de1ca7283a6ea0b06541d",
+      "prev_hash": "f3770c9a159ee403a9e0db8dfaef4d917372abd69b57747f89a0913a18f75018",
+      "hash": "e035cba9e26f75232ef5b5f503fd24cf04793864115105e5e0b7fec1da054986"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "75b221dfba78ecfe1b0e07a485a313976f77c08b8a3ae50ccd21460a74ff9955",
+      "manifest_sha256": "a028bc5b862adfa7ff445948bc690a77d80e7e23911de1ca7283a6ea0b06541d",
+      "prev_hash": "e035cba9e26f75232ef5b5f503fd24cf04793864115105e5e0b7fec1da054986",
+      "hash": "c83a9813cd2e8bcdea31f2f42c96d469f528a787c44ee9f44bc7b922c48a85b6"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f5965de3331fc232e30e189205aa72b7e35e4580d18181ad8e690d1ee71ef9a2",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "75b221dfba78ecfe1b0e07a485a313976f77c08b8a3ae50ccd21460a74ff9955",
+      "manifest_sha256": "a028bc5b862adfa7ff445948bc690a77d80e7e23911de1ca7283a6ea0b06541d",
+      "prev_hash": "c83a9813cd2e8bcdea31f2f42c96d469f528a787c44ee9f44bc7b922c48a85b6",
+      "hash": "9d6059f908f31f55ec353e6a81fd044eac459b51edfce712582e3d1a9c840707"
+    }
+  ]
+}

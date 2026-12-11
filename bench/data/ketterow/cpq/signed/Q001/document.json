@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Gourkham GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Noor Vosfer",
+      "email": "noor.vosfer@gourkham.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wyn Kirnwus",
+      "email": "wyn.kirnwus@ketterow.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "c4e5d2eb3175397df9bd522e07557ffd597b8bf41952434e8298c55c344730d6",
+    "document.html": "7196cf5a5f0ea97bd262dc71eb231a47c22ae4ad4ffce2b11a8492899adcc5f6",
+    "document.pdf": "a79119ac9da0078ce5fe9e6d137c7e49d2f6b209cd2c61e265898a6f8b882c90"
+  },
+  "replaced_characters": []
+}

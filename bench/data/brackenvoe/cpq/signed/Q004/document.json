@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Coursa Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hana Peske",
+      "email": "hana.peske@coursa.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Hale Naenhaer",
+      "email": "hale.naenhaer@brackenvoe.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "b012a7b7e1a2c8b9e023c988266190918892d2ec731f81f00ba7098fa8ec654d",
+    "document.html": "c7818162bbce80c8c1e8bd1873c69518345d4624cc70e58ff644d7dd1f4b9955",
+    "document.pdf": "aee4601a3b6be86cbbcc413bf95f547a986d7eff0a08c2863e7f1401ef21106f"
+  },
+  "replaced_characters": []
+}

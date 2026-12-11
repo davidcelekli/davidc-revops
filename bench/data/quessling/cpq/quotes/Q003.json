@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "48 Example Road",
+    "billing_contact": "Hale Brindthe",
+    "billing_email": "ap@moshae.example",
+    "company_number": "CN-99142",
+    "name": "Moshae",
+    "phone": "555-0120",
+    "po_number": "PO-8068",
+    "registered_address": "25 Example Road",
+    "tax_id": "EX-TAX-671894"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "44",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Moshae",
+  "signatories": [
+    {
+      "email": "hale.brindthe@moshae.example",
+      "name": "Hale Brindthe",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "una.favcal@quessling.example",
+      "name": "Una Favcal",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Moshae only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-QUES-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Quessling Inc.",
+    "seller_name": "Quessling",
+    "use_case": "Reporting for Moshae"
+  }
+}

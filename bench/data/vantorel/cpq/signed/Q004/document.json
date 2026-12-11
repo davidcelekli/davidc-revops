@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Peiloft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yuki Cobrond",
+      "email": "yuki.cobrond@peiloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ugo Sohu",
+      "email": "ugo.sohu@vantorel.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "6a505c389d5ef6a1b5c52d58afa04bbe6bc287ff0adb72fb57f367f195b97f59",
+    "document.html": "6117d778e18df5025a12fbebe3c7d23c25af979bca49a86ed53919a4c84d6224",
+    "document.pdf": "3169be44fafe28f461e2c27e00bd60bcd52bef1ce530f9a40e975b5a67f2ed9f"
+  },
+  "replaced_characters": []
+}

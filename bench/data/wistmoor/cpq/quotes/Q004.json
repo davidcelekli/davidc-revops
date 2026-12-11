@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "54 Example Road",
+    "billing_contact": "Pell Maesssesk",
+    "billing_email": "ap@treirnmark.example",
+    "company_number": "CN-23241",
+    "name": "Treirnmark",
+    "phone": "555-0150",
+    "po_number": "PO-6627",
+    "registered_address": "11 Example Road",
+    "tax_id": "EX-TAX-796421"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "31",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Treirnmark",
+  "signatories": [
+    {
+      "email": "pell.maesssesk@treirnmark.example",
+      "name": "Pell Maesssesk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zara.zixpia@wistmoor.example",
+      "name": "Zara Zixpia",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Treirnmark only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-WIST-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Wistmoor Ltd",
+    "seller_name": "Wistmoor",
+    "use_case": "Analytics for Treirnmark"
+  }
+}

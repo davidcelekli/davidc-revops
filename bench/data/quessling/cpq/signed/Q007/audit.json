@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-QUES-Q007",
+      "quote_sha256": "665a332c71083f219d7adf70ed9c615dfa9b7f7a49e35f57cdb1dd54c4cd8807",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Faro Shouthtrae",
+          "email": "faro.shouthtrae@gouhub.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ulla Nasgre",
+          "email": "ulla.nasgre@quessling.example"
+        }
+      ],
+      "document_sha256": "6e7e558547cd02e8fb9ecc1ee3b32de2ca8b247f6f61167804e2d257d85ec127",
+      "manifest_sha256": "feb0cd39d1640cf1a879d8868d2f68fad84f789d09e96876eb28d27663426446",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "c9888683d25f3d958177c5d24ec734179861a41b2e8bab0530eee5f7437e24ab"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Faro Shouthtrae",
+      "email": "faro.shouthtrae@gouhub.example",
+      "signature_text": "Faro Shouthtrae",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "6e7e558547cd02e8fb9ecc1ee3b32de2ca8b247f6f61167804e2d257d85ec127",
+      "manifest_sha256": "feb0cd39d1640cf1a879d8868d2f68fad84f789d09e96876eb28d27663426446",
+      "prev_hash": "c9888683d25f3d958177c5d24ec734179861a41b2e8bab0530eee5f7437e24ab",
+      "hash": "aa2f44f262aea8f0040a4a854862fa9265541716ca8f10373fc4820545483e5f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ulla Nasgre",
+      "email": "ulla.nasgre@quessling.example",
+      "signature_text": "Ulla Nasgre",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6e7e558547cd02e8fb9ecc1ee3b32de2ca8b247f6f61167804e2d257d85ec127",
+      "manifest_sha256": "feb0cd39d1640cf1a879d8868d2f68fad84f789d09e96876eb28d27663426446",
+      "prev_hash": "aa2f44f262aea8f0040a4a854862fa9265541716ca8f10373fc4820545483e5f",
+      "hash": "155ec6a1c562286556b1b69dae4ac0410068fe1496cfde987506c71296718d86"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6e7e558547cd02e8fb9ecc1ee3b32de2ca8b247f6f61167804e2d257d85ec127",
+      "manifest_sha256": "feb0cd39d1640cf1a879d8868d2f68fad84f789d09e96876eb28d27663426446",
+      "prev_hash": "155ec6a1c562286556b1b69dae4ac0410068fe1496cfde987506c71296718d86",
+      "hash": "20a084dc1d67e494656c3524331f9b51e198054e51eed31093b4b8f924971bfa"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "b88408ac4477197bd0637e783e63e67bb5220cf0669135b9721bc8c72576249e",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "6e7e558547cd02e8fb9ecc1ee3b32de2ca8b247f6f61167804e2d257d85ec127",
+      "manifest_sha256": "feb0cd39d1640cf1a879d8868d2f68fad84f789d09e96876eb28d27663426446",
+      "prev_hash": "20a084dc1d67e494656c3524331f9b51e198054e51eed31093b4b8f924971bfa",
+      "hash": "c224513bd2ee44e9f58ffded93c62e7bcdb34d056ffb79de7b1b223a7ced0661"
+    }
+  ]
+}

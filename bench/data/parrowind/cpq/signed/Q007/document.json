@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quournkour",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Kit Saerdae",
+      "email": "kit.saerdae@quournkour.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Vale Drucil",
+      "email": "vale.drucil@parrowind.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "b90f0f771d601c4061679ff9df97e5a647dfc77d743d3c888f967dbeb1597170",
+    "document.html": "67074ce82737a4b7ff40ee7eced6d25cf3a4c5505dc878126ad673c56d7d5180",
+    "document.pdf": "5525c78407b3b4ac14ca80ca75bdc2d93fd3e7a043f8eae0426b90561d203449"
+  },
+  "replaced_characters": []
+}

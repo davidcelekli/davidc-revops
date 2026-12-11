@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Faenu Oy",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Mael Faerkkei",
+      "email": "mael.faerkkei@faenu.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sian Hutrae",
+      "email": "sian.hutrae@rimehollow.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "177fc8e172e2549d956d5be7e72413cd244db98bb72f1537e85c613d00ad9653",
+    "document.html": "349293b02014bf578b974dbc07e996ebdb4a8adee6a398f42d2b27b25fcca5c1",
+    "document.pdf": "70bb86c9b2741eb4f4aa0a81112714a15bc82d0edd25f766e8d68ad3b79b17d3"
+  },
+  "replaced_characters": []
+}

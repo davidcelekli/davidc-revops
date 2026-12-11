@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Zouxgrove plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Hana Kuso",
+      "email": "hana.kuso@zouxgrove.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Bryn Thebriv",
+      "email": "bryn.thebriv@tarnwick.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ddf4694645f757742ef80d6bd4dfb6da35f3673e991ebf5dde6854569ef8747b",
+    "document.html": "1567903e75174825bd84501d3e6165d4855f68a319919f3287aadb1aeda343f7",
+    "document.pdf": "4a0efeed22a49a29bcf034162ea38c4f4b5f955f4783560b05dc5bb292e89f74"
+  },
+  "replaced_characters": []
+}

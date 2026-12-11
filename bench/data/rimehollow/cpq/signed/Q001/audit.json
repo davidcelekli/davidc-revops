@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-RIME-Q001",
+      "quote_sha256": "ea0562ef1d356841fbe0b6a5aacfdbfe426e11924d33427136bd0e06153bb3f6",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Téo Hussgeilt",
+          "email": "teo.hussgeilt@ponvale.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Vale Werzia",
+          "email": "vale.werzia@rimehollow.example"
+        }
+      ],
+      "document_sha256": "c468f476c4fbb747406e6242fe0fef495b8dc225eb9c91e60e3fa351455b4200",
+      "manifest_sha256": "2dd4496ed4fbd83f73656f3fa9c034e8c3648be732c7987e7795a1270ecd741a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "076ff1e1e52c220dbdbe1a3a5e604558c9da31d0dd9e625714ba8c109a432d48"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Téo Hussgeilt",
+      "email": "teo.hussgeilt@ponvale.example",
+      "signature_text": "Téo Hussgeilt",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c468f476c4fbb747406e6242fe0fef495b8dc225eb9c91e60e3fa351455b4200",
+      "manifest_sha256": "2dd4496ed4fbd83f73656f3fa9c034e8c3648be732c7987e7795a1270ecd741a",
+      "prev_hash": "076ff1e1e52c220dbdbe1a3a5e604558c9da31d0dd9e625714ba8c109a432d48",
+      "hash": "17dfcdad3c763b6470640e73d89d9218dd1cbbee33cac340c9c3d3e61635bd07"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Vale Werzia",
+      "email": "vale.werzia@rimehollow.example",
+      "signature_text": "Vale Werzia",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c468f476c4fbb747406e6242fe0fef495b8dc225eb9c91e60e3fa351455b4200",
+      "manifest_sha256": "2dd4496ed4fbd83f73656f3fa9c034e8c3648be732c7987e7795a1270ecd741a",
+      "prev_hash": "17dfcdad3c763b6470640e73d89d9218dd1cbbee33cac340c9c3d3e61635bd07",
+      "hash": "7880c95dc1350cbd4cc0bd39c6951e093254d938782e485c01d6630e67650f77"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c468f476c4fbb747406e6242fe0fef495b8dc225eb9c91e60e3fa351455b4200",
+      "manifest_sha256": "2dd4496ed4fbd83f73656f3fa9c034e8c3648be732c7987e7795a1270ecd741a",
+      "prev_hash": "7880c95dc1350cbd4cc0bd39c6951e093254d938782e485c01d6630e67650f77",
+      "hash": "77577df668586c1efcd8fc499ae142abaf53e3a688ef2715d1355deb775eef67"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "17e4a329dd2e02fb66ca97084d8f3be818542598e62d32325cb1d927239624b4",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c468f476c4fbb747406e6242fe0fef495b8dc225eb9c91e60e3fa351455b4200",
+      "manifest_sha256": "2dd4496ed4fbd83f73656f3fa9c034e8c3648be732c7987e7795a1270ecd741a",
+      "prev_hash": "77577df668586c1efcd8fc499ae142abaf53e3a688ef2715d1355deb775eef67",
+      "hash": "ec359871713e8089970e4a9982d7621b197c81b1d0be767fad874719e69d464f"
+    }
+  ]
+}

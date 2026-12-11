@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "20 Example Road",
+    "billing_contact": "Joss Zejurn",
+    "billing_email": "ap@brolmere.example",
+    "company_number": "CN-27384",
+    "name": "Brolmere",
+    "phone": "555-0116",
+    "po_number": "PO-2269",
+    "registered_address": "71 Example Road",
+    "tax_id": "EX-TAX-717180"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "27",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Brolmere",
+  "signatories": [
+    {
+      "email": "joss.zejurn@brolmere.example",
+      "name": "Joss Zejurn",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "rafe.juquei@rimehollow.example",
+      "name": "Rafe Juquei",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Brolmere only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-RIME-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Rimehollow Inc.",
+    "seller_name": "Rimehollow",
+    "use_case": "Analytics for Brolmere"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-WIST-Q007",
+      "quote_sha256": "b7229f40da83721e648ac8c47db52488c0f71e01ded4b6d3f607812be8e27c0f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Jory Karkcoum",
+          "email": "jory.karkcoum@nenbase.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Odo Vovbox",
+          "email": "odo.vovbox@wistmoor.example"
+        }
+      ],
+      "document_sha256": "c01bbfc39ffad41b9d417672fa03788786ae844e2049f54aab67f115fba81e75",
+      "manifest_sha256": "5f673d337eca42976003fbd5754a4d9e3dfa0d2a10bb1c6957560a045f69212a",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "5a1008c1e6c548f019296dda30fa9f8120f21f3e00003f57c443f570a019e248"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Jory Karkcoum",
+      "email": "jory.karkcoum@nenbase.example",
+      "signature_text": "Jory Karkcoum",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "c01bbfc39ffad41b9d417672fa03788786ae844e2049f54aab67f115fba81e75",
+      "manifest_sha256": "5f673d337eca42976003fbd5754a4d9e3dfa0d2a10bb1c6957560a045f69212a",
+      "prev_hash": "5a1008c1e6c548f019296dda30fa9f8120f21f3e00003f57c443f570a019e248",
+      "hash": "b51581b2cde5aeee4ec6a2db3afc6c1bb9a44734f49a434a18927f32b1f48fe7"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Odo Vovbox",
+      "email": "odo.vovbox@wistmoor.example",
+      "signature_text": "Odo Vovbox",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c01bbfc39ffad41b9d417672fa03788786ae844e2049f54aab67f115fba81e75",
+      "manifest_sha256": "5f673d337eca42976003fbd5754a4d9e3dfa0d2a10bb1c6957560a045f69212a",
+      "prev_hash": "b51581b2cde5aeee4ec6a2db3afc6c1bb9a44734f49a434a18927f32b1f48fe7",
+      "hash": "48f2703295af71f29d91fdb4616da92d8de8726d7a628db5b66879b95a76d054"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c01bbfc39ffad41b9d417672fa03788786ae844e2049f54aab67f115fba81e75",
+      "manifest_sha256": "5f673d337eca42976003fbd5754a4d9e3dfa0d2a10bb1c6957560a045f69212a",
+      "prev_hash": "48f2703295af71f29d91fdb4616da92d8de8726d7a628db5b66879b95a76d054",
+      "hash": "c4ed7cabfe5ef8d54e66ca60cf5b759d60b77cbf38df381854ddd088d646155e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "f5cbec8ed89d5949e638de4c20369d73ed006429ff97579cde5a91e258b23233",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "c01bbfc39ffad41b9d417672fa03788786ae844e2049f54aab67f115fba81e75",
+      "manifest_sha256": "5f673d337eca42976003fbd5754a4d9e3dfa0d2a10bb1c6957560a045f69212a",
+      "prev_hash": "c4ed7cabfe5ef8d54e66ca60cf5b759d60b77cbf38df381854ddd088d646155e",
+      "hash": "7646a74d379e9e5dd77765fc0401e925647b630d5694aeac33f7d16f51452460"
+    }
+  ]
+}

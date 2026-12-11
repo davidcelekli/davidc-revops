@@ -6,11 +6,13 @@ Results for all twelve revops skills as of 10 December 2026. There are three lay
 2. **Benchmark evals.** Every skill runs on 26 simulated companies. Each output is graded against answer keys computed from the simulation, never from a skill's output.
 3. **Data checks.** The synthetic data is audited, coverage is checked, a negative control is run and a clean copy is rebuilt, so the benchmark itself can be trusted.
 
+> **Held-out cohort:** 24 tech companies were added and run as a held-out set: 6,433 of 6,433 checks pass after two fixes found on the first pass. See [HELDOUT.md](HELDOUT.md).
+
 ## Summary
 
 | Measure | Result |
 |---|---|
-| Skill unit tests | **1,977 / 1,977 pass** across 12 skills |
+| Skill unit tests | **1,981 / 1,981 pass** across 12 skills |
 | Bench unit tests (generator, keys, grading, gate) | **258 / 258 pass** |
 | Benchmark checks | **6,909**, every one passing |
 | Recall on planted findings | **100.0%** (2,988 / 2,988) |
@@ -32,13 +34,13 @@ Results for all twelve revops skills as of 10 December 2026. There are three lay
 | revops-dashboards | unittest | 304 | pass |
 | revops-data-audit | unittest | 201 | pass |
 | revops-deal-desk | unittest | 168 | pass |
-| revops-deal-journeys | unittest | 90 | pass |
+| revops-deal-journeys | unittest | 92 | pass |
 | revops-doc-extract | node --test | 271 | pass |
 | revops-icp-scoring | unittest | 88 | pass |
-| revops-pipeline-forecast | unittest | 149 | pass |
-| revops-renewals | unittest | 117 | pass |
+| revops-pipeline-forecast | unittest | 150 | pass |
+| revops-renewals | unittest | 118 | pass |
 | revops-territories | unittest | 120 | pass |
-| **Total** | | **1,977** | **pass** |
+| **Total** | | **1,981** | **pass** |
 
 ## Benchmark results by skill (run `final1`)
 

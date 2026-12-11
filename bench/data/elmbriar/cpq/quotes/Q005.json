@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "81 Example Road",
+    "billing_contact": "Sable Candbraem",
+    "billing_email": "ap@vaessford.example",
+    "company_number": "CN-40326",
+    "name": "Vaessford Pty Ltd",
+    "phone": "555-0153",
+    "po_number": "PO-6032",
+    "registered_address": "6 Example Road",
+    "tax_id": "EX-TAX-349793"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "22",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Vaessford Pty Ltd",
+  "signatories": [
+    {
+      "email": "sable.candbraem@vaessford.example",
+      "name": "Sable Candbraem",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "tove.shiskprouv@elmbriar.example",
+      "name": "Tove Shiskprouv",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Vaessford Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ELMB-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Elmbriar Inc.",
+    "seller_name": "Elmbriar",
+    "use_case": "Compliance for Vaessford Pty Ltd"
+  }
+}

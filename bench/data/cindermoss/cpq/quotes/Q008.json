@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "57 Example Road",
+    "billing_contact": "Faro Keico",
+    "billing_email": "ap@woudrir.example",
+    "company_number": "CN-32174",
+    "name": "Woudrir",
+    "phone": "555-0166",
+    "po_number": "PO-5147",
+    "registered_address": "76 Example Road",
+    "tax_id": "EX-TAX-920371"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "5",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Woudrir",
+  "signatories": [
+    {
+      "email": "faro.keico@woudrir.example",
+      "name": "Faro Keico",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "hana.wyzilt@cindermoss.example",
+      "name": "Hana Wyzilt",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Woudrir only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CIND-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Cindermoss Inc.",
+    "seller_name": "Cindermoss",
+    "use_case": "Automation for Woudrir"
+  }
+}

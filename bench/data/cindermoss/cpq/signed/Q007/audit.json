@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CIND-Q007",
+      "quote_sha256": "99289c56eee9faa5dbd9687d9efafbe16aeaf3770fc8d2f1df4aa91963373f0e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Noor Nynrys",
+          "email": "noor.nynrys@giavloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Pia Teici",
+          "email": "pia.teici@cindermoss.example"
+        }
+      ],
+      "document_sha256": "9af47acdb4ea4eb5569a8b4fff4688eb9d52465f5a13ea6f522818e6853bd64c",
+      "manifest_sha256": "d7e1c949b22556555e711cd263f7f9a2031942a2ef8d3dfb7c4f8e1665ae00d1",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "175a32891fcbbc393676473d357a5433326ebfd81fe5d599ca26a988b646fc2c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Noor Nynrys",
+      "email": "noor.nynrys@giavloft.example",
+      "signature_text": "Noor Nynrys",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "9af47acdb4ea4eb5569a8b4fff4688eb9d52465f5a13ea6f522818e6853bd64c",
+      "manifest_sha256": "d7e1c949b22556555e711cd263f7f9a2031942a2ef8d3dfb7c4f8e1665ae00d1",
+      "prev_hash": "175a32891fcbbc393676473d357a5433326ebfd81fe5d599ca26a988b646fc2c",
+      "hash": "e9d77929640653d2db0a0b65d1c9bd194bdad7b224a5ca9871d150d17a807156"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Pia Teici",
+      "email": "pia.teici@cindermoss.example",
+      "signature_text": "Pia Teici",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9af47acdb4ea4eb5569a8b4fff4688eb9d52465f5a13ea6f522818e6853bd64c",
+      "manifest_sha256": "d7e1c949b22556555e711cd263f7f9a2031942a2ef8d3dfb7c4f8e1665ae00d1",
+      "prev_hash": "e9d77929640653d2db0a0b65d1c9bd194bdad7b224a5ca9871d150d17a807156",
+      "hash": "d0d31505566d41f00b9cfddb11c65ae9492878fb3afa08b126647e908c298e1d"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9af47acdb4ea4eb5569a8b4fff4688eb9d52465f5a13ea6f522818e6853bd64c",
+      "manifest_sha256": "d7e1c949b22556555e711cd263f7f9a2031942a2ef8d3dfb7c4f8e1665ae00d1",
+      "prev_hash": "d0d31505566d41f00b9cfddb11c65ae9492878fb3afa08b126647e908c298e1d",
+      "hash": "72ac70d9400874f6b0c3373057806c599bb4023c16c838d565e150721dbfa53c"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ee9109c83e83cea3271cbef5540cd2694dbb7cdff8a1136d22f0f8f99aabd986",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "9af47acdb4ea4eb5569a8b4fff4688eb9d52465f5a13ea6f522818e6853bd64c",
+      "manifest_sha256": "d7e1c949b22556555e711cd263f7f9a2031942a2ef8d3dfb7c4f8e1665ae00d1",
+      "prev_hash": "72ac70d9400874f6b0c3373057806c599bb4023c16c838d565e150721dbfa53c",
+      "hash": "09ee45855f19074b4ce91b7c2d3fc6c90504723d39e9e82a667b74f917a82f18"
+    }
+  ]
+}

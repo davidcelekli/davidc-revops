@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-NIMB-Q009",
+      "quote_sha256": "754ca2dceee957c01ef513f2218cc550b352a0d1ed1a0446ce8bec663d00b7cf",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Dov Pouththi",
+          "email": "dov.pouththi@thassbrei.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Hollis Fialtgru",
+          "email": "hollis.fialtgru@nimbrook.example"
+        }
+      ],
+      "document_sha256": "0d1dde60b79be5bb394e0f880cdceb5579b7cb99124f978633bfd28403b3d892",
+      "manifest_sha256": "de995959ff755cbadb1960d1079c71a9dff90957be5dc2229db623af18c9afae",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "9928295cb7c5f30e59a3cd3b8a5d3eee9f8929db3ebc1bc99d136f823ab1686c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Dov Pouththi",
+      "email": "dov.pouththi@thassbrei.example",
+      "signature_text": "Dov Pouththi",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "0d1dde60b79be5bb394e0f880cdceb5579b7cb99124f978633bfd28403b3d892",
+      "manifest_sha256": "de995959ff755cbadb1960d1079c71a9dff90957be5dc2229db623af18c9afae",
+      "prev_hash": "9928295cb7c5f30e59a3cd3b8a5d3eee9f8929db3ebc1bc99d136f823ab1686c",
+      "hash": "3ddfe7411fb973919c9f9b9b2eada292a26cefd55c45df4db0f75cd8586d9b70"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Hollis Fialtgru",
+      "email": "hollis.fialtgru@nimbrook.example",
+      "signature_text": "Hollis Fialtgru",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0d1dde60b79be5bb394e0f880cdceb5579b7cb99124f978633bfd28403b3d892",
+      "manifest_sha256": "de995959ff755cbadb1960d1079c71a9dff90957be5dc2229db623af18c9afae",
+      "prev_hash": "3ddfe7411fb973919c9f9b9b2eada292a26cefd55c45df4db0f75cd8586d9b70",
+      "hash": "389f26656e4ff97ca8b46ccf0adcbbad949316e726adee74c55b97e78b10249b"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0d1dde60b79be5bb394e0f880cdceb5579b7cb99124f978633bfd28403b3d892",
+      "manifest_sha256": "de995959ff755cbadb1960d1079c71a9dff90957be5dc2229db623af18c9afae",
+      "prev_hash": "389f26656e4ff97ca8b46ccf0adcbbad949316e726adee74c55b97e78b10249b",
+      "hash": "228d0f5b3ec08403d1585b93eaaa2007e7c4d96683799e23d30594bbb6630b09"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "efb5a96435878cab1fb6d66d25ca50a8eec2879c37b1bf1505278d6df099c2ed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "0d1dde60b79be5bb394e0f880cdceb5579b7cb99124f978633bfd28403b3d892",
+      "manifest_sha256": "de995959ff755cbadb1960d1079c71a9dff90957be5dc2229db623af18c9afae",
+      "prev_hash": "228d0f5b3ec08403d1585b93eaaa2007e7c4d96683799e23d30594bbb6630b09",
+      "hash": "b3c0b7e74e6707359dffe93833de241b7bb53327cd9048a1095d00b4a5b70062"
+    }
+  ]
+}

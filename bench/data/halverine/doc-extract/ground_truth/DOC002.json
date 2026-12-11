@@ -1,0 +1,74 @@
+{
+  "account_id": "A00001",
+  "contract_id": "K000008",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC002",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 333954.13
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Grubase"
+    },
+    "discount": {
+      "page": 1,
+      "value": 23.0
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2024-02-29"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 433706.66
+    },
+    "net_price": {
+      "page": 1,
+      "value": 333954.13
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 30
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2023-01-25"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2023-03-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 333954.13
+    }
+  },
+  "file": "documents/DOC002.md",
+  "format": "md",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Grubase"
+}

@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "83 Example Road",
+    "billing_contact": "Edda Bronkou",
+    "billing_email": "ap@mobreind.example",
+    "company_number": "CN-84486",
+    "name": "Mobreind BV",
+    "phone": "555-0167",
+    "po_number": "PO-1703",
+    "registered_address": "6 Example Road",
+    "tax_id": "EX-TAX-841840"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "45",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Mobreind BV",
+  "signatories": [
+    {
+      "email": "edda.bronkou@mobreind.example",
+      "name": "Edda Bronkou",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ada.fialtdrynd@pellmora.example",
+      "name": "Ada Fialtdrynd",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Mobreind BV only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-PELL-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Pellmora Inc.",
+    "seller_name": "Pellmora",
+    "use_case": "Reporting for Mobreind BV"
+  }
+}

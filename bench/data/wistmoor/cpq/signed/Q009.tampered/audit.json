@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-WIST-Q009",
+      "quote_sha256": "c2d75311bedd787f45785099bf8eee393053f8b465525c73f7aefb31bb41ed70",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Kaia Muvshaesk",
+          "email": "kaia.muvshaesk@piandloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wyn Syltnis",
+          "email": "wyn.syltnis@wistmoor.example"
+        }
+      ],
+      "document_sha256": "20a6fa0b70b9a5c22c22dc1b6c4f8aa19a4dc34e924e11de4892abff4d86bee1",
+      "manifest_sha256": "606449e7200f0333488d423ed517353cb092c1271522a4e5c90dae0c4c250de0",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "8066cef8711a5ab25570b3652db7ad7e8d09f7ce20ead85fa657d895278a4910"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Kaia Muvshaesk",
+      "email": "kaia.muvshaesk@piandloft.example",
+      "signature_text": "Kaia Muvshaesk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "20a6fa0b70b9a5c22c22dc1b6c4f8aa19a4dc34e924e11de4892abff4d86bee1",
+      "manifest_sha256": "606449e7200f0333488d423ed517353cb092c1271522a4e5c90dae0c4c250de0",
+      "prev_hash": "8066cef8711a5ab25570b3652db7ad7e8d09f7ce20ead85fa657d895278a4910",
+      "hash": "9341d75f31db8ad1c2aadf80849c0535df05bd76d7f705edb290cd0210f34177"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wyn Syltnis",
+      "email": "wyn.syltnis@wistmoor.example",
+      "signature_text": "Wyn Syltnis",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "20a6fa0b70b9a5c22c22dc1b6c4f8aa19a4dc34e924e11de4892abff4d86bee1",
+      "manifest_sha256": "606449e7200f0333488d423ed517353cb092c1271522a4e5c90dae0c4c250de0",
+      "prev_hash": "9341d75f31db8ad1c2aadf80849c0535df05bd76d7f705edb290cd0210f34177",
+      "hash": "56f26172c4f0d37772996332d2472d882976bf0dc269b90c0ee96454f06739b5"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "20a6fa0b70b9a5c22c22dc1b6c4f8aa19a4dc34e924e11de4892abff4d86bee1",
+      "manifest_sha256": "606449e7200f0333488d423ed517353cb092c1271522a4e5c90dae0c4c250de0",
+      "prev_hash": "56f26172c4f0d37772996332d2472d882976bf0dc269b90c0ee96454f06739b5",
+      "hash": "b8ff1ae1fed5c96fbcebf6011cb0378d9b78d00ea4db932e01f9e272f247e0e7"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7d7ba85bb4ce9d0e1fe7036d3c3a660006eb734d9d07b3658f168dc9663e18b8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "20a6fa0b70b9a5c22c22dc1b6c4f8aa19a4dc34e924e11de4892abff4d86bee1",
+      "manifest_sha256": "606449e7200f0333488d423ed517353cb092c1271522a4e5c90dae0c4c250de0",
+      "prev_hash": "b8ff1ae1fed5c96fbcebf6011cb0378d9b78d00ea4db932e01f9e272f247e0e7",
+      "hash": "b213b48c3f7df66461994d7cc9b217914ecb784d441ac236da02786725a7e05c"
+    }
+  ]
+}

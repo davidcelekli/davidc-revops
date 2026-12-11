@@ -1,0 +1,57 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "5 Example Road",
+    "billing_contact": "Joss Jultvei",
+    "billing_email": "ap@dreiltgate.example",
+    "company_number": "CN-91107",
+    "name": "Dreiltgate",
+    "phone": "555-0134",
+    "po_number": "PO-7757",
+    "registered_address": "12 Example Road",
+    "tax_id": "EX-TAX-286837"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "12",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Dreiltgate",
+  "signatories": [
+    {
+      "email": "joss.jultvei@dreiltgate.example",
+      "name": "Joss Jultvei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "mael.quaerktrund@rimehollow.example",
+      "name": "Mael Quaerktrund",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Dreiltgate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-RIME-Q005",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Rimehollow Inc.",
+    "seller_name": "Rimehollow",
+    "use_case": "Compliance for Dreiltgate"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "52 Example Road",
+    "billing_contact": "Mael Faerkkei",
+    "billing_email": "ap@faenu.example",
+    "company_number": "CN-30031",
+    "name": "Faenu Oy",
+    "phone": "555-0125",
+    "po_number": "PO-1551",
+    "registered_address": "35 Example Road",
+    "tax_id": "EX-TAX-970721"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "25",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Faenu Oy",
+  "signatories": [
+    {
+      "email": "mael.faerkkei@faenu.example",
+      "name": "Mael Faerkkei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "sian.hutrae@rimehollow.example",
+      "name": "Sian Hutrae",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Faenu Oy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-RIME-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Rimehollow Inc.",
+    "seller_name": "Rimehollow",
+    "use_case": "Reporting for Faenu Oy"
+  }
+}

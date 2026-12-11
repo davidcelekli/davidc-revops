@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "66 Example Road",
+    "billing_contact": "Dov Kystes",
+    "billing_email": "ap@vurkkaesk.example",
+    "company_number": "CN-91547",
+    "name": "Vurkkaesk",
+    "phone": "555-0155",
+    "po_number": "PO-5774",
+    "registered_address": "8 Example Road",
+    "tax_id": "EX-TAX-683253"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "42",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Vurkkaesk",
+  "signatories": [
+    {
+      "email": "dov.kystes@vurkkaesk.example",
+      "name": "Dov Kystes",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "quin.virquia@ambershale.example",
+      "name": "Quin Virquia",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Vurkkaesk only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-AMBE-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Ambershale Ltd",
+    "seller_name": "Ambershale",
+    "use_case": "Operations for Vurkkaesk"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "placeholders": {
+    "data": "bench/data/<slug>",
+    "run": "bench/out/<run_id>/<slug>"
+  },
+  "runs": {
+    "main": [
+      "python3",
+      "skills/revops-icp-scoring/scripts/icp_score.py",
+      "--customers",
+      "{data}/icp-scoring/customers.csv",
+      "--prospects",
+      "{data}/icp-scoring/prospects.csv",
+      "--lost",
+      "{data}/icp-scoring/lost_deals.csv",
+      "--config",
+      "{data}/icp-scoring/config.json",
+      "--out",
+      "{run}/icp-scoring/main"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Gymport",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Odo Grounmil",
+      "email": "odo.grounmil@gymport.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dov Jaeskje",
+      "email": "dov.jaeskje@quessling.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "9b93f975784ace8977d89d7742b7d06a0fd4d137b3fadaf4325dfa1ba7828e17",
+    "document.html": "f784e05b2974f14aa51d569e892f72427dca996aa3caf727c56bc5671ae3a6b1",
+    "document.pdf": "a046357e22eb42f5403d3d842039459f5131b7ac0e9abb4df2b3791b55e6426e"
+  },
+  "replaced_characters": []
+}

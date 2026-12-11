@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "70 Example Road",
+    "billing_contact": "Yara Trabras",
+    "billing_email": "ap@cirkzusk.example",
+    "company_number": "CN-61254",
+    "name": "Cirkzusk",
+    "phone": "555-0133",
+    "po_number": "PO-5268",
+    "registered_address": "56 Example Road",
+    "tax_id": "EX-TAX-700970"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "51",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Cirkzusk",
+  "signatories": [
+    {
+      "email": "yara.trabras@cirkzusk.example",
+      "name": "Yara Trabras",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "vale.queskquae@cindermoss.example",
+      "name": "Vale Queskquae",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Cirkzusk only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-CIND-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Cindermoss Inc.",
+    "seller_name": "Cindermoss",
+    "use_case": "Reporting for Cirkzusk"
+  }
+}

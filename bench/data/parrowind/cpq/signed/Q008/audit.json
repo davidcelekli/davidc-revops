@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PARR-Q008",
+      "quote_sha256": "e9b99892bf37cea2b937642e11c2ac81066e1e1640b8d58ec7fa445837a0c76c",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yves Quyssgrax",
+          "email": "yves.quyssgrax@lomfield.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Tove Famul",
+          "email": "tove.famul@parrowind.example"
+        }
+      ],
+      "document_sha256": "f5f31a8842b19c8ff1c3740596e275117c35efedf56ded9b4b9362389214b269",
+      "manifest_sha256": "a3caa79f87a0392dad87a45c430a5512d605de191293814914f1394517651f87",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "e4c66e35a075ac7ec5b99bac38edc897ab6035b7168bebea6541f12a1c311806"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yves Quyssgrax",
+      "email": "yves.quyssgrax@lomfield.example",
+      "signature_text": "Yves Quyssgrax",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "f5f31a8842b19c8ff1c3740596e275117c35efedf56ded9b4b9362389214b269",
+      "manifest_sha256": "a3caa79f87a0392dad87a45c430a5512d605de191293814914f1394517651f87",
+      "prev_hash": "e4c66e35a075ac7ec5b99bac38edc897ab6035b7168bebea6541f12a1c311806",
+      "hash": "29f72e0223cd33d63d19a033f04d7d7d5e1cc803c6c23f805ff6eb37d669c7b0"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Tove Famul",
+      "email": "tove.famul@parrowind.example",
+      "signature_text": "Tove Famul",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f5f31a8842b19c8ff1c3740596e275117c35efedf56ded9b4b9362389214b269",
+      "manifest_sha256": "a3caa79f87a0392dad87a45c430a5512d605de191293814914f1394517651f87",
+      "prev_hash": "29f72e0223cd33d63d19a033f04d7d7d5e1cc803c6c23f805ff6eb37d669c7b0",
+      "hash": "920f7e280b3c972d07e87b779dc4cce7094c62d6fdc2e6ccd7bb201761ec5bf3"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f5f31a8842b19c8ff1c3740596e275117c35efedf56ded9b4b9362389214b269",
+      "manifest_sha256": "a3caa79f87a0392dad87a45c430a5512d605de191293814914f1394517651f87",
+      "prev_hash": "920f7e280b3c972d07e87b779dc4cce7094c62d6fdc2e6ccd7bb201761ec5bf3",
+      "hash": "b7042845a71689a1fa1af22759b0ea9f6bfe59c0209dd60a8543a87fba618f6d"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c3369555f72a2f8206819218b2a3d40a758ef05b30c14b47c870ce9c457f7adc",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "f5f31a8842b19c8ff1c3740596e275117c35efedf56ded9b4b9362389214b269",
+      "manifest_sha256": "a3caa79f87a0392dad87a45c430a5512d605de191293814914f1394517651f87",
+      "prev_hash": "b7042845a71689a1fa1af22759b0ea9f6bfe59c0209dd60a8543a87fba618f6d",
+      "hash": "3c183d12a0e3fc14211d432858930a7f1a30af3a1369f8d4636da32af7a82412"
+    }
+  ]
+}

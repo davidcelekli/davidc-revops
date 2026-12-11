@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-FELD-Q003",
+      "quote_sha256": "9e9ecca30e1dda6f45dcd35f24fe8b3acdc05ddf18417ddcd2c3b1bbe4b9d2ae",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Rafe Maendnurk",
+          "email": "rafe.maendnurk@grosslim.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Perrin Gruntyth",
+          "email": "perrin.gruntyth@feldspire.example"
+        }
+      ],
+      "document_sha256": "86ff3bc93229ca49c55ec87d0b4b1f44566e9b1257b70af41c4aaf07b6f30a20",
+      "manifest_sha256": "0ff4b3748aa5c2d8e1b3049910c1ddbf66b96f422df5935a4830ace61ff327e1",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "415a9358ebe0346b2eea690715be1e6a2e8429a8011a065f6a733c8655c48db4"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Rafe Maendnurk",
+      "email": "rafe.maendnurk@grosslim.example",
+      "signature_text": "Rafe Maendnurk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "86ff3bc93229ca49c55ec87d0b4b1f44566e9b1257b70af41c4aaf07b6f30a20",
+      "manifest_sha256": "0ff4b3748aa5c2d8e1b3049910c1ddbf66b96f422df5935a4830ace61ff327e1",
+      "prev_hash": "415a9358ebe0346b2eea690715be1e6a2e8429a8011a065f6a733c8655c48db4",
+      "hash": "743945d64a8fd769fb5b22a7450227c5fceba30cdb10e8bd9d3ae804e0eb4847"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Perrin Gruntyth",
+      "email": "perrin.gruntyth@feldspire.example",
+      "signature_text": "Perrin Gruntyth",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "86ff3bc93229ca49c55ec87d0b4b1f44566e9b1257b70af41c4aaf07b6f30a20",
+      "manifest_sha256": "0ff4b3748aa5c2d8e1b3049910c1ddbf66b96f422df5935a4830ace61ff327e1",
+      "prev_hash": "743945d64a8fd769fb5b22a7450227c5fceba30cdb10e8bd9d3ae804e0eb4847",
+      "hash": "3ef4e43774d06ed060ee14f2ac81b9a12f2ecc7e6d41fb3942bb0172caddf21a"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "86ff3bc93229ca49c55ec87d0b4b1f44566e9b1257b70af41c4aaf07b6f30a20",
+      "manifest_sha256": "0ff4b3748aa5c2d8e1b3049910c1ddbf66b96f422df5935a4830ace61ff327e1",
+      "prev_hash": "3ef4e43774d06ed060ee14f2ac81b9a12f2ecc7e6d41fb3942bb0172caddf21a",
+      "hash": "ce3c00553ef68d8a78d81ca9758aff86235dae59ce4e48a4d75e39e8c1dcab94"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e8426b0652bde14bdd98f90bc737df3e6561c79d18977d8c225c74ef8fca2a7d",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "86ff3bc93229ca49c55ec87d0b4b1f44566e9b1257b70af41c4aaf07b6f30a20",
+      "manifest_sha256": "0ff4b3748aa5c2d8e1b3049910c1ddbf66b96f422df5935a4830ace61ff327e1",
+      "prev_hash": "ce3c00553ef68d8a78d81ca9758aff86235dae59ce4e48a4d75e39e8c1dcab94",
+      "hash": "8d94702961f65ea87ec360d951e6a366e0720cfbb46b8243d494d163bd38ffb3"
+    }
+  ]
+}

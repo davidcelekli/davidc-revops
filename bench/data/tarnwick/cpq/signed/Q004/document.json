@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Grovgrove",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Odo Fiaskfaer",
+      "email": "odo.fiaskfaer@grovgrove.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Otto Thaemcy",
+      "email": "otto.thaemcy@tarnwick.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "a21321e2770e1268366880aad56751d33be4186bbc834fe60b7b21723bf5fe3e",
+    "document.html": "73a4c707ef0936b478f92e5ccf4122489b1ab250e62b73f85a0ce963f1b0aefd",
+    "document.pdf": "b15d1b1918978ce7cdd31d354e21b37fccf4e858067f54aa7097e752bdd76abc"
+  },
+  "replaced_characters": []
+}

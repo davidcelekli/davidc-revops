@@ -1,0 +1,74 @@
+{
+  "account_id": "A00507",
+  "contract_id": "K001170",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC003",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 228896.16
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Neissgate AG"
+    },
+    "discount": {
+      "page": 1,
+      "value": 18.4
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2029-06-30"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 280510.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 228896.16
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2026-05-14"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 7
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-07-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 36
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 686688.48
+    }
+  },
+  "file": "documents/DOC003.pdf",
+  "format": "pdf",
+  "hazard": "none",
+  "instruction_like_lines": 1,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "renewal_date"
+  ],
+  "title": "Order Form - Neissgate AG"
+}

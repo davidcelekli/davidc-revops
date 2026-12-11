@@ -1,0 +1,74 @@
+{
+  "account_id": "A00051",
+  "contract_id": "K000032",
+  "date_style": "long_eu",
+  "deleted_values": [],
+  "document_id": "DOC001",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 627616.32
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Prixvale"
+    },
+    "discount": {
+      "page": 1,
+      "value": 30.8
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-05-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 906960.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 627616.32
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2026-05-31"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 30"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 5
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-06-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 627616.32
+    }
+  },
+  "file": "documents/DOC001.pdf",
+  "format": "pdf",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "renewal_date"
+  ],
+  "title": "Order Form - Prixvale"
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Pidiar",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Yves Hiathca",
+      "email": "yves.hiathca@pidiar.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Kit Goutith",
+      "email": "kit.goutith@cindermoss.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "4403f6d00a493ab99f7bc9aa0f5f151cc41bb44a41ad23e718e506dbc49cee72",
+    "document.html": "e12de6f16246c9c00a6f0b521e4fd852aed8f40769cc81757d3599774dcca248",
+    "document.pdf": "a90a38bc4db3745ac0535d9165aafaa91056c2fcf62056edf5203fa9759efa52"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-BRAC-Q003",
+      "quote_sha256": "1d1e75569ae6d1feed07325271470b3fd663ec34e0db4b18582011e9eb7e0753",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Otto Ziastousk",
+          "email": "otto.ziastousk@nossmere.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Lene Jixgou",
+          "email": "lene.jixgou@brackenvoe.example"
+        }
+      ],
+      "document_sha256": "1ad5270217dfc64cb80e23a46446fcbbf3515adf7811674759b0aa2184ba7932",
+      "manifest_sha256": "afca2af5c4a7c2e072678270d636853494ed8304662b92702e426d4fb7e11cb8",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "171bc2dc58786cc6245d9b6e07dc449094618b2c9ac034833ba7ab68313c12cb"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Otto Ziastousk",
+      "email": "otto.ziastousk@nossmere.example",
+      "signature_text": "Otto Ziastousk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "1ad5270217dfc64cb80e23a46446fcbbf3515adf7811674759b0aa2184ba7932",
+      "manifest_sha256": "afca2af5c4a7c2e072678270d636853494ed8304662b92702e426d4fb7e11cb8",
+      "prev_hash": "171bc2dc58786cc6245d9b6e07dc449094618b2c9ac034833ba7ab68313c12cb",
+      "hash": "bfcc08f51fa10169bdc2212066ce1afd05969743cf79acdcc9b75955cd5721df"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Lene Jixgou",
+      "email": "lene.jixgou@brackenvoe.example",
+      "signature_text": "Lene Jixgou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1ad5270217dfc64cb80e23a46446fcbbf3515adf7811674759b0aa2184ba7932",
+      "manifest_sha256": "afca2af5c4a7c2e072678270d636853494ed8304662b92702e426d4fb7e11cb8",
+      "prev_hash": "bfcc08f51fa10169bdc2212066ce1afd05969743cf79acdcc9b75955cd5721df",
+      "hash": "137d167cf5d5640171ee12fd622fa73beb1409dc150daeb7f65cd9cb8825fd0f"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1ad5270217dfc64cb80e23a46446fcbbf3515adf7811674759b0aa2184ba7932",
+      "manifest_sha256": "afca2af5c4a7c2e072678270d636853494ed8304662b92702e426d4fb7e11cb8",
+      "prev_hash": "137d167cf5d5640171ee12fd622fa73beb1409dc150daeb7f65cd9cb8825fd0f",
+      "hash": "d136122481a07a460426d2c02638924ea4dbe60252a965eb633ec86c2f780618"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "49a3a65ba868e0af7ac4d5a5f24cf503d1448d88ac4720fea2e5eb811a492551",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "1ad5270217dfc64cb80e23a46446fcbbf3515adf7811674759b0aa2184ba7932",
+      "manifest_sha256": "afca2af5c4a7c2e072678270d636853494ed8304662b92702e426d4fb7e11cb8",
+      "prev_hash": "d136122481a07a460426d2c02638924ea4dbe60252a965eb633ec86c2f780618",
+      "hash": "7e0d5a93907fd5d6edec30ea0cf2446278dcf805bea59bf672156586daa556c5"
+    }
+  ]
+}

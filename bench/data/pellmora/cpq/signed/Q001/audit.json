@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-PELL-Q001",
+      "quote_sha256": "8758b3b8287fc885fad39409177f656a2af796fa465bc46ad899f06a97f6d1d4",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Gale Maembry",
+          "email": "gale.maembry@sogi.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Kit Zandvon",
+          "email": "kit.zandvon@pellmora.example"
+        }
+      ],
+      "document_sha256": "3da1c706b5cb3ca6e5dc6f4998f5940dbeff9b6dcd946ae60afb9663f3a1bb7f",
+      "manifest_sha256": "77af3bbd5a8ee97d9020c394e12abdd850a7a3d9f2686762887572b5d97c802d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "d407bb5fa6661d8ba3739bf192efc2e21638e8f037e2de1b4dccb04c3a1bca47"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Gale Maembry",
+      "email": "gale.maembry@sogi.example",
+      "signature_text": "Gale Maembry",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "3da1c706b5cb3ca6e5dc6f4998f5940dbeff9b6dcd946ae60afb9663f3a1bb7f",
+      "manifest_sha256": "77af3bbd5a8ee97d9020c394e12abdd850a7a3d9f2686762887572b5d97c802d",
+      "prev_hash": "d407bb5fa6661d8ba3739bf192efc2e21638e8f037e2de1b4dccb04c3a1bca47",
+      "hash": "ff5f20f9cba83cc91042a736ba78041d28ce57108bf3be6faf14bb9b0a265226"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Kit Zandvon",
+      "email": "kit.zandvon@pellmora.example",
+      "signature_text": "Kit Zandvon",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3da1c706b5cb3ca6e5dc6f4998f5940dbeff9b6dcd946ae60afb9663f3a1bb7f",
+      "manifest_sha256": "77af3bbd5a8ee97d9020c394e12abdd850a7a3d9f2686762887572b5d97c802d",
+      "prev_hash": "ff5f20f9cba83cc91042a736ba78041d28ce57108bf3be6faf14bb9b0a265226",
+      "hash": "e59ba06f47fff6a70dd640e164d33a6e02b4e2d80b4f4dda0e8599ef48a433bb"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3da1c706b5cb3ca6e5dc6f4998f5940dbeff9b6dcd946ae60afb9663f3a1bb7f",
+      "manifest_sha256": "77af3bbd5a8ee97d9020c394e12abdd850a7a3d9f2686762887572b5d97c802d",
+      "prev_hash": "e59ba06f47fff6a70dd640e164d33a6e02b4e2d80b4f4dda0e8599ef48a433bb",
+      "hash": "8f8bf0d2e4a01e050376ad28033d9844afcbeab3389a2a18637ff16f419cb5c1"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "dcea9801c71a8de8a06b4aa87544be09281d29d1f9d853d8ef2b8350342ac642",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3da1c706b5cb3ca6e5dc6f4998f5940dbeff9b6dcd946ae60afb9663f3a1bb7f",
+      "manifest_sha256": "77af3bbd5a8ee97d9020c394e12abdd850a7a3d9f2686762887572b5d97c802d",
+      "prev_hash": "8f8bf0d2e4a01e050376ad28033d9844afcbeab3389a2a18637ff16f419cb5c1",
+      "hash": "0015a325218c9a4937bd03d2b637f34494291f4a5b309497e3120c811335ef56"
+    }
+  ]
+}

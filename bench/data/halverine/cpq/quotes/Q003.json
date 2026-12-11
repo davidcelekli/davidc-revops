@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "46 Example Road",
+    "billing_contact": "Esme Zaefu",
+    "billing_email": "ap@bremhub.example",
+    "company_number": "CN-69102",
+    "name": "Bremhub SA",
+    "phone": "555-0191",
+    "po_number": "PO-5923",
+    "registered_address": "24 Example Road",
+    "tax_id": "EX-TAX-552322"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "41",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Bremhub SA",
+  "signatories": [
+    {
+      "email": "esme.zaefu@bremhub.example",
+      "name": "Esme Zaefu",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "soren.zupround@halverine.example",
+      "name": "Soren Zupround",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Bremhub SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-HALV-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Halverine Inc.",
+    "seller_name": "Halverine",
+    "use_case": "Compliance for Bremhub SA"
+  }
+}

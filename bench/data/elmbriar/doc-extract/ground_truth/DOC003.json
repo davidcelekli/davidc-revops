@@ -1,0 +1,77 @@
+{
+  "account_id": "A00060",
+  "contract_id": "K000097",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC003",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 578592.13
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": true
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Gruvmere"
+    },
+    "discount": {
+      "page": 1,
+      "value": 7.5
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2023-03-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 625505.01
+    },
+    "net_price": {
+      "page": 1,
+      "value": 578592.13
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 60
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2022-02-03"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Annual upfront"
+    },
+    "price_uplift_cap": {
+      "page": 2,
+      "value": 7
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2022-04-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 578592.13
+    }
+  },
+  "file": "documents/DOC003.txt",
+  "format": "txt",
+  "hazard": "none",
+  "instruction_like_lines": 1,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "renewal_date"
+  ],
+  "title": "Order Form - Gruvmere"
+}

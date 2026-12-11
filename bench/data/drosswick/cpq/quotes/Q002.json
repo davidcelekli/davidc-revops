@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "33 Example Road",
+    "billing_contact": "Perrin Greibi",
+    "billing_email": "ap@jialtnaelt.example",
+    "company_number": "CN-93810",
+    "name": "Jialtnaelt SA",
+    "phone": "555-0124",
+    "po_number": "PO-8118",
+    "registered_address": "31 Example Road",
+    "tax_id": "EX-TAX-500897"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "43",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Jialtnaelt SA",
+  "signatories": [
+    {
+      "email": "perrin.greibi@jialtnaelt.example",
+      "name": "Perrin Greibi",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wren.quaeskstouss@drosswick.example",
+      "name": "Wren Quaeskstouss",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Jialtnaelt SA only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-DROS-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Drosswick Inc.",
+    "seller_name": "Drosswick",
+    "use_case": "Analytics for Jialtnaelt SA"
+  }
+}

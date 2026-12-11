@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Gunbiar",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Rhea Cerdraern",
+      "email": "rhea.cerdraern@gunbiar.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Ilse Vialtrym",
+      "email": "ilse.vialtrym@sallowmere.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "06fd4938bb6abb73ca98b38bc33b1b41bd0063acb232e7aaa10405f52d655296",
+    "document.html": "64315dd000ea71aa9fe9caf4c9eabd2b3257222c4b87f0e385e27bad6f4ac878",
+    "document.pdf": "d86eff210d7989c10f4fcce9aca2560f3efe1d6d9d0b1da8fd2e747a2d3420c4"
+  },
+  "replaced_characters": []
+}

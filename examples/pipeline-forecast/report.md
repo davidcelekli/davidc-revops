@@ -174,7 +174,7 @@ Waterfall for 2026-Q4, 2026-10-05 to 2026-11-30 (deals created and closed inside
 - The model point is **below the commit roll-up**. The models and the reps disagree; that gap is the forecast conversation for this quarter, deal by deal, before either number is sent up.
 - Simulated range: P10 **$4,237,900**, P50 $4,661,900, P90 **$5,067,000** (10,000 runs, seed 7; each open deal wins with its stage's historical win probability). It assumes every open deal either wins in the period or not at all, so it ignores slippage and runs high late in a quarter. Not back-tested: the skill has no back-test yet, so treat P10-P90 as the spread the rates imply, not a calibrated interval. It is not part of the point estimate.
 - The rep call is $235,546 above the model point.
-- Commit deals driving the gap (amount x (1 - stage win probability)): OP01555 Account 630 $227,000 at Proposal sent (56%); OP01619 Account 396 $212,300 at Negotiation (78%); OP01567 Account 119 $69,600 at Demo scheduled (41%); OP01559 Account 399 $187,300 at Negotiation (78%); OP01540 Account 563 $180,200 at Negotiation (78%).
+- Commit deals driving the gap (expected shortfall = amount x (1 - stage win probability)): OP01555 Account 630 $100,788 of $227,000 at Proposal sent (56%); OP01619 Account 396 $46,494 of $212,300 at Negotiation (78%); OP01567 Account 119 $41,273 of $69,600 at Demo scheduled (41%); OP01559 Account 399 $41,019 of $187,300 at Negotiation (78%); OP01540 Account 563 $39,464 of $180,200 at Negotiation (78%).
 
 ### 2027-Q1 (next)
 

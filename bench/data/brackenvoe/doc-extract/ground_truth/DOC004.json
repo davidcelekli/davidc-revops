@@ -1,0 +1,71 @@
+{
+  "account_id": "A00475",
+  "contract_id": "K000644",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC004",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 152157.58
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Drialprol LLC"
+    },
+    "discount": {
+      "page": 1,
+      "value": 14.7
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-08-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 178379.34
+    },
+    "net_price": {
+      "page": 1,
+      "value": 152157.58
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2025-08-17"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Annual upfront"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2025-09-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 24
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 304315.16
+    }
+  },
+  "file": "documents/DOC004.json",
+  "format": "firecrawl",
+  "hazard": "none",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "notice_period",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Drialprol LLC"
+}

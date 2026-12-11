@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "45 Example Road",
+    "billing_contact": "Moss Toxfei",
+    "billing_email": "ap@mylka.example",
+    "company_number": "CN-15558",
+    "name": "Mylka GmbH",
+    "phone": "555-0154",
+    "po_number": "PO-7462",
+    "registered_address": "7 Example Road",
+    "tax_id": "EX-TAX-173677"
+  },
+  "lines": [
+    {
+      "discount_percent": "15",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "20",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Mylka GmbH",
+  "signatories": [
+    {
+      "email": "moss.toxfei@mylka.example",
+      "name": "Moss Toxfei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "sian.zeththa@feldspire.example",
+      "name": "Sian Zeththa",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "JP",
+    "entities_covered": "Mylka GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-FELD-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Feldspire Inc.",
+    "seller_name": "Feldspire",
+    "use_case": "Operations for Mylka GmbH"
+  }
+}

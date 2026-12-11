@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-OSTR-Q001",
+      "quote_sha256": "16f7e6ec4ccea7432694d69fb41a7b139c0de5f9bc1f212e108d73f02715b00d",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Wren Voundthul",
+          "email": "wren.voundthul@diaskloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Sable Shevsti",
+          "email": "sable.shevsti@ostravane.example"
+        }
+      ],
+      "document_sha256": "4b6a8a97e8556dafa076a15e794e320f8ba6bd2c9c5777a6e19d6ad737c18b34",
+      "manifest_sha256": "89631d11de45dc8515c29775988332cd66ab244bae697f86c1b567b790757908",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "fbb802b37ee1c02841b9c238a90ed29d8fa6a267b0283c38312923f3d4f75e22"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Wren Voundthul",
+      "email": "wren.voundthul@diaskloft.example",
+      "signature_text": "Wren Voundthul",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "4b6a8a97e8556dafa076a15e794e320f8ba6bd2c9c5777a6e19d6ad737c18b34",
+      "manifest_sha256": "89631d11de45dc8515c29775988332cd66ab244bae697f86c1b567b790757908",
+      "prev_hash": "fbb802b37ee1c02841b9c238a90ed29d8fa6a267b0283c38312923f3d4f75e22",
+      "hash": "f153ea7790d13f690b75c65237655f007256e54eb4de16fdf91304365081054f"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Sable Shevsti",
+      "email": "sable.shevsti@ostravane.example",
+      "signature_text": "Sable Shevsti",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4b6a8a97e8556dafa076a15e794e320f8ba6bd2c9c5777a6e19d6ad737c18b34",
+      "manifest_sha256": "89631d11de45dc8515c29775988332cd66ab244bae697f86c1b567b790757908",
+      "prev_hash": "f153ea7790d13f690b75c65237655f007256e54eb4de16fdf91304365081054f",
+      "hash": "a146a9b9cba17826b1378464c762004e0f923d44707a8025edbc337cc6dd6238"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4b6a8a97e8556dafa076a15e794e320f8ba6bd2c9c5777a6e19d6ad737c18b34",
+      "manifest_sha256": "89631d11de45dc8515c29775988332cd66ab244bae697f86c1b567b790757908",
+      "prev_hash": "a146a9b9cba17826b1378464c762004e0f923d44707a8025edbc337cc6dd6238",
+      "hash": "0339cc8dcd3b69c125fdcaa6706fc627f6757d930ecab6b5f99fcd929e078e6f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ad40307ce64a76cdbf65479f206c2c92b02ed23e80d80c972697dbb707048af8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4b6a8a97e8556dafa076a15e794e320f8ba6bd2c9c5777a6e19d6ad737c18b34",
+      "manifest_sha256": "89631d11de45dc8515c29775988332cd66ab244bae697f86c1b567b790757908",
+      "prev_hash": "0339cc8dcd3b69c125fdcaa6706fc627f6757d930ecab6b5f99fcd929e078e6f",
+      "hash": "c82323e0285fd38436afddca1062aa4a0dfa7a403a76b056504e888830e0c8ba"
+    }
+  ]
+}

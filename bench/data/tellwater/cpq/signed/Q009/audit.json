@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TELL-Q009",
+      "quote_sha256": "0baa27f9d7e8b9be588ab76f40ff409d87e0a88e49044777373a453f9a4b784f",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Bram Jythco",
+          "email": "bram.jythco@prixgry.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Yara Bamjou",
+          "email": "yara.bamjou@tellwater.example"
+        }
+      ],
+      "document_sha256": "d095b3a6eba74076f0685512f15cbaaa1763b83a0bf879350d60bafa988667db",
+      "manifest_sha256": "8a5d807442b56db977fb71231276d66a3a1c865f47ccc3d0a551492accd1ac63",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "72bbb5f3aab59307b4aebe936cb90015a958f9b3b62136536fece5f377496c8f"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Bram Jythco",
+      "email": "bram.jythco@prixgry.example",
+      "signature_text": "Bram Jythco",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "d095b3a6eba74076f0685512f15cbaaa1763b83a0bf879350d60bafa988667db",
+      "manifest_sha256": "8a5d807442b56db977fb71231276d66a3a1c865f47ccc3d0a551492accd1ac63",
+      "prev_hash": "72bbb5f3aab59307b4aebe936cb90015a958f9b3b62136536fece5f377496c8f",
+      "hash": "75d2be7a563ecafd9d1f0cd1bee01a97f599f4eceac68e6c1ddc50784abd65ba"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Yara Bamjou",
+      "email": "yara.bamjou@tellwater.example",
+      "signature_text": "Yara Bamjou",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d095b3a6eba74076f0685512f15cbaaa1763b83a0bf879350d60bafa988667db",
+      "manifest_sha256": "8a5d807442b56db977fb71231276d66a3a1c865f47ccc3d0a551492accd1ac63",
+      "prev_hash": "75d2be7a563ecafd9d1f0cd1bee01a97f599f4eceac68e6c1ddc50784abd65ba",
+      "hash": "77898093409612007a29978b54d33926a035155264208014b8304791fcc44554"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d095b3a6eba74076f0685512f15cbaaa1763b83a0bf879350d60bafa988667db",
+      "manifest_sha256": "8a5d807442b56db977fb71231276d66a3a1c865f47ccc3d0a551492accd1ac63",
+      "prev_hash": "77898093409612007a29978b54d33926a035155264208014b8304791fcc44554",
+      "hash": "297265eb1432e1c949e2eaef594fb103dfecb4994762dd449aa59e503f14634f"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "21bdaa2cfc5eddd90cfa82cdd7f3d2753be671008bc01d2279a612a81d41b843",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "d095b3a6eba74076f0685512f15cbaaa1763b83a0bf879350d60bafa988667db",
+      "manifest_sha256": "8a5d807442b56db977fb71231276d66a3a1c865f47ccc3d0a551492accd1ac63",
+      "prev_hash": "297265eb1432e1c949e2eaef594fb103dfecb4994762dd449aa59e503f14634f",
+      "hash": "a211dda12ded241dfdad0942bbb8a7c03aaf0020fb1ab902922e2a3fd5334a0c"
+    }
+  ]
+}

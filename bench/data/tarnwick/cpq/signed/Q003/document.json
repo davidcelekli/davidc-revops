@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Touloft plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Esmé Temse",
+      "email": "esme.temse@touloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dov Myqua",
+      "email": "dov.myqua@tarnwick.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "76f49a175dcb4be48c6e5ebbaf8596c02957fe35a918c0ca27b0e85b45ffc122",
+    "document.html": "e1da3121d46262bc8ad10e647b193c5ab896dcc510824fd57237920fa2b5400a",
+    "document.pdf": "bb82ac1d5c0d4a88ca490c6350ca81a313a9c1bea79e6415d086fcb6ff78e2e8"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "59 Example Road",
+    "billing_contact": "Dace Nuxvesk",
+    "billing_email": "ap@tialthub.example",
+    "company_number": "CN-16793",
+    "name": "Tialthub",
+    "phone": "555-0152",
+    "po_number": "PO-6881",
+    "registered_address": "80 Example Road",
+    "tax_id": "EX-TAX-990346"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "41",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Tialthub",
+  "signatories": [
+    {
+      "email": "dace.nuxvesk@tialthub.example",
+      "name": "Dace Nuxvesk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "amos.dondbyrk@vantorel.example",
+      "name": "Amos Dondbyrk",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Tialthub only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-VANT-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Vantorel Inc.",
+    "seller_name": "Vantorel",
+    "use_case": "Automation for Tialthub"
+  }
+}

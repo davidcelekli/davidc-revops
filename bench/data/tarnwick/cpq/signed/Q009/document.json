@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Kevsylt SA",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Zev Louji",
+      "email": "zev.louji@kevsylt.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Alder Couxtha",
+      "email": "alder.couxtha@tarnwick.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "7c9195b84ed823aa6514f4337160d6a95019dd8e2ee31a9168390a64ffcc3f03",
+    "document.html": "ade0526a7b3962c0bf987ff876cf5ea03b88f2d0bbe4662de64458c7c96d8c24",
+    "document.pdf": "eede3213be41753f28de74734fb65848f0b8164e9327958d6d221062ed4b6030"
+  },
+  "replaced_characters": []
+}

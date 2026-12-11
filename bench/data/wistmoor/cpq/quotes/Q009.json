@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "74 Example Road",
+    "billing_contact": "Kaia Muvshaesk",
+    "billing_email": "ap@piandloft.example",
+    "company_number": "CN-21927",
+    "name": "Piandloft plc",
+    "phone": "555-0138",
+    "po_number": "PO-1674",
+    "registered_address": "33 Example Road",
+    "tax_id": "EX-TAX-886828"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "34",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Piandloft plc",
+  "signatories": [
+    {
+      "email": "kaia.muvshaesk@piandloft.example",
+      "name": "Kaia Muvshaesk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wyn.syltnis@wistmoor.example",
+      "name": "Wyn Syltnis",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "GB",
+    "entities_covered": "Piandloft plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-WIST-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Wistmoor Ltd",
+    "seller_name": "Wistmoor",
+    "use_case": "Compliance for Piandloft plc"
+  }
+}

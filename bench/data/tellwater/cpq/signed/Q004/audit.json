@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TELL-Q004",
+      "quote_sha256": "b5219ed7d6beea07e4d099046f157415531e5a6b35deab831fb1eb5e32b85138",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Rhea Zeirkshaex",
+          "email": "rhea.zeirkshaex@laelworks.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Soren Bradrern",
+          "email": "soren.bradrern@tellwater.example"
+        }
+      ],
+      "document_sha256": "cd4feb442981103bdc80f0e5a19bd8a239a682aa02cc483ea21eed5fd050710a",
+      "manifest_sha256": "de43d42ebe7347881cb08ccc473520931ba1f659a790a8dc0c84c80546a9d03d",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a827569cdf7d83e64fd19254147ed5a1de780daf59db0527c1a8076e5debb547"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Rhea Zeirkshaex",
+      "email": "rhea.zeirkshaex@laelworks.example",
+      "signature_text": "Rhea Zeirkshaex",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "cd4feb442981103bdc80f0e5a19bd8a239a682aa02cc483ea21eed5fd050710a",
+      "manifest_sha256": "de43d42ebe7347881cb08ccc473520931ba1f659a790a8dc0c84c80546a9d03d",
+      "prev_hash": "a827569cdf7d83e64fd19254147ed5a1de780daf59db0527c1a8076e5debb547",
+      "hash": "4f869b245597ef3f5af63c0f30e26d1512b0b06a6e5cc518ff9ec412e4305377"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Soren Bradrern",
+      "email": "soren.bradrern@tellwater.example",
+      "signature_text": "Soren Bradrern",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cd4feb442981103bdc80f0e5a19bd8a239a682aa02cc483ea21eed5fd050710a",
+      "manifest_sha256": "de43d42ebe7347881cb08ccc473520931ba1f659a790a8dc0c84c80546a9d03d",
+      "prev_hash": "4f869b245597ef3f5af63c0f30e26d1512b0b06a6e5cc518ff9ec412e4305377",
+      "hash": "127dd5b67edd8b428c87a745a6243c7fb67944cfbdf0fd7e18ab9955655b149d"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cd4feb442981103bdc80f0e5a19bd8a239a682aa02cc483ea21eed5fd050710a",
+      "manifest_sha256": "de43d42ebe7347881cb08ccc473520931ba1f659a790a8dc0c84c80546a9d03d",
+      "prev_hash": "127dd5b67edd8b428c87a745a6243c7fb67944cfbdf0fd7e18ab9955655b149d",
+      "hash": "5f02a2f4917fc127a1ee51e63fd790c7b3a27c2aa8af3d5cbafa0c2cc472b5bd"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "e5c421cd49899e90171362b7825a8e565c430c1447976280ec644e74167aed30",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "cd4feb442981103bdc80f0e5a19bd8a239a682aa02cc483ea21eed5fd050710a",
+      "manifest_sha256": "de43d42ebe7347881cb08ccc473520931ba1f659a790a8dc0c84c80546a9d03d",
+      "prev_hash": "5f02a2f4917fc127a1ee51e63fd790c7b3a27c2aa8af3d5cbafa0c2cc472b5bd",
+      "hash": "3ac5e9b8c6b18a29d170a4891193ef3e90c72e741fb2287931d5f7c5a09b0bc3"
+    }
+  ]
+}

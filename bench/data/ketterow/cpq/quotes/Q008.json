@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "61 Example Road",
+    "billing_contact": "Alder Magreix",
+    "billing_email": "ap@heport.example",
+    "company_number": "CN-68886",
+    "name": "Heport",
+    "phone": "555-0110",
+    "po_number": "PO-8407",
+    "registered_address": "16 Example Road",
+    "tax_id": "EX-TAX-153076"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "5",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Heport",
+  "signatories": [
+    {
+      "email": "alder.magreix@heport.example",
+      "name": "Alder Magreix",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "wilf.lyfaesk@ketterow.example",
+      "name": "Wilf Lyfaesk",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Heport only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-KETT-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ketterow Inc.",
+    "seller_name": "Ketterow",
+    "use_case": "Compliance for Heport"
+  }
+}

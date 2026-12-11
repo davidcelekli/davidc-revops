@@ -1,0 +1,59 @@
+{
+  "currency": "GBP",
+  "customer": {
+    "billing_address": "34 Example Road",
+    "billing_contact": "Jory Karkcoum",
+    "billing_email": "ap@nenbase.example",
+    "company_number": "CN-37534",
+    "name": "Nenbase Oy",
+    "phone": "555-0177",
+    "po_number": "PO-6830",
+    "registered_address": "39 Example Road",
+    "tax_id": "EX-TAX-297052"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "33",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Nenbase Oy",
+  "signatories": [
+    {
+      "email": "jory.karkcoum@nenbase.example",
+      "name": "Jory Karkcoum",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "odo.vovbox@wistmoor.example",
+      "name": "Odo Vovbox",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "IE",
+    "entities_covered": "Nenbase Oy only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-WIST-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, GB",
+    "seller_legal_name": "Wistmoor Ltd",
+    "seller_name": "Wistmoor",
+    "use_case": "Compliance for Nenbase Oy"
+  }
+}

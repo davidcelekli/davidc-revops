@@ -1,0 +1,45 @@
+{
+  "amount_is": "yearly",
+  "columns": {
+    "Account Name": "account",
+    "Amount": "amount",
+    "Champion": "champion",
+    "Close Date": "close_date",
+    "Competitor": "competitor",
+    "Economic Buyer": "economic_buyer",
+    "Forecast Category": "forecast_category",
+    "Next Step": "next_step",
+    "Next Step Date": "next_step_date",
+    "Opportunity ID": "id",
+    "Stage": "stage"
+  },
+  "crm": "csv",
+  "email": {
+    "domain_column": "Website",
+    "free_domains": [
+      "gmail.com",
+      "outlook.com",
+      "yahoo.com"
+    ],
+    "own_domains": [
+      "tarnwick.example"
+    ],
+    "record_header": "X-CRM-Record"
+  },
+  "stage_values": {
+    "Closed Lost": "lost",
+    "Closed Won": "won",
+    "Discovery": "open",
+    "Negotiation": "open",
+    "Proposal": "open",
+    "Qualified": "open"
+  },
+  "stages": [
+    "Discovery",
+    "Qualified",
+    "Proposal",
+    "Negotiation",
+    "Closed Won",
+    "Closed Lost"
+  ]
+}

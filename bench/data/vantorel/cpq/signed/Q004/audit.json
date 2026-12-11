@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VANT-Q004",
+      "quote_sha256": "de311608aa0200b290833bfcf44f23c344dfde30c4d694590ef45e25ee73a73e",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yuki Cobrond",
+          "email": "yuki.cobrond@peiloft.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Ugo Sohu",
+          "email": "ugo.sohu@vantorel.example"
+        }
+      ],
+      "document_sha256": "3169be44fafe28f461e2c27e00bd60bcd52bef1ce530f9a40e975b5a67f2ed9f",
+      "manifest_sha256": "3403d684d23a1e759d82d8aa5b68dfd7c6903cd04a1f6471177968203a634b43",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "0a6354bf060a1d1120a713afc061802367b9043c9fa218395d712f176a8e621c"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yuki Cobrond",
+      "email": "yuki.cobrond@peiloft.example",
+      "signature_text": "Yuki Cobrond",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "3169be44fafe28f461e2c27e00bd60bcd52bef1ce530f9a40e975b5a67f2ed9f",
+      "manifest_sha256": "3403d684d23a1e759d82d8aa5b68dfd7c6903cd04a1f6471177968203a634b43",
+      "prev_hash": "0a6354bf060a1d1120a713afc061802367b9043c9fa218395d712f176a8e621c",
+      "hash": "0960e519a9c985937968616e6cb57fc78abdc7454282404e2a8c3111f08ef310"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Ugo Sohu",
+      "email": "ugo.sohu@vantorel.example",
+      "signature_text": "Ugo Sohu",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3169be44fafe28f461e2c27e00bd60bcd52bef1ce530f9a40e975b5a67f2ed9f",
+      "manifest_sha256": "3403d684d23a1e759d82d8aa5b68dfd7c6903cd04a1f6471177968203a634b43",
+      "prev_hash": "0960e519a9c985937968616e6cb57fc78abdc7454282404e2a8c3111f08ef310",
+      "hash": "06474b17a2b6ce14dcf57ef083f7c2a29e2998bd6ccb66a3072aa4dc773b7382"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3169be44fafe28f461e2c27e00bd60bcd52bef1ce530f9a40e975b5a67f2ed9f",
+      "manifest_sha256": "3403d684d23a1e759d82d8aa5b68dfd7c6903cd04a1f6471177968203a634b43",
+      "prev_hash": "06474b17a2b6ce14dcf57ef083f7c2a29e2998bd6ccb66a3072aa4dc773b7382",
+      "hash": "853640fcefb46b1b867c20b1c4a1549e9f787c68839f4fbaa7ad5396034d126e"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7a633780790c76f1e0bf361b8cb5f95fc86e9abb1ede8a61a39dbce5d98b75ea",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "3169be44fafe28f461e2c27e00bd60bcd52bef1ce530f9a40e975b5a67f2ed9f",
+      "manifest_sha256": "3403d684d23a1e759d82d8aa5b68dfd7c6903cd04a1f6471177968203a634b43",
+      "prev_hash": "853640fcefb46b1b867c20b1c4a1549e9f787c68839f4fbaa7ad5396034d126e",
+      "hash": "4d6162601833372662dd5942e14037fdc4c2a618b58909dc87757c390c829036"
+    }
+  ]
+}

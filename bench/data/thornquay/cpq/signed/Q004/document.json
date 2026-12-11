@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Quiqua GmbH",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Calla Vouguss",
+      "email": "calla.vouguss@quiqua.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dorin Zomliask",
+      "email": "dorin.zomliask@thornquay.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "ee147bd47d3fd314961e320af0d7819b72be437819efa6137b39e536c879386b",
+    "document.html": "4323447be2433d6f2bc277a635c33d20e73f8ccb02aa0a13e2cf9c5af921f46f",
+    "document.pdf": "888fabe6e402ab1246475d103e436fba18b980ae618ac251a018803be91fa148"
+  },
+  "replaced_characters": []
+}

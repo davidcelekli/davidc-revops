@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-TARN-Q001",
+      "quote_sha256": "eb8d51070fa3bd1b0851145a07d33ac9658b12a9616b005632c14a8f6d351cb4",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Vida Meinkyv",
+          "email": "vida.meinkyv@giarmere.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Alder Couxtha",
+          "email": "alder.couxtha@tarnwick.example"
+        }
+      ],
+      "document_sha256": "20bd0cf8e110f0af592e4d370bf06eb36f53f6bf5029bddcf9e4c685d13d2cdd",
+      "manifest_sha256": "b7ac4a2e53df5fe04210a9a7dfb88a6cb239c2a531f4e5545e7ae7cec49d74de",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "7337d38dde6220b270c41549dc2e0856e9377ecd901f0f74e55178e9d25fa4e5"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Vida Meinkyv",
+      "email": "vida.meinkyv@giarmere.example",
+      "signature_text": "Vida Meinkyv",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "20bd0cf8e110f0af592e4d370bf06eb36f53f6bf5029bddcf9e4c685d13d2cdd",
+      "manifest_sha256": "b7ac4a2e53df5fe04210a9a7dfb88a6cb239c2a531f4e5545e7ae7cec49d74de",
+      "prev_hash": "7337d38dde6220b270c41549dc2e0856e9377ecd901f0f74e55178e9d25fa4e5",
+      "hash": "d0bb992b19408cd0272d41a4146b7474d1e27b7fc6dd68bec916feaecbe08a70"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Alder Couxtha",
+      "email": "alder.couxtha@tarnwick.example",
+      "signature_text": "Alder Couxtha",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "20bd0cf8e110f0af592e4d370bf06eb36f53f6bf5029bddcf9e4c685d13d2cdd",
+      "manifest_sha256": "b7ac4a2e53df5fe04210a9a7dfb88a6cb239c2a531f4e5545e7ae7cec49d74de",
+      "prev_hash": "d0bb992b19408cd0272d41a4146b7474d1e27b7fc6dd68bec916feaecbe08a70",
+      "hash": "9a8f1720dee91fd562b90950cf0b616fa9fbeb0b6ce293d9725eaeae79d65c87"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "20bd0cf8e110f0af592e4d370bf06eb36f53f6bf5029bddcf9e4c685d13d2cdd",
+      "manifest_sha256": "b7ac4a2e53df5fe04210a9a7dfb88a6cb239c2a531f4e5545e7ae7cec49d74de",
+      "prev_hash": "9a8f1720dee91fd562b90950cf0b616fa9fbeb0b6ce293d9725eaeae79d65c87",
+      "hash": "4ffab6e9f97e9aba0331718feb5f44b3b250adc514c17f5a285f6725a8f48bb8"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "a409213c61f7d97b5aedef09bc68d7336a1bbe5b1df2d3e98b47e97eb2fa5d6b",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "20bd0cf8e110f0af592e4d370bf06eb36f53f6bf5029bddcf9e4c685d13d2cdd",
+      "manifest_sha256": "b7ac4a2e53df5fe04210a9a7dfb88a6cb239c2a531f4e5545e7ae7cec49d74de",
+      "prev_hash": "4ffab6e9f97e9aba0331718feb5f44b3b250adc514c17f5a285f6725a8f48bb8",
+      "hash": "089765af7317c1e3d1e3530576e625f6ec0bad45968945c79dbdb73099201df5"
+    }
+  ]
+}

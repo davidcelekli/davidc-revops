@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Buvpae plc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Alder Lurndro",
+      "email": "alder.lurndro@buvpae.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Sable Quyquilt",
+      "email": "sable.quyquilt@grisholt.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "a5a0b035a7fcae40a62e9ffdbcdc369e31cb9eb2c2dd270650c2a2fda713aa12",
+    "document.html": "06dc2a228aa4b1a7a1f0f2ed70f8f99b51b6ac5a1f97fed9b59bb3ca49d1678c",
+    "document.pdf": "17d626458cc069b4940b25db078127c9ee97e6fd2ac3ff0d3e50bf174d5445e5"
+  },
+  "replaced_characters": []
+}

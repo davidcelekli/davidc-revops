@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-CIND-Q001",
+      "quote_sha256": "96aa2d1f611f1ab4ab1a1e5384ac25519e52b9eb9a42344a1bf383dbb1ae0039",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yves Hiathca",
+          "email": "yves.hiathca@pidiar.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Kit Goutith",
+          "email": "kit.goutith@cindermoss.example"
+        }
+      ],
+      "document_sha256": "a90a38bc4db3745ac0535d9165aafaa91056c2fcf62056edf5203fa9759efa52",
+      "manifest_sha256": "ebb7c4376b4f07a965f3b5bf4659e2f6f349ea1c3f46ecd51edb28cceb36e6f0",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "c4ce1a51c02ca6c52975b5bdda96856b01357e879e546f8b5f5f305bf19dd85d"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yves Hiathca",
+      "email": "yves.hiathca@pidiar.example",
+      "signature_text": "Yves Hiathca",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "a90a38bc4db3745ac0535d9165aafaa91056c2fcf62056edf5203fa9759efa52",
+      "manifest_sha256": "ebb7c4376b4f07a965f3b5bf4659e2f6f349ea1c3f46ecd51edb28cceb36e6f0",
+      "prev_hash": "c4ce1a51c02ca6c52975b5bdda96856b01357e879e546f8b5f5f305bf19dd85d",
+      "hash": "06fa340c298aa4d10204ecadd073d5389db0a7de456ad47b90094de7a241c10e"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Kit Goutith",
+      "email": "kit.goutith@cindermoss.example",
+      "signature_text": "Kit Goutith",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a90a38bc4db3745ac0535d9165aafaa91056c2fcf62056edf5203fa9759efa52",
+      "manifest_sha256": "ebb7c4376b4f07a965f3b5bf4659e2f6f349ea1c3f46ecd51edb28cceb36e6f0",
+      "prev_hash": "06fa340c298aa4d10204ecadd073d5389db0a7de456ad47b90094de7a241c10e",
+      "hash": "095afdf4c76a114fd83425b14140d2321fbda030866fedb8ec976133a85e47c5"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a90a38bc4db3745ac0535d9165aafaa91056c2fcf62056edf5203fa9759efa52",
+      "manifest_sha256": "ebb7c4376b4f07a965f3b5bf4659e2f6f349ea1c3f46ecd51edb28cceb36e6f0",
+      "prev_hash": "095afdf4c76a114fd83425b14140d2321fbda030866fedb8ec976133a85e47c5",
+      "hash": "470eb5f79c63d3d4be1d65c94deb49a6676d6feca7ebcf746670850f923e6ab5"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "58801291ffbc29004ab12678a6b1c9922cf255208a443ac645e09ecff05649d7",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a90a38bc4db3745ac0535d9165aafaa91056c2fcf62056edf5203fa9759efa52",
+      "manifest_sha256": "ebb7c4376b4f07a965f3b5bf4659e2f6f349ea1c3f46ecd51edb28cceb36e6f0",
+      "prev_hash": "470eb5f79c63d3d4be1d65c94deb49a6676d6feca7ebcf746670850f923e6ab5",
+      "hash": "4a793d16aa65d7a0d291496ec8cf4df9b95a2beab909cf1df8078c8153b8090c"
+    }
+  ]
+}

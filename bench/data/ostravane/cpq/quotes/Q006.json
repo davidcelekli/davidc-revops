@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "27 Example Road",
+    "billing_contact": "Kaia Caesknon",
+    "billing_email": "ap@thiarcraft.example",
+    "company_number": "CN-11250",
+    "name": "Thiarcraft GmbH",
+    "phone": "555-0153",
+    "po_number": "PO-7143",
+    "registered_address": "78 Example Road",
+    "tax_id": "EX-TAX-676722"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "28",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Thiarcraft GmbH",
+  "signatories": [
+    {
+      "email": "kaia.caesknon@thiarcraft.example",
+      "name": "Kaia Caesknon",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ada.kylax@ostravane.example",
+      "name": "Ada Kylax",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "IT",
+    "entities_covered": "Thiarcraft GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-OSTR-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ostravane Inc.",
+    "seller_name": "Ostravane",
+    "use_case": "Analytics for Thiarcraft GmbH"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "81 Example Road",
+    "billing_contact": "Zara Roziss",
+    "billing_email": "ap@sigrove.example",
+    "company_number": "CN-97636",
+    "name": "Sigrove plc",
+    "phone": "555-0143",
+    "po_number": "PO-6744",
+    "registered_address": "20 Example Road",
+    "tax_id": "EX-TAX-337781"
+  },
+  "lines": [
+    {
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "36",
+      "sku": "SEAT"
+    },
+    {
+      "quantity": "1",
+      "sku": "RETIRED-SKU-9"
+    }
+  ],
+  "name": "Order form: Sigrove plc",
+  "signatories": [
+    {
+      "email": "zara.roziss@sigrove.example",
+      "name": "Zara Roziss",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "yara.lufei@elmbriar.example",
+      "name": "Yara Lufei",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Sigrove plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ELMB-Q006",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Elmbriar Inc.",
+    "seller_name": "Elmbriar",
+    "use_case": "Automation for Sigrove plc"
+  }
+}

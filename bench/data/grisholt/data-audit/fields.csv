@@ -1,0 +1,13 @@
+﻿OBJECT, Field ,Label,type,REQUIRED, Create Date ,Picklist_values,Fill rate:,DEAL OWNER, Source system ,Used_in_reports,Definition:
+account,country,Country,text,true,2022-01-01,,1,RevOps,CRM,true,
+account,employees,Employees,text,false,2022-01-01,,1,RevOps,CRM,true,
+account,industry,Industry,text,false,2022-01-01,,1,RevOps,CRM,true,
+account,website,Website,text,false,2022-01-01,,1,RevOps,CRM,true,
+contact,email,Email,email,true,2022-01-01,,1,RevOps,CRM,true,
+opportunity,amount,Deal amount,currency,true,2022-01-01,,1,RevOps,CRM,true,Deal amount as kept in the CRM.
+opportunity,close_date,Close date,date,true,2022-01-01,,1,RevOps,CRM,true,Close date as kept in the CRM.
+opportunity,loss_reason,Closed lost reason,picklist,false,2022-01-01,Price;No decision;Competitor;No budget;Timing;Missing feature;Champion left,0.48,RevOps,CRM,true,Closed lost reason as kept in the CRM.
+opportunity,next_step,Next step,text,false,2022-01-01,,0.04,RevOps,CRM,true,Next step as kept in the CRM.
+opportunity,opportunity_id,Record ID,text,true,2022-01-01,,1,RevOps,CRM,true,Record ID as kept in the CRM.
+opportunity,source,Original source,picklist,false,2022-01-01,Event;Inbound;Outbound;Partner,1,RevOps,CRM,false,Original source as kept in the CRM.
+opportunity,stage,Deal stage,picklist,true,2022-01-01,Appointment Scheduled;Qualified To Buy;Decision Maker Bought-In;Contract Sent;Closed Won;Closed Lost,1,RevOps,CRM,true,Deal stage as kept in the CRM.

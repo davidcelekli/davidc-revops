@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Staskwell",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Milo Shadrurk",
+      "email": "milo.shadrurk@staskwell.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Inès Praprun",
+      "email": "ines.praprun@nimbrook.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "a374f85e91db8c665adca3da3cd394f4f10c18d67962d6d0a2efad00fa2e32c9",
+    "document.html": "f2875222752625823fdd74cedba4aa7e81e9df517beb5ddedea6d11b630e5616",
+    "document.pdf": "26d631ef2142b31bffff29807ca55cb2e09ebcc07fb15d8771ac1f5368c19b10"
+  },
+  "replaced_characters": []
+}

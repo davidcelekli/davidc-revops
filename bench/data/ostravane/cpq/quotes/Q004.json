@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "42 Example Road",
+    "billing_contact": "Jory Bruvgreis",
+    "billing_email": "ap@prydy.example",
+    "company_number": "CN-57218",
+    "name": "Prydy plc",
+    "phone": "555-0102",
+    "po_number": "PO-7559",
+    "registered_address": "18 Example Road",
+    "tax_id": "EX-TAX-269180"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "29",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Prydy plc",
+  "signatories": [
+    {
+      "email": "jory.bruvgreis@prydy.example",
+      "name": "Jory Bruvgreis",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "orin.bialtjiass@ostravane.example",
+      "name": "Orin Bialtjiass",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Prydy plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-OSTR-Q004",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ostravane Inc.",
+    "seller_name": "Ostravane",
+    "use_case": "Compliance for Prydy plc"
+  }
+}

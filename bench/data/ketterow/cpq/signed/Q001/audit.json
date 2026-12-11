@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KETT-Q001",
+      "quote_sha256": "b2ed00932288e4ae1e8b7c5fe505a3373d39d728798722282e36d81f2b2ce604",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Noor Vosfer",
+          "email": "noor.vosfer@gourkham.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wyn Kirnwus",
+          "email": "wyn.kirnwus@ketterow.example"
+        }
+      ],
+      "document_sha256": "a79119ac9da0078ce5fe9e6d137c7e49d2f6b209cd2c61e265898a6f8b882c90",
+      "manifest_sha256": "cf67d96cda58338960fe50ac29641e56743400a7100eb1a96542178c406603a8",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "a77c26802565dbc0f50d8580db740bb1a9594c58a8dd11b458d162bb6f45468e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Noor Vosfer",
+      "email": "noor.vosfer@gourkham.example",
+      "signature_text": "Noor Vosfer",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "a79119ac9da0078ce5fe9e6d137c7e49d2f6b209cd2c61e265898a6f8b882c90",
+      "manifest_sha256": "cf67d96cda58338960fe50ac29641e56743400a7100eb1a96542178c406603a8",
+      "prev_hash": "a77c26802565dbc0f50d8580db740bb1a9594c58a8dd11b458d162bb6f45468e",
+      "hash": "0248e902ec2069ed704acf4113fce6c9503ef65288a1af7a1159922e26b904c2"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wyn Kirnwus",
+      "email": "wyn.kirnwus@ketterow.example",
+      "signature_text": "Wyn Kirnwus",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a79119ac9da0078ce5fe9e6d137c7e49d2f6b209cd2c61e265898a6f8b882c90",
+      "manifest_sha256": "cf67d96cda58338960fe50ac29641e56743400a7100eb1a96542178c406603a8",
+      "prev_hash": "0248e902ec2069ed704acf4113fce6c9503ef65288a1af7a1159922e26b904c2",
+      "hash": "a24547b8f0289ae811cd6661402aa3511c83dfcd7cd627647a32ecba1ae77961"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a79119ac9da0078ce5fe9e6d137c7e49d2f6b209cd2c61e265898a6f8b882c90",
+      "manifest_sha256": "cf67d96cda58338960fe50ac29641e56743400a7100eb1a96542178c406603a8",
+      "prev_hash": "a24547b8f0289ae811cd6661402aa3511c83dfcd7cd627647a32ecba1ae77961",
+      "hash": "35401ca5978d0bc9bc4be535be8fdfbbcf3fdd87ec5995647b19019e8a3ba718"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "7138fceb4e4ff2ad3b997ddb0d89a694b6c4137ce12050cedaa1ef6969977392",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "a79119ac9da0078ce5fe9e6d137c7e49d2f6b209cd2c61e265898a6f8b882c90",
+      "manifest_sha256": "cf67d96cda58338960fe50ac29641e56743400a7100eb1a96542178c406603a8",
+      "prev_hash": "35401ca5978d0bc9bc4be535be8fdfbbcf3fdd87ec5995647b19019e8a3ba718",
+      "hash": "c5e4395d0c2fe0aebc357779c87f1c7ed8d7b89849d106cd279425dedfa96a0f"
+    }
+  ]
+}

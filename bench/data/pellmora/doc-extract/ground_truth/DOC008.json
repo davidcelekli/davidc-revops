@@ -1,0 +1,74 @@
+{
+  "account_id": "A00182",
+  "contract_id": "K000100",
+  "date_style": "long_us",
+  "deleted_values": [],
+  "document_id": "DOC008",
+  "exit": "ok",
+  "fields": {
+    "arr": {
+      "page": 1,
+      "value": 9056.82
+    },
+    "auto_renewal": {
+      "page": 2,
+      "value": false
+    },
+    "customer_name": {
+      "page": 1,
+      "value": "Braemmere plc"
+    },
+    "discount": {
+      "page": 1,
+      "value": 18.7
+    },
+    "end_date": {
+      "page": 1,
+      "value": "2027-03-31"
+    },
+    "list_price": {
+      "page": 1,
+      "value": 11140.0
+    },
+    "net_price": {
+      "page": 1,
+      "value": 9056.82
+    },
+    "notice_period": {
+      "page": 2,
+      "value": 30
+    },
+    "order_date": {
+      "page": 1,
+      "value": "2026-03-29"
+    },
+    "payment_terms": {
+      "page": 2,
+      "value": "Net 45"
+    },
+    "start_date": {
+      "page": 1,
+      "value": "2026-04-01"
+    },
+    "term_length": {
+      "page": 2,
+      "value": 12
+    },
+    "total_contract_value": {
+      "page": 1,
+      "value": 9056.82
+    }
+  },
+  "file": "documents/DOC008.pdf",
+  "format": "pdf",
+  "hazard": "cross_page_table",
+  "instruction_like_lines": 0,
+  "kind": "order_form",
+  "not_found": [
+    "free_months",
+    "non_standard_clauses",
+    "price_uplift_cap",
+    "renewal_date"
+  ],
+  "title": "Order Form - Braemmere plc"
+}

@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "48 Example Road",
+    "billing_contact": "Liv Nouxgrour",
+    "billing_email": "ap@greivport.example",
+    "company_number": "CN-53234",
+    "name": "Greivport GmbH",
+    "phone": "555-0104",
+    "po_number": "PO-3546",
+    "registered_address": "68 Example Road",
+    "tax_id": "EX-TAX-152807"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "47",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Greivport GmbH",
+  "signatories": [
+    {
+      "email": "liv.nouxgrour@greivport.example",
+      "name": "Liv Nouxgrour",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "ada.shiatror@sundrelle.example",
+      "name": "Ada Shiatror",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "NL",
+    "entities_covered": "Greivport GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-SUND-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Sundrelle Inc.",
+    "seller_name": "Sundrelle",
+    "use_case": "Compliance for Greivport GmbH"
+  }
+}

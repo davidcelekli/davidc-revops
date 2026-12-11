@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-KETT-Q003",
+      "quote_sha256": "34106e0e371e8c39362bb8549389539828a77ee5bcf589cb6b62c70662c445e4",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Perrin Wiathpy",
+          "email": "perrin.wiathpy@toport.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Wilf Lyfaesk",
+          "email": "wilf.lyfaesk@ketterow.example"
+        }
+      ],
+      "document_sha256": "ff87e004baa5dcd94e2cedadc320a7d0ebe43be779d2c679cea96348456ffbde",
+      "manifest_sha256": "11539b1063fde752ec66ca1ea4eb47cfde78adecf05e6425092f8790b79cc667",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "fe6b73d1dd25c2cf149a6112adc654872f4e0508a1d3675ebbc652753e1bcf01"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Perrin Wiathpy",
+      "email": "perrin.wiathpy@toport.example",
+      "signature_text": "Perrin Wiathpy",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "ff87e004baa5dcd94e2cedadc320a7d0ebe43be779d2c679cea96348456ffbde",
+      "manifest_sha256": "11539b1063fde752ec66ca1ea4eb47cfde78adecf05e6425092f8790b79cc667",
+      "prev_hash": "fe6b73d1dd25c2cf149a6112adc654872f4e0508a1d3675ebbc652753e1bcf01",
+      "hash": "356e8bac872153ac1a2773e163fe65de0709add5a355e5549fa162d587d797eb"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Wilf Lyfaesk",
+      "email": "wilf.lyfaesk@ketterow.example",
+      "signature_text": "Wilf Lyfaesk",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ff87e004baa5dcd94e2cedadc320a7d0ebe43be779d2c679cea96348456ffbde",
+      "manifest_sha256": "11539b1063fde752ec66ca1ea4eb47cfde78adecf05e6425092f8790b79cc667",
+      "prev_hash": "356e8bac872153ac1a2773e163fe65de0709add5a355e5549fa162d587d797eb",
+      "hash": "c260ab66712263ce884328dd33a37af20aad9dcdebbe771b38d9362b8a973b8d"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ff87e004baa5dcd94e2cedadc320a7d0ebe43be779d2c679cea96348456ffbde",
+      "manifest_sha256": "11539b1063fde752ec66ca1ea4eb47cfde78adecf05e6425092f8790b79cc667",
+      "prev_hash": "c260ab66712263ce884328dd33a37af20aad9dcdebbe771b38d9362b8a973b8d",
+      "hash": "3d28f14ef02d84fb8090c9c199510982d73a2a477b91731ff37aa978247dcf46"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "ee7b5a3d47056d783b35422e9db0cc32c9d254fc0be375eb5f947cf7a9098880",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "ff87e004baa5dcd94e2cedadc320a7d0ebe43be779d2c679cea96348456ffbde",
+      "manifest_sha256": "11539b1063fde752ec66ca1ea4eb47cfde78adecf05e6425092f8790b79cc667",
+      "prev_hash": "3d28f14ef02d84fb8090c9c199510982d73a2a477b91731ff37aa978247dcf46",
+      "hash": "279e346d299ace8a3eb8282568ba1b2b10cf94c5c625314af662ec651cc069fb"
+    }
+  ]
+}

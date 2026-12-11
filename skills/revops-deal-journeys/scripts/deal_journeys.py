@@ -216,7 +216,7 @@ PREFIXED_DOLLAR = re.compile(r"(?i)(?<![A-Za-z])(?:AU|CA|US|NZ|HK|SG|MX|A|C|S|R)
 
 
 def parse_amount(s):
-    t = re.sub(r"[,$€£\s]", "", PREFIXED_DOLLAR.sub("$", s or ""))
+    t = re.sub(r"[,$€£₩\s]", "", PREFIXED_DOLLAR.sub("$", s or ""))
     try:
         x = float(t)
     except ValueError:

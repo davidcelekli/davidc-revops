@@ -123,6 +123,26 @@ class Milestones(unittest.TestCase):
                                     "New business N1 closed won"])
 
 
+class Sentence(unittest.TestCase):
+    def ms(self, *rows):
+        return {"account": "A", "touchpoints": 3, "by_lane": {"Email": 3},
+                "milestones": [{"milestone": k, "label": tl.LABEL[k], "date": d, "opportunity_id": o} for k, d, o in rows],
+                "gaps_days": [{"between": "x", "days": n} for n in (2, 267)][:len(rows) - 1]}
+
+    def test_names_the_deal_when_milestones_span_several(self):
+        # found by an LLM judge: "deal opened ... closed won 267 days later" read as one deal's cycle,
+        # but the opened deal was lost and a later deal won
+        s = tl.sentence(self.ms(("deal_created", "2022-07-19", "O1"), ("first_touch", "2022-07-21", "O1"),
+                                ("closed_won", "2023-04-15", "O2")))
+        self.assertIn("deal opened 2022-07-19 (O1)", s)
+        self.assertIn("closed won 267 days later (O2)", s)
+        self.assertNotIn("days later (O1)", s)
+
+    def test_one_deal_reads_without_ids(self):
+        s = tl.sentence(self.ms(("deal_created", "2022-07-19", "O1"), ("closed_won", "2022-07-21", "O1")))
+        self.assertNotIn("(O1)", s)
+
+
 class Usage(unittest.TestCase):
     def test_rows_sum_per_account_and_week(self):
         rows = [{"account": "A", "date": D(2026, 3, 2), "event": "Login", "count": 3},

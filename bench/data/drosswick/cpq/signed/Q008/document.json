@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Tivale",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Fenn Queirtreix",
+      "email": "fenn.queirtreix@tivale.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Odo Fibaend",
+      "email": "odo.fibaend@drosswick.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "3c81991a85279d518cdfef8ada9e382a42a8cf0d0bd5ecf5bb1236e42cfed0f7",
+    "document.html": "cef34fc43a05324b05ecb5be6e0e988306d608480f47cf33f978f414b9a791d7",
+    "document.pdf": "732f8e81575f3ae0e8478be9c1673e6c115b462cd1a03148d2b6ea13958c3621"
+  },
+  "replaced_characters": []
+}

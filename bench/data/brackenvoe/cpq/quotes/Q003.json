@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "51 Example Road",
+    "billing_contact": "Otto Ziastousk",
+    "billing_email": "ap@nossmere.example",
+    "company_number": "CN-53749",
+    "name": "Nossmere plc",
+    "phone": "555-0121",
+    "po_number": "PO-1047",
+    "registered_address": "43 Example Road",
+    "tax_id": "EX-TAX-405586"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "19",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Nossmere plc",
+  "signatories": [
+    {
+      "email": "otto.ziastousk@nossmere.example",
+      "name": "Otto Ziastousk",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "lene.jixgou@brackenvoe.example",
+      "name": "Lene Jixgou",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Nossmere plc only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-BRAC-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Brackenvoe Inc.",
+    "seller_name": "Brackenvoe",
+    "use_case": "Reporting for Nossmere plc"
+  }
+}

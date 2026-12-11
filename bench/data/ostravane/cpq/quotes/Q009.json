@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "17 Example Road",
+    "billing_contact": "Ivo Zaendkiv",
+    "billing_email": "ap@deissdrond.example",
+    "company_number": "CN-67993",
+    "name": "Deissdrond Pty Ltd",
+    "phone": "555-0189",
+    "po_number": "PO-6000",
+    "registered_address": "37 Example Road",
+    "tax_id": "EX-TAX-142231"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "18",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Deissdrond Pty Ltd",
+  "signatories": [
+    {
+      "email": "ivo.zaendkiv@deissdrond.example",
+      "name": "Ivo Zaendkiv",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "orin.gianhia@ostravane.example",
+      "name": "Orin Gianhia",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "FR",
+    "entities_covered": "Deissdrond Pty Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-OSTR-Q009",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Ostravane Inc.",
+    "seller_name": "Ostravane",
+    "use_case": "Compliance for Deissdrond Pty Ltd"
+  }
+}

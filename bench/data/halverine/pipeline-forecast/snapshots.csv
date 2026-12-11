@@ -1,0 +1,467 @@
+SNAPSHOT DATE, Opportunity ID ,Amount,Stage:,STATUS, Forecast Category ,Close_Date
+2022-02-01,O000001,"411,743.54",Negotiation,open,Commit,2022-02-20
+2022-02-01,O000002,"69,807.04",Proposal,open,Best Case,2022-02-17
+2022-03-01,O000003,"453,883.19",Discovery,open,Pipeline,2022-04-27
+2022-03-01,O000004,"43,667.25",Discovery,open,Pipeline,2022-03-27
+2022-03-01,O000005,"444,907.03",Discovery,open,Pipeline,2022-03-07
+2022-04-01,O000003,"453,883.19",Discovery,open,Pipeline,2022-04-27
+2022-04-01,O000006,"308,452.10",Proposal,open,Best Case,2022-04-10
+2022-04-01,O000007,"115,507.60",Discovery,open,Pipeline,2022-03-28
+2022-04-01,O000008,"99,360.74",Qualified,open,Pipeline,2022-04-09
+2022-04-01,O000009,"264,991.98",Discovery,open,Pipeline,2022-04-27
+2022-04-01,O000010,"411,788.50",Discovery,open,Pipeline,2022-06-03
+2022-05-01,O000010,"411,788.50",Discovery,open,Pipeline,2022-06-03
+2022-05-01,O000011,"213,310",Proposal,open,Best Case,2022-05-11
+2022-06-01,O000012,"46,068.02",Discovery,open,Pipeline,2022-06-29
+2022-06-01,O000013,"96,535.04",Negotiation,open,Commit,2022-05-22
+2022-06-01,O000014,"120,779.29",Qualified,open,Pipeline,2022-06-11
+2022-06-01,O000015,"49,420",Discovery,open,Pipeline,2022-07-02
+2022-07-01,O000015,"49,420",Negotiation,open,Commit,2022-07-02
+2022-07-01,O000016,"26,058.24",Discovery,open,Pipeline,2022-07-29
+2022-10-01,O000017,"60,288",Proposal,open,Best Case,2022-10-19
+2022-10-01,O000019,"72,552.34",Proposal,open,Best Case,2022-10-11
+2022-10-01,O000020,"380,149.51",Discovery,open,Pipeline,2022-11-04
+2022-11-01,O000021,"490,330",Proposal,open,Best Case,2022-11-03
+2022-11-01,O000023,"351,495.20",Proposal,open,Best Case,2022-12-06
+2022-11-01,O000024,"47,530",Discovery,open,Pipeline,2023-01-11
+2022-11-01,O000025,"204,821.97",Discovery,open,Pipeline,2023-01-04
+2022-11-01,O000026,"70,034",Discovery,open,Pipeline,2022-11-23
+2022-12-01,O000023,"351,495.20",Negotiation,open,Commit,2022-12-06
+2022-12-01,O000024,"47,530",Negotiation,open,Commit,2023-01-11
+2022-12-01,O000025,"204,821.97",Proposal,open,Best Case,2023-01-04
+2022-12-01,O000026,"70,034",Proposal,open,Best Case,2022-11-23
+2022-12-01,O000027,"91,000",Proposal,open,Best Case,2022-12-21
+2022-12-01,O000028,"26,082",Discovery,open,Pipeline,2022-12-02
+2022-12-01,O000029,"424,121.75",Discovery,open,Pipeline,2022-12-29
+2022-12-01,O000030,"54,053.86",Discovery,open,Pipeline,2023-01-03
+2023-01-01,O000024,"47,530",Negotiation,open,Commit,2023-01-11
+2023-01-01,O000025,"204,821.97",Negotiation,open,Commit,2023-01-04
+2023-01-01,O000027,"91,000",Negotiation,open,Commit,2022-12-21
+2023-01-01,O000029,"424,121.75",Qualified,open,Pipeline,2023-01-25
+2023-01-01,O000031,"21,798.72",Negotiation,open,Commit,2023-01-02
+2023-01-01,O000032,"52,380.34",Negotiation,open,Commit,2023-01-04
+2023-01-01,O000033,"198,727.39",Discovery,open,Pipeline,2023-01-29
+2023-01-01,O000034,"418,192",Discovery,open,Pipeline,2023-03-08
+2023-01-01,O000035,"106,380.79",Discovery,open,Pipeline,2023-01-30
+2023-02-01,O000034,"418,192",Qualified,open,Pipeline,2023-03-08
+2023-02-01,O000036,"227,080",Qualified,open,Pipeline,2023-02-15
+2023-03-01,O000034,"418,192",Negotiation,open,Commit,2023-03-08
+2023-03-01,O000037,"22,599",Negotiation,open,Commit,2023-02-21
+2023-04-01,O000039,"126,735.84",Discovery,open,Pipeline,2023-07-14
+2023-04-01,O000040,"47,036.55",Qualified,open,Pipeline,2023-04-23
+2023-04-01,O000041,"46,751.32",Discovery,open,Pipeline,2023-05-16
+2023-04-01,O000042,"361,948.72",Discovery,open,Pipeline,2023-06-11
+2023-04-01,O000043,"122,590",Discovery,open,Pipeline,2023-06-03
+2023-05-01,O000039,"126,735.84",Qualified,open,Pipeline,2023-07-14
+2023-05-01,O000040,"47,036.55",Negotiation,open,Commit,2023-04-23
+2023-05-01,O000041,"46,751.32",Negotiation,open,Commit,2023-05-16
+2023-05-01,O000042,"361,948.72",Proposal,open,Best Case,2023-06-11
+2023-05-01,O000043,"122,590",Qualified,open,Pipeline,2023-06-03
+2023-05-01,O000045,"156,601.16",Discovery,open,Pipeline,2023-07-07
+2023-06-01,O000039,"126,735.84",Proposal,open,Best Case,2023-07-14
+2023-06-01,O000042,"361,948.72",Negotiation,open,Commit,2023-06-11
+2023-06-01,O000045,"156,601.16",Qualified,open,Pipeline,2023-07-07
+2023-06-01,O000046,"382,586.31",Discovery,open,Pipeline,2023-07-22
+2023-07-01,O000039,"126,735.84",Negotiation,open,Commit,2023-07-14
+2023-07-01,O000045,"156,601.16",Negotiation,open,Commit,2023-07-07
+2023-07-01,O000046,"382,586.31",Qualified,open,Pipeline,2023-07-22
+2023-07-01,O000047,"51,039.45",Qualified,open,Pipeline,2023-07-17
+2023-09-01,O000048,"84,434.88",Negotiation,open,Commit,2023-10-15
+2023-09-01,O000049,"166,129.92",Qualified,open,Pipeline,2023-09-15
+2023-09-01,O000050,"54,280",Proposal,open,Best Case,2023-10-10
+2023-09-01,O000051,"259,292.33",Discovery,open,Pipeline,2023-12-25
+2023-09-01,O000052,"59,714.55",Discovery,open,Pipeline,2023-09-17
+2023-10-01,O000048,"84,434.88",Negotiation,open,Commit,2023-10-15
+2023-10-01,O000049,"166,129.92",Negotiation,open,Commit,2023-09-15
+2023-10-01,O000050,"54,280",Negotiation,open,Commit,2023-10-10
+2023-10-01,O000051,"259,292.33",Discovery,open,Pipeline,2023-12-25
+2023-10-01,O000053,"807,013.69",Discovery,open,Pipeline,2023-10-25
+2023-10-01,O000054,"235,720",Discovery,open,Pipeline,2023-11-10
+2023-10-01,O000055,"317,529.80",Discovery,open,Pipeline,2023-11-10
+2023-11-01,O000051,"259,292.33",Proposal,open,Best Case,2023-12-25
+2023-11-01,O000053,"807,013.69",Discovery,open,Pipeline,2023-11-22
+2023-11-01,O000054,"235,720",Proposal,open,Best Case,2023-11-10
+2023-11-01,O000055,"317,529.80",Negotiation,open,Commit,2023-11-10
+2023-11-01,O000056,"220,871.47",Discovery,open,Pipeline,2023-12-21
+2023-11-01,O000057,"80,110.20",Qualified,open,Pipeline,2023-12-01
+2023-11-01,O000058,"83,285.04",Qualified,open,Pipeline,2023-11-04
+2023-11-01,O000059,"474,098.10",Qualified,open,Pipeline,2023-12-05
+2023-11-01,O000060,"73,720",Discovery,open,Pipeline,2023-12-08
+2023-11-01,O000061,"44,119.40",Discovery,open,Pipeline,2023-12-02
+2023-11-01,O000062,"223,741.68",Discovery,open,Pipeline,2023-11-16
+2023-11-01,O000063,"110,457.69",Discovery,open,Pipeline,2023-12-24
+2023-12-01,O000051,"259,292.33",Proposal,open,Best Case,2023-12-25
+2023-12-01,O000056,"220,871.47",Proposal,open,Best Case,2023-12-21
+2023-12-01,O000059,"474,098.10",Proposal,open,Best Case,2023-12-05
+2023-12-01,O000060,"73,720",Discovery,open,Pipeline,2023-12-08
+2023-12-01,O000061,"44,119.40",Negotiation,open,Commit,2023-12-02
+2023-12-01,O000063,"110,457.69",Proposal,open,Best Case,2023-12-24
+2023-12-01,O000064,"69,670",Qualified,open,Pipeline,2024-02-05
+2023-12-01,O000065,"71,290.36",Discovery,open,Pipeline,2023-12-20
+2023-12-01,O000066,"517,600",Qualified,open,Pipeline,2024-02-12
+2023-12-01,O000067,"93,801.94",Proposal,open,Best Case,2023-12-22
+2023-12-01,O000068,"74,849.44",Qualified,open,Pipeline,2024-01-02
+2023-12-01,O000069,"379,411.67",Qualified,open,Pipeline,2024-01-17
+2023-12-01,O000070,"164,830.58",Qualified,open,Pipeline,2023-12-08
+2023-12-01,O000071,"76,213.62",Proposal,open,Best Case,2024-01-04
+2023-12-01,O000072,"121,139.20",Discovery,open,Pipeline,2023-12-25
+2023-12-01,O000073,"272,441.85",Discovery,open,Pipeline,2024-02-25
+2023-12-01,O000074,"578,472.64",Discovery,open,Pipeline,2024-02-07
+2024-01-01,O000064,"69,670",Proposal,open,Best Case,2024-02-05
+2024-01-01,O000066,"517,600",Proposal,open,Best Case,2024-02-12
+2024-01-01,O000068,"74,849.44",Negotiation,open,Commit,2024-01-02
+2024-01-01,O000069,"379,411.67",Negotiation,open,Commit,2024-01-17
+2024-01-01,O000071,"76,213.62",Negotiation,open,Commit,2024-01-04
+2024-01-01,O000073,"272,441.85",Proposal,open,Best Case,2024-02-25
+2024-01-01,O000074,"578,472.64",Qualified,open,Pipeline,2024-02-07
+2024-01-01,O000075,"55,396.67",Proposal,open,Best Case,2024-01-06
+2024-01-01,O000076,"24,052.14",Negotiation,open,Commit,2024-01-20
+2024-01-01,O000077,"109,607.84",Proposal,open,Best Case,2024-01-21
+2024-01-01,O000078,"92,864.48",Qualified,open,Pipeline,2024-02-03
+2024-02-01,O000064,"69,670",Negotiation,open,Commit,2024-02-05
+2024-02-01,O000066,"517,600",Negotiation,open,Commit,2024-02-12
+2024-02-01,O000073,"272,441.85",Negotiation,open,Commit,2024-02-25
+2024-02-01,O000074,"578,472.64",Negotiation,open,Commit,2024-02-07
+2024-02-01,O000078,"92,864.48",Negotiation,open,Commit,2024-02-03
+2024-02-01,O000079,"104,615.11",Proposal,open,Best Case,2024-01-26
+2024-02-01,O000080,"34,235.95",Discovery,open,Pipeline,2024-03-26
+2024-02-01,O000081,"179,348.35",Discovery,open,Pipeline,2024-02-10
+2024-03-01,O000080,"34,235.95",Proposal,open,Best Case,2024-03-26
+2024-03-01,O000082,"561,343.99",Proposal,open,Best Case,2024-03-17
+2024-03-01,O000083,"60,544.37",Qualified,open,Pipeline,2024-03-11
+2024-03-01,O000084,"41,219.22",Discovery,open,Pipeline,2024-04-23
+2024-03-01,O000085,"54,280",Discovery,open,Pipeline,2024-04-06
+2024-04-01,O000084,"41,219.22",Qualified,open,Pipeline,2024-04-23
+2024-04-01,O000085,"54,280",Negotiation,open,Commit,2024-04-06
+2024-04-01,O000086,"108,098.41",Proposal,open,Best Case,2024-04-04
+2024-04-01,O000087,"69,130",Qualified,open,Pipeline,2024-04-07
+2024-04-01,O000088,"177,599.45",Discovery,open,Pipeline,2024-05-01
+2024-04-01,O000089,"249,241.42",Discovery,open,Pipeline,2024-06-27
+2024-04-01,O000090,"362,080",Discovery,open,Pipeline,2024-04-16
+2024-05-01,O000084,"41,219.22",Proposal,open,Best Case,2024-05-19
+2024-05-01,O000088,"177,599.45",Negotiation,open,Commit,2024-05-01
+2024-05-01,O000089,"249,241.42",Qualified,open,Pipeline,2024-06-27
+2024-05-01,O000092,"302,410",Discovery,open,Pipeline,2024-11-20
+2024-06-01,O000084,"41,219.22",Negotiation,open,Commit,2024-06-15
+2024-06-01,O000089,"249,241.42",Qualified,open,Pipeline,2024-06-27
+2024-06-01,O000092,"302,410",Discovery,open,Pipeline,2024-11-20
+2024-06-01,O000093,"90,775.60",Proposal,open,Best Case,2024-05-25
+2024-06-01,O000094,"37,540",Qualified,open,Pipeline,2024-06-04
+2024-07-01,O000089,"249,241.42",Proposal,open,Best Case,2024-08-08
+2024-07-01,O000092,"302,410",Discovery,open,Pipeline,2024-11-20
+2024-07-01,O000095,"55,360.33",Proposal,open,Best Case,2024-07-13
+2024-07-01,O000096,"40,949.80",Discovery,open,Pipeline,2024-08-11
+2024-08-01,O000089,"249,241.42",Negotiation,open,Commit,2024-08-08
+2024-08-01,O000092,"302,410",Discovery,open,Pipeline,2024-11-20
+2024-08-01,O000096,"40,949.80",Discovery,open,Pipeline,2024-08-11
+2024-08-01,O000097,"49,406.75",Qualified,open,Pipeline,2024-10-07
+2024-08-01,O000098,"15,498.27",Qualified,open,Pipeline,2024-08-01
+2024-08-01,O000099,"17,280",Proposal,open,Best Case,2024-08-11
+2024-08-01,O000101,"70,480.35",Discovery,open,Pipeline,2024-08-19
+2024-09-01,O000092,"302,410",Discovery,open,Pipeline,2024-11-20
+2024-09-01,O000097,"49,406.75",Negotiation,open,Commit,2024-10-07
+2024-09-01,O000103,"84,344.96",Proposal,open,Best Case,2024-10-07
+2024-09-01,O000104,"105,740.07",Proposal,open,Best Case,2024-09-07
+2024-09-01,O000105,"70,325.98",Qualified,open,Pipeline,2024-09-01
+2024-10-01,O000092,"302,410",Discovery,open,Pipeline,2024-11-20
+2024-10-01,O000097,"49,406.75",Negotiation,open,Commit,2024-10-07
+2024-10-01,O000103,"84,344.96",Negotiation,open,Commit,2024-10-07
+2024-10-01,O000106,"51,712.61",Qualified,open,Pipeline,2024-09-30
+2024-10-01,O000107,"73,488.20",Discovery,open,Pipeline,2024-10-19
+2024-11-01,O000092,"302,410",Discovery,open,Pipeline,2024-11-20
+2024-11-01,O000108,"75,928.96",Discovery,open,Pipeline,2024-11-07
+2024-11-01,O000109,"55,166.88",Proposal,open,Best Case,2024-11-13
+2024-11-01,O000110,"299,512.30",Qualified,open,Pipeline,2024-12-01
+2024-11-01,O000111,"80,109.89",Discovery,open,Pipeline,2024-11-13
+2024-11-01,O000112,"51,391.20",Discovery,open,Pipeline,2025-03-25
+2024-12-01,O000110,"299,512.30",Negotiation,open,Commit,2024-12-01
+2024-12-01,O000112,"51,391.20",Qualified,open,Pipeline,2025-03-25
+2024-12-01,O000113,"103,796.25",Qualified,open,Pipeline,2024-12-23
+2024-12-01,O000114,"684,470.49",Negotiation,open,Commit,2024-12-01
+2024-12-01,O000115,"517,531.52",Proposal,open,Best Case,2025-01-06
+2024-12-01,O000116,"46,294.22",Qualified,open,Pipeline,2024-11-29
+2024-12-01,O000117,"400,127.20",Qualified,open,Pipeline,2025-01-06
+2024-12-01,O000118,"25,835.76",Negotiation,open,Commit,2025-01-11
+2024-12-01,O000119,"92,958.90",Discovery,open,Pipeline,2024-12-27
+2025-01-01,O000112,"51,391.20",Proposal,open,Best Case,2025-03-25
+2025-01-01,O000115,"517,531.52",Negotiation,open,Commit,2025-01-06
+2025-01-01,O000118,"25,835.76",Negotiation,open,Commit,2025-01-11
+2025-01-01,O000119,"92,958.90",Negotiation,open,Commit,2024-12-27
+2025-01-01,O000120,"137,997.90",Qualified,open,Pipeline,2025-01-08
+2025-01-01,O000121,"97,480",Discovery,open,Pipeline,2025-02-15
+2025-02-01,O000112,"51,391.20",Proposal,open,Best Case,2025-03-25
+2025-02-01,O000120,"137,997.90",Qualified,open,Pipeline,2025-02-04
+2025-02-01,O000121,"97,480",Proposal,open,Best Case,2025-02-15
+2025-02-01,O000122,"73,341.59",Discovery,open,Pipeline,2025-02-22
+2025-03-01,O000112,"51,391.20",Negotiation,open,Commit,2025-03-25
+2025-03-01,O000123,"30,221.10",Proposal,open,Best Case,2025-03-19
+2025-04-01,O000124,"264,340",Discovery,open,Pipeline,2025-05-22
+2025-04-01,O000125,"75,515.38",Proposal,open,Best Case,2025-04-23
+2025-05-01,O000124,"264,340",Qualified,open,Pipeline,2025-05-22
+2025-05-01,O000126,"18,701.28",Qualified,open,Pipeline,2025-06-02
+2025-05-01,O000127,"52,120",Discovery,open,Pipeline,2025-06-21
+2025-06-01,O000127,"52,120",Qualified,open,Pipeline,2025-06-21
+2025-06-01,O000128,"36,771.24",Discovery,open,Pipeline,2025-07-06
+2025-07-01,O000127,"52,120",Qualified,open,Pipeline,2025-06-21
+2025-07-01,O000128,"36,771.24",Discovery,open,Pipeline,2025-07-06
+2025-07-01,O000129,"25,920",Negotiation,open,Commit,2025-07-16
+2025-07-01,O000131,"73,035.04",Discovery,open,Pipeline,2025-10-20
+2025-07-01,O000132,"106,466.25",Qualified,open,Pipeline,2025-07-24
+2025-08-01,O000131,"73,035.04",Proposal,open,Best Case,2025-10-20
+2025-08-01,O000133,"433,145.28",Discovery,open,Pipeline,2025-08-08
+2025-09-01,O000131,"73,035.04",Negotiation,open,Commit,2025-10-20
+2025-09-01,O000134,"194,371.13",Qualified,open,Pipeline,2025-10-07
+2025-09-01,O000135,"84,091.70",Qualified,open,Pipeline,2025-09-08
+2025-09-01,O000136,"104,000.48",Discovery,open,Pipeline,2025-10-18
+2025-09-01,O000137,"62,404.62",Discovery,open,Pipeline,2025-09-11
+2025-09-01,O000138,"58,060",Discovery,open,Pipeline,2025-11-13
+2025-10-01,O000131,"73,035.04",Negotiation,open,Commit,2025-10-20
+2025-10-01,O000134,"194,371.13",Negotiation,open,Commit,2025-10-07
+2025-10-01,O000136,"104,000.48",Qualified,open,Pipeline,2025-10-18
+2025-10-01,O000138,"58,060",Qualified,open,Pipeline,2025-11-13
+2025-10-01,O000139,"151,558.36",Negotiation,open,Commit,2025-10-23
+2025-10-01,O000140,"41,860.14",Qualified,open,Pipeline,2025-10-09
+2025-10-01,O000141,"230,860",Discovery,open,Pipeline,2025-10-21
+2025-11-01,O000138,"58,060",Negotiation,open,Commit,2025-11-13
+2025-11-01,O000143,"109,990.56",Qualified,open,Pipeline,2025-11-09
+2025-11-01,O000144,"85,367.38",Qualified,open,Pipeline,2026-01-10
+2025-11-01,O000145,"317,496.52",Discovery,open,Pipeline,2025-12-25
+2025-11-01,O000146,"67,394.80",Qualified,open,Pipeline,2026-01-18
+2025-12-01,O000144,"85,367.38",Negotiation,open,Commit,2026-01-10
+2025-12-01,O000145,"317,496.52",Discovery,open,Pipeline,2025-12-25
+2025-12-01,O000146,"67,394.80",Negotiation,open,Commit,2026-01-18
+2025-12-01,O000147,"144,420.30",Negotiation,open,Commit,2026-01-14
+2025-12-01,O000148,"684,579.03",Qualified,open,Pipeline,2026-01-16
+2025-12-01,O000150,"407,640",Proposal,open,Best Case,2026-01-28
+2025-12-01,O000151,"23,768.64",Discovery,open,Pipeline,2025-12-12
+2025-12-01,O000152,"346,420",Discovery,open,Pipeline,2025-12-30
+2025-12-01,O000153,"289,257.04",Discovery,open,Pipeline,2026-03-02
+2025-12-01,O000154,"121,803.08",Discovery,open,Pipeline,2026-02-09
+2025-12-01,O000155,"578,363",Discovery,open,Pipeline,2026-01-13
+2025-12-01,O000156,"95,713.78",Discovery,open,Pipeline,2026-01-11
+2026-01-01,O000144,"85,367.38",Negotiation,open,Commit,2026-01-10
+2026-01-01,O000145,"317,496.52",Discovery,open,Pipeline,2025-12-25
+2026-01-01,O000146,"67,394.80",Negotiation,open,Commit,2026-01-18
+2026-01-01,O000147,"144,420.30",Negotiation,open,Commit,2026-01-14
+2026-01-01,O000148,"684,579.03",Proposal,open,Best Case,2026-01-16
+2026-01-01,O000150,"407,640",Negotiation,open,Commit,2026-01-28
+2026-01-01,O000152,"346,420",Discovery,open,Pipeline,2025-12-30
+2026-01-01,O000153,"289,257.04",Discovery,open,Pipeline,2026-03-02
+2026-01-01,O000154,"121,803.08",Proposal,open,Best Case,2026-02-09
+2026-01-01,O000155,"578,363",Qualified,open,Pipeline,2026-01-13
+2026-01-01,O000156,"95,713.78",Proposal,open,Best Case,2026-01-21
+2026-01-01,O000157,"78,310",Qualified,open,Pipeline,2026-02-07
+2026-01-01,O000159,"47,800",Discovery,open,Pipeline,2026-03-20
+2026-02-01,O000148,"684,579.03",Negotiation,open,Commit,2026-02-10
+2026-02-01,O000153,"289,257.04",Qualified,open,Pipeline,2026-03-02
+2026-02-01,O000154,"121,803.08",Negotiation,open,Commit,2026-02-09
+2026-02-01,O000155,"578,363",Negotiation,open,Commit,2026-02-17
+2026-02-01,O000157,"78,310",Negotiation,open,Commit,2026-02-07
+2026-02-01,O000159,"47,800",Discovery,open,Pipeline,2026-03-20
+2026-02-01,O000160,"16,381.44",Proposal,open,Best Case,2026-02-12
+2026-02-01,O000161,"79,390",Discovery,open,Pipeline,2026-03-22
+2026-03-01,O000153,"289,257.04",Proposal,open,Best Case,2026-03-02
+2026-03-01,O000159,"47,800",Discovery,open,Pipeline,2026-03-20
+2026-03-01,O000161,"79,390",Discovery,open,Pipeline,2026-03-22
+2026-03-01,O000162,"84,780",Discovery,open,Pipeline,2026-05-19
+2026-03-01,O000163,"32,047.65",Proposal,open,Best Case,2026-03-06
+2026-04-01,O000153,"289,257.04",Negotiation,open,Commit,2026-04-25
+2026-04-01,O000162,"84,780",Qualified,open,Pipeline,2026-05-19
+2026-05-01,O000162,"84,780",Negotiation,open,Commit,2026-05-19
+2026-05-01,O000165,"72,647.10",Discovery,open,Pipeline,2026-06-08
+2026-05-01,O000166,"57,570.50",Discovery,open,Pipeline,2026-06-28
+2026-06-01,O000165,"72,647.10",Discovery,open,Pipeline,2026-06-08
+2026-06-01,O000166,"57,570.50",Proposal,open,Best Case,2026-06-28
+2026-06-01,O000167,"301,000.07",Discovery,open,Pipeline,2026-08-14
+2026-06-01,O000168,"287,072.86",Discovery,open,Pipeline,2026-06-05
+2026-06-01,O000184,"129,405.64",Discovery,open,Pipeline,2026-07-03
+2026-06-08,O000165,"72,647.10",Discovery,open,Pipeline,2026-06-08
+2026-06-08,O000166,"57,570.50",Proposal,open,Best Case,2026-06-28
+2026-06-08,O000167,"301,000.07",Discovery,open,Pipeline,2026-08-14
+2026-06-08,O000168,"287,072.86",Discovery,open,Pipeline,2026-06-05
+2026-06-08,O000184,"129,405.64",Discovery,open,Pipeline,2026-07-03
+2026-06-15,O000165,"72,647.10",Discovery,open,Pipeline,2026-06-08
+2026-06-15,O000166,"57,570.50",Negotiation,open,Commit,2026-06-28
+2026-06-15,O000167,"301,000.07",Qualified,open,Pipeline,2026-08-14
+2026-06-15,O000169,"28,100.25",Discovery,open,Pipeline,2026-08-20
+2026-06-15,O000184,"129,405.64",Discovery,open,Pipeline,2026-07-03
+2026-06-22,O000165,"72,647.10",Discovery,open,Pipeline,2026-06-08
+2026-06-22,O000167,"301,000.07",Qualified,open,Pipeline,2026-08-14
+2026-06-22,O000169,"28,100.25",Discovery,open,Pipeline,2026-08-20
+2026-06-22,O000170,"356,208.82",Discovery,open,Pipeline,2026-10-28
+2026-06-22,O000171,"51,784.60",Qualified,open,Pipeline,2026-07-16
+2026-06-22,O000184,"129,405.64",Discovery,open,Pipeline,2026-07-03
+2026-06-29,O000167,"301,000.07",Qualified,open,Pipeline,2026-08-14
+2026-06-29,O000169,"28,100.25",Discovery,open,Pipeline,2026-08-20
+2026-06-29,O000170,"356,208.82",Discovery,open,Pipeline,2026-10-28
+2026-06-29,O000171,"51,784.60",Proposal,open,Best Case,2026-07-16
+2026-06-29,O000172,"23,949",Discovery,open,Pipeline,2026-08-02
+2026-06-29,O000184,"129,405.64",Discovery,open,Pipeline,2026-07-03
+2026-07-06,O000167,"301,000.07",Proposal,open,Best Case,2026-08-14
+2026-07-06,O000169,"28,100.25",Proposal,open,Best Case,2026-08-20
+2026-07-06,O000170,"356,208.82",Discovery,open,Pipeline,2026-10-28
+2026-07-06,O000171,"51,784.60",Negotiation,open,Commit,2026-07-16
+2026-07-06,O000172,"23,949",Qualified,open,Pipeline,2026-08-02
+2026-07-06,O000184,"129,405.64",Discovery,open,Pipeline,2026-08-21
+2026-07-06,O000187,"14,477.13",Discovery,open,Pipeline,2026-12-12
+2026-07-13,O000167,"301,000.07",Proposal,open,Best Case,2026-08-14
+2026-07-13,O000169,"28,100.25",Proposal,open,Best Case,2026-08-20
+2026-07-13,O000170,"356,208.82",Qualified,open,Pipeline,2026-10-28
+2026-07-13,O000172,"23,949",Qualified,open,Pipeline,2026-08-02
+2026-07-13,O000173,"302,744.80",Discovery,open,Pipeline,2026-08-23
+2026-07-13,O000184,"129,405.64",Discovery,open,Pipeline,2026-08-21
+2026-07-13,O000187,"14,477.13",Discovery,open,Pipeline,2026-12-12
+2026-07-20,O000167,"301,000.07",Proposal,open,Best Case,2026-08-14
+2026-07-20,O000169,"28,100.25",Proposal,open,Best Case,2026-08-20
+2026-07-20,O000170,"356,208.82",Qualified,open,Pipeline,2026-10-28
+2026-07-20,O000172,"23,949",Proposal,open,Best Case,2026-08-02
+2026-07-20,O000173,"302,744.80",Discovery,open,Pipeline,2026-08-23
+2026-07-20,O000184,"129,405.64",Discovery,open,Pipeline,2026-08-21
+2026-07-20,O000187,"14,477.13",Discovery,open,Pipeline,2026-12-12
+2026-07-27,O000167,"301,000.07",Negotiation,open,Commit,2026-08-14
+2026-07-27,O000169,"28,100.25",Negotiation,open,Commit,2026-08-20
+2026-07-27,O000170,"356,208.82",Qualified,open,Pipeline,2026-10-28
+2026-07-27,O000172,"23,949",Negotiation,open,Commit,2026-08-02
+2026-07-27,O000173,"302,744.80",Discovery,open,Pipeline,2026-08-23
+2026-07-27,O000184,"129,405.64",Discovery,open,Pipeline,2026-08-21
+2026-07-27,O000187,"14,477.13",Discovery,open,Pipeline,2026-12-12
+2026-08-03,O000167,"301,000.07",Negotiation,open,Commit,2026-08-14
+2026-08-03,O000169,"28,100.25",Negotiation,open,Commit,2026-08-20
+2026-08-03,O000170,"356,208.82",Qualified,open,Pipeline,2026-10-28
+2026-08-03,O000173,"302,744.80",Qualified,open,Pipeline,2026-08-23
+2026-08-03,O000174,"204,125.52",Discovery,open,Pipeline,2026-09-01
+2026-08-03,O000175,"151,480.95",Discovery,open,Pipeline,2026-08-12
+2026-08-03,O000176,"108,280",Discovery,open,Pipeline,2026-08-28
+2026-08-03,O000184,"129,405.64",Discovery,open,Pipeline,2026-08-21
+2026-08-03,O000186,"705,057.19",Discovery,open,Pipeline,2026-10-16
+2026-08-03,O000187,"14,477.13",Discovery,open,Pipeline,2026-12-12
+2026-08-10,O000169,"28,100.25",Negotiation,open,Commit,2026-08-20
+2026-08-10,O000170,"356,208.82",Qualified,open,Pipeline,2026-10-28
+2026-08-10,O000173,"302,744.80",Qualified,open,Pipeline,2026-08-23
+2026-08-10,O000174,"204,125.52",Discovery,open,Pipeline,2026-09-01
+2026-08-10,O000175,"151,480.95",Qualified,open,Pipeline,2026-08-12
+2026-08-10,O000176,"108,280",Discovery,open,Pipeline,2026-08-28
+2026-08-10,O000177,"109,080.81",Discovery,open,Pipeline,2026-10-01
+2026-08-10,O000184,"129,405.64",Discovery,open,Pipeline,2026-08-21
+2026-08-10,O000186,"705,057.19",Discovery,open,Pipeline,2026-10-16
+2026-08-10,O000187,"14,477.13",Discovery,open,Pipeline,2026-12-12
+2026-08-17,O000169,"28,100.25",Negotiation,open,Commit,2026-08-20
+2026-08-17,O000170,"356,208.82",Proposal,open,Best Case,2026-10-28
+2026-08-17,O000173,"302,744.80",Proposal,open,Best Case,2026-08-23
+2026-08-17,O000174,"204,125.52",Discovery,open,Pipeline,2026-09-01
+2026-08-17,O000176,"108,280",Qualified,open,Pipeline,2026-08-28
+2026-08-17,O000177,"109,080.81",Discovery,open,Pipeline,2026-10-01
+2026-08-17,O000178,"586,939.99",Discovery,open,Pipeline,2026-10-02
+2026-08-17,O000184,"129,405.64",Discovery,open,Pipeline,2026-08-21
+2026-08-17,O000186,"705,057.19",Discovery,open,Pipeline,2026-10-16
+2026-08-17,O000187,"14,477.13",Discovery,open,Pipeline,2026-12-12
+2026-08-24,O000169,"28,100.25",Negotiation,open,Commit,2026-08-20
+2026-08-24,O000170,"356,208.82",Proposal,open,Best Case,2026-10-28
+2026-08-24,O000173,"302,744.80",Proposal,open,Best Case,2026-08-23
+2026-08-24,O000174,"204,125.52",Discovery,open,Pipeline,2026-09-01
+2026-08-24,O000176,"108,280",Proposal,open,Best Case,2026-08-28
+2026-08-24,O000177,"109,080.81",Discovery,open,Pipeline,2026-10-01
+2026-08-24,O000178,"586,939.99",Discovery,open,Pipeline,2026-10-02
+2026-08-24,O000184,"129,405.64",Qualified,open,Pipeline,2026-10-10
+2026-08-24,O000186,"705,057.19",Discovery,open,Pipeline,2026-10-16
+2026-08-24,O000187,"14,477.13",Discovery,open,Pipeline,2026-12-12
+2026-08-31,O000170,"356,208.82",Proposal,open,Best Case,2026-10-28
+2026-08-31,O000173,"302,744.80",Proposal,open,Best Case,2026-08-23
+2026-08-31,O000174,"204,125.52",Discovery,open,Pipeline,2026-09-01
+2026-08-31,O000176,"108,280",Proposal,open,Best Case,2026-08-28
+2026-08-31,O000177,"109,080.81",Qualified,open,Pipeline,2026-10-01
+2026-08-31,O000178,"586,939.99",Qualified,open,Pipeline,2026-10-02
+2026-08-31,O000184,"129,405.64",Qualified,open,Pipeline,2026-10-10
+2026-08-31,O000186,"705,057.19",Discovery,open,Pipeline,2026-10-16
+2026-08-31,O000187,"14,477.13",Discovery,open,Pipeline,2026-12-12
+2026-09-07,O000170,"356,208.82",Proposal,open,Best Case,2026-10-28
+2026-09-07,O000177,"109,080.81",Qualified,open,Pipeline,2026-10-01
+2026-09-07,O000178,"586,939.99",Proposal,open,Best Case,2026-10-02
+2026-09-07,O000179,"59,680",Qualified,open,Pipeline,2026-10-05
+2026-09-07,O000184,"129,405.64",Qualified,open,Pipeline,2026-10-10
+2026-09-07,O000186,"705,057.19",Discovery,open,Pipeline,2026-10-16
+2026-09-07,O000187,"14,477.13",Discovery,open,Pipeline,2026-12-12
+2026-09-14,O000170,"356,208.82",Proposal,open,Best Case,2026-10-28
+2026-09-14,O000177,"109,080.81",Proposal,open,Best Case,2026-10-01
+2026-09-14,O000178,"586,939.99",Proposal,open,Best Case,2026-10-02
+2026-09-14,O000179,"59,680",Qualified,open,Pipeline,2026-10-05
+2026-09-14,O000180,"48,949.74",Discovery,open,Pipeline,2026-11-22
+2026-09-14,O000184,"129,405.64",Qualified,open,Pipeline,2026-10-10
+2026-09-14,O000186,"705,057.19",Discovery,open,Pipeline,2026-10-16
+2026-09-14,O000187,"14,477.13",Qualified,open,Pipeline,2026-12-12
+2026-09-21,O000170,"356,208.82",Negotiation,open,Commit,2026-10-28
+2026-09-21,O000177,"109,080.81",Negotiation,open,Commit,2026-10-01
+2026-09-21,O000178,"586,939.99",Negotiation,open,Commit,2026-10-02
+2026-09-21,O000179,"59,680",Proposal,open,Best Case,2026-10-05
+2026-09-21,O000180,"48,949.74",Discovery,open,Pipeline,2026-11-22
+2026-09-21,O000184,"129,405.64",Qualified,open,Pipeline,2026-10-10
+2026-09-21,O000186,"705,057.19",Discovery,open,Pipeline,2026-10-16
+2026-09-21,O000187,"14,477.13",Qualified,open,Pipeline,2026-12-12
+2026-09-28,O000170,"356,208.82",Negotiation,open,Commit,2026-10-28
+2026-09-28,O000177,"109,080.81",Negotiation,open,Commit,2026-10-01
+2026-09-28,O000179,"59,680",Negotiation,open,Commit,2026-10-05
+2026-09-28,O000180,"48,949.74",Qualified,open,Pipeline,2026-11-22
+2026-09-28,O000184,"129,405.64",Qualified,open,Pipeline,2026-10-10
+2026-09-28,O000186,"705,057.19",Discovery,open,Pipeline,2026-10-16
+2026-09-28,O000187,"14,477.13",Qualified,open,Pipeline,2026-12-12
+2026-10-05,O000170,"356,208.82",Negotiation,open,Commit,2026-10-28
+2026-10-05,O000180,"48,949.74",Qualified,open,Pipeline,2026-11-22
+2026-10-05,O000181,"314,548.07",Discovery,open,Pipeline,2026-11-05
+2026-10-05,O000184,"129,405.64",Qualified,open,Pipeline,2026-10-10
+2026-10-05,O000186,"705,057.19",Discovery,open,Pipeline,2026-10-16
+2026-10-05,O000187,"14,477.13",Qualified,open,Pipeline,2026-12-12
+2026-10-12,O000170,"356,208.82",Negotiation,open,Commit,2026-10-28
+2026-10-12,O000180,"48,949.74",Proposal,open,Best Case,2026-11-22
+2026-10-12,O000181,"314,548.07",Qualified,open,Pipeline,2026-11-05
+2026-10-12,O000182,"101,840",Discovery,open,Pipeline,2026-12-06
+2026-10-12,O000184,"129,405.64",Qualified,open,Pipeline,2026-11-28
+2026-10-12,O000186,"705,057.19",Discovery,open,Pipeline,2026-10-16
+2026-10-12,O000187,"14,477.13",Qualified,open,Pipeline,2026-12-12
+2026-10-19,O000170,"356,208.82",Negotiation,open,Commit,2026-10-28
+2026-10-19,O000180,"48,949.74",Proposal,open,Best Case,2026-11-22
+2026-10-19,O000181,"314,548.07",Qualified,open,Pipeline,2026-11-05
+2026-10-19,O000182,"101,840",Discovery,open,Pipeline,2026-12-06
+2026-10-19,O000184,"129,405.64",Qualified,open,Pipeline,2026-11-28
+2026-10-19,O000186,"705,057.19",Discovery,open,Pipeline,2026-12-27
+2026-10-19,O000187,"14,477.13",Qualified,open,Pipeline,2026-12-12
+2026-10-26,O000180,"48,949.74",Negotiation,open,Commit,2026-11-22
+2026-10-26,O000181,"314,548.07",Proposal,open,Best Case,2026-11-05
+2026-10-26,O000182,"101,840",Discovery,open,Pipeline,2026-12-06
+2026-10-26,O000184,"129,405.64",Qualified,open,Pipeline,2026-11-28
+2026-10-26,O000186,"705,057.19",Discovery,open,Pipeline,2026-12-27
+2026-10-26,O000187,"14,477.13",Qualified,open,Pipeline,2026-12-12
+2026-11-02,O000180,"48,949.74",Negotiation,open,Commit,2026-11-22
+2026-11-02,O000181,"314,548.07",Negotiation,open,Commit,2026-11-05
+2026-11-02,O000182,"101,840",Discovery,open,Pipeline,2026-12-06
+2026-11-02,O000183,"144,421.60",Discovery,open,Pipeline,2026-12-02
+2026-11-02,O000184,"129,405.64",Qualified,open,Pipeline,2026-11-28
+2026-11-02,O000185,"647,171.64",Discovery,open,Pipeline,2026-12-29
+2026-11-02,O000186,"705,057.19",Discovery,open,Pipeline,2026-12-27
+2026-11-02,O000187,"14,477.13",Qualified,open,Pipeline,2026-12-12
+2026-11-09,O000180,"48,949.74",Negotiation,open,Commit,2026-11-22
+2026-11-09,O000181,"314,548.07",Negotiation,open,Commit,2026-11-05
+2026-11-09,O000182,"101,840",Discovery,open,Pipeline,2026-12-06
+2026-11-09,O000183,"144,421.60",Discovery,open,Pipeline,2026-12-02
+2026-11-09,O000184,"129,405.64",Qualified,open,Pipeline,2026-11-28
+2026-11-09,O000185,"647,171.64",Discovery,open,Pipeline,2026-12-29
+2026-11-09,O000186,"705,057.19",Discovery,open,Pipeline,2026-12-27
+2026-11-09,O000187,"14,477.13",Qualified,open,Pipeline,2026-12-12
+2026-11-16,O000182,"101,840",Discovery,open,Pipeline,2026-12-06
+2026-11-16,O000183,"144,421.60",Qualified,open,Pipeline,2026-12-02
+2026-11-16,O000184,"129,405.64",Qualified,open,Pipeline,2026-11-28
+2026-11-16,O000185,"647,171.64",Discovery,open,Pipeline,2026-12-29
+2026-11-16,O000186,"705,057.19",Qualified,open,Pipeline,2026-12-27
+2026-11-16,O000187,"14,477.13",Qualified,open,Pipeline,2026-12-12
+2026-11-23,O000182,"101,840",Discovery,open,Pipeline,2026-12-06
+2026-11-23,O000183,"144,421.60",Qualified,open,Pipeline,2026-12-02
+2026-11-23,O000184,"129,405.64",Qualified,open,Pipeline,2026-11-28
+2026-11-23,O000185,"647,171.64",Qualified,open,Pipeline,2026-12-29
+2026-11-23,O000186,"705,057.19",Qualified,open,Pipeline,2026-12-27
+2026-11-23,O000187,"14,477.13",Qualified,open,Pipeline,2026-12-12
+2026-11-30,O000182,"101,840",Discovery,open,Pipeline,2026-12-06
+2026-11-30,O000184,"129,405.64",Proposal,open,Best Case,2027-01-17
+2026-11-30,O000185,"647,171.64",Qualified,open,Pipeline,2026-12-29
+2026-11-30,O000186,"705,057.19",Qualified,open,Pipeline,2026-12-27
+2026-11-30,O000187,"14,477.13",Negotiation,open,Commit,2027-02-08
+2026-11-30,O000188,"80,780.15",Discovery,open,Pipeline,2026-10-28
+2026-11-30,O000189,"578,440.36",Discovery,open,Pipeline,2027-02-03

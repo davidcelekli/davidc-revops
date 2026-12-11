@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-DROS-Q008",
+      "quote_sha256": "fdeb469cad18be756c112204d56e059988ccfa1c8f308094a2f1daa6edf3337c",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fenn Queirtreix",
+          "email": "fenn.queirtreix@tivale.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Odo Fibaend",
+          "email": "odo.fibaend@drosswick.example"
+        }
+      ],
+      "document_sha256": "732f8e81575f3ae0e8478be9c1673e6c115b462cd1a03148d2b6ea13958c3621",
+      "manifest_sha256": "268949874e2f09ba50b447e68329179fecd3446a440ef2ce8537af2ff5bbcdb3",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "7a2556d0f7131f64595c17d9ce1fa3c989dd6aca7b5e0ea008bc484eb3a5ac12"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fenn Queirtreix",
+      "email": "fenn.queirtreix@tivale.example",
+      "signature_text": "Fenn Queirtreix",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "732f8e81575f3ae0e8478be9c1673e6c115b462cd1a03148d2b6ea13958c3621",
+      "manifest_sha256": "268949874e2f09ba50b447e68329179fecd3446a440ef2ce8537af2ff5bbcdb3",
+      "prev_hash": "7a2556d0f7131f64595c17d9ce1fa3c989dd6aca7b5e0ea008bc484eb3a5ac12",
+      "hash": "3189fef3ac347c45d148f5891e8e7fd5ca75732b75cc819512d2a763dcb56b65"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Odo Fibaend",
+      "email": "odo.fibaend@drosswick.example",
+      "signature_text": "Odo Fibaend",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "732f8e81575f3ae0e8478be9c1673e6c115b462cd1a03148d2b6ea13958c3621",
+      "manifest_sha256": "268949874e2f09ba50b447e68329179fecd3446a440ef2ce8537af2ff5bbcdb3",
+      "prev_hash": "3189fef3ac347c45d148f5891e8e7fd5ca75732b75cc819512d2a763dcb56b65",
+      "hash": "67a20157ad79d95318cb8902f9f1f9103f75d8bfb147dfaae9a579625a4d0b80"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "732f8e81575f3ae0e8478be9c1673e6c115b462cd1a03148d2b6ea13958c3621",
+      "manifest_sha256": "268949874e2f09ba50b447e68329179fecd3446a440ef2ce8537af2ff5bbcdb3",
+      "prev_hash": "67a20157ad79d95318cb8902f9f1f9103f75d8bfb147dfaae9a579625a4d0b80",
+      "hash": "fa8bd90b800f592c804a0c56b746e6f73c0f1aa867b7aed6205346a1fcb5b394"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "dffcdb3b35cbcaf280fd4fcd4fe791be3380e6b97e8d37e289d11a658bca1c5c",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "732f8e81575f3ae0e8478be9c1673e6c115b462cd1a03148d2b6ea13958c3621",
+      "manifest_sha256": "268949874e2f09ba50b447e68329179fecd3446a440ef2ce8537af2ff5bbcdb3",
+      "prev_hash": "fa8bd90b800f592c804a0c56b746e6f73c0f1aa867b7aed6205346a1fcb5b394",
+      "hash": "e79af2099a9031f884909c0b2c45c2757d9e9e4504d5baf95ed58b51c8caefe4"
+    }
+  ]
+}

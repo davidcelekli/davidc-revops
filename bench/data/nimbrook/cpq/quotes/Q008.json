@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "26 Example Road",
+    "billing_contact": "Elin Sonan",
+    "billing_email": "ap@thurkly.example",
+    "company_number": "CN-54892",
+    "name": "Thurkly",
+    "phone": "555-0195",
+    "po_number": "PO-7964",
+    "registered_address": "68 Example Road",
+    "tax_id": "EX-TAX-548634"
+  },
+  "lines": [
+    {
+      "discount_percent": "5",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "5",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Thurkly",
+  "signatories": [
+    {
+      "email": "elin.sonan@thurkly.example",
+      "name": "Elin Sonan",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "sian.draecou@nimbrook.example",
+      "name": "Sian Draecou",
+      "role": "provider",
+      "title": "CEO"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Thurkly only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-NIMB-Q008",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Nimbrook Inc.",
+    "seller_name": "Nimbrook",
+    "use_case": "Reporting for Thurkly"
+  }
+}

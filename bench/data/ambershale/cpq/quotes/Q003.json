@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "34 Example Road",
+    "billing_contact": "Ines Belei",
+    "billing_email": "ap@reirkmere.example",
+    "company_number": "CN-28644",
+    "name": "Reirkmere",
+    "phone": "555-0150",
+    "po_number": "PO-3847",
+    "registered_address": "51 Example Road",
+    "tax_id": "EX-TAX-392465"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "45",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Reirkmere",
+  "signatories": [
+    {
+      "email": "ines.belei@reirkmere.example",
+      "name": "Ines Belei",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "lark.pustas@ambershale.example",
+      "name": "Lark Pustas",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Reirkmere only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-AMBE-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Ambershale Ltd",
+    "seller_name": "Ambershale",
+    "use_case": "Compliance for Reirkmere"
+  }
+}

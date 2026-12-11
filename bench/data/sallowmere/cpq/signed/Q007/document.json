@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Grulworks",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Calla Wylstym",
+      "email": "calla.wylstym@grulworks.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Fenn Quiaskhou",
+      "email": "fenn.quiaskhou@sallowmere.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "da633cc0c890492943af0baed5bbf6583ec34c73ab3c2b77c93c8dc7224b9d7d",
+    "document.html": "c7b12ffd721bd0c3ed40a32f55169b0b10adcefdd26e1aa4d59f274ea41f3514",
+    "document.pdf": "7d311226f8452eadcad52db787bb4f0224231737149bada8ed27a250029f5c46"
+  },
+  "replaced_characters": []
+}

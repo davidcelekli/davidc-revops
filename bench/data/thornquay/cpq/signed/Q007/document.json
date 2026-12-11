@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Bryvloft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dov Faesputh",
+      "email": "dov.faesputh@bryvloft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Fia Diabar",
+      "email": "fia.diabar@thornquay.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "85182051f1664fb3b9ba4c017d0babb124f2ebcc38a5dd66cb2bc86a7daba7e3",
+    "document.html": "497d1b1ab40735ed58ea87add99c8ff9694914a780471b75a69e267b2c180b78",
+    "document.pdf": "97421d43ce3c752d8b6e97c1739c6a4a88dacd07efc747ce8d8f7b909fb9b964"
+  },
+  "replaced_characters": []
+}

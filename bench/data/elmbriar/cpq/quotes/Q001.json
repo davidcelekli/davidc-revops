@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "3 Example Road",
+    "billing_contact": "Pia Leiceil",
+    "billing_email": "ap@juloft.example",
+    "company_number": "CN-87093",
+    "name": "Juloft Ltd",
+    "phone": "555-0131",
+    "po_number": "PO-3858",
+    "registered_address": "4 Example Road",
+    "tax_id": "EX-TAX-350756"
+  },
+  "lines": [
+    {
+      "discount_percent": "0",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "35",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Juloft Ltd",
+  "signatories": [
+    {
+      "email": "pia.leiceil@juloft.example",
+      "name": "Pia Leiceil",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "yara.taemork@elmbriar.example",
+      "name": "Yara Taemork",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Juloft Ltd only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ELMB-Q001",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Elmbriar Inc.",
+    "seller_name": "Elmbriar",
+    "use_case": "Operations for Juloft Ltd"
+  }
+}

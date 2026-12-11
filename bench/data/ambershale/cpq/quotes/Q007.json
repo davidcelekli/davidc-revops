@@ -1,0 +1,59 @@
+{
+  "currency": "EUR",
+  "customer": {
+    "billing_address": "48 Example Road",
+    "billing_contact": "Perrin Moltshiav",
+    "billing_email": "ap@quaeltgate.example",
+    "company_number": "CN-43336",
+    "name": "Quaeltgate",
+    "phone": "555-0112",
+    "po_number": "PO-7183",
+    "registered_address": "29 Example Road",
+    "tax_id": "EX-TAX-120640"
+  },
+  "lines": [
+    {
+      "discount_percent": "10",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "21",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Quaeltgate",
+  "signatories": [
+    {
+      "email": "perrin.moltshiav@quaeltgate.example",
+      "name": "Perrin Moltshiav",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "tamsin.bouthlu@ambershale.example",
+      "name": "Tamsin Bouthlu",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "AT",
+    "entities_covered": "Quaeltgate only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-AMBE-Q007",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, DE",
+    "seller_legal_name": "Ambershale Ltd",
+    "seller_name": "Ambershale",
+    "use_case": "Operations for Quaeltgate"
+  }
+}

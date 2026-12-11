@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-VANT-Q008",
+      "quote_sha256": "641f94cf83d19e4fb743c6fca0ce22555c7f117b099be45140325b1aac5de1c0",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Fia Veissdas",
+          "email": "fia.veissdas@fouqui.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Una Tyshuss",
+          "email": "una.tyshuss@vantorel.example"
+        }
+      ],
+      "document_sha256": "4b4838792cd7deefeee69aeeb2a3e798528627390d47e7e399b9fb7d2580ff9e",
+      "manifest_sha256": "938f48500ffe82422cdc825b2bd168fff3443019153743030e0e3af9c4960d08",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "f5a81d844b988150173bc986268ba5aeac8103d50a21a4638bed28c47dd8991e"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Fia Veissdas",
+      "email": "fia.veissdas@fouqui.example",
+      "signature_text": "Fia Veissdas",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "4b4838792cd7deefeee69aeeb2a3e798528627390d47e7e399b9fb7d2580ff9e",
+      "manifest_sha256": "938f48500ffe82422cdc825b2bd168fff3443019153743030e0e3af9c4960d08",
+      "prev_hash": "f5a81d844b988150173bc986268ba5aeac8103d50a21a4638bed28c47dd8991e",
+      "hash": "d2ceb93099fa0b65569f93aa3cd7aca9111eee95b7990fd68e461f7bfe5b45f1"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Una Tyshuss",
+      "email": "una.tyshuss@vantorel.example",
+      "signature_text": "Una Tyshuss",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4b4838792cd7deefeee69aeeb2a3e798528627390d47e7e399b9fb7d2580ff9e",
+      "manifest_sha256": "938f48500ffe82422cdc825b2bd168fff3443019153743030e0e3af9c4960d08",
+      "prev_hash": "d2ceb93099fa0b65569f93aa3cd7aca9111eee95b7990fd68e461f7bfe5b45f1",
+      "hash": "2578018c69c424cee97ac55c1d6bd089c1dd16bf939d78ac6ad064232e78aad2"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4b4838792cd7deefeee69aeeb2a3e798528627390d47e7e399b9fb7d2580ff9e",
+      "manifest_sha256": "938f48500ffe82422cdc825b2bd168fff3443019153743030e0e3af9c4960d08",
+      "prev_hash": "2578018c69c424cee97ac55c1d6bd089c1dd16bf939d78ac6ad064232e78aad2",
+      "hash": "2d5eb6adaff1bc0cf64da20ea1f4cd4fe40a63fccbbc1d230964e152888fe54a"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "50bb56c925c4c72ec06655097835a5907eb1e9cb07f41b25d3f7f89666e3bd9d",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "4b4838792cd7deefeee69aeeb2a3e798528627390d47e7e399b9fb7d2580ff9e",
+      "manifest_sha256": "938f48500ffe82422cdc825b2bd168fff3443019153743030e0e3af9c4960d08",
+      "prev_hash": "2d5eb6adaff1bc0cf64da20ea1f4cd4fe40a63fccbbc1d230964e152888fe54a",
+      "hash": "88e2545bd1f167ff1716bbf4a8aa94214acba5b527022097d1cdb19e6f496b86"
+    }
+  ]
+}

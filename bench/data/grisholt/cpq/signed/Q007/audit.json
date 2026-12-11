@@ -1,0 +1,81 @@
+{
+  "format": "revops-cpq/audit@1",
+  "consents": {
+    "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8": "I agree to sign this document electronically. The name I typed is my signature. I understand this is a local record kept with the document: nobody checked my identity, nothing was delivered through a signing service, and the time comes from the signer's computer, not a trusted timestamp authority."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "type": "created",
+      "quote_id": "Q-GRIS-Q007",
+      "quote_sha256": "835db8e6fde9ea0a7f9e6cf510d5f5fe5acb7dc0611705423340ce10207d3617",
+      "roster": [
+        {
+          "role": "client",
+          "kind": "signer",
+          "step": 1,
+          "name": "Yara Dunddry",
+          "email": "yara.dunddry@vynvale.example"
+        },
+        {
+          "role": "provider",
+          "kind": "signer",
+          "step": 2,
+          "name": "Fenn Broltbry",
+          "email": "fenn.broltbry@grisholt.example"
+        }
+      ],
+      "document_sha256": "80a1f58db297c905ae1c5420cf58a3ccc073f9f2ff5f839e62d33cb01b1da617",
+      "manifest_sha256": "f6051e998d515dbca9542466c602b0d10bc9b9511ee67c8faf84590fe277920b",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "hash": "4c276e9302785e97daf11327d6d54b3763a2f9c54f58e73cf7816a4393e16c67"
+    },
+    {
+      "seq": 2,
+      "type": "signed",
+      "role": "client",
+      "name": "Yara Dunddry",
+      "email": "yara.dunddry@vynvale.example",
+      "signature_text": "Yara Dunddry",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-16T10:00:00Z",
+      "document_sha256": "80a1f58db297c905ae1c5420cf58a3ccc073f9f2ff5f839e62d33cb01b1da617",
+      "manifest_sha256": "f6051e998d515dbca9542466c602b0d10bc9b9511ee67c8faf84590fe277920b",
+      "prev_hash": "4c276e9302785e97daf11327d6d54b3763a2f9c54f58e73cf7816a4393e16c67",
+      "hash": "9b60e1db198bc9f77ef3ab84f72feab5d8e7bfc994ea60d59b3152e3e0534a5a"
+    },
+    {
+      "seq": 3,
+      "type": "signed",
+      "role": "provider",
+      "name": "Fenn Broltbry",
+      "email": "fenn.broltbry@grisholt.example",
+      "signature_text": "Fenn Broltbry",
+      "consent_sha256": "647595cae5082ae115fdfb7c43dec23fcc33ee3a96a39fff133289117cea42d8",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "80a1f58db297c905ae1c5420cf58a3ccc073f9f2ff5f839e62d33cb01b1da617",
+      "manifest_sha256": "f6051e998d515dbca9542466c602b0d10bc9b9511ee67c8faf84590fe277920b",
+      "prev_hash": "9b60e1db198bc9f77ef3ab84f72feab5d8e7bfc994ea60d59b3152e3e0534a5a",
+      "hash": "de8978d1fe33f38d79f03290aeb4276962230195fee7accdcae20054b27c6422"
+    },
+    {
+      "seq": 4,
+      "type": "completed",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "80a1f58db297c905ae1c5420cf58a3ccc073f9f2ff5f839e62d33cb01b1da617",
+      "manifest_sha256": "f6051e998d515dbca9542466c602b0d10bc9b9511ee67c8faf84590fe277920b",
+      "prev_hash": "de8978d1fe33f38d79f03290aeb4276962230195fee7accdcae20054b27c6422",
+      "hash": "2f84e4f8ed241999c0d02debff35633cf1eee61ed5358f85915106d9cfbb4e39"
+    },
+    {
+      "seq": 5,
+      "type": "sealed",
+      "signed_pdf_sha256": "c263a829eae5817fc837c5e6adc83c74f9e35a125a83c95715adb0df1a7213de",
+      "at": "2026-12-17T15:30:00Z",
+      "document_sha256": "80a1f58db297c905ae1c5420cf58a3ccc073f9f2ff5f839e62d33cb01b1da617",
+      "manifest_sha256": "f6051e998d515dbca9542466c602b0d10bc9b9511ee67c8faf84590fe277920b",
+      "prev_hash": "2f84e4f8ed241999c0d02debff35633cf1eee61ed5358f85915106d9cfbb4e39",
+      "hash": "7a64b6fef6b7573221ae3ba302bb9867f45bb2db5365b54d741fed0259868949"
+    }
+  ]
+}

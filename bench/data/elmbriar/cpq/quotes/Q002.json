@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "67 Example Road",
+    "billing_contact": "Kaia Rydre",
+    "billing_email": "ap@keindgrove.example",
+    "company_number": "CN-74183",
+    "name": "Keindgrove",
+    "phone": "555-0106",
+    "po_number": "PO-6906",
+    "registered_address": "59 Example Road",
+    "tax_id": "EX-TAX-367174"
+  },
+  "lines": [
+    {
+      "discount_percent": "30",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "55",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Keindgrove",
+  "signatories": [
+    {
+      "email": "kaia.rydre@keindgrove.example",
+      "name": "Kaia Rydre",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "zara.drorngria@elmbriar.example",
+      "name": "Zara Drorngria",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "US",
+    "entities_covered": "Keindgrove only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ELMB-Q002",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Elmbriar Inc.",
+    "seller_name": "Elmbriar",
+    "use_case": "Operations for Keindgrove"
+  }
+}

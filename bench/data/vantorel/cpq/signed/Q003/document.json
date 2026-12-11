@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Kuskline Inc",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Dace Pazask",
+      "email": "dace.pazask@kuskline.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Dov Kecouth",
+      "email": "dov.kecouth@vantorel.example",
+      "title": "CEO"
+    }
+  ],
+  "files": {
+    "document.md": "eef9dac03a5e1185e4443f54117ac3d16f76a1418f13dbb2922b220bb1fe8a82",
+    "document.html": "e35faf1e31fdf30eb2310f4765f202a2d9dae3faa6dcf8e2e378aea188cd0784",
+    "document.pdf": "ca9b33e6686294947024714ed2d8307330be513cf77a96987bc4547ae1073e71"
+  },
+  "replaced_characters": []
+}

@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Stondthen",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Rhea Kixlaev",
+      "email": "rhea.kixlaev@stondthen.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Keld Greimiv",
+      "email": "keld.greimiv@grisholt.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "658642d08ab2228e8ff224549fbd0a667c52d6ae11c00a55955724adee4e5326",
+    "document.html": "e2c231332355ffc8fddf7f01b40b03e41936fd993aca0ee1e622f6854a48b834",
+    "document.pdf": "43f97070b773f63fae1a45608cf7c609a39b4a7e50e29c39a7ddb739d4174e27"
+  },
+  "replaced_characters": []
+}

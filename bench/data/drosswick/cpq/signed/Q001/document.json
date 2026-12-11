@@ -1,0 +1,40 @@
+{
+  "format": "revops-cpq/document@1",
+  "title": "Order form: Prouxcraft",
+  "template": "order_form",
+  "date": "2026-12-30",
+  "roles": [
+    {
+      "slug": "client",
+      "name": "Customer",
+      "kind": "signer",
+      "step": 1
+    },
+    {
+      "slug": "provider",
+      "name": "Provider",
+      "kind": "signer",
+      "step": 2
+    }
+  ],
+  "signatories": [
+    {
+      "role": "client",
+      "name": "Kit Noumjou",
+      "email": "kit.noumjou@prouxcraft.example",
+      "title": "CFO"
+    },
+    {
+      "role": "provider",
+      "name": "Wren Quaeskstouss",
+      "email": "wren.quaeskstouss@drosswick.example",
+      "title": "Account Executive"
+    }
+  ],
+  "files": {
+    "document.md": "729a1080d22a6d53517a5c82bf51e3a5c62480d69cfb2e8139eb4d81e0d64fc7",
+    "document.html": "9df742ea59e8fa2704fe368ae505ad96cb81c3ca984807704c65b7e27b85f446",
+    "document.pdf": "9e01e2aba92be8b358441b8805b7851a51dc988deb9e526ed8807c53a0975dcc"
+  },
+  "replaced_characters": []
+}

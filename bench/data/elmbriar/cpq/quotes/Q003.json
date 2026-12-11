@@ -1,0 +1,59 @@
+{
+  "currency": "USD",
+  "customer": {
+    "billing_address": "25 Example Road",
+    "billing_contact": "Calla Civla",
+    "billing_email": "ap@steinae.example",
+    "company_number": "CN-54339",
+    "name": "Steinae GmbH",
+    "phone": "555-0123",
+    "po_number": "PO-8445",
+    "registered_address": "74 Example Road",
+    "tax_id": "EX-TAX-337297"
+  },
+  "lines": [
+    {
+      "discount_percent": "20",
+      "quantity": "1",
+      "sku": "PLAT-CORE"
+    },
+    {
+      "quantity": "25",
+      "sku": "SEAT"
+    }
+  ],
+  "name": "Order form: Steinae GmbH",
+  "signatories": [
+    {
+      "email": "calla.civla@steinae.example",
+      "name": "Calla Civla",
+      "role": "client",
+      "title": "CFO"
+    },
+    {
+      "email": "una.duszae@elmbriar.example",
+      "name": "Una Duszae",
+      "role": "provider",
+      "title": "Account Executive"
+    }
+  ],
+  "start_on": "2026-12-30",
+  "template": "order_form",
+  "term_months": 12,
+  "values": {
+    "agreement_date": "2026-11-25",
+    "billing_frequency": "Annually in advance",
+    "data_region": "DE",
+    "entities_covered": "Steinae GmbH only",
+    "offer_expires": "2026-12-30",
+    "order_number": "Q-ELMB-Q003",
+    "payment_method": "Bank transfer",
+    "payment_terms": "Net 30",
+    "permitted_users": "Named users on this order",
+    "remittance_details": "Bank details are printed on each invoice",
+    "seller_address": "1 Example Street, US",
+    "seller_legal_name": "Elmbriar Inc.",
+    "seller_name": "Elmbriar",
+    "use_case": "Reporting for Steinae GmbH"
+  }
+}
