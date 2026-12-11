@@ -154,7 +154,8 @@ names in `forecast.csv` keep their standard spelling, because the dashboards loo
      methods the report doesn't label as biased. If the point is outside the range, say so: that
      gap is the forecast conversation. Name the deals that drive it. The simulated P10-P90 is the
      spread the historical rates imply; it is not back-tested and not in the point estimate, so don't
-     present it as a confidence interval for the quarter. When P10 is above the best-case roll-up the
+     present it as a confidence interval for the quarter. Run the backtest (below) to see how often it
+     held in past quarters. When P10 is above the best-case roll-up the
      report warns in that quarter: reps may be leaving winnable deals out of best case.
    - Call below closed won: when the rep call for the current quarter is below what has already closed
      won (team or per rep), the call is stale or wrong, and the report says so
@@ -219,6 +220,31 @@ Hand back the `pipeline-report/` folder and a summary in chat:
    finding), expected effect as a direction or range (never an invented number), owner, effort
    (S/M/L) and the measure that shows it worked. Mark stage, category and policy changes as
    decisions for the user.
+
+## Backtest: how good has the forecast been?
+
+Before leaning on one forecast method, replay it on past quarters. `scripts/backtest.py` runs the forecast as it
+stood on day 14 (the start of week 3) of each of the last N completed quarters, then scores every method against
+what that quarter actually closed. It takes the same files and config as the forecast:
+
+```bash
+python3 scripts/backtest.py --opportunities opps.csv --targets targets.csv [--stage-history ...] \
+  [--snapshots ...] [--close-date-history ...] [--forecast-calls ...] [--config config.json] \
+  --as-of YYYY-MM-DD [--quarters 4] [--checkpoint-day 14] --out backtest/
+```
+
+It writes `backtest.md`, `backtest.csv` (one row per quarter and method), `backtest_quarters.csv` and
+`backtest_summary.json`. Read it like this:
+
+- **Mean absolute error and bias per method.** Bias is forecast minus actual as a share of actual. A method that
+  leans the same way quarter after quarter is the finding, not the one that was closest once.
+- **The simulated P10-P90 band.** The forecast labels it "not back-tested"; this is the test. An honest 80% band
+  holds the actual about 8 quarters in 10. If it holds far fewer, say the band is too confident.
+- **Fewer than 3 quarters replayed** names no winner. Say it is a first look.
+- **Without snapshots** open deals keep today's amount and category, which flatters every method; the replay
+  notes say so. Recommend weekly snapshots before trusting the ranking.
+- Never tune probabilities on the quarters you then score: the backtest uses the forecast as it stood, so it
+  measures, it doesn't fit.
 
 ## Rules
 

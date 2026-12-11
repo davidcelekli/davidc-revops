@@ -2775,13 +2775,22 @@ def run():
 
     # ----- forecast -----
     calls = []
+    calls_after = calls_undated = 0
     if calls_raw:
         cd = parse_dates(calls_raw, "call_date", "forecast_calls.call_date", stats,
                          file_date_order(calls_raw, ["call_date"], "forecast_calls", stats))
         cf = parse_nums(calls_raw, "forecast", "forecast_calls.forecast", stats)
         ca = parse_nums(calls_raw, "actual", "forecast_calls.actual", stats)
         for r, d0, f0, a0 in zip(calls_raw, cd, cf, ca):
+            if a.as_of and d0 and d0 > as_of:   # a call made after an explicit as-of was not known then
+                calls_after += 1
+                continue
             q = quarter_from_label(r.get("period"), fy) if r.get("period") else (fiscal_quarter(d0, fy) if d0 else None)
+            if a.as_of and not d0 and q and q[2] >= as_of:
+                # An undated call for a quarter still open at the as-of may have been made after it (in a
+                # backtest, the quarter-end call), so it cannot stand in as what the rep said then.
+                calls_undated += 1
+                continue
             if q and f0 is not None and r.get("owner"):
                 calls.append({"owner": r["owner"], "period": q[0], "forecast": f0, "actual": a0, "call_date": d0})
             else:
@@ -3086,7 +3095,9 @@ def run():
         "config": cfg, "rows": {"opportunities": len(raw), "stage_history": len(hrows), "snapshots": len(snaps_raw),
                                 "close_date_history": len(cdh_raw), "forecast_calls": len(calls_raw), "targets": len(traw),
                                 "stage_history_after_as_of": hist_after, "snapshots_after_as_of": snaps_after,
-                                "close_date_history_after_as_of": cdh_after},
+                                "close_date_history_after_as_of": cdh_after,
+                                **({"forecast_calls_after_as_of": calls_after} if calls_after else {}),
+                                **({"forecast_calls_undated_set_aside": calls_undated} if calls_undated else {})},
         "as_of_rebuild": rebuild,
         "unmatched_columns": {k: v for k, v in stats["unmatched"].items() if v},
         "encodings": {k: v for k, v in stats["encodings"].items() if v},
@@ -3190,10 +3201,15 @@ def run():
             L.append(f"- Columns not recognised in {k.replace('_', ' ')} (ignored; rename to use): {', '.join(v)}.")
     if stats["encodings"].get("cp1252"):
         L.append("- Read as Windows-1252 text, not UTF-8: " + ", ".join(stats["encodings"]["cp1252"]) + ".")
-    if rebuild["dropped_created_after"] or rebuild["reopened_closed_after"] or hist_after or snaps_after or cdh_after:
+    if rebuild["dropped_created_after"] or rebuild["reopened_closed_after"] or hist_after or snaps_after or cdh_after \
+            or calls_after:
         L.append(f"- Rebuilt as at {as_of}: {rebuild['dropped_created_after']} deals created later left out, "
                  f"{rebuild['reopened_closed_after']} deals closed later counted as open at their stage then; "
-                 f"{hist_after + snaps_after + cdh_after} later history rows ignored.")
+                 f"{hist_after + snaps_after + cdh_after + calls_after} later history rows ignored"
+                 + (f" ({calls_after} of them forecast calls made after {as_of})" if calls_after else "") + ".")
+    if calls_undated:
+        L.append(f"- {calls_undated} forecast calls with no call date were set aside: they are for a quarter still "
+                 f"open on {as_of}, so they may have been made after it. Add call_date to use them.")
     if hist_after_close:
         L.append(f"- stage entry after the deal closed: {hist_after_close} (left out: nothing after the outcome counts "
                  "toward conversion, time in stage or paths).")

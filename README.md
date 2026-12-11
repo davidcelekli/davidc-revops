@@ -131,6 +131,12 @@ python3 skills/revops-pipeline-health-forecast/scripts/pipeline_forecast.py \
   --stage-history sample-data/pipeline_stage_history.csv \
   --forecast-calls sample-data/pipeline_forecast_calls.csv --as-of 2026-11-30 --out out/pipeline
 
+python3 skills/revops-pipeline-health-forecast/scripts/backtest.py \
+  --opportunities sample-data/pipeline_opportunities.csv --targets sample-data/pipeline_targets.csv \
+  --stage-history sample-data/pipeline_stage_history.csv --snapshots sample-data/pipeline_snapshots.csv \
+  --close-date-history sample-data/pipeline_close_date_history.csv \
+  --forecast-calls sample-data/pipeline_forecast_calls.csv --as-of 2026-11-30 --out out/pipeline-backtest
+
 python3 skills/revops-crm-data-audit/scripts/data_audit.py \
   --opportunities sample-data/crm_opportunities.csv --accounts sample-data/crm_accounts.csv \
   --contacts sample-data/crm_contacts.csv --fields sample-data/crm_fields.csv \

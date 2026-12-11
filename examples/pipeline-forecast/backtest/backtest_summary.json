@@ -1,0 +1,154 @@
+{
+ "as_of": "2026-11-30",
+ "fiscal_year_start_month": 1,
+ "checkpoint_day": 14,
+ "quarters_requested": 4,
+ "quarters_replayed": 4,
+ "methods": [
+  {
+   "method": "rep roll-up: commit",
+   "quarters": 4,
+   "mape": 0.3579,
+   "bias": -0.3579,
+   "worst": -0.4025,
+   "closest_in": 0
+  },
+  {
+   "method": "rep roll-up: best case",
+   "quarters": 4,
+   "mape": 0.1687,
+   "bias": -0.1687,
+   "worst": -0.3118,
+   "closest_in": 0
+  },
+  {
+   "method": "rep call",
+   "quarters": 4,
+   "mape": 0.0381,
+   "bias": 0.0287,
+   "worst": 0.0889,
+   "closest_in": 2
+  },
+  {
+   "method": "stage-weighted",
+   "quarters": 4,
+   "mape": 0.2299,
+   "bias": 0.2187,
+   "worst": 0.4879,
+   "closest_in": 1
+  },
+  {
+   "method": "category-weighted",
+   "quarters": 4,
+   "mape": 0.1966,
+   "bias": 0.0888,
+   "worst": 0.3466,
+   "closest_in": 0
+  },
+  {
+   "method": "historical conversion",
+   "quarters": 4,
+   "mape": 0.0961,
+   "bias": 0.0256,
+   "worst": 0.1523,
+   "closest_in": 1
+  },
+  {
+   "method": "simulated (P50)",
+   "quarters": 4,
+   "mape": 0.2278,
+   "bias": 0.2146,
+   "worst": 0.4822,
+   "closest_in": 0
+  },
+  {
+   "method": "point estimate",
+   "quarters": 4,
+   "mape": 0.1779,
+   "bias": 0.1075,
+   "worst": 0.3466,
+   "closest_in": null
+  }
+ ],
+ "simulated_band": {
+  "quarters": 4,
+  "hits": 3,
+  "rate": 0.75,
+  "low": 0.3006,
+  "high": 0.9544
+ },
+ "commit_best_case_range": {
+  "quarters": 4,
+  "hits": 0,
+  "rate": 0.0,
+  "low": 0.0,
+  "high": 0.4899
+ },
+ "quarters": [
+  {
+   "quarter": "2025-Q4",
+   "checkpoint": "2025-10-15",
+   "actual": 2271800.0,
+   "range_low": 1357500.0,
+   "range_high": 1563400.0,
+   "in_range": false,
+   "p10": 1789200.0,
+   "p90": 2673500.0,
+   "in_band": true,
+   "below_commit": false
+  },
+  {
+   "quarter": "2026-Q1",
+   "checkpoint": "2026-01-15",
+   "actual": 1516900.0,
+   "range_low": 1098000.0,
+   "range_high": 1317300.0,
+   "in_range": false,
+   "p10": 1435000.0,
+   "p90": 2204600.0,
+   "in_band": true,
+   "below_commit": false
+  },
+  {
+   "quarter": "2026-Q2",
+   "checkpoint": "2026-04-15",
+   "actual": 2291700.0,
+   "range_low": 1382000.0,
+   "range_high": 1897500.0,
+   "in_range": false,
+   "p10": 2227300.0,
+   "p90": 3327800.0,
+   "in_band": true,
+   "below_commit": false
+  },
+  {
+   "quarter": "2026-Q3",
+   "checkpoint": "2026-07-15",
+   "actual": 1728000.0,
+   "range_low": 1112800.0,
+   "range_high": 1625600.0,
+   "in_range": false,
+   "p10": 1995300.0,
+   "p90": 3145000.0,
+   "in_band": false,
+   "below_commit": false
+  }
+ ],
+ "not_replayed": [],
+ "replay_notes": [
+  "2025-Q4 at 2025-10-15: 819 later deals left out, 74 later closes reopened, 8621 later history rows ignored.",
+  "2026-Q1 at 2026-01-15: 638 later deals left out, 68 later closes reopened, 6992 later history rows ignored.",
+  "2026-Q2 at 2026-04-15: 454 later deals left out, 79 later closes reopened, 5277 later history rows ignored.",
+  "2026-Q3 at 2026-07-15: 258 later deals left out, 78 later closes reopened, 3461 later history rows ignored."
+ ],
+ "verdicts": [
+  "Closest over 4 quarters: rep call, off by 4% on average (over-forecasting by 3% on balance).",
+  "The point estimate (median of the model methods) was off by 18%: rep call beat it here. Worth asking whether it should lead the forecast call.",
+  "rep roll-up: commit leaned low by 36% on average.",
+  "rep roll-up: best case leaned low by 17% on average.",
+  "stage-weighted leaned high by 22% on average.",
+  "simulated (P50) leaned high by 21% on average.",
+  "The simulated P10-P90 band held the actual in 3 of 4 quarter(s) (an honest 80% band holds about 3.2); 95% interval 30%-95%.",
+  "The commit-to-best-case range held the actual in 0 of 4 quarter(s)."
+ ]
+}
