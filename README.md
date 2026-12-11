@@ -294,41 +294,49 @@ Last run, 11 December 2026 (Python 3, Node 24):
 | Suite | Tests | Result |
 |---|---|---|
 | revops-billing-collections | 94 | pass |
+| revops-board-deck-check | 154 | pass |
 | revops-call-notes-to-crm | 236 | pass |
-| revops-board-deck-check | 136 | pass |
-| revops-cpq (Node) | 172 | pass |
-| revops-dashboards | 363 | pass |
-| revops-crm-data-audit | 233 | pass |
-| revops-deal-desk | 205 | pass |
-| revops-stage-conversion | 130 | pass |
-| revops-contract-extract (Node) | 284 | pass |
+| revops-complete-audit | 76 | pass |
+| revops-contract-extract (Node) | 294 | pass |
+| revops-cpq (Node) | 182 | pass |
+| revops-crm-data-audit | 271 | pass |
+| revops-dashboards | 374 | pass |
+| revops-deal-desk | 238 | pass |
 | revops-icp-scoring | 122 | pass |
 | revops-lead-lifecycle | 106 | pass |
-| revops-marketing-performance | 95 | pass |
+| revops-marketing-performance | 96 | pass |
 | revops-onboarding-support | 98 | pass |
-| revops-pipeline-health-forecast | 192 | pass |
+| revops-pipeline-health-forecast | 217 | pass |
 | revops-quota-capacity | 95 | pass |
-| revops-renewals | 172 | pass |
-| revops-territories | 168 | pass |
-| **all skills** | **2,901** | **pass** |
+| revops-renewals | 207 | pass |
+| revops-stage-conversion | 130 | pass |
+| revops-territories | 179 | pass |
+| revops-win-loss | 94 | pass |
+| **all skills** | **3,263** | **pass** |
 | `tools/check_eval_data.py` (six companies) | 232 findings | 231 pass, 1 known failure (`brackenfold-ICP-model`) |
+| `tools/check_consistency.py` (same metric across skills, six companies and sample data) | 7 datasets | 0 errors; warnings are stated definition differences |
+| `bench/tests` | 266 | pass |
 | `evals/wiki/` (wiki eval set) | 91 cases, 23 mutants | 90 pass (63/64 original, 27/27 new-skill), 1 known failure (`DA-04`); 23 of 23 mutants caught |
 
 ## Benchmark
 
-`bench/` tests the first twelve skills against 50 fictional companies of different sizes, industries, eras
+`bench/` tests the first twelve skills (under their current names) against 50 fictional companies of different sizes, industries, eras
 and sales motions (product-led, sales-led and hybrid; subscription, usage, services, hardware and
 transactional; AI-native start-ups through legacy firms). Each company's CRM, GTM, billing, call and
 document history is simulated from 2022 to the as-of date, with known findings, look-alike decoys
 and messy exports planted on purpose. Each plant's expected answer is computed from the world model
-when it is planted, never by running a skill. The latest bench run (Round 2, 10 December 2026) graded the twelve skills as they were before the wiki fixes (commit `584846b`) and has not been rerun since; only its smoke tests were run on the current skills. That run grades 14,229 checks: every skill finds
-all its planted findings, flags no decoys and never crashes. LLM judges also review the written reports. The first full run scored 95.8% recall;
+when it is planted, never by running a skill. The last full bench run (Round 2, 10 December 2026) graded the twelve skills as they were before the wiki fixes
+(commit `584846b`): 14,229 checks, where every skill found all its planted findings, flagged no decoys and never
+crashed. Since then the skills have changed and two key definitions were corrected against the wiki (see "Key
+changes" in `bench/README.md`). A rerun on the 11 December skills found 14 checks that moved; both causes were fixed,
+and a three-company smoke run graded 791 of 791 checks. A new full run has not been graded, so the 14,229 figure
+describes `584846b`, not the current skills. LLM judges also review the written reports. The first full run scored 95.8% recall;
 the misses were fixed in the skills (currency prefixes, two-column PDFs, payment-terms wording,
 amendment billing and others) or, where a plant was ambiguous under a skill's documented method, in
 the bench. `bench/README.md` explains the companies, the checks and how to add more, and
-[`bench/RESULTS.md`](bench/RESULTS.md) has the full test, eval and benchmark results. The five newer skills
-(lead lifecycle, quota and capacity, billing and collections, onboarding and support, marketing performance) are
-not in the benchmark yet; their checks are their own tests and the wiki eval set below.
+[`bench/RESULTS.md`](bench/RESULTS.md) has the full test, eval and benchmark results. The seven newer skills
+(lead lifecycle, quota and capacity, billing and collections, onboarding and support, marketing performance, win/loss
+and the complete audit) are not in the benchmark yet; their checks are their own tests and the wiki eval set below.
 
 For a check you can run with no other tools, [`evals/`](evals/README.md) has the pack's first test set:
 six fictional companies with answer keys. `python3 tools/make_eval_data.py` regenerates them and

@@ -1,6 +1,6 @@
 # Test, eval and benchmark results
 
-Results for the first twelve revops skills, **as they were at commit `584846b`, before the wiki-grounded fixes and the five new skills**. The bench has not been rerun since; the fixed skills were checked with their unit tests, `evals/` and `evals/wiki/` instead. There are two rounds, and both are kept:
+Results for the first twelve revops skills, **as they were at commit `584846b`, before the wiki-grounded fixes and the five new skills**. The bench has not been fully regraded since. On 11 December 2026 a rerun on the changed skills found 14 checks that moved (12 data-audit stale-deal decoys and 2 territories capacity checks); both were classified and fixed, one in the skill and one as a key change backed by the wiki (see "Key changes" in `bench/README.md`), and a three-company smoke run then graded 791 of 791 checks. Skill names in these results are the names at the time; six were renamed on 11 December 2026 (see the root README). There are two rounds, and both are kept:
 
 - **Round 2 (10 December 2026, current):** 50 simulated companies, LLM-as-judge review of the written reports, and dataset diagnostics. This page.
 - **Round 1 (10 December 2026, as published):** 26 simulated companies, 6,909 checks. See [RESULTS-round1.md](RESULTS-round1.md).
