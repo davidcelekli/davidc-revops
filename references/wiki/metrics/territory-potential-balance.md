@@ -2,7 +2,7 @@
 type: Metric
 title: "Territory potential balance"
 description: "How far each territory's opportunity and workload differ from the team average."
-status: draft
+status: stable
 tags: [territories, segmentation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

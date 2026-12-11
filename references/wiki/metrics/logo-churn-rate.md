@@ -2,7 +2,7 @@
 type: Metric
 title: "Logo churn rate"
 description: "Share of customers at the start of a period who stopped being customers by its end, counted by account rather than by revenue."
-status: draft
+status: stable
 tags: [renewals, retention, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Segments that don't predict the deal"
 description: "Segment lines are set on an easy measure (often headcount) that doesn't match deal size or buying process, so teams, pricing and coverage are aimed at the wrong accounts."
-status: draft
+status: stable
 tags: [territories, segmentation]
 x-revops-severity: medium
 x-revops-effort: M

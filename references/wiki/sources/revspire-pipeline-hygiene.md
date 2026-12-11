@@ -2,7 +2,7 @@
 type: Source
 title: "Revspire: pipeline hygiene rules, weekly checklist and metrics"
 description: "A sales-enablement vendor's pipeline hygiene rules: push limits, commit rules and stage-age flags (updated October 2026)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.revspire.io/resources/blogs/the-complete-2026-guide-to-pipeline-hygiene-for-revenue-leaders

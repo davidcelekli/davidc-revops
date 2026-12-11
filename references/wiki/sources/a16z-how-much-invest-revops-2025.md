@@ -2,7 +2,7 @@
 type: Source
 title: "How Much Should I Invest In RevOps?"
 description: "a16z (Mark Regan, Joe Morrissey) stage-by-stage RevOps staffing cheat sheet, 2025-02-18"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://a16z.com/how-much-should-i-invest-in-revops/

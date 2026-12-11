@@ -2,7 +2,7 @@
 type: Source
 title: "What your first 100 hires will look like"
 description: "Jason Lemkin, SaaStr, updated classic post (comments from 2015)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saastr.com/what-your-first-100-hires-will-look-like

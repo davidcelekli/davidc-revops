@@ -2,7 +2,7 @@
 type: Segment
 title: "Physical product"
 description: "The company sells hardware or goods, alone or bundled with software, with shipping, stock and returns."
-status: draft
+status: stable
 tags: [segment, offering]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

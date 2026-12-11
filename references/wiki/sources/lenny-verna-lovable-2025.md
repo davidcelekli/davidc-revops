@@ -2,7 +2,7 @@
 type: Source
 title: "The new AI growth playbook for 2026 | How Lovable hit $200M ARR in one year"
 description: "Lenny's Podcast interview with Elena Verna (Lovable), 2025-12-18; transcript read from the community archive; original episode https://www.youtube.com/watch?v=6qAB6aUMIeA"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://github.com/ChatPRD/lennys-podcast-transcripts/blob/main/episodes/elena-verna-40/transcript.md

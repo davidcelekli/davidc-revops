@@ -2,7 +2,7 @@
 type: Source
 title: "The 2025 SaaS Benchmarks report: Five key takeaways"
 description: "Kyle Poyar, Growth Unhinged, 2025-11-12, 800 companies"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://kylepoyar.substack.com/p/2025-saas-benchmarks-report

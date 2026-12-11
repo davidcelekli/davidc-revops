@@ -2,7 +2,7 @@
 type: Template
 title: "Deal desk intake form and SLA"
 description: "The fields a rep fills in to request a deal desk review, the service levels by request type, and the escalation rules."
-status: draft
+status: stable
 tags: [template, deal-desk, sla]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

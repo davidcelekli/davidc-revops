@@ -2,7 +2,7 @@
 type: Role
 title: CRM administrator
 description: "What a CRM or Salesforce administrator owns, when to hire one, how the role splits at scale and how it is measured."
-status: draft
+status: stable
 tags: [role, systems]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

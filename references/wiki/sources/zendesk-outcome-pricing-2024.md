@@ -2,7 +2,7 @@
 type: Source
 title: "Zendesk outcome-based pricing announcement"
 description: "Zendesk newsroom, 2024-08-28"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.zendesk.com/newsroom/articles/zendesk-outcome-based-pricing/

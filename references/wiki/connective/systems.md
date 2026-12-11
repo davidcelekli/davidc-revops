@@ -2,7 +2,7 @@
 type: Connective Topic
 title: "Systems"
 description: "Which system is the record for which object, how the systems pass data between them, and how automations, rules and AI agents on top of them are built, changed and governed."
-status: draft
+status: stable
 tags: [connective]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

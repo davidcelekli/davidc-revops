@@ -2,7 +2,7 @@
 type: Source
 title: "The False Confidence of the LTV/CAC Ratio for Early Stage SaaS Startups"
 description: "Tomasz Tunguz, 2017-11-09"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://tomtunguz.com/challenge-of-cac-ltv/

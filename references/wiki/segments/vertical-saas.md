@@ -2,7 +2,7 @@
 type: Segment
 title: "Vertical SaaS"
 description: "Market focus axis: software built for one industry, often bundled with payments or other financial products, and priced on that industry's own unit of value."
-status: draft
+status: stable
 tags: [segment, market-focus]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

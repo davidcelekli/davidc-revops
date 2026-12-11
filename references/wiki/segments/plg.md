@@ -2,7 +2,7 @@
 type: Segment
 title: "Product-led growth (PLG)"
 description: "Users find, try and often buy the product themselves; sales, if any, follows usage."
-status: draft
+status: stable
 tags: [segment, motion]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

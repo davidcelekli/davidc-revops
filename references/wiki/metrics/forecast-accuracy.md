@@ -2,7 +2,7 @@
 type: Metric
 title: "Forecast accuracy"
 description: "How far the forecast made at a fixed point in a period was from the actual result, measured the same way every period."
-status: draft
+status: stable
 tags: [forecasting, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

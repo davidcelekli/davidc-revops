@@ -2,7 +2,7 @@
 type: Source
 title: "RevOps Co-op: 9 easy fixes for better pipeline hygiene"
 description: "A RevOps practitioner community's automations for close-date pushes and auto-closing stale deals (May 2025)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.revopscoop.com/post/crm-pipeline-hygiene-fixes

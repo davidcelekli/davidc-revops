@@ -2,7 +2,7 @@
 type: Source
 title: "Evolv Technologies: 10-K for fiscal 2025"
 description: "A public company's annual report describing revenue-recognition weaknesses from side terms and a deal-desk fix (filed March 2026)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1805385/000180538526000012/evlv-20251231.htm

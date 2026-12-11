@@ -2,7 +2,7 @@
 type: Source
 title: "Azure Consumption Commitment Benefit (Microsoft Learn)"
 description: "Microsoft marketplace customer docs, updated 2025-10-24"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://learn.microsoft.com/en-us/marketplace/azure-consumption-commitment-benefit

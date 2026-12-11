@@ -2,7 +2,7 @@
 type: Metric
 title: "Sales velocity"
 description: "Revenue a sales team closes per day, from the number of qualified deals, win rate, average deal size and sales cycle."
-status: draft
+status: stable
 tags: [pipeline, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

@@ -2,7 +2,7 @@
 type: Source
 title: "Anthropic: Benchmarking the S-1 Data"
 description: "Jamin Ball (Altimeter), Clouded Judgement, 2026-10-26"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://cloudedjudgement.substack.com/p/anthropic-benchmarking-the-s-1-data

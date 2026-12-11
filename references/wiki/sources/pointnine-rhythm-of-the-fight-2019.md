@@ -2,7 +2,7 @@
 type: Source
 title: "Point Nine: The rhythm of the fight, why a startup needs cadence"
 description: "Michael Wolfe (Point Nine advisor, Gladly) on startup operating cadence (Aug 2019)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://writing.pointnine.com/p/the-rhythm-of-the-fight-why-a-startup

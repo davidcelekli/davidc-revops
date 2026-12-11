@@ -2,7 +2,7 @@
 type: Funnel Area
 title: "Customer success"
 description: "Driving adoption and outcomes, and spotting risk and expansion early."
-status: draft
+status: stable
 tags: [funnel-area, customer-success, health-score, retention, expansion]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

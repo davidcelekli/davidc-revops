@@ -2,7 +2,7 @@
 type: Source
 title: "SaaStr: Customer success managers, hire early and no squishy goals"
 description: "Jason Lemkin on CS staffing and metrics (c. March 2013)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saastr.com/customer-success-managers-hire-early-and-no-squishy-goals-its-all-about-the-numbers/

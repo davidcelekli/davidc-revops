@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Decks built by hand"
 description: "All-hands, QBR and board decks are rebuilt each time from exports and spreadsheets instead of from a standing dashboard, so numbers drift between decks and preparation eats days."
-status: draft
+status: stable
 tags: [reporting, operations]
 x-revops-severity: medium
 x-revops-effort: M

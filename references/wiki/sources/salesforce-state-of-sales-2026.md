@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce: State of Sales, 7th edition"
 description: "A CRM vendor's survey of 4,050 sales professionals (August–September 2025)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/reports/sales/salesforce-state-of-sales-report-2026.pdf

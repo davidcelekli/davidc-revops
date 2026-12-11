@@ -2,7 +2,7 @@
 type: Source
 title: "Kellblog: how to make and use a sales bookings productivity and quota capacity model"
 description: "A former software chief executive on building the sales plan from rep productivity, ramp and turnover, then uplifting it into quota (February 2020)."
-status: draft
+status: stable
 tags: [source, planning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.kellblog.com/how-to-make-and-use-a-proper-sales-bookings-productivity-and-quota-capacity-model/

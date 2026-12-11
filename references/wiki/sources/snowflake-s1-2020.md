@@ -2,7 +2,7 @@
 type: Source
 title: "Snowflake S-1 (2020)"
 description: "Snowflake's 2020 IPO filing: a consumption-priced business tracking customers above $1 million of trailing revenue."
-status: draft
+status: stable
 tags: [source, territories]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1640147/000162828020013010/snowflakes-1.htm

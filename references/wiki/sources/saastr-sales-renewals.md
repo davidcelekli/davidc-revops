@@ -2,7 +2,7 @@
 type: Source
 title: "SaaStr: Should I have my sales team handle renewals?"
 description: "Jason Lemkin answers a reader under $10M ARR on renewal ownership (undated)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saastr.com/dear-saastr-should-i-have-my-sales-team-handle-renewals

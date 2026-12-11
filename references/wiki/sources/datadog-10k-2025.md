@@ -2,7 +2,7 @@
 type: Source
 title: "Datadog, Inc. Form 10-K (year ended Dec 31, 2025)"
 description: "Datadog annual report, FY2025 (period end 2025-12-31)"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1561550/000162828026008819/ddog-20251231.htm

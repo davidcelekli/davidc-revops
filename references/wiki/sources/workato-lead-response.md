@@ -2,7 +2,7 @@
 type: Source
 title: "Workato: B2B lead response times across 114 companies"
 description: "An automation vendor's test of how fast B2B companies answer inbound leads (published 2026; data probably about 2020)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://workato.com/the-connector/lead-response-time-study

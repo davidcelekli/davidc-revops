@@ -2,7 +2,7 @@
 type: Source
 title: "MGI Research: revenue leakage"
 description: "An analyst firm's research note on revenue lost between quote, contract and billing (December 2025)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://mgiresearch.com/research/revenue-leakage/

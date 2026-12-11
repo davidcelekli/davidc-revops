@@ -2,7 +2,7 @@
 type: Case Study
 title: "Operator case: a deal desk with a separate custom-product desk"
 description: "How a B2B software company reviewed non-standard deals in two desks, and moved a deal only when every desk had approved it."
-status: draft
+status: stable
 tags: [case, operator, deal-desk, cpq]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

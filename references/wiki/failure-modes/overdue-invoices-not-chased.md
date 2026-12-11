@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Overdue invoices not chased"
 description: "First invoices go out late and overdue balances sit with no owner, so cash arrives weeks after it should."
-status: draft
+status: stable
 tags: [billing, collections]
 x-revops-severity: medium
 x-revops-effort: S

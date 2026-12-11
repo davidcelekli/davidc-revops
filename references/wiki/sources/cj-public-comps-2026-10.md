@@ -2,7 +2,7 @@
 type: Source
 title: "Clouded Judgement 10.30.26 – Dispelling the Myths of the Anthropic S-1"
 description: "Jamin Ball, Clouded Judgement weekly, 2026-10-30"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://cloudedjudgement.substack.com/p/clouded-judgement-103026-dispelling

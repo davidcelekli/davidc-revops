@@ -2,7 +2,7 @@
 type: Source
 title: "HubSpot Knowledge Base: organise your workflows"
 description: "A CRM vendor's tools for finding failing and unused automations (live page)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://knowledge.hubspot.com/workflows/organize-your-workflows

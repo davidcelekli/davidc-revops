@@ -2,7 +2,7 @@
 type: Source
 title: "SaaStr: Don't overdiscount when things get harder"
 description: "Jason Lemkin on discounting and a SaaStr sponsor terms test (undated)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saastr.com/dont-overdiscount-when-things-get-harder-it-only-makes-things-worse

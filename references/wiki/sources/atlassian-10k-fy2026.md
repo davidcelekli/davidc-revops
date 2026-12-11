@@ -2,7 +2,7 @@
 type: Source
 title: "Atlassian Corp Form 10-K for FY2026"
 description: "Atlassian annual report for year ended June 30, 2026, filed Aug 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1650372/000165037226000036/team-20260630.htm

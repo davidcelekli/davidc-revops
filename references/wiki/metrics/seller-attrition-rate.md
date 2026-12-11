@@ -2,7 +2,7 @@
 type: Metric
 title: "Seller attrition rate"
 description: "The share of sellers in a role who leave in a year, voluntarily or not."
-status: draft
+status: stable
 tags: [planning, sales, sdr]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

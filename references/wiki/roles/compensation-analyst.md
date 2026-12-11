@@ -2,7 +2,7 @@
 type: Role
 title: Compensation analyst
 description: "What a sales compensation or commissions analyst does, where the role sits, when to hire one and how it is measured."
-status: draft
+status: stable
 tags: [role, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

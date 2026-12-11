@@ -2,7 +2,7 @@
 type: Source
 title: "The State of Go-to-Market in 2025"
 description: "ICONIQ Growth report page, 2025"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.iconiq.com/growth/reports/state-of-go-to-market-2025

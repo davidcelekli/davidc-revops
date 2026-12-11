@@ -2,7 +2,7 @@
 type: Source
 title: "Confluent Q3 2025 earnings call transcript"
 description: "Motley Fool transcript of Confluent Q3 2025 call, 27 Oct 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.fool.com/earnings/call-transcripts/2025/10/28/confluent-cflt-q3-2025-earnings-call-transcript

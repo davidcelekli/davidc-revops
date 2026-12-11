@@ -2,7 +2,7 @@
 type: Source
 title: "The Payoff from Investing in Pricing Capabilities"
 description: "Baker, Marn and Zawada (McKinsey), IndustryWeek, 2 September 2010"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.industryweek.com/finance/software-systems/article/21938916/the-payoff-from-investing-in-pricing-capabilities

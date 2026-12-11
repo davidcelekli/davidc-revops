@@ -2,7 +2,7 @@
 type: Source
 title: "2026 SaaS benchmarks takeaways"
 description: "Aleph blog summarising Benchmarkit 2026 SaaS and AI Metrics report (2025 data, 342 companies)"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.getaleph.com/blog/2026-saas-benchmarks-takeaways

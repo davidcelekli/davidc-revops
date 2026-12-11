@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce blog: the Challenger sales model"
 description: "A vendor summary of CEB's research on rep profiles behind The Challenger Sale (March 2017)."
-status: draft
+status: stable
 tags: [source, pipeline, methodology]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.salesforce.com/ca/blog/challenger-sales-model/

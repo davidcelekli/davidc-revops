@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce Help: sample opportunity management validation rules"
 description: "Salesforce's example validation rules for opportunities, such as no past close dates and fields required at later stages (undated)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://help.salesforce.com/s/articleView?id=platform.fields_useful_validation_formulas_oppty_mgmt.htm&type=5

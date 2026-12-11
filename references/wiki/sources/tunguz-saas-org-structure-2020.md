@@ -2,7 +2,7 @@
 type: Source
 title: "The structure of a typical SaaS startup"
 description: "Tomasz Tunguz (Redpoint) on 2020 Redpoint GTM survey headcount and titles by ARR, 2020-06-21"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://tomtunguz.com/structure-typical-saas-startup/

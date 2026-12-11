@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce Ben: launch renewal opportunities with Salesforce Flow"
 description: "A Salesforce practitioner site's guide to creating renewal opportunities automatically at closed won (2023)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.salesforceben.com/launch-renewal-opportunities-with-salesforce-flow/

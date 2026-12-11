@@ -2,7 +2,7 @@
 type: Source
 title: "Clay: How we built our GTM engineering function"
 description: "Everett Berry on Clay's internal and forward-deployed GTM engineers (April 2026)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://clay.com/blog/how-we-built-gtm-engineering-function

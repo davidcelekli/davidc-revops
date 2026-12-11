@@ -2,7 +2,7 @@
 type: Source
 title: "RevOps in 2025: here's what we learned from 180 global leaders"
 description: "Revenue Wizards newsletter (Growth Track) by Haris Odobasic and Zhenya Bankouski, survey fielded Sep-Nov 2024, published 2025-02-03"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://newsletter.revenuewizards.com/p/revops-in-2025-heres-what-we-learned

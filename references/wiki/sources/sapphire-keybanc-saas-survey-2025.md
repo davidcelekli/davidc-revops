@@ -2,7 +2,7 @@
 type: Source
 title: "2025 KeyBanc Capital Markets & Sapphire Ventures SaaS Survey"
 description: "Sapphire Ventures landing page summarising 2025 private SaaS survey"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://info.sapphireventures.com/2025-keybanc-capital-markets-sapphire-ventures-saas-survey

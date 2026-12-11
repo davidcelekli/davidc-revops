@@ -2,7 +2,7 @@
 type: Metric
 title: "Forecast category conversion"
 description: "For each forecast category (commit, best case, pipeline), the share of its value at a fixed point in the period that closed won in the period."
-status: draft
+status: stable
 tags: [forecasting, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

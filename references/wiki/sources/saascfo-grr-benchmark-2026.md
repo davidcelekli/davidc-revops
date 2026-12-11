@@ -2,7 +2,7 @@
 type: Source
 title: "The SaaS CFO: The new GRR median is 84%"
 description: "Ben Murray (SaaS CFO, CPA) reads the 2026 Benchmarkit report on gross revenue retention (June 2026, updated Sept 2026)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.thesaascfo.com/saas-grr-benchmark-2026/

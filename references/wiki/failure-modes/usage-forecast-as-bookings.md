@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Usage revenue forecast like bookings"
 description: "A usage-priced business forecasts revenue from signed deals and pipeline alone, so consumption shortfalls and overages surprise it."
-status: draft
+status: stable
 tags: [forecasting, usage-based]
 x-revops-severity: high
 x-revops-effort: M

@@ -2,7 +2,7 @@
 type: Source
 title: "Forrester debuts next-generation B2B Revenue Waterfall"
 description: "Forrester press release, 4 May 2021, launching the B2B Revenue Waterfall built around buying groups."
-status: draft
+status: stable
 tags: [source, lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.forrester.com/press-newsroom/forrester-debuts-next-generation-b2b-revenue-waterfall-to-help-firms-accelerate-revenue-growth/

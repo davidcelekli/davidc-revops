@@ -2,7 +2,7 @@
 type: Source
 title: "Weflow: how to measure sales pipeline health"
 description: "A sales-software vendor's stale-deal rule: time in stage plus days without activity, then escalation (October 2026)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.weflow.ai/blog/sales-pipeline-health

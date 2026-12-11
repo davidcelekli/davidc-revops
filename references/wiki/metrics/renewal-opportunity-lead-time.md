@@ -2,7 +2,7 @@
 type: Metric
 title: "Renewal opportunity lead time"
 description: "Days between a renewal opportunity being created (or first worked) and the end of the contract term it renews."
-status: draft
+status: stable
 tags: [pipeline, renewals]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

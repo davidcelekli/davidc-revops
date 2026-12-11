@@ -2,7 +2,7 @@
 type: Source
 title: "Alexander Group: get sales quotas right"
 description: "A sales-consultancy's quota checklist from a survey of more than 170 companies (undated, about 2015)."
-status: draft
+status: stable
 tags: [source, planning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.alexandergroup.com/insights/get-sales-quotas-right

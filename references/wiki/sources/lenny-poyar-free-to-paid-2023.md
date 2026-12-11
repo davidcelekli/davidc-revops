@@ -2,7 +2,7 @@
 type: Source
 title: "What is a good free-to-paid conversion rate?"
 description: "Survey of over 1,000 products on free-to-paid and trial conversion (August 2023)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.lennysnewsletter.com/p/what-is-a-good-free-to-paid-conversion

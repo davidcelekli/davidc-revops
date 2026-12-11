@@ -2,7 +2,7 @@
 type: Funnel Area
 title: "Product delivery, onboarding and implementation"
 description: "Getting a new customer live and to first value: the sales-to-CSM handoff, the kickoff and success plan, the onboarding team, time to onboard and time to first value, and the handoff into ongoing customer success."
-status: draft
+status: stable
 tags: [funnel-area, onboarding, implementation, customer-success, handoff]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

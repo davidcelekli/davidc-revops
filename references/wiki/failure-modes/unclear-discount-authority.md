@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Unclear discount authority"
 description: "Nobody can say in writing who may approve which discount or term, or the CRM doesn't enforce it, so discounts are set by whoever answers first and drift deeper at quarter end."
-status: draft
+status: stable
 tags: [deal-desk, pricing, approvals]
 x-revops-severity: high
 x-revops-effort: M

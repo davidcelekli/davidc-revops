@@ -2,7 +2,7 @@
 type: Source
 title: "Fin AI agent homepage"
 description: "Intercom Fin product page, references June 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://fin.ai/

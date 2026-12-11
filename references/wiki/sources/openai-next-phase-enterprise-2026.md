@@ -2,7 +2,7 @@
 type: Source
 title: "The next phase of enterprise AI"
 description: "OpenAI note from CRO Denise Dresser, 8 Apr 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://openai.com/index/next-phase-of-enterprise-ai

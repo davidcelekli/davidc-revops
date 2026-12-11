@@ -2,7 +2,7 @@
 type: Source
 title: "Changes in medical errors after implementation of a handoff program"
 description: "Starmer et al. (I-PASS Study Group), New England Journal of Medicine, November 2014"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://europepmc.org/article/MED/25372088

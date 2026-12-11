@@ -2,7 +2,7 @@
 type: Role
 title: Analytics engineer
 description: "What an analytics or GTM data engineer does for RevOps: warehouse models, metric definitions and data foundations. Thin evidence."
-status: draft
+status: stable
 tags: [role, analytics, data]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

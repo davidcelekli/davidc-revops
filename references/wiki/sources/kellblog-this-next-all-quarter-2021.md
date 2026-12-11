@@ -2,7 +2,7 @@
 type: Source
 title: "Kellblog: Using this/next/all-quarter analysis to understand your pipeline"
 description: "Dave Kellogg on reading three pipeline views together (Apr 2021)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.kellblog.com/using-this-next-all-quarter-analysis-to-understand-your-pipeline/

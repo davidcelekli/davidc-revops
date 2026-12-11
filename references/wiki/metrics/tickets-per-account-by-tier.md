@@ -2,7 +2,7 @@
 type: Metric
 title: "Tickets per account by tier"
 description: "Support tickets per account in each customer tier, read next to each tier's share of clients and revenue."
-status: draft
+status: stable
 tags: [customer-support, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

@@ -2,7 +2,7 @@
 type: Template
 title: "Revenue metrics in SQL"
 description: "ANSI SQL for ARR, the net new ARR bridge, GRR, NRR, logo churn, win rate, pipeline coverage, sales cycle, CAC payback and magic number, against a simple generic warehouse schema."
-status: draft
+status: stable
 tags: [template, metrics, sql, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

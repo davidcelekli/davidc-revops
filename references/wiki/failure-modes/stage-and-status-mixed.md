@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Stage and status mixed up"
 description: "One field tries to say both how far a lead has come and what a rep is doing with it, so leads get stuck or lose their history."
-status: draft
+status: stable
 tags: [lead-lifecycle]
 x-revops-severity: medium
 x-revops-effort: M

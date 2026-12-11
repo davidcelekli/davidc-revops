@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Quotas set top-down without a capacity check"
 description: "The revenue target is divided among sellers as quota without checking it against ramped capacity, pipeline and attainment history."
-status: draft
+status: stable
 tags: [planning, quotas, sales]
 x-revops-severity: high
 x-revops-effort: M

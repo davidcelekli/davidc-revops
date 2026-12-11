@@ -2,7 +2,7 @@
 type: Metric
 title: "Lead stage conversion rate"
 description: "Share of leads in one lifecycle stage that reach the next, measured by cohort."
-status: draft
+status: stable
 tags: [lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

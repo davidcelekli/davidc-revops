@@ -2,7 +2,7 @@
 type: Template
 title: "Month-end lookback and QBR agenda"
 description: "Fill-in agendas for the monthly lookback and the internal quarterly business review, with sales and customer success versions."
-status: draft
+status: stable
 tags: [template, cadence, qbr]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

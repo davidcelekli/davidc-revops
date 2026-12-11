@@ -2,7 +2,7 @@
 type: Segment
 title: "Simple deals"
 description: "Deal complexity axis: purchases one person can decide, on standard terms, with no formal technical, security or procurement review."
-status: draft
+status: stable
 tags: [segment, complexity]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

@@ -2,7 +2,7 @@
 type: Source
 title: "NAASE: Sales Engineering Signals 2025"
 description: "A small practitioner survey of sales engineers on AE-to-SE ratios, measures and role scope (February 2026)."
-status: draft
+status: stable
 tags: [source, planning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://files.sales-engineering.org/hubfs/NAASE_reports/naase_2025_report_10.pdf

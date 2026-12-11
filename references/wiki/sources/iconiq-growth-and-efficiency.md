@@ -2,7 +2,7 @@
 type: Source
 title: "Growth and Efficiency (State of Software 2025 insight)"
 description: "ICONIQ Growth insight page on SaaS efficiency metrics, 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.iconiq.com/growth/insights/growth-and-efficiency

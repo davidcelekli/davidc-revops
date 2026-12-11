@@ -2,7 +2,7 @@
 type: Source
 title: "Larkin: the cost of high-powered incentives, employee gaming in enterprise software sales"
 description: "Journal of Labor Economics study of how an accelerating commission plan led reps to time deals and cut prices (2014)."
-status: draft
+status: stable
 tags: [source, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://econpapers.repec.org/RePEc:ucp:jlabec:doi:10.1086/673371

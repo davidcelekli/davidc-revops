@@ -2,7 +2,7 @@
 type: Source
 title: "CaptivateIQ: sales commission clawbacks"
 description: "A commission-software vendor on clawback triggers and windows, with shares from its own customers (May 2025)."
-status: draft
+status: stable
 tags: [source, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.captivateiq.com/blog/sales-commission-clawbacks

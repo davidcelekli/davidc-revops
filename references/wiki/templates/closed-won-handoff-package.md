@@ -2,7 +2,7 @@
 type: Template
 title: "Closed-won handoff package"
 description: "The fields and documents that travel from sales to onboarding and customer success, and to billing and finance, when a deal closes."
-status: draft
+status: stable
 tags: [template, handoff, closed-won]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

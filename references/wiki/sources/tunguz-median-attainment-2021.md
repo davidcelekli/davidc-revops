@@ -2,7 +2,7 @@
 type: Source
 title: "Tomasz Tunguz: Sales planning using median, not mean"
 description: "VC Tomasz Tunguz on planning bookings from median quota attainment (Feb 2021)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://tomtunguz.com/sales_planning_using_median_not_mean/

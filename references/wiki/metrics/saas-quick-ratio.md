@@ -2,7 +2,7 @@
 type: Metric
 title: "SaaS quick ratio"
 description: "Recurring revenue gained (new plus expansion) divided by recurring revenue lost (churn plus contraction) in a period."
-status: draft
+status: stable
 tags: [growth, retention, board]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

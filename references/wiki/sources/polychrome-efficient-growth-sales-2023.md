@@ -2,7 +2,7 @@
 type: Source
 title: "Polychrome Capital: Efficient growth deep dive, sales"
 description: "Matt Althauser (Polychrome Capital) on sales efficiency and hiring (Sept 2023)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://polychromecapital.substack.com/p/efficient-growth-deep-dive-sales

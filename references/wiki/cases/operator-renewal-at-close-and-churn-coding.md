@@ -2,7 +2,7 @@
 type: Case Study
 title: "Operator case: renewal opportunities created at close, with churn coded avoidable or unavoidable"
 description: "A renewal practice in which every won deal creates its renewal, work starts 120 days out, and every loss gets a coded reason."
-status: draft
+status: stable
 tags: [case, operator, renewals, data-model]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

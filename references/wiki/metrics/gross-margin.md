@@ -2,7 +2,7 @@
 type: Metric
 title: "Gross margin"
 description: "Revenue minus cost of goods sold, as a share of revenue."
-status: draft
+status: stable
 tags: [finance, board, ai]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

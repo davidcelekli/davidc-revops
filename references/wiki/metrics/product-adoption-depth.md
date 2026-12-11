@@ -2,7 +2,7 @@
 type: Metric
 title: "Product adoption depth"
 description: "How much of what a customer bought, or could use, they actually use: share of licences active, products or modules in use, use cases live, or integrations connected."
-status: draft
+status: stable
 tags: [customer-success, adoption, health-score]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

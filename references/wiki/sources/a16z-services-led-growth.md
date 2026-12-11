@@ -2,7 +2,7 @@
 type: Source
 title: "Trading Margin for Moat: Why the Forward Deployed Engineer Is the Hottest Job in Startups"
 description: "a16z, Joe Schmidt, Jun 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://a16z.com/services-led-growth/

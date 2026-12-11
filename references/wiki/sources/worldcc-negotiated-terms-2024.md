@@ -2,7 +2,7 @@
 type: Source
 title: "World Commerce & Contracting: most negotiated terms 2024"
 description: "A contracting association's survey of 937 organisations on the most negotiated and disputed contract terms (2024)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.worldcc.com/static/b79aea6b-1803-405f-8e132261a2c8edcb/Most-Negotiated-Terms-2024.pdf

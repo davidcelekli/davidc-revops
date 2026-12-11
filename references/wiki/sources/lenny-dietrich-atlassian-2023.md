@@ -2,7 +2,7 @@
 type: Source
 title: "How to achieve hypergrowth in your business and career | Carilu Dietrich (Atlassian)"
 description: "Lenny's Podcast interview with Carilu Dietrich, former head of marketing at Atlassian, 2023-04-30; transcript read from the community archive; original episode https://www.youtube.com/watch?v=Pm7QSWDIEUc"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://github.com/ChatPRD/lennys-podcast-transcripts/blob/main/episodes/carilu-dietrich/transcript.md

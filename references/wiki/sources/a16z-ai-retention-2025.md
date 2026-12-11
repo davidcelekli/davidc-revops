@@ -2,7 +2,7 @@
 type: Source
 title: "a16z: AI retention benchmarks"
 description: "A venture firm's analysis of revenue retention curves for AI companies."
-status: draft
+status: stable
 tags: [source, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://a16z.com/ai-retention-benchmarks/

@@ -2,7 +2,7 @@
 type: Source
 title: "Sales Efficiency Benchmarks for SaaS Startups"
 description: "Tomasz Tunguz, 2013-10-10"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://tomtunguz.com/magic-numbers/

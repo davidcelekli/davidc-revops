@@ -2,7 +2,7 @@
 type: Source
 title: "The Revenue Operations Maturity Index"
 description: "Forrester Consulting study commissioned by Salesforce, survey of 927 decision-makers, March 2021, published July 2021"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.salesforce.com/en-us/wp-content/uploads/sites/4/forrester-revenue-operations-report.pdf

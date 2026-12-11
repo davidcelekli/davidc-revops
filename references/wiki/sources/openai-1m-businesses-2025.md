@@ -2,7 +2,7 @@
 type: Source
 title: "1 million businesses putting AI to work"
 description: "OpenAI blog, 5 Nov 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://openai.com/index/1-million-businesses-putting-ai-to-work/

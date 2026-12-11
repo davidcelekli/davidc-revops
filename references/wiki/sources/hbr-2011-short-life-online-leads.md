@@ -2,7 +2,7 @@
 type: Source
 title: "The Short Life of Online Sales Leads"
 description: "Oldroyd, McElheran and Elkington, Harvard Business Review, March 2011: how fast companies respond to web leads and how much it matters."
-status: draft
+status: stable
 tags: [source, lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://hbr.org/2011/03/the-short-life-of-online-sales-leads

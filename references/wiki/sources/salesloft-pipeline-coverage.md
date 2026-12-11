@@ -2,7 +2,7 @@
 type: Source
 title: "Salesloft: pipeline coverage ratio"
 description: "A sales-software vendor's guide to pipeline coverage targets (June 2026)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.salesloft.com/resources/blog/pipeline-coverage-ratio

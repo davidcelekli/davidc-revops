@@ -2,7 +2,7 @@
 type: Source
 title: "Alexander Group: five best sales quota practices"
 description: "A sales consultancy's quota-setting practices, citing its sales compensation trends survey (about 2015)."
-status: draft
+status: stable
 tags: [source, planning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.alexandergroup.com/insights/five-best-sales-quotas-practices/

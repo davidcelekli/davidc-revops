@@ -2,7 +2,7 @@
 type: Source
 title: "An experiment in graphical perception"
 description: "Cleveland and McGill (AT&T Bell Laboratories), International Journal of Man-Machine Studies 25, 1986"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://vis.arc.vt.edu/%7Enpolys/projects/safas/science.pdf

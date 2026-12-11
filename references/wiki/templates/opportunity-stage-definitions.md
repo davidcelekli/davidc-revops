@@ -2,7 +2,7 @@
 type: Template
 title: "Opportunity stage definitions"
 description: "Fill-in stage tables for new business, expansion and renewal opportunities: buyer milestone, entry and exit criteria, required fields, forecast category and probability."
-status: draft
+status: stable
 tags: [template, pipeline, stages]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

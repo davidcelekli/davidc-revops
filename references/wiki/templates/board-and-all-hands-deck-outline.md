@@ -2,7 +2,7 @@
 type: Template
 title: "Board deck outline and all-hands revenue slide set"
 description: "A fill-in skeleton for the revenue section of a board deck and an all-hands deck, each slide tied to a dashboard and a metric definition."
-status: draft
+status: stable
 tags: [template, reporting, board]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

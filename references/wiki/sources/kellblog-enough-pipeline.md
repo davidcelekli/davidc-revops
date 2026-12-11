@@ -2,7 +2,7 @@
 type: Source
 title: "Kellblog: do we have enough pipeline?"
 description: "A former software chief executive on open opportunities per rep, with rough ranges by segment (November 2019)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.kellblog.com/do-we-have-enough-pipeline-the-one-simple-metric-many-folks-forget/

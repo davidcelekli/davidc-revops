@@ -2,7 +2,7 @@
 type: Case Study
 title: "Operator case: tiering support by customer value, with a health score checked against churn"
 description: "How a B2B software company found its smallest customers filed most tickets, moved them to self-serve, and spent the freed time on its largest customers."
-status: draft
+status: stable
 tags: [case, operator, customer-support, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

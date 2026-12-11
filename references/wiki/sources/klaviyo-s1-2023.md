@@ -2,7 +2,7 @@
 type: Source
 title: "Klaviyo: Form S-1"
 description: "An IPO filing with an ARR-by-cohort chart and NRR definition."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1835830/000162828023030618/klaviyoincs-1.htm

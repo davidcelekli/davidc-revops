@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Stale playbooks and battlecards"
 description: "Rules of engagement, SOPs, playbooks and battlecards were never written, or have no owner, review date or refresh trigger, so they drift from current processes, prices and competitors, and reps stop using them."
-status: draft
+status: stable
 tags: [enablement, sales]
 x-revops-severity: medium
 x-revops-effort: M

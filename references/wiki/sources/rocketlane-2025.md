@@ -2,7 +2,7 @@
 type: Source
 title: "Top 5 trends from The 2025 State of Customer Onboarding Report"
 description: "Rocketlane blog (dated 24 Nov 2026 on page) on its 2025 survey of 950+ onboarding leaders and practitioners"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.rocketlane.com/blogs/the-state-of-customer-onboarding-2025

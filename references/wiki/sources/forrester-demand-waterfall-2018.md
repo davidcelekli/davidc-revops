@@ -2,7 +2,7 @@
 type: Source
 title: "The Demand Waterfall: what sales operations needs to know"
 description: "Forrester (formerly SiriusDecisions) blog by Steve Silver, May 2018, on the history and use of the Demand Waterfall."
-status: draft
+status: stable
 tags: [source, lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.forrester.com/blogs/demand-unit-waterfall-what-sales-operations-needs-to-know/

@@ -2,7 +2,7 @@
 type: Segment
 title: "Seat subscription"
 description: "Recurring fees priced per user or seat over a contract term."
-status: draft
+status: stable
 tags: [segment, model]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

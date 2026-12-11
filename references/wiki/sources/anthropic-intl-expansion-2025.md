@@ -2,7 +2,7 @@
 type: Source
 title: "Anthropic expands global leadership in enterprise AI, naming Chris Ciauri as Managing Director of International"
 description: "Anthropic newsroom, 2025-09-26"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.anthropic.com/news/anthropic-expands-global-leadership-in-enterprise-ai-naming-chris-ciauri-as-managing-director-of

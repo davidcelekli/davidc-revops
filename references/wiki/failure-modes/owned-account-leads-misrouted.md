@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Leads at owned accounts misrouted"
 description: "Leads from customers or accounts with an owner go into the new-business queue instead of to the account executive or CSM who should have them."
-status: draft
+status: stable
 tags: [lead-lifecycle]
 x-revops-severity: medium
 x-revops-effort: S

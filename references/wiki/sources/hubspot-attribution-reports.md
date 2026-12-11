@@ -2,7 +2,7 @@
 type: Source
 title: "HubSpot: Create attribution reports"
 description: "CRM vendor documentation for marketing attribution reports."
-status: draft
+status: stable
 tags: [source, lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://knowledge.hubspot.com/reports/create-attribution-reports

@@ -2,7 +2,7 @@
 type: Source
 title: "Match your sales force structure to your business life cycle"
 description: "Zoltners, Sinha and Lorimer in Harvard Business Review (July–August 2006) on how sales structure should change from launch to maturity."
-status: draft
+status: stable
 tags: [source, territories]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://store.hbr.org/product/match-your-sales-force-structure-to-your-business-life-cycle/R0607F

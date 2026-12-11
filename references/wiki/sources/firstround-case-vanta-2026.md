@@ -2,7 +2,7 @@
 type: Source
 title: "Why 90% of CROs will fall behind in the next 2 years | Stevie Case (CRO, Vanta)"
 description: "First Round Review In Depth podcast transcript with Vanta CRO Stevie Case, 2026-02-19"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://review.firstround.com/executive-function-stevie-case-cro-vanta/

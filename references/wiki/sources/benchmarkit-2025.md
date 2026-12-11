@@ -2,7 +2,7 @@
 type: Source
 title: "Benchmarkit: 2025 B2B SaaS performance metrics benchmarks"
 description: "A benchmarking firm's survey of 2024 results, including retention by pricing model (2025)."
-status: draft
+status: stable
 tags: [source, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.hibob.com/wp-content/uploads/2025-SaaS-Performance-Metrics-Benchmarks.pdf

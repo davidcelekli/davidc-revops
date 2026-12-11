@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab All-Company Meetings"
 description: "GitLab Handbook, last modified 2026-04-02"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://handbook.gitlab.com/handbook/company/gitlab-all-company-meetings/

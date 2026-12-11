@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Routing rules nobody can explain"
 description: "Routing logic is spread across tools, written in an order nobody documented, and changed without testing, so nobody can say why a lead went where it did."
-status: draft
+status: stable
 tags: [lead-lifecycle, routing]
 x-revops-severity: medium
 x-revops-effort: M

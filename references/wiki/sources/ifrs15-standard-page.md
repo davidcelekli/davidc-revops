@@ -2,7 +2,7 @@
 type: Source
 title: "IFRS 15 Revenue from Contracts with Customers"
 description: "IFRS Foundation / IASB standard page; issued May 2014 alongside FASB ASC Topic 606"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/

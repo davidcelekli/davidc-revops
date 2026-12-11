@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Unbalanced territories"
 description: "Territories are drawn on past sales or convenience, so some reps have far more opportunity or workload than others."
-status: draft
+status: stable
 tags: [territories, segmentation]
 x-revops-severity: high
 x-revops-effort: L

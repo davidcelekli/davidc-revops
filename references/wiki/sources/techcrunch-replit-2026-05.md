@@ -2,7 +2,7 @@
 type: Source
 title: "Replit's Amjad Masad on the Cursor deal, fighting Apple and why he'd rather not sell"
 description: "TechCrunch interview with Replit CEO, 1 May 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://techcrunch.com/2026/05/01/replits-amjad-masad-on-the-cursor-deal-fighting-apple-and-why-hed-rather-not-sell

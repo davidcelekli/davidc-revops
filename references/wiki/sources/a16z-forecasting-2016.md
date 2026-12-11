@@ -2,7 +2,7 @@
 type: Source
 title: "Andreessen Horowitz: control, or be controlled, sales forecasting done right"
 description: "A venture firm's sales partner on forecast roll-ups, overrides and cadence (April 2016)."
-status: draft
+status: stable
 tags: [source, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://a16z.com/2016/04/15/sales-forecasting-methodology

@@ -2,7 +2,7 @@
 type: Source
 title: "For Entrepreneurs: 2017 SaaS AE metrics report"
 description: "A venture investor's repost of the Bridge Group's 2017 survey of 384 software sales leaders."
-status: draft
+status: stable
 tags: [source, planning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.forentrepreneurs.com/2017-saas-ae-metrics-report/

@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce Trailhead: configure sales approval steps"
 description: "Product training showing an example discount approval chain (undated)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://trailhead.salesforce.com/content/learn/modules/workflow-optimization-with-advanced-approvals/configure-sales-approval-steps-and-stage-exit-condition

@@ -2,7 +2,7 @@
 type: Source
 title: "Clouded Judgement: A look back at Q1 '25 public cloud software earnings"
 description: "Jamin Ball (Altimeter) on 60 public cloud companies' Q1 2025 results (June 2025)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://cloudedjudgement.substack.com/p/a-look-back-at-q1-25-public-cloud

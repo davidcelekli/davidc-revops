@@ -2,7 +2,7 @@
 type: Source
 title: "Cursor at $100M ARR"
 description: "Sacra estimate, Feb 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://sacra.com/research/cursor-at-100m-arr/

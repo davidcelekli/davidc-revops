@@ -2,7 +2,7 @@
 type: Stage
 title: Sales and deal execution
 description: "Layer 1 hub for sales and deal execution: running opportunities to signature, quoting, the deal desk, procurement and security review, pipeline rules and forecasting."
-status: draft
+status: stable
 x-revops-order: 2
 tags: [stage, sales, pipeline, forecasting, deal-desk, cpq]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }

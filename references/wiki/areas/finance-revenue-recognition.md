@@ -2,7 +2,7 @@
 type: Funnel Area
 title: "Finance and revenue recognition"
 description: "Booking, recognising and reporting revenue correctly (ASC 606 / IFRS 15)."
-status: draft
+status: stable
 tags: [funnel-area, finance, revenue-recognition, asc-606]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

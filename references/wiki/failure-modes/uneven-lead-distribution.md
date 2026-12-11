@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Uneven lead distribution"
 description: "Round robin ignores capacity, time off and ramping, so some reps are flooded while others wait."
-status: draft
+status: stable
 tags: [lead-lifecycle, routing]
 x-revops-severity: medium
 x-revops-effort: S

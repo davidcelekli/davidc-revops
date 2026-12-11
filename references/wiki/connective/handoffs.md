@@ -2,7 +2,7 @@
 type: Connective Topic
 title: "Handoffs"
 description: "Every point where work, data or a customer passes from one area to another, with its trigger, owner and required data."
-status: draft
+status: stable
 tags: [connective]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

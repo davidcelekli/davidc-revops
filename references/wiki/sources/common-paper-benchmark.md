@@ -2,7 +2,7 @@
 type: Source
 title: "Common Paper: contract benchmark"
 description: "A contract-software vendor's analysis of terms in signed cloud service agreements from over 1,000 companies (second edition, Q1 2024; contracts signed through 2023)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://commonpaper.com/resources/contract-benchmark-2024-q1/

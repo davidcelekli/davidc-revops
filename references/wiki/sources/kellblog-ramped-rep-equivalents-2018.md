@@ -2,7 +2,7 @@
 type: Source
 title: "Kellblog: the use of ramped rep equivalents in sales analytics and modelling"
 description: "Defines ramped rep equivalents (RREs) and capacity as RREs times steady-state productivity (July 2018)."
-status: draft
+status: stable
 tags: [source, planning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.kellblog.com/the-use-of-ramped-rep-equivalents-rres-in-sales-analytics-and-modeling/

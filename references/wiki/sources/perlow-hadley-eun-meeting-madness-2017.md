@@ -2,7 +2,7 @@
 type: Source
 title: "Stop the Meeting Madness"
 description: "Perlow, Hadley and Eun, Harvard Business Review, July-August 2017 (read via AAPL licensed reprint, August 2017)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.physicianleaders.org/articles/are-your-meetings-a-waste-heres-how-to-make-them-count

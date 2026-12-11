@@ -2,7 +2,7 @@
 type: Role
 title: RevOps leader
 description: "What a VP or head of RevOps owns, when to hire one, who they report to and how the role is measured."
-status: draft
+status: stable
 tags: [role, leadership]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

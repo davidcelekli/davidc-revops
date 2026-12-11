@@ -2,7 +2,7 @@
 type: Stage
 title: The RevOps operating system
 description: "Layer 1 hub for the RevOps operating system: planning and quotas, data model, systems, handoffs, reporting, operating cadences, enablement, and RevOps team design with every role page."
-status: draft
+status: stable
 x-revops-order: 6
 tags: [stage, revops, planning, data, systems, reporting, cadences, enablement, team-design]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }

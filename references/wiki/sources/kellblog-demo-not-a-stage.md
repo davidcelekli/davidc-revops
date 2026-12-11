@@ -2,7 +2,7 @@
 type: Source
 title: "Kellblog: demo is not a sales cycle stage"
 description: "A former software chief executive's argument that stages should be milestones the buyer has reached, not seller activities (December 2021)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://kellblog.com/2021/12/15/demo-is-not-a-sales-process-stage-sorry

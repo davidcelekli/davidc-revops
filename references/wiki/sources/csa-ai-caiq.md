@@ -2,7 +2,7 @@
 type: Source
 title: "AI Consensus Assessments Initiative Questionnaire (AI-CAIQ)"
 description: "Cloud Security Alliance artifact page, v1.1.0 released 2025-10-16"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://cloudsecurityalliance.org/artifacts/ai-consensus-assessments-initiative-questionnaire-ai-caiq

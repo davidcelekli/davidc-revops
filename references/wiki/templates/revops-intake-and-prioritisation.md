@@ -2,7 +2,7 @@
 type: Template
 title: "RevOps intake and prioritisation"
 description: "A request form, a scoring model and service-level tiers for the work RevOps is asked to do: reports, fields, automations, routing changes and data fixes."
-status: draft
+status: stable
 tags: [template, revops-team, intake]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

@@ -2,7 +2,7 @@
 type: Source
 title: "David Skok: top two reasons for churn"
 description: "A venture investor on the two most common causes of churn (undated)."
-status: draft
+status: stable
 tags: [source, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.forentrepreneurs.com/top-two-reasons-for-churn/

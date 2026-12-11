@@ -2,7 +2,7 @@
 type: Source
 title: "Gainsight: customer success team planning and cost benchmarks"
 description: "A customer-success software vendor's poll of customer success leaders on ARR and accounts per CSM by segment (March 2016)."
-status: draft
+status: stable
 tags: [source, planning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.gainsight.com/blog/customer-success-team-planning-cost-benchmarks/

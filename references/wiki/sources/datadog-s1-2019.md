@@ -2,7 +2,7 @@
 type: Source
 title: "Datadog S-1 (2019)"
 description: "Datadog's 2019 IPO filing: self-service, inside sales and enterprise sales tiers, with customer success driving expansion."
-status: draft
+status: stable
 tags: [source, hybrid-motion]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1561550/000119312519227783/d745413ds1.htm

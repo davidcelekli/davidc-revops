@@ -2,7 +2,7 @@
 type: Source
 title: "What 'Working' Means in the Era of AI Apps"
 description: "Olivia Moore and Marc Andrusko, Andreessen Horowitz, 2025-06-06"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://a16z.com/revenue-benchmarks-ai-apps/

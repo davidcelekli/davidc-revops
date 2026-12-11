@@ -2,7 +2,7 @@
 type: Source
 title: "How Anthropic 3x'd enrichment coverage with Clay"
 description: "Clay customer case study on Anthropic's inbound enrichment and scoring, undated"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.clay.com/blog/anthropic-case-study

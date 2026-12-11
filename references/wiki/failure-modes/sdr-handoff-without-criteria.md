@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "SDR handoff without agreed criteria"
 description: "SDRs hand meetings to account executives with no written definition of a qualified meeting and no acceptance step, so many are rejected or quietly dropped."
-status: draft
+status: stable
 tags: [sdr, handoff]
 x-revops-severity: medium
 x-revops-effort: S

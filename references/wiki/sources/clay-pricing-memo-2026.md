@@ -2,7 +2,7 @@
 type: Source
 title: "Clay pricing memo (internal, published)"
 description: "Clay blog, 2026-03-11"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.clay.com/blog/clay-pricing-memo-internal

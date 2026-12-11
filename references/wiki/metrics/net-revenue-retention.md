@@ -2,7 +2,7 @@
 type: Metric
 title: "Net revenue retention (NRR)"
 description: "Recurring revenue from an existing customer group at the end of a period, including expansion, as a share of what the same group paid at the start."
-status: draft
+status: stable
 tags: [renewals, expansion, retention, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

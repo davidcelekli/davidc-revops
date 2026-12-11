@@ -2,7 +2,7 @@
 type: Metric
 title: "MQL acceptance rate"
 description: "Share of MQLs that sales accepts (SAL) rather than rejects, in a cohort."
-status: draft
+status: stable
 tags: [lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

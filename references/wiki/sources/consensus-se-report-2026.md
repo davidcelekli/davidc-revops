@@ -2,7 +2,7 @@
 type: Source
 title: "2026 Sales Engineering Compensation & Workload Report"
 description: "Consensus survey of 423 presales professionals, 2026-04-29"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://goconsensus.com/research/2026-sales-engineering-compensation-workload-report

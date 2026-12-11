@@ -2,7 +2,7 @@
 type: Metric
 title: "Opportunity win rate"
 description: "Closed-won opportunities as a share of closed opportunities, with the definition stated: count or value, and how no-decision is treated."
-status: draft
+status: stable
 tags: [pipeline, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

@@ -2,7 +2,7 @@
 type: Source
 title: "Kellblog: How to sales manage upside and unlikely deals"
 description: "Dave Kellogg on forecast categories and low-probability deals (July 2018)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.kellblog.com/how-to-sales-manage-upside-and-unlikely-deals/

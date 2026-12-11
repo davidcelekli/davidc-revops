@@ -2,7 +2,7 @@
 type: Metric
 title: "Capacity coverage"
 description: "Planned productive sales capacity (ramped rep equivalents times steady-state productivity) divided by the bookings target."
-status: draft
+status: stable
 tags: [planning, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

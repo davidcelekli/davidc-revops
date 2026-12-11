@@ -2,7 +2,7 @@
 type: Source
 title: "The New Rule: $500K ARR Per Employee is the New $200K"
 description: "SaaStr (Jason Lemkin) on ARR per employee, citing a16z State of Markets; date inferred ~2026-01 from embedded a16z chart"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saastr.com/the-new-rule-500k-arr-per-employee-is-the-new-200k

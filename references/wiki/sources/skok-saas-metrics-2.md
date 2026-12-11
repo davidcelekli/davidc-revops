@@ -2,7 +2,7 @@
 type: Source
 title: "SaaS Metrics 2.0 – A Guide to Measuring and Improving What Matters"
 description: "David Skok (Matrix Partners), For Entrepreneurs, 2013, updated"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.forentrepreneurs.com/saas-metrics-2/

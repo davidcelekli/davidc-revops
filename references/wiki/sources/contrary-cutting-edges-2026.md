@@ -2,7 +2,7 @@
 type: Source
 title: "Cutting Edges 2026: frontier labs' revenue and inflated AI ARR"
 description: "Contrary Research, Cutting Edges 2026 trend 1, 2026-11"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://research.contrary.com/cutting-edges/2026/frontier-labs-revenue-growing-record-pace-but-many-ai

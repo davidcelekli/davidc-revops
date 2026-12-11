@@ -2,7 +2,7 @@
 type: Connective Topic
 title: "Enablement: playbooks, SOPs and battlecards"
 description: "How the go-to-market process is written down and kept current: rules of engagement, standard operating procedures, playbooks, battlecards and training."
-status: draft
+status: stable
 tags: [connective]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

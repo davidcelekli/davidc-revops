@@ -2,7 +2,7 @@
 type: Source
 title: "Vertical SaaS: Now with AI Inside"
 description: "a16z, Angela Strange and James da Costa, 20 Sep 2024"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://a16z.com/vertical-saas-now-with-ai-inside/

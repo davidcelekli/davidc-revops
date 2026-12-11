@@ -2,7 +2,7 @@
 type: Source
 title: "5 Interesting Learnings from Carta's Q3 2026 Data"
 description: "Jason Lemkin, SaaStr, on Carta's State of Private Markets Q3 2026"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saastr.com/5-interesting-learnings-from-cartas-q3-2026-data-100b-raised-in-six-months-21-fewer-deals-and-1-in-3-series-a-rounds-is-a-bridge/

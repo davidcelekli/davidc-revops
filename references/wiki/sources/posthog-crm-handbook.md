@@ -2,7 +2,7 @@
 type: Source
 title: "PostHog Handbook: how sales uses the CRM"
 description: "A product-led, usage-priced company's CRM set-up: record types, stages and automations (live page)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://posthog.com/handbook/growth/sales/crm

@@ -2,7 +2,7 @@
 type: Source
 title: "Brian Balfour: Four fits for $100M+ growth"
 description: "Reforge founder and ex-HubSpot VP Growth on market, product, channel and model fit (undated)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://brianbalfour.com/four-fits-growth-framework

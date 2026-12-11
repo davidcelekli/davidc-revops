@@ -2,7 +2,7 @@
 type: Metric
 title: "Duplicate record rate"
 description: "Share of account, contact and lead records that duplicate another record of the same object, by a written matching key."
-status: draft
+status: stable
 tags: [data-model, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

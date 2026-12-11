@@ -2,7 +2,7 @@
 type: Template
 title: "Automation change-control checklist"
 description: "A checklist for changing CRM and GTM automations safely: request, design, sandbox build, canary test, full test, release notes and rollback."
-status: draft
+status: stable
 tags: [template, systems, change-management]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

@@ -2,7 +2,7 @@
 type: Stage
 title: Delivery and customer success
 description: "Layer 1 hub for delivery and customer success: onboarding and implementation, ongoing customer success, and customer support, from kickoff to the run-up to renewal."
-status: draft
+status: stable
 x-revops-order: 4
 tags: [stage, onboarding, customer-success, support]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }

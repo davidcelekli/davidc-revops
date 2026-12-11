@@ -2,7 +2,7 @@
 type: Source
 title: "HBR Sales Management Handbook (excerpt)"
 description: "Prabhakant Sinha, Arun Shastri and Sally Lorimer (ZS), Harvard Business Review Press, 2024; publisher pre-order excerpt"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.zs.com/content/dam/global/master/pdfs/sales-mgmt-handbook-preorder.pdf

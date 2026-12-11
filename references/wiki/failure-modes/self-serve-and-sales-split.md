@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Self-serve and sales run as separate funnels"
 description: "Product signups and sales leads live in separate systems and stages, so product signals never reach sales and nobody owns the accounts in between."
-status: draft
+status: stable
 tags: [lead-lifecycle, plg, hybrid-motion]
 x-revops-severity: high
 x-revops-effort: L

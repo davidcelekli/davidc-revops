@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Redlines on every deal"
 description: "Any buyer can redline the contract or send its own paper, whatever the deal size, so legal is a bottleneck and small deals carry enterprise contract cycles."
-status: draft
+status: stable
 tags: [procurement, legal, deal-desk]
 x-revops-severity: medium
 x-revops-effort: M

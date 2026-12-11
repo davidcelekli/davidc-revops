@@ -2,7 +2,7 @@
 type: Metric
 title: "Remaining performance obligations (RPO and cRPO)"
 description: "Contracted revenue not yet recognised; cRPO is the part expected within 12 months."
-status: draft
+status: stable
 tags: [finance, board, public-company]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

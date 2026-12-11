@@ -2,7 +2,7 @@
 type: Source
 title: "Slack Technologies S-1 (2019)"
 description: "Slack's 2019 listing filing: self-serve users as leads for direct sales."
-status: draft
+status: stable
 tags: [source, hybrid-motion]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1764925/000162828019004786/slacks-1.htm

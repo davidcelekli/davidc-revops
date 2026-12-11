@@ -2,7 +2,7 @@
 type: Metric
 title: "Security review cycle time"
 description: "Days from the buyer's security or vendor-risk request to the buyer's approval, and how early in the deal the request arrived."
-status: draft
+status: stable
 tags: [procurement, security]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

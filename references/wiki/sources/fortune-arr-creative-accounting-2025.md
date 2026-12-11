@@ -2,7 +2,7 @@
 type: Source
 title: "Founders are using creative accounting to boost lofty ARR"
 description: "Allie Garfinkle, Fortune, 2025-09-28"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://fortune.com/2025/09/28/how-is-arr-calculated-startups-venture/

@@ -2,7 +2,7 @@
 type: Template
 title: "Discount approval matrix"
 description: "Who may approve which discount, term, payment term or non-standard clause, and how fast, as a fill-in table."
-status: draft
+status: stable
 tags: [template, deal-desk, approvals]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

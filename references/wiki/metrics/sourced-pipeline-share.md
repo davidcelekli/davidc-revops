@@ -2,7 +2,7 @@
 type: Metric
 title: "Sourced pipeline share"
 description: "Share of new pipeline created by each source (marketing, business development, account executives, partners, the product, existing customers), with the channel recorded separately."
-status: draft
+status: stable
 tags: [marketing, sdr, lead-lifecycle, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

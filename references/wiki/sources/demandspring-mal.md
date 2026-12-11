@@ -2,7 +2,7 @@
 type: Source
 title: "Demand Spring glossary: marketing accepted lead"
 description: "A demand-generation agency's glossary definition of the marketing accepted lead (MAL)."
-status: draft
+status: stable
 tags: [source, lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://demandspring.com/glossary/marketing-accepted-lead/

@@ -2,7 +2,7 @@
 type: Source
 title: "Ebsta and Pavilion: B2B sales benchmarks 2024"
 description: "A sales-analytics vendor's analysis of 4.2 million opportunities on slippage, close-date moves and win rates (February 2024)."
-status: draft
+status: stable
 tags: [source, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.ebsta.com/wp-content/uploads/2024/02/B2B-Sales-Benchmarks-2024_.pdf

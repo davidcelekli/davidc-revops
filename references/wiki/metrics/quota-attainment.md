@@ -2,7 +2,7 @@
 type: Metric
 title: "Quota attainment"
 description: "Each seller's closed, credited result as a share of quota, and the share of sellers at or above quota."
-status: draft
+status: stable
 tags: [planning, compensation, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

@@ -2,7 +2,7 @@
 type: Source
 title: "SaaS retention: the AI churn wave"
 description: "ChartMogul report by Kyle Poyar, 10 Dec 2025; about 3,500 companies at $250k+ ARR"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://chartmogul.com/reports/saas-retention-the-ai-churn-wave/

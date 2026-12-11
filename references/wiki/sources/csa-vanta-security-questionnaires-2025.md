@@ -2,7 +2,7 @@
 type: Source
 title: "Why Security Questionnaires Are a Familiar but Ineffective Norm for Assessing Risk"
 description: "Chase Lee, originally published by Vanta, republished by the Cloud Security Alliance, 2 April 2025"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://cloudsecurityalliance.org/blog/2025/04/02/why-security-questionnaires-are-a-familiar-but-ineffective-norm-for-assessing-risk

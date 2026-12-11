@@ -2,7 +2,7 @@
 type: Source
 title: "Point Nine: sales forecasts and pipeline reviews"
 description: "A venture firm's guide to weekly pipeline reviews and forecasts (December 2020)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://writing.pointnine.com/p/sales-forecasts-and-pipeline-reviews

@@ -2,7 +2,7 @@
 type: Source
 title: "Andreessen Horowitz podcast: predictable revenue and usage-based pricing"
 description: "Investors and operators on forecasting and qualification in usage-priced businesses (June 2024)."
-status: draft
+status: stable
 tags: [source, pipeline, methodology]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://a16z.com/podcast/predictable-revenue-usage-based-pricing/

@@ -2,7 +2,7 @@
 type: Metric
 title: "Pipeline per SDR"
 description: "Value of qualified pipeline created per ramped SDR per year: the output measure for a business development team."
-status: draft
+status: stable
 tags: [sdr, capacity]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

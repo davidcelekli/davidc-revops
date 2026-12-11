@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Product launched before it can be quoted"
 description: "A new product or bundle goes on sale before its terms, pricing, CRM and CPQ products, price book entries, calculators, order forms and billing set-up exist."
-status: draft
+status: stable
 tags: [cpq, quoting, product-launch]
 x-revops-severity: high
 x-revops-effort: M

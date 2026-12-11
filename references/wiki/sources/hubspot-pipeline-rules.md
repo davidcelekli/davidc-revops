@@ -2,7 +2,7 @@
 type: Source
 title: "HubSpot: set up pipeline rules and conditional stage properties"
 description: "HubSpot's documentation for required properties by stage and rules on skipping, moving back and approvals (September and October 2026)."
-status: draft
+status: stable
 tags: [source, pipeline, methodology]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://knowledge.hubspot.com/object-settings/set-up-pipeline-rules

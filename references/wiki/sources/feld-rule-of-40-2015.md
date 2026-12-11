@@ -2,7 +2,7 @@
 type: Source
 title: "The Rule of 40% For a Healthy SaaS Company"
 description: "Brad Feld, Feld Thoughts, 2015-02-03"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://feld.com/archives/2015/02/rule-40-healthy-saas-company/

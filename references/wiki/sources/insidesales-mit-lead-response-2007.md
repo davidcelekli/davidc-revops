@@ -2,7 +2,7 @@
 type: Source
 title: "The InsideSales.com/MIT Lead Response Management Study (summary)"
 description: "Elkington (InsideSales.com) with James Oldroyd (MIT), presented October 2007; web summary captured 2008"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.mortech.com/hs-fs/hub/25649/file-13535879-pdf/docs/mit_study.pdf

@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce Trailhead: configure sales forecasting in Salesforce"
 description: "Salesforce training module on the forecast hierarchy, roll-ups, adjustments, forecast types and cumulative categories (read December 2026)."
-status: draft
+status: stable
 tags: [source, forecasting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://trailhead.salesforce.com/content/learn/modules/sales-forecasting/configure-sales-forecasting-in-salesforce

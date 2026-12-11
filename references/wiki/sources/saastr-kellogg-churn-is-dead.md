@@ -2,7 +2,7 @@
 type: Source
 title: "SaaStr: Churn is dead, long live net dollar retention"
 description: "SaaStr podcast write-up of Dave Kellogg's SaaStr 2020 talk (undated page)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saastr.com/churn-is-dead

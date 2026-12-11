@@ -2,7 +2,7 @@
 type: Source
 title: "For Entrepreneurs: SaaS sales compensation, how to design the right plan"
 description: "David Skok (Matrix Partners) on SaaS comp design (c. 2016)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.forentrepreneurs.com/saas-sales-compensation-plan/

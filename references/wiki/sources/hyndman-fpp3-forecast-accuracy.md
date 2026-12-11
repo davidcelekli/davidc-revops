@@ -2,7 +2,7 @@
 type: Source
 title: "Hyndman and Athanasopoulos: Forecasting, principles and practice (3rd edition), evaluating forecast accuracy"
 description: "Textbook section on forecast errors, test sets, MAE, RMSE, MAPE and scaled errors (online edition, read December 2026)."
-status: draft
+status: stable
 tags: [source, forecasting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://otexts.com/fpp3/accuracy.html

@@ -2,7 +2,7 @@
 type: Source
 title: "PostHog Handbook: contract rules"
 description: "A product-led, usage-priced company's published discount ladder and contract rules (undated)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://posthog.com/handbook/growth/sales/contract-rules

@@ -2,7 +2,7 @@
 type: Source
 title: "Why Most Dashboards Fail"
 description: "Stephen Few, Perceptual Edge, 2007 white paper"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://blogs.ischool.berkeley.edu/i247s13/files/2013/02/WhyMostDashboardsFail.pdf

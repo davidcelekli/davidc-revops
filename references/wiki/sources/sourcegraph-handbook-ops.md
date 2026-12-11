@@ -2,7 +2,7 @@
 type: Source
 title: "Sourcegraph Handbook: deal desk and forecasting"
 description: "A software company's archived handbook pages on deal desk turnaround and weekly forecast submissions (2024)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://github.com/sourcegraph/handbook

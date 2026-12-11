@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Unclear ownership of expansion"
 description: "Nobody has decided whether sales or customer success owns upsell, cross-sell and renewal at existing customers, so expansion is missed, fought over or paid twice."
-status: draft
+status: stable
 tags: [customer-success, expansion, renewals, compensation]
 x-revops-severity: medium
 x-revops-effort: S

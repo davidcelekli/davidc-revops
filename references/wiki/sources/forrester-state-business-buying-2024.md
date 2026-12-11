@@ -2,7 +2,7 @@
 type: Source
 title: "The State Of Business Buying, 2024"
 description: "Barbara Winters, Forrester blog summary of a survey of more than 16,000 global business buyers, 4 December 2024"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.forrester.com/blogs/state-of-business-buying-2024/

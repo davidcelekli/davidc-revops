@@ -2,7 +2,7 @@
 type: Source
 title: "What world-class GTM looks like in 2026 | Jeanne DeWitt Grosser (Vercel, Stripe, Google)"
 description: "Lenny's Podcast interview with Vercel COO Jeanne DeWitt Grosser, 2025-11-30; transcript read from the community archive; original episode https://www.youtube.com/watch?v=RmnWHz8HD74"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://github.com/ChatPRD/lennys-podcast-transcripts/blob/main/episodes/jeanne-grosser/transcript.md

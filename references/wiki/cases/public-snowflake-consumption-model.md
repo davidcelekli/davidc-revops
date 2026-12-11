@@ -2,7 +2,7 @@
 type: Case Study
 title: "Public case: Snowflake's consumption model, and what it did to forecasting and sales pay"
 description: "Snowflake sells capacity commitments but earns revenue as customers consume; its filings and a former sales leader describe the effects on forecasting, retention and new-logo selling."
-status: draft
+status: stable
 tags: [case, public, usage-based, forecasting, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce Admins: improve sales funnel velocity using Flow"
 description: "Salesforce Admins blog example (October 2024) that automates tiered lead-response SLAs."
-status: draft
+status: stable
 tags: [source, lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://admin.salesforce.com/blog/2024/improve-sales-funnel-velocity-using-flow-automate-this

@@ -2,7 +2,7 @@
 type: Source
 title: "Questioning Margins Is a Boring Cliché"
 description: "Andreessen Horowitz essay on AI app gross margins, 2025-08-21"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://a16z.com/questioning-margins-is-a-boring-cliche/

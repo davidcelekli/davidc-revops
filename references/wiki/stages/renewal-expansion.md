@@ -2,7 +2,7 @@
 type: Stage
 title: Renewal and expansion
 description: "Layer 1 hub for renewal and expansion: keeping and growing revenue from existing customers, renewal ownership and timing, churn classification, usage renewals and retention metrics."
-status: draft
+status: stable
 x-revops-order: 5
 tags: [stage, renewals, expansion, retention, churn]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }

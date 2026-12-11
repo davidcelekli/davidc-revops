@@ -2,7 +2,7 @@
 type: Source
 title: "Tomasz Tunguz: how much ARR can a CSM manage?"
 description: "A venture investor's reading of a 2018 Gainsight survey on recurring revenue per CSM (January 2019)."
-status: draft
+status: stable
 tags: [source, planning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://tomtunguz.com/how-much-arr-can-a-csm-manage/

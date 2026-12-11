@@ -2,7 +2,7 @@
 type: Source
 title: "US Small Business Administration: table of size standards"
 description: "The US government's industry-by-industry definition of a small business (effective 17 March 2023)."
-status: draft
+status: stable
 tags: [source, territories]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://legacy.sba.gov/document/support-table-size-standards

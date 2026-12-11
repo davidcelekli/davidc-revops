@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Custom deal sold without a feasibility check"
 description: "A custom product, delivery or roadmap commitment is quoted and signed before engineering or delivery confirms it can be built and supported."
-status: draft
+status: stable
 tags: [deal-desk, custom-product, delivery]
 x-revops-severity: high
 x-revops-effort: M

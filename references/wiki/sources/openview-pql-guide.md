@@ -2,7 +2,7 @@
 type: Source
 title: "Your Guide to Product Qualified Leads (PQLs)"
 description: "OpenView Partners blog (Wayback 2023 copy)"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://web.archive.org/web/2023/https://openviewpartners.com/blog/your-guide-to-product-qualified-leads-pqls/

@@ -2,7 +2,7 @@
 type: Metric
 title: "Idle owned account rate"
 description: "Share of accounts with an owner but no open opportunity and no activity for longer than the agreed period."
-status: draft
+status: stable
 tags: [territories, segmentation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

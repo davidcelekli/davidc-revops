@@ -2,7 +2,7 @@
 type: Source
 title: "HubSpot Knowledge Base: understand objects"
 description: "A CRM vendor's description of its standard objects and associations (live page)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://knowledge.hubspot.com/records/understand-objects

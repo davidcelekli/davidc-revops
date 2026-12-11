@@ -2,7 +2,7 @@
 type: Source
 title: "2026 Revenue Per Employee Benchmarks for Private SaaS Companies"
 description: "SaaS Capital, Nick Perry, 2026-07-30"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saas-capital.com/blog-posts/revenue-per-employee-benchmarks-for-private-saas-companies/

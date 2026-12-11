@@ -2,7 +2,7 @@
 type: Metric
 title: "Stage field completeness"
 description: "Share of opportunities in each stage with that stage's required fields filled in."
-status: draft
+status: stable
 tags: [pipeline, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

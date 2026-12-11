@@ -2,7 +2,7 @@
 type: Source
 title: "RevOps Co-op: Who should own renewals?"
 description: "Unsigned RevOps Co-op post on renewal ownership models (May 2025)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://revopscoop.com/post/who-should-own-renewals

@@ -2,7 +2,7 @@
 type: Source
 title: "Forum for People Performance Management: an exploratory study of sales incentive programs"
 description: "An academic field study of one sales contest at a financial-services firm, including sales before and after it (undated, data about 2003)."
-status: draft
+status: stable
 tags: [source, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.enterpriseengagement.org/pdf/sales_incentives_study.pdf

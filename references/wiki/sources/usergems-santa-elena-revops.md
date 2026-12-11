@@ -2,7 +2,7 @@
 type: Source
 title: "The first 100 days of building a RevOps engine with Rosalyn Santa Elena"
 description: "UserGems podcast with Clari's head of RevOps; undated, auto-generated transcript"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.usergems.com/podcast/build-revops-rosalyn-santa-elena-clari

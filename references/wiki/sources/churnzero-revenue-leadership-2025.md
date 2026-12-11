@@ -2,7 +2,7 @@
 type: Source
 title: "ChurnZero: 2025 customer revenue leadership study"
 description: "A customer-success software vendor's survey of 793 customer growth leaders (October 2025)."
-status: draft
+status: stable
 tags: [source, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://info.churnzero.com/hubfs/2025%20CS%20Revenue%20Leadership%20Study.pdf

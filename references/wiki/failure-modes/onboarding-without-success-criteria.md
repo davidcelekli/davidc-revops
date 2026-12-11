@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Onboarding without success criteria"
 description: "Onboarding runs with no agreed baseline, success measure or first-value milestone, so nobody can tell whether the customer got value or when onboarding is done."
-status: draft
+status: stable
 tags: [onboarding, customer-success]
 x-revops-severity: high
 x-revops-effort: M

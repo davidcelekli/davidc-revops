@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Pipeline credit disputed between teams"
 description: "Marketing, business development, sales and partners each claim the same pipeline, because who sourced it and how it arrived are mixed in one field or overwritten."
-status: draft
+status: stable
 tags: [marketing, sdr, reporting]
 x-revops-severity: medium
 x-revops-effort: S

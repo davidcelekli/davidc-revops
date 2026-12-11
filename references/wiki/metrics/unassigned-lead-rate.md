@@ -2,7 +2,7 @@
 type: Metric
 title: "Unassigned lead rate"
 description: "Share of routable leads sitting with a default owner, a catch-all queue or no owner."
-status: draft
+status: stable
 tags: [lead-lifecycle, routing]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

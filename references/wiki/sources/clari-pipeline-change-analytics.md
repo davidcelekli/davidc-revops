@@ -2,7 +2,7 @@
 type: Source
 title: "Clari (now Salesloft): Next-level analytics for revenue leaders"
 description: "A revenue-platform vendor's announcement of pipeline-change and funnel analytics."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.clari.com/blog/new-from-clari-next-level-analytics-for-revenue-leaders/

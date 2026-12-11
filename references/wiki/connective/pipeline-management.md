@@ -2,7 +2,7 @@
 type: Connective Topic
 title: "Pipeline: stages, hygiene, coverage and win/loss"
 description: "How opportunities move from creation to won or lost: stage definitions with entry and exit criteria, required fields, hygiene rules, coverage, conversion, and win/loss analysis."
-status: draft
+status: stable
 tags: [connective, sales, forecasting, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

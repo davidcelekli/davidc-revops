@@ -2,7 +2,7 @@
 type: Source
 title: "Decibel: selling to developers and the role of technical BDRs"
 description: "A venture firm's interview with a developer-tools sales leader on qualifying developer buyers (undated)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.decibel.vc/content/selling-to-developers-why-and-how-technical-bdrs-can-play-a-key-role

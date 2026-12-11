@@ -2,7 +2,7 @@
 type: Source
 title: "Snowflake's first sales hire on scaling from $0 to $3.5B | Chris Degnan"
 description: "First Round Review In Depth podcast transcript, Brett Berson interviews former Snowflake CRO Chris Degnan, 2026-02-26"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://review.firstround.com/executive-function-chris-degnan-cro-snowflake/

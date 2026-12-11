@@ -2,7 +2,7 @@
 type: Source
 title: "Top 5 learnings from Vercel's COO: 10 SDRs down to 1, a $5K-a-year lead agent, 93% of support cases handled by AI"
 description: "SaaStr write-up of Jeanne DeWitt Grosser at SaaStr AI, 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://saastr.com/top-5-learnings-from-vercels-coo-10-sdrs-down-to-1-a-5k-a-year-lead-agent-and-93-of-support-cases-handled-by-ai

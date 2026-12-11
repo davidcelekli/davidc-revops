@@ -2,7 +2,7 @@
 type: Case Study
 title: "Operator case: prepaid credits, burn-down and early renewal"
 description: "How a B2B software company quoted prepaid usage credits, watched burn-down to time early renewals, and credited sellers only for new money."
-status: draft
+status: stable
 tags: [case, operator, usage-based, renewals, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

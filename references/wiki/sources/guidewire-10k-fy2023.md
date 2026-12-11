@@ -2,7 +2,7 @@
 type: Source
 title: "Guidewire Software 10-K (fiscal 2023)"
 description: "Guidewire's annual report for the year to 31 July 2023: fourth-quarter order seasonality driven by annual sales incentives."
-status: draft
+status: stable
 tags: [source, planning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1528396/000152839623000089/gwre-20230731.htm

@@ -2,7 +2,7 @@
 type: Source
 title: "Agentic presales with Qualified's Piper"
 description: "Salesforce on Salesforce story, Jul 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.salesforce.com/salesforce-on-salesforce/agentic-presales-qualified-piper/

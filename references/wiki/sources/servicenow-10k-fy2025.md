@@ -2,7 +2,7 @@
 type: Source
 title: "ServiceNow: 10-K for fiscal 2025"
 description: "A public software company's annual report, including its RPO disclosure."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1373715/000137371526000007/now-20251231.htm

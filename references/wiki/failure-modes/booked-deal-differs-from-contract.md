@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Booked deal differs from the contract"
 description: "The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them."
-status: draft
+status: stable
 tags: [closed-won, order-management, billing, revenue-recognition]
 x-revops-severity: high
 x-revops-effort: M

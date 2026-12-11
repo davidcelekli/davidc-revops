@@ -2,7 +2,7 @@
 type: Source
 title: "Corporate Visions: how to conduct win-loss analysis"
 description: "A win-loss vendor's implementation guide: interview volume, timing and a 'truth rate' for CRM reasons (updated July 2026)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://corporatevisions.com/blog/how-to-conduct-win-loss-analysis-implementation-guide/

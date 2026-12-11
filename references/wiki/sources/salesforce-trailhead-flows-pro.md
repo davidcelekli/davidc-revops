@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce Trailhead: implement flows like a pro"
 description: "A CRM vendor's guidance on planning, building and testing automations (live page)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://trailhead.salesforce.com/content/learn/modules/flow-implementation-1/implement-flows-like-a-pro

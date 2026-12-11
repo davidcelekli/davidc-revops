@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Forecast call on stale data"
 description: "The weekly forecast call runs before the pipeline is updated and cleaned, so the number rests on old close dates, stages and amounts."
-status: draft
+status: stable
 tags: [operations, forecasting, pipeline]
 x-revops-severity: high
 x-revops-effort: S

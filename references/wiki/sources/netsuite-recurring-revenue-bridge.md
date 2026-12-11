@@ -2,7 +2,7 @@
 type: Source
 title: "Oracle NetSuite: Viewing recurring revenue bridge charts"
 description: "ERP vendor documentation for a recurring-revenue bridge (waterfall) chart."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/section_0105114521.html

@@ -2,7 +2,7 @@
 type: Case Study
 title: "Operator case: CRM governance with stage gates and canary-tested automations"
 description: "One CRM set-up from the operator's experience: account hierarchy, opportunity record types, hard blocks versus warnings, and automations released only after a canary test and a full test."
-status: draft
+status: stable
 tags: [case, operator, systems, data-model, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

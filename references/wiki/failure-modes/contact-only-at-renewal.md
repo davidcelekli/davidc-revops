@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Customers contacted only at renewal"
 description: "Nobody talks to the customer between kickoff and the renewal, so falling adoption, a lost champion or new needs are found only when the contract is up."
-status: draft
+status: stable
 tags: [customer-success, retention, cadence]
 x-revops-severity: high
 x-revops-effort: M

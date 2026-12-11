@@ -2,7 +2,7 @@
 type: Source
 title: "Crayon's 2025 State of CI Report"
 description: "Crayon annual competitive intelligence survey, 400+ responses Dec 2024-Feb 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.crayon.co/hubfs/Crayon%27s%202025%20State%20of%20CI%20Report.pdf

@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "AI workflows without an owner"
 description: "AI agents and AI-assisted workflows touch leads, deals or customers, but nobody is named as owner of their mistakes, there is no human-review rule and no change control."
-status: draft
+status: stable
 tags: [revops-team, ai, automation]
 x-revops-severity: medium
 x-revops-effort: M

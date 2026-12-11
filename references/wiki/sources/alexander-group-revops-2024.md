@@ -2,7 +2,7 @@
 type: Source
 title: "Revenue Operations: Manufacturing & Distribution Research Findings Report 2024"
 description: "Alexander Group (sales consultancy) survey of 130+ large companies on RevOps structure, roles and headcount, 2024"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.naw.org/wp-content/uploads/2025/09/AGI-2024-Revenue-Operations-Report.pdf

@@ -2,7 +2,7 @@
 type: Source
 title: "2024 Sales Forecasting Benchmark Report"
 description: "Xactly survey of sales and finance leaders on forecasting, July 2024"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.xactlycorp.com/sites/default/files/file/2024-07/2024_sales_forecasting_benchmark_report.pdf

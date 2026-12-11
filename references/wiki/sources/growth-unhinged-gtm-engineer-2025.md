@@ -2,7 +2,7 @@
 type: Source
 title: "Growth Unhinged: Do you need a GTM engineer?"
 description: "Kyle Poyar on demand for GTM engineers, with Sumble job data (Sept 2025)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://kylepoyar.substack.com/p/do-you-need-a-gtm-engineer

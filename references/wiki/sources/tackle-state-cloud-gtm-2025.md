@@ -2,7 +2,7 @@
 type: Source
 title: "2025 State of Cloud GTM Report"
 description: "Tackle.io sixth annual survey, summer 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://tackle.io/wp-content/uploads/2025/10/SOCGTM-Report-2025.pdf

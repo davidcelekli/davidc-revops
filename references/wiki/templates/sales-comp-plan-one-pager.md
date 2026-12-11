@@ -2,7 +2,7 @@
 type: Template
 title: "Sales compensation plan one-pager"
 description: "A one-page plan document per role: pay mix, quota, crediting, accelerators, decelerators, clawbacks and SPIFFs, with variants for five roles."
-status: draft
+status: stable
 tags: [template, compensation, quotas]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

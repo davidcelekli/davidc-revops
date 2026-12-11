@@ -2,7 +2,7 @@
 type: Metric
 title: "Rep ramp time"
 description: "How long a new seller takes to reach full, steady-state productivity, and the ramp curve on the way."
-status: draft
+status: stable
 tags: [planning, sales, sdr]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

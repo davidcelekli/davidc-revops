@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Stage requirements that aren't enforced"
 description: "Required information for each stage is written down or shown on screen but not enforced, so opportunities advance with blank or placeholder fields."
-status: draft
+status: stable
 tags: [pipeline, sales]
 x-revops-severity: medium
 x-revops-effort: S

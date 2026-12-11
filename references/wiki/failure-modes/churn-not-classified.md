@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Churn not classified"
 description: "Lost renewals are closed with no churn outcome, no avoidable or unavoidable flag, and no written explanation, so nobody can say why customers leave or which losses could have been prevented."
-status: draft
+status: stable
 tags: [renewals, retention, customer-success]
 x-revops-severity: medium
 x-revops-effort: S

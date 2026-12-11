@@ -2,7 +2,7 @@
 type: Source
 title: "The Rosetta Stone of commercial operations: deciphering where to focus"
 description: "Bain & Company (Dent, Callahan, Whiteley) on 14 commercial operations capabilities, 200 US B2B companies, 2019-11-13"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.bain.com/insights/the-rosetta-stone-of-commercial-operations-deciphering-where-to-focus/

@@ -2,7 +2,7 @@
 type: Metric
 title: "Enablement content usage"
 description: "How much of the enablement library reps actually use, and on which deals: opens of playbooks, SOPs and battlecards by rep, page and open opportunity."
-status: draft
+status: stable
 tags: [enablement, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

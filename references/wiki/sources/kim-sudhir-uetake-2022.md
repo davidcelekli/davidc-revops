@@ -2,7 +2,7 @@
 type: Source
 title: "Kim, Sudhir and Uetake: a structural model of a multitasking salesforce"
 description: "A peer-reviewed study of paying salespeople for both acquiring and keeping customers, at a lender (2022)."
-status: draft
+status: stable
 tags: [source, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://econpapers.repec.org/RePEc:inm:ormnsc:v:68:y:2022:i:6:p:4602-4630

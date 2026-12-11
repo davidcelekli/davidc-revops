@@ -2,7 +2,7 @@
 type: Source
 title: "Elastic N.V. Form 10-Q for quarter ended 31 Oct 2026"
 description: "Elastic quarterly report, filed 2026-11-20"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1707753/000170775326000070/estc-20261031.htm

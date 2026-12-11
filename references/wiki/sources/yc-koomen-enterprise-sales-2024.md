@@ -2,7 +2,7 @@
 type: Source
 title: "Enterprise Sales for Founders"
 description: "YC Startup Library, Pete Koomen, Jul 2024"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.ycombinator.com/library/LF-enterprise-sales-for-founders

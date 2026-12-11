@@ -2,7 +2,7 @@
 type: Metric
 title: "Onboarding duration"
 description: "Days from the start of onboarding (the later of contract start and provisioning complete) to the onboarding exit, reported by product type and tier."
-status: draft
+status: stable
 tags: [onboarding]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

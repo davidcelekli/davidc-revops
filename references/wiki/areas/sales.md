@@ -2,7 +2,7 @@
 type: Funnel Area
 title: "Sales"
 description: "Running qualified opportunities to signature: deal execution, the technical sale, seller roles, motion and sourcing, consumption and expansion deals, and founder-led sales."
-status: draft
+status: stable
 tags: [funnel-area, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

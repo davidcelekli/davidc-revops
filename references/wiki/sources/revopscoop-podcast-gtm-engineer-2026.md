@@ -2,7 +2,7 @@
 type: Source
 title: "RevOps Co-op podcast: GTM engineer, RevOps hiring and budget"
 description: "RevOps Co-op episode with Marisol Jordan (Cobalt) and Matthew Volm, 2026-08-06; show notes, no transcript"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.revopscoop.com/podcast/gtm-engineer-revops-hiring-budget

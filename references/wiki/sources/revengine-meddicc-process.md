@@ -2,7 +2,7 @@
 type: Source
 title: "RevOps Impact: dialing in your MEDDICC sales process"
 description: "A RevOps practitioner's sample stages and validation rules for a MEDDICC process (March 2025)."
-status: draft
+status: stable
 tags: [source, pipeline, methodology]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://revengine.substack.com/p/dialing-in-your-meddicc-sales-process

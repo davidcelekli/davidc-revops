@@ -2,7 +2,7 @@
 type: Source
 title: "AI app retention study"
 description: "RevenueCat, 18 Aug 2026; 3,519 AI app configurations, subscriptions started Jul 2024-Jun 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.revenuecat.com/blog/growth/ai-app-retention-study

@@ -2,7 +2,7 @@
 type: Source
 title: "Kellblog: target pipeline coverage is not the inverse of win rate"
 description: "A former software chief executive on why coverage targets shouldn't be set as one divided by win rate (June 2024)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.kellblog.com/target-pipeline-coverage-is-not-the-inverse-of-win-rate/

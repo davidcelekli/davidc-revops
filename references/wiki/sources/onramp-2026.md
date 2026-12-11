@@ -2,7 +2,7 @@
 type: Source
 title: "The State of Onboarding 2026"
 description: "OnRamp report from 161 SaaS leaders"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://onramp.us/hubfs/StateOfOnboarding2026.pdf

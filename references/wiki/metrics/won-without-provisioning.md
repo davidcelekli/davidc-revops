@@ -2,7 +2,7 @@
 type: Metric
 title: "Won without provisioning"
 description: "Share of closed-won deals past their provisioning service level that have no provisioning or delivery record."
-status: draft
+status: stable
 tags: [closed-won, provisioning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

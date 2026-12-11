@@ -2,7 +2,7 @@
 type: Template
 title: "Validation rule and stage-gate catalogue"
 description: "A catalogue of CRM rules split into hard blocks, warnings and reports, with pseudo-code and one Salesforce-style formula example."
-status: draft
+status: stable
 tags: [template, systems, validation, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

@@ -2,7 +2,7 @@
 type: Funnel Area
 title: "Billing and collections"
 description: "Invoicing what was sold, on time, and collecting cash."
-status: draft
+status: stable
 tags: [funnel-area, billing, collections, usage-based]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

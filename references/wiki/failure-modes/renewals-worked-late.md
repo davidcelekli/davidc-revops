@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Renewals worked late, through new-business stages"
 description: "Renewal opportunities aren't created ahead of term end, or run through new-business stages with no due date or renewable amount, so risk is found too late and renewal rates can't be measured."
-status: draft
+status: stable
 tags: [pipeline, renewals]
 x-revops-severity: high
 x-revops-effort: M

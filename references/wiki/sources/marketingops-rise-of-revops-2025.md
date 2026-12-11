@@ -2,7 +2,7 @@
 type: Source
 title: "The Rise of RevOps: From Buzzword to Backbone"
 description: "MarketingOps.com with Demand Metric, survey of 250+ B2B professionals, 2025-10-08"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://marketingops.com/the-rise-of-revops-from-buzzword-to-backbone/

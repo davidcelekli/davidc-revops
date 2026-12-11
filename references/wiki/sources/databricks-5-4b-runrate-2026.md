@@ -2,7 +2,7 @@
 type: Source
 title: "Databricks grows >65% YoY, surpasses $5.4 billion revenue run-rate"
 description: "Databricks press release, 9 Feb 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://databricks.com/company/newsroom/press-releases/databricks-grows-65-yoy-surpasses-5-4-billion-revenue-run-rate

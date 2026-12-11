@@ -9,279 +9,279 @@ license: MIT
 
 # Overview (layer 0)
 
-* [Overview of the RevOps wiki](overview.md) *(draft)* - Layer 0: the whole revenue engine on one page. What the six stages are, where each topic lives, and which page to open next.
+* [Overview of the RevOps wiki](overview.md) - Layer 0: the whole revenue engine on one page. What the six stages are, where each topic lives, and which page to open next.
 
 # Stages, in funnel order (layer 1)
 
-* [Marketing and demand](stages/marketing-demand.md) *(draft)* - Layer 1 hub for marketing and demand: who the company sells to, how demand is created, scored, routed and turned into opportunities sales accepts.
-* [Sales and deal execution](stages/sales-deal-execution.md) *(draft)* - Layer 1 hub for sales and deal execution: running opportunities to signature, quoting, the deal desk, procurement and security review, pipeline rules and forecasting.
-* [Contract to cash and revenue recognition](stages/contract-to-cash.md) *(draft)* - Layer 1 hub for contract to cash: the closed-won handoff, billing and collections, and how signed deals become recognised revenue and reported numbers.
-* [Delivery and customer success](stages/delivery-customer-success.md) *(draft)* - Layer 1 hub for delivery and customer success: onboarding and implementation, ongoing customer success, and customer support, from kickoff to the run-up to renewal.
-* [Renewal and expansion](stages/renewal-expansion.md) *(draft)* - Layer 1 hub for renewal and expansion: keeping and growing revenue from existing customers, renewal ownership and timing, churn classification, usage renewals and retention metrics.
-* [The RevOps operating system](stages/revops-operating-system.md) *(draft)* - Layer 1 hub for the RevOps operating system: planning and quotas, data model, systems, handoffs, reporting, operating cadences, enablement, and RevOps team design with every role page.
+* [Marketing and demand](stages/marketing-demand.md) - Layer 1 hub for marketing and demand: who the company sells to, how demand is created, scored, routed and turned into opportunities sales accepts.
+* [Sales and deal execution](stages/sales-deal-execution.md) - Layer 1 hub for sales and deal execution: running opportunities to signature, quoting, the deal desk, procurement and security review, pipeline rules and forecasting.
+* [Contract to cash and revenue recognition](stages/contract-to-cash.md) - Layer 1 hub for contract to cash: the closed-won handoff, billing and collections, and how signed deals become recognised revenue and reported numbers.
+* [Delivery and customer success](stages/delivery-customer-success.md) - Layer 1 hub for delivery and customer success: onboarding and implementation, ongoing customer success, and customer support, from kickoff to the run-up to renewal.
+* [Renewal and expansion](stages/renewal-expansion.md) - Layer 1 hub for renewal and expansion: keeping and growing revenue from existing customers, renewal ownership and timing, churn classification, usage renewals and retention metrics.
+* [The RevOps operating system](stages/revops-operating-system.md) - Layer 1 hub for the RevOps operating system: planning and quotas, data model, systems, handoffs, reporting, operating cadences, enablement, and RevOps team design with every role page.
 
 # Funnel areas
 
-* [Billing and collections](areas/billing-collections.md) *(draft)* - Invoicing what was sold, on time, and collecting cash.
-* [Closed-won handoff](areas/closed-won-handoff.md) *(draft)* - Turning a signed deal into a checked booking, a provisioned product, a billing schedule, revenue-recognition inputs and a customer kickoff without losing context.
-* [CPQ and quoting](areas/cpq-quoting.md) *(draft)* - Configuring products, pricing and producing accurate quotes and order forms.
-* [Customer success](areas/customer-success.md) *(draft)* - Driving adoption and outcomes, and spotting risk and expansion early.
-* [Customer support](areas/customer-support.md) *(draft)* - Resolving customer issues and feeding what they reveal back into the business.
-* [Deal desk](areas/deal-desk.md) *(draft)* - Reviewing non-standard deals: discount and term approvals, structure and margin.
-* [Finance and revenue recognition](areas/finance-revenue-recognition.md) *(draft)* - Booking, recognising and reporting revenue correctly (ASC 606 / IFRS 15).
-* [Marketing](areas/marketing.md) *(draft)* - Creating demand and qualified interest: positioning, channels, lead capture, scoring and attribution.
-* [Product delivery, onboarding and implementation](areas/onboarding-implementation.md) *(draft)* - Getting a new customer live and to first value: the sales-to-CSM handoff, the kickoff and success plan, the onboarding team, time to onboard and time to first value, and the handoff into ongoing customer success.
-* [Procurement, security and compliance review](areas/procurement-security-review.md) *(draft)* - Getting through the buyer's vendor, legal, security and privacy review.
-* [Renewals and expansion](areas/renewals-expansion.md) *(draft)* - Renewing contracts on time and growing accounts through upsell and cross-sell.
-* [Sales](areas/sales.md) *(draft)* - Running qualified opportunities to signature: deal execution, the technical sale, seller roles, motion and sourcing, consumption and expansion deals, and founder-led sales.
-* [Business development (SDR/BDR)](areas/sdr-bdr.md) *(draft)* - Inbound follow-up and outbound prospecting that turn interest into qualified meetings.
+* [Billing and collections](areas/billing-collections.md) - Invoicing what was sold, on time, and collecting cash.
+* [Closed-won handoff](areas/closed-won-handoff.md) - Turning a signed deal into a checked booking, a provisioned product, a billing schedule, revenue-recognition inputs and a customer kickoff without losing context.
+* [CPQ and quoting](areas/cpq-quoting.md) - Configuring products, pricing and producing accurate quotes and order forms.
+* [Customer success](areas/customer-success.md) - Driving adoption and outcomes, and spotting risk and expansion early.
+* [Customer support](areas/customer-support.md) - Resolving customer issues and feeding what they reveal back into the business.
+* [Deal desk](areas/deal-desk.md) - Reviewing non-standard deals: discount and term approvals, structure and margin.
+* [Finance and revenue recognition](areas/finance-revenue-recognition.md) - Booking, recognising and reporting revenue correctly (ASC 606 / IFRS 15).
+* [Marketing](areas/marketing.md) - Creating demand and qualified interest: positioning, channels, lead capture, scoring and attribution.
+* [Product delivery, onboarding and implementation](areas/onboarding-implementation.md) - Getting a new customer live and to first value: the sales-to-CSM handoff, the kickoff and success plan, the onboarding team, time to onboard and time to first value, and the handoff into ongoing customer success.
+* [Procurement, security and compliance review](areas/procurement-security-review.md) - Getting through the buyer's vendor, legal, security and privacy review.
+* [Renewals and expansion](areas/renewals-expansion.md) - Renewing contracts on time and growing accounts through upsell and cross-sell.
+* [Sales](areas/sales.md) - Running qualified opportunities to signature: deal execution, the technical sale, seller roles, motion and sourcing, consumption and expansion deals, and founder-led sales.
+* [Business development (SDR/BDR)](areas/sdr-bdr.md) - Inbound follow-up and outbound prospecting that turn interest into qualified meetings.
 
 # Connective topics
 
-* [Data model](connective/data-model.md) *(draft)* - The objects, keys and lifecycle stages that every area reads and writes: account, contact, lead, opportunity, quote, order, contract, subscription, invoice.
-* [Enablement: playbooks, SOPs and battlecards](connective/enablement-playbooks.md) *(draft)* - How the go-to-market process is written down and kept current: rules of engagement, standard operating procedures, playbooks, battlecards and training.
-* [Go-to-market planning, quotas and compensation](connective/gtm-planning-quotas.md) *(draft)* - The yearly plan that turns a revenue target into headcount, quotas and pay: capacity planning from both ends, ratios by role, quota setting and seasonality, and how compensation plans pay and credit sellers.
-* [Handoffs](connective/handoffs.md) *(draft)* - Every point where work, data or a customer passes from one area to another, with its trigger, owner and required data.
-* [ICP, segmentation and territories](connective/icp-segmentation-territories.md) *(draft)* - Who the company sells to, how it splits that market into segments, and how it divides accounts among teams and people: the model every routing, capacity and quota decision rests on.
-* [Lead lifecycle](connective/lead-lifecycle.md) *(draft)* - How a person or account moves from first contact to a sales opportunity and back: stages, scoring, routing, SLAs, nurture and recycling.
-* [Operating cadences](connective/operating-cadences.md) *(draft)* - The recurring meetings that run the revenue engine: pipeline hygiene reviews, forecast calls, month-end lookbacks, quarterly business reviews, all-hands and board meetings.
-* [Pipeline: stages, hygiene, coverage and win/loss](connective/pipeline-management.md) *(draft)* - How opportunities move from creation to won or lost: stage definitions with entry and exit criteria, required fields, hygiene rules, coverage, conversion, and win/loss analysis.
-* [Reporting and dashboards](connective/reporting-dashboards.md) *(draft)* - The dashboards each team runs on, the single set of metric definitions behind them, and the all-hands and board decks built from them.
-* [Revenue forecasting](connective/revenue-forecasting.md) *(draft)* - How a company predicts what it will close and earn this period: roll-up, forecast categories and their rules, the models (stage-weighted, category-weighted, historical, consumption, renewal and expansion), and how forecast accuracy is measured.
-* [RevOps team design and hiring](connective/revops-team-design.md) *(draft)* - Which roles a RevOps team needs, in what order to hire them, how to organise and size the team, by company type.
-* [Systems](connective/systems.md) *(draft)* - Which system is the record for which object, how the systems pass data between them, and how automations, rules and AI agents on top of them are built, changed and governed.
+* [Data model](connective/data-model.md) - The objects, keys and lifecycle stages that every area reads and writes: account, contact, lead, opportunity, quote, order, contract, subscription, invoice.
+* [Enablement: playbooks, SOPs and battlecards](connective/enablement-playbooks.md) - How the go-to-market process is written down and kept current: rules of engagement, standard operating procedures, playbooks, battlecards and training.
+* [Go-to-market planning, quotas and compensation](connective/gtm-planning-quotas.md) - The yearly plan that turns a revenue target into headcount, quotas and pay: capacity planning from both ends, ratios by role, quota setting and seasonality, and how compensation plans pay and credit sellers.
+* [Handoffs](connective/handoffs.md) - Every point where work, data or a customer passes from one area to another, with its trigger, owner and required data.
+* [ICP, segmentation and territories](connective/icp-segmentation-territories.md) - Who the company sells to, how it splits that market into segments, and how it divides accounts among teams and people: the model every routing, capacity and quota decision rests on.
+* [Lead lifecycle](connective/lead-lifecycle.md) - How a person or account moves from first contact to a sales opportunity and back: stages, scoring, routing, SLAs, nurture and recycling.
+* [Operating cadences](connective/operating-cadences.md) - The recurring meetings that run the revenue engine: pipeline hygiene reviews, forecast calls, month-end lookbacks, quarterly business reviews, all-hands and board meetings.
+* [Pipeline: stages, hygiene, coverage and win/loss](connective/pipeline-management.md) - How opportunities move from creation to won or lost: stage definitions with entry and exit criteria, required fields, hygiene rules, coverage, conversion, and win/loss analysis.
+* [Reporting and dashboards](connective/reporting-dashboards.md) - The dashboards each team runs on, the single set of metric definitions behind them, and the all-hands and board decks built from them.
+* [Revenue forecasting](connective/revenue-forecasting.md) - How a company predicts what it will close and earn this period: roll-up, forecast categories and their rules, the models (stage-weighted, category-weighted, historical, consumption, renewal and expansion), and how forecast accuracy is measured.
+* [RevOps team design and hiring](connective/revops-team-design.md) - Which roles a RevOps team needs, in what order to hire them, how to organise and size the team, by company type.
+* [Systems](connective/systems.md) - Which system is the record for which object, how the systems pass data between them, and how automations, rules and AI agents on top of them are built, changed and governed.
 
 # Failure modes
 
-* [Account hierarchy missing](failure-modes/account-hierarchy-missing.md) *(draft)* - Subsidiaries, teams and buying units of one customer sit as separate, unlinked accounts, so segment, roll-ups, routing, customer counts and expansion are all wrong.
-* [AI workflows without an owner](failure-modes/agent-workflows-without-an-owner.md) *(draft)* - AI agents and AI-assisted workflows touch leads, deals or customers, but nobody is named as owner of their mistakes, there is no human-review rule and no change control.
-* [AI SDR deployed without a baseline](failure-modes/ai-sdr-without-baseline.md) *(draft)* - An AI agent answers, qualifies or contacts leads without a measured human baseline, a shadow period or a named reviewer, so nobody can tell whether it helps or harms.
-* [Booked deal differs from the contract](failure-modes/booked-deal-differs-from-contract.md) *(draft)* - The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.
-* [Churn not classified](failure-modes/churn-not-classified.md) *(draft)* - Lost renewals are closed with no churn outcome, no avoidable or unavoidable flag, and no written explanation, so nobody can say why customers leave or which losses could have been prevented.
-* [Compensation plan that pays for the wrong behaviour](failure-modes/comp-pays-wrong-behaviour.md) *(draft)* - Commission, credit and quota rules reward deal timing, discounting, or revenue the seller didn't influence, instead of the outcomes the company wants.
-* [Conflicting metric definitions](failure-modes/conflicting-metric-definitions.md) *(draft)* - The same metric name means different things in different teams, reports or decks, so the numbers disagree and meetings argue about whose number is right.
-* [Customers contacted only at renewal](failure-modes/contact-only-at-renewal.md) *(draft)* - Nobody talks to the customer between kickoff and the renewal, so falling adoption, a lost champion or new needs are found only when the contract is up.
-* [Context lost at the CS handoff](failure-modes/context-lost-at-cs-handoff.md) *(draft)* - The customer success manager starts without the goals, success measures, stakeholders, risks and promises the seller collected, so the customer repeats themselves and onboarding starts from scratch.
-* [Custom deal sold without a feasibility check](failure-modes/custom-deal-without-feasibility-check.md) *(draft)* - A custom product, delivery or roadmap commitment is quoted and signed before engineering or delivery confirms it can be built and supported.
-* [Decks built by hand](failure-modes/decks-built-by-hand.md) *(draft)* - All-hands, QBR and board decks are rebuilt each time from exports and spreadsheets instead of from a standing dashboard, so numbers drift between decks and preparation eats days.
-* [Discounting before value is agreed](failure-modes/early-discounting.md) *(draft)* - Reps offer or discuss discounts before the buyer has agreed the value, which goes with lower win rates and lower prices.
-* [Fixed coverage rule](failure-modes/fixed-coverage-rule.md) *(draft)* - Pipeline coverage is set at a fixed multiple, such as 3 times, whatever the company's own conversion, cycle length or segment.
-* [Forecast bias: sandbagging and happy ears](failure-modes/forecast-bias.md) *(draft)* - Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.
-* [Forecast call on stale data](failure-modes/forecast-call-on-stale-data.md) *(draft)* - The weekly forecast call runs before the pipeline is updated and cleaned, so the number rests on old close dates, stages and amounts.
-* [Forecast by gut, with no category rules](failure-modes/forecast-without-category-rules.md) *(draft)* - Forecast categories exist in the CRM but have no written evidence rules, so each rep's commit means something different and the forecast is a guess.
-* [Health score never tested against churn](failure-modes/health-score-not-validated.md) *(draft)* - The customer health score uses inputs and weights someone chose, and nobody has checked whether red accounts actually churn more than green ones.
-* [ICP not usable in data](failure-modes/icp-not-in-data.md) *(draft)* - The ICP exists as a description, but the CRM has no reliable fields for it, so scoring, routing and territories can't use it.
-* [Accounts held but not worked](failure-modes/idle-owned-accounts.md) *(draft)* - Reps own more accounts than they can work, with no cap or expiry, so good accounts sit idle and other reps and BDRs can't touch them.
-* [Manual provisioning after close](failure-modes/manual-provisioning-after-close.md) *(draft)* - After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.
-* [Marketing measured on lead volume](failure-modes/marketing-measured-on-lead-volume.md) *(draft)* - Marketing's target is leads or MQLs, not pipeline, so volume rises while quality and sales acceptance fall.
-* [No path back from nurture](failure-modes/no-recycle-path.md) *(draft)* - Leads that say "not now" go into nurture and never come back to sales, or come back without their history.
-* [Onboarding without success criteria](failure-modes/onboarding-without-success-criteria.md) *(draft)* - Onboarding runs with no agreed baseline, success measure or first-value milestone, so nobody can tell whether the customer got value or when onboarding is done.
-* [Routing rules nobody can explain](failure-modes/opaque-routing-rules.md) *(draft)* - Routing logic is spread across tools, written in an order nobody documented, and changed without testing, so nobody can say why a lead went where it did.
-* [Overdue invoices not chased](failure-modes/overdue-invoices-not-chased.md) *(draft)* - First invoices go out late and overdue balances sit with no owner, so cash arrives weeks after it should.
-* [Leads at owned accounts misrouted](failure-modes/owned-account-leads-misrouted.md) *(draft)* - Leads from customers or accounts with an owner go into the new-business queue instead of to the account executive or CSM who should have them.
-* [Pipeline credit disputed between teams](failure-modes/pipeline-credit-disputed.md) *(draft)* - Marketing, business development, sales and partners each claim the same pipeline, because who sourced it and how it arrived are mixed in one field or overwritten.
-* [Pricing or meter change surprises customers](failure-modes/pricing-change-surprises-customers.md) *(draft)* - A price increase or a change in what is metered reaches customers' invoices before they understand it, leading to disputes, refunds and churn.
-* [Product launched before it can be quoted](failure-modes/product-launched-before-quoting-ready.md) *(draft)* - A new product or bundle goes on sale before its terms, pricing, CRM and CPQ products, price book entries, calculators, order forms and billing set-up exist.
-* [Quotas set top-down without a capacity check](failure-modes/quota-without-capacity.md) *(draft)* - The revenue target is divided among sellers as quota without checking it against ramped capacity, pipeline and attainment history.
-* [Quote, order and invoice don't match](failure-modes/quote-order-mismatch.md) *(draft)* - The signed quote, the opportunity, the order, what is provisioned and what is invoiced disagree, so revenue leaks or customers are billed wrongly.
-* [Quotes built outside the CRM](failure-modes/quotes-outside-the-crm.md) *(draft)* - Quotes are made in documents, spreadsheets or a tool that isn't tied to the opportunity, so prices, products and approvals can't be checked and data is retyped downstream.
-* [Redlines on every deal](failure-modes/redlines-on-every-deal.md) *(draft)* - Any buyer can redline the contract or send its own paper, whatever the deal size, so legal is a bottleneck and small deals carry enterprise contract cycles.
-* [Renewal not created when the deal closes](failure-modes/renewal-not-created-at-close.md) *(draft)* - Closing a new-business, upsell or add-on deal doesn't create or update the matching renewal opportunity, so renewals depend on someone remembering and the renewable amount is wrong.
-* [Renewals worked late, through new-business stages](failure-modes/renewals-worked-late.md) *(draft)* - Renewal opportunities aren't created ahead of term end, or run through new-business stages with no due date or renewable amount, so risk is found too late and renewal rates can't be measured.
-* [Reviews without actions](failure-modes/reviews-without-actions.md) *(draft)* - Hygiene reviews, lookbacks and QBRs end in discussion, not in CRM changes or owned commitments, so the same problems return.
-* [RevOps run as a ticket queue](failure-modes/revops-as-ticket-queue.md) *(draft)* - RevOps has no written mandate or authority, so it spends its time on incoming requests and admin, and planning, data and process work never gets done.
-* [RPO read as a revenue forecast](failure-modes/rpo-read-as-forecast.md) *(draft)* - Contracted revenue not yet recognised (RPO and cRPO) is used as the revenue forecast, although it leaves out pay-as-you-go and arrears-billed usage and depends on when customers consume.
-* [SDR handoff without agreed criteria](failure-modes/sdr-handoff-without-criteria.md) *(draft)* - SDRs hand meetings to account executives with no written definition of a qualified meeting and no acceptance step, so many are rejected or quietly dropped.
-* [Security review found late](failure-modes/security-review-found-late.md) *(draft)* - The buyer's security, privacy or vendor review is discovered after the commercial terms are agreed, so a deal the forecast counted as closing slips by weeks.
-* [Segments that don't predict the deal](failure-modes/segments-dont-predict-deals.md) *(draft)* - Segment lines are set on an easy measure (often headcount) that doesn't match deal size or buying process, so teams, pricing and coverage are aimed at the wrong accounts.
-* [Self-serve and sales run as separate funnels](failure-modes/self-serve-and-sales-split.md) *(draft)* - Product signups and sales leads live in separate systems and stages, so product signals never reach sales and nobody owns the accounts in between.
-* [Stages describe seller activity, not buyer progress](failure-modes/seller-activity-stages.md) *(draft)* - Opportunity stages are named after things the seller does (demo, proposal sent) and have no exit criteria, so a stage says little about whether the buyer will buy.
-* [Side terms agreed outside the deal desk](failure-modes/side-terms-outside-deal-desk.md) *(draft)* - Reps agree terms by email, in side letters or by hand on the order form, so finance, billing and revenue recognition never see them.
-* [Single-threaded deals](failure-modes/single-threaded-deals.md) *(draft)* - Opportunities depend on one buyer contact, usually not the decision-maker, so they stall or die when that person can't get a yes.
-* [SLA breaches not tracked](failure-modes/sla-breaches-not-tracked.md) *(draft)* - Service levels between teams are written down but nobody measures them, so breaches go unseen, managers aren't alerted and the targets stop meaning anything.
-* [Slow or untiered lead response](failure-modes/slow-untiered-lead-response.md) *(draft)* - Hand-raisers wait as long as content downloads, or every lead waits too long for a first touch.
-* [Stage and status mixed up](failure-modes/stage-and-status-mixed.md) *(draft)* - One field tries to say both how far a lead has come and what a rep is doing with it, so leads get stuck or lose their history.
-* [Stale pipeline left open](failure-modes/stale-pipeline.md) *(draft)* - Opportunities with past or repeatedly pushed close dates, or no activity, stay open, inflating pipeline and coverage.
-* [Stale playbooks and battlecards](failure-modes/stale-playbooks-and-battlecards.md) *(draft)* - Rules of engagement, SOPs, playbooks and battlecards were never written, or have no owner, review date or refresh trigger, so they drift from current processes, prices and competitors, and reps stop using them.
-* [Stale scoring model](failure-modes/stale-scoring-model.md) *(draft)* - Lead and account scores were set once and never tested against wins, and engagement never decays.
-* [Leads stuck unassigned](failure-modes/unassigned-leads.md) *(draft)* - Leads that match no routing rule, arrive out of hours, or belong to someone who has left sit with a default owner or in a queue nobody watches.
-* [Unbalanced territories](failure-modes/unbalanced-territories.md) *(draft)* - Territories are drawn on past sales or convenience, so some reps have far more opportunity or workload than others.
-* [Usage delivered but not billed](failure-modes/unbilled-usage.md) *(draft)* - The product meters usage above a commitment or on pay-as-you-go, but billing never invoices it, or invoices it at the wrong rate.
-* [Unclear discount authority](failure-modes/unclear-discount-authority.md) *(draft)* - Nobody can say in writing who may approve which discount or term, or the CRM doesn't enforce it, so discounts are set by whoever answers first and drift deeper at quarter end.
-* [Unclear ownership of expansion](failure-modes/unclear-expansion-ownership.md) *(draft)* - Nobody has decided whether sales or customer success owns upsell, cross-sell and renewal at existing customers, so expansion is missed, fought over or paid twice.
-* [Undefined lifecycle stages](failure-modes/undefined-lifecycle-stages.md) *(draft)* - MAL, MQL, SAL and SQL have no written, agreed definitions, so each team counts them differently.
-* [Win rate without a definition](failure-modes/undefined-win-rate.md) *(draft)* - Win rate is reported without saying whether it counts deals or value, where counting starts, or how no-decision deals are treated, so it can't be compared or trusted.
-* [Undocumented CRM fields](failure-modes/undocumented-crm-fields.md) *(draft)* - CRM fields are added on request with no written meaning, allowed values, owner or user, so people fill them in differently, reports disagree and nobody dares remove anything.
-* [Stage requirements that aren't enforced](failure-modes/unenforced-stage-requirements.md) *(draft)* - Required information for each stage is written down or shown on screen but not enforced, so opportunities advance with blank or placeholder fields.
-* [Uneven lead distribution](failure-modes/uneven-lead-distribution.md) *(draft)* - Round robin ignores capacity, time off and ramping, so some reps are flooded while others wait.
-* [Ramp and attrition left out of the plan](failure-modes/unplanned-ramp-and-attrition.md) *(draft)* - The capacity plan counts every planned head as fully productive for the whole year, with no ramp curve, hiring delay or attrition.
-* [Loss reasons nobody can learn from](failure-modes/unreliable-loss-reasons.md) *(draft)* - Loss reasons are a single picklist chosen by the rep, often naming an outcome, with no detail and no buyer feedback, so win/loss analysis repeats the reps' view.
-* [Automation changes made without testing](failure-modes/untested-automation-changes.md) *(draft)* - CRM automations, rules and integrations are changed straight in the live system, without a sandbox test, sign-off or record, so changes break routing, renewals or data and nobody can say what changed.
-* [Support load with no tiers](failure-modes/untiered-support-load.md) *(draft)* - Every customer shares one support queue with one target, so low-revenue accounts take most support time while high-revenue accounts wait.
-* [Usage revenue forecast like bookings](failure-modes/usage-forecast-as-bookings.md) *(draft)* - A usage-priced business forecasts revenue from signed deals and pipeline alone, so consumption shortfalls and overages surprise it.
+* [Account hierarchy missing](failure-modes/account-hierarchy-missing.md) - Subsidiaries, teams and buying units of one customer sit as separate, unlinked accounts, so segment, roll-ups, routing, customer counts and expansion are all wrong.
+* [AI workflows without an owner](failure-modes/agent-workflows-without-an-owner.md) - AI agents and AI-assisted workflows touch leads, deals or customers, but nobody is named as owner of their mistakes, there is no human-review rule and no change control.
+* [AI SDR deployed without a baseline](failure-modes/ai-sdr-without-baseline.md) - An AI agent answers, qualifies or contacts leads without a measured human baseline, a shadow period or a named reviewer, so nobody can tell whether it helps or harms.
+* [Booked deal differs from the contract](failure-modes/booked-deal-differs-from-contract.md) - The won opportunity, the billing schedule and the signed paper disagree, because terms were changed after approval, added by hand, or agreed outside the contract, and nobody compares them.
+* [Churn not classified](failure-modes/churn-not-classified.md) - Lost renewals are closed with no churn outcome, no avoidable or unavoidable flag, and no written explanation, so nobody can say why customers leave or which losses could have been prevented.
+* [Compensation plan that pays for the wrong behaviour](failure-modes/comp-pays-wrong-behaviour.md) - Commission, credit and quota rules reward deal timing, discounting, or revenue the seller didn't influence, instead of the outcomes the company wants.
+* [Conflicting metric definitions](failure-modes/conflicting-metric-definitions.md) - The same metric name means different things in different teams, reports or decks, so the numbers disagree and meetings argue about whose number is right.
+* [Customers contacted only at renewal](failure-modes/contact-only-at-renewal.md) - Nobody talks to the customer between kickoff and the renewal, so falling adoption, a lost champion or new needs are found only when the contract is up.
+* [Context lost at the CS handoff](failure-modes/context-lost-at-cs-handoff.md) - The customer success manager starts without the goals, success measures, stakeholders, risks and promises the seller collected, so the customer repeats themselves and onboarding starts from scratch.
+* [Custom deal sold without a feasibility check](failure-modes/custom-deal-without-feasibility-check.md) - A custom product, delivery or roadmap commitment is quoted and signed before engineering or delivery confirms it can be built and supported.
+* [Decks built by hand](failure-modes/decks-built-by-hand.md) - All-hands, QBR and board decks are rebuilt each time from exports and spreadsheets instead of from a standing dashboard, so numbers drift between decks and preparation eats days.
+* [Discounting before value is agreed](failure-modes/early-discounting.md) - Reps offer or discuss discounts before the buyer has agreed the value, which goes with lower win rates and lower prices.
+* [Fixed coverage rule](failure-modes/fixed-coverage-rule.md) - Pipeline coverage is set at a fixed multiple, such as 3 times, whatever the company's own conversion, cycle length or segment.
+* [Forecast bias: sandbagging and happy ears](failure-modes/forecast-bias.md) - Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias.
+* [Forecast call on stale data](failure-modes/forecast-call-on-stale-data.md) - The weekly forecast call runs before the pipeline is updated and cleaned, so the number rests on old close dates, stages and amounts.
+* [Forecast by gut, with no category rules](failure-modes/forecast-without-category-rules.md) - Forecast categories exist in the CRM but have no written evidence rules, so each rep's commit means something different and the forecast is a guess.
+* [Health score never tested against churn](failure-modes/health-score-not-validated.md) - The customer health score uses inputs and weights someone chose, and nobody has checked whether red accounts actually churn more than green ones.
+* [ICP not usable in data](failure-modes/icp-not-in-data.md) - The ICP exists as a description, but the CRM has no reliable fields for it, so scoring, routing and territories can't use it.
+* [Accounts held but not worked](failure-modes/idle-owned-accounts.md) - Reps own more accounts than they can work, with no cap or expiry, so good accounts sit idle and other reps and BDRs can't touch them.
+* [Manual provisioning after close](failure-modes/manual-provisioning-after-close.md) - After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract.
+* [Marketing measured on lead volume](failure-modes/marketing-measured-on-lead-volume.md) - Marketing's target is leads or MQLs, not pipeline, so volume rises while quality and sales acceptance fall.
+* [No path back from nurture](failure-modes/no-recycle-path.md) - Leads that say "not now" go into nurture and never come back to sales, or come back without their history.
+* [Onboarding without success criteria](failure-modes/onboarding-without-success-criteria.md) - Onboarding runs with no agreed baseline, success measure or first-value milestone, so nobody can tell whether the customer got value or when onboarding is done.
+* [Routing rules nobody can explain](failure-modes/opaque-routing-rules.md) - Routing logic is spread across tools, written in an order nobody documented, and changed without testing, so nobody can say why a lead went where it did.
+* [Overdue invoices not chased](failure-modes/overdue-invoices-not-chased.md) - First invoices go out late and overdue balances sit with no owner, so cash arrives weeks after it should.
+* [Leads at owned accounts misrouted](failure-modes/owned-account-leads-misrouted.md) - Leads from customers or accounts with an owner go into the new-business queue instead of to the account executive or CSM who should have them.
+* [Pipeline credit disputed between teams](failure-modes/pipeline-credit-disputed.md) - Marketing, business development, sales and partners each claim the same pipeline, because who sourced it and how it arrived are mixed in one field or overwritten.
+* [Pricing or meter change surprises customers](failure-modes/pricing-change-surprises-customers.md) - A price increase or a change in what is metered reaches customers' invoices before they understand it, leading to disputes, refunds and churn.
+* [Product launched before it can be quoted](failure-modes/product-launched-before-quoting-ready.md) - A new product or bundle goes on sale before its terms, pricing, CRM and CPQ products, price book entries, calculators, order forms and billing set-up exist.
+* [Quotas set top-down without a capacity check](failure-modes/quota-without-capacity.md) - The revenue target is divided among sellers as quota without checking it against ramped capacity, pipeline and attainment history.
+* [Quote, order and invoice don't match](failure-modes/quote-order-mismatch.md) - The signed quote, the opportunity, the order, what is provisioned and what is invoiced disagree, so revenue leaks or customers are billed wrongly.
+* [Quotes built outside the CRM](failure-modes/quotes-outside-the-crm.md) - Quotes are made in documents, spreadsheets or a tool that isn't tied to the opportunity, so prices, products and approvals can't be checked and data is retyped downstream.
+* [Redlines on every deal](failure-modes/redlines-on-every-deal.md) - Any buyer can redline the contract or send its own paper, whatever the deal size, so legal is a bottleneck and small deals carry enterprise contract cycles.
+* [Renewal not created when the deal closes](failure-modes/renewal-not-created-at-close.md) - Closing a new-business, upsell or add-on deal doesn't create or update the matching renewal opportunity, so renewals depend on someone remembering and the renewable amount is wrong.
+* [Renewals worked late, through new-business stages](failure-modes/renewals-worked-late.md) - Renewal opportunities aren't created ahead of term end, or run through new-business stages with no due date or renewable amount, so risk is found too late and renewal rates can't be measured.
+* [Reviews without actions](failure-modes/reviews-without-actions.md) - Hygiene reviews, lookbacks and QBRs end in discussion, not in CRM changes or owned commitments, so the same problems return.
+* [RevOps run as a ticket queue](failure-modes/revops-as-ticket-queue.md) - RevOps has no written mandate or authority, so it spends its time on incoming requests and admin, and planning, data and process work never gets done.
+* [RPO read as a revenue forecast](failure-modes/rpo-read-as-forecast.md) - Contracted revenue not yet recognised (RPO and cRPO) is used as the revenue forecast, although it leaves out pay-as-you-go and arrears-billed usage and depends on when customers consume.
+* [SDR handoff without agreed criteria](failure-modes/sdr-handoff-without-criteria.md) - SDRs hand meetings to account executives with no written definition of a qualified meeting and no acceptance step, so many are rejected or quietly dropped.
+* [Security review found late](failure-modes/security-review-found-late.md) - The buyer's security, privacy or vendor review is discovered after the commercial terms are agreed, so a deal the forecast counted as closing slips by weeks.
+* [Segments that don't predict the deal](failure-modes/segments-dont-predict-deals.md) - Segment lines are set on an easy measure (often headcount) that doesn't match deal size or buying process, so teams, pricing and coverage are aimed at the wrong accounts.
+* [Self-serve and sales run as separate funnels](failure-modes/self-serve-and-sales-split.md) - Product signups and sales leads live in separate systems and stages, so product signals never reach sales and nobody owns the accounts in between.
+* [Stages describe seller activity, not buyer progress](failure-modes/seller-activity-stages.md) - Opportunity stages are named after things the seller does (demo, proposal sent) and have no exit criteria, so a stage says little about whether the buyer will buy.
+* [Side terms agreed outside the deal desk](failure-modes/side-terms-outside-deal-desk.md) - Reps agree terms by email, in side letters or by hand on the order form, so finance, billing and revenue recognition never see them.
+* [Single-threaded deals](failure-modes/single-threaded-deals.md) - Opportunities depend on one buyer contact, usually not the decision-maker, so they stall or die when that person can't get a yes.
+* [SLA breaches not tracked](failure-modes/sla-breaches-not-tracked.md) - Service levels between teams are written down but nobody measures them, so breaches go unseen, managers aren't alerted and the targets stop meaning anything.
+* [Slow or untiered lead response](failure-modes/slow-untiered-lead-response.md) - Hand-raisers wait as long as content downloads, or every lead waits too long for a first touch.
+* [Stage and status mixed up](failure-modes/stage-and-status-mixed.md) - One field tries to say both how far a lead has come and what a rep is doing with it, so leads get stuck or lose their history.
+* [Stale pipeline left open](failure-modes/stale-pipeline.md) - Opportunities with past or repeatedly pushed close dates, or no activity, stay open, inflating pipeline and coverage.
+* [Stale playbooks and battlecards](failure-modes/stale-playbooks-and-battlecards.md) - Rules of engagement, SOPs, playbooks and battlecards were never written, or have no owner, review date or refresh trigger, so they drift from current processes, prices and competitors, and reps stop using them.
+* [Stale scoring model](failure-modes/stale-scoring-model.md) - Lead and account scores were set once and never tested against wins, and engagement never decays.
+* [Leads stuck unassigned](failure-modes/unassigned-leads.md) - Leads that match no routing rule, arrive out of hours, or belong to someone who has left sit with a default owner or in a queue nobody watches.
+* [Unbalanced territories](failure-modes/unbalanced-territories.md) - Territories are drawn on past sales or convenience, so some reps have far more opportunity or workload than others.
+* [Usage delivered but not billed](failure-modes/unbilled-usage.md) - The product meters usage above a commitment or on pay-as-you-go, but billing never invoices it, or invoices it at the wrong rate.
+* [Unclear discount authority](failure-modes/unclear-discount-authority.md) - Nobody can say in writing who may approve which discount or term, or the CRM doesn't enforce it, so discounts are set by whoever answers first and drift deeper at quarter end.
+* [Unclear ownership of expansion](failure-modes/unclear-expansion-ownership.md) - Nobody has decided whether sales or customer success owns upsell, cross-sell and renewal at existing customers, so expansion is missed, fought over or paid twice.
+* [Undefined lifecycle stages](failure-modes/undefined-lifecycle-stages.md) - MAL, MQL, SAL and SQL have no written, agreed definitions, so each team counts them differently.
+* [Win rate without a definition](failure-modes/undefined-win-rate.md) - Win rate is reported without saying whether it counts deals or value, where counting starts, or how no-decision deals are treated, so it can't be compared or trusted.
+* [Undocumented CRM fields](failure-modes/undocumented-crm-fields.md) - CRM fields are added on request with no written meaning, allowed values, owner or user, so people fill them in differently, reports disagree and nobody dares remove anything.
+* [Stage requirements that aren't enforced](failure-modes/unenforced-stage-requirements.md) - Required information for each stage is written down or shown on screen but not enforced, so opportunities advance with blank or placeholder fields.
+* [Uneven lead distribution](failure-modes/uneven-lead-distribution.md) - Round robin ignores capacity, time off and ramping, so some reps are flooded while others wait.
+* [Ramp and attrition left out of the plan](failure-modes/unplanned-ramp-and-attrition.md) - The capacity plan counts every planned head as fully productive for the whole year, with no ramp curve, hiring delay or attrition.
+* [Loss reasons nobody can learn from](failure-modes/unreliable-loss-reasons.md) - Loss reasons are a single picklist chosen by the rep, often naming an outcome, with no detail and no buyer feedback, so win/loss analysis repeats the reps' view.
+* [Automation changes made without testing](failure-modes/untested-automation-changes.md) - CRM automations, rules and integrations are changed straight in the live system, without a sandbox test, sign-off or record, so changes break routing, renewals or data and nobody can say what changed.
+* [Support load with no tiers](failure-modes/untiered-support-load.md) - Every customer shares one support queue with one target, so low-revenue accounts take most support time while high-revenue accounts wait.
+* [Usage revenue forecast like bookings](failure-modes/usage-forecast-as-bookings.md) - A usage-priced business forecasts revenue from signed deals and pipeline alone, so consumption shortfalls and overages surprise it.
 
 # Metrics
 
-* [ARR bridge](metrics/arr-bridge.md) *(draft)* - How annual recurring revenue moved from the start to the end of a period: new, expansion, contraction and churn.
-* [ARR per employee (ARR per FTE)](metrics/arr-per-employee.md) *(draft)* - Annual recurring revenue divided by full-time-equivalent headcount.
-* [Automation failure rate](metrics/automation-failure-rate.md) *(draft)* - Share of CRM automation runs in a period that end in an error, plus a count of active automations that failed or ran nothing at all.
-* [Average discount by band](metrics/average-discount-by-band.md) *(draft)* - Average discount off list price on closed-won deals, cut by deal-size band, segment, approval level and week of the quarter.
-* [Booking accuracy](metrics/booking-accuracy.md) *(draft)* - Share of closed-won deals whose booking matches the signed paper the first time order management or finance checks it.
-* [Bookings, billings and revenue](metrics/bookings-billings-revenue.md) *(draft)* - Three different numbers: contract value signed, amounts invoiced, and revenue recognised as the service is delivered.
-* [Burn multiple](metrics/burn-multiple.md) *(draft)* - Net cash burned in a period divided by net new ARR added in the same period.
-* [CAC payback period](metrics/cac-payback-period.md) *(draft)* - Months of gross profit from new customers needed to recover the sales and marketing cost of winning them.
-* [Capacity coverage](metrics/capacity-coverage.md) *(draft)* - Planned productive sales capacity (ramped rep equivalents times steady-state productivity) divided by the bookings target.
-* [Close-date push rate](metrics/close-date-push-rate.md) *(draft)* - Share of open opportunities whose close date has moved out of its original month or quarter, or into the past.
-* [Commit slip rate](metrics/commit-slip-rate.md) *(draft)* - Share of the value or deals in the commit forecast category at a fixed point in the period that didn't close won in that period.
-* [Commitment burn rate](metrics/commitment-burn-rate.md) *(draft)* - How fast a customer is using up a prepaid credit balance or dollar commitment, against how much of the term has passed, with the projected date it runs out.
-* [Competitive win rate](metrics/competitive-win-rate.md) *(draft)* - Win rate on closed opportunities where a named competitor was present, reported by competitor, using the same definition as opportunity win rate.
-* [Contract cycle time](metrics/contract-cycle-time.md) *(draft)* - Days from sending the contract or order form to full signature, split by deal size and by whose paper was used.
-* [CRM update cutoff compliance](metrics/crm-update-cutoff-compliance.md) *(draft)* - Share of in-scope open opportunities that are current and free of hygiene exceptions at the weekly CRM update cutoff.
-* [Customer acquisition cost (CAC)](metrics/customer-acquisition-cost.md) *(draft)* - Sales and marketing cost to win one new customer, or one dollar of new ARR (CAC ratio).
-* [Customer lifetime value (LTV)](metrics/customer-lifetime-value.md) *(draft)* - Gross profit (or contribution) a customer generates over its whole relationship with the company.
-* [Customer satisfaction score (CSAT)](metrics/customer-satisfaction-score.md) *(draft)* - Share of surveyed customers who rate a resolved support ticket as satisfactory, reported by tier and ticket type.
-* [Days sales outstanding (DSO)](metrics/days-sales-outstanding.md) *(draft)* - How many days of sales are sitting unpaid in accounts receivable: the average time invoices take to turn into cash.
-* [Deal desk turnaround time](metrics/deal-desk-turnaround-time.md) *(draft)* - Time from a complete deal desk request to its decision, with first-time approval accuracy tracked alongside.
-* [Deal profile by segment](metrics/deal-profile-by-segment.md) *(draft)* - Average deal size, sales cycle and win rate in each segment: the check that segments really differ.
-* [Duplicate record rate](metrics/duplicate-record-rate.md) *(draft)* - Share of account, contact and lead records that duplicate another record of the same object, by a written matching key.
-* [Enablement content usage](metrics/enablement-content-usage.md) *(draft)* - How much of the enablement library reps actually use, and on which deals: opens of playbooks, SOPs and battlecards by rep, page and open opportunity.
-* [First response time](metrics/first-response-time.md) *(draft)* - Time from a customer raising a support ticket to the first human reply, reported by support tier against that tier's target.
-* [Forecast accuracy](metrics/forecast-accuracy.md) *(draft)* - How far the forecast made at a fixed point in a period was from the actual result, measured the same way every period.
-* [Forecast category conversion](metrics/forecast-category-conversion.md) *(draft)* - For each forecast category (commit, best case, pipeline), the share of its value at a fixed point in the period that closed won in the period.
-* [Gross margin](metrics/gross-margin.md) *(draft)* - Revenue minus cost of goods sold, as a share of revenue.
-* [Gross revenue retention (GRR)](metrics/gross-revenue-retention.md) *(draft)* - Share of recurring revenue from existing customers kept over a period, counting churn and downgrades but not expansion, so it can't exceed 100%.
-* [Health score churn lift](metrics/health-score-churn-lift.md) *(draft)* - How much more often accounts the health score marked at risk actually churned, compared with all accounts: the check that the score predicts anything.
-* [Idle owned account rate](metrics/idle-owned-account-rate.md) *(draft)* - Share of accounts with an owner but no open opportunity and no activity for longer than the agreed period.
-* [Lead disposition coverage](metrics/lead-disposition-coverage.md) *(draft)* - Share of worked leads that reach an outcome (qualified, disqualified, nurture or recycled) within the SLA window.
-* [Lead distribution balance](metrics/lead-distribution-balance.md) *(draft)* - How evenly routed leads are spread across the reps in a team, adjusted for each rep's capacity.
-* [Lead reassignment rate](metrics/lead-reassignment-rate.md) *(draft)* - Share of routed leads whose owner changes after the first assignment.
-* [Lead stage conversion rate](metrics/lead-stage-conversion-rate.md) *(draft)* - Share of leads in one lifecycle stage that reach the next, measured by cohort.
-* [Logo churn rate](metrics/logo-churn-rate.md) *(draft)* - Share of customers at the start of a period who stopped being customers by its end, counted by account rather than by revenue.
-* [Loss reason quality](metrics/loss-reason-quality.md) *(draft)* - Share of lost opportunities with a cause-level loss reason, required detail, and, for a sample, buyer confirmation.
-* [LTV to CAC ratio](metrics/ltv-to-cac-ratio.md) *(draft)* - Customer lifetime value divided by customer acquisition cost.
-* [Magic number](metrics/magic-number.md) *(draft)* - New or net new ARR (or annualised revenue) generated per dollar of prior-period sales and marketing spend.
-* [Marketing spend ratio](metrics/marketing-spend-ratio.md) *(draft)* - Marketing spend, and sales and marketing spend together, as a share of revenue or ARR.
-* [Metric definition coverage](metrics/metric-definition-coverage.md) *(draft)* - Share of the metrics shown on leadership dashboards and decks that have one written definition with a formula, a source and a named owner.
-* [MQL acceptance rate](metrics/mql-acceptance-rate.md) *(draft)* - Share of MQLs that sales accepts (SAL) rather than rejects, in a cohort.
-* [Net new ARR](metrics/net-new-arr.md) *(draft)* - Ending ARR minus starting ARR for a period: new plus expansion, less contraction and churn.
-* [Net revenue retention (NRR)](metrics/net-revenue-retention.md) *(draft)* - Recurring revenue from an existing customer group at the end of a period, including expansion, as a share of what the same group paid at the start.
-* [Non-standard deal share](metrics/non-standard-deal-share.md) *(draft)* - Share of closed-won deals that needed at least one approval beyond the rep's authority or carried a term outside the approved standards, with the share fully approved before signature.
-* [Onboarding duration](metrics/onboarding-duration.md) *(draft)* - Days from the start of onboarding (the later of contract start and provisioning complete) to the onboarding exit, reported by product type and tier.
-* [Opportunity stage conversion](metrics/opportunity-stage-conversion.md) *(draft)* - Share of opportunities entering a stage that reach the next stage, and eventually close won, tracked by cohort.
-* [Opportunity win rate](metrics/opportunity-win-rate.md) *(draft)* - Closed-won opportunities as a share of closed opportunities, with the definition stated: count or value, and how no-decision is treated.
-* [Pipeline coverage](metrics/pipeline-coverage.md) *(draft)* - Open pipeline for a period divided by the target still to be closed in it.
-* [Pipeline per SDR](metrics/pipeline-per-sdr.md) *(draft)* - Value of qualified pipeline created per ramped SDR per year: the output measure for a business development team.
-* [PQA conversion to opportunity](metrics/pqa-to-opportunity-rate.md) *(draft)* - Share of product qualified accounts that a rep works and turns into an opportunity within an agreed time.
-* [Product adoption depth](metrics/product-adoption-depth.md) *(draft)* - How much of what a customer bought, or could use, they actually use: share of licences active, products or modules in use, use cases live, or integrations connected.
-* [Quota attainment](metrics/quota-attainment.md) *(draft)* - Each seller's closed, credited result as a share of quota, and the share of sellers at or above quota.
-* [Quota-to-OTE ratio](metrics/quota-to-ote-ratio.md) *(draft)* - A seller's annual quota divided by their on-target earnings: how much they must sell for each unit of target pay.
-* [Quote data integrity](metrics/quote-data-integrity.md) *(draft)* - A set of four exception counts: quotes with no opportunity, advanced or won opportunities with no quote, quotes with blank product or price, and quote–opportunity mismatches.
-* [Quote turnaround time](metrics/quote-turnaround-time.md) *(draft)* - Time from a rep starting a quote to the quote being ready to send, including any approval wait.
-* [Recycled lead reactivation rate](metrics/recycled-lead-reactivation-rate.md) *(draft)* - Share of leads sent to nurture or recycled that reach MQL again within a set period.
-* [Remaining performance obligations (RPO and cRPO)](metrics/remaining-performance-obligations.md) *(draft)* - Contracted revenue not yet recognised; cRPO is the part expected within 12 months.
-* [Renewal opportunity lead time](metrics/renewal-opportunity-lead-time.md) *(draft)* - Days between a renewal opportunity being created (or first worked) and the end of the contract term it renews.
-* [Rep ramp time](metrics/rep-ramp-time.md) *(draft)* - How long a new seller takes to reach full, steady-state productivity, and the ramp curve on the way.
-* [Rule of 40](metrics/rule-of-40.md) *(draft)* - Revenue growth rate plus profit margin; 40% or more is the target for scaled software companies.
-* [Runway](metrics/runway.md) *(draft)* - Months until cash runs out at the current net burn.
-* [SaaS quick ratio](metrics/saas-quick-ratio.md) *(draft)* - Recurring revenue gained (new plus expansion) divided by recurring revenue lost (churn plus contraction) in a period.
-* [Sales cycle length](metrics/sales-cycle-length.md) *(draft)* - Days from opportunity acceptance to close, for won deals and separately for lost ones.
-* [Sales velocity](metrics/sales-velocity.md) *(draft)* - Revenue a sales team closes per day, from the number of qualified deals, win rate, average deal size and sales cycle.
-* [SDR meeting conversion rate](metrics/sdr-meeting-conversion-rate.md) *(draft)* - Share of meetings held by SDRs that the account executive accepts as a qualified opportunity.
-* [Security review cycle time](metrics/security-review-cycle-time.md) *(draft)* - Days from the buyer's security or vendor-risk request to the buyer's approval, and how early in the deal the request arrived.
-* [Seller attrition rate](metrics/seller-attrition-rate.md) *(draft)* - The share of sellers in a role who leave in a year, voluntarily or not.
-* [SLA compliance rate](metrics/sla-compliance-rate.md) *(draft)* - Share of handoffs between teams that the receiving team acted on within its written service level, by handoff, team and period.
-* [Sourced pipeline share](metrics/sourced-pipeline-share.md) *(draft)* - Share of new pipeline created by each source (marketing, business development, account executives, partners, the product, existing customers), with the channel recorded separately.
-* [Stage field completeness](metrics/stage-field-completeness.md) *(draft)* - Share of opportunities in each stage with that stage's required fields filled in.
-* [Stakeholders per opportunity](metrics/stakeholders-per-opportunity.md) *(draft)* - How many buyer-side contacts are engaged on an open opportunity, and whether a decision-maker is among them by an early stage.
-* [Territory potential balance](metrics/territory-potential-balance.md) *(draft)* - How far each territory's opportunity and workload differ from the team average.
-* [Tickets per account by tier](metrics/tickets-per-account-by-tier.md) *(draft)* - Support tickets per account in each customer tier, read next to each tier's share of clients and revenue.
-* [Time to assignment](metrics/time-to-assignment.md) *(draft)* - Time from a lead becoming routable to it having a named owner who has been alerted.
-* [Time to first touch](metrics/time-to-first-touch.md) *(draft)* - Time from a lead's hand-raise or MQL to the first real contact attempt by a rep, measured per intent tier.
-* [Time to provision](metrics/time-to-provision.md) *(draft)* - Days from closed won (or the contract start date, if later) to the customer having live access to what they bought.
-* [Time to value](metrics/time-to-value.md) *(draft)* - Days from a new customer's start date to the first-value event defined for their product.
-* [Unassigned lead rate](metrics/unassigned-lead-rate.md) *(draft)* - Share of routable leads sitting with a default owner, a catch-all queue or no owner.
-* [Unbilled usage rate](metrics/unbilled-usage-rate.md) *(draft)* - Share of metered, billable usage in a period that has no matching invoice line at the contract rate.
-* [Won without provisioning](metrics/won-without-provisioning.md) *(draft)* - Share of closed-won deals past their provisioning service level that have no provisioning or delivery record.
+* [ARR bridge](metrics/arr-bridge.md) - How annual recurring revenue moved from the start to the end of a period: new, expansion, contraction and churn.
+* [ARR per employee (ARR per FTE)](metrics/arr-per-employee.md) - Annual recurring revenue divided by full-time-equivalent headcount.
+* [Automation failure rate](metrics/automation-failure-rate.md) - Share of CRM automation runs in a period that end in an error, plus a count of active automations that failed or ran nothing at all.
+* [Average discount by band](metrics/average-discount-by-band.md) - Average discount off list price on closed-won deals, cut by deal-size band, segment, approval level and week of the quarter.
+* [Booking accuracy](metrics/booking-accuracy.md) - Share of closed-won deals whose booking matches the signed paper the first time order management or finance checks it.
+* [Bookings, billings and revenue](metrics/bookings-billings-revenue.md) - Three different numbers: contract value signed, amounts invoiced, and revenue recognised as the service is delivered.
+* [Burn multiple](metrics/burn-multiple.md) - Net cash burned in a period divided by net new ARR added in the same period.
+* [CAC payback period](metrics/cac-payback-period.md) - Months of gross profit from new customers needed to recover the sales and marketing cost of winning them.
+* [Capacity coverage](metrics/capacity-coverage.md) - Planned productive sales capacity (ramped rep equivalents times steady-state productivity) divided by the bookings target.
+* [Close-date push rate](metrics/close-date-push-rate.md) - Share of open opportunities whose close date has moved out of its original month or quarter, or into the past.
+* [Commit slip rate](metrics/commit-slip-rate.md) - Share of the value or deals in the commit forecast category at a fixed point in the period that didn't close won in that period.
+* [Commitment burn rate](metrics/commitment-burn-rate.md) - How fast a customer is using up a prepaid credit balance or dollar commitment, against how much of the term has passed, with the projected date it runs out.
+* [Competitive win rate](metrics/competitive-win-rate.md) - Win rate on closed opportunities where a named competitor was present, reported by competitor, using the same definition as opportunity win rate.
+* [Contract cycle time](metrics/contract-cycle-time.md) - Days from sending the contract or order form to full signature, split by deal size and by whose paper was used.
+* [CRM update cutoff compliance](metrics/crm-update-cutoff-compliance.md) - Share of in-scope open opportunities that are current and free of hygiene exceptions at the weekly CRM update cutoff.
+* [Customer acquisition cost (CAC)](metrics/customer-acquisition-cost.md) - Sales and marketing cost to win one new customer, or one dollar of new ARR (CAC ratio).
+* [Customer lifetime value (LTV)](metrics/customer-lifetime-value.md) - Gross profit (or contribution) a customer generates over its whole relationship with the company.
+* [Customer satisfaction score (CSAT)](metrics/customer-satisfaction-score.md) - Share of surveyed customers who rate a resolved support ticket as satisfactory, reported by tier and ticket type.
+* [Days sales outstanding (DSO)](metrics/days-sales-outstanding.md) - How many days of sales are sitting unpaid in accounts receivable: the average time invoices take to turn into cash.
+* [Deal desk turnaround time](metrics/deal-desk-turnaround-time.md) - Time from a complete deal desk request to its decision, with first-time approval accuracy tracked alongside.
+* [Deal profile by segment](metrics/deal-profile-by-segment.md) - Average deal size, sales cycle and win rate in each segment: the check that segments really differ.
+* [Duplicate record rate](metrics/duplicate-record-rate.md) - Share of account, contact and lead records that duplicate another record of the same object, by a written matching key.
+* [Enablement content usage](metrics/enablement-content-usage.md) - How much of the enablement library reps actually use, and on which deals: opens of playbooks, SOPs and battlecards by rep, page and open opportunity.
+* [First response time](metrics/first-response-time.md) - Time from a customer raising a support ticket to the first human reply, reported by support tier against that tier's target.
+* [Forecast accuracy](metrics/forecast-accuracy.md) - How far the forecast made at a fixed point in a period was from the actual result, measured the same way every period.
+* [Forecast category conversion](metrics/forecast-category-conversion.md) - For each forecast category (commit, best case, pipeline), the share of its value at a fixed point in the period that closed won in the period.
+* [Gross margin](metrics/gross-margin.md) - Revenue minus cost of goods sold, as a share of revenue.
+* [Gross revenue retention (GRR)](metrics/gross-revenue-retention.md) - Share of recurring revenue from existing customers kept over a period, counting churn and downgrades but not expansion, so it can't exceed 100%.
+* [Health score churn lift](metrics/health-score-churn-lift.md) - How much more often accounts the health score marked at risk actually churned, compared with all accounts: the check that the score predicts anything.
+* [Idle owned account rate](metrics/idle-owned-account-rate.md) - Share of accounts with an owner but no open opportunity and no activity for longer than the agreed period.
+* [Lead disposition coverage](metrics/lead-disposition-coverage.md) - Share of worked leads that reach an outcome (qualified, disqualified, nurture or recycled) within the SLA window.
+* [Lead distribution balance](metrics/lead-distribution-balance.md) - How evenly routed leads are spread across the reps in a team, adjusted for each rep's capacity.
+* [Lead reassignment rate](metrics/lead-reassignment-rate.md) - Share of routed leads whose owner changes after the first assignment.
+* [Lead stage conversion rate](metrics/lead-stage-conversion-rate.md) - Share of leads in one lifecycle stage that reach the next, measured by cohort.
+* [Logo churn rate](metrics/logo-churn-rate.md) - Share of customers at the start of a period who stopped being customers by its end, counted by account rather than by revenue.
+* [Loss reason quality](metrics/loss-reason-quality.md) - Share of lost opportunities with a cause-level loss reason, required detail, and, for a sample, buyer confirmation.
+* [LTV to CAC ratio](metrics/ltv-to-cac-ratio.md) - Customer lifetime value divided by customer acquisition cost.
+* [Magic number](metrics/magic-number.md) - New or net new ARR (or annualised revenue) generated per dollar of prior-period sales and marketing spend.
+* [Marketing spend ratio](metrics/marketing-spend-ratio.md) - Marketing spend, and sales and marketing spend together, as a share of revenue or ARR.
+* [Metric definition coverage](metrics/metric-definition-coverage.md) - Share of the metrics shown on leadership dashboards and decks that have one written definition with a formula, a source and a named owner.
+* [MQL acceptance rate](metrics/mql-acceptance-rate.md) - Share of MQLs that sales accepts (SAL) rather than rejects, in a cohort.
+* [Net new ARR](metrics/net-new-arr.md) - Ending ARR minus starting ARR for a period: new plus expansion, less contraction and churn.
+* [Net revenue retention (NRR)](metrics/net-revenue-retention.md) - Recurring revenue from an existing customer group at the end of a period, including expansion, as a share of what the same group paid at the start.
+* [Non-standard deal share](metrics/non-standard-deal-share.md) - Share of closed-won deals that needed at least one approval beyond the rep's authority or carried a term outside the approved standards, with the share fully approved before signature.
+* [Onboarding duration](metrics/onboarding-duration.md) - Days from the start of onboarding (the later of contract start and provisioning complete) to the onboarding exit, reported by product type and tier.
+* [Opportunity stage conversion](metrics/opportunity-stage-conversion.md) - Share of opportunities entering a stage that reach the next stage, and eventually close won, tracked by cohort.
+* [Opportunity win rate](metrics/opportunity-win-rate.md) - Closed-won opportunities as a share of closed opportunities, with the definition stated: count or value, and how no-decision is treated.
+* [Pipeline coverage](metrics/pipeline-coverage.md) - Open pipeline for a period divided by the target still to be closed in it.
+* [Pipeline per SDR](metrics/pipeline-per-sdr.md) - Value of qualified pipeline created per ramped SDR per year: the output measure for a business development team.
+* [PQA conversion to opportunity](metrics/pqa-to-opportunity-rate.md) - Share of product qualified accounts that a rep works and turns into an opportunity within an agreed time.
+* [Product adoption depth](metrics/product-adoption-depth.md) - How much of what a customer bought, or could use, they actually use: share of licences active, products or modules in use, use cases live, or integrations connected.
+* [Quota attainment](metrics/quota-attainment.md) - Each seller's closed, credited result as a share of quota, and the share of sellers at or above quota.
+* [Quota-to-OTE ratio](metrics/quota-to-ote-ratio.md) - A seller's annual quota divided by their on-target earnings: how much they must sell for each unit of target pay.
+* [Quote data integrity](metrics/quote-data-integrity.md) - A set of four exception counts: quotes with no opportunity, advanced or won opportunities with no quote, quotes with blank product or price, and quote–opportunity mismatches.
+* [Quote turnaround time](metrics/quote-turnaround-time.md) - Time from a rep starting a quote to the quote being ready to send, including any approval wait.
+* [Recycled lead reactivation rate](metrics/recycled-lead-reactivation-rate.md) - Share of leads sent to nurture or recycled that reach MQL again within a set period.
+* [Remaining performance obligations (RPO and cRPO)](metrics/remaining-performance-obligations.md) - Contracted revenue not yet recognised; cRPO is the part expected within 12 months.
+* [Renewal opportunity lead time](metrics/renewal-opportunity-lead-time.md) - Days between a renewal opportunity being created (or first worked) and the end of the contract term it renews.
+* [Rep ramp time](metrics/rep-ramp-time.md) - How long a new seller takes to reach full, steady-state productivity, and the ramp curve on the way.
+* [Rule of 40](metrics/rule-of-40.md) - Revenue growth rate plus profit margin; 40% or more is the target for scaled software companies.
+* [Runway](metrics/runway.md) - Months until cash runs out at the current net burn.
+* [SaaS quick ratio](metrics/saas-quick-ratio.md) - Recurring revenue gained (new plus expansion) divided by recurring revenue lost (churn plus contraction) in a period.
+* [Sales cycle length](metrics/sales-cycle-length.md) - Days from opportunity acceptance to close, for won deals and separately for lost ones.
+* [Sales velocity](metrics/sales-velocity.md) - Revenue a sales team closes per day, from the number of qualified deals, win rate, average deal size and sales cycle.
+* [SDR meeting conversion rate](metrics/sdr-meeting-conversion-rate.md) - Share of meetings held by SDRs that the account executive accepts as a qualified opportunity.
+* [Security review cycle time](metrics/security-review-cycle-time.md) - Days from the buyer's security or vendor-risk request to the buyer's approval, and how early in the deal the request arrived.
+* [Seller attrition rate](metrics/seller-attrition-rate.md) - The share of sellers in a role who leave in a year, voluntarily or not.
+* [SLA compliance rate](metrics/sla-compliance-rate.md) - Share of handoffs between teams that the receiving team acted on within its written service level, by handoff, team and period.
+* [Sourced pipeline share](metrics/sourced-pipeline-share.md) - Share of new pipeline created by each source (marketing, business development, account executives, partners, the product, existing customers), with the channel recorded separately.
+* [Stage field completeness](metrics/stage-field-completeness.md) - Share of opportunities in each stage with that stage's required fields filled in.
+* [Stakeholders per opportunity](metrics/stakeholders-per-opportunity.md) - How many buyer-side contacts are engaged on an open opportunity, and whether a decision-maker is among them by an early stage.
+* [Territory potential balance](metrics/territory-potential-balance.md) - How far each territory's opportunity and workload differ from the team average.
+* [Tickets per account by tier](metrics/tickets-per-account-by-tier.md) - Support tickets per account in each customer tier, read next to each tier's share of clients and revenue.
+* [Time to assignment](metrics/time-to-assignment.md) - Time from a lead becoming routable to it having a named owner who has been alerted.
+* [Time to first touch](metrics/time-to-first-touch.md) - Time from a lead's hand-raise or MQL to the first real contact attempt by a rep, measured per intent tier.
+* [Time to provision](metrics/time-to-provision.md) - Days from closed won (or the contract start date, if later) to the customer having live access to what they bought.
+* [Time to value](metrics/time-to-value.md) - Days from a new customer's start date to the first-value event defined for their product.
+* [Unassigned lead rate](metrics/unassigned-lead-rate.md) - Share of routable leads sitting with a default owner, a catch-all queue or no owner.
+* [Unbilled usage rate](metrics/unbilled-usage-rate.md) - Share of metered, billable usage in a period that has no matching invoice line at the contract rate.
+* [Won without provisioning](metrics/won-without-provisioning.md) - Share of closed-won deals past their provisioning service level that have no provisioning or delivery record.
 
 # Roles
 
-* [Analytics engineer](roles/analytics-engineer.md) *(draft)* - What an analytics or GTM data engineer does for RevOps: warehouse models, metric definitions and data foundations. Thin evidence.
-* [Business systems analyst](roles/business-systems-analyst.md) *(draft)* - What a business systems analyst on a GTM systems team does, how it differs from a RevOps analyst, and when to hire one.
-* [Compensation analyst](roles/compensation-analyst.md) *(draft)* - What a sales compensation or commissions analyst does, where the role sits, when to hire one and how it is measured.
-* [CRM administrator](roles/crm-administrator.md) *(draft)* - What a CRM or Salesforce administrator owns, when to hire one, how the role splits at scale and how it is measured.
-* [Customer success operations](roles/customer-success-operations.md) *(draft)* - What CS operations owns (health scores, renewal process, CS reporting), where it reports, and when to hire it. Thin evidence on staffing.
-* [Data scientist](roles/data-scientist.md) *(draft)* - Where a data scientist sits relative to RevOps, what GTM models they build, and when one belongs inside the RevOps team.
-* [Deal desk](roles/deal-desk.md) *(draft)* - Who staffs a deal desk (deal desk analysts and order management), when it splits out of RevOps, where it reports and how it is measured.
-* [Enablement manager](roles/enablement-manager.md) *(draft)* - What a sales enablement manager owns, where the role sits relative to RevOps, when to hire one and how it is measured.
-* [GTM engineer](roles/gtm-engineer.md) *(draft)* - What a GTM engineer builds, where the role sits, when it pays to hire one and how it is measured. Emerging role; evidence mostly vendor.
-* [GTM strategy and planning](roles/gtm-strategy-planning.md) *(draft)* - What GTM strategy and operations (sales strategy, GTM planning) owns: segmentation, coverage, capacity, territories and quotas. The most prevalent dedicated RevOps role in the evidence.
-* [Marketing operations](roles/marketing-operations.md) *(draft)* - What marketing operations owns, how it relates to RevOps, when to hire it and how it is measured. Thin evidence on staffing.
-* [RevOps analyst](roles/revops-analyst.md) *(draft)* - What a RevOps or sales analytics analyst owns, when to hire one and how the role is measured.
-* [RevOps leader](roles/revops-leader.md) *(draft)* - What a VP or head of RevOps owns, when to hire one, who they report to and how the role is measured.
-* [Sales operations](roles/sales-operations.md) *(draft)* - What sales operations owns, when to make the first sales ops hire, and how the role is measured.
+* [Analytics engineer](roles/analytics-engineer.md) - What an analytics or GTM data engineer does for RevOps: warehouse models, metric definitions and data foundations. Thin evidence.
+* [Business systems analyst](roles/business-systems-analyst.md) - What a business systems analyst on a GTM systems team does, how it differs from a RevOps analyst, and when to hire one.
+* [Compensation analyst](roles/compensation-analyst.md) - What a sales compensation or commissions analyst does, where the role sits, when to hire one and how it is measured.
+* [CRM administrator](roles/crm-administrator.md) - What a CRM or Salesforce administrator owns, when to hire one, how the role splits at scale and how it is measured.
+* [Customer success operations](roles/customer-success-operations.md) - What CS operations owns (health scores, renewal process, CS reporting), where it reports, and when to hire it. Thin evidence on staffing.
+* [Data scientist](roles/data-scientist.md) - Where a data scientist sits relative to RevOps, what GTM models they build, and when one belongs inside the RevOps team.
+* [Deal desk](roles/deal-desk.md) - Who staffs a deal desk (deal desk analysts and order management), when it splits out of RevOps, where it reports and how it is measured.
+* [Enablement manager](roles/enablement-manager.md) - What a sales enablement manager owns, where the role sits relative to RevOps, when to hire one and how it is measured.
+* [GTM engineer](roles/gtm-engineer.md) - What a GTM engineer builds, where the role sits, when it pays to hire one and how it is measured. Emerging role; evidence mostly vendor.
+* [GTM strategy and planning](roles/gtm-strategy-planning.md) - What GTM strategy and operations (sales strategy, GTM planning) owns: segmentation, coverage, capacity, territories and quotas. The most prevalent dedicated RevOps role in the evidence.
+* [Marketing operations](roles/marketing-operations.md) - What marketing operations owns, how it relates to RevOps, when to hire it and how it is measured. Thin evidence on staffing.
+* [RevOps analyst](roles/revops-analyst.md) - What a RevOps or sales analytics analyst owns, when to hire one and how the role is measured.
+* [RevOps leader](roles/revops-leader.md) - What a VP or head of RevOps owns, when to hire one, who they report to and how the role is measured.
+* [Sales operations](roles/sales-operations.md) - What sales operations owns, when to make the first sales ops hire, and how the role is measured.
 
 # Templates
 
-* [Automation change-control checklist](templates/automation-change-control-checklist.md) *(draft)* - A checklist for changing CRM and GTM automations safely: request, design, sandbox build, canary test, full test, release notes and rollback.
-* [Board deck outline and all-hands revenue slide set](templates/board-and-all-hands-deck-outline.md) *(draft)* - A fill-in skeleton for the revenue section of a board deck and an all-hands deck, each slide tied to a dashboard and a metric definition.
-* [Closed-won handoff package](templates/closed-won-handoff-package.md) *(draft)* - The fields and documents that travel from sales to onboarding and customer success, and to billing and finance, when a deal closes.
-* [Customer health score spec](templates/customer-health-score-spec.md) *(draft)* - A fill-in spec for a customer health score, with inputs, weights, bands, actions, and a method to calibrate it against churn using snapshots, a lift table and AUC.
-* [Dashboard spec](templates/dashboard-spec.md) *(draft)* - A one-page spec to write before building any dashboard: the question, audience, metric definitions, filters, chart choices, refresh, owner and retirement rule.
-* [Deal desk intake form and SLA](templates/deal-desk-intake-form.md) *(draft)* - The fields a rep fills in to request a deal desk review, the service levels by request type, and the escalation rules.
-* [Discount approval matrix](templates/discount-approval-matrix.md) *(draft)* - Who may approve which discount, term, payment term or non-standard clause, and how fast, as a fill-in table.
-* [Forecast call agenda and forecast category definitions](templates/forecast-call-agenda.md) *(draft)* - A weekly forecast call agenda, written rules for commit, best case and pipeline, and the inspection questions to ask of each deal.
-* [GTM data dictionary](templates/gtm-data-dictionary.md) *(draft)* - A fill-in data dictionary for the go-to-market objects (account and hierarchy, contact, lead, opportunity, line items, contract, subscription and usage, renewal, case) with key fields, types, owners, stage requirements and source of truth.
-* [Lead and account routing rules spec](templates/lead-account-routing-spec.md) *(draft)* - A fill-in spec for routing leads and accounts: inputs, account matching, ordered rules, round robin and territory, SLAs, fallbacks, reclaim and change control.
-* [Month-end lookback and QBR agenda](templates/month-end-lookback-and-qbr-agenda.md) *(draft)* - Fill-in agendas for the monthly lookback and the internal quarterly business review, with sales and customer success versions.
-* [Opportunity stage definitions](templates/opportunity-stage-definitions.md) *(draft)* - Fill-in stage tables for new business, expansion and renewal opportunities: buyer milestone, entry and exit criteria, required fields, forecast category and probability.
-* [Weekly pipeline hygiene checklist and report spec](templates/pipeline-hygiene-checklist.md) *(draft)* - The weekly checklist RevOps runs before the forecast call, and the spec for each exception report it uses.
-* [Renewal playbook and churn reason codes](templates/renewal-playbook-and-churn-codes.md) *(draft)* - A renewal timeline from T-120 (T-180 for large or complex renewals) to the renewal date, the renewal record set-up, renewal outcomes, and a list of avoidable and unavoidable churn reason codes.
-* [Revenue metrics in SQL](templates/revenue-metrics-sql.md) *(draft)* - ANSI SQL for ARR, the net new ARR bridge, GRR, NRR, logo churn, win rate, pipeline coverage, sales cycle, CAC payback and magic number, against a simple generic warehouse schema.
-* [RevOps intake and prioritisation](templates/revops-intake-and-prioritisation.md) *(draft)* - A request form, a scoring model and service-level tiers for the work RevOps is asked to do: reports, fields, automations, routing changes and data fixes.
-* [Sales compensation plan one-pager](templates/sales-comp-plan-one-pager.md) *(draft)* - A one-page plan document per role: pay mix, quota, crediting, accelerators, decelerators, clawbacks and SPIFFs, with variants for five roles.
-* [Validation rule and stage-gate catalogue](templates/validation-rule-catalogue.md) *(draft)* - A catalogue of CRM rules split into hard blocks, warnings and reports, with pseudo-code and one Salesforce-style formula example.
+* [Automation change-control checklist](templates/automation-change-control-checklist.md) - A checklist for changing CRM and GTM automations safely: request, design, sandbox build, canary test, full test, release notes and rollback.
+* [Board deck outline and all-hands revenue slide set](templates/board-and-all-hands-deck-outline.md) - A fill-in skeleton for the revenue section of a board deck and an all-hands deck, each slide tied to a dashboard and a metric definition.
+* [Closed-won handoff package](templates/closed-won-handoff-package.md) - The fields and documents that travel from sales to onboarding and customer success, and to billing and finance, when a deal closes.
+* [Customer health score spec](templates/customer-health-score-spec.md) - A fill-in spec for a customer health score, with inputs, weights, bands, actions, and a method to calibrate it against churn using snapshots, a lift table and AUC.
+* [Dashboard spec](templates/dashboard-spec.md) - A one-page spec to write before building any dashboard: the question, audience, metric definitions, filters, chart choices, refresh, owner and retirement rule.
+* [Deal desk intake form and SLA](templates/deal-desk-intake-form.md) - The fields a rep fills in to request a deal desk review, the service levels by request type, and the escalation rules.
+* [Discount approval matrix](templates/discount-approval-matrix.md) - Who may approve which discount, term, payment term or non-standard clause, and how fast, as a fill-in table.
+* [Forecast call agenda and forecast category definitions](templates/forecast-call-agenda.md) - A weekly forecast call agenda, written rules for commit, best case and pipeline, and the inspection questions to ask of each deal.
+* [GTM data dictionary](templates/gtm-data-dictionary.md) - A fill-in data dictionary for the go-to-market objects (account and hierarchy, contact, lead, opportunity, line items, contract, subscription and usage, renewal, case) with key fields, types, owners, stage requirements and source of truth.
+* [Lead and account routing rules spec](templates/lead-account-routing-spec.md) - A fill-in spec for routing leads and accounts: inputs, account matching, ordered rules, round robin and territory, SLAs, fallbacks, reclaim and change control.
+* [Month-end lookback and QBR agenda](templates/month-end-lookback-and-qbr-agenda.md) - Fill-in agendas for the monthly lookback and the internal quarterly business review, with sales and customer success versions.
+* [Opportunity stage definitions](templates/opportunity-stage-definitions.md) - Fill-in stage tables for new business, expansion and renewal opportunities: buyer milestone, entry and exit criteria, required fields, forecast category and probability.
+* [Weekly pipeline hygiene checklist and report spec](templates/pipeline-hygiene-checklist.md) - The weekly checklist RevOps runs before the forecast call, and the spec for each exception report it uses.
+* [Renewal playbook and churn reason codes](templates/renewal-playbook-and-churn-codes.md) - A renewal timeline from T-120 (T-180 for large or complex renewals) to the renewal date, the renewal record set-up, renewal outcomes, and a list of avoidable and unavoidable churn reason codes.
+* [Revenue metrics in SQL](templates/revenue-metrics-sql.md) - ANSI SQL for ARR, the net new ARR bridge, GRR, NRR, logo churn, win rate, pipeline coverage, sales cycle, CAC payback and magic number, against a simple generic warehouse schema.
+* [RevOps intake and prioritisation](templates/revops-intake-and-prioritisation.md) - A request form, a scoring model and service-level tiers for the work RevOps is asked to do: reports, fields, automations, routing changes and data fixes.
+* [Sales compensation plan one-pager](templates/sales-comp-plan-one-pager.md) - A one-page plan document per role: pay mix, quota, crediting, accelerators, decelerators, clawbacks and SPIFFs, with variants for five roles.
+* [Validation rule and stage-gate catalogue](templates/validation-rule-catalogue.md) - A catalogue of CRM rules split into hard blocks, warnings and reports, with pseudo-code and one Salesforce-style formula example.
 
 # Case studies
 
-* [Operator case: CRM governance with stage gates and canary-tested automations](cases/operator-crm-governance-and-automation-release.md) *(draft)* - One CRM set-up from the operator's experience: account hierarchy, opportunity record types, hard blocks versus warnings, and automations released only after a canary test and a full test.
-* [Operator case: a deal desk with a separate custom-product desk](cases/operator-deal-desk-and-custom-product-desk.md) *(draft)* - How a B2B software company reviewed non-standard deals in two desks, and moved a deal only when every desk had approved it.
-* [Operator case: renewal opportunities created at close, with churn coded avoidable or unavoidable](cases/operator-renewal-at-close-and-churn-coding.md) *(draft)* - A renewal practice in which every won deal creates its renewal, work starts 120 days out, and every loss gets a coded reason.
-* [Operator case: tiering support by customer value, with a health score checked against churn](cases/operator-support-tiering-and-health-score.md) *(draft)* - How a B2B software company found its smallest customers filed most tickets, moved them to self-serve, and spent the freed time on its largest customers.
-* [Operator case: prepaid credits, burn-down and early renewal](cases/operator-usage-credits-and-early-renewal.md) *(draft)* - How a B2B software company quoted prepaid usage credits, watched burn-down to time early renewals, and credited sellers only for new money.
-* [Public case: Datadog's land-and-expand model](cases/public-datadog-land-and-expand.md) *(draft)* - How Datadog splits selling into self-service, inside sales, enterprise and customer success, and how its filings show revenue concentrating in large, multi-product customers.
-* [Public case: GitLab's published deal desk process and its service levels](cases/public-gitlab-deal-desk.md) *(draft)* - How GitLab runs its deal desk in the open: case-based intake, written service levels, approval rules and quarterly results against target, including a missed quarter.
-* [Public case: MongoDB's three attempts at paying sellers on a usage product](cases/public-mongodb-usage-comp.md) *(draft)* - How MongoDB's sales pay moved from contract value to commitments, then run rate, then the greater of the two, and what each version made sellers do.
-* [Public case: Salesforce's first year running AI agents in its own support and sales development](cases/public-salesforce-ai-agents-first-year.md) *(draft)* - Salesforce's own account of running AI agents on its help site and on dormant leads: what failed, what fixed it, and the results it reported.
-* [Public case: Snowflake's consumption model, and what it did to forecasting and sales pay](cases/public-snowflake-consumption-model.md) *(draft)* - Snowflake sells capacity commitments but earns revenue as customers consume; its filings and a former sales leader describe the effects on forecasting, retention and new-logo selling.
+* [Operator case: CRM governance with stage gates and canary-tested automations](cases/operator-crm-governance-and-automation-release.md) - One CRM set-up from the operator's experience: account hierarchy, opportunity record types, hard blocks versus warnings, and automations released only after a canary test and a full test.
+* [Operator case: a deal desk with a separate custom-product desk](cases/operator-deal-desk-and-custom-product-desk.md) - How a B2B software company reviewed non-standard deals in two desks, and moved a deal only when every desk had approved it.
+* [Operator case: renewal opportunities created at close, with churn coded avoidable or unavoidable](cases/operator-renewal-at-close-and-churn-coding.md) - A renewal practice in which every won deal creates its renewal, work starts 120 days out, and every loss gets a coded reason.
+* [Operator case: tiering support by customer value, with a health score checked against churn](cases/operator-support-tiering-and-health-score.md) - How a B2B software company found its smallest customers filed most tickets, moved them to self-serve, and spent the freed time on its largest customers.
+* [Operator case: prepaid credits, burn-down and early renewal](cases/operator-usage-credits-and-early-renewal.md) - How a B2B software company quoted prepaid usage credits, watched burn-down to time early renewals, and credited sellers only for new money.
+* [Public case: Datadog's land-and-expand model](cases/public-datadog-land-and-expand.md) - How Datadog splits selling into self-service, inside sales, enterprise and customer success, and how its filings show revenue concentrating in large, multi-product customers.
+* [Public case: GitLab's published deal desk process and its service levels](cases/public-gitlab-deal-desk.md) - How GitLab runs its deal desk in the open: case-based intake, written service levels, approval rules and quarterly results against target, including a missed quarter.
+* [Public case: MongoDB's three attempts at paying sellers on a usage product](cases/public-mongodb-usage-comp.md) - How MongoDB's sales pay moved from contract value to commitments, then run rate, then the greater of the two, and what each version made sellers do.
+* [Public case: Salesforce's first year running AI agents in its own support and sales development](cases/public-salesforce-ai-agents-first-year.md) - Salesforce's own account of running AI agents on its help site and on dormant leads: what failed, what fixed it, and the results it reported.
+* [Public case: Snowflake's consumption model, and what it did to forecasting and sales pay](cases/public-snowflake-consumption-model.md) - Snowflake sells capacity commitments but earns revenue as customers consume; its filings and a former sales leader describe the effects on forecasting, retention and new-logo selling.
 
 # Segments
 
-* [API product](segments/api-product.md) *(draft)* - The company sells programmatic access, usually metered by calls or credits.
-* [Complex deals](segments/complex-deal.md) *(draft)* - Deal complexity axis: purchases that involve several stakeholders and formal steps, such as a technical evaluation, security and legal review, procurement and custom terms.
-* [Data product](segments/data-product.md) *(draft)* - The company sells data: datasets, feeds or enrichment, by licence, subscription or volume.
-* [Early-stage](segments/early-stage.md) *(draft)* - The company being audited is before repeatable sales: founders or a first few reps sell, and most process is informal.
-* [Enterprise](segments/enterprise.md) *(draft)* - The company being audited is large: many teams, regions and systems, with formal governance.
-* [Field sales](segments/field-sales.md) *(draft)* - Reps sell in person to large accounts, usually with long, multi-stakeholder cycles.
-* [Horizontal SaaS](segments/horizontal-saas.md) *(draft)* - Market focus axis: software that serves one job or function across many industries, sold to a broad market rather than one vertical.
-* [Hybrid motion](segments/hybrid-motion.md) *(draft)* - More than one motion at once, for example self-serve plus sales-assisted.
-* [Hybrid pricing](segments/hybrid-pricing.md) *(draft)* - A committed subscription plus usage, overage or credits.
-* [Inside sales](segments/inside-sales.md) *(draft)* - Reps sell remotely by phone, video and email.
-* [Low data sensitivity](segments/low-data-sensitivity.md) *(draft)* - Data sensitivity axis: the product handles little or no regulated data, so buyers rarely require privacy agreements or security reviews.
-* [Two-sided marketplace](segments/marketplace.md) *(draft)* - The company runs a marketplace: it onboards sellers or suppliers on one side and buyers or users on the other, and may charge each side differently.
-* [Mid-market](segments/mid-market.md) *(draft)* - The company being audited is mid-sized: specialist teams per area, but limited operations headcount. Headcount and revenue bands vary by source.
-* [Partner and channel](segments/partner-channel.md) *(draft)* - Resellers, distributors, marketplaces or referral partners sell or influence the deal.
-* [Physical product](segments/physical-product.md) *(draft)* - The company sells hardware or goods, alone or bundled with software, with shipping, stock and returns.
-* [Product-led growth (PLG)](segments/plg.md) *(draft)* - Users find, try and often buy the product themselves; sales, if any, follows usage.
-* [Professional services](segments/professional-services.md) *(draft)* - The company sells people's time or outcomes: implementation, consulting or managed services.
-* [Seat subscription](segments/seat-subscription.md) *(draft)* - Recurring fees priced per user or seat over a contract term.
-* [Sensitive data](segments/sensitive-data.md) *(draft)* - Data sensitivity axis: the product stores or processes personal, financial, health or other regulated data, so privacy agreements and security reviews are standard steps in a sale.
-* [Services-heavy](segments/services-heavy.md) *(draft)* - Professional services are a large share of the contract or of the work to deliver it.
-* [Simple deals](segments/simple-deal.md) *(draft)* - Deal complexity axis: purchases one person can decide, on standard terms, with no formal technical, security or procurement review.
-* [Small business (SMB)](segments/smb.md) *(draft)* - The company being audited is a small business: a small team, few specialist roles, and one person often owning several areas. Headcount and revenue bands vary by source.
-* [Software platform](segments/software-platform.md) *(draft)* - The company sells access to software, usually as a subscription, sometimes with a platform fee.
-* [Transactional](segments/transactional.md) *(draft)* - One-off sales with no contract term.
-* [Usage-based](segments/usage-based.md) *(draft)* - Fees that rise and fall with measured consumption.
-* [Vertical SaaS](segments/vertical-saas.md) *(draft)* - Market focus axis: software built for one industry, often bundled with payments or other financial products, and priced on that industry's own unit of value.
+* [API product](segments/api-product.md) - The company sells programmatic access, usually metered by calls or credits.
+* [Complex deals](segments/complex-deal.md) - Deal complexity axis: purchases that involve several stakeholders and formal steps, such as a technical evaluation, security and legal review, procurement and custom terms.
+* [Data product](segments/data-product.md) - The company sells data: datasets, feeds or enrichment, by licence, subscription or volume.
+* [Early-stage](segments/early-stage.md) - The company being audited is before repeatable sales: founders or a first few reps sell, and most process is informal.
+* [Enterprise](segments/enterprise.md) - The company being audited is large: many teams, regions and systems, with formal governance.
+* [Field sales](segments/field-sales.md) - Reps sell in person to large accounts, usually with long, multi-stakeholder cycles.
+* [Horizontal SaaS](segments/horizontal-saas.md) - Market focus axis: software that serves one job or function across many industries, sold to a broad market rather than one vertical.
+* [Hybrid motion](segments/hybrid-motion.md) - More than one motion at once, for example self-serve plus sales-assisted.
+* [Hybrid pricing](segments/hybrid-pricing.md) - A committed subscription plus usage, overage or credits.
+* [Inside sales](segments/inside-sales.md) - Reps sell remotely by phone, video and email.
+* [Low data sensitivity](segments/low-data-sensitivity.md) - Data sensitivity axis: the product handles little or no regulated data, so buyers rarely require privacy agreements or security reviews.
+* [Two-sided marketplace](segments/marketplace.md) - The company runs a marketplace: it onboards sellers or suppliers on one side and buyers or users on the other, and may charge each side differently.
+* [Mid-market](segments/mid-market.md) - The company being audited is mid-sized: specialist teams per area, but limited operations headcount. Headcount and revenue bands vary by source.
+* [Partner and channel](segments/partner-channel.md) - Resellers, distributors, marketplaces or referral partners sell or influence the deal.
+* [Physical product](segments/physical-product.md) - The company sells hardware or goods, alone or bundled with software, with shipping, stock and returns.
+* [Product-led growth (PLG)](segments/plg.md) - Users find, try and often buy the product themselves; sales, if any, follows usage.
+* [Professional services](segments/professional-services.md) - The company sells people's time or outcomes: implementation, consulting or managed services.
+* [Seat subscription](segments/seat-subscription.md) - Recurring fees priced per user or seat over a contract term.
+* [Sensitive data](segments/sensitive-data.md) - Data sensitivity axis: the product stores or processes personal, financial, health or other regulated data, so privacy agreements and security reviews are standard steps in a sale.
+* [Services-heavy](segments/services-heavy.md) - Professional services are a large share of the contract or of the work to deliver it.
+* [Simple deals](segments/simple-deal.md) - Deal complexity axis: purchases one person can decide, on standard terms, with no formal technical, security or procurement review.
+* [Small business (SMB)](segments/smb.md) - The company being audited is a small business: a small team, few specialist roles, and one person often owning several areas. Headcount and revenue bands vary by source.
+* [Software platform](segments/software-platform.md) - The company sells access to software, usually as a subscription, sometimes with a platform fee.
+* [Transactional](segments/transactional.md) - One-off sales with no contract term.
+* [Usage-based](segments/usage-based.md) - Fees that rise and fall with measured consumption.
+* [Vertical SaaS](segments/vertical-saas.md) - Market focus axis: software built for one industry, often bundled with payments or other financial products, and priced on that industry's own unit of value.
 
 # Sources
 
@@ -792,8 +792,8 @@ license: MIT
 
 # Glossary
 
-* [Glossary](glossary.md) *(draft)* - One definition per term used in the wiki, each with an anchor other pages link to.
+* [Glossary](glossary.md) - One definition per term used in the wiki, each with an anchor other pages link to.
 
 # Further reading
 
-* [Further reading and listening](further-reading.md) *(draft)* - The best independent RevOps and GTM blogs, newsletters, podcasts, research and books, grouped by theme, each with why it is credible and what to read first.
+* [Further reading and listening](further-reading.md) - The best independent RevOps and GTM blogs, newsletters, podcasts, research and books, grouped by theme, each with why it is credible and what to read first.

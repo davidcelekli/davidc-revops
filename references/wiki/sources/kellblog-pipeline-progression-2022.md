@@ -2,7 +2,7 @@
 type: Source
 title: "Kellogg: The pipeline progression chart"
 description: "A blog post proposing a snapshot table of pipeline by quarter."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://kellblog.com/2022/05/14/the-pipeline-progression-chart-why-i-like-it-better-than-just-tracking-rolling-four-quarter-pipeline/

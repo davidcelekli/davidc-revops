@@ -177,7 +177,7 @@ the wiki writes a small subset of YAML:
 type: Failure Mode
 title: Stages without exit criteria
 description: Pipeline stages are named but have no buyer-verified evidence to enter or leave them.
-status: draft                      # draft until the maintainer reviews it, then stable
+status: stable                     # draft while being written; stable once the maintainer accepts it
 tags: [sales, pipeline]
 x-revops-severity: high
 x-revops-effort: M
@@ -495,8 +495,8 @@ The maintainer's own experience comes in as free writing, then an interview.
    SaaS company selling seat subscriptions through an inside sales team"). Leave out any combination
    of details (year, size, product, place, a rare event) that would identify a company, a customer or
    a person. Round numbers.
-4. The page stays `status: draft`, with no `verified` event, until the maintainer has read the
-   generalised text.
+4. A new or changed operator passage keeps its page at `status: draft`, with no `verified` event,
+   until the maintainer has read the generalised text.
 
 ## Operations
 

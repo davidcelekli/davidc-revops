@@ -2,7 +2,7 @@
 type: Source
 title: "ProductLed: how to define PQLs"
 description: "ProductLed blog on defining product qualified leads by fit, value and intent."
-status: draft
+status: stable
 tags: [source, lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://productled.com/blog/how-to-define-pqls

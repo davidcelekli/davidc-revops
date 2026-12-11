@@ -2,7 +2,7 @@
 type: Source
 title: "Toast, Inc. Form 10-K for year ended 31 Dec 2025"
 description: "Toast annual report, filed 2026-02-18"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1650164/000165016426000057/tost-20251231.htm

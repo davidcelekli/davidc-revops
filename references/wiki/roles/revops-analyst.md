@@ -2,7 +2,7 @@
 type: Role
 title: RevOps analyst
 description: "What a RevOps or sales analytics analyst owns, when to hire one and how the role is measured."
-status: draft
+status: stable
 tags: [role, analytics]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

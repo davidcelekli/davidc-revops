@@ -2,7 +2,7 @@
 type: Source
 title: "HubSpot: GPCTBA/C&I sales qualification"
 description: "HubSpot's own qualification framework for exploratory calls (updated February 2025)."
-status: draft
+status: stable
 tags: [source, pipeline, methodology]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://blog.hubspot.com/sales/gpct-sales-qualification

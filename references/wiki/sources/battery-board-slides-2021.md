@@ -2,7 +2,7 @@
 type: Source
 title: "Battery Ventures: the five must-have board slides"
 description: "A venture investor's list of the board slides a sales leader should present (December 2021)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://battery.com/blog/the-five-must-have-board-slides

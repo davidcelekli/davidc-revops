@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab Handbook: transitioning accounts from pre-sales to post-sales"
 description: "A public company's handbook page on handing a customer from the sales team to the customer success manager (live page)."
-status: draft
+status: stable
 tags: [source, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/customer-experience/pre-sales-post-sales-transition.md

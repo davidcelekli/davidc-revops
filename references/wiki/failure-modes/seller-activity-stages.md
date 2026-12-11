@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Stages describe seller activity, not buyer progress"
 description: "Opportunity stages are named after things the seller does (demo, proposal sent) and have no exit criteria, so a stage says little about whether the buyer will buy."
-status: draft
+status: stable
 tags: [pipeline, sales]
 x-revops-severity: high
 x-revops-effort: M

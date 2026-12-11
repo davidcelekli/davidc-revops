@@ -2,7 +2,7 @@
 type: Source
 title: "Update to Fin performance metrics"
 description: "Intercom Help Center article, 31 Aug 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.intercom.com/help/en/articles/15599377

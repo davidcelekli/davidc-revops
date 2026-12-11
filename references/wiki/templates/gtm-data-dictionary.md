@@ -2,7 +2,7 @@
 type: Template
 title: "GTM data dictionary"
 description: "A fill-in data dictionary for the go-to-market objects (account and hierarchy, contact, lead, opportunity, line items, contract, subscription and usage, renewal, case) with key fields, types, owners, stage requirements and source of truth."
-status: draft
+status: stable
 tags: [template, data-model, crm]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

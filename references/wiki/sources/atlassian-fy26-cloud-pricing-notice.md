@@ -2,7 +2,7 @@
 type: Source
 title: "Notice of FY26 Cloud Pricing Changes from Atlassian"
 description: "Atlassian investor relations notice, Sep 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://s206.q4cdn.com/270053503/files/doc_downloads/2025/09/Fiscal-2026-Cloud-Pricing-notice.pdf

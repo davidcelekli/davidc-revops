@@ -2,7 +2,7 @@
 type: Overview
 title: Overview of the RevOps wiki
 description: "Layer 0: the whole revenue engine on one page. What the six stages are, where each topic lives, and which page to open next."
-status: draft
+status: stable
 tags: [overview, start-here]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 ---
@@ -35,7 +35,7 @@ An agent answering "what does good renewal practice look like?" reads this page,
 - `operator` is the maintainer's own experience, anonymised and generalised, and is labelled "operator practice". It is kept apart from research.
 - A footnote labelled `unsourced` marks a claim nobody has sourced yet. It never appears on this page, the stage pages or any Summary.
 
-Pages carry `status: draft` until the maintainer has reviewed them.
+Pages carry `status: stable` once the maintainer has accepted them, and `status: draft` while new material is being written.
 
 **Looking something up.** [index.md](index.md) is a generated catalogue of every page by type, with what links to each. `graph.json` holds the same pages as typed nodes and edges (for example `hands_off_to`, `signalled_by`, `fix_verified_by`), so an agent can walk from a failure to the metric that reveals it and the metric that proves it fixed. [CONTEXT.md](CONTEXT.md) says which pages to load for which task, and [SCHEMA.md](SCHEMA.md) says how pages are written. Terms are defined once in the [glossary](glossary.md).
 

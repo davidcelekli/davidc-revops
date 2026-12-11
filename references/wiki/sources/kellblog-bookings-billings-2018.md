@@ -2,7 +2,7 @@
 type: Source
 title: "Bookings vs. Billings in a SaaS Company"
 description: "Dave Kellogg, Kellblog, 2018-05-10"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://kellblog.com/2018/05/10/bookings-vs-billings-in-a-saas-company/

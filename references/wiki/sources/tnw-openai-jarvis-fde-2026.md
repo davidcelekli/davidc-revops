@@ -2,7 +2,7 @@
 type: Source
 title: "OpenAI's Colin Jarvis says enterprise AI is stuck on deployment, not models"
 description: "The Next Web, HumanX Amsterdam interview, 2026-09-23"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://thenextweb.com/news/openai-colin-jarvis-enterprise-ai-deployment-fde-humanx

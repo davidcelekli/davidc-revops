@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab Handbook: sales order processing"
 description: "A public company's handbook page on quote approval and order booking (modified December 2026)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://handbook.gitlab.com/handbook/sales/field-operations/order-processing/

@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce Trailhead: Assess the quality of data"
 description: "CRM vendor training unit on measuring CRM data quality with reports and dashboards."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://trailhead.salesforce.com/content/learn/modules/data_quality/data_quality_assess_your_data

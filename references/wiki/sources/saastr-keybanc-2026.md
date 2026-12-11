@@ -2,7 +2,7 @@
 type: Source
 title: "KeyBanc's 2026 AI x Software Survey"
 description: "Jason Lemkin, SaaStr, on KeyBanc's 17th private software survey, 2026-11-19"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://saastr.com/keybancs-2026-ai-x-software-survey-24-growth-only-6-at-the-rule-of-40-and-43-of-vendors-watching-customers-vibe-code-their-product/

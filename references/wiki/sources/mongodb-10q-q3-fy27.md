@@ -2,7 +2,7 @@
 type: Source
 title: "MongoDB, Inc. Form 10-Q for quarter ended 31 Oct 2026"
 description: "MongoDB quarterly report, filed 2026-12-01"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1441816/000162828026076464/mdb-20261031.htm

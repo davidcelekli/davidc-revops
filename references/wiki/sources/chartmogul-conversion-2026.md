@@ -2,7 +2,7 @@
 type: Source
 title: "ChartMogul: SaaS conversion report"
 description: "Survey of 200 software products on free-to-paid and trial conversion (March 2026)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://chartmogul.com/reports/saas-conversion-report-2/

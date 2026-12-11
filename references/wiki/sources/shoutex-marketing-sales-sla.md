@@ -2,7 +2,7 @@
 type: Source
 title: "ShoutEx: marketing and sales SLA"
 description: "A guide with a marketing\u2013sales SLA structure and a 10-day lead outcome rule."
-status: draft
+status: stable
 tags: [source, lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://hub.shoutex.com/saas/marketing-sales-sla/

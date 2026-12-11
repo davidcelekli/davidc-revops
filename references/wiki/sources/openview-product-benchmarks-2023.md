@@ -2,7 +2,7 @@
 type: Source
 title: "2023 Product Benchmarks Report"
 description: "OpenView PLG benchmark survey (Wayback copy), 2023"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://web.archive.org/web/2023/https://openviewpartners.com/2023-product-benchmarks/

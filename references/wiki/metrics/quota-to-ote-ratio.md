@@ -2,7 +2,7 @@
 type: Metric
 title: "Quota-to-OTE ratio"
 description: "A seller's annual quota divided by their on-target earnings: how much they must sell for each unit of target pay."
-status: draft
+status: stable
 tags: [planning, compensation, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

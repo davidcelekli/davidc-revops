@@ -2,7 +2,7 @@
 type: Case Study
 title: "Public case: GitLab's published deal desk process and its service levels"
 description: "How GitLab runs its deal desk in the open: case-based intake, written service levels, approval rules and quarterly results against target, including a missed quarter."
-status: draft
+status: stable
 tags: [case, public, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

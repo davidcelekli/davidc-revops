@@ -2,7 +2,7 @@
 type: Metric
 title: "Days sales outstanding (DSO)"
 description: "How many days of sales are sitting unpaid in accounts receivable: the average time invoices take to turn into cash."
-status: draft
+status: stable
 tags: [billing, collections, finance]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

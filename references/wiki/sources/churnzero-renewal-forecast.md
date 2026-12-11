@@ -2,7 +2,7 @@
 type: Source
 title: "ChurnZero: customer renewal forecast"
 description: "A customer-success software vendor's methods for forecasting renewals, upsell, downsell and churn (May 2023, updated December 2025)."
-status: draft
+status: stable
 tags: [source, forecasting, renewals]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://churnzero.com/blog/customer-renewal-forecast

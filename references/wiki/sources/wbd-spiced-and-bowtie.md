@@ -2,7 +2,7 @@
 type: Source
 title: "Winning by Design: SPICED and the Bowtie standard"
 description: "A sales-training company's discovery framework and its recurring-revenue model (2022 and 2026)."
-status: draft
+status: stable
 tags: [source, pipeline, methodology]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://winningbydesign.com/the-spiced-framework/

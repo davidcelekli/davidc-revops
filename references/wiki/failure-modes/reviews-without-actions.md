@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Reviews without actions"
 description: "Hygiene reviews, lookbacks and QBRs end in discussion, not in CRM changes or owned commitments, so the same problems return."
-status: draft
+status: stable
 tags: [operations]
 x-revops-severity: medium
 x-revops-effort: S

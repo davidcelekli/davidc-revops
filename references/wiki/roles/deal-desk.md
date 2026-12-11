@@ -2,7 +2,7 @@
 type: Role
 title: Deal desk
 description: "Who staffs a deal desk (deal desk analysts and order management), when it splits out of RevOps, where it reports and how it is measured."
-status: draft
+status: stable
 tags: [role, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

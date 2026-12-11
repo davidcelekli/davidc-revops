@@ -2,7 +2,7 @@
 type: Funnel Area
 title: "Closed-won handoff"
 description: "Turning a signed deal into a checked booking, a provisioned product, a billing schedule, revenue-recognition inputs and a customer kickoff without losing context."
-status: draft
+status: stable
 tags: [funnel-area, handoff, order-management, provisioning, billing, revenue-recognition]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

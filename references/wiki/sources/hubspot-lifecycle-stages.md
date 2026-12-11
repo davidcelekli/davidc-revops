@@ -2,7 +2,7 @@
 type: Source
 title: "HubSpot: use contact and company lifecycle stages"
 description: "HubSpot Knowledge Base page on default lifecycle stages, lead status and how stages move."
-status: draft
+status: stable
 tags: [source, lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://knowledge.hubspot.com/records/use-lifecycle-stages

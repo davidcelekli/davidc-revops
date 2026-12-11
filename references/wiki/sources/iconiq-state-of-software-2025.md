@@ -2,7 +2,7 @@
 type: Source
 title: "State of Software 2025: Rethinking the Playbook"
 description: "ICONIQ Growth topline growth and operational efficiency report page, 2025"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.iconiq.com/growth/reports/2025-state-of-software

@@ -2,7 +2,7 @@
 type: Source
 title: "Crayon: state of competitive intelligence 2024"
 description: "A competitive-intelligence vendor's survey of CI practitioners (2024)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://crayon.co/hubfs/Algert/2024%20State%20of%20Competitive%20Intelligence/Competitive%20Intelligence%20Report%202024_PDF.pdf

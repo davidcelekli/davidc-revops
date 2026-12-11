@@ -2,7 +2,7 @@
 type: Source
 title: "Freshworks: customer service benchmark report 2026"
 description: "A support-software vendor's benchmarks from 33,889 accounts on its platform (2026)."
-status: draft
+status: stable
 tags: [source, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.freshworks.com/assets/resources/Customer-Service-Benchmark-Report-2026.pdf

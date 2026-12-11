@@ -2,7 +2,7 @@
 type: Source
 title: "Is RevOps the key to B2B sales growth?"
 description: "Deloitte Digital-commissioned study of 650 US B2B sales executives in 13 industries, summer 2024, published 2024-09-12"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.deloittedigital.com/content/dam/digital/global/documents/insights-20240912-future-of-sales-charticle.pdf

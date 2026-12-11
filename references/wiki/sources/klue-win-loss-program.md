@@ -2,7 +2,7 @@
 type: Source
 title: "Klue: what is win-loss analysis, and how do you build a program?"
 description: "A competitive-intelligence vendor on matching win-loss methods to deal value (July 2026)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://klue.com/topics/what-is-win-loss-analysis-how-to-build-a-program

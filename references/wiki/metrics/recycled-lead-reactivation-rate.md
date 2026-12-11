@@ -2,7 +2,7 @@
 type: Metric
 title: "Recycled lead reactivation rate"
 description: "Share of leads sent to nurture or recycled that reach MQL again within a set period."
-status: draft
+status: stable
 tags: [lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

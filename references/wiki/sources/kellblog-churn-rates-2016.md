@@ -2,7 +2,7 @@
 type: Source
 title: "Kellblog: A fresh look at how to measure SaaS churn rates"
 description: "Dave Kellogg on churn and retention definitions (Dec 2016, revised Mar 2017)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://kellblog.com/2016/12/27/a-fresh-look-at-how-to-measure-saas-churn-rates

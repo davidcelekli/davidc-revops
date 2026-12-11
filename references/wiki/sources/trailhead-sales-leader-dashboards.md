@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce Trailhead: Discover dashboards every sales leader needs"
 description: "CRM vendor training unit on the core dashboards its own sales leaders use."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://trailhead.salesforce.com/content/learn/modules/sales-territories-and-forecasting/discover-dashboards-every-sales-leader-needs

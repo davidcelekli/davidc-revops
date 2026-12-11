@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce Trailhead: validation rule best practices"
 description: "A CRM vendor's guidance on writing validation rules (live page)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://trailhead.salesforce.com/content/learn/modules/validation-rules/implement-best-practices

@@ -2,7 +2,7 @@
 type: Source
 title: "World Commerce & Contracting: contract management (August 2025)"
 description: "A contracting association's summary on value lost through poor contract management (August 2025)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://info.worldcc.com/contract-management-aug-2025

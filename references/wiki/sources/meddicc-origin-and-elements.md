@@ -2,7 +2,7 @@
 type: Source
 title: "MEDDICC: who created MEDDIC, and the MEDDPICC elements"
 description: "A training vendor's account of MEDDIC's origin at PTC and its list of elements (undated)."
-status: draft
+status: stable
 tags: [source, pipeline, methodology]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://meddicc.com/resources/who-created-meddic

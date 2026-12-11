@@ -2,7 +2,7 @@
 type: Source
 title: "ICONIQ's State of Software in 2025: Much Smaller Teams..."
 description: "SaaStr (Jason Lemkin) summary of ICONIQ State of Software 2025 (127 companies, Q2 2025 data); date inferred ~2025-09 from image paths"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saastr.com/iconiqs-state-of-software-in-2025-much-smaller-teams-55-of-gtm-is-now-in-post-sales-2025-is-crushing-2024-for-funding

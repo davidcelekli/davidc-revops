@@ -2,7 +2,7 @@
 type: Source
 title: "The State of AI 2025"
 description: "Bessemer Venture Partners report, 2025-08-13"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.bvp.com/atlas/the-state-of-ai-2025

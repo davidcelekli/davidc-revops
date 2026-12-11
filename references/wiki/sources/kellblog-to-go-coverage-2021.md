@@ -2,7 +2,7 @@
 type: Source
 title: "Kellogg: Using to-go coverage to understand pipeline"
 description: "A blog post on tracking pipeline coverage of the amount left to sell within a quarter."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.kellblog.com/using-to-go-coverage-to-better-understand-pipeline-and-improve-forecasting/

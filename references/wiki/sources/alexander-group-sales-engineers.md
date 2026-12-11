@@ -2,7 +2,7 @@
 type: Source
 title: "Alexander Group: sales engineers enable higher sales per rep"
 description: "A sales consultancy's comparison of revenue per rep against sales-engineer coverage across 100 sales forces (undated)."
-status: draft
+status: stable
 tags: [source, planning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.alexandergroup.com/insights/sales-engineers-enable-higher-sales-per-rep/

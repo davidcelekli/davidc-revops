@@ -2,7 +2,7 @@
 type: Source
 title: "Pedowitz Group: what SLAs should exist between sales and marketing"
 description: "A revenue-marketing consultancy's guide with a template set of marketing\u2013sales SLA targets."
-status: draft
+status: stable
 tags: [source, lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.pedowitzgroup.com/what-slas-should-exist-between-sales-and-marketing-revops-guide

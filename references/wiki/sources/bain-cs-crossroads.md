@@ -2,7 +2,7 @@
 type: Source
 title: "Customer Success at a Crossroads: Evolve with AI or Fade Away"
 description: "Bain & Company, 17 Dec 2025, practitioner survey Aug 2025 (n=235)"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.bain.com/insights/customer-success-at-a-crossroads-evolve-with-ai-or-fade-away/

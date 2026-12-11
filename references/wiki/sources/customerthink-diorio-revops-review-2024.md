@@ -2,7 +2,7 @@
 type: Source
 title: "Book review: a visionary system for managing revenue growth"
 description: "David Dodd review on CustomerThink of Diorio and Hummel, Revenue Operations (Wiley, 2022), 2024-08-15"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://customerthink.com/book-review-a-visionary-system-for-managing-revenue-growth/

@@ -2,7 +2,7 @@
 type: Source
 title: "The surprising truth about what closes deals: Insights from 2.5m sales conversations | Matt Dixon"
 description: "Lenny's Podcast interview with Matt Dixon (The JOLT Effect), 2024-05-30; transcript read from the community archive; original episode https://www.youtube.com/watch?v=cUzEgRetmC4"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://github.com/ChatPRD/lennys-podcast-transcripts/blob/main/episodes/matt-dixon/transcript.md

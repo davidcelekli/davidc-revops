@@ -2,7 +2,7 @@
 type: Metric
 title: "CRM update cutoff compliance"
 description: "Share of in-scope open opportunities that are current and free of hygiene exceptions at the weekly CRM update cutoff."
-status: draft
+status: stable
 tags: [operations, pipeline, forecasting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

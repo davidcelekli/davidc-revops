@@ -2,7 +2,7 @@
 type: Source
 title: "The SaaS Metrics That Matter"
 description: "David Sacks and Ethan Ruby (Craft Ventures), Bottom Up, 2021-10-18"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://sacks.substack.com/p/the-saas-metrics-that-matter

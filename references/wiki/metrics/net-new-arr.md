@@ -2,7 +2,7 @@
 type: Metric
 title: "Net new ARR"
 description: "Ending ARR minus starting ARR for a period: new plus expansion, less contraction and churn."
-status: draft
+status: stable
 tags: [finance, board, growth]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

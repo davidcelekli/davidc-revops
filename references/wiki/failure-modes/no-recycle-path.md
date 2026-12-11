@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "No path back from nurture"
 description: "Leads that say \"not now\" go into nurture and never come back to sales, or come back without their history."
-status: draft
+status: stable
 tags: [lead-lifecycle]
 x-revops-severity: medium
 x-revops-effort: M

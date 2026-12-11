@@ -2,7 +2,7 @@
 type: Source
 title: "Ebsta: deal qualification guide"
 description: "A sales-software vendor's MEDDPICC scoring feature: each element scored 1 to 10 and colour-banded (2022)."
-status: draft
+status: stable
 tags: [source, pipeline, methodology]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.ebsta.com/news-updates/deal-qualification-guide-scoring/

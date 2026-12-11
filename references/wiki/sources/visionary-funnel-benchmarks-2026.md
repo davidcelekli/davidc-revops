@@ -2,7 +2,7 @@
 type: Source
 title: "Visionary Marketing: demand gen funnel benchmarks 2026"
 description: "An agency's funnel conversion benchmarks from its own client data, April 2026."
-status: draft
+status: stable
 tags: [source, lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://visionary-marketing.co.uk/blog/demand-gen-funnel-benchmarks-2026

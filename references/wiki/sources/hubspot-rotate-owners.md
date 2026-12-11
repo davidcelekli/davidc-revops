@@ -2,7 +2,7 @@
 type: Source
 title: "HubSpot: assign and rotate record owners using workflows"
 description: "HubSpot Knowledge Base pages on the 'Rotate record to owner' workflow action."
-status: draft
+status: stable
 tags: [source, lead-lifecycle, routing]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://knowledge.hubspot.com/workflows/assign-and-rotate-record-owners-using-workflows

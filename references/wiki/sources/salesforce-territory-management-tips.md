@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce Trailhead: tips for enterprise territory management"
 description: "Salesforce training material on how its territory management assigns accounts (undated)."
-status: draft
+status: stable
 tags: [source, territories]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://trailhead.salesforce.com/content/learn/modules/advanced-territory-management/get-tips-and-tricks-for-enterprise-territory-management

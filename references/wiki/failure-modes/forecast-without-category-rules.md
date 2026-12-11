@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Forecast by gut, with no category rules"
 description: "Forecast categories exist in the CRM but have no written evidence rules, so each rep's commit means something different and the forecast is a guess."
-status: draft
+status: stable
 tags: [forecasting, sales]
 x-revops-severity: high
 x-revops-effort: M

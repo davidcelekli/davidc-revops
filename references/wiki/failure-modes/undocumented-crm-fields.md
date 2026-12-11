@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Undocumented CRM fields"
 description: "CRM fields are added on request with no written meaning, allowed values, owner or user, so people fill them in differently, reports disagree and nobody dares remove anything."
-status: draft
+status: stable
 tags: [data-model, operations]
 x-revops-severity: medium
 x-revops-effort: M

@@ -2,7 +2,7 @@
 type: Metric
 title: "ARR bridge"
 description: "How annual recurring revenue moved from the start to the end of a period: new, expansion, contraction and churn."
-status: draft
+status: stable
 tags: [finance, board, retention]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

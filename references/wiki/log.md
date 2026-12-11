@@ -31,3 +31,8 @@
 * **Creation**: Added the [Two-sided marketplace](segments/marketplace.md) business model and a new offering axis (software platform, data, API, professional services, physical product).
 * **Update**: The Connective Topic template gained Operator view, How it works and Metrics. Sources now produce `cites` edges. Glossary terms for the lead stages added.
 * **Initialization**: Created the wiki structure: the schema, routing, a generated index and graph, and draft stub pages for 13 funnel areas, 3 connective topics, 14 segments and the glossary. The `feeds` edges between areas are a baseline flow, to be confirmed area by area.
+
+## 2026-12-11: pages accepted as stable
+
+The maintainer accepted all 752 pages as `stable` after the lint checks, the sampled fact-check and
+the independent unsourced-claim check. New or changed material starts as `draft` again.

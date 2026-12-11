@@ -2,7 +2,7 @@
 type: Source
 title: "When should you make your first sales ops hire?"
 description: "Jason Lemkin, SaaStr, updated classic answer, undated"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saastr.com/make-first-sales-op-hire/

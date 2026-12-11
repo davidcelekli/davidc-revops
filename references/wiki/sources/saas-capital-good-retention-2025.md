@@ -2,7 +2,7 @@
 type: Source
 title: "SaaS Capital: What is a good retention rate for a private SaaS company in 2025?"
 description: "A lender's survey-based retention benchmarks for private B2B SaaS."
-status: draft
+status: stable
 tags: [source, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saas-capital.com/blog/good-retention-rate-for-saas-company/

@@ -2,7 +2,7 @@
 type: Source
 title: "LeanData: reassigning records owned by inactive users"
 description: "A routing vendor's documentation of scheduled reassignment of records owned by deactivated users (undated)."
-status: draft
+status: stable
 tags: [source, territories]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://leandata.com/resources/reassigning-inactive-owned-records

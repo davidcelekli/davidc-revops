@@ -2,7 +2,7 @@
 type: Source
 title: "Databricks CRO Ron Gabrisko: 5 Interesting Learnings on Selling at a $190B AI Company"
 description: "SaaStr write-up (Jason Lemkin) of the CRO Confidential catch-up episode with Ron Gabrisko and Sam Blond (Monaco), 2026-10-28"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://saastr.com/databricks-cro-ron-gabrisko-5-interesting-learnings-on-selling-at-a-200b-ai-company-flat-sdr-headcount-6-10-reply-rates-and-free-seats-that-unlocked-consumption

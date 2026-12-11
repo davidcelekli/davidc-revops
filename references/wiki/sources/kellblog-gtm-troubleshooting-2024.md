@@ -2,7 +2,7 @@
 type: Source
 title: "Kellogg: Go-to-market troubleshooting"
 description: "A blog post on diagnosing missed new-business plans with two questions."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.kellblog.com/go-to-market-troubleshooting-lets-take-it-from-the-top/

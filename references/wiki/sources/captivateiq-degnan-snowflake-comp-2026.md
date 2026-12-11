@@ -2,7 +2,7 @@
 type: Source
 title: "Chris Degnan on the comp mistakes fast-growing companies make"
 description: "CaptivateIQ Multiplier interview with Snowflake's first sales hire and former CRO, 2026-07-23"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.captivateiq.com/multiplier/stories/chris-degnan-on-the-comp-mistakes-fast-growing-companies-make

@@ -2,7 +2,7 @@
 type: Source
 title: "Gainsight: configure Renewal Center"
 description: "A customer-success vendor's renewal tracking: due date kept apart from close date, and renewable value as the rate denominator (November 2026)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://support.gainsight.com/docs/configure-renewal-center

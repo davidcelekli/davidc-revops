@@ -2,7 +2,7 @@
 type: Metric
 title: "Health score churn lift"
 description: "How much more often accounts the health score marked at risk actually churned, compared with all accounts: the check that the score predicts anything."
-status: draft
+status: stable
 tags: [customer-success, health-score, retention]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

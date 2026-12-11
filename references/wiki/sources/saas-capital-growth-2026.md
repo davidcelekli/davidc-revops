@@ -2,7 +2,7 @@
 type: Source
 title: "2026 Private B2B SaaS Company Growth Rate Benchmarks"
 description: "SaaS Capital research brief, 15th annual survey, 2026"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saas-capital.com/research/private-saas-company-growth-rate-benchmarks/

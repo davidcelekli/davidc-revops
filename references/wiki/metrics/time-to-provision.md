@@ -2,7 +2,7 @@
 type: Metric
 title: "Time to provision"
 description: "Days from closed won (or the contract start date, if later) to the customer having live access to what they bought."
-status: draft
+status: stable
 tags: [closed-won, provisioning, onboarding]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

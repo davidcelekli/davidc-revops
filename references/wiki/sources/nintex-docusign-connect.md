@@ -2,7 +2,7 @@
 type: Source
 title: "Nintex: DocuSign Connect for Salesforce"
 description: "An integration vendor's documentation on updating CRM records when a contract is signed (live page)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://help.nintex.com/en-us/docgensf/ClassicContent/DocuSignConnect.htm

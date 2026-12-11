@@ -2,7 +2,7 @@
 type: Metric
 title: "Average discount by band"
 description: "Average discount off list price on closed-won deals, cut by deal-size band, segment, approval level and week of the quarter."
-status: draft
+status: stable
 tags: [deal-desk, pricing]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

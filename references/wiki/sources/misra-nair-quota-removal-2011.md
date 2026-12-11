@@ -2,7 +2,7 @@
 type: Source
 title: "Stanford GSB: eliminating sales quotas may stimulate profits (Misra and Nair)"
 description: "A business school's summary of a field study in which a redesigned pay plan without quotas lifted revenue 9% (September 2011)."
-status: draft
+status: stable
 tags: [source, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.gsb.stanford.edu/insights/eliminating-sales-quotas-may-stimulate-profits

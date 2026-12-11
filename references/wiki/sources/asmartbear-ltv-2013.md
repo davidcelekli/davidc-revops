@@ -2,7 +2,7 @@
 type: Source
 title: "Why I don't like the LTV metric"
 description: "Jason Cohen, A Smart Bear, 2013-10-07"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://longform.asmartbear.com/ltv/

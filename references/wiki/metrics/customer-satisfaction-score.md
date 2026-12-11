@@ -2,7 +2,7 @@
 type: Metric
 title: "Customer satisfaction score (CSAT)"
 description: "Share of surveyed customers who rate a resolved support ticket as satisfactory, reported by tier and ticket type."
-status: draft
+status: stable
 tags: [customer-support, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

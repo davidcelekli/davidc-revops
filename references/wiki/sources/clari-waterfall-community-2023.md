@@ -2,7 +2,7 @@
 type: Source
 title: "Clari Community: Uncovering what changed in your pipeline using waterfall analytics"
 description: "A vendor community post on reading pipeline waterfall views."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://community.clari.com/best-practices-learnings-wins-tips-70/uncovering-what-changed-in-your-pipeline-using-waterfall-analytics-436

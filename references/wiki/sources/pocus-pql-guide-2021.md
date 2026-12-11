@@ -2,7 +2,7 @@
 type: Source
 title: "Pocus: definitive PQL guide, part 3"
 description: "A vendor guide to advanced product-qualified lead scoring (November 2021)."
-status: draft
+status: stable
 tags: [source, hybrid-motion]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.pocus.com/post/pql-guide-part-3-advanced-product-qualified-lead-scoring-concepts

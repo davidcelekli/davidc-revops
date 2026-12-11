@@ -2,7 +2,7 @@
 type: Source
 title: "An OpenAI exec explains how his growing team helps companies move from AI hype to adoption"
 description: "Business Insider (via AOL), Lee Chong Ming, 2025-11-28"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.aol.com/articles/openai-exec-explains-growing-team-080035434.html

@@ -2,7 +2,7 @@
 type: Metric
 title: "Marketing spend ratio"
 description: "Marketing spend, and sales and marketing spend together, as a share of revenue or ARR."
-status: draft
+status: stable
 tags: [marketing, planning, efficiency]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

@@ -2,7 +2,7 @@
 type: Source
 title: "Accounting for Cloud-Based or Hosted Software Arrangements With Variable Consideration"
 description: "Deloitte Technology Alert, 2019-12-02"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www2.deloitte.com/content/dam/Deloitte/us/Documents/audit/us-audit-tech-alert-accounting-for-cloud-basedor-hosted-software-arrangements-with-variable-consideration.pdf

@@ -2,7 +2,7 @@
 type: Source
 title: "The Rise of the Forward Deployed Engineer and How To Do the Job Right"
 description: "Vinoo Ganesh (Kepler CEO, ex-Palantir), Latent Space, Sep 12 (year not shown; likely 2025)"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://latent.space/p/forward-deployed-engineer-best-practices

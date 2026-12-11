@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Automation changes made without testing"
 description: "CRM automations, rules and integrations are changed straight in the live system, without a sandbox test, sign-off or record, so changes break routing, renewals or data and nobody can say what changed."
-status: draft
+status: stable
 tags: [systems, automation, crm]
 x-revops-severity: medium
 x-revops-effort: M

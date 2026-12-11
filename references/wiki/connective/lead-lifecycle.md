@@ -2,7 +2,7 @@
 type: Connective Topic
 title: "Lead lifecycle"
 description: "How a person or account moves from first contact to a sales opportunity and back: stages, scoring, routing, SLAs, nurture and recycling."
-status: draft
+status: stable
 tags: [connective, marketing, sdr, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

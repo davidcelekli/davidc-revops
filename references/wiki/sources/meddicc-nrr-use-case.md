@@ -2,7 +2,7 @@
 type: Source
 title: "MEDDICC: increase net revenue retention"
 description: "A training vendor's guidance on using MEDDICC for renewals and expansion (undated)."
-status: draft
+status: stable
 tags: [source, pipeline, methodology]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://meddicc.com/use-case/increase-nrr

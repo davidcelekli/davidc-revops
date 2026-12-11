@@ -2,7 +2,7 @@
 type: Source
 title: "Amplitude: Why product leaders should read the Dropbox S-1"
 description: "A vendor blog post reading the cohort revenue chart in Dropbox's S-1."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://amplitude.com/blog/product-leaders-should-read-dropbox-s1

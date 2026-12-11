@@ -2,7 +2,7 @@
 type: Source
 title: "Gainsight: highlights from the Customer Success Index 2023"
 description: "A customer-success software vendor's survey of nearly 400 North American companies on CS ownership and practice (October 2023)."
-status: draft
+status: stable
 tags: [source, planning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.gainsight.com/blog/highlights-from-the-customer-success-index-2023-were-at-an-inflection-point/

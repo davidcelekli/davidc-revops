@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "SLA breaches not tracked"
 description: "Service levels between teams are written down but nobody measures them, so breaches go unseen, managers aren't alerted and the targets stop meaning anything."
-status: draft
+status: stable
 tags: [handoffs, operations]
 x-revops-severity: medium
 x-revops-effort: M

@@ -2,7 +2,7 @@
 type: Template
 title: "Renewal playbook and churn reason codes"
 description: "A renewal timeline from T-120 (T-180 for large or complex renewals) to the renewal date, the renewal record set-up, renewal outcomes, and a list of avoidable and unavoidable churn reason codes."
-status: draft
+status: stable
 tags: [template, renewals, churn]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

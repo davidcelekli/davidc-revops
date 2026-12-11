@@ -2,7 +2,7 @@
 type: Source
 title: "Battery Ventures: must-have dashboards and board slides for Series B companies"
 description: "A venture investor's guide to weekly dashboards and quarterly board metrics (2023)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.battery.com/wp-content/uploads/2023/10/Battery-DBS-Ebook-FINAL.pdf

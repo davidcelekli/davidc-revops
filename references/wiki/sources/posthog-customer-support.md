@@ -2,7 +2,7 @@
 type: Source
 title: "PostHog Handbook: customer support"
 description: "A product-led company's support response targets by plan (live page)."
-status: draft
+status: stable
 tags: [source, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://posthog.com/handbook/support/customer-support

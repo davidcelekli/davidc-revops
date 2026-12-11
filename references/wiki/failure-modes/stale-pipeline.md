@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Stale pipeline left open"
 description: "Opportunities with past or repeatedly pushed close dates, or no activity, stay open, inflating pipeline and coverage."
-status: draft
+status: stable
 tags: [pipeline, sales]
 x-revops-severity: high
 x-revops-effort: S

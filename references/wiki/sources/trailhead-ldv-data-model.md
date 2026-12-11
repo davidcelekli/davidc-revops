@@ -2,7 +2,7 @@
 type: Source
 title: "Design Your Data Model (Large Data Volumes)"
 description: "Salesforce Trailhead module on data skew and large-volume data model design"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://trailhead.salesforce.com/content/learn/modules/large-data-volumes/design-your-data-model

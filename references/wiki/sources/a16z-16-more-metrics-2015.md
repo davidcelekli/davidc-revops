@@ -2,7 +2,7 @@
 type: Source
 title: "a16z: 16 more startup metrics"
 description: "A venture firm's follow-up list of metric definitions and reporting mistakes."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://a16z.com/16-more-startup-metrics/

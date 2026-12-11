@@ -2,7 +2,7 @@
 type: Case Study
 title: "Public case: Salesforce's first year running AI agents in its own support and sales development"
 description: "Salesforce's own account of running AI agents on its help site and on dormant leads: what failed, what fixed it, and the results it reported."
-status: draft
+status: stable
 tags: [case, public, ai-agents, customer-support, sdr-bdr]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

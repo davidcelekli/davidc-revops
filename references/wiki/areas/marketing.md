@@ -2,7 +2,7 @@
 type: Funnel Area
 title: "Marketing"
 description: "Creating demand and qualified interest: positioning, channels, lead capture, scoring and attribution."
-status: draft
+status: stable
 tags: [funnel-area, marketing]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

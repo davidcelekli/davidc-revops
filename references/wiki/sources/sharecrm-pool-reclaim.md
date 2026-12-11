@@ -2,7 +2,7 @@
 type: Source
 title: "ShareCRM help: account pool reclaim rules"
 description: "A CRM vendor's documentation of shared account pools with claim limits and automatic reclaim (October 2025)."
-status: draft
+status: stable
 tags: [source, territories]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://help.sharecrm.com/75594/5c5ef/7fcb9

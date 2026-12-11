@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Undefined lifecycle stages"
 description: "MAL, MQL, SAL and SQL have no written, agreed definitions, so each team counts them differently."
-status: draft
+status: stable
 tags: [lead-lifecycle]
 x-revops-severity: high
 x-revops-effort: S

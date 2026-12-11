@@ -2,7 +2,7 @@
 type: Source
 title: "What is the Optimal Quick Ratio for Your SaaS Startup?"
 description: "Tomasz Tunguz, 2015-11-03"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://tomtunguz.com/what-is-quick-ratio-hiding/

@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Support load with no tiers"
 description: "Every customer shares one support queue with one target, so low-revenue accounts take most support time while high-revenue accounts wait."
-status: draft
+status: stable
 tags: [customer-support, customer-success]
 x-revops-severity: medium
 x-revops-effort: M

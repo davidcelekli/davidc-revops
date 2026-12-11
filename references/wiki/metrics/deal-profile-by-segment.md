@@ -2,7 +2,7 @@
 type: Metric
 title: "Deal profile by segment"
 description: "Average deal size, sales cycle and win rate in each segment: the check that segments really differ."
-status: draft
+status: stable
 tags: [territories, segmentation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

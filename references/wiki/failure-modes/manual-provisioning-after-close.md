@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Manual provisioning after close"
 description: "After a deal is won, a technical or product team retypes delivery parameters from the order form by hand, so customers wait, some won deals are never provisioned, and entitlements drift from the contract."
-status: draft
+status: stable
 tags: [closed-won, provisioning, handoff]
 x-revops-severity: high
 x-revops-effort: M

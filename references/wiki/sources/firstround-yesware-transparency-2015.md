@@ -2,7 +2,7 @@
 type: Source
 title: "The Case for Startups to Make Radical Transparency the Top Priority"
 description: "First Round Review interview with Yesware's CEO, 2015-06-29"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://review.firstround.com/the-case-for-startups-to-make-radical-transparency-the-top-priority/

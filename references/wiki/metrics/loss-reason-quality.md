@@ -2,7 +2,7 @@
 type: Metric
 title: "Loss reason quality"
 description: "Share of lost opportunities with a cause-level loss reason, required detail, and, for a sample, buyer confirmation."
-status: draft
+status: stable
 tags: [pipeline, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

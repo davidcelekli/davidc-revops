@@ -2,7 +2,7 @@
 type: Source
 title: "How to combine PLG and enterprise sales to improve your funnel"
 description: "A practitioner article by a software company's chief revenue officer on joining product-led and enterprise sales (October 2022)."
-status: draft
+status: stable
 tags: [source, hybrid-motion]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://techcrunch.com/2022/10/18/how-to-combine-plg-and-enterprise-sales-to-improve-your-funnel

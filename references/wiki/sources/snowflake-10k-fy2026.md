@@ -2,7 +2,7 @@
 type: Source
 title: "Snowflake 10-K (fiscal 2026)"
 description: "Snowflake's annual report for the year to 31 January 2026: committed capacity, on-demand use and revenue recognised on consumption."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1640147/000164014726000008/snow-20260131.htm

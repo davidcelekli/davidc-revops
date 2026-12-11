@@ -2,7 +2,7 @@
 type: Source
 title: "CMOs brace for cuts as marketing budgets stay flat"
 description: "MarTech coverage of Gartner 2025 CMO Spend Survey, May 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://martech.org/cmos-brace-for-cuts-as-marketing-budgets-stay-flat/

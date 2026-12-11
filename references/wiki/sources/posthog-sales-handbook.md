@@ -2,7 +2,7 @@
 type: Source
 title: "PostHog Handbook: product-led lead qualification and new sales"
 description: "A product-led, usage-priced company's public rules for qualifying accounts for sales (undated)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://posthog.com/handbook/growth/sales/product-led-lead-qualification

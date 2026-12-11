@@ -2,7 +2,7 @@
 type: Source
 title: "Seizing Opportunity in Data Quality"
 description: "Thomas C. Redman, MIT Sloan Management Review, 27 November 2017"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://sloanreview.mit.edu/article/seizing-opportunity-in-data-quality/

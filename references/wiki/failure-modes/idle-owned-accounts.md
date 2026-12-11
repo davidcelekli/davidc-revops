@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Accounts held but not worked"
 description: "Reps own more accounts than they can work, with no cap or expiry, so good accounts sit idle and other reps and BDRs can't touch them."
-status: draft
+status: stable
 tags: [territories, segmentation]
 x-revops-severity: medium
 x-revops-effort: S

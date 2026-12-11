@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab Handbook: CSM onboarding"
 description: "A public company's onboarding targets for new customers (live page)."
-status: draft
+status: stable
 tags: [source, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/customer-experience/csm/onboarding.md

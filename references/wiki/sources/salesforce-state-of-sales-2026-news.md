@@ -2,7 +2,7 @@
 type: Source
 title: "State of Sales report announcement 2026"
 description: "Salesforce newsroom summary of State of Sales 7th edition"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.salesforce.com/news/stories/state-of-sales-report-announcement-2026/

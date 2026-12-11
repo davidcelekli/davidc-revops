@@ -2,7 +2,7 @@
 type: Source
 title: "2025 B2B Buyer Experience Report"
 description: "6sense survey of nearly 4,000 B2B buyers, 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://6sense.com/report/buyer-experience/

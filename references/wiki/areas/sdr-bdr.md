@@ -2,7 +2,7 @@
 type: Funnel Area
 title: "Business development (SDR/BDR)"
 description: "Inbound follow-up and outbound prospecting that turn interest into qualified meetings."
-status: draft
+status: stable
 tags: [funnel-area, sdr]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

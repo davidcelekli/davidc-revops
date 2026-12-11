@@ -2,7 +2,7 @@
 type: Source
 title: "FlowFuse Handbook: forecast review"
 description: "A small software company's weekly forecast review rules (live page)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://flowfuse.com/handbook/sales/forecast-review

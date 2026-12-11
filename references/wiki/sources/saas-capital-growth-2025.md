@@ -2,7 +2,7 @@
 type: Source
 title: "2025 B2B Benchmarking: Private SaaS Company Growth Rates"
 description: "SaaS Capital 14th annual survey (Q1 2025), 1,000+ private B2B SaaS companies"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saas-capital.com/wp-content/uploads/2025/06/RB33WS5-2025-B2B-Benchmarking-Private-SaaS-Company-Growth-Rates.pdf

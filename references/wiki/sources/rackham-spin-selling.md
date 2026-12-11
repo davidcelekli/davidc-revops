@@ -2,7 +2,7 @@
 type: Source
 title: "Rackham: SPIN Selling, and Huthwaite on the research behind it"
 description: "Neil Rackham's research-based method for large sales (book 1988), with a 2026 interview on the research."
-status: draft
+status: stable
 tags: [source, pipeline, methodology]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.routledge.com/SPIN-Selling-1st-Edition/Rackham/p/book/9780566076893

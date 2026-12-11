@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Marketing measured on lead volume"
 description: "Marketing's target is leads or MQLs, not pipeline, so volume rises while quality and sales acceptance fall."
-status: draft
+status: stable
 tags: [marketing, lead-lifecycle]
 x-revops-severity: medium
 x-revops-effort: M

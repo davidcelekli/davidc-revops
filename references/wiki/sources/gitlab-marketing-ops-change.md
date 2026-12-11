@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab Handbook: marketing operations (automation change management)"
 description: "A public company's rules for changing production automations (live page)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://handbook.gitlab.com/handbook/marketing/marketing-operations/

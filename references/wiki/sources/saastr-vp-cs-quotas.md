@@ -2,7 +2,7 @@
 type: Source
 title: "SaaStr: What quotas should my VP of Customer Success and VP of Product have?"
 description: "Jason Lemkin on VP CS targets (undated; image path 2025)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saastr.com/dear-saastr-what-quotas-should-my-vp-of-customer-success-and-vp-of-product-have

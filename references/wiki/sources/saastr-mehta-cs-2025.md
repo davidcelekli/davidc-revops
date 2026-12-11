@@ -2,7 +2,7 @@
 type: Source
 title: "The Top 10 Customer Success Metrics Investors Really Care About in 2025"
 description: "SaaStr (Jason Lemkin) write-up of Gainsight CEO Nick Mehta, 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saastr.com/the-top-10-customer-success-metrics-investors-really-care-about-in-2025-with-gainsights-ceo-nick-mehta/

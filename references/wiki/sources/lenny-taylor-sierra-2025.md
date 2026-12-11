@@ -2,7 +2,7 @@
 type: Source
 title: "He saved OpenAI, invented the \"Like\" button, and built Google Maps: Bret Taylor (Sierra)"
 description: "Lenny's Podcast interview with Bret Taylor, CEO of Sierra, 2025-07-31; transcript read from the community archive; original episode https://www.youtube.com/watch?v=qImgGtnNbx0"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://github.com/ChatPRD/lennys-podcast-transcripts/blob/main/episodes/bret-taylor/transcript.md

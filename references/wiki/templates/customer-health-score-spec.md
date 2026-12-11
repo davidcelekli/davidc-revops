@@ -2,7 +2,7 @@
 type: Template
 title: "Customer health score spec"
 description: "A fill-in spec for a customer health score, with inputs, weights, bands, actions, and a method to calibrate it against churn using snapshots, a lift table and AUC."
-status: draft
+status: stable
 tags: [template, customer-success, health-score]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

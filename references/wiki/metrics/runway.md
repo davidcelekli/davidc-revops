@@ -2,7 +2,7 @@
 type: Metric
 title: "Runway"
 description: "Months until cash runs out at the current net burn."
-status: draft
+status: stable
 tags: [finance, board, early-stage]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

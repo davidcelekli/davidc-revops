@@ -2,7 +2,7 @@
 type: Metric
 title: "Burn multiple"
 description: "Net cash burned in a period divided by net new ARR added in the same period."
-status: draft
+status: stable
 tags: [finance, efficiency, board]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

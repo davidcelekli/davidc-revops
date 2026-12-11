@@ -2,7 +2,7 @@
 type: Funnel Area
 title: "Renewals and expansion"
 description: "Renewing contracts on time and growing accounts through upsell and cross-sell."
-status: draft
+status: stable
 tags: [funnel-area, renewals, expansion, retention, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

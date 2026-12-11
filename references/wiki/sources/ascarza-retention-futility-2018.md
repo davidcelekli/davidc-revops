@@ -2,7 +2,7 @@
 type: Source
 title: "Retention Futility: Targeting High-Risk Customers Might Be Ineffective"
 description: "Eva Ascarza (Columbia), Journal of Marketing Research 55(1), February 2018"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://doi.org/10.1509/jmr.16.0163

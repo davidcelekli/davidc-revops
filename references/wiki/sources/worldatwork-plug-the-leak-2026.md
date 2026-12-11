@@ -2,7 +2,7 @@
 type: Source
 title: "WorldatWork: plug the leak, sales comp strategies to avert recurring revenue churn"
 description: "Two sales-compensation consultants on compensation options when churn rises because plans pay only for new bookings (April 2026)."
-status: draft
+status: stable
 tags: [source, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://worldatwork.org/publications/workspan-daily/plug-the-leak-sales-comp-strategies-to-avert-recurring-revenue-churn

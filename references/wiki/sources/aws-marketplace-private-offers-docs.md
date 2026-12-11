@@ -2,7 +2,7 @@
 type: Source
 title: "Preparing a private offer for your AWS Marketplace product"
 description: "AWS Marketplace seller guide, accessed 2026-12"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://docs.aws.amazon.com/marketplace/latest/userguide/private-offers-overview.html

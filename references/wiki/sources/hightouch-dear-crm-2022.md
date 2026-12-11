@@ -2,7 +2,7 @@
 type: Source
 title: "Dear CRM"
 description: "Hightouch blog (Brian Kotlyar) arguing the warehouse replaces CRM as source of truth, 2022-09-19"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://hightouch.com/blog/dear-crm

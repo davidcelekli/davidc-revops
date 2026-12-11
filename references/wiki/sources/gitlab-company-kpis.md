@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab Handbook: company KPIs"
 description: "A public company's rules for defining KPIs and the metrics its board reviews (live page)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://handbook.gitlab.com/handbook/company/kpis/

@@ -2,7 +2,7 @@
 type: Source
 title: "How to run a transparent startup"
 description: "PostHog blog, 2022-08-31"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://posthog.com/blog/how-to-run-a-transparent-company

@@ -2,7 +2,7 @@
 type: Source
 title: "The Bridge Group: 2025 SDR models and metrics report"
 description: "Survey of 351 B2B companies on SDR team ratios, quotas, ramp and attrition (February 2025)."
-status: draft
+status: stable
 tags: [source, territories]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.bridgegroupinc.com/research/2025-sdr-models-metrics-report-the-bridge-group

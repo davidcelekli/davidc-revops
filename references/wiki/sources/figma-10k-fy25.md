@@ -2,7 +2,7 @@
 type: Source
 title: "Figma, Inc. Form 10-K for year ended 31 Dec 2025"
 description: "Figma first annual report, filed 2026-02-18"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1579878/000162828026009228/fig-20251231.htm

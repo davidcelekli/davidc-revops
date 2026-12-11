@@ -2,7 +2,7 @@
 type: Source
 title: "Klarna AI assistant handles two-thirds of customer service chats in its first month"
 description: "Klarna press release, 27 Feb 2024"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/

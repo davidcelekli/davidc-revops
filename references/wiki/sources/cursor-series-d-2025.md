@@ -2,7 +2,7 @@
 type: Source
 title: "Cursor Series D"
 description: "Cursor blog, 13 Nov 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://cursor.com/blog/series-d

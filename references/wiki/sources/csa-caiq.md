@@ -2,7 +2,7 @@
 type: Source
 title: "Cloud Security Alliance: what is CAIQ?"
 description: "A standards body's description of its cloud security questionnaire (September 2021)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://cloudsecurityalliance.org/blog/2021/09/01/what-is-caiq

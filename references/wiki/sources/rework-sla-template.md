@@ -2,7 +2,7 @@
 type: Source
 title: "Rework: marketing\u2013sales SLA template"
 description: "A software vendor's SLA template with commitments for marketing as well as sales."
-status: draft
+status: stable
 tags: [source, lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://resources.rework.com/libraries/marketing-sales-alignment/marketing-sales-sla-template

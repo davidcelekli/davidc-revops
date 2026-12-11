@@ -2,7 +2,7 @@
 type: Source
 title: "OpenAI careers: GTM operations job postings"
 description: "OpenAI public Ashby job board, GTM ops roles visible on 2026-12-11"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://jobs.ashbyhq.com/openai

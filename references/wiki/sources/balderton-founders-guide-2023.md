@@ -2,7 +2,7 @@
 type: Source
 title: "Balderton: founder's guide to B2B sales"
 description: "A venture firm's guide for founders by a former software chief executive and a partner, covering forecasting and pipeline meetings (spring 2023)."
-status: draft
+status: stable
 tags: [source, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://relayto.com/relayto/balderton-the-founders-guide-to-b2b-sales-laer5djjmwt3u/bB3MXCHA28

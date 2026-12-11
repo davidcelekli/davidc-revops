@@ -2,7 +2,7 @@
 type: Glossary
 title: Glossary
 description: One definition per term used in the wiki, each with an anchor other pages link to.
-status: draft
+status: stable
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 ---
 

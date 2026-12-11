@@ -2,7 +2,7 @@
 type: Source
 title: "Kellblog: using triangulation forecasts for better forecast conversations"
 description: "Compares rep, manager, stage-weighted and category-weighted forecasts against the leader's call (April 2021)."
-status: draft
+status: stable
 tags: [source, forecasting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.kellblog.com/use-triangulation-forecasts-for-better-conversations-about-the-forecast/

@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab Handbook: sales development response targets"
 description: "A public company's response-time targets for its SDR team (live page)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://handbook.gitlab.com/handbook/sales/sales-development/

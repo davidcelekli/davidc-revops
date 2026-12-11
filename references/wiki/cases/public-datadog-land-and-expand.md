@@ -2,7 +2,7 @@
 type: Case Study
 title: "Public case: Datadog's land-and-expand model"
 description: "How Datadog splits selling into self-service, inside sales, enterprise and customer success, and how its filings show revenue concentrating in large, multi-product customers."
-status: draft
+status: stable
 tags: [case, public, usage-based, plg, expansion]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

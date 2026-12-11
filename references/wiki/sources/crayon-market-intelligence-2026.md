@@ -2,7 +2,7 @@
 type: Source
 title: "Crayon: state of market intelligence 2026"
 description: "A competitive-intelligence vendor's 9th annual survey (2026)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.crayon.co/state-of-market-intelligence

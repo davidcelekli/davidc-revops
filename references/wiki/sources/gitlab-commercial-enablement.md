@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab Handbook: commercial sales enablement (customer journey)"
 description: "GitLab's customer-journey timeline for smaller accounts, with the renewal phase starting at day 270 (modified October 2026)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://handbook.gitlab.com/handbook/sales/commercial/enablement/

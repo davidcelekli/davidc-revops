@@ -2,7 +2,7 @@
 type: Source
 title: "Gupta et al.: AUTOSUMM, automatic call summaries at a bank (ACL 2025)"
 description: "A peer-reviewed industry paper on using a language model to write notes from advisor calls (2025)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://aclanthology.org/2025.acl-industry.35.pdf

@@ -2,7 +2,7 @@
 type: Source
 title: "Gong: win rates and win/loss analytics"
 description: "A sales-software vendor's definition of win rate and how its win/loss reports select deals (undated)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://help.gong.io/docs/review-win-loss-analytics

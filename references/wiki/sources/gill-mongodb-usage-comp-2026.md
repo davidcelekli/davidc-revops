@@ -2,7 +2,7 @@
 type: Source
 title: "The sales compensation problem every AI company will eventually hit: How to pay sales on usage"
 description: "Meghan Gill, ex-MongoDB Sales Ops lead (8 years), Substack, 2026-04-28"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://meghangill.substack.com/p/the-sales-compensation-problem-every

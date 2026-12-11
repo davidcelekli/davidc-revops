@@ -2,7 +2,7 @@
 type: Segment
 title: "Early-stage"
 description: "The company being audited is before repeatable sales: founders or a first few reps sell, and most process is informal."
-status: draft
+status: stable
 tags: [segment, size]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

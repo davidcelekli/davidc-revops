@@ -2,7 +2,7 @@
 type: Stage
 title: Marketing and demand
 description: "Layer 1 hub for marketing and demand: who the company sells to, how demand is created, scored, routed and turned into opportunities sales accepts."
-status: draft
+status: stable
 x-revops-order: 1
 tags: [stage, marketing, sdr, lead-lifecycle, icp]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }

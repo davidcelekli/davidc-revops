@@ -2,7 +2,7 @@
 type: Role
 title: Business systems analyst
 description: "What a business systems analyst on a GTM systems team does, how it differs from a RevOps analyst, and when to hire one."
-status: draft
+status: stable
 tags: [role, systems]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

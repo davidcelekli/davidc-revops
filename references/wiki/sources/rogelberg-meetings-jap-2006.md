@@ -2,7 +2,7 @@
 type: Source
 title: "\"Not Another Meeting!\" Are Meeting Time Demands Related to Employee Well-Being?"
 description: "Rogelberg, Leach, Warr and Burnfield, Journal of Applied Psychology 91(1), 2006"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://doi.org/10.1037/0021-9010.91.1.83

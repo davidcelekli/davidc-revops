@@ -2,7 +2,7 @@
 type: Source
 title: "Top 10 Learnings From Databricks CRO Ron Gabrisko on Scaling Sales From Under $1M to a $200B Company"
 description: "SaaStr write-up (Jason Lemkin) of the CRO Confidential podcast with Databricks CRO Ron Gabrisko and host Sam Blond, 2026-11-28"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saastr.com/top-10-learnings-from-databricks-cro-ron-gabrisko-on-scaling-sales-from-under-1m-to-a-200b-company/

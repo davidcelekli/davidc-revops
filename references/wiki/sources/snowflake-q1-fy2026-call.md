@@ -2,7 +2,7 @@
 type: Source
 title: "Snowflake first-quarter fiscal 2026 earnings call (corrected transcript)"
 description: "Snowflake's CFO on forecasting consumption revenue from observed customer behaviour and revising it each quarter (May 2025)."
-status: draft
+status: stable
 tags: [source, forecasting, usage-based]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://s26.q4cdn.com/463892824/files/doc_financials/2026/q1/CORRECTED-TRANSCRIPT_-Snowflake-Inc-SNOW-US-Q1-2026-Earnings-Call-21-May-2025-5_00-PM-ET.pdf

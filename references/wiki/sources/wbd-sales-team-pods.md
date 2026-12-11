@@ -2,7 +2,7 @@
 type: Source
 title: "Winning by Design: how to build a powerful sales team"
 description: "A sales consultancy's description of team pods by motion, including pods for hand-picked large accounts (undated)."
-status: draft
+status: stable
 tags: [source, planning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://winningbydesign.com/how-to-build-a-powerful-sales-team/

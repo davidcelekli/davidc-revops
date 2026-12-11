@@ -2,7 +2,7 @@
 type: Connective Topic
 title: "Go-to-market planning, quotas and compensation"
 description: "The yearly plan that turns a revenue target into headcount, quotas and pay: capacity planning from both ends, ratios by role, quota setting and seasonality, and how compensation plans pay and credit sellers."
-status: draft
+status: stable
 tags: [connective, planning, quotas, compensation, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

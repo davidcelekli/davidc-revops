@@ -2,7 +2,7 @@
 type: Source
 title: "Pedowitz Group: how to write a sales and marketing SLA both teams respect"
 description: "Blog by Jeff Pedowitz, April 2026, on SLA response windows, shared consequences and when to formalise."
-status: draft
+status: stable
 tags: [source, lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.pedowitzgroup.com/blog/how-to-write-a-sales-and-marketing-sla-that-both-teams-actually-respect

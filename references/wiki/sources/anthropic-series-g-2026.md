@@ -2,7 +2,7 @@
 type: Source
 title: "Anthropic raises $30 billion Series G"
 description: "Anthropic announcement, 12 Feb 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation

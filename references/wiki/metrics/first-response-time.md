@@ -2,7 +2,7 @@
 type: Metric
 title: "First response time"
 description: "Time from a customer raising a support ticket to the first human reply, reported by support tier against that tier's target."
-status: draft
+status: stable
 tags: [customer-support]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

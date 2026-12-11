@@ -2,7 +2,7 @@
 type: Source
 title: "Salesloft: defining sales forecast categories"
 description: "A sales-software vendor's definitions of pipeline, best case, commit, closed and omitted (December 2021)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.salesloft.com/resources/blog/defining-sales-forecast-categories-to-drive-reliable-revenue

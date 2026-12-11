@@ -2,7 +2,7 @@
 type: Source
 title: "Clozd: win-loss analysis guide"
 description: "A win-loss vendor's guide with its own benchmarks on interviews, surveys and CRM reason accuracy (updated August 2026)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.clozd.com/guides/win-loss-analysis

@@ -2,7 +2,7 @@
 type: Source
 title: "a16z: Sales compensation, beware you get what you ask for"
 description: "a16z post on sales comp design (July 2015; reprinted from Forbes; page lists Sonal Chokshi as poster, original author not confirmed)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://a16z.com/sales-compensation-beware-you-get-what-you-ask-for/

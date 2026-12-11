@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Quote, order and invoice don't match"
 description: "The signed quote, the opportunity, the order, what is provisioned and what is invoiced disagree, so revenue leaks or customers are billed wrongly."
-status: draft
+status: stable
 tags: [cpq, quoting, billing, data-quality]
 x-revops-severity: high
 x-revops-effort: M

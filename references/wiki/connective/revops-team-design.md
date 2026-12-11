@@ -2,7 +2,7 @@
 type: Connective Topic
 title: RevOps team design and hiring
 description: "Which roles a RevOps team needs, in what order to hire them, how to organise and size the team, by company type."
-status: draft
+status: stable
 tags: [connective, team-design]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

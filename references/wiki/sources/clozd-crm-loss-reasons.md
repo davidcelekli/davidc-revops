@@ -2,7 +2,7 @@
 type: Source
 title: "Clozd: 5 lies your CRM is telling you about your buyers"
 description: "A win/loss research vendor's comparison of CRM loss reasons with what buyers said in interviews (2023, updated 2025)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://clozd.com/blog/5-lies-your-crm-is-telling-you-about-your-buyers

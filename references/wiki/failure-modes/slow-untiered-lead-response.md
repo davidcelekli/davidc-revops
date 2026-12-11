@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Slow or untiered lead response"
 description: "Hand-raisers wait as long as content downloads, or every lead waits too long for a first touch."
-status: draft
+status: stable
 tags: [lead-lifecycle]
 x-revops-severity: high
 x-revops-effort: M

@@ -2,7 +2,7 @@
 type: Metric
 title: "SDR meeting conversion rate"
 description: "Share of meetings held by SDRs that the account executive accepts as a qualified opportunity."
-status: draft
+status: stable
 tags: [sdr, handoff]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

@@ -2,7 +2,7 @@
 type: Source
 title: "Ebsta and Pavilion: 2025 GTM benchmarks"
 description: "A sales-software vendor's benchmark of 655,000 opportunities, with new-customer and expansion win rates (2025)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://benchmarks.ebsta.com/hubfs/V3%202025%20Benchmark%20Report/gtm_benchmarks_digital_report.pdf

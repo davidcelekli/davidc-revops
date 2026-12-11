@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce Trailhead: handle flow errors with fault paths"
 description: "A CRM vendor's guidance on catching automation failures (live page)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://trailhead.salesforce.com/content/learn/modules/flow-implementation-2/handle-flow-errors-with-fault-paths

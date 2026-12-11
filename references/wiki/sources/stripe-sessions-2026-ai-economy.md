@@ -2,7 +2,7 @@
 type: Source
 title: "Inside the AI economy: What Stripe's data reveals"
 description: "Stripe Sessions 2026 keynote transcript by Maia Josebachvili (CRO of AI, Stripe), with Guillermo Rauch (Vercel)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://stripe.com/gb/sessions/2026/inside-the-ai-economy

@@ -2,7 +2,7 @@
 type: Source
 title: "Pricing your AI product: Lessons from 400+ companies and 50 unicorns | Madhavan Ramanujam"
 description: "Lenny's Podcast interview with Madhavan Ramanujam (described in the episode notes as managing partner at Simon-Kucher; co-author of Monetizing Innovation and author of Scaling Innovation), 2025-07-27; transcript read from the community archive; original episode https://www.youtube.com/watch?v=NR85H55eYkM"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://github.com/ChatPRD/lennys-podcast-transcripts/blob/main/episodes/madhavan-ramanujam/transcript.md

@@ -2,7 +2,7 @@
 type: Stage
 title: Contract to cash and revenue recognition
 description: "Layer 1 hub for contract to cash: the closed-won handoff, billing and collections, and how signed deals become recognised revenue and reported numbers."
-status: draft
+status: stable
 x-revops-order: 3
 tags: [stage, closed-won, billing, finance, revenue-recognition]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }

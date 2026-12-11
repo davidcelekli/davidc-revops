@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab Handbook: customer assurance activities"
 description: "A public company's sell-side page on answering customers' security reviews (modified November 2026)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://handbook.gitlab.com/handbook/security/security-assurance/field-security/customer-security-assessment-process/

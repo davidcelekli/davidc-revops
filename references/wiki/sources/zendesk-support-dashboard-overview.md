@@ -2,7 +2,7 @@
 type: Source
 title: "Zendesk: Overview of the Zendesk Support dashboard"
 description: "Help-desk vendor documentation for its prebuilt support dashboard."
-status: draft
+status: stable
 tags: [source, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://support.zendesk.com/hc/en-us/articles/4408835985434-Overview-of-the-Zendesk-Support-dashboard

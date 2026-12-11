@@ -2,7 +2,7 @@
 type: Source
 title: "INFORMS: setting prices centrally yields higher profits than local pricing"
 description: "A press release on a study of salespeople's pricing discretion (August 2015)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.informs.org/News-Room/INFORMS-Releases/News-Releases/Sales-staff-Setting-prices-centrally-with-optimization-yields-higher-profits-than-local-pricing

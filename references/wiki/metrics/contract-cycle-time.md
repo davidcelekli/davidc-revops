@@ -2,7 +2,7 @@
 type: Metric
 title: "Contract cycle time"
 description: "Days from sending the contract or order form to full signature, split by deal size and by whose paper was used."
-status: draft
+status: stable
 tags: [procurement, legal, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

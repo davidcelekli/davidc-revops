@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce: 7 sales management dashboards"
 description: "A CRM vendor blog listing seven sales management dashboards, each with its question and audience."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.salesforce.com/blog/sales/sales-management-dashboards/

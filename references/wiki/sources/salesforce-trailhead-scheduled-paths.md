@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce Trailhead: add a scheduled task to your flow"
 description: "Salesforce training on flows that create tasks at a time relative to a date field, such as close date (undated)."
-status: draft
+status: stable
 tags: [source, pipeline, methodology]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://trailhead.salesforce.com/content/learn/modules/record-triggered-flows/add-a-scheduled-task-to-your-flow

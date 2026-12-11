@@ -2,7 +2,7 @@
 type: Metric
 title: "Unbilled usage rate"
 description: "Share of metered, billable usage in a period that has no matching invoice line at the contract rate."
-status: draft
+status: stable
 tags: [billing, usage-based, revenue-leakage]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

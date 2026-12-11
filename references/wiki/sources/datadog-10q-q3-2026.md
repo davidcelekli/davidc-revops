@@ -2,7 +2,7 @@
 type: Source
 title: "Datadog, Inc. Form 10-Q for quarter ended 30 Sep 2026"
 description: "Datadog quarterly report, filed 2026-11-04"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1561550/000162828026070292/ddog-20260930.htm

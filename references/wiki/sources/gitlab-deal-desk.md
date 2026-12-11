@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab Handbook: Deal Desk"
 description: "A public company's handbook page on its deal desk: service levels and which deal terms need approval (modified October 2026)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://handbook.gitlab.com/handbook/sales/field-operations/sales-operations/deal-desk/

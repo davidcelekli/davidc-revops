@@ -2,7 +2,7 @@
 type: Source
 title: "Snowflake Inc. Form 10-Q for quarter ended 31 Oct 2026"
 description: "Snowflake quarterly report, filed 2026-12-04"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1640147/000164014726000051/snow-20261031.htm

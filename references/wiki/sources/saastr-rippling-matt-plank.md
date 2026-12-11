@@ -2,7 +2,7 @@
 type: Source
 title: "The Revenue Playbook: Rippling's Top 3 Growth Tactics at Scale"
 description: "SaaStr (Jason Lemkin) write-up of Rippling CRO Matt Plank and Sam Blond session, SaaStr Annual 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saastr.com/the-revenue-playbook-ripplings-top-3-growth-tactics-at-scale-with-rippling-cro-matt-plank

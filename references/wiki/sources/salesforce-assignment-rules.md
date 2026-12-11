@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce Help: set up assignment rules"
 description: "Salesforce Help page on how lead and case assignment rule entries are evaluated."
-status: draft
+status: stable
 tags: [source, lead-lifecycle, routing]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://help.salesforce.com/s/articleView?language=en_US&id=service.creating_assignment_rules.htm&type=5

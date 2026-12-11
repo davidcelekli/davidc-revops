@@ -2,7 +2,7 @@
 type: Metric
 title: "Close-date push rate"
 description: "Share of open opportunities whose close date has moved out of its original month or quarter, or into the past."
-status: draft
+status: stable
 tags: [pipeline, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

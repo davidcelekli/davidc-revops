@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Security review found late"
 description: "The buyer's security, privacy or vendor review is discovered after the commercial terms are agreed, so a deal the forecast counted as closing slips by weeks."
-status: draft
+status: stable
 tags: [procurement, security, pipeline]
 x-revops-severity: high
 x-revops-effort: M

@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Single-threaded deals"
 description: "Opportunities depend on one buyer contact, usually not the decision-maker, so they stall or die when that person can't get a yes."
-status: draft
+status: stable
 tags: [sales, pipeline]
 x-revops-severity: high
 x-revops-effort: M

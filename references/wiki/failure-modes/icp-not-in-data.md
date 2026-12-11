@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "ICP not usable in data"
 description: "The ICP exists as a description, but the CRM has no reliable fields for it, so scoring, routing and territories can't use it."
-status: draft
+status: stable
 tags: [territories, segmentation]
 x-revops-severity: high
 x-revops-effort: M

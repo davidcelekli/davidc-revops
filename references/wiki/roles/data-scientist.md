@@ -2,7 +2,7 @@
 type: Role
 title: Data scientist
 description: "Where a data scientist sits relative to RevOps, what GTM models they build, and when one belongs inside the RevOps team."
-status: draft
+status: stable
 tags: [role, analytics, data]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

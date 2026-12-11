@@ -2,7 +2,7 @@
 type: Source
 title: "The Burn Multiple"
 description: "David Sacks (Craft Ventures), Bottom Up newsletter, 2020-04-23"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://sacks.substack.com/p/the-burn-multiple-51a7e43cb200

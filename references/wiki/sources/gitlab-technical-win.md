@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab Handbook: technical win"
 description: "GitLab's definition of a technical win, confirmed by the customer's technical stakeholders (August 2025)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://handbook.gitlab.com/handbook/solutions-architects/processes/technical-win/

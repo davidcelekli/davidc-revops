@@ -2,7 +2,7 @@
 type: Source
 title: "Territorial dominance: perfect balance"
 description: "Trade-press article quoting ZS Associates on how often sales territories are out of balance (around 2010)."
-status: draft
+status: stable
 tags: [source, territories]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.sellingpower.com/2010/02/02/5587/territorial-dominance-perfect-balance

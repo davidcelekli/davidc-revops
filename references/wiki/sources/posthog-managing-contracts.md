@@ -2,7 +2,7 @@
 type: Source
 title: "PostHog Handbook: managing contracts"
 description: "A product-led company's rules on multi-year credit and billing (undated)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://posthog.com/handbook/growth/sales/contracts

@@ -2,7 +2,7 @@
 type: Source
 title: "WorldatWork: sales quotas, friend or foe?"
 description: "A sales compensation author on quota allocation, mid-year relief and review triggers (April 2022)."
-status: draft
+status: stable
 tags: [source, planning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://worldatwork.org/resources/publications/workspan/sales-quotas-friend-or-foe

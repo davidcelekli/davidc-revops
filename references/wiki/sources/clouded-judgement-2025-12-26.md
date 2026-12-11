@@ -2,7 +2,7 @@
 type: Source
 title: "Clouded Judgement 12.26.25 - Exuberance Returning"
 description: "Jamin Ball (Altimeter) weekly public cloud software comps, 2025-12-26"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://cloudedjudgement.substack.com/p/clouded-judgement-122625-exuberance

@@ -2,7 +2,7 @@
 type: Source
 title: "HubSpot Knowledge Base: set up the forecast tool"
 description: "HubSpot's documentation of forecast categories, stage mapping, submissions and weighted amounts (updated September 2026)."
-status: draft
+status: stable
 tags: [source, forecasting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://knowledge.hubspot.com/forecast/set-up-the-forecast-tool

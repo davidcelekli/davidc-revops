@@ -2,7 +2,7 @@
 type: Source
 title: "Gartner glossary: midsize enterprise"
 description: "Gartner's definition of a midsize enterprise by revenue and headcount (undated)."
-status: draft
+status: stable
 tags: [source, territories]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://gcom.pdo.aws.gartner.com/en/information-technology/glossary/midsize-enterprise-mse

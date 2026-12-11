@@ -2,7 +2,7 @@
 type: Source
 title: "Revenue operations: nine myths and two realities"
 description: "Forrester blog by Laura Cross (VP, Principal Analyst), 2023-09-15"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.forrester.com/blogs/revenue-operations-nine-myths-and-two-realities/

@@ -2,7 +2,7 @@
 type: Template
 title: "Dashboard spec"
 description: "A one-page spec to write before building any dashboard: the question, audience, metric definitions, filters, chart choices, refresh, owner and retirement rule."
-status: draft
+status: stable
 tags: [template, reporting, dashboards]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

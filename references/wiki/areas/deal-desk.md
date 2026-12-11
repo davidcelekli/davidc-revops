@@ -2,7 +2,7 @@
 type: Funnel Area
 title: "Deal desk"
 description: "Reviewing non-standard deals: discount and term approvals, structure and margin."
-status: draft
+status: stable
 tags: [funnel-area, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

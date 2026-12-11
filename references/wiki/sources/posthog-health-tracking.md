@@ -2,7 +2,7 @@
 type: Source
 title: "PostHog Handbook: customer health tracking"
 description: "A product-led, usage-priced company's health score formula (live page)."
-status: draft
+status: stable
 tags: [source, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://posthog.com/handbook/customer-success/health-tracking

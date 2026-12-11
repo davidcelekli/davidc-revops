@@ -2,7 +2,7 @@
 type: Source
 title: "Atlassian F-1 registration statement (2015)"
 description: "Atlassian's 2015 IPO filing, describing a go-to-market with no direct sales force."
-status: draft
+status: stable
 tags: [source, hybrid-motion]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1650372/000104746915008450/a2226437zf-1.htm

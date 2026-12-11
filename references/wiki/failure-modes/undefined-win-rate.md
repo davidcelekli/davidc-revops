@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Win rate without a definition"
 description: "Win rate is reported without saying whether it counts deals or value, where counting starts, or how no-decision deals are treated, so it can't be compared or trusted."
-status: draft
+status: stable
 tags: [pipeline, sales]
 x-revops-severity: medium
 x-revops-effort: S

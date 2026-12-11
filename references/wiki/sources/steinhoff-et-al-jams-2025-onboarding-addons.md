@@ -2,7 +2,7 @@
 type: Source
 title: "Unintended consequences of selling B2B digital subscription add-ons for customer onboarding"
 description: "Steinhoff, Kim, Kanuri and Palmatier, Journal of the Academy of Marketing Science 53(5), 2025"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://doi.org/10.1007/s11747-025-01088-3

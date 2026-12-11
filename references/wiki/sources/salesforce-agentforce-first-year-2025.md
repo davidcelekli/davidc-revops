@@ -2,7 +2,7 @@
 type: Source
 title: "From Pilot to Playbook: What We Learned from Our First Year Using Agentforce"
 description: "Salesforce (Joe Inzerillo) customer-zero retrospective, 2025-09-18"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.salesforce.com/news/stories/first-year-agentforce-customer-zero/

@@ -2,7 +2,7 @@
 type: Source
 title: "RevOps Impact: how to manage renewals in Salesforce"
 description: "A RevOps practitioner's renewal set-up: a renewal record type created at closed won (April 2023)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://revengine.substack.com/p/how-to-manage-renewals-in-salesforce

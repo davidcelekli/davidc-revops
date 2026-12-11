@@ -2,7 +2,7 @@
 type: Source
 title: "Product-led sales AMA with Kyle Poyar"
 description: "A vendor blog recapping an OpenView partner's views on product-led sales (February 2023)."
-status: draft
+status: stable
 tags: [source, hybrid-motion]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.pocus.com/blog/product-led-sales-pls-ama-kyle-poyar-openview-pls-benchmarks

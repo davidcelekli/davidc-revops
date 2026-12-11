@@ -2,7 +2,7 @@
 type: Metric
 title: "Quote data integrity"
 description: "A set of four exception counts: quotes with no opportunity, advanced or won opportunities with no quote, quotes with blank product or price, and quote–opportunity mismatches."
-status: draft
+status: stable
 tags: [cpq, quoting, data-quality]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

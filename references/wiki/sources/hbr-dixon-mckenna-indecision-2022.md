@@ -2,7 +2,7 @@
 type: Source
 title: "Stop losing sales to customer indecision"
 description: "Dixon and McKenna in Harvard Business Review on deals lost to buyer indecision, from 2.5 million sales conversations (June 2022)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://hbr.org/2022/06/stop-losing-sales-to-customer-indecision

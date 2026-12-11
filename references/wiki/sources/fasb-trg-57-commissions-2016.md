@@ -2,7 +2,7 @@
 type: Source
 title: "FASB Transition Resource Group memo 57: capitalisation and amortisation of incremental costs of obtaining a contract"
 description: "FASB staff paper on how sales commissions are capitalised and amortised under ASC 340-40, including renewal commissions (November 2016)."
-status: draft
+status: stable
 tags: [source, compensation, finance]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://storage.fasb.org/TRG_Memo_57_Commissions.pdf

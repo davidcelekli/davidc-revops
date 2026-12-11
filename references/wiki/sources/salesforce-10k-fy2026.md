@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce, Inc. Form 10-K for fiscal 2026"
 description: "Salesforce annual report filed 2026-03-02"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1108524/000110852426000060/crm-20260131.htm

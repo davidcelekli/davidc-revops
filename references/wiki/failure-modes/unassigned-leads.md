@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Leads stuck unassigned"
 description: "Leads that match no routing rule, arrive out of hours, or belong to someone who has left sit with a default owner or in a queue nobody watches."
-status: draft
+status: stable
 tags: [lead-lifecycle, routing]
 x-revops-severity: high
 x-revops-effort: S

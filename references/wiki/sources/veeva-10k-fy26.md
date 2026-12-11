@@ -2,7 +2,7 @@
 type: Source
 title: "Veeva Systems Form 10-K for year ended 31 Jan 2026"
 description: "Veeva annual report, filed 2026-03-20"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1393052/000139305226000014/veev-20260131.htm

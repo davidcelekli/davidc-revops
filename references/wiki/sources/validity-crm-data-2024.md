@@ -2,7 +2,7 @@
 type: Source
 title: "Validity: the state of CRM data management in 2024"
 description: "A data-quality vendor's survey of 631 CRM users in the US, UK and Australia (2024)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://validity.com/wp-content/uploads/2024/05/The-State-of-CRM-Data-Management-in-2024.pdf

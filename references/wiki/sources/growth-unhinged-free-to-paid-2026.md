@@ -2,7 +2,7 @@
 type: Source
 title: "A new look at free-to-paid conversion"
 description: "Kyle Poyar (Growth Unhinged) with ChartMogul and ProductLed, survey of 200 products, Feb 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://growthunhinged.com/p/free-to-paid-conversion-report

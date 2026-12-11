@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Side terms agreed outside the deal desk"
 description: "Reps agree terms by email, in side letters or by hand on the order form, so finance, billing and revenue recognition never see them."
-status: draft
+status: stable
 tags: [deal-desk, contracts, revenue-recognition]
 x-revops-severity: high
 x-revops-effort: M

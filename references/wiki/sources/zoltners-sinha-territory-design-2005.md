@@ -2,7 +2,7 @@
 type: Source
 title: "Sales Territory Design: Thirty Years of Modeling and Implementation"
 description: "Zoltners and Sinha, Marketing Science 24(3), 2005 (2004 ISMS Practice Prize)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://doi.org/10.1287/mksc.1050.0133

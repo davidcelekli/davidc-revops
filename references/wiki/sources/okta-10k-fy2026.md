@@ -2,7 +2,7 @@
 type: Source
 title: "Okta: 10-K for fiscal 2026"
 description: "A public software company's annual report on how it sells and bills subscriptions (fiscal year ended January 2026)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1660134/000166013426000020/okta-20260131.htm

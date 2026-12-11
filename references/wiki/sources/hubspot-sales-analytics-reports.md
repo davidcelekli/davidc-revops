@@ -2,7 +2,7 @@
 type: Source
 title: "HubSpot: Create sales reports in the sales analytics suite"
 description: "CRM vendor documentation listing its pre-built sales reports."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://knowledge.hubspot.com/reports/create-sales-reports-in-the-sales-analytics-suite

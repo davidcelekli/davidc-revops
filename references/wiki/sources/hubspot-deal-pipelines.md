@@ -2,7 +2,7 @@
 type: Source
 title: "HubSpot: set up and customise deal pipelines and stages"
 description: "HubSpot's documentation for deal stages, default probabilities and stage-required properties (updated October 2026)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://knowledge.hubspot.com/object-settings/set-up-and-customize-your-deal-pipelines-and-deal-stages

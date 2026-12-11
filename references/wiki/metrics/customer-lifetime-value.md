@@ -2,7 +2,7 @@
 type: Metric
 title: "Customer lifetime value (LTV)"
 description: "Gross profit (or contribution) a customer generates over its whole relationship with the company."
-status: draft
+status: stable
 tags: [finance, retention, efficiency]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

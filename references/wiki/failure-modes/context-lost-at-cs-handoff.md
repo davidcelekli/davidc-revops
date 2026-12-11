@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Context lost at the CS handoff"
 description: "The customer success manager starts without the goals, success measures, stakeholders, risks and promises the seller collected, so the customer repeats themselves and onboarding starts from scratch."
-status: draft
+status: stable
 tags: [onboarding, customer-success, handoff]
 x-revops-severity: high
 x-revops-effort: S

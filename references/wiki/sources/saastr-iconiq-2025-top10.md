@@ -2,7 +2,7 @@
 type: Source
 title: "GTM in The Age of AI: Top 10 Learnings from ICONIQ's 2025 B2B SaaS Report"
 description: "Jason Lemkin (SaaStr) summary of ICONIQ 2025 State of GTM, survey of 205 execs fielded April 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saastr.com/the-age-of-ai-the-top-10-gtm-learnings-from-iconiqs-2025-b2b-saas-report

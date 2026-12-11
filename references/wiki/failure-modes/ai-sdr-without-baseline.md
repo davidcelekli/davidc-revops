@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "AI SDR deployed without a baseline"
 description: "An AI agent answers, qualifies or contacts leads without a measured human baseline, a shadow period or a named reviewer, so nobody can tell whether it helps or harms."
-status: draft
+status: stable
 tags: [sdr, automation, ai]
 x-revops-severity: medium
 x-revops-effort: M

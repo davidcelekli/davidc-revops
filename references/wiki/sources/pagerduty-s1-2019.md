@@ -2,7 +2,7 @@
 type: Source
 title: "PagerDuty: Form S-1"
 description: "An IPO filing with an ARR-by-cohort chart and net retention definition."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1568100/000162828019003003/pagerdutys-1.htm

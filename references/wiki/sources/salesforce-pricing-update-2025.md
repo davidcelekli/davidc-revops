@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce pricing update (June 2025)"
 description: "Salesforce news, 2025-06-17"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.salesforce.com/news/stories/pricing-update/

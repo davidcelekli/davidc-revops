@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Ramp and attrition left out of the plan"
 description: "The capacity plan counts every planned head as fully productive for the whole year, with no ramp curve, hiring delay or attrition."
-status: draft
+status: stable
 tags: [planning, sales, sdr]
 x-revops-severity: high
 x-revops-effort: S

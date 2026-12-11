@@ -2,7 +2,7 @@
 type: Source
 title: "Andreessen Horowitz: usage-based sales compensation"
 description: "A venture firm's guidance on paying sales teams when revenue comes from usage (February 2024)."
-status: draft
+status: stable
 tags: [source, territories]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://a16z.com/usage-based-sales-compensation/

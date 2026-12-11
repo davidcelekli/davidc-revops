@@ -2,7 +2,7 @@
 type: Metric
 title: "Quote turnaround time"
 description: "Time from a rep starting a quote to the quote being ready to send, including any approval wait."
-status: draft
+status: stable
 tags: [cpq, quoting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

@@ -2,7 +2,7 @@
 type: Source
 title: "How the best companies pay reps in a hybrid or product-led motion"
 description: "An investor-run resource's advice on crediting reps for revenue the product sourced (undated)."
-status: draft
+status: stable
 tags: [source, hybrid-motion]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://echai.ventures/gtm/gtm-comp-quotas/how-do-the-best-companies-pay-reps-in-a-hybrid-or-product-led-motion-where-the-product-sourced-the-deal

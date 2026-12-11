@@ -2,7 +2,7 @@
 type: Metric
 title: "Lead distribution balance"
 description: "How evenly routed leads are spread across the reps in a team, adjusted for each rep's capacity."
-status: draft
+status: stable
 tags: [lead-lifecycle, routing]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

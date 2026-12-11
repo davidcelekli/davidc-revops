@@ -2,7 +2,7 @@
 type: Template
 title: "Weekly pipeline hygiene checklist and report spec"
 description: "The weekly checklist RevOps runs before the forecast call, and the spec for each exception report it uses."
-status: draft
+status: stable
 tags: [template, pipeline, hygiene, cadence]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

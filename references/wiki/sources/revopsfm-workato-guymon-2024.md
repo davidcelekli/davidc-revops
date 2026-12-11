@@ -2,7 +2,7 @@
 type: Source
 title: "RevOps FM ep. 36: Scaling from $100M to $1B ARR as a RevOps Leader"
 description: "RevOps FM (Justin Norris) interview with Cody Guymon, COO of GTM Operations at Workato, 2024-06-10"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://player.captivate.fm/episode/193c17cb-aaee-45d7-8702-3529c6d0dedb

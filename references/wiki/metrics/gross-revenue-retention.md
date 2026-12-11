@@ -2,7 +2,7 @@
 type: Metric
 title: "Gross revenue retention (GRR)"
 description: "Share of recurring revenue from existing customers kept over a period, counting churn and downgrades but not expansion, so it can't exceed 100%."
-status: draft
+status: stable
 tags: [renewals, retention, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

@@ -2,7 +2,7 @@
 type: Role
 title: Marketing operations
 description: "What marketing operations owns, how it relates to RevOps, when to hire it and how it is measured. Thin evidence on staffing."
-status: draft
+status: stable
 tags: [role, marketing]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

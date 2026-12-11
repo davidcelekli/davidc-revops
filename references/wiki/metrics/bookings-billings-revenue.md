@@ -2,7 +2,7 @@
 type: Metric
 title: "Bookings, billings and revenue"
 description: "Three different numbers: contract value signed, amounts invoiced, and revenue recognised as the service is delivered."
-status: draft
+status: stable
 tags: [finance, board]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

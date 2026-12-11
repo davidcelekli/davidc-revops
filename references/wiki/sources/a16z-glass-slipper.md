@@ -2,7 +2,7 @@
 type: Source
 title: "The Cinderella Glass Slipper Effect: Retention Rules in the AI Era"
 description: "a16z (Malika Aubakirova), 8 Dec 2025, OpenRouter model cohort data"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://a16z.com/the-cinderella-glass-slipper-effect-retention-rules-in-the-ai-era/

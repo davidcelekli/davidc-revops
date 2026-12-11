@@ -2,7 +2,7 @@
 type: Source
 title: "Kellblog: win rates, close rates and milestone vs. cohort analysis"
 description: "A former software chief executive on narrow and broad win rates and treating no decision as its own outcome (November 2017)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.kellblog.com/how-to-align-marketing-budgets-with-sales-targets-using-win-rates-close-rates-and-milestone-vs-flow-analysis/

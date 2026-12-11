@@ -2,7 +2,7 @@
 type: Source
 title: "State of B2B Payments 2024"
 description: "Upflow, 2024-07-12, 500+ organisations"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://upflow.io/blog/business-to-business-payments/b2b-payment-insights

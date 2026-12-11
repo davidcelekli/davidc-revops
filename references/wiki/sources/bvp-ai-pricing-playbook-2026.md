@@ -2,7 +2,7 @@
 type: Source
 title: "The AI pricing and monetization playbook"
 description: "Bessemer Venture Partners Atlas, 2026-02-10"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.bvp.com/atlas/the-ai-pricing-and-monetization-playbook

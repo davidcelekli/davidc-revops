@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce: how Salesforce forecasts"
 description: "A CRM vendor's description of its own forecasting practice (March 2023)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.salesforce.com/blog/salesforce-forecasting/

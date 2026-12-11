@@ -2,7 +2,7 @@
 type: Metric
 title: "Lead disposition coverage"
 description: "Share of worked leads that reach an outcome (qualified, disqualified, nurture or recycled) within the SLA window."
-status: draft
+status: stable
 tags: [lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

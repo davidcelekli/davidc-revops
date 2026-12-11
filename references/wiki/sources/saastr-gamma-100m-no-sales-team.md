@@ -2,7 +2,7 @@
 type: Source
 title: "Gamma's CEO: Why Getting to $100M ARR Without a Sales Team Worked"
 description: "SaaStr (Jason Lemkin) interview write-up on Gamma's lean GTM"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saastr.com/gammas-ceo-why-getting-to-100m-arr-without-a-sales-team-worked-and-why-it-was-a-mistake/

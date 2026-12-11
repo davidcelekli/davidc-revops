@@ -2,7 +2,7 @@
 type: Source
 title: "CAC payback period SaaS 2026"
 description: "Aleph summary of 2026 Aleph x Benchmarkit SaaS & AI Performance Benchmarks (CY2025 data)"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://getaleph.com/answers/cac-payback-period-saas-2026

@@ -2,7 +2,7 @@
 type: Source
 title: "Customer Service Transformation Report 2026"
 description: "Intercom survey of 2,400+ customer service professionals, 28 Jan 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.intercom.com/blog/customer-service-transformation-report-2026/

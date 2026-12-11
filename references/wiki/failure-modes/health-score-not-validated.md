@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Health score never tested against churn"
 description: "The customer health score uses inputs and weights someone chose, and nobody has checked whether red accounts actually churn more than green ones."
-status: draft
+status: stable
 tags: [customer-success, health-score, retention]
 x-revops-severity: medium
 x-revops-effort: M

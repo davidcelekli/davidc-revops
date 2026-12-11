@@ -2,7 +2,7 @@
 type: Source
 title: "Sanchez Ramirez: AI in B2B companies (doctoral thesis), chapter on churn prediction"
 description: "A doctoral thesis testing whether usage data improves churn prediction for B2B software subscriptions (2026)."
-status: draft
+status: stable
 tags: [source, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://pepite-depot.univ-lille.fr/LIBRE/EDSESAM/2026/2026ULILA001.pdf

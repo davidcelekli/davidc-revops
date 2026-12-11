@@ -2,7 +2,7 @@
 type: Metric
 title: "Competitive win rate"
 description: "Win rate on closed opportunities where a named competitor was present, reported by competitor, using the same definition as opportunity win rate."
-status: draft
+status: stable
 tags: [enablement, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

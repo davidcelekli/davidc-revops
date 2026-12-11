@@ -2,7 +2,7 @@
 type: Source
 title: "ChurnZero: 2023 customer success leadership study"
 description: "A customer-success software vendor's survey of over 1,250 CS leaders on what CS teams own and how they are paid (2023)."
-status: draft
+status: stable
 tags: [source, planning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://churnzero.com/wp-content/uploads/2023/10/CZ_CS-Leadership-Survey_110822_WEB.pdf

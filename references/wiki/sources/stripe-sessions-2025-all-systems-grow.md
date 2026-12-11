@@ -2,7 +2,7 @@
 type: Source
 title: "All systems grow: Unifying product, pricing, payments, and distribution"
 description: "Stripe Sessions 2025 panel transcript with Eileen O'Mara (CRO, Stripe), Kate Jensen (Head of Revenue, Anthropic) and Dan Chandre (Squarespace)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://stripe.com/sessions/2025/all-systems-grow

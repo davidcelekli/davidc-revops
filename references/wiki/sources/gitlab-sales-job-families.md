@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab Handbook: Sales job families"
 description: "GitLab public handbook index of sales job families, modified 2026-03-04"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://handbook.gitlab.com/job-families/sales/

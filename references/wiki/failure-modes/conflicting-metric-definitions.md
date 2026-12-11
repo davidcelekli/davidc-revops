@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Conflicting metric definitions"
 description: "The same metric name means different things in different teams, reports or decks, so the numbers disagree and meetings argue about whose number is right."
-status: draft
+status: stable
 tags: [reporting, operations]
 x-revops-severity: medium
 x-revops-effort: M

@@ -2,7 +2,7 @@
 type: Metric
 title: "Time to assignment"
 description: "Time from a lead becoming routable to it having a named owner who has been alerted."
-status: draft
+status: stable
 tags: [lead-lifecycle, routing]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

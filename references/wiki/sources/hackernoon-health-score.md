@@ -2,7 +2,7 @@
 type: Source
 title: "Your customer health score is probably astrology: here's how to test it"
 description: "Malek Damiri (RevOps lead), HackerNoon, 27 Oct 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://hackernoon.com/your-customer-health-score-is-probably-astrology-heres-how-to-test-it

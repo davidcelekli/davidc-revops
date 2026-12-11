@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Usage delivered but not billed"
 description: "The product meters usage above a commitment or on pay-as-you-go, but billing never invoices it, or invoices it at the wrong rate."
-status: draft
+status: stable
 tags: [billing, usage-based, revenue-leakage]
 x-revops-severity: high
 x-revops-effort: M

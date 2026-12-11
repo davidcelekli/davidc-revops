@@ -2,7 +2,7 @@
 type: Connective Topic
 title: "Revenue forecasting"
 description: "How a company predicts what it will close and earn this period: roll-up, forecast categories and their rules, the models (stage-weighted, category-weighted, historical, consumption, renewal and expansion), and how forecast accuracy is measured."
-status: draft
+status: stable
 tags: [connective, sales, forecasting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

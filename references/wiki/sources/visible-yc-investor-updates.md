@@ -2,7 +2,7 @@
 type: Source
 title: "Tips from YC: Using Asks, Metrics, and a Recap to Power Your Investor Updates"
 description: "Visible.vc blog, 2019-04-18, updated 2025-12-19"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://visible.vc/blog/tips-from-yc-using-asks-metrics-and-a-recap-to-power-your-investor-updates/

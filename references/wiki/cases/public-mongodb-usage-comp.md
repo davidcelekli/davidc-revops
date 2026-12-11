@@ -2,7 +2,7 @@
 type: Case Study
 title: "Public case: MongoDB's three attempts at paying sellers on a usage product"
 description: "How MongoDB's sales pay moved from contract value to commitments, then run rate, then the greater of the two, and what each version made sellers do."
-status: draft
+status: stable
 tags: [case, public, usage-based, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

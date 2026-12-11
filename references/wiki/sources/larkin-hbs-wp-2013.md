@@ -2,7 +2,7 @@
 type: Source
 title: "Larkin: the cost of high-powered incentives (working paper)"
 description: "The full working paper behind a study of deal timing and discounting at one enterprise software vendor, including its discount approval matrix (2013)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.hbs.edu/ris/Publication%20Files/13-073_cbb24c28-9e84-47d9-8a32-f01b73cfda13.pdf

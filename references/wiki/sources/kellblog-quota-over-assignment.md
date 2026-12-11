@@ -2,7 +2,7 @@
 type: Source
 title: "Kellblog: quota over-assignment and culture"
 description: "A former software chief executive on how much quotas should exceed the plan, with a CFO-survey slide (January 2018)."
-status: draft
+status: stable
 tags: [source, planning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.kellblog.com/quota-over-assignment-and-culture/

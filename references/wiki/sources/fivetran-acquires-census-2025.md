@@ -2,7 +2,7 @@
 type: Source
 title: "Fivetran Signs Agreement to Acquire Census"
 description: "Fivetran press release on acquiring reverse ETL vendor Census, 2025-05-01"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.fivetran.com/press/fivetran-signs-agreement-to-acquire-census-delivering-the-first-end-to-end-data-movement-platform-for-the-ai-era

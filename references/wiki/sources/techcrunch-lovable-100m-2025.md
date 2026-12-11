@@ -2,7 +2,7 @@
 type: Source
 title: "Eight months in, Swedish unicorn Lovable crosses the $100M ARR milestone"
 description: "TechCrunch, Jul 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://techcrunch.com/2025/07/23/eight-months-in-swedish-unicorn-lovable-crosses-the-100m-arr-milestone

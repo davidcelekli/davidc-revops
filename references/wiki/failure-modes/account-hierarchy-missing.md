@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Account hierarchy missing"
 description: "Subsidiaries, teams and buying units of one customer sit as separate, unlinked accounts, so segment, roll-ups, routing, customer counts and expansion are all wrong."
-status: draft
+status: stable
 tags: [data-model, operations]
 x-revops-severity: medium
 x-revops-effort: M

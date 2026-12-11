@@ -2,7 +2,7 @@
 type: Source
 title: "Agentforce customer support lessons learned"
 description: "Salesforce newsroom post on six months of Agentforce on help.salesforce.com, 2025-04-22"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.salesforce.com/news/stories/agentforce-customer-support-lessons-learned/

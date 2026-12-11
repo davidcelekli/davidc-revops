@@ -2,7 +2,7 @@
 type: Source
 title: "Effective forecasting and judgmental adjustments: an empirical evaluation and strategies for improvement in supply-chain planning"
 description: "Fildes, Goodwin, Lawrence and Nikolopoulos, International Journal of Forecasting 25(1), 2009"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://econpapers.repec.org/RePEc:eee:intfor:v:25:y:2009:i:1:p:3-23

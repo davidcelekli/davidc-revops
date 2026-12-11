@@ -2,7 +2,7 @@
 type: Source
 title: "The ultimate guide to founder-led sales | Jen Abel (JJELLYFISH)"
 description: "Lenny's Podcast interview with Jen Abel, co-founder of JJELLYFISH, 2024-11-24; transcript read from the community archive; original episode https://www.youtube.com/watch?v=969dwgu98qc"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://github.com/ChatPRD/lennys-podcast-transcripts/blob/main/episodes/jen-abel/transcript.md

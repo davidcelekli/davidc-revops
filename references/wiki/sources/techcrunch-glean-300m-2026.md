@@ -2,7 +2,7 @@
 type: Source
 title: "Glean's top line crosses $300M as AI budget-cutting becomes its major selling point"
 description: "TechCrunch, Marina Temkin, 28 May 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://techcrunch.com/2026/05/28/gleans-top-line-crosses-300m-as-ai-budget-cutting-becomes-its-major-selling-point/

@@ -2,7 +2,7 @@
 type: Source
 title: "Lincoln Murphy: the handoff is where CS goes to die"
 description: "A customer-success consultant on what must travel from sales to customer success (March 2026)."
-status: draft
+status: stable
 tags: [source, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://sixteenventures.com/the-handoff-is-where-cs-goes-to-die/

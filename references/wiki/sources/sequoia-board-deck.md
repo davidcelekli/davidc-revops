@@ -2,7 +2,7 @@
 type: Source
 title: "Sequoia: preparing a board deck"
 description: "A venture firm's guide to structuring board meetings (undated)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://articles.sequoiacap.com/preparing-a-board-deck

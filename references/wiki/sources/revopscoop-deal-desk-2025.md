@@ -2,7 +2,7 @@
 type: Source
 title: "Building a deal desk function in B2B"
 description: "RevOps Co-op article (author not named) on when and how to build a deal desk, 2025-05-13"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.revopscoop.com/post/building-a-deal-desk-function-in-b2b

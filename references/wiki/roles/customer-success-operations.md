@@ -2,7 +2,7 @@
 type: Role
 title: Customer success operations
 description: "What CS operations owns (health scores, renewal process, CS reporting), where it reports, and when to hire it. Thin evidence on staffing."
-status: draft
+status: stable
 tags: [role, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

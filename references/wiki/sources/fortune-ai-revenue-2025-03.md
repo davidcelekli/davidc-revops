@@ -2,7 +2,7 @@
 type: Source
 title: "AI revenue comes in hot. But can it stick?"
 description: "Allie Garfinkle, Fortune Term Sheet, 2025-03-21"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://fortune.com/2025/03/21/ai-revenue-comes-in-hot-but-can-it-stick/

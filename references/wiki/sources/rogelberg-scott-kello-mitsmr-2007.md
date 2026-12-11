@@ -2,7 +2,7 @@
 type: Source
 title: "The Science and Fiction of Meetings"
 description: "Rogelberg, Scott and Kello, MIT Sloan Management Review, Winter 2007"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://sloanreview.mit.edu/article/the-science-and-fiction-of-meetings

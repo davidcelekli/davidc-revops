@@ -2,7 +2,7 @@
 type: Role
 title: GTM engineer
 description: "What a GTM engineer builds, where the role sits, when it pays to hire one and how it is measured. Emerging role; evidence mostly vendor."
-status: draft
+status: stable
 tags: [role, systems, ai]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

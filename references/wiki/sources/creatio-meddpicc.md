@@ -2,7 +2,7 @@
 type: Source
 title: "Creatio Academy: assess opportunities with MEDDPICC"
 description: "A CRM vendor's documentation for scoring each MEDDPICC element 1 to 5 with a reason and next step (undated)."
-status: draft
+status: stable
 tags: [source, pipeline, methodology]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://academy.creatio.com/guides/creatio-apps/products/sales-tools/lead-and-opportunity-management/opportunities/assess-opportunities-with-meddpicc

@@ -2,7 +2,7 @@
 type: Source
 title: "The rise of product-led sales"
 description: "TechCrunch reporting on how product-led companies add sales, with operator interviews (January 2023)."
-status: draft
+status: stable
 tags: [source, hybrid-motion]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://techcrunch.com/2023/01/25/the-rise-of-product-led-sales-or-why-product-led-growth-requires-a-sales-makeover

@@ -2,7 +2,7 @@
 type: Source
 title: "Deloitte: revenue recognition, the five steps"
 description: "An audit firm's summary of the US revenue standard ASC 606 (November 2025)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.deloitte.com/us/en/services/audit-assurance/articles/a-roadmap-to-applying-the-new-revenue-recognition-standard.html

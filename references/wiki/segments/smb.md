@@ -2,7 +2,7 @@
 type: Segment
 title: "Small business (SMB)"
 description: "The company being audited is a small business: a small team, few specialist roles, and one person often owning several areas. Headcount and revenue bands vary by source."
-status: draft
+status: stable
 tags: [segment, size]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

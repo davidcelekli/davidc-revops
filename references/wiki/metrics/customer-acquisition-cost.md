@@ -2,7 +2,7 @@
 type: Metric
 title: "Customer acquisition cost (CAC)"
 description: "Sales and marketing cost to win one new customer, or one dollar of new ARR (CAC ratio)."
-status: draft
+status: stable
 tags: [sales, marketing, efficiency, board]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

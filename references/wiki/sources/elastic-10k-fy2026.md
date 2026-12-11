@@ -2,7 +2,7 @@
 type: Source
 title: "Elastic N.V. Form 10-K (fiscal year ended Apr 30, 2026)"
 description: "Elastic annual report, FY2026 (period end 2026-04-30)"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1707753/000170775326000018/estc-20260430.htm

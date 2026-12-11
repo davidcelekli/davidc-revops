@@ -2,7 +2,7 @@
 type: Metric
 title: "Magic number"
 description: "New or net new ARR (or annualised revenue) generated per dollar of prior-period sales and marketing spend."
-status: draft
+status: stable
 tags: [sales, efficiency, board]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

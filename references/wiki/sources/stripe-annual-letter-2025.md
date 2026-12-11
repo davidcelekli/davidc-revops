@@ -2,7 +2,7 @@
 type: Source
 title: "Stripe 2025 annual letter (annual updates page)"
 description: "Stripe, 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://stripe.com/annual-updates/2025

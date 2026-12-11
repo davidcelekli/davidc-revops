@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab Handbook: Customer Success Monthly Metrics Dashboard"
 description: "A public company's definition of the monthly customer success dashboard used in monthly business reviews."
-status: draft
+status: stable
 tags: [source, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://handbook.gitlab.com/handbook/sales/field-operations/customer-success-strategy/cs-monthly-metrics-dashboard/

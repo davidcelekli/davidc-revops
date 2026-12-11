@@ -2,7 +2,7 @@
 type: Metric
 title: "Automation failure rate"
 description: "Share of CRM automation runs in a period that end in an error, plus a count of active automations that failed or ran nothing at all."
-status: draft
+status: stable
 tags: [systems, automation, crm]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

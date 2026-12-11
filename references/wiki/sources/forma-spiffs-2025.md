@@ -2,7 +2,7 @@
 type: Source
 title: "Forma.ai: the expert guide to SPIFFs"
 description: "A sales-compensation software vendor's guide to SPIFFs, quoting compensation leaders (updated July 2025)."
-status: draft
+status: stable
 tags: [source, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.forma.ai/sales-spifs-and-spiffs/

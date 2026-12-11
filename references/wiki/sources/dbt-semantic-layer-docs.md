@@ -2,7 +2,7 @@
 type: Source
 title: "dbt Semantic Layer"
 description: "dbt Labs documentation for the Semantic Layer / MetricFlow, last updated 2026-09-29"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-sl

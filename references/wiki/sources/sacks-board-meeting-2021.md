@@ -2,7 +2,7 @@
 type: Source
 title: "David Sacks: the SaaS board meeting"
 description: "A venture investor on running SaaS board meetings and what to present (March 2021)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://sacks.substack.com/p/the-saas-board-meeting

@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab Handbook: go-to-market resources (opportunity types and stages)"
 description: "GitLab's public sales handbook defining opportunity types, numbered stages with what to complete in each, and closed-lost rules (page modified December 2026)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://handbook.gitlab.com/handbook/sales/field-operations/gtm-resources/

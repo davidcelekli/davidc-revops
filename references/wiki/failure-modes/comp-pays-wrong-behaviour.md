@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Compensation plan that pays for the wrong behaviour"
 description: "Commission, credit and quota rules reward deal timing, discounting, or revenue the seller didn't influence, instead of the outcomes the company wants."
-status: draft
+status: stable
 tags: [compensation, sales, renewals]
 x-revops-severity: high
 x-revops-effort: M

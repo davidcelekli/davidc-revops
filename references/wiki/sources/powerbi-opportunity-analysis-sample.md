@@ -2,7 +2,7 @@
 type: Source
 title: "Microsoft: Opportunity Analysis sample for Power BI"
 description: "A BI vendor's sample sales dashboard for a software company with direct and partner channels."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://learn.microsoft.com/en-us/power-bi/create-reports/sample-opportunity-analysis

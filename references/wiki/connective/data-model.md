@@ -2,7 +2,7 @@
 type: Connective Topic
 title: "Data model"
 description: "The objects, keys and lifecycle stages that every area reads and writes: account, contact, lead, opportunity, quote, order, contract, subscription, invoice."
-status: draft
+status: stable
 tags: [connective]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

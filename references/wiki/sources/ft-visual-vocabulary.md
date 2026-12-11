@@ -2,7 +2,7 @@
 type: Source
 title: "Financial Times: Visual Vocabulary"
 description: "A newsroom guide that maps the relationship you want to show to chart types."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary

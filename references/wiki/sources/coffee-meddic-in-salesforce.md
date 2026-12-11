@@ -2,7 +2,7 @@
 type: Source
 title: "Coffee: how to implement MEDDIC inside Salesforce"
 description: "A sales-software vendor's build guide for MEDDIC fields, scoring and stage gates in Salesforce (April 2026, updated November 2026)."
-status: draft
+status: stable
 tags: [source, pipeline, methodology]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.coffee.ai/articles/implement-meddic-in-salesforce

@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Renewal not created when the deal closes"
 description: "Closing a new-business, upsell or add-on deal doesn't create or update the matching renewal opportunity, so renewals depend on someone remembering and the renewable amount is wrong."
-status: draft
+status: stable
 tags: [renewals, pipeline, handoff]
 x-revops-severity: high
 x-revops-effort: S

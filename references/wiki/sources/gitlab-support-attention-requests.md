@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab Handbook: support ticket attention requests"
 description: "A public company's rules for escalating support tickets inside the company (live page)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://handbook.gitlab.com/handbook/support/internal-support/support-ticket-attention-requests/

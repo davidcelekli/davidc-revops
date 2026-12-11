@@ -2,7 +2,7 @@
 type: Source
 title: "Dave Kellogg: the first three slides of a SaaS board deck"
 description: "A software executive and investor on what a board deck should open with (May 2020)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.kellblog.com/the-first-three-slides-of-a-saas-board-deck-with-company-key-metrics/

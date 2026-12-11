@@ -2,7 +2,7 @@
 type: Role
 title: Enablement manager
 description: "What a sales enablement manager owns, where the role sits relative to RevOps, when to hire one and how it is measured."
-status: draft
+status: stable
 tags: [role, enablement]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

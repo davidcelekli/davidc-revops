@@ -2,7 +2,7 @@
 type: Source
 title: "Sales forecasting guide (originally Clari blog)"
 description: "Clari blog post (2020-02-04), now hosted by Salesloft after merger"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.salesloft.com/resources/blog/sales-forecasting-guide

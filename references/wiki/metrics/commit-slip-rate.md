@@ -2,7 +2,7 @@
 type: Metric
 title: "Commit slip rate"
 description: "Share of the value or deals in the commit forecast category at a fixed point in the period that didn't close won in that period."
-status: draft
+status: stable
 tags: [pipeline, sales, forecasting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

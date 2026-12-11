@@ -2,7 +2,7 @@
 type: Source
 title: "The New Business of AI (and How It's Different From Traditional Software)"
 description: "Martin Casado and Matt Bornstein, Andreessen Horowitz, 2020-02-16"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://a16z.com/the-new-business-of-ai-and-how-its-different-from-traditional-software/

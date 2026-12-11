@@ -2,7 +2,7 @@
 type: Source
 title: "I analyzed 1000 GTM Engineering jobs"
 description: "Bloomberry (job-postings data vendor), Henley Wing Chiu, analysis of 1,000 GTM engineering postings, updated 2026-11-10"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://bloomberry.com/blog/i-analyzed-1000-gtm-engineering-jobs/

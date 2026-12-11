@@ -2,7 +2,7 @@
 type: Segment
 title: "Data product"
 description: "The company sells data: datasets, feeds or enrichment, by licence, subscription or volume."
-status: draft
+status: stable
 tags: [segment, offering]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

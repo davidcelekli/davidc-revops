@@ -2,7 +2,7 @@
 type: Segment
 title: "Complex deals"
 description: "Deal complexity axis: purchases that involve several stakeholders and formal steps, such as a technical evaluation, security and legal review, procurement and custom terms."
-status: draft
+status: stable
 tags: [segment, complexity]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

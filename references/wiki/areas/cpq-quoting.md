@@ -2,7 +2,7 @@
 type: Funnel Area
 title: "CPQ and quoting"
 description: "Configuring products, pricing and producing accurate quotes and order forms."
-status: draft
+status: stable
 tags: [funnel-area]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

@@ -2,7 +2,7 @@
 type: Segment
 title: "Partner and channel"
 description: "Resellers, distributors, marketplaces or referral partners sell or influence the deal."
-status: draft
+status: stable
 tags: [segment, motion]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

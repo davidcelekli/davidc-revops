@@ -2,7 +2,7 @@
 type: Source
 title: "a16z- and Benchmark-backed 11x has been claiming customers it doesn't have"
 description: "TechCrunch investigation into AI SDR startup 11x, Mar 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://techcrunch.com/2025/03/24/a16z-and-benchmark-backed-11x-has-been-claiming-customers-it-doesnt-have

@@ -2,7 +2,7 @@
 type: Reading List
 title: Further reading and listening
 description: "The best independent RevOps and GTM blogs, newsletters, podcasts, research and books, grouped by theme, each with why it is credible and what to read first."
-status: draft
+status: stable
 tags: [reading-list]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 ---

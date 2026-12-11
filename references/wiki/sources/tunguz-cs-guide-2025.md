@@ -2,7 +2,7 @@
 type: Source
 title: "Tomasz Tunguz: a founder's guide to customer success"
 description: "A venture investor's rules of thumb for customer success teams (October 2025)."
-status: draft
+status: stable
 tags: [source, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://tomtunguz.com/customer-success-guide/

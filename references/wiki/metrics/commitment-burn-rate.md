@@ -2,7 +2,7 @@
 type: Metric
 title: "Commitment burn rate"
 description: "How fast a customer is using up a prepaid credit balance or dollar commitment, against how much of the term has passed, with the projected date it runs out."
-status: draft
+status: stable
 tags: [renewals, usage-based, expansion]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

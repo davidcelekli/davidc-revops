@@ -2,7 +2,7 @@
 type: Source
 title: "Powers et al.: hard-stop alerts in electronic health records (JAMIA 2018)"
 description: "A systematic review of software that blocks users until they act (2018)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://doi.org/10.1093/jamia/ocy112

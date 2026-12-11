@@ -2,7 +2,7 @@
 type: Source
 title: "Corporate Visions: using customer feedback to find seller blind spots"
 description: "A sales-training vendor's figures on how often sellers misreport why deals were lost (March 2026)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://corporatevisions.com/blog/get-customer-feedback-b2b-sales/

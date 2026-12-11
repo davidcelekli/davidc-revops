@@ -2,7 +2,7 @@
 type: Source
 title: "Defection Detection: Measuring and Understanding the Predictive Accuracy of Customer Churn Models"
 description: "Neslin, Gupta, Kamakura, Lu and Mason, Journal of Marketing Research 43(2), 2006"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://cdr.lib.unc.edu/downloads/pn89dg80z

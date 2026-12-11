@@ -2,7 +2,7 @@
 type: Metric
 title: "Lead reassignment rate"
 description: "Share of routed leads whose owner changes after the first assignment."
-status: draft
+status: stable
 tags: [lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

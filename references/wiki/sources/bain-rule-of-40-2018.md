@@ -2,7 +2,7 @@
 type: Source
 title: "Hacking Software's Rule of 40"
 description: "Depeyrot and Heap, Bain & Company, 20 December 2018"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.bain.com/insights/hacking-softwares-rule-of-40

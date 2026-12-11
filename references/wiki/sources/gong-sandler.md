@@ -2,7 +2,7 @@
 type: Source
 title: "Gong: the Sandler selling system"
 description: "A sales-software vendor's summary of the Sandler method (2022, updated 2026)."
-status: draft
+status: stable
 tags: [source, pipeline, methodology]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.gong.io/blog/sandler-selling-method

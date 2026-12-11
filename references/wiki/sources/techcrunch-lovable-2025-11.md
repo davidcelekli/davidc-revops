@@ -2,7 +2,7 @@
 type: Source
 title: "Lovable says it's nearing 8 million users"
 description: "TechCrunch interview with Lovable CEO Anton Osika at Web Summit, 10 Nov 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://techcrunch.com/2025/11/10/lovable-says-its-nearing-8-million-users-as-the-year-old-ai-coding-startup-eyes-more-corporate-employees

@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "RPO read as a revenue forecast"
 description: "Contracted revenue not yet recognised (RPO and cRPO) is used as the revenue forecast, although it leaves out pay-as-you-go and arrears-billed usage and depends on when customers consume."
-status: draft
+status: stable
 tags: [finance, forecasting, usage-based]
 x-revops-severity: medium
 x-revops-effort: S

@@ -2,7 +2,7 @@
 type: Source
 title: "Forrester: your secret weapon for your win/loss program"
 description: "Analyst guidance on three ways to collect buyer feedback for win/loss (December 2025)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.forrester.com/blogs/your-secret-weapon-for-your-win-loss-program-three-ways-to-get-buyer-feedback-and-make-it-actionable/

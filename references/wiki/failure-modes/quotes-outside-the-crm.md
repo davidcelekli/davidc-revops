@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Quotes built outside the CRM"
 description: "Quotes are made in documents, spreadsheets or a tool that isn't tied to the opportunity, so prices, products and approvals can't be checked and data is retyped downstream."
-status: draft
+status: stable
 tags: [cpq, quoting, data-quality]
 x-revops-severity: high
 x-revops-effort: L

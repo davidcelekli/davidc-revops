@@ -2,7 +2,7 @@
 type: Source
 title: "Commercial Sales Manager Operating Rhythm"
 description: "GitLab public handbook page on sales manager cadences (forecast, QBR, account reviews)"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://handbook.gitlab.com/handbook/sales/manager-operating-rhythm/mid-market-sales

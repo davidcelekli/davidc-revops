@@ -2,7 +2,7 @@
 type: Template
 title: "Forecast call agenda and forecast category definitions"
 description: "A weekly forecast call agenda, written rules for commit, best case and pipeline, and the inspection questions to ask of each deal."
-status: draft
+status: stable
 tags: [template, forecasting, cadence]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

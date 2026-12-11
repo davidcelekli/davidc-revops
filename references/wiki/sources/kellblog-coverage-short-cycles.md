@@ -2,7 +2,7 @@
 type: Source
 title: "Kellblog: pipeline coverage and forecast with a 30-day sales cycle"
 description: "A former software chief executive on why quarterly coverage means little for short sales cycles (July 2023)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.kellblog.com/what-do-pipeline-coverage-and-forecast-mean-when-your-sales-cycle-is-30-days/

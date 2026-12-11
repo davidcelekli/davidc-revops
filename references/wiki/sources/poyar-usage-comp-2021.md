@@ -2,7 +2,7 @@
 type: Source
 title: "Kyle Poyar: how to overcome the challenges of switching to usage-based pricing"
 description: "A growth investor on paying sellers when pricing is usage-based (February 2021)."
-status: draft
+status: stable
 tags: [source, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://techcrunch.com/2021/02/23/how-to-overcome-the-challenges-of-switching-to-usage-based-pricing/

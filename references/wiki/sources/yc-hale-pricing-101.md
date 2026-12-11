@@ -2,7 +2,7 @@
 type: Source
 title: "Startup pricing 101"
 description: "YC Startup Library, Kevin Hale, 2019"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.ycombinator.com/library/6h-startup-pricing-101

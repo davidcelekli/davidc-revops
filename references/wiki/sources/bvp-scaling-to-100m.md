@@ -2,7 +2,7 @@
 type: Source
 title: "Bessemer: scaling to $100 million"
 description: "A venture firm's benchmarks from its own cloud portfolio on spend, payback and segments (September 2021)."
-status: draft
+status: stable
 tags: [source, territories]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.bvp.com/atlas/scaling-to-100-million

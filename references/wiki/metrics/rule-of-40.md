@@ -2,7 +2,7 @@
 type: Metric
 title: "Rule of 40"
 description: "Revenue growth rate plus profit margin; 40% or more is the target for scaled software companies."
-status: draft
+status: stable
 tags: [finance, board, public-company]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

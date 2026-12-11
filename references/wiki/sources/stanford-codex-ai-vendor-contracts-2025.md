@@ -2,7 +2,7 @@
 type: Source
 title: "Navigating AI Vendor Contracts and the Future of Law"
 description: "Stanford CodeX (Olga Mack), 2025-03-21, TermScout data"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://law.stanford.edu/2025/03/21/navigating-ai-vendor-contracts-and-the-future-of-law/

@@ -2,7 +2,7 @@
 type: Source
 title: "State of Go-to-Market 2026"
 description: "ICONIQ Growth report page, 150+ B2B GTM leaders"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.iconiq.com/growth/reports/state-of-go-to-market-2026

@@ -2,7 +2,7 @@
 type: Funnel Area
 title: "Procurement, security and compliance review"
 description: "Getting through the buyer's vendor, legal, security and privacy review."
-status: draft
+status: stable
 tags: [funnel-area, procurement, security, legal]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

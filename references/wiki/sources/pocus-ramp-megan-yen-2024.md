@@ -2,7 +2,7 @@
 type: Source
 title: "Scaling Go-to-Market: Lessons from Building a Revenue Engine at Ramp"
 description: "Pocus AMA with Ramp VP Customer Success & Activation Megan Yen, 2024-02-27"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.pocus.com/blog/scaling-go-to-market-lessons-from-building-a-revenue-engine-at-ramp

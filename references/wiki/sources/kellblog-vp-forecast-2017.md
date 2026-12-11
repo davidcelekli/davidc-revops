@@ -2,7 +2,7 @@
 type: Source
 title: "Kellblog: how to train your VP of sales to think about the forecast"
 description: "A former software chief executive on forecast categories as probabilities (May 2017)."
-status: draft
+status: stable
 tags: [source, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://kellblog.com/2017/05/10/how-to-train-your-vp-of-sales-to-think-about-the-forecast

@@ -2,7 +2,7 @@
 type: Source
 title: "More startups are hitting $10M ARR in 3 months than ever before"
 description: "TechCrunch on Stripe's annual letter, 2026-02-24"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://techcrunch.com/2026/02/24/more-startups-are-hitting-10m-arr-in-3-months-than-ever-before/

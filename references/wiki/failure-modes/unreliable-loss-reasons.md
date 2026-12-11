@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Loss reasons nobody can learn from"
 description: "Loss reasons are a single picklist chosen by the rep, often naming an outcome, with no detail and no buyer feedback, so win/loss analysis repeats the reps' view."
-status: draft
+status: stable
 tags: [pipeline, sales]
 x-revops-severity: medium
 x-revops-effort: M

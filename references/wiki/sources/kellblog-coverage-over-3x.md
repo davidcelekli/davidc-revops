@@ -2,7 +2,7 @@
 type: Source
 title: "Kellblog: what a pipeline coverage target of more than 3x says to me"
 description: "A former software chief executive on why a coverage target above 3 times is usually a symptom (March 2021)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.kellblog.com/what-a-pipeline-coverage-target-of-3x-says-to-me/

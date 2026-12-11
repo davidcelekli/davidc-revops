@@ -2,7 +2,7 @@
 type: Source
 title: "Dreamdata: how to calculate and improve your B2B win rate"
 description: "A marketing-analytics vendor on win-rate definitions and what to exclude (October 2026)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://dreamdata.io/library/win-rate-how-to-calculate-and-improve-your-b2b-win-rate

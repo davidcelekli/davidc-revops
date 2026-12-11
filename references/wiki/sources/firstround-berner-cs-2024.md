@@ -2,7 +2,7 @@
 type: Source
 title: "A customer success masterclass | Stephanie Berner (LinkedIn)"
 description: "First Round Review In Depth podcast transcript with Stephanie Berner, LinkedIn Sales Solutions post-sales leader, 2024-02-01"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://review.firstround.com/podcast/a-customer-success-masterclass-how-to-design-build-and-scale-a-cs-org-stephanie-berner-linkedin/

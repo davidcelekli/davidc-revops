@@ -2,7 +2,7 @@
 type: Source
 title: "Lovable says it added $100M in revenue last month alone with just 146 employees"
 description: "TechCrunch, Anna Heim, 11 Mar 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://techcrunch.com/2026/03/11/lovable-says-it-added-100m-in-revenue-last-month-alone-with-just-146-employees/

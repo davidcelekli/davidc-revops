@@ -2,7 +2,7 @@
 type: Source
 title: "Okta: 10-K for fiscal 2022"
 description: "A public software company's annual report, including its calculated billings measure."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1660134/000166013422000010/okta-20220131.htm

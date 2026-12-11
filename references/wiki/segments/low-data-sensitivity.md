@@ -2,7 +2,7 @@
 type: Segment
 title: "Low data sensitivity"
 description: "Data sensitivity axis: the product handles little or no regulated data, so buyers rarely require privacy agreements or security reviews."
-status: draft
+status: stable
 tags: [segment, data-sensitivity]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

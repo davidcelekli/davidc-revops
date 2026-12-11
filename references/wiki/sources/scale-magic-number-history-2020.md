@@ -2,7 +2,7 @@
 type: Source
 title: "SaaS Metrics: A History of the Magic Number"
 description: "Dale Chang, Scale Venture Partners, 2020-09-11"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.scalevp.com/insights/the-magic-number/

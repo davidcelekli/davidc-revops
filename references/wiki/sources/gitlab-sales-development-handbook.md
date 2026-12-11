@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab Handbook: Sales Development"
 description: "A public company's sales development handbook, including its dashboards and goals."
-status: draft
+status: stable
 tags: [source, lead-lifecycle]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://handbook.gitlab.com/handbook/marketing/sales-development/

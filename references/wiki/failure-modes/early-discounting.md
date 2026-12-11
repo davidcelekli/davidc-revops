@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Discounting before value is agreed"
 description: "Reps offer or discuss discounts before the buyer has agreed the value, which goes with lower win rates and lower prices."
-status: draft
+status: stable
 tags: [sales, deal-desk]
 x-revops-severity: medium
 x-revops-effort: S

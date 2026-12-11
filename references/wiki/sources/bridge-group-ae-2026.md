@@ -2,7 +2,7 @@
 type: Source
 title: "The Bridge Group: 2026 AE models, motions and metrics report"
 description: "Survey of 158 B2B companies on account executive quota, pay, ramp and role design (June 2026)."
-status: draft
+status: stable
 tags: [source, territories]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.bridgegroupinc.com/research/2026-ae-models-motions-metrics

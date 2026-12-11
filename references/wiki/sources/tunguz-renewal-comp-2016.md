@@ -2,7 +2,7 @@
 type: Source
 title: "Tomasz Tunguz: how much to compensate SaaS sales teams for new sales, renewals and expansions"
 description: "A venture investor's reading of a 2016 survey of software companies on renewal commission (November 2016)."
-status: draft
+status: stable
 tags: [source, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.tomtunguz.com/sales-structures-renewals/

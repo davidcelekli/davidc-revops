@@ -2,7 +2,7 @@
 type: Source
 title: "Gainsight: what is the right CSM to customer ratio?"
 description: "A customer success vendor's analysis of accounts and revenue per CSM from its customers' data (July 2022)."
-status: draft
+status: stable
 tags: [source, territories]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.gainsight.com/blog/gainsight-horizon-ai-labs-what-is-the-right-csm-to-customer-ratio/

@@ -2,7 +2,7 @@
 type: Metric
 title: "Non-standard deal share"
 description: "Share of closed-won deals that needed at least one approval beyond the rep's authority or carried a term outside the approved standards, with the share fully approved before signature."
-status: draft
+status: stable
 tags: [deal-desk, contracts]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

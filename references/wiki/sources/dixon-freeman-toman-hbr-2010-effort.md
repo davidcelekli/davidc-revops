@@ -2,7 +2,7 @@
 type: Source
 title: "Stop Trying to Delight Your Customers"
 description: "Dixon, Freeman and Toman (Corporate Executive Board), Harvard Business Review, July-August 2010"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://hbr.org/2010/07/stop-trying-to-delight-your-customers

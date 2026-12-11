@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Forecast bias: sandbagging and happy ears"
 description: "Sellers or managers consistently forecast below what they expect to close (sandbagging) or above it (happy ears), and nobody measures the bias."
-status: draft
+status: stable
 tags: [forecasting, sales]
 x-revops-severity: medium
 x-revops-effort: S

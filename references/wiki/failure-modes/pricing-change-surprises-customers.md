@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Pricing or meter change surprises customers"
 description: "A price increase or a change in what is metered reaches customers' invoices before they understand it, leading to disputes, refunds and churn."
-status: draft
+status: stable
 tags: [billing, pricing, usage-based]
 x-revops-severity: medium
 x-revops-effort: M

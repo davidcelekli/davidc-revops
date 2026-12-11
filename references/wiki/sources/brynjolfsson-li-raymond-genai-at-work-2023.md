@@ -2,7 +2,7 @@
 type: Source
 title: "Generative AI at Work"
 description: "Brynjolfsson (Stanford), Li and Raymond (MIT), NBER/arXiv working paper, first draft April 2023, revised November 2024"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://arxiv.org/abs/2304.11771

@@ -2,7 +2,7 @@
 type: Source
 title: "The Angel VC: Five ways to build a $100 million business"
 description: "Christoph Janz (Point Nine Capital) on customer count and ARPA paths to $100M ARR (Oct 2014)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://christophjanz.blogspot.com/2014/10/five-ways-to-build-100-million-business.html

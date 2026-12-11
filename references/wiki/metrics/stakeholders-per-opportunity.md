@@ -2,7 +2,7 @@
 type: Metric
 title: "Stakeholders per opportunity"
 description: "How many buyer-side contacts are engaged on an open opportunity, and whether a decision-maker is among them by an early stage."
-status: draft
+status: stable
 tags: [pipeline, sales]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

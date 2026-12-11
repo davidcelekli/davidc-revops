@@ -2,7 +2,7 @@
 type: Source
 title: "GTM Benchmarks 2025"
 description: "Ebsta x Pavilion benchmark of CRM opportunities plus CRO survey, early 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://benchmarks.ebsta.com/hubfs/V3%202025%20Benchmark%20Report/gtm_benchmarks_digital_report.pdf?hsLang=en

@@ -2,7 +2,7 @@
 type: Source
 title: "Validity Releases State of CRM Data Management in 2025 Report"
 description: "Validity press release, survey of 602 CRM users/admins in US, UK, Australia, 2025-07-10"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.prnewswire.com/news-releases/validity-releases-state-of-crm-data-management-in-2025-report-revealing-disconnect-between-data-quality-and-ai-implementation-302499899.html

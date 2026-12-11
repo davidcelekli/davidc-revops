@@ -2,7 +2,7 @@
 type: Source
 title: "Anthropic careers: GTM operations and systems job postings"
 description: "Anthropic public Greenhouse job board, GTM ops, systems and deal desk roles visible on 2026-12-11"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://job-boards.greenhouse.io/anthropic

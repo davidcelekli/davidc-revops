@@ -2,7 +2,7 @@
 type: Source
 title: "GDPR Article 28: processor"
 description: "The EU law setting out what a data-processing agreement must contain (2016)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://gdpr-info.eu/art-28-gdpr/

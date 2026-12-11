@@ -2,7 +2,7 @@
 type: Source
 title: "Gong customer story: MEDDPICC adoption and win rates"
 description: "A vendor case study relating MEDDPICC completeness to win rates at one customer (November 2026)."
-status: draft
+status: stable
 tags: [source, pipeline, methodology]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.gong.io/customers/case-studies/perk-meddpicc-adoption-3x-win-rates

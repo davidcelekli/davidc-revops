@@ -2,7 +2,7 @@
 type: Source
 title: "One year at Forrester, three familiar RevOps challenges"
 description: "Forrester blog by Shakeel Khan (Principal Analyst), 2026-12-03"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.forrester.com/blogs/one-year-at-forrester-three-familiar-revops-challenges/

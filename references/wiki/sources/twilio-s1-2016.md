@@ -2,7 +2,7 @@
 type: Source
 title: "Twilio S-1 (October 2016)"
 description: "Twilio's October 2016 follow-on registration statement: a developer-adopted, usage-priced business adding an enterprise sales force."
-status: draft
+status: stable
 tags: [source, territories]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/0001447669/000119312516733893/d237988ds1.htm

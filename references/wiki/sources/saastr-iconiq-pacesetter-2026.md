@@ -2,7 +2,7 @@
 type: Source
 title: "What's truly great now in B2B AI per ICONIQ"
 description: "Jason Lemkin, SaaStr, on ICONIQ's Pacesetter Index, 2026-09-18"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saastr.com/whats-truly-great-now-in-b2b-ai-per-iconiq-115-growth-at-100m-55-gross-margins-and-655k-in-revenue-per-employee/

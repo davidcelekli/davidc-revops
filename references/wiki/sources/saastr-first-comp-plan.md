@@ -2,7 +2,7 @@
 type: Source
 title: "SaaStr: 8 top tips to building your very first sales comp plan"
 description: "Jason Lemkin on first sales comp plans (undated, embedded tweet May 2024)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.saastr.com/top-tips-to-building-your-very-first-sales-comp-plan

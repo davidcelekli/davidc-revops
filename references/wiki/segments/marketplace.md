@@ -2,7 +2,7 @@
 type: Segment
 title: "Two-sided marketplace"
 description: "The company runs a marketplace: it onboards sellers or suppliers on one side and buyers or users on the other, and may charge each side differently."
-status: draft
+status: stable
 tags: [segment, model]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

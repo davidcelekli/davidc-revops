@@ -2,7 +2,7 @@
 type: Source
 title: "Few: Bullet graph design specification"
 description: "A design specification for the bullet graph, a compact replacement for dashboard gauges."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.perceptualedge.com/articles/misc/Bullet_Graph_Design_Spec.pdf

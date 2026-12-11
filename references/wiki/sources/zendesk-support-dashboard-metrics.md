@@ -2,7 +2,7 @@
 type: Source
 title: "Zendesk: Analyzing your Support ticket activity and agent performance"
 description: "Help-desk vendor documentation listing the headline metrics on each dashboard tab."
-status: draft
+status: stable
 tags: [source, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://support.zendesk.com/hc/en-us/articles/4408835846810-Analyzing-your-Support-ticket-activity-and-agent-performance

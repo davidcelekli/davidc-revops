@@ -2,7 +2,7 @@
 type: Source
 title: "Kellblog: detecting and eliminating the rolling hairball"
 description: "A former software chief executive on large deals that slip quarter after quarter (July 2017)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.kellblog.com/detecting-and-eliminating-the-rolling-hairball/

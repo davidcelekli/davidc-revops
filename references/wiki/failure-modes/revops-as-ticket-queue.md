@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "RevOps run as a ticket queue"
 description: "RevOps has no written mandate or authority, so it spends its time on incoming requests and admin, and planning, data and process work never gets done."
-status: draft
+status: stable
 tags: [revops-team, team-design]
 x-revops-severity: medium
 x-revops-effort: M

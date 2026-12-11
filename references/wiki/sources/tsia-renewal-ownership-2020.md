@@ -2,7 +2,7 @@
 type: Source
 title: "TSIA: who should own renewals inside your org?"
 description: "A services-industry research body's quick poll on who owns renewals (updated September 2020)."
-status: draft
+status: stable
 tags: [source, planning]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.tsia.com/blog/who-should-own-renewals

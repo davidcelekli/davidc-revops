@@ -2,7 +2,7 @@
 type: Source
 title: "Gartner: less than 50% of sales leaders and sellers have high confidence in forecasting accuracy"
 description: "Press release on Gartner's State of Sales Operations survey: forecast confidence and data quality (February 2020)."
-status: draft
+status: stable
 tags: [source, forecasting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.gartner.com/en/newsroom/press-releases/2020-02-12-gartner-says-less-than-50--of-sales-leaders-and-selle

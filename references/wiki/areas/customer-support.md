@@ -2,7 +2,7 @@
 type: Funnel Area
 title: "Customer support"
 description: "Resolving customer issues and feeding what they reveal back into the business."
-status: draft
+status: stable
 tags: [funnel-area, customer-success, support]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

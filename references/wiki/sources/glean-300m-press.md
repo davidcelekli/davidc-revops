@@ -2,7 +2,7 @@
 type: Source
 title: "Glean Surpasses $300M ARR"
 description: "Glean press page, 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://glean.com/press/glean-surpasses-300m-arr-unrivaled-enterprise-context-fuels-ai-adoption

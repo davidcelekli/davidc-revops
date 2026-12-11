@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce Help: guide users with Path"
 description: "Salesforce's feature for showing key fields and guidance at each opportunity stage (undated)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://help.salesforce.com/s/articleView?language=en_US&id=sales.path_overview.htm&type=5

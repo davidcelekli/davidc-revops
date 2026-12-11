@@ -2,7 +2,7 @@
 type: Source
 title: "SaaS Capital: 2025 B2B SaaS retention benchmarks"
 description: "Survey of over 1,000 private software companies on net and gross revenue retention by contract size and term (2025)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.saas-capital.com/wp-content/uploads/2025/09/RB32WS1-2025-B2B-SaaS-Retention-Benchmarks.pdf

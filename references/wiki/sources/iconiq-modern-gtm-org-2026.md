@@ -2,7 +2,7 @@
 type: Source
 title: "Building the Modern GTM Org (2026)"
 description: "ICONIQ Venture & Growth survey of 150+ B2B software GTM leaders on org structure and AI"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.iconiq.com/growth/reports/gtm-org-structure-ai-2026

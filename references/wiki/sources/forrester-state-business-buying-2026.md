@@ -2,7 +2,7 @@
 type: Source
 title: "The State Of Business Buying: Risk-Averse Buyers Demand Proof, Not Promises"
 description: "Barbara Winters, Forrester blog summary of the Buyers' Journey Survey of nearly 18,000 global business buyers, 21 January 2026"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.forrester.com/blogs/state-of-business-buying-2026/

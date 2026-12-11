@@ -2,7 +2,7 @@
 type: Source
 title: "MongoDB 10-K (fiscal 2026)"
 description: "MongoDB's annual report for the year to 31 January 2026: usage-based cloud revenue and limited visibility into its timing."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1441816/000162828026016799/mdb-20260131.htm

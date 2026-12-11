@@ -2,7 +2,7 @@
 type: Source
 title: "Lenny's Newsletter: What is good retention?"
 description: "Lenny Rachitsky and Casey Winters poll 20 growth practitioners on retention benchmarks (June 2020)"
-status: draft
+status: stable
 tags: [source, research-v2]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.lennysnewsletter.com/p/what-is-good-retention-issue-29

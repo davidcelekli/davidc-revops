@@ -2,7 +2,7 @@
 type: Metric
 title: "SLA compliance rate"
 description: "Share of handoffs between teams that the receiving team acted on within its written service level, by handoff, team and period."
-status: draft
+status: stable
 tags: [handoffs, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

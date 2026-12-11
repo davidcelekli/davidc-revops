@@ -2,7 +2,7 @@
 type: Source
 title: "Only 1 in 7 customer service queries resolved with self-service, Gartner study finds"
 description: "CX Today coverage of Gartner survey of 5,728 customers, 19 Aug 2024"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.cxtoday.com/contact-center/only-1-in-7-customer-service-queries-resolved-with-self-service-gartner-study-finds/

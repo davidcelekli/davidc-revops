@@ -2,7 +2,7 @@
 type: Source
 title: "Alexander Group: setting pay mix with a structured approach"
 description: "A sales consultancy on setting base-to-incentive pay mix by a role's influence on the sale (undated)."
-status: draft
+status: stable
 tags: [source, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.alexandergroup.com/insights/sales-compensation-setting-pay-mix-with-a-structured-approach/

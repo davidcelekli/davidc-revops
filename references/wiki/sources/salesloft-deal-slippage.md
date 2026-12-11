@@ -2,7 +2,7 @@
 type: Source
 title: "Salesloft: what is deal slippage"
 description: "A sales-software vendor's definition of slip rate on commit deals, with practitioner ranges (January 2020)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.salesloft.com/resources/blog/deal-slippage

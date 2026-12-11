@@ -2,7 +2,7 @@
 type: Source
 title: "Customer Success Coverage Data - The Retention Reckoning"
 description: "SuccessCOACHING research page on KBCM/Sapphire 2025 Private SaaS Survey CS coverage (2024 actuals), reviewed Jul 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://research.successcoaching.co/docs/focus-cs-coverage

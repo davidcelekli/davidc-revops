@@ -2,7 +2,7 @@
 type: Metric
 title: "Deal desk turnaround time"
 description: "Time from a complete deal desk request to its decision, with first-time approval accuracy tracked alongside."
-status: draft
+status: stable
 tags: [deal-desk, service-level]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

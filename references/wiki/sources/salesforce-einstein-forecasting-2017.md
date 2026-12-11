@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce press release: Sales Cloud Einstein Forecasting"
 description: "Salesforce's launch announcement of an AI forecast built from CRM history, with a forecaster bias assessment (September 2017)."
-status: draft
+status: stable
 tags: [source, forecasting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.salesforce.com/news/press-releases/2017/09/19/salesforce-introduces-sales-cloud-einstein-forecasting-celebrates-one-year-of-salesforce-einstein/

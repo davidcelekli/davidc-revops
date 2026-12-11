@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab Handbook: deal desk and order management KPI results"
 description: "A public company's published deal-desk performance figures for two quarters of fiscal 2023 (page modified August 2024)."
-status: draft
+status: stable
 tags: [source, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://handbook.gitlab.com/handbook/sales/field-operations/sales-operations/deal-desk-order-mgmt-kpis/

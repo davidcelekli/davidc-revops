@@ -2,7 +2,7 @@
 type: Source
 title: "Salesforce Help: forecasting elements"
 description: "Salesforce's definitions of forecast categories and how opportunity stages map to them (undated)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://help.salesforce.com/s/articleView?id=sales.forecasts3_definitions.htm&type=5

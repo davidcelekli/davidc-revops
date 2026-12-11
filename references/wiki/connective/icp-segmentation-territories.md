@@ -2,7 +2,7 @@
 type: Connective Topic
 title: "ICP, segmentation and territories"
 description: "Who the company sells to, how it splits that market into segments, and how it divides accounts among teams and people: the model every routing, capacity and quota decision rests on."
-status: draft
+status: stable
 tags: [connective, marketing, sales, sdr, territories]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 stale_after: "2027-12-11"

@@ -2,7 +2,7 @@
 type: Metric
 title: "Time to value"
 description: "Days from a new customer's start date to the first-value event defined for their product."
-status: draft
+status: stable
 tags: [onboarding, customer-success]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

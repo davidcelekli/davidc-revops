@@ -2,7 +2,7 @@
 type: Connective Topic
 title: "Reporting and dashboards"
 description: "The dashboards each team runs on, the single set of metric definitions behind them, and the all-hands and board decks built from them."
-status: draft
+status: stable
 tags: [connective]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

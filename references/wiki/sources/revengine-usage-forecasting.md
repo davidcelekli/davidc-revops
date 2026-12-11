@@ -2,7 +2,7 @@
 type: Source
 title: "RevOps Impact: forecasting in a usage-based world"
 description: "A RevOps practitioner's framework for forecasting committed and consumption revenue (January 2026)."
-status: draft
+status: stable
 tags: [source, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-10T00:00:00Z" }
 resource: https://revengine.substack.com/p/forecasting-in-a-usage-based-world

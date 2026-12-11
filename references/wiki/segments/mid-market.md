@@ -2,7 +2,7 @@
 type: Segment
 title: "Mid-market"
 description: "The company being audited is mid-sized: specialist teams per area, but limited operations headcount. Headcount and revenue bands vary by source."
-status: draft
+status: stable
 tags: [segment, size]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

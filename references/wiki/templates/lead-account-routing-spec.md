@@ -2,7 +2,7 @@
 type: Template
 title: "Lead and account routing rules spec"
 description: "A fill-in spec for routing leads and accounts: inputs, account matching, ordered rules, round robin and territory, SLAs, fallbacks, reclaim and change control."
-status: draft
+status: stable
 tags: [template, lead-lifecycle, routing, territories]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

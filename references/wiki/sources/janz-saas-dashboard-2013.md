@@ -2,7 +2,7 @@
 type: Source
 title: "Christoph Janz: a KPI dashboard for early-stage SaaS"
 description: "A venture investor's template KPI dashboard for early-stage SaaS (December 2013)."
-status: draft
+status: stable
 tags: [source, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://christophjanz.blogspot.com/2013/12/a-kpi-dashboard-for-early-stage-saas.html

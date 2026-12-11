@@ -2,7 +2,7 @@
 type: Source
 title: "The Rule of X"
 description: "Byron Deeter and Sam Bondy, Bessemer Venture Partners, 2024-01-02"
-status: draft
+status: stable
 tags: [source, reporting]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.bvp.com/atlas/the-rule-of-x

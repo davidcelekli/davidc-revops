@@ -2,7 +2,7 @@
 type: Connective Topic
 title: "Operating cadences"
 description: "The recurring meetings that run the revenue engine: pipeline hygiene reviews, forecast calls, month-end lookbacks, quarterly business reviews, all-hands and board meetings."
-status: draft
+status: stable
 tags: [connective, operations, forecasting, pipeline]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

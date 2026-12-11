@@ -2,7 +2,7 @@
 type: Source
 title: "Misra and Nair: a structural model of sales-force compensation dynamics"
 description: "A peer-reviewed field study of quota ratcheting and a plan change at one manufacturer's sales force (2011)."
-status: draft
+status: stable
 tags: [source, compensation]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sanjogmisra.com/mkt_salesforce.pdf

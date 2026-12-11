@@ -2,7 +2,7 @@
 type: Metric
 title: "PQA conversion to opportunity"
 description: "Share of product qualified accounts that a rep works and turns into an opportunity within an agreed time."
-status: draft
+status: stable
 tags: [lead-lifecycle, plg, hybrid-motion]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Stale scoring model"
 description: "Lead and account scores were set once and never tested against wins, and engagement never decays."
-status: draft
+status: stable
 tags: [lead-lifecycle]
 x-revops-severity: medium
 x-revops-effort: M

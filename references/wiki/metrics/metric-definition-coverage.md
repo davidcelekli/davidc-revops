@@ -2,7 +2,7 @@
 type: Metric
 title: "Metric definition coverage"
 description: "Share of the metrics shown on leadership dashboards and decks that have one written definition with a formula, a source and a named owner."
-status: draft
+status: stable
 tags: [reporting, operations]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

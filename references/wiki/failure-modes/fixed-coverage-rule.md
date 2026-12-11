@@ -2,7 +2,7 @@
 type: Failure Mode
 title: "Fixed coverage rule"
 description: "Pipeline coverage is set at a fixed multiple, such as 3 times, whatever the company's own conversion, cycle length or segment."
-status: draft
+status: stable
 tags: [pipeline, sales]
 x-revops-severity: medium
 x-revops-effort: S

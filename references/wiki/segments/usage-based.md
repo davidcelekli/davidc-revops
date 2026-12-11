@@ -2,7 +2,7 @@
 type: Segment
 title: "Usage-based"
 description: "Fees that rise and fall with measured consumption."
-status: draft
+status: stable
 tags: [segment, model]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T12:00:00Z" }
 sources:

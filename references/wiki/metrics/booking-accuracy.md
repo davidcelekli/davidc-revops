@@ -2,7 +2,7 @@
 type: Metric
 title: "Booking accuracy"
 description: "Share of closed-won deals whose booking matches the signed paper the first time order management or finance checks it."
-status: draft
+status: stable
 tags: [closed-won, order-management, deal-desk]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 sources:

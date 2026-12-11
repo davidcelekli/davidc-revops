@@ -2,7 +2,7 @@
 type: Source
 title: "2025 SaaS Benchmarks Report"
 description: "High Alpha survey of 800+ SaaS companies, data as of Q2 2025"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://2994607.fs1.hubspotusercontent-na1.net/hubfs/2994607/2025%20SaaS%20Benchmarks%20Report.pdf

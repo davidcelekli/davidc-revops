@@ -2,7 +2,7 @@
 type: Source
 title: "GitLab Form 10-K FY2026"
 description: "GitLab annual report for fiscal year ended 31 Jan 2026"
-status: draft
+status: stable
 tags: [source, deep-research]
 generated: { by: "agent/claude-opus-5-5", at: "2026-12-11T00:00:00Z" }
 resource: https://www.sec.gov/Archives/edgar/data/1653482/000162828026018731/gtlb-20260131.htm
