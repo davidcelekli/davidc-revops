@@ -31,7 +31,7 @@ Written by `tools/check_eval_data.py`. Each planted finding from the answer keys
 | `brackenfold-DA-dupcontact` | revops-crm-data-audit | PASS | 2/2 pairs grouped |
 | `brackenfold-ICP-pql` | revops-icp-scoring | PASS | 5/5 found in icp/scored_prospects.csv / 5/5 found in icp/scored_prospects.csv |
 | `brackenfold-ICP-thin` | revops-icp-scoring | PASS | 4/4 found in icp/scored_prospects.csv |
-| `brackenfold-ICP-model` | revops-icp-scoring | FAIL | backtest.passed = false |
+| `brackenfold-ICP-model` | revops-icp-scoring | PASS | backtest.passed = true |
 | `brackenfold-DD-recon-noinvoice` | revops-deal-desk | PASS | 1/1 found in deal-desk/reconciliation_exceptions.csv |
 | `brackenfold-DD-recon-latestart` | revops-deal-desk | PASS | 1/1 found in deal-desk/reconciliation_exceptions.csv |
 | `brackenfold-DD-recon-missinguplift` | revops-deal-desk | PASS | 1/1 found in deal-desk/reconciliation_exceptions.csv |
@@ -390,6 +390,6 @@ Unplanted findings the skills also reported (natural noise in the simulated CRM,
 | revops-crm-data-audit | 98 | 0 | 0 |
 | revops-dashboards | 6 | 0 | 0 |
 | revops-deal-desk | 42 | 0 | 0 |
-| revops-icp-scoring | 26 | 1 | 0 |
+| revops-icp-scoring | 27 | 0 | 0 |
 | revops-pipeline-health-forecast | 31 | 0 | 1 |
 | revops-territories | 18 | 0 | 0 |

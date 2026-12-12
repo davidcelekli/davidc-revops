@@ -177,6 +177,8 @@ These are reported as they are. The answer keys were not changed to hide them.
    intervals overlap (Tier 1 80%-97%, n=47; Tier 3 74%-88%, n=112). The skill says the sample can't settle it
    and advises against routing on the tiers. That is its documented rule applied to a small sample; the key's
    expectation may be too strong for this size. Left as a failure.
+   **Update, 11 December 2026:** it passes now that the ICP backtest no longer depends on row order
+   (pull request #5), so all 232 findings pass.
 2. **Lost-to-competitor in the pipeline export** (`corvaneth-PF-losttocompetitor`, no reader). The
    pipeline report has no section that groups losses by reason, so the pattern is visible only to someone
    reading the export. The ICP side of the same pattern passes.
@@ -238,6 +240,7 @@ so it was changed in `tools/make_eval_data.py` and `evals/` was regenerated. No 
 `tools/check_eval_data.py` was also changed: `csv_absent` now takes `contains` as well as `where`, for the
 second usage-spike check. Before these changes 225 of 232 checked findings passed on the current skills.
 After them 231 of 232 pass. The remaining failure is `brackenfold-ICP-model`, which was already failing.
+It passes since the row-order fix in pull request #5, so all 232 now pass.
 
 ## Size
 

@@ -303,21 +303,21 @@ Last run, 11 December 2026 (Python 3, Node 24):
 | revops-complete-audit | 76 | pass |
 | revops-contract-extract (Node) | 294 | pass |
 | revops-cpq (Node) | 182 | pass |
-| revops-crm-data-audit | 271 | pass |
+| revops-crm-data-audit | 277 | pass |
 | revops-dashboards | 374 | pass |
 | revops-deal-desk | 238 | pass |
 | revops-icp-scoring | 122 | pass |
 | revops-lead-lifecycle | 106 | pass |
 | revops-marketing-performance | 96 | pass |
 | revops-onboarding-support | 98 | pass |
-| revops-pipeline-health-forecast | 217 | pass |
+| revops-pipeline-health-forecast | 231 | pass |
 | revops-quota-capacity | 95 | pass |
 | revops-renewals | 207 | pass |
 | revops-stage-conversion | 130 | pass |
 | revops-territories | 179 | pass |
 | revops-win-loss | 94 | pass |
-| **all skills** | **3,263** | **pass** |
-| `tools/check_eval_data.py` (six companies) | 232 findings | 231 pass, 1 known failure (`brackenfold-ICP-model`) |
+| **all skills** | **3,283** | **pass** |
+| `tools/check_eval_data.py` (six companies) | 232 findings | 232 pass |
 | `tools/check_consistency.py` (same metric across skills, six companies and sample data) | 7 datasets | 0 errors; warnings are stated definition differences |
 | `bench/tests` | 266 | pass |
 | `evals/wiki/` (wiki eval set) | 91 cases, 23 mutants | 90 pass (63/64 original, 27/27 new-skill), 1 known failure (`DA-04`); 23 of 23 mutants caught |
@@ -350,8 +350,8 @@ and the complete audit) are not in the benchmark yet; their checks are their own
 
 For a check you can run with no other tools, [`evals/`](evals/README.md) has the pack's first test set:
 six fictional companies with answer keys. `python3 tools/make_eval_data.py` regenerates them and
-`python3 tools/check_eval_data.py` runs the skills against the keys (231 of 232 findings pass; the one
-failure is explained there). [`evals/wiki/`](evals/wiki/README.md) is a second, held-out set of 91 small
+`python3 tools/check_eval_data.py` runs the skills against the keys (all 232 findings
+pass). [`evals/wiki/`](evals/wiki/README.md) is a second, held-out set of 91 small
 cases that checks each skill's output against the RevOps wiki's sourced definitions (see [The RevOps wiki](#the-revops-wiki)
 above).
 
