@@ -42,6 +42,13 @@ Across the pack:
   skill reads back (approved changes, rollback files) keep values exactly and the report flags risky ones instead.
 - **Writes you can trust.** Call notes holds back changes to won or lost records and checks each write by reading
   the record back. A timed-out write counts as "unknown", never as done or failed, and is not retried.
+- **Ambiguous amounts are not guessed.** ICP scoring and the pipeline forecast read money one way: `.` is the
+  decimal point. A value that could mean two numbers (`1.234,50`, `1,20`, or `€1.200` / `GBP 1.200`, where the
+  currency mark suggests `.` groups thousands) is counted as unread, per file and column, instead of being read a
+  thousand times too small. A bare `1.200` has nothing to say otherwise and reads as 1.2. Deal desk goes further
+  for its amount columns: it takes each column's convention from values that read only one way, reads each value
+  by it, and leaves out and names any that still read either way. `(1,200)`, a Unicode minus, ISO currency codes
+  and `1.2E+06` are read; `Net 30` or `Jan 2026` are not amounts.
 - **Hidden text is caught.** Lines that address an AI are flagged even when zero-width or other invisible
   characters split the words.
 
