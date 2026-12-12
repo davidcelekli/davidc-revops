@@ -186,11 +186,65 @@ def read_table(path, kind):
     return out, cols
 
 
+# Amounts are read one way across the pack: '.' is the decimal point and ',' groups thousands. A value that
+# could mean two different numbers (a comma decimal, or '€1.200' / 'GBP 1.200' where a currency mark makes
+# '.' look like a thousands separator) is not read, so it is counted as unread instead of becoming a number
+# a thousand times too small. A bare '1.200' has no such mark and is read as 1.2. Accounting negatives
+# '(1,200)', a Unicode minus, currency symbols and ISO codes, a trailing '%', and Excel's '1.2E+06' are read.
+AMOUNT_NUMBER = re.compile(r"[-+]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:[eE][-+]?\d+)?|[-+]?\.\d+(?:[eE][-+]?\d+)?")
+CURRENCY_CODES = ("AED AUD BRL CAD CHF CNY CZK DKK EUR GBP HKD HUF ILS INR JPY KRW MXN NOK NZD PLN RON SAR SEK "
+                  "SGD TRY USD ZAR")
+# Any other ISO 4217-style code in capitals ('THB 1,200', '1200 IDR') is read too; the list above is also read in
+# lower case. Capitalised words that are not currencies ('NET 30', 'DUE 15') are not codes.
+NOT_CURRENCY = ("NET", "DUE", "EOM", "QTY", "PCS", "FTE", "TBD", "TBC", "ARR", "MRR", "ACV", "TCV", "YOY", "QOQ")
+_CODE = ("(?:(?i:" + "|".join(CURRENCY_CODES.split()) + ")|(?!(?:" + "|".join(NOT_CURRENCY) + r")\b)[A-Z]{3})")
+MONEY_MARKS = re.compile(r"(?:(?P<pre_code>" + _CODE + r")\s*|(?P<pre_sym>[$€£¥₩])\s*)?(?P<core>.*?)"
+                         r"(?:\s*(?P<post_code>" + _CODE + r")|\s*(?P<post_sym>[$€£¥₩]))?")
+DOT_GROUPING = re.compile(r"[-+]?[1-9]\d{0,2}(?:\.\d{3})+")
+
+
+def plain_number(v):
+    """A number from '1,200.50', '$1,200', 'USD 900', '(1,200)', '−50', '12%' or '1.2E+06'; None when the
+    text is empty, not a number, or ambiguous ('1.200,50', '1,20', '€1.200', '1.5k', 'Net 30')."""
+    if v is None or isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        return float(v) if math.isfinite(v) else None
+    s = str(v).strip().replace("−", "-").replace(" ", " ").replace("_", "")
+    neg = len(s) > 1 and s[0] == "(" and s[-1] == ")"
+    if neg:
+        s = s[1:-1].strip()
+    sign = ""
+    if s[:1] in ("+", "-"):
+        sign, s = s[0], s[1:].strip()
+        if neg:
+            return None
+    mm = MONEY_MARKS.fullmatch(s)
+    if mm is None:                     # e.g. a line break inside the cell: a note, not an amount
+        return None
+    core = mm.group("core").strip()
+    if core.endswith("%"):
+        core = core[:-1].strip()
+    marked = any(mm.group(g) for g in ("pre_code", "pre_sym", "post_code", "post_sym"))
+    if marked and DOT_GROUPING.fullmatch(core):
+        return None
+    if not core or not AMOUNT_NUMBER.fullmatch(core):
+        return None
+    if sign and core[0] in "+-":
+        return None
+    x = float(core.replace(",", ""))
+    if not math.isfinite(x):
+        return None
+    if sign == "-":
+        x = -x
+    x = -x if neg else x
+    return x + 0.0                     # '(0)' is 0.0, not -0.0
+
+
 def num(v, default=None):
-    try:
-        return float(str(v).replace(",", "").replace("$", "").replace("%", "").strip())
-    except (TypeError, ValueError):
-        return default
+    x = plain_number(v)
+    return default if x is None else x
+
 
 
 # ---------- amounts with currencies ----------
@@ -747,6 +801,10 @@ def build_deals(lines, book, policy, notes=None, has_status=True):
             npx, ncur, nbad = money_of(ln, "net_price")
             dv = ln.get("discount_pct")
             dp = num(dv)
+            for field in ("quantity", "list_price", "net_price", "discount_pct"):
+                text = str(ln.get(field) or "").strip()   # amounts convert_money parsed are numbers or None here
+                if text and num(text) is None:      # a value was there but could not be read: say so
+                    fails[f"deals.{field}"] = fails.get(f"deals.{field}", 0) + 1
             if dp is not None and fraction and "%" not in str(dv):
                 dp *= 100
             prod = (ln.get("product") or "").strip().lower()
