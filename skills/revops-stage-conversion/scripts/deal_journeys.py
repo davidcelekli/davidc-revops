@@ -1228,7 +1228,9 @@ def engagement_vs_outcome(recs, cfg):
                                  else "one deal type")
             if len(tables) > 1:
                 sp = cmh_p(tables.values())
-                v.update(stratified_p_value=sp, _tables=tables)
+                # stored to 6 decimals like p_value (the last digits differ between platforms' maths libraries);
+                # the verdict below uses the unrounded value
+                v.update(stratified_p_value=None if sp is None else round(sp, 6), _tables=tables)
                 if sp is not None and sp < cfg["alpha"] / len(tested):
                     v["within_types"] = "holds within deal types"
                 else:
