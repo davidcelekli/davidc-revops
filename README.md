@@ -312,18 +312,18 @@ Last run, 11 December 2026 (Python 3, Node 24):
 | revops-cpq (Node) | 182 | pass |
 | revops-crm-data-audit | 277 | pass |
 | revops-dashboards | 374 | pass |
-| revops-deal-desk | 238 | pass |
-| revops-icp-scoring | 122 | pass |
+| revops-deal-desk | 245 | pass |
+| revops-icp-scoring | 128 | pass |
 | revops-lead-lifecycle | 106 | pass |
 | revops-marketing-performance | 96 | pass |
 | revops-onboarding-support | 98 | pass |
-| revops-pipeline-health-forecast | 231 | pass |
+| revops-pipeline-health-forecast | 236 | pass |
 | revops-quota-capacity | 95 | pass |
 | revops-renewals | 207 | pass |
 | revops-stage-conversion | 130 | pass |
 | revops-territories | 179 | pass |
 | revops-win-loss | 94 | pass |
-| **all skills** | **3,283** | **pass** |
+| **all skills** | **3,301** | **pass** |
 | `tools/check_eval_data.py` (six companies) | 232 findings | 232 pass |
 | `tools/check_consistency.py` (same metric across skills, six companies and sample data) | 7 datasets | 0 errors; warnings are stated definition differences |
 | `bench/tests` | 266 | pass |
