@@ -306,7 +306,7 @@ class PresetIntervals(Base):
         w = self.widget(spec, "retention-by-tier")
         self.assertEqual((w.get("low"), w.get("high"), w.get("n")), ("low_pct", "high_pct", "customers"))
         t1 = [r for r in self.data(out, w) if r["tier"] == "Tier 1"][0]
-        self.assertEqual((t1["low_pct"], t1["high_pct"], t1["customers"]), ("88.9", "99.6", "47"))
+        self.assertEqual((t1["low_pct"], t1["high_pct"], t1["customers"]), ("88.2", "99.6", "44"))
 
     def test_pipeline_win_rate_by_source_chart(self):
         spec, html, out = self.build(os.path.join(EXAMPLES, "pipeline-forecast"))

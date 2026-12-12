@@ -418,83 +418,83 @@
     "tiers": [
       {
         "tier": "Tier 1",
-        "records": 90,
-        "customers": 47,
-        "best": 33,
-        "wins": 47,
-        "win_rate": 0.522,
+        "records": 84,
+        "customers": 44,
+        "best": 31,
+        "wins": 44,
+        "win_rate": 0.524,
         "win_rate_fit_losses_only": 1.0,
-        "retention": 0.979,
-        "fit_failure_rate": 0.011,
-        "median_cycle_days_won": 43,
+        "retention": 0.977,
+        "fit_failure_rate": 0.012,
+        "median_cycle_days_won": 41.5,
         "median_won_deal_size": 54000,
-        "retained": 46,
+        "retained": 43,
         "fit_failures": 1,
         "win_rate_ci": [
-          0.42,
-          0.622
+          0.418,
+          0.627
         ],
         "retention_ci": [
-          0.889,
+          0.882,
           0.996
         ],
         "fit_failure_ci": [
           0.002,
-          0.06
+          0.064
         ]
       },
       {
         "tier": "Tier 2",
-        "records": 24,
-        "customers": 18,
+        "records": 28,
+        "customers": 17,
         "best": 11,
-        "wins": 18,
-        "win_rate": 0.75,
-        "win_rate_fit_losses_only": 0.947,
-        "retention": 0.889,
-        "fit_failure_rate": 0.083,
-        "median_cycle_days_won": 45.5,
-        "median_won_deal_size": 45000,
+        "wins": 17,
+        "win_rate": 0.607,
+        "win_rate_fit_losses_only": 0.944,
+        "retention": 0.941,
+        "fit_failure_rate": 0.0,
+        "median_cycle_days_won": 56,
+        "median_won_deal_size": 46800,
         "retained": 16,
-        "fit_failures": 2,
+        "fit_failures": 0,
         "win_rate_ci": [
-          0.551,
-          0.88
+          0.424,
+          0.764
         ],
         "retention_ci": [
-          0.672,
-          0.969
+          0.73,
+          0.99
         ],
         "fit_failure_ci": [
-          0.023,
-          0.258
+          0.0,
+          0.121
         ]
       },
       {
         "tier": "Tier 3",
-        "records": 136,
-        "customers": 75,
-        "best": 0,
-        "wins": 75,
-        "win_rate": 0.551,
-        "win_rate_fit_losses_only": 0.56,
-        "retention": 0.64,
-        "fit_failure_rate": 0.228,
+        "records": 138,
+        "customers": 79,
+        "best": 2,
+        "wins": 79,
+        "win_rate": 0.572,
+        "win_rate_fit_losses_only": 0.572,
+        "retention": 0.646,
+        "fit_failure_rate": 0.239,
         "median_cycle_days_won": 93,
-        "median_won_deal_size": 14400,
-        "retained": 48,
-        "fit_failures": 31,
+        "median_won_deal_size": 15600,
+        "retained": 51,
+        "fit_failures": 33,
         "win_rate_ci": [
-          0.468,
-          0.633
+          0.489,
+          0.652
         ],
         "retention_ci": [
-          0.527,
-          0.739
+          0.536,
+          0.742
         ],
         "fit_failure_ci": [
-          0.165,
-          0.305
+          0.176,
+          0.317
         ]
       }
     ],
@@ -503,25 +503,25 @@
       "sales_cycle_days": true,
       "won_deal_size": true
     },
-    "best_captured_tier12": 1.0,
-    "wins_captured_tier12": 0.464,
-    "retention_gap": 0.339,
-    "fit_failure_drop": 0.217,
+    "best_captured_tier12": 0.955,
+    "wins_captured_tier12": 0.436,
+    "retention_gap": 0.331,
+    "fit_failure_drop": 0.227,
     "shuffled_retention_gaps": [
       null,
-      -0.233,
       null,
       null,
-      null
+      -0.089,
+      0.07
     ],
-    "max_shuffled_retention_gap": -0.233,
+    "max_shuffled_retention_gap": 0.07,
     "beats_shuffled": true,
     "retention_rises_with_tier": true,
     "fit_failures_fall_with_tier": true,
     "fit_win_rate_rises_with_tier": true,
     "raw_win_rate_rises_with_tier": false,
-    "fit_win_rate_gap": 0.44,
-    "raw_win_rate_gap": -0.029,
+    "fit_win_rate_gap": 0.428,
+    "raw_win_rate_gap": -0.048,
     "passed": true,
     "verdict": "passed",
     "retention_intervals_overlap": false

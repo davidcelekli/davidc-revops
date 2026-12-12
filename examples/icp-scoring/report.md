@@ -65,27 +65,27 @@ Rules run in this order, after the lead and account routing spec in the RevOps w
 
 | Tier | Records | Win rate (all) | Win rate (excl. situational losses) | Retention | Lost or churned for fit |
 |---|---|---|---|---|---|
-| Tier 1 | 90 | 52% | 100% | 98% | 1% |
-| Tier 2 | 24 | 75% | 95% | 89% | 8% |
-| Tier 3 | 136 | 55% | 56% | 64% | 23% |
+| Tier 1 | 84 | 52% | 100% | 98% | 1% |
+| Tier 2 | 28 | 61% | 94% | 94% | 0% |
+| Tier 3 | 138 | 57% | 57% | 65% | 24% |
 
 Tests [pack default]: Tier 1 and Tier 3 each need at least 20 records; retention must be at least 10 points higher in Tier 1 than in Tier 3, and beat the same model fitted on 5 shuffled copies of the outcomes; fit failures must fall by at least 5 points.
 
-- Retention, Tier 1 minus Tier 3: +34 points; on shuffled outcomes: -, -23, -, -, - points. Rises by the margin and beats shuffled outcomes: yes.
-- Fit failures fall from Tier 3 to Tier 1 by the margin: yes (+22 points).
-- Best customers landing in Tier 1-2: 100% (flag under 60% [pack default], after MadKudu's recall scale [vendor]). All won deals: 46%.
-- Win rate, leaving out situational losses (competitor, timing), Tier 1 minus Tier 3: +44 points, at least the 10-point margin [pack default].
+- Retention, Tier 1 minus Tier 3: +33 points; on shuffled outcomes: -, -, -, -9, +7 points. Rises by the margin and beats shuffled outcomes: yes.
+- Fit failures fall from Tier 3 to Tier 1 by the margin: yes (+23 points).
+- Best customers landing in Tier 1-2: 96% (flag under 60% [pack default], after MadKudu's recall scale [vendor]). All won deals: 44%.
+- Win rate, leaving out situational losses (competitor, timing), Tier 1 minus Tier 3: +43 points, at least the 10-point margin [pack default].
 - Raw win rate is shown for completeness. Deals lost to a competitor or on timing are often good fits, so raw win rate is a weak test of fit. Here it does not rise from Tier 3 to Tier 1, which is expected when many good-fit deals are lost to competitors.
-- Median sales cycle of won deals by tier: Tier 1 43 days, Tier 2 45.5 days, Tier 3 93 days. Descriptive only, not part of the pass test.
-- Median won deal size by tier: Tier 1 $54,000, Tier 2 $45,000, Tier 3 $14,400. Descriptive only, not part of the pass test.
+- Median sales cycle of won deals by tier: Tier 1 41.5 days, Tier 2 56 days, Tier 3 93 days. Descriptive only, not part of the pass test.
+- Median won deal size by tier: Tier 1 $54,000, Tier 2 $46,800, Tier 3 $15,600. Descriptive only, not part of the pass test.
 
 95% Wilson intervals (n, interval; under 30 records is a small sample [pack default]):
 
 | Tier | Win rate | Retention | Lost or churned for fit |
 |---|---|---|---|
-| Tier 1 | 52% (n=90, 42%-62%) | 98% (n=47, 89%-100%) | 1% (n=90, 0%-6%) |
-| Tier 2 | 75% (n=24, 55%-88%) small sample | 89% (n=18, 67%-97%) small sample | 8% (n=24, 2%-26%) small sample |
-| Tier 3 | 55% (n=136, 47%-63%) | 64% (n=75, 53%-74%) | 23% (n=136, 16%-30%) |
+| Tier 1 | 52% (n=84, 42%-63%) | 98% (n=44, 88%-100%) | 1% (n=84, 0%-6%) |
+| Tier 2 | 61% (n=28, 42%-76%) small sample | 94% (n=17, 73%-99%) small sample | 0% (n=28, 0%-12%) small sample |
+| Tier 3 | 57% (n=138, 49%-65%) | 65% (n=79, 54%-74%) | 24% (n=138, 18%-32%) |
 
 - **Backtest: passed.**
 - Check for look-ahead: firmographics should be as they were when each deal was signed. Today's values (e.g. headcount after years of growth) make the backtest look better than the model is.
