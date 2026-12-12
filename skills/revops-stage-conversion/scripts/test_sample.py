@@ -169,7 +169,13 @@ class ExamplesCurrent(unittest.TestCase):
             fresh, kept = files(out), files(EXAMPLES)
             self.assertEqual(fresh, kept)
             stale = [f for f in fresh if not filecmp.cmp(os.path.join(out, f), os.path.join(EXAMPLES, f), shallow=False)]
-            self.assertEqual(stale, [], "examples are stale: regenerate with the command in SKILL.md")
+            detail = ""
+            if stale:  # show what changed, so a failure on another machine can be read from its log
+                import difflib
+                with open(os.path.join(EXAMPLES, stale[0]), encoding="utf-8", errors="replace") as a, \
+                        open(os.path.join(out, stale[0]), encoding="utf-8", errors="replace") as b:
+                    detail = "\n" + "".join(list(difflib.unified_diff(a.readlines(), b.readlines(), "kept", "fresh"))[:60])
+            self.assertEqual(stale, [], "examples are stale: regenerate with the command in SKILL.md" + detail)
 
 
 @unittest.skipUnless(os.path.isfile(GENERATOR) and os.path.isdir(DATA), "needs tools/make_deal_journeys_data.py")
