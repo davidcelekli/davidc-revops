@@ -286,11 +286,9 @@ Each SKILL.md has the details under "Your names: the prep run".
 # regenerate the sample data (deterministic), then the example dashboards
 for g in tools/make_*_data.py; do python3 "$g"; done
 python3 tools/make_dashboard_examples.py
-# run every skill's tests: Python skills with unittest, TypeScript skills with node --test
-for d in skills/*/; do
-  if [ -f "$d/package.json" ]; then (cd "$d" && node --test "scripts/**/*.test.ts")
-  else (cd "$d/scripts" && python3 -m unittest -q); fi
-done
+# run every skill's tests (unittest for Python skills, node --test for TypeScript)
+# and check that the helpers shared by copy are still identical copies
+tools/run_tests.sh
 python3 tools/check_eval_data.py                                # the six-company test set in evals/
 python3 evals/wiki/check_wiki_evals.py --repo . --mutants --work out/wiki-evals   # the wiki eval set
 ```
@@ -323,6 +321,12 @@ Last run, 11 December 2026 (Python 3, Node 24):
 | `tools/check_consistency.py` (same metric across skills, six companies and sample data) | 7 datasets | 0 errors; warnings are stated definition differences |
 | `bench/tests` | 266 | pass |
 | `evals/wiki/` (wiki eval set) | 91 cases, 23 mutants | 90 pass (63/64 original, 27/27 new-skill), 1 known failure (`DA-04`); 23 of 23 mutants caught |
+
+CI runs the same script on every push and pull request, on the oldest supported
+Python and Node (3.9, 22.18) and on current ones (3.13, 24).
+If a shared helper such as `revops_labels.py` is edited in one skill,
+`python3 tools/check_shared_copies.py --sync` copies the majority version over
+the others; when there is no majority it refuses and names the copies.
 
 ## Benchmark
 

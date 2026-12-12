@@ -206,7 +206,11 @@ test("template.ts new writes a validated template, refuses to overwrite without 
   const fromFile = cli("template.ts", ["new", "--from", out, "--slug", "copy_two", "--name", "Copy", "--out", join(dir, "two.json")]);
   assert.equal(fromFile.code, 0, fromFile.stdout);
   const before = readdirSync(join(SKILL_DIR, "templates")).sort();
-  for (const target of ["templates/mine.json", join(SKILL_DIR, "templates", "order_form.json"), "./templates/../templates/x.json", "Templates/zz.json", join(SKILL_DIR, "TEMPLATES", "deep", "x.json")]) {
+  // Templates/ and TEMPLATES/ are the starters folder only on a case-insensitive disk (macOS, Windows); on Linux
+  // they are other folders, which the guard rightly lets you write, so test them only where they alias.
+  const caseInsensitive = existsSync(join(SKILL_DIR, "TEMPLATES"));
+  const aliases = caseInsensitive ? ["Templates/zz.json", join(SKILL_DIR, "TEMPLATES", "deep", "x.json")] : [];
+  for (const target of ["templates/mine.json", join(SKILL_DIR, "templates", "order_form.json"), "./templates/../templates/x.json", ...aliases]) {
     const refused = cli("template.ts", ["new", "--from", "blank", "--slug", "x", "--name", "X", "--out", target, "--force"]);
     assert.equal(refused.code, 1, target);
     assert.match(String(refused.json["error"]), /never written; copy it with `new --from <starter>/);

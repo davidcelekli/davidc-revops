@@ -161,6 +161,16 @@ class Names:
 
 # ---------- prep ----------
 
+def _without_nul(lines):
+    """The lines of a text file, refusing a NUL byte: a binary file, or a CSV saved as UTF-16. Python 3.11+ csv
+    reads NUL as an ordinary character, so without this such a file would profile as junk rows on 3.11+ and
+    be refused on 3.9 and 3.10."""
+    for line in lines:
+        if "\x00" in line:
+            raise csv.Error("line contains NUL")
+        yield line
+
+
 def read_raw(path, limit=200000):
     """(headers as written, rows as {normalised header: text}) for a CSV or .xlsx, for profiling only."""
     if path.lower().endswith((".xlsx", ".xlsm")):
@@ -180,7 +190,7 @@ def read_raw(path, limit=200000):
     for enc in ("utf-8-sig", "cp1252"):
         try:
             with open(path, newline="", encoding=enc) as fh:
-                reader = csv.DictReader(fh)
+                reader = csv.DictReader(_without_nul(fh))
                 data = []
                 for i, r in enumerate(reader):
                     if i >= limit:
