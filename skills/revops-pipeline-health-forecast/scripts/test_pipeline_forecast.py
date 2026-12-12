@@ -567,6 +567,47 @@ HIST40 = [opp(f"H{i}", 100, "Closed Won" if i % 3 == 0 else "Closed Lost", "2026
               status="won" if i % 3 == 0 else "lost", forecast_category="Commit") for i in range(40)]
 
 
+class CallsCutAtAsOf(unittest.TestCase):
+    def test_calls_made_after_as_of_are_not_used(self):
+        deals = [opp("A", 1000, "Demo", "2026-10-01", "2026-12-05", owner="R1")]
+        calls = [{"owner": "R1", "period": "2026-Q4", "call_date": "2026-10-03", "forecast": 500},
+                 {"owner": "R1", "period": "2026-Q4", "call_date": "2026-11-20", "forecast": 900}]
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, s, report, out = run_case(tmp, deals, extra={"--forecast-calls": calls}, args=("--as-of", "2026-10-10"))
+        self.assertEqual(rc, 0, out)
+        rows = {r["method"]: r["amount"] for r in s["forecast"]["current"]["rows"]}
+        self.assertEqual(rows["rep call"], 500)   # the 20 November call did not exist on 10 October
+        self.assertEqual(s["rows"]["forecast_calls_after_as_of"], 1)
+        self.assertIn("1 of them forecast calls made after 2026-10-10", report)
+
+    def test_without_as_of_every_call_counts(self):
+        deals = [opp("A", 1000, "Demo", "2026-10-01", "2026-12-05", owner="R1")]
+        calls = [{"owner": "R1", "period": "2026-Q4", "call_date": "2026-12-20", "forecast": 900}]
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, s, _, out = run_case(tmp, deals, extra={"--forecast-calls": calls}, args=())
+        self.assertEqual(rc, 0, out)
+        rows = {r["method"]: r["amount"] for r in s["forecast"]["current"]["rows"]}
+        self.assertEqual(rows["rep call"], 900)
+        self.assertNotIn("forecast_calls_after_as_of", s["rows"])
+
+    def test_an_undated_call_for_an_open_quarter_is_set_aside(self):
+        """With no call date, a call for the as-of quarter may be the quarter-end call; it must not stand in."""
+        deals = [opp("A", 1000, "Demo", "2026-10-01", "2026-12-05", owner="R1")]
+        calls = [{"owner": "R1", "period": "2026-Q4", "call_date": "", "forecast": 900},
+                 {"owner": "R1", "period": "2026-Q3", "call_date": "", "forecast": 400, "actual": 380}]
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, s, report, out = run_case(tmp, deals, extra={"--forecast-calls": calls}, args=("--as-of", "2026-10-10"))
+        self.assertEqual(rc, 0, out)
+        rows = {r["method"]: r["amount"] for r in s["forecast"]["current"]["rows"]}
+        self.assertIsNone(rows["rep call"])
+        self.assertEqual(s["rows"]["forecast_calls_undated_set_aside"], 1)   # the closed Q3 call is history, kept
+        self.assertIn("1 forecast calls with no call date were set aside", report)
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, s, _, out = run_case(tmp, deals, extra={"--forecast-calls": calls}, args=())
+        self.assertEqual({r["method"]: r["amount"] for r in s["forecast"]["current"]["rows"]}["rep call"], 900)
+        self.assertNotIn("forecast_calls_undated_set_aside", s["rows"])
+
+
 class ReviewAsOf(unittest.TestCase):
     """Finding 1: state is rebuilt as at --as-of; nothing from after it leaks in."""
 

@@ -403,6 +403,26 @@ same-period rule follows Fullcast's documentation [vendor].
   are leaving winnable deals out of best case, or the historical rates run high for these deals.
 - Back-test on quarters not used to calibrate before trusting any method.
 
+## Backtest
+
+`scripts/backtest.py` replays the forecast on the last `--quarters` completed quarters (default 4), each at
+quarter start + `--checkpoint-day` days (default 14, the week-3 point the coverage target uses). The quarter's
+actual is the forecast's own "closed won to date" on the quarter's last day, so status words, duplicates and the
+as-of rebuild are read exactly as in a normal run. Forecast calls dated after a checkpoint are set aside like
+every other later row.
+
+| Output | Meaning |
+|---|---|
+| `pct_error` | (forecast - actual) / actual; blank when the actual is 0 |
+| mean absolute error | mean of \|pct_error\| over the quarters the method produced a number |
+| bias | mean of pct_error: positive means it called high |
+| closest in | quarters in which the method had the smallest \|pct_error\| (the point estimate is not counted, it is a median of the others) |
+| in range | actual between the commit and best-case roll-ups |
+| in band | actual between the simulated P10 and P90; reported with a 95% Wilson interval on the hit rate |
+
+No method is called closest with fewer than 3 replayed quarters [pack default]. A lean of 15% or more on
+average is listed [pack default]. The 80% expectation for the P10-P90 band is arithmetic, not a benchmark.
+
 ## Commit quality
 
 Commit should close at 90% or better historically: Clari/Salesloft [vendor] and SaaStr
