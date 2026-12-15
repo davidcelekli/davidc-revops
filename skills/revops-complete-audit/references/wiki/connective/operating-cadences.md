@@ -445,7 +445,7 @@ Use the weekly review or decision meeting to check each recommendation before ap
 |---|---|
 | Diagnosis | Reconcile contradictory records on the same definition, unit, entity, population and cutoff. Name the governing document or event history that would settle the contradiction. For example, a response timestamp cannot establish a breach until the SLA defines what counts as a response. |
 | Priority | Put checks that could reverse the decision before its approval deadline. For example, reconcile late CRM changes to the published cutoff before approving the current forecast. Confirm hard customer dates and upstream dependencies before extending scope. |
-| Ownership | Name one accountable role, first deliverable and due date for each action. For a dependency that can block the decision, identify who controls it, the handoff and deadline, and who decides what happens if it slips. |
+| Ownership | Name one accountable role and due point for each first deliverable, blocking input or approval, verification review, and final proceed or hold decision. A department can contribute evidence. Its responsible lead owns the handoff. Use the same role where authority and workload permit. |
 | Verification | Specify numerator, eligible denominator, maturity window, baseline or collection step, and review timing. Track missing coverage separately. Ask whether the metric could improve while the harm persists. A smaller provisioning backlog can still leave signed starts late. An observed payback measure should detect when gross profit actually recovers acquisition cost. |
 | Uncertainty | State the narrow result supported by the evidence and show what remains pending. Separate a sampled exception from a population rate, unavailable approval from verified lack of approval, and an unverified tariff from an established dollar impact. |
 | Business fit | Preserve governing terms, customer milestones and capacity constraints. Check who can carry out the work at the company’s size. For example, a 50% account share can leave the ramping rep overloaded. Compare workload with available capacity and potential separately. |
@@ -457,6 +457,12 @@ correction if that check slips. In a founder-led team, the same person can own s
 they control the necessary inputs and approvals.[^unsourced]
 
 At review, state what evidence supports proceeding, pausing or escalating. Record a baseline when historical evidence is incomplete and keep the original claim provisional.
+
+The recommendation should identify who collects the baseline, who reviews the result, and who can
+act on it. For example, a RevOps Lead can publish the cutoff baseline, a Finance Lead can confirm
+the official forecast measure, and the forecast approver can keep the current method until the
+comparison is conclusive. Where roles are unconfirmed, have the decision owner assign them before
+the next gate.[^unsourced]
 
 ## Metrics
 

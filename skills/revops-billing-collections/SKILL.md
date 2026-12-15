@@ -149,6 +149,10 @@ For partner settlements or billing migrations, reconcile by contract line, perio
 
 Trace each payment to one invoice balance using entity, currency and value date. For retry recovery use an original failed-invoice cohort and fixed horizon. Track dispute expiry, evidence and net recovery separately from retries or invoice collection.
 
+## Assign the review and decision
+
+If an invoice hinges on entity mapping, a credit disposition or a disputed usage rate, name the accountable role that signs off each blocking input and when it is due. Assign the first baseline and follow-up review as well as the invoice release or continued hold decision.
+
 ## Outputs
 
 `billing-report/`: `report.md`, `findings.csv` (id, kind, subject, currency, amount, evidence, definition,

@@ -7,6 +7,8 @@ Results for the first twelve revops skills, **as they were at commit `584846b`, 
 
 Data generation is ours (`bench/gen`). [Gradia](https://www.gradiahq.com) only grades: the bench calls its evaluation harness by path (`agent_eval`, `evaluation_checks`, `evaluation_dataset_quality`, the semantic-judge contract and its calibration statistics), and no Gradia code is copied. See [CREDITS.md](../CREDITS.md).
 
+[The 50-case held-out live-retrieval evaluation](HELD-OUT-LIVE-RETRIEVAL.md) reports a separate paired test of recommendation quality across all six revenue stages.
+
 ## Round 1 and Round 2 side by side
 
 | Measure | Round 1 | Round 2 | Added |

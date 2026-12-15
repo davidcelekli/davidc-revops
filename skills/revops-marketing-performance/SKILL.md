@@ -138,6 +138,10 @@ Track buying-group coverage, accepted pipeline and attributed revenue at their o
 
 Use a randomized holdout when feasible. If using difference-in-differences, inspect pre-trends, changes in cohort composition and concurrent treatments before claiming lift. Keep experimental outcomes and credit allocation separate in the report.
 
+## Assign the review and decision
+
+When an incrementality test depends on attribution or spend linkage, assign the reconciled baseline to a named functional lead and tie it to the launch cutoff. Name who reviews mature outcomes against the guardrail and who can hold, scale or stop spend.
+
 ## Outputs
 
 `marketing-report/`: `report.md`, `marketing_summary.json` (every finding with id, severity, metric, definition,

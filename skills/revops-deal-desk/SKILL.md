@@ -211,6 +211,10 @@ Keep commercial and technical approvals distinct when their decision makers diff
 
 Check control operation separately from control design. Sample complete intake, valid approval at the right quote version, and disposition of exceptions. Pair shorter review time with downstream rejection and missed-deadline rates.
 
+## Assign the review and decision
+
+For a bid or quote with independent commercial, technical and eligibility checks, give each required artifact an accountable lead and deadline. Name the bid decision owner explicitly, including who decides to proceed once inputs clear and who stops the bid when a requirement remains unresolved.
+
 ## Outputs
 
 Hand back the `deal-desk-report/` folder and a summary in chat:

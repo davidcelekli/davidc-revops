@@ -1,6 +1,6 @@
 ---
 name: revops-complete-audit
-description: "End-to-end RevOps audit from marketing to renewal plus the RevOps operating system: profile, wiki question plan, maturity by area and stage, failure modes ranked with fixes, metrics, owners and a 30/60/90 plan. Read-only. Use for full RevOps audits or health checks."
+description: "Audit a revenue engine from demand through renewal using company evidence, specialist skills and the sourced RevOps wiki. Use for full RevOps audits or cross-stage health checks that need ranked fixes, accountable owners and verification metrics."
 ---
 
 # RevOps complete audit
@@ -93,6 +93,20 @@ person has the necessary authority, as in a founder-led team. If ownership is un
 available decision maker to confirm it by a date.
 
 Use an outcome metric that would detect the original harm. Specify its numerator, eligible population, measurement cutoff, baseline or first collection step, and review date. Track coverage separately when records are incomplete. A queue-clearing or documentation metric can show progress, while a separate outcome metric proves the fix.
+
+### Close the ownership gaps before sending recommendations
+
+Read the action plan once for work that a named person can actually carry out. Give the first
+deliverable, any blocking input or approval, the verification review, and the final go/hold
+decision one accountable person or role and a due point. The same role may cover several steps.
+If the plan says a team confirms, provides, approves, or reviews something, name the person or
+functional lead responsible for delivering it. A department label by itself leaves the handoff open.
+
+Use the client’s stated authority where available. If the title or decision authority is unknown,
+propose the responsible role and have the known decision owner confirm it before the work starts.
+When a blocker clears, say who can proceed. When it slips or the metric is inconclusive, say who
+holds, escalates, or extends the review. Keep the evidence cutoff, decision date and customer
+commitments visible in the same action.
 
 ## Use a worked case
 
