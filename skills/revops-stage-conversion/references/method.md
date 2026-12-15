@@ -321,7 +321,9 @@ which can be a later deal. So each deal is also measured on its own.
   names, so a daily export stays readable.
 - **Milestones.** First touch: the earliest communication (email, phone, meeting, event or other). First
   reply: the first inbound communication on or after the first touch, only when the first touch was
-  outbound (an inbound first touch has nothing to reply to). Deal opened: the first new-business deal's
+  outbound (an inbound first touch has nothing to reply to). Same-day touches go in time order when the
+  export has times; without them they go by lane, then outbound before inbound, so a same-day inbound on
+  the same channel counts as a reply whatever order the rows are in. Deal opened: the first new-business deal's
   created date (the first deal of any type when there is no new business). Closed won: the first
   new-business deal won; closed lost: the lead deal lost when no new business was won. Expansion and
   renewal: every expansion (expansion, upsell, cross-sell, add-on, upgrade) and renewal deal won, each

@@ -111,7 +111,7 @@ def build(deals, hist, activities, usage, as_of, comm_types):
     for a in activities:
         touches.append({"account": a["account"], "date": a["date"], "lane": lane_of(a["type"], comm_types),
                         "direction": _direction(a["direction"]), "subject": str(a["type"] or "").strip(),
-                        "person": a["contact"], "opportunity_id": a["opportunity_id"]})
+                        "person": a["contact"], "opportunity_id": a["opportunity_id"], "secs": a.get("secs")})
     touches += usage
     by_acct = defaultdict(list)
     for d in deals:
@@ -131,7 +131,11 @@ def build(deals, hist, activities, usage, as_of, comm_types):
                 touches.append({"account": acct, "date": d["close"], "lane": "Deal update", "direction": "",
                                 "subject": f"{what} closed {d['status']}", "person": d["owner"],
                                 "opportunity_id": d["id"]})
-    touches.sort(key=lambda t: (t["account"], t["date"], LANES.index(t["lane"]), t["subject"]))
+    # Same day: by time of day when the export has one (a touch without a time goes first), then lane and subject,
+    # then outbound before inbound. Person and deal settle what is left, so the file's row order never matters.
+    touches.sort(key=lambda t: (t["account"], t["date"], -1 if t.get("secs") is None else t["secs"],
+                                LANES.index(t["lane"]), t["subject"], t["direction"] != "outbound",
+                                t["direction"], t["person"], t["opportunity_id"]))
 
     milestones = {}
     comm = defaultdict(list)

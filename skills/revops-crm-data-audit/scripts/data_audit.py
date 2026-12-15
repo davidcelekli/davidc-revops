@@ -566,9 +566,10 @@ def parse_number(s, style=None):
     else:
         t = s
     try:
-        return float(t), False
+        x = float(t)
     except ValueError:
         return None, False
+    return (x if math.isfinite(x) else None), False   # 'NaN', 'inf' and '1e309' are unreadable, not numbers
 
 
 def num(v, default=None):
@@ -601,9 +602,10 @@ def decimal(v):
     if "," in s and "." in s:
         return parse_number(s)[0]
     try:
-        return float(s.replace(",", "."))
+        x = float(s.replace(",", "."))
     except ValueError:
         return None
+    return x if math.isfinite(x) else None
 
 
 def percent_values(values):
