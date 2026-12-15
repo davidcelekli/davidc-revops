@@ -1,16 +1,16 @@
 # RevOps skills
 
-Agent skills for revenue operations work in B2B SaaS. Each one reads exports a company already
-has (CSV or XLSX), runs transparent checks, and hands back a report with the reasons behind
-every number and a short list of recommendations. They are read-only: nothing is written to a
-CRM, quoting tool or billing system.
-The one exception is `revops-call-notes-to-crm`, which can write the changes a user approved to
-Salesforce, HubSpot or a CSV import file, only with `--execute` and after writing a rollback file.
+Agent skills, a sourced RevOps wiki, and an end-to-end audit for diagnosing GTM problems and recommending
+measurable fixes. Use a specialist skill to answer one operating question, or run the complete audit to trace
+problems across marketing, sales, contract to cash, delivery, and renewal. The wiki includes patterns for
+subscription, usage-based, services, partner, marketplace, and transactional businesses.
 
-**[Read the RevOps wiki on davidcelekli.com/wiki →](https://davidcelekli.com/wiki/)** The skills take their
-definitions, formulas and thresholds from a sourced RevOps wiki of 752 pages, kept in this repo with
-[`revops-complete-audit`](skills/revops-complete-audit/SKILL.md), the audit skill that checks a whole revenue
-engine against it. [More on the wiki below](#the-revops-wiki).
+Skills use exports you already have and show the evidence behind their recommendations. The audit also uses
+interviews to resolve evidence gaps. Call notes can apply explicitly approved changes to Salesforce, HubSpot,
+or a CSV import file with `--execute` after writing a rollback file. The other skills are read-only.
+
+[Read the RevOps wiki](https://davidcelekli.com/wiki/) · [Run the complete audit](skills/revops-complete-audit/SKILL.md) ·
+[See the held-out evaluation](bench/HELD-OUT-LIVE-RETRIEVAL.md)
 
 | Skill | Question it answers | Status |
 |---|---|---|
@@ -75,14 +75,17 @@ agents load.
 | [The RevOps operating system](https://davidcelekli.com/wiki/stages/revops-operating-system) | Planning and quotas, data model, systems, handoffs, reporting, cadences, enablement and RevOps team design |
 
 Beneath the stages are 80 metrics, 66 failure modes, 13 areas, 12 connective topics, 14 roles, 18 templates,
-26 segments and 10 cases, all backed by 504 source notes. Pages are linked by typed relations, so an agent can
+26 segments and 32 cases, with 541 source notes. Pages are linked by typed relations, so an agent can
 walk from a symptom to its cause, its fix, the metric that proves the fix and the role that owns it.
 
 **How the skills use it.** Each SKILL.md here has a "Grounded in" list that links the wiki pages it follows,
 and [`revops-complete-audit`](skills/revops-complete-audit/SKILL.md) is the end-to-end audit: it checks a
 whole revenue engine against the wiki, runs the skills in this pack on the exports you have, uses their findings
 as evidence, and asks in interview only what the data can't settle. For a single question it routes to the right
-wiki page and skill instead of running everything. [`evals/wiki/`](evals/wiki/README.md) tests the skills' output against the wiki's definitions.
+wiki page and skill. It uses public research when there is a coverage gap, the answer depends on current
+information, or an important claim needs independent verification. A decision-ready recommendation names who
+owns each blocking handoff, who reviews the result, and who can proceed or hold.
+[`evals/wiki/`](evals/wiki/README.md) tests skill output against the wiki's definitions.
 
 ## See the output first
 
@@ -336,6 +339,10 @@ If a shared helper such as `revops_labels.py` is edited in one skill,
 the others; when there is no majority it refuses and names the copies.
 
 ## Benchmark
+
+The [blind paired retrieval evaluation](bench/HELD-OUT-LIVE-RETRIEVAL.md) compared 100 reports on 50 new
+synthetic scenarios. GPT-6.2 Sol with live skill and wiki retrieval passed 291 of 300 rubric checks.
+The baseline passed 229 of 300. A separate blinded model judged the reports, and practitioner ratings are pending.
 
 `bench/` tests the first twelve skills (under their current names) against 50 fictional companies of different sizes, industries, eras
 and sales motions (product-led, sales-led and hybrid; subscription, usage, services, hardware and

@@ -210,6 +210,10 @@ Keep the rep submission and any manager override as separate point-in-time recor
 
 Benchmark the forecast at identical cutoffs and horizons against a simple default, such as last comparable period or an appropriate seasonal baseline. Assess signed and absolute error, and where forecasts are intervals also assess coverage and width.
 
+## Assign the review and decision
+
+Before publishing or replacing a forecast, name the financial role that confirms the target measure and provides the comparable actuals. Give the snapshot and scorecard a named owner and due point, and state who approves the forecast or keeps the current method if the evidence is late.
+
 ## Outputs
 
 Hand back the `pipeline-report/` folder and a summary in chat:

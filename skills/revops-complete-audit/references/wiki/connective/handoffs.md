@@ -456,6 +456,11 @@ For a handoff that blocks an approval, record the sending role, the artifact and
 receiving role's decision if it arrives late or incomplete. When the organization has no named
 owner, the current decision maker assigns one before the deadline.[^unsourced]
 
+At the review, separate preparing an input from approving the resulting decision. Give each
+blocking input a responsible lead, an artifact and a deadline. Give the receiving decision maker
+the authority to accept it or to hold and escalate. Apply the same check to the person who owns
+the first baseline or recurring verification review.[^unsourced]
+
 ## Metrics
 
 - [SLA compliance rate](../metrics/sla-compliance-rate.md): the share of handoffs acted on within target, across all teams; owned here.
